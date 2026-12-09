@@ -77,6 +77,15 @@ namespace CosmicShore.UI
         [Tooltip("Fallback colour of the hull part until the controller pushes the pilot's domain colour.")]
         [SerializeField] private Color afterburnerHullFallbackColor = Color.white;
 
+        [Header("Barrel Roll - the core card (no element)")]
+        [Tooltip("The barrel roll's icon (Sparrow_BarrelRoll, the icon kit's Core/ card: three Sparrows rolling " +
+                 "as they slide sideways). The roll is a vessel dynamic on the right stick that no element " +
+                 "changes, so it is a CORE card (CoreAbility.BarrelRoll) - a bare plate left of the elemental " +
+                 "row, no flower. Empty = no card.")]
+        [SerializeField] private Sprite barrelRollSprite;
+        [Tooltip("Size of the generated barrel-roll icon inside its card, in canvas units.")]
+        [SerializeField, Min(1f)] private float barrelRollIconSize = 80f;
+
         [SerializeField] private Image weaponModeIcon;
         [SerializeField] private Sprite[] weaponModeIcons = new Sprite[2];
 
@@ -191,6 +200,8 @@ namespace CosmicShore.UI
         }
 
         const string BayName = "RocketBay";
+        const string BarrelRollHostName = "BarrelRollCard";
+        Image _barrelRollIcon;
         private RectTransform _bayHost;
         readonly List<BayRocket> _bayRockets = new();
         private int _bayHeld;
@@ -275,7 +286,9 @@ namespace CosmicShore.UI
             {
                 if (afterburnerJetsRestSprite) afterburnerJetsIcon.sprite = afterburnerJetsRestSprite;
                 EnsureBarsConfig();
-                afterburnerJetsIcon.color = barsConfig ? barsConfig.BlueColor : afterburnerJetsFallbackColor;
+                afterburnerJetsIcon.color = barsConfig
+                    ? barsConfig.BlueColor
+                    : ColorTrace.Retrace(ColorTrace.Ui, afterburnerJetsFallbackColor);
             }
 
             if (weaponModeIcon)
@@ -627,6 +640,34 @@ namespace CosmicShore.UI
 
             BuildGunSpray();
             BuildBay();
+            BuildBarrelRollCard();
+        }
+
+        /// <summary>
+        /// The barrel roll's core card: a host made OUTSIDE the row (the lockup re-homes it, as it does the
+        /// omni crystal's) with the icon under it, bound as <see cref="CoreAbility.BarrelRoll"/>. Idempotent.
+        /// </summary>
+        void BuildBarrelRollCard()
+        {
+            if (!barrelRollSprite || _barrelRollIcon) return;
+
+            var host = transform.Find(BarrelRollHostName) as RectTransform;
+            if (!host)
+            {
+                host = new GameObject(BarrelRollHostName, typeof(RectTransform)).GetComponent<RectTransform>();
+                host.SetParent(transform, false);
+            }
+
+            _barrelRollIcon = ResolveGeneratedChild<Image>(host, "BarrelRollIcon");
+            var rt = _barrelRollIcon.rectTransform;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(barrelRollIconSize, barrelRollIconSize);
+            _barrelRollIcon.sprite = barrelRollSprite;
+            _barrelRollIcon.preserveAspect = true;
+            _barrelRollIcon.raycastTarget = false;
+            _barrelRollIcon.color = Color.white;
+
+            BindCoreAbilityIcon(CoreAbility.BarrelRoll, _barrelRollIcon);
         }
 
         /// <summary>
@@ -710,6 +751,7 @@ namespace CosmicShore.UI
         void PaintGunHeatMarks()
         {
             float heat = Mathf.Max(0f, _gunHeat);
+            var gap = ColorTrace.Retrace(ColorTrace.Ui, gunHeatGapColor);
             for (int i = 0; i < _gunHeatJoins.Count && i < _gunHeatMarks.Count; i++)
             {
                 var m = _gunHeatMarks[i];
@@ -718,7 +760,7 @@ namespace CosmicShore.UI
                 m.Gap.gameObject.SetActive(passed);
                 m.TickLeft.gameObject.SetActive(!passed);
                 m.TickRight.gameObject.SetActive(!passed);
-                m.Gap.color = gunHeatGapColor;
+                m.Gap.color = gap;
                 m.TickLeft.color = m.TickRight.color = gunHeatMarkAheadColor;
             }
         }
@@ -860,7 +902,7 @@ namespace CosmicShore.UI
             _gunSprayPierce.enabled = show;
             if (!show) return;
             EnsureBarsConfig();
-            var danger = barsConfig ? barsConfig.FireColor : gunSprayPierceFallbackColor;
+            var danger = barsConfig ? barsConfig.FireColor : ColorTrace.Retrace(ColorTrace.Ui, gunSprayPierceFallbackColor);
             danger.a = gunSprayPierceAlpha;
             _gunSprayPierce.color = danger;
         }
@@ -923,10 +965,11 @@ namespace CosmicShore.UI
                 existing?.Kill();
 
             img.enabled = true;
-            img.color = blockedInputColor;
+            var blocked = ColorTrace.Retrace(ColorTrace.Ui, blockedInputColor);
+            img.color = blocked;
 
             // Pulse between blocked color and a dimmed version
-            var dimColor = blockedInputColor * 0.5f;
+            var dimColor = blocked * 0.5f;
             dimColor.a = 1f;
             _blockTweens[input] = img.DOColor(dimColor, blockedPulseDuration)
                 .SetLoops(-1, LoopType.Yoyo)

@@ -122,8 +122,16 @@ namespace CosmicShore.Gameplay
         /// <summary>The world the Ark is in or bound for, or null.</summary>
         public Cell CurrentCell => _corridor ? _corridor.CurrentCell : null;
 
-        /// <summary>Half the Ark hull's length: the sphere a weapon's lane keeps clear.</summary>
-        public float HullHalfLength => _cfg != null ? Mathf.Max(30f, _cfg.ArkHullLength) * 0.5f : 55f;
+        /// <summary>Half the Ark hull's length, the sphere a weapon's lane keeps clear: its model's when it is drawn as
+        /// one (the round Ark), else the spindle's.</summary>
+        public float HullHalfLength => Ark ? Ark.HalfLengthOr(SpindleHalfLength) : SpindleHalfLength;
+
+        float SpindleHalfLength => _cfg != null ? Mathf.Max(30f, _cfg.ArkHullLength) * 0.5f : 55f;
+
+        NamedVoyage _named;
+
+        /// <summary>The named escort voyage this escort sails or last sailed (Milestone 2), or null for the plain escort.</summary>
+        public NamedVoyage Named => _named;
 
         /// <summary>The difficulty sailing now (1-9), or 0.</summary>
         public int Difficulty => _active ? _difficulty : 0;
@@ -151,9 +159,22 @@ namespace CosmicShore.Gameplay
         /// Deploy <paramref name="squad"/> and sail the escort at <paramref name="difficulty"/> (1-9).
         /// <paramref name="aiLocal"/> hands the local pilot's own seat to the AI too (the sim).
         /// </summary>
-        public bool SetSail(IVesselStatus local, SavedSquad squad, int difficulty, bool aiLocal)
+        public bool SetSail(IVesselStatus local, SavedSquad squad, int difficulty, bool aiLocal, VoyageCourse course = null,
+            NamedVoyage named = null)
         {
             if (_active || local?.Transform == null || !_def || !_escort || squad == null) return false;
+            // A friend sails the host's escort (Docs/Voyages/PARTY.md): its difficulty, and its seed for the same roll.
+            if (course is { Kind: VoyageCourseKind.EscortSail })
+            {
+                difficulty = course.Difficulty;
+                if (course.Seed != 0) NextVoyageSeed = course.Seed;
+                aiLocal = false;
+                named = string.IsNullOrEmpty(course.VoyageId) ? null : VoyageContentSO.Load()?.Content?.Voyage(course.VoyageId);
+            }
+            // A named escort (Milestone 2) sails its own cells at its own difficulty (the board's recommendation, which
+            // nobody changes since 2026-11-29; Docs/Voyages/MILESTONE_2.md §6).
+            _named = named is { Type: NamedVoyage.EscortType } ? named : null;
+            if (_named != null && difficulty <= 0) difficulty = VoyageDifficulty.Clamp(_named.Difficulty);
             UseRuntimeEscort(difficulty);
             var tier = _escort.TierFor(difficulty);
             if (tier == null || _escort.Legs.Count == 0)
@@ -162,9 +183,10 @@ namespace CosmicShore.Gameplay
                 return false;
             }
 
+            _aiLocal = aiLocal;
+            BeginParty(local, ref squad, course);
             _squad = squad;
             _difficulty = Mathf.Clamp(difficulty, ArkEscortSO.MinDifficulty, ArkEscortSO.MaxDifficulty);
-            _aiLocal = aiLocal;
             _rng = new System.Random(_difficulty * 7919 + _voyageSeed);   // the voyage's seed: one roll per voyage
             _survived = _fallen = false;
             _endAt = -1f;
@@ -172,6 +194,7 @@ namespace CosmicShore.Gameplay
             _legOf.Clear();
             _cells.Clear();
             _seeded.Clear();
+            _seatSwaps.Clear();
             _friendlyFireBy.Clear();
 
             EnsureSea();
@@ -190,6 +213,9 @@ namespace CosmicShore.Gameplay
             _sea.Configure(_cfg, _context, _context?.Container, _corridor, OnSeaEnded);
             _corridor.PrepareCell = PrepareCell;
             _sea.SetRoute(route);
+            // Every peer stands the worlds from the host's pose; a friend's own Ark's fall waits for the host's outcome.
+            if (!_aiLocal) _sea.HomeOverride = _home;
+            _sea.EndsOnArkFall = !_following;
 
             _report = new ArkEscortReport
             {
@@ -215,6 +241,7 @@ namespace CosmicShore.Gameplay
             _context_.Install();
             Deploy(local, VoyageRun.LiveDomain(_context));
             _sea.Begin(local);
+            AnnounceSail();
             return true;
         }
 
@@ -239,6 +266,7 @@ namespace CosmicShore.Gameplay
         void PrepareCell(Cell cell, int routePosition)
         {
             if (!cell || routePosition < 0 || routePosition >= _escort.Legs.Count) return;
+            cell.CullOffscreenAnimation = _def && _def.StillOffscreenCreatures;   // phones (Voyage.asset)
             var leg = _escort.Legs[routePosition];
             var tier = _escort.TierFor(_difficulty);
             cell.RuntimePopulationScale = _escort.PopulationFor(routePosition, _difficulty);
@@ -275,9 +303,12 @@ namespace CosmicShore.Gameplay
             if (!swapper || NetworkManager.Singleton == null || !NetworkManager.Singleton.IsServer) return;
             var t = local.Transform;
             var prefabs = swapper.VesselPrefabContainer;
+            // The friends who came with the host fly the first seats after the host's, as in Arena; an AI wingmate flies
+            // every seat left (VoyageRules.FriendAt; Shombith, 2026-11-16).
+            int friends = Mathf.Max(0, NetworkManager.Singleton.ConnectedClientsIds.Count - 1);
             for (int seat = 0; seat < SavedSquad.SlotCount; seat++)
             {
-                if (seat == mySeat) continue;
+                if (seat == mySeat || VoyageRules.FriendAt(seat, mySeat, friends) >= 0) continue;
                 var slot = _squad.GetSlot(seat);
                 if (!VesselRequirement.IsConcrete(slot.Vessel)) continue;
                 // A hull with no registered prefab (Falcon, Termite, Shrike) cannot be released: the seat sails empty,
@@ -295,7 +326,11 @@ namespace CosmicShore.Gameplay
                     if (!_active) { swapper.DespawnAiCompanion(vessel); return; }
                     _wingmates.Add(vessel);
                     SquadDeployment.Seat(vessel.VesselStatus, seated);
+                    // The seat stays with the hull through a seat swap (ArkEscortRun.Seats.cs).
+                    _seatSwaps.Note(vessel.VesselStatus, seated);
                     Escort(vessel, seated);
+                    // Released after the voyage opened: beside the Ark with the squad (or in the hangar, mid-intro).
+                    FormUpLate(vessel.VesselStatus, seated);
                 });
             }
         }
@@ -315,12 +350,14 @@ namespace CosmicShore.Gameplay
 
         void OnUnderway()
         {
-            Banner(TemplateText.Fill(_escort.DepartLine, "legs", _escort.Legs.Count.ToString(),
-                "difficulty", _difficulty.ToString()) + CourseBannerSuffix() + VoyageBannerSuffix());
-            BringWingmates(force: true);
+            // Every seat beside the Ark, side by side with it (ArkEscortRun.Formation.cs); the intro may stow them in the
+            // hangar next, to launch them there.
+            FormUp();
+            SignalUnderway();
             _report.HullTotal = Ark ? Ark.TotalCount : 0;
             _report.UnderwayAt = Time.time;
             HookArk();
+            ShowOnHud();
             // The first world was entered behind the veil, before the hull was laid: its entry is the moment it opens.
             if (_leg >= 0)
             {
@@ -328,15 +365,25 @@ namespace CosmicShore.Gameplay
                 r.HullAtEntry = r.HullMin = Ark ? Ark.AliveCount : 0;
                 r.EnteredAt = Time.time;
             }
+            BeginIntro();
+        }
+
+        /// <summary>The departure banner: what the voyage is, once the pilot has the stick (after the intro).</summary>
+        void Depart()
+        {
+            if (!_active || !_sea) return;
+            Banner(TemplateText.Fill(_escort.DepartLine, "legs", _escort.Legs.Count.ToString(),
+                "difficulty", _difficulty.ToString()) + CourseBannerSuffix() + VoyageBannerSuffix());
         }
 
         void OnRouteEnded()
         {
             if (!_active || _fallen) return;
+            if (FollowerHolds(ArkEscortReport.Outcome.Survived)) return;
             // The Ark holds at the last world's core: it made it through.
             _survived = true;
             CloseLeg(_leg);
-            Banner(TemplateText.Fill(_escort.SurvivedLine, "difficulty", _difficulty.ToString(),
+            Banner(ArkwayVoyageHud.Mood.Good, TemplateText.Fill(_escort.SurvivedLine, "difficulty", _difficulty.ToString(),
                 "hull", Ark ? Mathf.RoundToInt(Ark.HealthFraction * 100f).ToString() : "0") + BerthedBannerSuffix());
             _endAt = Time.time + EndAfterSurvivedSeconds;
         }
@@ -344,11 +391,12 @@ namespace CosmicShore.Gameplay
         void OnArkFallen()
         {
             if (!_active) return;
+            if (FollowerHolds(ArkEscortReport.Outcome.Fallen)) return;
             _fallen = true;
             CloseLeg(_leg);
             int leg = Mathf.Max(0, _leg);
             _report.FallenLeg = leg;
-            Banner(TemplateText.Fill(_escort.FallenLine, "name", _escort.Legs[leg].Name,
+            Banner(ArkwayVoyageHud.Mood.Threat, TemplateText.Fill(_escort.FallenLine, "name", _escort.Legs[leg].Name,
                 "leg", (leg + 1).ToString(), "legs", _escort.Legs.Count.ToString()));
         }
 
@@ -362,8 +410,10 @@ namespace CosmicShore.Gameplay
         void Update()
         {
             if (!_active || !_sea) return;
+            TickSeatSwaps();
             SeedSeats();
-            if (!_sea.IsRunning) return;
+            TickParty();
+            if (!_active || !_sea.IsRunning) return;
 
             if (_endAt > 0f && Time.time >= _endAt)
             {
@@ -380,6 +430,11 @@ namespace CosmicShore.Gameplay
             {
                 _nextSample = Time.time + SampleSeconds;
                 Sample();
+            }
+            if (Time.time >= _nextStrikeScan)
+            {
+                _nextStrikeScan = Time.time + StrikeScanSeconds;
+                TickWildStrikes();
             }
             if (Time.unscaledTime >= _nextLeash)
             {
@@ -404,8 +459,9 @@ namespace CosmicShore.Gameplay
             r.HullMin = r.HullAtEntry;
             OpenLegMetrics(leg);
             var authored = _escort.Legs[leg];
-            Banner(TemplateText.Fill(authored.Arrival, "name", authored.Name, "leg", (leg + 1).ToString(),
+            Banner(r.Hostile ? ArkwayVoyageHud.Mood.Threat : ArkwayVoyageHud.Mood.Event, TemplateText.Fill(authored.Arrival, "name", authored.Name, "leg", (leg + 1).ToString(),
                 "legs", _escort.Legs.Count.ToString()));
+            OnAssaultLegChanged();
         }
 
         /// <summary>Below the tier's breach line the Ark is overrun: the escort is lost, as if it had fallen.</summary>
@@ -413,15 +469,17 @@ namespace CosmicShore.Gameplay
         {
             var ark = Ark;
             if (!ark || _fallen || _survived || _leg < 0 || ark.TotalCount == 0) return;
+            if (_localOutcome != ArkEscortReport.Outcome.None) return;
             float line = _escort.TierFor(_difficulty)?.BreachHull ?? 0f;
             if (line <= 0f || ark.HealthFraction >= line) return;
+            if (FollowerHolds(ArkEscortReport.Outcome.Fallen)) return;
             _fallen = true;
             _report.Overrun = true;
             _report.HullMinFraction = Mathf.Min(_report.HullMinFraction, ark.HealthFraction);
             CloseLeg(_leg);
             _report.FallenLeg = _leg;
             var authored = _escort.Legs[_leg];
-            Banner(TemplateText.Fill(_escort.OverrunLine, "name", authored.Name, "leg", (_leg + 1).ToString(),
+            Banner(ArkwayVoyageHud.Mood.Threat, TemplateText.Fill(_escort.OverrunLine, "name", authored.Name, "leg", (_leg + 1).ToString(),
                 "legs", _escort.Legs.Count.ToString(), "hull", Mathf.RoundToInt(ark.HealthFraction * 100f).ToString()));
             _sea.End(returnToCell: true, "the Ark was overrun");
         }
@@ -528,7 +586,7 @@ namespace CosmicShore.Gameplay
         void BringWingmates(bool force)
         {
             var ark = Ark;
-            if (!ark) return;
+            if (!ark || _sortie && _sortie.IsHolding) return;
             // An escort's leash is its guard: a wingmate that strays past it is no use to the Ark. A seat's role may
             // let its own leash out (the Squirrel's nucleus run), by ArkEscortPilot.Leash.
             float leash = Mathf.Min(_def.WingmateLeash, ArkEscortPilot.GuardRadius * EscortGeneRegistry.LeashFactor);
@@ -542,6 +600,12 @@ namespace CosmicShore.Gameplay
                 if (status is Component sc && sc && sc.TryGetComponent(out ArkEscortPilot escortPilot))
                     seatLeash = escortPilot.Leash(leash);
                 if (!force && (status.Transform.position - ark.Position).sqrMagnitude <= seatLeash * seatLeash) continue;
+                // Back to its seat's slot beside the Ark (ArkFormation: clear of the hull's own extent).
+                if (TryWingmateSlot(status, out var slot))
+                {
+                    vessel.SetPose(slot);
+                    continue;
+                }
                 var side = i % 2 == 0 ? -1f : 1f;
                 // Abeam of the hull, never inside it: a modelled hull is wider than the authored spindle, and a vessel
                 // set down in the plating destroys plates (friendly fire at deploy).
@@ -569,9 +633,13 @@ namespace CosmicShore.Gameplay
         void Finish(ArkEscortReport.Outcome outcome)
         {
             _active = false;
+            StopIntro();
+            LeaveHud();
             _report.Result = outcome;
             _report.EndedAt = Time.time;
             FinishMetrics();
+            AnnounceEnd();
+            EndParty();
             _report.ReachedLegs = 0;
             foreach (var r in _report.LegReports)
                 if (r.Reached) _report.ReachedLegs++;
@@ -592,6 +660,7 @@ namespace CosmicShore.Gameplay
                 if (swapper && Alive(w) != null) swapper.DespawnAiCompanion(w);
             _wingmates.Clear();
             _seeded.Clear();
+            _seatSwaps.Clear();
             _cells.Clear();
             _legOf.Clear();
             if (_aiLocal) LocalVessel()?.Vessel?.ToggleAIPilot(false);
@@ -610,9 +679,13 @@ namespace CosmicShore.Gameplay
             var corridor = new GameObject("ArkEscortCellConveyor");
             corridor.transform.SetParent(_root, false);
             _corridor = corridor.AddComponent<CellConveyor>();
+            // A phone retires the cell behind the Ark sooner (Voyage.asset, "Voyage - phones").
+            if (_def && _def.RetireMargin >= 0f) _corridor.RetireMargin = _def.RetireMargin;
             var sea = new GameObject("ArkEscortArkwayRun");
             sea.transform.SetParent(_root, false);
             _sea = sea.AddComponent<ArkwayRun>();
+            // A toast never plays under the intro: it waits, and is read when the pilot has the stick.
+            _sea.HoldBanners = () => VoyageIntro.IsPlaying;
             _sea.Underway += OnUnderway;
             _sea.RouteEnded += OnRouteEnded;
             _sea.ArkFallen += OnArkFallen;
@@ -634,7 +707,10 @@ namespace CosmicShore.Gameplay
             return vessel.VesselStatus;
         }
 
-        void Banner(string line) => _sea?.ShowBanner(line, BannerSeconds);
+        void Banner(string line) => Banner(ArkwayVoyageHud.Mood.Event, line);
+
+        /// <summary>A toast of <paramref name="mood"/> on the run's one banner path (<see cref="VoyageToasts"/>).</summary>
+        void Banner(ArkwayVoyageHud.Mood mood, string line) => VoyageToasts.Show(_sea, mood, line, null, BannerSeconds);
 
         void OnDestroy()
         {
@@ -644,9 +720,16 @@ namespace CosmicShore.Gameplay
                 _sea.RouteEnded -= OnRouteEnded;
                 _sea.ArkFallen -= OnArkFallen;
             }
+            StopIntro();
+            LeaveHud();
             if (_active) SquadDeployment.Recall();
+            // Destroyed while out (a scene unload that ended nothing first): the escort's static hooks leave with it, or
+            // the next scene's crystals would still be placed by this escort's resolver.
+            _context_?.Uninstall();
+            _context_ = null;
             if (_reactor) Destroy(_reactor);
             UnhookMetrics();
+            EndParty();
             if (_escortCopy) Destroy(_escortCopy);
             _onEnded = null;
         }

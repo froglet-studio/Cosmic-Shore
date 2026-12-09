@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using CosmicShore.Editor.QA;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -21,6 +22,10 @@ namespace CosmicShore.Editor.Froglet
     /// define changes, .meta pairs — and the Checks tab runs the /ship gates (<c>Tools/Build/ship_gates.py</c>).
     /// Rules live in those python files; this window draws their answer and runs git.</para>
     ///
+    /// <para>The <b>What's New</b> tab (<see cref="TesterWhatsNewPanel"/>, also FrogletTools ▸ QA ▸ What's New) is the
+    /// tester's feed of what landed on bleeding-edge; each card says whether this checkout has it, and "Pull to get
+    /// this" runs this window's Pull (on bleeding-edge) or Update from bleeding-edge (on any other branch).</para>
+    ///
     /// <para>A git client, not an asset tool: it writes no assets of its own (it commits and discards the
     /// person's), so it records nothing on the tool ledger and draws no ship panel. Every git and python call
     /// runs on a worker thread; only the continuation touches Unity.</para>
@@ -29,7 +34,7 @@ namespace CosmicShore.Editor.Froglet
     {
         const string FetchMinutesPref = "Froglet.SourceControl.FetchMinutes";
         const string ClaudeUrl = "https://claude.ai/code";
-        static readonly string[] Tabs = { "Changes", "History", "Branches", "Checks" };
+        const int TabChecks = 3, TabWhatsNew = 4;
 
         // ── State (written only on the main thread) ──────────────────────────────
         int _tab;
@@ -68,6 +73,11 @@ namespace CosmicShore.Editor.Froglet
         /// <summary>Set by a button, run after the GUI pass — mutating state mid-layout throws.</summary>
         Action _deferred;
 
+        TesterWhatsNewPanel _whatsNew;
+        /// <summary>HEAD and origin/bleeding-edge at the last refresh: when either moves, What's New re-reads which
+        /// changes this checkout has.</summary>
+        string _heads;
+
         [MenuItem("FrogletTools/Build/Source Control", false, 130)]
         [FrogletTool(FrogletToolCategory.Build, Importance = 5,
             Description = "GitHub Desktop inside Unity: commit, pull, push, branches, a pull request, and the /ship checks before every push.",
@@ -79,6 +89,20 @@ namespace CosmicShore.Editor.Froglet
             w.Show();
         }
 
+        [MenuItem("FrogletTools/QA/What's New", false, 181)]
+        [FrogletTool(FrogletToolCategory.Qa, Importance = 5,
+            DisplayName = "What's New",
+            Description = "What landed on bleeding-edge: time, who, what, where, and whether your copy has it. Source Control's What's New tab.",
+            DocPath = "Docs/SOURCE_CONTROL.md")]
+        public static void OpenWhatsNew()
+        {
+            Open();
+            var w = GetWindow<FrogletSourceControlWindow>("Source Control");
+            w._tab = TabWhatsNew;
+            w._pageScroll = Vector2.zero;
+            w.Repaint();
+        }
+
         void OnEnable()
         {
             // Resolved on the main thread: FrogletGit reads Application.dataPath, which a worker may not.
@@ -86,10 +110,19 @@ namespace CosmicShore.Editor.Froglet
             _ = FrogletGit.TopLevel;
             wantsMouseMove = true;
             EditorApplication.update += Pump;
+            _whatsNew ??= new TesterWhatsNewPanel(Repaint);
+            _whatsNew.Enable();
             RefreshAll();
         }
 
-        void OnDisable() => EditorApplication.update -= Pump;
+        void OnDisable()
+        {
+            EditorApplication.update -= Pump;
+            _whatsNew?.Disable();
+        }
+
+        // Closing the window is a look at What's New (a script reload disables it but keeps it open, and the dots stay).
+        void OnDestroy() => _whatsNew?.EndLook();
 
         void OnFocus()
         {
@@ -174,6 +207,8 @@ namespace CosmicShore.Editor.Froglet
             public List<ScChange> Status;
             public List<ScCommit> History;
             public List<ScBranch> Branches;
+            /// <summary>"HEAD-sha origin/bleeding-edge-sha".</summary>
+            public string Heads;
         }
 
         static Snap Snapshot()
@@ -185,6 +220,7 @@ namespace CosmicShore.Editor.Froglet
                 Status = FrogletSourceControl.Status(),
                 History = FrogletSourceControl.History(),
                 Branches = FrogletSourceControl.Branches(),
+                Heads = FrogletGit.Run("rev-parse", "HEAD", FrogletSourceControl.BaseRef).StdOut.Trim().Replace('\n', ' '),
             };
             FrogletSourceControl.AheadBehind(s.Upstream, out s.Behind, out s.Ahead);
             s.BaseKnown = FrogletSourceControl.BehindBase(out s.BaseMerges, out s.BaseCommits);
@@ -207,6 +243,10 @@ namespace CosmicShore.Editor.Froglet
             var live = new HashSet<string>(_rows.Select(r => r.Path), StringComparer.Ordinal);
             _unticked.RemoveWhere(p => !live.Contains(p));
             if (_selectedRow != null && !live.Contains(_selectedRow)) { _selectedRow = null; _diff = string.Empty; }
+
+            // A pull, a merge, a switch or a fetch moved HEAD or bleeding-edge: What's New re-reads its copy labels.
+            if (_heads != null && s.Heads != _heads) TesterWhatsNewSource.Refresh(fetch: false);
+            _heads = s.Heads;
         }
 
         void RefreshAll()
@@ -293,9 +333,11 @@ namespace CosmicShore.Editor.Froglet
             {
                 _rows.Count > 0 ? $"Changes  {_rows.Count}" : "Changes", "History", "Branches",
                 _report == null ? "Checks" : $"Checks  {_report.findings.Count(f => f.severity != "info")}",
+                _whatsNew.TabLabel(),
             };
             var tab = FrogletSeaTheme.Tabs(new Rect(Pad, y, w - 2 * Pad, 32), labels, _tab);
             if (tab != _tab) { _tab = tab; _pageScroll = Vector2.zero; }
+            if (_tab != TabWhatsNew) _whatsNew.EndLook();
             y += 42;
 
             var body = new Rect(Pad, y, w - 2 * Pad, Mathf.Max(120, h - y - Pad));
@@ -304,7 +346,8 @@ namespace CosmicShore.Editor.Froglet
                 case 0: DrawChanges(body); break;
                 case 1: DrawHistory(body); break;
                 case 2: DrawBranches(body); break;
-                default: DrawChecks(body); break;
+                case TabChecks: DrawChecks(body); break;
+                default: DrawWhatsNew(body); break;
             }
 
             if (_deferred != null && Event.current.type == EventType.Repaint)
@@ -414,6 +457,17 @@ namespace CosmicShore.Editor.Froglet
             if (FrogletSeaTheme.Button(new Rect(r.xMax - 38, r.y + 8, 28, 22), "×", FrogletSeaTheme.ButtonKind.Quiet, true, "Dismiss"))
                 _deferred = () => SetStatus(string.Empty, false);
             return r.yMax + 12;
+        }
+
+        // ── What's New ───────────────────────────────────────────────────────────
+
+        void DrawWhatsNew(Rect body)
+        {
+            // On bleeding-edge itself, pulling brings the changes in; on any other branch, merging bleeding-edge does.
+            var onBase = _branch == FrogletSourceControl.BaseBranch;
+            _whatsNew.Draw(body, onBase ? "Pull" : "Update from bleeding-edge",
+                !_busy && (!onBase || _upstream != null),
+                () => _deferred = onBase ? DoPull : DoUpdateFromBase);
         }
 
         // ── Changes ──────────────────────────────────────────────────────────────
@@ -1013,7 +1067,7 @@ namespace CosmicShore.Editor.Froglet
         {
             if (EditorUtility.scriptCompilationFailed)
             {
-                _tab = 3;
+                _tab = TabChecks;
                 SetStatus("The project has compile errors; fix them before you push.", true);
                 return;
             }
@@ -1061,7 +1115,7 @@ namespace CosmicShore.Editor.Froglet
                     _reportFor = what;
                     if (report == null)
                     {
-                        _tab = 3;
+                        _tab = TabChecks;
                         SetStatus("The push checks did not run: " + error, true);
                         then?.Invoke(false);
                         return;
@@ -1076,7 +1130,7 @@ namespace CosmicShore.Editor.Froglet
                     }
                     if (blocks.Count > 0)
                     {
-                        _tab = 3;
+                        _tab = TabChecks;
                         SetStatus($"Stopped: {blocks[0].title}. See the Checks tab.", true);
                         then(false);
                         return;
@@ -1089,7 +1143,7 @@ namespace CosmicShore.Editor.Froglet
                                                                         "Go on anyway", "Cancel", "Show me");
                         if (choice != 0)
                         {
-                            if (choice == 2) _tab = 3;
+                            if (choice == 2) _tab = TabChecks;
                             SetStatus("Cancelled: " + warns.Count + " warning(s) to look at in the Checks tab.", false);
                             then(false);
                             return;
@@ -1104,7 +1158,7 @@ namespace CosmicShore.Editor.Froglet
         {
             _gateLines.Clear();
             _gateVerdict = null;
-            _tab = 3;
+            _tab = TabChecks;
             Run("Running the /ship gates", () =>
             {
                 var r = FrogletPython.RunScript(FrogletSourceControl.ShipGatesScript, new[] { "--no-refcompile" }, 30 * 60 * 1000,

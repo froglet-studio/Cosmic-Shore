@@ -122,7 +122,65 @@ namespace CosmicShore.Gameplay
             spindles.RemoveWhere(s => !s);
         }
 
-        void Awake() => CacheRenderers();
+        void Awake()
+        {
+            CacheRenderers();
+            _authoredChildCount = transform.childCount;
+            _authoredLocalScale = transform.localScale;
+            _authoredParentSpindle = parentSpindle;
+        }
+
+        // ── Pooling (SpindlePool) ────────────────────────────────────────────────────────────
+        // A limb SpindlePool issued goes back to it when it has evaporated, and is handed out again
+        // in the state a fresh clone is in before its Start.
+
+        /// <summary>The prefab this limb was cloned from by <see cref="SpindlePool"/>; 0 = not pooled.</summary>
+        internal int PoolPrefabId;
+        /// <summary>Set by the pool on a reused limb whose <see cref="Begin"/> has not run yet.</summary>
+        internal bool BeginPending;
+        int _authoredChildCount;
+        Vector3 _authoredLocalScale;
+        Spindle _authoredParentSpindle;
+        bool[] _authoredEnabled;
+
+        /// <summary>Nothing hangs under this limb that its prefab does not have: no prism, no child
+        /// limb. Destroying such a limb takes nothing else with it, so it can be reused instead.</summary>
+        internal bool IsBareForPool => !retainSpindle && transform.childCount == _authoredChildCount;
+
+        /// <summary>Back to a fresh clone's state before Start. The limb is inactive and already
+        /// deregistered from its plant, its parent limb and the LOD.</summary>
+        internal void ResetForPool()
+        {
+            CancelFadeSettle();
+            CacheRenderers();
+            for (int i = 0; i < _renderers.Length; i++)
+            {
+                var partRenderer = _renderers[i];
+                if (!partRenderer) continue;
+                if (_phaseBaseMaterials[i]) partRenderer.sharedMaterial = _phaseBaseMaterials[i];
+                partRenderer.SetPropertyBlock(null);
+                partRenderer.enabled = _authoredEnabled[i];
+                _phaseVariants[i] = null;
+            }
+
+            transform.localScale = _authoredLocalScale;
+            healthBlocks.Clear();
+            spindles.Clear();
+            parentSpindle = _authoredParentSpindle;
+            LifeForm = null;
+            deregistered = false;
+            dying = false;
+            isPermanentlyWithered = false;
+            isolatedForOrderedWither = false;
+            _started = false;
+            _swayPhaseResolved = false;
+            _fadeActive = false;
+            BeginPending = false;
+            _lean = 0;
+            _glow = 0;
+            _leanKey = 0;
+            _leanTarget = default;
+        }
 
         /// <summary>
         /// Flattens <see cref="RenderedObject"/> + <see cref="additionalRenderedObjects"/> into
@@ -163,6 +221,9 @@ namespace CosmicShore.Gameplay
 
             _phaseBaseMaterials = new Material[_renderers.Length];
             _phaseVariants = new Material[_renderers.Length];
+            _authoredEnabled = new bool[_renderers.Length];
+            for (int i = 0; i < _renderers.Length; i++)
+                _authoredEnabled[i] = _renderers[i] && _renderers[i].enabled;
         }
 
         /// <summary>
@@ -211,9 +272,15 @@ namespace CosmicShore.Gameplay
             CancelFadeSettle();
         }
 
-        void Start()
+        void Start() => Begin();
+
+        /// <summary>The limb's Start work: its sway phase and material, the condense fade, its links
+        /// to its plant and parent limb, and the LOD. Unity runs it once for a clone;
+        /// <see cref="SpindlePool"/> runs it again for each reuse, at the same point in the frame.</summary>
+        internal void Begin()
         {
-            if (isPermanentlyWithered)
+            BeginPending = false;
+            if (_started || isPermanentlyWithered)
                 return;
 
             // Before the guard, not after: CacheRenderers is what resolves an unauthored
@@ -467,6 +534,16 @@ namespace CosmicShore.Gameplay
             frequency = mat.HasProperty(SwayFrequencyID) ? mat.GetFloat(SwayFrequencyID) : 0f;
             phase = _swayPhase;
             return true;
+        }
+
+        /// <summary>The per-spindle phase this limb's material variant carries (<c>_Phase</c>), whatever sway the
+        /// material authors: what anything riding a wave the SHADER computes must share (a grown body's prisms ride
+        /// <c>SpindleGrownSway</c>, which <see cref="TryGetSwayConstants"/> does not describe). False until Start has
+        /// resolved the bucket.</summary>
+        internal bool TryGetSwayPhase(out float phase)
+        {
+            phase = _swayPhase;
+            return _swayPhaseResolved;
         }
 
         public void AddHealthBlock(HealthPrism healthPrism)
@@ -752,7 +829,7 @@ namespace CosmicShore.Gameplay
 
             if (retainSpindle)
                 gameObject.SetActive(false);
-            else
+            else if (!SpindlePool.TryRelease(this))
                 Destroy(gameObject);
         }
 
@@ -796,16 +873,30 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>
+        /// True when this limb is going with its whole world: its scene is unloading, or its plant was retired with
+        /// its world (a scene exit's drain behind the splash, a struck Arkway cell: <see cref="LifeForm.RetireWithWorld"/>).
+        /// Nothing in that world dies and none of it is drawn again, so the limb takes the unload's short way out:
+        /// no renderer restore, no word to its parent or its plant. Before this a limb destroyed by the exit drain ran
+        /// the whole death path while the unload skipped it: 16 us a limb in OnDestroy and 5.6 us in OnDisable, which
+        /// with Bloomrush's 130,000 limbs was 2.9 s of the 4.8 s drain (built player, 2026-12-01). The plant's own
+        /// flag is read first: it is a managed bool, and it stays readable after the plant's object is destroyed.
+        /// </summary>
+        bool GoingWithWorld => ((object)LifeForm != null && LifeForm.IsRetiringWithWorld) || !gameObject.scene.isLoaded;
+
         void OnDisable()
         {
+            bool goingWithWorld = GoingWithWorld;
+
             // Before anything else: whatever happens next to this limb, its renderers are its own
-            // again (a pooled or deactivated limb must come back as the authored braid).
-            UnregisterLod(restore: gameObject.scene.isLoaded);
+            // again (a pooled or deactivated limb must come back as the authored braid). A limb going
+            // with its world is never drawn again, so it only leaves the LOD's books.
+            UnregisterLod(restore: !goingWithWorld);
 
             if (deregistered) return;
 
-            // only deregister if we are truly gone (dying/perma-wither) or being unloaded
-            if (!dying && !isPermanentlyWithered && gameObject.scene.isLoaded) return;
+            // only deregister if we are truly gone (dying/perma-wither) or going with the world
+            if (!dying && !isPermanentlyWithered && !goingWithWorld) return;
 
             deregistered = true;
 
@@ -816,7 +907,8 @@ namespace CosmicShore.Gameplay
             // called at all - it evaporated the parent (re-spawning [PrismTimerManager]) and
             // killed the LifeForm (its structure exploding into a fresh [PrismDebris]), both
             // leaked into the closing scene.
-            bool sceneUnloading = !gameObject.scene.isLoaded;
+            // A world retired as a whole (GoingWithWorld) is the same case with the scene still loaded.
+            bool sceneUnloading = goingWithWorld;
 
             if (parentSpindle)
             {

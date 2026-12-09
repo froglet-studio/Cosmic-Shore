@@ -27,6 +27,11 @@ namespace CosmicShore.ScriptableObjects
         public const string ResourcePath = "ReplayConfig";
 
         [Header("Auto record")]
+        [Tooltip("The master switch: off, no match records itself, whatever the fields below say, so a match pays " +
+                 "nothing for replays. Off for now, for performance (Yash, 2026-12-02); tick it (or make the code " +
+                 "default true) to bring recording back. Replays already saved can still be watched.")]
+        [SerializeField] bool recordMatches = false;
+
         [Tooltip("Every match of every mode records itself from Go to the end of the turn, on every peer that " +
                  "plays it (Yash, 2026-10-26: \"any game mode I play, it should be automatically recorded\"). " +
                  "The menu's freestyle (the lava lamp) is never a match and never records. Untick to record only " +
@@ -115,6 +120,16 @@ namespace CosmicShore.ScriptableObjects
                  "Empty uses a lit material built at runtime.")]
         [SerializeField] Material worldPrismMaterial;
 
+        [Header("The actors")]
+        [Tooltip("Record where every crystal, plant, creature and cytoplasm shard stands beside the vessels, so a " +
+                 "replay puts each one where it was in the match instead of where this run's dice put it " +
+                 "(Docs/REPLAYS.md §6.4).")]
+        [SerializeField] bool recordActors = true;
+
+        [Tooltip("An actor that moves this far between two samples jumped (a crystal respawning): the replay snaps " +
+                 "it there instead of gliding.")]
+        [SerializeField, Range(1f, 100f)] float actorJumpDistance = 8f;
+
         [Header("Watching: the camera")]
         [Tooltip("The camera a replay opens on. Free is the Theater's free-flying camera (sticks / WASD, the Third " +
                  "Eye's way of watching), seeded from the orbit framing so the race is in shot.")]
@@ -122,6 +137,16 @@ namespace CosmicShore.ScriptableObjects
 
         public TheaterShot StartShot => startShot;
         public bool RecordWorld => recordWorld;
+        public bool RecordActors => recordActors;
+        public float ActorJumpDistance => actorJumpDistance;
+
+        /// <summary>An actor recorder set up from these settings.</summary>
+        public TheaterActorRecorder NewActorRecorder()
+        {
+            var thin = TheaterActorThinning.Default;
+            thin.JumpDistance = actorJumpDistance;
+            return new TheaterActorRecorder(thin);
+        }
         public Material WorldPrismMaterial => worldPrismMaterial;
 
         /// <summary>A world recorder set up from these settings.</summary>
@@ -146,13 +171,14 @@ namespace CosmicShore.ScriptableObjects
         public int ListedReplays => listedReplays;
         public int CloudIndexSize => cloudIndexSize;
 
-        /// <summary>Whether a match of <paramref name="mode"/> records itself.</summary>
         /// <summary>
         /// Whether a match of <paramref name="mode"/> in <paramref name="sceneName"/> records itself. Never in
-        /// <paramref name="menuSceneName"/>: the menu's freestyle (the lava lamp) is not a match.
+        /// <paramref name="menuSceneName"/>: the menu's freestyle (the lava lamp) is not a match. Never at all
+        /// while the master switch (Record Matches) is off.
         /// </summary>
         public bool ShouldAutoRecord(GameModes mode, string sceneName, string menuSceneName)
         {
+            if (!recordMatches) return false;
             if (!string.IsNullOrEmpty(menuSceneName) && sceneName == menuSceneName) return false;
             if (neverRecordModes != null && neverRecordModes.Contains(mode)) return false;
             return recordEveryMode || (autoRecordModes != null && autoRecordModes.Contains(mode));

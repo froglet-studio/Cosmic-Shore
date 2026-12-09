@@ -16,6 +16,14 @@ This script owns Menu_Main's side of that:
                        the scene's own objects here, SettingsModal's prefab root here, and Codex, Port, Replays, Credits
                        and the hub window strip in their own generators (they re-emit their roots).
 
+And the boot's side (Shombith, 2026-12-01: the intro scenes follow how the phone is held). ScreenOrientationPolicy lets
+the boot turn upright until the menu takes over, so the two boot canvases lay themselves out upright too:
+    the splash         Bootstrap.unity's "Canvas - Splash Screen" (the cover that stays up over every load)
+    the sign-in scene  Authentication.unity's "Canvas"
+each gets an AdaptiveCanvasScaler with the same upright layout as the menu (1080 x 1920 matched to the width). Their
+content was already built to fit a narrow screen (the poster's PosterFit, centred windows, a stretched readout), so they
+need no poses. No glide: the turn there is the OS's own, and the splash never turns (the loading hold).
+
 Each component is removed and re-added every run, so a re-run is a no-op (--check). The owning generators' --check stays
 clean: they patch, they do not re-emit these objects.
 
@@ -47,6 +55,10 @@ GLIDE_HOLD_FRAMES = 2
 GLIDE_SECONDS = 0.35
 PORTRAIT_REFERENCE = (1080, 1920)
 
+# The boot's canvases (scene, the canvas root's name): an upright layout, no poses, no glide.
+BOOT_CANVASES = [("Assets/_Scenes/Bootstrap.unity", "Canvas - Splash Screen"),
+                 ("Assets/_Scenes/Authentication.unity", "Canvas")]
+
 # Screens and windows with no upright pose yet: their PC layout fitted to the width. Home, Arcade, Configure (with the
 # Arena and Maelstrom configure windows, the same views) and Hangar are posed by their own generators (Rev 63 B).
 SCENE_FALLBACK = ["ArkScreen", "PortScreen", "ProfileScreen", "MissionScreenModal", "ToyboxScreenModal",
@@ -65,9 +77,9 @@ SCENE_POSED = {"NavBar": K.rect((0, 1), (1, 1), (0, -TOPNAV.BAND_H / 2), (0, TOP
 PREFAB_FALLBACK = ["Assets/_Prefabs/UI Elements/Panels/SettingsModal.prefab"]
 
 
-def unique_go(p, name):
+def unique_go(p, name, label="Menu_Main"):
     gos = [f for f, d in p.sc.docs.items() if d.startswith("--- !u!1 ") and f"  m_Name: {name}\n" in d]
-    assert len(gos) == 1, f"Menu_Main: expected one {name!r}, found {len(gos)}"
+    assert len(gos) == 1, f"{label}: expected one {name!r}, found {len(gos)}"
     return gos[0]
 
 
@@ -120,6 +132,31 @@ def glide(p, label, direct_children=False):
     p.add_comp(go, "orientationGlide", 114, lambda ctx, g: K.mono(
         g, GLIDE_GUID, f"  group: {{fileID: {group}}}\n  holdFrames: {GLIDE_HOLD_FRAMES}\n  glideSeconds: {GLIDE_SECONDS}\n"
                        f"  ease: 1\n  glideDirectChildren: {1 if direct_children else 0}\n"))
+
+
+def boot_scaler(go):
+    return K.mono(go, SCALER_GUID,
+                  "  referenceAspect: 1.7777778\n  blendRange: 0.15\n  safeZone: {fileID: 0}\n"
+                  "  safeZoneMaxAspect: 1.7777778\n  hasPortraitLayout: 1\n"
+                  "  portraitReferenceResolution: {x: %d, y: %d}\n" % PORTRAIT_REFERENCE)
+
+
+def boot_text(text_, scene, canvas):
+    """An upright layout on a boot canvas (re-added every run)."""
+    label = os.path.basename(scene)
+    p = Patch(text_, f"{label}/Portrait")
+    go = unique_go(p, canvas, label)
+    assert re.search(r"m_UiScaleMode: 1\n", "".join(d for f, d in p.sc.docs.items() if f"  m_GameObject: {{fileID: {go}}}\n" in d)), \
+        f"{label}: {canvas!r} is not a Scale With Screen Size canvas (the upright layout needs one)"
+    others = [f for f, d in p.sc.docs.items() if d.startswith("--- !u!114 ") and f"guid: {SCALER_GUID}, type: 3}}" in d
+              and f != str(p.ctx.fid(f"{go}#bootScaler"))]
+    assert not others, f"{label}: an AdaptiveCanvasScaler is already there"
+    p.remove_comp(go, str(p.ctx.fid(f"{go}#bootScaler")))
+    p.add_comp(go, "bootScaler", 114, lambda ctx, g: boot_scaler(g))
+    out = p.text()
+    assert out.count(f"guid: {SCALER_GUID}, type: 3}}") == 1 and "  hasPortraitLayout: 1\n" in out, \
+        f"{label}: the boot canvas has no upright layout"
+    return out
 
 
 def game_canvas_text(text_):
@@ -180,6 +217,9 @@ def main():
     for pf in PREFAB_FALLBACK:
         b = open(os.path.join(REPO, pf), encoding="utf-8").read()
         outs[pf] = (b, prefab_text(pf))
+    for scene, canvas in BOOT_CANVASES:
+        b = open(os.path.join(REPO, scene), encoding="utf-8").read()
+        outs[scene] = (b, boot_text(b, scene, canvas))
     drifted = [k for k, (b, o) in outs.items() if b != o]
     if args.check:
         for k in drifted:

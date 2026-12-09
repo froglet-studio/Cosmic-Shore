@@ -27,6 +27,10 @@ namespace CosmicShore.Utility
         const float REFRESH_SECONDS = 0.5f;
 
         static MultiplayerDebugOverlay _instance;
+        static bool s_showRequested;
+
+        /// <summary>Shows the overlay on its next frame, as Ctrl+Shift+M would (the editor's test-purpose picker).</summary>
+        public static void RequestShow() => s_showRequested = true;
 
         bool    _visible;
         float   _nextRefresh;
@@ -47,6 +51,11 @@ namespace CosmicShore.Utility
 
         void Update()
         {
+            if (s_showRequested)
+            {
+                s_showRequested = false;
+                _visible = true;
+            }
             var kb = Keyboard.current;
             if (kb != null && kb.mKey.wasPressedThisFrame &&
                 (kb.leftCtrlKey.isPressed || kb.rightCtrlKey.isPressed) &&

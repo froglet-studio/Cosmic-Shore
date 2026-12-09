@@ -1,6 +1,8 @@
 using System;
 using CosmicShore.Core;
 using TMPro;
+using CosmicShore.Gameplay;
+using CosmicShore.ScriptableObjects;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -102,6 +104,16 @@ namespace CosmicShore.UI
         [SerializeField] string autoSigningInLine = "Signing in with {provider}...";
         [Tooltip("The CHOOSE face's note when the silent provider could not sign you in.")]
         [SerializeField] string silentUnavailableLine = "{provider} is not running. Start {provider} to sign in with it, or pick a way below.";
+        [Tooltip("Toast when a LOCKED provider button (not switched on in this build) is pressed. Empty shows nothing.")]
+        [SerializeField] string lockedToast = "{provider} sign-in is not available yet. Play as a guest for now.";
+        [Tooltip("The TEMPORARY username and password button's label ({provider} is PasswordSignInConfig's name). The " +
+                 "button is a copy of Play as guest made at runtime, shown above the \"or\" rule while the option is on.")]
+        [SerializeField] string passwordButtonLabel = "Sign in with {provider}";
+
+        [Header("Locked providers")]
+        [Tooltip("Opacity of a provider button this build cannot use yet (SignInProvidersSO's locked buttons).")]
+        [Range(0f, 1f)]
+        [SerializeField] float lockedAlpha = 0.45f;
 
         /// <summary>A provider button, Try again or Open again was pressed.</summary>
         public event Action<SignInProvider> ProviderChosen;
@@ -111,6 +123,7 @@ namespace CosmicShore.UI
         public event Action GuestRequested;
 
         IPlatformSignIn _service;
+        RectTransform _passwordRow;
         SignInProvider _shown;
         bool _primaryRetries;
 
@@ -122,9 +135,10 @@ namespace CosmicShore.UI
             {
                 if (!p.button) continue;
                 var provider = p.provider;
-                p.button.onClick.AddListener(() => ProviderChosen?.Invoke(provider));
+                p.button.onClick.AddListener(() => OnProviderPressed(provider));
                 var face = providers ? providers.ButtonFor(provider) : null;
                 if (p.mark && face) p.mark.sprite = face;
+                ColorGrade.KeepAsAuthored(p.mark);   // the provider's own artwork: its brand fixes its colours
             }
             if (primaryButton) primaryButton.onClick.AddListener(OnPrimary);
             if (secondaryButton) secondaryButton.onClick.AddListener(OnSecondary);
@@ -133,6 +147,26 @@ namespace CosmicShore.UI
         }
 
         public void Bind(IPlatformSignIn service) => _service = service;
+
+        bool IsUsable(SignInProvider provider) => _service != null && _service.IsAvailable(provider);
+
+        /// <summary>A usable provider starts its sign-in; a locked one only says it is not available yet.</summary>
+        void OnProviderPressed(SignInProvider provider)
+        {
+            if (IsUsable(provider))
+            {
+                ProviderChosen?.Invoke(provider);
+                return;
+            }
+            var line = TemplateText.Fill(lockedToast, "provider", NameOf(provider));
+            if (!string.IsNullOrEmpty(line)) ToastNotificationAPI.Show(line, ToastKind.Refusal);
+        }
+
+        void ShowLocked(Button button, bool locked)
+        {
+            if (!button.TryGetComponent(out CanvasGroup group)) group = button.gameObject.AddComponent<CanvasGroup>();
+            group.alpha = locked ? lockedAlpha : 1f;
+        }
 
         /// <summary>The platform's silent provider when this build can use it, else None.</summary>
         public SignInProvider SilentProvider
@@ -149,13 +183,35 @@ namespace CosmicShore.UI
             SignInProvider.Steam => steamName,
             SignInProvider.Google => googleName,
             SignInProvider.Apple => appleName,
+            SignInProvider.UsernamePassword => PasswordSignInConfigSO.LoadOrDefault().ProviderName,
             _ => string.Empty,
         };
 
+        /// <summary>The TEMPORARY username and password button: a copy of Play as guest (same kit button, its "saved on
+        /// this device" line hidden), made the first time the option shows. Null without a guest row to copy.</summary>
+        RectTransform PasswordRow()
+        {
+            if (_passwordRow || !guestRow) return _passwordRow;
+            var go = Instantiate(guestRow.gameObject, guestRow.parent, false);
+            go.name = "UsernamePasswordButton";
+            _passwordRow = (RectTransform)go.transform;
+            var sub = _passwordRow.Find("Sub");
+            if (sub) sub.gameObject.SetActive(false);
+            var label = _passwordRow.Find("Label");
+            if (label && label.TryGetComponent(out TMP_Text text))
+                text.text = TemplateText.Fill(passwordButtonLabel, "provider", NameOf(SignInProvider.UsernamePassword));
+            if (go.TryGetComponent(out Button button))
+            {
+                button.onClick.RemoveAllListeners();
+                button.onClick.AddListener(() => OnProviderPressed(SignInProvider.UsernamePassword));
+            }
+            return _passwordRow;
+        }
+
         // ── CHOOSE ──────────────────────────────────────────────
 
-        /// <summary>Shows the chooser and returns the control the pad should land on (the first provider, else
-        /// <paramref name="fallback"/>, the guest button).</summary>
+        /// <summary>Shows the chooser and returns the control the pad should land on (the username sign-in while it is
+        /// on, else the first usable provider, else <paramref name="fallback"/>, the guest button).</summary>
         public GameObject ShowChoose(GameObject fallback)
         {
             SetFace(chooseGroup);
@@ -175,6 +231,22 @@ namespace CosmicShore.UI
                     y = Place(silentNoteRow, y);
                 }
             }
+            // The temporary username and password sign-in, ABOVE the platform's providers while it is switched on, and
+            // the control the pad lands on: it is the one way in that works until the providers are switched on
+            // (Shombith, 2026-12-02: "sign in with username should stay at the top, and it should be highlighted").
+            bool password = IsUsable(SignInProvider.UsernamePassword);
+            var passwordRow = password ? PasswordRow() : _passwordRow;
+            if (passwordRow)
+            {
+                passwordRow.gameObject.SetActive(password);
+                if (password)
+                {
+                    passwordRow.SetSiblingIndex(sibling++);
+                    y = Place(passwordRow, y);
+                    first = passwordRow.gameObject;
+                }
+            }
+            bool anyShown = first;
             if (order != null)
             {
                 foreach (var provider in order)
@@ -183,9 +255,12 @@ namespace CosmicShore.UI
                     if (!b.button || !providers.Shows(provider, _service)) continue;
                     var rt = (RectTransform)b.button.transform;
                     b.button.gameObject.SetActive(true);
+                    ShowLocked(b.button, !IsUsable(provider));
                     rt.SetSiblingIndex(sibling++);
                     y = Place(rt, y);
-                    if (!first) first = b.button.gameObject;
+                    anyShown = true;
+                    // A locked provider only toasts, so the pad never lands on one.
+                    if (!first && IsUsable(provider)) first = b.button.gameObject;
                 }
             }
             foreach (var b in providerButtons)
@@ -194,8 +269,8 @@ namespace CosmicShore.UI
 
             if (orRule)
             {
-                orRule.gameObject.SetActive(first);
-                if (first) y = Place(orRule, y);
+                orRule.gameObject.SetActive(anyShown);
+                if (anyShown) y = Place(orRule, y);
             }
             // Play as guest shows on every platform, Steam builds included (the owner, 2026-10-18).
             if (guestRow) y = Place(guestRow, y);
@@ -263,6 +338,7 @@ namespace CosmicShore.UI
             {
                 autoMark.sprite = mark;
                 autoMark.enabled = mark;
+                ColorGrade.KeepAsAuthored(autoMark);   // the provider's own mark: its brand fixes its colours
             }
             Set(autoName, accountName);
             Set(autoCaption, TemplateText.Fill(autoCaptionLine, "provider", n));

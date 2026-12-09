@@ -17,9 +17,8 @@ What it checks, and where each number comes from:
   amoebius  the game's own ProfilerMarkers measured in Amoebius with no Unity (Port/tools/
             amoebius_markers_run.py): allocations per marker repeat to ~1% between identical runs, so a
             KB/frame rise is a regression the same day; milliseconds there are .NET's and only WATCHED.
-  sweep     gates + collect (+ --amoebius) -> the generated block of Docs/Reports/PERFORMANCE.md, a JSON
-            board, and (with --tasks) one Froglet Tasks ticket per NEW regression
-            (team_tasks.py add; run it only when the person asked for the tickets).
+  sweep     gates + collect (+ --amoebius) -> the generated block of Docs/Reports/PERFORMANCE.md and a JSON
+            board.
 
 Baselines live in Docs/perf/baselines.json (Unity captures, per scene|label) and
 Docs/perf/amoebius_baselines.json (per mode); the first VALID measurement of a key becomes its baseline
@@ -28,8 +27,9 @@ Docs/perf/amoebius_baselines.json (per mode); the first VALID measurement of a k
     python3 Tools/Build/perf_hunt.py gates
     python3 Tools/Build/perf_hunt.py collect [--local DIR] [--out board.json]
     python3 Tools/Build/perf_hunt.py compare capture.json [--adopt]
+    python3 Tools/Build/perf_hunt.py trend [--scene Menu_Main] [--days 14] [--shared]   # a hand test vs the one before
     python3 Tools/Build/perf_hunt.py amoebius [--modes SkimRace:2:3,...] [--frames 1800] [--adopt] [--no-build]
-    python3 Tools/Build/perf_hunt.py sweep [--amoebius] [--tasks] [--strict] [--write]
+    python3 Tools/Build/perf_hunt.py sweep [--amoebius] [--strict] [--write]
     python3 Tools/Build/perf_hunt.py --self-test
 
 Exit codes: 0 clean, 2 a regression was found (sweep --strict, gates, amoebius), 1 a tool error.
@@ -394,23 +394,49 @@ def collect_captures(local_dir=None):
     found.extend(blobs.values())
     embedded = [((c["bundle"].get("diag") or {}).get("scene"), (c["bundle"].get("diag") or {}).get("label"), (c["bundle"].get("diag") or {}).get("timestamp")) for c in found]
     found.extend(pair_loose(list(loose.values()), embedded))
-    if local_dir and os.path.isdir(local_dir):
-        local_loose = []
-        for name in sorted(os.listdir(local_dir)):
-            if not name.endswith(".json"):
-                continue
-            b = load_json(os.path.join(local_dir, name), None)
-            if name.startswith("capture_") and b and b.get("kind") == "perf-capture":
-                found.append({"bundle": b, "user": "local", "name": name, "path": os.path.join(local_dir, name), "branches": []})
-            elif name.startswith(("diag_", "prof_")) and b:
-                local_loose.append({"doc": b, "user": "local", "name": name, "path": os.path.join(local_dir, name), "branches": []})
-        embedded = [((c["bundle"].get("diag") or {}).get("scene"), (c["bundle"].get("diag") or {}).get("label"), (c["bundle"].get("diag") or {}).get("timestamp")) for c in found]
-        found.extend(pair_loose(local_loose, embedded))
+    found.extend(collect_local(local_dir, found))
     found.sort(key=lambda c: c["bundle"].get("timestamp") or "")
     return found
 
 
+def collect_local(local_dir, already=()):
+    """A local CosmicShore Diagnostics folder's capture bundles and loose diag_/prof_ pairs (a diag a bundle in
+    `already` or in the folder embeds is skipped)."""
+    out = []
+    if not local_dir or not os.path.isdir(local_dir):
+        return out
+    local_loose = []
+    for name in sorted(os.listdir(local_dir)):
+        if not name.endswith(".json"):
+            continue
+        b = load_json(os.path.join(local_dir, name), None)
+        if name.startswith("capture_") and b and b.get("kind") == "perf-capture":
+            out.append({"bundle": b, "user": "local", "name": name, "path": os.path.join(local_dir, name), "branches": []})
+        elif name.startswith(("diag_", "prof_")) and b:
+            local_loose.append({"doc": b, "user": "local", "name": name, "path": os.path.join(local_dir, name), "branches": []})
+    embedded = [((c["bundle"].get("diag") or {}).get("scene"), (c["bundle"].get("diag") or {}).get("label"), (c["bundle"].get("diag") or {}).get("timestamp"))
+                for c in list(already) + out]
+    out.extend(pair_loose(local_loose, embedded))
+    return out
+
+
+def _windows_documents():
+    """The real Documents folder on Windows, which OneDrive moves (C:/Users/<me>/OneDrive/Documents): the game writes
+    there (Environment.SpecialFolder.MyDocuments), and ~/Documents does not exist then, so the local records were
+    never found (2026-12-03)."""
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders") as k:
+            value, _ = winreg.QueryValueEx(k, "Personal")
+        return os.path.expandvars(value)
+    except (ImportError, OSError):
+        return None
+
+
 def default_local_dir():
+    for base in (_windows_documents(), os.path.expanduser("~/OneDrive/Documents")):
+        if base and os.path.isdir(os.path.join(base, "CosmicShore Diagnostics")):
+            return os.path.join(base, "CosmicShore Diagnostics")
     for base in (os.path.expanduser("~/Documents"), os.path.expanduser("~/.local/share")):
         if not os.path.isdir(base):
             continue
@@ -456,6 +482,119 @@ def cmd_compare(args):
     save_json(BASELINES, baselines)
     print(json.dumps(v, indent=2))
     return 2 if v["regressions"] else 0
+
+
+# ------------------------------------------------------------------ trend
+
+# Yash, 2026-12-03: "when I test in playing in editor / build, you get recorded data ... and their comparison of
+# improvement with previous tests". The baseline judgement above refuses a Debug record and keeps one number per key;
+# a person testing by hand wants each record against the one before it of the SAME kind, Debug ones included.
+TREND_COLUMNS = (("fps", "fps", "{:6.1f}", 1), ("cpu", "cpu ms", "{:6.1f}", -1), ("gpu", "gpu ms", "{:6.1f}", -1),
+                 ("p95", "p95 ms", "{:6.1f}", -1), ("worst", "worst", "{:5.0f}", -1))
+TREND_NOISE = 0.10      # a frame-time change under 10 % between two hand tests is noise (Docs/PERFORMANCE_OPTIMIZATION.md §4)
+FRAME_BUDGET_MS = 10.0  # 100 fps, Yash's bar for the lava lamp, the arena games and multiplayer (2026-12-02)
+
+
+def trend_series(c):
+    """Records are only compared within one series: the same person, scene, label (which carries the stage and
+    -debug / -build), vessel, runtime and code optimization, and GPU."""
+    b = c["bundle"]
+    f = pcr.frame(b)
+    env = (b.get("diag") or {}).get("environment") or {}
+    return (c["user"], f["scene"] or "?", f["label"] or "?", env.get("vessel") or "?",
+            f"{env.get('runtime') or '?'} {env.get('codeOptimization') or '?'}", env.get("gpu") or "?")
+
+
+def trend_row(c):
+    b = c["bundle"]
+    d = b.get("diag") or {}
+    env = d.get("environment") or {}
+    f = pcr.frame(b)
+    machine = d.get("machine") or {}
+    cap = d.get("frameCapTarget")
+    return {"when": str(b.get("timestamp") or d.get("timestamp") or ""), "fps": f["fps"], "cpu": f["cpuBusy"], "gpu": f["gpu"],
+            "p95": f["p95"], "worst": f["max"], "held": sum(1 for s in d.get("spikes") or [] if s.get("held") == "game"),
+            "commit": env.get("commit") or b.get("gitCommitHash") or "", "others": machine.get("otherCpuPct"),
+            "cap": cap if (d.get("frameCapVSync") or cap not in (0, -1, None)) else None, "focused": env.get("focused"),
+            "name": c["name"]}
+
+
+def trend_change(old, new):
+    """'better' / 'worse' per column beyond the noise, as one short string."""
+    out = []
+    for key, title, _, sign in TREND_COLUMNS:
+        a, b = old.get(key), new.get(key)
+        if not a or b is None:
+            continue
+        ch = (b - a) / a
+        if abs(ch) >= TREND_NOISE:
+            out.append(f"{title.split()[0]} {'better' if ch * sign > 0 else 'WORSE'} {ch * 100:+.0f}%")
+    return ", ".join(out) or "same (within noise)"
+
+
+def trend_budget(row):
+    busy = max(v for v in (row.get("cpu"), row.get("gpu"), 0.0) if v is not None)
+    if not busy:
+        return ""
+    return (f"frame work {busy:.1f} ms of the {FRAME_BUDGET_MS:.0f} ms 100 fps allows: "
+            + ("fits" if busy <= FRAME_BUDGET_MS else f"{busy - FRAME_BUDGET_MS:.1f} ms over"))
+
+
+def _age_days(when):
+    try:
+        t = datetime.datetime.strptime(when[:19], "%Y-%m-%d %H:%M:%S")
+    except ValueError:
+        return None
+    return (datetime.datetime.now() - t).total_seconds() / 86400
+
+
+def cmd_trend(args):
+    local = args.local or default_local_dir()
+    records = collect_captures(local) if args.shared else collect_local(local)
+    seen, series = set(), {}
+    for c in sorted(records, key=lambda c: str(c["bundle"].get("timestamp") or "")):
+        row = trend_row(c)
+        f = pcr.frame(c["bundle"])
+        if args.scene and args.scene.lower() not in f"{f['scene']} {f['label']}".lower():
+            continue
+        age = _age_days(row["when"])
+        if age is not None and age > args.days:
+            continue
+        dedupe = (f["scene"], f["label"], row["when"], trend_series(c)[5])
+        if dedupe in seen:
+            continue
+        seen.add(dedupe)
+        series.setdefault(trend_series(c), []).append(row)
+    if not series:
+        print(f"no records in the last {args.days} day(s) in {local or 'no local CosmicShore Diagnostics folder'}"
+              + ("" if args.shared else " (--shared adds every bugledger branch)"))
+        return 0
+    for key in sorted(series, key=lambda k: series[k][-1]["when"]):
+        rows = series[key]
+        user, scene, label, vessel, runtime, gpu = key
+        print(f"\n== {scene} '{label}'  vessel {vessel}  {runtime}  {gpu}  ({user}, {len(rows)} record(s))")
+        print("   when                 " + " ".join(f"{t:>6}" for _, t, _, _ in TREND_COLUMNS) + "  held  others  commit    vs the one before")
+        shown = rows[-args.last:]
+        prev = rows[-len(shown) - 1] if len(rows) > len(shown) else None
+        for r in shown:
+            cols = " ".join((fmt.format(r[k]) if r.get(k) is not None else "     -") for k, _, fmt, _ in TREND_COLUMNS)
+            others = f"{r['others']:5.0f}%" if r.get("others") is not None else "     -"
+            notes = []
+            if r.get("cap"):
+                notes.append(f"capped at {r['cap']}")
+            if r.get("focused") is False:
+                notes.append("unfocused")
+            print(f"   {r['when']:<20} {cols}  {r['held']:4d}  {others}  {(r['commit'] or '-'):<8}  "
+                  + (trend_change(prev, r) if prev else "first") + (f"  [{', '.join(notes)}]" if notes else ""))
+            prev = r
+        last = rows[-1]
+        print(f"   latest vs first ({rows[0]['when']}): {trend_change(rows[0], last) if len(rows) > 1 else 'only one record'}")
+        print(f"   {trend_budget(last)}")
+        if runtime.endswith("Debug"):
+            print("   Debug code: C# runs ~5x slower, so compare these only with each other; Release gives the real frame.")
+        if (last.get("others") or 0) >= 100:
+            print(f"   other programs used {last['others']:.0f}% of a core during the latest record: its numbers are pessimistic.")
+    return 0
 
 
 # ------------------------------------------------------------------ amoebius
@@ -568,7 +707,7 @@ def cell(v):
     return str(v if v is not None else "-").replace("|", "\\|")
 
 
-def render_report(gates, gate_failures, board, amoebius, tasks_filed):
+def render_report(gates, gate_failures, board, amoebius):
     lines = [BEGIN, "", f"_Last sweep: {now_iso()} (`python3 Tools/Build/perf_hunt.py sweep`). Baselines: "
              "`Docs/perf/baselines.json` (editor captures), `Docs/perf/amoebius_baselines.json` (Amoebius markers)._", ""]
     lines.append(f"**Static gates:** {'all OK' if gate_failures == 0 else str(gate_failures) + ' FAILING'}")
@@ -604,9 +743,6 @@ def render_report(gates, gate_failures, board, amoebius, tasks_filed):
             for line in v.get("engineShim", []):
                 lines.append(f"  - engine shim, not the game (`Docs/perf/amoebius_known.json`): {line}")
         lines.append("")
-    if tasks_filed:
-        lines.append("**Team tasks filed this sweep:** " + ", ".join(tasks_filed))
-        lines.append("")
     lines.append(END)
     return "\n".join(lines) + "\n"
 
@@ -621,17 +757,6 @@ def write_report(block):
         text = text.rstrip("\n") + "\n\n" + block
     with open(REPORT, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
-
-
-def file_task(task, done_when, see):
-    # A ticket names nobody (Docs/TEAM.md rule 9); whoever owns the files finds it with who_works_where.py.
-    r = subprocess.run([PY,"Tools/Build/team_tasks.py", "add", "--area", "Performance", "--kind", "dev",
-                        "--task", task, "--done-when", done_when, "--see", see, "--by", "perf_hunt sweep",
-                        "--priority", "P2", "--dept", "developers", "--milestone", "M1",
-                        "--why", "a performance gate or a capture regressed; M1 needs every mode at speed on every platform"],
-                       cwd=REPO, capture_output=True, text=True)
-    m = re.search(r"T-\d{8}-[0-9a-f]{4}", r.stdout + r.stderr)
-    return m.group(0) if m else None
 
 
 def latest_per_machine(verdicts):
@@ -649,7 +774,7 @@ def latest_per_machine(verdicts):
 
 
 def gate_and_capture_regressions(gates, board):
-    """(key, task, done-when, see) for every red gate and every capture regression. The sweep files tasks from these;
+    """(key, task, done-when, see) for every red gate and every capture regression. The sweep reports these;
     a status refresh lists them too, so it never reports a capture regression as gone (it did until 2026-10-17)."""
     out = []
     for g in gates:
@@ -677,44 +802,25 @@ def cmd_sweep(args):
         runs = [r for r in runs if r.endswith(".json") and (load_json(r, {}) or {}).get("kind") == "amoebius-markers"]
         if runs:
             amoebius, _ = cmd_amoebius(argparse.Namespace(from_json=runs, adopt=False))
-    state = load_json(STATE, {})
-    filed = state.setdefault("filed", {})
-    tasks_filed = []
     regressions = gate_and_capture_regressions(gates, board)
     for v in (amoebius or []):
         for line in v["regressions"]:
             regressions.append((f"amoebius:{v['key']}:{line.split(' ')[0]}", f"Allocation regression in Amoebius {v['key']}: {line}",
                                 "perf_hunt.py amoebius reads within baseline for that marker", "Docs/Reports/PERFORMANCE.md"))
-    for key, task, done_when, see in regressions:
-        if args.tasks and key not in filed:
-            tid = file_task(task, done_when, see)
-            if tid:
-                filed[key] = {"task": tid, "filedUtc": now_iso()}
-                tasks_filed.append(tid)
-    save_json(STATE, state)
     save_json(STATUS, build_status(gates, board, amoebius, [r[1] for r in regressions]))
-    block = render_report(gates, gate_failures, board, amoebius, tasks_filed)
+    block = render_report(gates, gate_failures, board, amoebius)
     if args.write:
         write_report(block)
     print(block)
     if args.out:
         save_json(args.out, {"generatedUtc": now_iso(), "gates": gates, "captures": board["captures"] if board else [],
-                             "amoebius": amoebius, "regressions": [r[1] for r in regressions], "tasksFiled": tasks_filed})
+                             "amoebius": amoebius, "regressions": [r[1] for r in regressions]})
     n = len(regressions)
-    print(f"sweep: {n} regression(s)" + (f", {len(tasks_filed)} task(s) filed" if tasks_filed else ""))
+    print(f"sweep: {n} regression(s)")
     return 2 if (n and args.strict) else 0
 
 
 # ------------------------------------------------------------------ status (what the indicator and Claude read)
-
-def _open_tasks(area="Performance"):
-    try:
-        import team_tasks
-        tickets = team_tasks.open_tickets([area])
-    except Exception:  # noqa: BLE001 - a status read must never fail on the ticket store
-        return []
-    return [{"id": t.id, "kind": t.kind, "task": t.task[:160]} for t in tickets if t.state == "open"]
-
 
 def _bugs():
     """The Bug Ledger's count, read the way the board is: every origin/bugledger/<user> branch merged
@@ -750,7 +856,6 @@ def build_status(gates, board, amoebius, regressions):
     """One small JSON: what is green, what regressed, and the next steps in order. Written by every sweep."""
     baselines = load_json(BASELINES, {})
     have = {k.split("|")[1].lower() for k in baselines if "|" in k}
-    tasks = _open_tasks()
     bugs = _bugs()
     nxt = []
     for g in gates:
@@ -760,8 +865,7 @@ def build_status(gates, board, amoebius, regressions):
         nxt.append("Resolve: " + r)
     for label, title, _scene, _after, how in SCENARIOS:
         if label.lower() not in have:
-            tid = next((t["id"] for t in tasks if label.lower() in t["task"].lower() or title.lower() in t["task"].lower()), None)
-            nxt.append(f"Capture {title} in Release (no valid baseline yet): {how}" + (f" [{tid}]" if tid else ""))
+            nxt.append(f"Capture {title} in Release (no valid baseline yet): {how}")
     if bugs["open"]:
         nxt.append(f"{bugs['open']} open console bug(s) on the Bug Ledger: /bug-ledger fixes them (top: {bugs['top'][0]['title']})")
     caps = board["captures"] if board else []
@@ -776,7 +880,6 @@ def build_status(gates, board, amoebius, regressions):
                       "verdict": v["action"], "cpuBusyMs": v["summary"].get("cpuBusyMs"), "gcKB": v["summary"].get("gcKB")} for v in caps[-8:]],
         "amoebius": [{"key": v["key"], "verdict": v["action"], "topGameAllocators": v.get("top", [])} for v in (amoebius or [])],
         "bugs": bugs,
-        "openPerformanceTasks": tasks,
         "scenarios": [{"label": label, "title": title, "scene": scene, "afterSeconds": after, "owed": label.lower() not in have}
                       for label, title, scene, after, _how in SCENARIOS],
         "next": nxt,
@@ -912,14 +1015,13 @@ def self_test():
 
         block = render_report([{"gate": "x", "ok": True, "line": "fine"}], 0,
                               {"branchesScanned": 3, "captures": [dict(v if False else compare_capture(worse, base), user="ys", name="n", branches=[])]},
-                              [compare_amoebius(d3, ab)], ["T-1"])
+                              [compare_amoebius(d3, ab)])
         write_report(block); write_report(block)
         text = open(REPORT, encoding="utf-8").read()
-        assert text.count(BEGIN) == 1 and "REGRESSION" in text and "T-1" in text
+        assert text.count(BEGIN) == 1 and "REGRESSION" in text
         assert "Menu_Main\\|S2" in text and "26.00" in text, "table cells must escape pipes and round numbers"
-        global _open_tasks, _bugs
-        keep = (_open_tasks, _bugs)
-        _open_tasks = lambda area="Performance": [{"id": "T-1", "kind": "test", "task": "First editor performance capture, S2 Lattice ..."}]
+        global _bugs
+        keep = _bugs
         _bugs = lambda: {"open": 2, "validating": 0, "top": [{"id": "E-1", "state": "open", "title": "boom"}]}
         try:
             save_json(BASELINES, {"Menu_Main|S2": {"cpuBusyMs": 1}})
@@ -929,7 +1031,7 @@ def self_test():
             assert any("Skim Race I2" in n for n in st["next"]) and any("open console bug" in n for n in st["next"])
             assert "Next, in order:" in status_text(st)
         finally:
-            _open_tasks, _bugs = keep
+            _bugs = keep
         # The Bug Ledger count is the senders' branches merged, not the checked-out tree (2026-10-25: the tree
         # held 3 issues while the bugledger branches held 309), with the tree only as the unfetched fallback.
         import bug_ledger
@@ -960,6 +1062,23 @@ def self_test():
         assert len(paired) == 1 and paired[0]["bundle"]["prof"] is not None and paired[0]["bundle"]["prof"]["scene"] == "MinigameSkimRace", paired
         assert pair_loose(loose[:1])[0]["bundle"]["prof"] is None
         assert pair_loose(loose[:1], [("MinigameSkimRace", "S", "t")]) == [], "a diag a capture already embeds must not be paired twice"
+        # trend: a series is one vessel and one runtime; a change is named only beyond the noise, in the right direction.
+        dbg = json.loads(json.dumps(sample))
+        dbg["diag"]["environment"].update(codeOptimization="Debug", vessel="Meerkat", runtime="Editor")
+        sq = json.loads(json.dumps(dbg))
+        sq["diag"]["environment"]["vessel"] = "Squirrel"
+        rec = lambda b: {"bundle": b, "user": "local", "name": "n"}
+        assert trend_series(rec(dbg)) != trend_series(rec(sq)), "a Meerkat record must never be compared with a Squirrel one"
+        assert trend_series(rec(dbg)) != trend_series(rec(sample)), "a Debug record must never be compared with a Release one"
+        old, new = trend_row(rec(sample)), trend_row(rec(sample))
+        assert trend_change(old, new) == "same (within noise)"
+        new.update(fps=50.0, cpu=16.0)
+        ch = trend_change(old, new)
+        assert "fps better +25%" in ch and "cpu better -20%" in ch, ch
+        new.update(fps=30.0, cpu=19.5)
+        ch = trend_change(old, new)
+        assert "fps WORSE -25%" in ch and "cpu" not in ch, ch
+        assert "fits" in trend_budget({"cpu": 6.5, "gpu": 2.5}) and "over" in trend_budget({"cpu": 6.5, "gpu": 12.0})
     print("self-test ok")
 
 
@@ -975,6 +1094,13 @@ def main():
     p.add_argument("capture")
     p.add_argument("--adopt", action="store_true", help="make this capture the baseline (after a confirmed improvement)")
     p.add_argument("--user", default="local", help="whose machine took it (the bugledger/<user> name): baselines are per machine")
+    p = sub.add_parser("trend", help="each record of a hand test against the one before it of the same kind (scene, label, "
+                                     "vessel, Editor/build, Debug/Release, GPU), Debug ones included")
+    p.add_argument("--local", help="the CosmicShore Diagnostics folder (default: this machine's, OneDrive's Documents included)")
+    p.add_argument("--shared", action="store_true", help="also every record sent to a bugledger/<user> branch")
+    p.add_argument("--scene", help="only scenes or labels containing this text (Menu_Main, S2, Regatta, ...)")
+    p.add_argument("--days", type=float, default=14, help="records from the last N days (default 14)")
+    p.add_argument("--last", type=int, default=8, help="rows shown per series (default 8)")
     p = sub.add_parser("amoebius", help="run the Amoebius marker scenarios and compare allocations with their baseline")
     p.add_argument("--from-json", nargs="+", help="judge existing amoebius-markers run file(s) instead of running the engine")
     p.add_argument("--modes", default="SkimRace:2:3", help="Mode:intensity:players, comma separated")
@@ -984,14 +1110,13 @@ def main():
     p = sub.add_parser("status", help="the short status and next steps (reads Docs/perf/status.json; --refresh re-measures)")
     p.add_argument("--refresh", action="store_true")
     p.add_argument("--json", action="store_true")
-    p = sub.add_parser("sweep", help="gates + collect (+ --amoebius) -> Docs/Reports/PERFORMANCE.md and team tasks")
+    p = sub.add_parser("sweep", help="gates + collect (+ --amoebius) -> Docs/Reports/PERFORMANCE.md")
     p.add_argument("--amoebius", action="store_true")
     p.add_argument("--modes", default="SkimRace:2:3")
     p.add_argument("--frames", type=int, default=1800)
     p.add_argument("--no-build", action="store_true")
     p.add_argument("--no-collect", action="store_true")
     p.add_argument("--local")
-    p.add_argument("--tasks", action="store_true", help="file a team task per NEW regression")
     p.add_argument("--strict", action="store_true", help="exit 2 on any regression")
     p.add_argument("--write", action="store_true", help="refresh the generated block of Docs/Reports/PERFORMANCE.md")
     p.add_argument("--out", help="write the sweep as JSON")
@@ -1008,6 +1133,8 @@ def main():
         return
     if args.cmd == "compare":
         sys.exit(cmd_compare(args))
+    if args.cmd == "trend":
+        sys.exit(cmd_trend(args))
     if args.cmd == "amoebius":
         _, failed = cmd_amoebius(args)
         sys.exit(2 if failed else 0)

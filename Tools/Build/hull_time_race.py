@@ -143,7 +143,7 @@ def author(spec: dict):
     g.emit_asset(rule, g_rule, lib.header_for(GATE_RACE_SCORING_RULE_SO, f"{member}ScoringRule") +
                  "  metric: 9\n  golfRules: 1\n")
 
-    # 3. card - one hull in Vessels drives all three vessel clamps; 2/2 minimum: a race needs a rival.
+    # 3. card - one hull in Vessels drives all three vessel clamps; 2/2 minimum by default (a race needs a rival); a spec's min_players / max_players fix its seats.
     g.emit_asset(card, g_card, lib.header_for(lib.SCRIPT_GUIDS["SO_ArcadeGame"], f"ArcadeGame{member}") + f"""  Mode: {mid}
   IsMultiplayer: 1
   DisplayName: {spec['display']}
@@ -155,8 +155,8 @@ def author(spec: dict):
   SceneName: {scene_name}
   Vessels:
   - {{fileID: 11400000, guid: {vessel_guid}, type: 2}}
-  MinPlayersAllowed: 2
-  MaxPlayersAllowed: 4
+  MinPlayersAllowed: {spec.get('min_players', 2)}
+  MaxPlayersAllowed: {spec.get('max_players', 9)}
   MinDomainsAllowed: 2
   MaxDomainsAllowed: 3
   MinIntensity: 1
@@ -186,7 +186,13 @@ def author(spec: dict):
 
     extra = spec.get("extra_assets", [])
     # Their folders are the mode's own (new) folders, so they get minted metas like the mode's script folder.
-    extra_dirs = sorted({os.path.dirname(rel) for rel, _, _ in extra})
+    # A folder that already exists with its own (not minted) meta is the project's, not the mode's (Brittle Star Time's
+    # AI policy variant lives in Resources/AIBoostPolicies): it keeps its meta and is not re-minted.
+    def foreign_folder(d: str) -> bool:
+        meta = os.path.join(ROOT, d + ".meta")
+        return os.path.exists(meta) and guid(f"folder/{d}") not in read_or_empty(d + ".meta")
+    extra_dirs = sorted({os.path.dirname(rel) for rel, _, _ in extra} - {d for d in
+                        {os.path.dirname(rel) for rel, _, _ in extra} if foreign_folder(d)})
     for d in extra_dirs:
         g.folder_meta(d)
     for rel, g_extra, content in extra:
@@ -221,12 +227,23 @@ def author(spec: dict):
                for block in authored_blocks if block not in scene]
     g.emit_scene(scene_name, g_scene, scene)
 
-    # 5. preview - a card without one offers no Test Flight.
+    # 5. preview - a card without one offers no Test Flight. It previews the cells the SCENE runs:
+    # a mode with its own cell_configs used to be emitted with the Skim Race cell and an empty
+    # per-intensity list, so six Time cards (Breach, Decoy Run, Perch Run, Serpent Time, Slip Line,
+    # Thornline) showed another mode's world that never changed with the intensity row
+    # (author_preview_intensities.py --check holds the pair together).
+    # Read from the scene as emitted (its own cell_configs, or the donor's cells it inherited -
+    # Thornline, Breach and the other Thresher-cloned races pass none), so the two cannot disagree.
+    scene_cells = re.findall(r"^  CellConfigs:\n((?:  - \{[^\n]*\}\n)+)  cellTypeChoiceOptions: \d+\n", scene, re.M)
+    own_cells = (re.findall(r"guid: ([0-9a-f]{32})", scene_cells[0]) if len(scene_cells) == 1
+                 else spec.get("cell_configs") or [])
+    preview_cell = own_cells[0] if own_cells else PREVIEW_CELL
+    preview_by_intensity = ("\n" + "".join(f"  - {{fileID: 11400000, guid: {c}, type: 2}}\n" for c in own_cells)
+                            if len(own_cells) > 1 else " []\n")
     g.emit_asset(preview, g_preview, lib.header_for(lib.SCRIPT_GUIDS["ModePreviewDefinitionSO"], f"ModePreview_{member}") + f"""  Mode: {mid}
   Notes: '{spec['preview_notes']}'
-  PreviewCell: {{fileID: 11400000, guid: {PREVIEW_CELL}, type: 2}}
-  PreviewCellsByIntensity: []
-  StructurePrefab: {{fileID: 0}}
+  PreviewCell: {{fileID: 11400000, guid: {preview_cell}, type: 2}}
+  PreviewCellsByIntensity:{preview_by_intensity}  StructurePrefab: {{fileID: 0}}
   TrackSpawnablesByIntensity: []
   PreviewFauna: {{fileID: 0}}
   PreviewFaunaCount: 4

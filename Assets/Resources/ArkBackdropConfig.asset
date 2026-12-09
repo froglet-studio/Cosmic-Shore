@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd1ad23a01253049b14df7300d654b4, type: 3}
+  m_Name: ArkBackdropConfig
+  m_EditorClassIdentifier:
+  clips:
+  - room: 2
+    run: 0
+    colourSet: Nocturne
+    domain: 1
+    anyDomain: 1
+    clip: {fileID: 32900000, guid: 5d5e679222c858e6ba4d939528e73c0d, type: 3}
+  - room: 2
+    run: 1
+    colourSet: Nocturne
+    domain: 1
+    anyDomain: 1
+    clip: {fileID: 32900000, guid: 9710ea1711f756e0aa9831f17ce6af13, type: 3}
+  - room: 2
+    run: 2
+    colourSet: Nocturne
+    domain: 1
+    anyDomain: 1
+    clip: {fileID: 32900000, guid: 1e79eac0756e5a209c9b02cc44c0782a, type: 3}
+  - room: 4
+    run: 0
+    colourSet: Nocturne
+    domain: 1
+    anyDomain: 1
+    clip: {fileID: 32900000, guid: 5130d0c2d87c5309a3e065efa4202a57, type: 3}
+  - room: 4
+    run: 3
+    colourSet: Nocturne
+    domain: 1
+    anyDomain: 1
+    clip: {fileID: 32900000, guid: 0bce1100eb7b562996fd2543184d214b, type: 3}
+  - room: 4
+    run: 4
+    colourSet: Nocturne
+    domain: 1
+    anyDomain: 1
+    clip: {fileID: 32900000, guid: f84f450538d859e0a56161e44e6741dd, type: 3}
+  - room: 4
+    run: 5
+    colourSet: Nocturne
+    domain: 1
+    anyDomain: 1
+    clip: {fileID: 32900000, guid: 3b2e9794215c523087f8026ea00e0db5, type: 3}
+  stills:
+  - room: 2
+    texture: {fileID: 2800000, guid: f571f728e213581b93925143bded2084, type: 3}
+  - room: 1
+    texture: {fileID: 2800000, guid: 308868d3e86e5ea6b60c3b1403af6459, type: 3}
+  - room: 3
+    texture: {fileID: 2800000, guid: 5f85b07233515819b69e7226086261aa, type: 3}
+  - room: 5
+    texture: {fileID: 2800000, guid: 2b02780fa4645d6ca3ec3f82f78d2260, type: 3}
+  stillShader: {fileID: 4800000, guid: 650dd9526735d5b46b79224bc6e94025, type: 3}
+  textureSize: {x: 1920, y: 1080}
+  passShader: {fileID: 4800000, guid: 6d5c7870a5e35568b99cba9ddb28b2e1, type: 3}
+  passSeconds: 0.5
+  passStyles:
+  - 0
+  - 1
+  - 2
+  dissolveSeconds: 0.3

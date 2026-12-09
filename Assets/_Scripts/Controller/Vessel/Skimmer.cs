@@ -53,6 +53,11 @@ namespace CosmicShore.Gameplay
         /// <summary>Live elemental scale in world units — the resting size an external scale driver should grow from.</summary>
         public float LiveElementalScale => Scale.EvaluateLive(VesselStatus);
 
+        /// <summary>The scale the hull's OWNER sees: <see cref="LiveElementalScale"/> on the owner, the owner's
+        /// published level on a remote copy. What an external scale driver grows a blade from, so every machine
+        /// draws and cuts with the same reach.</summary>
+        public float OwnerElementalScale => Scale.EvaluateAsOwner(VesselStatus);
+
         /// <summary>The elemental scale at element level 0, world units - the yardstick an external scale driver
         /// measures growth against (the Rhino's camera pulls back by the blade's length over this).</summary>
         public float RestElementalScale => Scale.EvaluateAtNormalizedLevel(0f);
@@ -91,7 +96,7 @@ namespace CosmicShore.Gameplay
         /// trigger the crystal burst — none of which they could hold themselves (effect SOs are
         /// singletons). See <c>RHINO_ENERGY_SWORD.md</c>.
         /// </summary>
-        public IRhinoSwordState SwordState { get; set; }
+        public ISwordfishSwordState SwordState { get; set; }
 
         SkimmerSwingKinematics _swingKinematics;
         bool _swingLookedUp;
@@ -178,7 +183,7 @@ namespace CosmicShore.Gameplay
         // per-vessel component floats - same math as the bound event path, but it also works
         // when the reflection binding was never wired (see ElementalFloat.EvaluateLive).
         // Sword capsules (elongateYOnly, Rhino) keep the authored X/Z and grow only along Y;
-        // when a ShieldSkimmerScaleDriver owns this transform it reads LiveElementalScale
+        // when a ShieldSkimmerScaleDriver owns this transform it reads OwnerElementalScale
         // instead and this method stands down (single writer).
         void ApplyScaleIfChanged()
         {

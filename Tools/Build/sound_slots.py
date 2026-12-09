@@ -53,12 +53,19 @@ category) takes what every method accepting that enum does, one-shot when they d
   C4   a non-looping event in a loop slot (the bed plays once and the parameter drives nothing)
   emitter-loop   a looping event on a StudioEventEmitter with no stop trigger (FMOD's OnDestroy only DETACHES a
        looping instance: it plays at its last position forever)
-  unbanked   a filled slot whose event is not in Build/GUIDs.txt: authored in the project but not built into the
-       banks yet (rebuild them)
+  unbanked   a filled slot whose event's GUID is not in the built .bank files (Build/GUIDs.txt is read too, but it
+       is an export that lags the banks): authored in the project but not built into the banks yet (rebuild them)
   unknown-event   a filled slot whose GUID and Path match no authored event (renamed or deleted in Studio: a stale
        reference)
-  no banks for <platform>   ProjectSettings / the build profiles target Android or iOS and the FMOD project
-       builds banks for no mobile platform (only Build/Desktop exists)
+  no-banks   a platform ProjectSettings / the build profiles target would ship SILENT: FMODStudioSettings routes it
+       (its BuildDirectory, resolved through its parents as FMOD does) to a Build/ folder that holds no .bank files
+and WARNS (exit 0) on:
+  unsaved-event   a slot whose GUID no Metadata XML carries but the built banks do: it plays, but it was built and
+       never saved in Studio, so the next bank build from the repo drops it (the Thresher's release events, 2026-11)
+  mobile-fallback   a phone platform loads the Build/Desktop banks because no Mobile banks are built yet
+  routing-stale   Mobile banks exist and FMODStudioSettings still routes the phone platform at Desktop
+  bank-size   a bank folder over its budget in Docs/AudioSystem/bank_budget.json (null = no budget yet)
+and prints every bank folder's size.
 A non-looping event in an `instance` slot is NOT a failure (unknown), and `held` accepts either kind.
 
 Exit 0; 1 when --check fails; 2 on a setup error.
@@ -70,12 +77,26 @@ import datetime as _dt
 import json
 import os
 import re
+import uuid
 import sys
 import tempfile
 from dataclasses import dataclass, field as dc_field
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+
+# Classes `--check` reports as WARN (exit 0): real work for someone, but nothing a player hears is broken by it.
+#   unsaved-event    the slot's GUID is in the built banks (it plays) but no Metadata XML carries it: the event was
+#                    built, then never saved in Studio, so the next bank build from the repo drops it
+#   mobile-fallback  a phone platform loads the Desktop banks because no Mobile banks are built yet
+#   routing-stale    Mobile banks exist but FMODStudioSettings still routes the phone platform at Desktop
+#   bank-size        a bank folder is over the budget set in Docs/AudioSystem/bank_budget.json
+WARN_CLASSES = ("unsaved-event", "mobile-fallback", "routing-stale", "bank-size")
+# FMOD for Unity's platform classes (by script file) -> the platform family the checks use
+FMOD_PLATFORM_FAMILY = {"PlatformAndroid": "Android", "PlatformIOS": "iOS", "PlatformWindows": "Desktop",
+                        "PlatformMac": "Desktop", "PlatformLinux": "Desktop", "PlatformWebGL": "WebGL"}
+FMOD_SETTINGS = os.path.join("Assets", "Plugins", "FMOD", "Resources", "FMODStudioSettings.asset")
+BANK_BUDGET = os.path.join("Docs", "AudioSystem", "bank_budget.json")
 
 BEGIN = "<!-- sound-slots:begin -->"
 END = "<!-- sound-slots:end -->"
@@ -301,6 +322,17 @@ def parse_cs(path: str, rel: str) -> CsFile:
             cls = CsClass(cm.group(1), (cm.group(2) or "").strip(), rel)
             classes.append(cls)
             stack.append([cls, depth, False])
+            # A class whose whole body is on its declaration line (`public class Settings { public EventReference
+            # TransitEvent; }`) has no member lines of its own: read its fields from that line.
+            o, c = ml.find("{", cm.start(1)), ml.rfind("}")
+            if o != -1 and c > o and ml.count("{") == ml.count("}"):
+                for piece in ml[o + 1: c].split(";"):
+                    fm = FIELD_RE.match(piece.strip() + ";")
+                    if fm:
+                        mods = fm.group(1).split()
+                        public = "public" in mods
+                        cls.fields.append(CsField(fm.group(3), cls.name, rel, i + 1, public and "static" not in mods,
+                                                  bool(fm.group(2)), [], public))
         elif stack and depth == stack[-1][1] + 1:
             cur = stack[-1][0]
             fm = FIELD_RE.match(ml)
@@ -457,6 +489,17 @@ class Code:
         self._mcache[key] = found
         return found
 
+    def _static_hop(self, cf: CsFile, st: str, callee: str):
+        """(file, (param, body)) for `Owner.callee(...)` in `st` when `Owner` is a class declared in other files."""
+        owner = re.search(r"\b(\w+)\s*\.\s*%s\s*\(" % re.escape(callee), st)
+        for rel in (self.partials.get(owner.group(1), []) if owner else []):
+            if rel == cf.rel:
+                continue
+            found = self._method(self.files[rel], callee)
+            if found and found[0]:
+                return self.files[rel], found
+        return None
+
     def sinks(self) -> dict[str, str]:
         """Methods that take a GameplaySFXCategory / MenuAudioCategory and play its event: name -> kind."""
         if self._sinks is not None:
@@ -560,6 +603,15 @@ class Code:
                     continue
                 else:
                     local = self._method(cf, callee) if depth < 4 else None
+                    if not (local and local[0]) and depth < 4 and callee not in ONE_SHOT_API:
+                        # a static helper on another class (`Other.Play(sound, at)`): follow it into that class's files
+                        hop = self._static_hop(cf, st, callee)
+                        if hop:
+                            sub = self._kinds_in(hop[0], hop[1][1], [hop[1][0]], depth + 1, how, notes)
+                            if sub:
+                                kinds |= sub
+                                how.append(callee)
+                                continue
                     if local and local[0]:
                         sub = self._kinds_in(cf, local[1], [local[0]], depth + 1, how, notes)
                         if sub:
@@ -681,6 +733,8 @@ class Fmod:
         self.bank_dirs: list[str] = []
         self.banks: dict[str, str] = {}
         self.params: dict[str, str] = {}
+        self.bank_blob = b""  # the bytes of the first built bank folder's .bank files
+        self.bank_bytes: dict[str, int] = {}  # bank folder -> total .bank bytes
         if not self.ok:
             return
         folders: dict[str, tuple[str, str | None, str]] = {}
@@ -769,6 +823,20 @@ class Fmod:
                 full = os.path.join(build, d)
                 if os.path.isdir(full) and any(f.endswith(".bank") for f in os.listdir(full)):
                     self.bank_dirs.append(d)
+                    self.bank_bytes[d] = sum(os.path.getsize(os.path.join(full, f)) for f in os.listdir(full) if f.endswith(".bank"))
+        # The bank bytes are the truth; GUIDs.txt is an export that lags them (it was ten days behind on 2026-11-07,
+        # so seven events Charles had built read as "unbanked"). An event is banked when its GUID's 16 bytes
+        # (little-endian, as FMOD writes them) are in a built .bank file of the first bank folder.
+        if self.bank_dirs:
+            full = os.path.join(build, self.bank_dirs[0])
+            blob = self.bank_blob = b"".join(open(os.path.join(full, f), "rb").read() for f in sorted(os.listdir(full)) if f.endswith(".bank"))
+            for e in self.events.values():
+                try:
+                    if uuid.UUID(e.guid).bytes_le in blob:
+                        self.banked.setdefault(e.guid, e.path)
+                        self.banked_paths.add(e.path)
+                except ValueError:
+                    pass
 
     @staticmethod
     def _xmls(meta: str, sub: str) -> list[str]:
@@ -796,6 +864,13 @@ class Fmod:
                 notes.append("zero GUID: resolved by Path")
                 return e, notes
         return None, notes
+
+    def guid_in_banks(self, data: tuple[int, int, int, int]) -> bool:
+        """True when a GUID no metadata XML carries is still in the built bank bytes (built, then never saved)."""
+        if not any(data) or not self.bank_blob:
+            return False
+        import struct
+        return struct.pack("<iiii", *data) in self.bank_blob
 
     def is_banked(self, event: FmodEvent | None, path: str) -> bool:
         if event is not None:
@@ -1140,17 +1215,94 @@ def platform_targets(root: str) -> dict[str, str]:
     return targets
 
 
-def bank_gaps(root: str, fmod: Fmod) -> list[str]:
-    out = []
+def fmod_guid(data: tuple[int, int, int, int]) -> str:
+    """The {8-4-4-4-12} text of FMOD's four-int GUID (the inverse of guid_to_data)."""
+    import struct
+    return str(uuid.UUID(bytes_le=struct.pack("<iiii", *data)))
+
+
+def fmod_routing(root: str, guid_map: dict[str, str] | None = None) -> dict[str, str]:
+    """Platform family -> the bank folder FMOD for Unity copies into a build for it, resolved the way
+    Platform.PropertyAccessors.BuildDirectory does: the platform's own value when it is ACTIVE and has one, else its
+    parent's, else "Desktop". Read from FMODStudioSettings.asset; {} when there is none."""
+    path = os.path.join(root, FMOD_SETTINGS)
+    if not os.path.exists(path):
+        return {}
+    if guid_map is None:
+        guid_map = load_guid_map(os.path.join(root, "Assets", "Plugins", "FMOD"))
+    plats: dict[str, dict] = {}
+    for doc in re.split(r"^--- !u!\d+ &-?\d+.*$", read_text(path), flags=re.M):
+        ident = re.search(r"^  identifier: (\S+)", doc, re.M)
+        if not ident:
+            continue
+        script = re.search(r"m_Script: \{fileID: \d+, guid: ([0-9a-f]{32})", doc)
+        cls = os.path.basename(guid_map.get(script.group(1), "")).split(".")[0] if script else ""
+        bd = re.search(r"^    BuildDirectory:\n      Value: ?(.*)\n      HasValue: (\d)", doc, re.M)
+        plats[ident.group(1)] = {
+            "cls": cls,
+            "parent": (re.search(r"^  parentIdentifier: ?(\S*)", doc, re.M) or [None, ""])[1],
+            "active": (re.search(r"^  active: (\d)", doc, re.M) or [None, "0"])[1] == "1",
+            "dir": bd.group(1).strip() if bd and bd.group(2) == "1" else None,
+        }
+
+    def resolve(ident: str) -> str:
+        seen = set()
+        while ident in plats and ident not in seen:
+            seen.add(ident)
+            p = plats[ident]
+            if p["active"] and p["dir"]:
+                return p["dir"]
+            ident = p["parent"]
+        return "Desktop"
+
+    out: dict[str, str] = {}
+    for ident, p in plats.items():
+        fam = FMOD_PLATFORM_FAMILY.get(p["cls"])
+        if fam and (fam not in out or p["cls"] == "PlatformWindows"):
+            out[fam] = resolve(ident)
+    return out
+
+
+def bank_gaps(root: str, fmod: Fmod) -> list[tuple[str, str]]:
+    """(class, reason) per targeted platform whose build would carry no banks (no-banks), phone banks that fall
+    back to Desktop (mobile-fallback) or Mobile banks the settings do not route to yet (routing-stale)."""
+    out: list[tuple[str, str]] = []
+    routing = fmod_routing(root)
     for fam, where in sorted(platform_targets(root).items()):
         dirs = BANK_DIRS.get(fam, (fam,))
-        if not any(d in fmod.bank_dirs for d in dirs):
-            studio = ", ".join(n for n, _ in fmod.platforms) or "none"
-            out.append(
-                f"no banks for {fam} (listed in {where}; the FMOD project builds for: {studio}; bank folders built: "
-                f"{', '.join(fmod.bank_dirs) or 'none'}. Add a {dirs[-1]} platform in FMOD Studio and build; until then "
-                f"the Unity integration loads Build/Desktop on {fam}, because no BuildDirectory is set per platform)")
+        routed = routing.get(fam, "Desktop")
+        built = [d for d in dirs if d in fmod.bank_dirs]
+        studio = ", ".join(n for n, _ in fmod.platforms) or "none"
+        if routed not in fmod.bank_dirs:
+            out.append(("no-banks",
+                        f"no banks for {fam} (listed in {where}): FMODStudioSettings routes {fam} to Build/{routed}, which "
+                        f"holds no .bank files (bank folders built: {', '.join(fmod.bank_dirs) or 'none'}; the FMOD project "
+                        f"builds for: {studio}). A {fam} build would ship silent"))
+        elif routed in dirs:
+            continue
+        elif built:
+            out.append(("routing-stale",
+                        f"{fam} has its own banks (Build/{built[0]}) but FMODStudioSettings still routes it to "
+                        f"Build/{routed}: run FrogletTools > Audio > Route FMOD Mobile Banks (a phone build does it too)"))
+        else:
+            out.append(("mobile-fallback",
+                        f"no {dirs[-1]} banks for {fam} yet (listed in {where}; the FMOD project builds for: {studio}): {fam} "
+                        f"builds load the Build/{routed} banks as the fallback, with desktop encoding and size. Add a "
+                        f"{dirs[-1]} platform in FMOD Studio and build it to Build/{dirs[-1]}"))
     return out
+
+
+def bank_sizes(root: str, fmod: Fmod) -> list[tuple[str, int, float | None]]:
+    """(bank folder, bytes, budget MB or None) for every built bank folder."""
+    budget: dict = {}
+    bp = os.path.join(root, BANK_BUDGET)
+    if os.path.exists(bp):
+        try:
+            budget = json.loads(read_text(bp)).get("budget_mb", {})
+        except ValueError:
+            budget = {}
+    return [(d, fmod.bank_bytes.get(d, 0), budget.get(d)) for d in fmod.bank_dirs] + \
+        [(d, 0, mb) for d, mb in sorted(budget.items()) if d not in fmod.bank_dirs and mb is not None]
 
 
 def failures(scan: Scan) -> list[tuple[Slot | None, str, str]]:
@@ -1161,19 +1313,28 @@ def failures(scan: Scan) -> list[tuple[Slot | None, str, str]]:
             continue
         where = f" (value set by {os.path.basename(s.override_from)})" if s.override_from else ""
         ev = s.event
+        if ev is None and scan.fmod.guid_in_banks(s.data):
+            out.append((s, "unsaved-event", f"'{s.path or s.data}' is in the built banks (it plays) but no event in the "
+                        f"Studio project's Metadata carries its GUID: it was built and never saved in FMOD Studio, so the "
+                        f"next bank build from the repo drops it (the audio owner saves the project and commits "
+                        f"Metadata/Event/{{{fmod_guid(s.data)}}}.xml){where}"))
+            continue
         if ev is None:
             out.append((s, "unknown-event", f"'{s.path or s.data}' is not an event in the FMOD project (renamed or deleted in Studio; a stale reference){where}"))
             continue
         if not s.banked:
-            out.append((s, "unbanked", f"'{ev.path}' is authored (bank: {', '.join(ev.banks) or 'none assigned'}) but not in the built banks (Build/GUIDs.txt): rebuild the banks{where}"))
+            out.append((s, "unbanked", f"'{ev.path}' is authored (bank: {', '.join(ev.banks) or 'none assigned'}) but not in the built banks (the .bank files under Build/): rebuild the banks{where}"))
         if s.expectation in ONE_SHOT_EXPECTATIONS and ev.loops:
             out.append((s, "C2", f"looping event '{ev.path}' ({ev.loop_how}) in a one-shot slot ({s.how}): refused at runtime, the slot is silent{where}"))
         if s.expectation == "loop" and not ev.loops:
             out.append((s, "C4", f"one-shot event '{ev.path}' in a loop slot ({s.how}): plays once, drives nothing{where}"))
         if s.expectation == "emitter" and ev.loops and s.emitter_play not in ("", "None") and s.emitter_stop in ("", "None"):
             out.append((s, "emitter-loop", f"looping event '{ev.path}' on an emitter with no stop trigger (play={s.emitter_play}): plays forever after the object dies"))
-    for gap in bank_gaps(scan.root, scan.fmod):
-        out.append((None, "no-banks", gap))
+    for cls, gap in bank_gaps(scan.root, scan.fmod):
+        out.append((None, cls, gap))
+    for d, size, mb in bank_sizes(scan.root, scan.fmod):
+        if mb is not None and size > mb * 1024 * 1024:
+            out.append((None, "bank-size", f"Build/{d} is {size / 1048576:.1f} MB, over its {mb} MB budget ({BANK_BUDGET})"))
     return out
 
 
@@ -1314,15 +1475,26 @@ def to_json(scan: Scan) -> dict:
 
 
 def render_check(scan: Scan) -> tuple[str, int]:
-    fails = failures(scan)
+    found = failures(scan)
+    fails = [f for f in found if f[1] not in WARN_CLASSES]
+    warns = [f for f in found if f[1] in WARN_CLASSES]
     out = [f"FAIL [{cls}] {s.label if s else 'banks'}  {reason}" for s, cls, reason in fails]
-    if fails:
+    out += [f"WARN [{cls}] {s.label if s else 'banks'}  {reason}" for s, cls, reason in warns]
+    out.append("bank sizes: " + ("; ".join(
+        f"Build/{d} {size / 1048576:.1f} MB" + (f" (budget {mb} MB)" if mb is not None else " (no budget set)")
+        for d, size, mb in bank_sizes(scan.root, scan.fmod)) or "no bank folders built"))
+
+    def tally(items) -> str:
         by: dict[str, int] = {}
-        for _, cls, _ in fails:
+        for _, cls, _ in items:
             by[cls] = by.get(cls, 0) + 1
-        out.append(f"sound_slots: {len(fails)} failures (" + ", ".join(f"{k} {v}" for k, v in sorted(by.items())) + ")")
+        return ", ".join(f"{k} {v}" for k, v in sorted(by.items()))
+    if fails:
+        out.append(f"sound_slots: {len(fails)} failures ({tally(fails)})" + (f", {len(warns)} warnings ({tally(warns)})" if warns else ""))
         return "\n".join(out), 1
-    return "sound_slots: --check OK (no mis-wired slot, no unbanked event, no bank gap)", 0
+    out.append("sound_slots: --check OK (no mis-wired slot, no unbanked event, no platform without banks)"
+               + (f", {len(warns)} warnings ({tally(warns)})" if warns else ""))
+    return "\n".join(out), 0
 
 
 def charles_block(scan: Scan, today: str) -> str:
@@ -1345,7 +1517,8 @@ def charles_block(scan: Scan, today: str) -> str:
         "### Mis-wired slots (what `--check` fails on)",
         "",
     ]
-    slot_fails = [(s, cls, r) for s, cls, r in fails if s]
+    slot_fails = [(s, cls, r) for s, cls, r in fails if s and cls not in WARN_CLASSES]
+    slot_warns = [(s, cls, r) for s, cls, r in fails if s and cls in WARN_CLASSES]
     if slot_fails:
         lines.append("| Slot | Owner | Code expects | In the slot | Class | Why |")
         lines.append("|---|---|---|---|---|---|")
@@ -1354,9 +1527,15 @@ def charles_block(scan: Scan, today: str) -> str:
             lines.append(f"| {where} | {s.owner} | {s.expectation} | `{ev_cell(s)}` | {cls} | {r.replace('|', '/')} |")
     else:
         lines.append("None.")
-    gaps = [r for s, cls, r in fails if s is None]
-    lines += ["", "### Bank gaps", ""]
+    if slot_warns:
+        lines += ["", "### Slots that play today but need the audio owner (`--check` warns)", ""]
+        for s, cls, r in slot_warns:
+            lines.append(f"- `{short_asset(s.asset)}` ▸ `{s.cls}.{s.field}` ({cls}): {r}")
+    gaps = [f"{r} ({cls})" for s, cls, r in fails if s is None]
+    lines += ["", "### Bank gaps and sizes", ""]
     lines += [f"- {g}" for g in gaps] or ["- None."]
+    lines += [f"- Build/{d}: {size / 1048576:.1f} MB" + (f" (budget {mb} MB)" if mb is not None else " (no budget set)")
+              for d, size, mb in bank_sizes(scan.root, scan.fmod)]
     lines += ["", "### Empty slots by owner (the brief queue)", "",
               "| Owner | Empty | Slots (asset ▸ field; ◦ = declared in code, not saved in the asset yet) |", "|---|---|---|"]
     for r in owner_rows(scan):
@@ -1644,7 +1823,9 @@ def self_test() -> int:
         assert set(audio) == {"boostActivateEvent", "gunFireEvent", "bigRewardEvent", "optionClickEvent"}, sorted(audio)
         assert audio["boostActivateEvent"].expectation == "held", audio["boostActivateEvent"]
         assert audio["boostActivateEvent"].filled and audio["boostActivateEvent"].override_from.endswith("Bootstrap.unity")
-        assert audio["boostActivateEvent"].event is bed_event(scan) and not any(c == "C2" for _, c, _ in failures(scan))
+        assert audio["boostActivateEvent"].event is bed_event(scan)
+        # a held slot accepts a looping event: no C2 for it (the Hull's sting slot is the C2 control below)
+        assert not any(c == "C2" and s is audio["boostActivateEvent"] for s, c, _ in failures(scan))
         assert audio["gunFireEvent"].expectation == "one-shot" and audio["gunFireEvent"].path == "event:/SFX/Sting"
         assert audio["optionClickEvent"].expectation == "one-shot"
         assert audio["bigRewardEvent"].expectation == "one-shot" and any("serialized or computed" in n for n in audio["bigRewardEvent"].notes)
@@ -1674,12 +1855,59 @@ def self_test() -> int:
         assert [c for _, c, _ in failures(scan)] == ["emitter-loop"]
         scan = run(sting_ev, bed_ev, emitter_guid=emitter_guid, emitter_event=bed_ev, emitter_stop=2)
         assert failures(scan) == []
-        # the platform gap: Android and iOS listed, only Desktop banks
+        # the platform gap: Android and iOS listed, only Desktop banks -> the Desktop fallback, a WARN (exit 0)
         _write(os.path.join(tmp, "ProjectSettings", "ProjectSettings.asset"),
                "PlayerSettings:\n  applicationIdentifier:\n    Android: com.test\n    Standalone: com.test\n    iPhone: com.test\n")
         scan = run(sting_ev, bed_ev)
-        gaps = [r for s, c, r in failures(scan) if c == "no-banks"]
-        assert len(gaps) == 2 and gaps[0].startswith("no banks for Android") and gaps[1].startswith("no banks for iOS"), gaps
+        gaps = [(c, r) for s, c, r in failures(scan) if s is None]
+        assert [c for c, _ in gaps] == ["mobile-fallback", "mobile-fallback"], gaps
+        assert gaps[0][1].startswith("no Mobile banks for Android") and gaps[1][1].startswith("no Mobile banks for iOS"), gaps
+        text, rc = render_check(scan)
+        assert rc == 0 and "WARN [mobile-fallback]" in text and "bank sizes: Build/Desktop" in text, text
+        # routed to Mobile in FMODStudioSettings with no Mobile banks: Android would ship silent -> FAIL
+        android_guid = "5" * 32
+        _write(os.path.join(tmp, "Assets", "Plugins", "FMOD", "platforms", "android", "src", "PlatformAndroid.cs.meta"),
+               f"fileFormatVersion: 2\nguid: {android_guid}\n")
+
+        def settings(active: int, has: int, value: str) -> None:
+            _write(os.path.join(tmp, FMOD_SETTINGS),
+                   "%YAML 1.1\n--- !u!114 &1\nMonoBehaviour:\n"
+                   f"  m_Script: {{fileID: 11500000, guid: {android_guid}, type: 3}}\n  identifier: droid\n"
+                   f"  parentIdentifier: default\n  active: {active}\n  Properties:\n    BuildDirectory:\n"
+                   f"      Value: {value}\n      HasValue: {has}\n")
+        settings(1, 1, "Mobile")
+        scan = run(sting_ev, bed_ev)
+        assert fmod_routing(tmp) == {"Android": "Mobile"}, fmod_routing(tmp)
+        assert [c for s, c, _ in failures(scan) if s is None] == ["no-banks", "mobile-fallback"], failures(scan)
+        assert render_check(scan)[1] == 1
+        # an INACTIVE platform's value is ignored, as FMOD ignores it: the Desktop fallback again
+        settings(0, 1, "Mobile")
+        assert fmod_routing(tmp) == {"Android": "Desktop"}
+        # Mobile banks built and routed: Android is clean, iOS (not routed) is routing-stale
+        settings(1, 1, "Mobile")
+        _write(os.path.join(fm, "Build", "Mobile", "Master.bank"), "")
+        scan = run(sting_ev, bed_ev)
+        assert [c for s, c, _ in failures(scan) if s is None] == ["routing-stale"], failures(scan)
+        # a bank folder over its budget warns
+        _write(os.path.join(tmp, BANK_BUDGET), '{"budget_mb": {"Desktop": 0.000001}}')
+        _write(os.path.join(fm, "Build", "Desktop", "Master.bank"), "x" * 64)
+        scan = run(sting_ev, bed_ev)
+        assert "bank-size" in [c for _, c, _ in failures(scan)] and render_check(scan)[1] == 0
+        os.remove(os.path.join(tmp, BANK_BUDGET))
+        os.remove(os.path.join(fm, "Build", "Mobile", "Master.bank"))
+        os.rmdir(os.path.join(fm, "Build", "Mobile"))
+        os.remove(os.path.join(tmp, FMOD_SETTINGS))
+        # built, never saved: a GUID no Metadata XML carries but the bank bytes do -> unsaved-event, a WARN
+        import struct
+        gone = "eeeeeeee-0000-4000-8000-00000000000e"
+        _write(os.path.join(fm, "Build", "Desktop", "SFX.bank"), "")
+        with open(os.path.join(fm, "Build", "Desktop", "SFX.bank"), "wb") as fh:
+            fh.write(b"RIFF" + struct.pack("<iiii", *guid_to_data(gone)) + b"\0" * 8)
+        assert fmod_guid(guid_to_data(gone)) == gone
+        scan = run((gone, "event:/SFX/Built Unsaved"), bed_ev)
+        assert [c for s, c, _ in failures(scan) if s is not None] == ["unsaved-event"], failures(scan)
+        os.remove(os.path.join(fm, "Build", "Desktop", "SFX.bank"))
+        scan = run(sting_ev, bed_ev)
         # --charles: appended once, rewritten in place, the text above untouched
         doc = os.path.join(tmp, "CHARLES.md")
         _write(doc, "# Tasks\n\n## C1 - hand-written\n\nkeep me\n")
@@ -1688,7 +1916,7 @@ def self_test() -> int:
         t = read_text(doc)
         assert t.startswith("# Tasks\n\n## C1 - hand-written\n\nkeep me\n") and t.count(BEGIN) == 1 and t.count(END) == 1
         assert "2026-01-02" in t and "2026-01-01" not in t
-        assert "Hull.prefab" in t and "no banks for Android" in t
+        assert "Hull.prefab" in t and "no Mobile banks for Android" in t
         # the renderers do not crash and the JSON is serialisable
         render_table(scan)
         render_owners(scan)
@@ -1754,7 +1982,8 @@ def main(argv: list[str] | None = None) -> int:
         doc = os.path.join(args.root, "Docs", "AudioSystem", "CHARLES_TASKS.md")
         action = write_charles(doc, charles_block(scan, _dt.date.today().isoformat()))
         print(f"sound_slots: {action} the generated block in {os.path.relpath(doc, args.root)} "
-              f"({counts(scan)['empty']} empty slots, {len(failures(scan))} failures)")
+              f"({counts(scan)['empty']} empty slots, {sum(c not in WARN_CLASSES for _, c, _ in failures(scan))} failures, "
+              f"{sum(c in WARN_CLASSES for _, c, _ in failures(scan))} warnings)")
         return 0
     if args.check:
         text, rc = render_check(scan)

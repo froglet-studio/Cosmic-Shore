@@ -434,7 +434,7 @@ and "again" every month so a repeat is seen.
 | # | Decision | Whose |
 |---|---|---|
 | D1 | The Compute VM's Unity as the PR compile runner (3.1 R0) and the look-sheet machine (3.1 R1-R2), or a CI runner instead | Shombith |
-| D2 | The look language's draft (3.2 R0), and the first three effects to take through the rounds | Garrett |
+| D2 | The look language's draft (3.2 R0), and the first three effects to take through the rounds | Garrett. **Language CONFIRMED 2026-12-09** ("yes": lit = the facing two-tone, ribbons redrawn as volumes in rounds, the lens clause). The first three effects are still open |
 | D3 | Confirm or strike the mined principles in your area (3.3 R1) | Garrett, Caleb, Shombith, Yash, each their own |
 | D4 | `UI_LESSONS.md` from the picks, the mockup gate, and which screen's parity sheet first (3.4) | Shombith |
 | D5 | Briefs only, or synthesised reference stems too; mobile banks before the mobile launch (3.5) | Charles, Garrett, Shombith |
@@ -448,13 +448,17 @@ and "again" every month so a repeat is seen.
 |---|---|---|
 | 3.1 See the real game | R0 the real editor compiles every PR | `claude/ci-hosted-unity-compile` exists (2026-11-01); waits on the licence secrets and a merge (D1) |
 | 3.1 See the real game | R1-R2 the look-sheet kit | **built 2026-11-07 night**, not yet run in Unity: `Docs/LOOK_SHEET.md`, `/unity-look`, the CI job `look-sheet.yml`; the first run is a checklist entry |
-| 3.2 The world's look | R0 the audit, the baseline gate, the language, the vocabulary, the lessons, the skill | **built 2026-11-07 night**: `/world-look`, `Tools/Build/look_kit/audit.py` (67 effects, 72 signals on 25 as the baseline), `Docs/Shaders/WORLD_LOOK_SKILL_PLAN.md`; the language is a draft for Garrett (D2) |
-| 3.3 Decide before building | R0 the ledger, the check, the brief, the brief step in four skills | **built 2026-11-07 night**: `Docs/claude/PRINCIPLES.md` (271 entries, every one verified at its source line by `principles.py --check`), `DESIGN_BRIEF.md`; every entry drafted, waiting on its owner (D3) |
+| 3.2 The world's look | R0 the audit, the baseline gate, the language, the vocabulary, the lessons, the skill | **built 2026-11-07 night**: `/world-look`, `Tools/Build/look_kit/audit.py` (67 effects, 72 signals on 25 as the baseline), `Docs/Shaders/WORLD_LOOK_SKILL_PLAN.md`; the language is a draft for Garrett (D2). **2026-12-09: Garrett confirmed the language (D2)**; the kit's builder and flatness gate (`effect.py`, `verify.py`) are unblocked, and the first three effects to redraw are still his pick. **2026-11-16**: the gate is rename-safe (a moved offender passes as `moved`, fingerprinted in the baseline, three negative controls in `--self-test`) and the baseline rewritten after the Swordfish rename turned it red; 68 effects, 72 signals |
+| 3.3 Decide before building | R0 the ledger, the check, the brief, the brief step in four skills | **built 2026-11-07 night**: `Docs/claude/PRINCIPLES.md` (271 entries, every one verified at its source line by `principles.py --check`), `DESIGN_BRIEF.md`. **R1 under way (D3)**: on 2026-11-16 Garrett answered 15 AI, economy and modes entries one card at a time (13 confirmed, P-ai-15 merged into P-ai-14, P-economy-01 rewritten, P-modes-04 struck as covered by P-ecology-08); the ledger is 267 entries, 35 confirmed, 232 drafted. **2026-11-23: the gate went from 102 failures to 1**: `principles.py --fix-lines` re-anchored 96 entries whose source lines had drifted (words and status untouched), `--seed-locked` added P-ai-23 and P-world-look-31 (drafted) for the two uncovered LOCKED headings, and the ledger is 270 entries, 36 confirmed, 234 drafted. The one failure is P-ui-36 (Shombith's phone scale), whose words left `UI_STYLE_GUIDE.md` when he dropped the phone scale on 2026-11-06: his to strike |
 | 3.4 UI | R0 `UI_LESSONS.md`; R1 the mockup gate | **built 2026-11-07 night**: `.claude/skills/frogma/references/UI_LESSONS.md` + `ui_lessons.py`, `check_mockup.py` (measured on five boards: the noise gate tells a rejected round from a picked one in four cases of five); the parity sheet (R2) waits on 3.1 (D4) |
 | 3.5 Sound | R0 the audit and the language; R1 the Meerkat briefs | **R0 built 2026-11-07 night**: `sound_slots.py` (13 real failures on the tree: three one-shots in loop slots, seven unbanked events, one renamed, no mobile banks), `SOUND_LANGUAGE.md` (draft), `/sound-brief`; the tool's self-test has one open assertion; the Meerkat briefs are owed (D5) |
 | 3.6 Multiplayer | R0 the skill; R1 the scenario scaffold | **built 2026-11-07 night**: `/multiplayer` + `references/HAND_TESTS.md`, `net_scenarios.py` (rows 2-5 as data, a judge over `net_logs.py`, `--run` unverified: no port build here); B48 is claimed twice, next free B50 (D6) |
 | 3.7 Near-A skills | the measurement and the owed negative controls | **measured 2026-11-07 night** for fauna-creation, cardart and prism-morph (a 'Round status and what each gate still owes' section each); flora and ecology not reached |
 | ledger | `Tools/Build/rework_ledger.py` | built 2026-11-07, the numbers in section 2 |
+| elemental loop | scaffolding 1-2: the one-minute fun card and the per-rung bars | **built 2026-11-12** (Garrett picked each design choice on a card): `FunCard.cs` after every arcade match, `fun_cards.py` (sign-offs), `rung_bars.py` + `rung_bars.json` (defaults, then learned); **first card answered 2026-11-13** (Garrett, Honeyguide Slip Line I1: fun almost, rung right, weakest Rivals), no sign-off yet |
+| elemental loop | PLAYBOOK §7 item 3: the per-attacker petal ledger (SILENCE §6) | **built 2026-11-23, PR open**: `PetalLedger` credits strips, steals and danger burns to the pilot who caused them, once, on the victim's owner (a client forwards to the server); readable as `IRoundStats.PetalsTaken` and `ScoringMetric.PetalsTaken` (13); the trainer's fitness hook is left to the AI lane (occupied, Yash). EditMode tests plus harness T12 (passes here, negative control fails); not yet run in the editor |
+| elemental loop | step 1 fun pass driven by a card: Honeyguide Time (Slip Line) | **built 2026-11-16, PR open**: the Rivals floor raised from Garrett's recorded race (race line clear of the rails, Regatta steering, throttle floor; a ride's landing no longer un-counts a ring), measured in `slip_line_ai_sim.py`; waits on Garrett flying I1 again and answering the card |
+| elemental loop | step 1 fun pass driven by a card: Goby Time (Perch Run), two cards that disagree | **built 2026-11-30, PR open**: Will's yes (11-23) and Shombith's no (11-26, weakest Verb) read with their flights: Will never pressed the dart (the Goby still cruised; it stopped flying on 11-24), Shombith's presses did nothing 26 times in 82 (15 let go during the cooldown, 11 into a block at the nose, his first race all five on his own start pad). On the vessel: the press is kept through the cooldown (`GobyDartPress`), a walled line draws its reach ring round the hull, the Goby's own pads never stop its dart (`PERCH_RUN.md` 4.4). Not compiled here (no .NET SDK). PLAYBOOK §7 item 3 struck (landed b09bb299). How a yes and a no on one rung count is Garrett's (PLAYBOOK §9.6); waits on Shombith and Will flying it again |
 
 ## 7. What each step taught (append; newest last)
 
@@ -474,6 +478,48 @@ and "again" every month so a repeat is seen.
   agents, the writer first on a small sample, and a budget per workflow. (5) **Every area had a measurable
   first finding the same night** (13 mis-wired or unbanked sound slots, 72 flat signals on 25 effects, one undecided
   UI round, two B48s): the audit tools pay on their first run; the craft rounds need the owners' eyes.
+
+- 2026-11-12, the fun card: (1) **ride what already sends**: the card is three taps because the Bug Hunt send
+  already pushes flight records from every editor to a branch, so the answer goes the same way and the board reads
+  it with no new service. (2) **The recorded flights answered a question nobody had asked**: 521 races were already on
+  the bugledger branches, and the first run of the rung bars found seven rungs whose human finish rate misses its bar.
+  (3) **Count only races run to the end**: 175 of the 521 were left early (Play stopped), which made Switchback I1 look
+  like a 39% finish instead of 47%. (4) **One question per card worked**: three decision cards answered in about ten
+  minutes settled the design.
+
+- 2026-11-16, the first fun pass from a card: (1) **the card names the dimension, the flight record names the cause**:
+  "weakest: Rivals" alone would have sent the work to AI tuning; the recorded race showed a ring the race never counted
+  (a ride's zero-length landing pose read as a teleport), a far-side circle the Regatta steering already fixes in ten
+  other races, and an AI on its skill throttle at 60% of a person's speed. (2) **Rebuild the world from the record**: the
+  flight carries the rings, and the shipped course code rebuilt the rails from them (`slip_line_harness/run.sh
+  --rails`), so the rival's 0.3 u rail touches and its backward slides could be read without the editor. (3) **Model the
+  failure you saw before the fix you want**: the offline model's `--miss` reproduces the uncounted ring, and the shipped
+  steering fails it 0/60 where the new one finishes 60/60; without it the steering change measured as 2-3 s and would
+  have looked unnecessary. (4) **A person going idle on a ring is data too**: Garrett's hull sat 70 s on the same ring
+  with the autopilot holding it, so his "won" was not a contest; the card cannot say that, the record can.
+
+- 2026-11-16, Garrett's AI, economy and modes principles: (1) **one card per rule gets real edits, not rubber
+  stamps**: of 15 asked, 11 were confirmed as written, but two near-duplicates were merged, one clause was cut because it
+  came from a retired mechanic and not from Garrett's words ("control theft"), and one rule written around a single
+  case (Tandava) was struck as already covered. (2) **Offer "strike as covered" when a rule repeats another**: the
+  owner sees the overlap faster from the option than from the rule text. (3) **Put the owner's own quote next to a
+  clause the owner questions**: the source's `words` settled what the clause meant in one message.
+
+- 2026-11-23, the per-attacker petal ledger: (1) **credit where the count is known, not where the hit is decided**:
+  the attacker's owner decides a hit but only the victim's owner knows how many petals came loose, so the attacker's
+  name rides the take to the owner and the owner credits it; the alternative (crediting the decider) would have scored
+  hits on empty pilots. (2) **A score that must be counted once needs the same owner gate the silence tally already
+  had**: the harness's double-count control is a replay on a peer, and removing the gate turns exactly that check red.
+  (3) **A harness that compiles the shipped file is worth reviving before it is needed**: the transfer harness had
+  rotted on two stubs (`ColorTrace`, `CrystalWorldScale`); fixed, it ran the new credits against the real transfer in
+  a cloud session, which the reference compile alone cannot.
+- 2026-11-23, the principles gate re-anchored: (1) **a gate that checks a quote against a line number rots with every
+  edit above it**: 96 of 268 entries drifted in 16 days, almost all in the long docs (`CLAUDE.md`, `ECOSYSTEM_DESIGN_PRINCIPLES.md`,
+  `UNITY_VERIFICATION_CHECKLIST.md`), and a gate that is always red is read by nobody. `--fix-lines` heals it by moving the
+  line to where the same words now begin in the same file, never by matching looser text. (2) **What drift cannot heal
+  is the signal**: the one entry whose words truly left its file (P-ui-36) was a rule its owner had already dropped, which is
+  exactly what the gate is for. (3) **A seeded id took the count, not the next free number**, so it collided with
+  P-other-18 the first time an entry had been struck; ids now take one past the highest.
 
 ## 8. Appendix A: the skills, hand-audited (2026-11-07)
 
@@ -523,3 +569,26 @@ Of the C skills, the ones that MAKE content and would gain from the shape are `b
 - The hand-offs: the `team-task` issues with their `kind:` and `area:` labels (`python3 Tools/Build/team_tasks.py list`,
   or the GitHub API), the last 80 PRs' titles and bodies for revert / again / fix-after / follow-up.
 - The skills' line counts and reference files: `wc -l .claude/skills/*/SKILL.md`; `ls .claude/skills/*/references`.
+
+- 2026-11-16, the look gate after the Swordfish rename: (1) **a gate keyed on a file path goes red on every rename**:
+  the five sword trails moved from `Rhino.prefab` to `Swordfish.prefab` (#1968) and `--check` reported 10 new and
+  10 fixed, the same ten, so bleeding-edge carried a red look gate that said nothing about the look. (2) **Key an
+  offender on what it is, keep the path to name it**: a fingerprint of the renderer with every path left out pairs a
+  moved signal with the one that left. (3) **A forgiving gate needs its negative controls more than a strict one**: the
+  pairing is one to one, so a copy still fails, and a move that changed the material still fails; both are in the
+  self-test beside the move that passes.
+
+- 2026-11-30, two fun cards that disagree (the Goby in Perch Run): (1) **a card is about the build it was flown on**:
+  the yes and the no were three days apart, and between them the hull lost its cruise, so they judged two different
+  vessels; the flight record's commit and its button events showed it in one line each (Will: zero dart presses). (2)
+  **Count the presses that did nothing**: "weakest Verb" sounds like a feel problem, but a third of the presses were
+  silently dropped, which is a correctness problem a person feels as weakness. (3) **A silent no-op is the worst
+  failure for a verb**: both kinds (let go during the cooldown, fired into a wall) did nothing and showed nothing, so
+  the person could not learn the rule; the fix keeps the press and shows the wall instead of changing what a dart does.
+  (4) **Read the zero-ring race first**: the race that went nowhere carried the clearest cause (the nose dipping into
+  the hull's own start pad).
+- **2026-12-09, D2 confirmed after five weeks.** The look language waited from 11-07 to 12-09 and was answered with one
+  word the day it was put to Garrett as a ten-line background (what it is, where it came from, what it blocks, the one
+  decision) instead of a link to the 87-line draft. Lesson: (1) **an ask blocked on a person for weeks is usually
+  missing its background, not the person's attention**: give the background with the ask, in the reader's words; (2)
+  **ask the one decision, not the whole document**: the 14 rules were confirmed through the single call they hang on.

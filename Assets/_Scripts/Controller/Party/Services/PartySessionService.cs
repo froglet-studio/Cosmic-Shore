@@ -97,6 +97,7 @@ namespace CosmicShore.Gameplay
         private readonly HostConnectionDataSO _connectionData;
         private readonly GameDataSO _gameData;
         private readonly UgsRequestPolicy _policy;
+        private readonly IdentitySaveCoalescer _identitySave = new();
 
         /// <summary>
         /// UGS multiplayer service, resolved fresh at use time. Never cache
@@ -173,6 +174,7 @@ namespace CosmicShore.Gameplay
             session.PlayerJoined            += OnSessionPlayerJoined;
             session.PlayerHasLeft           += OnSessionPlayerHasLeft;
             session.PlayerPropertiesChanged += OnSessionPlayerPropertiesChanged;
+            session.Changed                 += LobbyReadPacer.NoteSdkSessionChanged;   // B54: the SDK may have just read it
         }
 
         internal void Detach(ISession session)
@@ -181,6 +183,7 @@ namespace CosmicShore.Gameplay
             session.PlayerJoined            -= OnSessionPlayerJoined;
             session.PlayerHasLeft           -= OnSessionPlayerHasLeft;
             session.PlayerPropertiesChanged -= OnSessionPlayerPropertiesChanged;
+            session.Changed                 -= LobbyReadPacer.NoteSdkSessionChanged;
         }
 
         // ─────────────────────────────────────────────────────────────────────
@@ -204,6 +207,8 @@ namespace CosmicShore.Gameplay
             _connectionData = connectionData;
             _gameData = gameData;
             _policy   = policy ?? UgsRequestPolicy.CreateDefault();
+            // What the Online list and the party tree show, marked on the test log as it changes (Play only).
+            RosterMarks.Attach(connectionData, () => ActiveSession?.Id);
         }
 
         // ─────────────────────────────────────────────────────────────────────
@@ -226,25 +231,39 @@ namespace CosmicShore.Gameplay
         {
             if (ActiveSession != null) return;
 
-            var opts = new SessionOptions
-            {
-                MaxPlayers       = maxPlayers,
-                IsLocked         = false,
-                IsPrivate        = true,
-                PlayerProperties = BuildLocalPlayerProperties(),
-            }.WithRelayNetwork();
-
+            // The Relay region is the player's choice in Settings > REGION (RelayRegionPreference; null = Auto, the
+            // region closest to this host). Every guest connects to it, so it is the one number that decides a
+            // cross-continent party's ping. A region Relay refuses falls back to Auto once.
             // Single-flight under "party:create": two callers racing to create collapse into one
             // request and both observe the same session. The policy retries RateLimited / Transient
             // / Benign failures with jittered back-off and a Conflict (NetworkManager still shutting
             // down) exactly once; everything else propagates.
-            var session = await _policy.ExecuteAsync("party:create",
-                async () => await _multiplayerService.CreateSessionAsync(opts).AsMainThread());
+            float createStart = Time.unscaledTime;
+            var (session, region) = await RelayRegionPreference.CreateWithFallbackAsync(r =>
+            {
+                var opts = new SessionOptions
+                {
+                    MaxPlayers       = maxPlayers,
+                    IsLocked         = false,
+                    IsPrivate        = true,
+                    PlayerProperties = BuildLocalPlayerProperties(),
+                    // The session carries this build's Netcode protocol too (NetProtocol): the party session is the match
+                    // session, so every session this game makes says which builds can play in it.
+                    SessionProperties = new Dictionary<string, SessionProperty>
+                    {
+                        { NetProtocol.PropertyKey, NetProtocol.SessionProperty(NetProtocol.LocalTag) },
+                    },
+                }.WithRelayNetwork(r);
+                return _policy.ExecuteAsync("party:create",
+                    () => LobbyReadPacer.DuringSdkSessionCallAsync(
+                        async () => await _multiplayerService.CreateSessionAsync(opts).AsMainThread()));
+            }, "party:create");
             if (ReferenceEquals(ActiveSession, session)) return; // the coalesced second caller
+            RelayRegionPreference.MarkHostedSession(region);
             ActiveSession          = session;
             CreatedAtUnscaledTime  = Time.unscaledTime;
             Attach(ActiveSession);
-            CSDebug.LogVerbose(CSLogChannel.Party, $"[PartySessionService] Created party session {ActiveSession.Id} (maxPlayers={maxPlayers}).");
+            CSDebug.LogVerbose(CSLogChannel.Party, $"[PartySessionService] Created party session {ActiveSession.Id} (maxPlayers={maxPlayers}, region={region ?? "auto"}) in {Time.unscaledTime - createStart:0.0}s.");
         }
 
         /// <summary>
@@ -271,15 +290,86 @@ namespace CosmicShore.Gameplay
             // Through StaleLobbyMembership: a failed join (most often a Relay allocation that died with a frozen
             // host, "join code not found") left us listed in the lobby, and every later join into it was refused
             // "already a member" (the four-player test of 2026-10-30). Now a failure removes us, and a stale
-            // membership is cleared and the join made once more.
+            // membership is cleared and the join made again (up to twice, B40 again 2026-12-03).
+            // Under a time limit (B51): the SDK's join can stay pending for good - three simultaneous joins did, for
+            // 5.5 minutes, with the host already listing all three. At the limit the join fails like any other
+            // (UgsCallTimedOutException, not retried), StaleLobbyMembership removes us from the lobby the SDK did
+            // join, and the caller's recovery returns the pilot to a solo party.
+            string joinKey     = $"party:join:{sessionId}";
+            int    joinLimitMs = Math.Max(0, _policy.Settings.joinTimeoutSeconds) * 1000;
             var session = await StaleLobbyMembership.JoinAsync(_policy, sessionId,
-                () => _policy.ExecuteAsync($"party:join:{sessionId}",
-                    async () => await _multiplayerService.JoinSessionByIdAsync(sessionId, opts).AsMainThread()),
+                () => _policy.ExecuteAsync(joinKey,
+                    () => _policy.WithDeadlineAsync(joinKey,
+                        () => LobbyReadPacer.DuringSdkSessionCallAsync(
+                            async () => await _multiplayerService.JoinSessionByIdAsync(sessionId, opts).AsMainThread()),
+                        joinLimitMs, LeaveLateJoin)),
                 leaveOnFailure: true, tag: "PartySessionService");
             if (ReferenceEquals(ActiveSession, session)) return; // the coalesced second caller
+            // Launch blocker 6: a party session made by a build that speaks another Netcode protocol (or by an old build
+            // that publishes none) is left at once, before the Netcode connection is awaited - the host would refuse us
+            // with "NetworkConfig mismatch" and the player would see only a generic bounce (B35). The caller turns the
+            // exception into the authored "update your game" toast (PartyInviteController).
+            await LeaveIfProtocolMismatchAsync(session);
             ActiveSession = session;
             Attach(ActiveSession);
             CSDebug.LogVerbose(CSLogChannel.Party, $"[PartySessionService] Joined party session {ActiveSession.Id}.");
+        }
+
+        /// <summary>
+        /// A join given up at its time limit answered after all: nobody holds this session, so leave it.
+        /// </summary>
+        private void LeaveLateJoin(ISession late)
+        {
+            if (late == null || ReferenceEquals(late, ActiveSession)) return;
+            CSDebug.LogWarning($"[PartySessionService] A join given up at its time limit finished late (session {late.Id}) - leaving it.");
+            LeaveQuietlyAsync(late).Forget();
+        }
+
+        private static async UniTaskVoid LeaveQuietlyAsync(ISession session)
+        {
+            try { await session.LeaveAsync().AsMainThread(); }
+            catch (Exception e)
+            {
+                CSDebug.LogVerbose(CSLogChannel.Party, $"[PartySessionService] Leaving the late session did not go through ({e.GetType().Name}): {e.Message}");
+            }
+        }
+
+        /// <summary>
+        /// Reads the protocol every other member of a just-joined session publishes (<see cref="NetProtocol.PropertyKey"/>)
+        /// and, when any differs or is missing, leaves the session and throws <see cref="ProtocolMismatchException"/>.
+        /// A session with nobody else in it passes: there is nothing to compare, and the join's own outcome decides.
+        /// </summary>
+        private static async UniTask LeaveIfProtocolMismatchAsync(ISession session)
+        {
+            if (session?.Players == null) return;
+            string localId = session.CurrentPlayer?.Id;
+            var protocols = new List<string>();
+            var names     = new List<string>();
+            foreach (var p in session.Players)
+            {
+                if (p == null || p.Id == localId) continue;
+                protocols.Add(p.Properties != null && p.Properties.TryGetValue(NetProtocol.PropertyKey, out var pv) ? pv?.Value : null);
+                names.Add(p.Properties != null && p.Properties.TryGetValue(DISPLAY_NAME_KEY, out var dn) ? dn?.Value : null);
+            }
+
+            string local   = NetProtocol.LocalTag;
+            var    verdict = NetProtocol.DecideAgainstMembers(local, protocols, out int at);
+            if (verdict is ProtocolCompatibility.Same or ProtocolCompatibility.NoPeers) return;
+
+            string remote = at >= 0 ? protocols[at] : null;
+            string name   = at >= 0 ? names[at] : null;
+            CSDebug.LogWarning($"[PartySessionService] Leaving party session {session.Id}: {verdict} - this build's protocol is " +
+                               $"{local}, member '{name}' publishes {(string.IsNullOrEmpty(remote) ? "none" : remote)}.");
+            NetSessionRecorder.Mark("protocolMismatch", $"{verdict} local={local} remote={(string.IsNullOrEmpty(remote) ? "none" : remote)}");
+            try
+            {
+                await session.LeaveAsync().AsMainThread();
+            }
+            catch (Exception e)
+            {
+                CSDebug.LogVerbose(CSLogChannel.Party, $"[PartySessionService] Leave after protocol mismatch failed ({e.GetType().Name}): {e.Message}");
+            }
+            throw new ProtocolMismatchException(verdict, local, remote, name);
         }
 
         /// <summary>
@@ -290,10 +380,11 @@ namespace CosmicShore.Gameplay
         {
             if (ActiveSession == null) return;
             var session = ActiveSession;
+            bool wasHost = session.IsHost;
             ClearSession();
             try
             {
-                if (session.IsHost)
+                if (wasHost)
                     await session.AsHost().DeleteAsync().AsMainThread();
                 else
                     await session.LeaveAsync().AsMainThread();
@@ -303,6 +394,14 @@ namespace CosmicShore.Gameplay
             {
                 CSDebug.LogVerbose(CSLogChannel.Party, $"[PartySessionService] Leave error (session already gone?): {e.Message}");
                 CSDebug.LogVerbose(CSLogChannel.Party, $"[PartySessionService] NetDiag: class={CosmicShore.Utility.NetworkDiagnostics.ClassifyException(e)} | {CosmicShore.Utility.NetworkDiagnostics.GetSnapshot()}");
+                // A client whose leave failed may still be listed in that party's lobby, and its next join there would
+                // be refused "already a member" (B40: Will's join 44 s after leaving Caleb's party, 2026-12-02). Remove
+                // ourselves now; a 404 (not listed, or the lobby is gone) is swallowed. One request, only on a failed leave.
+                if (!wasHost)
+                {
+                    bool removed = await StaleLobbyMembership.TryRemoveSelfAsync(_policy, session.Id, "PartySessionService");
+                    NetSessionRecorder.Mark("staleMembership", $"PartySessionService: client leave failed, removed={removed}");
+                }
             }
         }
 
@@ -318,10 +417,22 @@ namespace CosmicShore.Gameplay
         }
 
         /// <inheritdoc/>
-        public async UniTask UpdateLocalPlayerPropertiesAsync(string displayName, int avatarId)
+        /// <remarks>
+        /// Called on every profile change (each crystal, each spend), so a repeat of what this session already holds is
+        /// skipped and saves made while one runs are merged (<see cref="IdentitySaveCoalescer"/>, BUGS.md B56).
+        /// </remarks>
+        public UniTask UpdateLocalPlayerPropertiesAsync(string displayName, int avatarId)
         {
             var session = ActiveSession;
-            if (session == null) return;
+            if (session == null) return UniTask.CompletedTask;
+            return _identitySave.RequestAsync(session.Id,
+                string.IsNullOrEmpty(displayName) ? "Pilot" : displayName, avatarId, SaveLocalPlayerPropertiesAsync);
+        }
+
+        async UniTask<bool> SaveLocalPlayerPropertiesAsync(string sessionId, string displayName, int avatarId)
+        {
+            var session = ActiveSession;
+            if (session == null || session.Id != sessionId) return true; // left or moved on: nothing to save there
 
             try
             {
@@ -339,20 +450,21 @@ namespace CosmicShore.Gameplay
                     }
                     firstAttempt = false;
                     session.CurrentPlayer.SetProperty(DISPLAY_NAME_KEY,
-                        new PlayerProperty(string.IsNullOrEmpty(displayName) ? "Pilot" : displayName,
-                            VisibilityPropertyOptions.Public));
+                        new PlayerProperty(displayName, VisibilityPropertyOptions.Public));
                     session.CurrentPlayer.SetProperty(AVATAR_ID_KEY,
                         new PlayerProperty(avatarId.ToString(), VisibilityPropertyOptions.Public));
                     await session.SaveCurrentPlayerDataAsync().AsMainThread();
                 });
                 CSDebug.LogVerbose(CSLogChannel.Party, $"[PartySessionService] Local player properties updated (displayName='{displayName}').");
+                return true;
             }
             catch (Exception e)
             {
-                // Non-fatal: peers keep the stale name until the next session
-                // (re)join. Never throw into the profile-change event chain.
+                // Non-fatal: peers keep the stale name until the next change or (re)join. Never throw into the
+                // profile-change event chain.
                 CSDebug.LogWarning(
                     $"[PartySessionService] UpdateLocalPlayerProperties failed ({e.GetType().Name}): {e.Message}");
+                return false;
             }
         }
 
@@ -405,11 +517,15 @@ namespace CosmicShore.Gameplay
                 { MATCH_NAME_KEY,      new PlayerProperty(string.Empty,          VisibilityPropertyOptions.Public) },
                 { JOINED_PARTY_KEY,    new PlayerProperty(string.Empty,          VisibilityPropertyOptions.Public) },
                 { INVITE_PAYLOADS_KEY, new PlayerProperty(string.Empty,          VisibilityPropertyOptions.Public) },
+                // This build's Netcode protocol, read by a joiner before it waits on the connection
+                // (LeaveIfProtocolMismatchAsync). UGS allows 10 player properties: with the fair-play pass below this
+                // makes 10, so a new party-session player key needs one retired first.
+                { NetProtocol.PropertyKey, NetProtocol.PlayerProperty(NetProtocol.LocalTag) },
             };
 
             // Fair play (phase B): this account's pool pass, shown only to this party, so its host can check the
             // account belongs in its pool (HostConnectionService.CheckJoinedMemberPoolAsync). Absent while the gate is off.
-            if (CosmicShore.Core.FairPlayTrustGate.Enabled && !string.IsNullOrEmpty(CosmicShore.Core.FairPlayTrust.Pass))
+            if (CosmicShore.Core.FairPlayTrustGate.IsActive && !string.IsNullOrEmpty(CosmicShore.Core.FairPlayTrust.Pass))
                 props[CosmicShore.Core.FairPlayTrust.PassPropertyKey] =
                     new PlayerProperty(CosmicShore.Core.FairPlayTrust.Pass, VisibilityPropertyOptions.Member);
             return props;

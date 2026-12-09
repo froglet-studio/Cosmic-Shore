@@ -19,6 +19,7 @@ MonoBehaviour:
   shieldOnSeed: 2
   stanceShieldOnSeed: 1
   bondingDepth: 50
+  wallPlane: 1
   brickShortSide: 3
   brickDepth: 0.5
   massSizeMultiplierAtFull: 2
@@ -32,7 +33,14 @@ MonoBehaviour:
   ownPullSpeed: 20
   opponentPullSpeed: 6
   pullRotateRate: 8
-  shieldRippleStep: 0.08
+  edgeChunkSites: 3
+  hotChunksPerSweep: 3
+  coldChunksPerSweep: 1
+  lostBrickChecksPerFrame: 24
+  panelChecksPerSweep: 16
+  shieldsPerFrame: 6
+  panelsPerFrame: 2
+  shieldRippleStep: 0.2
   beamSeconds: 0.35
   beamWidth: 0.6
   lockPanelClearance: 0.25

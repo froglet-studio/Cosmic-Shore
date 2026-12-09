@@ -369,6 +369,9 @@ namespace CosmicShore.Gameplay
             return _tintWritten;
         }
 
+        // Cached once per instance: a method-group conversion allocates a delegate per schedule.
+        System.Action _settleTint;
+
         void StartTintTransition(Color fromBright, Color fromDull, Color toBright, Color toDull, float duration)
         {
             StopTintTransition();
@@ -383,7 +386,7 @@ namespace CosmicShore.Gameplay
 
             WriteTint(fromBright, fromDull); // frame 0 is the start pair - never a flash of the end
             _tintDriver = StartCoroutine(DriveTintTransition());
-            PrismTimerManager.EnsureInstance()?.ScheduleAction(this, duration, SettleTint);
+            PrismTimerManager.EnsureInstance()?.ScheduleAction(this, duration, _settleTint ??= SettleTint);
         }
 
         IEnumerator DriveTintTransition()

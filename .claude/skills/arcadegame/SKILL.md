@@ -37,9 +37,10 @@ Write these down before any file. Each is a decision the sibling docs record a t
 | **Comeback rate** | `ComebackRatePerScoreDeficit` is a FUNCTION OF THE TARGET (`bonusLevels = deficit x rate`). The generator ASSERTS a quarter-of-target deficit buys >= 1 element level. This trap has bitten seven modes. |
 | **Arena** | Reference an existing cell where the mode wants what it authors (Bends -> Rampage, Salvo -> Boneyard, Undertow -> Wildlife Liberation). Fork ONLY for a reason the doc can state (a different volume LADDER, a species the arena must grow, a court the forest must sit inside). Four `CellConfigDataSO`s via `CellTypeChoiceOptions.IntensityWise`, list order = intensity. A forked ladder is DERIVED (measured baseline x forest ratio), never typed. **A bigger membrane needs `CytoplasmShardDistance`**: `SnowChanger` fills the whole sphere at one shard per spacing³, so a radius-k×1,200 shell at the prefab's 120 builds k³ × 4,189 shards (Cleave's 3,600 shell built ~113,000 until 2026-10-26). Derive the spacing in the generator as 120 × R / 1,200 (`author_cleave_assets.py`); `python3 Tools/Build/check_cytoplasm_shards.py` fails any config above 3× a standard cell's count. |
 | **Vessel lock** | The card's `Vessels` list. Nothing mode-local: three platform layers clamp off it. A card that lists SEVERAL hulls is an ARENA card - use the `/arenagame` skill on top of this one (the fleet facts, the per-hull `StartingElements` table, the `ArenaGames` roster). |
+| **Intensity ladder** | The standard element ladder (Garrett, 2026-11-16; `Docs/ElementalLoop/PLAYBOOK.md` step 2): I1 nothing, I2 every hull starts at level 5 in the game's element (`ElementLadder`, applied by the platform to a card with no `StartingElements`), I3 adds team crystals of that element (each team's own, `ElementalCrystalImpactor.RestrictTo`, Harvest's pattern), I4 adds fauna of that element in the cell's colour (a per-rung spawn profile). The mode's own rungs (track, environment, AI) shape difficulty ON TOP of it. Authoring a `StartingElements` row opts the card out of the I2 default for every hull and rung, so do it only for a reason the doc states. |
 | **Team race** | Always a DOMAIN race. A per-player winner was tried (Wildlife Liberation) and reverted - three playable domains, four seats. |
 | **AI** | The narrowest hook that works: nothing (Rampage - crystal seeking IS the loop), `SetDriftLookTargetProvider` (Bends), `SetExternalTargetProvider` (Scramble). An AI's PLACED or FIRED thing must go through the replicated path (`PerformShipControllerActionsReplicated`, `ScarabJukeController.TryAutopilotDash`) - an AI runs server-only, and an all-AI domain that cannot play is a defect (the Tollway rule). |
-| **Min players / domains** | A RULE, not a preference: 2/2 for a duel (you cannot hit a teammate), 1/2 for a race against the arena. |
+| **Min players / domains** | A RULE, not a preference: 2/2 for a duel (you cannot hit a teammate), 1/2 for a race against the arena. `MinPlayersAllowed` is the seats the launch screen OPENS with; the host can remove every AI (`SO_ArcadeGame.FewestSeats` is 1, 2026-12-03). So a mode that cannot END with one team (a duel scored on `CombatPoints`, a joust) goes into `ArcadeGameConfigureModal.NeedsTwoTeams`, which holds Start until a pilot is on a second team; `OneTeamStartRuleTests` reads every listed card's scene and fails when such a mode is missing. |
 
 ## 2. The C# (four files, namespace `CosmicShore.Gameplay`)
 
@@ -76,6 +77,15 @@ Then the platform rows, in this order:
   offers no Test Flight, silently. Eight modes shipped that way because their generators pre-dated
   `register_preview`; `Tools/Build/author_mode_previews.py --check` now holds those eight, and a
   new mode registers its own through the library.
+- **A gate race (any `GateRaceController` subclass) adds its line to `RaceCourseSource.For` and
+  `GateRaceModes`** (and `RaceCourseSourceTests.Races`). The card's preview has no scene to read,
+  so this switch is the ONLY way it learns the course: fifteen vessel Time games shipped without
+  it, and every one of their cards previewed a bare shell that never changed with intensity
+  (fixed 2026-11-10, `claude/great-meitner-72uziq`; `EveryGateRaceControllerIsRegistered` now fails).
+- **A preview definition's cells are the SCENE's cells.** `PreviewCellsByIntensity: []` is not
+  "authored": a generator that writes `[]` plus a donor's cell (hull_time_race.py wrote the Skim Race
+  cell for every hull Time race) shows another mode's world. `author_preview_intensities.py --check`
+  fails on that drift; run it after any scene cell change.
 
 ## 3. The generator (`Tools/Build/author_<mode>_assets.py`)
 
@@ -437,6 +447,80 @@ Corona (the Manta's Charge game, 2026-11-10, `claude/amazing-goldberg-7zn80e`, `
   render the new card by name, and know a named run skips the manifest. Add the new scene to
   `author_preview_spawns.SCENE_FOR_MODE` too: Kelpwood shipped without it and its preview went unchecked.
 
+Glasshouse (the Angler's Mass game, 2026-11-10, `claude/peaceful-cerf-vpl3x8`, `GLASSHOUSE.md`) taught five:
+- **Mass with no roster owner (flora, laid structure) is credited into the existing stat by DELTAS, never by
+  assignment.** `StatsManager` moves `VolumeRemaining` by += / -= for every trail prism between your samples, so writing
+  the garden's total over it erases the trail. Keep a book of what each pilot was credited (`GlasshouseGarden.ShareBook`)
+  and add only the change; a test interleaves both producers and asserts "trail + garden".
+- **A grazing arena needs a NUCLEUS to be fair.** Without one, a herbivore eats only what is not its own colour and the
+  herds are born in the controlling (leading) colour, so the leader's mass is immune and the trailer's is eaten
+  (Tapestry's reason for having no fauna). With one, everything outside it is edible whatever its colour
+  (`Cell.IsPreyForHerbivore`), and the nucleus is a sanctuary, so count only mass outside it.
+- **A species the cell must KNOW but never plant wild** (the Angler's seed reads `SpawnProfile.SupportedFloras`) is a
+  mode-owned config copy with `SpawnProbability: 0`, no initial batch and no seeder floor: `AllowSpawn` is
+  `Random.value < p`, so 0 never plants, and reproduction (`Flora.SpawnOffspring`, its parent's colour) still spreads it.
+  A non-positive `FloraPopulationScale` is read as 1, so the scale cannot do this.
+- **`ScoreReveal`'s fourth argument is `formatAsTime`, not "did win".** A points mode passes `false` on both sides;
+  Tapestry and Bloomrush passed `true` on victory and so showed a volume as `MM:SS:CS` (fixed 2026-11-11,
+  `claude/wonderful-franklin-x851ah`). `PointsRuleRevealTests.EveryShippedPointsRule_RevealsAWin_AsACount` now fails
+  any scoring-rule asset with `golfRules: 0` whose win reveal formats as a time.
+- **"The next free id" was taken twenty minutes before the push** (Harvest, the Thresher's Space game, on a sibling
+  session of the same plan). Re-scan every branch for the enum value AND the toast id right before the first push,
+  not only at design time. The generator mints guids from names, so a renumber moved only the ids and the
+  always-unlocked row.
+Harvest (the Thresher's Space game, 2026-11-10, `claude/keen-rubin-rw7p6q`, `HARVEST.md`) taught five:
+- **Fly the vessel's own solver round the arena before laying the arena.** The sheaves were built, baked and gated on
+  a premise nobody had flown: that a circling Thresher's chain sweeps a sheaf's stalks. Its chain TRAILS (21-60 u behind
+  at cruise) and cuts only its own path, so the stalks starved the loop (0-11 cuts a lap). Compiling the shipped
+  `ThresherChainSolver.cs` against `card_art_harness/UnityShim.cs` in a console project, with the dials read from the
+  asset, answered it in an hour (`Tools/Build/harvest_stalk_lab/`). Do that at the brief, when the arena is still a
+  drawing.
+- **A destruction race on a field that never regrows must fit three domains' targets in the smallest hostile pool**,
+  or the field can run dry with nobody at the target. Rampage restocks through flora; a baked field does not. Assert
+  it per rung (`author_harvest_assets.py`); it cut Harvest's target from 1,500 to 750.
+- **A colour rule over N sheaves must be fair at each rung's N.** "One in three" gave 2 / 1 / 1 among twelve; check
+  the counts per domain in the mirror and pin them in a test.
+- **A generator check that the BAKE equals the mirror deadlocks the run that changes the field** (second pass,
+  2026-11-10). The bake reads the prefab on disk, the generator refuses to write the new prefab while the bake is stale,
+  so neither can move first. Gate the comparison on the prefab being unchanged by this run (`g.read(rel) ==
+  g.files[rel]`), print "re-bake, then re-run" otherwise, and let `--check` (which diffs the prefab) carry the rest.
+  Order: generator, `bake_prism_layouts.py`, generator `--check`.
+- **A mode's own creatures are its own COPIES of a species config** (Harvest I4 copies four, Serpentine's
+  `_own_cell_assets` pattern): regex-replace only `m_Name` and the three population numbers, fail if any key is not
+  found exactly once, and mint the guid from the new name. Editing the shared asset retunes every mode that uses it.
+
+Shatterplane (the Brittle Star's Space game, 2026-11-10, `claude/fervent-edison-ol600q`, `SHATTERPLANE.md`) taught seven:
+- **A mode may SIZE an ability that reads the world, through the world.** The ring blast is as wide as the nucleus of the
+  cell it blows in, so "make the ring reach a little further" is an ARENA change: give the cell configs the standard
+  `NucleusPrefab` (a cell with none cannot be sized, and the blast falls back to the vessel's own constant), then call
+  `arenaCell.SetNucleusWorldRadius(r)` and `NucleusIsControlZone = false` on EVERY peer in `OnNetworkSpawn` (a radius asked
+  for before the cell builds its nucleus is honoured when it does; Wrecking Ball's rule). The generator greps the executor
+  for the read (`NucleusVisualWorldRadius`) so the lever fails loudly the day the vessel stops reading it.
+- **Model the verb's tolerance before sizing the arena.** `shatterplane_budget.ring_yield` ran the hull's own disk test
+  (`BrittleStarRules.DiskReaches`) against a plate at 0-45 degrees of tilt: on the planned 19-tile plates one degree already
+  lost 18%, and the big plates did not all fit the field. The shipped plates are smaller and more numerous. The concept
+  renders the person approved were the old size: say what moved and why.
+- **`audit_prism_clipping.py` takes the Spawnable TYPE, not the prefab stem.** Given `SpawnableShatterplane1` it reported
+  `0 generators on 0 prefabs ... clipping: 0`, which reads as a pass; `SpawnableShatterplane` ran 16 audits. Read the
+  generator count before the clipping count.
+- **`TemplateText` is `CosmicShore.UI`** (its file sits under `Data/`): a rule that subclasses `RampageScoringRuleSO` to
+  move its literal results text into authored fields needs that using. The reference compile caught it; the stub-free
+  using-directive gate passed once it was there.
+- **Never `git stash -u` while a background reference compile reads the tree** (it hides the untracked new files mid-run);
+  merge another branch from a clean tree or after the compile ends. And the card accent belongs on a structure the camera
+  sees face-on: turning the `CAMERAS` row was faster than scoring structures by view.
+- **Two sessions working ONE plan will take the same id, and only one of the two collisions conflicts.** Harvest (the
+  Thresher's Space game, from the same `PLAN.md`) landed `GameModes` 88 and toast 163 an hour before this PR merged.
+  `GameModes` conflicted; `GameToastSituation` auto-merged into two members worth 163 with NO marker. The loser renumbers
+  (its own enum, generator `MODE_ID`, toast id, preview mapping, test case, docs; the generator re-emits the card, toast
+  config, preview and unlock list), skipping ids a third in-flight branch claims (Glasshouse, 89 / 164). Run a duplicate-
+  value check over every enum after the merge, and scan EVERY branch for the next free id right before the PR.
+- **...and they get the same FOLLOW-UP too, so a platform hook gets built twice.** "I3 team crystals, I4 fauna" reached
+  Harvest's and Shatterplane's sessions alike; each added its own team gate (`ElementalCrystalImpactor.RestrictTo` and a
+  `TeamElementalCrystalImpactor` subclass). Harvest merged first, so Shatterplane adopted `RestrictTo` and deleted its
+  class. Before adding a hook to a platform class, `git log origin/bleeding-edge -- <that class>` and read the sibling
+  mode's newest commits; when two sessions work one plan, assume the other one is building the same thing.
+
 ## 4. Gates (no Unity needed; run them all)
 
 ```
@@ -453,6 +537,8 @@ python3 Tools/Build/author_preview_spawns.py --check
 python3 Tools/Build/render_card_backgrounds.py --check    # the card's background is its CURRENT arena
 python3 Tools/Build/bake_prism_layouts.py --check       # a CellEnvironmentSpawnableBase arena loads from its bake (ECOSYSTEM §62.2b)
 python3 Tools/Build/author_card_backgrounds.py --strict   # every live card wears its own
+python3 Tools/Build/maelstrom_tiers.py --write && python3 Tools/Build/maelstrom_tiers.py --check
+                                                          # every arcade card is in one Maelstrom tier; a new one joins the Floor (Docs/MaelstromSystem/INTENSITY_TIERS.md)
 ```
 
 **After the generator runs, the open Editor has NOT seen the build-scene registration.**

@@ -1105,6 +1105,16 @@ hand-edited, `yaml.load` it with a tag-tolerant loader
 (`L.add_multi_constructor('tag:unity3d.com', lambda l, s, n: None)`, documents split on `^--- `)
 before trusting it - 58 assets parse in a few seconds.
 
+**A colon at the END of a line inside a multi-line plain scalar is fatal to UNITY too, not only to a strict
+reader** (cece/cool-dijkstra-4puf92, 2026-11-10). The Manta's map shipped `AbilityDescription: Hard flat turns ...
+the Manta faster:` with the text continuing on the next line, and Unity refused the whole asset ("Parser Failure at
+line 60: Expect ':'", Bug Ledger E-251530c87b, from three collaborators' editors), so every ability on the hull read
+nothing. The text came from `author_manta_kit_assets.py`, whose `--check` compares bytes, so it stayed green and a
+re-run re-broke any hand fix. That generator now `yaml.safe_load`s every `.asset` it would write and refuses to write
+one that does not parse (negative-controlled by putting the unquoted text back). **A byte-comparing `--check` cannot
+see a file it wrote itself that nothing can read**: give any generator that writes free text a parse gate as well as
+a drift gate, and quote the text through one helper.
+
 ### Technique: extracting a macOS `.dmg` on Linux with nothing installed
 
 No `7z`, `hfsplus` or `dmg2img` in the container. A UDIF `.dmg` ends in a 512-byte `koly` trailer
@@ -1228,3 +1238,13 @@ pointing at a parent that no longer exists. `author_voyage_window.py`'s `subtree
 kinds. Its `validate` then proves that no local `{fileID: N}` dangles anywhere in the file; that check is what makes the
 delete trustworthy. A copy that keeps the instance (QuestsView from MissionView, 2026-11-08) needs nothing special,
 because fileIDs are local to the file.
+
+### Trap: a prefab modification's `propertyPath` may be single-quoted, and a regex without the quote misses it
+
+Unity writes `propertyPath: 'm_Materials.Array.data[3]'` (quoted, because of the brackets) in some prefabs and the
+bare form in others; Goby.prefab and Squirrel.prefab carry the quoted one. A reader written against the bare form
+reports "no override" and every later check describes the wrong materials: the domain-share gate on
+`cece/affectionate-ritchie-sekkmk` (2026-12-02) read the Goby and Squirrel as wearing `GreenAccent` on the Domain slot,
+which their quoted overrides had replaced with `BlueBaseOpaque`. Match `'?m_Materials\.Array\.data\[(\d+)\]'?`, and
+the `target:` line may wrap (`guid: <g>,\n        type: 3}`), so use `\s+` there. `author_engine_flare_assets.py`'s
+`MODIFICATION` regex is a worked example; its `--self-test` feeds it the quoted, wrapped shape.

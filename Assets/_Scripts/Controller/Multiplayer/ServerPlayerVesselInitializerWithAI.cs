@@ -180,10 +180,12 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            // Use AI profile list for names when available; fall back to aiInitializeDatas templates.
+            // Use AI profile list for names when available; fall back to aiInitializeDatas templates. Seat i flies
+            // the pilot the configure panel showed on AI seat i's pedestal (SO_AIProfileList.ForSeat, the rule
+            // ConfigureSeatLineup draws with); it used to be a random draw, so the pilot shown never played.
             List<AIProfile> profiles = null;
             if (aiProfileList != null)
-                profiles = aiProfileList.PickRandom(aiCount);
+                profiles = aiProfileList.ForSeats(aiCount);
 
             // Maelstrom: the AI roster is dealt ONCE and replayed into every later round, so the
             // party races the same named, same-coloured opponents all tournament instead of a
@@ -271,19 +273,7 @@ namespace CosmicShore.Gameplay
                     // A placed domain is never written into a count dict that lacks its key:
                     // GetBalancedDomain requires a domain in BOTH dicts, and a half-known key sets a
                     // minTotal no listed domain can then match, starving the pick to its error path.
-                    var placed = i < gameData.RequestedAIDomains.Count
-                        ? gameData.RequestedAIDomains[i]
-                        : Domains.Blue;
-                    if (placed != Domains.Blue)
-                    {
-                        aiDomain = placed;
-                        if (totalCounts.ContainsKey(aiDomain)) totalCounts[aiDomain]++;
-                    }
-                    else
-                    {
-                        aiDomain = GetBalancedDomain(totalCounts, humanCounts);
-                        totalCounts[aiDomain]++;
-                    }
+                    aiDomain = PlacedOrBalancedDomain(i, gameData.RequestedAIDomains, totalCounts, humanCounts);
 
                     // Deal the seat so every later round of this tournament replays it. Appended
                     // in loop order, which is the order it is read back in.
@@ -319,8 +309,30 @@ namespace CosmicShore.Gameplay
                 // every handicap installed later (a gate race arming its racers) reads the same one.
                 var difficulty = gameData.RequestedAIDifficultyAt(i);
                 gameData.SetAIPilotDifficulty(aiPlayer.PlayerNetId, difficulty);
+                // Replicated too, so a guest's analytics can name the level it raced (ai_difficulty).
+                aiPlayer.NetAIDifficulty.Value = (int)AIDifficultyRules.Resolve(difficulty);
                 ConfigureAIPilot(aiVesselNO, difficulty);
             }
+        }
+
+        /// <summary>
+        /// The domain AI seat <paramref name="ordinal"/> flies, counted into <paramref name="totalCounts"/>: the one
+        /// the host PLACED for it on the launch panel (<c>GameDataSO.RequestedAIDomains</c>, entry i is bot i), else
+        /// the balanced pick. Blue, and anything past the end of the list, means not placed.
+        ///
+        /// <para>ONE rule for every dealer of AI seats. The Maelstrom deals its seats in the hub
+        /// (<c>MaelstromController.DealAISeats</c>) and had only the balanced half: a host who put both AI on Ruby
+        /// got one on Ruby and one on Gold in every round (Garrett and Yash, 2026-11-19).</para>
+        /// </summary>
+        public static Domains PlacedOrBalancedDomain(int ordinal, IReadOnlyList<Domains> placedDomains,
+            Dictionary<Domains, int> totalCounts, Dictionary<Domains, int> humanCounts)
+        {
+            var placed = placedDomains != null && ordinal >= 0 && ordinal < placedDomains.Count
+                ? placedDomains[ordinal]
+                : Domains.Blue;
+            var domain = placed != Domains.Blue ? placed : GetBalancedDomain(totalCounts, humanCounts);
+            if (totalCounts.ContainsKey(domain)) totalCounts[domain]++;
+            return domain;
         }
 
         /// <summary>

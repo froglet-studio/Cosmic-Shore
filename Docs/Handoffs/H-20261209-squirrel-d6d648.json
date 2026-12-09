@@ -1,0 +1,18 @@
+{
+  "id": "H-20261209-squirrel-d6d648",
+  "kind": "open",
+  "lane": "squirrel",
+  "laneName": "Squirrel",
+  "laneKind": "vessel",
+  "by": "Garrett",
+  "on": "2026-12-09T05:45:23+00:00",
+  "branch": "cece/dazzling-babbage-mg6erg",
+  "pr": 2586,
+  "note": "Merged in #2586 (2026-12-04): the Squirrel and the Goby take every material by name from their model .meta, with no slot-index overrides, and author_engine_flare_assets.py --check keeps the engine remapped by name. The look is unchanged, but nobody has looked at it in Unity yet: the hand test is in Docs/UNITY_VERIFICATION_CHECKLIST.md under 'Goby and Squirrel: materials by NAME' (Ruby, Gold, Jade; no '[VesselCustomization] ... wears none of the vessel's domain materials' warning).",
+  "signals": {
+    "laneKind": "vessel",
+    "handTests": false,
+    "merged": true
+  },
+  "source": "cli"
+}

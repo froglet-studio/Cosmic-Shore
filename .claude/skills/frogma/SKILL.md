@@ -1,18 +1,25 @@
 ---
 name: frogma
-description: Frogma, the team's design board - the ONE claude.ai Design canvas "Frogma" (formerly "Froglet Design Board" and "Menu Redesign B", https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2), in tabs, sections and groups like a Figma file (Menu Redesign, Compute Console, Menu Redesign C, ...), where every Cosmic Shore UI screen, variation and round of mockups is drawn, compared and picked before anything is built in Unity. Brings the board into the session at once (opens it, reads its live index, says what is new and what waits on a pick), compares a new design against the board's current boards and the built screen, and adds the new design as a new round (a titled section on a tab + boards + notes, laid out and gated offline) with the repo copy and Docs/MENU_REDESIGN_B.md updated; organises the canvas with sections (tinted frames under the boards), groups (dashed outlines), move, auto-arrange and an outline (layers) view. Use on "/frogma", "/design-board" (the old name), "frogma", "open the design board", "show me the board", "add this to the design board", "put the mockups on the board", "give me variations / more mockups of <screen>", "compare these designs", "group these boards", "put these in a section", "tidy / arrange the board", "show the layers / outline", a comment sent to Claude on the board (each goes to its own small agent, §4.5), "what is on the board for <screen>", "new UI for <screen>", a Frogma or Menu Redesign B link, or Docs/MenuRedesignB/**. Never creates a second canvas.
+description: Frogma, the team's design board - the ONE claude.ai Design canvas "Frogma v2" (https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq; the first canvas, "Frogma (archive)", https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2, is read-only since it filled up on 2026-11-28), in tabs, sections and groups like a Figma file (Menu Redesign, Compute Console, Menu Redesign C, ...), where every Cosmic Shore UI screen, variation and round of mockups is drawn, compared and picked before anything is built in Unity. Brings the board into the session at once (opens it, reads its live index, says what is new and what waits on a pick), compares a new design against the board's current boards and the built screen, and adds the new design as a new round (a titled section on a tab + boards + notes, laid out and gated offline) with the repo copy and Docs/MENU_REDESIGN_B.md updated; organises the canvas with sections (tinted frames under the boards), groups (dashed outlines), move, auto-arrange and an outline (layers) view. Use on "/frogma", "/design-board" (the old name), "frogma", "open the design board", "show me the board", "add this to the design board", "put the mockups on the board", "give me variations / more mockups of <screen>", "compare these designs", "group these boards", "put these in a section", "tidy / arrange the board", "show the layers / outline", a comment sent to Claude on the board (each goes to its own small agent, §4.5), "what is on the board for <screen>", "new UI for <screen>", a Frogma or Menu Redesign B link, or Docs/MenuRedesignB/**. Never creates a second canvas.
 ---
 
 # /frogma - Frogma, the one design board, in the session
 
-**The board:** the Design canvas **Frogma** (renamed 2026-11-03; Froglet Design Board on 2026-11-02, Menu Redesign B before),
-https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2 (Shombith's; the core four pick on it). Every UI screen of the game -
+**The board:** the Design canvas **Frogma v2**, https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq (Shombith's; the core four
+pick on it). **The archive:** the first canvas, **Frogma (archive)**, https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2
+(Froglet Design Board on 2026-11-02, Menu Redesign B before), reached claude.ai's cap of 511 files plus the page on
+2026-11-28 (Shombith: "create frogma v2 ... move what we use in the game today to the new board ... put this board in
+archive"). v2 holds only what the game uses: the Style Guide, the Menu tab (items 0-14) and the picked or built option of
+every later round (`Docs/MENU_REDESIGN_B.md` section 237 lists them). Every round, option and tab ever drawn up to Rev 147
+stays on the archive, copied in `Docs/MenuRedesignB/board-v1/`. **Never publish to the archive**: read it (Artifact
+`read`, `path`) to compare with an old option, and bring one back to v2 as a new round. Round numbers go on from the
+archive's: v2's first new round is Rev 148 (`frogma.py next-rev` holds that floor). Every UI screen of the game -
 menu, modals, HUD, start flow, loading - and every variation of one is a board on it, grouped in **rounds** (boards
 `R<N><Key>.dc.html` under a title note `rev<N>`), and the rounds are grouped in **tabs** (the canvas's pages, at most
 40): **Menu Redesign** (`menu-redesign`, the master tab: every round from Rev 3 to Rev 40, each old page a titled
 section), **Compute Console** (`compute-console`: Rev 38, 41, 42), **Menu Redesign C** (`menu-redesign-c`, from Rev 43),
 and one tab per new area, opened by **`/frogma-new`** (it asks the tab's name). A round never costs a tab. What was asked, drawn, picked and
-built per round is `Docs/MENU_REDESIGN_B.md`; a copy of every board is `Docs/MenuRedesignB/board/` (README indexes it).
+built per round is `Docs/MENU_REDESIGN_B.md`; a copy of every v2 board is `Docs/MenuRedesignB/board/` (README indexes it), the archive's is `Docs/MenuRedesignB/board-v1/`.
 Nothing is built in Unity until its board is picked on the canvas (`Docs/MENU_REDESIGN_B.md`, the three gates per item).
 
 **The helper:** `python3 .claude/skills/frogma/frogma.py` (`--self-test`). It never talks to claude.ai: the
@@ -26,7 +33,7 @@ Artifact tool reads and publishes, the helper works on the saved files: `status`
 One message, all in parallel:
 
 ```
-Artifact  action=open  url=https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2
+Artifact  action=open  url=https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq
 ArtifactComments  action=watch  url=<board>                    (comments sent to Claude wake this session: §4.5)
 Artifact  action=read  url=<board>  paths=["project/canvas.json"]  out_dir=<scratchpad>/board-live
 python3 .claude/skills/frogma/frogma.py status        (the repo copy, and the rounds waiting on a pick)
@@ -165,7 +172,7 @@ loads them; the ground is `#00041F` over `#00010A`. Copy the latest round's `<he
    board prefix with your number appeared, re-run `plan` with the new number and rename the files: a round's number is
    claimed when you publish, not when you plan it):
    ```
-   Artifact  action=publish  url=https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2  root=<root>
+   Artifact  action=publish  url=https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq  root=<root>
              file_path=<root>/project/canvas.json
              files={"project/R<N>Compare.dc.html": "project/R<N>Compare.dc.html", "project/R<N>A.dc.html": "...", ...}
    ```
@@ -188,8 +195,9 @@ loads them; the ground is `#00041F` over `#00010A`. Copy the latest round's `<he
 
 ## 4. After the pick
 
-A pick ("go with C") is recorded in the round's section (**Picked (name, date): "..."**) and the build goes through the
-screen's generator and `/ui-redesign-tracker` (it verifies the build against the board). A follow-up round on the same
+A pick ("go with C") is recorded in the round's section (**Picked (name, date): "..."**) and the build goes through
+**`/frogma-to-unity`** (spec in `Docs/UI/specs/`, the screen's generator, the gates, the proof beside the board, the
+status note under the board) and `/ui-redesign-tracker` (it verifies the build against the board). A follow-up round on the same
 screen is a new round, not an edit of the picked board: the board a section names is the record of what was approved,
 and a changed board would silently change the record. Edit an existing board only for a typo or when the person asks
 for that board changed ("make D brighter") and say so in the doc.
@@ -209,7 +217,7 @@ quick parallel changes instead of a queue:
    colour change), `run_in_background: true`, prompt:
    ```
    Follow .claude/skills/frogma/comment_agent.md exactly.
-   Board: https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2   Scratch: <scratchpad>/c-<thread id first 8>
+   Board: https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq   Scratch: <scratchpad>/c-<thread id first 8>
    Thread <id> on <File>.dc.html at <tid:path>  (location: <its [location] words>)
    Comment: "<the words>"
    [more threads on the same board, in order]
@@ -254,7 +262,10 @@ as this session: a new session re-arms it with `ArtifactComments watch url=<boar
   printed "512 files" and no board could be added. Count before planning; making room is the owner's call (Rev 68 took
   the superseded Rev 45 / Rev 48 boards off the canvas on Shombith's word, publishing `"project/<file>": null` with
   `overwrite_unread`, and their repo copies stayed). Put a round's notes in the title or the doc when only a few files
-  are left, and draw one tall board (fleet over window, 1920 x 2160) rather than two.
+  are left, and draw one tall board (fleet over window, 1920 x 2160) rather than two. **The first canvas filled for good on
+  2026-11-28** (511 files plus the page, a fixed claude.ai cap per version): the boards the game uses moved to Frogma v2
+  and the first canvas became the archive (section 237). When v2 nears the cap, do the same again (a v3 and an archive),
+  on the owner's word; images (`/_blob/`) do not count, so packing many tiny boards into one is the other way to make room.
 - **Edit the index the way `write_index` writes it** (`json.dump(..., indent=2, ensure_ascii=False)` plus a newline).
   A hand edit saved compact (`separators=(',',':')`) is valid, publishes fine, and turns the repo copy's
   `canvas.json` into one line: the PR then shows ~7,000 deleted lines (Rev 68/69, fixed by re-dumping with indent 2).
@@ -286,6 +297,26 @@ as this session: a new session re-arms it with `ArtifactComments watch url=<boar
   boards. Re-run `plan` on the fresh index, rename your files to the new number
   (`sed 's/Rev 47/Rev 48/g'` on the titles; the ids inside `/_blob/` ids are hex and need no change), `check`, publish.
 
+- **A picked board built in Unity is not done until a render of the BUILD has been set beside the board** (Voyages,
+  Rev 81 B5 + Rev 83 S2, 2026-11-09/10, `claude/epic-fermat-6c7n2l`; section 159 had promised it). The build compiled,
+  every gate was green, and the person's first screenshot "looks nothing like frogma's design": the window's old framed
+  tabs, the galaxy explorer at galaxy scale with its tier ladder, a cloned call to action at its own small size, square
+  hull renders drawn tiny in a wide box. The second pass, also unseen, kept half of those. A cloud session has no Unity:
+  say so BEFORE building and ask for a session on the person's computer (Remote Control, the `unity` CLI) or a screenshot
+  after each pass; never present a compile as a look.
+- **The UI kit's theming components undo a runtime restyle** (same branch, 2026-11-10). `KitThemedGraphic` (on a
+  frame's Fill, Border and brackets) and `KitText` (on a label) re-apply the kit's colour, face, size and capitals in
+  `OnEnable`, so a restyle made in code holds until the window is next opened. **Disabling them is not enough**
+  (`claude/sweet-mccarthy-ow25e2`, 2026-11-13: Shombith saw the tabs' dark boxes again after that fix): the menu's theme
+  pass (`UIThemeLive.RepaintKit`) calls `Apply()` on every `KitThemedGraphic` and `KitText` it finds, disabled ones
+  included, so a cleared fill turns dark again on the next theme or colour-set change. To take a kit frame away at
+  runtime, switch its pieces off as objects and give the button its own clear hit graphic with no colour transition
+  (`VoyageWindowTabs.Strip`); or change the element in its prefab.
+- **An element's mark is the HUD's flower, never a glyph you draw** (Shombith, 2026-11-12, on Rev 97: "wrong elemental
+  icons, check ecology for the correct ones the ones with petals are the ones we should use"). Five copies of the
+  element's white petal (`Assets/Resources/ElementPetals/<element>_petal.png`) turned 72 degrees about the centre, as
+  `ElementalBarsView.ConfigurePetal` lays them; white, no colour of its own. On a board, compose it in the generator
+  and carry it as a data URI (`r97_voyages.py` `_petals()`); in the game, `VoyageKit.Flower`.
 
 ## The design brief comes first (2026-11-07)
 

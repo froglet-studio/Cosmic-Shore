@@ -1,0 +1,68 @@
+{
+  "name": "Shimmer Mackerel Column",
+  "n": 160,
+  "genome": {
+    "r_sep": 1.3030618511228527,
+    "r_ali": 3.1045387478839723,
+    "r_coh": 9.268330945319118,
+    "w_sep": 1.4186545076436823,
+    "w_ali": 1.822025086935298,
+    "w_coh": 1.4167949506360267,
+    "v_min": 0.868424338716117,
+    "v_max": 1.816091863875437,
+    "turn": 0.6689703607743834,
+    "blind": 0.33389307258415263,
+    "level": 0.6389590910263723,
+    "mill": 1.5,
+    "pulse_amp": 0.0,
+    "pulse_hz": 0.011916314040720492,
+    "pulse_sync": 0.0,
+    "noise": 0.11674877389754466,
+    "home": 0.20296343001600484,
+    "leader_frac": 0.04289176756304451,
+    "leader_w": 0.0,
+    "pred_w": 4.182469636279453,
+    "pred_r": 7.718688522530579,
+    "split": 0.0717470311923937,
+    "vert_osc": 0.8416157331876908
+  },
+  "target": {
+    "mill": 0.6,
+    "polar": 0.25,
+    "flatness": 0.35,
+    "speed_cv": 0.12,
+    "groups": 1
+  },
+  "achieved": {
+    "polar": 0.23073886297467178,
+    "mill": 0.6624970871307685,
+    "nnd": 1.0600949022899782,
+    "extent": 1.866110686263236,
+    "flatness": 0.18733054194695958,
+    "speed_cv": 0.16074770550073564,
+    "groups": 1.0
+  },
+  "score": -0.33633499519000065,
+  "style": {
+    "bg": [
+      4,
+      10,
+      22
+    ],
+    "body": [
+      110,
+      190,
+      255
+    ],
+    "accent": [
+      255,
+      255,
+      255
+    ],
+    "glyph": "dart",
+    "scale": 1.0,
+    "view": 0.7,
+    "orbit": 0.006
+  },
+  "notes": "Tall spinning column that tightens its mill and shimmers when a hunter circles; a living vortex that slingshots ships flying through its axis."
+}

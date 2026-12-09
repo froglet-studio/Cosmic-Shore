@@ -339,6 +339,36 @@ def replace_block(text: str, old: str, new: str, label: str) -> str:
     return text.replace(old, new, 1)
 
 
+def own_scene_hashes(rel: str, content: str, scene_guid: str) -> str:
+    """A scene cloned from a donor carries the donor's `GlobalObjectIdHash` on its in-scene
+    NetworkObjects. Two peers then disagree on the value (an editor plays the committed one, a
+    peer that validated the scene has the scene's own) and the client fails to spawn the scene's
+    Game and Cell objects. Stamp the value the Editor's first save writes, so a generated scene
+    is right before anyone opens it and matches a scene `check_network_prefab_hashes.py --fix`
+    or the Editor already corrected. Objects that come from a nested prefab are left alone."""
+    import check_network_prefab_hashes as nph
+
+    def fix(m):
+        body = m.group(3)
+        if m.group(2) or "m_PrefabInstance: {fileID: 0}" not in body or not nph.HASH_RE.search(body):
+            return m.group(0)
+        want = nph.expected_scene_hash(scene_guid, m.group(1))
+        body = nph.HASH_RE.sub(lambda h: h.group(0).replace(h.group(1), str(want)), body, count=1)
+        return f"--- !u!114 &{m.group(1)}\n{body}"
+
+    return nph.BLOCK_RE.sub(fix, content) if rel.endswith(".unity") and "GlobalObjectIdHash" in content else content
+
+
+def scene_guid_of(rel: str, files: "dict[str, str]"):
+    """The guid of a queued scene: from its queued .meta, else the .meta on disk."""
+    meta = files.get(rel + ".meta")
+    if meta is None and os.path.exists(os.path.join(ROOT, rel + ".meta")):
+        with open(os.path.join(ROOT, rel + ".meta"), encoding="utf-8") as fh:
+            meta = fh.read()
+    m = re.search(r"^guid: ([0-9a-f]{32})", meta or "", re.M)
+    return m.group(1) if m else None
+
+
 class Generator:
     """The queue of files a mode authors, plus the registrations every mode makes."""
 
@@ -493,6 +523,10 @@ class Generator:
         """Run the shared validation, then --check or write. `errors` is the mode's own list of
         failures (may be empty); `referenced` the guids it read from the repo; `minted` the guids
         it invented. Exits non-zero on any failure."""
+        for rel in [r for r in self.files if r.endswith(".unity")]:
+            sg = scene_guid_of(rel, self.files)
+            if sg:
+                self.files[rel] = own_scene_hashes(rel, self.files[rel], sg)
         errors = list(errors) + check_cards(self.files)
         if len(set(minted)) != len(minted):
             errors.append("minted GUID collision within this script")
@@ -541,7 +575,7 @@ class Generator:
             full = os.path.join(ROOT, rel)
             os.makedirs(os.path.dirname(full), exist_ok=True)
             with open(full, "w", encoding="utf-8", newline="\n") as fh:
-                fh.write(content)
+                fh.write(shared_fills(rel, content))
         for rel in self.stale:
             full = os.path.join(ROOT, rel)
             if os.path.exists(full):
@@ -556,6 +590,53 @@ def _meta_lines(text: str) -> "list[str]":
     return [ln.rstrip() for ln in text.splitlines()]
 
 
+def shared_fills(rel: str, content: str) -> str:
+    """What other tables own inside a generator's output, filled in before it is written or diffed: the listed
+    placeholder sounds (placeholder_sounds) and an arcade card's short line (card_short_line)."""
+    return card_short_line(rel, placeholder_sounds(rel, content))
+
+
+def card_short_line(rel: str, content: str) -> str:
+    """An arcade card with its `ShortDescription` from Tools/Build/card_short_lines.json (author_card_short_lines.py,
+    Shombith 2026-11-23: the Poster card's reveal shows a short line, not the long Description). Without it a mode
+    generator re-emits its card without the line and wipes it; with it, write and --check agree with the tree."""
+    if not re.match(rf"{re.escape(CARDS_DIR)}/ArcadeGame[^/]*\.asset$", rel.replace(os.sep, "/")):
+        return content
+    try:
+        import author_card_short_lines as acs
+    except ImportError:
+        return content
+    line = acs.line_for(os.path.splitext(os.path.basename(rel))[0])
+    return content if line is None else acs.with_line(content, line)
+
+
+def placeholder_sounds(rel: str, content: str) -> str:
+    """`content` with every FMOD slot the placeholder ledger lists holding what the tree holds (a recycled
+    placeholder, or its real event once promoted): Docs/AudioSystem/sound_placeholders.json, Garrett 2026-11-16.
+    Without it a generator re-emits those slots empty and wipes the sounds; with it, write and --check agree with
+    the tree. Unlisted files come back unchanged."""
+    try:
+        import sound_placeholders
+    except ImportError:
+        return content
+    return sound_placeholders.fill_text(rel, content, root=ROOT)
+
+
+def event_yaml(rel: str, field: str, indent: str = "    ") -> str:
+    """The `Guid:` / `Data1..4` / `Path:` lines of an FMOD slot a generator authors, holding what the placeholder
+    ledger says the slot holds (empty when the ledger does not list it). Use it wherever a generator spells an
+    EventReference out as text, instead of a literal empty block: the literal makes re-running the generator
+    duplicate or empty the slot."""
+    try:
+        import sound_placeholders
+        items = [it for it in sound_placeholders._lock(ROOT).get(rel.replace(os.sep, "/"), []) if it["field"] == field]
+    except ImportError:
+        items = []
+    data, path = (items[0]["data"], items[0]["path"]) if items else ([0, 0, 0, 0], "")
+    return (f"{indent}Guid:\n" + "".join(f"{indent}  Data{k + 1}: {data[k]}\n" for k in range(4))
+            + f"{indent}Path: {path}\n")
+
+
 def drift(files: "dict[str, str]", stale=()) -> "list[str]":
     """Every queued file that differs from disk, as "<rel> (<where>)" - the `--check` half of a
     generator, shared so the standalone generators diff the same way Generator.finish does.
@@ -566,6 +647,7 @@ def drift(files: "dict[str, str]", stale=()) -> "list[str]":
     makes a gate red for nothing. Every other file is compared byte for byte."""
     changed = []
     for rel, content in files.items():
+        content = shared_fills(rel, content)
         full = os.path.join(ROOT, rel)
         if not os.path.exists(full):
             changed.append(f"{rel} (missing on disk)")
@@ -623,6 +705,17 @@ def _self_test() -> int:
         print(("  ok    " if cond else "  FAIL  ") + what)
         if not cond:
             fails.append(what)
+
+    # A cloned scene is stamped with its own network ids, and a nested-prefab object is left alone.
+    import check_network_prefab_hashes as nph
+    sg = "0123456789abcdef0123456789abcdef"
+    donor = ("--- !u!114 &77\nMonoBehaviour:\n  m_PrefabInstance: {fileID: 0}\n  GlobalObjectIdHash: 832162383\n"
+             "--- !u!114 &78\nMonoBehaviour:\n  m_PrefabInstance: {fileID: 5}\n  GlobalObjectIdHash: 9\n")
+    stamped = own_scene_hashes("x.unity", donor, sg)
+    expect(f"GlobalObjectIdHash: {nph.expected_scene_hash(sg, '77')}\n" in stamped and "832162383" not in stamped,
+           "own_scene_hashes: a cloned scene's NetworkObject gets the scene's own hash, not the donor's")
+    expect("GlobalObjectIdHash: 9\n" in stamped, "own_scene_hashes: a nested-prefab NetworkObject is left alone")
+    expect(own_scene_hashes("x.unity", stamped, sg) == stamped, "own_scene_hashes: a second pass changes nothing")
 
     # A toast template with an apostrophe still parses as YAML (the single-quoted scalar doubles it).
     import yaml

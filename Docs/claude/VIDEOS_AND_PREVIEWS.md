@@ -74,7 +74,8 @@ renderer, so it plays the real modes, AIs, HUD and replay system with no Unity. 
    ended at 28 s), and everything after is a still. The results screen is bright and the race is dark, so the cut is
    the first frame whose mean brightness jumps (`ffmpeg ... -vf signalstats` `YAVG`, 31 -> 235 there); keep about 3 s
    after it. Finding it this way costs no frames read.
-5. **The replay** the match records lands in `~/.local/share/CosmicShore-<profile>/Recordings/` (`.cstheater` +
+5. **The replay** (only while `ReplayConfigSO` Record Matches is on; off since 2026-12-02, `Docs/REPLAYS.md`) the
+   match records lands in `~/.local/share/CosmicShore-<profile>/Recordings/` (`.cstheater` +
    `.replay.json`, the same format the editor reads from `<repo>/Recordings/`). It is written the moment the end
    screen shows, with results (winner, pilots, the race rings); quitting before that saves it as "app closed",
    without results. The person drops both files into `<repo>/Recordings/` and the match is the first row in My
@@ -83,7 +84,7 @@ renderer, so it plays the real modes, AIs, HUD and replay system with no Unity. 
 **All-AI matches need one engine verb that is not in the engine yet**: `do arcade autopilot`, which hands the local
 seat to the AI through the game's own `PilotControl.TrySetAIFlies` (the Third Eye's You / AI toggle). The 2026-10-27
 run used it as an uncommitted local patch to `Port/src/CosmicShore.Player/Inspector.cs`; adding it (and a committed
-`Port/tools/amoebius_video.py` for steps 2-5) is engine tooling and goes through Shombith. Without it the local seat
+`Port/tools/amoebius_video.py` for steps 2-5) is engine tooling: Shombith's, so it goes into his `/approve` queue. Without it the local seat
 idles and the camera watches an idle hull. With it, the 2026-10-27 run's handed-over seat finished with 0 crystals
 while the three AI seats took 13, 9 and 8: the handed-over Squirrel flies, but whether it races like an AI seat is
 `PilotControl`'s question (the Third Eye's toggle), not the video's.

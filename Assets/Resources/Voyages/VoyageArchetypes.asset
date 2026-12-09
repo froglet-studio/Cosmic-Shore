@@ -1,0 +1,162 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3028b0367b3943af8b778084f788330c, type: 3}
+  m_Name: VoyageArchetypes
+  m_EditorClassIdentifier:
+  asks:
+  - Job: job.salvage.drift
+    Seats:
+    - 6
+    - 4
+    - 7
+    Reasons:
+    - Cracks a wreck's mass open in one blow.
+    - Wears a wreck's mass down to its crystal.
+    - Keeps rival skimmers off the field.
+  - Job: escort
+    Seats:
+    - 6
+    - 4
+    - 9
+    Reasons:
+    - Clears an assault off her hull in one blow.
+    - Picks off what comes for her one by one.
+    - Shores up the prisms round the Ark.
+  - Job: job.bounty.crew
+    Seats:
+    - 7
+    - 4
+    - 6
+    Reasons:
+    - Silenced escorts cannot wall their Ark.
+    - Wears her walled hull down.
+    - Breaks her hull while she is open.
+  - Job: job.defence.aid
+    Seats:
+    - 1
+    - 4
+    - 6
+    Reasons:
+    - The hold runs on your volume in the nucleus.
+    - Clears their mass off the core.
+    - Breaks each wave before it reaches the Ark.
+  - Job: job.heist.heart
+    Seats:
+    - 4
+    - 7
+    - 6
+    Reasons:
+    - Slips into her well and out again with the heart.
+    - Silences the crew that hunts the carrier.
+    - Clears her escorts off the carrier in one blow.
+  - Job: job.hunt.kaiju
+    Seats:
+    - 1
+    - 4
+    - 6
+    Reasons:
+    - Lays the long trail it chases off her hull.
+    - Wears its body down plate by plate.
+    - Breaks it when it turns to fight.
+  voyageAsks:
+  - Voyage: voyage.bounty.spear
+    Seats:
+    - 7
+    - 4
+    - 2
+    Crew: The Quiet Spear
+    CrewHulls:
+    - 11
+    - 11
+    - 2
+    Threat: 4
+    Countered: 2
+  - Voyage: voyage.bounty.tide
+    Seats:
+    - 7
+    - 4
+    - 6
+    Crew: Black Tide
+    CrewHulls:
+    - 7
+    - 11
+    - 6
+    Threat: 2
+    Countered: 6
+  - Voyage: voyage.bounty.grin
+    Seats:
+    - 7
+    - 4
+    - 9
+    Crew: The Rusted Grin
+    CrewHulls:
+    - 2
+    - 7
+    - 3
+    Threat: 6
+    Countered: 9
+  - Voyage: voyage.hold.ironmouth
+    Seats:
+    - 1
+    - 4
+    - 2
+    Crew: the Ironmouth breakers
+    CrewHulls:
+    - 11
+    - 5
+    - 15
+    Threat: 4
+    Countered: 2
+  - Voyage: voyage.hold.ninefold
+    Seats:
+    - 1
+    - 4
+    - 2
+    Crew: the Ninefold host
+    CrewHulls:
+    - 3
+    - 2
+    - 1
+    Threat: 5
+    Countered: 2
+  - Voyage: voyage.heist.undertow
+    Seats:
+    - 4
+    - 7
+    - 6
+    Crew: Black Tide
+    CrewHulls:
+    - 7
+    - 11
+    - 6
+    Threat: 2
+    Countered: 6
+  - Voyage: voyage.heist.oldjaw
+    Seats:
+    - 4
+    - 7
+    - 9
+    Crew: The Rusted Grin
+    CrewHulls:
+    - 2
+    - 7
+    - 3
+    Threat: 6
+    Countered: 9
+  starters:
+  - 6
+  - 11
+  - 2
+  - 14
+  - 29
+  - 30
+  fitPayPerPoint: 0.1

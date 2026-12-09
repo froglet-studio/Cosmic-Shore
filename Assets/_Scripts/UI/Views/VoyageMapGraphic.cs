@@ -126,6 +126,30 @@ namespace CosmicShore.UI
         public VoyageMapSky Sky => _chart != null ? _sky : null;
         VoyageMapSky SkyOf => _sky ??= new VoyageMapSky(this);
 
+        /// <summary>
+        /// The water this map last painted, for another view to show the same sea (the open voyage card's ground,
+        /// <see cref="VoyageRoutePoster"/>): the texture, the uv rectangle holding the water, and the map points at that
+        /// rectangle's lower-left and upper-right corners (<see cref="MapPoint"/>'s space). False before the first paint
+        /// or on an uncharted map. Read only: it changes nothing on this map.
+        /// </summary>
+        public bool TrySeaView(out Texture texture, out Rect uv, out Vector2 lo, out Vector2 hi)
+        {
+            texture = null;
+            uv = default;
+            lo = _paintLo;
+            hi = _paintHi;
+            if (!_painted || _chart == null || !s_Atlas) return false;
+            texture = s_Atlas;
+            uv = new Rect(0f, 0f, (float)SeaTexWidth / s_Atlas.width, (float)_seaTexHeight / s_Atlas.height);
+            return true;
+        }
+
+        /// <summary>The uv of a white texel in the painted texture, for lines drawn over the water with it.</summary>
+        public Vector2 WhiteUv => _white;
+
+        /// <summary>A course point (light years on the board, <see cref="VoyageChart.Voyage.Points"/>) as a map point.</summary>
+        public static Vector2 MapPoint((double x, double y) p) => Galaxy(p);
+
         static Texture2D s_Atlas;
         static string s_AtlasKey;
         Vector2 _white;
@@ -196,7 +220,7 @@ namespace CosmicShore.UI
             if (key != _frameKey)
             {
                 _frameKey = key;
-                _openPending = OpenTier >= 0;
+                _fixWidth = 0f;
                 _pan = Vector2.zero;
                 _zoom = 1f;
                 _flying = false;
@@ -206,37 +230,143 @@ namespace CosmicShore.UI
             Caption();
             _placedFor = Vector2.zero;
             Relayout();
-            ApplyOpenTier();
-        }
-
-        /// <summary>
-        /// The ladder tier a new frame opens on (0 the whole galaxy, 6 a single system, as the ladder's rows), or -1 to
-        /// open framed on the places or the course. The Voyage window opens on the whole galaxy (Shombith, 2026-11-08,
-        /// Docs/MENU_REDESIGN_B.md section 149: "we should have the old whole galaxy view on the left"); the player zooms
-        /// from there as before.
-        /// </summary>
-        public int OpenTier { get; set; } = -1;
-        bool _openPending;
-
-        /// <summary>Open the frame on <see cref="OpenTier"/>, once, as soon as the map has a size (the ladder's own dive,
-        /// shown at once rather than flown).</summary>
-        void ApplyOpenTier()
-        {
-            if (!_openPending || _chart == null) return;
-            var r = rectTransform.rect;
-            if (r.width < 1f || r.height < 1f) return;
-            _openPending = false;
-            var (centre, width) = SkyOf.Dive(OpenTier, r.height / Mathf.Max(1f, r.width));
-            SetView(centre ?? Vector2.zero, width);
         }
 
         // On a charted map the board's y runs toward Sol and the screen's up, so it flips.
+        /// <summary>A place's point on a charted map (the units <see cref="MapPoint"/> gives a course's points in).</summary>
+        public static Vector2 PlacePoint(VoyageLocation l) => l == null ? Vector2.zero : Pos(l, true);
+
         static Vector2 Pos(VoyageLocation l, bool charted) =>
             charted ? new Vector2(l.GalaxyX, -l.GalaxyY) : new Vector2(l.ChartX, l.ChartZ);
 
         /// <summary>Which places this crew can see (Docs/Voyages/DEPTH.md §8): an uncharted place is drawn only once the
         /// crew has found it. Null draws every place. Set by the view with the galaxy's record (VoyageRules.IsVisible).</summary>
         public System.Func<string, bool> Visible;
+
+        /// <summary>
+        /// The Voyages board's map (Rev 81 B5, Docs/MENU_REDESIGN_B.md section 165): the course with the sea and its places,
+        /// without the explorer's tier ladder and readout. Drag, pinch and wheel still explore.
+        /// </summary>
+        public bool Plain;
+
+        /// <summary>
+        /// The Milestone 2 full screen's map (Frogma Rev 138 Full): the sea alone, no lanes, no course, no place marks and no
+        /// galaxy corner; the page stands its own lane, pins and places over it (<see cref="VoyageSeaFull"/>).
+        /// </summary>
+        public bool Quiet
+        {
+            get => _quiet;
+            set
+            {
+                if (_quiet == value) return;
+                _quiet = value;
+                _viewDirty = true;
+            }
+        }
+
+        bool _quiet;
+
+        /// <summary>
+        /// How bright the painted sea is drawn, 0 to 1 (1 as painted). The Milestone 2 full screen lays its givers and
+        /// events over a quiet, dark sea (Frogma Rev 138 Full), so it draws the water at a fraction of its light.
+        /// </summary>
+        public float SeaLight
+        {
+            get => _seaLight;
+            set
+            {
+                value = Mathf.Clamp01(value);
+                if (Mathf.Approximately(_seaLight, value)) return;
+                _seaLight = value;
+                _viewDirty = true;
+            }
+        }
+
+        float _seaLight = 1f;
+
+        bool _unnamed;
+
+        /// <summary>
+        /// The Voyages table's map (Frogma Rev 111 Full, Docs/MENU_REDESIGN_B.md section 205): no place names and no caption
+        /// of its own; the page stands its pins and their names over it (<see cref="VoyageSeaPage"/>), so two places on one
+        /// spot never print over each other and no line of text crosses the table.
+        /// </summary>
+        public bool Unnamed
+        {
+            get => _unnamed;
+            set
+            {
+                if (_unnamed == value) return;
+                _unnamed = value;
+                if (_content == null) return;
+                Label();
+                Caption();
+                _viewDirty = true;
+            }
+        }
+
+        /// <summary>A map point (<see cref="MapPoint"/>, <see cref="PlacePoint"/>) in the rect, flat (before any tilt).</summary>
+        public Vector2 RectPointOf(Vector2 mapPoint) => ToRect(mapPoint);
+
+        /// <summary>Where place <paramref name="id"/> stands in the rect, flat; false when it is not drawn.</summary>
+        public bool PlaceRectPoint(string id, out Vector2 point)
+        {
+            point = default;
+            var l = _content?.Location(id);
+            if (!Drawn(l) || float.IsInfinity(_minX)) return false;
+            point = At(l);
+            return true;
+        }
+
+        /// <summary>True when <paramref name="rectPoint"/> (flat) is inside the map.</summary>
+        public bool InView(Vector2 rectPoint) => InFrame(rectPoint);
+
+        // A view the board asked for (FrameOn): kept across a resize until the player explores.
+        Vector2 _fixCentre;
+        float _fixWidth;
+
+        /// <summary>
+        /// Frame the view on <paramref name="points"/> (map points, <see cref="MapPoint"/>), <paramref name="margin"/> wider
+        /// than they span and at least <paramref name="minWidth"/> ly across, at once. The frame holds when the map is resized
+        /// (a first draw before the layout settles) until the player drags, pinches or scrolls.
+        /// </summary>
+        public void FrameOn(IReadOnlyList<Vector2> points, float margin = 1.35f, float minWidth = 360f)
+        {
+            if (points == null || points.Count == 0) return;
+            Vector2 lo = points[0], hi = points[0];
+            foreach (var p in points)
+            {
+                lo = Vector2.Min(lo, p);
+                hi = Vector2.Max(hi, p);
+            }
+            var r = rectTransform.rect;
+            float aspect = r.height > 1f ? r.width / r.height : 1.4f;
+            float width = CosmicShore.Utility.MathfNoAlloc.Max(minWidth, (hi.x - lo.x) * margin, (hi.y - lo.y) * margin * aspect);
+            _fixCentre = (lo + hi) * 0.5f;
+            _fixWidth = width;
+            _flying = false;
+            ApplyFix();
+        }
+
+        /// <summary>
+        /// Frame the whole galaxy (the Galaxy tier's width about the galaxy's centre), at once. The Voyages window opens
+        /// here (Shombith, 2026-11-16). The frame holds across a resize as <see cref="FrameOn"/>'s does; an uncharted map
+        /// keeps its own frame.
+        /// </summary>
+        public void FrameGalaxy()
+        {
+            if (_chart == null) return;
+            _fixCentre = Vector2.zero;
+            _fixWidth = (float)HyperSeaSky.Tiers[0].width;
+            _flying = false;
+            ApplyFix();
+        }
+
+        void ApplyFix()
+        {
+            if (_fixWidth <= 0f || float.IsInfinity(_minX)) return;
+            SetView(_fixCentre, _fixWidth);
+        }
 
         /// <summary>A charted map draws only the charted locations, and only the ones this crew can see.</summary>
         bool Drawn(VoyageLocation l) => l != null && (_chart == null || l.Charted) && (Visible == null || Visible(l.Id));
@@ -297,12 +427,20 @@ namespace CosmicShore.UI
         // The labels and the sea follow the map's size. Watched here rather than by overriding
         // OnRectTransformDimensionsChange, whose access differs between the shipped uGUI (protected) and the compile
         // gate's publicized reference (public).
+        // The colour set the map was last drawn in (ColorTrace.Version): another one worn draws it again, the route,
+        // landmark and sky colours through the trace (Docs/VesselModels/COLOR_TRACE.md).
+        int _colorVersion;
+
         void LateUpdate()
         {
+            if (_colorVersion != ColorTrace.Version)
+            {
+                _colorVersion = ColorTrace.Version;
+                _viewDirty = true;
+            }
             if (rectTransform.rect.size != _placedFor)
             {
                 Relayout();
-                ApplyOpenTier();
                 return;
             }
             if (_chart != null && SkyOf.Tick()) _viewDirty = true;
@@ -335,6 +473,7 @@ namespace CosmicShore.UI
 
         void Relayout()
         {
+            ApplyFix();
             _placedFor = rectTransform.rect.size;
             _insetPainted = false;
             PaintSea();
@@ -350,13 +489,84 @@ namespace CosmicShore.UI
         Vector2 Local(PointerEventData e, Vector2 screen)
         {
             RectTransformUtility.ScreenPointToLocalPointInRectangle(rectTransform, screen, e.pressEventCamera, out var p);
-            return p;
+            // A table lying back (the Voyages page, VoyageTableTilt): the press is taken back to the flat map it is seen on.
+            return Tilt && Tilt.Active ? VoyageTableTilt.Flat(rectTransform.rect, p, Tilt.Angle) : p;
+        }
+
+        /// <summary>The Voyages page's table tilt on this map, or null for a flat map (Frogma Rev 111, Docs/MENU_REDESIGN_B.md
+        /// sections 201-203). Set by the board; the names and the presses follow it.</summary>
+        public VoyageTableTilt Tilt;
+
+        /// <summary>Where a point of the flat map (rect space) is seen: through <see cref="Tilt"/> when the map lies back,
+        /// else where it is. <paramref name="scale"/> is how much smaller a name stands there.</summary>
+        public Vector2 SeenAt(Vector2 flat, out float scale)
+        {
+            if (Tilt && Tilt.Active) return VoyageTableTilt.Seen(rectTransform.rect, flat, Tilt.Angle, out scale);
+            scale = 1f;
+            return flat;
+        }
+
+        /// <summary>Draw the view again on the next frame (the names follow a tilt that is easing).</summary>
+        public void Redraw() => _viewDirty = true;
+
+        /// <summary>The tier the view shows now (an index into <see cref="HyperSeaSky.Tiers"/>: 0 Galaxy, 1 Arm, 2 Sector,
+        /// 3 Region, 4 Neighbourhood, 5 Cell, 6 System).</summary>
+        public int Tier => float.IsInfinity(_minX) ? -1 : HyperSeaSky.TierOf(ViewWidth);
+
+        float _floorLy = MinViewLy;
+
+        /// <summary>The narrowest view (light years across) the map zooms in to; the Voyages page stops it at Region,
+        /// since the closer tiers paint far more of the sea every frame (Shombith measured 2 fps past Region, 2026-11-14).
+        /// Narrowing it pulls a closer view back out.</summary>
+        public float NarrowestLy
+        {
+            get => _floorLy;
+            set
+            {
+                _floorLy = Mathf.Clamp(value, MinViewLy, MaxViewLy);
+                if (!float.IsInfinity(_minX) && _chart != null && ViewWidth < _floorLy) SetView(Centre, _floorLy);
+            }
+        }
+
+        /// <summary>Fly to a view <paramref name="width"/> ly across centred on <paramref name="centre"/> (map units), as a
+        /// tier step or a dive flies; the view holds there across a resize until the player explores. The voyage page walks
+        /// its stops this way (Frogma Rev 152 B).</summary>
+        public void FlyOn(Vector2 centre, float width)
+        {
+            if (float.IsInfinity(_minX)) return;
+            _fixCentre = centre;
+            _fixWidth = width;
+            if (_chart != null) FlyTo(centre, width);
+            else ApplyFix();
+        }
+
+        /// <summary>Show a view <paramref name="width"/> ly across centred on <paramref name="centre"/> at once, held across
+        /// a resize as <see cref="FrameOn"/>'s is.</summary>
+        public void ViewAt(Vector2 centre, float width)
+        {
+            if (width <= 0f) return;
+            _fixCentre = centre;
+            _fixWidth = width;
+            _flying = false;
+            ApplyFix();
+        }
+
+        /// <summary>Fly to tier <paramref name="tier"/>'s width about the view's centre (the Voyages page's zoom row), as the
+        /// ladder does.</summary>
+        public void ZoomToTier(int tier)
+        {
+            if (float.IsInfinity(_minX) || tier < 0 || tier >= HyperSeaSky.Tiers.Length) return;
+            _fixWidth = 0f;
+            float width = (float)HyperSeaSky.Tiers[tier].width;
+            // A charted map's width is light years; an uncharted one keeps its framed scale.
+            if (_chart != null) FlyTo(Centre, width);
         }
 
         public void OnPointerDown(PointerEventData e) => _pointers[e.pointerId] = Local(e, e.position);
         public void OnPointerUp(PointerEventData e) => _pointers.Remove(e.pointerId);
         public void OnBeginDrag(PointerEventData e)
         {
+            _fixWidth = 0f;
             _flying = false;
             _pointers[e.pointerId] = Local(e, e.position);
         }
@@ -391,8 +601,19 @@ namespace CosmicShore.UI
         public void OnScroll(PointerEventData e)
         {
             if (float.IsInfinity(_minX) || Mathf.Approximately(e.scrollDelta.y, 0f)) return;
+            _fixWidth = 0f;
             _flying = false;
             ZoomAbout(Local(e, e.position), Mathf.Pow(WheelZoom, e.scrollDelta.y));
+        }
+
+        /// <summary>Zoom by <paramref name="factor"/> about the middle of the view (the Voyages screen's + and -), as the
+        /// wheel does about the pointer.</summary>
+        public void ZoomStep(float factor)
+        {
+            if (float.IsInfinity(_minX) || factor <= 0f) return;
+            _fixWidth = 0f;
+            _flying = false;
+            ZoomAbout(rectTransform.rect.center, factor);
         }
 
         public void OnPointerClick(PointerEventData e)
@@ -425,7 +646,8 @@ namespace CosmicShore.UI
                 return;
             }
             if (_chart == null) return;
-            // A star, a cluster or a landmark opens its card; a tap on open water closes it.
+            // A star, a cluster or a landmark opens its card; a tap on open water closes it. The board's plain map has none.
+            if (Plain) return;
             var hit = SkyOf.HitAt(at);
             if (hit == null && SkyOf.Selected == null) return;
             SkyOf.Select(hit);
@@ -456,11 +678,17 @@ namespace CosmicShore.UI
 
         float ViewWidth => Mathf.Max(1f, rectTransform.rect.width) / Scale();
 
+        /// <summary>How wide the view is, light years across (-1 before the map is drawn).</summary>
+        public float ViewLy => float.IsInfinity(_minX) ? -1f : ViewWidth;
+
+        /// <summary>True while the view flies to a tier or a dive.</summary>
+        public bool Flying => _flying;
+
         /// <summary>Fly to a view <paramref name="width"/> ly across centred on <paramref name="centre"/> (map units), as
         /// the board's dive does: longer the further it goes, at most 5.2 s.</summary>
         void FlyTo(Vector2 centre, float width)
         {
-            width = Mathf.Clamp(width, MinViewLy, MaxViewLy);
+            width = Mathf.Clamp(width, _floorLy, MaxViewLy);
             float w0 = ViewWidth;
             float ratio = Mathf.Abs(Mathf.Log(w0 / width)) + Vector2.Distance(Centre, centre) / w0 * .3f;
             _flyFromC = Centre;
@@ -475,10 +703,12 @@ namespace CosmicShore.UI
         void StepFlight()
         {
             float t = _flyMs > 0f ? Mathf.Min(1f, (Time.unscaledTime - _flyT0) * 1000f / _flyMs) : 1f;
-            float e = t < .5f ? 2f * t * t : 1f - Mathf.Pow(-2f * t + 2f, 2f) / 2f;
             float w0 = _flyFromW, w1 = _flyToW;
-            float wt = Mathf.Exp(Mathf.Log(w0) + (Mathf.Log(w1) - Mathf.Log(w0)) * e);
             bool far = Mathf.Max(w0 / w1, w1 / w0) > 6f;
+            // A step of one tier or a pan moves as Rev 111 Full's map does (.8s-ish, cubic-bezier(.2,.7,.2,1): quick off
+            // the mark, a long soft settle); the long dive keeps its even in-out.
+            float e = !far ? VoyageKit.Rise(t) : t < .5f ? 2f * t * t : 1f - Mathf.Pow(-2f * t + 2f, 2f) / 2f;
+            float wt = Mathf.Exp(Mathf.Log(w0) + (Mathf.Log(w1) - Mathf.Log(w0)) * e);
             float ce = !far ? e : w1 < w0 ? (1f / wt - 1f / w0) / (1f / w1 - 1f / w0) : (wt - w0) / (w1 - w0);
             SetView(_flyFromC + (_flyToC - _flyFromC) * ce, wt);
             if (t >= 1f)
@@ -493,7 +723,7 @@ namespace CosmicShore.UI
         void SetView(Vector2 centre, float width)
         {
             float frame = FrameScale();
-            _zoom = Mathf.Max(1f, rectTransform.rect.width) / Mathf.Clamp(width, MinViewLy, MaxViewLy) / frame;
+            _zoom = Mathf.Max(1f, rectTransform.rect.width) / Mathf.Clamp(width, _floorLy, MaxViewLy) / frame;
             _pan = centre - FrameCentre;
             ClampView();
             _viewDirty = true;
@@ -514,8 +744,10 @@ namespace CosmicShore.UI
             float frame = FrameScale();
             float width = Mathf.Max(1f, rectTransform.rect.width);
             float lo = _chart != null ? width / MaxViewLy / frame : MinZoom;
-            float hi = _chart != null ? width / MinViewLy / frame : MaxZoom;
-            _zoom = Mathf.Clamp(_zoom * factor, Mathf.Min(lo, 1f), Mathf.Max(hi, 1f));
+            float hi = _chart != null ? width / _floorLy / frame : MaxZoom;
+            // A charted map keeps to its widths (light years) alone; the framed scale (1) is no bound, or a wheel could
+            // take the view past the narrowest width when the charted places span less than it.
+            _zoom = _chart != null ? Mathf.Clamp(_zoom * factor, lo, hi) : Mathf.Clamp(_zoom * factor, Mathf.Min(lo, 1f), Mathf.Max(hi, 1f));
             // The centre that puts world back under the pointer.
             _pan = world - (at - rectTransform.rect.center) / Scale() - FrameCentre;
             ClampView();
@@ -628,9 +860,7 @@ namespace CosmicShore.UI
             s_AtlasKey = key;
         }
 
-        /// <summary>The water's colour at column density <paramref name="n"/> (the colour key the map paints with); the
-        /// open voyage's place cards paint their close-ups with it too (<see cref="VoyagePlaceArt"/>).</summary>
-        internal static Color32 Sea(double n, byte alpha)
+        static Color32 Sea(double n, byte alpha)
         {
             var (r, g, b) = HyperSea.SeaColor(n);
             return new Color32((byte)r, (byte)g, (byte)b, alpha);
@@ -669,12 +899,13 @@ namespace CosmicShore.UI
                 var lo = SeaUv(FromRect(r.min));
                 var hi = SeaUv(FromRect(r.max));
                 Quad(vh, new Vector2(r.xMin, r.yMin), new Vector2(r.xMin, r.yMax), new Vector2(r.xMax, r.yMax),
-                    new Vector2(r.xMax, r.yMin), SeaTint, lo, new Vector2(lo.x, hi.y), hi, new Vector2(hi.x, lo.y));
+                    new Vector2(r.xMax, r.yMin), new Color(SeaTint.r * _seaLight, SeaTint.g * _seaLight, SeaTint.b * _seaLight, SeaTint.a), lo, new Vector2(lo.x, hi.y), hi, new Vector2(hi.x, lo.y));
                 // The stars, clusters and landmarks over the water, under the corner, the lanes and the places.
                 SkyOf.Populate(vh, white, _style);
                 // Under the lanes and places, so a place in the corner still shows over it.
-                Inset(vh, white);
+                if (!_quiet) Inset(vh, white);
             }
+            if (_quiet) return;
 
             foreach (var lane in _content.Lanes ?? new List<VoyageLane>())
             {
@@ -810,7 +1041,9 @@ namespace CosmicShore.UI
             for (int i = 0; i < _labels.Count; i++)
             {
                 var l = i < n ? _content.Locations[i] : null;
-                _labelShown.Add(Drawn(l));
+                // The board's plain map names only the course's two ends.
+                bool named = !_unnamed && (!Plain || (l != null && _route.Count > 0 && (l.Id == _route[0] || l.Id == _route[^1])));
+                _labelShown.Add(Drawn(l) && named);
             }
             string end = _route.Count > 0 ? _route[^1] : null;
             for (int i = 0; i < n; i++)
@@ -844,7 +1077,7 @@ namespace CosmicShore.UI
                 var existing = transform.Find(CaptionName);
                 if (existing) existing.TryGetComponent(out _captionText);
             }
-            bool show = !string.IsNullOrEmpty(_caption);
+            bool show = !_unnamed && !string.IsNullOrEmpty(_caption);
             if (!_captionText && !show) return;
             if (!_captionText)
             {
@@ -869,10 +1102,14 @@ namespace CosmicShore.UI
                 var l = _content.Locations[i];
                 if (!Drawn(l) || !_labels[i]) continue;
                 var at = At(l);
-                _labels[i].gameObject.SetActive(i < _labelShown.Count && _labelShown[i] && InFrame(at));
-                ((RectTransform)_labels[i].transform).anchoredPosition =
-                    at - rectTransform.rect.center +
-                    new Vector2(0f, -MarkerSize * .5f - 2f - ((RectTransform)_labels[i].transform).sizeDelta.y * .5f);
+                var label = (RectTransform)_labels[i].transform;
+                bool shown = i < _labelShown.Count && _labelShown[i] && InFrame(at);
+                var below = new Vector2(0f, -MarkerSize * .5f - 2f - label.sizeDelta.y * .5f);
+                _labels[i].gameObject.SetActive(shown);
+                // On a table lying back the name stands upright where its place is seen, smaller further away.
+                var seen = SeenAt(at, out float scale);
+                label.anchoredPosition = seen - rectTransform.rect.center + below * scale;
+                label.localScale = new Vector3(scale, scale, 1f);
             }
         }
     }

@@ -73,11 +73,14 @@ namespace CosmicShore.UI
         [Tooltip("Owns the windowed preview. Leave empty to find the one in the scene.")]
         [SerializeField] private ModePreviewSession previewSession;
 
-        [SerializeField, Tooltip("Rebuild the preview's arena when the intensity row changes. Off (the owner, 2026-10-17: " +
-                                 "\"the cell should not change for the preview\"): the preview keeps the card's lowest " +
-                                 "intensity cell, so moving the row never stands a new world - a multi-second cell build " +
-                                 "and a hitch on every press. The match itself still launches at the chosen intensity.")]
-        private bool previewFollowsIntensity;
+        [SerializeField, Tooltip("Rebuild the preview's arena when the intensity row changes, so each " +
+                                 "intensity shows the world (and, for a gate race, the course) it plays in. " +
+                                 "On (Shombith, 2026-11-10: \"it should show how the environment looks when " +
+                                 "each intensity is clicked\"). This reverses his 2026-10-17 'one cell' call, " +
+                                 "which was about a multi-second cell build per press: the card now stands a " +
+                                 "scale model (a mesh, no prisms) and builds the real cell only on the tap, so " +
+                                 "following the row costs a model. Off holds the card's lowest intensity.")]
+        private bool previewFollowsIntensity = true;
 
         [Header("Maelstrom")]
         [Tooltip("Names the Maelstrom's own arcade card, so OpenMaelstrom can find it. Optional - " +
@@ -321,6 +324,8 @@ namespace CosmicShore.UI
             ReconcileClientLobby();
             TickArenaHullClaim();
             TickVesselSelection();
+            TickPendingDomainPick();
+            TickCrewPicks();
 
             // The pad moves focus through the EventSystem like any other screen: the configure tree
             // is plain Selectables (intensity nodes, domain tiles, each domain's + AI, Start).
@@ -649,14 +654,6 @@ namespace CosmicShore.UI
         #region Launch panels
 
         /// <summary>
-        /// Bring up the panel that draws this card and take the others down.
-        ///
-        /// <para>Selection is by <see cref="ArcadeLaunchPanel.Handles"/>, first match wins - a card
-        /// asks the panels which of them draws it rather than the modal switching on a mode enum,
-        /// so a third kind of card is a new subclass and one list entry, with nothing here to
-        /// edit.</para>
-        /// </summary>
-        /// <summary>
         /// Which panel draws this card, with NO side effects - so the routing question can be asked
         /// before anything is shown or hidden.
         /// </summary>
@@ -670,6 +667,22 @@ namespace CosmicShore.UI
             return null;
         }
 
+        /// <summary>
+        /// Whether this copy can launch <paramref name="game"/>: it drives a launch panel that takes the card. Menu_Main
+        /// carries three copies of this component and only one authors panels - the Arena window's and the Maelstrom
+        /// window's are their panels' host modals (<see cref="ArcadeLaunchPanel.HostModal"/>) - so a caller that finds
+        /// "a" modal in the scene must ask this, or it can open the card on a shell that binds nothing.
+        /// </summary>
+        public bool CanOpen(SO_ArcadeGame game) => game && ResolvePanelFor(game) != null;
+
+        /// <summary>
+        /// Bring up the panel that draws this card and take the others down.
+        ///
+        /// <para>Selection is by <see cref="ArcadeLaunchPanel.Handles"/>, first match wins - a card
+        /// asks the panels which of them draws it rather than the modal switching on a mode enum,
+        /// so a third kind of card is a new subclass and one list entry, with nothing here to
+        /// edit.</para>
+        /// </summary>
         void SelectLaunchPanel(SO_ArcadeGame game)
         {
             if (!UsesLaunchPanels) return;
@@ -761,6 +774,7 @@ namespace CosmicShore.UI
             }
 
             WireSeatLineup(_activePanel.SeatLineup);
+            WireSeatCard(_activePanel);
             _activePanelWired = true;
         }
 
@@ -808,6 +822,7 @@ namespace CosmicShore.UI
             }
 
             UnwireSeatLineup(_activePanel.SeatLineup);
+            UnwireSeatCard(_activePanel);
             _activePanelWired = false;
         }
 
@@ -816,17 +831,16 @@ namespace CosmicShore.UI
         /// game scene from <c>GameDataSO.RequestedAIDomains</c> - so kicking one is removing its
         /// entry from the placement list, which is both what the player means and the only
         /// representation that cannot go out of step with what actually spawns. The seat count
-        /// then re-derives. A seat the card's minimum still needs is not kickable (see
-        /// <see cref="CanKickAi"/>).
+        /// then re-derives. Every AI is kickable (<see cref="CanKickAi"/>) except under a weekly challenge, whose
+        /// seats are pinned; a mode that needs a second team then holds Start (<see cref="IsOneTeamLobby"/>).
         /// </summary>
         void HandleKickAIRequested(int aiOrdinal)
         {
             if (IsClientMode || config == null || _selectedGame == null) return;
             if (aiOrdinal < 0 || aiOrdinal >= config.AIDomains.Count) return;
 
-            // A seat the match still needs cannot be kicked: removing it would only have it
-            // re-placed balanced, i.e. moved somewhere the host did not choose. To MOVE a
-            // required bot, place its replacement first (Add AI) and then kick the old one.
+            // A seat the match still needs cannot be kicked (only a weekly challenge's pinned seats, now):
+            // removing it would only have it re-placed balanced, somewhere the host did not choose.
             if (!CanKickAi)
             {
                 CSDebug.LogVerbose(CSLogChannel.ArcadeLaunch,
@@ -856,11 +870,18 @@ namespace CosmicShore.UI
         /// </summary>
         int BaseSeats => CurrentPartyHumanCount;
 
-        /// <summary>The fewest seats the match may hold: the card's minimum, or the party if it
-        /// is larger. A kick that would drop below it is refused rather than silently re-filled
-        /// with a balanced bot somewhere the host did not choose.</summary>
-        int MinSeats => _selectedGame
-            ? Mathf.Max(_selectedGame.MinPlayersAllowed, CurrentPartyHumanCount)
+        /// <summary>The fewest seats the match may hold: the party's humans (<see cref="SO_ArcadeGame.FewestSeats"/>
+        /// is one), so the host can remove every AI. A kick that would drop below it is refused rather than silently
+        /// re-filled with a balanced bot somewhere the host did not choose.
+        /// <para>NOT the count the card opens with (<see cref="SO_ArcadeGame.MinPlayersAllowed"/>): a Swordfish
+        /// card opens with 4 seats, and with that as the floor its AIs had no ✕ at all, so three people could not
+        /// play a 3-pilot match (Garrett, 2026-12-01); and a solo host could not remove the last AI on a card that
+        /// opens with two (Yash, 2026-12-03). A weekly challenge keeps the opening count: its seats are pinned. A
+        /// mode that cannot end with one team holds Start instead (<see cref="NeedsTwoTeams"/>).</para></summary>
+        int MinSeats => MinSeatsFor(_selectedGame);
+
+        int MinSeatsFor(SO_ArcadeGame game) => game
+            ? Mathf.Max(_weeklyChallengeLocked ? game.MinPlayersAllowed : game.FewestSeats, CurrentPartyHumanCount)
             : CurrentPartyHumanCount;
 
         /// <summary>True when one more AI can be kicked without dropping under <see cref="MinSeats"/>.
@@ -1032,14 +1053,14 @@ namespace CosmicShore.UI
             ShowAIDifficultyForEditedSeat();
         }
 
-        /// <summary>Total seats a match holds, humans included - the house party size. The old
-        /// fill toggle used the same four; a lobby of twelve bots is not what Add AI means.</summary>
-        const int MaxMatchSeats = 4;
+        /// <summary>Total seats a match holds, humans included. Nine since 2026-11-17 (Garrett: every game opens to
+        /// nine vessels, at most three a team, Docs/ArcadeRestructure/PLAN.md); it was four.</summary>
+        const int MaxMatchSeats = 9;
 
-        /// <summary>The house size for an ARENA card (<see cref="SO_ArcadeGame.ArenaRules"/>), whose
-        /// cards go to six. Also what <c>ArcadeConfigSyncManager.LobbySnapshot.MaxAiSlots</c> is
-        /// sized against (one seat is always the host, so six AI slots is one spare).</summary>
-        const int MaxArenaSeats = 6;
+        /// <summary>The house size for an ARENA card (<see cref="SO_ArcadeGame.ArenaRules"/>): nine, as every card.
+        /// <c>ArcadeConfigSyncManager.LobbySnapshot.MaxAiSlots</c> is sized against it (one seat is always the
+        /// host, so eight AI slots).</summary>
+        const int MaxArenaSeats = 9;
 
         /// <summary>
         /// How many seats Add AI (and a remembered roster) may fill on the open card: the card's own
@@ -1053,6 +1074,8 @@ namespace CosmicShore.UI
             {
                 if (!_selectedGame) return MaxMatchSeats;
                 int house = _selectedGame.ArenaRules ? MaxArenaSeats : MaxMatchSeats;
+                if (config != null && config.DomainCount > 0)
+                    house = Mathf.Min(house, SO_ArcadeGame.TeamSeatCap(config.DomainCount));
                 return Mathf.Min(Mathf.Min(_selectedGame.MaxSeats, MaxSupportedPlayers), house);
             }
         }
@@ -1104,6 +1127,10 @@ namespace CosmicShore.UI
 
             RefreshAIPreviewChips(total - humans);
             RefreshSeatLineup();
+
+            // Every roster change (a domain pick, an AI placed or kicked) lands here, and the
+            // one-team rule (Maelstrom, Riposte) reads the roster.
+            RefreshStartAvailability();
         }
 
         /// <summary>
@@ -1191,17 +1218,6 @@ namespace CosmicShore.UI
         }
 
         /// <summary>
-        /// Stop anything running in the window and let go of it. Reached from exactly TWO routes -
-        /// the ✕ (<see cref="CloseAndNotifyClients"/>) and the modal being disabled.
-        ///
-        /// <para>This comment used to claim a third, "a launch", and that route does not exist:
-        /// <see cref="HandleAllPlayersReady"/> closes through <c>ModalWindowOut</c>, which fades a
-        /// CanvasGroup and never deactivates the GameObject, so <c>OnDisable</c> never fires. The
-        /// window is taken down on that route by <see cref="HandlePreviewEnded"/> instead, off the
-        /// session's own end event - which is the better place for it anyway, since it holds on
-        /// every stop rather than on the ones the modal happens to hear about.</para>
-        /// </summary>
-        /// <summary>
         /// This modal closed - by any route at all. Take the CONTENT down with the window.
         ///
         /// <para>Re-entrancy is safe: <c>_activePanel.Hide()</c> on a panel with a host modal
@@ -1257,6 +1273,17 @@ namespace CosmicShore.UI
         // apart by the caller saying which one it is.
         bool _launching;
 
+        /// <summary>
+        /// Stop anything running in the window and let go of it. Reached from exactly TWO routes -
+        /// the ✕ (<see cref="CloseAndNotifyClients"/>) and the modal being disabled.
+        ///
+        /// <para>This comment used to claim a third, "a launch", and that route does not exist:
+        /// <see cref="HandleAllPlayersReady"/> closes through <c>ModalWindowOut</c>, which fades a
+        /// CanvasGroup and never deactivates the GameObject, so <c>OnDisable</c> never fires. The
+        /// window is taken down on that route by <see cref="HandlePreviewEnded"/> instead, off the
+        /// session's own end event - which is the better place for it anyway, since it holds on
+        /// every stop rather than on the ones the modal happens to hear about.</para>
+        /// </summary>
         void ShutDownPreview()
         {
             UnsubscribeFromPreviewSession();
@@ -1593,8 +1620,9 @@ namespace CosmicShore.UI
             }
 
             // Player count - enforce minimum = party size so host can't select
-            // fewer total players than there are humans in the lobby.
-            int effectiveMin = Mathf.Max(game.MinPlayersAllowed, CurrentPartyHumanCount);
+            // fewer total players than there are humans in the lobby. The floor is what the card
+            // needs (MinSeatsFor), not the count it opens with.
+            int effectiveMin = MinSeatsFor(game);
             int pcMax = Mathf.Min(game.MaxSeats, MaxSupportedPlayers);
 
             // Pinned for the weekly challenge: min == max, so the stepper renders with both arrows
@@ -1643,7 +1671,8 @@ namespace CosmicShore.UI
 
             if (!game || game.Vessels == null) return;
 
-            _availableShips.AddRange(game.Vessels.Where(s => s != null));
+            // In fleet order (the Hangar's list), so the same vessels lead the carousel as lead the Hangar.
+            _availableShips.AddRange(FleetOrderSO.Sort(game.Vessels.Where(s => s != null), s => s.Class));
         }
 
         void InitializeDefaultShipFromAvailable()
@@ -1997,6 +2026,12 @@ namespace CosmicShore.UI
                 return;
             }
 
+            if (IsOneTeamLobby())
+            {
+                _activePanel.SetStartAvailable(false, oneTeamStartReason);
+                return;
+            }
+
             if (SelectionHoldsStart(out var selectionReason))
             {
                 _activePanel.SetStartAvailable(false, TemplateText.Fill(selectionReason));
@@ -2111,13 +2146,8 @@ namespace CosmicShore.UI
             // the tile must not highlight - the UI shown to the player always matches the
             // server's truth (chip movement is already NetDomain-event-driven).
             var player = ResolveLocalOwnedPlayer();
-            if (player == null)
-            {
-                CSDebug.LogError($"[ArcadeConfigModal] Domain pick '{domain}' DROPPED - no owned local " +
-                               "Player resolved (pair-init incomplete after scene return?). " +
-                               "Pick not sent to server; tile selection unchanged.");
-                return;
-            }
+            if (player == null) { ParkDomainPick(domain); return; }   // sent once the Player resolves (E-9befe1d612)
+            _hasPendingDomainPick = false;   // this pick supersedes a parked one
 
             if (config != null)
                 config.SelectedDomain = domain;
@@ -2468,13 +2498,14 @@ namespace CosmicShore.UI
 
         /// <summary>
         /// Whether this pilot may select AI <paramref name="ordinal"/>'s pedestal: to pick its hull
-        /// (<see cref="MayEditAiSeat"/>), or - on any card with the AI row, Arcade included - for the HOST to set
-        /// that AI's own difficulty. A guest only reads each AI's level off its pedestal.
+        /// (<see cref="MayEditAiSeat"/>), or - on any card, Arcade included - for the HOST to move that AI to another
+        /// team and, where the card offers the AI row, set its own difficulty (the seat card, section 259). A guest
+        /// only reads each AI's level off its pedestal.
         /// </summary>
         bool MaySelectAiSeat(int ordinal)
         {
             if (MayEditAiSeat(ordinal)) return true;
-            if (IsClientMode || !SeatDifficultyAvailable) return false;
+            if (IsClientMode || config == null) return false;
             return ordinal >= 0 && ordinal < config.AIDomains.Count && config.AIDomains[ordinal] != Domains.Blue;
         }
 
@@ -2661,6 +2692,7 @@ namespace CosmicShore.UI
                 SpawnChipForPlayer(p,
                     NetworkManager.Singleton ? NetworkManager.Singleton.LocalClientId : 0UL,
                     PlayerDataService.Instance);
+                RefreshStartAvailability();
                 return;
             }
 
@@ -2862,6 +2894,7 @@ namespace CosmicShore.UI
             _vesselConfirmed = false;
             _vesselSeat = OwnVesselSeat;
             ReleaseArenaHullClaim();
+            ReleaseCrewPick();
             ClearVesselSelectionGate();
 
             // A satellite arena is the expensive half of the preview - it must never outlive the
@@ -2905,6 +2938,35 @@ namespace CosmicShore.UI
             {
                 CSDebug.LogVerbose(CSLogChannel.ArcadeLaunch,
                     "[ArcadeConfigModal] Start refused - no vessel confirmed yet.");
+                return;
+            }
+
+            // And for a mode that cannot end without an opponent: a one-team lobby never starts it.
+            if (IsOneTeamLobby())
+            {
+                CSDebug.LogVerbose(CSLogChannel.ArcadeLaunch,
+                    "[ArcadeConfigModal] Start refused - every pilot is on one team.");
+                return;
+            }
+
+            // Ready-up is a round trip through the host. With no host listening (a Relay drop whose
+            // recovery failed) the ServerRpc goes nowhere and latching would strand the player on
+            // "Waiting for others..." for good - so refuse, loudly, and keep the button.
+            var nm = NetworkManager.Singleton;
+            if (arcadeConfigSyncManager && (nm == null || !nm.IsListening))
+            {
+                CSDebug.LogWarning("[ArcadeConfigModal] Start refused - no network host is running " +
+                                   "(the connection dropped and was not recovered). Reconnect or restart, then try again.");
+                return;
+            }
+
+            // A host can be listening while this scene's sync manager is not on the network (it was
+            // never spawned, or a host restart despawned it). An RPC on an unspawned behaviour throws
+            // inside Netcode, after the latch below - the same stranding, so the same refusal.
+            if (arcadeConfigSyncManager && !arcadeConfigSyncManager.IsSpawned)
+            {
+                CSDebug.LogWarning("[ArcadeConfigModal] Start refused - the arcade config sync manager is not " +
+                                   "spawned on the network, so ready-up cannot reach the host. Reconnect or restart, then try again.");
                 return;
             }
 
@@ -3090,11 +3152,6 @@ namespace CosmicShore.UI
         }
 
         /// <summary>
-        /// Hands the launch to <see cref="WeeklyChallengeService"/> when this session is the weekly
-        /// challenge, and clears the flag when it is not. Safe with no service present (the
-        /// feature is simply off) and safe on a card that merely happens to be this week's mode.
-        /// </summary>
-        /// <summary>
         /// False only when this is a weekly-challenge session whose attempt is already spent.
         /// Every ordinary card, and a challenge with an attempt left, answers true.
         /// </summary>
@@ -3139,6 +3196,11 @@ namespace CosmicShore.UI
             return leaderboardModal;
         }
 
+        /// <summary>
+        /// Hands the launch to <see cref="WeeklyChallengeService"/> when this session is the weekly
+        /// challenge, and clears the flag when it is not. Safe with no service present (the
+        /// feature is simply off) and safe on a card that merely happens to be this week's mode.
+        /// </summary>
         void ArmWeeklyChallengeForLaunch()
         {
             if (!gameData) return;
@@ -3173,28 +3235,16 @@ namespace CosmicShore.UI
             // Single source of truth - GameDataSO owns the player count computation
             gameData.ConfigurePlayerCounts(config.PlayerCount, humanCount);
 
-            // The host's AI domains - one per seat, since every AI seat is a placement. The
-            // spawner seats bot i in entry i; its balanced pick past the end is a backstop for a
-            // path that never reached the lobby, not a seat the host can see.
-            ReconcileAiPlacements();
-            gameData.SetRequestedAIDomains(config.AIDomains);
-
-            // The hulls teammates picked for their ally AI, entry i for bot i. The spawner reads
-            // them for ally seats only (AIHullSeating) and re-validates each one.
-            config.SyncAIVesselSlots();
-            gameData.SetRequestedAIVessels(AllyHullPickerAvailable ? config.AIVessels : null);
+            // The AI seats exactly as the panel shows them (ArcadeSeatTerms): entry i of each list is bot i - its
+            // placed domain, an ally's picked hull, its level. Reconciled first only as a backstop; a roster that
+            // moves here is one the player never saw, and SyncLaunchRosterAsShown says so.
+            SyncLaunchRosterAsShown();
 
             // Domain count - controls how many domains AI can be assigned to
             gameData.RequestedDomainCount = config.DomainCount;
 
-            // Switchback's seed mode (ArcadeGameConfigureModal.SwitchbackSeedPicker.cs).
-            SyncSwitchbackSeedMode();
-
-            // How well the AI flies. A card that does not offer the setting launches on the
-            // default, so a value remembered on a card nobody could see never reaches a match.
-            gameData.RequestedAIDifficulty = OffersAIDifficulty ? config.AIDifficulty : AIDifficultyRules.Default;
-            // Each AI's own level (entry i for bot i, 0 = the card's), where an AI's pedestal can be selected to set it.
-            gameData.SetRequestedAIDifficulties(SeatDifficultyAvailable ? config.AIDifficulties : null);
+            // The row's intensity (what is on screen flies) and Switchback's seed mode.
+            SyncLaunchTermsFromRow();
 
             CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[FLOW-2] [ArcadeConfigModal] SyncAllGameDataForLaunch - " +
                       $"Scene={selectedGame.SceneName}, Mode={selectedGame.Mode}, IsMultiplayer={selectedGame.IsMultiplayer}, " +
@@ -3355,6 +3405,17 @@ namespace CosmicShore.UI
         const float FreestyleExitGraceSeconds = 6f;
         float _freestyleExitDeadline;
 
+        /// <summary>True when this guest's config no longer matches the host's replicated roster.</summary>
+        bool ClientRosterDrifted(ArcadeConfigSyncManager.LobbySnapshot lobby)
+        {
+            if (config.PlayerCount != Mathf.Max(1, lobby.PlayerCount)) return true;
+            var placed = lobby.PlacedAiDomains();
+            if (config.AIDomains.Count != placed.Length) return true;
+            for (int i = 0; i < placed.Length; i++)
+                if ((int)config.AIDomains[i] != placed[i]) return true;
+            return false;
+        }
+
         /// <summary>
         /// Self-heal: if the host's lobby is open and this guest is not showing it, show it.
         ///
@@ -3371,17 +3432,6 @@ namespace CosmicShore.UI
         /// dismissed the card themselves is not fought with; a host who re-opens (a new
         /// generation) reaches them either way.</para>
         /// </summary>
-        /// <summary>True when this guest's config no longer matches the host's replicated roster.</summary>
-        bool ClientRosterDrifted(ArcadeConfigSyncManager.LobbySnapshot lobby)
-        {
-            if (config.PlayerCount != Mathf.Max(1, lobby.PlayerCount)) return true;
-            var placed = lobby.PlacedAiDomains();
-            if (config.AIDomains.Count != placed.Length) return true;
-            for (int i = 0; i < placed.Length; i++)
-                if ((int)config.AIDomains[i] != placed[i]) return true;
-            return false;
-        }
-
         void ReconcileClientLobby()
         {
             if (!UsesLaunchPanels || !arcadeConfigSyncManager) return;

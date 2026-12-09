@@ -21,6 +21,7 @@ MonoBehaviour:
     misses the ring, and on the higher levels danger walls stand before some
     rings, rounded on the inside of the turn, and stop a hull dead.
     First team to put a pilot through the last ring takes it.
+  ShortDescription: Burn the straights, coast the turns.
   IconActive: {fileID: 21300000, guid: 1dc25875d7cbd3e478fc5a133e65eedb, type: 3}
   IconInactive: {fileID: 21300000, guid: fa9b62abd1b217b4ba3d7c5a4a2c0916, type: 3}
   CardBackground: {fileID: 21300000, guid: 44ede98c28da46ed91c49d8a08f41548, type: 3}
@@ -29,7 +30,7 @@ MonoBehaviour:
   Vessels:
   - {fileID: 11400000, guid: 6984d323ceb54c5ab6944d3de86793d3, type: 2}
   MinPlayersAllowed: 2
-  MaxPlayersAllowed: 4
+  MaxPlayersAllowed: 9
   MinDomainsAllowed: 2
   MaxDomainsAllowed: 3
   MinIntensity: 1

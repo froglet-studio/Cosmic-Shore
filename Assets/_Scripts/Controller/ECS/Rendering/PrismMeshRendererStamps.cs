@@ -549,8 +549,8 @@ namespace CosmicShore.ECS
         /// <summary>
         /// Touchpoint 3 for a timed family: ONE scheduled clear at the analytic end. Guarded by the stamp time it
         /// was scheduled for, so a re-stamp (interruption) or a pooled reuse that cleared the block leaves this
-        /// callback owning nothing — it then expires as a no-op instead of being cancelled (cancelling per stamp is
-        /// a scan per owner, and the owner here is the renderer, shared by every family).
+        /// callback owning nothing — it then expires as a no-op instead of being cancelled (a cancel drops every
+        /// action its owner has, and the owner here is the renderer, shared by every family).
         /// </summary>
         static void ScheduleClear(Renderer renderer, Family family, float stampTime, float delay)
         {
