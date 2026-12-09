@@ -30693,6 +30693,8 @@ changed files), `node Tools/UGS/CloudCode/titles.test.cjs` (7 passed), `author_t
    the band in steel / Blue / Jade / Fire with gold corners, the Depth ground moving, frost (Rare), ice cracks (Epic)
    and fire veins with embers (Legendary) kept off the words. Change the colour set in Profile: the card follows.
    At 160 px wide the badges, trackers and kind words go.
+0. Without the backend nobody holds a title: in Play Mode, **FrogletTools > Interface > Preview Sample Titles** holds
+   a sample set (Legendary ladder, Unbroken Wingman, Epic MVP, Rare, Common) until Play Mode ends.
 3. Finish an arcade match with AI: `MatchTitles.Last` holds one title per pilot, MVP first place; the same titles on a
    client as on the host.
 4. Two humans in a match: each sees the other's `NetTitleCard` filled (their banner), AI players empty.
