@@ -17,7 +17,7 @@ namespace CosmicShore.Gameplay
     [RequireComponent(typeof(PrismScaleAnimator))]
     [RequireComponent(typeof(PrismTeamManager))]
     [RequireComponent(typeof(PrismStateManager))]
-    public class Prism : MonoBehaviour
+    public partial class Prism : MonoBehaviour
     {
         protected const string DEFAULT_PLAYER_NAME = "DefaultPlayer";
 
@@ -1010,7 +1010,7 @@ namespace CosmicShore.Gameplay
             _armourWear = 0f;             // pool reuse: the next life's armour is whole
             DestroyedAt = 0f;             // pool reuse: recycled corpses come back (PrismRecycler); no stale death time
             RecyclesWhenDestroyed = false; // pool reuse: each life opts in to recycling itself
-            _destroyedByGunfire = false;  // pool reuse: clear stale gunfire-kill flag
+            _destroyedByGunfire = false; StrikeListener = null; // pool reuse: no stale gunfire flag, no hull (Prism.Strikes.cs)
             // Pool reuse: a prism whose scale window was widened for an AUTHORED size
             // (AdmitTargetScale) must not carry that ceiling into its next life.
             scaleAnimator?.RestoreAuthoredScaleWindow();
@@ -1923,8 +1923,8 @@ namespace CosmicShore.Gameplay
             // (VesselSilence, Docs/ElementalAbilitySystem/SILENCE.md): the weapon still connects and
             // the prism still answers with the deflection wobble, so the shot reads as blocked rather
             // than as a miss - and nothing about the prism changes. Every damage source funnels here
-            // (rounds, blasts, blades, flails, rams, sweeps), which is why the gate is here.
-            if (DeflectsSilenced(playerName, impactVector.magnitude)) return;
+            // (rounds, blasts, blades, flails, rams, sweeps), which is why the gate is here. StruckOnHull: Prism.Strikes.cs.
+            if (DeflectsSilenced(playerName, impactVector.magnitude) || StruckOnHull(impactVector, playerName, byCreature, devastate, debrisSpeedLimit)) return;
             // Super-shielded prisms are invulnerable to Damage itself. A source that may
             // break them (the Rhino energy sword, arena teardowns) must call
             // DeactivateShields() first, then Damage(devastate: true) — the sanctioned

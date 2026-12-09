@@ -42,6 +42,8 @@ namespace CosmicShore.UI
             if (!lineup || config == null || gameData == null) return;
 
             _lineupSeats.Clear();
+            _lineupPilots.Clear();
+            _lineupHulls.Clear();
             ulong localId = NetworkManager.Singleton ? NetworkManager.Singleton.LocalClientId : 0UL;
             var dataService = PlayerDataService.Instance;
             bool editable = !_weeklyChallengeLocked && !_localPlayerReady;
@@ -55,6 +57,9 @@ namespace CosmicShore.UI
             {
                 if (ip is not Player p || !p || p.NetIsAI.Value) continue;
                 bool isLocal = p.OwnerClientId == localId;
+                var hull = isLocal ? LocalSeatVessel() : CardVessel(PilotHull(p));
+                _lineupPilots.Add(p);
+                _lineupHulls.Add(HullOrOnly(hull));
                 _lineupSeats.Add(new ConfigureSeatLineup.Seat
                 {
                     Kind = ConfigureSeatLineup.SeatKind.Human,
@@ -65,29 +70,35 @@ namespace CosmicShore.UI
                     IsHost = p.OwnerClientId == NetworkManager.ServerClientId,
                     AiOrdinal = -1,
                     CanChangeTeam = isLocal && editable,
-                    Hull = HullIcon(isLocal ? LocalSeatVessel() : CardVessel(PilotHull(p))),
+                    Hull = HullIcon(hull),
                     CanPickVessel = isLocal,
                     EditingVessel = isLocal && _vesselSeat == OwnVesselSeat,
                 });
             }
 
+            // Each AI seat shows what the launch will write for it (ArcadeSeatTerms): its placement and the level it
+            // flies, read from the config the launch reads, never a copy drawn earlier.
             for (int i = 0; i < _aiSeatDomains.Count; i++)
             {
-                bool placed = config.AIDomains != null && i < config.AIDomains.Count && config.AIDomains[i] != Domains.Blue;
+                bool placed = ArcadeSeatTerms.IsPlaced(config.AIDomains, i);
+                var domain = ArcadeSeatTerms.ShownAiDomain(config.AIDomains, i, _aiSeatDomains[i]);
                 bool host = !IsClientMode && placed;
                 var pick = AllyHullPickerAvailable ? config.AIVesselAt(i) : VesselClassType.Random;
                 bool pickable = MaySelectAiSeat(i);
+                var aiHull = CardVessel(AIHullSeating.SeatHull(OpponentHull, domain, humanDomains, pick));
+                _lineupPilots.Add(null);
+                _lineupHulls.Add(HullOrOnly(aiHull));
                 _lineupSeats.Add(new ConfigureSeatLineup.Seat
                 {
                     Kind = ConfigureSeatLineup.SeatKind.Ai,
-                    Domain = _aiSeatDomains[i],
+                    Domain = domain,
                     AiOrdinal = i,
                     CanChangeTeam = host && editable,
                     CanKick = host && CanKickAi,
-                    Hull = HullIcon(CardVessel(AIHullSeating.SeatHull(OpponentHull, _aiSeatDomains[i], humanDomains, pick))),
+                    Hull = HullIcon(aiHull),
                     CanPickVessel = pickable,
                     EditingVessel = pickable && _vesselSeat == i,
-                    Difficulty = SeatDifficultyAvailable && i < config.AIDifficulties.Count ? config.AIDifficulties[i] : 0,
+                    Difficulty = ArcadeSeatTerms.ShownAiDifficulty(config, i, SeatDifficultyAvailable),
                 });
             }
 
@@ -117,9 +128,12 @@ namespace CosmicShore.UI
         /// <summary>A seat's hull icon; a card with one hull shows that hull on every seat whose own is not decided.</summary>
         Sprite HullIcon(SO_Vessel vessel)
         {
-            if (!vessel && _availableShips.Count == 1) vessel = _availableShips[0];
+            vessel = HullOrOnly(vessel);
             return vessel ? vessel.IconActive : null;
         }
+
+        /// <summary>A seat's hull; a card with one hull gives that hull to every seat whose own is not decided.</summary>
+        SO_Vessel HullOrOnly(SO_Vessel vessel) => !vessel && _availableShips.Count == 1 ? _availableShips[0] : vessel;
 
         /// <summary>
         /// The teams a pilot may step through on this card: the Jade → Ruby → Gold prefix the card allows

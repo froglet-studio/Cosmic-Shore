@@ -52,29 +52,39 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void EachArkKeepsItsLaneAndItsLaneChangesRouteEveryLeg([Range(0, 20)] int seed)
+        public void EveryArkSailsLeftStraightAndRightOnceAndNoTwoShareALane([Range(0, 20)] int seed)
         {
-            var offsets = ArkRaceRoutes.Offsets(seed);
+            var r = new VoyageArkRace(Plan(), Three, 0, seed);
+            for (int ark = 0; ark < 3; ark++)
+            {
+                var sides = new HashSet<int>();
+                for (int leg = 0; leg < 3; leg++) sides.Add(r.SideOf(ark, leg));
+                Assert.AreEqual(3, sides.Count, $"ark {ark} sails the left, straight and right way once (seed {seed})");
+            }
             for (int leg = 0; leg < 3; leg++)
             {
-                var lanes = ArkRaceRoutes.Lanes(offsets, leg);
-                Assert.AreEqual(3, new HashSet<ArkRaceRoute>(lanes).Count, "three routes on three lanes");
+                var onLeg = new HashSet<int>();
+                for (int ark = 0; ark < 3; ark++) onLeg.Add(r.LaneOf(ark, leg));
+                Assert.AreEqual(3, onLeg.Count, $"leg {leg} gives each Ark its own lane (seed {seed})");
+                var lanes = ArkRaceRoutes.Lanes(ArkRaceRoutes.Sides(seed));
                 for (int ark = 0; ark < 3; ark++)
-                {
-                    Assert.AreEqual(ArkRaceRoutes.RouteOf(offsets[ark], leg), lanes[ArkRaceRoutes.LaneOf(ark)],
-                        "an Ark's lane carries that Ark's route");
-                    if (leg > 0)
-                        Assert.AreNotEqual(ArkRaceRoutes.Lanes(offsets, leg - 1)[ark], lanes[ark],
-                            $"lane {ark} swaps route between legs (seed {seed})");
-                }
+                    Assert.AreEqual(r.RouteOf(ark, leg), lanes[r.LaneOf(ark, leg)], "a lane carries its route every leg");
             }
+        }
+
+        [Test]
+        public void TheSquadDoesNotAlwaysSailStraightFirst()
+        {
+            var firstSides = new HashSet<int>();
+            for (int seed = 0; seed < 40; seed++) firstSides.Add(new VoyageArkRace(Plan(), Three, 0, seed).SideOf(0, 0));
+            Assert.AreEqual(3, firstSides.Count, "the squad's first lane is dealt, not always the centre");
         }
 
         [Test]
         public void TheDealIsTheSameForTheSameSeed()
         {
             Assert.AreEqual(ArkRaceRoutes.Offsets(11), ArkRaceRoutes.Offsets(11));
-            Assert.AreEqual(ArkRaceRoutes.Lanes(ArkRaceRoutes.Offsets(11), 2), ArkRaceRoutes.Lanes(ArkRaceRoutes.Offsets(11), 2));
+            Assert.AreEqual(ArkRaceRoutes.Sides(11), ArkRaceRoutes.Sides(11));
         }
 
         [Test]

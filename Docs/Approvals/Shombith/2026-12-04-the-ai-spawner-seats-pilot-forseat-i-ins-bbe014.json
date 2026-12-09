@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-04-the-ai-spawner-seats-pilot-forseat-i-ins-bbe014",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-04T22:24:39+00:00",
+  "area": "the AI spawner and the in-game HUD",
+  "summary": "The AI spawner seats pilot ForSeat(i) instead of a random pick, and the in-game HUD shows each AI's portrait by its name, so the pilot on the configure pedestal is the one in the match.",
+  "branch": "claude/configure-shown-defaults-play",
+  "lane": "game-hud",
+  "commit": "3f1213832",
+  "paths": [
+    "Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializerWithAI.cs",
+    "Assets/_Scripts/ScriptableObjects/SO_AIProfileList.cs",
+    "Assets/_Scripts/UI/MiniGameHUD.cs"
+  ]
+}

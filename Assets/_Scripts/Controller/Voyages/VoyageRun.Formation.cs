@@ -37,7 +37,7 @@ namespace CosmicShore.Gameplay
         {
             _formation.Clear();
             var local = LocalVessel();
-            int mine = Mathf.Clamp(_squad.MySeat, 0, SavedSquad.SlotCount - 1);
+            int mine = LocalSeat;   // the seat of the hull the pilot flies (a seat swap moves it)
             int taken = 1 << mine;
             foreach (var w in _wingmates)
             {

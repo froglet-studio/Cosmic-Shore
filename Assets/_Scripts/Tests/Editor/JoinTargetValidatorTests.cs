@@ -34,6 +34,102 @@ namespace CosmicShore.Tests
             return verdict;
         }
 
+        [SetUp]
+        public void ForgetDrops() => DroppedPartySession.ResetForPlay();
+
+        [TearDown]
+        public void ForgetDropsAfter() => DroppedPartySession.ResetForPlay();
+
+        // ── B58: a bounced member advertised the dead party until it re-hosted ─────────────────────────────
+
+        [Test]
+        public void B58_ABouncedMember_AdvertisesAPartyOfOneAndNoSession_AtOnce()
+        {
+            // The publish reads the roster (still 4) and the session reference (still the dead one) at the bounce.
+            Assert.AreEqual(4, DroppedPartySession.AdvertisedCount("DEAD", 4), "before the bounce the row is the party's");
+            Assert.AreEqual("DEAD", DroppedPartySession.Advertised("DEAD"));
+
+            DroppedPartySession.Mark("DEAD");
+
+            Assert.AreEqual(1, DroppedPartySession.AdvertisedCount("DEAD", 4), "a party of one, whatever the roster still holds");
+            Assert.AreEqual(string.Empty, DroppedPartySession.Advertised("DEAD"), "no session to join");
+        }
+
+        [Test]
+        public void B58_TheRowStaysSolo_WhileTheRecoveryHoldsNoSession()
+        {
+            DroppedPartySession.Mark("DEAD");
+            // The recovery drops the session reference before the roster is reset: the old count must not come back.
+            Assert.AreEqual(1, DroppedPartySession.AdvertisedCount(null, 4));
+            Assert.AreEqual(string.Empty, DroppedPartySession.Advertised(null));
+        }
+
+        [Test]
+        public void B58_TheNewSoloParty_IsAdvertisedAsUsual()
+        {
+            DroppedPartySession.Mark("DEAD");
+            Assert.AreEqual("NEW", DroppedPartySession.Advertised("NEW"));
+            Assert.AreEqual(1, DroppedPartySession.AdvertisedCount("NEW", 1));
+            Assert.AreEqual(3, DroppedPartySession.AdvertisedCount("NEW", 3), "and it grows as usual");
+        }
+
+        [Test]
+        public void B58_AfterTheRecovery_ARejoinOfTheSameSession_IsAdvertised()
+        {
+            DroppedPartySession.Mark("S1");
+            DroppedPartySession.RecoveryEnded();
+            Assert.AreEqual("S1", DroppedPartySession.Advertised("S1"));
+            Assert.AreEqual(4, DroppedPartySession.AdvertisedCount("S1", 4));
+        }
+
+        [Test]
+        public void B58_NoSessionAtTheBounce_ChangesNothing()
+        {
+            DroppedPartySession.Mark(null);
+            DroppedPartySession.Mark(string.Empty);
+            Assert.AreEqual(2, DroppedPartySession.AdvertisedCount(null, 2));
+            Assert.AreEqual("S1", DroppedPartySession.Advertised("S1"));
+            Assert.IsFalse(DroppedPartySession.SawDrop(string.Empty));
+        }
+
+        [Test]
+        public void B58_TheDropIsRemembered_ForTheWindow_PastTheRecovery()
+        {
+            var t0 = new System.DateTime(2026, 12, 5, 19, 0, 0, System.DateTimeKind.Utc);
+            DroppedPartySession.Mark("DEAD", t0);
+            DroppedPartySession.RecoveryEnded();
+            Assert.IsTrue(DroppedPartySession.SawDrop("DEAD", t0.AddSeconds(20)), "the Join of 5 Dec came 19 s after the bounce");
+            Assert.IsFalse(DroppedPartySession.SawDrop("OTHER", t0.AddSeconds(20)));
+            Assert.IsFalse(DroppedPartySession.SawDrop("DEAD", t0 + DroppedPartySession.RecentWindow + System.TimeSpan.FromSeconds(1)));
+        }
+
+        [Test]
+        public void B58_AStaleFullRow_OfThePartyWeSawEnd_SaysEnded_NeverFull()
+        {
+            // 5 Dec: the row still read 4/4 with the dead session 19 s after the host left; the Join was refused "full".
+            var staleRow = new[] { Player("A", "DEAD", count: 4, max: 4, name: "Soncub") };
+            DroppedPartySession.Mark("DEAD");
+
+            Assert.AreEqual(JoinTargetVerdict.SessionChanged,
+                Validate(staleRow, "A", "DEAD", expectMessageContains: "Soncub's party is no longer available"));
+        }
+
+        [Test]
+        public void B58_AFullParty_WeDidNotSeeEnd_IsStillFull()
+        {
+            DroppedPartySession.Mark("DEAD");
+            Assert.AreEqual(JoinTargetVerdict.PartyFull,
+                Validate(new[] { Player("A", "S1", count: 4, max: 4) }, "A", "S1", expectMessageContains: "is full"));
+        }
+
+        [Test]
+        public void B58_APartyWeDropped_ThatShowsASeat_IsStillJoinable()
+        {
+            // Our own link dropped and the party lives on at 3/4: the drop never blocks a Join or a Rejoin.
+            DroppedPartySession.Mark("S1");
+            Assert.AreEqual(JoinTargetVerdict.Ok, Validate(new[] { Player("A", "S1", count: 3, max: 4) }, "A", "S1"));
+        }
+
         [Test]
         public void HappyPath_TargetOnlineSameSessionWithRoom_IsOk() =>
             Assert.AreEqual(JoinTargetVerdict.Ok, Validate(new[] { Player("A", "S1", count: 2, max: 4) }, "A", "S1"));

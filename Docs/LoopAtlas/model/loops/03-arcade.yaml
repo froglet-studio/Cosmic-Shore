@@ -26,7 +26,10 @@
   now:
     s: part
     note: 'The four categories and the filter landed 2026-11-17. About 80 hull-locked cards exist; most were built headless
-      and never flown. One step is signed off by a person: Dolphin Time, fun.'
+      and never flown. One step is signed off by a person: Dolphin Time, fun. Since 2026-11-29 a round pays no crystals,
+      so the result shows placing only. Since 2026-12-02 every Arcade and Arena game except Maelstrom plays its own
+      four-beat intro that teaches its objective (IntroCameraLibrarySO modeIntros), and since 2026-12-03 the host can
+      remove every AI; modes that cannot end with one team hold Start until a pilot is on a second team (39e12db53).'
   plan:
     note: Every vessel has at least a Time game, a Charge game and a Mass-Space game. Time trains for Regatta, Charge for
       Broadside, Mass-Space for Brood Rush. Party games train for nothing.
@@ -77,21 +80,45 @@
   now:
     s: built
     note: The standard element ladder is in (2026-11-16). Rung bars are checked from recorded flights; most ladders wait
-      for a person to fly all four.
+      for a person to fly all four. Since 2026-12-04 the rung the configure row shows is the rung that plays (ccf3209d3);
+      before, a card reopened on its remembered I4 and launched without touching LB or RB played I1, so a play tester's
+      word on a high rung from before then may describe I1.
   plan:
     note: One human plays the four rungs and signs them off as fun; only then is that vessel and element sent to AI training.
   holes:
   - 'on': n
-    q: 'Nothing checks that the rungs are four steps for the fixed AI. Grizzly Time''s AI (fb750ac38, GRIZZLYTIME.md, 24 courses)
-      finishes I1 70 s, I2 72, I3 82, I4 83: the rungs come out as two pairs, so I2''s level-5 start and I4''s fauna add almost
-      nothing for it. 2026-11-24: two more cards show it. Spearline''s Legendary Swordfish AI (eda5d81aa, SPEARLINE.md)
-      runs I1 148.5 s, I2 142.3, I3 135.2, I4 143.6, so I3 is the quickest rung, and Perch Run''s reader runs 36.0, 37.8,
-      36.8, 30.5 s, so I4 is the quickest. Step 3 was recorded built on Spearline with that ladder.'
-    fill: 'Judge each card''s ladder by the fixed AI''s time per rung (regatta_judge) and flag two neighbouring rungs closer
-      than about 5% as a ladder to retune before step 3 signs off.'
+    q: 'Nothing checks that the rungs are four steps for the fixed AI. Grizzly Time''s AI (fb750ac38, GRIZZLYTIME.md, 24
+      courses) finishes I1 70 s, I2 72, I3 82, I4 83: the rungs come out as two pairs, so I2''s level-5 start and I4''s
+      fauna add almost nothing for it. 2026-11-24: two more cards show it. Spearline''s Legendary Swordfish AI (eda5d81aa,
+      SPEARLINE.md) runs I1 148.5 s, I2 142.3, I3 135.2, I4 143.6, so I3 is the quickest rung, and Perch Run''s reader runs
+      36.0, 37.8, 36.8, 30.5 s, so I4 is the quickest. Step 3 was recorded built on Spearline with that ladder. 2026-11-25:
+      the new I4 ruins do not widen the gap for the AI either. Thornline''s Legendary AI wins I4 in 44.5, 42.7 and 48.3
+      s with the ruins standing against 42.0 and 52.3 s with them cleared (f118062a8, THORNLINE.md), and five Headlong races
+      show no cost in time (40074b262, HEADLONG.md). 2026-11-27: Spearline says why for a hull that cuts. Three garden
+      changes (a longer I1 hedge, more pillars, danger pillars) moved no rung by more than the spread inside it, because
+      the Swordfish''s sword cuts any prism near the line before the hull meets it and every cut is ramp fuel: an obstacle
+      is fuel, not a cost. The race time is set by the first lap and by Headlong''s corners (c05031289, SPEARLINE.md).'
+    fill: Judge each card's ladder by the fixed AI's time per rung (regatta_judge) and flag two neighbouring rungs closer
+      than about 5% as a ladder to retune before step 3 signs off. A ladder steepens through the track (a corner profile
+      per rung, which a mode may change), never by adding prisms a vessel's kit turns into fuel.
+  - 'on': n
+    q: 'Since 2026-12-05 a person''s Stoat steers its swing twice as fast to lift it out of its plane and aim the exit, and
+      a fast flick turns up to twice as far; the AI''s turn is unchanged (cb8a1c7ac, STOAT.md). The rungs a person signs
+      off as fun are flown with a lever the AI on the same rungs does not have, so step 3''s I1-I4 times can drift from
+      what a person feels.'
+    fill: 'Leave the AI''s turn as it is (the AI complexity rule) unless the gene search finds an out-of-plane exit that is
+      roughly as effective as the flat throw; only then give The slingshot gene a swingSteer dial. Until then, note on
+      the Stoat''s ladder sign-off that the person flew with swing steer and the AI without.'
   src:
   - Docs/ElementalLoop/PLAYBOOK.md step 2
   - Docs/MENU_PROGRESSION_AND_IAP.md section 2b
+  prop:
+    s: change
+    note: 'Make ruins across the line the standard I4 demand on Time cards, beside the fauna. Since 2026-11-24 ten Time
+      cards lay ruins at I4 only (Spearline, Headlong, Thornline, Scarab Rally, Switchback, Waystation, Slingshot, Grizzly
+      Time, Breakwater''s barriers, Brittle Star Time''s breakers), each built on its own: write the shared rule into the
+      I4 phase (which kinds, how far off the line, grows back once the field passes) so the next Time card starts from it.
+      Sources: SPEARLINE.md, THORNLINE.md, HEADLONG.md, BREAKWATER.md, commits 78801c514, ebc817f9b, f6334e839.'
 - id: round.time
   parent: arcade
   at: 3
@@ -117,6 +144,14 @@
       check pending.
   plan:
     note: Trains for Regatta. The arena balances mobility.
+  holes:
+  - 'on': n
+    q: 'Since 2026-12-05 the Stoat cruises at 48, 20% slower (cb8a1c7ac), but its Time game''s Slingshot course stays cut
+      for 60 (SlingshotCourse.StoatThrottleScaler). Every corner stays flyable, yet a ~460 u leg now takes about 9.6 s at
+      cruise instead of 7.7, so the race runs about a quarter longer and its rungs were judged at the old speed.'
+    fill: 'Re-time the Slingshot rungs at 48 with the course harness (slingshot_course_harness) and check the race against
+      Docs/ARCADE_MATCH_LENGTH.md; re-cut the legs for 48 only if a race now runs past its band. Rule for any hull: a
+      cruise change re-times that hull''s Time course in the same PR.'
   src:
   - Docs/ElementalLoop/STATUS.md section 3
   - Docs/ARCADE_MATCH_LENGTH.md
@@ -142,13 +177,22 @@
   repsOf: matches per arcade run
   now:
     s: built
-    note: Every vessel but the Starling has one. None has an AI trained on it and none is signed off.
+    note: Every vessel but the Starling has one. Two have an AI trained on it (Swordfish's Riposte, 2026-11-25; Meerkat's
+      Sentry, 2026-12-03) and none is signed off.
   plan:
     note: 'Trains for Broadside. The arena balances pvp: petals taken.'
   src:
   - Docs/ELEMENTAL_ECONOMY.md
   - Docs/ElementalAbilitySystem/SILENCE.md
   - Docs/ElementalLoop/GAME_KIT_ROSTER.md
+  - Assets/_Scripts/Controller/Arcade/SENTRY.md
+  holes:
+  - 'on': n
+    q: 'A Charge round is meant to run 60 to 180 s, but Sentry''s zap target of 40 took the trained Legendary wardens 102 to
+      212 s in mirror matches (median about 154 s, 3 of 8 still short at 240 s), and Easy and Medium never reached it in
+      240 s, so a match against a lower AI runs long whatever the person does (SENTRY.md, AI step 3, 2026-12-03).'
+    fill: Set the target from the trained wardens, about 24 zaps, after one match with a person in the lobby, and read
+      every Charge card's end count the same way once its AI is trained.
 - id: round.ms
   parent: arcade
   at: 3
@@ -180,6 +224,20 @@
   - 'on': n
     q: 'Only the category has landed. The per-vessel merge has not started: the board still shows Mass and Space as two
       games each.'
+  - 'on': np
+    q: Making and removing count as one pair, but nothing makes sure a raid is worth flying. In Tapestry a raid took under
+      1% of what painting made, so the two teams never met, and Sirocco's 400-prism target was never reached in a 200 s
+      1v1.
+    fill: 'Give every Mass-Space environment a raid target worth seconds of painting (Tapestry''s Loom spools, Sirocco''s
+      flues), scale the score target with the largest team (Sirocco: 60, then 75% more per pilot), and flag a card whose
+      volume books show removed under a tenth of made. Source: commit 9c76d7744, TAPESTRY.md, SIROCCO.md.'
+  - 'on': np
+    q: The Stoat's Mass game is excused because its Mass verb touched no mass. Since 2026-12-04 Mass is Heavy Hole, the
+      swing hole's pull on prisms (x1 to x3, feeding Space 5 Accretion; 8c440f631), so the reason is gone and the Stoat has
+      no Mass-Space game, only Fulmen as its Space game.
+    fill: 'Lift the excuse and make Fulmen the Stoat''s Mass-Space game: a heavy hole that swallows rival volume is a
+      raid, and Accretion turns what it swallows into ripple reach, so making and removing are already one pair on this
+      hull.'
   src:
   - Docs/ArcadeRestructure/PLAN.md
   - Docs/MassAndSpaceGames/PLAN.md
@@ -201,8 +259,26 @@
   drivers: [crew, joy, find]
   now:
     s: built
-    note: 'Maelstrom is always unlocked and runs as a shuffle: placement points across games, first to the target.'
+    note: 'Maelstrom is always unlocked and runs as a shuffle: placement points across games, first to the target. Since
+      2026-11-26 the tournament seats the lobby the host built (humans plus placed AI, fixed for the whole tournament),
+      not always four (390cee00c). Since 2026-11-28 the host picks the game set it deals: All, Time, Mass-Space, Charge
+      or a curated squad; intensity 1-3 deal 6, 8 or 9 of it and intensity 4 all of it, synced to every guest (#2431,
+      #2435, Docs/MaelstromSystem/ARCHITECTURE.md 1.0).'
   plan:
     note: Trains for nothing downstream, by decision.
+  holes:
+  - 'on': npx
+    q: 'A Maelstrom dealt from the Time, Charge or Mass-Space set is a run of one element''s games across several hulls,
+      so it trains for that element''s arena (Regatta, Broadside, Brood Rush). It still sits under Party, which trains
+      for nothing, and its rounds count toward no vessel''s ladder or flower.'
+    fill: 'Count an element-set Maelstrom as a run of that element: each round counts for its vessel as its own card would
+      (the result names what it trained), and only the All and curated sets stay Party.'
+  - 'on': npx
+    q: 'Since 2026-12-02 Maelstrom has no timer between matches: the 30 s auto-start and the countdown ship at 0 and the
+      next game launches only when every pilot has readied (3b0821297, Shombith''s ask). A pilot who never readies (away,
+      or a phone that went to sleep) now holds the whole party between games, and nothing tells the others who they are
+      waiting on.'
+    fill: 'Name the pilots not yet ready on every seat card, and after a long wait let the host start without them, an AI
+      flying their seat for that game.'
   src:
   - Docs/ArcadeRestructure/PLAN.md rulings 4 and 5

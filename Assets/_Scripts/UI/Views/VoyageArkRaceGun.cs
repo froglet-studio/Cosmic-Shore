@@ -31,7 +31,7 @@ namespace CosmicShore.UI
 
         VoyageKit _kit;
         RectTransform _frame, _button, _beatRt;
-        TMP_Text _hint, _beat;
+        TMP_Text _hint, _held, _beat;
         Button _ready;
         LoadCrystalGraphic _hex, _ring;
         CanvasGroup _hexGroup;
@@ -75,6 +75,10 @@ namespace CosmicShore.UI
             _hint = _kit.Text(_frame, 16, VoyageHudColors.Second, TextAlignmentOptions.Center);
             VoyageKit.At(_hint.rectTransform, 560f, ButtonY + ButtonH + HintGap, 800f, 24f);
             _hint.text = lines.RaceReadyHint ?? string.Empty;
+            // The start (Rev 157 A): every vessel is held at the line until GO.
+            _held = _kit.Text(_frame, 14, VoyageHudColors.Second, TextAlignmentOptions.Center);
+            VoyageKit.At(_held.rectTransform, 560f, ButtonY + ButtonH + HintGap + 26f, 800f, 22f);
+            _held.text = lines.RaceHeldLine ?? string.Empty;
 
             // The count, centred: the hex it sits in, the ring GO sends out, the beat itself.
             var hexRt = VoyageKit.Node("Hex", _frame);
@@ -138,6 +142,7 @@ namespace CosmicShore.UI
             if (!_beat) return;
             if (_button) _button.gameObject.SetActive(false);
             if (_hint) _hint.gameObject.SetActive(false);
+            if (_held) _held.gameObject.SetActive(false);
             _seq?.Kill();
             _seq = DOTween.Sequence().SetUpdate(true);
 

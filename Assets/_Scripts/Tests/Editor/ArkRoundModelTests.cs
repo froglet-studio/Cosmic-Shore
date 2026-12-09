@@ -68,7 +68,7 @@ namespace CosmicShore.Tests
                 Assert.IsTrue(size.x > 0f && size.y > 0f && size.z > 0f, $"{s.name}: size {size}");
                 Assert.IsTrue(s.RidesHull || turning.Contains(s.bone), $"{s.name} rides '{s.bone}', which neither the hull nor a turning part is");
             }
-            // The prism cell (PRISM_CELL in the spec) sets the count: 637 at 2.2 (with the tube's turning rings, round 15). Far outside this band is a budget change.
+            // The layout (PRISM_CELL and LAYOUT in the spec) sets the count: 724 with Broken rows at 1.7 (2026-12-07; 637 at 2.2 before). Far outside this band is a budget change.
             Assert.That(table.sockets.Length, Is.InRange(400, 800), "the round Ark's hull prism count left its budget");
         }
 

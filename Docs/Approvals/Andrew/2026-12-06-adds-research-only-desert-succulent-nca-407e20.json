@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-06-adds-research-only-desert-succulent-nca-407e20",
+  "to": "Andrew",
+  "by": "Garrett",
+  "date": "2026-12-06T18:57:37+00:00",
+  "area": "the Ecology lane (Missions cell rules, sent for test)",
+  "summary": "Adds research-only desert succulent NCA flora tools under Tools/NCA/desert_flora while the Ecology lane shows as occupied; no file of yours or any game asset changes.",
+  "why": "Garrett asked to ship and merge the new flora; the lane check flagged a collision with your for-test hand-off of the already-merged PR #2489.",
+  "branch": "claude/desert-succulent-nca-flora",
+  "lane": "ecology",
+  "commit": "4e224748f",
+  "paths": [
+    "Tools/NCA/desert_flora"
+  ]
+}

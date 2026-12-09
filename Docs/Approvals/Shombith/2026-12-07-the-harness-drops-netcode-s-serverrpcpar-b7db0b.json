@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-07-the-harness-drops-netcode-s-serverrpcpar-b7db0b",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-07T17:56:46+00:00",
+  "area": "Tools/Build/peer_press_harness",
+  "summary": "The harness drops Netcode's ServerRpcParams from the press/release RPC signature it cuts out, so it still builds after B59 added that parameter. Not run on this machine.",
+  "branch": "claude/b59-stoat-rpc-d0b33c",
+  "commit": "04cbe6885"
+}

@@ -30,6 +30,8 @@ namespace CosmicShore.UI
         [SerializeField] private string spectateWord = "Spectate";
         [SerializeField] private string inviteWord = "Invite";
         [SerializeField] private string invitedWord = "Invited";
+        [Tooltip("The join slot's word on the row of a pilot who invited you (Rev 172 A, section 267): pressing it accepts.")]
+        [SerializeField] private string acceptWord = "Accept";
         [SerializeField] private CanvasGroup inviteGroup;
         [SerializeField] private CanvasGroup joinGroup;
         [SerializeField] private CanvasGroup cancelGroup;
@@ -41,6 +43,17 @@ namespace CosmicShore.UI
         [SerializeField] private bool oneVerbPerRow;
 
         bool _wantInvite, _wantJoin, _wantCancel;
+        bool _accept;
+
+        /// <summary>
+        /// This pilot invited you: the row's one verb is Accept, in the join slot (FriendsListPanel routes the press to the
+        /// invite). Set before <see cref="OnlineInfoEntry.Populate"/>, which draws the join slot's word.
+        /// </summary>
+        public void SetAccept(bool accept)
+        {
+            _accept = accept;
+            ApplyParts();
+        }
 
         protected override void SetPartShown(Component part, bool shown)
         {
@@ -54,7 +67,7 @@ namespace CosmicShore.UI
         void ApplyParts()
         {
             var (invite, join, cancel) = VisibleParts(oneVerbPerRow, _wantInvite, _wantJoin, _wantCancel,
-                                                      preferInvite: CurrentStatus == Status.Online);
+                                                      preferInvite: CurrentStatus == Status.Online && !_accept);
             KitVisibility.SetShown(inviteGroup, invite);
             KitVisibility.SetShown(joinGroup, join);
             KitVisibility.SetShown(cancelGroup, cancel);
@@ -70,7 +83,9 @@ namespace CosmicShore.UI
         {
             if (!oneVerb) return (invite, join, cancel);
             if (cancel) return (false, false, true);
-            if (invite && preferInvite) return (true, false, false);
+            // A pilot alone in the menu: Invite, or nothing when you cannot invite (your party is full). Never Join on the
+            // row: that would leave your own party (section 267, bug 1); their profile card still offers it.
+            if (preferInvite) return (invite, false, false);
             if (join) return (false, true, false);
             return (invite, false, false);
         }
@@ -94,7 +109,7 @@ namespace CosmicShore.UI
             // Not pressable reads as the kit's Inactive look through the button's own interactable flag.
             if (JoinButton is KitButton button)
                 button.Variant = spectate ? KitButtonVariant.Default : KitButtonVariant.Play;   // joining is the call to action; watching is neutral
-            if (joinLabel) joinLabel.SetText(spectate ? spectateWord : joinWord);
+            if (joinLabel) joinLabel.SetText(spectate ? spectateWord : _accept ? acceptWord : joinWord);
         }
 
         // The kit row has no tinted background: the status line carries the state.

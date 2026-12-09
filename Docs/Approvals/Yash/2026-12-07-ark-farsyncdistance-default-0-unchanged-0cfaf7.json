@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-07-ark-farsyncdistance-default-0-unchanged-0cfaf7",
+  "to": "Yash",
+  "by": "Shombith",
+  "date": "2026-12-07T17:25:07+00:00",
+  "area": "Ark mover sync / race HUD (perf)",
+  "summary": "Ark.FarSyncDistance (default 0 = unchanged): a run may let a far Ark file its prisms every other frame; the Ark Race sets it on its two rival Arks (1500 u from the camera). VoyageRaceHud's strip no longer rebuilds its pins with new components 10x a second. Shombith's 15 FPS race, 2026-12-07.",
+  "branch": "claude/project-thread-0mk0xk",
+  "commit": "183a377be"
+}

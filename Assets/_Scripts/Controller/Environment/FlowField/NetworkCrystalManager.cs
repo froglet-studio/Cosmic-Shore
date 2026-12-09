@@ -324,6 +324,11 @@ namespace CosmicShore.Gameplay
 
         public override void RespawnCrystal(int crystalId)
         {
+            // No session (B64): the host is restarting in place after its party session ended, or the arena is
+            // being left. Netcode refuses the ServerRpc ("Rpc methods can only be invoked after starting the
+            // NetworkManager!") and the slot list cannot be written, so the crystal stays where it is until the
+            // session (or the next scene) is up. ExplodeCrystal and ReportRingThreaded make the same split.
+            if (!IsSpawned) return;
             RespawnCrystal_ServerRpc(crystalId);
         }
 
@@ -342,7 +347,11 @@ namespace CosmicShore.Gameplay
             };
         }
 
-        public override void RelocateCrystal(int crystalId, Vector3 position) => RelocateCrystal_ServerRpc(crystalId, position);
+        public override void RelocateCrystal(int crystalId, Vector3 position)
+        {
+            if (!IsSpawned) return;   // B64: no session, nobody to tell (see RespawnCrystal)
+            RelocateCrystal_ServerRpc(crystalId, position);
+        }
 
         [ServerRpc(RequireOwnership = false)]
         private void RelocateCrystal_ServerRpc(int crystalId, Vector3 position)
