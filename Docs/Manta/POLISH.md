@@ -371,7 +371,7 @@ findings in Mass Mode:
   lasts and for the grace after (`ThresherBallTrail.FreshAtPlant`). The chain still shields older own mass, and Mass L5
   still lays the trail shielded.
 
-Tests: `TrailFlyTestFixesTests`. Not verified in Unity: fly the slingshot boost in Mass Mode again.
+Tests: `TrailFlyTestFixesTests` (EditMode not run). **Flown by Caleb, 2026-12-09: passes.** Tiles are "vastly better aligned out of boosts", and the hull passing through the last Mass prisms at the sling no longer shields them, so the gamepad haptics and the visuals there are smoother and gentler.
 
 **Tool: the Trail section of the diagnostics HUD (2026-11-19).** `TrailDiagnostics` publishes, live, for the vessel
 the local player flies:
