@@ -14,7 +14,9 @@ open risks), so "who did what" and "how much time went where" can be asked of lo
 
 This file is the **contract** every view generator keeps, including the ones other sessions write (contributors and
 time from git; Notion and instrumentation). `views.schema.json` beside it is the machine form; `froglet_atlas
-check` enforces it.
+check` enforces it. The words used here (view, node, container, card, relation box, group, lens, layer, workbench)
+are defined in `GLOSSARY.md`; the step-by-step guide for adding a view, lens, workbench or activity source is
+`CONTRIBUTING.md`.
 
 ## 1. The pieces
 
@@ -64,7 +66,8 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `notion:` | a Notion page or database row (`notion:<uuid without dashes>`) | `notion:1f2e…` | Notion thread |
 | `day:` `week:` `month:` | a span of time (`week:2026-W48`, ISO dates) | `month:2026-11` | time view (time thread) |
 | `commit:` `pr:` | a commit (short sha) or a pull request number | `pr:2272` | people / time views |
-| `bucket:` | a box the page or a generator made to keep a ring readable; never cross-linked | `bucket:fleet/Time` | any view, local |
+| `bucket:` | a group: a container the page or a generator made to keep a crowded container readable; never cross-linked | `bucket:fleet/Time` | any view, local |
+| `term:` | a word of the atlas's glossary (`glossary.yaml`) or of the loop ladder (`term:tiers/<n>`, `term:drivers/<id>`) | `term:workbench` | terms view |
 
 A generator that needs a new kind of thing adds a prefix here in the same PR. A view may hold ids it does not own
 (the fleet view places `f:` files under a vessel); it then writes only `p`/`c` for them, never their card, and the page
@@ -188,6 +191,8 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 
 ## 8. Adding a view (for the sessions feeding the atlas)
 
+`CONTRIBUTING.md` is the longer guide (views, lenses, activity sources, workbenches, tools, terms); the short form:
+
 1. Write `Tools/Build/froglet_atlas/views/<view>.py` with `def build(ctx) -> froglet_atlas.View`. `ctx.repo` is the
    repo root, `ctx.model` the Loop Atlas `model.json`, `ctx.code_index()` the Code Atlas index when built,
    `ctx.snapshot(<source>)` reads `Docs/LoopAtlas/views-in/<source>/`, `ctx.git(...)` runs git. Return records and
@@ -203,6 +208,7 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 
 | View | Root | What you zoom through | Generator | Status |
 | --- | --- | --- | --- | --- |
+| Terms | `terms` | The atlas's own words (`glossary.yaml`: finding your way, what a view is made of, how work moves, workbenches, building on the atlas, game words) and the loop ladder (layers, tiers, drivers, handoffs) | `terms.py` | built |
 | Loops | `L:era` | The Loop Atlas: era > arcs > sessions > rounds > roles > combos > verbs > pulses, three layers | `loops.py` | built |
 | Code | `code` | The Code Atlas: the whole repo down to every serialized value | `code.py` (wraps `code_atlas.py`) | built |
 | Fleet | `fleet` | Elements > vessels > abilities, L5 upgrades, games, pilots, AI genes, code | `fleet.py` | built |
