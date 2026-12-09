@@ -44,7 +44,8 @@ namespace CosmicShore.Gameplay
     /// course, its laps, its lead-in and its authored length, which the arcade card's preview
     /// reads too (<see cref="RaceCourseSource"/>).</para>
     /// </summary>
-    public abstract class GateRaceController : MultiplayerDomainGamesController, IAIPilotArming
+    public abstract partial class GateRaceController : MultiplayerDomainGamesController, IAIPilotArming,
+                                                       IPlayerSpawnLine
     {
         [Header("Scoring")]
         [Tooltip("Drag the mode's ScoringRule asset - the per-mode scoring strategy (end condition, scores, results).")]
@@ -690,7 +691,8 @@ namespace CosmicShore.Gameplay
         /// </summary>
         void BeginCourseGeneration()
         {
-            _pendingCourseSeed = PickCourseSeed();
+            // The start line may have drawn it already (GateRaceController.StartLine.cs): one seed for both.
+            _pendingCourseSeed = LatchedCourseSeed();
             _courseRetryDeadline = Time.time + CourseBuildTimeout;
             _awaitingCourse = true;
             TickCourseGeneration();
@@ -758,6 +760,7 @@ namespace CosmicShore.Gameplay
 
             ApplyCourse(course);
             BroadcastCourse(course, default);
+            ReleaseCourseSeed();
             return true;
         }
 
