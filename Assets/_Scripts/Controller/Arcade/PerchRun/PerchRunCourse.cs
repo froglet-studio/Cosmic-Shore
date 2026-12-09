@@ -84,7 +84,9 @@ namespace CosmicShore.Gameplay
         /// <summary>Ring 0, its axis, and the start line behind it.</summary>
         public static readonly Vector3 StartRing = new(0f, 0f, -820f);
         public static readonly Vector3 StartAxis = Vector3.right;
-        public const float StartStandoff = 300f, StartSpacing = 30f;
+        public const float StartStandoff = 300f;
+        /// <summary>Ring 0's narrowest mouth (I4): the start formation aims inside it at every intensity.</summary>
+        public const float StartMouthRadius = 54f;
 
         /// <summary>No leg passes closer than this outside the nucleus shell.</summary>
         public const float CoreMargin = 60f;
@@ -162,18 +164,11 @@ namespace CosmicShore.Gameplay
 
         // ── The start ────────────────────────────────────────────────────
 
-        /// <summary>The spawn poses, cell-local: abreast, <see cref="StartStandoff"/> behind ring 0, facing through it.</summary>
+        /// <summary>The spawn poses, cell-local: <paramref name="count"/> pilots in the shared start formation (<see cref="RaceStartGrid"/>),
+        /// centred <see cref="StartStandoff"/> behind ring 0 on its axis, each aimed through ring 0's mouth.</summary>
         public static Pose[] StartPoses(int count)
-        {
-            count = Mathf.Max(1, count);
-            var poses = new Pose[count];
-            Vector3 across = Vector3.Cross(StartAxis, Vector3.up).normalized;
-            Vector3 line = StartRing - StartAxis * StartStandoff;
-            var facing = Quaternion.LookRotation(StartAxis, Vector3.up);
-            for (int i = 0; i < count; i++)
-                poses[i] = new Pose(line + across * ((i - 0.5f * (count - 1)) * StartSpacing), facing);
-            return poses;
-        }
+            => RaceStartGrid.Build(count, StartRing, StartAxis, StartStandoff,
+                                   RaceStartGrid.MouthAimFraction * StartMouthRadius, Vector3.up);
 
         // ── The walk ─────────────────────────────────────────────────────
 

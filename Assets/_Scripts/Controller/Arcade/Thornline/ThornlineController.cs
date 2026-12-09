@@ -22,7 +22,7 @@ namespace CosmicShore.Gameplay
     /// <para><b>Every peer lays the same thorns</b> from the broadcast rings (<see cref="ThornlineCourse.ThornsFor"/>), so
     /// nothing new is replicated. A thorn broken by a lance is laid again once no hull is inside its box.</para>
     /// </summary>
-    public partial class ThornlineController : GateRaceController, IPlayerSpawnLine
+    public partial class ThornlineController : GateRaceController
     {
         [Header("Thornline")]
         [Tooltip("The prism every thorn is laid from: the environment prism (SpawnablePrism). Authored by " +
@@ -148,7 +148,7 @@ namespace CosmicShore.Gameplay
         /// <summary>Seats on a cone below the start thorn, every one <see cref="ThornlineCourse.StartSeatDistance"/> from
         /// it and facing it (<see cref="ThornlineCourse.StartPoses"/>): the first sling is the same shot for everyone, and
         /// the walk keeps every later thorn and ring off those lines. Seed-free, so it is ready before the course is.</summary>
-        public bool TryBuildSpawnPoses(int count, out Pose[] poses)
+        public override bool TryBuildSpawnPoses(int count, out Pose[] poses)
         {
             // The cell must answer first, or the poses would latch on the origin (the SerpentTime rule).
             poses = null;

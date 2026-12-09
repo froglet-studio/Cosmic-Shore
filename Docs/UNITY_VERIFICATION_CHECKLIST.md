@@ -30303,3 +30303,23 @@ in untouched code).
 - [ ] While the window is up, Y does not leave and X does nothing. While the preview is being flown, X does not open it.
 - [ ] A change made there (e.g. volume) holds after the next round loads.
 - [ ] The hub countdown launching the round while the window is open: the round loads cleanly, with no stuck window or navigation.
+
+## Time games start pointed through the first switch and toward the second (2026-12-09, claude/time-start-grid)
+
+Every Time-element switch game used to drop pilots on the shared cell spawn ring (or a fixed start line) facing along the
+ring, away from the first switch: in most games no pilot at any player count faced it. `GateRaceController` now builds the
+start itself (`RaceStartGrid.ForCourse`, `GateRaceController.StartLine.cs`): the pilots sit in a ring (two side by side,
+odd counts point on top) behind the first switch, on a line leaned toward the second switch, each aimed at its own point
+inside the first switch's mouth. The course seed is latched so the start and the course agree. Breakwater keeps its pads
+(ruins are generated clear of them) and only re-aims them; Breach, Decoy Run, Perch Run and Slip Line keep their fixed
+start lines and now aim through the start ring; Serpent Time uses the shared start; Thornline, Skein and Regatta are
+unchanged. Verified outside Unity only: `unity_refcompile` (no errors in changed files), the new and updated EditMode
+tests run through a csc harness (91 passing), `author_breakwater_assets.py --check`, `author_thornline_assets.py
+--check`, approvals. Not run: an in-editor compile, the EditMode tests in Unity, any play.
+
+- [ ] EditMode `RaceStartGridTests`, `BreachCourseTests`, `DecoyRunCourseTests`, `PerchRunCourseTests`, `SlipLineCourseTests`: all pass.
+- [ ] Switchback, Headlong, Redline, Waystation, Warpline and Breakwater, each at 1, 2, 4 and 9 pilots (AI seats fine): at the countdown every vessel's nose points into the first switch, and with 1-3 pilots the second switch is roughly ahead past it.
+- [ ] Same games: no pilot spawns inside ruins, barriers, a switch or the nucleus, and none at or past the membrane (9 pilots on a course whose first switch is near the membrane is the tight case).
+- [ ] Breach, Decoy Run, Perch Run, Slip Line at 1 and 6 pilots: the start formation is where it was, now aimed through the start ring.
+- [ ] Serpent Time at 1 and 4 pilots: the start still threads the first switch (seats now spread across its mouth).
+- [ ] Online, two clients: both see the same course behind the same start (the latched seed).
