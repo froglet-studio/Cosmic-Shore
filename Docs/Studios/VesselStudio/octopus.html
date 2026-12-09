@@ -139,8 +139,8 @@
   <header class="top">
     <a class="back" href="index.html">&larr; Vessel Studio</a>
     <h1 id="h1">Octopus Studio</h1>
-    <span class="round" id="round">concept · round 1</span>
-    <p class="sub" id="sub">The pulse jet. Hold LT to inhale: it slows, the mantle swells, the charge fills in 0.7 s. Release and it jets, up to 205 u/s, then fades toward a 20 u/s drift. The beat is yours: release at the same interval as your last two pulses and the chain grows, each pulse ×1.1 more, up to ×1.8. RT spends a pulse of charge on an ink cloud of danger prisms behind you. Charge-and-release movement with a rhythm layer you set yourself.</p>
+    <span class="round" id="round">concept · round 2</span>
+    <p class="sub" id="sub">The Tether, turned into the octopus (Garrett, 2026-12-09). No engine: four tentacles reach for any prism in range, latch and carry the hull, handing it from arm to arm so it never snaps. Moving through existing prisms builds power, more where they are dense. Hold LT to spend it on a dense tunnel of prisms round your path, terrain to move through next lap. Out of power it falls back to the Tether&#x27;s few-prism tether: one anchor ahead, alternating sides. RT lunges: every arm contracts at once.</p>
   </header>
 
   <div class="layout">
@@ -300,81 +300,81 @@
   "id": "octopus",
   "order": 9,
   "name": "Octopus",
-  "tagline": "the pulse jet: inhale, release, keep the beat",
-  "round": "concept \u00b7 round 1",
+  "tagline": "Doctor Octopus: tentacles carry it through the terrain",
+  "round": "concept \u00b7 round 2",
   "accent": "#d98bff",
-  "kind": "pulse",
-  "chip": "concept \u00b7 round 1",
-  "summary": "The pulse jet. Hold LT to inhale: it slows, the mantle swells, the charge fills in 0.7 s. Release and it jets, up to 205 u/s, then fades toward a 20 u/s drift. The beat is yours: release at the same interval as your last two pulses and the chain grows, each pulse \u00d71.1 more, up to \u00d71.8. RT spends a pulse of charge on an ink cloud of danger prisms behind you. Charge-and-release movement with a rhythm layer you set yourself.",
+  "kind": "tentacle",
+  "chip": "concept \u00b7 round 2",
+  "summary": "The Tether, turned into the octopus (Garrett, 2026-12-09). No engine: four tentacles reach for any prism in range, latch and carry the hull, handing it from arm to arm so it never snaps. Moving through existing prisms builds power, more where they are dense. Hold LT to spend it on a dense tunnel of prisms round your path, terrain to move through next lap. Out of power it falls back to the Tether's few-prism tether: one anchor ahead, alternating sides. RT lunges: every arm contracts at once.",
   "spec": [
     {
       "k": "Mechanic",
-      "v": "LT inhale, release to jet \u00b7 your own tempo multiplies \u00b7 RT ink"
+      "v": "tentacles carry you through terrain in reach \u00b7 RT lunge"
     },
     {
-      "k": "Jet",
-      "v": "55 \u2192 205 u/s by charge, \u00d7 chain to 1.8"
+      "k": "Power",
+      "v": "builds passing through prisms, x2.5 where dense"
     },
     {
-      "k": "Beat",
-      "v": "\u00b115% of your last interval"
+      "k": "LT",
+      "v": "spend power on a dense tunnel \u00b7 empty: few-prism tether"
     },
     {
-      "k": "Why",
-      "v": "charge-release (Kirby Air Riders, Mario Kart World) + rhythm (Hi-Fi Rush)"
+      "k": "Loop",
+      "v": "dense prisms \u2192 power \u2192 tunnel \u2192 dense prisms"
     }
   ],
-  "fantasy": "It breathes its way round the course. Find your tempo and the whole race turns into a song you are drumming on the trigger.",
-  "why": "One held input with a visible gauge and a release 'moment' is what players praise in Kirby Air Riders and Mario Kart World's charge jump, and rhythm-synced movement has a devoted audience (Hi-Fi Rush 2M+, a sequel at Krafton). The Octopus makes the rhythm optional: a tempo you set, not one imposed, so it rewards without gating.",
+  "fantasy": "Doctor Octopus in the HyperSea: arms reach out to whatever is near and carry you smoothly through it. The thicker the terrain, the faster and fuller you get; spend what you gathered to build the road you will run next lap.",
+  "why": "Garrett's brief for the shelved Tether (2026-12-09). The Tether's auto-tethers (cece/loving-feynman-hlgf18) were one line at a time; the Octopus keeps several arms on the terrain at once, so the carry passes between them smoothly, and it turns the course's prisms into fuel and its fuel back into prisms. The round-1 pulse jet was judged a piece of a kit rather than a vessel (CONCEPT_FLEET.md, the fleet review), so it is retired here.",
   "flight": {
-    "cruise": 20,
-    "pitchYaw": 120,
+    "cruise": 70,
+    "pitchYaw": 110,
     "roll": 130,
-    "grip": 30,
+    "grip": 6,
     "accel": 1.5,
-    "topSpeed": 260
+    "topSpeed": 230
   },
   "params": {},
   "elements": {
     "charge": {
-      "name": "Jet",
-      "param": "jetMax",
-      "range": [
-        1,
-        1.3
-      ],
-      "l5": "Siphon Jet",
-      "tip": "Charge is the speed of a full jet."
-    },
-    "mass": {
-      "name": "Ink",
-      "param": "inkCount",
-      "range": [
-        1,
-        2
-      ],
-      "l5": "Black Water",
-      "tip": "Mass is the size of the ink cloud."
-    },
-    "space": {
-      "name": "Wide Beat",
-      "param": "beatWindow",
+      "name": "Store",
+      "param": "powerMax",
       "range": [
         1,
         1.8
       ],
-      "l5": "Metronome",
-      "tip": "Space widens the beat window."
+      "l5": "Overflow",
+      "tip": "Charge is how much power it holds. Level 5: a full store lays tunnel by itself."
     },
-    "time": {
-      "name": "Quick Breath",
-      "param": "inhaleTime",
+    "mass": {
+      "name": "Feed",
+      "param": "gainPer",
       "range": [
         1,
-        0.6
+        2
       ],
-      "l5": "Gasp",
-      "tip": "Time shortens the inhale."
+      "l5": "Dense Shell",
+      "tip": "Mass is the power each prism passed gives. Level 5: its tunnel prisms are shielded."
+    },
+    "space": {
+      "name": "Reach",
+      "param": "reach",
+      "range": [
+        1,
+        1.6
+      ],
+      "l5": "Eight Arms",
+      "tip": "Space is how far a tentacle reaches. Level 5: two more arms."
+    },
+    "time": {
+      "name": "Carry",
+      "param": "carry",
+      "range": [
+        1,
+        1.35
+      ],
+      "l5": "Quick Hands",
+      "tip": "Time is the carry speed. Level 5: arms reach and hand off 40% faster."
     }
   },
   "styles": [
@@ -389,24 +389,24 @@
       "info": "Every element at 0: the recipe's numbers."
     },
     {
-      "name": "Drummer",
-      "lv": {
-        "charge": 0,
-        "mass": 0,
-        "space": 10,
-        "time": 10
-      },
-      "info": "Quick breaths and a wide beat: long chains."
-    },
-    {
-      "name": "Squid",
+      "name": "Builder",
       "lv": {
         "charge": 10,
         "mass": 10,
         "space": 0,
         "time": 0
       },
-      "info": "Big jets and big ink: the ambusher."
+      "info": "A big store and a rich feed: long tunnels, laid often."
+    },
+    {
+      "name": "Climber",
+      "lv": {
+        "charge": 0,
+        "mass": 0,
+        "space": 10,
+        "time": 10
+      },
+      "info": "Long arms and a fast carry: it lives off the terrain that is already there."
     },
     {
       "name": "Maxed",
@@ -428,15 +428,19 @@
     }
   ],
   "controls": {
-    "lt": "inhale (hold), release to jet",
-    "rt": "ink cloud (costs a pulse)"
+    "lt": "lay a dense tunnel (spends power); empty: few-prism tether",
+    "rt": "lunge (every arm contracts, then lets go)"
   },
   "notModelled": [
-    "The beat is a timing window on the trigger with a HUD ring, no sound: the game would give it an FMOD tempo cue (the research says a timed window needs an unmistakable audio tell).",
-    "Ink is ordinary danger mass: it hurts the Octopus too after its 1 s grace, as every danger prism hurts every domain."
+    "Which element drives reach and which drives power gain is the studio's first guess (Space reach, Mass feed, Charge store, Time carry): Garrett's call.",
+    "Whether the tunnel counts as the layer's team space in Mass-Space games is open. Here a tunnel prism is an ordinary prism in the layer's domain: any hull, rivals included, can grab it, move through it and feed on it.",
+    "The arms grab prisms only. Flora and cell geometry are stood in for by the lab's neutral mass clusters; the game's arms would also take flora colliders and the cell's walls.",
+    "No ordinary two-rail trail: the Octopus's prisms are its tunnel and its tether anchors. Contact with a prism never resets it (moving through prisms is its fuel); PvP stays petals only, which the studio does not model.",
+    "Every number is a lab-only proposal (D2). The arms are not physical bodies: the carry is a speed the held arms give, eased so a hand-off is felt as a sway, never a snap."
   ],
   "sources": [
-    "Design: Docs/Studios/CONCEPT_FLEET.md (Octopus). Nearest shipped relatives: the Dolphin's drift charge and discharge, the Serpent's fuel pellets."
+    "Design: Garrett, 2026-12-09 (the Tether turned into the octopus). The few-prism tether is the Tether's AutoTetherRig plant (TetherMath.AnchorPoint, TetherConfig anchorPeriod / anchorLead / anchorAngle) on branch cece/loving-feynman-hlgf18, TETHER.md section 3.",
+    "Round 1 (retired, kept as the pulse kind in studio-kinds.js): the pulse jet, Docs/Studios/CONCEPT_FLEET.md."
   ],
   "docs": "Docs/Studios/CONCEPT_FLEET.md"
 };

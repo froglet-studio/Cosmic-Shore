@@ -562,25 +562,25 @@
       "name": "Octopus",
       "file": "octopus.html",
       "group": "concept",
-      "kind": "concept studio - round 1 (recipe-driven, movement kind pulse)",
-      "chip": "concept · round 1",
-      "summary": "The pulse jet. Hold LT to inhale: it slows, the mantle swells, the charge fills in 0.7 s. Release and it jets, up to 205 u/s, then fades toward a 20 u/s drift. The beat is yours: release at the same interval as your last two pulses and the chain grows, each pulse ×1.1 more, up to ×1.8. RT spends a pulse of charge on an ink cloud of danger prisms behind you. Charge-and-release movement with a rhythm layer you set yourself.",
+      "kind": "concept studio - round 1 (recipe-driven, movement kind tentacle)",
+      "chip": "concept · round 2",
+      "summary": "The Tether, turned into the octopus (Garrett, 2026-12-09). No engine: four tentacles reach for any prism in range, latch and carry the hull, handing it from arm to arm so it never snaps. Moving through existing prisms builds power, more where they are dense. Hold LT to spend it on a dense tunnel of prisms round your path, terrain to move through next lap. Out of power it falls back to the Tether's few-prism tether: one anchor ahead, alternating sides. RT lunges: every arm contracts at once.",
       "spec": [
         {
           "k": "Mechanic",
-          "v": "LT inhale, release to jet · your own tempo multiplies · RT ink"
+          "v": "tentacles carry you through terrain in reach · RT lunge"
         },
         {
-          "k": "Jet",
-          "v": "55 → 205 u/s by charge, × chain to 1.8"
+          "k": "Power",
+          "v": "builds passing through prisms, x2.5 where dense"
         },
         {
-          "k": "Beat",
-          "v": "±15% of your last interval"
+          "k": "LT",
+          "v": "spend power on a dense tunnel · empty: few-prism tether"
         },
         {
-          "k": "Why",
-          "v": "charge-release (Kirby Air Riders, Mario Kart World) + rhythm (Hi-Fi Rush)"
+          "k": "Loop",
+          "v": "dense prisms → power → tunnel → dense prisms"
         }
       ],
       "preview": "previews/octopus.png",

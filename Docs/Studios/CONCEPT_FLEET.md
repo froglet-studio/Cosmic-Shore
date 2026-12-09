@@ -931,7 +931,7 @@ Every one is a recipe `Docs/Studios/VesselStudio/vessels/<id>.json` on a movemen
 | **Mole** (burrow) | Slow in the open, fast inside mass and passes through it; LT digs a tunnel, RT breaches | Round 1 page (not one of the five) | Only on request |
 | **Marlin** (momentum) | The drifter: the nose turns freely while the velocity slides; RT burns, LT retro-burns, B flips | Round 1 page. The name "Marlin" is kept in the game for a swordsman, so this one needs a new name (Garrett's call) | A pure drifter that never grips (T-20261017-1bc9), and its name |
 | **Eel** (body) | The body is its trail; longer is slower; LT coils, release whips the tail and cuts; RT sheds segments | Round 1 page (not one of the five) | Only on request |
-| **Octopus** (pulse) | LT inhales, release jets; releasing on your own beat chains up to x1.8; RT spends a pulse on ink | Round 1 page (not one of the five). Its pulse became the Siphonophore Bell's Pulse Jet (§11.5) and the Moon Jelly's breath (§12) | Only on request |
+| **Octopus** (`tentacle`, round 2) | Garrett's Doctor Octopus (2026-12-09, replacing the shelved Tether): tentacles carry the hull through terrain in reach; prisms passed feed power, LT spends it on a dense tunnel, empty falls back to the Tether's few-prism tether; RT lunges | **Brought back by Garrett** (§14): round 2 page `octopus.html`. Round 1's pulse jet is retired (it became the Siphonophore Bell's Pulse Jet and the Moon Jelly's breath); the `pulse` kind stays in `studio-kinds.js` for the record | Garrett flies it; on his yes, `/artifact-to-unity` |
 | **Gecko** (surface) | LT near mass sticks and runs along it, a rival's rail becomes yours; release / RT hops with carried momentum | Round 1 page (not one of the five) | Only on request |
 
 ### 13.2 The supervessels (round 3, 2026-10-26 / 27)
@@ -964,4 +964,45 @@ Unity. **Waiting on:** Yash and Garrett pick one option per ability, or a choice
 2. Open its page in the Vessel Studio and read its Decisions tab (`ArtifactData list`, collection `decisions`).
 3. For Unity, follow §0 (the id ledger first: 30 is the next free id) and `/artifact-to-unity`.
 4. Record what changed here and in `Docs/Reports/CONCEPT_FLEET.md`.
+
+## 14. The Octopus, round 2: the Tether turned into Doctor Octopus (Garrett, 2026-12-09)
+
+Garrett, bringing a parked concept back by name: "Tether we can turn into the octopus and have it navigate around the
+environment like doctor octopus, smoothly moving as tentacles move the player about through terrain in range. power
+builds as the player is moving through existing prisms. the player can make a dense tunnel of prisms to move through
+expending power. then makes the current tethers few prisms when it runs out of power stored from moving through existing
+dense prisms." The Octopus page keeps its id (`octopus.html`) and gets a new movement kind, `tentacle`
+(`studio-kinds.js`); round 1's `pulse` stays in the file for the record.
+
+**What it is.** No engine of its own. Four arms each reach for any prism in range (the course ribbon, flora mass, trails,
+its own tunnel), latch, carry, and let go once their anchor falls behind; a new reach starts every `gait` (0.15 s), so
+three arms are usually holding and the carry passes from arm to arm. The carry is a speed the held arms give (one arm
+60%, two 88%, three or more 100% of `carry`, plus up to 60% more inside dense prisms), eased at `carryAccel`, so a
+hand-off is a sway, never a snap. Moving **through** prisms is its road (no hull reset) and its fuel: each prism passed
+within `feedR` (12 u, the game's skim radius) pays `gainPer` once per 4 s, up to x2.5 where prisms are dense. **LT**
+spends power on rings of 5 tunnel prisms every 10 u round the path; its own new prisms feed nothing for 1.5 s, so a tunnel
+pays on the next pass. **Out of power** (LT held) **or with nothing in reach**, it plants the Tether's few-prism tether:
+one anchor ahead, alternating sides, every 0.35 s (the AutoTetherRig plant), which the arms grab. **RT** lunges: every
+held arm contracts at once (x1.5), then lets go and reaches again.
+
+**Elements (the studio's first guess, Garrett's call):** Charge = power store (L5 Overflow: a full store lays tunnel by
+itself), Mass = power per prism (L5 Dense Shell: tunnel prisms shielded), Space = reach (L5 Eight Arms: two more arms),
+Time = carry speed (L5 Quick Hands: arms 40% quicker).
+
+**Measured (headless, the page's own `raceHeadless`, seeds 11 / 22 / 33, median seconds to the course's crystals):**
+
+| | I1 | I2 | I3 | I4 |
+|---|---|---|---|---|
+| Hard | 142 | 189 | 501 | 226 |
+| Easy | 165 | 178 | 538 | 195 |
+| No mechanic (an ordinary hull, prisms are obstacles) | 192 | 264 | DNF | 260 |
+
+The carry beats the control on every course, and the hand-off is smooth (one Hard I1 race: no speed change above
+5 u/s in one frame outside a lunge; 95% of the race carried). Open: Hard is not fastest on I2 and I4 (the outcome is
+chaotic and Easy's late lunges happen to suit those courses); the AI lunges on every straight and feeds only when under
+35% power, a first rule to be judged after Garrett flies it. With no terrain at all (ribbon and mass off) the
+few-prism tether carries it at about 48 u/s, so the fallback works and is clearly the poor mode.
+
+**Open for Garrett:** which element drives reach and which drives power gain; whether the tunnel counts as the layer's
+team space in Mass-Space games, and whether rivals may use it (today any hull can grab, cross and feed on it).
 

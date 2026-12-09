@@ -15,7 +15,8 @@
  *   burrow     Mole       slow in the open, fast INSIDE mass; dig tunnels others can follow (the obstacle is the road)
  *   momentum   Marlin     velocity decoupled from the nose: thrust, retro, flip-and-burn (3D drift / Newtonian)
  *   body       Eel        a segmented body that IS your trail; coil to turn, whip to cut, shed to speed up (snake)
- *   pulse      Octopus    inhale to charge, release to jet; pulses on your own tempo multiply (charge-release + rhythm)
+ *   pulse      (round 1)  inhale to charge, release to jet; the Octopus's round-1 kind, kept for the record (the fleet review: a piece of a kit, not a vessel)
+ *   tentacle   Octopus    Doctor Octopus: tentacles carry the hull through terrain in reach; prisms passed feed power, LT spends it on a dense tunnel, out of power the Tether's few-prism tether
  *   surface    Gecko      stick to any mass and run along it faster, hop between surfaces (wall-run)
  *   breath     Moon Jelly breathe in (hold), pulse out; slow steady breaths glide further and glow wider; a long breath is a Moonrise (the calm three)
  *   tide       Sea Turtle the course line is a current: tuck in to ride it fast, spread to turn; thread the Rapids clean for a burst (the calm three)
@@ -914,6 +915,242 @@
     hull(ctx, color) { const g = new ctx.THREE.Group(), m = mat(ctx, color); const bulb = new ctx.THREE.Mesh(new ctx.THREE.SphereGeometry(2.8, 12, 10), m); bulb.name = 'bulb'; bulb.scale.set(1, 0.9, 1.3); g.add(bulb); for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, c = new ctx.THREE.Mesh(new ctx.THREE.ConeGeometry(0.45, 6, 5), m); c.name = 't' + i; c.position.set(Math.cos(a) * 1.6, Math.sin(a) * 1.6, 4.5); c.rotation.x = Math.PI / 2; g.add(c); } return g; },
     poseHull(h, P, t) { const b = h.getObjectByName('bulb'); if (b) { const k = 1 + 0.45 * P.K.charge; b.scale.set(k, k * 0.9, 1.3 * (1 - 0.2 * P.K.charge)); } const spread = clamp(P.speed / 150, 0, 1); for (let i = 0; i < 8; i++) { const c = h.getObjectByName('t' + i); if (c) { const a = i / 8 * Math.PI * 2, r = 1.6 + 1.8 * (1 - spread) + 0.3 * Math.sin(t * 6 + i); c.position.set(Math.cos(a) * r, Math.sin(a) * r, 4.5); } } },
     preview(g, w, h, t, accent) { bg(g, w, h); const beat = (t * 1.2) % 1, x = w * 0.2 + ((t * 70) % (w * 0.7)), y = h * 0.5; for (let i = 1; i < 4; i++) { g.fillStyle = '#14101c'; g.globalAlpha = 0.9; g.beginPath(); g.arc(x - 40 - i * 26 + ((t * 70) % 1), y + Math.sin(i * 2.1) * 8, 9, 0, Math.PI * 2); g.fill(); } g.globalAlpha = 1; const r = 12 * (1 + 0.5 * (beat < 0.7 ? beat / 0.7 : 0)); g.fillStyle = accent; g.beginPath(); g.ellipse(x, y, r, r * 0.8, 0, 0, Math.PI * 2); g.fill(); for (let i = 0; i < 6; i++) { g.strokeStyle = accent + 'aa'; g.lineWidth = 2; g.beginPath(); g.moveTo(x - r, y - 6 + i * 2.4); g.lineTo(x - r - 18 - (beat > 0.7 ? 14 : 0), y - 10 + i * 4); g.stroke(); } if (beat > 0.7) { g.strokeStyle = '#9dff5a'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, r + 8 + (beat - 0.7) * 60, 0, Math.PI * 2); g.stroke(); } },
+  };
+
+  // ================= tentacle: the Octopus, round 2 (Garrett 2026-12-09: the Tether turned into the octopus) =================
+  // "have it navigate around the environment like doctor octopus, smoothly moving as tentacles move the player about through
+  // terrain in range. power builds as the player is moving through existing prisms. the player can make a dense tunnel of
+  // prisms to move through expending power. then makes the current tethers few prisms when it runs out of power."
+  // NO ENGINE of its own: the hull goes where its held tentacles carry it. Each arm reaches for any prism in range (the
+  // course ribbon, flora mass, trails, its own tunnel), latches, carries, and lets go once the anchor falls behind; a new
+  // reach starts every `gait` seconds, so the carry passes from arm to arm and never snaps. Moving THROUGH prisms is its
+  // road (no hull reset) and its fuel: each prism it passes within `feedR` adds power, more where they are dense. LT spends
+  // power on rings of tunnel prisms round its path (terrain for the next lap, so the loop feeds itself); with no power, or
+  // with nothing in reach, it falls back to the Tether's few-prism tether: one anchor prism ahead, alternating sides, every
+  // `anchorPeriod`, which the arms then grab (the Tether's AutoTetherRig plant, TT.anchorPoint). RT is a lunge: every held
+  // arm contracts at once and lets go. Its own fresh prisms feed nothing for `tunnelGrace` s, so a tunnel pays on the next pass.
+  const OC = {
+    // grip: the share of full carry the held arms give; one arm carries, two carry well, three carry fully
+    grip(n) { return n <= 0 ? 0 : n === 1 ? 0.6 : n === 2 ? 0.88 : 1; },
+    arms(P) { return Math.round(P.m.arms + (P.m.l5 && P.m.l5.space ? 2 : 0)); },
+    quick(P) { return P.m.l5 && P.m.l5.time ? 0.6 : 1; },
+    shoulder(ctx, P, i, n) { const { fwd, right, up } = ctx.axes(P), a = (i + 0.5) / n * Math.PI * 2; return P.pos.clone().addScaledVector(right, Math.cos(a) * 1.6).addScaledVector(up, Math.sin(a) * 1.3).addScaledVector(fwd, 0.6); },
+    held(Kk) { let n = 0; for (const A of Kk.arm) if (A.state === 'held') n++; return n; },
+    grabbable(p) { return !p.dead && (isMass(p) || p.kind === 'ink'); },
+    // the best prism for arm i: ahead of the nose, far toward the edge of reach (it holds longer), on the arm's own side,
+    // never one another arm holds or is reaching for, never a fresh prism of its own that sits under the hull
+    pick(W, P, ctx, i, n) {
+      const m = P.m, Kk = P.K, { fwd, right, up } = ctx.axes(P), a = (i + 0.5) / n * Math.PI * 2, side = right.clone().multiplyScalar(Math.cos(a)).addScaledVector(up, Math.sin(a));
+      const taken = Kk.arm.filter((A) => A.anchor && A.state !== 'idle').map((A) => A.anchor); let best = null, bs = -1e9;
+      for (const p of ctx.near(W, P.pos, m.reach)) {
+        if (!OC.grabbable(p) || taken.includes(p)) continue;
+        const d = p.pos.clone().sub(P.pos), dist = d.length(); if (dist < 8 || dist > m.reach) continue; d.divideScalar(dist);
+        const ahead = d.dot(fwd); if (ahead < 0.15) continue;
+        let spread = 0; for (const q of taken) if (q.pos.distanceToSquared(p.pos) < 100) spread -= 0.5;
+        const s = ahead * 1.2 + (dist / m.reach) * 0.7 + d.dot(side) * 0.35 + spread;
+        if (s > bs) { bs = s; best = p; }
+      }
+      return best;
+    },
+    // the Tether's few-prism tether: one anchor ahead, alternating sides, inside reach
+    plant(W, P, ctx) {
+      const m = P.m, Kk = P.K, a = ctx.axes(P), lead = clamp(Math.max(28, P.speed * m.anchorLead), 20, m.reach * 0.85);
+      const ang = m.anchorAngle * ctx.DEG, at = P.pos.clone().addScaledVector(a.fwd.clone().multiplyScalar(Math.cos(ang)).addScaledVector(a.right, Kk.nextSide * Math.sin(ang)), lead);
+      const p = ctx.layPrism(W, P, at, P.quat, [m.anchorScale, m.anchorScale, m.anchorScale], { anchor: true });
+      Kk.planted.push(p); if (Kk.planted.length > 60) ctx.removePrism(W, Kk.planted.shift());
+      Kk.nextSide = -Kk.nextSide; Kk.anchors++; return p;
+    },
+    // one ring of the dense tunnel round the path, its phase turned half a gap each ring so the rings weave
+    ring(W, P, ctx) {
+      const m = P.m, Kk = P.K, c = P.course.clone(), s = new ctx.V().crossVectors(c, new ctx.V(0, 1, 0)); if (s.lengthSq() < 1e-4) s.set(1, 0, 0); s.normalize();
+      const u = new ctx.V().crossVectors(s, c).normalize(), N = Math.max(3, Math.round(m.tunnelRing)), ph = (Kk.rings % 2) * Math.PI / N, sc = m.tunnelScale;
+      for (let k = 0; k < N; k++) {
+        const a = ph + k / N * Math.PI * 2, at = P.pos.clone().addScaledVector(s, Math.cos(a) * m.tunnelR).addScaledVector(u, Math.sin(a) * m.tunnelR);
+        const p = ctx.layPrism(W, P, at, P.quat, [sc, sc, m.tunnelEvery * 0.85], { kind: 'tunnel', shield: !!(P.m.l5 && P.m.l5.mass) });
+        Kk.tunnel.push(p);
+      }
+      while (Kk.tunnel.length > m.tunnelCap) ctx.removePrism(W, Kk.tunnel.shift());
+      Kk.rings++; Kk.spent += N * m.tunnelCost; Kk.power = Math.max(0, Kk.power - N * m.tunnelCost);
+    },
+  };
+  K.tentacle = {
+    mechanicName: 'carried', keyLayout: 'fly', skim: false, trail: false,
+    aiRule: 'The arms are automatic for every pilot (they reach for whatever lies ahead in range). The AI steers the course line; while its power is under 35% it bends toward the densest mass within 220 u that lies within 45 deg of its aim, to feed. It holds LT (lays tunnel) on the course line from 60% power down to 20%, so its next lap runs through dense prisms, and lunges (RT) on a straight (nose within 5 deg of the line, two or more arms holding), as often as the cooldown allows.',
+    defaults: {
+      arms: 4, reach: 70, reachTime: 0.16, gait: 0.15, carry: 110, carryAccel: 2.2, turnGrip: 10, drift: 22, driftFade: 0.7, denseBoost: 0.6,
+      feedR: 12, gainPer: 0.6, densityRef: 6, densityBonus: 1.5, powerMax: 100, tunnelGrace: 1.5,
+      tunnelEvery: 10, tunnelRing: 5, tunnelR: 6, tunnelScale: 2.2, tunnelCost: 0.5, tunnelCap: 1200,
+      anchorPeriod: 0.35, anchorLead: 0.5, anchorAngle: 25, anchorScale: 3, autoTether: 1,
+      lungeKick: 1.5, lungeKeep: 1.2, lungeCool: 1.5, topSpeed: 230,
+    },
+    spec: [
+      ['arms', 2, 8, 1, 'Arms', 'Lab-only: how many tentacles carry it (Space level 5 adds two)'],
+      ['reach', 30, 160, 1, 'Reach', 'How far a tentacle reaches for a prism (u); Space scales it'],
+      ['reachTime', 0.05, 0.6, 0.01, 'Reach time', 'Seconds a tentacle takes to cross its full reach before it latches'],
+      ['gait', 0.05, 0.6, 0.01, 'Gait', 'Seconds between one arm reaching and the next: short = many arms holding, a smooth carry'],
+      ['carry', 40, 200, 1, 'Carry speed', 'Speed with three or more arms holding (u/s); one arm carries 60%, two 88%; Time scales it'],
+      ['carryAccel', 0.5, 6, 0.1, 'Carry ease', 'How fast the carry speed eases toward its target (per s): low = smooth hand-offs'],
+      ['turnGrip', 1, 15, 0.5, 'Turn grip', 'How fast the carried course follows the nose (per s)'],
+      ['denseBoost', 0, 1.5, 0.05, 'Dense carry', 'Extra carry inside dense prisms: x(1 + this) when they are densest, so a tunnel is fast'],
+      ['drift', 0, 60, 1, 'Drift', 'Speed it fades to with no arm holding (u/s)'],
+      ['feedR', 3, 25, 0.5, 'Feed radius', 'A prism passed within this distance feeds power (u); 12 = the game\'s skim radius'],
+      ['gainPer', 0.05, 3, 0.05, 'Power per prism', 'Power from each prism passed, before density; Mass scales it'],
+      ['densityRef', 1, 20, 1, 'Dense at', 'This many prisms round the hull at once counts as fully dense'],
+      ['densityBonus', 0, 4, 0.1, 'Density bonus', 'A prism passed in fully dense prisms pays x(1 + this)'],
+      ['powerMax', 20, 300, 5, 'Power store', 'The most power it holds; Charge scales it'],
+      ['tunnelGrace', 0, 5, 0.1, 'Tunnel grace', 'Seconds before its own new prisms feed it (so a tunnel pays on the next pass, not while it is laid)'],
+      ['tunnelEvery', 4, 30, 1, 'Ring spacing', 'A tunnel ring every this many units travelled (u)'],
+      ['tunnelRing', 3, 10, 1, 'Ring prisms', 'Prisms in one tunnel ring'],
+      ['tunnelR', 3, 16, 0.5, 'Tunnel radius', 'Distance from the path to the ring\'s prisms (u)'],
+      ['tunnelCost', 0.05, 3, 0.05, 'Tunnel cost', 'Power each tunnel prism costs'],
+      ['anchorPeriod', 0.1, 1.2, 0.01, 'Tether beat', 'Out of power: seconds between the few-prism tether\'s anchors (the Tether\'s anchorPeriod)'],
+      ['anchorLead', 0.2, 1.2, 0.05, 'Tether lead', 'How far ahead an anchor is planted, as seconds of flight (kept inside reach)'],
+      ['anchorAngle', 5, 50, 1, 'Tether angle', 'Degrees off the nose, alternating sides'],
+      ['autoTether', 0, 1, 1, 'Auto tether', '1 = with nothing in reach the few-prism tether plants anchors by itself (the arms never hang empty); 0 = only while LT is held'],
+      ['lungeKick', 1, 2.5, 0.05, 'Lunge kick', 'RT: every held arm contracts at once: speed x this, then the arms let go'],
+      ['lungeKeep', 0.2, 4, 0.1, 'Lunge carry', 'Seconds the lunge speed takes to fade back to the carry'],
+      ['lungeCool', 0.2, 5, 0.1, 'Lunge cooldown', 'Seconds between lunges'],
+      ['topSpeed', 100, 400, 5, 'Top speed', 'Speed cap (u/s)'],
+    ],
+    init(P) {
+      P.K = { arm: Array.from({ length: 8 }, (_, i) => ({ i, state: 'idle', anchor: null, t0: 0, tip: null, from: null, dur: 0.1 })), lastReach: -9, power: 0, gained: 0, spent: 0, dens: 0, denseNow: 0,
+        tunnel: [], planted: [], rings: 0, anchors: 0, ringAcc: 0, plantT: 9, nextSide: 1, empty: 0, laying: false, mode: 'drift', lungeT: -9, lungeSpeed: 0, lunges: 0, handoffs: 0, active: false };
+    },
+    step(W, P, inp, dt, ctx) {
+      const m = P.m, Kk = P.K;
+      if (!W.mech) {   // the control: an ordinary hull, no arms, no power; prisms are obstacles
+        ctx.steer(P, inp, dt, 1); ctx.move(P, dt, P.F.cruise * Math.max(0.35, P.throttle) * P.boost); Kk.active = false; Kk.mode = 'control'; return;
+      }
+      ctx.steer(P, inp, dt, 1);
+      const n = OC.arms(P), q = OC.quick(P), { fwd } = ctx.axes(P);
+      // ---- the arms: release what fell behind, finish reaches, start the next reach on the gait ----
+      for (let i = 0; i < Kk.arm.length; i++) {
+        const A = Kk.arm[i];
+        if (i >= n) { A.state = 'idle'; A.anchor = null; continue; }
+        if (A.state === 'reach' || A.state === 'held') {
+          const a = A.anchor, d = a ? a.pos.clone().sub(P.pos) : null;
+          const lost = !a || a.dead || d.length() > m.reach * 1.2 || d.dot(fwd) < -0.12 * m.reach;
+          if (lost) { if (A.state === 'held') Kk.handoffs++; A.state = 'retract'; A.t0 = W.t; A.dur = m.reachTime * q * 0.8; A.from = A.tip ? A.tip.clone() : P.pos.clone(); A.anchor = null; continue; }
+          if (A.state === 'reach' && W.t - A.t0 >= A.dur) { A.state = 'held'; a.flash = 1; W.dirty = true; }
+        } else if (A.state === 'retract' && W.t - A.t0 >= A.dur) A.state = 'idle';
+      }
+      // the gait: one new reach every `gait` s; an Octopus with no arm holding (after a lunge, in open space) reaches at once
+      if (W.t - Kk.lastReach >= m.gait * q || (OC.held(Kk) === 0 && W.t >= Kk.lastReach)) {
+        // the arm to move: a free one first, else the held arm whose anchor is furthest behind (it lets go and reaches again)
+        let A = Kk.arm.slice(0, n).find((x) => x.state === 'idle');
+        if (!A) { let worst = null, wd = 0.25 * m.reach; for (const x of Kk.arm.slice(0, n)) if (x.state === 'held') { const ahead = x.anchor.pos.clone().sub(P.pos).dot(fwd); if (ahead < wd) { wd = ahead; worst = x; } } A = worst; }
+        if (A) {
+          const p = OC.pick(W, P, ctx, A.i, n);
+          if (p) { if (A.state === 'held') Kk.handoffs++; const sh = OC.shoulder(ctx, P, A.i, n); A.from = A.state === 'held' && A.anchor ? A.anchor.pos.clone() : sh; A.anchor = p; A.state = 'reach'; A.t0 = W.t; A.dur = m.reachTime * q * clamp(p.pos.distanceTo(P.pos) / m.reach, 0.3, 1); Kk.lastReach = W.t; }
+        }
+      }
+      for (const A of Kk.arm) {   // tip positions (the physics needs only the states; the tips feed the view and the gate)
+        const sh = OC.shoulder(ctx, P, A.i, n);
+        if (A.state === 'held') A.tip = A.anchor.pos.clone();
+        else if (A.state === 'reach') A.tip = A.from.clone().lerp(A.anchor.pos, clamp((W.t - A.t0) / A.dur, 0, 1));
+        else if (A.state === 'retract') A.tip = A.from.clone().lerp(sh, clamp((W.t - A.t0) / A.dur, 0, 1));
+        else A.tip = sh;
+      }
+      const held = OC.held(Kk);
+      // ---- feeding: each prism passed within feedR pays once per pilot (4 s), more where they are dense ----
+      let dense = 0, fed = 0;
+      for (const p of ctx.near(W, P.pos, m.feedR)) {
+        if (!OC.grabbable(p) || p.pos.distanceTo(P.pos) > m.feedR) continue;
+        if (p.owner === P.i && W.t - (p.born || 0) < m.tunnelGrace) continue;
+        dense++;
+        p.fed = p.fed || []; if ((p.fed[P.i] || 0) > W.t) continue; p.fed[P.i] = W.t + 4; fed++;
+      }
+      const d01 = clamp((dense - 1) / Math.max(1, m.densityRef - 1), 0, 1);
+      if (fed) { const g = fed * m.gainPer * (1 + m.densityBonus * d01); Kk.power = Math.min(m.powerMax, Kk.power + g); Kk.gained += g; }
+      Kk.denseNow = dense; Kk.dens += (clamp(dense / m.densityRef, 0, 1) - Kk.dens) * (1 - Math.exp(-4 * dt));
+      // ---- the carry: speed eases toward what the held arms give (smooth hand-offs), the course follows the nose ----
+      const carry = m.carry * OC.grip(held) * (1 + m.denseBoost * Kk.dens) * (0.5 + 0.5 * P.throttle) * P.boost;
+      const since = W.t - Kk.lungeT, lunge = since < m.lungeKeep ? lerp(Kk.lungeSpeed, 0, since / m.lungeKeep) : 0;
+      const target = Math.min(m.topSpeed, Math.max(held ? carry : m.drift, lunge));
+      const rate = held ? m.carryAccel : (lunge > 0 ? 3 : m.driftFade);
+      ctx.move(P, dt, target, m.turnGrip, rate);
+      if (P.speed > m.topSpeed) { P.speed = m.topSpeed; ctx.syncVel(P); }
+      // ---- RT: the lunge ----
+      if (edge(P, 'rtWas', inp.rt > 0.5) && held > 0 && since >= m.lungeCool) {
+        Kk.lungeSpeed = Math.min(m.topSpeed, Math.max(P.speed, carry) * m.lungeKick); P.speed = Kk.lungeSpeed; P.course.copy(fwd); ctx.syncVel(P); Kk.lungeT = W.t; Kk.lunges++; P.stats.uses++;
+        for (const A of Kk.arm) if (A.state === 'held' || A.state === 'reach') { A.state = 'retract'; A.t0 = W.t; A.dur = m.reachTime * 0.5; A.from = A.tip ? A.tip.clone() : P.pos.clone(); A.anchor = null; }
+        Kk.lastReach = W.t + 0.15; ctx.event(W, P, 'Lunge! ' + Math.round(P.speed) + ' u/s');
+      }
+      // ---- laying: LT spends power on the dense tunnel; out of power (or nothing in reach) the few-prism tether ----
+      const anyInReach = held > 0 || Kk.arm.some((A) => A.state === 'reach') || !!OC.pick(W, P, ctx, 0, 1);
+      Kk.empty = anyInReach ? 0 : Kk.empty + dt;
+      const overflow = P.m.l5 && P.m.l5.charge && Kk.power >= m.powerMax - 1e-6;
+      const lay = inp.lt > 0.5 || overflow, ringCost = Math.max(3, Math.round(m.tunnelRing)) * m.tunnelCost;
+      Kk.laying = lay && Kk.power >= ringCost;
+      if (Kk.laying) { Kk.ringAcc += P.speed * dt; while (Kk.ringAcc >= m.tunnelEvery && Kk.power >= ringCost) { Kk.ringAcc -= m.tunnelEvery; OC.ring(W, P, ctx); } }
+      else Kk.ringAcc = Math.min(Kk.ringAcc, m.tunnelEvery);
+      const tether = (lay && !Kk.laying) || (m.autoTether >= 0.5 && Kk.empty > 0.25);
+      if (tether) { Kk.plantT += dt; if (Kk.plantT >= m.anchorPeriod) { Kk.plantT = 0; OC.plant(W, P, ctx); } } else Kk.plantT = m.anchorPeriod;
+      if (edge(P, 'ltWas', inp.lt > 0.5)) P.stats.uses++;
+      Kk.mode = Kk.laying ? 'tunnel' : tether ? 'tether' : held ? 'carry' : 'drift';
+      Kk.active = held > 0;
+    },
+    onContact(W) { return W.mech; },   // through prisms is its road and its fuel; the control pays for contact like any hull
+    aiAim(W, P, aim, why, ctx) {
+      const m = P.m, Kk = P.K; if (!W.mech || why === 'turn back' || Kk.power > 0.35 * m.powerMax) return null;
+      const dir = aim.clone().sub(P.pos).normalize(); let best = null, bs = 0;
+      for (const p of ctx.near(W, P.pos, 220)) { if (p.kind !== 'mass' && p.kind !== 'tunnel') continue; if (p.owner === P.i && W.t - (p.born || 0) < 3) continue; const d = p.pos.clone().sub(P.pos), l = d.length(); if (l < 15) continue; const c = d.divideScalar(l).dot(dir); if (c > Math.cos(45 * ctx.DEG)) { const s = c - l / 500; if (s > bs) { bs = s; best = p; } } }
+      return best ? { aim: best.pos.clone(), why: 'to feed' } : null;
+    },
+    ai(W, P, aim, base) {
+      const m = P.m, Kk = P.K, out = {}, frac = Kk.power / m.powerMax;
+      if (Kk.aiLay ? frac < 0.2 : frac >= 0.6) Kk.aiLay = !Kk.aiLay;
+      if (Kk.aiLay && P.aimWhy === 'line') out.lt = 1;
+      if (base.err < 5 && OC.held(Kk) >= 2 && W.t - Kk.lungeT >= m.lungeCool && P.aimWhy === 'line') out.rt = 1;   // only on a straight
+      return out;
+    },
+    hud(P) {
+      const m = P.m, Kk = P.K, held = OC.held(Kk), n = OC.arms(P), frac = Kk.power / m.powerMax;
+      const mode = Kk.mode === 'tunnel' ? ' \u00b7 laying tunnel' : Kk.mode === 'tether' ? ' \u00b7 tether (few prisms)' : '';
+      return [['Power', Math.round(Kk.power) + ' / ' + Math.round(m.powerMax) + mode, frac, Kk.mode === 'tunnel' ? '#d98bff' : Kk.mode === 'tether' ? '#ffc640' : (Kk.denseNow > 2 ? '#9dff5a' : '')],
+        ['Arms', held + ' of ' + n + ' holding \u00b7 ' + Math.round(P.speed) + ' u/s', held / n, held >= 2 ? '#9dff5a' : held ? '' : '#ff6a6a']];
+    },
+    abilityStates(P) { const m = P.m; return { charge: Math.round(m.powerMax) + ' power', mass: m.gainPer.toFixed(2) + ' per prism', space: Math.round(m.reach) + ' u reach', time: Math.round(m.carry) + ' u/s carry' }; },
+    hull(ctx, color) {
+      const T = ctx.THREE, g = new T.Group(), m = mat(ctx, color);
+      const mantle = new T.Mesh(new T.SphereGeometry(2.4, 14, 10), m); mantle.scale.set(1, 0.95, 1.6); mantle.position.set(0, 0.6, 2.2); mantle.name = 'mantle'; g.add(mantle);
+      const head = new T.Mesh(new T.SphereGeometry(2, 12, 10), m); head.position.set(0, 0, -0.6); g.add(head);
+      const eyeM = new T.MeshStandardMaterial({ color: 0xfff3b0, emissive: 0x806a20 });
+      for (const s of [-1, 1]) { const e = new T.Mesh(new T.SphereGeometry(0.55, 8, 6), eyeM); e.position.set(s * 1.3, 0.9, -1.6); g.add(e); }
+      return g;
+    },
+    poseHull(h, P, t) { const b = h.getObjectByName('mantle'); if (b) { const k = 1 + 0.06 * Math.sin(t * 5) + 0.12 * (P.K.lungeT != null && t - P.K.lungeT < 0.3 ? 1 : 0); b.scale.set(k, 0.95 * k, 1.6 / k); } },
+    // the tentacles: a chain of spheres per arm along a bowed curve from the shoulder to the tip, tapering
+    mount(ctx, scene, P) {
+      const T = ctx.THREE, SEG = 11, mesh = new T.InstancedMesh(new T.SphereGeometry(1, 8, 6), new T.MeshStandardMaterial({ color: P.domain.color, roughness: 0.5, emissive: new T.Color(P.domain.color).multiplyScalar(0.25) }), 8 * SEG);
+      mesh.instanceMatrix.setUsage(T.DynamicDrawUsage); mesh.frustumCulled = false; scene.add(mesh);
+      return { mesh, SEG, m4: new T.Matrix4(), q: new T.Quaternion(), s: new T.Vector3(), dispose() { scene.remove(mesh); } };
+    },
+    draw(W, P, o, t, ctx) {
+      const Kk = P.K, n = W.mech ? OC.arms(P) : 0, { fwd, right, up } = ctx.axes(P); let k = 0;
+      for (let i = 0; i < n; i++) {
+        const A = Kk.arm[i], sh = OC.shoulder(ctx, P, i, n), a = (i + 0.5) / n * Math.PI * 2, out = right.clone().multiplyScalar(Math.cos(a)).addScaledVector(up, Math.sin(a));
+        let tip = A.tip;
+        if (!tip || A.state === 'idle') tip = sh.clone().addScaledVector(fwd, -7).addScaledVector(out, 3 + Math.sin(t * 4 + i) * 1.2);   // a resting arm trails and curls
+        const len = tip.distanceTo(sh), ctrl = sh.clone().lerp(tip, 0.5).addScaledVector(out, len * 0.22 + 1.5).addScaledVector(fwd, -len * 0.08 * Math.sin(t * 3 + i * 1.3));
+        for (let j = 0; j < o.SEG; j++) {
+          const u = j / (o.SEG - 1), v = 1 - u, x = sh.x * v * v + ctrl.x * 2 * u * v + tip.x * u * u, y = sh.y * v * v + ctrl.y * 2 * u * v + tip.y * u * u, z = sh.z * v * v + ctrl.z * 2 * u * v + tip.z * u * u;
+          const r = lerp(0.95, 0.28, u) * (A.state === 'held' && j === o.SEG - 1 ? 1.6 : 1);
+          o.s.set(r, r, r); o.m4.compose(new ctx.V(x, y, z), o.q, o.s); o.mesh.setMatrixAt(k++, o.m4);
+        }
+      }
+      o.mesh.count = k; o.mesh.instanceMatrix.needsUpdate = true;
+    },
+    preview(g, w, h, t, accent) {
+      bg(g, w, h); const u = (t * 0.18) % 1, x = w * (0.08 + 0.84 * u), y = h * 0.5 + Math.sin(t * 1.3) * 6;
+      const pts = []; for (let i = 0; i < 16; i++) pts.push([w * (0.05 + i * 0.065), h * (0.2 + 0.6 * ((i * 37) % 10) / 10)]);
+      blocks(g, '#3a4380', pts, 7);
+      g.globalAlpha = 0.85; for (let i = 0; i < 18; i++) { const tx = w * 0.08 + i * 9; if (tx > x - 12) break; for (const s of [-1, 1]) { g.fillStyle = accent; g.fillRect(tx - 2, y + s * 10 - 2, 4, 4); } } g.globalAlpha = 1;
+      const near = pts.filter(([px]) => px > x - 10 && px < x + 80).slice(0, 4);
+      g.strokeStyle = accent; g.lineWidth = 2.5; near.forEach(([px, py], i) => { g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo((x + px) / 2 + (i % 2 ? 10 : -10), (y + py) / 2 - 12, px, py); g.stroke(); });
+      g.fillStyle = accent; g.beginPath(); g.ellipse(x, y, 9, 7, 0, 0, Math.PI * 2); g.fill();
+      const pw = 0.5 + 0.5 * Math.sin(t * 0.9); g.fillStyle = '#ffffff22'; g.fillRect(w * 0.08, h - 10, w * 0.84, 4); g.fillStyle = accent; g.fillRect(w * 0.08, h - 10, w * 0.84 * pw, 4);
+    },
   };
 
   // ================= surface: the Gecko =================
