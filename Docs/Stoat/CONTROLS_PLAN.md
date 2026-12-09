@@ -95,6 +95,9 @@ reach   = Space's orbitReach (×1 → ×1.4 at Space 10): the reticle's range gr
 
 ### 3.2 The rest point, and why a hole is never on the nose
 
+**Replaced on 2026-12-10 by section 14, decision 9:** the reticle now rests ON the nose line, and a hole placed there
+turns you 0 degrees. The text below is the first build's (PR #2694), kept as the record.
+
 A hole on the nose line catches you head-on: the swing starts when the hole is level with you (`swingCatchDegrees`
 90°), and a hole dead ahead is never level until you are through it (ω = v / d with d near 0). #2533 tried the nose line
 on 2026-12-02 and it was dropped the next day. So:
@@ -243,7 +246,8 @@ No fifth icon for "aim": the reticle is the aim's display, and the right-stick h
 |---|---|---|
 | `aimAhead` | 100 u | the aim plane's depth along the nose (was `loneAhead`) |
 | `aimSideMax` | 60 u | the full stick's distance from the nose line (today's pair side) |
-| `aimMinSide` | 20 u | the closest to the nose line a hole is laid (was `loneSide`); the rest point's offset |
+| `aimMinSide` | 20 u | the closest to the nose line an AUTOPILOT lays a hole (was `loneSide`); a person's reticle rests on the nose line since decision 9 |
+| `aimBendFullTilt` | 0.5 | the share of the stick's range at which a hole turns the trigger's whole turn; below it the turn is in proportion to the tilt, 0 at rest (decision 9) |
 | `aimScalesWithReach` | on | multiply the three by Space's `orbitReach` |
 | `aimEaseSeconds` / `aimReturnSeconds` | 0.08 s / 0.15 s | the reticle's ease while aimed, and back to rest when the stick is let go |
 | `aimDeadZone` | 0.15 | below this the stick is at rest |
@@ -309,8 +313,41 @@ Yash confirmed the artifact and said "all recommended, let's play it", with two 
    (0.5: half way, 97.5 degrees); held, the live squeeze sets the turn as before. The warp a laid hole gives before
    it catches lasts only until you have flown past it, so a hole left behind gives no speed.
 7. **Rest side** (recommended, accepted): a reticle nearer the nose line than `aimMinSide` is pushed out along the
-   side it was last pushed to; before any push that is the right.
+   side it was last pushed to; before any push that is the right. **Replaced by 9 the same day, after Yash played it.**
 8. **No depth control** (recommended, accepted): the stick moves the hole across the plane at `aimAhead`.
+9. **The reticle rests straight ahead, and the bend follows the tilt** (Yash, 2026-12-10, after playing #2694: "when
+   Right thumbstick is released or untouched, the black hole reticle should have the black hole in such a way in any
+   direction that the ultimate flight path will go forward straight, this way we can easily have forward slingshot,
+   only bend path when the thumbstick is tilted"). Replaces 7.
+   - **The geometry.** One hole always turns the nose TOWARD itself (a swing is a turn of 15 to 180 degrees round the
+     hole), so no place beside the flight line gives a zero net turn. Two answers were possible: a full 360 degree loop
+     round a hole beside the line (about 3 s of circling at cruise, the camera goes all the way round, and the swing's
+     turn tops out at 180), or a hole ON the flight line that asks for no turn. **Chosen: the hole on the flight
+     line.** It is the simplest thing that reads as a forward slingshot: you fly through the wireframe, it catches you
+     as you pass (the swing's own catch, the hole level with you) and lets go in the same frame, so you keep the warp
+     it gave you on the approach as momentum (`catchWarpFromPress`, the fling) on the heading you came in on.
+     Section 3.2's worry (a hole on the nose catches head-on) was about a hole that then turns you; this one turns 0.
+   - **The rule.** Each placed hole carries how straight it was aimed, `Straight` 0..1
+     (`StoatSlingMath.AimStraight`): 1 at rest, falling in proportion to the tilt to 0 at `aimBendFullTilt` (0.5) of
+     the stick's range. The hole's turn is the trigger's turn (`placedSqueeze` on a tap, the live squeeze while held)
+     x (1 - Straight). So at rest: 0 degrees at any squeeze. A quarter tilt (15 u off the nose): half the turn, about
+     49 degrees on a tap. Half tilt (30 u) and beyond: the whole turn, as before, and further tilt only moves the hole
+     out (a wider swing). The bend is toward the tilted side, in any direction (up, down, diagonal).
+   - **The place.** The stick's position is still the hole's place (decision 1): centre = on the nose line, `aimAhead`
+     ahead; full tilt = `aimSideMax` off it. `aimMinSide` no longer pushes a person's reticle out; it is the
+     autopilot's least distance only. Leaving rest has no jump.
+   - **Every peer agrees with no new wire data:** `Straight` is read from the hull-frame offset the press already
+     publishes.
+   - **The pair** (decision 3) is unchanged: a second hole across the nose from a live one. A rest hole is on no side
+     (`OppositeSides` is false for it), so it never makes a pair; it is its own straight throw.
+   - **A stroke at rest** (RT again mid-swing with the stick at rest) lays a straight hole on the nose line as it is
+     then; when it comes level it throws you on the heading you have at that moment. Not asked for; it falls out of
+     the rule and is a way to leave a swing early. Tell us if it feels wrong.
+   - **The AI** did not use the rest side. It aims with `AiAim` (`aimMinSide` to the side of its target) and is let go
+     when it faces its target; its holes are laid with `Straight` 0, so its trained rows fly as before. A press for the
+     warp alone on a straight leg could now be a rest hole (no 15 degree wobble); that changes its times, so it waits
+     for a measured before and after.
+   - **Number:** `aimBendFullTilt` 0.5 in `StoatSlingConfigSO` (1 = the whole turn only at full tilt).
 
 ---
 

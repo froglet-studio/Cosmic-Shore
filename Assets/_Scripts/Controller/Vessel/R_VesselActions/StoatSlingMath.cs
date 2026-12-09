@@ -224,13 +224,14 @@ namespace CosmicShore.Gameplay
         /// Each up hole's part of a frame, from its trigger: its angle (<see cref="SwingTriggerDegrees"/>) and, with both holes
         /// up, the lean (<see cref="PairLean"/>): the softer trigger's hole is DAMPENED by the lean (its pull × (1 − lean),
         /// <see cref="SwingPull.Dampen"/>), so the harder one bends space its way and the softer one only eases the bend. One
-        /// hole up: nothing is dampened, and the hole stays the centre of the turn.
+        /// hole up: nothing is dampened, and the hole stays the centre of the turn. Each hole's angle is then cut by how
+        /// straight it was aimed (<see cref="SwingPull.Straight"/>): a hole placed with the right stick at rest asks 0.
         /// </summary>
         public static void SwingTriggers(ref SwingPull a, ref SwingPull b, float squeezeA, float squeezeB, float minDegrees,
             float maxDegrees, float margin)
         {
-            a.AloneDegrees = SwingTriggerDegrees(squeezeA, minDegrees, maxDegrees);
-            b.AloneDegrees = SwingTriggerDegrees(squeezeB, minDegrees, maxDegrees);
+            a.AloneDegrees = SwingTriggerDegrees(squeezeA, minDegrees, maxDegrees) * (1f - Mathf.Clamp01(a.Straight));
+            b.AloneDegrees = SwingTriggerDegrees(squeezeB, minDegrees, maxDegrees) * (1f - Mathf.Clamp01(b.Straight));
             float lean = a.Up && b.Up ? PairLean(squeezeA, squeezeB, margin) : 0f;
             a.Dampen = Mathf.Max(0f, -lean);
             b.Dampen = Mathf.Max(0f, lean);
@@ -360,6 +361,10 @@ namespace CosmicShore.Gameplay
             public bool Stroke;
             /// <summary>The pull's <see cref="HoldCircle"/> this frame; 0 (unset) reads as 1.</summary>
             public float CircleHold;
+            /// <summary>How much of its trigger's turn the aim took away, 0..1 (<see cref="AimStraight"/>; Yash, 2026-12-10):
+            /// 0 = the whole turn (every hole before the rest reticle, and an autopilot's), 1 = a hole placed with the
+            /// right stick at rest, which turns the hull 0 degrees: it catches you as you pass and throws you straight on.</summary>
+            public float Straight;
         }
 
         // The circle-hold a pull's step is scaled by: 1 when unset.
@@ -718,42 +723,37 @@ namespace CosmicShore.Gameplay
         public static Vector2 AimEase(Vector2 aim, Vector2 target, float dt, float seconds) =>
             seconds <= 1e-4f ? target : Vector2.Lerp(aim, target, 1f - Mathf.Exp(-Mathf.Max(0f, dt) / seconds));
 
-        /// <summary>The side the reticle was last pushed to: the aim's own direction once it is off the centre, else the side
-        /// it had (the right before any push).</summary>
-        public static Vector2 AimSide(Vector2 aim, Vector2 lastSide) =>
-            aim.sqrMagnitude > 1e-4f ? aim.normalized : lastSide.sqrMagnitude > 1e-6f ? lastSide.normalized : Vector2.right;
-
         /// <summary>
         /// Where the hole would be laid, as an offset in the HULL's frame (x right, y up, z along the nose): the aim plane's
         /// centre <paramref name="ahead"/> along the nose, plus the reticle's place <paramref name="aim"/> (the unit disc)
         /// across <paramref name="planeRight"/> / <paramref name="planeUp"/> (the camera's right and up in the hull's frame,
-        /// so up on the stick is up on the screen; the hull's own for an AI) out to <paramref name="sideMax"/>. A hole is
-        /// never laid on the nose (it would catch you head-on): closer to the nose line than <paramref name="minSide"/> it is
-        /// pushed out to it, along its own direction, or along <paramref name="side"/> (<see cref="AimSide"/>) at the centre.
-        /// Every distance × <paramref name="reach"/> (Space). Never behind the hull.
+        /// so up on the stick is up on the screen) out to <paramref name="sideMax"/>. At rest (<paramref name="aim"/> zero)
+        /// it is ON the nose line (Yash, 2026-12-10: "the ultimate flight path will go forward straight"): that hole turns
+        /// the hull 0 degrees (<see cref="AimStraight"/>), so it never catches head-on. Every distance ×
+        /// <paramref name="reach"/> (Space). Never behind the hull.
         /// </summary>
-        public static Vector3 AimOffset(Vector2 aim, Vector2 side, Vector3 planeRight, Vector3 planeUp, float ahead, float sideMax,
-            float minSide, float reach)
+        public static Vector3 AimOffset(Vector2 aim, Vector3 planeRight, Vector3 planeUp, float ahead, float sideMax, float reach)
         {
             float k = Mathf.Max(0.01f, reach);
             var a = Vector2.ClampMagnitude(aim, 1f);
             var p = new Vector3(0f, 0f, Mathf.Max(0f, ahead) * k) + (planeRight * a.x + planeUp * a.y) * (Mathf.Max(0f, sideMax) * k);
-            var lateral = new Vector2(p.x, p.y);
-            float min = Mathf.Max(0f, minSide) * k;
-            if (lateral.magnitude < min)
-            {
-                if (lateral.sqrMagnitude < 1e-6f)
-                {
-                    var rest = planeRight * side.x + planeUp * side.y;
-                    lateral = new Vector2(rest.x, rest.y);
-                }
-                if (lateral.sqrMagnitude < 1e-6f) lateral = Vector2.right;
-                lateral = lateral.normalized * min;
-                p.x = lateral.x;
-                p.y = lateral.y;
-            }
             p.z = Mathf.Max(0f, p.z);
             return p;
+        }
+
+        /// <summary>
+        /// How straight a hole placed at <paramref name="offset"/> (the hull's frame, <see cref="AimOffset"/>) throws the
+        /// hull, 0..1 (Yash, 2026-12-10: "only bend path when the thumbstick is tilted"): 1 on the nose line (the right
+        /// stick at rest: the swing turns 0 degrees and the exit is the heading you came in on), falling in proportion to
+        /// the tilt to 0 at <paramref name="fullTilt"/> of the stick's range (<paramref name="sideMax"/> ×
+        /// <paramref name="reach"/> from the nose line) and beyond, where the trigger's whole turn is back. Read from the
+        /// offset alone, which is what the press replicates, so every peer agrees.
+        /// </summary>
+        public static float AimStraight(Vector3 offset, float sideMax, float reach, float fullTilt)
+        {
+            float full = Mathf.Max(0f, sideMax) * Mathf.Max(0.01f, reach) * Mathf.Clamp01(fullTilt);
+            float lateral = new Vector2(offset.x, offset.y).magnitude;
+            return full > 1e-4f ? 1f - Mathf.Clamp01(lateral / full) : (lateral > 1e-4f ? 0f : 1f);
         }
 
         /// <summary>The world point of a hull-frame <paramref name="offset"/> (<see cref="AimOffset"/>) for a hull at
@@ -766,7 +766,8 @@ namespace CosmicShore.Gameplay
             Quaternion.Inverse(rotation) * (world - position);
 
         /// <summary>Two holes are on OPPOSITE sides of the nose line (both offsets in the hull's frame): a second hole placed
-        /// across from a live one makes the pair, the straight warp (Yash, 2026-12-10: no new button).</summary>
+        /// across from a live one makes the pair, the straight warp (Yash, 2026-12-10: no new button). A hole on the nose
+        /// line (the reticle at rest) is on no side, so it never makes a pair.</summary>
         public static bool OppositeSides(Vector3 offsetA, Vector3 offsetB) => offsetA.x * offsetB.x + offsetA.y * offsetB.y < 0f;
 
         /// <summary>
