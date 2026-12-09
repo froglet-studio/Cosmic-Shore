@@ -1017,6 +1017,8 @@ def main():
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     out, rows, tot, eggs, L, baked = emit()
+    import sound_placeholders  # listed placeholder sounds (Docs/AudioSystem/sound_placeholders.json) survive a re-run
+    out = {p: sound_placeholders.fill_file(p, t) for p, t in out.items()}
     report(rows, tot, eggs, L, baked)
     problems = verify(out, tot, rows)
     text = read(MENU_SCENE)
