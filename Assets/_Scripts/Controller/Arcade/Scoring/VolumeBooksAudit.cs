@@ -19,7 +19,7 @@ namespace CosmicShore.Gameplay
     /// increased in their own domain (laid, restored, grown, a shield's shell, stolen), VD the volume they took off an
     /// opposing domain (destroyed or stolen; a steal counts as both); and in Brood Rush only what happens INSIDE the
     /// nucleus counts. A steal from a team-mate moves volume inside the team, so the team's score does not move.
-    /// Nucleus control (<see cref="Cell.GetNucleusDomainVolume"/>) counts boxes, not shells.</para>
+    /// Nucleus control (<see cref="Cell.GetNucleusDomainVolume"/>) counts boxes, not shells; a team's super-shielded prism counts its box.</para>
     ///
     /// <para>Server only, never in a shipped flow: the Amoebius judge runs it headless (<c>"audit": "volume-books"</c>,
     /// Port/src/CosmicShore.Player/BroodJudge.cs). It yields seconds to wait (a float) or null for one frame.</para>
@@ -212,7 +212,7 @@ namespace CosmicShore.Gameplay
 
             // 11. Super-shielded inside, cracked by the opponent (SuperShieldCrack: the way every weapon that breaks one
             //     does it) and then destroyed: the layer loses box and shell, the opponent takes both as VD and one
-            //     super-shield broken. Nucleus control counts boxes of ordinary mass only; see step 11a.
+            //     super-shield broken. A team's super-shielded prism holds the nucleus like any other (Garrett, 2026-12-09).
             var pSuper = Lay(a, Inside());
             yield return Settled(pSuper);
             var s11a = Take();
