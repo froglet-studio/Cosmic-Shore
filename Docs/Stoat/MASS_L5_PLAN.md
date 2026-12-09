@@ -1,8 +1,8 @@
-# Stoat Mass level 5: the super-shielded stone (PLAN, not built)
+# Stoat Mass level 5: the super-shielded stone, Neutron Star
 
-Written 2026-12-09. Plan only: no game code, asset or prefab is changed by this doc. Nothing here is built until Yash
-confirms the comparison artifact (https://claude.ai/artifact/6j1NH2CF5nKJwcdRLeCEFh: shielded vs super-shielded under a
-shot, a black hole, a thief and a bite, plus the Mass-size slider) and the open questions in §9.
+Written 2026-12-09; confirmed by Yash on 2026-12-10 and being built (§9 holds his decisions). The comparison
+artifact: https://claude.ai/artifact/6j1NH2CF5nKJwcdRLeCEFh (shielded vs super-shielded under a shot, a black hole, a
+thief and a bite, plus the Mass-size slider).
 
 **Yash's spec.** When a black hole dies, it leaves a **SUPER-shielded** prism (instead of a shielded one), whose size
 is proportional to the hole's mass petal count.
@@ -186,17 +186,12 @@ needs no approval entry. Garrett gets an entry for the arena effect (§4).
 The Stoat is parked behind the six-vessel focus (Squirrel, Sparrow, Dolphin, Swordfish, Thresher, Tiger Moth). This
 serves the loop's step 1 (fun) for the Stoat's Mass element, not the Beta six.
 
-## 9. Open questions for Yash
+## 9. Decisions, Yash 2026-12-10
 
-1. **Same size curve?** The base stone already grows with the Stoat's Mass, so at Mass 5 the super stone is 4× to
-   6.5× a trail prism. Keep the base curve (recommended: one formula, the upgrade is the tier), or give the super stone
-   its own `superStoneScalePerPetal`?
-2. **Whose petals?** The base plan reads "its Mass petals" as the Stoat's Mass (replicated, so no new network field).
-   If Yash meant a count kept on each hole, both plans change together (base plan Q1).
-3. **Feeding loop.** At base Mass your next hole can swallow your own shielded stone (the base plan counts only rival
-   prisms as food, so it feeds you nothing); at Mass 5 no hole can move a stone. Is that wanted? (Recommended: yes.)
-4. **Lifetime.** The base plan's `stoneLifetime` 0 lives as a trail prism does. Same for the super stone, or longer?
-   This is a design choice, not a performance one; the bench in §4 decides whether we come back and ask.
-5. **Name.** Recommended **Neutron Star** (what a dead star leaves). Alternatives: Diamond Core, Heavy Stone.
-6. **Stones already laid when Mass drops below 4:** stay super (recommended: a prism's tier is set when it is laid), or
-   fall back to shielded?
+1. **Same size curve** as the base stone: one formula, the upgrade is the tier. No `superStoneScalePerPetal`.
+2. **Whose petals:** the Stoat's own Mass petals, as the base plan.
+3. **Feeding loop:** accepted. At base Mass your next hole can swallow your own shielded stone (it feeds nothing);
+   at Mass 5 no hole moves a stone.
+4. **Lifetime:** the same as the base stone (lives as a trail prism does).
+5. **Name:** Neutron Star.
+6. **Stones already laid stay super** when Mass falls below 4: a prism's tier is set when it is laid.
