@@ -4,13 +4,21 @@ assets > Materials (grouped by the shader they use: each material's colours, num
 use it) ; assets > Shaders (Shader Graphs and .shader files, with the materials on each) ; assets > Models (FBX,
 with the prefabs that place them) ; assets > Prefabs (by folder, with the materials and models in them).
 
+Models carry `img` (a still) and `mesh` (a light 3D mesh the card turns and zooms); materials carry `img` (a lit
+sphere, or a sprite for particle materials) and `tx` (their texture), when `asset_previews.py build` has run.
+
 Ids are `asset:<repo path>` (VIEWS.md section 2); `x` points at the Code Atlas file (`f:<path>`), so the card's
 picture and the file open from the same place. Materials and prefabs are where the material-swap and asset-request
 workbenches start (Docs/LoopAtlas/model/workbenches.yaml).
 """
+import json
 import re
 
 import froglet_atlas as fa
+
+# stills, 3D meshes and material previews from Tools/Build/asset_previews.py (gitignored; read as data, so CI and the
+# check need neither numpy nor PIL)
+PREVIEWS = fa.ATLAS / "previews-out" / "index.json"
 
 GUID = re.compile(r"guid: ([0-9a-f]{32})")
 BUILTIN = "0000000000000000f000000000000000"
@@ -90,12 +98,21 @@ def build(ctx):
               path=rel, x=[f"f:{rel}"], f=[["Kind", "Shader Graph" if p.suffix == ".shadergraph" else "Shader"],
                                           ["File", rel]], tg=[name, "shader"])
 
+    pv = json.loads(PREVIEWS.read_text()) if PREVIEWS.exists() else {}
+    if not pv:
+        print("  assets: no previews (run `python3 Tools/Build/asset_previews.py build` before publishing)")
+
     # models
     for p in sorted(x for x in assets.rglob("*") if x.suffix.lower() == ".fbx"):
         rel = ctx.rel(p)
+        look = pv.get(rel) or {}
+        facts = [["File", rel], ["Size", f"{p.stat().st_size / 1024:,.0f} KB"]]
+        if look.get("tris"):
+            facts.append(["Triangles", f"{look['tris']:,}" + (f" (viewer shows {look['shown']:,})" if look.get("shown") and look["shown"] < look["tris"] else "")])
+        extra = {k: look[k] for k in ("img", "mesh") if look.get(k)}
         v.add(aid(rel), "model", short(rel), v.bucket("assets/models", "f/" + fa.slug(folder(rel)), folder(rel)),
               path=rel, x=[f"f:{rel}"], m={"kb": round(p.stat().st_size / 1024)},
-              f=[["File", rel], ["Size", f"{p.stat().st_size / 1024:,.0f} KB"]], tg=[short(rel), "model"])
+              f=facts, tg=[short(rel), "model"], **extra)
 
     # materials
     for p in sorted(assets.rglob("*.mat")):
@@ -117,7 +134,8 @@ def build(ctx):
                 facts.append([n.lstrip("_"), guid[tg].rsplit("/", 1)[-1]])
         facts.append(["File", rel])
         gid = v.bucket("assets/materials", "s/" + fa.slug(sname), sname, d=f"Materials on {sname}.")
-        v.add(aid(rel), "material", short(rel), gid, path=rel, x=[f"f:{rel}"], f=facts,
+        extra = {k: (pv.get(rel) or {})[k] for k in ("img", "tx") if (pv.get(rel) or {}).get(k)}
+        v.add(aid(rel), "material", short(rel), gid, path=rel, x=[f"f:{rel}"], f=facts, **extra,
               d=f"A material on {sname}" + (f", {len(cols)} colours" if cols else "") +
                 (f", {len(texs)} textures" if texs else "") + ".",
               m={"colours": len(cols), "textures": len(texs)}, tg=[short(rel), sname, "material"])

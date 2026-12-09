@@ -99,7 +99,9 @@ except `k` and `n`. Short keys keep big views small; generators write them throu
 | `im` | [int] | picture indexes into the Code Atlas thumbnail sheets |
 | `src` | string | where the record's facts came from (a repo path with `#section`, or `snapshot:<file>`) |
 | `body` | string | long text (a decision's words, a doc section, a Notion page's opening); shown as the "Read" leaf |
-| `img` | string | a picture of the thing itself, beside the page (`icons/<path under Assets/>`; the build copies it): drawn in the node and on the card |
+| `img` | string | a picture of the thing itself, beside the page (`icons/<path under Assets/>`, or `previews/<slug>.png` from `Tools/Build/asset_previews.py`; the build copies it): drawn in the node and on the card |
+| `mesh` | string | a model's 3D mesh beside the page (`meshes/<slug>.json`: `{b: [lo, hi], v: [x, y, z quantised 0..1023, ...], t: [i, j, k, ...]}`, at most ~6,000 triangles): the card shows it in a viewer you turn, zoom and see as wireframe |
+| `tx` | string | a material's texture as a small PNG (`previews/<slug>-tex.png`), shown beside its preview |
 | `form` | string | how its children are laid out (§5.1): `pack` (default), `orbit` |
 
 ## 4. Relations
@@ -173,6 +175,17 @@ adding an entry.
 The vessel workbench shows the icon the HUD and the Hangar show for each element (`Tools/Build/hud_icons.py` reads the
 HUD prefab's ability row) and the Hangar's and the Fleet Codex's name beside its own, and lists every disagreement
 (a different name, no Codex entry, a LOCKED slot, a borrowed or non-icon sprite, placeholder art).
+
+### 5.3 Seeing the asset itself
+
+A model's card has a 3D viewer (drag to turn, wheel or pinch to zoom, double-click or Reset, Wireframe, Pause
+turning), and its circle shows a still. A material's card shows a preview (a lit sphere from the colours and texture
+its own shader declares; a particle or additive material shows its texture as a sprite) and the texture beside it.
+Both come from `python3 Tools/Build/asset_previews.py build` (about a minute, writes the gitignored
+`previews-out/`): run it before `froglet_atlas build --html`, which copies `previews/` and `meshes/` beside the page as
+separate files, fetched only when shown. The preview is not the shader: fresnel, scrolling and dissolve show only in
+Unity. Models are read in their own file space (node transforms not applied); big meshes are thinned to ~6,000
+triangles for the viewer, and the card gives the real count.
 
 ## 6. A view
 
@@ -257,6 +270,6 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Risks | `risks` | Open problems: verification gaps, trunk incidents, drift, holes, proposals waiting | `risks.py` | built |
 | People | `people` | Contributors > where their hours went (kinds, lanes, loops, folders), year by year, PRs, reviews given | `people.py` (from `history_atlas.py`, `HISTORY.md`) | built |
 | Time | `time` | Years > months > weeks > days > commits; effort by kind, lane, loop and area through the years | `time.py` (from `history_atlas.py`, `HISTORY.md`) | built |
-| Assets | `assets` | Materials by shader (colours as swatches, numbers, textures), shaders, models, prefabs, and what uses what; material-swap and asset-request workbenches start here | `assets.py` | built |
+| Assets | `assets` | Materials by shader (a preview, colours as swatches, numbers, textures), shaders, models (a 3D viewer), prefabs, and what uses what; material-swap and asset-request workbenches start here | `assets.py` | built |
 | Notion | `notion` | The Notion workspace by breadcrumb > pages and trackers, each linked (`same`) to the loops, vessels and modes it is about; lenses: pages about a thing, latest edit, page age, tracker rows per person and month | `notion.py` + `views-in/notion/` (`fetch_notion.py`) | built |
 | Instrumentation | `data` | Event families > events (sent, or proposed by a loop's `measure`), KPIs, blind spots (Current loops nothing measures); `measures` links to loops; live lenses by mode, vessel and loop | `data.py` + `instrumentation.yaml` + `views-in/analytics/` (`fetch_analytics.py`) | built; live numbers wait on a key |

@@ -72,6 +72,9 @@ aside p{margin:0 0 8px}
 .wbs{margin:0 0 6px}.wbform{border:1px solid var(--cta);border-radius:10px;padding:8px 10px;margin:6px 0 10px;background:var(--deep)}.wbform label{display:block;font-size:12px;color:var(--soft);margin-top:6px}.wbform input,.wbform select,.wbform textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:13px;margin-top:2px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surf);color:var(--ink)}.wbform .row{display:flex;gap:6px;margin-top:8px}
 #toast{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:80%}
 .plate{display:flex;gap:16px;align-items:center;background:#0d1322;border-radius:10px;padding:10px;margin:6px 0}
+.viewer{flex-direction:column;align-items:stretch;gap:6px}.viewer canvas{width:100%;aspect-ratio:1;max-width:340px;align-self:center;cursor:grab;touch-action:none;border-radius:8px}
+.viewer canvas:active{cursor:grabbing}.viewer .vbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px}
+.plate figure{margin:0;text-align:center;font-size:11px;color:#9aa7b8}.plate figure img{display:block;background:repeating-conic-gradient(#1a2236 0 25%,#0d1322 0 50%) 0 0/16px 16px;border-radius:6px}
 .stg{display:inline-block;font-size:11px;border-radius:999px;padding:1px 7px;border:1px solid var(--line);margin-left:6px}
 .prop-row{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:4px 0;font-size:12px}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-2px;margin-right:5px}
@@ -508,6 +511,66 @@ function paintOwn(src, X, Y, R) {
   const a = Math.min(R * 1.05, 240), fade = R > 120 ? Math.max(0.18, 1 - (R - 120) / 260) : 1; g.save(); g.globalAlpha = 0.92 * fade; g.fillStyle = '#0d1322'; g.beginPath(); g.arc(X, Y, R * 0.78, 0, 6.2832); g.fill();
   g.globalAlpha = fade; g.drawImage(im, X - a / 2, Y - a / 2 - (R > 120 ? R * 0.45 : R > 60 ? R * 0.12 : 0), a, a); g.restore();
 }
+// ------------------------------------------------------------------------------------------------ 3D model viewer
+// meshes/<slug>.json from Tools/Build/asset_previews.py: {b:[lo,hi], v:[x,y,z quantised 0..1023,...], t:[i,j,k,...]}
+const MESH = {};
+function meshViewer(cv) {
+  const url = cv.dataset.mesh, bar = cv.parentNode.querySelector('.vbar'), c2 = cv.getContext('2d');
+  let M = null, yaw = 0.6, pitch = 0.35, zoom = 1, wire = false, spin = true, raf = 0, drag = null;
+  const pinch = new Map();
+  const load = MESH[url] || (MESH[url] = fetch(url).then(x => x.json()).then(j => {
+    const lo = j.b[0], hi = j.b[1], n = j.v.length / 3, P = new Float32Array(j.v.length);
+    const c = [0, 1, 2].map(a => (lo[a] + hi[a]) / 2), ext = Math.max(...[0, 1, 2].map(a => hi[a] - lo[a])) || 1;
+    for (let i = 0; i < n; i++) for (let a = 0; a < 3; a++) P[i * 3 + a] = (lo[a] + j.v[i * 3 + a] / 1023 * (hi[a] - lo[a]) - c[a]) / ext;
+    return {P, T: Uint32Array.from(j.t)};
+  }));
+  load.then(m => { M = m; draw(); }).catch(() => { c2.fillStyle = '#9aa7b8'; c2.font = '24px sans-serif'; c2.fillText('This model could not be loaded.', 30, 60); });
+  function draw() {
+    if (!M || !cv.isConnected) { cancelAnimationFrame(raf); return; }
+    const W = cv.width, H = cv.height, P = M.P, T = M.T, nt = T.length / 3;
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), s = W * 0.78 * zoom;
+    const X = new Float32Array(P.length);
+    for (let i = 0; i < P.length; i += 3) {
+      const x = P[i] * cy + P[i + 2] * sy, z0 = -P[i] * sy + P[i + 2] * cy, y = P[i + 1] * cp - z0 * sp, z = P[i + 1] * sp + z0 * cp;
+      X[i] = W / 2 + x * s; X[i + 1] = H / 2 - y * s; X[i + 2] = z * s;
+    }
+    const order = new Uint32Array(nt), depth = new Float32Array(nt);
+    for (let t = 0; t < nt; t++) { order[t] = t; depth[t] = X[T[t * 3] * 3 + 2] + X[T[t * 3 + 1] * 3 + 2] + X[T[t * 3 + 2] * 3 + 2]; }
+    order.sort((a, b) => depth[a] - depth[b]);
+    c2.fillStyle = '#0d1322'; c2.fillRect(0, 0, W, H);
+    c2.lineJoin = 'round'; c2.lineWidth = wire ? 1 : 0.6;
+    for (let k = 0; k < nt; k++) {
+      const t = order[k], a = T[t * 3] * 3, b = T[t * 3 + 1] * 3, d = T[t * 3 + 2] * 3;
+      const ux = X[b] - X[a], uy = X[b + 1] - X[a + 1], uz = X[b + 2] - X[a + 2], vx = X[d] - X[a], vy = X[d + 1] - X[a + 1], vz = X[d + 2] - X[a + 2];
+      let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const L = Math.hypot(nx, ny, nz) || 1; nx /= L; ny /= L; nz /= L;
+      if (nz > 0) { nx = -nx; ny = -ny; nz = -nz; }  // two-sided: light whichever face looks at us
+      const lam = Math.max(0, -0.45 * nx - 0.55 * ny - 0.7 * nz), rim = Math.pow(1 - Math.abs(nz), 3) * 0.35;
+      const v = 0.2 + 0.8 * lam, R = Math.min(255, 200 * v + 120 * rim) | 0, G = Math.min(255, 210 * v + 150 * rim) | 0, B = Math.min(255, 228 * v + 200 * rim) | 0;
+      c2.beginPath(); c2.moveTo(X[a], X[a + 1]); c2.lineTo(X[b], X[b + 1]); c2.lineTo(X[d], X[d + 1]); c2.closePath();
+      if (wire) { c2.strokeStyle = `rgba(${R},${G},${B},0.55)`; c2.stroke(); }
+      else { c2.fillStyle = `rgb(${R},${G},${B})`; c2.strokeStyle = c2.fillStyle; c2.fill(); c2.stroke(); }
+    }
+    if (spin && !drag) { yaw += 0.008; raf = requestAnimationFrame(draw); }
+  }
+  const kick = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pinch.set(e.pointerId, [e.clientX, e.clientY]); drag = [e.clientX, e.clientY, yaw, pitch]; });
+  cv.addEventListener('pointermove', e => {
+    if (!pinch.has(e.pointerId)) return; const was = [...pinch.values()]; pinch.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pinch.size === 2) { const now = [...pinch.values()], d0 = Math.hypot(was[0][0] - was[1][0], was[0][1] - was[1][1]), d1 = Math.hypot(now[0][0] - now[1][0], now[0][1] - now[1][1]); if (d0 > 0) zoom = Math.min(8, Math.max(0.3, zoom * d1 / d0)); kick(); return; }
+    if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * 0.01; pitch = Math.max(-1.55, Math.min(1.55, drag[3] + (e.clientY - drag[1]) * 0.01)); kick();
+  });
+  const up = e => { pinch.delete(e.pointerId); if (!pinch.size) { drag = null; kick(); } };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('wheel', e => { e.preventDefault(); e.stopPropagation(); zoom = Math.min(8, Math.max(0.3, zoom * Math.exp(-e.deltaY * 0.0015))); kick(); }, {passive: false});
+  cv.addEventListener('dblclick', () => { yaw = 0.6; pitch = 0.35; zoom = 1; kick(); });
+  if (bar) bar.querySelectorAll('[data-vw]').forEach(btn => btn.onclick = () => {
+    const w = btn.dataset.vw;
+    if (w === 'wire') { wire = !wire; btn.textContent = wire ? 'Shaded' : 'Wireframe'; }
+    if (w === 'spin') { spin = !spin; btn.textContent = spin ? 'Pause turning' : 'Turn'; }
+    if (w === 'reset') { yaw = 0.6; pitch = 0.35; zoom = 1; }
+    kick();
+  });
+}
 function paintImages(ims, X, Y, R, alpha) {
   const T = A.code.thumb, G = A.code.sheet, per = G * G, n = R < 90 ? 1 : Math.min(4, ims.length);
   g.save(); g.beginPath(); g.arc(X, Y, R, 0, 6.2832); g.clip(); g.globalAlpha = alpha;
@@ -834,7 +897,10 @@ function renderPanel() {
   let h = `<div class="kind"><span>${esc(ki.label || r.k)}</span>·<span>${esc(viewName(p.vid))}</span>${st}${ly}</div><h1>${esc(r.n)}</h1>`;
   const desc = r.d || r.sum || r.doc || (r.k === 'value' ? '' : '');
   if (desc) h += `<p>${md(desc)}</p>`;
-  if (r.img) h += `<div class="plate"><img src="${esc(picURL(r.img))}" width="128" height="128" alt="${esc(r.n)}"><img src="${esc(picURL(r.img))}" width="60" height="60" alt="" title="At HUD size (60 px)"></div>`;
+  if (r.mesh) h += `<div class="plate viewer"><canvas data-mesh="${esc(r.mesh)}" width="680" height="680" aria-label="3D view of ${esc(r.n)}"></canvas>
+    <div class="vbar"><button class="chip" data-vw="wire">Wireframe</button><button class="chip" data-vw="spin">Pause turning</button><button class="chip" data-vw="reset">Reset</button><span class="muted">Drag to turn, wheel or pinch to zoom.</span></div></div>`;
+  else if (r.img && r.k === 'material') h += `<div class="plate"><figure><img src="${esc(picURL(r.img))}" width="160" height="160" alt="${esc(r.n)}">Preview</figure>${r.tx ? `<figure><img src="${esc(picURL(r.tx))}" width="128" height="128" alt="">Texture</figure>` : ''}</div><p class="muted">The preview is drawn from the colours and texture this material's shader reads. Its own shader effects (fresnel, scrolling, dissolve) show only in Unity.</p>`;
+  else if (r.img) h += `<div class="plate"><img src="${esc(picURL(r.img))}" width="128" height="128" alt="${esc(r.n)}"><img src="${esc(picURL(r.img))}" width="60" height="60" alt="" title="At HUD size (60 px)"></div>`;
   h += actionsHTML(p, r);
   h += benchHTML(p);
   if (r.v != null && r.k !== 'loop') h += `<p><code>${esc(r.v)}</code></p>`;
@@ -864,7 +930,7 @@ function renderPanel() {
   if (r.body) h += `<details ${r.body.length < 600 ? 'open' : ''}><summary>Read</summary><div class="body">${esc(r.body)}</div></details>`;
   if (r.src) h += `<p class="muted">Source: ${esc(r.src)}</p>`;
   h += `<p class="muted" style="margin-top:14px"><code>${esc(p.id)}</code></p>`;
-  el.innerHTML = h; wire(el); wireActs(el, p, r);
+  el.innerHTML = h; wire(el); wireActs(el, p, r); el.querySelectorAll('canvas[data-mesh]').forEach(meshViewer);
 }
 function alsoIn(p) {
   const r = rec(p.vid, p.id) || {}; const out = [], seen = new Set([p.vid]);

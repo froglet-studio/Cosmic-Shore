@@ -365,7 +365,7 @@ def write(views: list[fa.View], out: Path, xref: dict):
 
 
 def copy_record_images(out: Path, html_dir: Path) -> int:
-    """Records whose `img` is icons/<path under Assets/> get that file copied beside the page."""
+    """Each record's pictures and mesh (`img`, `tx`, `mesh`) are copied beside the page."""
     n = 0
     for rj in out.glob("*/records.json"):
         try:
@@ -373,15 +373,22 @@ def copy_record_images(out: Path, html_dir: Path) -> int:
         except ValueError:
             continue
         for r in recs.values() if isinstance(recs, dict) else []:
-            img = r.get("img") if isinstance(r, dict) else None
-            if not (isinstance(img, str) and img.startswith("icons/")) or ".." in img:
-                continue
-            src, dst = fa.REPO / "Assets" / img[len("icons/"):], html_dir / img
-            if src.exists() and not dst.exists():
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(src, dst)
-                n += 1
+            for key in ("img", "mesh", "tx"):
+                n += _copy_pic(r.get(key) if isinstance(r, dict) else None, html_dir)
     return n
+
+
+def _copy_pic(img, html_dir: Path) -> int:
+    """icons/<path under Assets/> comes from the repo; previews/ and meshes/ from Tools/Build/asset_previews.py."""
+    if not (isinstance(img, str) and img.startswith(("icons/", "previews/", "meshes/"))) or ".." in img:
+        return 0
+    src = fa.REPO / "Assets" / img[len("icons/"):] if img.startswith("icons/") else fa.ATLAS / "previews-out" / img
+    dst = html_dir / img
+    if not src.exists() or dst.exists():
+        return 0
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dst)
+    return 1
 
 
 def write_html(out: Path, html_dir: Path):
@@ -397,7 +404,7 @@ def write_html(out: Path, html_dir: Path):
     shutil.copytree(out, dst)
     n = copy_record_images(out, html_dir)
     if n:
-        print(f"copied {n} record pictures into {html_dir / 'icons'}")
+        print(f"copied {n} record pictures and meshes beside {html_dir / 'index.html'}")
     code = fa.ATLAS / "code-out"
     try:  # the vessel workbench (edit a vessel's ability matrix, send reworks): Tools/Build/vessel_rework.py
         sys.path.insert(0, str(HERE.parent))
