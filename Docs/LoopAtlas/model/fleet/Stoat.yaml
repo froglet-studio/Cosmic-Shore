@@ -34,12 +34,12 @@ verbs:
   Space:
     ability: Catch Orbit
     does: 'One trigger lays one small black hole close ahead on that side: you curl round it and come out turned as far
-      as the squeeze asks. Both triggers together (within a tenth of a second) lay a pair further out instead, and you
-      warp straight between them. The other trigger pressed mid-swing is a swimming stroke: a hole mirrored to the other
-      side, so left, right, left, right swims you on. The reticle draws the pair as one lattice. While a hole swings you
-      the sticks turn twice as fast, so you can lift the swing out of its plane and aim the exit, and the reticle''s exit
-      arrow follows them; a fast flick of the thumb turns up to twice the stick''s rate, a slow one the plain rate
-      (2026-12-05, a person''s thumb only).'
+      as the squeeze asks. Both triggers together (within a tenth of a second) lay a pair further out instead, and you warp
+      straight between them. The other trigger pressed mid-swing is a swimming stroke: a hole mirrored to the other side,
+      so left, right, left, right swims you on. The reticle draws the pair as one lattice. While a hole swings you the sticks
+      turn twice as fast, so you can lift the swing out of its plane and aim the exit, and the reticle''s exit arrow follows
+      them; a fast flick of the thumb turns up to twice the stick''s rate, a slow one the plain rate (2026-12-05, a person''s
+      thumb only).'
     trigger: Press one trigger to turn, both to warp straight, the other mid-swing to stroke
     scales: More Space starts the swing from further out.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md
@@ -68,16 +68,19 @@ games:
   Space: [Fulmen]
 excused: [Mass]
 lean: destroyer
-leanWhy: Its swing and ripple strip vessels; since 2026-12-04 its Mass verb (Heavy Hole) pulls prisms, but its Mass game is still excused.
+leanWhy: Its swing and ripple strip vessels; since 2026-12-04 its Mass verb (Heavy Hole) pulls prisms, but its Mass game
+  is still excused.
 combos:
 - name: The slingshot
   t: [5, 15]
   is: Lay the pair, warp between it, leave fast, and the collapse hits everyone near.
   chain:
-  - [Space, Press both triggers and warp between the pair]
+  - - Space
+    - Press both triggers and warp between the pair
   - - Time
     - The swing warps your clock and its speed stays with you
-  - [Mass, The heavy hole swallows prisms on the way]
+  - - Mass
+    - The heavy hole swallows prisms on the way
   - - Charge
     - 'The hole collapses: a ripple strips rivals'
   drivers: [joy, mastery, rival]
@@ -106,8 +109,8 @@ combos:
 - in: x
   name: The swim
   t: [4, 20]
-  src: 'Proposed 2026-12-05 from the swimming strokes (56c474a4b) and Both pull shipping by default (768418174), STOAT.md
-    section 1'
+  src: Proposed 2026-12-05 from the swimming strokes (56c474a4b) and Both pull shipping by default (768418174), STOAT.md
+    section 1
   is: Stroke left, right, left, right through a crowd of rivals, so every hole you leave behind collapses on someone.
   chain:
   - - Space
@@ -188,3 +191,18 @@ combos:
     done: The bolt branches at least once and burns rival prisms.
     sight: OPAL
 doc: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md
+reworks:
+- id: rw-stoat-xjdn21
+  title: Change the name to reflect the new ability direction
+  stage: building
+  why: This ability should reflect the real life stoat's attack
+  by: Garrett
+  at: '2026-12-09'
+  changes:
+    Charge:
+      ability: Neck Bite
+  ref: bd11agte1tl00mxjdn21
+  build:
+    s: queued
+    by: Garrett
+    at: '2026-12-09'

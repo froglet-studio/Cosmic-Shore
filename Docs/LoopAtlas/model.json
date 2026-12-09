@@ -895,6 +895,11 @@
      "on": "n",
      "q": "Since 2026-12-05 a person's Stoat steers its swing twice as fast to lift it out of its plane and aim the exit, and a fast flick turns up to twice as far; the AI's turn is unchanged (cb8a1c7ac, STOAT.md). The rungs a person signs off as fun are flown with a lever the AI on the same rungs does not have, so step 3's I1-I4 times can drift from what a person feels.",
      "fill": "Leave the AI's turn as it is (the AI complexity rule) unless the gene search finds an out-of-plane exit that is roughly as effective as the flat throw; only then give The slingshot gene a swingSteer dial. Until then, note on the Stoat's ladder sign-off that the person flew with swing steer and the AI without."
+    },
+    {
+     "on": "np",
+     "q": "Since 2026-12-09 every Charge game (22) and every Mass and Space game (37) seeds the same wildlife at every rung, and I4 only pins that roster to the game's element (abeea7eba, 6e364f2c6). Fauna of the game's element was I4's own demand; now a pilot meets the same eleven seeded and twenty live from I1, so the step from I3 to I4 can shrink to a change of colour.",
+     "fill": "Give I4 a wildlife step of its own in the shared tables (charge_wildlife.json, mass_space_wildlife.json): more live at once and the heavier species (Shark, Clawfish) only at I4, then read the I3-to-I4 gap with the fixed AI as the hole above asks."
     }
    ],
    "src": [
@@ -946,7 +951,7 @@
    "repsOf": "races per arcade run",
    "now": {
     "s": "built",
-    "note": "Every vessel but the Jewel Wasp and the Starling has one. AI drives trained for ten hulls, model only, editor check pending."
+    "note": "Every vessel but the Jewel Wasp and the Starling has one. AI drives trained for ten hulls, model only, editor check pending. Since 2026-12-08 every switch-gate Time game seats its pilots on a ring behind the first switch, each aimed through its mouth (43b078d5a): the worst seat was 28 to 91 degrees off the first switch and is now 2 to 33, and no seat misses it; Thornline, Skein and Regatta keep their own starts."
    },
    "plan": {
     "note": "Trains for Regatta. The arena balances mobility."
@@ -1003,7 +1008,7 @@
    "repsOf": "matches per arcade run",
    "now": {
     "s": "built",
-    "note": "Every vessel but the Starling has one. Two have an AI trained on it (Swordfish's Riposte, 2026-11-25; Meerkat's Sentry, 2026-12-03) and none is signed off."
+    "note": "Every vessel but the Starling has one. Two have an AI trained on it (Swordfish's Riposte, 2026-11-25; Meerkat's Sentry, 2026-12-03) and none is signed off. Since 2026-12-09 22 Charge games share one wildlife standard (Garrett: two defensive opponents still finish): ten species, eleven seeded and twenty live, led by the Ray, and every fifth creature kill pays one signature hit, so a hit on a pilot stays worth clearly more (abeea7eba)."
    },
    "plan": {
     "note": "Trains for Broadside. The arena balances pvp: petals taken."
@@ -1012,13 +1017,19 @@
     "Docs/ELEMENTAL_ECONOMY.md",
     "Docs/ElementalAbilitySystem/SILENCE.md",
     "Docs/ElementalLoop/GAME_KIT_ROSTER.md",
-    "Assets/_Scripts/Controller/Arcade/SENTRY.md"
+    "Assets/_Scripts/Controller/Arcade/SENTRY.md",
+    "Tools/Build/charge_wildlife.json"
    ],
    "holes": [
     {
      "on": "n",
      "q": "A Charge round is meant to run 60 to 180 s, but Sentry's zap target of 40 took the trained Legendary wardens 102 to 212 s in mirror matches (median about 154 s, 3 of 8 still short at 240 s), and Easy and Medium never reached it in 240 s, so a match against a lower AI runs long whatever the person does (SENTRY.md, AI step 3, 2026-12-03).",
      "fill": "Set the target from the trained wardens, about 24 zaps, after one match with a person in the lobby, and read every Charge card's end count the same way once its AI is trained."
+    },
+    {
+     "on": "np",
+     "q": "Joust and Broadside are outside the 2026-12-09 wildlife standard (charge_wildlife.json 'not_covered'), so they are the two Charge cards where two defensive pilots can still stall a match with nothing to score.",
+     "fill": "Joust first: move its joust count from the client report to the server, then give it the standard; Broadside takes it once the arena's balance pass decides whether creatures may pay there."
     }
    ]
   },
@@ -1063,7 +1074,7 @@
    "repsOf": "broods to win with three teams",
    "now": {
     "s": "part",
-    "note": "The category exists, and the volume books (made, removed, lost per pilot) are on Brood Rush's scoreboard. Most vessels still have separate Mass and Space cards with their old rules."
+    "note": "The category exists, and the volume books (made, removed, lost per pilot) are on Brood Rush's scoreboard. Most vessels still have separate Mass and Space cards with their old rules. Since 2026-12-09 seven build games (Tapestry, Windrow, Starweave, Palisade, Honeycomb, Warren, Reefbuild) rank on the books, counted inside the nucleus only, and 37 Mass and Space games share a wildlife standard led by the Ray (6e364f2c6; Garrett: nucleus only everywhere, only team mass counts)."
    },
    "plan": {
     "note": "Each vessel's Mass and Space games become one Mass-Space game: Brood Rush's rule in an environment built for that vessel. Up to 9 vessels, 3 a team. Dolphin first, then Scarab."
@@ -1071,7 +1082,7 @@
    "holes": [
     {
      "on": "n",
-     "q": "Only the category has landed. The per-vessel merge has not started: the board still shows Mass and Space as two games each."
+     "q": "Only the category has landed. The per-vessel merge has not started: the board still shows Mass and Space as two games each. 2026-12-09: the scoring half has started (seven build games on the nucleus books), the card merge has not."
     },
     {
      "on": "np",
@@ -1082,11 +1093,17 @@
      "on": "np",
      "q": "The Stoat's Mass game is excused because its Mass verb touched no mass. Since 2026-12-04 Mass is Heavy Hole, the swing hole's pull on prisms (x1 to x3, feeding Space 5 Accretion; 8c440f631), so the reason is gone and the Stoat has no Mass-Space game, only Fulmen as its Space game.",
      "fill": "Lift the excuse and make Fulmen the Stoat's Mass-Space game: a heavy hole that swallows rival volume is a raid, and Accretion turns what it swallows into ripple reach, so making and removing are already one pair on this hull."
+    },
+    {
+     "on": "np",
+     "q": "Twenty Mass games (Rampage, Cleave, Salvo, Wrecking Ball, Sirocco, Fulmen, Riptide, Longshot and twelve more) still score neutral mass broken, which Garrett ruled out on 2026-12-09: neutral mass broken in the nucleus does not score, because the elemental games train for the arena and only Party games break its rules. Until they move, a pilot learns in them the one habit Brood Rush does not pay for.",
+     "fill": "Make each a nucleus steal-or-build game on team mass, keep its neutral field as cover and stealable stock, give each race a volume target, and take them off the pending list one card at a time (Tools/Build/mass_space_books.json 'pending', 6e364f2c6)."
     }
    ],
    "src": [
     "Docs/ArcadeRestructure/PLAN.md",
-    "Docs/MassAndSpaceGames/PLAN.md"
+    "Docs/MassAndSpaceGames/PLAN.md",
+    "Tools/Build/mass_space_books.json"
    ]
   },
   {
@@ -2402,7 +2419,7 @@
    },
    "prop": {
     "s": "change",
-    "note": "A crew vessel's empty seat is the invite: 'fly the kite on my Wrasse'."
+    "note": "A crew vessel's empty seat is the invite: 'fly the kite on my Wrasse'. Since 2026-12-08 the Arcade configure window shows the picked hull with a face on each seat and lets a friend pick one, checked by the server (Rev 170 B, e70c69715), but only the Orca lists its seats (SO_Vessel.CrewSeats). Put an Invite on every empty seat face and give the Wrasse, Goby and Honeyguide their seat lists, so the seat card is where a party starts, and count a seat picked by a friend as the party-up measure the hole below asks for."
    },
    "holes": [
     {
@@ -9543,7 +9560,28 @@
      }
     }
    ],
-   "doc": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md"
+   "doc": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md",
+   "reworks": [
+    {
+     "id": "rw-stoat-xjdn21",
+     "title": "Change the name to reflect the new ability direction",
+     "stage": "building",
+     "why": "This ability should reflect the real life stoat's attack",
+     "by": "Garrett",
+     "at": "2026-12-09",
+     "changes": {
+      "Charge": {
+       "ability": "Neck Bite"
+      }
+     },
+     "ref": "bd11agte1tl00mxjdn21",
+     "build": {
+      "s": "queued",
+      "by": "Garrett",
+      "at": "2026-12-09"
+     }
+    }
+   ]
   },
   "Swordfish": {
    "label": "Swordfish",
