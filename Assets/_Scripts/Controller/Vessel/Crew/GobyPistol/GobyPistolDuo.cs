@@ -2087,7 +2087,8 @@ namespace CosmicShore.Gameplay
                 if (_tail) _tailRest = _tail.localRotation;
                 return;
             }
-            _bodyMat = Lit(new Color32(255, 138, 61, 255), new Color32(90, 34, 5, 255), 0.45f);
+            _bodyMat = Lit(ColorTrace.Retrace(ColorTrace.World, new Color32(255, 138, 61, 255)),
+                           ColorTrace.Retrace(ColorTrace.World, new Color32(90, 34, 5, 255)), 0.45f);
             _bodyGo = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             _bodyGo.name = "Pistol";
             if (_bodyGo.TryGetComponent(out Collider col)) Destroy(col);
