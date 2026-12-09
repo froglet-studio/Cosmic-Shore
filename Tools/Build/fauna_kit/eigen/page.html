@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eigenfauna</title>
+<meta name="claude:search" content="An interactive 3D explorer of eigenfauna: the principal body plans of a game's glowing wire sea creatures, found by PCA over their skeletons. Dial in new creatures, rebuild the shark, the brittlestar and seventy-nine others from a few numbers, and browse twenty-four new lawful creatures grown from the eigenfauna. Deep-sea night palette with glowing cyan wire bodies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a research plate from the deep: calm, exact, a little awed
+   IDEA a specimen tank in the HyperSea, with the eigenfauna as its dials
+   PICTURE the live creature in 3D, glowing wire round a crystal, swaying, turning slowly
+   COLOUR one night palette in both themes: abyss #060b14, wire cyan #5fe3ff, plus teal and violet for rings, coral for danger
+   TYPE Literata display + Literata text
+   LAYOUT laptop: tank left two thirds, dials right; then the eight eigenfauna, the newborns, the numbers, what next. Phone: stacked */
+:root{color-scheme:dark;--bg:#060b14;--deep:#0b1424;--ink:#e6eef7;--muted:#93a3b8;--line:#1d2a3d;--cy:#5fe3ff;--te:#3ff0b4;--vi:#b48cff;--co:#ff6b7d;--neg:#ff6b7d;--pos:#5fe3ff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 10px;font-weight:600;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px;font-weight:600}
+p,.lede{max-width:70ch}
+.lede{font-size:17px;margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}
+.tank{position:relative;aspect-ratio:4/3;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,#10213a 0%,#060b14 70%);touch-action:none;cursor:grab}
+.tank canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.tag{position:absolute;left:12px;top:10px;font-size:14px;color:var(--muted);pointer-events:none}
+.tag b{color:var(--ink);font-size:20px;display:block}
+.panel{background:var(--deep);border:1px solid var(--line);padding:16px}
+.grp{margin:0 0 14px}.grp:last-child{margin:0}
+.lab{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);margin:0 0 4px}
+.lab output{color:var(--ink);font-variant-numeric:tabular-nums}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn,select{font:inherit;font-size:15px;min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--cy);box-shadow:inset 0 0 0 1px var(--cy);font-weight:600}
+select{width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+input[type=range]{width:100%;height:30px;accent-color:var(--cy);margin:0}
+.dial{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px}
+.dial output{text-align:right;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.read{font-size:15px;margin:8px 0 0}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.card{border:1px solid var(--line);background:var(--deep);padding:10px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.card:hover{border-color:var(--muted)}
+.card canvas{width:100%;aspect-ratio:3/2;display:block}
+.card small{color:var(--muted);font-size:13px;display:block}
+.born{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:16px}
+.born .card canvas{aspect-ratio:1/1}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+.small{font-size:14px;color:var(--muted)}
+.dirs article{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+@media(max-width:900px){.top,.two{grid-template-columns:minmax(0,1fr)}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.born{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Eigenfauna: the HyperSea's creatures from a few numbers</h1>
+<p class="lede">Every creature in Cosmic Shore's fauna kit, the shipped shark and brittlestar and seventy-nine grown ones, read as a skeleton: a trunk behind the crystal and rings of limbs round it. PCA over those skeletons gives the eigenfauna. With its symmetry, eight of them rebuild any creature's limbs to within 6.5% of its size, twelve to 4.2%, and every point between them is a new body the kit's own laws can judge.</p>
+<div class="top">
+  <div><div class="tank" id="tank"><div class="tag" id="tag"></div></div><p class="small" id="cap" style="margin:8px 0 0">Drag to turn it. Glowing wire: the creature. Faint lines: the original it was rebuilt from.</p></div>
+  <div class="panel">
+    <div class="grp"><div class="lab">Show</div><div class="seg" id="mode"></div></div>
+    <div class="grp" id="gFauna"><div class="lab"><label for="pick">Creature from the kit</label></div><select id="pick"></select>
+      <div class="lab" style="margin-top:10px"><label for="kK">Eigenfauna kept</label><output id="kKo"></output></div><input type="range" id="kK" min="0" max="20" value="12"></div>
+    <div class="grp" id="gDials"></div>
+    <div class="grp"><div class="lab">Repeats round its axis</div><div class="seg" id="sym"></div></div>
+    <div class="grp row"><button class="btn" id="rnd">Draw a new one</button><button class="btn" id="zero">The average creature</button></div>
+    <p class="read" id="rd"></p>
+  </div>
+</div>
+</div></header>
+<hr>
+<section class="band"><div class="wrap">
+<h2>The eight eigenfauna</h2>
+<p class="lede">Each is a direction of change around the average creature, seen from the side with the crystal on the right and the body trailing left. Coral is two standard deviations one way, cyan the other. PCA only gives the shapes; the names are ours, and loose after the fourth. Click one to swing it in the tank.</p>
+<div class="modes" id="modes"></div>
+</div></section>
+<hr>
+<section class="band"><div class="wrap">
+<h2>Twenty-four newborns</h2>
+<p class="lede">Drawn at random from the eigenfauna, decoded to specs and kept only if they pass every celestial law, stay under the 5,072-vertex mesh bar and stand at least 0.41 in outline from every grown creature and every newborn before them, the bar the kit sets for a new species. <span id="bornStat"></span> Click one to put it in the tank.</p>
+<div class="born" id="born"></div>
+</div></section>
+<hr>
+<section class="band"><div class="wrap two">
+<div>
+<h2>How well a few numbers rebuild</h2>
+<table id="tab"></table>
+<p class="small">Limb points of all 81 creatures, root mean square, as a share of each creature's size. The vector has 84 numbers: size, trunk length, lead and girth, then four ring slots of present, copies, six (radius, z) points, swirl, phase, girths, membrane and branching.</p>
+</div>
+<div class="dirs">
+<h2>What this is and is not</h2>
+<p>Skeletons give correspondence that outlines could not: slot one is a creature's biggest ring of limbs whatever the creature. The shipped bodies were turned so their axis of most repetition runs along the travel axis, as the laws ask; the brittlestar's five arms now face forward round the crystal. Clawfish, quadfish, tadpole and worm are meshes with no measured limbs, so they are not in yet.</p>
+<article><h3>Next</h3><p>Ride the newborns in the Fauna Possession Lab; give each its four element forms; let a person name the ones that are creatures. Then breed instead of draw: pick two you like and walk the line between their codes.</p></article>
+<article><h3>Honest limits</h3><p>Outlines were checked against grown creatures, not vessels: the hull models were not loaded here. Ring slots are sorted by size, so two rings of nearly equal size can swap between creatures and blur a mode.</p></article>
+</div>
+</div></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/*DATA*/
+{
+const D = EF, $ = (id) => document.getElementById(id), KEYS = D.keys, PTS = 6, SL = 4, NSL = (KEYS.length - 4) / SL;
+const NAMES = ['Swept back or flung out', 'Third ring trailing or gone', 'Wide and short or long', 'Second ring leads or trails', 'First ring forward or back', 'Narrow or splayed second ring', 'Mode 7', 'Mode 8'];
+const KD = 8;
+const COL = { core: 0x5fe3ff, r0: 0x3ff0b4, r1: 0x5fe3ff, r2: 0xb48cff, r3: 0x8fb6ff, web: 0x3ff0b4, danger: 0xff6b7d, health: 0xe6eef7 };
+
+/* ---------- decode a body-plan vector to a skeleton (the geometry of eigenfauna.py decode_spec, without prisms) */
+function vecOf(w) { const x = D.mean.slice(); for (let k = 0; k < w.length; k++) if (w[k]) for (let i = 0; i < x.length; i++) x[i] += D.scale[i] * w[k] * D.modes[k][i]; return x; }
+const clip = (v, a, b) => Math.max(a, Math.min(b, v));
+const polar = (r, a, z) => [r * Math.cos(a), r * Math.sin(a), z];
+function skeleton(x, Nf) {
+  const L = clip(Math.exp(x[0]), 18, 90), trunk = clip(x[1], 0.3, 1) * L, cg = clip(x[3], 0.6, 1.8), limbs = [], webs = [];
+  const slots = [];
+  for (let s = 0; s < SL; s++) {
+    const o = 4 + s * NSL, d = {}; KEYS.slice(o, o + NSL).forEach((k, i) => (d[k.split('.')[1]] = x[o + i]));
+    d.prof = []; for (let i = 0; i < PTS; i++) d.prof.push([d['r' + i], d['z' + i]]);
+    if (d.present > 0.5 && d.count > 1.2) slots.push({ s, ...d });
+  }
+  if (!slots.length) return { limbs, webs, L, sym: 0 };
+  const N = clip(Nf || Math.round(slots[0].count), 2, 6), coreEnd = -0.62 * trunk, floorZ = -trunk + 3;
+  limbs.push({ n: 'Core', p: [[0, 0, -1.6], [0, 0, coreEnd * 0.35], [0, 0, coreEnd * 0.7], [0, 0, coreEnd]], g: [cg, cg * 0.35], c: COL.core });
+  const rings = [];
+  slots.forEach((d, si) => {
+    const n = clip(N * Math.max(1, Math.round(d.count / N)), N, 12), prof = d.prof.map(([r, z]) => { r = clip(r * L, 0, 0.9 * L); z = clip(Math.min(z * L, -1.6 - 0.12 * r), floorZ, 0); return [r, z]; });
+    const par = d.branch > 0.5 ? rings.find((r) => r.n === n) : null, g0 = clip(d.g_root, 0.15, 1.2), g1 = clip(d.g_tip, 0.05, g0 / 2.5);
+    const ph = (90 + clip(d.phase, 0, 1) * 360 / n) * Math.PI / 180, sw = clip(d.swirl, 0, Math.PI), names = [], col = COL['r' + si];
+    for (let k = 0; k < n; k++) {
+      const a = ph + 2 * Math.PI * k / n, p = prof.map(([r, z], i) => polar(r, a + sw * i / (PTS - 1), z));
+      if (par) { const q = par.limbs[k].p, t = 0.75 * (q.length - 1), i0 = Math.floor(t), f = t - i0, b = q[Math.min(q.length - 1, i0 + 1)]; p[0] = q[i0].map((v, j) => v + f * (b[j] - v)); }
+      else p[0] = polar(Math.min(1, prof[0][0]), a, clip(p[0][2], coreEnd, -1.6));
+      const lb = { n: 'R' + si + '_' + k, p, g: [g0, g1], c: col }; limbs.push(lb); names.push(lb);
+      if (d.membrane > 0.5 && !par) {
+        const e = [p[0]]; for (let i = 1; i < PTS; i++) e.push(polar(prof[i][0] * (1 - 0.25 * i / (PTS - 1)), a + sw * i / (PTS - 1) + 0.18 * (2 * Math.PI / n) * i / (PTS - 1), Math.max(floorZ, prof[i][1] - 0.12 * L * i / (PTS - 1))));
+        const eb = { n: lb.n + 'e', p: e, g: [g0 * 0.6, g1], c: col }; limbs.push(eb); webs.push([lb, eb]);
+      }
+    }
+    rings.push({ n, limbs: names });
+  });
+  limbs.push({ n: 'Tail', p: [[0, 0, coreEnd], [0, 0, (coreEnd - trunk) / 2], [0, 0, -trunk]], g: [0.3, 0.08], c: COL.core });
+  return { limbs, webs, L, sym: N, prisms: [{ at: [0, 0, -trunk - 3], size: [0.5, 0.5, 6], axis: [0, 0, 1], kind: 'danger' }] };
+}
+function fromData(b) { // a creature as exported (original corpus limbs or a lawful newborn)
+  const byN = {}, limbs = b.limbs.map((l) => (byN[l.n] = { n: l.n, p: l.p, g: Array.isArray(l.g) ? l.g : [l.g, l.g * 0.4], c: COL.r0 }));
+  limbs.forEach((l) => { if (l.p.every((q) => Math.hypot(q[0], q[1]) < 0.5)) l.c = COL.core; });
+  return { limbs, webs: (b.webs || []).map(([a, c]) => [byN[a], byN[c]]).filter((w) => w[0] && w[1]), prisms: b.prisms || [], sym: b.sym };
+}
+
+/* ---------- three.js tank */
+const tank = $('tank'), R = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); tank.appendChild(R.domElement);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 4 / 3, 1, 2000), root = new THREE.Group(), ghost = new THREE.Group();
+scene.add(root); scene.add(ghost); scene.fog = new THREE.FogExp2(0x060b14, 0.004);
+const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(1.78), new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.9 }));
+const glow = new THREE.Mesh(new THREE.SphereGeometry(3.2, 16, 12), new THREE.MeshBasicMaterial({ color: 0x5fe3ff, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false }));
+let view = { yaw: -0.9, pitch: 0.35, dist: 120, drag: null, spin: true, swingK: -1, swingT: 0 };
+function curvePts(p, n) { const c = new THREE.CatmullRomCurve3(p.map((q) => new THREE.Vector3(...q))); return { c, pts: c.getSpacedPoints(n) }; }
+const SEG = 28, SIDES = 6;
+let live = [];
+function tube(l) {
+  const { c, pts } = curvePts(l.p, SEG), fr = c.computeFrenetFrames(SEG, false), pos = new Float32Array((SEG + 1) * SIDES * 3), base = [], idx = [];
+  for (let i = 0; i <= SEG; i++) {
+    const u = i / SEG, r = 0.45 * (l.g[0] + (l.g[1] - l.g[0]) * u);
+    for (let j = 0; j < SIDES; j++) {
+      const a = 2 * Math.PI * j / SIDES, n = fr.normals[i].clone().multiplyScalar(Math.cos(a)).add(fr.binormals[i].clone().multiplyScalar(Math.sin(a)));
+      const v = pts[i].clone().add(n.multiplyScalar(r)); base.push(v.x, v.y, v.z, u);
+      if (i < SEG) { const A = i * SIDES + j, B = i * SIDES + (j + 1) % SIDES; idx.push(A, B, A + SIDES, B, B + SIDES, A + SIDES); }
+    }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(idx);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: l.c, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }));
+  const lg = new THREE.BufferGeometry().setFromPoints(pts), line = new THREE.Line(lg, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending }));
+  const r0 = Math.hypot(l.p[0][0], l.p[0][1]), dir = r0 > 0.5 ? [l.p[l.p.length - 1][0], l.p[l.p.length - 1][1]] : [1, 0], dl = Math.hypot(...dir) || 1;
+  return { mesh: m, line, base, pts: pts.map((v) => [v.x, v.y, v.z]), dir: [dir[0] / dl, dir[1] / dl], ph: Math.random() * 6, amp: r0 > 0.5 ? 1.6 : 0.8 };
+}
+function web(a, b) {
+  const A = curvePts(a.p, SEG).pts, B = curvePts(b.p, SEG).pts, pos = [], idx = [];
+  for (let i = 0; i <= SEG; i++) { pos.push(A[i].x, A[i].y, A[i].z, B[i].x, B[i].y, B[i].z); if (i < SEG) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+  return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: COL.web, transparent: true, opacity: 0.13, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
+}
+function prism(p) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(p.size[0], p.size[1], p.size[2]), new THREE.MeshBasicMaterial({ color: p.kind === 'danger' ? COL.danger : COL.health, wireframe: true, transparent: true, opacity: 0.9 }));
+  m.position.set(...p.at); const ax = new THREE.Vector3(...p.axis).normalize(); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), ax); return m;
+}
+function clear(g) { while (g.children.length) { const c = g.children.pop(); c.geometry && c.geometry.dispose(); c.material && c.material.dispose(); } }
+function show(body, orig) {
+  clear(root); clear(ghost); live = [];
+  root.add(crystal); root.add(glow);
+  body.limbs.forEach((l) => { const t = tube(l); live.push(t); root.add(t.mesh); root.add(t.line); });
+  body.webs.forEach(([a, b]) => root.add(web(a, b)));
+  (body.prisms || []).forEach((p) => root.add(prism(p)));
+  if (orig) orig.limbs.forEach((l) => { const g = new THREE.BufferGeometry().setFromPoints(curvePts(l.p, 20).pts); ghost.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x93a3b8, transparent: true, opacity: 0.45 }))); });
+  let ext = 10; body.limbs.concat(orig ? orig.limbs : []).forEach((l) => l.p.forEach((q) => (ext = Math.max(ext, Math.hypot(q[0], q[1]), -q[2] * 0.7))));
+  view.dist = ext * 2.4; view.cz = -ext * 0.45;
+}
+function frame(t) {
+  for (const L of live) {
+    const pos = L.mesh.geometry.attributes.position.array, b = L.base;
+    for (let i = 0, j = 0; i < b.length; i += 4, j += 3) {
+      const u = b[i + 3], s = L.amp * Math.pow(u, 1.3) * Math.sin(t * 1.6 + u * 4.4 + L.ph);
+      pos[j] = b[i] + L.dir[0] * s; pos[j + 1] = b[i + 1] + L.dir[1] * s; pos[j + 2] = b[i + 2];
+    }
+    L.mesh.geometry.attributes.position.needsUpdate = true;
+    const lp = L.line.geometry.attributes.position.array;
+    for (let i = 0; i < L.pts.length; i++) { const u = i / (L.pts.length - 1), s = L.amp * Math.pow(u, 1.3) * Math.sin(t * 1.6 + u * 4.4 + L.ph); lp[i * 3] = L.pts[i][0] + L.dir[0] * s; lp[i * 3 + 1] = L.pts[i][1] + L.dir[1] * s; }
+    L.line.geometry.attributes.position.needsUpdate = true;
+  }
+  crystal.rotation.y = t * 0.7; crystal.rotation.x = t * 0.3;
+}
+function resize() { const r = tank.getBoundingClientRect(); R.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(tank);
+tank.addEventListener('pointerdown', (e) => { view.drag = [e.clientX, e.clientY, view.yaw, view.pitch]; view.spin = false; tank.setPointerCapture(e.pointerId); });
+tank.addEventListener('pointermove', (e) => { if (!view.drag) return; view.yaw = view.drag[2] - (e.clientX - view.drag[0]) * 0.008; view.pitch = clip(view.drag[3] + (e.clientY - view.drag[1]) * 0.006, -1.3, 1.3); });
+tank.addEventListener('pointerup', () => (view.drag = null));
+
+/* ---------- state and controls */
+const st = { N: 0, mode: 'fauna', pick: D.corpus.findIndex((c) => c.name === 'Shark'), K: 12, w: new Array(KD).fill(0), born: 0 };
+const MODES = { fauna: 'Rebuild a creature', dials: 'Dial one in', born: 'A newborn' };
+$('mode').innerHTML = Object.entries(MODES).map(([k, v]) => '<button type="button" data-k="' + k + '">' + v + '</button>').join('');
+$('mode').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.mode = b.dataset.k; render(); } });
+const order = D.corpus.map((c, i) => i).sort((a, b) => (D.corpus[b].shipped - D.corpus[a].shipped) || D.corpus[a].name.localeCompare(D.corpus[b].name));
+$('pick').innerHTML = order.map((i) => '<option value="' + i + '">' + D.corpus[i].name + (D.corpus[i].shipped ? ' (shipped)' : '') + '</option>').join('');
+$('pick').addEventListener('change', (e) => { st.pick = +e.target.value; render(); });
+$('kK').addEventListener('input', (e) => { st.K = +e.target.value; render(); });
+$('gDials').innerHTML = '<div class="lab">Eigenfauna dials</div>' + NAMES.map((n, k) => '<div class="dial"><label for="d' + k + '">' + (k + 1) + '. ' + n.split(' or ')[0] + '</label><input type="range" id="d' + k + '" min="-250" max="250" value="0"><output id="o' + k + '"></output></div>').join('');
+for (let k = 0; k < KD; k++) $('d' + k).addEventListener('input', (e) => { st.w[k] = +e.target.value / 100 * D.sd[k]; st.mode = 'dials'; render(); });
+$('sym').innerHTML = ['auto', 2, 3, 4, 5, 6].map((n) => '<button type="button" data-k="' + n + '">' + (n === 'auto' ? 'From the dials' : n) + '</button>').join('');
+$('sym').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st.N = b.dataset.k === 'auto' ? 0 : +b.dataset.k; st.mode = 'dials'; render(); });
+const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+$('rnd').addEventListener('click', () => { st.w = st.w.map((_, k) => gauss() * D.sd[k]); st.mode = 'dials'; render(); });
+$('zero').addEventListener('click', () => { st.w = new Array(KD).fill(0); st.mode = 'dials'; render(); });
+function nearest(x) { let b = 0, bd = 1e9; D.corpus.forEach((c, i) => { let d = 0; for (let k = 0; k < KD; k++) d += ((c.code[k] - x[k]) / D.sd[k]) ** 2; if (d < bd) { bd = d; b = i; } }); return D.corpus[b].name; }
+function render() {
+  document.querySelectorAll('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === st.mode));
+  $('gFauna').style.display = st.mode === 'fauna' ? '' : 'none';
+  document.querySelectorAll('#sym button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === 'auto' ? !st.N : +b.dataset.k === st.N)));
+  $('pick').value = st.pick; $('kK').value = st.K; $('kKo').textContent = st.K + ' of 20';
+  if (st.mode === 'fauna') st.w = D.corpus[st.pick].code.slice(0, KD);
+  for (let k = 0; k < KD; k++) { const z = st.w[k] / D.sd[k]; $('d' + k).value = Math.round(z * 100); $('o' + k).textContent = (z >= 0 ? '+' : '') + z.toFixed(1); }
+  let body, orig = null, name, note;
+  if (st.mode === 'fauna') {
+    const c = D.corpus[st.pick]; orig = fromData(c); body = skeleton(vecOf(c.code.slice(0, st.K)), c.n0);
+    name = c.name; note = 'Rebuilt from its symmetry and ' + st.K + ' eigenfauna numbers, over its true limbs. ' + (c.shipped ? 'Shipped body, turned so its axis of repetition is the travel axis.' : 'Grown body, symmetry ' + c.sym + '.');
+  } else if (st.mode === 'dials') {
+    body = skeleton(vecOf(st.w), st.N); name = 'Dialled'; note = 'Symmetry ' + body.sym + ', ' + body.limbs.length + ' limbs. Nearest creature in the kit: ' + nearest(st.w) + '. Not yet judged by the laws: the newborns are.';
+  } else {
+    const b = D.born[st.born]; body = fromData(b); name = b.name;
+    note = 'Lawful: passes every celestial law, ' + b.verts.toLocaleString() + ' mesh vertices, outline ' + b.dist.toFixed(2) + ' from its nearest body (' + b.near + '). Its skeleton is closest to the ' + b.plan + '.';
+    st.w = b.code.slice(0, KD);
+    for (let k = 0; k < KD; k++) { const z = st.w[k] / D.sd[k]; $('d' + k).value = Math.round(z * 100); $('o' + k).textContent = (z >= 0 ? '+' : '') + z.toFixed(1); }
+  }
+  view.swingK = -1;
+  show(body, orig);
+  $('tag').innerHTML = '<b></b><span></span>'; $('tag').querySelector('b').textContent = name; $('tag').querySelector('span').textContent = body.sym ? 'repeats ' + body.sym + ' times round its axis' : '';
+  $('rd').textContent = note;
+}
+
+/* ---------- mode cards and newborn cards (side view: z across, radius up) */
+function side(cv, bodies, cols, scale) {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cv.width = r.width * dpr; cv.height = r.height * dpr;
+  const g = cv.getContext('2d'); g.fillStyle = '#0b1424'; g.fillRect(0, 0, cv.width, cv.height);
+  let ext = 10; bodies.forEach((b) => b.limbs.forEach((l) => l.p.forEach((q) => (ext = Math.max(ext, Math.abs(q[0]), -q[2] * 0.55)))));
+  const s = Math.min(cv.width / (2.1 * ext), cv.height / (2.3 * ext)) * (scale || 1), ox = cv.width * 0.72, oy = cv.height / 2;
+  bodies.forEach((b, bi) => {
+    g.strokeStyle = cols[bi]; g.globalAlpha = 0.9;
+    b.limbs.forEach((l) => { const pts = curvePts(l.p, 16).pts; g.lineWidth = Math.max(1, l.g[0] * 1.6) * dpr; g.beginPath(); pts.forEach((v, i) => (i ? g.lineTo(ox + v.z * s, oy - v.x * s) : g.moveTo(ox + v.z * s, oy - v.x * s))); g.stroke(); });
+  });
+  g.globalAlpha = 1; g.fillStyle = '#ffffff'; g.beginPath(); g.arc(ox, oy, 2.5 * dpr, 0, 7); g.fill();
+}
+$('modes').innerHTML = NAMES.map((n, k) => '<button type="button" class="card" data-k="' + k + '"><canvas id="mc' + k + '"></canvas><h3>' + (k + 1) + '. ' + n + '</h3><small>' + (D.var[k] * 100).toFixed(1) + '% of the variety</small></button>').join('');
+$('modes').addEventListener('click', (e) => { const b = e.target.closest('.card'); if (!b) return; st.mode = 'dials'; st.w = new Array(KD).fill(0); view.swingK = +b.dataset.k; view.swingT = 0; render(); view.swingK = +b.dataset.k; tank.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+function drawModes() { for (let k = 0; k < KD; k++) { const w = (s) => { const a = new Array(KD).fill(0); a[k] = s * D.sd[k]; return skeleton(vecOf(a)); }; side($('mc' + k), [w(-2), w(2)], ['#ff6b7d', '#5fe3ff']); } }
+$('born').innerHTML = D.born.map((b, i) => '<button type="button" class="card" data-i="' + i + '"><canvas id="bc' + i + '"></canvas><h3>' + b.name + '</h3><small>' + b.sym + '-fold, nearest ' + b.near + ' at ' + b.dist.toFixed(2) + '</small></button>').join('');
+$('born').addEventListener('click', (e) => { const b = e.target.closest('.card'); if (!b) return; st.mode = 'born'; st.born = +b.dataset.i; render(); tank.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+function drawBorn() { D.born.forEach((b, i) => side($('bc' + i), [fromData(b)], ['#5fe3ff'], 1.15)); }
+$('bornStat').textContent = 'It took ' + D.born_tries + ' draws: ' + Object.entries(D.why_not).map(([k, v]) => v + ' turned away by the ' + (k === 'outline' ? 'outline bar' : k === 'mesh' ? 'mesh bar' : k)).join(', ') + '.';
+$('tab').innerHTML = '<tr><th>Eigenfauna kept</th><th>Limb points off</th><th>Variety held</th></tr>' + EF_ERR.map(([k, e]) => '<tr><td>' + k + '</td><td>' + e + '%</td><td>' + (k ? (D.var.slice(0, k).reduce((a, b) => a + b, 0) * 100).toFixed(0) + '%' : '0%') + '</td></tr>').join('');
+
+/* ---------- loop */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+let t0 = performance.now(), vis = true;
+new IntersectionObserver((es) => es.forEach((e) => (vis = e.isIntersecting))).observe(tank);
+function tick(now) {
+  const t = (now - t0) / 1000;
+  if (view.swingK >= 0) { view.swingT += 0.016; const a = new Array(KD).fill(0); a[view.swingK] = 2.2 * D.sd[view.swingK] * Math.sin(view.swingT * 1.8); if (Math.floor(view.swingT * 20) !== Math.floor((view.swingT - 0.016) * 20)) show(skeleton(vecOf(a)), null); if (view.swingT > 7) view.swingK = -1; }
+  if (vis) {
+    if (view.spin && !reduce.matches) view.yaw += 0.003;
+    const cz = view.cz || 0; cam.position.set(Math.sin(view.yaw) * Math.cos(view.pitch) * view.dist, Math.sin(view.pitch) * view.dist, cz + Math.cos(view.yaw) * Math.cos(view.pitch) * view.dist);
+    cam.lookAt(0, 0, cz);
+    frame(reduce.matches ? 0 : t); R.render(scene, cam);
+  }
+  requestAnimationFrame(tick);
+}
+render(); drawModes(); drawBorn();
+new ResizeObserver(() => { drawModes(); drawBorn(); }).observe($('modes'));
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
