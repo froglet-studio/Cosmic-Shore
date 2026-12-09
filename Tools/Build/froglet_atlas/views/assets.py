@@ -108,7 +108,9 @@ def build(ctx):
         look = pv.get(rel) or {}
         facts = [["File", rel], ["Size", f"{p.stat().st_size / 1024:,.0f} KB"]]
         if look.get("tris"):
-            facts.append(["Triangles", f"{look['tris']:,}" + (f" (viewer shows {look['shown']:,})" if look.get("shown") and look["shown"] < look["tris"] else "")])
+            facts.append(["Triangles", f"{look['tris']:,}"])
+        if look.get("slots"):
+            facts.append(["Material slots", ", ".join(look["slots"])])
         extra = {k: look[k] for k in ("img", "mesh") if look.get(k)}
         v.add(aid(rel), "model", short(rel), v.bucket("assets/models", "f/" + fa.slug(folder(rel)), folder(rel)),
               path=rel, x=[f"f:{rel}"], m={"kb": round(p.stat().st_size / 1024)},

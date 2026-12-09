@@ -418,12 +418,17 @@ def write_html(out: Path, html_dir: Path):
         else:
             shutil.rmtree(dst)
     shutil.copytree(out, dst)
-    for old in ("previews", "meshes"):  # bundled below; a stale folder must not be published by mistake
+    for old in ("previews", "meshes", "full"):  # bundled below; a stale folder must not be published by mistake
         shutil.rmtree(html_dir / old, ignore_errors=True)
     n = copy_record_images(out, html_dir)
     if n:
         print(f"copied {n} record pictures and meshes beside {html_dir / 'index.html'}")
     bundle_previews(html_dir)
+    pv = fa.ATLAS / "previews-out"  # the model viewer's full-detail bundles and material catalogue, as built
+    if (pv / "full").exists():
+        shutil.copytree(pv / "full", html_dir / "full")
+    if (pv / "modelmats.json").exists():
+        shutil.copyfile(pv / "modelmats.json", html_dir / "modelmats.json")
     code = fa.ATLAS / "code-out"
     try:  # the vessel workbench (edit a vessel's ability matrix, send reworks): Tools/Build/vessel_rework.py
         sys.path.insert(0, str(HERE.parent))
