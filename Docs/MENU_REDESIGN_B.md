@@ -11908,3 +11908,26 @@ card replicated in matches (`Player.NetTitleCard`), and the finished card as com
 `Docs/Titles/UNITY_API.md`. Shombith, 2026-12-09: "Once everything build unify the threads into this one and show
 each in frogma for my approval or edits": the screen threads report back to the titles thread, which puts every built
 screen beside its board in one round.
+
+### 268.13 Rev 188, tab Profile Cards: the title screens as built, each beside its board (2026-12-09, awaiting approval or edits)
+
+**Asked** (Shombith, 2026-12-09): "Once everything build unify the threads into this one and show each in frogma for my
+approval or edits".
+
+**On the canvas:** tab Profile Cards, "Rev 188 - Built: the title screens beside their boards, for approval or edits";
+copies `Docs/MenuRedesignB/board/R188*.dc.html`, written by `Docs/MenuRedesignB/rounds/r188_built.py`. Every image is
+an offline simulation the screen's thread drew from its generator's numbers (no Unity); copies in
+`/mnt/project-files/` (profile-customise, match-titles, title-scoreboard, titles-seen, home-profile-card).
+- **Compare** (overview): the six screen builds as tiles, rewards and the foundation, and the merge order.
+- **Custom**: PR #2699. Monogram badges (no title glyphs), no theme swatches, card cropped from the board.
+- **Intro**: PR #2701. Plays before Ready (not inside the countdown); row centred.
+- **Score**: PR #2704. Game's own "Jade victory" header, no gap number, count line under your card only, buttons at 974.
+- **Seen**: PR #2705. Friends rows carry the banner, the friend card opens with the title card; faction cards from the
+  chat (picked), no roster, no Profile (Y).
+- **Profile**: PR #2705. Record tab with the card; old page moved to a Stats tab (picked); no Wins / last ten matches
+  (TITLE_DATA keeps only the current run).
+- **Home**: PR #2703 (Rev 187 A). Chevron for the pencil, no family icon.
+- **Rewards**: PR #2700 on #2649. No image: the approved Rev 173 cards with six headers, Live off.
+
+**Merge order once approved:** #2655, then #2699, #2701, #2703, #2704; #2705 after #2699; #2649 then #2700. Nothing
+merges without Shombith's go.

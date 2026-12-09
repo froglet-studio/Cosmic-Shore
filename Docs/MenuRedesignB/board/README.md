@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-09 from canvas version `1796838269-29cf` of **Frogma v2**: Rev 51 to Rev 186, 436 boards on 22 tabs. The canvas opens on the tab `profile-cards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-09 from canvas version `1796842361-3f56` of **Frogma v2**: Rev 51 to Rev 188, 449 boards on 23 tabs. The canvas opens on the tab `profile-cards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -666,6 +666,17 @@ Copied on 2026-12-09 from canvas version `1796838269-29cf` of **Frogma v2**: Rev
 
 ### Tab: Profile Cards  (`profile-cards`)
 
+#### Rev 188 - Built: the title screens beside their boards, for approval or edits
+
+- [`R188Compare.dc.html`](R188Compare.dc.html) - Rev 188 - Overview: all seven builds, their PRs and the merge order
+- [`R188Custom.dc.html`](R188Custom.dc.html) - Rev 188 Custom - Customize: the Profile tab where you set the card
+- [`R188Intro.dc.html`](R188Intro.dc.html) - Rev 188 Intro - Match intro: the line-up before Ready
+- [`R188Score.dc.html`](R188Score.dc.html) - Rev 188 Score - Scoreboard: every pilot leaves with a title
+- [`R188Seen.dc.html`](R188Seen.dc.html) - Rev 188 Seen - Friends and faction: the card others see
+- [`R188Profile.dc.html`](R188Profile.dc.html) - Rev 188 Profile - Profile Record tab: your card and record
+- [`R188Home.dc.html`](R188Home.dc.html) - Rev 188 Home - Home chip: your title on the main menu
+- [`R188Rewards.dc.html`](R188Rewards.dc.html) - Rev 188 Rewards - Rewards: welcome, training, first win, on a roll, title rewards
+
 #### Rev 186 - The five title screens with the finished card (A Standard, Nocturne rarity, Depth ground)
 
 - [`R186Custom.dc.html`](R186Custom.dc.html) - Rev 186 Custom - 1 Profile, Customize: the card, its slots and your titles
@@ -740,5 +751,15 @@ Copied on 2026-12-09 from canvas version `1796838269-29cf` of **Frogma v2**: Rev
 - [`R178D.dc.html`](R178D.dc.html) - Rev 178 D - Centre stage: the card in the middle, your numbers around it
 - [`R178Seen.dc.html`](R178Seen.dc.html) - Rev 178 Seen - Seen by others: each option's card in the Friends drawer and in your faction's list
 - [`R178Notes.dc.html`](R178Notes.dc.html) - Rev 178 - notes: what each option changes, what is shared, what differs from the build
+
+### Tab: Home Profile Card  (`home-profile-card`)
+
+#### Rev 187 - The Home pilot chip shows your title card, four ways
+
+- `R187Compare.dc.html` (not copied yet) - Rev 187 - Today's chip, A at the four rarities, C at rest and unfolded, and notes
+- `R187A.dc.html` (not copied yet) - Rev 187 A - Title plate: the chip becomes a wide plate on the card's own face and border (recommended)
+- `R187B.dc.html` (not copied yet) - Rev 187 B - Mini card: the whole card, small and upright, in the corner
+- `R187C.dc.html` (not copied yet) - Rev 187 C - Ribbon: today's chip kept, the card's title band under it, tap unfolds the card
+- `R187D.dc.html` (not copied yet) - Rev 187 D - Showcase: the card large, turned a little in 3D like a card on a stand
 
 <!-- frogma.py readme: end -->

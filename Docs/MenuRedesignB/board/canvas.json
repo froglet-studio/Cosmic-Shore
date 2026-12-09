@@ -97,6 +97,10 @@
     {
       "id": "profile",
       "name": "Profile"
+    },
+    {
+      "id": "home-profile-card",
+      "name": "Home Profile Card"
     }
   ],
   "boards": {
@@ -3698,6 +3702,110 @@
       "h": 900,
       "page": "profile-cards",
       "title": "Rev 186 - notes: the five screens with the finished card"
+    },
+    "R187Compare.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "home-profile-card",
+      "title": "Rev 187 - Today's chip, A at the four rarities, C at rest and unfolded, and notes"
+    },
+    "R187A.dc.html": {
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "home-profile-card",
+      "title": "Rev 187 A - Title plate: the chip becomes a wide plate on the card's own face and border (recommended)"
+    },
+    "R187B.dc.html": {
+      "x": 4200,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "page": "home-profile-card",
+      "title": "Rev 187 B - Mini card: the whole card, small and upright, in the corner"
+    },
+    "R187C.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "home-profile-card",
+      "title": "Rev 187 C - Ribbon: today's chip kept, the card's title band under it, tap unfolds the card"
+    },
+    "R187D.dc.html": {
+      "x": 2100,
+      "y": 1260,
+      "w": 1920,
+      "h": 1080,
+      "page": "home-profile-card",
+      "title": "Rev 187 D - Showcase: the card large, turned a little in 3D like a card on a stand"
+    },
+    "R188Compare.dc.html": {
+      "x": 0,
+      "y": 30540,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 188 - Overview: all seven builds, their PRs and the merge order"
+    },
+    "R188Custom.dc.html": {
+      "x": 2100,
+      "y": 30540,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 188 Custom - Customize: the Profile tab where you set the card"
+    },
+    "R188Intro.dc.html": {
+      "x": 4200,
+      "y": 30540,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 188 Intro - Match intro: the line-up before Ready"
+    },
+    "R188Score.dc.html": {
+      "x": 0,
+      "y": 31800,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 188 Score - Scoreboard: every pilot leaves with a title"
+    },
+    "R188Seen.dc.html": {
+      "x": 2100,
+      "y": 31800,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 188 Seen - Friends and faction: the card others see"
+    },
+    "R188Profile.dc.html": {
+      "x": 4200,
+      "y": 31800,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 188 Profile - Profile Record tab: your card and record"
+    },
+    "R188Home.dc.html": {
+      "x": 0,
+      "y": 33060,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 188 Home - Home chip: your title on the main menu"
+    },
+    "R188Rewards.dc.html": {
+      "x": 2100,
+      "y": 33060,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 188 Rewards - Rewards: welcome, training, first win, on a roll, title rewards"
     }
   },
   "order": [
@@ -4136,7 +4244,20 @@
     "R186Seen.dc.html",
     "R186Rewards.dc.html",
     "R186RewardTypes.dc.html",
-    "R186Notes.dc.html"
+    "R186Notes.dc.html",
+    "R187Compare.dc.html",
+    "R187A.dc.html",
+    "R187B.dc.html",
+    "R187C.dc.html",
+    "R187D.dc.html",
+    "R188Compare.dc.html",
+    "R188Custom.dc.html",
+    "R188Intro.dc.html",
+    "R188Score.dc.html",
+    "R188Seen.dc.html",
+    "R188Profile.dc.html",
+    "R188Home.dc.html",
+    "R188Rewards.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -6436,6 +6557,54 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "profile-cards"
+    },
+    "rev187": {
+      "kind": "title1",
+      "text": "Rev 187 - The Home pilot chip shows your title card, four ways",
+      "x": 0,
+      "y": -400,
+      "w": 240,
+      "maxW": 6120,
+      "page": "home-profile-card"
+    },
+    "sec-rev187": {
+      "kind": "rect",
+      "x": -160,
+      "y": -560,
+      "w": 6440,
+      "h": 3060,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "home-profile-card"
+    },
+    "rev188": {
+      "kind": "title1",
+      "text": "Rev 188 - Built: the title screens beside their boards, for approval or edits",
+      "x": 0,
+      "y": 30140,
+      "w": 240,
+      "maxW": 6120,
+      "page": "profile-cards"
+    },
+    "sec-rev188": {
+      "kind": "rect",
+      "x": -160,
+      "y": 29980,
+      "w": 6440,
+      "h": 4320,
+      "css": {
+        "background": "rgba(0, 212, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(0, 212, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "profile-cards"
     }
   },
   "noteOrder": [
@@ -6535,6 +6704,8 @@
     "sec-rev184",
     "sec-rev185",
     "sec-rev186",
+    "sec-rev187",
+    "sec-rev188",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -6629,7 +6800,9 @@
     "rev183",
     "rev184",
     "rev185",
-    "rev186"
+    "rev186",
+    "rev187",
+    "rev188"
   ],
   "attachments": {},
   "designSystems": []

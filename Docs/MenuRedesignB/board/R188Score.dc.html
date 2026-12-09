@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 188 Score - Scoreboard: every pilot leaves with a title</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.h1{font-family:'Aldrich',sans-serif;font-size:36px;color:#E6E9FF;margin:0}
+.p{font-family:'Aldrich',sans-serif;font-size:17px;line-height:1.5;color:#C3C8EE;margin:0}
+.abs{position:absolute}
+.shot{position:absolute;border:1px solid #1E2560;background:#00010A;object-fit:contain;display:block}
+.cap{position:absolute;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#747BAD}
+.list{margin:0;padding-left:22px}
+.list li{font-family:'Aldrich',sans-serif;font-size:16px;line-height:1.5;color:#C3C8EE;margin-bottom:6px}
+.pr{color:#00D4FF;text-decoration:none;border-bottom:1px solid #00D4FF55}
+.rule{position:absolute;left:64px;right:64px;height:1px;background:#1E2560}
+.tile{position:absolute;width:560px;height:330px;border:1px solid #1E2560;background:#000318}
+.tile img{position:absolute;left:0;top:0;width:560px;height:250px;object-fit:cover;object-position:left top;display:block}
+.tile .t{position:absolute;left:16px;top:262px;font-family:'Aldrich',sans-serif;font-size:19px;color:#E6E9FF}
+.tile .s{position:absolute;left:16px;top:294px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;color:#747BAD}
+table.k{border-collapse:collapse;width:100%}
+table.k td,table.k th{font-family:'Aldrich',sans-serif;font-size:16px;color:#C3C8EE;text-align:left;padding:10px 14px;border-bottom:1px solid #1E2560;vertical-align:top}
+table.k th{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; position: relative; overflow: hidden; background: #00041F; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<span class="lab abs" style="left:64px;top:44px">Rev 188 · built · end of match</span>
+<h1 class="h1 abs" style="left:64px;top:68px">Scoreboard: every pilot leaves with a title</h1>
+<p class="p abs" style="left:64px;top:122px"><a class="pr" href="https://github.com/froglet-studio/Cosmic-Shore/pull/2704" target="_blank" rel="noopener">PR #2704</a> &#183; branch claude/project-thread-wu5f87 &#183; not merged &#183; not run in Unity</p>
+<span class="cap" style="left:64px;top:166px">Left: the board (Rev 186 Score). Middle: built, arcade, 4 pilots. Right: built, arena 3 v 3.</span>
+<img class="shot" src="/_blob/4c18db7682302fd573344753b2032469" alt="Board beside the built scoreboard" style="left:64px;top:190px;width:1792px;height:362px">
+<span class="cap" style="left:64px;top:576px">Built, arcade</span>
+<img class="shot" src="/_blob/2553a451171af1c75049c3554625186e" alt="Built arcade scoreboard" style="left:64px;top:600px;width:680px;height:383px">
+<span class="cap" style="left:776px;top:576px">Built, arena</span>
+<img class="shot" src="/_blob/f48f50bc2f6ec93fbb7a23a873c1ff98" alt="Built arena scoreboard" style="left:776px;top:600px;width:680px;height:383px">
+<div class="abs" style="left:1490px;top:576px;width:366px"><span class="lab">What differs from the board</span><ul class="list" style="margin-top:10px"><li>The game keeps its own centred header (Jade victory), not Kestrel wins.</li><li>No +7.83 gap: the title&#x27;s rule gives none.</li><li>The count line (12th time: Rare) shows under your own card only; others&#x27; counts are not sent.</li><li>Buttons centred and lowered to 974 while cards show.</li><li>Offline simulation drawn from the screen generator&#x27;s numbers, not a Unity render.</li></ul></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
