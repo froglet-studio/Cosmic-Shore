@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-09-nca-train-forged-s-ref-moved-from-the-de-9e6214",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-09T09:19:50+00:00",
+  "area": "Froglet Compute",
+  "summary": "nca-train-forged's ref moved from the deleted lab branch origin/cece/gifted-curie-x2cpd0 to origin/bleeding-edge (Tools/NCA is in the repo since 2026-12-09), and scout.py's NCA lens lists Tools/NCA/results on disk instead of git ls-tree on that branch",
+  "why": "the branch was pruned; a fresh clone had no ref to read, so the job was refused and the lens silently found nothing. The job stays proposed (Compute is paused); HANDOFF.md's torch.load point is still open",
+  "branch": "cece/exciting-thompson-wdi3wm",
+  "lane": "compute",
+  "commit": "861c2066f",
+  "paths": [
+    "Docs/Compute/HANDOFF.md",
+    "Docs/Compute/jobs/nca-train-forged.json",
+    "Tools/Compute/scout.py"
+  ]
+}

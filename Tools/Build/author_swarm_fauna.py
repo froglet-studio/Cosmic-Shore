@@ -5,8 +5,8 @@
     python3 Tools/Build/author_swarm_fauna.py --check    # FAIL on any drift (reads the disk)
 
 What it owns:
-  * the four baked body plans (Tools/Build/swarm_plans.py, from the research branch), only when
-    the research ref is reachable - otherwise the committed plans are checked for shape only;
+  * the four baked body plans (Tools/Build/swarm_plans.py, from the research in Tools/NCA/results), only
+    when those targets are in the repo - otherwise the committed plans are checked for shape only;
   * the .meta of every new script (stable guids, one owner each);
   * SwarmTadpole.prefab - TadPoleFauna.prefab's body (its TadpoleSpindle + body prism instance,
     overrides intact) with the Boid, the per-tadpole FMOD loop, the NetworkObject /
@@ -280,13 +280,8 @@ def script_guid(name):
 # ── plans ───────────────────────────────────────────────────────────────────────────────────
 
 def plans_from_research():
-    """The baked plans, or None when the research ref is not reachable from this clone."""
-    try:
-        subprocess.run(["git", "-C", REPO, "rev-parse", "--verify", "-q", swarm_plans.RESEARCH_COMMIT + "^{commit}"],
-                       check=True, capture_output=True)
-    except subprocess.CalledProcessError:
-        return None
-    return swarm_plans.bake_all(repo=REPO)
+    """The baked plans, or None when the research targets are not in the repo."""
+    return swarm_plans.bake_all(repo=REPO) if swarm_plans.available(REPO) else None
 
 
 EVO_RULE_SRC = "Tools/NCA/results/live/evo_rule.json"   # the G2 weights the evofate genome leaves unchanged
@@ -298,15 +293,13 @@ def evo_rule_path():
 
 def evo_rule_from_research():
     """The trained G2 network as SwarmEvoRule.Parse reads it (hidden, fire_rate, w1..b3 as base64 float32),
-    or None when the research ref is not reachable. evofate_model.EvoFate runs these weights unchanged: the
+    or None when the research is not in the repo. evofate_model.EvoFate runs these weights unchanged: the
     evo genome's output-gain switch (sw_out) is off - checked here, so a re-export with it on fails loudly."""
     import json
-    try:
-        text = subprocess.run(["git", "-C", REPO, "show", f"{swarm_plans.RESEARCH_COMMIT}:{EVO_RULE_SRC}"],
-                              check=True, capture_output=True, text=True).stdout
-    except subprocess.CalledProcessError:
+    path = os.path.join(REPO, EVO_RULE_SRC)
+    if not os.path.exists(path):
         return None
-    d = json.loads(text)
+    d = json.loads(read(path))
     w = d["weights"]
     shapes = {"w1": [192, 232], "b1": [192], "w2": [192, 192], "b2": [192], "w3": [35, 192], "b3": [35]}
     for k, sh in shapes.items():
@@ -315,7 +308,7 @@ def evo_rule_from_research():
     if d["hidden"] != 192:
         raise SystemExit(f"{EVO_RULE_SRC}: hidden {d['hidden']}, the core expects 192")
     body = ",\n".join(f'  "{k}": "{w[k]["b64"]}"' for k in shapes)
-    return ("{\n" f'  "source": "{swarm_plans.RESEARCH_REF}:{EVO_RULE_SRC}",\n'
+    return ("{\n" f'  "source": "{swarm_plans.PROVENANCE}:{EVO_RULE_SRC}",\n'
             f'  "hidden": {d["hidden"]},\n  "fire_rate": {d["fire_rate"]},\n' + body + "\n}\n")
 
 
@@ -1009,7 +1002,7 @@ def report(rows, tot, eggs, L, baked):
     print(f"  round 11-10: builder colony member bodies (fortress, thieves, wearer hearts at their caps) "
           f"{tot['builder_bodies']:,.1f} volume, BindVirtualMass - counted by the ladder (Docs/BUILDERS_AND_THIEVES.md §10.4)")
     print("  ladder: " + ", ".join(f"{k} {v:,}" for k, v in L.items()))
-    print(f"  plans: {'re-baked from ' + swarm_plans.RESEARCH_REF + ' @ ' + swarm_plans.RESEARCH_COMMIT[:10] if baked else 'research commit not in this clone - committed plans kept'}")
+    print(f"  plans: {'re-baked from ' + swarm_plans.RESEARCH_DIR if baked else 'research targets not in the repo - committed plans kept'}")
 
 
 def stale(out):

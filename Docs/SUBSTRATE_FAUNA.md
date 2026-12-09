@@ -832,7 +832,7 @@ rammable passes, leviathan 3/3. A missed harm event is a bite the pilot did not 
 ### 10.5 Proof
 
 `bash Tools/Build/substrate_harness/run.sh siege`. The fixture `siege_fixture.json` is written by `siege_fixture.py`
-from the lab branch (`git fetch origin cece/gifted-curie-x2cpd0` first; it reads the lab with `git show` and runs
+from the lab in the repo (`Tools/Ecology/flight`, restored from the lab branch `cece/gifted-curie-x2cpd0`; it runs
 `siege_trace.js` on the lab's own `flight/sim.js` with node).
 
 | Group | What it asserts |
@@ -863,7 +863,7 @@ Harness group `arms` (A0-A5), `run.sh all` and the author checks pass. **Not yet
 in `Docs/QA/QA_BACKLOG.md`.
 
 The lab co-evolved a prey and a predator policy against each other (`Tools/NCA/arms_train.py`, results and write-up in
-`Tools/NCA/results/arms/NOTE.md` on `cece/gifted-curie-x2cpd0`). The best run, a9 "selfish herd" (prey trained as 4
+`Tools/NCA/results/arms/NOTE.md`). The best run, a9 "selfish herd" (prey trained as 4
 tribes), taught the prey to school (local polarisation 0.53 -> 0.86) and the predators to hunt as a pack. The port
 ships generation 1500 (the run plateaus after it) as two substrate species that share one pond:
 

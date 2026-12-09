@@ -374,7 +374,7 @@ def export(cells, out_dir, prefix="forge"):
 
 
 # ── a forged body as an NCA training target ──────────────────────────────────
-# nca3d.py (research branch cece/gifted-curie-x2cpd0, Tools/NCA) trains a 3D neural cellular automaton on any PRISM
+# nca3d.py (Tools/NCA, restored from the lab branch cece/gifted-curie-x2cpd0) trains a 3D neural cellular automaton on any PRISM
 # target: whale_target.py's prisms.json - per frame a list of {p, h, R, dom, tier}, R row-major with the prism's axes as
 # its COLUMNS, +x head, +y up. The colour comes from `dom` (0 Jade = the Space colour, 1 Ruby = Mass, 2 Gold = Charge;
 # nca3d has no Time colour, so Time prisms wear Jade). A trained network is one more creature that grows from a seed,

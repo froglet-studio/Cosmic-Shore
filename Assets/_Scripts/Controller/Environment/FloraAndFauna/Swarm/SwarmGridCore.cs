@@ -1,6 +1,6 @@
 // The swarm fauna's SECOND simulation core - the research model `combo` (the GRID MORPHOGEN made
-// LOSSLESS: Tools/NCA/combo_model.py over hgrid2_model.py + hgrid_boid.py + hgrid_core.py, on
-// cece/gifted-curie-x2cpd0), ported to plain C# over a struct-of-arrays. Same shape as SwarmFieldCore: no UnityEngine, the
+// LOSSLESS: Tools/NCA/combo_model.py over hgrid2_model.py + hgrid_boid.py + hgrid_core.py),
+// ported to plain C# over a struct-of-arrays. Same shape as SwarmFieldCore: no UnityEngine, the
 // SAME file compiles and RUNS headless (Tools/Build/swarm_core_harness), the glue (SwarmFauna)
 // converts at the boundary. Docs/SWARM_FAUNA.md §8 is the design record.
 //

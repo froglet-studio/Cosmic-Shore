@@ -21,7 +21,7 @@ Kill enough of a swarm's majority and another element leads; after a short hyste
 swarm **morphs** into that element's creature, in motion, with every surviving tadpole swimming
 to a new home in the new body.
 
-It ports the research "field" model (`Tools/NCA/` on `cece/gifted-curie-x2cpd0`,
+It ports the research "field" model (`Tools/NCA/`, restored from the lab branch `cece/gifted-curie-x2cpd0`,
 `field_swarm.py`) into the game, plus the three things the research did not have: laying that is
 **funded by eating**, **starvation**, and **swimming through a real cell**.
 
@@ -1012,7 +1012,7 @@ for its motion, and it did not sort: its outlines were right and its elements sa
 | composition | designed (sort's) | the joint lay homeostat, cross-laying, molting + transfer; G2's own laying is off and its learned death suppressed |
 
 The weights ship as `Assets/_SO_Assets/Swarm Fauna/SwarmEvoFateRule.json` (~470 KB, a TextAsset on
-`SwarmFaunaConfigSO.EvoRule`), re-packed by `author_swarm_fauna.py` from the research branch;
+`SwarmFaunaConfigSO.EvoRule`), re-packed by `author_swarm_fauna.py` from `Tools/NCA/results/live/evo_rule.json`;
 `SwarmEvoRule.Parse` reads it once and every evofate swarm shares it. A config without it logs an error
 and falls back to the field model (fail loud, never silent). The MLP is plain C#: `Vector<float>`
 dot products where the runtime accelerates them (CoreCLR) and a 4-way unrolled scalar loop where it does
@@ -1106,7 +1106,7 @@ always-on hearts (§4.1).
 
 ### 12.1 What changed
 
-The research's verdict at the end of 2026-10-01 (`Tools/NCA/DISCOVERIES.md` on `cece/gifted-curie-x2cpd0`):
+The research's verdict at the end of 2026-10-01 (`Tools/NCA/DISCOVERIES.md`):
 the first LIGHT configuration to pass its hold is **`sortfeel` with a 1-in-8 fractional update** - sort with
 its planar sheets removed, re-steering one tadpole in eight per step. Three mechanisms, ported into the sort
 core behind `SwarmSortParams`; every default is OFF, so a core built without them is sort:

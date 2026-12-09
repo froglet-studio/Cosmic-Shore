@@ -5,10 +5,12 @@
 #   bash Tools/Build/nca_creature_harness/run.sh measure    # print grown_voxels / grow_steps for author_nca_creatures.py
 #   bash Tools/Build/nca_creature_harness/run.sh bench      # ms per step of a grown creature
 #
-# Parity needs node and the research branch (origin/cece/gifted-curie-x2cpd0): the lab's built nca_creature.js is run on
-# the research weights.json (lab_reference.js), with both its backends, and NcaVoxelCore must reproduce the state: exactly
-# against the WebAssembly SIMD kernel it mirrors, to 1e-5 against the f64 JS path. Without the research ref the
-# parity step is SKIPPED (said so, loudly) and the gates still run. Needs a dotnet 8 SDK (DOTNET_ROOT; see
+# Parity needs node and the research in the repo (Tools/NCA, Tools/Ecology; restored on 2026-12-09 byte for byte from the
+# lab branch cece/gifted-curie-x2cpd0 at 325dbc9512f6): the lab's built nca_creature.js is run on the research
+# weights.json (lab_reference.js), with both its backends, and NcaVoxelCore must reproduce the state: exactly against the
+# WebAssembly SIMD kernel it mirrors, to 1e-5 against the f64 JS path. A weights asset's "source" is "<label>:<path>";
+# the path is read from the repo, the label is provenance only. Without those files the parity step is SKIPPED (said
+# so, loudly) and the gates still run. Needs a dotnet 8 SDK (DOTNET_ROOT; see
 # .claude/skills/asset-surgery §4). No .csproj on purpose: the repo gitignores *.csproj. Builds into $TMPDIR.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -24,7 +26,7 @@ mkdir -p "$OUT"
 ls "$REFDIR"/*.dll | sed 's/^/-r:/' > "$OUT/refs.rsp"
 CORE="$ROOT/Assets/_Scripts/Controller/Environment/FloraAndFauna/NcaCreature/NcaVoxelCore.cs"
 WEIGHTS_DIR="$ROOT/Assets/_SO_Assets/NCA Creatures"
-RESEARCH_REF="origin/cece/gifted-curie-x2cpd0"
+LAB_JS="$ROOT/Tools/Ecology/flight/creatures/nca_creature.js"
 
 # Unity compiles the core against its netstandard2.1 profile - narrower than net8 - so fail the way Unity would first.
 "$DOTNET" "$CSC" -nologo -langversion:9.0 -nostdlib -noconfig "-r:$NSREF" -target:library -out:"$OUT/unityprofile.dll" \
@@ -45,14 +47,13 @@ for W in "$WEIGHTS_DIR"/*NcaWeights.json; do
     measure) run measure "$W" || fail=1; continue ;;
     bench) run bench "$W" || fail=1; continue ;;
   esac
-  SRC=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['source'])" "$W")
-  if command -v node >/dev/null && git -C "$ROOT" show "$SRC" > "$OUT/$SPECIES.lab_weights.json" 2>/dev/null \
-     && git -C "$ROOT" show "$RESEARCH_REF:Tools/Ecology/flight/creatures/nca_creature.js" > "$OUT/nca_creature.js" 2>/dev/null; then
-    node "$HERE/lab_reference.js" "$OUT/nca_creature.js" "$OUT/$SPECIES.lab_weights.json" "$OUT/$SPECIES.wasm.json" wasm
-    node "$HERE/lab_reference.js" "$OUT/nca_creature.js" "$OUT/$SPECIES.lab_weights.json" "$OUT/$SPECIES.js.json" js
+  SRC=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['source'].split(':', 1)[-1])" "$W")
+  if command -v node >/dev/null && [[ -f "$ROOT/$SRC" && -f "$LAB_JS" ]]; then
+    node "$HERE/lab_reference.js" "$LAB_JS" "$ROOT/$SRC" "$OUT/$SPECIES.wasm.json" wasm
+    node "$HERE/lab_reference.js" "$LAB_JS" "$ROOT/$SRC" "$OUT/$SPECIES.js.json" js
     run parity "$W" "$OUT/$SPECIES.wasm.json" "$OUT/$SPECIES.js.json" || fail=1
   else
-    echo "  [SKIP] parity: node or $RESEARCH_REF not reachable here (git fetch origin cece/gifted-curie-x2cpd0) - gates only"
+    echo "  [SKIP] parity: node, $SRC or Tools/Ecology/flight/creatures/nca_creature.js missing here - gates only"
   fi
   run gates "$W" || fail=1
   run measure "$W" --assert || fail=1

@@ -58,10 +58,10 @@ job (the NCA command job and its checkpoint relay between machines), the self-up
 | new: what runs | Any queue ref could make every idle machine execute code: a command job's `argv` from `compute-queue` (pushed without review), and a job `ref` naming any branch whose `Tools/Build` the evaluator then imports | `compute_lib.untrusted` (README section 7): code only from `bleeding-edge` / `Ys-bleeding-edge`; command jobs only from a job file on `bleeding-edge`. Seven cases in the self-test, with negative controls |
 
 Open: the Linux idle source under systemd (try `loginctl` `IdleSinceHint`, or wait instead of running when idle is
-unknown), `pythonw.exe` for the Windows task, `nca-train-forged` points at `origin/cece/gifted-curie-x2cpd0` (not a
-code ref, so it is now refused, and `Tools/NCA` is not on `bleeding-edge`), and `nca3d.py` resumes with
+unknown), `pythonw.exe` for the Windows task, and `nca3d.py` resumes with
 `torch.load` on checkpoints relayed from other machines' `compute/*` branches (unsafe on torch < 2.6 unless
-`weights_only=True`). Fix both NCA points before that job goes `ready`.
+`weights_only=True`); fix that before `nca-train-forged` goes `ready`. (Its other NCA point, the job's ref on the
+deleted lab branch, was fixed 2026-12-09: `Tools/NCA` is in the repo and the ref is `origin/bleeding-edge`.)
 
 ### Foundations (Shombith leads Froglet Compute, 2026-10-28)
 

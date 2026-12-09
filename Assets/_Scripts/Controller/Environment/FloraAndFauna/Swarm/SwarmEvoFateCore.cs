@@ -1,6 +1,6 @@
 // The swarm fauna's FOURTH simulation core - the research model `evofate` (THE EVOLVED RULE, GIVEN A
-// FATE: Tools/NCA/evofate_model.py over evo_model.py + swarm_nca.SwarmRule + sort_model.PlanCode, on
-// cece/gifted-curie-x2cpd0; its config results/evofate/params.json, the published C2), ported to plain
+// FATE: Tools/NCA/evofate_model.py over evo_model.py + swarm_nca.SwarmRule + sort_model.PlanCode,;
+// its config results/evofate/params.json, the published C2), ported to plain
 // C# over a struct-of-arrays. Same shape as the other three cores: no UnityEngine, the SAME file compiles
 // and RUNS headless (Tools/Build/swarm_core_harness), the glue (SwarmFauna) converts at the boundary.
 // Docs/SWARM_FAUNA.md §11 is the design record.

@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """The ARMS RACE fixture (Docs/SUBSTRATE_FAUNA.md §11): the lab's co-evolved schooling prey and packing predators, read
-out of the research branch so the substrate harness (group arms) can hold the game's port to them.
+out of the repo's Tools/NCA so the substrate harness (group arms) can hold the game's port to them.
 
     python3 Tools/Build/substrate_harness/arms_fixture.py              # write arms_fixture.json + SubstrateArmsPolicy.cs
     python3 Tools/Build/substrate_harness/arms_fixture.py --check      # FAIL if either differs from what this writes
-    python3 Tools/Build/substrate_harness/arms_fixture.py --lab DIR    # read the lab from a checkout instead of git
+    python3 Tools/Build/substrate_harness/arms_fixture.py --lab DIR    # read the lab from another checkout
 
-Source: research branch cece/gifted-curie-x2cpd0, Tools/NCA/arms_sim.py (the world and the two MLPs) and
-Tools/NCA/results/arms/snaps_a9_herd/g01500.npz (run a9, the selfish herd, generation 1500 - NOTE.md's "most FUN
+Source: the repo's Tools/NCA (restored on 2026-12-09 byte for byte from the lab branch cece/gifted-curie-x2cpd0 at
+325dbc9512f6; REF is kept only as the provenance label the generated files carry): arms_sim.py (the world and the two
+MLPs) and Tools/NCA/results/arms/snaps_a9_herd/g01500.npz (run a9, the selfish herd, generation 1500 - NOTE.md's "most FUN
 pair"). g00000.npz of the same run (= a3 g1460: solo jukers, no school) is kept as the behaviour gate's negative
-control. Needs numpy (the lab's only dependency) and, without --lab, a git fetch of the research branch.
+control. Needs numpy (the lab's only dependency).
 
 What it writes:
   * Assets/.../Substrate/SubstrateArmsPolicy.cs - the two a9 g1500 MLPs as float32 literals (the game's weights);
@@ -26,7 +27,6 @@ import hashlib
 import io
 import json
 import os
-import subprocess
 import sys
 import tempfile
 
@@ -34,7 +34,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
-REF = "cece/gifted-curie-x2cpd0"
+REF = "cece/gifted-curie-x2cpd0"   # provenance label only: the lab is read from the repo
 SIM = "Tools/NCA/arms_sim.py"
 METRICS = "Tools/NCA/arms_metrics.py"
 SNAP = "Tools/NCA/results/arms/snaps_a9_herd/g{:05d}.npz"
@@ -50,12 +50,8 @@ VESSEL_SPEED, VESSEL_RADIUS = 120.0, 6.0                  # a cruising vessel; t
 def lab_files(lab_dir):
     """{relative path: bytes} for the lab files this fixture reads."""
     paths = [SIM, METRICS] + [SNAP.format(g) for g in GENS.values()]
-    if lab_dir:
-        return {p: open(os.path.join(lab_dir, p), "rb").read() for p in paths}
-    subprocess.run(["git", "-C", REPO, "fetch", "--depth", "1", "--filter=blob:none", "origin", REF],
-                   check=True, capture_output=True)
-    return {p: subprocess.run(["git", "-C", REPO, "show", f"FETCH_HEAD:{p}"], check=True, capture_output=True).stdout
-            for p in paths}
+    root = lab_dir or REPO
+    return {p: open(os.path.join(root, p), "rb").read() for p in paths}
 
 
 def f32(a):
@@ -206,7 +202,7 @@ def policy_cs(thq, thp, sha):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
-    ap.add_argument("--lab", default=None, help="a checkout of the research branch (default: git fetch it)")
+    ap.add_argument("--lab", default=None, help="another checkout holding Tools/NCA (default: this repo)")
     a = ap.parse_args()
     files = lab_files(a.lab)
     tmp = tempfile.mkdtemp(prefix="arms_fixture_")

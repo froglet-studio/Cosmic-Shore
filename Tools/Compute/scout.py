@@ -233,13 +233,16 @@ def lens_bioforms(jobs):
                      "title": "Forge bodies for the thin elements: " + ", ".join(thin),
                      "why": f"a swarm whose majority is {', '.join(thin)} has {min(census[e] for e in thin)} body to switch into"})
     species = re.findall(r'"name":\s*"([A-Za-z]+)"', _read("Tools/Build/author_nca_creatures.py"))
-    research = L.git_ok("ls-tree", "--name-only", "origin/cece/gifted-curie-x2cpd0", "Tools/NCA/results/") or ""
-    trained = sorted({m.group(1) for m in re.finditer(r"results/([a-z]+)3d_swim", research)})
+    try:
+        research = os.listdir(os.path.join(REPO, "Tools", "NCA", "results"))
+    except OSError:
+        research = []
+    trained = sorted({m.group(1) for m in (re.fullmatch(r"([a-z]+)3d_swim", d) for d in research) if m})
     pending = [t for t in trained if t.capitalize() not in species and t != "lizard"]
     if pending:
         opps.append({"lens": "bioforms", "kind": "build", "value": 6, "id": "nca-port-" + "-".join(pending),
                      "title": "Trained NCA creatures not in the game yet: " + ", ".join(pending),
-                     "why": "the research branch finished their training; author_nca_creatures.py SPECIES is where a row goes (Docs/NCA_CREATURES.md)"})
+                     "why": "Tools/NCA/results holds their finished training; author_nca_creatures.py SPECIES is where a row goes (Docs/NCA_CREATURES.md)"})
     opps.append({"lens": "bioforms", "kind": "job", "value": 5, "id": "nca-train-forged",
                  "title": "Train 3D NCA bodies for the best forged bioforms (torch)",
                  "why": "nca3d.py trains any prism target (--prisms); a forged elite exported as prisms.json is one more creature that grows, swims and heals"})

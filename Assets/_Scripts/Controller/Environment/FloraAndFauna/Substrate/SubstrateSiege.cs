@@ -1,5 +1,5 @@
-// The SIEGE (Docs/SUBSTRATE_FAUNA.md §10): the lab's terrifying swarm, ported from Tools/Ecology/flight/src/70_siege.js
-// on the research branch (cece/gifted-curie-x2cpd0). The design target is Garrett's: "being surrounded by them and
+// The SIEGE (Docs/SUBSTRATE_FAUNA.md §10): the lab's terrifying swarm, ported from Tools/Ecology/flight/src/70_siege.js.
+// The design target is Garrett's: "being surrounded by them and
 // having them all dive in at once".
 //
 // One swarm, one rhythm: a phase machine shared by every member of the population.

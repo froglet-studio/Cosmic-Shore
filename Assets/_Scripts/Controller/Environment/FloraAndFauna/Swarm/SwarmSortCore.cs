@@ -1,5 +1,5 @@
 // The swarm fauna's THIRD simulation core - the research model `sort` (EMERGENT CELL SORTING:
-// Tools/NCA/sort_model.py on cece/gifted-curie-x2cpd0, its config results/sort/params.json), ported
+// Tools/NCA/sort_model.py, its config results/sort/params.json), ported
 // to plain C# over a struct-of-arrays. Same shape as SwarmFieldCore and SwarmGridCore: no UnityEngine,
 // the SAME file compiles and RUNS headless (Tools/Build/swarm_core_harness), the glue (SwarmFauna)
 // converts at the boundary. Docs/SWARM_FAUNA.md §9 is the design record.

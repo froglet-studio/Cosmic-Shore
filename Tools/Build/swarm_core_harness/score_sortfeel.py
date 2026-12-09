@@ -17,7 +17,8 @@
   3. SMOOTHNESS (--smooth): swarm_smooth.py's events (the 4 standard switches + a strike on every plan) recorded
      step by step from the C# core (`run.sh smoothsort`) and reduced with swarm_smooth._track's formulas,
      transcribed below (lurch, teleport, jerk_rel, molt/birth burst, backtrack, rough, smoothness).
-Needs numpy + torch (CPU) for the research code, which is read from origin/cece/gifted-curie-x2cpd0.
+Needs numpy + torch (CPU) for the research code, which is read from the repo's Tools/NCA
+(restored from the lab branch cece/gifted-curie-x2cpd0 at 325dbc9512f6).
 """
 import argparse
 import json

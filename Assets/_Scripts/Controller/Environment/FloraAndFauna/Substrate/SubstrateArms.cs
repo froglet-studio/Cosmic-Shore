@@ -1,5 +1,5 @@
 // The ARMS RACE (Docs/SUBSTRATE_FAUNA.md §11): the lab's co-evolved predator and prey swarms, ported from
-// Tools/NCA/arms_sim.py on the research branch (cece/gifted-curie-x2cpd0), with the policies of run a9 - the selfish
+// Tools/NCA/arms_sim.py, with the policies of run a9 - the selfish
 // herd - at generation 1500 (Tools/NCA/results/arms/NOTE.md, "most FUN pair"):
 //   - the SHOAL: tadpole grazers that school. Nothing in their training rewarded grouping; individual-level selection
 //     (four competing tribes per pond) made them form aligned schools of 10-12 (local polarisation 0.53 -> 0.86).

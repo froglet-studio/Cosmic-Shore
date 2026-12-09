@@ -2,7 +2,7 @@
 // Docs/NCA_CREATURES.md. No UnityEngine: the same file compiles under Unity's netstandard2.1 profile and under net8 for
 // Tools/Build/nca_creature_harness, which replays the lab's own JavaScript runtime and asserts this port matches it.
 //
-// THE MODEL (research: Tools/NCA/nca3d.py on cece/gifted-curie-x2cpd0; runtime: Tools/Ecology/flight/creatures/
+// THE MODEL (research: Tools/NCA/nca3d.py; runtime: Tools/Ecology/flight/creatures/
 // nca_creature.src.js). A D x H x W grid of C = 16 float channels (0-2 premultiplied RGB, 3 alpha, 4-15 hidden). One step:
 //   pre  = 3x3x3 dilation of {alpha > 0.1}                     (the alive mask)
 //   for every cell in pre, in row-major order, one mulberry32 draw: it FIRES when draw <= fire_rate (0.5)

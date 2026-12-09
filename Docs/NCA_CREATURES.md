@@ -1,6 +1,6 @@
 # NCA creatures: the lab's trained animals as game fauna
 
-The research branch (`cece/gifted-curie-x2cpd0`, `Tools/NCA/`) trained three 3D **neural cellular automata**: a lizard, a
+The NCA research (`Tools/NCA/`, in the repo since 2026-12-09, restored from the lab branch `cece/gifted-curie-x2cpd0`) trained three 3D **neural cellular automata**: a lizard, a
 whale and a jellyfish. Each one grows its whole body from a single seed cell, swims with a stroke that lives inside
 the network (there is no animation and no clock input), and regrows any hole cut in it. This document covers the
 lizard's port into the game and how the whale and the jellyfish follow it.
@@ -128,7 +128,7 @@ about 4.7 ms on CoreCLR. It runs on a worker thread; see §6 for players.
 They use the same architecture (C=16, hidden 128) and the same runtime. Only data differs:
 
 1. Finish their trainings and export them (`Tools/NCA/export_nca3d_creature.py`), so that
-   `Tools/NCA/results/<run>/weights.json` exists on the research ref.
+   `Tools/NCA/results/<run>/weights.json` exists in the repo.
 2. Measure their body frame (`forward`, `offset`, the head direction in the grid). The lab reuses the lizard's
    offset for both, which is wrong. A wrong frame shows up in the harness as segments out of order and a heart that
    is not at the head.

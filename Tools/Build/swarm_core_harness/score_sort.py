@@ -20,8 +20,8 @@ What it does:
 
 GAME mode is scored against the ONE-DOMAIN version of each plan (every unit's slot set to 0), as
 score_grid.py does: the game's one-colour law has no domain regions. The research code is read from
-the research branch (git archive of Tools/NCA from origin/cece/gifted-curie-x2cpd0) unless --nca
-points at a checkout. Needs torch + numpy.
+the repo's Tools/NCA (restored from the lab branch cece/gifted-curie-x2cpd0 at 325dbc9512f6) unless --nca
+points elsewhere. Needs torch + numpy.
 """
 import argparse
 import json

@@ -1,5 +1,5 @@
 // The swarm fauna's SIMULATION CORE - the research model `field` (designed attractor fields +
-// boids, Tools/NCA/field_swarm.py on cece/gifted-curie-x2cpd0) ported to plain C# over a
+// boids, Tools/NCA/field_swarm.py) ported to plain C# over a
 // struct-of-arrays. It is deliberately free of UnityEngine: it uses System.Numerics, so the SAME
 // file compiles and RUNS headless (Tools/Build/swarm_core_harness/) and the Unity glue
 // (SwarmFauna) only converts at the boundary. Docs/SWARM_FAUNA.md is the design record.

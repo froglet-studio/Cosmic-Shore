@@ -17,8 +17,8 @@ GAME mode is scored against the ONE-DOMAIN version of each plan (every unit's sl
 game's one-colour law has no domain slots, so the domain term would only measure that the game
 dropped them. That is a different Target object handed to the same, unchanged swarm_loss.
 
-The research code is read from the research branch (git archive of Tools/NCA from
-origin/cece/gifted-curie-x2cpd0) unless --nca points at a checkout. Needs torch + numpy.
+The research code is read from the repo's Tools/NCA (restored byte for byte from the lab branch
+cece/gifted-curie-x2cpd0 at 325dbc9512f6 on 2026-12-09) unless --nca points elsewhere. Needs torch + numpy.
 """
 import argparse
 import json
@@ -32,18 +32,13 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 assert os.path.isdir(os.path.join(REPO, "Assets")), REPO
-REF = "origin/cece/gifted-curie-x2cpd0"
+RESEARCH_DIR = os.path.join(REPO, "Tools", "NCA")
 KINDS = ("mass", "space", "charge", "time")
 PLANS = os.path.join(REPO, "Assets", "_SO_Assets", "Swarm Fauna", "Plans")
 
 
 def research_dir(arg):
-    if arg:
-        return arg
-    d = tempfile.mkdtemp(prefix="nca_")
-    tar = subprocess.run(["git", "-C", REPO, "archive", REF, "Tools/NCA"], check=True, capture_output=True).stdout
-    subprocess.run(["tar", "-x", "-C", d], input=tar, check=True)
-    return os.path.join(d, "Tools", "NCA")
+    return arg or RESEARCH_DIR
 
 
 def build_swarm(sn, torch, units, cap=280):

@@ -2,7 +2,7 @@
  "after": [
   "bioform-forge"
  ],
- "area_owner": "Garrett (NCA creatures, research branch cece/gifted-curie-x2cpd0)",
+ "area_owner": "Garrett (NCA creatures, Tools/NCA)",
  "asked_by": "Garrett 2026-10-26",
  "blocked_reason": "needs forged targets: promote bioform-forge, commit chosen <kind>.prisms.json to Tools/Compute/bioforms/, add one unit each, set ready",
  "command": {
@@ -72,8 +72,8 @@
  "id": "nca-train-forged",
  "kind": "command",
  "plan": "bioforms",
- "promote": "A trained unit's model.pt goes through export_nca3d_creature.py on the research branch, then a SPECIES row in author_nca_creatures.py (Docs/NCA_CREATURES.md) - Garrett's area: ask first.",
- "ref": "origin/cece/gifted-curie-x2cpd0",
+ "promote": "A trained unit's model.pt goes through Tools/NCA/export_nca3d_creature.py, then a SPECIES row in author_nca_creatures.py (Docs/NCA_CREATURES.md) - Garrett's area: ask first.",
+ "ref": "origin/bleeding-edge",
  "requires": [
   "python3",
   "numpy",

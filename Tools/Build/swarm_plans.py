@@ -1,8 +1,8 @@
 """Bake the four swarm body plans for the game from the research targets.
 
-The research targets (Tools/NCA/results/swarm_targets/{mass,space,charge,time}.json) live on the
-research branch `cece/gifted-curie-x2cpd0`. This module reads them (from that git ref by default,
-or a directory passed as --src) and emits the compact plan JSON the game's SwarmPlanLibrary loads
+The research targets (Tools/NCA/results/swarm_targets/{mass,space,charge,time}.json) live in the
+repo (restored 2026-12-09 from the lab branch `cece/gifted-curie-x2cpd0`). This module reads them
+(from the repo by default, or a directory passed as --src) and emits the compact plan JSON the game's SwarmPlanLibrary loads
 through JsonUtility: per slot, eight frames of position + facing, plus the slot's element, prism
 half-extents and tier. Everything stays in RESEARCH units (voxels): the game's sim core runs in
 them unchanged, and SwarmFaunaConfigSO.UnitScale converts to world units at the boundary.
@@ -15,14 +15,12 @@ It reproduces field_swarm.Plan exactly where it matters:
 import json
 import math
 import os
-import subprocess
 
-RESEARCH_REF = "origin/cece/gifted-curie-x2cpd0"   # where the targets come from (also the label assets carry)
-# The research COMMIT actually read. Pinned so `author_swarm_fauna.py --check` answers the same in every clone:
-# reading the branch head made the verdict depend on whether (and how recently) that branch was fetched.
-# This is the head the committed plans and SwarmEvoFateRule.json reproduce from byte for byte (2026-10-25).
-# To adopt newer research, move this to the new commit, re-run the generator and commit its output.
-RESEARCH_COMMIT = "325dbc9512f62a000505243d72530f40299d7776"
+# The research lives in the repo (Tools/NCA, Tools/Ecology) since 2026-12-09, restored byte for byte from the
+# lab branch cece/gifted-curie-x2cpd0 at 325dbc9512f6 (the commit every committed asset reproduces from).
+# PROVENANCE is only the label the generated assets carry; nothing is read from git.
+# To adopt newer research, commit it under Tools/NCA/results, re-run author_swarm_fauna.py and commit its output.
+PROVENANCE = "origin/cece/gifted-curie-x2cpd0"
 RESEARCH_DIR = "Tools/NCA/results/swarm_targets"
 KINDS = ("mass", "space", "charge", "time")
 # research element index (0 Charge, 1 Mass, 2 Space, 3 Time) of each plan's majority
@@ -68,9 +66,13 @@ def _load(kind, src, repo):
     if src:
         with open(os.path.join(src, f"{kind}.json"), encoding="utf-8") as fh:
             return json.load(fh)
-    text = subprocess.run(["git", "-C", repo, "show", f"{RESEARCH_COMMIT}:{RESEARCH_DIR}/{kind}.json"],
-                          check=True, capture_output=True, text=True).stdout
-    return json.loads(text)
+    with open(os.path.join(repo, RESEARCH_DIR, f"{kind}.json"), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def available(repo="."):
+    """True when the research targets are in the repo."""
+    return all(os.path.exists(os.path.join(repo, RESEARCH_DIR, f"{k}.json")) for k in KINDS)
 
 
 def _r(x):
