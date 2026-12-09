@@ -30632,3 +30632,67 @@ row, `SwarmFauna`, `SubstrateFauna`, `WormFauna`, Shockfront's card and toasts. 
 9. Phone tier (Low): the ring reads; the Profiler shows no per-frame GC from `StoatLatchExecutor.Update`.
 10. With the controls build (PR #2694): RT places the hole at the reticle and LT latches; LT while a hole is up collapses
     it without a fling and then lunges.
+
+## Profile > Customize, the title card and its picks (Frogma Rev 186 Custom, 2026-12-09, NOT RUN IN EDITOR)
+
+Built by `author_menu_profile.py` into `ProfileView.prefab` (spec `Docs/UI/specs/rev186-custom.md`); the card and title
+lines are the title foundation's (`TitleCardView`, `TitleLineView`, PR #2655). Checked offline only: the generator's
+`--check` and `--self-test`, the ref-compile with stand-ins for the foundation's types, and a simulated sheet
+(`Docs/Look/rev186-custom_2026-12-09.jpg`). In the editor, with the foundation merged:
+
+1. EditMode: `ProfileCardDraftTests` green (8). Menu_Main opens with no missing script on `ProfileView.prefab`.
+2. Open the Profile: three tabs, RECORD, COLOUR SETS, CUSTOMIZE. RB steps right through all three, LB back; the
+   favourite-pilot picker still owns the shoulders while open.
+3. CUSTOMIZE: your card on the left at 400 x 648 (it matches the board's card A on Depth), "This is what Friends, your
+   faction and the match intro see" under it; the five slots, Banner title selected; Your titles on the right, rarest
+   first, "N of M earned · press one to set it as the banner", the filters with counts.
+4. Press a title: it becomes the banner, the card changes at once, the row says "On the card", SAVE and RESET wake.
+   Press Badges, then two titles: both show in the slot and on the card; a fourth drops the oldest. Same for Trackers
+   (three chips). Theme takes one.
+5. RESET puts the saved picks back. SAVE writes them: leave and reopen the Profile, the picks are kept. Leaving the tab
+   without SAVE drops the draft.
+6. Pilot, vessel: CHANGE goes to RECORD with the favourite-pilot picker open.
+7. Filters: each shows only its rarity; counts match. Gamepad: every slot, filter, row and button shows the focus ring.
+8. Phone (390 x 844 class) and iPad: nothing clipped; the list scrolls.
+
+## 🔴 Match titles foundation (2026-12-09, branch claude/project-thread-7shmu9, PR #2655)
+
+Not run in Unity. Ran outside it: the reference compile (`Tools/Build/unity_refcompile/run.sh`: 0 errors in the
+changed files), `node Tools/UGS/CloudCode/titles.test.cjs` (7 passed), `author_title_catalog.py --check`. API:
+`Docs/Titles/UNITY_API.md`. Affects: `MultiplayerMiniGameControllerBase` (attaches `MatchTitleReporter`), `Player`
+(`NetTitleCard`), `PlayerProfileData` (`Identity.Display`), `PlayerDataService.SetTitleDisplay`. In the editor:
+
+1. EditMode: `TitleSystemTests` green (15). The project imports `TitleCatalog.asset`, `TitleCardStyle.asset` and the
+   `CosmicShore/UI/TitleCard` shader without errors (pink means the shader failed to compile).
+2. Put a `TitleCardView` on a 400x648 rect and `Show` a card at each rarity: the halo in the family colour outside,
+   the band in steel / Blue / Jade / Fire with gold corners, the Depth ground moving, frost (Rare), ice cracks (Epic)
+   and fire veins with embers (Legendary) kept off the words. Change the colour set in Profile: the card follows.
+   At 160 px wide the badges, trackers and kind words go.
+3. Finish an arcade match with AI: `MatchTitles.Last` holds one title per pilot, MVP first place; the same titles on a
+   client as on the host.
+4. Two humans in a match: each sees the other's `NetTitleCard` filled (their banner), AI players empty.
+5. With `TitleReportGate.Enabled` still false nothing calls the `titles` endpoint (no Cloud Code warnings).
+
+## 🔴 Title card in Friends, the Faction chat and the Profile's Record tab (2026-12-09, branch claude/project-thread-rtzb1g)
+
+Rev 186 Profile and Seen (`Docs/UI/specs/titles-rev186-seen.md`). Not run in Unity. Ran outside it: the reference
+compile (player and editor: no errors in this change's code; the failures are packages the cloud machine cannot fetch),
+`author_menu_friends_drawer.py`, `author_menu_port.py`, `author_menu_profile.py` (`--check` and `--self-test`),
+`author_menu_arcade.py --check` (only the ArcadeView drift that bleeding-edge already has). In the editor:
+
+1. EditMode: `FriendProfileSourceTests`, `FactionChatTests`, `ProfileTitlesPanelTests` green.
+2. Two accounts that are friends, both on this build, both with a saved banner title (Profile > Customize > SAVE).
+   On A, open the Friends drawer: B's row reads name, banner title (in its family's type and colour), status; the row is
+   64 tall and nothing overlaps the verb.
+3. Hover B's avatar (or move the pad onto the row): the card opens beside the drawer with B's title card on top (the
+   rarity colours, B's badges and trackers), the state, the game row in a match, and the row's verb under it. The card
+   stays on screen (it is ~883 tall): nothing clipped under the top nav or the screen's foot.
+4. A friend on an older build (or with no titles): the old avatar header shows instead and the card is ~364 tall.
+5. B changes their banner and goes to a match and back (presence is re-sent): A's row and card follow.
+6. Port > Faction messages: B sends a message; on A, press it (A / Y / click): B's card shows left of REPORT / MUTE /
+   CANCEL, inside the feed. A message from an older build opens the actions with no card.
+7. Profile: RECORD shows your card (400 x 648), CUSTOMIZE THE CARD, the record numbers, the title streak, three
+   ladders with bars, the rarity counts. LB / RB step RECORD > STATS > COLOUR SETS > CUSTOMIZE and back.
+8. STATS shows the old page unchanged (pilot strip, Favourites, fly time by vessel, Audio Studio); CHANGE AVATAR and
+   RENAME work there. On Customize, the Pilot slot's CHANGE opens the picker on STATS.
+9. Phone (390 x 844 class) and iPad: the drawer card and the Profile's card fit; gamepad focus rings on every control.

@@ -23,11 +23,15 @@ namespace CosmicShore.UI
         /// <summary>Our invite to them is out (INVITE reads "Invited", inert).</summary>
         public readonly bool InvitePending;
         public readonly OnlineInfoEntry.JoinMode Join;
+        /// <summary>The pilot's title card in its compact form (TitleCardData.ToCompact), as their presence published it;
+        /// empty: none known (Rev 186 Seen).</summary>
+        public readonly string TitleCard;
 
         public FriendProfile(string playerId, string displayName, Sprite avatar, Color? domainColour,
                              OnlineInfoEntry.Status status, int partyMemberCount, int partyMaxSlots, string matchName,
-                             bool canInvite, bool invitePending, OnlineInfoEntry.JoinMode join)
+                             bool canInvite, bool invitePending, OnlineInfoEntry.JoinMode join, string titleCard = null)
         {
+            TitleCard = titleCard ?? string.Empty;
             PlayerId = playerId;
             DisplayName = displayName;
             Avatar = avatar;

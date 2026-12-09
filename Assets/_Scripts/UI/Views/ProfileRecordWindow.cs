@@ -188,6 +188,9 @@ namespace CosmicShore.UI
             if (picker) picker.Open();
         }
 
+        /// <summary>Opens the favourite-pilot picker (the Profile's Customize tab sends its pilot slot here).</summary>
+        public void OpenPilotPicker() => OpenPicker();
+
         public void Refresh()
         {
             var profile = Profiles != null ? Profiles.CurrentProfile : null;

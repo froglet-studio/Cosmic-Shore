@@ -538,6 +538,15 @@ namespace CosmicShore.UI
             };
         }
 
+        /// <summary>The title card a friend's presence carries (TitleCardData compact form); empty for anyone else.</summary>
+        string FriendTitleCard(string playerId)
+        {
+            if (!friendsData || friendsData.Friends == null || string.IsNullOrEmpty(playerId)) return string.Empty;
+            foreach (var friend in friendsData.Friends)
+                if (friend.PlayerId == playerId) return friend.TitleCard;
+            return string.Empty;
+        }
+
         void PopulateOnlineEntry(OnlineInfoEntry entry, PartyPlayerData player)
         {
             var status = ResolveRemoteStatus(player, out int memberCount, out int maxSlots, out string matchName);
@@ -585,6 +594,8 @@ namespace CosmicShore.UI
                 joinMode: joinMode,
                 onJoin: OnJoinClicked,
                 onSpectate: OnSpectateClicked);
+            // Rev 186 Seen: a friend's title card, from their presence (empty for a pilot who is not a friend).
+            entry.SetTitleCard(FriendTitleCard(player.PlayerId));
 
             // Preserve pending-invite tint if we have an outgoing invite in flight - while they can still take it
             // (section 267, bug 2: a pilot who started a match or filled a party kept CANCEL for up to a minute).

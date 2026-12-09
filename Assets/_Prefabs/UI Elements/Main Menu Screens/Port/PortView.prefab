@@ -367,6 +367,7 @@ MonoBehaviour:
   muteLabel: {fileID: 1090808782307880067}
   muteTemplate: Mute {name}
   cancelButton: {fileID: 836789951071011258}
+  senderCard: {fileID: 885774813653319559}
   mutedGroup: {fileID: 2311272528771917}
   mutedText: {fileID: 830243984529201302}
   mutedTemplate: 'Muted pilots: {count}'
@@ -4512,6 +4513,7 @@ RectTransform:
   - {fileID: 772514763996560062}
   - {fileID: 750688512733501165}
   - {fileID: 112646133541718926}
+  - {fileID: 189500367981069541}
   m_Father: {fileID: 458877109791924974}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
@@ -5301,6 +5303,55 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 695917015770143984, guid: c697666178fa5f2c835977d9aeb8d924, type: 3}
   m_PrefabInstance: {fileID: 3113414777298659}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &478799786020090101
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 189500367981069541}
+  - component: {fileID: 885774813653319559}
+  m_Layer: 5
+  m_Name: SenderCard
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &189500367981069541
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 478799786020090101}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 702871429116633352}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: -16, y: 0}
+  m_SizeDelta: {x: 340, y: 551}
+  m_Pivot: {x: 1, y: 1}
+--- !u!114 &885774813653319559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 478799786020090101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 315ab3801d074412b51d61d86bbf15d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  style: {fileID: 0}
 --- !u!1 &337624811133673449
 GameObject:
   m_ObjectHideFlags: 0

@@ -1157,6 +1157,7 @@ namespace CosmicShore.Gameplay
             NetDefaultVesselType.OnValueChanged += OnNetDefaultVesselTypeChanged;
             NetVesselId.OnValueChanged += OnNetVesselIdChanged;
             NetAvatarId.OnValueChanged += OnNetAvatarIdChanged;
+            SpawnTitleCard();   // Player.TitleCard.cs
 
             // --- Server writes (server-perm vars) ---
             // Domain is NOT assigned here. Humans default to Jade (the NetDomain
@@ -1298,6 +1299,7 @@ namespace CosmicShore.Gameplay
             NetDefaultVesselType.OnValueChanged -= OnNetDefaultVesselTypeChanged;
             NetVesselId.OnValueChanged -= OnNetVesselIdChanged;
             NetAvatarId.OnValueChanged -= OnNetAvatarIdChanged;
+            DespawnTitleCard();   // Player.TitleCard.cs
 
             if (playerDataService != null)
                 playerDataService.OnProfileChanged -= HandleProfileLoadedAfterSpawn;

@@ -71,6 +71,35 @@ namespace CosmicShore.Tests
             Assert.AreEqual(Status.InMatch, p.Status);
             Assert.AreEqual("Regatta", p.MatchName);
         }
+        [Test]
+        public void TheTitleCardRidesOnTheProfile_AndAChangeIsAnnounced()
+        {
+            _row.Populate("p4", "Vey", null, Status.Online, 0, 4, null, onInvite: _ => { });
+            Assert.IsTrue(_row.TryGetProfile(out var before));
+            Assert.AreEqual(string.Empty, before.TitleCard, "a pilot whose presence carries no card has none");
+            int changes = 0;
+            _row.ProfileChanged += () => changes++;
+            _row.SetTitleCard("{\"v\":1}");
+            _row.SetTitleCard("{\"v\":1}");
+            Assert.AreEqual(1, changes, "the same card twice is one change");
+            Assert.IsTrue(_row.TryGetProfile(out var after));
+            Assert.AreEqual("{\"v\":1}", after.TitleCard);
+        }
+
+        [Test]
+        public void TheCardIsAsTallAsItsHeaderOverItsBody()
+        {
+            Assert.AreEqual(128f + 236f, FriendProfilePopup.CardHeight(false, 128f, 647f, 236f));
+            Assert.AreEqual(647f + 236f, FriendProfilePopup.CardHeight(true, 128f, 647f, 236f));
+        }
+
+        [Test]
+        public void AFriendKeepsTheCardTheirPresencePublished()
+        {
+            var friend = new CosmicShore.ScriptableObjects.FriendData("p5", "Orin", 1, "In Menu", "{\"v\":1}");
+            Assert.AreEqual("{\"v\":1}", friend.TitleCard);
+            Assert.AreEqual(string.Empty, new CosmicShore.ScriptableObjects.FriendData("p6", "Sable").TitleCard);
+        }
     }
 }
 #endif
