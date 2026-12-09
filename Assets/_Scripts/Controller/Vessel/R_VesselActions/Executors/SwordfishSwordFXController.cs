@@ -26,14 +26,16 @@ namespace CosmicShore.Gameplay
     ///     crackle spark at the exact blade point that made contact
     ///     (<see cref="SkimmerSwingKinematics.ClosestBladePoint"/>); a dim DENIED spark
     ///     when a non-energized blade bounces off a super-shielded prism.
-    ///  4. BLADE TRACERS — a comb of hairline authored TrailRenderers spread evenly down the
-    ///     blade, tip (element 0) to hilt (fuselage-parented in the prefab so their shape never
-    ///     inherits the blade's scale). Their whole SHAPE is authored on the components — width,
-    ///     time, taper curve, gradient, material — and this controller never writes any of it;
-    ///     all it does is PLACE each emitter, insetting the two end streaks by half their own
-    ///     head width so widening one grows it into the blade rather than past the point. All
-    ///     tinted with the live blade colour via MaterialPropertyBlock, so the streaks change
-    ///     with the sword through every state.
+    ///  4. BLADE TRACERS — a comb of fine authored <see cref="VolumeTrail"/>s spread evenly down
+    ///     the blade, tip (element 0) to hilt (fuselage-parented in the prefab so their shape never
+    ///     inherits the blade's scale). Each is a prism-cut lozenge VOLUME in the fleet's facing
+    ///     two-tone, not a camera-facing ribbon (world-look R2, 2026-12-09: the five hairline
+    ///     TrailRenderers were the audit's worst flat offender). Their whole SHAPE is authored on
+    ///     the components — time, head width, depth, taper curve, material — and this controller
+    ///     never writes any of it; all it does is PLACE each emitter, lay its long diagonal down the
+    ///     blade, and inset the two end streaks by half their own head width so widening one grows
+    ///     it into the blade rather than past the point. All tinted with the live blade colour via
+    ///     MaterialPropertyBlock, so the streaks change with the sword through every state.
     ///
     /// Camera shake (super-shield pop, crystal burst) fires for the LOCAL human pilot
     /// only. See <c>RHINO_ENERGY_SWORD.md</c>.
@@ -42,8 +44,6 @@ namespace CosmicShore.Gameplay
     {
         static readonly int ColorId     = Shader.PropertyToID("_Color");
         static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
-        static readonly int Color0Id    = Shader.PropertyToID("_Color0");
-        static readonly int Color1Id    = Shader.PropertyToID("_Color1");
 
         [Header("Config (all tuning lives here)")]
         [SerializeField] private ShieldSkimmerScaleConfigSO config;
@@ -53,12 +53,13 @@ namespace CosmicShore.Gameplay
         [SerializeField] private MeshRenderer bodyRenderer;
         [Tooltip("The crackle overlay driver on the blade (capsule surface mode). Falls back to this GameObject's controller.")]
         [SerializeField] private ForcefieldCrackleController crackle;
-        [Tooltip("The sword's streaks — hairline TrailRenderers spread evenly down the blade, tip " +
-                 "(element 0) to hilt (last). Fuselage children, so the blade's scale never distorts " +
-                 "them. TUNE THEM ON THE COMPONENTS — width, time, taper curve, gradient and material " +
-                 "are all yours and nothing here overwrites them; this only re-seats each emitter " +
-                 "every frame. Add or remove entries freely: the spread is derived from the count.")]
-        [SerializeField] private TrailRenderer[] bladeTracers;
+        [Tooltip("The sword's streaks — fine VolumeTrails (prism-cut lozenges) spread evenly down the blade, " +
+                 "tip (element 0) to hilt (last). Fuselage children, so the blade's scale never distorts " +
+                 "them. TUNE THEM ON THE COMPONENTS — time, head width, depth, taper curve and material " +
+                 "are all yours and nothing here overwrites them; this only re-seats each emitter and lays " +
+                 "its width down the blade every frame. Add or remove entries freely: the spread is derived " +
+                 "from the count.")]
+        [SerializeField] private VolumeTrail[] bladeTracers;
 
         /// <summary>The blade body's renderer. The surge's sword ring copies its property block onto each copy,
         /// so every sword in the ring wears the blade's live colour.</summary>
@@ -74,8 +75,6 @@ namespace CosmicShore.Gameplay
         bool _bodyColorApplied;
         Color _appliedTracerColor;
         bool _tracerColorApplied;
-        float[] _appliedTracerWidths;      // last widthMultiplier seen per tracer, for the curve re-read
-        float[] _tracerHeadWidthFactors;   // authored width curve evaluated at each emitting end
 
         float _flash;             // 0 = none, 1 = full white-out; decays each Tick
         float _energizedBlend;    // 0 = heat ramp, 1 = white-hot; eased by ColorTransitionSeconds
@@ -291,20 +290,20 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// Spread the streaks evenly down the blade — element 0 on the TIP, the last on the HILT —
-        /// so the sword draws a comb of hairlines through a swing rather than one slab.
+        /// so the sword draws a comb of fine streaks through a swing rather than one slab.
         ///
-        /// Their SHAPE is yours: width, time, taper curve, gradient and material are authored on
-        /// each TrailRenderer and this never writes them. All it owns is placement, and the
-        /// spacing is EVEN by construction: ONE span is computed for the whole set, inset at each
-        /// end by half the head width of the streak that sits there (a TrailRenderer lays its
-        /// width symmetrically about the emitter's path, so an end streak parked exactly on the
-        /// point would hang half its band past it). Insetting each streak by its OWN width
+        /// Their SHAPE is yours: time, head width, depth, taper curve and material are authored on
+        /// each VolumeTrail and this never writes them. All it owns is placement and the width axis
+        /// (down the blade), and the spacing is EVEN by construction: ONE span is computed for the
+        /// whole set, inset at each end by half the head width of the streak that sits there (a
+        /// streak lays its width symmetrically about the emitter's path, so an end streak parked
+        /// exactly on the point would hang half its lozenge past it). Insetting each streak by its OWN width
         /// instead would hand every streak a different span, and the spacing would drift apart
         /// the moment two of them were tuned to different widths.
         ///
         /// (The inset is exact while the sword swings across its own axis — a swipe or chop,
-        /// which is when the streaks are visible at all. The width direction is perpendicular to
-        /// the path travelled, so on a thrust straight along the blade there is no end to align.)
+        /// which is when the streaks are visible at all. On a thrust straight along the blade the
+        /// width axis lies along the path and the volume picks any square axis: no end to align.)
         /// </summary>
         void SeatTracers()
         {
@@ -316,7 +315,6 @@ namespace CosmicShore.Gameplay
             towardTip = towardTip.sqrMagnitude > 1e-6f ? towardTip.normalized : transform.up;
 
             int count = bladeTracers.Length;
-            EnsureTracerCaches(count);
 
             // One span for every streak — see above.
             Vector3 spanTip = tip - towardTip * (0.5f * HeadWidthAt(0));
@@ -330,89 +328,46 @@ namespace CosmicShore.Gameplay
                 // 1 at element 0 (tip) running to 0 at the last (hilt).
                 float t = count == 1 ? 1f : 1f - (float)i / (count - 1);
                 tracer.transform.position = Vector3.Lerp(spanHilt, spanTip, t);
+                // The lozenge's long diagonal lies down the blade, so the comb reads as the sword's own
+                // facets swept through the swing.
+                tracer.WidthAxis = towardTip;
             }
         }
 
         float HeadWidthAt(int index)
         {
             var tracer = bladeTracers[index];
-            return tracer ? HeadWidth(tracer, index) : 0f;
+            return tracer ? tracer.HeadWidth : 0f;
         }
 
-        /// <summary>
-        /// Width at the EMITTING end of a streak: the multiplier scales the authored curve, and
-        /// the curve's value at t=0 is the end being laid down right now. The curve is re-read
-        /// only when that tracer's multiplier moves — its getter allocates a fresh AnimationCurve,
-        /// and a designer tuning one is almost always tuning the other.
-        /// </summary>
-        float HeadWidth(TrailRenderer tracer, int index)
-        {
-            float multiplier = tracer.widthMultiplier;
-            if (!Mathf.Approximately(multiplier, _appliedTracerWidths[index]))
-            {
-                _appliedTracerWidths[index] = multiplier;
-                var curve = tracer.widthCurve;
-                _tracerHeadWidthFactors[index] = curve != null && curve.length > 0 ? curve.Evaluate(0f) : 1f;
-            }
-            return multiplier * _tracerHeadWidthFactors[index];
-        }
-
-        void ForEachTracer(System.Action<TrailRenderer> action)
+        void ForEachTracer(System.Action<VolumeTrail> action)
         {
             if (bladeTracers == null) return;
             for (int i = 0; i < bladeTracers.Length; i++)
                 if (bladeTracers[i]) action(bladeTracers[i]);
         }
 
-        void EnsureTracerCaches(int count)
-        {
-            if (_appliedTracerWidths != null && _appliedTracerWidths.Length == count) return;
-            _appliedTracerWidths = new float[count];
-            _tracerHeadWidthFactors = new float[count];
-            for (int i = 0; i < count; i++)
-            {
-                _appliedTracerWidths[i] = float.NaN;   // force the first curve read
-                _tracerHeadWidthFactors[i] = 1f;
-            }
-        }
-
-        readonly Gradient _tracerGradient = new();
-        readonly GradientColorKey[] _tracerColorKeys = new GradientColorKey[2];
-        static readonly GradientAlphaKey[] TracerAlphaKeys =
-            { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(0f, 1f) };
-
         void ApplyTracerColor(Color color)
         {
             if (bladeTracers == null || bladeTracers.Length == 0) return;
-            // Steady state holds one colour for long stretches — only rebuild the gradient
-            // and property block when the colour actually moved (no per-frame allocation).
+            // Steady state holds one colour for long stretches — only refill the property block
+            // when the colour actually moved.
             if (_tracerColorApplied && ColorsClose(color, _appliedTracerColor)) return;
             _appliedTracerColor = color;
             _tracerColorApplied = true;
 
-            // Drive every colour property the authored material might expose (TrailViewer's
-            // _Color0/_Color1, generic _Color/_BaseColor) through a shared MPB — never
-            // renderer.material — plus the vertex gradient for the along-streak alpha fade.
+            // Drive the colour properties the authored material might expose (VolumeTrail's _Color,
+            // a generic _BaseColor) through one shared MPB — never renderer.material. The streak
+            // tapers out rather than fading, so there is no gradient to write.
             _tracerMpb.Clear();
             _tracerMpb.SetColor(BaseColorId, color);
             _tracerMpb.SetColor(ColorId, color);
-            _tracerMpb.SetColor(Color0Id, color);
-            _tracerMpb.SetColor(Color1Id, color);
-
-            // One gradient and one pair of key arrays, refilled in place. The colour moves EVERY frame
-            // through a flash decay and the energize blend, so the old new-Gradient-per-change was a
-            // per-frame allocation exactly when the screen was busiest. TrailRenderer.colorGradient
-            // copies on assignment, so reusing the instance is safe.
-            _tracerColorKeys[0] = new GradientColorKey(color, 0f);
-            _tracerColorKeys[1] = new GradientColorKey(color, 1f);
-            _tracerGradient.SetKeys(_tracerColorKeys, TracerAlphaKeys);
 
             for (int i = 0; i < bladeTracers.Length; i++)
             {
                 var tracer = bladeTracers[i];
                 if (!tracer) continue;
                 tracer.SetPropertyBlock(_tracerMpb);
-                tracer.colorGradient = _tracerGradient;
             }
         }
 

@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3d1e7c94b2f4e6a8c5d0b9f1e2a7c63, type: 3}
+  m_Name: CrystalFusionMateSpark
+  m_EditorClassIdentifier: 
+  lifeSeconds: 0.22
+  inShare: 0.15
+  outFrom: 0.55
+  shards:
+  - direction: {x: 0.64478, y: 0.13325, z: -0.75267}
+    reach: 0.8221
+    delay: 0
+    spinAxis: {x: 0.65342, y: 0.14041, z: 0.74386}
+    revolutions: 0.8089
+    startAxis: {x: -0.23166, y: 0.78559, z: 0.57374}
+    startAngleDegrees: 53.52056
+  - direction: {x: 0.02149, y: 0.44836, z: -0.8936}
+    reach: 0.6153
+    delay: 0.0625
+    spinAxis: {x: 0.65958, y: -0.20095, z: -0.72427}
+    revolutions: 0.7918
+    startAxis: {x: -0.64712, y: -0.36795, z: 0.66772}
+    startAngleDegrees: 141.63803
+  - direction: {x: -0.39852, y: 0.054, z: -0.91557}
+    reach: 0.7663
+    delay: 0.125
+    spinAxis: {x: 0.88774, y: 0.30763, z: 0.34247}
+    revolutions: 0.8032
+    startAxis: {x: 0.22914, y: 0.1492, z: -0.96189}
+    startAngleDegrees: 157.67741
+  - direction: {x: -0.28027, y: -0.59324, z: -0.75466}
+    reach: 0.6718
+    delay: 0.1875
+    spinAxis: {x: -0.47399, y: 0.3044, z: 0.82624}
+    revolutions: -0.7446
+    startAxis: {x: -0.56771, y: -0.02986, z: 0.82268}
+    startAngleDegrees: 40.798607
+  - direction: {x: 0.49772, y: -0.23196, z: -0.83575}
+    reach: 0.6356
+    delay: 0.25
+    spinAxis: {x: 0.12665, y: 0.54246, z: -0.83048}
+    revolutions: -0.5468
+    startAxis: {x: -0.32674, y: -0.19013, z: 0.92579}
+    startAngleDegrees: 205.78294

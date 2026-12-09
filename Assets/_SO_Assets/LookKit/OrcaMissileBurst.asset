@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3d1e7c94b2f4e6a8c5d0b9f1e2a7c63, type: 3}
+  m_Name: OrcaMissileBurst
+  m_EditorClassIdentifier: 
+  lifeSeconds: 0.32
+  inShare: 0.1
+  outFrom: 0.5
+  shards:
+  - direction: {x: 0.43315, y: 0.43441, z: -0.78972}
+    reach: 1.9199
+    delay: 0
+    spinAxis: {x: -0.52447, y: -0.68102, z: 0.51102}
+    revolutions: -0.9468
+    startAxis: {x: -0.9465, y: -0.30297, z: 0.11108}
+    startAngleDegrees: 94.02008
+  - direction: {x: -0.10822, y: 0.85773, z: -0.50258}
+    reach: 1.5744
+    delay: 0.04
+    spinAxis: {x: -0.59293, y: -0.77051, z: -0.23398}
+    revolutions: -0.8301
+    startAxis: {x: 0.03044, y: -0.13284, z: -0.99067}
+    startAngleDegrees: 66.87506
+  - direction: {x: -0.45797, y: 0.09107, z: -0.88429}
+    reach: 1.8282
+    delay: 0.08
+    spinAxis: {x: -0.07504, y: -0.62701, z: 0.77539}
+    revolutions: 1.0418
+    startAxis: {x: -0.4033, y: 0.66926, z: -0.62405}
+    startAngleDegrees: 171.9114
+  - direction: {x: -0.79765, y: -0.24147, z: -0.55267}
+    reach: 1.2799
+    delay: 0.12
+    spinAxis: {x: -0.77572, y: -0.30813, z: 0.55075}
+    revolutions: 1.0516
+    startAxis: {x: -0.85966, y: -0.46775, z: -0.2054}
+    startAngleDegrees: 72.883095
+  - direction: {x: -0.11082, y: -0.94192, z: -0.31702}
+    reach: 1.8245
+    delay: 0.16
+    spinAxis: {x: -0.95098, y: -0.30155, z: -0.06859}
+    revolutions: -0.6691
+    startAxis: {x: -0.87014, y: 0.18021, z: 0.45867}
+    startAngleDegrees: 38.012314
+  - direction: {x: 0.66381, y: -0.62635, z: -0.40872}
+    reach: 1.7814
+    delay: 0.2
+    spinAxis: {x: 0.84057, y: -0.42709, z: 0.33323}
+    revolutions: -0.6057
+    startAxis: {x: -0.62062, y: 0.57232, z: -0.53599}
+    startAngleDegrees: 215.12732

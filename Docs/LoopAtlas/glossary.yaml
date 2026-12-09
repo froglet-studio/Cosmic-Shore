@@ -1,0 +1,436 @@
+# The Froglet Atlas glossary: the words the atlas, its pages, its docs, its tools and its skills use.
+# GLOSSARY.md is generated from this file (`python3 Tools/Build/froglet_atlas terms --write`), the Terms view reads it,
+# and `froglet_atlas terms` lints the atlas's docs, pages and skills for the phrases listed under `avoid`.
+#
+# Garrett, 2026-12-09: "we need the terminology so others can work on this and add their features and tools too."
+# Rule for a new word: reuse one below before minting one. A contributor who needs a new thing adds its term here in the
+# same PR (id, term, group, is; `code` where it lives; `avoid` only for a wrong word someone actually used).
+#
+# Fields: id (stable), term (the word to say), group, is (one or two plain sentences), code (where it lives: files,
+# data keys, CLI), aka (older or informal words that still mean the same thing: fine in old text, not in new UI),
+# avoid ([phrase, say instead]: wrong or confusing phrases the lint flags; matched case-sensitively as whole words),
+# see (other term ids).
+schema: 1
+groups:
+- id: hub
+  name: Finding your way
+  is: The page and how you move around it.
+- id: data
+  name: What a view is made of
+  is: The contract every view generator keeps (VIEWS.md).
+- id: work
+  name: How work moves
+  is: Layers, the steps that move an idea between them, and who may take each step (PROCESS.md).
+- id: bench
+  name: Workbenches
+  is: Pages of the atlas where you change one kind of thing, not only look at it.
+- id: build
+  name: Building on the atlas
+  is: What a contributor writes to add a view, a lens, a workbench or a tool.
+- id: game
+  name: Game words the atlas leans on
+  is: The game's own words, defined where the game defines them. The loop ladder (Pulse to Era), drivers and
+    handoffs live in model/vocabulary.yaml and show in the Terms view beside these.
+terms:
+# ---------------------------------------------------------------------------------------------------------- hub
+- id: atlas
+  term: Froglet Atlas
+  group: hub
+  is: The one page where everything Froglet is reached by zooming, switching between views, with workbenches for
+    changing things. "The atlas" for short. It is the claude.ai artifact https://claude.ai/artifact/8XkvFKuTFeEpRoLfp8QQpw.
+  code: index.html (Docs/LoopAtlas/page/froglet.template.html), Tools/Build/froglet_atlas
+  aka: [the map, the loop map]
+  avoid:
+  - [Froglet atlas, Froglet Atlas]
+  see: [view, workbench, loop-atlas]
+- id: loop-atlas
+  term: Loop Atlas
+  group: hub
+  is: The model of Cosmic Shore's gameplay loops (the YAML in Docs/LoopAtlas/model) and the view that shows it. The
+    atlas grew out of it; the name stays for the loops model, the Loops view and the /loop-atlas skill.
+  code: Docs/LoopAtlas/model/, Tools/Build/loop_atlas.py, view `loops`
+  see: [atlas, classic-map, model]
+- id: classic-map
+  term: classic map
+  group: hub
+  is: The first Loop Atlas page, still served beside the atlas as loops.html. The Loops view opens it.
+  code: loops.html (Docs/LoopAtlas/page/atlas.template.html), `loop_atlas.py build --html`
+  see: [loop-atlas]
+- id: code-atlas
+  term: Code Atlas
+  group: hub
+  is: The whole repository as zoomable containers, down to every serialized value; the Code view and the Code
+    container on loops, vessels and abilities.
+  code: Docs/LoopAtlas/CODE.md, Tools/Build/code_atlas.py, code/ beside the page
+  see: [view, container]
+- id: view
+  term: view
+  group: hub
+  is: One way of slicing the studio, shown as one tab of the atlas (Loops, Code, Fleet, Games, People, Time, ...).
+    A view is a tree of nodes under one root.
+  code: views-out/<view>/view.json, Tools/Build/froglet_atlas/views/<view>.py, VIEWS.md section 9
+  aka: [tab]
+  see: [view-tabs, record, generator]
+- id: view-tabs
+  term: view tabs
+  group: hub
+  is: The row of tabs across the top of the atlas, one per view, plus a tab per workbench.
+  aka: [the switcher]
+  see: [view, workbench]
+- id: node
+  term: node
+  group: hub
+  is: One thing drawn on the atlas as a circle (a vessel, a loop, a file, a person, a week). Every node is a record
+    with a canonical id, so the same thing can be a node in many views.
+  aka: [circle, place]
+  see: [record, container, canonical-id]
+- id: container
+  term: container
+  group: hub
+  is: A node that holds other nodes. You zoom into a container to see what it holds; containers nest without end
+    (semantic zoom). The Fleet view's vessel is a container of its abilities, games, pilots and code.
+  aka: [ring]
+  see: [node, zoom, relation-box]
+- id: zoom
+  term: zoom
+  group: hub
+  is: Moving into a container (or back out). The atlas has no links to follow and no floor; you get anywhere by
+    zooming, and the same thing is found in many places (equivalent places).
+  aka: [dive, fly to]
+  see: [container, equivalent]
+- id: card
+  term: card
+  group: hub
+  is: The panel beside the canvas (a bottom sheet on phones) that describes the selected node, lists its relations,
+    says which other views hold it ("Also in") and carries its buttons, such as the one that opens a workbench.
+  aka: [panel]
+  see: [node, also-in, workbench]
+- id: also-in
+  term: Also in
+  group: hub
+  is: The card's list of other views that hold the same thing; one tap switches view and keeps you on it.
+  code: froglet.template.html alsoIn(), atlas.json xref
+  see: [canonical-id, equivalent]
+- id: relation-box
+  term: relation box
+  group: hub
+  is: A container on a node that holds its related nodes, one box per relation (Code, Docs, Owner, Did, Games ...).
+    The related nodes are the real nodes, so you keep zooming into them.
+  code: record `r`, the view's `rels` labels
+  aka: [box]
+  see: [relation, container]
+- id: group
+  term: group
+  group: hub
+  is: A container the page or a generator makes only to keep a crowded container readable (by family, by element,
+    by letter). Its id starts `bucket:` and it is never linked from another view. Name a group by what is in it,
+    never by an alphabetical range.
+  code: View.bucket(), `bucket:` ids
+  aka: [bucket]
+  see: [container]
+- id: lens
+  term: lens
+  group: hub
+  is: A measure that colours (and optionally sizes) every node of any view, rolled up through the tree, such as
+    effort hours, commits, lines or open risks. Picked in the Lens menu.
+  code: views-out/lenses/<lens>.json, a record's `m`, VIEWS.md section 7
+  aka: [colour by]
+  see: [measure, view]
+- id: find
+  term: Find
+  group: hub
+  is: The search box over every loaded view's names, tags and ids.
+- id: layer-filter
+  term: layer menu
+  group: hub
+  is: The menu that dims nodes not on the chosen layer (All, Current, Planned, Proposed).
+  see: [layer]
+# ---------------------------------------------------------------------------------------------------------- data
+- id: record
+  term: record
+  group: data
+  is: The data behind a node; one entry in a view's records, with a kind, a name, its parent and children, relations,
+    facts, measures, layer and status.
+  code: VIEWS.md section 3, View.add()
+  see: [node, canonical-id]
+- id: canonical-id
+  term: canonical id
+  group: data
+  is: An id that says what a thing is, not where it sits (`V:Squirrel`, `L:arc.activation`, `P:Garrett`), so two
+    views showing the same thing use the same id. The prefix is the kind of thing.
+  code: VIEWS.md section 2
+  aka: [id]
+  see: [equivalent]
+- id: equivalent
+  term: equivalent
+  group: data
+  is: Two ids for the same thing (`V:Squirrel` and `L:vessel/Squirrel`), or two places where the same node sits. Their
+    cards and lenses merge.
+  code: record `x`
+  see: [canonical-id, zoom]
+- id: kind
+  term: kind
+  group: data
+  is: What sort of node a record is within its view (vessel, ability, doc, person, week); the view gives each kind a
+    label and colour.
+  code: record `k`, view `kinds`
+- id: relation
+  term: relation
+  group: data
+  is: A named link from one node to any node in any view (code, docs, owner, by, uses, feeds, measures ...). The build
+    writes the reverse end.
+  code: record `r`, VIEWS.md section 4
+  see: [relation-box]
+- id: measure
+  term: measure
+  group: data
+  is: A number on a node (lines, commits, hours, events, players). Any measure can be used as a lens.
+  code: record `m`
+  see: [lens]
+- id: generator
+  term: view generator
+  group: data
+  is: The Python that builds one view from the repo or a snapshot. It returns records and lenses and writes no files.
+  code: Tools/Build/froglet_atlas/views/<view>.py, `def build(ctx)`
+  see: [view, snapshot]
+- id: snapshot
+  term: snapshot
+  group: data
+  is: Data from outside the repo (Notion, analytics) committed as JSON so the atlas builds offline and in CI.
+  code: Docs/LoopAtlas/views-in/<source>/ with a README.md on how and when it was fetched
+  see: [generator]
+- id: model
+  term: model
+  group: data
+  is: The YAML under Docs/LoopAtlas/model, the source of truth for loops, vessels, items and reworks. Pages and
+    model.json are built from it, never edited by hand.
+  code: Docs/LoopAtlas/model/, model.json (generated)
+  see: [loop-atlas]
+# ---------------------------------------------------------------------------------------------------------- work
+- id: layer
+  term: layer
+  group: work
+  is: Which version of the studio a node is on. There are three, and each is a kind of work.
+  code: record `ly`; data keys `now`, `plan`, `prop` (`x` = only Proposed)
+  see: [current, planned, proposed]
+- id: current
+  term: Current
+  group: work
+  is: The layer that is the game (or studio) today. Changing it is development, and only building changes it.
+  code: data key `now`
+  aka: [Now]
+  avoid:
+  - [Now layer, Current layer]
+  - [graduate to Now, graduate to Current]
+  - [reach Now, reach Current]
+  - [reaching Now, reaching Current]
+  - [Now is rewritten, Current is rewritten]
+  - [rewrite Now, rewrite Current]
+  - [Now's status, Current's status]
+  see: [layer, enact, done]
+- id: planned
+  term: Planned
+  group: work
+  is: The layer of what the team decided and has not built. Changing it is planning, done by the model's owner or the
+    area owner it was handed to.
+  code: data key `plan`
+  see: [layer, plan]
+- id: proposed
+  term: Proposed
+  group: work
+  is: The layer of suggestions, insights and fills for holes. Changing it is brainstorming; anyone may, Claude included.
+  code: "data key `prop`, `in: x`"
+  see: [layer, propose, hole]
+- id: graduate
+  term: graduate
+  group: work
+  is: To move an idea up a layer, Proposed to Planned to Current. Every move is a step and is logged in the ledger.
+  see: [propose, plan, enact, ledger]
+- id: propose
+  term: propose
+  group: work
+  is: The step that puts an idea on the Proposed layer. Needs nobody's yes.
+  code: "`loop_atlas.py propose`, `idea`, `propose-rework`; the Propose button"
+  aka: [brainstorm]
+- id: plan
+  term: plan
+  group: work
+  is: The step that moves an idea to Planned. A person's decision; a session records whose word it was.
+  code: "`loop_atlas.py plan`; the Plan button (editors)"
+- id: enact
+  term: enact
+  group: work
+  is: The step that decides to build something and opens its build order. A person's decision.
+  code: "`loop_atlas.py enact` (alias of `develop`); decisions `step: develop`; the Enact button"
+  aka: [develop, Build (old Board button)]
+  see: [build-order, start]
+- id: start
+  term: start
+  group: work
+  is: The step a session takes when it begins building a build order on a branch.
+  code: "`loop_atlas.py start --branch`"
+- id: done
+  term: done
+  group: work
+  is: The step in the PR that lands the change; it rewrites Current and closes the build order.
+  code: "`loop_atlas.py done --status built|part|signed`"
+- id: drop
+  term: drop
+  group: work
+  is: The step that removes a proposal or a build order; the reason stays in the ledger.
+  code: "`loop_atlas.py drop --why`"
+- id: build-order
+  term: build order
+  group: work
+  is: An enacted change the game does not have yet. Queued, then building on a branch, then closed by done.
+  code: "a loop's or item's `build` (`s: queued|building`), BOARD.md"
+  see: [enact, start, done]
+- id: hole
+  term: hole
+  group: work
+  is: An open question about a loop, with a proposed fill when someone has one.
+  code: a loop's `holes`
+- id: item
+  term: item
+  group: work
+  is: A piece of product work outside the gameplay loops, in an area (Game, App, AI, Art and sound, Launch, Tooling).
+    It moves through the layers like a loop.
+  code: model/items.yaml, `loop_atlas.py idea`
+  aka: [idea]
+- id: board
+  term: Board
+  group: work
+  is: The work list of the atlas, every build order, plan and proposal by area, where anyone asks and an editor
+    decides. Also written to BOARD.md. "Board" never means the database.
+  code: BOARD.md (generated), the Board view of the classic map
+  avoid:
+  - [The board refused it, The atlas database refused it]
+  - [Board not connected, Database not connected]
+  - [Board not reachable, Database not reachable]
+  see: [database]
+- id: database
+  term: atlas database
+  group: work
+  is: The artifact's shared store that the atlas's pages write to (notes, requests, decisions, verdicts, applied).
+    A request asks; only a decision, which only an editor can write, moves anything.
+  code: collections notes, requests, decisions, verdicts, applied/<id> (PROCESS.md, "From the map")
+  aka: [the map's database]
+  see: [request, decision, steward]
+- id: request
+  term: request
+  group: work
+  is: A row anyone signed in writes to ask for a step (propose a rework, ask to plan or enact). Moves nothing alone.
+  code: database `requests`
+- id: decision
+  term: decision
+  group: work
+  is: A row only an editor writes that takes a step (plan, enact, drop).
+  code: database `decisions`
+- id: editor
+  term: editor
+  group: work
+  is: A person who may edit the atlas artifact, and so write decisions. Today the model's owner, Garrett.
+  see: [owner]
+- id: owner
+  term: owner
+  group: work
+  is: The person who decides for a piece of the model (the model's owner, an area's owner in Docs/TEAM.json).
+- id: steward
+  term: steward run
+  group: work
+  is: The daily scheduled session that applies the database's decisions to the model, proposes what it found, takes
+    one build order, opens the PR and republishes the atlas.
+  code: /loop-atlas section 8
+- id: ledger
+  term: ledger
+  group: work
+  is: One line per step taken (who, what, when), appended by the tool, never edited.
+  code: Docs/LoopAtlas/ledger.jsonl
+# ---------------------------------------------------------------------------------------------------------- workbenches
+- id: workbench
+  term: workbench
+  group: bench
+  is: A page of the atlas where you edit one kind of thing and send the edit through propose, plan and enact, with
+    the prompts that build it. It opens from the view tabs and from the card of every node it can edit, and it writes
+    only to the atlas database.
+  code: Docs/LoopAtlas/page/<thing>.template.html, CONTRIBUTING.md "Add a workbench"
+  avoid:
+  - [work bench, workbench]
+  see: [vessel-workbench, rework, work-order]
+- id: vessel-workbench
+  term: Vessel workbench
+  group: bench
+  is: The workbench for a vessel's ability matrix.
+  code: vessels.html (page/vessels.template.html), Tools/Build/vessel_rework.py
+  see: [ability-matrix, rework]
+- id: ability-matrix
+  term: ability matrix
+  group: bench
+  is: A vessel's elements against its abilities, what each does, its trigger, what more of the element changes, the
+    loop shape and the level-5 upgrade.
+  code: model/rework.yaml fields, Assets/Resources/ElementalAbilityMaps
+- id: rework
+  term: rework
+  group: bench
+  is: A change to one vessel's ability matrix, moved through the layers like a loop.
+  code: fleet/<Vessel>.yaml `reworks`, ids `rw-<vessel>-<id>`
+- id: work-order
+  term: work order
+  group: bench
+  is: One prompt of an enacted change, for one area, naming the skill that does it. A workbench's change becomes an
+    intro plus work orders.
+  code: model/rework.yaml, Docs/LoopAtlas/reworks/<id>.md
+  aka: [prompt]
+- id: studio
+  term: studio
+  group: bench
+  is: A separate artifact for tuning and trying things (the Vessel Studio). A studio is the source of truth for what it
+    tunes; a workbench edits the model and sends work.
+  code: /vessel-studio
+  see: [workbench]
+# ---------------------------------------------------------------------------------------------------------- build
+- id: skill
+  term: skill
+  group: build
+  is: A Claude routine in .claude/skills/<name>/SKILL.md, run as /<name>. Shown in the Tools view.
+  code: "`skill:` ids"
+- id: tool
+  term: build tool
+  group: build
+  is: A script or package under Tools/Build that builds, checks or writes something. Shown in the Tools view.
+  code: "`tool:` ids"
+  aka: [tool]
+- id: contract
+  term: contract
+  group: build
+  is: The written rules a view, lens or workbench keeps so the atlas can load it. VIEWS.md and views.schema.json are
+    the views' contract; `froglet_atlas check` enforces it.
+- id: publish
+  term: republish
+  group: build
+  is: Sending the built pages to the atlas artifact's same URL. Never a second atlas.
+  code: /loop-atlas section 6
+# ---------------------------------------------------------------------------------------------------------- game
+- id: vessel
+  term: vessel
+  group: game
+  is: A ship class a player flies (Squirrel, Sparrow, Manta ...). Its kit is four elemental abilities.
+  code: "`V:` ids, Docs/LoopAtlas/model/fleet/<Vessel>.yaml"
+  aka: [hull]
+- id: element
+  term: element
+  group: game
+  is: Time, Charge, Mass or Space (and Omni). Each ability belongs to one, and the element's level scales it.
+  code: "`E:` ids"
+- id: ability
+  term: ability
+  group: game
+  is: What a vessel does for one element. On the loop ladder it is a Verb.
+  code: "`A:<Vessel>/<Element>`, equivalent to `L:verb/<Vessel>/<Element>`"
+  aka: [verb]
+- id: game-card
+  term: game
+  group: game
+  is: An arcade, arena or party game, by its card. Each element of a vessel has its game.
+  code: "`G:` ids"
+  aka: [mode, card]

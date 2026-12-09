@@ -616,17 +616,17 @@
   },
   "Mass": {
    "ability": "Heavy Hole",
-   "does": "Mass is the weight of your swing's black hole: it pulls prisms harder and from further out, and swallows more of them, which feeds Space 5 Accretion. It never pulls a vessel and never changes your swing.",
-   "trigger": "Passive - while your swing hole is up",
-   "scales": "More Mass makes the hole pull prisms harder: x1 at rest to x3 at level 10.",
+   "does": "Mass is the weight of your black hole: it pulls prisms harder and from further out, and swallows more of them. Every 10 rival or neutral prisms your holes swallow is one Mass petal; your own trail pays nothing. A hole that swallowed 3 or more leaves a stone when it dies: one shielded prism of your colour where the hole was, bigger the more Mass you have. It never pulls a vessel and never changes your swing.",
+   "trigger": "Passive - while your hole is up, and when it dies",
+   "scales": "More Mass makes the hole pull prisms harder (x1 to x3 at level 10) and the stone bigger (x1.5 to x6.5 a trail prism).",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md"
   },
   "Space": {
    "ability": "Catch Orbit",
-   "does": "One trigger lays one black hole close by on that side: fly past it and it swings you round toward it, as far as your stick asks, then lets you go on that heading with the swing's speed. Both triggers together lay two holes ahead, one each side: fly between them and they slingshot you straight forward, faster the cleaner your line through the middle; squeeze one harder to bend the pass its way. A faint wireframe reticle, seen only by you, draws the path the swing will fly and its exit.",
-   "trigger": "LT or RT for a turn; both together for the forward slingshot; release mid-swing to leave at once",
-   "scales": "More Space starts the swing from further out.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md section 1b (lone turn, paired warp, the swing reticle)"
+   "does": "Hold the right stick where you want the hole (let go and the reticle returns to rest) and place a black hole there with RT: fly past it and it swings you round toward it, then lets you go on that heading with the swing's speed. A tap is a half turn; hold and squeeze for more. Place a second hole on the other side while the first is up and a pass between them slingshots you straight forward. The left stick alone flies.",
+   "trigger": "Right stick aims, RT places; hold RT to pick the angle, release mid-swing to leave at once",
+   "scales": "More Space starts the swing from further out and lets the reticle reach further.",
+   "source": "Docs/Stoat/CONTROLS_PLAN.md; Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md section 1 (the placed hole)"
   },
   "Time": {
    "ability": "Timed Slingshot",

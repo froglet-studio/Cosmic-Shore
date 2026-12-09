@@ -38,7 +38,7 @@ namespace CosmicShore.Gameplay
     /// the authored target and the arena's ring count - one authority), a start line behind gate
     /// 0, and an attached AI's aim down its own rail.</para>
     /// </summary>
-    public class RegattaController : GateRaceController, IPlayerSpawnLine, IGobyRaceCoach
+    public class RegattaController : GateRaceController, IGobyRaceCoach
     {
         [Header("Regatta")]
         [Tooltip("The scene's Cell. Its EXPECTED config carries the arena prefab whose seed and " +
@@ -103,7 +103,7 @@ namespace CosmicShore.Gameplay
         /// prefab asset's seed and circuit row; the fallback (no cell resolved yet) reads the drawn
         /// pool entry's prefab directly.
         /// </summary>
-        public bool TryBuildSpawnPoses(int count, out Pose[] poses)
+        public override bool TryBuildSpawnPoses(int count, out Pose[] poses)
         {
             // The spawn chain can ask before this controller's OnNetworkSpawn has drawn the match's circuit: draw it
             // now (once - the spawn's own draw then keeps it), so the start line sits behind the circuit's gate 0.

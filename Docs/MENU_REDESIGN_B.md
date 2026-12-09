@@ -11747,6 +11747,15 @@ leading with the row's verb (`FriendProfilePopup.rowVerbFirst`), written by `aut
 4 s), 7 (the whole row opens the card). Bugs 5 and 6 are left as they were: the card already offers Join beside Invite,
 and Spectate's greyed state needs a reason word the board does not give.
 
+**Second pass (2026-12-08):** Shombith, over a picture of the merged build: "Pretty sure this is the old friend UI".
+It was: the first build moved the seats and kept everything else. Now as the board draws it: the central halo (disc, ring
+and glow, 176 across, tinted the host's domain colour through `ArcadeLobbyList.hostHalo`) round the host, the host left of
+the row so its name fits beside the halo, every seat of the party in the row (`crownEverySeat`; a free seat is a ring
+with a +, "Open seat", "Invite a pilot"), no box round the party, no Invite button (the open seat is the invite; the
+fields are gone from `ArcadeLobbyList`), "You host · n seats open" left with Leave party right, one header line
+"Party 1 / 4 · 2 online", and no sea behind the drawer (`Sea_Window.mat`'s navy wash and waves were the blue). The seat
+role words are authored (`KitPartySlot`: "You · Host", "In your party"; they were C# literals).
+
 ## 268. Rev 174-179 mockups: match titles - the Title Codex, profile card themes and Customize, the pre-game card intro, the scoreboard, the profile, the 10-in-a-row reward (2026-12-08, awaiting a pick)
 
 **Asked (Shombith, 2026-12-08):** "at the end of each game every user should get a tag or a title. So the player who

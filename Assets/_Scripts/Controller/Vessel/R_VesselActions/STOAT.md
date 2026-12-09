@@ -1,3 +1,9 @@
+> **2026-12-10 - LT IS THE NECK LATCH; THE RIPPLE IS RETIRED (Yash).** Charge is now the neck latch, labelled Neck Bite in the game (level 5 Big Game):
+> the left trigger lunges at the creature or rival nearest the middle of the screen and bites it. `StoatRippleExecutor`
+> left the prefab, so a collapsing hole throws nothing, and LT no longer lays the left hole (`StoatSlingLeftAction` is
+> bound to nothing). Everything below that names the ripple, Siphon or the left trigger's hole describes the kit before
+> this date. As built: `STOAT_LATCH.md`.
+>
 > **2026-12-03 - A HOLE PER TRIGGER, AND THE PAIR (Yash: "if we press both LT and RT, then spawn two black holes ...
 > maneuver towards the middle of those two black holes, and that will pull us faster and then shoot us forward more
 > faster").** LT owns the left hole and RT the right; a hole is up while its trigger is held and collapses 0.35 s after it
@@ -39,7 +45,34 @@ Its game is **Slingshot** (`GameModes.Slingshot = 64`, `Arcade/SLINGSHOT.md`): a
 the only speed past cruise. The black hole itself — the pull on prisms, the lens, the tides — is documented in
 `Docs/BLACK_HOLE.md` and not repeated here.
 
-## 1. The loop — the swing (2026-11-11; one slingshot 2026-11-19; a hole per trigger and the pair 2026-12-03; swimming strokes and the smooth feel 2026-12-04)
+## 1. The loop — the swing (2026-11-11; one slingshot 2026-11-19; a hole per trigger and the pair 2026-12-03; swimming strokes and the smooth feel 2026-12-04; the placed hole 2026-12-10)
+
+### The placed hole: one thumb, one trigger (Yash, 2026-12-10; `Docs/Stoat/CONTROLS_PLAN.md`) — READ THIS FIRST
+
+This replaces the two-trigger input described in the rest of this section. The swing itself (the catch, the turn, the
+fling, the warp, the pair's maths, the strokes) is unchanged; only WHERE a hole is laid and WHAT lays it changed.
+
+| Input | What happens |
+|---|---|
+| **Left stick** | flies the hull, one thumb: pitch, yaw and bank, at full throttle (`StoatVesselTransformer`: the base vector flight on the Stoat's warp clock, only the stick it reads changed) |
+| **Right stick** | its POSITION is the hole RETICLE's place (eased `aimEaseSeconds` 0.08 s; `aimDeadZone` 0.15) on a plane `aimAhead` 100 u ahead, out to `aimSideMax` 60 u, never closer to the nose line than `aimMinSide` 20 u, all × Space; let go and it returns to rest in `aimReturnSeconds` 0.15 s (the last side pushed, 20 u off the nose). Read in the camera's frame (`aimFrame`): up on the stick is up on the screen |
+| **RT press** (`InputEvents.RightStickAction`, 1) | places a black hole at the reticle; it lives its full `swingSeconds` 4 s whether RT is held or not |
+| fly past it | it swings you: a hole not held turns `placedSqueeze` 0.5 (97.5°); hold RT and the squeeze picks the angle as before |
+| **RT release** | mid-swing, and only if the swing was caught during this hold: lets you go at once. A tap never throws |
+| **RT again, on the other side of the nose, the first hole still up** | THE PAIR, the straight warp (`StoatSlingMath.OppositeSides`); no window, no second button |
+| **RT again while a hole is swinging you** | a swimming stroke, laid at the reticle |
+| **a third RT** | replaces the older hole |
+| **LT** | nothing of the sling: free for the neck latch (`Docs/Stoat/CHARGE_PLAN.md`) |
+| **Mouse and keys** | WASD flies, the mouse moves the reticle (`IVesselStatus.AimsWithRightStick`), the RT key places |
+| **Phone** | a thumb flies; hold the RT disc and drag to aim, lift to place (`touchPlacesOnLift`) |
+
+The reticle is the placed hole's wireframe (a ghost hole with its horizon rings, `StoatSwingReticleConfigSO.aimAlpha`),
+the bent space-time round it and the arrow along the path the swing would fly; it is drawn while a hole can be placed.
+A hole flown past without a swing lives on (it still eats prisms) but gives no press warp. An AI has no stick: it
+aims on the side its target is on (`StoatSlingMath.AiAim`, `aiAimSharpDegrees` 0 = 20 u aside, the trained place) and
+taps RT. Retired rows: `swingAhead`, `swingSide`, `loneAhead`, `loneSide`, `pairWindowSeconds`, `pairTriggerMargin`,
+`swingReleaseSeconds`, `aiWarpPressesPair`. Wherever the text below says "LT", "the pressed side", "both triggers" or
+"the release delay", read the table above.
 
 | Input | What happens |
 |---|---|
@@ -150,6 +183,10 @@ the replicated edges; the squeeze does not, and the reticle is local to the pilo
 | `swingAhead` / `swingSide` | 120 / 60 u | where the PAIR's holes are laid (the only holes laid there since 2026-12-05; 20 % closer on 2026-12-05, Yash: "spawning way far"; 150 / 75 before, side 35 u before 2026-12-04) |
 | `swingHorizon` / `poleGM` | 0.8 u / 20 000 | its size and its pull on prisms at rest |
 | `holePull` | Mass ×1 → ×3 at 10, floor 0.5 | MASS, the heavier hole (2026-12-04): a multiplier on `poleGM`, read at the press from the replicated level. Its pull reaches 184 u at rest and 317 u at ×3; it moves no vessel (an owned hole pulls none, and the turn ω = v / d has no GM) |
+| `prismsPerFeedLevel`, `feedElement`, `feedOwnDomain` | 10, Mass, off | THE FEED (2026-12-04, confirmed 2026-12-10): every 10 rival or neutral prisms the placed holes swallow is one whole Mass petal (`BlackHole.RivalCapturedCount`, granted on the simulating machine; `STOAT_DIPOLE.md` §1b). Your own trail feeds nothing. 0 is off |
+| `stoneEnabled`, `stoneMinSwallowed` | on, 3 | THE STONE (2026-12-10, `Docs/Stoat/MASS_PLAN.md`): a hole that fed on 3 prisms or more leaves ONE shielded prism of your domain where it was, when its 0.25 s fade ends (`StoatStone.Lay`). Fewer leaves nothing |
+| `stoneScaleAtZero`, `stoneScalePerPetal`, `stoneScaleMin` / `stoneScaleMax` | 1.5, 0.5, 1 / 8 | the stone's size x the trail prism, linear in your Mass petals when the hole dies: x1.5 at Mass 0, x6.5 at Mass 10 (`StoatSlingMath.StoneScale`, the replicated count, so every peer lays the same stone) |
+| `stoneLifetime` | 0 | 0 = the stone lives as a trail prism does |
 | `swingReach` × `orbitReach` | 100 u × (Space ×1 → ×1.4) | where the swing starts — Space is reach (55 u before 2026-12-04) |
 | `swingCatchDegrees` | 90° | the swing starts once the hole is level with you, so the hole is the centre of the turn (2026-12-03; was 40°) |
 | `swingMinDegrees` / `swingMaxDegrees` | 15° / 180° | the trigger's range: a touch .. all the way in (2026-12-03; the stick's 15° / 90° before) |
@@ -324,6 +361,10 @@ validates the shipped file, so Squirrel drift can never silently re-author the S
 
 ## 4a. On a phone (2026-10-21)
 
+**2026-12-10:** one sling disc. The RT disc aims while held (drag moves the reticle) and places the hole on its lift;
+the LT disc and the `LeftStickAction` binding went with the left trigger (the neck latch adds its own). The rest of
+this section predates that.
+
 **The decision.** Garrett, 2026-10-21: "The stoat should join the mobile fleet."
 
 **The bindings.** `Stoat.prefab` `_touchActionOverrides` = the gamepad overrides, entry for entry, the same assets:
@@ -365,7 +406,7 @@ and for Time 5's Foresight coming back); `studio_to_unity.py --check` (Stoat: 25
 label Catch Orbit; reach ×1 → ×1.4; L5 Accretion — stolen prisms +4% ripple reach each, to +40%), Time = the warp (map
 label Timed Slingshot; L5 Chain since 2026-12-04: a linked swing keeps the last throw's speed, never more than one swing
 gives), Charge = Ripple (L5 Siphon), Mass = Heavy Hole (the swing hole's pull on prisms ×1 → ×3, 2026-12-04; it still
-powers the second push ×1 → ×2.5, shipped off; L5 Armoured Wake), omni = Fulmen. Yash chose both from the 2026-12-01
+powers the second push ×1 → ×2.5, shipped off; since 2026-12-10 the hole feeds Mass and leaves a stone, and L5 is Neutron Star, the super-shielded stone, which replaced Armoured Wake), omni = Fulmen. Yash chose both from the 2026-12-01
 audit (`Docs/Reports/STOAT_STATUS_2026-12-01.md` §3 item 4) after the preview
 https://claude.ai/artifact/6mLfE6CxHLtUFyVuc7r2AD. The decisions' wording is in `Docs/ElementalAbilitySystem/FLEET_MAPS.md` ▸ Stoat.
 
