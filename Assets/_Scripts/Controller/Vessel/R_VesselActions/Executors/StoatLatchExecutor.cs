@@ -27,7 +27,7 @@ namespace CosmicShore.Gameplay
     /// <para><b>The lunge moves only the Stoat.</b> The hull is flown straight at where the prey is now, its ribbon laid
     /// all the way, and leaves along the lunge's line at the speed it had before. Nothing about it touches the prey.</para>
     /// </summary>
-    public sealed class StoatLatchExecutor : ShipActionExecutorBase
+    public sealed partial class StoatLatchExecutor : ShipActionExecutorBase
     {
         [Header("Config")]
         [Tooltip("Every number of the latch: the aim, the lunge, the rival's price, Big Game, the ring, the autopilot, the audio slots.")]
@@ -114,10 +114,15 @@ namespace CosmicShore.Gameplay
             bool simulatesHull = MantaStingActionExecutor.IsSimAuthority(_status);
             if (simulatesHull)
             {
-                if (_lunging || Cooling) return;
-                // The aim is one frame old at most; an autopilot's press and a person's both read it here.
-                if (!HasLock) UpdateAim();
+                // The Lookout's view is up on this machine: its own press starts the bite (StoatLatchExecutor.Hunt.cs).
+                if (_huntViewUp) return;
+                bool hunt = HuntPressArmed;
+                if (_lunging || (Cooling && !(hunt && _huntIgnoresCooldown))) return;
+                // The aim is one frame old at most; an autopilot's press and a person's both read it here. A hunt's
+                // press keeps the aim the hunt just took.
+                if (!HasLock && !hunt) UpdateAim();
                 if (!HasLock) return;
+                if (!hunt) _huntLungeSeconds = 0f;
             }
             LetGoOfSwing();
             if (simulatesHull) BeginLunge();
@@ -152,6 +157,12 @@ namespace CosmicShore.Gameplay
             if (_lunging)
             {
                 StepLunge(Time.deltaTime);
+                HideRing();
+                return;
+            }
+            // The Lookout's view is up: the hunt aims and draws its own rings, and the autopilot presses nothing.
+            if (_huntViewUp)
+            {
                 HideRing();
                 return;
             }
@@ -208,8 +219,23 @@ namespace CosmicShore.Gameplay
             var hull = _status.Transform;
             if (!hull) { _aim = default; return; }
             AimRay(out var origin, out var forward, out _);
-            Vector3 at = hull.position;
-            float range = config.Range(_status), cosCone = config.CosCone, weight = config.AngleWeight;
+            SetAim(Sweep(origin, forward, hull.position, config.Range(_status), config.CosCone, null));
+        }
+
+        void SetAim(in Lock best)
+        {
+            if (best.Identity != _aim.Identity) _aimSince = Time.time;
+            _aim = best;
+        }
+
+        /// <summary>
+        /// The pass itself, for any ray, range and cone (the latch's own aim; the Lookout's reticle and its whole-screen
+        /// pass). Returns the lowest score; every candidate that passed is also added to <paramref name="marks"/> when a
+        /// list is given.
+        /// </summary>
+        Lock Sweep(Vector3 origin, Vector3 forward, Vector3 at, float range, float cosCone, List<HuntMark> marks)
+        {
+            float weight = config.AngleWeight;
             bool bigGame = config.BigGame(_status), spare = config.SpareSmallFaunaOnBigGame;
             bool creatures = StoatLatchMath.Hunts(StoatLatchMath.Prey.Creature, bigGame, spare);
             bool giants = StoatLatchMath.Hunts(StoatLatchMath.Prey.Giant, bigGame, spare);
@@ -230,7 +256,9 @@ namespace CosmicShore.Gameplay
                         if (!giants || !body.IsGiant || body.LiveMembers <= 0) continue;
                         Vector3 centre = body.BodyCentre;
                         if (!StoatLatchMath.Score(origin, forward, at, centre, body.BodyRadius, range, cosCone, weight,
-                                out float gs, out var gp, out float gc) || gs >= bestScore) continue;
+                                out float gs, out var gp, out float gc)) continue;
+                        marks?.Add(new HuntMark { Prey = StoatLatchMath.Prey.Giant, Point = centre, Radius = body.BodyRadius });
+                        if (gs >= bestScore) continue;
                         bestScore = gs;
                         best = new Lock
                         {
@@ -241,7 +269,13 @@ namespace CosmicShore.Gameplay
                     }
                     if (!creatures || !IsSmallPrey(f)) continue;
                     if (!StoatLatchMath.Score(origin, forward, at, f.PossessionNestPoint, 0f, range, cosCone, weight,
-                            out float s, out var p, out float c) || s >= bestScore) continue;
+                            out float s, out var p, out float c)) continue;
+                    marks?.Add(new HuntMark
+                    {
+                        Prey = StoatLatchMath.Prey.Creature, Point = p,
+                        Radius = Mathf.Max(config.RingMinRadius, f.PossessionBodyRadius * config.RingBodyScale),
+                    });
+                    if (s >= bestScore) continue;
                     bestScore = s;
                     best = new Lock { Prey = StoatLatchMath.Prey.Creature, Creature = f, Point = p, Cos = c, BodyRadius = f.PossessionBodyRadius };
                 }
@@ -253,13 +287,13 @@ namespace CosmicShore.Gameplay
                 var v = vessels[i];
                 if (!v || !IsRival(v)) continue;
                 if (!StoatLatchMath.Score(origin, forward, at, v.transform.position, 0f, range, cosCone, weight,
-                        out float s, out var p, out float c) || s >= bestScore) continue;
+                        out float s, out var p, out float c)) continue;
+                marks?.Add(new HuntMark { Prey = StoatLatchMath.Prey.Rival, Point = p, Radius = config.RingHullRadius });
+                if (s >= bestScore) continue;
                 bestScore = s;
                 best = new Lock { Prey = StoatLatchMath.Prey.Rival, Rival = v, Point = p, Cos = c, BodyRadius = config.RingHullRadius };
             }
-
-            if (best.Identity != _aim.Identity) _aimSince = Time.time;
-            _aim = best;
+            return best;
         }
 
         /// <summary>One creature with its own heart that the latch can kill: alive, past its spawn grace, and not the
@@ -319,6 +353,10 @@ namespace CosmicShore.Gameplay
             _prey = _aim;
             _lunging = true;
             _lungeStartedAt = Time.time;
+            // A hunt's lunge may fly longer than a latch's (the Lookout bites from any range in view).
+            _lungeMaxSeconds = _huntLungeSeconds > 0f ? _huntLungeSeconds : config.JumpMaxSeconds;
+            _huntLungeSeconds = 0f;
+            _huntArmedUntil = float.NegativeInfinity;
             _flightPosition = hull.position;
             _heading = hull.forward;
             // The engine's own speed (the flight-clock warp taken out), so the Stoat leaves at what it flew before.
@@ -361,7 +399,7 @@ namespace CosmicShore.Gameplay
                 return;
             }
             bool gone = !PreyPoint(ref _prey);
-            if (StoatLatchMath.GivesUp(gone, Time.time - _lungeStartedAt, config.JumpMaxSeconds))
+            if (StoatLatchMath.GivesUp(gone, Time.time - _lungeStartedAt, _lungeMaxSeconds))
             {
                 PlayOneShot(config.MissEvent, hull.position);
                 EndLunge(bit: false, cool: true);

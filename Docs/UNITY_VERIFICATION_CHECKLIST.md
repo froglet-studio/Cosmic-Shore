@@ -30655,3 +30655,38 @@ row, `SwarmFauna`, `SubstrateFauna`, `WormFauna`, Shockfront's card and toasts. 
 9. Phone tier (Low): the ring reads; the Profiler shows no per-frame GC from `StoatLatchExecutor.Update`.
 10. With the controls build (PR #2694): RT places the hole at the reticle and LT latches; LT while a hole is up collapses
     it without a fling and then lunges.
+
+## 🔴 Stoat omni crystal: the Lookout hunt (2026-12-10, branch claude/stoat-omni-hunt-build)
+
+Not run in Unity. Ran outside it: Unity's Roslyn compiled `CosmicShore.Data`, `Assembly-CSharp` and
+`Assembly-CSharp-Editor` from the branch with the editor's references (0 errors); on a reflection runner
+`StoatOmniHuntTests` (13 of 16 ran and passed; 3 need the editor) and `StoatLatchTests` (16 passed). As built:
+`Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_OMNI_HUNT.md`. Affects: the Stoat's omni slot (Fulmen is off
+it), `StoatLatchExecutor` (its aim pass was moved into one method), `StoatSlingExecutor` (one condition), the Fulmen
+arcade card (parked: off `ArcadeGames`, `OrganicRematchGames` and `MaelstromData`). In the editor:
+
+1. EditMode: `StoatOmniHuntTests` (16), `StoatLatchTests` (16) and `StoatSlingTests` green. Console clean on entering
+   Play with a Stoat.
+2. The Neck Bite is unchanged in normal flight: the ring, LT, the lunge, the cooldown (the latch checklist above).
+3. Fly the Stoat into an omni crystal in the Toybox: a super-shielded prism of your colour stands where the crystal
+   was; no Fulmen bolt fires. At Mass 0 the prism is 1.5 x a trail prism, larger with Mass.
+4. The camera pulls back in about a third of a second, the Stoat stays in the middle of the screen, and the Stoat
+   keeps flying by itself. It places no hole and bites nothing on its own. The left stick does nothing.
+5. The right stick moves a ring-shaped reticle; it stops at the screen's edges; its ring drains over 5 seconds. The
+   mouse places it. Every creature on screen wears a faint ring in your domain colour and every rival one in the danger
+   colour; none is too small to see. The one under the reticle wears a bright turning ring.
+6. LT on a ringed creature: the view returns and the Stoat flies straight to it, however far, and bites it (its heart
+   is left). LT with nothing under the reticle does nothing.
+7. Wait 5 seconds without pressing: the view returns, the prism stays, and the left stick, RT and LT all work at once.
+8. LT on a rival: it loses one petal of each element, the hit scores once, and it is not moved or slowed.
+9. Charge 5 in the Swarm cell: small creatures wear no ring, the swarm does, and a bite takes about an eighth of it.
+10. Take a second omni crystal during the view (the autopilot may fly through one): a second prism, and the reticle's
+    ring refills.
+11. Take the crystal during a swing: the hole lets go. Take it while the latch cools: LT in the view still bites.
+12. Pause, a round's end or a vessel swap during the view: the camera returns and the controls are the pilot's.
+13. Host and client, the client takes the crystal: the prism is on both machines; the host's camera does not move; the
+    client's Stoat keeps flying on the host during the view; the bite lands on both.
+14. An AI Stoat takes an omni crystal: the prism appears and, with a prey ahead of it inside 1,500 u, it lunges once.
+15. The arcade grid, the rematch list and Maelstrom no longer offer Fulmen. No console error names a missing card.
+16. Frame time and memory during the view in a forest cell (Rampage's), from the existing instruments, against the
+    chase view in the same cell.

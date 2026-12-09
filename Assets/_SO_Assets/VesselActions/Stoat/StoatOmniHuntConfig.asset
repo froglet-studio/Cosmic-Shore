@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eddaf7fe4e6842f5bf6e102e105fa045, type: 3}
+  m_Name: StoatOmniHuntConfig
+  m_EditorClassIdentifier: 
+  prismUsesStoneScale: 1
+  prismScale: 2
+  viewSeconds: 5
+  zoomOutSeconds: 0.35
+  zoomInSeconds: 0.3
+  viewDistance: 1000
+  viewPitchDegrees: 35
+  holdHeading: 1
+  restartOnSecondCrystal: 1
+  leftStickAims: 0
+  reticleSpeed: 1.2
+  reticleConeDegrees: 4
+  reticleMargin: 0.03
+  reticleScreenRadius: 0.04
+  reticleTube: 0.07
+  reticleAlpha: 1
+  markMinScreenRadius: 0.018
+  markAlpha: 0.45
+  pickScale: 1.35
+  pickSpinDegrees: 120
+  huntMaxRange: 1500
+  huntJumpMaxSeconds: 1.5
+  huntJumpSlackSeconds: 0.4
+  ignoreLatchCooldown: 1
+  aiBites: 1
+  aiConeDegrees: 60
+  openEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  pickEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  closeEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 

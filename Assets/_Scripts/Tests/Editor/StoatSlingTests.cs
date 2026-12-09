@@ -522,14 +522,14 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void Map_OmniIsFulmen_AndTheHudSpaceCardIsTheOrbit()
+        public void Map_OmniIsTheLookout_AndTheHudSpaceCardIsTheOrbit()
         {
             string map = Read(Map);
-            StringAssert.Contains("  omniAbilityLabel: Fulmen\n", map);
+            StringAssert.Contains("  omniAbilityLabel: Lookout\n", map);
             StringAssert.DoesNotContain("a launch's kick", map, "an apostrophe in a single-quoted YAML string must be doubled");
             string hud = Read("Assets/_Prefabs/UI Elements/VesselHUD/StoatHUDVariant.prefab");
             StringAssert.DoesNotContain("guid: 586d56db81bb568c940094830cd59abb", hud, "the Space card no longer shows the field dipole");
-            StringAssert.Contains("  omniAbilityLabel: Fulmen\n", map);
+            StringAssert.Contains("  omniAbilityLabel: Lookout\n", map);
         }
 
         [Test]
