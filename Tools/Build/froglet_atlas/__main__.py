@@ -319,6 +319,8 @@ def workbenches(path: Path | None = None) -> dict:
                 for name in re.findall(r"\{(\w+)\}", w.get(key, "")):
                     if name not in ids | {"name", "id", "path", "skills"}:
                         raise ValueError(f"workbenches.yaml: {wid} {key} names {{{name}}}, which no field fills")
+    data["areas"] = [{k: a[k] for k in ("id", "name", "owner") if a.get(k)}
+                     for a in (yaml.safe_load((fa.ATLAS / "model" / "items.yaml").read_text()) or {}).get("areas", [])]
     return data
 
 

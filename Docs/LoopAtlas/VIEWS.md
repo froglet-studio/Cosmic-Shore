@@ -251,6 +251,21 @@ rim (one per PR, up to six) and lists the PRs under **In flight**. The **When** 
 scrubber over every view: dragged back, everything dated (`t`) after the chosen day fades. Live telemetry lenses
 wait on the analytics key (§9, Instrumentation).
 
+### 5.8 Together
+
+The atlas is a shared place, not a page each person opens alone. **Presence:** everyone with the map open shows as
+initials in the header, and on the card they are looking at (pink initials on its rim). The page shares only the
+view, the card id and its label (artifact `room`), never a cursor or anything typed. **Comments pinned on nodes:** every
+card has a Comments section; a comment is saved in the map's database (`pins`: on, view, text, by, at; read by
+viewers, written by contributors) and the node shows a white bubble with the count. Names come from people's profiles.
+**Owners approve graduation in their area:** an `items.yaml` area may name an `owner`. Plan, enact (develop) and drop on
+an item in that area apply only when the owner or Garrett (the model's owner) chose them; the steward (`loop_atlas.py
+gather`) puts anyone else's choice on its hand list with who to ask. A request can be written by any contributor, so it
+is never taken as an owner's decision. Idea cards say who approves, and proposal rows say where a choice goes. Owners
+set so far: AI = Yash, Tooling = Shombith; the other areas fall to Garrett until someone names an owner. **Saved
+views:** the header's **★ Views** saves where you are (view, card, colour lens, layer, When), kept with your account
+(`data/users/<id>/`, private) or in the browser when signed out, and copies a link to the current card.
+
 ## 6. A view
 
 `views-out/<view>/view.json`:

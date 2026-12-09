@@ -70,6 +70,14 @@ aside p{margin:0 0 8px}
 .chip.go{border-color:var(--cta);color:var(--cta)}
 .acts{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px}.act{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:7px;padding:3px 9px;cursor:pointer}.act:hover:not([disabled]){border-color:var(--sel)}.act[disabled]{opacity:.4;cursor:default}
 .wbs{margin:0 0 6px}.wbform{border:1px solid var(--cta);border-radius:10px;padding:8px 10px;margin:6px 0 10px;background:var(--deep)}.wbform label{display:block;font-size:12px;color:var(--soft);margin-top:6px}.wbform input,.wbform select,.wbform textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:13px;margin-top:2px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surf);color:var(--ink)}.wbform .row{display:flex;gap:6px;margin-top:8px}
+#here{display:inline-flex;gap:3px;align-items:center}
+#here button{width:24px;height:24px;border-radius:50%;border:2px solid var(--bg);background:#ff7ac0;color:#00041F;font:700 11px "Chakra Petch",sans-serif;cursor:pointer;padding:0}
+#savedpop{position:absolute;right:12px;top:8px;z-index:6;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:10px;width:260px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:13px}
+#savedpop input{width:100%;margin:4px 0}
+#savedpop .sv{display:flex;gap:4px;align-items:center;margin-top:4px}
+#savedpop .sv button.go{flex:1;text-align:left}
+.pin{border-left:3px solid #ff7ac0;padding:4px 8px;margin:6px 0;background:var(--deep);border-radius:4px}
+.pin .muted{font-size:11px}
 #toast{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:80%}
 .plate{display:flex;gap:16px;align-items:center;background:#0d1322;border-radius:10px;padding:10px;margin:6px 0}
 .viewer{flex-direction:column;align-items:stretch;gap:6px}.viewer canvas{width:100%;aspect-ratio:1;max-width:340px;align-self:center;cursor:grab;touch-action:none;border-radius:8px}
@@ -123,6 +131,8 @@ a{color:var(--sel)}
     <label>Colour <select id="lens" aria-label="Colour by"></select></label>
     <label><input id="sizeby" type="checkbox"> size</label>
     <label title="Drag back to see the map as it was: things dated after the chosen day fade">When <input id="when" type="range" min="0" max="1000" value="1000" aria-label="Time scrubber" style="width:110px"><span id="whenlbl" class="muted">now</span></label>
+    <span id="here" aria-label="Who is here now"></span>
+    <button id="saved" class="act" title="Saved views: save where you are, or jump to one you saved" aria-haspopup="true">★ Views</button>
     <label>Layer <select id="layer" aria-label="Layer"><option value="all">All</option><option value="now">Current</option><option value="plan">Planned</option><option value="prop">Proposed</option></select></label>
   </div>
 </header>
@@ -133,6 +143,7 @@ a{color:var(--sel)}
     <div id="legend"></div>
     <div id="status">Loading…</div>
     <div id="toast" role="status" aria-live="polite"></div>
+    <div id="savedpop" hidden></div>
     <div id="hint">scroll or pinch to dive · drag to pan · click a circle · arrows walk the tree · Esc goes up</div>
     <div id="crumbs"></div>
     <div id="dock" aria-live="polite"></div>
@@ -1018,6 +1029,99 @@ function drawLive(p, X, Y, R) {
   if (n > 6 && R > 40) { g.font = '600 ' + Math.max(9, sz * 2) + 'px "Chakra Petch", sans-serif'; g.textAlign = 'left'; g.fillText('+' + (n - 6), X + R * 0.74, Y - R * 0.74); }
   g.restore();
 }
+// together: who is here (room presence), comments pinned on nodes (db `pins`), saved views (per person)
+const TOG = {room: null, user: null, peers: [], names: {}, pins: [], pinBy: new Map(), lastSent: ''};
+function initials(n) { return String(n || '?').split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase() || '?'; }
+async function nameOf(ids) {
+  const need = ids.filter(id => id && !(id in TOG.names)); if (!need.length || !TOG.user || !TOG.user.profiles) return;
+  try { const res = await TOG.user.profiles(need); const list = Array.isArray(res) ? res : Object.entries(res || {}).map(([id, v]) => Object.assign({id}, v));
+    for (const q of list) if (q && q.id) TOG.names[q.id] = String(q.name || 'Someone').slice(0, 60); } catch (e) {}
+  for (const id of need) if (!(id in TOG.names)) TOG.names[id] = 'Someone';
+}
+function renderHere() {
+  const el = $('#here'); if (!el) return; el.textContent = '';
+  for (const q of TOG.peers.slice(0, 8)) { const pr = q.presence || {}, b = document.createElement('button'), nm = TOG.names[q.by] || 'Someone';
+    b.textContent = initials(nm); b.title = nm + (pr.label ? ' is on ' + String(pr.label).slice(0, 80) : '') + (q.guest ? ' (guest)' : '');
+    b.onclick = () => { if (typeof pr.view === 'string' && A.views[pr.view]) { if (typeof pr.id === 'string') openIn(pr.view, pr.id); else showView(pr.view, []); } };
+    el.appendChild(b); }
+}
+async function connectTogether() {
+  if (!window.claude || !window.claude.use) return;
+  const [room, user] = await Promise.all([window.claude.use('room'), window.claude.use('user')]).catch(() => [null, null]);
+  TOG.user = user || null;
+  if (room) { TOG.room = room;
+    room.onPeers(ch => { TOG.peers = ch.peers.filter(q => !q.sameTab && q.kind === 'viewer'); nameOf(TOG.peers.map(q => q.by)).then(() => { renderHere(); dirty = true; }); renderHere(); dirty = true; }, () => {});
+    sharePresence(); }
+  const db = await window.claude.use('db').catch(() => null);
+  if (db) db.collection('pins').onSnapshot(snap => {
+    const str = (x, n) => String(x == null ? '' : x).slice(0, n);
+    TOG.pins = snap.docs.map(d => { const b = d.data() || {}; return {id: d.id, on: str(b.on, 300), view: str(b.view, 40), text: str(b.text, 2000), by: typeof b.by === 'string' ? b.by : null, at: str(b.at, 40)}; }).sort((a, b) => a.at.localeCompare(b.at));
+    TOG.pinBy = new Map(); for (const q of TOG.pins) { if (!TOG.pinBy.has(q.on)) TOG.pinBy.set(q.on, []); TOG.pinBy.get(q.on).push(q); }
+    nameOf(TOG.pins.map(q => q.by)).then(() => { if (S.sel) renderPanel(); }); dirty = true; if (S.sel && !document.activeElement.closest('.pinform')) renderPanel();
+  }, () => {});
+}
+function sharePresence() {
+  if (!TOG.room) return; const sel = S.sel && S.sel.kind === 'node' ? S.sel : null;
+  const st = {view: S.view || null, id: sel ? sel.id : null, label: sel ? String(labelOf(sel.vid, sel.id)).slice(0, 120) : null};
+  const key = JSON.stringify(st); if (key === TOG.lastSent) return; TOG.lastSent = key; TOG.room.presence(st).catch(() => {});
+}
+function drawTogether(p, X, Y, R) {
+  if (p.kind !== 'node') return;
+  const here = TOG.peers.filter(q => q.presence && q.presence.id === p.id && q.presence.view === p.vid), pins = TOG.pinBy.get(p.id);
+  if (!here.length && !pins) return;
+  g.save(); g.font = '700 ' + Math.max(9, Math.min(12, R / 8)) + 'px "Chakra Petch", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  here.slice(0, 4).forEach((q, i) => { const a = -Math.PI * 0.75 + i * 0.32, x = X + R * Math.cos(a), y = Y + R * Math.sin(a), rr = Math.max(7, Math.min(12, R / 9));
+    g.fillStyle = '#ff7ac0'; g.beginPath(); g.arc(x, y, rr, 0, 6.2832); g.fill(); g.fillStyle = '#00041F'; g.fillText(initials(TOG.names[q.by]), x, y + 0.5); });
+  if (pins) { const a = -Math.PI * 0.25, x = X + R * Math.cos(a), y = Y + R * Math.sin(a), rr = Math.max(7, Math.min(12, R / 9));
+    g.fillStyle = '#ffffff'; g.strokeStyle = '#ff7ac0'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, rr, 0, 6.2832); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(x - rr * 0.3, y + rr * 0.85); g.lineTo(x - rr * 0.9, y + rr * 1.4); g.lineTo(x + rr * 0.1, y + rr * 0.95); g.fill();
+    g.fillStyle = '#c2185b'; g.fillText(String(pins.length), x, y + 0.5); }
+  g.restore();
+}
+function pinsHTML(p) {
+  const list = TOG.pinBy.get(p.id) || [];
+  let h = `<h2>Comments${list.length ? ' · ' + list.length : ''}</h2>`;
+  h += list.map(q => `<div class="pin">${esc(q.text)}<div class="muted">${esc(TOG.names[q.by] || 'Someone')} · ${esc(q.at.slice(0, 16).replace('T', ' '))}</div></div>`).join('');
+  h += WB.db ? `<div class="pinform"><textarea id="pintext" rows="2" placeholder="Pin a comment on ${esc(labelOf(p.vid, p.id))}" style="width:100%"></textarea><button class="act" id="pinsend">Pin comment</button> <span class="muted" style="font-size:11px">Everyone who opens the atlas sees it on this card and as a bubble on the map.</span></div>`
+    : `<p class="muted" style="font-size:12px">Open the atlas full page, signed in, to pin comments.</p>`;
+  return h;
+}
+function wirePins(el, p) {
+  const b = el.querySelector('#pinsend'); if (!b) return;
+  b.onclick = async () => { const t = el.querySelector('#pintext').value.trim().slice(0, 2000); if (!t || !WB.db) return;
+    try { await WB.db.collection('pins').add({on: p.id, view: p.vid, text: t, by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); toastMsg('Pinned.'); } catch (e) { toastMsg('Could not pin: ' + (e && e.message || e)); } };
+}
+// saved views: where you are (view, the thing in focus, colour, layer, time), kept per person (db) or in this browser
+function currentView() { const a = S.sel && S.sel.kind === 'node' ? S.sel.id : (S.anchor && S.anchor.kind === 'node' ? S.anchor.id : null); return {view: S.view, id: a, lens: S.lens || '', layer: S.layer, when: S.when || null}; }
+async function savedList() {
+  let list = []; try { list = JSON.parse(localStorage.getItem('fa.saved') || '[]'); } catch (e) {}
+  if (WB.db && WB.me && WB.me.id) { try { const d = await WB.db.doc('data/users/' + WB.me.id + '/prefs/views').get(); const b = d && d.exists !== false && d.data ? d.data() : null; if (b && Array.isArray(b.list)) list = b.list; } catch (e) {} }
+  return list.filter(x => x && typeof x.name === 'string' && typeof x.view === 'string').slice(0, 40);
+}
+async function savedStore(list) {
+  try { localStorage.setItem('fa.saved', JSON.stringify(list)); } catch (e) {}
+  if (WB.db && WB.me && WB.me.id) { try { await WB.db.doc('data/users/' + WB.me.id + '/prefs/views').set({list}); } catch (e) {} }
+}
+async function applySaved(x) {
+  if (!A.views[x.view]) return;
+  S.layer = ['all', 'now', 'plan', 'prop'].includes(x.layer) ? x.layer : 'all'; $('#layer').value = S.layer;
+  S.when = typeof x.when === 'string' ? x.when : null; $('#whenlbl').textContent = S.when || 'now'; $('#when').value = S.when ? Math.round(1000 * (Date.parse(S.when) - WHEN0) / (Date.now() - WHEN0)) : 1000;
+  if (x.lens && A.lenses[x.lens]) { $('#lens').value = x.lens; $('#lens').onchange({target: $('#lens')}); }
+  if (x.id) openIn(x.view, x.id); else showView(x.view, []);
+}
+async function openSaved() {
+  const pop = $('#savedpop'); if (!pop.hidden) { pop.hidden = true; return; }
+  const list = await savedList(), cur = currentView();
+  pop.innerHTML = `<b>Saved views</b> <span class="muted">${WB.db && WB.me ? 'kept with your account' : 'kept in this browser'}</span>
+    <input id="svname" placeholder="Name this view (${esc(viewName(cur.view))}${cur.id ? ': ' + esc(labelOf(cur.view, cur.id)).slice(0, 40) : ''})">
+    <div class="sv"><button class="act" id="svsave">Save where I am</button><button class="act" id="svlink">Copy link</button></div>
+    ${list.map((x, i) => `<div class="sv"><button class="chip go" data-i="${i}">${esc(x.name)}</button><button class="act" data-del="${i}" title="Forget it">×</button></div>`).join('') || '<p class="muted">Nothing saved yet.</p>'}`;
+  pop.hidden = false;
+  pop.querySelector('#svsave').onclick = async () => { const nm = pop.querySelector('#svname').value.trim().slice(0, 60) || (viewName(cur.view) + (cur.id ? ': ' + labelOf(cur.view, cur.id) : '')).slice(0, 60); await savedStore([Object.assign({name: nm}, cur)].concat(list.filter(x => x.name !== nm))); toastMsg('Saved "' + nm + '".'); pop.hidden = true; };
+  pop.querySelector('#svlink').onclick = () => { const u = location.href.split('#')[0] + '#' + encodeURIComponent(cur.view) + (cur.id ? '/' + encodeURIComponent(cur.id) : ''); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toastMsg('Link copied.'), () => toastMsg(u)); };
+  pop.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { pop.hidden = true; applySaved(list[+b.dataset.i]); });
+  pop.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { list.splice(+b.dataset.del, 1); await savedStore(list); pop.hidden = true; openSaved(); });
+}
 function drawTree(p, X, Y, R) {
   g.save(); g.strokeStyle = 'rgba(91, 211, 138, 0.55)'; g.lineCap = 'round';
   g.lineWidth = Math.min(7, Math.max(1.5, R * 0.018)); g.beginPath(); g.moveTo(X, Y + R * 0.9); g.lineTo(X, Y + R * (TREE_BASE - 0.18)); g.stroke();
@@ -1126,7 +1230,7 @@ function drawPlace(p, X, Y, R, depth) {
     } else if (R > 16) { g.font = '600 ' + Math.max(9, R / 4) + 'px Aldrich, sans-serif'; g.fillText(wrap(name, R * 1.7, 1)[0] || '', X, Y); }
   }
   if (ks && ks.length && R > 50 && p.form === 'orbit' && p.flow) drawOrbit(p, X, Y, R);
-  if (R > 12) drawLive(p, X, Y, R);
+  if (R > 12) { drawLive(p, X, Y, R); drawTogether(p, X, Y, R); }
   if (ks && ks.length && R > 40 && p.form === 'tree') drawTree(p, X, Y, R);
   if (ks && ks.length && R > 40 && p.form === 'track') drawTrack(p, X, Y, R);
   if (ks && ks.length && R > 70 && depth < 60) drawEdges(ks, X, Y, R);
@@ -1163,7 +1267,7 @@ function chipFor(id, vidHint, label) {
   return `<button class="chip" data-go="${esc(id)}" data-v="${esc(hv || '')}" title="${esc(id)}"><i class="dot" style="background:${col}"></i>${esc(name)}</button>`;
 }
 function renderPanel() {
-  const p = S.sel, el = $('#panel');
+  const p = S.sel, el = $('#panel'); sharePresence();
   if (!p) { el.innerHTML = aboutHTML(); return; }
   if (p.kind !== 'node') {
     const items = p.items || [];
@@ -1205,6 +1309,7 @@ function renderPanel() {
   if (r.path) links.push(chipFor((/\.[a-z0-9]+$/i.test(r.path) ? 'f:' : 'd:') + r.path, 'code', '⌖ ' + r.path.split('/').slice(-2).join('/')));
   if (r.url) links.push(`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//, '').slice(0, 48))}</a>`);
   if (links.length) h += `<h2>Open</h2><div>${links.join(' ')}</div>`;
+  h += pinsHTML(p);
   const live = livePRs(p);
   if (live.length) h += `<h2>In flight · ${live.length}</h2><div>${live.slice(0, 12).map(id => { const q = LIVE.prs[id] || {}; return `<a class="chip" href="${esc(q.url || '#')}" target="_blank" rel="noopener" title="${esc(q.d || '')}"><span style="color:${q.st === 'fail' ? '#e8452c' : q.st === 'pass' ? '#5bd38a' : '#f7c948'}">●</span> ${esc((q.n || id).slice(0, 70))}</a>`; }).join(' ')}${live.length > 12 ? ` <span class="muted">and ${live.length - 12} more (Studio view)</span>` : ''}</div>`;
   const also = alsoIn(p);
@@ -1215,7 +1320,7 @@ function renderPanel() {
   if (r.body) h += `<details ${r.body.length < 600 ? 'open' : ''}><summary>Read</summary><div class="body">${esc(r.body)}</div></details>`;
   if (r.src) h += `<p class="muted">Source: ${esc(r.src)}</p>`;
   h += `<p class="muted" style="margin-top:14px"><code>${esc(p.id)}</code></p>`;
-  el.innerHTML = h; wire(el); wireActs(el, p, r); el.querySelectorAll('canvas[data-mesh]').forEach(meshViewer);
+  el.innerHTML = h; wire(el); wireActs(el, p, r); wirePins(el, p); el.querySelectorAll('canvas[data-mesh]').forEach(meshViewer);
 }
 function alsoIn(p) {
   const r = rec(p.vid, p.id) || {}; const out = [], seen = new Set([p.vid]);
@@ -1390,7 +1495,7 @@ function connectDb() {
     const again = () => { clearTimeout(again.t); again.t = setTimeout(() => { if (S.sel && !document.activeElement.closest('.wbform')) renderPanel(); }, 120); };
     const str = (x, n) => String(x == null ? '' : x).slice(0, n);
     db.collection('requests').onSnapshot(snap => { WB.req = snap.docs.map(d => { const b = d.data() || {}; const f = {}; if (b.fields && typeof b.fields === 'object') for (const k of Object.keys(b.fields).slice(0, 12)) if (/^[a-z]{1,20}$/.test(k)) f[k] = str(b.fields[k], 2000);
-      return {id: d.id, step: str(b.step, 20), target: str(b.target, 80), on: str(b.on, 300), wb: str(b.wb, 40), name: str(b.name, 80), note: str(b.note, 2000), fields: f, by: typeof b.by === 'string' ? b.by : null, at: str(b.at, 40)}; }); again(); }, () => {});
+      return {id: d.id, step: str(b.step, 20), target: str(b.target, 80), on: str(b.on, 300), area: str(b.area, 40), wb: str(b.wb, 40), name: str(b.name, 80), note: str(b.note, 2000), fields: f, by: typeof b.by === 'string' ? b.by : null, at: str(b.at, 40)}; }); again(); }, () => {});
     db.collection('decisions').onSnapshot(snap => { WB.dec = snap.docs.map(d => { const b = d.data() || {}; return {id: d.id, step: str(b.step, 20), target: str(b.target, 80), at: str(b.at, 40)}; }); again(); }, () => {});
     db.collection('applied').onSnapshot(snap => { WB.app = {}; snap.docs.forEach(d => { const b = d.data() || {}; WB.app[d.id] = {ok: b.ok !== false, msg: str(b.msg, 300), pr: str(b.pr, 200)}; }); again(); }, () => {});
   }).catch(() => {});
@@ -1416,12 +1521,16 @@ function stageOf(q) {
   if (last && last.step === 'drop') return {k: 'dropped', w: 'Dropped'};
   return {k: 'proposed', w: 'Proposed on the atlas'};
 }
+// station 8: owners approve graduation in their area (items.yaml areas[].owner; the steward enforces it)
+function ownerOf(area) { const a = ((WB.data && WB.data.areas) || []).find(x => x.id === area); return (a && a.owner) || ''; }
+function ownsIt(owner) { const n = String((WB.me && WB.me.name) || '').toLowerCase(); return !!n && (n.startsWith(owner.toLowerCase()) || n.startsWith('garrett')); }
 function proposalsHTML(p) {
   const qs = WB.req.filter(q => q.step === 'idea' && q.on === p.id); if (!qs.length) return '';
   const ed = WB.me && WB.me.canEdit;
   return `<h2>Changes proposed here · ${qs.length}</h2>` + qs.map(q => { const st = stageOf(q), ready = st.k === 'proposed' || st.k === 'planned';
     const btn = (step, label) => ed ? `<button class="act" data-dec="${esc(step)}" data-q="${esc(q.id)}">${label}</button>` : `<button class="act" data-ask="${esc(step)}" data-q="${esc(q.id)}">Ask to ${label.toLowerCase()}</button>`;
-    return `<div class="prop-row"><b>${esc(q.name)}</b><span class="stg">${esc(st.w)}</span><div class="muted">${esc(q.note)}</div><div class="row" style="display:flex;gap:4px;margin-top:4px">${ready && st.k === 'proposed' ? btn('plan', 'Plan') : ''}${ready ? btn('develop', 'Enact') : ''}<button class="act" data-qcopy="${esc(q.id)}">Copy prompt</button></div></div>`; }).join('');
+    const own = ownerOf(q.area), mine = !own || ownsIt(own), who = own ? `<div class="muted">Plan and enact: ${esc(own)}${mine ? '' : ` (your choice goes to ${esc(own)} or Garrett)`}</div>` : '';
+    return `<div class="prop-row"><b>${esc(q.name)}</b><span class="stg">${esc(st.w)}</span><div class="muted">${esc(q.note)}</div>${who}<div class="row" style="display:flex;gap:4px;margin-top:4px">${ready && st.k === 'proposed' ? btn('plan', 'Plan') : ''}${ready ? btn('develop', 'Enact') : ''}<button class="act" data-qcopy="${esc(q.id)}">Copy prompt</button></div></div>`; }).join('');
 }
 function fillT(t, vals) { return String(t || '').replace(/\{(\w+)\}/g, (m, k) => vals[k] != null && vals[k] !== '' ? String(vals[k]) : '…'); }
 function actionsHTML(p, r) {
@@ -1586,7 +1695,7 @@ window.__fa = {state: () => ({view: S.view, sel: S.sel && (S.sel.id || S.sel.lab
   readCSS(); resize(); requestAnimationFrame(frame);
   loadWorkbenches().then(() => { if (S.sel) renderPanel(); }); connectDb();
   try { await loadIndex(); } catch (e) { $('#status').textContent = 'Could not load views/atlas.json: ' + e.message; $('#panel').innerHTML = '<p class="muted">This page reads its views from views/ beside it (Tools/Build/froglet_atlas build --html).</p>'; return; }
-  buildTabs(); loadLive();
+  buildTabs(); loadLive(); connectTogether().catch(() => {}); $('#saved').onclick = openSaved;
   // #<view>/<id> opens one thing (the workbench links to an asset this way)
   const h0 = decodeURIComponent(location.hash.slice(1)), cut = h0.indexOf('/'), deep = cut > 0 && A.views[h0.slice(0, cut)] ? h0.slice(cut + 1) : null;
   let start = deep ? h0.slice(0, cut) : location.hash.slice(1); try { if (!A.views[start]) start = localStorage.getItem('fa.view'); const l = localStorage.getItem('fa.lens'); if (l && A.lenses[l]) S.lens = l; } catch (e) {}
