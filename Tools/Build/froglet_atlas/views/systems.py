@@ -1,0 +1,136 @@
+"""Systems view: the architecture, from runtime areas down to the key classes, with the docs that explain each.
+
+systems > Key systems (the table in Docs/claude/KEY_SYSTEMS_AND_CONVENTIONS.md: each system, its key classes linked
+to their Code Atlas types, its folders, PLATFORM LAWs marked) ; systems > Architecture topics (Docs/claude/*.md and
+their sections) ; systems > Runtime areas (Assets/_Scripts/<area>/<sub> with sizes) ; systems > Assemblies (asmdefs
+and what each references) ; systems > Principles (Docs/claude/principles.json by area).
+"""
+import json
+import re
+
+import froglet_atlas as fa
+
+
+def build(ctx):
+    v = fa.View("systems", "Systems", "systems", order=25, root_name="How the game is built",
+                blurb="The architecture: key systems and their classes, runtime areas, assemblies and principles.",
+                kinds={"system": {"label": "System", "color": "#4fc1c6"}, "topic": {"label": "Architecture doc"},
+                       "area": {"label": "Runtime area"}, "asm": {"label": "Assembly"},
+                       "principle": {"label": "Principle", "color": "#f7c948"}, "group": {"label": "Group"},
+                       "sec": {"label": "Section"}},
+                status={"law": "#e8452c", "drafted": "#f7c948", "confirmed": "#5bd38a", "retired": "#9aa7b8"},
+                rels={"code": "Classes and folders", "docs": "Explained in", "uses": "References", "usedBy":
+                      "Referenced by"},
+                src=["Docs/claude/KEY_SYSTEMS_AND_CONVENTIONS.md", "Docs/claude/", "Assets/**/*.asmdef",
+                     "Docs/claude/principles.json"], color="#4fc1c6")
+    names = {}
+    np = ctx.path("Docs/LoopAtlas/code-out/names.json")
+    if np.exists():
+        for i, n in json.loads(np.read_text()):
+            if i.startswith("t:"):
+                names.setdefault(n, i)
+    # key systems
+    ks = ctx.read("Docs/claude/KEY_SYSTEMS_AND_CONVENTIONS.md", "")
+    v.add("systems/key", "group", "Key systems", "systems", path="Docs/claude/KEY_SYSTEMS_AND_CONVENTIONS.md",
+          d="The systems a session has to know before changing the game, with their key classes.")
+    for t in fa.md_tables(fa.md_section(ks, r"Key Systems")):
+        for row in t:
+            name = fa.plain(row.get("System", ""))
+            if not name:
+                continue
+            classes = re.findall(r"`([A-Z][A-Za-z0-9_]+)`", row.get("Key Classes", ""))
+            folders = re.findall(r"`(_Scripts/[^`]+?)/?`", row.get("Location", ""))
+            law = "PLATFORM LAW" in row.get("System", "")
+            title = re.sub(r"\s*\(.*?\)\s*", " ", name).strip() or name
+            sid = f"sys:{fa.slug(title)[:50]}"
+            if sid in v.records:
+                continue
+            v.add(sid, "system", title, "systems/key", d=fa.first_sentences(fa.plain(row.get("Key Classes", "")), 3, 520),
+                  body=fa.plain(row.get("Key Classes", "")), st="law" if law else None,
+                  f=[["Classes", ", ".join(classes[:12])], ["Location", fa.plain(row.get("Location", ""))]],
+                  m={"classes": len(classes)}, tg=classes[:20])
+            code = [names[c] for c in dict.fromkeys(classes) if c in names]
+            code += [fa.file_id("Assets/" + f) for f in folders if ctx.exists("Assets/" + f)]
+            if code:
+                v.rel(sid, "code", code, reverse=False)
+            v.rel(sid, "docs", "f:Docs/claude/KEY_SYSTEMS_AND_CONVENTIONS.md", reverse=False)
+    # architecture topics
+    v.add("systems/topics", "group", "Architecture docs", "systems", d="The topic files every session reads "
+          "before touching their area (CLAUDE.md index).")
+    for p in sorted(ctx.repo.joinpath("Docs/claude").glob("*.md")):
+        text = p.read_text(errors="replace")
+        title = re.search(r"^# (.+)$", text, re.M)
+        tid = f"sys:doc/{p.stem.lower()}"
+        intro = re.search(r"^#[^\n]*\n+((?:[^#|\n][^\n]*\n?)+)", text, re.M)
+        v.add(tid, "topic", fa.plain(title.group(1)) if title else p.stem, "systems/topics", path=ctx.rel(p),
+              d=fa.first_sentences(fa.plain(intro.group(1)), 2, 360) if intro else None,
+              x=["f:" + ctx.rel(p)], m={"lines": text.count("\n"), "locked": text.count("LOCKED")})
+        for m in re.finditer(r"^(##|###) (.+)$", text, re.M):
+            sl = re.sub(r"[^a-z0-9]+", "-", m.group(2).lower()).strip("-")[:60] or "h"
+            sid = f"s:{ctx.rel(p)}#{sl}"
+            if sid in v.records:
+                continue
+            body = fa.md_section(text, re.escape(m.group(2)))
+            v.add(sid, "sec", fa.plain(m.group(2))[:120], tid,
+                  d=fa.first_sentences(fa.plain(re.sub(r"^\|.*$", "", body, flags=re.M)), 2, 300) or None,
+                  st="law" if "LOCKED" in m.group(2) else None)
+    # runtime areas
+    v.add("systems/areas", "group", "Runtime areas", "systems", d="Assets/_Scripts by folder, sized by C# lines.")
+    lines = {}
+    for top in sorted(x for x in ctx.repo.joinpath("Assets/_Scripts").iterdir() if x.is_dir()):
+        aid = "d:" + ctx.rel(top)
+        v.add(aid, "area", top.name, "systems/areas", path=ctx.rel(top))
+        for sub in sorted(x for x in top.iterdir() if x.is_dir()):
+            n = sum(f.read_text(errors="replace").count("\n") for f in sub.rglob("*.cs"))
+            if not n:
+                continue
+            sid = "d:" + ctx.rel(sub)
+            v.add(sid, "area", sub.name, aid, path=ctx.rel(sub), m={"lines": n},
+                  f=[["C# files", str(sum(1 for _ in sub.rglob('*.cs')))], ["Lines", str(n)]])
+            lines[sid] = n
+            lines[aid] = lines.get(aid, 0) + n
+        v.records[aid]["m"] = {"lines": lines.get(aid, 0)}
+    # assemblies
+    v.add("systems/asm", "group", "Assemblies", "systems", d="Assembly definitions (most game code still lives in "
+          "Assembly-CSharp; Docs/ASSEMBLY_SPLIT.md).")
+    asms = {}
+    for p in ctx.files("Assets", "*.asmdef"):
+        try:
+            a = json.loads(p.read_text(errors="replace"))
+        except ValueError:
+            continue
+        asms[a.get("name", p.stem)] = (p, a)
+    for name, (p, a) in sorted(asms.items()):
+        third = not name.startswith("CosmicShore")
+        gid = v.bucket("systems/asm", "third" if third else "ours", "Third-party" if third else "Ours")
+        aid = f"asm:{name}"
+        v.add(aid, "asm", name, gid, path=ctx.rel(p),
+              f=[["Folder", ctx.rel(p.parent)], ["Platforms", ", ".join(a.get("includePlatforms", [])) or "all"]])
+    for name, (p, a) in asms.items():
+        refs = [f"asm:{r}" for r in a.get("references", []) if r in asms]
+        if refs:
+            v.rel(f"asm:{name}", "uses", refs)
+        v.rel(f"asm:{name}", "code", "d:" + ctx.rel(p.parent), reverse=False)
+    # principles
+    pr = ctx.json("Docs/claude/principles.json", {})
+    if pr.get("entries"):
+        v.add("systems/principles", "group", "Principles", "systems", path="Docs/claude/principles.json",
+              d=f"The principles ledger (measured {pr.get('measured', '')}): each rule in its owner's words, "
+                "with the question that tests it.")
+        for e in pr["entries"]:
+            gid = v.bucket("systems/principles", f"area/{e.get('area', 'other')}", e.get("area", "other").capitalize())
+            pid = f"rule:{e['id']}"
+            v.add(pid, "principle", fa.first_sentences(e.get("rule", ""), 1, 100), gid, d=e.get("rule"),
+                  body=e.get("words"), st="retired" if e.get("retired") else e.get("status"),
+                  who=[f"P:{e['owner']}"] if e.get("owner") else None, t=[e["date"], e["date"]] if e.get("date") else None,
+                  f=[["Owner", e.get("owner", "")], ["Date", e.get("date", "")], ["Test", e.get("test", "")],
+                     ["Kind", e.get("kind", "")], ["Source", f"{e.get('source', {}).get('file', '')}:"
+                                                             f"{e.get('source', {}).get('line', '')}"]])
+            src = (e.get("source") or {}).get("file")
+            if src:
+                v.rel(pid, "docs", "f:" + src, reverse=False)
+            if e.get("owner"):
+                v.rel(pid, "by", f"P:{e['owner']}", reverse=False)
+    v.lens_add("cs-lines", "C# lines", lines, unit="lines", rollup="none", scale="sqrt")
+    v.lens = "cs-lines"
+    return v

@@ -111,5 +111,38 @@ namespace CosmicShore.Tests
             Assert.AreEqual(0f, CrewPictureInPicture.GlideAt(0f, 0.35f), 1e-5f);
             Assert.AreEqual(1f, CrewPictureInPicture.GlideAt(0.35f, 0.35f), 1e-5f, "the crew's views land exactly");
         }
+
+        [Test]
+        public void AHeldScreenStaysWhereItIs()
+        {
+            // the loading hold (Shombith, 2026-12-01): turning the phone mid-load froze it, so the screen keeps its place
+            Assert.AreEqual(ScreenOrientation.Portrait, ScreenOrientationPolicy.HeldOrientation(ScreenOrientation.Portrait, true),
+                "an upright boot loading the menu stays upright");
+            Assert.AreEqual(ScreenOrientation.LandscapeRight, ScreenOrientationPolicy.HeldOrientation(ScreenOrientation.LandscapeRight, true),
+                "a landscape stays the landscape it is");
+            Assert.AreEqual(ScreenOrientation.LandscapeRight, ScreenOrientationPolicy.HeldOrientation(ScreenOrientation.LandscapeRight, false));
+            Assert.AreEqual(ScreenOrientation.LandscapeLeft, ScreenOrientationPolicy.HeldOrientation(ScreenOrientation.Portrait, false),
+                "the one turn a hold makes: an upright menu launching a landscape game");
+            Assert.AreEqual(ScreenOrientation.LandscapeLeft, ScreenOrientationPolicy.HeldOrientation(ScreenOrientation.PortraitUpsideDown, false));
+        }
+
+        [Test]
+        public void TheScreenShowsWhatItReportsElseItsShape()
+        {
+            Assert.AreEqual(ScreenOrientation.LandscapeRight, ScreenOrientationPolicy.Showing(ScreenOrientation.LandscapeRight, 1080, 2400),
+                "a named orientation is believed");
+            Assert.AreEqual(ScreenOrientation.Portrait, ScreenOrientationPolicy.Showing(ScreenOrientation.AutoRotation, 1080, 2400));
+            Assert.AreEqual(ScreenOrientation.LandscapeLeft, ScreenOrientationPolicy.Showing(ScreenOrientation.AutoRotation, 2400, 1080));
+        }
+
+        [Test]
+        public void TheMenuEndsTheBootOnlyOnceItHasLoaded()
+        {
+            Assert.IsFalse(MenuOrientation.EndsBoot(CosmicShore.Data.MainMenuState.None), "the menu is loading under the cover");
+            Assert.IsFalse(MenuOrientation.EndsBoot(CosmicShore.Data.MainMenuState.Initializing));
+            Assert.IsTrue(MenuOrientation.EndsBoot(CosmicShore.Data.MainMenuState.Ready));
+            Assert.IsTrue(MenuOrientation.EndsBoot(CosmicShore.Data.MainMenuState.LaunchingGame));
+            Assert.IsTrue(MenuOrientation.EndsBoot(CosmicShore.Data.MainMenuState.Freestyle));
+        }
     }
 }

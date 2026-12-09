@@ -1,5 +1,5 @@
 {
- "_about": "What each ability DOES in play, for the Fleet Codex's cards. The ability maps record what each element scales and the level-5 upgrade, but not what the ability itself does, so this is the codex's second hand table (seats.json is the first). Per vessel (the map's file name) and element: ability (must equal the map's AbilityLabel, or the entry is dropped with a warning), does (what the player does and what happens), trigger (how it fires; the page draws the button), scales (what more of the element does, in player words) and source (the doc or code it was read from: assets and code win over docs). Omni is what an omni crystal does for the hull. An optional tint ({rest, l5}: domain or omni) records an icon the HUD paints other than the pilot's domain, with its source. Written 2026-11-02 from each source; re-read the source and update the entry whenever the generator warns or the ability changes.",
+ "_about": "What each ability DOES in play, for the Fleet Codex's cards. The ability maps record what each element scales and the level-5 upgrade, but not what the ability itself does, so this is the codex's second hand table (seats.json is the first). Per vessel (the map's file name) and element: ability (must equal the map's AbilityLabel, or the entry is dropped with a warning), does (what the player does and what happens), trigger (how it fires; the page draws the button), scales (what more of the element does, in player words) and source (the doc or code it was read from: assets and code win over docs). Omni is what an omni crystal does for the hull. An optional tint ({rest, l5}: domain or omni) records an icon the HUD paints other than the pilot's domain, with its source. Written 2026-11-02 from each source; re-read the source and update the entry whenever the generator warns or the ability changes. Dynamics (optional, a list) are a vessel's core flight moves no element changes (the Sparrow's barrel roll, 2026-11-24): ability, does, trigger, pad, pc, touch, icon (the repo PNG its HUD core card shows) and source.",
  "Angler": {
   "Charge": {
    "ability": "Erase / Lock-on",
@@ -101,11 +101,11 @@
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/DOLPHIN_ENERGY_ECONOMY.md"
   },
   "Time": {
-   "ability": "Charge Fill Rate",
+   "ability": "Drift Charge",
    "does": "Hold to drift, sliding at the speed you entered with while your boost meter fills. Let go and the stored boost carries you off in a burst that fades back to cruise.",
    "trigger": "Hold, release to boost",
-   "scales": "More Time fills the boost meter faster while you drift; it does not raise boost speed.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/DOLPHIN_ENERGY_ECONOMY.md"
+   "scales": "More Time fills the boost meter faster while you drift, up to 2.5 times as fast at Time 10; it does not raise boost speed.",
+   "source": "Assets/Resources/ElementalAbilityMaps/Dolphin.asset"
   },
   "Omni": {
    "ability": "triggers its blast",
@@ -137,11 +137,11 @@
    "source": ".claude/skills/duo-vessel/references/designs/goby-and-pistol.md"
   },
   "Time": {
-   "ability": "Quick Jump",
-   "does": "Switched off: the Pistol's aimed jump is disabled in the Goby and Pistol config, so nothing fires it right now, neither a player nor the AI. Its level-5 upgrade is wired for when it returns.",
-   "trigger": "Switched off",
-   "scales": "Time has nothing to act on while the jump is off.",
-   "source": "Assets/_SO_Assets/VesselActions/GobyPistol/GobyPistolConfig.asset"
+   "ability": "Dart",
+   "does": "The Goby darts: a quick lunge that lays the Pistol's ground, so a quick Goby keeps the Pistol fed. A full dart takes 1 s at rest.",
+   "trigger": "Passive - the Goby darts as it flies",
+   "scales": "More Time makes each dart faster and the next one ready sooner (under half a second at level 10).",
+   "source": "Assets/Resources/ElementalAbilityMaps/Goby.asset (the map's own prose); Assets/_SO_Assets/VesselActions/GobyPistol/GobyPistolConfig.asset dartPace"
   }
  },
  "Grizzly": {
@@ -154,17 +154,17 @@
   },
   "Mass": {
    "ability": "Weapon Systems",
-   "does": "Cycles your fire between three weapons: explosive shells, a sniper shot, and a plasma claw that sets enemy prisms on fire with a burn that spreads and destroys them.",
-   "trigger": "Tap to cycle",
+   "does": "Cycles three weapons, and the triggers follow: bombs on each trigger, the plasma claw (one claw per trigger, sized by pressure, slashing down and across on release) or the sniper (LT scope with pressure zoom, RT fire). Every enemy prism the claw lights refills your energy.",
+   "trigger": "Tap to cycle (Y or LB)",
    "scales": "Mass does not change this ability right now.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_PLASMA_CLAW.md"
+   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md"
   },
   "Space": {
-   "ability": "Charged Cannon",
-   "does": "Hold to charge a shell from your energy and release to fire it. Press again to freeze it where it is, then let go to set it off. Bigger charge, bigger blast, and the blast can launch you.",
+   "ability": "Trigger Bombs",
+   "does": "In Explosives, LT and RT each own a bomb. Pull and release to fire it, sized by how hard you squeezed; pull again to freeze it; let go to set it off. Sit in your own blast and it throws you away from the bomb, so leave it behind you and blow it to be thrown forward.",
    "trigger": "Hold, release to fire",
-   "scales": "More Space makes the cannon's explosions bigger.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_CHARGED_CANNON.md"
+   "scales": "Space does not change the trigger bombs yet: its scaling and level-5 still sit on the charged cannon, which no longer has a button.",
+   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md"
   },
   "Time": {
    "ability": "Rush",
@@ -251,7 +251,7 @@
    "ability": "Sting",
    "does": "Graze a rival vessel or creature to plant a bomb without them knowing; each costs the energy your skimming gathers. Every bomb shares one fuse and a new plant resets it, so they all go off together, and none can be scraped off.",
    "trigger": "Passive - skim to arm, graze to plant",
-   "scales": "More Charge makes each bloom knock more petals out of a rival.",
+   "scales": "More Charge makes the shared fuse run longer when a plant resets it: 20 s at rest, 30 s at Charge 10.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/MANTA_STING_KABLOOM.md"
   },
   "Mass": {
@@ -269,7 +269,7 @@
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/MANTA_STING_KABLOOM.md"
   },
   "Time": {
-   "ability": "Yastri",
+   "ability": "Yawstery",
    "does": "Hard, flat turns on the turn pair, one side per direction. Your trail is a plain trail; Time makes the Manta faster, cruising and soaring.",
    "trigger": "Hold, one side per direction",
    "scales": "More Time raises your cruise speed and your soaring speed.",
@@ -305,11 +305,11 @@
    "scales": "More Space gives every tunnel more surface, so a tunnel of any length comes out fatter."
   },
   "Time": {
-   "ability": "Faster Ride",
-   "does": "You rush through every tunnel faster, your own or another Meerkat's.",
-   "trigger": "Passive - ride a tunnel",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/MEERKAT.md",
-   "scales": "More Time makes the rush through every tunnel stronger."
+   "ability": "Ride",
+   "does": "Fly into any soliton, your own or anyone's, and it carries you through; the Rift's void run is as fast.",
+   "trigger": "Passive - fly into a soliton",
+   "source": "Assets/Resources/ElementalAbilityMaps/Meerkat.asset (the map's own prose); Assets/_Scripts/Controller/Vessel/R_VesselActions/MEERKAT.md",
+   "scales": "More Time makes the rush stronger (x1 at rest, x2 at level 10): a high-Time Meerkat crosses the cell through its tunnels in a blink."
   },
   "Omni": {
    "ability": "Soliton Network",
@@ -356,32 +356,32 @@
  },
  "Rhino": {
   "Charge": {
-   "ability": "Carry",
-   "does": "A prism your plough throws keeps flying past where it would land and smashes the next prism in its way - both break.",
-   "trigger": "Passive - plough",
-   "scales": "More Charge lets a thrown prism fly further on to hit another.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md"
+   "ability": "Gore",
+   "does": "Ram a rival vessel while moving faster than it and its petals come loose: a gore is a scored strike, once per 1.4 s per rival. A prism your plough throws flies on and smashes the next prism in its line - both break.",
+   "trigger": "Passive - ram a slower rival",
+   "scales": "More Charge lowers the ram speed a gore needs (150 u/s at rest, 50 u/s at level 10, so a cruising Rhino gores) and lets a thrown prism fly further on to hit another.",
+   "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-11-19); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md"
   },
   "Mass": {
-   "ability": "Blade",
-   "does": "A plough blade across your nose catches the prisms you fly into and throws them clear of the whole blade.",
-   "trigger": "Passive - plough",
-   "scales": "More Mass makes the plough blade wider.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md"
+   "ability": "Heft",
+   "does": "Every prism your hull hits is ploughed aside, never destroyed. Pull a trigger for a shove that way; hold it and everything you plough is thrown to that side, across the centreline. Let go and each prism goes to the side it already sat on.",
+   "trigger": "Hold LT or RT to steer the plough",
+   "scales": "More Mass throws every ploughed prism further, at any speed.",
+   "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-11-19); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md"
   },
   "Space": {
-   "ability": "Furrow",
-   "does": "Every prism your hull hits is shoved aside, never destroyed. Pull a trigger for a little shove that way; hold it and everything you plough is thrown to that side.",
-   "trigger": "Hold LT or RT to steer",
-   "scales": "More Space throws ploughed prisms further aside.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md"
+   "ability": "Blade",
+   "does": "A plough blade across your nose catches the prisms you fly into and throws them clear of the whole blade. Nothing is immovable to it: it moves super-shielded mass too, so arena linings and race tracks can be ploughed out of line.",
+   "trigger": "Passive - plough",
+   "scales": "More Space makes the plough blade wider (14 u at rest, 40 u at level 10), so it reaches more mass.",
+   "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-11-19); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md"
   },
   "Time": {
-   "ability": "Ramp Spool",
-   "does": "Fly at full throttle in a straight line and the Rhino winds up steadily toward a very high top speed. Turning bleeds it off. Prisms you ram are shoved aside and cost you no speed.",
-   "trigger": "Passive - fly flat out and straight",
-   "scales": "More Time winds you up to top speed faster; the top speed itself stays the same.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_RAMP_BOOST.md"
+   "ability": "Momentum",
+   "does": "The Rhino is a freight train: its ramp builds speed slowly toward a very high top speed and keeps it. It flies with inertia, so a hard turn is a short oversteer slide. Above half its top speed danger prisms cannot drain its elements, and ploughing costs it no speed.",
+   "trigger": "Passive - fly flat out",
+   "scales": "More Time builds speed faster (x1 at rest to x2.5 at level 10); the top speed itself stays the same.",
+   "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-11-19); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md"
   }
  },
  "Scarab": {
@@ -389,7 +389,7 @@
    "ability": "Shove",
    "does": "Every hard dash throws a broad flat plate along your path that shreds prisms, kills creatures and debuffs any rival pilot it engulfs, flinging everything the way you dashed. It recovers in a few seconds.",
    "trigger": "Passive - rides your dash",
-   "scales": "More Charge makes the shove's debuff on rival pilots bite harder.",
+   "scales": "More Charge recharges the shove faster: 4.25 s at rest, 2.125 s at Charge 10.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SCARAB.md"
   },
   "Mass": {
@@ -516,25 +516,37 @@
   },
   "Time": {
    "ability": "Afterburner",
-   "does": "Boost for as long as you hold - no heat, no meter. Push the stick fully to one side as you start boosting and the Sparrow does a quick strafing roll, even while stopped.",
+   "does": "Boost for as long as you hold - no heat, no meter.",
    "trigger": "Hold",
    "scales": "More Time raises your boost speed.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SPARROW_AFTERBURNER.md"
   },
   "Omni": {
-   "ability": "reloads its missiles",
-   "does": "For 8 seconds danger prisms, blasts and overtakes cannot lower your elements; buffs still land. Missiles now reload by shooting prisms, not from crystals.",
+   "ability": "wards its elements for 8 seconds",
+   "does": "For 8 seconds danger prisms, blasts and overtakes cannot lower your elements; buffs still land. Rockets reload by shooting prisms with the guns, not from crystals.",
    "trigger": "Pick up an omni crystal",
    "source": "Assets/_Scripts/Controller/ImpactEffects/EffectsSO/Vessel Crystal Effects/VesselWardByCrystalEffectSO.cs"
-  }
+  },
+  "Dynamics": [
+   {
+    "ability": "Barrel Roll",
+    "does": "Push the right stick any way and the Sparrow rolls that way, sliding sideways as it spins. Hold the stick and it keeps rolling, one roll after another. Works stopped in Turret Stance too. No element changes it: it is how the Sparrow flies.",
+    "trigger": "Push the right stick, hold to keep rolling",
+    "pad": "Right stick",
+    "pc": "P ; L '",
+    "touch": "Not on the phone yet",
+    "icon": "Assets/_Graphics/Icons/AbilityIcons/Sparrow/Core/Sparrow_BarrelRoll.png",
+    "source": "Assets/_Scripts/Controller/Vessel/BarrelRollController.cs"
+   }
+  ]
  },
  "Squirrel": {
   "Charge": {
    "ability": "Crystal Joust",
-   "does": "Overtake a creature's crystal while flying faster than it to wither a rival creature, freeing its heart and collecting it. Overtake a rival pilot to steal petals off them.",
+   "does": "Overtake a creature's crystal while flying faster than it to wither a rival creature, freeing its heart and collecting it. Overtake a rival pilot to steal petals off them. Either joust needs at least the minimum joust speed.",
    "trigger": "Passive - overtake",
-   "scales": "More Charge steals more petals with each overtake.",
-   "source": "Assets/Resources/ElementalAbilityMaps/Squirrel.asset"
+   "scales": "More Charge lowers the speed a joust needs: 90 u/s at rest, 45 u/s at Charge 10. The Charge card's gauge marks it.",
+   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SQUIRREL_ELEMENT_RECUT.md"
   },
   "Mass": {
    "ability": "Boost Ring",
@@ -597,30 +609,30 @@
  "Stoat": {
   "Charge": {
    "ability": "Ripple",
-   "does": "Whenever one of your hole pairs collapses, it throws a space-time ripple that strips a petal of every element from each rival it sweeps over and kills creatures. It never touches prisms, you or teammates.",
-   "trigger": "Passive - when your pair collapses",
+   "does": "Whenever one of your swing holes collapses, it throws a space-time ripple that strips a petal of every element from each rival it sweeps over and kills creatures. More Charge also lets you lay holes faster. It never touches prisms, you or teammates.",
+   "trigger": "Passive - when your hole collapses",
    "scales": "More Charge makes the ripple reach further.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md"
   },
   "Mass": {
-   "ability": "Heavy Launch",
-   "does": "Your launch out of an orbit hits harder. Let go or flick your steering thumb to fly out of the orbit, aimed where you flick or steer, and the kick carries more momentum.",
-   "trigger": "Passive - on every launch",
-   "scales": "More Mass makes the launch kick harder.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md"
+   "ability": "Heavy Hole",
+   "does": "Mass is the weight of your swing's black hole: it pulls prisms harder and from further out, and swallows more of them, which feeds Space 5 Accretion. It never pulls a vessel and never changes your swing.",
+   "trigger": "Passive - while your swing hole is up",
+   "scales": "More Mass makes the hole pull prisms harder: x1 at rest to x3 at level 10.",
+   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md"
   },
   "Space": {
    "ability": "Catch Orbit",
-   "does": "Lay a black hole and its white hole ahead, the black hole on the side you pressed. Fly past it on that side and it catches you into an orbit: squeeze for a tighter circle, let go or flick to launch where you aim.",
-   "trigger": "Press, hold to orbit, release or flick to launch",
-   "scales": "More Space widens the orbit your hole pair catches you into.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md"
+   "does": "One trigger lays one black hole close by on that side: fly past it and it swings you round toward it, as far as your stick asks, then lets you go on that heading with the swing's speed. Both triggers together lay two holes ahead, one each side: fly between them and they slingshot you straight forward, faster the cleaner your line through the middle; squeeze one harder to bend the pass its way. A faint wireframe reticle, seen only by you, draws the path the swing will fly and its exit.",
+   "trigger": "LT or RT for a turn; both together for the forward slingshot; release mid-swing to leave at once",
+   "scales": "More Space starts the swing from further out.",
+   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md section 1b (lone turn, paired warp, the swing reticle)"
   },
   "Time": {
    "ability": "Timed Slingshot",
-   "does": "While you orbit, your clock warps and you fly faster. Let go about a quarter-turn after the catch, when the dotted circle turns lime, for the full slingshot kick; any other moment gives only a fraction.",
-   "trigger": "Passive - release timing while orbiting",
-   "scales": "More Time speeds up the orbit's warp and strengthens the slingshot kick.",
+   "does": "While your black hole is up your clock warps and you fly faster: a little from the press, fully while it swings you, and the swing's speed stays with you for a few seconds afterwards.",
+   "trigger": "Passive - while a swing hole is up",
+   "scales": "More Time makes the warp stronger.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md"
   },
   "Omni": {
@@ -653,17 +665,17 @@
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_ENERGY_SWORD.md"
   },
   "Time": {
-   "ability": "Ramp Spool",
-   "does": "Fly at full throttle in a straight line and the Swordfish winds up steadily toward a very high top speed. Turning bleeds it off. Its hull breaks the prisms it rams, and ramming costs it no speed.",
-   "trigger": "Passive - fly flat out and straight",
-   "scales": "More Time winds you up to top speed faster; the top speed itself stays the same.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SWORDFISH.md"
+   "ability": "Quickdraw",
+   "does": "Time is how fast the sword works: how long you hold to light it, how long it cools before you can light it again, and how soon you can swing again after a swipe.",
+   "trigger": "Passive - always on",
+   "scales": "More Time shortens the hold to light the sword (1 s at rest, 0.4 s at Time 10), its cooldown (5 s to 2 s) and each swipe's recovery (0.35 s to 0.14 s).",
+   "source": "Assets/Resources/ElementalAbilityMaps/Swordfish.asset"
   },
   "Omni": {
    "ability": "Surge",
    "does": "For 8 seconds your blade stays energized and a ring of swords surrounds the ship, swinging with your triggers, while the camera pulls back. A blast also breaks prisms round you.",
    "trigger": "Pick up an omni crystal",
-   "source": "Assets/_Scripts/Controller/ImpactEffects/EffectsSO/Vessel Crystal Effects/RhinoVesselSurgeByCrystalEffectSO.cs"
+   "source": "Assets/_Scripts/Controller/ImpactEffects/EffectsSO/Vessel Crystal Effects/SwordfishVesselSurgeByCrystalEffectSO.cs"
   }
  },
  "Thresher": {
@@ -671,8 +683,8 @@
    "ability": "Wrecking Ball",
    "does": "Your chained ball smashes rival prisms and bounces off your own. Swung to smash speed it turns red and blows up every prism it hits, yours too. Ball or chain striking a rival steals their petals.",
    "trigger": "Always on",
-   "scales": "More Charge steals more petals with every strike on a rival.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/THRESHER.md"
+   "scales": "More Charge lowers the speed at which the ball turns red: at Charge 10 it smashes at 0.6 of the resting smash speed.",
+   "source": "Assets/_SO_Assets/VesselActions/Thresher/ThresherConfig.asset"
   },
   "Mass": {
    "ability": "Mass Mode",

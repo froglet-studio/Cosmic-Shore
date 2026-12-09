@@ -137,21 +137,17 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void EveryArkwayVoyage_IsGivenTheArkModel()
+        public void ArkReverseDefinition_DrawsArkReverse()
         {
+            // The voyages draw the round Ark since 2026-11-25 (ArkRoundModelTests.EveryArkwayVoyage_IsGivenTheRoundArk);
+            // ArkReverse's definition stays whole for anything that still picks it.
             var definition = AssetDatabase.LoadAssetAtPath<ArkModelDefinitionSO>(DefinitionPath);
             Assert.IsNotNull(definition, DefinitionPath);
             Assert.AreEqual(AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath), definition.Model, "the definition draws ArkReverse.fbx");
             Assert.AreEqual(AssetDatabase.LoadAssetAtPath<TextAsset>(RigTablePath), definition.RigTable, "the definition binds the model's own rig table");
             Assert.Contains(AssetDatabase.LoadAssetAtPath<Material>(DomainPlaceholderPath), definition.DomainReplacesMaterials.ToList(),
                 "the domain must replace the Domain slot's placeholder, or the Ark's trim is green in every domain");
-
-            foreach (var guid in AssetDatabase.FindAssets("t:ArkwaySettingsSO"))
-            {
-                var path = AssetDatabase.GUIDToAssetPath(guid);
-                var settings = AssetDatabase.LoadAssetAtPath<ArkwaySettingsSO>(path);
-                Assert.AreEqual(definition, settings.BuildConfig("test").ArkModel, $"{path} does not draw its Ark as the model");
-            }
+            Assert.AreEqual(ArkHullShape.Reverse, definition.HullShape, "ArkReverse's solid is the clam's");
             Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<ArkwaySettingsSO>(ArkwaySettingsPath), ArkwaySettingsPath);
         }
 
@@ -187,6 +183,16 @@ namespace CosmicShore.Tests
             Assert.IsTrue(ArkReactor.Beat(ref next, 30f, 2f));
             Assert.AreEqual(32f, next, 1e-5f);
             Assert.IsFalse(ArkReactor.Beat(ref next, 30.5f, 2f));
+        }
+
+        [Test]
+        public void Reactor_RegrowsOnlyInsideANucleusTheArksDomainHolds()
+        {
+            Assert.IsTrue(ArkReactor.MayRegrowIn(Domains.Jade, true, true, true, Domains.Jade), "its own nucleus heals it");
+            Assert.IsFalse(ArkReactor.MayRegrowIn(Domains.Jade, true, false, true, Domains.Jade), "outside the nucleus");
+            Assert.IsFalse(ArkReactor.MayRegrowIn(Domains.Jade, true, true, true, Domains.Ruby), "a nucleus another domain holds");
+            Assert.IsFalse(ArkReactor.MayRegrowIn(Domains.Jade, true, true, false, Domains.Blue), "an unclaimed nucleus");
+            Assert.IsFalse(ArkReactor.MayRegrowIn(Domains.Jade, false, false, false, Domains.Blue), "a cell with no nucleus");
         }
 
         [Test]

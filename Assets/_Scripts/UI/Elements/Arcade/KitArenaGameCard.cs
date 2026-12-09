@@ -1,3 +1,4 @@
+using CosmicShore.Data;
 using CosmicShore.ScriptableObjects;
 using System.Collections.Generic;
 using TMPro;
@@ -40,7 +41,7 @@ namespace CosmicShore.UI
 
         protected override void DrawDetails(SO_ArcadeGame game)
         {
-            if (eyebrowText) eyebrowText.SetText(TemplateText.Fill(eyebrowLine, "pilots", Range(game.MinPlayersAllowed, game.MaxPlayersAllowed)));
+            if (eyebrowText) eyebrowText.SetText(TemplateText.Fill(eyebrowLine, "pilots", Range(game.FewestSeats, game.MaxPlayersAllowed)));
             if (taglineText) taglineText.text = game.Description;
             if (domainsText)
             {
@@ -51,8 +52,6 @@ namespace CosmicShore.UI
         }
 
         /// <summary>"2" when the bounds agree, "2 - 6" otherwise.</summary>
-        public static string Range(int min, int max) => min == max ? min.ToString() : $"{min} - {max}";
-
         const string IconChildName = "Icon";
 
         private void DrawHulls(SO_ArcadeGame game)
@@ -63,7 +62,7 @@ namespace CosmicShore.UI
             int shown = 0;
             if (game.Vessels != null)
             {
-                foreach (var vessel in game.Vessels)
+                foreach (var vessel in FleetOrderSO.Sort(game.Vessels, v => v ? v.Class : VesselClassType.Any))
                 {
                     if (!vessel) continue;
                     var sprite = vessel.IconActive ? vessel.IconActive : vessel.IconInactive;

@@ -85,6 +85,20 @@ namespace CosmicShore.Gameplay
                  "count, so every peer lays the same crystals in the same places without a " +
                  "network message - see SpawnElementalCrystals.")]
         [SerializeField] int crystalScatterSeed = 41;
+        /// <summary>
+        /// The standard ladder's I3 rung (<see cref="ElementLadderCrystals"/>): each team's own Charge crystals,
+        /// laid INSIDE the wreck field. The platform default scatters them out to 0.8 of the membrane (960 u here),
+        /// and the Boneyard ends at 520: five in six would hang in open water outside the yard, most of them behind
+        /// the spawn shell, and the rung would add nothing a pilot meets. Charge widens the skyburst's prism blast, so these are worth a break-off between passes.
+        /// Same radius as the mode's own pickups (<see cref="crystalScatterRadius"/>), same seeded stream on every peer.
+        /// </summary>
+        public override void CollectLadderCrystalPoints(Domains team, int count, System.Random rng,
+                                                        System.Collections.Generic.List<Vector3> into)
+        {
+            Vector3 centre = arenaCell ? arenaCell.transform.position : Vector3.zero;
+            ElementLadderCrystals.ScatterInShell(centre, 0.3f * crystalScatterRadius, crystalScatterRadius, count, rng, into);
+        }
+
 
         [Header("AI")]
         [Tooltip("Seconds between AI quarry re-selections. Between samples the AI keeps flying " +
@@ -389,6 +403,13 @@ namespace CosmicShore.Gameplay
         // ── AI dogfighters (server) ──────────────────────────────────────────
 
         /// <summary>
+        /// One AI's dogfight state. A pilot is either closing on someone or deliberately getting
+        /// away from them; there is no third thing, and mixing the two is what produced the
+        /// wrestling match this replaces.
+        /// </summary>
+        enum DogfightPhase { Pursue = 0, Extend = 1 }
+
+        /// <summary>
         /// Drives every AI Sparrow as a dogfighter rather than a missile.
         ///
         /// The AI's guns need no wiring here: the Sparrow prefab's <c>AIPilot</c> already runs
@@ -415,15 +436,7 @@ namespace CosmicShore.Gameplay
         /// the AI keeps flying lead pursuit on the pilot it already picked - the provider is
         /// sampled every frame, so the aim point tracks a live position even though the CHOICE
         /// is re-made on a slow cadence.
-        /// </summary>
-        /// <summary>
-        /// One AI's dogfight state. A pilot is either closing on someone or deliberately getting
-        /// away from them; there is no third thing, and mixing the two is what produced the
-        /// wrestling match this replaces.
-        /// </summary>
-        enum DogfightPhase { Pursue = 0, Extend = 1 }
-
-        /// <summary>
+        ///
         /// Gives every AI a committed PURSUE → EXTEND → PURSUE loop.
         ///
         /// <b>Why a state machine and not a distance test.</b> The first version had no state: it

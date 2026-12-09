@@ -12,6 +12,11 @@ namespace CosmicShore.Gameplay
         menuName = "ScriptableObjects/Arcade/TapestrySettings")]
     public class TapestrySettingsSO : ScriptableObject
     {
+        [Header("Arena - the Loom")]
+        [Tooltip("The prism the Loom's spools are laid with (TapestryArena; the environment prism the other " +
+                 "mode-laid structures use). Empty lays no spools.")]
+        public Prism arenaPrism;
+
         [Header("Elemental crystal pickups")]
         [Tooltip("Elemental crystals scattered through the cell at the start, BY INTENSITY (1-4). " +
                  "The Barren cell grows no lifeforms, so these are the ONLY element progression in " +
@@ -69,6 +74,19 @@ namespace CosmicShore.Gameplay
                  "into the hull. Half the resting 60-unit capsule.")]
         [Min(0f)] public float aiDustHover = 30f;
 
+        [Tooltip("Seconds between the server's samples of every pilot's position - the WAKE a raiding AI " +
+                 "follows. A painter's wake is the line it just flew, so a raider that flies along those samples " +
+                 "flies down the rival's paint with the dust hanging on the keys; the cell's densest opposing " +
+                 "voxel, which a 60-unit capsule mostly misses, is the fallback. 0 switches the wake off.")]
+        [Min(0f)] public float aiWakeSampleSeconds = 0f;
+
+        [Tooltip("Seconds of each pilot's wake the server keeps.")]
+        [Min(1f)] public float aiWakeMemorySeconds = 40f;
+
+        [Tooltip("A raider finds the wake sample nearest it and aims this many samples further along the " +
+                 "wake (toward the rival), so it flies down the line rather than circling one point.")]
+        [Min(1)] public int aiWakeLeadSamples = 3;
+
         [Tooltip("A painting AI flies a slow orbit of the cell at this radius (a fraction of the " +
                  "scatter shell), detouring for an elemental crystal within aiCrystalReach.")]
         [Range(0.1f, 1f)] public float aiPaintOrbitFraction = 0.6f;
@@ -79,6 +97,22 @@ namespace CosmicShore.Gameplay
 
         [Tooltip("A painting AI detours for an uncollected elemental crystal within this many units.")]
         [Min(0f)] public float aiCrystalReach = 450f;
+
+        [Header("AI - spool runs")]
+        [Tooltip("Seconds a painting AI paints between two spool runs (Dust mode down a spool's bore, stealing its " +
+                 "cloth). The first run is at GO. 0 = the AI never flies a spool.")]
+        [Min(0f)] public float aiClaimEverySeconds = 22f;
+
+        [Tooltip("An AI skips a spool with fewer slabs than this left for its team (neutral, or a rival's).")]
+        [Min(1)] public int aiClaimMinStanding = 12;
+
+        [Tooltip("How close an AI comes to its line-up point (300 u outside a spool's mouth, on the axis) before it " +
+                 "turns down the axis.")]
+        [Min(10f)] public float aiTubeArriveDistance = 60f;
+
+        [Tooltip("Seconds an AI gives each leg of a spool run (to the line-up point, then down the axis and through) " +
+                 "before it gives the run up. The spools stand up to 1,200 u apart and an AI cruises at 45 u/s.")]
+        [Min(2f)] public float aiTubeLegSeconds = 30f;
 
         [Tooltip("Seconds an AI waits for a mode-switch press to round-trip before asking again.")]
         [Min(0.1f)] public float aiModeRetrySeconds = 1f;

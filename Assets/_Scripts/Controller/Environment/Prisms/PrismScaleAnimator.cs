@@ -107,6 +107,20 @@ namespace CosmicShore.Gameplay
             if (prism != null && prism.IsCreationComplete) BeginGrowthAnimation(resetToZero: true);
         }
 
+        /// <summary>
+        /// Re-arm a DEAD prism on its way back into a pool (<c>Prism.OnDisable</c>): on, clock cleared, scale zero, the
+        /// same re-arm <c>Prism.ResetState</c> does, done early enough that the next owner's pre-Initialize
+        /// <see cref="SetTargetScale"/> is not dropped. The stale <see cref="TargetScale"/> stays until that owner states
+        /// a new one, as on any pooled reuse. No-op while enabled.
+        /// </summary>
+        internal void RearmForPoolReuse()
+        {
+            if (enabled) return;
+            enabled = true;
+            ResetClockState();
+            transform.localScale = Vector3.zero;
+        }
+
         /// <summary>Pool-reuse reset — called from Prism.ResetState so a recycled
         /// prism can't inherit the previous life's clock state.</summary>
         internal void ResetClockState()
@@ -389,10 +403,15 @@ namespace CosmicShore.Gameplay
             onPrismVolumeModified.Raise(new PrismStats
             {
                 Volume = deltaVolume,
-                OwnName = prism.PlayerName,
+                OwnName = prism.BooksOwner ?? prism.PlayerName,
+                Position = transform.position,
+                HasPosition = true,
             });
 
             if (!prism) return;
+
+            // A shielded prism that grew carries a bigger shell: the books follow (VolumeLedger).
+            prism.BookShieldVolume();
 
             if (CheckIfIsLargest())
             {
@@ -404,6 +423,26 @@ namespace CosmicShore.Gameplay
             {
                 prism.IsSmallest = true;
             }
+        }
+
+        /// <summary>
+        /// Reports a change in this prism's SHIELD volume (Prism.BookShieldVolume) on the volume-modified channel.
+        /// <see cref="PrismStats.Volume"/> stays 0 so every legacy VolumeCreated reader is unmoved; only the volume
+        /// books read <see cref="PrismStats.ShieldVolume"/>.
+        /// </summary>
+        internal void RaiseShieldVolumeDelta(float delta, bool superShell = false)
+        {
+            onPrismVolumeModified.Raise(new PrismStats
+            {
+                Volume = 0f,
+                ShieldVolume = delta,
+                OwnName = prism ? prism.BooksOwner ?? prism.PlayerName : null,
+                // A shell coming off under a pilot's hit is theirs to take (Prism.BreakShieldsBy).
+                AttackerName = delta < 0f && prism ? prism.ShieldBreaker : null,
+                WasSuperShielded = delta < 0f && superShell,
+                Position = transform.position,
+                HasPosition = true,
+            });
         }
 
         private bool CheckIfIsLargest() =>

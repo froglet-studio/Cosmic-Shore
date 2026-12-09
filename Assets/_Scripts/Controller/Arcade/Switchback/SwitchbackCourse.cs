@@ -30,23 +30,12 @@ namespace CosmicShore.Gameplay
         public int HairpinEvery;             // every Nth corner is a hairpin (0 = none) - see IsHairpinCorner
         public float HairpinMinDegrees;      // a hairpin turns at least this much...
         public float HairpinMaxDegrees;      // ...and at most this much
+        public bool SlingRingFacesArrival;   // the ring after a hairpin faces the line a sling arrives on
 
-        /// <summary>
-        /// The shipped course shape per intensity: ONE NEW DEMAND PER LEVEL (Yash, 2026-10-26,
-        /// <c>Docs/AI_SYSTEM/MINIGAME_TRAINING_PLAN.md</c> §3.3). Switchback is where the Dolphin's AI is
-        /// trained, so each level teaches one of the Dolphin's verbs and the next adds one:
-        /// <list type="number">
-        /// <item><b>I1, learn to fly:</b> a flowing arc of wide gates, gentle corners (40 degrees at most), no hairpins.</item>
-        /// <item><b>I2, carve:</b> every second corner is a HAIRPIN (90-150 degrees) that only a drift makes - the
-        /// gate faces the leg you arrive on, so you thread it straight and carve the turn after it.</item>
-        /// <item><b>I3, charge economy:</b> long legs and a hairpin every third corner.</item>
-        /// <item><b>I4, gauntlet:</b> short legs, a hairpin every second corner (110-150) and the tightest mouths.</item>
-        /// </list>
-        /// What sits on the course at every intensity is Blast Run's doors and block fields
-        /// (<see cref="SwitchbackBlastRun"/>, laid by <see cref="SpawnableSwitchbackFeatures"/>).
-        /// Gate COUNT stays constant (the end-game target, authored in one place), so the four levels are
-        /// comparable. <c>SwitchbackCourseTests</c> sweeps 400 seeds of each.
-        /// </summary>
+        /// <summary>The most a ring after a hairpin may be twisted off the line a sling arrives on. Never 0: the
+        /// jitter then draws from the stream as often as any other ring's, so every other ring's axis is unchanged.</summary>
+        public const float SlingJitterDegrees = 8f;
+
         /// <summary>
         /// The Dolphin's own circumscribing radius, in world units: 2.86.
         ///
@@ -69,6 +58,22 @@ namespace CosmicShore.Gameplay
         public static float RingRadiusForIntensity(int intensity) =>
             new[] { WidestRingRadius, 48f, 32f, 20f }[Mathf.Clamp(intensity, 1, 4) - 1];
 
+        /// <summary>
+        /// The shipped course shape per intensity: ONE NEW DEMAND PER LEVEL (Yash, 2026-10-26,
+        /// <c>Docs/AI_SYSTEM/MINIGAME_TRAINING_PLAN.md</c> §3.3). Switchback is where the Dolphin's AI is
+        /// trained, so each level teaches one of the Dolphin's verbs and the next adds one:
+        /// <list type="number">
+        /// <item><b>I1, learn to fly:</b> a flowing arc of wide gates, gentle corners (40 degrees at most), no hairpins.</item>
+        /// <item><b>I2, carve:</b> every second corner is a HAIRPIN (90-150 degrees) that only a drift makes - the
+        /// gate faces the leg you arrive on, so you thread it straight and carve the turn after it.</item>
+        /// <item><b>I3, charge economy:</b> long legs and a hairpin every third corner.</item>
+        /// <item><b>I4, gauntlet:</b> short legs, a hairpin every second corner (110-150) and the tightest mouths.</item>
+        /// </list>
+        /// What sits on the course at every intensity is Blast Run's doors and block fields
+        /// (<see cref="SwitchbackBlastRun"/>, laid by <see cref="SpawnableSwitchbackFeatures"/>).
+        /// Gate COUNT stays constant (the end-game target, authored in one place), so the four levels are
+        /// comparable. <c>SwitchbackCourseTests</c> sweeps 400 seeds of each.
+        /// </summary>
         public static SwitchbackCourseSettings ForIntensity(int intensity)
         {
             int i = Mathf.Clamp(intensity, 1, 4);
@@ -85,6 +90,8 @@ namespace CosmicShore.Gameplay
                 HairpinEvery = new[] { 0, 2, 3, 2 }[i - 1],
                 HairpinMinDegrees = new[] { 0f, 90f, 90f, 110f }[i - 1],
                 HairpinMaxDegrees = new[] { 0f, 150f, 130f, 150f }[i - 1],
+                // A drift cannot be steered, so the ring a hairpin's sling is aimed at shows its whole mouth.
+                SlingRingFacesArrival = true,
                 RingRadius = RingRadiusForIntensity(i),
                 // More than two mouths across at every level. Lower where hairpins fold the course back on
                 // itself: two 400u legs either side of a 150 degree hairpin put their outer gates 207u apart.
@@ -219,11 +226,20 @@ namespace CosmicShore.Gameplay
             {
                 Vector3 axis;
                 float halfTurn;
+                float jitterCap = s.AxisJitterDegrees;
 
                 if (i == 0)
                 {
                     axis = RaceCourseGeometry.SafeNormalize(pts[1] - pts[0], Vector3.forward);
                     halfTurn = 0f;
+                }
+                else if (s.SlingRingFacesArrival && IsHairpinCorner(i - 1, s))
+                {
+                    // The Dolphin slings out of the hairpin before this ring and cannot steer its slide. Facing the
+                    // bisector stood this ring up to MaxPresentDegrees side-on to that line.
+                    axis = RaceCourseGeometry.SafeNormalize(pts[i] - pts[i - 1], Vector3.forward);
+                    halfTurn = 0f;
+                    jitterCap = Mathf.Min(jitterCap, SwitchbackCourseSettings.SlingJitterDegrees);
                 }
                 else if (i == s.GateCount - 1)
                 {
@@ -245,7 +261,7 @@ namespace CosmicShore.Gameplay
                     halfTurn = RaceCourseGeometry.Angle(inbound, outbound) * 0.5f;
                 }
 
-                float jitter = Mathf.Max(0f, Mathf.Min(s.AxisJitterDegrees, s.MaxPresentDegrees - halfTurn));
+                float jitter = Mathf.Max(0f, Mathf.Min(jitterCap, s.MaxPresentDegrees - halfTurn));
                 gates.Add(new RaceGate(pts[i], RaceCourseGeometry.Deflect(ref rng, axis, jitter), s.RingRadius));
             }
 

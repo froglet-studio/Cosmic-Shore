@@ -13,6 +13,7 @@ namespace CosmicShore.Gameplay
     public class TouchControlProfileLibrarySO : ScriptableObject
     {
         public const string ResourcePath = "TouchControlProfiles";
+        public const float DefaultSystemEdgeMillimetres = 4f;
 
         [Header("Hulls")]
         [SerializeField] List<TouchControlProfile> profiles = new();
@@ -28,7 +29,7 @@ namespace CosmicShore.Gameplay
                  "accelerometer carries every jolt of the hand. A gravity sensor is read unsmoothed (no lag).")]
         [SerializeField, Range(1f, 40f)] float tiltSmoothingPerSecond = 12f;
 
-        [Tooltip("The phone-as-window roll (the Dolphin's aim, TouchControlProfile.tiltRollOnOneThumb): the hull " +
+        [Tooltip("The phone-as-window roll (the one-thumb gyro roll, TouchControlProfile.gyroRollOnOneThumb): the hull " +
                  "rolls one to one with the phone up to this many degrees either side of where the phone was " +
                  "held when the aim began, and holds there past it.")]
         [SerializeField, Range(30f, 180f)] float tiltRollMaxDegrees = 90f;
@@ -62,6 +63,13 @@ namespace CosmicShore.Gameplay
 
         [Tooltip("...and never further left than this fraction of the screen's width.")]
         [SerializeField, Range(0.15f, 0.5f)] float maxWidthFraction = 0.36f;
+
+        [Header("System edges (phones)")]
+        [Tooltip("Height of the band along the top and bottom edges of the glass that belongs to the phone, " +
+                 "not to flight: a touch that starts there is the system's swipe to bring back the status or " +
+                 "navigation bar (to leave the game), so it never steers (SystemEdgeGuard). 0 turns it off. " +
+                 "Android's status bar is about 24 dp (3.8 mm) and its gesture bar about 32 dp (5 mm).")]
+        [SerializeField, Range(0f, 10f)] float systemEdgeMillimetres = DefaultSystemEdgeMillimetres;
 
         [Header("Art (Tools/Build/touch_glyph_art.py draws it)")]
         [SerializeField] Sprite glyphLiftLeftThumb;
@@ -104,6 +112,7 @@ namespace CosmicShore.Gameplay
         public float ArcSpacingMillimetres => arcSpacingMillimetres;
         public float MaxHeightFraction => maxHeightFraction;
         public float MaxWidthFraction => maxWidthFraction;
+        public float SystemEdgeMillimetres => systemEdgeMillimetres;
 
         public IReadOnlyList<TouchControlProfile> Profiles => profiles;
 

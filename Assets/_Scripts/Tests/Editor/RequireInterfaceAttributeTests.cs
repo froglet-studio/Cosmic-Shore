@@ -25,10 +25,10 @@ namespace CosmicShore.Tests
     /// </summary>
     public class RequireInterfaceAttributeTests
     {
-        // The six live consumers at the time of the rewrite: PlayerSpawner, ImpactCollider,
-        // VesselStatus, GunTransformer, VesselCollider, ObjectiveIndicator. AIGunner carries a
-        // SEVENTH usage that is commented out, so reflection cannot and should not see it.
-        const int KnownLiveConsumers = 6;
+        // The five live consumers: PlayerSpawner, ImpactCollider, VesselStatus, GunTransformer,
+        // ObjectiveIndicator (the deprecated, unused VesselCollider was removed 2026-12-02).
+        // AIGunner carries a usage that is commented out, so reflection cannot and should not see it.
+        const int KnownLiveConsumers = 5;
 
         static List<FieldInfo> MarkedFields()
         {

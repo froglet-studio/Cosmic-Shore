@@ -18,7 +18,7 @@ using CosmicShore.Utility;
 
 namespace CosmicShore.UI
 {
-    public class ScreenSwitcher : MonoBehaviour
+    public partial class ScreenSwitcher : MonoBehaviour
     {
         public enum MenuScreens
         {
@@ -113,10 +113,24 @@ namespace CosmicShore.UI
             // triggers do not slide it, and not in the browser Toybox (replays need a device folder).
             REPLAYS = 19,
 
-            // The Quests window (Docs/MENU_REDESIGN_B.md section 150, Rev 77 "Quests"): the quest tracker left the
-            // Voyage window for a window of its own, opened from Home like the Profile. Not a hub window, so the
-            // triggers do not slide it. Built from Resources/Voyages/QuestsView (EnsureQuestsModal).
+            // A pilot's profile page (Docs/MENU_REDESIGN_B.md section 92.1): the pilot's scene full screen, opened
+            // from the Ark's Pilots tab WITH a pilot (OpenPilotProfile). Not a hub window, never in the browser
+            // Toybox, and never reopened from the return-to-window pref, which carries a type and no pilot. Built
+            // from Resources/Pilots/PilotProfileView (EnsurePilotProfileModal).
+            PILOT_PROFILE = 21,
+
+            // The Quests window (Docs/MENU_REDESIGN_B.md sections 207, 208 and 200, Frogma Rev 107 D; Shombith, 2026-11-13:
+            // "Quest should be a seperate screen"): the route of quests, the picked quest's goals and its colour set
+            // reward, opened from Home's quest card (OnClickQuests). Not a hub window, so the triggers do not slide
+            // it. Built in code beside the Voyage window (EnsureQuestsModal). 20 was this window's once before
+            // (section 151, reverted in section 159) and nothing took it since.
             QUESTS = 20,
+
+            // The What's new window (Docs/MENU_REDESIGN_B.md section 216, Frogma Rev 121 C; Shombith, 2026-11-21): every
+            // update and what it brought. Opened from Settings and once by itself after an update, so its own modal
+            // TYPE: gamepad B out of it lands back on Settings. Built in code beside the Quests window
+            // (EnsureWhatsNewModal).
+            WHATS_NEW = 22,
         }
 
         [System.Serializable]
@@ -183,6 +197,15 @@ namespace CosmicShore.UI
         [Tooltip("Reason a disabled screen's nav link gives when pressed. Empty leaves the refusal sting to " +
                  "speak alone. Deliberately generic: MenuScreens names (ARK, PORT) are internal.")]
         [SerializeField] private string disabledScreenMessage = "Not open yet.";
+
+        [Header("Quests (locked)")]
+        [Tooltip("While on, the Quests window cannot be opened: Home's quest card reads Locked and a press refuses " +
+                 "with the message below (Shombith, 2026-11-29: the quest system is outdated and stays shut until it " +
+                 "is redesigned). Turn it off when the new quest system is ready - nothing else has to change.")]
+        [SerializeField] private bool questsLocked = true;
+
+        [Tooltip("Toast a press on the locked quest card gives. Empty leaves the refusal sting to speak alone.")]
+        [SerializeField] private string questsLockedMessage = "Quests are coming soon.";
 
         [Header("Arcade Panel")]
         [Tooltip("Arcade modal window. Opens as overlay when Arcade nav is clicked.")]
@@ -620,12 +643,15 @@ namespace CosmicShore.UI
         {
             TrySubscribeFreestyleEvents();
             EnvironmentLoadVeil.Released += PlayCurrentScreenEntrances;
+            SceneTransitionManager.RevealStarted += PlayCurrentScreenEntrances;
         }
 
         /// <summary>
         /// The boot world's veil has started revealing the menu: the screen the player is on plays
         /// its entrances now, so the menu ARRIVES with the world instead of having settled behind
-        /// the cover where nobody saw it (Docs/MENU_REDESIGN_B.md section 25).
+        /// the cover where nobody saw it (Docs/MENU_REDESIGN_B.md section 25). On a boot or a return
+        /// the veil lifts while the splash is still opaque over it, so the entrances play again when
+        /// the splash starts to dissolve (<see cref="SceneTransitionManager.RevealStarted"/>, section 185).
         /// </summary>
         private void PlayCurrentScreenEntrances() => KitEntrance.ReplayUnder(GetScreenRootRT(currentScreen));
 
@@ -633,6 +659,7 @@ namespace CosmicShore.UI
         {
             UnsubscribeFreestyleEvents();
             EnvironmentLoadVeil.Released -= PlayCurrentScreenEntrances;
+            SceneTransitionManager.RevealStarted -= PlayCurrentScreenEntrances;
 
             // Scene-unload safety: the UI module's actions live on a shared asset instance
             // that outlives this scene — never leave Submit/Cancel/Move disabled for the
@@ -694,7 +721,10 @@ namespace CosmicShore.UI
 
             CacheScreenComponents();
             EnsureCreditsModal();
+            // Before the first layout: the page's ground is found there as a background that bleeds to the screen's edges.
+            EnsurePilotProfileModal();
             EnsureQuestsModal();
+            EnsureWhatsNewModal();
             LayoutScreensToViewport();
             MarkDisabledNavLinks();
             UpdateHubButtonsVisibility();
@@ -735,8 +765,17 @@ namespace CosmicShore.UI
             }
 
             // Back from a match launched off a card: land on that card's launch panel, not on HOME.
-            if (MenuReturnCard.TryTake(out var returnCard))
+            bool returningToCard = MenuReturnCard.TryTake(out var returnCard);
+            if (returningToCard)
                 StartCoroutine(ReturnToLaunchedCardCoroutine(returnCard));
+
+            // After an update, the What's new window once (WhatsNewRules), when the menu is at rest.
+            if (!returningToCard && !PlayerPrefs.HasKey(ReturnToModalPrefKey))
+                StartCoroutine(OpenWhatsNewAfterUpdateCoroutine());
+
+            // A party's voyage lobby: the host tells its friends where its Voyage window stands, a friend follows
+            // (ScreenSwitcher.VoyageLobby.cs).
+            StartCoroutine(VoyageLobbyCoroutine());
         }
 
         /// <summary>
@@ -801,9 +840,11 @@ namespace CosmicShore.UI
             // re-opening the arcade overlay on its own causes stale game configuration to
             // resurface. Coming back from a match re-opens the launched card through
             // MenuReturnCard instead, which carries the card (ReturnToLaunchedCardCoroutine).
+            // PILOT_PROFILE needs its pilot the same way: the type does not say whose page it was.
             if (modalType is ModalWindows.ARCADE_GAME_CONFIGURE
                           or ModalWindows.ARCADE
-                          or ModalWindows.ARENA_GAME_CONFIGURE)
+                          or ModalWindows.ARENA_GAME_CONFIGURE
+                          or ModalWindows.PILOT_PROFILE)
                 yield break;
 
             if (WebToybox.IsBuild && !IsModalInWebToybox(modalType))
@@ -1766,14 +1807,52 @@ namespace CosmicShore.UI
             Modals.Add(modal);
         }
 
-        /// <summary>Where <see cref="EnsureQuestsModal"/> finds the Quests window (Tools/Build/author_voyage_window.py
-        /// writes it).</summary>
-        public const string QuestsWindowResource = "Voyages/QuestsView";
+        /// <summary>Where <see cref="EnsurePilotProfileModal"/> finds a pilot's profile page
+        /// (Tools/Build/author_menu_pilot_profile.py writes it).</summary>
+        public const string PilotProfileWindowResource = "Pilots/PilotProfileView";
 
         /// <summary>
-        /// Builds the Quests window (Docs/MENU_REDESIGN_B.md section 150) beside the Voyage window when the scene
-        /// has none: the quest tracker is its own modal now, opened from Home like the Profile. It stands down when a
-        /// QUESTS modal is already registered, so authoring one into the scene is an ordinary scene edit.
+        /// Adds the pilot profile page to the canvas (Docs/MENU_REDESIGN_B.md section 92.1) when the scene has none,
+        /// as <see cref="EnsureCreditsModal"/> adds the credits screen. Not in the browser Toybox: the Ark is not there,
+        /// and that build keeps the scenes only as 32 px stand-ins (Tools/Build/author_pilot_scene_assets.py), so a
+        /// page opened there would have nothing to show.
+        /// </summary>
+        private void EnsurePilotProfileModal()
+        {
+            if (WebToybox.IsBuild) return;
+
+            Modals ??= new List<ModalWindowManager>();
+            foreach (var authored in Modals)
+                if (authored != null && authored.ModalType == ModalWindows.PILOT_PROFILE)
+                    return;
+
+            var prefab = Resources.Load<ModalWindowManager>(PilotProfileWindowResource);
+            if (prefab == null)
+            {
+                CSDebug.LogWarning($"[ScreenSwitcher] No pilot profile page at Resources/{PilotProfileWindowResource} " +
+                                   "(run Tools/Build/author_menu_pilot_profile.py); the Ark's pilots do not open.");
+                return;
+            }
+
+            // In the Voyage window's layer of the canvas, so it stretches the same way, and last in it: the page covers
+            // the whole screen, and no other window opens while one is up (the pad's Home shortcuts stand down under
+            // any modal; the scene transition's doors hoist themselves above the whole layer).
+            var mission = FindModal(ModalWindows.MISSION);
+            Transform parent = mission ? mission.transform.parent : _canvasRect;
+            var modal = Instantiate(prefab, parent, false);
+            modal.name = prefab.name;
+            modal.transform.SetAsLastSibling();
+            if (_container != null)
+                GameObjectInjector.InjectRecursive(modal.gameObject, _container);
+            modal.ModalType = ModalWindows.PILOT_PROFILE;
+            modal.AttachScreenSwitcher(this);
+            Modals.Add(modal);
+        }
+
+        /// <summary>
+        /// Builds the Quests window (<see cref="QuestsModal"/>, Docs/MENU_REDESIGN_B.md section 200) beside the Voyage
+        /// window when the scene has none, with the Voyage window's kit (its style, words and label face). It stands
+        /// down when a QUESTS modal is already registered, so authoring one into the scene is an ordinary scene edit.
         /// </summary>
         private void EnsureQuestsModal()
         {
@@ -1782,23 +1861,36 @@ namespace CosmicShore.UI
                 if (authored != null && authored.ModalType == ModalWindows.QUESTS)
                     return;
 
-            var prefab = Resources.Load<ModalWindowManager>(QuestsWindowResource);
-            if (prefab == null)
+            var mission = FindModal(ModalWindows.MISSION);
+            var lines = VoyageContentSO.Load() is { } content ? content.Lines : null;
+            var style = VoyageBoardStyleSO.Load();
+            if (lines == null || !style)
             {
-                CSDebug.LogWarning($"[ScreenSwitcher] No Quests window at Resources/{QuestsWindowResource} " +
-                                   "(run Tools/Build/author_voyage_window.py); Home's quest card opens the Voyage window.");
+                CSDebug.LogWarning("[ScreenSwitcher] No voyage content or board style in Resources; Home's quest card " +
+                                   "opens the Voyage window instead of the Quests window.");
                 return;
             }
+            var view = mission ? mission.GetComponentInChildren<VoyageJobsView>(true) : null;
 
-            // Beside the Voyage window, so it sits in the same layer of the canvas and stretches the same way.
-            var mission = FindModal(ModalWindows.MISSION);
+            // In the Voyage window's layer of the canvas, so it stretches the same way; just after it, so the pilot
+            // profile page (last in the layer) still covers it.
             Transform parent = mission ? mission.transform.parent : _canvasRect;
-            var modal = Instantiate(prefab, parent, false);
-            modal.name = prefab.name;
-            if (mission) modal.transform.SetSiblingIndex(mission.transform.GetSiblingIndex() + 1);
-            else modal.transform.SetAsLastSibling();
+            var go = new GameObject("QuestsWindow", typeof(RectTransform));
+            var rt = (RectTransform)go.transform;
+            rt.SetParent(parent, false);
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+            if (mission) rt.SetSiblingIndex(mission.transform.GetSiblingIndex() + 1);
+            var modal = go.AddComponent<QuestsModal>();
+            // Hidden from the first frame; the window's own Start keeps it so until it is opened.
+            var group = go.GetComponent<CanvasGroup>();
+            group.alpha = 0f;
+            group.interactable = false;
+            group.blocksRaycasts = false;
+            modal.Setup(new VoyageKit(style, lines, view ? view.FontTemplate : null));
             if (_container != null)
-                GameObjectInjector.InjectRecursive(modal.gameObject, _container);
+                GameObjectInjector.InjectRecursive(go, _container);
             modal.ModalType = ModalWindows.QUESTS;
             modal.AttachScreenSwitcher(this);
             Modals.Add(modal);
@@ -1878,11 +1970,37 @@ namespace CosmicShore.UI
         /// <summary>The home hub's Mission entry.</summary>
         public void OnClickMissionNav() => OpenModal(ModalWindows.MISSION);
 
-        /// <summary>The Quests window (Home's quest card); the Voyage window when the scene has no Quests window.</summary>
+        /// <summary>True while the quest system is shut (<see cref="questsLocked"/>): nothing opens the Quests window.</summary>
+        public bool QuestsLocked => questsLocked;
+
+        /// <summary>The reason a press on the locked quest card gives.</summary>
+        public string QuestsLockedMessage => questsLockedMessage;
+
+        /// <summary>
+        /// The Quests window (Home's quest card); the Voyage window when this build has no Quests window.
+        /// Refuses with the denied sting while <see cref="QuestsLocked"/>; Home's card refuses first, with its toast.
+        /// </summary>
         public void OnClickQuests()
         {
+            if (questsLocked)
+            {
+                var system = AudioSystem.Instance;
+                if (system) system.PlayMenuAudio(MenuAudioCategory.Denied);
+                return;
+            }
             if (FindModal(ModalWindows.QUESTS)) OpenModal(ModalWindows.QUESTS);
             else OnClickMissionNav();
+        }
+
+        /// <summary>
+        /// Opens <paramref name="pilotId"/>'s profile page (the Ark's Pilots tab; a crew pilot's id, or a legacy callsign
+        /// id, which the page resolves to the crew's pilot). False when the page is not in this build or did not open.
+        /// </summary>
+        public bool OpenPilotProfile(string pilotId)
+        {
+            if (FindModal(ModalWindows.PILOT_PROFILE) is not PilotProfileModal page) return false;
+            page.SetPilot(pilotId);
+            return OpenModal(ModalWindows.PILOT_PROFILE);
         }
 
         #region Hub window slide (rev 7)

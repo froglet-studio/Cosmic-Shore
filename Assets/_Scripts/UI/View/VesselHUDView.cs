@@ -103,7 +103,16 @@ namespace CosmicShore.UI
         /// leaves the drift's bare plate at the far end. Between them the band would have a hole
         /// in it.</para>
         public static readonly CoreAbility[] CoreAbilityDisplayOrder =
-            { CoreAbility.Drift, CoreAbility.Objective, CoreAbility.OmniCrystal };
+            { CoreAbility.Drift, CoreAbility.BarrelRoll, CoreAbility.Objective, CoreAbility.OmniCrystal };
+
+        /// <summary>
+        /// The core FLIGHT MOVES: each is one hull's signature way of moving (the Squirrel's drift, the
+        /// Sparrow's barrel roll), and a hull binds at most ONE of them - so the widest row any hull draws
+        /// counts this set as a single card (AbilityLockupStyleTests.Row_StaysInsideTheRightHalfOfTheScreen).
+        /// Both are bare plates at the far left of the row.
+        /// </summary>
+        public static readonly CoreAbility[] FlightMoveAbilities =
+            { CoreAbility.Drift, CoreAbility.BarrelRoll };
 
         [Header("Button highlights")] public List<HighlightBinding> highlights = new();
 
@@ -164,11 +173,6 @@ namespace CosmicShore.UI
         /// <summary>True while this element's level-5 upgrade is active on this HUD.</summary>
         public bool IsAbilityUpgraded(Element element) => _upgraded.Contains(element);
 
-        /// <summary>
-        /// The ability icon this element upgrades, if the vessel wired one. Used by the control-hint
-        /// binder so an (LT)/(RT) label can find the ability it belongs to instead of being pinned to
-        /// a hand-authored position.
-        /// </summary>
         /// <summary>The meter this ability drives, if the vessel wired one.</summary>
         public bool TryGetAbilityGauge(Element element, out Image gauge)
         {
@@ -182,6 +186,11 @@ namespace CosmicShore.UI
             return false;
         }
 
+        /// <summary>
+        /// The ability icon this element upgrades, if the vessel wired one. Used by the control-hint
+        /// binder so an (LT)/(RT) label can find the ability it belongs to instead of being pinned to
+        /// a hand-authored position.
+        /// </summary>
         public bool TryGetAbilityIcon(Element element, out Image icon)
         {
             foreach (var binding in abilityIcons)
@@ -328,6 +337,14 @@ namespace CosmicShore.UI
         {
             var lockups = ResolveAbilityLockups();
             if (lockups) lockups.SetCoreAbilityPressed(ability, pressed);
+        }
+
+        /// <summary>A core card held down calls <paramref name="hold"/> (true, then false on lift); see
+        /// <see cref="AbilityLockupView.SetCoreAbilityHold"/>.</summary>
+        public void SetCoreAbilityHold(CoreAbility ability, System.Action<bool> hold)
+        {
+            var lockups = ResolveAbilityLockups();
+            if (lockups) lockups.SetCoreAbilityHold(ability, hold);
         }
 
         public void SetCoreAbilityControl(CoreAbility ability, InputEvents input)
@@ -562,6 +579,29 @@ namespace CosmicShore.UI
             }
 
             abilityIcons.Add(new AbilityIconBinding { element = element, icon = icon });
+        }
+
+        /// <summary>
+        /// Points an ELEMENT's card at a meter built at runtime (the Squirrel's joust speed), adding the entry when
+        /// the vessel authored none. The gauge twin of <see cref="BindGeneratedAbilityIcon"/>, called from
+        /// <see cref="EnsureGeneratedAbilityIcons"/> so the lockup adopts it like an authored one. An authored
+        /// gauge always wins.
+        /// </summary>
+        protected void BindGeneratedAbilityGauge(Element element, Image gauge)
+        {
+            if (!gauge) return;
+
+            for (int i = 0; i < abilityIcons.Count; i++)
+            {
+                if (abilityIcons[i].element != element) continue;
+                if (abilityIcons[i].gauge) return;         // an authored meter wins
+                var binding = abilityIcons[i];
+                binding.gauge = gauge;
+                abilityIcons[i] = binding;
+                return;
+            }
+
+            abilityIcons.Add(new AbilityIconBinding { element = element, gauge = gauge });
         }
 
         /// <summary>

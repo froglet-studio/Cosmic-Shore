@@ -1,3 +1,4 @@
+using CosmicShore.ScriptableObjects;
 using UnityEngine;
 
 namespace CosmicShore.Gameplay
@@ -92,8 +93,12 @@ namespace CosmicShore.Gameplay
         [Header("Life")]
         [Tooltip("A single tunnel forms over (s)")]
         [SerializeField, Range(0.05f, 3f)] float formSeconds = 0.4f;
-        [Tooltip("Stays open (s) once its rider is out")]
+        [Tooltip("A tunnel is destroyed this long (s) after its maker has ridden it and come out: it then collapses to its " +
+                 "middle. A tunnel a sentinel holds stands as long as its sentinel instead.")]
         [SerializeField, Range(0f, 60f)] float staySeconds = 10f;
+        [Tooltip("A formed tunnel whose maker never came out of it, standing with nobody inside for this long (s), is " +
+                 "treated as left: it then stays Stay Seconds and collapses. 0 = it stands until its maker forms another.")]
+        [SerializeField, Range(0f, 120f)] float unriddenSeconds = 20f;
         [Tooltip("Collapses over (s)")]
         [SerializeField, Range(0.05f, 5f)] float collapseSeconds = 0.8f;
         [Tooltip("A Soliton Network digs out over (s)")]
@@ -130,7 +135,8 @@ namespace CosmicShore.Gameplay
         public float BridgeShimmer => bridgeShimmer;
 
         public bool TintFromMaker => tintFromMaker;
-        public Color OverrideTint => overrideTint;
+        /// <summary>The override tint as the worn colour set paints it (ColorTrace); the field keeps the authored one.</summary>
+        public Color OverrideTint => ColorTrace.Retrace(ColorTrace.World, overrideTint);
         public float TintStrength => tintStrength;
 
         public float BendRadius => bendRadius;
@@ -143,6 +149,7 @@ namespace CosmicShore.Gameplay
 
         public float FormSeconds => formSeconds;
         public float StaySeconds => staySeconds;
+        public float UnriddenSeconds => unriddenSeconds;
         public float CollapseSeconds => collapseSeconds;
         public float NetworkFormSeconds => networkFormSeconds;
 
@@ -160,7 +167,7 @@ namespace CosmicShore.Gameplay
         /// (a). No maker (<paramref name="hasMaker"/> false) or <see cref="TintFromMaker"/> off: <see cref="OverrideTint"/>.</summary>
         public Color Tint(Color makerColour, bool hasMaker)
         {
-            var c = tintFromMaker && hasMaker ? makerColour : overrideTint;
+            var c = tintFromMaker && hasMaker ? makerColour : OverrideTint;
             c.a = Mathf.Clamp01(tintStrength);
             return c;
         }

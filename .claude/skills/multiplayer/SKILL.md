@@ -6,8 +6,8 @@ description: The one skill for ANY Cosmic Shore multiplayer work - the party (in
 # Multiplayer: the owner's game, its rules, its ledger, its tests
 
 Multiplayer's owner is **Yash**. The UGS layer and the backend (Cloud Code, the live project, its environments) are
-**Shombith's**: ask him before touching them (Yash does the Cloud Code work for now; anything posted to the backend
-goes through Shombith first). Never assign a task to anyone (`Docs/TEAM.md`). Before the first edit:
+**Shombith's**: tell him and queue code changes there for his `/approve` (`Docs/TEAM.md` rule 13; Yash does the Cloud
+Code work for now); anything POSTED to the live backend still goes through Shombith first. Never assign a task to anyone (`Docs/TEAM.md`). Before the first edit:
 `python3 Tools/Build/who_works_where.py query <paths>`. On 2026-11-07 it names `claude/mp-plan-p0` (2026-11-02: B47
 round 2, B48/B49, `mp_auto.py`; its `verify_unity.sh` has since landed on `bleeding-edge`) in flight on these docs;
 build on it, never beside it.
@@ -82,6 +82,7 @@ learner, a report or a test command (root `CLAUDE.md` § "AI learning is automat
 | Scenarios a machine runs | `Tools/Build/prisma_party_scenarios/` (five Amoebius processes, 14 rows: T1-T7, T4-lobby, `net`; 14/14 on 2026-10-09; down since #1089, 2026-10-14, until it moves to the UGS stand-ins); **`Tools/Build/net_scenarios.py`** (the owner's rows 2-5 as scripted Amoebius runs with injected faults, judged from the merged timeline; `--self-test` green on 2026-11-07, its `--run` driver unverified; §4); `Tools/Build/mp_auto.py` (in flight on `claude/mp-plan-p0`: built development players host and join from a terminal, `-csMpAutoHost` / `-csMpAutoJoin`, each step an `mpAuto` mark) |
 | The edit-mode suites | `Assets/_Scripts/Tests/Editor/` (`Docs/Multiplayer/TESTS.md` lists them by area); headless in Amoebius: `bash Tools/Build/prisma_edit_mode_tests/run.sh` (it stopped building on 2026-11-01, 102 engine APIs; 72 filled 2026-11-05) |
 | Amoebius networking, built in one place (`NetStack.Install`) | `Port/src/CosmicShore.Engine/Networking/Wire/` (transport, relay, `Ugs/` sign-in and Lobby, simulator, faults: `COSMIC_SHORE_NET_SIM`, `COSMIC_SHORE_NET_FAULT`, `do netsim` / `do netfault` on the control port); `Port/src/CosmicShore.Player/NetTestLog.cs` |
+| The Relay region (Settings > REGION) | `RelayRegionPreference` (the choice; `CreateWithFallbackAsync` wraps every Relay session create and falls back to Auto once), `RelayRegionProbe` (regions + QoS ping), `UI/Modals/RegionSettingsView`. Only the HOST's region counts: Auto puts the relay closest to the host, which is what gave a US-host / India-guest party ~1200 ms |
 | The party docs route table | `Docs/claude/MULTIPLAYER_AND_SOCIAL.md` § "Party / Presence / NetDiag docs": the doc to read first for each class you touch, and the rule that every UGS call goes through `UgsRequestPolicy.ExecuteAsync` |
 
 ## 3. The B ledger
@@ -189,6 +190,7 @@ main editor saw no other player (solo online play writes nothing). Say so in one
 - **Latches on replay**: a flag set once and never re-decided or reset. The ready gate counted only inside the press RPC (B20: the ROSTER is the question, re-decide on every departure); `ActiveSession` outlived Play (B33; the pacer, the stall watch and the recorder all reset at Play start); "Already transitioning" dropped a Rejoin and a host loss (B42); the host stayed `Inviting` after its last invite expired (B49, in flight). After a fix, ask what releases it on the second run and the second Play.
 - **Server-only effects, and MPPM-only ones**: a SOAP raise is local, so on two machines a client never runs `LaunchGame` / `ReturnToMainMenu`: the scene-follow watchdog's real call site is `ShowReturnToMenuVeil_ClientRpc`. A contact-driven chain needs three branches (offline runs it, the owner broadcasts, a non-owner copy does nothing) or a ghost crystal shatters on every peer. Netcode destroys a client's owned objects on disconnect, so the vessel and the `Player` carry `DontDestroyWithOwner` (B21). MPPM virtual players share one process and one `GameDataSO`: what works there can protect nobody in a build.
 - **DTO flags** (`:75`) and an unbumped protocol version (§2): a wire change that compiles and dies later, silently, on the joiner.
+- **A new Relay session create bypasses the region** unless it goes through `RelayRegionPreference.CreateWithFallbackAsync` (`WithRelayNetwork()` with no argument is Auto, closest to the host). **The SETTINGS modal never deactivates on close** (`ModalWindowManager.ModalWindowOut` skips `DisableWindow` for it), so a settings tab's `OnEnable`/`OnDisable` are scene load/unload: hook `OnModalOpened`/`OnModalClosed`.
 - **Polled presence lies by up to two ticks** (B29): the session is authoritative; a false "full" costs one retry, never a teardown. **Relay drops a player silent for ~10 s** (B36 / B45): a frozen frame sends nothing, so read `stall` before blaming the network. **A recovery that runs on after Play stops** (B38) **or in place on the live menu** (B48 on `Ys-bleeding-edge`): tear down, reload Menu_Main, then the solo session. **A failed join leaves a stale membership** ("already a member", B40) and **rows keep offering a dead host** (B41). **One tag per MPPM virtual player**, or every clone is one UGS account.
 
 ## 8. Hand-off
@@ -197,10 +199,10 @@ main editor saw no other player (solo online play writes nothing). Say so in one
    with the branch and the date; **What landed**; **Proven without the editor** (the tests, the harness rows, the gates,
    the negative control); **Not run** (name every verify step that did not run); **Needs the editor** as numbered steps,
    each with an Expect and the mark it leaves in the log (§5). `/bug-closeout` when a B number closes.
-2. **One team-task line per branch.** A hand test, a two-machine retest or a decision your branch leaves goes through
-   `/team-tasks` as a SUGGESTION the person approves (`team_tasks.py step --line` appends a checklist line to this
-   branch's one ticket): never filed on your own, never assigned, never a second QA-NET ticket beside #1530
-   (T-20261025-edc2, the eleven QA-NET tests). When you read logs: a dated row in `Docs/PartySystem/SWEEP_LOG.md`.
+2. **Hand-offs on the swim lanes board.** A hand test or a two-machine retest your branch leaves goes in
+   `Docs/UNITY_VERIFICATION_CHECKLIST.md`; with the person's yes, the lane goes to the tester through
+   `/handoff-for-test` (never assigned). The eleven QA-NET tests are already listed (issue #1530, the last record of
+   them before Froglet Tasks was retired); add to them, never a second list. When you read logs: a dated row in `Docs/PartySystem/SWEEP_LOG.md`.
    When a step lands: START_HERE §4 and §6 in the same commit. In the commit: `Affects: <person>'s <area>`.
 3. **Who to ask.** Yash for anything multiplayer (the party, netcode, the AI handover, `EnvironmentPrismPool`).
    Shombith for UGS, the backend, Cloud Code (Yash does the work, posted through Shombith), the live project and its

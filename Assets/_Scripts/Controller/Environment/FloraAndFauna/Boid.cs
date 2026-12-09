@@ -216,6 +216,10 @@ namespace CosmicShore.Gameplay
             ArmourBody();
 
             currentVelocity = transform.forward * Random.Range(minSpeed, Mathf.Max(minSpeed, maxSpeed));
+            // Update turns toward desiredRotation from the first frame, but the first steering tick waits
+            // initialDelay. Left at default it is the zero quaternion, and Quaternion.Lerp toward it asserts
+            // ('!CompareApproximately(aScalar, 0.0F)') once the turn step nears 1 (a fast clock or a feeding boost).
+            desiredRotation = transform.rotation;
             float initialDelay = normalizedIndex * behaviorUpdateRate;
             StartCoroutine(CalculateBehaviorCoroutine(initialDelay));
         }
@@ -265,6 +269,14 @@ namespace CosmicShore.Gameplay
                 {
                     Die(StarvationKiller);
                     yield break;
+                }
+
+                // POSSESSED (Fauna.Possession): the rider steers every frame (Update) and decides every meal, so the tick
+                // flocks, attaches and grazes nothing. The starvation test above still runs.
+                if (IsPossessed && IsSimAuthority)
+                {
+                    yield return CosmicShore.Utility.WaitCache.About(behaviorUpdateRate);
+                    continue;
                 }
 
                 if (!isAttached)
@@ -694,17 +706,21 @@ namespace CosmicShore.Gameplay
             // by NewBlock WITHOUT Prism.Initialize, so they never register with the
             // spatial index - their colliders on the dedicated Mound layer are the
             // only way to find them (tiny population, narrow layer; physics is fine).
-            Collider[] colliders = new Collider[0];
-            while (colliders.Length == 0)
+            // Per frame per boid until it bonds, so no allocation (perf hunt 2026-12-01): the layer
+            // mask is resolved once and the query fills a shared growable buffer, so no hit is cut off.
+            // A non-empty result whose LAST visited assembler is non-null ends the hunt; otherwise retry
+            // next frame. That is decided BEFORE the yield, as the old loop did: an assembler destroyed
+            // during the yielded frame must not restart the hunt.
+            if (s_moundMask == 0) s_moundMask = 1 << LayerMask.NameToLayer("Mound");
+            bool done;
+            do
             {
-                int layerIndex = LayerMask.NameToLayer("Mound");
-                int layerMask = 1 << layerIndex;
-                colliders = Physics.OverlapSphere(transform.position, scanRadius, layerMask);
+                int found = OverlapMound(transform.position, scanRadius);
 
                 GyroidAssembler nakedEdge = null;
-                foreach (var collider in colliders)
+                for (int i = 0; i < found; i++)
                 {
-                    nakedEdge = collider.GetComponent<GyroidAssembler>();
+                    nakedEdge = s_moundHits[i].GetComponent<GyroidAssembler>();
                     if (nakedEdge && !nakedEdge.IsFullyBonded() && nakedEdge.preferedBlocks.Count == 0 && (nakedEdge.IsBonded() || nakedEdge.isSeed))
                     {
                         (var newBlock1, var gyroidBlock1) = NewBlock();
@@ -717,9 +733,10 @@ namespace CosmicShore.Gameplay
                     }
                 }
 
-                if (!nakedEdge) colliders = new Collider[0];
+                done = found > 0 && nakedEdge;
                 yield return null;
             }
+            while (!done);
 
             isTraveling = false;
 
@@ -727,6 +744,27 @@ namespace CosmicShore.Gameplay
             embeddedHealthPrism.IsLargest = false;
             embeddedHealthPrism.DeactivateShields();
             embeddedHealthPrism.Grow(-3);
+        }
+
+        static int s_moundMask;
+        static Collider[] s_moundHits = new Collider[32];
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetMoundQueryStatics()
+        {
+            s_moundMask = 0;
+            s_moundHits = new Collider[32];
+        }
+
+        /// <summary>OverlapSphere on the Mound layer into the shared buffer, grown until it holds every hit.</summary>
+        static int OverlapMound(Vector3 position, float radius)
+        {
+            while (true)
+            {
+                int n = Physics.OverlapSphereNonAlloc(position, radius, s_moundHits, s_moundMask);
+                if (n < s_moundHits.Length) return n;
+                s_moundHits = new Collider[s_moundHits.Length * 2];
+            }
         }
 
         private (Prism, GyroidAssembler) NewBlock()
@@ -1007,6 +1045,22 @@ namespace CosmicShore.Gameplay
 
         public override bool LeashCanEat(Prism prism) => IsEdibleForForager(prism);
 
+        // --- Possession (Fauna.Possession) -------------------------------------
+
+        public override float PossessionTopSpeed => Mathf.Max(1f, maxSpeed);
+        public override float PossessionMouthReach => CosmicShore.Utility.MathfNoAlloc.Max(base.PossessionMouthReach, FeedReach, feedingClusterRadius);
+
+        /// <summary>A boid's body is its own prisms (and every block it lays takes its domain when laid), so it can be stolen.</summary>
+        public override bool CanBeStolen => true;
+
+        protected override void OnTeamChanged() => RecolourBodyPrisms();
+
+        protected override void OnPossessionChanged(bool possessed)
+        {
+            _feedTarget = null;      // the rider decides every meal now (or, leaving, the boid picks again)
+            _feedHoldUntil = -1f;
+        }
+
         /// <summary>The holder's ordered meal if this forager may eat it (its own diet decides), else null.</summary>
         Prism LeashedMeal()
         {
@@ -1081,6 +1135,7 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
+            if (IsPossessed && IsLatched) ReleaseLatch();   // a possessed boid swims where its rider says
             ResolveLatch();
             // A rider's position is its seat on the grip (PlateLatch writes this transform only;
             // the body prism follows its parent and the movers contract below still files it).
@@ -1097,6 +1152,8 @@ namespace CosmicShore.Gameplay
             float turnRate = 1f;
             if (riding)
                 turnRate = Mathf.Max(1f, feedingTurnBoost);
+            else if (IsPossessed && !isKilled)
+                turnRate = SteerOnLeash(Mathf.Max(1f, feedingTurnBoost));
             else if (forager && !isKilled && UpdateFeeding())
                 turnRate = Mathf.Max(1f, feedingTurnBoost);
             else if (Leash != null && !isKilled)

@@ -126,6 +126,37 @@ namespace CosmicShore.Tests
             Assert.IsTrue(Read(SpawnableCordPath).Contains("Instantiate("),
                 "SpawnableCord Instantiates were named, not folded.");
         }
+
+        // A clone batch is laid in time slices, so its prisms wait across physics steps, active and with the
+        // prefab's collider on. At the parent's origin they stood in one pile where the vessels fly, and the menu
+        // vessel took 2,050 hull contacts from them in one frame (2026-11-27). Every prism the batch hands back
+        // waits far below the world until the lay poses it, and the lay poses it before Initialize.
+        [Test]
+        public void BatchPrisms_WaitFarFromTheWorld_UntilTheLayPosesThem()
+        {
+            string pool = Read(PoolPath);
+            int start = pool.IndexOf("GetBatchAsync(", System.StringComparison.Ordinal);
+            int end = pool.IndexOf("public static bool TryRelease", start, System.StringComparison.Ordinal);
+            Assert.Greater(start, 0, "GetBatchAsync is missing.");
+            Assert.Greater(end, start, "TryRelease no longer follows GetBatchAsync: update this test.");
+            string batch = pool.Substring(start, end - start);
+            Assert.IsTrue(Regex.IsMatch(pool, @"LayWaitPosition\s*=\s*new\(0f,\s*-100000f,\s*0f\)"),
+                "The batch's wait spot is no longer far below the world.");
+            Assert.IsTrue(batch.Contains("InstantiateAsync(prefab, shortfall, parent, LayWaitPosition, Quaternion.identity)"),
+                "Async clones must integrate at the wait spot, not at the parent's origin.");
+            Assert.AreEqual(2, Regex.Matches(batch, @"Place\(\w+, parent, true, LayWaitPosition, Quaternion\.identity\)").Count,
+                "Reused and minted batch prisms must wait at the wait spot too.");
+            Assert.IsFalse(Regex.IsMatch(batch, @"Place\(\w+, parent, false"),
+                "A batch prism is placed at the parent's origin again.");
+
+            string builder = Read(BuilderPath);
+            int lay = builder.IndexOf("static void ConfigureLaid(", System.StringComparison.Ordinal);
+            Assert.Greater(lay, 0, "ConfigureLaid is missing.");
+            int pose = builder.IndexOf("block.transform.localPosition = e.Point.Position;", lay, System.StringComparison.Ordinal);
+            int init = builder.IndexOf("block.Initialize();", lay, System.StringComparison.Ordinal);
+            Assert.Greater(pose, lay, "ConfigureLaid no longer poses the prism it lays.");
+            Assert.Greater(init, pose, "ConfigureLaid must pose the prism before Initialize.");
+        }
     }
 }
 #endif

@@ -19,7 +19,7 @@ namespace CosmicShore.Gameplay
     /// came with this race is <see cref="OrcaCrew.RaceCoach"/>, which lets a race tell the AI helm when to burn (the shipped
     /// AI helm never burns).</para>
     /// </summary>
-    public class BreachController : GateRaceController, IPlayerSpawnLine, IOrcaRaceCoach
+    public partial class BreachController : GateRaceController, IOrcaRaceCoach
     {
         [Header("Breach")]
         [Tooltip("The prism every wall is laid from: the environment prism (SpawnablePrism), laid as danger. Authored by " +
@@ -45,6 +45,13 @@ namespace CosmicShore.Gameplay
 
         protected override string ModeName => "Breach";
 
+        /// <summary>
+        /// Commit at the approach point and re-attack after a missed mouth, the Regatta steering. Off, the race judge
+        /// (2026-11-17) showed the AI Orca missing a walled ring at I3-I4 and wandering past it until the clock ran out:
+        /// 7 of 8 races timed out. On, 8 of 8 finished.
+        /// </summary>
+        protected override bool AICommitFromApproachPoint => true;
+
         protected override RaceCourseSource CreateCourseSource() => new BreachCourseSource();
 
         public override void OnNetworkDespawn()
@@ -59,7 +66,7 @@ namespace CosmicShore.Gameplay
 
         // ── The start line: abreast, the start standoff behind ring 0 ────
 
-        public bool TryBuildSpawnPoses(int count, out Pose[] poses)
+        public override bool TryBuildSpawnPoses(int count, out Pose[] poses)
         {
             // The course works about the ORIGIN; the cell places it (the same offset the course broadcast applies).
             poses = BreachCourse.StartPoses(count);
@@ -80,6 +87,7 @@ namespace CosmicShore.Gameplay
         protected override void OnCourseRaised()
         {
             ClearWalls();
+            LayRuins();
             BreachCourse.WallsFor(_course, Settings(), _wall);
             if (_wall.Count == 0) return;
             if (!wallPrefab)
@@ -113,6 +121,7 @@ namespace CosmicShore.Gameplay
         /// hull is at its wall (growing it on a hull would stop that hull dead).</summary>
         void LateUpdate()
         {
+            TickRuins();
             if (_wallPrisms.Count == 0 || !wallPrefab) return;
             float now = Time.time;
             var settings = Settings();
@@ -145,6 +154,7 @@ namespace CosmicShore.Gameplay
 
         void ClearWalls()
         {
+            ClearRuins();
             for (int i = 0; i < _wallPrisms.Count; i++)
             {
                 var prism = _wallPrisms[i];

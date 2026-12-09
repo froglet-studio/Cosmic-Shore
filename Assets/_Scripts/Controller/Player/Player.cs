@@ -12,7 +12,7 @@ using UnityEngine.Serialization;
 using CosmicShore.Data;
 namespace CosmicShore.Gameplay
 {
-    public class Player : NetworkBehaviour, IPlayer
+    public partial class Player : NetworkBehaviour, IPlayer
     {
         [FormerlySerializedAs("miniGameData")] [SerializeField]
         GameDataSO gameData;
@@ -32,6 +32,15 @@ namespace CosmicShore.Gameplay
         public NetworkVariable<FixedString128Bytes> NetName = new(string.Empty, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
         public NetworkVariable<ulong> NetVesselId = new(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
         public NetworkVariable<bool> NetIsAI = new(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+
+        /// <summary>
+        /// The level this AI pilot flies (<see cref="AIDifficulty"/> as an int; 0 = not stamped: a human, or an AI
+        /// nobody seated through the launch panel's levels). Server-write, stamped beside
+        /// <see cref="GameDataSO.SetAIPilotDifficulty"/> when the bot is seated, so a GUEST can name the level of the
+        /// AI it played against on <c>game_completed</c> and <c>match_abandoned</c> (<c>ai_difficulty</c>): before it,
+        /// only the machine that seated the bots knew it, and a coop guest sent nothing. Protocol version 43.
+        /// </summary>
+        public NetworkVariable<int> NetAIDifficulty = new(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
         /// <summary>
         /// True once THIS player's machine has finished building the arena and is past its
@@ -282,6 +291,7 @@ namespace CosmicShore.Gameplay
         void Update()
         {
             if (IsSpawned && IsServer) KeepStationValid();
+            if (IsSpawned && IsServer) KeepCrewPick();
             if (IsSpawned && IsServer) SampleRtt();
             // the person on this machine (IsLocalPilot also covers the legacy un-networked spawn, where only their own
             // hull's seats are in the ring)
@@ -336,7 +346,9 @@ namespace CosmicShore.Gameplay
             }
 
             var move = CrewStations.Classify(this, hull, seat, gameData.Players, out var pilot);
-            if (move != CrewStations.Move.OwnSeat && !CrewStations.HullHoppingAllowed(gameData))
+            // a rider stays free to change seats on the hull they ride (a crew picked in the lobby rides in every mode)
+            bool sameRide = move == CrewStations.Move.Ride && NetStation.Value.Hull == hullId;
+            if (move != CrewStations.Move.OwnSeat && !sameRide && !CrewStations.HullHoppingAllowed(gameData))
                 move = CrewStations.Move.None;
             if (move == CrewStations.Move.None)
             {
@@ -533,10 +545,6 @@ namespace CosmicShore.Gameplay
         internal ThemeManagerDataContainerSO _vesselThemeManagerData;
 
         /// <summary>
-        /// Changes the player's domain at runtime. Used by shape mode to match
-        /// the player's prism color to the collided shape's domain.
-        /// </summary>
-        /// <summary>
         /// Writes the owner's UGS PlayerId once auth is available. Defensive: analytics is
         /// never worth throwing a spawn path over.
         /// </summary>
@@ -553,6 +561,10 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>
+        /// Changes the player's domain at runtime. Used by shape mode to match
+        /// the player's prism color to the collided shape's domain.
+        /// </summary>
         public void SetDomain(Domains newDomain)
         {
             Domain = newDomain;
@@ -591,29 +603,6 @@ namespace CosmicShore.Gameplay
             CosmicShore.Utility.PerformanceBenchmark.NetMarkers.CountNetVarDirty();
         }
 
-        /// <summary>
-        /// Owner-side report that THIS player killed a creature - the fauna counterpart of the
-        /// joust round-trip in <c>NetworkVesselImpactor</c>, and the only way a client's kill
-        /// can ever score.
-        ///
-        /// Fauna have no NetworkObject: every peer simulates its OWN swarm and the populations
-        /// diverge (Docs/ECOSYSTEM.md §7 caveat 4). So unlike a prism - which exists at the same
-        /// place on every peer, letting the server's own physics see a client's ram and record
-        /// it - a creature a client just shot may not exist on the server at all. Without this
-        /// RPC a client's kills would silently never register, and only the host could win
-        /// Wildlife Liberation.
-        ///
-        /// IDENTITY COMES FROM OWNERSHIP, NOT FROM A STRING. <c>RequireOwnership = true</c> is
-        /// the default, and the server credits the RoundStats of the Player object the RPC
-        /// arrived on - so a client can only ever credit ITSELF, no matter what it sends.
-        /// </summary>
-        /// <summary>
-        /// Announce that this player's machine has finished loading the arena. Same
-        /// owner-detects / server-records round trip as
-        /// <see cref="ReportFaunaKill_ServerRpc"/> - the arena is built independently on every
-        /// peer (each runs its own spawner), so only the owner can know when ITS build is
-        /// done. Idempotent; safe to call every frame.
-        /// </summary>
         /// <inheritdoc />
         public bool IsArenaReady => !IsSpawned || NetArenaReady.Value;
 
@@ -642,6 +631,13 @@ namespace CosmicShore.Gameplay
             if (NetRematchVote.Value != voted) NetRematchVote.Value = voted;
         }
 
+        /// <summary>
+        /// Announce that this player's machine has finished loading the arena. Same
+        /// owner-detects / server-records round trip as
+        /// <see cref="ReportFaunaKill_ServerRpc"/> - the arena is built independently on every
+        /// peer (each runs its own spawner), so only the owner can know when ITS build is
+        /// done. Idempotent; safe to call every frame.
+        /// </summary>
         public void ReportArenaReady()
         {
             if (NetArenaReady.Value) return;
@@ -729,6 +725,22 @@ namespace CosmicShore.Gameplay
             return true;
         }
 
+        /// <summary>
+        /// Owner-side report that THIS player killed a creature - the fauna counterpart of the
+        /// joust round-trip in <c>NetworkVesselImpactor</c>, and the only way a client's kill
+        /// can ever score.
+        ///
+        /// Fauna have no NetworkObject: every peer simulates its OWN swarm and the populations
+        /// diverge (Docs/ECOSYSTEM.md §7 caveat 4). So unlike a prism - which exists at the same
+        /// place on every peer, letting the server's own physics see a client's ram and record
+        /// it - a creature a client just shot may not exist on the server at all. Without this
+        /// RPC a client's kills would silently never register, and only the host could win
+        /// Wildlife Liberation.
+        ///
+        /// IDENTITY COMES FROM OWNERSHIP, NOT FROM A STRING. <c>RequireOwnership = true</c> is
+        /// the default, and the server credits the RoundStats of the Player object the RPC
+        /// arrived on - so a client can only ever credit ITSELF, no matter what it sends.
+        /// </summary>
         [ServerRpc]
         public void ReportFaunaKill_ServerRpc()
         {
@@ -920,6 +932,7 @@ namespace CosmicShore.Gameplay
             if (!IsCreditableVolume(volume)) return;
             if (!PassesHitReportGuard(ref volume)) return;
 
+            // The legacy counters only: the volume books took this steal from the server's own field (StatsManager.BookSteal).
             StatsManager.CreditPrismSteal(RoundStats, volume);
 
             var victim = victimName.ToString();
@@ -1100,7 +1113,7 @@ namespace CosmicShore.Gameplay
 
             IsInitializedAsAI = NetIsAI.Value;
             Domain = NetDomain.Value;
-            Name = DisplayNameValidator.ForDisplay(NetName.Value.ToString()); // fair play T7
+            Name = ResolveRosterName(); // fair play T7, and unique in the match (RosterNames)
             AvatarId = NetAvatarId.Value;
             Vessel = vessel;
 
@@ -1122,6 +1135,11 @@ namespace CosmicShore.Gameplay
         {
             CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[FLOW-4] [Player] OnNetworkSpawn - OwnerClientId={OwnerClientId}, NetworkObjectId={NetworkObjectId}, IsOwner={IsOwner}, IsServer={IsServer}");
             base.OnNetworkSpawn();
+
+            if (!s_spawnedPlayers.Contains(this))
+                s_spawnedPlayers.Add(this);
+            // A client receives the players in any order, so a namesake with a higher id may have resolved first.
+            RefreshNamesakeRosterNames(this);
 
             // Add to game data early so ServerPlayerVesselInitializer can find us.
             gameData.Players.Add(this);
@@ -1238,6 +1256,7 @@ namespace CosmicShore.Gameplay
         {
             // NetworkBehaviour.OnDestroy is virtual and does Netcode's own teardown; a plain
             // `void OnDestroy()` here would HIDE it and skip that cleanup.
+            s_spawnedPlayers.Remove(this);
             if (gameData)
             {
                 gameData.Players.Remove(this);
@@ -1265,6 +1284,12 @@ namespace CosmicShore.Gameplay
             _spawnEventRaised = false;
             _localStation = null;
             gameData.Players.Remove(this);
+
+            // A pilot leaving frees its place among its namesakes. Not while the whole session is going down:
+            // every player despawns then and there is no roster left to keep unique.
+            s_spawnedPlayers.Remove(this);
+            if (NetworkManager != null && !NetworkManager.ShutdownInProgress)
+                RefreshNamesakeRosterNames(this);
 
             NetDomain.OnValueChanged -= OnNetDomainChanged;
             NetIsAI.OnValueChanged -= OnNetIsAIChanged;
@@ -1383,6 +1408,9 @@ namespace CosmicShore.Gameplay
                 NetMaelstromReady.Value = false;
                 NetMaelstromRound.Value = MaelstromRoundTicket.None;
                 NetArenaHullClaim.Value = VesselClassType.Random;
+                // The lobby crew pick survives (it is the next match's seating); only its use in this scene is new.
+                _crewApplied = false;
+                _crewTryUntil = 0f;
                 // The ROSTER deliberately survives: it is the tournament's, not the round's, and
                 // clearing it here would blank every client's field list on the way into a game
                 // and again on the way back out - which is the bug this channel exists to fix.
@@ -1394,7 +1422,7 @@ namespace CosmicShore.Gameplay
             // if a value happens to be the same, the local property
             // would remain stale without this explicit sync.
             Domain = NetDomain.Value;
-            Name = DisplayNameValidator.ForDisplay(NetName.Value.ToString()); // fair play T7
+            Name = ResolveRosterName(); // fair play T7, and unique in the match (RosterNames)
             AvatarId = NetAvatarId.Value;
 
             // Re-register with gameData (cleared by ResetRuntimeData during scene transition)
@@ -1500,9 +1528,55 @@ namespace CosmicShore.Gameplay
                 ShipHelper.SetShipProperties(_vesselThemeManagerData, Vessel);
         }
         
+        // Every Player spawned on this machine, for the namesake check. GameDataSO.Players is not used: it is
+        // cleared on scene transitions and refilled one player at a time, so it can miss a namesake.
+        static readonly List<Player> s_spawnedPlayers = new();
+        static readonly List<(ulong networkObjectId, string displayName)> s_namesakeScratch = new();
+
+        /// <summary>
+        /// This pilot's name for the roster: the display name, made unique among the spawned players by
+        /// <see cref="RosterNames"/>. Every machine reaches the same answer from the replicated names and ids.
+        /// </summary>
+        string ResolveRosterName()
+        {
+            string display = DisplayNameValidator.ForDisplay(NetName.Value.ToString());
+            if (!IsSpawned || string.IsNullOrEmpty(display)) return display;
+
+            s_namesakeScratch.Clear();
+            for (int i = s_spawnedPlayers.Count - 1; i >= 0; i--)
+            {
+                var other = s_spawnedPlayers[i];
+                if (!other) { s_spawnedPlayers.RemoveAt(i); continue; }
+                if (ReferenceEquals(other, this) || !other.IsSpawned) continue;
+                s_namesakeScratch.Add((other.NetworkObjectId,
+                    DisplayNameValidator.ForDisplay(other.NetName.Value.ToString())));
+            }
+
+            return RosterNames.Compose(display,
+                RosterNames.NamesakesBefore(NetworkObjectId, display, s_namesakeScratch),
+                gameData ? gameData.DuplicatePlayerNameTemplate : null);
+        }
+
+        /// <summary>Re-resolve every other spawned pilot's roster name after <paramref name="changed"/> arrived, renamed or left.</summary>
+        static void RefreshNamesakeRosterNames(Player changed)
+        {
+            for (int i = s_spawnedPlayers.Count - 1; i >= 0; i--)
+            {
+                var other = s_spawnedPlayers[i];
+                if (!other || ReferenceEquals(other, changed) || !other.IsSpawned) continue;
+
+                string resolved = other.ResolveRosterName();
+                if (resolved == other.Name) continue;
+
+                other.Name = resolved;
+                if (other.TryGetComponent<RoundStats>(out var otherStats))
+                    otherStats.Name = resolved;
+            }
+        }
+
         void OnNetNameValueChanged(FixedString128Bytes previousValue, FixedString128Bytes newValue)
         {
-            Name = DisplayNameValidator.ForDisplay(newValue.ToString()); // fair play T7
+            Name = ResolveRosterName(); // fair play T7, and unique in the match (RosterNames)
 
             // Keep the RoundStats identity mirror live. A mid-session rename
             // (menu profile edit -> HandleProfileLoadedAfterSpawn on the owner)
@@ -1515,6 +1589,9 @@ namespace CosmicShore.Gameplay
             // an already-spawned NetworkObject.
             if (TryGetComponent<RoundStats>(out var stats))
                 stats.Name = Name;
+
+            // This name arriving or changing can move a same-named pilot's place among its namesakes.
+            RefreshNamesakeRosterNames(this);
 
             TryRaiseDeferredSpawnEvent();
         }
@@ -1555,11 +1632,6 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// Server-only: when a remote client's owner-written values (name, vessel type)
-        /// replicate, check if we can now raise the spawn event that was deferred
-        /// in OnNetworkSpawn because the owner block was skipped.
-        /// </summary>
-        /// <summary>
         /// Server-only: allow the spawn event to be raised AGAIN for this player, because the
         /// spawner consumed the first one and could not act on it.
         ///
@@ -1588,6 +1660,11 @@ namespace CosmicShore.Gameplay
             TryRaiseDeferredSpawnEvent();
         }
 
+        /// <summary>
+        /// Server-only: when a remote client's owner-written values (name, vessel type)
+        /// replicate, check if we can now raise the spawn event that was deferred
+        /// in OnNetworkSpawn because the owner block was skipped.
+        /// </summary>
         void TryRaiseDeferredSpawnEvent()
         {
             if (IsServer && !_spawnEventRaised && IsSpawnReady())

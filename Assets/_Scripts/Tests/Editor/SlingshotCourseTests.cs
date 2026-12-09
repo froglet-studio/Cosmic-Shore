@@ -50,7 +50,10 @@ namespace CosmicShore.Tests
         public void Course_constants_match_the_shipped_Stoat_and_the_wormhole_pull()
         {
             const string stoat = "Assets/_Prefabs/Spacevessels/Stoat.prefab";
-            Assert.AreEqual(SlingshotCourse.StoatThrottleScaler, AssetFloat(stoat, "DefaultThrottleScaler"), 1e-4f);
+            // The course was cut for a 60 u/s cruise; the Stoat flies slower since 2026-12-05 (48, Yash: every speed 20% slower).
+            // A slower hull on the same flat turn holds a tighter circle, so every corner stays flyable.
+            Assert.LessOrEqual(AssetFloat(stoat, "DefaultThrottleScaler"), SlingshotCourse.StoatThrottleScaler + 1e-4f,
+                "a Stoat faster than the course's cruise needs the course re-cut");
             Assert.AreEqual(SlingshotCourse.StoatTurnScaler, AssetFloat(stoat, "YawScaler"), 1e-4f);
             Assert.AreEqual(SlingshotCourse.StoatTurnScaler, AssetFloat(stoat, "PitchScaler"), 1e-4f);
             Assert.AreEqual(0f, AssetFloat(stoat, "RotationThrottleScaler"), 1e-4f, "a flat turn: the circle grows with speed alone");

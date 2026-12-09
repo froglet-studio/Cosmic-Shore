@@ -29,7 +29,7 @@ MiniGameControllerBase (MonoBehaviour + NetworkBehaviour)
 
 User selects SkimRace from the Arcade screen. `ArcadeGameConfigureModal` opens with configuration controls:
 
-- **Player Count** (1-4): Constrained by `SO_ArcadeGame.MinPlayers` (1) and `MaxPlayers` (4)
+- **Player Count** (1-4): Constrained by `SO_ArcadeGame.MinPlayers` (1) and `MaxPlayers` (4). The card said 12 until 2026-12-01; the scene has four fixed start points, so a fifth pilot was dealt a start point another pilot already stood on (`GameDataSO.GetRandomSpawnPose` refills its pool), and 1-4 is what the code holds
 - **Intensity** (1-4): Constrained by `SO_ArcadeGame.MinIntensity` (1) and `MaxIntensity` (4)
 - **Vessel Selection**: From `SO_ArcadeGame.Vessels` list (Squirrel, Manta, Sparrow)
 
@@ -297,6 +297,42 @@ are ~23,500 u (78 s at the Squirrel's 300 u/s top speed); the ribbon is 24,700 u
   arcade-content pass.
 - **The I4 AI benchmark limit (70 s) is below the course's physical floor** (~78 s on crystal
   chords): a product decision, recorded in `Docs/SKIM_RACE_AI.md` §6.13.
+
+### 5b. Intensity 4: garden ruins round the ribbon
+
+Decoration (Yash, 2026-11-24): the same garden ruins Spearline lays round its racing line at I4
+(`SPEARLINE.md` §2a), laid round Relativity's ribbon. I1-I3 lay none. Skim Race adds no ruin of its
+own and does not copy the generator: `SkimRaceRuins` (pure) turns the ribbon into the gates
+`SpearlineRuins.Lay` reads and decides which of its ruins this course keeps;
+`SkimRaceController.Ruins.cs` lays them. They are plain prisms with the game's own rules (a hull
+breaks them, nothing grows back). Nothing reads or writes a vessel, a crystal or the ribbon.
+
+**What Skim Race decides** (the ruin shapes, the 120 u margin round a gate and the 380 u minimum leg
+are Spearline's):
+
+| Rule | Value | Why |
+|---|---|---|
+| Gates | one at each of the 26 crystal markers, facing along the ribbon, radius 35 u | a crystal appears on a 35 u shell round its anchor |
+| Ruins a lap | 7, picked from the 25 legs: spread evenly, never on neighbouring legs, a different kind each where the course allows | Spearline's lap has 7 legs; Relativity has 25 |
+| Clear lane | 60 u round the ribbon AND round each straight crystal-to-crystal line | a pilot skims the ribbon or cuts the chord (the AI flies chords) |
+| Nucleus | no ruin prism within 330 u of the cell's centre | the five passes cross there |
+| Smallest ruin | 24 prisms left standing, or the leg carries none | fewer does not read as a ruin |
+| Colours | Jade, Ruby, Gold in turn round the lap (`ruinDomains` on the controller; empty = Blue) | the ribbon and its markers are Blue |
+
+**On the shipped I4 track** (run headless on the baked track, 2026-11-24): 7 ruins, 516 prisms, on
+legs 1 (maze), 5 (vines), 9 (pergola), 11 (flower head), 13 (wall), 19 (vines) and 21 (tunnel).
+**No turning wheel:** Spearline's wheel needs its centre 305 u from every gate, so a leg of at
+least 610 u; Relativity's legs are 394-512 u. Six of the seven kinds stand, vines twice.
+
+**Wiring.** `ruinTrack` (the scene's `SpawnableWaypointTrack`) and `ruinPrefab` (the prism
+Spearline's ruins use) on `SkimRaceController` in `MinigameSkimRace.unity`; either unset means no
+ruins and one warning. The ruins are laid inside the arena-build bracket, right after the track, so
+the connecting screen waits for them. Tests: `SkimRaceRuinsTests` (a ribbon built in the test) and
+`SkimRaceRuinsShippedTrackTests` (the baked track).
+
+**Not yet checked in the editor:** how the ruins look, the frame cost of 516 more prisms at I4, and
+whether the Skim Race AI loses time in them (its chords are kept clear, but it does not know the
+ruins are there).
 
 ### 6. Ready State & Countdown
 
@@ -596,6 +632,8 @@ ugsStatsManager.ReportSkimRaceStats(
 | Role | File | Location |
 |---|---|---|
 | Game controller | `SkimRaceController.cs` | `_Scripts/Controller/Arcade/` |
+| Garden ruins (I4): which of Spearline's ruins stand here | `SkimRaceRuins.cs` | `_Scripts/Controller/Arcade/` |
+| Garden ruins (I4): the controller hook | `SkimRaceController.Ruins.cs` | `_Scripts/Controller/Arcade/` |
 | Base multiplayer controller | `MultiplayerDomainGamesController.cs` | `_Scripts/Controller/Arcade/` |
 | Base multiplayer mini-game | `MultiplayerMiniGameControllerBase.cs` | `_Scripts/Controller/Arcade/` |
 | Base mini-game controller | `MiniGameControllerBase.cs` | `_Scripts/Controller/Arcade/` |
@@ -655,3 +693,78 @@ ugsStatsManager.ReportSkimRaceStats(
 11. **Client seed poll fallback**: In addition to the `OnValueChanged` callback on `_netTrackSeed`, clients start a polling fallback (`WaitForTrackSeed`) that checks the NetworkVariable every 100ms for up to 5 seconds. This covers edge cases where `OnValueChanged` doesn't fire for the initial sync and the `SpawnTrack_ClientRpc` was sent before the client spawned.
 
 12. **Vessel flexibility**: While Squirrel is the primary racing vessel, SkimRace supports multiple vessel types via `SO_ArcadeGame.Captains`. Players can select any available vessel.
+
+
+## The kit slot, what it teaches, and its ladder (2026-12-01)
+
+**Slot: Time** (Yash's core game rule, 2026-12-02, `Docs/ArcadeRestructure/PLAN.md`). The aim for a Time game in Yash's
+account of 2026-12-01 (not confirmed by Garrett): if a vessel's race is not fun, the Time game is made so that moving the
+vessel is fun. For this hull: the Squirrel skims prisms to go faster, so its Time game lays tracks to skim.
+
+**Skim Race already lays a prism track to skim on every rung** (the waypoint ribbon, a prism every 12 u; section 5).
+It teaches Skimming, the Squirrel's Time ability:
+
+| Quantity | Value | From |
+|---|---:|---|
+| Speed | 60 u/s at 1x boost, 300 u/s at 5x | `Docs/SKIM_RACE_AI.md` section 2, measured in the editor |
+| Boost for each track prism inside the skimmer (7.5 u) | +0.1 | the same |
+| Boost decay | 0.3 a second | the same |
+| A ring threaded | +0.8 (a ring of 8 shielded boost prisms round the hull) | the same |
+| The hull touching any prism | boost back to 1x, and up to half the speed | the same |
+| Rebuilding boost from 1x | about 10 s of skimming | the same |
+
+**The ladder as it stands in the scene** (the card authors no starting row, so the platform's standard ladder applies):
+
+| | Track | Rings to win | Ring mouth | Starting levels | Team crystals | Fauna |
+|---|---|---:|---:|---|---|---|
+| I1 | flat octagon, radius 700 | 24 (8 x 3 laps) | 24 u | at rest | none | the cell's |
+| I2 | tilted undulating loop | 30 (10 x 3) | 20 u | Time 5: each skim pays 1.5x, cruise 10% faster, Live Wire (a danger prism pays 10x) | none | the cell's |
+| I3 | dumbbell circuit | 28 (28 x 1) | 16 u | Time 5 | **none: the platform's I3 crystals stand down in a mode scored on crystals** (`ElementLadderCrystals.Lay`) | the cell's |
+| I4 | Relativity, with garden ruins | 26 (26 x 1) | 12 u | Time 5 | none, the same | the cell's, pinned to Time by the platform |
+
+Laps are `lapsPerIntensity` in the scene (3, 3, 1, 1); the table in section 5 still shows the older 2 laps for I3 and I4.
+The rings are the omni crystals: the mode lays no other. The cell (`Skim Race Cell Config`) is one config for all four
+rungs with its own shark, brittle star and tadpole; how many live at each rung was not counted here.
+
+**Where the track and the race pull apart (measured before today, `Docs/SKIM_RACE_AI.md` section 6).** A ring is placed
+at its anchor plus a random point on a 35 u shell (`anchorJitterRadius` 35 on the scene's `CrystalManager`). The
+skimmer reaches 7.5 u and the ring's mouth is 12 to 24 u. So threading a ring often means leaving the skim line, or
+crossing the ribbon and striking it:
+
+- I2: anchors 22 to 35 u from the ribbon plus the jitter; the AI took about 9 strikes a race, each a boost reset. The
+  same policy with strikes removed finished in 67 to 69 s against 98 to 110 s.
+- I4: anchors on the ribbon, 35 u jitter; about one ring in five is out of reach from the face the pilot is on.
+
+That is the gap against that aim: the track is there, but the rings do not sit where skimming it takes you.
+**Proposed, not built:** place each ring on the skim line (a fixed lift off the ribbon's face, on the side the lap is
+flown, with little or no random shell), rung by rung, so that I1 is "skim the track and you thread every ring" and the
+higher rungs move rings off the line on purpose. It is a scene value plus a placement rule, no vessel change. It needs
+the race simulator (`Tools/Build/skimrace_sim_harness`, about a minute a run) before it ships, because the trained AI
+config was learned on today's placement and one earlier try (anchors lifted 12 and 24 u with the jitter kept, I4) was
+slower: 150 and 161 s against 146 s.
+
+**I3 against the standard ladder.** The rule's I3 is team crystals of the game's element. Skim Race gets none, because
+any crystal would count toward the ring target. Giving it Time crystals needs a platform change (ladder crystals that
+do not count as collected), which is shared code and is not started.
+
+**If level 5 were earned from omni crystals** (an idea in Yash's account of 2026-12-01, not a ruling and not confirmed
+by Garrett). Today an omni crystal grants no element level; it runs the hull's own crystal effect (for the Squirrel, the ring
+of boost prisms). What it would take, as a platform rule and not a vessel change:
+
+1. a count of omni crystals a pilot has taken this match, mapped to levels in the game's element (for example one
+   level a crystal up to 5), written through the same path the I2 starting row uses;
+2. the I2 "start at level 5" row dropped where the rule applies, so I1 and I2 differ by something else;
+3. omni crystals in every core game. Skim Race has them already (its rings: a pilot would reach Time 5 at the fifth
+   ring, a fifth of the way round I1). Joust and Treeline lay none, so each would need a few on the map, and the
+   HyperSea's rule of one omni crystal in the nucleus says how few.
+
+Nothing of this is built.
+
+**What the AI must learn here:** hold the skim line on one face of the ribbon, take each ring without touching the
+ribbon, and from I2 use the Boost Ring as a danger ring to skim (Live Wire). The trained config
+(`SkimRaceAIConfig`, loop step 3 `built`, model only) predates the standard ladder's Time 5 start at I2 to I4 and is
+to be re-run once the rungs are signed off.
+
+**What to measure in a flight:** race time and rings a second per rung; strikes a race (each one is the boost
+dropping to 1x; whether the recorded flight counts them was not checked); how many rings you took while skimming against how many you left the ribbon for; whether I2
+at Time 5 feels harder to hold than I1, as the ladder intends.

@@ -7,12 +7,11 @@ using UnityEngine;
 namespace CosmicShore.UI
 {
     /// <summary>
-    /// "Which games can this run draw?" — the Maelstrom launch panel's answer, redrawn every time
-    /// the intensity changes.
+    /// "Which games will this Maelstrom deal?" - the launch panel's answer (the Rev 147 A board, "This Maelstrom
+    /// deals"): the games dealt from the picked set, redrawn whenever the set, the intensity or the deal changes.
     ///
-    /// <para>The ladder lives in the data (<see cref="MaelstromDataSO.IntensityTiers"/>), not
-    /// here: this view asks the asset what intensity N unlocks and draws the whole roster with the
-    /// rest greyed, so raising the intensity visibly fills the list in.</para>
+    /// <para>The deal lives in the data (<see cref="MaelstromDataSO.DealtGames"/>), not here: this view draws what
+    /// it is handed, each row keeping its tier line (<see cref="MaelstromDataSO.UnlockIntensityOf"/>).</para>
     /// </summary>
     public class MaelstromPoolListView : MonoBehaviour
     {
@@ -21,30 +20,34 @@ namespace CosmicShore.UI
                                  "on it; this component writes no rects.")]
         RectTransform rowContainer;
 
-        [SerializeField, Tooltip("Row prefab, one per mode in the roster.")]
+        [SerializeField, Tooltip("Row prefab, one per dealt game.")]
         MaelstromPoolEntry rowPrefab;
 
         [Header("Source")]
-        [SerializeField, Tooltip("The tournament asset holding the roster and the intensity " +
-                                 "ladder. Required - the list has nothing to draw without it.")]
+        [SerializeField, Tooltip("The tournament asset holding the deal. Required - the list has nothing to draw " +
+                                 "without it.")]
         MaelstromDataSO tournamentData;
 
         [Header("Header")]
-        [SerializeField, Tooltip("Optional count line. {0} = games in the pool, {1} = roster size.")]
+        [SerializeField, Tooltip("Optional count line.")]
         TMP_Text summaryText;
 
-        [SerializeField, Tooltip("Copy for the count line.")]
-        string summaryFormat = "{0} of {1} games";
+        [SerializeField, Tooltip("The count line while a part of the set is dealt. {dealt} = games dealt, {total} = " +
+                                 "games in the set, {set} = the set's name. Empty shows nothing.")]
+        string summaryFormat = "{dealt} of {total} {set} games, dealt at random";
+
+        [SerializeField, Tooltip("The count line while the whole set is dealt. Same tokens. Empty shows nothing.")]
+        string allDealtFormat = "All {total} {set} games";
 
         readonly List<MaelstromPoolEntry> _rows = new();
 
-        /// <summary>How many modes the current intensity can draw. 0 until <see cref="Show"/>.</summary>
+        /// <summary>How many games the shown deal holds. 0 until <see cref="Show"/>.</summary>
         public int UnlockedCount { get; private set; }
 
-        /// <summary>Draw the roster for an intensity, marking what it unlocks.</summary>
-        public void Show(int intensity)
+        /// <summary>Draw the dealt games of a set named <paramref name="setName"/> holding <paramref name="setTotal"/>.</summary>
+        public void Show(IReadOnlyList<SO_ArcadeGame> dealt, int setTotal, string setName)
         {
-            if (!tournamentData || tournamentData.GameQueue == null)
+            if (!tournamentData)
             {
                 CSDebug.LogWarning("[ArcadeLaunch] MaelstromPoolListView has no MaelstromDataSO - " +
                                    "the pool list cannot be drawn.", this);
@@ -52,29 +55,31 @@ namespace CosmicShore.UI
                 return;
             }
 
-            var unlocked = tournamentData.GamesForIntensity(intensity);
-            UnlockedCount = unlocked.Count;
-
             int used = 0;
-            foreach (var game in tournamentData.GameQueue)
+            if (dealt != null)
             {
-                if (!game) continue;
+                foreach (var game in dealt)
+                {
+                    if (!game) continue;
 
-                var row = RowAt(used);
-                if (!row) break;
+                    var row = RowAt(used);
+                    if (!row) break;
 
-                row.Bind(game, tournamentData.UnlockIntensityOf(game), unlocked.Contains(game));
-                used++;
+                    row.Bind(game, tournamentData.UnlockIntensityOf(game), true);
+                    used++;
+                }
             }
+            UnlockedCount = used;
 
             for (int i = used; i < _rows.Count; i++)
                 if (_rows[i]) _rows[i].gameObject.SetActive(false);
 
             if (summaryText)
-                summaryText.text = string.Format(summaryFormat, UnlockedCount, used);
+                summaryText.text = TemplateText.Fill(used >= setTotal ? allDealtFormat : summaryFormat,
+                    "dealt", used.ToString(), "total", setTotal.ToString(), "set", setName ?? string.Empty);
 
             CSDebug.LogVerbose(CSLogChannel.ArcadeLaunch,
-                $"[ArcadeLaunch] Maelstrom pool at intensity {intensity}: {UnlockedCount}/{used} modes.");
+                $"[ArcadeLaunch] Maelstrom deals {used} of {setTotal} {setName} games.");
         }
 
         /// <summary>Take every row down.</summary>

@@ -30,11 +30,18 @@ MonoBehaviour:
     Glow: 0.01
     MouthLens: 0.45
     MouthFlare: 1.8
-    EinsteinRing: 0.2
     MouthShadow: 0.3
-    InsideStretch: 0.1
-    InsideFlow: 0.6
-    InsideSwirl: 0.06
+    InsideLens: 0.06
+    InsideStretch: 0.025
+    InsideWaves: 1.2
+    InsideFlow: 0.15
+    InsideSwirl: 0.04
+    InsideDispersion: 0.12
+    FarView: 0.75
+    InsideFog: 240
+    InsideFilm: 0
+    InsideHullRadius: 8
+    ExitPop: 0.06
   ride:
     InsideBend: 0.5
     InsideWobble: 0.5
@@ -67,6 +74,7 @@ MonoBehaviour:
   networkGnarl: 0.779
   formSeconds: 0.4
   staySeconds: 10
+  unriddenSeconds: 20
   collapseSeconds: 0.8
   networkFormSeconds: 0.8
   wallGravity: 60

@@ -220,7 +220,7 @@ same ledger issues. Keep it a pure function — no editor types, no statics with
 
 | Route | Id | How |
 |---|---|---|
-| **Auto-capture** | `E-…` | Every distinct error/exception/assert signature files itself, once — captured via `logMessageReceivedThreaded` into a background worker (the log path never blocks on file IO). A thousand repeats update one issue. Errors raised inside a Test Runner test are skipped (their stack carries NUnit / TestRunner frames): the Test Runner already judges them, and an expected one is declared with `LogAssert.Expect`. |
+| **Auto-capture** | `E-…` | Every distinct error/exception/assert signature files itself, once — captured via `logMessageReceivedThreaded` into a background worker (the log path never blocks on file IO). A thousand repeats update one issue. Errors raised inside a Test Runner test are skipped (their stack carries NUnit / TestRunner frames): the Test Runner already judges them, and an expected one is declared with `LogAssert.Expect`. Errors no change to the game can fix are skipped too (`BugLedgerNoise`, 2026-12-01): this computer's video codec, Unity describing the editor's state, the Android device tool or a dead Rider folder, and anything raised through the unity CLI's bridge or `eval`. A rule goes there only when the message can never be a game bug; `BugLedgerNoiseTests` holds the cases. After a script recompile during Play it files nothing until edit mode is back (the reload wipes unserialized state and the rest of the run is a cascade). |
 | **Custom** | `C-…` | For anything auto-capture cannot see ("the quest screen is empty"): filed on the Team Bug Board artifact (no Unity needed) and imported by the daily sweep with `bug_ledger.py file`. |
 | **Tool findings** | `T-…` | `BugLedger.ReportFromTool` / `ReportToolFindings` — auditors and validators file their failures as tracked issues. The crash detector's File Bug button uses the same route. |
 
@@ -449,15 +449,88 @@ the bottom-left corner of every Scene view. It opens expanded once per editor st
 - **No Capture button** (Yash, 2026-10-15: "captures should happen automatic"). `PerfAutoCapture` runs
   `capture <label> 15` by itself in Play, once per scene per session, after the scene's time from the status file
   (S2 8 min, Skim Race 90 s, S5 2 min; any other gameplay scene 90 s under its own name). A scene whose time is
-  over 4 minutes (today only S2) also gets an early capture at 4 minutes, labelled `S2-4min`, so a shorter play test
-  still sends data (Yash, 2026-10-18); the sweep keeps its baseline apart from S2's. It skips Debug code
-  optimization, a paused editor and the boot scenes. While playing, the badge shows its countdown. A new capture
+  over 4 minutes (today only S2) also gets early captures at 1 and 4 minutes, labelled `S2-1min` and `S2-4min`, so a
+  shorter play test still sends data (Yash, 2026-10-18; the 1-minute one 2026-12-03); the sweep keeps their baselines
+  apart from S2's. The times live in `PerfCaptureSchedule`, shared with a development build's own auto-capture
+  (`PlayerPerfAutoCapture`, 2026-12-03): a development build records each scene the same way with labels ending
+  `-build` (the lava lamp as S2 at 1, 4 and 8 minutes; no Profiler hierarchy in a build), into the same
+  `Documents/CosmicShore Diagnostics` folder, where the editor's next after-play send carries them; the launch argument
+  `-noperfcapture` turns it off for one run (a timed bench). Every record names the local pilot's **vessel** and the
+  **commit** it ran on (`RunEnvironment`), because the same lava lamp runs 118 fps with the Squirrel and 83 with the
+  Meerkat. **`py Tools/Build/perf_hunt.py trend [--scene Menu_Main]`** reads them and puts each record against the one
+  before it of the same kind (scene, label, vessel, editor or build, Debug or Release, GPU), Debug ones included, with
+  the frame work against the 10 ms 100 fps allows; `--shared` adds every `bugledger/<user>` branch. It skips a paused editor and
+  the boot scenes. **In Debug code optimization it writes a light record instead of standing down** (Yash,
+  2026-12-01): `diag <label>-debug 15`, which is the frame statistics, the per-system timings, the stuck frames and
+  the machine block below, with no Profiler recording and no renderer census. The sweep never compares a Debug
+  record with a baseline (its label and its `codeOptimization` both keep it apart); it is there so an editor left in
+  Debug still says what its stuck frames were made of. Before this an editor in Debug sent nothing: one
+  collaborator's branch held 498 load reports and no capture. While playing, the badge shows its countdown. A new capture
   then goes to Claude by itself after Play. It costs one short hitch per scene (a 180-frame Profiler recording and a
   renderer census). Turn it off on one machine with the EditorPrefs key `CosmicShore.PerfAutoCapture.Off`.
 
 It replaced the Capture Performance window. Every other question (what regressed, what to test, what to fix next) is
 answered in Claude: the `.claude/hooks/health_status.py` hook hands any session that is asked the same status file
 (`python3 Tools/Build/perf_hunt.py status`).
+
+### The test-purpose picker: what is this play test for? (2026-12-04)
+
+Yash's idea, designed on the "Test purpose picker" artifact and confirmed before it was built. On the Play press a
+small window asks **what are you testing?** (`Editor/Diagnostics/TestPurposePicker.cs`). Keys 1-6 pick, Enter plays
+(Enter alone repeats the last choice), Esc cancels Play.
+
+| Choice | Log channels for the run | Opens at Play | Release |
+|---|---|---|---|
+| Multiplayer | + Party, NetworkFlow, ArcadeMatch, Boot | the multiplayer overlay (Ctrl+Shift+M) | optional |
+| Performance | none (every channel off: logging costs frames) | nothing | ticked |
+| Game modes | + ArcadeMatch, ArcadeLaunch, MenuUI | nothing | optional |
+| Vessels | + VesselTelemetry, Input and the vessel ability channels | nothing | optional |
+| AIs | + AITraining, VesselTelemetry | the AI Diagnose panel (F2) when a scene has one | optional |
+| Just playing | as the Logging window has them | nothing | optional |
+
+- **The channels** are the same switches as FrogletTools > Toolbox > Logging. The window's own setting is kept and
+  put back when Play stops.
+- **The choices** are editable: Create > Froglet > Test Purpose Profiles makes an asset whose rows replace the
+  built-in ones (`TestPurposeProfilesSO`).
+- **Release** ticked in a Debug editor cancels the press, switches Code Optimization to Release (a recompile, never
+  during Play) and starts Play by itself when it ends. The editor stays in Release.
+- **The label.** The run's multiplayer test log starts with `testPurpose <tag>`, and `net_logs.py show` prints
+  `for <tag>` on each player's line. Perf captures (`RunEnvironment.testPurpose`) and fun cards carry the same tag.
+- **Never asked:** batch mode, and a launcher's AI-test Play (`AiTestSession`); both are left untouched. An MPPM
+  virtual player, an unfocused editor (a script pressed Play) and "Ask every Play" off reuse the last choice.
+- **Changing it without asking:** the Bug Hunt badge shows a "Test" line and a "Change test" button, or use
+  FrogletTools > Diagnostics > Test Purpose Picker.
+- The recorders that already run on every Play (the send, the perf auto-capture, the net test log, the flight records,
+  the fun card) do not depend on the choice.
+
+### The machine block: is it the system or the game? (2026-12-01)
+
+Every `diag` report (and so every capture, and the Debug record) now says what the computer was doing during the
+run and what each stuck frame was made of, so "it stutters on my PC and not on yours" is answered from the file.
+
+- **`machine`** (`MachineState`, read by `MachineStateSampler` when the run starts and after its last frame, outside
+  the measured frames; Windows only, `available: false` elsewhere): `systemCpuPct` (all cores), `processCpuPct` and
+  `otherCpuPct` (100 = one logical core), `processRamMB`, `freePhysicalMB` / `totalPhysicalMB`, `freeCommitMB` /
+  `totalCommitMB`, `memoryLoadPct`, `cpuMhz` / `cpuMaxMhz` / `cpuSpeedPct`, `powerPlan`, `onBattery`,
+  `batterySaver`, `displayHz`, `displayCount`, `busiestOthers` (five names with CPU and RAM), and
+  `dynamicAssembliesLoaded` with `lastDynamicAssembly` (assemblies loaded from memory during the run: nothing in the
+  game does that, code compiled into a playing editor does).
+- **`machineSuspects`**: the plain-language list of what on the machine could explain a slow or stuck frame (free
+  RAM under 1 GB, free commit under 2 GB, CPU under 70% of its rated speed, battery, every core busy, other
+  processes using a whole core or more, code compiled into the editor). Empty means nothing outside the game stood
+  out. The `.txt` twin prints it as `machine verdict:`.
+- **Each entry of `spikes`** gains `playerLoopMs` (the game), `editorLoopMs` (the editor's own loop: its windows,
+  its tools, a CLI call), `gcMs`, `unaccountedMs` (neither loop) and `held`: `game`, `editor`, `outside` or `mixed`,
+  whichever holds half the frame or more. The two clocks do not line up to the frame, so each loop time is the
+  largest of the frame before, the frame itself and the frame after.
+- `Tools/Build/perf_capture_report.py` prints the suspects and the frames held outside the game as `WARN` lines.
+
+Reading it: `held: game` with an empty `machineSuspects` is the game. `held: editor` is something driving or
+drawing the editor (a session's `eval` is a 1.2 to 1.6 s frame with 30 to 80 ms of game loop in it; whether its
+time shows as editor loop or as unaccounted is not confirmed yet). `held: outside` with low free RAM, a
+throttled CPU or a busy other process is the system. Not recorded: hard page faults a second, script reloads and
+asset refreshes during Play, and the machine's state at the moment of each stuck frame (the block is the run's
+average). The numbers were checked against Windows' own on 2026-12-01 by compiling `MachineState.cs` by itself.
 
 ### Honest limits
 

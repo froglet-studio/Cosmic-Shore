@@ -231,8 +231,9 @@ Every squad out on a voyage files a **flight plan** with GTC whenever it chooses
 A voyage does not start from a menu of mission types. It starts from **your crew**:
 
 - **A pilot is a person and a callsign.** The person is unique to your crew: their name, story, race and look. The
-  callsign is their ability (`Docs/Pilots/CALLSIGNS.md`), and other crews have pilots with the same callsign. **A crew
-  holds at most one pilot of each callsign.**
+  callsign is their ability (`Docs/Pilots/CALLSIGNS.md`), and other crews have pilots with the same callsign. Until
+  2026-11-16 a crew held at most one pilot of each callsign; now several may share one, and each person is still
+  unique (Garrett, 2026-11-16: "it is ok if we duplicate callsign everything else will be the different").
 - **Every pilot belongs to one faction.** A faction is one of many of its **faction type**, and each faction type
   belongs to a domain. For example, a made-up "Black Tide" would be one of dozens of pirate factions, and pirates are a Ruby faction
   type. The faction types come from the Notion design docs (*Mission Overview*, *Initial Onboarding*):
@@ -546,8 +547,8 @@ and the in-flight branches (`CLAUDE.md` § Team).
    wreck (an `ArkFall` spill placed on arrival).
 5. **The voyage record and extraction.** Legs flown, what is aboard, the hull count, on the device. Docking at home
    moves what is aboard into the collection. A delivered dispatch writes the destination port's ledger.
-6. **Hand tests and a ticket.** One Froglet Tasks ticket for the branch (suggested, approved by a person), with the
-   editor hand tests as its checklist (`/verify-unity` gates every C# commit).
+6. **Hand tests.** The editor hand tests go in `Docs/UNITY_VERIFICATION_CHECKLIST.md`, and, with a person's yes, the
+   lane goes for test (`/handoff-for-test`; `/verify-unity` gates every C# commit).
 
 ## 10. Who works where (ask before changing)
 
@@ -564,8 +565,8 @@ and the in-flight branches (`CLAUDE.md` § Team).
 
 Each has a default the draft is written to; a different answer changes the section named.
 
-1. **People per squad.** Is a squad 1 to 3 people with AI in the other seats (default), or always one person flying
-   three vessels? (§2, §6.7)
+1. **Settled 2026-11-12 (Garrett):** "squads are always 3 vessels. vessels have a seat count which affects the number
+   of pilots (ai or player controlled)." A squad's pilots, human or AI, are the sum of its three vessels' seats. (§2, §6.7)
 2. **Settled 2026-10-28 (Garrett):** at least 6 people for squad vs squad and 9 for three squads, more with
    multi-seat vessels; peer to peer limits it for now and the limit gets pushed (§6.7, §7.5). Still open: a squad
    with more than 4 people (multi-seat vessels) needs Yash's yes on the party rule.

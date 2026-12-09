@@ -664,6 +664,14 @@ namespace CosmicShore.Gameplay
 
                 if (cd.EnvMass == 0) continue; // fauna bodies: volume-only mass
 
+                // A team's super-shielded prism: it holds the nucleus claim like any mass, and nothing else.
+                if (cd.EnvMass == PrismSpatialIndex.EnvMassClaimOnly)
+                {
+                    if (NucleusRadiusSqr > 0f && math.distancesq(s.Position, Centre) <= NucleusRadiusSqr)
+                        Results[PrismSpatialIndex.CellNucleusEnvVolumeBySlot + slot] += v;
+                    continue;
+                }
+
                 Results[PrismSpatialIndex.CellEnvVolumeBySlot + slot] += v;
                 Results[PrismSpatialIndex.CellEnvVolumeTotal] += v;
 
@@ -678,6 +686,36 @@ namespace CosmicShore.Gameplay
                     Results[PrismSpatialIndex.CellExteriorEnvVolumeTotal] += v;
             }
         }
+    }
+
+    /// <summary>
+    /// Owner of "virtual" spatial-index entries: data-driven prisms (e.g. swarm members
+    /// simulated in a job) that have no GameObject <see cref="Prism"/> until something
+    /// actually needs one. Queries that only DETECT see the entry by slot id
+    /// (<see cref="PrismSpatialIndex.QuerySphereIds"/>); anything that must APPLY gameplay
+    /// to it (AOE damage) calls <see cref="MaterialiseVirtualPrism"/>, which returns a
+    /// real, registered Prism (or null when the member is gone / cannot materialise).
+    /// The index suspends the virtual slot as soon as a materialisation succeeds, so a
+    /// member is counted exactly once; the owner calls
+    /// <see cref="PrismSpatialIndex.SetVirtualSuspended"/>(id, false) when its proxy retires.
+    /// </summary>
+    public interface IVirtualPrismOwner
+    {
+        Prism MaterialiseVirtualPrism(int slot);
+    }
+
+    /// <summary>
+    /// Optional companion of <see cref="IVirtualPrismOwner"/>: a per-frame budget on how many of the
+    /// owner's entries BULK paths may materialise (each materialisation is an Instantiate). Asked by
+    /// the AOE resolve (an over-budget virtual hit is deferred into the blast's backlog, never lost)
+    /// and by <see cref="VirtualFauna"/>'s prey searches. A single targeted hit (a hitscan round, a
+    /// projectile's own contact) resolves through <see cref="PrismSpatialIndex.ResolvePrism"/> and is
+    /// never refused - the shot must land on the frame it is fired. Owners without a budget are
+    /// always materialised. Docs/SWARM_FAUNA.md §19.
+    /// </summary>
+    public interface IVirtualPrismBudget
+    {
+        bool HasMaterialiseBudget(int slot);
     }
 
     /// <summary>
@@ -745,36 +783,6 @@ namespace CosmicShore.Gameplay
     ///                                steering, fauna body prisms swimming) must
     ///                                keep the stored position honest
     /// </summary>
-    /// <summary>
-    /// Owner of "virtual" spatial-index entries: data-driven prisms (e.g. swarm members
-    /// simulated in a job) that have no GameObject <see cref="Prism"/> until something
-    /// actually needs one. Queries that only DETECT see the entry by slot id
-    /// (<see cref="PrismSpatialIndex.QuerySphereIds"/>); anything that must APPLY gameplay
-    /// to it (AOE damage) calls <see cref="MaterialiseVirtualPrism"/>, which returns a
-    /// real, registered Prism (or null when the member is gone / cannot materialise).
-    /// The index suspends the virtual slot as soon as a materialisation succeeds, so a
-    /// member is counted exactly once; the owner calls
-    /// <see cref="PrismSpatialIndex.SetVirtualSuspended"/>(id, false) when its proxy retires.
-    /// </summary>
-    public interface IVirtualPrismOwner
-    {
-        Prism MaterialiseVirtualPrism(int slot);
-    }
-
-    /// <summary>
-    /// Optional companion of <see cref="IVirtualPrismOwner"/>: a per-frame budget on how many of the
-    /// owner's entries BULK paths may materialise (each materialisation is an Instantiate). Asked by
-    /// the AOE resolve (an over-budget virtual hit is deferred into the blast's backlog, never lost)
-    /// and by <see cref="VirtualFauna"/>'s prey searches. A single targeted hit (a hitscan round, a
-    /// projectile's own contact) resolves through <see cref="PrismSpatialIndex.ResolvePrism"/> and is
-    /// never refused - the shot must land on the frame it is fired. Owners without a budget are
-    /// always materialised. Docs/SWARM_FAUNA.md §19.
-    /// </summary>
-    public interface IVirtualPrismBudget
-    {
-        bool HasMaterialiseBudget(int slot);
-    }
-
     public class PrismSpatialIndex : Singleton<PrismSpatialIndex>
     {
         private const int INITIAL_CAPACITY = 4096;
@@ -1849,10 +1857,26 @@ namespace CosmicShore.Gameplay
             if (index < 0 || index >= _highWaterMark) return;
             var cd = _cellData[index];
             cd.CellId = cellId;
-            cd.EnvMass = environmentMass ? (byte)1 : (byte)0;
+            cd.EnvMass = environmentMass ? EnvMassFull
+                : IsClaimingSuperShield(_prisms[index], domain) ? EnvMassClaimOnly : (byte)0;
             cd.DomainSlot = DomainToSlot(domain);
             _cellData[index] = cd;
         }
+
+        /// <summary><see cref="PrismCellData.EnvMass"/>: environment mass (targeting, prey, control).</summary>
+        public const byte EnvMassFull = 1;
+
+        /// <summary>
+        /// <see cref="PrismCellData.EnvMass"/>: a TEAM's super-shielded prism. It stays volume-only everywhere but the
+        /// nucleus claim (Garrett, 2026-12-09: super-shielded mass inside the nucleus counts toward control), so it still
+        /// steers no creature and feeds no prey signal, and neutral super-shielded structure (an arena's lining, Blue)
+        /// still claims nothing.
+        /// </summary>
+        public const byte EnvMassClaimOnly = 2;
+
+        static bool IsClaimingSuperShield(Prism prism, Domains domain) =>
+            domain != Domains.Blue && prism && prism.prismProperties is { IsSuperShielded: true }
+            && !(prism is HealthPrism body && body.ResolveOwnerFauna() != null);
 
         /// <summary>
         /// Releases slot <paramref name="index"/> from <paramref name="cellId"/>'s
@@ -2388,13 +2412,6 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// Shell-contact query: one synchronous Burst pass over the hot array that
-        /// tests every shield-flagged slot's analytic shell against the probe set
-        /// and appends overlaps to <paramref name="hits"/>. Same
-        /// Schedule-then-Complete discipline as ProcessExplosionFrame — the caller
-        /// dispatches from the results afterwards, never during the scan.
-        /// </summary>
-        /// <summary>
         /// Rebuilds every slot's shell entry. Called when
         /// <see cref="PrismShellContactManager.ExtendToUnshieldedPrisms"/> is toggled:
         /// the shell view is maintained incrementally (register / shield change /
@@ -2436,6 +2453,13 @@ namespace CosmicShore.Gameplay
             return _shell[index].Kind != ShellKind.None;
         }
 
+        /// <summary>
+        /// Shell-contact query: one synchronous Burst pass over the hot array that
+        /// tests every shield-flagged slot's analytic shell against the probe set
+        /// and appends overlaps to <paramref name="hits"/>. Same
+        /// Schedule-then-Complete discipline as ProcessExplosionFrame — the caller
+        /// dispatches from the results afterwards, never during the scan.
+        /// </summary>
         public void CollectShellContacts(NativeArray<ShellProbe> probes, int probeCount, NativeList<ShellContactHit> hits)
         {
             hits.Clear();

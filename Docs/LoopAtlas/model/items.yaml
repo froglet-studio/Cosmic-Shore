@@ -1,0 +1,68 @@
+# Product work beyond the gameplay loops: any area of the project (app shell, tooling, launch, backend, art, ...).
+# Items move through the same layers and steps as loops (PROCESS.md); a new idea starts here with in: x.
+areas:
+- id: game
+  name: Game
+  is: Gameplay that is not one loop on the map yet, such as a mode, a system or a feel.
+- id: app
+  name: App
+  is: The app around the game, such as menus, onboarding, the store and settings.
+- id: ai
+  name: AI
+  is: Vessel AIs, their training and the learning sweeps.
+- id: art
+  name: Art and sound
+  is: Models, icons, portraits, colour, music and sound.
+- id: launch
+  name: Launch
+  is: Platforms, stores, builds, live operations and analytics.
+- id: tooling
+  name: Tooling
+  is: The team's tools, such as studios, skills, Amoebius, CI and this atlas.
+items:
+- id: kit-drift
+  name: Kit drift check
+  area: tooling
+  is: Add a report check that flags a vessel whose abilities changed in the game while its kit in model/fleet/ did not.
+    On 2026-11-19 the Rhino (Time is now Momentum with oversteer, Unstoppable and the Momentum ward are base, L5s Avalanche
+    and Slingshot), the Shrike (trail almost nothing, a nest walled in super-shielded plates) and the Jewel Wasp (a possessed
+    creature is stolen for good) all changed, and their fleet YAML still describes the old kits. The element-ability-table
+    reader already reads the shipped ability maps, so the check can compare against it.
+  in: x
+  prop:
+    s: add
+    note: Add a report check that flags a vessel whose abilities changed in the game while its kit in model/fleet/ did not.
+      On 2026-11-19 the Rhino (Time is now Momentum with oversteer, Unstoppable and the Momentum ward are base, L5s Avalanche
+      and Slingshot), the Shrike (trail almost nothing, a nest walled in super-shielded plates) and the Jewel Wasp (a possessed
+      creature is stolen for good) all changed, and their fleet YAML still describes the old kits. The element-ability-table
+      reader already reads the shipped ability maps, so the check can compare against it.
+  src:
+  - commits a67739a1e, b8f578023, c30156ef7
+- id: goby.perch-only
+  name: The Goby only moves perch to perch
+  area: game
+  is: 'The Goby never flies: it shoots itself from perch to perch, and two thumbs orient the Pistol''s plane.'
+  in: x
+  prop:
+    s: add
+    note: 'Built in the game on Garrett''s word (1a5ece719, 2026-11-24): the Goby is pinned at every landing, the two thumbs
+      only turn it and set the Pistol''s plane, and a 140-600 u dart by charge is its only movement; the seat AI and the
+      Perch Run and Regatta coaches turn in place and hop aside when coral blocks the line. Perch Run''s reader clocks stay
+      36.0 / 37.8 / 36.8 / 30.5 s. The atlas still shows this as an idea: it needs the owner''s develop and done to reach
+      Now, and the Goby''s Proposed combo ''Length and line'' describes what now ships. Not yet flown in the Unity editor
+      (checklist entry).'
+  src:
+  - Garrett, project chat, 2026-11-24
+- id: fauna-lab-pick
+  name: Pick the new lab creatures for the game
+  area: art
+  is: Choose which of the new lab creatures go into the game, then port them.
+  in: x
+  prop:
+    s: add
+    note: 'The Fauna Lab holds about seventy new bodies from 2026-12-06 (24 murmuration flyers, 3 burrowing grazers, 40
+      predator and prey creatures). Thirteen of the forty sit under the 0.41 outline bar, mostly against a flyer, and the
+      three grazers and most flyers have no element forms of their own yet. Nothing moves to Unity until a person picks:
+      choose on the lab page which bodies stay, which get reshaped and which are cut, then port the picks with unity_port.py.'
+  src:
+  - Docs/Studios/FAUNA_LAB.md rounds 12 to 14

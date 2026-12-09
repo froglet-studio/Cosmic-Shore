@@ -31,13 +31,16 @@ namespace CosmicShore.Gameplay
     /// <item><b>I1 Open water:</b> gentle bends. Burn on every straight; learn the tank (empty is fine, full is waste).</item>
     /// <item><b>I2 Hard turns:</b> every other leg turns 90-120 degrees, and it is short (160-220 u). Burn into one and the hull swings
     /// so wide it overshoots the ring: coast the turn, burn out of it.</item>
-    /// <item><b>I3 Walls:</b> every other ring has a WALL of danger prisms standing square across its line 110 u before
+    /// <item><b>I3 Walls:</b> every other ring has a see-through WALL of danger prisms standing square across its line 110 u before
     /// it, 16 u wider than the ring and rounded on the inside of the turn. A danger prism stops the hull dead. Swing round the wall's edge and back into the ring:
     /// at cruise the hull turns that dog-leg easily, burning it cannot. Or let the crew's guns breach it first: they
     /// shoot hostile prisms, so a wall met at cruise is often open by the time the hull is there.</item>
     /// <item><b>I4 Breach:</b> hard turns and walls in turn (a wall on the ring after each hard one), with the smallest
     /// rings and the widest (22 u), nearest (90 u) walls.</item>
     /// </list>
+    ///
+    /// <para><b>A wall is a checkerboard</b> (<see cref="WallSpacing"/>): its prisms touch at their corners, so from the
+    /// ring before you see the next ring through it, and no hole is wide enough for the hull.</para>
     ///
     /// <para><b>The walls are a function of the broadcast rings</b> (<see cref="WallsFor"/>): which rings are walled is
     /// the ring's index, and the wall stands on the ring's axis. Nothing new is replicated. The vessel kit is
@@ -47,14 +50,15 @@ namespace CosmicShore.Gameplay
     {
         // ── The hull this course is cut for (read back off Orca.prefab and OrcaCrewConfig.asset by BreachCourseTests) ──
 
-        /// <summary>`DefaultMinimumSpeed`, `DefaultThrottleScaler` and `boostMultiplier` (Orca.prefab).</summary>
-        public const float MinimumSpeed = 8.5f, ThrottleScaler = 21.25f, BoostMultiplier = 5f;
+        /// <summary>`DefaultMinimumSpeed`, `DefaultThrottleScaler` (Orca.prefab) and the helm's charge, `chargeMultiplier`
+        /// (OrcaCrewConfig.asset; the prefab's `boostMultiplier` 5 before the charge, 2026-11-20).</summary>
+        public const float MinimumSpeed = 8.5f, ThrottleScaler = 21.25f, BoostMultiplier = 14f;
 
         /// <summary>`PitchScaler` / `YawScaler` and `RotationThrottleScaler` (Orca.prefab): degrees a second at full stick.</summary>
         public const float TurnScaler = 44f, RotationThrottleScaler = 0.055f;
 
         /// <summary>`boostTank` (s) and `boostRefill` at rest (tank s a second) (OrcaCrewConfig.asset).</summary>
-        public const float BoostTank = 3f, BoostRefill = 0.25f;
+        public const float BoostTank = 6f, BoostRefill = 2f;
 
         /// <summary>A danger prism stops the hull (`SparrowVesselChangeSpeedByPrism`: 0.5 x 3, clamped) and the throttle
         /// recovers over `speedModifierDuration` x `dangerSlowDurationMultiplier` s.</summary>
@@ -72,12 +76,18 @@ namespace CosmicShore.Gameplay
         /// <summary>Ring 0, its axis, and the start line behind it.</summary>
         public static readonly Vector3 StartRing = new(0f, 0f, -820f);
         public static readonly Vector3 StartAxis = Vector3.right;
-        public const float StartStandoff = 200f, StartSpacing = 40f;
+        public const float StartStandoff = 200f;
+        /// <summary>Ring 0's narrowest mouth (I4): the start formation aims inside it at every intensity.</summary>
+        public const float StartMouthRadius = 54f;
 
         public const float CoreMargin = 60f, MinRingSeparation = 160f, RingClearance = 25f;
 
-        /// <summary>The wall: danger prisms on a hex grid square to its ring's axis, this far apart, each this wide and thick.</summary>
-        public const float WallSpacing = 9f, WallPrismSize = 7f, WallPrismDepth = 1.5f;
+        /// <summary>The wall: a CHECKERBOARD of danger prisms square to its ring's axis, each this wide and thick, one in every
+        /// other cell of this pitch, so neighbours touch at their corners and every hole is a closed square one prism wide.
+        /// You see the ring through the wall and cannot fly through it (Garrett, 2026-11-15: "make the ring visible and
+        /// maintain the spirit of the level"). Until then the wall was a solid hex disc (9 u apart), and from the ring
+        /// before it hid the lime ring on 39% of I3 legs and 22% of I4's (Docs/Reports/SIGHT_LINES.md).</summary>
+        public const float WallSpacing = 7f, WallPrismSize = 7f, WallPrismDepth = 1.5f;
 
         /// <summary>The line round a wall passes its edge this far out (the hull's own width and a little).</summary>
         public const float WallClear = 10f;
@@ -123,17 +133,11 @@ namespace CosmicShore.Gameplay
 
         // ── The start ────────────────────────────────────────────────────
 
+        /// <summary>The spawn poses, cell-local: <paramref name="count"/> pilots in the shared start formation (<see cref="RaceStartGrid"/>),
+        /// centred <see cref="StartStandoff"/> behind ring 0 on its axis, each aimed through ring 0's mouth.</summary>
         public static Pose[] StartPoses(int count)
-        {
-            count = Mathf.Max(1, count);
-            var poses = new Pose[count];
-            Vector3 across = Vector3.Cross(StartAxis, Vector3.up).normalized;
-            Vector3 line = StartRing - StartAxis * StartStandoff;
-            var facing = Quaternion.LookRotation(StartAxis, Vector3.up);
-            for (int i = 0; i < count; i++)
-                poses[i] = new Pose(line + across * ((i - 0.5f * (count - 1)) * StartSpacing), facing);
-            return poses;
-        }
+            => RaceStartGrid.Build(count, StartRing, StartAxis, StartStandoff,
+                                   RaceStartGrid.MouthAimFraction * StartMouthRadius, Vector3.up);
 
         // ── The walk ─────────────────────────────────────────────────────
 
@@ -248,8 +252,12 @@ namespace CosmicShore.Gameplay
         public static bool PastWall(Vector3 hull, IReadOnlyList<RaceGate> rings, int k, in BreachSettings s) =>
             !IsWalled(k, s) || Vector3.Dot(hull - WallCentre(rings, k, s), rings[k].Axis) > 0f;
 
-        /// <summary>Every wall prism: points on a hex grid in each wall's plane within its radius, each with its ring (for
-        /// the prism's facing).</summary>
+        /// <summary>Whether cell (<paramref name="col"/>, <paramref name="row"/>) of a wall's checkerboard holds a prism (the
+        /// others are its holes).</summary>
+        public static bool IsWallCell(int col, int row) => ((col + row) & 1) == 0;
+
+        /// <summary>Every wall prism: the checkerboard's prism cells (<see cref="IsWallCell"/>) in each wall's plane within its
+        /// radius, each with its ring (for the prism's facing).</summary>
         public static void WallsFor(IReadOnlyList<RaceGate> rings, in BreachSettings s, List<(Vector3 position, int ring)> wall)
         {
             wall.Clear();
@@ -263,11 +271,11 @@ namespace CosmicShore.Gameplay
                 Vector3 e2 = Vector3.Cross(g.Axis, e1);
                 float reach = WallRadius(g, s);
                 int n = Mathf.CeilToInt(reach / WallSpacing) + 1;
-                float rowH = WallSpacing * 0.8660254f;
                 for (int row = -n; row <= n; row++)
                 for (int col = -n; col <= n; col++)
                 {
-                    float x = (col + ((row & 1) != 0 ? 0.5f : 0f)) * WallSpacing, y = row * rowH;
+                    if (!IsWallCell(col, row)) continue;
+                    float x = col * WallSpacing, y = row * WallSpacing;
                     if (x * x + y * y > reach * reach) continue;
                     wall.Add((c + e1 * x + e2 * y, k));
                 }

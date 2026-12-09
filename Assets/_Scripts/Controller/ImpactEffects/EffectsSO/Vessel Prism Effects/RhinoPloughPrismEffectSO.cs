@@ -10,9 +10,11 @@ namespace CosmicShore.Gameplay
     /// The Rhino's HULL is a plough: a prism it rams is shoved aside, to whichever side of the
     /// hull's centreline it already sat on (or to the side a held trigger steers it,
     /// <see cref="RhinoPloughSteerExecutor"/>), far enough to clear the hull — it is never destroyed.
-    /// Since 2026-11-07 the plough IS the Rhino (the sword split off into the Swordfish): Space
-    /// widens the furrow, Charge carries a thrown prism on to strike another, and three level-5s
-    /// (Unstoppable, Berm, Avalanche) gate here; Mass widens the blade (<see cref="RhinoPloughBlade"/>).
+    /// Since 2026-11-07 the plough IS the Rhino (the sword split off into the Swordfish). Since the
+    /// 2026-11-12 rework: Mass (Heft) throws further, Charge carries a thrown prism on to strike another
+    /// (Charge's rival hit is the Gore, <see cref="RhinoGoreBySkimmerEffectSO"/>), the plough moves super-shielded mass
+    /// (Unstoppable, base since 2026-11-19), and two level-5s (Avalanche on Space, the shove's chain reaction; Berm on
+    /// Mass) gate here; Space widens the blade (<see cref="RhinoPloughBlade"/>).
     /// Replaces <see cref="VesselDamagePrismEffectSO"/> in the Rhino's vessel container only — every
     /// other hull still rams as before. Design + verification: <c>R_VesselActions/RHINO_PLOUGH.md</c>.
     ///
@@ -50,30 +52,39 @@ namespace CosmicShore.Gameplay
                  "(~1,200 u/s) does not fling mass across the arena.")]
         [SerializeField, Min(0f)] float maxThrowDistance = 90f;   // tripled 2026-11-09 (Garrett)
 
-        [Header("Furrow (Space)")]
-        [Tooltip("SPACE: how much WIDER the furrow is - world units added to every throw, at any speed, on top of " +
-                 "the speed-driven throw above. 0 at rest (the plough as it shipped), 60 at Space 10, floored at 0 " +
-                 "in the deficit band. Read at the Rhino's replicated level, so every peer lands the prism alike.")]
-        [SerializeField] ElementalFloat furrowDistance = ElementalFloat.Multiplier(0f, 60f, Element.Space, 0f);   // tripled 2026-11-09 (Garrett)
+        [Header("Heft (Mass)")]
+        [Tooltip("MASS (Heft): how much further a heavier plough throws - world units added to every throw, at any speed, on top of " +
+                 "the speed-driven throw above. 20 at rest (so Heft is there from the start; 0 until 2026-11-16), 60 at Mass 10, floored at 10 " +
+                 "in the deficit band (Space until 2026-11-12: a heavier hull pushes further). Read at the Rhino's replicated level, so every peer lands the prism alike.")]
+        [SerializeField] ElementalFloat furrowDistance = ElementalFloat.Multiplier(20f, 60f, Element.Mass, 10f);   // tripled 2026-11-09, moved to Mass 2026-11-12 (Garrett), rest 20 by the fleet floor rule 2026-11-16
 
-        [Tooltip("SPACE level-5 'Unstoppable': with this element's upgrade active the plough moves SUPER-shielded " +
-                 "mass too (without it super-shielded prisms are the immovable tier and only jiggle). None = never.")]
-        [SerializeField] Element unstoppableUpgradeElement = Element.Space;
+        [Tooltip("'Unstoppable', BASE since 2026-11-19 (Garrett: move the Space and Time level-5s into the base kit): the plough " +
+                 "moves SUPER-shielded mass too. Off = super-shielded prisms are the immovable tier and only jiggle, unless the " +
+                 "upgrade element below is active.")]
+        [SerializeField] bool ploughSuperShielded = true;
+
+        [Tooltip("A level-5 that grants Unstoppable when Plough Super Shielded is off (Space until 2026-11-19, when it went " +
+                 "into the base kit; the asset authors None). None = never.")]
+        [SerializeField] Element unstoppableUpgradeElement = Element.None;
 
         [Header("Carry (Charge)")]
         [Tooltip("CHARGE: how far past its landing point a thrown prism still flies on to strike another (a thrown " +
-                 "prism that hits one destroys both, PrismMotion). 0 at rest (it strikes only what is in its way), " +
-                 "40 u at Charge 10, floored at 0. Only the strike reaches further: a prism that strikes nothing " +
+                 "prism that hits one destroys both, PrismMotion). 10 u at rest (0 until 2026-11-16, so Carry did nothing at rest), " +
+                 "40 u at Charge 10, floored at 5. Only the strike reaches further: a prism that strikes nothing " +
                  "still lands where the furrow puts it.")]
-        [SerializeField] ElementalFloat carryDistance = ElementalFloat.Multiplier(0f, 40f, Element.Charge, 0f);
+        [SerializeField] ElementalFloat carryDistance = ElementalFloat.Multiplier(10f, 40f, Element.Charge, 5f);
 
-        [Tooltip("CHARGE level-5 'Avalanche': with this element's upgrade active a strike carries on - the next " +
-                 "prism down the line within the carry is thrown on too, and its own strike can throw the next. " +
-                 "None = never.")]
-        [SerializeField] Element avalancheUpgradeElement = Element.Charge;
+        [Tooltip("SPACE level-5 'Avalanche' (the shove's chain reaction; Space since 2026-11-19 - Charge's level-5 until " +
+                 "2026-11-12): with this element's upgrade active a strike carries on - the next prism down the line within " +
+                 "the chain reach is thrown on too, and its own strike can throw the next. None = never.")]
+        [SerializeField] Element avalancheUpgradeElement = Element.Space;
 
         [Tooltip("How many further prisms one Avalanche can throw on, after the first strike.")]
-        [SerializeField, Min(0)] int avalancheLinks = 3;
+        [SerializeField, Min(0)] int avalancheLinks = 5;
+
+        [Tooltip("Avalanche: how far down the line a strike looks for the next prism, and how far it throws it, in world " +
+                 "units - at least this, or the Carry when that is longer, so the chain works at Charge rest.")]
+        [SerializeField, Min(0f)] float avalancheReach = 30f;
 
         [Header("Berm (Mass)")]
         [Tooltip("MASS level-5 'Berm': with this element's upgrade active a ploughed prism LANDS SHIELDED, so the " +
@@ -104,8 +115,9 @@ namespace CosmicShore.Gameplay
             // unless the Space level-5 (Unstoppable) is active.
             // Each level-5 gate is the replicated unlock bit, read per contact (vessel skill rule 3).
             var abilities = status.ElementalAbilityHandler;
-            bool unstoppable = unstoppableUpgradeElement != Element.None && abilities &&
-                               abilities.IsUpgradeActive(unstoppableUpgradeElement);
+            bool unstoppable = ploughSuperShielded ||
+                               (unstoppableUpgradeElement != Element.None && abilities &&
+                                abilities.IsUpgradeActive(unstoppableUpgradeElement));
             if (!unstoppable && prism.AbsorbSuperShieldHit(status.Speed)) return;
 
             var hull = status.ShipTransform;
@@ -128,11 +140,14 @@ namespace CosmicShore.Gameplay
             float shove = RhinoPlough.ShoveToward(lateral, side, clearance, throwDistance);
             if (shove == 0f) return;
 
+            // Every prism thrown buys stampede time for the next omni crystal (RhinoStampedeByCrystalEffectSO).
+            RhinoStampede.CountPlough(status);
+
             var throwSettings = new ThrowSettings
             {
                 Carry = Mathf.Max(0f, carryDistance.EvaluateReplicated(status)),
-                LinksLeft = avalancheUpgradeElement != Element.None && abilities &&
-                            abilities.IsUpgradeActive(avalancheUpgradeElement) ? avalancheLinks : 0,
+                LinksLeft = AvalancheActive(abilities) ? avalancheLinks : 0,
+                ChainReach = avalancheReach,
                 Berm = bermUpgradeElement != Element.None && abilities && abilities.IsUpgradeActive(bermUpgradeElement),
                 Unstoppable = unstoppable,
             };
@@ -140,8 +155,19 @@ namespace CosmicShore.Gameplay
             Throw(prism, prismPos, land, throwSettings, status);
         }
 
+        // Avalanche's gate: the Space level-5 bit, spelled out so the element table attributes it (any other authored
+        // element still works through the general branch).
+        bool AvalancheActive(R_VesselElementalAbilityHandler abilities)
+        {
+            if (avalancheUpgradeElement == Element.None || !abilities) return false;
+            return avalancheUpgradeElement == Element.Space
+                ? abilities.IsUpgradeActive(Element.Space)
+                : abilities.IsUpgradeActive(avalancheUpgradeElement);
+        }
+
         struct ThrowSettings
         {
+            public float ChainReach;
             public float Carry;
             public int LinksLeft;
             public bool Berm;
@@ -170,10 +196,11 @@ namespace CosmicShore.Gameplay
                 // Avalanche: find the next prism down the line BEFORE this pair breaks (the probe sweeps the
                 // struck prism's own box on along the throw).
                 Prism next = null;
-                if (settings.LinksLeft > 0 && settings.Carry > 0f && dir != Vector3.zero)
+                float chain = Mathf.Max(settings.Carry, settings.ChainReach);
+                if (settings.LinksLeft > 0 && chain > 0f && dir != Vector3.zero)
                 {
                     Vector3 sp = struck.transform.position;
-                    if (PrismMotion.TrySweep(struck, sp, sp + dir * settings.Carry, out var n, out _) &&
+                    if (PrismMotion.TrySweep(struck, sp, sp + dir * chain, out var n, out _) &&
                         n && n != prism && !n.destroyed)
                         next = n;
                 }
@@ -189,7 +216,7 @@ namespace CosmicShore.Gameplay
                     var chained = settings;
                     chained.LinksLeft--;
                     Vector3 np = next.transform.position;
-                    Throw(next, np, np + dir * settings.Carry, chained, status);
+                    Throw(next, np, np + dir * chain, chained, status);
                 }
                 return;
             }

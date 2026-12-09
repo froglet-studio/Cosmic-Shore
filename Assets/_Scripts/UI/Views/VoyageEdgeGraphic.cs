@@ -65,10 +65,26 @@ namespace CosmicShore.UI
         readonly List<(double x, double y, double z)> _nuclei = new();
         readonly List<(double u, double v)> _section = new();
         readonly List<Vector2> _poly = new();
-        readonly HashSet<long> _walls = new();
+        readonly List<(double u, double v)> _wet = new();
         float _lastPaint = float.NegativeInfinity;
+        // The colour set the strip was last painted in (ColorTrace.Version): another one worn paints it again.
+        int _colorVersion;
 
         public override Texture mainTexture => _tex ? _tex : s_WhiteTexture;
+
+        /// <summary>No caption line (the Voyages table, Frogma Rev 111 Full: its front face is the side view alone).</summary>
+        public bool Uncaptioned
+        {
+            get => _uncaptioned;
+            set
+            {
+                if (_uncaptioned == value) return;
+                _uncaptioned = value;
+                Caption(_captionText, _template);
+            }
+        }
+
+        bool _uncaptioned;
 
         /// <summary>Follow <paramref name="map"/>'s view; <paramref name="caption"/> is the authored line under the strip
         /// (empty shows nothing), <paramref name="labelTemplate"/> the text it copies its look from.</summary>
@@ -109,6 +125,13 @@ namespace CosmicShore.UI
 
         void LateUpdate()
         {
+            PlaceSliceLabel();
+            // Another colour set worn: the strip is painted again in it (the mesh retraces its colours as it is built).
+            if (_colorVersion != ColorTrace.Version)
+            {
+                _colorVersion = ColorTrace.Version;
+                _dirty = true;
+            }
             if (!_dirty || Time.unscaledTime - _lastPaint < RepaintEvery) return;
             _dirty = false;
             Paint();
@@ -209,12 +232,13 @@ namespace CosmicShore.UI
             VoyageMapGraphic.Quad(vh, new Vector2(r.xMin, r.yMin), new Vector2(r.xMin, r.yMax),
                 new Vector2(r.xMax, r.yMax), new Vector2(r.xMax, r.yMin), SeaTint, new Vector2(0f, 0f),
                 new Vector2(0f, seaV), new Vector2(1f, seaV), new Vector2(1f, 0f));
-            if (CellZoom) Cells(vh, r, s, zc, white);
+            if (_map.Sky != null && (_map.Sky.CellReveal > 0f || _map.Sky.DotReveal > 0f)) Cells(vh, r, s, zc, white);
 
             // The disk's faces at +-500 ly and the midplane.
-            Rule(vh, r, r.center.y + ((float)HyperSea.DiskHalf - zc) * s, DiskFace, white);
-            Rule(vh, r, r.center.y + (-(float)HyperSea.DiskHalf - zc) * s, DiskFace, white);
-            Rule(vh, r, r.center.y - zc * s, Midplane, white);
+            var diskFace = ColorTrace.Retrace(ColorTrace.Ui, DiskFace);
+            Rule(vh, r, r.center.y + ((float)HyperSea.DiskHalf - zc) * s, diskFace, white);
+            Rule(vh, r, r.center.y + (-(float)HyperSea.DiskHalf - zc) * s, diskFace, white);
+            Rule(vh, r, r.center.y - zc * s, ColorTrace.Retrace(ColorTrace.Ui, Midplane), white);
 
             // The deep zoom's stars and landmarks at their heights, as the board's side view stands them.
             var sky = _map.Sky;
@@ -233,10 +257,11 @@ namespace CosmicShore.UI
                     VoyageMapGraphic.Quad(vh, at + new Vector2(-rad, -rad), at + new Vector2(-rad, rad),
                         at + new Vector2(rad, rad), at + new Vector2(rad, -rad), col, white, white, white, white);
                 }
+                var landmarkTint = ColorTrace.Retrace(ColorTrace.Ui, LandmarkTint);
                 foreach (var p in sky.Landmarks)
                 {
                     var at = ToRect((float)p.X, (float)p.Z, s, zc);
-                    if (r.Contains(at)) VoyageMapGraphic.Diamond(vh, at, PlaceSize * .7f, LandmarkTint, white);
+                    if (r.Contains(at)) VoyageMapGraphic.Diamond(vh, at, PlaceSize * .7f, landmarkTint, white);
                 }
             }
 
@@ -264,7 +289,6 @@ namespace CosmicShore.UI
 
             Gauge(vh, r, s, zc, here, style, white);
             if (CellZoom) Bar(vh, r, s, zc, white);
-            else if (_sliceLabel) _sliceLabel.gameObject.SetActive(false);
         }
 
         // ── The cells, cut upright, and the map's slice ───────────────────────
@@ -276,64 +300,84 @@ namespace CosmicShore.UI
             double z0 = zc - r.height * .5 / s, z1 = zc + r.height * .5 / s;
             HyperSeaCells.NucleiInUpright(ys, x0, x1, z0, z1, _nuclei, MaxSideCells);
             float px = (float)(HyperSeaCells.A * s);
-            float alpha = Mathf.Clamp01((px - VoyageMapSky.CellsFromPx) / 22f);
+            // the cells come in as the map's own do (its dots, then its walls), so the strip and the table never disagree
+            float alpha = _map.Sky.CellReveal;
             float fill = Mathf.Clamp01((px - 60f) / 30f);
             bool inner = px > 90f;
-            float nucA = (float)HyperSeaCells.NucleusAlpha(px);
-            double R = HyperSeaCells.NucleusRadius;
+            float nucA = Mathf.Max((float)HyperSeaCells.NucleusAlpha(px), _map.Sky.DotReveal);
             int budget = vh.currentVertCount + SideCellVerts;
-            _walls.Clear();
-            for (int pass = 0; pass < 3; pass++)
+            // the liquid between the cells, under them
+            if (alpha > 0f) VoyageCellDraw.Liquid(vh, r, Mathf.Max(.4f, (float)HyperSeaCells.MembraneAlpha(px)) * alpha, white);
+            for (int pass = alpha > 0f ? 0 : 2; pass < 3; pass++)
                 foreach (var c in _nuclei)
                 {
                     if (vh.currentVertCount > budget) return;
                     if (!HyperSeaCells.TrySection(c, (0, ys, 0), (1, 0, 0), (0, 0, 1), _section, out var sec)) continue;
-                    var at = ToRect((float)c.x, (float)c.z, s, zc);
+                    // a sliver the sheet only grazes is left to the liquid between cells
+                    if (!HyperSeaCells.TryWetOutline(_section, _wet)) continue;
+                    // the nucleus sits at its cell's middle (u is x, v is z on this sheet)
+                    var at = ToRect((float)sec.Mu, (float)sec.Mv, s, zc);
                     if (pass == 2)
                     {
-                        double h = Math.Abs(sec.H);
+                        double R = sec.NucleusR, h = Math.Abs(sec.Mh);
                         if (h >= R || nucA <= 0f) continue;
                         float rad = (float)(Math.Sqrt(R * R - h * h) * s);
                         VoyageCellDraw.NucleusQuad(vh, at, rad, nucA, VoyageCellDraw.SpriteUv(rad, TexW, TexRows, 0, SpriteRow));
                         continue;
                     }
                     _poly.Clear();
-                    foreach (var p in _section) _poly.Add(ToRect((float)p.u, (float)p.v, s, zc));
+                    foreach (var p in _wet) _poly.Add(ToRect((float)p.u, (float)p.v, s, zc));
                     if (pass == 0)
                     {
                         if (fill <= 0f) continue;
-                        var (cr, cg, cb) = HyperSea.SeaColor(HyperSea.Density(c.x, c.y, c.z));
+                        var l = HyperSeaCells.LatticePoint(c);
+                        var (cr, cg, cb) = HyperSea.SeaColor(HyperSea.Density(l.x, l.y, l.z));
                         VoyageCellDraw.Cell(vh, _poly, at, new Color((float)cr / 255f, (float)cg / 255f, (float)cb / 255f, 1f),
                             px, fill * alpha, inner, white);
                     }
-                    else VoyageCellDraw.Walls(vh, _poly, px, alpha, _walls, white);
+                    else VoyageCellDraw.Walls(vh, _poly, px, alpha, white);
                 }
         }
 
         /// <summary>The map's slice: a Lime bar across the strip with a handle at its right end.</summary>
         void Bar(VertexHelper vh, Rect r, float s, float zc, Vector2 white)
         {
-            float y = r.center.y + ((float)_map.Sky.SliceZ - zc) * s;
-            if (y < r.yMin - 2f || y > r.yMax + 2f)
-            {
-                if (_sliceLabel) _sliceLabel.gameObject.SetActive(false);
-                return;
-            }
+            float y = BarY(r, s, zc);
+            if (!BarInView(r, y)) return;
             _barY = y;
             var a = new Vector2(r.xMin + GaugeWidth, y);
             var b = new Vector2(r.xMax, y);
-            VoyageMapGraphic.Line(vh, a, b, 4f, new Color(.02f, .035f, .07f, .7f), white);
+            VoyageMapGraphic.Line(vh, a, b, 4f, ColorTrace.Retrace(ColorTrace.Ui, new Color(.02f, .035f, .07f, .7f)), white);
             VoyageMapGraphic.Line(vh, a, b, 1.5f, VoyageMapSky.SliceLime, white);
             var handle = Handle(r, y);
             Box(vh, handle, VoyageMapSky.SliceLime, white);
-            SliceLabel(handle);
         }
+
+        float BarY(Rect r, float s, float zc) => r.center.y + ((float)_map.Sky.SliceZ - zc) * s;
+
+        static bool BarInView(Rect r, float y) => y >= r.yMin - 2f && y <= r.yMax + 2f;
 
         Rect Handle(Rect r, float y) => new(r.xMax - HandleW - 8f, y - HandleH * .5f, HandleW, HandleH);
 
-        void SliceLabel(Rect handle)
+        /// <summary>The words on the slice bar's handle, shown and placed from <see cref="LateUpdate"/> with the
+        /// bar's own numbers. Never from <see cref="OnPopulateMesh"/>: that runs inside the canvas's rebuild loop,
+        /// where switching a text off or on, or changing its words, edits the rebuild list being walked ("Trying to
+        /// remove Slice (TextMeshProUGUI) from rebuild list while we are already inside a rebuild loop").</summary>
+        void PlaceSliceLabel()
         {
-            string text = _map.Lines?.EdgeSlice;
+            string text = null;
+            Rect r = default, handle = default;
+            if (Ready && _tex && CellZoom)
+            {
+                r = rectTransform.rect;
+                float s = _map.PixelsPerUnit;
+                float y = BarY(r, s, CentreZ(s));
+                if (BarInView(r, y))
+                {
+                    text = _map.Lines?.EdgeSlice;
+                    handle = Handle(r, y);
+                }
+            }
             bool show = !string.IsNullOrEmpty(text);
             if (!_sliceLabel && !show) return;
             if (!_sliceLabel)
@@ -348,20 +392,22 @@ namespace CosmicShore.UI
                 }
                 t.fontSize = VoyageMapText.Ladder * .8f;
                 t.fontStyle = FontStyles.Bold;
-                t.color = new Color(.02f, .035f, .07f, 1f);
+                t.color = ColorTrace.Retrace(ColorTrace.Ui, new Color(.02f, .035f, .07f, 1f));
                 t.alignment = TextAlignmentOptions.Center;
                 t.textWrappingMode = TextWrappingModes.NoWrap;
                 t.raycastTarget = false;
+                var made = (RectTransform)t.transform;
+                made.anchorMin = made.anchorMax = new Vector2(.5f, .5f);
+                made.pivot = new Vector2(.5f, .5f);
                 _sliceLabel = t;
             }
-            _sliceLabel.gameObject.SetActive(show);
+            if (_sliceLabel.gameObject.activeSelf != show) _sliceLabel.gameObject.SetActive(show);
             if (!show) return;
             if (_sliceLabel.text != text) _sliceLabel.text = text;
             var rt = (RectTransform)_sliceLabel.transform;
-            rt.anchorMin = rt.anchorMax = new Vector2(.5f, .5f);
-            rt.pivot = new Vector2(.5f, .5f);
-            rt.sizeDelta = handle.size;
-            rt.anchoredPosition = handle.center - rectTransform.rect.center;
+            if (rt.sizeDelta != handle.size) rt.sizeDelta = handle.size;
+            var at = handle.center - r.center;
+            if (rt.anchoredPosition != at) rt.anchoredPosition = at;
         }
 
         // ── Dragging the slice ───────────────────────────────────────────────
@@ -449,14 +495,15 @@ namespace CosmicShore.UI
         void Gauge(VertexHelper vh, Rect r, float s, float zc, VoyageLocation here, VoyageToyDefinitionSO style,
             Vector2 uv)
         {
-            Box(vh, new Rect(r.xMin, r.yMin, GaugeWidth, r.height), GaugeBack, uv);
+            Box(vh, new Rect(r.xMin, r.yMin, GaugeWidth, r.height), ColorTrace.Retrace(ColorTrace.Ui, GaugeBack), uv);
             float top = r.yMax - 8f, bottom = r.yMin + 8f, x = r.xMin + GaugeWidth * 0.4f;
             float Gz(float z) => Mathf.Lerp(bottom, top, Mathf.InverseLerp(-GaugeRange, GaugeRange, z));
             float disk = (float)HyperSea.DiskHalf;
-            Box(vh, Rect.MinMaxRect(x - 4f, Gz(-disk), x + 4f, Gz(disk)), GaugeDisk, uv);
+            Box(vh, Rect.MinMaxRect(x - 4f, Gz(-disk), x + 4f, Gz(disk)), ColorTrace.Retrace(ColorTrace.Ui, GaugeDisk), uv);
             float zTop = zc + r.height * 0.5f / s, zBottom = zc - r.height * 0.5f / s;
             float wt = Gz(Mathf.Min(GaugeRange, zTop)), wb = Gz(Mathf.Max(-GaugeRange, zBottom));
-            if (wt - wb < top - bottom - 2f) Outline(vh, Rect.MinMaxRect(x - 8f, wb, x + 8f, Mathf.Max(wb + 2f, wt)), GaugeWindow, uv);
+            if (wt - wb < top - bottom - 2f)
+                Outline(vh, Rect.MinMaxRect(x - 8f, wb, x + 8f, Mathf.Max(wb + 2f, wt)), ColorTrace.Retrace(ColorTrace.Ui, GaugeWindow), uv);
             if (here != null && here.Charted)
                 VoyageMapGraphic.Diamond(vh, new Vector2(x + 12f, Gz(here.GalaxyZ)), 8f, style.HereColor, uv);
         }
@@ -482,7 +529,7 @@ namespace CosmicShore.UI
                 var existing = transform.Find(CaptionName);
                 if (existing) existing.TryGetComponent(out _caption);
             }
-            bool show = !string.IsNullOrEmpty(caption);
+            bool show = !_uncaptioned && !string.IsNullOrEmpty(caption);
             if (!_caption && !show) return;
             if (!_caption)
             {

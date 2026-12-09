@@ -15,6 +15,13 @@ network. For each one it gives:
 It ends with the other wormhole and lens shaders in the project, which share the same plumbing. The general recipe for
 the "watery glass" family is in `WATERY_GLASS.md`.
 
+**What ships since 2026-11-20: §17, a real wormhole** (on top of §16's plain wormhole, the same one pass): a mouth
+shows the place round its other mouth, and the tube you ride is no longer marched. §17 has what fell short, every new
+field, the measured cost and what was traded away. **The ride changed again on 2026-11-22 (§18):** a camera inside a
+tube sees only the tube's inner wall, never the outer world. **And again on 2026-12-03 (§19, §20, §21):** the rings of light at
+the mouths are gone, and riding you see the universe clear through gently bent space-time (§21; §19's wound universe and
+§20's aquarium glass came first the same day). The aim reticle is drawn at half alpha (§22).
+
 **What ships today (`feat/wormhole-pc-unified`, PR #1624, from the calm-jelly round, 2026-10-29):** ONE look, the
 same for the trunk (a formed tunnel) and the root (an omnicrystal network's channel), each with its own numbers: a clear,
 calm, slightly jelly-like hollow in space, with no water and no tint, and comfort settings for riding inside. **§14 is
@@ -37,7 +44,8 @@ Paths below are relative to the repository root. The two folders used most often
 
 | # | Look | Shader | Driver (C#) | Material (`Assets/Resources/`) | Status |
 |---|---|---|---|---|---|
-| 14 | **THE look**: the clear jelly hollow, trunk and root (§1 + §11 simplified) | `Graphs/SolitonTunnel.shader` (no keywords) | `RVA/SolitonTunnelLensPass.cs`, `RVA/SolitonTunnelLook.cs` | `SolitonTunnel.mat` | **Ships**, always on |
+| 17 + 18 | **THE look**: a real wormhole (§16 + the far view, the forming flare, the exit ripple; riding, only the tube's inner wall, §18) | `Graphs/SolitonTunnel.shader` (`_MW_STANDIN`: `Graphs/SolitonTunnelStandin.hlsl`) | `Controller/Environment/SolitonTunnel/SolitonTunnelLensPass.cs`, `SolitonTunnelLook.cs` | `SolitonTunnel.mat` | **Ships**, always on |
+| 14 | The clear jelly hollow, trunk and root (§1 + §11 simplified); §16 and §17 grew from it | `Graphs/SolitonTunnel.shader` (no keywords) | `RVA/SolitonTunnelLensPass.cs`, `RVA/SolitonTunnelLook.cs` | `SolitonTunnel.mat` | **Ships**, always on |
 | 1 + 11 | The contour-field lens, its tinted outer layer, YASH'S / GARRETT'S presets | the same shader at 0c8c5218c | `MeerkatWormholeHQ.cs` at 0c8c5218c | the same | **Replaced** by §14 (§13) |
 | 2 (reticle) | The reticle: your aiming spindles | `Graphs/SolitonTunnelAdditive.shader` | `RVA/SolitonTunnelView.cs` (`DrawReticle`, `BridgeFrame`, `Spindle`) | `SolitonTunnelAdditive.mat` | **Ships** |
 | 2 | YASH'S LOOK: the spindle bridge on formed tunnels, and its glass skin | `SolitonTunnelAdditive.shader`, `MeerkatWormholeGlass.shader` | `SolitonTunnelView.DrawBridge` | `MeerkatWormholeGlass.mat` | **Removed** (§12) |
@@ -967,7 +975,7 @@ allocations, no new textures.
 |---|---|---|
 | Wall bend | the contour lens on the tube's wall, breathing slowly | `Bend`, `Lens`, `WallInside`, `WallOutside`, `Wobble*`, `Rim*`, `Glint`, `Glow` |
 | Mouth lens (outside) | each live mouth bends the scene like a gravitational lens: the image at angle θ shows the scene at θ − θE²/θ, so the world round the mouth curls into an Einstein ring and, straight in, turns over and magnifies; fades out by 3 θE | `MouthLens` (strength), `MouthFlare` (θE = the mouth's angular radius × this: the visible, flared size) |
-| Einstein ring | a thin bright ring at θE in the tube's tint | `EinsteinRing` |
+| Einstein ring **REMOVED 2026-12-03 (§19)** | a thin bright ring at θE in the tube's tint | `EinsteinRing` |
 | Throat shadow | a hint of darkness in the core so the mouth reads as a hole | `MouthShadow` |
 | Throat stretch (inside) | riding: the view stretches out from where you are heading, streaming toward the way out (log-polar waves), slightly twisted; the steady centre still holds | `InsideStretch`, `InsideFlow` (capped by Comfort `MaxFlowSpeed`), `InsideSwirl` |
 
@@ -982,3 +990,441 @@ frame (`bridgeRings`, `bridgeSpindlesPerRing`, `bridgeRibs`, `bridgeSpindleThick
 
 Tuning: too much swirl round a mouth → lower `MouthLens`; mouth looks small → raise `MouthFlare`; queasy inside → lower
 `InsideStretch` / `InsideFlow` or Comfort `DistortionIntensity`.
+
+
+## 17. THE look now: a real wormhole (from 2026-11-20)
+
+Yash, 2026-11-20: *"Let's revisit the Meerkat's wormhole tunnel, the visual will be like a wormhole, if that's too much
+render cost, then we can mimic to the best we can to make players feel the enjoyment of creating a real wormhole and
+travelling through it without hitting any outside objects."*
+
+### 17.1 What fell short in §16
+
+| Moment | §16 | Why it did not read as a wormhole |
+|---|---|---|
+| Forming it | the lens faded in as the window grew out of the middle | nothing marked the moment space opened |
+| Seeing it from outside | the jelly wall and two lensing mouths | fine; kept as it is |
+| The mouth | a point-mass lens: the LOCAL scene turned over inside an Einstein ring, with a grey shadow in the core | that is what a black hole without a horizon looks like. A wormhole's mouth is a window: it shows the place at its other end |
+| The ride inside | the whole world stayed in plain sight, stretched by 12 % in slow log-polar waves about the middle of the screen | you did not look like you were anywhere else. The rule "nothing inside touches anything outside" had no picture |
+| The exit | the far mouth was one more lens ahead; leaving changed nothing | the way out never grew to meet you, and nothing closed behind you |
+
+### 17.2 What it does now
+
+Still ONE full-screen pass (`SolitonTunnel.shader`, `SolitonTunnelLensPass`), no second camera, no new texture, no
+allocation after a camera's first ride.
+
+| Part | What it does | Fields (`SolitonTunnelLook`) | Shader |
+|---|---|---|---|
+| Far view | Inside its Einstein ring a mouth shows the place round its tube's OTHER mouth: the same scene copy, sampled round the far mouth's place on screen (`_MWWellF`). The pixel's place in the disk is squared out to a wide field, so the middle is magnified and the far side's whole surroundings crowd the rim, as a wormhole's do. The rim darkens like a sphere's limb (`MouthShadow`). A far mouth behind the camera is carried to the opposite edge. Outside the ring the §16 lens is unchanged | `FarView` (0 = §16's mouth) | `MWWells`, `MWShade` |
+| Forming flare **REMOVED 2026-12-03 (§19)** | While the tube opens its rings flare, settling as it finishes | `FormFlare` | folded into `_MWWellP.z` in C# |
+| The throat (riding) **REPLACED 2026-11-22 by §18** | The way ahead (the centreline 60 u on, then the way out) is a CLEAR disk: it shows where you are going, unbent. It is as wide as the tube is there, so it grows as the way out nears until it swallows the view. Outside it the world smears into streaks running to it, dimmed in moving lines and washed in the tube's tint, with a bright ring round the way ahead | `InsideStreak`, `InsideDim`; the ring is `EinsteinRing`; `InsideStretch` / `InsideFlow` / `InsideSwirl` now turn about the way ahead, not the middle of the screen | `MWThroatScene`, `MWStretch`, `MWShade` (`_MWThroat`, `_MWThroat2`, `_MWThroat3`, `_MWThroatTint`) |
+| Exit ripple | Leaving throws one ripple out from the middle of the screen for 0.45 s | `ExitPop` | `MWPop` |
+| The ridden tube's wall | Not drawn. A tube the eye is inside (past half way to its wall) is skipped by the march and by the march-free stand-in; the throat draws it. Its mouths are not lensed either: the way ahead is the clear disk | none | `MW_RIDE_SKIP` |
+
+**Shipped numbers** (`SolitonTunnel.asset` / `SolitonNetwork.asset`): `FarView` 0.9 / 0.75, `FormFlare` 1.5 / 1,
+`ExitPop` 0.08 / 0.06 (`InsideStreak` and `InsideDim` were 0.55 / 0.5 and 0.35 / 0.3 until §18 removed them). They are Unity-side, like the rest of the
+look: the Vessel Studio page does not carry them yet.
+
+**Comfort.** `DistortionIntensity` scales the streaks and the ripple as it scales every bend. The clear disk is never
+smaller than 0.4 x `SteadyCentre`, so where you are heading stays still. The ride eases in and out over 0.25 s
+(`RideEaseSeconds`), so crossing a mouth does not pop.
+
+### 17.3 The cost, measured
+
+Measured in the Unity editor (6000.3.17f1, Direct3D 12, RTX 4070 Ti, Play mode in Menu_Main): one standing tunnel
+(220 u long, throat 6, mouth 22) and four bench cameras each rendering 1920x1080 at it, far from the menu's own scene.
+The lens was switched on and off (the same tunnel faded out, so the pass draws nothing) three times per view, and the
+editor's own GPU frame time read each time (`FrameTimingManager`, about 28 frames a reading). The number is
+(on - off) / 4: the pass's GPU cost per 1080p frame. A phone's GPU is many times slower than this card; the ratios are
+what carry over, not the milliseconds.
+
+| View (camera to the tunnel) | Variant | §16, before (ms) | §17, now (ms) |
+|---|---|---|---|
+| From the side, the tube across the view | march (PC) | 2.25 | 2.21 |
+| | march-free (phones) | 0.50 | 0.46 |
+| Facing a mouth from 75 u | march | 1.96 | 1.48 |
+| | march-free | 0.72 | 0.61 |
+| Close to a mouth, oblique | march | 2.28 | 2.78 |
+| | march-free | 1.22 | 0.36 |
+| **Riding inside** | march | **5.85** | **0.50** |
+| | march-free | **5.90** (it fell back to the march while riding) | **0.66** |
+
+- **Riding is about ten times cheaper.** Before, every pixel marched the tube it was inside; now none does, and the
+  throat costs 6 taps of the scene copy (4 on the march-free path) outside the clear disk.
+- **From outside nothing moved** beyond the noise. The far view replaces the mouth's one scene sample; only the thin
+  blend band at the ring takes two.
+- **How far to trust it.** Three on/off pairs a row; the spread between pairs was 0.2 to 0.6 ms on most rows and up to
+  2.3 ms on the noisiest ("facing a mouth, march, now"), so read the outside rows as "unchanged", not as gains. The null
+  control (off against off) read 0.07 to 0.09 ms. A longer second run was cut short when another session's compile took
+  the editor. One GPU, one tunnel, no phone: the phone number that matters, riding on the march-free path, is the
+  5.90 to 0.66 row, and it should be measured on the M36 bench before anyone quotes a frame rate.
+- The compiled fragment grew from 672 to 868 instruction slots (march) and 552 to 741 (march-free), by `fxc` at
+  `ps_5_0`. That is program size, not cost: the march's loop dominated and is what the ride no longer runs.
+
+### 17.4 What was traded away
+
+- **A true far view** needs the scene drawn again from the far mouth, once per visible mouth. That is a whole extra
+  scene render each (the lava lamp's scene costs about 3 ms per 1080p frame on this card, far more on a phone). The far
+  view here re-uses the frame already drawn: it shows what is round the far mouth as THIS camera sees it, not as you
+  would see it standing there. When the far mouth is off screen it shows the mirrored edge of the frame.
+- **The wall from inside.** The ridden tube's jelly wall (its rim, glint and bend at half strength) is gone; the streaks
+  stand in for it. Its shape is told by the way ahead moving as the tube bends.
+- **The streaks are a radial smear of the frame**, 6 taps (4 on the march-free path), dithered. They are not the true
+  image of the outside through a curved throat.
+
+### 17.5 Tuning
+
+- The mouth looks like a lens, not a way through: raise `FarView`. Too busy: lower it (0 is §16's mouth).
+- The ride feels like flying in the open: raise `InsideStreak` and `InsideDim`. Queasy: lower `InsideStreak`, or
+  Comfort `DistortionIntensity`, or raise `SteadyCentre` (a bigger clear disk).
+- The exit jolt is too much: lower `ExitPop` (0 is none).
+
+### 17.6 Restore §16
+
+`git show c7d104e5a1^:Assets/_Graphics/Materials/Graphs/SolitonTunnel.shader` (and `SolitonTunnelStandin.hlsl`,
+`SolitonTunnelLensPass.cs`, `SolitonTunnelLook.cs` from the same parent). Or, without touching code: set `FarView`,
+`FormFlare`, `InsideStreak`, `InsideDim` and `ExitPop` to 0 on both assets. That keeps the ridden tube unmarched (the
+ride then shows the plain stretch about the way ahead).
+
+
+## 18. Riding: only the tube's inner wall (from 2026-11-22; REPLACED 2026-12-03 by §19)
+
+**History.** Yash flew it on 2026-12-03 and it read as an opaque tunnel. §19 replaced the grid wall and the light at the
+way out; `InsideGrid`, `InsideGridSpacing`, `InsideGridSpokes` and `InsideGlow` no longer exist.
+
+Yash, 2026-11-22: *"While travelling through wormhole, the view camera should give view of inside the worm hole path,
+players should not be able to see outer world that time, it's like gliding through the inner surface of the space-time
+hole, and exiting to the universe again."*
+
+§17's ride was a smear of the OUTSIDE world into streaks, with a clear disk of it ahead. You could still see the world
+the whole way through. This replaces it. Everything else in §17 (the far view at a mouth, the forming flare, the exit
+ripple, the unmarched ridden tube) stays.
+
+### 18.1 What a camera inside a tube sees
+
+| Part | What it is | Fields (`SolitonTunnelLook`) |
+|---|---|---|
+| The inner wall | The tube's own wall, in its tint, dark, fading into the depth ahead. On it a grid, as bent space is drawn: rings round the tube every `InsideGridSpacing` u and `InsideGridSpokes` lines along it. The rings stand still in the tube, so they rush past as you ride. The wall follows the tube's real path and width: a bend shows as a bend, the throat as a narrowing, the mouth as a flare | `InsideGrid` (brightness), `InsideGridSpacing`, `InsideGridSpokes`, `InsideFog` (how far ahead the wall fades out) |
+| Its motion | Ripples of light run along the wall; the grid twists a little as it runs ahead | `InsideStretch` (the ripples' depth), `InsideFlow` (ripples per second), `InsideSwirl` (the twist). These three fields used to warp the scene; they now move the wall |
+| The way out | A disk of light at the tube's end, with its light spilling on the wall near it. As the way out nears and the disk grows, the light clears onto the world: you come out into the universe | `InsideGlow` |
+| Riders | A rider in the same tube stays in sight: your own hull, and anyone riding with you | `InsideHullRadius` (the sphere round a hull that is kept) |
+| The outer world | Not drawn. No prism, crystal, hull, sky or effect outside the tube | none: it cannot be switched on |
+
+Shipped (`SolitonTunnel.asset` / `SolitonNetwork.asset`): `InsideGrid` 0.6 / 0.6, `InsideGridSpacing` 10 / 8,
+`InsideGridSpokes` 16 / 12, `InsideGlow` 0.6 / 0.6, `InsideFog` 160 / 120, `InsideHullRadius` 8 / 8. `InsideStreak` and
+`InsideDim` are removed.
+
+### 18.2 How it draws (`MWInside` in `SolitonTunnel.shader`, `SolitonTunnelLensPass.Throat`)
+
+Fragment stage of the same full-screen pass (after transparents); no Shader Graph. No march, no extra camera.
+
+1. **C#, once a frame per camera inside a tube.** 16 rings of the tube's centreline ahead of the eye, from just ahead
+   (0.3 x the radius, so the first ring holds the whole view) to the tube's end, spaced geometrically (`RingAhead`).
+   Each is sent as its centre and radius on screen (`_MWRingC`, `RingOnScreen`), how far along the tube and how far
+   ahead it is, and the tube's frame normal there on screen (`_MWRingS`). Rings shrink with distance and slide
+   sideways where the tube bends.
+2. **Shader, per pixel.** Walk the rings: the pixel's ray meets the wall between the last ring it is inside and the
+   first it is outside. That gives where along the tube (s), how far ahead (d) and the angle round the tube (measured
+   from the tube's frame, so the grid does not turn when the camera rolls). The grid, the fog and the ripples are drawn
+   from s, d and the angle. Far lines are widened and dimmed so they melt into an even glow, not into moire.
+3. **A pixel inside every ring** looks straight out of the tube's end: the disk of light, mixed toward the scene copy
+   as the last ring grows on screen (0.08 to 0.5 screen heights). If the end ahead is a junction of a network, not a
+   mouth, it is dark.
+4. **Riders.** Up to 4 hulls whose `SolitonIsolation` place is this tube are sent as a disc on screen and a depth
+   (`_MWHull`, `HullOnScreen`). A scene pixel inside a disc AND within the sphere's depths is shown; every other scene
+   pixel is the outer world and is covered by the wall.
+5. **Crossing a mouth** the world eases into the tube over 0.25 s (`RideEaseSeconds`). Fully inside, the pass returns
+   the wall at once and works out nothing else: no wall of other tubes, no mouths.
+
+### 18.3 The cost
+
+**Not measured yet.** On 2026-11-22 the machine was saturated by other sessions' Unity work (six Unity processes, CPU at
+100 %), and a bench that overlaps another run is not a number. What can be said from the code:
+
+- Fully inside, a pixel runs one loop over 16 rings (a distance and a compare each), two `atan2`, two exponentials and
+  the grid arithmetic. The wall reads no texture. A rider's pixel or the way out's pixel reads the scene copy once.
+- Nothing else is worked out for a camera fully inside: the pass returns before the walls of other tubes and the mouths.
+- §17's ride, which this replaces, measured 0.50 ms (march variant) and 0.66 ms (march-free) per 1080p frame on the RTX
+  4070 Ti, with 6 and 4 dependent reads of the scene copy per pixel. This has none on the wall, so it should cost the
+  same or less; that is an expectation, not a measurement. Measure it with §17.3's method when the machine is free.
+
+### 18.4 What it does not do
+
+- **The wall is drawn from screen-space rings, not traced.** Between two rings the wall is interpolated, so a sharp bend
+  is drawn as 16 straight pieces; close to the eye that is smooth, far ahead it can show as a slight kink in a grid line.
+- **A rider is kept by a sphere, not by its shape.** A prism of the outer world that sits inside that sphere at that
+  moment is drawn with the hull for the frames it takes to pass (the tube runs through world prisms; the hull passes
+  through them). The hull's own transparent effects that write no depth (a flame, a glow) are not kept.
+- **What a tunnel carries** (swallowed prisms and crystals) is not drawn while you ride, unless it is beside a hull.
+- **Comfort.** `DistortionIntensity` scales the ripples and the twist. It does not bring the outer world back.
+
+### 18.5 Tuning
+
+- Too dark or empty: raise `InsideGrid`, or `InsideFog` (you see further down the tube).
+- No sense of speed: lower `InsideGridSpacing` (more rings pass per second).
+- The way out's light is too strong: lower `InsideGlow`.
+- The hull's tail or wings are cut off: raise `InsideHullRadius`. The world shows round the hull: lower it.
+
+### 18.6 Restore §17's streaks
+
+`git show 7a009af64b^:Assets/_Graphics/Materials/Graphs/SolitonTunnel.shader`, with `SolitonTunnelLensPass.cs` and
+`SolitonTunnelLook.cs` from the same parent, and `InsideStreak` / `InsideDim` back on the two assets.
+
+## 19. Bent space only: the universe wound onto the tube, no rings of light (from 2026-12-03; the inside REPLACED the same day by §20)
+
+**The inside of this section is history**: Yash found it too distorted and §20 made the ride a clear glass tube. The
+mouths without rings, the camera kept inside the tube and the tunnel's life (19.6) still hold.
+
+
+Yash, 2026-12-03, after flying it: *"I saw that from inside. It's just like an opaque tunnel. That's not good. We should
+have a realistic or space-time warping effect ... we should only watch the entire universe from inside the tunnel. We
+should not be able to see outside the tunnel. Like our camera should not go out of the tunnel itself ... the yellow rings
+on the tunnels, those are really not good. So don't keep those glowy rings in the opening. Rather, the distortion itself
+should be an indication that there is a tunnel."*
+
+This replaces §18's ride (the dark wall with a grid and a light at the way out) and removes the light drawn round a
+mouth (§16's Einstein ring, §17's forming flare). The far view at a mouth, the exit ripple and the unmarched ridden tube
+stay. It is still the one full-screen pass, and the stand-in path (`SolitonTunnelStandin.hlsl`) is kept in step.
+
+### 19.1 What you see
+
+| Where | What | Fields |
+|---|---|---|
+| Riding: the wall | The universe, wound onto the tube's inner surface. Each pixel's place on the wall (which ring, where round it) picks a point of the scene copy further out from the tube's line on screen, so the whole picture, and its mirror beyond the screen's edge, is squeezed onto the wall and crowds toward the way ahead. It is never the plain world. | `InsideWarp` |
+| Riding: the waves | Waves of bending that stand still in the tube, so they stream past as you ride, and drift slowly on their own. | `InsideStretch` (depth), `InsideWaveLength` (u), `InsideFlow` |
+| Riding: the twist | The wall's picture turns round the tube, most at the middle of its length, none at either end. | `InsideSwirl` |
+| Riding: depth | The far wall loses its light, and a faint film of the tube's tint gives the hollow a shape where the world behind it is empty. | `InsideFog`, `InsideFilm` |
+| Riding: the way out | A window at the tube's end showing the world there, crowded at its rim. It grows as you near it until it is the whole view, so leaving has no cut. No light is drawn on it. | none |
+| Riding: riders | You and anyone else in the tube stay as you are, inside a sphere round each hull. The wall never samples a rider, so no hull is smeared along it. | `InsideHullRadius` |
+| Outside: a mouth | The gravitational lens, its far view and its throat shadow. No ring of light and no flare while it forms: the bending is what shows the mouth. | `MouthLens`, `MouthFlare`, `MouthShadow`, `FarView` |
+| Outside: the wall | The clear bend, with the faint edge light, glint and glow of §16 ALONG the tube. All three now fade to nothing over the last 18% of the tube at each end (`MW_LIP_CLEAR`), so none of them circles an opening. | `Rim`, `Glint`, `Glow` |
+
+Shipped (`SolitonTunnel.asset` / `SolitonNetwork.asset`): `InsideWarp` 1 / 1, `InsideWaveLength` 45 / 36,
+`InsideFilm` 0.08 / 0.08, `InsideStretch` 0.12 / 0.1, `InsideSwirl` 0.08 / 0.06, `InsideFlow` 0.6 / 0.6,
+`InsideFog` 160 / 120, `InsideHullRadius` 8 / 8. Comfort scales the waves and the twist, and caps the drift; it does
+not undo the wrap (at Comfort 0 the wall is still the wound universe, standing still).
+
+### 19.2 How it draws (`MWInside` in `SolitonTunnel.shader`, `SolitonTunnelLensPass.Throat`)
+
+No march for the ridden tube, as before. The pass sends 16 rings of the tube ahead of the camera (`_MWRingC`: screen
+centre and radius; `_MWRingS`: distance along the tube and ahead). A pixel finds the two rings it lies between, which
+gives `lam` (0 at the eye, 1 at the way out), the ring's centre `c`, its radius, and the direction `e` from the centre.
+- The source point is `c + e' * lerp(rho, g, InsideWarp) * (1 + wave)`, where `e'` is `e` turned by
+  `InsideSwirl * sin(pi * lam)`, `rho` is the pixel's own distance from `c`, and `g` runs from `MW_WRAP` (1.6 screen
+  heights, past the edge, so the mirror shows) at the eye down to the way-out disk's radius times
+  `1 + MW_RIM_CROWD` (0.6) at the rim. `wave = InsideStretch * sin(2 pi * s / InsideWaveLength + phase)`, `s` the
+  distance along the tube, so the waves are fixed to the tube.
+- A source that falls on a rider's disc is pushed out of it.
+- Shade: the sample times `lerp(1, MW_DEEP, depth)` (0.3 at full depth), `depth` from `InsideFog`; then the film,
+  `tint * InsideFilm`, strongest in the middle distance.
+- The way-out disk samples the world, crowded toward its rim by `MW_RIM_CROWD`.
+- Riders are kept by the disc-and-depth test of §18.
+
+**Getting in and out.** The amount of the ride view (`_MWThroat.w`) is no longer a timer alone:
+`SolitonTunnelLensPass.RideAmount` is the larger of the eased inside flag and `MouthApproach`, which rises from 0 to 1
+over the last `ApproachLead` (2) mouth radii in front of a way in the camera faces. So the tube's view takes the screen
+as the camera dives at the mouth, and the camera is never shown the plain world from inside.
+
+**The camera stays in the tube** (`MeerkatSolitonExecutor`, the Meerkat's own camera code):
+- the ride camera sits on the tube's centreline behind the hull (`MeerkatSolitonMath.RideCameraAlong`), clamped to
+  the tube's length, so it cannot hang out of the way in behind a hull that has just entered, or out of the far end
+  when riding backward;
+- in a network channel the camera's offset from the centreline is held within `CameraWallShare` (0.6) of the
+  channel's radius (`KeepInsideWall`);
+- on the way in the camera still trails the hull by its follow distance, so it crosses the mouth a moment after the
+  hull does. The approach term above covers that moment.
+
+### 19.3 The cost
+
+**Not measured.** The inside is one bilinear tap of the scene copy per wall pixel plus the ring search §18 already
+did; the grid's per-pixel `fwidth` lines and the exit light are gone, and the outside lost the ring term. `fxc`
+(ps_5_0) compiles the two variants to 919 and 792 instruction slots. Expect it near §18's 0.5 ms ride. Measure it by
+§17.3's method before quoting a number. The wall is minified about two times toward the way out, so some shimmer on
+thin bright things is possible; a mip of the scene copy would fix it and has a cost, so it is not added unmeasured.
+
+### 19.4 What was removed, and how to bring it back
+
+| Removed | Was | Shipped value (tunnel / network) |
+|---|---|---|
+| `EinsteinRing` | the thin bright ring at a mouth's lens radius, in the tube's tint | 0.25 / 0.2 |
+| `FormFlare` | the ring flaring while the tube forms | 1.5 / 1 |
+| `InsideGrid` | the grid on the ridden wall | 0.6 / 0.6 |
+| `InsideGridSpacing` | the grid's ring spacing (u) | 10 / 8 |
+| `InsideGridSpokes` | the grid's lines along the tube | 16 / 12 |
+| `InsideGlow` | the light at the way out and its spill on the wall | 0.6 / 0.6 |
+| `_MWWellT`, `MWGridLine`, the ring frame normals in `SampleTube` | their plumbing | |
+
+Bring any of it back from the commit before this section: `git show 856691f927:<path>` for
+`Assets/_Graphics/Materials/Graphs/SolitonTunnel.shader`, `SolitonTunnelStandin.hlsl`,
+`Assets/_Scripts/Controller/Environment/SolitonTunnel/SolitonTunnelLensPass.cs` and `SolitonTunnelLook.cs`, and put
+the values above back on the two assets.
+
+### 19.5 Tuning
+
+- Too busy or hard on the eyes: lower `InsideStretch`, raise `InsideWaveLength`, lower `InsideSwirl`. Comfort does the
+  first and last together.
+- The wall reads as a flat picture: raise `InsideStretch` or `InsideSwirl`; lower `InsideFog` for a deeper tube.
+- The hollow has no shape over empty space: raise `InsideFilm`.
+- A mouth is hard to find from outside: raise `MouthLens` or `MouthShadow`. Do not add a light back to it.
+
+### 19.6 A tunnel's life after its maker comes out
+
+Yash, 2026-12-03: *"once created a tunnel and once we have traveled it and once we came out of it, then it should be
+destroyed after um, probably 10 seconds."* That rule was already in the game: `SolitonTunnelConfigSO.staySeconds` is 10,
+and the clock starts when the maker comes out (`MeerkatSolitonExecutor.StepRide` calls `SolitonTunnel.RiderOut`). Then
+the tube collapses (`collapseSeconds`) and is gone. Now held by `SolitonTunnelShapeMathTests`.
+
+- **New: a tunnel nobody finished riding.** If the maker never comes out of it (never entered it, or left the game
+  inside it), an open, empty tunnel starts the same clock after `unriddenSeconds` (20), so it cannot stand for ever
+  (`SolitonTunnelShapeMath.LeftUnridden`). 0 switches this off.
+- **Sentinel Mode is unchanged.** A tunnel a sentinel holds (`Held`, Garrett's kit, `MEERKAT.md` §10) stands for as
+  long as its sentinel does. That is his ability, so the 10 seconds do not apply to it.
+- Riding a tunnel a second time does not restart the clock.
+
+### 19.7 The Meerkat studio page
+
+`Docs/Studios/VesselStudio/meerkat.html` no longer has the Einstein ring (its two sliders, its drawing on the stage
+and in the look card, its field names). Its riding preview is still round 27's stretch toward the way out: the far view
+(§17), and the wound universe of this section (`InsideWarp`, `InsideWaveLength`, `InsideFilm`) are not drawn in the page
+and have no sliders there. Until a studio round adds them, tune those three in the Inspector. The published artifact was
+not rebuilt in this change.
+
+## 20. Riding: a clear glass tube, like an aquarium tunnel (from 2026-12-03, replaces §19's inside; REPLACED the same day by §21)
+
+**History.** Yash flew it the same day: *"the effect of looking outside from inside the tunnel is still awful"*. §21
+replaced it. Seen over a real game frame, its tint wash and dimming greyed the whole view except the rider's disc,
+which read as a dark circle in a grey fog.
+
+Yash flew §19 the same day: *"It's too distorted inside the tunnel, we can make it more transparent, so it dont feel
+that different, it should be like an underwater aquarium tunnel like, just a refraction of tunnel's glass surface (can
+be little more jelly like to create a aesthetic if thats better)"*. This takes back §19's wound universe and the "never
+the plain world" rule of §18 and §19: riding, you see the world through the tube's glass. Everything else in §19 stays
+(no rings of light at the mouths, the camera kept inside the tube, the tunnel's life).
+
+### 20.1 What you see
+
+| What | How | Fields (tunnel / network) |
+|---|---|---|
+| The world through the glass | Each pixel sees the world just behind where it meets the wall, shifted outward by the glass: hardly at all where the wall faces you, most where you look along it (the far wall). | `InsideRefraction` 0.12 / 0.1 (× the tube's radius on screen) |
+| Jelly | Slow ripples in the glass that stand in the tube, so they stream past, and drift a little on their own. Each brightens and dims the glass slightly, as a lens does. | `InsideStretch` 0.04 / 0.035 (depth, × the radius), `InsideWaveLength` 45 / 36 u, `InsideFlow` 0.4 / 0.4 |
+| A slight turn | The world through the glass turns a little round the tube, most half way down it. | `InsideSwirl` 0.02 / 0.015 |
+| Thick glass | Where you look along the wall the glass looks thick: it keeps 75% of the light (`MW_DEEP`) and takes the tube's tint, reached over `InsideFog`. Where the wall faces you, 30% of the tint shows (`MW_TINT_NEAR`). Both fade out over the tube's last fifth, so the way out has no edge. | `InsideFog` 300 / 240 u, `InsideFilm` 0.03 / 0.03, the config's `tintStrength` |
+| The way out | The world as it is, its rim drawn out a touch by the glass's edge (`InsideRefraction`). | |
+| Riders | As they are. Where the glass would read inside a rider's disc it reads the world unbent, so no hull is copied or smeared and nothing is dragged toward it. | `InsideHullRadius` |
+
+Comfort scales the refraction, the jelly and the turn; at 0 the glass is perfectly clear (only its tint and dimming).
+
+### 20.2 How it draws
+
+The ring search of §18 and §19 is unchanged (16 rings, no march). For the place found (ring centre `c`, its radius on
+screen `r`, `lam`, `s`, `d`), with `graze = 1 / sqrt(1 + (r / focal)^2)`:
+
+`src = c + e' * (rho + r * (InsideRefraction * graze^2 + amp * sin(phase)))`
+
+where `e'` is the direction from `c` turned by the swirl and `amp` is the jelly's depth, calmer with distance and toward
+the way out. `thick = (1 - exp(-d / InsideFog)) * graze * edge` (edge fades over `lam` 0.8 to 1) dims the sample to
+`lerp(1, 0.75, thick)` and adds the film `tint * InsideFilm * thick`. `InsideWarp` is gone; `_MWThroat2.x` is now the
+refraction. `fxc` (ps_5_0): 912 and 792 instruction slots. Cost not measured (one scene tap, as §19).
+
+### 20.3 Tuning
+
+- More jelly: raise `InsideStretch` (0.08 is clearly wobbly), lower `InsideWaveLength` for quicker ripples.
+- More glass: raise `InsideRefraction`. 0 is no glass at all.
+- Greener or clearer: `InsideFilm`, and the config's `tintStrength`. Darker far wall: lower `InsideFog`.
+
+### 20.4 Restore §19's wound universe
+
+`git show 55b63f70e5:Assets/_Graphics/Materials/Graphs/SolitonTunnel.shader`, with `SolitonTunnelLensPass.cs` and
+`SolitonTunnelLook.cs` from the same commit, and on the assets `InsideWarp: 1`, `InsideStretch` 0.12 / 0.1, `InsideFlow`
+0.6, `InsideSwirl` 0.08 / 0.06, `InsideFog` 160 / 120, `InsideFilm` 0.08.
+
+## 21. Riding: the universe through gently bent space-time (from 2026-12-03, replaces §20)
+
+Yash, 2026-12-03: *"the effect of looking outside from inside the tunnel is still awful, check our old effects, we had
+created before some cool transparent like space-time deformation, try something good looking, subtle effect, but looks
+nice"*.
+
+**What it draws on.** Of the looks Yash liked, two were transparent space-time bends: §14's calm jelly hollow (the world
+clear, nothing tinted, a slow breath, the middle of the screen held still) and §16's throat stretch (the view drawn out
+from where you head in slow log-polar waves, a slight twist). This is §16's stretch rebuilt on §18-§20's rings, so it
+follows the tube's real bends, made calmer by §14's rules: no tint, no dimming, a still middle, slow motion. The rings of
+light (§19), the camera kept inside the tube (§19.2) and the tunnel's life (§19.6) are unchanged.
+
+### 21.1 What you see
+
+| What | How | Fields (tunnel / network) |
+|---|---|---|
+| The universe | Clear. Never tinted, dimmed, covered or ringed. | none |
+| A still middle | The middle of the view does not move, out to the Ride's `SteadyCentre` (0.2 screen heights), and neither does the way ahead when a bend moves it aside. | `ride.SteadyCentre` |
+| The throat's lens | Toward the edges of the view, space is drawn a little toward the tube's line, so the world there stretches out toward you. Where the tube bends, the line bends with it. | `InsideLens` 0.07 / 0.06 (share of the way to the line, at the edges) |
+| Swells | Slow swells of bent space run out from the way ahead: prisms at the edges bow and straighten as one passes. Light gathers a few per cent where a swell squeezes space. Their speed does not follow your speed, so a fast ride is no busier. | `InsideStretch` 0.03 / 0.025 (depth), `InsideWaves` 1.2 (per e-fold of distance from the way ahead), `InsideFlow` 0.15 / s (capped by Comfort's `MaxFlowSpeed`) |
+| A slight turn | Space at the edges is turned a little round the tube's line, signed by the way you ride. | `InsideSwirl` 0.05 / 0.04 rad |
+| A colour sheen | The bent light splits a touch by colour, red bent more, blue less: a thin prismatic edge on bright things near the edges of the view. | `InsideDispersion` 0.15 / 0.12 (× the bend) |
+| The way out | As it grows on screen (its radius from 0.15 to 0.9 screen heights), space unbends, so you come out into the plain world with no edge. | none |
+| Riders | You and anyone riding with you are never bent: space is calm out to 1.6 times each rider's disc, and the rider is kept by §18's disc-and-depth test. | `InsideHullRadius` 8 |
+| Film (off) | A faint film of the tube's tint where you look along its wall far ahead, for a tube that needs a shape over empty space. | `InsideFilm` 0 (shipped), `InsideFog` 300 / 240 |
+
+Comfort's `DistortionIntensity` scales the lens, the swells, the turn and the colour split together; at 0 the ride is the
+plain world.
+
+### 21.2 How it draws (`MWInside` in `SolitonTunnel.shader`, `SolitonTunnelLensPass.Throat`)
+
+Fragment stage of the one full-screen pass, after transparents; no Shader Graph, no march, no second camera. The ring
+search of §18 is unchanged and gives, for the place the pixel's ray meets the wall, the tube's line on screen `c`, its
+radius on screen `r` and the distance ahead `d`. A pixel inside every ring takes the last ring (the way out). With
+`q = p - c`, `rho = |q|`:
+
+- `reach = smoothstep(0.5 * steady, steady + 0.45, min(rho, |p|)) * unbend * free` (`|p|` the distance from the middle of
+  the screen: still round the way ahead AND round the middle, so on a bend where the way ahead slides aside the middle
+  still does not swell; 2026-12-03 polish), where `unbend = 1 - smoothstep(0.15, 0.9, R_out)`
+  (`R_out` the way out's radius on screen: one number a frame, so no edge can show where a flaring mouth makes far rings
+  look larger than near ones, which an earlier per-pixel fade did) and `free` is 1 except within 1.6 of a rider's disc;
+- `phase = 2 pi (ln(rho) * InsideWaves - flow)`, `pull = reach * (InsideLens + InsideStretch * sin(phase))`,
+  `turn = InsideSwirl * reach`;
+- the pixel reads the scene copy at `c + rotate(q, turn) * (1 - pull)`, red at `1 + InsideDispersion` times that shift
+  and blue at `1 - InsideDispersion`, then `× (1 + 2 * InsideStretch * reach * cos(phase))`.
+
+Every read is pulled inward, toward the view's middle, so the scene copy is never read past the screen's edge. Packing:
+`_MWThroat` = (fog, waves, film, ride amount), `_MWThroat2` = (lens, colour split, pop, pop radius), `_MWThroat3` =
+(swell depth, turn, steady centre, focal length). Constants: `MW_BEND_REACH` 0.45, `MW_EXIT_FROM` 0.15, `MW_EXIT_TO` 0.9,
+`MW_HULL_CALM` 1.6. `SwirlTurn` (the ×6 on the old twist) is gone: `InsideSwirl` is in radians.
+
+### 21.3 The cost
+
+**Not measured.** Per pixel, fully inside: the 16-ring search §18-§20 already did, one `log`, one `sin`/`cos` pair for
+the swell and one for the turn, and three bilinear reads of the scene copy (one with `InsideDispersion` 0), against §20's
+one. No march. `fxc` (ps_5_0): 898 and 771 instruction slots for the two variants (§20: 912 and 792). Expect it near
+§17's measured 0.5 ms ride (RTX 4070 Ti, 1080p); measure it by §17.3's method before quoting a number. If the two extra
+reads matter on a phone, `InsideDispersion` 0 removes them; that is a look change and needs Yash's yes (CLAUDE.md,
+performance never changes the design).
+
+### 21.4 How it was judged
+
+A software render of these maths (the ring search, `RingOnScreen`, `HullOnScreen` and `MWInside`, line for line in
+numpy) over two real game frames from `README-images/` (cropped from their slanted panels), along a 220 u tunnel with
+a 3.55 u throat and 22 u mouths, side by side with §20 and the plain frame, plus a 3 s clip of a ride. It is not the
+Unity renderer: the final look, the feel in motion at speed and the comfort need a flight.
+
+### 21.5 Tuning
+
+- Too subtle: raise `InsideStretch` (0.05 is clearly wavy) or `InsideLens`. Too much: lower them, or Comfort.
+- The swells feel busy: lower `InsideFlow` or `InsideWaves`.
+- The colour edges distract: lower `InsideDispersion` (0 is none, and two fewer reads).
+- The middle moves: raise the Ride's `SteadyCentre`.
+
+### 21.6 Restore §20's aquarium glass
+
+`git show 45bc6a36cf:Assets/_Graphics/Materials/Graphs/SolitonTunnel.shader`, with
+`Assets/_Scripts/Controller/Environment/SolitonTunnel/SolitonTunnelLensPass.cs` and `SolitonTunnelLook.cs` from the same
+commit, and on the two assets `InsideRefraction` 0.12 / 0.1, `InsideStretch` 0.04 / 0.035, `InsideWaveLength` 45 / 36,
+`InsideFlow` 0.4, `InsideSwirl` 0.02 / 0.015, `InsideFilm` 0.03 (remove `InsideLens`, `InsideWaves`,
+`InsideDispersion`).
+
+## 22. The aim reticle at half alpha (2026-12-03)
+
+Yash: *"make the wireframe tunnel making marker less visible, decrease it's alpha by 50percent, it should not obstruct
+our view that much"*. A new key, `reticleAlpha` (`MeerkatSolitonConfigSO`, Miscellaneous · the reticle), multiplies
+every brightness the reticle is drawn with: at rest (`reticleIdleAlpha`), while the right stick or LT shapes it (full
+before), as it emerges, and the ghost fading while its tunnel forms (`MeerkatSolitonExecutor.TryGetReticle`). Shipped
+0.5. It is on the Vessel Studio page (`meerkat.html`: the slider, the page's own reticle and its preview) and mapped in
+`Tools/Build/studio_to_unity/meerkat.json`; `author_meerkat_assets.py` carries it. 1 restores the old brightness.

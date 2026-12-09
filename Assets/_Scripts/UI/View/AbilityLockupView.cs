@@ -1222,10 +1222,6 @@ namespace CosmicShore.UI
         }
 
         /// <summary>
-        /// Lights the CARD on a press. This is the totem's answer to the per-vessel circular glow,
-        /// which was authored to sit behind a round button and reads as a foreign shape now.
-        /// </summary>
-        /// <summary>
         /// The fleet's ONE recharge readout: a radial veil swept over the ability plate while an
         /// ability is recovering, ending in a one-shot flash the moment it comes back.
         /// <paramref name="remaining01"/> is 1 the instant the ability fires and 0 when it is ready.
@@ -1463,6 +1459,19 @@ namespace CosmicShore.UI
         }
 
         /// <summary>
+        /// Makes a NON-elemental card a hold button for an ability no input event names
+        /// (<see cref="AbilityCardPress.SetHoldTarget"/>): the Sparrow's barrel roll on a phone. Null undoes it.
+        /// </summary>
+        public void SetCoreAbilityHold(CoreAbility ability, System.Action<bool> hold)
+        {
+            if (!_coreSlots.TryGetValue(ability, out var slot) || !slot.Press) return;
+            slot.Press.SetHoldTarget(hold);
+            if (hold == null) return;
+            if (slot.AbilityPlate) slot.AbilityPlate.raycastTarget = true;
+            if (slot.ElementPlate) slot.ElementPlate.raycastTarget = true;
+        }
+
+        /// <summary>
         /// Arms the card's tap to press <paramref name="input"/>. A locked card or the passive sentinel
         /// is not pressable. A pressable card's plates take hits, so a finger anywhere on the totem counts.
         /// </summary>
@@ -1622,6 +1631,10 @@ namespace CosmicShore.UI
             return glyphSet;
         }
 
+        /// <summary>
+        /// Lights the CARD on a press. This is the totem's answer to the per-vessel circular glow,
+        /// which was authored to sit behind a round button and reads as a foreign shape now.
+        /// </summary>
         public void PlayPressFlash(Element element) => SetPressed(element, true, releaseImmediately: true);
 
         /// <summary>

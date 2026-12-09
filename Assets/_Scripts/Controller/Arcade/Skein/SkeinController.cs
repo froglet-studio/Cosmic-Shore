@@ -38,12 +38,13 @@ namespace CosmicShore.Gameplay
     /// early, on the server, before a prism is laid, is <c>Cell.ExpectedConfig</c>: the config
     /// this cell WILL choose, derived from the same intensity the server already holds.</para>
     /// </summary>
-    public class SkeinController : GateRaceController, IPlayerSpawnLine
+    public partial class SkeinController : GateRaceController
     {
         [Header("AI nose lead")]
         [Tooltip("Each AI's nose lead by hull (AIPilot.NoseLeadGain), set as it is armed. A hull with no row flies with " +
-                 "the lead off. Urchin 0: off, the lead-off Urchin was faster in the model.")]
-        [SerializeField] AINoseLeadRow[] aiNoseLead = { new AINoseLeadRow(VesselClassType.Urchin, 0.0f) };
+                 "the lead off. Urchin 1.39 at a nose rate of 14.41/s: the pair Urchin run1 trained in the real game with its " +
+                 "autopilot genes (time_ai_search.py, 2026-11-17); the lead off at the fleet nose lag before it.")]
+        [SerializeField] AINoseLeadRow[] aiNoseLead = { new AINoseLeadRow(VesselClassType.Urchin, 1.39f, noseFollow: 14.41f) };
 
         protected override AINoseLeadRow[] AINoseLeadTable => aiNoseLead;
 
@@ -79,6 +80,12 @@ namespace CosmicShore.Gameplay
 
         [Tooltip("The seek must beat this fraction of the straight flight's time to the ring.")]
         [SerializeField, Range(0.1f, 1f)] float aiSeekGain = 0.9f;
+
+        [Tooltip("The seek gain by the lobby's AI difficulty (Easy / Medium / Hard / Legendary), over the gain above; a " +
+                 "negative entry keeps it. A lower gain takes fewer rails, so the rival rides less well and flies more. Before " +
+                 "2026-11-17 every level sought rails alike and Medium raced as fast as Legendary; now I2 / I4 run Easy " +
+                 "172 / 384 s, Medium 173 / 360, Hard 162 / 343, Legendary 139 / 334 (real game, SKEIN.md section 19).")]
+        [SerializeField] SwitchbackNoseFollow aiSeekGainByDifficulty = new(0.5f, 0.5f, 0.7f, -1f);
 
         [Tooltip("Rail arc (units) a seek candidate may ride to the ring.")]
         [SerializeField, Min(50f)] float aiSeekArc = 1600f;
@@ -154,7 +161,7 @@ namespace CosmicShore.Gameplay
         /// is on the SPINE - and exist so a cell that has not resolved yet still gets a start
         /// line rather than the cell ring.</para>
         /// </summary>
-        public bool TryBuildSpawnPoses(int count, out Pose[] poses)
+        public override bool TryBuildSpawnPoses(int count, out Pose[] poses)
         {
             // The intensity is deliberately NOT consulted in the fallback: only StrandCount
             // varies per intensity and the collar is on the SPINE, whose two radii are the same
@@ -308,8 +315,9 @@ namespace CosmicShore.Gameplay
                         gate.Radius * aiSeekCaptureFraction, aiSeekArc, 2, _candidates);
                 }
                 int exclude = now < state.ReattachUntil ? state.LeftRail : -1;
+                float gain = aiSeekGainByDifficulty.For((int)gameData.AIDifficultyFor(pilot));
                 state.HasAim = SkeinRailSeek.TryPick(_candidates, _seekRails, self, gate.Position,
-                    Mathf.Max(aiSeekCruiseSpeed, status.Speed), aiSeekRideSpeed, aiSeekGain, aiSeekApproachCos,
+                    Mathf.Max(aiSeekCruiseSpeed, status.Speed), aiSeekRideSpeed, gain >= 0f ? gain : aiSeekGain, aiSeekApproachCos,
                     aiSeekAheadPrisms, exclude, out state.Aim);
             }
 
@@ -355,6 +363,7 @@ namespace CosmicShore.Gameplay
             _seekRailsTried = false;
             _candidatesRing = -1;
             _urchinAI?.Clear();
+            ClearRuins();
             base.OnNetworkDespawn();
         }
     }

@@ -1,0 +1,16 @@
+{
+  "id": "2026-11-30-your-maelstrom-one-team-rule-now-also-co-e1d539",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-11-30T23:56:01+00:00",
+  "area": "the launch panel's one-team Start rule",
+  "summary": "Your Maelstrom one-team rule now also covers Riposte: Start stays off while every seat is on one team, and pressing Start refuses it too (for both modes). The same authored line gives the reason. Every other card keeps its one-team lobbies.",
+  "why": "Four humans who never change team are all on Jade with no AI. Riposte scores only strikes on a rival team and has no clock, so that match could never end. Yash approved the fix on 2026-12-01.",
+  "branch": "Ys-bleeding-edge",
+  "lane": "arcade-screen",
+  "commit": "fde492f52",
+  "paths": [
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.OneTeamRule.cs",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.cs"
+  ]
+}

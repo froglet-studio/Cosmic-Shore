@@ -11,7 +11,7 @@ namespace CosmicShore.Gameplay
     /// before the next frame's pose, so no follow, zoom, rear view or portal math ever sees them:
     /// <list type="bullet">
     /// <item><b>G-force</b>: the camera lags the vessel's ACCELERATION (a boost pulls the hull ahead, a turn
-    /// swings it into the turn), never its speed, and never a drift (a drift only rumbles), so a
+    /// swings it into the turn), never its speed, and only a tenth of a drift's (<see cref="DriftGShare"/>), so a
     /// steady cruise sits exactly where it always did; the same G tilts the camera like the pilot's neck. A bigger
     /// hull's pilot feels less of it, and more slowly.</item>
     /// <item><b>Kicks</b>: one damped spring every one-off event nudges: a skim pushes away from the prism, a
@@ -268,7 +268,7 @@ namespace CosmicShore.Gameplay
         [Min(0.1f)]
         [SerializeField] float rumbleFrequency = 6.5f;
 
-        [Header("Drift: a rumble only; it never moves the hull on screen")]
+        [Header("Drift: a rumble; it barely moves the hull on screen")]
         [Tooltip("The slip angle (between where the hull points and where it travels) that counts as a full " +
                  "drift, degrees.")]
         [Range(1f, 90f)]
@@ -282,6 +282,12 @@ namespace CosmicShore.Gameplay
         [Tooltip("Rumble level at a full drift (0..1).")]
         [Range(0f, 1f)]
         [SerializeField] float driftRumble = 0.15f;
+
+        [Tooltip("Share of the G lag a drift keeps (0..1). A drift's grip turns momentum onto the nose the whole " +
+                 "slide, a steady sideways push that the G spring holds as a shift of the hull on screen until the " +
+                 "drift ends. 1 = the full shift, 0 = none. Garrett 2026-12-01: 10% of what it was.")]
+        [Range(0f, 1f)]
+        [SerializeField] float driftGShare = 0.1f;
 
         [Header("Breathing: always on, very slow")]
         [Tooltip("Slow drift of the view, degrees. 0 turns it off.")]
@@ -303,7 +309,7 @@ namespace CosmicShore.Gameplay
             new() { vessel = VesselClassType.Manta, gForce = 1.1f, weight = 1f },
             new() { vessel = VesselClassType.Urchin, gForce = 1f, weight = 0.9f },
             new() { vessel = VesselClassType.Sparrow, gForce = 1f, weight = 1f },
-            new() { vessel = VesselClassType.Rhino, gForce = 0.85f, weight = 0.42f },   // a third: the plough Rhino reads as triple the mass (2026-11-09, Garrett)
+            new() { vessel = VesselClassType.Rhino, gForce = 0.85f, weight = 0f, noShake = true },   // no camera shake at all (2026-11-19, Garrett)
             new() { vessel = VesselClassType.Swordfish, gForce = 0.85f, weight = 1.25f },   // the Rhino's airframe and ramp (2026-11-07 split)
             new() { vessel = VesselClassType.Grizzly, gForce = 0.85f, weight = 1.25f },
             new() { vessel = VesselClassType.Serpent, gForce = 0.9f, weight = 1.1f },
@@ -318,6 +324,12 @@ namespace CosmicShore.Gameplay
             public VesselClassType vessel;
             [Min(0f)] public float gForce;
             [Min(0f)] public float weight;
+
+            [Tooltip("No camera shake for this hull at all: no trauma, no rumble (skims, drifts), no hit, shot or " +
+                     "pickup kicks, and the older per-ability CustomCameraController.Shake calls are ignored while " +
+                     "the camera follows it. The G-force lag and the breathing stay (they are motion, not shake). " +
+                     "The Rhino, 2026-11-19 (Garrett: \"the rhino needs all camera shake removed\").")]
+            public bool noShake;
         }
 
         public bool Enabled => feelEnabled;
@@ -380,6 +392,7 @@ namespace CosmicShore.Gameplay
         public float DriftFullSlipDegrees => Mathf.Clamp(driftFullSlipDegrees, 1f, 90f);
         public float DriftFullSpeed => Mathf.Max(0.01f, driftFullSpeed);
         public float DriftRumble => Mathf.Clamp01(driftRumble);
+        public float DriftGShare => Mathf.Clamp01(driftGShare);
 
         public float BreathAngle => Mathf.Max(0f, breathAngle);
         public float BreathFrequency => Mathf.Max(0.01f, breathFrequency);
@@ -403,8 +416,19 @@ namespace CosmicShore.Gameplay
             if (vessels != null)
                 for (int i = 0; i < vessels.Length; i++)
                     if (vessels[i].vessel == vessel)
-                        return (Mathf.Max(0f, vessels[i].gForce), Mathf.Max(0f, vessels[i].weight));
+                        return (Mathf.Max(0f, vessels[i].gForce), vessels[i].noShake ? 0f : Mathf.Max(0f, vessels[i].weight));
             return (1f, 1f);
+        }
+
+        /// <summary>True when <paramref name="vessel"/>'s row turns every camera shake off
+        /// (<see cref="VesselFeel.noShake"/>): no trauma, rumble or kicks, and no legacy Shake calls.</summary>
+        public bool NoShakeFor(VesselClassType vessel)
+        {
+            if (vessels != null)
+                for (int i = 0; i < vessels.Length; i++)
+                    if (vessels[i].vessel == vessel)
+                        return vessels[i].noShake;
+            return false;
         }
 
         /// <summary>

@@ -17,7 +17,7 @@ namespace CosmicShore.Gameplay
     [RequireComponent(typeof(PrismScaleAnimator))]
     [RequireComponent(typeof(PrismTeamManager))]
     [RequireComponent(typeof(PrismStateManager))]
-    public class Prism : MonoBehaviour
+    public partial class Prism : MonoBehaviour
     {
         protected const string DEFAULT_PLAYER_NAME = "DefaultPlayer";
 
@@ -305,6 +305,7 @@ namespace CosmicShore.Gameplay
         /// is why scale alone can never prove a prism is on screen.
         /// </summary>
         public bool IsCreationComplete { get; private set; }
+        bool _parkedDead; // dead and deactivated (OnDisable re-armed it for its pool); Restore blooms it back
 
         /// <summary>Hook for a one-shot creation stamp that needs the FINAL transform and a
         /// live companion entity. Called once from the creation coroutine's completion, right
@@ -958,6 +959,12 @@ namespace CosmicShore.Gameplay
             PaintedPrey.Forget(this);  // nor a prior life's paint (every creature preferred it)
 
             PlayerName = playerName;
+            BooksOwner = playerName;
+            _shieldBreaker = null;
+            // The start of THIS life (it was stamped once, in Awake: the self-trail grace and every per-life ledger
+            // read a reused prism's first life). PrismPoolReuseTests.
+            if (prismProperties != null) prismProperties.TimeCreated = Time.time;
+            _parkedDead = false;
             blockCollider.enabled = false;
             SetRenderVisible(false);
             IsCreationComplete = false; // this life is invisible until CreateBlockCoroutine finishes
@@ -1005,7 +1012,7 @@ namespace CosmicShore.Gameplay
             _armourWear = 0f;             // pool reuse: the next life's armour is whole
             DestroyedAt = 0f;             // pool reuse: recycled corpses come back (PrismRecycler); no stale death time
             RecyclesWhenDestroyed = false; // pool reuse: each life opts in to recycling itself
-            _destroyedByGunfire = false;  // pool reuse: clear stale gunfire-kill flag
+            _destroyedByGunfire = false; StrikeListener = null; // pool reuse: no stale gunfire flag, no hull (Prism.Strikes.cs)
             // Pool reuse: a prism whose scale window was widened for an AUTHORED size
             // (AdmitTargetScale) must not carry that ceiling into its next life.
             scaleAnimator?.RestoreAuthoredScaleWindow();
@@ -1040,7 +1047,10 @@ namespace CosmicShore.Gameplay
             _lastSuperShieldJiggleTime = float.NegativeInfinity;
             _lodCulled = false; // pool reuse: Initialize owns the collider again
             _carried = false;   // (and no parcel holds a pooled prism)
+            _sealed = false;    // (nor a Soliton Tunnel)
             CachedVolume = 0f;  // stale from the previous life; reseeded at CreateBlock
+            BookedShieldVolume = 0f; // the shell volume the books hold for this prism (VolumeLedger)
+            _bookedShellSuper = false;
             IsSmallest = false;
             IsLargest = false;
 
@@ -1363,13 +1373,6 @@ namespace CosmicShore.Gameplay
         public bool RecyclesWhenDestroyed { get; set; }
 
         /// <summary>
-        /// Finish THIS life's creation now: skip the spawn wait and the per-frame completion budget, and run
-        /// exactly the completion the coroutine would have run (visibility, collider, growth stamp, created
-        /// event, spatial registration). For an OWNER that needs the prism real in the frame it asked - a swarm
-        /// member materialised to take a hit a weapon has already landed (Docs/SWARM_FAUNA.md §16.2). The caller
-        /// owns the budget: every call is one full completion. No-op once complete, destroyed, or never started.
-        /// </summary>
-        /// <summary>
         /// Abandon this life's pending creation (spawn wait or the creation queue): the prism stays invisible,
         /// collider-off and unregistered until it is released or re-initialised. For mass leaving the world
         /// before it ever showed (a retiring world's suction). No-op once complete.
@@ -1382,6 +1385,13 @@ namespace CosmicShore.Gameplay
             _creationQueued = false;   // its queue entry is dropped when the drain reaches it
         }
 
+        /// <summary>
+        /// Finish THIS life's creation now: skip the spawn wait and the per-frame completion budget, and run
+        /// exactly the completion the coroutine would have run (visibility, collider, growth stamp, created
+        /// event, spatial registration). For an OWNER that needs the prism real in the frame it asked - a swarm
+        /// member materialised to take a hit a weapon has already landed (Docs/SWARM_FAUNA.md §16.2). The caller
+        /// owns the budget: every call is one full completion. No-op once complete, destroyed, or never started.
+        /// </summary>
         public void CompleteCreationImmediately()
         {
             if (destroyed || IsCreationComplete || (_creationRoutine == null && !_creationQueued)) return;
@@ -1433,6 +1443,8 @@ namespace CosmicShore.Gameplay
                 {
                     OwnName = PlayerName,
                     Volume = createdVolume,
+                    Position = transform.position,
+                    HasPosition = true,
                 });
             }
 
@@ -1537,6 +1549,26 @@ namespace CosmicShore.Gameplay
         /// <summary>True while a payload parcel holds this prism (<see cref="SetCarried"/>).</summary>
         public bool IsCarried => _carried;
 
+        bool _sealed;
+
+        /// <summary>
+        /// This prism is inside a Soliton Tunnel, in another dimension until it comes out (<see cref="SolitonIsolation"/>;
+        /// Yash, 2026-11-20: "anything inside a wormhole won't interact with anything outside the hole"). Its collider is
+        /// held off as a carried parcel's is (<see cref="SetCarried"/>), and nothing damages, consumes, gnaws, vanishes or
+        /// steals it: <see cref="Damage"/> is the funnel every damage source passes, so the one gate there covers rounds,
+        /// blasts, blades, rams, burns and sweeps. It keeps its mass and its place in the spatial index. Whoever seals it
+        /// (<c>MeerkatSwallow</c>) lets it out; a pooled prism is never sealed.
+        /// </summary>
+        public void SetSealed(bool on)
+        {
+            if (_sealed == on) return;
+            _sealed = on;
+            SetCarried(on);
+        }
+
+        /// <summary>True while a Soliton Tunnel carries this prism (<see cref="SetSealed"/>).</summary>
+        public bool IsSealed => _sealed;
+
         /// <summary>True while this prism's collider is enabled (LOD telemetry).</summary>
         public bool ColliderEnabled => blockCollider && blockCollider.enabled;
 
@@ -1568,6 +1600,7 @@ namespace CosmicShore.Gameplay
         /// compute cost moves from O(all prisms)/recompute to O(growing)/frame.
         /// </summary>
         internal float CachedVolume { get; private set; }
+
 
         /// <summary>
         /// Recompute <see cref="CachedVolume"/> from the live transform. Mirrors
@@ -1728,13 +1761,19 @@ namespace CosmicShore.Gameplay
             {
                 _onTrailBlockDestroyedEventChannel.Raise(new PrismStats
                 {
-                    OwnName = PlayerName,
+                    OwnName = BooksOwner ?? PlayerName,
                     Volume = prismProperties.volume,
                     AttackerName = attackerPlayerName,
                     OwnDomain = Domain,
                     DestroyedByGunfire = _destroyedByGunfire,
+                    ShieldVolume = BookedShieldVolume,
+                    WasSuperShielded = prismProperties.IsSuperShielded,
+                    Position = transform.position,
+                    HasPosition = true,
                 });
             }
+            BookedShieldVolume = 0f; // destroyed with the prism; a Restore books its shell again
+            _bookedShellSuper = false;
 
             _lastDestructionScale = destructionScale;
 
@@ -1865,12 +1904,13 @@ namespace CosmicShore.Gameplay
                            float debrisSpeedLimit = 0f, bool byGunfire = false)
         {
             if (destroyed) return;
+            if (_sealed) return;   // inside a Soliton Tunnel: nothing in the world reaches it (SetSealed)
             // A SILENCED attacker's hit on anything but their own domain's mass deflects
             // (VesselSilence, Docs/ElementalAbilitySystem/SILENCE.md): the weapon still connects and
             // the prism still answers with the deflection wobble, so the shot reads as blocked rather
             // than as a miss - and nothing about the prism changes. Every damage source funnels here
-            // (rounds, blasts, blades, flails, rams, sweeps), which is why the gate is here.
-            if (DeflectsSilenced(playerName, impactVector.magnitude)) return;
+            // (rounds, blasts, blades, flails, rams, sweeps), which is why the gate is here. StruckOnHull: Prism.Strikes.cs.
+            if (DeflectsSilenced(playerName, impactVector.magnitude) || StruckOnHull(impactVector, playerName, byCreature, devastate, debrisSpeedLimit)) return;
             // Super-shielded prisms are invulnerable to Damage itself. A source that may
             // break them (the Rhino energy sword, arena teardowns) must call
             // DeactivateShields() first, then Damage(devastate: true) — the sanctioned
@@ -1884,7 +1924,7 @@ namespace CosmicShore.Gameplay
             // off looks exactly like mass coming apart, because it is the same effect
             // (Docs/PRISM_ANIMATION.md §4.8.1).
             if (prismProperties.IsShielded && !devastate)
-                DeactivateShields(impactVector, debrisSpeedLimit);
+                BreakShieldsBy(playerName, impactVector, debrisSpeedLimit);
             else
             {
                 _destroyedByCreature = byCreature;
@@ -1952,7 +1992,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public void Vanish(string playerName)
         {
-            if (destroyed) return;
+            if (destroyed || _sealed) return;
             if (DeflectsSilenced(playerName, 0f)) return;
             SetupDestruction(Domain, playerName, devastate: true);
         }
@@ -1981,7 +2021,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public bool GnawArmour(float bite)
         {
-            if (destroyed || bite <= 0f) return false;
+            if (destroyed || _sealed || bite <= 0f) return false;
             var props = prismProperties;
             if (props is not { IsShielded: true } && props is not { IsSuperShielded: true }) return false;
             _armourWear += bite;
@@ -2019,7 +2059,7 @@ namespace CosmicShore.Gameplay
             // A consume carries no impact vector — only the suction sink — so the deflection
             // is stamped at the floor magnitude rather than derived from a direction that
             // describes where the mass was being pulled, not how hard it was struck.
-            if (destroyed) return;
+            if (destroyed || _sealed) return;
             if (DeflectsSilenced(playerName, 0f)) return;
             if (AbsorbSuperShieldHit(0f)) return;
             // Impact-less on purpose, for the same reason the deflection above is stamped
@@ -2166,6 +2206,7 @@ namespace CosmicShore.Gameplay
         {
             // A silenced pilot steals no prism (VesselSilence) - the steal deflects like a hit.
             if (DeflectsSilenced(playerName, 0f)) return;
+            if (_sealed) return;   // inside a Soliton Tunnel (SetSealed): its carrier steals before it seals
             teamManager.Steal(playerName, domain, superSteal);
         }
 
@@ -2199,6 +2240,7 @@ namespace CosmicShore.Gameplay
                 playerName = DEFAULT_PLAYER_NAME;
 
             PlayerName = playerName;
+            BooksOwner = playerName;
             ownerID    = playerName;
 
             prismProperties.position = transform.position;
@@ -2216,6 +2258,8 @@ namespace CosmicShore.Gameplay
             {
                 OwnName = PlayerName,
                 Volume     = prismProperties.volume,
+                Position = transform.position,
+                HasPosition = true,
             });
         }
 
@@ -2226,9 +2270,11 @@ namespace CosmicShore.Gameplay
             {
                 _onTrailBlockRestoredEventChannel.Raise(new PrismStats
                 {
-                    OwnName = PlayerName,
+                    OwnName = BooksOwner ?? PlayerName,
                     Volume = prismProperties.volume,
                     AttackerName = prismProperties.prism.PlayerName,
+                    Position = transform.position,
+                    HasPosition = true,
                 });
 
                 // Re-enter the spatial index: batch AOE damage, growth occupancy,
@@ -2261,6 +2307,7 @@ namespace CosmicShore.Gameplay
                 // SetupDestruction turned the scale animator off; a restored prism grows again
                 // like any live one (an Urchin's ride restores then grows) and blooms back in
                 // from zero on the clock at the size it died at (Docs/PRISM_ANIMATION.md §3.3).
+                if (_parkedDead) { _parkedDead = false; IsCreationComplete = true; scaleAnimator?.BeginGrowthAnimation(resetToZero: true); }
                 if (scaleAnimator) scaleAnimator.RearmAfterRestore();
 
                 // Restored mass weighs again — re-seed the cache (destroyed=false now).
@@ -2331,6 +2378,17 @@ namespace CosmicShore.Gameplay
             // batch flush applies it this frame at LateUpdate, before rendering.
             if (PrismRenderService.IsHandleUsable(in RenderHandle))
                 PrismRenderService.QueueVisible(in RenderHandle, false);
+
+            // A DEAD prism going back to its pool (every path ends in SetActive(false)) is re-armed BEFORE its next
+            // owner states its size ahead of Initialize: SetTargetScale is a no-op on the animator SetupDestruction
+            // switched off, so a recycled prism came back at the size it died at (a Dolphin flying straight laid 55 u
+            // drift bars; PrismPoolReuseTests). Creation goes back to incomplete so the next life blooms as a fresh one.
+            if (destroyed)
+            {
+                _parkedDead = true;
+                IsCreationComplete = false;
+                scaleAnimator?.RearmForPoolReuse();
+            }
         }
 
         private void OnDestroy()

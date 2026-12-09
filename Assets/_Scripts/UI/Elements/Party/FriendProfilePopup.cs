@@ -44,7 +44,7 @@ namespace CosmicShore.UI
 
         [Header("Card")]
         [SerializeField] Image avatar;
-        [Tooltip("The octagon round the avatar: the pilot's domain colour, Space when it is not known.")]
+        [Tooltip("Legacy: the octagon round the avatar, retired for the avatar's own round border (Rev 127 D). Hidden.")]
         [SerializeField] Image ring;
         [SerializeField] TMP_Text nameText;
         [SerializeField] CanvasGroup friendTag;
@@ -90,6 +90,18 @@ namespace CosmicShore.UI
         [SerializeField] string spectateWord = "Spectate";
         [SerializeField] string inviteWord = "Invite";
         [SerializeField] string invitedWord = "Invited";
+
+        [Header("Rev 172 A: the row's verb first (Docs/MENU_REDESIGN_B.md section 267)")]
+        [Tooltip("The card leads with the verb the pilot's row shows - Invite for a pilot alone in the menu, else Join or " +
+                 "Spectate - in the primary slot, and puts the other choice in the secondary slot under it. Off: Join and " +
+                 "Invite stay where they are authored.")]
+        [SerializeField] bool rowVerbFirst;
+        [Tooltip("The primary action slot (anchored position and size in the card).")]
+        [SerializeField] Vector2 primaryPosition;
+        [SerializeField] Vector2 primarySize;
+        [Tooltip("The secondary action slot, under the primary.")]
+        [SerializeField] Vector2 secondaryPosition;
+        [SerializeField] Vector2 secondarySize;
 
         [Header("Timing")]
         [Tooltip("Seconds the pointer rests on an avatar before the card opens.")]
@@ -408,7 +420,15 @@ namespace CosmicShore.UI
                 avatar.sprite = p.Avatar;
                 avatar.enabled = p.Avatar;
             }
-            if (ring) ring.color = p.DomainColour ?? UITheme.Resolve(theme, UIColorToken.NeutralLightest);
+            // Rev 127 D (Docs/MENU_REDESIGN_B.md section 217): the avatar is round, ringed and glowing in the pilot's
+            // domain colour; the quiet ring while it is not known.
+            if (ring) ring.enabled = false;
+            var border = AvatarRippleBorder.EnsureFor(avatar);
+            if (border != null)
+            {
+                if (p.DomainColour is { } domainColour) border.Show(domainColour);
+                else border.ShowUnknown();
+            }
             if (nameText) nameText.text = p.DisplayName ?? string.Empty;
             KitVisibility.SetShown(friendTag, IsFriend(p.PlayerId));
 
@@ -424,10 +444,18 @@ namespace CosmicShore.UI
             if (gameValue) gameValue.SetText(inMatch ? p.MatchName : string.Empty);
 
             bool spectate = p.Join is OnlineInfoEntry.JoinMode.Spectate or OnlineInfoEntry.JoinMode.SpectateDisabled;
+            bool invitePrimary = InviteLeads(rowVerbFirst, p.Status, p.CanInvite || p.InvitePending);
+            if (rowVerbFirst)
+            {
+                PlaceSlot(joinGroup, !invitePrimary);
+                PlaceSlot(inviteGroup, invitePrimary);
+                if (inviteButton) inviteButton.Variant = invitePrimary ? KitButtonVariant.Cta : KitButtonVariant.Default;
+            }
             KitVisibility.SetShown(joinGroup, p.Join != OnlineInfoEntry.JoinMode.Hidden);
             if (joinButton)
             {
-                joinButton.Variant = spectate ? KitButtonVariant.Default : KitButtonVariant.Play;   // joining is the call to action; watching is neutral
+                // Joining is the call to action, watching is neutral; a Join under the row's Invite is the second choice.
+                joinButton.Variant = spectate || invitePrimary ? KitButtonVariant.Default : KitButtonVariant.Play;
                 joinButton.interactable = p.Join is OnlineInfoEntry.JoinMode.Join or OnlineInfoEntry.JoinMode.Spectate;
             }
             if (joinLabel) joinLabel.SetText(spectate ? spectateWord : joinWord);
@@ -437,6 +465,20 @@ namespace CosmicShore.UI
             if (inviteLabel) inviteLabel.SetText(p.InvitePending ? invitedWord : inviteWord);
 
             RepaintSafetyRows(p.PlayerId);
+        }
+
+        /// <summary>
+        /// Whether the card's primary slot holds Invite (the row's one verb for a pilot alone in the menu) rather than
+        /// Join or Spectate. Pure, so it is tested without a card.
+        /// </summary>
+        internal static bool InviteLeads(bool rowVerbFirst, OnlineInfoEntry.Status status, bool inviteShown) =>
+            rowVerbFirst && inviteShown && status == OnlineInfoEntry.Status.Online;
+
+        void PlaceSlot(CanvasGroup slot, bool primary)
+        {
+            if (!slot || !(slot.transform is RectTransform rect)) return;
+            rect.anchoredPosition = primary ? primaryPosition : secondaryPosition;
+            rect.sizeDelta = primary ? primarySize : secondarySize;
         }
 
         string StateWord(OnlineInfoEntry.Status status) => status switch

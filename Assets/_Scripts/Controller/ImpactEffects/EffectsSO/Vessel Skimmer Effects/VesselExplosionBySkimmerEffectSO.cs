@@ -75,8 +75,9 @@ namespace CosmicShore.Gameplay
                 !UnityLiveness.Alive(impacteeVessel.VesselStatus.Player))
                 return;
 
-            // Only trigger if the skimmer's vessel is faster than the impactor
-            if (impacteeVessel.VesselStatus.Speed <= impactorVessel.VesselStatus.Speed)
+            // Only trigger if the skimmer's vessel is faster than the impactor (the same question, on the same
+            // speeds, as the petal theft this point is one event with)
+            if (!VesselCombatHitBySkimmerEffectSO.IsFaster(impacteeVessel.VesselStatus, impactorVessel.VesselStatus))
                 return;
 
             // Joust points are scored only by overtaking an opponent. Overtaking a
@@ -95,6 +96,11 @@ namespace CosmicShore.Gameplay
             // ...and a SILENCED jouster scores nothing, for the same reason: CombatHitDrain.TryAdmit
             // refuses their overtake's steal (VesselSilence), so the joust point goes with it.
             if (VesselSilence.IsSilenced(impacteeVessel.VesselStatus))
+                return;
+
+            // ...and a contact too SLOW to be a joust is not one (the Squirrel's minimum joust speed, its Charge): its
+            // steal is refused by the same rule, so the joust point and the blast go with it.
+            if (!ContactAdmission.AdmittedBySiblings(impactee, impacteeVessel.VesselStatus, impactorVessel.VesselStatus))
                 return;
 
             var impacteeVesselImpactor = impacteeVessel.Transform.GetComponent<VesselImpactor>();
