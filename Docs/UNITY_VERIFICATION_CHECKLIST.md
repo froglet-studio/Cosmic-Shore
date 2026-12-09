@@ -30322,3 +30322,23 @@ changed files. Needs a party of at least two machines; three for every squad.
 - [ ] End board: podium cards; people named on their rows (you, friends, people of other squads); "N aboard" per card.
 - [ ] Other voyages in a party: still one Ark domain for everyone (the host's pick), votes still work.
 
+
+## The Lamplighter at Lastlight (2026-12-08, claude/project-thread-8nt104)
+
+Not run in Unity. Reference compile (`Tools/Build/unity_refcompile`): no error in the changed files. The new EditMode
+tests `VoyageLamplighterTests` were not run (the reference compile does not build tests).
+
+- [ ] EditMode `VoyageLamplighterTests`, `CrewMoraleTests`, `VoyageArchetypesTests`: all pass.
+- [ ] Voyages quay: ONE card "The Lamplighter at Lastlight" (not two). Open it: under the map, "What will you do?" and two
+  paths, Mend her (lit) and Strip her. Press Strip her: the giver (Cass Morrow), kind (Piracy), pay and difficulty (5)
+  change; press Mend her: back to Merrin Tal, Salvage, difficulty 3. The crew's mood list under the rewards shows who
+  each path moves.
+- [ ] With PR #2657 (archive) merged too: the card still shows beside the Gullbone Cup.
+- [ ] Mend her: at Lastlight she lies dark with about 60% of her hull gone, and her hold's crystals float around her.
+  Collect some, fly to her: they bank, her plates grow back, and each element that fills is called. All four full: she
+  relights and sails off; the end board says "The Lamplighter relit", with pay and the crew's mood line.
+- [ ] Strip her: break her plates; at her break line her hold bursts and her Lamp floats out. Take it to your Ark: "LAMP
+  BANKED", the end board has the Lamp tile, and the Lamp (artifact.aegis) is in the hold when you dock.
+- [ ] Let her clock run out on either path: "THE DARK TOOK HER", she sinks, the board says lost, nobody's mood moves by it.
+- [ ] After a won Strip, a merchant pilot loses about 4 morale (more if seated and reluctant) and a pirate gains; a pilot
+  it brings to 0 leaves at the dock (never the captain).

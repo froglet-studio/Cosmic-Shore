@@ -488,6 +488,12 @@ namespace CosmicShore.Data
         public string Line;
         /// <summary>The rival crew a Bounty voyage hunts (<see cref="RivalCrew.Id"/>), or empty.</summary>
         public string Rival;
+        /// <summary>The other path of the same lore (Frogma Rev 180 A, The Lamplighter at Lastlight): one card on the
+        /// quay, and the briefing picks which of the two sails. Empty for a voyage with one path.</summary>
+        public string Fork;
+        /// <summary>A fork's button words ("Mend her") and what that path means, under it.</summary>
+        public string Path;
+        public string PathLine;
     }
 
     /// <summary>What an outcome writes into the galaxy's news and state (VOYAGES.md §6.3, DEPTH.md §2): the chain.</summary>

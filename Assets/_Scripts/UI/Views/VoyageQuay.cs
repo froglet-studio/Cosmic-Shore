@@ -408,13 +408,15 @@ namespace CosmicShore.UI
                     {
                         if (into.Count >= MaxCards || info == null || placed.Contains(info.Type)) continue;
                         int pick = FirstOfType(offers, info.Type, into, sailing);
-                        if (pick < 0) continue;
+                        // A fork's second path is its first path's card (Frogma Rev 180 A): it never takes a card of its own.
+                        if (pick < 0 || VoyageBoard.Offer.IsForkSecond(offers, pick)) continue;
                         into.Add(pick);
                         placed.Add(info.Type);
                     }
             }
             for (int i = 0; i < offers.Count && into.Count < MaxCards; i++)
-                if (offers[i] != null && !offers[i].Locked && !into.Contains(i)) into.Add(i);
+                if (offers[i] != null && !offers[i].Locked && !into.Contains(i) && !VoyageBoard.Offer.IsForkSecond(offers, i))
+                    into.Add(i);
         }
 
         static readonly bool[] Passes = { true, false };
