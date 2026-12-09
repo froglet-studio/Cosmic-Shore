@@ -43,7 +43,7 @@ import author_primitive_meshes as PM  # noqa: E402  (the Unity Mesh .asset write
 
 PRIMITIVES = ("shard_burst", "swept_volume", "shard_shell")
 SHAPES = ("triangle", "square", "rhombus", "pentagon", "kite")
-MIXED_ORDER = ("triangle", "pentagon", "rhombus", "square")   # Omni: the four plates in turn
+MIXED_ORDER = ("triangle", "pentagon", "rhombus", "kite")   # Omni: the four element plates in turn (Space is the dart)
 EASES_IN = ("eased", "born_inside_owner")   # born inside its owner's volume: nothing to pop in
 EASES_OUT = ("dither", "eased", "taper")
 RING_PRIMITIVES = ("ring", "arc", "bar")
