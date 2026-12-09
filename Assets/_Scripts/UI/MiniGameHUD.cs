@@ -949,6 +949,8 @@ namespace CosmicShore.UI
                         preGameCinematic.OnCinematicFinished += OnDone;
                         try
                         {
+                            // Every pilot's title card, lined up at the intro's end (Frogma Rev 186).
+                            preGameCinematic.SetLineup(LineupCards(), ResolveDomainColor);
                             // The mode's own intro (a random one from its arena family); the orbit
                             // when the mode has none. Docs/IntroCameras/README.md.
                             preGameCinematic.Play(cinematicLookAtCenter, playerTarget, gameData.GameMode,
@@ -974,6 +976,34 @@ namespace CosmicShore.UI
             {
                 // cancelled - nothing to do
             }
+        }
+
+        readonly List<TitleCardData> _lineupCards = new();
+
+        /// <summary>
+        /// One title card per pilot in the match, for the intro's line-up (Frogma Rev 186 "Match intro",
+        /// Docs/MENU_REDESIGN_B.md section 268.11). A pilot's own card (their picks, replicated by the titles
+        /// foundation) when it has arrived; otherwise a plain card from their callsign, team and vessel. AI pilots
+        /// always get a plain card. The team is always this match's, and You is this machine's pilot.
+        /// </summary>
+        private List<TitleCardData> LineupCards()
+        {
+            _lineupCards.Clear();
+            var players = gameData != null ? gameData.Players : null;
+            if (players == null) return _lineupCards;
+            for (int i = 0, n = players.Count; i < n; i++)
+            {
+                var p = players[i];
+                if (p == null) continue;
+                bool ai = p.IsInitializedAsAI;
+                if (ai || !p.TryGetTitleCard(out var card))
+                    card = TitleCardData.Plain(p.Name, p.Domain, p.Vessel?.VesselStatus?.VesselType ?? default);
+                card.Domain = p.Domain;
+                card.IsYou = !ai && p.IsLocalPilot;
+                card.IsAI = ai;
+                _lineupCards.Add(card);
+            }
+            return _lineupCards;
         }
 
         // The local pilot's domain colour, for the intro's lower third.
