@@ -5,8 +5,10 @@ namespace CosmicShore.ScriptableObjects
 {
     /// <summary>
     /// Payload for one periodic fauna spawn-cycle tick (a "wave") - raised by the
-    /// cell's life spawner every fixed BaseFaunaSpawnTime period, per fauna species
-    /// loop. Carries the wave's spawn color and whether that color is a genuine
+    /// cell's life spawner every fixed BaseFaunaSpawnTime period: once per fauna
+    /// species loop by RandomLifeSpawner, or once for every species together by the
+    /// opt-in scored wave clock (SpawnProfileSO.UseScoredWaveClock). Carries the
+    /// wave's spawn color and whether that color is a genuine
     /// NUCLEUS claim (node control read from environment volume inside the nucleus)
     /// rather than a fallback spawn color, so scoring systems (Brood Rush) can award
     /// the wave to the controlling team without re-deriving cell state.
@@ -20,7 +22,10 @@ namespace CosmicShore.ScriptableObjects
         /// <summary>The wave's spawn color (the cell's controlling domain at tick time).</summary>
         public Domains Domain;
 
-        /// <summary>Fauna actually spawned this tick (0 when the population is at cap or prey-gated).</summary>
+        /// <summary>
+        /// The scored wave clock sends the fauna actually born this tick; RandomLifeSpawner sends
+        /// how many it set out to spawn. Either can be 0 (at cap or prey-gated, for example).
+        /// </summary>
         public int SpawnedCount;
 
         /// <summary>
