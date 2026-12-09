@@ -406,6 +406,7 @@ def write_html(out: Path, html_dir: Path):
         model = loop_atlas.assemble()
         (html_dir / "vessels.html").write_text(vessel_rework.render_page(model), encoding="utf-8")
         vessel_rework.copy_icons(vessel_rework.page_data(model), html_dir)
+        vessel_rework.bundle_icons(html_dir)
     except Exception as e:  # noqa: BLE001  the switcher still works without it
         print(f"vessels.html not written: {e}")
     if code.exists() and not (html_dir / "code").exists():

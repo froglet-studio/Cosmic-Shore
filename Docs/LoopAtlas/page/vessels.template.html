@@ -360,7 +360,8 @@ function render() {
 // the workbench's own: where they disagree, the cell says so. An icon opens its asset card on the atlas, where it is
 // inspected where it is used and changed (propose, plan, enact).
 const ASSET_URL = id => 'index.html#assets/' + encodeURIComponent(id);
-function iconImg(path, size) { return path ? `<img class="ic" src="icons/${esc(path.replace(/^Assets\//, ''))}" width="${size}" height="${size}" alt="" title="${esc(path)}">` : ''; }
+let ICONS = null; fetch('icons.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { ICONS = j; if (S.v && !S.edit) render(); });
+function iconImg(path, size) { const k = 'icons/' + String(path || '').replace(/^Assets\//, ''); return path ? `<img class="ic" src="${esc((ICONS && ICONS[k]) || (ICONS ? k : ''))}" width="${size}" height="${size}" alt="" title="${esc(path)}">` : ''; }
 function iconCell(row) {
   const ic = row && row.icon; if (!ic) return '<span class="locked">LOCKED: no icon</span>';
   const paths = ic.sprite ? [ic.sprite] : ic.parts || []; if (!paths.length) return '<span class="locked">LOCKED: no icon</span>';

@@ -393,6 +393,17 @@ def copy_icons(data: dict, html_dir: Path, repo: Path = REPO) -> int:
     return n
 
 
+def bundle_icons(html_dir: Path) -> int:
+    """icons.json beside the page: {"icons/<path>": data URL} for every picture under icons/, so the pictures publish
+    as one file (an artifact publish takes at most 256 files a call)."""
+    import base64
+    root, out = html_dir / "icons", {}
+    for f in sorted(root.rglob("*.png")) if root.exists() else []:
+        out["icons/" + str(f.relative_to(root)).replace("\\", "/")] = "data:image/png;base64," + base64.b64encode(f.read_bytes()).decode()
+    (html_dir / "icons.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+    return len(out)
+
+
 def page_data(model: dict, repo: Path = REPO) -> dict:
     sp = spec()
     maps = _ability_maps(repo)
@@ -486,7 +497,7 @@ def main(argv=None) -> int:
         return 0
     a.html.mkdir(parents=True, exist_ok=True)
     (a.html / "vessels.html").write_text(render_page(model), encoding="utf-8")
-    print(f"copied {copy_icons(page_data(model), a.html)} icons into {a.html / 'icons'}")
+    print(f"copied {copy_icons(page_data(model), a.html)} icons into {a.html / 'icons'}; icons.json holds {bundle_icons(a.html)}")
     print(f"wrote {a.html / 'vessels.html'}")
     return 0
 
