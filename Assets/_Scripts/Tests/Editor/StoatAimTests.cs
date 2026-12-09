@@ -70,6 +70,56 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void FeelPass_ASmallTiltIsASmallBend_AndFullTiltStillReachesTheMost()
+        {
+            // Yash, 2026-12-10, after flying the aimed hole: "very uncontrollable, all the time its getting over aimed".
+            // The shipped feel numbers (StoatSlingConfig.asset): dead zone 0.2, curve 1.5, 40 u at the rim, the whole turn
+            // only at full tilt, a tapped hole 0.3 of the trigger's range.
+            const float dead = 0.2f, curve = 1.5f, side = 40f, fullTilt = 1f, tap = 0.3f;
+            Assert.AreEqual(Vector2.zero, StoatSlingMath.AimTarget(new Vector2(0.19f, 0f), dead, curve), "a resting thumb aims nothing");
+            Assert.AreEqual(1f, StoatSlingMath.AimTarget(Vector2.right, dead, curve).x, 1e-5f, "full tilt is still the rim");
+            Assert.AreEqual(Mathf.Pow(0.5f, 1.5f), StoatSlingMath.AimTarget(new Vector2(0.6f, 0f), dead, curve).x, 1e-5f,
+                "half way past the dead zone is 35% of the way out");
+            Assert.AreEqual(StoatSlingMath.AimTarget(new Vector2(0.3f, -0.5f), dead), StoatSlingMath.AimTarget(new Vector2(0.3f, -0.5f), dead, 1f),
+                "curve 1 is the plain stick");
+            // It only ever grows with the tilt, and never jumps (the dead zone's edge included).
+            float last = 0f;
+            for (float x = 0f; x <= 1f; x += 0.002f)
+            {
+                float here = StoatSlingMath.AimTarget(new Vector2(x, 0f), dead, curve).x;
+                Assert.GreaterOrEqual(here, last - 1e-6f, $"the reticle went back at stick {x}");
+                Assert.LessOrEqual(here - last, 0.005f, $"a jump at stick {x}");
+                last = here;
+            }
+
+            // The bend a TAPPED hole gives at a raw stick tilt, degrees: the trigger's turn x how far off straight it was aimed.
+            float Bend(float raw, float deadZone, float power, float sideMax, float full, float squeeze)
+            {
+                var offset = StoatSlingMath.AimOffset(StoatSlingMath.AimTarget(new Vector2(raw, 0f), deadZone, power), Vector3.right, Vector3.up,
+                    Ahead, sideMax, 1f);
+                return StoatSlingMath.SwingTriggerDegrees(squeeze, 15f, 180f) * (1f - StoatSlingMath.AimStraight(offset, sideMax, 1f, full));
+            }
+            Assert.AreEqual(0f, Bend(0f, dead, curve, side, fullTilt, tap), 1e-4f, "hands off: straight on");
+            Assert.AreEqual(64.5f, Bend(1f, dead, curve, side, fullTilt, tap), 1e-3f, "full tilt, a tap");
+            Assert.AreEqual(180f, Bend(1f, dead, curve, side, fullTilt, 1f), 1e-3f, "full tilt and the trigger all the way: still the full turn");
+            // Before (dead zone 0.15, no curve, 60 u, the whole turn from half tilt, a tap 0.5): 0.3 of the stick was
+            // already 34 degrees, half of it 80, three quarters 97.5. Now 3, 15 and 37.
+            foreach (float raw in new[] { 0.3f, 0.5f, 0.75f })
+            {
+                float before = Bend(raw, 0.15f, 1f, 60f, 0.5f, 0.5f), now = Bend(raw, dead, curve, side, fullTilt, tap);
+                Assert.Less(now, before / 2f, $"stick {raw}: {now:F1} against {before:F1} degrees");
+            }
+            Assert.Less(Bend(0.5f, dead, curve, side, fullTilt, tap), 16f, "half the stick is a gentle bend");
+
+            var asset = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
+            foreach (var row in new[] { "aimDeadZone: 0.2\n", "aimCurve: 1.5\n", "aimSideMax: 40\n", "aimBendFullTilt: 1\n", "placedSqueeze: 0.3\n" })
+                StringAssert.Contains("  " + row, asset);
+            // The pace: a laid hole flies the hull at x1.6 and a swing at x2.53 of a 42 u/s cruise (x1.86 and x3.13 of 48 before).
+            StringAssert.Contains("  catchWarpShare: 0.8\n", asset);
+            StringAssert.Contains("  DefaultThrottleScaler: 42\n", Read("Assets/_Prefabs/Spacevessels/Stoat.prefab"));
+        }
+
+        [Test]
         public void AimEase_FollowsTheStick_ReturnsToRest_TheSameAtAnyFrameRate()
         {
             Assert.AreEqual(Vector2.right, StoatSlingMath.AimEase(Vector2.zero, Vector2.right, 0.02f, 0f), "0 seconds: at once");
@@ -92,12 +142,12 @@ namespace CosmicShore.Tests
         public void TheReticle_IsPosition_NotRate_AndATouchHoldKeepsItsPlaceForTheLift()
         {
             string exec = Read(Exec);
-            StringAssert.Contains("var target = StoatSlingMath.AimTarget(input.RightNormalizedJoystickPosition, config.AimDeadZone);", exec);
+            StringAssert.Contains("var target = StoatSlingMath.AimTarget(input.RightNormalizedJoystickPosition, config.AimDeadZone, config.AimCurve);", exec);
             StringAssert.Contains("atRest ? config.AimReturnSeconds : config.AimEaseSeconds", exec);
             StringAssert.Contains("if (!(atRest && _hold.Holding && _hold.OnLift))", exec, "the lift that places the hole does not recentre it first");
             StringAssert.DoesNotContain("AimStep", exec, "the rate reticle is back");
             string asset = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            StringAssert.Contains("  aimEaseSeconds: 0.08\n", asset);
+            StringAssert.Contains("  aimEaseSeconds: 0.12\n", asset);
             StringAssert.Contains("  aimReturnSeconds: 0.15\n", asset);
             StringAssert.DoesNotContain("aimRate", asset);
         }
@@ -282,7 +332,7 @@ namespace CosmicShore.Tests
             StringAssert.Contains("Straight = _status.AutoPilotEnabled ? 0f : AimStraight()", exec, "a person's hole bends by the tilt; an AI's keeps its trained turn");
             StringAssert.Contains("StoatSlingMath.AimStraight(_aimLocal, config.AimSideMax, config.AimReach(_status), config.AimBendFullTilt)", exec,
                 "read from the published offset, so every peer agrees");
-            StringAssert.Contains("  aimBendFullTilt: 0.5\n", Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset"));
+            StringAssert.Contains("  aimBendFullTilt: 1\n", Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset"));
         }
 
         // ------------------------------------------------------------------ every peer lays the same hole

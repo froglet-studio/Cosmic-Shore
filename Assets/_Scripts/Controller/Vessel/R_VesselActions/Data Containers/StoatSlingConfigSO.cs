@@ -135,6 +135,11 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("Below this the right stick is at rest: the reticle goes back to its rest place.")]
         [SerializeField, Range(0f, 0.6f)] float aimDeadZone = 0.15f;
 
+        [Tooltip("The right stick's response curve (Yash, 2026-12-10: \"all the time its getting over aimed\"): the tilt " +
+                 "past the dead zone is raised to this power, so a small tilt moves the reticle (and bends the path) less " +
+                 "and full tilt still reaches aimSideMax. 1 = in proportion; 1.5 = half tilt is 35% of the way out; 2 = 25%.")]
+        [SerializeField, Range(1f, 3f)] float aimCurve = 1f;
+
         [Tooltip("The bend follows the tilt (Yash, 2026-12-10: \"only bend path when the thumbstick is tilted\"). With the " +
                  "right stick at rest the hole is on the nose line and turns you 0 degrees: you fly through it and are thrown " +
                  "straight on. The turn grows in proportion to the tilt and reaches the trigger's whole turn at this share of " +
@@ -320,6 +325,7 @@ namespace CosmicShore.ScriptableObjects
         public float AimEaseSeconds => Mathf.Max(0f, aimEaseSeconds);
         public float AimReturnSeconds => Mathf.Max(0f, aimReturnSeconds);
         public float AimDeadZone => Mathf.Clamp(aimDeadZone, 0f, 0.6f);
+        public float AimCurve => Mathf.Clamp(aimCurve, 1f, 3f);
         public float AimBendFullTilt => Mathf.Clamp(aimBendFullTilt, 0.05f, 1f);
         public StoatSlingMath.AimFrame AimFrame => aimFrame;
         public float PlacedSqueeze => Mathf.Clamp01(placedSqueeze);

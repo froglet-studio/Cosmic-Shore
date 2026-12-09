@@ -878,7 +878,7 @@ namespace CosmicShore.Gameplay
             }
             if (IsLocalHumanPilot && input != null)
             {
-                var target = StoatSlingMath.AimTarget(input.RightNormalizedJoystickPosition, config.AimDeadZone);
+                var target = StoatSlingMath.AimTarget(input.RightNormalizedJoystickPosition, config.AimDeadZone, config.AimCurve);
                 bool atRest = target == Vector2.zero;
                 // A touch hold that places on its lift keeps the reticle where the drag left it: the lift itself centres
                 // the stick, and the hole belongs where the thumb was.
