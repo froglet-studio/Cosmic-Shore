@@ -450,6 +450,25 @@ namespace CosmicShore.UI
             ScheduleSave();
         }
 
+        /// <summary>
+        /// Saves the title card's picks (Profile > Customize): banner, badges, theme and trackers, capped at three
+        /// badges and three trackers. A copy is kept, so the caller's draft stays its own.
+        /// </summary>
+        public void SetTitleDisplay(ProfileDisplay display)
+        {
+            if (CurrentProfile?.Identity == null || display == null)
+                return;
+
+            var copy = display.Clone();
+            if (copy.Badges.Count > ProfileDisplay.MaxBadges)
+                copy.Badges.RemoveRange(ProfileDisplay.MaxBadges, copy.Badges.Count - ProfileDisplay.MaxBadges);
+            if (copy.Trackers.Count > ProfileDisplay.MaxTrackers)
+                copy.Trackers.RemoveRange(ProfileDisplay.MaxTrackers, copy.Trackers.Count - ProfileDisplay.MaxTrackers);
+            CurrentProfile.Identity.Display = copy;
+            OnProfileChanged?.Invoke(CurrentProfile);
+            ScheduleSave();
+        }
+
         /// <summary>A bought Hangar level (<c>HangarUpgradeStore</c>), 0 when none. Vessel and element are the enums' values.</summary>
         public int GetHangarUpgradeLevel(int vessel, int element)
         {

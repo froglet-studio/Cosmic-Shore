@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 188 Home - Home chip: your title on the main menu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.h1{font-family:'Aldrich',sans-serif;font-size:36px;color:#E6E9FF;margin:0}
+.p{font-family:'Aldrich',sans-serif;font-size:17px;line-height:1.5;color:#C3C8EE;margin:0}
+.abs{position:absolute}
+.shot{position:absolute;border:1px solid #1E2560;background:#00010A;object-fit:contain;display:block}
+.cap{position:absolute;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#747BAD}
+.list{margin:0;padding-left:22px}
+.list li{font-family:'Aldrich',sans-serif;font-size:16px;line-height:1.5;color:#C3C8EE;margin-bottom:6px}
+.pr{color:#00D4FF;text-decoration:none;border-bottom:1px solid #00D4FF55}
+.rule{position:absolute;left:64px;right:64px;height:1px;background:#1E2560}
+.tile{position:absolute;width:560px;height:330px;border:1px solid #1E2560;background:#000318}
+.tile img{position:absolute;left:0;top:0;width:560px;height:250px;object-fit:cover;object-position:left top;display:block}
+.tile .t{position:absolute;left:16px;top:262px;font-family:'Aldrich',sans-serif;font-size:19px;color:#E6E9FF}
+.tile .s{position:absolute;left:16px;top:294px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;color:#747BAD}
+table.k{border-collapse:collapse;width:100%}
+table.k td,table.k th{font-family:'Aldrich',sans-serif;font-size:16px;color:#C3C8EE;text-align:left;padding:10px 14px;border-bottom:1px solid #1E2560;vertical-align:top}
+table.k th{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; position: relative; overflow: hidden; background: #00041F; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<span class="lab abs" style="left:64px;top:44px">Rev 188 · built · Home</span>
+<h1 class="h1 abs" style="left:64px;top:68px">Home chip: your title on the main menu</h1>
+<p class="p abs" style="left:64px;top:122px"><a class="pr" href="https://github.com/froglet-studio/Cosmic-Shore/pull/2703" target="_blank" rel="noopener">PR #2703</a> &#183; branch claude/project-thread-nz5byv &#183; not merged &#183; not run in Unity · board Rev 187 A</p>
+<img class="shot" src="/_blob/cc873465927c518f4fadd771d0a8b8ae" alt="Rev 187 A board beside the built Home chip" style="left:210px;top:170px;width:1500px;height:547px">
+<div class="abs" style="left:64px;top:760px;width:860px"><span class="lab">What was built</span><ul class="list" style="margin-top:10px"><li>The 600 x 112 chip on the title card frame: name and Online, then a row of four rarity pips, the rarity, a chevron and your banner title.</li><li>The title row opens your Profile; it will open Customize once that tab lands.</li><li>A player with no title keeps today&#x27;s plain chip.</li></ul></div>
+<div class="abs" style="left:990px;top:760px;width:866px"><span class="lab">What differs from the board</span><ul class="list" style="margin-top:10px"><li>A chevron where the board had a pencil: the icon set has no pencil.</li><li>No small family icon before the pips: titles have no glyphs yet.</li><li>Offline simulation drawn from the screen generator&#x27;s numbers, not a Unity render.</li></ul></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
