@@ -11,8 +11,8 @@ namespace CosmicShore.Gameplay
     /// <summary>
     /// The Stoat's SLINGSHOT is the SWING (<c>R_VesselActions/STOAT_DIPOLE.md</c> §1b "The swing"): a small BLACK HOLE, no
     /// white hole, no orbit. Since 2026-12-09 (Yash, <c>Docs/Stoat/CONTROLS_PLAN.md</c>) the pilot AIMS it: the left stick
-    /// flies the hull one-thumbed, the RIGHT STICK moves a wireframe reticle across a plane ahead of the nose (at a rate; it
-    /// stays where it is left), and the RIGHT TRIGGER places the hole where the reticle is. Pass beside it and it SWINGS you
+    /// flies the hull one-thumbed, the RIGHT STICK's position is a wireframe reticle's place on a plane ahead of the nose (let go
+    /// and it returns to rest), and the RIGHT TRIGGER places the hole where the reticle is. Pass beside it and it SWINGS you
     /// toward itself (ω = v / d, capped; from level with it, so the hole is the centre of the turn) until you have turned the
     /// angle the trigger asks (<see cref="StoatSlingMath.SwingTriggerDegrees"/>, read every frame while it is held; a hole
     /// let go of before it catches turns you <see cref="StoatSlingConfigSO.PlacedSqueeze"/>), then lets you go on that
@@ -834,8 +834,9 @@ namespace CosmicShore.Gameplay
             Vector3.up, config.AimAhead, config.AimSideMax, config.AimMinSide, config.AimReach(_status));
 
         /// <summary>
-        /// One frame of the aim. The person flying this hull here moves the reticle with the right stick, at a rate, in the
-        /// camera's frame (<see cref="StoatSlingMath.AimStep"/>, <see cref="StoatSlingMath.AimOffset"/>); an autopilot aims in
+        /// One frame of the aim. The right stick's POSITION is the reticle's place, in the camera's frame, for the person
+        /// flying this hull here; let go and it eases back to rest
+        /// (<see cref="StoatSlingMath.AimTarget"/>, <see cref="StoatSlingMath.AimEase"/>, <see cref="StoatSlingMath.AimOffset"/>); an autopilot aims in
         /// <see cref="AutopilotSwing"/>. The owner publishes the result (and whether a touch hold places on its lift) on
         /// <see cref="R_VesselActionHandler.NetStoatDipoleSink"/>; every other peer reads it there, so each lays the hole
         /// where the owner aimed.
@@ -855,8 +856,13 @@ namespace CosmicShore.Gameplay
             }
             if (IsLocalHumanPilot && input != null)
             {
-                _aim = StoatSlingMath.AimStep(_aim, input.RightNormalizedJoystickPosition, config.AimDeadZone, config.AimRate, Time.deltaTime);
-                _aimSide = StoatSlingMath.AimSide(_aim, _aimSide);
+                var target = StoatSlingMath.AimTarget(input.RightNormalizedJoystickPosition, config.AimDeadZone);
+                bool atRest = target == Vector2.zero;
+                // A touch hold that places on its lift keeps the reticle where the drag left it: the lift itself centres
+                // the stick, and the hole belongs where the thumb was.
+                if (!(atRest && _hold.Holding && _hold.OnLift))
+                    _aim = StoatSlingMath.AimEase(_aim, target, Time.deltaTime, atRest ? config.AimReturnSeconds : config.AimEaseSeconds);
+                _aimSide = StoatSlingMath.AimSide(target, _aimSide);
                 Vector3 right = Vector3.right, up = Vector3.up;
                 var view = config.AimFrame == StoatSlingMath.AimFrame.Camera ? Camera.main : null;
                 if (view)

@@ -125,11 +125,14 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("Space's reach (orbitReach) also scales the three distances above: more Space, the reticle ranges further.")]
         [SerializeField] bool aimScalesWithReach = true;
 
-        [Tooltip("RATE (Yash, 2026-12-10): the right stick at full push moves the reticle this many plane-widths a second " +
-                 "(1 = from the centre to the edge in a second). Let go and it stays where it is.")]
-        [SerializeField, Range(0.2f, 6f)] float aimRate = 1.6f;
+        [Tooltip("POSITION (Yash, 2026-12-10): the right stick's position is the reticle's place. Seconds the reticle takes " +
+                 "to follow the stick while it is pushed, so a twitch does not throw it. 0 = at once.")]
+        [SerializeField, Range(0f, 0.5f)] float aimEaseSeconds = 0.08f;
 
-        [Tooltip("Below this the right stick does not move the reticle.")]
+        [Tooltip("Seconds the reticle takes to go back to rest once the right stick is let go.")]
+        [SerializeField, Range(0f, 1f)] float aimReturnSeconds = 0.15f;
+
+        [Tooltip("Below this the right stick is at rest: the reticle goes back to its rest place.")]
         [SerializeField, Range(0f, 0.6f)] float aimDeadZone = 0.15f;
 
         [Tooltip("Camera: up on the stick is up on the screen, even while the hull banks. Hull: the hull's own right and up.")]
@@ -308,7 +311,8 @@ namespace CosmicShore.ScriptableObjects
         public float AimAhead => Mathf.Clamp(aimAhead, 0f, 300f);
         public float AimSideMax => Mathf.Clamp(Mathf.Max(aimSideMax, aimMinSide), 5f, 200f);
         public float AimMinSide => Mathf.Clamp(aimMinSide, 5f, 150f);
-        public float AimRate => Mathf.Clamp(aimRate, 0.2f, 6f);
+        public float AimEaseSeconds => Mathf.Max(0f, aimEaseSeconds);
+        public float AimReturnSeconds => Mathf.Max(0f, aimReturnSeconds);
         public float AimDeadZone => Mathf.Clamp(aimDeadZone, 0f, 0.6f);
         public StoatSlingMath.AimFrame AimFrame => aimFrame;
         public float PlacedSqueeze => Mathf.Clamp01(placedSqueeze);

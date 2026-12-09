@@ -25,7 +25,7 @@ hold; §1b is still the swing's section number.
 
 **2026-12-10, the placed hole (`Docs/Stoat/CONTROLS_PLAN.md`):** the hole is laid at a reticle the right stick moves,
 by RT alone; the left stick flies; LT is free. The full input table is in `STOAT.md` §1, "The placed hole"; the swing
-described below is unchanged, only where its hole is laid and what lays it. `StoatSlingMath.AimStep` / `AimOffset` /
+described below is unchanged, only where its hole is laid and what lays it. `StoatSlingMath.AimTarget` / `AimEase` / `AimOffset` /
 `AimWorld` / `AiAim` / `OppositeSides` / `HolePassed` are the new pure parts.
 
 Yash, 2026-11-11: *"change it to a black hole only as before, then make the slingshot angle dynamic based on our

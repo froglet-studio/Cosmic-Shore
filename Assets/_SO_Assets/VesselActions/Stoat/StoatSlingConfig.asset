@@ -47,7 +47,8 @@ MonoBehaviour:
   aimSideMax: 60
   aimMinSide: 20
   aimScalesWithReach: 1
-  aimRate: 1.6
+  aimEaseSeconds: 0.08
+  aimReturnSeconds: 0.15
   aimDeadZone: 0.15
   aimFrame: 0
   placedSqueeze: 0.5

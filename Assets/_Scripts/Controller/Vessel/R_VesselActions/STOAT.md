@@ -49,7 +49,7 @@ fling, the warp, the pair's maths, the strokes) is unchanged; only WHERE a hole 
 | Input | What happens |
 |---|---|
 | **Left stick** | flies the hull, one thumb: pitch, yaw and bank, at full throttle (`StoatVesselTransformer`: the base vector flight on the Stoat's warp clock, only the stick it reads changed) |
-| **Right stick** | moves the hole RETICLE at a rate (`aimRate` 1.6 a second, `aimDeadZone` 0.15) across a plane `aimAhead` 100 u ahead, out to `aimSideMax` 60 u, never closer to the nose line than `aimMinSide` 20 u, all × Space; it STAYS where it is left. Read in the camera's frame (`aimFrame`): up on the stick is up on the screen |
+| **Right stick** | its POSITION is the hole RETICLE's place (eased `aimEaseSeconds` 0.08 s; `aimDeadZone` 0.15) on a plane `aimAhead` 100 u ahead, out to `aimSideMax` 60 u, never closer to the nose line than `aimMinSide` 20 u, all × Space; let go and it returns to rest in `aimReturnSeconds` 0.15 s (the last side pushed, 20 u off the nose). Read in the camera's frame (`aimFrame`): up on the stick is up on the screen |
 | **RT press** (`InputEvents.RightStickAction`, 1) | places a black hole at the reticle; it lives its full `swingSeconds` 4 s whether RT is held or not |
 | fly past it | it swings you: a hole not held turns `placedSqueeze` 0.5 (97.5°); hold RT and the squeeze picks the angle as before |
 | **RT release** | mid-swing, and only if the swing was caught during this hold: lets you go at once. A tap never throws |
