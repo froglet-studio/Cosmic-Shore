@@ -198,6 +198,29 @@ def plate(w=760, h=210, rar=None, with_badges=True):
     return shell(w, h, rar, inner, g)
 
 
+def plate_small(w=600, h=112, rar=None):
+    """A at today's chip size (Shombith, 2026-12-09: "A but this is too big the original size it had was nice"):
+    the chip's own 600 x 112, on the card's face and rarity border; the badges stay on the card itself."""
+    p, t, f, g = me()
+    rar = t["rar"] if rar is None else rar
+    av, pad, right_w = 76, 24, 150
+    col_x = pad + av + 22
+    tw = w - col_x - right_w - 16
+    face = C.FACE(w, h * 3, rar, g, f)
+    scrim = '<div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(0,1,10,.35) 0,rgba(0,1,10,.12) 45%,rgba(0,1,10,.55) 100%)"></div>'
+    inner = (f'<div class="abs" style="left:0;top:{-h}px;width:{w}px;height:{h * 3}px">{face}</div>' + scrim
+             + f'<div class="abs" style="left:{pad}px;top:{(h - av) // 2}px">{avatar(av, p["dom"])}</div>'
+             + f'<div class="abs" style="left:{col_x}px;top:16px;width:{tw}px">'
+             + f'<div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:24px;line-height:1">{esc(ME)}</span>{status()}</div>'
+             + f'<button type="button" aria-label="Change your title and card" style="margin-top:10px;border:0;padding:0;background:none;cursor:pointer;display:block;text-align:left;width:{tw}px;color:#E6E9FF">'
+             + f'<span style="display:flex;gap:6px;align-items:center">{icon(t["icon"], 14, g)}<span class="lab" style="font-size:10px;display:flex;gap:5px;align-items:center;color:#B9C0EE">{pips(rar, 5, 3)}{RAR[rar]}</span>'
+             + f'<span style="margin-left:auto">{gl("edit", 13, "#B9C0EE")}</span></span>'
+             + f'<span style="display:block;margin-top:3px;{tstyle(t["fam"], C.fit(t["name"], t["fam"], tw, 26))};white-space:nowrap">{esc(t["name"])}</span></button></div>'
+             + f'<div class="abs" style="right:{right_w}px;top:28px;width:1px;height:56px;background:rgba(230,233,255,.16)"></div>'
+             + f'<div class="abs" style="right:20px;top:0;bottom:0;display:flex;align-items:center">{crystals(22)}</div>')
+    return shell(w, h, rar, inner, g, 200)
+
+
 def ribbon(w=600, h=74, rar=None):
     """C: the card's title band, hanging under today's chip."""
     p, t, f, g = me()
@@ -222,7 +245,7 @@ def today_chip(w=600, h=112, title_line=False):
 
 
 def corner_a():
-    return at(CHIP_X, CHIP_Y, plate()) + up_next(CHIP_X, CHIP_Y + 210 + 44)
+    return at(CHIP_X, CHIP_Y, plate_small()) + up_next(CHIP_X, CHIP_Y + 112 + 36)
 
 
 def corner_b():
@@ -264,7 +287,7 @@ def corner_d():
 
 # ------------------------------------------------------------------------------------------------ boards
 OPTS = {
-    "A": ("Title plate (recommended)", corner_a,
+    "A": ("Title plate (picked, at today's chip size)", corner_a,
           "The chip becomes a wide plate on the card's own face and rarity border: avatar, name, the banner title in its type, badges and crystals."),
     "B": ("Mini card", corner_b,
           "The whole card, small and upright, in the corner; a slim chip beside it keeps the avatar, Online and crystals."),
@@ -286,21 +309,21 @@ def compare():
     b.append(txt(72, 72, "The top-left corner only, at the size it is drawn on each board. Kestrel's banner title is drawn at each rarity under A.", 17, "#B9C0EE", 1500))
     b.append(lab(72, 130, "Today (section 21.1)", "#E6E9FF", 14))
     b.append(at(72, 160, today_chip()))
-    b.append(lab(72, 300, "A Title plate (recommended), at the four rarities", "#E6E9FF", 14))
+    b.append(lab(72, 300, "A Title plate (picked), at today's chip size, at the four rarities", "#E6E9FF", 14))
     for r in range(4):
-        x, y = 100 + (r % 2) * 580, 372 + (r // 2) * 214
+        x, y = 90 + (r % 2) * 640, 380 + (r // 2) * 200
         b.append(lab(x, y - 40, RAR[r], "#8D95C8", 12))
-        b.append(at(x, y, plate(520, 144, rar=r, with_badges=True)))
-    cx = 1260
+        b.append(at(x, y, plate_small(rar=r)))
+    cx = 1380
     b.append(lab(cx, 130, "C Ribbon, at rest and unfolded", "#E6E9FF", 14))
-    b.append(at(cx, 160, f'<div style="transform:scale(.66);transform-origin:0 0">{today_chip()}<div style="height:14px"></div>{ribbon()}</div>'))
-    b.append(at(cx + 20, 360, C.card_a(ME, 240, 389)))
-    b.append(lab(cx + 300, 370, "Pressing the ribbon unfolds the full card in place; pressing again, or anywhere else, folds it.", "#8D95C8", 12, "width:300px;line-height:1.6;text-transform:none;letter-spacing:.04em"))
-    b.append(lab(cx + 300, 500, "In every option the avatar and name open Profile, the lamp asks to go offline, and the title or Change opens Profile &gt; Customize.", "#8D95C8", 12, "width:300px;line-height:1.6;text-transform:none;letter-spacing:.04em"))
+    b.append(at(cx, 160, f'<div style="transform:scale(.6);transform-origin:0 0">{today_chip()}<div style="height:14px"></div>{ribbon()}</div>'))
+    b.append(at(cx + 20, 330, C.card_a(ME, 200, 324)))
+    b.append(lab(cx + 250, 340, "Pressing the ribbon unfolds the full card in place; pressing again, or anywhere else, folds it.", "#8D95C8", 12, "width:270px;line-height:1.6;text-transform:none;letter-spacing:.04em"))
+    b.append(lab(cx + 250, 480, "In every option the avatar and name open Profile, the lamp asks to go offline, and the title or Change opens Profile &gt; Customize.", "#8D95C8", 12, "width:270px;line-height:1.6;text-transform:none;letter-spacing:.04em"))
     b.append(lab(72, 830, "Notes", "#E6E9FF", 14))
     notes = ["Asked: &#8220;rework the profile card in the main menu home the top left to add the title cards there as another way&#8221;.",
              "Every option draws the finished card (A Standard, Nocturne rarity, Depth ground) and keeps the rest of Home as built.",
-             "A is recommended: it keeps the corner a chip (Up next stays docked under it), shows the title at a size you can read across the room, and its face and border tell the rarity.",
+             "A picked (Shombith, 2026-12-09: &#8220;A but this is too big the original size it had was nice&#8221;): redrawn at today's 600 x 112; the badges stay on the card itself.",
              "B and D show the whole card, pilot art and trackers included, at the cost of the corner's space; C keeps today's chip and adds the least."]
     b.append(at(72, 858, "".join(f'<p class="bd" style="margin:0 0 6px;font-size:15px;width:1760px">{n}</p>' for n in notes)))
     write(f"R{R}Compare.dc.html", f"Rev {R} - Compare: today's chip, A at four rarities, C at rest and unfolded, and notes", "".join(b))

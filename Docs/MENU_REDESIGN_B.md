@@ -11886,7 +11886,7 @@ screen, built on the layouts recommended on Rev 175-179:
   with its trigger: Welcome to Cosmic Shore, Training complete, First win, On a roll (5 matches in one session), New
   ladder step, Unbroken. What each one gives is a placeholder until Shombith names it.
 
-## 269. Rev 187 mockups: the Home pilot chip shows your title card, four ways (2026-12-09, awaiting a pick)
+## 269. Rev 187 mockups: the Home pilot chip shows your title card, four ways (2026-12-09; A picked at today's size)
 
 **Asked** (Shombith, 2026-12-09): "we also need to rework the profile card in the main menu home the top left to add
 the title cards there as another way".
@@ -11921,3 +11921,9 @@ the details) and `TitleLineView` (the one-line banner title) are the components 
 `PlayerDataService.OnProfileChanged` and `TitleDataService.Changed`. A needs a landscape layout of the card's face and
 border (a `TitleCardView` mode, or the face and border with `TitleLineView` over it); B and D use `TitleCardView` as it
 is; C uses `TitleLineView` on a strip and `TitleCardView` for the unfolded card.
+
+**Picked (Shombith, 2026-12-09)**: "A but this is too big the original size it had was nice". R187A and R187Compare were
+redrawn in place (a change to the record, on his word): the plate is today's chip size, 600 x 112, on the card's face and
+rarity border, with the avatar (76, its ring and lamp), name and Online, the rarity pips over the banner title on one line
+in its family's type (the title is the button into Profile > Customize, with a pencil), the divider and crystals. The two
+badges stay on the card itself; Up next docks under the chip as today.
