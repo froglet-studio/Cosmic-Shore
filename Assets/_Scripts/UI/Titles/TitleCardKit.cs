@@ -44,7 +44,9 @@ namespace CosmicShore.UI
             var go = new GameObject(name, typeof(RectTransform));
             go.layer = parent.gameObject.layer;
             go.transform.SetParent(parent, false);
-            var c = go.AddComponent<T>();
+            // A RectTransform (or anything the new object already carries) is fetched, not added: AddComponent
+            // returns null for a second transform, which left the card's root null (TitleCardView.Show threw).
+            var c = go.TryGetComponent(out T existing) ? existing : go.AddComponent<T>();
             if (c is Graphic g) g.raycastTarget = false;
             return c;
         }
