@@ -932,12 +932,13 @@ namespace CosmicShore.Gameplay
             if (!IsCreditableVolume(volume)) return;
             if (!PassesHitReportGuard(ref volume)) return;
 
-            StatsManager.CreditPrismSteal(RoundStats, volume, gameData ? gameData.VolumeLedger : null);
+            // The legacy counters only: the volume books took this steal from the server's own field (StatsManager.BookSteal).
+            StatsManager.CreditPrismSteal(RoundStats, volume);
 
             var victim = victimName.ToString();
             if (string.IsNullOrEmpty(victim) || gameData == null) return;
             if (gameData.TryGetRoundStats(victim, out IRoundStats victimStats))
-                StatsManager.DebitPrismSteal(victimStats, volume, gameData.VolumeLedger, -1f, RoundStats);
+                StatsManager.DebitPrismSteal(victimStats, volume);
         }
 
         /// <summary>

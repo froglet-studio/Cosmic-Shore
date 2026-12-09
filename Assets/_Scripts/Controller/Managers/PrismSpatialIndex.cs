@@ -664,6 +664,14 @@ namespace CosmicShore.Gameplay
 
                 if (cd.EnvMass == 0) continue; // fauna bodies: volume-only mass
 
+                // A team's super-shielded prism: it holds the nucleus claim like any mass, and nothing else.
+                if (cd.EnvMass == PrismSpatialIndex.EnvMassClaimOnly)
+                {
+                    if (NucleusRadiusSqr > 0f && math.distancesq(s.Position, Centre) <= NucleusRadiusSqr)
+                        Results[PrismSpatialIndex.CellNucleusEnvVolumeBySlot + slot] += v;
+                    continue;
+                }
+
                 Results[PrismSpatialIndex.CellEnvVolumeBySlot + slot] += v;
                 Results[PrismSpatialIndex.CellEnvVolumeTotal] += v;
 
@@ -1849,10 +1857,26 @@ namespace CosmicShore.Gameplay
             if (index < 0 || index >= _highWaterMark) return;
             var cd = _cellData[index];
             cd.CellId = cellId;
-            cd.EnvMass = environmentMass ? (byte)1 : (byte)0;
+            cd.EnvMass = environmentMass ? EnvMassFull
+                : IsClaimingSuperShield(_prisms[index], domain) ? EnvMassClaimOnly : (byte)0;
             cd.DomainSlot = DomainToSlot(domain);
             _cellData[index] = cd;
         }
+
+        /// <summary><see cref="PrismCellData.EnvMass"/>: environment mass (targeting, prey, control).</summary>
+        public const byte EnvMassFull = 1;
+
+        /// <summary>
+        /// <see cref="PrismCellData.EnvMass"/>: a TEAM's super-shielded prism. It stays volume-only everywhere but the
+        /// nucleus claim (Garrett, 2026-12-09: super-shielded mass inside the nucleus counts toward control), so it still
+        /// steers no creature and feeds no prey signal, and neutral super-shielded structure (an arena's lining, Blue)
+        /// still claims nothing.
+        /// </summary>
+        public const byte EnvMassClaimOnly = 2;
+
+        static bool IsClaimingSuperShield(Prism prism, Domains domain) =>
+            domain != Domains.Blue && prism && prism.prismProperties is { IsSuperShielded: true }
+            && !(prism is HealthPrism body && body.ResolveOwnerFauna() != null);
 
         /// <summary>
         /// Releases slot <paramref name="index"/> from <paramref name="cellId"/>'s
