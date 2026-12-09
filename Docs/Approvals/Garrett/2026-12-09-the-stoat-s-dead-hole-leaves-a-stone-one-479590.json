@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-09-the-stoat-s-dead-hole-leaves-a-stone-one-479590",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-09T16:50:04+00:00",
+  "area": "the arena balance (net control of space), the element economy and the black hole system",
+  "summary": "The Stoat's dead hole leaves a stone: one prism of its domain, x1.5 to x6.5 a trail prism by its Mass petals, shielded; at Mass 5 (Neutron Star, replacing Armoured Wake) super-shielded, so it is held volume no rival shot, hole or thief removes. The hole's feed (10 rival or neutral prisms = 1 Mass petal, the 2026-12-04 entry) lands with it. BlackHole gains OwnerDomain and RivalCapturedCount.",
+  "why": "Yash confirmed Docs/Stoat/MASS_PLAN.md and MASS_L5_PLAN.md on 2026-12-10",
+  "branch": "claude/stoat-mass-build",
+  "lane": "stoat",
+  "commit": "b5453a07d",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/BlackHole/BlackHole.cs",
+    "Assets/_Scripts/Controller/Environment/BlackHole/BlackHoleGravityField.cs",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/StoatStone.cs",
+    "Docs/ELEMENTAL_ECONOMY.md"
+  ],
+  "loop": {
+    "vessels": [
+      "Stoat"
+    ],
+    "elements": [
+      "Mass"
+    ],
+    "step": "1"
+  }
+}

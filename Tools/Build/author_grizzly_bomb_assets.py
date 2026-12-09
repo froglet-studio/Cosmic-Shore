@@ -11,11 +11,14 @@ WHAT IT AUTHORS
        - a SPIKE CROWN child ("Spikes": the core's fresnel material on a MeshFilter whose mesh
          GrizzlyBombVisual generates at Awake - twelve cones, retracted in flight, snapped out
          when the bomb is armed) so the bomb reads as a sea mine rather than a ball,
-       - a camera-facing additive GLOW quad ("Halo", glow1_ADD) the visual breathes with,
-       - a camera-facing additive RING quad ("Ring", ring_ADD) that pings outward in flight and
-         collapses onto the bomb when it is armed,
-       - a plasma COMET (TrailRenderer on the Astro League ball's CosmicShore/BallTrail
-         material, tinted per shot through a property block),
+       - a CASING SHELL child ("Shell": twenty prism-cut plates on the icosahedron's faces, the
+         core's fresnel material, its mesh built by GrizzlyBombVisual from the look kit's plate)
+         that pings outward in flight and collapses onto the bomb when it is armed,
+       - a braided COMET child ("Wake": three faceted strands, FacetedWake, the core's material),
+         world-look round R3 (2026-12-09): the shell and the comet replaced a camera-facing
+         additive glow quad, an additive ring quad and a TrailRenderer ribbon (the audit's
+         third-worst flat offender). The shell's numbers come from
+         Tools/Build/look_kit/specs/grizzly_bomb_shell.json (gated by look_kit/verify.py),
        - SWEPT VESSEL DETECTION on the Projectile, so a hull the bomb crosses between fixed
          steps still stops it (GrizzlyTriggerBombExecutor freezes it on Projectile.VesselStruck),
        - its OWN impact container (GrizzlyBombProjectileImpactContainer, all four lists empty):
@@ -23,7 +26,7 @@ WHAT IT AUTHORS
          never stops on one, and goes off only on the trigger. GrizzlyShell's container is the
          Sparrow full-auto's (prism damage, a detonate end effect), which is what made the bombs
          carve and blow on contact,
-       - GrizzlyBombVisual on the root, wired to the core, the spikes, the halo, the ring and the comet,
+       - GrizzlyBombVisual on the root, wired to the core, the spikes, the shell and the comet,
        - the core casts no shadow (a glowing bomb does not).
      The cannon keeps GrizzlyShell untouched: the bombs used to share it, which is why they
      looked like cannon shells.
@@ -44,6 +47,8 @@ import re
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arcade_mode_lib as lib  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "look_kit"))
+import effect as LOOK  # noqa: E402  (world-look round R3: the casing shell's spec and plate mesh)
 
 ROOT = lib.ROOT
 SHELL = "Assets/_Prefabs/Projectile/GrizzlyShell.prefab"
@@ -60,9 +65,6 @@ G_CONTAINER = lib.guid("asset/GrizzlyBombProjectileImpactContainer")
 
 EXISTING = {
     "GrizzlyShell":     lib.existing_guid(SHELL),
-    "Glow1Add":         "e653836c30661fe419b8992e230ca189",   # Epic Toon FX glow1_ADD (URP particles, additive)
-    "RingAdd":          "35b072e7a7dfe0f429bf5123cfc9a433",   # Epic Toon FX ring_ADD (same shader, a ring sprite)
-    "BallTrail":        "68ceadd522d84c4aa57c8edef427c129",   # Resources/BallTrail.mat (CosmicShore/BallTrail comet)
     "CoreMaterial":     "4109669bc21cfa844bd19bbbb8697e6f",   # DangerProjectileMaterial (SpreadFresnelShader) - the shell's core
     "ShellContainer":   "c876b418c4188d546996eaabb11d0f26",   # SparrowFullAutoProjectileImpactContainer
     "ImpactContainerSO": lib.existing_guid(
@@ -82,20 +84,21 @@ SHELL_PROJECTILE = "7632677803272750685"
 SHELL_IMPACTOR = "4476692679679402743"
 
 # ── New objects in the bomb prefab ──
-B_TRAIL = "5130000000000000001"
+# (5130000000000000001 was the TrailRenderer comet until world-look R3; the shell and the wake keep the
+# fileIDs of the halo and ring quads they replaced, so nothing that pointed at them dangles.)
 B_VISUAL = "5130000000000000002"
-B_HALO_GO = "5130000000000000010"
-B_HALO_TF = "5130000000000000011"
-B_HALO_MF = "5130000000000000012"
-B_HALO_MR = "5130000000000000013"
+B_SHELL_GO = "5130000000000000010"
+B_SHELL_TF = "5130000000000000011"
+B_SHELL_MF = "5130000000000000012"
+B_SHELL_MR = "5130000000000000013"
 B_SPIKES_GO = "5130000000000000020"
 B_SPIKES_TF = "5130000000000000021"
 B_SPIKES_MF = "5130000000000000022"
 B_SPIKES_MR = "5130000000000000023"
-B_RING_GO = "5130000000000000030"
-B_RING_TF = "5130000000000000031"
-B_RING_MF = "5130000000000000032"
-B_RING_MR = "5130000000000000033"
+B_WAKE_GO = "5130000000000000030"
+B_WAKE_TF = "5130000000000000031"
+B_WAKE_MF = "5130000000000000032"
+B_WAKE_MR = "5130000000000000033"
 
 # ── New objects on Grizzly.prefab ──
 GZ_ROOT_GO = "6417075533431866457"
@@ -106,7 +109,10 @@ GZ_POOL = "777000000000000410"
 GZ_FACTORY = "777000000000000411"
 GZ_GUN = "777000000000000412"
 
-TRAIL_SECONDS = 0.4
+TRAIL_SECONDS = 0.4   # the comet's length in time (the ribbon it replaced kept 0.4)
+SHELL_SPEC = LOOK.load_spec("grizzly_bomb_shell")
+SHELL_BEATS = SHELL_SPEC["shell"]["beats"]
+SHELL_PLATE = LOOK.mesh_guid(LOOK.mesh_name(SHELL_SPEC, "triangle"))
 
 
 def renderer_tail(materials_block: str, cast_shadows: int) -> str:
@@ -151,84 +157,6 @@ HEAD = """  m_ObjectHideFlags: 0
   m_PrefabAsset: {fileID: 0}
 """
 
-TRAIL = f"""--- !u!96 &{B_TRAIL}
-TrailRenderer:
-  serializedVersion: 3
-{HEAD}  m_GameObject: {{fileID: {SHELL_ROOT_GO}}}
-  m_Enabled: 1
-""" + renderer_tail(f"  m_Materials:\n  - {{fileID: 2100000, guid: {EXISTING['BallTrail']}, type: 2}}\n", 0) + f"""  m_Time: {TRAIL_SECONDS}
-  m_PreviewTimeScale: 1
-  m_Parameters:
-    serializedVersion: 3
-    widthMultiplier: 1
-    widthCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: -1
-        outSlope: -1
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    colorGradient:
-      serializedVersion: 2
-      key0: {{r: 1, g: 1, b: 1, a: 1}}
-      key1: {{r: 1, g: 1, b: 1, a: 0}}
-      key2: {{r: 0, g: 0, b: 0, a: 0}}
-      key3: {{r: 0, g: 0, b: 0, a: 0}}
-      key4: {{r: 0, g: 0, b: 0, a: 0}}
-      key5: {{r: 0, g: 0, b: 0, a: 0}}
-      key6: {{r: 0, g: 0, b: 0, a: 0}}
-      key7: {{r: 0, g: 0, b: 0, a: 0}}
-      ctime0: 0
-      ctime1: 65535
-      ctime2: 0
-      ctime3: 0
-      ctime4: 0
-      ctime5: 0
-      ctime6: 0
-      ctime7: 0
-      atime0: 0
-      atime1: 65535
-      atime2: 0
-      atime3: 0
-      atime4: 0
-      atime5: 0
-      atime6: 0
-      atime7: 0
-      m_Mode: 0
-      m_ColorSpace: 0
-      m_NumColorKeys: 2
-      m_NumAlphaKeys: 2
-    numCornerVertices: 2
-    numCapVertices: 4
-    alignment: 0
-    textureMode: 0
-    textureScale: {{x: 1, y: 1}}
-    shadowBias: 0.5
-    generateLightingData: 0
-  m_MinVertexDistance: 0.3
-  m_MaskInteraction: 0
-  m_Autodestruct: 0
-  m_Emitting: 0
-  m_ApplyActiveColorSpace: 1
-"""
-
 VISUAL = f"""--- !u!114 &{B_VISUAL}
 MonoBehaviour:
 {HEAD}  m_GameObject: {{fileID: {SHELL_ROOT_GO}}}
@@ -241,31 +169,35 @@ MonoBehaviour:
   spikes: {{fileID: {B_SPIKES_TF}}}
   spikesFilter: {{fileID: {B_SPIKES_MF}}}
   spikesRenderer: {{fileID: {B_SPIKES_MR}}}
-  halo: {{fileID: {B_HALO_TF}}}
-  haloRenderer: {{fileID: {B_HALO_MR}}}
-  ring: {{fileID: {B_RING_TF}}}
-  ringRenderer: {{fileID: {B_RING_MR}}}
-  trail: {{fileID: {B_TRAIL}}}
-  trailWidthFactor: 1.4
-  trailBraidSpread: 0.7
-  trailIntensity: 1.2
+  shellFilter: {{fileID: {B_SHELL_MF}}}
+  shellRenderer: {{fileID: {B_SHELL_MR}}}
+  shellPlate: {{fileID: 4300000, guid: {SHELL_PLATE}, type: 2}}
+  wakeFilter: {{fileID: {B_WAKE_MF}}}
+  wakeRenderer: {{fileID: {B_WAKE_MR}}}
+  wakeWidthFactor: 1.4
+  wakeBraidSpread: 0.7
+  wakeSeconds: {TRAIL_SECONDS}
+  wakeStrandShare: 0.3
+  wakeBraidPitch: 6
+  wakeSpacing: 0.5
   pulseHz: 4
-  haloScale: 3
-  pulseAmplitude: 0.22
   spikesFlightScale: 0.8
   spikesArmedScale: 1.05
   spikesDeploySeconds: 0.22
   spinDegreesPerSecond: 240
   armedSpinDegreesPerSecond: 45
-  ringPingHz: 1.6
-  ringMinScale: 1.4
-  ringMaxScale: 7
-  armedRingHz: 3.5
-  armedRingMaxScale: 6
-  ringIntensity: 0.9
-  armedHaloScale: 5
+  shellPingHz: {LOOK.PM.fmt(SHELL_BEATS['flight']['hz'])}
+  shellBornRadius: {LOOK.PM.fmt(SHELL_BEATS['flight']['born_radius'])}
+  shellPingRadius: {LOOK.PM.fmt(SHELL_BEATS['flight']['ping_radius'])}
+  shellInShare: {LOOK.PM.fmt(SHELL_BEATS['flight']['in_share'])}
+  armedShellHz: {LOOK.PM.fmt(SHELL_BEATS['armed']['hz'])}
+  armedShellFromRadius: {LOOK.PM.fmt(SHELL_BEATS['armed']['from_radius'])}
+  armedShellToRadius: {LOOK.PM.fmt(SHELL_BEATS['armed']['to_radius'])}
+  armedInShare: {LOOK.PM.fmt(SHELL_BEATS['armed']['in_share'])}
+  armedOutFrom: {LOOK.PM.fmt(SHELL_BEATS['armed']['out_from'])}
+  shellFaceIntensity: {LOOK.PM.fmt(SHELL_SPEC["shell"]["face_intensity"])}
   armedPulseHz: 14
-  armFlash: 1.2
+  armFlash: {LOOK.PM.fmt(SHELL_SPEC["shell"]["arm_flash"])}
   rimIntensityPeak: 6
   rimIntensityTrough: 1.5
   sparkColor: {{r: 1, g: 0.92, b: 0.7, a: 1}}
@@ -319,8 +251,9 @@ QUAD = "{fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}"
 # filter is authored empty - the prefab shows a bare core in the editor, the game a sea mine.
 SPIKES = child(B_SPIKES_GO, B_SPIKES_TF, B_SPIKES_MF, B_SPIKES_MR, "Spikes", 0.8, "{fileID: 0}",
                EXISTING["CoreMaterial"])
-HALO = child(B_HALO_GO, B_HALO_TF, B_HALO_MF, B_HALO_MR, "Halo", 3, QUAD, EXISTING["Glow1Add"])
-RING = child(B_RING_GO, B_RING_TF, B_RING_MF, B_RING_MR, "Ring", 1.4, QUAD, EXISTING["RingAdd"])
+# The shell and the comet are built at run time too (the shell from the look kit's plate, the comet from the path).
+SHELL_CHILD = child(B_SHELL_GO, B_SHELL_TF, B_SHELL_MF, B_SHELL_MR, "Shell", 1, "{fileID: 0}", EXISTING["CoreMaterial"])
+WAKE_CHILD = child(B_WAKE_GO, B_WAKE_TF, B_WAKE_MF, B_WAKE_MR, "Wake", 1, "{fileID: 0}", EXISTING["CoreMaterial"])
 
 
 def build_bomb(shell: str) -> str:
@@ -335,10 +268,10 @@ def build_bomb(shell: str) -> str:
     # Register the new components on the root and the halo as its child.
     last_component = re.search(r"(  m_Component:\n(?:  - component: \{fileID: \d+\}\n)+)", bomb).group(1)
     bomb = bomb.replace(last_component, last_component +
-                        f"  - component: {{fileID: {B_TRAIL}}}\n  - component: {{fileID: {B_VISUAL}}}\n", 1)
+                        f"  - component: {{fileID: {B_VISUAL}}}\n", 1)
     bomb = bomb.replace("  m_Children: []\n  m_Father: {fileID: 0}\n",
-                        f"  m_Children:\n  - {{fileID: {B_SPIKES_TF}}}\n  - {{fileID: {B_HALO_TF}}}\n"
-                        f"  - {{fileID: {B_RING_TF}}}\n  m_Father: {{fileID: 0}}\n", 1)
+                        f"  m_Children:\n  - {{fileID: {B_SPIKES_TF}}}\n  - {{fileID: {B_SHELL_TF}}}\n"
+                        f"  - {{fileID: {B_WAKE_TF}}}\n  m_Father: {{fileID: 0}}\n", 1)
     # The core: a glowing bomb casts no shadow.
     core = re.search(rf"--- !u!23 &{SHELL_CORE_MR}\nMeshRenderer:\n(?:(?!--- ).*\n)*", bomb).group(0)
     assert core.count("  m_CastShadows: 1\n") == 1, "core renderer shadow flag not found"
@@ -362,7 +295,7 @@ def build_bomb(shell: str) -> str:
         "  sweptPrismDetection: 1\n", "  sweptPrismDetection: 1\n  sweptVesselDetection: 1\n"), 1)
     if not bomb.endswith("\n"):
         bomb += "\n"
-    return bomb + TRAIL + VISUAL + SPIKES + HALO + RING
+    return bomb + VISUAL + SPIKES + SHELL_CHILD + WAKE_CHILD
 
 
 def block(text: str, file_id: str) -> str:

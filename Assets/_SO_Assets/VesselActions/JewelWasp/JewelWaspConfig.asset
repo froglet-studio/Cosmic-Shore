@@ -18,6 +18,24 @@ MonoBehaviour:
   stingSeconds: 0.35
   stingCooldown: 0.6
   stingMaxSeconds: 4
+  ringHopReach:
+    Enabled: 1
+    Value: 140
+    Min: 140
+    Max: 280
+    element: 4
+    UseFloor: 1
+    Floor: 100
+  ringChainBonus: 0.25
+  ringChainMaxLinks: 2
+  ringChainSeconds: 0.5
+  ringChainEarlySeconds: 0.15
+  ringHopSpeed: 1100
+  ringHopFunnelDegrees: 50
+  ringHopAimDegrees: 30
+  ringHopExitDistance: 30
+  ringHopCueDepth: 0.18
+  aiChainDelaySeconds: 0.3
   hullScale: 0.45
   nestedScale: 0.22
   stingCurlDegrees: 72
@@ -153,3 +171,10 @@ MonoBehaviour:
       Data3: 1634220168
       Data4: -897979471
     Path: event:/SFX/Oneshots/Menu/Option Click
+  ringHopEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 

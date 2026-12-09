@@ -108,5 +108,14 @@ namespace CosmicShore.Data
         // point per petal, so the Charge arcade games and Broadside can score on what was really
         // taken rather than on hits landed.
         PetalsTaken = 13,
+        // Mass-Space build games (Garrett, 2026-12-09: "modify every mass-space arcade game to respect these
+        // changes for scoring"): the pilot's line on the VOLUME BOOKS, VC + VD (reads IRoundStats.BooksTotal,
+        // the replicated copy of GameDataSO.VolumeLedger, rounded). VC is the volume they added to their own
+        // domain (laid, grown, a shield's shell, stolen), VD the volume they took from the other domains (broken,
+        // a shell they cracked, stolen), so making and destroying score as one pair (Garrett, 2026-11-17/18) and
+        // a loss does not take score back. The books carry the 2026-12-09 credit fixes: stolen volume follows the
+        // thief, a shell broken by an opponent is their VD. Treeline, Undermine and Brood Rush keep their own
+        // read of the same books (into Score).
+        VolumeBooks = 14,
     }
 }
