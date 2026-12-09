@@ -40,7 +40,7 @@ Genes per vessel and genome. A dash is a genome the vessel has a verb for and no
 | Sparrow | 1 | 1 | 1 | 1 |
 | Squirrel | 3 | 1 | 1 | 1 |
 | Starling | 2 | - | - | - |
-| Stoat | 1 | 1 | - | 1 |
+| Stoat | 1 | 1 | - | 2 |
 | Swordfish | 1 | 1 | 1 | 1 |
 | Thresher | 2 | 1 | 1 | 1 |
 | Tiger Moth | 1 | 1 | 1 | 1 |
@@ -126,7 +126,7 @@ Genes per vessel and genome. A dash is a genome the vessel has a verb for and no
 |---|---|---|---|---|---|---|
 | The burrow | Space | rival_mass_ahead, verb_ready | `exitAim` how far the tunnel's exit is aimed into rival mass (20 to 300 u); `suckDensity` prisms near the entrance before a tunnel is formed (5 to 150 count) | Prisms fired out of a tunnel smash rival prisms. |  | Proposed |
 | Ride the network | Time | gate_next, straight_ahead | `tunnelAim` distance ahead the tunnel is aimed (50 to 500 u) | A gate is threaded within two seconds of a tunnel exit. | FLUME | Proposed |
-| Sentry line | Charge | rival_on_line, verb_ready | `sentryLead` seconds ahead of the rival the tunnel is formed (0.5 to 4 s) | A sentinel knocks a petal out of a rival. | BANDIT | Proposed |
+| Sentry line | Charge | verb_ready | `heartOrbit` distance from the heart the hull circles while it forms tunnels (80 to 400 u) | A sentinel knocks a petal out of a rival. | BANDIT | Proposed |
 | The warren | Mass | own_mass_gap | `exitSpacing` distance between exits (10 to 150 u); `warrenRadius` distance from the nucleus the exits are laid (20 to 300 u) | Exit hexagons stand inside the claim. | ENSIGN | Proposed |
 
 ### Orca
@@ -206,7 +206,8 @@ Genes per vessel and genome. A dash is a genome the vessel has a verb for and no
 
 | Combo | Genome | Starts when | Dials a search learns | Done when | Sight | Layer |
 |---|---|---|---|---|---|---|
-| The slingshot | Time | gate_next, verb_ready | `holeLead` distance ahead the hole pair is laid (30 to 200 u); `releaseAngle` turn after the catch at which the AI lets go (60 to 120 deg); `squeeze` how tight the orbit is squeezed (0 to 1 fraction) | A full-kick launch (the lime release) threads the next gate. | NEEDLE | Proposed |
+| The slingshot | Time | gate_next, verb_ready | `holeLead` distance ahead the hole pair is laid (30 to 200 u); `releaseAngle` turn after the catch at which the AI lets go (60 to 120 deg); `squeeze` how tight the orbit is squeezed (0 to 1 fraction) | A swing's throw threads the next gate. | NEEDLE | Proposed |
+| The swim | Space | rival_near, verb_ready | `strokeAngle` turn into a swing at which the AI strokes (30 to 150 deg); `weave` how far the strokes lean toward rivals rather than the line (0 to 1 fraction) | Three strokes in a row, and at least one ripple strips a rival. | BANDIT | Proposed |
 | Ripple trap | Charge | rival_on_line, verb_ready | `trapLead` seconds ahead of the rival the pair is laid (0.5 to 4 s) | A ripple strips a rival's petals. | BANDIT | Proposed |
 | Fulmen | Space | omni_near, rival_mass_ahead | `chainCount` omni crystals in reach before one is taken (1 to 5 count); `squeeze` how tight the orbit is squeezed (0 to 1 fraction) | The bolt branches at least once and burns rival prisms. | OPAL | Proposed |
 

@@ -10049,6 +10049,101 @@ Arena card changes at once and `--check` holds it; the Poster card goes into the
   board's side view. **The Arena card** (560 tall, eyebrow, tagline, domains, hull row) keeps its layout and gets the new
   picture; the Poster was drawn for the Arcade grid card.
 
+### 222.2 Rev 130: the card's short line, and its picture eight more ways (2026-11-23; S1 and Y3 kept, Y1, Y2, Y4 replaced in Rev 131)
+
+**Asked (Shombith, 2026-11-23):** "For the arcade game cards - the description is too big there should be a short
+description. For the arcade game cards bg - I need 8 more variations 4 of them with screenshots and the directions we are
+going with all the variations of hover, locked etc and 4 with symbolic approach where on hover the vessel does something
+for eg the scarab scores a goal".
+
+**Built (the short line):** `SO_Game.ShortDescription`, one line under 48 characters, written into all 86 arcade cards
+from `Tools/Build/card_short_lines.json` by `author_card_short_lines.py` (`--check`, `--self-test`, both in the ship
+gates). The Poster's reveal shows it instead of the long Description (`KitGameCard.DrawDetails`), and opens 84 tall
+instead of 112 (`author_menu_arcade.py` `POSTER_OPEN_H`, `KitPosterReveal.openHeight`). Every mode generator keeps the
+line (`arcade_mode_lib.card_short_line`, through `Generator.finish` and `drift()`, and the emit of the seven that write
+on their own), so re-running one no longer wipes it. Empty shows nothing.
+
+**On the canvas:** round "Rev 130" on the Game Cards tab; copies `Docs/MenuRedesignB/board/R130*.dc.html`, written by
+`Docs/MenuRedesignB/rounds/r130_card_pictures.py` (frames in `rounds/r130_assets/`). Four modes (Skim Race, Scarab
+Scramble, Dog Fight, Headlong), every board at rest, hovered, under pad focus and locked, all on the Poster with the short
+line.
+- **Screenshots:** S1 Frame (a real game frame full bleed under the Poster's shade), S2 Night grade (the frame graded to
+  the deep-sea palette so the title reads), S3 Reel (hover steps through three frames), S4 Window (the frame in a porthole
+  on the cell's wall).
+- **Symbolic (hover makes the vessel act):** Y1 Pictogram (a flat sign; the Scarab bats the ball through the ring, +1),
+  Y2 Playbook (a chalk play on a grid), Y3 Diorama (the vessel and its props in a small lit stage), Y4 Crest (an emblem;
+  hover plays the act inside it). Each mode has its act: goal, skim, shoot, plough.
+- **R130Compare:** Scarab Scramble in all nine (today's Poster and the eight); **R130Notes:** costs and what a pick changes.
+
+**Differs from the build:** the S frames are real game frames but not yet one per mode; a pick of S1-S4 means capturing a
+frame per mode (the look sheet, `Docs/LOOK_SHEET.md`). A pick of Y1-Y4 means an authored act per mode (a hull tween on a
+path and two or three props), played only on the hovered or focused card.
+
+**Gates:** `check_mockup.py` OK on all 10 boards; `frogma.py check` OK on 352 boards.
+
+**Feedback (Shombith, 2026-11-24):** "keep the S1 frames but for the Y1 I only like Y3, change Y1,2 and 4 to make them more
+interesting i dont like crest playbook pictogram at all not that interesting and does not give me the impression".
+Followed up in Rev 131 (section 222.3).
+
+### 222.3 Rev 131: three new symbolic card pictures beside the Frame and the Diorama (2026-11-24; awaiting a pick)
+
+**Asked:** the feedback above. S1 Frame and Y3 Diorama stay as drawn; Pictogram, Playbook and Crest are dropped. They were
+flat signs of the rules; the three new ones show the feel of the moment the vessel scores, each with the real hull.
+
+**On the canvas:** round "Rev 131 - Symbolic, three new ways" on the Game Cards tab; copies
+`Docs/MenuRedesignB/board/R131*.dc.html`, written by `Docs/MenuRedesignB/rounds/r131_card_acts.py` (which reuses
+r130's skeleton, S1 and Y3). Same four modes and states as Rev 130.
+- **Y5 Light trail:** a long exposure; at rest the play is written across the card in light with the hull at its end.
+  Hover erases it and flies it live, the target blooms and the word rises.
+- **Y6 Chase cam:** the view from behind the hull on a perspective floor, the target far ahead. Hover throttles up: the
+  floor rushes, streaks fly past, the target looms, the hull banks and scores.
+- **Y7 Hero shot:** the hull huge and cropped on speed rays, the target in its sights. Hover winds it up, lunges, and the
+  card shakes on a comic impact burst with the word (GOAL, FIRST, HIT, THROUGH).
+- **R131Compare:** Scarab Scramble as built, S1, Y3 and the three new ones; **R131Notes.**
+
+**Differs from the build:** each is a per-mode UI animation (a path or a scale, one hull sprite, one prop, a bloom),
+played only on the hovered or focused card; Y6's floor is one scrolling texture, Y7's rays one rotating image.
+
+**Gates:** `check_mockup.py` passes colours, type and contrast on all 5 boards and fails only the noise budget on the card
+sheets, as every card round has; `frogma.py check` OK.
+
+### 222.4 Rev 132: real frames with the vessel acting, four mixes (2026-11-24; Shombith picked M3, built in 222.5)
+
+**Asked (Shombith, 2026-11-24):** "Create me some more variations mixing screenshots and the diagetic ideas, 4 more
+seperate".
+
+**On the canvas:** round "Rev 132 - Real frames with the vessel acting" on the Game Cards tab; copies
+`Docs/MenuRedesignB/board/R132*.dc.html`, written by `Docs/MenuRedesignB/rounds/r132_card_mixes.py` (each mix is an
+acting card from r130/r131 with S1's frame laid at the back of its picture). At rest the card shows the place; on hover
+the vessel scores in it.
+- **M1 Frame + Light trail:** the frame dimmed, the play written over it in light; hover flies it and the frame pushes in.
+- **M2 Frame + Hero shot:** the frame blurred behind the huge hull and thinned rays; hover lunges, the frame zoom-blurs,
+  the impact burst.
+- **M3 Frame + Diorama:** the frame as the diorama's back plane; hover parts the planes while the vessel acts.
+- **M4 Frame + Chase cam:** the frame is the view ahead; hover rushes into it while the target looms and the hull scores.
+- **R132Compare:** S1, Y3 and Y7 above the four mixes (Scarab Scramble); **R132Notes.**
+
+**Differs from the build:** one frame image per mode under the acting layer; the frame moves by a transform only. The
+frames are still S1's generic ones; a pick means one frame per mode, framed so the act happens over its centre.
+
+**Gates:** `check_mockup.py` passes colours, type and contrast on all 6 boards (noise budget fails on the card sheets, as
+every card round); `frogma.py check` OK.
+### 222.5 Built: M3, the Diorama card on the level's own picture (2026-11-29)
+
+**Picked (Shombith, 2026-11-29):** "Lets build m3 + dioroma the screenshots in the card should be the og one of that level
+or inspired from it".
+
+**Built** (spec `Docs/UI/specs/rev132-m3-diorama.md`): `ArcadeGameCard.prefab` is three planes inside the Poster. The
+back plane is the mode's own `CardBackground`, the `/cardart` render of that level's arena, so every card shows its own
+level; the middle holds the prop, the front the hull. On hover or pad focus (`KitPosterReveal`, never touch) the planes
+part and the hull acts out the mode on a 2.6 s loop (`KitDioramaAct`). Seven acts (`CardActKind`: None, Reach, Gate,
+Score, Shoot, Smash, Ram) are drawn once in `CardActLibrary.asset` (`Tools/Build/author_card_acts.py`), and every one of
+the 86 arcade cards names its act and word in `Tools/Build/card_acts.json`; 12 with no act (Maelstrom, the builders and
+painters) only drift. The hull chip at the bottom right is gone: the hull is in the picture. New kit sprites
+`kit_hoop_line`, `kit_diamond_line`, `kit_box_line`.
+
+**Not seen in Unity yet:** reference compile only; the hand tests are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
 ## 223. Rev 139 mockups: the Elemental Converter redrawn, three ways, and why CONVERT seemed to do nothing (2026-11-24, C picked, built in 223.1; replaced by the live combine in 223.2)
 
 **Asked** (Shombith, 2026-11-24, of the built Rev 104 B dais): "Converter - No convert animation happening even the UI
@@ -11508,3 +11603,155 @@ Show me once in Frogma before implementing."
 Voyage screens: `VoyagePagesTests.Cover_ShowsThePictureWhole_InsideTheBox`), so the line-up's square close-ups sat in
 tall cards with bands above and below. The line-up would use a filling crop of its own. A Tumult pilot uses its
 callsign's painted close-up, so without the tag it looked like the dealt pilot on the same callsign.
+
+## 263. Rev 157 mockups: The Gullbone Cup in game - the race HUD three ways, every race moment, and the start, hoops and Ark fixed (2026-12-01, picked; the map is confirmed on the plan page)
+
+**Asked** (Shombith, 2026-12-01, after play-testing #2484): "The voyages start so close to each other and the hoops do not
+dissappear like see regetta or arcade time games the green loop we can make them rotating or something but the ark is still
+too slow and their movement is not at all interesting to see. For the in game UI I need mockups for everything : The opponent
+ark health, the race, the map, the controls. Show me everything and then we implement".
+
+**On the canvas**: Frogma v2, tab "Voyages playtest", "Rev 157 - The Gullbone Cup in game". Generator
+`Docs/MenuRedesignB/rounds/r157_ark_race_ingame.py`; copies `Docs/MenuRedesignB/board/R157*.dc.html`.
+- Compare: rival Ark health, the race, the map and the controls, side by side for A, B and C.
+- A Plates (recommended): a hull plate over every Ark in the world (name, hull with the 25% out line, crystals, where she is;
+  yours is the Rev 120 B plate every voyage has), one race strip on top (the four places, every Ark numbered at its place),
+  the orders bottom left. Recommended because health is read where the Ark is and it is the voyage HUD players know.
+- B Leaderboard: standings down the left (place, hull, crystals, gap), a minimap of the three lanes, the orders beside it.
+- C Ribbon: nothing over the Arks; one ribbon along the bottom is the course, each Ark in a ring of her hull; rivals off
+  screen get an edge arrow; an order shows only when it can be given.
+- A on every moment: Start (held, Ready as built), Go, Gullfold, Hookwater (hold Y to stop, or sail through), Hit (hull low,
+  a rival out), Bank (Gullbone's window), Pause (the race map, standings, the order).
+- World: Start (lanes 1500 to 2600 apart, bends turned outward: closest 900 to 2300), Hoops (Regatta's states: next lit lime
+  and turning, passed ones retire as passed, rivals' faint), Speed (108 to 180 u/s, a launch at GO of 30 u/s per second, a
+  surge to 240 through each hoop, bank 25 degrees, helm turn 40 degrees a second).
+- Notes.
+
+**Differs from the build**: the race plate top right (`VoyageRacePlate`) gives way to the picked option; the pause chart
+gains the lanes and hoops; the Hookwater order gets an on-screen hold prompt as well as the pause menu; the hoops retire one by
+one and light the next lime (`RaceGateRing.SetIsNextForLocalPilot`, `Retire`); `raceLaneSpread`, the bend sides and a race helm
+(speed, launch, surge, bank, turn) on `VoyageToyDefinitionSO`. New words (Orders, the hold prompt, Window shuts in) become
+`VoyageLines` fields. `check_mockup.py`: the world boards exceed the 60-element noise budget (the world art is drawn) and the
+next hoop is lime as Regatta's is in game; both as in Rev 134/137.
+
+**Picked** (Shombith, 2026-12-01): "I like A for the strip, B for the race map and the orders tab and also the left tabs
+showing three lanes. For Start A is okay. Everything else including pause menu is good but the image I shared is not the
+map this is wrong get the map confirmed from me using the artifact". So the build is A's race strip on top, B's standings
+rows on the left, B's corner race map and B's orders, A's Start board, and the other moments and the pause menu as drawn.
+R157APause's map is rejected. In its place, the map is the Ark Race plan page's own race chart (the "Watch a race" course:
+four cells in a row, three routes per leg with their hoops, the side cells, every Ark at her place) redrawn in the game's
+colours, both as the pause map and as the corner race map. That is shown on the plan page section "The race map in the
+game" (https://claude.ai/artifact/Lx5fF5WcGu2TrcQqyj1fD9#gamemap, version 14) and waits on his yes before any build.
+
+## 265. Rev 170 mockups: crew seats, several people in one multi-seat vessel, picked in the lobby (2026-12-08; B picked and built)
+
+**Asked** (Shombith, 2026-12-08): "There are vessels in the game which support multi seats like the orca but in the UI
+we have no way to have 4 players play the orca we have to find up a way for this". Read as: in the configure window
+every card opens (the lobby built in Rev 164, PR 2530 / 2534), let several people of a party sit in one multi-seat hull,
+each in a named seat, before the match starts.
+
+**On the canvas**: Frogma v2, new tab **Crew Seats**, "Rev 170 - Crew seats: four of you in one Orca, picked in the
+lobby, four ways". Copies in `Docs/MenuRedesignB/board/R170*.dc.html`, generator
+`Docs/MenuRedesignB/rounds/r170_crew_seats.py`. Drawn on Depth Charge (Orcas only, 1 - 9 pilots, 2 - 3 teams): Kestrel
+(you), Marlo, Tern and Sable all in Orca 1, Orca 2 an AI crew, one hull open. The Orca's seats are Helm (Time), Sniper
+(Space), Fast gun (Mass), Bomb (Charge), from `OrcaCrew`; the role glyphs are drawn, never element marks.
+- **Compare**: the four cards side by side at 0.7, one shared state.
+- **A (recommended)**: the built lineup stays, one pedestal a hull with its crew as four small faces; the picked hull's
+  seats are four tiles on the card. Smallest change to the built window; who sits where reads at a glance.
+- **B**: the Orca drawn on the card with a face on each gun, the seat list beside it.
+- **C**: the lineup becomes one row a hull, every seat a face in it.
+- **D**: two hull cards side by side, "join a crew"; a third peeks in and scrolls.
+- Rules on every option: press an AI seat and you take it (the AI takes the seat you left); press a friend's seat and it
+  asks them to swap (pressed again on the board stands for their yes); the host adds or removes AI hulls; Domain belongs
+  to the hull; the AI seats' difficulty shows only while the hull has an AI seat.
+
+**Differs from the build**: the lineup and seat card count hulls and seats, not one pilot a hull. Game-side work any
+option needs (on the notes board): a crew seat (hull slot + seat) per party member in the lobby's synced state with a
+swap-request RPC; one hull spawned per crew, the seat-0 person owning it and the others joining as riders at match
+start (`CrewStations` Ride, today offered only in freestyle and a running arena match); `MaxPlayersAllowed` counts
+people while spawn points, end-condition counts and `RaceTrailCap` count hulls; scoreboard rows a hull with its crew;
+a rider who leaves gives the seat back to the AI. Not run in Unity. The repo copy's `canvas.json` / README are left to
+the next `pull` (three rounds were published in the same hour from other threads).
+
+**Picked (Shombith, 2026-12-08)**: "Lets build B".
+
+**Built (2026-12-08, branch `claude/project-thread-764a9f`)**: on the Arcade configure window's seat card, a crew stage
+under the seat header when the picked pedestal's hull has `SO_Vessel.CrewSeats` (the Orca: Helm, Sniper, Fast gun,
+Bomb, anchors from this round's `HOT`): the hull art with a face on each gun and a four-row list (seat, element, who,
+Sit here / Your seat / Taken). Spec `Docs/UI/specs/crew-seats.md`, sheet `Docs/Look/crew-seats_2026-12-08.jpg`,
+generator `Tools/Build/author_menu_configure.py` (`g_crew`, `validate_crew`). Game side: `LobbyCrew` rules (tested),
+`Player.NetCrewPick` (server-checked), a rider seated on the friend's hull at match start, an own-hull gunner seat at
+spawn. Not yet: one hull per crew (the rider's own hull flies on its AI), "Ask to swap", the CREWS row, Arena, glyphs,
+crew data for hulls other than the Orca. Not run in Unity.
+
+## 267. Rev 172 mockups: Friends - the halo and the tree kept, names clear of the lines, the game's own window, the right Join / Invite, a new profile card (2026-12-08; A picked and built)
+
+**Asked (Shombith, 2026-12-08):** "Friends System UI - I like the central halo circle feature and the tree connecting all
+players but the text comes below the lines and also with the blue bg it does not match the theme of other UIs in the
+game. Along with that the game has a lot of multiplayer errors like when the join button should show the invite button
+should up and a new profile hover view."
+
+**On the canvas:** Frogma v2, new tab **Friends** (`friends`), round "Rev 172 - Friends: ..." (copies
+`Docs/MenuRedesignB/board/R172*.dc.html`, generator `Docs/MenuRedesignB/rounds/r172_friends.py <root> 172`). Same content
+on every option: you (Anvil) host Bandit and Arilia with one seat open; Belko is in a party 2 / 4, Aane is alone in the
+menu, Athara is in Skim Race. Every option board is interactive: press a pilot for the profile card, press its verb
+(Invite turns to Cancel; Join and Spectate say what they would do).
+- **R172Compare**: the name against the bond, today (the bond runs through the seat to the name under it) and fixed (a
+  bond runs rim to ring, the name sits where no bond comes from); and the one verb a row shows for each of their states
+  (in the menu, in a party with room, party full, in a match, you invited, they invited you, in your party) against
+  yours (alone, party with room, party full), the cells that differ from the build marked.
+- **R172A Halo crown (recommended)**: the drawer keeps its place and width; the host in the central halo, the party in
+  one row under it, names under each seat; the grouped online list with one verb per row; the profile card beside the
+  drawer with a short selection-blue line to whoever it shows. Closest to the build, roomiest, least to rebuild.
+- **R172B Halo trunk**: one tree for everyone, as asked: the party on solid branches and the online pilots on dashed
+  ones down the same trunk; the profile slides open inside the row.
+- **R172C Orbit**: a full window: the party on the halo's ring, online pilots on an outer orbit with their verb beside
+  them, the profile always open on the right.
+- **R172D Edge fan**: the halo stays at the left edge where the orb lives, the party fans out from it, the list in its
+  own column, the card beside the drawer.
+- **R172Notes**: what changes, the four, and the multiplayer bugs below.
+
+**On every option:** the drawer is the Arcade window's own plate (ground at 90 %, the hairline, the sliver) over the sea,
+with no SurfaceDark wash (section 109's 0.45 blue) and no gradient; Join and Accept are Lime, Invite a Lime outline,
+Spectate and Cancel neutral, Ruby left to Play and Ready; the host's two slow ripples (Rev 127 D) are the only idle
+motion. The profile card: avatar with its domain ring, name, domain and Friend chips, what they are doing in words, the
+row's verb first, the other choice under it, Report and Block small at the foot.
+
+**Multiplayer bugs read in the code (not reproduced in a session):**
+1. Your party full: a lone pilot's row shows JOIN. `FriendsListPanel.PopulateOnlineEntry` turns Invite off for a full
+   party and `KitOnlineRow.VisibleParts` falls through to Join, which leaves your full party.
+2. A sent invite wins over everything (`VisibleParts`: cancel first): a pilot who joins another party or starts a match
+   still shows CANCEL for up to `partyInviteExpirationSeconds` (60 s).
+3. A pilot who invited you still offers Invite or Join on their online row; Accept is only in the Requests rows.
+4. Join never asks first: `ResolveJoinMode` looks only at their party, so Join while you host moves you out and leaves
+   your members.
+5. A lone pilot's row never shows Join (`preferInvite`), while their card shows Join and Invite with no word on what
+   Join does.
+6. Spectate greys out with no reason when they publish no session (`JoinMode.SpectateDisabled`).
+7. The profile card answers the pointer only on the avatar (`FriendProfileHover`), not on the name or the row.
+
+**Differs from the build:** `author_menu_friends_drawer.py` (the window tint, the card), `author_menu_arcade.py`
+(`build_panel`: the molecule's bonds rim to ring, label placement per seat), `FriendsListPanel.OneVerb` /
+`KitOnlineRow.VisibleParts` (the Compare board's table, a confirm before a Join that leaves your party, Accept on the
+row), `FriendProfilePopup` (the new card) and `FriendProfileHover` (the whole row answers). B and C need a new layout
+for the list; D moves the party into its own column.
+
+**Picked (Shombith, 2026-12-08):** "Lets build A".
+
+**Built (2026-12-08, not run in Unity):** spec `Docs/UI/specs/friends-rev172a.md`. The crown (`ArcadeLobbyList.crownLayout`:
+seats in one row 150 under the host, 124 apart, bonds from the host's rim (56) to each seat's ring (40); the host 84 with
+its name and role beside it), written by `author_menu_arcade.py`; the drawer without the blue wash and the profile card
+leading with the row's verb (`FriendProfilePopup.rowVerbFirst`), written by `author_menu_friends_drawer.py`. Bugs fixed:
+1 (a full party shows Invite, never Join, on a lone pilot), 2 (a sent invite gives way when they leave the menu),
+3 (a pilot who invited you shows Accept on their row), 4 (a Join that leaves your party asks first: press again within
+4 s), 7 (the whole row opens the card). Bugs 5 and 6 are left as they were: the card already offers Join beside Invite,
+and Spectate's greyed state needs a reason word the board does not give.
+
+**Second pass (2026-12-08):** Shombith, over a picture of the merged build: "Pretty sure this is the old friend UI".
+It was: the first build moved the seats and kept everything else. Now as the board draws it: the central halo (disc, ring
+and glow, 176 across, tinted the host's domain colour through `ArcadeLobbyList.hostHalo`) round the host, the host left of
+the row so its name fits beside the halo, every seat of the party in the row (`crownEverySeat`; a free seat is a ring
+with a +, "Open seat", "Invite a pilot"), no box round the party, no Invite button (the open seat is the invite; the
+fields are gone from `ArcadeLobbyList`), "You host · n seats open" left with Leave party right, one header line
+"Party 1 / 4 · 2 online", and no sea behind the drawer (`Sea_Window.mat`'s navy wash and waves were the blue). The seat
+role words are authored (`KitPartySlot`: "You · Host", "In your party"; they were C# literals).

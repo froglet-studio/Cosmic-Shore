@@ -5,12 +5,13 @@ using UnityEngine;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// Any crystal (omni or elemental; the effect sits in all five lists of the Serpent's
-    /// container) collected by a Serpent re-shields its seed walls: the crystal morphs into
+    /// An OMNI crystal collected by a Serpent re-shields its seed walls (the effect sits in the
+    /// omni list of the Serpent's container only; Garrett, 2026-12-09: "only the omnicrystal should
+    /// shield the walls"; from 2026-10-10 it had sat in all five lists): the crystal morphs into
     /// beams, one to the seed of every active wall the Serpent owns (a super-shielded cloak wall,
     /// or the stance's wall while the Serpent stays stopped), and a shield ripples through each
-    /// wall from the seed outward. With the Mass upgrade active, each wall also
-    /// seals every square hole with a danger panel (<see cref="SerpentWallAssembler"/>, SERPENT_SEED_WALL.md).
+    /// wall from the seed outward (<see cref="SerpentWallAssembler"/>, SERPENT_SEED_WALL.md). Lockdown's danger
+    /// panels no longer wait for a crystal: they seal holes as they close.
     ///
     /// Crystal effects are broadcast, so this runs on every peer against each peer's own copy of
     /// the walls, the same way the walls themselves are built.

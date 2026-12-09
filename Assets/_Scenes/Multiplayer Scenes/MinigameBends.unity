@@ -850,7 +850,12 @@ MonoBehaviour:
   - {fileID: 1564881929}
   arrangeSpawnPointsAroundCell: 1
   spawnDistanceOutsideNucleus: 500
-  spawnRingRadiusFloor: 0
+  spawnRingRadiusFloor: 990
+  spawnRingRadiusFloorByIntensity:
+  - 990
+  - 892
+  - 794
+  - 696
   spawnFormation: 0
   cellData: {fileID: 11400000, guid: 8d4e8398eedc76c4dadb8604f89b9e1b, type: 2}
   preSpawnDelayMs: 200

@@ -608,6 +608,7 @@ namespace CosmicShore.UI
         RectTransform _root, _page;
         VoyageScoreboard _shown;
         VoyageAwardsBoard _awards;
+        VoyageRaceBoard _raceBoard;
         float _pressFrom;
         CursorLockMode _cursorLock;
         bool _cursorVisible, _cursorHeld;
@@ -709,6 +710,13 @@ namespace CosmicShore.UI
             if (VoyageAwardsBoard.Draws(b))
             {
                 (_awards ??= new VoyageAwardsBoard(_kit, _lines)).Build(frame, b);
+                Buttons(frame, b);
+                return;
+            }
+            // The Ark Race's own board: every Ark and every vessel's haul (Shombith, 2026-12-03).
+            if (VoyageRaceBoard.Draws(b))
+            {
+                (_raceBoard ??= new VoyageRaceBoard(_kit, _lines)).Build(frame, b);
                 Buttons(frame, b);
                 return;
             }

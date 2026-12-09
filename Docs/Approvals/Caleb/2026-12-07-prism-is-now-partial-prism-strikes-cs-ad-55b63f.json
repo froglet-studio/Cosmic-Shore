@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-07-prism-is-now-partial-prism-strikes-cs-ad-55b63f",
+  "to": "Caleb",
+  "by": "Shombith",
+  "date": "2026-12-07T18:15:00+00:00",
+  "area": "Prism (Controller/Vessel/Prism.cs)",
+  "summary": "Prism is now partial; Prism.Strikes.cs adds StrikeListener (reset on pool reuse) and StruckOnHull, called in Damage after the silence gate: only plates of an Ark Race Ark (ArkStrikes) hear hits, and their super shields step down to a one-hit shield under a pilot's hit. No other prism changes.",
+  "branch": "claude/project-thread-0mk0xk",
+  "commit": "f00c4165d"
+}
