@@ -749,6 +749,7 @@ namespace CosmicShore.Gameplay
 
             if (!CanCreditReport()) return;
             RoundStats.LifeformsKilled++;
+            CombatHitScoring.CreditCreatureKill(RoundStats, gameData != null ? gameData.ScoringRule : null);
         }
 
         /// <summary>

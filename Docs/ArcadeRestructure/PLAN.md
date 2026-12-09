@@ -77,6 +77,7 @@ them changes here.
 | 10 | Three teams in a Mass-Space match: the first team to 3 broods wins (2026-11-18). |
 | 11 | With 9 vessels an arena hull is still flown once in the WHOLE match, not once per team (2026-11-18). |
 | 12 | The Mass-Space end scoreboard: VC (volume a pilot increased in their own domain) + VD (volume they reduced from the opposing domains; a steal counts as both, shield shells and growth are VC, shrinking is lost) = their score, a personal measure independent of the win; summed per team. With two teams the difference of team totals must equal the difference of volume left at the end: a check that results are reported right. Super-shields broken shown too (2026-11-18). |
+| 13 | **Charge games share one wildlife standard** (2026-12-09): every Charge arcade game spawns a varied handful of fauna (the Ray and the other grown creatures, very few QuadFish) and pays a small share for them, five creatures for one hit on a pilot, so two defensive teams still finish while pilots stay the target. Table: `Tools/Build/charge_wildlife.json`; writer: `author_charge_wildlife.py --report`. Joust and Broadside are not covered yet. |
 
 ## Landed
 
