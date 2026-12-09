@@ -1,8 +1,8 @@
 {
  "counts": {
   "exempt": 7,
-  "grey": 600,
-  "ui": 1243,
+  "grey": 601,
+  "ui": 1244,
   "world": 1
  },
  "doc": "Docs/VesselModels/COLOR_TRACE.md",
@@ -5913,20 +5913,10 @@
    "kind": "sprite",
    "sha": "b4f2403937286a0f"
   },
-  "Assets/_Graphics/Epic Toon FX/Textures/glow1.png": {
-   "coloured": 0.0,
-   "kind": "texture",
-   "sha": "32f3a94d42a93bf8"
-  },
   "Assets/_Graphics/Epic Toon FX/Textures/magic_line.png": {
    "coloured": 0.0,
    "kind": "texture",
    "sha": "f96a40beaa3ea49b"
-  },
-  "Assets/_Graphics/Epic Toon FX/Textures/ring.png": {
-   "coloured": 0.0,
-   "kind": "texture",
-   "sha": "c64f1ceedfb1990c"
   },
   "Assets/_Graphics/Hangar/Ability_Button.png": {
    "coloured": 1.0,
@@ -11234,6 +11224,11 @@
    "kind": "sprite",
    "sha": "5b72e42b0d7447b7"
   },
+  "Assets/_Graphics/UI/Kit/kit_box_line.png": {
+   "coloured": 0.0,
+   "kind": "sprite",
+   "sha": "d4c2e84ceb155622"
+  },
   "Assets/_Graphics/UI/Kit/kit_bracket.png": {
    "coloured": 0.0,
    "kind": "sprite",
@@ -11253,6 +11248,11 @@
    "coloured": 0.0,
    "kind": "sprite",
    "sha": "5422dbbd465c50dd"
+  },
+  "Assets/_Graphics/UI/Kit/kit_diamond_line.png": {
+   "coloured": 0.0,
+   "kind": "sprite",
+   "sha": "fefbf16f8d8427f7"
   },
   "Assets/_Graphics/UI/Kit/kit_fade_h.png": {
    "coloured": 0.0,
@@ -11283,6 +11283,11 @@
    "coloured": 0.0,
    "kind": "sprite",
    "sha": "267e8f17134bcb1d"
+  },
+  "Assets/_Graphics/UI/Kit/kit_hoop_line.png": {
+   "coloured": 0.0,
+   "kind": "sprite",
+   "sha": "7619e807e9c768bb"
   },
   "Assets/_Graphics/UI/Kit/kit_oct_fill.png": {
    "coloured": 0.0,
@@ -11617,6 +11622,13 @@
    "graded": "ui",
    "kind": "sprite",
    "sha": "19f2d9eae9c34f75",
+   "why": "drawn on a canvas: the default UI material or a repo UI shader grades it"
+  },
+  "Assets/_Graphics/Video/Minigames/GameCardBackground_Rampage.jpg": {
+   "coloured": 0.6175,
+   "graded": "ui",
+   "kind": "sprite",
+   "sha": "023a057da3084a04",
    "why": "drawn on a canvas: the default UI material or a repo UI shader grades it"
   },
   "Assets/_Graphics/{LEGACY}/Minigames/BLOCK BANDIT selected.png": {

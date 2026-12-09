@@ -4687,6 +4687,27 @@ crystal is a handful of objects, not the 2,000-instance surface that law exists 
 
 ---
 
+### 31.3 The look of the capture, redrawn as a layer (world-look R1, 2026-12-09)
+
+Garrett, on the first R1 sheet: *"we put a lot of work into giving each vessel its own omnicrystal effect ... i
+don't want to loose those advancements. but i can appreciate that these moments could potentially use a bit more
+juice, but i don't want to over do it."* He approved the side by side ("this seems fine"). So every vessel's own
+omni morph (§31.1a) and elemental hull fusion (`CRYSTAL_HULL_FUSION.md`) stays as it is, and:
+
+- **The flare is contrast, not brightness.** `CrystalCaptureConfigSO` now flares the bright (face) colour to
+  `faceFlareGain` 1.35 and the dull (body) colour to `bodyFlareGain` 0.45 on the same curve, in place of 3x on both
+  (a whole-crystal gain washed the facets into one band: the switch ring's lesson). The coupling with
+  `ElementalCrystalDimming` above still holds: move one and re-judge the other.
+- **The husk is the crystal's own facets.** The four element husks (rebuilt in place, same guids and ids) and a new
+  omni burst are `CrystalShardBurst`s: 8 prism-cut shards in the element's own omni plate (Mass triangle, Charge
+  pentagon, Time rhombus, Space square), sized in crystal radii, strung into the wake, gone in 0.36 s on the clock.
+  The old husk was 60 flat triangles that lived 3 / (0.07 x speed) s. The mine and the maze crystal keep the dummy.
+- **The fusion's mate** flares the faces to the entry's `flareGain` (now 1.5) while the body darkens to the config's
+  `mateBodyGain` 0.7, and the first face to touch throws a 5-shard spark (0.22 s, inside the 0.3 s mate).
+
+The look is specified once in `Tools/Build/look_kit/specs/crystal_capture.json` and `crystal_fusion_spark.json`,
+gated by `verify.py` and written by `wire_crystal_capture.py`; edit the spec, never the assets.
+
 ## 32. Flora get POPULATIONS — and the gyroid becomes a colony (Aug 2026)
 
 Fauna have had a population pipeline since §6.1: a seed floor, a hard cap, and **reproduction as the

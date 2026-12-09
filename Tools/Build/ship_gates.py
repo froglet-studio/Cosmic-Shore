@@ -73,6 +73,12 @@ STATIC = [
     ('ship_triage_self_test', 'Tools/Build/ship_triage.py', ['--self-test']),
     ('editor_themes', 'Tools/Build/author_editor_themes.py', ['--check']),
     ('editor_themes_self_test', 'Tools/Build/author_editor_themes.py', ['--self-test']),
+    ('card_short_lines', 'Tools/Build/author_card_short_lines.py', ['--check']),
+    ('card_short_lines_self_test', 'Tools/Build/author_card_short_lines.py', ['--self-test']),
+    ('charge_wildlife', 'Tools/Build/author_charge_wildlife.py', ['--check']),
+    ('charge_wildlife_self_test', 'Tools/Build/author_charge_wildlife.py', ['--self-test']),
+    ('card_acts', 'Tools/Build/author_card_acts.py', ['--check']),
+    ('card_acts_self_test', 'Tools/Build/author_card_acts.py', ['--self-test']),
     # Every colour comes from the colour set (Garrett, 2026-11-10, LOCKED; Docs/VesselModels/COLOR_TRACE.md): every
     # authored colour is traced, every set's values are kept apart, and every coloured texture is graded.
     ('colour_trace', 'Tools/Build/colour_trace.py', ['--check']),
@@ -92,7 +98,8 @@ STATIC = [
 # Every asset generator's drift gate, plus the two generators whose names do not end in _assets.
 GENERATOR_GLOB = 'Tools/Build/author_*_assets.py'
 GENERATOR_EXTRA = ['Tools/Build/author_skimrace_ai_config.py', 'Tools/Build/author_lifeform_heart_sizes.py',
-                   'Tools/Build/pilot_art/author.py']   # the pilot portraits: re-finish every source, compare to disk
+                   'Tools/Build/pilot_art/author.py',   # the pilot portraits: re-finish every source, compare to disk
+                   'Tools/Build/author_untested_lifeforms_cell.py']   # the Cell Selector's untested-lifeforms world
 
 
 def generators(root=ROOT):

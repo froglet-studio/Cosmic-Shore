@@ -1,0 +1,62 @@
+{
+  "name": "grizzly_bomb_shell",
+  "round": "R3 (Docs/Shaders/WORLD_LOOK_SKILL_PLAN.md section 8)",
+  "fact": "a live bomb: its casing pings outward like a sonar return while it flies, and collapses onto it, faster, once it is armed (frozen)",
+  "replaces": "the additive halo quad and the additive ring quad on GrizzlyBomb.prefab, both turned to the camera (the audit's third-worst flat offender); every beat is kept: the ping, the collapse, the arming flash",
+  "layered_on": "the bomb's own sea-mine body (the dark fresnel core, the twelve tumbling spikes, the spike snap on arming), which is unchanged; Garrett 2026-12-09: keep the bespoke work, a bit more juice, don't overdo it",
+  "owner": {
+    "what": "the bomb (Grizzly trigger bomb, the Orca's bomb seat)",
+    "size": "bomb radius",
+    "radius_units": [1.0, 2.0],
+    "radius_note": "GrizzlyTriggerBombConfigSO min/maxProjectileScale 2-4 (a diameter); the Orca's bombScale 3.75",
+    "chase_distance_units": 30
+  },
+  "primitive": "shard_shell",
+  "rules": [1, 3, 4, 5, 6, 7, 9, 10, 11, 13],
+  "shards": {
+    "shape_by_element": {
+      "Casing": "triangle"
+    },
+    "why_shapes": "the casing's own geometry: the icosahedron's faces, seated between the twelve spikes on its vertex axes. Not an element plate: the bomb's fact is danger, not an element",
+    "count": 20,
+    "plate_radius": 0.3,
+    "thickness": 0.12,
+    "bevel": 0.25,
+    "seed": 0
+  },
+  "shell": {
+    "beats": {
+      "flight": {"hz": 1.6, "born_radius": 1.8, "ping_radius": 5.5, "in_share": 0.15},
+      "armed": {"hz": 3.5, "from_radius": 4.5, "to_radius": 2.3, "in_share": 0.2, "out_from": 0.85}
+    },
+    "why_radii": "born just outside the flying spikes' tips (0.8 x 2 = 1.6 radii), a collapse closes just outside the armed tips (1.05 x 2 = 2.1); the ping reaches about where the old ring sprite's visible ring faded",
+    "arm_flash": 0.8,
+    "face_intensity": 1.5
+  },
+  "flare": {
+    "face_gain": 1.8,
+    "body_gain": 0.6,
+    "note": "the arming flash: the plates' face brightens 1.8x and settles over spikesDeploySeconds; the body is the core's darkness"
+  },
+  "motion": {
+    "life_seconds": 0.625,
+    "in": "eased",
+    "out": "eased",
+    "note": "a loop while the bomb flies: one ping is 1 / 1.6 s; a ping already out finishes before the collapses start"
+  },
+  "payoff_seconds": 0.625,
+  "payoff_note": "each beat ends (its plates shrunk to nothing) before the next is born",
+  "colour": "the bomb's danger colour at full value on the square-on face, the core's dark body edge-on (GrizzlyTriggerBombConfigSO.BombColor, the Orca's BombColor); nothing keyed by element",
+  "material": "the core's shared SpreadFresnel material, MaterialPropertyBlock only (push off, colour pair turned round)",
+  "budget": {
+    "triangles": 500,
+    "materials": 1,
+    "renderers": 1
+  },
+  "distances": {
+    "chase": 30,
+    "far": 1000,
+    "far_note": "under 2 px at 1,000 u: the far view keeps the bomb's lit prisms (PrismLit) and the blast, not the casing",
+    "card": "not on a card: a moment of play"
+  }
+}

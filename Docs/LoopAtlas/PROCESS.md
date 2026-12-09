@@ -1,28 +1,30 @@
 # How work moves through the Loop Atlas
 
 The atlas is a tool for proposing, planning, inspecting and developing the game, not only a picture of it (Garrett,
-2026-11-19). Each layer of the map is a kind of work:
+2026-11-19). Each layer of the map is a kind of work. The words used here (layer, step, enact, build order, Board,
+atlas database, workbench) are defined in `GLOSSARY.md`.
 
 | Layer | Holds | Changing it is | Who changes it |
 | --- | --- | --- | --- |
 | **Proposed** | Suggestions, insights, fills for holes: what could be. | **Brainstorming** | Anyone, Claude included. Cheap and reversible. |
 | **Planned** | What the team decided and has not built. | **Planning** | The model's owner (Garrett, for now), or the area owner he hands it to. |
-| **Now** | What the game is today. | **Development** | Only by building. Now changes when the game changes. |
+| **Current** | What the game is today (data key `now`). | **Development** | Only by building. Current changes when the game changes. |
 
-An idea **graduates** upward: Proposed, then Planned, then Now. Reaching Now does not just edit text: it opens a
+An idea **graduates** upward: Proposed, then Planned, then Current. Reaching Current does not just edit text: it opens a
 **build order**, and the build order is closed when the game has the change. That is how the atlas goes straight
 into development.
 
 ```
  brainstorm             planning                 development
- Proposed  ── plan ──>  Planned  ── develop ──>  build order ── start ──> building ── done ──>  Now
+ Proposed  ── plan ──>  Planned  ── enact ──>  build order ── start ──> building ── done ──>  Current
     ^  |                                  (queued)                                          (rewritten)
     |  └─ drop (reason kept)                 └─ drop (reason kept)
     └─ propose (anyone, any time; holes too)
 ```
 
-`develop` can also take an idea straight from Proposed when the owner says so. A hole's proposed fill graduates the
-same way (`plan <loop> --hole N`).
+**Enact** is the step's name on the pages and in this guide; the CLI calls it `develop` (`enact` is an alias) and the
+database stores it as `step: develop`. Enact can also take an idea straight from Proposed when the owner says so. A
+hole's proposed fill graduates the same way (`plan <loop> --hole N`).
 
 ## The steps
 
@@ -34,15 +36,15 @@ open proposals, holes and the latest moves.
 | --- | --- | --- |
 | Brainstorm | `loop_atlas.py propose <loop> --note "..." --by <who>` | Writes the loop's Proposed layer. Claude may run it. |
 | Plan | `loop_atlas.py plan <loop> --by <person>` | Moves the proposal to Planned (`plan.s: decided`). `--hole N` plans a hole's fill instead. |
-| Develop | `loop_atlas.py develop <loop> --by <person>` | Opens a build order (`build.s: queued`) with the plan as what to build. |
+| Enact | `loop_atlas.py enact <loop> --by <person>` (or `develop`) | Opens a build order (`build.s: queued`) with the plan as what to build. |
 | Start | `loop_atlas.py start <loop> --branch <b> --by <who>` | The build order is being built on that branch. |
-| Done | `loop_atlas.py done <loop> --by <person> [--note "..."] [--status built\|part\|signed]` | The game has it: Now is rewritten, the build order closes, a plan that was exactly this build is cleared. |
+| Done | `loop_atlas.py done <loop> --by <person> [--note "..."] [--status built\|part\|signed]` | The game has it: Current is rewritten, the build order closes, a plan that was exactly this build is cleared. |
 | Drop | `loop_atlas.py drop <loop> --why "..." --by <who>` | Removes a proposal or a build order; the reason stays in the ledger. |
 
-The proposals P1 to P12 move the same way (`plan P5`, `develop P5`, `start P5`, `done P5`), through `stage`:
+The proposals P1 to P12 move the same way (`plan P5`, `enact P5`, `start P5`, `done P5`), through `stage`:
 proposed, planned, building, current, or dropped.
 
-`plan`, `develop` and `done` refuse `--by Claude`: they are decisions, and the person who made one is the one named.
+`plan`, `enact` (`develop`) and `done` refuse `--by Claude`: they are decisions, and the person who made one is the one named.
 A session that records a decision names the person whose word it was.
 
 A brand-new loop (not an edit to an existing one) is added by hand to the right `model/loops/*.yaml` with `in: x`
@@ -54,7 +56,7 @@ The same steps run any kind of product work, not only gameplay loops. `model/ite
 (Game, App, AI, Art and sound, Launch, Tooling; add an area there when one is missing). An item has the loop's
 layers (`prop`, `plan`, `now`, `build`, `holes`) and an optional `loops` list of the loops it serves. A new idea is
 `loop_atlas.py idea <id> --area <area> --name "..." --note "..." --by <who>`: it starts on Proposed only, and from
-there `plan`, `develop`, `start`, `done` and `drop` take an item id like a loop id. An idea dropped before it was
+there `plan`, `enact`, `start`, `done` and `drop` take an item id like a loop id. An idea dropped before it was
 planned leaves the file.
 
 ## From the map: anyone asks, the owner decides
@@ -64,13 +66,37 @@ repo: it lists every build order, plan and proposal (loops, items and P1 to P12)
 
 | Who | Can do on the map | Stored in |
 | --- | --- | --- |
-| Anyone who can use the page | **+ New idea** in any area; a note or suggestion on a loop's card; **Ask to plan / build / drop** anything | `requests`, `notes` |
-| An editor of the page (the model's owner) | **Plan**, **Build**, **Drop** at once; **Approve** or **Decline** what others asked; accept a suggestion | `decisions`, `verdicts` (editors only) |
+| Anyone who can use the page | **+ New idea** in any area; a note or suggestion on a loop's card; **Ask to plan / build / drop** anything | `requests`, `notes` (the atlas database) |
+| An editor of the page (the model's owner) | **Plan**, **Build** (enact), **Drop** at once; **Approve** or **Decline** what others asked; accept a suggestion | `decisions`, `verdicts` (editors only) |
 | The steward session | Puts it into the model and marks it | `applied` (editors only) |
 
 A loop's card on the map has the same buttons under "Move it along". Brainstorming needs nobody's yes, so ideas and
 accepted suggestions go in as they are; planning and building come only from `decisions`, which only an editor can
 write, and the steward names that editor in the ledger. Nothing a request says is a decision.
+
+## Vessel reworks: edit a vessel's ability matrix
+
+Garrett, 2026-12-08: "I want to be able to zoom into a vessel and edit its ability matrix, which then send off the
+correct prompts to begin reworking a vessel according to those changes."
+
+The map's **Vessel workbench** (`vessels.html`, opened from the switcher's tab bar or the "Edit the <vessel>'s ability
+matrix" button on any vessel or ability card) shows one vessel's matrix: its five elements against ability, what it
+does, trigger, what more of the element changes, loop shape, level-5 upgrade and what the upgrade does. Pick a layer:
+Current is the game, Planned lays planned and enacted reworks over it, Proposed lays proposals over that.
+
+| Button | Who | Writes | What happens |
+| --- | --- | --- | --- |
+| **Propose** | anyone signed in | `requests` `{step: rework, vessel, changes, name, note}` | Next steward run adds it to `fleet/<Vessel>.yaml` `reworks` as `proposed`. |
+| **Plan it** | an editor | the request, plus `decisions` `{step: plan, target: rw-<vessel>-<id>}` | It goes in as `planned`; its work order is written to `reworks/<id>.md`. |
+| **Enact** | an editor | the request, plus `decisions` `{step: develop}` | It goes in as `building` with a queued build order; the steward takes it like any build order (a draft PR). |
+| **Copy the prompts** | anyone | nothing | The whole prompt (or one work order) on the clipboard, to start the build now in your own session. |
+
+A rework's id is `rw-<vessel>-<last six letters of the map request id>`, so the page and the steward agree on it.
+The prompts come from `model/rework.yaml`: an intro plus one work order per area the change touches (design docs,
+actions and ability map, names, icon, Fleet Codex, AI genes, the atlas), each naming its skill. `loop_atlas.py done
+rw-...` in the build's PR rewrites the vessel's Current kit from the change. Steps by hand:
+`loop_atlas.py propose-rework <Vessel> --changes '{"Mass": {"ability": "Bastion"}}' --by <who>`, then
+`plan|enact|start|done|drop rw-...` as for a loop; `vessel_rework.py prompt rw-...` prints the prompts.
 
 ## The steward run
 
@@ -93,7 +119,7 @@ A scheduled Claude session (daily) keeps the atlas moving; the `/loop-atlas` ski
   verify rule), and runs `done` in the same PR that lands the change, so the atlas and the build merge together.
 - The other way round counts too: a PR that changes a loop in the game without a build order updates that loop's
   `now` in the same PR (`done` needs a build order; for this case edit `now` by hand). Changing the game is changing
-  Now.
+  Current.
 - A build order that is not worth building after all is dropped with the reason, never left to rot. `BOARD.md` shows
   how old each one is.
 

@@ -105,7 +105,7 @@ S = dict(
     tile=K.kit_script("KitTile"), cover=K.kit_script("KitCoverImage"), entrance=K.kit_script("KitEntrance"),
     ambient=K.kit_script("KitAmbient"), spark=K.kit_script("KitSpark"), shake=K.kit_script("KitShake"),
     lineup=script("ConfigureSeatLineup"), pedestal=script("ConfigureSeatPedestal"),
-    seatcard=script("ConfigureSeatCard"),
+    seatcard=script("ConfigureSeatCard"), crewstage=script("ConfigureCrewStage"),
     stepper=script("IntensityStepper"), pip=script("KitIntensityPip"), gradient=K.kit_script("KitGradient"),
 )
 RAW_IMAGE = "1344c3c82d62a2a41a3576d8abb8e3ea"
@@ -1287,9 +1287,21 @@ def ped_w(kind):
     return (G_INNER - (G_SEATS[kind] - 1) * PED_GAP[kind]) // G_SEATS[kind]
 
 
+# Rev 170 B (Shombith, 2026-12-08: "Lets build B"): the crew stage under the seat's head on the Arcade card - the picked
+# pilot's hull with a face on each of its seats and the seats as a list beside it, shown only for a vessel with crew seats
+# (SO_Vessel.CrewSeats); the rows under it move up into its place while it is hidden (ConfigureSeatCard.crewShift).
+CREW_KINDS = ("arcade",)
+CREW_H, CREW_SPOTS = 144, 4                          # the picture is CREW_H square; four seats (the Orca's)
+CREW_FACE, CREW_ROW_GAP, CREW_LIST_GAP = 28, 4, 14
+CREW_ROW_H = (CREW_H - (CREW_SPOTS - 1) * CREW_ROW_GAP) // CREW_SPOTS
+ORCA_SQUAD_ART = K.meta_guid("Assets/_Graphics/CardImages/Orca_large.png")   # placeholder until a card binds a hull
+
+
 def g_sections(kind):
     """The card's sections, top to bottom, as (name, height) - the pilots' height fills what the others leave."""
     secs = [("intensity", G_INT_H), ("pilots", None), ("seat", SEAT_HEAD_H)]
+    if kind in CREW_KINDS:
+        secs.append(("crew", CREW_H))
     if kind == "maelstrom":
         secs.insert(0, ("games", G_GAMES_H))
     if kind == "arena":
@@ -1298,7 +1310,7 @@ def g_sections(kind):
 
 
 # The gap under each section: the seat card's rows sit closer together than the card's sections.
-SEC_GAP_AFTER = {"seat": 8, "vessel": SEAT_ROW_GAP, "ai": SEAT_ROW_GAP}
+SEC_GAP_AFTER = {"seat": 8, "crew": SEAT_ROW_GAP, "vessel": SEAT_ROW_GAP, "ai": SEAT_ROW_GAP}
 
 
 def sec_gap(name):
@@ -1645,8 +1657,78 @@ def g_ai(cfg, y, kind):
     return row
 
 
+def g_crew(cfg, y):
+    """Rev 170 B: the crew stage - the hull's picture with a face per seat on the seat's own place (ConfigureCrewStage
+    puts each on its SO_Vessel.CrewSeats anchor), and the seats as a list beside it: the seat, its element, who sits there
+    and what a press does. Hidden until the picked seat's hull has crew seats."""
+    stage = cfg.child(N("CrewStage", "CrewStage", TL(G_PAD_L, y, G_INNER, CREW_H)))
+    stage.add("cg", 225, canvas_group(False))
+    pic = stage.child(N("CrewStage/Picture", "Picture", TL(0, 0, CREW_H, CREW_H)))
+    art_node(pic, "CrewStage/Picture/Hull", "Hull", STRETCH, ORCA_SQUAD_ART, preserve=True)
+    for i in range(CREW_SPOTS):
+        key = f"CrewStage/Spot{i}"
+        spot = pic.child(N(key, f"Spot{i}", R((0, 0), None, (CREW_H / 2, CREW_H / 2), (CREW_FACE, CREW_FACE), (0.5, 0.5))))
+        spot.add("cg", 225, canvas_group(True))
+        plain_image(spot, f"{key}/Ring", "Ring", STRETCH, tok("SurfaceLight"), K.kit_sprite("kit_ring_fill"), raycast=True)
+        art_node(spot, f"{key}/Face", "Face", R((0.5, 0.5), None, (0, 0), (CREW_FACE - 6, CREW_FACE - 6), (0.5, 0.5)),
+                 AVATAR_PLACEHOLDER, preserve=True)
+        badge = spot.child(N(f"{key}/Ai", "Ai", R((1, 0), None, (4, -4), (22, 14), (1, 0))))
+        badge.add("cg", 225, canvas_group(False))
+        image_node(badge, f"{key}/Ai/Plate", "Plate", STRETCH, "SurfaceVeryDark", K.kit_sprite("kit_pill_line1"), sliced=True)
+        label(badge.child(N(f"{key}/Ai/Word", "Word", STRETCH)), "AI", "Label", "NeutralLightest", align="center")
+        spot.add("audio", 114, A.menu_audio(2)).add("button", 114, tint_button(f"{key}/Ring", normal=1))
+    list_x = CREW_H + CREW_LIST_GAP
+    list_w = G_INNER - list_x
+    verb_w, elem_w, seat_w = 96, 72, 96
+    occ_w = list_w - 12 - seat_w - 8 - elem_w - 8 - verb_w - 12
+    assert occ_w >= 96, f"the crew list leaves a name {occ_w} px"
+    assert CREW_ROW_H >= 28, f"a crew row is {CREW_ROW_H} px: too tight for a name"
+    for i in range(CREW_SPOTS):
+        key = f"CrewStage/Row{i}"
+        row = stage.child(N(key, f"Row{i}", TL(list_x, i * (CREW_ROW_H + CREW_ROW_GAP), list_w, CREW_ROW_H)))
+        row.add("cg", 225, canvas_group(True))
+        row.child(N(f"{key}/Plate", "Plate", STRETCH)).add("cr", 222, K.canvas_renderer()) \
+            .add("img", 114, K.image(tok("SurfaceLight"), K.kit_sprite(SOFT["seg"]["line"]), True, raycast=True))
+        row.child(N(f"{key}/Picked", "Picked", STRETCH)).add("cr", 222, K.canvas_renderer()) \
+            .add("img", 114, hidden_image(tok("Selection"), K.kit_sprite(SOFT["seg"]["sel1"]), True))
+        ty = (CREW_ROW_H - 24) // 2
+        label_e(row.child(N(f"{key}/Seat", "Seat", TL(12, ty, seat_w, 24))), "Helm", "Body", "TextLight")
+        label_e(row.child(N(f"{key}/Element", "Element", TL(12 + seat_w + 8, ty + 2, elem_w, 20))), "Time", "Label",
+                "NeutralLightest")
+        label_e(row.child(N(f"{key}/Occupant", "Occupant", TR(12 + verb_w + 8, ty, occ_w, 24))), "AI", "Body", "TextLight",
+                align="right")
+        label_e(row.child(N(f"{key}/Verb", "Verb", TR(12, ty + 2, verb_w, 20))), "", "Label", "Selection", align="right")
+        row.add("audio", 114, A.menu_audio(2)).add("button", 114, soft_button(f"{key}/Plate", key))
+    stage.add("crewstage", 114, lambda ctx, go: mono(go, S["crewstage"],
+        f"  hullImage: {ref(ctx.c('CrewStage/Picture/Hull', 'img'))}\n"
+        f"  picture: {ref(ctx.rt('CrewStage/Picture'))}\n"
+        "  spots:\n" + "".join(
+            f"  - Rect: {ref(ctx.rt(f'CrewStage/Spot{i}'))}\n"
+            f"    Group: {ref(ctx.c(f'CrewStage/Spot{i}', 'cg'))}\n"
+            f"    Button: {ref(ctx.c(f'CrewStage/Spot{i}', 'button'))}\n"
+            f"    Ring: {ref(ctx.c(f'CrewStage/Spot{i}/Ring', 'img'))}\n"
+            f"    Face: {ref(ctx.c(f'CrewStage/Spot{i}/Face', 'img'))}\n"
+            f"    AiBadge: {ref(ctx.c(f'CrewStage/Spot{i}/Ai', 'cg'))}\n" for i in range(CREW_SPOTS))
+        + "  rows:\n" + "".join(
+            f"  - Group: {ref(ctx.c(f'CrewStage/Row{i}', 'cg'))}\n"
+            f"    Button: {ref(ctx.c(f'CrewStage/Row{i}', 'button'))}\n"
+            f"    Picked: {ref(ctx.c(f'CrewStage/Row{i}/Picked', 'img'))}\n"
+            f"    Seat: {ref(ctx.c(f'CrewStage/Row{i}/Seat', 'tmp'))}\n"
+            f"    Element: {ref(ctx.c(f'CrewStage/Row{i}/Element', 'tmp'))}\n"
+            f"    Occupant: {ref(ctx.c(f'CrewStage/Row{i}/Occupant', 'tmp'))}\n"
+            f"    Verb: {ref(ctx.c(f'CrewStage/Row{i}/Verb', 'tmp'))}\n" for i in range(CREW_SPOTS))
+        + "  aiName: AI\n  yourSeat: Your seat\n  sitHere: Sit here\n  taken: Taken\n"
+        + f"  colorSet: {K.ref(11400000, COLOR_SET, 2)}\n"
+        f"  theme: {K.ref(11400000, K.THEME, 2)}\n"))
+    return stage
+
+
 def seat_card_body(ctx, go, kind):
     """ConfigureSeatCard on the seat's head row: it draws the head, shows the two rows and lights the team tiles."""
+    crew = (f"  crewStage: {ref(ctx.c('CrewStage', 'crewstage'))}\n"
+            f"  crewStageGroup: {ref(ctx.c('CrewStage', 'cg'))}\n"
+            f"  crewShift: {CREW_H + sec_gap('crew')}\n") if kind in CREW_KINDS else \
+        "  crewStage: {fileID: 0}\n  crewStageGroup: {fileID: 0}\n  crewShift: 0\n"
     return mono(go, S["seatcard"],
                 f"  seatDot: {ref(ctx.c('SeatCard/Dot', 'img'))}\n"
                 f"  seatText: {ref(ctx.c('SeatCard/Seat', 'tmp'))}\n"
@@ -1666,7 +1748,8 @@ def seat_card_body(ctx, go, kind):
                     f"    Name: {ref(ctx.c(f'DomainRow/{dname}/Name', 'tmp'))}\n"
                     f"    Count: {ref(ctx.c(f'DomainRow/{dname}/Count', 'tmp'))}\n" for dname, dval in DOMAINS)
                 + f"  colorSet: {K.ref(11400000, COLOR_SET, 2)}\n"
-                f"  theme: {K.ref(11400000, K.THEME, 2)}\n")
+                f"  theme: {K.ref(11400000, K.THEME, 2)}\n"
+                + crew)
 
 
 def chevron(parent, key, name, r, glyph):
@@ -1749,6 +1832,8 @@ def g_column(chrome, kind):
             g_pilots(cfg, y, kind)
         elif name == "seat":
             head = g_seat_head(cfg, y)
+        elif name == "crew":
+            g_crew(cfg, y)
         elif name == "vessel":
             g_vessel(cfg, y)
         elif name == "ai":
@@ -3066,9 +3151,31 @@ def validate_g(text, body, V, kind, view):
     assert f"  variant: {K.VARIANTS['Commit']}\n  fill: 1\n" in start, f"{view}: START is not the solid Ruby Commit slab (Play / Ready)"
     assert "START GAME" not in [w.upper() for w in re.findall(r"^  m_text: (.*)$", text, re.M)], \
         f"{view}: the old START GAME button is back"
+    validate_crew(text, card, V, kind, view)
     if kind in G_KINDS:
         validate_g_controls(text, V, view)
     validate_g_card(text, body, V, kind, view)
+
+
+def validate_crew(text, card, V, kind, view):
+    """Rev 170 B (Shombith, 2026-12-08: "Lets build B"): the Arcade card's crew stage - wired to the seat card, a face and
+    a list row per seat, its parts all wired, hidden at rest, sitting between the seat's head and the Difficulty row, and
+    the shift the rows take while it is hidden equal to its height and gap."""
+    if kind not in CREW_KINDS:
+        assert "  crewStage: {fileID: 0}\n" in card, f"{view}: a crew stage on a card that has no room for it"
+        return
+    wired(text, card, "crewStage", S["crewstage"], view)
+    wired(text, card, "crewStageGroup", 225, view)
+    assert f"  crewShift: {CREW_H + sec_gap('crew')}\n" in card, f"{view}: the rows under the crew stage move by the wrong amount"
+    _, stage = comp_doc(text, V("CrewStage#crewstage"))
+    assert stage.count("  - Rect: ") == CREW_SPOTS and stage.count("  - Group: ") == CREW_SPOTS, \
+        f"{view}: the crew stage needs {CREW_SPOTS} faces and {CREW_SPOTS} rows"
+    assert "{fileID: 0}" not in stage.split("  hullImage:")[1].split("  aiName:")[0], f"{view}: a part of the crew stage is unwired"
+    for word in ("aiName: AI", "yourSeat: Your seat", "sitHere: Sit here", "taken: Taken"):
+        assert f"  {word}\n" in stage, f"{view}: the crew stage's word '{word}' is not authored"
+    assert "  m_Alpha: 0\n" in A.doc_of(text, V("CrewStage#cg"))[1], f"{view}: the crew stage shows at rest (it is for crew hulls only)"
+    y = lambda k: float(re.search(r"m_AnchoredPosition: \{x: [-\d.]+, y: ([-\d.]+)\}", A.doc_of(text, V(f"{k}#rt"))[1]).group(1))
+    assert y("SeatCard") > y("CrewStage") > y("DifficultyRow"), f"{view}: the crew stage is not between the seat's head and the rows"
 
 
 def validate_g_controls(text, V, view):
@@ -3213,6 +3320,10 @@ def self_test(files):
     arena, mael, ped = prefab_path("ConfigureArenaView"), prefab_path("ConfigureMaelstromView"), prefab_path("ConfigureSeatPedestal")
     lb_row, pool_row = prefab_path("LeaderboardRow"), prefab_path("ConfigurePoolRow")
     cases = [
+        ("the crew stage unwired from the seat card", lambda f: f.__setitem__(view, re.sub(
+            r"(  crewStage: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[view], count=1)), validate_prefabs),
+        ("the crew stage's Taken word missing", lambda f: f.__setitem__(view, f[view].replace("  taken: Taken\n", "  taken: \n", 1)),
+         validate_prefabs),
         omni_plant + (validate_prefabs,),
         shape_plant + (validate_prefabs,),
         ("the leaderboard row's entrance stripped", lambda f: f.__setitem__(lb_row, M.strip_entrances(f[lb_row])),

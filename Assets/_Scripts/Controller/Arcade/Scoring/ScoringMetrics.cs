@@ -35,6 +35,7 @@ namespace CosmicShore.Gameplay
             // The second float-backed metric, rounded here for the same reason. A LIVE stock -
             // it falls when a rival takes your mass - so it is the one metric that can go DOWN.
             ScoringMetric.VolumeRemaining   => Mathf.RoundToInt(Mathf.Max(0f, stats.VolumeRemaining)),
+            ScoringMetric.VolumeBooks       => Mathf.RoundToInt(Mathf.Max(0f, stats.BooksTotal)),
             _                               => 0,
         };
 

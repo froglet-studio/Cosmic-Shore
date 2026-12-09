@@ -13,7 +13,7 @@ https://claude.ai/artifact/QUiM5ztvnHhkpWgsn4S43K.
 | Path | Holds |
 | --- | --- |
 | `model/meta.yaml` | Schema version, last update, the fleet's order, the default vessel, the link to the vessel page. |
-| `model/vocabulary.yaml` | The ladder of words every loop uses: layers (Now, Planned, Proposed), the eight tiers with their timescales, the twelve drivers, the seven handoffs. |
+| `model/vocabulary.yaml` | The ladder of words every loop uses: layers (Current, data key `now`; Planned; Proposed), the eight tiers with their timescales, the twelve drivers, the seven handoffs. |
 | `model/loops/NN-*.yaml` | The loops, one file per place or group, read in file-name order. |
 | `model/edges.yaml` | Links between loops that are not parent and child: `train`, `cross`, `feed`. |
 | `model/kit.yaml` | What every vessel's kit shares: roles per game type, the flight-feel pulse, the verb archetypes, which drivers each element serves. |
@@ -28,8 +28,13 @@ https://claude.ai/artifact/QUiM5ztvnHhkpWgsn4S43K.
 | `schema.json` | JSON Schema for the assembled model. |
 | `model.json` | The assembled model, **generated**; never edit it by hand. Other tools read this. |
 | `page/atlas.template.html` | The published page with the model taken out. The map's runtime lives here. |
-| `PROCESS.md` | **How work moves**: Proposed is brainstorming, Planned is planning, Now is development; graduation and build orders; the map's Board (anyone asks, the owner decides) and the daily steward run. |
+| `GLOSSARY.md` | **The atlas's words**, generated from `glossary.yaml`: what a view, container, card, lens, layer, step, workbench and the rest mean and where each lives. `froglet_atlas terms` lints the atlas's docs, pages and skills for phrases to avoid. |
+| `CONTRIBUTING.md` | **How to add to the atlas**: a view, a lens, a workbench, a tool or an activity source, with the checks each must pass. |
+| `PROCESS.md` | **How work moves**: Proposed is brainstorming, Planned is planning, Current is development; graduation and build orders; the map's Board (anyone asks, the owner decides) and the daily steward run. |
 | `ledger.jsonl` | One line per lifecycle step (who graduated what, when). Appended by the tool. |
+| `model/rework.yaml` | Vessel reworks: the ability-matrix fields and the prompts an edit sends (work orders per area). Reworks themselves live in `fleet/<Vessel>.yaml` `reworks`. |
+| `reworks/<id>.md` | **Generated** work order (the prompts) of every planned or enacted vessel rework. |
+| `page/vessels.template.html` | The map's vessel workbench: edit a vessel's ability matrix, propose, plan or enact a rework (`PROCESS.md`, Vessel reworks). |
 | `BOARD.md` | The atlas as a work board, **generated**: build orders, decided plans, proposals, holes, recent moves. |
 | `CODE.md` | **The Code Atlas**: how the map zooms from a loop into the whole codebase down to every value (equivalent places, no links), the data model, loading, the anchored camera, the pictures. |
 | `code/links.yaml` | Hand links from loops to the code that implements them (the automatic ones need none). |
@@ -81,7 +86,7 @@ The tool needs PyYAML and jsonschema (`pip install pyyaml jsonschema`).
 | `in` | Layers the loop exists on when not all: `x` only Proposed, `px` Planned and Proposed. |
 | `holes` | Open questions: `on` the layers, `q` the question, `fill` the proposed answer. |
 | `src` | Where the loop came from: a repo path (optionally with a section), or a dated brief. |
-| `build` | A build order: the change graduated to Now that the game does not have yet (`s` queued or building, `what`, `by`, `at`, `branch`). |
+| `build` | A build order: the change enacted (graduated to Current) that the game does not have yet (`s` queued or building, `what`, `by`, `at`, `branch`). |
 | `kit`, `element`, `core` | The role it plays a vessel's kit in, its element, and whether it is on the core path. |
 | `measure` | How a pass is counted and what activation expects of it: `event` (the analytics event one pass fires, `params`), `target`, `first` (the phase of `arc.activation` where a new player first meets it) and `expect` (what they have done by then). `in` its layers, `x` until planned. |
 

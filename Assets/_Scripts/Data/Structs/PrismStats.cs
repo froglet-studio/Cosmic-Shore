@@ -1,5 +1,6 @@
 using System;
 using CosmicShore.Data;
+using UnityEngine;
 
 namespace CosmicShore.Gameplay
 {
@@ -43,5 +44,15 @@ namespace CosmicShore.Gameplay
 
         /// <summary>True when the destroyed prism was super-shielded: a specialist's breach (VolumeLedger).</summary>
         public bool WasSuperShielded;
+
+        /// <summary>
+        /// Where the prism stood when the event happened, valid when <see cref="HasPosition"/> is set. A mode whose
+        /// books count only one zone (Brood Rush counts only the nucleus, Garrett 2026-12-09) reads it through
+        /// <c>VolumeLedger.Counts</c>; every legacy stat ignores it.
+        /// </summary>
+        public Vector3 Position;
+
+        /// <summary>False on an event raised without a place: a zoned ledger does not book it.</summary>
+        public bool HasPosition;
     }
 }

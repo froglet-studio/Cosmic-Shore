@@ -149,6 +149,9 @@ namespace CosmicShore.Data
                 case ScoringMetric.PrismsRemaining:
                 case ScoringMetric.PrismsStolen:
                 case ScoringMetric.VolumeRemaining:
+                // The books (VC + VD) pay making and destroying as one pair; the games scored on them are the
+                // build games, so the card reads Mass, as Treeline's does.
+                case ScoringMetric.VolumeBooks:
                     element = Element.Mass;
                     return true;
 

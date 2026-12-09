@@ -445,8 +445,11 @@ namespace CosmicShore.UI
                 return;
             }
 
+            // The match goes on without this guest (the AI takes the vessel; a Maelstrom deals the next round), so
+            // the menu offers it back: a Leave pressed by accident is not the end of the match (section 103).
+            bool goesOn = gameData != null && (gameData.IsMaelstromMode || gameData.IsTurnRunning);
             Hide();
-            PartyInviteController.Instance.LeavePartyAndReturnToMenuAsync().Forget();
+            PartyInviteController.Instance.LeavePartyAndReturnToMenuAsync(offerRejoin: goesOn).Forget();
         }
 
         public void Show()

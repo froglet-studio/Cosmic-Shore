@@ -325,6 +325,7 @@ namespace CosmicShore.UI
             TickArenaHullClaim();
             TickVesselSelection();
             TickPendingDomainPick();
+            TickCrewPicks();
 
             // The pad moves focus through the EventSystem like any other screen: the configure tree
             // is plain Selectables (intensity nodes, domain tiles, each domain's + AI, Start).
@@ -2893,6 +2894,7 @@ namespace CosmicShore.UI
             _vesselConfirmed = false;
             _vesselSeat = OwnVesselSeat;
             ReleaseArenaHullClaim();
+            ReleaseCrewPick();
             ClearVesselSelectionGate();
 
             // A satellite arena is the expensive half of the preview - it must never outlive the

@@ -1278,6 +1278,11 @@ MonoBehaviour:
       AvoidsOwnDomain: 0
       RivalsMayTake: 1
       ChronicleLine: 'Raced the Arks to {to}.'
+      CellWorlds:
+      - 
+      - Ourobor
+      - 
+      - Orrery
       Always: 1
       CountsUnderway: 0
       Cells: 0
@@ -4122,3 +4127,63 @@ MonoBehaviour:
     ScoreRaceFinishLine: Back to Voyages
     ScoreRaceAgain: Race again
     ScoreRaceAgainLine: The routes dealt again
+    RaceStripStart: 'Leg 1 - {route} for you, {other1} and {other2} for them'
+    RaceStripRunIn: 'To {place} - the start'
+    RaceStripLeg: 'Leg {leg} of 3 - {route} - hoop {hoop} of 3'
+    RaceStripStop: '{place} - every Ark stops one minute'
+    RaceStripAnchored: 'Stopped at {place}'
+    RaceStripHookwater: '{place} ahead - stop or sail through'
+    RaceStripBank: '{place} - one minute to bank'
+    RaceStripOut: Out of the race
+    RaceMapTitle: Race map
+    RaceMapYou: You
+    RaceOrdersTitle: Orders
+    RaceOrderKey: H
+    RacePanelsKey: M
+    RacePanelsHide: Hide the race panels
+    RaceMenuKey: Menu
+    RaceMenuOrders: Race map and orders
+    RaceHoldStop: 'Hold to stop at {place}'
+    RaceHoldStopLine: Do nothing and she sails straight through
+    RaceHoldCancel: 'Hold to sail through {place}'
+    RaceHoldCancelLine: 'She stops in {place} and heals while your squad holds the nucleus'
+    RaceHoldSailOn: Hold to sail on
+    RaceHoldSailOnLine: 'She heals in {place} while your squad holds the nucleus'
+    RaceBankKicker: Window shuts in
+    RaceHeldLine: Every vessel is held at the line until GO
+    RaceLegendNext: Your next hoop
+    RaceLegendHoops: Hoops still to sail
+    RaceLegendPassed: Passed hoops are gone
+    ToastRaceBoost: ARK BOOST
+    ToastRaceBoostSub: '{count} crystals banked - {seconds} seconds of speed'
+    RaceBoostIn: 'Boost in {left}'
+    RaceBoostOn: Boost
+    ToastRacePassYou: '{ark} PASSES YOU'
+    ToastRaceYouPass: 'YOU PASS {ark}'
+    ToastRacePass: '{ark} PASSES {other}'
+    ToastRacePassSub: 'You are {place} on the water'
+    RacePlace1: 1st
+    RacePlace2: 2nd
+    RacePlace3: 3rd
+    RacePlaceOut: Out
+    RaceFinishKicker: '{cell}'
+    RaceFinishTitle: '{place}'
+    RaceFinishLine: 'In at {time} - {hold} crystals banked - the bank shuts in {left}'
+    RaceEndKicker: '{name} - {time}'
+    RaceEndTitleWon: 1st - you won the race
+    RaceEndTitle: '{place} - {ark} won the race'
+    RaceEndTitleOut: 'Out of the race - {ark} won'
+    RaceEndBanked: crystals banked
+    RaceEndBankedOut: crystals banked - scores 0
+    RaceEndIn: 'In at {place} {time}'
+    RaceEndInYou: 'In at {place} {time} - you'
+    RaceEndOut: 'Out on leg {leg} (hull {hull}%)'
+    RaceEndSailing: Still sailing
+    RaceEndCrew: Crew
+    RaceEndCollected: Collected
+    RaceEndYou: You
+    RaceEndWingmate: Wingmate
+    RaceEndAi: AI
+    RaceEndFriend: Friend
+    RaceEndTop: 'Top haul of the race: {vessel}, {count}'
+    RaceEndBest: 'Your best: {vessel}, {count}'

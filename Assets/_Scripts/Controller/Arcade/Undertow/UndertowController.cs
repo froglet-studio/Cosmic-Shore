@@ -55,7 +55,7 @@ namespace CosmicShore.Gameplay
                  "VALUES live on the scoring rule.")]
         [SerializeField] UndertowSettingsSO settings;
 
-        [Tooltip("Drag UndertowScoringRule.asset (metric = CombatPoints, folded with kills).")]
+        [Tooltip("Drag UndertowScoringRule.asset (metric = CombatPoints: bends and wildlife payouts).")]
         [SerializeField] ScoringRuleSO rule;
 
         [Header("Arena")]
@@ -340,10 +340,9 @@ namespace CosmicShore.Gameplay
 
             var winnerRep = gameData.RoundStatsList
                 .Where(s => s != null && s.Domain == winningDomain)
-                // Weighted exactly as the rule folds the domain (bends + kills x killPoints), so the
-                // banner names the pilot who actually contributed most; an unweighted sum picked the
-                // wrong teammate whenever killPoints != 1.
-                .OrderByDescending(s => s.CombatPoints + KillPointsForRep() * s.LifeformsKilled)
+                // CombatPoints already holds bends and wildlife payouts at their weights (the Charge
+                // standard), so the banner names the pilot who actually contributed most.
+                .OrderByDescending(s => s.CombatPoints)
                 .ThenBy(s => s.Name, System.StringComparer.Ordinal)
                 .FirstOrDefault();
             if (winnerRep == null) return;
@@ -359,8 +358,6 @@ namespace CosmicShore.Gameplay
             DisarmHunters();
             SyncFinalScoresSnapshot(winnerRep.Name, winningDomain);
         }
-
-        int KillPointsForRep() => rule is UndertowScoringRuleSO undertow ? undertow.KillPoints : 1;
 
         protected override void SetupNewRound()
         {

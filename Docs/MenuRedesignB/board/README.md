@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-02 from canvas version `1796253995-9a9d` of **Frogma v2**: Rev 51 to Rev 168, 324 boards on 15 tabs. The canvas opens on the tab `ark-pilots`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-08 from canvas version `1796766068-5954` of **Frogma v2**: Rev 51 to Rev 172, 351 boards on 19 tabs. The canvas opens on the tab `friends`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -394,21 +394,21 @@ Copied on 2026-12-02 from canvas version `1796253995-9a9d` of **Frogma v2**: Rev
 
 #### Rev 157 - The Gullbone Cup in game: the race HUD three ways, every race moment, and the start, hoops and Ark fixed
 
-- `R157Compare.dc.html` (not copied yet) - Rev 157 - rival Ark health, the standings, the map and the controls, for A, B and C
-- `R157A.dc.html` (not copied yet) - Rev 157 A - Plates: a hull plate over every Ark in the world, one race strip on top, the orders bottom left (recommended)
-- `R157B.dc.html` (not copied yet) - Rev 157 B - Leaderboard: the standings down the left, a minimap of the three lanes, the orders under it
-- `R157C.dc.html` (not copied yet) - Rev 157 C - Ribbon: the course as a ribbon along the bottom with every Ark on it, rivals marked at the screen edge
-- `R157AStart.dc.html` (not copied yet) - Rev 157 AStart - A at the start: three Arks on the line, held, Ready
-- `R157AGo.dc.html` (not copied yet) - Rev 157 AGo - A at GO: the Arks launch, the first hoop lit
-- `R157AGullfold.dc.html` (not copied yet) - Rev 157 AGullfold - A at Gullfold: the one-minute stop, nobody can touch her
-- `R157AHookwater.dc.html` (not copied yet) - Rev 157 AHookwater - A at Hookwater: stop or sail through, the order on screen
-- `R157AHit.dc.html` (not copied yet) - Rev 157 AHit - A under attack: your hull low, a rival out
-- `R157ABank.dc.html` (not copied yet) - Rev 157 ABank - A at Gullbone: the bank window
-- `R157APause.dc.html` (not copied yet) - Rev 157 APause - A paused: the race map with every Ark
-- `R157WorldStart.dc.html` (not copied yet) - Rev 157 WorldStart - The start: the Arks spread wide, each lane its own
-- `R157WorldHoops.dc.html` (not copied yet) - Rev 157 WorldHoops - The hoops: the next one lit and turning, a passed one gone
-- `R157WorldSpeed.dc.html` (not copied yet) - Rev 157 WorldSpeed - The Ark: faster, a launch at GO, a surge through every hoop
-- `R157Notes.dc.html` (not copied yet) - Rev 157 - notes: what each option changes and what is fixed in the world
+- [`R157Compare.dc.html`](R157Compare.dc.html) - Rev 157 - rival Ark health, the standings, the map and the controls, for A, B and C
+- [`R157A.dc.html`](R157A.dc.html) - Rev 157 A - Plates: a hull plate over every Ark in the world, one race strip on top, the orders bottom left (recommended)
+- [`R157B.dc.html`](R157B.dc.html) - Rev 157 B - Leaderboard: the standings down the left, a minimap of the three lanes, the orders under it
+- [`R157C.dc.html`](R157C.dc.html) - Rev 157 C - Ribbon: the course as a ribbon along the bottom with every Ark on it, rivals marked at the screen edge
+- [`R157AStart.dc.html`](R157AStart.dc.html) - Rev 157 AStart - A at the start: three Arks on the line, held, Ready
+- [`R157AGo.dc.html`](R157AGo.dc.html) - Rev 157 AGo - A at GO: the Arks launch, the first hoop lit
+- [`R157AGullfold.dc.html`](R157AGullfold.dc.html) - Rev 157 AGullfold - A at Gullfold: the one-minute stop, nobody can touch her
+- [`R157AHookwater.dc.html`](R157AHookwater.dc.html) - Rev 157 AHookwater - A at Hookwater: stop or sail through, the order on screen
+- [`R157AHit.dc.html`](R157AHit.dc.html) - Rev 157 AHit - A under attack: your hull low, a rival out
+- [`R157ABank.dc.html`](R157ABank.dc.html) - Rev 157 ABank - A at Gullbone: the bank window
+- [`R157APause.dc.html`](R157APause.dc.html) - Rev 157 APause - A paused: the race map with every Ark
+- [`R157WorldStart.dc.html`](R157WorldStart.dc.html) - Rev 157 WorldStart - The start: the Arks spread wide, each lane its own
+- [`R157WorldHoops.dc.html`](R157WorldHoops.dc.html) - Rev 157 WorldHoops - The hoops: the next one lit and turning, a passed one gone
+- [`R157WorldSpeed.dc.html`](R157WorldSpeed.dc.html) - Rev 157 WorldSpeed - The Ark: faster, a launch at GO, a surge through every hoop
+- [`R157Notes.dc.html`](R157Notes.dc.html) - Rev 157 - notes: what each option changes and what is fixed in the world
 
 #### Rev 153 - Voyages: the intro, four ways - no camera in the tube, the pilots speak
 
@@ -563,5 +563,52 @@ Copied on 2026-12-02 from canvas version `1796253995-9a9d` of **Frogma v2**: Rev
 - [`R162E.dc.html`](R162E.dc.html) - Rev 162 E - Cinema: the game fills the screen, a slim seat bar and START along the foot - interactive
 - [`R162F.dc.html`](R162F.dc.html) - Rev 162 F - Fill rule: decide once how open seats fill, press a seat only to change one - interactive
 - [`R162Notes.dc.html`](R162Notes.dc.html) - Rev 162 - notes: the reading, the recommendation and what it changes in the build
+
+### Tab: Rewards  (`rewards`)
+
+#### Rev 169 - The reward popup: anywhere in the app shell, after a game, sign-in, a quest or an action, four ways
+
+- `R169Compare.dc.html` (not copied yet) - Rev 169 - one Epic reward in each option, and the four headers
+- `R169A.dc.html` (not copied yet) - Rev 169 A - Halo: one reward at a time on a stage of light rings (recommended) - interactive
+- `R169B.dc.html` (not copied yet) - Rev 169 B - Drawer: every reward in a side drawer, rows slide open - interactive
+- `R169C.dc.html` (not copied yet) - Rev 169 C - Cards: dealt face down, rarity on the back, turned one by one - interactive
+- `R169D.dc.html` (not copied yet) - Rev 169 D - Band: a toast that waits, then a band across the screen - interactive
+- `R169Notes.dc.html` (not copied yet) - Rev 169 - notes: what each option does, how rarity reads, when it opens
+
+### Tab: Crew Seats  (`crew-seats`)
+
+#### Rev 170 - Crew seats: four of you in one Orca, picked in the lobby, four ways
+
+- `R170Compare.dc.html` (not copied yet) - Rev 170 - the four crew pickers side by side, one shared state
+- `R170A.dc.html` (not copied yet) - Rev 170 A - Crew row on the card (recommended) - interactive
+- `R170B.dc.html` (not copied yet) - Rev 170 B - On the hull - interactive
+- `R170C.dc.html` (not copied yet) - Rev 170 C - Crew rows - interactive
+- `R170D.dc.html` (not copied yet) - Rev 170 D - Join a crew - interactive
+- `R170Notes.dc.html` (not copied yet) - Rev 170 - notes: what was asked, the four, the game-side work
+
+### Tab: Scoreboards  (`scoreboards`)
+
+#### Rev 171 - Scoreboards: the end of a game as a showcase, vessels and pilots on stage, four ways
+
+- `R171AArcade.dc.html` (not copied yet) - Rev 171 A Arcade - Podium stage: the top three on plinths, hulls turning above them, pilots beside (recommended)
+- `R171AArena.dc.html` (not copied yet) - Rev 171 A Arena - Podium stage: each team on its own three steps, best finisher in the middle (recommended)
+- `R171BArcade.dc.html` (not copied yet) - Rev 171 B Arcade - Spotlight: the winner as the hero, every pilot as a ladder card with a turning hull
+- `R171BArena.dc.html` (not copied yet) - Rev 171 B Arena - Spotlight: the winning team's photo with their hulls in formation, every place beside it
+- `R171CArcade.dc.html` (not copied yet) - Rev 171 C Arcade - Trail lanes: each pilot's hull parked along its own trail, the farthest the fastest
+- `R171CArena.dc.html` (not copied yet) - Rev 171 C Arena - Trail lanes: six trails in the team's colour, place by place
+- `R171DArcade.dc.html` (not copied yet) - Rev 171 D Arcade - Pilot cards: one tall card per pilot, the winner forward; press a card to turn it over - interactive
+- `R171DArena.dc.html` (not copied yet) - Rev 171 D Arena - Pilot cards: two fans of three, the team's best finisher forward - interactive
+- `R171Notes.dc.html` (not copied yet) - Rev 171 - notes: what each option shows, what it keeps from the built ladder, the recommendation
+
+### Tab: Friends  (`friends`)
+
+#### Rev 172 - Friends: the halo and the tree kept, names clear of the lines, the game's own window, right Join and Invite, a new profile card
+
+- [`R172Compare.dc.html`](R172Compare.dc.html) - Rev 172 - the seat label against the bond, today and fixed; the one verb each row shows, for every state you and they can be in
+- [`R172A.dc.html`](R172A.dc.html) - Rev 172 A - Halo crown: the host in the halo at the top of the drawer, the party hangs under it, names under each seat (recommended) - interactive
+- [`R172B.dc.html`](R172B.dc.html) - Rev 172 B - Halo trunk: one tree for everyone, the party on solid branches and online pilots on dashed ones, the profile slides open under its row - interactive
+- [`R172C.dc.html`](R172C.dc.html) - Rev 172 C - Orbit: a wider window, the party on the halo's ring and online pilots on an outer orbit, the profile in a fixed side panel - interactive
+- [`R172D.dc.html`](R172D.dc.html) - Rev 172 D - Edge fan: the halo stays on the drawer's edge where the orb lives, the party fans out from it, a list beside, the profile grows out of the avatar - interactive
+- [`R172Notes.dc.html`](R172Notes.dc.html) - Rev 172 - notes: what changes, the Join and Invite rule, the multiplayer bugs found in the code
 
 <!-- frogma.py readme: end -->

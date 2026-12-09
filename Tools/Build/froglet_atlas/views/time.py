@@ -22,6 +22,9 @@ H = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(H)
 
 RECENT_DAYS = 90
+RANGE_NOTE = ("Two estimates. The low one is this aspect's own share: a commit's hours are split over every file it "
+              "touched, so work that also changed shared code counts only partly. The high one counts every commit "
+              "that touched it whole. The real effort lies between them (Docs/LoopAtlas/HISTORY.md).")
 MODE_NAMES = ["human", "paired", "agent", "merge"]
 
 
@@ -188,10 +191,16 @@ def build(ctx):
             facts = [["Effort", f"{H.hours_str(x['h'])} (attended {H.hours_str(x['attended'])}, agent "
                                 f"{H.hours_str(x['agent'])})"], ["Commits", f"{x['commits']:,} over {x['files']:,} files"],
                      ["Span", f"{x.get('first')} to {x.get('last')}"], ["Who", _top(x["by"], 5)]]
+            if x.get("touched") is not None:
+                facts.insert(1, ["Commits that touched it", f"{H.hours_str(x['touched'])} counted whole (attended "
+                                 f"{H.hours_str(x.get('touchedAttended', 0))})"])
             if x.get("owner"):
                 facts.append(["Owner", x["owner"]])
-            b = v.add(f"bucket:time/{key}/{k}", "aspect", f"{x.get('name', k)} · {H.hours_str(x['h'])}", parent, f=facts,
-                      m={"effort": x["h"], "attended": x["attended"], "agent": x["agent"], "commits": x["commits"]},
+            rng = (f"{H.hours_str(x['h']).removesuffix(' h')}–{H.hours_str(x['touched'])}" if x.get("touched", 0) > x["h"] * 1.2
+                   else H.hours_str(x["h"]))
+            b = v.add(f"bucket:time/{key}/{k}", "aspect", f"{x.get('name', k)} · {rng}", parent, f=facts, d=RANGE_NOTE,
+                      m={"effort": x["h"], "attended": x["attended"], "agent": x["agent"], "commits": x["commits"],
+                         **({"touched": x["touched"]} if x.get("touched") is not None else {})},
                       t=[x.get("first"), x.get("last")] if x.get("first") else None,
                       who=[H.person_id(p) for p in list(x["by"])[:5]], w=max(1.0, x["h"] ** 0.5))
             b["r"] = {"by": b.get("who", [])} if b.get("who") else {}
