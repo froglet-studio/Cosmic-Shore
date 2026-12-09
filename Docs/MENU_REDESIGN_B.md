@@ -11802,3 +11802,25 @@ view in the launch countdown, title plates on the scoreboard (`author_ingame_hud
 `TITLE_DATA` record and Cloud Code to award, count and pay (Shombith first). Three stats (drift, boost, clean line) are
 counted on each pilot's own machine and must reach the host; "Never Quit" needs a score at the half. Theme glows use
 palette families as decoration: design feedback queue #21 in `Docs/UI_REDESIGN_TASKS.md`.
+
+### 268.7 Rev 182, tab Profile Cards: the banner card redrawn (2026-12-09, awaiting a pick)
+
+**Asked (Shombith, 2026-12-09):** "This is cool I like them. 1. yes for the ladders 2. Once per title is good but there
+can be ladders like 50 jousts 500 1000 3. Yes arcade and arena only for now 4. Yes for me good 5. Lets create it agaian
+I do not like the card designs yet I want different variations the texts variations are cool. Confirm me the card
+design first and then start creating the new screens with the card". His answers are in the Title Codex (2026-12-09,
+with a new rarities section and a by-rarity list of every title, as he asked the same day).
+
+**On the canvas:** Profile Cards tab, "Rev 182 - The banner card, redrawn" (copies `Docs/MenuRedesignB/board/R182*`,
+generator `Docs/MenuRedesignB/rounds/r182_cards.py`, which reuses the r174 kit). Each option board shows the card at
+profile size, the six families, the four rarities and the intro/list sizes. The title text styles are kept; the boxed
+title plate is gone (the title sits straight on the card).
+- **A Standard (recommended):** tall, Apex-style. The pilot stands on a horizon line, the title is set under it in its
+  own type, and three trackers sit at the foot. It holds the most and reads at every size.
+- **B Cover:** the title in giant type behind the pilot, like a magazine cover.
+- **C ID plate:** landscape. Pilot window on the left, the title on the right. Fits list rows best.
+- **D Vessel first:** the favourite hull fills the card, and the pilot sits in a medallion.
+
+**Next:** after a pick, redraw Rev 175-179's five screens with the card (customise, match intro, scoreboards, profile in
+friends and factions, rewards). The rewards screen gains the generic rewards (welcome, FTUE complete, 5 matches in one
+session), and every reward goes through the app shell's reward cards (Rev 173 C).

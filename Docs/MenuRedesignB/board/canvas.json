@@ -7,7 +7,7 @@
   "title": "Frogma v2",
   "launch": {
     "view": "canvas",
-    "page": "voyages-playtest"
+    "page": "profile-cards"
   },
   "pages": [
     {
@@ -3450,6 +3450,54 @@
       "h": 900,
       "page": "voyages-playtest",
       "title": "Rev 181 - notes: what was asked, the three, the rules held, the recommendation"
+    },
+    "R182Compare.dc.html": {
+      "x": 0,
+      "y": 4880,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 182 - the four cards side by side, big and small"
+    },
+    "R182A.dc.html": {
+      "x": 2100,
+      "y": 4880,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 182 A - Standard: a tall Apex-style banner, the pilot on a horizon, the title in its own type, three trackers (recommended)"
+    },
+    "R182B.dc.html": {
+      "x": 4200,
+      "y": 4880,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 182 B - Cover: the title in giant type behind the pilot, like a magazine cover"
+    },
+    "R182C.dc.html": {
+      "x": 0,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 182 C - ID plate: a landscape card, pilot window on the left, the title large on the right"
+    },
+    "R182D.dc.html": {
+      "x": 2100,
+      "y": 6140,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 182 D - Vessel first: the favourite hull fills the card, the pilot in a medallion"
+    },
+    "R182Notes.dc.html": {
+      "x": 0,
+      "y": 7400,
+      "w": 1920,
+      "h": 900,
+      "page": "profile-cards",
+      "title": "Rev 182 - notes: what each card keeps, sizes, what to confirm"
     }
   },
   "order": [
@@ -3857,7 +3905,13 @@
     "R181CHud.dc.html",
     "R181CEnd.dc.html",
     "R181Net.dc.html",
-    "R181Notes.dc.html"
+    "R181Notes.dc.html",
+    "R182Compare.dc.html",
+    "R182A.dc.html",
+    "R182B.dc.html",
+    "R182C.dc.html",
+    "R182D.dc.html",
+    "R182Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -6037,6 +6091,30 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "voyages-playtest"
+    },
+    "rev182": {
+      "kind": "title1",
+      "text": "Rev 182 - The banner card, redrawn: four new card designs to confirm before the screens",
+      "x": 0,
+      "y": 4480,
+      "w": 240,
+      "maxW": 6120,
+      "page": "profile-cards"
+    },
+    "sec-rev182": {
+      "kind": "rect",
+      "x": -160,
+      "y": 4320,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(255, 174, 0, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(255, 174, 0, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "profile-cards"
     }
   },
   "noteOrder": [
@@ -6131,6 +6209,7 @@
     "sec-rev179",
     "sec-rev180",
     "sec-rev181",
+    "sec-rev182",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -6220,7 +6299,8 @@
     "rev178",
     "rev179",
     "rev180",
-    "rev181"
+    "rev181",
+    "rev182"
   ],
   "attachments": {},
   "designSystems": []

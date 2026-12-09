@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-08 from the canvas of **Frogma v2**: Rev 51 to Rev 181, 405 boards on 22 tabs. The canvas opens on the tab `voyages-playtest`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-09 from canvas version `1796836278-640c` of **Frogma v2**: Rev 51 to Rev 182, 411 boards on 22 tabs. The canvas opens on the tab `profile-cards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -665,6 +665,15 @@ Copied on 2026-12-08 from the canvas of **Frogma v2**: Rev 51 to Rev 181, 405 bo
 - [`R172Notes.dc.html`](R172Notes.dc.html) - Rev 172 - notes: what changes, the Join and Invite rule, the multiplayer bugs found in the code
 
 ### Tab: Profile Cards  (`profile-cards`)
+
+#### Rev 182 - The banner card, redrawn: four new card designs to confirm before the screens
+
+- [`R182Compare.dc.html`](R182Compare.dc.html) - Rev 182 - the four cards side by side, big and small
+- [`R182A.dc.html`](R182A.dc.html) - Rev 182 A - Standard: a tall Apex-style banner, the pilot on a horizon, the title in its own type, three trackers (recommended)
+- [`R182B.dc.html`](R182B.dc.html) - Rev 182 B - Cover: the title in giant type behind the pilot, like a magazine cover
+- [`R182C.dc.html`](R182C.dc.html) - Rev 182 C - ID plate: a landscape card, pilot window on the left, the title large on the right
+- [`R182D.dc.html`](R182D.dc.html) - Rev 182 D - Vessel first: the favourite hull fills the card, the pilot in a medallion
+- [`R182Notes.dc.html`](R182Notes.dc.html) - Rev 182 - notes: what each card keeps, sizes, what to confirm
 
 #### Rev 175 - Profile card themes and a new Customize tab under Profile, four ways
 
