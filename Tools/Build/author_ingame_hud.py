@@ -1496,7 +1496,8 @@ def title_layer(root):
         "  places:\n" + "".join(f"  - {w}\n" for w in ("1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"))
         + "  ordinalEndings:\n  - th\n  - st\n  - nd\n  - rd\n"
         "  firstTimeLine: First time\n  countLine: '{ordinal} time: {rarity}'\n"
-        "  rarityNames:\n  - Common\n  - Rare\n  - Epic\n  - Legendary\n"))
+        "  rarityNames:\n  - Common\n  - Rare\n  - Epic\n  - Legendary\n"
+        "  scoreTrackerLabel: Score\n"))
     return layer
 
 

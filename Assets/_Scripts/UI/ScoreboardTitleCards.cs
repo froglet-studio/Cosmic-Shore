@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using CosmicShore.Data;
+using CosmicShore.Gameplay;
 using CosmicShore.Titles;
 using UnityEngine;
 
@@ -59,6 +60,7 @@ namespace CosmicShore.UI
         readonly List<ScoreboardTitleColumn> _columns = new();
         List<ScoreResult> _results;
         Func<Domains, Color> _teamColor;
+        IReadOnlyList<IPlayer> _players;
         string _localName;
         bool _listening;
 
@@ -70,10 +72,11 @@ namespace CosmicShore.UI
         /// the ladder, the versus layout and the stats; otherwise hides itself and leaves them as they are. Keeps
         /// listening for titles decided later until <see cref="Hide"/>.
         /// </summary>
-        public bool Show(List<ScoreResult> results, Func<Domains, Color> teamColor, string localName)
+        public bool Show(List<ScoreResult> results, Func<Domains, Color> teamColor, IReadOnlyList<IPlayer> players, string localName)
         {
             _results = results;
             _teamColor = teamColor;
+            _players = players;
             _localName = localName;
             if (!_listening)
             {

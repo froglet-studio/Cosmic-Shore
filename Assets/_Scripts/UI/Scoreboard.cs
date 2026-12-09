@@ -701,7 +701,7 @@ namespace CosmicShore.UI
                     : gameData.Results[0].Domain;
                 SetBannerForDomain(winnerDomain);
                 PopulateFromResults(gameData.Results);
-                if (titleCards) titleCards.Show(gameData.Results, GetDomainColor, gameData.LocalPlayer?.Name);
+                if (titleCards) titleCards.Show(gameData.Results, GetDomainColor, gameData.Players, gameData.LocalPlayer?.Name);
                 return;
             }
 
