@@ -149,7 +149,10 @@ namespace CosmicShore.Gameplay
                 // Server: credit directly. Covers the host's own kills and every AI's (AI
                 // players are server-owned, so their creatures ARE the server's simulation).
                 if (gameData.TryGetRoundStats(killerName, out IRoundStats killerStats))
+                {
                     killerStats.LifeformsKilled++;
+                    CombatHitScoring.CreditCreatureKill(killerStats, gameData.ScoringRule);
+                }
                 return;
             }
 

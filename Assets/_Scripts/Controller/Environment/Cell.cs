@@ -94,7 +94,8 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// The fauna species this cell spawns and the fauna sync indexes: its spawn profile's
-        /// <c>SupportedFaunas</c>, except at I4+ of an arcade match (the standard element ladder, Garrett 2026-11-16),
+        /// <c>SupportedFaunas</c> (in a Charge arcade game, the Charge standard's wildlife instead:
+        /// <see cref="ChargeWildlifeRoster"/>), except at I4+ of an arcade match (the standard element ladder, Garrett 2026-11-16),
         /// where every species is a clone pinned to the game's element - the profile's own species when it authors
         /// any, else <see cref="ElementLadderFaunaSO"/>'s. Every reader that used to walk <c>SpawnProfile.SupportedFaunas</c> for SPAWNING or SYNC
         /// walks this, so both spawners, reproduction and the sync agree. Built once per config and identical on every
@@ -117,7 +118,9 @@ namespace CosmicShore.Gameplay
             _faunaRoster.Clear();
             DestroyLadderFauna();
 
-            var authored = config && config.SpawnProfile ? config.SpawnProfile.SupportedFaunas : null;
+            IReadOnlyList<FaunaConfigurationSO> authored =
+                config && config.SpawnProfile ? config.SpawnProfile.SupportedFaunas : null;
+            authored = ChargeWildlifeRoster(authored);
             Element element = default;
             bool ladder = config && LadderFaunaApplies(out element);
             if (!ladder)
@@ -149,6 +152,21 @@ namespace CosmicShore.Gameplay
                 _ladderFauna.Add(pinned);
                 _faunaRoster.Add(pinned);
             }
+        }
+
+        /// <summary>
+        /// The Charge standard's wildlife (Garrett, 2026-12-09; <see cref="ChargeWildlifeSO"/>): in a Charge arcade
+        /// game it lists, the arena's species give way to the standard mix (or are followed by it, in a game whose
+        /// arena creatures are a mechanic). Same gate as the ladder's (an arcade match with a mode controller, not an
+        /// arena card) and the same synced input (the game mode), so every peer builds one roster.
+        /// </summary>
+        IReadOnlyList<FaunaConfigurationSO> ChargeWildlifeRoster(IReadOnlyList<FaunaConfigurationSO> arena)
+        {
+            if (gameData == null || gameData.IsArenaMatch) return arena;
+            var wildlife = ChargeWildlifeSO.Load();
+            if (!wildlife || !wildlife.AppliesTo(gameData.GameMode)) return arena;
+            if (!FindAnyObjectByType<MultiplayerMiniGameControllerBase>()) return arena;
+            return wildlife.RosterFor(gameData.GameMode, arena);
         }
 
         /// <summary>The I4 rung's gate: an arcade match (a mode controller in the scene), not an arena card, at I4 or

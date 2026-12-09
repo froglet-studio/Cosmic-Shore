@@ -75,6 +75,8 @@ STATIC = [
     ('editor_themes_self_test', 'Tools/Build/author_editor_themes.py', ['--self-test']),
     ('card_short_lines', 'Tools/Build/author_card_short_lines.py', ['--check']),
     ('card_short_lines_self_test', 'Tools/Build/author_card_short_lines.py', ['--self-test']),
+    ('charge_wildlife', 'Tools/Build/author_charge_wildlife.py', ['--check']),
+    ('charge_wildlife_self_test', 'Tools/Build/author_charge_wildlife.py', ['--self-test']),
     ('card_acts', 'Tools/Build/author_card_acts.py', ['--check']),
     ('card_acts_self_test', 'Tools/Build/author_card_acts.py', ['--self-test']),
     # Every colour comes from the colour set (Garrett, 2026-11-10, LOCKED; Docs/VesselModels/COLOR_TRACE.md): every
