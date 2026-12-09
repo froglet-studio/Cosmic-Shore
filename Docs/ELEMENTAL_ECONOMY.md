@@ -108,7 +108,8 @@ Measured, so nobody re-derives it:
   authors `SO_ArcadeGame.StartingElements` either; that field is the **Arena** per-hull handicap
   (Regatta), and `VesselController.ApplyStartingElements` deliberately leaves a hull with no row
   at rest rather than writing zeros over it.
-- **The only base-level GAIN in the game is collecting an ELEMENTAL crystal.**
+- **The only base-level GAIN in the game is collecting an ELEMENTAL crystal** (apart from the
+  Stoat's feed and the toy, below).
   `SkimmerAdjustElementLevelByCrystalEffect` is the single live asset of its type, and it is
   carried by `Resources/ElementalCrystalSet` (so every lifeform heart, and every ejected petal,
   pays it back on pickup) and by the Wanderway toy. `VesselIncrementLevelByCrystalEffect` and
@@ -121,6 +122,18 @@ Measured, so nobody re-derives it:
   seeded by that scene. Nothing a pilot charges in the lava lamp reaches a scored match. In a menu
   PARTY those petals are real and stealable - a joust in freestyle moves them like any others -
   which is harmless there because nothing in Menu_Main is scored.
+- **The Stoat's feed pays Mass for the prisms its swing holes swallow** (Yash, 2026-12-04;
+  `StoatSlingConfigSO.prismsPerFeedLevel`, 10, `feedElement` Mass; `R_VesselActions/STOAT_DIPOLE.md`
+  §1b). Every 10 RIVAL prisms a hole swallows (`BlackHole.RivalCapturedCount`: never the Stoat's own
+  domain, so its own trail pays nothing) is one whole petal through `ResourceSystem.GrantPetals`, granted
+  on the machine that simulates the hull and never while silenced. It is a source in every mode, the
+  first in Slingshot, which has no hearts: the petal comes from the arena's prisms, not from a pilot,
+  so it mints rather than moves. Queued for Garrett's `/approve`.
+  **2026-12-10 (Yash, `Docs/Stoat/MASS_PLAN.md`, `MASS_L5_PLAN.md`):** confirmed at 10 a petal, rival and neutral
+  prisms only. A hole that fed on 3 or more also leaves a STONE, one prism of the Stoat's domain sized by its Mass
+  petals (×1.5 to ×6.5 a trail prism), shielded; at Mass 5 (Neutron Star) super-shielded, so it is permanent held
+  volume no rival can remove short of a sanctioned break. That is an arena-balance effect (net control of space),
+  queued for Garrett.
 - **An OMNI crystal grants no levels at all.** It runs the vessel's `vesselCrystalEffects`, and on
   the Sparrow that is `SparrowVesselWardByCrystalEffect` (8 s, warding **every** source) plus
   haptics. Its skimmer container is empty. So in a mode whose only pickups are omni crystals, the

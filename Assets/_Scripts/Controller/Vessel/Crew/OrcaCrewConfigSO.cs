@@ -130,6 +130,8 @@ namespace CosmicShore.Gameplay
         [Tooltip("Fly-by-wire: how far the missile banks into a full-stick turn (deg), and how fast it eases there (s).")]
         [SerializeField, Range(0f, 90f)] float missileBankDeg = 45f;
         [SerializeField, Min(0.01f)] float missileBankSmooth = 0.12f;
+        [Tooltip("The burst (world-look R3, 2026-12-09): the body breaks into a few prism-cut plates of its seat's element, thrown on along its course, so a burst never pops. By gunner seat: sniper (Space, square plates), fast gun (Mass, triangles), bomb (Charge, pentagons). Written by Tools/Build/look_kit/wire_orca_grizzly.py from specs/orca_missile_burst.json; empty draws none.")]
+        [SerializeField] CrystalShardBurst[] missileBursts = System.Array.Empty<CrystalShardBurst>();
 
         [Header("Magazines (one per gunner seat: \"not a shared pool\", Garrett 2026-10-21)")]
         [Tooltip("lab startMissiles: each gunner seat's missiles at spawn.")]
@@ -435,6 +437,9 @@ namespace CosmicShore.Gameplay
         public float MissileIgnitionSeconds => missileIgnitionSeconds;
         public float MissileBankDeg => missileBankDeg;
         public float MissileBankSmooth => missileBankSmooth;
+        /// <summary>The burst prefab for gunner seat <paramref name="seat"/> (1-3), or null.</summary>
+        public CrystalShardBurst MissileBurstFor(int seat) =>
+            missileBursts is { Length: > 0 } && seat >= 1 && seat <= missileBursts.Length ? missileBursts[seat - 1] : null;
         public float BombLitStrength => bombLitStrength;
         public float SniperCamBack => sniperCamBack;
         public float SniperCamUp => sniperCamUp;

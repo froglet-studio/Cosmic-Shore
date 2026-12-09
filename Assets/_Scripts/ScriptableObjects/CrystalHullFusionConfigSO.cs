@@ -106,9 +106,11 @@ namespace CosmicShore.ScriptableObjects
             [Range(0f, 0.3f)] public float surfaceLift = 0.04f;
 
             [Header("Mate")]
-            [Tooltip("Brightness multiplier as the faces land. Hue preserved (Docs/PALETTE.md) - a " +
-                     "flare, never a wash toward white.")]
-            [Min(1f)] public float flareGain = 2.6f;
+            [Tooltip("Multiplier on the faces' BRIGHT colour as they land, easing back to 1 over the " +
+                     "mate; the body darkens by the config's Mate Body Gain at the same moment, so " +
+                     "the landing reads as the cut sharpening, not a wash (LOOK_LANGUAGE rule 4; was " +
+                     "2.6x on both tones until world-look R1, 2026-12-09). Hue preserved.")]
+            [Range(1f, 2f)] public float flareGain = 1.5f;
 
             [Tooltip("Charge-shader discharge intensity multiplier while the faces lie on the skin. " +
                      "Ignored by a crystal shader with no _ArcIntensity.")]
@@ -170,6 +172,20 @@ namespace CosmicShore.ScriptableObjects
 
         [Tooltip("Every (vessel, element) pair that fuses. A pair listed twice uses the first entry.")]
         [SerializeField] List<Entry> entries = new();
+
+        [Header("Mate juice (world-look R1, layered on every pair's own fusion)")]
+        [Tooltip("Multiplier on the faces' DULL colour as they land, easing back to 1 over the mate. " +
+                 "Below 1 the body darkens while the face brightens by the entry's Flare Gain: " +
+                 "contrast, not brightness. A fresnel crystal holds its dark body and ignores this.")]
+        [SerializeField, Range(0.1f, 1f)] float mateBodyGain = 0.7f;
+
+        [Tooltip("The small shard spark the first face to touch throws off the skin as the faces " +
+                 "mate (Assets/_Prefabs/LookKit/CrystalFusionMateSpark.prefab, written by " +
+                 "Tools/Build/look_kit/wire_crystal_capture.py). Empty = no spark.")]
+        [SerializeField] CrystalShardBurst mateSpark;
+
+        public float MateBodyGain => mateBodyGain;
+        public CrystalShardBurst MateSpark => mateSpark;
 
         public IReadOnlyList<Entry> Entries => entries;
 

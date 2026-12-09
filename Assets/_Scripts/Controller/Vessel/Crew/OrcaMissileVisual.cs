@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using CosmicShore.Utility;
 using UnityEngine;
 
 namespace CosmicShore.Gameplay
@@ -28,6 +29,7 @@ namespace CosmicShore.Gameplay
     {
         const int TrailRings = 96, TrailSides = 6;
         static Mesh _cone;
+        static readonly int OpacityLowerId = Shader.PropertyToID("_opacity");
 
         readonly GameObject _root;
         readonly Renderer _body;
@@ -39,19 +41,17 @@ namespace CosmicShore.Gameplay
         float _bank;
         bool _flying;
 
-        // the trail: a ring buffer of the nozzle's path (oldest first) and the tube mesh rebuilt from it each frame
+        // the trail: a faceted tube through the nozzle's path (FacetedWake), world space so it outlives the body
         readonly GameObject _trailGo;
         readonly Mesh _trailMesh;
         readonly Material _trailMat;
-        readonly Vector3[] _ringPos = new Vector3[TrailRings];
-        readonly float[] _ringTime = new float[TrailRings];
-        readonly List<Vector3> _verts = new(TrailRings * TrailSides * 4);
-        readonly List<int> _tris = new(TrailRings * TrailSides * 6);
-        readonly Vector3[] _ringA = new Vector3[TrailSides], _ringB = new Vector3[TrailSides];
-        readonly float _trailSeconds, _trailRadius, _trailSpacing;
-        int _ringStart, _ringCount;
+        readonly FacetedWake _wake;
 
-        public OrcaMissileVisual(OrcaCrewConfigSO cfg, Material litTemplate, string name)
+        // the burst: the body breaks into its seat element's prism-cut plates (world-look R3), never a pop
+        readonly CrystalShardBurst _burst;
+        Vector3 _lastPos, _lastForward;
+
+        public OrcaMissileVisual(OrcaCrewConfigSO cfg, Material litTemplate, string name, int seat = 0)
         {
             _root = new GameObject(name);
             _length = Mathf.Max(0.5f, cfg.MissileLength);
@@ -59,9 +59,6 @@ namespace CosmicShore.Gameplay
             _ignition = Mathf.Max(0.01f, cfg.MissileIgnitionSeconds);
             _bankDeg = cfg.MissileBankDeg;
             _bankSmooth = Mathf.Max(0.01f, cfg.MissileBankSmooth);
-            _trailSeconds = Mathf.Max(0.1f, cfg.MissileTrailSeconds);
-            _trailRadius = Mathf.Max(0.025f, cfg.MissileTrailWidth * 0.5f);
-            _trailSpacing = Mathf.Max(0.5f, cfg.MissileTrailSpacing);
 
             // the body: the rocket mesh, its long axis (mesh +Y) turned onto +Z as SkyBurstProjectile turns it
             var mesh = cfg.MissileMesh;
@@ -110,6 +107,21 @@ namespace CosmicShore.Gameplay
             _trailMat = EmissiveCopy(litTemplate);
             if (_trailMat) trailRenderer.sharedMaterial = _trailMat;
             _trailGo.SetActive(false);
+            _wake = new FacetedWake(_trailMesh, TrailRings, TrailSides)
+            {
+                Seconds = Mathf.Max(0.1f, cfg.MissileTrailSeconds),
+                Radius = Mathf.Max(0.025f, cfg.MissileTrailWidth * 0.5f),
+                Spacing = Mathf.Max(0.5f, cfg.MissileTrailSpacing),
+                Profile = FacetedWakeProfile.Plume,
+            };
+
+            // the burst: one instance per seat, replayed at every burst (no spawn per shot)
+            var burstPrefab = cfg.MissileBurstFor(seat);
+            if (burstPrefab)
+            {
+                _burst = Object.Instantiate(burstPrefab);
+                _burst.name = name + " Burst";
+            }
         }
 
         /// <summary>The missile is flying this frame: pose it, light its motor, bank it into its turn, extend its trail.</summary>
@@ -120,7 +132,7 @@ namespace CosmicShore.Gameplay
             {
                 _flying = true;
                 _bank = 0f;
-                _ringStart = _ringCount = 0;
+                _wake.Clear();
                 _root.SetActive(true);
                 _trailGo.SetActive(true);
                 if (_body) _body.enabled = true;
@@ -151,13 +163,16 @@ namespace CosmicShore.Gameplay
             _light.color = domain;
             _light.intensity = _lightIntensity * lit * flare * flicker;
 
+            _lastPos = pos;
+            _lastForward = f;
             var nozzle = pos - f * (_length * 0.5f);
-            if (_ringCount == 0 || (nozzle - Ring(_ringCount - 1)).sqrMagnitude >= _trailSpacing * _trailSpacing) PushRing(nozzle);
-            BuildTrail(nozzle);
+            _wake.Extend(nozzle, Time.time);
+            _wake.Build(nozzle, Time.time, Matrix4x4.identity);
         }
 
-        /// <summary>No missile this frame: a missile that was flying has burst. Its body and motor go out at once; its
-        /// trail keeps tapering where it flew, and is put away when it has gone.</summary>
+        /// <summary>No missile this frame: a missile that was flying has burst. Its body and motor go out, and in their
+        /// place the body breaks into a few prism-cut plates of its seat's element thrown on along its course
+        /// (world-look R3: nothing pops); its trail keeps tapering where it flew, and is put away when it has gone.</summary>
         public void Idle()
         {
             if (!_root) return;
@@ -168,10 +183,23 @@ namespace CosmicShore.Gameplay
                 _flameRenderer.enabled = false;
                 _light.enabled = false;
                 _root.SetActive(false);
+                PlayBurst();
             }
             if (!_trailGo.activeSelf) return;
-            BuildTrail(null);
-            if (_ringCount == 0) _trailGo.SetActive(false);
+            _wake.Build(null, Time.time, Matrix4x4.identity);
+            if (_wake.RingCount == 0) _trailGo.SetActive(false);
+        }
+
+        // The burst's shards are sized by the missile (its root's scale is the missile's half length, the shards' owner
+        // radius) and thrown FORWARD: the burst throws into its -Z, so the course handed to it is the missile's back.
+        void PlayBurst()
+        {
+            if (!_burst || !_trailMat) return;
+            var t = _burst.transform;
+            t.position = _lastPos;
+            t.localScale = Vector3.one * (_length * 0.5f);
+            if (_trailMat.HasProperty(OpacityLowerId)) _trailMat.SetFloat(OpacityLowerId, 1f);
+            _burst.Play(-_lastForward, _trailMat, null);
         }
 
         public void Dispose()
@@ -180,6 +208,7 @@ namespace CosmicShore.Gameplay
             if (_trailMat) Object.Destroy(_trailMat);
             if (_trailMesh) Object.Destroy(_trailMesh);
             if (_trailGo) Object.Destroy(_trailGo);
+            if (_burst) Object.Destroy(_burst.gameObject);
             if (_root) Object.Destroy(_root);
         }
 
@@ -190,69 +219,6 @@ namespace CosmicShore.Gameplay
             mat.EnableKeyword("_EMISSION");
             return mat;
         }
-
-        // ------------------------------------------------------------------ the trail tube
-
-        Vector3 Ring(int i) => _ringPos[(_ringStart + i) % TrailRings];
-        float RingAge(int i) => Time.time - _ringTime[(_ringStart + i) % TrailRings];
-
-        void PushRing(Vector3 p)
-        {
-            if (_ringCount == TrailRings) { _ringStart = (_ringStart + 1) % TrailRings; _ringCount--; }
-            int k = (_ringStart + _ringCount) % TrailRings;
-            _ringPos[k] = p;
-            _ringTime[k] = Time.time;
-            _ringCount++;
-        }
-
-        // The tube through the rings (oldest first) and, while flying, the live nozzle: six flat faces per span, each with
-        // its own vertices so the facets shade (the prism-cut read), the radius a plume's (nothing at the nozzle, widest at
-        // half the trail's life, nothing again at its end). The ring frame is carried along the path (parallel transport) so the facets do not twist.
-        void BuildTrail(Vector3? head)
-        {
-            while (_ringCount > 0 && RingAge(0) >= _trailSeconds) { _ringStart = (_ringStart + 1) % TrailRings; _ringCount--; }
-            _verts.Clear();
-            _tris.Clear();
-            int n = _ringCount + (head.HasValue ? 1 : 0);
-            if (n >= 2)
-            {
-                var up = Vector3.up;
-                for (int i = 0; i < n; i++)
-                {
-                    var p = PathPoint(i, n, head);
-                    var d = (PathPoint(Mathf.Min(i + 1, n - 1), n, head) - PathPoint(Mathf.Max(i - 1, 0), n, head)).normalized;
-                    if (d.sqrMagnitude < 1e-6f) d = Vector3.forward;
-                    up -= d * Vector3.Dot(up, d);
-                    if (up.sqrMagnitude < 1e-6f) up = Vector3.Cross(d, Mathf.Abs(d.y) < 0.9f ? Vector3.up : Vector3.right);
-                    up.Normalize();
-                    var side = Vector3.Cross(d, up);
-                    float age = i < _ringCount ? RingAge(i) : 0f;
-                    float x = Mathf.Clamp01(age / _trailSeconds), r = _trailRadius * 4f * x * (1f - x);   // a plume: from nothing at the nozzle, widest at half its life
-                    var ring = (i & 1) == 0 ? _ringA : _ringB;
-                    for (int k = 0; k < TrailSides; k++)
-                    {
-                        float a = k * Mathf.PI * 2f / TrailSides;
-                        ring[k] = p + (up * Mathf.Cos(a) + side * Mathf.Sin(a)) * r;
-                    }
-                    if (i == 0) continue;
-                    var prev = (i & 1) == 0 ? _ringB : _ringA;
-                    for (int k = 0; k < TrailSides; k++)
-                    {
-                        int k1 = (k + 1) % TrailSides, v = _verts.Count;
-                        _verts.Add(prev[k]); _verts.Add(prev[k1]); _verts.Add(ring[k1]); _verts.Add(ring[k]);
-                        _tris.Add(v); _tris.Add(v + 1); _tris.Add(v + 2);   // outward: Cross(b - a, c - a) faces away from the path
-                        _tris.Add(v); _tris.Add(v + 2); _tris.Add(v + 3);
-                    }
-                }
-            }
-            _trailMesh.Clear();
-            _trailMesh.SetVertices(_verts);
-            _trailMesh.SetTriangles(_tris, 0);
-            _trailMesh.RecalculateNormals();
-            _trailMesh.RecalculateBounds();
-        }
-
-        Vector3 PathPoint(int i, int n, Vector3? head) => head.HasValue && i == n - 1 ? head.Value : Ring(i);
 
         // A faceted cone from its base ring (z 0) to its tip (z 1): eight flat faces, each with its own normals, so the
         // flame reads as a lit volume.

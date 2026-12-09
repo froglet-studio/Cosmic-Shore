@@ -7,9 +7,9 @@ namespace CosmicShore.ScriptableObjects
 {
     /// <summary>
     /// The Stoat's SLINGSHOT, the SWING (<c>R_VesselActions/STOAT.md</c>, <c>STOAT_DIPOLE.md</c> §1b): every number behind a
-    /// trigger that lays a small black hole ahead on its own side (one per trigger, up while the trigger is held), which swings
-    /// the hull round it by the angle the stick asks and lets it go on that heading; with both up, a pass between them is
-    /// thrown straight on, faster. The hole itself is the black hole's (<c>Docs/BLACK_HOLE.md</c>); this file
+    /// right trigger that places a small black hole where the right stick's reticle is (Yash, 2026-12-09), which swings
+    /// the hull round it by the angle the trigger asks and lets it go on that heading; with two up on opposite sides, a pass
+    /// between them is thrown straight on, faster. The hole itself is the black hole's (<c>Docs/BLACK_HOLE.md</c>); this file
     /// only decides where, how big, how long and how it turns you.
     ///
     /// <para><b>Retired 2026-11-21</b> (Yash): the catch orbit and its aimed exit, the skim sling, the trampoline and the
@@ -28,12 +28,6 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Range(0f, 1f)] float autopilotHold01 = 0.5f;
 
         [Header("The SWING (Yash, 2026-11-11: a lone black hole, the angle from the stick)")]
-        [Tooltip("How far ahead of the hull the black hole is laid, world units.")]
-        [SerializeField, Range(40f, 400f)] float swingAhead = 150f;
-
-        [Tooltip("How far to the pressed side of your line the black hole is laid, world units: flying on, you pass it this close.")]
-        [SerializeField, Range(5f, 150f)] float swingSide = 35f;
-
         [Tooltip("The black hole's horizon, world units: its size on screen.")]
         [SerializeField, Range(0.2f, 10f)] float swingHorizon = 0.8f;
 
@@ -58,12 +52,9 @@ namespace CosmicShore.ScriptableObjects
                  "hole stays the centre and swingHoldGain has room to pull a drifting hull back.")]
         [SerializeField, Range(30f, 720f)] float swingDegreesPerSecond = 360f;
 
-        [Tooltip("The longest a black hole stays up with its trigger held and nobody swinging round it, seconds.")]
+        [Tooltip("How long a placed black hole lives, seconds, whether or not the trigger is held (Yash, 2026-12-10: so a tap " +
+                 "places a hole that still swings you). One that is swinging you stays until it lets you go.")]
         [SerializeField, Range(0.5f, 15f)] float swingSeconds = 4f;
-
-        [Tooltip("A hole lives while its trigger is held. Let go, it collapses this many seconds later (unless it is swinging " +
-                 "you by then: it then stays until it lets you go).")]
-        [SerializeField, Range(0f, 3f)] float swingReleaseSeconds = 0.35f;
 
         [Tooltip("The share of a second push paid when a swing lets you go (the hold's squeeze × Mass, under the caps). 0 " +
                  "(Yash, 2026-11-19: \"I want only one slingshot, the first one\"): the swing's own speed-up is the one slingshot, " +
@@ -120,25 +111,47 @@ namespace CosmicShore.ScriptableObjects
                  "1 + this x the drift / 90 deg. 0 = not at all.")]
         [SerializeField, Range(0f, 6f)] float swingHoldGain = 3f;
 
-        [Header("Lone turn and paired warp (Yash, 2026-12-05)")]
-        [Tooltip("ONE trigger (no partner inside pairWindowSeconds) lays ONE hole this far ahead of the hull, world units, " +
-                 "laid at once. You curl round it and come out TURNED: a gravity-assist turn, not a straight boost. The pair's " +
-                 "holes use swingAhead / swingSide.")]
-        [SerializeField, Range(0f, 300f)] float loneAhead = 100f;
+        [Header("Aim (Yash, 2026-12-09: the right stick moves the reticle, the right trigger places the hole there)")]
+        [Tooltip("The aim plane's depth along the nose, world units: how far ahead a hole is placed (was loneAhead).")]
+        [SerializeField, Range(0f, 300f)] float aimAhead = 100f;
 
-        [Tooltip("How far to the pressed side the lone hole is laid, world units: the radius of the turn round it.")]
-        [SerializeField, Range(5f, 150f)] float loneSide = 20f;
+        [Tooltip("The reticle at the edge of its range is this far from the nose line, world units: a wide, gentle swing.")]
+        [SerializeField, Range(5f, 200f)] float aimSideMax = 60f;
 
-        [Tooltip("THE PAIR: the second trigger pressed within this many seconds of the first (the first still held) turns the " +
-                 "first trigger's lone hole into the pair: both holes are laid swingAhead ahead and swingSide aside, and you " +
-                 "shoot straight between them, the warp. Later, it is a lone hole or a stroke. 0 = no pair from a press.")]
-        [SerializeField, Range(0f, 1f)] float pairWindowSeconds = 0.1f;
+        [Tooltip("The closest to the nose line a hole is ever placed, world units (was loneSide): the tightest turn. A hole on " +
+                 "the nose would catch you head-on, so a reticle nearer than this is pushed out to it.")]
+        [SerializeField, Range(5f, 150f)] float aimMinSide = 20f;
+
+        [Tooltip("Space's reach (orbitReach) also scales the three distances above: more Space, the reticle ranges further.")]
+        [SerializeField] bool aimScalesWithReach = true;
+
+        [Tooltip("POSITION (Yash, 2026-12-10): the right stick's position is the reticle's place. Seconds the reticle takes " +
+                 "to follow the stick while it is pushed, so a twitch does not throw it. 0 = at once.")]
+        [SerializeField, Range(0f, 0.5f)] float aimEaseSeconds = 0.08f;
+
+        [Tooltip("Seconds the reticle takes to go back to rest once the right stick is let go.")]
+        [SerializeField, Range(0f, 1f)] float aimReturnSeconds = 0.15f;
+
+        [Tooltip("Below this the right stick is at rest: the reticle goes back to its rest place.")]
+        [SerializeField, Range(0f, 0.6f)] float aimDeadZone = 0.15f;
+
+        [Tooltip("Camera: up on the stick is up on the screen, even while the hull banks. Hull: the hull's own right and up.")]
+        [SerializeField] StoatSlingMath.AimFrame aimFrame = StoatSlingMath.AimFrame.Camera;
+
+        [Tooltip("The squeeze a hole turns you by once the trigger is let go before it catches (a TAP places it): 0.5 = half " +
+                 "way between swingMinDegrees and swingMaxDegrees. While the trigger is held the live squeeze sets the turn. " +
+                 "The reticle's forecast assumes this too until the trigger is touched.")]
+        [SerializeField, Range(0f, 1f)] float placedSqueeze = 0.5f;
+
+        [Tooltip("Touch: the hole is placed when the aim thumb LIFTS (drag to aim, let go to place); how long it was held " +
+                 "ramps the squeeze (holdRampSeconds), never under placedSqueeze. Off = placed as the thumb lands.")]
+        [SerializeField] bool touchPlacesOnLift = true;
 
         [Tooltip("SPAWN RATE: the least time between two holes, seconds. CHARGE shortens it (a faster spawn rate): this at rest, " +
-                 "Max at Charge level 10. A press inside it lays nothing. The pair's second hole never waits.")]
+                 "Max at Charge level 10. A press inside it lays nothing.")]
         [SerializeField] ElementalFloat swingLayCooldown = ElementalFloat.Multiplier(0.3f, 0.1f, Element.Charge, 0.05f);
 
-        [Header("The PAIR (Yash, 2026-12-03: both triggers, a hole each; fly between them for a forward slingshot)")]
+        [Header("The PAIR (two holes up on opposite sides of the nose; fly between them for a forward slingshot)")]
         [Tooltip("While two holes pull against each other the hull flies this much faster than the swing's warp, on top of " +
                  "orbitSpeedBonus, × the share of their pull that cancels (0.25 = 25% more through the exact middle).")]
         [SerializeField, Range(0f, 1f)] float pairSpeedBonus = 0.25f;
@@ -160,19 +173,10 @@ namespace CosmicShore.ScriptableObjects
                  "laid a moment after the other still straightens the approach.")]
         [SerializeField, Range(1f, 4f)] float pairPresenceReach = 2f;
 
-        [Tooltip("TRIGGER LEAN (Yash, 2026-12-03): with both holes up, squeezes this close (0..1 of a trigger's travel) count as " +
-                 "even, so a pass between them flies straight. Past it the harder trigger's hole bends space its way and the " +
-                 "softer one's pull is dampened by the difference (StoatSlingMath.PairLean).")]
-        [SerializeField, Range(0f, 0.6f)] float pairTriggerMargin = 0.2f;
-
         [Header("The (optional) second push - swingKickShare 0 ships; Mass is its power too")]
         [Tooltip("MASS's second dial on the Stoat (the first is holePull): how hard a fling's second push kicks. ×1 at rest → ×2.5 at level 10, read live on " +
                  "the simulating machine.")]
         [SerializeField] ElementalFloat launchPower = ElementalFloat.Multiplier(1f, 2.5f, Element.Mass, 0.5f);
-
-        [Tooltip("MASS level 5, Armoured Wake: the prisms laid for slingBoostSeconds after a swing arrive SHIELDED. Gated on the " +
-                 "replicated unlock bit; every peer runs it from the replicated release.")]
-        [SerializeField] bool massUpgradeShieldsLaunchTrail = true;
 
         [Tooltip("The push at the lightest squeeze, as a fraction of the engine's speed.")]
         [SerializeField, Range(0f, 3f)] float slingBoostMin = 0.25f;
@@ -180,7 +184,7 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("The push at the deepest squeeze of the hold, as a fraction of the engine's speed.")]
         [SerializeField, Range(0f, 3f)] float slingBoostMax = 0.9f;
 
-        [Tooltip("Seconds the push takes to fade - and how long Armoured Wake shields the trail after a swing.")]
+        [Tooltip("Seconds the push takes to fade.")]
         [SerializeField, Range(0.1f, 5f)] float slingBoostSeconds = 1.5f;
 
         [Tooltip("The hard cap: a push never takes the hull past this × its speed at the fling.")]
@@ -194,6 +198,35 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Range(0f, 0.2f)] float accretionPerPrism = 0.04f;
         [Tooltip("Accretion's ceiling on the ripple's reach bonus (0.4 = +40%).")]
         [SerializeField, Range(0f, 1f)] float accretionMax = 0.4f;
+
+        [Header("Mass - the hole eats, the stone stays (Yash, 2026-12-10; Docs/Stoat/MASS_PLAN.md)")]
+        [Tooltip("Every this many prisms the placed holes swallow, the Stoat gains one whole petal of feedElement, straight " +
+                 "into its flower - no crystal. The count carries from hole to hole. 0 = off. Granted only on the machine " +
+                 "that simulates the hull; levels travel to the other peers from there.")]
+        [SerializeField, Range(0, 100)] int prismsPerFeedLevel = 10;
+        [Tooltip("The element the feed pays. Mass: a fed hole makes the next hole heavier (holePull).")]
+        [SerializeField] Element feedElement = Element.Mass;
+        [Tooltip("Off (Yash, 2026-12-10): only rival and neutral prisms feed; a hole in your own trail pays nothing. " +
+                 "On: every prism a hole swallows counts.")]
+        [SerializeField] bool feedOwnDomain;
+        [Tooltip("A placed hole that fed leaves ONE shielded prism of your domain where it was, when its fade ends.")]
+        [SerializeField] bool stoneEnabled = true;
+        [Tooltip("A hole that fed on fewer prisms than this leaves nothing, so empty swings leave no litter.")]
+        [SerializeField, Range(0, 50)] int stoneMinSwallowed = 3;
+        [Tooltip("The stone's size at Mass 0, x the hull's trail prism (VesselPrismController.TrailBaseScale).")]
+        [SerializeField, Range(0.1f, 10f)] float stoneScaleAtZero = 1.5f;
+        [Tooltip("Added to the stone's size for each Mass petal the Stoat has when the hole dies (linear).")]
+        [SerializeField, Range(0f, 2f)] float stoneScalePerPetal = 0.5f;
+        [Tooltip("The smallest stone, x the trail prism.")]
+        [SerializeField, Range(0.1f, 10f)] float stoneScaleMin = 1f;
+        [Tooltip("The largest stone, x the trail prism.")]
+        [SerializeField, Range(1f, 20f)] float stoneScaleMax = 8f;
+        [Tooltip("Seconds a stone lives. 0 (Yash, 2026-12-10): it lives as a trail prism does.")]
+        [SerializeField, Min(0f)] float stoneLifetime;
+        [Tooltip("MASS level 5, Neutron Star (Yash, 2026-12-10; Docs/Stoat/MASS_L5_PLAN.md): the stone is laid SUPER-shielded " +
+                 "instead of shielded - nothing shoots it down, no hole moves it, no one steals it. Gated on the replicated " +
+                 "unlock bit, so every peer lays the same tier. A stone keeps the tier it was laid with.")]
+        [SerializeField] bool massUpgradeSuperStone = true;
 
         [Header("Time 5 - Chain (Yash, 2026-12-04)")]
         [Tooltip("TIME level 5, Chain: a swing that starts while the last throw's speed is still fading (momentumSeconds) gets " +
@@ -260,9 +293,9 @@ namespace CosmicShore.ScriptableObjects
                  "(0 = it presses only to turn).")]
         [SerializeField, Min(0f)] float aiWarpMinDistance = 0f;
 
-        [Tooltip("When an autopilot presses for the WARP alone (aiWarpMinDistance) it presses BOTH triggers and flies between " +
-                 "the two holes for the forward slingshot. Off: it presses one side, as the trained rows did.")]
-        [SerializeField] bool aiWarpPressesPair;
+        [Tooltip("Where an autopilot aims: aimMinSide from the nose line for a turn of this many degrees or more, widening to " +
+                 "aimSideMax for no turn. 0 = always aimMinSide, the place the trained rows flew.")]
+        [SerializeField, Range(0f, 180f)] float aiAimSharpDegrees = 0f;
 
         [Header("The swing reticle (Yash, 2026-12-03) - drawn for the pilot flying this hull only")]
         [Tooltip("The look of the swing reticle: the faded space-time lattice round each hole, the forecast path, the exit ray " +
@@ -275,11 +308,19 @@ namespace CosmicShore.ScriptableObjects
 
         public float HoldRampSeconds => Mathf.Clamp(holdRampSeconds, 0.1f, 5f);
         public float AutopilotHold01 => Mathf.Clamp01(autopilotHold01);
-        public float SwingAhead => Mathf.Clamp(swingAhead, 40f, 400f);
-        public float SwingSide => Mathf.Clamp(swingSide, 5f, 150f);
-        public float LoneAhead => Mathf.Clamp(loneAhead, 0f, 300f);
-        public float LoneSide => Mathf.Clamp(loneSide, 5f, 150f);
-        public float PairWindowSeconds => Mathf.Clamp01(pairWindowSeconds);
+        public float AimAhead => Mathf.Clamp(aimAhead, 0f, 300f);
+        public float AimSideMax => Mathf.Clamp(Mathf.Max(aimSideMax, aimMinSide), 5f, 200f);
+        public float AimMinSide => Mathf.Clamp(aimMinSide, 5f, 150f);
+        public float AimEaseSeconds => Mathf.Max(0f, aimEaseSeconds);
+        public float AimReturnSeconds => Mathf.Max(0f, aimReturnSeconds);
+        public float AimDeadZone => Mathf.Clamp(aimDeadZone, 0f, 0.6f);
+        public StoatSlingMath.AimFrame AimFrame => aimFrame;
+        public float PlacedSqueeze => Mathf.Clamp01(placedSqueeze);
+        public bool TouchPlacesOnLift => touchPlacesOnLift;
+        public float AiAimSharpDegrees => Mathf.Clamp(aiAimSharpDegrees, 0f, 180f);
+        /// <summary>What the aim's distances are scaled by now: Space's reach (the replicated level, so every peer agrees),
+        /// or 1 with <c>aimScalesWithReach</c> off.</summary>
+        public float AimReach(IVesselStatus status) => aimScalesWithReach ? Mathf.Max(1f, orbitReach.EvaluateReplicated(status)) : 1f;
         public ElementalFloat SwingLayCooldown => swingLayCooldown;
         /// <summary>The least time between two holes now (Charge's replicated level, so every peer agrees), seconds.</summary>
         public float LayCooldownSeconds(IVesselStatus status) => Mathf.Max(0f, swingLayCooldown.EvaluateReplicated(status));
@@ -290,19 +331,16 @@ namespace CosmicShore.ScriptableObjects
         public float SwingMaxDegrees => Mathf.Clamp(Mathf.Max(swingMinDegrees, swingMaxDegrees), 0f, 180f);
         public float SwingDegreesPerSecond => Mathf.Clamp(swingDegreesPerSecond, 30f, 720f);
         public float SwingSeconds => Mathf.Clamp(swingSeconds, 0.5f, 15f);
-        public float SwingReleaseSeconds => Mathf.Clamp(swingReleaseSeconds, 0f, 3f);
         public float PairSpeedBonus => Mathf.Clamp01(pairSpeedBonus);
         public float PairFlingShare => Mathf.Clamp01(pairFlingShare);
         public float PairStraighten => Mathf.Clamp01(pairStraighten);
         public float PairFullBalance => Mathf.Clamp(pairFullBalance, 0.05f, 1f);
         public float PairPresenceReach => Mathf.Clamp(pairPresenceReach, 1f, 4f);
-        public float PairTriggerMargin => Mathf.Clamp(pairTriggerMargin, 0f, 0.6f);
         public StoatSlingMath.SwimRule SwimRule => swimRule;
         public float SwimLeanDegrees => Mathf.Clamp(swimLeanDegrees, 0f, 60f);
         public float SwimMirrorReachShare => Mathf.Clamp(swimMirrorReachShare, 0.3f, 1f);
         public float SwingEaseSeconds => Mathf.Clamp(swingEaseSeconds, 0f, 1f);
         public float SwingHoldGain => Mathf.Clamp(swingHoldGain, 0f, 6f);
-        public bool AiWarpPressesPair => aiWarpPressesPair;
         public float SwingKickShare => Mathf.Clamp01(swingKickShare);
         public float AiSwingFaceDegrees => Mathf.Clamp(aiSwingFaceDegrees, 1f, 45f);
         public ElementalFloat OrbitReach => orbitReach;
@@ -319,6 +357,37 @@ namespace CosmicShore.ScriptableObjects
         public float WarpKickCapCruise => Mathf.Clamp(warpKickCapCruise, 1f, 6f);
         public float AccretionPerPrism => Mathf.Clamp(accretionPerPrism, 0f, 0.2f);
         public float AccretionMax => Mathf.Clamp01(accretionMax);
+        public int PrismsPerFeedLevel => Mathf.Max(0, prismsPerFeedLevel);
+        public Element FeedElement => feedElement;
+        public bool FeedOwnDomain => feedOwnDomain;
+        public bool StoneEnabled => stoneEnabled;
+        public int StoneMinSwallowed => Mathf.Max(0, stoneMinSwallowed);
+        public float StoneScaleAtZero => stoneScaleAtZero;
+        public float StoneScalePerPetal => stoneScalePerPetal;
+        public float StoneScaleMin => stoneScaleMin;
+        public float StoneScaleMax => stoneScaleMax;
+        public float StoneLifetime => Mathf.Max(0f, stoneLifetime);
+
+        /// <summary>The Stoat's Mass petals now, as every peer reads them (the replicated count): the stone's size.</summary>
+        public int MassPetals(IVesselStatus status)
+        {
+            var abilities = status?.ElementalAbilityHandler;
+            if (abilities != null) return abilities.ReplicatedLevel(Element.Mass);
+            var resources = status?.ResourceSystem;
+            return resources ? resources.GetLevel(Element.Mass) : 0;
+        }
+
+        /// <summary>The stone's shield, the one place the tier is chosen: shielded, or SUPER-shielded at Mass 5 (Neutron
+        /// Star, the replicated unlock bit).</summary>
+        public SeedWallActionSO.ShieldMode StoneShield(IVesselStatus status)
+        {
+            var abilities = status?.ElementalAbilityHandler;
+            return StoneShield(massUpgradeSuperStone, abilities && abilities.IsUpgradeActive(Element.Mass));
+        }
+
+        /// <summary>The tier rule alone: super only with the switch on AND the Mass upgrade active.</summary>
+        public static SeedWallActionSO.ShieldMode StoneShield(bool superStoneOn, bool massUpgradeActive) =>
+            superStoneOn && massUpgradeActive ? SeedWallActionSO.ShieldMode.SuperShield : SeedWallActionSO.ShieldMode.Shield;
         public float CatchWarpShare => Mathf.Clamp(catchWarpShare, 0f, 1.5f);
         public bool CatchWarpFromPress => catchWarpFromPress;
         public float PressWarpShare => Mathf.Clamp01(pressWarpShare);
@@ -347,19 +416,10 @@ namespace CosmicShore.ScriptableObjects
             Straighten = PairStraighten,
             FullBalance = PairFullBalance,
             PresenceReach = PairPresenceReach,
-            PairMargin = PairTriggerMargin,
             EaseSeconds = SwingEaseSeconds,
             HoldGain = SwingHoldGain,
             Rule = SwimRule,
         };
-
-        /// <summary>Whether a swing's trail is laid shielded right now (Mass 5, the replicated unlock bit).</summary>
-        public bool ShieldsLaunchTrail(IVesselStatus status)
-        {
-            if (!massUpgradeShieldsLaunchTrail) return false;
-            var abilities = status?.ElementalAbilityHandler;
-            return abilities && abilities.IsUpgradeActive(Element.Mass);
-        }
 
         /// <summary>Whether a swing chains right now (Time 5, the replicated unlock bit).</summary>
         public bool ChainsSwings(IVesselStatus status)

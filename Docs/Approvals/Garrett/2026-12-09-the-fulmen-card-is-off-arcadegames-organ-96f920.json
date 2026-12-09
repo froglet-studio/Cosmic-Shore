@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-09-the-fulmen-card-is-off-arcadegames-organ-96f920",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-09T18:29:40+00:00",
+  "area": "Maelstrom's game lists and the arcade roster",
+  "summary": "The Fulmen card is off ArcadeGames, OrganicRematchGames and both lists in MaelstromData (parked, nothing deleted).",
+  "why": "Fulmen scores prisms the Stoat's omni bolt burns, and the Stoat's omni crystal no longer fires the bolt, so the game had nothing to score. It waits for the Stoat's Mass-Space game.",
+  "branch": "claude/stoat-omni-hunt-build",
+  "lane": "maelstrom",
+  "commit": "013e88d05",
+  "paths": [
+    "Assets/_SO_Assets/Games/GameLists/ArcadeGames.asset",
+    "Assets/_SO_Assets/Games/GameLists/OrganicRematchGames.asset",
+    "Assets/_SO_Assets/Maelstrom/MaelstromData.asset"
+  ]
+}

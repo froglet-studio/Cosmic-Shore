@@ -147,6 +147,27 @@ namespace CosmicShore.Gameplay
         public static float AccretionBonus(int captured, float perPrism, float max) =>
             Mathf.Clamp(Mathf.Max(0, captured) * Mathf.Max(0f, perPrism), 0f, Mathf.Max(0f, max));
 
+        /// <summary>
+        /// The feed: <paramref name="banked"/> rival prisms already counted toward the next level plus <paramref name="fresh"/>
+        /// new ones, paid out at <paramref name="perLevel"/> a level. Returns the whole levels earned and leaves the
+        /// remainder banked for the next hole. <paramref name="perLevel"/> 0 is off: nothing is paid or banked.
+        /// </summary>
+        public static int FeedLevels(ref int banked, int fresh, int perLevel)
+        {
+            if (perLevel <= 0) { banked = 0; return 0; }
+            banked = Mathf.Max(0, banked) + Mathf.Max(0, fresh);
+            int levels = banked / perLevel;
+            banked -= levels * perLevel;
+            return levels;
+        }
+
+        /// <summary>A dead hole leaves a stone only if it fed on at least <paramref name="min"/> prisms.</summary>
+        public static bool LeavesStone(int swallowed, int min) => swallowed >= Mathf.Max(0, min) && swallowed > 0;
+
+        /// <summary>The stone's size, x the hull's trail prism: linear in the Stoat's Mass petals, clamped.</summary>
+        public static float StoneScale(int massPetals, float atZero, float perPetal, float min, float max) =>
+            Mathf.Clamp(atZero + perPetal * Mathf.Max(0, massPetals), Mathf.Min(min, max), Mathf.Max(min, max));
+
         // ------------------------------------------------------------------ the swing (STOAT_DIPOLE.md §1b)
 
         /// <summary>Where the swing's black hole is laid: <paramref name="ahead"/> along the nose and <paramref name="side"/> to
@@ -240,16 +261,8 @@ namespace CosmicShore.Gameplay
         public static bool Strokes(bool otherUp, bool otherWasNear, float otherDistance, float otherReach) =>
             otherUp && otherWasNear && otherDistance <= 2f * Mathf.Max(0f, otherReach);
 
-        /// <summary>A press makes the PAIR (Yash, 2026-12-05: "LT and RT pressed together within ... sec"): the other
-        /// trigger's hole is a LONE hole, that trigger is still held, and it was laid at most <paramref name="window"/>
-        /// seconds ago. Then both holes are laid ahead for the straight warp. Every peer decides it from the replicated
-        /// presses.</summary>
-        public static bool PairPress(bool otherUp, bool otherLone, bool otherHeld, float sinceOtherLaid, float window) =>
-            otherUp && otherLone && otherHeld && window > 0f && sinceOtherLaid <= window;
-
         /// <summary>A new hole may be laid (Yash, 2026-12-05: "a blackhole spawn rate ... controlled by ... charge"): at least
-        /// <paramref name="cooldown"/> seconds since the last hole was laid. The pair's second hole never waits: it is part of
-        /// the same lay.</summary>
+        /// <paramref name="cooldown"/> seconds since the last hole was laid.</summary>
         public static bool LayReady(float sinceLastLay, float cooldown) => sinceLastLay >= Mathf.Max(0f, cooldown);
 
         /// <summary>
@@ -423,11 +436,24 @@ namespace CosmicShore.Gameplay
         public static float PairFlingClock(float clock, float push01, float flingShare, float capShare) =>
             Mathf.Max(1f, clock) * Mathf.Min(1f + Mathf.Max(0f, flingShare) * Mathf.Clamp01(push01), Mathf.Max(1f, capShare));
 
-        /// <summary>A laid hole that is not turning the hull collapses <paramref name="releaseSeconds"/> after its trigger is let
-        /// go, or at <paramref name="maxSeconds"/> of age with the trigger still held. One that is turning the hull stays until
-        /// it lets the hull go.</summary>
-        public static bool HoleCollapses(bool held, float sinceRelease, float releaseSeconds, float age, float maxSeconds, bool pulling) =>
-            !pulling && (age >= maxSeconds || (!held && sinceRelease >= Mathf.Max(0f, releaseSeconds)));
+        /// <summary>A placed hole that is not turning the hull collapses at <paramref name="maxSeconds"/> of age, whether or
+        /// not the trigger is held (Yash, 2026-12-10: a tap places a hole that lives its full life). One that is turning the
+        /// hull stays until it lets the hull go.</summary>
+        public static bool HoleCollapses(float age, float maxSeconds, bool pulling) => !pulling && age >= maxSeconds;
+
+        /// <summary>A hole the hull has flown PAST without a swing: behind the nose and beyond its reach. It still lives
+        /// (it goes on eating prisms), but it gives no press warp and the autopilot no longer waits for it.</summary>
+        public static bool HolePassed(Vector3 forward, Vector3 toHole, float reach, bool pulling) =>
+            !pulling && Vector3.Dot(forward, toHole) < 0f && toHole.sqrMagnitude > reach * reach;
+
+        /// <summary>The frame the right stick's aim is read in (<c>StoatSlingConfigSO.aimFrame</c>).</summary>
+        public enum AimFrame
+        {
+            /// <summary>The camera's right and up: up on the stick is up on the screen, even while the hull banks.</summary>
+            Camera = 0,
+            /// <summary>The hull's own right and up.</summary>
+            Hull = 1,
+        }
 
         /// <summary>The angle each hole pulls for this frame (<see cref="SwingPull.Want"/>), from how evenly the two pull now.</summary>
         public static void SwingWants(ref SwingPull a, ref SwingPull b, float speed, float minDegrees, float maxDegrees)
@@ -673,9 +699,98 @@ namespace CosmicShore.Gameplay
                 hullUp = (Quaternion.AngleAxis(steerRate.z * dt, fwd) * hullUp).normalized;
         }
 
+        // ------------------------------------------------------------------ the aim (Yash, 2026-12-09: the right stick aims the hole)
+
+        /// <summary>
+        /// Where the right stick asks the reticle to be on the aim plane, in the unit disc (Yash, 2026-12-10: POSITION, not
+        /// rate): the stick's own position, rescaled so the edge of <paramref name="deadZone"/> is the centre and full
+        /// push is the rim. Inside the dead zone it is the centre: the reticle goes back to rest, like a stick recentring.
+        /// </summary>
+        public static Vector2 AimTarget(Vector2 stick, float deadZone)
+        {
+            float push = stick.magnitude, dead = Mathf.Clamp(deadZone, 0f, 0.95f);
+            if (push <= dead) return Vector2.zero;
+            return stick / push * Mathf.Clamp01((push - dead) / (1f - dead));
+        }
+
+        /// <summary>The reticle eased toward <paramref name="target"/> over about <paramref name="seconds"/>, so a twitch
+        /// does not throw the wireframe; the same at any frame rate. 0 seconds snaps.</summary>
+        public static Vector2 AimEase(Vector2 aim, Vector2 target, float dt, float seconds) =>
+            seconds <= 1e-4f ? target : Vector2.Lerp(aim, target, 1f - Mathf.Exp(-Mathf.Max(0f, dt) / seconds));
+
+        /// <summary>The side the reticle was last pushed to: the aim's own direction once it is off the centre, else the side
+        /// it had (the right before any push).</summary>
+        public static Vector2 AimSide(Vector2 aim, Vector2 lastSide) =>
+            aim.sqrMagnitude > 1e-4f ? aim.normalized : lastSide.sqrMagnitude > 1e-6f ? lastSide.normalized : Vector2.right;
+
+        /// <summary>
+        /// Where the hole would be laid, as an offset in the HULL's frame (x right, y up, z along the nose): the aim plane's
+        /// centre <paramref name="ahead"/> along the nose, plus the reticle's place <paramref name="aim"/> (the unit disc)
+        /// across <paramref name="planeRight"/> / <paramref name="planeUp"/> (the camera's right and up in the hull's frame,
+        /// so up on the stick is up on the screen; the hull's own for an AI) out to <paramref name="sideMax"/>. A hole is
+        /// never laid on the nose (it would catch you head-on): closer to the nose line than <paramref name="minSide"/> it is
+        /// pushed out to it, along its own direction, or along <paramref name="side"/> (<see cref="AimSide"/>) at the centre.
+        /// Every distance × <paramref name="reach"/> (Space). Never behind the hull.
+        /// </summary>
+        public static Vector3 AimOffset(Vector2 aim, Vector2 side, Vector3 planeRight, Vector3 planeUp, float ahead, float sideMax,
+            float minSide, float reach)
+        {
+            float k = Mathf.Max(0.01f, reach);
+            var a = Vector2.ClampMagnitude(aim, 1f);
+            var p = new Vector3(0f, 0f, Mathf.Max(0f, ahead) * k) + (planeRight * a.x + planeUp * a.y) * (Mathf.Max(0f, sideMax) * k);
+            var lateral = new Vector2(p.x, p.y);
+            float min = Mathf.Max(0f, minSide) * k;
+            if (lateral.magnitude < min)
+            {
+                if (lateral.sqrMagnitude < 1e-6f)
+                {
+                    var rest = planeRight * side.x + planeUp * side.y;
+                    lateral = new Vector2(rest.x, rest.y);
+                }
+                if (lateral.sqrMagnitude < 1e-6f) lateral = Vector2.right;
+                lateral = lateral.normalized * min;
+                p.x = lateral.x;
+                p.y = lateral.y;
+            }
+            p.z = Mathf.Max(0f, p.z);
+            return p;
+        }
+
+        /// <summary>The world point of a hull-frame <paramref name="offset"/> (<see cref="AimOffset"/>) for a hull at
+        /// <paramref name="position"/> / <paramref name="rotation"/>. The press replicates the offset, and every peer lays its
+        /// own copy of the hole from its own copy of the hull's pose.</summary>
+        public static Vector3 AimWorld(Vector3 position, Quaternion rotation, Vector3 offset) => position + rotation * offset;
+
+        /// <summary>The inverse of <see cref="AimWorld"/>: a world point in the hull's frame.</summary>
+        public static Vector3 AimLocal(Vector3 position, Quaternion rotation, Vector3 world) =>
+            Quaternion.Inverse(rotation) * (world - position);
+
+        /// <summary>Two holes are on OPPOSITE sides of the nose line (both offsets in the hull's frame): a second hole placed
+        /// across from a live one makes the pair, the straight warp (Yash, 2026-12-10: no new button).</summary>
+        public static bool OppositeSides(Vector3 offsetA, Vector3 offsetB) => offsetA.x * offsetB.x + offsetA.y * offsetB.y < 0f;
+
+        /// <summary>
+        /// Where an autopilot aims (it has no stick, <c>/vessel-ai</c>): on the side its target is on (the target's direction
+        /// off the nose, in the hull's frame, so a target above gets a hole above), <paramref name="minSide"/> from the nose
+        /// line for a turn of <paramref name="sharpDegrees"/> or more, widening to <paramref name="sideMax"/> for no turn
+        /// at all; <paramref name="ahead"/> deep. <paramref name="sharpDegrees"/> 0 = always <paramref name="minSide"/>
+        /// (the place the trained rows flew: 20 u aside). A target dead ahead or behind takes the right.
+        /// </summary>
+        public static Vector3 AiAim(Vector3 targetLocal, float ahead, float sideMax, float minSide, float sharpDegrees, float reach)
+        {
+            float k = Mathf.Max(0.01f, reach);
+            var lateral = new Vector2(targetLocal.x, targetLocal.y);
+            var dir = lateral.sqrMagnitude > 1e-6f ? lateral.normalized : Vector2.right;
+            float turn = Vector3.Angle(Vector3.forward, targetLocal.sqrMagnitude > 1e-8f ? targetLocal : Vector3.forward);
+            float sharp = sharpDegrees > 1e-3f ? Mathf.Clamp01(turn / sharpDegrees) : 1f;
+            float distance = Mathf.Lerp(Mathf.Max(minSide, sideMax), Mathf.Max(0f, minSide), sharp) * k;
+            return new Vector3(dir.x * distance, dir.y * distance, Mathf.Max(0f, ahead) * k);
+        }
+
         // ── Aim help (Yash, 2026-12-05) ─────────────────────────────────────
 
-        /// <summary>How far the thumbs moved this frame, in stick travel a second (both sticks, each 0..1 a side).</summary>
+        /// <summary>How far the thumbs moved this frame, in stick travel a second (each stick 0..1 a side). The Stoat passes
+        /// the LEFT stick alone since 2026-12-09: the right stick aims, and aiming must not turn the hull harder.</summary>
         public static float StickTravel(Vector2 left, Vector2 right, Vector2 prevLeft, Vector2 prevRight, float dt) =>
             dt > 1e-6f ? ((left - prevLeft).magnitude + (right - prevRight).magnitude) / dt : 0f;
 

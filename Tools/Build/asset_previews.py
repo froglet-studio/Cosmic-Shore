@@ -11,8 +11,11 @@ Writes (git-ignored) previews/<slug>.png (256 px) and meshes/<slug>.json ({"b": 
 when they exist, and `froglet_atlas build --html` bundles them beside the page as previews.json and meshes.json, each
 fetched the first time a card or a zoomed-in circle needs one. Materials are an approximation (a lit sphere from the colours and texture the
 material's own shader declares; particle and additive materials show their texture as a sprite), not the shader. A READER of Assets/: it never
-writes an asset. Models are read with the repo's FBX codec (icon_kit/hull_view.polygons: geometry in its own space,
-node transforms not applied, so a multi-part model can sit as authored in its file rather than as placed).
+writes an asset. Models are read as a scene (Tools/Build/fbx_scene.py: every part placed by its node transforms, with UVs and
+material slots). Level of detail rises with the zoom: the map shows a still, an opened card shows the thinned mesh at
+once and then every triangle from full/<n>.json (a few bundles packed by size), drawn with the materials the model
+imports with or a prefab gives it (modelmats.json: every material's colours and texture), and any slot can try any
+material.
 """
 from __future__ import annotations
 
@@ -40,37 +43,30 @@ def slug(rel: str) -> str:
 
 
 # ---------------------------------------------------------------------------------------------------- models
-def triangles(polys) -> tuple[np.ndarray, np.ndarray]:
-    """Fan-triangulate the polygons into (vertices, triangle indices), sharing nothing (decimation welds them)."""
-    tris = []
-    for p in polys:
-        q = np.asarray(p, dtype=float)
-        for i in range(1, len(q) - 1):
-            tris.append((q[0], q[i], q[i + 1]))
-    T = np.asarray(tris, dtype=float).reshape(-1, 3, 3)
-    return T
-
-
-def cluster(T: np.ndarray, budget: int = TRI_BUDGET) -> tuple[np.ndarray, np.ndarray]:
-    """Vertex clustering: weld vertices onto a grid, drop collapsed and repeated triangles, coarsen until in budget."""
+def cluster(T: np.ndarray, budget: int = TRI_BUDGET, kept: bool = False):
+    """Vertex clustering: weld vertices onto a grid, drop collapsed and repeated triangles, coarsen until in budget.
+    With kept=True also returns which of T's triangles survived (to carry their material slot)."""
     lo, hi = T.reshape(-1, 3).min(0), T.reshape(-1, 3).max(0)
     ext = float((hi - lo).max()) or 1.0
     for cells in (1024, 256, 160, 112, 80, 56, 40, 28):
         q = np.floor((T.reshape(-1, 3) - lo) / ext * (cells - 1) + 0.5).astype(np.int32)
         keys, inv = np.unique(q, axis=0, return_inverse=True)
         tri = inv.reshape(-1, 3)
+        src = np.arange(len(tri))
         ok = (tri[:, 0] != tri[:, 1]) & (tri[:, 1] != tri[:, 2]) & (tri[:, 0] != tri[:, 2])
-        tri = tri[ok]
+        tri, src = tri[ok], src[ok]
         _, first = np.unique(np.sort(tri, axis=1), axis=0, return_index=True)
-        tri = tri[np.sort(first)]  # drop repeats, keep each survivor's winding
+        first = np.sort(first)
+        tri, src = tri[first], src[first]  # drop repeats, keep each survivor's winding
         if len(tri) <= budget or cells == 28:
             if len(tri) > budget:  # still over: keep an even spread (holes beat a page that will not turn)
-                tri = tri[np.linspace(0, len(tri) - 1, budget).astype(int)]
+                pick = np.linspace(0, len(tri) - 1, budget).astype(int)
+                tri, src = tri[pick], src[pick]
             V = lo + keys.astype(float) / (cells - 1) * ext
             used = np.unique(tri)
             remap = -np.ones(len(V), dtype=np.int64)
             remap[used] = np.arange(len(used))
-            return V[used], remap[tri]
+            return (V[used], remap[tri], src) if kept else (V[used], remap[tri])
     raise AssertionError("unreachable")
 
 
@@ -119,30 +115,165 @@ def render_mesh(V: np.ndarray, tri: np.ndarray, size: int = 256, yaw: float = 35
     return im.resize((size, size), Image.LANCZOS)
 
 
+EXTERNAL = re.compile(r"type: UnityEngine:Material\n\s+assembly: [^\n]*\n\s+name: ([^\n]*)\n\s+second: \{fileID: -?\d+, guid: ([0-9a-f]{32})")
+GO_REF = re.compile(r"m_GameObject: \{fileID: (-?\d+)\}")
+MESH_REF = re.compile(r"m_Mesh: \{fileID: -?\d+, guid: ([0-9a-f]{32})")
+MAT_LIST = re.compile(r"m_Materials:\n((?:\s*- \{fileID: -?\d+(?:, guid: [0-9a-f]{32})?[^}]*\}\n)+)")
+MAT_GUID = re.compile(r"- \{fileID: -?\d+(?:, guid: ([0-9a-f]{32}))?")
+FULL_SHARD = 3_000_000  # bytes of mesh data per full-detail bundle file (the card fetches only its own)
+
+
+def import_materials(fbx: Path, gp: dict) -> dict:
+    """{FBX material name: .mat path} from the model's .meta remap (what Unity puts on it on import)."""
+    meta = Path(str(fbx) + ".meta")
+    if not meta.exists():
+        return {}
+    return {n.strip(): gp.get(g) for n, g in EXTERNAL.findall(meta.read_text(errors="replace")) if gp.get(g)}
+
+
+def prefab_material_sets(gp: dict) -> dict:
+    """{model guid: [(prefab path, [material path or None, ...]), ...]}: every MeshFilter or SkinnedMeshRenderer in a
+    prefab that shows one of a model's meshes, with the materials its renderer gives it."""
+    out = {}
+    for pf in sorted((REPO / "Assets").rglob("*.prefab")):
+        text = pf.read_text(errors="replace")
+        if "m_Mesh:" not in text:
+            continue
+        docs = re.split(r"\n--- !u!", text)
+        mesh_of, mats_of = {}, {}
+        for d in docs:
+            go = GO_REF.search(d)
+            if not go:
+                continue
+            m = MESH_REF.search(d)
+            if m:
+                mesh_of[go.group(1)] = m.group(1)
+            ml = MAT_LIST.search(d)
+            if ml:
+                mats_of[go.group(1)] = [gp.get(g) if g else None for g in MAT_GUID.findall(ml.group(1))]
+        rel = str(pf.relative_to(REPO))
+        for go, mg in mesh_of.items():
+            if go in mats_of:
+                out.setdefault(mg, []).append((rel, mats_of[go]))
+    return out
+
+
+def full_json(V: np.ndarray, T: np.ndarray, UV, S: np.ndarray) -> dict:
+    """Every triangle, unwelded (UV seams stay sharp): positions and UVs quantised to 16 bits, base64."""
+    import base64
+    W = to_view(T.reshape(-1, 3)).reshape(-1, 3, 3)
+    lo, hi = W.reshape(-1, 3).min(0), W.reshape(-1, 3).max(0)
+    ext = np.where(hi - lo > 0, hi - lo, 1.0)
+    P = np.round((W - lo) / ext * 65535).astype("<u2")
+    j = {"b": [lo.round(5).tolist(), hi.round(5).tolist()], "n": int(len(T)),
+         "p": base64.b64encode(P.tobytes()).decode(),
+         "s": base64.b64encode(S.astype("<u2").tobytes()).decode()}
+    if UV is not None:
+        ulo, uhi = UV.reshape(-1, 2).min(0), UV.reshape(-1, 2).max(0)
+        uext = np.where(uhi - ulo > 0, uhi - ulo, 1.0)
+        Q = np.round((UV - ulo) / uext * 65535).astype("<u2")
+        j["ub"] = [ulo.round(5).tolist(), uhi.round(5).tolist()]
+        j["uv"] = base64.b64encode(Q.tobytes()).decode()
+    return j
+
+
 def build_models(out: Path, only_rel: list[str] | None = None) -> dict:
-    import hull_view
-    done = {}
+    import fbx_scene
+    import hud_icons
+    gp = hud_icons.guid_paths()
+    sets_by_guid = prefab_material_sets(gp)
+    done, fulls = {}, []
     files = sorted(p for p in (REPO / "Assets").rglob("*") if p.suffix.lower() == ".fbx")
     for p in files:
         rel = str(p.relative_to(REPO))
         if only_rel and rel not in only_rel:
             continue
         try:
-            polys, _ = hull_view.polygons(str(p))
-            if not polys:
+            parts = fbx_scene.read(str(p))
+            if not parts:
                 continue
-            T = triangles(polys)
-            V, tri = cluster(T)
+            T, UV, S, names = fbx_scene.triangles(parts)
+            if not len(T):
+                continue
+            V, tri, kept = cluster(T, kept=True)
         except Exception as e:  # noqa: BLE001  an ASCII or odd FBX: no preview, the card says so
             print(f"  skip {rel}: {str(e)[:80]}")
             continue
         s = slug(rel)
-        (out / "meshes").mkdir(parents=True, exist_ok=True)
+        imp = import_materials(p, gp)
+        sets = [{"name": "As imported (the model's own materials)", "m": [imp.get(n) for n in names]}]
+        meta = Path(str(p) + ".meta")
+        guid = re.search(r"^guid: ([0-9a-f]{32})", meta.read_text(errors="replace"), re.M) if meta.exists() else None
+        seen = set()
+        for pf, mats in sets_by_guid.get(guid.group(1) if guid else "", []):
+            if len(parts) == 1 and mats and pf not in seen:  # a one-part model: the renderer's list is its slots
+                seen.add(pf)
+                sets.append({"name": "On " + pf.rsplit("/", 1)[-1].rsplit(".", 1)[0], "m": (mats + [None] * len(names))[:len(names)]})
+        low = mesh_json(V, tri)
+        low.update({"s": S[kept].tolist(), "slots": names, "sets": sets[:12], "full": None, "n": int(len(T))})
+        fulls.append((s, low, full_json(V, T, UV, S)))
         (out / "previews").mkdir(parents=True, exist_ok=True)
-        (out / "meshes" / f"{s}.json").write_text(json.dumps(mesh_json(V, tri), separators=(",", ":")))
         render_mesh(V, tri).save(out / "previews" / f"{s}.png", optimize=True)
-        done[rel] = {"img": f"previews/{s}.png", "mesh": f"meshes/{s}.json", "tris": int(len(T)), "shown": int(len(tri))}
+        done[rel] = {"img": f"previews/{s}.png", "mesh": f"meshes/{s}.json", "tris": int(len(T)), "shown": int(len(tri)),
+                     "slots": names, "sets": len(sets)}
+    # full detail in a few bundle files, packed by size; the low mesh names its bundle
+    (out / "meshes").mkdir(parents=True, exist_ok=True)
+    (out / "full").mkdir(parents=True, exist_ok=True)
+    for f in (out / "full").glob("*.json"):
+        f.unlink()
+    shard, size, k = {}, 0, 0
+    for s, low, full in sorted(fulls, key=lambda x: len(x[2]["p"])):
+        n = len(full["p"]) + len(full.get("uv", "")) + len(full["s"])
+        if shard and size + n > FULL_SHARD:
+            (out / "full" / f"{k}.json").write_text(json.dumps(shard, separators=(",", ":")))
+            shard, size, k = {}, 0, k + 1
+        shard[f"meshes/{s}.json"] = full
+        size += n
+        low["full"] = f"full/{k}.json"
+        (out / "meshes" / f"{s}.json").write_text(json.dumps(low, separators=(",", ":")))
+    if shard:
+        (out / "full" / f"{k}.json").write_text(json.dumps(shard, separators=(",", ":")))
     return done
+
+
+def build_material_catalogue(out: Path) -> int:
+    """modelmats.json: every material's look ({n, base, rim, emis, tex}) for the model viewer, with each texture as a
+    data URL at up to 512 px (JPEG when opaque, PNG when it has alpha). Fetched only when a model viewer opens."""
+    import base64
+    import io
+    import hud_icons
+    gp = hud_icons.guid_paths()
+    mats, texs = {}, {}
+    for p in sorted((REPO / "Assets").rglob("*.mat")):
+        rel = str(p.relative_to(REPO))
+        try:
+            look = material_look(p.read_text(errors="replace"), gp)
+        except Exception:  # noqa: BLE001
+            continue
+        hdr = lambda c: [round(float(x), 4) for x in c[:3]] if c is not None else None  # noqa: E731
+        e = {"n": p.stem, "base": hdr(look["base"]), "rim": hdr(look["rim"]), "emis": hdr(look["emis"]),
+             "sprite": bool(look.get("sprite"))}
+        t = look.get("tex")
+        if t and t not in texs:
+            try:
+                im = Image.open(REPO / t)
+                im = im.convert("RGBA")
+                im.thumbnail((512, 512))
+                buf = io.BytesIO()
+                if np.asarray(im)[..., 3].min() < 250:
+                    im.save(buf, "PNG", optimize=True)
+                    texs[t] = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+                else:
+                    im.convert("RGB").save(buf, "JPEG", quality=84)
+                    texs[t] = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+            except Exception:  # noqa: BLE001  PIL cannot read it: colour only
+                texs[t] = None
+        if t and texs.get(t):
+            e["tex"] = t
+        mats[rel] = e
+    (out / "modelmats.json").write_text(json.dumps({"mats": mats, "tex": {k: v for k, v in texs.items() if v}},
+                                                    separators=(",", ":")))
+    return len(mats)
 
 
 # ---------------------------------------------------------------------------------------------------- materials
@@ -323,11 +454,11 @@ def main(argv=None) -> int:
     if a.only != "materials":
         m = build_models(out)
         idx.update(m)
-        print(f"models: {len(m)} stills and meshes")
+        print(f"models: {len(m)} stills, low meshes and full-detail meshes")
     if a.only != "models":
         m = build_materials(out)
         idx.update(m)
-        print(f"materials: {len(m)} spheres")
+        print(f"materials: {len(m)} spheres; {build_material_catalogue(out)} in the model viewer's catalogue")
     (out / "index.json").write_text(json.dumps(idx, indent=0, sort_keys=True))
     return 0
 
