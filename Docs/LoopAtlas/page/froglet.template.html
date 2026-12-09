@@ -225,7 +225,7 @@ function viewName(vid) { const V = A.views[vid]; return V ? V.meta.name : vid; }
 function kindInfo(vid, k) { const V = A.views[vid]; const ki = V && V.man && V.man.kinds && V.man.kinds[k]; return ki || {}; }
 function kindColor(vid, k) { const ki = kindInfo(vid, k); if (ki.color) return ki.color; let h = 0; for (const c of k || '') h = (h * 31 + c.charCodeAt(0)) >>> 0; return PAL[h % PAL.length]; }
 function statusColor(vid, st) { const V = A.views[vid]; return st && V && V.man && V.man.status && V.man.status[st] || null; }
-function relLabel(vid, name) { const V = A.views[vid]; return (V && V.man && V.man.rels && V.man.rels[name]) || ({code: 'Code', loops: 'Loops', docs: 'Docs', about: 'About', owner: 'Owner', owns: 'Owns', by: 'By', did: 'Did', in: 'In', holds: 'Holds', uses: 'Uses', usedBy: 'Used by', feeds: 'Feeds', fedBy: 'Fed by', measures: 'Measured by', measuredBy: 'Measures', decides: 'Decides', decidedBy: 'Decided by', risks: 'Risks', riskTo: 'Risk to', same: 'Same as', games: 'Games', vessels: 'Vessels'}[name] || name); }
+function relLabel(vid, name) { const V = A.views[vid]; return (V && V.man && V.man.rels && V.man.rels[name]) || ({code: 'Code', loops: 'Loops', docs: 'Docs', about: 'About', owner: 'Owner', owns: 'Owns', by: 'By', did: 'Did', in: 'In', holds: 'Holds', uses: 'Uses', usedBy: 'Used by', feeds: 'Feeds', fedBy: 'Fed by', measures: 'Measured by', measuredBy: 'Measures', decides: 'Decides', decidedBy: 'Decided by', risks: 'Risks', riskTo: 'Risk to', same: 'Same as', games: 'Games', vessels: 'Vessels', tests: 'Tests', testedBy: 'Tested by', sparkedFrom: 'Sparked from', sparked: 'Ideas sparked here', branches: 'Branches', branchOf: 'Branch of', questions: 'Open questions', questionOf: 'About', home: 'Home', homeOf: 'Home of'}[name] || name); }
 
 // ------------------------------------------------------------------------------------------------ lenses
 const S = {view: null, lens: '', layer: 'all', sizeBy: false, sel: null, anchor: null, ax: 0, ay: 0, ar: 100, W: 0, H: 0, dpr: 1, anim: null, drawn: []};
@@ -429,7 +429,7 @@ function kidsOf(p) {
   out.forEach((k, i) => { k.i = i; });
   sizeSiblings(out);
   p.form = formOf(p);
-  if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web'; p.form = 'pack'; layoutKids(out); if (web && layoutWeb(out)) p.form = 'web'; }
+  if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web', tree = p.form === 'tree'; p.form = 'pack'; layoutKids(out); if (web && layoutWeb(out)) p.form = 'web'; else if (tree && layoutTree(out)) p.form = 'tree'; }
   p.kids = out; return out;
 }
 function placeName(p) { return p.kind === 'node' ? labelOf(p.vid, p.id) : p.kind === 'box' ? p.label + ' · ' + p.items.length : p.label; }
@@ -936,6 +936,42 @@ function layoutWeb(out) {
   }
   return true;
 }
+// tree: ideas grow from what sparked them. A trunk rises from the bottom of the circle and each child sits at the end
+// of a branch, row above row, so a box of ideas reads as a tree, and zooming into one idea grows its own branches.
+const TREE_BASE = 0.8;
+function layoutTree(out) {
+  const n = out.length; if (n < 1 || n > 240) return false;
+  const LIM = 0.86, span = Math.PI * 0.82;
+  for (let r = 0.3; r > 0.008; r *= 0.9) {
+    const rows = [];
+    for (let row = 0, got = 0; got < n && row < 60; row++) {
+      const rho = 0.36 + row * r * 2.3; if (rho > 1.75) break;
+      const m = Math.max(1, Math.floor(span / (r * 2.25 / rho)) + 1), cells = [];
+      for (let i = 0; i < m; i++) { const a = -Math.PI / 2 + (m === 1 ? 0 : (i / (m - 1) - 0.5) * span), x = rho * Math.cos(a), y = TREE_BASE + rho * Math.sin(a); if (Math.hypot(x, y) + r <= LIM && y - r > -0.7) cells.push({x, y, a}); }
+      cells.sort((u, w) => Math.abs(u.a + Math.PI / 2) - Math.abs(w.a + Math.PI / 2)); rows.push(cells); got += cells.length;
+    }
+    if (rows.reduce((t, c) => t + c.length, 0) < n) continue;
+    const kids = out.slice().sort((u, w) => w.r - u.r); let left = n, prev = null;
+    for (const cells of rows) {
+      if (!left) break;
+      const take = cells.slice(0, left).sort((u, w) => u.a - w.a);
+      if (!take.length) continue;
+      for (const c of take) { const k = kids[n - left--]; k.x = c.x; k.y = c.y; k.r = r * 0.95;
+        if (!prev) k.tp = [0, TREE_BASE - 0.18]; else { let best = prev[0], bd = 1e9; for (const q of prev) { const d = Math.hypot(q.x - c.x, q.y - c.y); if (d < bd) { bd = d; best = q; } } k.tp = [best.x, best.y - best.r * 0.6]; }
+      }
+      prev = take.map(c => ({x: c.x, y: c.y, r: r * 0.95}));
+    }
+    return true;
+  }
+  return false;
+}
+function drawTree(p, X, Y, R) {
+  g.save(); g.strokeStyle = 'rgba(91, 211, 138, 0.55)'; g.lineCap = 'round';
+  g.lineWidth = Math.min(7, Math.max(1.5, R * 0.018)); g.beginPath(); g.moveTo(X, Y + R * 0.9); g.lineTo(X, Y + R * (TREE_BASE - 0.18)); g.stroke();
+  for (const k of p.kids || []) { if (!k.tp) continue; const x0 = X + k.tp[0] * R, y0 = Y + k.tp[1] * R, x1 = X + k.x * R, y1 = Y + (k.y + k.r * 0.4) * R;
+    g.lineWidth = Math.min(4, Math.max(1, R * k.r * 0.06)); g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(x0, (y0 + y1) / 2, x1, y1); g.stroke(); }
+  g.restore();
+}
 function chainOfCombo(r) {
   const c = r && (r.f || []).find(x => x[0] === 'Chain'); if (!c || !c[1]) return [];
   return c[1].split('→').map(s => (/^\s*(Time|Charge|Mass|Space|Omni)\b/.exec(s) || [])[1]).filter(Boolean);
@@ -1037,6 +1073,7 @@ function drawPlace(p, X, Y, R, depth) {
     } else if (R > 16) { g.font = '600 ' + Math.max(9, R / 4) + 'px Aldrich, sans-serif'; g.fillText(wrap(name, R * 1.7, 1)[0] || '', X, Y); }
   }
   if (ks && ks.length && R > 50 && p.form === 'orbit' && p.flow) drawOrbit(p, X, Y, R);
+  if (ks && ks.length && R > 40 && p.form === 'tree') drawTree(p, X, Y, R);
   if (ks && ks.length && R > 70 && depth < 60) drawEdges(ks, X, Y, R);
   if (ks && ks.length && depth < 60) { for (const k of ks) { const c = childCircle(X, Y, R, k); drawPlace(k, c[0], c[1], c[2], depth + 1); }  if (R > 50 && p.form === 'orbit' && !p.flow) { g.globalAlpha = 1; drawOrbit(p, X, Y, R); } }
   else if (R > 14 && p.kind === 'node' && !r) { g.fillStyle = CSS.off; g.font = '12px "Chakra Petch"'; g.fillText('loading…', X, Y + R * 0.4); }
@@ -1332,11 +1369,11 @@ function proposalsHTML(p) {
 function fillT(t, vals) { return String(t || '').replace(/\{(\w+)\}/g, (m, k) => vals[k] != null && vals[k] !== '' ? String(vals[k]) : '…'); }
 function actionsHTML(p, r) {
   if (p.kind !== 'node' || !WB.data) return '';
-  const wbs = wbFor(p, r), edit = wbs.find(w => w.opens) || wbs.find(w => w.fields && w.id !== 'asset-request');
+  const wbs = wbFor(p, r), edit = wbs.find(w => w.opens) || wbs.find(w => w.fields && w.id !== 'asset-request' && !w.action);
   const lens = A.index.lenses.find(l => l.view === p.vid);
-  const can = {read: !!(r && (r.path || r.body)), edit: !!edit, propose: true, test: true, ask: true, measure: !!lens};
+  const can = {read: !!(r && (r.path || r.body)), edit: !!edit, propose: true, spark: !!wbs.find(w => w.action === 'spark'), test: true, ask: true, measure: !!lens};
   const bar = (WB.data.actions || []).map(a => `<button class="act" data-act="${esc(a.id)}" title="${esc(a.does || '')}"${can[a.id] ? '' : ' disabled'}>${esc(a.label)}</button>`).join('');
-  const forms = wbs.filter(w => w.fields).map(w => `<button class="chip go" data-wbf="${esc(w.id)}" title="${esc(w.does || '')}">✎ ${esc(w.name)}</button>`).join('');
+  const forms = wbs.filter(w => w.fields && !w.action).map(w => `<button class="chip go" data-wbf="${esc(w.id)}" title="${esc(w.does || '')}">✎ ${esc(w.name)}</button>`).join('');
   let h = `<div class="acts">${bar}</div>${forms ? `<div class="wbs">${forms}</div>` : ''}`;
   if (WB.open && WB.open.p === p) h += wbFormHTML(WB.open.w, p, r);
   return h + proposalsHTML(p);
@@ -1379,6 +1416,7 @@ function wireActs(el, p, r) {
     if (a === 'read') { if (r.path) openIn('code', (/\.[a-z0-9]+$/i.test(r.path) ? 'f:' : 'd:') + r.path); else { const d = el.querySelector('details'); if (d) { d.open = true; d.scrollIntoView({block: 'nearest'}); } } }
     if (a === 'edit') { const w = wbFor(p, r).find(x => x.opens); if (w) location.href = fillT(w.opens, {vessel: vesselOf(p.id) || '', game: gameOf(p.id) || ''}); else { const f = wbFor(p, r).find(x => x.fields); if (f) { WB.open = {p, w: f}; renderPanel(); } } }
     if (a === 'propose') { WB.open = {p, w: {id: 'propose', name: 'Propose a change', does: `to ${ctx.name}`, area: VIEW_AREA[p.vid] || 'game', fields: [{id: 'what', label: 'What should change'}, {id: 'why', label: 'Why', long: true}], title: `${ctx.name}: {what}`, note: `On ${ctx.name} (${p.id}): {what}. Why: {why}`, prompt: `In froglet-studio/Cosmic-Shore, on ${ctx.name} (${p.id}${ctx.path}): {what}. Why: {why}. Read who works there first (python3 Tools/Build/who_works_where.py query <paths>).`}}; renderPanel(); }
+    if (a === 'spark') { const w = wbFor(p, r).find(x => x.action === 'spark'); if (w) { const item = /^I:(?!P\d|loop\/)/.test(p.id) ? p.id.slice(2) : null; WB.open = {p, w: Object.assign({}, w, {area: p.vid === 'lore' ? 'lore' : VIEW_AREA[p.vid] || w.area || 'game', from: item})}; renderPanel(); } }
     if (a === 'test') copyText(`In froglet-studio/Cosmic-Shore, check ${ctx.name} (${p.id}${ctx.path}) works as described: find its tests (Assets/_Scripts/Tests/Editor/, the Tools/Build checks that read it), run the ones that cover it, add a missing one, and show a still or a short clip if it is something you see. Say plainly which checks really ran.`);
     if (a === 'ask') copyText(`In froglet-studio/Cosmic-Shore, tell me about ${ctx.name} (${p.id}${ctx.path}, ${viewName(p.vid)} view of the Froglet Atlas): what it is, who works on it, what uses it and what it uses, and what is open on it. Read the code and docs, not memory.`);
     if (a === 'measure') { const l = A.index.lenses.find(x => x.view === p.vid); if (l) { $('#lens').value = l.id; $('#lens').onchange({target: $('#lens')}); toastMsg('Coloured by ' + l.name + '.'); } }
@@ -1393,7 +1431,7 @@ function wireActs(el, p, r) {
   const w = WB.open.w;
   f.querySelector('[data-wbclose]').onclick = () => { WB.open = null; renderPanel(); };
   f.querySelector('[data-wbcopy]').onclick = () => copyText(fillT(w.prompt, wbVals(f, p, r)));
-  f.querySelector('[data-wbsend]').onclick = async () => { const v = wbVals(f, p, r); const fields = {}; f.querySelectorAll('[data-f]').forEach(x => { fields[x.dataset.f] = x.value.trim().slice(0, 2000); }); if (await sendIdea(fillT(w.title || w.name, v), w.area || 'art', fillT(w.note, v), {on: p.id, wb: w.id, fields})) { WB.open = null; renderPanel(); } };
+  f.querySelector('[data-wbsend]').onclick = async () => { const v = wbVals(f, p, r); const fields = {}; f.querySelectorAll('[data-f]').forEach(x => { fields[x.dataset.f] = x.value.trim().slice(0, 2000); }); if (await sendIdea(fillT(w.title || w.name, v), w.area || 'art', fillT(w.note, v), {on: p.id, wb: w.id, fields, ...(w.from ? {from: w.from} : {})})) { WB.open = null; renderPanel(); } };
 }
 function benchHTML(p) {
   // the card's workbench section: what you can open from here, and a vessel's matrix at a glance

@@ -63,6 +63,8 @@
         "area": {"$ref": "#/$defs/id"},
         "is": {"type": "string", "minLength": 1, "description": "One line: what it is and who it is for."},
         "loops": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true, "description": "Loops on the map it serves, if any."},
+        "on": {"type": "string", "minLength": 1, "description": "The Froglet Atlas id it was sparked or proposed from (any card), e.g. V:Squirrel."},
+        "from": {"$ref": "#/$defs/id", "description": "The item it branches (a Spark on an idea's card); the Ideas view grows it inside that idea."},
         "in": {"$ref": "#/$defs/layerSet"},
         "now": {"type": "object", "additionalProperties": false, "properties": {"s": {"enum": ["signed", "built", "part", "dark"]}, "note": {"type": "string"}}},
         "plan": {"type": "object", "additionalProperties": false, "properties": {"s": {"enum": ["decided"]}, "note": {"type": "string"}}},

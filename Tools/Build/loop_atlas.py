@@ -493,8 +493,10 @@ def _find_loop(loop_id: str, model_dir: Path = MODEL_DIR):
 
 
 def new_item(item_id: str, area: str, name: str, note: str, by: str, src: str | None = None, is_: str | None = None,
-             ref: str | None = None, model_dir: Path = MODEL_DIR, ledger: Path = LEDGER) -> str:
-    """Brainstorm a new piece of product work in any area: an item on the Proposed layer only."""
+             ref: str | None = None, model_dir: Path = MODEL_DIR, ledger: Path = LEDGER, on: str | None = None,
+             frm: str | None = None) -> str:
+    """Brainstorm a new piece of product work in any area: an item on the Proposed layer only. `on` is the atlas id
+    it was sparked from (any card); `frm` the item it branches, so the Ideas view grows it inside that idea."""
     if not (area and name and note):
         raise AtlasError("idea needs --area, --name and --note")
     if not re.fullmatch(r"[a-z][a-z0-9_.-]*", item_id):
@@ -509,8 +511,13 @@ def new_item(item_id: str, area: str, name: str, note: str, by: str, src: str | 
     data = _load_yaml(path)
     if area not in {a["id"] for a in data["areas"]}:
         raise AtlasError(f"no area '{area}'; areas: {', '.join(a['id'] for a in data['areas'])}")
-    data["items"].append({"id": item_id, "name": name, "area": area, "is": is_ or note, "in": "x",
-                          "prop": {"s": "add", "note": note}, "src": [src or f"{by}, {_today()}"]})
+    item = {"id": item_id, "name": name, "area": area, "is": is_ or note, "in": "x",
+            "prop": {"s": "add", "note": note}, "src": [src or f"{by}, {_today()}"]}
+    if on and isinstance(on, str) and len(on) < 300:
+        item["on"] = on.strip()
+    if frm and isinstance(frm, str) and frm in {i["id"] for i in data["items"]}:
+        item["from"] = frm
+    data["items"].append(item)
     _rewrite(path, data)
     _log({k: v for k, v in {"verb": "idea", "target": item_id, "by": by, "text": f"{name}: {note}", "ref": ref}.items()
           if v is not None}, ledger)
@@ -706,7 +713,8 @@ def apply_decisions(decisions: list[dict], model_dir: Path = MODEL_DIR, ledger: 
                                      why=d.get("note", ""), ref=did, model_dir=model_dir, ledger=ledger)
             elif step == "idea":
                 msg = new_item(d["target"], d.get("area", ""), d.get("name", ""), d.get("note", ""), by,
-                               src=f"map idea, {by}, {_today()}", ref=did, model_dir=model_dir, ledger=ledger)
+                               src=f"map idea, {by}, {_today()}", ref=did, model_dir=model_dir, ledger=ledger,
+                               on=d.get("on"), frm=d.get("from"))
             else:
                 msg = move(step, d["target"], by, note=d.get("note") or None, hole=d.get("hole"), why=d.get("why"),
                            model_dir=model_dir, ledger=ledger, ref=did)
@@ -758,7 +766,8 @@ def gather(folder: Path, names: dict, model: dict, ledger: list[dict]) -> tuple[
         if rid in done or r.get("step") != "idea":
             continue
         out.append({"id": rid, "step": "idea", "target": r["target"], "area": r.get("area", ""), "name": r.get("name", ""),
-                    "note": r.get("note", ""), "by": name(r.get("by")) or "a teammate"})
+                    "note": r.get("note", ""), "by": name(r.get("by")) or "a teammate",
+                    **{k: r[k] for k in ("on", "from") if r.get(k)}})
     for nid, n in sorted(notes.items(), key=lambda kv: kv[1].get("at", "")):
         if (verdicts.get(nid) or {}).get("s") != "accepted" or nid in done:
             continue
@@ -1010,7 +1019,7 @@ def _lifecycle_test() -> int:
 
         # map decisions: an idea in any area, planned and built, and a repeat run that changes nothing
         decided = [{"id": "d1", "step": "idea", "target": "test.idea", "area": "tooling", "name": "A test idea",
-                    "note": "Try it.", "by": "Someone"},
+                    "note": "Try it.", "by": "Someone", "on": "V:Squirrel"},
                    {"id": "d2", "step": "plan", "target": "test.idea", "by": "Garrett"},
                    {"id": "d3", "step": "develop", "target": "test.idea", "by": "Garrett"},
                    {"id": "d4", "step": "plan", "target": "test.idea", "by": "Claude"},
@@ -1027,6 +1036,8 @@ def _lifecycle_test() -> int:
         if not all(r.get("skipped") for r in apply_decisions(decided[:3], md, ledger)):
             problems.append("a repeated map decision was applied twice")
         item = _find_loop("test.idea", md)[2]
+        if item.get("on") != "V:Squirrel":
+            problems.append(f"a sparked idea lost the card it was sparked from: {item}")
         if item.get("in") != "px" or item.get("build", {}).get("s") != "queued":
             problems.append(f"the idea did not reach a build order: {item}")
         move("propose", "test.idea", "Claude", note="A second thought.", model_dir=md, ledger=ledger)

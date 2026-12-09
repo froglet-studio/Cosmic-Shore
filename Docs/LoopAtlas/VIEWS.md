@@ -65,6 +65,8 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `day:` `week:` `month:` | a span of time (`week:2026-W48`, ISO dates) | `month:2026-11` | time view (time thread) |
 | `commit:` `pr:` | a commit (short sha) or a pull request number | `pr:2272` | people / time views |
 | `lore:` | a lore entry in `Docs/Lore/*.yaml` (`lore:<id>`), a domain (`lore:domain/<Ruby|Gold|Jade>`), a pilot's story (`lore:pilot/<CALLSIGN>`, `x` = its `pilot:`) | `lore:hypersea`, `lore:pilot/ENSIGN` | lore view (`lore.py`) |
+| `I:` | an idea: an item of `model/items.yaml` (`I:<item id>`), a proposal (`I:P<n>`), a loop's proposed change or a new loop (`I:loop/<loop id>`) | `I:kit-drift`, `I:P6` | ideas view |
+| `job:` `exp:` | an experiment: a Froglet Compute job (`Docs/Compute/jobs/<id>.json`), a sim, sweep, harness or lab rig in `Tools/Build` (by file or folder name) | `job:drive-rhino-regatta`, `exp:loop_timescale_sim` | ideas view |
 | `asset:` | a Unity asset by repo path: material, shader, model, prefab (`x` names its `f:` file) | `asset:Assets/_Models/ShieldShader_Mat.mat` | assets view |
 | `kit:` | everything one vessel is made of, in the assets view (`x` = its `V:`) | `kit:Squirrel` | assets view |
 | `bucket:` | a box the page or a generator made to keep a ring readable; never cross-linked | `bucket:fleet/Time` | any view, local |
@@ -207,6 +209,20 @@ circle shows the portrait; the card shows the whole painted scene (`big`), both 
 `scenes.json` (`lore.py pictures`, run before `froglet_atlas build --html`). The lore workbench edits an entry,
 proposes a new one, or asks a question.
 
+### 5.5 Ideas and experiments
+
+Every card's action bar has **Spark** (Garrett's roadmap, station 5): "what is missing here", a different take, an
+experiment to run, or a question. It writes a `requests` row (step `idea`, `on` = the card's id, `from` = the idea it
+branches when the card is an idea); the steward applies it to `model/items.yaml`, keeping `on` and `from`. The Ideas
+view grows every idea from what sparked it: `Sparks` holds one box per origin (a loop, a card, or an area), drawn in
+`form: tree` (a trunk from the bottom of the circle, each child at the end of a branch, row above row), and an idea
+holds its own branches the same way, so zooming in grows the next tree. Ideas come from `model/proposals.yaml`,
+loops' proposed changes and Proposed-only loops in `model.json`, and items. Graduation stays a person's call
+(plan, develop). `Experiments` holds the Froglet Compute jobs and the sims, sweeps, harnesses and lab rigs in
+`Tools/Build`, each under the vessel (else the game) it names, with `tests` to what it tests, `code`, and
+`results` = the docs that write it up. A tested thing's card shows them under "Tested by" in every view; a card
+that sparked ideas shows "Ideas sparked here".
+
 ## 6. A view
 
 `views-out/<view>/view.json`:
@@ -293,4 +309,5 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Assets | `assets` | Materials by shader (a preview, colours as swatches, numbers, textures), shaders, models (a 3D viewer), prefabs, and what uses what; material-swap and asset-request workbenches start here | `assets.py` | built |
 | Notion | `notion` | The Notion workspace by breadcrumb > pages and trackers, each linked (`same`) to the loops, vessels and modes it is about; lenses: pages about a thing, latest edit, page age, tracker rows per person and month | `notion.py` + `views-in/notion/` (`fetch_notion.py`) | built |
 | Lore | `lore` | The world's ideas (a web), the three domains > faction types > factions > pilots (story, scene, home), places, proposed lore, open questions | `lore.py` + `Docs/Lore/` | built |
+| Ideas | `ideas` | Sparks (a tree per origin > ideas > their branches) and Experiments (by vessel or game > compute searches, sims, lab rigs, with what they test and where results are written up) | `ideas.py` | built |
 | Instrumentation | `data` | Event families > events (sent, or proposed by a loop's `measure`), KPIs, blind spots (Current loops nothing measures); `measures` links to loops; live lenses by mode, vessel and loop | `data.py` + `instrumentation.yaml` + `views-in/analytics/` (`fetch_analytics.py`) | built; live numbers wait on a key |

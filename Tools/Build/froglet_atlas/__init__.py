@@ -36,6 +36,8 @@ REVERSE = {
     "when": "during", "during": "when", "same": "same", "games": "vessels", "vessels": "games",
     "elements": "abilities", "pilots": "flies", "lanes": "laneOf", "laneOf": "lanes",
     "questions": "questionOf", "questionOf": "questions", "home": "homeOf", "homeOf": "home",
+    "branchOf": "branches", "branches": "branchOf", "tests": "testedBy", "testedBy": "tests",
+    "sparkedFrom": "sparked", "sparked": "sparkedFrom",
 }
 
 ID_RE = re.compile(r"^\S(.*\S)?$")
