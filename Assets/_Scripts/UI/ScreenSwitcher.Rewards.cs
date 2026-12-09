@@ -53,6 +53,9 @@ namespace CosmicShore.UI
         {
             BuildRewardCardsModal();
             if (_rewardCards) StartCoroutine(ShowRewardsWhenCalmCoroutine());
+            // The welcome reward (Frogma Rev 186): once ever, at the menu's first calm moment. On a new account that is
+            // after the guided path, which no popup may cover.
+            GenericRewards.Earn(GenericRewardKind.Welcome);
         }
 
         /// <summary>

@@ -12,6 +12,9 @@ namespace CosmicShore.UI
         public readonly string Result;
         public readonly List<RewardCard> Cards;
 
+        /// <summary>True when no other deal's cards may join this one (it says why it was earned).</summary>
+        public bool OwnHeader { get; internal set; }
+
         public RewardDeal(string kicker, string result, IEnumerable<RewardCard> cards)
         {
             Kicker = kicker;
@@ -39,11 +42,13 @@ namespace CosmicShore.UI
 
         public static bool HasWaiting => s_Waiting.Count > 0;
 
-        /// <summary>Queue a deal. While another deal waits with room, the cards join it under the first deal's header.</summary>
-        public static void Enqueue(RewardDeal deal)
+        /// <summary>Queue a deal. While another deal waits with room, the cards join it under the first deal's header;
+        /// with <paramref name="ownHeader"/> the deal keeps its header and opens as a popup of its own (the generic rewards,
+        /// <see cref="GenericRewards"/>: each says why it was earned, Frogma Rev 186).</summary>
+        public static void Enqueue(RewardDeal deal, bool ownHeader = false)
         {
             if (deal == null || deal.Cards.Count == 0) return;
-            Merge(s_Waiting, deal, MaxCards);
+            Merge(s_Waiting, deal, MaxCards, ownHeader);
             Changed?.Invoke();
         }
 
@@ -58,11 +63,11 @@ namespace CosmicShore.UI
         public static void Clear() => s_Waiting.Clear();
 
         /// <summary>The stacking rule, pure for the tests: cards join the last waiting deal while it has room, the rest
-        /// (and any deal when none waits) start a new deal with their own header.</summary>
-        public static void Merge(List<RewardDeal> waiting, RewardDeal deal, int maxCards)
+        /// (and any deal when none waits, or one that keeps its own header) start a new deal with their own header.</summary>
+        public static void Merge(List<RewardDeal> waiting, RewardDeal deal, int maxCards, bool ownHeader = false)
         {
             int next = 0;
-            if (waiting.Count > 0)
+            if (waiting.Count > 0 && !ownHeader && !waiting[^1].OwnHeader)
             {
                 var last = waiting[^1];
                 while (next < deal.Cards.Count && last.Cards.Count < maxCards)
@@ -71,7 +76,7 @@ namespace CosmicShore.UI
             while (next < deal.Cards.Count)
             {
                 int take = Math.Min(maxCards, deal.Cards.Count - next);
-                waiting.Add(new RewardDeal(deal.Kicker, deal.Result, deal.Cards.GetRange(next, take)));
+                waiting.Add(new RewardDeal(deal.Kicker, deal.Result, deal.Cards.GetRange(next, take)) { OwnHeader = ownHeader });
                 next += take;
             }
         }

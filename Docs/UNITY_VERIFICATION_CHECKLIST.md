@@ -30275,3 +30275,15 @@ container's missing UGS packages in code this branch does not touch). Not run: t
 - [ ] Phone (390x844) and iPad: the row and the buttons fit inside the screen; words readable.
 - [ ] Run the tool twice before closing: the second deal waits and opens after Continue (stacked up to four cards per popup).
 - [ ] Opening during a guided step or with another window open: the popup waits until the menu is clear.
+
+## Generic rewards in the app shell, Frogma Rev 186 (2026-12-09, claude/project-thread-1mhnys)
+
+Welcome, Training complete, First win, On a roll, New ladder step and Unbroken through the reward cards popup. Not run in
+Unity. Verified outside it only: `unity_refcompile` shows no error in any changed file. Not run: the EditMode tests
+(`GenericRewardsTests` is new). Spec: `Docs/UI/specs/rev186-generic-rewards.md`. `GenericRewards.asset` ships with Live OFF.
+- [ ] Menu_Main, Play Mode, menu at rest: FrogletTools > Interface > Preview Generic Rewards opens six popups one after another, each with its own header (Welcome reward · Welcome to Cosmic Shore, ... Ten in a row · Unbroken), never merged.
+- [ ] Tick Live on GenericRewards.asset, clear PlayerPrefs, enter Play Mode on the menu: the Welcome popup opens once the menu is calm; a second Play Mode does not show it again.
+- [ ] Live on, finish the FTUE: Training complete opens back in the menu, after Welcome when both wait.
+- [ ] Live on, win an arcade match: First win opens back in the menu after the scoreboard; a second win does not.
+- [ ] Live on, finish 5 arcade or arena matches (wins or losses) in one session: On a roll opens after the 5th; a 6th does not; a restart and 5 more pay it again.
+- [ ] Play Again (in-place replay) counts each match once.
