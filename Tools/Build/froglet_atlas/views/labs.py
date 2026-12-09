@@ -141,6 +141,16 @@ def entries(ctx):
     return out
 
 
+PREFIX = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+
+
+def page_text(path) -> str:
+    """A lab page as published beside the atlas: a doctype first, as Tools/Ecology/common/build_lab.py adds, so an
+    older viewer does not render in quirks mode."""
+    s = path.read_text(encoding="utf-8", errors="replace")
+    return s if s[:200].lower().lstrip().startswith("<!doctype") else PREFIX + s
+
+
 def run_files(ctx=None):
     """{published path beside the atlas: repo source} for every lab that runs as one file."""
     ctx = ctx or fa.Ctx()

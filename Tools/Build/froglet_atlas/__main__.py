@@ -344,7 +344,7 @@ def write_html(out: Path, html_dir: Path):
         spec.loader.exec_module(labs)
         for dst, src in labs.run_files().items():
             (html_dir / dst).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy(fa.REPO / src, html_dir / dst)
+            (html_dir / dst).write_text(labs.page_text(fa.REPO / src), encoding="utf-8")
     except Exception as e:  # noqa: BLE001  the switcher still works without them
         print(f"labs/ not written: {e}")
     if code.exists() and not (html_dir / "code").exists():
