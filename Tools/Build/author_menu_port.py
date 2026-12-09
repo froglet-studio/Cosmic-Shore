@@ -59,7 +59,8 @@ INPUT = W.INPUT                                     # TMPro.TMP_InputField
 PACKAGE = W.PACKAGE
 S = dict(screen=C.script("PortScreen"), pane=C.script("FactionMessagesPane"), row=C.script("FactionMessageRow"),
          board=C.script("PortLeaderboardPane"), switcher=C.script("ScreenSwitcher"), tab=K.kit_script("KitTextTab"),
-         lbpanel=C.script("WeeklyChallengeLeaderboardPanel"), mask=H.KIT_RECT_MASK_2D)
+         lbpanel=C.script("WeeklyChallengeLeaderboardPanel"), mask=H.KIT_RECT_MASK_2D,
+         titlecard=C.script("TitleCardView"))
 # The nested LeaderboardView's panel is referenced by its source key "List#panel": its stub kind is the panel script.
 C.STUB_KIND["panel"] = (114, S["lbpanel"])
 PORT_ID = 3                                         # ScreenSwitcher.MenuScreens.PORT
@@ -390,6 +391,9 @@ def status_card(feed):
     rt.children.append(P.kit_button(f"{key}/Retry/Button", "TryAgain", "Default", "TRY AGAIN", STRETCH, opaque=False))
 
 
+SENDER_CARD = (340, 551)        # the board's drawer card, 1 : 1.62
+
+
 def actions(feed):
     key = "Messages/Feed/Actions"
     ac = feed.child(N(key, "Actions", STRETCH))
@@ -400,6 +404,11 @@ def actions(feed):
     for i, (name, caption) in enumerate((("Report", "REPORT MESSAGE"), ("Mute", "MUTE PILOT"), ("Cancel", "CANCEL"))):
         pn.children.append(P.kit_button(f"{key}/Panel/{name}", name, "Cancel" if name == "Cancel" else "Default", caption,
                                         TL(18, 18 + i * (ACTION_H + 8), ACTIONS_W - 36, ACTION_H), opaque=False))
+    # Rev 186 Seen (Docs/UI/specs/titles-rev186-seen.md; Shombith, 2026-12-09: the faction's cards open from the chat):
+    # the sender's title card hangs from the panel's top, to its left (FactionMessagesPane.senderCard).
+    cw, ch = SENDER_CARD
+    sc = pn.child(N(f"{key}/Panel/SenderCard", "SenderCard", R((0, 1), None, (-16, 0), (cw, ch), (1, 1))))
+    sc.add("view", 114, lambda ctx, go: mono(go, S["titlecard"], "  style: {fileID: 0}\n"))
 
 
 def toast(feed):
@@ -466,6 +475,7 @@ def pane_body(ctx):
             f"  muteLabel: {ref(I('Messages/Feed/Actions/Panel/Mute', 'Label#tmp'))}\n"
             "  muteTemplate: Mute {name}\n"
             f"  cancelButton: {ref(I('Messages/Feed/Actions/Panel/Cancel', 'root#button'))}\n"
+            f"  senderCard: {ref(ctx.c('Messages/Feed/Actions/Panel/SenderCard', 'view'))}\n"
             f"  mutedGroup: {ref(ctx.c('Messages/Side/Muted', 'cg'))}\n"
             f"  mutedText: {ref(ctx.c('Messages/Side/Muted/Text', 'tmp'))}\n"
             "  mutedTemplate: 'Muted pilots: {count}'\n"
@@ -620,7 +630,7 @@ PANE_FIELDS = (("factionNameText", K.TMP_UGUI), ("feedScroll", A.SCROLL_RECT), (
                ("actionsPanel", 224), ("reportButton", K.kit_script("KitButton")), ("muteButton", K.kit_script("KitButton")),
                ("muteLabel", K.TMP_UGUI), ("cancelButton", K.kit_script("KitButton")), ("mutedGroup", 225),
                ("mutedText", K.TMP_UGUI), ("unmuteAllButton", K.kit_script("KitButton")), ("toastGroup", 225),
-               ("toastText", K.TMP_UGUI))
+               ("toastText", K.TMP_UGUI), ("senderCard", S["titlecard"]))
 
 
 def validate(files):

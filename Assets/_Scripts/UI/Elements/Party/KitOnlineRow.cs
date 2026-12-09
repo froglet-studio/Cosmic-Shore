@@ -36,6 +36,10 @@ namespace CosmicShore.UI
         [SerializeField] private CanvasGroup joinGroup;
         [SerializeField] private CanvasGroup cancelGroup;
 
+        [Header("Title (Rev 186 Seen, Docs/UI/specs/titles-rev186-seen.md)")]
+        [Tooltip("The pilot's banner title under their name, in its family's type. Empty: the row shows no title.")]
+        [SerializeField] private TitleLineView titleLine;
+
         [Header("One verb (Rev 40 E, Docs/MENU_REDESIGN_B.md section 107)")]
         [Tooltip("Show at most ONE button: Cancel while our invite is out, else Join / Spectate, else Invite. The " +
                  "three share one fixed slot, so a row can never draw two buttons over each other (2026-10-31: " +
@@ -110,6 +114,13 @@ namespace CosmicShore.UI
             if (JoinButton is KitButton button)
                 button.Variant = spectate ? KitButtonVariant.Default : KitButtonVariant.Play;   // joining is the call to action; watching is neutral
             if (joinLabel) joinLabel.SetText(spectate ? spectateWord : _accept ? acceptWord : joinWord);
+        }
+
+        protected override void DrawTitleCard(string compact)
+        {
+            if (!titleLine) return;
+            if (TitleCardData.TryFromCompact(compact, out var card) && !card.Banner.IsEmpty) titleLine.Show(card.Banner);
+            else titleLine.Clear();
         }
 
         // The kit row has no tinted background: the status line carries the state.

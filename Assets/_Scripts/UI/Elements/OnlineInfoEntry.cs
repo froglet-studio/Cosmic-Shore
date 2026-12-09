@@ -159,9 +159,29 @@ namespace CosmicShore.UI
         public bool TryGetProfile(out FriendProfile profile)
         {
             profile = new FriendProfile(_playerId, _displayName, _avatar, null, _lastStatus, _lastPartyMemberCount,
-                                        _lastPartyMaxSlots, _lastMatchName, _invitable && !_isPending, _isPending, _joinMode);
+                                        _lastPartyMaxSlots, _lastMatchName, _invitable && !_isPending, _isPending, _joinMode,
+                                        _titleCard);
             return !string.IsNullOrEmpty(_playerId);
         }
+
+        string _titleCard = string.Empty;
+
+        /// <summary>The pilot's title card (TitleCardData compact form) as their presence published it; empty: none
+        /// (Rev 186 Seen). The row draws its banner title; the profile popup draws the card.</summary>
+        public string TitleCard => _titleCard;
+
+        /// <summary>Sets the pilot's title card (after <see cref="Populate"/>, which keeps it). Empty clears it.</summary>
+        public void SetTitleCard(string compact)
+        {
+            compact ??= string.Empty;
+            if (compact == _titleCard) return;
+            _titleCard = compact;
+            DrawTitleCard(compact);
+            ProfileChanged?.Invoke();
+        }
+
+        /// <summary>Draws the pilot's banner title on the row. Legacy rows draw nothing.</summary>
+        protected virtual void DrawTitleCard(string compact) { }
 
         /// <summary>The profile popup's INVITE: exactly this row's Invite press (cooldown, pending look and all).</summary>
         public void RequestInvite()

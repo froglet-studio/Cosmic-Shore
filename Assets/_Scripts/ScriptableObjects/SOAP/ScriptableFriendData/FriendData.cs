@@ -14,6 +14,7 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField] private string displayName;
         [SerializeField] private int availability;
         [SerializeField] private string activityStatus;
+        [SerializeField] private string titleCard;
 
         public string PlayerId => playerId;
         public string DisplayName => displayName;
@@ -25,10 +26,15 @@ namespace CosmicShore.ScriptableObjects
         public int Availability => availability;
         public string ActivityStatus => activityStatus;
 
+        /// <summary>The friend's title card as their presence published it (TitleCardData compact form); empty: none.</summary>
+        public string TitleCard => titleCard ?? string.Empty;
+
         public bool IsOnline => availability == 1 || availability == 2 || availability == 3;
 
-        public FriendData(string playerId, string displayName, int availability = 0, string activityStatus = "")
+        public FriendData(string playerId, string displayName, int availability = 0, string activityStatus = "",
+                          string titleCard = "")
         {
+            this.titleCard = titleCard;
             this.playerId = playerId;
             this.displayName = displayName;
             this.availability = availability;

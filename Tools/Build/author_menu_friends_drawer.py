@@ -59,7 +59,7 @@ TL, TR, ref, mono, label = C.TL, C.TR, C.ref, C.mono, H.label
 REPO = K.REPO
 SCENE = "Assets/_Scenes/Menu_Main.unity"
 S = dict(drawer=C.script("FriendsDrawer"), gate=C.script("OfflineUIGate"), crystal=C.script("MenuCrystalClickHandler"),
-         orb=C.script("KitPresenceOrb"), popup=C.script("FriendProfilePopup"))
+         orb=C.script("KitPresenceOrb"), popup=C.script("FriendProfilePopup"), titlecard=C.script("TitleCardView"))
 PARTY_GUID = AR.asset_guid("PartyPanel")
 
 # Menu_Main, measured 2026-10-16 (names asserted).
@@ -197,7 +197,16 @@ def window_node(parent):
 
 # Rev 7 (section 47.3): an online pilot's profile card, popped beside the drawer's window level with the avatar the
 # pointer rests on (the approved "Friend profile" board).
-CARD_W, CARD_H = 400, 372
+CARD_W = 400
+# Rev 186 Seen (Docs/UI/specs/titles-rev186-seen.md): the pilot's TITLE CARD leads the card when their presence carries
+# one (card A on the Depth ground, the title foundation's TitleCardView, at the board's 1 : 1.62); otherwise the avatar
+# header stays. Either sits over the same BODY (where they are, the game, the actions), anchored to the card's foot,
+# and FriendProfilePopup sets the card's height to header + body at run time.
+HEADER_H = 128
+TITLE_CARD = (20, 52, 360, 583)                     # TL x, y, w, h: under the close strip
+TITLE_H = TITLE_CARD[1] + TITLE_CARD[3] + 12         # 647
+BODY_H = 236
+CARD_H = HEADER_H + BODY_H
 # The card's actions (2026-10-31, Shombith: the card's one button read as garble, and JOIN was missing): JOIN and INVITE on
 # one row, REPORT and BLOCK on the row under it, each in its own slot. Report and Block were runtime copies of INVITE, and
 # a copy keeps the original's place, so three words drew over each other in one button. Choosing a report reason swaps
@@ -241,21 +250,27 @@ def profile_node(parent):
     fill.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceVeryDark", 0.95), K.kit_sprite("kit_sliver14_fill"), True, raycast=True))
     bord = card.child(N(f"{PK}/Border", "Border", STRETCH))
     bord.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceLight"), K.kit_sprite("kit_sliver14_line1"), True))
-    av = card.child(N(f"{PK}/Avatar", "Avatar", TL(20, 20, CARD_AVATAR + 6, CARD_AVATAR + 6)))
+    head = card.child(N(f"{PK}/Header", "Header", R((0, 1), (1, 1), (0, 0), (0, HEADER_H), (0.5, 1))))
+    head.add("cg", 225, H.canvas_group(True))
+    av = head.child(N(f"{PK}/Avatar", "Avatar", TL(20, 20, CARD_AVATAR + 6, CARD_AVATAR + 6)))
     seat_nodes(av, f"{PK}/Avatar", CARD_AVATAR + 6)
-    label(card.child(N(f"{PK}/Name", "Name", TL(128, 28, 220, 36))), "Pilot", "H2", "TextLight")
-    _, x = chip(card, f"{PK}/FriendTag", "FriendTag", "Friend", 128, True)
-    next(c for c in card.children if c.key == f"{PK}/FriendTag").add("cg", 225, H.canvas_group(False))
-    chip(card, f"{PK}/OnlineTag", "OnlineTag", "Online", x, False)
+    label(head.child(N(f"{PK}/Name", "Name", TL(128, 28, 220, 36))), "Pilot", "H2", "TextLight")
+    _, x = chip(head, f"{PK}/FriendTag", "FriendTag", "Friend", 128, True)
+    next(c for c in head.children if c.key == f"{PK}/FriendTag").add("cg", 225, H.canvas_group(False))
+    chip(head, f"{PK}/OnlineTag", "OnlineTag", "Online", x, False)
+    tx, ty, tw, th = TITLE_CARD
+    title = card.child(N(f"{PK}/TitleCard", "TitleCard", TL(tx, ty, tw, th)))
+    title.add("view", 114, lambda ctx, go: mono(go, S["titlecard"], "  style: {fileID: 0}\n"))
     HM.icon_button(card, f"{PK}/Close", "Close", "chrome_close", TR(14, 14, BTN, BTN))
-    for key, y in (("RuleTop", 128), ("RuleMid", 176)):
-        rule = card.child(N(f"{PK}/{key}", key, R((0, 1), (1, 1), (0, -y), (-40, 1), (0.5, 1))))
+    # The body, from the card's foot up: the actions (PRIMARY, SECONDARY, the foot row), the game row, where they are.
+    for key, y in (("RuleTop", 226), ("RuleMid", 186)):
+        rule = card.child(N(f"{PK}/{key}", key, R((0, 0), (1, 0), (0, y), (-40, 1), (0.5, 0))))
         rule.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceDark")))
-    AR.label_e(card.child(N(f"{PK}/StateLabel", "StateLabel", TL(20, 138, 200, 30))), "Online", "Label",
-               "NeutralLightest", driven=True)
-    AR.label_e(card.child(N(f"{PK}/StateValue", "StateValue", TR(20, 138, 160, 30))), "", "Body", "TextLight",
-               driven=True, align="right")
-    game = card.child(N(f"{PK}/Game", "GameRow", R((0, 1), (1, 1), (0, -182), (0, 36), (0.5, 1))))
+    AR.label_e(card.child(N(f"{PK}/StateLabel", "StateLabel", R((0, 0), None, (20, 190), (200, 30), (0, 0)))), "Online",
+               "Label", "NeutralLightest", driven=True)
+    AR.label_e(card.child(N(f"{PK}/StateValue", "StateValue", R((1, 0), None, (-20, 190), (160, 30), (1, 0)))), "", "Body",
+               "TextLight", driven=True, align="right")
+    game = card.child(N(f"{PK}/Game", "GameRow", R((0, 0), (1, 0), (0, 146), (0, 36), (0.5, 0))))
     game.add("cg", 225, H.canvas_group(False))
     label(game.child(N(f"{PK}/Game/Key", "Key", TL(20, 4, 120, 28))), "Game", "Label", "NeutralLightest")
     AR.label_e(game.child(N(f"{PK}/Game/Value", "Value", TR(20, 4, 240, 28))), "", "Body", "TextLight",
@@ -290,7 +305,9 @@ def profile_node(parent):
            f"  primaryPosition: {{x: {PRIMARY[0][0]}, y: {PRIMARY[0][1]}}}\n  primarySize: {{x: {PRIMARY[1][0]}, y: {PRIMARY[1][1]}}}\n"
            f"  secondaryPosition: {{x: {SECONDARY[0][0]}, y: {SECONDARY[0][1]}}}\n"
            f"  secondarySize: {{x: {SECONDARY[1][0]}, y: {SECONDARY[1][1]}}}\n"
-           "  showDelay: 0.3\n  hideDelay: 0.25\n  gap: 16\n"))
+           "  showDelay: 0.3\n  hideDelay: 0.25\n  gap: 16\n"
+           f"  titleCard: {ref(ctx.c(f'{PK}/TitleCard', 'view'))}\n  headerGroup: {ref(ctx.c(f'{PK}/Header', 'cg'))}\n"
+           f"  headerHeight: {HEADER_H}\n  titleHeight: {TITLE_H}\n  bodyHeight: {BODY_H}\n"))
     return pr
 
 
@@ -499,6 +516,15 @@ def validate_profile(sc, ctx):
     # Rev 172 A: the card leads with the row's verb; the popup's two places are the generator's.
     assert "  rowVerbFirst: 1\n" in pop, "the card does not lead with the row's verb (Rev 172 A)"
     assert f"  primarySize: {{x: {PRIMARY[1][0]}, y: {PRIMARY[1][1]}}}\n" in pop, "the card's primary place is not the generator's"
+    # Rev 186 Seen: the title card leads the card, the avatar header is its fallback, and the heights are the generator's.
+    for f, key in (("titleCard", (f"{PK}/TitleCard", "view")), ("headerGroup", (f"{PK}/Header", "cg"))):
+        assert f"  {f}: {{fileID: {ctx.c(*key)}}}\n" in pop, f"FriendProfilePopup.{f} is not wired"
+    assert S["titlecard"] in sc.docs[str(ctx.c(f"{PK}/TitleCard", "view"))], "the title card slot carries no TitleCardView"
+    for f, v in (("headerHeight", HEADER_H), ("titleHeight", TITLE_H), ("bodyHeight", BODY_H)):
+        assert f"  {f}: {v}\n" in pop, f"FriendProfilePopup.{f} is not the generator's {v}"
+    assert TITLE_CARD[1] + TITLE_CARD[3] <= TITLE_H and TITLE_H + BODY_H <= 1080 - DOCK_TOP - 32, \
+        "the card with its title card no longer fits under the top nav"
+    assert abs(TITLE_CARD[3] / TITLE_CARD[2] - 1.62) < 0.01, "the title card lost the board's 1 : 1.62"
     card = sc.docs[str(ctx.c(f"{PK}/Fill", "img"))]
     assert "  m_RaycastTarget: 1\n" in card, "the card does not take the pointer (it would close as you reach for JOIN)"
 

@@ -119,13 +119,14 @@ namespace CosmicShore.Core
         }
 
         /// <summary>Sends one message. True when Vivox accepted it; it then arrives through <see cref="MessageReceived"/>.</summary>
-        public static async UniTask<bool> SendAsync(string channel, string text, int avatarId, string displayName)
+        public static async UniTask<bool> SendAsync(string channel, string text, int avatarId, string displayName,
+                                                    string titleCard = null)
         {
             var vivox = VivoxService.Instance;
             if (!CanConnect || !vivox.IsLoggedIn || !vivox.ActiveChannels.ContainsKey(channel)) return false;
             try
             {
-                var options = new MessageOptions { Metadata = FactionChatRules.EncodeMetadata(avatarId, displayName) };
+                var options = new MessageOptions { Metadata = FactionChatRules.EncodeMetadata(avatarId, displayName, titleCard) };
                 await vivox.SendChannelTextMessageAsync(channel, text, options).AsMainThread();
                 return true;
             }
@@ -144,12 +145,12 @@ namespace CosmicShore.Core
 
         static FactionMessage Convert(VivoxMessage m)
         {
-            FactionChatRules.DecodeMetadata(m.Metadata, out int avatarId, out string name);
+            FactionChatRules.DecodeMetadata(m.Metadata, out int avatarId, out string name, out string titleCard);
             var sent = m.ReceivedTime.Kind == DateTimeKind.Local ? m.ReceivedTime.ToUniversalTime() : m.ReceivedTime;
             // A history read may not mark the player's own messages, so the sender id is compared too.
             bool self = m.FromSelf || (AuthenticationService.Instance.IsSignedIn && m.SenderPlayerId == AuthenticationService.Instance.PlayerId);
             return new FactionMessage(m.MessageId, m.SenderPlayerId, string.IsNullOrEmpty(name) ? m.SenderDisplayName : name,
-                                      avatarId, FactionChatRules.Clean(m.MessageText), sent, self);
+                                      avatarId, FactionChatRules.Clean(m.MessageText), sent, self, titleCard);
         }
     }
 }
