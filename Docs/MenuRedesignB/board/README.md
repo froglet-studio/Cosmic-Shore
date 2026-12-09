@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-09 from canvas version `1796838269-29cf` of **Frogma v2**: Rev 51 to Rev 186, 436 boards on 22 tabs. The canvas opens on the tab `profile-cards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-09 from canvas version `1796838655-fb36` of **Frogma v2**: Rev 51 to Rev 187, 441 boards on 23 tabs. The canvas opens on the tab `home-profile-card`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -740,5 +740,15 @@ Copied on 2026-12-09 from canvas version `1796838269-29cf` of **Frogma v2**: Rev
 - [`R178D.dc.html`](R178D.dc.html) - Rev 178 D - Centre stage: the card in the middle, your numbers around it
 - [`R178Seen.dc.html`](R178Seen.dc.html) - Rev 178 Seen - Seen by others: each option's card in the Friends drawer and in your faction's list
 - [`R178Notes.dc.html`](R178Notes.dc.html) - Rev 178 - notes: what each option changes, what is shared, what differs from the build
+
+### Tab: Home Profile Card  (`home-profile-card`)
+
+#### Rev 187 - The Home pilot chip shows your title card, four ways
+
+- [`R187Compare.dc.html`](R187Compare.dc.html) - Rev 187 - Today's chip, A at the four rarities, C at rest and unfolded, and notes
+- [`R187A.dc.html`](R187A.dc.html) - Rev 187 A - Title plate: the chip becomes a wide plate on the card's own face and border (recommended)
+- [`R187B.dc.html`](R187B.dc.html) - Rev 187 B - Mini card: the whole card, small and upright, in the corner
+- [`R187C.dc.html`](R187C.dc.html) - Rev 187 C - Ribbon: today's chip kept, the card's title band under it, tap unfolds the card
+- [`R187D.dc.html`](R187D.dc.html) - Rev 187 D - Showcase: the card large, turned a little in 3D like a card on a stand
 
 <!-- frogma.py readme: end -->
