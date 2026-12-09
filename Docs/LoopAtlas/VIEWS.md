@@ -97,6 +97,7 @@ except `k` and `n`. Short keys keep big views small; generators write them throu
 | `im` | [int] | picture indexes into the Code Atlas thumbnail sheets |
 | `src` | string | where the record's facts came from (a repo path with `#section`, or `snapshot:<file>`) |
 | `body` | string | long text (a decision's words, a doc section, a Notion page's opening); shown as the "Read" leaf |
+| `form` | string | how its children are laid out (§5.1): `pack` (default), `orbit` |
 
 ## 4. Relations
 
@@ -134,6 +135,26 @@ view when that view knows the reverse name (`views.schema.json` `$defs.reverse`)
 - **Time**: records with `t` can be filtered to a date window (the time slider) and laid out on a time axis.
 - **Find**: one box over every loaded view's names, tags and ids.
 
+### 5.1 The visual key (shape, fill, halo, edges, form)
+
+Every view is drawn in one grammar, and the page's key is generated from the view's `kinds`, `status` and `rels`:
+
+- **Shape = kind.** A kind's `shape` in `kinds` wins; otherwise its name picks one: `circle` a thing, `hex` an asset
+  (prefab, material, model, shader, scene), `page` (folded corner) writing, lore or a doc, `diamond` a decision or rule,
+  `spark` an idea or proposal, `test` (square with a check) a test, `tool` (rounded square) a tool, skill or
+  workbench, `pill` a person, `risk` (red triangle) a risk, `question` (hollow, dashed, "?") an open question or hole.
+- **Fill = layer** (`ly`): solid is Current, tinted with a firm rim is Planned, dashed outline with no fill is Proposed.
+- **Halo = status** (`st`), coloured by the view's `status` table.
+- **Risks** in a record's `risks` relation are pinned to its rim as a red triangle with a count; they take no slot.
+- **Edges** are drawn only between siblings you can see: `feeds` cyan with an arrow, `combos`/`flies` a gradient of
+  the two element colours, `uses`/`refs` thin grey dotted, `decides` gold, `measures` jade dotted, `riskTo` red,
+  `train`/`cross` cyan/violet. An edge touching a Proposed record is dashed. Links that leave the circle end in a rim
+  stub with a count.
+- **Form** (a record's `form`, or its kind's `form`, else by kind): `orbit` puts the children that are steps (loops,
+  places, verbs, abilities) on a ring with the flow drawn round it, and packs the rest in the middle. Loops, hubs,
+  places and vessels are orbits by default. A vessel's orbit draws each combo (its `Chain` fact, `Element: step → ...`)
+  as edges from verb to verb in the element colours; selecting the combo lights its chain.
+
 ## 6. A view
 
 `views-out/<view>/view.json`:
@@ -146,7 +167,7 @@ view when that view knows the reverse name (`views.schema.json` `$defs.reverse`)
   "blurb": "Every vessel: its four elements, abilities, games, pilots and genes.",
   "root": "fleet",
   "order": 30,
-  "kinds": {"vessel": {"label": "Vessel", "color": "#4fc1c6"}, "ability": {"label": "Ability"}},
+  "kinds": {"vessel": {"label": "Vessel", "color": "#4fc1c6", "form": "orbit"}, "ability": {"label": "Ability", "shape": "circle"}},
   "status": {"built": "#5bd38a", "part": "#f7c948", "dark": "#e8452c"},
   "rels": {"code": "Code", "games": "Games"},
   "lens": "lines",
