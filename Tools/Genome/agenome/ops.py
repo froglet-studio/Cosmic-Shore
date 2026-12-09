@@ -76,6 +76,11 @@ def _hsv(prefix="", h=128, s=128, v=200):
     return (P(prefix + "h", "hue", default=h), P(prefix + "s", "lin", 0, 1, s), P(prefix + "v", "exp", 0.01, 4.0, v))
 
 
+def _hsvd(prefix="", h=128, s=128, v=128):
+    """A colour whose value reaches the very dark linear colours a sky is made of."""
+    return (P(prefix + "h", "hue", default=h), P(prefix + "s", "lin", 0, 1, s), P(prefix + "v", "exp", 0.0003, 3.0, v))
+
+
 ANCH = P("anchor", "enum", 0, 9, 0)  # 0..8: TL T TR L C R BL B BR
 
 OPS_LIST = [
@@ -198,6 +203,66 @@ OPS_LIST = [
        "fresnel rim shading for every instance (trail prisms, bodies, scatter) of the populations under it: a bright "
        "rim in the population colour over a dark complementary face, as the game shades prisms and crystals",
        "Cosmic Shore prism shader"),
+    # ---------------------------------------------------------------- the game's own mechanics (agenome/game.py)
+    Op(0x5A, "ag.course", "A", (), (
+        P("kind", "enum", 0, 4, 0), P("radius", "exp", 100, 1100, 207), P("gates", "int", 4, 32, 36),
+        P("perturb", "lin", 0, 300, 0), P("mouth", "exp", 8, 120, 103), P("seed", "int", 0, 255, 0)),
+       "closed course: flat octagon / sphere seam (perturb = lobe height) / gate loop / harmonic ring, with gate frames", "Skim Race, Regatta"),
+    Op(0x5B, "ag.rail", "A", ("A",), (
+        P("lanes", "int", 1, 3, 0), P("offset", "lin", 0, 40, 0), P("twist", "lin", 0, 2, 0),
+        P("sx", "exp", 0.5, 64, 197), P("sy", "exp", 0.5, 64, 46), P("sz", "exp", 0.5, 64, 118),
+        P("spacing", "exp", 4, 24, 156), P("state", "enum", 0, 4, 140), P("colour", "enum", 0, 2, 0),
+        P("marker", "lin", 1, 3, 128), P("emit", "exp", 0.05, 10, 100)) + _hsv("", 163, 150, 180),
+       "static prisms along the course: the Skim Race ribbon, the Regatta rails (state super = stellated mesh)",
+       "RegattaCourse, SpawnableWaypointTrack"),
+    Op(0x5C, "ag.gate", "A", ("A",), (P("emit", "exp", 0.05, 10, 128),) + _hsv("", 163, 150, 200),
+       "a ring per gate at the mouth radius", "RaceGateRing"),
+    Op(0x5D, "ag.crystal", "A", ("A",), (
+        P("jitter", "lin", 0, 60, 149), P("radius", "exp", 2, 30, 234), P("inset", "lin", 0, 60, 110),
+        P("lift", "lin", -30, 30, 128), P("emit", "exp", 0.05, 10, 150), P("ring", "exp", 0.5, 6, 71)),
+       "one crystal ring per vessel in its colour: collect, +boost, drop a prism ring, jump to the next anchor",
+       "CrystalManager, CrystalRaceRing"),
+    Op(0x5E, "ag.vessel", "A", ("A",), (
+        P("count", "int", 1, 12, 46), P("domains", "int", 1, 3, 255), P("cruise", "exp", 10, 200, 153),
+        P("minspeed", "lin", 0, 20, 0), P("turn", "lin", 20, 180, 159), P("roll", "lin", 0, 180, 184),
+        P("rotthr", "lin", 0, 0.5, 0), P("follow", "exp", 0.5, 12, 88), P("accel", "exp", 0.5, 6, 113),
+        P("boostmax", "lin", 1, 8, 146), P("decay", "exp", 0.03, 1, 167),
+        P("ha", "hue", default=137), P("hb", "hue", default=199), P("hc", "hue", default=24),
+        P("sat", "lin", 0, 1, 255), P("val", "exp", 0.05, 4, 190)),
+       "the hull integrator: commanded frame, lagging nose, speed lerp, decaying boost; three domain hues",
+       "VesselTransformer"),
+    Op(0x5F, "ag.pilot", "A", ("A",), (
+        P("law", "enum", 0, 2, 255), P("look", "lin", 0, 1.5, 145), P("lookmin", "exp", 20, 120, 99),
+        P("lookmax", "exp", 100, 600, 216), P("lead", "lin", 1, 4, 128), P("maxlead", "lin", 0, 90, 65),
+        P("gain", "exp", 0.02, 0.3, 135), P("height", "lin", 0, 12, 93), P("thrlo", "lin", 0, 1, 51),
+        P("thrhi", "lin", 0, 1, 255), P("bend", "exp", 50, 600, 180), P("bank", "exp", 0.1, 10, 128), P("hunt", "lin", 0, 400, 0)),
+       "stick input: bang-bang pursuit or lead-compensated line follow, bending through the crystal; inside hunt range it turns for the crystal wherever it is",
+       "SkimRaceDriver, AIPilot"),
+    Op(0x60, "ag.skim", "A", ("A",), (P("radius", "lin", 2, 20, 78), P("add", "lin", 0, 0.5, 51),
+                                      P("pickup", "lin", 0, 2, 102)),
+       "boost from grazing prisms and from crystals; a hull hit resets it", "SkimmerBoostPrismEffect"),
+    Op(0x61, "ag.lay", "A", ("A",), (
+        P("wave", "exp", 1, 20, 166), P("sx", "exp", 0.2, 24, 245), P("sy", "exp", 0.2, 8, 91),
+        P("sz", "exp", 0.2, 12, 206), P("gap", "lin", 0, 20, 236), P("offset", "lin", 0, 20, 0),
+        P("delay", "lin", 0, 3, 170), P("grow", "exp", 0.5, 5, 101), P("emit", "exp", 0.05, 10, 128)),
+       "lay prisms per distance in the hull frame, two rails with a gap, persistent, exponential grow-in",
+       "VesselPrismController"),
+    Op(0x62, "ag.impact", "A", ("A",), (P("hull", "exp", 0.5, 8, 101), P("slow", "lin", 0, 1, 128),
+        P("dur", "exp", 0.2, 4, 137), P("fresh", "lin", 0, 4, 96), P("wobble", "lin", 0, 60, 0),
+        P("period", "exp", 0.2, 8, 128)),
+       "hull versus prism: a hit on the course or a laid trail resets boost and cuts throttle; pilot aim wobble",
+       "VesselChangeSpeedByPrismEffect"),
+    Op(0x63, "ag.jet", "A", ("A",), (P("secs", "exp", 0.05, 8, 115), P("width", "exp", 0.02, 4, 130),
+        P("x", "exp", 0.1, 10, 148), P("z", "lin", -16, 4, 197), P("ramp", "lin", 0, 0.5, 0), P("alpha", "lin", 0, 1, 255),
+        P("soft", "enum", 0, 2, 128), P("vmax", "exp", 20, 2000, 99), P("domain", "lin", 0, 1, 255)) + _hsv(),
+       "a ribbon pair behind each vessel (the game's TrailRenderers): emitters at +-x, z in hull space, secs long; "
+       "ramp 0 = alpha falling from the emitter, else clear to ramp then fading and tapering; soft = flare core; "
+       "out above speed vmax (recorded: jets show below about 120 u/s); domain = how much the vessel's domain hue tints it",
+       "VesselJet / VesselTail"),
+    Op(0x64, "ag.shards", "A", ("A",), (
+        P("spacing", "exp", 60, 300, 110), P("radius", "exp", 200, 2000, 198), P("scale", "lin", 0, 20, 128),
+        P("emit", "exp", 0.05, 10, 40)) + _hsv("", 170, 60, 120),
+       "static needles filling the cell, aimed at the crystal and growing with distance from it", "SnowChanger"),
     # ---------------------------------------------------------------- cameras
     Op(0x70, "cam.chase", "C", ("A",), (P("agent", "int", 0, 15, 0), P("dist", "exp", 0.1, 200, 128),
                                        P("height", "scub", 0, 100, 150), P("lag", "lin", 0, 0.98, 160),
@@ -213,6 +278,13 @@ OPS_LIST = [
        "Panini projection over the camera's image, as URP's post effect (the game uses distance 0.7, crop to fit)",
        "URP PaniniProjection"),
     Op(0x73, "cam.shake", "C", ("C",), (P("amp", "exp", 0.0001, 2, 60), P("freq", "exp", 0.5, 30, 128)), "", ""),
+    Op(0x75, "cam.attach", "C", ("A",), (P("agent", "int", 0, 11, 0), P("dist", "exp", 5, 300, 76),
+                                        P("height", "lin", 0, 20, 0), P("fov", "lin", 40, 110, 182)),
+       "camera rigidly attached in the hull frame (rolls with it), as the game's FixedCamera", "CustomCameraController"),
+    Op(0x76, "cam.tunnel", "C", ("C",), (P("lo", "lin", 0, 150, 119), P("hi", "lin", 100, 400, 153),
+                                        P("fovdrop", "lin", 0, 40, 159), P("panini", "lin", 0, 1, 179),
+                                        P("pdrop", "lin", 0, 1, 128)),
+       "speed tunnel: FOV and Panini follow the followed vessel's speed", "SpeedTunnelConfig"),
     # ---------------------------------------------------------------- post (werkkzeug IPP)
     Op(0x80, "post.grade", "P", (), (
         P("exposure", "exp", 0.25, 8, 128), P("thresh", "lin", 0, 2, 100), P("bloom", "exp", 0.001, 4, 128),
@@ -220,6 +292,35 @@ OPS_LIST = [
         P("fog", "exp", 1e-5, 1, 60), P("vignette", "lin", 0, 1.5, 80), P("sat", "exp", 0.25, 4, 128),
         P("contrast", "exp", 0.5, 2, 128), P("feedback", "lin", 0, 0.95, 0), P("grain", "lin", 0, 0.2, 0),
         P("aberr", "lin", 0, 0.02, 0)), "exposure, bloom, fog, vignette, grading, feedback", "GenIPP"),
+    Op(0x81, "post.urp", "P", (), (P("thresh", "lin", 0, 1, 51), P("intensity", "exp", 0.05, 16, 173),
+        P("scatter", "lin", 0, 1, 173), P("exposure", "exp", 0.25, 4, 128)) + _hsv("f", 160, 128, 20) + (
+        P("fog", "exp", 1e-6, 0.1, 0),), "the game's own post: soft-knee pyramid bloom, no tonemap, sRGB out", "URP Bloom"),
+    # ---------------------------------------------------------------- sky layers (HyperSeaSkybox.shader, by direction)
+    # T ops evaluated on the view direction (uv is the lat-long of it), so they are seamless on the sphere and still
+    # compose with every tex.* op. Each adds its layer to the optional input. sky.base also sets what the layers share:
+    # the galactic plane's normal and width, and the drift speed.
+    Op(0x0E, "sky.base", "T", (), _hsvd("d", 170, 200, 60) + _hsvd("a", 180, 180, 90) + (
+        P("ntheta", "lin", 0, math.pi, 12), P("nphi", "lin", 0, 2 * math.pi, 40), P("width", "exp", 0.005, 0.5, 124),
+        P("drift", "lin", 0, 0.5, 51)), "deep colour + ambient noise; galactic normal, width, drift", "HyperSea ambient"),
+    Op(0x0F, "sky.band", "T", ("t",), _hsvd("c", 20, 180, 200) + _hsvd("e", 160, 110, 210) + (
+        P("nscale", "exp", 1, 32, 190), P("nstr", "lin", 0, 2, 112)), "galactic band", "HyperSea galactic plane"),
+    Op(0x10, "sky.stars", "T", ("t",), (P("density", "exp", 8, 128, 196), P("bright", "exp", 0.01, 4, 135),
+        P("base", "lin", 0, 0.5, 0), P("boost", "lin", 0, 0.5, 45), P("conc", "exp", 0.5, 8, 128)),
+       "stars and small galaxies, denser near the plane", "HyperSea stars"),
+    Op(0x11, "sky.nebula", "T", ("t",), (P("scale", "exp", 0.5, 8, 148),) + _hsvd("a", 170, 240, 200)
+       + _hsvd("b", 150, 235, 200) + _hsvd("c", 190, 215, 200), "three domain-warped clouds", "HyperSea nebulae"),
+    Op(0x12, "sky.dust", "T", ("t",), (P("scale", "exp", 0.5, 16, 170), P("strength", "lin", 0, 1, 241)),
+       "dark lanes near the plane (multiplies the input)", "HyperSea dust"),
+    Op(0x13, "sky.core", "T", ("t",), (P("theta", "lin", 0, math.pi, 135), P("phi", "lin", 0, 2 * math.pi, 12))
+       + _hsvd("c", 26, 150, 220) + _hsvd("h", 20, 145, 190) + (P("size", "exp", 0.003, 0.5, 113),
+        P("halo", "exp", 0.03, 1, 168)), "galactic core on the plane", "HyperSea core"),
+    Op(0x14, "sky.galaxy", "T", ("t",), (P("theta", "lin", 0, math.pi, 100), P("phi", "lin", 0, 2 * math.pi, 86))
+       + _hsvd("c", 32, 200, 180) + _hsvd("n", 17, 160, 180) + (P("size", "exp", 0.05, 1, 177),),
+       "one inclined spiral galaxy", "HyperSea Andromeda"),
+    Op(0x15, "sky.web", "T", ("t",), (P("scale", "exp", 2, 48, 144), P("sharp", "exp", 2, 64, 165),
+        P("interior", "lin", 0, 0.5, 77)) + _hsvd("", 166, 255, 190), "3D Voronoi edge web", "HyperSea cell overlay"),
+    Op(0x16, "sky.haze", "T", ("t",), _hsvd("", 170, 255, 100) + (P("height", "lin", -1, 1, 216),
+        P("falloff", "exp", 1, 32, 153)), "haze band by height", "HyperSea atmosphere bridge"),
     # ---------------------------------------------------------------- hud (werkkzeug genoverlay)
     Op(0x90, "hud.rect", "H", ("h",), (ANCH, P("x", "lin", -0.5, 0.5, 128), P("y", "lin", -0.5, 0.5, 128),
                                       P("w", "exp", 0.003, 1, 100), P("hh", "exp", 0.003, 1, 100)) + _hsv() + (

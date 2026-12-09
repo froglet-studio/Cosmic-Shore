@@ -76,6 +76,41 @@ def ensure_display():
     time.sleep(0.4)
 
 
+FLARE_A = np.array([0, .002, .011, .05, .106, .205, .255, .28, .284, .169, .167, .12, .057, .015, .001, 0]) / .284
+FLARE_U = (np.arange(16) + 0.5) / 16
+FLARE_W = 0.6
+
+
+def ribbon_tris(lines, eye):
+    """Camera-facing strips as the engine's CollectRibbon builds them. lines: (p [n,3], halfwidth [n], rgba [n,4],
+    soft); soft puts the colour on the centre line and clear edges (a flare texture). -> [m,7] triangle vertices."""
+    out = []
+    eye = np.asarray(eye, np.float64)
+    for p, hw, c, soft in lines:
+        p = np.asarray(p, np.float64)
+        c = np.array(c, np.float64)
+        tan = np.concatenate([p[1:2] - p[0:1], p[2:] - p[:-2], p[-1:] - p[-2:-1]])
+        side = np.cross(tan, eye - p)
+        side /= np.maximum(np.linalg.norm(side, axis=1, keepdims=True), 1e-9)
+        hw = np.asarray(hw, np.float64)[:, None]
+        # within a few units of the eye a strip's place on screen is not known to a unit: it fades there
+        c[:, 3] *= np.clip((np.linalg.norm(p - eye, axis=1) - 0.8) / 3.0, 0.0, 1.0)
+        if soft:
+            # the flare texture's alpha along the ribbon (DistortedFlare01, 16 bins, peak 1): the first eighth is clear
+            seg = np.linalg.norm(np.diff(p, axis=0), axis=1)
+            u = np.concatenate([[0.0], np.cumsum(seg)]) / max(seg.sum(), 1e-9)
+            c[:, 3] *= np.interp(u, FLARE_U, FLARE_A)
+            hw = hw * FLARE_W  # across the ribbon the texture is the same bell, narrower than a linear ramp
+            e0 = c.copy()
+            e0[:, 3] = 0.0
+            cols = (np.concatenate([p - side * hw, e0], 1), np.concatenate([p, c], 1), np.concatenate([p + side * hw, e0], 1))
+        else:
+            cols = (np.concatenate([p - side * hw, c], 1), np.concatenate([p + side * hw, c], 1))
+        for a, b in zip(cols[:-1], cols[1:]):
+            out.append(np.stack([a[:-1], a[1:], b[:-1], b[:-1], a[1:], b[1:]], 1).reshape(-1, 7))
+    return np.concatenate(out, 0).astype(np.float32) if out else None
+
+
 def _mesh(name):
     if name == "box":
         v = []
@@ -106,8 +141,8 @@ def _mesh(name):
                 (7, 1, 8), (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5), (2, 4, 11), (6, 2, 10),
                 (8, 6, 7), (9, 8, 1)]
         return _flat(P, tris)
-    if name == "ring":
-        segs, sides, R, r = 16, 4, 0.42, 0.08
+    if name in ("ring", "hoop"):  # hoop: the thin wire ring of gates and crystal rings
+        segs, sides, R, r = (16, 4, 0.42, 0.08) if name == "ring" else (40, 4, 0.42, 0.012)
         P, tris = [], []
         for i in range(segs):
             a = 2 * math.pi * i / segs
@@ -132,6 +167,10 @@ def _mesh(name):
                     for k in tri:
                         v.append(list(P[k]) + list(n))
         return np.array(v, np.float32)
+    if name == "stella":  # stellated octahedron: the mesh the game draws super-shielded prisms with
+        A = np.array([(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)], float) * 0.5
+        tris = [(0, 1, 2), (0, 3, 1), (0, 2, 3), (1, 3, 2)]
+        return np.concatenate([_flat(A, tris), _flat(-A, tris)], 0)
     if name == "pyramid":
         P = np.array([(-0.5, -0.5, -0.5), (0.5, -0.5, -0.5), (0.5, -0.5, 0.5), (-0.5, -0.5, 0.5), (0, 0.5, 0)], float)
         tris = [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4), (0, 2, 1), (0, 3, 2)]
@@ -157,18 +196,25 @@ in vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }"""
 
 VS_INST = """#version 330
 in vec3 vp; in vec3 vn;
-in vec3 ip; in vec3 ix; in vec3 iy; in vec3 iz; in vec4 ic; in float ie;
+in vec3 ip; in vec3 ix; in vec3 iy; in vec3 iz; in vec4 ic; in float ie; in vec3 id;
 uniform mat4 uPV; uniform vec3 uEye;
-out vec3 fN; out vec3 fL; out vec4 fC; out float fE; out vec3 fW;
+out vec3 fN; out vec3 fL; out vec4 fC; out float fE; out vec3 fW; out vec3 fD; out float fNear;
 void main(){
   vec3 w = ip + ix*vp.x + iy*vp.y + iz*vp.z;
+  fD = id; fNear = 0.0;
+  if(ie < -200.0){ // the game's prism graph (Distance Spread And Colors): faces pushed out with camera distance
+    vec3 dc = ip - uEye; float nd = dot(dc, dc)/100000.0; fNear = nd;
+    vec3 far = 0.1*vec3(50.0, 35.0, 20.0);
+    vec3 k = nd > 1.0 ? far : mix(vec3(-7.0), far, nd);
+    vec3 sv = max(k, vec3(0.1));
+    w += normalize(ix)*sv.x*vn.x + normalize(iy)*sv.y*vn.y + normalize(iz)*sv.z*vn.z; }
   vec3 n = normalize(ix*vn.x/max(dot(ix,ix),1e-8) + iy*vn.y/max(dot(iy,iy),1e-8) + iz*vn.z/max(dot(iz,iz),1e-8));
   fN = n; fL = vp; fC = ic; fE = ie; fW = w;
   gl_Position = uPV*vec4(w, 1.0);
 }"""
 
 FS_INST = """#version 330
-in vec3 fN; in vec3 fL; in vec4 fC; in float fE; in vec3 fW;
+in vec3 fN; in vec3 fL; in vec4 fC; in float fE; in vec3 fW; in vec3 fD; in float fNear;
 uniform vec3 uLightDir, uLightCol, uFogCol, uEye; uniform float uFog, uAmbient;
 out vec4 oCol;
 void main(){
@@ -179,8 +225,15 @@ void main(){
   float m2 = a.x + a.y + a.z - m1 - min(a.x, min(a.y, a.z)); // second largest
   float edge = smoothstep(0.78, 0.98, m2);
   vec3 col;
-  if(fE < 0.0){ // ag.rim: unlit fresnel, a bright rim in the instance colour over a dark complementary face
-    float fr = pow(1.0 - abs(dot(n, normalize(uEye - fW))), -fE);
+  if(fE < -200.0){ // the game's prism graph: face -> rim by fresnel, the rim sinking to the face with distance
+    float x = abs(dot(n, normalize(uEye - fW))); // closed meshes behind a depth test: the visible face looks at the eye
+    vec3 bright = mix(fC.rgb, fD, fNear > 1.0 ? 0.9 : fNear*0.9);
+    oCol = vec4(mix(fD, bright, pow(clamp(1.0 - x, 0.0, 1.0), -fE - 200.0)), 1.0); return;
+  } else if(fE < -100.0){ // game prism: a dim face in its own hue, a bright fresnel rim (PrismMaterial)
+    float fr = pow(clamp(1.0 - abs(dot(n, normalize(uEye - fW))), 0.0, 1.0), -fE - 100.0);
+    col = mix(fC.rgb*0.22, fC.rgb*(1.0 + fC.a), clamp(fr + edge*0.35, 0.0, 1.0));
+  } else if(fE < 0.0){ // ag.rim: unlit fresnel, a bright rim in the instance colour over a dark complementary face
+    float fr = pow(clamp(1.0 - abs(dot(n, normalize(uEye - fW))), 0.0, 1.0), -fE);
     float mx = max(max(fC.r, fC.g), max(fC.b, 1e-4));
     col = mix((vec3(1.0) - fC.rgb/mx)*0.06, fC.rgb*(1.0 + fC.a), fr);
   } else {
@@ -203,7 +256,27 @@ void main(){ vec2 uv = gl_FragCoord.xy/uRes; vec3 c = vec3(0.0); float ws = 0.0;
   for(int i=-6;i<=6;i++){ float w = exp(-float(i*i)/18.0); c += texture(uSrc, uv + uDir*float(i)/uRes).rgb*w; ws += w; }
   oCol = vec4(c/ws, 1.0); }"""
 
+FS_UPRE = """#version 330
+uniform sampler2D uSrc; uniform vec2 uRes; uniform float uThreshold, uKnee; out vec4 oCol;
+void main(){ vec2 uv = gl_FragCoord.xy/uRes; vec3 c = min(texture(uSrc, uv).rgb, vec3(65472.0));
+  float br = max(c.r, max(c.g, c.b)); float soft = clamp(br-uThreshold+uKnee, 0.0, 2.0*uKnee);
+  soft = soft*soft/(4.0*uKnee+1e-4); c *= max(br-uThreshold, soft)/max(br, 1e-4); oCol = vec4(max(c, 0.0), 1.0); }"""
+
+FS_UBLUR = """#version 330
+uniform sampler2D uSrc; uniform vec2 uRes; uniform vec2 uStep; out vec4 oCol;
+void main(){ vec2 uv = gl_FragCoord.xy/uRes; vec3 c = texture(uSrc, uv).rgb*0.22702703;
+  c += (texture(uSrc, uv-uStep).rgb + texture(uSrc, uv+uStep).rgb)*0.19459459;
+  c += (texture(uSrc, uv-2.0*uStep).rgb + texture(uSrc, uv+2.0*uStep).rgb)*0.12162162;
+  c += (texture(uSrc, uv-3.0*uStep).rgb + texture(uSrc, uv+3.0*uStep).rgb)*0.05405405;
+  c += (texture(uSrc, uv-4.0*uStep).rgb + texture(uSrc, uv+4.0*uStep).rgb)*0.01621622;
+  oCol = vec4(c, 1.0); }"""
+
+FS_UUP = """#version 330
+uniform sampler2D uHigh, uLow; uniform vec2 uRes; uniform float uScatter; out vec4 oCol;
+void main(){ vec2 uv = gl_FragCoord.xy/uRes; oCol = vec4(mix(texture(uHigh, uv).rgb, texture(uLow, uv).rgb, uScatter), 1.0); }"""
+
 FS_COMP = """#version 330
+uniform int uMode;
 uniform sampler2D uScene, uBloom, uPrev; uniform vec2 uRes; uniform float uExposure, uBloomK, uSat, uContrast,
   uVignette, uFeedback, uGrain, uAberr, uTime;
 uniform vec4 uPanini; // distance, crop scale, view extents x, y (URP PaniniProjection, Panini_Generic); x = 0: off
@@ -218,6 +291,9 @@ void main(){ vec2 so = gl_FragCoord.xy/uRes; vec2 uv = panini(so); vec2 cc = uv-
   vec3 c;
   c.r = texture(uScene, uv + cc*uAberr).r; c.g = texture(uScene, uv).g; c.b = texture(uScene, uv - cc*uAberr).b;
   c = c*uExposure + texture(uBloom, uv).rgb*uBloomK;
+  if(uMode == 1){ // post.urp: no tonemapper, the sRGB transfer, nothing else
+    c = clamp(c, 0.0, 1.0); c = mix(c*12.92, 1.055*pow(c, vec3(1.0/2.4))-0.055, step(0.0031308, c));
+    oCol = vec4(c, 1.0); return; }
   c = c*(2.51*c+0.03)/(c*(2.43*c+0.59)+0.14); // ACES fit
   float l = dot(c, vec3(0.299,0.587,0.114)); c = mix(vec3(l), c, uSat);
   c = clamp((c-0.5)*uContrast+0.5, 0.0, 1.0);
@@ -355,19 +431,98 @@ class Renderer:
         self.p_bright = ctx.program(vertex_shader=VS_QUAD, fragment_shader=FS_BRIGHT)
         self.p_blur = ctx.program(vertex_shader=VS_QUAD, fragment_shader=FS_BLUR)
         self.p_comp = ctx.program(vertex_shader=VS_QUAD, fragment_shader=FS_COMP)
+        # post.urp pyramid: level i is the game's level i + log2(1280 / w) (its bloom is built at 1280x720, from half)
+        self.u_shift = math.log2(1280.0 / w)
+        self.u_n = max(1, int(round(6 - self.u_shift)))
+        self.u_tex, self.u_fbo = [], []
+        for i in range(self.u_n):
+            lw, lh = max(1, (w // 2) >> i), max(1, (h // 2) >> i)
+            trio = [ctx.texture((lw, lh), 4, dtype="f2") for _ in range(3)]  # down, scratch, up
+            for t in trio:
+                t.repeat_x = t.repeat_y = False
+            self.u_tex.append(trio)
+            self.u_fbo.append([ctx.framebuffer([t]) for t in trio])
+        self.u_pre_tex = ctx.texture((w, h), 4, dtype="f2")
+        self.u_pre_tex.repeat_x = self.u_pre_tex.repeat_y = False
+        self.u_pre_fbo = ctx.framebuffer([self.u_pre_tex])
+        self.u_top_tex = ctx.texture((w, h), 4, dtype="f2")
+        self.u_top_tex.repeat_x = self.u_top_tex.repeat_y = False
+        self.u_top_fbo = ctx.framebuffer([self.u_top_tex])
+        self.p_upre = ctx.program(vertex_shader=VS_QUAD, fragment_shader=FS_UPRE)
+        self.p_ublur = ctx.program(vertex_shader=VS_QUAD, fragment_shader=FS_UBLUR)
+        self.p_uup = ctx.program(vertex_shader=VS_QUAD, fragment_shader=FS_UUP)
+        self.v_upre = ctx.vertex_array(self.p_upre, [(self.quad, "2f", "p")])
+        self.v_ublur = ctx.vertex_array(self.p_ublur, [(self.quad, "2f", "p")])
+        self.v_uup = ctx.vertex_array(self.p_uup, [(self.quad, "2f", "p")])
         self.p_hud = ctx.program(vertex_shader=VS_QUAD, fragment_shader=FS_HUD)
         self.p_inst = ctx.program(vertex_shader=VS_INST, fragment_shader=FS_INST)
+        # ribbons (the game's line and trail renderers): world-space triangles with a vertex colour, alpha blended
+        self.p_rib = ctx.program(
+            vertex_shader="#version 330\nin vec3 rp; in vec4 rc; uniform mat4 uPV; out vec4 c;\nvoid main(){ c = rc; gl_Position = uPV*vec4(rp, 1.0); }",
+            fragment_shader="#version 330\nin vec4 c; out vec4 o;\nvoid main(){ o = c; }")
+        self.rib_buf = ctx.buffer(reserve=4 * 7 * 60000, dynamic=True)
+        self.rib_vao = ctx.vertex_array(self.p_rib, [(self.rib_buf, "3f 4f", "rp", "rc")])
         self.v_bright = ctx.vertex_array(self.p_bright, [(self.quad, "2f", "p")])
         self.v_blur = ctx.vertex_array(self.p_blur, [(self.quad, "2f", "p")])
         self.v_comp = ctx.vertex_array(self.p_comp, [(self.quad, "2f", "p")])
         self.v_hud = ctx.vertex_array(self.p_hud, [(self.quad, "2f", "p")])
         self.meshes = {m: ctx.buffer(_mesh(m).tobytes()) for m in MESHES}
         self.mesh_n = {m: len(_mesh(m)) for m in MESHES}
-        self.inst_buf = ctx.buffer(reserve=4 * 17 * 32768, dynamic=True)
+        self.inst_buf = ctx.buffer(reserve=4 * 20 * 32768, dynamic=True)
         self.inst_vao = {m: ctx.vertex_array(self.p_inst, [(self.meshes[m], "3f 3f", "vp", "vn"),
-                                                           (self.inst_buf, "3f 3f 3f 3f 4f 1f/i", "ip", "ix", "iy", "iz",
-                                                            "ic", "ie")]) for m in MESHES}
+                                                           (self.inst_buf, "3f 3f 3f 3f 4f 1f 3f/i", "ip", "ix", "iy", "iz",
+                                                            "ic", "ie", "id")]) for m in MESHES}
         self._prog_cache = {}
+
+    def _urp_bloom(self, post):
+        """URP's bloom as the engine builds it (PostPass.cs): soft-knee prefilter, a gaussian while halving, then back
+        up blending each level with the one below by the scatter. Levels finer than this render's own are the
+        prefiltered image itself, weighted as the game's chain would weight them."""
+        ctx, TS = self.ctx, self.mgl.TRIANGLE_STRIP
+        thr = float(post["thresh"])
+        thr = ((thr + 0.055) / 1.055) ** 2.4 if thr > 0.04045 else thr / 12.92
+        sc = 0.05 + 0.9 * float(post["scatter"])
+        ex = float(post["exposure"])
+        self.scene_tex.use(0)
+        self.u_pre_fbo.use()
+        for k, v in (("uSrc", 0), ("uRes", (float(self.w), float(self.h))), ("uThreshold", thr / ex), ("uKnee", 0.5 * thr / ex)):
+            self._set(self.p_upre, k, v)
+        self.v_upre.render(TS)
+        src = self.u_pre_tex
+        for i in range(self.u_n):
+            down, scratch, up = self.u_tex[i]
+            fd, fs, fu = self.u_fbo[i]
+            res = tuple(float(x) for x in down.size)
+            src.use(0)
+            fs.use()
+            self._set(self.p_ublur, "uSrc", 0)
+            self._set(self.p_ublur, "uRes", res)
+            self._set(self.p_ublur, "uStep", (1.0 / res[0], 0.0))
+            self.v_ublur.render(TS)
+            scratch.use(0)
+            fd.use()
+            self._set(self.p_ublur, "uStep", (0.0, 1.0 / res[1]))
+            self.v_ublur.render(TS)
+            src = down
+        low = self.u_tex[-1][0]
+        self._set(self.p_uup, "uHigh", 0)
+        self._set(self.p_uup, "uLow", 1)
+        for i in range(self.u_n - 2, -1, -1):
+            down, scratch, up = self.u_tex[i]
+            self._set(self.p_uup, "uRes", tuple(float(x) for x in down.size))
+            self._set(self.p_uup, "uScatter", sc)
+            down.use(0)
+            low.use(1)
+            self.u_fbo[i][2].use()
+            self.v_uup.render(TS)
+            low = up
+        # the game's finer levels: each would be (1 - sc) of itself over sc of the rest
+        self._set(self.p_uup, "uRes", (float(self.w), float(self.h)))
+        self._set(self.p_uup, "uScatter", sc ** max(0.0, self.u_shift))
+        self.u_pre_tex.use(0)
+        low.use(1)
+        self.u_top_fbo.use()
+        self.v_uup.render(TS)
 
     def scene_program(self, src):
         key = hash(src)
@@ -388,7 +543,7 @@ class Renderer:
         if name in prog:
             prog[name].value = value
 
-    def render(self, g, n_frames=60, return_state=False, t0=None, t_shift=0.0):
+    def render(self, g, n_frames=60, return_state=False, t0=None, t_shift=0.0, replay=None):
         """Render genome g to uint8 [n_frames, H, W, 3] at 15 fps of game time, starting at its warmup (or t0) plus
         t_shift seconds (a later window of the same phenotype, for judging more than its first 4 seconds)."""
         g = g.copy().ensure_root()
@@ -411,13 +566,18 @@ class Renderer:
         for fb in self.out_fbo:
             fb.clear(0.0, 0.0, 0.0, 1.0)
         post = _d(g.nodes[p_idx]) if p_idx is not None else _d(type("N", (), {"op": "post.grade", "params": [p.default for p in OPS["post.grade"].params]})())
+        urp = p_idx is not None and g.nodes[p_idx].op == "post.urp"
+        if urp:
+            post = dict(post, bloom=post["intensity"] * post["exposure"], sat=1.0, contrast=1.0, vignette=0.0, feedback=0.0, grain=0.0,
+                        aberr=0.0, bloomrad=1.0)
         hud = hud_list(g, h_idx)
         dt = 1.0 / (FPS * SUBSTEPS)
         warm = (rd["warmup"] if t0 is None else t0) + float(t_shift)
         steps_warm = int(warm / dt)
         # the cap bounds a warmup alone (the out.warmup byte spans 0-30 s) plus the requested window shift; a flat 3600
         # (60 s) silently moved any window whose warmup + t_shift went past 60 s back to 60 s (code review 2026-11-10)
-        for _ in range(min(steps_warm, 3600 + int(max(0.0, float(t_shift)) / dt))):
+        # replay: a recorded session drives camera and instances (replay.frame(fi) -> t, eye, r, u, fwd, fov, inst)
+        for _ in range(0 if replay is not None else min(steps_warm, 3600 + int(max(0.0, float(t_shift)) / dt))):
             world.step(dt)
             cam.update(world.t, dt)
         th, ph = rd["ltheta"], rd["lphi"]
@@ -447,6 +607,7 @@ class Renderer:
                           ("uFeedback", float(post["feedback"])), ("uGrain", float(post["grain"])),
                           ("uAberr", float(post["aberr"]))):
             self._set(pc, name, val)
+        self._set(pc, "uMode", 1 if urp else 0)
         pd, crop = cam.panini()
         self._set(pc, "uPanini", panini_params(pd, crop, fov, self.w / self.h))
         self._set(self.p_bright, "uThresh", float(post["thresh"]))
@@ -463,11 +624,24 @@ class Renderer:
                 if f"u{nm}" in hp:
                     hp[f"u{nm}"].value = [tuple(float(x) for x in it[k]) for it in allh]
         for fi in range(n_frames):
-            for _ in range(SUBSTEPS):
-                world.step(dt)
-                eye, tgt = cam.update(world.t, dt)
-            t = world.t
-            r, u, fwd = look_at(eye, tgt)
+            if replay is not None:
+                rf = replay.frame(fi)
+                t, eye, r, u, fwd = rf["t"], np.asarray(rf["eye"], np.float32), rf["r"], rf["u"], rf["fwd"]
+                tgt = eye + fwd
+                if rf.get("fov"):
+                    fov = float(rf["fov"])
+                    self._set(prog, "uTanHalf", math.tan(math.radians(fov) / 2))
+                    self._set(pc, "uPanini", panini_params(pd, crop, fov, self.w / self.h))
+            else:
+                for _ in range(SUBSTEPS):
+                    world.step(dt)
+                    eye, tgt = cam.update(world.t, dt)
+                t = world.t
+                r, u, fwd = look_at(eye, tgt) if cam.basis is None else cam.basis
+                if cam.tunnel() is not None:
+                    fov = cam.fov_now()
+                    self._set(prog, "uTanHalf", math.tan(math.radians(fov) / 2))
+                    self._set(pc, "uPanini", panini_params(cam.panini()[0], 1.0, fov, self.w / self.h))
             # ---- scene pass
             self.scene_fbo.use()
             ctx.viewport = (0, 0, self.w, self.h)
@@ -482,7 +656,7 @@ class Renderer:
             vao.render(self.mgl.TRIANGLE_STRIP)
             ctx.depth_func = "<"
             # ---- instances
-            inst = world.instances()
+            inst = rf["inst"] if replay is not None else world.instances()
             V = np.eye(4)
             V[0, :3], V[1, :3], V[2, :3] = r, u, -fwd
             V[:3, 3] = -V[:3, :3] @ eye
@@ -494,35 +668,53 @@ class Renderer:
                 arr = inst.get(m)
                 if arr is None or not len(arr):
                     continue
-                arr = arr[:32768]
+                arr = np.asarray(arr[:32768], np.float32)
+                if arr.shape[1] == 17:  # no second colour: the face colour column is unused outside the prism graph
+                    arr = np.concatenate([arr, np.zeros((len(arr), 3), np.float32)], 1)
                 self.inst_buf.write(np.ascontiguousarray(arr, np.float32).tobytes())
                 self.inst_vao[m].render(self.mgl.TRIANGLES, vertices=self.mesh_n[m], instances=len(arr))
                 n_inst_total += len(arr)
+            rib = ribbon_tris(inst["lines"], eye) if inst.get("lines") else None
+            if rib is not None and len(rib):
+                rib = np.ascontiguousarray(rib[:60000], np.float32)
+                self.rib_buf.write(rib.tobytes())
+                self.p_rib["uPV"].write(PV.T.astype(np.float32).tobytes())
+                ctx.enable(self.mgl.BLEND)
+                ctx.blend_func = self.mgl.SRC_ALPHA, self.mgl.ONE_MINUS_SRC_ALPHA
+                self.scene_fbo.depth_mask = False
+                self.rib_vao.render(self.mgl.TRIANGLES, vertices=len(rib))
+                self.scene_fbo.depth_mask = True
+                ctx.disable(self.mgl.BLEND)
             ctx.disable(self.mgl.DEPTH_TEST)
-            # ---- bloom
-            self.scene_tex.use(0)
-            self.p_bright["uSrc"].value = 0
-            self.f1.use()
-            ctx.viewport = (0, 0, *self.bsize)
-            self.v_bright.render(self.mgl.TRIANGLE_STRIP)
-            rad = float(post["bloomrad"])
-            for _ in range(2):
-                self.b1.use(0)
-                self.p_blur["uSrc"].value = 0
-                self.p_blur["uDir"].value = (rad, 0.0)
-                self.f2.use()
-                self.v_blur.render(self.mgl.TRIANGLE_STRIP)
-                self.b2.use(0)
-                self.p_blur["uDir"].value = (0.0, rad)
+            if urp:
+                self._urp_bloom(post)
+                bloom_tex = self.u_top_tex
+            else:
+                # ---- bloom
+                self.scene_tex.use(0)
+                self.p_bright["uSrc"].value = 0
                 self.f1.use()
-                self.v_blur.render(self.mgl.TRIANGLE_STRIP)
+                ctx.viewport = (0, 0, *self.bsize)
+                self.v_bright.render(self.mgl.TRIANGLE_STRIP)
+                rad = float(post["bloomrad"])
+                for _ in range(2):
+                    self.b1.use(0)
+                    self.p_blur["uSrc"].value = 0
+                    self.p_blur["uDir"].value = (rad, 0.0)
+                    self.f2.use()
+                    self.v_blur.render(self.mgl.TRIANGLE_STRIP)
+                    self.b2.use(0)
+                    self.p_blur["uDir"].value = (0.0, rad)
+                    self.f1.use()
+                    self.v_blur.render(self.mgl.TRIANGLE_STRIP)
+                bloom_tex = self.b1
             # ---- composite
             dst = self.out_fbo[fb_i]
             prev = self.out_tex[1 - fb_i]
             dst.use()
             ctx.viewport = (0, 0, self.w, self.h)
             self.scene_tex.use(0)
-            self.b1.use(1)
+            bloom_tex.use(1)
             prev.use(2)
             self._set(pc, "uScene", 0)
             self._set(pc, "uBloom", 1)
