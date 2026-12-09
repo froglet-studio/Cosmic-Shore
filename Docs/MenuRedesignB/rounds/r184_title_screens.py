@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Rev 184 - the five title screens redrawn with card A Standard (Shombith picked A on Rev 182, 2026-12-09).
+"""Rev 184 - the five title screens redrawn with card A Standard (Shombith picked A on Rev 182, 2026-12-09), with the rarity border
+picked on Rev 183 (BORDER=A..D in the environment).
 
 He asked (2026-12-09): "Confirm me the card design first and then start creating the new screens with the card
 1. Profile card customisation screen 2. Match intro screen 3. SCoreboards 4. Profile how it is shown in friends or
@@ -24,6 +25,10 @@ import r182_cards as C  # noqa: E402
 from r174_titles import (ART, AVA, CAST, DOM, FAM, FRAME, HULL, OMNI, RAR, SKIM, TEAMS, T, at, badge, esc, heading,  # noqa: E402
                          icon, lab, nav, notes_board, ORD, pips, profile_head, rgba, sea, tstyle, txt, write)
 
+import r183_borders as BD  # noqa: E402  (the rarity border he picks on Rev 183)
+
+C.BORDER = BD.WAYS[os.environ.get("BORDER", "A")]
+write = BD.write_fx  # noqa: F811  (the border effects' keyframes ride in each board's style)
 card = C.card_a
 R = 184
 
@@ -53,8 +58,8 @@ def slot(label, inner, sel=False, w=620, h=84):
 
 def b_custom():
     b = [sea(), profile_head("Customize")]
-    b.append(at(72, 220, card("Kestrel", 440, 713, you=True)))
-    b.append(lab(72, 950, "This is what Friends, your faction and the match intro see"))
+    b.append(at(90, 260, card("Kestrel", 400, 648, you=True)))
+    b.append(lab(72, 1000, "This is what Friends, your faction and the match intro see"))
     x = 580
     t = T("Master Squirrel Jouster")
     b.append(at(x, 220, slot("Banner title", f'<span style="{tstyle(t["fam"], 22)}">{esc(t["name"])}</span>', True)))
@@ -88,16 +93,16 @@ def b_intro():
          at(1600, 60, '<div class="row" style="gap:14px"><span class="lab">Launching in</span><span class="num" style="font-size:40px">5</span></div>')]
     x = 72
     for k, (team, dom) in enumerate([(TEAMS[0], "Jade"), (TEAMS[1], "Ruby")]):
-        b.append(at(x, 168, f'<div class="lab" style="color:{DOM[dom]};font-size:15px">{dom}</div><div style="height:2px;width:{3 * 286 - 14}px;background:{DOM[dom]};margin-top:8px"></div>'))
+        b.append(at(x, 168, f'<div class="lab" style="color:{DOM[dom]};font-size:15px">{dom}</div><div style="height:2px;width:{3 * 286 - 42}px;background:{DOM[dom]};margin-top:8px"></div>'))
         for i, n in enumerate(team):
             d = 0.15 * (i + 3 * k)
-            b.append(f'<div class="abs rise" style="left:{x + i * 286}px;top:212px;animation-delay:{d:.2f}s">{card(n, 272, 441 * 272 // 272 + 0, you=(n == "Kestrel"))}</div>')
+            b.append(f'<div class="abs rise" style="left:{x + i * 286}px;top:236px;animation-delay:{d:.2f}s">{card(n, 244, 395, you=(n == "Kestrel"))}</div>')
         x += 3 * 286 + 52
-    b.append(txt(72, 690, "Each card rises in turn, Jade first, one beat each, and the line holds for the countdown. Every pilot's card is their own: banner title, theme, badges and three trackers.", 17, "#8D95C8", 1300))
-    b.append(at(72, 760, '<div class="row" style="gap:16px"><span class="lab">Hold</span><span class="kc" style="color:#747BAD">A</span><span class="sm">to skip</span></div>'))
+    b.append(txt(72, 720, "Each card rises in turn, Jade first, one beat each, and the line holds for the countdown. Every pilot's card is their own: banner title, theme, badges and three trackers.", 17, "#8D95C8", 1300))
+    b.append(at(72, 790, '<div class="row" style="gap:16px"><span class="lab">Hold</span><span class="kc" style="color:#747BAD">A</span><span class="sm">to skip</span></div>'))
     # the AI seat
-    b.append(lab(72, 840, "An AI pilot's card: the same card, its title from the AI's own pilot, no trackers"))
-    b.append(at(72, 872, '<div class="row" style="gap:14px"><span class="lab" style="padding:6px 10px;box-shadow:inset 0 0 0 1px #434C89">AI</span><span class="sm">Shown with an AI tag beside the name; AI titles are on screen only and never saved.</span></div>'))
+    b.append(lab(72, 870, "An AI pilot's card: the same card, its title from the AI's own pilot, no trackers"))
+    b.append(at(72, 902, '<div class="row" style="gap:14px"><span class="lab" style="padding:6px 10px;box-shadow:inset 0 0 0 1px #434C89">AI</span><span class="sm">Shown with an AI tag beside the name; AI titles are on screen only and never saved.</span></div>'))
     write(f"R{R}Intro.dc.html", f"Rev {R} - 2 Match intro: every pilot's card, Regatta 3 v 3", "".join(b))
 
 
@@ -133,7 +138,7 @@ REC = [("Matches", "1,846"), ("Wins", "612"), ("Hours flown", "86 h 12 m"), ("Ti
 
 def b_profile():
     b = [sea(), profile_head("Record")]
-    b.append(at(72, 220, card("Kestrel", 440, 713, you=True)))
+    b.append(at(90, 260, card("Kestrel", 400, 648, you=True)))
     b.append(at(600, 230, "".join(f'<div style="display:inline-block;width:280px;margin:0 0 24px"><div class="lab">{k}</div><div class="num" style="font-size:32px;margin-top:6px">{v}</div></div>' for k, v in REC), "width:840px"))
     names = ["Jouster", "Jouster", "MVP", "Jouster", "Long Drifter", "Jouster", "Jouster", "Jouster", "Jouster", "Jouster"]
     cells = "".join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:6px">{badge(T(n), 58)}<span class="sm" style="font-size:11px">{n if i in (0, 2, 4) else "&#160;"}</span></div>' for i, n in enumerate(names))
@@ -167,18 +172,18 @@ def b_seen():
     b.append(f'<div class="abs sl" style="left:72px;top:262px;width:560px;height:760px;background:rgba(0,4,31,.9);box-shadow:inset 0 0 0 1px #434C89"></div>')
     for i, (n, s) in enumerate([("Marlo", "In Skim Race"), ("Vey", "In the menu"), ("Orin", "Online"), ("Sable", "Online"), ("Tamsin", "Away")]):
         b.append(at(92, 292 + i * 100, friend_row(n, s, 520, open_=(n == "Vey"))))
-    b.append(at(668, 262, card("Vey", 360, 583)))
+    b.append(at(690, 280, card("Vey", 340, 551)))
     b.append(at(668, 868, '<div class="row" style="gap:12px"><button class="btn commit sm" type="button" style="width:160px"><span class="kc">A</span>Join</button>'
                           '<button class="btn def sm" type="button"><span class="kc">Y</span>Profile</button></div>'))
     b.append(txt(668, 930, "Vey is in the menu, so the verb is Join. The card is Vey's own; Profile opens their record.", 14, "#8D95C8", 360))
     # faction roster on the right
-    b.append(lab(1110, 232, "Your faction &#183; the roster, by role"))
+    b.append(lab(1110, 226, "Your faction &#183; the roster, by role"))
     names = ["Tamsin", "Kestrel", "Marlo", "Orin", "Sable", "Vey"]
     for i, n in enumerate(names):
-        cx = 1110 + (i % 3) * 252
-        cy = 262 + (i // 3) * 400
-        b.append(at(cx, cy, card(n, 232, 376, you=(n == "Kestrel"))))
-    b.append(txt(1110, 1030, "Captain first (Tamsin), then by matches played this week. Six of 24 shown.", 14, "#8D95C8", 740))
+        cx = 1130 + (i % 3) * 256
+        cy = 290 + (i // 3) * 384
+        b.append(at(cx, cy, card(n, 200, 324, you=(n == "Kestrel"))))
+    b.append(txt(1110, 1036, "Captain first (Tamsin), then by matches played this week. Six of 24 shown.", 14, "#8D95C8", 740))
     write(f"R{R}Seen.dc.html", f"Rev {R} - 4b Seen by others: Friends and your faction", "".join(b))
 
 
@@ -195,16 +200,17 @@ def reward_card(w, h, rar, kind, name, sub):
         s = int(w * .42)
         art = (f'<div class="abs" style="left:{(w - s) // 2}px;top:{int(h * .16)}px;width:{s}px;height:{s}px;display:flex;align-items:center;justify-content:center">'
                f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="#B9C9FA" stroke-width="1.2"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/><polygon points="12,7 16.5,9.5 16.5,14.5 12,17 7.5,14.5 7.5,9.5"/><line x1="12" y1="2" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="22"/></svg></div>')
-    ring = f'<div class="abs sl" style="inset:-8px;box-shadow:inset 0 0 0 1px rgba(150,172,252,.6)"></div>' if rar == 3 else ""
+    back, front = C.BORDER(w, h, rar, "#B9C9FA") if C.BORDER else ("", "")
+    ring = f'<div class="abs sl" style="inset:-8px;box-shadow:inset 0 0 0 1px rgba(150,172,252,.6)"></div>' if (rar == 3 and not C.BORDER) else ""
     edge = ["#434C89", "#758FFB", "#96ACFC", "#E6E9FF"][rar]
     inner = f'<div class="abs sl" style="inset:6px;box-shadow:inset 0 0 0 1px rgba(150,172,252,.55)"></div>' if rar >= 2 else ""
     sheen = '<div class="abs sl" style="inset:2px;overflow:hidden"><div class="sheen"></div></div>' if rar == 3 else ""
-    return (f'<div style="position:relative;width:{w}px;height:{h}px;flex:none">{ring}'
+    return (f'<div style="position:relative;width:{w}px;height:{h}px;flex:none">{back}{ring}'
             f'<div class="abs sl" style="inset:0;background:{edge}"></div><div class="abs sl" style="inset:{2 if rar >= 2 else 1.5}px;background:linear-gradient(180deg,#14183A,#00041F)"></div>{inner}{sheen}{art}'
             f'<div class="abs" style="left:{int(w * .08)}px;right:{int(w * .08)}px;bottom:{int(h * .06)}px;display:flex;flex-direction:column;gap:6px">'
             f'<span class="lab" style="font-size:{max(9, int(w * .04))}px">{kind.title() if kind != "omni" else "Omni crystal"}</span>'
             f'<span style="font-size:{max(13, int(w * .075))}px;line-height:1.1">{name}</span><span class="sm ell" style="font-size:{max(10, int(w * .045))}px">{sub}</span>'
-            f'<span class="row" style="gap:10px">{pips(rar, max(5, int(w * .025)), 4)}<span class="lab" style="font-size:{max(9, int(w * .038))}px;color:#B9C9FA">{RAR[rar]}</span></span></div></div>')
+            f'<span class="row" style="gap:10px">{pips(rar, max(5, int(w * .025)), 4)}<span class="lab" style="font-size:{max(9, int(w * .038))}px;color:#B9C9FA">{RAR[rar]}</span></span></div>{front}</div>')
 
 
 def b_rewards():
