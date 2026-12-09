@@ -161,6 +161,19 @@ namespace CosmicShore.Engine
         public void SetTriangles(List<int> triangles, int submesh, bool calculateBounds, int baseVertex = 0)
             => SetTriangles(triangles.ToArray(), submesh, calculateBounds, baseVertex);
 
+        /// <summary>Unity's ranged form: <paramref name="trianglesLength"/> indices of <paramref name="triangles"/> from
+        /// <paramref name="trianglesStart"/>.</summary>
+        public void SetTriangles(int[] triangles, int trianglesStart, int trianglesLength, int submesh,
+            bool calculateBounds = true, int baseVertex = 0)
+        {
+            var part = new int[trianglesLength];
+            Array.Copy(triangles, trianglesStart, part, 0, trianglesLength);
+            SetTriangles(part, submesh, calculateBounds, baseVertex);
+        }
+
+        /// <summary>Unity's <c>Clear(bool keepVertexLayout)</c>: the port keeps no vertex layout, so it is <see cref="Clear()"/>.</summary>
+        public void Clear(bool keepVertexLayout) => Clear();
+
         public void SetIndices(int[] indices, MeshTopology topology, int submesh, bool calculateBounds = true, int baseVertex = 0)
         {
             _topology[submesh] = topology;

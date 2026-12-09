@@ -171,7 +171,8 @@ namespace CosmicShore.UI
             var content = voyage.Content;
             var lines = voyage.Lines;
 
-            var escort = style ? style.ArkEscort : null;
+            // An archived escort (VoyageToyDefinitionSO.archivedVoyageTypes) is not on the board at all.
+            var escort = style && !VoyageToyDefinitionSO.Archived(NamedVoyage.EscortType) ? style.ArkEscort : null;
             if (board && RefreshBoard(content, lines, style, harbour, escort)) return;
             if (harbour && harbour.IsEscorting && escort)
             {
@@ -404,7 +405,8 @@ namespace CosmicShore.UI
             int added = 0;
             foreach (var info in content.VoyageTypes)
             {
-                if (info == null || info.Type == NamedVoyage.EscortType || jobs.Exists(j => j != null && j.TemplateId == info.Type))
+                if (info == null || info.Type == NamedVoyage.EscortType || VoyageToyDefinitionSO.Archived(info.Type)
+                    || jobs.Exists(j => j != null && j.TemplateId == info.Type))
                     continue;
                 var giver = content.Person(info.Giver) ?? new CrewPerson { PilotId = info.Giver, Name = string.Empty };
                 var job = VoyageRaid.NamedOfTheDay(state, content, info.Type, here, giver);

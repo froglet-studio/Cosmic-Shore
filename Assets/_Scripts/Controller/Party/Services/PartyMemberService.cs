@@ -116,6 +116,26 @@ namespace CosmicShore.Gameplay
         }
 
         /// <inheritdoc/>
+        public bool SeedFromJoinedSession(ISession session, PartyPlayerData clicked)
+        {
+            SeedLocalPlayer(clearFirst: true);
+            if (_connectionData.PartyMembers == null) return true;
+
+            // serverRead: false - this is the join's snapshot, not a GET, so it counts toward nobody's removal.
+            // With no local id (signed out) the sync is skipped: it would seat our own session player as a member.
+            string localId = _connectionData.LocalPlayerId;
+            if (!string.IsNullOrEmpty(localId))
+                SyncFromSession(session, localId, departed: null, serverRead: false);
+
+            if (string.IsNullOrEmpty(clicked.PlayerId) || _connectionData.PartyMembers.Contains(clicked)) return true;
+
+            // A short snapshot: keep what the join always showed, the pilot we joined through.
+            _connectionData.PartyMembers.Add(clicked);
+            _eventBus.RaisePartyMemberJoined(clicked);
+            return false;
+        }
+
+        /// <inheritdoc/>
         public IReadOnlyList<string> SyncFromSession(ISession session, string localPlayerId,
             ISet<string> departed = null, bool serverRead = true)
         {

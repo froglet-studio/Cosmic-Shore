@@ -73,8 +73,8 @@
    "words": "AI learning is automatic (LOCKED rule, Yash, 2026-10-26) ... \"I don't wanna click any commands or anything. Never.\"",
    "rule": "The AIs learn from recorded human play on their own: every editor race is recorded and sent automatically and the learning sweep relearns the AIs from it; no person is ever asked to run a learner, report or test command.",
    "source": {
-    "file": "CLAUDE.md",
-    "line": 260
+    "file": "Docs/claude/LOCKED_RULES.md",
+    "line": 5
    },
    "kind": "LOCKED",
    "area": "ai",
@@ -153,8 +153,8 @@
    "words": "The AIs train in each vessel's OWN minigames (its Time minigame first), never in Regatta; the arena games are rebuilt later from those skills",
    "rule": "An AI is trained in its own vessel's minigames (Time first), never in Regatta or any arena; arena play is rebuilt later from those skills.",
    "source": {
-    "file": "CLAUDE.md",
-    "line": 266
+    "file": "Docs/claude/LOCKED_RULES.md",
+    "line": 11
    },
    "kind": "quote",
    "area": "ai",
@@ -217,8 +217,8 @@
    "words": "AI training serves one plan (LOCKED rule, Garrett, 2026-11-02) ... one universal AI per vessel per element, trained on that element's arcade game and scored on I1-I4 together ... No AI is trained inside an arena game.",
    "rule": "Every AI effort serves one plan: one universal AI per vessel per element, trained in that element's arcade game over I1-I4 with the pilot only biasing its choices; then the element's arena balanced against those fixed AIs; then voyages, where the squad seat's cards (vessel, element, pilot) choose the AI. No AI is trained inside an arena game.",
    "source": {
-    "file": "CLAUDE.md",
-    "line": 275
+    "file": "Docs/claude/LOCKED_RULES.md",
+    "line": 15
    },
    "kind": "LOCKED",
    "area": "ai",
@@ -362,7 +362,7 @@
    "rule": "A seat's special view (the Pistol's side view) is the real game drawn by the real renderer with real meshes and materials, never a stylised stand-in.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 6964
+    "line": 8458
    },
    "kind": "quote",
    "area": "camera",
@@ -394,7 +394,7 @@
    "rule": "A scope is a picture-in-picture, never a zoom of the whole gameplay camera.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 5633
+    "line": 7127
    },
    "kind": "decision",
    "area": "camera",
@@ -538,7 +538,7 @@
    "rule": "A dying limb condenses into a cytoplasm shard on its own fade clock (one limb in five; the rest evaporate), so nothing pops and no shard is ever removed to make room.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12249
+    "line": 12258
    },
    "kind": "quote",
    "area": "ecology",
@@ -634,7 +634,7 @@
    "rule": "Every creature is scaled to the one crystal size keeping its designed heart:body proportion; body-measured lengths (spacing, reach, bite) scale with it, speeds stay in world units.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12381
+    "line": 12390
    },
    "kind": "quote",
    "area": "ecology",
@@ -650,7 +650,7 @@
    "rule": "A Mass creature has size: its body holds the Mass heart's full segment swing clear of every shield, so the crystal's columns never clip the body.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12505
+    "line": 12514
    },
    "kind": "quote",
    "area": "ecology",
@@ -666,7 +666,7 @@
    "rule": "A Space creature is scaled whole beyond its Mass sibling (by the lattice's own Space:Mass reach) and eroded thinner where it is thickest, so Space takes room: more spread, more reach, a spindlier body.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12557
+    "line": 12566
    },
    "kind": "quote",
    "area": "ecology",
@@ -682,7 +682,7 @@
    "rule": "An elemental form reshapes only a creature's own body skins; the heart crystal is never stretched, eroded or scaled with the body.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12578
+    "line": 12587
    },
    "kind": "quote",
    "area": "ecology",
@@ -698,7 +698,7 @@
    "rule": "Mass is the armoured element (its shield carries its volume, hearts seated clear), Charge makes every prism of its lifeform a danger prism, and no element has chunky prisms.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12634
+    "line": 12643
    },
    "kind": "quote",
    "area": "ecology",
@@ -714,7 +714,7 @@
    "rule": "Space always out-spans Mass with significantly less volume (spindlier, thinner at its thickest), and Mass's shielding is what adds volume; a Mass form never out-spans its Space sibling.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12641
+    "line": 12650
    },
    "kind": "quote",
    "area": "ecology",
@@ -730,7 +730,7 @@
    "rule": "A vessel's own construction (the Serpent's wall) is never also a plant: the Wall flora is retired so the wall reads as the vessel's, not as ecology.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12687
+    "line": 12696
    },
    "kind": "quote",
    "area": "ecology",
@@ -746,7 +746,7 @@
    "rule": "Every lifeform, the data-driven ones (swarms, builder colonies, substrates) included, expresses all four elements by the one fleet law (heart, armour, danger, span), complete and consistent.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12840
+    "line": 12849
    },
    "kind": "quote",
    "area": "ecology",
@@ -794,7 +794,7 @@
    "rule": "A pollinator is a third fauna role beside herbivore and predator: it produces (hastens plants, builds comb), takes a productive flora's slot and budget, and is prey like every non-predator.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12904
+    "line": 12913
    },
    "kind": "quote",
    "area": "ecology",
@@ -826,7 +826,7 @@
    "rule": "Pollination is mutualism across all three domains: a bee hastens plants of any domain and builds its comb from all three; it is not a team fight.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12957
+    "line": 12966
    },
    "kind": "quote",
    "area": "ecology",
@@ -842,7 +842,7 @@
    "rule": "A creature is a celestial Etherion lifeform, never an Earth animal: a wireframe spindle body Space can thin, health prisms round it, a long skinny danger prism as its stinger, an Etherion heart that leads, and no sense of up.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12971
+    "line": 12980
    },
    "kind": "quote",
    "area": "ecology",
@@ -858,7 +858,7 @@
    "rule": "A creature's danger prism (stinger, tooth, spine) is an ordinary prism: it thins on Space with the rest and stays in the skeleton like every other body prism; no special case.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 13002
+    "line": 13011
    },
    "kind": "quote",
    "area": "ecology",
@@ -906,7 +906,7 @@
    "rule": "Every creature in a cell wears the cell's one fauna colour; taming or leashing never recolours it, because a squad is a leash, not a team.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 11822
+    "line": 11831
    },
    "kind": "LOCKED",
    "area": "ecology",
@@ -1306,7 +1306,7 @@
    "rule": "Every elemental crystal is one size (the Ark converter's) and grants exactly one petal; the omni crystal is one size too.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12312
+    "line": 12321
    },
    "kind": "quote",
    "area": "economy",
@@ -1418,7 +1418,7 @@
    "rule": "First-time guidance is given by a captain or pilot character who enters from the side and speaks to the player, with a leader line to the one lit control; not a bare caption strip.",
    "source": {
     "file": "Docs/MENU_REDESIGN_B.md",
-    "line": 4795
+    "line": 4803
    },
    "kind": "quote",
    "area": "ftue",
@@ -1625,8 +1625,8 @@
    "words": "A game mode never changes the vessel (LOCKED rule, Shombith, 2026-10-31) ... \"The vessel kit as designed always stays the same, we just make the game mode interesting.\"",
    "rule": "A mode makes itself interesting with its track, environment and AI only; it never rations, vetoes, rescales, adds contact effects to, or edits what a vessel's abilities do; a kit change is a vessel change for the vessel's owner.",
    "source": {
-    "file": "CLAUDE.md",
-    "line": 300
+    "file": "Docs/claude/LOCKED_RULES.md",
+    "line": 45
    },
    "kind": "LOCKED",
    "area": "modes",
@@ -1850,7 +1850,7 @@
    "rule": "The party lobby draws the connected molecule with the host at its centre and grows with the party beyond four; the blue background stays toned down.",
    "source": {
     "file": "Docs/MENU_REDESIGN_B.md",
-    "line": 5203
+    "line": 5211
    },
    "kind": "quote",
    "area": "multiplayer",
@@ -1962,7 +1962,7 @@
    "rule": "Controls for a 2D seat are designed for touch first, then gamepad, then mouse and keyboard.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 5157
+    "line": 6651
    },
    "kind": "decision",
    "area": "other",
@@ -2010,7 +2010,7 @@
    "rule": "A replay plays the match in its real scene from the recorded path and actions, every prism and object, with skip-back by reload and fast-forward; the player's last 10 games are kept on the device.",
    "source": {
     "file": "Docs/REPLAYS.md",
-    "line": 236
+    "line": 247
    },
    "kind": "quote",
    "area": "other",
@@ -2282,7 +2282,7 @@
    "rule": "A steal peels the OLD domain's skin off the prism to reveal the NEW domain underneath; the outside never changes colour abruptly, and the only new colour on screen is what the curl uncovers.",
    "source": {
     "file": "Docs/PRISM_ANIMATION.md",
-    "line": 2756
+    "line": 2764
    },
    "kind": "quote",
    "area": "prisms",
@@ -2298,7 +2298,7 @@
    "rule": "Every prism death speaks one language: consumption (suction) is drawn with the destruction's silver-gnomon cut and the same distance LOD ladder, not a separate effect.",
    "source": {
     "file": "Docs/PRISM_ANIMATION.md",
-    "line": 2714
+    "line": 2722
    },
    "kind": "quote",
    "area": "prisms",
@@ -2570,7 +2570,7 @@
    "rule": "A gunner seat is two buttons under the right thumb with aim on the left, and no vessel gets a UI-breaking text row unique to itself.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 5567
+    "line": 7061
    },
    "kind": "quote",
    "area": "ui",
@@ -2746,7 +2746,7 @@
    "rule": "The friends drawer never overlaps a gameplay card: it cannot open over an open game window, on the arcade screen it pushes the cards aside, and on every other screen it slides over without moving content.",
    "source": {
     "file": "Docs/MENU_REDESIGN_B.md",
-    "line": 3113
+    "line": 3119
    },
    "kind": "quote",
    "area": "ui",
@@ -2810,7 +2810,7 @@
    "rule": "The configure screen is quiet: preview left with its description below, controls top right, intensity, team and AI below them, one START (no hold-to-launch, no invite button) and no filler text.",
    "source": {
     "file": "Docs/MENU_REDESIGN_B.md",
-    "line": 3287
+    "line": 3293
    },
    "kind": "quote",
    "area": "ui",
@@ -2826,7 +2826,7 @@
    "rule": "One configure card (vessel, domain, AI, intensity) serves Arcade, Arena and Voyage; a mode never gets its own configuration layout.",
    "source": {
     "file": "Docs/MENU_REDESIGN_B.md",
-    "line": 3446
+    "line": 3452
    },
    "kind": "quote",
    "area": "ui",
@@ -2842,7 +2842,7 @@
    "rule": "An element glyph means an element (an ability, a petal, an element bar) and nothing else: never people, a social feature or decoration.",
    "source": {
     "file": "Docs/MENU_REDESIGN_B.md",
-    "line": 3495
+    "line": 3501
    },
    "kind": "quote",
    "area": "ui",
@@ -2858,7 +2858,7 @@
    "rule": "In the Hangar the vessel demonstrates an ability only when its card is clicked and the components stay small; the top strip runs Codex (locked), Hangar, Home, Ark, Port (locked) in that order.",
    "source": {
     "file": "Docs/MENU_REDESIGN_B.md",
-    "line": 3639
+    "line": 3645
    },
    "kind": "quote",
    "area": "ui",
@@ -2890,7 +2890,7 @@
    "rule": "A mode preview's full screen is a tray that extends the play area and hides the right-side UI, never a true full-screen takeover.",
    "source": {
     "file": "Docs/MENU_REDESIGN_B.md",
-    "line": 5181
+    "line": 5189
    },
    "kind": "quote",
    "area": "ui",
@@ -2938,7 +2938,7 @@
    "rule": "The Voyage window has four tabs with Voyage first; the episode saga and the quest tracker are separate tabs, episodes shown coming soon or locked, with the sea lines behind it.",
    "source": {
     "file": "Docs/MENU_REDESIGN_B.md",
-    "line": 5488
+    "line": 5496
    },
    "kind": "quote",
    "area": "ui",
@@ -2954,7 +2954,7 @@
    "rule": "Element marks everywhere in the menus (control panels, cards) use the Codex's element shapes, never the HUD petal sprite.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 1838
+    "line": 3244
    },
    "kind": "quote",
    "area": "ui",
@@ -2969,8 +2969,8 @@
    "words": "The Froglet UI style guide - one look for EVERYTHING Froglet makes",
    "rule": "Every surface Froglet makes (game UI, Frogma boards, artifacts and diagrams, decks, the website, the Fleet Codex, every studio) wears the one Froglet style guide and loads its tokens instead of typing colours.",
    "source": {
-    "file": "CLAUDE.md",
-    "line": 84
+    "file": "Docs/claude/INDEX.md",
+    "line": 67
    },
    "kind": "quote",
    "area": "ui",
@@ -2985,8 +2985,8 @@
    "words": "Garrett's six colour families with one meaning each (Lime is always the call to action; Jade is a choice you can claim and reclaim, the selection and focus; Ruby is no way back, Ready)",
    "rule": "Each of the six colour families carries exactly one meaning: Lime is the call to action, Jade is a claimable choice / selection / focus, Ruby is no way back (Ready); a domain is one accent.",
    "source": {
-    "file": "CLAUDE.md",
-    "line": 86
+    "file": "Docs/claude/INDEX.md",
+    "line": 69
    },
    "kind": "quote",
    "area": "ui",
@@ -3002,7 +3002,7 @@
    "rule": "Colour sets (themes) are changed from the Profile and are quest unlocks (all unlocked for now); applying one plays the cell-change loading screen.",
    "source": {
     "file": "Docs/MENU_REDESIGN_B.md",
-    "line": 5843
+    "line": 5851
    },
    "kind": "quote",
    "area": "ui",
@@ -3081,8 +3081,8 @@
    "words": "All player-facing text has a human-facing control (LOCKED rule, every branch). Every word the player can read is a serialized field on an SO, prefab or component, or in an authored table.",
    "rule": "Every word a player can read is an authored field a human can add, edit, blank or delete without code; computed facts fill tokens in an authored template; an empty field shows nothing, never a hardcoded default.",
    "source": {
-    "file": "CLAUDE.md",
-    "line": 492
+    "file": "Docs/claude/CODE_STYLE.md",
+    "line": 15
    },
    "kind": "LOCKED",
    "area": "ui",
@@ -3225,8 +3225,8 @@
    "words": "procedural vessel models are terrible even as placeholders",
    "rule": "A vessel's hull is a built FBX model (made by /vessel-model with its bones, element morphs and slots), never a C# procedural HullForm surface, not even as a placeholder.",
    "source": {
-    "file": "CLAUDE.md",
-    "line": 107
+    "file": "Docs/claude/INDEX.md",
+    "line": 91
    },
    "kind": "quote",
    "area": "vessel",
@@ -3274,7 +3274,7 @@
    "rule": "Every crew vessel shares one notion: a seat on the hull (ICrewSeat), one card naming both, the shared seat rules, the shared two-view layout and seat camera, and the Vessel Changer as the way in.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 6929
+    "line": 8423
    },
    "kind": "quote",
    "area": "vessel",
@@ -3465,8 +3465,8 @@
    "words": "a new vessel is prototyped in the artifact WITH its mini-game and its four abilities (the element map, the level-5 upgrades)",
    "rule": "A new vessel is designed as one package: the hull, its own mini-game and its four elemental abilities with their level-5 upgrades; all three reach the game together (hull to the Vessel Changer, mini-game as a real mode, abilities as the element map).",
    "source": {
-    "file": "CLAUDE.md",
-    "line": 251
+    "file": "Docs/claude/AMOEBIUS_AND_VESSEL_STUDIO.md",
+    "line": 45
    },
    "kind": "quote",
    "area": "vessel",
@@ -3642,7 +3642,7 @@
    "rule": "A destroyed stretch of the Goby's trail is a real gap the Pistol must clear; a fall never hits phantom prisms and never leaves the best path uncrossable: it restores the gap it touched and sets the Pistol down beyond it.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 3129
+    "line": 4623
    },
    "kind": "quote",
    "area": "vessel",
@@ -3898,7 +3898,7 @@
    "rule": "A blast's reach is shown by lighting what it will destroy in the world, never by a ring; projectiles carry enough fidelity not to feel cheap.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 5588
+    "line": 7082
    },
    "kind": "quote",
    "area": "world-look",
@@ -3994,7 +3994,7 @@
    "rule": "One wormhole shader and one look ship; every other look is documented step by step and deleted, never kept as a preset.",
    "source": {
     "file": "Docs/Shaders/WORMHOLE_SHADERS.md",
-    "line": 25
+    "line": 32
    },
    "kind": "quote",
    "area": "world-look",
@@ -4010,7 +4010,7 @@
    "rule": "A wormhole tunnel feels like being inside a wormhole, with no water or underwater look, and its space-time distortion is configurable and calm so nobody gets dizzy.",
    "source": {
     "file": "Docs/Shaders/WORMHOLE_SHADERS.md",
-    "line": 764
+    "line": 772
    },
    "kind": "quote",
    "area": "world-look",
@@ -4026,7 +4026,7 @@
    "rule": "Trunk and root of the wormhole tree share one look, a clear calm jelly hollow, with the same parameters and only a trunk/root switch.",
    "source": {
     "file": "Docs/Shaders/WORMHOLE_SHADERS.md",
-    "line": 792
+    "line": 800
    },
    "kind": "quote",
    "area": "world-look",
@@ -4042,7 +4042,7 @@
    "rule": "Shield feedback is Lime, grow and restore are a lit domain colour (never cyan, which is Jade), and the juice plays on landing, not while it happens.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 3064
+    "line": 4558
    },
    "kind": "quote",
    "area": "world-look",
@@ -4058,7 +4058,7 @@
    "rule": "The four element shades are one lime hue at four evenly spaced lightnesses, Charge darkest to Time lightest, so grouped elements never clash and are told apart by lightness.",
    "source": {
     "file": "Docs/VesselModels/COLOR.md",
-    "line": 210
+    "line": 252
    },
    "kind": "quote",
    "area": "world-look",
@@ -4249,8 +4249,8 @@
    "words": "Unity CLI verification — the verify rule gates every C# commit (LOCKED rule)",
    "rule": "Unity CLI verification — the verify rule gates every C# commit (LOCKED rule)",
    "source": {
-    "file": "CLAUDE.md",
-    "line": 346
+    "file": "Docs/claude/TESTING_AND_CI.md",
+    "line": 30
    },
    "kind": "LOCKED",
    "area": "process",
@@ -4265,8 +4265,8 @@
    "words": "Editor Tooling (LOCKED convention — read `Docs/TOOLING.md` before adding any `[MenuItem]`)",
    "rule": "Editor Tooling (LOCKED convention — read `Docs/TOOLING.md` before adding any `[MenuItem]`)",
    "source": {
-    "file": "CLAUDE.md",
-    "line": 370
+    "file": "Docs/claude/EDITOR_TOOLING_AND_PREFABS.md",
+    "line": 3
    },
    "kind": "LOCKED",
    "area": "process",
@@ -4297,8 +4297,8 @@
    "words": "AI training serves one plan (LOCKED rule, Garrett, 2026-11-02)",
    "rule": "AI training serves one plan (LOCKED rule, Garrett, 2026-11-02)",
    "source": {
-    "file": "CLAUDE.md",
-    "line": 270
+    "file": "Docs/claude/LOCKED_RULES.md",
+    "line": 15
    },
    "kind": "LOCKED",
    "area": "ai",
@@ -4313,11 +4313,27 @@
    "words": "Every colour comes from the colour set (LOCKED rule, Garrett, 2026-11-10)",
    "rule": "Every colour comes from the colour set (LOCKED rule, Garrett, 2026-11-10)",
    "source": {
-    "file": "CLAUDE.md",
-    "line": 309
+    "file": "Docs/claude/LOCKED_RULES.md",
+    "line": 73
    },
    "kind": "LOCKED",
    "area": "world-look",
+   "retired": "",
+   "test": "",
+   "status": "drafted"
+  },
+  {
+   "id": "P-other-19",
+   "owner": "Yash",
+   "date": "2026-11-27",
+   "words": "Performance never changes the design (LOCKED rule, Yash, 2026-11-27)",
+   "rule": "Performance never changes the design (LOCKED rule, Yash, 2026-11-27)",
+   "source": {
+    "file": "Docs/claude/LOCKED_RULES.md",
+    "line": 54
+   },
+   "kind": "LOCKED",
+   "area": "other",
    "retired": "",
    "test": "",
    "status": "drafted"

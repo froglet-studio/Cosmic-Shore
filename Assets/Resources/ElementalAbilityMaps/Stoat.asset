@@ -16,8 +16,10 @@ MonoBehaviour:
   entries:
   - Element: 3
     AbilityLabel: Catch Orbit
-    AbilityDescription: 'Triggers: LT on the left, RT on the right. A press lays a small black hole
-      ahead of you on the pressed side. Fly past beside it and it SWINGS you round toward
+    AbilityDescription: 'Triggers: LT on the left, RT on the right. One trigger lays one black hole
+      close by on the pressed side, for a turn; both within 0.1 s lay two holes ahead, one each
+      side, and a pass between them slingshots you straight forward (the harder squeeze bends
+      it its way). Only you see the swing reticle, the path the swing will fly. Fly past beside it and it SWINGS you round toward
       itself until you have turned the angle your stick asks - toward the hole the most,
       away from it the least, at rest the middle - then lets you go on that heading,
       keeping the swing''s speed. Let go of the trigger mid-swing

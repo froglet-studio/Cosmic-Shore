@@ -104,7 +104,8 @@ namespace CosmicShore.Core
         // True from the host's pre-load collect until the splash fades: on a GAME entry that collect already
         // reset the heap, so the after-load one is skipped - it ran inside OnClientReady, in the very frame the
         // connecting panel appeared (Docs/MENU_REDESIGN_B.md section 99.2). Clients never reach the pre-load
-        // collect and keep their one; a return to the menu keeps both.
+        // collect and keep their one. A load INTO the menu skips the pre-load collect and always takes the
+        // after-load one (LoadSceneAsync says why).
         bool _collectedBeforeLoad;
 
         // Unscaled time the host's return to the menu began, or a negative value when none is under way. A second
@@ -684,8 +685,15 @@ namespace CosmicShore.Core
             // a ~20ms GC.Collect spike inside a pool-refill Instantiate. Incremental
             // GC (enabled project-wide) spreads minor work but still blocks fully
             // when the heap must expand; this resets that clock at every transition.
-            GC.Collect();
-            _collectedBeforeLoad = true;
+            //
+            // Not on a load INTO the menu. The after-load collect (FadeFromSplashWhenSettled) is the one that
+            // frees the finished match, and it runs behind the same splash; this one ran with the match still
+            // alive, freed little and froze a frame of its own. In 45 host returns (1-5 Dec 2026, editor) the
+            // two cost the same on each machine: 0.9 s and 1.0 s at the median, 2.2 s each on the slowest.
+            // _collectedBeforeLoad is left false so the after-load collect always runs for the menu.
+            string menuScene = _sceneNames != null ? _sceneNames.MainMenuScene : "Menu_Main";
+            _collectedBeforeLoad = sceneName != menuScene;
+            if (_collectedBeforeLoad) GC.Collect();
 
             if (isServer && nm.SceneManager != null)
             {
