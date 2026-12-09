@@ -11755,3 +11755,156 @@ with a +, "Open seat", "Invite a pilot"), no box round the party, no Invite butt
 fields are gone from `ArcadeLobbyList`), "You host · n seats open" left with Leave party right, one header line
 "Party 1 / 4 · 2 online", and no sea behind the drawer (`Sea_Window.mat`'s navy wash and waves were the blue). The seat
 role words are authored (`KitPartySlot`: "You · Host", "In your party"; they were C# literals).
+
+## 268. Rev 174-179 mockups: match titles - the Title Codex, profile card themes and Customize, the pre-game card intro, the scoreboard, the profile, the 10-in-a-row reward (2026-12-08, awaiting a pick)
+
+**Asked (Shombith, 2026-12-08):** "at the end of each game every user should get a tag or a title. So the player who
+wins get the MVP tag but everyone else should get different kinds of titles for the match as well. Even the player who
+played it in a worst way there should be some title like longest drift recorded, jousts done now these should be
+uploaded to a server or backend so if a user is too good at jousting they can get a title reward called the master
+squirrel jouster ... Each title will have a cool icon, background and different kind of texts and it should show up in
+the pregame screen as well." Profile card themes (bg and border glow, as Apex) in a new tab under Profile; an Apex-style
+card intro before each game with favourite vessels and titles; the scoreboard; the profile, yours and as others see you
+in faction and friends; a legendary reward of 5 omni crystals for one title ten games running. "Lets create a title codex
+first ... then rework the UIs and create 4 variations for each." He paused the scoreboard (Rev 171, section 266) for
+this.
+
+**On the canvas** (Frogma v2; copies in `Docs/MenuRedesignB/board/`; generator
+`Docs/MenuRedesignB/rounds/r174_titles.py`, which also writes `Docs/Titles/titles.json`; the codex in words is
+`Docs/Titles/TITLE_CODEX.md`). The same cast everywhere: Kestrel (you, Master Squirrel Jouster, Lance theme), Marlo,
+Vey, Orin, Sable, Tamsin with Rev 171's pilots and hulls; the Skim Race of Rev 171 hands out MVP, Long Drifter, Jouster
+and Scenic Route.
+
+### 268.1 Rev 174: the Title Codex, moved to its own artifact
+Drawn first as four boards on a Titles tab; the same day Shombith asked: "Can you make the title codex as a separate
+artifact with more details and not inside frogma v2, remove from there". The boards and the tab are gone from the
+canvas; the codex is **Title Codex**, https://claude.ai/artifact/UgBjNkBR18Cp4sKYKbUi5m (every title as a plate to
+open: banner card, frames or ladder, floor, stat, modes; families and themes; frames; a live title pick on Rev 171's
+Skim Race; ten in a row; data and server; open questions), built by `Docs/Titles/build_codex.py` from
+`Docs/Titles/titles.json`.
+
+### 268.2 Rev 175, tab Profile Cards: themes and a Customize tab under Profile
+A Dressing room (recommended: the card large and live, five slots, your titles), B Theme rail, C Locker (every title,
+locked ones say how to earn them), D Front and back (the card's back with your record), Notes.
+
+### 268.3 Rev 176, tab Match Intro: the pre-game cards (Regatta 3 v 3)
+A Line-up (recommended: six banner cards team by team, inside the launch countdown), B Face-off, C One by one,
+D Hangar row (hulls on a stage, nameplates under them), Notes.
+
+### 268.4 Rev 177, tab Scoreboards: the scoreboard with titles (carries on from Rev 171)
+A Podium with titles (recommended: Rev 171 A kept, a title plate on every pedestal and the reason in one line),
+B Title reveal (each pilot's card turns to show the title), C Ranked rows, D Awards (one title a beat), Notes.
+
+### 268.5 Rev 178, tab Profile: yours and as others see you
+A Banner (recommended: card, record, displayed titles, the last ten titles as the streak strip, the ladders nearest
+their next step), B Trophy wall, C Dossier (per vessel), D Centre stage, **Seen** (each option's card in the Friends
+drawer and the faction list, the banner title under the name), Notes.
+
+### 268.6 Rev 179, tab Rewards: the same title ten matches running (5 omni crystals)
+A Ten pips (recommended: the streak fills on the scoreboard, then the Rev 173 reward cards with two Legendary cards,
+Unbroken Jouster and 5 omni crystals), B The plate ascends, C Streak header (only the popup's header changes),
+D On the profile (9 of 10 shown, paid by a toast and the cards), Notes.
+
+**Differs from the build:** nothing in the game draws or counts a title. New: a Customize tab on `ProfileScreen`, a
+banner card view (used by Customize, the intro, the scoreboard, the profile and `FriendProfilePopup`), a pre-game intro
+view in the launch countdown, title plates on the scoreboard (`author_ingame_hud.py`'s ScoreboardPanel), the
+`TITLE_DATA` record and Cloud Code to award, count and pay (Shombith first). Three stats (drift, boost, clean line) are
+counted on each pilot's own machine and must reach the host; "Never Quit" needs a score at the half. Theme glows use
+palette families as decoration: design feedback queue #21 in `Docs/UI_REDESIGN_TASKS.md`.
+
+### 268.7 Rev 182, tab Profile Cards: the banner card redrawn (2026-12-09; A Standard picked by Shombith)
+
+**Asked (Shombith, 2026-12-09):** "This is cool I like them. 1. yes for the ladders 2. Once per title is good but there
+can be ladders like 50 jousts 500 1000 3. Yes arcade and arena only for now 4. Yes for me good 5. Lets create it agaian
+I do not like the card designs yet I want different variations the texts variations are cool. Confirm me the card
+design first and then start creating the new screens with the card". His answers are in the Title Codex (2026-12-09,
+with a new rarities section and a by-rarity list of every title, as he asked the same day).
+
+**On the canvas:** Profile Cards tab, "Rev 182 - The banner card, redrawn" (copies `Docs/MenuRedesignB/board/R182*`,
+generator `Docs/MenuRedesignB/rounds/r182_cards.py`, which reuses the r174 kit). Each option board shows the card at
+profile size, the six families, the four rarities and the intro/list sizes. The title text styles are kept; the boxed
+title plate is gone (the title sits straight on the card).
+- **A Standard (recommended):** tall, Apex-style. The pilot stands on a horizon line, the title is set under it in its
+  own type, and three trackers sit at the foot. It holds the most and reads at every size.
+- **B Cover:** the title in giant type behind the pilot, like a magazine cover.
+- **C ID plate:** landscape. Pilot window on the left, the title on the right. Fits list rows best.
+- **D Vessel first:** the favourite hull fills the card, and the pilot sits in a medallion.
+
+**Next:** after a pick, redraw Rev 175-179's five screens with the card (customise, match intro, scoreboards, profile in
+friends and factions, rewards). The rewards screen gains the generic rewards (welcome, FTUE complete, 5 matches in one
+session), and every reward goes through the app shell's reward cards (Rev 173 C).
+
+**Picked (Shombith, 2026-12-09): A Standard** (decision card).
+
+### 268.8 Rev 183, tab Profile Cards: rarity borders with effects, cold to fire (2026-12-09; D liked, taken further in Rev 184)
+
+**Asked (Shombith, 2026-12-09):** "Do something with the borders bro like fiery for legendary etc cold vibes freezing
+effects effects as well. Draw these first". The five screens (drafted in `rounds/r184_title_screens.py`) wait on this pick.
+
+**On the canvas:** "Rev 183 - Rarity borders with effects" (generator `rounds/r183_borders.py`; it sets
+`r182_cards.BORDER`). The ladder runs Common a clean line, Rare cold (frost breath), Epic freezing (ice), Legendary fire.
+- **A Living edge (recommended):** the effect runs the whole way round: frost, ice shards, flames with embers.
+- **B Corners:** the effect gathers at the four corners, so it is quietest where many cards sit together.
+- **C Aura:** mist and falling snow, then heat glow and flames rising off the top.
+- **D Fracture:** a band of material: steel, frosted steel, cracked ice, lava with glowing cracks.
+
+Colours are palette steps only (ice: blue-84, blue-76, jade-92, ink; fire: fire-44 to gold-92). Rarity is now told by
+colour as well as frame, which departs from Rev 173's "rarity without colour". This is design feedback queue row #22.
+
+### 268.9 Rev 184, tab Profile Cards: rarity as a colour set, inside the card; the theme outside (2026-12-09; A Nocturne liked for Epic and Legendary)
+
+**Asked (Shombith, 2026-12-09, on Rev 183):** "D I find somewhat cool, bro you can do so much better inside the card
+with the theme outside the card come on look at our color set rule and make it like that, I am not down with this".
+
+**On the canvas:** "Rev 184 - Rarity as a colour set" (generator `rounds/r184_rarity_sets.py`; it sets `r182_cards.FACE`
+and `BORDER`). D's band is kept. The colour set rule (rim and face per domain, `Docs/VesselModels/colour_sets.json`)
+is applied with each rarity as a domain: Common steel over Blue's face, Rare the Blue rim (frost creeps in from the
+edges), Epic the Jade rim (ice grows from the corners), Legendary the Fire rim with Gold's rim at the tips (molten
+veins, flames at the foot, embers). The face is the set's own face pigment. The title's family theme is now a halo
+plate OUTSIDE the card. The same design is drawn in four shipped sets: **A Nocturne (recommended, the default set)**,
+B Neon Noir, C Ukiyo-e, D Nacre. The card would follow the set the player wears. No new colour.
+
+**Feedback (Shombith, 2026-12-09):** "I like A for the epic and legendary make the common and rare better too not just a
+green background I guess, the colored backgrounds for all can have a updgrade".
+
+### 268.10 Rev 185, tab Profile Cards: better Common and Rare, an upgraded ground under every tier (2026-12-09; B Depth picked)
+
+Generator `rounds/r185_grounds.py`. Epic and Legendary are Rev 184 A. Common and Rare leave Nocturne's Blue face
+(Spruce, the green) for the Blue family's own voice (colour set rule 6, family): Common is a steel grey-navy and Rare a
+deep cold blue. Every face gains a ground: the rim's light from the top and a vignette, plus each option's texture.
+- **A Lantern (recommended):** grain. Common is brushed steel with a sheen; Rare has cold breath drifting over frost and snow.
+- **B Depth:** caustic light moving through the face, with motes; Rare's water freezes at the edges.
+- **C Etched:** a pattern per tier: hex plate, frost flowers, ice facets, ember scales.
+
+The five screens move to Rev 186 (`rounds/r186_title_screens.py`, drafted, not published).
+
+**Picked (Shombith, 2026-12-09): "B lets go"** (Depth).
+
+### 268.11 Rev 186, tab Profile Cards: the five title screens with the finished card (2026-12-09, awaiting approval)
+
+Generator `rounds/r186_title_screens.py` (the card is `r182_cards.card_a`, with `r185_grounds.use("B")`). One board per
+screen, built on the layouts recommended on Rev 175-179:
+- **Custom:** Profile > Customize. The card, then slots for banner, badges, theme, pilot and vessel, and the new
+  **Trackers** slot (card A's three numbers). Your titles are sorted by rarity, with rarity chips.
+- **Intro:** Regatta 3 v 3. Six cards rise Jade then Ruby. An AI pilot gets an AI tag and no trackers.
+- **Score:** Skim Race. Each card flips to that pilot's match title, with this match's numbers as trackers and the
+  reason and the count under it.
+- **Profile / Seen:** your card beside your record, streak, ladders and a count by rarity. In the Friends drawer, an
+  opened row shows the full card with Join and Profile. The faction roster is a grid of cards.
+- **Rewards / RewardTypes:** the welcome reward in the app shell (reward cards, Rev 173 C). The generic rewards, each
+  with its trigger: Welcome to Cosmic Shore, Training complete, First win, On a roll (5 matches in one session), New
+  ladder step, Unbroken. What each one gives is a placeholder until Shombith names it.
+
+### 268.12 Built: the title foundation in Unity (2026-12-09, PR #2655, not merged, not run in Unity)
+
+The shared layer for the six screen threads (Shombith, 2026-12-09: "use seperate threads for seperate UIs"): the
+catalog asset from `titles.json` (`Tools/Build/author_title_catalog.py`), the pick rules (`MatchTitlePicker`, every peer
+picks the same titles from the synced round stats and raises `MatchTitles.Decided`), rarity and ladders
+(`TitleProgress`), TITLE_DATA kept by a new Cloud Code script `titles.js` (written and tested, NOT deployed:
+`TitleReportGate` off until Shombith approves the backend), the card's picks in `PLAYER_PROFILE.Identity.Display`, the
+card replicated in matches (`Player.NetTitleCard`), and the finished card as components: `TitleCardView` (card A),
+`TitleCardFrame` (halo, Rev 183 D band, Rev 185 B Depth ground, Rev 184 rarity effects, shader
+`CosmicShore/UI/TitleCard`, every colour from the worn colour set), `TitleBadgeView`, `TitleLineView`. API:
+`Docs/Titles/UNITY_API.md`. Shombith, 2026-12-09: "Once everything build unify the threads into this one and show
+each in frogma for my approval or edits": the screen threads report back to the titles thread, which puts every built
+screen beside its board in one round.
