@@ -29682,3 +29682,88 @@ Mass 10 (`BlackHole.Tick` about +0.4 ms avg and +0.9 ms p95 at Mass 10, CPU busy
 - [ ] A run of single swings with Time 5 feels the same as without it.
 - [ ] The Hangar's Stoat ability row: Mass reads "Heavy Hole", the Time upgrade reads "Chain", with their descriptions.
 - [ ] Frame time at Mass 10 on a phone (Release, `prof` in Slingshot I4 with the holes in a packed trail): note `BlackHole.Tick` and the p95 frame against Mass 0.
+
+## Friction: the Rhino hunters chase with a pilot of their own (2026-12-08, prototype-level)
+
+The hunters now fly `FrictionHunterPilot` (lead, run through the Squirrel, run-out, spread and flank) with a Friction ramp
+policy, shaped on the Swordfish's Riposte duelist, the one built Charge-game AI (the Rhino's own, Bullrush, has no data).
+`Assets/_Scripts/Controller/Arcade/FRICTION_HUNTER_AI.md`. Verified: `FrictionPursuitTests` 13 of 13 outside Unity (stub
+harness), one negative control fired. Not run: a Unity compile (`FrictionHunterPilot`, the `FrictionController` edit), the
+EditMode suite, the project gates (no Python on this machine), a Friction match.
+- [ ] EditMode `FrictionPursuitTests`: all pass; the project compiles with no `error CS`.
+- [ ] Friction I3, one Squirrel: a hunter's speed passes 100 u/s on a straight (the speed read-out), it runs through the
+  Squirrel and on past rather than circling it, and a miss is followed by a straight run-out before the next pass.
+- [ ] Friction I4 (five hunters) with two or more Squirrels: hunters split across them instead of all taking the nearest, and
+  a hunter behind another leads from the side.
+- [ ] A Squirrel just caught is left alone for about 2 s while another is in reach; with one Squirrel left the hunters stay on it.
+- [ ] I1-I2: hunters still hold position until the first crystal, then chase (dormancy and the pilot do not fight).
+- [ ] The comparison: untick "Use Hunter Pilot" on `FrictionController` and note lives lost per minute against the old autopilot.
+- [ ] Hunters earn ramp fuel from the course's prisms (they start empty); note whether any climb past the 125 u/s fumes ramp.
+
+## Friction: the I3 and I4 crystal anchors back on the track (2026-12-08, prototype-level)
+
+`MinigameFriction.unity`'s `CrystalManager` still held the older 15 (I3) and 27 (I4) anchors while its track is the
+28-waypoint dumbbell (I3) and the 182-point Relativity lap (I4), so the I3 anchors sat up to 648 u and the I4 anchors up
+to 520 u off the ribbon. Both lists are now the Skim Race scene's (14 and 26, on the track's waypoints; the I4 count
+matches `crystalsPerLap` and the marker blocks). Verified outside Unity: nearest-track distance per anchor is 0-19 u at
+I3 and 0 u at I4 (was mean 413 u and 207 u). Not run: a Unity compile, the project gates, a Friction match.
+- [ ] Friction I3: every crystal appears on or beside the dumbbell lane or circle, none floating off in the ring around the origin.
+- [ ] Friction I4: every crystal appears at a wide marker block on the Relativity ribbon.
+
+## Friction: the clock no longer crowns the leader (2026-12-08, prototype-level)
+
+On a run the timer ended, `FrictionController.SyncFinalResults_ClientRpc` wrote "no winner" (Blue, "") and THEN called
+`gameData.SetResults`, which reads Blue/"" as "never set" and fills both from `Results[0]`, so whoever led at the buzzer
+(one crystal was enough) got VICTORY. `SetResults` now runs first and the declared winner is written over it. A pure
+reorder of existing statements. Not run: a Unity compile, `unity_refcompile` and the project gates (no Python on this
+machine), a Friction match.
+- [ ] Friction I1 with AI racers: collect one crystal, then let the clock run out. Expect TIME'S UP (or ELIMINATED) for
+      every Squirrel, the scoreboard banner says GAME OVER, rows still ranked by crystals left.
+- [ ] Friction I1: reach the crystal target before time. Expect VICTORY for the winning team and DEFEAT for the others.
+
+## Friction — the catch penalty (2026-12-08)
+
+Not compiled in Unity and not flown. Roslyn parsed the four changed C# files syntax-clean; no Python on this machine,
+so `check_agent_first.py`, `unity_refcompile`, `approvals.py check` and `who_works_where.py` did not run.
+
+What changed: a catch is now the Rhino's scored gore, and Friction's life cost rides the admitted hit
+(`FrictionController.HandleCombatHitForCatchPenalty`, off `Event_CombatHitStats`).
+`VesselLifeLossByHunterSkimmerEffectSO` is deleted (script, asset, container entry).
+`hunterChargeByIntensity` (3/4/7/10) seeds the hunters so the gore's Charge-scaled ram gate is reachable.
+Record: `Assets/_Scripts/Controller/Arcade/FRICTION_HUNTER_AI.md` §4.
+
+Hand tests, in the editor:
+
+1. **A catch costs something.** Friction at I3. Let a hunter run you down. Expect: petals visibly leave the hull
+   (petal flowers drop, element morphs relax), a short silence, and one life gone. Before this, a catch did nothing.
+2. **It costs it once.** Stay inside a hunter's skimmer. Expect ONE life per ~1.4 s, not one per frame.
+3. **Three catches end it.** Expect `IsEliminated` and the run ending on the ELIMINATED outcome with 1 human.
+4. **Nothing else changed.** Fly a Rhino in any other mode (Bullrush, Regatta) and ram a rival: the gore should behave
+   exactly as before — the deleted effect was guarded by `FrictionHunterTag`, so this is a no-change check.
+5. **The intensity curve.** I1 should be the rung where catches are rare (120 u/s ram needed against a 125 u/s
+   fumes-ramp ceiling); I4 should catch at cruise. If I1 reads as "they never catch me at all", raise its Charge rung.
+6. **Spill vs steal.** At I1-I2 a catch should spill petals as free crystals you can chase back; at I3-I4 the hunter
+   should keep them (the Rhino's own Charge-5 Gore Steal).
+
+## Friction — AI opponents now actually spawn (2026-12-08)
+
+Not compiled in Unity and not flown; Roslyn syntax-clean only. `ResolveAICount` returned the hunter count alone, so
+every AI opponent the launch panel requested was dropped at every intensity. Record:
+`FRICTION_HUNTER_AI.md` §4.1. Changes are confined to `FrictionHunterVesselInitializer`.
+
+1. **They load.** Friction, 4 players, 1 human, any intensity. Expect **3 AI Squirrel racers + the intensity's
+   hunters** (2/3/4/5). Before this, zero racers at every intensity. This is the reported bug.
+2. **They are the right hull and team.** Racers are Squirrels on playable domains and appear in the top bar's domain
+   columns; hunters are Rhinos and appear in none (Blue is never in `ActiveDomains` — that part is by design).
+3. **The hunters still only hunt.** No racer should be chasing anybody, and no hunter should be ignored by its pack.
+   If a racer is never chased, its `FrictionHunterTag` was wrongly applied.
+4. **The pack still spreads.** At I4 (5 hunters) they should spread over the ring, not stack — the ring is indexed by
+   hunter count, so a wrong count shows as a lopsided or bunched pack.
+5. **Racers start with you, hunters don't.** At the countdown the racers should be on the start cluster and the
+   hunters far out.
+6. **Difficulty applies to racers.** Change the launch panel's AI difficulty and the racers should fly differently;
+   the hunters should not change (they keep their intensity curve).
+7. **Solo still works.** 1 player, 1 human: hunters only, no racers, exactly as before.
+8. **Placements apply to racers, not hunters.** On the launch panel, Add AI and place one on Ruby. Expect that RACER
+   on Ruby, and every hunter still Blue (in no domain column). If the racer lands on a balanced domain instead, the
+   `seat - HunterCount` placement mapping is off; if a hunter wears Ruby, the pack will ignore that domain's pilots.

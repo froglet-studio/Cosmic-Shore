@@ -271,9 +271,8 @@ namespace CosmicShore.Gameplay
                     // A placed domain is never written into a count dict that lacks its key:
                     // GetBalancedDomain requires a domain in BOTH dicts, and a half-known key sets a
                     // minTotal no listed domain can then match, starving the pick to its error path.
-                    var placed = i < gameData.RequestedAIDomains.Count
-                        ? gameData.RequestedAIDomains[i]
-                        : Domains.Blue;
+                    // A mode that seats its AI itself (Friction's hunters) reads no placement at all.
+                    var placed = PlacedAIDomain(HonorsPlacedAIDomains, gameData.RequestedAIDomains, i);
                     if (placed != Domains.Blue)
                     {
                         aiDomain = PlacedOrBalancedDomain(i, gameData.RequestedAIDomains, totalCounts, humanCounts);
@@ -346,6 +345,22 @@ namespace CosmicShore.Gameplay
         /// </summary>
         protected virtual Domains ResolveAIDomain(Dictionary<Domains, int> totalCounts, Dictionary<Domains, int> humanCounts) =>
             GetBalancedDomain(totalCounts, humanCounts);
+
+        /// <summary>
+        /// False when the mode decides EVERY AI's domain itself, so the launch panel's AI placements
+        /// (<see cref="GameDataSO.RequestedAIDomains"/>) never override <see cref="ResolveAIDomain"/>. Friction's hunters
+        /// are the mode's adversary, never a team's seat: the panel places one AI per seat over the humans on a real
+        /// domain, and a hunter seated on the human's own domain was a teammate, so the autopilot's same-domain skip
+        /// meant it never chased anyone and its crystals counted for the humans.
+        /// </summary>
+        protected virtual bool HonorsPlacedAIDomains => true;
+
+        /// <summary>The domain the host placed AI <paramref name="seat"/> on, or <see cref="Domains.Blue"/> (none) when
+        /// there is no placement for it or the mode reads none (<see cref="HonorsPlacedAIDomains"/>). Pure, for the tests.</summary>
+        public static Domains PlacedAIDomain(bool honorsPlacements, IReadOnlyList<Domains> placements, int seat) =>
+            honorsPlacements && placements != null && seat >= 0 && seat < placements.Count
+                ? placements[seat]
+                : Domains.Blue;
 
         /// <summary>
         /// A last word on the hull an AI spawns in, after the seating rules (template, card draw,

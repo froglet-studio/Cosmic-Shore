@@ -46,8 +46,19 @@ namespace CosmicShore.Gameplay
         [SerializeField] FrictionLightningStrikeController lightningController;
         [SerializeField] int lightningMinIntensity = 4;
 
-        [Header("Lives")]
+        [Header("Hunter Catch Penalty")]
+        [Tooltip("Lives a human starts the run with. A catch costs one; at zero they are eliminated and " +
+                 "AllHumansEliminatedTurnMonitor ends the run.")]
         [SerializeField] int startingLives = 3;
+
+        [Tooltip("Lives one catch costs. The gore's own same-victim cooldown (1.4s on " +
+                 "VesselCombatHitByGore) paces it, so this is per SCORED hit, not per frame of contact.")]
+        [SerializeField, Min(1)] int livesPerCatch = 1;
+
+        [Tooltip("Drag Event_CombatHitStats.asset — the channel VesselCombatHitBySkimmerEffectSO raises " +
+                 "a scored contact on, the same one StatsManager scores from. A catch costs a life ONLY " +
+                 "for a hit admitted there, which is what keeps the petals and the life one event.")]
+        [SerializeField] ScriptableEventCombatHitStats onCombatHitLanded;
 
         [Header("Rewards")]
         [Tooltip("Auto-unlocked in the local Hangar when the local player wins at max intensity.")]
@@ -71,8 +82,14 @@ namespace CosmicShore.Gameplay
         [Tooltip("Raised server-side by OmniCrystalImpactor whenever a vessel collects a crystal — the trigger that wakes dormant hunters.")]
         [SerializeField] ScriptableEventCrystalStats onCrystalCollected;
 
+        [Header("Hunter Pursuit")]
+        [Tooltip("How the Rhino hunters chase, harass and catch the Squirrels (FRICTION_HUNTER_AI.md). " +
+                 "Untick 'Use Hunter Pilot' to hand them back to the platform autopilot.")]
+        [SerializeField] FrictionHunterTuning hunterTuning = new();
+
         int Intensity => Mathf.Max(1, gameData.SelectedIntensity.Value);
 
+        readonly FrictionHunterPilot _hunterPilot = new();
         bool _huntersDormant;
         bool _matchEnded;
         bool _reachedTarget;
@@ -126,6 +143,7 @@ namespace CosmicShore.Gameplay
                 // replicates through the vessel's NetworkTransform like any other.
                 gameData.OnMiniGameTurnStarted.OnRaised += HandleTurnStartedForHunters;
                 onCrystalCollected.OnRaised += HandleCrystalCollectedForHunters;
+                onCombatHitLanded.OnRaised += HandleCombatHitForCatchPenalty;
             }
             else if (_netTrackSeed.Value != 0)
             {
@@ -145,8 +163,19 @@ namespace CosmicShore.Gameplay
             _netTrackSeed.OnValueChanged -= OnTrackSeedChanged;
             gameData.OnMiniGameTurnStarted.OnRaised -= HandleTurnStartedForHunters;
             onCrystalCollected.OnRaised -= HandleCrystalCollectedForHunters;
+            onCombatHitLanded.OnRaised -= HandleCombatHitForCatchPenalty;
+            _hunterPilot.Disarm();
             lightningController?.Deactivate();
             base.OnNetworkDespawn();
+        }
+
+        /// <summary>Server, once a frame while the turn runs: the hunters' steering points. A dormant hunter
+        /// (autopilot off) is skipped inside the pilot, so dormancy and pursuit do not fight.</summary>
+        void Update()
+        {
+            if (!IsServer || _matchEnded || !_hunterPilot.IsArmed) return;
+            if (gameData == null || !gameData.IsTurnRunning) return;
+            _hunterPilot.Tick();
         }
 
         // ── Hunter dormancy ───────────────────────────────────────────────
@@ -198,13 +227,62 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        // ── The catch penalty ──────────────────────────────────────────────
+
+        /// <summary>
+        /// THE PENALTY FOR BEING CAUGHT, and it rides a hit somebody else already decided.
+        ///
+        /// <para>A catch is the Rhino's own gore: <c>VesselCombatHitBySkimmerEffectSO</c> admits it
+        /// through <see cref="CombatHitDrain.TryAdmit"/>, the gore take knocks the victim's petals
+        /// loose, the hit silences them for what it is worth, and the whole event is published on
+        /// this channel. Friction adds its own stake — a life — by LISTENING to that, rather than
+        /// by running a second contact effect of its own.</para>
+        ///
+        /// <para>That is not a refactor for tidiness, it is what makes the penalty legal and
+        /// correct. PvP is petals only (LOCKED, Garrett 2026-10-10) and immunity from the score is
+        /// the same as immunity from the theft, so a life taken OUTSIDE that gate would mean a
+        /// warded pilot keeping every petal and still losing a life. Riding the admitted hit also
+        /// means the gore's 1.4s same-victim cooldown paces the life loss (no second invulnerability
+        /// window to keep in step), and a contact the gore REFUSED — too slow to ram, or a rival
+        /// backing into a hunter — costs nothing at all.</para>
+        ///
+        /// <para>Server-only: the reporter already elected one machine to speak for the contact
+        /// (<c>requireOwningMachine</c>), and <see cref="IRoundStats.Lives"/> replicates from the
+        /// server, so this must not also run on a client's own replay of the same hit.</para>
+        /// </summary>
+        void HandleCombatHitForCatchPenalty(CombatHitStats hit)
+        {
+            if (!IsServer || _matchEnded) return;
+
+            // Only a HUNTER's hit is a catch. A human cannot be hit by another human here (Friction
+            // seats one domain of humans against the Blue pack), but the test is on the tag rather
+            // than on the domain so it stays true if the mode ever seats two human domains.
+            if (!IsHunterName(hit.ShooterName)) return;
+            if (IsHunterName(hit.VictimName)) return;
+
+            var victim = gameData.RoundStatsList.FirstOrDefault(s => s.Name == hit.VictimName);
+            if (victim == null || victim.IsEliminated) return;
+
+            victim.Lives = Mathf.Max(0, victim.Lives - livesPerCatch);
+
+            if (victim.Lives > 0)
+            {
+                CSDebug.Log($"[FrictionController] {hit.VictimName} caught by {hit.ShooterName} — " +
+                            $"{victim.Lives} left.");
+                return;
+            }
+
+            victim.IsEliminated = true;
+            CSDebug.Log($"[FrictionController] {hit.VictimName} caught by {hit.ShooterName} — eliminated.");
+        }
+
         /// <summary>
         /// Identifies hunters by the <see cref="FrictionHunterTag"/> that
         /// FrictionHunterVesselInitializer stamps on each spawned hunter vessel — the same
         /// marker the hunter-only impact effects use — rather than by Domain or vessel
         /// class, both of which can change independently of hunter status.
         /// </summary>
-        static bool IsHunter(IPlayer player) =>
+        public static bool IsHunter(IPlayer player) =>
             player?.Vessel != null
             && player.Vessel.Transform.TryGetComponent<FrictionHunterTag>(out _);
 
@@ -293,6 +371,10 @@ namespace CosmicShore.Gameplay
                 lightningController.Activate();
 
             base.OnCountdownTimerEnded();
+
+            // After the base call: the hunters exist and are started. A hunter the dormancy hook then parks (I1-I2)
+            // keeps its steering hooks; the pilot skips it until it wakes.
+            _hunterPilot.Arm(gameData, hunterTuning, Intensity, Vector3.zero);
         }
 
         void SpawnTrackLocally(int trackSeed)
@@ -329,6 +411,7 @@ namespace CosmicShore.Gameplay
         {
             base.OnTurnEndedCustom();
             if (!IsServer || _matchEnded) return;
+            _hunterPilot.Disarm();
 
             // Domain-aggregated, like SkimRace: the first active domain whose summed crystals
             // reach the target wins together. The hunters are Blue - never an active domain -
@@ -433,14 +516,22 @@ namespace CosmicShore.Gameplay
                 stat.CrystalsCollected = crystalsCollected[i];
             }
 
-            gameData.WinnerName = winnerName.ToString();
-            gameData.WinnerDomain = (Domains)winnerDomain;
             _outcome = (FrictionOutcome)outcome;
             _reachedTarget = _outcome == FrictionOutcome.TargetReached;
 
             gameData.SortRoundStats(UseGolfRules);
             gameData.CalculateDomainStats(UseGolfRules);
+
+            // SetResults BEFORE the winner is written, never after. SetResults reads an empty
+            // WinnerName / a Blue WinnerDomain as "the mode never set it" and fills both from
+            // Results[0] - but on a run the clock (or the hunters) ended, Blue/"" IS the answer:
+            // nobody reached the crystal target. Written the other way round, whoever led at the
+            // buzzer was crowned, so a Squirrel holding one crystal when time ran out won the
+            // match (VICTORY reveal, scoreboard banner, analytics "won"). The timer is a way to
+            // LOSE, not a way to win; only the crystal target wins.
             gameData.SetResults(rule.BuildResults(gameData));
+            gameData.WinnerName = winnerName.ToString();
+            gameData.WinnerDomain = (Domains)winnerDomain;
 
             TryAwardRhinoUnlock();
 
