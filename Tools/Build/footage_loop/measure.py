@@ -160,6 +160,11 @@ def subject(rgb):
     solid = (box(g, 1) > max(0.32, float(np.median(g)) + 0.18)) & (detail > 0.03)
     mask = mask | solid
     area, cen = largest_blob(mask)
+    # one subject, not confetti: weight the biggest blob by its share of everything that stands out, so a frame full
+    # of bright trail shards does not read as "a big subject" (Gbox E009, 2026-12-09)
+    total = float(mask.mean())
+    if total > 0:
+        area = area * (area / total)
     big = np.kron(mask, np.ones((math.ceil(H / SAL_H), math.ceil(W / SAL_W)), bool))[:H, :W] \
         if rgb.shape[:2] == (H, W) else None
     contrast = 0.0
