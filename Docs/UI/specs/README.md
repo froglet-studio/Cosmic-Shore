@@ -35,3 +35,4 @@ draft's `?`.
 | [rev121-c-whats-new](rev121-c-whats-new.md) | Rev 121 C, the What's new window | built, in PR |
 | [toybox-rev145h](toybox-rev145h.md) | Rev 145 H, the Toy Box and its Configure window | built, in PR |
 | [friends-rev172a](friends-rev172a.md) | Rev 172 A, the Friends drawer, row verbs and profile card | built, in PR |
+| [titles-rev186-seen](titles-rev186-seen.md) | Rev 186 Profile and Seen, the title card in your profile, Friends and faction | draft |
