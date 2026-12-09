@@ -44,6 +44,7 @@ printf '%s\n' "$HERE/UnityMath.cs" "$HERE/Platform.cs" "$HERE/Driver.cs" "$OUT/G
   "$A/Data/Enums/PrismKind.cs" \
   "$A/Controller/Arcade/Racing/RaceCourseGeometry.cs" \
   "$A/Controller/Arcade/Racing/RaceCourseSource.cs" \
+  "$A/Controller/Arcade/Racing/RaceStartGrid.cs" \
   "$A/Controller/Arcade/Switchback/SwitchbackCourse.cs" \
   "$A/Controller/Arcade/Switchback/SwitchbackCourseSource.cs" \
   "$A/Controller/Arcade/Headlong/HeadlongCircuit.cs" \
