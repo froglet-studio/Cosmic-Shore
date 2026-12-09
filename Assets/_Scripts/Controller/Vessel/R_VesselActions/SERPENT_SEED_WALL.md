@@ -224,7 +224,7 @@ and which loose prisms each sweep recruits.
 4. Collect an omni crystal with two cloak walls: a beam to each seed, then a shield ripple; the
    shielded diamonds point tip to tip with a visible gap, and the seed's spikes touch nothing.
 5. Raise Mass to 10, place a wall: bricks and spacing are twice the size.
-6. Cloak to place a wall, raise Mass to 5, then collect any crystal: nothing twists, and EVERY square hole
+6. Cloak to place a wall and raise Mass to 5 (no crystal needed since 2026-10-29): nothing twists, and EVERY square hole
    gets a red danger panel of the same size, tilted to match the diamonds around it, with an even
    crack between the panel and each shielded brick.
 7. The HUD row shows the Seed Wall placeholder icon in the Mass slot.

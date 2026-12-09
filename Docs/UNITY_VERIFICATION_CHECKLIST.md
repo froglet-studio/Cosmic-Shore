@@ -4095,7 +4095,7 @@ clip-audit and card-art harnesses. Affects: Garrett's Serpent (the prefab's skim
 1. FrogletTools > Vessels > Audits > Audit Vessel Skimmers: the Serpent reads `FarFieldSkimmer: 'VacuumSkimmer' OK`.
 2. Freestyle, Serpent, fly through elemental crystals: each is taken and its element bar rises. Fly into an omni
    crystal: it is taken (the crystal blast plays).
-3. Lay a cloak wall, then take any crystal: the wall re-shields (the beams from the crystal to its seed) - the kit's
+3. Lay a cloak wall, then take any crystal (an OMNI crystal since 2026-12-09: elemental ones no longer shield): the wall re-shields (the beams from the crystal to its seed) - the kit's
    own chain, which the skimmer now hands on to the hull.
 4. Watch for a crystal taken from too far away (the sphere is 25 u) or a camera nudge near prisms the Serpent did not
    have before (a skimmer's skim feel); report either.
