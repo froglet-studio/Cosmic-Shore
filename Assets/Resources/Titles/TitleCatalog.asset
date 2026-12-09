@@ -1,0 +1,397 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b5ee1c81aa54e3da43f7e3d7ed1ad43, type: 3}
+  m_Name: TitleCatalog
+  m_EditorClassIdentifier: 
+  families:
+  - Family: 0
+    Name: "Victory"
+    Theme: "Crown"
+  - Family: 1
+    Name: "Flight"
+    Theme: "Slipstream"
+  - Family: 2
+    Name: "Combat"
+    Theme: "Lance"
+  - Family: 3
+    Name: "Builder"
+    Theme: "Lattice"
+  - Family: 4
+    Name: "Collector"
+    Theme: "Facet"
+  - Family: 5
+    Name: "Spirit"
+    Theme: "Lantern"
+  matchTitles:
+  - Key: mvp
+    Family: 0
+    Stat: 1
+    Floor: 0
+    Name: "MVP"
+    How: "First place. In a team game, the best score on the winning team"
+    FloorWords: "Finish first"
+    Reason: "First place"
+  - Key: photo
+    Family: 0
+    Stat: 2
+    Floor: 0.02
+    Name: "Photo Finish"
+    How: "Second place, within 2% of the winner"
+    FloorWords: "Within 2% of the winner's score or time"
+    Reason: "Second, within 2% of the winner"
+  - Key: drifter
+    Family: 1
+    Stat: 20
+    Floor: 3
+    Name: "Long Drifter"
+    How: "The longest single drift of the match"
+    FloorWords: "A drift of 3 s or more"
+    Reason: "A {value} s drift"
+  - Key: burner
+    Family: 1
+    Stat: 21
+    Floor: 4
+    Name: "Afterburner"
+    How: "The longest unbroken boost"
+    FloorWords: "A boost held 4 s or more"
+    Reason: "A {value} s boost"
+  - Key: shave
+    Family: 1
+    Stat: 22
+    Floor: 3
+    Name: "Close Shave"
+    How: "The most skims past other vessels"
+    FloorWords: "3 skims or more"
+    Reason: "{value} skims"
+  - Key: needle
+    Family: 1
+    Stat: 23
+    Floor: 3
+    Name: "Needle Threader"
+    How: "The most switches threaded"
+    FloorWords: "3 switches or more"
+    Reason: "{value} switches threaded"
+  - Key: clean
+    Family: 1
+    Stat: 24
+    Floor: 10
+    Name: "Clean Line"
+    How: "The longest run without a scrape"
+    FloorWords: "A clean run of 10 or more"
+    Reason: "{value} clean in a row"
+  - Key: jouster
+    Family: 2
+    Stat: 25
+    Floor: 2
+    Name: "Jouster"
+    How: "The most jousts won"
+    FloorWords: "2 jousts or more"
+    Reason: "{value} jousts won"
+  - Key: sharp
+    Family: 2
+    Stat: 26
+    Floor: 5
+    Name: "Sharpshooter"
+    How: "The most shots and missiles that hit"
+    FloorWords: "5 hits or more"
+    Reason: "{value} hits landed"
+  - Key: petal
+    Family: 2
+    Stat: 27
+    Floor: 1
+    Name: "Petal Taker"
+    How: "The most petals taken from other pilots"
+    FloorWords: "1 petal or more"
+    Reason: "{value} petals taken"
+  - Key: wrecker
+    Family: 2
+    Stat: 28
+    Floor: 10
+    Name: "Wrecker"
+    How: "The most rival prisms destroyed"
+    FloorWords: "10 rival prisms or more"
+    Reason: "{value} rival prisms destroyed"
+  - Key: hunter
+    Family: 2
+    Stat: 29
+    Floor: 3
+    Name: "Lifeform Hunter"
+    How: "The most lifeforms taken down"
+    FloorWords: "3 lifeforms or more"
+    Reason: "{value} lifeforms taken down"
+  - Key: fuse
+    Family: 2
+    Stat: 30
+    Floor: 1
+    Name: "Fuse Breaker"
+    How: "The most fuses beaten"
+    FloorWords: "1 fuse or more"
+    Reason: "{value} fuses beaten"
+  - Key: architect
+    Family: 3
+    Stat: 31
+    Floor: 0
+    Name: "Architect"
+    How: "The most volume built"
+    FloorWords: "The most volume built, any amount"
+    Reason: "{value} volume built"
+  - Key: thief
+    Family: 3
+    Stat: 32
+    Floor: 5
+    Name: "Prism Thief"
+    How: "The most prisms stolen"
+    FloorWords: "5 prisms or more"
+    Reason: "{value} prisms stolen"
+  - Key: mender
+    Family: 3
+    Stat: 33
+    Floor: 0
+    Name: "Mender"
+    How: "The most volume restored"
+    FloorWords: "Any volume restored"
+    Reason: "{value} volume restored"
+  - Key: goal
+    Family: 3
+    Stat: 34
+    Floor: 1
+    Name: "Goal Getter"
+    How: "The most goals scored"
+    FloorWords: "1 goal or more"
+    Reason: "{value} goals"
+  - Key: magpie
+    Family: 4
+    Stat: 35
+    Floor: 3
+    Name: "Crystal Magpie"
+    How: "The most crystals collected"
+    FloorWords: "3 crystals or more"
+    Reason: "{value} crystals"
+  - Key: omni
+    Family: 4
+    Stat: 36
+    Floor: 1
+    Name: "Omni Seeker"
+    How: "The most omni crystals collected"
+    FloorWords: "1 omni crystal or more"
+    Reason: "{value} omni crystals"
+  - Key: keeper
+    Family: 4
+    Stat: 37
+    Floor: 3
+    Name: "Element Keeper"
+    How: "The most elemental crystals collected"
+    FloorWords: "3 elemental crystals or more"
+    Reason: "{value} elemental crystals"
+  - Key: scenic
+    Family: 5
+    Stat: 3
+    Floor: 0
+    Name: "Scenic Route"
+    How: "Last place, and still finished"
+    FloorWords: "Last place and still finished"
+    Reason: "Last, and still finished"
+  - Key: neverquit
+    Family: 5
+    Stat: 4
+    Floor: 0
+    Name: "Never Quit"
+    How: "Furthest behind at the half, and still flew to the end"
+    FloorWords: "Furthest behind at the half, still flying at the end"
+    Reason: "{value} behind at the half, flew to the end"
+  - Key: wingman
+    Family: 5
+    Stat: 5
+    Floor: 0
+    Name: "Wingman"
+    How: "On the winning team, with no other title"
+    FloorWords: "On the winning team with no other title"
+    Reason: "On the winning team"
+  - Key: busy
+    Family: 5
+    Stat: 38
+    Floor: 0
+    Name: "Busy Hands"
+    How: "The most time with an ability held"
+    FloorWords: "The most time with an ability held, any amount"
+    Reason: "{value} s with an ability held"
+  - Key: first
+    Family: 5
+    Stat: 6
+    Floor: 0
+    Name: "First Flight"
+    How: "Your first match of this game"
+    FloorWords: "Your first match of this game"
+    Reason: "First match of this game"
+  ladders:
+  - Key: joust
+    Family: 2
+    Source: 1
+    PerVessel: 0
+    Steps:
+    - Name: "Joust Squire"
+      At: 50
+      Rarity: 0
+    - Name: "Skilled Jouster"
+      At: 250
+      Rarity: 1
+    - Name: "Expert Jouster"
+      At: 500
+      Rarity: 2
+    - Name: "Master Squirrel Jouster"
+      At: 1000
+      Rarity: 3
+    Counts: "Jousts won in a Squirrel"
+    Short: "Jousts"
+  - Key: mvps
+    Family: 0
+    Source: 2
+    PerVessel: 0
+    Steps:
+    - Name: "Contender"
+      At: 10
+      Rarity: 0
+    - Name: "Champion"
+      At: 50
+      Rarity: 1
+    - Name: "Captain of the Shore"
+      At: 100
+      Rarity: 2
+    - Name: "Legend of the Shore"
+      At: 500
+      Rarity: 3
+    Counts: "MVP titles earned"
+    Short: "MVPs"
+  - Key: drift
+    Family: 1
+    Source: 3
+    PerVessel: 0
+    Steps:
+    - Name: "Drifter"
+      At: 10
+      Rarity: 0
+    - Name: "Slipstreamer"
+      At: 50
+      Rarity: 1
+    - Name: "Drift Lord"
+      At: 100
+      Rarity: 2
+    - Name: "Drift Sovereign"
+      At: 250
+      Rarity: 3
+    Counts: "Long Drifter titles earned"
+    Short: "Long drifts"
+  - Key: hull
+    Family: 1
+    Source: 4
+    PerVessel: 1
+    Steps:
+    - Name: "{vessel} Pilot"
+      At: 25
+      Rarity: 0
+    - Name: "{vessel} Veteran"
+      At: 100
+      Rarity: 1
+    - Name: "{vessel} Ace"
+      At: 250
+      Rarity: 2
+    - Name: "{vessel} Master"
+      At: 500
+      Rarity: 3
+    Counts: "Matches flown in one vessel (each vessel has its own ladder)"
+    Short: "Matches"
+  - Key: prisms
+    Family: 2
+    Source: 5
+    PerVessel: 0
+    Steps:
+    - Name: "Prism Breaker"
+      At: 1000
+      Rarity: 0
+    - Name: "Shatterer"
+      At: 10000
+      Rarity: 1
+    - Name: "Glass Storm"
+      At: 50000
+      Rarity: 2
+    - Name: "Prism Reaper"
+      At: 100000
+      Rarity: 3
+    Counts: "Prisms damaged, every vessel"
+    Short: "Prisms broken"
+  - Key: steal
+    Family: 3
+    Source: 6
+    PerVessel: 0
+    Steps:
+    - Name: "Pickpocket"
+      At: 100
+      Rarity: 0
+    - Name: "Prism Bandit"
+      At: 1000
+      Rarity: 1
+    - Name: "Cat Burglar"
+      At: 5000
+      Rarity: 2
+    - Name: "Master Thief"
+      At: 10000
+      Rarity: 3
+    Counts: "Prisms stolen in a Squirrel"
+    Short: "Prisms stolen"
+  - Key: crystals
+    Family: 4
+    Source: 7
+    PerVessel: 0
+    Steps:
+    - Name: "Collector"
+      At: 500
+      Rarity: 0
+    - Name: "Hoarder"
+      At: 5000
+      Rarity: 1
+    - Name: "Crystal Baron"
+      At: 25000
+      Rarity: 2
+    - Name: "Crystal Sovereign"
+      At: 100000
+      Rarity: 3
+    Counts: "Crystals earned, lifetime"
+    Short: "Crystals"
+  - Key: hours
+    Family: 5
+    Source: 8
+    PerVessel: 0
+    Steps:
+    - Name: "Cadet"
+      At: 10
+      Rarity: 0
+    - Name: "Long Hauler"
+      At: 50
+      Rarity: 1
+    - Name: "Deep Sea Voyager"
+      At: 200
+      Rarity: 2
+    - Name: "Tide Elder"
+      At: 500
+      Rarity: 3
+    Counts: "Hours flown, menu flight included"
+    Short: "Hours"
+  rareAt: 10
+  epicAt: 50
+  streakLength: 10
+  streakOmni: 5
+  rarityNames:
+  - "Common"
+  - "Rare"
+  - "Epic"
+  - "Legendary"
+  unbrokenName: "Unbroken {title}"

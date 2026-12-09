@@ -62,7 +62,17 @@ S = dict(
     record=C.script("ProfileRecordWindow"), studio=C.script("AudioStudioPanel"), picker=C.script("FavouritePilotPicker"),
     nowplaying=C.script("NowPlayingCard"), cbp=C.script("ControllerButtonPress"),
     tab=K.kit_script("KitTextTab"), colours=C.script("ProfileColorSetsPanel"),
+    customise=C.script("ProfileCustomisePanel"), title_row=C.script("ProfileTitleRowView"),
+    title_card=C.script("TitleCardView"), title_line=C.script("TitleLineView"), title_badge=C.script("TitleBadgeView"),
 )
+# The title foundation's card style (Docs/Titles/UNITY_API.md): every title component on the Customize page reads it.
+TITLE_STYLE = "Assets/Resources/Titles/TitleCardStyle.asset"
+
+
+def title_comp(node, kind, extra=""):
+    """The title foundation's TitleCardView / TitleLineView / TitleBadgeView on a node, wired to the card style."""
+    node.add(kind, 114, lambda ctx, go: mono(go, S[kind], f"  style: {asset_ref(TITLE_STYLE)}\n" + extra))
+    return node
 # Rev 10 (section 56): the pilot record window's data.
 VESSEL_LIST = "Assets/_SO_Assets/Classes/SO_Classlist_Classes.asset"   # the Hangar's roster (HangarScreen.ShipList)
 # The painted pilots' close-ups: the favourite pilot's portrait and the picker's tiles (the crew, 2026-11-29).
@@ -334,6 +344,8 @@ def build_view():
     build_record(root)
     # Rev 51 A (section 123): the Colour sets page, a layer over the record that the header's two tabs switch to.
     build_colour_sets(root)
+    # Rev 186 Custom (section 268.11): the Customize page, the third tab - the title card and its picks.
+    build_customise(root)
 
     head = root.child(N("Header", "Header", TL(40, 96, 900, 64)))
     head.add("cg", 225, canvas_group(True)).add("in", 114, M.entrance("Rise", distance=10))
@@ -446,13 +458,14 @@ ROW_SCRIPT = C.script("ColorSetRowView")
 
 
 def build_tabs(root):
-    tabs = root.child(N("Tabs", "Tabs", TL(TAB_X, TAB_Y, 640, 44)))
+    tabs = root.child(N("Tabs", "Tabs", TL(TAB_X, TAB_Y, 900, 44)))
     tabs.add("cg", 225, canvas_group(True)).add("in", 114, M.entrance("Rise", distance=10))
     # LB / RB step between the tabs (ProfileColorSetsPanel reads the shoulders); the keycaps say so, as on the board.
     kw, kh = K.label_width("LB", "Label") + 24, K.line_height("Label") + 8
     tabs.children.append(Inst("TabsLB", "KitKeycap", "KeycapLB", TL(0, (44 - kh) // 2, kw, kh), [("Label#tmp", "m_text", "LB", None)]))
     x = kw + 24
-    for key, caption, selected in (("RecordTab", "Record", True), ("ColourSetsTab", "Colour sets", False)):
+    for key, caption, selected in (("RecordTab", "Record", True), ("ColourSetsTab", "Colour sets", False),
+                                   ("CustomiseTab", "Customize", False)):
         w = K.label_width(caption.upper(), "Button")
         text_tab(tabs, f"Tabs/{key}", key, caption.upper(), "Button", TL(x, 0, w, 44), selected)
         x += w + 36
@@ -758,6 +771,8 @@ def colour_sets_body(ctx):
     words = "".join(f"  {name}: {v}\n" for name, v in COLOUR_WORDS)
     return (f"  recordTab: {ref(ctx.c('Tabs/RecordTab', 'tab'))}\n"
             f"  colourSetsTab: {ref(ctx.c('Tabs/ColourSetsTab', 'tab'))}\n"
+            f"  customiseTab: {ref(ctx.c('Tabs/CustomiseTab', 'tab'))}\n"
+            f"  customise: {ref(ctx.c('Customise', 'customise'))}\n"
             f"  record: {ref(ctx.c('Record', 'record'))}\n"
             f"  group: {ref(ctx.c(k0, 'cg'))}\n"
             f"  pilotCard: {ref(ctx.c('Pilot', 'cg'))}\n"
@@ -792,6 +807,177 @@ def colour_sets_body(ctx):
             f"  menuSelection: {ref(ctx.c(f'{kt}/Menus/Selection', 'img'))}\n"
             f"  menuCta: {ref(ctx.c(f'{kt}/Menus/Cta', 'img'))}\n"
             f"  menuPurchase: {ref(ctx.c(f'{kt}/Menus/Purchase', 'img'))}\n" + words)
+
+
+# --------------------------------------------------------------------------------------------
+# Rev 186 Custom (Frogma v2, Profile Cards tab; section 268.11): Profile > Customize
+# --------------------------------------------------------------------------------------------
+# The card on the left (the title foundation's TitleCardView, added on CardMount at run time), the five slots it is made
+# of in the middle, the player's earned titles rarest first on the right. The board's x is the Profile's margin (72 on
+# the board, 40 here), so every x below is the board's less 32; y is page-local (the board's less 84, under the nav).
+CU_DX = -32
+CU_CARD = (90 + CU_DX, 260 - 84, 400, 648)
+CU_SLOT_X, CU_SLOT_Y, CU_SLOT_W, CU_SLOT_H, CU_SLOT_PITCH = 580 + CU_DX, 220 - 84, 620, 84, 96
+CU_SLOTS = (("Banner", "Banner title"), ("Badges", "Badges"), ("Theme", "Theme"), ("Pilot", "Pilot, vessel"),
+            ("Trackers", "Trackers"))
+CU_LIST_X, CU_LIST_W, CU_ROW_H = 1300 + CU_DX, 548, 64
+CU_FILTERS = ("All", "Common", "Rare", "Epic", "Legendary")
+CU_VALUE_X = 160                     # the slots' value column (the board's label column is 120 + 18 + 20 padding)
+CU_BADGE = 52
+CU_TRACKER_W, CU_TRACKER_GAP = 112, 8   # three chips end before CHANGE (asserted in build_slot)
+# Unity writes a non-ASCII string double-quoted with its escape: the middle dot is \u00B7 in the YAML.
+CU_DOT = '\\u00B7'
+CU_WORDS = (("pilotTemplate", f'"{{pilot}}  {CU_DOT}  {{vessel}}"'), ("subTemplate", f'"{{earned}} of {{total}} earned  {CU_DOT}  {{hint}}"'),
+            ("filterTemplate", "'{name} {count}'"), ("lifetimeWord", "Lifetime"), ("matchWord", "Match title"),
+            ("rarityLineTemplate", f'"{{rarity}}  {CU_DOT}  {{kind}}"'), ("onCardNote", "On the card"))
+CU_HINTS = ("press one to set it as the banner", "press one to add or take off a badge", "press one to wear its theme", "",
+            "press one to add or take off a tracker")
+CU_RARITIES = ("Common", "Rare", "Epic", "Legendary")
+
+
+def build_customise(root):
+    k0 = "Customise"
+    pg = root.child(N(k0, "Customise", R((0, 0), (1, 1), (0, -42), (0, -84))))
+    pg.add("cg", 225, canvas_group(False))
+    x, y, w, h = CU_CARD
+    mount = pg.child(N(f"{k0}/CardMount", "CardMount", TL(x, y, w, h)))
+    mount.add("in", 114, M.entrance("Rise"))
+    title_comp(mount, "title_card")
+    label(pg.child(N(f"{k0}/Seen", "Seen", TL(x, y + h + 18, 900, 18))), "This is what Friends, your faction and the match intro see",
+          "Label", "NeutralLightest")
+    for i, (key, caption) in enumerate(CU_SLOTS):
+        build_slot(pg, f"{k0}/Slot{key}", key, caption, TL(CU_SLOT_X, CU_SLOT_Y + i * CU_SLOT_PITCH, CU_SLOT_W, CU_SLOT_H))
+    hint_y = CU_SLOT_Y + len(CU_SLOTS) * CU_SLOT_PITCH + 12
+    label(pg.child(N(f"{k0}/TrackersHint", "TrackersHint", TL(CU_SLOT_X, hint_y, CU_SLOT_W, 44))),
+          "Three numbers at the foot of the card, picked from your titles: jousts won, MVPs, best streak, any ladder's count.",
+          "BodySmall", "NeutralLightest", valign="top", wrap=True)
+    rw, rh = K.button_size("RESET")
+    sw = max(260, K.button_size("SAVE")[0])
+    by = 960 - 84
+    pg.children.append(kit_button("CustomiseReset", "ResetButton", "Default", "RESET", TL(CU_SLOT_X, by, rw, rh), opaque=False))
+    pg.children.append(kit_button("CustomiseSave", "SaveButton", "Cta", "SAVE", TL(CU_SLOT_X + rw + 16, by, sw, rh)))
+    build_titles(pg)
+    pg.add("customise", 114, lambda ctx, go: mono(go, S["customise"], customise_body(ctx)))
+
+
+def build_slot(pg, k, key, caption, r):
+    """One slot: a KitTile with its word, its value and CHANGE on the right."""
+    t = pg.child(N(k, f"Slot{key}", r))
+    tile_nodes(t, k, 10)
+    label(t.child(N(f"{k}/Label", "Label", TL(20, (CU_SLOT_H - 18) // 2, 130, 18))), caption, "Label", "NeutralLightest")
+    label(t.child(N(f"{k}/Change", "Change", TR(20, (CU_SLOT_H - 18) // 2, 100, 18))), "Change", "Label", "NeutralLightest",
+          align="right")
+    vw = CU_SLOT_W - CU_VALUE_X - 130
+    if key == "Banner":
+        title_comp(t.child(N(f"{k}/Line", "Line", TL(CU_VALUE_X, 18, vw, 48))), "title_line", "  alignment: 513\n")
+    elif key == "Badges":
+        # The foundation's TitleBadgeView, square, as the board's 52 px badges (added at run time).
+        for b in range(3):
+            title_comp(t.child(N(f"{k}/Badge{b}", f"Badge{b}", TL(CU_VALUE_X + b * (CU_BADGE + 18), (CU_SLOT_H - CU_BADGE) // 2,
+                                                                   CU_BADGE, CU_BADGE))), "title_badge")
+    elif key in ("Pilot", "Theme"):
+        label(t.child(N(f"{k}/Value", "Value", TL(CU_VALUE_X, (CU_SLOT_H - 28) // 2, vw, 28))), "", "Body", "TextLight")
+    else:
+        change_x = CU_SLOT_W - 20 - K.label_width("CHANGE", "Label")
+        assert CU_VALUE_X + 3 * CU_TRACKER_W + 2 * CU_TRACKER_GAP + 12 <= change_x, "the tracker chips run into CHANGE"
+        for i in range(3):
+            ck = f"{k}/Chip{i}"
+            chip = t.child(N(ck, f"Chip{i}", TL(CU_VALUE_X + i * (CU_TRACKER_W + CU_TRACKER_GAP), 12, CU_TRACKER_W, 60)))
+            frame(chip, f"{ck}/Frame", 10, "SurfaceBlack", "SurfaceDark", fill_alpha=0.6)
+            label(chip.child(N(f"{ck}/Label", "Label", TL(10, 8, CU_TRACKER_W - 20, 16))), "", "Label", "NeutralLightest")
+            label(chip.child(N(f"{ck}/Value", "Value", TL(10, 26, CU_TRACKER_W - 20, 28))), "", "Data", "TextLight")
+    t.add("tile", 114, A.tile_body(c(f"{k}/FocusRing", "img"), c(f"{k}/Frame/Fill", "img"), c(f"{k}/Frame/Border", "img"), 10))
+    t.add("audio", 114, A.menu_audio(11))
+    return t
+
+
+def build_titles(pg):
+    """Your titles: the heading, the line under it, the rarity filters and the scrolling list (a template row)."""
+    k = "Customise/Titles"
+    top = 220 - 84
+    lst = pg.child(N(k, "Titles", TL(CU_LIST_X, top, CU_LIST_W, 1000 - 84 - top + 40)))
+    label(lst.child(N(f"{k}/Heading", "Heading", TL(0, 0, 400, 20))), "Your titles", "Label", "TextLight")
+    label(lst.child(N(f"{k}/Sub", "Sub", TL(0, 26, CU_LIST_W, 20))), "", "BodySmall", "NeutralLightest")
+    x = 0
+    for key in CU_FILTERS:
+        w = K.label_width(f"{key} 99".upper(), "Label") + 16
+        text_tab(lst, f"{k}/Filter{key}", f"Filter{key}", key.upper(), "Label", TL(x, 58, w, 36), selected=key == "All")
+        x += w + 8
+    assert x <= CU_LIST_W + 8, f"the rarity filters ({x}) overrun the list ({CU_LIST_W})"
+    sv = lst.child(N(f"{k}/Scroll", "Scroll", TL(0, 108, CU_LIST_W, 1000 - 84 - top - 108 + 40)))
+    sv.add("scroll", 114, A.scroll_rect(f"{k}/Scroll/Viewport/Content", f"{k}/Scroll/Viewport", 30))
+    vp = sv.child(N(f"{k}/Scroll/Viewport", "Viewport", STRETCH))
+    vp.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image((1.0, 1.0, 1.0, 0.0), raycast=True)).add("mask", 114, A.rect_mask())
+    content = vp.child(N(f"{k}/Scroll/Viewport/Content", "Content", R((0, 1), (1, 1), (0, 0), (0, 0), (0.5, 1))))
+    content.add("vlg", 114, K.hv_layout(True, (0, 0, 4, 12), 8, 0, (1, 1), (1, 0))).add("csf", 114, K.fitter(0, 2))
+    build_title_row(content, f"{k}/Scroll/Viewport/Content/Row")
+
+
+def pip_nodes(parent, k, i, size=8):
+    """A rarity pip: the diamond outline always, a filled diamond over it while lit."""
+    x = i * (size + 4)
+    p = parent.child(N(f"{k}/Pip{i}", f"Pip{i}", TL(x, 0, size, size)))
+    image_node(p, f"{k}/Pip{i}/Line", "Line", STRETCH, "NeutralLightest", K.kit_sprite("kit_diamond_line"), preserve=True)
+    lit = p.child(N(f"{k}/Pip{i}/Lit", "Lit", centred(R((0.5, 0.5), None, (0, 0), (size * 0.62, size * 0.62))), active=False))
+    lit.rot = 45
+    lit.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("TextLight"))).add("th", 114, H.themed("TextLight"))
+
+
+def build_title_row(content, k):
+    """The template row, inactive: ProfileCustomisePanel clones it once per earned title."""
+    w = CU_LIST_W - 8
+    row = content.child(N(k, "RowTemplate", R((0, 1), None, (0, 0), (w, CU_ROW_H), (0, 1)), active=False))
+    row.add("le", 114, le(ph=CU_ROW_H))
+    tile_nodes(row, k, 10)
+    title_comp(row.child(N(f"{k}/Badge", "Badge", TL(12, (CU_ROW_H - 44) // 2, 44, 44))), "title_badge")
+    tx = 12 + 44 + 14
+    title_comp(row.child(N(f"{k}/Line", "Line", TL(tx, 8, w - tx - 160, 30))), "title_line", "  alignment: 513\n")
+    pips = row.child(N(f"{k}/Pips", "Pips", TL(tx, 44, 44, 8)))
+    for i in range(4):
+        pip_nodes(pips, f"{k}/Pips", i)
+    label(row.child(N(f"{k}/Rarity", "Rarity", TL(tx + 52, 40, w - tx - 212, 16))), "", "Label", "NeutralLightest")
+    label(row.child(N(f"{k}/Note", "Note", TR(16, (CU_ROW_H - 20) // 2, 150, 20), active=False)), "", "BodySmall", "TextLight",
+          align="right")
+    row.add("tile", 114, A.tile_body(c(f"{k}/FocusRing", "img"), c(f"{k}/Frame/Fill", "img"), c(f"{k}/Frame/Border", "img"), 10))
+    row.add("audio", 114, A.menu_audio(11))
+    row.add("scroll", 114, lambda ctx, go: mono(go, SCROLL_INTO, "  target: {fileID: 0}\n  margin: 12\n"))
+    row.add("row", 114, lambda ctx, go: mono(go, S["title_row"],
+            f"  tile: {ref(ctx.c(k, 'tile'))}\n  lineMount: {ref(ctx.rt(f'{k}/Line'))}\n"
+            f"  badgeMount: {ref(ctx.rt(f'{k}/Badge'))}\n"
+            f"  rarityText: {ref(ctx.c(f'{k}/Rarity', 'tmp'))}\n"
+            "  pipsLit:\n" + "".join(f"  - {ref(ctx.go(f'{k}/Pips/Pip{i}/Lit'))}\n" for i in range(4))
+            + f"  noteText: {ref(ctx.c(f'{k}/Note', 'tmp'))}\n"))
+
+
+def customise_body(ctx):
+    k0, kl = "Customise", "Customise/Titles"
+    ck = f"{kl}/Scroll/Viewport/Content"
+    seq = lambda name, ids: f"  {name}:\n" + "".join(f"  - {ref(x)}\n" for x in ids)
+    words = lambda name, ws: f"  {name}:\n" + "".join(f"  - {w}\n" if w else "  - \n" for w in ws)
+    tr = f"{k0}/SlotTrackers"
+    return (f"  group: {ref(ctx.c(k0, 'cg'))}\n"
+            f"  cardMount: {ref(ctx.rt(f'{k0}/CardMount'))}\n"
+            + seq("slots", [ctx.c(f"{k0}/Slot{key}", "tile") for key, _ in CU_SLOTS])
+            + f"  bannerLine: {ref(ctx.rt(f'{k0}/SlotBanner/Line'))}\n"
+            + seq("badgeLines", [ctx.rt(f"{k0}/SlotBadges/Badge{b}") for b in range(3)])
+            + f"  themeText: {ref(ctx.c(f'{k0}/SlotTheme/Value', 'tmp'))}\n"
+            f"  pilotText: {ref(ctx.c(f'{k0}/SlotPilot/Value', 'tmp'))}\n"
+            f"  vessels: {asset_ref(VESSEL_LIST)}\n"
+            + seq("trackerChips", [ctx.go(f"{tr}/Chip{i}") for i in range(3)])
+            + seq("trackerLabels", [ctx.c(f"{tr}/Chip{i}/Label", "tmp") for i in range(3)])
+            + seq("trackerValues", [ctx.c(f"{tr}/Chip{i}/Value", "tmp") for i in range(3)])
+            + f"  resetButton: {ref(ctx.iref('CustomiseReset', 'root#button'))}\n"
+            f"  saveButton: {ref(ctx.iref('CustomiseSave', 'root#button'))}\n"
+            f"  subText: {ref(ctx.c(f'{kl}/Sub', 'tmp'))}\n"
+            + words("slotHints", CU_HINTS)
+            + seq("filters", [ctx.c(f"{kl}/Filter{key}", "tab") for key in CU_FILTERS])
+            + seq("filterLabels", [ctx.c(f"{kl}/Filter{key}/Label", "tmp") for key in CU_FILTERS])
+            + words("filterNames", CU_FILTERS)
+            + f"  scroll: {ref(ctx.c(f'{kl}/Scroll', 'scroll'))}\n"
+            f"  content: {ref(ctx.rt(ck))}\n"
+            f"  rowTemplate: {ref(ctx.c(f'{ck}/Row', 'row'))}\n"
+            + words("rarityNames", CU_RARITIES)
+            + "".join(f"  {name}: {v}\n" for name, v in CU_WORDS))
 
 
 # --------------------------------------------------------------------------------------------
