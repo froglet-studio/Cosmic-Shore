@@ -30098,6 +30098,17 @@ trail regular, 4 own hits in a whole flight, all old trail). Not run: the EditMo
 - [ ] Any hull that shoots or breaks a lot of prisms (Sparrow, Rhino): after a few minutes, new trail prisms are the hull's normal size and bloom in from zero.
 - [ ] Toybox, Squirrel (2026-12-05 follow-up, `PrismFactory.ClearPriorLifeKind`): drift a lot (shielded drift lines), break some of them, then fly straight. No shielded prisms turn up in the straight trail.
 
+## Thresher Mass Mode: the ball trail in the slingshot boost (2026-12-09, claude/fervent-pascal-o28ftt)
+
+From Caleb's Thresher fly test (`Docs/Manta/POLISH.md`). `ThresherBallTrail` lays one tile per spacing along the ball's
+whole path and points each from the one before; mass laid just before a plant stays fresh to the chain through the
+spin. Verified: `unity_refcompile`. Not run: the EditMode tests, Unity.
+- [ ] EditMode `TrailFlyTestFixesTests`: all pass.
+- [ ] Toybox, Thresher in Mass Mode: sling with the boost several times. The ball trail's tiles stay in line along the
+  ribbon, in the boost and out of it, with even spacing.
+- [ ] Plant quickly at the end of a Mass trail (the fast trigger order) and sling: no shielded tiles at the sling point.
+- [ ] Sweep the chain over your own older Mass trail: it is still shielded (the kit's own-mass rule is unchanged).
+
 ## Ark Race play test 7: strikes on an Ark (2026-12-07, claude/project-thread-0mk0xk)
 
 Not run in Unity. Reference compile (`Tools/Build/unity_refcompile`): no error in the changed files.

@@ -357,6 +357,22 @@ Tests: `TrailFlyTestFixesTests`. Not verified in Unity: fly each of the four aga
   the moment the packing starts, with the LT state visible (or a note of whether LT was touched in that life), and
   whether AI Dolphins were in the cell, since the AI drifts on a loop.
 
+**Thresher fly test (Caleb, 2026-12-09).** The trail pen is off and on as it should be while both triggers are held. Two
+findings in Mass Mode:
+- **Tiles out of line in the slingshot boost.** A boosted frame moves the ball twice: the chain step (its swing), then the
+  boost carrying the whole rig along the launch (`CarryRig`). Each tile took its own segment's direction, so neighbours
+  came out at unrelated yaws, and tiles were spread evenly over a frame's segment instead of one per spacing.
+  **Fixed:** `ThresherBallTrail` (now the ball trail's planner) lays a tile every `massTrailSpacing` of the ball's travel
+  at that exact distance, across both segments, and points each tile from the tile before it. A segment that does not
+  start where the last ended (the pen was up) starts a new ribbon.
+- **Shielded tiles at the sling point.** A quick trigger order plants the ball on the end of the trail it just laid;
+  the spin outlasts the 1 s own-trail grace, and the chain, which shields own-domain mass it touches, armoured those
+  tiles. **Fixed:** mass this hull laid in the grace before the plant stays fresh to the ball and chain while the spin
+  lasts and for the grace after (`ThresherBallTrail.FreshAtPlant`). The chain still shields older own mass, and Mass L5
+  still lays the trail shielded.
+
+Tests: `TrailFlyTestFixesTests`. Not verified in Unity: fly the slingshot boost in Mass Mode again.
+
 **Tool: the Trail section of the diagnostics HUD (2026-11-19).** `TrailDiagnostics` publishes, live, for the vessel
 the local player flies:
 - **vessel**

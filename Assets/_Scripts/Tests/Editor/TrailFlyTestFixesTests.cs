@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
 using CosmicShore.Gameplay;
@@ -125,6 +126,93 @@ namespace CosmicShore.Tests
             StringAssert.Contains("HoldTrailPen(TrailPenWanted(LaunchViewUp));", src);
             Assert.AreEqual(2, Regex.Matches(src, @"if \(_massMode && !BothTriggersHeld\) LayBallTrail\(").Count,
                 "both ball-trail lays are gated");
+        }
+
+        // ---- Thresher (2026-12-09): the ball trail's tiles line up along the ribbon in a slingshot boost, and a quick
+        // plant does not armour the tiles the ball just laid.
+
+        static List<(Vector3 pos, Vector3 facing, Vector3 up)> PlanSegments(ThresherBallTrail path, float spacing, params Vector3[] points)
+        {
+            var tiles = new List<(Vector3 pos, Vector3 facing, Vector3 up)>();
+            for (int i = 0; i + 1 < points.Length; i++)
+                path.Plan(points[i], points[i + 1], spacing, 64, Quaternion.identity, points[i + 1] + Vector3.up * 10f, tiles);
+            return tiles;
+        }
+
+        [Test]
+        public void BallTrail_TilesAreSpacedByDistance_AcrossSegments()
+        {
+            // A straight 100 u path cut into uneven segments: one tile every 8 u, wherever the cuts fall.
+            var tiles = PlanSegments(new ThresherBallTrail(), 8f,
+                Vector3.zero, new Vector3(0, 0, 3), new Vector3(0, 0, 21), new Vector3(0, 0, 22), new Vector3(0, 0, 100));
+            Assert.AreEqual(12, tiles.Count);
+            for (int i = 0; i < tiles.Count; i++) Assert.AreEqual(8f * (i + 1), tiles[i].pos.z, Tol, $"tile {i}");
+        }
+
+        [Test]
+        public void BallTrail_EachTileFacesFromTheOneBefore_WhenABoostedFrameHasTwoSegments()
+        {
+            // A boosted frame moves the ball twice at different angles: its swing (+x), then the carry (+z). The old
+            // facing took each segment's own direction, so neighbours alternated 90 degrees apart.
+            var points = new List<Vector3> { Vector3.zero };
+            for (int f = 0; f < 20; f++)
+            {
+                Vector3 p = points[points.Count - 1];
+                points.Add(p + new Vector3(5f, 0f, 0f));
+                points.Add(p + new Vector3(5f, 0f, 5f));
+            }
+            var tiles = PlanSegments(new ThresherBallTrail(), 8f, points.ToArray());
+            Assert.Greater(tiles.Count, 10);
+            for (int i = 1; i < tiles.Count; i++)
+            {
+                Vector3 chord = (tiles[i].pos - tiles[i - 1].pos).normalized;
+                Assert.AreEqual(1f, Vector3.Dot(tiles[i].facing, chord), 1e-3f, $"tile {i} faces from tile {i - 1}");
+                Assert.AreEqual(0f, Vector3.Dot(tiles[i].up, tiles[i].facing), 1e-3f, $"tile {i} up is across it");
+            }
+        }
+
+        [Test]
+        public void BallTrail_ABreakInThePath_StartsANewRibbon()
+        {
+            // The pen was up (both triggers held): the next segment starts 50 u away. Its first tile faces its own
+            // segment, not back across the gap.
+            var path = new ThresherBallTrail();
+            var tiles = PlanSegments(path, 8f, Vector3.zero, new Vector3(0, 0, 20));
+            int before = tiles.Count;
+            path.Plan(new Vector3(50, 0, 20), new Vector3(50, 20, 20), 8f, 64, Quaternion.identity, Vector3.zero, tiles);
+            Assert.Greater(tiles.Count, before);
+            Assert.AreEqual(1f, Vector3.Dot(tiles[before].facing, Vector3.up), 1e-3f);
+            Assert.AreEqual(8f, tiles[before].pos.y, Tol, "a new ribbon owes a full spacing");
+        }
+
+        [Test]
+        public void BallTrail_TheCapDropsTheExcess_NotOwesIt()
+        {
+            var tiles = new List<(Vector3 pos, Vector3 facing, Vector3 up)>();
+            var path = new ThresherBallTrail();
+            path.Plan(Vector3.zero, new Vector3(0, 0, 100), 8f, 3, Quaternion.identity, Vector3.up, tiles);
+            Assert.AreEqual(3, tiles.Count);
+            path.Plan(new Vector3(0, 0, 100), new Vector3(0, 0, 101), 8f, 3, Quaternion.identity, Vector3.up, tiles);
+            Assert.LessOrEqual(tiles.Count, 4, "a hitch never dumps a burst on the next frame: at most one spacing is owed");
+        }
+
+        [Test]
+        public void FreshAtPlant_HoldsMassLaidJustBeforeThePlant_ForTheSpin()
+        {
+            const float grace = 1f, plant = 10f, until = 15f;
+            Assert.IsTrue(ThresherBallTrail.FreshAtPlant(9.5f, plant, until, grace, 14f), "laid 0.5 s before the plant");
+            Assert.IsFalse(ThresherBallTrail.FreshAtPlant(8.5f, plant, until, grace, 14f), "laid 1.5 s before: old mass");
+            Assert.IsFalse(ThresherBallTrail.FreshAtPlant(9.5f, plant, until, grace, 15.5f), "the spin and its grace are over");
+            Assert.IsFalse(ThresherBallTrail.FreshAtPlant(9.5f, -1f, until, grace, 14f), "no plant");
+            Assert.IsFalse(ThresherBallTrail.FreshAtPlant(11f, plant, until, grace, 14f), "laid after the plant: the normal rule");
+        }
+
+        [Test]
+        public void Thresher_BallAndChainUseTheHeldOwnTrailRule()
+        {
+            string src = File.ReadAllText("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/ThresherExecutor.cs");
+            Assert.AreEqual(2, Regex.Matches(src, @"if \(OwnFresh\(prism\)\) continue;").Count, "the ball sweep and the chain cut");
+            StringAssert.DoesNotContain("if (SelfTrailContactConfigSO.SuppressesSkimContact(prism, _status)) continue;", src);
         }
     }
 }
