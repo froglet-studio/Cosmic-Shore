@@ -16,9 +16,14 @@ namespace CosmicShore.Core
         public readonly string Text;
         public readonly DateTime SentUtc;
         public readonly bool FromSelf;
+        /// <summary>The sender's title card (TitleCardData compact form) as their message carried it; empty: none
+        /// (Rev 186 Seen: pressing a sender in the Port's Faction chat opens their card).</summary>
+        public readonly string TitleCard;
 
-        public FactionMessage(string id, string senderId, string senderName, int avatarId, string text, DateTime sentUtc, bool fromSelf)
+        public FactionMessage(string id, string senderId, string senderName, int avatarId, string text, DateTime sentUtc, bool fromSelf,
+                              string titleCard = null)
         {
+            TitleCard = titleCard ?? string.Empty;
             Id = id ?? string.Empty;
             SenderId = senderId ?? string.Empty;
             SenderName = senderName ?? string.Empty;
@@ -111,15 +116,31 @@ namespace CosmicShore.Core
         }
 
         // The sender's avatar and name ride in the message's metadata ("3|Kestrel"), so every reader draws the face and
-        // the name the sender's profile shows, whatever Vivox knows them by.
-        public static string EncodeMetadata(int avatarId, string name) =>
-            avatarId.ToString(CultureInfo.InvariantCulture) + "|" + (name ?? string.Empty);
+        // the name the sender's profile shows, whatever Vivox knows them by. Rev 186 Seen: their title card follows the
+        // name after a unit separator (no name holds one): "3|Kestrel\u001F{card}". Vivox takes 64 KiB of metadata.
+        public const char CardSeparator = '\u001F';
 
-        public static void DecodeMetadata(string metadata, out int avatarId, out string name)
+        public static string EncodeMetadata(int avatarId, string name, string titleCard = null)
+        {
+            string head = avatarId.ToString(CultureInfo.InvariantCulture) + "|" + (name ?? string.Empty).Replace(CardSeparator, ' ');
+            return string.IsNullOrEmpty(titleCard) ? head : head + CardSeparator + titleCard;
+        }
+
+        public static void DecodeMetadata(string metadata, out int avatarId, out string name) =>
+            DecodeMetadata(metadata, out avatarId, out name, out _);
+
+        public static void DecodeMetadata(string metadata, out int avatarId, out string name, out string titleCard)
         {
             avatarId = -1;
             name = null;
+            titleCard = string.Empty;
             if (string.IsNullOrEmpty(metadata)) return;
+            int sep = metadata.IndexOf(CardSeparator);
+            if (sep >= 0)
+            {
+                titleCard = metadata.Substring(sep + 1);
+                metadata = metadata.Substring(0, sep);
+            }
             int bar = metadata.IndexOf('|');
             string id = bar < 0 ? metadata : metadata.Substring(0, bar);
             if (!int.TryParse(id, NumberStyles.Integer, CultureInfo.InvariantCulture, out avatarId)) avatarId = -1;

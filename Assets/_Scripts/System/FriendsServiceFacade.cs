@@ -286,6 +286,7 @@ namespace CosmicShore.Core
         {
             if (!_initialized) return;
 
+            if (activity != null) activity.TitleCard = LocalTitleCard();
             try
             {
                 await Service.SetPresenceAsync(availability, activity).AsMainThread();
@@ -469,25 +470,48 @@ namespace CosmicShore.Core
         // Helpers
         // ─────────────────────────────────────────────────────────────────────
 
+        /// <summary>
+        /// The local player's title card for presence (Rev 186 Seen): friends' drawers draw it from here. Empty when it
+        /// cannot be built yet (profile not loaded) or does not fit the compact limit.
+        /// </summary>
+        static string LocalTitleCard()
+        {
+            try
+            {
+                var compact = CosmicShore.UI.TitleCardData.ForLocalPlayer().ToCompact();
+                return compact != null && System.Text.Encoding.UTF8.GetByteCount(compact) <= CosmicShore.UI.TitleCardData.MaxCompactBytes
+                    ? compact : string.Empty;
+            }
+            catch (Exception e)
+            {
+                CSDebug.LogWarning($"[FriendsServiceFacade] Title card for presence could not be built: {e.Message}");
+                return string.Empty;
+            }
+        }
+
         static FriendData RelationshipToFriendData(Relationship relationship)
         {
             var member = relationship.Member;
             string displayName = DisplayNameValidator.ForDisplay(StripUgsDiscriminator(member.Profile?.Name)) ?? "Unknown Pilot";
             int availability = AvailabilityToInt(member.Presence?.Availability ?? Availability.Unknown);
             string activityStatus = "";
+            string titleCard = "";
 
             try
             {
                 var activity = member.Presence?.GetActivity<FriendPresenceActivity>();
                 if (activity != null)
+                {
                     activityStatus = activity.Status ?? "";
+                    titleCard = activity.TitleCard ?? "";
+                }
             }
             catch
             {
                 // Activity deserialization can fail if the other player uses a different format
             }
 
-            return new FriendData(member.Id, displayName, availability, activityStatus);
+            return new FriendData(member.Id, displayName, availability, activityStatus, titleCard);
         }
 
         /// <summary>

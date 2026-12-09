@@ -63,6 +63,19 @@ namespace CosmicShore.UI
         [SerializeField] CanvasGroup inviteGroup;
         [SerializeField] Button closeButton;
 
+        [Header("Title card (Rev 186 Seen, Docs/UI/specs/titles-rev186-seen.md)")]
+        [Tooltip("The pilot's title card, drawn at the top of the card when their presence carries one. Empty: the card " +
+                 "keeps the avatar header only.")]
+        [SerializeField] TitleCardView titleCard;
+        [Tooltip("The avatar, name and tags: shown when there is no title card to draw (an older build, no titles yet).")]
+        [SerializeField] CanvasGroup headerGroup;
+        [Tooltip("The card's height above its body while the avatar header shows.")]
+        [SerializeField, Min(0f)] float headerHeight = 128f;
+        [Tooltip("The card's height above its body while the title card shows (the title card, the close strip and its gaps).")]
+        [SerializeField, Min(0f)] float titleHeight = 647f;
+        [Tooltip("The card's body under either header: where they are, the game, the actions.")]
+        [SerializeField, Min(0f)] float bodyHeight = 236f;
+
         [Header("Report and Block (fair play, Threat Board T8)")]
         [Tooltip("Optional. Left empty, the popup makes Report, Block and the three reason buttons from a copy of the " +
                  "Invite control when it starts, so the scene needs no edit. Wire dedicated controls here to lay them out " +
@@ -431,6 +444,7 @@ namespace CosmicShore.UI
             }
             if (nameText) nameText.text = p.DisplayName ?? string.Empty;
             KitVisibility.SetShown(friendTag, IsFriend(p.PlayerId));
+            RepaintTitle(p.TitleCard);
 
             if (stateLabel) stateLabel.SetText(StateWord(p.Status));
             bool counted = p.PartyMaxSlots > 0 && p.Status is OnlineInfoEntry.Status.InLobby
@@ -466,6 +480,27 @@ namespace CosmicShore.UI
 
             RepaintSafetyRows(p.PlayerId);
         }
+
+        // Rev 186 Seen: the pilot's own title card leads the card; without one the avatar header stays.
+        void RepaintTitle(string compact)
+        {
+            TitleCardData data = default;
+            bool has = titleCard && TitleCardData.TryFromCompact(compact, out data);
+            if (has) titleCard.Show(data);
+            else if (titleCard) titleCard.Clear();
+            KitVisibility.SetShown(headerGroup, !has);
+            if (!card) return;
+            float height = CardHeight(has, headerHeight, titleHeight, bodyHeight);
+            if (!Mathf.Approximately(card.sizeDelta.y, height))
+            {
+                card.sizeDelta = new Vector2(card.sizeDelta.x, height);
+                if (_source != null && group && group.alpha > 0f) Place();
+            }
+        }
+
+        /// <summary>The card's height: the title card's top or the avatar header, over the body. Pure, so it is tested.</summary>
+        internal static float CardHeight(bool hasTitle, float header, float title, float body) =>
+            (hasTitle ? title : header) + body;
 
         /// <summary>
         /// Whether the card's primary slot holds Invite (the row's one verb for a pilot alone in the menu) rather than

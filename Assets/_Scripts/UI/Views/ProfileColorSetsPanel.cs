@@ -36,12 +36,15 @@ namespace CosmicShore.UI
     /// </summary>
     public class ProfileColorSetsPanel : MonoBehaviour
     {
-        /// <summary>The Profile's three tabs, left to right.</summary>
+        /// <summary>The Profile's tabs. Left to right: Record, Stats, Colour sets, Customize.</summary>
         public enum Page
         {
             Record = 0,
             ColourSets = 1,
             Customise = 2,
+            /// <summary>The old record (favourites, fly time by vessel, the Audio Studio) under the pilot card
+            /// (Shombith, 2026-12-09: they move here when the title card takes the Record tab, Rev 186 Profile).</summary>
+            Stats = 3,
         }
 
         public enum Filter
@@ -56,7 +59,12 @@ namespace CosmicShore.UI
         [SerializeField] private KitTextTab colourSetsTab;
         [Tooltip("The third tab, CUSTOMIZE (Rev 186 Custom, §268.11): the player's title card and its picks.")]
         [SerializeField] private KitTextTab customiseTab;
-        [Tooltip("The Customize page. This panel owns the three tabs and shows or hides it.")]
+        [Tooltip("STATS, second (Rev 186 Profile, Docs/UI/specs/titles-rev186-seen.md): the old record under the pilot card.")]
+        [SerializeField] private KitTextTab statsTab;
+        [Tooltip("The Record tab's page since Rev 186 Profile: the player's title card, record, streak, ladders, rarities. " +
+                 "Empty: the Record tab shows the old record, as before.")]
+        [SerializeField] private ProfileTitlesPanel titles;
+        [Tooltip("The Customize page. This panel owns the tabs and shows or hides it.")]
         [SerializeField] private ProfileCustomisePanel customise;
         [Tooltip("The pilot record (the Record tab's page). It stays open but hidden while this page shows.")]
         [SerializeField] private ProfileRecordWindow record;
@@ -164,6 +172,7 @@ namespace CosmicShore.UI
             if (recordTab) recordTab.onClick.AddListener(ShowRecord);
             if (colourSetsTab) colourSetsTab.onClick.AddListener(ShowColourSets);
             if (customiseTab) customiseTab.onClick.AddListener(ShowCustomise);
+            if (statsTab) statsTab.onClick.AddListener(ShowStats);
             if (customise) customise.PilotRequested += ShowPilotPicker;
             if (applyButton) applyButton.onClick.AddListener(Apply);
             if (unlockButton) unlockButton.onClick.AddListener(Unlock);
@@ -224,17 +233,9 @@ namespace CosmicShore.UI
             var pad = Gamepad.current;
             var events = EventSystem.current;
             bool padFree = pad != null && !record.IsPickerOpen && (!events || events.sendNavigationEvents);
-            // Record, Colour sets, Customize: RB steps right, LB left (Customize only when its page is wired).
-            if (padFree && pad.rightShoulder.wasPressedThisFrame)
-            {
-                if (_page == Page.Record) ShowColourSets();
-                else if (_page == Page.ColourSets && customise) ShowCustomise();
-            }
-            else if (padFree && pad.leftShoulder.wasPressedThisFrame)
-            {
-                if (_page == Page.Customise) ShowColourSets();
-                else if (_page == Page.ColourSets) ShowRecord();
-            }
+            // Record, Stats, Colour sets, Customize: RB steps right, LB left (Stats and Customize only when wired).
+            if (padFree && pad.rightShoulder.wasPressedThisFrame) Step(Neighbour(_page, +1, titles, customise));
+            else if (padFree && pad.leftShoulder.wasPressedThisFrame) Step(Neighbour(_page, -1, titles, customise));
 
             // The pad moving onto a row previews its set: one reference compare a frame while the page shows.
             if (!_showing || !events) return;
@@ -247,6 +248,39 @@ namespace CosmicShore.UI
                     if (row.Index >= 0 && row.Index != _picked) Pick(row.Index);
                     return;
                 }
+        }
+
+        void Step(Page page)
+        {
+            if (page == _page) return;
+            switch (page)
+            {
+                case Page.Record: ShowRecord(); break;
+                case Page.Stats: ShowStats(); break;
+                case Page.ColourSets: ShowColourSets(); break;
+                case Page.Customise: ShowCustomise(); break;
+            }
+        }
+
+        /// <summary>The tab beside <paramref name="page"/> in the row Record, Stats, Colour sets, Customize; Stats only
+        /// with the title page wired, Customize only with its page. Pure, so it is tested.</summary>
+        internal static Page Neighbour(Page page, int step, bool hasStats, bool hasCustomise)
+        {
+            var row = new List<Page> { Page.Record };
+            if (hasStats) row.Add(Page.Stats);
+            row.Add(Page.ColourSets);
+            if (hasCustomise) row.Add(Page.Customise);
+            int i = row.IndexOf(page);
+            if (i < 0) return page;
+            return row[Mathf.Clamp(i + step, 0, row.Count - 1)];
+        }
+
+        /// <summary>The Stats tab: the old record under the pilot card.</summary>
+        public void ShowStats()
+        {
+            if (!titles) { ShowRecord(); return; }
+            RevertPreview();
+            SetPage(Page.Stats);
         }
 
         public void ShowRecord()
@@ -264,10 +298,11 @@ namespace CosmicShore.UI
             customise.Show();
         }
 
-        // The Customize page's pilot slot: the choice is the Record tab's favourite-pilot picker.
+        // The Customize page's pilot slot: the choice is the favourite-pilot picker, in the old record (the Stats tab).
         void ShowPilotPicker()
         {
-            ShowRecord();
+            if (titles) ShowStats();
+            else ShowRecord();
             if (record) record.OpenPilotPicker();
         }
 
@@ -367,7 +402,8 @@ namespace CosmicShore.UI
         {
             _page = page;
             bool colourSets = page == Page.ColourSets;
-            bool stepAside = page != Page.Record;   // the record and the pilot card make way for either other page
+            // The record and the pilot card show on the page that holds them: Stats once the title page takes Record.
+            bool stepAside = page != (titles ? Page.Stats : Page.Record);
             _showing = colourSets;
             if (customise && page != Page.Customise) customise.Hide();
             if (group)
@@ -395,6 +431,8 @@ namespace CosmicShore.UI
             if (recordTab) recordTab.IsSelected = page == Page.Record;
             if (colourSetsTab) colourSetsTab.IsSelected = colourSets;
             if (customiseTab) customiseTab.IsSelected = page == Page.Customise;
+            if (statsTab) statsTab.IsSelected = page == Page.Stats;
+            if (titles) titles.SetShown(page == Page.Record);
         }
 
         void SetFilter(Filter filter)

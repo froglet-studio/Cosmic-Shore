@@ -97,6 +97,7 @@ S = dict(
     friends=script("Assets/_Scripts/UI/Elements/FriendsListPanel.cs"),
     slot=script("Assets/_Scripts/UI/Elements/Party/KitPartySlot.cs"),
     online=script("Assets/_Scripts/UI/Elements/Party/KitOnlineRow.cs"),
+    titleline=script("Assets/_Scripts/UI/Titles/TitleLineView.cs"),
     profile=script("Assets/_Scripts/UI/Elements/Party/FriendProfileHover.cs"),
     request=script("Assets/_Scripts/UI/Elements/Party/KitRequestRow.cs"),
     card=script("Assets/_Scripts/UI/Elements/Arcade/KitGameCard.cs"),
@@ -586,6 +587,9 @@ def avatar_nodes(parent, key, size, ring=False, x=0):
 
 ROW_W = 376          # the party panel's inner width at 420 (22 + 22 padding)
 ROW_H = 46
+# Rev 186 Seen (Docs/UI/specs/titles-rev186-seen.md): an online pilot's row carries their banner title between the name
+# and the status line (TitleLineView, the title foundation's), so it is three lines tall.
+ONLINE_ROW_H = 64
 
 
 # Rev 6 (Docs/MENU_REDESIGN_B.md §45.4): the party is a MOLECULE - the leader's seat (slot 1, the host on every
@@ -757,19 +761,19 @@ def build_slot():
 # PartyRequestRow.prefab / PartyOnlineRow.prefab
 # --------------------------------------------------------------------------------------------
 
-def row_frame(name):
-    root = N("root", name, R(size=(ROW_W, ROW_H)))
+def row_frame(name, h=ROW_H):
+    root = N("root", name, R(size=(ROW_W, h)))
     _, x = avatar_nodes(root, "Avatar", 40)
     return root, x + 12
 
 
-def text_columns(root, right, name_text, line_text, line_role_token, line_driven=False):
+def text_columns(root, right, name_text, line_text, line_role_token, line_driven=False, name_y=10, line_y=-12):
     """Name over a status line, between the avatar (52) and the buttons (`right` from the edge)."""
     left = 52
     cx = left + (ROW_W - left - right) / 2 - ROW_W / 2
-    label_e(root.child(N("Name", "Name", R((0, 0.5), (1, 0.5), (cx, 10), (-(left + right), 22)))),
+    label_e(root.child(N("Name", "Name", R((0, 0.5), (1, 0.5), (cx, name_y), (-(left + right), 22)))),
             name_text, "Body", "TextLight", align="left")
-    label_e(root.child(N("Line", "Status", R((0, 0.5), (1, 0.5), (cx, -12), (-(left + right), 18)))),
+    label_e(root.child(N("Line", "Status", R((0, 0.5), (1, 0.5), (cx, line_y), (-(left + right), 18)))),
             line_text, "Label", line_role_token, driven=line_driven, align="left")
 
 
@@ -817,10 +821,15 @@ def verb_slot(parent, key, caption, variant, shown, added):
 
 
 def build_online_row():
-    root, _ = row_frame("PartyOnlineRow")
+    root, _ = row_frame("PartyOnlineRow", ONLINE_ROW_H)
     # Rev 40 E (section 107): ONE verb per row, in one fixed slot - the name and status take everything left of it.
     # The old strip held INVITE + JOIN side by side (a solo pilot in the menu offered both), and SPECTATE ran over INVITE.
-    text_columns(root, VERB_W + 12, "Pilot", "ONLINE", "NeutralLightest")
+    # Rev 186 Seen: name, banner title, status - three lines.
+    text_columns(root, VERB_W + 12, "Pilot", "ONLINE", "NeutralLightest", name_y=20, line_y=-20)
+    left, right = 52, VERB_W + 12
+    cx = left + (ROW_W - left - right) / 2 - ROW_W / 2
+    title = root.child(N("Title", "Title", R((0, 0.5), (1, 0.5), (cx, 0), (-(left + right), 18))))
+    title.add("view", 114, lambda ctx, go: mono(go, S["titleline"], "  style: {fileID: 0}\n  alignment: 513\n"))
     # Rev 7: the pilot's profile card opens on their avatar (pointer) and on any of the row's buttons (pad focus).
     row_comp, row_avatar = (lambda ctx: ctx.c("root", "row")), (lambda ctx: ctx.rt("Avatar/Icon"))
     # Rev 172 A (section 267, bug 7): the avatar AND the name answer the pointer - everything left of the verb slot.
@@ -857,8 +866,9 @@ def build_online_row():
              f"  inviteGroup: {ref(ctx.c('InviteSlot', 'cg'))}\n"
              f"  joinGroup: {ref(ctx.c('JoinSlot', 'cg'))}\n"
              f"  cancelGroup: {ref(ctx.c('CancelSlot', 'cg'))}\n"
+             f"  titleLine: {ref(ctx.c('Title', 'view'))}\n"
              "  oneVerbPerRow: 1\n"))
-    root.add("cg", 225, canvas_group(True)).add("le", 114, le(ph=ROW_H, mw=0, fw=1))
+    root.add("cg", 225, canvas_group(True)).add("le", 114, le(ph=ONLINE_ROW_H, mw=0, fw=1))
     return root
 
 
@@ -1859,6 +1869,7 @@ def check_card(panel, lobby, friends, row):
         assert fid == str(V(f"Online/{key}/Rows#rt")), f"the {key} group does not hold its own list"
     _, rowc = doc_of(row, K.FileIds("PartyOnlineRow")("root#row"))
     assert "  oneVerbPerRow: 1\n" in rowc, "PartyOnlineRow shows several verbs again (KitOnlineRow.oneVerbPerRow)"
+    assert re.search(r"^  titleLine: \{fileID: [1-9-]", rowc, re.M), "PartyOnlineRow draws no banner title (Rev 186 Seen, titleLine)"
     rects = set()
     for slot in ("InviteSlot", "JoinSlot", "CancelSlot"):
         _, rt = doc_of(row, K.FileIds("PartyOnlineRow")(f"{slot}#rt"))

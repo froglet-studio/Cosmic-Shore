@@ -40,6 +40,15 @@ namespace CosmicShore.ScriptableObjects
         [DataMember(Name = "matchName", IsRequired = false, EmitDefaultValue = true)]
         public string MatchName { get; set; }
 
+        /// <summary>
+        /// The player's title card in its compact form (TitleCardData.ToCompact, at most 480 bytes; Rev 186 Seen,
+        /// Docs/UI/specs/titles-rev186-seen.md): a friend's drawer shows it with no extra backend read. Empty: none
+        /// (an older build, or no title data yet). Stamped by FriendsServiceFacade.SetPresenceAsync.
+        /// </summary>
+        [Preserve]
+        [DataMember(Name = "titleCard", IsRequired = false, EmitDefaultValue = false)]
+        public string TitleCard { get; set; }
+
         public FriendPresenceActivity()
         {
             Status = "Online";

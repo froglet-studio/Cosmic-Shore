@@ -76,6 +76,28 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void Metadata_CarriesTheTitleCard_AndOldMetadataHasNone()
+        {
+            const string card = "{\"v\":1,\"c\":\"Kestrel\"}";
+            FactionChatRules.DecodeMetadata(FactionChatRules.EncodeMetadata(7, "Kestrel|Prime", card),
+                                            out int avatar, out string name, out string titleCard);
+            Assert.AreEqual(7, avatar);
+            Assert.AreEqual("Kestrel|Prime", name);
+            Assert.AreEqual(card, titleCard);
+
+            FactionChatRules.DecodeMetadata("3|Vey", out avatar, out name, out titleCard);
+            Assert.AreEqual(3, avatar);
+            Assert.AreEqual("Vey", name);
+            Assert.AreEqual(string.Empty, titleCard);
+
+            // A name never carries the separator into the card.
+            FactionChatRules.DecodeMetadata(FactionChatRules.EncodeMetadata(1, "A" + FactionChatRules.CardSeparator + "B"),
+                                            out _, out name, out titleCard);
+            Assert.AreEqual("A B", name);
+            Assert.AreEqual(string.Empty, titleCard);
+        }
+
+        [Test]
         public void ChannelFor_DefaultsToTheOneFaction()
         {
             Assert.AreEqual("faction_all", FactionChatRules.ChannelFor(null));

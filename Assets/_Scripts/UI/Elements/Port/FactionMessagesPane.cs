@@ -105,6 +105,8 @@ namespace CosmicShore.UI
         [Tooltip("{name} is the sender's name.")]
         [SerializeField] private string muteTemplate = "Mute {name}";
         [SerializeField] private Button cancelButton;
+        [Tooltip("Rev 186 Seen: the sender's title card, beside the actions, when their message carried one. Empty: none.")]
+        [SerializeField] private TitleCardView senderCard;
         [Tooltip("Muted pilots on this device, with UNMUTE ALL. Hidden while nobody is muted.")]
         [SerializeField] private CanvasGroup mutedGroup;
         [SerializeField] private TMP_Text mutedText;
@@ -345,7 +347,7 @@ namespace CosmicShore.UI
         async UniTaskVoid SendAsync(string text)
         {
             _sending = true;
-            bool sent = await FactionChatService.SendAsync(Channel, text, LocalAvatarId(), LocalName());
+            bool sent = await FactionChatService.SendAsync(Channel, text, LocalAvatarId(), LocalName(), LocalTitleCard());
             _sending = false;
             if (!this) return;
             if (!sent)
@@ -417,18 +419,41 @@ namespace CosmicShore.UI
             _actionsFor = row;
             if (muteLabel) muteLabel.text = TemplateText.Fill(muteTemplate, "name", row.Message.SenderName);
             if (reportButton) reportButton.interactable = !PlayerReports.RecentlyReported(row.Message.SenderId);
+            bool card = ShowSenderCard(row.Message.TitleCard);
             if (actionsPanel && actionsPanel.parent is RectTransform space)
             {
-                // Beside the message: the panel's top at the row's foot, kept inside the feed.
+                // Beside the message: the panel's top at the row's foot, kept inside the feed (with the sender's card,
+                // which hangs from the panel's top beside it).
                 var corners = new Vector3[4];
                 ((RectTransform)row.transform).GetWorldCorners(corners);
                 Vector2 local = space.InverseTransformPoint(corners[0]);
-                float top = Mathf.Clamp(local.y, space.rect.yMin + actionsPanel.rect.height, space.rect.yMax);
+                float height = card && senderCard.transform is RectTransform cardRect
+                    ? Mathf.Max(actionsPanel.rect.height, cardRect.rect.height) : actionsPanel.rect.height;
+                float top = Mathf.Clamp(local.y, space.rect.yMin + height, space.rect.yMax);
                 actionsPanel.anchoredPosition = new Vector2(actionsPanel.anchoredPosition.x, top - space.rect.yMax);
             }
             KitVisibility.SetShown(actionsGroup, true);
             if (EventSystem.current && reportButton)
                 EventSystem.current.SetSelectedGameObject((reportButton.interactable ? reportButton : muteButton).gameObject);
+        }
+
+        // Rev 186 Seen: the sender's own card, as their message carried it.
+        bool ShowSenderCard(string compact)
+        {
+            if (!senderCard) return false;
+            if (TitleCardData.TryFromCompact(compact, out var data))
+            {
+                senderCard.Show(data);
+                return true;
+            }
+            senderCard.Clear();
+            return false;
+        }
+
+        static string LocalTitleCard()
+        {
+            var compact = TitleCardData.ForLocalPlayer().ToCompact();
+            return System.Text.Encoding.UTF8.GetByteCount(compact ?? string.Empty) <= TitleCardData.MaxCompactBytes ? compact : string.Empty;
         }
 
         void CloseActions()

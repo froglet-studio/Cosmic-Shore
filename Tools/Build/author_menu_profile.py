@@ -64,6 +64,7 @@ S = dict(
     tab=K.kit_script("KitTextTab"), colours=C.script("ProfileColorSetsPanel"),
     customise=C.script("ProfileCustomisePanel"), title_row=C.script("ProfileTitleRowView"),
     title_card=C.script("TitleCardView"), title_line=C.script("TitleLineView"), title_badge=C.script("TitleBadgeView"),
+    titles=C.script("ProfileTitlesPanel"),
 )
 # The title foundation's card style (Docs/Titles/UNITY_API.md): every title component on the Customize page reads it.
 TITLE_STYLE = "Assets/Resources/Titles/TitleCardStyle.asset"
@@ -340,7 +341,10 @@ def build_view():
     # §67: the sea lines over the veil (Sea_Window.mat).
     root.child(M.window_sea_node("VeilSea", rect=R((0, 0), (1, 1), (0, -42), (0, -84))))
 
-    # The record first in hierarchy: Refocus lands on the first live Selectable (the favourite pilot's CHANGE).
+    # Rev 186 Profile (Docs/UI/specs/titles-rev186-seen.md, 4a): the Record tab is the title page; the old record is the
+    # Stats tab (Shombith, 2026-12-09). The title page first: Refocus lands on the first live Selectable.
+    build_titles_page(root)
+    # The record next: on the Stats tab Refocus lands on the favourite pilot's CHANGE.
     build_record(root)
     # Rev 51 A (section 123): the Colour sets page, a layer over the record that the header's two tabs switch to.
     build_colour_sets(root)
@@ -464,8 +468,8 @@ def build_tabs(root):
     kw, kh = K.label_width("LB", "Label") + 24, K.line_height("Label") + 8
     tabs.children.append(Inst("TabsLB", "KitKeycap", "KeycapLB", TL(0, (44 - kh) // 2, kw, kh), [("Label#tmp", "m_text", "LB", None)]))
     x = kw + 24
-    for key, caption, selected in (("RecordTab", "Record", True), ("ColourSetsTab", "Colour sets", False),
-                                   ("CustomiseTab", "Customize", False)):
+    for key, caption, selected in (("RecordTab", "Record", True), ("StatsTab", "Stats", False),
+                                   ("ColourSetsTab", "Colour sets", False), ("CustomiseTab", "Customize", False)):
         w = K.label_width(caption.upper(), "Button")
         text_tab(tabs, f"Tabs/{key}", key, caption.upper(), "Button", TL(x, 0, w, 44), selected)
         x += w + 36
@@ -773,6 +777,8 @@ def colour_sets_body(ctx):
             f"  colourSetsTab: {ref(ctx.c('Tabs/ColourSetsTab', 'tab'))}\n"
             f"  customiseTab: {ref(ctx.c('Tabs/CustomiseTab', 'tab'))}\n"
             f"  customise: {ref(ctx.c('Customise', 'customise'))}\n"
+            f"  statsTab: {ref(ctx.c('Tabs/StatsTab', 'tab'))}\n"
+            f"  titles: {ref(ctx.c('Titles', 'titles'))}\n"
             f"  record: {ref(ctx.c('Record', 'record'))}\n"
             f"  group: {ref(ctx.c(k0, 'cg'))}\n"
             f"  pilotCard: {ref(ctx.c('Pilot', 'cg'))}\n"
@@ -1023,6 +1029,83 @@ def tile_nodes(parent, key, sliver=10, raycast=True):
 
 
 RECORD_TINT = 0.6
+
+# --------------------------------------------------------------------------------------------
+# Rev 186 Profile (section 268.11; Docs/UI/specs/titles-rev186-seen.md 4a; Shombith, 2026-12-09: "Move them to a new
+# Stats tab"): the Record tab is the player's own title card - the card Friends, the faction and the match intro see -
+# beside the record, the title streak, the three ladders closest to their next step and the titles held by rarity.
+# Canvas units from the top of the screen (the page's rect starts under the nav at 84).
+TP_CARD = (40, 180, 400, 648)                # the board's card, 1 : 1.62
+TP_X, TP_W = 500, 1380
+TP_RECORD = (("Matches", "Matches"), ("Hours", "Hours flown"), ("Sessions", "Sessions"),
+             ("Earned", "Titles earned"), ("Held", "Titles held"), ("Best", "Best rarity"))
+TP_RARITIES = ("Common", "Rare", "Epic", "Legendary")
+TP_LADDERS = 3
+
+
+def build_titles_page(root):
+    top = lambda y: y - 84
+    k0 = "Titles"
+    pg = root.child(N(k0, "Titles", R((0, 0), (1, 1), (0, -42), (0, -84))))
+    pg.add("cg", 225, canvas_group(False))
+    x, y, w, h = TP_CARD
+    title_comp(pg.child(N(f"{k0}/Card", "Card", TL(x, top(y), w, h))), "title_card")
+    cw, ch = K.button_size("CUSTOMIZE THE CARD", small=True)
+    pg.children.append(small("TitlesCustomise", "CustomiseButton", "Default", "CUSTOMIZE THE CARD",
+                             TL(x, top(y + h + 20), cw, ch)))
+    rec = panel(pg, f"{k0}/Record", "Record", TL(TP_X, top(180), TP_W, 220), "Record", "NeutralLightest")
+    for i, (key, cap) in enumerate(TP_RECORD):
+        cx, cy = 24 + (i % 3) * 440, 52 + (i // 3) * 80
+        label(rec.child(N(f"{k0}/Record/{key}Label", f"{key}Label", TL(cx, cy, 400, 16))), cap, "Label", "NeutralLightest")
+        label(rec.child(N(f"{k0}/Record/{key}Value", f"{key}Value", TL(cx, cy + 20, 400, 40))), "0", "H1", "TextLight")
+    st = panel(pg, f"{k0}/Streak", "Streak", TL(TP_X, top(416), TP_W, 96), "Title streak", "NeutralLightest")
+    label(st.child(N(f"{k0}/Streak/Line", "Line", TL(24, 46, TP_W - 48, 30))), "", "Body", "TextLight")
+    ld = panel(pg, f"{k0}/Ladders", "Ladders", TL(TP_X, top(528), TP_W, 170), "Ladders closest to the next step",
+               "NeutralLightest")
+    for i in range(TP_LADDERS):
+        k = f"{k0}/Ladders/Row{i}"
+        row = ld.child(N(k, f"Row{i}", TL(24 + i * 444, 52, 420, 100)))
+        row.add("cg", 225, canvas_group(True))
+        title_comp(row.child(N(f"{k}/Badge", "Badge", TL(0, 0, 44, 44))), "title_badge")
+        label(row.child(N(f"{k}/Next", "Next", TL(56, 8, 364, 28))), "", "Body", "TextLight")
+        track = row.child(N(f"{k}/Track", "Track", TL(0, 58, 420, 6)))
+        track.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceDark"))).add("th", 114, C.H.themed("SurfaceDark"))
+        fill = track.child(N(f"{k}/Track/Fill", "Fill", R((0, 0), (0, 1), (0, 0), (0, 0), (0, 0.5))))
+        fill.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("TextLight"))).add("th", 114, C.H.themed("TextLight"))
+        label(row.child(N(f"{k}/Current", "Current", TL(0, 72, 420, 24))), "", "Data", "NeutralLightest")
+    label(ld.child(N(f"{k0}/Ladders/Empty", "Empty", TL(24, 60, TP_W - 48, 28))), "Every ladder is climbed.", "Body",
+          "NeutralLightest")
+    rr = panel(pg, f"{k0}/Rarity", "Rarity", TL(TP_X, top(714), TP_W, 114), "Titles by rarity", "NeutralLightest")
+    for i, name in enumerate(TP_RARITIES):
+        cx = 24 + i * 300
+        label(rr.child(N(f"{k0}/Rarity/{name}Label", f"{name}Label", TL(cx, 56, 140, 20))), name, "Label", "NeutralLightest")
+        label(rr.child(N(f"{k0}/Rarity/{name}Value", f"{name}Value", TL(cx + 150, 46, 120, 40))), "0", "H1", "TextLight")
+    pg.add("titles", 114, lambda ctx, go: mono(go, S["titles"], titles_body(ctx)))
+
+
+def titles_body(ctx):
+    k0 = "Titles"
+    v = lambda key: ref(ctx.c(f"{k0}/Record/{key}Value", "tmp"))
+    rows = "".join(
+        f"  - group: {ref(ctx.c(f'{k0}/Ladders/Row{i}', 'cg'))}\n"
+        f"    badge: {ref(ctx.c(f'{k0}/Ladders/Row{i}/Badge', 'title_badge'))}\n"
+        f"    next: {ref(ctx.c(f'{k0}/Ladders/Row{i}/Next', 'tmp'))}\n"
+        f"    fill: {ref(ctx.rt(f'{k0}/Ladders/Row{i}/Track/Fill'))}\n"
+        f"    current: {ref(ctx.c(f'{k0}/Ladders/Row{i}/Current', 'tmp'))}\n" for i in range(TP_LADDERS))
+    return (f"  group: {ref(ctx.c(k0, 'cg'))}\n  card: {ref(ctx.c(f'{k0}/Card', 'title_card'))}\n"
+            f"  customiseButton: {ref(ctx.iref('TitlesCustomise', 'root#button'))}\n"
+            f"  tabs: {ref(ctx.c('ColourSets', 'colours'))}\n"
+            f"  matchesValue: {v('Matches')}\n  hoursValue: {v('Hours')}\n  sessionsValue: {v('Sessions')}\n"
+            f"  earnedValue: {v('Earned')}\n  heldValue: {v('Held')}\n  bestValue: {v('Best')}\n"
+            "  hoursTemplate: '{h} h {m} m'\n"
+            f"  streakText: {ref(ctx.c(f'{k0}/Streak/Line', 'tmp'))}\n"
+            "  streakTemplate: '{title} streak: {count} of {need}'\n"
+            "  noStreakLine: No title streak yet. Earn the same title in matches running.\n"
+            "  streakNeed: 10\n"
+            "  ladders:\n" + rows
+            + "  nextTemplate: '{title} at {at}'\n"
+            f"  laddersEmpty: {ref(ctx.c(f'{k0}/Ladders/Empty', 'tmp'))}\n"
+            "  rarityCounts:\n" + "".join(f"  - {ref(ctx.c(f'{k0}/Rarity/{n}Value', 'tmp'))}\n" for n in TP_RARITIES))
 
 
 def build_record(root):
@@ -1687,6 +1770,19 @@ def validate_colour_sets(files):
     V = K.FileIds("ProfileView")
     _, body = A.doc_of(view, V("ColourSets#colours"))
     assert body and S["colours"] in body, "ProfileView: no ProfileColorSetsPanel on the Colour sets page"
+    # Rev 186 Profile (Shombith, 2026-12-09): Record is the title page, the old record is the Stats tab.
+    for f, key in (("statsTab", "Tabs/StatsTab#tab"), ("titles", "Titles#titles")):
+        assert f"  {f}: {{fileID: {V(key)}}}\n" in body, f"ProfileColorSetsPanel.{f} is not the {key.split('#')[0]} it should be"
+    _, tbody = A.doc_of(view, V("Titles#titles"))
+    assert tbody and S["titles"] in tbody, "ProfileView: the Record tab carries no ProfileTitlesPanel (Rev 186 Profile)"
+    for m in re.finditer(r"^ *(?:- )?(?!m_)(\w+): \{fileID: 0\}", tbody, re.M):
+        raise AssertionError(f"ProfileTitlesPanel.{m.group(1)} is not wired")
+    assert len(re.findall(r"^  - group: ", tbody, re.M)) == TP_LADDERS, f"ProfileTitlesPanel needs {TP_LADDERS} ladder rows"
+    assert len(re.findall(r"^  - \{fileID: ", tbody.split("  rarityCounts:\n")[1], re.M)) == 4, "the four rarity counts are not wired"
+    _, cbody = A.doc_of(view, V("Titles/Card#title_card"))
+    assert cbody and S["title_card"] in cbody, "the Record tab's card is not a TitleCardView"
+    assert abs(TP_CARD[3] / TP_CARD[2] - 1.62) < 0.01, "the Record tab's card lost the board's 1 : 1.62"
+    assert TP_CARD[1] + TP_CARD[3] + 20 + 40 <= 1080, "the card and CUSTOMIZE THE CARD run off the screen"
     for m in re.finditer(r"^  (?!m_)(\w+): \{fileID: 0\}", body, re.M):
         raise AssertionError(f"ProfileColorSetsPanel.{m.group(1)} is not wired")
     for name, n in (("headings", 3), ("headingCounts", 3), ("filterCounts", 3), ("kindLabels", 3), ("pairRims", 4),
@@ -1821,6 +1917,10 @@ def self_test(files):
             "  Icon: {fileID: 21300000, guid: 587d2203114c8004c9985d0112c89585, type: 3}", f[first], flags=re.M))),
         ("the Profile's Back unwired", lambda f: f.__setitem__(SCENE, T.in_doc(f[SCENE], IDS["screen"],
             f"  screenSwitcher: {{fileID: {SWITCHER}}}", "  screenSwitcher: {fileID: 0}"))),
+        ("the Record tab's streak line unwired", lambda f: f.__setitem__(prefab_path("ProfileView"),
+            re.sub(r"(  streakText: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[prefab_path("ProfileView")]))),
+        ("the Stats tab unwired", lambda f: f.__setitem__(prefab_path("ProfileView"),
+            re.sub(r"(  statsTab: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[prefab_path("ProfileView")]))),
         ("the pilot record ships shown", lambda f: f.__setitem__(prefab_path("ProfileView"), _show(f[prefab_path("ProfileView")], "Record#cg"))),
         ("the Audio Studio's skip unwired", lambda f: f.__setitem__(prefab_path("ProfileView"),
             re.sub(r"(  skipButton: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[prefab_path("ProfileView")]))),

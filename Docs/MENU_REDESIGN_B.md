@@ -11950,6 +11950,13 @@ screen, built on the layouts recommended on Rev 175-179:
   with its trigger: Welcome to Cosmic Shore, Training complete, First win, On a roll (5 matches in one session), New
   ladder step, Unbroken. What each one gives is a placeholder until Shombith names it.
 
+**Built (Profile and Seen, 2026-12-09, branch claude/project-thread-rtzb1g, not run in Unity):** Friends drawer rows carry
+the banner title; the friend card leads with their title card (presence carries it); the Port's Faction chat opens a
+sender's card beside Report / Mute (Shombith's pick: no roster until factions exist); the Profile's Record tab is the card,
+record, streak, ladders and rarity counts, and the old record moved to a new Stats tab (his pick). Spec
+`Docs/UI/specs/titles-rev186-seen.md`; proof `Docs/Look/rev186-seen_2026-12-09.jpg`, `rev186-profile_2026-12-09.jpg`.
+
+
 ### 268.12 Built: the title foundation in Unity (2026-12-09, PR #2655, not merged, not run in Unity)
 
 The shared layer for the six screen threads (Shombith, 2026-12-09: "use seperate threads for seperate UIs"): the
