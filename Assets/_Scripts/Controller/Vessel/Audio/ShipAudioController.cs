@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using CosmicShore.Core;
+using CosmicShore.Data;
 using CosmicShore.Gameplay;
 using FMOD.Studio;
 using FMODUnity;
@@ -251,6 +252,33 @@ namespace CosmicShore.Gameplay.Audio
             "wired up yet. Set a value high enough to unmute the track.")]
         ExtraFmodParam[] extraParameters;
 
+        [Header("Triggers")]
+        [SerializeField, Tooltip(
+            "FMOD event started when the pilot presses the RIGHT trigger " +
+            "(InputEvents.RightStickAction). Loops are fine: it plays for as long as " +
+            "the trigger is held. Heard only on the controlling pilot's own machine, " +
+            "attached to the ship and on the SFX slider. Leave empty for silence.")]
+        EventReference rightTriggerEvent;
+
+        [SerializeField, Tooltip(
+            "On: releasing the right trigger stops the event (FMOD fade-out / AHDSR " +
+            "release applies), which is what a loop needs. Off: the event plays out " +
+            "on its own after the press (a one-shot).")]
+        bool stopRightTriggerOnRelease = true;
+
+        [SerializeField, Tooltip(
+            "FMOD event started when the pilot presses the LEFT trigger " +
+            "(InputEvents.LeftStickAction). Loops are fine: it plays for as long as " +
+            "the trigger is held. Heard only on the controlling pilot's own machine, " +
+            "attached to the ship and on the SFX slider. Leave empty for silence.")]
+        EventReference leftTriggerEvent;
+
+        [SerializeField, Tooltip(
+            "On: releasing the left trigger stops the event (FMOD fade-out / AHDSR " +
+            "release applies), which is what a loop needs. Off: the event plays out " +
+            "on its own after the press (a one-shot).")]
+        bool stopLeftTriggerOnRelease = true;
+
         [Header("Debug")]
         [SerializeField, Tooltip("Log creation, start state, and current speed + attach mode once per second.")]
         bool debugLog = false;
@@ -273,6 +301,9 @@ namespace CosmicShore.Gameplay.Audio
 
         // Runtime state
         IVessel _vessel;
+        R_VesselActionHandler _triggerSource;
+        EventInstance _rightTriggerInstance;
+        EventInstance _leftTriggerInstance;
         IVesselStatus _status;
         ResourceSystem _resourceSystem;
         StudioListener _listener;
@@ -371,11 +402,98 @@ namespace CosmicShore.Gameplay.Audio
 
         void OnDestroy()
         {
+            UnbindTriggers();
             StopAndRelease();
+        }
+
+        /// <summary>
+        /// Follows the hull's action handler (it can be assigned after Awake, and a live hull can be
+        /// re-initialised), subscribing to its press and release events once. The handler raises
+        /// <see cref="R_VesselActionHandler.OnInputEventStarted"/> / <c>OnInputEventStopped</c> only for
+        /// the pilot's own presses on the machine that made them (never autopilot, suppressed or muted
+        /// ones), so the trigger sounds are heard only by the person pulling the trigger. It also raises
+        /// a stop for every held input when the pilot loses the hull, so a loop never outlives its hold.
+        /// </summary>
+        void BindTriggers()
+        {
+            if (rightTriggerEvent.IsNull && leftTriggerEvent.IsNull) return;
+            var handler = _status?.ActionHandler;
+            if (handler == _triggerSource) return;
+            UnbindTriggers();
+            _triggerSource = handler;
+            if (!_triggerSource) return;
+            _triggerSource.OnInputEventStarted += OnInputPressed;
+            _triggerSource.OnInputEventStopped += OnInputReleased;
+        }
+
+        void UnbindTriggers()
+        {
+            if (_triggerSource)
+            {
+                _triggerSource.OnInputEventStarted -= OnInputPressed;
+                _triggerSource.OnInputEventStopped -= OnInputReleased;
+            }
+            _triggerSource = null;
+            StopTriggerSounds();
+        }
+
+        void OnInputPressed(InputEvents ie)
+        {
+            switch (ie)
+            {
+                case InputEvents.RightStickAction:
+                    StartTriggerSound(rightTriggerEvent, stopRightTriggerOnRelease, ref _rightTriggerInstance);
+                    break;
+                case InputEvents.LeftStickAction:
+                    StartTriggerSound(leftTriggerEvent, stopLeftTriggerOnRelease, ref _leftTriggerInstance);
+                    break;
+            }
+        }
+
+        void OnInputReleased(InputEvents ie)
+        {
+            switch (ie)
+            {
+                case InputEvents.RightStickAction:
+                    FmodSafe.StopAndRelease(ref _rightTriggerInstance, true, FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+                    break;
+                case InputEvents.LeftStickAction:
+                    FmodSafe.StopAndRelease(ref _leftTriggerInstance, true, FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Starts one trigger's event attached to the hull. A held (stop-on-release) voice keeps its
+        /// handle so the release can stop it; a re-press first fades out the voice still sounding, so
+        /// presses never stack a second loop. A one-shot voice is released at once and plays out.
+        /// </summary>
+        void StartTriggerSound(EventReference reference, bool stopOnRelease, ref EventInstance held)
+        {
+            FmodSafe.StopAndRelease(ref held, true, FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            if (reference.IsNull) return;
+            if (!FmodSafe.TryCreateInstance(reference, out EventInstance instance, this)) return;
+
+            instance.set3DAttributes(RuntimeUtils.To3DAttributes(transform));   // never one frame at the origin
+            FmodSafe.Attach(instance, gameObject);
+            instance.setVolume(ResolveSFXVolume());
+            instance.start();
+
+            if (stopOnRelease) held = instance;
+            else instance.release();   // one-shot: FMOD frees it when it finishes
+        }
+
+        void StopTriggerSounds()
+        {
+            FmodSafe.StopAndRelease(ref _rightTriggerInstance, true, FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            FmodSafe.StopAndRelease(ref _leftTriggerInstance, true, FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         }
 
         void OnDisable()
         {
+            // A held trigger loop cannot hear its release while the hull is disabled.
+            StopTriggerSounds();
+
             if (_instanceStarted && _instance.isValid())
                 _instance.setPaused(true);
 
@@ -432,6 +550,10 @@ namespace CosmicShore.Gameplay.Audio
 
             if (_instance.isValid())
                 _instance.setVolume(volume);
+            if (_rightTriggerInstance.isValid())
+                _rightTriggerInstance.setVolume(volume);
+            if (_leftTriggerInstance.isValid())
+                _leftTriggerInstance.setVolume(volume);
 
             for (int i = 0; i < _layers.Count; i++)
             {
@@ -993,6 +1115,8 @@ namespace CosmicShore.Gameplay.Audio
 
         void Update()
         {
+            BindTriggers();
+
             // If we haven't decided whether to create the audio instance,
             // keep trying until Player info becomes available.
             if (_creationState == CreationState.PendingEvaluation)

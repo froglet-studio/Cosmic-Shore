@@ -92,6 +92,9 @@
 		<property name="length">
 			<value>2.125</value>
 		</property>
+		<relationship name="modulators">
+			<destination>{2a610865-4a82-4d89-be71-3015c54b9849}</destination>
+		</relationship>
 		<relationship name="audioFile">
 			<destination>{91994760-79cb-4bf2-9bf6-3a6e9bb3e9b9}</destination>
 		</relationship>
@@ -117,6 +120,14 @@
 	</object>
 	<object class="MixerBusPanner" id="{924242af-c976-41b5-bf65-46bdb1bf581f}" />
 	<object class="MixerBusFader" id="{9d54ff02-8a63-4d98-aa97-4ca8df433b8a}" />
+	<object class="RandomizerModulator" id="{2a610865-4a82-4d89-be71-3015c54b9849}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>pitch</value>
+		</property>
+		<property name="amount">
+			<value>11</value>
+		</property>
+	</object>
 	<object class="MixerBusEffectChain" id="{a7f37595-d703-497b-a65f-34d0913bd509}">
 		<relationship name="effects">
 			<destination>{8785c927-98bd-48fc-a571-820fb12e0d7d}</destination>
@@ -128,11 +139,17 @@
 	<object class="MixerBusFader" id="{a2d43c4a-af0a-456c-b2a7-53f3b4e23d2d}" />
 	<object class="MixerBusFader" id="{8785c927-98bd-48fc-a571-820fb12e0d7d}" />
 	<object class="MultibandEqEffect" id="{c422b429-ef63-4a8f-a068-0ff05ebde5db}">
+		<property name="filterTypeB">
+			<value>14</value>
+		</property>
 		<property name="frequencyA">
-			<value>550.48114</value>
+			<value>816.034058</value>
+		</property>
+		<property name="frequencyB">
+			<value>539.192993</value>
 		</property>
 		<property name="qualityA">
-			<value>3.94366169</value>
+			<value>3.83965349</value>
 		</property>
 	</object>
 	<object class="SFXReverbEffect" id="{f10f3f70-097b-40b8-80fc-d8302fc3b30d}" />
