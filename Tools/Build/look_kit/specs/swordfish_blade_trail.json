@@ -1,0 +1,64 @@
+{
+  "name": "swordfish_blade_trail",
+  "round": "R2 (Docs/Shaders/WORLD_LOOK_SKILL_PLAN.md section 8)",
+  "fact": "where the sword just swept, and in what state (white-hot at rest, danger red energized, the white-out of a kill): the cut the swing made, read as the blade's own facets smeared along its path",
+  "replaces": "five hairline TrailRenderers (0.5 u camera-facing ribbons on Custom/ViewAngleBasedColorBlendHDR, alpha fading over 0.15 s): the audit's worst flat offender, 10 of its 72 signals (additive-sheet x5, unlit-by-content x5)",
+  "kept": "everything the sword's FX already does: the comb of five streaks tip to hilt, the even spacing and the end inset, the 0.15 s life, the linear taper, the live blade colour through a MaterialPropertyBlock (SwordfishSwordFXController.ApplyTracerColor), the blade, its crackle and its flashes untouched (Garrett 2026-12-09 on R1: keep the bespoke work, add juice subtly, don't overdo it)",
+  "owner": {
+    "what": "the Swordfish's blade",
+    "size": "blade thickness (the capsule's ~10 u, RHINO_ENERGY_SWORD.md section 4: 'the tracers belong on that order')",
+    "thickness_units": 10,
+    "radius_units": [60, 240],
+    "radius_note": "the blade's LENGTH (60 u at rest, 240 u at full Space): the streak's width is a share of the blade's thickness, which does not grow with Space",
+    "chase_distance_units": 70
+  },
+  "primitive": "swept_volume",
+  "rules": [1, 3, 4, 6, 7, 9, 10, 11, 13],
+  "section": {
+    "shape": "a square diamond (four flat facets at right angles, a square section turned 45 degrees): one diagonal down the blade, the other across the swing",
+    "head_width_units": 1.2,
+    "head_width_share": 0.12,
+    "why_width": "0.12 of the blade's thickness: about 16 px at the 70 u chase camera, so each of its two visible facets is ~8 px and the two-tone has room to read. 2.4x the old 0.5 u hairline's width, and smaller than the blade, so it is born inside the blade and never hangs past the point",
+    "depth_ratio": 1.0,
+    "why_depth": "the diagonals are equal, so the four facets meet at right angles and the two the camera sees always face it at clearly different angles (p90/p10 tone 2.6x on the gate). A flatter lozenge reads closer to a ribbon: 0.55 deep measured 1.97x and failed the tone-range floor; a ribbon has one facet and no range at all",
+    "width_curve_end": 0.0,
+    "max_samples": 24,
+    "min_vertex_distance": 0.5
+  },
+  "swing": {
+    "why": "the sample path verify.py and the clip sweep: a swipe as SwordfishShieldSwipeConfig authors it (90 deg of yaw in swipeOutSeconds 0.18, eased)",
+    "degrees": 90,
+    "start_degrees": -45,
+    "seconds": 0.18,
+    "blade_length_units": 60,
+    "hilt_offset_units": 6
+  },
+  "motion": {
+    "life_seconds": 0.15,
+    "in": "born_inside_owner",
+    "why_in": "the head is 1.2 u across inside a 10 u blade: the streak grows out of the blade as it moves, so there is no frame where it appears",
+    "out": "taper",
+    "why_out": "the width runs to zero at the tail (a point is laid exactly where the oldest sample ages out), so it tapers out, stays opaque and writes depth like every prism (rule 13; no transparent queue)"
+  },
+  "payoff_seconds": 0.18,
+  "payoff_note": "the swing it draws (swipeOutSeconds 0.18): the streak is gone before the blade has finished its return",
+  "colour": "the blade's live colour, driven by SwordfishSwordFXController through a MaterialPropertyBlock (_Color): the config's resting white, the danger red when energized, the flash; never the pilot's domain (the sword friendly-fires) and nothing keyed by element",
+  "material": "Assets/_Graphics/Materials/SwordfishSwordTrailMaterial.mat on CosmicShore/VolumeTrail (the facing two-tone, body 0.18 of the face), shared, MaterialPropertyBlock only",
+  "budget": {
+    "triangles": 202,
+    "materials": 1,
+    "renderers": 5,
+    "note": "per streak: (24 + 1) segments x 8 triangles + a 2-triangle head cap; five streaks, one material, one Graphics.RenderMesh each, nothing drawn while the blade is still"
+  },
+  "prefab": {
+    "path": "Assets/_Prefabs/Spacevessels/Swordfish.prefab",
+    "script": "Assets/_Scripts/Controller/FX/VolumeTrail.cs",
+    "count": 5
+  },
+  "distances": {
+    "chase": 70,
+    "far": 1000,
+    "far_note": "at 1,000 u a 1.2 u streak is about 1 px: the far view reads the blade (10 u, ~8 px) and its swing, not the streaks; the LOD drops nothing, the streak lives 0.15 s",
+    "card": "the Swordfish's card shows the hull and blade at rest: the streaks only exist in a swing, so the card shows none"
+  }
+}

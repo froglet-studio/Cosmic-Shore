@@ -19,7 +19,7 @@ OUT = ATLAS / "views-out"
 VIEWS_IN = ATLAS / "views-in"
 
 # Record keys a generator may write (VIEWS.md section 3). The build refuses any other key.
-RECORD_KEYS = {
+RECORD_KEYS = {"img", "form", "mesh", "tx", "big",
     "k", "n", "p", "c", "r", "x", "d", "f", "m", "ly", "st", "who", "t", "tg", "w", "path", "url", "im", "src", "body",
     # Code Atlas keys the code view carries through unchanged
     "ck", "cn", "l", "ty", "v", "sig", "tip", "hd", "ser", "mods", "tk", "uc", "wh", "lines", "sum", "ws", "tr", "sc",
@@ -35,6 +35,7 @@ REVERSE = {
     "decides": "decidedBy", "decidedBy": "decides", "risks": "riskTo", "riskTo": "risks",
     "when": "during", "during": "when", "same": "same", "games": "vessels", "vessels": "games",
     "elements": "abilities", "pilots": "flies", "lanes": "laneOf", "laneOf": "lanes",
+    "questions": "questionOf", "questionOf": "questions", "home": "homeOf", "homeOf": "home",
 }
 
 ID_RE = re.compile(r"^\S(.*\S)?$")

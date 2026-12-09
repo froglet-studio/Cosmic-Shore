@@ -749,6 +749,7 @@ namespace CosmicShore.Gameplay
 
             if (!CanCreditReport()) return;
             RoundStats.LifeformsKilled++;
+            CombatHitScoring.CreditCreatureKill(RoundStats, gameData != null ? gameData.ScoringRule : null);
         }
 
         /// <summary>
@@ -932,12 +933,13 @@ namespace CosmicShore.Gameplay
             if (!IsCreditableVolume(volume)) return;
             if (!PassesHitReportGuard(ref volume)) return;
 
-            StatsManager.CreditPrismSteal(RoundStats, volume, gameData ? gameData.VolumeLedger : null);
+            // The legacy counters only: the volume books took this steal from the server's own field (StatsManager.BookSteal).
+            StatsManager.CreditPrismSteal(RoundStats, volume);
 
             var victim = victimName.ToString();
             if (string.IsNullOrEmpty(victim) || gameData == null) return;
             if (gameData.TryGetRoundStats(victim, out IRoundStats victimStats))
-                StatsManager.DebitPrismSteal(victimStats, volume, gameData.VolumeLedger, -1f, RoundStats);
+                StatsManager.DebitPrismSteal(victimStats, volume);
         }
 
         /// <summary>
@@ -1155,6 +1157,7 @@ namespace CosmicShore.Gameplay
             NetDefaultVesselType.OnValueChanged += OnNetDefaultVesselTypeChanged;
             NetVesselId.OnValueChanged += OnNetVesselIdChanged;
             NetAvatarId.OnValueChanged += OnNetAvatarIdChanged;
+            SpawnTitleCard();   // Player.TitleCard.cs
 
             // --- Server writes (server-perm vars) ---
             // Domain is NOT assigned here. Humans default to Jade (the NetDomain
@@ -1296,6 +1299,7 @@ namespace CosmicShore.Gameplay
             NetDefaultVesselType.OnValueChanged -= OnNetDefaultVesselTypeChanged;
             NetVesselId.OnValueChanged -= OnNetVesselIdChanged;
             NetAvatarId.OnValueChanged -= OnNetAvatarIdChanged;
+            DespawnTitleCard();   // Player.TitleCard.cs
 
             if (playerDataService != null)
                 playerDataService.OnProfileChanged -= HandleProfileLoadedAfterSpawn;

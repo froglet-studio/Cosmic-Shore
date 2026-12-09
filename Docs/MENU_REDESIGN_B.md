@@ -11747,6 +11747,15 @@ leading with the row's verb (`FriendProfilePopup.rowVerbFirst`), written by `aut
 4 s), 7 (the whole row opens the card). Bugs 5 and 6 are left as they were: the card already offers Join beside Invite,
 and Spectate's greyed state needs a reason word the board does not give.
 
+**Second pass (2026-12-08):** Shombith, over a picture of the merged build: "Pretty sure this is the old friend UI".
+It was: the first build moved the seats and kept everything else. Now as the board draws it: the central halo (disc, ring
+and glow, 176 across, tinted the host's domain colour through `ArcadeLobbyList.hostHalo`) round the host, the host left of
+the row so its name fits beside the halo, every seat of the party in the row (`crownEverySeat`; a free seat is a ring
+with a +, "Open seat", "Invite a pilot"), no box round the party, no Invite button (the open seat is the invite; the
+fields are gone from `ArcadeLobbyList`), "You host · n seats open" left with Leave party right, one header line
+"Party 1 / 4 · 2 online", and no sea behind the drawer (`Sea_Window.mat`'s navy wash and waves were the blue). The seat
+role words are authored (`KitPartySlot`: "You · Host", "In your party"; they were C# literals).
+
 ## 268. Rev 174-179 mockups: match titles - the Title Codex, profile card themes and Customize, the pre-game card intro, the scoreboard, the profile, the 10-in-a-row reward (2026-12-08, awaiting a pick)
 
 **Asked (Shombith, 2026-12-08):** "at the end of each game every user should get a tag or a title. So the player who
@@ -11885,6 +11894,20 @@ screen, built on the layouts recommended on Rev 175-179:
 - **Rewards / RewardTypes:** the welcome reward in the app shell (reward cards, Rev 173 C). The generic rewards, each
   with its trigger: Welcome to Cosmic Shore, Training complete, First win, On a roll (5 matches in one session), New
   ladder step, Unbroken. What each one gives is a placeholder until Shombith names it.
+
+### 268.12 Built: the title foundation in Unity (2026-12-09, PR #2655, not merged, not run in Unity)
+
+The shared layer for the six screen threads (Shombith, 2026-12-09: "use seperate threads for seperate UIs"): the
+catalog asset from `titles.json` (`Tools/Build/author_title_catalog.py`), the pick rules (`MatchTitlePicker`, every peer
+picks the same titles from the synced round stats and raises `MatchTitles.Decided`), rarity and ladders
+(`TitleProgress`), TITLE_DATA kept by a new Cloud Code script `titles.js` (written and tested, NOT deployed:
+`TitleReportGate` off until Shombith approves the backend), the card's picks in `PLAYER_PROFILE.Identity.Display`, the
+card replicated in matches (`Player.NetTitleCard`), and the finished card as components: `TitleCardView` (card A),
+`TitleCardFrame` (halo, Rev 183 D band, Rev 185 B Depth ground, Rev 184 rarity effects, shader
+`CosmicShore/UI/TitleCard`, every colour from the worn colour set), `TitleBadgeView`, `TitleLineView`. API:
+`Docs/Titles/UNITY_API.md`. Shombith, 2026-12-09: "Once everything build unify the threads into this one and show
+each in frogma for my approval or edits": the screen threads report back to the titles thread, which puts every built
+screen beside its board in one round.
 
 ## 269. Rev 187 mockups: the Home pilot chip shows your title card, four ways (2026-12-09; A picked at today's size)
 

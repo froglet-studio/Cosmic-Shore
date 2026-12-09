@@ -219,6 +219,7 @@ namespace CosmicShore.Gameplay
         public bool IsDrifting { get; set; }
         public bool IsPortrait { get; set; }
         public bool IsSingleStickControls { get; set; }
+        public bool AimsWithRightStick { get; set; }
         public bool HasLiveProjectiles { get; set; }
         public bool IsStationary { get; set; }
 

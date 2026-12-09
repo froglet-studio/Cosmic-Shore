@@ -23,7 +23,12 @@ def ability_map(text):
 
         def g(k):
             m = re.search(rf"^    {k}: (.*(?:\n      .*)*)", blk, re.M)
-            return re.sub(r"\s+", " ", m.group(1)).strip().strip("'\"") if m else ""
+            if not m:
+                return ""
+            v = re.sub(r"\s+", " ", m.group(1)).strip()
+            if len(v) >= 2 and v[0] == v[-1] == "'":  # YAML single quotes: '' is one quote
+                return v[1:-1].replace("''", "'")
+            return v.strip("'\"")
         out[el] = {"label": g("AbilityLabel"), "desc": g("AbilityDescription"), "unlock": g("UnlockLevel"),
                    "upgrade": g("UpgradeLabel"), "upgradeDesc": g("UpgradeDescription"), "input": g("Input")}
     return out

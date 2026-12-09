@@ -223,3 +223,12 @@ wear, particles alive at one, baked light probes) is its section 2.
   same hue and less chroma catches them: Dusk's Heather (Lime face, hue 316) took Wild Plum's `AOEConicEdgeColor`
   (Ruby rim, hue 318). The seven rules compare pigments only; `author_colour_set_assets.py --check` compares every
   field, for the examples too since 2026-11-11.
+- **Retiring a traced colour by hand leaves every other set behind.** When a material stops being worn (the
+  Squirrel's RedAccent, 2026-12-02), its ids leave `colour_trace.json` and Photic's `TracedColors`
+  (`--write-photic`), but the other sets carry their own repainted copies: run `author_colour_set_assets.py` too, or
+  its `--check` fails on all 13. `colour_trace.py --check` names the set that is short.
+- **`colour_trace.py --build` in a cloud checkout rewrites unrelated counts** (38 lines on a clean tree, 2026-12-02,
+  with nothing changed), so a full rebuild there is noise in the diff. To retire a few ids, delete them from the table
+  (`json.load`, then `json.dump(indent=1, ensure_ascii=False)` round-trips the file exactly), lower `counts.traced` by
+  their `uses`, then `--write-photic` and `author_colour_set_assets.py`. A merge that conflicts in the table: take
+  bleeding-edge's side and remove the same ids again.
