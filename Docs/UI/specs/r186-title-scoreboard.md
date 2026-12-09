@@ -79,14 +79,14 @@ one every 0.25 s in finishing order (the board's `flipin`, .8 s + rank x .25 s).
 
 ## Questions
 
-- **Q1.** The soft text tint #B9C0EE (count line) has no token. Meanwhile: NeutralLightest.
-- **Q2.** The board's gap to the winner ("+7.83"). The scoring rule does not hand the scoreboard a gap. Meanwhile:
+- **Q1.** The count line's tint. Board: #B9C0EE, which has no token. Meanwhile: NeutralLightest.
+- **Q2.** The gap to the winner. Board: "+7.83" beside the score. The scoring rule does not hand the scoreboard a gap. Meanwhile:
   no gap; the score alone.
-- **Q3.** Arena (teams). The board draws only a free-for-all Skim Race. Meanwhile: one row in finishing order, the place
+- **Q3.** Arena (teams). Board: only a free-for-all Skim Race is drawn. Meanwhile: one row in finishing order, the place
   in the team's colour; no team heads.
-- **Q4.** The count line for other players: their TITLE_DATA is not readable from this client. Meanwhile: whatever
+- **Q4.** The count line for other players. Board: "88th time: Epic" under every card, but their TITLE_DATA is not readable from this client. Meanwhile: whatever
   count the award carries; empty when it carries none.
-- **Q5.** Rev 186 was published "awaiting approval". Meanwhile: built as drawn; the PR waits for the yes.
+- **Q5.** The pick. Board: Rev 186 was published "awaiting approval". Meanwhile: built as drawn; the PR waits for the yes.
 
 ## Build map
 
