@@ -11746,3 +11746,37 @@ leading with the row's verb (`FriendProfilePopup.rowVerbFirst`), written by `aut
 3 (a pilot who invited you shows Accept on their row), 4 (a Join that leaves your party asks first: press again within
 4 s), 7 (the whole row opens the card). Bugs 5 and 6 are left as they were: the card already offers Join beside Invite,
 and Spectate's greyed state needs a reason word the board does not give.
+## 276. Rev 181 mockups: The Gullbone Cup for three squads - joining a squad, the race and the end, three ways, and how it goes online (2026-12-08, picked: Lobby A, HUD C, End A)
+
+**Asked** (Shombith, 2026-12-08): "For ark race, legendary idea 3 squads can play this ark racing voyage, so 3 squads
+controlling separate arks with multi seat vessel support. For all of these we might need to rework the specific UIs as
+well so show me variations baby". Read as: each of the three Arks (Jade, Ruby, Gold) can be a squad of people, a squad's
+hull can be a crew vessel with a person in every seat (Rev 170 B), and the lobby, the race HUD and the end board change
+for it. The salvage and piracy voyages in the same message are another thread.
+
+**On the canvas**: Frogma v2, tab "Voyages playtest", "Rev 181 - The Gullbone Cup for three squads". Generator
+`Docs/MenuRedesignB/rounds/r181_ark_race_three_squads.py` (it loads the Rev 157 race kit and the Rev 164 C lobby);
+copies `Docs/MenuRedesignB/board/R181*.dc.html`. Drawn with 7 people (Jade: you on the Orca's helm, Marlo its sniper,
+Tern a Sparrow; Ruby: Sable and Wren in the Goby and Pistol; Gold: Quill a Swordfish, Rook a Tiger Moth), the AI on 8 seats.
+- Compare: the nine boards at 0.29, A B C across, lobby / race / end down.
+- A (recommended): **Docks** lobby, three Ark columns, every seat a chip, press an AI seat to sit in it (interactive);
+  **crew on the standings**, the built HUD with each standings row carrying its crew's faces and rival people named over
+  their hulls; **podium**, the Arks on steps with each crew under hers. Smallest change to the built HUD.
+- B: **race room table** (one row a squad, room code, Open seats Friends / Anyone / AI only, Even them out, host's Start);
+  **squad card** in the race (every seat and what it carries); **ledger** end (banked, plates, hits per seat, three awards).
+- C: **start line** lobby (board an Ark to join); **rival calls** in the race (a feed of what rival people do to you,
+  brackets on them, people per Ark on the strip); **finish line** end (gaps into Gullbone, each crew's line-up).
+- Net: the networking plan. One race room (UGS Relay, up to 12 people, a squad is a party of up to 4); the host is the
+  authority for the three Arks, plates (strike reported by the shooter, checked by the host), crystals (seeded ids,
+  claimed through the host) and the result; route worlds stay parallel as PARTY.md does today; seven named messages; four
+  playable steps (room + Arks, strikes + crystals, crew vessels, open seats + race again); risks (12 vessels + 3 Arks on
+  phones, no host migration, nothing run on two machines).
+- Notes.
+
+**Differs from the build**: the race today seats one squad of people and two AI squads (Invite a friend hidden, a
+friend's Ready not shared). Any option needs the race room and host authority on the Net board, the lobby page, the
+standings rows / squad card / feed in `VoyageRaceHud`, and an end board per seat. `check_mockup.py`: the HUD boards keep
+Rev 157's lime next hoop (Regatta's) and every board exceeds the 60-element noise budget (the world and the seats are
+drawn), as Rev 157 did. Not built, not run in Unity.
+
+**Picked (Shombith, 2026-12-08 23:29):** "keep A and use C's HUD ... for the in game hud and endgame scoreboard can use the A again": Lobby A (Docks), HUD C (rival calls), End A (podium). Step 1 of the networking plan built as a PR into `voyages` (branch claude/project-thread-39pj0b-build; Docs/Voyages/ARK_RACE.md "Three squads, their own Arks").
