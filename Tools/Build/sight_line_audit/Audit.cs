@@ -245,7 +245,7 @@ public static class Audit
     static bool Thresher(int seed, int i, List<RaceGate> g, List<Box> b, out bool closed)
     {
         closed = true;
-        var c = HeadlongCircuit.Generate(seed, ThresherTimeCourse.ForIntensity(i));
+        var c = ThresherTimeCourse.Build(seed, i);   // the clump lap since 2026-12-09
         if (c == null) return false; g.AddRange(c);
         var parts = new List<ThresherTimeNest.Part>();
         for (int k = 0; k < c.Count; k++)

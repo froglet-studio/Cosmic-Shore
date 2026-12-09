@@ -47,7 +47,8 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// The ladder. I1: gentle swings and an open course. I2: faster swings, a plain mace on every other straight.
+        /// The ladder. I1: gentle swings and an open course. I2: faster swings, a plain mace on every other straight
+        /// (a straight is a leg of at least <see cref="MaceMinLeg"/>).
         /// I3: a danger-headed mace on every straight. I4: the fastest swings, two maces a straight swinging against
         /// each other, and danger shutters across every mouth. The ring's top speed (length x swing x 2 pi / period) stays
         /// under the Thresher's 125 u/s cruise at every rung, so a pilot can always chase a ring down.
@@ -71,6 +72,13 @@ namespace CosmicShore.Gameplay
         public const float ShutterSpacing = 8f;
         /// <summary>How far a mace head reaches from its centre: the spike's centre plus half its cube.</summary>
         public const float HeadReach = SpikeReach + SpikeCube * 0.5f;
+        /// <summary>
+        /// The shortest leg that is a STRAIGHT (u), the only legs a mace hangs over. Since the clump course (2026-12-09,
+        /// <see cref="ThresherTimeCourse.Build"/>) a lap is hairpins of 134-260 u legs, where the rings already swing
+        /// across a tight turn, and crossings of 1,000 u and more, which are the straights the maces were made for. Every
+        /// leg of Headlong's octagon (470-610 u) was one.
+        /// </summary>
+        public const float MaceMinLeg = 400f;
         /// <summary>Where along a straight a mace hangs: away from both gates.</summary>
         static readonly float[] MaceFractions1 = { 0.5f };
         static readonly float[] MaceFractions2 = { 0.35f, 0.65f };
@@ -173,10 +181,12 @@ namespace CosmicShore.Gameplay
             float maceOmega = 2f * Mathf.PI / spec.MacePeriod;
             var fractions = spec.MacesPerLeg >= 2 ? MaceFractions2 : MaceFractions1;
             var kind = spec.MaceDanger ? PrismKind.Danger : PrismKind.Plain;
+            int straight = -1;
             for (int i = 0; i < n; i++)
             {
-                if (i % spec.MaceEveryNthLeg != 0) continue;
                 Vector3 a = course[i].Position, b = course[(i + 1) % n].Position;
+                if ((b - a).magnitude < MaceMinLeg) continue;   // a hairpin's leg, not a straight
+                if (++straight % spec.MaceEveryNthLeg != 0) continue;
                 Vector3 forward = (b - a).sqrMagnitude > 1e-6f ? (b - a).normalized : Vector3.forward;
                 for (int k = 0; k < fractions.Length; k++)
                 {

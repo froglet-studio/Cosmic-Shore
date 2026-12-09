@@ -16,14 +16,7 @@ namespace CosmicShore.Tests
         const float Inner = 480f, Outer = 1080f;   // the race cell's shell (ThresherTimeCourseTests)
         static readonly int[] Seeds = { 1, 2, 3, 7, 11, 23, 42, 101, 102, 103, 7001, 7002 };
 
-        static List<RaceGate> Lap(int intensity, int seed)
-        {
-            var s = ThresherTimeCourse.ForIntensity(intensity);
-            s.InnerRadius = Inner;
-            s.OuterRadius = Outer;
-            s.FirstGateDirection = Vector3.up;
-            return HeadlongCircuit.Generate(seed, s);
-        }
+        static List<RaceGate> Lap(int intensity, int seed) => ThresherTimeCourse.Build(seed, intensity);
 
         sealed class Laid
         {
@@ -88,8 +81,13 @@ namespace CosmicShore.Tests
                     if (!laid.Stands[i]) continue;
                     legs.Add(laid.Parts[i].Leg);
                 }
-                Assert.GreaterOrEqual(legs.Count, 3, $"seed {seed}: ruins on at least three legs");
-                Assert.LessOrEqual(legs.Count, ThresherTimeCourse.GatesPerLap - 1, $"seed {seed}: the closing leg carries none");
+                // Since the clump lap (2026-12-09) only the crossings are long enough for a ruin (a hairpin's legs are
+                // under SpearlineRuins.MinLegLength): four at I4, the closing one bare.
+                int per = ThresherTimeCourse.ClumpSettings.ForIntensity(4).RingsPerClump;
+                Assert.GreaterOrEqual(legs.Count, 2, $"seed {seed}: ruins on at least two crossings");
+                foreach (int leg in legs)
+                    Assert.AreEqual(per - 1, leg % per, $"seed {seed}: a ruin on leg {leg}, inside a clump");
+                Assert.IsFalse(legs.Contains(laid.Lap.Count - 1), $"seed {seed}: the closing leg carries none");
             }
         }
 

@@ -9,6 +9,64 @@
 > through waypoints, and win the track". The nests of §0 (2026-11-04 to 11-07) stay in the code behind
 > `nestsAtGates`, authored OFF; the places (§0's plants and creatures) stay on.
 
+> **Since 2026-12-09 the lap is CLUMPS OF RINGS ACROSS THE CELL** (Garrett: "thresher and tiger moth have abilities that
+> are fun for covering large distances at once. their time arcade maps at all intensity levels need to be designed to
+> send players across the cell to different clumps of rings"). Section 00 below. Sections 1 and 3 (Headlong's octagon,
+> the corner ladder) are the record of the circuit it replaced.
+
+## 00. Clumps across the cell (Garrett, 2026-12-09)
+
+The octagon's legs were 470 to 610 u, so the Thresher's best move (an aimed launch, x4.8, up to 2,299 u/s, carrying about
+1,450 u above cruise before it bleeds out) was always thrown wide of the next corner. Now a lap is three or four CLUMPS on
+opposite sides of the cell, and every leg between two clumps is a crossing of the cell.
+
+- **A crossing** runs 1,000 to 1,540 u from the clump's last ring to the next clump's first: 8 to 12 s at the 125 u/s
+  cruise, about a second after an aimed launch. Every crossing is more than twice a ceiling sling's 90 % bleed (404 u),
+  so the boosted launch, not the plain sling or the cruise, is the way across.
+- **A clump is a hairpin round one point.** Its three rings stand on an arc about the clump's centre, tangent to the
+  crossing that arrives and to the one that leaves, so the arc turns the flight from one crossing onto the next. Plant at
+  the centre, swing through the rings, and the last ring already faces the next crossing: let go there. A pilot who never
+  slings flies the arc at cruise (every corner at least 1.6 times the 60 u cruise circle).
+- **The ladder:**
+
+  | | I1 | I2 | I3 | I4 |
+  |---|---|---|---|---|
+  | Shape | triangle, 3 clumps | triangle, 3 clumps | tetrahedron, 4 clumps (leaves the spawn plane) | tetrahedron, 4 clumps |
+  | Hairpin radius | 260 u (holds a ceiling sling, 229 u) | 210 u | 180 u | 150 u |
+  | Wander off the shape | 8 deg | 14 deg | 12 deg | 18 deg |
+  | Mouth | 96 | 72 | 58 | 46 |
+  | Rings a lap / a race (2 laps) | 9 / 18 | 9 / 18 | 12 / 24 | 12 / 24 |
+  | Crossings (400 seeds) | 1,094..1,222 u | 1,150..1,381 u | 1,074..1,417 u | 1,001..1,540 u |
+  | Hairpin legs | 245..268 u | 188..221 u | 164..190 u | 129..162 u |
+  | Lap (median) / race | 4,985 / 9,970 u | 4,986 / 9,972 u | 6,470 / 12,940 u | 6,423 / 12,845 u |
+
+  The octagon's race was 9.4 to 10.4 k u at every rung, so I1 and I2 are the same length and I3 and I4 are about 25 %
+  longer at cruise; most of the extra is crossing, which a launch flies in a second.
+- **Ring 0 is on the spawn pole** (every pilot on the equatorial spawn ring is the same distance from it), the lap's
+  orientation is spun by the seed, and every mouth stays inside the shell (measured [700, 1016] u against [480, 1060]).
+- **The Belfry rides on top unchanged, except for one rule:** a mace hangs only over a leg of at least
+  `ThresherBelfry.MaceMinLeg` (400 u), so the maces swing across the crossings and never inside a hairpin, and "every
+  other straight" (I2) counts crossings. Per lap: I2 2 maces, I3 4, I4 8 (two a crossing); moving prisms at most
+  45 / 82 / 128 / 448, the same 448 at I4 as before. The I4 garden ruins stand on the crossings (a hairpin leg is under
+  Spearline's 380 u minimum), the closing crossing bare: 254 to 760 standing prisms a lap.
+- **The race length is the course's.** `ThresherTimeCourseSource.AuthoredGateTarget` answers laps x
+  `ThresherTimeCourse.RingsPerLap` (18 / 18 / 24 / 24); `thresherTimeGateTarget` (16) sized the octagon and is only the
+  pre-race placeholder now. The comeback rate (0.45 a gate) was sized on 16, so a quarter-race deficit now buys a little
+  more (5-6 gates, 2.3-2.7 levels).
+- **Code.** `ThresherTimeCourse.Build` and `ClumpSettings` (pure); `ThresherTimeCourseSource.Build` calls it. The octagon's
+  `ForIntensity`, `GatesPerLap` and `BaseRadius` are gone; the card art harness and the sight-line audit lay the clump lap.
+  Tests: `ThresherTimeCourseTests` (closed lap, pole, shell, mouths apart, every crossing crosses the cell to a clump of its
+  own, hairpins flyable at cruise and tightening, rings face the flight, ladder, determinism, the Belfry's maces on the
+  crossings and its budget), `ThresherTimeRuinsTests` (ruins on crossings only). All of them, with `ThresherBelfryTests`,
+  run without Unity: `bash Tools/Build/thresher_time_course_harness/run_tests.sh --self-test` (37 tests, five negative
+  controls).
+- **Not done.** Never flown. The AI flies gate to gate as before and its trained launch policy
+  (`ThresherAIBoostPolicy_ThresherTime`) was fitted on the octagon; it relearns automatically on the new lap.
+  `Tools/Build/thresher_time_sim.py` (the offline race model the Compute evaluator uses; Compute is paused) still models
+  the octagon. The card art PNG was not re-rendered. What to look for when it is flown: do you plant at a clump and
+  launch across, or cruise the crossings? Is a crossing at cruise long enough to feel like a penalty (it should), and
+  does the I4 race land near the octagon's times or longer?
+
 ## 0a. The Belfry: a clockwork course (Yash, 2026-11-07)
 
 > "can't we make the time game of thresher different, it should be about the time element"

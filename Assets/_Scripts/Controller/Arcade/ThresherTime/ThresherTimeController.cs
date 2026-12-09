@@ -114,8 +114,8 @@ namespace CosmicShore.Gameplay
 
         protected override string ModeName => "Thresher Time";
 
-        /// <summary>The Thresher's circuit (<see cref="ThresherTimeCourseSource"/>): Headlong's solver,
-        /// <see cref="ThresherTimeCourse.ForIntensity"/>'s settings, target/laps gates per lap.</summary>
+        /// <summary>The Thresher's lap (<see cref="ThresherTimeCourseSource"/>): clumps of rings across the cell,
+        /// <see cref="ThresherTimeCourse.Build"/> (2026-12-09), flown <c>laps</c> times.</summary>
         protected override RaceCourseSource CreateCourseSource() =>
             new ThresherTimeCourseSource { Laps = laps };
 

@@ -642,9 +642,9 @@ namespace CosmicShore.ScriptableObjects
                  "and the size of the circuit. 10 = two laps of five. 0 uses the default.")]
         [Min(0)] public int warplineGateTarget = 10;
 
-        [Tooltip("Thresher Time: gate threadings that win the race - LAPS x RINGS, not rings. The " +
-                 "controller lays target/laps rings, so this one number is both the finish line " +
-                 "and the size of the circuit. 16 = two laps of eight. 0 uses the default.")]
+        [Tooltip("Thresher Time: the pre-race placeholder only. Since 2026-12-09 the laid course of " +
+                 "clumps decides the finish line (two laps of 9 / 9 / 12 / 12 rings at I1-I4); 16 " +
+                 "sized the old eight-ring circuit. 0 uses the default.")]
         [Min(0)] public int thresherTimeGateTarget = 16;
 
         [Tooltip("Wrasse Run: gate threadings that win the race - LAPS x RINGS, not rings. The " +
@@ -1310,7 +1310,7 @@ namespace CosmicShore.ScriptableObjects
         /// <summary>
         /// Thresher Time race length ("thread N gates", i.e. laps x rings): the configured value
         /// when &gt; 0, otherwise <see cref="DefaultThresherTimeGateTarget"/>. Read by
-        /// <c>ThresherTimeController.AuthoredGateTarget</c>, which the turn monitor asks in turn.
+        /// <c>ThresherTimeController.AuthoredGateTarget</c>; since 2026-12-09 the course source answers instead.
         /// </summary>
         public int GetThresherTimeGateTarget() =>
             thresherTimeGateTarget > 0 ? thresherTimeGateTarget : DefaultThresherTimeGateTarget;

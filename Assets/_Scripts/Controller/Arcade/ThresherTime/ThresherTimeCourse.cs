@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace CosmicShore.Gameplay
@@ -5,8 +6,8 @@ namespace CosmicShore.Gameplay
     /// <summary>
     /// The Thresher's circuit, stated against the THRESHER's own flight model - every number below
     /// is read off Thresher.prefab, ThresherConfig.asset and VesselTransformer rather than picked
-    /// by eye, and the intensity ladder is derived from them. The solver is
-    /// <see cref="HeadlongCircuit"/>, shared: what makes this course the Thresher's is the CUT.
+    /// by eye. The lap is CLUMPS of rings across the cell (<see cref="Build"/>, since 2026-12-09); until then it was
+    /// <see cref="HeadlongCircuit"/>'s octagon cut against the curve below.
     ///
     /// <para><b>The Thresher's speed is not its throttle.</b> It cruises at <c>15 + 110</c> =
     /// 125 u/s at full throttle and turns at a flat 120 deg/s (`RotationThrottleScaler` 0, so the
@@ -187,64 +188,151 @@ namespace CosmicShore.Gameplay
             return CruiseSpeed * t + (releaseSpeed - CruiseSpeed) * share / ThrottleTrackingRate;
         }
 
+        // ── The course: clumps of rings across the cell (2026-12-09) ─────────
+
         /// <summary>
-        /// The shipped circuit per intensity. <b>INTENSITY IS WHAT MIX OF CORNERS A LAP ASKS
-        /// FOR</b> - Headlong's, Redline's and Grizzly Time's rule, cut against the Thresher's
-        /// sling curve. Eight gates a lap on Headlong's 800 u ring: every leg holds a ceiling
-        /// sling's bleed, so every leg is somewhere to spend one. Measured median hardest corner
-        /// per level: 100% / 71% / 59% / 44% of top speed, with 0 / 1 / 2 / 3 corners costing
-        /// sling. See <see cref="ThresherTimeCourse"/> for the curve; the measured ladder is in
-        /// THRESHERTIME.md §3 and asserted by ThresherTimeCourseTests.
+        /// The shipped lap at <paramref name="intensity"/>: <see cref="ClumpSettings.Clumps"/> CLUMPS of rings on
+        /// opposite sides of the cell, flown in order and closed into a lap (Garrett, 2026-12-09: "thresher and tiger moth
+        /// have abilities that are fun for covering large distances at once. their time arcade maps at all intensity
+        /// levels need to be designed to send players across the cell to different clumps of rings").
+        ///
+        /// <para><b>A crossing is where the sling pays.</b> Between clumps the line runs 1,000 to 1,500 u straight across
+        /// the cell: at cruise that is 8 to 12 s, and an aimed launch (x4.8, up to 2,299 u/s, bleeding back at 1.5/s,
+        /// so ~1,450 u carried above cruise) covers it in about a second. On Headlong's octagon (until 2026-12-09) every
+        /// leg was 470-610 u and a launch was thrown wide of the next corner.</para>
+        ///
+        /// <para><b>A clump is a hairpin round one point.</b> Its rings sit on an arc of
+        /// <see cref="ClumpSettings.HairpinRadius"/> about the clump's centre, tangent to the crossing that arrives and
+        /// to the crossing that leaves, so the arc turns the flight from one to the other. Plant there, swing through the
+        /// rings and let go on the next crossing's line: a plant is itself a corner (THRESHERTIME.md §1), and this is the
+        /// corner every clump asks for. A pilot who never slings flies the arc at cruise: its radius is at least 2.5
+        /// times the 60 u cruise circle on every rung.</para>
+        ///
+        /// <para><b>The ladder.</b> I1 and I2 are a triangle of three clumps (a 120 degree hairpin each), I3 and I4 a
+        /// loop round the four corners of a tetrahedron, so the crossings leave the spawn plane. The hairpin tightens
+        /// (260 -> 150 u: I1's holds a ceiling sling, 229 u, the rest must be planted or bled), the mouths shrink
+        /// (Headlong's 96 -> 46), and the clumps wander further off the regular shape (8 -> 18 degrees). The Belfry
+        /// swings the rings on top of it (<see cref="ThresherBelfry"/>).</para>
+        ///
+        /// <para>Pure: <see cref="RaceCourseGeometry.Rng"/> only, so every peer lays the same lap from the seed. Ring 0
+        /// sits on the spawn pole (the one direction every pilot on the equatorial spawn ring is equidistant from) and
+        /// every ring stays inside the course shell. ThresherTimeCourseTests holds each property over many seeds.</para>
         /// </summary>
-        public static HeadlongCircuitSettings ForIntensity(int intensity)
+        public static List<RaceGate> Build(int seed, int intensity)
         {
-            int i = Mathf.Clamp(intensity, 1, 4);
-            float full = FullSlingRadius;
-            return new HeadlongCircuitSettings
+            var s = ClumpSettings.ForIntensity(intensity);
+            var rng = new RaceCourseGeometry.Rng(seed);
+            int n = Mathf.Max(3, s.Clumps);
+            int k = Mathf.Max(2, s.RingsPerClump);
+
+            // The regular shape, clump 0 on the pole; then every other clump wanders off it.
+            var centres = new Vector3[n];
+            for (int j = 0; j < n; j++)
             {
-                GateCount = GatesPerLap,
-                BaseRadius = BaseRadius,
-                // Grizzly Time's profiles: the two hulls' reference circles are within 8% of each
-                // other (229 u here, 211 u there), and measured against the Thresher's curve they
-                // give the 0 / 1 / 2 / 3 ladder unchanged.
-                CornerProfile = new[]
+                Vector3 v = Corner(n, j);
+                if (j > 0) v = RaceCourseGeometry.Deflect(ref rng, v, s.JitterDegrees);
+                centres[j] = v * s.ClumpSphereRadius;
+            }
+
+            var gates = new List<RaceGate>(n * k);
+            for (int j = 0; j < n; j++)
+            {
+                Vector3 o = centres[j];
+                Vector3 arrive = RaceCourseGeometry.SafeNormalize(o - centres[(j + n - 1) % n], Vector3.forward);
+                Vector3 leave = RaceCourseGeometry.SafeNormalize(centres[(j + 1) % n] - o, arrive);
+                // The hairpin's frame: m along the flight at the arc's middle, inward toward where the turn goes.
+                Vector3 m = RaceCourseGeometry.SafeNormalize(arrive + leave, RaceCourseGeometry.Perpendicular(arrive));
+                Vector3 inward = RaceCourseGeometry.SafeNormalize(leave - arrive, RaceCourseGeometry.Perpendicular(m));
+                float turn = RaceCourseGeometry.Angle(arrive, leave) * Mathf.Deg2Rad;
+                for (int r = 0; r < k; r++)
                 {
-                    new[] { 125f,  90f,  60f,  40f,  25f,  12f,   5f,   3f },
-                    new[] { 110f,  90f,  60f,  40f,  25f,  18f,  12f,   5f },
-                    new[] { 150f, 135f,  60f,   6f,   4f,   3f,   2f,   1f },
-                    new[] { 140f, 135f,  70f,   6f,   4f,   3f,   2f,   1f },
-                }[i - 1],
-                // The SAFETY floor in the Thresher's own units (183 / 114 / 103 / 96 u): at least
-                // 1.6x its 60 u cruise circle at every level, so a corner the solver overshot is
-                // still one a Thresher that never slings - every AI - flies at full throttle. Not
-                // the design - CornerProfile is. CornerRadiusFactor stays 0: it would be read as a
-                // fraction of the RHINO's flat-out radius.
-                CornerRadiusFactor = 0f,
-                CornerFloorRadius = new[] { 0.80f, 0.50f, 0.45f, 0.42f }[i - 1] * full,
-                RadialSwing = 0.42f,
-                // THE reach dial (REDLINE.md §4), Grizzly Time's spreads: level 2's single 110
-                // has to be squeezed hard to cost anything; level 3's two big turns sit half a
-                // lap apart and pull the ring into a lens on their own.
-                AngularSpread = new[] { 1.2f, 4.0f, 2.0f, 4.0f }[i - 1],
-                LateralPerturbation = new[] { 120f, 170f, 215f, 260f }[i - 1],
-                // The mouth - Headlong's (the Rhino's): a sling arrives at up to 479 u/s, a
-                // Rhino's pace, on a hull that corrects at only 120 deg/s - a 229 u circle at
-                // the ceiling, so its lateral authority on the way in is a Rhino's too.
-                RingRadius = new[] { 96f, 72f, 58f, 46f }[i - 1],
-                AxisJitterDegrees = new[] { 20f, 28f, 36f, 44f }[i - 1],
-                // Must COVER half the level's hardest turn (a gate faces its corner's bisector,
-                // so the jitter budget is `cap - halfTurn` and clamps to zero past it). Measured
-                // worst half-turns: 43.5 / 67.2 / 68.2 / 73.3.
-                MaxPresentDegrees = new[] { 50f, 70f, 72f, 76f }[i - 1],
-            };
+                    float theta = -0.5f * turn + turn * r / (k - 1);
+                    Vector3 p = o + s.HairpinRadius * (-inward * Mathf.Cos(theta) + m * Mathf.Sin(theta));
+                    Vector3 axis = RaceCourseGeometry.SafeNormalize(inward * Mathf.Sin(theta) + m * Mathf.Cos(theta), m);
+                    gates.Add(new RaceGate(p, axis, s.RingRadius));
+                }
+            }
+
+            // Ring 0 onto the pole, then a seeded spin about it: the lap's orientation differs every race.
+            Vector3 first = RaceCourseGeometry.SafeNormalize(gates[0].Position, Vector3.up);
+            Vector3 tilt = Vector3.Cross(first, Vector3.up);
+            float tiltAngle = RaceCourseGeometry.Angle(first, Vector3.up) * Mathf.Deg2Rad;
+            tilt = tilt.sqrMagnitude > 1e-8f ? tilt.normalized : Vector3.zero;   // RotateAbout takes a unit axis
+            float spin = rng.Range(0f, 2f * Mathf.PI);
+            for (int i = 0; i < gates.Count; i++)
+            {
+                Vector3 p = gates[i].Position, a = gates[i].Axis;
+                if (tilt.sqrMagnitude > 1e-8f && tiltAngle > 1e-5f)
+                {
+                    p = RaceCourseGeometry.RotateAbout(p, tilt, tiltAngle);
+                    a = RaceCourseGeometry.RotateAbout(a, tilt, tiltAngle);
+                }
+                p = RaceCourseGeometry.RotateAbout(p, Vector3.up, spin);
+                a = RaceCourseGeometry.RotateAbout(a, Vector3.up, spin);
+                gates[i] = new RaceGate(p, RaceCourseGeometry.SafeNormalize(a, Vector3.forward), gates[i].Radius);
+            }
+            return gates;
         }
 
-        /// <summary>Rings per lap. The race target is <c>laps x GatesPerLap</c>.</summary>
-        public const int GatesPerLap = 8;
+        /// <summary>Clump <paramref name="j"/> of the regular shape, a unit vector: three on a great circle through the
+        /// pole, 120 degrees apart; or the four corners of a tetrahedron with one on the pole.</summary>
+        public static Vector3 Corner(int clumps, int j)
+        {
+            if (clumps == 4)
+            {
+                if (j == 0) return Vector3.up;
+                float polar = Mathf.Acos(-1f / 3f);
+                float azimuth = (j - 1) * 2f * Mathf.PI / 3f;
+                return new Vector3(Mathf.Sin(polar) * Mathf.Cos(azimuth), Mathf.Cos(polar), Mathf.Sin(polar) * Mathf.Sin(azimuth));
+            }
+            float a = j * 2f * Mathf.PI / Mathf.Max(3, clumps);
+            return new Vector3(Mathf.Sin(a), Mathf.Cos(a), 0f);
+        }
 
-        /// <summary>The circuit's base circle - Headlong's octagon at 800, mid-shell. Eight gates
-        /// leave 470-610 u legs at the median: every one longer than a ceiling sling's 90% bleed
-        /// (~404 u), so a sling released on a leg is spent on it.</summary>
-        public const float BaseRadius = 800f;
+        /// <summary>Rings a lap lays at <paramref name="intensity"/>: clumps x rings a clump.</summary>
+        public static int RingsPerLap(int intensity)
+        {
+            var s = ClumpSettings.ForIntensity(intensity);
+            return Mathf.Max(3, s.Clumps) * Mathf.Max(2, s.RingsPerClump);
+        }
+
+        /// <summary>One rung of the clump course.</summary>
+        public struct ClumpSettings
+        {
+            /// <summary>Clumps a lap: 3 is a triangle, 4 the corners of a tetrahedron.</summary>
+            public int Clumps;
+
+            /// <summary>Rings in a clump's hairpin: entry, apex, exit.</summary>
+            public int RingsPerClump;
+
+            /// <summary>The hairpin's radius about the clump's centre (u): where to plant, and the circle a pilot who
+            /// never slings flies through the clump.</summary>
+            public float HairpinRadius;
+
+            /// <summary>How far every clump's centre is from the cell's centre (u). With the hairpin bulging outward from
+            /// it, this keeps every mouth inside the shell (measured [705, 1016] u).</summary>
+            public float ClumpSphereRadius;
+
+            /// <summary>How far each clump but the first wanders off the regular shape (degrees).</summary>
+            public float JitterDegrees;
+
+            /// <summary>The mouth: Headlong's, as before (a sling arrives at a Rhino's pace on a hull that turns at
+            /// 120 deg/s).</summary>
+            public float RingRadius;
+
+            public static ClumpSettings ForIntensity(int intensity)
+            {
+                int i = Mathf.Clamp(intensity, 1, 4) - 1;
+                return new ClumpSettings
+                {
+                    Clumps = new[] { 3, 3, 4, 4 }[i],
+                    RingsPerClump = 3,
+                    HairpinRadius = new[] { 260f, 210f, 180f, 150f }[i],
+                    ClumpSphereRadius = new[] { 660f, 720f, 770f, 810f }[i],
+                    JitterDegrees = new[] { 8f, 14f, 12f, 18f }[i],
+                    RingRadius = new[] { 96f, 72f, 58f, 46f }[i],
+                };
+            }
+        }
     }
 }
