@@ -1,0 +1,68 @@
+{
+  "name": "Prism Minnow",
+  "n": 180,
+  "genome": {
+    "r_sep": 1.0275746602896698,
+    "r_ali": 5.600598028166911,
+    "r_coh": 10.45596763049937,
+    "w_sep": 2.5406221881537654,
+    "w_ali": 3.389145313848639,
+    "w_coh": 1.3041765845419688,
+    "v_min": 1.6,
+    "v_max": 2.200000000000001,
+    "turn": 0.4,
+    "blind": 0.3,
+    "level": 1.6,
+    "mill": 0.0,
+    "pulse_amp": 0.0,
+    "pulse_hz": 0.1,
+    "pulse_sync": 0.0,
+    "noise": 0.0,
+    "home": 0.15,
+    "leader_frac": 0.0,
+    "leader_w": 0.0,
+    "pred_w": 0.0,
+    "pred_r": 6.0,
+    "split": 0.0,
+    "vert_osc": 0.0
+  },
+  "target": {
+    "polar": 0.95,
+    "nnd": 0.9,
+    "speed_cv": 0.04,
+    "groups": 1,
+    "flatness": 0.6
+  },
+  "achieved": {
+    "polar": 0.9647970944139528,
+    "mill": 0.10177770903841794,
+    "nnd": 0.9883099041604159,
+    "extent": 14.49286093806247,
+    "flatness": 0.5203819234619738,
+    "speed_cv": 0.062240737462784114,
+    "groups": 1.5
+  },
+  "score": -0.21005089520268833,
+  "style": {
+    "bg": [
+      4,
+      10,
+      24
+    ],
+    "body": [
+      120,
+      255,
+      240
+    ],
+    "accent": [
+      255,
+      140,
+      255
+    ],
+    "glyph": "dart",
+    "scale": 1.4,
+    "view": 0.15,
+    "orbit": 0.003
+  },
+  "notes": "Crisp, lockstep shard-school that flashes in unison like a thrown handful of crystal; follow it to find fresh crystal spawns."
+}
