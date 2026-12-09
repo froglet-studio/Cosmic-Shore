@@ -83,16 +83,44 @@ namespace CosmicShore.Gameplay
             if (filled == null || candidates == null || candidates.Count == 0) return 0;
             if (pitch <= 0f || radius <= 0f || maxClaims <= 0 || maxWaves <= 0) return 0;
 
-            float r2 = radius * radius;
-            int reach = Mathf.CeilToInt(radius / pitch);
-            BucketCandidates(candidates, pitch, r2);
-
             foreach (var site in filled)
                 foreach (var d in Neighbours)
                 {
                     var n = site + d;
                     if (!filled.Contains(n)) _edge.Add(n);
                 }
+
+            return RunWaves(filled, candidates, pitch, radius, maxClaims, maxWaves, into);
+        }
+
+        /// <summary>
+        /// Plan one sweep over a BATCH of the edge: the same waves as <see cref="Plan"/>, but the first wave starts
+        /// from <paramref name="edge"/> (the open sites of one chunk, kept incrementally by
+        /// <see cref="SerpentWallEdgePool"/>) instead of an edge rebuilt from every filled site, so the cost no
+        /// longer grows with the wall. Later waves still open the neighbours of the sites they fill, so one sweep
+        /// creeps along a trail exactly as before. <paramref name="filled"/> is read, never changed.
+        /// </summary>
+        public int PlanFromEdge(HashSet<Vector2Int> filled, List<Vector2Int> edge, List<Vector3> candidates,
+            float pitch, float radius, int maxClaims, int maxWaves, List<Claim> into)
+        {
+            into.Clear();
+            _edge.Clear();
+            _added.Clear();
+            if (filled == null || edge == null || candidates == null || candidates.Count == 0) return 0;
+            if (pitch <= 0f || radius <= 0f || maxClaims <= 0 || maxWaves <= 0) return 0;
+
+            foreach (var site in edge)
+                if (!filled.Contains(site)) _edge.Add(site);
+
+            return RunWaves(filled, candidates, pitch, radius, maxClaims, maxWaves, into);
+        }
+
+        int RunWaves(HashSet<Vector2Int> filled, List<Vector3> candidates, float pitch, float radius,
+            int maxClaims, int maxWaves, List<Claim> into)
+        {
+            float r2 = radius * radius;
+            int reach = Mathf.CeilToInt(radius / pitch);
+            BucketCandidates(candidates, pitch, r2);
 
             for (int wave = 0; wave < maxWaves && _edge.Count > 0 && into.Count < maxClaims; wave++)
             {

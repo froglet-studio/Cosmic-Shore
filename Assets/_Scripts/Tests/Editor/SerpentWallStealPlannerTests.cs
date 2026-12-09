@@ -110,5 +110,55 @@ namespace CosmicShore.Tests
             var claims = Plan(filled, beside, radius: 5f);
             Assert.AreEqual(0, claims[new Vector2Int(3, 1)]);
         }
+
+        [Test]
+        public void ABatchOfTheEdgeStillCreepsAlongATrail()
+        {
+            // The wall is handed one chunk's edge, the single site (1, 0): the first wave starts there, and every
+            // later wave opens the neighbours of what it filled, so the batch creeps along the whole trail.
+            var trail = new List<Vector3>();
+            for (int k = 1; k <= 10; k++) trail.Add(new Vector3(k * Pitch, 0f, 0f));
+            var claims = new List<SerpentWallStealPlanner.Claim>();
+            new SerpentWallStealPlanner().PlanFromEdge(SeedOnly(), new List<Vector2Int> { new(1, 0) }, trail,
+                Pitch, 20f, 100, 10, claims);
+            Assert.AreEqual(10, claims.Count);
+        }
+
+        [Test]
+        public void ABatchStartsOnlyFromTheEdgeItIsGiven()
+        {
+            // A prism beside (-1, 0) only: a batch holding the right-hand edge takes nothing in its first wave.
+            var left = new List<Vector3> { new(-Pitch, 0f, 0f) };
+            var claims = new List<SerpentWallStealPlanner.Claim>();
+            var planner = new SerpentWallStealPlanner();
+            planner.PlanFromEdge(SeedOnly(), new List<Vector2Int> { new(1, 0) }, left, Pitch, 5f, 100, 1, claims);
+            Assert.AreEqual(0, claims.Count);
+            planner.PlanFromEdge(SeedOnly(), new List<Vector2Int> { new(-1, 0) }, left, Pitch, 5f, 100, 1, claims);
+            Assert.AreEqual(1, claims.Count);
+        }
+
+        [Test]
+        public void TheWholeEdgeAsOneBatchPlansExactlyAsTheFullSweep()
+        {
+            var filled = new HashSet<Vector2Int> { Vector2Int.zero, new(1, 0), new(2, 0), new(2, 1) };
+            var cloud = new List<Vector3>();
+            for (int x = -3; x <= 5; x++)
+            for (int y = -3; y <= 4; y++)
+                cloud.Add(new Vector3(x * Pitch + 2f, y * Pitch - 1f, (x + y) % 3));
+            var edge = new List<Vector2Int>();
+            foreach (var site in filled)
+                foreach (var d in new[] { Vector2Int.right, Vector2Int.up, Vector2Int.left, Vector2Int.down })
+                    if (!filled.Contains(site + d) && !edge.Contains(site + d)) edge.Add(site + d);
+
+            var full = new List<SerpentWallStealPlanner.Claim>();
+            var batch = new List<SerpentWallStealPlanner.Claim>();
+            new SerpentWallStealPlanner().Plan(filled, cloud, Pitch, 9f, 500, 3, full);
+            new SerpentWallStealPlanner().PlanFromEdge(filled, edge, cloud, Pitch, 9f, 500, 3, batch);
+            var a = new Dictionary<Vector2Int, int>();
+            foreach (var c in full) a[c.Site] = c.Candidate;
+            Assert.AreEqual(full.Count, batch.Count);
+            foreach (var c in batch)
+                Assert.IsTrue(a.TryGetValue(c.Site, out int cand) && cand == c.Candidate, $"site {c.Site}");
+        }
     }
 }
