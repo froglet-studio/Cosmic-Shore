@@ -458,6 +458,7 @@ and "again" every month so a repeat is seen.
 | elemental loop | scaffolding 1-2: the one-minute fun card and the per-rung bars | **built 2026-11-12** (Garrett picked each design choice on a card): `FunCard.cs` after every arcade match, `fun_cards.py` (sign-offs), `rung_bars.py` + `rung_bars.json` (defaults, then learned); **first card answered 2026-11-13** (Garrett, Honeyguide Slip Line I1: fun almost, rung right, weakest Rivals), no sign-off yet |
 | elemental loop | PLAYBOOK §7 item 3: the per-attacker petal ledger (SILENCE §6) | **built 2026-11-23, PR open**: `PetalLedger` credits strips, steals and danger burns to the pilot who caused them, once, on the victim's owner (a client forwards to the server); readable as `IRoundStats.PetalsTaken` and `ScoringMetric.PetalsTaken` (13); the trainer's fitness hook is left to the AI lane (occupied, Yash). EditMode tests plus harness T12 (passes here, negative control fails); not yet run in the editor |
 | elemental loop | step 1 fun pass driven by a card: Honeyguide Time (Slip Line) | **built 2026-11-16, PR open**: the Rivals floor raised from Garrett's recorded race (race line clear of the rails, Regatta steering, throttle floor; a ride's landing no longer un-counts a ring), measured in `slip_line_ai_sim.py`; waits on Garrett flying I1 again and answering the card |
+| elemental loop | step 1 fun pass driven by a card: Goby Time (Perch Run), two cards that disagree | **built 2026-11-30, PR open**: Will's yes (11-23) and Shombith's no (11-26, weakest Verb) read with their flights: Will never pressed the dart (the Goby still cruised; it stopped flying on 11-24), Shombith's presses did nothing 26 times in 82 (15 let go during the cooldown, 11 into a block at the nose, his first race all five on his own start pad). On the vessel: the press is kept through the cooldown (`GobyDartPress`), a walled line draws its reach ring round the hull, the Goby's own pads never stop its dart (`PERCH_RUN.md` 4.4). Not compiled here (no .NET SDK). PLAYBOOK §7 item 3 struck (landed b09bb299). How a yes and a no on one rung count is Garrett's (PLAYBOOK §9.6); waits on Shombith and Will flying it again |
 
 ## 7. What each step taught (append; newest last)
 
@@ -576,3 +577,13 @@ Of the C skills, the ones that MAKE content and would gain from the shape are `b
   moved signal with the one that left. (3) **A forgiving gate needs its negative controls more than a strict one**: the
   pairing is one to one, so a copy still fails, and a move that changed the material still fails; both are in the
   self-test beside the move that passes.
+
+- 2026-11-30, two fun cards that disagree (the Goby in Perch Run): (1) **a card is about the build it was flown on**:
+  the yes and the no were three days apart, and between them the hull lost its cruise, so they judged two different
+  vessels; the flight record's commit and its button events showed it in one line each (Will: zero dart presses). (2)
+  **Count the presses that did nothing**: "weakest Verb" sounds like a feel problem, but a third of the presses were
+  silently dropped, which is a correctness problem a person feels as weakness. (3) **A silent no-op is the worst
+  failure for a verb**: both kinds (let go during the cooldown, fired into a wall) did nothing and showed nothing, so
+  the person could not learn the rule; the fix keeps the press and shows the wall instead of changing what a dart does.
+  (4) **Read the zero-ring race first**: the race that went nowhere carried the clearest cause (the nose dipping into
+  the hull's own start pad).

@@ -144,6 +144,28 @@ Two, both kept to what a person already has:
    exactly as before (48.0 / 46.1 / 38.7 s). Raw: `/mnt/project-files/regatta-flywheel/train/Goby/pace/` and
    `pace125-ladder/`.
 
+4. **The dart press is never lost, and a walled line shows itself** (2026-11-30, the elemental loop's step 1 fun pass,
+   from Shombith's fun card of 2026-11-26: I1, fun no, rung right, weakest **Verb**). The card named the dimension; his
+   six recorded flights (`bugledger/shombith`, `flight_PerchRun_Goby_20261126_*`) named the cause. Of 82 dart presses:
+   50 flew their full charge, 6 stopped short on a block, **15 were let go while the dart was still recovering** (on
+   average 0.5 s before it was ready, at most 1.4 s) and **11 fired into a block at the nose** (`FireDart`'s `go < 6`).
+   Those 26 did nothing, and nothing said why. His first race lost every one of its five darts that way and finished on
+   zero rings: the Goby, sitting on the start pad it lays under itself as it binds, stopped on it within 9 u whenever the
+   nose dipped. Three changes, all on the vessel (`GobyPistolDuo`, the human Goby only; the AI never presses):
+   - **The press is kept** (`GobyDartPress`, `GobyDartPressTests`): the charge runs from the moment the button goes down,
+     ready or not, so the gauge and the reach ring show it during the cooldown; let go while the dart recovers and it
+     fires the moment it is ready, at the length the hold charged. A dart's length, its 1 s flight, its cooldown from
+     launch and its stop on the first block are unchanged. A person can now pre-charge through the cooldown, which the
+     AI (it fires any length at ready) always could.
+   - **A walled line shows itself**: a stop within 12 u of the hull draws the reach ring 14 u wide, round the hull
+     instead of hidden inside it, and a dart let go against a block leaves the ring there for 0.5 s.
+   - **The Goby's own pads never stop its dart**: the pads it lays are remembered with the owner they were laid under,
+     so the start pad, laid as the hull binds and possibly before the player's name arrives, is the pair's own like
+     every later pad. That name timing is the reading of the first race, not yet seen in the editor (§8 item 9).
+
+   Will's "fun yes" on 2026-11-23 does not speak to the dart: none of his four flights pressed it once. He flew the
+   Goby's old cruise, which the hull lost on 2026-11-24 (`1a5ece719`), 16 rings in 28 s.
+
 ## 5. AI
 
 `PerchRunController` is every AI Goby's coach (set as each racer is armed, server). `TryRaceAim` returns
@@ -223,6 +245,10 @@ is the drift gate. Card art: `render_card_backgrounds.py PerchRun` (an I4 course
 8. The I4 ruins (§3a) have not been compiled or seen in Unity: at I4, 3 to 6 ruins stand on the long legs in Jade,
    Ruby and Gold; a dart down a leg's line passes through each; none at I1-I3; two clients see the same ruins; note
    the frame cost of about 520 more prisms, and any ruin an AI Goby stops on.
+9. The dart press (§4.4): at I1, tap the dart while the last dart is still in flight; the Goby darts the moment it is
+   ready. Hold through the cooldown; the gauge fills and the reach ring stands out at once. Face the start pad's edge
+   (nose dipped) in the first race after opening the editor and dart; the Goby leaves. Face a coral head at I3 and let
+   go; the wide ring stands round the hull.
 
 ## 9. Known limitations
 
