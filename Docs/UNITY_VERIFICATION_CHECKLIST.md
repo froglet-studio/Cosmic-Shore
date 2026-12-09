@@ -65,6 +65,33 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 The Manta: a prism hit bleeds its Soar; Redline: a garden of ruins at every intensity (`claude/manta-collision-redline-courses`, 2026-12-09, Garrett) — COMPILED WITH UNITY'S ROSLYN (unity_refcompile), REDLINE TESTS RUN HEADLESS, NOT COMPILED IN UNITY, NOT FLOWN
+
+**What landed.**
+- **Collisions** (every mode the Manta flies): `MantaVesselChangeSpeedByPrism.momentumRetained` 0.5, through the new
+  `VesselChangeSpeedByPrismEffectSO.momentumRetained` (default 1, no other hull changes) and
+  `VesselTransformer.BleedSpeed` / `UnboostedCruise` (`VesselTransformer.Impact.cs`). A full-strength hit keeps half the
+  Manta's tracked speed, never below its unboosted cruise, on top of the unchanged one-second output dip. Expected: at
+  Time 6, full Soar 1104 u/s drops to about 552 on a ruin or a rival's rail and winds back over ~1.5 s.
+- **Redline ruins** (`RedlineRuins`, REDLINE.md 4b): I1 arches, a tunnel and vines (3 legs, 110 u lane); I2 adds a flower
+  head and a wall with a doorway (5 legs, 88 u); I3 adds the maze (6 legs, 72 u); I4 all seven with the wheel (60 u).
+  At every rung no ruin prism stands within 30 u of the straight line between two mouths.
+
+**Verify in editor.**
+1. Run EditMode `MantaCollisionMomentumTests` (4) and `RedlineRuinsTests` (12). The Redline set also passes headless
+   (`bash Tools/Build/redline_course_harness/run.sh --self-test`, 40 tests, 8 negative controls).
+2. Redline I1-I4 (Toybox or Arcade, Manta): each rung shows its own ruins round the line, and no prism sits on the
+   straight line between two gates. Console: `[Redline] intensity N: ... ruin prisms` (LogVerbose) at every rung.
+3. Fly into a ruin at full Soar: the speed readout halves and climbs back over a second or two; flying the lane costs
+   nothing. A ruin in your own domain colour does not slow you (the effect skips own-domain prisms): note whether that
+   reads as a bug.
+4. Rivals (Easy to Legendary): every race still finishes at every rung; note any rival that ploughs the ruins.
+5. Elsewhere: Regatta, Bloomrush and Corona with the Manta. A Manta that clips rails in Regatta is now slower (it was the
+   fastest hull there by far). Note anything that feels like a stall.
+
+**First-pass tuning.** `momentumRetained` 0.5 on the Manta's asset; `RedlineRuins.ChordClearance` 30 u; the kinds per
+rung (`RedlineRuins.KindsByRung`). None are settled.
+
 ### 🔴 The Untested Lifeforms cell: twelve alpine flora and twelve grown fauna, one of each in each element (`claude/untested-lifeforms-cell`, 2026-12-09, Garrett) — NO C#, GENERATED ASSETS ONLY, NOT OPENED IN UNITY, NOT PLAYED
 
 **What landed.** A new Cell Selector world, **Untested Lifeforms** (`Tools/Build/author_untested_lifeforms_cell.py`),

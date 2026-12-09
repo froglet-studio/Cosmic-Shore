@@ -5,9 +5,9 @@
 # sweep, the flown curve and the heat in a few seconds, no Unity.
 #
 #   bash Tools/Build/redline_course_harness/run.sh                 # every test; exit 0 = all passed
-#   bash Tools/Build/redline_course_harness/run.sh --self-test     # ...plus six negative controls that must FAIL
+#   bash Tools/Build/redline_course_harness/run.sh --self-test     # ...plus eight negative controls that must FAIL
 #   bash Tools/Build/redline_course_harness/run.sh --sweep         # the corner ladder per intensity (400 seeds)
-#   bash Tools/Build/redline_course_harness/run.sh --ruins [N]     # the I4 ruins over N seeds (default 60): counts
+#   bash Tools/Build/redline_course_harness/run.sh --ruins [N]     # every rung's ruins over N seeds (default 60): counts
 #   bash Tools/Build/redline_course_harness/run.sh --parity        # rewrite redline_parity.jsonl (gates + Time crystals,
 #                                                                  # the file manta_redline_sim.py --self-test reads)
 #
@@ -97,4 +97,10 @@ negative "ruins standing on the Time crystals" "$COURSE" "$CRYSTALS" "$HEAT" "$O
 sed 's/hidden.Add(parts\[i\].Position.magnitude < NucleusClearance + Reach(parts\[i\])/hidden.Add(false/' "$RUINS" > "$OUT/RedlineRuins_neg.cs"
 grep -q 'hidden.Add(false' "$OUT/RedlineRuins_neg.cs" || { echo "the nucleus mutation did not apply"; exit 1; }
 negative "ruins standing in the nucleus" "$COURSE" "$CRYSTALS" "$HEAT" "$OUT/RedlineRuins_neg.cs"
+sed 's/if (!turns\[i\] \&\& ChordDistance(lap, parts\[i\].Position) < ChordClearance + Reach(parts\[i\])) hidden\[i\] = true;//' "$RUINS" > "$OUT/RedlineRuins_neg.cs"
+! grep -q 'ChordDistance(lap, parts' "$OUT/RedlineRuins_neg.cs" || { echo "the chord mutation did not apply"; exit 1; }
+negative "ruins standing on the straight line between two mouths" "$COURSE" "$CRYSTALS" "$HEAT" "$OUT/RedlineRuins_neg.cs"
+sed 's/^            Wraps,$/            (1 << SpearlineRuins.KindCount) - 1,/' "$RUINS" > "$OUT/RedlineRuins_neg.cs"
+grep -q '^            (1 << SpearlineRuins.KindCount) - 1,$' "$OUT/RedlineRuins_neg.cs" && ! grep -q '^            Wraps,$' "$OUT/RedlineRuins_neg.cs" || { echo "the I1-kinds mutation did not apply"; exit 1; }
+negative "I1 standing every kind, the wheel and the maze included" "$COURSE" "$CRYSTALS" "$HEAT" "$OUT/RedlineRuins_neg.cs"
 echo "redline_course_harness self-test: ok"
