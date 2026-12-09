@@ -22,7 +22,7 @@ namespace CosmicShore.Tests
         // the fastest each flies (u/s) - docs where measured, the prefab's throttle x boost otherwise.
         static readonly (string hull, float wavelength, float top)[] Fleet =
         {
-            ("Serpent", 2f, 210f), ("Rhino", 5f, 840f), ("Squirrel", 7f, 300f), ("Stoat", 7f, 300f),
+            ("Serpent", 2f, 210f), ("Rhino", 5f, 840f), ("Squirrel", 9f, 300f), ("Stoat", 7f, 300f),
             ("Thresher", 7f, 2299f), ("Scarab", 7f, 100f), ("Sparrow", 14f, 135f), ("Manta", 10f, 1080f),
             ("Urchin", 10f, 260f), ("Dolphin", 12f, 357f),
         };

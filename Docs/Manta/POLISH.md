@@ -373,6 +373,16 @@ findings in Mass Mode:
 
 Tests: `TrailFlyTestFixesTests` (EditMode not run). **Flown by Caleb, 2026-12-09: passes.** Tiles are "vastly better aligned out of boosts", and the hull passing through the last Mass prisms at the sling no longer shields them, so the gamepad haptics and the visuals there are smoother and gentler.
 
+**Rest of the fleet check (Caleb, 2026-12-09).**
+- **Thresher stretch at speed:** fine. Its Mass Mode ball trail does not stretch, and Caleb is happy with that.
+- **Rhino:** dropped from this round. Its kit is not settled yet and changes too much to pin trail checks to.
+- **30 fps against 120 fps:** every hull lays the same trail at both. **The Squirrel's prisms sat too close at every
+  frame rate:** 5.5 u prisms every 7 u, a 1.5 u gap, so the trail read as a solid tube. That spacing was authored, not
+  caused by the distance lay: the old timed lay also laid every 7 u at cruise, and opened up to about 10 u only at top
+  speed and around 60 fps. **Changed (Caleb's pick):** `initialWavelength` 7 -> 9 on `Squirrel.prefab`, a 3.5 u gap,
+  about 22% fewer trail prisms. The drift floor `minWavelength` 5 stays. Treeline reads this value, and
+  `author_treeline_assets.py --check` still matches. Queued for Garrett's `/approve`. Not flown.
+
 **Tool: the Trail section of the diagnostics HUD (2026-11-19).** `TrailDiagnostics` publishes, live, for the vessel
 the local player flies:
 - **vessel**
