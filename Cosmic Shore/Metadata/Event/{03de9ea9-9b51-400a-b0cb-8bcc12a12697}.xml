@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<objects serializationModel="Studio.02.02.00">
+<objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{03de9ea9-9b51-400a-b0cb-8bcc12a12697}">
 		<property name="color">
 			<value>Blue Light 2</value>
@@ -45,8 +45,8 @@
 	</object>
 	<object class="MasterTrack" id="{c6b92533-c878-4620-beae-a60dc53bd2f7}">
 		<relationship name="modules">
-			<destination>{9dc7a563-fdde-42cc-8c2d-e806feaac527}</destination>
 			<destination>{73dc3142-b7b3-4b0c-b65e-97aa90a0d537}</destination>
+			<destination>{9dc7a563-fdde-42cc-8c2d-e806feaac527}</destination>
 		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{642ae224-2450-45b7-882b-8468a80109b7}</destination>
@@ -71,8 +71,8 @@
 		</relationship>
 		<relationship name="modules">
 			<destination>{b691c87e-a8cb-4abe-a950-64441eff2097}</destination>
-			<destination>{461278f3-5552-4232-b321-af4f614b67e7}</destination>
 			<destination>{7b41f2f3-c1fd-4aad-8fc4-b40c90c19d77}</destination>
+			<destination>{461278f3-5552-4232-b321-af4f614b67e7}</destination>
 		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{3904e2b8-9b67-410a-9a24-0465749d6465}</destination>
@@ -97,15 +97,15 @@
 			<destination>{c90d7ce6-11a0-4f22-9613-5d769d16bb8b}</destination>
 		</relationship>
 	</object>
-	<object class="TransitionSourceSound" id="{9dc7a563-fdde-42cc-8c2d-e806feaac527}">
-		<property name="length">
-			<value>0</value>
-		</property>
-	</object>
 	<object class="TransitionDestinationSound" id="{73dc3142-b7b3-4b0c-b65e-97aa90a0d537}">
 		<property name="start">
 			<value>32</value>
 		</property>
+		<property name="length">
+			<value>0</value>
+		</property>
+	</object>
+	<object class="TransitionSourceSound" id="{9dc7a563-fdde-42cc-8c2d-e806feaac527}">
 		<property name="length">
 			<value>0</value>
 		</property>
@@ -146,15 +146,15 @@
 			<destination>{b15b211f-2ee8-4480-b5d9-e6a0fd51ab35}</destination>
 		</relationship>
 	</object>
-	<object class="TransitionSourceSound" id="{461278f3-5552-4232-b321-af4f614b67e7}">
-		<property name="length">
-			<value>0</value>
-		</property>
-	</object>
 	<object class="TransitionDestinationSound" id="{7b41f2f3-c1fd-4aad-8fc4-b40c90c19d77}">
 		<property name="start">
 			<value>32</value>
 		</property>
+		<property name="length">
+			<value>0</value>
+		</property>
+	</object>
+	<object class="TransitionSourceSound" id="{461278f3-5552-4232-b321-af4f614b67e7}">
 		<property name="length">
 			<value>0</value>
 		</property>
@@ -285,10 +285,10 @@
 			<value>32</value>
 		</property>
 		<relationship name="modules">
-			<destination>{461278f3-5552-4232-b321-af4f614b67e7}</destination>
-			<destination>{7b41f2f3-c1fd-4aad-8fc4-b40c90c19d77}</destination>
-			<destination>{9dc7a563-fdde-42cc-8c2d-e806feaac527}</destination>
 			<destination>{73dc3142-b7b3-4b0c-b65e-97aa90a0d537}</destination>
+			<destination>{7b41f2f3-c1fd-4aad-8fc4-b40c90c19d77}</destination>
+			<destination>{461278f3-5552-4232-b321-af4f614b67e7}</destination>
+			<destination>{9dc7a563-fdde-42cc-8c2d-e806feaac527}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{4e39bdb3-aeb6-41a0-bb2d-fe5506768008}" />

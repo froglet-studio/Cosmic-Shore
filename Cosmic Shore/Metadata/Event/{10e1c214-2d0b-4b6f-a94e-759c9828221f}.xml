@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<objects serializationModel="Studio.02.02.00">
+<objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{10e1c214-2d0b-4b6f-a94e-759c9828221f}">
 		<property name="name">
 			<value>Drift</value>
@@ -353,8 +353,8 @@
 			<destination>{73f3eada-1e19-4ad2-b9e2-786a82eb3767}</destination>
 		</relationship>
 		<relationship name="automationPoints">
-			<destination>{f334497f-122d-42fa-a6f7-097980e4aca3}</destination>
 			<destination>{9dac607d-a5af-47f5-9cb2-0cb4da90e3d6}</destination>
+			<destination>{f334497f-122d-42fa-a6f7-097980e4aca3}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{90e175eb-3827-40a0-aa1a-7e63630edca2}" />
@@ -421,20 +421,20 @@
 			<value>-42.5</value>
 		</property>
 	</object>
-	<object class="AutomationPoint" id="{f334497f-122d-42fa-a6f7-097980e4aca3}">
-		<property name="position">
-			<value>0</value>
-		</property>
-		<property name="value">
-			<value>-80</value>
-		</property>
-	</object>
 	<object class="AutomationPoint" id="{9dac607d-a5af-47f5-9cb2-0cb4da90e3d6}">
 		<property name="position">
 			<value>0.01</value>
 		</property>
 		<property name="value">
 			<value>0</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{f334497f-122d-42fa-a6f7-097980e4aca3}">
+		<property name="position">
+			<value>0</value>
+		</property>
+		<property name="value">
+			<value>-80</value>
 		</property>
 	</object>
 	<object class="Automator" id="{5622db63-111c-4578-9453-ba162636ba93}">
@@ -504,8 +504,8 @@
 			<destination>{73f3eada-1e19-4ad2-b9e2-786a82eb3767}</destination>
 		</relationship>
 		<relationship name="automationPoints">
-			<destination>{9138b3da-529d-4aeb-baf1-c5d4d02208cf}</destination>
 			<destination>{60096659-d95e-4165-84f5-0b60fa2ef7c2}</destination>
+			<destination>{9138b3da-529d-4aeb-baf1-c5d4d02208cf}</destination>
 		</relationship>
 	</object>
 	<object class="AutomationPoint" id="{dc1b1668-5600-4b9d-aa77-746154da5fae}">
@@ -524,20 +524,20 @@
 			<value>1400</value>
 		</property>
 	</object>
-	<object class="AutomationPoint" id="{9138b3da-529d-4aeb-baf1-c5d4d02208cf}">
-		<property name="position">
-			<value>0</value>
-		</property>
-		<property name="value">
-			<value>0</value>
-		</property>
-	</object>
 	<object class="AutomationPoint" id="{60096659-d95e-4165-84f5-0b60fa2ef7c2}">
 		<property name="position">
 			<value>0.98732943469785572</value>
 		</property>
 		<property name="value">
 			<value>15</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{9138b3da-529d-4aeb-baf1-c5d4d02208cf}">
+		<property name="position">
+			<value>0</value>
+		</property>
+		<property name="value">
+			<value>0</value>
 		</property>
 	</object>
 </objects>

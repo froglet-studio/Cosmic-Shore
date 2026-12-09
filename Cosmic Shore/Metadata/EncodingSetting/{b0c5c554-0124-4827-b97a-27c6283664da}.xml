@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EncodingSetting" id="{b0c5c554-0124-4827-b97a-27c6283664da}">
+		<property name="encodingFormat">
+			<value>3</value>
+		</property>
+		<property name="quality">
+			<value>72</value>
+		</property>
+		<property name="sampleRate">
+			<value>41000</value>
+		</property>
+		<property name="loadingMode">
+			<value>2</value>
+		</property>
+		<relationship name="platform">
+			<destination>{468997fc-fc2d-42c3-8c05-f7f8b3d3ac65}</destination>
+		</relationship>
+		<relationship name="encodable">
+			<destination>{bbb35f13-85ed-4aa3-8212-8039e43059d1}</destination>
+		</relationship>
+	</object>
+</objects>

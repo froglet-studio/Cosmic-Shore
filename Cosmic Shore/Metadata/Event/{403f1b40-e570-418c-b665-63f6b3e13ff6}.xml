@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<objects serializationModel="Studio.02.02.00">
+<objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{403f1b40-e570-418c-b665-63f6b3e13ff6}">
 		<property name="name">
 			<value>Goal</value>
@@ -74,9 +74,9 @@
 	<object class="MarkerTrack" id="{ac4a30f7-8241-456d-a577-4bd33f3ebb36}" />
 	<object class="GroupTrack" id="{3d7fbc5e-e9e4-48d7-acfb-9be5d1daac01}">
 		<relationship name="modules">
-			<destination>{0546f920-acc5-41af-992f-e0184703584e}</destination>
 			<destination>{d2bb33de-3ba3-442a-954d-f7ba054e93a0}</destination>
 			<destination>{ce1649c5-9a85-4d5a-9c02-5e95c41326ae}</destination>
+			<destination>{0546f920-acc5-41af-992f-e0184703584e}</destination>
 		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{111f482c-ed29-4388-8d0c-cfe05ca873a2}</destination>
@@ -120,14 +120,6 @@
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{18b45428-79a6-4faf-b7c7-71c232b30e83}" />
-	<object class="SingleSound" id="{0546f920-acc5-41af-992f-e0184703584e}">
-		<property name="length">
-			<value>18</value>
-		</property>
-		<relationship name="audioFile">
-			<destination>{acac090e-220e-4d42-9ec8-df687cbe992a}</destination>
-		</relationship>
-	</object>
 	<object class="TransitionSourceSound" id="{d2bb33de-3ba3-442a-954d-f7ba054e93a0}">
 		<property name="length">
 			<value>2</value>
@@ -137,6 +129,14 @@
 		<property name="length">
 			<value>2</value>
 		</property>
+	</object>
+	<object class="SingleSound" id="{0546f920-acc5-41af-992f-e0184703584e}">
+		<property name="length">
+			<value>18</value>
+		</property>
+		<relationship name="audioFile">
+			<destination>{acac090e-220e-4d42-9ec8-df687cbe992a}</destination>
+		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{111f482c-ed29-4388-8d0c-cfe05ca873a2}">
 		<property name="volume">
@@ -193,8 +193,8 @@
 		<relationship name="modules">
 			<destination>{d2bb33de-3ba3-442a-954d-f7ba054e93a0}</destination>
 			<destination>{ce1649c5-9a85-4d5a-9c02-5e95c41326ae}</destination>
-			<destination>{515e9563-2c6c-4ae4-b90b-503385db2ba2}</destination>
 			<destination>{12ab6189-b6a2-4212-b4f5-7261382d5d1b}</destination>
+			<destination>{515e9563-2c6c-4ae4-b90b-503385db2ba2}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{a81aaa82-6d0e-44c3-a474-9a157164f2fb}" />

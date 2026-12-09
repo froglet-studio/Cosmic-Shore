@@ -71,10 +71,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
   GlobalObjectIdHash: 1945657574
   InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -198,11 +200,20 @@ MonoBehaviour:
   hindLagBeats: 0.18
   turnAsymmetry: 34
   pitchSweep: 18
+  stickEaseRate: 10
   spreadHoldAngle: 30
   spreadBeatScale: 0.35
   spreadBlendSeconds: 1.2
   foldClosedAngle: 88
   foldBlendSeconds: 0.35
+  wingbeatEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  wingbeatMinAmplitude: 4
 --- !u!114 &1534008662347306781
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -235,7 +246,7 @@ MonoBehaviour:
     element: 2
     UseFloor: 0
     Floor: 0
-  massUpgradeShieldsTrail: 0
+  driftShieldsTrail: 0
   turnUpgradeShieldsTrail: 0
   turnFlareMaxScale: 2
   offset: 0
@@ -353,6 +364,8 @@ MonoBehaviour:
   raycastWidth: 0
   ram: 0
   drift: 0
+  commitMinSpeed: 20
+  commitUpToSpeedShare: 0.9
   seekPlayers: 0
   playerSeekUpdateInterval: 0.5
   playerReacquireInterval: 0.1
@@ -369,9 +382,11 @@ MonoBehaviour:
   orbitSweepDegrees: 360
   orbitProgressFraction: 0.9
   orbitTargetJumpFraction: 1.6
+  orbitAbandonSeconds: 5
   abilities: []
   OnCellItemsUpdated: {fileID: 11400000, guid: 0da8a5ebddfaa83418cecd539efd19dd, type: 2}
   actionExecutorRegistry: {fileID: 2477650502100807006}
+  boostPolicy: {fileID: 0}
 --- !u!114 &1582763074868003461
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -398,7 +413,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CosmicShore.Gameplay.VesselCameraCustomizer
   settings: {fileID: 11400000, guid: 2bd6a6d58dbefa346b5b51b78a9c82a8, type: 2}
-  OnInitializePlayerCamera: {fileID: 11400000, guid: dfc4b3d01080dac408975d4a25c6c1ea, type: 2}
+  OnInitializePlayerCamera: {fileID: 11400000, guid: dfc4b3d01080dac408975d4a25c6c1ea,
+    type: 2}
 --- !u!114 &1404834681197234611
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -413,9 +429,50 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CosmicShore.Gameplay.R_VesselActionHandler
   ShowTopMostFoldoutHeaderGroup: 1
   NetElementUnlocks:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
+  NetElementLevels:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
   NetEchoSightShape:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
     m_InternalValue: {x: 0, y: 0, z: 0}
+  NetStoatDipoleSink:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: {x: 0, y: 0, z: 0, w: 0}
+  NetStoatDipoleSource:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: {x: 0, y: 0, z: 0, w: 0}
+  NetPilot:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
+  NetArtifacts:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
+  NetElementBase:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: {x: 0, y: 0, z: 0, w: 0}
+  NetElementBasePublished:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
   _executors: {fileID: 2477650502100807006}
   _inputEventShipActions:
   - InputEvent: 1
@@ -555,6 +612,57 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CosmicShore.Gameplay.VesselTailAndJets
   _trails: []
+--- !u!114 &8900000000000004005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116782616907870029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86d0449d8c3c8498592cf0c29f6fd9e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CosmicShore.Gameplay.Audio.ShipAudioController
+  engineEvent:
+    Guid:
+      Data1: -1745828267
+      Data2: 1339163656
+      Data3: 656954265
+      Data4: 1425258242
+    Path: event:/SFX/Loops/Moth Engine
+  additionalEngineLayers: []
+  speedParameterName: Speed
+  tiltParameterName: Tilt Acel
+  maxShipVelocity: 100
+  paramAtZeroVelocity: 40
+  paramAtMaxVelocity: 100
+  velocitySmoothing: 6
+  maxTiltRate: 180
+  paramAtMaxTilt: 100
+  paramAtMinTilt: -100
+  paramAtZeroTilt: 0
+  pitchWeight: 1
+  yawWeight: 1
+  tiltSmoothing: 8
+  driftSlowdownMultiplier: 0.6
+  driftSmoothingRate: 8
+  onlyAudibleToController: 1
+  forceAttachToListener: 0
+  tieVolumeToSFXSlider: 1
+  baseVolumeMultiplier: 1
+  driveElementalParams: 1
+  chargeParameterName: Charge
+  massParameterName: Mass
+  spaceParameterName: Space
+  timeParameterName: Time
+  elementSourceMin: 0
+  elementSourceMax: 1
+  elementParamAtMin: 0
+  elementParamAtMax: 1
+  elementSmoothing: 6
+  extraParameters: []
+  debugLog: 0
 --- !u!1 &726101974328758376
 GameObject:
   m_ObjectHideFlags: 0
@@ -600,7 +708,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CosmicShore.Gameplay.SpreadWingsActionExecutor
   config: {fileID: 11400000, guid: bae72b89360ec98408e562747f9a9549, type: 2}
-  dustField: {fileID: 7700000000000002001}
+  dustField: {fileID: 8311795764929003310}
+  massModeEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  dustModeEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!1 &1613070301682435494
 GameObject:
   m_ObjectHideFlags: 0
@@ -681,7 +803,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6216921891710448851}
+  - {fileID: 6566744719231926635}
   m_Father: {fileID: 9012526572693406291}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -783,7 +905,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6953798627971058969}
+  - {fileID: 3316760688867333454}
   m_Father: {fileID: 9012526572693406291}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &1478842017136457521
@@ -865,57 +987,108 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CosmicShore.Gameplay.TigerMothDropExecutor
   config: {fileID: 11400000, guid: a541c39b6f7a46c5be04c2b39275a4c0, type: 2}
---- !u!114 &8900000000000004005
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 116782616907870029}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 86d0449d8c3c8498592cf0c29f6fd9e7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CosmicShore.Gameplay.Audio.ShipAudioController
-  engineEvent:
+  dropEngageEvent:
     Guid:
       Data1: 0
       Data2: 0
       Data3: 0
       Data4: 0
     Path: 
-  additionalEngineLayers: []
-  speedParameterName: Speed
-  tiltParameterName: Tilt Acel
-  maxShipVelocity: 100
-  paramAtZeroVelocity: 40
-  paramAtMaxVelocity: 100
-  velocitySmoothing: 6
-  maxTiltRate: 180
-  paramAtMaxTilt: 100
-  paramAtMinTilt: -100
-  paramAtZeroTilt: 0
-  pitchWeight: 1
-  yawWeight: 1
-  tiltSmoothing: 8
-  driftSlowdownMultiplier: 0.6
-  driftSmoothingRate: 8
-  onlyAudibleToController: 1
-  forceAttachToListener: 0
-  tieVolumeToSFXSlider: 1
-  baseVolumeMultiplier: 1
-  driveElementalParams: 1
-  chargeParameterName: Charge
-  massParameterName: Mass
-  spaceParameterName: Space
-  timeParameterName: Time
-  elementSourceMin: 0
-  elementSourceMax: 1
-  elementParamAtMin: 0
-  elementParamAtMax: 1
-  elementSmoothing: 6
-  extraParameters: []
-  debugLog: 0
+  dropLandEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  gatesOpenEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  gateThreadEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+--- !u!1001 &2994112254822560421
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4785963160405140657}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 1c6e4c75c81047ddb894f8966caea0af,
+        type: 3}
+      propertyPath: m_Name
+      value: Butterfly
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1c6e4c75c81047ddb894f8966caea0af, type: 3}
+--- !u!4 &3316760688867333454 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
+    type: 3}
+  m_PrefabInstance: {fileID: 2994112254822560421}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3601233404743369347
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1034,9 +1207,9 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dd198b52721e3c346970524ad4972959, type: 3}
---- !u!224 &6216921891710448851 stripped
+--- !u!224 &6566744719231926635 stripped
 RectTransform:
-  m_CorrespondingSourceObject: {fileID: 7475086108544464464, guid: dd198b52721e3c346970524ad4972959,
+  m_CorrespondingSourceObject: {fileID: 7700000000000001000, guid: dd198b52721e3c346970524ad4972959,
     type: 3}
   m_PrefabInstance: {fileID: 3601233404743369347}
   m_PrefabAsset: {fileID: 0}
@@ -1134,7 +1307,8 @@ PrefabInstance:
         type: 3}
       propertyPath: skimmerImpactorDataContainer
       value: 
-      objectReference: {fileID: 11400000, guid: ca0090d317580ae40946b74c619c9123, type: 2}
+      objectReference: {fileID: 11400000, guid: ca0090d317580ae40946b74c619c9123,
+        type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1158,80 +1332,18 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 7526780584530545883}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &2994112254822560421
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 4785963160405140657}
-    m_Modifications:
-    - target: {fileID: 919132149155446097, guid: 1c6e4c75c81047ddb894f8966caea0af,
-        type: 3}
-      propertyPath: m_Name
-      value: Butterfly
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
-        type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
-        type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
-        type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 1c6e4c75c81047ddb894f8966caea0af, type: 3}
---- !u!4 &6953798627971058969 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1c6e4c75c81047ddb894f8966caea0af,
+--- !u!114 &8311795764929003310 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1958240267839501301, guid: 744c7a43f1156e7bde213ac0f51abc71,
     type: 3}
-  m_PrefabInstance: {fileID: 2994112254822560421}
+  m_PrefabInstance: {fileID: 7526780584530545883}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e669e8d4897fc831070dfe1ae8cfaf3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &7700000000000003001
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1300,12 +1412,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6468737b336e3d0b86c68a2b4fd16415, type: 3}
---- !u!4 &1044916945384916742 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7231566422788689087, guid: 6468737b336e3d0b86c68a2b4fd16415,
-    type: 3}
-  m_PrefabInstance: {fileID: 7700000000000003001}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &92358954707176188 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7751815150560592197, guid: 6468737b336e3d0b86c68a2b4fd16415,
@@ -1318,15 +1424,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f35ad70dcbb4e3b47af654e91d9387f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &7700000000000002001 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1958240267839501301, guid: 744c7a43f1156e7bde213ac0f51abc71,
+--- !u!4 &1044916945384916742 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7231566422788689087, guid: 6468737b336e3d0b86c68a2b4fd16415,
     type: 3}
-  m_PrefabInstance: {fileID: 7526780584530545883}
+  m_PrefabInstance: {fileID: 7700000000000003001}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e669e8d4897fc831070dfe1ae8cfaf3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

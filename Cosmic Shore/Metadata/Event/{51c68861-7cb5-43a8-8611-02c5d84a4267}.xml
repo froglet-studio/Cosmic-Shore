@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<objects serializationModel="Studio.02.02.00">
+<objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{51c68861-7cb5-43a8-8611-02c5d84a4267}">
 		<property name="name">
 			<value>Drift sparrow</value>
@@ -91,8 +91,8 @@
 	</object>
 	<object class="GroupTrack" id="{5f18ee44-7ba9-4b03-85a7-069e28d6b66e}">
 		<relationship name="modules">
-			<destination>{33f8261b-6037-4156-9f01-4907479fe832}</destination>
 			<destination>{717428e4-d52f-48be-92a4-ca1c8d662fb2}</destination>
+			<destination>{33f8261b-6037-4156-9f01-4907479fe832}</destination>
 		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{a0800f36-f875-400f-9f7b-3119079a1f4d}</destination>
@@ -237,20 +237,20 @@
 			<destination>{ae8fa7e1-0841-4e0d-9e44-9429cbc68a39}</destination>
 		</relationship>
 	</object>
+	<object class="SingleSound" id="{717428e4-d52f-48be-92a4-ca1c8d662fb2}">
+		<property name="start">
+			<value>1</value>
+		</property>
+		<relationship name="audioFile">
+			<destination>{86c86198-8042-4bfc-9c7f-4f48fea3b5d6}</destination>
+		</relationship>
+	</object>
 	<object class="SingleSound" id="{33f8261b-6037-4156-9f01-4907479fe832}">
 		<property name="start">
 			<value>8.0664697193500743</value>
 		</property>
 		<property name="length">
 			<value>4</value>
-		</property>
-		<relationship name="audioFile">
-			<destination>{86c86198-8042-4bfc-9c7f-4f48fea3b5d6}</destination>
-		</relationship>
-	</object>
-	<object class="SingleSound" id="{717428e4-d52f-48be-92a4-ca1c8d662fb2}">
-		<property name="start">
-			<value>1</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{86c86198-8042-4bfc-9c7f-4f48fea3b5d6}</destination>
@@ -341,8 +341,8 @@
 			<destination>{ed585945-c087-4a0a-86c1-b0a8dc2a84c9}</destination>
 		</relationship>
 		<relationship name="automationPoints">
-			<destination>{dcfd1eca-c7ba-4415-a0e6-0eb5379020f4}</destination>
 			<destination>{7751cac6-2a18-43f7-b580-9357e032592b}</destination>
+			<destination>{dcfd1eca-c7ba-4415-a0e6-0eb5379020f4}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{80e0fbed-0e6c-44af-b5bd-8ef4d1a57448}" />
@@ -406,20 +406,20 @@
 	</object>
 	<object class="MixerBusFader" id="{3776c076-5e26-49cb-8e86-27517e02dd35}" />
 	<object class="MixerBusFader" id="{da7bc621-87cf-496c-9688-cbd0c47c42f5}" />
-	<object class="AutomationPoint" id="{dcfd1eca-c7ba-4415-a0e6-0eb5379020f4}">
-		<property name="position">
-			<value>0</value>
-		</property>
-		<property name="value">
-			<value>0</value>
-		</property>
-	</object>
 	<object class="AutomationPoint" id="{7751cac6-2a18-43f7-b580-9357e032592b}">
 		<property name="position">
 			<value>1</value>
 		</property>
 		<property name="value">
 			<value>-80</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{dcfd1eca-c7ba-4415-a0e6-0eb5379020f4}">
+		<property name="position">
+			<value>0</value>
+		</property>
+		<property name="value">
+			<value>0</value>
 		</property>
 	</object>
 	<object class="Automator" id="{4ae5380d-44b6-406e-9b74-0bc1b9e7539a}">

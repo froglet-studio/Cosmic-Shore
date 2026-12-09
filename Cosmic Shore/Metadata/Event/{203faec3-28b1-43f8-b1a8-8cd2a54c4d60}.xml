@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<objects serializationModel="Studio.02.02.00">
+<objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{203faec3-28b1-43f8-b1a8-8cd2a54c4d60}">
 		<property name="name">
 			<value>Time Tadpole</value>
@@ -42,8 +42,8 @@
 	</object>
 	<object class="MasterTrack" id="{a0a98137-4114-428f-8fb5-15524fd88aa8}">
 		<relationship name="modules">
-			<destination>{1fbde430-ccb1-4c3f-b8fd-26ce718e43c9}</destination>
 			<destination>{d4afdee5-0f10-42dc-8ecf-d2208dd1e5a4}</destination>
+			<destination>{1fbde430-ccb1-4c3f-b8fd-26ce718e43c9}</destination>
 		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{6acb4d97-6d51-4c7a-a4e4-d24d2d5acb2f}</destination>
@@ -71,9 +71,9 @@
 	<object class="MarkerTrack" id="{4880f27c-6406-460f-aa74-a3534cc7bd75}" />
 	<object class="GroupTrack" id="{323f4026-0488-4d32-ab8b-3449e20627eb}">
 		<relationship name="modules">
-			<destination>{4f708dc9-07f7-4a59-a100-96e399933bf7}</destination>
-			<destination>{af2df035-893f-4e92-9062-4bbee2441762}</destination>
 			<destination>{37a9d095-616c-4626-818b-ea351bf27208}</destination>
+			<destination>{af2df035-893f-4e92-9062-4bbee2441762}</destination>
+			<destination>{4f708dc9-07f7-4a59-a100-96e399933bf7}</destination>
 		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{95d8dde9-a321-49d8-aac5-c4356904b8e6}</destination>
@@ -98,15 +98,15 @@
 			<destination>{4507f88a-0493-4a24-b533-a133eafa0c12}</destination>
 		</relationship>
 	</object>
-	<object class="TransitionSourceSound" id="{1fbde430-ccb1-4c3f-b8fd-26ce718e43c9}">
-		<property name="length">
-			<value>0</value>
-		</property>
-	</object>
 	<object class="TransitionDestinationSound" id="{d4afdee5-0f10-42dc-8ecf-d2208dd1e5a4}">
 		<property name="start">
 			<value>2</value>
 		</property>
+		<property name="length">
+			<value>0</value>
+		</property>
+	</object>
+	<object class="TransitionSourceSound" id="{1fbde430-ccb1-4c3f-b8fd-26ce718e43c9}">
 		<property name="length">
 			<value>0</value>
 		</property>
@@ -117,6 +117,16 @@
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{9f13074d-b86e-4577-b7e5-8722af07767e}" />
+	<object class="TransitionDestinationSound" id="{37a9d095-616c-4626-818b-ea351bf27208}">
+		<property name="length">
+			<value>2</value>
+		</property>
+	</object>
+	<object class="TransitionSourceSound" id="{af2df035-893f-4e92-9062-4bbee2441762}">
+		<property name="length">
+			<value>2</value>
+		</property>
+	</object>
 	<object class="SingleSound" id="{4f708dc9-07f7-4a59-a100-96e399933bf7}">
 		<property name="length">
 			<value>26</value>
@@ -124,16 +134,6 @@
 		<relationship name="audioFile">
 			<destination>{823c8b3e-91e3-47ba-a942-2ca114042cdc}</destination>
 		</relationship>
-	</object>
-	<object class="TransitionSourceSound" id="{af2df035-893f-4e92-9062-4bbee2441762}">
-		<property name="length">
-			<value>2</value>
-		</property>
-	</object>
-	<object class="TransitionDestinationSound" id="{37a9d095-616c-4626-818b-ea351bf27208}">
-		<property name="length">
-			<value>2</value>
-		</property>
 	</object>
 	<object class="EventMixerGroup" id="{95d8dde9-a321-49d8-aac5-c4356904b8e6}">
 		<property name="volume">
