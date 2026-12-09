@@ -30450,3 +30450,27 @@ Swordfish's sword FX (`SwordfishSwordFXController`), `TeleportContinuity`. In th
 6. Teleport (a wormhole or a Butterfly fold) with the sword mid-swing: no streak is drawn across the jump.
 7. Phone tier (Low): the streaks still read; Profiler shows no per-frame GC from `VolumeTrail.LateUpdate` and five
    draws for the streaks at most.
+
+## Stoat: the placed hole, one thumb, one trigger (2026-12-10, `Docs/Stoat/CONTROLS_PLAN.md`)
+
+Not run in the editor. What ran: Unity's own Roslyn compile of `Assembly-CSharp` and `Assembly-CSharp-Editor` outside
+the editor (0 errors), and the pure `StoatAimTests` / `StoatSlingTests` / `OneThumbVesselCoverageTests` outside Unity.
+
+- [ ] EditMode `StoatAimTests`, `StoatSlingTests`, `StoatSwingReticleCacheTests`, `OneThumbVesselCoverageTests`: all
+  pass (the tests that build a ScriptableObject or a mesh only run in the editor).
+- [ ] Toybox, Stoat, gamepad: the LEFT stick alone flies (pitch, yaw, bank); the right stick does not turn the hull.
+  The hull warps and slings as before (the flight clock still rises in a swing).
+- [ ] The right stick moves a wireframe hole ahead of the nose: where the stick is held is where the hole is, and
+  letting go returns it to rest (the last side pushed, close to the nose) in about 0.15 s. Up on the stick
+  is up on the screen while the hull is banked. It never sits on the nose line.
+- [ ] RT places a black hole exactly where the wireframe was. Tap RT and fly past: a half turn, no throw on the tap.
+  Hold RT, squeeze and fly past: the squeeze picks the angle; letting go mid-swing throws you at once.
+- [ ] A tapped hole lives 4 s. A second hole placed on the other side of the nose while the first is up: a pass between
+  them throws you straight ahead. A third RT replaces the older hole.
+- [ ] LT does nothing (until the neck latch lands). The Space card's control chip reads RT.
+- [ ] Mouse and keys: WASD flies, the mouse moves the reticle, the RT key places.
+- [ ] Phone (or the touch simulator): one thumb flies; hold the RT disc and drag: the reticle moves; lift: the hole is
+  placed there. There is no LT disc.
+- [ ] An AI Stoat (Vessel Changer, AI flies) still places holes and swings round its turns; it flies one thumb at full
+  throttle now, so compare a lap of the Stoat's Time game with one before this change.
+- [ ] Two machines: the guest sees the host's hole where the host's reticle was, and the host the guest's.

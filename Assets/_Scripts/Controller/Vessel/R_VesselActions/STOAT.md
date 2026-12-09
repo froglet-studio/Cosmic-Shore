@@ -39,7 +39,34 @@ Its game is **Slingshot** (`GameModes.Slingshot = 64`, `Arcade/SLINGSHOT.md`): a
 the only speed past cruise. The black hole itself — the pull on prisms, the lens, the tides — is documented in
 `Docs/BLACK_HOLE.md` and not repeated here.
 
-## 1. The loop — the swing (2026-11-11; one slingshot 2026-11-19; a hole per trigger and the pair 2026-12-03; swimming strokes and the smooth feel 2026-12-04)
+## 1. The loop — the swing (2026-11-11; one slingshot 2026-11-19; a hole per trigger and the pair 2026-12-03; swimming strokes and the smooth feel 2026-12-04; the placed hole 2026-12-10)
+
+### The placed hole: one thumb, one trigger (Yash, 2026-12-10; `Docs/Stoat/CONTROLS_PLAN.md`) — READ THIS FIRST
+
+This replaces the two-trigger input described in the rest of this section. The swing itself (the catch, the turn, the
+fling, the warp, the pair's maths, the strokes) is unchanged; only WHERE a hole is laid and WHAT lays it changed.
+
+| Input | What happens |
+|---|---|
+| **Left stick** | flies the hull, one thumb: pitch, yaw and bank, at full throttle (`StoatVesselTransformer`: the base vector flight on the Stoat's warp clock, only the stick it reads changed) |
+| **Right stick** | its POSITION is the hole RETICLE's place (eased `aimEaseSeconds` 0.08 s; `aimDeadZone` 0.15) on a plane `aimAhead` 100 u ahead, out to `aimSideMax` 60 u, never closer to the nose line than `aimMinSide` 20 u, all × Space; let go and it returns to rest in `aimReturnSeconds` 0.15 s (the last side pushed, 20 u off the nose). Read in the camera's frame (`aimFrame`): up on the stick is up on the screen |
+| **RT press** (`InputEvents.RightStickAction`, 1) | places a black hole at the reticle; it lives its full `swingSeconds` 4 s whether RT is held or not |
+| fly past it | it swings you: a hole not held turns `placedSqueeze` 0.5 (97.5°); hold RT and the squeeze picks the angle as before |
+| **RT release** | mid-swing, and only if the swing was caught during this hold: lets you go at once. A tap never throws |
+| **RT again, on the other side of the nose, the first hole still up** | THE PAIR, the straight warp (`StoatSlingMath.OppositeSides`); no window, no second button |
+| **RT again while a hole is swinging you** | a swimming stroke, laid at the reticle |
+| **a third RT** | replaces the older hole |
+| **LT** | nothing of the sling: free for the neck latch (`Docs/Stoat/CHARGE_PLAN.md`) |
+| **Mouse and keys** | WASD flies, the mouse moves the reticle (`IVesselStatus.AimsWithRightStick`), the RT key places |
+| **Phone** | a thumb flies; hold the RT disc and drag to aim, lift to place (`touchPlacesOnLift`) |
+
+The reticle is the placed hole's wireframe (a ghost hole with its horizon rings, `StoatSwingReticleConfigSO.aimAlpha`),
+the bent space-time round it and the arrow along the path the swing would fly; it is drawn while a hole can be placed.
+A hole flown past without a swing lives on (it still eats prisms) but gives no press warp. An AI has no stick: it
+aims on the side its target is on (`StoatSlingMath.AiAim`, `aiAimSharpDegrees` 0 = 20 u aside, the trained place) and
+taps RT. Retired rows: `swingAhead`, `swingSide`, `loneAhead`, `loneSide`, `pairWindowSeconds`, `pairTriggerMargin`,
+`swingReleaseSeconds`, `aiWarpPressesPair`. Wherever the text below says "LT", "the pressed side", "both triggers" or
+"the release delay", read the table above.
 
 | Input | What happens |
 |---|---|
@@ -323,6 +350,10 @@ docstring and `check_stage6`. **The clone is a spent one-shot once committed**:
 validates the shipped file, so Squirrel drift can never silently re-author the Stoat.
 
 ## 4a. On a phone (2026-10-21)
+
+**2026-12-10:** one sling disc. The RT disc aims while held (drag moves the reticle) and places the hole on its lift;
+the LT disc and the `LeftStickAction` binding went with the left trigger (the neck latch adds its own). The rest of
+this section predates that.
 
 **The decision.** Garrett, 2026-10-21: "The stoat should join the mobile fleet."
 

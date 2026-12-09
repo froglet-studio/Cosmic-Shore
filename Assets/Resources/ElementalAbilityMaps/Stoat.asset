@@ -16,18 +16,17 @@ MonoBehaviour:
   entries:
   - Element: 3
     AbilityLabel: Catch Orbit
-    AbilityDescription: 'Triggers: LT on the left, RT on the right. One trigger lays one black hole
-      close by on the pressed side, for a turn; both within 0.1 s lay two holes ahead, one each
-      side, and a pass between them slingshots you straight forward (the harder squeeze bends
-      it its way). Only you see the swing reticle, the path the swing will fly. Fly past beside it and it SWINGS you round toward
-      itself until you have turned the angle your stick asks - toward the hole the most,
-      away from it the least, at rest the middle - then lets you go on that heading,
-      keeping the swing''s speed. Let go of the trigger mid-swing
-      to leave at once. Passed or out of time, the hole collapses and throws the Charge
-      ripple. A hole you own never pulls you in. Space is the swing''s reach - one dial, read
-      live: x1 -> x1.4 at level 10 (StoatSlingConfigSO.orbitReach). R_VesselActions/STOAT_DIPOLE.md
-      section 1b.'
-    Input: 2
+    AbilityDescription: 'Right stick: where you hold it is where the hole reticle is. RT: place a black hole there. The left stick
+      flies - one thumb. The reticle is a wireframe hole with the space round it bent and an arrow
+      along the path you will fly; let go of the stick and it returns to rest. Place the hole and fly past beside it:
+      it SWINGS you round toward itself, then lets you go on that heading, keeping the swing''s speed.
+      A tap is a half turn; hold RT and squeeze for more, and let go mid-swing to leave at once. A
+      placed hole lives its full time (swingSeconds) held or not. Place a second hole on the other
+      side while the first is up and a pass between them slingshots you straight forward. Collapsing,
+      a hole throws the Charge ripple. A hole you own never pulls you in. Space is the swing''s reach
+      and the reticle''s - one dial, read live: x1 -> x1.4 at level 10 (StoatSlingConfigSO.orbitReach).
+      Docs/Stoat/CONTROLS_PLAN.md.'
+    Input: 1
     UnlockLevel: 5
     RelockBelowLevel: 4
     LatchPolicy: 0

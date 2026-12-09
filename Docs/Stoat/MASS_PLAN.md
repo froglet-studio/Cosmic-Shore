@@ -1,7 +1,8 @@
 # Stoat Mass: the hole eats, then leaves a stone (plan)
 
-**Status:** plan only, 2026-12-09. Nothing here is built. Yash decides the open questions (section 9) before any Unity
-work, after looking at the preview artifact: https://claude.ai/artifact/8Ay8on3vMhRHXQn7EzSUMD (click to lay a hole;
+**Status:** confirmed by Yash on 2026-12-10 and being built (section 9 holds his decisions). The swing's controls
+changed on the same day (`CONTROLS_PLAN.md`): the hole is placed at the reticle, which this plan does not depend on.
+The preview artifact: https://claude.ai/artifact/8Ay8on3vMhRHXQn7EzSUMD (click to lay a hole;
 sliders set the numbers below; toggles switch Q1's reading and the L5 super-shield).
 
 **Yash's spec:**
@@ -170,14 +171,12 @@ No number lives in the executor. The pure math (`StoneScale(petals, ...)`, `Leav
   prism crowd, see the Mass gauge fill and a stone left where the hole was; at Mass 10 the stone is plainly larger;
   two machines lay the same stone.
 
-## 9. Open questions for Yash
+## 9. Decisions, Yash 2026-12-10
 
-1. **Whose petals?** The Stoat's Mass (recommended, replicated, the artifact's default) or a count kept on each hole
-   that only sizes that hole's stone?
-2. **Own prisms:** count only rival and neutral prisms (5294fdc832, recommended: no farming your own trail), or
-   every prism?
-3. **Rate:** 10 swallowed prisms per Mass petal (5294fdc832) or another number?
-4. **Stone life:** lives as a trail prism does (recommended), withers after a set time, or stays until hit?
-5. **Empty swings:** leave nothing under 3 swallowed prisms (recommended), or always leave a stone?
-6. **Garrett:** a new petal source (`ELEMENTAL_ECONOMY.md` §2.1) was already queued for Garrett with 5294fdc832;
-   re-queue it with the stone added when the build lands.
+1. **Whose petals:** the Stoat's own Mass petals size the stone (replicated; no count kept on the hole).
+2. **Own prisms:** only rival and neutral prisms count. Your own trail feeds nothing.
+3. **Rate:** 10 swallowed prisms per Mass petal.
+4. **Stone life:** the stone lives as a trail prism does (`stoneLifetime` 0).
+5. **Empty swings:** a hole that swallowed fewer than 3 prisms leaves nothing.
+6. **Garrett:** the new petal source and the stone are queued for Garrett when the build lands
+   (`ELEMENTAL_ECONOMY.md` 2.1). Step 1 salvages commit `5294fdc832`, which never reached bleeding-edge.
