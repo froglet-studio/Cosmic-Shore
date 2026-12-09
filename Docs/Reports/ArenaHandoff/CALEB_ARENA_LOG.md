@@ -3,6 +3,24 @@
 Project branch: `claude/caleb-arena`. Start each thread from it and read
 [`GARRETT_HANDOFF_2026-11-25.md`](GARRETT_HANDOFF_2026-11-25.md) first. Newest entry on top.
 
+## 2026-12-09: Brood Rush re-measured (measure only)
+
+Full table and setup: [`BROODRUSH_REMEASURE_2026-12-09.md`](BROODRUSH_REMEASURE_2026-12-09.md). Judge, Medium, 3 teams
+of 3, the 17-hull card, 90 matches at 60 fps and 60 at 30 fps, on `claude/caleb-arena` 711f3337.
+
+- Inside 0.9-1.1: 12 of 17 at 60 fps (Garrett had 15), 10 at 30 fps (Garrett 11), 9 at both.
+- New: the Sparrow reads about 1.5 at both rates (Garrett 0.99 / 1.04). Its lever hasn't changed; cause not traced.
+  It now matches Unity's November 1.54.
+- The Orca fell to 0.83 / 0.86 because trunk keeps its held lever at 0.8 (open call 1).
+- The reworked Stoat (0.93 / 0.92) and Meerkat (0.96 / 1.01) are inside the bar.
+- Still out as before: TigerMoth about 1.24 and Urchin about 0.75 (caps, open call 3), Dolphin 1.39 at 30 fps,
+  Scarab 0.69 at 30 fps.
+- The judge's player no longer built on bleeding-edge (Yash's Stoat reticle and lobby reconnect call three Unity
+  functions Amoebius lacked). Fixed in PR #2659 to bleeding-edge (Port only, Shombith's review); the same commit is
+  on this branch so the judges build here. #2659's one red check, `author_stoat_assets.py --check`, also fails on
+  plain bleeding-edge (Yash's Stoat lane).
+- Nothing re-tuned. Not run in Unity or at Legendary.
+
 ## 2026-12-08: Mass-Space AI hand test item 4, partial
 
 - Caleb, in the Unity editor with a client connected: a Sparrow's guns were seen firing on the client in the Toybox,
@@ -86,6 +104,7 @@ Does the project need them?
 
 ## Where work stopped
 
-2026-11-30: Mass-Space AI hand test item 1 passed; items 2, 4, 5 and 6 still to test (item 4 partly seen 2026-12-08: client sees Sparrow guns in the Toybox, not yet an AI Sparrow in Brood Rush); item 3 moved to Yash's Arcade
+2026-12-09: Brood Rush re-measured (see the entry above); next is a decision on the Sparrow and Garrett's open
+calls 1 and 3, not more measuring. 2026-11-30: Mass-Space AI hand test item 1 passed; items 2, 4, 5 and 6 still to test (item 4 partly seen 2026-12-08: client sees Sparrow guns in the Toybox, not yet an AI Sparrow in Brood Rush); item 3 moved to Yash's Arcade
 lane. Earlier: branch pushed and ready for Caleb's Unity playtest. Regatta and Broadside can start now. Brood Rush can start now too: #2332 is on bleeding-edge and
 this branch.
