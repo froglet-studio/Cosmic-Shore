@@ -1243,14 +1243,22 @@ HEAD_HT = 30
 SB_BUTTONS = [  # key, caption, variant, keycap, pad (South 6 = A, East 5 = B), width
     ("PlayAgain", "Play again", "Commit", "A", 6, 300),   # launches a game: the commit Ruby (sg5-play-ready Q2)
     ("Continue", "Continue", "Play", "A", 6, 300),
-    ("MainMenu", "Main menu", "Default", "B", 5, 260),
-    ("LeaveLobby", "Leave lobby", "Default", "B", 5, 260),
+    ("MainMenu", "Main menu", "Default", "Y", 4, 260),   # Main menu on Y (PR 2532; Rev 186 Score draws it there)
+    ("LeaveLobby", "Leave lobby", "Default", "Y", 4, 260),
 ]
 SB_HEADER = "ScoreboardTeamHeader"
 SB_VSROW = "ScoreboardVersusRow"           # Rev 23 D: a team's row, half the ladder's width
 P.PREFABS = tuple(P.PREFABS) + (SB_HEADER, SB_VSROW)
 VS_ROW_W, VS_COL_GAP = 660, 80             # two columns of 660 and the VS between them fill the ladder's 1400
 VS_HEAD_H = 92                             # the team's head above its rows: name, status, score and its rule
+# Rev 186 "Score" (Docs/MENU_REDESIGN_B.md 268.11, spec Docs/UI/specs/r186-title-scoreboard.md): every pilot's title card
+# in finishing order, turned to this match's title, in place of the ladder whenever the match decided titles.
+SB_TITLECOL = "ScoreboardTitleColumn"
+P.PREFABS = tuple(P.PREFABS) + (SB_TITLECOL,)
+TITLES_W, TITLES_TOP, TITLES_H = 1800, 186, 584   # from under the header's rule to above the buttons, wider than the list
+TCOL_HEAD, TCOL_FOOT, TCOL_GAP = 44, 60, 10        # the place and score above a card, the reason and count under it
+S.update(titles=script_guid("Assets/_Scripts/UI/ScoreboardTitleCards.cs"),
+         titlecol=script_guid("Assets/_Scripts/UI/ScoreboardTitleColumn.cs"))
 S.update(header=script_guid("Assets/_Scripts/UI/ScoreboardTeamHeader.cs"),
          versus=script_guid("Assets/_Scripts/UI/ScoreboardVersusView.cs"),
          roster=script_guid("Assets/_Scripts/UI/Elements/RematchVoteRoster.cs"))
@@ -1444,6 +1452,54 @@ def versus_layout(root):
     return vs
 
 
+def build_title_column():
+    """Rev 186: one pilot on the title scoreboard - the place (in the team's colour) and the score above, the card host
+    (ScoreboardTitleCards draws the shared title card into it and sizes everything at run time), the reason and the
+    count under it."""
+    w, card_h = 340, 551
+    root = N("root", SB_TITLECOL, R(size=(w, TCOL_HEAD + TCOL_GAP + card_h + TCOL_GAP + TCOL_FOOT)))
+    head = root.child(N("Head", "Head", R((0, 1), (1, 1), (0, 0), (0, TCOL_HEAD), (0.5, 1))))
+    head.add("hlg", 114, K.hv_layout(False, (0, 0, 0, 0), 14, 6, (0, 0), (0, 0)))
+    place = head.child(N("Head/Place", "Place", R(size=(90, TCOL_HEAD))))
+    place.add("cr", 222, K.canvas_renderer()).add("tmp", 114, sized_text("1st", "Label", "TextLight", 16, align="left")) \
+        .add("le", 114, H.le(pw=90, ph=TCOL_HEAD))
+    score = head.child(N("Head/Score", "Score", R(size=(240, TCOL_HEAD))))
+    score.add("cr", 222, K.canvas_renderer()).add("tmp", 114, sized_text("", "Data", "TextLight", 24, align="left")) \
+        .add("le", 114, H.le(pw=240, ph=TCOL_HEAD))
+    root.child(N("Card", "Card", R((0.5, 1), (0.5, 1), (0, -(TCOL_HEAD + TCOL_GAP + card_h / 2)), (w, card_h), (0.5, 0.5))))
+    foot = R((0, 0), (1, 0), (0, TCOL_FOOT), (0, 24), (0.5, 1))
+    reason = root.child(N("Reason", "Reason", foot))
+    reason.add("cr", 222, K.canvas_renderer()).add("tmp", 114, A.ellipsis(H.text("", "Body", tok("TextLight"))))
+    count = root.child(N("Count", "Count", R((0, 0), (1, 0), (0, TCOL_FOOT - 26), (0, 20), (0.5, 1))))
+    count.add("cr", 222, K.canvas_renderer()).add("tmp", 114, A.ellipsis(H.text("", "BodySmall", tok("NeutralLightest"))))
+    root.add("col", 114, lambda ctx, go: K.mono(go, S["titlecol"],
+        f"  placeText: {{fileID: {ctx.c('Head/Place', 'tmp')}}}\n  scoreText: {{fileID: {ctx.c('Head/Score', 'tmp')}}}\n"
+        f"  cardHost: {{fileID: {ctx.rt('Card')}}}\n  reasonText: {{fileID: {ctx.c('Reason', 'tmp')}}}\n"
+        f"  countText: {{fileID: {ctx.c('Count', 'tmp')}}}\n"
+        f"  headHeight: {TCOL_HEAD}\n  footHeight: {TCOL_FOOT}\n  gap: {TCOL_GAP}\n  winnerPlaceSize: 30\n  placeSize: 24\n"
+        "  flipDuration: 0.7\n  flipEase: 0\n"))
+    return root
+
+
+def title_layer(root):
+    """Rev 186: the layer the title columns are spawned into, hidden until the match decided titles; while shown it
+    hides the ladder, the versus layout and the stats row (ScoreboardTitleCards)."""
+    layer = root.child(N("Titles", "Titles", R((0.5, 1), (0.5, 1), (0, -TITLES_TOP), (TITLES_W, TITLES_H), (0.5, 1))))
+    layer.add("cg", 225, H.canvas_group(False))
+    layer.add("titles", 114, lambda ctx, go: K.mono(go, S["titles"],
+        f"  group: {{fileID: {ctx.c('Titles', 'cg')}}}\n"
+        f"  hiddenWhileShown:\n  - {{fileID: {ctx.c('List', 'cg')}}}\n  - {{fileID: {ctx.c('Versus', 'cg')}}}\n"
+        f"  - {{fileID: {ctx.c('Stats', 'cg')}}}\n"
+        f"  row: {{fileID: {ctx.rt('Titles')}}}\n  columnPrefab: {sb_ref(SB_TITLECOL, 'root#col')}\n"
+        "  winnerScale: 1.18\n  cardAspect: 1.62\n  columnGap: 36\n  maxCardWidth: 340\n"
+        "  firstFlipDelay: 1.05\n  flipStep: 0.25\n"
+        "  places:\n" + "".join(f"  - {w}\n" for w in ("1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"))
+        + "  ordinalEndings:\n  - th\n  - st\n  - nd\n  - rd\n"
+        "  firstTimeLine: First time\n  countLine: '{ordinal} time: {rarity}'\n"
+        "  rarityNames:\n  - Common\n  - Rare\n  - Epic\n  - Legendary\n"))
+    return layer
+
+
 def build_panel():
     root = N("root", SB_PANEL, STRETCH)
     scrim = root.child(N("Scrim", "Scrim", STRETCH))
@@ -1467,6 +1523,7 @@ def build_panel():
     content = view.child(N("List/Content", "Content", R((0, 1), (1, 1), (0, 0), (0, 0), (0.5, 1))))
     content.add("vlg", 114, K.hv_layout(True, (0, 0, 0, 0), 10, 1, (1, 1), (0, 0))).add("csf", 114, K.fitter(0, 2))
     versus_layout(root)
+    title_layer(root)
     stats = root.child(N("Stats", "Stats", R((0.5, 1), (0.5, 1), (0, -712), (LIST_W, 40), (0.5, 1))))
     stats.add("hlg", 114, K.hv_layout(False, (0, 0, 0, 0), 24, 3, (1, 1), (0, 0))) \
         .add("cg", 225, H.canvas_group(True)).add("in", 114, HM.M.entrance("Rise", delay=0.5))
@@ -1494,7 +1551,7 @@ def build_panel():
 def sb_prefabs():
     out = {}
     for name, build in ((SB_ROW, build_row), (SB_VSROW, build_versus_row), (SB_HEADER, build_header), (SB_STAT, build_stat),
-                        (SB_PANEL, build_panel)):
+                        (SB_TITLECOL, build_title_column), (SB_PANEL, build_panel)):
         out[sb_path(name)] = P.prefab_text(build(), name)
         out[sb_path(name) + ".meta"] = K.PREFAB_META.format(g=P.asset_guid(name))
     return out
@@ -1543,6 +1600,7 @@ def patch_scoreboard(p):
     K.emit_instance(p.ctx, K.Instance("Score", SB_PANEL, guid, "ScoreboardPanel", STRETCH, ()), host_rt, out)
     retired = set()
     C.STUB_KIND.setdefault("versus", (114, S["versus"]))
+    C.STUB_KIND.setdefault("titles", (114, S["titles"]))
 
     def stub(key, kind):
         src = fk(key)
@@ -1566,7 +1624,7 @@ def patch_scoreboard(p):
                              ("playAgainButton", "Sb/PlayAgain#go", "go"), ("playAgainLabel", "Sb/PlayAgain/Label#tmp", "tmp"),
                              ("mainMenuButton", "Sb/MainMenu#go", "go"), ("leaveLobbyButton", "Sb/LeaveLobby#go", "go"),
                              ("continueButton", "Sb/Continue#go", "go"), ("modeText", "Header/Mode#tmp", "tmp"),
-                             ("versusView", "Versus#versus", "versus")):
+                             ("versusView", "Versus#versus", "versus"), ("titleCards", "Titles#titles", "titles")):
         fid, doc = stub(key, kind)
         refs[field] = fid
         if doc not in out:
@@ -2152,7 +2210,7 @@ def validate(files):
         assert not any(f"guid: {g}" in bd for g in HM.M.RETIRED_RIM_GUIDS), \
             f"{key}'s border carries an element rim again (Docs/UI_COLOR_RULES.md)"
     assert {b[4] for b in SB_BUTTONS if b[0] in ("PlayAgain", "Continue")} == {6} and \
-           {b[4] for b in SB_BUTTONS if b[0] in ("MainMenu", "LeaveLobby")} == {5}, "A and B share an end-of-match button"
+           {b[4] for b in SB_BUTTONS if b[0] in ("MainMenu", "LeaveLobby")} == {4}, "A and Y share an end-of-match button"
     row = docs_of(files[sb_path(SB_ROW)])[str(K.FileIds(SB_ROW)("root#card"))]
     for f in ("playerAvatarImage", "playerNameText", "playerScoreText", "rankText", "domainText", "borderImage",
               "secondaryStatText", "teamStripe", "shareBar", "glassFill"):
@@ -2185,6 +2243,17 @@ def validate(files):
     vsd = spd[str(fk("Versus#versus"))]
     assert f"  ladderGroup: {{fileID: {fk('List#cg')}}}\n" in vsd and f"  group: {{fileID: {fk('Versus#cg')}}}\n" in vsd, \
         "ScoreboardVersusView does not swap with the ladder's list"
+    # Rev 186: the title cards - reached from the Scoreboard, stepping the ladder, the versus layout and the stats aside.
+    m = re.search(r"^  titleCards: \{fileID: (-?\d+)\}", sbd, re.M)
+    assert m and m.group(1) in docs and f"guid: {P.asset_guid(SB_PANEL)}" in docs[m.group(1)], \
+        "Scoreboard.titleCards is not wired into ScoreboardPanel (no match would show its titles)"
+    td = spd[str(fk("Titles#titles"))]
+    for key in ("List#cg", "Versus#cg", "Stats#cg"):
+        assert f"  - {{fileID: {fk(key)}}}\n" in td, f"ScoreboardTitleCards does not step {key.split('#')[0]} aside"
+    assert f"  columnPrefab: {sb_ref(SB_TITLECOL, 'root#col')}\n" in td, "ScoreboardTitleCards.columnPrefab is not the title column"
+    cold = docs_of(files[sb_path(SB_TITLECOL)])[str(K.FileIds(SB_TITLECOL)("root#col"))]
+    for f in ("placeText", "scoreText", "cardHost", "reasonText", "countText"):
+        assert re.search(r"^  %s: \{fileID: [1-9-]" % f, cold, re.M), f"ScoreboardTitleColumn: {f} is not wired"
     for side in ("Left", "Right"):
         for f, key in (("nameText", f"Versus/{side}/Name#tmp"), ("scoreText", f"Versus/{side}/Score#tmp"),
                        ("rows", f"Versus/{side}/Rows#rt"), ("shareFill", f"Versus/Share/Bar/{side}#img")):
@@ -2364,9 +2433,13 @@ def self_test(files):
             docs_of(f[ENDGAME])[EG["msg_tmp"]], docs_of(f[ENDGAME])[EG["msg_tmp"]].replace("  m_enableAutoSizing: 1\n", "  m_enableAutoSizing: 0\n")))),
         ("Main menu back on A", lambda f: f.__setitem__(sb_path(SB_PANEL), f[sb_path(SB_PANEL)].replace(
             docs_of(f[sb_path(SB_PANEL)])[str(K.FileIds(SB_PANEL)("Sb/MainMenu#cbp"))],
-            docs_of(f[sb_path(SB_PANEL)])[str(K.FileIds(SB_PANEL)("Sb/MainMenu#cbp"))].replace("  activationButton: 5\n", "  activationButton: 6\n")))),
+            docs_of(f[sb_path(SB_PANEL)])[str(K.FileIds(SB_PANEL)("Sb/MainMenu#cbp"))].replace("  activationButton: 4\n", "  activationButton: 6\n")))),
         ("the scoreboard row a full team fill", lambda f: f.__setitem__(sb_path(SB_ROW), f[sb_path(SB_ROW)].replace(
             "  backgroundImage: {fileID: 0}\n", f"  backgroundImage: {{fileID: {K.FileIds(SB_ROW)('Glass#img')}}}\n", 1))),
+        ("the title cards unwired", lambda f: f.__setitem__(CANVAS, re.sub(r"(  titleCards: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[CANVAS]))),
+        ("the title cards drawn over the ladder", lambda f: f.__setitem__(sb_path(SB_PANEL), f[sb_path(SB_PANEL)].replace(
+            "  hiddenWhileShown:\n  - ", "  hiddenWhileShown:\n  - {fileID: 0}\n  - ", 1).replace(
+            f"  - {{fileID: {K.FileIds(SB_PANEL)('List#cg')}}}\n", "", 1))),
         ("the versus view unwired", lambda f: f.__setitem__(CANVAS, re.sub(r"(  versusView: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[CANVAS]))),
         ("the versus layout not stepping the ladder aside", lambda f: f.__setitem__(sb_path(SB_PANEL), re.sub(
             r"(  ladderGroup: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[sb_path(SB_PANEL)]))),

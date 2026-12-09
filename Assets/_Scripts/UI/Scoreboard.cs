@@ -78,6 +78,11 @@ namespace CosmicShore.UI
         [Tooltip("A team's row in the versus layout - half the ladder's width, the counts under the name.")]
         [SerializeField] private PlayerScoreCard versusRowPrefab;
 
+        [Header("Match Titles (Rev 186)")]
+        [Tooltip("Every pilot's title card, turned to the title this match gave them; shown in place of the ladder and the " +
+                 "versus layout when the match decided titles (arcade and arena). Empty keeps the ladder for every match.")]
+        [SerializeField] private ScoreboardTitleCards titleCards;
+
         [Header("Play Again")]
         [Tooltip("Play Again button - host only in multiplayer. Hidden for non-host clients; the host's Play Again forces everyone to replay.")]
         [SerializeField] private GameObject playAgainButton;
@@ -524,6 +529,7 @@ namespace CosmicShore.UI
             if (scoreboardPanel) scoreboardPanel.gameObject.SetActive(false);
             if (endGameObject) endGameObject.SetActive(false);
             ClearPlayerCards();
+            if (titleCards) titleCards.Hide();
         }
 
         void PlayEntranceAnimation()
@@ -695,6 +701,7 @@ namespace CosmicShore.UI
                     : gameData.Results[0].Domain;
                 SetBannerForDomain(winnerDomain);
                 PopulateFromResults(gameData.Results);
+                if (titleCards) titleCards.Show(gameData.Results, GetDomainColor, gameData.LocalPlayer?.Name);
                 return;
             }
 

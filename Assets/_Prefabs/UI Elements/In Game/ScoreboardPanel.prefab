@@ -33,6 +33,7 @@ RectTransform:
   - {fileID: 150971471424704173}
   - {fileID: 740038430517821515}
   - {fileID: 593348727473723509}
+  - {fileID: 250827908116792217}
   - {fileID: 1104010343274996548}
   - {fileID: 82879552399044005}
   m_Father: {fileID: 0}
@@ -2921,6 +2922,102 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_HorizontalFit: 0
   m_VerticalFit: 2
+--- !u!1 &307585308530183058
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 250827908116792217}
+  - component: {fileID: 358734459918841256}
+  - component: {fileID: 927550271798108520}
+  m_Layer: 5
+  m_Name: Titles
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &250827908116792217
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307585308530183058}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 924666762770506990}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: -186}
+  m_SizeDelta: {x: 1800, y: 584}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!225 &358734459918841256
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307585308530183058}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
+--- !u!114 &927550271798108520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307585308530183058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8466d23ef7ad4666ab737006b71e52df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  group: {fileID: 358734459918841256}
+  hiddenWhileShown:
+  - {fileID: 955496619689020267}
+  - {fileID: 505780932448807817}
+  - {fileID: 257479997619058629}
+  row: {fileID: 250827908116792217}
+  columnPrefab: {fileID: 1087103154698211526, guid: 9af4e3ea7f9ea5d4abc00dfcb7900838, type: 3}
+  winnerScale: 1.18
+  cardAspect: 1.62
+  columnGap: 36
+  maxCardWidth: 340
+  firstFlipDelay: 1.05
+  flipStep: 0.25
+  places:
+  - 1st
+  - 2nd
+  - 3rd
+  - 4th
+  - 5th
+  - 6th
+  - 7th
+  - 8th
+  - 9th
+  ordinalEndings:
+  - th
+  - st
+  - nd
+  - rd
+  firstTimeLine: First time
+  countLine: '{ordinal} time: {rarity}'
+  rarityNames:
+  - Common
+  - Rare
+  - Epic
+  - Legendary
 --- !u!1 &276938541730264386
 GameObject:
   m_ObjectHideFlags: 0
@@ -5464,7 +5561,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 33.3, y: 26.2}
+  m_SizeDelta: {x: 32.7, y: 26.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &692008358273140848
 MonoBehaviour:
@@ -5481,7 +5578,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: 33.3
+  m_PreferredWidth: 32.7
   m_PreferredHeight: 26.2
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -5584,7 +5681,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 189335672408336485, guid: 140fecc22a060d7f8336d53251bfa015, type: 3}
       propertyPath: m_text
-      value: B
+      value: Y
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6255,7 +6352,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 33.3, y: 26.2}
+  m_SizeDelta: {x: 32.7, y: 26.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &387849759980005012
 MonoBehaviour:
@@ -6272,7 +6369,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: 33.3
+  m_PreferredWidth: 32.7
   m_PreferredHeight: 26.2
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -6375,7 +6472,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 189335672408336485, guid: 140fecc22a060d7f8336d53251bfa015, type: 3}
       propertyPath: m_text
-      value: B
+      value: Y
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
