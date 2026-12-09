@@ -111,6 +111,11 @@ namespace CosmicShore.Gameplay
                  "button). The host's press ends the tournament for the party; a guest's leaves it, and the menu " +
                  "offers it back (Rejoin), so a press by accident costs a trip, not the tournament.")]
         [SerializeField] Button hubLeaveButton;
+        [Tooltip("Opens the settings window (Shombith, 2026-12-08: the Maelstrom scene had no leave or settings " +
+                 "button). X on a pad.")]
+        [SerializeField] Button hubSettingsButton;
+        [Tooltip("The settings window in this scene: the same SettingsModal prefab the in-game pause menu opens.")]
+        [SerializeField] ModalWindowManager settingsModal;
         [SerializeField] TMP_Text hubLeaveLabel;
         [Tooltip("The hub's leave button, for the host (everyone goes back to the menu).")]
         [SerializeField] string hubLeaveHostLine = "End Maelstrom";
@@ -184,7 +189,7 @@ namespace CosmicShore.Gameplay
         [SerializeField] string statsCaptionWinner = "{domain} takes the {mode}. Next shows the trophy.";
         [SerializeField] string statsCaptionNoWinner = "The tournament is decided. Next shows the trophy.";
         [Tooltip("Pad hints. Shown only where controls are named (a phone with no pad shows none).")]
-        [SerializeField] string hubKeyHints = "LB / RB  scroll rounds     A  ready     Y  leave";
+        [SerializeField] string hubKeyHints = "LB / RB  scroll rounds     A  ready     X  settings     Y  leave";
         [SerializeField] string statsKeyHints = "LB / RB  scroll rounds     A  next";
         [SerializeField] string summaryWinner = "{domain} WINS";
         [SerializeField] string summaryNoWinner = "No winner";
@@ -237,6 +242,7 @@ namespace CosmicShore.Gameplay
             if (playAgainButton) playAgainButton.onClick.AddListener(OnPlayAgainPressed);
             if (mainMenuButton) mainMenuButton.onClick.AddListener(OnMainMenuPressed);
             if (hubLeaveButton) hubLeaveButton.onClick.AddListener(OnHubLeavePressed);
+            if (hubSettingsButton) hubSettingsButton.onClick.AddListener(OnHubSettingsPressed);
 
             EnsureLobby();
             EnsurePreviewHost();
@@ -250,6 +256,7 @@ namespace CosmicShore.Gameplay
             if (playAgainButton) playAgainButton.onClick.RemoveListener(OnPlayAgainPressed);
             if (mainMenuButton) mainMenuButton.onClick.RemoveListener(OnMainMenuPressed);
             if (hubLeaveButton) hubLeaveButton.onClick.RemoveListener(OnHubLeavePressed);
+            if (hubSettingsButton) hubSettingsButton.onClick.RemoveListener(OnHubSettingsPressed);
         }
 
         void OnEnable()
@@ -343,9 +350,12 @@ namespace CosmicShore.Gameplay
         void TickHubLeaveKey()
         {
             var pad = Gamepad.current;
-            if (pad == null || !hubLeaveButton || !hubLeaveButton.gameObject.activeInHierarchy) return;
+            if (pad == null || SettingsOpen) return;   // the window owns the pad while it is up
             if (previewHost != null && previewHost.IsFlying) return;
-            if (pad.buttonNorth.wasPressedThisFrame) OnHubLeavePressed();
+            if (hubLeaveButton && hubLeaveButton.gameObject.activeInHierarchy && pad.buttonNorth.wasPressedThisFrame)
+                OnHubLeavePressed();
+            else if (hubSettingsButton && hubSettingsButton.gameObject.activeInHierarchy && pad.buttonWest.wasPressedThisFrame)
+                OnHubSettingsPressed();
         }
 
         // ── The hub ──────────────────────────────────────────────────────────────
@@ -574,6 +584,7 @@ namespace CosmicShore.Gameplay
             if (mainMenuButton) mainMenuButton.gameObject.SetActive(true);
             if (playAgainButton) playAgainButton.gameObject.SetActive(false);
             if (hubLeaveButton) hubLeaveButton.gameObject.SetActive(!stats);
+            if (hubSettingsButton) hubSettingsButton.gameObject.SetActive(!stats);
             if (hubLeaveLabel) hubLeaveLabel.text = IsHost ? hubLeaveHostLine : hubLeaveGuestLine;
 
             if (stats) ShowStatsEnvironment();
@@ -815,6 +826,17 @@ namespace CosmicShore.Gameplay
             if (readyButton) readyButton.gameObject.SetActive(false);
             if (nextButton) nextButton.gameObject.SetActive(false);
             if (hubLeaveButton) hubLeaveButton.gameObject.SetActive(false);
+            if (hubSettingsButton) hubSettingsButton.gameObject.SetActive(false);
+            if (SettingsOpen) settingsModal.ModalWindowOut();
+        }
+
+        bool SettingsOpen => settingsModal && settingsModal.IsOpen;
+
+        /// <summary>The hub's settings window: the same SettingsModal the in-game pause menu opens. B closes it.</summary>
+        public void OnHubSettingsPressed()
+        {
+            if (_screen != MaelstromScreen.Hub || _summaryActionTaken || !settingsModal) return;
+            settingsModal.ModalWindowIn();
         }
 
         // ── Round cards ──────────────────────────────────────────────────────────

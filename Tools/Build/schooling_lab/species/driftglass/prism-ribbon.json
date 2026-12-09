@@ -1,0 +1,68 @@
+{
+  "name": "Prism Ribbon Dart",
+  "n": 140,
+  "genome": {
+    "r_sep": 1.3365648145649458,
+    "r_ali": 7.079866759458474,
+    "r_coh": 11.135201482984606,
+    "w_sep": 3.2693147693942306,
+    "w_ali": 2.245034004995828,
+    "w_coh": 1.8195700763516194,
+    "v_min": 1.3545222700731354,
+    "v_max": 2.340190185384802,
+    "turn": 0.21321887859919025,
+    "blind": 0.31125226696279296,
+    "level": 2.0,
+    "mill": -0.04178956527671662,
+    "pulse_amp": 0.0,
+    "pulse_hz": 0.15650485157011926,
+    "pulse_sync": 0.0,
+    "noise": 0.21228606542162795,
+    "home": 0.23566968709292868,
+    "leader_frac": 0.0,
+    "leader_w": 0.0,
+    "pred_w": 0.0,
+    "pred_r": 8.149180689668356,
+    "split": 0.05680006103579287,
+    "vert_osc": 0.0
+  },
+  "target": {
+    "polar": 0.9,
+    "flatness": 0.85,
+    "speed_cv": 0.05,
+    "groups": 1,
+    "extent": 9.0
+  },
+  "achieved": {
+    "polar": 0.9788911854459007,
+    "mill": 0.10450729566725105,
+    "nnd": 1.2488099291555264,
+    "extent": 6.158214434435773,
+    "flatness": 0.7284098115200037,
+    "speed_cv": 0.0847800734009858,
+    "groups": 2.0
+  },
+  "score": -0.5544718729637237,
+  "style": {
+    "bg": [
+      10,
+      4,
+      30
+    ],
+    "body": [
+      255,
+      120,
+      230
+    ],
+    "accent": [
+      255,
+      255,
+      200
+    ],
+    "glyph": "dart",
+    "scale": 1.6,
+    "view": 1.25,
+    "orbit": 0.006
+  },
+  "notes": "Ultra-polarised flat sheet that streaks along crystal trails like a thrown ribbon; players drafting behind it gain a speed boost."
+}

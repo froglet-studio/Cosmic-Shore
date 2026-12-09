@@ -65,6 +65,28 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 The Untested Lifeforms cell: twelve alpine flora and twelve grown fauna, one of each in each element (`claude/untested-lifeforms-cell`, 2026-12-09, Garrett) — NO C#, GENERATED ASSETS ONLY, NOT OPENED IN UNITY, NOT PLAYED
+
+**What landed.** A new Cell Selector world, **Untested Lifeforms** (`Tools/Build/author_untested_lifeforms_cell.py`),
+holding one specimen of 24 new species in each of their four elements (96 configs, cap 1 each, Arboretum model):
+- **Flora** (`Tools/Build/author_alpine_flora_assets.py`): MossCampion, Saxifrage, Llareta, Haircap, StarMoss, PixieCup,
+  MapLichen, BeardLichen, ReindeerLichen, RockJasmine, RockTripe, GlacierMouse. Each is a `PhyllotacticFlora` prefab
+  (donor `RosetteFlora.prefab`) plus four `_SO_Assets/Lifeforms/<Species> Flora <Element>.asset`. Ports of the alpine NCA
+  lab's twelve SHAPES, not its networks. Preview: `python3 Tools/Build/alpine_flora_preview.py out.png`.
+- **Fauna** (`Tools/Build/fauna_kit/unity_port.py`): Rootvole, Glasscud, Plowsnout, Wisp, Whale, Spore, Weaver, Salp,
+  Beetle, Heron, Copepod, Tern - each four element prefabs and configs, also on the Spawn Matrix.
+
+**Verify in editor.**
+1. Menu_Main > Toy Box > Cell Selector: the list shows **Untested Lifeforms**; pick it. No console errors while it grows.
+2. Within a minute, 48 plants grow through the band (504-1104 u from the centre) and 48 creatures appear (5 s wait).
+   Each flora species: the Time plant is the anchor, Charge's prisms are all danger, Mass is armoured and larger, Space
+   is finer and reaches further. A leaf floating off its stem means the prism ceiling trimmed it (the generator's
+   check says none should).
+3. Each creature's four forms read as four different bodies (Time streamers, Charge one big blade, Mass struts/fins,
+   Space hanging threads). Ride a few: Plowsnout and Rootvole whip, Beetle/Heron lunge.
+4. Judge which of the 24 stay. Shapes worth a second look from the preview: RockTripe is small (16 prisms), Llareta
+   and GlacierMouse are looser than their names.
+
 ### 🔴 B60: a client Relay calls "not connected" leaves at once, not after 10 s and 800 errors (`claude/vibrant-montalcini-d9130c`, 2026-12-08, Yash) — COMPILED WITH UNITY'S ROSLYN, NOT COMPILED IN UNITY, NOT PLAYED
 
 **What landed.** A guest whose game froze long enough for the host to drop it (B36) used to sit in the dead party for
@@ -4095,7 +4117,7 @@ clip-audit and card-art harnesses. Affects: Garrett's Serpent (the prefab's skim
 1. FrogletTools > Vessels > Audits > Audit Vessel Skimmers: the Serpent reads `FarFieldSkimmer: 'VacuumSkimmer' OK`.
 2. Freestyle, Serpent, fly through elemental crystals: each is taken and its element bar rises. Fly into an omni
    crystal: it is taken (the crystal blast plays).
-3. Lay a cloak wall, then take any crystal: the wall re-shields (the beams from the crystal to its seed) - the kit's
+3. Lay a cloak wall, then take any crystal (an OMNI crystal since 2026-12-09: elemental ones no longer shield): the wall re-shields (the beams from the crystal to its seed) - the kit's
    own chain, which the skimmer now hands on to the hull.
 4. Watch for a crystal taken from too far away (the sphere is 25 u) or a camera nudge near prisms the Serpent did not
    have before (a skimmer's skim feel); report either.
@@ -26397,7 +26419,7 @@ compile of `ThornlineController.cs`, `.AI.cs` and `.Feedback.cs` (`unity_refcomp
 an independent review read them against the declarations instead: no compile error found; six logic bugs in the local feedback fixed - the snipe call, the sight at the gun, crystal-taker attribution, pass calls on ties, a toast tint, the 423 scope - and spawn poses now wait for the cell), and anything in the editor.
 
 - [ ] Unity compiles the three controller files; open `MinigameThornline` once and save; `author_thornline_assets.py --check`.
-- [ ] Pilots spawn on the seat cone facing the start thorn and the first sling reaches it (I1-I4).
+- [ ] Pilots spawn on the seat cone facing the start thorn and the first sling reaches it (I1-I4). *(Superseded 2026-12-09: the seats now stand behind the start thorn; test it from the "Time games start pointed through the first switch" section.)*
 - [ ] The sight sits on the next thorn's face, grows while reloading, turns Lime when ready; a press inside it anchors at I4 from 1,000 u, a press on the drawn edge outside it does not.
 - [ ] I2: a sling through a rim crystal takes it (25 Hz tunnelling risk) and the next sling is ready on docking.
 - [ ] Four AI Shrikes (one per difficulty) finish I1 and I4, Legendary first, Easy last; note seconds in Space mode (lancing trails), Charge mode, and any stranded detach.
@@ -29199,6 +29221,18 @@ drew the Pilots tab and the Crew morale page (crew, requests, former crew) from 
 - [ ] Win a voyage at difficulty 5 or more with a free bunk: a request can appear; Welcome aboard adds the pilot, Turn away removes the request; a request goes after three voyages.
 - [ ] LB / RB and X / Y / B / A on a pad drive the page.
 
+## The Goby's dart press is never lost (2026-11-30, claude/project-thread-i4cy2y)
+
+Not run in Unity. Reference compile (`Tools/Build/unity_refcompile`, 2026-12-09 on the merged tree): player and
+editor configs clean; the edit-mode tests (`GobyDartPressTests`) are not compiled there and did not run. `GobyDartPress` (new, pure), `GobyPistolDuo` (human Goby
+only), `PERCH_RUN.md` 4.4 and 8.9. Asked for from Shombith's fun card (Perch Run I1, weakest Verb).
+- [ ] Compile; run `GobyDartPressTests` and `GobyPistolTests` (EditMode).
+- [ ] Perch Run I1: tap the dart while the last dart is still in flight; the Goby darts the moment it is ready, at the tapped (short) length.
+- [ ] Hold the dart through the cooldown: the Time gauge fills and the reach ring stands out at once; let go when ready and a full dart flies.
+- [ ] First race after opening the editor: dip the nose at the start and dart; the Goby leaves its start pad (it stopped there within 9 u in Shombith's first race).
+- [ ] Perch Run I3: face a coral head close up and let go; a wide ring stands round the hull for half a second, and the Goby does not move.
+- [ ] Two AI Gobys still race ring to ring as before (the AI never presses).
+
 ## Ark Race: The Tollmoor Crossing as a race of three Arks (2026-11-30, claude/project-thread-1gvsfb)
 
 Not run in Unity (cloud session): the reference compile has no errors in the changed files and the voyage harness (172
@@ -30244,6 +30278,36 @@ Data assembly, which lacks the new Undermine enum members). Not run: the EditMod
 - [ ] On a machine that showed the overflow (a legacy `hangar.upgrade.*` level above 5 on the device): open Menu_Main, open the Arcade grid and the Hangar. No StackOverflowException; the flowers show level 5.
 - [ ] Buy a Hangar upgrade on a fresh profile: the level goes up by one, the arcade card's flower gains a petal, and the level is still there after a restart.
 
+## Crew seats on the lobby seat card: Rev 170 B (2026-12-08, claude/project-thread-764a9f)
+
+The Arcade configure window's seat card shows the Orca with a face on each gun and a four-row seat list when the picked
+pedestal's hull has `SO_Vessel.CrewSeats` (today only the Orca). A person picks a seat; the server checks it
+(`LobbyCrew.CanSit`, `Player.NetCrewPick`) and, in the match, seats a rider on the friend's hull once both hulls are
+spawned, and an own-hull gunner seat at spawn (`LocalCrewStation`). Spec: `Docs/UI/specs/crew-seats.md`. Verified:
+refcompile (runtime and editor): 0 errors in changed files; `author_menu_configure.py --check` and `--self-test`;
+`frogma_to_unity.py gate`. Not run: the EditMode tests (`LobbyCrewTests`), anything in the editor or a networked match.
+- [ ] EditMode: `LobbyCrewTests` all pass.
+- [ ] Menu_Main, an Arcade card whose hull is the Orca (Depth Charge): the crew stage shows under the seat header; Difficulty and Domain move down; nothing overlaps the pilot pedestals or the bottom of the card. A non-crew hull shows no stage and the rows sit where they did.
+- [ ] Two people in a party, both on Depth Charge: B presses "Sit here" on Sniper of A's pedestal. Both windows show B on Sniper ("Taken" for A), B's domain follows A's.
+- [ ] Start the match: B rides A's Orca at the Sniper seat (camera and controls of that seat), A flies the helm; B's own Orca flies on its AI (known: Q2 of the spec).
+- [ ] A person picks their own Orca's Bomb seat: at the start they are at the Bomb seat and the helm flies on its AI.
+- [ ] Back / X on the window clears the pick; a friend leaving the lobby clears the riders on their hull.
+- [ ] Gamepad: rows and faces are reachable and show the focus ring.
+
+## Friends drawer Rev 172 A: the crown, the right verb per row, the new profile card (2026-12-08, claude/project-thread-y0liks)
+
+Built from Frogma Rev 172 A (spec `Docs/UI/specs/friends-rev172a.md`, `Docs/MENU_REDESIGN_B.md` section 267) through
+`author_menu_arcade.py` and `author_menu_friends_drawer.py` (both `--check` and `--self-test` pass). Verified: refcompile
+player and editor, 0 errors in the changed files. Not run: Unity, the EditMode tests, any render of the drawer.
+- [ ] Open the Friends drawer with a party of 3: the host sits in the halo at the top with name and role beside it, the two members in one row under it, each bond runs from the halo's rim to the seat's ring and no name sits under a line. No blue wash behind the drawer.
+- [ ] Fill your party (4/4): a lone online pilot's row shows Invite (greyed or hidden), never Join.
+- [ ] Invite a pilot, then have them join another party or start a match: the row stops showing Cancel.
+- [ ] Have a pilot invite you: their online row shows Accept; pressing it joins their party.
+- [ ] While hosting a party of 2+, press Join on another pilot's party: a toast asks you to press again; a second press within 4 s joins, after 4 s it asks again.
+- [ ] Hover or press a pilot's name (not only the avatar): the profile card opens; its big button is the row's verb, the other choice under it, Report and Block small at the foot. Gamepad: the card's buttons are reachable in order.
+- [ ] Run PartyTrayTests in the Test Runner: the six Rev 172 A tests pass.
+- [ ] Second pass: alone in a party, the drawer shows the big halo round you with your name and "You · Host" beside it, three open seats (rings with a +) in a row under it, no box round the party, no Invite button, no blue or wave lines behind the drawer. Pressing an open seat moves focus into the online list.
+
 ## Maelstrom: Leave on Y, Next for guests, a hub Leave button, rejoin (2026-12-08, claude/project-thread-vwawkq)
 
 Shombith, 2026-12-08: the scoreboard's Leave sat on B (mashed), guests had no Next, the Maelstrom scene had no way out,
@@ -30260,3 +30324,129 @@ YAML (a copy of the summary's Main Menu button, under the hub's Content at 1600,
 - [ ] Guest leaves mid-round from the pause menu: Home offers Rejoin; while the round still runs, Rejoin hands back their vessel from the AI (the section 103 path).
 - [ ] Guest presses Rejoin while the host is in a round they were not in: refused, they land on Home, and the offer is gone (known limit: it is not offered again when the host returns to the hub).
 - [ ] The final summary's Main Menu still answers B and still ends nothing for anyone else.
+
+## Maelstrom hub: a Settings button (2026-12-08, claude/project-thread-vwawkq)
+
+Follows PR 2641's hub Leave button. The hub gets a Settings button (X on a pad) at 1280, -992 beside Leave, and the
+scene gets the same `SettingsModal.prefab` the in-game pause menu opens (its instance copied from
+`R_Pause_Menu_Panel.prefab` with the same overrides, parented to the hub's canvas). Both were added by YAML. Not run in
+Unity. `unity_refcompile` shows no error in the changed file (this container still fails on missing UGS packages
+in untouched code).
+- [ ] Maelstrom hub: Settings sits left of Leave under the Ready caption, with no overlap, at 16:9 and on a phone.
+- [ ] Settings (click, tap or X) opens the settings window over the hub, and it draws like the pause menu's. B or its close button shuts it, and the hub works again.
+- [ ] While the window is up, Y does not leave and X does nothing. While the preview is being flown, X does not open it.
+- [ ] A change made there (e.g. volume) holds after the next round loads.
+- [ ] The hub countdown launching the round while the window is open: the round loads cleanly, with no stuck window or navigation.
+
+## Serpent seed wall: constant batches, skimmer wake, slow crystal ripple, queued Lockdown (2026-12-08, cece/youthful-albattani-x0m2t2)
+
+Garrett, 2026-12-08: "the serpent's wall is breaking the performance." The wall now grows through constant batches of
+its edge (`SerpentWallEdgePool`), the Serpent's skimmer wakes it where it skims, the crystal ripple is budgeted and
+slower, and Lockdown decides closure once per landing and seals from a queue (SERPENT_SEED_WALL.md, "Cost"). Not run
+in Unity. Verified outside it only: `unity_refcompile` player shows no error in any changed file (it fails on this
+container's missing UGS packages in untouched code); `Tools/Build/serpent_wall_harness/run.sh` runs the shipped
+`SerpentWallEdgePoolTests` and `SerpentWallStealPlannerTests` headless (18 pass). Not run: the other EditMode tests,
+anything in the editor, a Profiler capture, any two-machine session.
+- [ ] Serpent Time or Brood Rush: grow a big wall over several minutes (Mass 10). Profiler: `SerpentWall.Sweep`, `SerpentWall.CheckLostBricks`, `SerpentWall.LayPanels`, `SerpentWall.ShieldRipple` stay flat as the wall grows; no frame over budget from the wall.
+- [ ] The wall still eats along a trail: stop beside a few passes of trail, the wall creeps along them at about the old pace. Fly a trail past a far stretch of the edge: the wall reaches for it at once (the skimmer wakes it). Have a second player fly past the edge: still eaten, perhaps a moment later than before (the round-robin).
+- [ ] The Serpent's skims feel as before: no new camera nudge or rumble when it skims prisms.
+- [ ] Shoot a brick out of a big wall: its site refills within a few seconds.
+- [ ] Mass 5 on a big wall: the danger panels fill in over a few seconds, none in one frame, each the old size and tilt. A shot-out panel comes back. Panels are never pulled into the wall as bricks.
+- [ ] Collect an omni crystal after the Mass upgrade on a big wall: beam to each seed, then the shield ripples out ring by ring in visible slow motion, no frame spike. A second crystal right after restarts the ripple and does not replay the shield sound on bricks already shielded.
+- [ ] Two machines: both copies of a wall grow and shield the same way (timing may differ by a frame or two, as before).
+- [ ] (2026-12-09) Collect an elemental crystal (Mass, Charge, Space or Time) with a wall standing: the element levels up, and NO beam or shield ripple reaches the wall. An omni crystal still beams and shields.
+
+## Time games start pointed through the first switch and toward the second (2026-12-09, claude/time-start-grid)
+
+Every Time-element switch game used to drop pilots on the shared cell spawn ring (or a fixed start line) facing along the
+ring, away from the first switch: in most games no pilot at any player count faced it. `GateRaceController` now builds the
+start itself (`RaceStartGrid.ForCourse`, `GateRaceController.StartLine.cs`): the pilots sit in a ring (two side by side,
+odd counts point on top) behind the first switch, on a line leaned toward the second switch, each aimed at its own point
+inside the first switch's mouth. The course seed is latched so the start and the course agree. Breakwater keeps its pads
+(ruins are generated clear of them) and only re-aims them; Breach, Decoy Run, Perch Run and Slip Line keep their fixed
+start lines and now aim through the start ring; Serpent Time uses the shared start; Skein and Regatta already faced their first ring. Thornline's seats
+now stand behind the start thorn on the first leg's line (500 u, a ring 34 u apart), so the sling on the gun still
+anchors on the start thorn and the nose points through the first ring past it (THORNLINE.md section 3). Verified outside Unity only: `unity_refcompile` (no errors in changed files), the new and updated EditMode
+tests run through a csc harness (91 passing), `thornline_course_harness/run.sh` (30 of 31; the reload-ratio test
+failed before this change too) and its AI replica (no row slower; the same four claims fail as before), `author_breakwater_assets.py --check`, `author_thornline_assets.py
+--check`, approvals. Not run: an in-editor compile, the EditMode tests in Unity, any play.
+
+- [ ] EditMode `RaceStartGridTests`, `BreachCourseTests`, `DecoyRunCourseTests`, `PerchRunCourseTests`, `SlipLineCourseTests`: all pass.
+- [ ] Switchback, Headlong, Redline, Waystation, Warpline and Breakwater, each at 1, 2, 4 and 9 pilots (AI seats fine): at the countdown every vessel's nose points into the first switch, and with 1-3 pilots the second switch is roughly ahead past it.
+- [ ] Same games: no pilot spawns inside ruins, barriers, a switch or the nucleus, and none at or past the membrane (9 pilots on a course whose first switch is near the membrane is the tight case).
+- [ ] Breach, Decoy Run, Perch Run, Slip Line at 1 and 6 pilots: the start formation is where it was, now aimed through the start ring.
+- [ ] Serpent Time at 1 and 4 pilots: the start still threads the first switch (seats now spread across its mouth).
+- [ ] Thornline at 1, 2, 5 and 8 pilots, I1 and I4: every vessel faces the start thorn with the first ring visible just past it; the sling on the gun docks on the start thorn for every seat; AI seats sling at once (no lance held at the start).
+- [ ] Thornline I4: no garden ruin stands between a seat and the start thorn.
+- [ ] Online, two clients: both see the same course behind the same start (the latched seed).
+
+## Brood Rush volume books: only the nucleus counts, stolen volume follows the thief, broken shells credit the breaker (2026-12-09, claude/project-thread-5i35t7)
+
+Garrett's 2026-12-09 audit ask. `VolumeBooksAudit` (a scripted scene: known prisms laid, shielded, popped, destroyed and
+stolen inside and outside the nucleus by two team-mates and an opponent, every expected number written down first) ran in
+real Brood Rush matches headless in Amoebius (`"audit": "volume-books"`): trunk passed 130 of 172 checks, this branch 174
+of 174 on three rosters (a team's super-shielded prism now holds the nucleus claim, Garrett's pick). Also
+`unity_refcompile` (no errors in changed files), the Treeline and Undermine generators' `--check`, approvals. Not run: an
+in-editor compile, the EditMode tests in Unity, any Unity play, any networked match.
+
+- [ ] EditMode `VolumeLedgerTests`: all pass.
+- [ ] Brood Rush 3v3 in Unity: the end scoreboard's VC grows only while a pilot lays or grows mass inside the nucleus; no `[BroodRush] Volume books for '<pilot>'` warning bigger than a few prisms.
+- [ ] Brood Rush online, two clients, one an Urchin or a Thresher that steals: the thief's VC and VD and the victim's loss match on the host's scoreboard; the host log shows no books warning for either.
+- [ ] Treeline and Undermine (no zone): scores still count the whole cell, and a steal still scores VC + VD.
+- [ ] Brood Rush: a Shrike's super-shielded nest inside the nucleus holds the claim for its team; Astro League's neutral lining still claims nothing.
+
+## 🔴 Orca missile and Grizzly bomb R3: casing shell, braided comet, missile burst (2026-12-09, branch claude/project-thread-v6zfuy)
+
+Not run in Unity (no editor in the cloud session; `unity_refcompile` 0 errors in the changed files, player and editor
+configs; 33 elsewhere from packages the sandbox could not fetch). Merged on Garrett's go. Offline side by side:
+`/mnt/project-files/world-look/orca-grizzly-r3-side-by-side.mp4`. In the editor:
+
+1. EditMode: `WorldLookR3Tests`, `GrizzlyBombSpikeMeshTests`, `GrizzlyTriggerBombTests` green.
+2. Grizzly: throw a bomb (LT or RT). The core and spikes look as before; around it a shell of small red prism plates
+   pings outward and shrinks away about 1.6 times a second; behind it three thin faceted strands braid and unravel
+   (no flat ribbon, no glow sprite, no ring sprite). Each plate shows a bright face and a dark edge, not one flat red.
+3. Freeze it (second pull): spikes snap out as before, the plates flash once, then the shell collapses onto the bomb
+   about 3.5 times a second; the comet tapers away where it flew. Nothing pops at the switch.
+4. Two bombs at once (LT and RT): the two shades still read as two; a pooled bomb thrown again starts with a clean comet.
+5. Orca: each gunner seat launches and bursts a missile: at the burst the body breaks into 6 small plates (sniper
+   squares, fast gun triangles, bomb pentagons) that fly on and are gone in about a third of a second; the plume keeps
+   tapering where it flew exactly as before. The Orca's bomb seat shows the new bomb look.
+6. Check the shell and comet are not inflated by the fresnel shader's push (they should hug the bomb, not stand a unit
+   proud) and are not dark or black (the edge colour is written as a linear vector).
+7. Phone tier (Low): the plates and strands still read; Profiler: no allocation per frame from `GrizzlyBombVisual`
+   or `FacetedWake` beyond the mesh upload.
+
+## 🔴 Crystal capture R1: contrast flare, shard burst, mate spark (2026-12-09, branch claude/project-thread-oy9di0)
+
+Not run in Unity (no editor in the cloud session; `unity_refcompile` 0 errors in the changed files). Garrett
+approved the offline side by side (`/mnt/project-files/world-look/crystal-capture-side-by-side.mp4`). In the editor:
+
+1. EditMode: `CrystalShardBurstTests` and `CrystalCaptureConfigTests` green.
+2. Goby, Meerkat or Starling takes an OMNI crystal: 8 small prism shards (mixed plates) spray into the wake and are
+   gone in about a third of a second; no flat green shell drifts off. No console error from `Impact` or the pool.
+3. A vessel with no fusion for that element takes an elemental crystal: the crystal's cut sharpens as it flies in
+   (faces brighter, body darker, no white-out), then the element's shards (Mass triangles, Charge pentagons, Time
+   rhombi, Space squares) leave.
+4. Squirrel or Manta takes each element: its own fusion plays exactly as before; at the landing the faces flare
+   without washing out and 5 tiny shards flick off the first face. Check a fresnel crystal (Space) keeps its dark body.
+5. Every other vessel's own omni morph (Squirrel ring, Scarab ball, Dolphin, Honeyguide ...) is unchanged.
+6. Phone tier (Low): the shards still read; Profiler shows no allocation per pickup beyond the fusion's spark.
+
+
+## 🔴 Swordfish blade tracers R2: five faceted volumes in place of the hairline ribbons (2026-12-09, branch claude/project-thread-uuy8st)
+
+Not run in Unity (no editor in the cloud session; `unity_refcompile` player and editor configs: 0 errors in the changed
+files). Offline side by side: `/mnt/project-files/world-look/swordfish-blades-side-by-side.mp4`. Affects: the
+Swordfish's sword FX (`SwordfishSwordFXController`), `TeleportContinuity`. In the editor:
+
+1. EditMode: `VolumeTrailGeometryTests` green (six tests, the prefab check among them).
+2. Fly the Swordfish and swipe: five fine white streaks trail the blade tip to hilt, each a faceted square-diamond
+   (a bright face and a dark side visible from the 70 u chase camera), tapering to a point within 0.15 s. No streak
+   while the blade is still. No pink (missing shader) and no console warning from `SwordfishSwordFXController`.
+3. Energize (hold): the streaks go danger red with the blade; a kill's white-out flashes them too.
+4. The streaks are born inside the blade (none hangs past the point at the tip or the hilt), at rest Space and at full
+   Space (the 240 u blade).
+5. Surge (omni crystal): the eight-sword ring shows no streaks on the copies (as before); the pilot's sword keeps its own.
+6. Teleport (a wormhole or a Butterfly fold) with the sword mid-swing: no streak is drawn across the jump.
+7. Phone tier (Low): the streaks still read; Profiler shows no per-frame GC from `VolumeTrail.LateUpdate` and five
+   draws for the streaks at most.

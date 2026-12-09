@@ -34,8 +34,8 @@ namespace CosmicShore.Gameplay
         /// everyone's, at any seat count (the widest ruin, the wheel, plus the lane and some air).</summary>
         public const float SeatMargin = 260f;
 
-        /// <summary>Lines sampled round the start cone, and points along a candidate half, for <see cref="SeatMargin"/>.</summary>
-        public const int SeatLines = 72, HalfSamples = 9;
+        /// <summary>Points sampled along a candidate half, for <see cref="SeatMargin"/>.</summary>
+        public const int HalfSamples = 9;
 
         /// <summary>
         /// The lanes, the ruin legs and the ruins of a thorn chain on a rung. <paramref name="lanes"/> receives the gate
@@ -128,24 +128,14 @@ namespace CosmicShore.Gameplay
             if ((b - a).magnitude * 0.5f < SpearlineRuins.MinLegLength + 1f) return false;
             Vector3 ring = (a + b) * 0.5f;
             for (int i = 0; i < HalfSamples; i++)
-                if (SeatDistance(thorns[0], Vector3.Lerp(ring, b, i / (HalfSamples - 1f))) < SeatMargin) return false;
+                if (SeatDistance(thorns, Vector3.Lerp(ring, b, i / (HalfSamples - 1f))) < SeatMargin) return false;
             return true;
         }
 
-        /// <summary>How near <paramref name="p"/> is to the cone of seat lines under the start thorn (sampled).</summary>
-        public static float SeatDistance(Vector3 startThorn, Vector3 p)
-        {
-            float dep = ThornlineCourse.StartSeatDepression * Mathf.Deg2Rad;
-            float radial = ThornlineCourse.StartSeatDistance * Mathf.Cos(dep), drop = ThornlineCourse.StartSeatDistance * Mathf.Sin(dep);
-            float best = float.MaxValue;
-            for (int i = 0; i < SeatLines; i++)
-            {
-                float az = 2f * Mathf.PI * i / SeatLines;
-                Vector3 seat = startThorn + new Vector3(Mathf.Cos(az) * radial, -drop, Mathf.Sin(az) * radial);
-                best = Mathf.Min(best, ThornlineCourse.DistanceToSegment(p, startThorn, seat));
-            }
-            return best;
-        }
+        /// <summary>How near <paramref name="p"/> is to the cone the seat lines fill behind the start thorn
+        /// (<see cref="ThornlineCourse.DistanceToSeatCone"/>: the seats stand on the first leg's line).</summary>
+        public static float SeatDistance(IReadOnlyList<Vector3> thorns, Vector3 p) =>
+            ThornlineCourse.DistanceToSeatCone(p, thorns[1] - thorns[0]);
 
         /// <summary>The legs that carry a ruin: the eligible ones, the longest first, <paramref name="most"/> at most.</summary>
         static bool[] Choose(IReadOnlyList<Vector3> thorns, in ThornlineSettings course, int most)
