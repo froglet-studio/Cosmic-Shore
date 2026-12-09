@@ -42,6 +42,7 @@ Genes per vessel and genome. A dash is a genome the vessel has a verb for and no
 | Starling | 2 | - | - | - |
 | Stoat | 1 | 1 | - | 2 |
 | Swordfish | 1 | 1 | 1 | 1 |
+| Termite | 1 | 1 | 1 | 1 |
 | Thresher | 2 | 1 | 1 | 1 |
 | Tiger Moth | 1 | 1 | 1 | 1 |
 | Urchin | 1 | 1 | 1 | 1 |
@@ -219,6 +220,15 @@ Genes per vessel and genome. A dash is a genome the vessel has a verb for and no
 | Spear | Time | straight_ahead, gate_next | `turnBudget` heading error accepted before turning (1 to 30 deg) | A gate is threaded at better than three quarters of top speed. | NEEDLE | Proposed |
 | The palisade | Mass | own_mass_gap, verb_ready | `swingRate` how fast the sword is swung while the afterimages lay (10 to 180 deg/s) | Afterimages stand inside the claim. | ENSIGN | Proposed |
 | Cleave | Space | rival_mass_ahead, shielded_ahead | `superBerth` distance kept from super-shielded mass (0 to 40 u); `squeeze` how hard the swing is squeezed (0.3 to 1 fraction) | A swing cuts rival prisms without sticking. | CITADEL | Proposed |
+
+### Termite
+
+| Combo | Genome | Starts when | Dials a search learns | Done when | Sight | Layer |
+|---|---|---|---|---|---|---|
+| The lane push | Charge | rival_near, bank_full | `pushAt` pheromone banked before a push is played (4 to 10 pips); `passDepth` how close the pass runs to the target before turning home (100 to 400 u) | A soldier played on the lane presses a rival hull for a petal hit. | BANDIT | Proposed |
+| The wake | Time | threatened, rival_near | `dragTurn` how hard the queen turns across a chasing swarm (60 to 300 u) | Three rival alates break on your trail within five seconds. | NEEDLE | Proposed |
+| The mound line | Mass | claim_tipping, own_mass_gap | `moundDepth` how far inside the nucleus the mound is founded (0 to 1 share of radius) | The nucleus claim tips to you with a mound standing in it. | CITADEL | Proposed |
+| The burrow | Space | gate_next, straight_ahead | `burrowAhead` how well lined up the queen must be before she burrows (0.7 to 1 cosine) | A switch is threaded within three seconds of a burrow. | FLUME | Proposed |
 
 ### Thresher
 

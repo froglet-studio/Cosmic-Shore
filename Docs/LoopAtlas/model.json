@@ -9840,6 +9840,290 @@
    ],
    "doc": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SWORDFISH.md"
   },
+  "Termite": {
+   "label": "Termite",
+   "verbs": {
+    "Time": {
+     "ability": "Alates / Surge",
+     "does": "Alates: a flight of fast winged fliers that bite rival hulls and clear wild plugs, and break on any rival mass. Surge: your queen and her castes run faster for a few seconds and the queen ignores the prism slow. The slot flips between the two on each play.",
+     "trigger": "Tap (spends pheromone)",
+     "scales": "More Time regenerates pheromone faster (0.357 to 0.714 a second), speeds the queen and adds alates.",
+     "source": "Docs/Studios/TERMITE_LAB.md",
+     "arch": "tap",
+     "t": [
+      2,
+      15
+     ]
+    },
+    "Charge": {
+     "ability": "Soldiers / Autothysis",
+     "does": "Soldiers: slow mandibles that guard where they land; played on your fresh trail they march it, and at its end press any rival hull within reach. Autothysis: a blast at the queen, and every engaged soldier near her bursts with it.",
+     "trigger": "Tap (spends pheromone)",
+     "scales": "More Charge widens the blast and adds soldiers.",
+     "source": "Docs/Studios/TERMITE_LAB.md",
+     "arch": "tap",
+     "t": [
+      4,
+      25
+     ]
+    },
+    "Mass": {
+     "ability": "Workers / Mound",
+     "does": "Workers: graze opposing and wild mass and carry it home to a mound. Mound: found a mound of your prisms here, which hatches workers.",
+     "trigger": "Tap (spends pheromone)",
+     "scales": "More Mass adds workers and seeds bigger mounds.",
+     "source": "Docs/Studios/TERMITE_LAB.md",
+     "arch": "tap",
+     "t": [
+      10,
+      60
+     ]
+    },
+    "Space": {
+     "ability": "Sappers / Tunnel",
+     "does": "Sappers: tough slow castes that walk to rival mounds and structures and break several prisms a strike. Tunnel: the queen burrows ahead and the next caste she plays comes out of the hole.",
+     "trigger": "Tap (spends pheromone)",
+     "scales": "More Space breaks more prisms a strike and digs longer tunnels.",
+     "source": "Docs/Studios/TERMITE_LAB.md",
+     "arch": "tap",
+     "t": [
+      6,
+      40
+     ]
+    },
+    "Omni": {
+     "ability": "Royal jelly",
+     "does": "The crystal raises every element by one and fills two pips of pheromone.",
+     "trigger": "Pick up an omni crystal",
+     "scales": "",
+     "source": "Docs/Studios/TERMITE_LAB.md",
+     "arch": "omni",
+     "t": [
+      10,
+      60
+     ]
+    }
+   },
+   "board": {
+    "Time": "x x x",
+    "Charge": "x x x",
+    "Mass": "x x x",
+    "Space": "x x x"
+   },
+   "missing": "Time, Charge, Mass or Space",
+   "arenas": [],
+   "games": {
+    "Time": [],
+    "Charge": [],
+    "Mass": [],
+    "Space": []
+   },
+   "excused": [],
+   "lean": null,
+   "leanWhy": null,
+   "combos": [
+    {
+     "in": "x",
+     "name": "The lane push",
+     "t": [
+      8,
+      25
+     ],
+     "src": "Docs/Studios/TERMITE_LAB.md (R6)",
+     "is": "Fly at the rival and turn home; the trail you laid is the road your soldiers march back down.",
+     "chain": [
+      [
+       "",
+       "Fly a pass at the target, then turn for home"
+      ],
+      [
+       "Charge",
+       "Play Soldiers on the fresh trail: they march it"
+      ],
+      [
+       "Time",
+       "Play Alates behind them while the soldiers tank"
+      ],
+      [
+       "",
+       "The push reaches the rival and presses their hull"
+      ]
+     ],
+     "drivers": [
+      "mastery",
+      "rival"
+     ],
+     "feel": "Drawing the road, then sending the army down it.",
+     "gene": {
+      "genome": "Charge",
+      "cue": [
+       "rival_near",
+       "bank_full"
+      ],
+      "dials": [
+       [
+        "pushAt",
+        "pheromone banked before a push is played",
+        4,
+        10,
+        "pips"
+       ],
+       [
+        "passDepth",
+        "how close the pass runs to the target before turning home",
+        100,
+        400,
+        "u"
+       ]
+      ],
+      "done": "A soldier played on the lane presses a rival hull for a petal hit.",
+      "sight": "BANDIT"
+     }
+    },
+    {
+     "in": "x",
+     "name": "The wake",
+     "t": [
+      3,
+      10
+     ],
+     "src": "Docs/Studios/TERMITE_LAB.md (R5)",
+     "is": "A swarm chasing you breaks on the trail you lay; turn across it and it flies through your wake.",
+     "chain": [
+      [
+       "",
+       "Rival alates close on the queen"
+      ],
+      [
+       "",
+       "Turn across their bearing"
+      ],
+      [
+       "",
+       "They break on your trail, prism for prism"
+      ]
+     ],
+     "drivers": [
+      "mastery",
+      "joy"
+     ],
+     "feel": "Shaking them off with your own wake.",
+     "gene": {
+      "genome": "Time",
+      "cue": [
+       "threatened",
+       "rival_near"
+      ],
+      "dials": [
+       [
+        "dragTurn",
+        "how hard the queen turns across a chasing swarm",
+        60,
+        300,
+        "u"
+       ]
+      ],
+      "done": "Three rival alates break on your trail within five seconds.",
+      "sight": "NEEDLE"
+     }
+    },
+    {
+     "in": "x",
+     "name": "The mound line",
+     "t": [
+      20,
+      60
+     ],
+     "src": "Docs/Studios/TERMITE_LAB.md (R3-R6)",
+     "is": "Found a mound in the nucleus, then feed it with workers grazing the rival's mass.",
+     "chain": [
+      [
+       "Mass",
+       "Found a mound inside the nucleus"
+      ],
+      [
+       "Mass",
+       "Workers graze and carry mass home"
+      ],
+      [
+       "Space",
+       "Sappers break the rival's mound"
+      ]
+     ],
+     "drivers": [
+      "make",
+      "own"
+     ],
+     "feel": "A city that grows while you fight.",
+     "gene": {
+      "genome": "Mass",
+      "cue": [
+       "claim_tipping",
+       "own_mass_gap"
+      ],
+      "dials": [
+       [
+        "moundDepth",
+        "how far inside the nucleus the mound is founded",
+        0,
+        1,
+        "share of radius"
+       ]
+      ],
+      "done": "The nucleus claim tips to you with a mound standing in it.",
+      "sight": "CITADEL"
+     }
+    },
+    {
+     "in": "x",
+     "name": "The burrow",
+     "t": [
+      4,
+      12
+     ],
+     "src": "Docs/Studios/TERMITE_LAB.md (R3)",
+     "is": "Burrow ahead and come out where the next caste is needed.",
+     "chain": [
+      [
+       "Space",
+       "Tunnel ahead"
+      ],
+      [
+       "Time",
+       "Surge out of the hole"
+      ],
+      [
+       "",
+       "The next caste played comes out at the hole"
+      ]
+     ],
+     "drivers": [
+      "mastery",
+      "joy"
+     ],
+     "feel": "Gone from one place, at work in another.",
+     "gene": {
+      "genome": "Space",
+      "cue": [
+       "gate_next",
+       "straight_ahead"
+      ],
+      "dials": [
+       [
+        "burrowAhead",
+        "how well lined up the queen must be before she burrows",
+        0.7,
+        1,
+        "cosine"
+       ]
+      ],
+      "done": "A switch is threaded within three seconds of a burrow.",
+      "sight": "FLUME"
+     }
+    }
+   ],
+   "doc": "Docs/Studios/TERMITE_LAB.md"
+  },
   "Thresher": {
    "label": "Thresher",
    "verbs": {
@@ -11067,6 +11351,7 @@
   "Starling",
   "Stoat",
   "Swordfish",
+  "Termite",
   "Thresher",
   "TigerMoth",
   "Urchin",
