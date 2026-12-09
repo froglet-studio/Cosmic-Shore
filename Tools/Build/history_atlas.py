@@ -1091,7 +1091,11 @@ def assemble(rows, touches, review_rows, sittings, prs, pr_files, file_list, fil
                 x["files"].add(fi)
                 x["first"] = r["t"] if x["first"] is None else min(x["first"], r["t"])
                 x["last"] = r["t"] if x["last"] is None else max(x["last"], r["t"])
+        # "touched": every hour of every commit that touched the group, counted whole (an upper bound; "h" is the
+        # group's own share of those commits, a lower bound: a commit that also touched shared code is split)
         return {k: {"h": round(x["h"], 1), "attended": round(x["ha"], 1), "agent": round(x["hg"], 1),
+                    "touched": round(sum(rows[ci].get("h", 0.0) for ci in x["c"]), 1),
+                    "touchedAttended": round(sum(rows[ci].get("h", 0.0) for ci in x["c"] if rows[ci]["mode"] != "agent"), 1),
                     "commits": len(x["c"]), "files": len(x["files"]),
                     "by": {p: round(v, 1) for p, v in x["by"].most_common(10) if v >= 0.05},
                     "first": day(x["first"]) if x["first"] else None, "last": day(x["last"]) if x["last"] else None,

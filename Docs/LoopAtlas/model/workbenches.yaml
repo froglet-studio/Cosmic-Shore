@@ -1,0 +1,98 @@
+# Workbenches: what you can DO from a card on the Froglet Atlas, not only read.
+#
+# The switcher (Docs/LoopAtlas/page/froglet.template.html) reads this file as views/workbenches.json (written by
+# `python3 Tools/Build/froglet_atlas build`). Every card gets the action bar below; a workbench adds itself to the
+# cards it matches (`for`: a regex over ids, or a list of record kinds). A workbench either opens a page (`opens`,
+# with {vessel} / {game} filled from the id), or is a form on the card that writes one row to the atlas database.
+#
+# Writes use the database's existing collections and rules only (Docs/LoopAtlas/VIEWS.md, /loop-atlas section 8):
+# a `requests` row with step `idea` becomes a Proposed item in model/items.yaml when the daily steward applies it, in
+# the area named here. Nothing changes the game until a person plans and enacts it on the atlas. The prompt is what
+# "Copy prompt" hands a Claude session, so the work can also start right away.
+#
+# To add a workbench: add an entry, give it fields, a note template ({field} from the form, {name} {id} {path} from
+# the card) and a prompt, run `froglet_atlas check`. Keep ids lower-case; never reuse one.
+
+actions:  # the card's action bar, in this order
+  - {id: read, label: Read, does: "Open the thing itself: its file in the Code Atlas, or its full text."}
+  - {id: edit, label: Edit, does: "Open the workbench that edits this kind of thing (shown when one matches)."}
+  - {id: propose, label: Propose, does: "Suggest a change to this thing; it lands on the Proposed layer."}
+  - {id: test, label: Test, does: "Copy a prompt that has a Claude session check this thing (tests, gates, a clip)."}
+  - {id: ask, label: Ask, does: "Copy a prompt that asks a Claude session about this thing, with its id and path."}
+  - {id: measure, label: Measure, does: "Colour the map by one of this thing's measures."}
+
+# The skills a prompt calls for, by the asset it changes (first match wins; the asset's path is tested). An enacted
+# change to a Unity file goes through /asset-surgery (edit the YAML, keep every guid, validate) plus the skill that
+# owns that kind of art.
+skills:
+  - {match: '/AbilityIcons/', use: [/ability-icon, /asset-surgery]}
+  - {match: '/Pilots?/|Portrait', use: [/pilot-art, /asset-surgery]}
+  - {match: 'CardBackgrounds/', use: [/cardart]}
+  - {match: '_Models/.*\.fbx$|Spacevessels/', use: [/vessel-model, /asset-surgery]}
+  - {match: 'FloraAndFauna|Fauna', use: [/fauna, /asset-surgery]}
+  - {match: '\.(mat|shadergraph|shader)$', use: [/asset-surgery, /colour-set]}
+  - {match: '\.(prefab|unity|asset|fbx|controller|anim)$', use: [/asset-surgery]}
+  - {match: '\.(png|jpg|psd|tga)$', use: [/asset-surgery]}
+
+# Every form workbench is staged like a vessel rework: Propose writes a requests row (step idea, with `on` = the card's
+# id and the form's fields); once the steward has applied it, an editor can Plan it and Enact it (decisions rows on the
+# item id), and anyone can ask for that. Enact copies the prompt, so the work starts at once.
+workbenches:
+  - id: vessel
+    name: Vessel workbench
+    for: {ids: '^(V:|A:|L:vessel/|L:verb/)'}
+    opens: 'vessels.html#{vessel}'
+    does: "Edit the vessel's ability matrix and propose, plan or enact a rework."
+  - id: game
+    name: Game card
+    for: {ids: '^G:'}
+    opens: 'vessels.html#game/{game}'
+    does: "Read the game's rules, what sets it apart from the other games of its element, and edit its card."
+  - id: material-swap
+    name: Material swap
+    for: {kinds: [material, prefab]}
+    does: "Propose putting another material on this prefab, or this material somewhere else."
+    area: art
+    fields:
+      - {id: prefab, label: "On (prefab or object)", from: card-prefab}
+      - {id: from, label: "Replace this material", from: card-material}
+      - {id: to, label: "With this material", pick: material}
+      - {id: why, label: "Why (what should look different)", long: true}
+    title: "Material swap: {to} on {prefab}"
+    note: "Swap {from} for {to} on {prefab}. Why: {why}"
+    prompt: |
+      In froglet-studio/Cosmic-Shore, put the material {to} where {from} is used on {prefab} (the prefab, not a scene
+      override; Docs/GAMECANVAS.md). Keep every guid; edit the YAML with {skills}, check the colours with
+      `python3 Tools/Build/colour_trace.py --check`, and show a still of before and after (/unity-look). Why: {why}
+  - id: asset-change
+    name: Change this asset
+    for: {kinds: [material, shader, model, prefab, icon, texture]}
+    does: "Fix a mistake, improve it, replace it or retire it: propose, plan and enact, as a vessel rework."
+    area: art
+    fields:
+      - {id: change, label: "What kind of change", choices: [Fix a mistake, Make it look better, "Wrong asset for the job: replace it", Retire it]}
+      - {id: wrong, label: "What is wrong now", long: true}
+      - {id: want, label: "What it should be", long: true}
+    title: "{change}: {name}"
+    note: "{change} on {name} ({id}). Now: {wrong}. Should be: {want}"
+    prompt: |
+      In froglet-studio/Cosmic-Shore, {change} on the asset {name} ({id}{path}). What is wrong now: {wrong}. What it
+      should be: {want}. Use {skills}. Find everything that uses it first (the atlas Assets view's Used by, or grep its
+      guid) and read who works there (`python3 Tools/Build/who_works_where.py query <paths>`). Keep its guid so every
+      reference still holds; show a before and after still; run the gates the skill names.
+  - id: asset-request
+    name: Asset request
+    for: {ids: '.'}
+    does: "Ask for a new asset (model, material, sound, icon, art) for this thing."
+    area: art
+    fields:
+      - {id: what, label: "What asset", choices: [Model, Material, Shader, Sound, Icon, Card art, Pilot art, Other]}
+      - {id: name, label: "Name it"}
+      - {id: for, label: "For", from: card-name}
+      - {id: looks, label: "What it should look or sound like", long: true}
+    title: "{what} for {for}: {name}"
+    note: "{what} wanted for {for} ({id}): {name}. {looks}"
+    prompt: |
+      In froglet-studio/Cosmic-Shore, make the {what} "{name}" for {for} ({id}{path}). It should: {looks}. Use the
+      skill for that kind of asset (/vessel-model, /ability-icon, /cardart, /pilot-art, /sound-brief, /colour-set),
+      read who works there first (`python3 Tools/Build/who_works_where.py query <paths>`), and show it.

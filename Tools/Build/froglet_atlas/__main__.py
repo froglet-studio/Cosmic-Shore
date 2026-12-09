@@ -14,6 +14,7 @@ import base64
 import gzip
 import importlib.util
 import json
+import re
 import shutil
 import sys
 import time
@@ -277,6 +278,49 @@ def fnv1a(s: str) -> int:
     return h
 
 
+WB_FIELD_KEYS = {"id", "label", "from", "pick", "long", "choices"}
+
+
+def workbenches(path: Path | None = None) -> dict:
+    """Docs/LoopAtlas/model/workbenches.yaml, checked: what a card can do (the action bar, and the workbenches)."""
+    import yaml
+    path = path or fa.ATLAS / "model" / "workbenches.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    seen = set()
+    for sk in data.get("skills") or []:
+        re.compile(sk.get("match", ""))
+        if not sk.get("use") or not all(str(u).startswith("/") for u in sk["use"]):
+            raise ValueError(f"workbenches.yaml: a skills entry needs use: [/skill, ...]: {sk}")
+    for a in data.get("actions") or []:
+        if not a.get("id") or not a.get("label"):
+            raise ValueError(f"workbenches.yaml: an action needs id and label: {a}")
+    for w in data.get("workbenches") or []:
+        wid = w.get("id", "")
+        if not re.fullmatch(r"[a-z][a-z0-9-]*", wid) or wid in seen:
+            raise ValueError(f"workbenches.yaml: bad or repeated id {wid!r}")
+        seen.add(wid)
+        f = w.get("for") or {}
+        if not (f.get("ids") or f.get("kinds")):
+            raise ValueError(f"workbenches.yaml: {wid} needs for.ids or for.kinds")
+        if f.get("ids"):
+            re.compile(f["ids"])
+        if not w.get("opens") and not w.get("fields"):
+            raise ValueError(f"workbenches.yaml: {wid} needs opens or fields")
+        if w.get("fields"):
+            if w.get("area") not in {"game", "app", "ai", "art", "launch", "tooling"}:
+                raise ValueError(f"workbenches.yaml: {wid} writes an idea, so it needs an items.yaml area")
+            ids = set()
+            for fl in w["fields"]:
+                if set(fl) - WB_FIELD_KEYS or not isinstance(fl.get("id"), str):
+                    raise ValueError(f"workbenches.yaml: {wid} field {fl}")
+                ids.add(fl["id"])
+            for key in ("title", "note", "prompt"):
+                for name in re.findall(r"\{(\w+)\}", w.get(key, "")):
+                    if name not in ids | {"name", "id", "path", "skills"}:
+                        raise ValueError(f"workbenches.yaml: {wid} {key} names {{{name}}}, which no field fills")
+    return data
+
+
 def write(views: list[fa.View], out: Path, xref: dict):
     if out.exists():
         shutil.rmtree(out)
@@ -316,7 +360,28 @@ def write(views: list[fa.View], out: Path, xref: dict):
                                     "file": f"views/lenses/{lens['id']}.json", "count": len(lens["values"])})
     index["xref"] = {k: v for k, v in xref.items() if len(v) > 1 or True}
     (out / "atlas.json").write_text(json.dumps(index, separators=(",", ":"), ensure_ascii=False))
+    (out / "workbenches.json").write_text(json.dumps(workbenches(), separators=(",", ":"), ensure_ascii=False))
     return index
+
+
+def copy_record_images(out: Path, html_dir: Path) -> int:
+    """Records whose `img` is icons/<path under Assets/> get that file copied beside the page."""
+    n = 0
+    for rj in out.glob("*/records.json"):
+        try:
+            recs = json.loads(rj.read_text())
+        except ValueError:
+            continue
+        for r in recs.values() if isinstance(recs, dict) else []:
+            img = r.get("img") if isinstance(r, dict) else None
+            if not (isinstance(img, str) and img.startswith("icons/")) or ".." in img:
+                continue
+            src, dst = fa.REPO / "Assets" / img[len("icons/"):], html_dir / img
+            if src.exists() and not dst.exists():
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(src, dst)
+                n += 1
+    return n
 
 
 def write_html(out: Path, html_dir: Path):
@@ -330,12 +395,18 @@ def write_html(out: Path, html_dir: Path):
         else:
             shutil.rmtree(dst)
     shutil.copytree(out, dst)
+    n = copy_record_images(out, html_dir)
+    if n:
+        print(f"copied {n} record pictures into {html_dir / 'icons'}")
     code = fa.ATLAS / "code-out"
     try:  # the vessel workbench (edit a vessel's ability matrix, send reworks): Tools/Build/vessel_rework.py
         sys.path.insert(0, str(HERE.parent))
         import loop_atlas
         import vessel_rework
-        (html_dir / "vessels.html").write_text(vessel_rework.render_page(loop_atlas.assemble()), encoding="utf-8")
+        model = loop_atlas.assemble()
+        (html_dir / "vessels.html").write_text(vessel_rework.render_page(model), encoding="utf-8")
+        vessel_rework.copy_icons(vessel_rework.page_data(model), html_dir)
+        vessel_rework.bundle_icons(html_dir)
     except Exception as e:  # noqa: BLE001  the switcher still works without it
         print(f"vessels.html not written: {e}")
     if code.exists() and not (html_dir / "code").exists():
@@ -388,6 +459,22 @@ def self_test() -> int:
     good.add("a", "x", "A", "root", m={"n": 1}, t=["2026-01-01", "2026-01-02"])
     clean = not validate(good)
     print(("  ok   " if clean else "  FAIL ") + "accepts a good view")
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        bad = Path(td) / "w.yaml"
+        bad.write_text("workbenches:\n  - {id: x, for: {kinds: [a]}, area: art, fields: [{id: a}], note: '{b}'}\n")
+        try:
+            workbenches(bad)
+            print("  FAIL refuses a workbench note naming a field nobody fills")
+            ok = False
+        except ValueError:
+            print("  ok   refuses a workbench note naming a field nobody fills")
+    try:
+        workbenches()
+        print("  ok   the committed workbenches.yaml passes")
+    except ValueError as e:
+        print("  FAIL the committed workbenches.yaml: " + str(e))
+        ok = False
     ok &= clean
     return 0 if ok else 1
 
@@ -407,6 +494,11 @@ def main(argv=None) -> int:
     t0 = time.time()
     views = run(only, a.keep_going)
     errs = [e for v in views for e in validate(v)]
+    try:
+        wb = workbenches()
+        print(f"workbenches.yaml: {len(wb.get('workbenches') or [])} workbenches, {len(wb.get('actions') or [])} card actions")
+    except (ValueError, OSError) as e:
+        errs.append(str(e))
     xref, unresolved = link_views(views)
     for e in errs[:60]:
         print("  ERROR " + e, file=sys.stderr)

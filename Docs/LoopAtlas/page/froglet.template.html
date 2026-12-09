@@ -38,6 +38,14 @@ main{position:relative;display:grid;grid-template-columns:1fr 380px;min-height:0
 #stage{position:relative;min-height:0;overflow:hidden;touch-action:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
 #cv.drag{cursor:grabbing}
+#dock{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:min(360px,60%)}
+#dock button{border:1px solid var(--cta);background:var(--cta);color:#00041F;border-radius:999px;padding:6px 14px;font:600 13px "Chakra Petch",sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);text-align:left}
+#dock button.alt{background:var(--surf);color:var(--cta)}
+#dock:empty{display:none}
+.wbgrid{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
+table.mx{width:100%;border-collapse:collapse;font-size:12px;margin:4px 0 8px}
+table.mx td{border-bottom:1px solid var(--line);padding:4px 6px;vertical-align:top}
+table.mx td:first-child{font-weight:700;white-space:nowrap}
 #crumbs{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:4px;pointer-events:none}
 #crumbs button{pointer-events:auto;background:color-mix(in srgb,var(--deep) 82%,transparent);border:1px solid var(--line);color:var(--soft);border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #crumbs button:last-child{color:var(--ink);border-color:var(--sel)}
@@ -45,6 +53,8 @@ main{position:relative;display:grid;grid-template-columns:1fr 380px;min-height:0
 #legend .bar{height:8px;border-radius:4px;margin:5px 0 2px}
 #legend .row{display:flex;justify-content:space-between;color:var(--soft);gap:8px}
 #legend .k{display:inline-flex;align-items:center;gap:5px;margin-right:9px;white-space:nowrap}
+#legend .lg{margin-top:3px;font-size:11px;color:var(--soft)}
+#legend summary{cursor:pointer;pointer-events:auto;font-size:11px;color:var(--soft);margin-top:4px}
 #legend .k i{width:9px;height:9px;border-radius:50%;display:inline-block}
 #status{position:absolute;right:10px;top:10px;font-size:12px;color:var(--soft);background:color-mix(in srgb,var(--deep) 80%,transparent);padding:3px 8px;border-radius:6px;pointer-events:none}
 #hint{position:absolute;right:10px;bottom:44px;font-size:12px;color:var(--off);pointer-events:none;text-align:right}
@@ -58,6 +68,13 @@ aside p{margin:0 0 8px}
 .chip.st{cursor:default}
 .chip .dot{width:8px;height:8px;border-radius:50%;flex:none}
 .chip.go{border-color:var(--cta);color:var(--cta)}
+.acts{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px}.act{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:7px;padding:3px 9px;cursor:pointer}.act:hover:not([disabled]){border-color:var(--sel)}.act[disabled]{opacity:.4;cursor:default}
+.wbs{margin:0 0 6px}.wbform{border:1px solid var(--cta);border-radius:10px;padding:8px 10px;margin:6px 0 10px;background:var(--deep)}.wbform label{display:block;font-size:12px;color:var(--soft);margin-top:6px}.wbform input,.wbform select,.wbform textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:13px;margin-top:2px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surf);color:var(--ink)}.wbform .row{display:flex;gap:6px;margin-top:8px}
+#toast{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:80%}
+.plate{display:flex;gap:16px;align-items:center;background:#0d1322;border-radius:10px;padding:10px;margin:6px 0}
+.stg{display:inline-block;font-size:11px;border-radius:999px;padding:1px 7px;border:1px solid var(--line);margin-left:6px}
+.prop-row{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:4px 0;font-size:12px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-2px;margin-right:5px}
 table.facts{width:100%;border-collapse:collapse;font-size:13px}
 table.facts td{padding:4px 0;vertical-align:top;border-bottom:1px solid color-mix(in srgb,var(--line) 50%,transparent);overflow-wrap:anywhere}
 table.facts td:first-child{color:var(--soft);width:38%;padding-right:10px}
@@ -109,8 +126,10 @@ a{color:var(--sel)}
     <canvas id="cv" aria-label="Zoomable atlas. Use the arrow keys: Up to the ring above, Down into the first ring, Left and Right through siblings."></canvas>
     <div id="legend"></div>
     <div id="status">Loading…</div>
+    <div id="toast" role="status" aria-live="polite"></div>
     <div id="hint">scroll or pinch to dive · drag to pan · click a circle · arrows walk the tree · Esc goes up</div>
     <div id="crumbs"></div>
+    <div id="dock" aria-live="polite"></div>
     <div id="classic"><button type="button" id="classicClose">Back to the atlas</button><iframe title="Classic loop map" loading="lazy"></iframe></div>
   </div>
   <aside id="panel" aria-live="polite"><p class="muted">Loading the atlas…</p></aside>
@@ -300,30 +319,101 @@ function weightOf(vid, id) {
   const r = rec(vid, id); if (r && r.c) return 1 + Math.sqrt(r.c.length);
   return 1;
 }
+// a record's own size (VIEWS.md: m.effort, or w): circles holding hours, commits or reviews are sized by them, area for value
+function ownSize(vid, id) {
+  if (S.sizeBy && S.lens) return null;
+  const r = rec(vid, id); if (!r) return null;
+  if (r.m && typeof r.m.effort === 'number') return Math.max(r.m.effort, 0.02);
+  return typeof r.w === 'number' ? r.w * r.w : null;
+}
+function sizeSiblings(out) {
+  // siblings that carry their own size share the room the default sizing gave them, in proportion to that size
+  const own = out.filter(k => k.kind !== 'box' && k.own != null); if (own.length < 2) return;
+  const room = own.reduce((s, k) => s + k.w, 0), tot = own.reduce((s, k) => s + k.own, 0); if (!(tot > 0)) return;
+  for (const k of own) k.w = Math.max(room * k.own / tot, room * 0.0004);
+}
 function labelOf(vid, id) {
   const r = rec(vid, id); if (r) return r.n;
   return id.replace(/^[a-z]+:/i, '').split(/[/#|]/).pop() || id;
 }
+// More than MAXK things in one circle: put them in groups that mean something, trying in turn their kind, status, layer,
+// when they happened, file type, the first word of their names, and last their size. Never letter ranges.
+const ID_WHAT = {'d:': 'Folders', 'f:': 'Files', 't:': 'Types', 'm:': 'Members', 'n:': 'Namespaces', 'o:': 'Unity objects', 'v:': 'Values', 's:': 'Doc sections', 'L:': 'Loops', 'V:': 'Vessels', 'G:': 'Games', 'P:': 'People'};
+const LAYER_NAMES = {now: 'Current', x: 'Current', plan: 'Planned', prop: 'Proposed'};
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function fmtDay(d) { return d ? MON[+d.slice(5, 7) - 1] + ' ' + (+d.slice(8, 10) || '') : ''; }
+function firstWord(n) { const m = String(n).replace(/^[^A-Za-z0-9]+/, '').replace(/^(?:the|a|an)\s+/i, '').match(/^[A-Z]?[a-z0-9]+|^[A-Z]+(?![a-z])|^\S+/); return m ? m[0] : String(n); }
+function plural(s) { return /s$/i.test(s) ? s : /[^aeiou]y$/i.test(s) ? s.slice(0, -1) + 'ies' : s + 's'; }
+const GROUPERS = [
+  ['kind', (vid, x) => x.r && x.r.k, (vid, k) => plural(kindInfo(vid, k).label || k)],
+  ['what', (vid, x) => ID_WHAT[x.id.slice(0, x.id.indexOf(':') + 1)] || 'Other things', (vid, k) => k],
+  ['status', (vid, x) => x.r && x.r.st, (vid, k) => k.charAt(0).toUpperCase() + k.slice(1)],
+  ['layer', (vid, x) => x.r && x.r.ly && (LAYER_NAMES[x.r.ly] || x.r.ly), (vid, k) => k],
+  ['type', (vid, x) => /^f:.*\.([a-z0-9]+)$/i.test(x.id) ? x.id.replace(/^.*\./, '.').toLowerCase() : null, (vid, k) => k + ' files'],
+  ['word', (vid, x) => firstWord(x.n), (vid, k) => k + '…'],
+];
+function tryGroups(vid, named, key) {
+  const m = new Map();
+  for (const x of named) { const k = key(vid, x); if (k == null || k === '') return null; if (!m.has(k)) m.set(k, []); m.get(k).push(x); }
+  if (m.size < 2) return null;
+  // fold the small groups into "Other" so the circle holds at most MAXK groups
+  let gs = [...m.entries()].sort((a, b) => b[1].length - a[1].length);
+  if (gs.length > MAXK || gs.filter(g => g[1].length === 1).length > MAXK / 2) {
+    const keep = gs.slice(0, MAXK - 1).filter(g => g[1].length > 1), rest = gs.filter(g => keep.indexOf(g) < 0).flatMap(g => g[1]);
+    if (keep.length < 2) return null; gs = keep; if (rest.length) gs.push([null, rest]);
+  }
+  if (gs[0][1].length > named.length * 0.9) return null;
+  const other = gs.find(g => g[0] == null); if (other && other[1].length > named.length * 0.35) return null;
+  return gs;
+}
 function chunk(par, vid, ids, mkItem) {
-  // more than MAXK things: split them into named groups, recursively, by sorted name
   if (ids.length <= MAXK) return ids.map(mkItem);
-  const named = ids.map(id => ({id, n: labelOf(vid, id)})).sort((a, b) => a.n.localeCompare(b.n));
-  const per = Math.ceil(named.length / MAXK) < MAXK ? Math.ceil(named.length / Math.min(MAXK, Math.ceil(named.length / MAXK) * 1)) : Math.ceil(named.length / MAXK);
-  const groups = []; const size = Math.max(per, Math.ceil(named.length / MAXK));
-  for (let i = 0; i < named.length; i += size) groups.push(named.slice(i, i + size));
-  return groups.map(g => { const a = g[0].n.slice(0, 3), b = g[g.length - 1].n.slice(0, 3);
-    return mkPlace(par, {kind: 'bucket', vid, label: a === b ? a + '…' : a + ' – ' + b, items: g.map(x => x.id), w: 1 + Math.sqrt(g.length) * 1.4}); });
+  const used = (par && par.used) || [];
+  const named = ids.map(id => { const r = rec(vid, id); return {id, r, n: labelOf(vid, id)}; });
+  const mk = (label, g, by) => mkPlace(par, {kind: 'bucket', vid, label: label + ' · ' + g.length, items: g.map(x => x.id), used: used.concat(by),
+    w: 1 + Math.sqrt(g.length) * 1.4});
+  // a document's sections keep the document's order, in parts of MAXK, like a table of contents
+  if (named.every(x => x.id.startsWith('s:'))) {
+    const size = Math.max(MAXK - 1, Math.ceil(named.length / MAXK)), out = [], cut = t => t.length > 34 ? t.slice(0, 33) + '…' : t;
+    for (let i = 0; i < named.length; i += size) { const g = named.slice(i, i + size);
+      out.push(mkPlace(par, {kind: 'bucket', vid, label: `Sections ${i + 1}–${i + g.length}: ${cut(g[0].n)}`, items: g.map(x => x.id), used: used.concat('order'), w: 1 + Math.sqrt(g.length) * 1.4})); }
+    return out;
+  }
+  const sized = named.every(x => ownSize(vid, x.id) != null);
+  for (const [by, key, name] of GROUPERS) {
+    if (used.indexOf(by) >= 0 || (by === 'word' && sized)) continue;
+    const gs = tryGroups(vid, named, key); if (!gs) continue;
+    return gs.map(([k, g]) => mk(k == null ? 'Other' : name(vid, k), g, [by]));
+  }
+  // dated things: runs in time order, named by their dates
+  if (!sized && used.indexOf('date') < 0 && named.every(x => x.r && x.r.t && x.r.t[0])) {
+    named.sort((a, b) => a.r.t[0].localeCompare(b.r.t[0]));
+    const size = Math.ceil(named.length / Math.min(MAXK, Math.ceil(named.length / 8))), out = [];
+    for (let i = 0; i < named.length; i += size) { const g = named.slice(i, i + size), a = g[0].r.t[0], b = g[g.length - 1].r.t[0];
+      out.push(mk(a.slice(0, 7) === b.slice(0, 7) ? fmtDay(a) + '–' + (+b.slice(8, 10) || '') + ' ' + a.slice(0, 4) : fmtDay(a) + ' – ' + fmtDay(b) + ' ' + b.slice(0, 4), g, ['date'])); }
+    return out;
+  }
+  // last: the biggest ones as themselves, the long tail in one "the other N" circle (which splits the same way)
+  named.forEach(x => { x.s = ownSize(vid, x.id) ?? weightOf(vid, x.id); }); named.sort((a, b) => b.s - a.s);
+  const top = named.slice(0, MAXK - 1), rest = named.slice(MAXK - 1);
+  const out = top.map(x => mkItem(x.id));
+  const tail = mk(sized ? 'The other ' + rest.length + ', less effort' : 'The other ' + rest.length + ', smaller', rest, ['size']);
+  tail.label = tail.label.replace(/ · \d+$/, '');
+  if (sized) tail.own = rest.reduce((t, x) => t + x.s, 0);
+  out.push(tail);
+  return out;
 }
 function kidsOf(p) {
   if (p.kids) return p.kids;
   let out = [];
-  const node = id => { const hv = homeOf(id, p.vid) || p.vid; return mkPlace(p, {kind: 'node', id, vid: hv, w: weightOf(hv, id)}); };
+  const node = id => { const hv = homeOf(id, p.vid) || p.vid; return mkPlace(p, {kind: 'node', id, vid: hv, w: weightOf(hv, id), own: ownSize(hv, id)}); };
   if (p.kind === 'node') {
     const r = rec(p.vid, p.id); if (!r) return null;
     const c = (r.c || []).filter(x => !x.startsWith('v:') || A.code);
-    out = chunk(p, p.vid, c, id => mkPlace(p, {kind: 'node', id, vid: p.vid, w: weightOf(p.vid, id)}));
+    out = chunk(p, p.vid, c, id => mkPlace(p, {kind: 'node', id, vid: p.vid, w: weightOf(p.vid, id), own: ownSize(p.vid, id)}));
     const rel = r.r || {};
     for (const name of Object.keys(rel)) {
+      if (name === 'risks') continue;  // pinned to the rim instead (rimRisks)
       const items = rel[name].filter(x => x !== p.id); if (!items.length) continue;
       out.push(mkPlace(p, {kind: 'box', vid: p.vid, rel: name, label: relLabel(p.vid, name), items, w: 0.6 + Math.sqrt(items.length) * 0.9}));
     }
@@ -332,7 +422,9 @@ function kidsOf(p) {
   }
   if (!out.length) { p.kids = []; return p.kids; }
   out.forEach((k, i) => { k.i = i; });
-  layoutKids(out);
+  sizeSiblings(out);
+  p.form = formOf(p);
+  if (!(p.form === 'orbit' && layoutOrbit(p, out))) { p.form = 'pack'; layoutKids(out); }
   p.kids = out; return out;
 }
 function placeName(p) { return p.kind === 'node' ? labelOf(p.vid, p.id) : p.kind === 'box' ? p.label + ' · ' + p.items.length : p.label; }
@@ -397,6 +489,7 @@ function images(p) {
   if (p.kind !== 'node' || !A.code) return null;
   if (p.vid === 'code' || isCodeId(p.id)) { const r = A.codeRecs[p.id]; if (r && r.im) return r.im; }
   const r = rec(p.vid, p.id); if (r && r.im) return r.im;
+  if (r && r.path && p.vid !== 'code') { const c = codeRec('f:' + r.path); if (c && c.im) return c.im; }
   const ids = [p.id].concat((r && r.x) || []);
   for (const id of ids) { if (id.startsWith('L:') && A.code.loopImages) { const li = A.code.loopImages[id.slice(2)]; if (li) return li; } }
   return null;
@@ -405,6 +498,15 @@ function sheet(i) {
   const per = A.code.sheet * A.code.sheet, n = Math.floor(i / per);
   let im = A.sheets[n]; if (!im) { im = A.sheets[n] = new Image(); im.onload = ping; im.src = 'code/img/sheet' + String(n).padStart(2, '0') + '.webp'; }
   return im.complete && im.naturalWidth ? im : null;
+}
+const OWN = {};
+let ICONS = null; const iconsReady = fetch('icons.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { ICONS = j; ping(); if (typeof S !== 'undefined' && S.sel) renderPanel(); });
+function picURL(src) { return (ICONS && ICONS[src]) || (ICONS ? src : ''); }
+function ownImg(src) { const u = picURL(src); if (!u) return null; let im = OWN[src]; if (!im) { im = OWN[src] = new Image(); im.onload = ping; im.src = u; } return im.complete && im.naturalWidth ? im : null; }
+function paintOwn(src, X, Y, R) {
+  const im = ownImg(src); if (!im) return;
+  const a = Math.min(R * 1.05, 240), fade = R > 120 ? Math.max(0.18, 1 - (R - 120) / 260) : 1; g.save(); g.globalAlpha = 0.92 * fade; g.fillStyle = '#0d1322'; g.beginPath(); g.arc(X, Y, R * 0.78, 0, 6.2832); g.fill();
+  g.globalAlpha = fade; g.drawImage(im, X - a / 2, Y - a / 2 - (R > 120 ? R * 0.45 : R > 60 ? R * 0.12 : 0), a, a); g.restore();
 }
 function paintImages(ims, X, Y, R, alpha) {
   const T = A.code.thumb, G = A.code.sheet, per = G * G, n = R < 90 ? 1 : Math.min(4, ims.length);
@@ -429,6 +531,210 @@ function wrap(text, maxW, maxLines) {
   if (out.length === maxLines && words.join(' ').length > out.join(' ').length) out[maxLines - 1] = out[maxLines - 1].replace(/.{0,2}$/, '…');
   return out;
 }
+// ------------------------------------------------------------------------------------------------ visual grammar
+// Shape = what kind of thing (VIEWS.md §8, the vision page's "Visual key"): circle entity, hexagon asset, folded page
+// writing, diamond decision, spark idea, checked square test, rounded square tool, pill person; risks are red
+// triangles, open questions hollow rings with "?". Fill = layer (solid Current, tinted with a firm rim Planned, dashed
+// outline Proposed). A thin halo = status. A view can name a kind's shape itself: kinds[k].shape.
+const SHAPE_RULES = [
+  [/^(person|people|pilot|persona|reviewee|member|author|contributor)$/, 'pill'],
+  [/^(md|sec|doc|topic|section|design|lore|page|meeting|business|engineering|pm|note|spec|plan)$/, 'page'],
+  [/^(rule|decision|move|gate|verdict|choice)$/, 'diamond'],
+  [/^(idea|proposal|spark|suggestion)$/, 'spark'],
+  [/^(test|check|verify|verification|qa)$/, 'test'],
+  [/^(skill|tool|wf|workflow|script|command|workbench)$/, 'tool'],
+  [/^(asset|prefab|unity|img|go|comp|pi|material|model|shader|texture|audio|sound|mesh|anim|scene)$/, 'hex'],
+  [/^(risk|blocker|incident|danger)$/, 'risk'],
+  [/^(hole|gap|question|unknown)$/, 'question'],
+];
+const SHAPE_VIEW = {'tools:artifact': 'tool'};
+const SHAPE_WORD = {circle: 'Thing', hex: 'Asset', page: 'Writing', diamond: 'Decision', spark: 'Idea', test: 'Test', tool: 'Tool', pill: 'Person', risk: 'Risk', question: 'Open question'};
+function shapeOf(vid, k, id) {
+  const ki = kindInfo(vid, k); if (ki.shape) return ki.shape;
+  if (SHAPE_VIEW[vid + ':' + k]) return SHAPE_VIEW[vid + ':' + k];
+  for (const [re, sh] of SHAPE_RULES) if (re.test(k || '')) return sh;
+  return 'circle';
+}
+function poly(X, Y, R, n, rot) { for (let i = 0; i < n; i++) { const a = rot + i * 2 * Math.PI / n; const x = X + R * Math.cos(a), y = Y + R * Math.sin(a); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.closePath(); }
+function rrect(x, y, w, h, rr) { g.moveTo(x + rr, y); g.arcTo(x + w, y, x + w, y + h, rr); g.arcTo(x + w, y + h, x, y + h, rr); g.arcTo(x, y + h, x, y, rr); g.arcTo(x, y, x + w, y, rr); g.closePath(); }
+function shapePath(sh, X, Y, R) {
+  g.beginPath();
+  if (sh === 'hex') poly(X, Y, R, 6, Math.PI / 6);
+  else if (sh === 'diamond') poly(X, Y, R, 4, -Math.PI / 2);
+  else if (sh === 'risk') poly(X, Y + R * 0.12, R, 3, -Math.PI / 2);
+  else if (sh === 'spark') { for (let i = 0; i < 16; i++) { const a = -Math.PI / 2 + i * Math.PI / 8, rr = i % 2 ? R * 0.62 : R; const x = X + rr * Math.cos(a), y = Y + rr * Math.sin(a); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.closePath(); }
+  else if (sh === 'page') { const w = R * 1.36, h = R * 1.62, x = X - w / 2, y = Y - h / 2, f = w * 0.26; g.moveTo(x, y); g.lineTo(x + w - f, y); g.lineTo(x + w, y + f); g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.closePath(); }
+  else if (sh === 'test') { const a = R * 1.38; g.rect(X - a / 2, Y - a / 2, a, a); }
+  else if (sh === 'tool') { const a = R * 1.38; rrect(X - a / 2, Y - a / 2, a, a, a * 0.22); }
+  else if (sh === 'pill') { const w = R * 1.9, h = R * 1.1; rrect(X - w / 2, Y - h / 2, w, h, h / 2); }
+  else g.arc(X, Y, R, 0, 6.2832);
+}
+function shapeMark(sh, X, Y, R) {
+  // what a shape adds inside it: the page's fold, the test's check, the question's "?", the risk's "!"
+  if (R < 7) return;
+  g.save(); g.lineWidth = Math.max(1, R / 28);
+  if (sh === 'page') { const w = R * 1.36, h = R * 1.62, f = w * 0.26, x = X + w / 2, y = Y - h / 2; g.beginPath(); g.moveTo(x - f, y); g.lineTo(x - f, y + f); g.lineTo(x, y + f); g.stroke(); }
+  else if (sh === 'test') { const a = R * 0.5; g.beginPath(); g.moveTo(X - a * 0.9, Y - R * 0.45); g.lineTo(X - a * 0.55, Y - R * 0.3); g.lineTo(X - a * 0.1, Y - R * 0.62); g.stroke(); }
+  else if (sh === 'question' || sh === 'risk') { g.fillStyle = sh === 'risk' ? '#FF4B3A' : CSS.ink; g.font = '700 ' + Math.min(R * 0.5, 40) + 'px Aldrich, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    if (R < 40) g.fillText(sh === 'risk' ? '!' : '?', X, Y + (sh === 'risk' ? R * 0.18 : 0)); }
+  g.restore();
+}
+const RISK_RED = '#FF4B3A';
+function matColor(r) { const c = (r.f || []).find(x => /^#[0-9a-f]{6}/.test(String(x[1])) && !/^#000000/.test(x[1])); return c ? String(c[1]).slice(0, 7) : null; }
+function rimRisks(X, Y, R, n) {
+  // risks pinned to the rim of the node they threaten: they take no slot in the pack
+  const t = Math.max(5, Math.min(14, R * 0.12)), a = -Math.PI / 4;
+  const x = X + (R + t * 0.2) * Math.cos(a), y = Y + (R + t * 0.2) * Math.sin(a);
+  g.save(); g.globalAlpha = 0.95; g.fillStyle = RISK_RED; g.beginPath(); poly(x, y, t, 3, -Math.PI / 2); g.fill();
+  if (n > 1 && t > 7) { g.fillStyle = '#fff'; g.font = '700 ' + (t * 0.9) + 'px "Chakra Petch"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), x, y + t * 0.18); }
+  g.restore();
+}
+function lyOf(r) { return !r || !r.ly ? 'now' : r.ly === 'x' ? 'prop' : r.ly; }
+// Edges by relation, drawn only between siblings you can see; a link that leaves the container ends in a rim stub with a count.
+const EDGE = {
+  feeds: {c: '#3FD0E0', arrow: 1, w: 1.6, word: 'Feeds (flow)'},
+  train: {c: '#3FD0E0', arrow: 1, w: 1.1, dash: [2, 3], word: 'Trains'},
+  cross: {c: '#B48CFF', arrow: 1, w: 1.1, word: 'Crosses to'},
+  combos: {c: 'combo', w: 1.6, word: 'Combo (the two element colours)'},
+  flies: {c: 'combo', w: 1.3, word: 'Combo it leans into'},
+  uses: {c: '#8C96A8', w: 0.8, dash: [1.5, 3], word: 'Uses / code'},
+  refs: {c: '#8C96A8', w: 0.8, dash: [1.5, 3], word: 'Refers to'},
+  base: {c: '#8C96A8', w: 0.8, dash: [1.5, 3], arrow: 1, word: 'Inherits'},
+  decides: {c: '#E8B83A', w: 1.4, arrow: 1, word: 'Decides'},
+  measures: {c: '#2FBF8F', w: 1.2, dash: [2, 3], word: 'Measures'},
+  riskTo: {c: RISK_RED, w: 1, arrow: 1, word: 'Risk to'},
+};
+function elOfId(vid, id) { const m = /(Time|Charge|Mass|Space|Omni)/.exec(id || ''); if (m) return m[1]; const r = rec(vid, id); const m2 = r && /(Time|Charge|Mass|Space)/.exec((r.f && r.f.Element) || r.n || ''); return m2 ? m2[1] : null; }
+function edgeStroke(e, vid, a, b, x1, y1, x2, y2) {
+  if (e.c !== 'combo') return e.c;
+  const ca = EL_COLOR_MAP[elOfId(vid, a)] || '#9aa7b8', cb = EL_COLOR_MAP[elOfId(vid, b)] || ca;
+  const gr = g.createLinearGradient(x1, y1, x2, y2); gr.addColorStop(0, ca); gr.addColorStop(1, cb); return gr;
+}
+function drawEdges(ks, X, Y, R) {
+  const at = new Map();
+  for (const k of ks) { if (k.kind === 'node') at.set(k.id, k); else if (k.items) for (const id of k.items) if (!at.has(id)) at.set(id, k); }
+  const lines = new Map(), stubs = new Map();
+  for (const k of ks) {
+    if (k.kind !== 'node') continue;
+    const r = rec(k.vid, k.id); if (!r || !r.r) continue;
+    for (const name in r.r) {
+      const e = EDGE[name]; if (!e) continue;
+      for (const t of r.r[name]) {
+        if (t === k.id) continue;
+        const o = at.get(t);
+        if (!o) { stubs.set(k, (stubs.get(k) || 0) + 1); continue; }
+        if (o === k) continue;
+        const key = k.i + '>' + o.i + ':' + name;
+        const L = lines.get(key) || {a: k, b: o, name, n: 0, prop: lyOf(r) === 'prop' || lyOf(rec(o.vid, t)) === 'prop', ta: k.id, tb: t}; L.n++; lines.set(key, L);
+      }
+    }
+  }
+  if (!lines.size && !stubs.size) return;
+  g.save();
+  for (const L of lines.values()) {
+    const e = EDGE[L.name], [ax, ay, ar] = childCircle(X, Y, R, L.a), [bx, by, br] = childCircle(X, Y, R, L.b);
+    const d = Math.hypot(bx - ax, by - ay); if (d < ar + br + 2) continue;
+    const ux = (bx - ax) / d, uy = (by - ay) / d;
+    // a slight bend, so both directions of a pair stay apart
+    const x1 = ax + ux * ar, y1 = ay + uy * ar, x2 = bx - ux * br, y2 = by - uy * br, bend = Math.min(40, d * 0.12);
+    const cx = (x1 + x2) / 2 - uy * bend, cy = (y1 + y2) / 2 + ux * bend;
+    g.globalAlpha = (dimmed(L.a) && dimmed(L.b)) ? 0.15 : (S.sel === L.a || S.sel === L.b ? 0.95 : 0.6);
+    g.strokeStyle = edgeStroke(e, L.a.vid, L.ta, L.tb, x1, y1, x2, y2);
+    g.lineWidth = Math.min(5, e.w * (1 + Math.log2(L.n) * 0.6) * Math.max(0.7, Math.min(1.6, R / 400)));
+    g.setLineDash(L.prop ? [6, 5] : e.dash || []);
+    g.beginPath(); g.moveTo(x1, y1); g.quadraticCurveTo(cx, cy, x2, y2); g.stroke(); g.setLineDash([]);
+    if (e.arrow) {
+      const tx = x2 - cx, ty = y2 - cy, tl = Math.hypot(tx, ty) || 1, hx = tx / tl, hy = ty / tl, s = Math.max(5, g.lineWidth * 3.2);
+      g.fillStyle = typeof g.strokeStyle === 'string' ? g.strokeStyle : '#9aa7b8';
+      g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - hx * s - hy * s * 0.55, y2 - hy * s + hx * s * 0.55); g.lineTo(x2 - hx * s + hy * s * 0.55, y2 - hy * s - hx * s * 0.55); g.closePath(); g.fill();
+    }
+  }
+  // rim stubs: links to things outside this container, bundled into one tick with a count
+  for (const [k, n] of stubs) {
+    const [kx, ky, kr] = childCircle(X, Y, R, k); if (kr < 12) continue;
+    const a = Math.atan2(ky - Y, kx - X) || -Math.PI / 2, x1 = kx + Math.cos(a) * kr, y1 = ky + Math.sin(a) * kr, len = Math.min(16, kr * 0.35);
+    g.globalAlpha = 0.55; g.strokeStyle = CSS.soft; g.lineWidth = 1; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 + Math.cos(a) * len, y1 + Math.sin(a) * len); g.stroke();
+    if (kr > 22) { g.fillStyle = CSS.soft; g.font = '600 10px "Chakra Petch"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('+' + n, x1 + Math.cos(a) * (len + 8), y1 + Math.sin(a) * (len + 8)); }
+  }
+  g.restore();
+}
+// ------------------------------------------------------------------------------------------------ forms (VIEWS.md: a container's `form`)
+// pack = circles packed by size (the default); orbit = the classic loop map: the children on a ring you go round, with
+// flow arrows, and what is not on the ring packed in the middle. A vessel's kit is an orbit of its verbs, with each
+// combo drawn as a chain of edges between them in the element colours.
+const ORBIT_KINDS = /^(loop|hub|place|era|arc|session|round|vessel|kit|cycle|journey|queue)$/;
+const RING_KINDS = /^(loop|hub|place|verb|ability|step|phase|stage)$/;
+function formOf(p) {
+  if (p.kind !== 'node') return 'pack';
+  const r = rec(p.vid, p.id); if (!r) return 'pack';
+  return r.form || kindInfo(p.vid, r.k).form || (ORBIT_KINDS.test(r.k || '') ? 'orbit' : 'pack');
+}
+function onRing(k) { if (k.kind !== 'node') return false; const r = rec(k.vid, k.id); return !!r && RING_KINDS.test(r.k || ''); }
+function layoutOrbit(p, out) {
+  const ring = out.filter(onRing), rest = out.filter(k => !ring.includes(k));
+  if (ring.length < 2 || ring.length > 18) return false;
+  const kit = ring.some(k => /^(verb|ability)$/.test((rec(k.vid, k.id) || {}).k || ''));
+  const n = ring.length, s = Math.sin(Math.PI / n), LIM = 0.84, rr = Math.min(0.9 * s * LIM / (1 + 0.9 * s), kit ? 0.17 : 0.3), rho = LIM - rr;
+  const th0 = -Math.PI / 2 + Math.PI / n;  // the top stays free for the circle's own label
+  ring.forEach((k, i) => { const th = th0 + 2 * Math.PI * i / n; k.x = Math.cos(th) * rho; k.y = Math.sin(th) * rho; k.r = rr * 0.96; k.ring = true; k.th = th; });
+  if (rest.length) {
+    layoutKids(rest);
+    const inner = Math.max(0.12, rho - rr - 0.04), f = inner / 0.8;
+    for (const k of rest) { k.x *= f; k.y = (k.y - 0.1) * f; k.r *= f; }
+  }
+  p.rho = rho; p.ringN = n; p.ring = ring; p.flow = !kit;
+  return true;
+}
+function chainOfCombo(r) {
+  const c = r && (r.f || []).find(x => x[0] === 'Chain'); if (!c || !c[1]) return [];
+  return c[1].split('→').map(s => (/^\s*(Time|Charge|Mass|Space|Omni)\b/.exec(s) || [])[1]).filter(Boolean);
+}
+function combosIn(p) {
+  const ids = [];
+  for (const k of p.kids || []) { if (k.kind === 'node') { const r = rec(k.vid, k.id); if (r && r.k === 'combo') ids.push([k.id, k.vid, k]); } else if (k.rel === 'combos' || k.rel === 'flies') for (const id of k.items) ids.push([id, homeOf(id, k.vid) || k.vid, null]); }
+  return ids;
+}
+let pulseOn = false;
+function drawOrbit(p, X, Y, R) {
+  const ring = p.ring || [], n = ring.length, rho = p.rho * R; if (n < 2) return;
+  g.save();
+  g.globalAlpha = 0.5; g.strokeStyle = CSS.line; g.lineWidth = 1; g.setLineDash([1, 4]); g.beginPath(); g.arc(X, Y + 0, rho, 0, 6.2832); g.stroke(); g.setLineDash([]);
+  if (p.flow) {
+    // one pass goes round the ring: an arrow between each step and the next, and pulses travelling along it
+    g.globalAlpha = 0.75; g.strokeStyle = EDGE.feeds.c; g.fillStyle = EDGE.feeds.c; g.lineWidth = Math.max(1, Math.min(2.5, R / 300));
+    for (let i = 0; i < n; i++) {
+      const a = ring[i], b = ring[(i + 1) % n], ra = a.r * R, a1 = a.th + (ra / rho) * 1.05, a2 = b.th + (i + 1 === n ? 2 * Math.PI : 0) - (b.r * R / rho) * 1.05;
+      if (a2 <= a1) continue;
+      g.beginPath(); g.arc(X, Y, rho, a1, a2); g.stroke();
+      const hx = X + rho * Math.cos(a2), hy = Y + rho * Math.sin(a2), tx = -Math.sin(a2), ty = Math.cos(a2), sz = Math.max(4, g.lineWidth * 3.5);
+      g.beginPath(); g.moveTo(hx + tx * sz * 0.4, hy + ty * sz * 0.4); g.lineTo(hx - tx * sz + ty * sz * 0.5, hy - ty * sz - tx * sz * 0.5); g.lineTo(hx - tx * sz - ty * sz * 0.5, hy - ty * sz + tx * sz * 0.5); g.closePath(); g.fill();
+    }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && R > 90) {
+      pulseOn = true; const t = performance.now() / 1000, sp = 0.12;
+      for (let j = 0; j < 3; j++) { const a = -Math.PI / 2 + ((t * sp + j / 3) % 1) * 2 * Math.PI; g.globalAlpha = 0.9; g.beginPath(); g.arc(X + rho * Math.cos(a), Y + rho * Math.sin(a), Math.max(2, Math.min(5, R / 120)), 0, 6.2832); g.fill(); }
+    }
+  } else {
+    // a vessel's kit: each combo is a chain of edges between its verbs, coloured by the two elements
+    const byEl = {}; for (const k of ring) { const el = elOfId(k.vid, k.id); if (el) byEl[el] = k; }
+    const combos = combosIn(p), sel0 = S.sel && S.sel.kind === 'node' ? S.sel.id : null, sel = combos.some(c => c[0] === sel0) ? sel0 : null;
+    combos.forEach(([id, vid, place], ci) => {
+      const r = rec(vid, id), ch = chainOfCombo(r); if (ch.length < 2) return;
+      const hot = sel === id, prop = lyOf(r) === 'prop', off = (ci - (combos.length - 1) / 2) * Math.min(14, R * 0.02);
+      for (let i = 0; i + 1 < ch.length; i++) {
+        const a = byEl[ch[i]], b = byEl[ch[i + 1]]; if (!a || !b || a === b) continue;
+        const ax = X + a.x * R, ay = Y + a.y * R, bx = X + b.x * R, by = Y + b.y * R, d = Math.hypot(bx - ax, by - ay) || 1;
+        const ux = (bx - ax) / d, uy = (by - ay) / d, x1 = ax + ux * a.r * R, y1 = ay + uy * a.r * R, x2 = bx - ux * b.r * R, y2 = by - uy * b.r * R;
+        const cx = (x1 + x2) / 2 - (uy * (d * 0.15 + off)) - (X - (x1 + x2) / 2) * 0.25, cy = (y1 + y2) / 2 + (ux * (d * 0.15 + off)) - (Y - (y1 + y2) / 2) * 0.25;
+        const gr = g.createLinearGradient(x1, y1, x2, y2); gr.addColorStop(0, EL_COLOR_MAP[ch[i]]); gr.addColorStop(1, EL_COLOR_MAP[ch[i + 1]]);
+        g.strokeStyle = gr; g.globalAlpha = sel ? (hot ? 1 : 0.12) : 0.8; g.lineWidth = (hot ? 3.6 : 2.2) * Math.max(0.7, Math.min(1.6, R / 400));
+        g.setLineDash(prop ? [7, 5] : []); g.beginPath(); g.moveTo(x1, y1); g.quadraticCurveTo(cx, cy, x2, y2); g.stroke(); g.setLineDash([]);
+        const tx = x2 - cx, ty = y2 - cy, tl = Math.hypot(tx, ty) || 1, hx = tx / tl, hy = ty / tl, s = Math.max(5, g.lineWidth * 2.6);
+        g.fillStyle = EL_COLOR_MAP[ch[i + 1]]; g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - hx * s - hy * s * 0.5, y2 - hy * s + hx * s * 0.5); g.lineTo(x2 - hx * s + hy * s * 0.5, y2 - hy * s - hx * s * 0.5); g.closePath(); g.fill();
+      }
+    });
+  }
+  g.restore();
+}
 let budget = 0;
 function drawPlace(p, X, Y, R, depth) {
   if (X + R < 0 || X - R > S.W || Y + R < 0 || Y - R > S.H || R < 1.2) return;
@@ -437,16 +743,25 @@ function drawPlace(p, X, Y, R, depth) {
   const fill = fillOf(p);
   const r = p.kind === 'node' ? rec(p.vid, p.id) : null;
   g.globalAlpha = dim ? 0.25 : 1;
-  g.beginPath(); g.arc(X, Y, R, 0, 6.2832);
-  if (p.kind === 'box') { g.setLineDash([Math.max(2, R / 30), Math.max(3, R / 20)]); g.strokeStyle = CSS.soft; g.lineWidth = 1; g.stroke(); g.setLineDash([]); }
+  const sh = r ? shapeOf(p.vid, r.k, p.id) : 'circle', ly = lyOf(r);
+  if (p.kind === 'box') { g.beginPath(); g.arc(X, Y, R, 0, 6.2832); g.setLineDash([Math.max(2, R / 30), Math.max(3, R / 20)]); g.strokeStyle = CSS.soft; g.lineWidth = 1; g.stroke(); g.setLineDash([]); }
   else {
-    g.fillStyle = fill ? fill : CSS.surf; g.globalAlpha = (dim ? 0.25 : 1) * (fill ? (R > 60 ? 0.16 : 0.32) : 0.25); g.fill();
-    g.globalAlpha = dim ? 0.3 : 0.9; g.lineWidth = isSel ? 2.5 : 1;
+    const Rs = sh === 'circle' || p.kind !== 'node' ? R : R * 0.94;
+    const tone = sh === 'risk' ? RISK_RED : (r && r.k === 'material' && matColor(r)) || fill;
+    shapePath(p.kind === 'node' ? sh : 'circle', X, Y, Rs);
+    if (sh === 'question') { g.fillStyle = CSS.bg; g.globalAlpha = (dim ? 0.25 : 1) * 0.5; g.fill(); }
+    else if (ly !== 'prop') { g.fillStyle = tone ? tone : CSS.surf; g.globalAlpha = (dim ? 0.25 : 1) * (tone ? (R > 60 ? 0.16 : 0.32) * (ly === 'plan' ? 0.55 : 1) * (sh === 'risk' ? 1.6 : 1) : 0.25); g.fill(); }
+    g.globalAlpha = dim ? 0.3 : 0.9; g.lineWidth = isSel ? 2.5 : ly === 'plan' ? 2 : sh === 'risk' ? 1.6 : 1;
+    if (ly === 'prop' || sh === 'question') g.setLineDash([Math.max(3, R / 16), Math.max(3, R / 22)]);
+    g.strokeStyle = isSel ? CSS.sel : tone || CSS.line; g.stroke(); g.setLineDash([]);
     const st = r && statusColor(p.vid, r.st);
-    g.strokeStyle = isSel ? CSS.sel : st || (fill || CSS.line); g.stroke();
+    if (st && R > 5 && p.kind === 'node') { g.globalAlpha = dim ? 0.3 : 0.85; g.lineWidth = Math.max(1, Math.min(2.5, R / 40)); shapePath(sh, X, Y, Rs + Math.max(2, Math.min(6, R * 0.05))); g.strokeStyle = st; g.stroke(); }
+    if (p.kind === 'node') { g.globalAlpha = dim ? 0.3 : 0.9; g.strokeStyle = tone || CSS.line; shapeMark(sh, X, Y, Rs); }
+    const rk = r && r.r && r.r.risks; if (rk && rk.length && R > 6) rimRisks(X, Y, Rs, rk.length);
   }
   S.drawn.push([p, X, Y, R]);
-  if (R > 26) { const ims = images(p); if (ims) paintImages(ims, X, Y, R * 0.98, Math.min(0.42, (R - 26) / 140) * (R > 220 ? Math.max(0.1, 1 - (R - 220) / 420) : 1) * (dim ? 0.3 : 1)); }
+  if (r && r.img && R > 8) paintOwn(r.img, X, Y, R);
+  else if (R > 26) { const ims = images(p); if (ims) paintImages(ims, X, Y, R * 0.98, Math.min(0.42, (R - 26) / 140) * (R > 220 ? Math.max(0.1, 1 - (R - 220) / 420) : 1) * (dim ? 0.3 : 1)); }
   g.globalAlpha = dim ? 0.35 : 1;
   const ks = R > 14 ? kidsOf(p) : null;
   // label
@@ -469,7 +784,9 @@ function drawPlace(p, X, Y, R, depth) {
       }
     } else if (R > 16) { g.font = '600 ' + Math.max(9, R / 4) + 'px Aldrich, sans-serif'; g.fillText(wrap(name, R * 1.7, 1)[0] || '', X, Y); }
   }
-  if (ks && ks.length && depth < 60) { for (const k of ks) { const c = childCircle(X, Y, R, k); drawPlace(k, c[0], c[1], c[2], depth + 1); } }
+  if (ks && ks.length && R > 50 && p.form === 'orbit' && p.flow) drawOrbit(p, X, Y, R);
+  if (ks && ks.length && R > 70 && depth < 60) drawEdges(ks, X, Y, R);
+  if (ks && ks.length && depth < 60) { for (const k of ks) { const c = childCircle(X, Y, R, k); drawPlace(k, c[0], c[1], c[2], depth + 1); }  if (R > 50 && p.form === 'orbit' && !p.flow) { g.globalAlpha = 1; drawOrbit(p, X, Y, R); } }
   else if (R > 14 && p.kind === 'node' && !r) { g.fillStyle = CSS.off; g.font = '12px "Chakra Petch"'; g.fillText('loading…', X, Y + R * 0.4); }
 }
 function draw() {
@@ -480,7 +797,8 @@ function draw() {
   drawPlace(S.anchor, S.ax, S.ay, S.ar, 0);
   g.globalAlpha = 1;
 }
-function frame(now) { if (S.anim) S.anim(now); if (dirty) { dirty = false; draw(); crumbs(); } requestAnimationFrame(frame); }
+let lastPulse = 0;
+function frame(now) { if (S.anim) S.anim(now); if (pulseOn && !document.hidden && now - lastPulse > 50) { lastPulse = now; dirty = true; } if (dirty) { dirty = false; pulseOn = false; draw(); crumbs(); dock(); } requestAnimationFrame(frame); }
 
 // ------------------------------------------------------------------------------------------------ selection, panel, crumbs
 function setSel(p) { S.sel = p; renderPanel(); dirty = true; }
@@ -506,7 +824,7 @@ function renderPanel() {
   if (p.kind !== 'node') {
     const items = p.items || [];
     el.innerHTML = `<div class="kind">${esc(p.kind === 'box' ? 'Relation' : 'Group')} · ${esc(viewName(p.vid))}</div><h1>${esc(placeName(p))}</h1>
-      <p class="muted">${items.length} things. Zoom in, or tap one.</p><div>${items.slice(0, 120).map(id => chipFor(id, p.vid)).join('')}${items.length > 120 ? `<span class="muted">+${items.length - 120} more</span>` : ''}</div>`;
+      <p class="muted">${items.length} things. Zoom in, or tap one.</p>${benchHTML(p)}<div>${items.slice(0, 120).map(id => chipFor(id, p.vid)).join('')}${items.length > 120 ? `<span class="muted">+${items.length - 120} more</span>` : ''}</div>`;
     wire(el); return;
   }
   const r = rec(p.vid, p.id);
@@ -516,10 +834,14 @@ function renderPanel() {
   let h = `<div class="kind"><span>${esc(ki.label || r.k)}</span>·<span>${esc(viewName(p.vid))}</span>${st}${ly}</div><h1>${esc(r.n)}</h1>`;
   const desc = r.d || r.sum || r.doc || (r.k === 'value' ? '' : '');
   if (desc) h += `<p>${md(desc)}</p>`;
+  if (r.img) h += `<div class="plate"><img src="${esc(picURL(r.img))}" width="128" height="128" alt="${esc(r.n)}"><img src="${esc(picURL(r.img))}" width="60" height="60" alt="" title="At HUD size (60 px)"></div>`;
+  h += actionsHTML(p, r);
+  h += benchHTML(p);
   if (r.v != null && r.k !== 'loop') h += `<p><code>${esc(r.v)}</code></p>`;
   const facts = (r.f || []).filter(f => f[1] !== '' && f[1] != null).slice(0, 40);
   const codeFacts = [['Type', r.ty], ['Signature', r.sig], ['Tooltip', r.tip], ['Header', r.hd], ['Trigger', r.tr], ['Scales', r.sc], ['Line', r.l]].filter(x => x[1]);
-  if (facts.length || codeFacts.length) h += `<table class="facts">${facts.concat(codeFacts).map(f => `<tr><td>${esc(f[0])}</td><td>${f[2] ? chipFor(f[2], 'code', String(f[1]).slice(0, 60)) : md(String(f[1]))}</td></tr>`).join('')}</table>`;
+  if (facts.length || codeFacts.length) h += `<table class="facts">${facts.concat(codeFacts).map(f => `<tr><td>${esc(f[0])}</td><td>${f[2] ? chipFor(f[2], 'code', String(f[1]).slice(0, 60)) : (/^#[0-9a-f]{6}( ×[\d.]+)?$/.test(String(f[1])) ? `<i class="sw" style="background:${String(f[1]).slice(0, 7)}"></i>${esc(f[1])}` : md(String(f[1])))}</td></tr>`).join('')}</table>`;
+  if (r.run) h += `<h2>Run</h2><p><button class="chip go" data-run="${esc(r.run)}" data-title="${esc(r.n)}" style="background:var(--cta);color:#00041F;border-color:var(--cta);font-weight:700">Run it here ▶</button> <button class="chip go" data-full="${esc(r.run)}">Open as a full page ↗</button></p><p class="muted">Runs beside the atlas. A lab that keeps a shared decision log saves it only as a full page or at its own link; in here it keeps the log in this browser.</p>`;
   const L = lensData();
   const m = Object.assign({}, r.m || {});
   if (L) { const v = lensVal(p.vid, p.id); h += `<h2>${esc(L.name)}</h2><div class="stats"><div><b>${esc(fmtVal(v, L))}</b><span>${rawVal(L, p.id, r) == null && v != null ? 'rolled up' : 'this node'}</span></div></div>`;
@@ -534,8 +856,6 @@ function renderPanel() {
   if (r.path) links.push(chipFor((/\.[a-z0-9]+$/i.test(r.path) ? 'f:' : 'd:') + r.path, 'code', '⌖ ' + r.path.split('/').slice(-2).join('/')));
   if (r.url) links.push(`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//, '').slice(0, 48))}</a>`);
   if (links.length) h += `<h2>Open</h2><div>${links.join(' ')}</div>`;
-  const vm = /^(?:V:|A:|L:vessel\/|L:verb\/)([A-Za-z]+)/.exec(p.id);
-  if (vm) h += `<h2>Rework</h2><p><button class="chip go wb" data-wb="${esc(vm[1])}" style="background:var(--cta);color:#00041F;border-color:var(--cta);font-weight:700">Edit the ${esc(vm[1])}'s ability matrix ↗</button></p><p class="muted">Propose, plan or enact a change; enacting sends the prompts that rebuild the vessel.</p>`;
   const also = alsoIn(p);
   if (also.length) h += `<h2>Also in</h2><div>${also.map(([vid, id]) => `<button class="chip go" data-view="${esc(vid)}" data-id="${esc(id)}">${esc(viewName(vid))} ↗</button>`).join('')}</div>`;
   const rel = r.r || {};
@@ -544,7 +864,7 @@ function renderPanel() {
   if (r.body) h += `<details ${r.body.length < 600 ? 'open' : ''}><summary>Read</summary><div class="body">${esc(r.body)}</div></details>`;
   if (r.src) h += `<p class="muted">Source: ${esc(r.src)}</p>`;
   h += `<p class="muted" style="margin-top:14px"><code>${esc(p.id)}</code></p>`;
-  el.innerHTML = h; wire(el);
+  el.innerHTML = h; wire(el); wireActs(el, p, r);
 }
 function alsoIn(p) {
   const r = rec(p.vid, p.id) || {}; const out = [], seen = new Set([p.vid]);
@@ -559,7 +879,16 @@ function wire(el) {
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goRelated(b.dataset.go, b.dataset.v));
   el.querySelectorAll('[data-view]').forEach(b => b.onclick = () => openIn(b.dataset.view, b.dataset.id));
   el.querySelectorAll('[data-wb]').forEach(b => b.onclick = () => openWorkbench(b.dataset.wb));
+  el.querySelectorAll('[data-run]').forEach(b => b.onclick = () => runLab(b.dataset.run, b.dataset.title));
+  el.querySelectorAll('[data-full]').forEach(b => b.onclick = () => { location.href = b.dataset.full; });
 }
+// Labs view: run a lab page published beside the atlas (labs/<slug>.html) in the overlay the classic map uses
+function runLab(src, title) {
+  const c = $('#classic'), f = c.querySelector('iframe');
+  f.title = title || 'Lab'; f.setAttribute('allow', 'fullscreen; gamepad; autoplay'); f.allowFullscreen = true;
+  f.src = src; c.style.display = 'block';
+}
+$('#classicClose').addEventListener('click', () => { const f = $('#classic iframe'); if (!/loops\.html$/.test(f.src)) f.src = 'about:blank'; });
 function goRelated(id, vid) {
   // first: the same thing in a box under the selection (stay in the fractal); else its home view
   const p = S.sel;
@@ -634,14 +963,198 @@ function fillLens() {
   sel.value = A.lenses[cur] ? cur : '';
   S.lens = sel.value;
 }
+function shapeSVG(sh, c, ly = 'now') {
+  // a 14 px picture of a shape for the key, drawn the way the map draws it
+  const P = {hex: 'M7 1L12.2 4L12.2 10L7 13L1.8 10L1.8 4Z', diamond: 'M7 1L13 7L7 13L1 7Z', risk: 'M7 1.5L13 12.5L1 12.5Z', spark: 'M7 1L8.3 4.5L11.2 2.8L10 6.2L13 7L10 7.8L11.2 11.2L8.3 9.5L7 13L5.7 9.5L2.8 11.2L4 7.8L1 7L4 6.2L2.8 2.8L5.7 4.5Z',
+    page: 'M2.5 1H9L11.5 3.5V13H2.5Z', test: 'M2 2H12V12H2Z', tool: 'M4.5 2H9.5Q12 2 12 4.5V9.5Q12 12 9.5 12H4.5Q2 12 2 9.5V4.5Q2 2 4.5 2Z', pill: 'M4 3.5H10A3.5 3.5 0 0 1 10 10.5H4A3.5 3.5 0 0 1 4 3.5Z'}[sh] || 'M7 1.5A5.5 5.5 0 1 1 6.99 1.5Z';
+  const dash = ly === 'prop' || sh === 'question' ? ' stroke-dasharray="2 1.6"' : '';
+  const fill = ly === 'prop' || sh === 'question' ? 'none' : c, fo = ly === 'plan' ? 0.3 : 0.6;
+  const mark = sh === 'question' ? '<text x="7" y="10" font-size="8" text-anchor="middle" fill="currentColor">?</text>' : sh === 'test' ? '<path d="M4 7L6 9L10 4.5" fill="none" stroke="currentColor" stroke-width="1.2"/>' : '';
+  return `<svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px"><path d="${P}" fill="${fill}" fill-opacity="${fo}" stroke="${c}" stroke-width="${ly === 'plan' ? 1.8 : 1.1}"${dash}/>${mark}</svg>`;
+}
 function legend() {
   const el = $('#legend'), L = lensData();
   if (L) { const d = lensDomain(S.view); el.innerHTML = `<b>${esc(L.name)}</b><div class="bar" style="background:linear-gradient(90deg,${RAMP.join(',')})"></div><div class="row"><span>${esc(fmtVal(d.lo, L))}</span><span>${esc(fmtVal(d.hi, L))}</span></div><div class="muted" style="font-size:11px">grey: no value · ${esc(L.rollup && L.rollup !== 'none' ? 'parents ' + L.rollup + ' their children' : '')}</div>`; return; }
-  const V = A.views[S.view]; const kinds = (V && V.man && V.man.kinds) || {};
-  el.innerHTML = `<b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span><div style="margin-top:4px">${Object.entries(kinds).slice(0, 12).map(([k, x]) => `<span class="k"><i style="background:${kindColor(S.view, k)}"></i>${esc(x.label || k)}</span>`).join('')}</div>`;
+  const V = A.views[S.view]; const kinds = (V && V.man && V.man.kinds) || {}, rels = (V && V.man && V.man.rels) || {};
+  // the key is generated from what this view holds: its kinds (shape + colour), the layers, the halo, and its edges
+  const kk = Object.entries(kinds).slice(0, 14).map(([k, x]) => `<span class="k">${shapeSVG(shapeOf(S.view, k), kindColor(S.view, k))}${esc(x.label || k)}</span>`).join('');
+  const lay = `<span class="k">${shapeSVG('circle', '#9aa7b8', 'now')}Current</span><span class="k">${shapeSVG('circle', '#9aa7b8', 'plan')}Planned</span><span class="k">${shapeSVG('circle', '#9aa7b8', 'prop')}Proposed</span>`;
+  const st = (V && V.man && V.man.status) || {};
+  const halo = Object.entries(st).slice(0, 4).map(([k, c]) => `<span class="k"><i style="background:none;border:2px solid ${c}"></i>${esc(k)}</span>`).join('');
+  const marks = `<span class="k">${shapeSVG('risk', RISK_RED)}Risk (pinned to its rim)</span><span class="k">${shapeSVG('question', '#9aa7b8')}Open question</span>`;
+  const ed = Object.keys(rels).filter(r => EDGE[r]).map(r => { const e = EDGE[r]; const c = e.c === 'combo' ? 'url(#lgc)' : e.c; return `<span class="k"><svg width="22" height="10"><defs><linearGradient id="lgc"><stop offset="0" stop-color="#58b4f0"/><stop offset="1" stop-color="#e8452c"/></linearGradient></defs><line x1="1" y1="5" x2="${e.arrow ? 16 : 21}" y2="5" stroke="${c}" stroke-width="2" ${e.dash ? 'stroke-dasharray="2 3"' : ''}/>${e.arrow ? `<path d="M15 1L21 5L15 9Z" fill="${e.c}"/>` : ''}</svg>${esc(rels[r] || e.word)}</span>`; }).join('');
+  const forms = `<span class="k">◌ orbit: one pass goes round the ring, pulses show the flow</span><span class="k"><svg width="22" height="10"><defs><linearGradient id="lgk"><stop offset="0" stop-color="#a978f2"/><stop offset="1" stop-color="#58b4f0"/></linearGradient></defs><line x1="1" y1="5" x2="21" y2="5" stroke="url(#lgk)" stroke-width="2"/></svg>a vessel's combo, verb to verb in element colours</span>`;
+  let open = true; try { open = localStorage.getItem('fa.key') !== '0'; } catch (x) {}
+  el.innerHTML = `<b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span>` +
+    `<div style="margin-top:4px">${kk}</div><details id="keymore"${open ? ' open' : ''}><summary>Key: shapes, layers, edges</summary><div class="lg">${lay}${halo ? ' · ' + halo : ''}</div><div class="lg">${marks}</div>` +
+    (ed ? `<div class="lg">${ed}</div>` : '') + `<div class="lg">${forms}<span class="k">dashed = proposed · +N = links leaving the circle</span></div></details>`;
+  const km = $('#keymore'); if (km) km.ontoggle = () => { try { localStorage.setItem('fa.key', km.open ? '1' : '0'); } catch (x) {} };
 }
-// The workbench writes to the map's board, so it opens as the page itself (a nested frame may not get the db).
-function openWorkbench(v) { location.href = 'vessels.html' + (v ? '#' + encodeURIComponent(v) : ''); }
+// The workbench writes to the atlas database, so it opens as the page itself (a nested frame may not get the db).
+function openWorkbench(v) { location.href = 'vessels.html' + (v ? '#' + v.split('/').map(encodeURIComponent).join('/') : ''); }
+// Workbenches reachable from the map: the place you are zoomed into (or have selected) says which one, and opens it there.
+const EL_ORDER = ['Time', 'Charge', 'Mass', 'Space', 'Omni'];
+function vesselOf(id) { const m = /^(?:V:|A:|L:vessel\/|L:verb\/)([A-Za-z]+)/.exec(id || ''); return m ? m[1] : null; }
+function gameOf(id) { const m = /^G:(.+)$/.exec(id || ''); return m ? m[1] : null; }
+function idsUnder(p, depth = 2) {
+  // the ids a place holds, looking through groups one or two levels down
+  const r = p.kind === 'node' ? rec(p.vid, p.id) : null, ids = p.kind === 'node' ? ((r && r.c) || []) : (p.items || []), out = [];
+  for (const id of ids) { out.push(id); if (depth > 1 && id.startsWith('bucket:')) { const b = rec(p.vid, id); if (b && b.c) out.push(...b.c); } }
+  return out;
+}
+function benchFor(p) {
+  for (let q = p, up = 0; q && up < 6; q = q.par, up++) {
+    if (q.kind === 'node') { const v = vesselOf(q.id); if (v) return {k: 'vessel', v, at: q}; const g = gameOf(q.id); if (g) return {k: 'game', g, at: q}; }
+    const ids = idsUnder(q), vs = [...new Set(ids.map(vesselOf).filter(Boolean))], gs = [...new Set(ids.map(gameOf).filter(Boolean))];
+    if (vs.length >= 3 && vs.length >= gs.length) return {k: 'vessels', vs, at: q};
+    if (gs.length >= 3) { const r = q.kind === 'node' ? rec(q.vid, q.id) : null, el = r && /^games\/arcade\/(\w+)$/.exec(q.id); return {k: 'games', gs, el: el ? el[1] : null, at: q}; }
+  }
+  return null;
+}
+function nameOfV(v) { const r = rec('fleet', 'V:' + v); return r ? r.n : v; }
+function nameOfG(g) { const r = rec('games', 'G:' + g); return r ? r.n : g; }
+let lastDock = '';
+function dock() {
+  const b = benchFor(S.sel || S.anchor), el = $('#dock');
+  const key = b ? b.k + (b.v || b.g || b.el || '') + (b.vs || b.gs || []).length : '';
+  if (key === lastDock) return; lastDock = key;
+  if (!b) { el.innerHTML = ''; return; }
+  let h = '';
+  if (b.k === 'vessel') h = `<button data-wb="${esc(b.v)}" title="Read and edit the ${esc(nameOfV(b.v))}'s abilities element by element; propose, plan or enact a rework">✎ ${esc(nameOfV(b.v))}'s ability matrix</button>`;
+  else if (b.k === 'game') h = `<button data-wb="game/${esc(b.g)}" title="Its rules, the ability it teaches, and what sets it apart from the other games of its element">▶ ${esc(nameOfG(b.g))}: what sets it apart</button>`;
+  else if (b.k === 'vessels') h = `<button data-wb="" title="Every vessel's ability matrix, editable">✎ Vessel workbench · ${b.vs.length} vessels</button>`;
+  else h = `<button data-wb="games/${esc(b.el || 'all')}" title="Every game here in one table: vessel, pitch, the ability it teaches, players, scoring">▶ Compare ${b.el ? esc(b.el) + ' ' : 'these '}games · ${b.gs.length}</button>`;
+  el.innerHTML = h; el.querySelectorAll('[data-wb]').forEach(x => x.onclick = () => openWorkbench(x.dataset.wb));
+}
+// ------------------------------------------------------------------------------------------------ the card's action bar and workbenches
+// Docs/LoopAtlas/model/workbenches.yaml (views/workbenches.json): Read, Edit, Propose, Test, Ask, Measure on every card,
+// and form workbenches that write one `requests` row (step idea) to the atlas database; the daily steward applies it.
+const WB = {data: null, open: null, db: null, me: null, req: [], dec: [], app: {}};
+async function loadWorkbenches() { try { WB.data = await getJSON('views/workbenches.json'); } catch (e) { WB.data = {actions: [], workbenches: []}; } }
+function connectDb() {
+  if (!window.claude || !window.claude.use) return;
+  Promise.all([window.claude.use('db'), window.claude.use('user')]).then(([db, user]) => {
+    WB.db = db || null; if (user) user.me().then(m => { WB.me = m; if (S.sel) renderPanel(); }).catch(() => {});
+    if (!db) return;
+    const again = () => { clearTimeout(again.t); again.t = setTimeout(() => { if (S.sel && !document.activeElement.closest('.wbform')) renderPanel(); }, 120); };
+    const str = (x, n) => String(x == null ? '' : x).slice(0, n);
+    db.collection('requests').onSnapshot(snap => { WB.req = snap.docs.map(d => { const b = d.data() || {}; const f = {}; if (b.fields && typeof b.fields === 'object') for (const k of Object.keys(b.fields).slice(0, 12)) if (/^[a-z]{1,20}$/.test(k)) f[k] = str(b.fields[k], 2000);
+      return {id: d.id, step: str(b.step, 20), target: str(b.target, 80), on: str(b.on, 300), wb: str(b.wb, 40), name: str(b.name, 80), note: str(b.note, 2000), fields: f, by: typeof b.by === 'string' ? b.by : null, at: str(b.at, 40)}; }); again(); }, () => {});
+    db.collection('decisions').onSnapshot(snap => { WB.dec = snap.docs.map(d => { const b = d.data() || {}; return {id: d.id, step: str(b.step, 20), target: str(b.target, 80), at: str(b.at, 40)}; }); again(); }, () => {});
+    db.collection('applied').onSnapshot(snap => { WB.app = {}; snap.docs.forEach(d => { const b = d.data() || {}; WB.app[d.id] = {ok: b.ok !== false, msg: str(b.msg, 300), pr: str(b.pr, 200)}; }); again(); }, () => {});
+  }).catch(() => {});
+}
+function wbMatches(w, p, r) {
+  const f = w.for || {};
+  if (f.kinds && r && f.kinds.includes(r.k)) return true;
+  if (f.ids) { try { return new RegExp(f.ids).test(p.id); } catch (e) { return false; } }
+  return false;
+}
+function wbFor(p, r) { return ((WB.data && WB.data.workbenches) || []).filter(w => wbMatches(w, p, r)); }
+function toastMsg(t) { const el = $('#toast'); if (el) { el.textContent = t; el.style.opacity = 1; clearTimeout(toastMsg.t); toastMsg.t = setTimeout(() => { el.style.opacity = 0; }, 5000); } }
+function copyText(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toastMsg('Prompt copied: paste it into a Claude session.'), () => { prompt('Copy this prompt', t); }); }
+function skillsFor(path) { for (const k of (WB.data && WB.data.skills) || []) { try { if (new RegExp(k.match).test(path || '')) return k.use.join(' and '); } catch (e) {} } return '/asset-surgery where it edits a Unity file'; }
+function cardCtx(p, r) { return {name: r ? r.n : labelOf(p.vid, p.id), id: p.id, path: r && r.path ? ', ' + r.path : '', skills: skillsFor((r && r.path) || p.id)}; }
+// A form workbench's proposals are staged like a vessel rework: sent > on the atlas (Proposed) > Planned > Enacted
+function stageOf(q) {
+  const ap = WB.app[q.id]; if (!ap) return {k: 'sent', w: 'Sent: waits for the daily steward'};
+  if (!ap.ok) return {k: 'fail', w: 'The steward could not apply it: ' + ap.msg};
+  const ds = WB.dec.filter(d => d.target === q.target).sort((a, b) => a.at < b.at ? -1 : 1), last = ds[ds.length - 1];
+  if (last && last.step === 'develop') return {k: 'enacted', w: 'Enacted'};
+  if (last && last.step === 'plan') return {k: 'planned', w: 'Planned'};
+  if (last && last.step === 'drop') return {k: 'dropped', w: 'Dropped'};
+  return {k: 'proposed', w: 'Proposed on the atlas'};
+}
+function proposalsHTML(p) {
+  const qs = WB.req.filter(q => q.step === 'idea' && q.on === p.id); if (!qs.length) return '';
+  const ed = WB.me && WB.me.canEdit;
+  return `<h2>Changes proposed here · ${qs.length}</h2>` + qs.map(q => { const st = stageOf(q), ready = st.k === 'proposed' || st.k === 'planned';
+    const btn = (step, label) => ed ? `<button class="act" data-dec="${esc(step)}" data-q="${esc(q.id)}">${label}</button>` : `<button class="act" data-ask="${esc(step)}" data-q="${esc(q.id)}">Ask to ${label.toLowerCase()}</button>`;
+    return `<div class="prop-row"><b>${esc(q.name)}</b><span class="stg">${esc(st.w)}</span><div class="muted">${esc(q.note)}</div><div class="row" style="display:flex;gap:4px;margin-top:4px">${ready && st.k === 'proposed' ? btn('plan', 'Plan') : ''}${ready ? btn('develop', 'Enact') : ''}<button class="act" data-qcopy="${esc(q.id)}">Copy prompt</button></div></div>`; }).join('');
+}
+function fillT(t, vals) { return String(t || '').replace(/\{(\w+)\}/g, (m, k) => vals[k] != null && vals[k] !== '' ? String(vals[k]) : '…'); }
+function actionsHTML(p, r) {
+  if (p.kind !== 'node' || !WB.data) return '';
+  const wbs = wbFor(p, r), edit = wbs.find(w => w.opens) || wbs.find(w => w.fields && w.id !== 'asset-request');
+  const lens = A.index.lenses.find(l => l.view === p.vid);
+  const can = {read: !!(r && (r.path || r.body)), edit: !!edit, propose: true, test: true, ask: true, measure: !!lens};
+  const bar = (WB.data.actions || []).map(a => `<button class="act" data-act="${esc(a.id)}" title="${esc(a.does || '')}"${can[a.id] ? '' : ' disabled'}>${esc(a.label)}</button>`).join('');
+  const forms = wbs.filter(w => w.fields).map(w => `<button class="chip go" data-wbf="${esc(w.id)}" title="${esc(w.does || '')}">✎ ${esc(w.name)}</button>`).join('');
+  let h = `<div class="acts">${bar}</div>${forms ? `<div class="wbs">${forms}</div>` : ''}`;
+  if (WB.open && WB.open.p === p) h += wbFormHTML(WB.open.w, p, r);
+  return h + proposalsHTML(p);
+}
+function optList(ids, vid) { return ids.map(id => `<option value="${esc(labelOf(homeOf(id, vid) || vid, id))}">`).join(''); }
+function wbFormHTML(w, p, r) {
+  const ctx = cardCtx(p, r), rel = (r && r.r) || {};
+  const prefabs = r && r.k === 'prefab' ? [] : (rel.usedBy || []).filter(id => /\.prefab$/.test(id));
+  const mats = r && r.k === 'material' ? [] : (rel.uses || []).filter(id => /\.mat$/.test(id));
+  const allMats = Object.entries((A.views.assets && A.views.assets.recs) || {}).filter(([, x]) => x.k === 'material');
+  const shader = r && (r.f || []).find(x => x[0] === 'Shader');
+  allMats.sort((a, b) => (((b[1].f || [])[0] || [])[1] === (shader && shader[1])) - (((a[1].f || [])[0] || [])[1] === (shader && shader[1])) || a[1].n.localeCompare(b[1].n));
+  const field = f => {
+    let v = '', list = '';
+    if (f.from === 'card-name') v = ctx.name;
+    if (f.from === 'card-prefab') { if (r && r.k === 'prefab') v = r.n; else list = optList(prefabs, p.vid); }
+    if (f.from === 'card-material') { if (r && r.k === 'material') v = r.n; else list = optList(mats, p.vid); }
+    if (f.pick === 'material') list = allMats.slice(0, 400).map(([, x]) => `<option value="${esc(x.n)}">${esc(((x.f || [])[0] || [])[1] || '')}</option>`).join('');
+    const dl = list ? `wbl-${w.id}-${f.id}` : '';
+    const inp = f.long ? `<textarea data-f="${esc(f.id)}" rows="3">${esc(v)}</textarea>`
+      : f.choices ? `<select data-f="${esc(f.id)}">${f.choices.map(c => `<option>${esc(c)}</option>`).join('')}</select>`
+      : `<input data-f="${esc(f.id)}" value="${esc(v)}"${dl ? ` list="${dl}"` : ''}>${dl ? `<datalist id="${dl}">${list}</datalist>` : ''}`;
+    return `<label>${esc(f.label)}${inp}</label>`;
+  };
+  const who = WB.db ? (WB.me && WB.me.canEdit ? 'Sends a proposal; you can plan and enact it on the loop map.' : 'Sends a proposal to the atlas; its owner decides it.') : 'The atlas database is not connected here (open the atlas full page, signed in). You can still copy the prompt.';
+  return `<div class="wbform" data-w="${esc(w.id)}"><b>${esc(w.name)}</b> <span class="muted">${esc(w.does || '')}</span>${(w.fields || []).map(field).join('')}
+    <div class="row"><button class="act" data-wbsend${WB.db ? '' : ' disabled'}>Propose</button><button class="act" data-wbcopy>Copy prompt</button><button class="act" data-wbclose>Close</button></div><p class="muted" style="font-size:11px">${esc(who)}</p></div>`;
+}
+function wbVals(el, p, r) { const v = cardCtx(p, r); el.querySelectorAll('[data-f]').forEach(x => { v[x.dataset.f] = x.value.trim().slice(0, 2000); }); return v; }
+function slugId(t) { return 'a-' + (String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'asset') + '-' + Date.now().toString(36).slice(-4); }
+async function sendIdea(name, area, note, extra) {
+  if (!WB.db) { toastMsg('Not connected to the atlas database: copy the prompt instead.'); return false; }
+  try { await WB.db.collection('requests').add({step: 'idea', target: slugId(name), name: String(name).slice(0, 80), area, note: String(note).slice(0, 2000), ...(extra || {}), by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); toastMsg('Proposed. It joins the Proposed layer at the next steward run.'); return true; }
+  catch (e) { toastMsg('Could not send: ' + (e && e.message || e)); return false; }
+}
+const VIEW_AREA = {assets: 'art', fleet: 'game', games: 'game', loops: 'game', players: 'game', tools: 'tooling', code: 'tooling', systems: 'tooling', launch: 'launch', data: 'app'};
+function wireActs(el, p, r) {
+  el.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
+    const a = b.dataset.act, ctx = cardCtx(p, r);
+    if (a === 'read') { if (r.path) openIn('code', (/\.[a-z0-9]+$/i.test(r.path) ? 'f:' : 'd:') + r.path); else { const d = el.querySelector('details'); if (d) { d.open = true; d.scrollIntoView({block: 'nearest'}); } } }
+    if (a === 'edit') { const w = wbFor(p, r).find(x => x.opens); if (w) location.href = fillT(w.opens, {vessel: vesselOf(p.id) || '', game: gameOf(p.id) || ''}); else { const f = wbFor(p, r).find(x => x.fields); if (f) { WB.open = {p, w: f}; renderPanel(); } } }
+    if (a === 'propose') { WB.open = {p, w: {id: 'propose', name: 'Propose a change', does: `to ${ctx.name}`, area: VIEW_AREA[p.vid] || 'game', fields: [{id: 'what', label: 'What should change'}, {id: 'why', label: 'Why', long: true}], title: `${ctx.name}: {what}`, note: `On ${ctx.name} (${p.id}): {what}. Why: {why}`, prompt: `In froglet-studio/Cosmic-Shore, on ${ctx.name} (${p.id}${ctx.path}): {what}. Why: {why}. Read who works there first (python3 Tools/Build/who_works_where.py query <paths>).`}}; renderPanel(); }
+    if (a === 'test') copyText(`In froglet-studio/Cosmic-Shore, check ${ctx.name} (${p.id}${ctx.path}) works as described: find its tests (Assets/_Scripts/Tests/Editor/, the Tools/Build checks that read it), run the ones that cover it, add a missing one, and show a still or a short clip if it is something you see. Say plainly which checks really ran.`);
+    if (a === 'ask') copyText(`In froglet-studio/Cosmic-Shore, tell me about ${ctx.name} (${p.id}${ctx.path}, ${viewName(p.vid)} view of the Froglet Atlas): what it is, who works on it, what uses it and what it uses, and what is open on it. Read the code and docs, not memory.`);
+    if (a === 'measure') { const l = A.index.lenses.find(x => x.view === p.vid); if (l) { $('#lens').value = l.id; $('#lens').onchange({target: $('#lens')}); toastMsg('Coloured by ' + l.name + '.'); } }
+  });
+  el.querySelectorAll('[data-wbf]').forEach(b => b.onclick = () => { WB.open = {p, w: wbFor(p, r).find(w => w.id === b.dataset.wbf)}; if (!(A.views.assets && A.views.assets.recs) && A.views.assets) loadView('assets').then(() => renderPanel()); renderPanel(); });
+  const qOf = id => WB.req.find(q => q.id === id);
+  const promptOf = q => { const w = ((WB.data && WB.data.workbenches) || []).find(x => x.id === q.wb) || (WB.open && WB.open.w) || {}; return fillT(w.prompt || q.note, Object.assign(cardCtx(p, r), q.fields)) + `\n\nAtlas item: ${q.target} (enact it on the atlas when it is built).`; };
+  el.querySelectorAll('[data-qcopy]').forEach(b => b.onclick = () => { const q = qOf(b.dataset.qcopy); if (q) copyText(promptOf(q)); });
+  el.querySelectorAll('[data-dec]').forEach(b => b.onclick = async () => { const q = qOf(b.dataset.q); if (!q || !WB.db) return; try { await WB.db.collection('decisions').add({step: b.dataset.dec, target: q.target, name: q.name, note: '', by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); if (b.dataset.dec === 'develop') copyText(promptOf(q)); toastMsg(b.dataset.dec === 'develop' ? 'Enacted. The prompt is copied: paste it into a Claude session to start now.' : 'Planned.'); } catch (e) { toastMsg('Could not record it: ' + (e && e.message || e)); } });
+  el.querySelectorAll('[data-ask]').forEach(b => b.onclick = async () => { const q = qOf(b.dataset.q); if (!q || !WB.db) return; try { await WB.db.collection('requests').add({step: b.dataset.ask, target: q.target, name: q.name, note: '', by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); toastMsg('Asked. An editor decides it.'); } catch (e) { toastMsg('Could not send: ' + (e && e.message || e)); } });
+  const f = el.querySelector('.wbform'); if (!f || !WB.open) return;
+  const w = WB.open.w;
+  f.querySelector('[data-wbclose]').onclick = () => { WB.open = null; renderPanel(); };
+  f.querySelector('[data-wbcopy]').onclick = () => copyText(fillT(w.prompt, wbVals(f, p, r)));
+  f.querySelector('[data-wbsend]').onclick = async () => { const v = wbVals(f, p, r); const fields = {}; f.querySelectorAll('[data-f]').forEach(x => { fields[x.dataset.f] = x.value.trim().slice(0, 2000); }); if (await sendIdea(fillT(w.title || w.name, v), w.area || 'art', fillT(w.note, v), {on: p.id, wb: w.id, fields})) { WB.open = null; renderPanel(); } };
+}
+function benchHTML(p) {
+  // the card's workbench section: what you can open from here, and a vessel's matrix at a glance
+  const b = benchFor(p); if (!b || b.at !== p) return '';
+  if (b.k === 'vessel') {
+    const kids = ((rec('fleet', 'V:' + b.v) || {}).c || []).filter(id => id.startsWith('A:')).map(id => [id.split('/')[1], rec('fleet', id)]).filter(x => x[1]);
+    kids.sort((x, y) => EL_ORDER.indexOf(x[0]) - EL_ORDER.indexOf(y[0]));
+    const gamesOf = r => { const f = (r.f || []).find(x => x[0] === 'Its games'); return f && f[1] ? String(f[1]).split(/,\s*/) : []; };
+    const gid = n => { const hit = Object.entries((A.views.games && A.views.games.recs) || {}).find(([id, r]) => id.startsWith('G:') && r.n.replace(/[^a-z0-9]/gi, '').toLowerCase() === n.replace(/[^a-z0-9]/gi, '').toLowerCase()); return hit ? hit[0].slice(2) : n.replace(/[^A-Za-z0-9]/g, ''); };
+    return `<h2>Workbench</h2><p><button class="chip go wb" data-wb="${esc(b.v)}" style="background:var(--cta);color:#00041F;border-color:var(--cta);font-weight:700">✎ Edit the ${esc(nameOfV(b.v))}'s ability matrix ↗</button></p>` +
+      (kids.length ? `<table class="mx">${kids.map(([el, r]) => `<tr><td style="color:${EL_COLOR_MAP[el] || 'inherit'}">${esc(el)}</td><td><b>${esc(r.n)}</b> <span class="muted">${esc(r.d || '')}</span><div>${gamesOf(r).map(n => `<button class="chip go" data-wb="game/${esc(gid(n))}">▶ ${esc(n)}</button>`).join('')}</div></td></tr>`).join('')}</table>` : '') +
+      `<p class="muted">Propose, plan or enact a change; enacting sends the prompts that rebuild the vessel. Open a game for its rules and what sets it apart.</p>`;
+  }
+  if (b.k === 'game') return `<h2>Workbench</h2><p><button class="chip go wb" data-wb="game/${esc(b.g)}" style="background:var(--cta);color:#00041F;border-color:var(--cta);font-weight:700">▶ ${esc(nameOfG(b.g))}: the ability it teaches and what sets it apart ↗</button></p>`;
+  if (b.k === 'vessels') return `<h2>Workbench</h2><p class="muted">Open any vessel's ability matrix to read or rework it.</p><div class="wbgrid">${b.vs.map(v => `<button class="chip go" data-wb="${esc(v)}">✎ ${esc(nameOfV(v))}</button>`).join('')}</div>`;
+  return `<h2>Workbench</h2><p><button class="chip go wb" data-wb="games/${esc(b.el || 'all')}" style="background:var(--cta);color:#00041F;border-color:var(--cta);font-weight:700">▶ Compare ${b.el ? esc(b.el) + ' ' : 'these '}games side by side ↗</button></p><div class="wbgrid">${b.gs.map(g => `<button class="chip go" data-wb="game/${esc(g)}">▶ ${esc(nameOfG(g))}</button>`).join('')}</div>`;
+}
+const EL_COLOR_MAP = {Time: '#58b4f0', Charge: '#f7c948', Mass: '#e8452c', Space: '#a978f2', Omni: '#9aa7b8'};
 function openClassic() { const c = $('#classic'); const f = c.querySelector('iframe'); f.title = 'Classic loop map'; if (!/loops\.html$/.test(f.src)) f.src = 'loops.html'; c.style.display = 'block'; }
 $('#classicClose').onclick = () => { $('#classic').style.display = 'none'; };
 function aboutHTML() {
@@ -706,7 +1219,7 @@ $('#sizeby').onchange = e => { S.sizeBy = e.target.checked; relayout(); };
 $('#layer').onchange = e => { S.layer = e.target.value; dirty = true; };
 function relayout() { const eq = S.sel ? [S.sel.id].concat(equivalents(S.sel)) : []; showView(S.view, eq.filter(Boolean)); }
 window.addEventListener('resize', () => { resize(); reanchor(); });
-window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v && A.views[v] && v !== S.view) switchView(v); });
+window.addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)), c = h.indexOf('/'); if (c > 0 && A.views[h.slice(0, c)]) { openIn(h.slice(0, c), h.slice(c + 1)); return; } if (h && A.views[h] && h !== S.view) switchView(h); });
 matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { readCSS(); dirty = true; });
 new MutationObserver(() => { readCSS(); dirty = true; }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 
@@ -715,13 +1228,17 @@ window.__fa = {state: () => ({view: S.view, sel: S.sel && (S.sel.id || S.sel.lab
 
 (async () => {
   readCSS(); resize(); requestAnimationFrame(frame);
+  loadWorkbenches().then(() => { if (S.sel) renderPanel(); }); connectDb();
   try { await loadIndex(); } catch (e) { $('#status').textContent = 'Could not load views/atlas.json: ' + e.message; $('#panel').innerHTML = '<p class="muted">This page reads its views from views/ beside it (Tools/Build/froglet_atlas build --html).</p>'; return; }
   buildTabs();
-  let start = location.hash.slice(1); try { if (!A.views[start]) start = localStorage.getItem('fa.view'); const l = localStorage.getItem('fa.lens'); if (l && A.lenses[l]) S.lens = l; } catch (e) {}
+  // #<view>/<id> opens one thing (the workbench links to an asset this way)
+  const h0 = decodeURIComponent(location.hash.slice(1)), cut = h0.indexOf('/'), deep = cut > 0 && A.views[h0.slice(0, cut)] ? h0.slice(cut + 1) : null;
+  let start = deep ? h0.slice(0, cut) : location.hash.slice(1); try { if (!A.views[start]) start = localStorage.getItem('fa.view'); const l = localStorage.getItem('fa.lens'); if (l && A.lenses[l]) S.lens = l; } catch (e) {}
   if (!A.views[start]) start = A.order[0].id;
   if (S.lens) await loadLens(S.lens);
   await showView(start, []);
   if (S.lens) { $('#lens').value = S.lens; legend(); }
+  if (deep) openIn(start, deep);
 })();
 }
 </script>
