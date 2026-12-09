@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rev 184 - the five title screens redrawn with card A Standard (Shombith picked A on Rev 182, 2026-12-09), with the rarity border
+"""Rev 185 - the five title screens redrawn with card A Standard (Shombith picked A on Rev 182, 2026-12-09), with the rarity border
 picked on Rev 183 (BORDER=A..D in the environment).
 
 He asked (2026-12-09): "Confirm me the card design first and then start creating the new screens with the card
@@ -30,7 +30,7 @@ import r183_borders as BD  # noqa: E402  (the rarity border he picks on Rev 183)
 C.BORDER = BD.WAYS[os.environ.get("BORDER", "A")]
 write = BD.write_fx  # noqa: F811  (the border effects' keyframes ride in each board's style)
 card = C.card_a
-R = 184
+R = 185
 
 
 def title_row(t, w=420, sel=False, note=""):

@@ -11827,7 +11827,7 @@ session), and every reward goes through the app shell's reward cards (Rev 173 C)
 
 **Picked (Shombith, 2026-12-09): A Standard** (decision card).
 
-### 268.8 Rev 183, tab Profile Cards: rarity borders with effects, cold to fire (2026-12-09, awaiting a pick)
+### 268.8 Rev 183, tab Profile Cards: rarity borders with effects, cold to fire (2026-12-09; D liked, taken further in Rev 184)
 
 **Asked (Shombith, 2026-12-09):** "Do something with the borders bro like fiery for legendary etc cold vibes freezing
 effects effects as well. Draw these first". The five screens (drafted in `rounds/r184_title_screens.py`) wait on this pick.
@@ -11841,3 +11841,16 @@ effects effects as well. Draw these first". The five screens (drafted in `rounds
 
 Colours are palette steps only (ice: blue-84, blue-76, jade-92, ink; fire: fire-44 to gold-92). Rarity is now told by
 colour as well as frame, which departs from Rev 173's "rarity without colour". This is design feedback queue row #22.
+
+### 268.9 Rev 184, tab Profile Cards: rarity as a colour set, inside the card; the theme outside (2026-12-09, awaiting a pick)
+
+**Asked (Shombith, 2026-12-09, on Rev 183):** "D I find somewhat cool, bro you can do so much better inside the card
+with the theme outside the card come on look at our color set rule and make it like that, I am not down with this".
+
+**On the canvas:** "Rev 184 - Rarity as a colour set" (generator `rounds/r184_rarity_sets.py`; it sets `r182_cards.FACE`
+and `BORDER`). D's band is kept. The colour set rule (rim and face per domain, `Docs/VesselModels/colour_sets.json`)
+is applied with each rarity as a domain: Common steel over Blue's face, Rare the Blue rim (frost creeps in from the
+edges), Epic the Jade rim (ice grows from the corners), Legendary the Fire rim with Gold's rim at the tips (molten
+veins, flames at the foot, embers). The face is the set's own face pigment. The title's family theme is now a halo
+plate OUTSIDE the card. The same design is drawn in four shipped sets: **A Nocturne (recommended, the default set)**,
+B Neon Noir, C Ukiyo-e, D Nacre. The card would follow the set the player wears. No new colour.

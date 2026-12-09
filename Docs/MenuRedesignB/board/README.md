@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-09 from canvas version `1796836828-64d5` of **Frogma v2**: Rev 51 to Rev 183, 417 boards on 22 tabs. The canvas opens on the tab `profile-cards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-09 from canvas version `1796837387-772a` of **Frogma v2**: Rev 51 to Rev 184, 423 boards on 22 tabs. The canvas opens on the tab `profile-cards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -665,6 +665,15 @@ Copied on 2026-12-09 from canvas version `1796836828-64d5` of **Frogma v2**: Rev
 - [`R172Notes.dc.html`](R172Notes.dc.html) - Rev 172 - notes: what changes, the Join and Invite rule, the multiplayer bugs found in the code
 
 ### Tab: Profile Cards  (`profile-cards`)
+
+#### Rev 184 - Rarity as a colour set: the rarity inside the card, the theme outside, on D's band
+
+- [`R184Compare.dc.html`](R184Compare.dc.html) - Rev 184 - one card in four colour sets
+- [`R184A.dc.html`](R184A.dc.html) - Rev 184 A - Nocturne: the default set (recommended)
+- [`R184B.dc.html`](R184B.dc.html) - Rev 184 B - Neon Noir
+- [`R184C.dc.html`](R184C.dc.html) - Rev 184 C - Ukiyo-e
+- [`R184D.dc.html`](R184D.dc.html) - Rev 184 D - Nacre
+- [`R184Notes.dc.html`](R184Notes.dc.html) - Rev 184 - notes: the colour set rule on the card
 
 #### Rev 183 - Rarity borders with effects: cold to fire, four ways
 

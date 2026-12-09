@@ -51,6 +51,7 @@ def title_block(t, width, cap, floor):
     return "".join(f'<div style="{tstyle(t["fam"], size)};line-height:1.02">{esc(ln)}</div>' for ln in lines)
 
 
+FACE = None  # Rev 184: the card's face by rarity, (w, h, rar, glow, family) -> html; None = the family's ground
 BORDER = None  # Rev 183: a rarity border effect, (w, h, rar, glow) -> (behind, in front); None = the Rev 173 frames
 
 
@@ -88,9 +89,11 @@ def card_a(name, w=400, h=648, rar=None, title=None, you=False, track=None):
     bs = max(16, int(w * .11))
     trk = "".join(f'<div style="flex:1;min-width:0"><div class="lab ell" style="font-size:{max(8, int(w * .028))}px">{esc(k)}</div>'
                   f'<div class="num" style="font-size:{max(11, int(w * .06))}px;line-height:1.2">{v}</div></div>' for k, v in (track or TRACK[name]))
-    inner = (
+    face = FACE(w, h, rar, g, f) if FACE else (
         f'<div class="abs" style="inset:0;background:linear-gradient(180deg,{rgba(g, .34)} 0,#0B1036 {int(hz / h * 100)}%,#00041F 100%)"></div>'
-        f'<div class="abs" style="left:0;top:0;width:{w}px;height:{hz}px;overflow:hidden">{motif(f["motif"], w, hz, g, .32)}</div>'
+        f'<div class="abs" style="left:0;top:0;width:{w}px;height:{hz}px;overflow:hidden">{motif(f["motif"], w, hz, g, .32)}</div>')
+    inner = (
+        face +
         f'<div class="abs" style="right:{-int(w * .06)}px;top:{int(h * .12)}px;width:{int(w * .62)}px;opacity:.55"><img class="hull" src="{HULL[p["fav"]]}" alt="{p["fav"]}" style="--g:{rgba(g, .5)}"></div>'
         f'<div class="abs" style="left:0;right:0;top:{hz - 1}px;height:2px;background:linear-gradient(90deg,transparent,{g},transparent)"></div>'
         f'<div class="abs" style="left:0;right:0;top:{int(h * .1)}px;height:{hz - int(h * .1)}px;display:flex;justify-content:center">'

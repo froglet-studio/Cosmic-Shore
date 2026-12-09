@@ -3546,6 +3546,54 @@
       "h": 900,
       "page": "profile-cards",
       "title": "Rev 183 - notes: the effects, the colours, what to pick"
+    },
+    "R184Compare.dc.html": {
+      "x": 0,
+      "y": 14640,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 184 - one card in four colour sets"
+    },
+    "R184A.dc.html": {
+      "x": 2100,
+      "y": 14640,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 184 A - Nocturne: the default set (recommended)"
+    },
+    "R184B.dc.html": {
+      "x": 4200,
+      "y": 14640,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 184 B - Neon Noir"
+    },
+    "R184C.dc.html": {
+      "x": 0,
+      "y": 15900,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 184 C - Ukiyo-e"
+    },
+    "R184D.dc.html": {
+      "x": 2100,
+      "y": 15900,
+      "w": 1920,
+      "h": 1080,
+      "page": "profile-cards",
+      "title": "Rev 184 D - Nacre"
+    },
+    "R184Notes.dc.html": {
+      "x": 0,
+      "y": 17160,
+      "w": 1920,
+      "h": 900,
+      "page": "profile-cards",
+      "title": "Rev 184 - notes: the colour set rule on the card"
     }
   },
   "order": [
@@ -3965,7 +4013,13 @@
     "R183B.dc.html",
     "R183C.dc.html",
     "R183D.dc.html",
-    "R183Notes.dc.html"
+    "R183Notes.dc.html",
+    "R184Compare.dc.html",
+    "R184A.dc.html",
+    "R184B.dc.html",
+    "R184C.dc.html",
+    "R184D.dc.html",
+    "R184Notes.dc.html"
   ],
   "notes": {
     "sec-style-guide": {
@@ -6193,6 +6247,30 @@
         "border-radius": "40px 40px 40px 40px"
       },
       "page": "profile-cards"
+    },
+    "rev184": {
+      "kind": "title1",
+      "text": "Rev 184 - Rarity as a colour set: the rarity inside the card, the theme outside, on D's band",
+      "x": 0,
+      "y": 14240,
+      "w": 240,
+      "maxW": 6120,
+      "page": "profile-cards"
+    },
+    "sec-rev184": {
+      "kind": "rect",
+      "x": -160,
+      "y": 14080,
+      "w": 6440,
+      "h": 4140,
+      "css": {
+        "background": "rgba(64, 120, 255, 0.06)",
+        "border-style": "solid",
+        "border-color": "rgba(64, 120, 255, 0.55)",
+        "border-width": "3px 3px 3px 3px",
+        "border-radius": "40px 40px 40px 40px"
+      },
+      "page": "profile-cards"
     }
   },
   "noteOrder": [
@@ -6289,6 +6367,7 @@
     "sec-rev181",
     "sec-rev182",
     "sec-rev183",
+    "sec-rev184",
     "hud_end",
     "hud_flow",
     "hud_match",
@@ -6380,7 +6459,8 @@
     "rev180",
     "rev181",
     "rev182",
-    "rev183"
+    "rev183",
+    "rev184"
   ],
   "attachments": {},
   "designSystems": []
