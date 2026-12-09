@@ -30703,3 +30703,18 @@ arcade card (parked: off `ArcadeGames`, `OrganicRematchGames` and `MaelstromData
 15. The arcade grid, the rematch list and Maelstrom no longer offer Fulmen. No console error names a missing card.
 16. Frame time and memory during the view in a forest cell (Rampage's), from the existing instruments, against the
     chase view in the same cell.
+## Burrow Run: the Jewel Wasp's ring hop and the hop-chain course (2026-12-09, Garrett's ask, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-09: "jumping through rings should be the fun part." The wasp gained a Ring Hop (RT at a gate race's next
+ring: hop through it; let go again within 0.5 s of coming out to chain, x1.25 then x1.5 reach; Time scales the reach,
+`JEWEL_WASP.md` 1a) and Burrow Run's course is laid as hop chains in its numbers (`BURROWRUN.md` 1-2). Ran:
+`Tools/Build/burrowrun_course_harness/run.sh --self-test` (17 of 17 tests, three negative controls fired),
+`unity_refcompile` (no error in a changed file), the generator's `--check`. Not run: anything in Unity.
+
+- [ ] EditMode `BurrowRunCourseTests` and `BurrowRunRuinsTests`: all pass.
+- [ ] Burrow Run I1, a person on the wasp: hold RT near a ring's front and it breathes; let go and the wasp darts through its centre and comes out along its axis at the speed it went in; the ring counts (the next one lights lime).
+- [ ] I2: let go again as the wasp comes out and it chains through a ring past the cold reach; wait a second and the same ring does not breathe until it is flown closer.
+- [ ] I3/I4: a chained ring off the nose breathes only after a flick toward it, inside the window.
+- [ ] Three AI wasps at I1 and I4: every one hops the runs and flies the U-turns, none stings an I4 creature, the race ends with a winner well under the old 230 game seconds.
+- [ ] Online, a client on the wasp: its hops count, and a chained hop let go just as it comes out is not lost.
+- [ ] Off a race (the Toybox, Gorge, Marionette): RT still stings creatures and plants as before.
