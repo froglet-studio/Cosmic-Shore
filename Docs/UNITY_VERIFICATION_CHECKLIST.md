@@ -30411,3 +30411,21 @@ approved the offline side by side (`/mnt/project-files/world-look/crystal-captur
 5. Every other vessel's own omni morph (Squirrel ring, Scarab ball, Dolphin, Honeyguide ...) is unchanged.
 6. Phone tier (Low): the shards still read; Profiler shows no allocation per pickup beyond the fusion's spark.
 
+
+## 🔴 Swordfish blade tracers R2: five faceted volumes in place of the hairline ribbons (2026-12-09, branch claude/project-thread-uuy8st)
+
+Not run in Unity (no editor in the cloud session; `unity_refcompile` player and editor configs: 0 errors in the changed
+files). Offline side by side: `/mnt/project-files/world-look/swordfish-blades-side-by-side.mp4`. Affects: the
+Swordfish's sword FX (`SwordfishSwordFXController`), `TeleportContinuity`. In the editor:
+
+1. EditMode: `VolumeTrailGeometryTests` green (six tests, the prefab check among them).
+2. Fly the Swordfish and swipe: five fine white streaks trail the blade tip to hilt, each a faceted square-diamond
+   (a bright face and a dark side visible from the 70 u chase camera), tapering to a point within 0.15 s. No streak
+   while the blade is still. No pink (missing shader) and no console warning from `SwordfishSwordFXController`.
+3. Energize (hold): the streaks go danger red with the blade; a kill's white-out flashes them too.
+4. The streaks are born inside the blade (none hangs past the point at the tip or the hilt), at rest Space and at full
+   Space (the 240 u blade).
+5. Surge (omni crystal): the eight-sword ring shows no streaks on the copies (as before); the pilot's sword keeps its own.
+6. Teleport (a wormhole or a Butterfly fold) with the sword mid-swing: no streak is drawn across the jump.
+7. Phone tier (Low): the streaks still read; Profiler shows no per-frame GC from `VolumeTrail.LateUpdate` and five
+   draws for the streaks at most.
