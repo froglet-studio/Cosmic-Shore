@@ -1,0 +1,902 @@
+# Places: every pilot's home, shown by the lines of the stories set there
+#
+# Seeded 2026-12-09 by `python3 Tools/Build/lore.py seed` from the shipped pilot data (Docs/Pilots/art/scenes/people.json,
+# Assets/_Scripts/Data/Inventory/FactionCatalog.cs); edit freely from here on, and `lore.py check` keeps names and
+# domains in step with the game. Lines quoted from pilots' stories carry the pilot's word in `from`.
+# Fields: see world.yaml. Text is printable ASCII.
+entries:
+- id: place-ashcrater-lagoon
+  name: Ashcrater Lagoon
+  kind: place
+  layer: canon
+  summary: Tomahawk runs across the dusted water of Ashcrater Lagoon after quarry that swims beneath it, because there is
+    no other way to follow.
+  seen:
+  - line: Tomahawk runs across the dusted water of Ashcrater Lagoon after quarry that swims beneath it, because there is
+      no other way to follow.
+    from: Tomahawk
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-blacksand-shore
+  name: Blacksand Shore
+  kind: place
+  layer: canon
+  summary: Mason builds sea walls along Blacksand Shore, and every one of them hides a single glass marble in its mortar.
+  seen:
+  - line: Mason builds sea walls along Blacksand Shore, and every one of them hides a single glass marble in its mortar.
+    from: Mason
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-bloomwall-harbour
+  name: Bloomwall Harbour
+  kind: place
+  layer: canon
+  summary: Damsel leads the dawn walks along Bloomwall Harbour, lanterns in hand, and stops for breakfast in flowers the
+    size of buckets.
+  seen:
+  - line: Damsel leads the dawn walks along Bloomwall Harbour, lanterns in hand, and stops for breakfast in flowers the
+      size of buckets.
+    from: Damsel
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-brackenmouth
+  name: Brackenmouth
+  kind: place
+  layer: canon
+  summary: Tamako Deephook wades the feeding flats of Brackenmouth, inside a cell the size of a valley, and sets lure lines
+    in water a hand deep.
+  seen:
+  - line: Tamako Deephook wades the feeding flats of Brackenmouth, inside a cell the size of a valley, and sets lure lines
+      in water a hand deep.
+    from: MANGER
+  - line: Delliar Brinewater spent a childhood racing skiffs on Brackenmouth.
+    from: Delliar
+  - line: Makoola Starsail learned to fly before they could read on Brackenmouth.
+    from: Makoola
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-brightwater
+  name: Brightwater
+  kind: place
+  layer: canon
+  summary: Belthax Creststone grew up sorting crystals in a market stall on Brightwater.
+  seen:
+  - line: Belthax Creststone grew up sorting crystals in a market stall on Brightwater.
+    from: Belthax
+  - line: Cornoly Hollowfield was raised in a lighthouse on Brightwater.
+    from: Cornoly
+  - line: Zeveola Gullhollow spent a childhood racing skiffs on Brightwater.
+    from: Zeveola
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-cellarside
+  name: Cellarside
+  kind: place
+  layer: canon
+  summary: Krush grew up in the inn cellars of Cellarside, takes every dare, and has been caught on the way out more than
+    once.
+  seen:
+  - line: Krush grew up in the inn cellars of Cellarside, takes every dare, and has been caught on the way out more than
+      once.
+    from: Krush
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-cinder-bay
+  name: Cinder Bay
+  kind: place
+  layer: canon
+  summary: Zeth Starwater was apprenticed to a cartographer on Cinder Bay.
+  seen:
+  - line: Zeth Starwater was apprenticed to a cartographer on Cinder Bay.
+    from: Zeth
+  - line: Ovex Driftsong grew up mending nets on Cinder Bay.
+    from: Ovex
+  - line: Nemath Dawnward was raised by a choir of dockworkers on Cinder Bay.
+    from: Nemath
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-cloudpass-halt
+  name: Cloudpass Halt
+  kind: place
+  layer: canon
+  summary: Bellomo Stripewright trades at Cloudpass Halt, high above a sea of cloud, and pays every debt back with interest,
+    to the grain.
+  seen:
+  - line: Bellomo Stripewright trades at Cloudpass Halt, high above a sea of cloud, and pays every debt back with interest,
+      to the grain.
+    from: Spare03
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-coldharbour
+  name: Coldharbour
+  kind: place
+  layer: canon
+  summary: Nedira Shellward keeps the storerooms of House Albrine in Coldharbour, and every winter the harbour eats from
+    them.
+  seen:
+  - line: Nedira Shellward keeps the storerooms of House Albrine in Coldharbour, and every winter the harbour eats from
+      them.
+    from: CITADEL
+  - line: Neloel Anchorfall was raised among reef gardeners on Coldharbour.
+    from: Neloel
+  - line: Maloane Wavegate grew up mending nets on Coldharbour.
+    from: Maloane
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-cratestreet
+  name: Cratestreet
+  kind: place
+  layer: canon
+  summary: Shrapnel held Cratestreet all night behind a barricade of fruit crates, and had the barricade for breakfast.
+  seen:
+  - line: Shrapnel held Cratestreet all night behind a barricade of fruit crates, and had the barricade for breakfast.
+    from: Shrapnel
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-driftmoor
+  name: Driftmoor
+  kind: place
+  layer: canon
+  summary: Lulaane Whistlewright was raised in a lighthouse on Driftmoor.
+  seen:
+  - line: Lulaane Whistlewright was raised in a lighthouse on Driftmoor.
+    from: Lulaane
+  - line: Uline Shellmoor learned to fly before they could read on Driftmoor.
+    from: Uline
+  - line: Ludira Kelpfin grew up sorting crystals in a market stall on Driftmoor.
+    from: Ludira
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-ember-deep
+  name: Ember Deep
+  kind: place
+  layer: canon
+  summary: Yox Lowhook spent a childhood racing skiffs on Ember Deep.
+  seen:
+  - line: Yox Lowhook spent a childhood racing skiffs on Ember Deep.
+    from: Yox
+  - line: Mamo Silverthorn grew up the youngest of eleven on Ember Deep.
+    from: Mamo
+  - line: Tanuwen Spindlespark learned to fly before they could read on Ember Deep.
+    from: Tanuwen
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-farshore
+  name: Farshore
+  kind: place
+  layer: canon
+  summary: 'Jorin Gullwing lives in a burrow on the sea cliffs of Farshore, and wants one thing above all: a crew that stays.'
+  seen:
+  - line: 'Jorin Gullwing lives in a burrow on the sea cliffs of Farshore, and wants one thing above all: a crew that stays.'
+    from: WINGMAN
+  - line: Olo Spindlewing learned to fly before they could read on Farshore.
+    from: Olo
+  - line: Cario Emberrest was apprenticed to a cartographer on Farshore.
+    from: Cario
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-floodmere
+  name: Floodmere
+  kind: place
+  layer: canon
+  summary: Oki Sandrunner works the flood launches out of Floodmere, and brings home whoever is still out there, even a
+    wild calf.
+  seen:
+  - line: Oki Sandrunner works the flood launches out of Floodmere, and brings home whoever is still out there, even a wild
+      calf.
+    from: Spare08
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-frostgate-tower
+  name: Frostgate Tower
+  kind: place
+  layer: canon
+  summary: Home of 1 pilots.
+  seen: []
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-gloamwater
+  name: Gloamwater
+  kind: place
+  layer: canon
+  summary: Delmira Stillwater keeps the great water clock of Gloamwater, and has never once arrived early.
+  seen:
+  - line: Delmira Stillwater keeps the great water clock of Gloamwater, and has never once arrived early.
+    from: SUNDIAL
+  - line: Mirin Dawnstone was raised in a lighthouse on Gloamwater.
+    from: Mirin
+  - line: Athara Glassmore grew up on a salvage barge on Gloamwater.
+    from: Athara
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-highgarret
+  name: Highgarret
+  kind: place
+  layer: canon
+  summary: Fiest chases writs up and down the stairs of Highgarret, a port of tall narrow houses, and is usually one minute
+    late and laughing about it.
+  seen:
+  - line: Fiest chases writs up and down the stairs of Highgarret, a port of tall narrow houses, and is usually one minute
+      late and laughing about it.
+    from: Fiest
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-hollowfen
+  name: Hollowfen
+  kind: place
+  layer: canon
+  summary: Wyvendo Waveline grew up in the brickyards of Hollowfen, reading the prints of whatever walked through town in
+    the night.
+  seen:
+  - line: Wyvendo Waveline grew up in the brickyards of Hollowfen, reading the prints of whatever walked through town in
+      the night.
+    from: TALON
+  - line: Rolamo Mirehollow learned to fly before they could read on Hollowfen.
+    from: Rolamo
+  - line: Galsoola Gulltail spent a childhood racing skiffs on Hollowfen.
+    from: Galsoola
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-lanternfall
+  name: Lanternfall
+  kind: place
+  layer: canon
+  summary: Lunulo Stormlight grew up in the shadow of a dead Ark on Lanternfall.
+  seen:
+  - line: Lunulo Stormlight grew up in the shadow of a dead Ark on Lanternfall.
+    from: Lunulo
+  - line: Anudek Silversong was raised in a lighthouse on Lanternfall.
+    from: Anudek
+  - line: Xabedek Stormgate was raised among reef gardeners on Lanternfall.
+    from: Xabedek
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-ledgeport
+  name: Ledgeport
+  kind: place
+  layer: canon
+  summary: Siphon climbs the window ledges of Ledgeport at night, and is the only thief there known for leaving things behind.
+  seen:
+  - line: Siphon climbs the window ledges of Ledgeport at night, and is the only thief there known for leaving things behind.
+    from: Siphon
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-lowlight
+  name: Lowlight
+  kind: place
+  layer: canon
+  summary: Veveola Spindlespark was raised by a choir of dockworkers on Lowlight.
+  seen:
+  - line: Veveola Spindlespark was raised by a choir of dockworkers on Lowlight.
+    from: Veveola
+  - line: Miben Glasscove was apprenticed to a cartographer on Lowlight.
+    from: Miben
+  - line: Tariola Rustshore was raised by a choir of dockworkers on Lowlight.
+    from: Tariola
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-mirrorfen
+  name: Mirrorfen
+  kind: place
+  layer: canon
+  summary: Fenlia Moonbell grew up on the floating meadows of Mirrorfen, where the turf drifts in the haze and the hunting
+    is done by ear.
+  seen:
+  - line: Fenlia Moonbell grew up on the floating meadows of Mirrorfen, where the turf drifts in the haze and the hunting
+      is done by ear.
+    from: DOE
+  - line: Xalaai Shellhollow was apprenticed to a cartographer on Mirrorfen.
+    from: Xalaai
+  - line: Jodiola Emberthorn spent a childhood racing skiffs on Mirrorfen.
+    from: Jodiola
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-rimehollow
+  name: Rimehollow
+  kind: place
+  layer: canon
+  summary: Uthael Stormdrift spent a childhood stowing away on freighters on Rimehollow.
+  seen:
+  - line: Uthael Stormdrift spent a childhood stowing away on freighters on Rimehollow.
+    from: Uthael
+  - line: Wyve Stillline was raised among reef gardeners on Rimehollow.
+    from: Wyve
+  - line: Talolo Foamrest grew up on a salvage barge on Rimehollow.
+    from: Talolo
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-saltmere
+  name: Saltmere
+  kind: place
+  layer: canon
+  summary: Sabero Lowrest learned to fly before they could read on Saltmere.
+  seen:
+  - line: Sabero Lowrest learned to fly before they could read on Saltmere.
+    from: Sabero
+  - line: Briola Whistlefield grew up sorting crystals in a market stall on Saltmere.
+    from: Briola
+  - line: Inuly Greywater was raised among reef gardeners on Saltmere.
+    from: Inuly
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-shellmouth
+  name: Shellmouth
+  kind: place
+  layer: canon
+  summary: Obelo Stormstone keeps a warehouse on the harbour at Shellmouth, and wants nothing more than a quiet harbour
+    and a long sleep.
+  seen:
+  - line: Obelo Stormstone keeps a warehouse on the harbour at Shellmouth, and wants nothing more than a quiet harbour and
+      a long sleep.
+    from: RAMPART
+  - line: Nemaix Hollowline was apprenticed to a cartographer on Shellmouth.
+    from: Nemaix
+  - line: Ora Spindlestone learned to fly before they could read on Shellmouth.
+    from: Ora
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-starwake
+  name: Starwake
+  kind: place
+  layer: canon
+  summary: Ivelia Starreach was apprenticed to a cartographer in Starwake, and now keeps the chart house of a trade barge
+    crossing the HyperSea.
+  seen:
+  - line: Ivelia Starreach was apprenticed to a cartographer in Starwake, and now keeps the chart house of a trade barge
+      crossing the HyperSea.
+    from: ZODIAC
+  - line: Corlilia Rustmark was apprenticed to a cartographer on Starwake.
+    from: Corlilia
+  - line: Brisilia Stillridge was raised in a lighthouse on Starwake.
+    from: Brisilia
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-stillwater
+  name: Stillwater
+  kind: place
+  layer: canon
+  summary: Veliane Crestward keeps the sea wall of a water garden in Stillwater, and mends it by hand, one stone at a time.
+  seen:
+  - line: Veliane Crestward keeps the sea wall of a water garden in Stillwater, and mends it by hand, one stone at a time.
+    from: ENSIGN
+  - line: Fenx Brightlight grew up in the shadow of a dead Ark on Stillwater.
+    from: Fenx
+  - line: Takoane Sandfin was raised among reef gardeners on Stillwater.
+    from: Takoane
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-stormward-station
+  name: Stormward Station
+  kind: place
+  layer: canon
+  summary: Tenacious stands watch at Stormward Station, a rescue deck that is busiest the morning after a storm.
+  seen:
+  - line: Tenacious stands watch at Stormward Station, a rescue deck that is busiest the morning after a storm.
+    from: Tenacious
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-tangleweed
+  name: Tangleweed
+  kind: place
+  layer: canon
+  summary: Ekora Hollowbrook grew up on a salvage barge anchored in the kelp of Tangleweed, and learned to swim before learning
+    to steer.
+  seen:
+  - line: Ekora Hollowbrook grew up on a salvage barge anchored in the kelp of Tangleweed, and learned to swim before learning
+      to steer.
+    from: FLUME
+  - line: Pediri Wakereach grew up on a salvage barge on Tangleweed.
+    from: Pediri
+  - line: Olone Deepwright was apprenticed to a cartographer on Tangleweed.
+    from: Olone
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-threshing-hill
+  name: Threshing Hill
+  kind: place
+  layer: canon
+  summary: Bushy winnows seed on Threshing Hill, where the crop grows as tall as masts and the last of every basket is left
+    on the wall for the birds.
+  seen:
+  - line: Bushy winnows seed on Threshing Hill, where the crop grows as tall as masts and the last of every basket is left
+      on the wall for the birds.
+    from: Bushy
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-wrackline
+  name: Wrackline
+  kind: place
+  layer: canon
+  summary: Rosh Rusthook works the wrack at low tide on Wrackline, where old ships come apart on the sand and nothing stays
+    buried for long.
+  seen:
+  - line: Rosh Rusthook works the wrack at low tide on Wrackline, where old ships come apart on the sand and nothing stays
+      buried for long.
+    from: BANDIT
+  - line: Mirisa Saltward grew up on a salvage barge on Wrackline.
+    from: Mirisa
+  - line: Iri Whistlebell was raised by a choir of dockworkers on Wrackline.
+    from: Iri
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-a-bunk-aboard-the-long-ledger
+  name: a bunk aboard the Long Ledger
+  kind: place
+  layer: canon
+  summary: Home of 1 pilots.
+  seen: []
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-amber-shoal
+  name: the Amber Shoal
+  kind: place
+  layer: canon
+  summary: Dellalia Tidebloom grew up mending nets on the Amber Shoal.
+  seen:
+  - line: Dellalia Tidebloom grew up mending nets on the Amber Shoal.
+    from: Dellalia
+  - line: Belrenro Frostbrook was raised among reef gardeners on the Amber Shoal.
+    from: Belrenro
+  - line: Galsodek Driftfall was apprenticed to a cartographer on the Amber Shoal.
+    from: Galsodek
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-anemone-pits
+  name: the Anemone Pits
+  kind: place
+  layer: canon
+  summary: Comet races out of the Anemone Pits, where the pit crews work inside a living anemone, and has not forgiven the
+    course for the last heat.
+  seen:
+  - line: Comet races out of the Anemone Pits, where the pit crews work inside a living anemone, and has not forgiven the
+      course for the last heat.
+    from: Comet
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-black-bog
+  name: the Black Bog
+  kind: place
+  layer: canon
+  summary: Lunari Hollowreach carves the decoys for the Black Bog hunt, and carries them home on one plank path at the end
+    of the season.
+  seen:
+  - line: Lunari Hollowreach carves the decoys for the Black Bog hunt, and carries them home on one plank path at the end
+      of the season.
+    from: Spare02
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-bleached-flats
+  name: the Bleached Flats
+  kind: place
+  layer: canon
+  summary: Tender is replanting the Bleached Flats one seed at a time, and does not like being interrupted to have a picture
+    taken.
+  seen:
+  - line: Tender is replanting the Bleached Flats one seed at a time, and does not like being interrupted to have a picture
+      taken.
+    from: Tender
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-careening-bar
+  name: the Careening Bar
+  kind: place
+  layer: canon
+  summary: Riptide repaints the raider's stripes on the Careening Bar between raids, so nobody knows it is the same craft
+    twice.
+  seen:
+  - line: Riptide repaints the raider's stripes on the Careening Bar between raids, so nobody knows it is the same craft
+      twice.
+    from: Riptide
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-copper-reef
+  name: the Copper Reef
+  kind: place
+  layer: canon
+  summary: Brikon Copperwright hauls heavy crystal up from the quarries of the Copper Reef, a boulder at a time, and sells
+    it by weight to anyone with a hull to fill.
+  seen:
+  - line: Brikon Copperwright hauls heavy crystal up from the quarries of the Copper Reef, a boulder at a time, and sells
+      it by weight to anyone with a hull to fill.
+    from: ANVIL
+  - line: Dellorin Stillbell was raised in a lighthouse on the Copper Reef.
+    from: Dellorin
+  - line: Iliwen Amberfall learned to fly before they could read on the Copper Reef.
+    from: Iliwen
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-coral-court
+  name: the Coral Court
+  kind: place
+  layer: canon
+  summary: Zesondo Kelphook was raised in a lighthouse on the Coral Court.
+  seen:
+  - line: Zesondo Kelphook was raised in a lighthouse on the Coral Court.
+    from: Zesondo
+  - line: Mamiai Saltsong was apprenticed to a cartographer on the Coral Court.
+    from: Mamiai
+  - line: Kamane Coralwright was raised among reef gardeners on the Coral Court.
+    from: Kamane
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-frostline-field
+  name: the Frostline Field
+  kind: place
+  layer: canon
+  summary: Longshift waits for ships at the Frostline Field, a landing field on a frozen shore, wrapped in that tail, and
+    has been past every gate on the chart.
+  seen:
+  - line: Longshift waits for ships at the Frostline Field, a landing field on a frozen shore, wrapped in that tail, and
+      has been past every gate on the chart.
+    from: Longshift
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-frozen-slips
+  name: the Frozen Slips
+  kind: place
+  layer: canon
+  summary: Slingshot races in the winter heats off the Frozen Slips, and knocks the ice off the intake with one rap of the
+    hand.
+  seen:
+  - line: Slingshot races in the winter heats off the Frozen Slips, and knocks the ice off the intake with one rap of the
+      hand.
+    from: Slingshot
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-glass-shoals
+  name: the Glass Shoals
+  kind: place
+  layer: canon
+  summary: Zeko Mirethorn keeps the hazard light on a shoal in the Glass Shoals, and stands under it through the night,
+    watching what the light draws in.
+  seen:
+  - line: Zeko Mirethorn keeps the hazard light on a shoal in the Glass Shoals, and stands under it through the night, watching
+      what the light draws in.
+    from: HORNET
+  - line: Nethael Foamridge learned to fly before they could read on the Glass Shoals.
+    from: Nethael
+  - line: Corrarin Deepreach was raised among reef gardeners on the Glass Shoals.
+    from: Corrarin
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-glasswall
+  name: the Glasswall
+  kind: place
+  layer: canon
+  summary: Astrofoil climbs down the Glasswall, a cliff of sea glass with no top and no bottom, and goes past the last marker
+    on purpose.
+  seen:
+  - line: Astrofoil climbs down the Glasswall, a cliff of sea glass with no top and no bottom, and goes past the last marker
+      on purpose.
+    from: Astrofoil
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-greenwater-beaches
+  name: the Greenwater Beaches
+  kind: place
+  layer: canon
+  summary: Home of 1 pilots.
+  seen: []
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-grey-reach
+  name: the Grey Reach
+  kind: place
+  layer: canon
+  summary: Joriro Wavecove learned to fly before they could read on the Grey Reach.
+  seen:
+  - line: Joriro Wavecove learned to fly before they could read on the Grey Reach.
+    from: Joriro
+  - line: Fenra Greywell was raised by a choir of dockworkers on the Grey Reach.
+    from: Fenra
+  - line: Zeriola Lanternsong spent a childhood stowing away on freighters on the Grey Reach.
+    from: Zeriola
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-kelp-throne
+  name: the Kelp Throne
+  kind: place
+  layer: canon
+  summary: Mathalo Kelpbloom tends a forest that grows downward inside a living cell above the Kelp Throne, and judges its
+    one bloom of the year.
+  seen:
+  - line: Mathalo Kelpbloom tends a forest that grows downward inside a living cell above the Kelp Throne, and judges its
+      one bloom of the year.
+    from: IVY
+  - line: Xathata Ashwell was raised by a choir of dockworkers on the Kelp Throne.
+    from: Xathata
+  - line: Rosondo Rusthollow grew up the youngest of eleven on the Kelp Throne.
+    from: Rosondo
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-lantern-reach
+  name: the Lantern Reach
+  kind: place
+  layer: canon
+  summary: Karenth Amberweaver makes lamps in a workshop in the Lantern Reach, and proves every bulb by hand before it is
+    sold.
+  seen:
+  - line: Karenth Amberweaver makes lamps in a workshop in the Lantern Reach, and proves every bulb by hand before it is
+      sold.
+    from: VOLT
+  - line: Peveth Driftrest was raised among reef gardeners on the Lantern Reach.
+    from: Peveth
+  - line: Sasoko Hollowwell was apprenticed to a cartographer on the Lantern Reach.
+    from: Sasoko
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-long-course
+  name: the Long Course
+  kind: place
+  layer: canon
+  summary: Flux races a one-seat craft built around those horns, and lives on the Long Course more than anywhere with a
+    roof.
+  seen:
+  - line: Flux races a one-seat craft built around those horns, and lives on the Long Course more than anywhere with a roof.
+    from: Flux
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-nested-chapel
+  name: the Nested Chapel
+  kind: place
+  layer: canon
+  summary: Maestro leads the choir in the Nested Chapel, a chapel built inside shells within shells, and tunes every fork
+    by ear.
+  seen:
+  - line: Maestro leads the choir in the Nested Chapel, a chapel built inside shells within shells, and tunes every fork
+      by ear.
+    from: Maestro
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-old-harbour
+  name: the Old Harbour
+  kind: place
+  layer: canon
+  summary: Ilia Silvergate keeps the sea gate of the Old Harbour, and stands its last watch before dawn, when the ships
+    come in.
+  seen:
+  - line: Ilia Silvergate keeps the sea gate of the Old Harbour, and stands its last watch before dawn, when the ships come
+      in.
+    from: NEEDLE
+  - line: Belthaly Wavewell grew up in the shadow of a dead Ark on the Old Harbour.
+    from: Belthaly
+  - line: Quikoth Ashfield spent a childhood stowing away on freighters on the Old Harbour.
+    from: Quikoth
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-pearl-vault
+  name: the Pearl Vault
+  kind: place
+  layer: canon
+  summary: Reaper opens the vaults nobody else can reach, like the round door high in the wall of the Pearl Vault, by listening
+    to the lock.
+  seen:
+  - line: Reaper opens the vaults nobody else can reach, like the round door high in the wall of the Pearl Vault, by listening
+      to the lock.
+    from: Reaper
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-plating-docks
+  name: the Plating Docks
+  kind: place
+  layer: canon
+  summary: Jugger is a shipwright from the Plating Docks who re-plated a great ship in a dozen different years, and still
+    watches every fight from its bridge.
+  seen:
+  - line: Jugger is a shipwright from the Plating Docks who re-plated a great ship in a dozen different years, and still
+      watches every fight from its bridge.
+    from: Jugger
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-rib-yards
+  name: the Rib Yards
+  kind: place
+  layer: canon
+  summary: Dozer glazes the canopies of great hulls in the Rib Yards, and can sleep stuck to the outside of a pane a hundred
+    feet up.
+  seen:
+  - line: Dozer glazes the canopies of great hulls in the Rib Yards, and can sleep stuck to the outside of a pane a hundred
+      feet up.
+    from: Dozer
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-ribpier
+  name: the Ribpier
+  kind: place
+  layer: canon
+  summary: Zeria Emberwick lives in a den under the Ribpier, beside a collection of single boots, no two a pair.
+  seen:
+  - line: Zeria Emberwick lives in a den under the Ribpier, beside a collection of single boots, no two a pair.
+    from: Spare04
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-roofless-shrine
+  name: the Roofless Shrine
+  kind: place
+  layer: canon
+  summary: Korvane Ashwhistle keeps the Roofless Shrine, whose one rite of the year is to stand out in the first rain.
+  seen:
+  - line: Korvane Ashwhistle keeps the Roofless Shrine, whose one rite of the year is to stand out in the first rain.
+    from: Spare01
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-rustreed-canal
+  name: the Rustreed Canal
+  kind: place
+  layer: canon
+  summary: Tamsin Dusklight waits in the striped reeds of the Rustreed Canal for whoever has a price on their head, ears
+    showing above the reeds.
+  seen:
+  - line: Tamsin Dusklight waits in the striped reeds of the Rustreed Canal for whoever has a price on their head, ears
+      showing above the reeds.
+    from: Spare06
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-silver-lane
+  name: the Silver Lane
+  kind: place
+  layer: canon
+  summary: Quivera Pearlspark trades along the Silver Lane from a cargo quay that never sleeps, and refuses to fly on an
+    empty stomach.
+  seen:
+  - line: Quivera Pearlspark trades along the Silver Lane from a cargo quay that never sleeps, and refuses to fly on an
+      empty stomach.
+    from: OPAL
+  - line: Pekoar Starwright spent a childhood racing skiffs on the Silver Lane.
+    from: Pekoar
+  - line: Pewen Reefwatch learned to fly before they could read on the Silver Lane.
+    from: Pewen
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-terrace-nurseries
+  name: the Terrace Nurseries
+  kind: place
+  layer: canon
+  summary: Fennaro Mossbell was raised among the reef gardeners of the Terrace Nurseries, and still plants the last tray
+    of every day.
+  seen:
+  - line: Fennaro Mossbell was raised among the reef gardeners of the Terrace Nurseries, and still plants the last tray
+      of every day.
+    from: Spare07
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-treaty-bridge
+  name: the Treaty Bridge
+  kind: place
+  layer: canon
+  summary: Scales sat at the Treaty Bridge for every round of talks, and watched two old enemies fly their first patrol
+    side by side.
+  seen:
+  - line: Scales sat at the Treaty Bridge for every round of talks, and watched two old enemies fly their first patrol side
+      by side.
+    from: Scales
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
+- id: place-the-survey-ship-patience
+  name: the survey ship Patience
+  kind: place
+  layer: canon
+  summary: Home of 1 pilots.
+  seen: []
+  sources:
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - cell
