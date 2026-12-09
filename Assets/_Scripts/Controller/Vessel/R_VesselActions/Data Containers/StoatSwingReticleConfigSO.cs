@@ -115,6 +115,19 @@ namespace CosmicShore.ScriptableObjects
                  "between them. 0 = at once.")]
         [SerializeField, Range(0f, 2f)] float pairMergeSeconds = 0.4f;
 
+        [Header("The aim (Yash, 2026-12-09): the wireframe hole before it is placed")]
+        [Tooltip("The unplaced wireframe (the aim's lattice, horizon and path) is drawn at this share of a placed hole's.")]
+        [SerializeField, Range(0.05f, 1f)] float aimAlpha = 0.55f;
+
+        [Tooltip("The aim's path when the hole would NOT catch you (out of reach, or behind): this dim, with no exit arrow.")]
+        [SerializeField, Range(0f, 1f)] float aimFailAlpha = 0.25f;
+
+        [Tooltip("The aim's wireframe horizon is the hole's horizon times this, so it reads at range.")]
+        [SerializeField, Range(1f, 12f)] float aimHorizonScale = 3f;
+
+        public float AimAlpha => Mathf.Clamp(aimAlpha, 0.05f, 1f);
+        public float AimFailAlpha => Mathf.Clamp01(aimFailAlpha);
+        public float AimHorizonScale => Mathf.Clamp(aimHorizonScale, 1f, 12f);
         public Material Material => material;
         public float Glow => Mathf.Clamp01(glow);
         public float ShowWithinReach => Mathf.Clamp(showWithinReach, 1f, 4f);

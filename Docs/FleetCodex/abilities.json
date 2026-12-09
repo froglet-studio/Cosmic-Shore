@@ -623,10 +623,10 @@
   },
   "Space": {
    "ability": "Catch Orbit",
-   "does": "One trigger lays one black hole close by on that side: fly past it and it swings you round toward it, as far as your stick asks, then lets you go on that heading with the swing's speed. Both triggers together lay two holes ahead, one each side: fly between them and they slingshot you straight forward, faster the cleaner your line through the middle; squeeze one harder to bend the pass its way. A faint wireframe reticle, seen only by you, draws the path the swing will fly and its exit.",
-   "trigger": "LT or RT for a turn; both together for the forward slingshot; release mid-swing to leave at once",
-   "scales": "More Space starts the swing from further out.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md section 1b (lone turn, paired warp, the swing reticle)"
+   "does": "Move the hole reticle with the right stick and place a black hole there with RT: fly past it and it swings you round toward it, then lets you go on that heading with the swing's speed. A tap is a half turn; hold and squeeze for more. Place a second hole on the other side while the first is up and a pass between them slingshots you straight forward. The left stick alone flies.",
+   "trigger": "Right stick aims, RT places; hold RT to pick the angle, release mid-swing to leave at once",
+   "scales": "More Space starts the swing from further out and lets the reticle reach further.",
+   "source": "Docs/Stoat/CONTROLS_PLAN.md; Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md section 1 (the placed hole)"
   },
   "Time": {
    "ability": "Timed Slingshot",

@@ -731,7 +731,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6417075533431866457}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 95baa921cf22958449a3143749d5e0e3, type: 3}
+  m_Script: {fileID: 11500000, guid: 56e62e87a26d4cdfa61577cc8346fdef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   toggleManualThrottle: 0
@@ -972,9 +972,6 @@ MonoBehaviour:
   _inputEventShipActions: []
   _resourceEventClassActions: []
   _touchActionOverrides:
-  - InputEvent: 2
-    ShipActions:
-    - {fileID: 11400000, guid: 5c382e0def5b45d7b1230d75e8be082b, type: 2}
   - InputEvent: 1
     ShipActions:
     - {fileID: 11400000, guid: 012d65baf31c49c496d38975eba8c0be, type: 2}
@@ -982,9 +979,6 @@ MonoBehaviour:
     ShipActions:
     - {fileID: 11400000, guid: 9b50ea11259b4b1aa750eea7f1d7f781, type: 2}
   _gamepadActionOverrides:
-  - InputEvent: 2
-    ShipActions:
-    - {fileID: 11400000, guid: 5c382e0def5b45d7b1230d75e8be082b, type: 2}
   - InputEvent: 1
     ShipActions:
     - {fileID: 11400000, guid: 012d65baf31c49c496d38975eba8c0be, type: 2}
