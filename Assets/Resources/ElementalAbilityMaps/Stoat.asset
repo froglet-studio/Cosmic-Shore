@@ -16,8 +16,10 @@ MonoBehaviour:
   entries:
   - Element: 3
     AbilityLabel: Catch Orbit
-    AbilityDescription: 'Triggers: LT on the left, RT on the right. A press lays a small black hole
-      ahead of you on the pressed side. Fly past beside it and it SWINGS you round toward
+    AbilityDescription: 'Triggers: LT on the left, RT on the right. One trigger lays one black hole
+      close by on the pressed side, for a turn; both within 0.1 s lay two holes ahead, one each
+      side, and a pass between them slingshots you straight forward (the harder squeeze bends
+      it its way). Only you see the swing reticle, the path the swing will fly. Fly past beside it and it SWINGS you round toward
       itself until you have turned the angle your stick asks - toward the hole the most,
       away from it the least, at rest the middle - then lets you go on that heading,
       keeping the swing''s speed. Let go of the trigger mid-swing
@@ -38,16 +40,18 @@ MonoBehaviour:
     AbilityDescription: 'Passive speed. While your swing''s black hole is up your flight clock warps and you
       fly faster: half of it from the press, all of it and 15% more while the swing turns you,
       and the swing''s warp kept as momentum after it lets you go, fading over 6 s. Time is
-      rate - one dial, the Stoat''s warp: x2.7 at rest -> x5.6 at level 10 (StoatDipoleConfigSO.boost
-      x StoatSlingConfigSO.catchWarpShare).'
+      rate - one dial, the Stoat''s warp: x2.7 at rest -> x3.4 at level 10, before the swing''s
+      15% (1 + (StoatDipoleConfigSO.boost - 1) x StoatSlingConfigSO.catchWarpShare).'
     Input: 0
     UnlockLevel: 5
     RelockBelowLevel: 4
     LatchPolicy: 0
-    UpgradeLabel: 
-    UpgradeDescription: 'Open: Foresight (the rivals'' predicted paths, drawn with the old field pathfinder)
-      was deleted on 2026-11-21 with that pathfinder, and the Stoat draws nothing since 2026-11-22.
-      Time 5 has no upgrade until one is designed.'
+    UpgradeLabel: Chain
+    UpgradeDescription: 'Link your swings. A swing that catches you while the last one''s speed
+      is still fading gives you that speed back, and holds it until it lets you go;
+      you leave at the faster of the two. It never adds up: a run of linked swings
+      is never faster than the fastest one swing in it, so a pair''s forward slingshot
+      carries through the single swings after it (StoatSlingConfigSO.timeUpgradeChains).'
   - Element: 1
     AbilityLabel: Ripple
     AbilityDescription: 'Passive, anti-vessel and anti-creature. Every black hole of yours that collapses - a
@@ -68,11 +72,13 @@ MonoBehaviour:
       - a rival''s level becomes yours. Gated on IsUpgradeActive(Charge), replicated, so
       every peer moves the same petals (StoatRippleConfigSO.siphonOnChargeUpgrade).'
   - Element: 2
-    AbilityLabel: Heavy Launch
-    AbilityDescription: 'Passive. Mass powers a second push as the swing lets you go - one dial, read live:
-      x1 at rest -> x2.5 at level 10 (StoatSlingConfigSO.launchPower). The push ships OFF
-      (swingKickShare 0, 2026-11-19: one slingshot, the swing''s own speed-up), so only
-      Armoured Wake acts until it is turned back on.'
+    AbilityLabel: Heavy Hole
+    AbilityDescription: 'Passive. Mass is the weight of your swing''s black hole: it pulls prisms
+      harder and from further out, and swallows more of them - x1 at rest -> x3 at
+      level 10, read when you lay it (StoatSlingConfigSO.holePull). It never pulls a
+      vessel and never changes your swing. Mass also powers a second push as the swing
+      lets you go (x1 -> x2.5, StoatSlingConfigSO.launchPower), which ships off
+      (swingKickShare 0).'
     Input: 0
     UnlockLevel: 5
     RelockBelowLevel: 4

@@ -182,6 +182,25 @@ namespace CosmicShore.Gameplay
             return value;
         }
 
+        /// <summary>
+        /// What the OWNER of this vessel gets from <see cref="EvaluateLive"/>, as closely as this machine can know:
+        /// the live value on the owner and offline (unchanged, continuous), the owner's published level on a
+        /// remote copy. Use it where the pilot's own continuous tuning must stay as it is and the other machines
+        /// must follow it (the Swordfish's blade length and swing recovery).
+        ///
+        /// <para>It differs from <see cref="EvaluateReplicated"/>, which puts every machine, the owner included,
+        /// on whole petals and reads a deficit as level 0. A remote copy here is still on whole petals above
+        /// zero, and follows the owner's base level below it.</para>
+        /// </summary>
+        public float EvaluateAsOwner(IVesselStatus status)
+        {
+            if (!Enabled) return Value;
+            var abilities = status?.ElementalAbilityHandler;
+            return abilities && abilities.IsRemoteCopy
+                ? EvaluateAtNormalizedLevel(abilities.RemoteOwnerLevel(element))
+                : EvaluateLive(status);
+        }
+
         public IVessel Vessel
         {
             set

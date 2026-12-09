@@ -1,0 +1,221 @@
+# The Froglet Atlas: every view of the studio, one zoom
+
+Garrett, 2026-12-05: "We have a loop atlas now, but I want to be able to slice through the project from more
+perspectives than gameplay loops ... a contributor atlas that can show who did what ... a time atlas that can show how
+much effort has been put into each aspect ... consider all the different ways that we could navigate the project using
+the semantic zooming fractal approach ... access anything and everything Froglet Games in one interface that can
+switch between many different views ... powerful and expressive enough that we can develop from this tool."
+
+The Loop Atlas map (https://claude.ai/artifact/8XkvFKuTFeEpRoLfp8QQpw) becomes the **Froglet Atlas**: one page, many
+**views**, one navigation. Each view is a tree you zoom into (the Code Atlas's semantic zoom, `CODE.md`); every node
+has a canonical id, so the same thing appears in many views and you can jump from one view to the same node in
+another. **Lenses** colour and size any view by a number someone measured (effort, commits, owners, events fired,
+open risks), so "who did what" and "how much time went where" can be asked of loops, code, vessels or docs alike.
+
+This file is the **contract** every view generator keeps, including the ones other sessions write (contributors and
+time from git; Notion and instrumentation). `views.schema.json` beside it is the machine form; `froglet_atlas
+check` enforces it.
+
+## 1. The pieces
+
+| Piece | What it is | Where |
+| --- | --- | --- |
+| **Record** | One node: a thing in the studio (a loop, a file, a vessel, a person, a doc, a decision, an event, a week). | inside a view |
+| **View** | A tree of records under one root, plus how to draw it (kinds, colours, default lens). | `views-out/<view>/view.json` (+ `records.json` or shards) |
+| **Generator** | Python that builds one view from the repo (or from a committed snapshot). | `Tools/Build/froglet_atlas/views/<view>.py` |
+| **Snapshot** | Data that cannot be read from the repo at build time (Notion, analytics exports), committed as JSON. | `Docs/LoopAtlas/views-in/<source>/` |
+| **Lens** | Numbers (or per-person numbers) keyed by canonical id, rolled up any tree. | `views-out/lenses/<lens>.json` |
+| **Index** | Every view, every lens, and `xref` (id -> the views that hold it), written by the build. | `views-out/atlas.json` |
+
+`python3 Tools/Build/froglet_atlas build` runs every generator, validates, and writes `Docs/LoopAtlas/views-out/`
+(ignored by git, like `code-out/`). `build --html DIR` also writes the page (`page/froglet.template.html`) and
+everything it loads, ready to publish. `check` validates without writing. `list` prints the views and lenses.
+
+## 2. Canonical ids
+
+An id says what a thing **is**, not where it sits, so two views that show the same thing use the same id. The prefix
+is the kind of thing. Ids are case-sensitive, never reused, and contain no whitespace at either end.
+
+| Prefix | Thing | Example | Owner (who mints them) |
+| --- | --- | --- | --- |
+| `L:` | a loop of the Loop Atlas (`L:<loop id>`), a vessel (`L:vessel/<V>`), a verb (`L:verb/<V>/<Element>`) | `L:arc.activation`, `L:vessel/Squirrel` | loops view / Code Atlas |
+| `d:` `f:` `t:` `m:` `n:` `o:` `v:` `s:` `img:` | Code Atlas nodes: folder, file, type, member, namespace, Unity object, serialized value, doc section, picture | `f:Docs/ACTIVATION.md`, `t:CosmicShore.Game.VesselStatus` | code view (`code_atlas.py`) |
+| `V:` | a vessel class | `V:Squirrel` (equivalent to `L:vessel/Squirrel`) | fleet view |
+| `A:` | a vessel's ability for one element | `A:Squirrel/Time` (equivalent to `L:verb/Squirrel/Time`) | fleet view |
+| `E:` | an element | `E:Time`, `E:Charge`, `E:Mass`, `E:Space`, `E:Omni` | fleet view |
+| `G:` | a game card (arcade, arena, party) by its asset name without `ArcadeGame` | `G:Regatta` | games view |
+| `GM:` | a `GameModes` enum member | `GM:Regatta` | games view |
+| `pilot:` | a pilot callsign | `pilot:Sight` | fleet view |
+| `P:` | a person (the name in `Docs/TEAM.json`, or the git author name when not there) | `P:Garrett` | people view (contributors thread) |
+| `lane:` | a swim lane (`lanes.json` key, vessel or game name lowercased) | `lane:ecology`, `lane:squirrel` | team view |
+| `area:` | an owned area in `Docs/TEAM.json` `owners` (slug of its name) | `area:activation-onboarding-ftue-the-first-run-flow` | team view |
+| `skill:` | a Claude skill in `.claude/skills/` | `skill:loop-atlas` | tools view |
+| `tool:` | a build tool, `Tools/Build/<name>` without extension | `tool:loop_atlas` | tools view |
+| `wf:` | a CI workflow file name | `wf:loop-atlas-check.yml` | tools view |
+| `asm:` | an assembly definition | `asm:CosmicShore.Game` | systems view |
+| `sys:` | an architecture system (a `Docs/claude/` topic or a key system) | `sys:soap` | systems view |
+| `rule:` | a LOCKED rule or a decision with its date | `rule:pvp-is-petals-only` | decisions view |
+| `dec:` | a recorded decision or ledger move | `dec:ledger/2026-11-20T…` | decisions view |
+| `stage:` `blocker:` | a launch stage, a launch blocker | `stage:beta-1` | launch view |
+| `risk:` | a risk or open problem (trunk incident, verification gap, drift) | `risk:verify/<slug>` | risks view |
+| `persona:` | a player persona (`personas/journeys.yaml` id) | `persona:lena` | players view |
+| `ev:` | an analytics event name | `ev:combo_completed` | instrumentation thread (the loops' `measure.event` too) |
+| `metric:` | a measured KPI or dashboard number | `metric:d1_retention` | instrumentation thread |
+| `notion:` | a Notion page or database row (`notion:<uuid without dashes>`) | `notion:1f2e…` | Notion thread |
+| `day:` `week:` `month:` | a span of time (`week:2026-W48`, ISO dates) | `month:2026-11` | time view (time thread) |
+| `commit:` `pr:` | a commit (short sha) or a pull request number | `pr:2272` | people / time views |
+| `bucket:` | a box the page or a generator made to keep a ring readable; never cross-linked | `bucket:fleet/Time` | any view, local |
+
+A generator that needs a new kind of thing adds a prefix here in the same PR. A view may hold ids it does not own
+(the fleet view places `f:` files under a vessel); it then writes only `p`/`c` for them, never their card, and the page
+takes the card from the owning view (§5).
+
+## 3. A record
+
+A record is the Code Atlas record (`CODE.md`, "The data model") with a few more fields. Every field is optional
+except `k` and `n`. Short keys keep big views small; generators write them through `View.add()`.
+
+| Key | Type | Meaning |
+| --- | --- | --- |
+| `k` | string | kind (a key of the view's `kinds`, e.g. `vessel`, `person`, `doc`, `week`) |
+| `n` | string | the name the page shows |
+| `p` | id | parent **in this view** (the root has none) |
+| `c` | [id] | ordered children **in this view**; each must be a record of this view |
+| `r` | {rel: [id]} | relations to any id in **any** view, by relation name (§4). The page shows each as a box of equivalent nodes |
+| `x` | [id] | other ids for the **same** thing (`V:Squirrel` <-> `L:vessel/Squirrel`); the page merges their cards and lenses |
+| `d` | string | what it is or does, in plain words (a card's first lines; markdown-lite: `**bold**`, `` `code` ``) |
+| `f` | [[label, value]] | facts, shown as `label = value` rows, most important first (the Code Atlas `f` rows also carry a 3rd item: a referenced id) |
+| `m` | {name: number} | measures on this node (lines, commits, hours, events, players); any `m` key can be used as a lens without a lens file |
+| `ly` | `now`/`plan`/`prop`/`x` | the layer it lives on (Loop Atlas meaning; `x` = Proposed only). Absent = Current |
+| `st` | string | a status word (`built`, `part`, `dark`, `open`, `done`, `blocked`, `red`, `green`, ...) coloured by the view's `status` table |
+| `who` | [id] | the people (`P:`) responsible, newest or most first |
+| `t` | [start, end] | ISO dates (`YYYY-MM-DD` or full timestamps) the node spans; a point in time is `[at, at]` |
+| `tg` | [string] | tags, for the find box and filters |
+| `w` | number | layout weight (default: the square root of its descendant count, at least 1) |
+| `path` | string | a repo path (opened as the Code Atlas node `f:`/`d:` of that path) |
+| `url` | string | an outside link (Notion, GitHub, a dashboard, an artifact); shown as a link on the card |
+| `im` | [int] | picture indexes into the Code Atlas thumbnail sheets |
+| `src` | string | where the record's facts came from (a repo path with `#section`, or `snapshot:<file>`) |
+| `body` | string | long text (a decision's words, a doc section, a Notion page's opening); shown as the "Read" leaf |
+
+## 4. Relations
+
+`r` names a relation; the page shows a box per relation, labelled by the view's `rels` table or by the names below.
+Generators write both ends when both are theirs; the build writes the reverse end of every relation into the target's
+view when that view knows the reverse name (`views.schema.json` `$defs.reverse`). Common names:
+
+| Relation | Reverse | Meaning |
+| --- | --- | --- |
+| `code` | `loops` | the code that implements a thing (Code Atlas meaning) |
+| `docs` | `about` | documents about it |
+| `owner` | `owns` | the person or area that owns it |
+| `by` | `did` | the people who made it (commits, sign-offs, decisions) |
+| `in` | `holds` | the place, game or group it belongs to (when it is not its tree parent) |
+| `uses` | `usedBy` | depends on |
+| `feeds` | `fedBy` | sends players or value to |
+| `measures` | `measuredBy` | an event or metric that counts it |
+| `decides` | `decidedBy` | a rule or decision that settles it |
+| `risks` | `riskTo` | an open problem it carries |
+| `when` | `during` | the time spans it happened in |
+| `same` | `same` | weaker than `x`: closely matching things in another source (a Notion page about a loop) |
+
+## 5. How the page puts it together
+
+- **Switching views** keeps you on the same thing when it can: the node you are on, or the nearest node above it,
+  is looked up in `xref` (and through `x`); if the new view holds it, the camera flies to it there.
+- **"Also in"**: every card lists the other views holding the node, one tap each.
+- **Relations are zoomable**, as in the Code Atlas: a relation box holds the related nodes themselves. A related id
+  that belongs to another view is drawn with that view's record (loaded on demand), so a vessel's Code box in the
+  fleet view zooms straight into the code, and a person's Did box zooms into the loops they built.
+- **Lenses**: the lens picker colours every circle by a lens value, rolled up over the tree (`sum` of children when the
+  node has none of its own), and optionally sizes circles by it. A lens keyed by `f:`/`d:` paths also reaches every
+  node with a `path` or a `code` relation, so an effort lens made from git reaches loops, vessels and docs.
+- **Layers**: Current / Planned / Proposed filters dim records whose `ly` is not on the chosen layer.
+- **Time**: records with `t` can be filtered to a date window (the time slider) and laid out on a time axis.
+- **Find**: one box over every loaded view's names, tags and ids.
+
+## 6. A view
+
+`views-out/<view>/view.json`:
+
+```json
+{
+  "schema": 1,
+  "id": "fleet",
+  "name": "Fleet",
+  "blurb": "Every vessel: its four elements, abilities, games, pilots and genes.",
+  "root": "fleet",
+  "order": 30,
+  "kinds": {"vessel": {"label": "Vessel", "color": "#4fc1c6"}, "ability": {"label": "Ability"}},
+  "status": {"built": "#5bd38a", "part": "#f7c948", "dark": "#e8452c"},
+  "rels": {"code": "Code", "games": "Games"},
+  "lens": "lines",
+  "records": "records.json",
+  "count": 412,
+  "built": "2026-12-05T15:00:00Z",
+  "src": ["Docs/FleetCodex/abilities.json", "Docs/LoopAtlas/model/fleet/"]
+}
+```
+
+`records` is either a file with one object `{id: record}` (any view under ~20 MB) or `{"shards": N, "file":
+"shards/{n}.json.txt", "hash": "fnv1a32"}` (records grouped by `fnv1a(id) % N`, each shard base64 gzip, as the Code
+Atlas does; claude.ai serves no `.gz`). The code view is the Code Atlas build itself: its `view.json` points at
+`code/` (the files the map already publishes).
+
+## 7. A lens
+
+`views-out/lenses/<lens>.json`:
+
+```json
+{
+  "schema": 1,
+  "id": "effort-hours",
+  "name": "Effort (hours)",
+  "unit": "h",
+  "kind": "number",
+  "rollup": "sum",
+  "scale": "sqrt",
+  "values": {"f:Docs/ACTIVATION.md": 12.5, "d:Assets/_Scripts/Controller/Vessel": 410},
+  "by": {"f:Docs/ACTIVATION.md": {"P:Shombith": 9.0, "P:Caleb": 3.5}},
+  "src": "git log, Tools/Build/froglet_atlas/views/time.py",
+  "built": "2026-12-05T15:00:00Z"
+}
+```
+
+`kind` is `number`, `date` (an ISO date per id; colours from old to new) or `category` (a string per id). `rollup` is
+`sum`, `max`, `min`, `mean`, `latest` or `none`. `by` is optional: a per-person split the page shows as a stacked bar on
+the card and as the "colour by person" mode. A lens value on an id with `x` equivalents is shared with them.
+
+## 8. Adding a view (for the sessions feeding the atlas)
+
+1. Write `Tools/Build/froglet_atlas/views/<view>.py` with `def build(ctx) -> froglet_atlas.View`. `ctx.repo` is the
+   repo root, `ctx.model` the Loop Atlas `model.json`, `ctx.code_index()` the Code Atlas index when built,
+   `ctx.snapshot(<source>)` reads `Docs/LoopAtlas/views-in/<source>/`, `ctx.git(...)` runs git. Return records and
+   lenses; never write files yourself.
+2. Data from outside the repo (Notion, UGS analytics) goes into `Docs/LoopAtlas/views-in/<source>/` as JSON with a
+   `README.md` saying how it was fetched and when. The generator reads only the snapshot, so the build runs offline
+   and in CI. Never commit secrets, tokens or personal data beyond names already in `Docs/TEAM.json`.
+3. Reuse ids from §2 so your nodes link up; mint new prefixes in §2 in the same PR.
+4. `python3 Tools/Build/froglet_atlas check` must pass; `build --html /tmp/fa` and open `/tmp/fa/index.html` to see it.
+5. Add your view to the table in §9.
+
+## 9. The views
+
+| View | Root | What you zoom through | Generator | Status |
+| --- | --- | --- | --- | --- |
+| Loops | `L:era` | The Loop Atlas: era > arcs > sessions > rounds > roles > combos > verbs > pulses, three layers | `loops.py` | built |
+| Code | `code` | The Code Atlas: the whole repo down to every serialized value | `code.py` (wraps `code_atlas.py`) | built |
+| Fleet | `fleet` | Elements > vessels > abilities, L5 upgrades, games, pilots, AI genes, code | `fleet.py` | built |
+| Games | `games` | Arcade by element, Arena, Party, Voyages > each card > its intensities, vessels, scenes | `games.py` | built |
+| Systems | `systems` | Architecture: assemblies, namespaces, key systems, the topic docs that explain them | `systems.py` | built |
+| Docs | `docs` | Every doc by topic > sections, with owners, freshness and the loops and code they describe | `docs.py` | built |
+| Team | `team` | People > owned areas, swim lanes, hand-offs, approvals | `team.py` | built |
+| Decisions | `decisions` | LOCKED rules and dated decisions by person and area; the atlas ledger | `decisions.py` | built |
+| Launch | `launch` | Stages, gates, platforms, blockers | `launch.py` | built |
+| Players | `players` | Personas > their journeys through the loops (now vs proposed), the economy sim | `players.py` | built |
+| Tools | `tools` | Skills, build tools, CI workflows, artifacts the studio runs on | `tools.py` | built |
+| Risks | `risks` | Open problems: verification gaps, trunk incidents, drift, holes, proposals waiting | `risks.py` | built |
+| People | `people` | Contributors > where their hours went (kinds, lanes, loops, folders), year by year, PRs, reviews given | `people.py` (from `history_atlas.py`, `HISTORY.md`) | built |
+| Time | `time` | Years > months > weeks > days > commits; effort by kind, lane, loop and area through the years | `time.py` (from `history_atlas.py`, `HISTORY.md`) | built |
+| Notion | `notion` | The Notion workspace by breadcrumb > pages and trackers, each linked (`same`) to the loops, vessels and modes it is about; lenses: pages about a thing, latest edit, page age, tracker rows per person and month | `notion.py` + `views-in/notion/` (`fetch_notion.py`) | built |
+| Instrumentation | `data` | Event families > events (sent, or proposed by a loop's `measure`), KPIs, blind spots (Current loops nothing measures); `measures` links to loops; live lenses by mode, vessel and loop | `data.py` + `instrumentation.yaml` + `views-in/analytics/` (`fetch_analytics.py`) | built; live numbers wait on a key |

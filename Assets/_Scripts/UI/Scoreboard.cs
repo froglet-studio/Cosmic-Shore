@@ -10,7 +10,6 @@ using CosmicShore.Soap;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
-using Reflex.Attributes;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -32,8 +31,7 @@ namespace CosmicShore.UI
 
         [Header("Data")]
         [SerializeField] protected GameDataSO gameData;
-        [Tooltip("Shuffle (Maelstrom meta) data - source of the per-domain placement crystals when " +
-                 "IsMaelstromMode. Leave null for non-tournament scenes; the reward then stays the flat winner reward.")]
+        [Tooltip("Shuffle (Maelstrom meta) data, read when IsMaelstromMode. Leave null for non-tournament scenes.")]
         [SerializeField] protected MaelstromDataSO tournamentData;
         [SerializeField] private ScriptableEventNoParam OnResetForReplay;
 
@@ -72,8 +70,6 @@ namespace CosmicShore.UI
         [SerializeField] private string teamWonNoScoreLine = "Won";
         [Tooltip("Any other team's line when its members share one score. {score} is that score.")]
         [SerializeField] private string teamLine = "{score}";
-        [Tooltip("What the local pilot earned and the wallet counting up. Empty: no strip.")]
-        [SerializeField] private ScoreboardRewardStrip rewardStrip;
 
         [Header("Team Versus (Rev 23 D)")]
         [Tooltip("Two teams face to face, shown instead of the ladder for a two-team match (ScoreboardLadder.BuildVersus). " +
@@ -81,12 +77,6 @@ namespace CosmicShore.UI
         [SerializeField] private ScoreboardVersusView versusView;
         [Tooltip("A team's row in the versus layout - half the ladder's width, the counts under the name.")]
         [SerializeField] private PlayerScoreCard versusRowPrefab;
-
-        [Header("Crystal Rewards")]
-        [Tooltip("Crystals by finishing place, best first: index 0 = 1st, index 1 = 2nd, and so on. " +
-                 "Places past the end of the list earn 0, and LAST place always earns 0 regardless " +
-                 "of the list. Applies to every mode, tournament included.")]
-        [SerializeField] protected List<int> placementCrystalRewards = new() { 200, 50, 0 };
 
         [Header("Play Again")]
         [Tooltip("Play Again button - host only in multiplayer. Hidden for non-host clients; the host's Play Again forces everyone to replay.")]
@@ -114,11 +104,14 @@ namespace CosmicShore.UI
         [SerializeField] private ScriptableEventNoParam onClickToMainMenu;
 
         [Header("Maelstrom")]
-        [Tooltip("Continue button - HOST ONLY, shown after EVERY tournament game (incl. the last). " +
-                 "Mid-lineup it advances the party to the next game; on the last game it loads the " +
-                 "Maelstrom results screen. Wire its onClick to OnContinueButtonPressed(). " +
-                 "Leave unassigned in non-tournament scenes.")]
+        [Tooltip("Continue button, shown after EVERY tournament game (incl. the last). For the HOST it advances " +
+                 "the party (mid-lineup to the hub, on the last game to the Maelstrom results screen). For a GUEST " +
+                 "it reads Next and is a vote: the host's button counts who is ready to move on. Wire its onClick " +
+                 "to OnContinueButtonPressed(). Leave unassigned in non-tournament scenes.")]
         [SerializeField] private GameObject continueButton;
+
+        [Tooltip("Optional. The Continue button's label. Left empty, the first text under the button is used.")]
+        [SerializeField] private TMP_Text continueLabel;
 
         [Header("End-screen safety net")]
         [Tooltip("Seconds after the winner is known within which the end screen must have been raised (the reveal holds " +
@@ -162,6 +155,14 @@ namespace CosmicShore.UI
         [SerializeField] private string hostTallyLine = "Play again ({votes}/{pilots})";
         [Tooltip("A guest's button once anyone votes, before they vote. {votes} voted of {pilots}.")]
         [SerializeField] private string guestTallyLine = "Rematch? ({votes}/{pilots})";
+        [Tooltip("Maelstrom: the host's Continue button.")]
+        [SerializeField] private string continueHostLine = "Continue";
+        [Tooltip("Maelstrom: a guest's Next button (a vote to move on; the host advances the party).")]
+        [SerializeField] private string nextGuestLine = "Next";
+        [Tooltip("Maelstrom: a guest's Next button once their vote is in.")]
+        [SerializeField] private string nextSentLine = "Ready for next";
+        [Tooltip("Maelstrom: the host's Continue button once any guest has pressed Next. {votes} of {pilots}.")]
+        [SerializeField] private string continueTallyLine = "Continue ({votes}/{pilots} ready)";
 
         #endregion
 
@@ -175,8 +176,7 @@ namespace CosmicShore.UI
         private readonly List<ScoreboardTeamHeader> _spawnedHeaders = new();
 
         // Mode rule's team-total domain placement for the game just shown (index 0 = 1st);
-        // null outside tournament mode. Computed once per ShowScoreboard, consumed by the
-        // shuffle crystal badge + wallet award so they match the standings fold exactly.
+        // null when the mode has no rule. Computed once per ShowScoreboard, read by PlacementOrder.
         private List<Domains> _shufflePlacement;
 
         #endregion
@@ -297,11 +297,6 @@ namespace CosmicShore.UI
             var resetEvent = OnResetForReplay ?? gameData?.OnResetForReplay;
             if (resetEvent != null) resetEvent.OnRaised += HideScoreboard;
 
-            // A new turn (or an in-place replay) is a new game for the award latch below.
-            if (gameData?.OnMiniGameTurnStarted != null)
-                gameData.OnMiniGameTurnStarted.OnRaised += ClearCrystalAwardLatch;
-            if (resetEvent != null) resetEvent.OnRaised += ClearCrystalAwardLatch;
-
             // Hide the host nav buttons the moment the main-menu transition is
             // committed (the event only fires after PauseMenu's host guard), so the
             // host can't spam Main Menu / Play Again while the scene unloads.
@@ -319,10 +314,6 @@ namespace CosmicShore.UI
 
             var resetEvent = OnResetForReplay ?? gameData?.OnResetForReplay;
             if (resetEvent != null) resetEvent.OnRaised -= HideScoreboard;
-
-            if (gameData?.OnMiniGameTurnStarted != null)
-                gameData.OnMiniGameTurnStarted.OnRaised -= ClearCrystalAwardLatch;
-            if (resetEvent != null) resetEvent.OnRaised -= ClearCrystalAwardLatch;
 
             if (onClickToMainMenu != null) onClickToMainMenu.OnRaised -= HideHostNavButtons;
         }
@@ -374,9 +365,8 @@ namespace CosmicShore.UI
             // when a population step throws — otherwise the player has no way back to the menu.
             try
             {
-                // Crystal payouts are placement-based in EVERY mode now, so resolve the team-total
-                // domain order whenever a rule exists - not only in tournament. Without a rule,
-                // CrystalsForPlacement falls back to the rank order already present in Results.
+                // The team-total domain order whenever a rule exists (the breath's "after a win" reads it);
+                // without a rule, PlacementOrder falls back to the rank order already present in Results.
                 _shufflePlacement = gameData.ScoringRule != null
                     ? gameData.ScoringRule.ResolvePlacementOrder(gameData)
                     : null;
@@ -447,15 +437,20 @@ namespace CosmicShore.UI
             // that ever let a client out was the FINAL summary. So a client who wanted to stop was
             // held until the host finished the entire race-to-N, or killed the application. A
             // tournament nobody can leave is not a tournament anybody should have to finish.
+            //
+            // A client also gets NEXT (Shombith, 2026-12-08: "there should be a next button there for
+            // clients as well not just the leave button"). The party still moves on the host's press,
+            // so a guest's Next is a vote the host's Continue counts - the rematch vote's mechanism.
             if (gameData != null && gameData.IsMaelstromMode)
             {
-                bool isHost = !isClient;
-                if (continueButton)   continueButton.SetActive(isHost);
+                _nextVoteCast = false;
+                if (continueButton)   continueButton.SetActive(true);
+                SetContinueLabel(isClient ? nextGuestLine : continueHostLine);
                 if (playAgainButton)  playAgainButton.SetActive(false);
                 if (mainMenuButton)   mainMenuButton.SetActive(false);
                 if (leaveLobbyButton) leaveLobbyButton.SetActive(isClient);
                 StopRematchVoteRoster();
-                ScoreboardBreath.Ensure(playAgainButton)?.Hide();
+                ScoreboardBreath.Ensure(playAgainButton, playAgainLabel)?.Hide();
                 return;   // no rematch vote mid-tournament: the next game is the lineup's, not a replay
             }
 
@@ -475,7 +470,7 @@ namespace CosmicShore.UI
             StartRematchVoteRoster();
 
             // The breath (P5): one offered next step beside Play again, for whoever decides where the party goes.
-            var breath = ScoreboardBreath.Ensure(playAgainButton);
+            var breath = ScoreboardBreath.Ensure(playAgainButton, playAgainLabel);
             if (breath)
             {
                 if (isClient) breath.Hide();
@@ -528,7 +523,6 @@ namespace CosmicShore.UI
             StopRematchVoteRoster();
             if (scoreboardPanel) scoreboardPanel.gameObject.SetActive(false);
             if (endGameObject) endGameObject.SetActive(false);
-            if (rewardStrip) rewardStrip.Hide();
             ClearPlayerCards();
         }
 
@@ -848,16 +842,8 @@ namespace CosmicShore.UI
                 if (!string.IsNullOrEmpty(secondary))
                     card.ShowSecondaryStat(secondary);
 
-                // Reward badge: shuffle = this card's DOMAIN per-game {2,1,0}; else winner-only flat.
-                int reward = CardCrystalReward(stats.Domain, stats.Name, winnerName);
-                if (reward > 0)
-                    card.ShowCrystalReward(reward);
-
                 _spawnedCards.Add(card);
             }
-
-            // The scoreboard is the single crystal-award path (local player only).
-            AwardCrystalsToLocalPlayer(winnerName);
         }
 
         /// <summary>
@@ -887,7 +873,6 @@ namespace CosmicShore.UI
             if (versus != null)
             {
                 PopulateVersus(results, versus, winnerName);
-                AwardCrystalsToLocalPlayer(winnerName);
                 return;
             }
 
@@ -910,7 +895,6 @@ namespace CosmicShore.UI
                          entry.ShowsScore || !teamHeaderPrefab, stagger++, winnerName);
             }
 
-            AwardCrystalsToLocalPlayer(winnerName);
         }
 
         void PopulateVersus(List<ScoreResult> results, ScoreboardLadder.Side[] sides, string winnerName)
@@ -943,10 +927,6 @@ namespace CosmicShore.UI
 
             if (!string.IsNullOrEmpty(r.Secondary))
                 card.ShowSecondaryStat(r.Secondary);
-
-            int reward = CardCrystalReward(r.Domain, r.Name, winnerName);
-            if (reward > 0)
-                card.ShowCrystalReward(reward);
 
             _spawnedCards.Add(card);
         }
@@ -989,82 +969,6 @@ namespace CosmicShore.UI
             }
         }
 
-        // Static: the wallet is one per player, so the latch is one per process. An instance field let
-        // a second live Scoreboard (a duplicate in the scene, or a stale one surviving Play/Stop/Play)
-        // pay the same game again 2-27 ms later (crystals_earned near-duplicates, 2026-10-16..19).
-        static bool _crystalsAwardedThisGame;
-
-        void ClearCrystalAwardLatch() => _crystalsAwardedThisGame = false;
-
-        /// <summary>
-        /// The single crystal-award path (the Scoreboard is the only writer of the wallet). The
-        /// local player earns their DOMAIN's placement crystals from
-        /// <see cref="placementCrystalRewards"/> - the same table in every mode, tournament
-        /// included - credited on every peer for its own local human, once per game.
-        /// </summary>
-        void AwardCrystalsToLocalPlayer(string winnerName)
-        {
-            // Once per game, whatever raises the end screen. ShowScoreboard has no latch of its
-            // own and runs once per OnShowGameEndScreen raise; GameCanvas carried a second
-            // EndGameSequencer, so every match raised it twice and paid the wallet twice.
-            if (_crystalsAwardedThisGame) return;
-
-            var localName = gameData.LocalPlayer?.Name;
-            if (string.IsNullOrEmpty(localName)) return;
-
-            var service = PlayerDataService.Instance;
-            if (service == null) return;
-
-            var localDomain = gameData.LocalRoundStats != null ? gameData.LocalRoundStats.Domain : Domains.Blue;
-            int amount = CrystalsForPlacement(PayDomain(localDomain));
-            string source = gameData.IsMaelstromMode ? "tournament_placement" : "game_placement";
-
-            _crystalsAwardedThisGame = true;
-            if (rewardStrip) rewardStrip.Hide();
-            if (amount <= 0) return;   // e.g. a last-place domain earns nothing this game
-
-            // Wallet write is an external-service boundary: it runs mid-way through building the
-            // end-game screen (before the panel activates), so a service hiccup must degrade to a
-            // lost reward log line - never to a missing scoreboard.
-            try
-            {
-                int newBalance = service.AddCrystals(amount, source);
-                if (rewardStrip) rewardStrip.Show(amount, newBalance - amount, newBalance);
-                CSDebug.LogVerbose(CSLogChannel.ArcadeMatch, $"[Scoreboard] Awarded {amount} crystals to '{localName}' ({source}) - new balance={newBalance}");
-            }
-            catch (System.Exception e)
-            {
-                CSDebug.LogError($"[Scoreboard] Crystal award failed for '{localName}' ({source}, {amount}): {e}");
-            }
-        }
-
-        // The party, for party pay (arc.social hole; RetentionTuningSO.PayPartyByBestPlacing). Injected like the arcade
-        // controllers' copy; absent in a scene with no Reflex scope, where every player is paid by their own domain.
-        [Inject] HostConnectionDataSO _party;
-
-        /// <summary>
-        /// The domain the local player is paid by: their own, or with party pay on, the best-placed domain any member of
-        /// their party flew for in this match (<see cref="RetentionPay.PayDomain"/>). Party members are matched to the
-        /// match's pilots by display name, the name the round stats carry.
-        /// </summary>
-        Domains PayDomain(Domains localDomain)
-        {
-            var tuning = RetentionTuningSO.Load();
-            if (!tuning.PayPartyByBestPlacing || _party == null || _party.PartyMembers == null || _party.PartyMembers.Count < 2)
-                return localDomain;
-            if (gameData.RoundStatsList == null) return localDomain;
-
-            var names = new HashSet<string>();
-            foreach (var m in _party.PartyMembers)
-                if (!string.IsNullOrEmpty(m.DisplayName)) names.Add(m.DisplayName);
-            var partyDomains = new List<Domains>();
-            foreach (var stats in gameData.RoundStatsList)
-                if (stats != null && names.Contains(stats.Name) && !partyDomains.Contains(stats.Domain))
-                    partyDomains.Add(stats.Domain);
-
-            return RetentionPay.PayDomain(localDomain, PlacementOrder(), partyDomains);
-        }
-
         /// <summary>Domains best first: the mode rule's order when it has one, else the rank order of the results.</summary>
         List<Domains> PlacementOrder()
         {
@@ -1074,47 +978,6 @@ namespace CosmicShore.UI
             foreach (var r in gameData.Results)
                 if (!order.Contains(r.Domain)) order.Add(r.Domain);
             return order;
-        }
-
-        /// <summary>
-        /// The "+N crystals" badge amount for one card. Shuffle/tournament: the card's DOMAIN per-game
-        /// placement ({2,1,0}); otherwise the winner-only flat reward (0 for non-winners). 0 = no badge.
-        /// </summary>
-        int CardCrystalReward(Domains domain, string name, string winnerName) =>
-            CrystalsForPlacement(domain);
-
-        /// <summary>
-        /// Crystals earned by a domain, from its finishing place. One table for every mode:
-        /// 1st and 2nd pay out, last place always pays nothing.
-        ///
-        /// Placement comes from the mode rule's team-total order when one exists (the same
-        /// aggregation that decides WinnerDomain), otherwise from the rank order already baked into
-        /// <c>gameData.Results</c>. A domain that never appears earns nothing.
-        /// </summary>
-        int CrystalsForPlacement(Domains domain)
-        {
-            if (placementCrystalRewards == null || placementCrystalRewards.Count == 0) return 0;
-
-            var order = _shufflePlacement;
-            if (order == null || order.Count == 0)
-            {
-                // Rank-derived fallback: Results are already sorted best-first by the mode.
-                if (gameData.Results == null || gameData.Results.Count == 0) return 0;
-                order = new List<Domains>();
-                foreach (var r in gameData.Results)
-                    if (!order.Contains(r.Domain)) order.Add(r.Domain);
-            }
-
-            int index = order.IndexOf(domain);
-            if (index < 0) return 0;
-
-            // Last place earns nothing even if the table would pay it - with two domains that makes
-            // the runner-up a loser, not a silver medallist, which is the intended read.
-            if (order.Count > 1 && index == order.Count - 1) return 0;
-
-            return index < placementCrystalRewards.Count
-                ? Mathf.Max(0, placementCrystalRewards[index])
-                : 0;
         }
 
         // Single source of truth for domain color: the same ColorSet the vessels and
@@ -1233,7 +1096,7 @@ namespace CosmicShore.UI
             var nm = NetworkManager.Singleton;
             if (nm != null && !nm.IsServer)
             {
-                CSDebug.LogWarning("[Scoreboard] Continue ignored - only the host advances the tournament.");
+                CastNextVote();
                 return;
             }
 
@@ -1258,7 +1121,7 @@ namespace CosmicShore.UI
             if (playAgainButton) playAgainButton.SetActive(false);
             if (mainMenuButton)  mainMenuButton.SetActive(false);
             if (continueButton)  continueButton.SetActive(false);
-            ScoreboardBreath.Ensure(playAgainButton)?.Hide();
+            ScoreboardBreath.Ensure(playAgainButton, playAgainLabel)?.Hide();
         }
 
         /// <summary>
@@ -1289,6 +1152,33 @@ namespace CosmicShore.UI
         }
 
         bool _rematchVoteCast;
+        bool _nextVoteCast;
+
+        /// <summary>
+        /// A guest's Next in a Maelstrom: one vote to move on, shown on the host's Continue. Locks the button's
+        /// label so the guest sees it was counted; a second press does nothing.
+        /// </summary>
+        void CastNextVote()
+        {
+            if (_nextVoteCast) return;
+            ResolveGameController();
+            var controller = gameController as MultiplayerMiniGameControllerBase;
+            if (controller == null || !controller.IsSpawned)
+            {
+                CSDebug.LogWarning("[Scoreboard] Next vote ignored - no spawned multiplayer controller.");
+                return;
+            }
+
+            controller.RequestNextRound_ServerRpc();
+            _nextVoteCast = true;
+            SetContinueLabel(nextSentLine);
+        }
+
+        void SetContinueLabel(string line)
+        {
+            if (!continueLabel && continueButton) continueLabel = continueButton.GetComponentInChildren<TMP_Text>(true);
+            if (continueLabel) continueLabel.text = line;
+        }
 
         /// <summary>
         /// Live tally on the button. The HOST is the audience that matters - it is the only peer
@@ -1297,13 +1187,22 @@ namespace CosmicShore.UI
         /// </summary>
         void HandleRematchVotesChanged(int votes, int humans)
         {
-            if (!playAgainLabel) return;
             if (votes <= 0) return;
 
             var nm = NetworkManager.Singleton;
             bool isHost = nm == null || nm.IsServer;
 
             string v = votes.ToString(), n = Mathf.Max(votes, humans).ToString();
+
+            // In a Maelstrom the same vote is a guest's Next: the count belongs on the host's Continue. A guest keeps
+            // its own label (Next, or Ready for next once it voted).
+            if (gameData != null && gameData.IsMaelstromMode)
+            {
+                if (isHost) SetContinueLabel(TemplateText.Fill(continueTallyLine, "votes", v, "pilots", n));
+                return;
+            }
+
+            if (!playAgainLabel) return;
             playAgainLabel.text = isHost
                 ? TemplateText.Fill(hostTallyLine, "votes", v, "pilots", n)
                 : (_rematchVoteCast ? rematchSentLine : TemplateText.Fill(guestTallyLine, "votes", v, "pilots", n));
@@ -1324,7 +1223,12 @@ namespace CosmicShore.UI
                 return;
             }
 
-            PartyInviteController.Instance.LeavePartyAndReturnToMenuAsync().Forget();
+            // A Maelstrom goes on after this game, so a guest who left by accident is offered it back on the menu
+            // (Shombith, 2026-12-08: "if someone accidentally leaves they should still have the option to rejoin").
+            // A finished ordinary match has nothing to go back to.
+            bool tournamentGoesOn = gameData != null && gameData.IsMaelstromMode;
+            if (tournamentGoesOn && continueButton) continueButton.SetActive(false);
+            PartyInviteController.Instance.LeavePartyAndReturnToMenuAsync(offerRejoin: tournamentGoesOn).Forget();
         }
 
         #endregion

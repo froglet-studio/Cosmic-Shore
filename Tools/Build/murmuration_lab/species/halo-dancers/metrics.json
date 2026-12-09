@@ -1,0 +1,67 @@
+{
+  "flocklab": {
+    "polarization": 0.11176586718091717,
+    "pol_fluct": 0.0009413016078162908,
+    "milling": 0.9913763697843516,
+    "spread": 10.23700303650525,
+    "speed_cv": 0.048264686273348914,
+    "nn_dist": 0.5991129791346541,
+    "wave": 0.020172702956075924,
+    "shape_change": 0.0001791335580038953
+  },
+  "custom": {
+    "ring_thickness_rel": 0.049672755880893704,
+    "ring_mill": 0.9911438247998536,
+    "normal_tracking": 0.9998026116827662,
+    "phase_coverage": 1.0,
+    "precession_period_steps": 1047.1975511965977
+  },
+  "search": {
+    "n_sims": 12,
+    "best_score": 2.792238260654684,
+    "best_params": {
+      "N": 300,
+      "steps": 500,
+      "k": 6,
+      "w_align": 0.42201567703816323,
+      "w_coh": 0.22861193229190438,
+      "w_sep": 1.2,
+      "sep_r": 0.5931216346455653,
+      "v0": 2.2,
+      "noise": 0.15,
+      "w_roost": 0.0,
+      "max_acc": 6.0,
+      "seed": 4,
+      "R0": 10.0,
+      "w_tan": 1.034418894714968,
+      "w_rad": 1.3673854012188003,
+      "w_plane": 1.7010652739343746,
+      "tilt": 0.6,
+      "prec": 0.006,
+      "nucleus_pull": 0.0
+    },
+    "final_score": 2.792255412959045,
+    "hand_overrides_after_search": {}
+  },
+  "params": {
+    "N": 300,
+    "steps": 500,
+    "k": 6,
+    "w_align": 0.422,
+    "w_coh": 0.2286,
+    "w_sep": 1.2,
+    "sep_r": 0.5931,
+    "v0": 2.2,
+    "noise": 0.15,
+    "w_roost": 0.0,
+    "max_acc": 6.0,
+    "seed": 4,
+    "R0": 10.0,
+    "w_tan": 1.0344,
+    "w_rad": 1.3674,
+    "w_plane": 1.7011,
+    "tilt": 0.6,
+    "prec": 0.006,
+    "nucleus_pull": 0.0
+  }
+}

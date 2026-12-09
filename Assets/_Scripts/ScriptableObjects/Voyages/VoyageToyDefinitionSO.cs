@@ -52,6 +52,12 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Tooltip("The Ark escort: its worlds, its 1-9 difficulty tiers and its lines. Empty = no escort card.")]
         ArkEscortSO arkEscort;
 
+        [SerializeField, Tooltip("The rules every cell follows while the voyage scene stands (Missions, Garrett 2026-12-01): " +
+                                 "a Frenzy trips on any ONE domain's volume, the fauna spawn interval and wave size, the " +
+                                 "nucleus in its claimant's colour and the danger colour in a Frenzy. Empty = the platform " +
+                                 "rules, as in every other mode.")]
+        CosmicShore.Utility.CellRuleSetSO cellRules;
+
         [Header("Voyage - the squad")]
         [SerializeField, Range(0f, 1f), Tooltip("Element level a seat starts in its slot's element (normalized: 0.1 is one " +
                                                 "petal, 0.5 the level-5 twist). Raised to, never lowered.")]
@@ -115,11 +121,16 @@ namespace CosmicShore.ScriptableObjects
 
         [SerializeField, Tooltip("Named voyages kept off the board for now, by Codex id (Shombith, 2026-11-29: \"For now ground " +
                                  "tollmoor crossing and add leviathan\"). A grounded voyage shows nowhere and cannot set sail; " +
-                                 "take its id out to bring it back.")]
-        string[] groundedVoyages = { TollmoorCrossingId };
+                                 "take its id out to bring it back. Empty since 2026-11-30: The Tollmoor Crossing sails again, " +
+                                 "as the Ark Race.")]
+        string[] groundedVoyages = { };
 
-        /// <summary>The Tollmoor Crossing, the named escort grounded on 2026-11-29.</summary>
-        public const string TollmoorCrossingId = "voyage.escort.tollmoor";
+        /// <summary>The Tollmoor Crossing: a named escort until 2026-11-29 (grounded), the Ark Race since 2026-11-30
+        /// (Shombith: "Build this and replace it with Tollmoor crossing").</summary>
+        public const string TollmoorCrossingId = "voyage.race.tollmoor";
+
+        /// <summary>The Ark Race voyages' type (Docs/Voyages/ARK_RACE.md; Shombith, 2026-11-30).</summary>
+        public const string RaceJobId = "job.race.ark";
 
         [SerializeField, Tooltip("Offer \"Fill the AI seats from a saved squad\" on Your Ark (Shombith, 2026-11-21: removed " +
                                  "for now). Off = the button is hidden; each AI seat is still set on its own.")]
@@ -493,6 +504,207 @@ namespace CosmicShore.ScriptableObjects
                                                   "(0 = she stays at anchor; her escorts hunt either way).")]
         float heistChaseSpeed = 40f;
 
+        [Header("Voyage - Ark Race (Docs/Voyages/ARK_RACE.md; Shombith 2026-11-30)")]
+        [SerializeField, Tooltip("The Ark Race's numbers (one difficulty, the recommended one): the count, the Gullfold stop, " +
+                                 "the Gullbone bank window from the first arrival, the out line, the pace from the hull, and " +
+                                 "the seconds a leg takes on each route (thicket 45, badlands 40, kaiju water 30).")]
+        VoyageArkRacePlan arkRace = VoyageArkRacePlan.Default();
+
+        [SerializeField, Tooltip("Where the Ark Race starts (a location id): the voyage and briefing pages draw its course from " +
+                                 "here to the voyage's end, through the race's four cells (Shombith, 2026-11-30: \"the voyage " +
+                                 "screen should show the exact path and hypersea too\").")]
+        string raceStart = "loc.tollmoor";
+
+        [SerializeField, Range(100f, 3000f), Tooltip("How far to each side of the course the left and right lanes run, u. " +
+                                                      "Every Ark sails the left, the straight and the right lane once (a route " +
+                                                      "keeps its side; Shombith, 2026-12-07: \"I never got the left or the right " +
+                                                      "path\"). 1500 keeps the side lanes inside the cells they cross (a race " +
+                                                      "cell's membrane is about 3000; at 2600 the side lanes ran mostly in open " +
+                                                      "water: \"left, right should have had cells\"), and every bend turns " +
+                                                      "outward, so two lanes' hoops never meet. Raid war (Shombith, 2026-12-07): " +
+                                                      "1100 (was 1500), so the Arks race within reach of each other's raiders " +
+                                                      "the whole way and the hoops (about 1000 across) still clear.")]
+        float raceLaneSpread = 1100f;
+
+        [SerializeField, Range(100f, 4000f), Tooltip("How far apart the Arks line up at Tollmoor, u (Shombith, 2026-12-01: the " +
+                                                      "Arks started too close). Each comes in to her lane after the start.")]
+        float raceStartSpread = 2600f;
+
+        [SerializeField, Tooltip("The race starts in a quiet cell: Tollmoor grows no plants or creatures and the scene's shards " +
+                                 "are hidden while the race runs (Shombith, 2026-12-07: \"We should start on an empty cell\").")]
+        bool raceStartEmpty = true;
+
+        [SerializeField, Range(0, 120), Tooltip("Loose crystals strewn along your Ark's own lane every leg, whatever its route, " +
+                                                "for your squad to pick up and bank (Shombith, 2026-12-07: \"the player should " +
+                                                "get at least 50 elements by the end\"). Three legs of 30 and the thicket's " +
+                                                "own give a squad well over 50 to find.")]
+        int raceLegCrystals = 30;
+
+        [SerializeField, Range(0, 12), Tooltip("Plants on the inside of the bends of the badlands and kaiju water, one per hoop " +
+                                               "at most (the thicket has its own walls: Race Thicket Flora).")]
+        int raceRouteFlora = 2;
+
+        [SerializeField, Range(0, 3), Tooltip("How many of each rival crew's vessels are raiders: a raider leaves its crystals " +
+                                              "to fly at the nearest of your pilots who comes within Race Crew Hunt Range, and " +
+                                              "its kit takes their petals (Shombith, 2026-12-07: \"they are not attacking my " +
+                                              "vessel\"). Never at a stop, where the race is safe.")]
+        int raceCrewHunters = 2;   // raid war (2026-12-07): two raiders, one guard
+
+        [SerializeField, Range(200f, 5000f), Tooltip("How near one of your pilots must come for a rival raider to go for them, u.")]
+        float raceCrewHuntRange = 1800f;
+
+        [SerializeField, Range(0, 3), Tooltip("Of each rival crew's raiders, how many also go for YOUR Ark when none of your " +
+                                              "pilots is near: they fly at its hull and their kit strikes its plates.")]
+        int raceCrewArkRaiders = 2;
+
+        [SerializeField, Range(0f, 4000f), Tooltip("Raid war: a rival crew's vessels that are not raiders guard their own Ark. One " +
+                                                   "flies at the nearest of your pilots who comes within this of its Ark's hull, u " +
+                                                   "(0: no guards).")]
+        float raceCrewGuardRange = 1200f;
+
+        [SerializeField, Range(0, 10), Tooltip("Raid war: every crystal an Ark's squad banks grows this many of her broken plates " +
+                                              "back (0: banking repairs nothing). Hull is speed, so banking is how a beaten Ark " +
+                                              "gets her pace back.")]
+        int raceRepairPerCrystal = 2;
+
+        [Header("Ark Race - strikes on an Ark")]
+        [SerializeField, Tooltip("Shombith's pick A (2026-12-07, plan page \"Hits on an Ark you can see\"): a pilot's hit on " +
+                                 "an Ark's super-shielded plate steps it down to a one-hit shield, shedding the super " +
+                                 "shield as debris, so every plate wears down super, shielded, plain, broken.")]
+        bool raceStrikeCracks = true;
+
+        [SerializeField, Range(0f, 1f), Tooltip("How hard a struck Ark's jets and wings flinch per hit (puppetry, eased back).")]
+        float raceStrikeFlinch = 0.45f;
+
+        [SerializeField, Range(0f, 40f), Tooltip("The light a hit flashes on an Ark's hull at the struck plate, in its domain's " +
+                                                 "trail highlight (0: none).")]
+        float raceStrikeLight = 10f;
+
+        [SerializeField, Range(10f, 1000f), Tooltip("That light's range, u.")]
+        float raceStrikeLightRange = 220f;
+
+        [SerializeField, Range(0.05f, 1f), Tooltip("Seconds that light takes to fade.")]
+        float raceStrikeLightSeconds = 0.3f;
+
+        [SerializeField, Tooltip("Played at the struck plate on every hit on an Ark (the crack-and-ring). Ships empty: an " +
+                                 "unwired slot is silent.")]
+        FMODUnity.EventReference raceStrikeSound;
+
+        [SerializeField, Range(0f, 10000f), Tooltip("The other two Arks' prisms follow their hulls every other frame while the " +
+                                                    "camera is further than this from them, u (0: every frame).")]
+        float raceFarSyncDistance = 1500f;
+
+        [SerializeField, Range(0.5f, 1.2f), Tooltip("The other two Arks' hull length against the squad's Ark (1 = the same).")]
+        float raceArkScale = 1f;
+
+        [SerializeField, Range(0, 12), Tooltip("Predators sent at an Ark on the badlands and the thicket each wave.")]
+        int raceRaiders = 3;
+
+        [SerializeField, Range(3f, 60f), Tooltip("Seconds between predator waves on the badlands (the thicket waits twice as long).")]
+        float raceRaidSeconds = 10f;
+
+        [SerializeField, Range(0, 60), Tooltip("Crystals grown into the thicket's flora along each route leg.")]
+        int raceThicketCrystals = 18;
+
+        [SerializeField, Range(0f, 0.2f), Tooltip("The share of an AI Ark's hull one bite takes (her squad is simulated, so her " +
+                                                  "hull is too): a predator wave on the badlands every Race Raid Seconds, on " +
+                                                  "the thicket every twice that, and the kaiju once a crossing for three bites.")]
+        float raceAiBite = 0.03f;
+
+        [SerializeField, Range(1.2f, 5f), Tooltip("A hoop's mouth radius against the Ark's half length: the Ark sails through " +
+                                                  "every hoop of its route, so the mouth must clear her hull.")]
+        float raceHoopMouth = 2.2f;
+
+        [SerializeField, Range(0f, 1500f), Tooltip("How far a thicket hoop stands off its lane, u: the thicket's three hoops " +
+                                                   "zigzag out, across and out again round its flora walls (the plan's map).")]
+        float raceThicketBend = 360f;
+        [SerializeField, Range(0f, 1500f), Tooltip("How far the middle badlands hoop stands off its lane, u (the two either " +
+                                                   "side stand at 0.6 of it): one arc. Kaiju water's hoops run straight.")]
+        float raceBadlandsBend = 240f;
+
+        [SerializeField, Range(0, 12), Tooltip("Flora walls planted on the inside of the thicket's bends, one per hoop at most " +
+                                               "(the Ark weaves round them).")]
+        int raceThicketFlora = 4;
+
+        [SerializeField, Tooltip("The squad that flies for the first of the other two Arks (Shombith, 2026-12-03: \"use the two " +
+                                 "selected squads\"): real AI vessels with the voyage AI, which pick up crystals and bank them at " +
+                                 "their own Ark. Nothing is credited to an Ark any other way.")]
+        VesselClassType[] raceCrewA = { VesselClassType.Sparrow, VesselClassType.Squirrel, VesselClassType.Dolphin };
+        [SerializeField, Tooltip("The squad that flies for the second of the other two Arks.")]
+        VesselClassType[] raceCrewB = { VesselClassType.Thresher, VesselClassType.Swordfish, VesselClassType.TigerMoth };
+        [SerializeField, Range(0, 60), Tooltip("Loose crystals spilled along each of the other two Arks' lanes every leg, for " +
+                                               "their crews to pick up: as many as your own lane gets (Race Leg " +
+                                               "Crystals), so both sides have as much to find.")]
+        int raceCrewCrystals = 30;
+        [SerializeField, Range(500f, 8000f), Tooltip("A rival crew's vessel further than this from its own Ark is brought back " +
+                                                     "beside her, u.")]
+        float raceCrewLeash = 3200f;
+
+        [SerializeField, Range(50f, 1500f), Tooltip("An AI Ark has reached a cell within this many units of her stop in it.")]
+        float raceArriveRadius = 260f;
+
+        [SerializeField, Range(100f, 2000f), Tooltip("How far apart the Arks berth in a stop (Gullfold, Hookwater, Gullbone), u: " +
+                                                     "the lanes run wide in open water and close in to three berths round the " +
+                                                     "cell's middle, so every Ark comes in and stops inside it (Shombith, " +
+                                                     "2026-12-01: \"None of the AI stopped at gullbone\"). Tollmoor's start keeps " +
+                                                     "the lanes' spread.")]
+        float raceBerthSpread = 700f;
+        [SerializeField, Range(100f, 4000f), Tooltip("How far out from her berth an Ark starts to slow onto it, u.")]
+        float raceBerthSlow = 1400f;
+        [SerializeField, Range(1f, 60f), Tooltip("An Ark's speed as she comes onto her berth, u/s.")]
+        float raceBerthSpeed = 20f;
+
+        [Header("Voyage - Ark Race helm (Shombith, 2026-12-01: \"the ark is still too slow and their movement is not at all interesting\")")]
+        [SerializeField, Range(0f, 400f), Tooltip("Every Ark's race speed at full pace, u/s (times the hull's pace, 85-115%). " +
+                                                  "0 sails the Ark's own open-water speed instead.")]
+        float raceSpeed = 120f;   // 180 until 2026-12-07 (Shombith: "too fast now")
+        [SerializeField, Range(1f, 80f), Tooltip("How fast an Ark gathers way in the race, u/s per second: off the line at GO " +
+                                                 "and out of every stop.")]
+        float raceLaunch = 30f;
+        [SerializeField, Range(0f, 400f), Tooltip("The speed an Ark surges to as she threads a hoop, u/s at full pace (0: no surge).")]
+        float raceSurgeSpeed = 160f;
+        [SerializeField, Range(0f, 6f), Tooltip("Seconds the surge after a hoop lasts.")]
+        float raceSurgeSeconds = 2f;
+        [SerializeField, Range(0f, 45f), Tooltip("Most an Ark banks into a turn in the race, degrees.")]
+        float raceBank = 25f;
+        [SerializeField, Range(5f, 120f), Tooltip("Fastest an Ark's bow swings in the race, degrees per second.")]
+        float raceTurnRate = 40f;
+        [SerializeField, Range(0f, 180f), Tooltip("How fast the race's hoops turn round their mouths, degrees per second (each " +
+                                                  "hoop the other way from the last).")]
+        float raceHoopSpin = 40f;
+        [SerializeField, Range(0.05f, 2f), Tooltip("Seconds a hoop takes to go once an Ark has threaded it.")]
+        float raceHoopRetire = 0.5f;
+        [SerializeField, Range(0.2f, 3f), Tooltip("Seconds the race's order key (Stop at Hookwater, Sail on) is held to give it.")]
+        float raceOrderHold = 1f;
+
+        [Header("Voyage - Ark Race round 5 (Shombith, 2026-12-03)")]
+        [SerializeField, Range(0, 50), Tooltip("Every this many crystals an Ark's squad banks, the Ark boosts (\"Maybe 10 " +
+                                               "crystals banked gives it a boost for 5 seconds\"). 0: no boost.")]
+        int raceBoostEvery = 10;
+        [SerializeField, Range(0f, 20f), Tooltip("Seconds an Ark boost lasts.")]
+        float raceBoostSeconds = 5f;
+        [SerializeField, Range(0f, 500f), Tooltip("An Ark's speed while she boosts, u/s at full pace.")]
+        float raceBoostSpeed = 200f;
+        [SerializeField, Range(0f, 0.2f), Tooltip("How far ahead along the course (a share of it) an Ark must get before a pass " +
+                                                  "is called, so two Arks side by side do not trade the call back and forth.")]
+        float racePassMargin = 0.01f;
+        [SerializeField, Range(0f, 30f), Tooltip("Seconds before the same two Arks' pass can be called again.")]
+        float racePassSeconds = 8f;
+        [SerializeField, Range(0f, 2f), Tooltip("The camera kick when your Ark threads a hoop (a boost kicks twice as hard); " +
+                                                "0 = none.")]
+        float raceKick = 0.35f;
+        [SerializeField, Range(0f, 1f), Tooltip("Seconds the camera kick lasts.")]
+        float raceKickSeconds = 0.3f;
+        [SerializeField, Range(0f, 1f), Tooltip("How strong the speed lines are at the edge of the screen while your Ark " +
+                                                "surges or boosts (0 = none).")]
+        float raceSpeedLines = 0.5f;
+        [SerializeField, Tooltip("The whoosh as your Ark threads a hoop or boosts. Ships empty: wire it in FMOD.")]
+        FMODUnity.EventReference raceWhooshSound;
+        [SerializeField, Tooltip("The sting as your Ark comes in at Gullbone (the finish card). Ships empty: wire it in FMOD.")]
+        FMODUnity.EventReference raceFinishSound;
+        [SerializeField, Range(1f, 10f), Tooltip("Seconds the finish card stays up at Gullbone.")]
+        float raceFinishSeconds = 4f;
+
         [Header("Voyage - Lure the Leviathan (Docs/Voyages/HEIST_AND_LEVIATHAN.md section 2; Shombith 2026-11-29)")]
         [SerializeField, Tooltip("What a Leviathan voyage asks at each difficulty, 1 first: its growth each cell it follows " +
                                  "the Ark into, and the seconds it stands at the destination before it escapes.")]
@@ -569,6 +781,7 @@ namespace CosmicShore.ScriptableObjects
         public ArkwaySettingsSO WithArk => withArk;
         public VoyageContentSO Content => content ? content : VoyageContentSO.Load();
         public ArkEscortSO ArkEscort => arkEscort;
+        public CosmicShore.Utility.CellRuleSetSO CellRules => cellRules;
         // The map's colours are the worn colour set's (ColorTrace): the Voyage window draws them on its canvas.
         public Color RouteColor => ColorTrace.Retrace(ColorTrace.Ui, routeColor);
         public Color HereColor => ColorTrace.Retrace(ColorTrace.Ui, hereColor);
@@ -735,6 +948,69 @@ namespace CosmicShore.ScriptableObjects
         public float HeistBankRadius => heistBankRadius;
         public float HeistArkScale => heistArkScale;
         public float HeistChaseSpeed => heistChaseSpeed;
+        /// <summary>The Ark Race's plan (one difficulty).</summary>
+        public VoyageArkRacePlan ArkRace => arkRace.Clamped();
+        public float RaceLaneSpread => raceLaneSpread;
+        public float RaceStartSpread => raceStartSpread;
+        public bool RaceStartEmpty => raceStartEmpty;
+        public int RaceLegCrystals => raceLegCrystals;
+        public int RaceRouteFlora => raceRouteFlora;
+        public int RaceCrewHunters => raceCrewHunters;
+        public float RaceCrewHuntRange => raceCrewHuntRange;
+        public float RaceFarSyncDistance => raceFarSyncDistance;
+        public int RaceCrewArkRaiders => raceCrewArkRaiders;
+        public float RaceCrewGuardRange => raceCrewGuardRange;
+        public int RaceRepairPerCrystal => raceRepairPerCrystal;
+        public bool RaceStrikeCracks => raceStrikeCracks;
+        public float RaceStrikeFlinch => raceStrikeFlinch;
+        public float RaceStrikeLight => raceStrikeLight;
+        public float RaceStrikeLightRange => raceStrikeLightRange;
+        public float RaceStrikeLightSeconds => raceStrikeLightSeconds;
+        public FMODUnity.EventReference RaceStrikeSound => raceStrikeSound;
+        /// <summary>Where the Ark Race starts (a location id).</summary>
+        public string RaceStart => raceStart;
+        public float RaceArkScale => raceArkScale;
+        public int RaceRaiders => raceRaiders;
+        public float RaceRaidSeconds => raceRaidSeconds;
+        public int RaceThicketCrystals => raceThicketCrystals;
+        public float RaceAiBite => raceAiBite;
+        public float RaceHoopMouth => raceHoopMouth;
+        public int RaceThicketFlora => raceThicketFlora;
+        /// <summary>The squad that flies for the other Ark <paramref name="rival"/> (0 or 1).</summary>
+        public VesselClassType[] RaceCrew(int rival) => rival == 0 ? raceCrewA : raceCrewB;
+        public int RaceCrewCrystals => raceCrewCrystals;
+        public float RaceCrewLeash => raceCrewLeash;
+        public int RaceBoostEvery => raceBoostEvery;
+        public float RaceBoostSeconds => raceBoostSeconds;
+        public float RaceBoostSpeed => raceBoostSpeed;
+        public float RacePassMargin => racePassMargin;
+        public float RacePassSeconds => racePassSeconds;
+        public float RaceKick => raceKick;
+        public float RaceKickSeconds => raceKickSeconds;
+        public float RaceSpeedLines => raceSpeedLines;
+        public FMODUnity.EventReference RaceWhooshSound => raceWhooshSound;
+        public FMODUnity.EventReference RaceFinishSound => raceFinishSound;
+        public float RaceFinishSeconds => raceFinishSeconds;
+        public float RaceArriveRadius => raceArriveRadius;
+        public float RaceBerthSpread => raceBerthSpread;
+        public float RaceBerthSlow => raceBerthSlow;
+        public float RaceBerthSpeed => raceBerthSpeed;
+        public float RaceSpeed => raceSpeed;
+        public float RaceLaunch => raceLaunch;
+        public float RaceSurgeSpeed => raceSurgeSpeed;
+        public float RaceSurgeSeconds => raceSurgeSeconds;
+        public float RaceBank => raceBank;
+        public float RaceTurnRate => raceTurnRate;
+        public float RaceHoopSpin => raceHoopSpin;
+        public float RaceHoopRetire => raceHoopRetire;
+        public float RaceOrderHold => raceOrderHold;
+        /// <summary>How far a route's hoops stand off its lane at most (<see cref="ArkRaceRoutes.HoopSide"/> shapes them).</summary>
+        public float RaceBend(ArkRaceRoute route) => route switch
+        {
+            ArkRaceRoute.Thicket => raceThicketBend,
+            ArkRaceRoute.Badlands => raceBadlandsBend,
+            _ => 0f,
+        };
         /// <summary>What a Leviathan voyage asks at <paramref name="difficulty"/> (1-9).</summary>
         public VoyageLeviathanPlan Leviathan(int difficulty) => VoyageLeviathanPlan.At(leviathan, difficulty);
         public float LeviathanLureRadius => leviathanLureRadius;

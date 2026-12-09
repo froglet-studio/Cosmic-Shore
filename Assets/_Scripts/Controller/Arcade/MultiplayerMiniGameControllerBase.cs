@@ -266,18 +266,23 @@ namespace CosmicShore.Gameplay
                     RevealAfterReplayReload();
                 }
 
+                // Transition ApplicationStateMachine: LoadingGame → InGame, on EVERY peer.
+                // Without this, the loading screen overlay persists because no
+                // scene-placed MultiplayerSetup fires InvokeSessionStarted(). The app state is
+                // local to each machine, so a client needs its own raise: when only the server
+                // raised it, every guest sat in LoadingGame for the whole match and logged
+                // "Invalid transition: LoadingGame → GameOver" at each game's end (Yash's guest,
+                // every match of the 2026-12-02 test with Caleb). The raise's one other listener,
+                // SubscribeToSessionEvents, is subscribed on the server only.
+                // Safe: ApplicationStateMachine validates transitions and no-ops on invalid ones.
+                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[FLOW-7] [MultiplayerMiniGameBase] InvokeSessionStarted (AppState → InGame), IsServer={IsServer}");
+                gameData.InvokeSessionStarted();
+
                 if (!IsServer)
                 {
-                    CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-7] [MultiplayerMiniGameBase] Not server, skipping session start + round setup");
+                    CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-7] [MultiplayerMiniGameBase] Not server, skipping round setup");
                     return;
                 }
-
-                // Transition ApplicationStateMachine: LoadingGame → InGame.
-                // Without this, the loading screen overlay persists because no
-                // scene-placed MultiplayerSetup fires InvokeSessionStarted().
-                // Safe: ApplicationStateMachine validates transitions and no-ops on invalid ones.
-                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-7] [MultiplayerMiniGameBase] Server: InvokeSessionStarted (AppState → InGame)");
-                gameData.InvokeSessionStarted();
 
                 CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[FLOW-7] [MultiplayerMiniGameBase] Server: SetupNewRound()");
                 SetupNewRound();
@@ -457,7 +462,10 @@ namespace CosmicShore.Gameplay
         [ClientRpc]
         void SyncGameEnd_ClientRpc()
         {
-            MatchRejoin.Forget();   // the match is over: nothing to rejoin (section 103)
+            // The match is over: nothing to rejoin (section 103). A Maelstrom is not over - the next round follows -
+            // so a guest keeps the TOURNAMENT on file instead, and a crash or a Leave between rounds can come back.
+            if (gameData.IsMaelstromMode && !IsServer) MatchRejoin.Remember(gameData.PartyId, GameModes.Maelstrom);
+            else MatchRejoin.Forget();
             if (!ShowEndGameSequence) return;
 
             gameData.SortRoundStats(UseGolfRules);
@@ -554,6 +562,32 @@ namespace CosmicShore.Gameplay
             int humans = SpectatorSession.CountHumanClients(NetworkManager.Singleton);
             AnnounceRematchVote_ClientRpc(playerName, domain, RematchVoteCount, humans);
         }
+
+        /// <summary>
+        /// A guest's NEXT on a Maelstrom scoreboard (Shombith, 2026-12-08). The party moves on the host's Continue,
+        /// so like a rematch press this is a vote: the same per-Player flag, counted on the host's button. It never
+        /// raises the rematch toast - nobody asked for this game again. The flag is cleared when this controller
+        /// despawns, which the next round's load does.
+        /// </summary>
+        [ServerRpc(RequireOwnership = false)]
+        internal void RequestNextRound_ServerRpc(ServerRpcParams rpcParams = default)
+        {
+            if (!IsServer) return;
+
+            var voter = FindVoter(rpcParams.Receive.SenderClientId);
+            if (voter == null)
+            {
+                CSDebug.LogWarning($"[MultiplayerController] Next vote from client {rpcParams.Receive.SenderClientId} has no Player - ignored.");
+                return;
+            }
+            if (voter.HasVotedRematch) return;
+            voter.SetRematchVoteServer(true);
+
+            AnnounceVoteTally_ClientRpc(RematchVoteCount, SpectatorSession.CountHumanClients(NetworkManager.Singleton));
+        }
+
+        [ClientRpc]
+        void AnnounceVoteTally_ClientRpc(int votes, int humans) => OnRematchVotesChanged?.Invoke(votes, humans);
 
         /// <summary>
         /// The Player behind a connection. Resolved through the connection's own
@@ -806,11 +840,19 @@ namespace CosmicShore.Gameplay
                     }
                 }
 
+                // A vessel a guest owns is taken back first and goes once the guest's writes to it have
+                // landed, so none of them reaches a host that no longer has it (B53, SceneExitDespawn).
+                var vesselObjects = new List<NetworkObject>(gameData.Vessels.Count);
                 for (int i = gameData.Vessels.Count - 1; i >= 0; i--)
                 {
-                    var vessel = gameData.Vessels[i];
-                    if (vessel is VesselController vc && vc.IsSpawned)
-                        vc.NetworkObject.Despawn(true);
+                    if (gameData.Vessels[i] is VesselController vc && vc.IsSpawned)
+                        vesselObjects.Add(vc.NetworkObject);
+                }
+                await SceneExitDespawn.DespawnAsync(vesselObjects, this.GetCancellationTokenOnDestroy());
+                if (!this)
+                {
+                    gameData.IsReplayReload = false;
+                    return;
                 }
                 gameData.Vessels.Clear();
 

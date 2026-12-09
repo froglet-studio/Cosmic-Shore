@@ -107,6 +107,93 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// Whether all four far corners of <paramref name="projection"/> (a perspective projection:
+        /// centred or cropped, with or without an oblique near plane) sit at a finite distance.
+        ///
+        /// <para>An oblique near plane tilts the FAR plane with it. As the tilt changes there is one
+        /// value per corner at which that corner's ray runs parallel to the far plane, so the
+        /// corner is at infinity; Unity then cannot build its culling planes and logs "Screen
+        /// position out of view frustum" in place of the render (ledger E-fcf50f15ac, three
+        /// sightings in two weeks of play). The far plane is where clip z equals clip w: along the
+        /// corner's ray <c>(vx, vy, -1) t</c> that is <c>t = -r.w / (r.x vx + r.y vy - r.z)</c> for
+        /// <c>r = row2 - row3</c>. A denominator at zero is the corner at infinity.</para>
+        /// </summary>
+        public static bool FarCornersAreFinite(Matrix4x4 projection)
+        {
+            float p00 = projection.m00, p11 = projection.m11;
+            if (Mathf.Abs(p00) < 1e-6f || Mathf.Abs(p11) < 1e-6f) return false;
+
+            float rx = projection.m20 - projection.m30, ry = projection.m21 - projection.m31;
+            float rz = projection.m22 - projection.m32;
+            for (int i = 0; i < 4; i++)
+            {
+                float vx = (((i & 1) == 0 ? -1f : 1f) + projection.m02) / p00;
+                float vy = (((i & 2) == 0 ? -1f : 1f) + projection.m12) / p11;
+                float a = rx * vx, b = ry * vy;
+                float denominator = a + b - rz;
+                float scale = Mathf.Abs(a) + Mathf.Abs(b) + Mathf.Abs(rz);
+                if (float.IsNaN(denominator) || Mathf.Abs(denominator) <= FarCornerEpsilon * scale) return false;
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// Whether Unity can unproject all four corners of the view this camera would render: the
+        /// test its culling setup makes before a render, written out so the render can be skipped
+        /// instead of failing.
+        ///
+        /// <para>Unity finds a frustum corner by taking the clip point (+-1, +-1, 0.95) back to the
+        /// world through the inverse of <c>projection * worldToCamera</c> and sliding it along its
+        /// ray to the depth asked for. That fails, and Unity logs "Screen position out of view
+        /// frustum" in place of the render, when the point's w is within 1e-7 of zero (the point is
+        /// more than ten million units away) or the point sits in the camera's own plane. Under an
+        /// oblique near plane the surface of clip depth 0.95 is tilted, and at one tilt per corner
+        /// the corner's ray never meets it (ledger E-fcf50f15ac). That tilt is NOT the one at which
+        /// the far plane (clip depth 1) runs off, which is what <see cref="FarCornersAreFinite"/>
+        /// tests, so that check alone let the error through.</para>
+        ///
+        /// <para>The margins are ten times Unity's own, to cover the rounding between this
+        /// arithmetic and the engine's.</para>
+        /// </summary>
+        public static bool CornersUnproject(Matrix4x4 projection, Matrix4x4 worldToCamera)
+        {
+            Matrix4x4 clipToWorld = (projection * worldToCamera).inverse;
+            Matrix4x4 cameraToWorld = worldToCamera.inverse;
+            Vector3 eye = cameraToWorld.GetColumn(3);
+            Vector3 forward = -(Vector3)cameraToWorld.GetColumn(2);
+            const float z = UnprojectClipDepth;
+            for (int i = 0; i < 4; i++)
+            {
+                float x = (i & 1) == 0 ? -1f : 1f, y = (i & 2) == 0 ? -1f : 1f;
+                float w = clipToWorld.m30 * x + clipToWorld.m31 * y + clipToWorld.m32 * z + clipToWorld.m33;
+                // Written so that NaN fails too.
+                if (!(Mathf.Abs(w) > UnprojectMinW)) return false;
+
+                var point = new Vector3(
+                    (clipToWorld.m00 * x + clipToWorld.m01 * y + clipToWorld.m02 * z + clipToWorld.m03) / w,
+                    (clipToWorld.m10 * x + clipToWorld.m11 * y + clipToWorld.m12 * z + clipToWorld.m13) / w,
+                    (clipToWorld.m20 * x + clipToWorld.m21 * y + clipToWorld.m22 * z + clipToWorld.m23) / w);
+                float depth = Vector3.Dot(point - eye, forward);
+                if (!(Mathf.Abs(depth) > UnprojectMinDepth)) return false;
+            }
+            return true;
+        }
+
+        /// <summary>The clip depth (-1 near, 1 far) Unity unprojects a screen point at.</summary>
+        public const float UnprojectClipDepth = 0.95f;
+
+        /// <summary>The smallest w an unprojected corner may have: ten times Unity's 1e-7.</summary>
+        public const float UnprojectMinW = 1e-6f;
+
+        /// <summary>The smallest depth in front of the camera an unprojected corner may have: ten
+        /// times Unity's 1e-6.</summary>
+        public const float UnprojectMinDepth = 1e-5f;
+
+        /// <summary>How close to parallel (relative to the terms summed) a far corner's ray may run
+        /// to the far plane before <see cref="FarCornersAreFinite"/> calls it infinite.</summary>
+        public const float FarCornerEpsilon = 1e-4f;
+
+        /// <summary>
         /// Narrow a projection to a sub-rectangle of its viewport (0..1), the window's own
         /// footprint: x' = (x − c·w) / h for the rectangle's NDC centre c and half-extent h — a
         /// rewrite of rows 0 and 1 against the w row, so depth and an oblique near plane are

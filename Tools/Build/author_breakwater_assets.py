@@ -126,7 +126,7 @@ folded_blocks: "list[tuple[str, str, str]]" = []
 
 
 def emit(rel: str, content: str):
-    files[rel] = content
+    files[rel] = aml.card_short_line(rel, content)  # the card's short line, card_short_lines.json
 
 
 def read(rel: str) -> str:
@@ -936,7 +936,12 @@ def _members(src, pattern):
 
 
 if exists(_base_cs) and exists(_ctrl_cs):
-    _base = read(_base_cs)
+    # The base is a partial class: its members are read from every GateRaceController*.cs beside it (the start
+    # line, TryBuildSpawnPoses, lives in GateRaceController.StartLine.cs).
+    _base = read(_base_cs) + "".join(
+        read(os.path.join(os.path.dirname(_base_cs), f))
+        for f in sorted(os.listdir(os.path.join(ROOT, os.path.dirname(_base_cs))))
+        if f.startswith("GateRaceController.") and f.endswith(".cs") and f != "GateRaceController.cs")
     _ctrl = read(_ctrl_cs)
 
     _abstract = _members(_base, r"\b(?:public|protected|internal)\s+abstract\s+[\w<>,\[\]\. ]+?\s+(?P<name>\w+)\s*[({=]")

@@ -19,7 +19,7 @@ namespace CosmicShore.Gameplay
     /// came with this race is <see cref="OrcaCrew.RaceCoach"/>, which lets a race tell the AI helm when to burn (the shipped
     /// AI helm never burns).</para>
     /// </summary>
-    public partial class BreachController : GateRaceController, IPlayerSpawnLine, IOrcaRaceCoach
+    public partial class BreachController : GateRaceController, IOrcaRaceCoach
     {
         [Header("Breach")]
         [Tooltip("The prism every wall is laid from: the environment prism (SpawnablePrism), laid as danger. Authored by " +
@@ -66,7 +66,7 @@ namespace CosmicShore.Gameplay
 
         // ── The start line: abreast, the start standoff behind ring 0 ────
 
-        public bool TryBuildSpawnPoses(int count, out Pose[] poses)
+        public override bool TryBuildSpawnPoses(int count, out Pose[] poses)
         {
             // The course works about the ORIGIN; the cell places it (the same offset the course broadcast applies).
             poses = BreachCourse.StartPoses(count);

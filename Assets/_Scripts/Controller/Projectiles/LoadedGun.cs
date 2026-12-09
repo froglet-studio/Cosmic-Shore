@@ -53,6 +53,12 @@ namespace CosmicShore.Gameplay
             // cap the original never had.
             if (volleyEnergy <= 0) return -1;
 
+            // A spike in flight outlives the pools its volley is drawn from when the scene that owns
+            // them unloads (E-11a0f573e2: MissingReferenceException on a destroyed ProjectilePoolManager
+            // from inside the chain-fire effect). No pool, no volley, and nothing to report: the match
+            // this cascade belonged to is over. The children are one tier down (FireSpherical).
+            if (!FactoryCanSupply(volleyEnergy - 1)) return -1;
+
             // Carry the firing vessel's reach down one more generation, decayed by the
             // cascade's falloff, then let the base gun stamp both onto the children it spawns.
             float falloff = _host ? _host.ChainRangeFalloff : 1f;

@@ -42,6 +42,7 @@ build() {   # $1 = course source, $2 = output name
   for f in "$ROOT/Tools/Build/race_course_source_harness/UnityMath.cs" "$HERE/ShimExtra.cs" "$HERE/NUnitShim.cs" \
     "$HERE/Runner.cs" "$HERE/RaceReplica.cs" \
     "$A/Data/Enums/PrismKind.cs" "$A/Controller/Arcade/Racing/RaceCourseGeometry.cs" \
+    "$A/Utility/Foundation/MathfNoAlloc.cs" \
     "$A/Controller/AI/NoseLeadSteering.cs" "${PLAN:-$A/Controller/Arcade/Thornline/ThornlineAIPlan.cs}" \
     "$1" "$A/Tests/Editor/ThornlineCourseTests.cs" "$A/Tests/Editor/ThornlineAIPlanTests.cs"     "$A/Controller/Arcade/Spearline/SpearlineSeals.cs" "$A/Controller/Arcade/Spearline/SpearlineRuins.cs"     "${RUINS:-$A/Controller/Arcade/Thornline/ThornlineRuins.cs}" "$A/Tests/Editor/ThornlineRuinsTests.cs"; do
     printf '"%s"\n' "$(native "$f")" >> "$OUT/files.rsp"
@@ -110,7 +111,8 @@ mutate "the old rim mark, outside the 12 u the sling catches" 's/CrystalRimOffse
 mutate "the anchor reach drifts from dockQueryReach" 's/public const float AnchorReach = 12f;/public const float AnchorReach = 14f;/' 'AnchorReach = 14f'
 mutate "lanes on the lance line" 's/public const float LaneOffset = 6.5f;/public const float LaneOffset = 2f;/' 'LaneOffset = 2f'
 mutate "lanes off the anchor disc" 's/public const float LaneOffset = 6.5f;/public const float LaneOffset = 13f;/' 'LaneOffset = 13f'
-mutate "no seat-cone guard in the walk" '/DistanceToSeatCone(next) < \|DistanceToSeatCone(ring) < /d; s/ \&\& SeatsClear(s, t, out _);/;/' 'Valid(s, t, out _);$'
+mutate "no seat-cone guard in the walk" '/DistanceToSeatCone(next, firstLeg) < \|DistanceToSeatCone(ring, firstLeg) < /d; s/ \&\& SeatsClear(s, t, out _);/;/' 'Valid(s, t, out _);$'
+mutate "a first leg that throws the seats out of the shell or their noses off the first ring" 's/if (t.Count == 1) return SeatsFit(next - prev, s);/if (t.Count == 1) return true;/; s/ \&\& SeatsClear(s, t, out _);/;/' 'if (t.Count == 1) return true;'
 mutate "the old regrow sphere (size + 30 u)" 's/float h = size \* 0.5f, r = HullRadius + 1f;/float h = size * 0.5f + 30f, r = HullRadius + 1f;/' 'h = size \* 0.5f + 30f'
 
 # The AI race replica (run.sh --ai): the shipped rows hold every claim, and each control breaks one.

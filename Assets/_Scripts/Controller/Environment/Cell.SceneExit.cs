@@ -34,6 +34,31 @@ namespace CosmicShore.Gameplay
         public int LastSceneExitDestroyedCount { get; private set; }
 
         /// <summary>
+        /// True while this cell's world is going away with its scene: the app is quitting, Play mode is being left
+        /// in the editor, or the scene is unloading. Every retire (a swap, a satellite strike, a scene-exit drain)
+        /// gathers the world under a NEW GameObject, and one made then is left behind: "Some objects were not
+        /// cleaned up when closing the scene" naming Cell0_RetiringWorld (E-c703a8f80b, six machines). The scene's
+        /// own teardown destroys the cell and its world, and <see cref="OnDestroy"/> retires the books, so a retire
+        /// has nothing to do. Guarding here, where the root is made, covers every caller; the conveyor's own guard
+        /// (60a65a11e7) covered one, and the error came back after a Menu_Main session on 2026-12-03.
+        /// <para>Three signals, because none is reliable alone on a Play-mode exit: the scene still reads as
+        /// loaded there, and <see cref="Application.quitting"/> may be raised after the OnDestroy calls.
+        /// <see cref="CosmicShore.Core.ApplicationLifecycleManager.IsQuitting"/> is set in OnApplicationQuit, which runs before any
+        /// of them, and the editor turns isPlayingOrWillChangePlaymode off the moment Play is stopped.</para>
+        /// </summary>
+        bool WorldIsClosing
+        {
+            get
+            {
+                if (CosmicShore.Core.ApplicationLifecycleManager.IsQuitting) return true;
+#if UNITY_EDITOR
+                if (!UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) return true;
+#endif
+                return !gameObject.scene.isLoaded;
+            }
+        }
+
+        /// <summary>
         /// Hand this cell's world to the prism pool because its SCENE is about to be replaced, so the next scene's
         /// lay re-issues the same prisms instead of cloning them again.
         ///
@@ -83,6 +108,7 @@ namespace CosmicShore.Gameplay
             if (!Application.isPlaying) return false;
             if (IsSatellite) return false;          // a satellite's world is struck by its owner
             if (_swapping || _retiringForSceneExit) return false;
+            if (WorldIsClosing) return false;       // the unload takes the world; a root made now is left behind
             // `environment == gameObject` is SpawnEnvironment's "a build is pending" sentinel.
             if (environment == gameObject) return false;
             if (!environment && (requireEnvironment || (spawnedLifeForms.Count == 0 && trackedBlocks.Count == 0)))

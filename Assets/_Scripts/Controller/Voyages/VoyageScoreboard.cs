@@ -29,6 +29,8 @@ namespace CosmicShore.Gameplay
             Heist = 6,
             /// <summary>A Leviathan voyage was decided (it was felled, or it sank into the deep): Venture further or Finish.</summary>
             Leviathan = 7,
+            /// <summary>The Ark Race was decided (Gullbone's window shut, or the squad's Ark went out): Finish or Race again.</summary>
+            ArkRace = 8,
         }
 
         /// <summary>One seat's row.</summary>
@@ -80,6 +82,51 @@ namespace CosmicShore.Gameplay
         /// <summary>Leviathan: the kaiju's name, and the share of its hunt the squad's trails drew off the Ark (0-1).</summary>
         public string Kaiju = string.Empty;
         public float Lured;
+        /// <summary>Ark Race: the winning Ark's name (empty when every Ark went out), whether the squad's own Ark went out,
+        /// and the standings already worded ("Jade Ark 44 / Ruby Ark 39 / Gold Ark out").</summary>
+        public string RaceWinner = string.Empty;
+        public bool RaceOut;
+        public string RaceStandings = string.Empty;
+        /// <summary>Ark Race: every Ark in finishing order with her crew and what each vessel collected (the race board,
+        /// Shombith 2026-12-03: "the end game scoreboard to be interesting about AI vessels as well how much they
+        /// collected"). Empty on any other board.</summary>
+        public readonly List<RaceArk> RaceArks = new();
+
+        /// <summary>Who flew a vessel of a race crew.</summary>
+        public enum RaceSeatKind
+        {
+            You = 0,
+            Wingmate = 1,
+            Ai = 2,
+            Friend = 3,
+        }
+
+        /// <summary>One vessel of an Ark's crew and the crystals it collected (banked and still carried).</summary>
+        public sealed class RaceSeat
+        {
+            public VesselClassType Vessel;
+            public RaceSeatKind Who;
+            public int Crystals;
+        }
+
+        /// <summary>One Ark at the end of the race: her place (0: out), name, colour (traced through the colour set by the
+        /// run), what she banked, when she came in or the leg she went out on, and her crew.</summary>
+        public sealed class RaceArk
+        {
+            public string Name = string.Empty;
+            public UnityEngine.Color Color = UnityEngine.Color.white;
+            public int Place;
+            public int Hold;
+            public bool You;
+            public bool Out;
+            public bool Finished;
+            /// <summary>Race seconds when she came in (finished) or went out.</summary>
+            public float At;
+            /// <summary>The leg she went out on (1-3), and her hull then (0-1).</summary>
+            public int OutLeg;
+            public float OutHull;
+            public readonly List<RaceSeat> Crew = new();
+        }
 
         public readonly List<Row> Rows = new();
         /// <summary>A named voyage's places in order, for the run line over the awards (Frogma Rev 134 Awards A): where it
@@ -210,6 +257,8 @@ namespace CosmicShore.Gameplay
             Heist = 6,
             /// <summary>Lure the Leviathan: keep it off the Ark with your trails, fell it at the destination.</summary>
             Leviathan = 7,
+            /// <summary>The Ark Race: three Arks, three routes each, most crystals banked at the finish wins.</summary>
+            ArkRace = 8,
         }
 
         public Kind Goal;
@@ -307,6 +356,41 @@ namespace CosmicShore.Gameplay
         public bool KaijuLured;
         public float KaijuLuredShare;
         public float KaijuLeft;
+
+        /// <summary>Ark Race: the squad's place among the Arks (from 1) and how many race, and the strip's line already
+        /// worded from the authored templates (the run knows the route, the stop and the window), with whether it warns.</summary>
+        public int RacePlace;
+        public int RaceArks;
+        public string RaceLine;
+        public bool RaceThreat;
+        /// <summary>Ark Race: every Ark, in standing order (the race plate and the pause chart); null otherwise.</summary>
+        public VoyageRaceArkFix[] RaceStandings;
+        /// <summary>Ark Race: the race map (the HUD draws it on its side, the pause menu across); null otherwise.</summary>
+        public VoyageRaceChart RaceChart;
+        /// <summary>Ark Race: the race strip's line and its clock, worded ("Leg 2 of 3 - The thicket - hoop 2 of 3", "1:12").</summary>
+        public string RaceStrip;
+        public string RaceClock;
+        /// <summary>Ark Race: the order the squad can give now ("Stop at Hookwater", empty for none), and the hold prompt
+        /// that offers it near Hookwater ("Hold to stop at Hookwater" and what that does; empty while it is not offered).</summary>
+        public string RaceOrder;
+        public string RaceOrderPrompt;
+        public string RaceOrderLine;
+        /// <summary>Ark Race: the bank window's clock while it is open (empty otherwise).</summary>
+        public string RaceBankClock;
+        /// <summary>Ark Race: every vessel still held at the line (the orders show Ready, not the race order).</summary>
+        public bool RaceHeld;
+        /// <summary>Ark Race: the boost bar under the strip (Shombith, 2026-12-03: "10 crystals banked gives it a boost for 5
+        /// seconds"): its words ("Boost in 4", "BOOST"), the share toward the next boost (0-1), and the share of a boost
+        /// still to run (0 when none is).</summary>
+        public string RaceBoostLabel;
+        public float RaceBoostToward;
+        public float RaceBoost01;
+        /// <summary>Ark Race: how fast it feels, 0-1 (the speed lines): a boost 1, a hoop's surge less, cruising 0.</summary>
+        public float RaceSpeed01;
+        /// <summary>Ark Race: the finish card as the squad's Ark comes into Gullbone (empty hides it).</summary>
+        public string RaceFinishKicker;
+        public string RaceFinishTitle;
+        public string RaceFinishLine;
 
         /// <summary>Copy the Ark's live state from an escort or a job voyage's <see cref="ArkEscortStatus"/>.</summary>
         public void TakeArk(in ArkEscortStatus s)

@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-02-the-pilots-tab-s-words-fields-changed-wi-eab7c6",
+  "to": "Yash",
+  "by": "Shombith",
+  "date": "2026-12-02T19:10:09+00:00",
+  "area": "the Ark menu generator (author_menu_ark.py)",
+  "summary": "The Pilots tab's words fields changed with the Rev 161 C line-up: lore, heritage, page and caption fields removed; identity, count and arrow fields added.",
+  "branch": "claude/project-thread-ab2b1d",
+  "commit": "1d42aa1f8",
+  "paths": [
+    "Assets/_Scripts/UI/Elements/Ark/ArkCrewScreen.cs",
+    "Tools/Build/author_menu_ark.py"
+  ]
+}

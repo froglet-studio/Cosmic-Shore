@@ -98,7 +98,7 @@ namespace CosmicShore.Gameplay
         public virtual float PossessionAimConeDegrees => 50f;
 
         /// <summary>How far the creature's own suction reaches (u) before a rider's Space scales it.</summary>
-        public virtual float PossessionMouthReach => Mathf.Max(LeashMouthReach, PossessionBodyRadius * 2f, 6f);
+        public virtual float PossessionMouthReach => CosmicShore.Utility.MathfNoAlloc.Max(LeashMouthReach, PossessionBodyRadius * 2f, 6f);
 
         static readonly List<Prism> s_possessionScratch = new(96);
 

@@ -1,145 +1,192 @@
-# Swordfish: what is left before it is a complete vessel
+# Swordfish: what is done and what is left
 
-Read-only audit, 2026-11-26, of `origin/Ys-bleeding-edge` at `2a42ec5d0c`. Nothing was run in Unity for this report.
-Every claim names the file or commit it rests on. "Unconfirmed" means I could not check it from the files.
+Second edition, 2026-11-27, of `origin/Ys-bleeding-edge` at `1de131d837`. It replaces the 2026-11-26 audit (in git at
+`fb040cf73e`). Read from the shipped files, the four game docs, the checklist and the Swordfish sessions' reports.
+Nothing was run in Unity for this report.
 
-States: **verified** = seen working by a person in the game; **built** = in the tree, tests or AI runs only;
-**missing** = not in the tree.
+States: **flown** = seen working by a person; **machine-verified** = compiled in Unity, its tests pass there and an
+all-AI match ran; **built** = in the tree only; **missing**.
 
-**Short answer.** Nothing about the Swordfish is verified by a person. All four abilities, all four level-5 upgrades
-and all four games are built and wired. The loop board shows `b b b` for every element and no `D`
-(`Docs/ElementalLoop/STATUS.md` line 30). What is truly missing is small: sound slots for the abilities, fresh card
-art, baked layouts for Riposte's arena, and a set of decisions. The rest is flying it.
+**Short answer.** In two days the Swordfish went from "built, mostly never run" to machine-verified in all four
+games: each compiles in Unity, its tests pass there, and an all-AI match ran on every rung at real speed. The small
+missing pieces are closed (sound slots, card art, gate tests, Riposte's held seats). What is left is almost all a
+person's: nobody has flown the vessel or any of its games, so no loop step is signed (`STATUS.md` line 30 is still
+`b b b` four times), and five decisions are open.
 
-Owner: the Swordfish kit is Garrett's (`SWORDFISH.md`, approvals in `Docs/Approvals/Garrett/`). The four games' recent
-work is Yash's.
+Most of this is on `Ys-bleeding-edge` only. PR #2403 took the work up to 2026-11-26 into `bleeding-edge`; the
+2026-11-27 Unity runs, the sound slots, the Cleave targets and the offline boot fix are not there yet.
 
-## 1. Abilities and level-5 upgrades
+## 1. What changed since the first audit
 
-Source: `Assets/Resources/ElementalAbilityMaps/Swordfish.asset` (labels, descriptions, unlock 5 / relock below 4).
+| First audit's TODO | Now | Rests on |
+|---|---|---|
+| 1 Compile and run the tests | **done**: Spearline 33/33, Riposte 31/31, Palisade 18/18, Cleave 21/21, level-5 gates 3/3 | `fb8b67b09a`, `34e1b0cfb4`, `855cd26727`, `edc1a749f3` |
+| 2 One all-AI match per rung at 1x | **done** in all four games (section 3) | same commits, `46c85ba2ed`, `0cb1aedaac` |
+| 3 Decisions | **open** (section 5) | - |
+| 4 Fly each ability and upgrade | **open** | - |
+| 5 Fun cards | **open** | `loop.json` |
+| 6 Fly I1-I4 | **open**; Palisade's score problem is gone, Cleave's targets are re-set, Spearline's ladder is still flat | `07ada7c6bf`, `1de131d837`, `c05031289c` |
+| 7 Riposte AI on human seats it holds | **done**, compiled and seen armed on the host seat in the editor; a mid-match hand-over is not tried | `126073453e`, `RIPOSTE.md` 5 |
+| 8 Re-judge Palisade, Cleave pace, watch the AIs | Palisade re-judged; Cleave re-targeted; **nobody has watched an AI** | `07ada7c6bf`, `a7a530d779`, `1de131d837` |
+| 9 Sound slots | **done, empty**: six slots; not confirmed in the Inspector | `9900b53475` |
+| 10 Bake Riposte's arena | **open** (Linux only) | `RIPOSTE.md` 5 |
+| 11 Card art | **done**, all four re-rendered 2026-11-27 | `81fb470183`, `1a30c0aff0`, `b1d4d29754`, `f3da650f20` |
+| 12 Level-5 gate tests | **done**, 3/3 pass in Unity | `447518919d`, `CLEAVE.md` |
+| 13 Left-overs | **open** | - |
 
-| Element | Ability | Scales with the element | Level-5 upgrade | Gate in code | Gate in asset | State |
-|---|---|---|---|---|---|---|
-| Charge | Energize | petals a sword hit takes | Sword Steal | `VesselOvertakeBySkimmerEffectSO.cs:256` | `SwordfishSwordStealBySkimmerEffect.asset` `stealUpgradeElement: 1`, in `SwordfishForceFieldSkimmerImpactorDataContainer.asset` | built |
-| Mass | Afterimage | afterimage volume | Danger Afterimages | `SwordfishSwordAfterimageConfigSO.cs:91`, used at `SwordfishSwordAfterimage.cs:172` | `SwordfishSwordAfterimageConfig.asset` `dangerUpgradeElement: 2` | built |
-| Space | Blade Reach | blade 24 to 40 | Shield Breaker | `ShieldSkimmerScaleConfigSO.cs:197`, used in `ShieldSkimmerScaleDriver.cs:185-187, 447` and `SwordfishSkimmerDamagePrismEffectSO.cs:130` | `ShieldSkimmerScaleConfig.asset` `superShieldUpgradeElement: 3` | built |
-| Time | Quickdraw | hold, cooldown and swipe recovery | Flurry | `SwordfishShieldSwipeConfigSO.cs:142`, used at `ShieldSwipeActionExecutor.cs:444` | `SwordfishShieldSwipeConfig.asset` `flurryUpgradeElement: 4` | built |
-| Omni | Surge | - | - | `SwordfishVesselSurgeByCrystalEffectSO.cs`, `SwordfishSurgeSwordRing.cs` | `SwordfishVesselSurgeByCrystalEffect.asset` | built |
+Also fixed on the way: the offline boot died after the data-init timeout, which stopped the smoke matches
+(`23dd974a86`); the card art harness now runs on Windows (`b1d4d29754`).
 
-- All four upgrades go through `IsUpgradeActive` (the replicated bit), none reads a raw level.
-- Edit-mode tests exist for Quickdraw, the afterimage, the Surge ring, the HUD, the combos and the bill pose
-  (`Assets/_Scripts/Tests/Editor/Swordfish*Tests.cs`). No test names Sword Steal, Danger Afterimages or Shield Breaker
-  on the Swordfish (only `SwordfishQuickdrawTests` and `RhinoLevelFiveKeysTests` touch an upgrade gate).
-- **Never seen in play.** `SWORDFISH.md` "In-editor verification" (7 steps) and four checklist sections are still
-  marked not editor-verified: `Docs/UNITY_VERIFICATION_CHECKLIST.md` lines 1025, 1044, 1897, 1950, and 25213 (the rename).
-- Open kit question for Garrett (`SPEARLINE.md` section 6): Quickdraw does nothing in a race, because recovery starts
-  on release and a held stroke never meets it.
-
-## 2. HUD, icons, sound, text
+## 2. Abilities, upgrades, HUD, sound
 
 | Item | State | Rests on |
 |---|---|---|
-| HUD variant, 14 icon parts wired | built | each `AbilityIcons/Swordfish/Parts/*.png` guid appears once in `SwordfishHUDVariant.prefab`; `SwordfishVesselHUDView.cs` |
-| Surge (omni) icon | built | `Core/Swordfish_Surge.png`, one reference in the HUD prefab |
-| The four composed icons (`Swordfish_Energize/Afterimage/BladeReach/Quickdraw.png`) | referenced by no asset | `git grep` of their guids: none. May be by design (the HUD draws parts); unconfirmed whether the hangar's upgrade page needs them |
-| Authored text: labels and descriptions, ability and upgrade | built | the ability map asset |
-| Sound: 24 combo slots | placeholder | all point at `event:/SFX/Oneshots/Gameplay sfx/Skim`; listed in `Docs/AudioSystem/sound_placeholders.json` with targets `SFX/Vessels/Swordfish/Combo ...` |
-| Sound: drift release | placeholder | same ledger, target `SFX/Vessels/Swordfish/Drift release` |
-| Sound: energize, swipe, afterimage, Surge, shield break, steal | **missing** | no `EventReference` field in any Swordfish executor, config or effect except `SwordfishSwordComboLibrarySO.cs:90` |
-| Engine sound | Rhino's | `Swordfish.prefab:1379` `space ship engine main Rhino` |
-| Class card, hangar art, model | built | `SO_Class_Swordfish.asset`, `Swordfish_Hangar_Preview.png`, `Swordfish.fbx` |
-| Crystal hull fusion bakes | Rhino's, stale | `SWORDFISH.md` Follow-ups |
-| Vessel Studio page | missing | no Swordfish page under `Docs/Studios/VesselStudio/` |
+| Energize, Afterimage, Blade Reach, Quickdraw, Surge | built, not flown | `Assets/Resources/ElementalAbilityMaps/Swordfish.asset` |
+| Sword Steal (Charge 5), Danger Afterimages (Mass 5), Shield Breaker (Space 5) | wired; a test fails if the gate is removed; 3/3 in Unity | `SwordfishLevelFiveGateTests.cs` |
+| Flurry (Time 5) | wired; covered by `SwordfishQuickdrawTests` (not confirmed run in Unity) | `SwordfishShieldSwipeConfigSO.cs:142` |
+| HUD, 14 icon parts, Surge icon, authored text | built, not looked at in play | `SwordfishHUDVariant.prefab` |
+| Sound: energize, swipe, afterimage, Surge, shield break, steal | slots exist, **empty** by rule; listed in the ledger with targets | `9900b53475`, `sound_placeholders.json` |
+| Sound: 24 combos, drift release | listed placeholders | same ledger |
+| Engine sound, crystal hull fusion bakes | still the Rhino's | `Swordfish.prefab`, `SWORDFISH.md` |
+| The vessel's own edit-mode tests (HUD, Quickdraw, afterimage, Surge ring, combos, bill pose) | not confirmed run in Unity | checklist lines 1086, 1106 |
+
+The seven hand steps in `SWORDFISH.md` "In-editor verification" and the checklist's four Swordfish kit sections are
+still open.
 
 ## 3. The four games
 
-Registrations checked for all four and present: `GameModes` id, `EndConditionOverridesSO` and its window,
-`MiniGameHUD` objective provider, scene in `EditorBuildSettings`, card in `ArcadeGames.asset`, scoring rule, turn
-monitor, toast config in the library, mode preview, generator, card background.
+All four: registered, card seats exactly 4, card art current, compiled in Unity, tests pass in Unity.
 
-| | Spearline (Time, 96) | Riposte (Charge, 97) | Palisade (Mass, 98) | Cleave (Space, 39) |
+| | Spearline (Time) | Riposte (Charge) | Palisade (Mass) | Cleave (Space) |
 |---|---|---|---|---|
-| Card seats | 2 to 4 (`MinPlayersAllowed: 2`) | exactly 4 | exactly 4 | exactly 4 |
-| Own cell configs | none (unconfirmed which cell it uses) | 4 | none (the Barren cell, per `PALISADE.md`) | 4 + spawn profile |
-| Environment by intensity | garden I1-I4 (`fd5145d403`), ruins at I4 | the Lists (`0f31da4d4c`) | lanes, frames, rubble (`a63579354a`) | four arenas + lances (`5269ddfdef`) |
-| Compiled in Unity | yes, 2026-11-23, before the garden; garden unconfirmed | arena and lane AI: yes per `ba00cb40a1` (the doc's section 5 still says no) | **no** for the 2026-11-25 changes | yes |
-| Unity tests | `SpearlineSealsTests` 11/11; garden tests not run in Unity | `RiposteDuelTests` 14/14; yard and lane tests not run in Unity | none run | `CleaveLadderTests` 20 pass |
-| AI match in Unity | I1-I4 finished, before the garden; with the garden: none | I1 at 4x and I2-I4 at 1x, all in the OLD arena and with a wrong seating; none in the Lists | none | all four rungs at 1x, 280/208/161/152 s (`2beef51681`) |
-| Headless judge | 24 of 24 finished with the garden | 24 of 24 (old arena), 64 matches in the Lists | 2026-11-19 only, before the arena | not Cleave's score |
-| Flown by a person | no | no | no | no since the Swordfish took it |
-| Card art | 2026-11-23, older than the garden | 2026-11-23, older than the Lists | 2026-11-23, older than the arena (`PALISADE.md` section 9 asks for a re-render) | 2026-11-23, without lances |
-| Toasts | 9 | 6 | 3 | 5, copy "first-pass" |
+| Unity tests | 33/33 | 31/31 | 18/18 | 21/21 |
+| All-AI match per rung at 1x, I1-I4 | 129.6 / 133.1 / 118.0 / 140.6 s | 84 / 139 / 48 / 187 s (Hard, 2v2) | 91 s each (the clock) | 165 / 154 / 110 / 94 s on targets 300 / 400 / 550 / 600 |
+| Every match ended with a winner, no match error | yes | yes | yes | yes |
+| Arena checked against its model | garden parts placed, none missing | 480 / 1,110 / 2,090 / 3,410 prisms, equal to the census | 11 arena tests | lances in `CleaveLadderTests` |
+| Flown by a person | no | no | no | no |
 
-Known problems, per game:
+What is still wrong or unknown, per game:
 
-- **Spearline.** The ladder is flat: Legendary I1-I3 within 4%, and Medium I1 is its slowest rung
-  (`SPEARLINE.md` 2b). `spearline_race_model.py --self-test` fails on purpose: five seals at I4 pass the fun bar,
-  waiting on a person (section 2). The four editor races with the garden never ran (editor crash). The card's minimum
-  is 2 where the other three are 4.
-- **Riposte.** The Lists have no baked layout and no clip audit (the tools are Linux-only), so the game lays them live
-  with a warning. A 2v2 of four mode AIs has never been played in Unity: the smoke test seats three teams and gives
-  the host seat the stock autopilot, which flies slow and is the duelists' preferred target (section 5). 3v3 and
-  three-domain matches are not judged. The duelist is hand-set, no search.
-- **Palisade.** Never compiled or run in Unity since the arena, the crystal detour and `PalisadeLadderTests` landed.
-  The Mass ability is a minority of the score on every rung (22% at I1, at most 41% at I3; section 5), so the game
-  teaches Afterimage less than it should. The AI judge is from before two changes (afterimages x1.7, team crystals).
-- **Cleave.** The AI finishes every rung but I1 and I2 take two to three times the 90 s aim. 2v2 or three teams is
-  undecided. No UGS stats reporter and no end-game controller of its own (`CLEAVE.md` follow-ups). Nobody has watched
-  the AI or the lances.
-- **Palisade and Cleave both** are due to merge into one Mass-Space game (`Docs/ArcadeRestructure/PLAN.md`, Garrett
-  2026-11-17). Work on their scoring and end-game is likely thrown away; arenas and AI carry over.
+- **Spearline.** The ladder is flat for the AI and I3 is its fastest rung. Three garden changes were measured and
+  none moved a rung by more than the spread: the sword cuts anything near the line and every cut is ramp fuel, so a
+  pillar is fuel, not a cost (`c05031289c`). A steeper ladder needs Spearline's own corner profile or fewer seals at
+  the low rungs; both wait for Yash. The I4 five-seal question is also still open.
+- **Riposte.** No baked layout for the Lists (Linux-only tool), so they are laid live with a warning. Match length
+  swings (48 to 187 s). Nobody watched a hull use a rail or a lane. 3v3 and three-domain matches are not judged. The
+  duelist is hand-set.
+- **Palisade.** Afterimage is 88-91% of what stands at the whistle on every rung, so the game does score the Mass
+  ability (`PALISADE.md` 5, 7.1). The generator's model is wrong by about ten times on trail and is not corrected.
+  Not known: whether the lanes and frames read from a pilot's eye.
+- **Cleave.** I1 and I2 were re-targeted to 165 / 235 after the run above and **not re-played**. 2v2 or three teams
+  is undecided. No UGS stats reporter and no end-game controller of its own, left out on purpose because of the merge.
+- **Palisade and Cleave** are still due to merge into one Mass-Space game (Garrett, 2026-11-17).
 
-## 4. AI
+## 4. AI and loop sign-offs
 
-| Element | AI | State | Rests on |
-|---|---|---|---|
-| Time | `SwordfishAIBoostPolicy_Spearline` + `SpearlineController.Coach.cs` | built, judged headless, raced in Unity before the garden | `loop.json` Swordfish Time 3 |
-| Charge | `RiposteDuelist` + `SwordfishAIBoostPolicy_Riposte`, lane-reading (`ff55fb013b`) | built, judged headless, not watched | `loop.json` Charge 3 |
-| Mass | sword hand + build-or-raid, lane runs | built, judge out of date | `loop.json` Mass 3, `PALISADE.md` 3, 7 |
-| Space | sword hand + stations, crystal turns | built, slow at I1-I2 | `loop.json` Space 3, `CLEAVE.md` |
+| Element | AI | State |
+|---|---|---|
+| Time | trained boost policy + coach | machine-verified on I1-I4 in Unity; not watched |
+| Charge | `RiposteDuelist`, hand-set | machine-verified on I1-I4 in Unity (Hard); not watched |
+| Mass | sword hand + lane runs | re-judged headless 48 of 48, played I1-I4 in Unity; not watched |
+| Space | sword hand + stations | played I1-I4 in Unity; I1-I2 on the newest targets not re-played |
 
-No AI is signed off. No person has watched any of them.
+`loop.json` holds the same five "built" entries as before (Time 1 and 3, Charge 3, Mass 3, Space 3). No step is
+"done", no fun card is answered, and steps 1 and 2 of Charge, Mass and Space still have no entry.
 
-## 5. Loop sign-offs
+## 5. What is left, in order
 
-`Docs/ElementalLoop/loop.json` holds five Swordfish entries, all "built": Time 1 (Garrett, the ramp redesign), Time 3,
-Charge 3, Mass 3, Space 3 (Claude). There is **no entry** for Time 2, or for steps 1 and 2 of Charge, Mass and Space;
-the board fills those as `b` on its own. No fun card is answered for any Swordfish game. Step 0 (the game kit) is
-complete: four games exist. Arenas: Regatta and Brood Rush seat it; steps 4 and 5 are todo.
+| # | What | Done when | Editor | Who |
+|---|---|---|---|---|
+| 1 | Fly the vessel in the Toybox: each ability, each level-5 upgrade at level 5 | all eight seen working; `SWORDFISH.md` and checklist sections closed | yes | a person flies |
+| 2 | Fly each game at one intensity and answer its fun card | four fun cards in `loop.json` | yes | a person flies |
+| 3 | Decide: Spearline's ladder (own corner profile, or fewer seals low) and I4 seals (4 or 5) | written in `SPEARLINE.md` | no | Yash |
+| 4 | Decide: Cleave 2v2 or three teams | `MaxDomainsAllowed` set | no | Yash |
+| 5 | Decide: seats per mode (queued), Quickdraw in a race, when Palisade and Cleave merge | answered in `/approve` | no | Garrett |
+| 6 | Re-play Cleave I1 and I2 on 165 / 235 | two matches near 90 s | yes | Yash's go |
+| 7 | Fly I1-I4 of each game and sign step 2 | each rung harder than the last for a person | yes | a person flies |
+| 8 | Watch each AI once and sign step 3 | four step-3 sign-offs | yes | a person watches |
+| 9 | Bake Riposte's arena and run the clip audit | no live-lay warning | no (Linux) | anyone with Linux |
+| 10 | Run the vessel's own edit-mode tests in Unity; look at the six sound slots in the Inspector | results in the checklist | yes | Yash's go |
+| 11 | Get the 2026-11-27 work into `bleeding-edge` | a PR from `Ys-bleeding-edge` | no | Yash |
+| 12 | Real sounds for the six slots and 25 placeholders | events in the FMOD bank | no | the sound person |
+| 13 | Left-overs: own hull fusion bakes, own engine sound, toast copy read in play | closed or dropped | mixed | Garrett / Yash |
 
-## 6. TODO, in order
-
-"Editor" = needs the Unity editor (one run at a time, on Yash's go). "Person" = someone must fly it or decide.
-
-| # | What | Files | Done when | Editor | Person |
-|---|---|---|---|---|---|
-| 1 | Compile the branch and run the Swordfish edit-mode tests | whole project; `Spearline*`, `Riposte*`, `Palisade*`, `CleaveLadder*`, `Swordfish*` tests | 0 compile errors; every test passes; results in the checklist | yes | Yash's go |
-| 2 | One all-AI match per rung in the three games not yet run in their new environment, at clock 1x | Spearline (garden), Riposte (the Lists, four mode AIs 2v2), Palisade (arena) | 12 matches end with a winner and no match error; times in each game's doc | yes | Yash's go |
-| 3 | Decide the open questions | - | answers written in the docs | no | **Garrett:** seats per mode (queued); Quickdraw in a race; when Palisade and Cleave merge. **Yash:** Cleave 2v2 or three teams; Spearline I4 four or five seals; Spearline card minimum 2 or 4; lower Cleave's I1-I2 targets or change its AI |
-| 4 | Fly the vessel in the Toybox Vessel Changer: each ability, then each level-5 upgrade at level 5 | `SWORDFISH.md` "In-editor verification"; checklist lines 1025, 1044, 1897, 1950, 25213 | each of the 4 abilities and 4 upgrades seen working; checklist sections closed | yes | a person flies |
-| 5 | Fly each game at one intensity and answer its fun card (loop step 1) | the four game docs; `fun_cards.py apply` | four fun cards recorded in `loop.json` | yes | a person flies |
-| 6 | Fix what steps 3-5 show, then fly I1-I4 of each game (loop step 2) | Spearline's flat I1-I3; Palisade's score (trail outweighs Afterimage); Cleave's pace | each rung is harder than the last for a person; step 2 signed in `loop.json` for all four | yes | a person flies |
-| 7 | Make Riposte's AI fill a human seat it holds, as Switchback does | `RiposteController.cs`, `RiposteDuelist.cs` | an idle or AI-flown human seat flies the duelist | compile only | Yash decides (open in `RIPOSTE.md` 5) |
-| 8 | Re-judge the Palisade AI; decide and fix the Cleave AI's pace; watch each AI once | `brood_judge.py --mode Palisade`; `CleaveController` AI | step 3 signed for all four elements | yes for watching | a person watches |
-| 9 | Add empty sound slots for energize, swipe, afterimage, Surge, shield break and steal, and list them | Swordfish executors and configs; `Docs/AudioSystem/sound_placeholders.json` | each has a serialized `EventReference`; the ledger names its target | compile only | Garrett's `/approve` (kit files); real sounds need the sound person |
-| 10 | Bake Riposte's arena layouts and run the clip audit | `bake_prism_layouts.py` (Linux only) | four baked prefabs; no live-lay warning | no (needs Linux) | no |
-| 11 | Re-render the four card backgrounds | `/cardart`, `Assets/_Graphics/ARCADE/CardBackgrounds/` | each card shows its current arena | no | no |
-| 12 | Add tests for Sword Steal, Danger Afterimages and Shield Breaker on the Swordfish | `Assets/_Scripts/Tests/Editor/` | a test fails when each gate is removed | yes (to run) | no |
-| 13 | Smaller left-overs: own crystal hull fusion bakes, own engine sound, toast copy read in play, a Vessel Studio page (optional), UGS stats reporter for Cleave | `SWORDFISH.md` Follow-ups, `CLEAVE.md` follow-ups | each closed or dropped by a person | mixed | Garrett / Yash |
-
-Steps 1 and 2 need no flying and unblock everything else. Steps 4 to 6 are the real remaining work and only a person
-can do them.
-
-## 7. Landed since this audit (checked 2026-11-27 at `57268fb3f3`)
-
-- TODO 7 done in code: a human seat the AI holds duels in Riposte (`126073453e`). Not run in Unity.
-- TODO 11 half done: Riposte's and Cleave's card backgrounds re-rendered (`81fb470183`, `1a30c0aff0`). Spearline's and
-  Palisade's are still from 2026-11-23.
-- TODO 12 done: `SwordfishLevelFiveGateTests.cs` (`447518919d`). Not run in Unity as far as the commit says.
-- Spearline's card now seats exactly 4 (`9ae4252f26`, `934537256a`).
-- Cleave's targets are 300 / 400 / 550 / 600 (`a7a530d779`); the AI times in section 3 are on the old targets.
-- Palisade re-judged headless with the arena: Afterimage is about 90% of the score, not 22% (`07ada7c6bf`). So the
-  "trail outweighs Afterimage" problem in section 3 no longer stands.
-- `RIPOSTE.md` section 5 now says the Lists compile in Unity (`d3649dd000`).
+Items 1, 2, 7 and 8 are the real remaining work and only a person can do them. Items 6 and 10 are the only machine
+runs left.
 
 The six-vessel view is in [`SIX_VESSEL_MATRIX.md`](SIX_VESSEL_MATRIX.md).
+
+## 6. The kit plan (2026-12-01)
+
+Yash's account of 2026-12-01 (not confirmed by Garrett): every kit is Charge, Time, ONE Mass-Space game and, later, a
+Party game; the repo's record is Yash's core game rule of 2026-12-02
+([`PLAN.md`](../ArcadeRestructure/PLAN.md), "Yash's core game rule"). A core game teaches the vessel's ability for its element. The plan was sent to Yash in the session chat. Nothing is merged,
+retired or renamed, and no ability changed. Read from code and assets; nothing was played.
+
+**Time, Spearline.** The fun: slice for ramp fuel, wind up on a straight, stroke into a sealed pane at speed. The seals
+make cutting the fast line, because a sealed ring counts only through a hole. Speed is not settled: the first lap takes
+the AI about 50 s near the 125 u/s empty-tank cap, and it peaks near 500 of 840 u/s. Time already matters, through the
+slice fuel (`SPEARLINE.md` 1, corrected). Before Regatta the AI must learn to keep the tank fed from slices, hold a
+straight, read the armour and stroke once.
+
+**Charge, Riposte.** A scored sword hit already silences the victim, so the Charge idea in that account is in the code. The game did not
+teach it; now the text does. Still missing: a cue on the silenced hull (`RIPOSTE.md` 4a).
+
+**Mass-Space (waits for a yes).** My read: a destroyer whose cuts leave walls. In Palisade about 90% of what stands is
+afterimage, but the sword lays them only after a lit blade goes out (or in a Surge). Garrett decides.
+- *Rule:* Brood Rush's (first to 3 broods), three teams, the volume books on the board. Its wave code is reused as it
+  is (Caleb's area); if it would have to change, stop and report.
+- *Place:* the nucleus starts full of neutral mass. `Cell.DominantDomain` counts Blue too, so no team should hold the
+  claim until it outweighs the neutral mass: cut that down (Space) and let afterimages take the claim (Mass). **A
+  guess, not run:** whether mass laid this way counts as neutral nucleus mass, and whether a match still ends in good
+  time.
+- *Keeps:* Palisade's picket lanes and frames as the way in; Cleave's cage and lances as the core; the sword hand both
+  games trained. *Goes:* the 90 s clock, the prism target and both scoring rules.
+- *Cards:* Palisade and Cleave stay until the new game is flown and approved, then both are deleted (`PLAN.md` ruling
+  6). It needs a new mode id, at least 129 (128 is the Squirrel's Treeline), checked again before it is claimed.
+
+**The ladder.** No card has its own starting levels, so all four use the standard table (`ElementLadder`):
+
+| Rung | Starting levels | Team crystals | Fauna | Where the cards differ |
+|---|---|---|---|---|
+| I1 | rest | none | none | Riposte and Palisade also lay their own element crystals; Spearline's cells have fauna |
+| I2 | 5 in the game's element | none | none | Spearline's cells have fauna |
+| I3 | as I2 | 4 a team, 12 s regrow | none | Riposte's were mostly outside the heap (moved, below); Cleave places its own; Spearline's cells have fauna |
+| I4 | as I2 | as I3 | the game's element | Spearline keeps the Thresher's species, with their element pinned |
+
+**Omni crystals** (scene settings, four players): Spearline 5 on every rung; Riposte and Palisade 8 / 4 / 3 / 1; Cleave
+1. *If level 5 were earned from omni crystals (an idea in Yash's account of 2026-12-01, not a ruling):* the I2 start would go, and the upgrades
+would need another unlock, because today they latch on the element's level. The AIs would have to collect omni
+crystals, and every game would need enough of them. That is a fleet-wide change: about a day for the rule, plus
+placement and AI work per game (a guess).
+
+**Party later (candidates):** a Surge chain, with omni crystals in lines that keep the ring of swords up; or
+Swordfish-only sword ball (Astro League already lets the blade strike the ball).
+
+**Build order.** Sizes are guesses.
+
+| # | Piece | Size | State |
+|---|---|---|---|
+| 1 | Riposte: team crystals in the clearings, the strike explained, a match record. Spearline: a match record, the Time correction | small | on this branch; the crystal placement passes tests outside Unity; the controller changes have not been compiled |
+| 2 | The Mass-Space game | large, about 3 sessions | waits for a yes |
+| 3 | Spearline's own cells and corner profile | medium, needs judge runs | waits for Yash |
+| 4 | The Party game | later | - |
+
+Neither game's environment changed beyond where Riposte's I3 and I4 team crystals float. Spearline's course and cells
+wait for Yash.
+
+**Decisions.** Yash or Garrett: yes or no to the merge, and the new game's name. Garrett: is it a destroyer; should
+Riposte's own crystals be Charge only and absent at I1; should a silenced hull show a cue. Yash: Spearline's cells and
+corner profile. Section 5's open decisions still stand.
+
+**Guesses:** creator or destroyer, the neutral core, 1.4 levels a strike, x2.75 fuel at Time 5, and every size. All
+race and match times are the AI's, never a person's.
+
+### Ready to fly, after a Unity compile and passing tests
+
+| Game | Rung | What changed | What to measure |
+|---|---|---|---|
+| Riposte | I1, then I2 | the card, the hint and the struck toast; a match record line | is the toast understood; seconds to 6 strikes; silences and petals lost a hit |
+| Riposte | I3, then I4 | team Charge crystals in the clearings (at I4 the fourth has no lane) | crystals taken against I2; does a struck pilot run to them |
+| Spearline | I1-I4 | a match record line only; the race is unchanged | lap times (the first one above all), mean and top speed, seals opened on the first pass, closed passes |
+| Palisade, Cleave | - | nothing | section 5 |

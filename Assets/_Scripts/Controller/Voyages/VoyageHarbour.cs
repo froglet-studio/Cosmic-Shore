@@ -79,7 +79,12 @@ namespace CosmicShore.Gameplay
             go.AddComponent<CosmicShore.UI.VoyagePauseChart>().Configure(harbour);
             go.AddComponent<CosmicShore.UI.VoyageVotePanel>().Configure(harbour);
             go.AddComponent<CosmicShore.UI.VoyageRivalPlate>().Configure(harbour);
+            // The Ark Race's screen: the strip, the standings, the race map on its side, the orders (Frogma Rev 157).
+            go.AddComponent<CosmicShore.UI.VoyageRaceHud>().Configure(harbour);
             ArkEscortRun.Finished += harbour.OnEscortFinished;
+            // Missions' cell rules (Frenzy on one domain's volume, the fauna cadence, the nucleus and timer-ring read)
+            // hold for every cell while the harbour stands, and only then: the worlds are shared with freestyle.
+            Cell.SetModeRules(definition ? definition.CellRules : null);
             s_current = harbour;
             RaiseChanged();
             return harbour;
@@ -213,6 +218,33 @@ namespace CosmicShore.Gameplay
                     }
             }));
             return true;
+        }
+
+        /// <summary>A Race again is in hand: the voyage out ends and the same job sails again, so the voyage scene stays
+        /// (it would otherwise go back to the menu when the harbour stops being under way).</summary>
+        public bool SailingAgain { get; private set; }
+
+        /// <summary>
+        /// Sail <paramref name="job"/> again from the start (the Ark Race's Race again, Docs/Voyages/ARK_RACE.md): the
+        /// voyage out is given up, and once it has ended the job sets sail afresh with <paramref name="squad"/>, as the
+        /// quay launched it.
+        /// </summary>
+        public void SailAgain(VoyageJob job, SavedSquad squad = null)
+        {
+            if (job == null) return;
+            SailingAgain = true;
+            GiveUp("sailing again");
+            StartCoroutine(SailAgainWhenIdle(job, squad));
+        }
+
+        System.Collections.IEnumerator SailAgainWhenIdle(VoyageJob job, SavedSquad squad)
+        {
+            float until = Time.unscaledTime + 10f;
+            while (IsUnderway && Time.unscaledTime < until) yield return null;
+            SailingAgain = false;
+            if (!IsUnderway) SetSail(job, squad);
+            // Nothing sailed: the scene hears it and goes back to the menu.
+            if (!IsUnderway) RaiseChanged();
         }
 
         /// <summary>Try the Ark escort again at <paramref name="difficulty"/>, once the fallen one has ended.</summary>
@@ -446,6 +478,7 @@ namespace CosmicShore.Gameplay
         void OnDestroy()
         {
             ArkEscortRun.Finished -= OnEscortFinished;
+            if (_def && Cell.ModeRules == _def.CellRules) Cell.SetModeRules(null);
             VoyageScoreboard.Hide();
             VoyageCourseLink.Stop(OnCourse);
             if (s_current == this) s_current = null;

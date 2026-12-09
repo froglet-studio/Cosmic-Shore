@@ -659,6 +659,17 @@ namespace CosmicShore.Gameplay
         // This individual's rolled variant (element + the block expressing it + level).
         // Passed to offspring so a lineage breeds true instead of re-rolling per birth.
         LifeformVariantPick<FloraVariantTuning>? _variantPick;
+
+        /// <summary>This plant's own rolled variant, for a subclass that records it with something
+        /// it offers the population (the gyroid colony's frontier sites).</summary>
+        protected LifeformVariantPick<FloraVariantTuning>? VariantPick => _variantPick;
+
+        /// <summary>
+        /// The variant the NEXT offspring is born with. This plant's own, so a lineage breeds
+        /// true - except where the birth site already belongs to a lattice of another variant
+        /// (<c>AssembledFlora</c>'s stand-in donor), which overrides this for that one birth.
+        /// </summary>
+        protected virtual LifeformVariantPick<FloraVariantTuning>? OffspringVariantPick => _variantPick;
         bool lineageRegistered;
         int _growthSinceBirth;
         float _lastBirthTime = float.NegativeInfinity;
@@ -869,7 +880,7 @@ namespace CosmicShore.Gameplay
             var child = CellLifeSpawnerBase.SpawnFlora(
                 host, cfg.FloraPrefab, excludedDomain: null, config: cfg,
                 spawnPosition: position, spawnUp: up, spawnRotation: rotation,
-                inherit: _variantPick, preInitialize: ConfigureOffspring, domainOverride: domain);
+                inherit: OffspringVariantPick, preInitialize: ConfigureOffspring, domainOverride: domain);
 
             if (!child) return false;
             return true;

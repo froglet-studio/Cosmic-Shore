@@ -409,6 +409,80 @@ by build (match health by build, a series by build, Data health) keeps one row p
 test checks that All's matches are the sum of the kinds and that a player on two builds is one player of All. The
 default build is still release.
 
+## The coop ladder (2026-12-03)
+
+Garrett asked how close we are to, and the date we first see, **the same two people climbing a game's AI levels
+together in coop**. A pair is exactly two humans on one team against the AI (`teams_vs_ai`, two humans). Each game mode
+is its own ladder: Easy, Medium, Hard, Legendary, and at each level three steps: played together, finished together,
+beat it together. A level counts only once the same pair has beaten the level below in the same game. Every build
+counts (All), and each build kind has its ladder too.
+
+- **`analytics_pairs.py`**. The nightly job (`App.pair_ladder`, before the aggregates rebuild; also once on the first
+  start of a server that never built it) rebuilds `pair_ladder` in **events.db**: one row per build, pair, game and
+  level, with both player ids, the totals, the on-ladder counts and the first time of each step. Erasure deletes a
+  player's rows at once. Every aggregates rebuild then writes `pair_ladder_steps`, `pair_ladder_unlevelled` and
+  `pair_ladder_totals` into aggregates.db: counts and first days only, no ids, so the Ask box can read them.
+- **The AI level**: a coop guest never sent `ai_difficulty` (only the machine that seated the bots knew it), so 65 of
+  213 editor coop plays carried it. Everyone in a teams-vs-AI match faced the same opponents, so a play without one
+  takes a teammate's from the same match (the `plays` table too). From builds after 2026-12-03 the guest sends it
+  itself (`Player.NetAIDifficulty`, protocol 43). A match where neither named one level stays apart, never guessed.
+- **The Coop ladder page** (`GET /v1/pairladder?build`, Matches group, Cosmic Shore only): tiles (pairs, pair matches,
+  the furthest step, matches with no level), the first day any pair reached each step, and per game a table of the
+  pairs that reached each step, how many stand on it as their highest, and the first day.
+- Tests: `test_analytics_pairs.py`.
+
+## Sign-ins, and the browser Toybox's data (2026-12-02)
+
+Shombith, 2026-12-02: "nothing from the web ends up to the analytics ... we also need a chart where we can see how much
+user logged in from what device and which identity provider they used and maybe a graphs to show location and share
+between guest accounts and username accounts".
+
+**Why no web visit had ever arrived.** The browser Toybox never signs in to UGS, and every build started collecting
+only from `OnSignedIn`, so the Toybox was written to collect nothing and never showed the consent screen
+(`Docs/WEBGL_TOYBOX.md` section 2). From 2026-12-02 it shows the same age question and consent as every build and then
+sends to this server only (no UGS), as `web_<install id>`, `build_kind` `web`. `ingest_origins` gained
+`https://froglet.games` beside `www` and `play`.
+
+**`signed_in`** (Froglet Analytics only): Cosmic Shore sends one when collection starts for a signed-in player and again
+when the player id changes, with `provider` (`anonymous`, `username`, `steam`, `apple_game_center`,
+`google_play_games`, `other`, or `none` for the browser Toybox), `account_type` (`guest`, `username`, `platform`,
+`browser`) and `how` (`launch`, `switch`). Tumult (below) takes the same event from its web version (`provider`
+`guest`, `google`, `discord`, `email`; `account_type` `guest` or `account`).
+
+**The Sign-ins page** (`GET /v1/signins`, same build, range, era and device filters as the rest): sign-ins and players
+signed in; the guest and account shares; sign-ins per day by account type; the account split (with **Not recorded**,
+the players of the range no sign-in came from: older builds); sign-ins and players by identity provider; sign-ins by
+device, country, how and build; and every player of the range by device and country from any event, so those two go
+back before `signed_in` existed. Table `sign_ins` (no player id) and the `player_counts` dims `signin`,
+`signin_provider` and `account_type`.
+
+## Two games: Cosmic Shore and Tumult (Shombith, 2026-12-03)
+
+One server and one console keep both games, with a **Cosmic Shore / Tumult** switch in the console's header. Tumult is
+Froglet's browser tabletop game (`froglet-studio/TumultTTG`); its web version sends here.
+
+- **Its own store.** Tumult's events, eras, saved views and queries, notebooks and dashboards live in their own
+  database under `<data_dir>/games/tumult/data`, never in Cosmic Shore's. It starts with no eras (Cosmic Shore's launch
+  plan is not Tumult's).
+- **Its own event list and key, from its repository.** `docs/analytics/EVENT_SCHEMA.json` and
+  `docs/analytics/ingest_key.public` on TumultTTG's `bleeding-edge`, downloaded into `<data_dir>/games/tumult/` when
+  the server starts and again every night (a new event applies at once; a schema with no events or an empty key keeps
+  the files there were). The game list is `GAMES` in `analytics_server.py`; `"games": []` in config.json keeps
+  Cosmic Shore only.
+- **A batch goes to the game whose key it carries**, so a build of one game can never write into the other's data, and
+  an event the game's list does not name is refused. `https://tumult.froglet.games`, `https://www.froglet.games` (the live page at `/tumult/play/`) and `https://tumult.pages.dev` (previews) may send (CORS on the ingest
+  routes only), never read.
+- **A read names its game**: `?game=tumult` on any read or admin route; none is Cosmic Shore. `GET /v1/me` lists the
+  games (`games: [{id, name, ready}]`); a game whose files could not be had yet is `ready: false`, its reads answer 503
+  with the reason, and the nightly job tries again. Every read and admin key opens both games.
+- **What the console shows for Tumult**: Overview, Players, Cohorts, Eras, Retention, Sessions, Sign-ins, Funnels,
+  Releases, Errors, Data health, Ask, the Notebook and the admin pages. The pages built on Cosmic Shore's own events
+  (Play types, Matches, Balance, Quits, FTUE, Economy, Social), the Play filter and the Editor, Port and Web builds are
+  hidden. Claude's overnight read is written for Cosmic Shore only.
+
+This replaced the plan of 2026-11-20 to run Tumult as a second instance of the server beside this one (its own service,
+port, keys and address): that instance was never set up, so its address never answered and no Tumult data was kept.
+
 ## Backups and restore
 
 Shombith, 2026-11-07: off-VM copies come from the **Oracle boot-volume backup policy** (daily at 05:00 UTC, 5 kept),

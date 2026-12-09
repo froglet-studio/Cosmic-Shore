@@ -1,0 +1,88 @@
+# Vessel reworks: what an edit of a vessel's ability matrix asks the game to change, and the prompts that start it.
+# Read by Tools/Build/vessel_rework.py (work orders under Docs/LoopAtlas/reworks/) and by the map's vessel workbench
+# (vessels.html), so the prompt the page hands out and the one the steward writes are the same text.
+# Placeholders: {label} {vessel} {id} {title} {why} {by} {state} {changes} {elements} {combos} {branch} {sources}.
+fields:
+- [ability, Ability, The ability's name, as the HUD and the ability map show it]
+- [does, What it does, One or two plain sentences on what the player does and what happens]
+- [trigger, Trigger, The input - Tap, Hold, Tap to stop and tap again to fly]
+- [scales, More of the element, What a higher element level changes]
+- [arch, Loop shape, 'The archetype of its press loop: tap, hold, hold_release, mode, passive, seat, card, omni, off']
+- [upgrade, Level-5 upgrade, The upgrade's name in the ability map]
+- [upgradeDoes, Upgrade does, What the level-5 upgrade adds]
+elements: [Time, Charge, Mass, Space, Omni]
+stages:
+  proposed: Brainstorm. Anyone can propose; nothing changes in the game.
+  planned: Decided by the model's owner. Still no code; the work orders are ready.
+  building: Enacted. A build order is open and a session builds it on its branch.
+  done: The game has it. The vessel's Current kit was rewritten from the change.
+  dropped: Not wanted after all; the reason stays in the ledger.
+intro: |
+  Rework the {label} (froglet-studio/Cosmic-Shore, base bleeding-edge) by ability-matrix change {id}
+  "{title}" ({state}; by {by}). Why: {why}
+
+  The change, element by element (was -> becomes):
+  {changes}
+
+  Branch `{branch}`. If the rework is enacted, run `python3 Tools/Build/loop_atlas.py start {id} --branch {branch}
+  --by <you>` first; if it is only proposed or planned, build nothing until the model's owner enacts it.
+  Keep every CLAUDE.md rule (swim lanes, approvals, the verify rule, no mode changes a vessel). Work the orders
+  below in order; skip none that applies. Open the PR as a draft: a person flies it and signs off fun.
+orders:
+- id: design
+  title: Design the change into the vessel's docs
+  skill: /vessel
+  when: [ability, does, trigger, scales, arch, upgrade, upgradeDoes]
+  text: |
+    Load /vessel and read the {label}'s current kit with `python3 Tools/Build/element_ability_table.py {vessel}`.
+    For {elements}, rewrite the ability docs ({sources}) to say what the ability does after the change, in the
+    kit's voice. Name every number you choose and why. Stop and ask if the change breaks a LOCKED rule.
+- id: code
+  title: Build it in the vessel's actions and ability map
+  skill: /vessel
+  when: [does, trigger, scales, arch, upgrade, upgradeDoes]
+  text: |
+    Implement the change in the {label}'s R_VesselActions (action SOs, executors) and its prefab bindings, and
+    update Assets/Resources/ElementalAbilityMaps/{vessel}.asset (AbilityLabel, AbilityDescription, UpgradeLabel,
+    UpgradeDescription, Input) for {elements}. Scaling goes through ElementalFloat and the level-5 upgrade through
+    its IsUpgradeActive gate. Verify with `python3 Tools/Build/element_ability_table.py {vessel} --gaps` (no
+    disagreement left) and add the hand test to Docs/UNITY_VERIFICATION_CHECKLIST.md.
+- id: label
+  title: Rename it where players read it
+  skill: /vessel
+  when: [ability, upgrade]
+  text: |
+    The name changed for {elements}. Update the ability map labels, the HUD lockup text, the control hints and the
+    touch profile row for the {label} so every place a player reads the name agrees.
+- id: icon
+  title: Redraw the ability icon
+  skill: /ability-icon
+  when: [ability, does]
+  text: |
+    Load /ability-icon and check the {label}'s icons for {elements} against the new ability. Redraw any glyph that
+    no longer says what the ability does, keeping its guid, and attach the before/after sheet to the PR.
+- id: codex
+  title: Update the Fleet Codex
+  skill: /fleet-codex
+  when: [ability, does, trigger, scales, upgrade, upgradeDoes]
+  text: |
+    Update Docs/FleetCodex/abilities.json for the {label} ({elements}) and republish the Fleet Codex with
+    /fleet-codex once the change is on the branch.
+- id: ai
+  title: Retune the AI genes that ride it
+  skill: /vessel-ai
+  when: [does, trigger, scales, arch]
+  combos: true
+  text: |
+    These combos lean on the changed elements and their AI genes may no longer fit: {combos}.
+    Load /vessel-ai. If the {label} has an AI, make it fly the new ability; then correct each gene's cue, dials and
+    done line in Docs/LoopAtlas/model/fleet/{vessel}.yaml on the Proposed layer (genes go to the AI owner to plan,
+    never graduate them yourself).
+- id: atlas
+  title: Land it on the atlas
+  skill: /loop-atlas
+  when: [ability, does, trigger, scales, arch, upgrade, upgradeDoes]
+  text: |
+    In the same PR: `python3 Tools/Build/loop_atlas.py done {id} --by <person> --status part` (a person turns it to
+    signed after flying it). That rewrites the {label}'s Current kit in Docs/LoopAtlas/model/fleet/{vessel}.yaml from
+    the change and rebuilds model.json, BOARD.md and the work orders. Commit them with the build.

@@ -113,6 +113,22 @@ namespace CosmicShore.Utility.PerformanceBenchmark
         }
 
         /// <summary>
+        /// The named marker's time in the last finished frame, in milliseconds; -1 when it is not being recorded
+        /// (not asked for, not in this build, or no frame finished yet). Reads the recorder in flight, so asking
+        /// every frame costs no second recorder.
+        /// </summary>
+        public float LastFrameMs(string name)
+        {
+            for (int i = 0; i < _entries.Count; i++)
+            {
+                var e = _entries[i];
+                if (!string.Equals(e.name, name, StringComparison.Ordinal)) continue;
+                return e.found && e.isTime && e.recorder.Count > 0 ? e.recorder.LastValue * 1e-6f : -1f;
+            }
+            return -1f;
+        }
+
+        /// <summary>
         /// Stops every recorder and folds its frames into a report row. <paramref name="runFrames"/>
         /// is the number of frames the run itself sampled; see <see cref="MarkerBudget.Summarize"/>
         /// for why a marker is averaged over the run rather than over its own samples.

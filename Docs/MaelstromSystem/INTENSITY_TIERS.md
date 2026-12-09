@@ -12,7 +12,7 @@ A Maelstrom at intensity N deals only tier N's games. Every arcade card is in ex
 | 1 | Beginner | only games a new player can pick up and play | 6 |
 | 2 | Great | games we are afraid to change because they are so polished | 1 |
 | 3 | Good | already very fun, room to improve: we want feedback | 7 |
-| 4 | Floor | everything else: played to find games we can raise into 1-3 | 69 |
+| 4 | Floor | everything else: played to find games we can raise into 1-3 | 73 |
 
 ## How the examples fit the model
 
@@ -53,7 +53,7 @@ Each example scored by the model alone (its verdict and any blocker set aside):
 | Breakwater | Sparrow | 0.63 | 3 | 12 | 11.2 | 55 (7) | model | good: maturity 0.63 (mature, not proven settled and widely played) |
 | Serpentine | Serpent | 0.60 | 4 | 28 | 23.6 | 30 (7) | model | good: maturity 0.60 (mature, not proven settled and widely played) |
 
-## 4 Floor (69)
+## 4 Floor (73)
 
 | Game | Hull | Maturity | People | Flights | Ability/min | Commits (14 d) | Placed by | Why |
 |---|---|---:|---:|---:|---:|---:|---|---|
@@ -126,3 +126,7 @@ Each example scored by the model alone (its verdict and any blocker set aside):
 | Reefbuild | Wrasse | 0.05 | 0 | 0 | - | 1 (1) | model | floor: maturity 0.05, no human flight with recorded input long enough to judge it |
 | Blastline | Wrasse | 0.05 | 0 | 0 | - | 1 (1) | model | floor: maturity 0.05, no human flight with recorded input long enough to judge it |
 | Den Builder | Goby | 0.05 | 0 | 0 | - | 1 (1) | model | floor: maturity 0.05, no human flight with recorded input long enough to judge it |
+| Marionette | JewelWasp | 0.00 | 0 | 0 | - | 0 (0) | model | floor: maturity 0.00, no human flight with recorded input long enough to judge it |
+| Gorge | JewelWasp | 0.00 | 0 | 0 | - | 0 (0) | model | floor: maturity 0.00, no human flight with recorded input long enough to judge it |
+| Treeline | Squirrel | 0.00 | 0 | 0 | - | 0 (0) | model | floor: maturity 0.00, no human flight with recorded input long enough to judge it |
+| Undermine | Meerkat | 0.00 | 0 | 0 | - | 0 (0) | model | floor: maturity 0.00, no human flight with recorded input long enough to judge it |

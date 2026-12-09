@@ -48,7 +48,7 @@ A prism visual change has exactly three CPU touchpoints, ever:
 
 Everything in the visual between touchpoints 1 and 3 is `f(clock, initial conditions)`.
 The end time is **analytic** — computable at stamp time — so the swap is scheduled
-through a flat timer list (`PrismTimerManager`-class), never discovered by per-frame
+through a timer queue (`PrismTimerManager`-class), never discovered by per-frame
 progress polling.
 
 ### What conforms and what does not
@@ -57,7 +57,7 @@ progress polling.
 |---|---|
 | One-shot `sharedMaterial` swap + `SyncRenderMaterial()` | ✅ conforming (this IS the end-swap primitive) |
 | One-shot per-instance override stamp (`[MaterialProperty]` IComponentData / one MPB write) | ✅ conforming (this IS the start-stamp primitive) |
-| Flat timer list executing one callback at a known future time (`PrismTimerManager`) | ✅ conforming (this IS the swap scheduler; an O(active timers) due-check per frame is bookkeeping, not animation) |
+| Timer queue executing one callback at a known future time (`PrismTimerManager`: two min-heaps on the end time) | ✅ conforming (this IS the swap scheduler; its per-frame due-check, which takes only due entries off the heap, is bookkeeping, not animation) |
 | A single O(1) global uniform write per frame (a clock publisher) | ✅ conforming (it is not per-prism) |
 | Per-frame/per-tick writes of transform scale, colors, shader params, or positions to animate a visual | ❌ violation |
 | Per-frame mesh rebuild for a morph | ❌ violation |
@@ -131,7 +131,7 @@ re-plumbing, not invention:
 | One-structural-op pooled entity creation | `PrismRenderService.Create` (prototype instantiate + non-structural `SetComponentData`) |
 | The end-state material swap | `MaterialPropertyAnimator.UpdateMaterial`'s `OnAnimationComplete` — already ends every color transition with a `sharedMaterial` swap + `SyncRenderMaterial()` |
 | The end-state mesh swap (pool-equivalent exchange) | The shields' settled handoff: `OctahedronMeshGenerator.GetSharedShieldMesh` + `Prism.SetRenderMeshOverride` + `SetExoticVisualActive(false)` — a per-prism-unique animation settling into a cache-shared batched end state. **This is the reference implementation of "swap to a prism in the end state."** |
-| The swap scheduler | `PrismTimerManager` — flat timer list, one callback at a known future time, already used for shield deactivation |
+| The swap scheduler | `PrismTimerManager` — two min-heaps on the end time, one callback at a known future time, already used for shield deactivation |
 | The clock | The **`_PrismClock` global uniform**, published once per frame by `PrismClock`'s publisher from the SAME value the stamps use (`Time.time`) — CPU and GPU read the same number BY CONSTRUCTION (O(1) per frame, the law's allowed clock publisher). Do NOT use the shader Time node: URP feeds `_Time` from a different clock domain than naive CPU stamps (scaled time since startup, not since level load), which made every bloom evaluate as already finished — prisms popped in fully grown, silently. `Time.time` is scaled, so hitstop/pause freeze prism animation for free — desired. |
 | GPU-driven animation precedent | Blend shapes are already converted to textures for shader-driven animation with no controller scripts (CLAUDE.md ▸ Shader & Visual Development); the explosion/implosion shaders are already parametric in an "amount" — the CPU merely feeds them per frame today. |
 
@@ -713,7 +713,7 @@ the prompter's direction.** `ClockAnimationEnabled` is constant `true`; the form
   global uniform every frame (the graphs' Clock input — never the Time node),
   plus `SettledPast` for behind-the-veil instant settling.
 - **`PrismTimerManager.ScheduleAction` / `CancelScheduledActions`** — the generalized
-  touchpoint-3 scheduler (flat list, one delegate per animation event).
+  touchpoint-3 scheduler (a min-heap on the end time; one delegate per animation event, or a cached static one).
 - No MPB stamp twins, by decision (§4.1): the clock path rides the instanced
   renderer; GameObject-fallback prisms keep the legacy CPU managers until those
   retire.
@@ -2494,13 +2494,14 @@ The under-covered prism frustum-culls away mid-wobble at the screen edge, which 
 mass blinking out. The four rows are pinned by `PrismSuperShieldJiggleTests` so the formula
 cannot quietly regress to the uniform one.
 
-**The settle is guarded, not cancelled.** `PrismTimerManager.CancelScheduledActions` is a linear
-scan of the shared list, so cancelling per stamp would make one blast over N super-shielded
-prisms O(N²) — exactly the case that stamps N prisms in a frame. Instead the callback carries the
-stamp time it was scheduled for and no-ops unless `Prism.LastSuperShieldJiggleTime` still matches,
-which is O(1) and also invalidates a settle left over from a previous life (a pooled prism is
-deactivated, not destroyed, so the scheduler's own null-owner sweep never drops it —
-`Prism.ResetState` clears the stamp time).
+**The settle is guarded, not cancelled.** `PrismTimerManager.CancelScheduledActions` was once a
+linear scan of a shared list, so cancelling per stamp would have made one blast over N
+super-shielded prisms O(N²). It now marks an owner's entries stale without scanning them, apart
+from an occasional heap compaction. The guard stays: the callback carries the stamp time it was
+scheduled for and no-ops unless `Prism.LastSuperShieldJiggleTime` still matches. That check is O(1)
+and also invalidates a settle left over from a previous life (a pooled prism is deactivated, not
+destroyed, so the scheduler's destroyed-owner check does not skip it — `Prism.ResetState` clears
+the stamp time).
 
 **Tuning** is `PrismSuperShieldJiggleConfigSO` (`Resources/PrismSuperShieldJiggleConfig`): duration,
 the tilt floor/ceiling and the impact speed that reaches the ceiling, both wobble rates, and the
