@@ -200,3 +200,22 @@ R1.4. **What the video showed but the PR left out.** The 3.5 % hull swell and th
    so a blind write fights them. They wait for an editor session, not a cloud one.
 R1.5. **An element is a shape.** Each element's shards are the plate the omni crystal is cut from for it (Mass
    triangle, Charge pentagon, Time rhombus, Space square): the element reads with no colour (rule 7).
+
+## 2026-12-09 - round R3, the Orca's missile and the Grizzly bomb (Garrett: "do both of the next changes, /ship them and merge them", with R1's "a bit more juice, but i don't want to over do it")
+
+R3.1. **Keep the beat, change what draws it.** The bomb's ping, collapse and arming flash each had its meaning written
+   beside it in `GRIZZLY_TRIGGER_BOMBS.md`. The flat parts were the sprites that drew those beats (an additive halo, an
+   additive ring, a ribbon comet), so the redraw kept every number that times a beat and swapped only the drawing.
+R3.2. **Turn the material's colour pair round instead of adding a material.** The core's fresnel shader paints its
+   centre slot where a facet faces the camera, so putting the bright face there (and an edge value that lands an
+   edge-on facet on the dark body) gives the fleet's two-tone with no new shader; the vertex push is set to zero for
+   the new parts. A value below zero goes in as a linear vector, because `SetColor` gamma-converts it.
+R3.3. **A prefab with a generator is written through the generator.** `author_grizzly_bomb_assets.py` owns
+   `GrizzlyBomb.prefab`; its gate caught the first draft's hand-wired fields. The look kit's spec feeds it.
+R3.4. **"Cheap" had already been answered; what was left was time.** The missile's round 8 (a body of parts, a faceted
+   flame, a plume tube) stood; the one-frame vanish at the burst was the flat moment left (rule 13). Six plates of the
+   seat's element hide it for 0.32 s.
+R3.5. **Pick a seed for the burst's shape, not just its numbers.** Six shards in a cone came out nearly planar with the
+   first seed (thinnest/longest 0.15 against a 0.25 floor); a search over seeds found a round one (0.42). With few
+   pieces, the seed is part of the look.
+

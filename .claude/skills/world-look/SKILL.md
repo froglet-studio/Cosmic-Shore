@@ -52,7 +52,11 @@ builder, meshes written as native Unity assets with stable guids; `--write`, `--
 within the payoff, no pop, no element colour, one look; `--all`, `--self-test` with 12 negative controls),
 `sheet.py` (an offline still sheet) and `clip.py` (an offline side-by-side MP4, today | the redraw). A round's
 writer takes a spec into the game (`wire_crystal_capture.py`: configs, prefabs rebuilt in place keeping their ids,
-pools). Still to build: the ring-as-volume, lance, trail and veil builders (R2 is the first trail). Until the look
+pools). Round R3 (2026-12-09) added the `shard_shell` builder (plates on the icosahedron's 20 face axes beating together:
+the Grizzly bomb's casing), `FacetedWake.cs` (a wake as faceted tubes, braided when there are several strands: the Orca
+missile's plume and the bomb's comet), `wire_orca_grizzly.py` and `clip_orca_grizzly.py`; a prefab that already has a
+generator (`author_grizzly_bomb_assets.py`) reads the spec instead of being written by the round's wirer. Still to
+build: the ring-as-volume, lance, trail and veil builders (R2 is the first trail). Until the look
 sheet (`/unity-look`) runs, the sheet is Blender Cycles for geometry and motion (the vessel sheets' way) and an
 Amoebius clip for the effect in play (`Docs/claude/VIDEOS_AND_PREVIEWS.md`).
 
@@ -86,5 +90,5 @@ Amoebius clip for the effect in play (`Docs/claude/VIDEOS_AND_PREVIEWS.md`).
   (`Docs/claude/SHADERS_AND_PERFORMANCE.md`) and `audit.py --check` run before the commit.
 - The checklist entry names the sheet; the PR body shows it; the editor look is a hand test in the checklist.
 - Round status: `Docs/Shaders/WORLD_LOOK_SKILL_PLAN.md` section 8 (R0 built 2026-11-07; R1 the crystal capture
-  built 2026-12-09; R2 the Swordfish's blades, R3 the Orca's missile and Grizzly bomb: Garrett's order).
+  built 2026-12-09; R2 the Swordfish's blades; R3 the Orca's missile and Grizzly bomb built 2026-12-09: Garrett's order).
 - In a mature area, bring a side-by-side video (`clip.py`) before wiring: it is what the owner answers (LESSONS R1.3).
