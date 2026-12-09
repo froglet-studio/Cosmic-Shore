@@ -70,7 +70,8 @@ S = dict(kitbutton=K.kit_script("KitButton"), dismiss=C.script("DismissibleHint"
          upnext=C.script("HomeUpNext"), invite=C.script("PartyInviteNotificationPanel"), drain=K.kit_script("KitDrain"),
          gate=C.script("OfflineUIGate"), switcher=C.script("ScreenSwitcher"), themed=H.KIT_THEMED,
          guide_ok=C.script("MenuGuideAlwaysAvailable"), relay=C.script("DoubleTapRelay"),
-         crystal=C.script("MenuCrystalClickHandler"))
+         crystal=C.script("MenuCrystalClickHandler"), titlechip=C.script("HomeTitleChip"),
+         titleframe=C.script("TitleCardFrame"), titleline=C.script("TitleLineView"))
 # Home's full-screen invisible tap surface (HomeScreen/Button) and its relay: a double click flies.
 TAP = dict(go="797780467", rt="797780468", button="797780469", relay="797780479")
 CRYSTAL_HANDLER = "1486013850"
@@ -363,10 +364,45 @@ CHIP = dict(x=40, y=108, w=600, h=112)
 PROFILE_WINDOW = "8675064058193410727"   # Menu_Main's ProfileIconSelectView (author_menu_profile IDS["window"])
 
 
+# Rev 187 A (Shombith, 2026-12-09: "A but this is too big the original size it had was nice"; "A build it"; section 269):
+# the chip keeps its 600 x 112 and sits on the player's title card - the card's frame (TitleCardFrame: halo, rarity band,
+# Depth ground) under the avatar, the name and the crystals, and the banner title on one line under the name after the
+# rarity's pips and name (TitleLineView). HomeTitleChip feeds it and keeps today's plain plate for a player with no title.
+AVATAR = dict(x=24, y=18, s=76)
+NAME = dict(x=122, y=14, w=300, h=34)
+NAME_ALONE_Y = (CHIP["h"] - NAME["h"]) // 2          # the name row centred when there is no title row under it
+TITLE = dict(x=122, y=54, w=300, h=46)
+PIP, PIP_GAP = 8, 5
+FRAME_SHAPE = dict(haloMargin=0.12, cornerCut=0.12, band=0.03, textTop=0.0)   # fractions of 112 (the titles thread's advice)
+
+
+def title_row_node():
+    t = N("Chip/Title", "Title", TL(TITLE["x"], TITLE["y"], TITLE["w"], TITLE["h"]))
+    # The whole row is the button into the profile (the title and card are changed there).
+    t.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("TextLight", 0.0), raycast=True)) \
+        .add("button", 114, lambda ctx, go: mono(go, A.BUTTON, A.selectable()
+             + f"  m_TargetGraphic: {ref(ctx.c('Chip/Title', 'img'))}\n"
+             + A.calls([(SWITCHER, "CosmicShore.UI.ScreenSwitcher", "OnClickProfileNav")])))
+    for i in range(4):
+        pip = t.child(N(f"Chip/Title/Pip{i}", f"Pip{i}", TL(i * (PIP + PIP_GAP), 3, PIP, PIP)))
+        pip.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("TextLight"), K.chrome_sprite("chrome_diamond"), preserve=True))
+    rx = 4 * (PIP + PIP_GAP) + 4
+    rl = t.child(N("Chip/Title/Rarity", "Rarity", TL(rx, 0, 200, 14)))
+    rl.add("cr", 222, K.canvas_renderer()).add("tmp", 114, text("", "Label", tok("NeutralLightest"))) \
+        .add("kt", 114, K.kit_text("Label", "NeutralLightest"))
+    image_node(t, "Chip/Title/Go", "Go", TL(TITLE["w"] - 14, 0, 14, 14), "NeutralLightest", K.chrome_sprite("chrome_chevron"), preserve=True)
+    line = t.child(N("Chip/Title/Line", "Line", TL(0, 18, TITLE["w"], 28)))
+    line.add("view", 114, lambda ctx, go: mono(go, S["titleline"], ""))
+    return t
+
+
 def chip_node():
     n = N("Chip", "PilotChip", TL(CHIP["x"], CHIP["y"], CHIP["w"], CHIP["h"]))
     n.add("in", 114, M.entrance("Rise", distance=14)).add("cg", 225, H.canvas_group(True))
     H.framed(n, "Chip", 14, "SurfaceVeryDark", "SurfaceDark", fill_alpha=0.86)
+    card = n.child(N("Chip/Card", "Card", STRETCH))
+    card.add("frame", 114, lambda ctx, go: mono(go, S["titleframe"], "".join(
+        f"  {k}: {K.f32(v)}\n" for k, v in FRAME_SHAPE.items())))
     image_node(n, "Chip/Divider", "Divider", TL(436, 28, 1, 56), "SurfaceDark")
     cr = n.child(N("Chip/Crystals", "Crystals", TL(456, 26, 130, 60)))
     label(cr.child(N("Chip/Crystals/Label", "Label", TL(0, 0, 130, 16))), "Crystals", "Label", "NeutralLightest")
@@ -375,6 +411,15 @@ def chip_node():
     amt.add("cr", 222, K.canvas_renderer()).add("tmp", 114, text("0", "Data", tok("TextLight"))) \
         .add("kt", 114, K.kit_text("Data", "TextLight"))
     cr.add("display", 114, lambda ctx, go: mono(go, S["crystals"], f"  balanceText: {ref(ctx.c('Chip/Crystals/Amount', 'tmp'))}\n"))
+    n.children.append(title_row_node())
+    n.add("title", 114, lambda ctx, go: mono(go, S["titlechip"],
+          f"  frame: {ref(ctx.c('Chip/Card', 'frame'))}\n"
+          + K.refs_list("plainPlate", [ctx.go("Chip/Fill"), ctx.go("Chip/Border")])
+          + f"  titleRow: {ref(ctx.go('Chip/Title'))}\n  titleLine: {ref(ctx.c('Chip/Title/Line', 'view'))}\n"
+          + f"  rarityLabel: {ref(ctx.c('Chip/Title/Rarity', 'tmp'))}\n"
+          + K.refs_list("pips", [ctx.c(f"Chip/Title/Pip{i}", "img") for i in range(4)])
+          + f"  nameRow: {ref(IDS['name_rt'])}\n"
+          + f"  nameRowYWithTitle: {K.f32(-(CHIP['y'] + NAME['y']))}\n  nameRowYAlone: {K.f32(-(CHIP['y'] + NAME_ALONE_Y))}\n"))
     return n
 
 
@@ -395,8 +440,13 @@ def avatar_nodes():
     return clip
 
 
+STATUS_W = 90
+
+
 def name_nodes():
-    st = N("Name/Status", "Status", R((0, 1), (1, 1), (0, -44), (0, 18), (0.5, 1)))
+    # Rev 187 A: Online follows the name on the name's own row (the row's HorizontalLayoutGroup places it), so the
+    # title line fits under them.
+    st = N("Name/Status", "Status", R((1, 1), (1, 1), (0, -8), (STATUS_W, 18), (1, 1)))
     st.add("cr", 222, K.canvas_renderer()).add("tmp", 114, text("Online", "Label", tok("Cta"))) \
         .add("kt", 114, K.kit_text("Label", "Cta"))
     return st
@@ -506,7 +556,7 @@ def patch_header(p):
     p.children(I["panel_rt"], [k for k in p.kids(I["panel_rt"]) if str(k) != str(p.ctx.rt("Hint"))])
 
     # Avatar: a clear round hit area (the button's target), the avatar art in its round border, the lamp on top.
-    p.rect(I["avatar_rt"], TL(CHIP["x"] + 14, CHIP["y"] + 14, 84, 84))
+    p.rect(I["avatar_rt"], TL(CHIP["x"] + AVATAR["x"], CHIP["y"] + AVATAR["y"], AVATAR["s"], AVATAR["s"]))
     p.body(I["avatar_img"], img_body(tok("TextLight", 0.0), K.kit_sprite("kit_ring_fill"), False, raycast=True), I["avatar_go"])
     clip_rt = p.emit(avatar_nodes(), I["avatar_rt"], I["avatar_rt"])
     p.children(I["avatar_rt"], [clip_rt, I["lamp_rt"]])
@@ -537,13 +587,15 @@ def patch_header(p):
     status_rt = None
 
     # Name + status.
-    p.rect(I["name_rt"], TL(CHIP["x"] + 120, CHIP["y"] + 18, 290, 72))
+    p.rect(I["name_rt"], TL(CHIP["x"] + NAME["x"], CHIP["y"] + NAME["y"], NAME["w"], NAME["h"]))
     p.body(I["name_img"], img_body((1.0, 1.0, 1.0, 0.0), raycast=True), I["name_go"])
-    p.rect(I["name_text_rt"], R((0, 1), (1, 1), (0, 0), (0, 34), (0.5, 1)))
+    p.rect(I["name_text_rt"], R((0, 1), (1, 1), (-(STATUS_W + 8) / 2, 0), (-(STATUS_W + 8), 34), (0.5, 1)))
     p.body(I["name_text"], lambda ctx, g: A.ellipsis(text("Pilot", "H2", tok("TextLight")))(ctx, g),
            sc_go(p, I["name_text"]))
     status_rt = p.emit(name_nodes(), I["name_rt"], I["name_text_rt"])
     p.children(I["name_rt"], [I["name_text_rt"], status_rt])
+    # Rev 187 A: the name at its own width (ellipsised when long), Online right after it.
+    p.add_comp(I["name_go"], "hlg", 114, K.hv_layout(False, (0, 0, 0, 0), 12, 3, (1, 1), (0, 0)))
     lamp = C.field_set(lamp, "statusLabel", ref(p.ctx.c("Name/Status", "tmp")))
     p.replace(I["lamp_comp"], lamp)
 

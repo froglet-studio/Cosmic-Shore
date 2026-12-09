@@ -11950,3 +11950,16 @@ redrawn in place (a change to the record, on his word): the plate is today's chi
 rarity border, with the avatar (76, its ring and lamp), name and Online, the rarity pips over the banner title on one line
 in its family's type (the title is the button into Profile > Customize, with a pencil), the divider and crystals. The two
 badges stay on the card itself; Up next docks under the chip as today.
+
+**Built (2026-12-09, branch `claude/project-thread-nz5byv`, not run in Unity)**: `author_menu_home.py` writes the chip
+in Menu_Main: a `Card` child with `TitleCardFrame` (halo 0.12, cut 0.12, band 0.03 of 112, no scrim; the titles
+thread's component) over the plain Fill and Border; the avatar at (24, 18), 76; the name row at (122, 14), 300 x 34, a
+HorizontalLayoutGroup putting Online right after the name; a `Title` row at (122, 54), 300 x 46 (four pips, the rarity's
+name from the catalog, a chevron, and `TitleLineView` for the banner title), itself a button calling
+`ScreenSwitcher.OnClickProfileNav`. `HomeTitleChip` (`Assets/_Scripts/UI/Screens/`) feeds it from
+`TitleCardData.ForLocalPlayer()` on `PlayerDataService.OnProfileChanged`, `TitleDataService.Changed` and a colour-set
+change; with no title held it shows the plain plate, hides the row and centres the name. Departures from the board: a
+chevron for the pencil (no pencil glyph in the chrome set), no family icon (titles have no glyphs yet). Proof:
+`Docs/Look/home_title_chip_2026-12-09.jpg` (simulated from the scene's rects). Hand test:
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Home pilot chip on the title card".
+
