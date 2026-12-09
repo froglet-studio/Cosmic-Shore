@@ -1255,7 +1255,8 @@ VS_HEAD_H = 92                             # the team's head above its rows: nam
 # in finishing order, turned to this match's title, in place of the ladder whenever the match decided titles.
 SB_TITLECOL = "ScoreboardTitleColumn"
 P.PREFABS = tuple(P.PREFABS) + (SB_TITLECOL,)
-TITLES_W, TITLES_TOP, TITLES_H = 1800, 186, 584   # from under the header's rule to above the buttons, wider than the list
+TITLES_W, TITLES_TOP, TITLES_H = 1800, 186, 774   # under the header's rule, wider than the list, down to the lowered buttons
+TITLES_LOWER = 190                                 # the buttons move down this far while the cards show (784 -> 974)
 TCOL_HEAD, TCOL_FOOT, TCOL_GAP = 44, 60, 10        # the place and score above a card, the reason and count under it
 S.update(titles=script_guid("Assets/_Scripts/UI/ScoreboardTitleCards.cs"),
          titlecol=script_guid("Assets/_Scripts/UI/ScoreboardTitleColumn.cs"))
@@ -1490,6 +1491,7 @@ def title_layer(root):
         f"  group: {{fileID: {ctx.c('Titles', 'cg')}}}\n"
         f"  hiddenWhileShown:\n  - {{fileID: {ctx.c('List', 'cg')}}}\n  - {{fileID: {ctx.c('Versus', 'cg')}}}\n"
         f"  - {{fileID: {ctx.c('Stats', 'cg')}}}\n"
+        f"  lowerWhileShown:\n  - {{fileID: {ctx.rt('Buttons')}}}\n  lowerBy: {TITLES_LOWER}\n"
         f"  row: {{fileID: {ctx.rt('Titles')}}}\n  columnPrefab: {sb_ref(SB_TITLECOL, 'root#col')}\n"
         "  winnerScale: 1.18\n  cardAspect: 1.62\n  columnGap: 36\n  maxCardWidth: 340\n"
         "  firstFlipDelay: 1.05\n  flipStep: 0.25\n"

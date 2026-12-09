@@ -24,6 +24,10 @@ namespace CosmicShore.UI
         [SerializeField] private CanvasGroup group;
         [Tooltip("Hidden while the cards show: the ladder's list, the versus layout, the stats row.")]
         [SerializeField] private CanvasGroup[] hiddenWhileShown = Array.Empty<CanvasGroup>();
+        [Tooltip("Moved down by lowerBy while the cards show (the buttons), so the cards get the board's height; put back on hide.")]
+        [SerializeField] private RectTransform[] lowerWhileShown = Array.Empty<RectTransform>();
+        [Tooltip("Units the lowerWhileShown objects move down while the cards show.")]
+        [SerializeField, Min(0f)] private float lowerBy = 190f;
         [Tooltip("The row the columns are spawned into (no layout group: this view places them).")]
         [SerializeField] private RectTransform row;
         [Tooltip("One pilot's column.")]
@@ -137,6 +141,9 @@ namespace CosmicShore.UI
 
         void SetShown(bool shown)
         {
+            if (shown != IsShown)
+                foreach (var rt in lowerWhileShown)
+                    if (rt) rt.anchoredPosition += new Vector2(0f, shown ? -lowerBy : lowerBy);
             IsShown = shown;
             KitVisibility.SetShown(group, shown);
             foreach (var other in hiddenWhileShown)

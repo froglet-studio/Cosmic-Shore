@@ -13,7 +13,7 @@ namespace CosmicShore.Tests
     /// </summary>
     public class ScoreboardTitleCardsTests
     {
-        const float W = 1800f, H = 584f, Scale = 1.18f, Aspect = 1.62f, Gap = 36f, Max = 340f, Lines = 124f;
+        const float W = 1800f, H = 774f, Scale = 1.18f, Aspect = 1.62f, Gap = 36f, Max = 340f, Lines = 124f;
 
         [TestCase(1)]
         [TestCase(2)]
@@ -30,11 +30,19 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void FourPilotsAreLimitedByHeightNotWidth()
+        public void FourPilotsGetTheBoardsSizes()
         {
-            // The board's Skim Race: four cards; at 584 units tall the winner's card sets the size.
+            // The board's Skim Race: four cards, 400 for the winner and 340 for the rest.
             float w = ScoreboardTitleCards.BaseCardWidth(4, W, H, Scale, Aspect, Gap, Max, Lines);
-            Assert.AreEqual((H - Lines) / (Scale * Aspect), w, 0.01f);
+            Assert.AreEqual(340f, w, 0.01f);
+            Assert.AreEqual(401.2f, w * Scale, 0.1f);
+        }
+
+        [Test]
+        public void ShortLayersAreLimitedByHeight()
+        {
+            float w = ScoreboardTitleCards.BaseCardWidth(4, W, 584f, Scale, Aspect, Gap, Max, Lines);
+            Assert.AreEqual((584f - Lines) / (Scale * Aspect), w, 0.01f);
         }
 
         [Test]

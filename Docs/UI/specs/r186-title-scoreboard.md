@@ -24,8 +24,8 @@ row) whenever the match decided titles; any other match keeps the ladder exactly
 ## Regions
 
 Top to bottom, unchanged above and below: the mode line, the banner ("Ruby victory"), its rule; then the Titles layer
-(1800 x 584, from 186 under the top to just above the buttons) holding one column per pilot; then the buttons (Main menu
-on Y, Play again on A).
+(1800 x 774, from 186 under the top to just above the lowered buttons) holding one column per pilot; then the buttons (Main menu
+on Y, Play again on A), which move down 190 units while the cards show (top 974) so the cards get the board's size.
 
 ## Components
 
@@ -62,8 +62,8 @@ one every 0.25 s in finishing order (the board's `flipin`, .8 s + rank x .25 s).
 
 ## Devices
 
-- PC: 1920x1080, the layer 1800 x 584; four pilots give a 305-unit winner card and 258-unit others (height-limited).
-- Phone: the PC UI scaled by the canvas (match-height). Nine pilots shrink to about 157 units, under the card's
+- PC: 1920x1080, the layer 1800 x 774; four pilots get the board's 401 / 340 cards; six get 309 / 262.
+- Phone: the PC UI scaled by the canvas (match-height). Nine pilots shrink to about 165 units, under the card's
   170-unit small form (the card draws it).
 - iPad: the PC UI scaled by the canvas. No tablet layout.
 - Gamepad: no new selectable; the buttons keep their order and pad keys.
@@ -95,13 +95,13 @@ one every 0.25 s in finishing order (the board's `flipin`, .8 s + rank x .25 s).
 | `ScoreboardTitleCards` (layer, layout, words) | `Assets/_Scripts/UI/ScoreboardTitleCards.cs` (+ `.Card.cs`) | code | - |
 | `ScoreboardTitleColumn` (one pilot, the flip) | `Assets/_Scripts/UI/ScoreboardTitleColumn.cs` | code | - |
 | `Scoreboard.titleCards`, shown after the results, hidden with the board | `Assets/_Scripts/UI/Scoreboard.cs` | code | every mode's scoreboard |
-| `Titles` layer, `ScoreboardTitleColumn.prefab`, the Scoreboard's field, Main menu / Leave lobby on Y | `Tools/Build/author_ingame_hud.py` -> `ScoreboardPanel.prefab`, `ScoreboardTitleColumn.prefab`, `GameCanvas.prefab` | generator | GameCanvas (every mode) |
+| `Titles` layer (lowers `Buttons` while shown), `ScoreboardTitleColumn.prefab`, the Scoreboard's field, Main menu / Leave lobby on Y | `Tools/Build/author_ingame_hud.py` -> `ScoreboardPanel.prefab`, `ScoreboardTitleColumn.prefab`, `GameCanvas.prefab` | generator | GameCanvas (every mode) |
 | tests | `Assets/_Scripts/Tests/Editor/ScoreboardTitleCardsTests.cs` | code | - |
 
 ## Differs from the board
 
-- **The cards are smaller** than the board's 400 / 340: the game keeps its header and buttons where they are, so the
-  layer is 584 tall and four cards come out 305 / 258. The row is wider (1800) than the ladder (1400).
+- **The header stays the game's** (mode line, banner, rule at the top, centred); the board's left-aligned "Kestrel wins"
+  and its line under it are not built. The buttons sit centred, lowered to 974, not at the board's right edge.
 - **No gap to the winner** (Q2).
 - **The banner** keeps the game's "{domain} victory" line, not the board's "Kestrel wins".
 - **The sea art** behind the board (the mode's card art) is not drawn; the scoreboard keeps its own lattice sea.
