@@ -30409,3 +30409,59 @@ in-editor compile, the EditMode tests in Unity, any Unity play, any networked ma
 - [ ] Brood Rush online, two clients, one an Urchin or a Thresher that steals: the thief's VC and VD and the victim's loss match on the host's scoreboard; the host log shows no books warning for either.
 - [ ] Treeline and Undermine (no zone): scores still count the whole cell, and a steal still scores VC + VD.
 - [ ] Brood Rush: a Shrike's super-shielded nest inside the nucleus holds the claim for its team; Astro League's neutral lining still claims nothing.
+
+## 🔴 Orca missile and Grizzly bomb R3: casing shell, braided comet, missile burst (2026-12-09, branch claude/project-thread-v6zfuy)
+
+Not run in Unity (no editor in the cloud session; `unity_refcompile` 0 errors in the changed files, player and editor
+configs; 33 elsewhere from packages the sandbox could not fetch). Merged on Garrett's go. Offline side by side:
+`/mnt/project-files/world-look/orca-grizzly-r3-side-by-side.mp4`. In the editor:
+
+1. EditMode: `WorldLookR3Tests`, `GrizzlyBombSpikeMeshTests`, `GrizzlyTriggerBombTests` green.
+2. Grizzly: throw a bomb (LT or RT). The core and spikes look as before; around it a shell of small red prism plates
+   pings outward and shrinks away about 1.6 times a second; behind it three thin faceted strands braid and unravel
+   (no flat ribbon, no glow sprite, no ring sprite). Each plate shows a bright face and a dark edge, not one flat red.
+3. Freeze it (second pull): spikes snap out as before, the plates flash once, then the shell collapses onto the bomb
+   about 3.5 times a second; the comet tapers away where it flew. Nothing pops at the switch.
+4. Two bombs at once (LT and RT): the two shades still read as two; a pooled bomb thrown again starts with a clean comet.
+5. Orca: each gunner seat launches and bursts a missile: at the burst the body breaks into 6 small plates (sniper
+   squares, fast gun triangles, bomb pentagons) that fly on and are gone in about a third of a second; the plume keeps
+   tapering where it flew exactly as before. The Orca's bomb seat shows the new bomb look.
+6. Check the shell and comet are not inflated by the fresnel shader's push (they should hug the bomb, not stand a unit
+   proud) and are not dark or black (the edge colour is written as a linear vector).
+7. Phone tier (Low): the plates and strands still read; Profiler: no allocation per frame from `GrizzlyBombVisual`
+   or `FacetedWake` beyond the mesh upload.
+
+## 🔴 Crystal capture R1: contrast flare, shard burst, mate spark (2026-12-09, branch claude/project-thread-oy9di0)
+
+Not run in Unity (no editor in the cloud session; `unity_refcompile` 0 errors in the changed files). Garrett
+approved the offline side by side (`/mnt/project-files/world-look/crystal-capture-side-by-side.mp4`). In the editor:
+
+1. EditMode: `CrystalShardBurstTests` and `CrystalCaptureConfigTests` green.
+2. Goby, Meerkat or Starling takes an OMNI crystal: 8 small prism shards (mixed plates) spray into the wake and are
+   gone in about a third of a second; no flat green shell drifts off. No console error from `Impact` or the pool.
+3. A vessel with no fusion for that element takes an elemental crystal: the crystal's cut sharpens as it flies in
+   (faces brighter, body darker, no white-out), then the element's shards (Mass triangles, Charge pentagons, Time
+   rhombi, Space squares) leave.
+4. Squirrel or Manta takes each element: its own fusion plays exactly as before; at the landing the faces flare
+   without washing out and 5 tiny shards flick off the first face. Check a fresnel crystal (Space) keeps its dark body.
+5. Every other vessel's own omni morph (Squirrel ring, Scarab ball, Dolphin, Honeyguide ...) is unchanged.
+6. Phone tier (Low): the shards still read; Profiler shows no allocation per pickup beyond the fusion's spark.
+
+
+## 🔴 Swordfish blade tracers R2: five faceted volumes in place of the hairline ribbons (2026-12-09, branch claude/project-thread-uuy8st)
+
+Not run in Unity (no editor in the cloud session; `unity_refcompile` player and editor configs: 0 errors in the changed
+files). Offline side by side: `/mnt/project-files/world-look/swordfish-blades-side-by-side.mp4`. Affects: the
+Swordfish's sword FX (`SwordfishSwordFXController`), `TeleportContinuity`. In the editor:
+
+1. EditMode: `VolumeTrailGeometryTests` green (six tests, the prefab check among them).
+2. Fly the Swordfish and swipe: five fine white streaks trail the blade tip to hilt, each a faceted square-diamond
+   (a bright face and a dark side visible from the 70 u chase camera), tapering to a point within 0.15 s. No streak
+   while the blade is still. No pink (missing shader) and no console warning from `SwordfishSwordFXController`.
+3. Energize (hold): the streaks go danger red with the blade; a kill's white-out flashes them too.
+4. The streaks are born inside the blade (none hangs past the point at the tip or the hilt), at rest Space and at full
+   Space (the 240 u blade).
+5. Surge (omni crystal): the eight-sword ring shows no streaks on the copies (as before); the pilot's sword keeps its own.
+6. Teleport (a wormhole or a Butterfly fold) with the sword mid-swing: no streak is drawn across the jump.
+7. Phone tier (Low): the streaks still read; Profiler shows no per-frame GC from `VolumeTrail.LateUpdate` and five
+   draws for the streaks at most.

@@ -1,0 +1,84 @@
+{
+  "name": "crystal_capture_burst",
+  "round": "R1 (Docs/Shaders/WORLD_LOOK_SKILL_PLAN.md section 8)",
+  "fact": "the crystal was taken: its element went into the hull, and what is left is the crystal's own facets, spent into the wake",
+  "replaces": "the dandruff husk (an unlit fragment mesh that drifts until it has travelled maxDistance, not on the clock) and the whole-crystal 3x brightness flare",
+  "owner": {
+    "what": "the captured crystal",
+    "size": "crystal radius",
+    "radius_units": [
+      1.5,
+      6.0
+    ],
+    "chase_distance_units": 17
+  },
+  "primitive": "shard_burst",
+  "rules": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    13
+  ],
+  "shards": {
+    "shape_by_element": {
+      "Mass": "triangle",
+      "Charge": "pentagon",
+      "Time": "rhombus",
+      "Space": "square",
+      "Omni": "mixed"
+    },
+    "why_shapes": "each element's shard is the plate the omni crystal is cut from for that element (author_omni_crystal_triangles.py: triangles Mass, pentagons Charge, rhombi Time, squares Space); an element has a SHAPE, never a colour (LOOK_LANGUAGE rule 7)",
+    "count": 8,
+    "plate_radius": 0.26,
+    "thickness": 0.13,
+    "bevel": 0.22,
+    "seed": 20261209
+  },
+  "motion": {
+    "life_seconds": 0.36,
+    "in": "eased",
+    "in_share": 0.15,
+    "out": "dither",
+    "out_from": 0.55,
+    "reach": [
+      0.6,
+      1.2
+    ],
+    "stagger": 0.35,
+    "tumble_revolutions": [
+      0.4,
+      1.1
+    ],
+    "wake_cone_degrees": [
+      35,
+      80
+    ],
+    "why_cone": "sideways round the hull, not down the chase camera's axis: a shard thrown straight back at 17 u fills the lens (sheet round 1)",
+    "why_size": "Garrett 2026-12-09 on sheet 1 (a burst a third of the screen wide): 'i don't want to over do it'; 8 smaller shards, half the reach"
+  },
+  "flare": {
+    "face_gain": 1.35,
+    "body_gain": 0.45,
+    "why": "contrast between facets is what reads; a whole-crystal brightness gain flattens the cut (LESSONS 9, the switch ring). 1.8x clipped the lime faces to yellow on sheet round 1"
+  },
+  "payoff_seconds": 0.44,
+  "colour": "the crystal's own exploding material and its pair (CTA lime when free, the pilot's domain on a team crystal); nothing keyed by element",
+  "material": "the crystal model's explodingMaterial, shared, MaterialPropertyBlock only",
+  "budget": {
+    "triangles": 400,
+    "materials": 1,
+    "renderers": 8
+  },
+  "distances": {
+    "chase": 17,
+    "far": 1000,
+    "far_note": "at 1,000 u a 1.5-6 u crystal is under 2 px; the burst is not meant to read there and the LOD drops nothing (it is gone in 0.36 s)",
+    "card": "not on a card: a capture is a moment of play, not a thing a card shows"
+  }
+}
