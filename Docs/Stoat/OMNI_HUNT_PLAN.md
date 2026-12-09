@@ -1,9 +1,9 @@
 # The Stoat's omni crystal: the Lookout hunt (PLAN, 2026-12-10)
 
-**Status: PLAN, waiting for Yash.** Nothing is built. The artifact to judge it by:
-https://claude.ai/artifact/29RSoZQKmHCBf9mJ6Q3AWU (fly into the crystal, move the reticle, press LT). The build starts only
-after Yash confirms (artifact before game build). Open questions are in section 12, each with the assumption this plan
-makes until he answers.
+**Status: CONFIRMED by Yash on 2026-12-10 and BUILT** (section 14 holds his decision; the as-built record is
+`Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_OMNI_HUNT.md`). The artifact he confirmed:
+https://claude.ai/artifact/29RSoZQKmHCBf9mJ6Q3AWU (fly into the crystal, move the reticle, press LT). Where the text
+below says "assumption, question N", read it as decided.
 
 **Yash's spec (2026-12-10):** "on hitting omni crystal, you get to create the super shielded prism in it's place, and
 we get a zoomed out view of the scene where we can point with our left thumb stick (stoat will be controlled by AI that
@@ -234,3 +234,29 @@ Toybox; a bite on a creature, a rival AI and (Charge 5) a giant; the 5 second ti
 It is a flat top-down sketch with stand-in colours and its own scale. It does not show the real camera angle, the
 prisms and forest between the Stoat and its prey, the real autopilot, the colour set, the latch's real ring or the
 network. Those are judged in the Unity editor after the build.
+
+## 14. Decision, Yash 2026-12-10
+
+Yash answered "Yes, all assumed". Every assumption in section 12 is the decision:
+
+1. The right stick moves the reticle. The left stick does nothing during the view.
+2. The Lookout replaces Fulmen on the Stoat. The Fulmen arcade card is parked until the Mass-Space game is settled.
+3. The prism is the size of the hole's stone and is super-shielded at every Mass level.
+4. The hunt's prey is the Neck Bite's prey.
+5. Time does not slow.
+6. The camera holds the heading it had at the pickup.
+7. An AI Stoat gets the prism and one long-range bite, with no view.
+8. The hunt's bite does not wait for the latch's cooldown, and the latch cools from it.
+9. A second omni crystal during the view lays another prism and restarts the 5 seconds.
+10. The name is Lookout.
+11. The numbers are as proposed, to be judged again in the editor.
+
+**Built 2026-12-10.** Where the build differs from this plan:
+- The ability is a component the omni effect adds to the hull (`StoatOmniHunt`), not an executor on the prefab, so the
+  prefab is untouched.
+- The pilot's reticle and LT are read from the devices directly during the view, because the game's input is
+  paused while the autopilot flies.
+- The camera uses `CustomCameraController.Spectate`, which already blends a held vantage over the chase pose, so the
+  camera controller did not change.
+- The long lunge's give-up time is its flight time plus 0.4 s, capped at 1.5 s.
+- The swing needed one condition (its autopilot places no hole during the view), not an early return on RT.

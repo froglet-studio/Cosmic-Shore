@@ -181,7 +181,12 @@ errors = []
 scene = common.clone_or_stand_down(g, "MinigameFulmen", G_ASSET["MinigameFulmen.unity"], errors, build_scene)
 
 # ── 7. Registries ────────────────────────────────────────────────────────────
-g.register_arcade_card(G_ASSET["ArcadeGameFulmen"])
+# PARKED (Yash, 2026-12-10, Docs/Stoat/OMNI_HUNT_PLAN.md section 9): the Stoat's omni crystal no longer fires Fulmen, so this
+# game has nothing to score. Its card is off the arcade lists (ArcadeGames, OrganicRematchGames, MaelstromData) until the
+# Stoat's Mass-Space game is settled. Everything else of the mode is kept. Set PARKED to False to list it again.
+PARKED = True
+if not PARKED:
+    g.register_arcade_card(G_ASSET["ArcadeGameFulmen"])
 g.register_always_unlocked()
 g.register_build_scene("MinigameSirocco", "MinigameFulmen", G_ASSET["MinigameFulmen.unity"])
 end = g.read_current(lib.END_CONDITIONS)
