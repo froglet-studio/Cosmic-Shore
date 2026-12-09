@@ -68,6 +68,11 @@ namespace CosmicShore.Gameplay
             _seed = NewSeed();
             _shareCorridor = true;
             _seatClients.AddRange(VoyageParty.SeatClients(Mathf.Clamp(_squad.MySeat, 0, SavedSquad.SlotCount - 1)));
+            // The Ark Race's squads: a friend racing for another Ark is not a seat of the host's squad; its seat goes to an AI.
+            if (VoyageLobbyLink.RaceSquads)
+                for (int k = 0; k < _seatClients.Count; k++)
+                    if (_seatClients[k] >= 0 && VoyageLobbyLink.SquadOf((ulong)_seatClients[k]) != VoyageLobbyLink.ArkDomain)
+                        _seatClients[k] = -1;
             HookReports(true);
         }
 
@@ -117,7 +122,9 @@ namespace CosmicShore.Gameplay
         /// <summary>Once a frame: the Ark's pose to or from the party, and the count to it.</summary>
         void TickParty()
         {
-            if (!_following || _shareCorridor)
+            // The Ark Race keeps all three Arks on the host's (VoyageRun.ArkRace.Squads.cs), whichever the friend races for.
+            if (_arkRace != null) TickRaceSquadSync();
+            else if (!_following || _shareCorridor)
             {
                 _arkSync.Tick(Ark, leader: !_following, _legSerial, _sea ? _sea.AnchorRemaining : 0f);
                 if (_following) FollowHostAnchor();
@@ -166,6 +173,7 @@ namespace CosmicShore.Gameplay
         {
             if (!_active || _following || !Raiding || report == null || report.LegSerial != _legSerial) return;
             if (string.IsNullOrEmpty(report.PlayerName)) return;
+            if (RaceSquadReport(report)) return;
             var seat = _raid.SeatOf(report.PlayerName);
             if (seat == null) return;
             seat.Vessel = report.Vessel;
@@ -197,6 +205,7 @@ namespace CosmicShore.Gameplay
                 Element = (int)element,
                 NearArk = nearArk,
                 LegSerial = _legSerial,
+                Squad = _arkRace != null && VoyageLobbyLink.RaceSquads ? (int)ArkRaceRoutes.Order[_raceYou] : 0,
             });
         }
 
@@ -204,7 +213,8 @@ namespace CosmicShore.Gameplay
         void TakeHostTally(VoyageCourse course)
         {
             if (!_active || !_following || course == null || course.LegSerial != _legSerial) return;
-            _raid.Replace(course.Tally);
+            // A friend racing for another Ark than the host's keeps its own count; its Ark's hold is the host's for her.
+            if (!RaceSplitSquad) _raid.Replace(course.Tally);
             TakeRaceCrews(course);
             CheckGoalToast();
         }

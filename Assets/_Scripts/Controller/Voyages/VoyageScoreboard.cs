@@ -107,6 +107,8 @@ namespace CosmicShore.Gameplay
             public VesselClassType Vessel;
             public RaceSeatKind Who;
             public int Crystals;
+            /// <summary>A person's name (you, a friend, a person of another squad); empty for an AI.</summary>
+            public string Name = string.Empty;
         }
 
         /// <summary>One Ark at the end of the race: her place (0: out), name, colour (traced through the colour set by the
@@ -125,6 +127,8 @@ namespace CosmicShore.Gameplay
             /// <summary>The leg she went out on (1-3), and her hull then (0-1).</summary>
             public int OutLeg;
             public float OutHull;
+            /// <summary>How many people raced for her (the Ark Race's squads; the rest of her crew is AI).</summary>
+            public int People;
             public readonly List<RaceSeat> Crew = new();
         }
 
@@ -365,6 +369,9 @@ namespace CosmicShore.Gameplay
         public bool RaceThreat;
         /// <summary>Ark Race: every Ark, in standing order (the race plate and the pause chart); null otherwise.</summary>
         public VoyageRaceArkFix[] RaceStandings;
+        /// <summary>Ark Race: the rival feed, newest first (HUD C), and a number that changes whenever it does.</summary>
+        public System.Collections.Generic.IReadOnlyList<VoyageRaceCall> RaceCalls;
+        public int RaceCallsVersion;
         /// <summary>Ark Race: the race map (the HUD draws it on its side, the pause menu across); null otherwise.</summary>
         public VoyageRaceChart RaceChart;
         /// <summary>Ark Race: the race strip's line and its clock, worded ("Leg 2 of 3 - The thicket - hoop 2 of 3", "1:12").</summary>

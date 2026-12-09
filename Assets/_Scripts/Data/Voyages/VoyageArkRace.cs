@@ -66,6 +66,21 @@ namespace CosmicShore.Data
         public const int Legs = 3;
         public const int Routes = 3;
 
+        /// <summary>
+        /// The race's Arks in one order on every machine (Shombith, 2026-12-08: "3 squads controlling separate arks"):
+        /// Jade 0, Ruby 1, Gold 2. Each squad's machine races as the Ark of its own domain, and the lanes and routes are dealt
+        /// by this index, so every machine agrees which Ark sails where.
+        /// </summary>
+        public static readonly Domains[] Order = { Domains.Jade, Domains.Ruby, Domains.Gold };
+
+        /// <summary>The race index of <paramref name="domain"/>'s Ark (<see cref="Order"/>); Jade's for any other domain.</summary>
+        public static int IndexOf(Domains domain) => domain switch
+        {
+            Domains.Ruby => 1,
+            Domains.Gold => 2,
+            _ => 0,
+        };
+
         /// <summary>Hoops on every leg, the same for every route and every Ark (Shombith, 2026-11-30: "just 3 hoops or
         /// same count of hoops for all domains of ark").</summary>
         public const int HoopsPerLeg = 3;
@@ -235,6 +250,9 @@ namespace CosmicShore.Data
         public void NeedReady(int players) => _needReady = Math.Max(1, players);
 
         public int ReadyCount => _ready.Count;
+
+        /// <summary>True once <paramref name="player"/> has pressed Ready.</summary>
+        public bool IsReady(string player) => !string.IsNullOrEmpty(player) && _ready.Contains(player);
         public int ReadyNeeded => _needReady;
 
         /// <summary><paramref name="player"/> pressed Ready; the count starts when the last one has. False when the race is
@@ -243,6 +261,15 @@ namespace CosmicShore.Data
         {
             if (State != Phase.Held || string.IsNullOrEmpty(player) || !_ready.Add(player)) return false;
             if (_ready.Count >= _needReady) State = Plan.CountdownSeconds > 0f ? Phase.Countdown : Phase.Racing;
+            return true;
+        }
+
+        /// <summary>The host started the race (a party of squads, Docs/Voyages/ARK_RACE.md): a machine still holding starts
+        /// its countdown now, whoever pressed Ready here. False when it was not holding.</summary>
+        public bool StartNow()
+        {
+            if (State != Phase.Held) return false;
+            State = Plan.CountdownSeconds > 0f ? Phase.Countdown : Phase.Racing;
             return true;
         }
 

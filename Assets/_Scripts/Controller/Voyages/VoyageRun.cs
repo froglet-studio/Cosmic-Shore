@@ -1407,8 +1407,9 @@ namespace CosmicShore.Gameplay
         public static Domains LiveDomain(GameDataSO gameData) =>
             // The Ark's one domain, the host's pick (VoyageLobbyLink.ArkDomain; Shombith, 2026-11-21): every seat, the
             // Ark's hull and model and the home harbour fly it. The voyage scene spawns every person's vessel in it
-            // (MenuServerPlayerVesselInitializer), so the local player's domain agrees with it there.
-            VoyageLobbyLink.ArkDomain;
+            // (MenuServerPlayerVesselInitializer), so the local player's domain agrees with it there. The Ark Race's squads
+            // each fly their own Ark's (VoyageLobbyLink.MySquad, ArkDomain outside the race).
+            VoyageLobbyLink.MySquad;
 
         IVesselStatus LocalVessel() => Alive(_context?.GameData?.LocalPlayer?.Vessel);
 
