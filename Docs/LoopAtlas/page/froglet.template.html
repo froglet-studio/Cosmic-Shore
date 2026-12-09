@@ -76,6 +76,16 @@ aside p{margin:0 0 8px}
 #savedpop input{width:100%;margin:4px 0}
 #savedpop .sv{display:flex;gap:4px;align-items:center;margin-top:4px}
 #savedpop .sv button.go{flex:1;text-align:left}
+#profpop{position:absolute;right:12px;top:8px;z-index:6;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:min(360px,92%);max-height:88%;overflow:auto;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:13px}
+#profpop h2{font-size:13px;margin:12px 0 4px}#profpop .split{margin:4px 0 6px}
+#profpop .sv,#quizpop .sv{display:flex;gap:6px;align-items:center;margin-top:8px}
+#quizpop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;background:var(--surf);border:1px solid var(--cta);border-radius:12px;padding:16px 18px;width:min(560px,92%);max-height:88%;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+#quizpop h1{font-size:18px;line-height:1.35}
+#quizpop .qz{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+#quizpop .qz button{text-align:left;font-size:14px;padding:8px 10px}
+dl.learn dt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-top:6px}
+dl.learn dd{margin:2px 0 0}
+ul.learn{margin:4px 0 6px;padding-left:18px}ul.learn li{margin:3px 0}
 .pin{border-left:3px solid #ff7ac0;padding:4px 8px;margin:6px 0;background:var(--deep);border-radius:4px}
 .pin .muted{font-size:11px}
 #toast{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:80%}
@@ -133,6 +143,7 @@ a{color:var(--sel)}
     <label title="Drag back to see the map as it was: things dated after the chosen day fade">When <input id="when" type="range" min="0" max="1000" value="1000" aria-label="Time scrubber" style="width:110px"><span id="whenlbl" class="muted">now</span></label>
     <span id="here" aria-label="Who is here now"></span>
     <button id="saved" class="act" title="Saved views: save where you are, or jump to one you saved" aria-haspopup="true">★ Views</button>
+    <button id="prof" class="act" title="Your profile: what you learned on the Onboarding tab and what you did on the atlas" aria-haspopup="true">◎ Profile</button>
     <label>Layer <select id="layer" aria-label="Layer"><option value="all">All</option><option value="now">Current</option><option value="plan">Planned</option><option value="prop">Proposed</option></select></label>
   </div>
 </header>
@@ -144,6 +155,8 @@ a{color:var(--sel)}
     <div id="status">Loading…</div>
     <div id="toast" role="status" aria-live="polite"></div>
     <div id="savedpop" hidden></div>
+    <div id="profpop" hidden></div>
+    <div id="quizpop" role="dialog" aria-label="Concept test" hidden></div>
     <div id="hint">scroll or pinch to dive · drag to pan · click a circle · arrows walk the tree · Esc goes up</div>
     <div id="crumbs"></div>
     <div id="dock" aria-live="polite"></div>
@@ -426,8 +439,8 @@ function kidsOf(p) {
   const node = id => { const hv = homeOf(id, p.vid) || p.vid; return mkPlace(p, {kind: 'node', id, vid: hv, w: weightOf(hv, id), own: ownSize(hv, id)}); };
   if (p.kind === 'node') {
     const r = rec(p.vid, p.id); if (!r) return null;
-    const c = (r.c || []).filter(x => !x.startsWith('v:') || A.code);
-    out = chunk(p, p.vid, c, id => mkPlace(p, {kind: 'node', id, vid: p.vid, w: weightOf(p.vid, id), own: ownSize(p.vid, id)}));
+    const c = (r.c || []).filter(x => !x.startsWith('v:') || A.code), mkKid = id => mkPlace(p, {kind: 'node', id, vid: p.vid, w: weightOf(p.vid, id), own: ownSize(p.vid, id)});
+    out = r.form === 'ladder' ? c.map(mkKid) : chunk(p, p.vid, c, mkKid);
     const rel = r.r || {};
     for (const name of Object.keys(rel)) {
       if (name === 'risks') continue;  // pinned to the rim instead (rimRisks)
@@ -441,7 +454,7 @@ function kidsOf(p) {
   out.forEach((k, i) => { k.i = i; });
   sizeSiblings(out);
   p.form = formOf(p);
-  if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web', tree = p.form === 'tree', track = p.form === 'track'; p.form = 'pack'; layoutKids(out); if (web && layoutWeb(out)) p.form = 'web'; else if (tree && layoutTree(out)) p.form = 'tree'; else if (track && layoutTrack(p, out)) p.form = 'track'; }
+  if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web', tree = p.form === 'tree', track = p.form === 'track', ladder = p.form === 'ladder'; p.form = 'pack'; layoutKids(out); if (web && layoutWeb(out)) p.form = 'web'; else if (tree && layoutTree(out)) p.form = 'tree'; else if (track && layoutTrack(p, out)) p.form = 'track'; else if (ladder && layoutLadder(out)) p.form = 'ladder'; }
   p.kids = out; return out;
 }
 function placeName(p) { return p.kind === 'node' ? labelOf(p.vid, p.id) : p.kind === 'box' ? p.label + ' · ' + p.items.length : p.label; }
@@ -847,6 +860,7 @@ const EDGE = {
   decides: {c: '#E8B83A', w: 1.4, arrow: 1, word: 'Decides'},
   measures: {c: '#2FBF8F', w: 1.2, dash: [2, 3], word: 'Measures'},
   riskTo: {c: RISK_RED, w: 1, arrow: 1, word: 'Risk to'},
+  needs: {c: '#9aa7b8', w: 1.1, arrow: 1, word: 'Understand first'},
 };
 function elOfId(vid, id) { const m = /(Time|Charge|Mass|Space|Omni)/.exec(id || ''); if (m) return m[1]; const r = rec(vid, id); const m2 = r && /(Time|Charge|Mass|Space)/.exec((r.f && r.f.Element) || r.n || ''); return m2 ? m2[1] : null; }
 function edgeStroke(e, vid, a, b, x1, y1, x2, y2) {
@@ -1078,6 +1092,226 @@ function drawTogether(p, X, Y, R) {
     g.fillStyle = '#c2185b'; g.fillText(String(pins.length), x, y + 0.5); }
   g.restore();
 }
+// ------------------------------------------------------------------------------------------------ onboarding
+// The Onboarding view (Docs/Onboarding/README.md): concepts and facts on a ladder, each pointing (`needs`) at what to
+// understand first. A concept's card: description, examples (more on demand), a test of five questions drawn from its
+// generators (QZ, the same rules as Tools/Build/froglet_atlas/onboarding.py), and who passed it. Passes are kept per
+// person in the atlas database (`passes/<your id>`, written only by you) or in this browser; the profile shows what a
+// person learned and did on the atlas.
+const OB = {mine: {}, all: {}, db: null, synced: false, q: null};
+function obRec(id) { return rec('onboarding', id); }
+function obTables() { const r = obRec('onboarding'); return (r && r.quiz && r.quiz.tables) || {}; }
+function obConcepts() { const V = A.views.onboarding; if (!V || !V.recs) return []; return Object.keys(V.recs).filter(id => V.recs[id].quiz && V.recs[id].quiz.kind === 'concept'); }
+function obIsConcept(id) { const r = obRec(id); return !!(r && r.quiz && r.quiz.kind === 'concept'); }
+function obReady(id, mine = OB.mine) {
+  if (!obIsConcept(id) || mine[id]) return false;
+  const r = obRec(id); return ((r.r && r.r.needs) || []).every(n => !obIsConcept(n) || mine[n]);
+}
+function obUnmet(id, mine = OB.mine) {  // the concepts this one needs that are not passed yet, deepest first
+  const out = [], seen = new Set(), walk = x => { const r = obRec(x); for (const n of (r && r.r && r.r.needs) || []) { if (seen.has(n)) continue; seen.add(n); walk(n); if (obIsConcept(n) && !mine[n]) out.push(n); } };
+  walk(id); return out;
+}
+function obLocal() { try { const o = JSON.parse(localStorage.getItem('fa.passed') || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+function obClean(o) { const out = {}; if (o && typeof o === 'object') for (const k of Object.keys(o).slice(0, 500)) if (/^learn:[a-z0-9-]{1,60}$/.test(k) && typeof o[k] === 'string') out[k] = o[k].slice(0, 40); return out; }
+function obListen(db) {
+  OB.db = db; OB.mine = Object.assign(obLocal(), OB.mine);
+  db.collection('passes').onSnapshot(snap => {
+    OB.all = {}; snap.docs.forEach(d => { const b = d.data() || {}; OB.all[d.id] = {passed: obClean(b.passed), at: String(b.at || '').slice(0, 40)}; });
+    const me = WB.me && WB.me.id; if (me && OB.all[me]) OB.mine = Object.assign({}, OB.mine, OB.all[me].passed);
+    obSync(); dirty = true;
+    nameOf(Object.keys(OB.all)).then(() => { if (S.sel && S.sel.vid === 'onboarding') renderPanel(); });
+  }, () => {});
+}
+async function obSync() {  // passes made in this browser before signing in go to your record once
+  const me = WB.me && WB.me.id; if (!OB.db || !me || OB.synced) return; OB.synced = true;
+  const theirs = (OB.all[me] && OB.all[me].passed) || {};
+  if (Object.keys(OB.mine).some(k => !theirs[k])) { try { await OB.db.doc('passes/' + me).set({by: me, passed: OB.mine, at: new Date().toISOString()}); } catch (e) {} }
+}
+async function obRecord(cid) {
+  OB.mine = Object.assign({}, OB.mine, {[cid]: new Date().toISOString()});
+  try { localStorage.setItem('fa.passed', JSON.stringify(OB.mine)); } catch (e) {}
+  const me = WB.me && WB.me.id;
+  if (OB.db && me) { try { await OB.db.doc('passes/' + me).set({by: me, passed: OB.mine, at: new Date().toISOString()}); return true; } catch (e) { toastMsg('Passed, but it could not be saved to your profile: ' + (e && e.message || e)); return false; } }
+  return true;
+}
+function obPassers(cid) { return Object.keys(OB.all).filter(u => OB.all[u].passed[cid]).sort((a, b) => OB.all[a].passed[cid].localeCompare(OB.all[b].passed[cid])); }
+
+// questions: the same rules as onboarding.py question() and draw()
+function qzEval(src, env) {
+  const s = String(src); let i = 0;
+  const ws = () => { while (s[i] === ' ') i++; };
+  const primary = () => { ws(); if (s[i] === '(') { i++; const v = cmp(); ws(); i++; return v; } if (s[i] === '-') { i++; return -primary(); }
+    let m = /^\d+(\.\d+)?/.exec(s.slice(i)); if (m) { i += m[0].length; return +m[0]; }
+    m = /^[A-Za-z_]\w*/.exec(s.slice(i)); if (!m) throw new Error('bad expression ' + s); i += m[0].length; const id = m[0];
+    if (id === 'min' || id === 'max') { ws(); i++; const args = [cmp()]; ws(); while (s[i] === ',') { i++; args.push(cmp()); ws(); } i++; return Math[id](...args); }
+    if (!Object.prototype.hasOwnProperty.call(env, id)) throw new Error('unknown ' + id); return env[id]; };
+  const mul = () => { let v = primary(); for (;;) { ws(); const c = s[i]; if (c !== '*' && c !== '/') return v; i++; const b = primary(); v = c === '*' ? v * b : v / b; } };
+  const add = () => { let v = mul(); for (;;) { ws(); const c = s[i]; if (c !== '+' && c !== '-') return v; i++; const b = mul(); v = c === '+' ? v + b : v - b; } };
+  const cmp = () => { const a = add(); ws(); const m = /^(<=|>=|==|!=|<|>)/.exec(s.slice(i)); if (!m) return a; i += m[0].length; const b = add(); return {'<': a < b, '>': a > b, '<=': a <= b, '>=': a >= b, '==': a === b, '!=': a !== b}[m[0]]; };
+  const v = cmp(); ws(); if (i < s.length) throw new Error('bad expression ' + s); return v;
+}
+const QZ = {
+  fill: (t, f) => String(t).replace(/\{(\w+)\}/g, (m, k) => f[k] != null ? String(f[k]) : m),
+  show: v => typeof v === 'boolean' ? (v ? 'yes' : 'no') : (typeof v === 'number' && !Number.isInteger(v) ? String(+v.toFixed(2)) : String(v)),
+  shuffle: a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
+  rows: (g, T) => (T[g.table] || []).filter(r => Object.keys(g.where || {}).every(k => String(r[k]) === String(g.where[k]))),
+  question(g, T) {
+    let q, ans, wrong = [];
+    if (g.type === 'pick') {
+      const rows = QZ.rows(g, T); if (!rows.length) return null;
+      const base0 = rows[Math.floor(Math.random() * rows.length)], r = Object.assign({}, base0);
+      if (g.cross) { const others = rows.filter(x => x !== base0); const s2 = others[Math.floor(Math.random() * others.length)]; if (!s2) return null; for (const k of Object.keys(s2)) r[k + '2'] = s2[k]; }
+      q = QZ.fill(g.ask, r); ans = String(r[g.answer]);
+      let valid, pool;
+      if (g.cross) { valid = new Set([ans]); const f = g.answer.replace(/2$/, ''); pool = rows.map(x => String(x[f])); }
+      else { valid = new Set(rows.filter(x => QZ.fill(g.ask, x) === q).map(x => String(x[g.answer])));
+        const base = T[g.table] || [];
+        if (g.among) { pool = base.filter(x => x[g.among] === r[g.among]).map(x => String(x[g.answer])); if (new Set(pool.filter(x => !valid.has(x))).size < 3) pool = pool.concat(base.map(x => String(x[g.answer]))); }
+        else pool = base.map(x => String(x[g.answer])); }
+      pool = pool.concat((g.wrong || []).map(String));
+      for (const w of QZ.shuffle(pool)) { if (!valid.has(w) && wrong.indexOf(w) < 0) wrong.push(w); if (wrong.length === 3) break; }
+    } else if (g.type === 'num') {
+      let env = null;
+      for (let t = 0; t < 400 && !env; t++) { const c = {}; for (const k of Object.keys(g.vars || {})) { const [lo, hi] = g.vars[k]; c[k] = lo + Math.floor(Math.random() * (hi - lo + 1)); } if (!g.when || qzEval(g.when, c)) env = c; }
+      if (!env) return null;
+      q = QZ.fill(g.ask, env); const val = qzEval(g.answer, env); ans = QZ.show(val);
+      if (typeof val === 'boolean') wrong = [QZ.show(!val)];
+      else { const near = [-3, -2, -1, 1, 2, 3, 5, -5, 10].map(d => val + d).concat([val * 2, val > 1 ? Math.floor(val / 2) : val + 4]);
+        for (const w of QZ.shuffle(near)) { const sw = QZ.show(w); if ((val < 0 || w >= 0) && sw !== ans && wrong.indexOf(sw) < 0) wrong.push(sw); if (wrong.length === 3) break; } }
+    } else return null;
+    if (!wrong.length) return null;
+    return {q, options: QZ.shuffle(wrong.concat([ans])), answer: ans};
+  },
+  draw(r, n) {
+    const T = obTables(), gens = QZ.shuffle((r.quiz && r.quiz.gen) || []), out = [], seen = new Set();
+    for (let i = 0; i < n * 30 && out.length < n && gens.length; i++) { let x = null; try { x = QZ.question(gens[i % gens.length], T); } catch (e) {} if (x && !seen.has(x.q)) { seen.add(x.q); out.push(x); } }
+    return out;
+  },
+};
+
+// the ladder: rows by `quiz.row` (0 needs nothing, at the bottom), each row ordered so arrows stay short
+function layoutLadder(out) {
+  if (out.length < 2 || out.length > 160 || out.some(k => k.kind !== 'node')) return false;
+  const rowOf = k => { const r = rec(k.vid, k.id); return (r && r.quiz && r.quiz.row) || 0; };
+  const byRow = new Map(); for (const k of out) { const i = rowOf(k); if (!byRow.has(i)) byRow.set(i, []); byRow.get(i).push(k); }
+  const rows = [...byRow.keys()].sort((a, b) => a - b).map(i => byRow.get(i));
+  const LIM = 0.86, bot = 0.7, top = -0.6, gap = rows.length > 1 ? (bot - top) / (rows.length - 1) : 0;
+  const yOf = i => rows.length > 1 ? bot - i * gap : 0.05;
+  let rr = Math.min(0.15, gap ? gap * 0.36 : 0.15);
+  rows.forEach((row, i) => { const y = yOf(i), half = Math.sqrt(Math.max(0.01, LIM * LIM - y * y)); rr = Math.min(rr, half * 2 / row.length * 0.42); });
+  const place = (row, i) => { const y = yOf(i), half = Math.sqrt(Math.max(0.01, LIM * LIM - y * y)) - rr * 1.1, n = row.length;
+    row.forEach((k, j) => { k.x = n === 1 ? 0 : -half + 2 * half * j / (n - 1); if (n > 1 && n < 5) k.x *= n / 5; k.y = y; k.r = rr; }); };
+  const subj = k => { const r = rec(k.vid, k.id); return (r && r.k) || ''; };
+  rows.forEach((row, i) => { row.sort((a, b) => subj(a).localeCompare(subj(b)) || labelOf(a.vid, a.id).localeCompare(labelOf(b.vid, b.id))); place(row, i); });
+  const at = new Map(out.map(k => [k.id, k]));
+  const mean = (k, rel) => { const r = rec(k.vid, k.id), xs = ((r && r.r && r.r[rel]) || []).map(id => at.get(id)).filter(Boolean).map(o => o.x); return xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : k.x; };
+  for (let pass = 0; pass < 3; pass++) {
+    for (let i = 1; i < rows.length; i++) { rows[i].forEach(k => { k.bx = mean(k, 'needs'); }); rows[i].sort((a, b) => a.bx - b.bx); place(rows[i], i); }
+    for (let i = rows.length - 2; i >= 0; i--) { rows[i].forEach(k => { k.bx = mean(k, 'neededBy'); }); rows[i].sort((a, b) => a.bx - b.bx); place(rows[i], i); }
+  }
+  out.ladderRows = rows.length; return true;
+}
+function drawLadder(p, X, Y, R) {
+  if (R < 160) return;
+  const ks = p.kids || []; let y0 = -Infinity; for (const k of ks) y0 = Math.max(y0, k.y + k.r);
+  g.save(); g.fillStyle = CSS.soft; g.globalAlpha = 0.8; g.font = '600 ' + Math.max(10, Math.min(14, R / 40)) + 'px "Chakra Petch", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'top';
+  g.fillText('Start here: the bottom row needs nothing. Each arrow points to what to understand first.', X, Y + (y0 + 0.03) * R); g.restore();
+}
+function drawLearn(p, X, Y, R) {
+  if (p.kind !== 'node' || p.vid !== 'onboarding' || R < 6 || !obIsConcept(p.id)) return;
+  const passed = !!OB.mine[p.id], ready = !passed && obReady(p.id);
+  if (!passed && !ready) return;
+  g.save(); g.lineWidth = Math.max(1.5, Math.min(4, R / 14)); g.strokeStyle = passed ? '#5bd38a' : CSS.cta; if (ready) g.setLineDash([Math.max(3, R / 10), Math.max(3, R / 12)]);
+  g.beginPath(); g.arc(X, Y, R + g.lineWidth * 1.6, 0, 6.2832); g.stroke(); g.setLineDash([]);
+  if (passed && R > 10) { const a = -Math.PI / 4, bx = X + R * Math.cos(a), by = Y + R * Math.sin(a), br = Math.max(6, Math.min(12, R / 6));
+    g.fillStyle = '#5bd38a'; g.beginPath(); g.arc(bx, by, br, 0, 6.2832); g.fill(); g.strokeStyle = '#00041F'; g.lineWidth = Math.max(1.5, br / 4);
+    g.beginPath(); g.moveTo(bx - br * 0.45, by); g.lineTo(bx - br * 0.1, by + br * 0.38); g.lineTo(bx + br * 0.5, by - br * 0.35); g.stroke(); }
+  g.restore();
+}
+function obName(uid) { if (WB.me && uid === WB.me.id) return 'You'; return TOG.names[uid] || 'Someone'; }
+function learnHTML(p, r) {
+  const q = r.quiz || {};
+  if (p.id === 'onboarding') {
+    const all = obConcepts(), mine = all.filter(id => OB.mine[id]), next = all.filter(id => obReady(id));
+    return `<p>${md(r.d || '')}</p><h2>Your progress</h2><div class="split" title="${mine.length} of ${all.length} concepts passed"><i style="width:${all.length ? (100 * mine.length / all.length).toFixed(1) : 0}%;background:#5bd38a"></i></div>
+      <p class="muted">${mine.length} of ${all.length} concepts passed. A green ring marks what you passed; a dashed ring marks what you are ready for.</p>
+      ${next.length ? `<h2>Ready for you · ${next.length}</h2><div>${next.map(id => chipFor(id, 'onboarding')).join('')}</div>` : ''}
+      <p><button class="act" data-prof="">Open your profile</button></p>`;
+  }
+  if (q.kind === 'fact') return `<p class="muted">A fact. It is stated, not tested, and assumes you understand what it points to.</p><p>${md(r.d || '')}</p>`;
+  const passers = obPassers(p.id), me = OB.mine[p.id], unmet = obUnmet(p.id);
+  const qn = ((r.f || []).find(f => f[0] === 'Questions it can ask') || [])[1] || '';
+  return `<h2>1 · Description</h2><dl class="learn"><dt>What it is</dt><dd>${md(r.d || '')}</dd><dt>What it does</dt><dd>${md(q.does || '')}</dd><dt>How to use it</dt><dd>${md(q.use || '')}</dd></dl>
+    <h2>2 · Examples</h2><ul class="learn">${(q.ex || []).map(e => `<li>${md(e)}</li>`).join('')}</ul><div id="obex"></div><button class="act" id="obmore" title="A new worked example, drawn from the same generators as the test">Another example ↻</button>
+    <h2>3 · Test</h2><p class="muted">${q.pass || 5} questions drawn at random${qn ? ` from the ${esc(qn)} it can ask` : ''}. All ${q.pass || 5} right is a pass.</p>
+    ${unmet.length && !me ? `<p class="muted">Understand these first: ${unmet.slice(0, 8).map(id => chipFor(id, 'onboarding')).join('')}</p>` : ''}
+    ${me ? `<p><span class="chip st"><i class="dot" style="background:#5bd38a"></i>You passed it ${esc(me.slice(0, 10))}</span></p>` : ''}
+    <p><button class="chip go" id="obtest" style="background:var(--cta);color:#00041F;border-color:var(--cta);font-weight:700">${me ? 'Take it again' : 'Take the test'}</button></p>
+    <h2>4 · Passed by · ${passers.length}</h2><div>${passers.length ? passers.map(u => `<button class="chip" data-prof="${esc(u)}" title="Passed ${esc(OB.all[u].passed[p.id].slice(0, 10))}">${esc(obName(u))}</button>`).join('') : `<span class="muted">${OB.db ? 'Nobody yet. Be the first.' : 'Open the atlas full page, signed in, to see who passed it.'}</span>`}</div>`;
+}
+function wireLearn(el, p, r) {
+  el.querySelectorAll('[data-prof]').forEach(b => b.onclick = () => openProfile(b.dataset.prof || null));
+  const more = el.querySelector('#obmore'); if (more) more.onclick = () => { const x = QZ.draw(r, 1)[0], box = el.querySelector('#obex'); if (!x || !box) return;
+    const d = document.createElement('div'); d.className = 'pin'; d.textContent = x.q + ' '; const b = document.createElement('b'); b.textContent = 'Answer: ' + x.answer; d.appendChild(b); box.prepend(d); while (box.children.length > 4) box.lastChild.remove(); };
+  const t = el.querySelector('#obtest'); if (t) t.onclick = () => openQuiz(p.id);
+}
+// the test: five questions, one at a time; all five right is a pass
+function openQuiz(cid) { $('#profpop').hidden = true;
+  const r = obRec(cid); if (!r) return; const qs = QZ.draw(r, (r.quiz && r.quiz.pass) || 5);
+  if (qs.length < ((r.quiz && r.quiz.pass) || 5)) { toastMsg('This test could not draw enough questions.'); return; }
+  OB.q = {cid, qs, i: 0, picks: []}; renderQuiz();
+}
+function renderQuiz() {
+  const pop = $('#quizpop'), z = OB.q; if (!z) { pop.hidden = true; return; }
+  const r = obRec(z.cid), n = z.qs.length;
+  pop.hidden = false; pop.textContent = '';
+  const h = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; pop.appendChild(e); return e; };
+  if (z.i < n) {
+    h('div', `Test · ${r.n} · question ${z.i + 1} of ${n}`, 'kind'); h('h1', z.qs[z.i].q);
+    const box = h('div', null, 'qz');
+    z.qs[z.i].options.forEach(o => { const b = document.createElement('button'); b.className = 'act'; b.textContent = o; b.onclick = () => { z.picks[z.i] = o; z.i++; renderQuiz(); }; box.appendChild(b); });
+    const row = h('div', null, 'sv'); const back = document.createElement('button'); back.className = 'act'; back.textContent = 'Back'; back.disabled = z.i === 0; back.onclick = () => { z.i--; renderQuiz(); };
+    const quit = document.createElement('button'); quit.className = 'act'; quit.textContent = 'Stop'; quit.onclick = () => { OB.q = null; renderQuiz(); }; row.append(back, quit);
+    return;
+  }
+  const right = z.qs.filter((x, i) => z.picks[i] === x.answer).length, pass = right === n;
+  h('div', `Test · ${r.n}`, 'kind'); h('h1', pass ? `${right} of ${n}. Passed.` : `${right} of ${n}. Not yet: a pass is all ${n}.`);
+  z.qs.forEach((x, i) => { const d = h('div', null, 'pin'); const ok = z.picks[i] === x.answer; d.textContent = (ok ? '✓ ' : '✗ ') + x.q;
+    const m = document.createElement('div'); m.className = 'muted'; m.textContent = ok ? 'Right: ' + x.answer : `You said ${z.picks[i]}. The answer is ${x.answer}.`; d.appendChild(m); });
+  if (pass && !z.saved) { z.saved = true; obRecord(z.cid).then(ok => { if (ok) toastMsg(WB.me && OB.db ? 'Passed. It is on your profile.' : 'Passed. Kept in this browser: open the atlas signed in to keep it on your profile.'); dirty = true; if (S.sel) renderPanel(); }); }
+  const row = h('div', null, 'sv'); const again = document.createElement('button'); again.className = 'act'; again.textContent = 'Five new questions'; again.onclick = () => openQuiz(z.cid);
+  const close = document.createElement('button'); close.className = 'act'; close.textContent = 'Close'; close.onclick = () => { OB.q = null; renderQuiz(); }; row.append(again, close);
+}
+// the profile: what a person learned (their passes) and did on the atlas (comments, requests, decisions, saved views)
+async function openProfile(uid) {
+  const pop = $('#profpop'); const me = WB.me && WB.me.id; uid = uid || me || null;
+  await nameOf(uid ? [uid] : []);
+  const self = !uid || uid === me, name = self ? ((WB.me && WB.me.name) || 'You') : obName(uid);
+  if (!A.views.onboarding.recs) { try { await loadView('onboarding'); } catch (e) {} }
+  const passed = self ? OB.mine : ((OB.all[uid] && OB.all[uid].passed) || {});
+  const all = obConcepts(), got = all.filter(id => passed[id]).sort((a, b) => passed[b].localeCompare(passed[a])), next = all.filter(id => obReady(id, passed));
+  const mineOf = list => uid ? list.filter(x => x.by === uid) : [];
+  const pins = mineOf(TOG.pins), reqs = mineOf(WB.req), decs = mineOf(WB.dec);
+  const first = String(name).split(/\s+/)[0], person = !self || (WB.me && WB.me.name) ? 'P:' + first : null, inRepo = person && A.xref[person] ? A.xref[person] : [];
+  const saved = self ? await savedList() : [];
+  const sec = (t, n, body) => `<h2>${esc(t)}${n != null ? ' · ' + n : ''}</h2>${body}`;
+  const when = x => esc(String(x.at || '').slice(0, 10));
+  pop.innerHTML = `<div class="sv"><b style="flex:1">${esc(name)}</b><button class="act" id="profclose" title="Close">×</button></div>
+    ${!uid ? `<p class="muted">Not signed in: this is what this browser kept. Open the atlas full page, signed in, to keep it with your account.</p>` : ''}
+    ${sec('Learned', `${got.length} of ${all.length}`, `<div class="split"><i style="width:${all.length ? (100 * got.length / all.length).toFixed(1) : 0}%;background:#5bd38a"></i></div>` +
+      (got.length ? `<div>${got.map(id => `<button class="chip go" data-view="onboarding" data-id="${esc(id)}" title="Passed ${esc(passed[id].slice(0, 10))}">${esc(labelOf('onboarding', id))}</button>`).join('')}</div>` : '<p class="muted">No tests passed yet.</p>'))}
+    ${next.length ? sec('Ready next', next.length, `<div>${next.map(id => `<button class="chip" data-view="onboarding" data-id="${esc(id)}">${esc(labelOf('onboarding', id))}</button>`).join('')}</div>`) : ''}
+    ${sec('Did on the atlas', pins.length + reqs.length + decs.length, (pins.length + reqs.length + decs.length) ? `<ul class="learn">${
+      pins.map(x => ({at: x.at, h: `Commented on <a data-view="${esc(x.view)}" data-id="${esc(x.on)}" style="cursor:pointer">${esc(labelOf(x.view, x.on))}</a>: ${esc(x.text.slice(0, 90))}`})).concat(
+      reqs.map(x => ({at: x.at, h: `Asked to ${esc(x.step)} ${esc(x.name || x.target || x.on)}`})), decs.map(x => ({at: x.at, h: `Decided: ${esc(x.step)} ${esc(x.target)}`})))
+      .sort((a, b) => String(b.at).localeCompare(String(a.at))).slice(0, 30).map(x => `<li>${x.h} <span class="muted">${when(x)}</span></li>`).join('')}</ul>` : '<p class="muted">Nothing yet: comments, proposals, requests and decisions show here.</p>')}
+    ${self ? sec('Saved views', saved.length, saved.length ? `<div>${saved.map((x, i) => `<button class="chip" data-sv="${i}">${esc(x.name)}</button>`).join('')}</div>` : '<p class="muted">None saved.</p>') : ''}
+    ${inRepo.length ? sec('In the repo', null, `<div>${inRepo.map(v => `<button class="chip go" data-view="${esc(v)}" data-id="${esc(person)}">${esc(viewName(v))} ↗</button>`).join('')}</div><p class="muted">Commits, pull requests and effort, from git.</p>`) : ''}`;
+  pop.hidden = false;
+  pop.querySelector('#profclose').onclick = () => { pop.hidden = true; };
+  pop.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { pop.hidden = true; openIn(b.dataset.view, b.dataset.id); });
+  pop.querySelectorAll('[data-sv]').forEach(b => b.onclick = () => { pop.hidden = true; applySaved(saved[+b.dataset.sv]); });
+}
 // station 9: a planned or building task shows its PR, the suites that test the PR's code, and its measure
 function taskHTML(p, r) {
   const prs = (r && r.r && r.r.prs) || []; if (!prs.length) return '';
@@ -1234,7 +1468,8 @@ function drawPlace(p, X, Y, R, depth) {
   if (r && r.img && R > 8) paintOwn(r.img, X, Y, R);
   else if (R > 26) { const ims = images(p); if (ims) paintImages(ims, X, Y, R * 0.98, Math.min(0.42, (R - 26) / 140) * (R > 220 ? Math.max(0.1, 1 - (R - 220) / 420) : 1) * (dim ? 0.3 : 1)); }
   g.globalAlpha = dim ? 0.35 : 1;
-  const ks = R > 14 ? kidsOf(p) : null;
+  // an Onboarding concept stays a named circle on the ladder; zoom in to see what it needs and unlocks
+  const ks = R > (p.vid === 'onboarding' && p.kind === 'node' && p.id !== 'onboarding' ? 110 : 14) ? kidsOf(p) : null;
   // label
   const name = placeName(p);
   if (R > 9) {
@@ -1257,6 +1492,8 @@ function drawPlace(p, X, Y, R, depth) {
   }
   if (ks && ks.length && R > 50 && p.form === 'orbit' && p.flow) drawOrbit(p, X, Y, R);
   if (R > 12) { drawLive(p, X, Y, R); drawTogether(p, X, Y, R); }
+  drawLearn(p, X, Y, R);
+  if (ks && ks.length && p.form === 'ladder') drawLadder(p, X, Y, R);
   if (ks && ks.length && R > 40 && p.form === 'tree') drawTree(p, X, Y, R);
   if (ks && ks.length && R > 40 && p.form === 'track') drawTrack(p, X, Y, R);
   if (ks && ks.length && R > 70 && depth < 60) drawEdges(ks, X, Y, R);
@@ -1307,7 +1544,8 @@ function renderPanel() {
   const ly = r.ly ? `<span class="chip st">${esc({x: 'Proposed', plan: 'Planned', prop: 'Proposed', now: 'Current'}[r.ly] || r.ly)}</span>` : '';
   let h = `<div class="kind"><span>${esc(ki.label || r.k)}</span>·<span>${esc(viewName(p.vid))}</span>${st}${ly}</div><h1>${esc(r.n)}</h1>`;
   const desc = r.d || r.sum || r.doc || (r.k === 'value' ? '' : '');
-  if (desc) h += `<p>${md(desc)}</p>`;
+  if (p.vid === 'onboarding' && r.quiz) h += learnHTML(p, r);
+  else if (desc) h += `<p>${md(desc)}</p>`;
   if (r.mesh) h += `<div class="plate viewer"><canvas data-mesh="${esc(r.mesh)}" width="680" height="680" aria-label="3D view of ${esc(r.n)}"></canvas>
     <div class="vbar"><button class="chip on" data-vw="mat">Materials</button><button class="chip" data-vw="clay">Clay</button><button class="chip" data-vw="wire">Wireframe</button><button class="chip" data-vw="spin">Pause turning</button><button class="chip" data-vw="reset">Reset</button></div>
     <div class="vinfo muted"></div><div class="vmats"></div><span class="muted">Drag to turn, wheel or pinch to zoom.</span></div>`;
@@ -1348,7 +1586,7 @@ function renderPanel() {
   if (r.body) h += `<details ${r.body.length < 600 ? 'open' : ''}><summary>Read</summary><div class="body">${esc(r.body)}</div></details>`;
   if (r.src) h += `<p class="muted">Source: ${esc(r.src)}</p>`;
   h += `<p class="muted" style="margin-top:14px"><code>${esc(p.id)}</code></p>`;
-  el.innerHTML = h; wire(el); wireActs(el, p, r); wirePins(el, p); const kc = el.querySelector('#keepcopy'); if (kc) kc.onclick = () => copyText(keeperPrompt(A.views[p.vid].man)); el.querySelectorAll('canvas[data-mesh]').forEach(meshViewer);
+  el.innerHTML = h; wire(el); wireActs(el, p, r); wirePins(el, p); if (p.vid === 'onboarding') wireLearn(el, p, r); const kc = el.querySelector('#keepcopy'); if (kc) kc.onclick = () => copyText(keeperPrompt(A.views[p.vid].man)); el.querySelectorAll('canvas[data-mesh]').forEach(meshViewer);
 }
 function alsoIn(p) {
   const r = rec(p.vid, p.id) || {}; const out = [], seen = new Set([p.vid]);
@@ -1518,13 +1756,14 @@ async function loadWorkbenches() { try { WB.data = await getJSON('views/workbenc
 function connectDb() {
   if (!window.claude || !window.claude.use) return;
   Promise.all([window.claude.use('db'), window.claude.use('user')]).then(([db, user]) => {
-    WB.db = db || null; if (user) user.me().then(m => { WB.me = m; if (S.sel) renderPanel(); }).catch(() => {});
+    WB.db = db || null; if (user) user.me().then(m => { WB.me = m; if (OB.db && OB.all[m.id]) OB.mine = Object.assign({}, OB.mine, OB.all[m.id].passed); obSync(); if (S.sel) renderPanel(); }).catch(() => {});
     if (!db) return;
+    obListen(db);
     const again = () => { clearTimeout(again.t); again.t = setTimeout(() => { if (S.sel && !document.activeElement.closest('.wbform')) renderPanel(); }, 120); };
     const str = (x, n) => String(x == null ? '' : x).slice(0, n);
     db.collection('requests').onSnapshot(snap => { WB.req = snap.docs.map(d => { const b = d.data() || {}; const f = {}; if (b.fields && typeof b.fields === 'object') for (const k of Object.keys(b.fields).slice(0, 12)) if (/^[a-z]{1,20}$/.test(k)) f[k] = str(b.fields[k], 2000);
       return {id: d.id, step: str(b.step, 20), target: str(b.target, 80), on: str(b.on, 300), area: str(b.area, 40), wb: str(b.wb, 40), name: str(b.name, 80), note: str(b.note, 2000), fields: f, by: typeof b.by === 'string' ? b.by : null, at: str(b.at, 40)}; }); again(); }, () => {});
-    db.collection('decisions').onSnapshot(snap => { WB.dec = snap.docs.map(d => { const b = d.data() || {}; return {id: d.id, step: str(b.step, 20), target: str(b.target, 80), at: str(b.at, 40)}; }); again(); }, () => {});
+    db.collection('decisions').onSnapshot(snap => { WB.dec = snap.docs.map(d => { const b = d.data() || {}; return {id: d.id, step: str(b.step, 20), target: str(b.target, 80), at: str(b.at, 40), by: typeof b.by === 'string' ? b.by : null}; }); again(); }, () => {});
     db.collection('applied').onSnapshot(snap => { WB.app = {}; snap.docs.forEach(d => { const b = d.data() || {}; WB.app[d.id] = {ok: b.ok !== false, msg: str(b.msg, 300), pr: str(b.pr, 200)}; }); again(); }, () => {});
   }).catch(() => {});
 }
@@ -1577,7 +1816,7 @@ function actionsHTML(p, r) {
   if (p.kind !== 'node' || !WB.data) return '';
   const wbs = wbFor(p, r), edit = wbs.find(w => w.opens) || wbs.find(w => w.fields && w.id !== 'asset-request' && !w.action);
   const lens = A.index.lenses.find(l => l.view === p.vid);
-  const can = {read: !!(r && (r.path || r.body)), edit: !!edit, propose: true, spark: !!wbs.find(w => w.action === 'spark'), test: true, ask: true, measure: !!lens, unity: !!unityPath(p, r)};
+  const can = {read: !!(r && (r.path || r.body)), edit: !!edit, propose: true, spark: !!wbs.find(w => w.action === 'spark'), test: p.vid !== 'onboarding', ask: true, measure: !!lens, unity: !!unityPath(p, r)};
   const bar = (WB.data.actions || []).map(a => `<button class="act" data-act="${esc(a.id)}" title="${esc(a.does || '')}"${can[a.id] ? '' : ' disabled'}>${esc(a.label)}</button>`).join('');
   const forms = wbs.filter(w => w.fields && !w.action).map(w => `<button class="chip go" data-wbf="${esc(w.id)}" title="${esc(w.does || '')}">✎ ${esc(w.name)}</button>`).join('');
   let h = `<div class="acts">${bar}</div>${forms ? `<div class="wbs">${forms}</div>` : ''}`;
@@ -1730,13 +1969,14 @@ matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { r
 new MutationObserver(() => { readCSS(); dirty = true; }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 
 // test hooks for a headless check: window.__fa.state(), .open(view, id)
-window.__fa = {state: () => ({view: S.view, sel: S.sel && (S.sel.id || S.sel.label), anchor: S.anchor && (S.anchor.id || S.anchor.label), drawn: S.drawn.length}), open: openIn, views: () => Object.keys(A.views)};
+window.__fa = {state: () => ({view: S.view, sel: S.sel && (S.sel.id || S.sel.label), anchor: S.anchor && (S.anchor.id || S.anchor.label), drawn: S.drawn.length}), open: openIn, views: () => Object.keys(A.views),
+  quiz: (id, n = 5) => QZ.draw(obRec(id), n), profile: openProfile, test: openQuiz, passed: () => Object.assign({}, OB.mine), answers: () => OB.q ? OB.q.qs.map(x => x.answer) : []};
 
 (async () => {
   readCSS(); resize(); requestAnimationFrame(frame);
   loadWorkbenches().then(() => { if (S.sel) renderPanel(); }); connectDb();
   try { await loadIndex(); } catch (e) { $('#status').textContent = 'Could not load views/atlas.json: ' + e.message; $('#panel').innerHTML = '<p class="muted">This page reads its views from views/ beside it (Tools/Build/froglet_atlas build --html).</p>'; return; }
-  buildTabs(); loadLive(); connectTogether().catch(() => {}); $('#saved').onclick = openSaved;
+  buildTabs(); loadLive(); connectTogether().catch(() => {}); $('#saved').onclick = openSaved; $('#prof').onclick = () => { const pp = $('#profpop'); if (!pp.hidden) { pp.hidden = true; return; } openProfile(null); };
   // #<view>/<id> opens one thing (the workbench links to an asset this way)
   const h0 = decodeURIComponent(location.hash.slice(1)), cut = h0.indexOf('/'), deep = cut > 0 && A.views[h0.slice(0, cut)] ? h0.slice(cut + 1) : null;
   let start = deep ? h0.slice(0, cut) : location.hash.slice(1); try { if (!A.views[start]) start = localStorage.getItem('fa.view'); const l = localStorage.getItem('fa.lens'); if (l && A.lenses[l]) S.lens = l; } catch (e) {}

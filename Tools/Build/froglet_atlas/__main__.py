@@ -540,6 +540,31 @@ def self_test() -> int:
     real = gl.validate(gl.load())
     print(("  ok   " if not real else "  FAIL ") + "the committed glossary is valid")
     ok &= not real
+    # the Onboarding tree (Docs/Onboarding/concepts.yaml): its checks refuse what they must, and every concept's test
+    # draws five different, answerable questions
+    from froglet_atlas import onboarding as ob
+    import random
+    for good, what in ob.self_test():
+        print(("  ok   " if good else "  FAIL ") + "onboarding " + what)
+        ok &= good
+    try:
+        data = ob.load(fa.REPO / ob.SRC)
+        tables = dict(data.get("tables") or {})
+        tables.update(ob.built_tables(fa.Ctx(), data["concepts"]))
+        bad = ob.check(data, tables)
+        rnd = random.Random(7)
+        for c in data["concepts"]:
+            for _ in range(20 if c.get("test") else 0):
+                qs = ob.draw(c, tables, rnd)
+                if len(qs) < ob.PASS_N or any(q["answer"] not in q["options"] or len(set(q["options"])) != len(q["options"])
+                                              for q in qs):
+                    bad.append(f"{c['id']}: a drawn test was short or had a broken question")
+                    break
+    except (ValueError, OSError) as e:
+        bad = [str(e)]
+    print(("  ok   " if not bad else "  FAIL ") + "the committed Onboarding tree is sound and every test draws five"
+          + ("" if not bad else ": " + "; ".join(bad[:5])))
+    ok &= not bad
     return 0 if ok else 1
 
 

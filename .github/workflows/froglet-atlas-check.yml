@@ -27,6 +27,8 @@ on:
       - "Tools/Build/atlas_keeper.py"
       - "Docs/QA/**"
       - "Docs/Lore/**"
+      - "Docs/Onboarding/**"
+      - "Docs/FleetCodex/abilities.json"
       - ".github/workflows/froglet-atlas-check.yml"
   push:
     branches: [bleeding-edge]
@@ -35,6 +37,7 @@ on:
       - "Docs/LoopAtlas/VIEWS.md"
       - "Docs/LoopAtlas/views-in/**"
       - "Docs/LoopAtlas/glossary.yaml"
+      - "Docs/Onboarding/**"
   workflow_dispatch:
 
 permissions:

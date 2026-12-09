@@ -96,6 +96,20 @@ What a contributor writes to add a view, a lens, a workbench or a tool.
 | **contract** | The written rules a view, lens or workbench keeps so the atlas can load it. VIEWS.md and views.schema.json are the views' contract; `froglet_atlas check` enforces it. |  |  |
 | **republish** | Sending the built pages to the atlas artifact's same URL. Never a second atlas. | /loop-atlas section 6 |  |
 
+## Learning on the atlas
+
+The Onboarding view, where every concept and fact of the game has a node, and the tests and profiles that go with it (Docs/Onboarding/README.md).
+
+| Term | What it is | Where it lives | Also known as |
+| --- | --- | --- | --- |
+| **Onboarding view** | The atlas tab that holds every concept and fact needed to understand Cosmic Shore and how Froglet builds it, each pointing at what to understand first, bottom row first. Built from Docs/Onboarding/concepts.yaml. See: concept, fact, prerequisite, concept test, profile. | views/onboarding.py, `learn:` ids | Onboarding tab, Lillypad |
+| **concept** | An idea that can make examples and questions without end, the way the Pythagorean theorem never runs out of triangles. Its card holds a description (what it is, what it does, how to use it), examples, a test and the people who passed it. See: fact, concept test. | Docs/Onboarding/concepts.yaml |  |
+| **fact** | A statement on the Onboarding view, presented on the assumption that you understand what it points to. It has no test. See: concept. | Docs/Onboarding/concepts.yaml (`kind: fact`) |  |
+| **prerequisite** | What must be understood before a concept or fact. The Onboarding view draws it as an arrow from the node to its prerequisite (the `needs` relation; the reverse is "Unlocks"). | `needs` / `neededBy` |  |
+| **concept test** | Five questions drawn at random from a concept's question generators. All five right is a pass. See: pass. | Tools/Build/froglet_atlas/onboarding.py, the page's `QZ` | test |
+| **pass** | Getting all five questions of a concept test right. A pass is kept in the atlas database under your own id (`passes/<your id>`, which only you write) and shows on your profile and on the concept's card. | the atlas database, `passes` |  |
+| **profile** | A person's page on the atlas, opened from the header or from a name under "Passed by". It shows what they learned (their passes and what they are ready for next), what they did on the atlas (comments, requests, decisions), their saved views (yours only) and their history in the repo. | header ◎ Profile; `openProfile` in the page |  |
+
 ## Game words the atlas leans on
 
 The game's own words, defined where the game defines them. The loop ladder (Pulse to Era), drivers and handoffs live in model/vocabulary.yaml and show in the Terms view beside these.

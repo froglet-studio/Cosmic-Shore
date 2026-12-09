@@ -1,0 +1,734 @@
+# The Onboarding tree: every concept and fact a person needs to understand Cosmic Shore and how Froglet builds it.
+#
+# Garrett, 2026-12-09: "it will hold all of the concepts as nodes and all the edges will connect to each concept's
+# prerequisite. people should be able to understand our whole game, and any concept that they need to understand
+# first is sharing an edge."
+#
+# Read Docs/Onboarding/README.md before adding to it. In short:
+# - A concept has a description (what it is, what it does, how to use it), examples, and a test whose questions are
+#   GENERATED, so it never runs out of them (the Pythagorean theorem never runs out of triangles). Passing is 5 of 5.
+# - A fact is a statement that assumes its prerequisites. It has no test.
+# - `needs` lists what must be understood first: concepts or facts. It is the tree's edges.
+# - Every claim names its `src`: the doc or asset it was read from. Assets and code win over docs.
+#
+# Question generators (each concept's `test`):
+#   pick  {table, ask, answer, where?, among?, wrong?}  a random row of a table; `ask` is filled from the row's
+#         fields; the right option is row[answer]; the wrong ones are other values of that field (`among: <field>`
+#         keeps them to rows that share that field's value; `wrong` lists extra wrong options).
+#   num   {vars: {x: [lo, hi]}, ask, answer, when?}      random whole numbers; `answer` is arithmetic over the vars
+#         (+ - * / min max); `when` is a condition the vars must meet.
+# Tables come from the repo at build time (abilities, games, terms, tiers, prereqs: see the view generator) or are
+# written below under `tables`.
+
+subjects:
+  - id: studio
+    name: How Froglet builds
+    color: "#4fc1c6"
+    is: The studio, the atlas and how a change moves from an idea to the game.
+  - id: flight
+    name: Flight and prisms
+    color: "#58b4f0"
+    is: Vessels, the prisms they lay and fly through, and the domains that own them.
+  - id: elements
+    name: Elements and petals
+    color: "#f7c948"
+    is: The four elements, the abilities they drive, and the petals pilots trade.
+  - id: games
+    name: Games and AI
+    color: "#e478c0"
+    is: The game cards, the intensity ladder, the arena and the AI pilots.
+  - id: sea
+    name: The living sea
+    color: "#5bd38a"
+    is: Cells, flora and fauna, the ecosystem every match is played in.
+
+tables:
+  domains:
+    - {domain: Jade, n: 1}
+    - {domain: Ruby, n: 2}
+    - {domain: Blue, n: 3}
+    - {domain: Gold, n: 4}
+  prism_states:
+    - {state: shielded, does: "takes a hit without breaking: a hit only sheds its shield", vs: "an ordinary prism"}
+    - {state: super-shielded, does: "can never be stolen, and needs two bites from fauna to crack", vs: "a shielded prism"}
+    - {state: dangerous, does: "slams and burns the petals of every vessel that touches it, its own domain's included", vs: "a shielded prism"}
+    - {state: ordinary, does: "breaks or is stolen at a touch of the right ability", vs: "a shielded prism"}
+  transfers:
+    - {verb: "the Squirrel's joust", form: Steal, goes: "to the attacker, at once"}
+    - {verb: "the Rhino's gore", form: Steal, goes: "to the attacker, at once"}
+    - {verb: "a gun", form: Eject, goes: "out of the hull as free crystals anyone can take"}
+    - {verb: "a rocket", form: Eject, goes: "out of the hull as free crystals anyone can take"}
+    - {verb: "a blast", form: Eject, goes: "out of the hull as free crystals anyone can take"}
+    - {verb: "the Serpent's rifle", form: Eject, goes: "out of the hull as free crystals anyone can take"}
+    - {verb: "a hostile danger prism", form: Burn, goes: "nowhere: they are destroyed"}
+  arena:
+    - {element: Time, arena: Regatta, measures: "mobility: who gets round the course"}
+    - {element: Charge, arena: Broadside, measures: "petals taken from rivals"}
+    - {element: Mass, arena: Brood Rush, measures: "net control of space: mass you hold minus mass taken from you"}
+    - {element: Space, arena: Brood Rush, measures: "net control of space: mass you hold minus mass taken from you"}
+  intensity:
+    - {rung: I1, goal: intro}
+    - {rung: I2, goal: fun}
+    - {rung: I3, goal: challenging}
+    - {rung: I4, goal: very hard}
+  loop_steps:
+    - {step: "0", does: "a game kit: a Time, a Charge and a Mass-Space arcade game"}
+    - {step: "1", does: "fun: abilities and game together, at one intensity"}
+    - {step: "2", does: "the I1-I4 intensity ladder"}
+    - {step: "3", does: "one AI that plays all four rungs"}
+    - {step: "4", does: "an environment creator for the arena game, trained against the fixed AI pool"}
+    - {step: "5", does: "the plateau's vessel imbalance tuned and sent back to steps 2-4"}
+  layers:
+    - {layer: Current, is: "what is in the game today", change: "development: only building changes it"}
+    - {layer: Planned, is: "what the team decided and has not built", change: "planning, by the model's owner or an area owner"}
+    - {layer: Proposed, is: "suggestions, insights and fills for holes", change: "brainstorming: anyone may, Claude included"}
+  steps:
+    - {step: propose, does: "puts an idea on the Proposed layer", who: "anyone, Claude included"}
+    - {step: plan, does: "moves an idea to Planned", who: "a person: the model's owner or the area's owner"}
+    - {step: enact, does: "decides to build it and opens its build order", who: "a person: the model's owner or the area's owner"}
+    - {step: done, does: "lands the change in a PR and rewrites Current", who: "the PR that builds it"}
+    - {step: drop, does: "removes a proposal or a build order, keeping the reason", who: "a person: the model's owner or the area's owner"}
+  locked:
+    - {rule: "PvP is petals only: the only thing pilots do to each other is take petals", owner: Garrett}
+    - {rule: "A game mode never changes the vessel: a mode changes track, environment and AI only", owner: Shombith}
+    - {rule: "Every colour comes from the colour set", owner: Garrett}
+    - {rule: "AI learning is automatic: never ask a person to run a learner", owner: Yash}
+    - {rule: "Performance never changes the design without a person's yes", owner: Yash}
+
+  crews:
+    - {vessel: Goby and Pistol, seats: "a Goby that lays the path and a Pistol shrimp that plays a side view of it"}
+    - {vessel: Wrasse and Grouper, seats: "a two-thumb hull and a one-thumb kite navigator on its plane"}
+    - {vessel: Orca, seats: "a helm and three gunners"}
+    - {vessel: Honeyguide and Ratel, seats: "a Honeyguide and the Ratel's Dynamo seat"}
+  ai_where:
+    - {place: "the vessel's own Time game", ok: "yes"}
+    - {place: "the vessel's own Charge game", ok: "yes"}
+    - {place: "the vessel's own Mass-Space game", ok: "yes"}
+    - {place: "Regatta", ok: "no"}
+  lifeforms:
+    - {kind: fauna, does: "eats prisms, hunts and breeds"}
+    - {kind: flora, does: "grows out of prisms like a plant"}
+    - {kind: fauna, does: "has a heart and a body of prisms that can wither"}
+    - {kind: flora, does: "branches and spreads across a cell without moving"}
+
+concepts:
+  # ---------------------------------------------------------------------------------------------- How Froglet builds
+  - id: atlas
+    name: The atlas
+    subject: studio
+    what: >-
+      The one page where everything Froglet is reached by zooming. It has many views (tabs); each view is a tree of
+      nodes, a node that holds others is a container, and the card beside the map describes the node you picked.
+    does: >-
+      It lets anyone find any vessel, loop, file, person or idea in a few zooms, and see the same thing from other
+      views through the card's "Also in".
+    use: >-
+      Pick a view tab, zoom into a container by tapping it, read its card, and use Find for anything by name. A lens
+      colours every node by a number.
+    examples:
+      - The Fleet view's Squirrel is a container of its abilities, games, pilots and code.
+      - A vessel is `V:Squirrel` in every view, so its card lists each view that holds it under "Also in".
+      - Choosing the commits lens colours every node of every view by how many commits touched it.
+    test:
+      - {type: pick, table: terms, where: {group: hub}, ask: "On the atlas, which word means: {is}", answer: term}
+      - {type: pick, table: terms, where: {group: data}, ask: "On the atlas, which word means: {is}", answer: term}
+    src: Docs/LoopAtlas/GLOSSARY.md
+
+  - id: onboarding
+    name: Concepts, facts and passing
+    subject: studio
+    needs: [atlas]
+    what: >-
+      This tab. Every concept and fact needed to understand Cosmic Shore is a node, and an arrow runs from each one to
+      what must be understood first. A concept has a description, examples, a test and the people who passed it; a fact
+      is only stated.
+    does: >-
+      It gives anyone, new or not, a path through the whole game in the order it makes sense, and a record of what
+      each person has learned.
+    use: >-
+      Start at the bottom row, which needs nothing. Read a concept's card, ask for more examples until it clicks,
+      then take its test. Five questions are drawn at random; all five right is a pass, and your profile keeps it.
+    examples:
+      - "\"Petals\" points down to \"Elements\": to understand a petal you first need to know what an element is."
+      - Failing a test costs nothing. Take it again and five new questions are drawn.
+      - A fact such as "PvP is petals only" has no test; it assumes you know what a petal is.
+    test:
+      - {type: pick, table: prereqs, ask: "On the Onboarding tab, what must you understand before \"{name}\"?", answer: needs}
+      - {type: num, vars: {r: [0, 5]}, when: "r < 5", ask: "You answer {r} of the 5 questions right. How many more right answers would you have needed to pass?", answer: "5 - r"}
+    src: Docs/Onboarding/README.md
+
+  - id: layers
+    name: Current, Planned, Proposed
+    subject: studio
+    needs: [atlas]
+    what: >-
+      The three layers every node of the atlas sits on. Current is the game today, Planned is what the team decided and
+      has not built, Proposed is suggestions anyone may make.
+    does: >-
+      It keeps ideas, decisions and the real game apart on one map, so nobody mistakes a proposal for a promise or a
+      plan for something built. Each layer is a kind of work.
+    use: >-
+      Use the layer menu to dim everything but one layer. Solid fill is Current, tinted with a firm rim is Planned,
+      dashed is Proposed.
+    examples:
+      - Proposing a new vessel ability is brainstorming; it lands on Proposed and changes nothing else.
+      - An idea moves up a layer, Proposed to Planned to Current. That move is called graduating.
+      - A loop that is in development can look inconsistent on Current. That is expected.
+    test:
+      - {type: pick, table: layers, ask: "Which layer is {is}?", answer: layer}
+      - {type: pick, table: layers, ask: "Changing which layer is {change}?", answer: layer}
+      - {type: pick, table: layers, ask: "What is the {layer} layer?", answer: is}
+    src: Docs/LoopAtlas/GLOSSARY.md
+
+  - id: steps
+    name: Propose, plan, enact
+    subject: studio
+    needs: [layers]
+    what: >-
+      The steps that move an idea through the layers. Propose puts it on Proposed; plan moves it to Planned; enact
+      decides to build it; done lands it on Current.
+    does: >-
+      Each step is logged in the ledger with who took it, so every change to the game can be traced to a person's
+      word.
+    use: >-
+      Anyone may propose, from any card. Planning and enacting are a person's decisions (the model's owner or the
+      area's owner); Claude records whose word it was and never takes them itself.
+    examples:
+      - A vessel rework proposed on the Vessel workbench is a request; an editor's Plan button writes a decision.
+      - Enacting a rework copies the prompts that build it, one work order per area.
+      - Dropping a proposal removes it but keeps the reason in the ledger.
+    test:
+      - {type: pick, table: steps, ask: "Which step {does}?", answer: step}
+      - {type: pick, table: steps, ask: "Who takes the \"{step}\" step?", answer: who}
+    src: Docs/LoopAtlas/PROCESS.md
+
+  - id: fact-decisions
+    kind: fact
+    name: Only a decision moves anything
+    subject: studio
+    needs: [steps]
+    what: >-
+      A request asks. Only a decision moves an idea, and only an editor of the atlas can write one. A request from
+      anyone, Claude included, is never a decision.
+    src: Docs/LoopAtlas/GLOSSARY.md
+
+  - id: fact-core-four
+    kind: fact
+    name: The core four
+    subject: studio
+    what: >-
+      Cosmic Shore is made by Froglet Inc. of Grand Rapids, Michigan. It is built by Garrett, Caleb, Shombith and Yash
+      (the core four, equal weight) with collaborators, almost all through Claude sessions. Shombith heads tooling; Caleb
+      heads the first-time user experience with him.
+    src: CLAUDE.md
+
+  - id: loop-ladder
+    name: The loop ladder
+    subject: studio
+    needs: [atlas, ability]
+    what: >-
+      Eight tiers of gameplay loop, from a Pulse (one input and the hull's answer, under 3 seconds) to an Era (what
+      changes without you, over months). Each tier asks one question of the game.
+    does: >-
+      It lets the team ask whether each timescale of play holds up, from the feel of flying to why someone comes back
+      next month, and find the holes between them.
+    use: >-
+      When you judge a feature, name its tier and ask that tier's question. The Loops view lays every loop out on
+      these tiers.
+    examples:
+      - One elemental ability, trigger to payoff, is a Verb (2 to 20 seconds).
+      - An arcade or arena match is a Round; it asks "can I read who is winning and why, in about 90 seconds?"
+      - What you have tomorrow that you did not have today is the Arc.
+    test:
+      - {type: pick, table: tiers, ask: "Which loop tier is this: {is}", answer: term}
+      - {type: pick, table: tiers, ask: "Which loop tier asks: \"{ask}\"", answer: term}
+    src: Docs/LoopAtlas/model/vocabulary.yaml
+
+  - id: fact-locked
+    kind: fact
+    name: Locked rules
+    subject: studio
+    needs: [fact-core-four, petals, game-cards]
+    what: >-
+      Some rules are locked by their owners and are not relitigated. PvP is petals only (Garrett). A game mode never
+      changes the vessel (Shombith). Every colour comes from the colour set (Garrett). AI learning is automatic (Yash).
+      Performance never changes the design without a person's yes (Yash).
+    src: Docs/claude/LOCKED_RULES.md
+
+  # ---------------------------------------------------------------------------------------------- Flight and prisms
+  - id: vessel
+    name: Vessels
+    subject: flight
+    what: >-
+      A ship class a player flies, such as the Squirrel, Sparrow or Manta. Each embodies a different genre of play, and
+      its kit is four abilities, one for each element.
+    does: >-
+      Vessels connect players across tastes. A racer, a shooter and a gardener play in the same match because each
+      hull is good at a different part of it.
+    use: >-
+      Pick a vessel in the Arcade or the Vessel Changer. Learn its four abilities, then its three core games.
+    examples:
+      - The Squirrel is a racer that rides tubes along trails other pilots laid.
+      - The Sparrow is an arcade shooter whose missiles are stocked by shooting prisms.
+      - A crew vessel, such as the Goby and Pistol, is one hull flown by two pilots.
+    test:
+      - {type: pick, table: abilities, where: {element: Time}, ask: "Which vessel's Time ability is {ability}?", answer: vessel}
+      - {type: pick, table: abilities, where: {element: Charge}, ask: "Which vessel's Charge ability is {ability}?", answer: vessel}
+    src: Docs/claude/ABOUT_PROJECT.md
+
+  - id: prisms
+    name: Prisms
+    subject: flight
+    what: >-
+      The blocks the world is made of. Vessels lay them as trails, flora grow them, and every cell's environment is
+      built of them.
+    does: >-
+      Prisms are the game's matter. Pilots race along them, skim past them for energy, steal or break them, and fauna
+      eat them. A prism leaves only when an ability or a creature removes it.
+    use: >-
+      Fly close to prisms to skim them. Watch their colour (their domain) and their state (shielded, super-shielded,
+      dangerous) before you touch one.
+    examples:
+      - The Squirrel's Mass ability drops a ring of danger prisms to fly through.
+      - A dense crowd of rival prisms is what the Stoat's black hole feeds on.
+      - Scurry's intensity-4 environment holds about 69,000 prisms.
+    test:
+      - {type: pick, table: prism_states, ask: "Which kind of prism {does}?", answer: state}
+      - {type: num, vars: {a: [20, 90], b: [1, 15]}, ask: "A trail holds {a} prisms. A rival steals {b} of them into their own domain. How many prisms does the trail hold now, counting every domain?", answer: "a"}
+    src: Docs/ECOSYSTEM.md
+
+  - id: domains
+    name: Domains
+    subject: flight
+    needs: [prisms]
+    what: >-
+      The team a prism or a vessel belongs to, shown as its colour. There are four in the code: Jade, Ruby, Blue and
+      Gold.
+    does: >-
+      A domain decides whose prisms are whose. Stealing a prism moves it into your domain; scoring counts mass by
+      domain.
+    use: >-
+      Read colours: your domain's prisms are yours to ride and protect; a rival's are yours to steal or break.
+    examples:
+      - The Squirrel's Space ability, Steal, skims a rival prism into your own domain.
+      - In Brood Rush, fauna spawning in your domain counts toward your team.
+    test:
+      - {type: pick, table: domains, ask: "Domains.cs numbers its domains from 1. Which domain is number {n}?", answer: domain}
+      - {type: pick, table: domains, cross: true, ask: "A {domain2} pilot steals a {domain} prism by skimming it. Which domain is the prism in now?", answer: domain2}
+    src: Assets/_Scripts/Data/Enums/Domains.cs
+
+  - id: skimming
+    name: Skimming
+    subject: flight
+    needs: [prisms, vessel]
+    what: >-
+      Flying close past a prism without touching it. Each vessel carries a skimmer, an invisible shell around the hull
+      that registers what it passes.
+    does: >-
+      Skimming is how many abilities fire. It feeds boost, steals prisms, scores and charges abilities, without a
+      button press.
+    use: >-
+      Thread close to mass. The closer and the more prisms you pass, the more you get; a touch on a dangerous prism
+      costs you instead.
+    examples:
+      - The Squirrel's Time ability, Skimming, turns every prism you pass into boost energy, and that energy is its speed.
+      - The Squirrel's Space ability steals a prism you skim; more Space grows the skimmer, so it reaches further.
+    test:
+      - {type: pick, table: abilities, where: {trigger_kind: passive}, ask: "The {vessel}'s {ability} fires without a button ({trigger}). Which element is it?", answer: element}
+    src: Docs/FleetCodex/abilities.json
+
+  - id: prism-states
+    name: Shields and danger
+    subject: flight
+    needs: [prisms, domains]
+    what: >-
+      A prism can be ordinary, shielded, super-shielded or dangerous. Danger and the two shields never share a prism.
+    does: >-
+      Shields protect mass that a team wants to keep; danger turns mass into a weapon that burns petals.
+    use: >-
+      Shield what you build so it survives a pass; keep away from danger prisms, yours included.
+    examples:
+      - A rival's shielded prism skimmed by the Squirrel only loses its shield; a super-shielded one can never be taken.
+      - Fauna crack a shield with one bite and a super-shield with two (Prism.SuperArmourPoints = 2).
+    test:
+      - {type: pick, table: prism_states, ask: "Which kind of prism {does}?", answer: state}
+      - {type: num, vars: {s: [0, 9], u: [0, 9]}, when: "s + u > 0", ask: "A creature meets {s} shielded and {u} super-shielded prisms. One bite cracks a shield and two crack a super-shield. How many bites does it take to crack them all?", answer: "s + 2 * u"}
+    src: Docs/claude/IMPACT_EFFECTS_AND_AUDIO.md
+
+  - id: fact-danger
+    kind: fact
+    name: Danger has no friends
+    subject: flight
+    needs: [prism-states]
+    what: >-
+      A danger prism harms every vessel that touches it, whatever its domain. Your own danger prisms hit you too
+      (locked design).
+    src: Docs/claude/IMPACT_EFFECTS_AND_AUDIO.md
+
+  - id: fact-continuity
+    kind: fact
+    name: Nothing pops in or out
+    subject: flight
+    needs: [prisms]
+    what: >-
+      A platform-wide law. Nothing may appear or disappear instantly; prisms, crystals, creatures, vessels and even UI
+      grow, bloom, fade or wither into and out of existence over a visible transition.
+    src: Docs/claude/ECOSYSTEM_DESIGN_PRINCIPLES.md
+
+  # ---------------------------------------------------------------------------------------------- Elements and petals
+  - id: elements
+    name: Elements
+    subject: elements
+    needs: [vessel]
+    what: >-
+      Time, Charge, Mass and Space, and Omni. Each of a vessel's abilities belongs to one element, and each element
+      has a level from 0 to 10 that the pilot raises and loses in play.
+    does: >-
+      The element's level scales its ability. Each element also names a kind of play and its arena game; Time is speed,
+      Charge is fighting, Mass and Space are making and taking space.
+    use: >-
+      Watch the flower on your HUD; each element's petals are its level. Collect the element your plan needs.
+    examples:
+      - Time is about speed and boost; its arena game is Regatta.
+      - Charge is about petals, jousts and crystal blasts; its arena game is Broadside.
+      - Omni is what an omni crystal does for the hull, the one element every hull shares.
+    test:
+      - {type: pick, table: abilities, ask: "Which element is the {vessel}'s {ability}?", answer: element, among: vessel}
+      - {type: pick, table: arena, ask: "Which element's arena game is {arena}, measuring {measures}?", answer: element}
+    src: Docs/LoopAtlas/GLOSSARY.md
+
+  - id: ability
+    name: Abilities
+    subject: elements
+    needs: [elements, vessel]
+    what: >-
+      What a vessel does for one element. Every vessel has one per element, each with a trigger (a tap, a hold, a
+      trigger pull or a passive) and a payoff. On the loop ladder an ability is a Verb.
+    does: >-
+      The four abilities are the vessel. Together they make its kit, and chaining them makes its combos.
+    use: >-
+      Learn each ability's trigger and what it does, then what more of its element changes about it.
+    examples:
+      - The Squirrel's Charge ability is Crystal Joust; its Mass ability is Boost Ring.
+      - The Angler's Time ability, Dash to the School, hops between the two halves of its school.
+    test:
+      - {type: pick, table: abilities, ask: "What is the {vessel}'s {element} ability?", answer: ability, among: vessel}
+      - {type: pick, table: abilities, ask: "Whose {element} ability is {ability}?", answer: vessel}
+    src: Assets/Resources/ElementalAbilityMaps/
+
+  - id: petals
+    name: Petals
+    subject: elements
+    needs: [elements]
+    what: >-
+      The unit of an element. One petal is one element level, a tenth of the meter, and one elemental crystal of any
+      kind. A full element is ten petals.
+    does: >-
+      Petals are what pilots fight over. Everything pilots do to each other moves petals, and every level of an element
+      is one petal more or less.
+    use: >-
+      Count your petals per element on the HUD flower. Picking up a crystal adds one; a scored hit takes some.
+    examples:
+      - A pilot at Mass 3 who picks up two Mass crystals is at Mass 5.
+      - An element never goes above 10 petals or below 0.
+    test:
+      - {type: num, vars: {a: [0, 9], b: [1, 4]}, ask: "A pilot has {a} Charge petals and picks up {b} Charge crystals. What is their Charge level now?", answer: "min(10, a + b)"}
+      - {type: num, vars: {a: [1, 10], b: [1, 6]}, ask: "A pilot at Mass {a} is hit and loses {b} Mass petals. What is their Mass level now?", answer: "max(0, a - b)"}
+      - {type: num, vars: {a: [0, 10]}, ask: "The HUD shows a pilot's Space meter at {a} tenths of full. How many Space petals do they have?", answer: "a"}
+    src: Docs/ELEMENTAL_ECONOMY.md
+
+  - id: crystals
+    name: Crystals
+    subject: elements
+    needs: [petals]
+    what: >-
+      The pickups that carry petals. An elemental crystal is worth exactly one petal of its element; an omni crystal
+      triggers the hull's omni effect instead.
+    does: >-
+      Crystals bring new petals into a match, from lifeforms that reproduce and spawn, and carry petals knocked out of
+      a hit pilot to whoever takes them first.
+    use: >-
+      Fly through a crystal to take it. After a fight, race for the crystals a ranged hit knocked out.
+    examples:
+      - Every elemental crystal is one size and worth one petal (since 2026-10-26).
+      - A gun hit ejects the victim's petals as free-for-all crystals.
+    test:
+      - {type: num, vars: {a: [0, 6], b: [1, 4], c: [0, 3]}, ask: "A pilot at Time {a} flies through {b} Time crystals and {c} Charge crystals. What is their Time level now?", answer: "min(10, a + b)"}
+    src: Docs/ELEMENTAL_ECONOMY.md
+
+  - id: scaling
+    name: Element level and level 5
+    subject: elements
+    needs: [ability, petals]
+    what: >-
+      An element's level scales its ability, and at level 5 an ability can unlock its level-5 upgrade.
+    does: >-
+      It makes collecting an element change how its ability plays: shorter cooldowns, longer reach, faster creatures,
+      and at 5 a new behaviour.
+    use: >-
+      Read each ability's "More <element>" line and its level-5 upgrade on the Fleet view, and collect toward the level
+      that changes what you need.
+    examples:
+      - More Mass shortens the Squirrel's Boost Ring cooldown.
+      - The Squirrel's joust needs 90 u/s at Charge 0 and 45 u/s at Charge 10.
+    test:
+      - {type: pick, table: upgrades, ask: "Which ability unlocks the level-5 upgrade {upgrade}?", answer: ability, among: vessel}
+      - {type: num, vars: {a: [0, 4], b: [1, 6]}, ask: "A pilot at level {a} collects {b} petals of that element. Can the level-5 upgrade unlock now?", answer: "a + b >= 5"}
+    src: Assets/Resources/ElementalAbilityMaps/
+
+  - id: transfers
+    name: Steal, eject, burn
+    subject: elements
+    needs: [petals, crystals, prism-states]
+    what: >-
+      The three ways a hit moves a victim's petals. Steal gives them to the attacker; eject knocks them out as free
+      crystals; burn destroys them.
+    does: >-
+      Elements circulate. Inside a match lifeforms are the only source of new petals and hostile danger prisms are the
+      only sink; everything in between is pilots trading the same petals.
+    use: >-
+      Contact attacks steal, ranged attacks eject (so race for the crystals), and danger prisms burn. Avoid burns: those
+      petals are gone for everyone.
+    examples:
+      - The Squirrel's joust steals petals straight to the Squirrel.
+      - A rocket hit ejects the victim's petals as crystals anyone can grab.
+    test:
+      - {type: pick, table: transfers, ask: "A pilot is hit by {verb}. Is it a steal, an eject or a burn?", answer: form}
+      - {type: pick, table: transfers, ask: "A pilot is hit by {verb}. Where do the petals go?", answer: goes}
+    src: Docs/ELEMENTAL_ECONOMY.md
+
+  - id: silence
+    name: Silence
+    subject: elements
+    needs: [transfers]
+    what: >-
+      Every scored hit silences its victim for a time in proportion to what the hit was worth, whether or not they had
+      petals to lose.
+    does: >-
+      While silenced, nothing the victim's abilities do can harm another pilot, creature or prism, and they lay no new
+      danger. It stops a trade of hits from being instant.
+    use: >-
+      After you land a hit, press while your rival is silenced; after you take one, get clear.
+    examples:
+      - A silenced Stoat gains nothing from what its black hole swallows during the silence.
+    test:
+      - {type: num, vars: {a: [1, 5], b: [2, 4]}, ask: "Suppose a {a}-petal hit silences for {a} seconds, how long does a {b}x bigger hit silence?", answer: "a * b"}
+    src: Docs/ElementalAbilitySystem/SILENCE.md
+
+  - id: fact-pvp
+    kind: fact
+    name: PvP is petals only
+    subject: elements
+    needs: [transfers]
+    what: >-
+      Locked by Garrett on 2026-10-10. Pilots affect each other only by taking petals, and every petal taken is a scored
+      hit. No knockback, shrinking or other PvP.
+    src: Docs/claude/IMPACT_EFFECTS_AND_AUDIO.md
+
+  - id: crew
+    name: Crew vessels
+    subject: elements
+    needs: [vessel, ability]
+    what: >-
+      One hull that takes one squad slot and is balanced as one vessel, but carries two (or four) seats that separate
+      pilots, or a pilot and an AI, fly.
+    does: >-
+      Two people play as one vessel, each with their own view and job, sharing one element meter.
+    use: >-
+      Swap seats with the D-pad left or right (a phone flip on mobile). Every empty seat is flown by an AI.
+    examples:
+      - The Goby and Pistol, the Wrasse and Grouper and the Honeyguide and Ratel are two-seat crew vessels.
+      - The Orca has four seats: a helm and three gunners.
+    test:
+      - {type: pick, table: crews, ask: "Which crew vessel has {seats}?", answer: vessel}
+      - {type: num, vars: {s: [2, 4]}, ask: "A crew vessel has {s} seats. How many squad slots does it take?", answer: "1"}
+    src: Docs/claude/ABOUT_PROJECT.md
+
+  # ---------------------------------------------------------------------------------------------- Games and AI
+  - id: game-cards
+    name: Game cards
+    subject: games
+    needs: [vessel, elements]
+    what: >-
+      Each game a player can start, by its card. An arcade card is one vessel's game for one element; an arena card
+      seats several vessel classes; a party game teaches no element.
+    does: >-
+      The cards are how players meet the game. Each arcade game teaches one element of one vessel and trains for the
+      arena game of that element.
+    use: >-
+      Open the Arcade grid by element, or the Arena; the Games view lists every card with the vessels it seats.
+    examples:
+      - Every Time game is training for Regatta, every Charge game for Broadside.
+      - A game mode changes the track, environment and AI, never the vessel.
+    test:
+      - {type: pick, table: games, where: {list: Arcade, party: "no"}, ask: "Which element does the arcade game {game} teach?", answer: element}
+      - {type: pick, table: games, ask: "Where is {game} found?", answer: list}
+    src: Docs/ArcadeRestructure/PLAN.md
+
+  - id: game-kit
+    name: A vessel's three games
+    subject: games
+    needs: [game-cards]
+    what: >-
+      Each vessel has three core games, one Time, one Charge and one Mass-Space game (creation and destruction scored
+      together). Games that teach no element are Party.
+    does: >-
+      The kit trains each vessel for all three arena games, so a pilot who masters their vessel's arcade games is
+      ready for the arena.
+    use: >-
+      Find a vessel's three games on its Fleet card. A vessel may be poor at creation if it is great at destruction.
+    examples:
+      - Garrett, 2026-11-17, merged every vessel's Mass and Space games into one Mass-Space game.
+      - Scurry was the first game that could be moved to the Mass-Space category.
+    test:
+      - {type: pick, table: games, where: {list: Arcade}, ask: "In the Arcade, which category is {game} in?", answer: category}
+    src: Docs/ArcadeRestructure/PLAN.md
+
+  - id: intensity
+    name: The intensity ladder
+    subject: games
+    needs: [game-cards]
+    what: >-
+      Four intensities of every game, I1 to I4, each with its own goal.
+    does: >-
+      It gives every player a rung that fits: a newcomer starts at the intro, a master finds the very hard rung.
+    use: >-
+      Pick an intensity on the card. A game is not finished until all four rungs serve their goal.
+    examples:
+      - I1 is the intro; I4 is very hard.
+    test:
+      - {type: pick, table: intensity, ask: "What is the goal of intensity {rung}?", answer: goal}
+      - {type: pick, table: intensity, ask: "Which rung's goal is \"{goal}\"?", answer: rung}
+    src: Docs/ElementalLoop/PLAYBOOK.md
+
+  - id: arena
+    name: The arena games
+    subject: games
+    needs: [game-kit]
+    what: >-
+      The games that seat many vessel classes at once. Regatta for Time, Broadside for Charge, Brood Rush for Mass and
+      Space together.
+    does: >-
+      They are where the whole fleet meets, and where balance between vessels is measured.
+    use: >-
+      Train in your vessel's arcade games, then bring it to the arena game of that element.
+    examples:
+      - Brood Rush is balanced on net control of space, mass you hold minus mass taken from you.
+      - Broadside measures petals taken, because PvP is petals only.
+    test:
+      - {type: pick, table: arena, ask: "Which arena game is for {element}?", answer: arena}
+      - {type: pick, table: arena, ask: "What does {arena} measure?", answer: measures}
+    src: Docs/ElementalLoop/PLAYBOOK.md
+
+  - id: ai-pilots
+    name: AI pilots
+    subject: games
+    needs: [game-cards, ability]
+    what: >-
+      The computer pilots that fly any vessel in any seat. They learn automatically, in each vessel's own minigames,
+      never in Regatta.
+    does: >-
+      AIs fill empty seats, give every intensity an opponent, and form the fixed pool the arena's environment creators
+      train against.
+    use: >-
+      Leave a seat empty and an AI flies it. Fun but imperfect AI behaviours are kept and reused to lower difficulty,
+      instead of adding random mistakes to an optimal AI.
+    examples:
+      - One AI per vessel per element plays all four intensity rungs.
+      - Every AI commit names its plan step (Plan step: <id>).
+    test:
+      - {type: pick, table: ai_where, ask: "Does a vessel's AI learn in {place}?", answer: ok}
+      - {type: num, vars: {e: [1, 4]}, ask: "A vessel has an AI for {e} of its elements, and each must play every rung of the intensity ladder. How many rungs must those AIs play in all?", answer: "4 * e"}
+      - {type: pick, table: locked, ask: "Who locked this rule: \"{rule}\"?", answer: owner}
+    src: Docs/AI_SYSTEM/AI_PLAN.md
+
+  - id: elemental-loop
+    name: The elemental loop
+    subject: games
+    needs: [game-kit, intensity, arena, ai-pilots]
+    what: >-
+      The studio's top priority (Garrett, 2026-11-12). Every vessel, element by element, goes through six steps, from
+      a game kit to a balanced arena.
+    does: >-
+      It turns each vessel into one that is fun, has a full ladder, an AI for every rung and a fair place in the arena,
+      and each pass around it needs fewer people.
+    use: >-
+      Ask "what should I work on?" and start with /elemental-loop or elemental_loop.py next.
+    examples:
+      - Step 2 is the I1-I4 ladder; step 3 is one AI on all four rungs.
+      - Step 5 sends a vessel's imbalance back to steps 2-4 until no step 5 is needed.
+    test:
+      - {type: pick, table: loop_steps, ask: "Which step of the elemental loop is {does}?", answer: step}
+      - {type: pick, table: loop_steps, ask: "What is step {step} of the elemental loop?", answer: does}
+    src: Docs/ElementalLoop/PLAYBOOK.md
+
+  - id: fact-mode
+    kind: fact
+    name: A mode never changes the vessel
+    subject: games
+    needs: [game-cards]
+    what: >-
+      Locked by Shombith on 2026-10-31. A game mode changes the track, the environment and the AI only; a vessel flies
+      the same in every mode.
+    src: Docs/claude/LOCKED_RULES.md
+
+  # ---------------------------------------------------------------------------------------------- The living sea
+  - id: cells
+    name: Cells
+    subject: sea
+    needs: [prisms]
+    what: >-
+      The world a match is played in, a region of the sea with its own environment of prisms and its own ecosystem of
+      flora, fauna and crystals.
+    does: >-
+      A cell is alive: plants grow, creatures hunt and breed, and crystals come from its lifeforms, so no two matches
+      play the same.
+    use: >-
+      Read the cell before you fight it: where its flora grows, where its fauna feeds, where the crystals are.
+    examples:
+      - Brood Rush is a duel for the cell: teams try to get fauna to spawn in their domain.
+    test:
+      - {type: pick, table: lifeforms, ask: "In a cell, which kind of lifeform {does}?", answer: kind}
+      - {type: num, vars: {a: [200, 900], b: [5, 60], c: [5, 60]}, ask: "A cell holds {a} prisms. Vessels' abilities remove {b} and fauna eat {c}. Nothing else happens for ten minutes. How many prisms are left?", answer: "a - b - c"}
+    src: Docs/ECOSYSTEM.md
+
+  - id: flora-fauna
+    name: Flora and fauna
+    subject: sea
+    needs: [cells, prism-states]
+    what: >-
+      The cell's lifeforms. Flora are plants that grow out of prisms; fauna are creatures with a heart and a body of
+      prisms that eat prisms, hunt and breed.
+    does: >-
+      They are the ecosystem's food web. Populations are bounded by eating and starving, never by a clock, and they
+      are the only new source of petals in a match.
+    use: >-
+      Ride and shield what feeds your team; overtake a creature's crystal to wither a rival creature and free its heart.
+    examples:
+      - Shielded and super-shielded prisms are always edible to fauna, at one and two bites.
+      - The Angler leads fauna instead of fighting prisms itself.
+    test:
+      - {type: pick, table: lifeforms, ask: "Which kind of lifeform {does}?", answer: kind}
+      - {type: num, vars: {s: [1, 8], u: [1, 8]}, ask: "A creature eats a wall of {s} shielded and {u} super-shielded prisms, one bite cracking a shield and two a super-shield. How many bites until every prism has lost its shield?", answer: "s + 2 * u"}
+    src: Docs/claude/ECOSYSTEM_DESIGN_PRINCIPLES.md
+
+  - id: fact-mass-conserved
+    kind: fact
+    name: Mass is conserved
+    subject: sea
+    needs: [flora-fauna]
+    what: >-
+      A prism is only ever removed by an active force, a vessel's ability or fauna eating it. There is no passive
+      decay, lifespan or timed despawn anywhere (locked).
+    src: Docs/ECOSYSTEM.md
+
+  - id: fact-no-imposed-death
+    kind: fact
+    name: No imposed death
+    subject: sea
+    needs: [fact-mass-conserved]
+    what: >-
+      Creatures never die of a timer. Populations are bounded by consumption and starvation. The Angler's keeper and the
+      Jacks' herd floor are the only signed-off exceptions, and they waive starvation alone.
+    src: Docs/claude/ECOSYSTEM_DESIGN_PRINCIPLES.md
+

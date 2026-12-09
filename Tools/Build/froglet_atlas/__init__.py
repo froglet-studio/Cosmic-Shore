@@ -24,6 +24,8 @@ RECORD_KEYS = {"img", "form", "mesh", "tx", "big",
     # Code Atlas keys the code view carries through unchanged
     "ck", "cn", "l", "ty", "v", "sig", "tip", "hd", "ser", "mods", "tk", "uc", "wh", "lines", "sum", "ws", "tr", "sc",
     "ps", "doc", "tier", "el", "lid",
+    # Onboarding view: a concept's description parts, examples and question generators (Docs/Onboarding/README.md)
+    "quiz",
 }
 LAYERS = {"now", "plan", "prop", "x"}
 
@@ -40,6 +42,7 @@ REVERSE = {
     "sparkedFrom": "sparked", "sparked": "sparkedFrom",
     "covers": "coveredBy", "coveredBy": "covers", "verdicts": "verdictOf", "verdictOf": "verdicts",
     "task": "prs", "prs": "task", "checkedBy": "checks", "checks": "checkedBy",
+    "needs": "neededBy", "neededBy": "needs",
 }
 
 ID_RE = re.compile(r"^\S(.*\S)?$")

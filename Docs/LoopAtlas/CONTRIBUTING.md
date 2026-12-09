@@ -18,6 +18,7 @@ walks a session through this guide.
 | Change a thing from the atlas and send the work off | **workbench** | `Docs/LoopAtlas/page/<thing>.template.html` + a Python writer | [Add a workbench](#add-a-workbench) |
 | Find a tool, skill or workflow from the atlas | nothing: the Tools view finds it | `.claude/skills/`, `Tools/Build/`, `.github/workflows/` | [Add a tool](#add-a-tool-or-skill) |
 | Use a new word | **term** | `Docs/LoopAtlas/glossary.yaml` | [Add a term](#add-a-term) |
+| Teach a concept of the game (with examples and a test) | **concept** or **fact** on the Onboarding view | `Docs/Onboarding/concepts.yaml` | [`Docs/Onboarding/README.md`](../Onboarding/README.md) |
 
 Before you start: `/swimlanes` (the atlas lane is `loop-atlas`, owner Garrett) and
 `python3 Tools/Build/who_works_where.py query Docs/LoopAtlas Tools/Build/froglet_atlas`. Several sessions work on the
