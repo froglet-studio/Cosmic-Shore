@@ -266,6 +266,13 @@ def element_contract():
 def prefab_text(name, s):
     text = read(DONOR_PREFAB)
     text = text.replace("m_Name: RosetteFlora", f"m_Name: {name}Flora", 1)
+    # Two lines the donor still carries that name nothing in the game (check_generated_assets.py): Flora has no
+    # `gameData` field any more, and Crystal no `inactiveCrystalMaterial`. A copy does not inherit them.
+    text, n1 = re.subn(r"^  gameData: .*\n", "", text, count=1, flags=re.M)
+    text, n2 = re.subn(r"^    - target: \{fileID: \d+, guid: [0-9a-f]{32},\n +type: 3\}\n +propertyPath: inactiveCrystalMaterial\n"
+                       r" +value:.*\n +objectReference: .*\n", "", text, count=1, flags=re.M)
+    if (n1, n2) != (1, 1):
+        raise SystemExit("donor prefab: the dead gameData / inactiveCrystalMaterial lines moved - read the donor again")
     fields = dict(s)
     fields["leafSize"] = s["leafSize"]
     fields["growPeriod"] = s["growPeriod"]
