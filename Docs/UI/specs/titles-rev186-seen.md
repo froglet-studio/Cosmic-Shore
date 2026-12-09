@@ -96,7 +96,7 @@ Meanwhile: none here: the card is the foundation's prefab and this build never p
 
 Q2. Where is the faction roster, with one global faction and no member list?
 Board: a 3-wide grid of six of 24 cards, captain first, on a "Your faction" page.
-Meanwhile: decision card in the thread (recommended: a sender's name in the Faction chat opens their card); no roster built until answered.
+Meanwhile: ANSWERED (Shombith, 2026-12-09, decision card): pressing a sender in the Port's Faction chat opens their title card; no roster until real factions exist. The sender's TitleCardData compact string rides with each chat message.
 
 Q3. What does a friend's card show when their client has not published title data (older build, never played a titled match)?
 Board: every card has a banner title.
@@ -114,7 +114,7 @@ Meanwhile: SurfaceDark, NeutralLightest, TextLight.
 | Row banner line | `KitOnlineRow.cs`, `author_menu_friends_drawer.py` | Menu_Main drawer | Menu_Main only |
 | Card in the popup, Profile button | `FriendProfilePopup.cs`, `author_menu_friends_drawer.py` | Menu_Main drawer | Menu_Main only |
 | Card and the 4a panels in the record | `ProfileRecordWindow.cs`, `author_menu_profile_window.py` | Menu_Main | Menu_Main only |
-| Faction | per Q2 | Port | Menu_Main only |
+| Faction: a sender's card from the chat | `FactionMessageRow.cs`, `FactionMessagesPane.cs`, `FactionChatService` | Port, Menu_Main | Menu_Main only |
 
 ## Differs from the board
 
