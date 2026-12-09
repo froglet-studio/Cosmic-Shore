@@ -205,7 +205,8 @@ if f"DefaultFulmenPrismTarget = {PRISM_TARGET};" not in eoc:
 
 # The load-bearing assumptions: the Stoat still carries Fulmen, a bolt still burns (and DESTROYS, not converts), and a
 # bolt rooted at the centre still reaches the forest.
-if EXISTING["FulmenByCrystalEffect"] not in g.read(STOAT_CONTAINER):
+# While the game is PARKED the Stoat does not carry Fulmen (that is why it is parked), so this one is not asked.
+if not PARKED and EXISTING["FulmenByCrystalEffect"] not in g.read(STOAT_CONTAINER):
     errors.append("the Stoat's container no longer carries FulmenByCrystalEffect - no crystal would throw a bolt")
 cfg = g.read(FULMEN_CONFIG)
 
