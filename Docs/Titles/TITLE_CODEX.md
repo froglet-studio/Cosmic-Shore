@@ -18,12 +18,27 @@ not this table, and regenerate both).
 - **A match title's frame grows with how often you earned it:** once Common, 10 times Rare, 50 times Epic.
 - **Ten finished matches running with the same title** make it **Unbroken &lt;title&gt;** (Legendary) and pay
   **5 omni crystals**, shown in the reward cards (Rev 173 C, PR 2649, `RewardCardsQueue.Enqueue`). The server pays
-  (economy.js), never the game: it is currency. The count starts again after it pays.
+  (economy.js), never the game: it is currency. It pays **once per title** (Shombith, 2026-12-09).
 - **Lifetime titles** are ladders the server checks after each match, four steps Common to Legendary, kept for good.
 - **Display:** a banner title (it sets the profile card's theme unless you pick another), two badges, a theme, a
   pilot and a vessel, picked in Profile > Customize and saved in `PLAYER_PROFILE.Identity`. Friends, your faction, the
   match intro and the scoreboard read it.
-- AI pilots get titles on screen and nothing on the server.
+- AI pilots get titles on screen and nothing on the server. A human's matches against AI only count toward the ladders.
+
+## Rarities: how to get each
+
+Every title shows at one of four rarities, told by the frame and pips, never by colour (Shombith, 2026-12-09: "all
+common, epic etc classifications and how do I get them"). The codex page lists all 132 title-and-rarity rows with the
+exact way to get each.
+
+| Rarity | Frame | A match title | A lifetime title |
+|---|---|---|---|
+| Common | one thin dim line, one pip | earn it once: lead its stat in a finished arcade or arena match and reach its floor | the ladder's first step (50 jousts) |
+| Rare | a brighter, thicker line, two pips | earn the same title 10 times | the second step (250 jousts) |
+| Epic | the bright line plus an inner line, three pips | earn it 50 times | the third step (500 jousts) |
+| Legendary | white line, inner line, outer ring, slow sheen, four pips | earn it in 10 finished matches running: Unbroken &lt;title&gt;, pays 5 omni crystals once per title | the top step (1,000 jousts: Master Squirrel Jouster) |
+
+Counts: 33 Common, 33 Rare, 33 Epic (25 match titles + 8 ladder steps each), 58 Legendary (8 ladder tops + 25 Unbroken).
 
 ## Families: the look
 
@@ -101,10 +116,10 @@ The vessel ladder is per vessel (Manta shown; every hull has Pilot 25, Veteran 1
 
 Backend work goes through Shombith first (anything POSTED to the live backend).
 
-## Open questions (Shombith)
+## Answered (Shombith, 2026-12-09)
 
-1. Do matches against AI only count toward the streak and the ladders? Drawn: yes for the ladders, and for the streak
-   if at least one other pilot flew.
-2. Does a streak pay again at 20, or once per title for good? Drawn: it pays at 10 and starts again.
-3. Training, Toy Box and Voyages give no titles? Drawn: arcade and arena only.
-4. Once earned, is a title yours for good (an Unbroken streak that later ended)? Drawn: yes.
+1. Matches against AI only count toward the ladders.
+2. The ten-in-a-row reward pays once per title; ladders run in big steps (such as 50, 500, 1,000 jousts).
+3. Titles come from arcade and arena games only, for now.
+4. A title once earned is kept for good.
+5. The floors stay as drawn until they are tried in play.

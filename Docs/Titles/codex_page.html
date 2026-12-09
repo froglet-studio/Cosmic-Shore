@@ -112,6 +112,14 @@ pre{margin:0;overflow-x:auto;padding:18px;background:rgba(0,1,10,.7);box-shadow:
 ol.q{padding-left:1.2em;max-width:80ch}ol.q li{margin-bottom:12px;color:var(--soft)}
 .btn{height:46px;padding:0 20px;font:700 14px 'Chakra Petch',sans-serif;letter-spacing:.12em;text-transform:uppercase;border:0;cursor:pointer;color:var(--ink);background:transparent;box-shadow:inset 0 0 0 1px var(--lab)}
 .copy{float:right}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;margin-top:26px}
+.tier{padding:22px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:14px}
+.tier h3{display:flex;justify-content:space-between;align-items:baseline}
+.tier dl{display:grid;gap:4px;margin:0}.tier dt{font:600 12px 'Chakra Petch',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--lab);margin-top:8px}.tier dd{margin:0;color:var(--soft)}
+.ledger td.how{color:var(--soft);max-width:62ch}.ledger td.nm{white-space:nowrap}.ledger td.nm span{vertical-align:middle;margin-left:12px}
+.ledger tr.fam td{padding-top:26px;border-bottom:1px solid var(--edge)}
+.ledger .badge{display:inline-block;vertical-align:middle}
+@media(max-width:600px){.ledger tr.fam td{padding-inline-start:0}.ledger tr.fam td::before{content:none}.ledger td.nm{white-space:normal}}
 footer{padding:40px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--lab);font-size:12px}.stack td:empty{display:none}}
 </style>
@@ -131,7 +139,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid
   </section>
 </div>
 <nav class="nav" aria-label="Sections"><div class="scroll">
-  <a href="#rules">The rules</a><a href="#cabinet">All titles</a><a href="#looks">Families and themes</a><a href="#frames">Frames</a><a href="#pick">The pick, tried</a><a href="#streak">Ten in a row</a><a href="#data">Data and server</a><a href="#where">Where titles show</a><a href="#questions">Open questions</a>
+  <a href="#rules">The rules</a><a href="#rarity">Rarities</a><a href="#ledger">How to get each</a><a href="#cabinet">All titles</a><a href="#looks">Families and themes</a><a href="#frames">Frames</a><a href="#pick">The pick, tried</a><a href="#streak">Ten in a row</a><a href="#data">Data and server</a><a href="#where">Where titles show</a><a href="#questions">Answered</a>
 </div></nav>
 <div class="wrap">
   <section class="band" id="rules">
@@ -144,6 +152,23 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid
       <div class="rule"><h3>The host picks once</h3><p>The host already sends every score in the match end report. The titles ride in the same report, so every player sees the same titles and the server can compare reports.</p></div>
       <div class="rule"><h3>The server keeps score</h3><p>Counts, lifetime ladders and the ten-in-a-row reward are written only by the server. The game shows them; it never pays crystals itself.</p></div>
     </div>
+  </section>
+
+  <section class="band" id="rarity">
+    <h2>Four rarities: Common, Rare, Epic, Legendary</h2>
+    <p style="margin-top:12px">Every title is shown at one of four rarities. A match title climbs by how often you earn it; a lifetime title by how high you are on its ladder; ten in a row is always Legendary. The frame and the pips tell the rarity, never the colour (the colour is the title's family).</p>
+    <div class="tiers" id="tiers"></div>
+  </section>
+
+  <section class="band" id="ledger">
+    <h2>Every title at every rarity, and how to get it</h2>
+    <p style="margin-top:12px">Pick a rarity to see everything at that level. Each row says exactly what to do. Match titles are earned in arcade and arena games only; every match counts, against AI too.</p>
+    <div class="tools">
+      <input type="search" id="lq" placeholder="Search a title, a stat or a game" aria-label="Search the rarity list">
+      <div id="rarChips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    </div>
+    <div class="lab" id="ledgerCount" style="margin:4px 0 6px"></div>
+    <div class="scroll" style="padding:0;display:block"><table class="stack ledger"><thead><tr><th>Title</th><th>Rarity</th><th>Kind</th><th>How to get it</th><th>The stat</th></tr></thead><tbody id="ledgerBody"></tbody></table></div>
   </section>
 
   <section class="band" id="cabinet">
@@ -186,7 +211,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid
     <div class="two">
       <div>
         <p>Any match title, ten finished matches running. The title becomes <b style="font-weight:400;color:var(--ink)">Unbroken &lt;title&gt;</b> with the Legendary frame, and 5 omni crystals arrive in the reward cards (Rev 173, Legendary reveal), granted on Continue with no Claim step.</p>
-        <p>A match you leave breaks nothing and counts nothing: only finished matches count. The count starts again after it pays, so 20 in a row pays twice (open question 2). Once earned, an Unbroken title is yours for good, even after the streak ends.</p>
+        <p>A match you leave breaks nothing and counts nothing: only finished matches count. It pays once per title: Unbroken Jouster pays once, Unbroken Long Drifter once, and so on, 25 Unbroken titles in all. Once earned, an Unbroken title is yours for good, even after the streak ends.</p>
         <p>The server pays (Cloud Code, economy.js) because it is currency. The profile shows the streak as it builds (9 of 10), so a pilot knows which match could pay.</p>
         <div id="pipRow" style="display:flex;gap:14px;margin:22px 0 10px"></div>
         <div class="lab">Jouster &#183; 10 of 10</div>
@@ -250,14 +275,9 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid
   </section>
 
   <section class="band" id="questions">
-    <h2>Open questions for Shombith</h2>
-    <ol class="q" style="margin-top:20px">
-      <li>Do matches against AI only count toward the streak and the ladders? Drawn: yes for the ladders, and for the streak if at least one other pilot flew.</li>
-      <li>Does a streak pay again at 20, or once per title for good? Drawn: it pays at 10 and starts again.</li>
-      <li>Training, Toy Box and Voyages give no titles? Drawn: arcade and arena only.</li>
-      <li>Once earned, is a title yours for good, such as an Unbroken streak that later ended? Drawn: yes.</li>
-      <li>Are the floors right? Each title needs its lead to reach a floor (listed on every title) so a lead of one joust does not make a Jouster.</li>
-    </ol>
+    <h2>Answered by Shombith</h2>
+    <ol class="q" style="margin-top:20px" id="answers"></ol>
+    <p style="max-width:80ch">The floors listed on each title stay as drawn until they are tried in play.</p>
   </section>
   <footer>Source: Docs/Titles/titles.json and Docs/Titles/TITLE_CODEX.md in the Cosmic Shore repo, built by Docs/Titles/build_codex.py. The pilots and match on this page are the sample cast of Rev 171.</footer>
 </div>
@@ -352,6 +372,51 @@ document.getElementById('stats').innerHTML = [[DATA.match.length, 'match titles'
 const heroStage = document.getElementById('heroStage');
 function drawHero() { const w = Math.min(330, heroStage.clientWidth * .62); heroStage.innerHTML = card(C.Kestrel, w, w * 1.68); }
 new ResizeObserver(drawHero).observe(heroStage);
+// rarities
+const TEX = {Common: [0, 'match.drifter'], Rare: [0, 'ladder.joust.1'], Epic: [0, 'ladder.drift.2'], Legendary: [0, 'streak.unbroken']};
+const tierCount = r => DATA.match.length + DATA.life.length + (r === 3 ? DATA.match.length : 0);
+function drawTiers() {
+ const tw = document.getElementById('tiers').firstElementChild ? document.getElementById('tiers').firstElementChild.clientWidth - 56 : 260;
+ document.getElementById('tiers').innerHTML = DATA.tiers.map((t, r) => {
+  const ex = Object.assign({}, ALL.find(x => x.id === TEX[t.name][1]), {rar: r});
+  return `<div class="tier"><h3>${t.name}<span class="lab">${tierCount(r)} titles</span></h3><div style="margin:6px">${plate(ex, tw, 78)}</div>
+    <dl><dt>The frame</dt><dd>${esc(t.frame)}</dd><dt>A match title</dt><dd>${esc(t.match)}</dd><dt>A lifetime title</dt><dd>${esc(t.lifetime)}</dd>${t.streak ? `<dt>Reward</dt><dd>${esc(t.streak)}</dd>` : ''}</dl></div>`;
+ }).join('');
+}
+drawTiers(); new ResizeObserver(drawTiers).observe(document.getElementById('tiers'));
+document.getElementById('answers').innerHTML = DATA.answers.map(a => `<li>${esc(a)}.</li>`).join('');
+// the ledger: every title at every rarity
+const LED = [];
+const lcf = x => x.charAt(0).toLowerCase() + x.slice(1);
+const FORDER = Object.keys(FAM);
+for (const m of DATA.match) {
+  const base = {fam: m.family, icon: m.id, kind: 'Match title', counted: m.counted, hay: (m.name + ' ' + m.how + ' ' + m.stat + ' ' + m.modes).toLowerCase()};
+  LED.push({...base, name: m.name, rar: 0, how: `Earn it once. ${m.how} (at least: ${m.floor.charAt(0).toLowerCase() + m.floor.slice(1)}). Shows up in: ${m.modes}.`});
+  LED.push({...base, name: m.name, rar: 1, how: `Earn ${m.name} 10 times, in any arcade or arena games (each time: ${lcf(m.how)}).`});
+  LED.push({...base, name: m.name, rar: 2, how: `Earn ${m.name} 50 times (each time: ${lcf(m.how)}).`});
+  LED.push({...base, name: 'Unbroken ' + m.name, rar: 3, how: `Earn ${m.name} in 10 finished matches running. A match you leave breaks nothing. Pays 5 omni crystals, once, in the reward cards.`});
+}
+for (const l of DATA.life) l.steps.forEach((st, r) => LED.push({fam: l.family, icon: l.icon, kind: 'Lifetime', counted: l.counted, name: st.name, rar: r,
+  how: `${l.counts.replace(/ \(.*\)/, '')}: reach ${st.at}.${l.id === 'hull' ? ' Every vessel has its own ladder (Squirrel Pilot, Rhino Veteran, and so on).' : ''}${r > 0 ? ' The step after ' + l.steps[r - 1].name + '.' : ' The first step of its ladder.'}`,
+  hay: (st.name + ' ' + l.counts + ' ' + l.kept_in).toLowerCase()}));
+let lrar = 'all';
+const CNT = {yes: 'Counted today', sync: 'Counted on each machine, not sent yet', new: 'Not counted yet (new)'};
+document.getElementById('rarChips').innerHTML = ['all', 0, 1, 2, 3].map(r => `<button class="chip" type="button" data-rar="${r}" aria-pressed="${r === 'all'}">${r === 'all' ? 'Every rarity' : RAR[r]}</button>`).join('');
+function drawLedger() {
+  const q = document.getElementById('lq').value.trim().toLowerCase();
+  const list = LED.filter(t => (lrar === 'all' || t.rar === +lrar) && (!q || t.hay.includes(q) || t.name.toLowerCase().includes(q)))
+    .sort((a, b) => FORDER.indexOf(a.fam) - FORDER.indexOf(b.fam) || (a.kind === b.kind ? 0 : a.kind === 'Match title' ? -1 : 1));
+  let lastFam = '', out = '';
+  for (const t of list) {
+    if (t.fam !== lastFam) { lastFam = t.fam; out += `<tr class="fam"><td colspan="5"><span class="lab" style="color:var(--ink);display:inline-flex;gap:10px;align-items:center"><span class="dia" style="width:9px;height:9px;background:${FAM[t.fam].glow}"></span>${FAM[t.fam].name}</span></td></tr>`; }
+    out += `<tr><td class="nm">${badge(t, 34)}<span class="t-${FAM[t.fam].text}" style="font-size:17px">${esc(t.name)}</span></td><td><span class="lab" style="color:var(--ink)">${pips(t.rar)}${RAR[t.rar]}</span></td><td>${t.kind}</td><td class="how">${esc(t.how)}</td><td>${CNT[t.counted] || ''}</td></tr>`;
+  }
+  document.getElementById('ledgerBody').innerHTML = out || '<tr><td colspan="5" class="empty">Nothing matches that. Try a stat, such as drift, or a game, such as Joust.</td></tr>';
+  document.getElementById('ledgerCount').textContent = `${list.length} of ${LED.length}`;
+}
+document.getElementById('ledger').addEventListener('click', e => { const c = e.target.closest('[data-rar]'); if (!c) return; lrar = c.dataset.rar; document.querySelectorAll('[data-rar]').forEach(b => b.setAttribute('aria-pressed', b === c)); drawLedger(); });
+document.getElementById('lq').addEventListener('input', drawLedger);
+drawLedger();
 // cabinet
 let sel = 'ladder.joust.3', fam = 'all', kind = 'all';
 const KINDS = [['all', 'All'], ['match', 'Match titles'], ['life', 'Lifetime'], ['streak', 'Ten in a row']];
@@ -388,7 +453,7 @@ function drawOpen() {
     steps = t.l.steps.map((s, r) => `<div style="display:flex;gap:12px;align-items:center">${badge({...t, rar: r}, 40)}<span style="flex:1;${r === t.rar ? 'color:var(--ink)' : 'color:var(--soft)'}">${esc(s.name)}</span><span class="num" style="color:var(--mute)">${esc(s.at)}</span></div>`).join('');
     if (t.l.id === 'hull') steps += '<p style="font-size:14px;margin-top:6px">Every vessel has its own ladder: Squirrel Pilot, Rhino Veteran, Sparrow Ace, and so on.</p>';
   } else {
-    rows = `<dt>Earned by</dt><dd>The same match title in ten finished matches running</dd><dt>Pays</dt><dd>5 omni crystals, once per ten</dd><dt>Paid by</dt><dd>The server (economy.js), shown in the reward cards</dd><dt>Name</dt><dd>Unbroken and the title's own name; this one is Jouster's</dd>`;
+    rows = `<dt>Earned by</dt><dd>The same match title in ten finished matches running</dd><dt>Pays</dt><dd>5 omni crystals, once per title</dd><dt>Paid by</dt><dd>The server (economy.js), shown in the reward cards</dd><dt>Name</dt><dd>Unbroken and the title's own name; this one is Jouster's</dd>`;
   }
   const over = Object.assign({}, t);
   el.innerHTML = `<div class="lab" style="display:flex;gap:10px;align-items:center"><span class="dia" style="width:9px;height:9px;background:${f.glow}"></span>${f.name} &#183; ${t.kind} &#183; ${RAR[t.rar]}</div>

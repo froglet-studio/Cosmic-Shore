@@ -59,6 +59,8 @@ data = {
     "match": [dict(m, floor=DETAIL[m["id"]][0], modes=DETAIL[m["id"]][1], flavour=DETAIL[m["id"]][2]) for m in D["match_titles"]],
     "life": D["lifetime_ladders"],
     "cast": CAST,
+    "tiers": D["rarity"]["tiers"],
+    "answers": D["answers"],
 }
 
 tpl = open(os.path.join(HERE, "codex_page.html"), encoding="utf-8").read()

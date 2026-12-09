@@ -57,8 +57,44 @@
       "Epic": "earned 50 times",
       "Legendary": "10 matches running (Unbroken)"
     },
-    "lifetime": "the ladder's step, Common to Legendary"
+    "lifetime": "the ladder's step, Common to Legendary",
+    "tiers": [
+      {
+        "name": "Common",
+        "frame": "One thin line, the dimmest edge, one pip",
+        "match": "Earn the match title once: lead its stat in a finished arcade or arena match and reach its floor",
+        "lifetime": "Reach the ladder's first step (such as 50 jousts won in a Squirrel)",
+        "streak": ""
+      },
+      {
+        "name": "Rare",
+        "frame": "A brighter, thicker line, two pips",
+        "match": "Earn the same match title 10 times, in any arcade or arena games",
+        "lifetime": "Reach the ladder's second step (such as 250 jousts)",
+        "streak": ""
+      },
+      {
+        "name": "Epic",
+        "frame": "The bright line plus an inner line, three pips",
+        "match": "Earn the same match title 50 times",
+        "lifetime": "Reach the ladder's third step (such as 500 jousts)",
+        "streak": ""
+      },
+      {
+        "name": "Legendary",
+        "frame": "White line, inner line, an outer ring and a slow sheen, four pips",
+        "match": "Earn the same match title in 10 finished matches running: it becomes Unbroken <title>",
+        "lifetime": "Reach the ladder's top step (such as 1,000 jousts: Master Squirrel Jouster)",
+        "streak": "Pays 5 omni crystals, once per title, in the reward cards"
+      }
+    ]
   },
+  "answers": [
+    "Matches against AI only count toward the ladders",
+    "The ten-in-a-row reward pays once per title; ladders run in big steps (50, 500, 1,000 jousts)",
+    "Titles come from arcade and arena games only for now",
+    "A title once earned is kept for good"
+  ],
   "match_titles": [
     {
       "id": "mvp",
@@ -508,6 +544,7 @@
     "reward": "5 omni crystals",
     "title": "Unbroken <title>",
     "rarity": "Legendary",
+    "pays": "once per title",
     "paid_by": "Cloud Code (server), never the game"
   }
 }

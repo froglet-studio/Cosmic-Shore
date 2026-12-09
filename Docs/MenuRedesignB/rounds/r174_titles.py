@@ -1240,12 +1240,38 @@ def write_json(path):
         "generated_by": "Docs/MenuRedesignB/rounds/r174_titles.py",
         "families": FAM,
         "rarity": {"match": {"Common": "earned once", "Rare": "earned 10 times", "Epic": "earned 50 times", "Legendary": "10 matches running (Unbroken)"},
-                   "lifetime": "the ladder's step, Common to Legendary"},
+                   "lifetime": "the ladder's step, Common to Legendary",
+                   # Shombith, 2026-12-09: "Update the title codex properly with all common, epic etc classifications and
+                   # how do I get them". One row per tier: the frame, and how each kind of title reaches it.
+                   "tiers": [
+                       dict(name="Common", frame="One thin line, the dimmest edge, one pip",
+                            match="Earn the match title once: lead its stat in a finished arcade or arena match and reach its floor",
+                            lifetime="Reach the ladder's first step (such as 50 jousts won in a Squirrel)",
+                            streak=""),
+                       dict(name="Rare", frame="A brighter, thicker line, two pips",
+                            match="Earn the same match title 10 times, in any arcade or arena games",
+                            lifetime="Reach the ladder's second step (such as 250 jousts)",
+                            streak=""),
+                       dict(name="Epic", frame="The bright line plus an inner line, three pips",
+                            match="Earn the same match title 50 times",
+                            lifetime="Reach the ladder's third step (such as 500 jousts)",
+                            streak=""),
+                       dict(name="Legendary", frame="White line, inner line, an outer ring and a slow sheen, four pips",
+                            match="Earn the same match title in 10 finished matches running: it becomes Unbroken <title>",
+                            lifetime="Reach the ladder's top step (such as 1,000 jousts: Master Squirrel Jouster)",
+                            streak="Pays 5 omni crystals, once per title, in the reward cards"),
+                   ]},
+        "answers": [  # Shombith, 2026-12-09, to the codex's open questions
+            "Matches against AI only count toward the ladders",
+            "The ten-in-a-row reward pays once per title; ladders run in big steps (50, 500, 1,000 jousts)",
+            "Titles come from arcade and arena games only for now",
+            "A title once earned is kept for good",
+        ],
         "match_titles": [dict(id=m[0], name=m[1], family=m[2], how=m[3], stat=m[4], counted=m[5]) for m in MATCH],
         "lifetime_ladders": [dict(id=l[0], family=l[1], icon=l[2], counts=l[3], kept_in=l[4], counted=l[5],
                                   steps=[dict(name=n, at=th, rarity=RAR[r]) for r, (n, th) in enumerate(l[6])]) for l in LIFE],
         "streak": {"rule": "the same match title in ten finished matches running", "reward": "5 omni crystals", "title": "Unbroken <title>", "rarity": "Legendary",
-                   "paid_by": "Cloud Code (server), never the game"},
+                   "pays": "once per title", "paid_by": "Cloud Code (server), never the game"},
     }
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
