@@ -65,6 +65,7 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `day:` `week:` `month:` | a span of time (`week:2026-W48`, ISO dates) | `month:2026-11` | time view (time thread) |
 | `commit:` `pr:` | a commit (short sha) or a pull request number | `pr:2272` | people / time views |
 | `asset:` | a Unity asset by repo path: material, shader, model, prefab (`x` names its `f:` file) | `asset:Assets/_Models/ShieldShader_Mat.mat` | assets view |
+| `kit:` | everything one vessel is made of, in the assets view (`x` = its `V:`) | `kit:Squirrel` | assets view |
 | `bucket:` | a box the page or a generator made to keep a ring readable; never cross-linked | `bucket:fleet/Time` | any view, local |
 
 A generator that needs a new kind of thing adds a prefix here in the same PR. A view may hold ids it does not own
@@ -98,6 +99,7 @@ except `k` and `n`. Short keys keep big views small; generators write them throu
 | `im` | [int] | picture indexes into the Code Atlas thumbnail sheets |
 | `src` | string | where the record's facts came from (a repo path with `#section`, or `snapshot:<file>`) |
 | `body` | string | long text (a decision's words, a doc section, a Notion page's opening); shown as the "Read" leaf |
+| `img` | string | a picture of the thing itself, beside the page (`icons/<path under Assets/>`; the build copies it): drawn in the node and on the card |
 | `form` | string | how its children are laid out (§5.1): `pack` (default), `orbit` |
 
 ## 4. Relations
@@ -162,7 +164,15 @@ Every card has an action bar (Read, Edit, Propose, Test, Ask, Measure) and the w
 `model/workbenches.yaml` (written to `views/workbenches.json` by the build, checked by `froglet_atlas check`). A
 workbench either opens a page (the vessel and game workbenches in `vessels.html`) or is a form on the card that writes
 one `requests` row with step `idea` and an `items.yaml` area, which the daily steward turns into a Proposed item. Each
-form also copies a prompt, so the work can start in a Claude session at once. Add a workbench by adding an entry.
+form also copies a prompt, so the work can start in a Claude session at once. The form's proposals are listed on the card it was sent from (`on`) and are staged like a vessel rework: sent,
+Proposed on the atlas once the steward applied it, then Planned and Enacted by an editor (decisions rows on the item
+id; anyone can ask). Enact copies the prompt, which names the skills for that kind of asset from the file's `skills`
+table (/asset-surgery for any Unity file, /ability-icon for icons, /vessel-model for models, ...). Add a workbench by
+adding an entry.
+
+The vessel workbench shows the icon the HUD and the Hangar show for each element (`Tools/Build/hud_icons.py` reads the
+HUD prefab's ability row) and the Hangar's and the Fleet Codex's name beside its own, and lists every disagreement
+(a different name, no Codex entry, a LOCKED slot, a borrowed or non-icon sprite, placeholder art).
 
 ## 6. A view
 

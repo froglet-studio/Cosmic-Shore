@@ -26,6 +26,8 @@ KINDS = {"material": {"label": "Material", "color": "#e66fb2", "shape": "hex"},
          "shader": {"label": "Shader", "color": "#a978f2", "shape": "hex"},
          "model": {"label": "Model", "color": "#4fc1c6", "shape": "hex"},
          "prefab": {"label": "Prefab", "color": "#f39a4f", "shape": "hex"},
+         "icon": {"label": "Icon", "color": "#dfe6f0", "shape": "hex"},
+         "kit": {"label": "A vessel's assets", "color": "#4fc1c6"},
          "group": {"label": "Group"}}
 
 
@@ -142,4 +144,57 @@ def build(ctx):
               f=[["File", rel], ["Materials", str(mats)], ["Models", str(len(used) - mats)]], tg=[short(rel), "prefab"])
         if used:
             v.rel(aid(rel), "uses", used)
+    # icons: every ability-row icon, drawn from its own PNG, with the HUD that binds it
+    import sys
+    sys.path.insert(0, str(ctx.repo / "Tools" / "Build"))
+    try:
+        import hud_icons
+        hud = hud_icons.icons()
+    except Exception:  # noqa: BLE001  the view still builds without the HUD reader
+        hud_icons, hud = None, {}
+    bound = {}
+    for h, row in hud.items():
+        for el, x in row.items():
+            for pth in [x.get("sprite"), x.get("upgraded")] + list(x.get("parts") or []):
+                if pth:
+                    bound.setdefault(pth, []).append((h, el, x["prefab"]))
+    v.add("assets/icons", "group", "Icons", "assets", d="Every ability-row icon, and the icons the HUDs bind from elsewhere.")
+    pngs = sorted(p for p in (assets / "_Graphics/Icons/AbilityIcons").rglob("*.png")) if (assets / "_Graphics/Icons/AbilityIcons").exists() else []
+    extra = [ctx.repo / pth for pth in bound if "/AbilityIcons/" not in pth and (ctx.repo / pth).exists()]
+    for p in pngs + extra:
+        rel = ctx.rel(p)
+        hull = rel.split("/AbilityIcons/", 1)[1].split("/", 1)[0] if "/AbilityIcons/" in rel else "Bound from elsewhere"
+        uses = bound.get(rel, [])
+        facts = [["Shown for", ", ".join(f"{h} {el}" for h, el, _ in uses) or "nothing binds it"], ["File", rel]]
+        if "PLACEHOLDER" in rel:
+            facts.insert(0, ["Status", "placeholder art"])
+        rec = v.add(aid(rel), "icon", short(rel), v.bucket("assets/icons", "h/" + fa.slug(hull), hull), path=rel,
+                    x=[f"f:{rel}"], img="icons/" + rel[len("Assets/"):], f=facts, tg=[short(rel), hull, "icon"],
+                    st="unbound" if not uses else ("borrowed" if any(f"/AbilityIcons/{h}/" not in rel for h, _, _ in uses) else None),
+                    d=("The HUD shows it for " + ", ".join(f"the {h}'s {el}" for h, el, _ in uses) + ".") if uses else
+                      "No HUD binds it: unused, or a part a view swaps in by name.")
+        for _, _, pf in uses:
+            if v.has(aid(pf)):
+                v.rel(aid(pf), "uses", aid(rel))
+    v.status.update({"unbound": "#9aa7b8", "borrowed": "#f7c948"})
+    # a vessel's assets, together: its prefab, HUD, ability map and icons, so each is inspected where it is used
+    v.add("assets/kits", "group", "By vessel", "assets", d="Everything one vessel is made of, in one place.")
+    for vp in sorted((assets / "_Prefabs/Spacevessels").glob("*.prefab")) if (assets / "_Prefabs/Spacevessels").exists() else []:
+        name = vp.stem
+        h = hud_icons.hud_of_vessel(name) if hud_icons else None
+        ids = [aid(ctx.rel(vp))]
+        row = hud.get(h) or {}
+        hp = next((x["prefab"] for x in row.values()), None)
+        if hp:
+            ids.append(aid(hp))
+        for el in ("Charge", "Mass", "Space", "Time", "Omni"):
+            x = row.get(el) or {}
+            ids += [aid(pth) for pth in [x.get("sprite"), x.get("upgraded")] + list(x.get("parts") or []) if pth]
+        ids = [i for i in dict.fromkeys(ids) if v.has(i)]
+        if len(ids) < 2:
+            continue
+        kid = f"kit:{name}"
+        v.add(kid, "kit", name, "assets/kits", x=[f"V:{name}"], tg=[name],
+              d=f"What the {name} is made of: its prefab, its HUD and the icons the HUD and the Hangar show.")
+        v.rel(kid, "uses", ids, reverse=False)
     return v

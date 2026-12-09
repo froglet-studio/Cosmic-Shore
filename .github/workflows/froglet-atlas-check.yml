@@ -13,6 +13,7 @@ on:
       - "Docs/LoopAtlas/views-in/**"
       - "Docs/LoopAtlas/page/froglet.template.html"
       - "Docs/LoopAtlas/model/workbenches.yaml"
+      - "Tools/Build/hud_icons.py"
       - ".github/workflows/froglet-atlas-check.yml"
   push:
     branches: [bleeding-edge]

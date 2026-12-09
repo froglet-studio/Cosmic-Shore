@@ -21,6 +21,22 @@ actions:  # the card's action bar, in this order
   - {id: ask, label: Ask, does: "Copy a prompt that asks a Claude session about this thing, with its id and path."}
   - {id: measure, label: Measure, does: "Colour the map by one of this thing's measures."}
 
+# The skills a prompt calls for, by the asset it changes (first match wins; the asset's path is tested). An enacted
+# change to a Unity file goes through /asset-surgery (edit the YAML, keep every guid, validate) plus the skill that
+# owns that kind of art.
+skills:
+  - {match: '/AbilityIcons/', use: [/ability-icon, /asset-surgery]}
+  - {match: '/Pilots?/|Portrait', use: [/pilot-art, /asset-surgery]}
+  - {match: 'CardBackgrounds/', use: [/cardart]}
+  - {match: '_Models/.*\.fbx$|Spacevessels/', use: [/vessel-model, /asset-surgery]}
+  - {match: 'FloraAndFauna|Fauna', use: [/fauna, /asset-surgery]}
+  - {match: '\.(mat|shadergraph|shader)$', use: [/asset-surgery, /colour-set]}
+  - {match: '\.(prefab|unity|asset|fbx|controller|anim)$', use: [/asset-surgery]}
+  - {match: '\.(png|jpg|psd|tga)$', use: [/asset-surgery]}
+
+# Every form workbench is staged like a vessel rework: Propose writes a requests row (step idea, with `on` = the card's
+# id and the form's fields); once the steward has applied it, an editor can Plan it and Enact it (decisions rows on the
+# item id), and anyone can ask for that. Enact copies the prompt, so the work starts at once.
 workbenches:
   - id: vessel
     name: Vessel workbench
@@ -46,8 +62,24 @@ workbenches:
     note: "Swap {from} for {to} on {prefab}. Why: {why}"
     prompt: |
       In froglet-studio/Cosmic-Shore, put the material {to} where {from} is used on {prefab} (the prefab, not a scene
-      override; Docs/GAMECANVAS.md). Keep every guid; edit the YAML with /asset-surgery, check the colours with
+      override; Docs/GAMECANVAS.md). Keep every guid; edit the YAML with {skills}, check the colours with
       `python3 Tools/Build/colour_trace.py --check`, and show a still of before and after (/unity-look). Why: {why}
+  - id: asset-change
+    name: Change this asset
+    for: {kinds: [material, shader, model, prefab, icon, texture]}
+    does: "Fix a mistake, improve it, replace it or retire it: propose, plan and enact, as a vessel rework."
+    area: art
+    fields:
+      - {id: change, label: "What kind of change", choices: [Fix a mistake, Make it look better, "Wrong asset for the job: replace it", Retire it]}
+      - {id: wrong, label: "What is wrong now", long: true}
+      - {id: want, label: "What it should be", long: true}
+    title: "{change}: {name}"
+    note: "{change} on {name} ({id}). Now: {wrong}. Should be: {want}"
+    prompt: |
+      In froglet-studio/Cosmic-Shore, {change} on the asset {name} ({id}{path}). What is wrong now: {wrong}. What it
+      should be: {want}. Use {skills}. Find everything that uses it first (the atlas Assets view's Used by, or grep its
+      guid) and read who works there (`python3 Tools/Build/who_works_where.py query <paths>`). Keep its guid so every
+      reference still holds; show a before and after still; run the gates the skill names.
   - id: asset-request
     name: Asset request
     for: {ids: '.'}

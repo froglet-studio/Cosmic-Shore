@@ -71,6 +71,9 @@ aside p{margin:0 0 8px}
 .acts{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px}.act{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:7px;padding:3px 9px;cursor:pointer}.act:hover:not([disabled]){border-color:var(--sel)}.act[disabled]{opacity:.4;cursor:default}
 .wbs{margin:0 0 6px}.wbform{border:1px solid var(--cta);border-radius:10px;padding:8px 10px;margin:6px 0 10px;background:var(--deep)}.wbform label{display:block;font-size:12px;color:var(--soft);margin-top:6px}.wbform input,.wbform select,.wbform textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:13px;margin-top:2px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surf);color:var(--ink)}.wbform .row{display:flex;gap:6px;margin-top:8px}
 #toast{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:80%}
+.plate{display:flex;gap:16px;align-items:center;background:#0d1322;border-radius:10px;padding:10px;margin:6px 0}
+.stg{display:inline-block;font-size:11px;border-radius:999px;padding:1px 7px;border:1px solid var(--line);margin-left:6px}
+.prop-row{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:4px 0;font-size:12px}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-2px;margin-right:5px}
 table.facts{width:100%;border-collapse:collapse;font-size:13px}
 table.facts td{padding:4px 0;vertical-align:top;border-bottom:1px solid color-mix(in srgb,var(--line) 50%,transparent);overflow-wrap:anywhere}
@@ -496,6 +499,13 @@ function sheet(i) {
   let im = A.sheets[n]; if (!im) { im = A.sheets[n] = new Image(); im.onload = ping; im.src = 'code/img/sheet' + String(n).padStart(2, '0') + '.webp'; }
   return im.complete && im.naturalWidth ? im : null;
 }
+const OWN = {};
+function ownImg(src) { let im = OWN[src]; if (!im) { im = OWN[src] = new Image(); im.onload = ping; im.src = src; } return im.complete && im.naturalWidth ? im : null; }
+function paintOwn(src, X, Y, R) {
+  const im = ownImg(src); if (!im) return;
+  const a = Math.min(R * 1.05, 240), fade = R > 120 ? Math.max(0.18, 1 - (R - 120) / 260) : 1; g.save(); g.globalAlpha = 0.92 * fade; g.fillStyle = '#0d1322'; g.beginPath(); g.arc(X, Y, R * 0.78, 0, 6.2832); g.fill();
+  g.globalAlpha = fade; g.drawImage(im, X - a / 2, Y - a / 2 - (R > 120 ? R * 0.45 : R > 60 ? R * 0.12 : 0), a, a); g.restore();
+}
 function paintImages(ims, X, Y, R, alpha) {
   const T = A.code.thumb, G = A.code.sheet, per = G * G, n = R < 90 ? 1 : Math.min(4, ims.length);
   g.save(); g.beginPath(); g.arc(X, Y, R, 0, 6.2832); g.clip(); g.globalAlpha = alpha;
@@ -748,7 +758,8 @@ function drawPlace(p, X, Y, R, depth) {
     const rk = r && r.r && r.r.risks; if (rk && rk.length && R > 6) rimRisks(X, Y, Rs, rk.length);
   }
   S.drawn.push([p, X, Y, R]);
-  if (R > 26) { const ims = images(p); if (ims) paintImages(ims, X, Y, R * 0.98, Math.min(0.42, (R - 26) / 140) * (R > 220 ? Math.max(0.1, 1 - (R - 220) / 420) : 1) * (dim ? 0.3 : 1)); }
+  if (r && r.img && R > 8) paintOwn(r.img, X, Y, R);
+  else if (R > 26) { const ims = images(p); if (ims) paintImages(ims, X, Y, R * 0.98, Math.min(0.42, (R - 26) / 140) * (R > 220 ? Math.max(0.1, 1 - (R - 220) / 420) : 1) * (dim ? 0.3 : 1)); }
   g.globalAlpha = dim ? 0.35 : 1;
   const ks = R > 14 ? kidsOf(p) : null;
   // label
@@ -821,6 +832,7 @@ function renderPanel() {
   let h = `<div class="kind"><span>${esc(ki.label || r.k)}</span>·<span>${esc(viewName(p.vid))}</span>${st}${ly}</div><h1>${esc(r.n)}</h1>`;
   const desc = r.d || r.sum || r.doc || (r.k === 'value' ? '' : '');
   if (desc) h += `<p>${md(desc)}</p>`;
+  if (r.img) h += `<div class="plate"><img src="${esc(r.img)}" width="128" height="128" alt="${esc(r.n)}"><img src="${esc(r.img)}" width="60" height="60" alt="" title="At HUD size (60 px)"></div>`;
   h += actionsHTML(p, r);
   h += benchHTML(p);
   if (r.v != null && r.k !== 'loop') h += `<p><code>${esc(r.v)}</code></p>`;
@@ -1005,11 +1017,20 @@ function dock() {
 // ------------------------------------------------------------------------------------------------ the card's action bar and workbenches
 // Docs/LoopAtlas/model/workbenches.yaml (views/workbenches.json): Read, Edit, Propose, Test, Ask, Measure on every card,
 // and form workbenches that write one `requests` row (step idea) to the atlas database; the daily steward applies it.
-const WB = {data: null, open: null, db: null, me: null};
+const WB = {data: null, open: null, db: null, me: null, req: [], dec: [], app: {}};
 async function loadWorkbenches() { try { WB.data = await getJSON('views/workbenches.json'); } catch (e) { WB.data = {actions: [], workbenches: []}; } }
 function connectDb() {
   if (!window.claude || !window.claude.use) return;
-  Promise.all([window.claude.use('db'), window.claude.use('user')]).then(([db, user]) => { WB.db = db || null; if (user) user.me().then(m => { WB.me = m; }).catch(() => {}); }).catch(() => {});
+  Promise.all([window.claude.use('db'), window.claude.use('user')]).then(([db, user]) => {
+    WB.db = db || null; if (user) user.me().then(m => { WB.me = m; if (S.sel) renderPanel(); }).catch(() => {});
+    if (!db) return;
+    const again = () => { clearTimeout(again.t); again.t = setTimeout(() => { if (S.sel && !document.activeElement.closest('.wbform')) renderPanel(); }, 120); };
+    const str = (x, n) => String(x == null ? '' : x).slice(0, n);
+    db.collection('requests').onSnapshot(snap => { WB.req = snap.docs.map(d => { const b = d.data() || {}; const f = {}; if (b.fields && typeof b.fields === 'object') for (const k of Object.keys(b.fields).slice(0, 12)) if (/^[a-z]{1,20}$/.test(k)) f[k] = str(b.fields[k], 2000);
+      return {id: d.id, step: str(b.step, 20), target: str(b.target, 80), on: str(b.on, 300), wb: str(b.wb, 40), name: str(b.name, 80), note: str(b.note, 2000), fields: f, by: typeof b.by === 'string' ? b.by : null, at: str(b.at, 40)}; }); again(); }, () => {});
+    db.collection('decisions').onSnapshot(snap => { WB.dec = snap.docs.map(d => { const b = d.data() || {}; return {id: d.id, step: str(b.step, 20), target: str(b.target, 80), at: str(b.at, 40)}; }); again(); }, () => {});
+    db.collection('applied').onSnapshot(snap => { WB.app = {}; snap.docs.forEach(d => { const b = d.data() || {}; WB.app[d.id] = {ok: b.ok !== false, msg: str(b.msg, 300), pr: str(b.pr, 200)}; }); again(); }, () => {});
+  }).catch(() => {});
 }
 function wbMatches(w, p, r) {
   const f = w.for || {};
@@ -1020,7 +1041,25 @@ function wbMatches(w, p, r) {
 function wbFor(p, r) { return ((WB.data && WB.data.workbenches) || []).filter(w => wbMatches(w, p, r)); }
 function toastMsg(t) { const el = $('#toast'); if (el) { el.textContent = t; el.style.opacity = 1; clearTimeout(toastMsg.t); toastMsg.t = setTimeout(() => { el.style.opacity = 0; }, 5000); } }
 function copyText(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toastMsg('Prompt copied: paste it into a Claude session.'), () => { prompt('Copy this prompt', t); }); }
-function cardCtx(p, r) { return {name: r ? r.n : labelOf(p.vid, p.id), id: p.id, path: r && r.path ? ', ' + r.path : ''}; }
+function skillsFor(path) { for (const k of (WB.data && WB.data.skills) || []) { try { if (new RegExp(k.match).test(path || '')) return k.use.join(' and '); } catch (e) {} } return '/asset-surgery where it edits a Unity file'; }
+function cardCtx(p, r) { return {name: r ? r.n : labelOf(p.vid, p.id), id: p.id, path: r && r.path ? ', ' + r.path : '', skills: skillsFor((r && r.path) || p.id)}; }
+// A form workbench's proposals are staged like a vessel rework: sent > on the atlas (Proposed) > Planned > Enacted
+function stageOf(q) {
+  const ap = WB.app[q.id]; if (!ap) return {k: 'sent', w: 'Sent: waits for the daily steward'};
+  if (!ap.ok) return {k: 'fail', w: 'The steward could not apply it: ' + ap.msg};
+  const ds = WB.dec.filter(d => d.target === q.target).sort((a, b) => a.at < b.at ? -1 : 1), last = ds[ds.length - 1];
+  if (last && last.step === 'develop') return {k: 'enacted', w: 'Enacted'};
+  if (last && last.step === 'plan') return {k: 'planned', w: 'Planned'};
+  if (last && last.step === 'drop') return {k: 'dropped', w: 'Dropped'};
+  return {k: 'proposed', w: 'Proposed on the atlas'};
+}
+function proposalsHTML(p) {
+  const qs = WB.req.filter(q => q.step === 'idea' && q.on === p.id); if (!qs.length) return '';
+  const ed = WB.me && WB.me.canEdit;
+  return `<h2>Changes proposed here · ${qs.length}</h2>` + qs.map(q => { const st = stageOf(q), ready = st.k === 'proposed' || st.k === 'planned';
+    const btn = (step, label) => ed ? `<button class="act" data-dec="${esc(step)}" data-q="${esc(q.id)}">${label}</button>` : `<button class="act" data-ask="${esc(step)}" data-q="${esc(q.id)}">Ask to ${label.toLowerCase()}</button>`;
+    return `<div class="prop-row"><b>${esc(q.name)}</b><span class="stg">${esc(st.w)}</span><div class="muted">${esc(q.note)}</div><div class="row" style="display:flex;gap:4px;margin-top:4px">${ready && st.k === 'proposed' ? btn('plan', 'Plan') : ''}${ready ? btn('develop', 'Enact') : ''}<button class="act" data-qcopy="${esc(q.id)}">Copy prompt</button></div></div>`; }).join('');
+}
 function fillT(t, vals) { return String(t || '').replace(/\{(\w+)\}/g, (m, k) => vals[k] != null && vals[k] !== '' ? String(vals[k]) : '…'); }
 function actionsHTML(p, r) {
   if (p.kind !== 'node' || !WB.data) return '';
@@ -1031,7 +1070,7 @@ function actionsHTML(p, r) {
   const forms = wbs.filter(w => w.fields).map(w => `<button class="chip go" data-wbf="${esc(w.id)}" title="${esc(w.does || '')}">✎ ${esc(w.name)}</button>`).join('');
   let h = `<div class="acts">${bar}</div>${forms ? `<div class="wbs">${forms}</div>` : ''}`;
   if (WB.open && WB.open.p === p) h += wbFormHTML(WB.open.w, p, r);
-  return h;
+  return h + proposalsHTML(p);
 }
 function optList(ids, vid) { return ids.map(id => `<option value="${esc(labelOf(homeOf(id, vid) || vid, id))}">`).join(''); }
 function wbFormHTML(w, p, r) {
@@ -1058,10 +1097,10 @@ function wbFormHTML(w, p, r) {
     <div class="row"><button class="act" data-wbsend${WB.db ? '' : ' disabled'}>Propose</button><button class="act" data-wbcopy>Copy prompt</button><button class="act" data-wbclose>Close</button></div><p class="muted" style="font-size:11px">${esc(who)}</p></div>`;
 }
 function wbVals(el, p, r) { const v = cardCtx(p, r); el.querySelectorAll('[data-f]').forEach(x => { v[x.dataset.f] = x.value.trim().slice(0, 2000); }); return v; }
-function slugId(t) { return (String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'asset') + '-' + Date.now().toString(36).slice(-4); }
-async function sendIdea(name, area, note) {
+function slugId(t) { return 'a-' + (String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'asset') + '-' + Date.now().toString(36).slice(-4); }
+async function sendIdea(name, area, note, extra) {
   if (!WB.db) { toastMsg('Not connected to the atlas database: copy the prompt instead.'); return false; }
-  try { await WB.db.collection('requests').add({step: 'idea', target: slugId(name), name: String(name).slice(0, 80), area, note: String(note).slice(0, 2000), by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); toastMsg('Proposed. It joins the Proposed layer at the next steward run.'); return true; }
+  try { await WB.db.collection('requests').add({step: 'idea', target: slugId(name), name: String(name).slice(0, 80), area, note: String(note).slice(0, 2000), ...(extra || {}), by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); toastMsg('Proposed. It joins the Proposed layer at the next steward run.'); return true; }
   catch (e) { toastMsg('Could not send: ' + (e && e.message || e)); return false; }
 }
 const VIEW_AREA = {assets: 'art', fleet: 'game', games: 'game', loops: 'game', players: 'game', tools: 'tooling', code: 'tooling', systems: 'tooling', launch: 'launch', data: 'app'};
@@ -1076,11 +1115,16 @@ function wireActs(el, p, r) {
     if (a === 'measure') { const l = A.index.lenses.find(x => x.view === p.vid); if (l) { $('#lens').value = l.id; $('#lens').onchange({target: $('#lens')}); toastMsg('Coloured by ' + l.name + '.'); } }
   });
   el.querySelectorAll('[data-wbf]').forEach(b => b.onclick = () => { WB.open = {p, w: wbFor(p, r).find(w => w.id === b.dataset.wbf)}; if (!(A.views.assets && A.views.assets.recs) && A.views.assets) loadView('assets').then(() => renderPanel()); renderPanel(); });
+  const qOf = id => WB.req.find(q => q.id === id);
+  const promptOf = q => { const w = ((WB.data && WB.data.workbenches) || []).find(x => x.id === q.wb) || (WB.open && WB.open.w) || {}; return fillT(w.prompt || q.note, Object.assign(cardCtx(p, r), q.fields)) + `\n\nAtlas item: ${q.target} (enact it on the atlas when it is built).`; };
+  el.querySelectorAll('[data-qcopy]').forEach(b => b.onclick = () => { const q = qOf(b.dataset.qcopy); if (q) copyText(promptOf(q)); });
+  el.querySelectorAll('[data-dec]').forEach(b => b.onclick = async () => { const q = qOf(b.dataset.q); if (!q || !WB.db) return; try { await WB.db.collection('decisions').add({step: b.dataset.dec, target: q.target, name: q.name, note: '', by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); if (b.dataset.dec === 'develop') copyText(promptOf(q)); toastMsg(b.dataset.dec === 'develop' ? 'Enacted. The prompt is copied: paste it into a Claude session to start now.' : 'Planned.'); } catch (e) { toastMsg('Could not record it: ' + (e && e.message || e)); } });
+  el.querySelectorAll('[data-ask]').forEach(b => b.onclick = async () => { const q = qOf(b.dataset.q); if (!q || !WB.db) return; try { await WB.db.collection('requests').add({step: b.dataset.ask, target: q.target, name: q.name, note: '', by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); toastMsg('Asked. An editor decides it.'); } catch (e) { toastMsg('Could not send: ' + (e && e.message || e)); } });
   const f = el.querySelector('.wbform'); if (!f || !WB.open) return;
   const w = WB.open.w;
   f.querySelector('[data-wbclose]').onclick = () => { WB.open = null; renderPanel(); };
   f.querySelector('[data-wbcopy]').onclick = () => copyText(fillT(w.prompt, wbVals(f, p, r)));
-  f.querySelector('[data-wbsend]').onclick = async () => { const v = wbVals(f, p, r); if (await sendIdea(fillT(w.title || w.name, v), w.area || 'art', fillT(w.note, v))) { WB.open = null; renderPanel(); } };
+  f.querySelector('[data-wbsend]').onclick = async () => { const v = wbVals(f, p, r); const fields = {}; f.querySelectorAll('[data-f]').forEach(x => { fields[x.dataset.f] = x.value.trim().slice(0, 2000); }); if (await sendIdea(fillT(w.title || w.name, v), w.area || 'art', fillT(w.note, v), {on: p.id, wb: w.id, fields})) { WB.open = null; renderPanel(); } };
 }
 function benchHTML(p) {
   // the card's workbench section: what you can open from here, and a vessel's matrix at a glance
@@ -1163,7 +1207,7 @@ $('#sizeby').onchange = e => { S.sizeBy = e.target.checked; relayout(); };
 $('#layer').onchange = e => { S.layer = e.target.value; dirty = true; };
 function relayout() { const eq = S.sel ? [S.sel.id].concat(equivalents(S.sel)) : []; showView(S.view, eq.filter(Boolean)); }
 window.addEventListener('resize', () => { resize(); reanchor(); });
-window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v && A.views[v] && v !== S.view) switchView(v); });
+window.addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)), c = h.indexOf('/'); if (c > 0 && A.views[h.slice(0, c)]) { openIn(h.slice(0, c), h.slice(c + 1)); return; } if (h && A.views[h] && h !== S.view) switchView(h); });
 matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { readCSS(); dirty = true; });
 new MutationObserver(() => { readCSS(); dirty = true; }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 
@@ -1175,11 +1219,14 @@ window.__fa = {state: () => ({view: S.view, sel: S.sel && (S.sel.id || S.sel.lab
   loadWorkbenches().then(() => { if (S.sel) renderPanel(); }); connectDb();
   try { await loadIndex(); } catch (e) { $('#status').textContent = 'Could not load views/atlas.json: ' + e.message; $('#panel').innerHTML = '<p class="muted">This page reads its views from views/ beside it (Tools/Build/froglet_atlas build --html).</p>'; return; }
   buildTabs();
-  let start = location.hash.slice(1); try { if (!A.views[start]) start = localStorage.getItem('fa.view'); const l = localStorage.getItem('fa.lens'); if (l && A.lenses[l]) S.lens = l; } catch (e) {}
+  // #<view>/<id> opens one thing (the workbench links to an asset this way)
+  const h0 = decodeURIComponent(location.hash.slice(1)), cut = h0.indexOf('/'), deep = cut > 0 && A.views[h0.slice(0, cut)] ? h0.slice(cut + 1) : null;
+  let start = deep ? h0.slice(0, cut) : location.hash.slice(1); try { if (!A.views[start]) start = localStorage.getItem('fa.view'); const l = localStorage.getItem('fa.lens'); if (l && A.lenses[l]) S.lens = l; } catch (e) {}
   if (!A.views[start]) start = A.order[0].id;
   if (S.lens) await loadLens(S.lens);
   await showView(start, []);
   if (S.lens) { $('#lens').value = S.lens; legend(); }
+  if (deep) openIn(start, deep);
 })();
 }
 </script>

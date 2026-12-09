@@ -341,6 +341,58 @@ def _ability_maps(repo: Path) -> dict:
     return out
 
 
+def drift(vessel: str, el: str, row: dict, icon: dict | None) -> list[str]:
+    """Where the workbench, the Hangar (the ability map and the HUD prefab) and the Fleet Codex disagree on one cell."""
+    out = []
+    mine, hangar, codex = row.get("ability", ""), row.get("hangar", ""), row.get("codexName", "")
+    if el != "Omni":
+        if hangar and mine and mine.strip().lower() != hangar.strip().lower():
+            out.append(f"The workbench calls it {mine}; the Hangar and the Codex show {hangar}.")
+        if hangar and not codex:
+            out.append("The Fleet Codex has no 'what it does' entry for it (Docs/FleetCodex/abilities.json).")
+        elif hangar and codex and codex != hangar:
+            out.append(f"The Codex entry says {codex}, which is not the Hangar's {hangar}, so the Codex drops it.")
+    if icon is None:
+        if el != "Omni" and (hangar or mine):
+            out.append("No icon: the HUD and the Hangar show this slot as LOCKED.")
+        return out
+    paths = ([icon["sprite"]] if icon.get("sprite") else []) + list(icon.get("parts") or [])
+    if not paths:
+        out.append("No icon: the HUD and the Hangar show this slot as LOCKED.")
+    for pth in paths:
+        if "PLACEHOLDER" in pth:
+            out.append(f"Placeholder art: {pth.rsplit('/', 1)[-1]}.")
+        if "/AbilityIcons/" not in pth:
+            out.append(f"The icon is not ability-row art: {pth}.")
+        elif f"/AbilityIcons/{vessel}/" not in pth:
+            other = pth.split("/AbilityIcons/", 1)[1].split("/", 1)[0]
+            out.append(f"The icon is another vessel's ({other}): {pth.rsplit('/', 1)[-1]}.")
+    return sorted(set(out), key=out.index)
+
+
+def icon_files(data: dict) -> set[str]:
+    """Every icon file the page shows, as repo paths (copied beside the page as icons/<path under Assets/>)."""
+    out = set()
+    for v in data["fleet"].values():
+        for row in v["now"].values():
+            ic = row.get("icon") or {}
+            out.update(x for x in [ic.get("sprite"), ic.get("upgraded")] + list(ic.get("parts") or []) if x)
+    return out
+
+
+def copy_icons(data: dict, html_dir: Path, repo: Path = REPO) -> int:
+    import shutil
+    n = 0
+    for rel in icon_files(data):
+        src = repo / rel
+        if src.exists() and rel.startswith("Assets/"):
+            dst = html_dir / "icons" / rel[len("Assets/"):]
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dst)
+            n += 1
+    return n
+
+
 def page_data(model: dict, repo: Path = REPO) -> dict:
     sp = spec()
     maps = _ability_maps(repo)
@@ -362,12 +414,35 @@ def page_data(model: dict, repo: Path = REPO) -> dict:
                        "upgrade": am.get("upgrade", ""), "upgradeDoes": am.get("upgradeDesc", ""),
                        "source": vb.get("source", ""), "input": am.get("input", ""),
                        "games": (v.get("games") or {}).get(el, []),
-                       "codex": bool((codex.get(name) or {}).get(el))}
+                       "codex": bool((codex.get(name) or {}).get(el)),
+                       "hangar": am.get("label", ""), "hangarDoes": am.get("desc", ""),
+                       "codexName": ((codex.get(name) or {}).get(el) or {}).get("ability", "")}
         fleet[name] = {"label": v.get("label", name), "lean": v.get("lean"), "now": now,
                        "combos": [{"name": c["name"], "genome": (c.get("gene") or {}).get("genome"),
                                    "els": sorted({s[0] for s in c.get("chain", []) if s[0]}),
                                    "in": c.get("in", "npx")} for c in v.get("combos", [])],
                        "reworks": v.get("reworks", [])}
+    try:  # the icons the HUD and the Hangar show (Tools/Build/hud_icons.py), and where the three sources disagree
+        import hud_icons
+        hud = hud_icons.icons()
+    except Exception as e:  # noqa: BLE001
+        print(f"vessels.html: no HUD icons ({e})", file=sys.stderr)
+        hud = {}
+    for name, v in fleet.items():
+        icons = hud.get(hud_icons.hud_of_vessel(name) or name) or {} if hud else {}
+        v["assets"] = {k: x for k, x in {
+            "Vessel prefab": f"Assets/_Prefabs/Spacevessels/{name}.prefab",
+            "HUD prefab": next((x.get("prefab") for x in icons.values()), None),
+            "Ability map": f"Assets/Resources/ElementalAbilityMaps/{name}.asset"}.items() if x and (repo / x).exists()}
+        for el in sp["elements"] + ["Omni"]:
+            ic = icons.get(el)
+            row = v["now"].get(el)
+            if row is None and not ic:
+                continue
+            if row is None:
+                row = v["now"][el] = {"ability": "", "hangar": "", "codexName": "", "games": []}
+            row["icon"] = ic or None
+            row["drift"] = drift(name, el, row, ic)
     games, game_of = {}, {}
     try:  # the game cards each element's games open (Tools/Build/game_cards.py); the matrix works without them
         import game_cards
@@ -411,6 +486,7 @@ def main(argv=None) -> int:
         return 0
     a.html.mkdir(parents=True, exist_ok=True)
     (a.html / "vessels.html").write_text(render_page(model), encoding="utf-8")
+    print(f"copied {copy_icons(page_data(model), a.html)} icons into {a.html / 'icons'}")
     print(f"wrote {a.html / 'vessels.html'}")
     return 0
 

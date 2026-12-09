@@ -94,6 +94,7 @@ nav .tabs{display:flex;gap:4px;margin:0 0 8px}
 nav .tabs button{justify-content:center;border:1px solid var(--line);min-height:30px;padding:3px 8px;font-weight:600}
 nav h4{margin:10px 4px 4px;font-size:11px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
 @media (max-width:760px){main{grid-template-columns:1fr}nav{display:none}.matrix,.matrix thead,.matrix tbody,.matrix tr,.matrix th,.matrix td{display:block;width:100%}.matrix thead{display:none}.matrix tbody th{border:0;padding-bottom:0}.matrix td:before{content:attr(data-el);display:block;font-size:11px;color:var(--soft)}}
+.matrix .plate{display:inline-flex;gap:3px;flex-wrap:wrap;background:#0d1322;border-radius:8px;padding:5px}.matrix .ic{display:block}.locked{font-size:11px;color:var(--soft);border:1px dashed var(--line);border-radius:6px;padding:3px 6px}.ia{font-size:11px;margin-top:3px}.drift{margin:4px 0 0;padding-left:14px;font-size:11px;color:#c0392b}.ok{color:#2f9e5b}
 </style>
 </head>
 <body>
@@ -329,7 +330,7 @@ function render() {
     Edit it to propose a rework; an editor can plan or enact it, which sends the prompts that rebuild the vessel.</p>
     <div class="legend"><span><i style="background:var(--prop)"></i>proposed</span><span><i style="background:var(--plan)"></i>planned or enacted</span><span><i style="background:var(--cta)"></i>your edit</span></div>
     <div class="row" style="margin-bottom:10px">${S.edit ? `<button class="btn" id="stopEdit">Stop editing</button>` : `<button class="btn cta" id="startEdit">Edit the matrix</button>`}</div>
-    <table class="matrix"><thead><tr><th></th>${els.map(e => `<th style="--el:${EL_COLOR[e]}">${esc(e)}</th>`).join('')}</tr></thead><tbody>`;
+    <table class="matrix"><thead><tr><th></th>${els.map(e => `<th style="--el:${EL_COLOR[e]}">${esc(e)}</th>`).join('')}</tr></thead><tbody>` + iconRows(F, els);
   for (const f of FIELDS) {
     h += `<tr><th title="${esc(f.help)}">${esc(f.label)}</th>`;
     for (const e of els) {
@@ -348,11 +349,39 @@ function render() {
   }
   h += `<tr><th title="The arcade games that teach this ability. Open one for its rules and what sets it apart.">Its games</th>${els.map(e => `<td data-el="${e}">${(F.now[e].games || []).map(gameChip).join('') || '<span class="muted">—</span>'}</td>`).join('')}</tr></tbody></table>`;
   if (S.edit) h += draftBar();
+  h += assetsHTML(v, F);
   h += `<h2>Reworks</h2>`;
   const rs = reworksOf(v).sort((a, b) => ['building', 'planned', 'proposed', 'done', 'dropped'].indexOf(a.stage) - ['building', 'planned', 'proposed', 'done', 'dropped'].indexOf(b.stage));
   h += rs.length ? rs.map(r => reworkCard(v, r)).join('') : `<p class="muted">No reworks yet. Edit the matrix to propose one.</p>`;
   $('#body').innerHTML = h;
   wire(v);
+}
+// The icons and names the Hangar and the HUD show (hud_icons.py, the ability maps) and the Fleet Codex's entry, beside
+// the workbench's own: where they disagree, the cell says so. An icon opens its asset card on the atlas, where it is
+// inspected where it is used and changed (propose, plan, enact).
+const ASSET_URL = id => 'index.html#assets/' + encodeURIComponent(id);
+function iconImg(path, size) { return path ? `<img class="ic" src="icons/${esc(path.replace(/^Assets\//, ''))}" width="${size}" height="${size}" alt="" title="${esc(path)}">` : ''; }
+function iconCell(row) {
+  const ic = row && row.icon; if (!ic) return '<span class="locked">LOCKED: no icon</span>';
+  const paths = ic.sprite ? [ic.sprite] : ic.parts || []; if (!paths.length) return '<span class="locked">LOCKED: no icon</span>';
+  const main = paths[0];
+  return `<a class="plate" href="${ASSET_URL('asset:' + main)}" title="Inspect and change this icon on the atlas">${paths.slice(0, 6).map(x => iconImg(x, paths.length > 1 ? 36 : 56)).join('')}</a>${ic.upgraded ? `<span class="muted"> L5 </span><a class="plate" href="${ASSET_URL('asset:' + ic.upgraded)}">${iconImg(ic.upgraded, 28)}</a>` : ''}
+    <div class="ia"><a href="${ASSET_URL('asset:' + main)}">Fix or improve</a></div>`;
+}
+function iconRows(F, els) {
+  const drift = e => ((F.now[e] || {}).drift || []);
+  let h = `<tr><th title="The icon the HUD and the Hangar show for this element (the HUD prefab's ability row). Click one to inspect it where it is used, and to propose, plan or enact a change.">Icon</th>${els.map(e => `<td data-el="${e}" class="iconcell">${iconCell(F.now[e])}</td>`).join('')}</tr>`;
+  h += `<tr><th title="What the Hangar (the ability map) and the Fleet Codex call it. They read the shipped assets; the workbench reads the loop model.">Hangar · Codex</th>${els.map(e => { const r = F.now[e] || {}, d = drift(e);
+    return `<td data-el="${e}">${esc(r.hangar || '—')}${r.codexName === r.hangar && r.hangar ? ' <span class="ok" title="The Codex agrees">✓</span>' : ''}${d.length ? `<ul class="drift">${d.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</td>`; }).join('')}</tr>`;
+  return h;
+}
+function assetsHTML(v, F) {
+  const om = F.now.Omni, n = Object.values(F.now).reduce((a, r) => a + ((r.drift || []).length), 0);
+  let h = `<h2>What it is made of</h2><p class="muted">${n ? `<b>${n} thing${n > 1 ? 's' : ''} disagree</b> between the workbench, the Hangar and the Codex, or look wrong (above). ` : 'The workbench, the Hangar and the Codex agree. '}Every asset opens on the atlas, where you see where it is used and can propose, plan and enact a change to it.</p><div class="row">`;
+  h += Object.entries(F.assets || {}).map(([k, path]) => `<a class="btn" href="${ASSET_URL('asset:' + path)}">${esc(k)} ↗</a>`).join('');
+  h += `<a class="btn cta" href="${ASSET_URL('kit:' + v)}">All of the ${esc(F.label)}'s assets ↗</a></div>`;
+  if (om && om.icon) h += `<p>Omni crystal icon: ${iconCell(om)}${(om.drift || []).length ? `<ul class="drift">${om.drift.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</p>`;
+  return h;
 }
 function draftBar() {
   const n = draftCount(), canEdit = !!(N.me && N.me.canEdit), on = !!N.db;

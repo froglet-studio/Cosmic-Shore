@@ -287,6 +287,10 @@ def workbenches(path: Path | None = None) -> dict:
     path = path or fa.ATLAS / "model" / "workbenches.yaml"
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     seen = set()
+    for sk in data.get("skills") or []:
+        re.compile(sk.get("match", ""))
+        if not sk.get("use") or not all(str(u).startswith("/") for u in sk["use"]):
+            raise ValueError(f"workbenches.yaml: a skills entry needs use: [/skill, ...]: {sk}")
     for a in data.get("actions") or []:
         if not a.get("id") or not a.get("label"):
             raise ValueError(f"workbenches.yaml: an action needs id and label: {a}")
@@ -312,7 +316,7 @@ def workbenches(path: Path | None = None) -> dict:
                 ids.add(fl["id"])
             for key in ("title", "note", "prompt"):
                 for name in re.findall(r"\{(\w+)\}", w.get(key, "")):
-                    if name not in ids | {"name", "id", "path"}:
+                    if name not in ids | {"name", "id", "path", "skills"}:
                         raise ValueError(f"workbenches.yaml: {wid} {key} names {{{name}}}, which no field fills")
     return data
 
@@ -360,6 +364,26 @@ def write(views: list[fa.View], out: Path, xref: dict):
     return index
 
 
+def copy_record_images(out: Path, html_dir: Path) -> int:
+    """Records whose `img` is icons/<path under Assets/> get that file copied beside the page."""
+    n = 0
+    for rj in out.glob("*/records.json"):
+        try:
+            recs = json.loads(rj.read_text())
+        except ValueError:
+            continue
+        for r in recs.values() if isinstance(recs, dict) else []:
+            img = r.get("img") if isinstance(r, dict) else None
+            if not (isinstance(img, str) and img.startswith("icons/")) or ".." in img:
+                continue
+            src, dst = fa.REPO / "Assets" / img[len("icons/"):], html_dir / img
+            if src.exists() and not dst.exists():
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(src, dst)
+                n += 1
+    return n
+
+
 def write_html(out: Path, html_dir: Path):
     html_dir.mkdir(parents=True, exist_ok=True)
     tpl = fa.ATLAS / "page" / "froglet.template.html"
@@ -371,12 +395,17 @@ def write_html(out: Path, html_dir: Path):
         else:
             shutil.rmtree(dst)
     shutil.copytree(out, dst)
+    n = copy_record_images(out, html_dir)
+    if n:
+        print(f"copied {n} record pictures into {html_dir / 'icons'}")
     code = fa.ATLAS / "code-out"
     try:  # the vessel workbench (edit a vessel's ability matrix, send reworks): Tools/Build/vessel_rework.py
         sys.path.insert(0, str(HERE.parent))
         import loop_atlas
         import vessel_rework
-        (html_dir / "vessels.html").write_text(vessel_rework.render_page(loop_atlas.assemble()), encoding="utf-8")
+        model = loop_atlas.assemble()
+        (html_dir / "vessels.html").write_text(vessel_rework.render_page(model), encoding="utf-8")
+        vessel_rework.copy_icons(vessel_rework.page_data(model), html_dir)
     except Exception as e:  # noqa: BLE001  the switcher still works without it
         print(f"vessels.html not written: {e}")
     if code.exists() and not (html_dir / "code").exists():
