@@ -187,7 +187,7 @@ namespace CosmicShore.Tests
             StringAssert.Contains("    UpgradeLabel: Siphon\n", charge);
             StringAssert.StartsWith("  - Element: 2\n    AbilityLabel: Heavy Hole\n", mass, "Mass is the swing hole's weight (2026-12-04)");
             StringAssert.Contains("    Input: 0\n", mass, "passive: nothing on B since Mass mode was removed");
-            StringAssert.Contains("    UpgradeLabel: Armoured Wake\n", mass);
+            StringAssert.Contains("    UpgradeLabel: Neutron Star\n", mass, "Mass 5 is the super-shielded stone (Yash, 2026-12-10)");
             Assert.AreEqual(4, Regex.Matches(text, @"  - Element: \d\n").Count, "one entry per element");
             StringAssert.DoesNotContain("open design slot", text, "every ability is designed");
         }
@@ -291,14 +291,81 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void Mass_IsTheLaunchsPower_AndArmouredWakeShieldsIt()
+        public void Mass_IsTheLaunchsPower_AndArmouredWakeIsGone()
         {
             var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
             var power = Regex.Match(text, @"  launchPower:\n(?:    .*\n)+").Value;
             StringAssert.Contains("    Min: 1\n", power);
             StringAssert.Contains("    Max: 2.5\n", power);
             StringAssert.Contains("    element: 2\n", power, "Mass");
-            StringAssert.Contains("  massUpgradeShieldsLaunchTrail: 1\n", text);
+            // Armoured Wake (the trail shielded after a swing) was Mass 5 until 2026-12-10; Neutron Star replaced it.
+            StringAssert.DoesNotContain("massUpgradeShieldsLaunchTrail", text);
+            string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
+            StringAssert.DoesNotContain("ForceShielded", exec, "the Stoat no longer shields its trail");
+            StringAssert.DoesNotContain("_launchShieldUntil", exec);
+        }
+
+        // ------------------------------------------------------------------ the stone (Yash, 2026-12-10, Docs/Stoat/MASS_PLAN.md)
+
+        [Test]
+        public void Stone_IsLinearInMassPetals_AndClamped()
+        {
+            Assert.AreEqual(1.5f, StoatSlingMath.StoneScale(0, 1.5f, 0.5f, 1f, 8f), 1e-5f, "Mass 0");
+            Assert.AreEqual(4f, StoatSlingMath.StoneScale(5, 1.5f, 0.5f, 1f, 8f), 1e-5f, "Mass 5: the least a Neutron Star is");
+            Assert.AreEqual(6.5f, StoatSlingMath.StoneScale(10, 1.5f, 0.5f, 1f, 8f), 1e-5f, "Mass 10");
+            Assert.AreEqual(8f, StoatSlingMath.StoneScale(15, 1.5f, 0.5f, 1f, 8f), 1e-5f, "an overcharged Mass stops at the most");
+            Assert.AreEqual(1f, StoatSlingMath.StoneScale(0, 0.2f, 0.5f, 1f, 8f), 1e-5f, "never under the least");
+            Assert.AreEqual(1.5f, StoatSlingMath.StoneScale(-3, 1.5f, 0.5f, 1f, 8f), 1e-5f, "no negative petals");
+            // Each petal adds the same.
+            for (int petals = 0; petals < 10; petals++)
+                Assert.AreEqual(0.5f, StoatSlingMath.StoneScale(petals + 1, 1.5f, 0.5f, 1f, 8f) - StoatSlingMath.StoneScale(petals, 1.5f, 0.5f, 1f, 8f), 1e-5f);
+        }
+
+        [Test]
+        public void Stone_OnlyAHoleThatFedLeavesOne()
+        {
+            Assert.IsFalse(StoatSlingMath.LeavesStone(0, 3), "an empty swing leaves no litter");
+            Assert.IsFalse(StoatSlingMath.LeavesStone(2, 3));
+            Assert.IsTrue(StoatSlingMath.LeavesStone(3, 3), "at the least");
+            Assert.IsTrue(StoatSlingMath.LeavesStone(40, 3));
+            Assert.IsFalse(StoatSlingMath.LeavesStone(0, 0), "a least of 0 still needs one swallowed prism");
+            Assert.IsTrue(StoatSlingMath.LeavesStone(1, 0));
+        }
+
+        [Test]
+        public void Stone_IsSuperShieldedOnlyAtMassFive_WithTheSwitchOn()
+        {
+            Assert.AreEqual(SeedWallActionSO.ShieldMode.Shield, StoatSlingConfigSO.StoneShield(true, false), "below Mass 5");
+            Assert.AreEqual(SeedWallActionSO.ShieldMode.Shield, StoatSlingConfigSO.StoneShield(false, true), "the switch off");
+            Assert.AreEqual(SeedWallActionSO.ShieldMode.SuperShield, StoatSlingConfigSO.StoneShield(true, true), "Neutron Star");
+            string config = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Data Containers/StoatSlingConfigSO.cs");
+            StringAssert.Contains("return StoneShield(massUpgradeSuperStone, abilities && abilities.IsUpgradeActive(Element.Mass));", config,
+                "the replicated unlock bit, so every peer lays the same tier");
+        }
+
+        [Test]
+        public void Stone_ShipsYashsNumbers_AndIsLaidWhenTheFadeEnds_NeverOnADrop()
+        {
+            string asset = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
+            foreach (var row in new[] { "feedOwnDomain: 0\n", "stoneEnabled: 1\n", "stoneMinSwallowed: 3\n", "stoneScaleAtZero: 1.5\n",
+                         "stoneScalePerPetal: 0.5\n", "stoneScaleMin: 1\n", "stoneScaleMax: 8\n", "stoneLifetime: 0\n",
+                         "massUpgradeSuperStone: 1\n" })
+                StringAssert.Contains("  " + row, asset);
+            string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
+            StringAssert.Contains("Until = Time.time + HoleFadeSeconds,", exec, "the stone waits for the hole's fade");
+            StringAssert.Contains("if (!config.StoneEnabled || !StoatSlingMath.LeavesStone(fading.Swallowed, config.StoneMinSwallowed)) return;", exec);
+            StringAssert.Contains("StoatSlingMath.StoneScale(config.MassPetals(_status), config.StoneScaleAtZero, config.StoneScalePerPetal,", exec,
+                "the Stoat's own Mass petals, the replicated count");
+            StringAssert.Contains("StoatStone.Lay(_status, fading.Pos, fading.Rot, scale, config.StoneShield(_status));", exec);
+            StringAssert.Contains("// A hole dropped this way leaves no stone, and neither does one still fading.\n            _fading.Clear();", exec,
+                "a vessel swap or a reset leaves nothing");
+            string stone = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/StoatStone.cs");
+            StringAssert.Contains("ownDomain = status.Domain,", stone, "the stone is the Stoat's own");
+            StringAssert.Contains("prism.AdmitTargetScale(scale);", stone, "its size survives the trail's scale clamp");
+            StringAssert.Contains("prism.ActivateShield();", stone);
+            StringAssert.Contains("prism.ActivateSuperShield();", stone);
+            // The Mass card's gauge is the feed toward the next petal.
+            StringAssert.Contains("view.SetMode(sling ? sling.FeedProgress01 : 0f);", Read("Assets/_Scripts/UI/Controller/StoatHUDController.cs"));
         }
 
         // ------------------------------------------------------------------ Mass and Time 5 (Yash, 2026-12-04: "Use the proposals")
@@ -389,6 +456,42 @@ namespace CosmicShore.Tests
             StringAssert.Contains("_momentumClock = StoatSlingMath.ChainFlingClock(own, MomentumWarp);", exec);
             StringAssert.Contains("if (!(_swinging && _chained)) _momentumAge += Time.deltaTime;", exec, "a chained swing holds the kept speed");
             StringAssert.Contains("_swingClock = held;", Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatPathfinderExecutor.cs"));
+        }
+
+        [Test]
+        public void Feed_PaysOneLevelPerTenRivalPrisms_AndCarriesTheRest()
+        {
+            int banked = 0;
+            Assert.AreEqual(0, StoatSlingMath.FeedLevels(ref banked, 7, 10), "seven swallowed: nothing yet");
+            Assert.AreEqual(7, banked);
+            Assert.AreEqual(1, StoatSlingMath.FeedLevels(ref banked, 6, 10), "the next hole carries the seven: 13 is one level");
+            Assert.AreEqual(3, banked, "three carried to the next level");
+            Assert.AreEqual(3, StoatSlingMath.FeedLevels(ref banked, 34, 10), "a hole in a crowd: 37 is three levels");
+            Assert.AreEqual(7, banked);
+            Assert.AreEqual(0, StoatSlingMath.FeedLevels(ref banked, -5, 10), "a negative count pays nothing");
+            Assert.AreEqual(7, banked);
+            Assert.AreEqual(0, StoatSlingMath.FeedLevels(ref banked, 50, 0), "0 per level is off");
+            Assert.AreEqual(0, banked, "off banks nothing");
+        }
+
+        [Test]
+        public void Feed_PaysMassAtTen_CountsRivalsOnly_AndGrantsOnTheSimulatingMachine()
+        {
+            string asset = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
+            StringAssert.Contains("  prismsPerFeedLevel: 10\n", asset);
+            StringAssert.Contains("  feedElement: 2\n", asset, "Mass");
+            string field = Read("Assets/_Scripts/Controller/Environment/BlackHole/BlackHoleGravityField.cs");
+            StringAssert.Contains("  feedOwnDomain: 0\n", asset, "only rival and neutral prisms feed (Yash, 2026-12-10)");
+            StringAssert.Contains("bool rival = hole != null && p.Domain != hole.OwnerDomain;", field,
+                "read before a steal recolours the prism");
+            Assert.AreEqual(3, field.Split(new[] { "hole.RivalCapturedCount++;" }, System.StringSplitOptions.None).Length - 1,
+                "every capture path (vanish, throat, consume) counts a rival's prism");
+            string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
+            StringAssert.Contains("hole.OwnerDomain = _status.Domain;", exec, "your own trail pays nothing");
+            StringAssert.Contains("if (!MantaStingActionExecutor.IsSimAuthority(_status) || VesselSilence.IsSilenced(_status)) return;", exec,
+                "only the machine that owns the levels grants, and a silenced Stoat takes nothing");
+            StringAssert.Contains("resources.GrantPetals(config.FeedElement, levels);", exec);
+            StringAssert.Contains("StepFeed();", exec);
         }
 
         [Test]

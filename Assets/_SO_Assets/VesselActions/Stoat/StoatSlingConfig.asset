@@ -31,7 +31,6 @@ MonoBehaviour:
     element: 2
     UseFloor: 1
     Floor: 0.5
-  massUpgradeShieldsLaunchTrail: 1
   swingHorizon: 0.8
   swingReach: 100
   swingCatchDegrees: 90
@@ -104,6 +103,17 @@ MonoBehaviour:
     element: 2
     UseFloor: 1
     Floor: 0.5
+  prismsPerFeedLevel: 10
+  feedElement: 2
+  feedOwnDomain: 0
+  stoneEnabled: 1
+  stoneMinSwallowed: 3
+  stoneScaleAtZero: 1.5
+  stoneScalePerPetal: 0.5
+  stoneScaleMin: 1
+  stoneScaleMax: 8
+  stoneLifetime: 0
+  massUpgradeSuperStone: 1
   timeUpgradeChains: 1
   rippleSeparation: 90
   slingBoostMin: 0.25
