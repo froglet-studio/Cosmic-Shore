@@ -1,8 +1,8 @@
 # Stoat controls: fly with one thumb, aim the black hole with the other (plan)
 
-**Status:** plan only, 2026-12-09. No game code, asset or prefab is changed by this doc. Nothing is built until Yash
-confirms the artifact (https://claude.ai/artifact/2owGsFmF8gqQB3FbmFHURu: the right stick moves a wireframe black hole,
-the right trigger places it, the swing flies round it) and answers section 14.
+**Status:** confirmed by Yash on 2026-12-10 and being built (section 14 holds his decisions; where a decision differs
+from the text above it, the decision wins). The artifact: https://claude.ai/artifact/2owGsFmF8gqQB3FbmFHURu (the right
+stick moves a wireframe black hole, the right trigger places it, the swing flies round it).
 
 **Yash's spec (2026-12-09):**
 - **Left thumbstick:** flies the Stoat as a one-thumb flyer.
@@ -286,26 +286,31 @@ Performance never changes the design (LOCKED): the reticle now draws whenever th
 up (about 390 segments for one hole's lattice, design E's measure). If that costs, the answer is cheaper drawing, never
 less of it, and any cut needs Yash's yes.
 
-## 14. Open questions (Yash)
+## 14. Decisions, Yash 2026-12-10
 
-1. **Position or rate?** Recommended: position (the thumb's place is the hole's place; let go and it returns). Rate
-   keeps a parked reticle but swings across the world as you turn.
-2. **Desktop: does the mouse aim or fly?** Recommended: the mouse aims, WASD flies (a one-hull exception to the
-   one-thumb mouse map). Alternative: mouse flies, IJKL aims.
-3. **The pair's straight warp.** Two triggers no longer make it. Keep it reachable as "two holes up under Both pull"
-   (place, then place again on the other side within the hole's life), or give it a button (RB), or drop it?
-   Recommended: the re-press, no new button.
-4. **Strokes by re-press:** RT let go and pressed again mid-swing places a stroke at the reticle. Agreed?
-5. **Touch: lift to place,** or a separate place button under the right thumb? Recommended: lift.
-6. **Hole life for eating:** a hole aimed at a rival trail collapses 0.35 s after RT is let go. Keep it (hold RT to
-   keep eating), or let a placed hole live its `swingSeconds` 4 s regardless of RT? Interacts with MASS_PLAN's stone.
-   Seen in the artifact: a TAP of RT never swings you, because a hole 100 u ahead is reached in about 0.8 s and a
-   released hole collapses after 0.35 s. That is today's rule too, but with aiming a tap-to-place is the natural
-   gesture, so this question decides whether tap-to-place works.
-7. **Rest side:** the reticle rests on the last side pushed (recommended), or always on the right, or straight ahead
-   with the 20 u push-out only at the moment of placing?
-8. **Depth on the stick?** The stick moves the hole across the plane at a fixed depth. A deeper/closer control (e.g.
-   RS click toggles near / far) is possible; recommended: not now.
+Yash confirmed the artifact and said "all recommended, let's play it", with two settlements of his own (3, 6); on 1 he first chose rate, then corrected it to position the same day.
+
+1. **POSITION, not rate** (Yash's correction, 2026-12-10, after first settling on rate: the plan's own recommended
+   answer, section 3.1, stands). The right stick's position IS the hole's position on the aim plane; letting go of the
+   stick returns the reticle to rest, like a thumbstick recentring. Eased over `aimEaseSeconds` (0.08 s) while aimed
+   and back to rest over `aimReturnSeconds` (0.15 s). The rate version (`aimRate`, a reticle that stays where it is
+   left) was built first and is removed. On touch the reticle holds its last place while the RT disc is held, so the
+   lift that places the hole does not recentre it first.
+2. **Desktop: the mouse aims, WASD flies** (recommended, accepted). A one-hull exception to the one-thumb mouse map,
+   asked for by the hull (`IVesselStatus.AimsWithRightStick`).
+3. **The straight warp stays, with no new button** (Yash's own): a second hole placed on the OTHER side of the nose
+   while the first is still alive, and not yet swinging you, makes the two the pair. The pair's maths is unchanged.
+4. **Strokes by re-press** (accepted): RT pressed again while a hole swings you places a stroke at the reticle.
+   Letting go of RT ends the swing at once only when RT was held as a hole caught you, so a tapped stroke does not
+   throw you.
+5. **Touch: lift to place** (recommended, accepted). How long the aim thumb was held ramps the squeeze.
+6. **A placed hole lives its full `swingSeconds` (4 s) whether or not RT is held** (Yash's own), so tap-to-place
+   works. `swingReleaseSeconds` is retired. A hole that is let go of before it catches turns you by `placedSqueeze`
+   (0.5: half way, 97.5 degrees); held, the live squeeze sets the turn as before. The warp a laid hole gives before
+   it catches lasts only until you have flown past it, so a hole left behind gives no speed.
+7. **Rest side** (recommended, accepted): a reticle nearer the nose line than `aimMinSide` is pushed out along the
+   side it was last pushed to; before any push that is the right.
+8. **No depth control** (recommended, accepted): the stick moves the hole across the plane at `aimAhead`.
 
 ---
 

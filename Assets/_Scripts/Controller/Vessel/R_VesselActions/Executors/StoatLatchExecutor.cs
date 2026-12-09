@@ -125,8 +125,8 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// LT during a swing lets go of the swing first (Yash, 2026-12-10). The ONE call into the swing: its own public
-        /// release, for both triggers, on every peer, exactly what letting go of the triggers does. Nothing of the swing's
-        /// is read or written here.
+        /// <see cref="StoatSlingExecutor.ReleaseAll"/> (the trigger lets go and the holes collapse without a fling), on
+        /// every peer. Nothing else of the swing's is read or written here.
         /// </summary>
         void LetGoOfSwing()
         {
@@ -136,8 +136,7 @@ namespace CosmicShore.Gameplay
                 if (TryGetComponent<ActionExecutorRegistry>(out var registry)) _sling = registry.Get<StoatSlingExecutor>();
             }
             if (!_sling || !_sling.IsSwingUp) return;
-            _sling.Release(StoatSlingExecutor.Side.Left);
-            _sling.Release(StoatSlingExecutor.Side.Right);
+            _sling.ReleaseAll();
         }
 
         // ------------------------------------------------------------------ the frame

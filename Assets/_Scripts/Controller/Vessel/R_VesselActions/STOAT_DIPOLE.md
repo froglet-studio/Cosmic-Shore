@@ -21,7 +21,12 @@ hold; §1b is still the swing's section number.
 | **Charge** | Ripple | passive, each time a swing hole collapses | the ripple's reach ×1 → ×2 | **Siphon** — stripped petals come to you |
 | **Mass** | Heavy Hole | passive | the swing hole's pull on prisms ×1 → ×3 (`holePull` on `poleGM`; no vessel feels it); also the second push ×1 → ×2.5 (`launchPower`), **shipped off** (`swingKickShare` 0) | **Armoured Wake** — the trail laid after a swing arrives shielded |
 
-## 1b. The swing (Yash, 2026-11-11; one slingshot 2026-11-19; a hole per trigger and the pair 2026-12-03; swimming and the smooth feel 2026-12-04)
+## 1b. The swing (Yash, 2026-11-11; one slingshot 2026-11-19; a hole per trigger and the pair 2026-12-03; swimming and the smooth feel 2026-12-04; the placed hole 2026-12-10)
+
+**2026-12-10, the placed hole (`Docs/Stoat/CONTROLS_PLAN.md`):** the hole is laid at a reticle the right stick moves,
+by RT alone; the left stick flies; LT is free. The full input table is in `STOAT.md` §1, "The placed hole"; the swing
+described below is unchanged, only where its hole is laid and what lays it. `StoatSlingMath.AimTarget` / `AimEase` / `AimOffset` /
+`AimWorld` / `AiAim` / `OppositeSides` / `HolePassed` are the new pure parts.
 
 Yash, 2026-11-11: *"change it to a black hole only as before, then make the slingshot angle dynamic based on our
 controller's axis like before... try a better approach this time... the black hole looks more better than the white
@@ -243,13 +248,15 @@ part stays hidden since Foresight was deleted.
 
 ## 3. Network
 
-The press and release replicate per side (`R_VesselActionHandler`'s replicated press path), so every peer lays its own
-copy of each trigger's hole from the replicated press, starts its release delay from the replicated release, and lets it
-collapse on the same rules. The swing itself (the turn, the fling, the warp) is
+The press and release replicate (`R_VesselActionHandler`'s replicated press path), so every peer lays its own copy of
+each hole from the replicated press and lets it collapse on the same rules. Since 2026-12-10 the owner also publishes
+the AIM: `NetStoatDipoleSink` carries the reticle's offset in the hull's frame (xyz) and the touch place-on-lift flag
+(w), written by the owner only when it moves more than 0.25 u, so each peer lays the hole at the same place; the wire
+layout and the protocol version are unchanged (the variable was already there, unused). The swing itself (the turn, the fling, the warp) is
 flown on the simulating machine only (`MantaStingActionExecutor.IsSimAuthority`: the owner, the host for an AI); the
-squeeze and the stick are not replicated. `R_VesselActionHandler.NetStoatDipoleSink` / `NetStoatDipoleSource` are unused
-since the dipole was deleted; they stay so the wire layout (and the protocol version) does not change — remove both with
-the next protocol bump. The hole budget is `BlackHoleConfig.maxBlackHoles` 16: each press needs one free slot (a pair two); a press refused for room lays nothing and the other side's hole is untouched.
+squeeze and the stick are not replicated. `R_VesselActionHandler.NetStoatDipoleSource` is unused since the dipole was
+deleted; it stays so the wire layout (and the protocol version) does not change — remove it with the next protocol bump
+(`NetStoatDipoleSink` is the aim's carrier now; rename it then). The hole budget is `BlackHoleConfig.maxBlackHoles` 16: each press needs one free slot (a pair two); a press refused for room lays nothing and the other side's hole is untouched.
 
 ## 4. Files
 

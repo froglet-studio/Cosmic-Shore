@@ -13,7 +13,7 @@ WHAT IT MAKES (`R_VesselActions/STOAT.md`)
           InScenePlacedSourceGlobalObjectIdHash cleared - a disk copy keeps the donor's hash and
           Netcode then keys two prefabs on one entry (Tools/Build/check_network_prefab_hashes.py)
         - the gamepad bindings replaced: LT (InputEvents 2) -> StoatLatchAction (the neck latch, 2026-12-10),
-          RT (1) -> StoatSlingRightAction, X (6) -> StoatHoldAction; the touch overrides carry the
+          RT (1) -> StoatSlingRightAction (the one hole trigger since 2026-12-10), X (6) -> StoatHoldAction; the touch overrides carry the
           same entries since 2026-10-21 (the Stoat joined the mobile fleet, STOAT.md "On a phone")
         - StoatSlingExecutor + ToggleTranslationModeActionExecutor added on the ShipActions
           object and in the ActionExecutorRegistry, the stop executor wired to the hull's own
@@ -266,7 +266,8 @@ def executor_blocks(prism_controller_id: str) -> str:
 
 
 def bindings() -> str:
-    """The SHIPPED bindings: LT the neck latch (2026-12-10; it was the left orbit), RT the right orbit, A the hold, and nothing on B. Since 2026-11-02 (Yash)
+    """The SHIPPED bindings: LT the neck latch (2026-12-10, R_VesselActions/STOAT_LATCH.md), RT places the hole at the
+    reticle (Yash, 2026-12-10, Docs/Stoat/CONTROLS_PLAN.md: one hole trigger), A the hold, nothing on B. Since 2026-11-02 (Yash)
     the field dipole and the B mode switch are removed from the kit (Docs/Studios/STOAT_FIELD_TRAJECTORY_PARKED.md); the
     dipole assets are still authored below, bound to nothing. The SAME entries on a phone (the owner, 2026-10-21: "the
     stoat should join the mobile fleet"; STOAT.md "On a phone"): the two orbit discs press LT and RT and the Hold disc A
@@ -1632,7 +1633,7 @@ def check(files: "dict[str, str]") -> "list[str]":
         if dm:
             want(dm.group(1) != net.group(1), "GlobalObjectIdHash still equals the Squirrel's - Netcode would key both on one entry")
 
-    want(bindings() in prefab, "gamepad bindings are not LT->neck latch, RT->orbit right, A->hold, nothing on B (the touch overrides the same three)")
+    want(bindings() in prefab, "gamepad bindings are not LT->neck latch, RT->the hole, A->hold, nothing on B (the touch overrides the same three)")
     want(RETIRED_DIPOLE_EXECUTOR_ID not in prefab and RETIRED_DIPOLE_EXECUTOR_SCRIPT not in prefab,
          "the retired StoatDipoleExecutor is back on the prefab (deleted 2026-11-21)")
     want(f"  - component: {{fileID: {PATHFINDER_EXECUTOR_ID}}}\n" in prefab, "StoatPathfinderExecutor is not on the ShipActions object")
@@ -1689,8 +1690,8 @@ def check(files: "dict[str, str]") -> "list[str]":
     else:
         if f"  vesselClass: {STOAT_CLASS_ID}\n" not in mp:
             errors.append(f"{rel_map}: vesselClass is not {STOAT_CLASS_ID}")
-        if "    AbilityLabel: Catch Orbit\n    AbilityDescription" not in mp or "    Input: 2\n" not in mp:
-            errors.append(f"{rel_map}: Space must be the slingshot (the swing; label Catch Orbit) on the triggers (Input 2)")
+        if "    AbilityLabel: Catch Orbit\n    AbilityDescription" not in mp or "    Input: 1\n" not in mp:
+            errors.append(f"{rel_map}: Space must be the slingshot (the swing; label Catch Orbit) on RT (Input 1)")
         if "    AbilityLabel: Timed Slingshot\n" not in mp:
             errors.append(f"{rel_map}: Time must be the Timed Slingshot")
         if "    AbilityLabel: Neck Bite\n" not in mp or "    UpgradeLabel: Big Game\n" not in mp:
@@ -1778,7 +1779,7 @@ def self_test() -> int:
     fires("wrong vesselType", lambda f: f.__setitem__(rel, f[rel].replace(f"  vesselType: {STOAT_CLASS_ID}\n", "  vesselType: 6\n")))
     fires("donor hash kept", lambda f: f.__setitem__(rel, re.sub(r"  GlobalObjectIdHash: \d+\n", "  GlobalObjectIdHash: 2256742461\n", f[rel], count=1)))
     fires("executor dropped from registry", lambda f: f.__setitem__(rel, f[rel].replace(f"  - {{fileID: {SLING_EXECUTOR_ID}}}\n", "", 1)))
-    fires("left trigger unbound", lambda f: f.__setitem__(rel, f[rel].replace(f"    - {{fileID: 11400000, guid: {SLING_LEFT}, type: 2}}\n", "", 1)))
+    fires("hole trigger unbound", lambda f: f.__setitem__(rel, f[rel].replace(f"    - {{fileID: 11400000, guid: {SLING_RIGHT}, type: 2}}\n", "", 1)))
     fires("pathfinder dropped from registry", lambda f: f.__setitem__(rel, f[rel].replace(f"  - {{fileID: {PATHFINDER_EXECUTOR_ID}}}\n", "", 1)))
     fires("hull scale reverted", lambda f: f.__setitem__(rel, f[rel].replace(root_scale_line(), "  m_LocalScale: {x: 1, y: 1, z: 1}\n", 1)))
     fires("turn rates reverted", lambda f: f.__setitem__(rel, f[rel].replace("  PitchScaler: 48\n", "  PitchScaler: 120\n", 1)))
@@ -1787,7 +1788,7 @@ def self_test() -> int:
     fires("dipole config deleted", lambda f: f.pop(cfg, None))
     fires("container entry missing", lambda f: f.__setitem__(os.path.relpath(CONTAINER, ROOT), f[os.path.relpath(CONTAINER, ROOT)].replace(container_entry(), "")))
     fires("network entry missing", lambda f: f.__setitem__(os.path.relpath(NETWORK_PREFABS, ROOT), f[os.path.relpath(NETWORK_PREFABS, ROOT)].replace(network_entry(), "")))
-    fires("map lost the dipole's input", lambda f: f.__setitem__(os.path.relpath(MAP, ROOT), f[os.path.relpath(MAP, ROOT)].replace("    Input: 2\n", "    Input: 0\n")))
+    fires("map lost the dipole's input", lambda f: f.__setitem__(os.path.relpath(MAP, ROOT), f[os.path.relpath(MAP, ROOT)].replace("    Input: 1\n", "    Input: 0\n")))
     fires("camera back on the Squirrel's", lambda f: f.__setitem__(rel, f[rel].replace(camera_reference(CAMERA_GUID), camera_reference(SQUIRREL_CAMERA_GUID))))
     cam = os.path.relpath(CAMERA_ASSET, ROOT)
     fires("chase camera's script swapped", lambda f: f.__setitem__(cam, f.get(cam, "").replace(CAMERA_SCRIPT, "0" * 32)))

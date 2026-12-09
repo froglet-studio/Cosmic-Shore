@@ -76,8 +76,10 @@ species has a body plan (`SubstrateSpeciesSO.HasBodyPlan`).
 
 ## 5. The one call into the swing
 
-`StoatLatchExecutor.LetGoOfSwing` calls the swing's existing public `StoatSlingExecutor.Release(Side)` for both sides
-when `IsSwingUp` is true. Nothing else of the swing is read or written, and `StoatSlingExecutor` was not edited.
+`StoatLatchExecutor.LetGoOfSwing` calls the swing's existing public `StoatSlingExecutor.ReleaseAll()` when `IsSwingUp`
+is true: the trigger lets go and the holes collapse without a fling, so the lunge starts from the Stoat's own speed.
+Nothing else of the swing is read or written, and `StoatSlingExecutor` was not edited. (Before the controls build of
+2026-12-10 merged, this was `Release(Side)` for both sides; that build made `Release` parameterless.)
 
 ## 6. The Ripple is retired
 
