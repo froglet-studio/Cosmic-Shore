@@ -34,9 +34,9 @@
       "Omni": "mixed"
     },
     "why_shapes": "each element's shard is the plate the omni crystal is cut from for that element (author_omni_crystal_triangles.py: triangles Mass, pentagons Charge, rhombi Time, squares Space); an element has a SHAPE, never a colour (LOOK_LANGUAGE rule 7)",
-    "count": 10,
-    "plate_radius": 0.34,
-    "thickness": 0.16,
+    "count": 8,
+    "plate_radius": 0.26,
+    "thickness": 0.13,
     "bevel": 0.22,
     "seed": 20261209
   },
@@ -47,8 +47,8 @@
     "out": "dither",
     "out_from": 0.55,
     "reach": [
-      0.9,
-      1.8
+      0.6,
+      1.2
     ],
     "stagger": 0.35,
     "tumble_revolutions": [
@@ -59,7 +59,8 @@
       35,
       80
     ],
-    "why_cone": "sideways round the hull, not down the chase camera's axis: a shard thrown straight back at 17 u fills the lens (sheet round 1)"
+    "why_cone": "sideways round the hull, not down the chase camera's axis: a shard thrown straight back at 17 u fills the lens (sheet round 1)",
+    "why_size": "Garrett 2026-12-09 on sheet 1 (a burst a third of the screen wide): 'i don't want to over do it'; 8 smaller shards, half the reach"
   },
   "flare": {
     "face_gain": 1.35,
@@ -72,7 +73,7 @@
   "budget": {
     "triangles": 400,
     "materials": 1,
-    "renderers": 10
+    "renderers": 8
   },
   "distances": {
     "chase": 17,
