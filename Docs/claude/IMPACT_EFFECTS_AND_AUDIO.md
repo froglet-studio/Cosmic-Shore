@@ -65,7 +65,14 @@ status is therefore a thing to CHECK, never to assume**: Squirrel / Dolphin / Sp
 it and are pinned to one shared tuning (`speedModifierDuration 1`, `massScaling 0.1`,
 `maxSlowStrength 0.5`, `dangerSlowMultiplier 3`, `dangerSlowDurationMultiplier 3` — a prism should
 read the same whichever hull hits it, so moving one asset off these numbers un-shares the fleet's
-collision read); **the Serpent still has no speed effect at all** and is the open item. **The
+collision read). **One deliberate exception since 2026-12-09 (Garrett: "manta needs to be slowed more from
+collisions"): the Manta's asset adds `momentumRetained 0.5`.** The five shared numbers only dip a hull's OUTPUT for a
+second; its tracked speed (`VesselTransformer.speed`, boost included) stays whole, so a Soaring Manta lost about a
+quarter of a second's distance a hit. With `momentumRetained` below 1 a full-strength hit also keeps only that share
+of the tracked speed, never below the unboosted cruise (`VesselTransformer.BleedSpeed`, `UnboostedCruise`), and the
+hull winds it back at its own rate: at Time 6 full Soar (1104 u/s) drops to 552 and a hit costs about 0.58 s against
+0.25 s before. The field defaults to 1, so every other hull reads as it did; `MantaCollisionMomentumTests` holds both;
+**the Serpent still has no speed effect at all** and is the open item. **The
 Rhino's absence is a DESIGN statement since 2026-10-16, not a gap — "the bulldozer ignores mass"**:
 its hull ploughs prisms aside (`RhinoPloughPrismEffect`) and ramming costs it no speed, recorded in
 the Time row of its elemental map so the next audit reads it as intent.
