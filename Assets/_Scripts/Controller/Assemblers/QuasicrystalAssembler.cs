@@ -157,6 +157,12 @@ namespace CosmicShore.Gameplay
         public QuasicrystalEdge Edge => edge;
 
         /// <summary>
+        /// This strut's place in <see cref="QuasicrystalStarShields"/>' registry, or -1 when it
+        /// is not in the field. Owned by the registry; nothing else writes it.
+        /// </summary>
+        internal int StarSlot { get; set; } = -1;
+
+        /// <summary>
         /// Scales this element's whole lattice (FloraVariantTuning.LatticeScale). The
         /// quasilattice has no subdivision levels, so there is no argmin to keep invariant
         /// (the trap SchwarzPAssembler.ApplyLatticeScale exists to dodge) and no absolute
@@ -293,6 +299,7 @@ namespace CosmicShore.Gameplay
             depth = info.Depth;
             frame.Settle(edge, this);
             RestampStrut();
+            QuasicrystalStarShields.Register(this);
         }
 
         public override bool IsFullyBonded()
@@ -445,6 +452,7 @@ namespace CosmicShore.Gameplay
             frame = seededFrame;
             frame.Settle(edge, this);
             RestampStrut();
+            QuasicrystalStarShields.Register(this);
         }
 
         /// <summary>

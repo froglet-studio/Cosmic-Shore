@@ -7012,6 +7012,132 @@ even though the quasicrystal's are larger. Equalising prism counts instead would
 quasicrystal superstructure below its neighbours', which is precisely the comparison the cell
 exists to make.
 
+### 37.12 Star shields — a slow field arms the lattice in icosahedral stars (Dec 2026)
+
+**The reference** is the light that ripples through a still Penrose tiling: the tiles never move,
+bright ones gather into ten-pointed rosettes round the local ten-fold centres, and the rosettes
+dissolve and re-form round other centres. The lattice here is the three-dimensional member of the
+same family, so it can play the three-dimensional version of it: twelve-strut **icosahedral
+stars** that light up round local symmetry centres, fade, and light up elsewhere while every
+strut stays where it is.
+
+**What "lights up" means: the strut is ARMED** (Garrett, 2026-12-09). A prism's colour is its
+domain's, so the field does not tint anything. It changes the prism's **state**: a bright strut
+takes the ordinary shield (`PrismStateManager.SetAmbientShield`), a fading one drops it. The
+state is real in every respect a rule can read: `IsShielded`, the shielded tier material, the
+octahedron, the spatial index's shell, the cell's food grids and the volume books all move
+exactly as `ActivateShield` / `DeactivateShields` move them. A grazer meets armour; a pilot can
+break it. The transform, the lattice address and the collider are never written.
+
+**The field** (`QuasicrystalStarField`). Six plane waves along the six five-fold axes the lattice
+is projected with, their phases set by one slow offset `u` in perp space:
+`I(x; u) = Σ_j cos(π a_j·x + π b_j·(u + γ))`. Six phases have six degrees of freedom; three are
+physical translations, which slide the pattern off the lattice, and the other three are `u`,
+which leaves it on the lattice and changes *which* vertices are its centres. Sliding `u` is what
+makes a rosette dissolve here and form there.
+
+It never needs the physical position. At a lattice vertex the sum collapses to
+`Σ_j cos(π b_j·(u − w))`, with `w` the vertex's window-centred perp image
+(`QuasicrystalLatticeData.VertexPerp`). That is exact, so a strut carries **two constants,
+computed once when it learns its address**: its minus end's `w`, and its axis (the plus end is
+one perp axis step away). Both are bounded, so precision does not degrade as a colony grows, and
+no colony frame is involved. Near a vertex the field is `6 − π²|u − w|²` in every direction: a
+vertex is bright exactly when its perp image is close to `u`, and at `u = 0` the brightest
+vertices are the plant hearts.
+
+**A strut reads its ENDS, not its midpoint.** A rosette is every tile round a bright centre. Here
+the centres are vertices and the tiles round one are its struts, so a strut is as bright as the
+brighter of its two ends, and the struts round a bright vertex arm together. Sampling the strut's
+midpoint was built first, measured, and rejected: it lights a star's struts unevenly, so the
+armed set is mostly fragments.
+
+Measured on a 9,096-strut patch over one loop of the default path (radius 0.3):
+
+| sampling, arm / drop | armed at any moment | of those, in a whole 12-strut star | never drop | changes per strut per loop |
+|---|---|---|---|---|
+| midpoint, 2.5 / 2.0 (of a peak near 4) | 16.6% | 56% | 5.7% | 1.65 |
+| midpoint, 3.0 / 2.5 | 9.7% | 41% | 1.6% | 1.08 |
+| vertex, 4.5 / 4.0 (of a peak of 6) | 10.3% | 94.1% | 1.1% | 1.34 |
+| **vertex, 5.0 / 4.5** | **5.3%** | **99.4%** | **0.2%** | **0.94** |
+| vertex, 5.4 / 5.0 | 2.3% | 100% | 0.2% | 0.59 |
+
+The gap between arm and drop stops a strut on the rim of a star arming and dropping on alternate
+sweeps. "Never drop" is the star nearest the window centre, which a short path never leaves far
+enough behind; it is why the lower thresholds lose (a star that never dissolves is not in the
+reference, and it is armour a grazer can never wait out). At path radius 0.45 the default
+thresholds still put 90% of armed struts in whole stars; wider than that the bright vertices stop
+being twelve-coordinated and the stars go partial.
+
+**The path** is a closed Lissajous curve in perp space (3, 4 and 5 turns per loop), so the loop
+has no seam and does not retrace itself inside one pass.
+
+**Why it is cheap** (`QuasicrystalStarShields`). The state change is real, so it cannot be a
+shader effect; what keeps it off the frame is that the field is slow and the work is budgeted
+three ways (`QuasicrystalStarShieldConfigSO`, `Resources/QuasicrystalStarShieldConfig`):
+
+- **A fixed number of struts is evaluated per frame** (128), across every colony, from a
+  round-robin cursor: twelve folded-parabola cosines each (within 0.0011, against thresholds half
+  a point apart). Cost per frame does not depend on how much quasicrystal exists.
+- **`u` holds still for a whole sweep** and advances only when the sweep ends, by at most a fixed
+  share of the loop (0.4%). One sweep is one still picture of the field, and a larger population
+  slows the loop instead of costing more.
+- **Shield changes are rationed**: one per frame at most, twelve a second on average, game-wide.
+  A sweep that needs a change it cannot yet afford waits at that strut, and the field waits with
+  it. At the defaults a 600 s loop asks for about 1.6 changes a second per thousand struts.
+
+The driver itself was run outside Unity against stand-in prisms (the shipped `QuasicrystalStarShields`,
+`QuasicrystalStarField`, `QuasicrystalLatticeData` and config, compiled as they are; ten minutes of
+play at 60 fps; an x64 cloud CPU under CoreCLR, so the times are not device numbers):
+
+| | 1,944 struts | 9,096 struts |
+|---|---|---|
+| `Tick`, mean / p99 | 17 µs / 53 µs | 10 µs / 47 µs |
+| managed allocation over 36,000 ticks | 0 B | 0 B |
+| shield changes, mean / busiest second | 3.9 / 17 | 10.8 / 17 |
+| time for one loop | 600 s | about 1,130 s (the ration is the limit) |
+| armed set at the same loop point on consecutive passes | identical | identical |
+
+Off with nothing armed, the whole system is one branch per frame. What those numbers leave out
+is what a real shield transition costs (the material stamp, the octahedron, one debris entity on
+a drop): that is the profiler's to say.
+
+**Rules it keeps.**
+
+- **It only drops what it raised.** A shield from anything else (an ability, a plant's own
+  regen, a birth tier) is never touched. A star shield that something takes *off* — a grazer
+  gnaws it, a pilot breaks it — stays off until the field has left that strut, so armour that was
+  earned off does not snap back on the next sweep.
+- **The armour law is not overridden** (§65). A plant that runs its own shield regen is left to
+  it, so **Mass quasicrystals are unaffected**; a danger prism is never armed, because a shield
+  clears danger, so **Charge quasicrystals are unaffected**. With the shipped lifeforms the stars
+  therefore appear on **Time and Space**.
+- **A dead plant's skeleton sheds its star shields** and takes no new ones: it is food on its way
+  out.
+- **A pooled prism keeps its owner.** The pool does not clear `IsShielded`, so a prism released
+  wearing a star shield is born shielded in its next life; the field keeps that shield on its
+  books across the re-issue and drops it when it should.
+- **No sound.** Shield on/off SFX are non-spatial one-shots; a colony arming a strut every
+  second somewhere in the cell would tick in the pilot's ear with nothing on screen to explain
+  it. The drop's debris takes its direction from a private sequence, never `UnityEngine.Random`,
+  because this clock is owned by no gameplay event.
+- **Client-local, like the flora it runs on** (each client already grows its own).
+
+**It ships OFF.** Ambient armour changes what is food and what the volume books say in every
+cell that has a Time or Space quasicrystal, and none of that has been seen in the editor. The
+asset's switch is off; `quasistars on` in the HUD console turns it on for a session (also
+`off`, `auto`, `hold 0.25` to pin the loop for a still, `run`, `weight 0.9`).
+`QuasicrystalStarShields.RuntimeWeight` is gameplay's dial for later: it multiplies the field, so
+below `armAt / 6` (0.83) nothing arms.
+
+**Not judged yet** (the human is the gate — `Docs/UNITY_VERIFICATION_CHECKLIST.md`): how a
+shielded Time strut (a 66u needle octahedron) and Space strut (132u) read where twelve cross at a
+node and through a heart seat; whether the stars read as stars from a five-fold and a three-fold
+axis; what a twentieth of a colony under armour does to grazers and to the cell's volume ladder;
+the profiler's number for `QuasicrystalStars.Sweep` and for the transitions themselves.
+
+**A phason mode** — moving the window itself, so struts really appear and vanish — is a separate
+gameplay decision (it changes geometry and collision) and is not built.
+
 ---
 
 ## 38. TIME breeds faster — the second elemental law (Aug 2026)

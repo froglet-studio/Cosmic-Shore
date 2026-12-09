@@ -30303,3 +30303,27 @@ in untouched code).
 - [ ] While the window is up, Y does not leave and X does nothing. While the preview is being flown, X does not open it.
 - [ ] A change made there (e.g. volume) holds after the next round loads.
 - [ ] The hub countdown launching the round while the window is open: the round loads cleanly, with no stuck window or navigation.
+
+## Quasicrystal star shields: a slow field arms the lattice in icosahedral stars (2026-12-09, cece/upbeat-fermat-ex7sws)
+
+Garrett, 2026-12-09: the quasicrystal flora plays the 3D version of the Penrose rosette animation by really changing
+prism STATE (a strut the field lights takes the ordinary shield, a fading one drops it), slowly enough to be cheap
+(`Docs/ECOSYSTEM.md` 37.12). Ships OFF; `quasistars on` in the HUD console switches it on for a session. Not run in
+Unity. Verified outside it only: `unity_refcompile` (player and editor) shows no error in any changed file;
+`QuasicrystalStarFieldTests.cs` as written, with the shipped lattice, field and config sources, passes under a
+stand-in for NUnit and UnityEngine (the empty-field test excepted, which there met a stub); the shipped sweep driver
+was run for ten minutes of play against stand-in prisms (0 B allocated, at most 12 changes a second on average, the
+armed set identical on consecutive loops, Mass-like and danger prisms untouched, everything dropped on `off`). Not
+run: the EditMode tests in Unity, the sweep against real prisms, any render, the profiler.
+- [ ] Run QuasicrystalStarFieldTests in the Test Runner: all ten pass.
+- [ ] Spawn Matrix toy, the four quasicrystals grown: `quasistars on`. Within a minute Time and Space struts start arming in clusters; Mass looks as it did (its own armour) and Charge stays all danger. `quasistars` prints struts, star-shielded, and a loop value that climbs.
+- [ ] `quasistars hold 0` then wait for the count to settle: the armed struts are twelve-strut stars centred on plant hearts. Look down a five-fold axis (along a strut) and a three-fold axis: each star shows that symmetry. Try `hold 0.25` and `hold 0.5`: the stars sit on different vertices, and they are whole stars, not fragments.
+- [ ] The look: a shielded Time strut is a 66u needle octahedron and a Space strut 132u. Where twelve cross at a node and at a heart seat, judge whether it reads as a star or as a tangle. If it tangles, say so; the fix is a design choice, not a tuning one.
+- [ ] `quasistars run` and watch for five minutes: stars fade and others arm with no pop, no sound, no hitch; a drop sheds one small debris piece.
+- [ ] Break a star-shielded strut's shield with a vessel, and let a grazer gnaw one: it stays bare while the star around it is still armed, and can arm again only after that star has gone.
+- [ ] Kill a Time quasicrystal plant that has armed struts: its skeleton sheds the shields within a sweep or two and is eaten as usual.
+- [ ] `quasistars off`: every star shield drops over the next seconds (about 12 a second) and shields from other sources stay. `quasistars` then shows star-shielded 0.
+- [ ] Leave a cell with star shields up and enter another that grows quasicrystals (prisms re-issued from the pool): no strut stays shielded for good; `quasistars off` still brings star-shielded to 0 and no Time or Space strut is left armoured.
+- [ ] Ride the Urchin over a Time quasicrystal with the field on and off: the ride is the same (the collider is the authored box either way; only the drawn octahedron and the spatial index's shell change).
+- [ ] Profiler, Lattice cell at cap with the field on: `QuasicrystalStars.Sweep` per frame and GC Alloc (expected 0 B), and the cost of a frame that makes a shield transition. Compare frame time with `quasistars off` after the shields have dropped. Repeat on a phone and on Switch 2 hardware when available.
+- [ ] Lattice cell, field on for ten minutes: about a twentieth of the Time and Space struts are armoured at a time. Check grazers still feed, the colonies still grow, and the cell's volume ladder (Frenzy) is not reached by armour alone.

@@ -79,6 +79,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             "WarpFieldVesselScaler.LateUpdate",
             "PrismLit.Flush",
             "PrismCradle.Flush",
+            "QuasicrystalStars.Sweep",
             "VesselSpeedTunnel.LateUpdate",
             "VesselPlacementView.LateUpdate",
             "VesselRearView.LateUpdate",

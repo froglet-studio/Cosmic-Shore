@@ -483,6 +483,30 @@ namespace CosmicShore.Gameplay
             (float)(v.N0 * Par[0, 2] + v.N1 * Par[1, 2] + v.N2 * Par[2, 2] +
                     v.N3 * Par[3, 2] + v.N4 * Par[4, 2] + v.N5 * Par[5, 2]));
 
+        /// <summary>
+        /// The perp ("internal") image of a vertex, measured from the window's centre, in
+        /// edge-length units: the same projection <see cref="AcceptMargin"/> tests, with the
+        /// window offset removed. Bounded for every vertex of the lattice (it lies inside the
+        /// window), so a float is exact enough for good - unlike a physical position, it does
+        /// not grow with the colony. This is the one vector per strut the star field reads
+        /// (<see cref="QuasicrystalStarField"/>, Docs/ECOSYSTEM.md 37.12): its minus end's,
+        /// from which the plus end's is one axis step away.
+        /// </summary>
+        public static Vector3 VertexPerp(QuasicrystalVertex v) => new(
+            (float)(v.N0 * Perp[0, 0] + v.N1 * Perp[1, 0] + v.N2 * Perp[2, 0] +
+                    v.N3 * Perp[3, 0] + v.N4 * Perp[4, 0] + v.N5 * Perp[5, 0] - Gamma[0]),
+            (float)(v.N0 * Perp[0, 1] + v.N1 * Perp[1, 1] + v.N2 * Perp[2, 1] +
+                    v.N3 * Perp[3, 1] + v.N4 * Perp[4, 1] + v.N5 * Perp[5, 1] - Gamma[1]),
+            (float)(v.N0 * Perp[0, 2] + v.N1 * Perp[1, 2] + v.N2 * Perp[2, 2] +
+                    v.N3 * Perp[3, 2] + v.N4 * Perp[4, 2] + v.N5 * Perp[5, 2] - Gamma[2]));
+
+        /// <summary>Perp image of a Z^6 basis vector - the star field's six wave directions.</summary>
+        public static Vector3 PerpAxisUnit(int axis) => new(
+            (float)Perp[axis, 0], (float)Perp[axis, 1], (float)Perp[axis, 2]);
+
+        /// <summary>The window offset, for a caller that needs an ABSOLUTE perp position.</summary>
+        public static Vector3 WindowOffset => new((float)Gamma[0], (float)Gamma[1], (float)Gamma[2]);
+
         /// <summary>Unit direction of an edge axis in lattice space.</summary>
         public static Vector3 AxisUnit(int axis) => new(
             (float)Par[axis, 0], (float)Par[axis, 1], (float)Par[axis, 2]);
