@@ -1,0 +1,562 @@
+{
+ "about": "Every change the loop knows how to try, in three layers: CUT (an edit of footage we already have; runs in the cloud with cut.py), SHOOT (new footage filmed by the Unity trailer director on Gbox) and LOOK (a change to how the game draws; a thread of its own, then a re-shoot). Each lever says which criteria it is meant to move, which guards it risks, what it costs, and a prior chance it helps. The ledger's results replace the prior as evidence comes in. Variants are tried in order: a rejected variant moves the lever to the next one; a lever whose variants are all rejected is retired for that criterion. An escalating lever's variants grow stronger in order, so a rejected variant also retires the stronger ones after it. A shoot variant's `script` is a draft for the Unity trailer director (TrailerShoot.cs, its verbs are in that file's summary); `{name}` becomes the clip name. Drafts are checked on Gbox before a long take.",
+ "levers": [
+  {
+   "id": "c_loudnorm",
+   "layer": "cut",
+   "needs": "video",
+   "cost": 1,
+   "prior": 0.9,
+   "targets": [
+    "loudness",
+    "true_peak"
+   ],
+   "risks": [],
+   "variants": [
+    {
+     "loudnorm": {
+      "I": -14,
+      "TP": -1.5,
+      "LRA": 11
+     }
+    }
+   ],
+   "hypothesis": "Mastering to -14 LUFS with a -1.5 dBTP ceiling removes the clipping and keeps the dynamics YouTube would otherwise flatten."
+  },
+  {
+   "id": "c_open_on_best",
+   "layer": "cut",
+   "needs": "video",
+   "cost": 1,
+   "prior": 0.6,
+   "targets": [
+    "hook_motion",
+    "j_hook",
+    "first_cut_by_5s"
+   ],
+   "risks": [],
+   "variants": [
+    {
+     "order": "best_first",
+     "open_s": 3.9
+    }
+   ],
+   "hypothesis": "Opening on the strongest shot (most motion and the best one-second read) instead of the calm opener makes the first 3 s the hook."
+  },
+  {
+   "id": "c_drop_empty",
+   "layer": "cut",
+   "needs": "video",
+   "cost": 1,
+   "prior": 0.6,
+   "escalating": true,
+   "targets": [
+    "no_empty_space",
+    "j_one_second",
+    "j_premium"
+   ],
+   "risks": [],
+   "variants": [
+    {
+     "drop_empty_over": 0.4
+    },
+    {
+     "drop_empty_over": 0.25
+    }
+   ],
+   "hypothesis": "Dropping shots that are mostly a small hull on dark empty space removes the 'ship on black' look."
+  },
+  {
+   "id": "c_drop_empty_keep_elements",
+   "layer": "cut",
+   "needs": "video",
+   "cost": 1,
+   "prior": 0.5,
+   "escalating": true,
+   "targets": [
+    "no_empty_space",
+    "j_one_second",
+    "j_premium"
+   ],
+   "risks": [
+    "duration_slot"
+   ],
+   "variants": [
+    {
+     "drop_empty_over": 0.45
+    },
+    {
+     "drop_empty_over": 0.35
+    }
+   ],
+   "learned_from": "E005 (2026-12-09): c_drop_empty removed the only destruction and creation shots and lost score; cut.py now keeps the only shot of each element the critic tagged",
+   "hypothesis": "Dropping mostly-empty shots, but never the only shot of an element, removes the 'ship on black' look without losing what the video has to show."
+  },
+  {
+   "id": "c_trim_least_empty",
+   "layer": "cut",
+   "needs": "video",
+   "cost": 1,
+   "prior": 0.5,
+   "targets": [
+    "no_empty_space",
+    "subject_size"
+   ],
+   "risks": [],
+   "variants": [
+    {
+     "trim": "least_empty"
+    }
+   ],
+   "hypothesis": "Each shot is trimmed to its busiest window, so a shot keeps its action and loses its empty seconds."
+  },
+  {
+   "id": "c_escalate",
+   "layer": "cut",
+   "needs": "video",
+   "cost": 1,
+   "prior": 0.6,
+   "targets": [
+    "escalation",
+    "shot_length_range",
+    "cuts_on_beat"
+   ],
+   "risks": [],
+   "variants": [
+    {
+     "slots_bars": [
+      2,
+      2,
+      2,
+      1.5,
+      1.5,
+      1,
+      1,
+      1,
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "slots_bars": [
+      2,
+      2,
+      1.5,
+      1.5,
+      1,
+      1,
+      1,
+      1,
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "hypothesis": "Bar-aligned slots that shrink from two bars to half a bar give the cut an arc instead of a flat 4 s montage."
+  },
+  {
+   "id": "c_shorten_card",
+   "layer": "cut",
+   "needs": "video",
+   "cost": 1,
+   "prior": 0.8,
+   "targets": [
+    "end_card_share"
+   ],
+   "risks": [],
+   "variants": [
+    {
+     "card_s": 4.5
+    }
+   ],
+   "hypothesis": "A 4.5 s end card holds the logo and tagline without becoming 20% of the runtime."
+  },
+  {
+   "id": "c_hole",
+   "layer": "cut",
+   "needs": "video",
+   "cost": 1,
+   "prior": 0.5,
+   "targets": [
+    "climax_hole"
+   ],
+   "risks": [],
+   "variants": [
+    {
+     "hole_s": 0.6
+    }
+   ],
+   "hypothesis": "Dropping the music for 0.6 s before the end card makes the logo land."
+  },
+  {
+   "id": "c_punch_in",
+   "layer": "cut",
+   "needs": "video",
+   "cost": 1,
+   "prior": 0.35,
+   "escalating": true,
+   "targets": [
+    "subject_size",
+    "no_empty_space",
+    "focal_continuity"
+   ],
+   "risks": [
+    "sharpness_guard",
+    "j_premium"
+   ],
+   "variants": [
+    {
+     "punch_in": 1.2
+    },
+    {
+     "punch_in": 1.35
+    }
+   ],
+   "hypothesis": "Cropping in on the subject makes it read at phone size; the upscale may soften the picture, which the sharpness guard and the blind comparison check."
+  },
+  {
+   "id": "c_grade_pop",
+   "layer": "cut",
+   "needs": "video",
+   "cost": 1,
+   "prior": 0.4,
+   "targets": [
+    "subject_contrast",
+    "j_depth_light",
+    "j_premium"
+   ],
+   "risks": [
+    "banding_guard",
+    "crush_guard"
+   ],
+   "variants": [
+    {
+     "grade": {
+      "contrast": 1.08,
+      "saturation": 1.08,
+      "gamma": 0.97,
+      "vignette": 0.25
+     }
+    },
+    {
+     "grade": {
+      "contrast": 1.04,
+      "saturation": 1.0,
+      "gamma": 1.0,
+      "vignette": 0.35
+     }
+    }
+   ],
+   "hypothesis": "A little contrast and a soft vignette push the ground back and the subject forward."
+  },
+  {
+   "id": "c_deband",
+   "layer": "cut",
+   "needs": "video",
+   "cost": 1,
+   "prior": 0.5,
+   "targets": [
+    "j_premium",
+    "banding_guard"
+   ],
+   "risks": [
+    "sharpness_guard"
+   ],
+   "variants": [
+    {
+     "deband": true,
+     "grain": 3
+    }
+   ],
+   "hypothesis": "Debanding with a light grain dither hides the stepped gradients in the sky."
+  },
+  {
+   "id": "c_interp_slowmo",
+   "layer": "cut",
+   "needs": "video",
+   "cost": 1,
+   "prior": 0.15,
+   "targets": [
+    "j_destruction",
+    "j_pvp"
+   ],
+   "risks": [
+    "sharpness_guard",
+    "j_premium"
+   ],
+   "variants": [
+    {
+     "slowmo_shots": "high_motion",
+     "factor": 2
+    }
+   ],
+   "hypothesis": "Interpolated slow motion on impacts gives them time to read; usually looks cheap, which is why real slow motion (s_real_slowmo) is preferred."
+  },
+  {
+   "id": "s_stage_teach",
+   "layer": "shoot",
+   "needs": "gbox",
+   "cost": 2,
+   "prior": 0.55,
+   "targets": [
+    "j_teach",
+    "j_creation",
+    "j_pvp",
+    "duration_slot"
+   ],
+   "variants": [
+    {
+     "script": "stage teach: A lays a trail in open space (crane up), B meets it and is blocked or shattered (wide three-quarters, slowmo 3)"
+    }
+   ],
+   "hypothesis": "A staged two-shot sequence teaches 'your trail is everything' in the first 15 s."
+  },
+  {
+   "id": "s_hook_stage",
+   "layer": "shoot",
+   "needs": "gbox",
+   "cost": 2,
+   "prior": 0.5,
+   "targets": [
+    "j_hook",
+    "hook_motion",
+    "j_destruction"
+   ],
+   "variants": [
+    {
+     "script": "stage hook: one vessel's trail traps or shatters another, cause and result in one wide frame, slowmo 4, three takes"
+    }
+   ],
+   "hypothesis": "A staged hook shot beats any harvested opener."
+  },
+  {
+   "id": "s_real_slowmo",
+   "layer": "shoot",
+   "needs": "gbox",
+   "cost": 2,
+   "prior": 0.6,
+   "targets": [
+    "j_destruction",
+    "j_pvp",
+    "j_volume"
+   ],
+   "variants": [
+    {
+     "director": "slowmo 4 on every PvP and destruction take",
+     "script": [
+      "menu",
+      "hud off",
+      "spawn vessel all 4",
+      "autopilot on",
+      "sec 6",
+      "tq nearest 60 35 18",
+      "slowmo 4",
+      "record {name} 720",
+      "menu"
+     ]
+    }
+   ],
+   "hypothesis": "Real slow motion (every frame drawn) lets impacts read without interpolation artefacts."
+  },
+  {
+   "id": "s_fill_frame",
+   "layer": "shoot",
+   "needs": "gbox",
+   "cost": 2,
+   "prior": 0.55,
+   "targets": [
+    "no_empty_space",
+    "subject_size",
+    "j_one_second",
+    "j_depth_light",
+    "duration_slot"
+   ],
+   "variants": [
+    {
+     "director": "frame each vessel against structure it made or meets; reject a take whose empty share > 0.4 (measure.py) before encoding",
+     "script": [
+      "menu",
+      "hud off",
+      "spawn vessel all 6",
+      "autopilot on",
+      "sec 20",
+      "chase fastest 30 9 0",
+      "slowmo 2",
+      "record {name} 720",
+      "menu"
+     ]
+    }
+   ],
+   "hypothesis": "Framing against mass instead of open sea removes 'ship on black' at the source."
+  },
+  {
+   "id": "s_crowd",
+   "layer": "shoot",
+   "needs": "gbox",
+   "cost": 2,
+   "prior": 0.5,
+   "targets": [
+    "j_crowd",
+    "hue_entropy"
+   ],
+   "variants": [
+    {
+     "director": "6+ AI vessels of several classes, very wide slow orbit",
+     "script": [
+      "menu",
+      "hud off",
+      "dark off",
+      "spawn vessel all 8",
+      "autopilot on",
+      "sec 8",
+      "orbit fleet 150 45 5",
+      "slowmo 2",
+      "record {name} 900",
+      "menu"
+     ]
+    }
+   ],
+   "hypothesis": "A crowd shot proves it is multiplayer and brings several domain colours into one frame."
+  },
+  {
+   "id": "s_center_subject",
+   "layer": "shoot",
+   "needs": "gbox",
+   "cost": 1,
+   "prior": 0.5,
+   "targets": [
+    "focal_continuity",
+    "subject_size"
+   ],
+   "variants": [
+    {
+     "director": "subject held in the middle third; chase at 28-34 u"
+    }
+   ],
+   "hypothesis": "Keeping the subject in the same part of the frame lets the eye follow across cuts."
+  },
+  {
+   "id": "s_audio_take",
+   "layer": "shoot",
+   "needs": "gbox",
+   "cost": 1,
+   "prior": 0.5,
+   "targets": [
+    "j_premium",
+    "climax_hole"
+   ],
+   "variants": [
+    {
+     "director": "one real-time take with game audio for every PvP, destruction and boost shot (SFX layer)"
+    }
+   ],
+   "hypothesis": "Real impacts under the music make the action physical."
+  },
+  {
+   "id": "s_hud_off",
+   "layer": "shoot",
+   "needs": "gbox",
+   "cost": 1,
+   "prior": 0.8,
+   "targets": [
+    "j_clean"
+   ],
+   "variants": [
+    {
+     "director": "HUD, reticle rings and debug overlays off; check one still per take"
+    }
+   ],
+   "hypothesis": "Clean frames remove the unexplained reticle rings."
+  },
+  {
+   "id": "l_backdrop_places",
+   "layer": "look",
+   "needs": "gbox+code",
+   "cost": 3,
+   "prior": 0.5,
+   "targets": [
+    "no_empty_space",
+    "j_depth_light",
+    "hue_entropy",
+    "j_premium"
+   ],
+   "variants": [
+    {
+     "task": "land the arena backdrop work (PR #1944: parallax shells, per-game sky places) and shoot on it"
+    }
+   ],
+   "hypothesis": "A sky with depth and a place per game stops every shot sitting on the same flat smear."
+  },
+  {
+   "id": "l_volumetric_hits",
+   "layer": "look",
+   "needs": "gbox+code",
+   "cost": 3,
+   "prior": 0.4,
+   "targets": [
+    "j_volume",
+    "j_destruction",
+    "j_premium"
+   ],
+   "variants": [
+    {
+     "task": "explosions and hits as volume with a life over time (footage critique weak link 2)"
+    }
+   ],
+   "hypothesis": "Volumetric blasts survive slow motion; 2D stickers do not."
+  },
+  {
+   "id": "l_pvp_readable",
+   "layer": "look",
+   "needs": "gbox+code",
+   "cost": 3,
+   "prior": 0.4,
+   "targets": [
+    "j_pvp",
+    "j_one_second"
+   ],
+   "variants": [
+    {
+     "task": "PvP petal theft visible: attacker, victim and what was taken (footage critique weak link 3)"
+    }
+   ],
+   "hypothesis": "If the game shows the theft, the camera can film it."
+  },
+  {
+   "id": "l_hull_light",
+   "layer": "look",
+   "needs": "gbox+code",
+   "cost": 3,
+   "prior": 0.4,
+   "targets": [
+    "j_depth_light",
+    "subject_contrast",
+    "j_premium"
+   ],
+   "variants": [
+    {
+     "task": "hulls take the world's light: rim, reflection, emissive engines (footage critique weak link 4)"
+    }
+   ],
+   "hypothesis": "Lit hulls separate from the ground and stop reading as plastic."
+  },
+  {
+   "id": "l_debris_linger",
+   "layer": "look",
+   "needs": "gbox+code",
+   "cost": 3,
+   "prior": 0.4,
+   "targets": [
+    "j_destruction",
+    "j_volume"
+   ],
+   "variants": [
+    {
+     "task": "shatter debris lingers and drifts so consequence stays on screen (footage critique weak link 6)"
+    }
+   ],
+   "hypothesis": "Consequence on screen is what makes destruction shareable."
+  }
+ ]
+}
