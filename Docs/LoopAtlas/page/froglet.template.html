@@ -38,6 +38,14 @@ main{position:relative;display:grid;grid-template-columns:1fr 380px;min-height:0
 #stage{position:relative;min-height:0;overflow:hidden;touch-action:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
 #cv.drag{cursor:grabbing}
+#dock{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:min(360px,60%)}
+#dock button{border:1px solid var(--cta);background:var(--cta);color:#00041F;border-radius:999px;padding:6px 14px;font:600 13px "Chakra Petch",sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);text-align:left}
+#dock button.alt{background:var(--surf);color:var(--cta)}
+#dock:empty{display:none}
+.wbgrid{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
+table.mx{width:100%;border-collapse:collapse;font-size:12px;margin:4px 0 8px}
+table.mx td{border-bottom:1px solid var(--line);padding:4px 6px;vertical-align:top}
+table.mx td:first-child{font-weight:700;white-space:nowrap}
 #crumbs{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:4px;pointer-events:none}
 #crumbs button{pointer-events:auto;background:color-mix(in srgb,var(--deep) 82%,transparent);border:1px solid var(--line);color:var(--soft);border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #crumbs button:last-child{color:var(--ink);border-color:var(--sel)}
@@ -111,6 +119,7 @@ a{color:var(--sel)}
     <div id="status">Loading…</div>
     <div id="hint">scroll or pinch to dive · drag to pan · click a circle · arrows walk the tree · Esc goes up</div>
     <div id="crumbs"></div>
+    <div id="dock" aria-live="polite"></div>
     <div id="classic"><button type="button" id="classicClose">Back to the atlas</button><iframe title="Classic loop map" loading="lazy"></iframe></div>
   </div>
   <aside id="panel" aria-live="polite"><p class="muted">Loading the atlas…</p></aside>
@@ -300,28 +309,98 @@ function weightOf(vid, id) {
   const r = rec(vid, id); if (r && r.c) return 1 + Math.sqrt(r.c.length);
   return 1;
 }
+// a record's own size (VIEWS.md: m.effort, or w): circles holding hours, commits or reviews are sized by them, area for value
+function ownSize(vid, id) {
+  if (S.sizeBy && S.lens) return null;
+  const r = rec(vid, id); if (!r) return null;
+  if (r.m && typeof r.m.effort === 'number') return Math.max(r.m.effort, 0.02);
+  return typeof r.w === 'number' ? r.w * r.w : null;
+}
+function sizeSiblings(out) {
+  // siblings that carry their own size share the room the default sizing gave them, in proportion to that size
+  const own = out.filter(k => k.kind !== 'box' && k.own != null); if (own.length < 2) return;
+  const room = own.reduce((s, k) => s + k.w, 0), tot = own.reduce((s, k) => s + k.own, 0); if (!(tot > 0)) return;
+  for (const k of own) k.w = Math.max(room * k.own / tot, room * 0.0004);
+}
 function labelOf(vid, id) {
   const r = rec(vid, id); if (r) return r.n;
   return id.replace(/^[a-z]+:/i, '').split(/[/#|]/).pop() || id;
 }
+// More than MAXK things in one circle: put them in groups that mean something, trying in turn their kind, status, layer,
+// when they happened, file type, the first word of their names, and last their size. Never letter ranges.
+const ID_WHAT = {'d:': 'Folders', 'f:': 'Files', 't:': 'Types', 'm:': 'Members', 'n:': 'Namespaces', 'o:': 'Unity objects', 'v:': 'Values', 's:': 'Doc sections', 'L:': 'Loops', 'V:': 'Vessels', 'G:': 'Games', 'P:': 'People'};
+const LAYER_NAMES = {now: 'Current', x: 'Current', plan: 'Planned', prop: 'Proposed'};
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function fmtDay(d) { return d ? MON[+d.slice(5, 7) - 1] + ' ' + (+d.slice(8, 10) || '') : ''; }
+function firstWord(n) { const m = String(n).replace(/^[^A-Za-z0-9]+/, '').replace(/^(?:the|a|an)\s+/i, '').match(/^[A-Z]?[a-z0-9]+|^[A-Z]+(?![a-z])|^\S+/); return m ? m[0] : String(n); }
+function plural(s) { return /s$/i.test(s) ? s : /[^aeiou]y$/i.test(s) ? s.slice(0, -1) + 'ies' : s + 's'; }
+const GROUPERS = [
+  ['kind', (vid, x) => x.r && x.r.k, (vid, k) => plural(kindInfo(vid, k).label || k)],
+  ['what', (vid, x) => ID_WHAT[x.id.slice(0, x.id.indexOf(':') + 1)] || 'Other things', (vid, k) => k],
+  ['status', (vid, x) => x.r && x.r.st, (vid, k) => k.charAt(0).toUpperCase() + k.slice(1)],
+  ['layer', (vid, x) => x.r && x.r.ly && (LAYER_NAMES[x.r.ly] || x.r.ly), (vid, k) => k],
+  ['type', (vid, x) => /^f:.*\.([a-z0-9]+)$/i.test(x.id) ? x.id.replace(/^.*\./, '.').toLowerCase() : null, (vid, k) => k + ' files'],
+  ['word', (vid, x) => firstWord(x.n), (vid, k) => k + '…'],
+];
+function tryGroups(vid, named, key) {
+  const m = new Map();
+  for (const x of named) { const k = key(vid, x); if (k == null || k === '') return null; if (!m.has(k)) m.set(k, []); m.get(k).push(x); }
+  if (m.size < 2) return null;
+  // fold the small groups into "Other" so the circle holds at most MAXK groups
+  let gs = [...m.entries()].sort((a, b) => b[1].length - a[1].length);
+  if (gs.length > MAXK || gs.filter(g => g[1].length === 1).length > MAXK / 2) {
+    const keep = gs.slice(0, MAXK - 1).filter(g => g[1].length > 1), rest = gs.filter(g => keep.indexOf(g) < 0).flatMap(g => g[1]);
+    if (keep.length < 2) return null; gs = keep; if (rest.length) gs.push([null, rest]);
+  }
+  if (gs[0][1].length > named.length * 0.9) return null;
+  const other = gs.find(g => g[0] == null); if (other && other[1].length > named.length * 0.35) return null;
+  return gs;
+}
 function chunk(par, vid, ids, mkItem) {
-  // more than MAXK things: split them into named groups, recursively, by sorted name
   if (ids.length <= MAXK) return ids.map(mkItem);
-  const named = ids.map(id => ({id, n: labelOf(vid, id)})).sort((a, b) => a.n.localeCompare(b.n));
-  const per = Math.ceil(named.length / MAXK) < MAXK ? Math.ceil(named.length / Math.min(MAXK, Math.ceil(named.length / MAXK) * 1)) : Math.ceil(named.length / MAXK);
-  const groups = []; const size = Math.max(per, Math.ceil(named.length / MAXK));
-  for (let i = 0; i < named.length; i += size) groups.push(named.slice(i, i + size));
-  return groups.map(g => { const a = g[0].n.slice(0, 3), b = g[g.length - 1].n.slice(0, 3);
-    return mkPlace(par, {kind: 'bucket', vid, label: a === b ? a + '…' : a + ' – ' + b, items: g.map(x => x.id), w: 1 + Math.sqrt(g.length) * 1.4}); });
+  const used = (par && par.used) || [];
+  const named = ids.map(id => { const r = rec(vid, id); return {id, r, n: labelOf(vid, id)}; });
+  const mk = (label, g, by) => mkPlace(par, {kind: 'bucket', vid, label: label + ' · ' + g.length, items: g.map(x => x.id), used: used.concat(by),
+    w: 1 + Math.sqrt(g.length) * 1.4});
+  // a document's sections keep the document's order, in parts of MAXK, like a table of contents
+  if (named.every(x => x.id.startsWith('s:'))) {
+    const size = Math.max(MAXK - 1, Math.ceil(named.length / MAXK)), out = [], cut = t => t.length > 34 ? t.slice(0, 33) + '…' : t;
+    for (let i = 0; i < named.length; i += size) { const g = named.slice(i, i + size);
+      out.push(mkPlace(par, {kind: 'bucket', vid, label: `Sections ${i + 1}–${i + g.length}: ${cut(g[0].n)}`, items: g.map(x => x.id), used: used.concat('order'), w: 1 + Math.sqrt(g.length) * 1.4})); }
+    return out;
+  }
+  const sized = named.every(x => ownSize(vid, x.id) != null);
+  for (const [by, key, name] of GROUPERS) {
+    if (used.indexOf(by) >= 0 || (by === 'word' && sized)) continue;
+    const gs = tryGroups(vid, named, key); if (!gs) continue;
+    return gs.map(([k, g]) => mk(k == null ? 'Other' : name(vid, k), g, [by]));
+  }
+  // dated things: runs in time order, named by their dates
+  if (!sized && used.indexOf('date') < 0 && named.every(x => x.r && x.r.t && x.r.t[0])) {
+    named.sort((a, b) => a.r.t[0].localeCompare(b.r.t[0]));
+    const size = Math.ceil(named.length / Math.min(MAXK, Math.ceil(named.length / 8))), out = [];
+    for (let i = 0; i < named.length; i += size) { const g = named.slice(i, i + size), a = g[0].r.t[0], b = g[g.length - 1].r.t[0];
+      out.push(mk(a.slice(0, 7) === b.slice(0, 7) ? fmtDay(a) + '–' + (+b.slice(8, 10) || '') + ' ' + a.slice(0, 4) : fmtDay(a) + ' – ' + fmtDay(b) + ' ' + b.slice(0, 4), g, ['date'])); }
+    return out;
+  }
+  // last: the biggest ones as themselves, the long tail in one "the other N" circle (which splits the same way)
+  named.forEach(x => { x.s = ownSize(vid, x.id) ?? weightOf(vid, x.id); }); named.sort((a, b) => b.s - a.s);
+  const top = named.slice(0, MAXK - 1), rest = named.slice(MAXK - 1);
+  const out = top.map(x => mkItem(x.id));
+  const tail = mk(sized ? 'The other ' + rest.length + ', less effort' : 'The other ' + rest.length + ', smaller', rest, ['size']);
+  tail.label = tail.label.replace(/ · \d+$/, '');
+  if (sized) tail.own = rest.reduce((t, x) => t + x.s, 0);
+  out.push(tail);
+  return out;
 }
 function kidsOf(p) {
   if (p.kids) return p.kids;
   let out = [];
-  const node = id => { const hv = homeOf(id, p.vid) || p.vid; return mkPlace(p, {kind: 'node', id, vid: hv, w: weightOf(hv, id)}); };
+  const node = id => { const hv = homeOf(id, p.vid) || p.vid; return mkPlace(p, {kind: 'node', id, vid: hv, w: weightOf(hv, id), own: ownSize(hv, id)}); };
   if (p.kind === 'node') {
     const r = rec(p.vid, p.id); if (!r) return null;
     const c = (r.c || []).filter(x => !x.startsWith('v:') || A.code);
-    out = chunk(p, p.vid, c, id => mkPlace(p, {kind: 'node', id, vid: p.vid, w: weightOf(p.vid, id)}));
+    out = chunk(p, p.vid, c, id => mkPlace(p, {kind: 'node', id, vid: p.vid, w: weightOf(p.vid, id), own: ownSize(p.vid, id)}));
     const rel = r.r || {};
     for (const name of Object.keys(rel)) {
       const items = rel[name].filter(x => x !== p.id); if (!items.length) continue;
@@ -332,6 +411,7 @@ function kidsOf(p) {
   }
   if (!out.length) { p.kids = []; return p.kids; }
   out.forEach((k, i) => { k.i = i; });
+  sizeSiblings(out);
   layoutKids(out);
   p.kids = out; return out;
 }
@@ -480,7 +560,7 @@ function draw() {
   drawPlace(S.anchor, S.ax, S.ay, S.ar, 0);
   g.globalAlpha = 1;
 }
-function frame(now) { if (S.anim) S.anim(now); if (dirty) { dirty = false; draw(); crumbs(); } requestAnimationFrame(frame); }
+function frame(now) { if (S.anim) S.anim(now); if (dirty) { dirty = false; draw(); crumbs(); dock(); } requestAnimationFrame(frame); }
 
 // ------------------------------------------------------------------------------------------------ selection, panel, crumbs
 function setSel(p) { S.sel = p; renderPanel(); dirty = true; }
@@ -506,7 +586,7 @@ function renderPanel() {
   if (p.kind !== 'node') {
     const items = p.items || [];
     el.innerHTML = `<div class="kind">${esc(p.kind === 'box' ? 'Relation' : 'Group')} · ${esc(viewName(p.vid))}</div><h1>${esc(placeName(p))}</h1>
-      <p class="muted">${items.length} things. Zoom in, or tap one.</p><div>${items.slice(0, 120).map(id => chipFor(id, p.vid)).join('')}${items.length > 120 ? `<span class="muted">+${items.length - 120} more</span>` : ''}</div>`;
+      <p class="muted">${items.length} things. Zoom in, or tap one.</p>${benchHTML(p)}<div>${items.slice(0, 120).map(id => chipFor(id, p.vid)).join('')}${items.length > 120 ? `<span class="muted">+${items.length - 120} more</span>` : ''}</div>`;
     wire(el); return;
   }
   const r = rec(p.vid, p.id);
@@ -516,6 +596,7 @@ function renderPanel() {
   let h = `<div class="kind"><span>${esc(ki.label || r.k)}</span>·<span>${esc(viewName(p.vid))}</span>${st}${ly}</div><h1>${esc(r.n)}</h1>`;
   const desc = r.d || r.sum || r.doc || (r.k === 'value' ? '' : '');
   if (desc) h += `<p>${md(desc)}</p>`;
+  h += benchHTML(p);
   if (r.v != null && r.k !== 'loop') h += `<p><code>${esc(r.v)}</code></p>`;
   const facts = (r.f || []).filter(f => f[1] !== '' && f[1] != null).slice(0, 40);
   const codeFacts = [['Type', r.ty], ['Signature', r.sig], ['Tooltip', r.tip], ['Header', r.hd], ['Trigger', r.tr], ['Scales', r.sc], ['Line', r.l]].filter(x => x[1]);
@@ -534,8 +615,6 @@ function renderPanel() {
   if (r.path) links.push(chipFor((/\.[a-z0-9]+$/i.test(r.path) ? 'f:' : 'd:') + r.path, 'code', '⌖ ' + r.path.split('/').slice(-2).join('/')));
   if (r.url) links.push(`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//, '').slice(0, 48))}</a>`);
   if (links.length) h += `<h2>Open</h2><div>${links.join(' ')}</div>`;
-  const vm = /^(?:V:|A:|L:vessel\/|L:verb\/)([A-Za-z]+)/.exec(p.id);
-  if (vm) h += `<h2>Rework</h2><p><button class="chip go wb" data-wb="${esc(vm[1])}" style="background:var(--cta);color:#00041F;border-color:var(--cta);font-weight:700">Edit the ${esc(vm[1])}'s ability matrix ↗</button></p><p class="muted">Propose, plan or enact a change; enacting sends the prompts that rebuild the vessel.</p>`;
   const also = alsoIn(p);
   if (also.length) h += `<h2>Also in</h2><div>${also.map(([vid, id]) => `<button class="chip go" data-view="${esc(vid)}" data-id="${esc(id)}">${esc(viewName(vid))} ↗</button>`).join('')}</div>`;
   const rel = r.r || {};
@@ -640,8 +719,59 @@ function legend() {
   const V = A.views[S.view]; const kinds = (V && V.man && V.man.kinds) || {};
   el.innerHTML = `<b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span><div style="margin-top:4px">${Object.entries(kinds).slice(0, 12).map(([k, x]) => `<span class="k"><i style="background:${kindColor(S.view, k)}"></i>${esc(x.label || k)}</span>`).join('')}</div>`;
 }
-// The workbench writes to the map's board, so it opens as the page itself (a nested frame may not get the db).
-function openWorkbench(v) { location.href = 'vessels.html' + (v ? '#' + encodeURIComponent(v) : ''); }
+// The workbench writes to the atlas database, so it opens as the page itself (a nested frame may not get the db).
+function openWorkbench(v) { location.href = 'vessels.html' + (v ? '#' + v.split('/').map(encodeURIComponent).join('/') : ''); }
+// Workbenches reachable from the map: the place you are zoomed into (or have selected) says which one, and opens it there.
+const EL_ORDER = ['Time', 'Charge', 'Mass', 'Space', 'Omni'];
+function vesselOf(id) { const m = /^(?:V:|A:|L:vessel\/|L:verb\/)([A-Za-z]+)/.exec(id || ''); return m ? m[1] : null; }
+function gameOf(id) { const m = /^G:(.+)$/.exec(id || ''); return m ? m[1] : null; }
+function idsUnder(p, depth = 2) {
+  // the ids a place holds, looking through groups one or two levels down
+  const r = p.kind === 'node' ? rec(p.vid, p.id) : null, ids = p.kind === 'node' ? ((r && r.c) || []) : (p.items || []), out = [];
+  for (const id of ids) { out.push(id); if (depth > 1 && id.startsWith('bucket:')) { const b = rec(p.vid, id); if (b && b.c) out.push(...b.c); } }
+  return out;
+}
+function benchFor(p) {
+  for (let q = p, up = 0; q && up < 6; q = q.par, up++) {
+    if (q.kind === 'node') { const v = vesselOf(q.id); if (v) return {k: 'vessel', v, at: q}; const g = gameOf(q.id); if (g) return {k: 'game', g, at: q}; }
+    const ids = idsUnder(q), vs = [...new Set(ids.map(vesselOf).filter(Boolean))], gs = [...new Set(ids.map(gameOf).filter(Boolean))];
+    if (vs.length >= 3 && vs.length >= gs.length) return {k: 'vessels', vs, at: q};
+    if (gs.length >= 3) { const r = q.kind === 'node' ? rec(q.vid, q.id) : null, el = r && /^games\/arcade\/(\w+)$/.exec(q.id); return {k: 'games', gs, el: el ? el[1] : null, at: q}; }
+  }
+  return null;
+}
+function nameOfV(v) { const r = rec('fleet', 'V:' + v); return r ? r.n : v; }
+function nameOfG(g) { const r = rec('games', 'G:' + g); return r ? r.n : g; }
+let lastDock = '';
+function dock() {
+  const b = benchFor(S.sel || S.anchor), el = $('#dock');
+  const key = b ? b.k + (b.v || b.g || b.el || '') + (b.vs || b.gs || []).length : '';
+  if (key === lastDock) return; lastDock = key;
+  if (!b) { el.innerHTML = ''; return; }
+  let h = '';
+  if (b.k === 'vessel') h = `<button data-wb="${esc(b.v)}" title="Read and edit the ${esc(nameOfV(b.v))}'s abilities element by element; propose, plan or enact a rework">✎ ${esc(nameOfV(b.v))}'s ability matrix</button>`;
+  else if (b.k === 'game') h = `<button data-wb="game/${esc(b.g)}" title="Its rules, the ability it teaches, and what sets it apart from the other games of its element">▶ ${esc(nameOfG(b.g))}: what sets it apart</button>`;
+  else if (b.k === 'vessels') h = `<button data-wb="" title="Every vessel's ability matrix, editable">✎ Vessel workbench · ${b.vs.length} vessels</button>`;
+  else h = `<button data-wb="games/${esc(b.el || 'all')}" title="Every game here in one table: vessel, pitch, the ability it teaches, players, scoring">▶ Compare ${b.el ? esc(b.el) + ' ' : 'these '}games · ${b.gs.length}</button>`;
+  el.innerHTML = h; el.querySelectorAll('[data-wb]').forEach(x => x.onclick = () => openWorkbench(x.dataset.wb));
+}
+function benchHTML(p) {
+  // the card's workbench section: what you can open from here, and a vessel's matrix at a glance
+  const b = benchFor(p); if (!b || b.at !== p) return '';
+  if (b.k === 'vessel') {
+    const kids = ((rec('fleet', 'V:' + b.v) || {}).c || []).filter(id => id.startsWith('A:')).map(id => [id.split('/')[1], rec('fleet', id)]).filter(x => x[1]);
+    kids.sort((x, y) => EL_ORDER.indexOf(x[0]) - EL_ORDER.indexOf(y[0]));
+    const gamesOf = r => { const f = (r.f || []).find(x => x[0] === 'Its games'); return f && f[1] ? String(f[1]).split(/,\s*/) : []; };
+    const gid = n => { const hit = Object.entries((A.views.games && A.views.games.recs) || {}).find(([id, r]) => id.startsWith('G:') && r.n.replace(/[^a-z0-9]/gi, '').toLowerCase() === n.replace(/[^a-z0-9]/gi, '').toLowerCase()); return hit ? hit[0].slice(2) : n.replace(/[^A-Za-z0-9]/g, ''); };
+    return `<h2>Workbench</h2><p><button class="chip go wb" data-wb="${esc(b.v)}" style="background:var(--cta);color:#00041F;border-color:var(--cta);font-weight:700">✎ Edit the ${esc(nameOfV(b.v))}'s ability matrix ↗</button></p>` +
+      (kids.length ? `<table class="mx">${kids.map(([el, r]) => `<tr><td style="color:${EL_COLOR_MAP[el] || 'inherit'}">${esc(el)}</td><td><b>${esc(r.n)}</b> <span class="muted">${esc(r.d || '')}</span><div>${gamesOf(r).map(n => `<button class="chip go" data-wb="game/${esc(gid(n))}">▶ ${esc(n)}</button>`).join('')}</div></td></tr>`).join('')}</table>` : '') +
+      `<p class="muted">Propose, plan or enact a change; enacting sends the prompts that rebuild the vessel. Open a game for its rules and what sets it apart.</p>`;
+  }
+  if (b.k === 'game') return `<h2>Workbench</h2><p><button class="chip go wb" data-wb="game/${esc(b.g)}" style="background:var(--cta);color:#00041F;border-color:var(--cta);font-weight:700">▶ ${esc(nameOfG(b.g))}: the ability it teaches and what sets it apart ↗</button></p>`;
+  if (b.k === 'vessels') return `<h2>Workbench</h2><p class="muted">Open any vessel's ability matrix to read or rework it.</p><div class="wbgrid">${b.vs.map(v => `<button class="chip go" data-wb="${esc(v)}">✎ ${esc(nameOfV(v))}</button>`).join('')}</div>`;
+  return `<h2>Workbench</h2><p><button class="chip go wb" data-wb="games/${esc(b.el || 'all')}" style="background:var(--cta);color:#00041F;border-color:var(--cta);font-weight:700">▶ Compare ${b.el ? esc(b.el) + ' ' : 'these '}games side by side ↗</button></p><div class="wbgrid">${b.gs.map(g => `<button class="chip go" data-wb="game/${esc(g)}">▶ ${esc(nameOfG(g))}</button>`).join('')}</div>`;
+}
+const EL_COLOR_MAP = {Time: '#58b4f0', Charge: '#f7c948', Mass: '#e8452c', Space: '#a978f2', Omni: '#9aa7b8'};
 function openClassic() { const c = $('#classic'); const f = c.querySelector('iframe'); f.title = 'Classic loop map'; if (!/loops\.html$/.test(f.src)) f.src = 'loops.html'; c.style.display = 'block'; }
 $('#classicClose').onclick = () => { $('#classic').style.display = 'none'; };
 function aboutHTML() {

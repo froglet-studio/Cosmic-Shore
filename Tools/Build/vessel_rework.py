@@ -322,8 +322,22 @@ def page_data(model: dict, repo: Path = REPO) -> dict:
                                    "els": sorted({s[0] for s in c.get("chain", []) if s[0]}),
                                    "in": c.get("in", "npx")} for c in v.get("combos", [])],
                        "reworks": v.get("reworks", [])}
+    games, game_of = {}, {}
+    try:  # the game cards each element's games open (Tools/Build/game_cards.py); the matrix works without them
+        import game_cards
+        cs = game_cards.cards(repo)
+        for c in game_cards.unique(cs):
+            games[c["asset"]] = c
+        for name, v in fleet.items():
+            for el, row in v["now"].items():
+                for g in row["games"]:
+                    c = cs.get(game_cards.key(g))
+                    if c:
+                        game_of[g] = c["asset"]
+    except Exception as e:  # noqa: BLE001
+        print(f"vessels.html: no game cards ({e})", file=sys.stderr)
     return {"spec": sp, "fleet": fleet, "order": model["fleetOrder"], "archetypes": sorted(model["archetypes"]),
-            "built": _today()}
+            "games": games, "gameOf": game_of, "built": _today()}
 
 
 def render_page(model: dict, repo: Path = REPO) -> str:
