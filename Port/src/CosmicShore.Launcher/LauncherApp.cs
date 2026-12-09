@@ -26,7 +26,7 @@ namespace CosmicShore.Launcher
     {
         enum Page { Play, Build, Project, Chat, Options, Console, Tracks, Board, Git, Editor, Time, Studios }
 
-        public sealed record Args(string? Screenshot, int Frames, string? Page, bool Offline, string? Auto = null, string? UpdatedFrom = null, int Tour = -1, string? ClonePathArg = null);
+        public sealed record Args(string? Screenshot, int Frames, string? Page, bool Offline, string? Auto = null, string? UpdatedFrom = null, int Tour = -1, string? ClonePathArg = null, string? Link = null);
 
         readonly Args _args;
         readonly LauncherSettings _s;
@@ -95,6 +95,11 @@ namespace CosmicShore.Launcher
             else if (pageArg is { Length: > 1 }) { _open.Clear(); _open.Add(pageArg[1].ToUpperInvariant()); } // --page options:claude
             if (LauncherSettings.FirstRun) DetectExistingClone();
             for (int i = 0; i < _stars.Length; i++) _stars[i] = NewStar(randomDepth: true);
+            // amoebius:// links (test scenes on the Froglet Atlas) open this launcher; only an installed Amoebius.exe
+            // registers itself, never a `dotnet run` host or a scripted docs run.
+            var exe = Environment.ProcessPath;
+            if (args.Screenshot == null && exe != null && Path.GetFileNameWithoutExtension(exe).Equals("Amoebius", StringComparison.OrdinalIgnoreCase))
+                Task.Run(() => TestSceneLink.Register(exe));
         }
 
         /// <summary>A tester who already has the repo should not download it a second time.</summary>
@@ -239,6 +244,12 @@ namespace CosmicShore.Launcher
                 switch (_args.Auto)
                 {
                     case "play": _jobs.Play(); break;
+                    case "link":
+                        // amoebius://play/MODE?i=&p=&seed=&scene= (TestSceneLink): PLAY with that arcade mode opened.
+                        var scene = TestSceneLink.Parse(_args.Link ?? "", out var why);
+                        if (scene == null) _jobs.Log.Add(LogKind.Error, "Test scene link refused: " + why);
+                        else { _jobs.Log.Add(LogKind.Info, "Test scene " + scene.Label + ": fly it, then sign it off on the atlas."); _jobs.Play(scene.PlayerArgs()); }
+                        break;
                     case "play-online": _jobs.Play(online: true); break;
                     case "update": _jobs.Update(); break;
                     case "android": _jobs.BuildPhone(ios: false); break;

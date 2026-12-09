@@ -1,0 +1,56 @@
+using CosmicShore.Launcher;
+using Xunit;
+
+namespace CosmicShore.Launcher.Tests
+{
+    /// <summary>amoebius:// test-scene links (the Froglet Atlas's Tests view): parsed strictly, never free text to the player.</summary>
+    public class TestSceneLinkTests
+    {
+        [Fact]
+        public void Parse_ModeIntensitySeatsSeedAndId_BecomeFixedPlayerFlags()
+        {
+            var s = TestSceneLink.Parse("amoebius://play/SkimRace?i=2&p=3&seed=-7&scene=SkimRace/I2", out var err);
+            Assert.NotNull(s);
+            Assert.Equal("", err);
+            Assert.Equal(new[] { "--arcade", "SkimRace", "--arcade-intensity", "2", "--arcade-players", "3", "--seed", "-7" }, s!.PlayerArgs());
+            Assert.Equal("SkimRace/I2", s.Id);
+        }
+
+        [Fact]
+        public void Parse_JustAMode_OpensItsCardWithItsDefaults()
+        {
+            var s = TestSceneLink.Parse("AMOEBIUS://play/Joust/", out _);
+            Assert.NotNull(s);
+            Assert.Equal(new[] { "--arcade", "Joust" }, s!.PlayerArgs());
+            Assert.Equal("Joust", s.Id);
+        }
+
+        [Theory]
+        [InlineData("https://play/SkimRace")]
+        [InlineData("amoebius://build/SkimRace")]
+        [InlineData("amoebius://play/Skim%20Race%20--headless")]
+        [InlineData("amoebius://play/SkimRace?i=9")]
+        [InlineData("amoebius://play/SkimRace?i=2;rm")]
+        [InlineData("amoebius://play/SkimRace?p=0")]
+        [InlineData("amoebius://play/SkimRace?seed=1e9")]
+        [InlineData("amoebius://play/SkimRace?scene=../../x")]
+        [InlineData("amoebius://play/SkimRace/extra")]
+        public void Parse_RefusesAnythingButTheFixedShape(string link)
+        {
+            Assert.Null(TestSceneLink.Parse(link, out var err));
+            Assert.NotEqual("", err);
+        }
+
+        [Fact]
+        public void Parse_IgnoresUnknownKeys_SoNewerLinksOpenOlderLaunchers()
+        {
+            var s = TestSceneLink.Parse("amoebius://play/Regatta?i=1&branch=claude/x&view=chase", out _);
+            Assert.NotNull(s);
+            Assert.Equal(new[] { "--arcade", "Regatta", "--arcade-intensity", "1" }, s!.PlayerArgs());
+        }
+
+        [Fact]
+        public void IsLink_OnlyOurScheme() =>
+            Assert.True(TestSceneLink.IsLink("amoebius://play/X") && !TestSceneLink.IsLink("--auto") && !TestSceneLink.IsLink(null));
+    }
+}
