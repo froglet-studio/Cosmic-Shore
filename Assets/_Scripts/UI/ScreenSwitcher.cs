@@ -131,6 +131,7 @@ namespace CosmicShore.UI
             // TYPE: gamepad B out of it lands back on Settings. Built in code beside the Quests window
             // (EnsureWhatsNewModal).
             WHATS_NEW = 22,
+            REWARDS = 23, // The reward cards popup, MENU_REDESIGN_B section 264 (ScreenSwitcher.Rewards.cs).
         }
 
         [System.Serializable]
@@ -725,6 +726,7 @@ namespace CosmicShore.UI
             EnsurePilotProfileModal();
             EnsureQuestsModal();
             EnsureWhatsNewModal();
+            EnsureRewardCardsModal();
             LayoutScreensToViewport();
             MarkDisabledNavLinks();
             UpdateHubButtonsVisibility();

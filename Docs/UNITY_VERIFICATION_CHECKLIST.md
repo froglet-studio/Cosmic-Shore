@@ -30632,3 +30632,17 @@ row, `SwarmFauna`, `SubstrateFauna`, `WormFauna`, Shockfront's card and toasts. 
 9. Phone tier (Low): the ring reads; the Profiler shows no per-frame GC from `StoatLatchExecutor.Update`.
 10. With the controls build (PR #2694): RT places the hole at the reticle and LT latches; LT while a hole is up collapses
     it without a fling and then lunges.
+## Reward cards popup, Frogma Rev 173 (2026-12-08, claude/project-thread-nuzw3s)
+
+Shombith approved Rev 173 (MENU_REDESIGN_B section 264.1) and asked for the build. Not run in Unity. Verified outside
+it only: `unity_refcompile` player and editor configs show no error in any changed file (both configs fail on this
+container's missing UGS packages in code this branch does not touch). Not run: the EditMode tests
+(`RewardRevealTests` is new), anything in the editor. Spec: `Docs/UI/specs/rev173-reward-cards.md`.
+- [ ] Menu_Main, Play Mode, menu at rest: FrogletTools > Interface > Preview Reward Cards opens the popup with four face-down cards (Common, Rare, Epic, Legendary), each taller than the last, header and "0 of 4 turned".
+- [ ] Turn turns the next card: Common flips (about half a second), Rare lifts with a sheen, Epic shakes, bursts twice and turns, Legendary rises with the others dimmed, rays and crest. Nothing keeps moving once a card rests.
+- [ ] Turn all turns the rest in order; the count reads "4 of 4 turned" and Turn / Turn all hide.
+- [ ] Continue closes the popup at any time (no Claim step); B also closes.
+- [ ] Pad: left/right walks the cards with a Cyan focus line, A turns the focused card, X turns all, down reaches the buttons.
+- [ ] Phone (390x844) and iPad: the row and the buttons fit inside the screen; words readable.
+- [ ] Run the tool twice before closing: the second deal waits and opens after Continue (stacked up to four cards per popup).
+- [ ] Opening during a guided step or with another window open: the popup waits until the menu is clear.

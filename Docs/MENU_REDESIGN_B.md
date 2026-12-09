@@ -11755,3 +11755,58 @@ with a +, "Open seat", "Invite a pilot"), no box round the party, no Invite butt
 fields are gone from `ArcadeLobbyList`), "You host · n seats open" left with Leave party right, one header line
 "Party 1 / 4 · 2 online", and no sea behind the drawer (`Sea_Window.mat`'s navy wash and waves were the blue). The seat
 role words are authored (`KitPartySlot`: "You · Host", "In your party"; they were C# literals).
+## 264. Rev 169 mockups: the reward popup, anywhere in the app shell, four ways (2026-12-08, C picked)
+
+**Asked** (Shombith, 2026-12-08): "Reward System, first up i need a reward system popup UI which can come at anytime in the
+app shell after a game, after a login or certain actions so create variations of this you can ask me questions about the
+rewards". His answers the same day: no real rewards are shown until he says so (the old reward code, `RewardData`,
+`RewardDialogueView`, the daily reward, will not be used); bigger reveals for higher rarity; several rewards stack into one
+popup; rewards are granted on close or Continue, no Claim step; no ad or spend step; one frame, different headers or
+animations per trigger.
+
+**On the canvas:** a new tab, **Rewards** (`rewards`), round "Rev 169 - The reward popup". Copies in
+`Docs/MenuRedesignB/board/R169*.dc.html`; generator `Docs/MenuRedesignB/rounds/r169_reward_popup.py <root> 169`.
+Every reward is a placeholder emblem, one per rarity (Common, Rare, Epic, Legendary), richer as the rarity rises.
+- **Compare**: one Epic reward in each option; the same frame with four headers (after a game, sign-in with a 7-day mark,
+  a quest with its line, an action with no header animation).
+- **A Halo (recommended)**: one reward at a time on a stage of light rings; the rings lit say the rarity; Epic and
+  Legendary throw a ring outward and arrive slower and bigger. Next, Show all, Continue. Recommended because it is the one
+  place a big reveal has the whole screen, and it reads the same with one reward or four.
+- **B Drawer**: every reward in a right-side drawer over Home, each row slides open. The quietest.
+- **C Cards**: dealt face down with the rarity on the back (taller cards for higher rarity), turned one by one or all.
+- **D Band**: a toast that can wait ("Later" leaves a Rewards mark on the hub), then a band across the screen with the
+  rewards sliding in, Legendary last and slowest.
+- **Notes**.
+
+**Differs from the build:** nothing is built; the game has no general reward popup (`RewardDialogueView` is an FTUE
+panel and is not to be reused). Rarity has no colour token, so every option tells it by pips, rings, emblem detail and the
+size of the reveal; a rarity colour would be a design-feedback question for the style guide.
+
+**Picked (Shombith, 2026-12-08): C.** "Lets do C and show me rewards in frogma for omni crystal reward, pilots or
+artifacts reward with different card variations of common rare epic and legendary with different reveal animations".
+
+### 264.1 Rev 173: reward cards for omni crystals, pilots and artifacts, four rarities, four reveals (2026-12-08, approved)
+
+**On the canvas:** the Rewards tab, round "Rev 173 - Reward cards, C picked". Generator
+`Docs/MenuRedesignB/rounds/r173_reward_cards.py <root> 173`; artifact icons uploaded from
+`Assets/_Graphics/Icons/Artifacts/` (Javelin, Hydra, Aftershock, Aegis).
+- **Omni**, **Pilot**, **Artifact**: C's screen dealing one card of each rarity, each kind under a different header
+  (after a game, after sign-in, after a quest). Turn, Turn all, Continue; "Deal again" replays.
+- **Sheet** (1920 x 2160): every card face up, kinds by rarities, each rarity's frame and reveal named.
+- **Notes**.
+
+The rarity ladder climbs the neutral blue ramp (no rarity colour token): Common plain edge; Rare a brighter edge, inner
+line, corner ticks; Epic a light edge, rings behind the art; Legendary the brightest edge, rays, a crest of four pips and
+a second frame. Higher rarity is a taller card. Reveals: Common Flip (0.6 s); Rare Lift and sheen (1.8 s); Epic Charge
+and burst (shake as the edge charges, fast turn, ring burst, edge traced, 2 s); Legendary Rise and crown (the others dim,
+it rises as rays turn in, slow turn, two bursts, the crest lights pip by pip, 3.3 s). Placeholders, not decisions: the
+amounts (1, 3, 5, 10 omni crystals) and which pilot or artifact sits at which rarity.
+
+**Approved (Shombith, 2026-12-08 22:03 UTC):** "approved".
+
+**Built (2026-12-08, branch `claude/project-thread-nuzw3s`):** the popup as `RewardCardsModal` (modal `REWARDS = 23`),
+built in code by `ScreenSwitcher.Rewards.cs` with the Voyage kit, words in `Assets/Resources/RewardCards.asset`, the four
+reveals as pure timelines in `RewardReveal.cs`, deals stacked up to four by `RewardCardsQueue`. No reward source is wired
+(no real rewards until Shombith names them); FrogletTools > Interface > Preview Reward Cards queues the preview deal in
+Play Mode. Spec: `Docs/UI/specs/rev173-reward-cards.md` (differs: kit gradient instead of the blue ramp, 10 px sliver,
+a squash turn in the overlay canvas). PR #2649. Not run in Unity yet.
