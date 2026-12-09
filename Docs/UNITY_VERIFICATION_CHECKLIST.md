@@ -30650,3 +30650,16 @@ changed files), `node Tools/UGS/CloudCode/titles.test.cjs` (7 passed), `author_t
    client as on the host.
 4. Two humans in a match: each sees the other's `NetTitleCard` filled (their banner), AI players empty.
 5. With `TitleReportGate.Enabled` still false nothing calls the `titles` endpoint (no Cloud Code warnings).
+
+## 🔴 Match intro title-card line-up (2026-12-09, branch claude/project-thread-si5cuu, builds on PR #2655)
+
+Frogma Rev 186 "Match intro" (Docs/MENU_REDESIGN_B.md 268.11). Checked offline only: `unity_refcompile` (0 errors in
+changed files; the 32 it reports are the packages this cloud session cannot fetch) and the layout's edit-mode tests
+were written, not run. No Unity compile or play ran.
+- [ ] Edit-mode tests `MatchIntroLineupTests` pass; the `Resources/MatchIntroLineup` asset loads with its fonts.
+- [ ] Regatta 3 v 3 (or any match with 2+ pilots, AI included): after the camera intro the captions go, the cards
+      rise one beat apart, Jade first, you first in your team, the line holds about 3.5 s, then fades as the camera
+      settles behind the vessel; Ready appears after.
+- [ ] Skip (button or A) during the camera intro or the line-up skips both.
+- [ ] AI pilots show the AI tag and their profile avatar; a remote human with a published card shows their banner.
+- [ ] A solo run (one pilot) shows no line-up. A 21:9 screen keeps the row centred.

@@ -996,10 +996,18 @@ namespace CosmicShore.UI
                 var p = players[i];
                 if (p == null) continue;
                 bool ai = p.IsInitializedAsAI;
-                if (ai || !p.TryGetTitleCard(out var card))
-                    card = TitleCardData.Plain(p.Name, p.Domain, p.Vessel?.VesselStatus?.VesselType ?? default);
+                bool you = !ai && p.IsLocalPilot;
+                TitleCardData card = default;
+                if (ai || !(p is Player networked && networked.TryGetTitleCard(out card)))
+                {
+                    card = TitleCardData.Plain(p.Name, p.Domain, p.Vessel?.VesselStatus?.VesselType ?? default, ai, you);
+                    card.AvatarId = p.AvatarId;
+                    if (ai) card.Avatar = ResolveAIAvatarSprite(p.Name);
+                }
+                // this match's team, and You / AI as this machine sees them (the legacy single-player spawn is not
+                // network-spawned, so IsLocalPilot, not the payload, says who is flying here)
                 card.Domain = p.Domain;
-                card.IsYou = !ai && p.IsLocalPilot;
+                card.IsYou = you;
                 card.IsAI = ai;
                 _lineupCards.Add(card);
             }
