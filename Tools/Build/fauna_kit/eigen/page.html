@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eigenfauna</title>
+<title>Eigenlifeforms</title>
 <meta name="claude:search" content="An interactive 3D explorer of eigenfauna: eigen body plans plus eigen-trunks and eigen-limbs that rebuild a game's shark and brittlestar surface for surface from a few dozen numbers, beside the real in-game meshes. Breed creatures, turn the dials, browse lawful newborns. Deep-sea night palette with glowing solid bodies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,15 +68,15 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 </head>
 <body>
 <header class="band"><div class="wrap">
-<h1>Eigenfauna, surface and all</h1>
-<p class="lede" id="lede">The shark and the brittlestar as the game draws them, rebuilt from eigenfauna: an eigen body plan places the trunk and every ring of limbs, then eigen-trunks and eigen-limbs lay the surface along each bone, lattice, fins and arm segments included.</p>
+<h1>Eigenlifeforms: every fauna and flora in one space</h1>
+<p class="lede" id="lede">Every creature and plant we have, in and out of the game, in all four element forms and every stage of growth, in one space. That covers the shark, the brittlestar, the worm in its full colony, the Manta and every species it led to, the murmuration flyers, the predator-prey pairs, the alpine cushion plants from seedling to full grown, and the reef lab's kelp and coral. A body plan places the bones, and surface fields laid along each bone give the skin. A single set of axes, the eigenlifeforms, runs from fish to fern.</p>
 <div class="top">
   <div><div class="tank" id="tank"><div class="tag" id="tag"></div><div class="key" id="key"></div></div>
   <p class="small" style="margin:8px 0 0">Drag to turn it. Solid: the eigen rebuild. Coral wire: the in-game mesh it was fitted to.</p></div>
   <div class="panel">
     <div class="grp"><div class="lab">Show</div><div class="seg" id="mode"></div></div>
-    <div class="grp" id="gPick"><div class="lab"><label for="pick">Creature</label></div><select id="pick"></select></div>
-    <div class="grp" id="gK"><div class="lab"><label for="kK">Eigen numbers per part</label><output id="kKo"></output></div><input type="range" id="kK" min="0" max="24" value="12"></div>
+    <div class="grp" id="gPick"><div class="lab"><label for="pick">Lifeform</label></div><select id="pick"></select></div>
+    <div class="grp" id="gK"><div class="lab"><label for="kK">Eigen numbers per part</label><output id="kKo"></output></div><input type="range" id="kK" min="0" max="40" value="24"></div>
     <div class="grp" id="gReal"><div class="lab">Draw</div><div class="seg" id="real"></div></div>
     <div class="grp" id="gBreed">
       <div class="lab"><label for="pa">First parent</label></div><select id="pa"></select>
@@ -90,24 +90,43 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 </div>
 </div></header>
 <hr>
+<section class="band"><div class="wrap">
+<h2>The map of every lifeform</h2>
+<p class="lede" id="mapLede"></p>
+<div class="row" style="margin-top:12px;align-items:end">
+  <div style="flex:1 1 220px"><div class="lab"><label for="ax">Across</label></div><select id="ax"></select></div>
+  <div style="flex:1 1 220px"><div class="lab"><label for="ay">Up</label></div><select id="ay"></select></div>
+  <div style="flex:2 1 320px"><div class="lab">Colour by</div><div class="seg" id="colby"></div></div>
+</div>
+<div style="position:relative;margin-top:12px"><canvas id="map" style="width:100%;height:min(70vh,620px);display:block;border:1px solid var(--line);background:#08101d;cursor:crosshair"></canvas><div class="tag" id="mapTip" style="top:auto;bottom:10px"></div></div>
+<div class="row small" id="legend" style="margin-top:8px;gap:14px"></div>
+</div></section>
+<hr>
+<section class="band"><div class="wrap">
+<h2>The eigenlifeforms, named</h2>
+<p class="lede">Each axis moves body plan, trunk and limbs together. The names are ours, read off what each axis does to the average lifeform and off which lifeforms sit at its two ends; the bars show the plain features it moves most.</p>
+<div id="axes" class="born" style="grid-template-columns:repeat(auto-fill,minmax(270px,1fr))"></div>
+</div></section>
+<hr>
 <section class="band"><div class="wrap two">
 <div>
 <h2>How many numbers it takes</h2>
-<p class="lede">Mean distance between the rebuilt surface and the in-game mesh, both ways, as a share of the creature's length. K numbers for the body plan, K for the trunk and K for each ring's limb.</p>
-<table id="tab" style="margin-top:14px"></table>
+<p class="lede">Mean distance between the rebuilt surface and the body it was fitted to, both ways, as a share of the body's length. For a shipped creature that body is its in-game mesh; for the rest it is the grown or voxel body. K numbers for the body plan, K for the trunk and K for each ring's limb. The medians are over a random 70 fauna and 70 flora.</p>
+<div style="overflow-x:auto;max-width:100%"><table id="tab" style="margin-top:14px"></table></div>
 <p class="small" id="tabNote"></p>
 </div>
 <div class="dirs">
 <h2>How it is built</h2>
 <p><b>Skeleton first.</b> A body plan holds the body's size, how far the trunk runs, and four rings of limbs. A ring is one limb path (eight points in 3D, turned so its farthest point lies on one side), how many copies sit round the travel axis or whether they are a mirrored pair, and the angle of the first copy. The shark's pectoral fins are a mirrored pair; the brittlestar's arms are five turned copies.</p>
 <p><b>Then the surface, laid along each bone.</b> The trunk carries a field in a box round the travel axis, 72 by 36 by 36 samples. Each limb carries a field in a box that follows its own centreline and turns with it, 40 by 20 by 20. A field holds the distance to the real mesh; the surface is where it crosses a level, set so each part keeps the bulk it had. Because a limb's field rides its bone, a fin means the same thing on any body and in any pose.</p>
-<p><b>Then PCA, three times.</b> Over every creature's plan, over every trunk field, and over every ring of every creature (250 limbs) for the eigen-limbs. The shipped shark and brittlestar count as eight grown creatures each, so the first eigenfauna span the fauna in the game rather than the 79 grown bodies alone.</p>
+<p><b>Plants in the same frame.</b> A plant has no travel axis, so its growth axis takes that place: the holdfast sits where a creature's heart sits, and the plant grows back along the axis a creature trails along. A plant has no limb bones, so its whole shape rides the trunk field. The same is true of the worm colony and the three creatures with no measured bones.</p>
+<p><b>Then PCA, four times.</b> One PCA each over every plan, every trunk field and every limb (the eigen-limbs). The fourth runs over every lifeform's three codes together, each block scaled to the same spread, and gives the eigenlifeforms: axes that move plan, trunk and limbs at once. A shipped species weighs 8 in all, shared among its forms. A species with a prefab in the game weighs 2 a form, and the rest weigh 1. That way the first axes span what players meet.</p>
 <article><h3>Honest limits</h3><p id="limits"></p></article>
 </div>
 </div></section>
 <hr>
 <section class="band"><div class="wrap">
-<h2>Twenty-four newborns, bred</h2>
+<h2>Newborn fauna, bred in the joint space</h2>
 <p class="lede">Two parents from one family (each other's nearest body plans) with their codes blended and nudged: plan, trunk and every limb. Each newborn's plan decodes to a spec that passes every celestial law, stays under the 5,072-vertex bar and stands at least 0.41 in outline from every grown creature and every newborn before it. It is drawn here on its lawful bones with its eigen surface. <span id="bornStat"></span></p>
 <div class="born" id="born"></div>
 </div></section>
@@ -216,10 +235,10 @@ function surfaceNet(F, sh, iso) {
 
 /* ---------- a body: bones + fields -> world meshes */
 function slotOf(x, s) { const o = 4 + s * NSL, d = {}; SK.forEach((k, i) => (d[k] = x[o + i])); d.canon = []; for (let i = 0; i < PTS; i++) d.canon.push([d['x' + i], d['y' + i], d['z' + i]]); return d; }
-function planBones(y) {
+function planBones(y, lab) {
   const x = y.slice(0, DIM), e = y.slice(DIM), L = Math.exp(x[0]), slots = [];
   for (let s = 0; s < SL; s++) {
-    const d = slotOf(x, s); if (d.present < 0.5 || d.count < 1.2) continue;
+    const d = slotOf(x, s); if (lab) [d.present, d.count, d.mirror] = lab[s]; if (d.present < 0.5 || d.count < 1.2) continue;
     const n = Math.max(2, Math.round(d.count)), mir = d.mirror > 0.5 && n === 2, th = Math.atan2(d.ps, d.pc) / n, canon = d.canon.map((q) => q.map((v) => v * L));
     const copies = mir ? (() => { const a = rotz(canon, th); return [{ P: a, sign: 1 }, { P: mirx(a), sign: -1 }]; })() : Array.from({ length: n }, (_, k) => ({ P: rotz(canon, th + 2 * Math.PI * k / n), sign: 1 }));
     slots.push({ s, n, mir, copies, box: [e[4 + 2 * s], e[5 + 2 * s]] });
@@ -302,16 +321,17 @@ tank.addEventListener('pointermove', (e) => { if (!view.drag) return; view.yaw =
 tank.addEventListener('pointerup', () => (view.drag = null));
 
 /* ---------- state and controls */
-const C = D.corpus, idxOf = (n) => C.findIndex((c) => c.name === n);
-const st = { mode: 'rebuild', pick: idxOf('Shark'), K: 12, real: 'both', pa: idxOf('Shark'), pb: idxOf('Brittlestar'), t: 0.5, nudge: null, born: 0,
-  dial: { plan: new Array(6).fill(0), trunk: new Array(4).fill(0), limb: new Array(4).fill(0) } };
-const MODES = { rebuild: 'Rebuild', breed: 'Breed two', dials: 'Turn the dials', born: 'A newborn' };
+const C = D.corpus, idxOf = (n) => C.findIndex((c) => c.name === n), JN = D.joint, AX = D.axes, NA = AX.length;
+const st = { mode: 'rebuild', pick: idxOf('Shark'), K: 24, real: 'both', pa: idxOf('Shark'), pb: idxOf('Brittlestar'), t: 0.5, nudge: null, born: 0,
+  walk: new Array(NA).fill(0), ax: 0, ay: 1, colby: 'family' };
+const MODES = { rebuild: 'Rebuild', walk: 'Walk the axes', breed: 'Breed two', born: 'A newborn' };
 $('mode').innerHTML = Object.entries(MODES).map(([k, v]) => '<button type="button" data-k="' + k + '">' + v + '</button>').join('');
 $('mode').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.mode = b.dataset.k; render(); } });
-const order = C.map((c, i) => i).sort((a, b) => (C[b].shipped - C[a].shipped) || C[a].name.localeCompare(C[b].name));
-const opts = order.map((i) => '<option value="' + i + '">' + C[i].name + (C[i].shipped ? ' (in the game)' : '') + '</option>').join('');
+const FAMS = D.families;
+const label = (c) => c.name + (c.in_game ? '' : ' · not in the game');
+const opts = FAMS.map((f) => '<optgroup label="' + f + '">' + C.map((c, i) => [c, i]).filter(([c]) => c.family === f).sort((a, b) => a[0].name.localeCompare(b[0].name)).map(([c, i]) => '<option value="' + i + '">' + label(c) + '</option>').join('') + '</optgroup>').join('');
 ['pick', 'pa', 'pb'].forEach((id) => { $(id).innerHTML = opts; });
-$('pick').addEventListener('change', (e) => { st.pick = +e.target.value; render(); });
+$('pick').addEventListener('change', (e) => { st.pick = +e.target.value; st.walk.fill(0); render(); });
 $('pa').addEventListener('change', (e) => { st.pa = +e.target.value; render(); });
 $('pb').addEventListener('change', (e) => { st.pb = +e.target.value; render(); });
 $('kK').addEventListener('input', (e) => { st.K = +e.target.value; render(); });
@@ -322,11 +342,22 @@ $('real').addEventListener('click', (e) => { const b = e.target.closest('button'
 const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
 $('mut').addEventListener('click', () => { st.nudge = Array.from({ length: 8 }, () => gauss() * 0.35); render(); });
 $('unmut').addEventListener('click', () => { st.nudge = null; render(); });
-const DG = [['plan', 'Body plan', 6, D.plan.var], ['trunk', 'Trunk', 4, TR.var], ['limb', 'Every limb', 4, LB.var]];
-$('gDials').innerHTML = '<div class="lab">Start from the creature above, then push its eigen numbers</div>' + DG.map(([g, label, n, v]) => '<div class="dhead">' + label + '</div>' + Array.from({ length: n }, (_, k) => '<div class="dial"><label for="d' + g + k + '">' + label.split(' ')[0] + ' ' + (k + 1) + ' <small class="small">' + (v[k] * 100).toFixed(0) + '%</small></label><input type="range" id="d' + g + k + '" min="-250" max="250" value="0"><output id="o' + g + k + '"></output></div>').join('')).join('') + '<div class="row" style="margin-top:8px"><button class="btn" id="dzero">Back to the creature</button></div>';
-DG.forEach(([g, , n]) => { for (let k = 0; k < n; k++) $('d' + g + k).addEventListener('input', (e) => { st.dial[g][k] = +e.target.value / 100; render(); }); });
-$('dzero').addEventListener('click', () => { DG.forEach(([g, , n]) => (st.dial[g] = new Array(n).fill(0))); render(); });
-
+const NW = Math.min(NA, 12);
+$('gDials').innerHTML = '<div class="lab">Start from the lifeform above, then walk it along the eigenlifeforms</div>' + AX.slice(0, NW).map((a, k) => '<div class="dial" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 3em"><label for="w' + k + '"><small class="small">' + (k + 1) + '</small> ' + a.name[0] + ' ↔ ' + a.name[1] + '</label><input type="range" id="w' + k + '" min="-300" max="300" value="0"><output id="ow' + k + '"></output></div>').join('') + '<div class="row" style="margin-top:8px"><button class="btn" id="wzero">Back to the lifeform</button><button class="btn" id="wrand">Somewhere new</button></div>';
+for (let k = 0; k < NW; k++) $('w' + k).addEventListener('input', (e) => { st.walk[k] = +e.target.value / 100; st.mode = 'walk'; render(); });
+$('wzero').addEventListener('click', () => { st.walk.fill(0); render(); });
+$('wrand').addEventListener('click', () => { st.walk = st.walk.map((_, k) => (k < NW ? gauss() * 0.9 : 0)); render(); });
+function walked(c) {   // the lifeform's own codes plus a step along the joint axes, split back into plan, trunk and limbs
+  const pc = c.plan.slice(), tc = c.trunk.slice(), lc = c.limbs.map((l) => (l ? l.slice() : new Array(JN.kl).fill(0)));
+  for (let k = 0; k < NW; k++) {
+    const z = st.walk[k]; if (!z) continue; const m = JN.modes[k], a = z * JN.sd[k];
+    for (let i = 0; i < JN.kp; i++) pc[i] += a * m[i] * JN.norm[0];
+    for (let i = 0; i < JN.kt; i++) tc[i] += a * m[JN.kp + i] * JN.norm[1];
+    for (let s = 0; s < SL; s++) for (let i = 0; i < JN.kl; i++) lc[s][i] += a * m[JN.kp + JN.kt + s * JN.kl + i] * JN.norm[2];
+  }
+  const lo = c.locc.map((o) => o || c.locc.find((x) => x) || 0.05);
+  return { pc, tc, lc, lo };
+}
 const mix = (a, b, t) => (a && b ? a.map((v, i) => (1 - t) * v + t * b[i]) : a || b);
 function bodyOf() {
   if (st.mode === 'born') {
@@ -345,25 +376,23 @@ function bodyOf() {
     return { bones: planBones(planY(pc, pc.length)), tcode: mix(A.trunk, B.trunk, t), lcodes: lc, tocc: (1 - t) * A.tocc + t * B.tocc, locc: lo, K: KMAX, name: A.name + ' × ' + B.name, real: null };
   }
   const c = C[st.pick];
-  if (st.mode === 'dials') {
-    const pc = c.plan.slice(), tc = c.trunk.slice(), lc = c.limbs.map((l) => (l ? l.slice() : l));
-    st.dial.plan.forEach((z, k) => (pc[k] += z * D.plan.sd[k]));
-    st.dial.trunk.forEach((z, k) => (tc[k] += z * TR.sd[k]));
-    lc.forEach((l) => l && st.dial.limb.forEach((z, k) => (l[k] += z * LB.sd[k])));
-    return { bones: planBones(planY(pc, pc.length)), tcode: tc, lcodes: lc, tocc: c.tocc, locc: c.locc, K: KMAX, name: c.name + ', dialled', real: null };
+  if (st.mode === 'walk') {
+    const w = walked(c);
+    return { bones: planBones(planY(w.pc, w.pc.length)), tcode: w.tc, lcodes: w.lc, tocc: c.tocc, locc: w.lo, K: KMAX, name: st.walk.some((z) => z) ? c.name + ', walked' : c.name, real: null };
   }
-  return { bones: planBones(planY(c.plan, st.K)), tcode: c.trunk, lcodes: c.limbs, tocc: c.tocc, locc: c.locc, K: st.K, name: c.name, real: realGeom(c.name) };
+  return { bones: planBones(planY(c.plan, st.K), c.lab), tcode: c.trunk, lcodes: c.limbs, tocc: c.tocc, locc: c.locc, K: st.K, name: c.name, real: realGeom(c.name) };
 }
 let pending = 0;
 function render() {
   document.querySelectorAll('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === st.mode));
-  $('gPick').style.display = st.mode === 'rebuild' || st.mode === 'dials' ? '' : 'none';
+  $('gPick').style.display = st.mode === 'rebuild' || st.mode === 'walk' ? '' : 'none';
   $('gK').style.display = st.mode === 'rebuild' ? '' : 'none';
   $('gBreed').style.display = st.mode === 'breed' ? '' : 'none';
-  $('gDials').style.display = st.mode === 'dials' ? '' : 'none';
+  $('gDials').style.display = st.mode === 'walk' ? '' : 'none';
   $('pick').value = st.pick; $('pa').value = st.pa; $('pb').value = st.pb; $('kK').value = st.K; $('bt').value = Math.round(st.t * 100);
   $('kKo').textContent = st.K + ' of ' + KMAX; $('bto').textContent = Math.round((1 - st.t) * 100) + ' : ' + Math.round(st.t * 100);
-  DG.forEach(([g, , n]) => { for (let k = 0; k < n; k++) { const z = st.dial[g][k]; $('d' + g + k).value = Math.round(z * 100); $('o' + g + k).textContent = (z >= 0 ? '+' : '') + z.toFixed(1); } });
+  for (let k = 0; k < NW; k++) { const z = st.walk[k]; $('w' + k).value = Math.round(z * 100); $('ow' + k).textContent = (z >= 0 ? '+' : '') + z.toFixed(1); }
+  drawMap();
   const B = bodyOf(), hasReal = !!B.real;
   $('gReal').style.display = st.mode === 'rebuild' ? '' : 'none';
   document.querySelectorAll('#real button').forEach((b) => { b.disabled = !hasReal && b.dataset.k !== 'rebuild'; b.setAttribute('aria-pressed', String((hasReal ? st.real : 'rebuild') === b.dataset.k)); });
@@ -381,13 +410,14 @@ function render() {
   if (st.mode === 'rebuild') {
     const c = C[st.pick], e = D.err.ship[c.name], nums = st.K * (2 + rings);
     big = nums + ' numbers';
-    note = st.K + ' for the plan, ' + st.K + ' for the trunk and ' + st.K + ' for each of its ' + rings + ' limb ring' + (rings === 1 ? '' : 's') + (st.K === 0 ? ' (at 0 it is the average creature)' : '') + '. ';
-    if (e) note += 'Surface error ' + (e[st.K] == null ? 'not measured' : e[st.K].toFixed(1) + '% of its length') + '; the first eigenfauna page’s stick limbs were ' + D.err.stick[c.name].toFixed(1) + '% off.';
-    else note += 'A grown body: its mesh is braids of spindles, so the rebuild is their envelope.';
+    note = st.K + ' for the plan, ' + st.K + ' for the trunk and ' + st.K + ' for each of its ' + rings + ' limb ring' + (rings === 1 ? '' : 's') + ', plus its labels: how many limbs in each ring and whether they are a mirrored pair' + (st.K === 0 ? ' (at 0 it is the average lifeform with those rings)' : '') + '. ';
+    if (e) note += 'Surface error against its game mesh ' + (e[st.K] == null ? 'not measured' : e[st.K].toFixed(1) + '% of its length') + ' (every sample kept: ' + D.err.full[c.name].toFixed(1) + '%).';
+    else note += C[st.pick].kind === 'flora' ? 'A plant: no bones, so the trunk field carries all of it, the growth axis as its spine.' : C[st.pick].plan_free ? 'No measured bones: the trunk field carries all of it.' : 'A grown body: its mesh is braids of spindles, so the rebuild is their envelope.';
   } else if (st.mode === 'breed') {
     big = 'Blend ' + Math.round(st.t * 100) + '%'; note = 'Plan, trunk and limb codes walked between the two parents' + (st.nudge ? ', then nudged along the first eight plan eigenfauna' : '') + '. Not judged by the laws here; the newborns below were.';
-  } else if (st.mode === 'dials') {
-    big = 'Dialled'; note = 'Each dial moves one eigen direction, in standard deviations of the corpus. The percentage is the share of the variety it holds.';
+  } else if (st.mode === 'walk') {
+    const c = C[st.pick]; big = st.walk.some((z) => z) ? 'Walked' : c.name;
+    note = 'Each dial steps along one eigenlifeform, in standard deviations of all ' + C.length + ' lifeforms, from where the ' + c.name + ' sits. Off the map, a body is the space\u2019s guess, not judged by any law.';
   } else {
     const b = D.born[st.born]; big = b.name; note = 'Bred from the ' + b.parents[0] + ' and the ' + b.parents[1] + ' (' + Math.round(b.t * 100) + '% of the way), nudged. Lawful: every celestial law, ' + b.verts.toLocaleString() + ' mesh vertices, outline ' + b.dist.toFixed(2) + ' from the ' + b.near + '. Symmetry ' + b.sym + '.';
   }
@@ -395,13 +425,59 @@ function render() {
 }
 
 /* ---------- table, newborns, limits */
-const E = D.err, ships = Object.keys(E.ship), rowsK = [0, 2, 4, 6, 8, 12, 16, 20, 24];
-$('tab').innerHTML = '<tr><th>K per part</th>' + ships.map((n) => '<th>' + n + '</th>').join('') + '<th>All 81, median</th></tr>' +
-  rowsK.map((k) => '<tr' + (k === 12 ? ' class="hi"' : '') + '><td>' + k + '</td>' + ships.map((n) => '<td>' + (E.ship[n][k] == null ? '–' : E.ship[n][k].toFixed(1) + '%') + '</td>').join('') + '<td>' + (E.median[k] != null ? E.median[k].toFixed(1) + '%' : '') + '</td></tr>').join('') +
-  '<tr><td>Every sample kept</td>' + ships.map((n) => '<td>' + E.full[n].toFixed(1) + '%</td>').join('') + '<td></td></tr>' +
-  '<tr><td>First page: stick limbs</td>' + ships.map((n) => '<td>' + E.stick[n].toFixed(1) + '%</td>').join('') + '<td></td></tr>';
-$('tabNote').textContent = '"Every sample kept" is the floor this representation can reach: the fields themselves, not their eigen codes. The shipped creatures weigh ' + E.shipped_weight + ' times a grown one in the fit; grown creatures sit near the median.';
-$('limits').textContent = 'The in-game shark and brittlestar are in the fit, so rebuilding them is recall, not prediction: a shark held out would come back as its nearest neighbours. Surfaces are distance fields at a fixed resolution, so the thinnest struts of the shark’s lattice come back a little thicker than they are. The copies of a ring share one limb field, so the shark’s two jaws (one ring) are read in the trunk. Newborn surfaces are drawn here; the game would build their specs as grown spindles until a mesh is baked from the fields. Clawfish, quadfish, tadpole and worm are meshes with no measured bones, so they are not in yet.';
+const E = D.err, ships = Object.keys(E.ship), rowsK = [0, 2, 4, 8, 12, 16, 24, 32, 40];
+$('tab').innerHTML = '<tr><th>K per part</th>' + ships.map((n) => '<th>' + n + '</th>').join('') + Object.keys(E.median).map((k) => '<th>' + k + ', median</th>').join('') + '</tr>' +
+  rowsK.map((k) => '<tr' + (k === 24 ? ' class="hi"' : '') + '><td>' + k + '</td>' + ships.map((n) => '<td>' + (E.ship[n][k] == null ? '–' : E.ship[n][k].toFixed(1) + '%') + '</td>').join('') + Object.values(E.median).map((m) => '<td>' + (m[k] != null ? m[k].toFixed(1) + '%' : '') + '</td>').join('') + '</tr>').join('') +
+  '<tr><td>Every sample kept</td>' + ships.map((n) => '<td>' + E.full[n].toFixed(1) + '%</td>').join('') + Object.keys(E.median).map(() => '<td></td>').join('') + '</tr>';
+$('tabNote').textContent = '"Every sample kept" is the floor this representation can reach: the fields themselves, not their eigen codes. In the fit a shipped species weighs ' + E.shipped_weight + ' in all, shared among its forms; a species with a prefab in the game 2 a form; the rest 1.';
+$('limits').textContent = D.limits;
+$('mapLede').textContent = 'All ' + C.length + ' lifeforms on two eigenlifeforms of your choosing. Click a point to put it in the tank. ' + D.joint_note;
+/* the map */
+const FCOL = ['#5fe3ff', '#3ff0b4', '#b48cff', '#ffd36b', '#ff8a7a', '#8fb6ff', '#9cf59a', '#f0a8ff', '#e6eef7', '#ffb35f'];
+const ECOL = { Time: '#5fe3ff', Charge: '#ffd36b', Mass: '#ff8a7a', Space: '#b48cff', null: '#9cf59a' };
+const axOpts = AX.map((a, k) => '<option value="' + k + '">' + (k + 1) + '. ' + a.name[0] + ' ↔ ' + a.name[1] + '</option>').join('');
+$('ax').innerHTML = axOpts; $('ay').innerHTML = axOpts; $('ax').value = 0; $('ay').value = 1;
+$('ax').addEventListener('change', (e) => { st.ax = +e.target.value; drawMap(); });
+$('ay').addEventListener('change', (e) => { st.ay = +e.target.value; drawMap(); });
+const COLBY = { family: 'Family', element: 'Element', kind: 'Fauna or flora', stage: 'Growth' };
+$('colby').innerHTML = Object.entries(COLBY).map(([k, v]) => '<button type="button" data-k="' + k + '">' + v + '</button>').join('');
+$('colby').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.colby = b.dataset.k; drawMap(); } });
+function colOf(c) {
+  if (st.colby === 'family') return FCOL[FAMS.indexOf(c.family) % FCOL.length];
+  if (st.colby === 'element') return ECOL[c.element] || ECOL.null;
+  if (st.colby === 'kind') return c.kind === 'flora' ? '#9cf59a' : '#5fe3ff';
+  return c.stage == null ? '#3a4a60' : ['#2f6b4f', '#46a070', '#6fd49a', '#b6ffd0'][Math.round(c.stage * 4) - 1];
+}
+let mapPts = [];
+function drawMap() {
+  const cv = $('map'), r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); if (!r.width) return;
+  cv.width = r.width * dpr; cv.height = r.height * dpr; const g = cv.getContext('2d');
+  g.fillStyle = '#08101d'; g.fillRect(0, 0, cv.width, cv.height);
+  const xs = C.map((c) => c.j[st.ax]), ys = C.map((c) => c.j[st.ay]);
+  const pad = 30 * dpr, x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const X = (v) => pad + (v - x0) / (x1 - x0 || 1) * (cv.width - 2 * pad), Y = (v) => cv.height - pad - (v - y0) / (y1 - y0 || 1) * (cv.height - 2 * pad);
+  g.strokeStyle = '#1d2a3d'; g.lineWidth = dpr; g.beginPath(); g.moveTo(X(0), pad / 2); g.lineTo(X(0), cv.height - pad / 2); g.moveTo(pad / 2, Y(0)); g.lineTo(cv.width - pad / 2, Y(0)); g.stroke();
+  g.fillStyle = '#93a3b8'; g.font = (12 * dpr) + 'px Literata, Georgia, serif';
+  const A = AX[st.ax], B = AX[st.ay];
+  g.textAlign = 'left'; g.fillText('← ' + A.name[0], pad, cv.height - 8 * dpr); g.textAlign = 'right'; g.fillText(A.name[1] + ' →', cv.width - pad, cv.height - 8 * dpr);
+  g.save(); g.translate(14 * dpr, cv.height / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillText('← ' + B.name[0] + '    ' + B.name[1] + ' →', 0, 0); g.restore();
+  mapPts = C.map((c, i) => [X(xs[i]), Y(ys[i]), i]);
+  mapPts.forEach(([x, y, i]) => { const c = C[i]; g.globalAlpha = c.in_game ? 0.95 : 0.6; g.fillStyle = colOf(c); g.beginPath(); g.arc(x, y, (c.shipped ? 5 : c.in_game ? 3.2 : 2.6) * dpr, 0, 7); g.fill(); });
+  g.globalAlpha = 1;
+  const cur = st.mode === 'breed' ? [st.pa, st.pb] : [st.pick];
+  cur.forEach((i) => { const p = mapPts[i]; g.strokeStyle = '#ffffff'; g.lineWidth = 2 * dpr; g.beginPath(); g.arc(p[0], p[1], 9 * dpr, 0, 7); g.stroke(); });
+  const L = st.colby === 'family' ? FAMS.map((f, i) => [f, FCOL[i % FCOL.length]]) : st.colby === 'element' ? ['Time', 'Charge', 'Mass', 'Space'].map((e) => [e, ECOL[e]]).concat([['no element forms (reef)', ECOL.null]]) : st.colby === 'kind' ? [['fauna', '#5fe3ff'], ['flora', '#9cf59a']] : [['25%', '#2f6b4f'], ['50%', '#46a070'], ['75%', '#6fd49a'], ['fully grown', '#b6ffd0'], ['fauna (no stages)', '#3a4a60']];
+  $('legend').innerHTML = L.map(([n, c]) => '<span><i style="display:inline-block;width:10px;height:10px;background:' + c + ';margin-right:6px"></i>' + n + '</span>').join('') + '<span>larger dots: in the game</span>';
+  document.querySelectorAll('#colby button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === st.colby)));
+}
+function nearestPt(e) { const cv = $('map'), r = cv.getBoundingClientRect(), dpr = cv.width / r.width, x = (e.clientX - r.left) * dpr, y = (e.clientY - r.top) * dpr; let b = null, bd = 1e9; mapPts.forEach((p) => { const d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; b = p; } }); return bd < 14 * dpr ? b : null; }
+$('map').addEventListener('mousemove', (e) => { const p = nearestPt(e); $('mapTip').textContent = p ? C[p[2]].name + ' · ' + C[p[2]].family : ''; });
+$('map').addEventListener('click', (e) => { const p = nearestPt(e); if (!p) return; st.pick = p[2]; st.walk.fill(0); if (st.mode !== 'walk') st.mode = 'rebuild'; render(); tank.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+new ResizeObserver(() => drawMap()).observe($('map'));
+/* the axis cards */
+$('axes').innerHTML = AX.slice(0, 16).map((a, k) => '<article class="card" style="cursor:default"><h3>' + (k + 1) + '. ' + a.name[0] + ' ↔ ' + a.name[1] + '</h3><small>' + (a.var * 100).toFixed(1) + '% of the variety</small>' +
+  '<div style="margin:8px 0">' + a.cor.slice(0, 4).map(([r, n]) => '<div class="small" style="display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:8px;align-items:center"><span>' + n + '</span><span style="height:8px;background:linear-gradient(90deg,' + (r < 0 ? '#ff8a7a' : '#5fe3ff') + ' ' + Math.round(Math.abs(r) * 100) + '%,#1d2a3d 0)"></span></div>').join('') + '</div>' +
+  '<p class="small" style="margin:0">Low end: ' + a.lo.slice(0, 3).join(', ') + '.<br>High end: ' + a.hi.slice(0, 3).join(', ') + '.</p></article>').join('');
 $('bornStat').textContent = 'It took ' + D.born_tries + ' pairings: ' + Object.entries(D.why_not).map(([k, v]) => v + ' turned away by the ' + (k === 'outline' ? 'outline bar' : k === 'mesh' ? 'mesh bar' : k)).join(', ') + '.';
 $('born').innerHTML = D.born.map((b, i) => '<button type="button" class="card" data-i="' + i + '"><canvas id="bc' + i + '" width="240" height="240"></canvas><h3>' + b.name + '</h3><small>' + b.parents[0] + ' × ' + b.parents[1] + '</small></button>').join('');
 $('born').addEventListener('click', (e) => { const b = e.target.closest('.card'); if (!b) return; st.mode = 'born'; st.born = +b.dataset.i; render(); tank.scrollIntoView({ behavior: 'smooth', block: 'center' }); });

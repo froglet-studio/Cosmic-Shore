@@ -281,8 +281,11 @@ def limb_local(idx, box, L):
 def fields(spec, shipped):
     """Everything one creature contributes: plan, trunk box + field, and per kept ring its box + field (copies averaged)."""
     P = parts(spec, shipped)
-    if P is None:
-        return None
+    return None if P is None else fields_from_parts(P)
+
+
+def fields_from_parts(P):
+    """fields() for parts already read: {"L", "rings" (plan rings, copies with R), "trunk": [(v, t)], "limb": {(s, k): [(v, t)]}}."""
     L = P["L"]
     tv, tt = soup(P["trunk"])
     tbox = trunk_box(tv, L)
@@ -319,7 +322,7 @@ def fields(spec, shipped):
             acc.append(splat(limb_index(to_local(pts, fr, sign), box, L), GL))
         rings.append({"box": box, "field": np.mean(acc, 0), "bare": False})
     allv = soup([(v, t) for v, t in P["trunk"]] + [x for pcs in P["limb"].values() for x in pcs])
-    return {"plan": P["plan"], "L": L, "tbox": tbox, "tfield": TF, "rings": rings, "mesh": allv, "dropped": P["dropped"]}
+    return {"plan": P.get("plan"), "L": L, "tbox": tbox, "tfield": TF, "rings": rings, "mesh": allv, "dropped": P.get("dropped", 0)}
 
 
 # ---------------------------------------------------------------- surface nets
