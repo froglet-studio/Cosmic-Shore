@@ -140,6 +140,10 @@ Amoebius's own FBX importer passes the same check.
   matched a same-frame recount of the books on every sample. Those proportions are this camera's; Amoebius's
   milliseconds are .NET's, so the frame-time win needs a Unity capture.
 
+- **On-device A/B (2026-12-09).** `spindlelod near | on` in the HUD console holds every limb near or hands them back,
+  in place, so `freeze on` then `ab "spindlelod near" "spindlelod on" 20 6` measures the LOD on the reference phone
+  (Galaxy Z Fold 8) in one grown world. Steps: `Docs/perf/PHONE_BENCH.md` §3.
+
 ## 5. What is not verified
 
 - **No Unity editor has opened the branch.** The two graphs are JSON generated from SpindleGraph (validated

@@ -259,6 +259,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             RegisterCommand(DiagCommand, HandleDiagCommand);
             RegisterCommand(RenderersCommand, HandleRenderersCommand);
             RegisterCommand(FreezeCommand, EcologyFreezeSwitch.Handle);
+            RegisterCommand(SpindleLodBenchSwitch.CommandName, SpindleLodBenchSwitch.Handle);
             RegisterCommand(ABComparison.CommandName, HandleABCommand);
             RegisterCommand(ProfilerCapture.CommandName, HandleProfCommand);
             RegisterCommand(CellStateReport.CommandName, CellStateReport.Handle);
@@ -274,6 +275,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             UnregisterCommand(DiagCommand);
             UnregisterCommand(RenderersCommand);
             UnregisterCommand(FreezeCommand);
+            UnregisterCommand(SpindleLodBenchSwitch.CommandName);
             UnregisterCommand(ABComparison.CommandName);
             UnregisterCommand(ProfilerCapture.CommandName);
             UnregisterCommand(CellStateReport.CommandName);
@@ -289,6 +291,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             _abAcc = null;
             RendererHideSwitch.ShowIfHidden();
             EcologyFreezeSwitch.ReleaseIfFrozen();
+            SpindleLodBenchSwitch.ReleaseIfHeld();
             DisposeRecorders();
             _markerRecorder.Dispose();
             _splitRecorder.Dispose();
