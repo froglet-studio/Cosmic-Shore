@@ -1787,9 +1787,9 @@ def self_test() -> int:
           f[os.path.relpath(CLASS_LISTS[0], ROOT)].replace(class_list_entry(), "")))
     fires("Squirrel model back", lambda f: f.__setitem__(rel, f[rel] + "--- !u!1001 &8410834229753696920\nPrefabInstance:\n"))
     fires("Squirrel camera back", lambda f: f.__setitem__(rel, f[rel].replace(CAMERA_SETTINGS, SQUIRREL_CAMERA, 1)))
-    fires("the dipole bound again", lambda f: f.__setitem__(rel, f[rel].replace(f"    - {{fileID: 11400000, guid: {SLING_LEFT}, type: 2}}\n",
+    fires("the dipole bound again", lambda f: f.__setitem__(rel, f[rel].replace(f"    - {{fileID: 11400000, guid: {SLING_RIGHT}, type: 2}}\n",
                                                                                    f"    - {{fileID: 11400000, guid: {DIPOLE_LEFT}, type: 2}}\n"
-                                                                                   f"    - {{fileID: 11400000, guid: {SLING_LEFT}, type: 2}}\n", 1)))
+                                                                                   f"    - {{fileID: 11400000, guid: {SLING_RIGHT}, type: 2}}\n", 1)))
     fires("the retired dipole executor back", lambda f: f.__setitem__(rel, f[rel] + f"--- !u!114 &{RETIRED_DIPOLE_EXECUTOR_ID}\n"))
     fires("Time 5 Foresight back", lambda f: f.__setitem__(os.path.relpath(MAP, ROOT), f[os.path.relpath(MAP, ROOT)].replace(
         "    UpgradeLabel: Chain\n", "    UpgradeLabel: Foresight\n", 1)))
