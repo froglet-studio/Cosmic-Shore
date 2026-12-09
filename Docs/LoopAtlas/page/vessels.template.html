@@ -121,8 +121,10 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&am
 const EL_COLOR = {Time: '#58b4f0', Charge: '#f7c948', Mass: '#e8452c', Space: '#a978f2', Omni: '#9aa7b8'};
 const SP = D.spec, FIELDS = SP.fields.map(f => ({id: f[0], label: f[1], help: f[2]})), ELS = SP.elements;
 const FLABEL = Object.fromEntries(FIELDS.map(f => [f.id, f.label]));
+const GFIELDS = (SP.game_fields || []).map(f => ({id: f[0], label: f[1], help: f[2]})), GLABEL = Object.fromEntries(GFIELDS.map(f => [f.id, f.label]));
+const GAME = 'game:', gameKeys = ch => Object.keys(ch || {}).filter(k => k.startsWith(GAME));
 const STAGE_WORD = {proposed: 'Proposed', planned: 'Planned', building: 'Enacted · building', done: 'Built', dropped: 'Dropped', map: 'Proposed on the map'};
-const S = {v: null, game: null, compare: null, nav: 'vessels', layer: 'now', edit: false, draft: {}, title: '', why: ''};
+const S = {v: null, game: null, compare: null, gedit: false, nav: 'vessels', layer: 'now', edit: false, draft: {}, title: '', why: ''};
 const N = {db: null, me: null, names: {}, req: [], dec: {}, app: {}};
 
 // ---------------------------------------------------------------- the reworks a vessel has: the model's and the map's
@@ -155,13 +157,14 @@ function layerValue(v, el, f, layer) {
 // ---------------------------------------------------------------- prompts (the same text as Tools/Build/vessel_rework.py)
 function prompts(v, r) {
   const F = D.fleet[v], els = ELS.filter(e => r.changes[e] && Object.keys(r.changes[e]).length);
-  const touched = new Set(els.flatMap(e => Object.keys(r.changes[e])));
+  const touched = new Set(Object.values(r.changes).flatMap(o => Object.keys(o))), games = gameKeys(r.changes).map(k => k.slice(GAME.length)).sort();
   const combos = F.combos.filter(c => els.includes(c.genome) || c.els.some(e => els.includes(e))).map(c => c.name + (c.genome ? ` (${c.genome} gene)` : ''));
   const sources = [...new Set(els.map(e => (F.now[e] || {}).source).filter(Boolean))].sort();
   const lines = [];
   for (const e of els) for (const [f, val] of Object.entries(r.changes[e])) { const was = (F.now[e] || {})[f]; lines.push(`- ${e} / ${FLABEL[f] || f}: ${was ? '"' + was + '"' : '(nothing)'} -> "${val}"`); }
+  for (const a of games) { const now = cardNow(a); for (const [f, val] of Object.entries(r.changes[GAME + a])) { const was = now[f]; lines.push(`- Game ${now.name || a} / ${GLABEL[f] || f}: ${was ? '"' + was + '"' : '(nothing)'} -> "${val}"`); } }
   const vals = {label: F.label, vessel: v, id: r.id, title: r.title || '', why: r.why || '(not given)', by: r.by || '', changes: lines.join('\n'),
-    elements: els.join(', '), combos: combos.join('; ') || 'none', branch: (r.build && r.build.branch) || 'claude/re' + r.id.replace('rw-', 'work-'),
+    elements: els.join(', ') || 'no element', games: games.join(', ') || 'none', combos: combos.join('; ') || 'none', branch: (r.build && r.build.branch) || 'claude/re' + r.id.replace('rw-', 'work-'),
     state: {proposed: 'proposed, not yet decided', planned: 'planned', building: 'enacted', done: 'built', dropped: 'dropped'}[r.stage] || r.stage,
     sources: sources.join(', ') || "the vessel's ability docs"};
   const fill = t => t.replace(/\{(\w+)\}/g, (m, k) => k in vals ? String(vals[k]) : m).trim();
@@ -246,10 +249,54 @@ function renderGame() {
   const steps = Object.entries(c.loop || {}).sort();
   if (steps.length) h += `<h2>Where it stands in the elemental loop</h2><div class="steps">${steps.map(([n, x]) => `<span class="${esc(x.state)}" title="${esc(x.evidence)}">${n} ${esc(x.step)}: ${esc(x.state)}${x.date ? ' · ' + esc(x.date) : ''}</span>`).join('')}</div>`;
   if (peers.length) h += `<h2>Every ${esc(el)} game in the ${esc(c.where)}, side by side</h2>` + peerTable([c].concat(peers), c);
-  h += `<p class="small muted" style="margin-top:14px">Read from <code>${esc(c.path)}</code> (Tools/Build/game_cards.py). To change what a game does, propose it as a rework of its vessel’s matrix, or ask in a Claude session with /arcadegame.</p>`;
-  $('#body').innerHTML = h; $('#body').scrollTop = 0;
+  const owner = ownerOf(c);
+  h += owner ? gameEditHTML(c, owner) : `<h2>Change this game</h2><p class="muted small">It seats several vessels, so it has no single vessel’s rework to go through yet; ask in a Claude session with /arenagame.</p>`;
+  h += `<p class="small muted" style="margin-top:14px">Read from <code>${esc(c.path)}</code> (Tools/Build/game_cards.py).</p>`;
+  const keep = $('#body').scrollTop, same = renderGame.last === c.asset; renderGame.last = c.asset;
+  $('#body').innerHTML = h; $('#body').scrollTop = same ? keep : 0;
+  if (owner) wireGame(c, owner);
   $('#body').querySelectorAll('[data-v]').forEach(b => b.onclick = () => go(b.dataset.v));
   $('#body').querySelectorAll('[data-game]').forEach(b => b.onclick = () => openGame(b.dataset.game));
+}
+function cardNow(a) {
+  const c = (D.games || {})[a]; if (!c) return {};
+  const r = x => !x || x[0] == null ? '' : x[0] === x[1] || x[1] == null ? String(x[0]) : x[0] + '-' + x[1];
+  return {name: c.name, pitch: c.short, rules: c.desc, players: r(c.players), teams: r(c.teams), scoring: c.golf ? 'lowest' : 'highest', intensity: r(c.intensity)};
+}
+function ownerOf(c) { return c && c.hulls.length === 1 && D.fleet[c.hulls[0]] ? c.hulls[0] : null; }
+function gameLayer(v, a, f) {
+  // the card's value on the Proposed layer: Current, with the vessel's open reworks of this card laid over it
+  const now = cardNow(a)[f] || ''; let val = now, by = null;
+  for (const r of reworksOf(v)) { const ch = r.changes[GAME + a]; if (['proposed', 'planned', 'building'].includes(r.stage) && ch && ch[f] != null) { val = ch[f]; by = r; } }
+  return {val, by, was: by ? now : null};
+}
+function gameEditHTML(c, v) {
+  const key = GAME + c.asset, d = S.draft[key] || {};
+  let h = `<h2>Change this game</h2>`;
+  if (!S.gedit) {
+    const open = reworksOf(v).filter(r => r.changes[key]);
+    h += `<p class="muted small" style="margin:0 0 8px">A change to the card goes through the ${esc(D.fleet[v].label)}’s reworks: propose it, an editor plans or enacts it, and enacting sends the prompts that rebuild the game (/arcadegame).</p>
+      <div class="row" style="margin-bottom:10px"><button class="btn cta" id="gEdit">Edit the game card</button></div>` + open.map(r => reworkCard(v, r)).join('');
+    return h;
+  }
+  h += `<table class="matrix"><tbody>${GFIELDS.map(f => { const lv = gameLayer(v, c.asset, f.id), cur = d[f.id] != null ? d[f.id] : lv.val;
+    const input = f.id === 'scoring' ? `<select class="ginp ${d[f.id] != null ? 'on' : ''}" data-f="${f.id}">${['highest', 'lowest'].map(x => `<option ${x === cur ? 'selected' : ''}>${x}</option>`).join('')}</select>`
+      : `<textarea class="ginp ${d[f.id] != null ? 'on' : ''}" data-f="${f.id}" rows="${f.id === 'rules' ? 6 : 1}">${esc(cur)}</textarea>`;
+    return `<tr><th title="${esc(f.help)}">${esc(f.label)}</th><td>${input}${lv.by ? `<span class="src" style="--tone:var(--${lv.by.stage === 'proposed' ? 'prop' : 'plan'})">${esc(STAGE_WORD[lv.by.stage])}: ${esc(lv.by.title)}</span>` : ''}<span class="muted small">${esc(f.help)}</span></td></tr>`; }).join('')}</tbody></table>
+    <div class="row" style="margin-top:8px"><button class="btn" id="gStop">Stop editing</button></div>` + draftBar();
+  return h;
+}
+function wireGame(c, v) {
+  const b = $('#body'), key = GAME + c.asset;
+  const ge = $('#gEdit'); if (ge) ge.onclick = () => { S.gedit = true; renderGame(); };
+  const gs = $('#gStop'); if (gs) gs.onclick = () => { S.gedit = false; renderGame(); };
+  b.querySelectorAll('.ginp').forEach(inp => { const f = inp.dataset.f;
+    inp.addEventListener(inp.tagName === 'SELECT' ? 'change' : 'input', () => {
+      const base = gameLayer(v, c.asset, f).val, val = inp.value.trim(); S.draft[key] = S.draft[key] || {};
+      if (val === String(base).trim()) delete S.draft[key][f]; else S.draft[key][f] = val;
+      if (!Object.keys(S.draft[key]).length) delete S.draft[key];
+      inp.classList.toggle('on', !!(S.draft[key] && f in S.draft[key])); save(); refreshBar(); }); });
+  wire(v);
 }
 function peerTable(list, me) {
   let h = `<table class="peers"><thead><tr><th>Game</th><th>Vessel</th><th>The pitch</th><th>Ability it teaches</th><th>Press loop</th><th>Players · teams</th><th>Scoring</th></tr></thead><tbody>`;
@@ -270,7 +317,7 @@ function renderCompare() {
   $('#body').querySelectorAll('[data-cmp]').forEach(b => b.onclick = () => openCompare(b.dataset.cmp));
 }
 function openCompare(g) { S.compare = g; S.game = null; S.nav = 'games'; history.replaceState(null, '', '#games/' + encodeURIComponent(g)); renderCompare(); }
-function openGame(a) { if (!D.games || !D.games[a]) return; S.game = a; S.compare = null; history.replaceState(null, '', '#game/' + encodeURIComponent(a)); renderGame(); }
+function openGame(a) { if (!D.games || !D.games[a]) return; const ow = ownerOf(D.games[a]); if (ow && ow !== S.v) { S.v = ow; load(); } if (S.game !== a) S.gedit = !!(S.draft[GAME + a]); S.game = a; S.compare = null; history.replaceState(null, '', '#game/' + encodeURIComponent(a)); renderGame(); }
 function draftCount() { return Object.values(S.draft).reduce((a, o) => a + Object.keys(o).length, 0); }
 function render() {
   if (S.game) { renderGame(); return; }
@@ -300,25 +347,27 @@ function render() {
     h += '</tr>';
   }
   h += `<tr><th title="The arcade games that teach this ability. Open one for its rules and what sets it apart.">Its games</th>${els.map(e => `<td data-el="${e}">${(F.now[e].games || []).map(gameChip).join('') || '<span class="muted">—</span>'}</td>`).join('')}</tr></tbody></table>`;
-  if (S.edit) {
-    const n = draftCount(), canEdit = !!(N.me && N.me.canEdit), on = !!N.db;
-    h += `<div id="draftBar"><b>${n ? n + ' change' + (n > 1 ? 's' : '') : 'No changes yet'}</b> <span class="muted small">kept on this device until you send them</span>
-      <input class="t" id="dTitle" maxlength="80" placeholder="Name the rework (e.g. Bastion instead of Turret Stance)" value="${esc(S.title)}">
-      <textarea class="t" id="dWhy" rows="2" maxlength="2000" placeholder="Why: what the vessel lacks today, what the change gives the player">${esc(S.why)}</textarea>
-      <div class="row"><button class="btn" data-send="rework" ${n && on ? '' : 'disabled'}>Propose</button>
-      ${canEdit ? `<button class="btn" data-send="plan" ${n && on ? '' : 'disabled'}>Plan it</button><button class="btn cta" data-send="develop" ${n && on ? '' : 'disabled'}>Enact: start the rework</button>` : ''}
-      <button class="btn" id="copyDraft" ${n ? '' : 'disabled'}>Copy the prompts</button><button class="btn warn" id="clearDraft" ${n ? '' : 'disabled'}>Discard</button></div>
-      <p class="muted small" style="margin:8px 0 0">${on ? (canEdit ? 'Propose adds it to the Proposed layer. Plan decides it. Enact decides it and opens the build order: the steward writes it into the model and starts a draft build PR; Copy the prompts starts it now in your own session.' : 'Propose adds it to the Proposed layer; the model’s owner plans or enacts it.') : 'The atlas database is not reachable here (signed out or a saved copy), so you can only copy the prompts.'}</p></div>`;
-  }
+  if (S.edit) h += draftBar();
   h += `<h2>Reworks</h2>`;
   const rs = reworksOf(v).sort((a, b) => ['building', 'planned', 'proposed', 'done', 'dropped'].indexOf(a.stage) - ['building', 'planned', 'proposed', 'done', 'dropped'].indexOf(b.stage));
   h += rs.length ? rs.map(r => reworkCard(v, r)).join('') : `<p class="muted">No reworks yet. Edit the matrix to propose one.</p>`;
   $('#body').innerHTML = h;
   wire(v);
 }
+function draftBar() {
+  const n = draftCount(), canEdit = !!(N.me && N.me.canEdit), on = !!N.db;
+  return `<div id="draftBar"><b>${n ? n + ' change' + (n > 1 ? 's' : '') : 'No changes yet'}</b> <span class="muted small">kept on this device until you send them</span>
+      <input class="t" id="dTitle" maxlength="80" placeholder="Name the rework (e.g. Bastion instead of Turret Stance)" value="${esc(S.title)}">
+      <textarea class="t" id="dWhy" rows="2" maxlength="2000" placeholder="Why: what the vessel or game lacks today, what the change gives the player">${esc(S.why)}</textarea>
+      <div class="row"><button class="btn" data-send="rework" ${n && on ? '' : 'disabled'}>Propose</button>
+      ${canEdit ? `<button class="btn" data-send="plan" ${n && on ? '' : 'disabled'}>Plan it</button><button class="btn cta" data-send="develop" ${n && on ? '' : 'disabled'}>Enact: start the rework</button>` : ''}
+      <button class="btn" id="copyDraft" ${n ? '' : 'disabled'}>Copy the prompts</button><button class="btn warn" id="clearDraft" ${n ? '' : 'disabled'}>Discard</button></div>
+      <p class="muted small" style="margin:8px 0 0">${on ? (canEdit ? 'Propose adds it to the Proposed layer. Plan decides it. Enact decides it and opens the build order: the steward writes it into the model and starts a draft build PR; Copy the prompts starts it now in your own session.' : 'Propose adds it to the Proposed layer; the model’s owner plans or enacts it.') : 'The atlas database is not reachable here (signed out or a saved copy), so you can only copy the prompts.'}</p></div>`;
+}
 function reworkCard(v, r) {
   const canEdit = !!(N.me && N.me.canEdit), P = prompts(v, r), open = ['proposed', 'planned', 'building'].includes(r.stage);
-  const chg = ELS.filter(e => r.changes[e]).flatMap(e => Object.entries(r.changes[e]).map(([f, val]) => `<li><b>${esc(e)} · ${esc(FLABEL[f] || f)}</b>: ${esc(val)}</li>`)).join('');
+  const chg = ELS.filter(e => r.changes[e]).flatMap(e => Object.entries(r.changes[e]).map(([f, val]) => `<li><b>${esc(e)} · ${esc(FLABEL[f] || f)}</b>: ${esc(val)}</li>`)).join('')
+    + gameKeys(r.changes).flatMap(k => Object.entries(r.changes[k]).map(([f, val]) => `<li><b>${esc((cardNow(k.slice(GAME.length)).name) || k.slice(GAME.length))} · ${esc(GLABEL[f] || f)}</b>: ${esc(val)}</li>`)).join('');
   const where = r.src === 'map' ? (r.applied ? (r.applied.pr ? `in ${esc(r.applied.pr)}` : esc(r.applied.msg)) : 'goes into the model on the next steward run') : `in the model · ${esc(r.at || '')}`;
   let acts = '';
   if (open && N.db) {
@@ -342,7 +391,7 @@ function wire(v) {
   b.querySelectorAll('[data-game]').forEach(x => x.onclick = () => openGame(x.dataset.game));
   const se = $('#startEdit'); if (se) se.onclick = () => { S.edit = true; render(); };
   const st = $('#stopEdit'); if (st) st.onclick = () => { S.edit = false; render(); };
-  b.querySelectorAll('.matrix textarea, .matrix select').forEach(inp => {
+  b.querySelectorAll('.matrix textarea:not(.ginp), .matrix select:not(.ginp)').forEach(inp => {
     const e = inp.dataset.e, f = inp.dataset.f;
     const h = () => {
       const base = layerValue(v, e, f, 'prop').val, val = inp.value.trim();
@@ -379,12 +428,12 @@ function stamp() { return {by: (N.me && N.me.id) || null, at: new Date().toISOSt
 function who(id) { if (!id) return 'Someone'; const p = N.names[id]; return (p && p.name) || (N.me && N.me.id === id ? (N.me.name || 'You') : (typeof id === 'string' && !/^[a-z]+_/.test(id) ? id : 'Someone')); }
 async function send(step) {
   if (!N.db || !draftCount()) return;
-  const s = stamp(), title = (S.title.trim() || ELS.filter(e => S.draft[e]).join(', ') + ' rework').slice(0, 80);
+  const s = stamp(), title = (S.title.trim() || ELS.filter(e => S.draft[e]).concat(gameKeys(S.draft).map(k => (cardNow(k.slice(GAME.length)).name) || k.slice(GAME.length))).join(', ') + ' rework').slice(0, 80);
   try {
     const ref = await N.db.collection('requests').add({step: 'rework', vessel: S.v, name: title, note: S.why.trim().slice(0, 2000), changes: S.draft, target: S.v, by: s.by, at: s.at});
     const id = mapId(S.v, ref.id);
     if (step === 'plan' || step === 'develop') await N.db.collection('decisions').add({step, target: id, name: title, note: '', by: s.by, at: new Date().toISOString()});
-    S.draft = {}; S.title = ''; S.why = ''; S.edit = false; save();
+    S.draft = {}; S.title = ''; S.why = ''; S.edit = false; S.gedit = false; save();
     toast(step === 'develop' ? 'Enacted. The steward opens the build order and a draft PR; copy the prompts to start now.' : step === 'plan' ? 'Planned.' : 'Proposed.');
   } catch (e) { toast('The atlas database refused it: ' + (e && e.message || e)); }
 }
@@ -403,7 +452,7 @@ function names() {
   const arr = [...ids].filter(id => !N.names[id]); if (!arr.length || !N.user) return;
   N.user.profiles(arr).then(ps => { let ch = false; arr.forEach(id => { const nm = ps[id] && ps[id].name; if (nm) { N.names[id] = {name: nm}; ch = true; } }); if (ch && !S.edit) render(); }).catch(() => {});
 }
-function changed() { if (S.edit || S.game || S.compare) renderFleet(); else render(); names(); }
+function changed() { if (S.edit || S.gedit || S.compare) renderFleet(); else render(); names(); }
 function connect() {
   if (!window.claude || !window.claude.use) { $('#who').textContent = 'Saved copy: read and copy prompts only.'; return; }
   const timer = setTimeout(() => { if (!N.db) $('#who').textContent = 'The atlas database is not connected here: open the atlas full page while signed in to claude.ai. You can still copy prompts.'; }, 10000);
@@ -420,6 +469,7 @@ function connect() {
 function sanitize(c) { // shared data is untrusted: keep only known elements and fields, as strings
   const out = {}; if (!c || typeof c !== 'object') return out;
   for (const e of ELS) { const o = c[e]; if (!o || typeof o !== 'object') continue; const k = {}; for (const f of FIELDS) if (typeof o[f.id] === 'string') k[f.id] = o[f.id].slice(0, 1000); if (Object.keys(k).length) out[e] = k; }
+  for (const e of Object.keys(c)) { if (!/^game:[A-Za-z0-9]{1,60}$/.test(e)) continue; const o = c[e]; if (!o || typeof o !== 'object') continue; const k = {}; for (const f of GFIELDS) if (typeof o[f.id] === 'string') k[f.id] = o[f.id].slice(0, 2000); if (Object.keys(k).length) out[e] = k; }
   return out;
 }
 

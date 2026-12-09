@@ -6,6 +6,9 @@ open), done (the game has it; the vessel's Current kit is rewritten from the cha
 workbench (`vessels.html`) is where people edit the matrix; the steward run brings its rows into the YAML through
 `loop_atlas.py gather/apply`. Each open rework gets a work order, `Docs/LoopAtlas/reworks/<id>.md`, holding the
 prompts that start the build (the text comes from `model/rework.yaml`, the same text the page shows).
+A rework can also change the vessel's own game cards: a change key `game:<Asset>` with the `game_fields` of
+`model/rework.yaml` (pitch, rules, players, teams, scoring, intensity); the workbench's game pages write them, and the
+`game` work order (/arcadegame) changes the card and the mode. Current card values: Tools/Build/game_cards.py.
 
   python3 Tools/Build/vessel_rework.py prompt <rework id>          # print the prompts of one rework
   python3 Tools/Build/vessel_rework.py page --html DIR [--repo R]  # write vessels.html (the workbench) into DIR
@@ -46,6 +49,27 @@ def _today() -> str:
     return datetime.date.today().isoformat()
 
 
+GAME = "game:"  # a change key for one of the vessel's own game cards: game:<Asset>
+
+
+def game_field_ids(sp: dict | None = None) -> list[str]:
+    return [f[0] for f in (sp or spec()).get("game_fields", [])]
+
+
+def _card_now(asset: str) -> dict:
+    """A game card's Current values, in the rework's game fields (empty if the card cannot be read)."""
+    try:
+        import game_cards  # noqa: WPS433  (Tools/Build, beside this file)
+        c = game_cards.cards(REPO).get(game_cards.key(asset))
+    except Exception:  # noqa: BLE001
+        return {}
+    if not c:
+        return {}
+    rng = lambda a: "" if not a or a[0] is None else (str(a[0]) if a[0] == a[1] or a[1] is None else f"{a[0]}-{a[1]}")  # noqa: E731
+    return {"pitch": c["short"], "rules": c["desc"], "players": rng(c["players"]), "teams": rng(c["teams"]),
+            "scoring": "lowest" if c["golf"] else "highest", "intensity": rng(c["intensity"]), "name": c["name"]}
+
+
 def field_ids(sp: dict | None = None) -> list[str]:
     return [f[0] for f in (sp or spec())["fields"]]
 
@@ -55,7 +79,7 @@ def field_ids(sp: dict | None = None) -> list[str]:
 def check(model: dict, sp: dict | None = None) -> list[str]:
     """Problems with the reworks in the model, one line each."""
     sp = sp or spec()
-    fields, els = set(field_ids(sp)), set(sp["elements"])
+    fields, els, gfields = set(field_ids(sp)), set(sp["elements"]), set(game_field_ids(sp))
     arch = set(model["archetypes"])
     errors, seen = [], set()
     for name, v in model["fleet"].items():
@@ -71,6 +95,11 @@ def check(model: dict, sp: dict | None = None) -> list[str]:
             if not r["changes"]:
                 errors.append(f"{where}: changes nothing")
             for el, ch in r["changes"].items():
+                if el.startswith(GAME):
+                    bad = set(ch) - gfields
+                    if bad or not el[len(GAME):]:
+                        errors.append(f"{where}: {el} {sorted(bad)} are not game fields ({', '.join(sorted(gfields))})")
+                    continue
                 if el not in els:
                     errors.append(f"{where}: '{el}' is not an element")
                 for f, val in ch.items():
@@ -107,6 +136,13 @@ def changes_text(vessel: dict, rework: dict, sp: dict, now_extra: dict | None = 
                 was = ((now_extra or {}).get(el) or {}).get(f)
             was = f'"{was}"' if was else ("(as in the ability map)" if f.startswith("upgrade") else "(nothing)")
             lines.append(f'- {el} / {label.get(f, f)}: {was} -> "{val}"')
+    glabel = {f[0]: f[1] for f in sp.get("game_fields", [])}
+    for key in sorted(k for k in rework["changes"] if k.startswith(GAME)):
+        now = _card_now(key[len(GAME):])
+        for f, val in rework["changes"][key].items():
+            was = now.get(f)
+            was = f'"{was}"' if was else "(nothing)"
+            lines.append(f'- Game {now.get("name") or key[len(GAME):]} / {glabel.get(f, f)}: {was} -> "{val}"')
     return "\n".join(lines)
 
 
@@ -114,13 +150,15 @@ def prompts(vessel_name: str, vessel: dict, rework: dict, sp: dict | None = None
     """{intro, orders: [{id, title, skill, text}], all}: the prompts that start the rework."""
     sp = sp or spec()
     els = [e for e in sp["elements"] if rework["changes"].get(e)]
-    touched = {f for e in els for f in rework["changes"][e]}
+    games = sorted(k[len(GAME):] for k in rework["changes"] if k.startswith(GAME))
+    touched = {f for ch in rework["changes"].values() for f in ch}
     combos = affected_combos(vessel, els)
     sources = sorted({((vessel.get("verbs") or {}).get(e) or {}).get("source", "") for e in els} - {""})
     vals = {"label": vessel.get("label", vessel_name), "vessel": vessel_name, "id": rework["id"],
             "title": rework.get("title", ""), "why": rework.get("why", "") or "(not given)",
             "by": rework.get("by", ""), "changes": changes_text(vessel, rework, sp, now_extra),
-            "elements": ", ".join(els), "combos": "; ".join(combos) or "none",
+            "elements": ", ".join(els) or "no element", "games": ", ".join(games) or "none",
+            "combos": "; ".join(combos) or "none",
             "branch": (rework.get("build") or {}).get("branch") or "claude/re" + rework["id"].replace("rw-", "work-", 1),
             "state": {"proposed": "proposed, not yet decided", "planned": "planned", "building": "enacted",
                       "done": "built", "dropped": "dropped"}.get(rework.get("stage"), rework.get("stage", "")),
@@ -206,6 +244,14 @@ def propose(vessel: str, changes: dict, by: str, title: str = "", why: str = "",
     sp = spec()
     clean = {}
     for el, ch in (changes or {}).items():
+        if el.startswith(GAME):
+            ch = {f: str(v).strip() for f, v in (ch or {}).items() if str(v).strip()}
+            bad = set(ch) - set(game_field_ids(sp))
+            if bad or not re.fullmatch(r"[A-Za-z0-9]+", el[len(GAME):]):
+                raise ReworkError(f"{el}: {sorted(bad)} are not game fields" if bad else f"'{el}' is not a game card")
+            if ch:
+                clean[el] = ch
+            continue
         if el not in sp["elements"]:
             raise ReworkError(f"'{el}' is not an element")
         ch = {f: str(v).strip() for f, v in (ch or {}).items() if str(v).strip()}
@@ -220,7 +266,7 @@ def propose(vessel: str, changes: dict, by: str, title: str = "", why: str = "",
     rid = rid or new_id(vessel, ref)
     if any(r["id"] == rid for r in data.get("reworks", [])):
         raise ReworkError(f"rework '{rid}' already exists")
-    r = {"id": rid, "title": (title or f"{', '.join(clean)} rework")[:80], "stage": "proposed", "why": why or "",
+    r = {"id": rid, "title": (title or f"{', '.join(k.replace(GAME, '') for k in clean)} rework")[:80], "stage": "proposed", "why": why or "",
          "by": by, "at": _today(), "changes": clean}
     if ref:
         r["ref"] = ref
