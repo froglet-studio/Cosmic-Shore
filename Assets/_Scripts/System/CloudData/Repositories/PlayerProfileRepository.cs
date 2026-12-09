@@ -21,6 +21,9 @@ namespace CosmicShore.Core
 
             data.Economy.UnlockedRewardIds ??= new List<string>();
             data.Economy.HangarUpgrades ??= new List<HangarUpgradeLevel>();
+            data.Identity.Display ??= new ProfileDisplay();
+            data.Identity.Display.Badges ??= new List<string>();
+            data.Identity.Display.Trackers ??= new List<string>();
         }
     }
 }
