@@ -504,7 +504,16 @@ function sheet(i) {
 }
 const OWN = {};
 let ICONS = null; const iconsReady = fetch('icons.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { ICONS = j; ping(); if (typeof S !== 'undefined' && S.sel) renderPanel(); });
-function picURL(src) { return (ICONS && ICONS[src]) || (ICONS ? src : ''); }
+// asset previews and meshes ride in two bundles (the artifact holds at most 512 files), each fetched when first needed
+let PV = null, pvLoad = null;
+function picURL(src) {
+  if (String(src).startsWith('previews/')) {
+    if (PV) return PV[src] || '';
+    if (!pvLoad) pvLoad = fetch('previews.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { PV = j; ping(); if (typeof S !== 'undefined' && S.sel && document.querySelector('.plate img[src=""]')) renderPanel(); });
+    return '';
+  }
+  return (ICONS && ICONS[src]) || (ICONS ? src : '');
+}
 function ownImg(src) { const u = picURL(src); if (!u) return null; let im = OWN[src]; if (!im) { im = OWN[src] = new Image(); im.onload = ping; im.src = u; } return im.complete && im.naturalWidth ? im : null; }
 function paintOwn(src, X, Y, R) {
   const im = ownImg(src); if (!im) return;
@@ -513,12 +522,13 @@ function paintOwn(src, X, Y, R) {
 }
 // ------------------------------------------------------------------------------------------------ 3D model viewer
 // meshes/<slug>.json from Tools/Build/asset_previews.py: {b:[lo,hi], v:[x,y,z quantised 0..1023,...], t:[i,j,k,...]}
-const MESH = {};
+const MESH = {}; let MESHES = null;
 function meshViewer(cv) {
   const url = cv.dataset.mesh, bar = cv.parentNode.querySelector('.vbar'), c2 = cv.getContext('2d');
   let M = null, yaw = 0.6, pitch = 0.35, zoom = 1, wire = false, spin = true, raf = 0, drag = null;
   const pinch = new Map();
-  const load = MESH[url] || (MESH[url] = fetch(url).then(x => x.json()).then(j => {
+  MESHES = MESHES || fetch('meshes.json').then(x => x.json());
+  const load = MESH[url] || (MESH[url] = MESHES.then(all => { const j = all[url]; if (!j) throw new Error('no mesh');
     const lo = j.b[0], hi = j.b[1], n = j.v.length / 3, P = new Float32Array(j.v.length);
     const c = [0, 1, 2].map(a => (lo[a] + hi[a]) / 2), ext = Math.max(...[0, 1, 2].map(a => hi[a] - lo[a])) || 1;
     for (let i = 0; i < n; i++) for (let a = 0; a < 3; a++) P[i * 3 + a] = (lo[a] + j.v[i * 3 + a] / 1023 * (hi[a] - lo[a]) - c[a]) / ext;

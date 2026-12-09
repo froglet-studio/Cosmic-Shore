@@ -182,8 +182,8 @@ A model's card has a 3D viewer (drag to turn, wheel or pinch to zoom, double-cli
 turning), and its circle shows a still. A material's card shows a preview (a lit sphere from the colours and texture
 its own shader declares; a particle or additive material shows its texture as a sprite) and the texture beside it.
 Both come from `python3 Tools/Build/asset_previews.py build` (about a minute, writes the gitignored
-`previews-out/`): run it before `froglet_atlas build --html`, which copies `previews/` and `meshes/` beside the page as
-separate files, fetched only when shown. The preview is not the shader: fresnel, scrolling and dissolve show only in
+`previews-out/`): run it before `froglet_atlas build --html`, which bundles them beside the page as `previews.json`
+and `meshes.json` (the map artifact holds at most 512 files), each fetched the first time a preview or a viewer needs it. The preview is not the shader: fresnel, scrolling and dissolve show only in
 Unity. Models are read in their own file space (node transforms not applied); big meshes are thinned to ~6,000
 triangles for the viewer, and the card gives the real count.
 

@@ -391,6 +391,22 @@ def _copy_pic(img, html_dir: Path) -> int:
     return 1
 
 
+def bundle_previews(html_dir: Path) -> None:
+    """previews/*.png -> previews.json (data URLs) and meshes/*.json -> meshes.json, keyed by their served path: the
+    map artifact holds at most 512 files, so the ~550 asset previews ship as two files the page fetches when needed."""
+    import base64
+    for folder, bundle, read in (
+            ("previews", "previews.json", lambda f: "data:image/png;base64," + base64.b64encode(f.read_bytes()).decode()),
+            ("meshes", "meshes.json", lambda f: json.loads(f.read_text()))):
+        root = html_dir / folder
+        if not root.exists():
+            continue
+        out = {f"{folder}/{f.name}": read(f) for f in sorted(root.iterdir()) if f.is_file()}
+        (html_dir / bundle).write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+        shutil.rmtree(root)
+        print(f"bundled {len(out)} files into {bundle}")
+
+
 def write_html(out: Path, html_dir: Path):
     html_dir.mkdir(parents=True, exist_ok=True)
     tpl = fa.ATLAS / "page" / "froglet.template.html"
@@ -402,9 +418,12 @@ def write_html(out: Path, html_dir: Path):
         else:
             shutil.rmtree(dst)
     shutil.copytree(out, dst)
+    for old in ("previews", "meshes"):  # bundled below; a stale folder must not be published by mistake
+        shutil.rmtree(html_dir / old, ignore_errors=True)
     n = copy_record_images(out, html_dir)
     if n:
         print(f"copied {n} record pictures and meshes beside {html_dir / 'index.html'}")
+    bundle_previews(html_dir)
     code = fa.ATLAS / "code-out"
     try:  # the vessel workbench (edit a vessel's ability matrix, send reworks): Tools/Build/vessel_rework.py
         sys.path.insert(0, str(HERE.parent))
