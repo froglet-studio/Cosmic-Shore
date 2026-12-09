@@ -7,22 +7,19 @@ namespace CosmicShore.Tests
 {
     /// <summary>
     /// Burrow Run's garden ruins (BURROWRUN.md section 4a): Spearline's generator laid on Burrow Run's own lap
-    /// (Slingshot's eight-ring circuit in the barren race shell). Only the hardest rung has them, the lane down every
+    /// (the hop-chain lap, BurrowRunCourse, in the barren race shell). Only the hardest rung has them, the lane down every
     /// leg and the space round every ring stay clear of every standing ruin, and a lap carries enough to read.
     /// </summary>
     public class BurrowRunRuinsTests
     {
         static readonly int[] Seeds = { 1, 2, 3, 7, 11, 23, 42, 101, 102, 103 };
 
-        /// <summary>One lap as <c>BurrowRunCourseSource</c> cuts it (<c>HeadlongCourseSource.BuildCircuit</c>).</summary>
+        /// <summary>One lap as <c>BurrowRunCourseSource</c> cuts it (<c>BurrowRunCourse</c>, the hop chains).</summary>
         static List<RaceGate> Lap(int intensity, int seed)
         {
-            var settings = SlingshotCourse.ForIntensity(intensity);
-            settings.InnerRadius = 480f;
-            settings.OuterRadius = 1080f;
-            settings.FirstGateDirection = Vector3.up;
-            settings.GateCount = SlingshotCourse.GatesPerLap;
-            return HeadlongCircuit.Generate(seed, settings);
+            var lap = new List<RaceGate>();
+            BurrowRunCourse.Generate(seed, BurrowRunCourse.ForIntensity(intensity), 8, 480f, 1080f, Vector3.up, lap);
+            return lap;
         }
 
         static List<SpearlineRuinPart> Ruins(int intensity, int seed, out List<RaceGate> lap,
@@ -80,10 +77,11 @@ namespace CosmicShore.Tests
             Assert.GreaterOrEqual(total / (float)Seeds.Length, MeanPrismsALap, "ruin prisms a lap, mean");
         }
 
-        // Measured on these seeds on 2026-11-24: 4 ruins a lap (5 on one seed) and 424 to 546 prisms, mean 450. Four
-        // of the seven legs are 562 u or longer; the other three are 344 to 381 u, under the generator's 380 u floor.
-        const int MinRuinsALap = 4, MinPrismsALap = 400, MaxPrismsALap = 1000;
-        const float MeanRuinsALap = 4f, MeanPrismsALap = 430f;
+        // Measured on these seeds on 2026-12-09, on the hop-chain lap: 1 ruin a lap, 107 prisms. Only the U-turn that
+        // is not the closing leg clears the generator's 380 u floor: every chained link is 231 to 296 u (it was 4 ruins a
+        // lap, mean 450 prisms, on Slingshot's circle until the course changed).
+        const int MinRuinsALap = 1, MinPrismsALap = 80, MaxPrismsALap = 1000;
+        const float MeanRuinsALap = 1f, MeanPrismsALap = 100f;
 
         [Test]
         public void The_lane_down_every_leg_is_clear_of_every_standing_ruin()
@@ -109,7 +107,7 @@ namespace CosmicShore.Tests
         public void The_lane_is_wider_than_the_mouth()
         {
             // A pilot who threads a ring is never asked for a narrower pass between rings.
-            Assert.Greater(SpearlineRuins.LaneRadius, SlingshotCourse.ForIntensity(4).RingRadius);
+            Assert.Greater(SpearlineRuins.LaneRadius, BurrowRunCourse.ForIntensity(4).RingRadius);
         }
 
         [Test]
