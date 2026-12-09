@@ -30327,3 +30327,33 @@ run: the EditMode tests in Unity, the sweep against real prisms, any render, the
 - [ ] Ride the Urchin over a Time quasicrystal with the field on and off: the ride is the same (the collider is the authored box either way; only the drawn octahedron and the spatial index's shell change).
 - [ ] Profiler, Lattice cell at cap with the field on: `QuasicrystalStars.Sweep` per frame and GC Alloc (expected 0 B), and the cost of a frame that makes a shield transition. Compare frame time with `quasistars off` after the shields have dropped. Repeat on a phone and on Switch 2 hardware when available.
 - [ ] Lattice cell, field on for ten minutes: about a twentieth of the Time and Space struts are armoured at a time. Check grazers still feed, the colonies still grow, and the cell's volume ladder (Frenzy) is not reached by armour alone.
+
+## Quasicrystal phason drift: the window slides and the struts re-tile round the crystals (2026-12-09, cece/upbeat-fermat-ex7sws)
+
+Garrett, 2026-12-09: a slow, continuous drift of the lattice's cut window; a strut that leaves it is destroyed like any
+other (what rode it drops into space); no crystal moves (`Docs/ECOSYSTEM.md` 37.13). Ships OFF; `quasiphason on` in the
+HUD console switches it on for a session. Not run in Unity. Verified outside it only: `unity_refcompile` (player and
+editor) shows no error in any changed file; `QuasicrystalPhasonTests.cs` and `QuasicrystalStarFieldTests.cs` as written,
+with the shipped lattice, window, field, registry, drift and config sources, pass under a stand-in for NUnit and
+UnityEngine (19 of 19); the shipped drift was run for one to two whole loops against stand-in prisms and a growth model
+that lays by the assembler's own rule (0 B allocated in `Tick`, at most one dissolve in any second, every heart kept nine
+to twelve rays and the founding crystal twelve, no plant under 24 struts, `off` returned the colony to the home lattice
+with 0 struts extra and 0 missing, super-shielded struts and a plant's last strut left standing). Not run: the EditMode
+tests in Unity, the drift against real prisms and real flora growth, `QuasicrystalAssembler.SeedEdge` (it has no test:
+the assembler does not compile outside Unity), any render, any sound, the profiler.
+- [ ] Run QuasicrystalPhasonTests and QuasicrystalStarFieldTests in the Test Runner: all nineteen pass.
+- [ ] Spawn Matrix toy, the four quasicrystals grown and left to settle. With the drift never switched on, they grow exactly as before (`quasiphason` reads "at rest", dissolved 0).
+- [ ] `quasiphason on`. About one strut a second explodes somewhere in the four plants, and a new strut grows a short hop from where one went, within some seconds. `quasiphason` shows the window's |u| climbing to about 0.075 over the first minutes, then "drifting".
+- [ ] Watch one plant for five minutes from a few edge lengths away. The crystal does not move. Struts round it go and come; the plant is never reduced to a stub and never dies of it. The founding plant's crystal keeps all twelve of its rays the whole time.
+- [ ] Look for two struts standing crossed or nearly on top of each other at a flip (the old one should be gone before the new one comes). Say so if it happens, with `quasiphason` output.
+- [ ] The look of a flip up close and from across the cell: does it read as the crystal re-tiling, or as random damage? Judge the debris and the limb's fade on a dissolve.
+- [ ] Sound: each dissolve plays the flora-destruction one-shot at the strut. Judge whether one a second in the distance is welcome; if not, say so (silencing it means a change to the shared destruction path).
+- [ ] Ride the Urchin along a strut and wait, or `quasiphason hold 0.5` to walk the window: when the strut under the Urchin dissolves it drops into space exactly as when the strut is shot out, with no error and no stuck ride.
+- [ ] All four elements: Mass struts dissolve shield and all and the regrown ones arm on the plant's own regen; Charge regrowth is danger; Time and Space as normal. With `quasistars on` as well, star shields still form whole stars and a star-shielded strut that dissolves leaves no shield behind on its next life.
+- [ ] Super-shield a strut (any ability that does) on the edge of the structure and leave the drift on: that strut is left standing while super-shielded (`quasiphason` counts it under "left standing").
+- [ ] Reproduction with the drift on: daughters still seed on neighbouring hearts, each on a ray that exists, and grow (QuasicrystalAssembler.SeedEdge).
+- [ ] `quasiphason off`: over the next minutes the window walks home (|u| falls to 0), struts the shipped lattice does not hold dissolve, the plants regrow the rest, and `quasiphason` reads "at rest". The four plants then look as they did before the drift was ever on.
+- [ ] Stats: after ten minutes of drift with a player in the cell, the player's prisms-destroyed and volume-destroyed have not moved on account of it, and no weapon re-armed from it.
+- [ ] Profiler, Lattice cell at cap with the drift on: `QuasicrystalPhason.Sweep` per frame and GC Alloc (expected 0 B; simulated mean about 3 us on a desktop CPU), the cost of a frame that dissolves a strut, and of the regrowth. Compare frame time with `quasiphason off` once at rest.
+- [ ] Lattice cell, drift on for twenty minutes: the colonies keep about their strut count (within a few percent), grazers still feed, reproduction still fills the frontier, and the cell's volume ladder (Frenzy) is not pushed across a phase by the churn alone.
+- [ ] Two clients in one cell with the drift on: each sees a whole, valid structure re-tiling; they need not match (flora are client-local), and nothing desyncs that was in sync before.

@@ -260,13 +260,17 @@ namespace CosmicShore.Gameplay
         /// edge, and a heart is always twelve-coordinated, so the edge always exists. The
         /// pose is derived at birth from the shared frame's arithmetic; there is nothing to
         /// transcribe (the failure class the gyroid's baked seed poses paid five playtests
-        /// for cannot arise - Docs/ECOSYSTEM.md 32.7, 34.6).</summary>
+        /// for cannot arise - Docs/ECOSYSTEM.md 32.7, 34.6).
+        ///
+        /// <para>Under a phason drift (Docs/ECOSYSTEM.md 37.13) a heart can be short a ray or
+        /// two for a while, so the seed is the first of the heart's twelve rays the window
+        /// holds right now (<see cref="SeedEdge"/>). At rest that is axis 0, as ever.</para></summary>
         public static QuasicrystalGrowthInfo BuildSeed(
             QuasicrystalLatticeFrame frame, QuasicrystalVertex heart, int depth)
         {
             if (frame == null) return null;
 
-            var seedEdge = new QuasicrystalEdge(heart, 0);
+            var seedEdge = SeedEdge(heart);
             EdgeSpan(frame, seedEdge, out var center, out var rotation, out _);
 
             return new QuasicrystalGrowthInfo
@@ -279,6 +283,27 @@ namespace CosmicShore.Gameplay
                 Edge = seedEdge,
                 Heart = heart
             };
+        }
+
+        /// <summary>
+        /// The ray of <paramref name="heart"/> a new plant is seeded on: the first of its twelve
+        /// whose far end exists now. Every ray is the heart's own to lay - the outward six have
+        /// the heart as their minus end, and the inward six have a vertex one step from this
+        /// heart and (hearts are never adjacent, nor two edges apart) from no other. A heart
+        /// was never seen with fewer than six rays at any radius the drift allows (37.13), so
+        /// the fallback is not expected in play; it is the static seed.
+        /// </summary>
+        static QuasicrystalEdge SeedEdge(QuasicrystalVertex heart)
+        {
+            for (int axis = 0; axis < QuasicrystalLatticeData.AxisCount; axis++)
+            {
+                if (QuasicrystalPhasonDrift.Admits(heart.Step(axis, 1)))
+                    return new QuasicrystalEdge(heart, axis);
+                var inward = heart.Step(axis, -1);
+                if (QuasicrystalPhasonDrift.Admits(inward))
+                    return new QuasicrystalEdge(inward, axis);
+            }
+            return new QuasicrystalEdge(heart, 0);
         }
 
         void Start()
@@ -338,11 +363,18 @@ namespace CosmicShore.Gameplay
         /// minus-end vertex belongs to this plant's heart - the whole territory question,
         /// one line, mirroring the Schwarz P tile test (Docs/ECOSYSTEM.md 34.6). Both
         /// endpoints must be accepted for the edge to exist at all.
+        ///
+        /// <para>"Accepted" is asked of the phason drift (<see cref="QuasicrystalPhasonDrift.Admits"/>,
+        /// Docs/ECOSYSTEM.md 37.13): at rest that IS the static window test, and while the
+        /// window drifts it is the window where it stands now - which is all the growth side
+        /// of a re-tiling needs, because a plant already re-probes its struts for edges to
+        /// lay. Ownership stays the static tree: a vertex the drift lets in hangs off it as a
+        /// leaf, by the same parent rule.</para>
         /// </summary>
         bool IsMineToLay(QuasicrystalEdge candidate)
         {
-            if (!QuasicrystalLatticeData.IsAccepted(candidate.MinusEnd)) return false;
-            if (!QuasicrystalLatticeData.IsAccepted(candidate.PlusEnd)) return false;
+            if (!QuasicrystalPhasonDrift.Admits(candidate.MinusEnd)) return false;
+            if (!QuasicrystalPhasonDrift.Admits(candidate.PlusEnd)) return false;
             return QuasicrystalLatticeData.TryGetOwningHeart(candidate.MinusEnd, out var owner) &&
                    owner.Equals(heart);
         }

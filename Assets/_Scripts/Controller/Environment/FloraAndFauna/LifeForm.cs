@@ -159,6 +159,11 @@ namespace CosmicShore.Gameplay
         /// <summary>The live health prisms (body mass) this lifeform holds right now - for a plant, what is left to eat.
         /// Read-only; Tandava's director ranks plants by it.</summary>
         public int HealthBlockCount => healthTracker?.Count ?? 0;
+
+        /// <summary>True when losing one more health prism would kill this lifeform (its count would fall to the
+        /// lethal floor, or to nothing). An AMBIENT process that removes mass - the quasicrystal's phason drift,
+        /// Docs/ECOSYSTEM.md 37.13 - asks first, so that it rearranges a plant and never kills one.</summary>
+        public bool OneLossFromDeath => HealthBlockCount - 1 <= Mathf.Max(0, minHealthBlocks);
         protected SpindleTracker spindleTracker;
 
         // --- Internal state ---

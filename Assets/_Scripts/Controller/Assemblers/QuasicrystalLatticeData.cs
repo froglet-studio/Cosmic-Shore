@@ -504,6 +504,14 @@ namespace CosmicShore.Gameplay
         public static Vector3 PerpAxisUnit(int axis) => new(
             (float)Perp[axis, 0], (float)Perp[axis, 1], (float)Perp[axis, 2]);
 
+        /// <summary>Faces of the acceptance window up to sign: the triacontahedron's thirty, in pairs.</summary>
+        public const int WindowFaceCount = 15;
+
+        /// <summary>Unit normal of a window face pair - what the phason drift tests a shifted
+        /// window against (<see cref="QuasicrystalPhasonWindow"/>, Docs/ECOSYSTEM.md 37.13).</summary>
+        public static Vector3 WindowFaceNormal(int k) => new(
+            (float)WindowFaceNormals[k, 0], (float)WindowFaceNormals[k, 1], (float)WindowFaceNormals[k, 2]);
+
         /// <summary>The window offset, for a caller that needs an ABSOLUTE perp position.</summary>
         public static Vector3 WindowOffset => new((float)Gamma[0], (float)Gamma[1], (float)Gamma[2]);
 

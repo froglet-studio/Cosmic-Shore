@@ -7135,8 +7135,135 @@ node and through a heart seat; whether the stars read as stars from a five-fold 
 axis; what a twentieth of a colony under armour does to grazers and to the cell's volume ladder;
 the profiler's number for `QuasicrystalStars.Sweep` and for the transitions themselves.
 
-**A phason mode** — moving the window itself, so struts really appear and vanish — is a separate
-gameplay decision (it changes geometry and collision) and is not built.
+**Under a phason drift (§37.13) the field follows the window**: its offset is measured from the
+window's centre where that centre is now, so the stars stay on vertices that are still
+twelve-coordinated. With the drift at rest this is the field exactly as described above.
+
+### 37.13 Phason drift — the window slides and the struts re-tile round the crystals (Dec 2026)
+
+**What it is.** The star shields move an offset *inside* a window that stays put. The phason
+drift moves **the window**. A vertex exists while its perp image is inside the window, so as the
+window slides, a vertex near one face falls out and another, a short hop away in physical space,
+comes in through the opposite face: a phason flip. The structure re-tiles locally, continuously,
+and is a perfect quasicrystal at every moment. It ships **off**.
+
+**Garrett's three decisions (2026-12-09)**, and how each is met:
+
+1. **A slow, continuous, performant drift.** The window follows a closed Lissajous path (1, 2 and
+   3 turns per loop, radius 0.1 edge lengths, an hour per loop at the fastest) and the work is
+   budgeted so that it cannot cost a frame more as colonies grow (below).
+2. **A strut that goes is destroyed like any other; what rode it drops into space.** A strut
+   whose end has left the window dies by the ordinary `Prism.Damage` (devastating, so a shield
+   goes with it). Its collider goes, its debris flies, its limb fades, its plant's books and the
+   cell's are kept by the code that always keeps them. Nothing in the drift writes a transform.
+   The death is attributed to `"Phason"`, which is no player, so the stats credit nobody.
+3. **No crystal moves; everything rearranges round them.** No heart can leave the window, and
+   that is a property of the window's shape, not a measurement: a twelve-coordinated vertex has
+   all twelve neighbours inside, so it lies at least `max |N_k · b_j| = 0.8507` deep
+   (`QuasicrystalPhasonWindow.TwelveCoordinatedDepth`), and the drift's radius is capped at 0.4.
+   So the heart rule, the territories, the crystal seats and the reproduction census all stay the
+   shipped lattice's. **The founding crystal keeps all twelve of its struts at every radius the
+   config allows** (its shallowest neighbour is 0.485 deep). A heart elsewhere in a colony can
+   lose a ray or two for a while and grow it back: at the default radius every heart held nine to
+   twelve, and all twelve 93% of the time.
+
+**The two halves** (`QuasicrystalPhasonWindow` is the arithmetic, `QuasicrystalPhasonDrift` the
+runtime).
+
+- **Dissolve.** A budgeted sweep over the strut registry the star shields already keep (one
+  registry, two cursors; §37.12). A strut's depth in the shifted window is its shallower end's,
+  `S − max_k |N_k · (w − u)|`. Negative: it is destroyed.
+- **Grow.** The assembler's territory test (`IsMineToLay`) asks `QuasicrystalPhasonDrift.Admits`
+  instead of the static window, and that is the whole growth side: a plant already re-probes its
+  struts for edges to lay (it is how a grazed wound heals), so newly valid edges are found by the
+  path that exists. Ownership stays the static tree. A vertex the drift lets in is not in the
+  shipped lattice, but `TryGetOwningHeart` walks from it to its lexicographically least accepted
+  neighbour nearest a heart exactly as for any other vertex, so it hangs off the tree as a leaf
+  (checked for every vertex a shift of 0.4 lets into a patch: an owner each, within three steps).
+- **Seeding.** A daughter's first strut was always the heart's ray along axis 0. Under drift a
+  heart can be short that ray, so the seed is the first of the twelve the window holds now
+  (`QuasicrystalAssembler.SeedEdge`). At rest that is axis 0, as before.
+
+**Lay inside by a margin, dissolve outside.** An edge is laid only when both ends are inside the
+window by the lay margin (0.004); a strut dissolves only when an end is outside. The gap stops a
+strut on the window's face being laid and dissolved on alternate sweeps. With the step bound
+below it also orders a flip: the old strut has gone before the one a hop away may come, so the
+two never stand crossed. Edges inside the gap stand empty, which is the cost: in simulation the
+default kept 94% to 100% of a patch's struts standing (99% on average); a margin of 0.01 kept 88%
+to 100%.
+
+**Why it is cheap** (`QuasicrystalPhasonDriftConfigSO`, `Resources/QuasicrystalPhasonDriftConfig`).
+The same three budgets as the stars:
+
+- **A fixed number of struts is tested per frame** (128), game-wide. Most cost one compare: a
+  window moved by `|u|` changes no depth by more than `|u|`, so a strut deeper in the shipped
+  window than that (a float recorded at growth) cannot be outside. The rest cost thirty dot
+  products. The growth side uses the same bound on the shipped margin, which is memoised.
+- **The window holds still for a whole sweep** and moves only when one ends, by at most 0.002
+  edge lengths, never more than half the lay margin.
+- **Dissolves are rationed**: one per frame at most, one a second on average, game-wide. A sweep
+  that needs one it cannot yet afford waits at that strut, and the window waits with it. So a
+  larger colony runs its loop slower; it never dissolves faster.
+
+Nothing jumps. Switching on, switching off, a held phase and a changed weight all move the
+window at that same step. **Off means home**: the window walks back, the sweep clears what the
+shipped lattice does not hold, the plants regrow what it does, and then `IsActive` falls,
+`Admits` is the static test again and the system is one branch per frame.
+
+The driver was run outside Unity (the shipped drift, window, registry, lattice and config sources
+compiled as they are, against stand-in prisms and a growth model that lays by the assembler's own
+rule: `Admits` both ends, owned by the plant's heart, touching one of its struts, three random
+struts probed per plant per second; an x64 cloud CPU under CoreCLR, so the times are not device
+numbers):
+
+| defaults, 60 fps | 5,619 struts, 105 plants | 12,215 struts, 244 plants |
+|---|---|---|
+| `Tick`, mean / median / p99 | 2.6 µs / 0.2 µs / 20 µs | 1.9 µs / 0.2 µs / 16 µs |
+| managed allocation inside `Tick` | 0 B over two loops | 0 B over one loop |
+| dissolves, mean / busiest second | 0.57 / 1 | 0.69 / 1 |
+| struts replaced per loop | 4,303 (77%) | 7,384 (60%) |
+| time for one loop | 7,528 s (the ration is the limit) | 10,677 s |
+| interior struts standing, of the home lattice's | 94% to 100%, mean 99% | 96% to 100%, mean 99% |
+| layable edges not yet laid (interior), mean / max | 1 / 29 | 3 / 86 |
+| fewest rays on any interior heart; on the founding crystal | 9; 12 | 9; 12 |
+| smallest plant at any sample | 32 struts | 24 struts |
+| same loop point on consecutive passes | 23 of 5,577 struts differ | (one loop run) |
+| switched off: at rest after | 256 s | 520 s |
+| then, against the home lattice | 0 extra, 0 missing | 0 extra, 0 missing |
+
+A few ticks in each run took milliseconds (worst 6 ms); with no allocation in `Tick` that is most
+likely the container's scheduler, and it is unverified. What these numbers leave out is the cost
+of the destruction and the regrowth themselves, which are the game's existing paths at about one
+a second each: that is the profiler's to say.
+
+**What the drift leaves standing** (and looks at again next sweep): a strut still being born,
+carried or sealed; a **super-shielded** strut, which nothing ambient breaks; and **the strut a
+plant cannot lose** (`LifeForm.OneLossFromDeath`) — the drift rearranges plants and never kills
+one. A dead plant's skeleton is not re-tiled at all: it is food on its way out. Switched off, the
+sweep keeps running at home until none of these is left outside the shipped window.
+
+**What it does to the game**, none of it seen in the editor yet:
+
+- About one strut a second explodes somewhere in the colonies, with the flora-destruction
+  sound (spatial, and throttled by the audio system's burst cap) and the usual debris.
+- Destroyed mass and regrown mass move the cell's volume books and the food grids, as a graze
+  and its healing do. The colony's strut count stays within a few percent of home.
+- An Urchin riding a strut that dissolves is dropped, as when the strut is shot out.
+- Mass and Charge quasicrystals drift like the others: the armour law (§65) is about shields,
+  and a dissolve is a death. A regrown Mass strut is armoured by its plant's regen as any new
+  strut is; a regrown Charge strut is born danger.
+- **Client-local**, like the flora it runs on: every player sees a valid quasicrystal re-tiling,
+  not necessarily the same one.
+
+**Controls.** The asset's switch is off. `quasiphason on` in the HUD console turns the drift on
+for a session (also `off`, `auto`, `hold 0.25` to walk the window to a point of its path and keep
+it there, `run`, `weight 0.5`). `QuasicrystalPhasonDrift.RuntimeWeight` is gameplay's dial: it
+multiplies the radius, so 0 brings the window home.
+
+**Not judged yet** (the human is the gate — `Docs/UNITY_VERIFICATION_CHECKLIST.md`): how a flip
+reads up close and from across a cell; whether one flora-destruction sound a second is welcome;
+what the churn does to grazers, the volume ladder and a ride; the profiler's number for
+`QuasicrystalPhason.Sweep`, for the dissolves and for the regrowth; and devices.
 
 ---
 

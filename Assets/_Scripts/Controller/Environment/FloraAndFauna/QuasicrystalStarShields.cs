@@ -54,6 +54,7 @@ namespace CosmicShore.Gameplay
             public HealthPrism Prism;
             public PrismStateManager StateManager;
             public Vector3 Perp;
+            public float Slack;
             public byte Axis;
             public byte State;
         }
@@ -164,6 +165,10 @@ namespace CosmicShore.Gameplay
                 Prism = prism,
                 StateManager = stateManager,
                 Perp = QuasicrystalLatticeData.VertexPerp(edge.MinusEnd),
+                // The shallower end's depth in the SHIPPED window: a window shifted by less than this cannot
+                // put the strut outside, which is the phason drift's one-compare skip for most of the lattice.
+                Slack = (float)System.Math.Min(QuasicrystalLatticeData.AcceptMargin(edge.MinusEnd),
+                                               QuasicrystalLatticeData.AcceptMargin(edge.PlusEnd)),
                 Axis = (byte)edge.Axis,
                 State = Idle
             };
@@ -189,6 +194,44 @@ namespace CosmicShore.Gameplay
                 System.Array.Resize(ref _struts, _struts.Length * 2);
             assembler.StarSlot = _count;
             _struts[_count++] = fresh;
+        }
+
+        /// <summary>
+        /// The registry, read by index: the phason drift (<see cref="QuasicrystalPhasonDrift"/>)
+        /// sweeps the same struts with its own cursor instead of keeping a second book of every
+        /// quasicrystal prism. False only for a slot past the end; the prism handed back may be
+        /// one that is gone for good, which the caller tests when it comes to need it. Nothing
+        /// is written; the two sweeps share the constants and nothing else.
+        /// </summary>
+        internal static bool TryReadStrut(int index, out HealthPrism prism, out Vector3 minusEndPerp,
+                                          out int axis, out float slack)
+        {
+            if (index < 0 || index >= _count)
+            {
+                prism = null;
+                minusEndPerp = default;
+                axis = 0;
+                slack = 0f;
+                return false;
+            }
+            ref var strut = ref _struts[index];
+            prism = strut.Prism;
+            minusEndPerp = strut.Perp;
+            axis = strut.Axis;
+            slack = strut.Slack;
+            return true;
+        }
+
+        /// <summary>
+        /// Drops a slot whose prism the caller found destroyed outright. The phason drift meets
+        /// these first when it runs with the stars off (a dissolved strut's object is destroyed
+        /// once its limb has faded), and a registry nobody prunes would grow by one dead wrapper
+        /// per dissolve until the scene unloads.
+        /// </summary>
+        internal static void ForgetStrut(int index)
+        {
+            if (index < 0 || index >= _count || _struts[index].Prism) return;
+            RemoveAt(index);
         }
 
         /// <summary>
@@ -356,7 +399,11 @@ namespace CosmicShore.Gameplay
 
         static void ResolveOffset(QuasicrystalStarShieldConfigSO config)
         {
-            _offset = QuasicrystalStarField.OffsetAt(_phase, config.PathRadius, config.PathFrequencies, config.PathPhases);
+            // Measured from the window's centre WHERE IT IS NOW: under a phason drift the window has moved, and
+            // the twelve-coordinated vertices the stars form round have moved with it (Docs/ECOSYSTEM.md 37.13).
+            // At rest the drift's offset is zero and this is the field as it shipped.
+            _offset = QuasicrystalStarField.OffsetAt(_phase, config.PathRadius, config.PathFrequencies, config.PathPhases) +
+                      QuasicrystalPhasonDrift.Offset;
             _offsetResolved = true;
         }
 
