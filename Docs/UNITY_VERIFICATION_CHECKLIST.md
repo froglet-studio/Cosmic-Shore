@@ -30710,3 +30710,20 @@ were written, not run. No Unity compile or play ran.
 - [ ] Skip (button or A) during the camera intro or the line-up skips both.
 - [ ] AI pilots show the AI tag and their profile avatar; a remote human with a published card shows their banner.
 - [ ] A solo run (one pilot) shows no line-up. A 21:9 screen keeps the row centred.
+
+## 🔴 Home pilot chip on the title card, Rev 187 A (2026-12-09, branch claude/project-thread-nz5byv)
+
+Not run in Unity. Ran outside it: `author_menu_home.py` (write, `--check` no drift, `--self-test`), the reference compile
+(0 errors in the changed files), and an offline proof (`Docs/Look/home_title_chip_2026-12-09.jpg`: the built rects of
+Menu_Main beside the board, simulated). Board: Frogma v2, Home Profile Card tab, R187A; record `Docs/MENU_REDESIGN_B.md`
+section 269. Needs the titles foundation (PR #2655). In the editor, Menu_Main, Home:
+
+1. With a held title: the 600 x 112 chip sits on the card's frame (family halo just outside, rarity band, Depth ground
+   moving) with no plain plate under it; avatar 76 at the left in its ripple ring with the lamp on its corner; the name,
+   Online right after it; under them four pips lit to the rarity in the rim colour, the rarity's name, a chevron, and the
+   banner title on one line in its family's type. The divider and Crystals unchanged at the right.
+2. Press the title row: Profile opens (as the avatar and name do). Press the lamp: Go offline? as before.
+3. A new profile with no title held: today's plain chip, no frame, the title row hidden, the name row centred.
+4. Change the banner in Profile, or the colour set: the chip follows without leaving Home.
+5. A long name ellipsises before Online, which stays visible. The Up next cards under the chip are clear of the halo.
+6. Upright (portrait): the chip keeps its place and size.

@@ -11986,3 +11986,57 @@ an offline simulation the screen's thread drew from its generator's numbers (no 
 
 **Merge order once approved:** #2655, then #2699, #2701, #2703, #2704; #2705 after #2699; #2649 then #2700. Nothing
 merges without Shombith's go.
+## 269. Rev 187 mockups: the Home pilot chip shows your title card, four ways (2026-12-09; A picked at today's size)
+
+**Asked** (Shombith, 2026-12-09): "we also need to rework the profile card in the main menu home the top left to add
+the title cards there as another way".
+
+**Read as**: Home's top-left pilot chip (section 21.1: the avatar in its Rev 127 D ripple ring with the lamp, name,
+Online, crystals; 600 x 112 at 40, 108, the Up next cards docked under it, section 36) shows the same title card the
+rest of the game shows, the finished card of section 268 (card A Standard, Rev 182; rarity as a colour set in Nocturne,
+Rev 184 A; Depth ground, Rev 185 B), and pressing the title is another way into Profile > Customize.
+
+**On the canvas**: Frogma v2, new tab **Home Profile Card** (`home-profile-card`), section `sec-rev187`; generator
+`Docs/MenuRedesignB/rounds/r187_home_card.py` (imports `r182_cards.card_a` with `r185_grounds.use("B")`), copies
+`Docs/MenuRedesignB/board/R187*.dc.html`. Each option board is the whole Home screen (nav band, Settings, Up next, fly
+hint, hub row, Friends tab) with the corner changed; Kestrel's banner is Master Squirrel Jouster (Legendary).
+- **R187Compare**: today's chip; A at the four rarities; C at rest and unfolded; notes (no separate notes board: the
+  canvas holds 442 of its 512 files and five screen threads are adding rounds).
+- **R187A Title plate (recommended)**: the chip becomes a 760 x 210 plate on the card's own face and rarity border:
+  avatar with ring and lamp, name and Online, rarity pips, the banner title in its family's type, the two badges,
+  crystals, and Change. Up next stays docked under it. Recommended because it keeps the corner a chip, reads the title
+  at a distance, and the face and border alone tell the rarity.
+- **R187B Mini card**: the whole card at 270 x 437 in the corner; a slim chip beside it (avatar, Online, crystals),
+  Change, and Up next under that.
+- **R187C Ribbon**: today's chip unchanged, the card's title band (600 x 74, the card's face and border) hanging under
+  it; pressing Card unfolds the full card over the cell, pressing again or elsewhere folds it.
+- **R187D Showcase**: the card at 330 x 534, turned a little in 3D like a card on a stand with its light on the floor;
+  a strip under it with the lamp, Online, Change and crystals; Up next moves beside the card.
+
+**Differs from the build**: `author_menu_home.py`'s `chip_node` (Chip, Divider, Crystals) and the avatar's place
+change; Up next's dock offset (`DOCK_GAP` under the chip) follows the corner's new height (A, C) or moves beside it
+(B, D). The card itself is not drawn here: the titles thread's `TitleCardView` (any rect; under 170 px wide it drops
+the details) and `TitleLineView` (the one-line banner title) are the components (`Docs/Titles/UNITY_API.md` on
+`claude/project-thread-7shmu9`), fed by `TitleCardData.ForLocalPlayer()` and refreshed on
+`PlayerDataService.OnProfileChanged` and `TitleDataService.Changed`. A needs a landscape layout of the card's face and
+border (a `TitleCardView` mode, or the face and border with `TitleLineView` over it); B and D use `TitleCardView` as it
+is; C uses `TitleLineView` on a strip and `TitleCardView` for the unfolded card.
+
+**Picked (Shombith, 2026-12-09)**: "A but this is too big the original size it had was nice". R187A and R187Compare were
+redrawn in place (a change to the record, on his word): the plate is today's chip size, 600 x 112, on the card's face and
+rarity border, with the avatar (76, its ring and lamp), name and Online, the rarity pips over the banner title on one line
+in its family's type (the title is the button into Profile > Customize, with a pencil), the divider and crystals. The two
+badges stay on the card itself; Up next docks under the chip as today.
+
+**Built (2026-12-09, branch `claude/project-thread-nz5byv`, not run in Unity)**: `author_menu_home.py` writes the chip
+in Menu_Main: a `Card` child with `TitleCardFrame` (halo 0.12, cut 0.12, band 0.03 of 112, no scrim; the titles
+thread's component) over the plain Fill and Border; the avatar at (24, 18), 76; the name row at (122, 14), 300 x 34, a
+HorizontalLayoutGroup putting Online right after the name; a `Title` row at (122, 54), 300 x 46 (four pips, the rarity's
+name from the catalog, a chevron, and `TitleLineView` for the banner title), itself a button calling
+`ScreenSwitcher.OnClickProfileNav`. `HomeTitleChip` (`Assets/_Scripts/UI/Screens/`) feeds it from
+`TitleCardData.ForLocalPlayer()` on `PlayerDataService.OnProfileChanged`, `TitleDataService.Changed` and a colour-set
+change; with no title held it shows the plain plate, hides the row and centres the name. Departures from the board: a
+chevron for the pencil (no pencil glyph in the chrome set), no family icon (titles have no glyphs yet). Proof:
+`Docs/Look/home_title_chip_2026-12-09.jpg` (simulated from the scene's rects). Hand test:
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Home pilot chip on the title card".
+
