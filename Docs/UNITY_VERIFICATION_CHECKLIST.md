@@ -30647,6 +30647,28 @@ container's missing UGS packages in code this branch does not touch). Not run: t
 - [ ] Run the tool twice before closing: the second deal waits and opens after Continue (stacked up to four cards per popup).
 - [ ] Opening during a guided step or with another window open: the popup waits until the menu is clear.
 
+## Profile > Customize, the title card and its picks (Frogma Rev 186 Custom, 2026-12-09, NOT RUN IN EDITOR)
+
+Built by `author_menu_profile.py` into `ProfileView.prefab` (spec `Docs/UI/specs/rev186-custom.md`); the card and title
+lines are the title foundation's (`TitleCardView`, `TitleLineView`, PR #2655). Checked offline only: the generator's
+`--check` and `--self-test`, the ref-compile with stand-ins for the foundation's types, and a simulated sheet
+(`Docs/Look/rev186-custom_2026-12-09.jpg`). In the editor, with the foundation merged:
+
+1. EditMode: `ProfileCardDraftTests` green (8). Menu_Main opens with no missing script on `ProfileView.prefab`.
+2. Open the Profile: three tabs, RECORD, COLOUR SETS, CUSTOMIZE. RB steps right through all three, LB back; the
+   favourite-pilot picker still owns the shoulders while open.
+3. CUSTOMIZE: your card on the left at 400 x 648 (it matches the board's card A on Depth), "This is what Friends, your
+   faction and the match intro see" under it; the five slots, Banner title selected; Your titles on the right, rarest
+   first, "N of M earned · press one to set it as the banner", the filters with counts.
+4. Press a title: it becomes the banner, the card changes at once, the row says "On the card", SAVE and RESET wake.
+   Press Badges, then two titles: both show in the slot and on the card; a fourth drops the oldest. Same for Trackers
+   (three chips). Theme takes one.
+5. RESET puts the saved picks back. SAVE writes them: leave and reopen the Profile, the picks are kept. Leaving the tab
+   without SAVE drops the draft.
+6. Pilot, vessel: CHANGE goes to RECORD with the favourite-pilot picker open.
+7. Filters: each shows only its rarity; counts match. Gamepad: every slot, filter, row and button shows the focus ring.
+8. Phone (390 x 844 class) and iPad: nothing clipped; the list scrolls.
+
 ## 🔴 Match titles foundation (2026-12-09, branch claude/project-thread-7shmu9, PR #2655)
 
 Not run in Unity. Ran outside it: the reference compile (`Tools/Build/unity_refcompile/run.sh`: 0 errors in the

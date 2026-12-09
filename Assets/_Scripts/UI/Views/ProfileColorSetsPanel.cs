@@ -30,12 +30,20 @@ namespace CosmicShore.UI
     ///
     /// <para>APPLY raises the cell-change veil and wears the set (<see cref="ThemeManager.ApplyColorSet"/>); UNLOCK
     /// spends the crystals (<see cref="PlayerDataService.TryUnlockColorSet"/>). Leaving the tab or the Profile without
-    /// applying puts the equipped set back. LB / RB step between Record and Colour sets.</para>
+    /// applying puts the equipped set back. LB / RB step between Record, Colour sets and Customize (Rev 186 Custom, <see cref="ProfileCustomisePanel"/>).</para>
     ///
     /// <para>Every word is a field here, authored in the prefab, or the catalog's (<see cref="ColorSetCatalogSO"/>).</para>
     /// </summary>
     public class ProfileColorSetsPanel : MonoBehaviour
     {
+        /// <summary>The Profile's three tabs, left to right.</summary>
+        public enum Page
+        {
+            Record = 0,
+            ColourSets = 1,
+            Customise = 2,
+        }
+
         public enum Filter
         {
             All = 0,
@@ -46,6 +54,10 @@ namespace CosmicShore.UI
         [Header("Tabs")]
         [SerializeField] private KitTextTab recordTab;
         [SerializeField] private KitTextTab colourSetsTab;
+        [Tooltip("The third tab, CUSTOMIZE (Rev 186 Custom, §268.11): the player's title card and its picks.")]
+        [SerializeField] private KitTextTab customiseTab;
+        [Tooltip("The Customize page. This panel owns the three tabs and shows or hides it.")]
+        [SerializeField] private ProfileCustomisePanel customise;
         [Tooltip("The pilot record (the Record tab's page). It stays open but hidden while this page shows.")]
         [SerializeField] private ProfileRecordWindow record;
         [Tooltip("This page.")]
@@ -135,7 +147,8 @@ namespace CosmicShore.UI
         ColorSetCatalogSO _builtFor;
         Filter _filter = Filter.All;
 
-        bool _showing;
+        bool _showing;         // the Colour sets page shows
+        Page _page = Page.Record;
         int _picked = -1;      // the catalog index of the set shown
         bool _openOnVisionSets;
         bool _short;
@@ -150,6 +163,8 @@ namespace CosmicShore.UI
         {
             if (recordTab) recordTab.onClick.AddListener(ShowRecord);
             if (colourSetsTab) colourSetsTab.onClick.AddListener(ShowColourSets);
+            if (customiseTab) customiseTab.onClick.AddListener(ShowCustomise);
+            if (customise) customise.PilotRequested += ShowPilotPicker;
             if (applyButton) applyButton.onClick.AddListener(Apply);
             if (unlockButton) unlockButton.onClick.AddListener(Unlock);
             if (allFilter) allFilter.onClick.AddListener(() => SetFilter(Filter.All));
@@ -166,6 +181,7 @@ namespace CosmicShore.UI
 
         void OnDestroy()
         {
+            if (customise) customise.PilotRequested -= ShowPilotPicker;
             if (!record) return;
             record.Opened -= OnRecordOpened;
             record.Closed -= OnRecordClosed;
@@ -208,8 +224,17 @@ namespace CosmicShore.UI
             var pad = Gamepad.current;
             var events = EventSystem.current;
             bool padFree = pad != null && !record.IsPickerOpen && (!events || events.sendNavigationEvents);
-            if (padFree && pad.rightShoulder.wasPressedThisFrame && !_showing) ShowColourSets();
-            else if (padFree && pad.leftShoulder.wasPressedThisFrame && _showing) ShowRecord();
+            // Record, Colour sets, Customize: RB steps right, LB left (Customize only when its page is wired).
+            if (padFree && pad.rightShoulder.wasPressedThisFrame)
+            {
+                if (_page == Page.Record) ShowColourSets();
+                else if (_page == Page.ColourSets && customise) ShowCustomise();
+            }
+            else if (padFree && pad.leftShoulder.wasPressedThisFrame)
+            {
+                if (_page == Page.Customise) ShowColourSets();
+                else if (_page == Page.ColourSets) ShowRecord();
+            }
 
             // The pad moving onto a row previews its set: one reference compare a frame while the page shows.
             if (!_showing || !events) return;
@@ -228,6 +253,22 @@ namespace CosmicShore.UI
         {
             RevertPreview();
             SetPage(false);
+        }
+
+        /// <summary>The Customize tab: the player's title card and its picks (<see cref="ProfileCustomisePanel"/>).</summary>
+        public void ShowCustomise()
+        {
+            if (!customise) return;
+            RevertPreview();
+            SetPage(Page.Customise);
+            customise.Show();
+        }
+
+        // The Customize page's pilot slot: the choice is the Record tab's favourite-pilot picker.
+        void ShowPilotPicker()
+        {
+            ShowRecord();
+            if (record) record.OpenPilotPicker();
         }
 
         public void ShowColourSets()
@@ -320,20 +361,26 @@ namespace CosmicShore.UI
                 }
         }
 
-        void SetPage(bool colourSets)
+        void SetPage(bool colourSets) => SetPage(colourSets ? Page.ColourSets : Page.Record);
+
+        void SetPage(Page page)
         {
+            _page = page;
+            bool colourSets = page == Page.ColourSets;
+            bool stepAside = page != Page.Record;   // the record and the pilot card make way for either other page
             _showing = colourSets;
+            if (customise && page != Page.Customise) customise.Hide();
             if (group)
             {
                 group.alpha = colourSets ? 1f : 0f;
                 group.interactable = colourSets;
                 group.blocksRaycasts = colourSets;
             }
-            if (record) record.SetHidden(colourSets);
+            if (record) record.SetHidden(stepAside);
             if (pilotCard)
             {
-                pilotCard.alpha = colourSets ? 0f : 1f;
-                pilotCard.interactable = pilotCard.blocksRaycasts = !colourSets;
+                pilotCard.alpha = stepAside ? 0f : 1f;
+                pilotCard.interactable = pilotCard.blocksRaycasts = !stepAside;
             }
             if (veil)
             {
@@ -345,8 +392,9 @@ namespace CosmicShore.UI
             foreach (var g in hideWhileShowing)
                 if (g) g.enabled = !colourSets;
             if (previewStage) previewStage.Showing = colourSets;
-            if (recordTab) recordTab.IsSelected = !colourSets;
+            if (recordTab) recordTab.IsSelected = page == Page.Record;
             if (colourSetsTab) colourSetsTab.IsSelected = colourSets;
+            if (customiseTab) customiseTab.IsSelected = page == Page.Customise;
         }
 
         void SetFilter(Filter filter)

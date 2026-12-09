@@ -969,6 +969,16 @@ HULL_TILE_GAP = 4
 ARROW_W, ARROW_GAP = 26, 6        # the strip's < > chevrons: fixed size (a KitButton sizes itself to its label)
 
 
+def sweep_node():
+    """The highlight sweep across a commit button (ambient, Q1): a KitSpark with a pause between passes, clipped by the
+    button's RectMask2D and kept out of its layout. Kept for the Profile's quest card and the Ark (author_menu_profile,
+    author_menu_ark), which still mount it after the Configure Start button that first carried it was retired."""
+    n = N("StartSweep", "Sweep", R((0, 0), (0, 1), (-48, 0), (48, 0), (0, 0.5)))
+    n.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image((1.0, 1.0, 1.0, 0.35), K.kit_sprite("kit_spark"))) \
+        .add("le", 114, le(ignore=True)).add("sp", 114, M.spark_body(False, period=3.2, pause=0.45, delay=1.0))
+    return n
+
+
 # AIDifficulty (Assets/_Scripts/Data), easiest first; Legendary is the AI with no deliberate mistakes (2026-10-26)
 AI_LEVELS = (("Easy", 1), ("Medium", 2), ("Hard", 3), ("Legendary", 4))
 AI_BTN_H = 52
