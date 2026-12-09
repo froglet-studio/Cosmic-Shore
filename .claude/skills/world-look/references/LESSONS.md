@@ -235,3 +235,9 @@ R3.4. **"Cheap" had already been answered; what was left was time.** The missile
 R3.5. **Pick a seed for the burst's shape, not just its numbers.** Six shards in a cone came out nearly planar with the
    first seed (thinnest/longest 0.15 against a 0.25 floor); a search over seeds found a round one (0.42). With few
    pieces, the seed is part of the look.
+
+R3.6. **A plate shape is an element word: triangles are Mass's.** The bomb's casing shipped as triangles "because the
+   icosahedron's faces are triangles"; Garrett, 2026-12-09: "triangles are reserved for mass. space darts would be
+   better." The plates are now the Space petal's dart (`kite` in effect.py, traced from
+   `Resources/ElementPetals/space_petal.png`). The petals are the element shapes: Mass triangle, Space dart (kite),
+   Charge pentagon, Time rhombus. Pick a plate by the element the thing means, never by the geometry it sits on.

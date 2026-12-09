@@ -7,6 +7,10 @@ reference found by grep on 2026-11-07, the shader read through the material's `m
 (`LOOK_LANGUAGE.md`, the note on "lit") or a flat offender. "To measure" means the look was not read from the asset
 here; `look_kit/audit.py` reads it. Nothing in this table has been confirmed by an owner.
 
+**Plate shapes are element words (Garrett, 2026-12-09).** The petals (`Resources/ElementPetals/`) name them: Mass is
+the triangle (reserved: "triangles are reserved for mass"), Space the dart (`kite`), Charge the pentagon, Time the
+rhombus. A plate that means no element still borrows one; the Grizzly bomb's casing is Space darts.
+
 **Measured once, for the whole table.** Every project shader graph that draws a world thing is a URP Unlit
 sub-target; facets are told by normal nodes in `BlockGraph` (3), `CrystalGraph` (4), `VesselGraph` (3),
 `ShieldShader` (1) and by none in `WispGraph`, `LaserGraph`, `ConicGraph`, `ExplosionGraph`, `RippleGraph`,
