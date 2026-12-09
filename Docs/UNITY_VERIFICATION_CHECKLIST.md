@@ -30713,6 +30713,8 @@ Unity. Verified outside it only: `unity_refcompile` shows no error in any change
 
 ## 🔴 Match intro title-card line-up (2026-12-09, branch claude/project-thread-si5cuu, builds on PR #2655)
 
+**Moved 2026-12-09 (Shombith):** the line-up now shows on the loading screen after Ready (ConnectingPanelController, `MatchIntroLineupSO.loadingMinimumSeconds` = 5): the cards rise while everyone loads, the screen holds at least 5 s, then the camera intro plays with no line-up at its end. Check: cards over the loading screen, the hex gate opens after them, the intro follows.
+
 Frogma Rev 186 "Match intro" (Docs/MENU_REDESIGN_B.md 268.11). Checked offline only: `unity_refcompile` (0 errors in
 changed files; the 32 it reports are the packages this cloud session cannot fetch) and the layout's edit-mode tests
 were written, not run. No Unity compile or play ran.

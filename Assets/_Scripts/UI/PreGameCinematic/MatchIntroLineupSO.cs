@@ -19,8 +19,12 @@ namespace CosmicShore.UI
         public const string ResourcePath = "MatchIntroLineup";
 
         [Header("When")]
-        [Tooltip("Plays the line-up after the camera intro. Off: the intro hands straight to the vessel as before.")]
+        [Tooltip("Shows the line-up on the loading screen after Ready (Shombith, 2026-12-09: the cards while everyone " +
+                 "loads, at least the loading minimum, then the intro). Off: the loading screen as before.")]
         [SerializeField] bool enabled = true;
+        [Tooltip("The least time the loading screen holds the line-up before the intro, in seconds, however fast the " +
+                 "match loads.")]
+        [SerializeField, Min(0f)] float loadingMinimumSeconds = 5f;
         [Tooltip("The fewest pilots (AI included) a match needs for a line-up. A solo run has nobody to line up.")]
         [SerializeField, Min(1)] int minimumPilots = 2;
 
@@ -71,6 +75,7 @@ namespace CosmicShore.UI
 
         public bool Enabled => enabled;
         public int MinimumPilots => minimumPilots;
+        public float LoadingMinimumSeconds => loadingMinimumSeconds;
         public float Stagger => stagger;
         public float Rise => rise;
         public float Hold => hold;

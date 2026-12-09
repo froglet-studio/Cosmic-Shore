@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Text;
 using System.Threading;
 using CosmicShore.Data;
@@ -88,8 +89,19 @@ namespace CosmicShore.UI
                  "longer when the build needs longer.")]
         [SerializeField, Min(0f)] float dwellSeconds = 1f;
 
+        [Header("Title card line-up (Frogma Rev 186 / 188)")]
+        [Tooltip("Every pilot's title card on this screen while the match loads, held at least the style's loading " +
+                 "minimum (5 s) before the intro. Empty loads Resources/MatchIntroLineup; switched off there, or a " +
+                 "solo run, and the screen is as before.")]
+        [SerializeField] MatchIntroLineupSO titleLineup;
+
         bool _showing;
         float _shownProgress;
+
+        MatchIntroLineup _lineup;
+        Func<IReadOnlyList<TitleCardData>> _lineupPilots;
+        float _lineupStart, _lineupNextRefresh;
+        int _lineupCount;
         bool _arenaReady;
         bool _opening;
 
@@ -164,7 +176,10 @@ namespace CosmicShore.UI
         /// <param name="holdUntil">Optional extra hold: after the dwell, the panel stays up until this returns true
         /// (checked once per frame) - the arena-ready gate (PrismTrailBuilder.PollArenaReady), so the player never
         /// sees the structure lay or bloom in.</param>
-        public async UniTask ShowAsync(CancellationToken ct, Func<bool> holdUntil = null)
+        /// <param name="lineupPilots">Optional: every pilot's title card, shown on this screen while it holds (the
+        /// title-card line-up); with it the screen stays up at least the line-up's loading minimum.</param>
+        public async UniTask ShowAsync(CancellationToken ct, Func<bool> holdUntil = null,
+                                       Func<IReadOnlyList<TitleCardData>> lineupPilots = null)
         {
             _shownProgress = 0f;
             _arenaReady = false;
@@ -184,14 +199,24 @@ namespace CosmicShore.UI
             RenderRank();
             if (gate) gate.BeginHold();
             if (stepBar) stepBar.Show(0f, false);
+            float dwell = BeginLineup(lineupPilots) ? Mathf.Max(dwellSeconds, titleLineup.LoadingMinimumSeconds) : dwellSeconds;
 
             try
             {
-                await UniTask.Delay(TimeSpan.FromSeconds(dwellSeconds), ignoreTimeScale: true, cancellationToken: ct);
+                float shown = 0f;
+                while (shown < dwell)
+                {
+                    DrawLineup();
+                    await UniTask.Yield(PlayerLoopTiming.Update, ct);
+                    shown += Time.unscaledDeltaTime;
+                }
                 if (holdUntil != null)
                 {
                     while (!holdUntil())
+                    {
+                        DrawLineup();
                         await UniTask.Yield(PlayerLoopTiming.Update, ct);
+                    }
                 }
 
                 // THIS machine's arena is complete: the bar moves into its last share, the pilots who have reported
@@ -202,8 +227,62 @@ namespace CosmicShore.UI
             }
             finally
             {
+                EndLineup();
                 Hide();
             }
+        }
+
+        // The line-up over this screen: false (nothing shown) with no style, the style off, or too few pilots.
+        bool BeginLineup(Func<IReadOnlyList<TitleCardData>> pilots)
+        {
+            _lineupPilots = pilots;
+            if (pilots == null) return false;
+            if (!titleLineup) titleLineup = MatchIntroLineupSO.Load();
+            if (!titleLineup || !titleLineup.Enabled) return false;
+
+            if (!_lineup)
+                _lineup = MatchIntroLineup.Create(transform, -1, titleLineup,
+                                                  introWords ? introWords.CaptionFont : null,
+                                                  introWords ? introWords.DetailFont : null);
+            _lineup.transform.SetAsLastSibling();
+            _lineup.gameObject.SetActive(true);
+            _lineupStart = Time.unscaledTime;
+            _lineupCount = -1;
+            RefreshLineup();
+            return _lineupCount >= titleLineup.MinimumPilots;
+        }
+
+        // Pilots can still be arriving while the screen holds: the cards are taken again twice a second and laid out
+        // afresh when the count changes.
+        void RefreshLineup()
+        {
+            _lineupNextRefresh = Time.unscaledTime + 0.5f;
+            var pilots = _lineupPilots?.Invoke();
+            int count = pilots?.Count ?? 0;
+            if (count == _lineupCount) return;
+            _lineupCount = count;
+            if (count < titleLineup.MinimumPilots)
+            {
+                _lineup.Clear();
+                return;
+            }
+            var mode = gameData != null ? gameData.GameMode : default;
+            _lineup.Show(pilots, ResolveModeName(mode), DomainColor);
+        }
+
+        void DrawLineup()
+        {
+            if (!_lineup || !_lineup.gameObject.activeSelf) return;
+            if (Time.unscaledTime >= _lineupNextRefresh) RefreshLineup();
+            _lineup.Draw(Time.unscaledTime - _lineupStart, 1f);
+        }
+
+        void EndLineup()
+        {
+            _lineupPilots = null;
+            if (!this || !_lineup) return;
+            _lineup.Clear();
+            _lineup.gameObject.SetActive(false);
         }
 
         /// <summary>
@@ -238,6 +317,7 @@ namespace CosmicShore.UI
                 // reporting once into a null LocalPlayer and hanging on ourselves.
                 playerRoster.ReportLocalReady();
 
+                DrawLineup();
                 await UniTask.Yield(PlayerLoopTiming.Update, ct);
                 waited += Time.unscaledDeltaTime;
             }

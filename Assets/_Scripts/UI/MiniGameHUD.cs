@@ -882,6 +882,7 @@ namespace CosmicShore.UI
                         // The intro is made ready the moment the arena is, while the panel still covers
                         // it: its arena read and caption UI used to land on the reveal frame.
                         bool introPrepared = false;
+                        // Every pilot's title card on the loading screen, at least 5 s, then the intro (Rev 188).
                         await connectingPanel.ShowAsync(ct, () =>
                         {
                             if (!PrismTrailBuilder.PollArenaReady()) return false;
@@ -891,7 +892,7 @@ namespace CosmicShore.UI
                                 PrepareIntro();
                             }
                             return true;
-                        });
+                        }, LineupCards);
                     }
                     finally
                     {
@@ -949,8 +950,6 @@ namespace CosmicShore.UI
                         preGameCinematic.OnCinematicFinished += OnDone;
                         try
                         {
-                            // Every pilot's title card, lined up at the intro's end (Frogma Rev 186).
-                            preGameCinematic.SetLineup(LineupCards(), ResolveDomainColor);
                             // The mode's own intro (a random one from its arena family); the orbit
                             // when the mode has none. Docs/IntroCameras/README.md.
                             preGameCinematic.Play(cinematicLookAtCenter, playerTarget, gameData.GameMode,
@@ -981,7 +980,7 @@ namespace CosmicShore.UI
         readonly List<TitleCardData> _lineupCards = new();
 
         /// <summary>
-        /// One title card per pilot in the match, for the intro's line-up (Frogma Rev 186 "Match intro",
+        /// One title card per pilot in the match, for the loading screen's line-up (Frogma Rev 186 "Match intro",
         /// Docs/MENU_REDESIGN_B.md section 268.11). A pilot's own card (their picks, replicated by the titles
         /// foundation) when it has arrived; otherwise a plain card from their callsign, team and vessel. AI pilots
         /// always get a plain card. The team is always this match's, and You is this machine's pilot.
