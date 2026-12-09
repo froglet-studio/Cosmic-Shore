@@ -386,9 +386,24 @@
       "record {name} 720",
       "menu"
      ]
+    },
+    {
+     "director": "close three-quarter on a big hull instead of a chase of the fastest",
+     "script": [
+      "menu",
+      "hud off",
+      "spawn vessel all 4",
+      "autopilot on",
+      "sec 6",
+      "tq nearest 32 25 12",
+      "slowmo 2",
+      "record {name} 720",
+      "menu"
+     ]
     }
    ],
-   "hypothesis": "Framing against mass instead of open sea removes 'ship on black' at the source."
+   "hypothesis": "Framing against mass instead of open sea removes 'ship on black' at the source.",
+   "learned_from": "E008/E013a (2026-12-09): chasing the fastest vessel at 30 u leaves a small hull (Manta, Sparrow); only the close three-quarter on a big hull (s_real_slowmo at 36 u) filled the frame"
   },
   {
    "id": "s_crowd",
@@ -444,10 +459,26 @@
       "record {name} 720",
       "menu"
      ]
+    },
+    {
+     "director": "moving formation framed close: squadron behind a moving lead, three-quarter at 25 u so several hulls fill the frame",
+     "script": [
+      "menu",
+      "hud off",
+      "spawn vessel all 6",
+      "autopilot on",
+      "sec 6",
+      "squadron ai0 12",
+      "sec 2",
+      "tq ai0 25 30 15",
+      "slowmo 2",
+      "record {name} 720",
+      "menu"
+     ]
     }
    ],
    "hypothesis": "A crowd shot proves it is multiplayer and brings several domain colours into one frame.",
-   "learned_from": "E009 (2026-12-09): a wide orbit of an autopilot fleet shows trail confetti, not vessels; v2 at 85 u also failed on Gbox; a staged formation is next"
+   "learned_from": "E009 (2026-12-09): a wide orbit of an autopilot fleet shows trail confetti, not vessels; v2 at 85 u also failed on Gbox; a staged formation is next; E012: a still formation at 70 u reads as specks, so frame a moving squadron at about 25 u"
   },
   {
    "id": "s_center_subject",
@@ -504,19 +535,21 @@
    "layer": "look",
    "needs": "gbox+code",
    "cost": 3,
-   "prior": 0.5,
+   "prior": 0.65,
    "targets": [
     "no_empty_space",
     "j_depth_light",
     "hue_entropy",
-    "j_premium"
+    "j_premium",
+    "j_ground"
    ],
    "variants": [
     {
      "task": "land the arena backdrop work (PR #1944: parallax shells, per-game sky places) and shoot on it"
     }
    ],
-   "hypothesis": "A sky with depth and a place per game stops every shot sitting on the same flat smear."
+   "hypothesis": "A sky with depth and a place per game stops every shot sitting on the same flat smear.",
+   "learned_from": "E010/E013 (2026-12-09): on current bleeding-edge every take shows pale translucent hulls and the membrane wallpaper; shoot and cut levers cannot move j_premium, j_depth_light or j_ground past 1"
   },
   {
    "id": "l_volumetric_hits",
@@ -558,18 +591,20 @@
    "layer": "look",
    "needs": "gbox+code",
    "cost": 3,
-   "prior": 0.4,
+   "prior": 0.65,
    "targets": [
     "j_depth_light",
     "subject_contrast",
-    "j_premium"
+    "j_premium",
+    "j_ground"
    ],
    "variants": [
     {
      "task": "hulls take the world's light: rim, reflection, emissive engines (footage critique weak link 4)"
     }
    ],
-   "hypothesis": "Lit hulls separate from the ground and stop reading as plastic."
+   "hypothesis": "Lit hulls separate from the ground and stop reading as plastic.",
+   "learned_from": "E010/E013 (2026-12-09): on current bleeding-edge every take shows pale translucent hulls and the membrane wallpaper; shoot and cut levers cannot move j_premium, j_depth_light or j_ground past 1"
   },
   {
    "id": "l_debris_linger",
