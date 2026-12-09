@@ -122,15 +122,30 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void Flare_RisesMonotonicallyToTheAuthoredGain()
+        public void Flare_PartsFaceFromBody_WithoutASnap()
         {
-            float snatchEnd = _config.FlareMultiplier(CrystalCaptureConfigSO.Phase.Snatch, 1f);
-            float suctionStart = _config.FlareMultiplier(CrystalCaptureConfigSO.Phase.Suction, 0f);
+            const CrystalCaptureConfigSO.Phase snatch = CrystalCaptureConfigSO.Phase.Snatch;
+            const CrystalCaptureConfigSO.Phase suction = CrystalCaptureConfigSO.Phase.Suction;
+            const CrystalCaptureConfigSO.Phase absorb = CrystalCaptureConfigSO.Phase.Absorb;
 
-            Assert.AreEqual(1f, _config.FlareMultiplier(CrystalCaptureConfigSO.Phase.Snatch, 0f), 1e-5f);
-            Assert.AreEqual(snatchEnd, suctionStart, 1e-4f);
-            Assert.AreEqual(_config.FlareGain, _config.FlareMultiplier(CrystalCaptureConfigSO.Phase.Suction, 1f), 1e-4f);
-            Assert.AreEqual(_config.FlareGain, _config.FlareMultiplier(CrystalCaptureConfigSO.Phase.Absorb, 1f), 1e-4f);
+            Assert.AreEqual(1f, _config.FaceFlareMultiplier(snatch, 0f), 1e-5f);
+            Assert.AreEqual(1f, _config.BodyFlareMultiplier(snatch, 0f), 1e-5f);
+            // A discontinuity at the phase boundary is a visible pop in the crystal's tone.
+            Assert.AreEqual(_config.FaceFlareMultiplier(snatch, 1f), _config.FaceFlareMultiplier(suction, 0f), 1e-4f);
+            Assert.AreEqual(_config.BodyFlareMultiplier(snatch, 1f), _config.BodyFlareMultiplier(suction, 0f), 1e-4f);
+            Assert.AreEqual(_config.FaceFlareGain, _config.FaceFlareMultiplier(absorb, 1f), 1e-4f);
+            Assert.AreEqual(_config.BodyFlareGain, _config.BodyFlareMultiplier(absorb, 1f), 1e-4f);
+        }
+
+        [Test]
+        public void Flare_IsContrast_NotBrightness()
+        {
+            // LOOK_LANGUAGE rule 4 (LESSONS 9): the face brightens, the body darkens, and the mean
+            // gain stays near 1 - the old 3x on both tones washed the facets into one band.
+            Assert.Greater(_config.FaceFlareGain, 1f);
+            Assert.Less(_config.BodyFlareGain, 1f);
+            Assert.LessOrEqual(_config.FaceFlareGain, 2f);
+            Assert.LessOrEqual((_config.FaceFlareGain + _config.BodyFlareGain) * 0.5f, 1.25f);
         }
 
         [Test]
@@ -142,6 +157,8 @@ namespace CosmicShore.Tests
                 "crystal capture in the game reads its feel from that one asset.");
             Assert.Less(shipped.TotalDuration, 0.5f);
             Assert.Greater(shipped.SuctionAcceleration, 1f, "the shipped flight must accelerate");
+            Assert.AreEqual(1.35f, shipped.FaceFlareGain, 1e-4f, "the flare pair is the spec's (crystal_capture.json)");
+            Assert.AreEqual(0.45f, shipped.BodyFlareGain, 1e-4f, "the flare pair is the spec's (crystal_capture.json)");
         }
     }
 }

@@ -184,3 +184,19 @@ owner said, what the record says replaced it, and what that taught. Numbered lik
     is toned down to a Squirrel-style trail (2026-11-07 follow-up): the Squirrel's prism size (20 x 0.75 x 5.5), no
     element growing its volume, no turn flare." The plan lists it among the accepted yardsticks
     (`Docs/SKILL_TRAINING_PLAN.md:243-244`); the doc calls it a follow-up, and the record holds no "yes".
+
+## 2026-12-09 - round R1, the crystal capture redraw (Garrett: "we put a lot of work into giving each vessel its own omnicrystal effect ... i don't want to loose those advancements. but i can appreciate that these moments could potentially use a bit more juice, but i don't want to over do it.")
+
+R1.1. **Read what already answered the complaint before redrawing it.** The Aug "looks terrible" had been answered
+   twice (the 0.44 s beat, then per-vessel morphs and fusions on 17 and 9 vessels). The first sheet proposed a burst a
+   third of the screen wide in place of all of it; the owner kept the morphs. A redraw in a mature area is a LAYER.
+R1.2. **Measure the offender.** `Assets/_Models/masscrystal.fbx` (the Mass husk) is 60 separate zero-thickness
+   triangles; `Impact.cs` ends it by distance, so its life is 3 / (0.07 x speed) s: 1.4 s at 30, ~12 s slow. Time and
+   omni shared the Mass husk.
+R1.3. **Show the change beside today's, in motion.** `clip.py` (today | subtle, real speed then quarter speed) got
+   "this seems fine" in one line where the still sheet got a scope question.
+R1.4. **What the video showed but the PR left out.** The 3.5 % hull swell and the hull lit in the domain colour: a
+   hull's scale and colour block belong to its animators and its colour system, and a skinned hull renders by bones,
+   so a blind write fights them. They wait for an editor session, not a cloud one.
+R1.5. **An element is a shape.** Each element's shards are the plate the omni crystal is cut from for it (Mass
+   triangle, Charge pentagon, Time rhombus, Space square): the element reads with no colour (rule 7).
