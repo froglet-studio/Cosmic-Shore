@@ -7265,6 +7265,63 @@ reads up close and from across a cell; whether one flora-destruction sound a sec
 what the churn does to grazers, the volume ladder and a ride; the profiler's number for
 `QuasicrystalPhason.Sweep`, for the dissolves and for the regrowth; and devices.
 
+### 37.14 The Quasicrystal Lab — the new lattice beside the old one, in one cell (Dec 2026)
+
+Garrett, 2026-12-09: *"make a new cell and put these in it along with the old quasicrystal
+[flora]. no configuration needed. i should just be able to open the cell and inspect them all
+four elemental versions of the new ones compared to the previous 4 ... static [but] growing
+versions."*
+
+**The cell.** `Quasicrystal Lab` in the Cell Selector (appended to `Cell.CellConfigs` in
+`Menu_Main`, where the selector lives; never a boot world). Eight quasicrystal colonies and no
+fauna:
+
+| | Charge | Mass | Space | Time |
+|---|---|---|---|---|
+| direction from the cell centre, seen from above | +X | +Z | −X | −Z |
+| **upper ring** (28° above the equator) | star shields + phason drift | ← | ← | ← |
+| **lower ring** (28° below) | as shipped: static, growing | ← | ← | ← |
+
+Each element's two colonies sit one directly above the other on a shell at 0.62 of the membrane
+radius (744 u), 698 u apart. A colony is one founder and caps at 24 plants (about 1,400 struts,
+full two minutes after the cell opens), which keeps the largest — Space, on its ×2 lattice, a
+ball of about 265 u — clear of its pair, the nucleus and the membrane. Authored by
+`Tools/Build/author_quasicrystal_lab_assets.py` (`--check` runs with the ship gates): element
+identity read verbatim off the shipped species assets, the phase ladder derived from the mature
+forest so the cell cannot freeze its own specimens, the layout asserted from the same numbers.
+
+**What had to exist for it.** Both systems were global switches, and one cell had to show both
+states at once.
+
+- **A colony can ask for itself.** `FloraVariantTuning.QuasicrystalStarShields` and
+  `.QuasicrystalPhasonDrift`. The founder stamps them on its `QuasicrystalLatticeFrame`
+  (`StarShields`, `PhasonDrift`); a daughter shares the frame, so a colony is in or out as a whole.
+- **Who is in.** For each system: every colony when the switch is on (the config asset's, or
+  the console's `on`); otherwise only the colonies that asked; and the console's `off` silences
+  those too. The global assets still ship off, and no config outside this cell sets either flag
+  (`QuasicrystalLabCellTests` asserts it).
+- **One window.** The drift still has a single window, so the colonies that drift ride the same
+  path. A colony the window does not carry is asked the static window test by growth and is
+  skipped by the dissolve sweep on its shipped depth alone. Once the switch has carried every
+  colony out, every colony stays with the window until it is home and at rest; none is dropped
+  from a window that is away, which would leave it standing in a tiling it no longer grows by.
+- **A founder can be placed.** An assembled flora's founder now roots through
+  `Flora.ResolveDispersalPoint`, so `FloraConfigurationSO.PlantingPens` applies to lattice
+  species as it does to the others; with no pen the roll is the one it always was. Each lab
+  config authors one pen of zero width, which is a point.
+
+**What to expect.** The drift shows on all four upper colonies. The star shields show on Space
+and Time only: Charge is dangerous and Mass runs its own shield regen, and the field arms neither
+(the armour law, 65). The lower ring never changes except by growing.
+
+**Verified outside Unity only.** The shipped registry and both sweeps, run against stand-in
+prisms with one colony that asked and one that did not (2,776 struts each, both config switches
+off): the asking colony re-tiled and wore star shields; the other was strut for strut what it was
+founded as after thirty minutes, with no shield; `off` brought the first home exactly; `on`
+carried both; `auto` after `on` kept both with the window; `off` then `auto` left the old one
+standing and set the new one drifting again; 0 B allocated in 6,000 frames of both sweeps. Not
+run: the cell itself, in the editor.
+
 ---
 
 ## 38. TIME breeds faster — the second elemental law (Aug 2026)

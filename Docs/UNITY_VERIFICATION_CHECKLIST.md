@@ -30357,3 +30357,26 @@ the assembler does not compile outside Unity), any render, any sound, the profil
 - [ ] Profiler, Lattice cell at cap with the drift on: `QuasicrystalPhason.Sweep` per frame and GC Alloc (expected 0 B; simulated mean about 3 us on a desktop CPU), the cost of a frame that dissolves a strut, and of the regrowth. Compare frame time with `quasiphason off` once at rest.
 - [ ] Lattice cell, drift on for twenty minutes: the colonies keep about their strut count (within a few percent), grazers still feed, reproduction still fills the frontier, and the cell's volume ladder (Frenzy) is not pushed across a phase by the churn alone.
 - [ ] Two clients in one cell with the drift on: each sees a whole, valid structure re-tiling; they need not match (flora are client-local), and nothing desyncs that was in sync before.
+
+## Quasicrystal Lab cell: the animated lattice beside the shipped one, per element (2026-12-09, cece/upbeat-fermat-ex7sws)
+
+Garrett, 2026-12-09: a cell that needs no setup, holding each element's quasicrystal twice - once with the star shields
+and the phason drift, once as it shipped (`Docs/ECOSYSTEM.md` 37.14). Not run in Unity. Verified outside it only:
+`unity_refcompile` (player and editor) shows no error in any changed file; `author_quasicrystal_lab_assets.py --check`
+passes (assets match the model, layout clearances hold, Menu_Main lists the cell); the twenty star-field and phason
+edit-mode tests (one new) pass under the stand-ins; the shipped registry and both sweeps were run with one colony that asked and one that did not
+(the asking colony re-tiled and wore stars, the other was unchanged strut for strut after thirty minutes, 0 B allocated).
+Not run: `QuasicrystalLabCellTests` (they load assets through the AssetDatabase), the cell itself, founder placement by
+pen on a real assembled flora, any render.
+- [ ] Run QuasicrystalLabCellTests, QuasicrystalPhasonTests and QuasicrystalStarFieldTests in the Test Runner: all twenty-three pass.
+- [ ] Cell Selector toy in Menu_Main: "Quasicrystal Lab" is offered, and Menu_Main still boots into the world it booted into before.
+- [ ] Open the cell with no console command and no asset edit: eight founders appear, four in an upper ring and four directly below them, Charge on +X, Mass on +Z, Space on -X, Time on -Z, each pair about 700 u apart.
+- [ ] After about two minutes each colony has stopped at 24 plants, and no colony touches its pair, the nucleus or the membrane.
+- [ ] `quasiphason` reads "ON for the colonies that asked (config off) ... carrying only the colonies that asked"; `quasistars` reads the same.
+- [ ] Upper ring: struts dissolve and are laid again, about one a second across the four colonies; Space and Time show star shields forming and fading; Charge stays dangerous and Mass keeps its own armour cadence.
+- [ ] Lower ring, watched for ten minutes: no strut dissolves and no star shield appears; the colonies only grow.
+- [ ] `quasiphason off` and `quasistars off`: the upper ring walks home and sheds its star shields; then `auto` sets it going again and the lower ring stays as it is.
+- [ ] `quasiphason on`: the lower ring re-tiles too; `off` brings both rings home.
+- [ ] Leave the lab for another cell (Lattice): its quasicrystals do not drift and wear no star shields.
+- [ ] A cell with planting pens on a non-lattice species (Swarm) and one with none on a lattice species (Lattice, Blob): founders root where they did before.
+- [ ] Profiler in the lab at cap: `QuasicrystalStars.Sweep` and `QuasicrystalPhason.Sweep` per frame, GC Alloc 0 B.
