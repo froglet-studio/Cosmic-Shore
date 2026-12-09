@@ -1094,6 +1094,21 @@ def _lifecycle_test() -> int:
             problems.append("MISSED  a rework of a field the matrix does not have")
         except AtlasError as e:
             print(f"  refused  a rework of a field the matrix does not have: {e}")
+        # a rework of the vessel's own game card (game:<Asset>), from the workbench's game page
+        try:
+            propose_rework("Sparrow", {"game:Breakwater": {"players": "2-6", "scoring": "lowest"}}, "Claude",
+                           title="Smaller Breakwater", model_dir=md, ledger=ledger)
+            gw = next((r for r in assemble(md)["fleet"]["Sparrow"].get("reworks", [])
+                       if "game:Breakwater" in r["changes"]), None)
+            if not gw or "Breakwater" not in vessel_rework.prompts("Sparrow", assemble(md)["fleet"]["Sparrow"], gw)["all"]:
+                problems.append("a game-card rework did not reach its prompts")
+        except AtlasError as e:
+            problems.append(f"a game-card rework was refused: {e}")
+        try:
+            propose_rework("Sparrow", {"game:Breakwater": {"colour": "red"}}, "Claude", model_dir=md, ledger=ledger)
+            problems.append("MISSED  a game-card rework of a field the card does not have")
+        except AtlasError as e:
+            print(f"  refused  a game-card rework of a field the card does not have: {e}")
         errs = validate(assemble(md))
         if errs:
             problems.append(f"the model is invalid after the rework walk: {errs[0]}")
@@ -1130,7 +1145,7 @@ def main(argv=None) -> int:
     ap_.add_argument("file", type=Path)
     pr = sub.add_parser("propose-rework", help="brainstorm: a vessel rework (an edit of its ability matrix)")
     pr.add_argument("vessel")
-    pr.add_argument("--changes", required=True, help='JSON {element: {field: new value}}; fields in model/rework.yaml')
+    pr.add_argument("--changes", required=True, help='JSON {element or game:<Asset>: {field: new value}}; fields and game_fields in model/rework.yaml')
     pr.add_argument("--title", default="")
     pr.add_argument("--why", default="")
     pr.add_argument("--by", required=True)

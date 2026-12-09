@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-09-prismstats-carries-the-prism-s-position-e15bd4",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-09T07:46:01+00:00",
+  "area": "Prism stats events, Player.ReportPrismStolen_ServerRpc, Amoebius race judge",
+  "summary": "PrismStats carries the prism's position; the steal RPC now moves only the legacy counters (the volume books take steals from the server's field). Prism.BooksOwner / BreakShieldsBy (new partial Prism.Books.cs) attribute stolen volume and broken shells. BroodJudge gains an 'audit: volume-books' spec that runs VolumeBooksAudit in a live Brood Rush match. No wire change.",
+  "branch": "claude/project-thread-5i35t7",
+  "commit": "fd596c686"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-09-steals-are-now-booked-in-the-volume-book-e5bb0c",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-09T07:46:01+00:00",
+  "area": "Treeline and Undermine volume books",
+  "summary": "Steals are now booked in the volume books from the server's own field for every thief (StatsManager.BookSteal), not from the client's report; a stolen prism's volume follows the thief (Prism.BooksOwner), so re-steals and later destructions debit the right pilot. Your generators' needles updated to the new lines. Neither mode sets a zone, so their whole-cell scoring is otherwise unchanged. Found by the new VolumeBooksAudit.",
+  "branch": "claude/project-thread-5i35t7",
+  "commit": "fd596c686"
+}

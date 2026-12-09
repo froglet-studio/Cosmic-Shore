@@ -65,6 +65,28 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 The Untested Lifeforms cell: twelve alpine flora and twelve grown fauna, one of each in each element (`claude/untested-lifeforms-cell`, 2026-12-09, Garrett) — NO C#, GENERATED ASSETS ONLY, NOT OPENED IN UNITY, NOT PLAYED
+
+**What landed.** A new Cell Selector world, **Untested Lifeforms** (`Tools/Build/author_untested_lifeforms_cell.py`),
+holding one specimen of 24 new species in each of their four elements (96 configs, cap 1 each, Arboretum model):
+- **Flora** (`Tools/Build/author_alpine_flora_assets.py`): MossCampion, Saxifrage, Llareta, Haircap, StarMoss, PixieCup,
+  MapLichen, BeardLichen, ReindeerLichen, RockJasmine, RockTripe, GlacierMouse. Each is a `PhyllotacticFlora` prefab
+  (donor `RosetteFlora.prefab`) plus four `_SO_Assets/Lifeforms/<Species> Flora <Element>.asset`. Ports of the alpine NCA
+  lab's twelve SHAPES, not its networks. Preview: `python3 Tools/Build/alpine_flora_preview.py out.png`.
+- **Fauna** (`Tools/Build/fauna_kit/unity_port.py`): Rootvole, Glasscud, Plowsnout, Wisp, Whale, Spore, Weaver, Salp,
+  Beetle, Heron, Copepod, Tern - each four element prefabs and configs, also on the Spawn Matrix.
+
+**Verify in editor.**
+1. Menu_Main > Toy Box > Cell Selector: the list shows **Untested Lifeforms**; pick it. No console errors while it grows.
+2. Within a minute, 48 plants grow through the band (504-1104 u from the centre) and 48 creatures appear (5 s wait).
+   Each flora species: the Time plant is the anchor, Charge's prisms are all danger, Mass is armoured and larger, Space
+   is finer and reaches further. A leaf floating off its stem means the prism ceiling trimmed it (the generator's
+   check says none should).
+3. Each creature's four forms read as four different bodies (Time streamers, Charge one big blade, Mass struts/fins,
+   Space hanging threads). Ride a few: Plowsnout and Rootvole whip, Beetle/Heron lunge.
+4. Judge which of the 24 stay. Shapes worth a second look from the preview: RockTripe is small (16 prisms), Llareta
+   and GlacierMouse are looser than their names.
+
 ### 🔴 B60: a client Relay calls "not connected" leaves at once, not after 10 s and 800 errors (`claude/vibrant-montalcini-d9130c`, 2026-12-08, Yash) — COMPILED WITH UNITY'S ROSLYN, NOT COMPILED IN UNITY, NOT PLAYED
 
 **What landed.** A guest whose game froze long enough for the host to drop it (B36) used to sit in the dead party for
@@ -29199,6 +29221,18 @@ drew the Pilots tab and the Crew morale page (crew, requests, former crew) from 
 - [ ] Win a voyage at difficulty 5 or more with a free bunk: a request can appear; Welcome aboard adds the pilot, Turn away removes the request; a request goes after three voyages.
 - [ ] LB / RB and X / Y / B / A on a pad drive the page.
 
+## The Goby's dart press is never lost (2026-11-30, claude/project-thread-i4cy2y)
+
+Not run in Unity. Reference compile (`Tools/Build/unity_refcompile`, 2026-12-09 on the merged tree): player and
+editor configs clean; the edit-mode tests (`GobyDartPressTests`) are not compiled there and did not run. `GobyDartPress` (new, pure), `GobyPistolDuo` (human Goby
+only), `PERCH_RUN.md` 4.4 and 8.9. Asked for from Shombith's fun card (Perch Run I1, weakest Verb).
+- [ ] Compile; run `GobyDartPressTests` and `GobyPistolTests` (EditMode).
+- [ ] Perch Run I1: tap the dart while the last dart is still in flight; the Goby darts the moment it is ready, at the tapped (short) length.
+- [ ] Hold the dart through the cooldown: the Time gauge fills and the reach ring stands out at once; let go when ready and a full dart flies.
+- [ ] First race after opening the editor: dip the nose at the start and dart; the Goby leaves its start pad (it stopped there within 9 u in Shombith's first race).
+- [ ] Perch Run I3: face a coral head close up and let go; a wide ring stands round the hull for half a second, and the Goby does not move.
+- [ ] Two AI Gobys still race ring to ring as before (the AI never presses).
+
 ## Ark Race: The Tollmoor Crossing as a race of three Arks (2026-11-30, claude/project-thread-1gvsfb)
 
 Not run in Unity (cloud session): the reference compile has no errors in the changed files and the voyage harness (172
@@ -30345,3 +30379,35 @@ failed before this change too) and its AI replica (no row slower; the same four 
 - [ ] Thornline at 1, 2, 5 and 8 pilots, I1 and I4: every vessel faces the start thorn with the first ring visible just past it; the sling on the gun docks on the start thorn for every seat; AI seats sling at once (no lance held at the start).
 - [ ] Thornline I4: no garden ruin stands between a seat and the start thorn.
 - [ ] Online, two clients: both see the same course behind the same start (the latched seed).
+
+## Brood Rush volume books: only the nucleus counts, stolen volume follows the thief, broken shells credit the breaker (2026-12-09, claude/project-thread-5i35t7)
+
+Garrett's 2026-12-09 audit ask. `VolumeBooksAudit` (a scripted scene: known prisms laid, shielded, popped, destroyed and
+stolen inside and outside the nucleus by two team-mates and an opponent, every expected number written down first) ran in
+real Brood Rush matches headless in Amoebius (`"audit": "volume-books"`): trunk passed 130 of 172 checks, this branch 174
+of 174 on three rosters (a team's super-shielded prism now holds the nucleus claim, Garrett's pick). Also
+`unity_refcompile` (no errors in changed files), the Treeline and Undermine generators' `--check`, approvals. Not run: an
+in-editor compile, the EditMode tests in Unity, any Unity play, any networked match.
+
+- [ ] EditMode `VolumeLedgerTests`: all pass.
+- [ ] Brood Rush 3v3 in Unity: the end scoreboard's VC grows only while a pilot lays or grows mass inside the nucleus; no `[BroodRush] Volume books for '<pilot>'` warning bigger than a few prisms.
+- [ ] Brood Rush online, two clients, one an Urchin or a Thresher that steals: the thief's VC and VD and the victim's loss match on the host's scoreboard; the host log shows no books warning for either.
+- [ ] Treeline and Undermine (no zone): scores still count the whole cell, and a steal still scores VC + VD.
+- [ ] Brood Rush: a Shrike's super-shielded nest inside the nucleus holds the claim for its team; Astro League's neutral lining still claims nothing.
+
+## 🔴 Crystal capture R1: contrast flare, shard burst, mate spark (2026-12-09, branch claude/project-thread-oy9di0)
+
+Not run in Unity (no editor in the cloud session; `unity_refcompile` 0 errors in the changed files). Garrett
+approved the offline side by side (`/mnt/project-files/world-look/crystal-capture-side-by-side.mp4`). In the editor:
+
+1. EditMode: `CrystalShardBurstTests` and `CrystalCaptureConfigTests` green.
+2. Goby, Meerkat or Starling takes an OMNI crystal: 8 small prism shards (mixed plates) spray into the wake and are
+   gone in about a third of a second; no flat green shell drifts off. No console error from `Impact` or the pool.
+3. A vessel with no fusion for that element takes an elemental crystal: the crystal's cut sharpens as it flies in
+   (faces brighter, body darker, no white-out), then the element's shards (Mass triangles, Charge pentagons, Time
+   rhombi, Space squares) leave.
+4. Squirrel or Manta takes each element: its own fusion plays exactly as before; at the landing the faces flare
+   without washing out and 5 tiny shards flick off the first face. Check a fresnel crystal (Space) keeps its dark body.
+5. Every other vessel's own omni morph (Squirrel ring, Scarab ball, Dolphin, Honeyguide ...) is unchanged.
+6. Phone tier (Low): the shards still read; Profiler shows no allocation per pickup beyond the fusion's spark.
+

@@ -17,6 +17,10 @@ on:
       - "Docs/LoopAtlas/model/vocabulary.yaml"
       - ".claude/skills/loop-atlas/**"
       - ".claude/skills/froglet-atlas/**"
+      - "Docs/LoopAtlas/model/workbenches.yaml"
+      - "Tools/Build/hud_icons.py"
+      - "Tools/Build/asset_previews.py"
+      - "Tools/Build/fbx_scene.py"
       - ".github/workflows/froglet-atlas-check.yml"
   push:
     branches: [bleeding-edge]

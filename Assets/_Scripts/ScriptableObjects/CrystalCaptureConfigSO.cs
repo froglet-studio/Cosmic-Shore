@@ -1,5 +1,6 @@
 using CosmicShore.Utility;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace CosmicShore.ScriptableObjects
 {
@@ -15,7 +16,8 @@ namespace CosmicShore.ScriptableObjects
     ///   1. SNATCH  - the crystal pops up in scale and kicks AWAY from the vessel. Anticipation:
     ///                the recoil is what sells the pull that follows.
     ///   2. SUCTION - it homes on the vessel's LIVE position, accelerating (never linear), swinging
-    ///                in on an arc, spinning up, shrinking, and flaring brighter as it closes.
+    ///                in on an arc, spinning up, shrinking, and its CUT sharpening as it closes (the
+    ///                faces brighten, the body darkens: contrast, not brightness, since 2026-12-09).
     ///   3. ABSORB  - it collapses into the hull and dissolves out (continuity of existence - a
     ///                crystal never simply stops existing), and the element's spent-crystal husk
     ///                sprays into the vessel's wake as the payoff.
@@ -64,11 +66,19 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("Full rotations the crystal tumbles through over snatch + suction.")]
         [SerializeField, Min(0f)] float spinRevolutions = 2.25f;
 
-        [Header("Flare")]
-        [Tooltip("Brightness multiplier the crystal's colours reach at the hull. The element's HUE " +
-                 "is preserved - this is a brightness flare, never a wash toward white " +
-                 "(Docs/PALETTE.md: scaling a colour pair changes brightness, not contrast).")]
-        [SerializeField, Min(1f)] float flareGain = 3f;
+        [Header("Flare (contrast, not brightness)")]
+        [Tooltip("Multiplier the crystal's BRIGHT (face) colour reaches at the hull. With the body " +
+                 "darkening below, the facets part instead of washing into one bright band " +
+                 "(LOOK_LANGUAGE rule 4; Garrett approved the side by side 2026-12-09). Hue is " +
+                 "preserved (RGB only). Coupled with EnvironmentColors.ElementalCrystalDimming.")]
+        [FormerlySerializedAs("flareGain")]
+        [SerializeField, Range(1f, 2f)] float faceFlareGain = 1.35f;
+
+        [Tooltip("Multiplier the crystal's DULL (body) colour reaches at the hull. Below 1 the " +
+                 "body darkens, which is what makes the cut read (the switch ring's dark body, " +
+                 "bright face). Tools/Build/look_kit/specs/crystal_capture.json holds the same pair " +
+                 "and verify.py gates it.")]
+        [SerializeField, Range(0.1f, 1f)] float bodyFlareGain = 0.45f;
 
         [Header("Payoff")]
         [Tooltip("Spray the element's spent-crystal husk into the vessel's wake on arrival. " +
@@ -85,7 +95,8 @@ namespace CosmicShore.ScriptableObjects
         public float SuctionArcRadii => suctionArcRadii;
         public float SuctionEndScale => suctionEndScale;
         public float SpinRevolutions => spinRevolutions;
-        public float FlareGain => flareGain;
+        public float FaceFlareGain => faceFlareGain;
+        public float BodyFlareGain => bodyFlareGain;
         public bool SpawnHuskBurst => spawnHuskBurst;
 
         /// <summary>Total wall-clock length of a capture.</summary>
@@ -159,14 +170,23 @@ namespace CosmicShore.ScriptableObjects
             };
         }
 
-        /// <summary>Brightness multiplier for the crystal's colours at a point in the capture.</summary>
-        public float FlareMultiplier(Phase phase, float u) => phase switch
+        /// <summary>How far into the flare a point in the capture is: 0 at the touch, 0.35 by the end
+        /// of the snatch, 1 at the hull and through the absorb.</summary>
+        public static float FlareProgress01(Phase phase, float u) => phase switch
         {
-            Phase.Snatch => Mathf.LerpUnclamped(1f, 1f + (flareGain - 1f) * 0.35f, EaseOut(u)),
-            Phase.Suction => Mathf.LerpUnclamped(1f + (flareGain - 1f) * 0.35f, flareGain, EaseIn(u)),
-            Phase.Absorb => flareGain,
-            _ => 1f,
+            Phase.Snatch => 0.35f * EaseOut(u),
+            Phase.Suction => Mathf.LerpUnclamped(0.35f, 1f, EaseIn(u)),
+            Phase.Absorb => 1f,
+            _ => 0f,
         };
+
+        /// <summary>Multiplier for the crystal's bright (face) colour at a point in the capture.</summary>
+        public float FaceFlareMultiplier(Phase phase, float u) =>
+            Mathf.LerpUnclamped(1f, faceFlareGain, FlareProgress01(phase, u));
+
+        /// <summary>Multiplier for the crystal's dull (body) colour at a point in the capture.</summary>
+        public float BodyFlareMultiplier(Phase phase, float u) =>
+            Mathf.LerpUnclamped(1f, bodyFlareGain, FlareProgress01(phase, u));
 
         /// <summary>Opacity at a point in the capture - only the absorb dissolves it out.</summary>
         public static float Opacity(Phase phase, float u) =>

@@ -108,16 +108,16 @@ owner flies it, LESSONS before the next.
 
 | Round | What | Status |
 |---|---|---|
-| R0 | the audit, the baseline gate, the language, the vocabulary, the lessons, the skill | **built 2026-11-07** (the language is a draft) |
-| R1 | the Orca's missile and bomb ("feel cheap"; the GrizzlyBomb's halo and ring quads are the audit's third worst) | proposed |
-| R2 | the crystal capture ("looks terrible") | proposed |
-| R3 | the black hole's vortex ring (the flat ring of 2026-10-24) | proposed |
-| R4 | a trail: the Swordfish's sword-blade ribbons (the audit's worst, 10 signals; the Rhino's until #1968) | proposed |
+| R0 | the audit, the baseline gate, the language, the vocabulary, the lessons, the skill | **built 2026-11-07**; the language confirmed 2026-12-09 |
+| R1 | the crystal capture ("looks terrible") | **built 2026-12-09**, PR open, not yet flown in the editor. Garrett: keep every vessel's own omni morph and elemental hull fusion, "a bit more juice, but i don't want to over do it"; side-by-side video approved ("this seems fine"). Shipped: a contrast flare on the shared capture and at every fusion's mate, the flat husk replaced by 8 prism-cut shards (the element's own omni plate) gone in 0.36 s, a 5-shard spark at the mate. The kit grew `effect.py`, `verify.py` (12 negative controls), `sheet.py`, `clip.py` and `wire_crystal_capture.py`. Held back: the hull swell and hull light from the video (they need the editor, LESSONS R1.4) |
+| R2 | a trail: the Swordfish's sword-blade ribbons (the audit's worst, 10 signals; the Rhino's until #1968) | **picked second** (Garrett 2026-12-09); the first trail as a volume, the template for the Manta, Sparrow and Thresher ribbons and the sniper beam |
+| R3 | the Orca's missile and bomb ("feel cheap"; the GrizzlyBomb's halo and ring quads are the audit's third worst) | **picked third** (Garrett 2026-12-09) |
+| R4 | the black hole's vortex ring (the flat ring of 2026-10-24) | proposed (the lens clause's first test) |
 | gate | rename-safe baseline: a moved offender is not a new one | **built 2026-11-16**: the Swordfish rename (#1968) carried the five `RhinoSwordBladeTracer` trails from `Rhino.prefab` to `Swordfish.prefab` and `--check` went red on bleeding-edge with 10 new and 10 fixed, the same 10. Fingerprints in the baseline pair them as moved. Lesson: **a gate keyed on a path fails every rename, so a rename turns it red for a reason that has nothing to do with the look**; key the offender on what it is, keep the path only to name it, and prove the pairing cannot hide a copy or a changed material |
 
 ## 9. Decisions for Garrett
 
-1. The language's reading of "lit" (section 4), and the lens clause.
-2. The first three effects for the rounds (section 8's order, or another).
+1. ~~The language's reading of "lit" (section 4), and the lens clause.~~ **Confirmed 2026-12-09** (Garrett, "yes").
+2. ~~The first three effects for the rounds.~~ **Picked 2026-12-09** (Garrett, decision card): crystal capture, the Swordfish's sword-blade ribbons, the Orca's missile and Grizzly bomb (section 8, R1-R3).
 3. Whether the flatness gate reads prefabs (today's audit) or only the sheet; and whether Stretch-mode particles
    count as billboards (four effects use Stretch).

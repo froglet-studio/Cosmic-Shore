@@ -29,6 +29,14 @@ work — static hulls, animated crystals, three shader families — is §12. A p
 
 ---
 
+**The mate juice (world-look R1, 2026-12-09, layered on every pair, the fusion itself unchanged):** at the mate the
+faces' bright colour flares to the entry's `flareGain` (1.5, was 2.6 on both tones) while the body darkens to the
+config's `mateBodyGain` (0.7), and the first face to touch throws `mateSpark`
+(`Assets/_Prefabs/LookKit/CrystalFusionMateSpark.prefab`, 5 small shards, 0.22 s) off the skin, in the faces' own
+material and colour. A fresnel crystal keeps its dark body (`_tintHoldsDull`). See `Docs/ECOSYSTEM.md` §31.3.
+
+---
+
 ## 0. History — why the first cut looked like nothing changed
 
 The first push (`c6e2c698`) moved whole prisms rigidly onto the hull. In play it looked "very
