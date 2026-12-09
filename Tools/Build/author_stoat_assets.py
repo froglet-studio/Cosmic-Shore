@@ -448,7 +448,7 @@ def animation_block() -> str:
         "  lopeArch: 0.45\n"
         "  lopeSquash: 0.2\n"
         "  lopeSpeedLink: 0\n"
-        "  cruiseSpeed: 48\n"
+        "  cruiseSpeed: 42\n"
         "  spineArchLift: 0.35\n"
         "  turnBendDegrees: 12\n"
         "  headTurnDegrees: 18\n"

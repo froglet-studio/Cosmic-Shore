@@ -235,7 +235,8 @@ namespace CosmicShore.Tests
         public void Asset_ShipsTheStudiosPace()
         {
             var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            StringAssert.Contains("  catchWarpShare: 1.15\n", text, "studio dpWarp");
+            // 0.8 since 2026-12-10 (Yash: "slow down ... vessel overall speed"); 1.15 before.
+            StringAssert.Contains("  catchWarpShare: 0.8\n", text, "the feel pass");
             StringAssert.Contains("  catchWarpFromPress: 1\n", text, "studio dpWarpHeld");
         }
 
@@ -616,7 +617,7 @@ namespace CosmicShore.Tests
             // turns placedSqueeze), nothing of the stick.
             string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
             StringAssert.Contains("StoatSlingMath.SwingTriggers(ref _swing[0].Pull, ref _swing[1].Pull, squeeze, squeeze,", exec);
-            StringAssert.Contains("  placedSqueeze: 0.5\n", Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset"));
+            StringAssert.Contains("  placedSqueeze: 0.3\n", Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset"));
             StringAssert.DoesNotContain("XSum", exec, "the stick picks no angle");
         }
 
@@ -1041,8 +1042,8 @@ namespace CosmicShore.Tests
             var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
             // The reticle's plane (Yash, 2026-12-10): 100 ahead, out to 60 aside, at rest on the nose line (aimMinSide 20
             // is the autopilot's least now), the stick's position its place; the spawn rate is still Charge's.
-            foreach (var row in new[] { "aimAhead: 100\n", "aimSideMax: 60\n", "aimMinSide: 20\n", "aimScalesWithReach: 1\n",
-                         "aimEaseSeconds: 0.08\n", "aimReturnSeconds: 0.15\n", "aimDeadZone: 0.15\n", "aimBendFullTilt: 0.5\n", "aimFrame: 0\n", "placedSqueeze: 0.5\n", "touchPlacesOnLift: 1\n",
+            foreach (var row in new[] { "aimAhead: 100\n", "aimSideMax: 40\n", "aimMinSide: 20\n", "aimScalesWithReach: 1\n",
+                         "aimEaseSeconds: 0.12\n", "aimReturnSeconds: 0.15\n", "aimDeadZone: 0.2\n", "aimCurve: 1.5\n", "aimBendFullTilt: 1\n", "aimFrame: 0\n", "placedSqueeze: 0.3\n", "touchPlacesOnLift: 1\n",
                          "aiAimSharpDegrees: 0\n",
                          "swingLayCooldown:\n    Enabled: 1\n    Value: 0.3\n    Min: 0.3\n    Max: 0.1\n    element: 1\n" })
                 StringAssert.Contains("  " + row, text);
@@ -1116,13 +1117,14 @@ namespace CosmicShore.Tests
         public void AimHelp_ShipsYashsNumbers_EverySpeedIs20PercentSlower_AndThePathfinderUsesThem()
         {
             var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            foreach (var row in new[] { "flickTurnMax: 2\n", "flickTravelRate: 5\n", "flickEaseSeconds: 0.15\n", "swingSteerGain: 2\n" })
+            foreach (var row in new[] { "flickTurnMax: 1.5\n", "flickTravelRate: 5\n", "flickEaseSeconds: 0.15\n", "swingSteerGain: 1.25\n" })
                 StringAssert.Contains("  " + row, text);
             // Yash, 2026-12-05: "reduce the overall speed of the vessel by 20%". The warp, the pair and the kicks are all
             // multiples of the engine's speed, and the swing turns at v / d, so the one cruise carries every speed with it.
             var prefab = Read(Prefab);
-            StringAssert.Contains("  DefaultThrottleScaler: 48\n", prefab, "60 x 0.8");
-            StringAssert.Contains("  cruiseSpeed: 48\n", prefab, "the lope reads the same at the new cruise");
+            // ...and slower again on 2026-12-10 (Yash, after flying the aimed hole: "slow down ... vessel overall speed"): 48 -> 42.
+            StringAssert.Contains("  DefaultThrottleScaler: 42\n", prefab, "60 x 0.8, then the feel pass");
+            StringAssert.Contains("  cruiseSpeed: 42\n", prefab, "the lope reads the same at the new cruise");
             string path = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatPathfinderExecutor.cs");
             StringAssert.Contains("StoatSlingMath.SteerScale(_boost, sc.SteerSteadiness, sc.SteerFloor) * AimGain(sc) : 1f;", path,
                 "a person's thumb only, folded into the one turn writer");

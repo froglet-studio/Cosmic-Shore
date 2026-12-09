@@ -245,12 +245,13 @@ No fifth icon for "aim": the reticle is the aim's display, and the right-stick h
 | Field | Starts at | What it is |
 |---|---|---|
 | `aimAhead` | 100 u | the aim plane's depth along the nose (was `loneAhead`) |
-| `aimSideMax` | 60 u | the full stick's distance from the nose line (today's pair side) |
+| `aimSideMax` | 40 u (60 before decision 11) | the full stick's distance from the nose line |
 | `aimMinSide` | 20 u | the closest to the nose line an AUTOPILOT lays a hole (was `loneSide`); a person's reticle rests on the nose line since decision 9 |
-| `aimBendFullTilt` | 0.5 | the share of the stick's range at which a hole turns the trigger's whole turn; below it the turn is in proportion to the tilt, 0 at rest (decision 9) |
+| `aimBendFullTilt` | 1 (0.5 before decision 11) | the share of the stick's range at which a hole turns the trigger's whole turn; below it the turn is in proportion to the tilt, 0 at rest (decision 9) |
 | `aimScalesWithReach` | on | multiply the three by Space's `orbitReach` |
-| `aimEaseSeconds` / `aimReturnSeconds` | 0.08 s / 0.15 s | the reticle's ease while aimed, and back to rest when the stick is let go |
-| `aimDeadZone` | 0.15 | below this the stick is at rest |
+| `aimEaseSeconds` / `aimReturnSeconds` | 0.12 s (0.08 before decision 11) / 0.15 s | the reticle's ease while aimed, and back to rest when the stick is let go |
+| `aimDeadZone` | 0.2 (0.15 before decision 11) | below this the stick is at rest |
+| `aimCurve` | 1.5 (new, decision 11) | the right stick's response curve: the tilt past the dead zone raised to this power (1 = in proportion) |
 | `aimFrame` | Camera | Camera (up on the stick is up on the screen) or Hull (the hull's own right / up) |
 
 And in `StoatSwingReticleConfigSO` (look only): `aimAlpha` 0.55, `aimFailAlpha` 0.25, `aimHorizonScale` 3,
@@ -367,6 +368,57 @@ Yash confirmed the artifact and said "all recommended, let's play it", with two 
       small, left as it is. The ghost's lattice is rebuilt each frame it moves, which costs time but places it exactly.
     - If it still shakes in play, the next suspects are the camera's own motion (the aim plane's side axes are the
       camera's) and the forecast's step at warp speed; `aimEaseSeconds` is the smoothing knob.
+11. **The feel pass: slower, a smaller aim area, a gentler bend** (Yash, 2026-12-10, after playing #2694 / #2695:
+    "I cant go forward or even control the vessel, the mechanics are done as stated, but very uncontrollable, all the
+    time its getting over aimed, we may need to slow down sensitivity, vessel overall speed, area of aim for blackhole
+    spawn"). The mechanics are unchanged; only numbers moved, plus one new number (`aimCurve`). What the code and the
+    numbers said was wrong (nothing was captured in the editor):
+    - **He could not go forward** because in the build he played every hole turned him. The reticle rested 20 u to
+      the side and a tap turned `placedSqueeze` 0.5 = 97.5 degrees (a held trigger up to 180). Decision 9 (the rest
+      hole turns 0 degrees) is the fix and ships in the same PR as this pass.
+    - **Over-aim, the right stick.** After decision 9 the whole turn was back at half tilt, with no response curve:
+      0.3 of the stick already bent the path 34 degrees on a tap, half the stick 80, and the reticle swept 60 u (31
+      degrees of view) either side.
+    - **Speed against turn.** The left stick turns the hull 48 degrees a second at any speed (`steerSteadiness` 1), so
+      the turning circle grows with the speed: 57 u at cruise, 107 u once a hole is laid (the warp starts at the
+      press), 179 u in a swing. The hole is 100 u ahead: 1.1 s away once laid. Then the throw's speed fades over 6 s.
+    - **The left stick itself is not too sharp at rest**: it already has a curve (`BaseInputStrategy.Ease`: half tilt is
+      29 % of the turn) and the gamepad's own dead zone, and hands off it turns nothing. What over-steered was the
+      FLICK (a quick correction doubled the turn) and the swing steer (doubled again while a hole swings you: 192
+      degrees a second from the stick against the swing's own 180).
+    - **Ruled out:** the autopilot never drives a person's hull; the swing only fights the stick through the swing
+      steer above; the hole's reach (100 u) decides only whether a placed hole catches, not how hard it bends.
+
+    | Number (where) | Was | Now | Why |
+    |---|---|---|---|
+    | `DefaultThrottleScaler` (Stoat.prefab) | 48 u/s | 42 | overall speed down (Yash asked); turning circle at cruise 57 -> 50 u |
+    | `catchWarpShare` (StoatSlingConfig) | 1.15 | 0.8 | a laid hole flies you at x1.6 (67 u/s) instead of x1.86 (89); a swing at x2.53 (106 u/s) instead of x3.13 (150). Time to a laid hole 1.1 -> 1.5 s; turning circle in a swing 179 -> 127 u |
+    | `aimSideMax` | 60 u | 40 | the aim area: the reticle sweeps 22 degrees either side instead of 31 |
+    | `aimDeadZone` | 0.15 | 0.2 | a resting or brushed thumb aims nothing, so a press is the straight slingshot |
+    | `aimCurve` (new) | 1 (none) | 1.5 | small tilts are fine: half tilt is 35 % of the way out; full tilt is still the rim |
+    | `aimBendFullTilt` | 0.5 | 1 | the whole turn only at full tilt (it was back at half) |
+    | `placedSqueeze` | 0.5 (97.5 deg) | 0.3 (64.5 deg) | a tapped hole's turn at full tilt. Held, the trigger still reaches 180 at full tilt |
+    | `aimEaseSeconds` | 0.08 s | 0.12 | a twitch moves the reticle less |
+    | `flickTurnMax` | 2 | 1.5 | a quick correction no longer doubles the turn |
+    | `swingSteerGain` | 2 | 1.25 | the stick no longer out-turns the swing (4 x with the flick before, 1.9 x now) |
+    | `cruiseSpeed` (StoatAnimation, look only) | 48 | 42 | the lope reads the same at the new cruise |
+
+    The bend a TAPPED hole gives, by raw right-stick tilt: 0.3 -> 34 degrees before, 3 now; 0.5 -> 80 before, 15 now;
+    0.75 -> 97.5 before, 37 now; full -> 97.5 before, 64.5 now (180 with the trigger held all the way, as before).
+    - **The AI.** It reads none of the aim or stick numbers (it aims with `AiAim` at `aimMinSide`, its squeeze is its
+      own, the flick and the steadiness are a person's only). It does fly the same hull, so it is slower too: in the
+      model (`stoat_orbit_sim.py`, the Slingshot copy's rows, 4 courses a rung; the model's swing geometry is older
+      than the shipped one, so read the change, not the seconds) its Slingshot race goes from 64 / 65 / 63 / 66 s to
+      89 / 84 / 88 / 90 s at I1-I4, every race finished, no more gates missed. Not raced in the editor.
+    - **Slingshot's rungs.** The course is cut for a 60 u/s cruise and a 150 u/s swing on the same 48 degree turn
+      (`SlingshotCourse`), so a slower Stoat fits every corner with more room: nothing breaks, the rungs get easier
+      and about a third longer. I3 and I4 (challenging, very hard) may want tighter gaps or belts to keep their
+      rung; that is a re-authoring of the game, not done here, and the mode still does not touch the vessel.
+    - **Regatta.** The Stoat's speed feeds `regatta_balance.py`: its place in the fleet moves with these numbers.
+    - **If it is still not right, nudge these** (all in `StoatSlingConfig.asset` unless said): `aimCurve` (up = softer
+      small tilts), `aimSideMax` (down = smaller aim area), `catchWarpShare` (down = slower with a hole up; 0 = no
+      warp at all), `placedSqueeze` (down = a tap bends less), and the cruise, `DefaultThrottleScaler` on
+      `Stoat.prefab`.
 
 ---
 

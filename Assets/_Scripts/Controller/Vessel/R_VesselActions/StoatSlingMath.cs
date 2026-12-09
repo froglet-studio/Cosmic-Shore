@@ -710,12 +710,16 @@ namespace CosmicShore.Gameplay
         /// Where the right stick asks the reticle to be on the aim plane, in the unit disc (Yash, 2026-12-10: POSITION, not
         /// rate): the stick's own position, rescaled so the edge of <paramref name="deadZone"/> is the centre and full
         /// push is the rim. Inside the dead zone it is the centre: the reticle goes back to rest, like a stick recentring.
+        /// <paramref name="curve"/> is the response curve (Yash, 2026-12-10: "all the time its getting over aimed"): the
+        /// push past the dead zone raised to it, so above 1 a small tilt moves the reticle less and full tilt is still the
+        /// rim (1.5: half tilt is 35% of the way out). 1 = in proportion.
         /// </summary>
-        public static Vector2 AimTarget(Vector2 stick, float deadZone)
+        public static Vector2 AimTarget(Vector2 stick, float deadZone, float curve = 1f)
         {
             float push = stick.magnitude, dead = Mathf.Clamp(deadZone, 0f, 0.95f);
             if (push <= dead) return Vector2.zero;
-            return stick / push * Mathf.Clamp01((push - dead) / (1f - dead));
+            float past = Mathf.Clamp01((push - dead) / (1f - dead));
+            return stick / push * (curve > 1f ? Mathf.Pow(past, curve) : past);
         }
 
         /// <summary>The reticle eased toward <paramref name="target"/> over about <paramref name="seconds"/>, so a twitch

@@ -55,9 +55,9 @@ fling, the warp, the pair's maths, the strokes) is unchanged; only WHERE a hole 
 | Input | What happens |
 |---|---|
 | **Left stick** | flies the hull, one thumb: pitch, yaw and bank, at full throttle (`StoatVesselTransformer`: the base vector flight on the Stoat's warp clock, only the stick it reads changed) |
-| **Right stick** | its POSITION is the hole RETICLE's place (eased `aimEaseSeconds` 0.08 s; `aimDeadZone` 0.15) on a plane `aimAhead` 100 u ahead, out to `aimSideMax` 60 u, all × Space; let go and it returns to rest in `aimReturnSeconds` 0.15 s, ON the nose line (Yash, 2026-12-10: at rest the path goes straight on). Read in the camera's frame (`aimFrame`): up on the stick is up on the screen |
+| **Right stick** | its POSITION is the hole RETICLE's place (eased `aimEaseSeconds` 0.12 s; `aimDeadZone` 0.2; the tilt past it raised to `aimCurve` 1.5, so a small tilt is a small move) on a plane `aimAhead` 100 u ahead, out to `aimSideMax` 40 u, all × Space; let go and it returns to rest in `aimReturnSeconds` 0.15 s, ON the nose line (Yash, 2026-12-10: at rest the path goes straight on). Read in the camera's frame (`aimFrame`): up on the stick is up on the screen |
 | **RT press** (`InputEvents.RightStickAction`, 1) | places a black hole at the reticle; it lives its full `swingSeconds` 4 s whether RT is held or not |
-| fly past it | it swings you: a hole not held turns `placedSqueeze` 0.5 (97.5°); hold RT and the squeeze picks the angle as before. **The bend follows the tilt:** that turn × how far the right stick was tilted when the hole was placed, the whole turn from `aimBendFullTilt` 0.5 of its range out. Placed at rest it turns 0°: you fly through it and are thrown straight on, keeping the warp (the forward slingshot) |
+| fly past it | it swings you: a hole not held turns `placedSqueeze` 0.3 (64.5°); hold RT and the squeeze picks the angle as before. **The bend follows the tilt:** that turn × how far the right stick was tilted when the hole was placed, the whole turn only at full tilt (`aimBendFullTilt` 1; the feel pass of 2026-12-10, `Docs/Stoat/CONTROLS_PLAN.md` decision 11). Placed at rest it turns 0°: you fly through it and are thrown straight on, keeping the warp (the forward slingshot) |
 | **RT release** | mid-swing, and only if the swing was caught during this hold: lets you go at once. A tap never throws |
 | **RT again, on the other side of the nose, the first hole still up** | THE PAIR, the straight warp (`StoatSlingMath.OppositeSides`); no window, no second button |
 | **RT again while a hole is swinging you** | a swimming stroke, laid at the reticle |
@@ -117,14 +117,16 @@ https://claude.ai/artifact/VZYFLzf9hhq4i29ybSAxGj (Yash set 100 / 20, 0.1 s and 
 reduce, boost speed is 20% reduce"; "swifting my thumbstick ... should rotate more ... moving my thumbstick slowly ...
 slow down its rotation"; "it's harder to aim if I wanna ... pitch up and pitch down"; "I don't want to lose my freedom of
 180-degree turns"). Three changes, played first on the artifact https://claude.ai/artifact/VZYFLzf9hhq4i29ybSAxGj:
-- **Every speed 20 % slower.** Stoat.prefab's `DefaultThrottleScaler` is 48 (60 before). The warp, the pair's bonus and the
+- **Every speed 20 % slower.** Stoat.prefab's `DefaultThrottleScaler` is 48 (60 before). **Slower again on 2026-12-10**
+  (Yash, after flying the aimed hole: "slow down ... vessel overall speed"): the cruise is 42 and `catchWarpShare` 0.8, so a
+  laid hole flies you at 67 u/s and a swing at 106 (89 and 150 before); the lope reads 42. The warp, the pair's bonus and the
   kicks are all multiples of the engine's speed, and the swing turns you at v / d, so the one cruise carries every speed
   with it, and the swing's curve keeps its shape. The lope (`StoatAnimation.cruiseSpeed`) reads 48 too. The Slingshot
   course stays cut for 60 (`SlingshotCourse.StoatThrottleScaler`): a slower hull turns tighter, so every corner stays flyable.
 - **Flick turn.** How fast the thumbs MOVE (`StickTravel` on the eased sticks, eased over `flickEaseSeconds` 0.15 s) raises
-  the stick's turn up to `flickTurnMax` 2 × at `flickTravelRate` 5 travel a second (smoothstep below; `AimGain`). A slow,
+  the stick's turn up to `flickTurnMax` 1.5 × (2 × before 2026-12-10) at `flickTravelRate` 5 travel a second (smoothstep below; `AimGain`). A slow,
   steady thumb turns at the plain rate, so a small correction stays small.
-- **Swing steer, and the arrow follows the sticks.** While a hole swings you the sticks turn `swingSteerGain` 2 × as fast,
+- **Swing steer, and the arrow follows the sticks.** While a hole swings you the sticks turn `swingSteerGain` 1.25 × as fast (2 × before 2026-12-10: with the flick it was 4 ×, more than the swing itself),
   so you can lift the swing out of its plane and aim the exit. The trigger still sets how far the hole turns you (up to
   180°). The reticle's forecast (`PredictSwing` with a steer rate, `StoatSlingExecutor.StickSteerRate`) flies the sticks as
   they are held, so the path and the exit arrow move as you steer.
@@ -203,11 +205,11 @@ the replicated edges; the squeeze does not, and the reticle is local to the pilo
 | `pairTriggerMargin` | 0.2 | two squeezes this close count as even (the pass flies straight); past it the harder trigger bends the pair its way |
 | `reticle` | `StoatSwingReticleConfig` | the swing reticle's look (material, fades, the forecast's step and length, path, fan, lattice) |
 | `swingKickShare` | **0** | the share of the second push (squeeze × Mass's `launchPower`, under `speedCapShare` / `warpKickCapCruise`) |
-| `catchWarpShare` / `pressWarpShare` / `orbitSpeedBonus` / `momentumSeconds` | 1.15 / 0.5 / 0.15 / 6 s | the warp: its share of the boost, before the swing, the bonus while swinging, the momentum's fade |
+| `catchWarpShare` / `pressWarpShare` / `orbitSpeedBonus` / `momentumSeconds` | 0.8 (1.15 before 2026-12-10) / 0.5 / 0.15 / 6 s | the warp: its share of the boost, before the swing, the bonus while swinging, the momentum's fade |
 | `timeUpgradeChains` | on | TIME 5, Chain (2026-12-04): a swing that starts while the last throw is still fading gets that throw back, holds it through the swing, and throws at the larger of its own throw and the kept one (`StoatSlingMath.ChainFlingClock`); its own throw is read from the pathfinder's `SwingClock`, without the kept speed, so linked swings never stack |
 | `rippleSeparation` | 90 u | what the Charge ripple a collapsing hole throws reads |
-| `flickTurnMax` / `flickTravelRate` / `flickEaseSeconds` | 2 / 5 a second / 0.15 s | flick turn: a fast thumb turns up to 2 × the stick's rate, a slow one the plain rate; a person's thumb only (Yash, 2026-12-05) |
-| `swingSteerGain` | 2 | while a hole swings you the sticks turn this many times as fast, to aim the exit (Yash, 2026-12-05) |
+| `flickTurnMax` / `flickTravelRate` / `flickEaseSeconds` | 1.5 / 5 a second / 0.15 s | flick turn: a fast thumb turns up to 1.5 × the stick's rate, a slow one the plain rate; a person's thumb only (Yash, 2026-12-05) |
+| `swingSteerGain` | 1.25 | while a hole swings you the sticks turn this many times as fast, to aim the exit (Yash, 2026-12-05) |
 | `steerSteadiness` / `steerFloor` | 1 / 0.3 | steering at speed: the stick keeps clock^-steadiness of its turn rate (1 = as many degrees a second at any warp as at cruise), never under the floor |
 | `aiSlingMinTurnDegrees` / `aiSlingIntervalSeconds` / `aiSlingMinDistance` / `aiWarpMinDistance` / `aiSwingFaceDegrees` / `aiWarpPressesPair` | 20° / 0.941 s / 123 u / 0 / 8° / off | the autopilot (Slingshot flies its trained copy, `Resources/AIBoostPolicies/StoatSlingConfig_Slingshot.asset`) |
 | `holdStartEvent`, `swingStartEvent`, `swingFlingEvent` | listed placeholders | FMOD slots |
