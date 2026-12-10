@@ -1,14 +1,14 @@
 {
-  "id": "2026-12-10-risky-merge-pr-2728-fix-racing-count-rin-f8e819",
+  "id": "2026-12-10-risky-merge-pr-2728-fix-racing-count-rin-80420b",
   "to": "Garrett",
   "by": "Garrett",
-  "date": "2026-12-10T21:07:42+00:00",
+  "date": "2026-12-10T21:15:43+00:00",
   "area": "risky merges",
   "summary": "Risky merge PR #2728 (fix(racing): count rings and own blasts across slow frames) went in without waiting for you.",
-  "why": "shared AI code every AI hull runs: Assets/_Scripts/Controller/Arcade/Racing/GateRaceController.cs",
+  "why": "merged past a review rule (no approving review): no approving review; shared AI code every AI hull runs: Assets/_Scripts/Controller/Arcade/Racing/GateRaceController.cs",
   "branch": "claude/low-fps-ring-blast-sweep",
   "pr": 2728,
-  "commit": "cd76867de",
+  "commit": "926c04919",
   "paths": [
     "Assets/_Scripts/Controller/Arcade/Racing/CrystalRaceRing.cs",
     "Assets/_Scripts/Controller/Arcade/Racing/GateRaceController.cs",
@@ -18,9 +18,15 @@
     "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/GrizzlyTriggerBombExecutor.cs",
     "Assets/_Scripts/Tests/Editor/GrizzlyTriggerBombTests.cs",
     "Assets/_Scripts/Tests/Editor/RingThreadProbeTests.cs",
+    "Docs/Approvals/Garrett/2026-12-10-risky-merge-pr-2728-fix-racing-count-rin-f8e819.json",
     "Docs/UNITY_VERIFICATION_CHECKLIST.md"
   ],
   "risky": [
+    {
+      "key": "ruleset-bypass",
+      "name": "merged past a review rule (no approving review)",
+      "detail": "no approving review"
+    },
     {
       "key": "shared-ai",
       "name": "shared AI code every AI hull runs",
