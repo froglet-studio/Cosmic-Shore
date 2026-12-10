@@ -118,6 +118,57 @@ Details and what a person still has to look at: `Docs/UNITY_VERIFICATION_CHECKLI
 
 Held by `HeadlongRuinsTests` (8, offline in the harness with four negative controls of their own).
 
+## 0b. Starting debris (`HeadlongDebris`, `HeadlongController.Debris.cs`; Garrett, 2026-12-09) - raced headless in the real game, not looked at by a person
+
+Garrett, 2026-12-09: "rhino time arcade game needs initial debris so the first lap is fun because your plow has stuff
+to hit."
+
+**Why lap 1 was the slow one.** Since #2233 the ramp burns a tank that only ploughing fills (0.0018 a prism, empty at
+the start), and an empty tank tops the ramp out at 125 u/s. From lap 2 on, the Rhino ploughs its OWN trail from the lap
+before, so the tank fills; on lap 1 there is no trail. A hedge is a wall 4 u thick, so a pass through one pays almost
+nothing. Measured headless (below), the shipped AI's lap 1 took 48-57 s against 20-26 s for laps 3-5.
+
+**What is laid.** Rubble on the line down the middle of every leg: a clump of tumbled plain blocks (6-12 u) every
+~45 u, each a short drift 20 u round the leg's flown line (the Hermite curve through the two rings along their axes,
+`SpearlineRuins.LinePoint`, which is where pilots fly: they stray 10-40 u off the straight gate-to-gate line, and a
+first version on that line was met about one block in eight). Nothing within 120 u of a ring, in another leg's lane
+(40 u), in a hedge, on a Time crystal or in an I4 ruin or wheel sweep. Laid once when the course is raised and never
+stood back up: lap 1 meets it whole, later laps meet what the plough threw aside. Blue, like the hedges (`debrisDomain`).
+
+| | blocks a lap (median) | a blade on the flown line ploughs, lap 1 | 12 u off the line |
+|---|---|---|---|
+| I1 | 1373 | 490 blocks, 0.88 of a tank | 0.71 |
+| I2 | 1251 | 462, 0.83 | 0.66 |
+| I3 | 1230 | 449, 0.81 | 0.63 |
+| I4 | 1279 | 473, 0.85 | 0.67 |
+
+The rungs keep the same rubble, a little thinner going up (22 / 20 / 19 / 18 blocks a clump): debris is the first lap's
+fuel, not a rung's difficulty. `bash Tools/Build/headlong_course_harness/run.sh --debris` prints the table.
+
+**The AI steers down the rubble** (`aiPloughsDebris`, `TryDebrisAim`): on a leg that still has a clump lying 60-260 u
+ahead, it aims along the bearing to that clump, 450 u out (`aiDebrisAimReach`: aimed at the clump itself, 60 u away,
+the corner brake held it at cruise). A clump with under 35% of its blocks in place is ploughed and skipped. The thorn
+window (I3) still comes first. A choice of the mode's AI, not of the vessel.
+
+**Measured** in the real game (Amoebius headless race judge, the shipped Rhino AI alone, seeds 1-3, five laps; before =
+bleeding-edge 34f9aa5b; medians, lap 1 in brackets):
+
+| | I1 | I2 | I3 | I4 |
+|---|---|---|---|---|
+| Legendary, before | 140.6 s (48.5) | 153.2 (51.0) | 191.4 (56.3) | 160.8 (52.7) |
+| Legendary, debris | 109.4 (23.0) | 112.9 (22.6) | 160.8 (44.2) | 118.3 (24.4) |
+| Medium, before | 229.0 (49.4) | 223.9 (50.2) | 234.1 (55.9) | 213.2 (52.9) |
+| Medium, debris | 118.9 (22.0) | 164.1 (43.2) | 181.4 (45.8) | 148.8 (31.4) |
+
+Lap 1 now runs as fast as the laps after it at I1, I2 and I4 (Legendary). I3 gains least: the thorn window takes the
+AI off the rubble for the 400 u before each of the three thorn hedges. Every race finished. **The ladder shape is
+unchanged and still wrong** (I3 is the slowest rung and I4 sits near I1-I2, before and after); that is the course, not
+the debris (Docs/LoopAtlas/BOARD.md "ladder").
+
+**Not measured:** frame rate with ~1300 more prisms on the hedges' 780-2000 (and the I4 ruins' ~680); how it looks;
+whether a person reads the rubble as the line to follow. Held by `HeadlongDebrisTests` (7) and four negative controls in
+the harness, which also holds `FuelPerPrism` to `RhinoPloughFuelByPrismEffect`.
+
 ## 1. What the mode is asking
 
 The Rhino's ramp boost pays **full** power only while the pilot holds full throttle and

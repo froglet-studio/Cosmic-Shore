@@ -1071,6 +1071,10 @@ namespace CosmicShore.Gameplay
         /// </summary>
         protected virtual void OnServerTick() { }
 
+        /// <summary>The most gates one frame's segment may thread. Two consecutive gates in one frame already needs a
+        /// very long frame at full speed; the cap only bounds the loop.</summary>
+        const int MaxGatesPerFrame = 4;
+
         static readonly Unity.Profiling.ProfilerMarker s_pmUpdate = new("Race.GateRace.Update");
         void Update()
         {
@@ -1108,7 +1112,7 @@ namespace CosmicShore.Gameplay
             LightLocalNextGate();
             TickRaceToasts();
 
-            float maxStep = maxPlausibleSpeed * Time.deltaTime * 2f + 5f;
+            float maxStep = RingStepGuard.MaxStep(maxPlausibleSpeed);
             float maxStepSqr = maxStep * maxStep;
 
             var players = gameData.Players;
@@ -1170,24 +1174,36 @@ namespace CosmicShore.Gameplay
                     continue;
                 }
 
-                // A respawn, an eject or a frame-rate hitch is not a gate.
+                // A respawn or an eject is not a gate (the guard spans the last two frames: RingStepGuard).
                 if ((cur - prev).sqrMagnitude > maxStepSqr) continue;
 
-                int index = run.Optimistic;
-                if (index < 0 || index >= RaceLength) continue;   // finished the course
-
-                int ringNo = RingIndexFor(index);
-                if (!_rings[ringNo]) continue;
+                // EVERY gate the frame's segment threads, in order, not only the first. A long frame at full
+                // speed (a low frame rate, a boosting Manta) can carry a hull through the next gate AND the one
+                // after it; the next frame's segment starts past both, so a second gate left for it was never
+                // credited and the pilot was stuck short of a ring already flown (Garrett, 2026-12-09). The
+                // reports go in order, so the server's one-equality validation accepts each in turn. A gate
+                // that stands where the last one did (one hoop drawn for two) is left to the next crossing.
                 bool hullThreads = HullThreadsWhileProbeLive || !run.Probe.Live;
-                if (!(hullThreads && ThreadsGate(ringNo, prev, cur))
-                    && !(probesFlew > 0 && run.Probe.AnyCrossed((race: this, ringNo), static (s, a, b) => s.race.ThreadsGate(s.ringNo, a, b))))
-                    continue;
+                int lastRing = -1;
+                for (int credited = 0; credited < MaxGatesPerFrame; credited++)
+                {
+                    int index = run.Optimistic;
+                    if (index < 0 || index >= RaceLength) break;   // finished the course
 
-                run.Optimistic = index + 1;
-                run.LastReportTime = Time.time;
+                    int ringNo = RingIndexFor(index);
+                    if (!_rings[ringNo] || ringNo == lastRing) break;
+                    if (lastRing >= 0 && (_rings[ringNo].transform.position - _rings[lastRing].transform.position).sqrMagnitude < 1f) break;
+                    if (!(hullThreads && ThreadsGate(ringNo, prev, cur))
+                        && !(probesFlew > 0 && run.Probe.AnyCrossed((race: this, ringNo), static (s, a, b) => s.race.ThreadsGate(s.ringNo, a, b))))
+                        break;
 
-                if (IsServer) SwitchThreadScoring.Credit(stats, index);
-                else if (p is Player netPlayer) netPlayer.ReportSwitchThreaded_ServerRpc(index);
+                    lastRing = ringNo;
+                    run.Optimistic = index + 1;
+                    run.LastReportTime = Time.time;
+
+                    if (IsServer) SwitchThreadScoring.Credit(stats, index);
+                    else if (p is Player netPlayer) netPlayer.ReportSwitchThreaded_ServerRpc(index);
+                }
             }
 
             PruneDepartedPilots(players);

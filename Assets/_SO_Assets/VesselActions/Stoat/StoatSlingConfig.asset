@@ -23,6 +23,7 @@ MonoBehaviour:
     UseFloor: 1
     Floor: 0.5
   orbitSpeedBonus: 0.15
+  straightPassBonus: 0.3
   launchPower:
     Enabled: 1
     Value: 1
@@ -43,15 +44,18 @@ MonoBehaviour:
   swimMirrorReachShare: 0.9
   swingEaseSeconds: 0.2
   swingHoldGain: 3
-  aimAhead: 100
-  aimSideMax: 60
+  aimAhead: 85
+  aimSideMax: 35
   aimMinSide: 20
   aimScalesWithReach: 1
-  aimEaseSeconds: 0.08
+  aimEaseSeconds: 0.12
   aimReturnSeconds: 0.15
-  aimDeadZone: 0.15
+  aimDeadZone: 0.2
+  aimCurve: 1.5
+  aimBendFullTilt: 1
+  tiltTurnShare: 1
   aimFrame: 0
-  placedSqueeze: 0.5
+  placedSqueeze: 0.3
   touchPlacesOnLift: 1
   swingLayCooldown:
     Enabled: 1
@@ -88,10 +92,10 @@ MonoBehaviour:
   momentumSeconds: 6
   steerSteadiness: 1
   steerFloor: 0.3
-  flickTurnMax: 2
+  flickTurnMax: 1.5
   flickTravelRate: 5
   flickEaseSeconds: 0.15
-  swingSteerGain: 2
+  swingSteerGain: 1.25
   speedCapShare: 1.6
   warpKickCapCruise: 3
   poleGM: 20000
@@ -109,9 +113,9 @@ MonoBehaviour:
   stoneEnabled: 1
   stoneMinSwallowed: 3
   stoneScaleAtZero: 1.5
-  stoneScalePerPetal: 0.5
+  stoneScalePerPetal: 0.305
   stoneScaleMin: 1
-  stoneScaleMax: 8
+  stoneScaleMax: 5.6
   stoneLifetime: 0
   massUpgradeSuperStone: 1
   timeUpgradeChains: 1
@@ -119,7 +123,7 @@ MonoBehaviour:
   slingBoostMin: 0.25
   slingBoostMax: 0.9
   slingBoostSeconds: 1.5
-  catchWarpShare: 1.15
+  catchWarpShare: 0.8
   catchWarpFromPress: 1
   aiSlingMinTurnDegrees: 20
   aiSlingIntervalSeconds: 0.941

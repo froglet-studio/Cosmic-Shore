@@ -235,7 +235,8 @@ namespace CosmicShore.Tests
         public void Asset_ShipsTheStudiosPace()
         {
             var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            StringAssert.Contains("  catchWarpShare: 1.15\n", text, "studio dpWarp");
+            // 0.8 since 2026-12-10 (Yash: "slow down ... vessel overall speed"); 1.15 before.
+            StringAssert.Contains("  catchWarpShare: 0.8\n", text, "the feel pass");
             StringAssert.Contains("  catchWarpFromPress: 1\n", text, "studio dpWarpHeld");
         }
 
@@ -312,15 +313,20 @@ namespace CosmicShore.Tests
         [Test]
         public void Stone_IsLinearInMassPetals_AndClamped()
         {
-            Assert.AreEqual(1.5f, StoatSlingMath.StoneScale(0, 1.5f, 0.5f, 1f, 8f), 1e-5f, "Mass 0");
-            Assert.AreEqual(4f, StoatSlingMath.StoneScale(5, 1.5f, 0.5f, 1f, 8f), 1e-5f, "Mass 5: the least a Neutron Star is");
-            Assert.AreEqual(6.5f, StoatSlingMath.StoneScale(10, 1.5f, 0.5f, 1f, 8f), 1e-5f, "Mass 10");
-            Assert.AreEqual(8f, StoatSlingMath.StoneScale(15, 1.5f, 0.5f, 1f, 8f), 1e-5f, "an overcharged Mass stops at the most");
-            Assert.AreEqual(1f, StoatSlingMath.StoneScale(0, 0.2f, 0.5f, 1f, 8f), 1e-5f, "never under the least");
-            Assert.AreEqual(1.5f, StoatSlingMath.StoneScale(-3, 1.5f, 0.5f, 1f, 8f), 1e-5f, "no negative petals");
+            // Yash, 2026-12-10: "The shielded and super shielded prisms are growing way too big, reduce their max size to
+            // 70%". The growth per petal and the most were cut (0.5 -> 0.305, 8 -> 5.6); the stone at Mass 0 is unchanged.
+            const float zero = 1.5f, per = 0.305f, min = 1f, max = 5.6f;
+            Assert.AreEqual(1.5f, StoatSlingMath.StoneScale(0, zero, per, min, max), 1e-5f, "Mass 0: as it was");
+            Assert.AreEqual(3.025f, StoatSlingMath.StoneScale(5, zero, per, min, max), 1e-5f, "Mass 5: the least a Neutron Star is (4 before)");
+            Assert.AreEqual(4.55f, StoatSlingMath.StoneScale(10, zero, per, min, max), 1e-5f, "Mass 10");
+            Assert.AreEqual(0.7f * 6.5f, StoatSlingMath.StoneScale(10, zero, per, min, max), 1e-4f, "70% of the 6.5 it was at Mass 10");
+            Assert.AreEqual(5.6f, StoatSlingMath.StoneScale(15, zero, per, min, max), 1e-5f, "an overcharged Mass stops at the most");
+            Assert.AreEqual(0.7f * 8f, StoatSlingMath.StoneScale(15, zero, per, min, max), 1e-4f, "70% of the 8 the most was");
+            Assert.AreEqual(1f, StoatSlingMath.StoneScale(0, 0.2f, per, min, max), 1e-5f, "never under the least");
+            Assert.AreEqual(1.5f, StoatSlingMath.StoneScale(-3, zero, per, min, max), 1e-5f, "no negative petals");
             // Each petal adds the same.
             for (int petals = 0; petals < 10; petals++)
-                Assert.AreEqual(0.5f, StoatSlingMath.StoneScale(petals + 1, 1.5f, 0.5f, 1f, 8f) - StoatSlingMath.StoneScale(petals, 1.5f, 0.5f, 1f, 8f), 1e-5f);
+                Assert.AreEqual(per, StoatSlingMath.StoneScale(petals + 1, zero, per, min, max) - StoatSlingMath.StoneScale(petals, zero, per, min, max), 1e-5f);
         }
 
         [Test]
@@ -350,7 +356,7 @@ namespace CosmicShore.Tests
         {
             string asset = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
             foreach (var row in new[] { "feedOwnDomain: 0\n", "stoneEnabled: 1\n", "stoneMinSwallowed: 3\n", "stoneScaleAtZero: 1.5\n",
-                         "stoneScalePerPetal: 0.5\n", "stoneScaleMin: 1\n", "stoneScaleMax: 8\n", "stoneLifetime: 0\n",
+                         "stoneScalePerPetal: 0.305\n", "stoneScaleMin: 1\n", "stoneScaleMax: 5.6\n", "stoneLifetime: 0\n",
                          "massUpgradeSuperStone: 1\n" })
                 StringAssert.Contains("  " + row, asset);
             string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
@@ -616,7 +622,7 @@ namespace CosmicShore.Tests
             // turns placedSqueeze), nothing of the stick.
             string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
             StringAssert.Contains("StoatSlingMath.SwingTriggers(ref _swing[0].Pull, ref _swing[1].Pull, squeeze, squeeze,", exec);
-            StringAssert.Contains("  placedSqueeze: 0.5\n", Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset"));
+            StringAssert.Contains("  placedSqueeze: 0.3\n", Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset"));
             StringAssert.DoesNotContain("XSum", exec, "the stick picks no angle");
         }
 
@@ -1039,10 +1045,10 @@ namespace CosmicShore.Tests
         public void PlacedHole_ShipsYashsNumbers_AndTheExecutorUsesThem()
         {
             var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            // The reticle's plane (Yash, 2026-12-10): 100 ahead, out to 60 aside, never closer to the nose than 20 (the
-            // lone hole's old place), the stick's position its place; the spawn rate is still Charge's.
-            foreach (var row in new[] { "aimAhead: 100\n", "aimSideMax: 60\n", "aimMinSide: 20\n", "aimScalesWithReach: 1\n",
-                         "aimEaseSeconds: 0.08\n", "aimReturnSeconds: 0.15\n", "aimDeadZone: 0.15\n", "aimFrame: 0\n", "placedSqueeze: 0.5\n", "touchPlacesOnLift: 1\n",
+            // The reticle's plane (Yash, 2026-12-10): 100 ahead, out to 60 aside, at rest on the nose line (aimMinSide 20
+            // is the autopilot's least now), the stick's position its place; the spawn rate is still Charge's.
+            foreach (var row in new[] { "aimAhead: 85\n", "aimSideMax: 35\n", "aimMinSide: 20\n", "aimScalesWithReach: 1\n",
+                         "aimEaseSeconds: 0.12\n", "aimReturnSeconds: 0.15\n", "aimDeadZone: 0.2\n", "aimCurve: 1.5\n", "aimBendFullTilt: 1\n", "aimFrame: 0\n", "placedSqueeze: 0.3\n", "touchPlacesOnLift: 1\n",
                          "aiAimSharpDegrees: 0\n",
                          "swingLayCooldown:\n    Enabled: 1\n    Value: 0.3\n    Min: 0.3\n    Max: 0.1\n    element: 1\n" })
                 StringAssert.Contains("  " + row, text);
@@ -1116,13 +1122,14 @@ namespace CosmicShore.Tests
         public void AimHelp_ShipsYashsNumbers_EverySpeedIs20PercentSlower_AndThePathfinderUsesThem()
         {
             var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            foreach (var row in new[] { "flickTurnMax: 2\n", "flickTravelRate: 5\n", "flickEaseSeconds: 0.15\n", "swingSteerGain: 2\n" })
+            foreach (var row in new[] { "flickTurnMax: 1.5\n", "flickTravelRate: 5\n", "flickEaseSeconds: 0.15\n", "swingSteerGain: 1.25\n" })
                 StringAssert.Contains("  " + row, text);
             // Yash, 2026-12-05: "reduce the overall speed of the vessel by 20%". The warp, the pair and the kicks are all
             // multiples of the engine's speed, and the swing turns at v / d, so the one cruise carries every speed with it.
             var prefab = Read(Prefab);
-            StringAssert.Contains("  DefaultThrottleScaler: 48\n", prefab, "60 x 0.8");
-            StringAssert.Contains("  cruiseSpeed: 48\n", prefab, "the lope reads the same at the new cruise");
+            // ...and slower again on 2026-12-10 (Yash, after flying the aimed hole: "slow down ... vessel overall speed"): 48 -> 42.
+            StringAssert.Contains("  DefaultThrottleScaler: 42\n", prefab, "60 x 0.8, then the feel pass");
+            StringAssert.Contains("  cruiseSpeed: 42\n", prefab, "the lope reads the same at the new cruise");
             string path = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatPathfinderExecutor.cs");
             StringAssert.Contains("StoatSlingMath.SteerScale(_boost, sc.SteerSteadiness, sc.SteerFloor) * AimGain(sc) : 1f;", path,
                 "a person's thumb only, folded into the one turn writer");

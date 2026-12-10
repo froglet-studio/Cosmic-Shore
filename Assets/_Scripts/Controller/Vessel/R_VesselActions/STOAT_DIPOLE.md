@@ -17,7 +17,7 @@ hold; §1b is still the swing's section number.
 | Element | Ability (map label) | Input | What the element scales | Level 5 |
 |---|---|---|---|---|
 | **Space** | The swing (Catch Orbit) | LT / RT | the swing's reach ×1 → ×1.4 (`orbitReach`) | **Accretion** — prisms the hole swallows are stolen; each adds 4% to its ripple, to +40% |
-| **Time** | The warp (Timed Slingshot) | passive | the flight clock's warp boost ×2.5 → ×3.125 (`StoatDipoleConfig.boost`; a swing's warp is ×2.7 → ×3.4, before its 15%) | **Chain** — a swing that starts while the last throw is fading gets that speed back; never more than one swing gives |
+| **Time** | The warp (Timed Slingshot) | passive | the flight clock's warp boost ×2.5 → ×4.4 (×3.125 before 2026-12-10; `StoatDipoleConfig.boost`; a swing's warp is ×2.2 → ×3.7, before its 15%) | **Chain** — a swing that starts while the last throw is fading gets that speed back; never more than one swing gives |
 | **Charge** | Ripple | passive, each time a swing hole collapses | the ripple's reach ×1 → ×2 | **Siphon** — stripped petals come to you |
 | **Mass** | Heavy Hole | passive | the swing hole's pull on prisms ×1 → ×3 (`holePull` on `poleGM`; no vessel feels it); also the second push ×1 → ×2.5 (`launchPower`), **shipped off** (`swingKickShare` 0) | **Neutron Star** (2026-12-10, `Docs/Stoat/MASS_L5_PLAN.md`) — the stone a dead hole leaves is SUPER-shielded (`StoatSlingConfigSO.StoneShield`, `massUpgradeSuperStone`, `IsUpgradeActive(Mass)`); Armoured Wake is retired |
 
@@ -244,9 +244,9 @@ part stays hidden since Foresight was deleted.
 - **The stone** (Yash, 2026-12-10, `Docs/Stoat/MASS_PLAN.md`; preview https://claude.ai/artifact/8Ay8on3vMhRHXQn7EzSUMD).
   When a hole's 0.25 s fade ends, if it fed on `stoneMinSwallowed` 3 prisms or more it leaves ONE prism of the Stoat's
   domain where it was (`StoatStone.Lay`: the hull's prism spawn channel, `AdmitTargetScale`), shielded, its size
-  `TrailBaseScale × clamp(stoneScaleAtZero 1.5 + stoneScalePerPetal 0.5 × Mass petals, 1, 8)`
+  `TrailBaseScale × clamp(stoneScaleAtZero 1.5 + stoneScalePerPetal 0.305 × Mass petals, 1, 5.6)`
   (`StoatSlingMath.StoneScale`; the Stoat's own REPLICATED Mass petals at that moment, so every peer lays the same
-  size): ×1.5 at Mass 0, ×6.5 at Mass 10. A hole that fed on fewer leaves nothing; a vessel swap or a reset
+  size): ×1.5 at Mass 0, ×4.55 at Mass 10 (×6.5 before 2026-12-10). A hole that fed on fewer leaves nothing; a vessel swap or a reset
   (`DropHoles`) leaves nothing. Every peer lays its own copy from its own copy of the hole; the count gate is each
   peer's own, so near the threshold two peers can disagree by a stone (open, see `MASS_L5_PLAN.md` §3.1). At base Mass
   your next hole can swallow your own shielded stone (it feeds nothing). **Mass 5, Neutron Star:** the stone is
@@ -304,7 +304,7 @@ descriptions say the swing):
 | Element | Input | Scales | L5 upgrade (gate) |
 |---|---|---|---|
 | **Space** | LT / RT | the swing's reach ×1 → ×1.4 (`StoatSlingConfigSO.orbitReach`) | **Accretion** — `StoatSlingExecutor.StepAccretion`, `IsUpgradeActive(Space)` |
-| **Time** | passive | the warp boost ×2.5 → ×3.125 (`StoatDipoleConfigSO.boost`); a swing's warp ×2.7 → ×3.4 | **Chain** — `StoatSlingExecutor.StepSwing` / `Fling`, `StoatSlingConfigSO.ChainsSwings`, `IsUpgradeActive(Time)` |
+| **Time** | passive | the warp boost ×2.5 → ×4.4 (×3.125 before 2026-12-10; `StoatDipoleConfigSO.boost`); a swing's warp ×2.7 → ×3.4 | **Chain** — `StoatSlingExecutor.StepSwing` / `Fling`, `StoatSlingConfigSO.ChainsSwings`, `IsUpgradeActive(Time)` |
 | **Charge** | passive | the ripple's reach ×1 → ×2 | **Siphon** — `StoatRippleConfigSO.Siphons`, `IsUpgradeActive(Charge)` |
 | **Mass** | passive | the swing hole's pull on prisms ×1 → ×3 (`StoatSlingConfigSO.holePull`); the second push ×1 → ×2.5 (`launchPower`), shipped off | **Neutron Star** (2026-12-10, `Docs/Stoat/MASS_L5_PLAN.md`) — the stone a dead hole leaves is SUPER-shielded (`StoatSlingConfigSO.StoneShield`, `massUpgradeSuperStone`, `IsUpgradeActive(Mass)`); Armoured Wake is retired |
 

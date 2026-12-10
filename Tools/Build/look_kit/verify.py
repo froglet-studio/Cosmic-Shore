@@ -219,11 +219,13 @@ def _shell_gates(spec: dict, gate) -> None:
     ext = np.ptp(centred @ vt.T, axis=0)
     vol = float(ext.min() / max(ext.max(), 1e-9))
     gate("the shell stands out of its plane", 1, vol >= VOLUME_MIN, f"thinnest/longest at mid-beat {vol:.2f} (floor {VOLUME_MIN})")
-    nearest = min(E.shell_state(spec, u / 50, c)[0] - E.shard_mesh(spec, "triangle").reshape(-1, 3)[:, :2].max()
+    shape = E.shard_shapes(spec, next(iter(spec["shards"]["shape_by_element"])))[0]
+    reach = float(np.linalg.norm(E.shard_mesh(spec, shape).reshape(-1, 3)[:, :2], axis=1).max())
+    nearest = min(E.shell_state(spec, u / 50, c)[0] - reach
                   * E.shell_state(spec, u / 50, c)[1] for c in (False, True) for u in range(51))
     gate("the shell clears the body", 3, nearest > 1.0,
          f"the shell's nearest plate edge is {nearest:.2f} owner radii from the centre (the body is 1)")
-    tris = len(E.shard_mesh(spec, E.shard_shapes(spec, next(iter(spec["shards"]["shape_by_element"])))[0])) * len(E.shell_axes())
+    tris = len(E.shard_mesh(spec, shape)) * len(E.shell_axes())
     b = spec["budget"]
     gate("phone budget", 10, tris <= b["triangles"] and b["renderers"] >= 1,
          f"{tris} triangles in one mesh (budget {b['triangles']}), {b['renderers']} renderer")
