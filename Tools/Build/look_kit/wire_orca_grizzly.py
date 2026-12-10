@@ -8,11 +8,11 @@ look kit's specs.
 Garrett's go, 2026-12-09: "do both of the next changes, /ship them and merge them", with the R1 tone (keep each
 vessel's bespoke work, a bit more juice, don't overdo it). What this writes (nothing else is touched):
 
-  Assets/_Models/LookKit/OrcaMissileBurst*.asset, GrizzlyBombShellTriangle.asset   the plates (effect.py)
+  Assets/_Models/LookKit/OrcaMissileBurst*.asset, GrizzlyBombShellKite.asset   the plates (effect.py)
   Assets/_SO_Assets/LookKit/OrcaMissileBurst.asset        the missile burst's look (specs/orca_missile_burst.json)
   Assets/_Prefabs/LookKit/OrcaMissileBurst{Space,Mass,Charge}.prefab   one burst per gunner seat, its element's plate
   Assets/_SO_Assets/VesselActions/OrcaCrew/OrcaCrewConfig.asset   missileBursts (sniper, fast gun, bomb)
-  Assets/_Models/LookKit/GrizzlyBombShellTriangle.asset   the bomb's casing plate (specs/grizzly_bomb_shell.json)
+  Assets/_Models/LookKit/GrizzlyBombShellKite.asset   the bomb's casing plate (specs/grizzly_bomb_shell.json)
 
 The bomb PREFAB is not written here: Tools/Build/author_grizzly_bomb_assets.py owns GrizzlyBomb.prefab and reads the
 same spec for the shell's numbers and plate (the Shell and Wake children keep the halo and ring quads' fileIDs).

@@ -7,8 +7,9 @@ namespace CosmicShore.Gameplay
 {
     /// <summary>
     /// Redline's garden ruins in the world (REDLINE.md section 4b): every peer lays <see cref="RedlineRuins"/>' prisms
-    /// from the broadcast course, once a course, at I4 only. They are scenery with the game's own prism rules: a hull
-    /// breaks them, nothing grows back, and they go back to the pool with the course. The wheel turns: its prisms are
+    /// from the broadcast course, once a course, at every rung (since 2026-12-09; I4 only before). They are plain prisms
+    /// with the game's own rules: a hull breaks them and pays for it (a hit bleeds the Manta's Soar), nothing grows back,
+    /// and they go back to the pool with the course. The wheel turns: its prisms are
     /// POSED here every frame from the network clock, so every peer sees the same angle (a posed prism is the shape of
     /// its owner, not a moving prism: Docs/PRISM_MOTION.md §1). Nothing here reads or writes a vessel.
     /// </summary>
@@ -16,7 +17,7 @@ namespace CosmicShore.Gameplay
     {
         const string RuinOwnerId = "RedlineRuins";
 
-        [Header("Garden ruins (I4)")]
+        [Header("Garden ruins (every rung; RedlineRuins says which kinds)")]
         [Tooltip("The prism the ruins are built from (SpawnablePrism). Empty = no ruins are laid.")]
         [SerializeField] Prism ruinPrefab;
 
