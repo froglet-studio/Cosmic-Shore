@@ -11,7 +11,7 @@ Rework the Stoat (froglet-studio/Cosmic-Shore, base bleeding-edge) by ability-ma
 "Change the name to reflect the new ability direction" (enacted; by Garrett). Why: This ability should reflect the real life stoat's attack
 
 The change, element by element and game by game (was -> becomes):
-- Charge / Ability: "Ripple" -> "Neck Bite"
+- Charge / Ability: "Neck Bite" -> "Neck Bite"
 
 Branch `claude/rework-stoat-xjdn21`. If the rework is enacted, run `python3 Tools/Build/loop_atlas.py start rw-stoat-xjdn21 --branch claude/rework-stoat-xjdn21
 --by <you>` first; if it is only proposed or planned, build nothing until the model's owner enacts it.
@@ -21,7 +21,7 @@ below in order; skip none that applies. Open the PR as a draft: a person flies i
 ## 1. Design the change into the vessel's docs (/vessel)
 
 Load /vessel and read the Stoat's current kit with `python3 Tools/Build/element_ability_table.py Stoat`.
-For Charge, rewrite the ability docs (Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md) to say what the ability does after the change, in the
+For Charge, rewrite the ability docs (Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_LATCH.md) to say what the ability does after the change, in the
 kit's voice. Name every number you choose and why. Stop and ask if the change breaks a LOCKED rule.
 
 ## 2. Rename it where players read it (/vessel)

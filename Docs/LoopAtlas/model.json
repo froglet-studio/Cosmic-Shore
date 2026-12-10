@@ -900,6 +900,11 @@
      "on": "np",
      "q": "Since 2026-12-09 every Charge game (22) and every Mass and Space game (37) seeds the same wildlife at every rung, and I4 only pins that roster to the game's element (abeea7eba, 6e364f2c6). Fauna of the game's element was I4's own demand; now a pilot meets the same eleven seeded and twenty live from I1, so the step from I3 to I4 can shrink to a change of colour.",
      "fill": "Give I4 a wildlife step of its own in the shared tables (charge_wildlife.json, mass_space_wildlife.json): more live at once and the heavier species (Shark, Clawfish) only at I4, then read the I3-to-I4 gap with the fixed AI as the hole above asks."
+    },
+    {
+     "on": "n",
+     "q": "Three of the Stoat's combos, its AI genes (The slingshot, the stroke through a crowd, the pair laid across a rival's path), end in a collapsing hole's ripple, which was retired on 2026-12-10 for the Neck Bite (9e459a522). The gene search and step 3's AI now chase a payoff the hull no longer has, and the new verbs (the bite, the stone, the Lookout) are in no combo.",
+     "fill": "Rewrite the three as latch combos, keeping the swing that leads into each: leave a swing fast and bite on the exit, lay a hole a rival must fly round and bite as they come out. Keep the old ripple genes only as the gentler, fun-but-suboptimal behaviours the AI complexity rule asks for, if the search still finds them roughly as effective."
     }
    ],
    "src": [
@@ -1030,6 +1035,11 @@
      "on": "np",
      "q": "Joust and Broadside are outside the 2026-12-09 wildlife standard (charge_wildlife.json 'not_covered'), so they are the two Charge cards where two defensive pilots can still stall a match with nothing to score.",
      "fill": "Joust first: move its joust count from the client report to the server, then give it the standard; Broadside takes it once the arena's balance pass decides whether creatures may pay there."
+    },
+    {
+     "on": "n",
+     "q": "Since 2026-12-10 the Stoat's Charge is the Neck Bite, a pressed lunge, and the passive Ripple is retired, but its Charge card Shockfront still plays by the ripple's numbers: the target (10), the comeback rate and the AI's retarget are the ripple's, the autopilot does not steer toward creatures, and Boneyard has no giant to meet at Charge 5 (Big Game). Its card and toast already describe the latch (STOAT_LATCH.md section 10, commit 9e459a522).",
+     "fill": "Re-time Shockfront's rungs with the latch once the AI plan's charge-arcade step gives the autopilot a hunting steer, read the target from that AI the way round.charge's first hole asks, and give I4 a forked cell with food for one giant so Big Game can be met on the card it trains for."
     }
    ]
   },
@@ -1091,8 +1101,8 @@
     },
     {
      "on": "np",
-     "q": "The Stoat's Mass game is excused because its Mass verb touched no mass. Since 2026-12-04 Mass is Heavy Hole, the swing hole's pull on prisms (x1 to x3, feeding Space 5 Accretion; 8c440f631), so the reason is gone and the Stoat has no Mass-Space game, only Fulmen as its Space game.",
-     "fill": "Lift the excuse and make Fulmen the Stoat's Mass-Space game: a heavy hole that swallows rival volume is a raid, and Accretion turns what it swallows into ripple reach, so making and removing are already one pair on this hull."
+     "q": "The Stoat's Mass game is excused because its Mass verb touched no mass. Since 2026-12-10 its holes eat prisms, every 10 swallowed is a Mass petal, and a hole that ate 3 or more leaves a shielded stone of the Stoat's colour (super-shielded at Mass 5; MASS_PLAN.md, ef5d71d16). The same day its omni crystal became the Lookout hunt, so its Space game Fulmen, built on the Fulmen bolt, is parked (9501b9d6d). The Stoat now both removes and makes volume and has no Mass-Space game at all.",
+     "fill": "Lift the excuse and give the Stoat a Mass-Space game on the nucleus books: holes eat the rival team's mass and every stone they leave is claimed volume, so a raid builds as it steals. The board (STATUS.md) still lists Fulmen until it is regenerated; take Fulmen off the Stoat's games then."
     },
     {
      "on": "np",
@@ -9265,23 +9275,23 @@
      ]
     },
     "Charge": {
-     "ability": "Ripple",
-     "does": "Whenever one of your swing holes collapses, it throws a space-time ripple that strips a petal of every element from each rival it sweeps over and kills creatures. It never touches prisms, you or teammates.",
-     "trigger": "Passive - when your hole collapses",
-     "scales": "More Charge makes the ripple reach further and lays holes faster: 0.3 s between holes at rest, 0.1 s at level 10 (2026-12-05).",
-     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md",
-     "arch": "passive",
+     "ability": "Neck Bite",
+     "does": "A ring marks the creature or rival nearest the middle of the screen; the left trigger lunges at it at 1,400 u/s and bites. A creature dies by predation and drops its heart; a rival sheds one petal of every element and is never killed, moved or slowed. 1.2 s between bites; a press with no prey costs nothing. Level 5, Big Game: the ring marks giants instead (a swarm, a body-plan population, the worm), and a bite takes an eighth of their members. Replaces the Ripple (Yash, 2026-12-10; the name is Garrett's rework rw-stoat-xjdn21).",
+     "trigger": "Left trigger - lunge at the ringed prey",
+     "scales": "More Charge reaches further: 300 u at rest to 600 u at level 10.",
+     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_LATCH.md",
+     "arch": "tap",
      "t": [
-      2,
-      15
+      1,
+      5
      ]
     },
     "Mass": {
      "ability": "Heavy Hole",
-     "does": "Mass is the weight of your swing's black hole: it pulls prisms harder and from further out, and swallows more of them, which feeds Space 5 Accretion. It never pulls a vessel and never changes your swing.",
-     "trigger": "Passive - while your swing hole is up",
-     "scales": "More Mass makes the hole pull prisms harder: x1 at rest to x3 at level 10.",
-     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md",
+     "does": "Mass is the weight of your black hole: it pulls prisms harder and from further out, and swallows more of them. Every 10 rival or neutral prisms your holes swallow is one Mass petal; your own trail pays nothing. A hole that swallowed 3 or more leaves a stone when it dies: one shielded prism of your colour where the hole was. Level 5, Neutron Star: the stone is super-shielded. It never pulls a vessel and never changes your swing (2026-12-10).",
+     "trigger": "Passive - while your hole is up, and when it dies",
+     "scales": "More Mass makes the hole pull prisms harder (x1 to x3 at level 10) and the stone bigger (x1.5 to x6.5 a trail prism).",
+     "source": "Docs/Stoat/MASS_PLAN.md; Docs/Stoat/MASS_L5_PLAN.md",
      "arch": "passive",
      "t": [
       2,
@@ -9290,10 +9300,10 @@
     },
     "Space": {
      "ability": "Catch Orbit",
-     "does": "One trigger lays one small black hole close ahead on that side: you curl round it and come out turned as far as the squeeze asks. Both triggers together (within a tenth of a second) lay a pair further out instead, and you warp straight between them. The other trigger pressed mid-swing is a swimming stroke: a hole mirrored to the other side, so left, right, left, right swims you on. The reticle draws the pair as one lattice. While a hole swings you the sticks turn twice as fast, so you can lift the swing out of its plane and aim the exit, and the reticle's exit arrow follows them; a fast flick of the thumb turns up to twice the stick's rate, a slow one the plain rate (2026-12-05, a person's thumb only).",
-     "trigger": "Press one trigger to turn, both to warp straight, the other mid-swing to stroke",
-     "scales": "More Space starts the swing from further out.",
-     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md",
+     "does": "The left stick alone flies. Hold the right stick where you want the hole (let go and the reticle returns to rest) and place a black hole there with the right trigger: fly past it and it swings you round toward it, then lets you go on that heading with the swing's speed. Place a second hole on the other side while the first is up and a pass between them slingshots you straight forward (2026-12-10, replacing a hole per trigger).",
+     "trigger": "Right stick aims, right trigger places; hold to pick the angle, release mid-swing to leave at once",
+     "scales": "More Space starts the swing from further out and lets the reticle reach further.",
+     "source": "Docs/Stoat/CONTROLS_PLAN.md; Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md",
      "arch": "hold_release",
      "t": [
       2,
@@ -9301,14 +9311,14 @@
      ]
     },
     "Omni": {
-     "ability": "Fulmen",
-     "does": "Fires a branching thunderbolt from your cell's centre that sets prisms along it burning; any omni crystal a branch reaches sends off a smaller bolt of its own.",
-     "trigger": "Pick up an omni crystal",
+     "ability": "Lookout",
+     "does": "Taking an omni crystal stands a super-shielded prism of your colour where it was, and the view pulls back for up to 5 seconds while your autopilot flies. Move the reticle over any prey the Neck Bite may take and press the left trigger: the view ends and the Neck Bite lunges at it however far it is. Replaces Fulmen (Yash, 2026-12-10).",
+     "trigger": "Pick up an omni crystal, then aim and press the left trigger within 5 s",
      "scales": "",
-     "source": "Assets/_Scripts/Controller/Environment/Fulmen/README.md",
+     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_OMNI_HUNT.md",
      "arch": "omni",
      "t": [
-      10,
+      5,
       60
      ]
     }
@@ -9337,7 +9347,7 @@
     "Mass"
    ],
    "lean": "destroyer",
-   "leanWhy": "Its swing and ripple strip vessels; since 2026-12-04 its Mass verb (Heavy Hole) pulls prisms, but its Mass game is still excused.",
+   "leanWhy": "Its Neck Bite strips rivals and kills creatures; since 2026-12-10 its holes also eat prisms and leave shielded stones, but its Mass game is still excused.",
    "combos": [
     {
      "name": "The slingshot",
@@ -11190,6 +11200,48 @@
    },
    "src": [
     "Docs/Studios/FAUNA_LAB.md rounds 12 to 14"
+   ]
+  },
+  {
+   "id": "a-blind-spots-these-should-all-be-instrume-8zs6",
+   "name": "Blind spots: These should all be instrumented",
+   "area": "app",
+   "is": "On Blind spots (bucket:data/gaps): These should all be instrumented. Why: then we can measure when people pass through these loops",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "On Blind spots (bucket:data/gaps): These should all be instrumented. Why: then we can measure when people pass through these loops"
+   },
+   "src": [
+    "map idea, Garrett, 2026-12-10"
+   ]
+  },
+  {
+   "id": "a-docs-5-2-h-this-should-allow-people-to-i-hguf",
+   "name": "Docs · 5.2 h: This should allow people to interrogate the audio docs",
+   "area": "game",
+   "is": "On Docs · 5.2 h (bucket:people/unattributed/kind/docs): This should allow people to interrogate the audio docs. Why: then we can see what docs influence the audio of the game. this idea should be generalized and applied throughout so people con continue zooming into the relevant informantion of interest for every location that we zoom into",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "On Docs · 5.2 h (bucket:people/unattributed/kind/docs): This should allow people to interrogate the audio docs. Why: then we can see what docs influence the audio of the game. this idea should be generalized and applied throughout so people con continue zooming into the relevant informantion of interest for every location that we zoom into"
+   },
+   "src": [
+    "map idea, Garrett, 2026-12-10"
+   ]
+  },
+  {
+   "id": "a-dbrutus-for-each-user-i-should-be-able-t-gha7",
+   "name": "dbrutus: for each user I should be able to see and inspect what game, vessel or ",
+   "area": "game",
+   "is": "On dbrutus (P:dbrutus): for each user I should be able to see and inspect what game, vessel or minigame they worked on, the portal into arcade etc. should not take me to the arcade it should take me to the game he worked on in the arcade.. Why: then we can see what people did instead of just what areas they touched.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "On dbrutus (P:dbrutus): for each user I should be able to see and inspect what game, vessel or minigame they worked on, the portal into arcade etc. should not take me to the arcade it should take me to the game he worked on in the arcade.. Why: then we can see what people did instead of just what areas they touched."
+   },
+   "src": [
+    "map idea, Garrett, 2026-12-10"
    ]
   }
  ],

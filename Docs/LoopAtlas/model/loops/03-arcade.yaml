@@ -117,6 +117,14 @@
     fill: 'Give I4 a wildlife step of its own in the shared tables (charge_wildlife.json, mass_space_wildlife.json): more
       live at once and the heavier species (Shark, Clawfish) only at I4, then read the I3-to-I4 gap with the fixed AI as
       the hole above asks.'
+  - 'on': n
+    q: 'Three of the Stoat''s combos, its AI genes (The slingshot, the stroke through a crowd, the pair laid across a
+      rival''s path), end in a collapsing hole''s ripple, which was retired on 2026-12-10 for the Neck Bite (9e459a522).
+      The gene search and step 3''s AI now chase a payoff the hull no longer has, and the new verbs (the bite, the stone,
+      the Lookout) are in no combo.'
+    fill: 'Rewrite the three as latch combos, keeping the swing that leads into each: leave a swing fast and bite on the
+      exit, lay a hole a rival must fly round and bite as they come out. Keep the old ripple genes only as the gentler,
+      fun-but-suboptimal behaviours the AI complexity rule asks for, if the search still finds them roughly as effective.'
   src:
   - Docs/ElementalLoop/PLAYBOOK.md step 2
   - Docs/MENU_PROGRESSION_AND_IAP.md section 2b
@@ -211,6 +219,14 @@
       the two Charge cards where two defensive pilots can still stall a match with nothing to score.
     fill: 'Joust first: move its joust count from the client report to the server, then give it the standard; Broadside
       takes it once the arena''s balance pass decides whether creatures may pay there.'
+  - 'on': n
+    q: 'Since 2026-12-10 the Stoat''s Charge is the Neck Bite, a pressed lunge, and the passive Ripple is retired, but its
+      Charge card Shockfront still plays by the ripple''s numbers: the target (10), the comeback rate and the AI''s retarget
+      are the ripple''s, the autopilot does not steer toward creatures, and Boneyard has no giant to meet at Charge 5 (Big
+      Game). Its card and toast already describe the latch (STOAT_LATCH.md section 10, commit 9e459a522).'
+    fill: Re-time Shockfront's rungs with the latch once the AI plan's charge-arcade step gives the autopilot a hunting
+      steer, read the target from that AI the way round.charge's first hole asks, and give I4 a forked cell with food for
+      one giant so Big Game can be met on the card it trains for.
 - id: round.ms
   parent: arcade
   at: 3
@@ -254,11 +270,14 @@
       flues), scale the score target with the largest team (Sirocco: 60, then 75% more per pilot), and flag a card whose
       volume books show removed under a tenth of made. Source: commit 9c76d7744, TAPESTRY.md, SIROCCO.md.'
   - 'on': np
-    q: The Stoat's Mass game is excused because its Mass verb touched no mass. Since 2026-12-04 Mass is Heavy Hole, the
-      swing hole's pull on prisms (x1 to x3, feeding Space 5 Accretion; 8c440f631), so the reason is gone and the Stoat
-      has no Mass-Space game, only Fulmen as its Space game.
-    fill: 'Lift the excuse and make Fulmen the Stoat''s Mass-Space game: a heavy hole that swallows rival volume is a raid,
-      and Accretion turns what it swallows into ripple reach, so making and removing are already one pair on this hull.'
+    q: 'The Stoat''s Mass game is excused because its Mass verb touched no mass. Since 2026-12-10 its holes eat prisms,
+      every 10 swallowed is a Mass petal, and a hole that ate 3 or more leaves a shielded stone of the Stoat''s colour
+      (super-shielded at Mass 5; MASS_PLAN.md, ef5d71d16). The same day its omni crystal became the Lookout hunt, so its
+      Space game Fulmen, built on the Fulmen bolt, is parked (9501b9d6d). The Stoat now both removes and makes volume and
+      has no Mass-Space game at all.'
+    fill: 'Lift the excuse and give the Stoat a Mass-Space game on the nucleus books: holes eat the rival team''s mass and
+      every stone they leave is claimed volume, so a raid builds as it steals. The board (STATUS.md) still lists Fulmen
+      until it is regenerated; take Fulmen off the Stoat''s games then.'
   - 'on': np
     q: 'Twenty Mass games (Rampage, Cleave, Salvo, Wrecking Ball, Sirocco, Fulmen, Riptide, Longshot and twelve more) still
       score neutral mass broken, which Garrett ruled out on 2026-12-09: neutral mass broken in the nucleus does not score,

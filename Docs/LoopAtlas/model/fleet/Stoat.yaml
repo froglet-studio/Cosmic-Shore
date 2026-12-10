@@ -13,47 +13,50 @@ verbs:
     arch: hold_release
     t: [2, 12]
   Charge:
-    ability: Ripple
-    does: Whenever one of your swing holes collapses, it throws a space-time ripple that strips a petal of every element
-      from each rival it sweeps over and kills creatures. It never touches prisms, you or teammates.
-    trigger: Passive - when your hole collapses
-    scales: 'More Charge makes the ripple reach further and lays holes faster: 0.3 s between holes at rest, 0.1 s at level
-      10 (2026-12-05).'
-    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md
-    arch: passive
-    t: [2, 15]
+    ability: Neck Bite
+    does: 'A ring marks the creature or rival nearest the middle of the screen; the left trigger lunges at it at 1,400 u/s
+      and bites. A creature dies by predation and drops its heart; a rival sheds one petal of every element and is never
+      killed, moved or slowed. 1.2 s between bites; a press with no prey costs nothing. Level 5, Big Game: the ring marks
+      giants instead (a swarm, a body-plan population, the worm), and a bite takes an eighth of their members. Replaces
+      the Ripple (Yash, 2026-12-10; the name is Garrett''s rework rw-stoat-xjdn21).'
+    trigger: Left trigger - lunge at the ringed prey
+    scales: 'More Charge reaches further: 300 u at rest to 600 u at level 10.'
+    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_LATCH.md
+    arch: tap
+    t: [1, 5]
   Mass:
     ability: Heavy Hole
-    does: 'Mass is the weight of your swing''s black hole: it pulls prisms harder and from further out, and swallows more
-      of them, which feeds Space 5 Accretion. It never pulls a vessel and never changes your swing.'
-    trigger: Passive - while your swing hole is up
-    scales: 'More Mass makes the hole pull prisms harder: x1 at rest to x3 at level 10.'
-    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md
+    does: 'Mass is the weight of your black hole: it pulls prisms harder and from further out, and swallows more of them.
+      Every 10 rival or neutral prisms your holes swallow is one Mass petal; your own trail pays nothing. A hole that
+      swallowed 3 or more leaves a stone when it dies: one shielded prism of your colour where the hole was. Level 5,
+      Neutron Star: the stone is super-shielded. It never pulls a vessel and never changes your swing (2026-12-10).'
+    trigger: Passive - while your hole is up, and when it dies
+    scales: 'More Mass makes the hole pull prisms harder (x1 to x3 at level 10) and the stone bigger (x1.5 to x6.5 a trail
+      prism).'
+    source: Docs/Stoat/MASS_PLAN.md; Docs/Stoat/MASS_L5_PLAN.md
     arch: passive
     t: [2, 15]
   Space:
     ability: Catch Orbit
-    does: 'One trigger lays one small black hole close ahead on that side: you curl round it and come out turned as far
-      as the squeeze asks. Both triggers together (within a tenth of a second) lay a pair further out instead, and you warp
-      straight between them. The other trigger pressed mid-swing is a swimming stroke: a hole mirrored to the other side,
-      so left, right, left, right swims you on. The reticle draws the pair as one lattice. While a hole swings you the sticks
-      turn twice as fast, so you can lift the swing out of its plane and aim the exit, and the reticle''s exit arrow follows
-      them; a fast flick of the thumb turns up to twice the stick''s rate, a slow one the plain rate (2026-12-05, a person''s
-      thumb only).'
-    trigger: Press one trigger to turn, both to warp straight, the other mid-swing to stroke
-    scales: More Space starts the swing from further out.
-    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md
+    does: 'The left stick alone flies. Hold the right stick where you want the hole (let go and the reticle returns to rest)
+      and place a black hole there with the right trigger: fly past it and it swings you round toward it, then lets you go
+      on that heading with the swing''s speed. Place a second hole on the other side while the first is up and a pass
+      between them slingshots you straight forward (2026-12-10, replacing a hole per trigger).'
+    trigger: Right stick aims, right trigger places; hold to pick the angle, release mid-swing to leave at once
+    scales: More Space starts the swing from further out and lets the reticle reach further.
+    source: Docs/Stoat/CONTROLS_PLAN.md; Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md
     arch: hold_release
     t: [2, 12]
   Omni:
-    ability: Fulmen
-    does: Fires a branching thunderbolt from your cell's centre that sets prisms along it burning; any omni crystal a branch
-      reaches sends off a smaller bolt of its own.
-    trigger: Pick up an omni crystal
+    ability: Lookout
+    does: 'Taking an omni crystal stands a super-shielded prism of your colour where it was, and the view pulls back for up
+      to 5 seconds while your autopilot flies. Move the reticle over any prey the Neck Bite may take and press the left
+      trigger: the view ends and the Neck Bite lunges at it however far it is. Replaces Fulmen (Yash, 2026-12-10).'
+    trigger: Pick up an omni crystal, then aim and press the left trigger within 5 s
     scales: ''
-    source: Assets/_Scripts/Controller/Environment/Fulmen/README.md
+    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_OMNI_HUNT.md
     arch: omni
-    t: [10, 60]
+    t: [5, 60]
 board:
   Time: b b b
   Charge: b b .
@@ -68,8 +71,8 @@ games:
   Space: [Fulmen]
 excused: [Mass]
 lean: destroyer
-leanWhy: Its swing and ripple strip vessels; since 2026-12-04 its Mass verb (Heavy Hole) pulls prisms, but its Mass game
-  is still excused.
+leanWhy: Its Neck Bite strips rivals and kills creatures; since 2026-12-10 its holes also eat prisms and leave shielded
+  stones, but its Mass game is still excused.
 combos:
 - name: The slingshot
   t: [5, 15]
