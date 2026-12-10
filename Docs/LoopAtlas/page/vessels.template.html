@@ -115,6 +115,7 @@ nav h4{margin:10px 4px 4px;font-size:11px;color:var(--soft);text-transform:upper
   <div id="body"></div>
 </main>
 <div id="toast" role="status"></div>
+<script src="start.js"></script>
 <script>
 const D = /*@vessel-workbench-data*/null;
 const $ = s => document.querySelector(s);
@@ -173,7 +174,8 @@ function prompts(v, r) {
   const intro = fill(SP.intro);
   return {intro, orders, all: intro + '\n\n' + orders.map((o, i) => `## ${i + 1}. ${o.title} (${o.skill})\n\n${o.text}`).join('\n\n')};
 }
-function copy(text, what) { navigator.clipboard.writeText(text).then(() => toast((what || 'Prompt') + ' copied. Paste it into a Claude Code session on Cosmic-Shore.'), () => toast('Copy failed; select the text and copy it.')); }
+// a copied prompt can also be started as a Claude Code session in one click (start.js, the Start in Claude bar)
+function copy(text, what) { navigator.clipboard.writeText(text).then(() => { if (!(window.FrogletStart && window.FrogletStart.offer(text, (what || 'Prompt') + ' copied.'))) toast((what || 'Prompt') + ' copied. Paste it into a Claude Code session on Cosmic-Shore.'); }, () => toast('Copy failed; select the text and copy it.')); }
 function toast(t) { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.display = 'none', 3200); }
 
 // ---------------------------------------------------------------- render

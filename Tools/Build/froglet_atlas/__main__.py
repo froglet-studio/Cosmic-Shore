@@ -418,6 +418,7 @@ def write_html(out: Path, html_dir: Path):
     html_dir.mkdir(parents=True, exist_ok=True)
     tpl = fa.ATLAS / "page" / "froglet.template.html"
     shutil.copy(tpl, html_dir / "index.html")
+    shutil.copy(fa.ATLAS / "page" / "start.js", html_dir / "start.js")  # Start in Claude, shared with vessels.html
     dst = html_dir / "views"
     if dst.exists() or dst.is_symlink():
         if dst.is_symlink():

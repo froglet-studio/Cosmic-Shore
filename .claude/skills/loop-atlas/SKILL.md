@@ -78,8 +78,10 @@ merges:
 2. `python3 Tools/Build/froglet_atlas build --html <scratch>/pub` (writes `index.html` from
    `Docs/LoopAtlas/page/froglet.template.html` and `views/**`; drop the `code` symlink it adds before publishing).
 3. Republish to https://claude.ai/artifact/8XkvFKuTFeEpRoLfp8QQpw with `publish_files` (patch mode, files copied under
-   the home folder, not /tmp): `index.html`, `loops.html`, `vessels.html` (the vessel workbench, written by step 2)
-   and every file under `views/`. Read the artifact first, as it
+   the home folder, not /tmp): `index.html`, `loops.html`, `vessels.html` (the vessel workbench, written by step 2),
+   `start.js` (the Start in Claude button both pages load) and every file under `views/`. The artifact must declare
+   `mcp` for `Claude Code Remote` (tools `list_environments`, `list_triggers`, `create_trigger`, `fire_trigger`) next
+   to `db`, `room` and `user`; `read_declaration` shows it. Without it the pages fall back to Copy prompt. Read the artifact first, as it
    may have been edited. Never send `index.html` = the classic map again: that would hide every other view.
 
 The page keeps its notes database. Never publish a second map.
