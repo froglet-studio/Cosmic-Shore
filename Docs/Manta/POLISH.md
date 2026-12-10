@@ -256,3 +256,183 @@ at -18". `followOffset` (0, 0, -18), dynamic pair -16.2 / -18. The wingspan is a
 
 **Next question.** Should the camera look slightly ahead (`lookAheadDistance`, `lookAheadLift`) so the hull sits lower
 in the frame and shows where it is going?
+
+## Round: trail lay by distance, fleet-wide (2026-11-17)
+
+**Question (Caleb).** Round 1 showed that every other hull's trail mass depends on frame rate. Port the Manta's
+pacing to the fleet, but decouple it from the stretch: only hulls fast enough to make sense of stretched prisms
+stretch, only when VERY fast, at the Manta's speed limits. The thread's own write-up of the pacing (equations,
+gates, traps) agreed with this port line for line.
+
+**Why.** The timed lay waits a whole number of frames (`n = max(1, ceil(wavelength / (speed * dt)))`). Modelled on
+the elemental-loop hulls' prefab values at their top speed, against 60 fps: Thresher and Rhino laid 0.5x the mass at
+30 fps and 2x at 120; Manta and Serpent 0.5x at 30; Dolphin and Urchin 0.75x and 1.2x; Squirrel and Stoat 1.33x at
+120. At cruise every hull was within about 15%.
+
+**Built.**
+- Every hull lays by distance (`VesselPrismController.DistanceSpawnLoopAsync`, the round-1 loop with the same
+  gates, teleport guard, 3 s floor and nominal sizing). The timed loop is gone.
+- The hull's spawn rule is kept as a spacing multiplier (`LaySpacingAt`: spacing x `ApplyBoostSpawnDelay(1)`).
+  That covers the Sparrow family's unboosted x2 and the Shrike's and Brittle Star's spacing multipliers, which the
+  round-1 loop skipped.
+- `TrailStretch`, the fleet stretch, on every controller by default: nothing below 600 u/s; complete at 1100 u/s
+  with spacing x3, Z x2 (under 0.9 of the gap, never shorter than the hull's own prism) and Y x0.4. These are the
+  Manta's limits and multipliers, applied to each hull's own prism. Of the loop hulls only Thresher (its sling, to
+  2,299) and Rhino (about half at its 840 top) ever reach it. The Manta keeps its own shape and stretch through
+  `TrailSpeedShape`, which is unchanged.
+- At most 8 prisms per rail per frame (`TrailSpeedShape.MaxLaysPerFrame`; it was 4). At 30 fps the Rhino flies just
+  over 4 spacings a frame between 600 and 690 u/s. On the Manta this only matters on a long hitch.
+- `TrailStretchTests`: the defaults are the Manta's numbers, nothing stretches at or below 600, top-speed shape,
+  never touching, and the same prism count at 30, 60 and 120 fps for every loop hull up to its top speed. The
+  timed lay was removed and the spawn rule kept, and no prefab moves the limits.
+
+**Expect.** Trail mass is the same at every frame rate. At 60 fps every hull lays at least what it did, because the
+timer dropped prisms:
+- At cruise, 0-20% more.
+- At top speed, without the stretch: Serpent 1.75x, Dolphin 1.5x, Squirrel and Stoat 1.4x, Urchin 1.3x, Scarab 1.2x,
+  Sparrow 1.1x.
+- With the stretch: Rhino about 1.5x and Thresher about 1.8x the prism count.
+
+Mobile at 30 fps lays up to twice what it did at speed, so watch the prism budget there (`tierHold`). Any hull's
+mass balancing and any AI trained on the old trails was measured against a frame-rate-dependent number: elemental
+loop steps 2-5.
+
+**Not verified in Unity.** Fly from the Toybox Vessel Changer:
+- Sparrow cruising unboosted: still sparse, about 14 m.
+- Squirrel and Dolphin drift.
+- Urchin reversing: prisms stay on the path.
+- Rhino at its top speed: the first half of the stretch.
+- Thresher's sling: stretched, never touching.
+- Any hull on a 30 fps phone: the same trail as on PC.
+
+## Round: fleet fly test of the distance lay (2026-11-18)
+
+Caleb flew the fleet on `claude/fervent-pascal-o28ftt`.
+
+**Dolphin: drift trail packs, then the hull hits it; long overlapping bars (pre-existing).** CORRECTED the same day:
+lifting a thumb is the Dolphin's drift on TOUCH only. On a pad the drift is LT (`TriggerEdges`: LT raises
+LeftStickAction), and the device in use is detected (`InputController.SelectStrategy` follows the last-actuated
+family), so Caleb's thumbs-off cruise on a pad was NOT a drift. The cause below is real for an actual drift; the
+packing while cruising on a pad with no trigger held is still unexplained (see "Open" at the end of this round). `DriftTrailActionExecutor` drives `SetDotProduct(dot(Course,
+nose))`: as the nose wanders off the locked course the wavelength falls to `minWavelength` 6 and `ZScaler` rises to
+`maxBlockScale` 6, so the prisms are 48 u long and 6 u apart. They were laid along the NOSE (`blockRotation`) while
+the hull travels along the course. That gives a stack of long bars across the path, half of each reaching ahead of the
+nose; when the drift ends the hull flies along its nose into them, breaks them and loses blast energy. **Fixed:** a
+new `VesselPrismController.driftLaysAlongCourse` (on for the Dolphin only). While drifting, each prism is laid along
+the course and is never longer than 0.9 of the gap to the next one. The drift line is now a dense dashed line on the
+path. The Squirrel's drift (the same executor) is unchanged.
+
+**Urchin: hull and camera flung while riding, worst near other trails.** The ride puts the hull at the centre line
+plus the offset to the ridden prism's surface. That offset was recomputed outright every frame from the block under
+the rider, and it includes each prism's length when the prism is yawed off the ribbon. A 48 u drift block reads as a
+25.5 u surface, and a block of another size or angle moves the hull metres in one frame. **Built on `claude/fervent-pascal-o28ftt`, NOT shipped (Caleb, 2026-12-09: the Urchin
+needs its own pass):** the surface offset
+eases toward its target (`surfaceSettleRate` 10/s) and is capped (`maxRideSurfaceOffset` 8 u). The Dolphin fix also
+removes the worst prisms from the cell. This is the most likely cause from the code, not a reproduction: if the fling
+is still there, a clip of one, with the trail it happened on, is the next step.
+
+**Rhino: a top-speed straight looks like every other trail.** That is the intended result. The distance lay keeps the
+spacing at the wavelength (5 u) at every speed, where the timer used to spread prisms out with the frame, and the
+stretch only starts at 600 u/s. The Rhino cruises at 50 u/s and reaches the 600s only at the end of a long ramp,
+where the stretch is just beginning.
+
+**Thresher: a messy middle trail.** In Mass Mode the ball lays the trail (the kit: "the ball steals rival prisms,
+shields yours and lays your trail"), but the hull laid its twin rails as well. Each ball tile's roll aimed at the
+ship, which spins as the ball swings, so neighbouring 8 u tiles sat at unrelated angles. **Fixed:**
+- The hull's pen is up in Mass Mode (`HoldTrailPen(LaunchViewUp || _massMode)`), so the ball's line is the only trail.
+  In the breaking-ball mode the twin rails come back.
+- The ball trail's up is carried from tile to tile (`ThresherBallTrail.Up`, parallel transport), so the
+  tiles form one ribbon.
+- One consequence: in Mass Mode a planted pivot (where the ball lays nothing) now leaves no trail at all.
+
+Tests: `TrailFlyTestFixesTests`. Not verified in Unity: fly each of the four again.
+
+**Follow-up (Caleb, same day).**
+- **Thresher:** nothing lays prisms while both triggers are held, in either mode. That is the wind-up spin before a
+  launch, where prisms only get in the way (`BothTriggersHeld`, the hull's pen and both ball-trail lays). The ball
+  trail's carried up now also turns with the hull's own rotation since the last lay. A deliberate roll or twist still
+  twists the ribbon; the ball swinging round the hull does not.
+- **Open, Dolphin:** packing at cruise on a pad with no trigger held. On a pad, nothing in the Dolphin's kit changes
+  its trail without a trigger: `SetDotProduct` only runs inside an LT drift, its skimmer carries no trail-scaling
+  effect, and no element ability touches the lay. So the code read does not explain it. Next step: a short clip from
+  the moment the packing starts, with the LT state visible (or a note of whether LT was touched in that life), and
+  whether AI Dolphins were in the cell, since the AI drifts on a loop.
+
+**Thresher fly test (Caleb, 2026-12-09).** The trail pen is off and on as it should be while both triggers are held. Two
+findings in Mass Mode:
+- **Tiles out of line in the slingshot boost.** A boosted frame moves the ball twice: the chain step (its swing), then the
+  boost carrying the whole rig along the launch (`CarryRig`). Each tile took its own segment's direction, so neighbours
+  came out at unrelated yaws, and tiles were spread evenly over a frame's segment instead of one per spacing.
+  **Fixed:** `ThresherBallTrail` (now the ball trail's planner) lays a tile every `massTrailSpacing` of the ball's travel
+  at that exact distance, across both segments, and points each tile from the tile before it. A segment that does not
+  start where the last ended (the pen was up) starts a new ribbon.
+- **Shielded tiles at the sling point.** A quick trigger order plants the ball on the end of the trail it just laid;
+  the spin outlasts the 1 s own-trail grace, and the chain, which shields own-domain mass it touches, armoured those
+  tiles. **Fixed:** mass this hull laid in the grace before the plant stays fresh to the ball and chain while the spin
+  lasts and for the grace after (`ThresherBallTrail.FreshAtPlant`). The chain still shields older own mass, and Mass L5
+  still lays the trail shielded.
+
+Tests: `TrailFlyTestFixesTests` (EditMode not run). **Flown by Caleb, 2026-12-09: passes.** Tiles are "vastly better aligned out of boosts", and the hull passing through the last Mass prisms at the sling no longer shields them, so the gamepad haptics and the visuals there are smoother and gentler.
+
+**Rest of the fleet check (Caleb, 2026-12-09).**
+- **Thresher stretch at speed:** fine. Its Mass Mode ball trail does not stretch, and Caleb is happy with that.
+- **Rhino:** dropped from this round. Its kit is not settled yet and changes too much to pin trail checks to.
+- **30 fps against 120 fps:** every hull lays the same trail at both. **The Squirrel's prisms sat too close at every
+  frame rate:** 5.5 u prisms every 7 u, a 1.5 u gap, so the trail read as a solid tube. That spacing was authored, not
+  caused by the distance lay: the old timed lay also laid every 7 u at cruise, and opened up to about 10 u only at top
+  speed and around 60 fps. **Changed (Caleb's pick):** `initialWavelength` 7 -> 9 on `Squirrel.prefab`, a 3.5 u gap,
+  about 22% fewer trail prisms. The drift floor `minWavelength` 5 stays. Treeline reads this value, and
+  `author_treeline_assets.py --check` still matches. Queued for Garrett's `/approve`. Not flown.
+
+**Tool: the Trail section of the diagnostics HUD (2026-11-19).** `TrailDiagnostics` publishes, live, for the vessel
+the local player flies:
+- **vessel**
+- **input:** device, LT and RT depth, stick sums and differences
+- **drift:** drifting or not, whether the drift-trail loop is still running, and nose.course
+- **speed**
+- **lay:** wavelength, spacing, gap, X/Y/Z scalers, pen up and tier hold
+- **last gap:** the gap between the last two prisms on each rail, plus the smallest gap in the last 2 s
+- **laid behind hull:** the smallest distance behind the hull a new prism went down in the last 2 s; negative is ahead
+- **nearest own prism:** the hull centre's distance to the surface of its newest 40 prisms, ahead or behind
+
+Editor and development builds only. Press F7 to show the HUD; the HUD console's `trail off` and `trail on` hide and
+restore the section. To film a fly test, use Unity Recorder with Playback **Variable** (Constant changes the game's
+frame timing) and Source **Game View**.
+
+**Dolphin drift, revised (Caleb, 2026-11-19).** Laying drift prisms along the course erased the drift from the trail,
+and the trail must tell the story of the flight. The drift-trail modifier (prisms follow the nose, longer and closer)
+is now a LOCKED rule to preserve: CLAUDE.md and `Docs/claude/DESIGN_PHILOSOPHY_EMERGENCE.md` § Trails tell the story
+of the flight. `driftLaysAlongCourse` is replaced by **`driftKeepsNoseClear`** (Dolphin on, `driftNoseClearance` 2 u).
+While drifting, each prism keeps the nose's angle and the drift trail's length and spacing, and is slid back along its
+own axis by half its length plus 2 u, so its front end sits behind the nose. The line the hull flies down when the
+drift ends is then clear. The slide is full whenever the nose is not turned back against the travel, and fades out
+past broadside (nose.course 0 to -0.25), where a backward-flying hull would meet it. The F7 Trail row shows
+"drift keeps nose clear ON/OFF". The A/B clips (Movie_003, Movie_005) both ran the withdrawn along-course fix, which
+was on in both. Neither packed, and the drift trail ended cleanly on every LT release.
+
+**Fly test, Dolphin after the nose-clear change (Caleb, 2026-12-04, keyboard).** The drift bars lay well. After a spell of
+drifting and fast flying, then slowing down, the hull breaks its own fresh trail prisms, maybe worse while skimming, and
+the trail it lays afterwards shows long overlapping bars again. The F7 row at the moment of a hit read: DRIFTING, LT 1.00
+(left Shift is the keyboard's LT, so a Win+Shift+S screenshot reads as a drift), nose.course 1.00, 34 u/s, z scaler 1,
+nearest own prism 0.5 u behind with a box of 1.2 x 1.8 x 50.2: a bar laid in a near-broadside drift (z scaler about 5.2
+under a warp of 1.2), not a straight-flight prism. Not reproduced from the code. **Tool:** the Trail section's new row
+"own prisms hit" records every hull contact with the vessel's own prism that gets past the 1 s self-trail grace: its
+age, its size, where along it the hull was (-1 tail, +1 nose end), the speed and drift state now, and the drift state,
+nose.course, speed and size it was laid with. One screenshot after a hit (taken without Shift) names the prism.
+
+**Found with the new row (Caleb, same day, gamepad, PrtScn).** After a long drift session: "own prisms hit 21, last: age
+83.2 s, box 1.2 x 1.8 x 55.7, hull at +0.95 of half-length, laid straight at 34 u/s, box then 1.2 x 1.8 x 55.7". A prism
+laid flying STRAIGHT already had a drift bar's length, and a prism the hull had just laid (hull at its front end) read
+83 s old. Both are pool reuse of DEAD prisms, which `PrismRecycler` (2026-11-20) started returning to the pool:
+- **Size.** `CreateBlock` sets `TargetScale` before `Initialize`; `PrismScaleAnimator.SetTargetScale` is a no-op while
+  the animator is off, and `SetupDestruction` switches it off. So a recycled prism came back at the size it died at:
+  long drift bars in straight flight, short prisms inside a drift trail (Caleb's first shot). **Fixed:** `Prism.OnDisable`
+  re-arms a dead prism's animator (`RearmForPoolReuse`) and sends its creation back to incomplete on its way into the
+  pool, before its next owner sizes it.
+- **Age.** `prismProperties.TimeCreated` was stamped once, in `Awake`, so the 1 s self-trail grace never covered a reused
+  prism and the hull rammed its own fresh lay. **Fixed:** `Initialize` stamps it every life (what every per-life ledger
+  keyed on it, `ExplosionImpactor`, `SkimmerImpactor`, `BuilderPrismWorld`, `MeerkatExitPortal`, already assumed).
+Fleet-wide: every hull's recycled trail prisms had both defects. Tests: `PrismPoolReuseTests`. Not run in Unity.
+**Re-fly (Caleb, 2026-12-05, after the fix).** Straight trail regular (nearest own prism 1.2 x 1.8 x 9.9, gaps 12.0 on
+both rails). Own prisms hit: 4 in the whole flight; the last was 229.5 s old and not among the last 512 lays (old trail,
+which the hull breaks by design), size 1.0 x 1.0 x 7.1. No fresh-lay hits.

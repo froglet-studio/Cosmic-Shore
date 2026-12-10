@@ -78,8 +78,17 @@ def with_card_line(text, line):
     m = _DESC.search(text)
     assert m, "no Description field"
     block = m.group(0)
+    misplaced = f"'\n    {line}\n"
+    if block.startswith("  Description: '") and block.endswith(misplaced):
+        # Written after the closing quote by the first version of this fill: move it inside.
+        return text[:m.start()] + block[:-len(misplaced)] + f"\n    {line}'\n" + text[m.end():]
     if line in " ".join(l.strip() for l in block.splitlines()):
         return text
+    # A single-quoted Description ends on its closing quote: the line goes INSIDE it (a folded continuation), or the
+    # card is no longer YAML (a line after a closed scalar). The line itself carries no quote (card_line asserts it).
+    if block.startswith("  Description: '") and block.rstrip("\n").endswith("'"):
+        body = block.rstrip("\n")[:-1]
+        return text[:m.start()] + body + f"\n    {line}'\n" + text[m.end():]
     return text[:m.end()] + f"    {line}\n" + text[m.end():]
 
 
@@ -198,6 +207,13 @@ def self_test():
     c1 = with_card_line(card, "Creatures score too.")
     assert c1 == "  DisplayName: X\n  Description: Hit them.\n    Twice.\n    Creatures score too.\n  ShortDescription: Hi\n", c1
     assert with_card_line(c1, "Creatures score too.") == c1, "card fill is not idempotent"
+    quoted = "  Description: 'Hit them, it''s fun.\n    Twice.'\n  ShortDescription: Hi\n"
+    q1 = with_card_line(quoted, "Creatures score too.")
+    assert q1 == "  Description: 'Hit them, it''s fun.\n    Twice.\n    Creatures score too.'\n  ShortDescription: Hi\n", q1
+    assert with_card_line(q1, "Creatures score too.") == q1, "quoted card fill is not idempotent"
+    broken = "  Description: 'Hit them.\n    Twice.'\n    Creatures score too.\n  ShortDescription: Hi\n"
+    assert with_card_line(broken, "Creatures score too.") == \
+        "  Description: 'Hit them.\n    Twice.\n    Creatures score too.'\n  ShortDescription: Hi\n", "a misplaced line stayed"
     bad = dict(table(), creatures_per_hit=1)
     assert any("creatures_per_hit" in e for e in errors_in(bad)), "a 1:1 ratio passed"
     quad = dict(table(), species=[{"name": "Q", "source": "QuadFish Fauna Time", "floor": 1, "cap": 9}])

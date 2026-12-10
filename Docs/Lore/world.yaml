@@ -1,0 +1,158 @@
+# The world of Cosmic Shore: the ideas every story, pilot, faction and place stands on.
+#
+# Canon lives in Docs/Lore (Garrett, 2026-12-09: "YAML in Docs/Lore beside the loop model, seeded from Docs/Pilots").
+# Each entry says only what a source already says; `sources` names where. `layer`: canon (in the game or decided),
+# planned (agreed, not written into the game yet), proposed (speculation: drawn dashed on the atlas, never quoted as
+# canon). `refs` are other lore ids; `shown_in` are atlas ids or repo paths where a player meets it.
+# Check: `python3 Tools/Build/lore.py check`. Read: README.md here. Text is printable ASCII.
+entries:
+  - id: hypersea
+    name: The HyperSea
+    kind: concept
+    layer: canon
+    summary: >-
+      The space Cosmic Shore is set in. Its life is celestial, not of Earth: every lifeform is grown round an Etherion,
+      has no sense of up, and lives or dies by the food web.
+    sources: [Docs/claude/ECOSYSTEM_DESIGN_PRINCIPLES.md, .claude/skills/fauna-creation/SKILL.md]
+    refs: [cell, etherion, lifeform]
+  - id: cell
+    name: Cells
+    kind: concept
+    layer: canon
+    summary: >-
+      The living volumes of the HyperSea where play happens: each holds its flora, fauna, crystals and prisms, and its
+      phase moves with how full it is. Pilots' homes sit inside cells, some the size of a valley.
+    sources: [Docs/ECOSYSTEM.md, Docs/Pilots/art/scenes/people.json]
+    refs: [hypersea, lifeform, prism]
+    shown_in: [f:Assets/_Scripts/Controller/Environment/Cell.cs]
+  - id: etherion
+    name: Etherions
+    kind: concept
+    layer: canon
+    summary: >-
+      The player's word for a crystal: Charge, Mass, Space, Time and Omni. A lifeform's heart is its element's
+      Etherion, one size for every species and worth one petal. The Codex files them in its Elements chapter.
+    sources: [Docs/CODEX.md, Docs/claude/ECOSYSTEM_DESIGN_PRINCIPLES.md]
+    refs: [elements, lifeform, petals]
+    shown_in: [f:Assets/Resources/Codex.asset]
+  - id: elements
+    name: The elements
+    kind: concept
+    layer: canon
+    summary: >-
+      Time, Charge, Mass and Space, with Omni as the crystal of all four. Elements decide how strongly a vessel does
+      what its kit does; every vessel is pushed through one loop per element.
+    sources: [Docs/ElementalLoop/PLAYBOOK.md, Docs/Pilots/CALLSIGNS.md]
+    refs: [etherion]
+    shown_in: [E:Time, E:Charge, E:Mass, E:Space, E:Omni]
+  - id: domains
+    name: The three domains
+    kind: concept
+    layer: canon
+    summary: >-
+      Ruby, Gold and Jade. Every faction type belongs to one: Ruby is freedom (hunters, pirates, explorers, activists,
+      thieves), Gold is commerce (merchants, bounty hunters, gatherers, contractors, sport) and Jade is order (the
+      rest). A pilot's gear is trimmed in their faction's domain colour.
+    sources: [Assets/_Scripts/Data/Inventory/FactionCatalog.cs, Tools/Build/pilot_art/brief.py]
+    refs: [factions, triple-hybrid]
+    shown_in: [f:Assets/_Scripts/Data/Inventory/FactionCatalog.cs]
+  - id: factions
+    name: Factions
+    kind: concept
+    layer: canon
+    summary: >-
+      Sixteen faction types, each with its founding factions. A pilot belongs to one faction, and the faction's work is
+      what it will ask of your crew (factions.yaml).
+    sources: [Assets/_Scripts/Data/Inventory/FactionCatalog.cs, Docs/Pilots/art/scenes/people.json]
+    refs: [domains, crew]
+  - id: triple-hybrid
+    name: Triple-hybrid people
+    kind: concept
+    layer: canon
+    summary: >-
+      The people of Cosmic Shore are each three heritages: two animals and a human. The first animal owns the face, the
+      second the crown and the nape, and the human the bearing, the clothes and the gaze. "Only we have triple hybrid
+      people."
+    sources: [Docs/Pilots/PORTRAITS.md]
+    refs: [crew, domains]
+  - id: callsign
+    name: Callsigns and sight
+    kind: concept
+    layer: canon
+    summary: >-
+      A pilot is a pair of eyes. Each carries one of eighteen callsigns, and holding the left bumper lights the one kind
+      of thing that callsign sees while everything else is quieted. Seeing one thing costs you everything else.
+    sources: [Docs/Pilots/CALLSIGNS.md]
+    refs: [crew]
+    shown_in: [bucket:fleet/pilots]
+  - id: crew
+    name: Crews
+    kind: concept
+    layer: canon
+    summary: >-
+      A crew is one pilot for each of the eighteen callsigns. Every player is meant to own a unique crew, and no pilot
+      is in two crews; a squad takes three of its pilots into a match.
+    sources: [Tools/Build/pilot_art/roster.py, Docs/Pilots/CALLSIGNS.md]
+    refs: [callsign, triple-hybrid, tumult]
+  - id: artifact
+    name: Artifacts and the payload
+    kind: concept
+    layer: canon
+    summary: >-
+      An artifact is a payload transformation with four element tracks, worked by spending elemental crystals; it works
+      on any vessel. The payload is what a squad fights over.
+    sources: [Docs/Pilots/ARTIFACTS.md, Docs/Pilots/pilots_and_artifacts.json]
+    refs: [ark, elements]
+    shown_in: [bucket:fleet/artifacts]
+  - id: ark
+    name: The Ark
+    kind: concept
+    layer: canon
+    summary: >-
+      The ship that carries the payload. Take down the Ark and you take everything aboard.
+    sources: [Docs/Pilots/ARTIFACTS.md, Docs/Pilots/CALLSIGNS.md]
+    refs: [artifact]
+  - id: prism
+    name: Prisms
+    kind: concept
+    layer: canon
+    summary: >-
+      The mass vessels lay down and fight over. A prism can be shielded, super-shielded (what a payload is for) or
+      dangerous (it burns the petals of whoever touches it).
+    sources: [Docs/Pilots/CALLSIGNS.md]
+    refs: [petals, artifact]
+  - id: petals
+    name: Petals
+    kind: concept
+    layer: canon
+    summary: >-
+      A vessel's life. Player against player is petals only, and an Etherion heart is worth one petal.
+    sources: [Docs/claude/IMPACT_EFFECTS_AND_AUDIO.md, Docs/claude/ECOSYSTEM_DESIGN_PRINCIPLES.md]
+    refs: [prism, etherion]
+  - id: lifeform
+    name: Lifeforms
+    kind: concept
+    layer: canon
+    summary: >-
+      The flora and fauna of the HyperSea. A creature's Etherion leads and its body trails behind as a wireframe of
+      braid spindles with health prisms around it; plants grow the way they wither, run backwards.
+    sources: [.claude/skills/fauna-creation/SKILL.md, Docs/ECOSYSTEM.md]
+    refs: [etherion, hypersea, cell]
+  - id: soliton
+    name: Solitons
+    kind: concept
+    layer: canon
+    summary: >-
+      Channels through the HyperSea, otherwise seen only by their lensing; the Meerkat's tunnels are the first. The
+      FLUME callsign sees where each leads and how long it is.
+    sources: [Docs/Pilots/CALLSIGNS.md, Docs/Studios/MEERKAT.md]
+    refs: [callsign]
+  - id: tumult
+    name: Tumult
+    kind: concept
+    layer: canon
+    summary: >-
+      The web tabletop game. A player who signs in to Tumult with their Cosmic Shore account finds their Tumult pilots
+      in their crew; Tumult owns those pilots, and the crew keeps a copy.
+    sources: [Docs/Pilots/TUMULT_PILOTS.md]
+    refs: [crew]

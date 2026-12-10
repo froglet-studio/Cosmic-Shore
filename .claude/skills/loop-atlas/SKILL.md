@@ -1,18 +1,20 @@
 ---
 name: loop-atlas
-description: Work through the Loop Atlas, the studio's model of Cosmic Shore's gameplay loops (Docs/LoopAtlas, the map https://claude.ai/artifact/8XkvFKuTFeEpRoLfp8QQpw) - brainstorm onto its Proposed layer, graduate a decided idea to Planned, open, take and close build orders that change the game (Now), inspect drift, and run the daily steward run (apply what the map's Board decided, keep proposing), take ideas for product work in any area, and republish the map. Use on "the steward run", "new idea", "the board", "/loop-atlas", "the loop map", "the atlas", "propose a loop / change", "add this to the atlas", "plan <loop or P-number>", "graduate", "build this loop", "what is planned / being built", "the atlas board", "republish the map", a note left on the map, or whenever a session finds a suggestion, insight or hole about a gameplay loop.
+description: Work through the Loop Atlas, the studio's model of Cosmic Shore's gameplay loops (Docs/LoopAtlas, the map https://claude.ai/artifact/8XkvFKuTFeEpRoLfp8QQpw) - brainstorm onto its Proposed layer, graduate a decided idea to Planned, open, take and close build orders that change the game (Current), inspect drift, and run the daily steward run (apply what the map's Board decided, keep proposing), take ideas for product work in any area, and republish the map. Use on "the steward run", "new idea", "the board", "/loop-atlas", "the loop map", "the atlas", "propose a loop / change", "add this to the atlas", "plan <loop or P-number>", "graduate", "build this loop", "what is planned / being built", "the atlas board", "republish the map", a note left on the map, or whenever a session finds a suggestion, insight or hole about a gameplay loop.
 ---
 
-# Loop Atlas: propose, plan, develop, inspect
+# Loop Atlas: propose, plan, enact, inspect
 
-Read `Docs/LoopAtlas/PROCESS.md` first; it is the rule. In short: changing **Proposed** is brainstorming (anyone,
+Read `Docs/LoopAtlas/PROCESS.md` first; it is the rule. `Docs/LoopAtlas/GLOSSARY.md` defines every word below (layer,
+step, enact, build order, Board, atlas database, workbench, view, container, card, lens); use those words in notes,
+commits, PRs and page text. To add a view, lens, workbench or tool to the atlas, use `/froglet-atlas`. In short: changing **Proposed** is brainstorming (anyone,
 Claude included), changing **Planned** is planning (the model's owner, Garrett for now, or the area owner he hands a
-piece to), changing **Now** is development (only by building the game). Ideas graduate Proposed, Planned, Now;
-reaching Now opens a build order that closes when the game has it. `Docs/LoopAtlas/README.md` has the files and fields.
+piece to), changing **Current** (data key `now`) is development (only by building the game). Ideas graduate Proposed,
+Planned, Current; reaching Current opens a build order that closes when the game has it. `Docs/LoopAtlas/README.md` has the files and fields.
 
 Every step is `python3 Tools/Build/loop_atlas.py <step> <loop or P<n>> --by <who> ...`, which rewrites the YAML, logs
 one line in `Docs/LoopAtlas/ledger.jsonl`, and rebuilds `model.json` and `BOARD.md`. Commit all of them together.
-`plan`, `develop` and `done` refuse `--by Claude`: name the person whose word it was, quoted in the commit.
+`plan`, `enact` (`develop`) and `done` refuse `--by Claude`: name the person whose word it was, quoted in the commit.
 
 ## 1. Start
 
@@ -38,15 +40,15 @@ Write in the map's voice: plain sentences, what the player does, the step where 
 When the owner says an idea is decided: `plan <loop> --by <person>` (or `--hole N` for a hole's fill, or `plan P<n>`).
 Quote their words in the commit. Planning changes no code.
 
-## 4. Develop (graduate to Now, then build)
+## 4. Enact (graduate to Current, then build)
 
-1. On the owner's word: `develop <loop> --by <person>` opens the build order (`build.s: queued`).
+1. On the owner's word: `enact <loop> --by <person>` (alias of `develop`) opens the build order (`build.s: queued`).
 2. Whoever takes it: check the swim lane (`/swimlanes`), then `start <loop> --branch <branch> --by <who>`.
 3. Build the change in the game with the area's own skill (`/arcadegame`, `/vessel`, `/elemental-loop`, ...), keeping
    every `CLAUDE.md` rule (approvals, the verify rule, no mode changes a vessel).
 4. In the same PR that lands it: `done <loop> --by <person> --note "<what the game now does>" --status built|part`.
    The atlas and the build merge together. A person signs off fun (`--status signed`), never a session.
-5. A PR that changes a loop in the game without a build order edits that loop's `now` by hand in the same PR.
+5. A PR that changes a loop in the game without a build order edits that loop's Current layer (`now`) by hand in the same PR.
 
 Drop what is no longer wanted with `drop <loop> --why "..." --by <who>`; the reason stays in the ledger.
 
@@ -54,7 +56,7 @@ Drop what is no longer wanted with `drop <loop> --why "..." --by <who>`; the rea
 
 A vessel's ability matrix is edited on the map's Vessel workbench (`vessels.html`); `PROCESS.md` "Vessel reworks" has
 the buttons. In the model a rework is an entry of `fleet/<Vessel>.yaml` `reworks` (`rw-<vessel>-<id>`), moved by
-`propose-rework`, `plan`, `develop`, `start`, `done`, `drop` like a loop. `done` rewrites the vessel's Current kit
+`propose-rework`, `plan`, `enact`, `start`, `done`, `drop` like a loop. `done` rewrites the vessel's Current kit
 from the change. Every planned or enacted rework has a generated work order, `Docs/LoopAtlas/reworks/<id>.md`: the
 intro plus one prompt per area (`model/rework.yaml`); building one means working those orders in order with the skill
 each names. Copy the prompts on the page start the same text in any session.

@@ -105,11 +105,12 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void ShippedRule_IsPalisades_OnStandingVolume_HighestWins()
+        public void ShippedRule_IsPalisades_OnTheVolumeBooks_HighestWins()
         {
+            // Garrett, 2026-12-09: the Mass-Space build games score VC + VD on the volume books (mass_space_books.json).
             var rule = Load<PalisadeScoringRuleSO>(RulePath);
-            Assert.AreEqual(ScoringMetric.VolumeRemaining, rule.Metric);
-            Assert.IsFalse(rule.GolfRules, "the most volume standing wins");
+            Assert.AreEqual(ScoringMetric.VolumeBooks, rule.Metric);
+            Assert.IsFalse(rule.GolfRules, "the most volume on the books wins");
         }
     }
 }
