@@ -1,48 +1,12 @@
 # AI learning: what the last races taught
 
-Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-09 22:19 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
+Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-10 22:21 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
 
-**3 new flight(s)** since the last learn.
+**13 new flight(s)** since the last learn.
 
-## PodHunt
+## Friction
 
-New flights: Orca 1.
-
-- **Orca: measured, not written** - its boost policy SparrowAIBoostPolicy (HoldBoostAIPolicySO) presses BoostActionSO, which this hull does not bind - the drive cannot act.
-
-The person, every recorded race in this mode:
-
-| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
-|---|---|---:|---:|---:|---:|---|
-| Orca | I2 | 3 | 0 | - | 1 of 3 | 2026-12-09 02:03 |
-
-The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
-
-```
-hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-```
-
-## Shockfront
-
-New flights: Stoat 1.
-
-- **Stoat: measured, not written** - its ability is still being made (Yash, 2026-11-10: "The stoat is not ready, ignore its AI, I'm trying to make the Stoat ability better"): reported, never written, until Yash says the kit is ready.
-
-The person, every recorded race in this mode:
-
-| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
-|---|---|---:|---:|---:|---:|---|
-| Stoat | I2 | 2 | 0 | - | 1 of 2 | 2026-12-09 02:01 |
-
-The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
-
-```
-hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-```
-
-## ThresherTime
-
-New flights: Thresher 1.
+New flights: Squirrel 4.
 
 - `learn_drives_from_flights --write`: OK. nothing.
 - `learn_drives_from_flights --check`: OK. check: OK
@@ -51,34 +15,54 @@ The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Thresher | I1 | 13 | 5 | 65 s | 4 of 7 | 2026-11-22 07:47 |
-| Thresher | I2 | 13 | 4 | 84 s | 6 of 12 | 2026-12-04 06:28 |
-| Thresher | I3 | 2 | 0 | - | 0 of 2 | 2026-12-10 01:24 |
-| Thresher | I4 | 6 | 2 | 120 s | 3 of 6 | 2026-12-05 03:29 |
+| Squirrel | I1 | 3 | 0 | - | 3 of 3 | 2026-12-10 09:23 |
+| Squirrel | I2 | 4 | 0 | - | 3 of 3 | 2026-12-10 09:25 |
+| Squirrel | I3 | 1 | 0 | - | 1 of 1 | 2026-12-04 10:54 |
+| Squirrel | I4 | 2 | 0 | - | - | 2026-12-10 09:28 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
 ```
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-thresher      66     12    6.4   174       1%     0%   16/66   0: 70, 1: 47, 2: 46, 5: 37
+```
+
+## Slingshot
+
+New flights: Stoat 9.
+
+- **Stoat: measured, not written** - its ability is still being made (Yash, 2026-11-10: "The stoat is not ready, ignore its AI, I'm trying to make the Stoat ability better"): reported, never written, until Yash says the kit is ready.
+
+The person, every recorded race in this mode:
+
+| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
+|---|---|---:|---:|---:|---:|---|
+| Stoat | I1 | 39 | 10 | 48 s | 11 of 39 | 2026-12-10 23:22 |
+| Stoat | I2 | 15 | 1 | 75 s | 1 of 15 | 2026-11-03 04:33 |
+| Stoat | I3 | 22 | 1 | 90 s | 1 of 20 | 2026-11-21 05:03 |
+| Stoat | I4 | 46 | 0 | - | 1 of 43 | 2026-12-10 23:49 |
+
+The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
+
+```
+hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
+stoat        242     15   15.1   147       0%     1%  113/242  0: 89, 1: 38, 5: 28, 2: 20
 ```
 
 ## Files the learners changed
 
-- `Docs/AI_SYSTEM/LEARNED_DRIVES_ThresherTime.md`
+- `Docs/AI_SYSTEM/LEARNED_DRIVES_Friction.md`
 
-## What the sweep judged (2026-12-09)
+## What the sweep judged (2026-12-10)
 
-3 new flights, all Shombith's. No asset under `Assets/Resources/AIBoostPolicies` changed; the learner wrote nothing
-into any AI asset (only the race counts in `LEARNED_DRIVES_ThresherTime.md` moved). `promote_trained_drives.py --check`: OK.
+13 new flights: 4 Friction Squirrel races (belac) and 9 Slingshot Stoat races (yskha). No asset under
+`Assets/Resources/AIBoostPolicies` changed; only the race counts in `LEARNED_DRIVES_Friction.md` moved.
+`promote_trained_drives.py --check`: OK.
 
-- **Thresher Time (Thresher 1, I3, Hard rivals)**: flown on `f981726b85` (`ui-checks-before-bleeding-edge`), which has
-  the Thresher AI's last change (`1301c4f09`, 2026-11-19), so the race counts. One AI finished all 16 rings in 116 s
-  (8.3 rings/min) and the other was 4 gates short; the person was at 8 of 16 when the race ended. The AI races well
-  here: nothing to fix. I3 still has no finished race by a person (0 of 2), so there is nothing to learn from at I3 yet.
-- **Pod Hunt (Orca 1, I2)**: same borrowed `SparrowAIBoostPolicy` that cannot act (Breach / Ice Shelf item); the
-  person has won 1 of 3.
-- **Shockfront (Stoat 1, I2)**: report only; the Stoat is not judged (Yash's rule).
+- **Friction (Squirrel, I1-I4)**: the learner wrote nothing (too few boost-ring moments in the fastest 3 races; it needs
+  6). The person won every match with a result (7 of 7), but Friction still leaves no rival rows, so the AI cannot be
+  judged from races: this stays on the no-rival-rows item below. The person table says 0 finished while the learner
+  counts 9 of 10 finished: the two read "finished" differently in this mode, so add that to the same recorder item.
+- **Slingshot (Stoat, I1 and I4)**: report only; the Stoat is not judged (Yash's rule).
 
 ## Waiting on
 
@@ -131,3 +115,5 @@ into any AI asset (only the race counts in `LEARNED_DRIVES_ThresherTime.md` move
   (`AnglerLeapfrogAIPolicySO`, Glasshouse 2, Kelpwood 2 races waiting) joins To build.
 - **2026-12-09:** Pod Hunt's Orca adds 1 race to the Breach item (3 races now). Thresher Time I3 has 2 races and no
   finish by a person: the I3 drive waits on a finished race, not on anyone's fix.
+- **2026-12-10:** Friction's Squirrel (4 more races, 10 now) is still on the no-rival-rows item, and the person table
+  there counts 0 finished while the learner counts 9 of 10: check both in the same recorder fix.
