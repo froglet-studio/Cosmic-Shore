@@ -30775,3 +30775,40 @@ ring: hop through it; let go again within 0.5 s of coming out to chain, x1.25 th
 - [ ] Three AI wasps at I1 and I4: every one hops the runs and flies the U-turns, none stings an I4 creature, the race ends with a winner well under the old 230 game seconds.
 - [ ] Online, a client on the wasp: its hops count, and a chained hop let go just as it comes out is not lost.
 - [ ] Off a race (the Toybox, Gorge, Marionette): RT still stings creatures and plants as before.
+
+## Waystation: every gap crosses the cell, no towers (2026-12-09, claude/cross-cell-time-clumps)
+
+Waystation's course (`WaystationCourse.ForIntensity`) now lays every gap between ring clusters across the cell: each
+hop is 1150-1400 u (was 650-1250), drawn as the best of ten seeded headings by distance from every cluster already laid,
+so the next cluster is never beside one already flown. The Lantern Towers no longer stand on the shipped course
+(`TowerGaps = 0`); `WithDropTowers` keeps the old tower course for its tests and models. Measured over 200 seeds, 5
+clusters: gaps 1039-1563 u, rings of different clusters at least 287 u apart (WAYSTATION.md "Crossings"). Verified
+outside Unity only: `unity_refcompile` (no errors in changed files), `waystation_tower_harness/run_tests.sh --self-test`
+(36 tests), `waystation_course.py --check --self-test --compile`, `waystation_tower_course.py --check --compile
+--self-test`, `author_waystation_assets.py --check`. Not run: an in-editor compile, the EditMode tests in Unity, any play.
+
+- [ ] EditMode `WaystationCourseTests`, `WaystationTowerTests`, `WaystationHopPlanTests`, `WaystationRuinsTests`: all pass.
+- [ ] Waystation at I1-I4: no tower walls or lanterns anywhere; every cluster sits across the cell from the last one, and
+      a full Drop from a cluster's exit lands near the next.
+- [ ] The Tiger Moth AI (Legendary) takes each crossing with a Drop and finishes every rung.
+- [ ] At I1 a cluster takes about 5 s to fly and the Drop recharges for up to 10 s: does the wait at the next exit feel bad?
+- [ ] I4 ruins stand clear of every ring and of the fall lines.
+
+## Thresher Time: clumps of rings across the cell (2026-12-09, claude/cross-cell-time-clumps)
+
+The octagon circuit is gone. `ThresherTimeCourse.Build` lays 3, 3, 4, 4 clumps of three rings (I1-I4) on opposite sides of
+the cell, each clump a hairpin (260, 210, 180, 150 u) the Thresher flies round to plant and aim, with crossings of
+1000-1540 u between clumps for the aimed launch. Ring 0 sits on the pole. The Belfry hangs maces on crossings only
+(`MaceMinLeg = 400`), I4 ruins stand on crossings only, and the race length comes from the laid course (10.0k, 10.0k, 12.9k,
+12.8k u at I1-I4, was about 10k u). THRESHERTIME.md "00. Clumps across the cell" has the measured table. Verified outside
+Unity only: `unity_refcompile` (no errors in changed files), `thresher_time_course_harness/run_tests.sh --self-test` (37
+tests, five negative controls), `author_thresher_time_assets.py --check`. Not run: an in-editor compile, the EditMode
+tests in Unity, any play.
+
+- [ ] EditMode `ThresherTimeCourseTests`, `ThresherTimeRuinsTests`: all pass.
+- [ ] I1-I4: the clumps sit across the cell from each other; a hairpin is flyable at cruise, and a sling planted in a clump
+      launches across to the next.
+- [ ] The swinging rings, maces (crossings only) and I4 shutters read and can be threaded; no mace on a hairpin leg.
+- [ ] The Thresher AI finishes every rung; race times per rung, against the old circuit's.
+- [ ] The comeback rate was sized on the old 16-gate race: does a trailing player still catch up?
+- [ ] Online, two clients: the same course and the same Belfry swing on both.
