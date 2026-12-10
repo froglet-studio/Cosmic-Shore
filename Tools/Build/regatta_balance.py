@@ -52,12 +52,13 @@ MEASUREMENTS = os.path.join(ROOT, "Tools", "Build", "regatta_course_measurements
 K = math.pi / 180.0
 LERP_AMOUNT = 1.5            # VesselTransformer.LERP_AMOUNT - the fleet's speed lag
 LAPS = 3
-# TEMPORARY (Caleb, 2026-12-10, issue #2709): the Stoat is pulled out of the modelled field while Regatta is re-fitted
-# to Yash's Stoat feel pass (#2707: cruise 48 -> 42, catchWarpShare 1.15 -> 0.8). Its modelled race at Time 10 went to
-# 7.9x the Rhino's at I1 and turned the 6.1x spread gate (author_regatta_assets.py --check) red. It has been off the
-# card since 2026-11-17 (Garrett), so no player seat changes. stoat_model and MODELS["Stoat"] stay so the re-fit can be
-# priced; bringing it back is deleting it from this tuple once a Regatta-side fix holds the gate.
-# Docs/AI_SYSTEM/REGATTA_BALANCE_PLAN.md, "Stoat pulled from the model".
+# Judge-only hulls the model does not price (Caleb, 2026-12-10, issue #2709; his pick after the re-fit was priced). The
+# Stoat has been off the card since 2026-11-17 (Garrett: author_regatta_assets.JUDGE_ONLY_HULLS), so the spread gate covers
+# only the seated hulls. Yash's feel pass (#2707: cruise 48 -> 42, catchWarpShare 1.15 -> 0.8) put its modelled race at
+# 7.9x the Rhino's at I1, and no Regatta-side lever fits 6.1x there without changing the kit (it is already at Time 10;
+# STOAT_WARP_KEPT at its 1.0 ceiling fits only I3-I4). It comes back into the model when it rejoins the card (Garrett's
+# call), through the real-game judge first. stoat_model and MODELS["Stoat"] stay so it can be priced. Until then it
+# stays out. Docs/AI_SYSTEM/REGATTA_BALANCE_PLAN.md, "Stoat out of the model".
 PULLED_FROM_MODEL = ("Stoat",)
 _ALL_HULLS = ["Manta", "Dolphin", "Rhino", "Urchin", "Squirrel", "Serpent", "Sparrow", "Scarab", "Stoat"]
 _ALL_TUNABLE = ["Manta", "Dolphin", "Serpent", "Sparrow", "Scarab", "Stoat"]   # Time reaches their speed

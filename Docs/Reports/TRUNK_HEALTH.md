@@ -67,9 +67,10 @@ pushes while red, notes.
   read by `regatta_balance.py`'s `stoat_model`, so its modelled Time-10 race went to 141-172 s against the Rhino's
   17.8-25.9 s. The change was right for the vessel; the Regatta model had no rung that reached it. Passes on
   `e92d9ab7c^1`, fails on `e92d9ab7c`.
-- **Fix:** fix forward (Caleb, 2026-12-10): the Stoat held out of `regatta_balance.py`'s field, TEMPORARILY
+- **Fix:** fix forward (Caleb, 2026-12-10): the Stoat held out of `regatta_balance.py`'s field while it is judge-only
   (`PULLED_FROM_MODEL`), no Stoat file touched. It has been off Regatta's card since 2026-11-17, so no seat changed.
-  `--check` green, 120 generators OK. Bringing it back: `REGATTA_BALANCE_PLAN.md`, "Stoat pulled from the model".
+  `--check` green, 120 generators OK. Why no Regatta-side lever fits, and when it comes back: `REGATTA_BALANCE_PLAN.md`,
+  "Stoat out of the model".
 - **Tracking issue:** #2709.
 
 ### 2026-12-01 17:40 UTC: the Glasshouse check compares a line the Gyroid fix rewrote
