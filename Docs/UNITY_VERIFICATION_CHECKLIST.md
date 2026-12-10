@@ -1320,6 +1320,21 @@ anything: `SlipLineController.Ruins.cs` and the three lines added to `SlipLineCo
 - [ ] Leave the race and start another: the old ruins are gone and the new course has its own.
 - [ ] Frame time at I4 with about 660 more prisms in the cell (not measured).
 
+## 🔴 Headlong: starting debris on the flown line (2026-12-09, Claude for Garrett; raced headless, never opened in Unity)
+
+Rubble laid once down every leg so lap 1 has mass to plough (`Assets/_Scripts/Controller/Arcade/HEADLONG.md` section
+0b), and the AI steers down it. Run without Unity: `HeadlongDebrisTests` 7 of 7 with the hedge and ruin tests
+(`bash Tools/Build/headlong_course_harness/run.sh --self-test`, four debris negative controls), `unity_refcompile` (0
+errors in changed files), and the race judge in Amoebius headless (Legendary and Medium, I1-I4, seeds 1-3: every race
+finished, Legendary lap 1 48-57 s -> 22-27 s at I1, I2, I4). Not run: a Unity compile or play.
+
+1. Open `MinigameHeadlong`, play I1 as a Rhino: rubble lies in clumps down the middle of every leg, none in a ring's
+   mouth, a hedge or a crystal. Ploughing through it throws blocks aside and the ramp climbs past 125 u/s in lap 1.
+2. Lap 2: the rubble you threw aside stays where it landed; the hedges stand back up, the rubble does not.
+3. An AI Rhino flies down the rubble and through it, then threads the ring; at I3 it still swerves for thorn windows.
+4. I4: the rubble keeps out of the ruins and the wheel. Note the frame rate (about 1300 more prisms a lap).
+5. Look: does the rubble read as the line to follow, and as mass to hit?
+
 ## 🟡 Headlong: garden ruins at I4 (2026-11-24, Yash, compiled, tested and AI-raced in the editor; the look is a person's)
 
 Headlong lays Spearline's ruins round its own circuit on I4, less what would stand in a hedge or on a Time crystal
@@ -30268,6 +30283,19 @@ trail regular, 4 own hits in a whole flight, all old trail). Not run: the EditMo
 - [ ] Any hull that shoots or breaks a lot of prisms (Sparrow, Rhino): after a few minutes, new trail prisms are the hull's normal size and bloom in from zero.
 - [ ] Toybox, Squirrel (2026-12-05 follow-up, `PrismFactory.ClearPriorLifeKind`): drift a lot (shielded drift lines), break some of them, then fly straight. No shielded prisms turn up in the straight trail.
 
+## Thresher Mass Mode: the ball trail in the slingshot boost (2026-12-09, claude/fervent-pascal-o28ftt)
+
+From Caleb's Thresher fly test (`Docs/Manta/POLISH.md`). `ThresherBallTrail` lays one tile per spacing along the ball's
+whole path and points each from the one before; mass laid just before a plant stays fresh to the chain through the
+spin. Verified: `unity_refcompile`; Caleb flew it in Unity on 2026-12-09 and all three hand tests passed (tiles "vastly better aligned out of boosts"; passing through the last Mass prisms at the sling no longer shields them, so the gamepad haptics and visuals are smoother). Not run: the EditMode tests.
+- [ ] EditMode `TrailFlyTestFixesTests`: all pass.
+- [x] Toybox, Thresher in Mass Mode: sling with the boost several times. The ball trail's tiles stay in line along the
+  ribbon, in the boost and out of it, with even spacing.
+- [x] Plant quickly at the end of a Mass trail (the fast trigger order) and sling: no shielded tiles at the sling point.
+- [x] Sweep the chain over your own older Mass trail: it is still shielded (the kit's own-mass rule is unchanged).
+- [ ] Toybox, Squirrel (2026-12-09, `initialWavelength` 7 -> 9): the trail reads as separate prisms with a clear gap, at cruise and at top speed, at 30 and 120 fps.
+- [ ] EditMode `TrailStretchTests`: all pass (its fleet table now has the Squirrel at 9).
+
 ## Ark Race play test 7: strikes on an Ark (2026-12-07, claude/project-thread-0mk0xk)
 
 Not run in Unity. Reference compile (`Tools/Build/unity_refcompile`): no error in the changed files.
@@ -30762,3 +30790,40 @@ reflection runner ran `StoatOmniHuntTests`. As built: `STOAT_OMNI_HUNT.md` secti
 5. From a held prey, push toward another prey: the reticle leaves at once. It never feels stuck.
 6. Mouse: the reticle stays under the cursor and is not pulled off it.
 7. Judge `reticleSpeed` (0.6), `aimCurve` (2) and `assistRadius` (0.09) in `StoatOmniHuntConfig.asset`.
+
+## Waystation: every gap crosses the cell, no towers (2026-12-09, claude/cross-cell-time-clumps)
+
+Waystation's course (`WaystationCourse.ForIntensity`) now lays every gap between ring clusters across the cell: each
+hop is 1150-1400 u (was 650-1250), drawn as the best of ten seeded headings by distance from every cluster already laid,
+so the next cluster is never beside one already flown. The Lantern Towers no longer stand on the shipped course
+(`TowerGaps = 0`); `WithDropTowers` keeps the old tower course for its tests and models. Measured over 200 seeds, 5
+clusters: gaps 1039-1563 u, rings of different clusters at least 287 u apart (WAYSTATION.md "Crossings"). Verified
+outside Unity only: `unity_refcompile` (no errors in changed files), `waystation_tower_harness/run_tests.sh --self-test`
+(36 tests), `waystation_course.py --check --self-test --compile`, `waystation_tower_course.py --check --compile
+--self-test`, `author_waystation_assets.py --check`. Not run: an in-editor compile, the EditMode tests in Unity, any play.
+
+- [ ] EditMode `WaystationCourseTests`, `WaystationTowerTests`, `WaystationHopPlanTests`, `WaystationRuinsTests`: all pass.
+- [ ] Waystation at I1-I4: no tower walls or lanterns anywhere; every cluster sits across the cell from the last one, and
+      a full Drop from a cluster's exit lands near the next.
+- [ ] The Tiger Moth AI (Legendary) takes each crossing with a Drop and finishes every rung.
+- [ ] At I1 a cluster takes about 5 s to fly and the Drop recharges for up to 10 s: does the wait at the next exit feel bad?
+- [ ] I4 ruins stand clear of every ring and of the fall lines.
+
+## Thresher Time: clumps of rings across the cell (2026-12-09, claude/cross-cell-time-clumps)
+
+The octagon circuit is gone. `ThresherTimeCourse.Build` lays 3, 3, 4, 4 clumps of three rings (I1-I4) on opposite sides of
+the cell, each clump a hairpin (260, 210, 180, 150 u) the Thresher flies round to plant and aim, with crossings of
+1000-1540 u between clumps for the aimed launch. Ring 0 sits on the pole. The Belfry hangs maces on crossings only
+(`MaceMinLeg = 400`), I4 ruins stand on crossings only, and the race length comes from the laid course (10.0k, 10.0k, 12.9k,
+12.8k u at I1-I4, was about 10k u). THRESHERTIME.md "00. Clumps across the cell" has the measured table. Verified outside
+Unity only: `unity_refcompile` (no errors in changed files), `thresher_time_course_harness/run_tests.sh --self-test` (37
+tests, five negative controls), `author_thresher_time_assets.py --check`. Not run: an in-editor compile, the EditMode
+tests in Unity, any play.
+
+- [ ] EditMode `ThresherTimeCourseTests`, `ThresherTimeRuinsTests`: all pass.
+- [ ] I1-I4: the clumps sit across the cell from each other; a hairpin is flyable at cruise, and a sling planted in a clump
+      launches across to the next.
+- [ ] The swinging rings, maces (crossings only) and I4 shutters read and can be threaded; no mace on a hairpin leg.
+- [ ] The Thresher AI finishes every rung; race times per rung, against the old circuit's.
+- [ ] The comeback rate was sized on the old 16-gate race: does a trailing player still catch up?
+- [ ] Online, two clients: the same course and the same Belfry swing on both.
