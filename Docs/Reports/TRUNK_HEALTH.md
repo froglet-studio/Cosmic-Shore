@@ -58,6 +58,17 @@ Output of `trunk_doctor.py history --pages 9 --diagnose`, 2026-11-12 16:50 UTC:
 One entry per incident `/trunk-doctor` handled, newest first. Shape: went red, cause, introduced by, red for, fix,
 pushes while red, notes.
 
+### 2026-12-10 18:04 UTC: the Stoat check still pins the stone sizes #2719 shrank
+
+- **Went red:** guard run 48611772347 (run 1841) on `18e2df615d` (#2718, docs and a model constant only). The cause
+  was the push before it, #2719 (`claude/stoat-smaller-stones`, Yash), whose own run was cancelled by #2718's push.
+  Last green: run 1837, `7454ee78e0`.
+- **Cause (class: generator):** `author_stoat_assets.py --check`: "the Mass row 'stoneScalePerPetal: 0.5' / 'stoneScaleMax:
+  8' is missing or changed". #2719 shrank the stone to 70% (0.305, 5.6) on purpose and did not update the pinned rows.
+  Passes on `7454ee78e`, fails on `ad329791fc`.
+- **Fix:** fix forward (Caleb, 2026-12-10): the pinned rows and the negative control read the new values. 120 generators
+  OK. Tracking issue: #2720.
+
 ### 2026-12-09 19:47 UTC: the Stoat feel pass moves Regatta's modelled spread past 6.1x
 
 - **Went red:** guard run 48389967694 (run 1822) on `e92d9ab7c6`, #2707 (`claude/stoat-feel-pass`) by Yash, merged by
