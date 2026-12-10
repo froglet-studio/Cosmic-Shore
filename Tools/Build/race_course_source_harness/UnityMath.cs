@@ -51,6 +51,21 @@ namespace UnityEngine
         public static Vector3 ProjectOnPlane(Vector3 v, Vector3 n) { float nn = n.sqrMagnitude; if (nn < 1e-15f) return v; return v - n * (Dot(v,n)/nn); }
         public override string ToString() => $"({x:F2}, {y:F2}, {z:F2})";
     }
+    // UnityEngine.Vector2: the flat plan BurrowRunCourse lays its hop chains on before wrapping them round the sphere.
+    public struct Vector2
+    {
+        public float x, y;
+        public Vector2(float x, float y) { this.x = x; this.y = y; }
+        public static Vector2 zero => new(0,0);
+        public static Vector2 operator +(Vector2 a, Vector2 b) => new(a.x+b.x, a.y+b.y);
+        public static Vector2 operator -(Vector2 a, Vector2 b) => new(a.x-b.x, a.y-b.y);
+        public static Vector2 operator -(Vector2 a) => new(-a.x, -a.y);
+        public static Vector2 operator *(Vector2 a, float s) => new(a.x*s, a.y*s);
+        public static Vector2 operator *(float s, Vector2 a) => new(a.x*s, a.y*s);
+        public static Vector2 operator /(Vector2 a, float s) => new(a.x/s, a.y/s);
+        public float sqrMagnitude => x*x+y*y;
+        public float magnitude => (float)Math.Sqrt(sqrMagnitude);
+    }
     // UnityEngine.Pose: the start-grid poses the vessel Time games' courses return.
     public struct Pose
     {

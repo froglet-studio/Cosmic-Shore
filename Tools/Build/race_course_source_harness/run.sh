@@ -89,6 +89,8 @@ printf '%s\n' "$HERE/UnityMath.cs" "$HERE/Platform.cs" "$HERE/Driver.cs" "$OUT/G
   "$A/Controller/Arcade/Slingshot/SlingshotCourseSource.cs" \
   "$A/Controller/Arcade/SerpentTime/SerpentTimeCourse.cs" \
   "$A/Controller/Arcade/SerpentTime/SerpentTimeCourseSource.cs" \
+  "$A/Controller/Vessel/R_VesselActions/Executors/JewelWaspRingHop.cs" \
+  "$A/Controller/Arcade/BurrowRun/BurrowRunCourse.cs" \
   "$A/Controller/Arcade/BurrowRun/BurrowRunCourseSource.cs" \
   "$A/Controller/Arcade/Warpline/WarplineCourseSource.cs" \
   "$A/Controller/Arcade/Spearline/SpearlineCourseSource.cs" \
