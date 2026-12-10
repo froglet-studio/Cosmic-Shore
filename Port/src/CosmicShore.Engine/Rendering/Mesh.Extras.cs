@@ -158,6 +158,18 @@ namespace CosmicShore.Engine
             if (calculateBounds) RecalculateBounds();
         }
 
+        /// <summary>Set a submesh from a slice of <paramref name="triangles"/> (original contract:
+        /// Mesh.SetTriangles(int[], int start, int length, int submesh, bool calculateBounds, int baseVertex)).</summary>
+        public void SetTriangles(int[] triangles, int trianglesStart, int trianglesLength, int submesh, bool calculateBounds = true, int baseVertex = 0)
+        {
+            var slice = new int[trianglesLength];
+            Array.Copy(triangles, trianglesStart, slice, 0, trianglesLength);
+            SetTriangles(slice, submesh, calculateBounds, baseVertex);
+        }
+
+        /// <summary>Clear (original contract: Mesh.Clear(bool keepVertexLayout); the port keeps no vertex layout).</summary>
+        public void Clear(bool keepVertexLayout) => Clear();
+
         public void SetTriangles(List<int> triangles, int submesh, bool calculateBounds, int baseVertex = 0)
             => SetTriangles(triangles.ToArray(), submesh, calculateBounds, baseVertex);
 
