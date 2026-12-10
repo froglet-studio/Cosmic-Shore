@@ -12,6 +12,13 @@ Same roster, one process: Garrett's tree 1.50 then 0.36 / 0.44 / 0.35; today 1.4
 the Sparrow's VC is the rays' shield shells, which its trail lever does not reach. Next: Caleb decides between a
 Sparrow lever (Sky Burst rays) and a REDESIGN flag. Report: `BROODRUSH_SPARROW_TRACE_2026-12-09.md`.
 
+## 2026-12-10: Thresher Broadside reach rejected (Garrett's open call 8)
+
+- Caleb said no to raising the Thresher's `vesselHitRadius` (4 to 20-22) to seat it in Broadside: hits that far out
+  would look false, and growing the ball to match would crowd the screen or need dithering. Don't propose it again.
+- The Thresher stays off the Broadside card. The fix path is a change to its omni crystal ability (the windmill),
+  which Caleb and Garrett discussed and Garrett is likely implementing. Re-measure Broadside once that lands.
+
 ## 2026-12-09: Brood Rush re-measured (measure only)
 
 Full table and setup: [`BROODRUSH_REMEASURE_2026-12-09.md`](BROODRUSH_REMEASURE_2026-12-09.md). Judge, Medium, 3 teams
