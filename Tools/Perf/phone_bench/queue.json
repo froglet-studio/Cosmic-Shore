@@ -1,0 +1,27 @@
+{
+  "about": "The phone bench's batch queue (Docs/perf/PHONE_BENCH.md section 4). Each item is one APK and one job; phone_bench.py runs every item whose status is 'queued', simulation first. kind 'build': a development APK of a branch (built on Gbox by androidbuild.ps1). kind 'device-bench': ProvenWinDeviceBenchBuilder's shader A/B APK from proven-win spec files (past and new shader wins in one batch).",
+  "items": [
+    {
+      "id": "fold8-baseline-spindle-lod",
+      "kind": "build",
+      "branch": "claude/spindle-lod-phone-ab",
+      "job": "Tools/Perf/phone_bench/fold8_default.json",
+      "status": "queued",
+      "note": "first frame budget on the Fold 8, plus the batch: spindle LOD (never measured) and W6 membrane cull (re-check of a merged win)"
+    },
+    {
+      "id": "shader-wins-w1-w4",
+      "kind": "device-bench",
+      "specs": [
+        "Docs/ProvenWin/W1_chargecrystal/spec_game_skip.json",
+        "Docs/ProvenWin/W1_chargecrystal/spec_game_null.json",
+        "Docs/ProvenWin/W2_spindle/spec_sp_final.json",
+        "Docs/ProvenWin/W3_sky/spec_sky_dx12_S23b.json",
+        "Docs/ProvenWin/W4_stars/spec_sky_dx12_W3S4.json",
+        "Docs/ProvenWin/W3_sky/spec_sky_null.json"
+      ],
+      "status": "queued",
+      "note": "re-check the merged shader wins W1-W4 on the phone GPU, with their null controls"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "fold8-default",
+  "step": 0,
+  "timeScale": 1.0,
+  "timeoutSeconds": 1500,
+  "budget": {"targetFps": 60, "p95FrameMs": 20.0},
+  "steps": [
+    {"kind": "menu", "label": "S2", "settleSeconds": 480, "captureSeconds": 15, "freeze": true,
+     "ab": [
+       {"a": "benchflag spindle-lod off", "b": "benchflag spindle-lod on", "seconds": 20, "rounds": 6},
+       {"a": "benchflag membrane-cull off", "b": "benchflag membrane-cull on", "seconds": 20, "rounds": 6}
+     ]},
+    {"kind": "mode", "label": "SkimRace", "mode": "SkimRace", "intensity": 2, "players": 3, "settleSeconds": 30, "captureSeconds": 15, "freeze": false, "ab": []},
+    {"kind": "mode", "label": "S5", "mode": "WildlifeLiberation", "intensity": 2, "players": 1, "settleSeconds": 60, "captureSeconds": 15, "freeze": false, "ab": []},
+    {"kind": "mode", "label": "Switchback", "mode": "Switchback", "intensity": 2, "players": 3, "settleSeconds": 30, "captureSeconds": 15, "freeze": false, "ab": []}
+  ]
+}

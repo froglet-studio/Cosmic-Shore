@@ -1,61 +1,59 @@
-# Phone bench: the reference phone and how to measure on it
+# Phone bench: unattended, simulation first, then the phone
 
-**Reference phone: Samsung Galaxy Z Fold 8** (Garrett, 2026-12-09). Performance work is ranked by milliseconds
-saved on THIS phone's frame (the reorient of 2026-12-09: "phone frame + approximation tier"). Garrett has one and
-runs the phone steps; nothing below needs a command typed on the phone except the HUD console.
+**Reference phone: Samsung Galaxy Z Fold 8** (Garrett, 2026-12-09). Performance work is ranked by milliseconds saved on
+THIS phone's frame (the reorient of 2026-12-09). **Garrett's only step is plugging the phone into Gbox.** No play
+testing is asked of him until a fix has passed the simulation and then the hardware bench (Garrett, 2026-12-10: "i
+should be able to plug my phone in and you just run the test with no playtesting needed on my part").
 
-Scenarios (the same keys as `Docs/perf/baselines.json` and `PerfAutoCapture`): **S2 Lattice** (Menu_Main, 8 min),
-**Skim Race I2** (90 s), **S5 Wildlife Liberation** (2 min), **Switchback I2** (90 s).
+## 1. The order (a fix reaches a person only after both passes)
 
-## 1. The build
+1. **Simulation pass** (no phone): the SAME job, step by step, in the Unity editor on Gbox
+   (`PhoneBenchSimLauncher`, Android build target, the build worktree). A step that faults, hangs or never reaches its
+   capture here never goes to the phone. Not a GPU model of the Fold 8: it proves the run is sound and gives a
+   desktop number; the phone/simulation ratio of each step is recorded so the simulation can predict the phone better
+   over time.
+2. **Hardware pass** (phone plugged in): install the development APK, run each step unattended, pull the results.
+3. **Play testing**: only for fixes that passed both, and only when a person wants to judge the feel.
 
-A development APK of the branch under test (`/androidbuild <branch>` on Gbox; `DeviceLogCapture` and the HUD's
-console are in development builds only). Install with `adb install -r <apk>`. Fold 8 notes: measure with the phone
-**unfolded** (the inner screen is the larger fill cost) and say so in the result; keep it on power, screen on, and
-let it sit 2 minutes between runs (a tile GPU throttles; `thermalStatus` in the samples says when it did).
+## 2. What runs by itself
 
-## 2. The frame budget (one pass per scenario)
+`Tools/Perf/phone_bench/phone_bench.py watch` runs as a scheduled task on Gbox. For each `queued` item of
+`Tools/Perf/phone_bench/queue.json` it builds the APK if none exists (`androidbuild.ps1`, no Discord post), runs the
+simulation as soon as the item is queued, and when a phone appears in `adb devices` runs the hardware pass, writes
+`Logs/PhoneBench/<item>/REPORT.md` (frame budget per step plus every A/B in the batch, simulation beside phone) and
+carries captures, A/Bs and step results to `bugledger-android/gradi` (`android_logs_report.py ingest`).
 
-Play each scenario past its capture time. The editor-style capture is taken and kept by itself
-(`capture_<scene>_*.json`, with CPU, GPU, draws, triangles, markers and the spindle LOD census), and every session
-is kept on the phone. Then plug the phone into the PC and run (or ask Claude on the PC to "check my phone reports"):
+On the phone, `PhoneBenchRunner` (development builds only) reads `phone_bench_job.json` that the PC pushed to the app's
+files folder, deletes it, boots past the first-run gates unattended (the per-mode smoke's answer: the privacy overlay
+closed unanswered, the username step skipped), runs ONE step and quits. One launch per step, so a crash costs a step.
+A step is the menu world (S2) or one arcade mode launched through the real launch pipeline with the AI on every seat,
+then a `capture`, then the step's A/Bs (`ab`, paired and counterbalanced, ecology frozen).
 
-```
-python3 Tools/Perf/android_logs_report.py ingest --user gradi
-```
+One-time phone setup (already true on a development phone): Developer options on, USB debugging on, the PC's key
+accepted once, no PIN on the lock screen while benching (or unlock it before plugging in).
 
-That moves them to `bugledger-android/gradi`, where any session reads them. The budget is built from those files.
+## 3. Batches: many fixes per run, and past wins re-checked
 
-## 3. An on-device A/B (paired, counterbalanced, in one world)
+- **Fixes with a run-time switch** go into one step as one A/B each: `benchflag <name> off | on`
+  (`BenchFlags`, a table of shipped static switches; "on" is the shipped state). Today: `spindle-lod` (never
+  measured), `membrane-cull` (W6), `soliton-skip` (W7). A new fix that keeps a static switch adds one row there, and
+  one `ab` line to the job.
+- **Shader wins** (W1-W4 and new ones) run as a `device-bench` item: `ProvenWinDeviceBenchBuilder` compiles every
+  spec pair of the batch into one APK and `ProvenWinDeviceBench` runs them all on the phone GPU, with their null
+  controls.
+- **Fixes without a switch** (W5's Awake change, any branch) run as `build` items: one APK per branch against a
+  baseline item on `bleeding-edge`, same job.
 
-In the HUD console (development build), in the scene under test, once it has grown:
+## 4. The job
 
-```
-freeze on
-ab "<command for A>" "<command for B>" 20 6
-```
+`Tools/Perf/phone_bench/fold8_default.json`: S2 Lattice (8 min, then the batch of A/Bs), Skim Race I2, S5 Wildlife
+Liberation, Switchback I2; budget p95 frame <= 20 ms against a 60 fps target. Edit the job or add items to the queue;
+never ask a person to play a scenario for a number.
 
-`ab` alternates the arms in ABBA rounds and writes `ab_<scene>_<time>.json` / `.txt` to the diagnostics folder
-(`ABComparison`, `DiagnosticsHUD`). The ingest above carries them to the data branch with the captures.
+## 5. Before the Fold 8
 
-### First A/B: the spindle LOD (Docs/SPINDLE_LOD.md §4, never measured)
-
-In S2 Lattice after 8 minutes:
-
-```
-freeze on
-ab "spindlelod near" "spindlelod on" 20 6
-```
-
-A holds every limb on its near braid (what `lodEnabled = false` would draw), B is the LOD as shipped. Bodies keep
-their depth material in both arms. Report: GPU ms and CPU ms per arm, the delta with its error bar, draws and
-triangles, `thermalStatus`, folded or unfolded. Run it twice.
-
-## 4. What we have so far (before the Fold 8)
-
-The only phone data is Yash's Galaxy M36 (Mali-G68, Vulkan, 2340x1080, Quality Medium), one 9-minute session on
-2026-11-02 (`bugledger-android/yskha`). Menu_Main (Garland) ran at about 50 fps against a 60 target and was
-**GPU-bound**: GPU ~19 ms, CPU busy 11.6 ms, 363 draws, 135 SetPass, 790k triangles; URP render 4.9 ms,
-BehaviourUpdate 2.3 ms, UGUI UpdateBatches 1.8 ms, LateBehaviourUpdate 1.1 ms. Thermal status was 2 for most of
-the session, so these numbers are partly throttled. The census at capture: 2,371 spindle limbs (near 4, mid 1,
-braid 1,115, low 953, thread 298; 2,354 far ones instanced).
+The only phone data is Yash's Galaxy M36 (Mali-G68, Vulkan, 2340x1080, Quality Medium), one session on 2026-11-02
+(`bugledger-android/yskha`): Menu_Main ~50 fps, **GPU-bound** (GPU ~19 ms, CPU busy 11.6 ms, 363 draws, 135 SetPass,
+790k triangles; URP 4.9 ms, BehaviourUpdate 2.3, UGUI UpdateBatches 1.8, LateBehaviourUpdate 1.1), thermal status 2.
+A Sirocco editor capture of 2026-12-02 (battery) put the spindle LOD itself at ~10 ms of CPU: the `spindle-lod` A/B
+reports CPU and GPU both, because on a phone the LOD may cost more CPU than it saves on the GPU.

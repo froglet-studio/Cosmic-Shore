@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-10-added-authenticationscenecontroller-skip-b28594",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-10T20:40:42+00:00",
+  "area": "Authentication boot",
+  "summary": "Added AuthenticationSceneController.SkipUsernameForUnattendedRun() (dev builds + editor only): the unattended phone bench takes the username step's own route to the menu when the boot is parked, as ModeSmokeDriver already does by reflection. No change to the shipped boot.",
+  "branch": "claude/spindle-lod-phone-ab",
+  "commit": "e9358793c"
+}

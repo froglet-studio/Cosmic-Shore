@@ -880,6 +880,20 @@ namespace CosmicShore.Core
         //  Navigation
         // ──────────────────────────────────────────────
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>
+        /// The unattended phone bench (PhoneBenchRunner) has nobody to claim a name: while the boot is parked on the
+        /// username step, take that step's own route to the menu without claiming one. True when it did. Development
+        /// builds and the editor only; does nothing unless the boot is parked.
+        /// </summary>
+        public bool SkipUsernameForUnattendedRun()
+        {
+            if (_navigated || !_awaitingPlayerInput) return false;
+            NavigateToMainMenu();
+            return true;
+        }
+#endif
+
         void NavigateToMainMenu()
         {
             if (_navigated) return;

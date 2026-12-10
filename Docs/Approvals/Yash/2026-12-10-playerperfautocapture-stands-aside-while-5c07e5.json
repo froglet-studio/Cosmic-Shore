@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-10-playerperfautocapture-stands-aside-while-5c07e5",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-10T20:40:42+00:00",
+  "area": "Player perf auto-capture and DiagnosticsHUD",
+  "summary": "PlayerPerfAutoCapture stands aside while PhoneBenchRunner.Active (the unattended bench takes its own captures); DiagnosticsHUD gains ABRunning, LastABPath, Present and the benchflag command (BenchFlags: shipped static switches by name for in-place A/Bs). Docs/perf/PHONE_BENCH.md.",
+  "branch": "claude/spindle-lod-phone-ab",
+  "commit": "e9358793c"
+}

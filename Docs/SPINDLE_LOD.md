@@ -141,8 +141,8 @@ Amoebius's own FBX importer passes the same check.
   milliseconds are .NET's, so the frame-time win needs a Unity capture.
 
 - **On-device A/B (2026-12-09).** `spindlelod near | on` in the HUD console holds every limb near or hands them back,
-  in place, so `freeze on` then `ab "spindlelod near" "spindlelod on" 20 6` measures the LOD on the reference phone
-  (Galaxy Z Fold 8) in one grown world. Steps: `Docs/perf/PHONE_BENCH.md` §3.
+  in place (also `benchflag spindle-lod off | on`), so the unattended phone bench A/Bs the LOD on the reference phone
+  (Galaxy Z Fold 8) in one grown world. `Docs/perf/PHONE_BENCH.md`.
 
 ## 5. What is not verified
 

@@ -260,6 +260,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             RegisterCommand(RenderersCommand, HandleRenderersCommand);
             RegisterCommand(FreezeCommand, EcologyFreezeSwitch.Handle);
             RegisterCommand(SpindleLodBenchSwitch.CommandName, SpindleLodBenchSwitch.Handle);
+            RegisterCommand(BenchFlags.CommandName, BenchFlags.Handle);
             RegisterCommand(ABComparison.CommandName, HandleABCommand);
             RegisterCommand(ProfilerCapture.CommandName, HandleProfCommand);
             RegisterCommand(CellStateReport.CommandName, CellStateReport.Handle);
@@ -276,6 +277,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             UnregisterCommand(RenderersCommand);
             UnregisterCommand(FreezeCommand);
             UnregisterCommand(SpindleLodBenchSwitch.CommandName);
+            UnregisterCommand(BenchFlags.CommandName);
             UnregisterCommand(ABComparison.CommandName);
             UnregisterCommand(ProfilerCapture.CommandName);
             UnregisterCommand(CellStateReport.CommandName);
@@ -292,6 +294,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             RendererHideSwitch.ShowIfHidden();
             EcologyFreezeSwitch.ReleaseIfFrozen();
             SpindleLodBenchSwitch.ReleaseIfHeld();
+            BenchFlags.RestoreAll();
             DisposeRecorders();
             _markerRecorder.Dispose();
             _splitRecorder.Dispose();
@@ -430,6 +433,15 @@ namespace CosmicShore.Utility.PerformanceBenchmark
         // JSON holding both arms. The statistics are ABComparison's (pure, tested); this class
         // owns only the clock and the per-frame sampling, which already runs in Update.
         bool _abRunning, _abStopRequested;
+
+        /// <summary>True while an <c>ab</c> run is in progress (the unattended phone bench waits on it).</summary>
+        public static bool ABRunning => _instance != null && _instance._abRunning;
+
+        /// <summary>The json the last <c>ab</c> run wrote, or null.</summary>
+        public static string LastABPath { get; private set; }
+
+        /// <summary>True once the HUD exists in this run (its console answers).</summary>
+        public static bool Present => _instance != null;
         ABComparison.ArmAccumulator _abAcc;
         const string ABSection = "A/B";
 
@@ -730,7 +742,8 @@ namespace CosmicShore.Utility.PerformanceBenchmark
                 string baseName = $"ab_{Sanitize(r.scene)}_{stamp}";
                 File.WriteAllText(Path.Combine(dir, baseName + ".json"), JsonUtility.ToJson(r, true));
                 File.WriteAllText(Path.Combine(dir, baseName + ".txt"), ABComparison.BuildText(r));
-                return Path.Combine(dir, baseName + ".json");
+                LastABPath = Path.Combine(dir, baseName + ".json");
+                return LastABPath;
             }
             catch (Exception e)
             {

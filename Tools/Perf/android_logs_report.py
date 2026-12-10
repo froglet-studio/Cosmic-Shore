@@ -111,7 +111,7 @@ def ingest(args):
         cap_root = os.path.join(caps, "CosmicShore Diagnostics") if os.path.isdir(os.path.join(caps, "CosmicShore Diagnostics")) else caps
         for f in sorted(os.listdir(cap_root)):
             # The HUD's captures, and its on-device A/B results (Docs/perf/PHONE_BENCH.md section 3).
-            if re.fullmatch(r"(sent_)?capture_.*\.json|ab_.*\.(json|txt)", f):
+            if re.fullmatch(r"(sent_)?capture_.*\.json|ab_.*\.(json|txt)|phone_bench_step\d+\.json", f):
                 files[f"BugLedger/shared/reports/{args.user}-phone/perf/{f.removeprefix('sent_')}"] = os.path.join(cap_root, f)
                 done.append(f"{data}/CosmicShore Diagnostics/{f}")
     if skipped: print(f"left on the phone, still running: {', '.join(skipped)}")
