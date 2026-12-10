@@ -21,7 +21,8 @@ is proportional to the hole's mass petal count.
 
 **So Mass 5 changes one thing: the stone's tier goes from shielded to super-shielded.** The size scaling Yash asked
 for is the base plan's formula, unchanged. One consequence: Mass 5 is only active at Mass 5 or more, so every
-super-shielded stone is at least `1.5 + 0.5 × 5 = 4×` a trail prism, and up to `6.5×` at Mass 10.
+super-shielded stone is at least `1.5 + 0.305 × 5 = 3.03×` a trail prism, and up to `4.55×` at Mass 10 (4× and 6.5×
+before 2026-12-10, when Yash cut the largest stone to 70%: `MASS_PLAN.md`, last section).
 
 ---
 
@@ -104,8 +105,8 @@ One new field under the base plan's Mass header:
 |---|---|---|---|
 | `massUpgradeSuperStone` | bool | `true` | the L5 gate read by `StoneShield`; replaces `massUpgradeShieldsLaunchTrail` |
 
-The size numbers are the base plan's (`stoneScaleAtZero` 1.5, `stoneScalePerPetal` 0.5, `stoneScaleMin` / `Max` 1 /
-8, `stoneMinSwallowed` 3). If Yash wants the super stone to grow on its own curve (§9 Q1), add
+The size numbers are the base plan's (`stoneScaleAtZero` 1.5, `stoneScalePerPetal` 0.305, `stoneScaleMin` / `Max` 1 /
+5.6, `stoneMinSwallowed` 3). If Yash wants the super stone to grow on its own curve (§9 Q1), add
 `superStoneScalePerPetal` beside them; the plan does not need it.
 
 ## 3. Code (when it is built, after the base plan)
@@ -142,7 +143,7 @@ adds no network field. Two things to check in the build:
   the next hole. At base Mass a shielded stone can be (§9 Q3).
 - **The Charge ripple** thrown from the same point (`StoatRippleExecutor.Detonate`) is anti-vessel and anti-creature;
   `StoatRipple.cs` touches no prism, so the stone is untouched by its own ripple at either kind.
-- **Arena balance.** Brood Rush is balanced on net control of space. A permanent, unstealable stone (4× to 6.5× a trail prism) per feeding swing
+- **Arena balance.** Brood Rush is balanced on net control of space. A permanent, unstealable stone (3× to 4.55× a trail prism; 4× to 6.5× before 2026-12-10) per feeding swing
   in the owner's domain is a direct gain in held volume. Queue the change for Garrett (`approvals.py add --to Garrett`)
   with the arena note, as #2587 did.
 - **AI.** Rival AIs skip super-shielded prisms as targets and treat them as obstacles; the Stoat's own autopilot swing

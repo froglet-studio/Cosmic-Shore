@@ -244,9 +244,9 @@ part stays hidden since Foresight was deleted.
 - **The stone** (Yash, 2026-12-10, `Docs/Stoat/MASS_PLAN.md`; preview https://claude.ai/artifact/8Ay8on3vMhRHXQn7EzSUMD).
   When a hole's 0.25 s fade ends, if it fed on `stoneMinSwallowed` 3 prisms or more it leaves ONE prism of the Stoat's
   domain where it was (`StoatStone.Lay`: the hull's prism spawn channel, `AdmitTargetScale`), shielded, its size
-  `TrailBaseScale × clamp(stoneScaleAtZero 1.5 + stoneScalePerPetal 0.5 × Mass petals, 1, 8)`
+  `TrailBaseScale × clamp(stoneScaleAtZero 1.5 + stoneScalePerPetal 0.305 × Mass petals, 1, 5.6)`
   (`StoatSlingMath.StoneScale`; the Stoat's own REPLICATED Mass petals at that moment, so every peer lays the same
-  size): ×1.5 at Mass 0, ×6.5 at Mass 10. A hole that fed on fewer leaves nothing; a vessel swap or a reset
+  size): ×1.5 at Mass 0, ×4.55 at Mass 10 (×6.5 before 2026-12-10). A hole that fed on fewer leaves nothing; a vessel swap or a reset
   (`DropHoles`) leaves nothing. Every peer lays its own copy from its own copy of the hole; the count gate is each
   peer's own, so near the threshold two peers can disagree by a stone (open, see `MASS_L5_PLAN.md` §3.1). At base Mass
   your next hole can swallow your own shielded stone (it feeds nothing). **Mass 5, Neutron Star:** the stone is

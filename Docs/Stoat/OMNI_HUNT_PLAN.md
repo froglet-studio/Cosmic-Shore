@@ -43,8 +43,8 @@ anything the Neck Bite may hunt. LT on a marked prey starts the bite from any ra
   valid), turned to the Stoat's heading at the pickup, in the Stoat's domain, credited to its pilot.
 - **Super-shielded at every Mass level**: the spec says so. (The hole's stone is super-shielded only at Mass 5; this one
   does not wait for it.)
-- **Size: the hole's stone rule** (assumption, question 3): 1.5 x the trail prism plus 0.5 per Mass petal, between 1 and
-  8. One size rule for every stone the Stoat leaves, read from `StoatSlingConfigSO`, so Mass grows both.
+- **Size: the hole's stone rule** (assumption, question 3): 1.5 x the trail prism plus 0.305 per Mass petal, between 1 and
+  5.6 (0.5 and 8 before 2026-12-10). One size rule for every stone the Stoat leaves, read from `StoatSlingConfigSO`, so Mass grows both.
 - Laid through `StoatStone.Lay`, on the machine and by the rule the hole's stone follows. No new spawn code.
 - It lasts like any super-shielded prism (no timer).
 - It scores as laid volume wherever a mode scores volume, like the hole's stone.

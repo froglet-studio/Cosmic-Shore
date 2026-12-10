@@ -313,15 +313,20 @@ namespace CosmicShore.Tests
         [Test]
         public void Stone_IsLinearInMassPetals_AndClamped()
         {
-            Assert.AreEqual(1.5f, StoatSlingMath.StoneScale(0, 1.5f, 0.5f, 1f, 8f), 1e-5f, "Mass 0");
-            Assert.AreEqual(4f, StoatSlingMath.StoneScale(5, 1.5f, 0.5f, 1f, 8f), 1e-5f, "Mass 5: the least a Neutron Star is");
-            Assert.AreEqual(6.5f, StoatSlingMath.StoneScale(10, 1.5f, 0.5f, 1f, 8f), 1e-5f, "Mass 10");
-            Assert.AreEqual(8f, StoatSlingMath.StoneScale(15, 1.5f, 0.5f, 1f, 8f), 1e-5f, "an overcharged Mass stops at the most");
-            Assert.AreEqual(1f, StoatSlingMath.StoneScale(0, 0.2f, 0.5f, 1f, 8f), 1e-5f, "never under the least");
-            Assert.AreEqual(1.5f, StoatSlingMath.StoneScale(-3, 1.5f, 0.5f, 1f, 8f), 1e-5f, "no negative petals");
+            // Yash, 2026-12-10: "The shielded and super shielded prisms are growing way too big, reduce their max size to
+            // 70%". The growth per petal and the most were cut (0.5 -> 0.305, 8 -> 5.6); the stone at Mass 0 is unchanged.
+            const float zero = 1.5f, per = 0.305f, min = 1f, max = 5.6f;
+            Assert.AreEqual(1.5f, StoatSlingMath.StoneScale(0, zero, per, min, max), 1e-5f, "Mass 0: as it was");
+            Assert.AreEqual(3.025f, StoatSlingMath.StoneScale(5, zero, per, min, max), 1e-5f, "Mass 5: the least a Neutron Star is (4 before)");
+            Assert.AreEqual(4.55f, StoatSlingMath.StoneScale(10, zero, per, min, max), 1e-5f, "Mass 10");
+            Assert.AreEqual(0.7f * 6.5f, StoatSlingMath.StoneScale(10, zero, per, min, max), 1e-4f, "70% of the 6.5 it was at Mass 10");
+            Assert.AreEqual(5.6f, StoatSlingMath.StoneScale(15, zero, per, min, max), 1e-5f, "an overcharged Mass stops at the most");
+            Assert.AreEqual(0.7f * 8f, StoatSlingMath.StoneScale(15, zero, per, min, max), 1e-4f, "70% of the 8 the most was");
+            Assert.AreEqual(1f, StoatSlingMath.StoneScale(0, 0.2f, per, min, max), 1e-5f, "never under the least");
+            Assert.AreEqual(1.5f, StoatSlingMath.StoneScale(-3, zero, per, min, max), 1e-5f, "no negative petals");
             // Each petal adds the same.
             for (int petals = 0; petals < 10; petals++)
-                Assert.AreEqual(0.5f, StoatSlingMath.StoneScale(petals + 1, 1.5f, 0.5f, 1f, 8f) - StoatSlingMath.StoneScale(petals, 1.5f, 0.5f, 1f, 8f), 1e-5f);
+                Assert.AreEqual(per, StoatSlingMath.StoneScale(petals + 1, zero, per, min, max) - StoatSlingMath.StoneScale(petals, zero, per, min, max), 1e-5f);
         }
 
         [Test]
@@ -351,7 +356,7 @@ namespace CosmicShore.Tests
         {
             string asset = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
             foreach (var row in new[] { "feedOwnDomain: 0\n", "stoneEnabled: 1\n", "stoneMinSwallowed: 3\n", "stoneScaleAtZero: 1.5\n",
-                         "stoneScalePerPetal: 0.5\n", "stoneScaleMin: 1\n", "stoneScaleMax: 8\n", "stoneLifetime: 0\n",
+                         "stoneScalePerPetal: 0.305\n", "stoneScaleMin: 1\n", "stoneScaleMax: 5.6\n", "stoneLifetime: 0\n",
                          "massUpgradeSuperStone: 1\n" })
                 StringAssert.Contains("  " + row, asset);
             string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");

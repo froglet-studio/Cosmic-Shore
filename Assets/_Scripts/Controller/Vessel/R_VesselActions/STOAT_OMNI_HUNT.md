@@ -7,7 +7,7 @@ assumed"). It replaces Fulmen as the Stoat's omni crystal ability. **Not flown i
 ## 1. What the player does
 
 - **Take an omni crystal.** One super-shielded prism of your domain stands where the crystal was. Its size is the
-  hole's stone rule (1.5 x a trail prism plus 0.5 per Mass petal, between 1 and 8). It is super-shielded at every Mass
+  hole's stone rule (1.5 x a trail prism plus 0.305 per Mass petal, between 1 and 5.6; 0.5 and 8 before 2026-12-10). It is super-shielded at every Mass
   level.
 - **The view pulls back** over 0.35 s to 1,000 u behind and 35 degrees above the Stoat, which stays in the middle of the
   screen. The camera keeps the heading it had at the pickup. The world runs at full speed.
