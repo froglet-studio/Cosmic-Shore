@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural lifeforms</title>
+<meta name="claude:search" content="Neural lifeforms: every Cosmic Shore fauna and flora (and the swarm bodies, mandelbulb flora and fungi) as a learned code, drawn live by a neural implicit surface decoder running in the browser. Blend any two, walk the learned axes, and browse newborns sampled from a diffusion prior. Deep-sea night palette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a research plate from the deep: calm, exact, a little awed
+   IDEA one network that has learned every lifeform; each is a point it can draw, and so is everything between
+   PICTURE the live body in 3D, drawn by the decoder on the reader's own GPU, slowly turning
+   COLOUR night palette: abyss #060b14, cyan #5fe3ff, teal, violet, coral for the source body
+   TYPE Literata display + text
+   LAYOUT laptop: tank left two thirds, controls right; then map, newborns, numbers, how it works. Phone: stacked */
+:root{color-scheme:dark;--bg:#060b14;--deep:#0b1424;--ink:#e6eef7;--muted:#93a3b8;--line:#1d2a3d;--cy:#5fe3ff;--te:#3ff0b4;--vi:#b48cff;--co:#ff8a7a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 10px;font-weight:600;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px;font-weight:600}
+p,.lede{max-width:72ch}
+.lede{font-size:17px;margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}
+.tank{position:relative;aspect-ratio:4/3;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,#10213a 0%,#060b14 72%);touch-action:none;cursor:grab}
+.tank canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.tag{position:absolute;left:12px;top:10px;font-size:14px;color:var(--muted);pointer-events:none;max-width:75%}
+.tag b{color:var(--ink);font-size:20px;display:block}
+.key{position:absolute;right:12px;bottom:10px;font-size:13px;color:var(--muted);pointer-events:none;text-align:right}
+.key i{display:inline-block;width:10px;height:10px;margin:0 5px 0 12px;vertical-align:-1px}
+.busy{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--cy);pointer-events:none}
+.panel{background:var(--deep);border:1px solid var(--line);padding:16px}
+.grp{margin:0 0 14px}.grp:last-child{margin:0}
+.lab{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);margin:0 0 4px}
+.lab output{color:var(--ink);font-variant-numeric:tabular-nums}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn,select{font:inherit;font-size:15px;min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--cy);box-shadow:inset 0 0 0 1px var(--cy);font-weight:600}
+.seg button:disabled{opacity:.4;cursor:default}
+select{width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+input[type=range]{width:100%;height:30px;accent-color:var(--cy);margin:0}
+.dial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 3em;gap:8px;align-items:center;font-size:14px}
+.dial output{text-align:right;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.read{font-size:15px;margin:8px 0 0}
+.big{font-size:28px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.card{border:1px solid var(--line);background:var(--deep);padding:8px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.card:hover{border-color:var(--muted)}
+.card canvas{width:100%;aspect-ratio:1/1;display:block;background:#08101d}
+.card small{color:var(--muted);font-size:13px;display:block}
+.born{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:16px}
+.axes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+.small{font-size:14px;color:var(--muted)}
+.dirs article{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+.mapbox{position:relative;margin-top:14px;border:1px solid var(--line)}
+#map{width:100%;height:clamp(320px,48vw,560px);display:block;cursor:crosshair}
+#mapTip{position:absolute;right:10px;top:8px;font-size:13px;color:var(--muted);pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:8px}
+@media(max-width:900px){.top,.two{grid-template-columns:minmax(0,1fr)}.born,.axes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Neural lifeforms</h1>
+<p class="lede" id="lede"></p>
+<div class="top">
+  <div><div class="tank" id="tank"><div class="tag" id="tag"></div><div class="key" id="key"></div><div class="busy" id="busy"></div></div>
+  <p class="small" style="margin:8px 0 0" id="tankNote">Drag to turn it. The body is drawn here, now, by the decoder running on your graphics card.</p></div>
+  <div class="panel">
+    <div class="grp"><div class="lab">Show</div><div class="seg" id="mode"></div></div>
+    <div class="grp" id="gPick"><div class="lab"><label for="pick">Lifeform</label></div><select id="pick"></select></div>
+    <div class="grp" id="gBlend">
+      <div class="lab"><label for="pa">First</label></div><select id="pa"></select>
+      <div class="lab" style="margin-top:8px"><label for="pb">Second</label></div><select id="pb"></select>
+      <div class="lab" style="margin-top:8px"><label for="bt">Blend</label><output id="bto"></output></div><input type="range" id="bt" min="0" max="100" value="50">
+      <div class="lab" style="margin-top:8px">Route</div><div class="seg" id="route"></div>
+      <p class="small" id="routeNote" style="margin:6px 0 0"></p>
+    </div>
+    <div class="grp" id="gDials"></div>
+    <div class="grp"><div class="lab">Detail</div><div class="seg" id="res"></div></div>
+    <div class="grp" id="gReal"><div class="lab">Draw</div><div class="seg" id="real"></div></div>
+    <div id="readout"><div class="big" id="rdBig"></div><p class="read" id="rd"></p></div>
+  </div>
+</div>
+</div></header>
+<hr>
+<section class="band"><div class="wrap">
+<h2>The map of every lifeform</h2>
+<p class="lede" id="mapLede"></p>
+<div class="row" style="margin-top:12px;align-items:end">
+  <div style="flex:1 1 200px"><div class="lab"><label for="ax">Across</label></div><select id="ax"></select></div>
+  <div style="flex:1 1 200px"><div class="lab"><label for="ay">Up</label></div><select id="ay"></select></div>
+  <div style="flex:2 1 320px"><div class="lab">Colour by</div><div class="seg" id="colby"></div></div>
+</div>
+<div class="mapbox"><canvas id="map"></canvas><div id="mapTip"></div></div>
+<div class="legend" id="legend"></div>
+</div></section>
+<hr>
+<section class="band"><div class="wrap">
+<h2>The learned axes, named</h2>
+<p class="lede">The main directions the codes vary along. Each moves the whole body at once; the names are ours, read off what each does and which lifeforms sit at its two ends.</p>
+<div class="axes" id="axes"></div>
+</div></section>
+<hr>
+<section class="band"><div class="wrap">
+<h2>Newborns from the prior</h2>
+<p class="lede" id="bornLede"></p>
+<div class="seg" id="bornSet" style="margin-top:12px"></div>
+<div class="born" id="born"></div>
+</div></section>
+<hr>
+<section class="band"><div class="wrap">
+<h2>How much detail it keeps</h2>
+<p class="lede" id="tabLede"></p>
+<div style="overflow-x:auto;max-width:100%"><table id="tab" style="margin-top:14px"></table></div>
+<p class="small" id="tabNote"></p>
+</div></section>
+<hr>
+<section class="band dirs"><div class="wrap two">
+<div>
+<h2>How it is built</h2>
+<div id="how"></div>
+</div>
+<div>
+<h2>What it read</h2>
+<div id="read"></div>
+<article><h3>Honest limits</h3><p id="limits"></p></article>
+</div>
+</div></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/*DATA*/
+{
+const D = NF, $ = (id) => document.getElementById(id);
+const bytes = (s) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+const half = (() => { const t = new Float32Array(65536); for (let h = 0; h < 65536; h++) { const s = h & 0x8000 ? -1 : 1, e = (h >> 10) & 31, f = h & 1023; t[h] = e === 0 ? s * 6.103515625e-5 * (f / 1024) : e === 31 ? (f ? NaN : s * Infinity) : s * Math.pow(2, e - 15) * (1 + f / 1024); } return t; })();
+const f16 = (s) => { const u = new Uint16Array(bytes(s).buffer), o = new Float32Array(u.length); for (let i = 0; i < u.length; i++) o[i] = half[u[i]]; return o; };
+const T = {};      /* decoder tensors */
+for (const [k, v] of Object.entries(D.W)) {
+  if (v.q8) { const q = new Int8Array(bytes(v.q8).buffer), sc = f16(v.scale), cols = v.shape[1], o = new Float32Array(q.length); for (let i = 0; i < q.length; i++) o[i] = q[i] * sc[(i / cols) | 0]; T[k] = o; }
+  else T[k] = f16(v.f16);
+}
+const Z = f16(D.codes), ZD = D.zdim, NC = D.meta.length, C = D.meta;
+const code = (i) => Z.subarray(i * ZD, (i + 1) * ZD);
+const AX = D.axes, NA = AX.length, AXV = f16(D.axes_v), AXM = f16(D.axes_mean);
+const BORN = D.born, BZ = f16(D.born_codes);
+const erf = (x) => { const s = Math.sign(x), a = Math.abs(x), t = 1 / (1 + 0.3275911 * a); return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a)); };
+const gelu = (x) => 0.5 * x * (1 + erf(x / Math.SQRT2));
+
+/* ---------- the decoder, half one: a code to a 32-cube of features (JavaScript) */
+function convT(inp, cin, n, W, b, cout, act) {      // ConvTranspose3d(cin, cout, 4, stride 2, padding 1): n -> 2n
+  const m = 2 * n, out = new Float32Array(cout * m * m * m);
+  for (let o = 0; o < cout; o++) out.fill(b[o], o * m * m * m, (o + 1) * m * m * m);
+  for (let i = 0; i < cin; i++) for (let d = 0; d < n; d++) for (let h = 0; h < n; h++) for (let w = 0; w < n; w++) {
+    const v = inp[((i * n + d) * n + h) * n + w]; if (v === 0) continue;
+    for (let kd = 0; kd < 4; kd++) { const od = 2 * d - 1 + kd; if (od < 0 || od >= m) continue;
+      for (let kh = 0; kh < 4; kh++) { const oh = 2 * h - 1 + kh; if (oh < 0 || oh >= m) continue;
+        for (let kw = 0; kw < 4; kw++) { const ow = 2 * w - 1 + kw; if (ow < 0 || ow >= m) continue;
+          const wo = (i * cout) * 64 + (kd * 4 + kh) * 4 + kw, oo = (od * m + oh) * m + ow;
+          for (let o = 0; o < cout; o++) out[o * m * m * m + oo] += v * W[wo + o * 64];
+        } } }
+  }
+  if (act) for (let i = 0; i < out.length; i++) out[i] = gelu(out[i]);
+  return out;
+}
+function featureGrid(z) {
+  const h = new Float32Array(8192), W = T['fc.weight'], b = T['fc.bias'];
+  for (let o = 0; o < 8192; o++) { let s = b[o]; const r = o * ZD; for (let i = 0; i < ZD; i++) s += W[r + i] * z[i]; h[o] = gelu(s); }
+  let g = convT(h, 128, 4, T['up.0.weight'], T['up.0.bias'], 64, true);
+  g = convT(g, 64, 8, T['up.2.weight'], T['up.2.bias'], 32, true);
+  return convT(g, 32, 16, T['up.4.weight'], T['up.4.bias'], 16, false);
+}
+function zbias(z) {     // the code's own term in the first layer, folded into its bias
+  const zp = new Float32Array(64), W = T['zp.weight'], b = T['zp.bias'];
+  for (let o = 0; o < 64; o++) { let s = b[o]; for (let i = 0; i < ZD; i++) s += W[o * ZD + i] * z[i]; zp[o] = s; }
+  const W0 = T['mlp.0.weight'], b0 = T['mlp.0.bias'], IN = D.mlp_in, out = new Float32Array(D.width);
+  for (let o = 0; o < D.width; o++) { let s = b0[o]; for (let i = 0; i < 64; i++) s += W0[o * IN + (IN - 64) + i] * zp[i]; out[o] = s; }
+  return out;
+}
+const NF_ = D.nf, CH = D.ch, WD = D.width, IN0 = CH + 3 + 6 * NF_;     // first-layer inputs besides the code's
+
+/* ---------- the decoder, half two: every point of a cube, on the GPU (WebGL2), or in JavaScript if that fails */
+let GL = null;
+function glSetup() {
+  const cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { antialias: false, preserveDrawingBuffer: false });
+  if (!gl) return null;
+  const pad = (n) => Math.ceil(n / 4) * 4, P0 = pad(IN0), P1 = pad(WD);
+  const vs = '#version 300 es\nin vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
+  const fs = `#version 300 es
+precision highp float; precision highp int; precision highp sampler2D;
+uniform sampler2D uF; uniform sampler2D uW; uniform int uRes; uniform int uW0; uniform int uOff;
+out vec4 col;
+const int IN0 = ${IN0}, P0 = ${P0}, WD = ${WD}, P1 = ${P1}, CH = ${CH}, NF = ${NF_};
+vec4 wf(int i){ return texelFetch(uW, ivec2(i % 1024, i / 1024), 0); }
+float feat(int c, int d, int h, int w){ if (d < 0 || h < 0 || w < 0 || d > 31 || h > 31 || w > 31) return 0.0; int n = ((d * 32 + h) * 32 + w); int blk = c / 4; vec4 v = texelFetch(uF, ivec2(n % 256, n / 256 + blk * 128), 0); int k = c - blk * 4; return k == 0 ? v.x : k == 1 ? v.y : k == 2 ? v.z : v.w; }
+float gelu(float x){ float u = clamp(0.7978845608 * (x + 0.044715 * x * x * x), -15.0, 15.0); return 0.5 * x * (1.0 + tanh(u)); }   /* clamped: a large tanh overflows to NaN on some drivers */
+void main(){
+  int pix = int(gl_FragCoord.y) * 512 + int(gl_FragCoord.x) + uOff; int R = uRes; if (pix >= R * R * R) { col = vec4(0.0); return; }
+  int i = pix / (R * R), j = (pix / R) % R, k = pix % R;
+  vec3 x = (vec3(float(i), float(j), float(k)) + 0.5) / float(R) * 2.0 - 1.0;
+  float a[P0]; float hb[P1]; float hc[P1];
+  // trilinear features, align_corners=False: u = ((x + 1) * 32 - 1) / 2 ; axis order (d, h, w) = (x, y, z)
+  vec3 u = ((x + 1.0) * 32.0 - 1.0) * 0.5; ivec3 b0 = ivec3(floor(u)); vec3 f = u - vec3(b0);
+  for (int c = 0; c < CH; c++) { float s = 0.0;
+    for (int q = 0; q < 8; q++) { ivec3 o = ivec3(q >> 2, (q >> 1) & 1, q & 1); vec3 wq = mix(1.0 - f, f, vec3(o)); s += wq.x * wq.y * wq.z * feat(c, b0.x + o.x, b0.y + o.y, b0.z + o.z); }
+    a[c] = s; }
+  a[CH] = x.x; a[CH + 1] = x.y; a[CH + 2] = x.z;
+  for (int d = 0; d < 3; d++) for (int q = 0; q < NF; q++) { float fr = 3.14159265358979 * exp2(float(q)); a[CH + 3 + d * NF + q] = sin(x[d] * fr); a[CH + 3 + 3 * NF + d * NF + q] = cos(x[d] * fr); }
+  for (int q = IN0; q < P0; q++) a[q] = 0.0;
+  int base = uW0;               // layer 0 rows: P0/4 texels each, then the folded biases (WD), then layers 1, 2 (P1/4 each + bias), then out
+  for (int o = 0; o < WD; o++) { float s = 0.0; for (int q = 0; q < P0 / 4; q++) { vec4 w = wf(base + o * (P0 / 4) + q); s += dot(w, vec4(a[4 * q], a[4 * q + 1], a[4 * q + 2], a[4 * q + 3])); } hb[o] = s; }
+  base += WD * (P0 / 4);
+  for (int o = 0; o < WD; o += 4) { vec4 bb = wf(base + o / 4); hb[o] = gelu(hb[o] + bb.x); if (o + 1 < WD) hb[o + 1] = gelu(hb[o + 1] + bb.y); if (o + 2 < WD) hb[o + 2] = gelu(hb[o + 2] + bb.z); if (o + 3 < WD) hb[o + 3] = gelu(hb[o + 3] + bb.w); }
+  base += P1 / 4;
+  for (int L = 0; L < 2; L++) {
+    for (int o = 0; o < WD; o++) { float s = 0.0; for (int q = 0; q < P1 / 4; q++) { vec4 w = wf(base + o * (P1 / 4) + q); s += dot(w, L == 0 ? vec4(hb[4 * q], hb[4 * q + 1], hb[4 * q + 2], hb[4 * q + 3]) : vec4(hc[4 * q], hc[4 * q + 1], hc[4 * q + 2], hc[4 * q + 3])); } if (L == 0) hc[o] = s; else hb[o] = s; }
+    base += WD * (P1 / 4);
+    for (int o = 0; o < WD; o += 4) { vec4 bb = wf(base + o / 4); for (int e = 0; e < 4; e++) { if (o + e >= WD) break; float v = (L == 0 ? hc[o + e] : hb[o + e]) + bb[e]; if (L == 0) hc[o + e] = gelu(v); else hb[o + e] = gelu(v); } }
+    base += P1 / 4;
+  }
+  float s = 0.0; for (int q = 0; q < P1 / 4; q++) { vec4 w = wf(base + q); s += dot(w, vec4(hb[4 * q], hb[4 * q + 1], hb[4 * q + 2], hb[4 * q + 3])); }
+  s += wf(base + P1 / 4).x;
+  if (!(s == s)) s = 0.2; float v = clamp(s / 0.2 + 0.5, 0.0, 1.0) * 65535.0; float hi = floor(v / 256.0);
+  col = vec4(hi / 255.0, (v - hi * 256.0) / 255.0, 0.0, 1.0);
+}`;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  let prog;
+  try { prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog)); }
+  catch (e) { console.warn('webgl decoder unavailable:', e.message); return null; }
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const tex = (w, h, data) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, w, h, 0, gl.RGBA, gl.FLOAT, data); return t; };
+  // the weights texture: layer 0 without the code's columns (rows padded to P0), its bias slot (filled per body), layers 1-2, out
+  const W0 = T['mlp.0.weight'], IN = D.mlp_in, rows = [];
+  const pushRow = (arr, n, P) => { for (let q = 0; q < P; q++) rows.push(q < n ? arr[q] : 0); };
+  for (let o = 0; o < WD; o++) pushRow(W0.subarray(o * IN, o * IN + IN0), IN0, P0);
+  const biasAt = rows.length / 4; pushRow(new Float32Array(WD), WD, P1);
+  for (const L of ['mlp.2', 'mlp.4']) { const W = T[L + '.weight']; for (let o = 0; o < WD; o++) pushRow(W.subarray(o * WD, (o + 1) * WD), WD, P1); pushRow(T[L + '.bias'], WD, P1); }
+  pushRow(T['mlp.6.weight'], WD, P1); pushRow(T['mlp.6.bias'], 1, 4);
+  const texels = Math.ceil(rows.length / 4), hgt = Math.ceil(texels / 1024), wdata = new Float32Array(hgt * 1024 * 4); wdata.set(rows);
+  const wtex = tex(1024, hgt, wdata);
+  const ftex = tex(256, 512, null);
+  const target = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, target); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 512, 512, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, target, 0);
+  gl.useProgram(prog);
+  const U = (n) => gl.getUniformLocation(prog, n);
+  gl.uniform1i(U('uF'), 0); gl.uniform1i(U('uW'), 1); gl.uniform1i(U('uW0'), 0);
+  return { gl, prog, wdata, wtex, ftex, fb, biasAt, hgt, U };
+}
+function pointsGPU(G, zb, R) {
+  const { gl, wdata, wtex, ftex, fb, biasAt, hgt, U } = GL;
+  const fd = new Float32Array(256 * 512 * 4);            // features: channel block c/4 in rows [128 blk, 128 blk + 128), texel n
+  for (let c = 0; c < CH; c++) { const blk = c >> 2, k = c & 3; for (let n = 0; n < 32768; n++) fd[((blk * 128 + (n >> 8)) * 256 + (n & 255)) * 4 + k] = G[c * 32768 + n]; }
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, ftex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, 256, 512, 0, gl.RGBA, gl.FLOAT, fd);
+  wdata.set(zb, biasAt * 4);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, wtex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, 1024, hgt, 0, gl.RGBA, gl.FLOAT, wdata);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.uniform1i(U('uRes'), R);
+  const N = R * R * R, out = new Float32Array(N), px = new Uint8Array(512 * 64 * 4);
+  for (let off = 0; off < N; off += 512 * 512) {
+    gl.uniform1i(U('uOff'), off);
+    for (let y = 0; y < 512 && off + y * 512 < N; y += 64) {     // in strips, so a slow card never stalls on one draw
+      gl.viewport(0, 0, 512, 512); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, y, 512, 64); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.readPixels(0, y, 512, 64, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      for (let q = 0; q < 512 * 64; q++) { const n = off + y * 512 + q; if (n < N) out[n] = ((px[4 * q] * 256 + px[4 * q + 1]) / 65535 - 0.5) * 0.2; }
+    }
+  }
+  gl.disable(gl.SCISSOR_TEST);
+  return out;
+}
+function pointsCPU(G, zb, R) {
+  const N = R * R * R, out = new Float32Array(N), a = new Float32Array(IN0), h1 = new Float32Array(WD), h2 = new Float32Array(WD), IN = D.mlp_in;
+  const W0 = T['mlp.0.weight'], W1 = T['mlp.2.weight'], b1 = T['mlp.2.bias'], W2 = T['mlp.4.weight'], b2 = T['mlp.4.bias'], W3 = T['mlp.6.weight'], b3 = T['mlp.6.bias'][0];
+  const ft = (c, d, h, w) => (d < 0 || h < 0 || w < 0 || d > 31 || h > 31 || w > 31 ? 0 : G[c * 32768 + (d * 32 + h) * 32 + w]);
+  for (let n = 0; n < N; n++) {
+    const i = (n / (R * R)) | 0, j = ((n / R) | 0) % R, k = n % R, x = [(i + 0.5) / R * 2 - 1, (j + 0.5) / R * 2 - 1, (k + 0.5) / R * 2 - 1];
+    const u = x.map((v) => ((v + 1) * 32 - 1) / 2), b0 = u.map(Math.floor), f = u.map((v, q) => v - b0[q]);
+    for (let c = 0; c < CH; c++) { let s = 0; for (let q = 0; q < 8; q++) { const o0 = q >> 2, o1 = (q >> 1) & 1, o2 = q & 1; s += (o0 ? f[0] : 1 - f[0]) * (o1 ? f[1] : 1 - f[1]) * (o2 ? f[2] : 1 - f[2]) * ft(c, b0[0] + o0, b0[1] + o1, b0[2] + o2); } a[c] = s; }
+    a[CH] = x[0]; a[CH + 1] = x[1]; a[CH + 2] = x[2];
+    for (let d = 0; d < 3; d++) for (let q = 0; q < NF_; q++) { const fr = Math.PI * 2 ** q; a[CH + 3 + d * NF_ + q] = Math.sin(x[d] * fr); a[CH + 3 + 3 * NF_ + d * NF_ + q] = Math.cos(x[d] * fr); }
+    for (let o = 0; o < WD; o++) { let s = zb[o]; const r = o * IN; for (let q = 0; q < IN0; q++) s += W0[r + q] * a[q]; h1[o] = gelu(s); }
+    for (let o = 0; o < WD; o++) { let s = b1[o]; const r = o * WD; for (let q = 0; q < WD; q++) s += W1[r + q] * h1[q]; h2[o] = gelu(s); }
+    for (let o = 0; o < WD; o++) { let s = b2[o]; const r = o * WD; for (let q = 0; q < WD; q++) s += W2[r + q] * h2[q]; h1[o] = gelu(s); }
+    let s = b3; for (let q = 0; q < WD; q++) s += W3[q] * h1[q]; out[n] = s;
+  }
+  return out;
+}
+function decodeSDF(z, R) {
+  const G = featureGrid(z), zb = zbias(z);
+  if (GL === null) { try { GL = glSetup() || false; } catch (e) { GL = false; } }
+  if (GL) { try { return { F: pointsGPU(G, zb, R), R, gpu: true }; } catch (e) { console.warn(e); GL = false; } }
+  const r = Math.min(R, 40);
+  return { F: pointsCPU(G, zb, r), R: r, gpu: false };
+}
+
+/* ---------- surface nets */
+const CORN = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]];
+const EDGES = []; for (let a = 0; a < 8; a++) for (let b = a + 1; b < 8; b++) if (Math.abs(CORN[a][0] - CORN[b][0]) + Math.abs(CORN[a][1] - CORN[b][1]) + Math.abs(CORN[a][2] - CORN[b][2]) === 1) EDGES.push([a, b]);
+function surfaceNet(F, n) {
+  const at = (i, j, k) => F[(i * n + j) * n + k], vid = new Int32Array((n - 1) ** 3).fill(-1), V = [], cv = new Float32Array(8);
+  for (let i = 0; i < n - 1; i++) for (let j = 0; j < n - 1; j++) for (let k = 0; k < n - 1; k++) {
+    let m = 0; for (let c = 0; c < 8; c++) { cv[c] = at(i + CORN[c][0], j + CORN[c][1], k + CORN[c][2]); if (cv[c] < 0) m |= 1 << c; }
+    if (m === 0 || m === 255) continue;
+    let x = 0, y = 0, z = 0, cnt = 0;
+    for (const [a, b] of EDGES) { const fa = cv[a], fb = cv[b]; if ((fa < 0) === (fb < 0)) continue; const t = fa / (fa - fb); x += CORN[a][0] + t * (CORN[b][0] - CORN[a][0]); y += CORN[a][1] + t * (CORN[b][1] - CORN[a][1]); z += CORN[a][2] + t * (CORN[b][2] - CORN[a][2]); cnt++; }
+    vid[(i * (n - 1) + j) * (n - 1) + k] = V.length / 3; V.push(i + x / cnt, j + y / cnt, k + z / cnt);
+  }
+  const I = [], cell = (i, j, k) => vid[(i * (n - 1) + j) * (n - 1) + k];
+  for (let ax = 0; ax < 3; ax++) { const u = (ax + 1) % 3, w = (ax + 2) % 3;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) for (let k = 0; k < n; k++) {
+      const g = [i, j, k]; if (g[ax] >= n - 1 || g[u] < 1 || g[w] < 1 || g[u] > n - 2 || g[w] > n - 2) continue;
+      const h = g.slice(); h[ax]++; const a0 = at(i, j, k) < 0, a1 = at(h[0], h[1], h[2]) < 0; if (a0 === a1) continue;
+      const c = (du, dw) => { const q = g.slice(); q[u] -= du; q[w] -= dw; return cell(q[0], q[1], q[2]); };
+      const q = [c(1, 1), c(0, 1), c(0, 0), c(1, 0)]; if (q.some((x) => x < 0)) continue;
+      if (a0) I.push(q[0], q[1], q[2], q[0], q[2], q[3]); else I.push(q[2], q[1], q[0], q[3], q[2], q[0]);
+    } }
+  return { V, I };
+}
+const SCALE = 40;      // the cube [-1, 1] drawn 80 units wide
+function geomOf(F, n, colour) {
+  const net = surfaceNet(F, n), pos = new Float32Array(net.V.length), col = new Float32Array(net.V.length), c0 = new THREE.Color(colour || 0x5fe3ff), c1 = new THREE.Color(0xb48cff);
+  for (let i = 0; i < net.V.length; i += 3) {
+    const x = ((net.V[i] + 0.5) / n * 2 - 1) * SCALE, y = ((net.V[i + 1] + 0.5) / n * 2 - 1) * SCALE, z = ((net.V[i + 2] + 0.5) / n * 2 - 1) * SCALE;
+    pos[i] = x; pos[i + 1] = y; pos[i + 2] = z;
+    const t = Math.min(1, Math.hypot(x, y) / SCALE * 1.2); const c = c0.clone().lerp(c1, t); col[i] = c.r; col[i + 1] = c.g; col[i + 2] = c.b;
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.setIndex(net.I); g.computeVertexNormals(); g.computeBoundingSphere(); return g;
+}
+
+/* ---------- the tank */
+const tank = $('tank'), R3 = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+R3.setPixelRatio(Math.min(2, devicePixelRatio || 1)); tank.appendChild(R3.domElement);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, 4 / 3, 0.5, 2000);
+scene.add(new THREE.HemisphereLight(0x9fdcff, 0x0a1020, 0.75));
+const key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(30, 50, 40); scene.add(key);
+const rim = new THREE.DirectionalLight(0xb48cff, 0.7); rim.position.set(-40, -10, -50); scene.add(rim);
+const solid = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.38, metalness: 0.12, side: THREE.DoubleSide, emissive: 0x0a2a3a, emissiveIntensity: 0.6 });
+const realWire = new THREE.MeshBasicMaterial({ color: 0xff8a7a, wireframe: true, transparent: true, opacity: 0.3, depthWrite: false });
+const root = new THREE.Group(); scene.add(root);
+const view = { yaw: 0.9, pitch: 0.35, dist: 190, drag: null, spin: true };
+let meshes = [];
+function show(list) {
+  meshes.forEach((m) => { root.remove(m); if (m.userData.own) m.geometry.dispose(); }); meshes = [];
+  list.forEach(([g, mat, own]) => { const m = new THREE.Mesh(g, mat); m.userData.own = own; root.add(m); meshes.push(m); });
+}
+function resize() { const r = tank.getBoundingClientRect(); R3.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(tank); resize();
+tank.addEventListener('pointerdown', (e) => { view.drag = [e.clientX, e.clientY, view.yaw, view.pitch]; view.spin = false; tank.setPointerCapture(e.pointerId); });
+tank.addEventListener('pointermove', (e) => { if (!view.drag) return; view.yaw = view.drag[2] - (e.clientX - view.drag[0]) * 0.01; view.pitch = Math.max(-1.3, Math.min(1.3, view.drag[3] + (e.clientY - view.drag[1]) * 0.01)); });
+tank.addEventListener('pointerup', () => (view.drag = null));
+const REALG = {};
+function realGeom(name) {
+  if (REALG[name] !== undefined) return REALG[name];
+  const r = D.real[name]; if (!r) return (REALG[name] = null);
+  const v16 = new Int16Array(bytes(r.v).buffer), t32 = r.t32 ? new Uint32Array(bytes(r.t).buffer) : new Uint16Array(bytes(r.t).buffer), pos = new Float32Array(v16.length);
+  for (let i = 0; i < v16.length; i++) pos[i] = v16[i] / 32767 * SCALE;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(Array.from(t32)); g.computeBoundingSphere();
+  return (REALG[name] = g);
+}
+
+/* ---------- state */
+const idxOf = (n) => C.findIndex((c) => c.name === n);
+const st = { mode: 'one', pick: Math.max(0, idxOf('Shark')), pa: Math.max(0, idxOf('Shark')), pb: Math.max(0, idxOf('Great serpent 1, coil, frame 1')), t: 0.5, route: 'straight', walk: new Array(NA).fill(0), wway: 'manifold', res: 64, real: 'both', born: -1, bset: 0, ax: 0, ay: 1, colby: 'concept' };
+{ const m = /res=(\d+)/.exec(location.hash); if (m && [48, 64, 96].includes(+m[1])) st.res = +m[1]; }   /* #res=48 opens at a lighter detail */
+const MODES = { one: 'One lifeform', blend: 'Blend two', walk: 'Walk the axes', born: 'A newborn' };
+const segs = (id, opts, keyName, cb) => { $(id).innerHTML = Object.entries(opts).map(([k, v]) => '<button type="button" data-k="' + k + '">' + v + '</button>').join(''); $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !b.disabled) { st[keyName] = isNaN(+b.dataset.k) || keyName === 'mode' || keyName === 'route' || keyName === 'wway' || keyName === 'real' || keyName === 'colby' ? b.dataset.k : +b.dataset.k; (cb || render)(); } }); };
+segs('mode', MODES, 'mode');
+segs('route', { straight: 'Straight blend', path: 'Through the lifeforms between' }, 'route');
+segs('res', { 48: 'Quick (48³)', 64: 'Fine (64³)', 96: 'Finest (96³)' }, 'res');
+segs('real', { neural: 'Neural', both: 'Neural + source mesh' }, 'real');
+const FAMS = D.families;
+const label = (c) => c.name + (c.in_game ? '' : ' · not in the game') + (c.held ? ' · never trained on' : '');
+const opts = FAMS.map((f) => '<optgroup label="' + f + '">' + C.map((c, i) => [c, i]).filter(([c]) => c.family === f).sort((a, b) => a[0].name.localeCompare(b[0].name, undefined, { numeric: true })).map(([c, i]) => '<option value="' + i + '">' + label(c) + '</option>').join('') + '</optgroup>').join('');
+['pick', 'pa', 'pb'].forEach((id) => { $(id).innerHTML = opts; });
+$('pick').addEventListener('change', (e) => { st.pick = +e.target.value; st.walk.fill(0); render(); });
+$('pa').addEventListener('change', (e) => { st.pa = +e.target.value; render(); });
+$('pb').addEventListener('change', (e) => { st.pb = +e.target.value; render(); });
+$('bt').addEventListener('input', (e) => { st.t = +e.target.value / 100; render(); });
+const NW = Math.min(NA, 12);
+$('gDials').innerHTML = '<div class="lab">Start from the lifeform above, then walk along the learned axes</div><div class="seg" id="wway" style="margin-bottom:8px"></div>' + AX.slice(0, NW).map((a, k) => '<div class="dial"><label for="w' + k + '"><small class="small">' + (k + 1) + '</small> ' + a.name[0] + ' ↔ ' + a.name[1] + '</label><input type="range" id="w' + k + '" min="-300" max="300" value="0"><output id="ow' + k + '"></output></div>').join('') + '<div class="row" style="margin-top:8px"><button class="btn" id="wzero">Back to the lifeform</button><button class="btn" id="wrand">Somewhere new</button></div>';
+segs('wway', { manifold: 'Along real lifeforms', straight: 'Straight line' }, 'wway');
+for (let k = 0; k < NW; k++) $('w' + k).addEventListener('change', (e) => { st.walk[k] = +e.target.value / 100; st.mode = 'walk'; render(); });
+for (let k = 0; k < NW; k++) $('w' + k).addEventListener('input', (e) => { $('ow' + k).textContent = ((+e.target.value >= 0 ? '+' : '') + (+e.target.value / 100).toFixed(1)); });
+const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+$('wzero').addEventListener('click', () => { st.walk.fill(0); render(); });
+$('wrand').addEventListener('click', () => { st.walk = st.walk.map((_, k) => (k < NW ? gauss() * 0.9 : 0)); st.mode = 'walk'; render(); });
+
+/* ---------- codes: blends, walks, routes */
+const J = f16(D.map_xy), proj = (k) => [J[2 * k], J[2 * k + 1]];
+const AXC = f16(D.axes_codes);        // every lifeform's coordinate on each axis (NC x NA)
+const ac = (i, a) => AXC[i * NA + a];
+function mixCodes(list) { const z = new Float32Array(ZD); let W = 0; list.forEach(([i, w]) => (W += w)); list.forEach(([i, w]) => { const c = typeof i === 'number' ? code(i) : i; for (let q = 0; q < ZD; q++) z[q] += (w / W) * c[q]; }); return z; }
+let H2 = 0;
+function near(p) {       // every lifeform weighted by a Gaussian of one fixed width in axis coordinates
+  if (!H2) { const q = []; for (let i = 0; i < NC; i++) { const d = []; for (let j = 0; j < NC; j++) { let s = 0; for (let a = 0; a < NA; a++) { const u = ac(i, a) - ac(j, a); s += u * u; } d.push(s); } d.sort((a, b) => a - b); q.push(d[4]); } q.sort((a, b) => a - b); H2 = 2 * q[q.length >> 1]; }
+  const d = []; for (let i = 0; i < NC; i++) { let s = 0; for (let a = 0; a < NA; a++) { const u = ac(i, a) - p[a]; s += u * u; } d.push(s); }
+  const m = Math.min(...d); return d.map((v, i) => [i, Math.exp(-(v - m) / (2 * H2))]).filter(([, w]) => w > 1e-4);
+}
+function walked(i) {
+  const z = new Float32Array(code(i));
+  if (st.wway === 'straight') { for (let k = 0; k < NW; k++) { const a = st.walk[k] * AX[k].sd; if (!a) continue; for (let q = 0; q < ZD; q++) z[q] += a * AXV[k * ZD + q]; } return z; }
+  const p = []; for (let a = 0; a < NA; a++) p.push(ac(i, a) + (a < NW ? st.walk[a] * AX[a].sd : 0));
+  const p0 = []; for (let a = 0; a < NA; a++) p0.push(ac(i, a));
+  const A = mixCodes(near(p)), B = mixCodes(near(p0));
+  for (let q = 0; q < ZD; q++) z[q] += A[q] - B[q];
+  return z;
+}
+let GRAPH = null; const PATHS = {};
+function route(a, b) {
+  const key = a + ':' + b; if (PATHS[key]) return PATHS[key];
+  if (!GRAPH) { GRAPH = Array.from({ length: NC }, () => new Map()); const dist = (x, y) => { let s = 0; for (let q = 0; q < ZD; q++) { const u = Z[x * ZD + q] - Z[y * ZD + q]; s += u * u; } return s; };
+    for (let x = 0; x < NC; x++) { const d = []; for (let y = 0; y < NC; y++) if (y !== x) d.push([y, dist(x, y)]); d.sort((p, q) => p[1] - q[1]); d.slice(0, 8).forEach(([y, s]) => { GRAPH[x].set(y, s); GRAPH[y].set(x, s); }); } }
+  const Dd = new Float64Array(NC).fill(Infinity), prev = new Int32Array(NC).fill(-1), done = new Uint8Array(NC); Dd[a] = 0;
+  for (;;) { let u = -1, best = Infinity; for (let i = 0; i < NC; i++) if (!done[i] && Dd[i] < best) { best = Dd[i]; u = i; } if (u < 0 || u === b) break; done[u] = 1; GRAPH[u].forEach((s, v) => { if (Dd[u] + s < Dd[v]) { Dd[v] = Dd[u] + s; prev[v] = u; } }); }
+  const p = []; for (let v = b; v >= 0; v = prev[v]) p.unshift(v); if (p[0] !== a) p.splice(0, p.length, a, b);
+  const len = [0]; for (let i = 1; i < p.length; i++) len.push(len[i - 1] + Math.sqrt(GRAPH[p[i - 1]].get(p[i]) ?? 1));
+  return (PATHS[key] = { p, len });
+}
+function routed(a, b, t) {
+  const Rr = route(a, b), L = Rr.len[Rr.len.length - 1], sg = 1.5 * L / Math.max(1, Rr.p.length - 1);
+  const at = (T) => mixCodes(Rr.p.map((q, i) => [q, Math.exp(-((Rr.len[i] - T) ** 2) / (2 * sg * sg)) + 1e-9]));
+  const wt = at(t * L), w0 = at(0), w1 = at(L), A = code(a), B = code(b), z = new Float32Array(ZD);
+  for (let q = 0; q < ZD; q++) z[q] = wt[q] + (1 - t) * (A[q] - w0[q]) + t * (B[q] - w1[q]);
+  return { z, via: Rr };
+}
+
+/* ---------- draw */
+let pending = 0, cache = new Map();
+function bodyNow() {
+  if (st.mode === 'born' && st.born >= 0) return { z: BZ.subarray(st.born * ZD, (st.born + 1) * ZD), name: BORN[st.born].name, real: null };
+  if (st.mode === 'blend') { if (st.route === 'path') { const r = routed(st.pa, st.pb, st.t); return { z: r.z, name: C[st.pa].name + ' × ' + C[st.pb].name, via: r.via }; } return { z: mixCodes([[st.pa, 1 - st.t], [st.pb, st.t]]), name: C[st.pa].name + ' × ' + C[st.pb].name }; }
+  if (st.mode === 'walk') return { z: walked(st.pick), name: st.walk.some((x) => x) ? C[st.pick].name + ', walked' : C[st.pick].name };
+  return { z: code(st.pick), name: C[st.pick].name, real: realGeom(C[st.pick].name) };
+}
+function render() {
+  document.querySelectorAll('.seg button').forEach((b) => { const g = b.parentElement.id, k = b.dataset.k; const v = { mode: st.mode, route: st.route, res: String(st.res), real: st.real, wway: st.wway, colby: st.colby, bornSet: String(st.bset) }[g]; if (v !== undefined) b.setAttribute('aria-pressed', String(v === k)); });
+  $('gPick').style.display = st.mode === 'one' || st.mode === 'walk' ? '' : 'none';
+  $('gBlend').style.display = st.mode === 'blend' ? '' : 'none';
+  $('gDials').style.display = st.mode === 'walk' ? '' : 'none';
+  $('pick').value = st.pick; $('pa').value = st.pa; $('pb').value = st.pb; $('bt').value = Math.round(st.t * 100); $('bto').textContent = Math.round((1 - st.t) * 100) + ' : ' + Math.round(st.t * 100);
+  for (let k = 0; k < NW; k++) { $('w' + k).value = Math.round(st.walk[k] * 100); $('ow' + k).textContent = (st.walk[k] >= 0 ? '+' : '') + st.walk[k].toFixed(1); }
+  drawMap();
+  const B = bodyNow(), hasReal = !!B.real;
+  $('gReal').style.display = st.mode === 'one' && hasReal ? '' : 'none';
+  $('tag').innerHTML = '<b></b><span></span>'; $('tag').querySelector('b').textContent = B.name;
+  const c = st.mode === 'one' || st.mode === 'walk' ? C[st.pick] : null;
+  $('tag').querySelector('span').textContent = c ? c.family : st.mode === 'born' && st.born >= 0 ? BORN[st.born].how : '';
+  const my = ++pending; $('busy').textContent = 'drawing…';
+  setTimeout(() => {
+    if (my !== pending) return;
+    const t0 = performance.now(), out = decodeSDF(B.z, st.res), g = geomOf(out.F, out.R), ms = performance.now() - t0;
+    if (my !== pending) { g.dispose(); return; }
+    const list = [[g, solid, true]]; if (hasReal && st.real === 'both') list.push([B.real, realWire, false]);
+    show(list);
+    $('busy').textContent = (out.gpu ? 'drawn on the GPU' : 'drawn in JavaScript (no WebGL2 here), at ' + out.R + '³') + ' in ' + (ms / 1000).toFixed(1) + ' s';
+    $('key').innerHTML = hasReal && st.real === 'both' ? '<i style="background:#5fe3ff"></i>neural<i style="background:#ff8a7a"></i>source mesh' : '';
+  }, 30);
+  let big = '', note = '';
+  if (st.mode === 'one') { big = ZD + ' numbers'; note = 'Its learned code: ' + ZD + ' numbers, drawn by a decoder every lifeform shares. ' + (c.held ? 'The decoder never saw this one in training: its code was fitted afterwards with the decoder frozen, the test of whether the decoder can draw a lifeform it has not met. ' : '') + (D.err.items[c.name] != null ? 'Surface error ' + D.err.items[c.name].toFixed(1) + '% of its length.' : ''); }
+  else if (st.mode === 'blend') { big = 'Blend ' + Math.round(st.t * 100) + '%'; if (B.via) { note = 'Through ' + (B.via.p.length - 2) + ' lifeforms between them.'; $('routeNote').textContent = B.via.p.map((i) => C[i].name).join(' → '); } else { note = 'The two codes blended in a straight line; the decoder draws each blend as a body of its own.'; $('routeNote').textContent = ''; } }
+  else if (st.mode === 'walk') { big = st.walk.some((x) => x) ? 'Walked' : c.name; note = st.wway === 'manifold' ? 'Along real lifeforms: each step is what changes between the lifeforms living where the dials point.' : 'Straight along the axes, in standard deviations of every code.'; }
+  else if (st.born >= 0) { const b = BORN[st.born]; big = b.name; note = b.how + (b.near ? ' Nearest lifeform: ' + b.near + ' (' + b.dist.toFixed(2) + ' code-lengths away).' : ''); }
+  else { big = 'Pick a newborn below'; }
+  $('rdBig').textContent = big; $('rd').textContent = note;
+}
+
+/* ---------- map */
+const PAL = ['#5fe3ff', '#3ff0b4', '#b48cff', '#ffd36b', '#ff8a7a', '#8fb6ff', '#9cf59a', '#f0a8ff', '#e6eef7', '#ffb35f', '#7ff0e0', '#ff6fb1'];
+const ECOL = { Time: '#5fe3ff', Charge: '#ffd36b', Mass: '#ff8a7a', Space: '#b48cff', null: '#9cf59a' };
+const CONCEPTS = D.concepts;
+const axOpts = ['<option value="-1">Map: the codes, laid flat</option>'].concat(AX.map((a, k) => '<option value="' + k + '">' + (k + 1) + '. ' + a.name[0] + ' ↔ ' + a.name[1] + '</option>')).join('');
+$('ax').innerHTML = axOpts; $('ay').innerHTML = axOpts; $('ax').value = 0; $('ay').value = 1;
+$('ax').addEventListener('change', (e) => { st.ax = +e.target.value; drawMap(); });
+$('ay').addEventListener('change', (e) => { st.ay = +e.target.value; drawMap(); });
+segs('colby', { concept: 'Concept', element: 'Element', kind: 'Fauna or flora', stage: 'Growth' }, 'colby', () => { drawMap(); render(); });
+function colOf(c) {
+  if (st.colby === 'concept') return PAL[CONCEPTS.indexOf(c.concept) % PAL.length];
+  if (st.colby === 'element') return ECOL[c.element] || ECOL.null;
+  if (st.colby === 'kind') return c.kind === 'flora' ? '#9cf59a' : '#5fe3ff';
+  return c.stage == null ? '#3a4a60' : ['#2f6b4f', '#46a070', '#6fd49a', '#b6ffd0'][Math.round(c.stage * 4) - 1];
+}
+let mapPts = [];
+function coord(i, a, which) { return a < 0 ? proj(i)[which] : ac(i, a); }
+function drawMap() {
+  const cv = $('map'), r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); if (!r.width) return;
+  cv.width = r.width * dpr; cv.height = r.height * dpr; const g = cv.getContext('2d');
+  g.fillStyle = '#08101d'; g.fillRect(0, 0, cv.width, cv.height);
+  const xs = C.map((_, i) => coord(i, st.ax, 0)), ys = C.map((_, i) => coord(i, st.ay, 1));
+  const pad = 30 * dpr, x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const X = (v) => pad + (v - x0) / (x1 - x0 || 1) * (cv.width - 2 * pad), Y = (v) => cv.height - pad - (v - y0) / (y1 - y0 || 1) * (cv.height - 2 * pad);
+  g.fillStyle = '#93a3b8'; g.font = (12 * dpr) + 'px Literata, Georgia, serif';
+  if (st.ax >= 0) { g.textAlign = 'left'; g.fillText('← ' + AX[st.ax].name[0], pad, cv.height - 8 * dpr); g.textAlign = 'right'; g.fillText(AX[st.ax].name[1] + ' →', cv.width - pad, cv.height - 8 * dpr); }
+  if (st.ay >= 0) { g.save(); g.translate(14 * dpr, cv.height / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillText('← ' + AX[st.ay].name[0] + '    ' + AX[st.ay].name[1] + ' →', 0, 0); g.restore(); }
+  mapPts = C.map((c, i) => [X(xs[i]), Y(ys[i]), i]);
+  mapPts.forEach(([x, y, i]) => { const c = C[i]; g.globalAlpha = c.in_game ? 0.95 : 0.6; g.fillStyle = colOf(c); g.beginPath(); g.arc(x, y, (c.shipped ? 5 : c.in_game ? 3.2 : 2.6) * dpr, 0, 7); g.fill(); });
+  g.globalAlpha = 1;
+  const cur = st.mode === 'blend' ? [st.pa, st.pb] : st.mode === 'born' ? [] : [st.pick];
+  cur.forEach((i) => { const p = mapPts[i]; g.strokeStyle = '#ffffff'; g.lineWidth = 2 * dpr; g.beginPath(); g.arc(p[0], p[1], 9 * dpr, 0, 7); g.stroke(); });
+  const L = st.colby === 'concept' ? CONCEPTS.map((f, i) => [f, PAL[i % PAL.length]]) : st.colby === 'element' ? ['Time', 'Charge', 'Mass', 'Space'].map((e) => [e, ECOL[e]]).concat([['no element forms', ECOL.null]]) : st.colby === 'kind' ? [['fauna', '#5fe3ff'], ['flora', '#9cf59a']] : [['25%', '#2f6b4f'], ['50%', '#46a070'], ['75%', '#6fd49a'], ['fully grown', '#b6ffd0'], ['no stages', '#3a4a60']];
+  $('legend').innerHTML = L.map(([n, c]) => '<span><i style="display:inline-block;width:10px;height:10px;background:' + c + ';margin-right:6px"></i>' + n + '</span>').join('') + '<span>larger dots: in the game</span>';
+}
+function nearestPt(e) { const cv = $('map'), r = cv.getBoundingClientRect(), dpr = cv.width / r.width, x = (e.clientX - r.left) * dpr, y = (e.clientY - r.top) * dpr; let b = null, bd = 1e9; mapPts.forEach((p) => { const d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; b = p; } }); return bd < 14 * dpr ? b : null; }
+$('map').addEventListener('mousemove', (e) => { const p = nearestPt(e); $('mapTip').textContent = p ? C[p[2]].name + ' · ' + C[p[2]].family : ''; });
+$('map').addEventListener('click', (e) => { const p = nearestPt(e); if (!p) return; st.pick = p[2]; st.walk.fill(0); if (st.mode !== 'walk') st.mode = 'one'; render(); tank.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+new ResizeObserver(() => drawMap()).observe($('map'));
+
+/* ---------- text, axes, newborns, table */
+$('lede').textContent = D.text.lede;
+$('mapLede').textContent = D.text.map;
+$('bornLede').textContent = D.text.born;
+$('tabLede').textContent = D.text.table;
+$('tabNote').textContent = D.text.tableNote;
+$('limits').textContent = D.text.limits;
+$('how').innerHTML = D.text.how.map((p) => '<p>' + p + '</p>').join('');
+$('read').innerHTML = '<table>' + D.read.map(([f, n]) => '<tr><td>' + f + '</td><td>' + n + '</td></tr>').join('') + '<tr><td><b>All</b></td><td><b>' + NC + '</b></td></tr></table>';
+$('axes').innerHTML = AX.slice(0, 16).map((a, k) => '<article class="card" style="cursor:default"><h3>' + (k + 1) + '. ' + a.name[0] + ' ↔ ' + a.name[1] + '</h3><small>' + (a.var * 100).toFixed(1) + '% of the variety</small>' +
+  '<p class="small" style="margin:8px 0 0">Low end: ' + a.lo.slice(0, 3).join(', ') + '.<br>High end: ' + a.hi.slice(0, 3).join(', ') + '.</p></article>').join('');
+$('tab').innerHTML = D.table.map((r, i) => '<tr>' + r.map((v) => (i ? '<td>' : '<th>') + v + (i ? '</td>' : '</th>')).join('') + '</tr>').join('');
+const SETS = D.born_sets;
+segs('bornSet', Object.fromEntries(SETS.map((s, i) => [i, s.label])), 'bset', () => { drawBorn(); render(); });
+function drawBorn() {
+  const s = SETS[st.bset];
+  $('born').innerHTML = s.items.map((i) => '<button type="button" class="card" data-i="' + i + '"><canvas id="bc' + i + '" width="240" height="240"></canvas><h3>' + BORN[i].name + '</h3><small>' + BORN[i].short + '</small></button>').join('');
+  thumbs(s.items.slice());
+}
+$('born').addEventListener('click', (e) => { const b = e.target.closest('.card'); if (!b) return; st.mode = 'born'; st.born = +b.dataset.i; render(); tank.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+let thumbR = null, thumbJob = 0;
+function thumbs(list) {
+  const job = ++thumbJob;
+  const next = () => {
+    if (job !== thumbJob || !list.length) return;
+    const i = list.shift(), cvs = $('bc' + i); if (!cvs) return next();
+    if (!thumbR) { thumbR = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); thumbR.setSize(240, 240, false); }
+    const out = decodeSDF(BZ.subarray(i * ZD, (i + 1) * ZD), 40), g = geomOf(out.F, out.R), sc = new THREE.Scene(), m = new THREE.Mesh(g, solid);
+    sc.add(m, new THREE.HemisphereLight(0x9fdcff, 0x0a1020, 0.8)); const l = new THREE.DirectionalLight(0xffffff, 0.9); l.position.set(30, 50, 40); sc.add(l);
+    const c = new THREE.PerspectiveCamera(34, 1, 0.5, 2000), bs = g.boundingSphere, d = Math.max(bs.radius, 1) * 3.1;
+    c.position.set(bs.center.x + d * 0.62, bs.center.y + d * 0.42, bs.center.z + d * 0.66); c.lookAt(bs.center);
+    thumbR.render(sc, c); const cx = cvs.getContext('2d'); cx.fillStyle = '#08101d'; cx.fillRect(0, 0, 240, 240); cx.drawImage(thumbR.domElement, 0, 0); g.dispose();
+    setTimeout(next, 20);
+  };
+  setTimeout(next, 200);
+}
+
+/* ---------- loop */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+let vis = true;
+new IntersectionObserver((es) => es.forEach((e) => (vis = e.isIntersecting))).observe(tank);
+function tick() {
+  if (vis) {
+    if (view.spin && !reduce.matches) view.yaw += 0.0025;
+    cam.position.set(Math.sin(view.yaw) * Math.cos(view.pitch) * view.dist, Math.sin(view.pitch) * view.dist, Math.cos(view.yaw) * Math.cos(view.pitch) * view.dist);
+    cam.lookAt(0, 0, 0); R3.render(scene, cam);
+  }
+  requestAnimationFrame(tick);
+}
+render(); drawBorn();
+requestAnimationFrame(tick);
+window.__nf = { st, render, decodeSDF, featureGrid, zbias, pointsCPU, code, C, D };   /* for the headless checks */
+}
+</script>
+</body>
+</html>
