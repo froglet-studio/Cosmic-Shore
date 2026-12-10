@@ -80,7 +80,7 @@ jobs:
       - name: Negative controls
         run: python Tools/Build/froglet_atlas self-test
       - name: Roles on the website (Docs/LoopAtlas/web/atlas-rules.js against its tests; Node 22 is on the runner)
-        run: node --test Docs/LoopAtlas/web/
+        run: node --test Docs/LoopAtlas/web/atlas-rules.test.mjs
       - name: Lore canon checks (ids, sources, drift from the pilots and FactionCatalog)
         run: python Tools/Build/lore.py self-test && python Tools/Build/lore.py check
       - name: The view keepers (stale views, keeper prompts)

@@ -1,6 +1,6 @@
 // The atlas's website rules (atlas-rules.js) against the roster the atlas build writes (views/access.json), through a
 // store that does what Tumult's server/src/store.js does with a rule (setDoc, deleteDoc, listDocs).
-//   node --test Docs/LoopAtlas/web/
+//   node --test Docs/LoopAtlas/web/atlas-rules.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { atlasRules } from './atlas-rules.js';

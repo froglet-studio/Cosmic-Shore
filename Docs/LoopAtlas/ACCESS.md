@@ -82,7 +82,7 @@ The port builds on the same account system Tumult uses on www.froglet.games: the
      // ... Tumult's own paths
    }
    ```
-   Tested here with `node --test Docs/LoopAtlas/web/` (CI: Froglet Atlas check), and checked once inside a copy of
+   Tested here with `node --test Docs/LoopAtlas/web/atlas-rules.test.mjs` (CI: Froglet Atlas check), and checked once inside a copy of
    Tumult's real `store.js` (core enact kept, a stranger's write and read refused with 403, a signed move kept).
 2. **The roster.** `access.json` is what the atlas build writes to `views/access.json` (`froglet_atlas build`). Bundle
    it with the Worker. For a change that cannot wait for a redeploy, set `ATLAS_ROLES` (`<account id>:<role>,...`) in
