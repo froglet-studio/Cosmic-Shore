@@ -3,6 +3,13 @@
 Project branch: `claude/caleb-arena`. Start each thread from it and read
 [`GARRETT_HANDOFF_2026-11-25.md`](GARRETT_HANDOFF_2026-11-25.md) first. Newest entry on top.
 
+## 2026-12-10: Sparrow Sky Burst sweep (judge only, nothing written)
+
+Caleb picked a Sky Burst ray sweep. 5 rays instead of 12 (rays still shielded, `AOEConicSkyBurst.prefab`
+`numberOfRays`) reads 1.06 ± 0.07 at 60 fps and 0.98 ± 0.07 at 30, over 60 matches each; 15 of 17 hulls are inside the
+bar at 60 fps. 6 rays read 1.13, unshielded 12 rays 0.91. Not written: it waits for Caleb's yes and needs an approvals
+entry for Garrett. It reaches every mode the Sparrow flies. Report: `BROODRUSH_SPARROW_SKYBURST_SWEEP_2026-12-10.md`.
+
 ## 2026-12-09: Sparrow's Brood Rush jump traced (nothing re-tuned)
 
 The Sparrow's ~1.5 is real; Garrett's 0.99 / 1.04 was a judge artifact. On his tree the Sky Burst missile's pool broke
@@ -128,7 +135,7 @@ Does the project need them?
 ## Where work stopped
 
 2026-12-09: Sparrow traced (entry above): its ~1.5 is real, Garrett's 0.99 was a broken Sky Burst in the judge.
-Brood Rush re-measured the same day; next is a decision on the Sparrow (Sky Burst lever or REDESIGN flag) and
+2026-12-10: Sky Burst sweep done, 5 rays proposed (entry above), waiting on Caleb's yes to write it. Then
 Garrett's open calls 1 and 3, not more measuring. 2026-11-30: Mass-Space AI hand test item 1 passed; items 2, 4, 5 and 6 still to test (item 4 partly seen 2026-12-08: client sees Sparrow guns in the Toybox, not yet an AI Sparrow in Brood Rush); item 3 moved to Yash's Arcade
 lane. Earlier: branch pushed and ready for Caleb's Unity playtest. Regatta and Broadside can start now. Brood Rush can start now too: #2332 is on bleeding-edge and
 this branch.
