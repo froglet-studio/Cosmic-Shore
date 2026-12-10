@@ -46,6 +46,31 @@ JewelWasp`.
    flashes bright and settles to its held glow, plays the select cue, and the orbit leans onto it (35 degrees a second)
    so it settles to the centre. Let go and the wasp shoots out into it. A leaves. The plant grows faster with Mass.
 
+## 1a. The ring hop (a race ring is a host)
+
+Garrett, 2026-12-09: "the jewel wasp race is pointless because there are no fauna or flora to jump to. jumping through
+rings should be the fun part." In any gate race, the pilot's NEXT ring is something the wasp can jump to, the way it
+jumps to a creature (`Executors/JewelWaspExecutor.RingHop.cs`, the rule in `Executors/JewelWaspRingHop.cs`, every number
+in `JewelWaspConfigSO`'s "ring hop" header):
+
+- **RT held, free:** the next ring **breathes** (its drawing pulses up to 18% smaller, for this pilot only) when a hop
+  would take it: in **reach**, in **front** of it (the direction to it within 50° of its axis) and within **30° of the
+  nose**. It wins over any creature while it is ready; otherwise RT stings as in section 1.
+- **Let go:** the wasp darts through the ring's centre at 1100 u/s and 30 u out along its axis, held, laying nothing,
+  solid to nothing (a sting's flight), and comes out flying free along the axis at the speed it went in with.
+- **Chained:** let go within **0.5 s** of coming out (or in the hop's last 0.15 s) and the hop is chained: no wait, and
+  the reach is **x1.25** after one hop in a row, **x1.5** after two (capped). A cold hop waits the sting's 0.6 s (none at
+  Time 5, Restless).
+- **Time** scales the cold reach: **140 u at rest to 280 u at level 10** (`ringHopReach`). This is the wasp's Time
+  ability where a race has no creature to ride.
+- **AI:** racing, the AI hops the next ring when it is ready and lets go of a chained hop 0-0.3 s after the exit; it
+  never stings a creature while it has a ring to fly (`StepAIFree` asks `GateRaceController.TryGetNextRing` first).
+- **Networked:** the server decides it like a sting and publishes the flight pose (no new wire field); the owner's hull
+  follows it through the ring and the race counts the crossing there. A ring just hopped reads as threaded for a second
+  while the credit is on its way (`TryGetNextRing(vessel, passed, ...)`), so a client's chain is not lost to latency.
+
+The race laid for it is Burrow Run (`Arcade/BURROWRUN.md`).
+
 ## 2. The kit (one parameter per element)
 
 | Element | Ability (input) | Scales | Level 5 |
@@ -53,7 +78,7 @@ JewelWasp`.
 | Charge | Leave / Attack (A; the attack is RT at a vessel) | the attack's recharge, 3 s to 0.8 s | **Burst**: leaving a creature bursts it, a MissileBlast-class hit on every rival vessel within 60 u, and the host dies jousted |
 | Mass | Root (LT at a plant) | how fast the plant grows, x3.5 to x7 (`Flora.Hasten`; the base was x2 until 2026-11-15, raised to make up for the time the wasp lays no trail inside a creature) | **Overgrowth**: every plant within 200 u grows as fast |
 | Space | Sting / Suction (RT) | the suction's reach, x1 to x3 the creature's own | **Maw**: suction pulls from every side, not only ahead |
-| Time | Swim / Burst (LT in a creature) | a host's speed, x1.5 to x3 its own top speed | **Restless**: no wait between stings, none between bursts |
+| Time | Swim / Burst (LT in a creature); the ring hop's reach in a race | a host's speed, x1.5 to x3 its own top speed; the ring hop's cold reach, 140 u to 280 u | **Restless**: no wait between stings (and cold hops), none between bursts |
 
 Two cards swap while the wasp rides a creature (`JewelWaspHUDView.SetInHost`): Space shows the Suction, Time the Dash
 (the burst). An unlocked level-5 card keeps its upgrade picture in either mode. The cards: Charge Attack / Burst, Mass
@@ -153,8 +178,9 @@ leaving ran both the leave and the let-go).
   The wingbeat is a wasp's: fast and shallow, the hind wings hooked to the fore wings (`author_jewel_wasp_assets.py`
   `WING_BEAT`).
 - **The HUD is its own** (`JewelWaspHUDVariant`, forked from the Tiger Moth's with every Moth part off; section 2).
-- **The seven FMOD slots ship empty:** sting, nest, leave, attack, suction, burst and select.
+- **The FMOD slots:** sting, nest, leave, attack, suction, burst, select and (2026-12-09) the ring hop, which ships empty.
 - **The AI:**
+  - Racing (a gate race offers it a ring), it hops the rings and stings nothing (section 1a).
   - Free, it stings the creature ahead, or any creature in the cell.
   - In a host, it heads for the nearest rival vessel, else the densest rival mass. It keeps RT held (suction or the
     attack) and moves on after 14 s.

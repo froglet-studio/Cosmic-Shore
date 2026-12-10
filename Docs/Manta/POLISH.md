@@ -325,7 +325,8 @@ path. The Squirrel's drift (the same executor) is unchanged.
 **Urchin: hull and camera flung while riding, worst near other trails.** The ride puts the hull at the centre line
 plus the offset to the ridden prism's surface. That offset was recomputed outright every frame from the block under
 the rider, and it includes each prism's length when the prism is yawed off the ribbon. A 48 u drift block reads as a
-25.5 u surface, and a block of another size or angle moves the hull metres in one frame. **Fixed:** the surface offset
+25.5 u surface, and a block of another size or angle moves the hull metres in one frame. **Built on `claude/fervent-pascal-o28ftt`, NOT shipped (Caleb, 2026-12-09: the Urchin
+needs its own pass):** the surface offset
 eases toward its target (`surfaceSettleRate` 10/s) and is capped (`maxRideSurfaceOffset` 8 u). The Dolphin fix also
 removes the worst prisms from the cell. This is the most likely cause from the code, not a reproduction: if the fling
 is still there, a clip of one, with the trail it happened on, is the next step.

@@ -221,21 +221,28 @@ muzzle (the cannon is untouched). It reads as a **sea mine**:
   pushes every vertex one world unit along its normal (`_Spread`'s default), and radial normals make
   each spike ride that push with the sphere instead of bloating sideways off it
   (`GrizzlyBombSpikeMeshTests`).
-- **Halo** — an additive glow billboard (`glow1_ADD`) that **breathes** at 4/s; each peak flashes
-  toward a warm spark colour.
-- **Ping ring** (`Ring` child, `ring_ADD` billboard) — a ring born at the bomb that races out to 7×
-  its size and fades, 1.6 times a second: a sonar return that says "live, and moving".
-- **Comet** — the streak is the Astro League ball's plasma comet (`CosmicShore/BallTrail`,
-  `Resources/BallTrail.mat`, ASTROLEAGUE.md): a soft halo, a white-hot core filament, three braided
-  filaments unravelling down the wake and energy packets pouring tail-ward — tinted to the bomb's
-  shade (at full value; brightness belongs to the white core) through a property block, 0.4 s long,
-  1.4× the bomb's diameter wide. The trail's gradient is white with alpha 1 → 0, which is that
-  shader's along-trail coordinate, not an opacity.
+- **Breath** — the core's and spikes' fresnel rim **breathes** at 4/s; each peak flashes toward a
+  warm spark colour.
+- **Casing ping** (`Shell` child; world-look round R3, 2026-12-09) — twenty prism-cut Space darts (the
+  Space petal's kite; they were triangles until Garrett, the same day: "triangles are reserved for mass") on the
+  icosahedron's faces, seated between the spikes, born just outside their tips (1.8 bomb radii) and
+  racing out to 5.5 while they shrink away, 1.6 times a second: a sonar return that says "live, and
+  moving". The plate is `Assets/_Models/LookKit/GrizzlyBombShellKite.asset`; the beats are
+  `Tools/Build/look_kit/specs/grizzly_bomb_shell.json`, gated by `look_kit/verify.py`. Each plate is
+  the bomb's colour square-on and the core's dark body edge-on (the fleet's facing two-tone, through
+  the core's own fresnel material with its push off and its colour pair turned round).
+- **Comet** (`Wake` child) — three faceted strands braided round the path (`FacetedWake`, the Orca
+  missile's plume tube), their phase fixed to the distance flown, unravelling down the wake; 0.4 s
+  long, 1.4× the bomb's diameter wide at the head, tapering to nothing.
+- Until R3 the ping was an additive `ring_ADD` billboard, the breath an additive `glow1_ADD` halo
+  billboard and the comet a `TrailRenderer` on the Astro League ball's `CosmicShore/BallTrail`
+  shader: the audit's third-worst flat offender (8 signals). Every beat was kept.
 - **Armed** — the instant it freezes (the trigger, or a hull): the comet ends, the **spikes snap out**
-  to full length with an elastic overshoot (`spikesArmedScale` 1.05 over 0.22 s), the halo
-  **flashes** (+120 %, settling over the same 0.22 s) and then flares to 5× the core and strobes at
-  14/s, the tumble slows to 45 °/s, and the ring **reverses** — it collapses from 6× onto the bomb,
-  brightening as it closes, 3.5 times a second: "this one is about to go".
+  to full length with an elastic overshoot (`spikesArmedScale` 1.05 over 0.22 s), the casing
+  **flashes** (its face +80 %, settling over the same 0.22 s), the rim strobes at 14/s, the tumble
+  slows to 45 °/s, and once the ping already out has finished the shell **reverses** — it collapses
+  from 4.5 bomb radii onto the bomb (2.3, just outside the armed spikes), its plates growing as they
+  close, 3.5 times a second: "this one is about to go".
 - **Lit prisms (LIT, `Docs/LIT.md`).** A hot body sliding through solid mass with no reaction reads
   as a clipping bug, so the bomb publishes a LIT volume every frame: a **cylinder** over the stretch
   it covered in the last 0.3 s (`litWakeSeconds`), starting one radius ahead of it, or a **sphere**
@@ -345,7 +352,7 @@ Gated on the PILOT, so the menu's lava-lamp Grizzly and released companions bomb
 | `Data Containers/GrizzlyBombActionSO.cs` | Trigger action (side only); press → `OnPress`, release → `OnRelease` |
 | `Data Containers/GrizzlyTriggerBombConfigSO.cs` | All tuning + the pure pressure → size / ammo / scale maps and `BombColor` |
 | `Executors/GrizzlyTriggerBombExecutor.cs` | Per-trigger state machines, pressure tracking, fire / freeze / detonate, `LaunchSelf`, autopilot |
-| `Controller/Projectiles/GrizzlyBombVisual.cs` | The bomb's look: spike crown (+ its generated mesh), pulse, ping ring, comet, armed beat, danger shade, lit wake |
+| `Controller/Projectiles/GrizzlyBombVisual.cs` | The bomb's look: spike crown (+ its generated mesh), pulse, casing shell, braided comet (`Utility/Effects/FacetedWake.cs`), armed beat, danger shade, lit wake |
 | `Controller/Projectiles/Projectile.cs` | `Cruises` — constant velocity, no lifetime; `VesselStruck` — every hull the flight touches; `Freeze` latches so a mid-sweep freeze stops at the contact |
 | `Controller/ImpactEffects/Impactors/ProjectileImpactor.cs` | Raises `VesselStruck` for every hull, before the domain rule (that rule is the effects', not the listener's) |
 | `Data/Enums/VesselVelocityModifier.cs`, `Controller/Vessel/VesselTransformer.cs` | `ShipVelocityModifier.ceiling` + the `ModifyVelocity(…, ceiling)` overload |
@@ -378,11 +385,11 @@ Gated on the PILOT, so the menu's lava-lamp Grizzly and released companions bomb
 
 | Group | Fields (shipped) |
 |---|---|
-| Comet | `trailWidthFactor` 1.4, `trailBraidSpread` 0.7, `trailIntensity` 1.2; length `TRAIL_SECONDS` 0.4 (generator) |
-| Pulse | `pulseHz` 4, `haloScale` 3, `pulseAmplitude` 0.22 |
+| Comet | `wakeWidthFactor` 1.4, `wakeBraidSpread` 0.7, `wakeSeconds` 0.4, `wakeStrandShare` 0.3, `wakeBraidPitch` 6, `wakeSpacing` 0.5 |
+| Pulse | `pulseHz` 4 |
 | Spikes | `spikesFlightScale` 0.8, `spikesArmedScale` 1.05, `spikesDeploySeconds` 0.22, `spinDegreesPerSecond` 240, `armedSpinDegreesPerSecond` 45; geometry `SpikeBaseRadius` 0.42 / `SpikeTipRadius` 1 / `SpikeBaseHalfWidth` 0.13 (code constants) |
-| Ring | `ringPingHz` 1.6, `ringMinScale` 1.4, `ringMaxScale` 7, `armedRingHz` 3.5, `armedRingMaxScale` 6, `ringIntensity` 0.9 |
-| Armed | `armedHaloScale` 5, `armedPulseHz` 14, `armFlash` 1.2 |
+| Shell | from `look_kit/specs/grizzly_bomb_shell.json`: `shellPingHz` 1.6, `shellBornRadius` 1.8, `shellPingRadius` 5.5, `shellInShare` 0.15, `armedShellHz` 3.5, `armedShellFromRadius` 4.5, `armedShellToRadius` 2.3, `armedInShare` 0.2, `armedOutFrom` 0.85, `shellFaceIntensity` 1.5 (bomb radii) |
+| Armed | `armedPulseHz` 14, `armFlash` 0.8 |
 | Colour | `rimIntensityPeak` / `Trough` 6 / 1.5, `sparkColor`, `sparkMix` 0.45, `coreDarkness` 0.12 |
 | LIT | `litRadiusFactor` 1.5, `litWakeSeconds` 0.3 | Ammo regen is `resourceGainRate` on the
 Ammo entry of `Grizzly.prefab` (0.15).

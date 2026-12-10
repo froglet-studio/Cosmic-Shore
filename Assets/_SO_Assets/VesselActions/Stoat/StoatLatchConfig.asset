@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26842d3361714f2a880c08acae251fba, type: 3}
+  m_Name: StoatLatchConfig
+  m_EditorClassIdentifier: 
+  latchConeDegrees: 12
+  latchAngleWeight: 4000
+  latchRange: 300
+  reach:
+    Enabled: 1
+    Value: 1
+    Min: 1
+    Max: 2
+    element: 1
+    UseFloor: 1
+    Floor: 1
+  jumpSpeed: 1400
+  jumpMaxSeconds: 0.5
+  biteDistance: 8
+  latchCooldown: 1.2
+  petalsPerElement: 1
+  shedSpeed: 8
+  hitCooldownSeconds: 0.5
+  onCombatHitLanded: {fileID: 11400000, guid: 45fb43a0cddb5cc3cc4dc448df994152, type: 2}
+  bigGameOnChargeUpgrade: 1
+  spareSmallFaunaOnBigGame: 1
+  giantBiteShare: 0.125
+  giantBiteMin: 1
+  giantBiteMax: 24
+  wormBiteMax: 2
+  biteTolerance: 160
+  biteSnap: 40
+  ringMaterial: {fileID: 2100000, guid: 2d0eebb856ce46c9b9b1bc0322d42889, type: 2}
+  ringBodyScale: 1.6
+  ringMinRadius: 7
+  ringHullRadius: 12
+  ringLooseScale: 1.7
+  ringTube: 0.06
+  ringDashes: 8
+  ringAlpha: 0.85
+  ringSpinDegrees: 40
+  aiNoticeSeconds: 0.5
+  aiAcceptConeDegrees: 9
+  aiLatchIntervalSeconds: 2.5
+  ringEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  lungeEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  biteEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  missEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 

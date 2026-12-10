@@ -100,7 +100,7 @@ namespace CosmicShore.Gameplay
                 // momentum. The flight runs at the largest, never their sum.
                 float swingTop = sc.CatchWarpTarget(target);
                 float held = _sling.IsOrbiting ? swingTop * (1f + sc.OrbitSpeedBonus + _sling.PairSpeedBonus)
-                    : _sling.WarpsFlight ? 1f + (swingTop - 1f) * sc.PressWarpShare : 1f;
+                    : _sling.WarpsFlight ? (1f + (swingTop - 1f) * sc.PressWarpShare) * (1f + _sling.StraightPassBonus) : 1f;
                 _swingClock = held;
                 target = Mathf.Max(held, _sling.MomentumWarp);
                 warped = target > 1.001f;
@@ -127,11 +127,11 @@ namespace CosmicShore.Gameplay
         {
             var input = _status.InputStatus;
             if (input == null) return 1f;
-            Vector2 left = input.EasedLeftJoystickPosition, right = input.EasedRightJoystickPosition;
+            // The LEFT stick alone: the right stick aims the hole, and aiming must not turn the hull harder.
+            Vector2 left = input.EasedLeftJoystickPosition;
             float dt = Time.deltaTime;
-            float travel = _hasSticks ? StoatSlingMath.StickTravel(left, right, _prevLeft, _prevRight, dt) : 0f;
+            float travel = _hasSticks ? StoatSlingMath.StickTravel(left, Vector2.zero, _prevLeft, Vector2.zero, dt) : 0f;
             _prevLeft = left;
-            _prevRight = right;
             _hasSticks = true;
             _flick = StoatSlingMath.EaseFlick(_flick, travel, dt, sc.FlickEaseSeconds);
             return StoatSlingMath.AimGain(_flick, sc.FlickTurnMax, sc.FlickTravelRate, _sling.IsOrbiting, sc.SwingSteerGain);
@@ -149,11 +149,18 @@ namespace CosmicShore.Gameplay
             if (!transformer || input == null) return Vector3.zero;
             float k = Mathf.Max(0f, transformer.ExternalTurnRateMultiplier) * Mathf.Max(0f, transformer.FlightTimeScale);
             float fromSpeed = transformer.TrackedSpeed * transformer.RotationThrottleScaler;
+            if (_status.IsSingleStickControls)
+            {
+                // One-thumb flight (SingleStickVesselTransformer): pitch and yaw from the left stick, and the bank into the turn.
+                Vector2 stick = input.EasedLeftJoystickPosition;
+                float bank = transformer.BankIntoTurnSuppressed ? 0f : -stick.x * (fromSpeed + transformer.RollScaler);
+                return new Vector3(-stick.y * (fromSpeed + transformer.PitchScaler), stick.x * (fromSpeed + transformer.YawScaler), bank) * k;
+            }
             float roll = input.HoldsRollAngle || transformer.BankIntoTurnSuppressed ? 0f : input.YDiff * (fromSpeed + transformer.RollScaler);
             return new Vector3(input.YSum * (fromSpeed + transformer.PitchScaler), input.XSum * (fromSpeed + transformer.YawScaler), roll) * k;
         }
 
-        Vector2 _prevLeft, _prevRight;
+        Vector2 _prevLeft;
         bool _hasSticks;
         float _flick;
 

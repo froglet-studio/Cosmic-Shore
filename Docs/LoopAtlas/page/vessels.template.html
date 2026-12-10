@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vessel workbench · Froglet Atlas</title>
+<title>Vessel and game workbench · Froglet Atlas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -73,13 +73,34 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);borde
 #draftBar{background:var(--deep);border:1px solid var(--cta);border-radius:12px;padding:12px 14px;margin-top:14px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--soft);margin:6px 0 10px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.gchip{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 8px;margin:0 0 6px;cursor:pointer;white-space:normal}
+.gchip:hover{border-color:var(--sel)}
+.gchip b{font:14px Aldrich,sans-serif;display:block}
+.gchip span{font-size:12px;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.facts div{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--surf)}
+.facts small{display:block;color:var(--soft);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.apart li{margin:0 0 6px}
+table.peers{width:100%;border-collapse:collapse;font-size:13px}
+table.peers th,table.peers td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.peers th{color:var(--soft);font-weight:600;font-size:12px}
+table.peers tr.me td{background:color-mix(in srgb,var(--sel) 10%,transparent)}
+table.peers button{border:0;background:none;padding:0;cursor:pointer;color:var(--ink);font:600 13px Aldrich,sans-serif;text-align:left}
+table.peers button:hover{color:var(--sel)}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.steps span{border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:12px}
+.steps span.done{border-color:var(--jade);color:var(--jade)}.steps span.built{border-color:var(--cta);color:var(--cta)}.steps span.doing{border-color:var(--plan);color:var(--plan)}
+nav .tabs{display:flex;gap:4px;margin:0 0 8px}
+nav .tabs button{justify-content:center;border:1px solid var(--line);min-height:30px;padding:3px 8px;font-weight:600}
+nav h4{margin:10px 4px 4px;font-size:11px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
 @media (max-width:760px){main{grid-template-columns:1fr}nav{display:none}.matrix,.matrix thead,.matrix tbody,.matrix tr,.matrix th,.matrix td{display:block;width:100%}.matrix thead{display:none}.matrix tbody th{border:0;padding-bottom:0}.matrix td:before{content:attr(data-el);display:block;font-size:11px;color:var(--soft)}}
+.matrix .plate{display:inline-flex;gap:3px;flex-wrap:wrap;background:#0d1322;border-radius:8px;padding:5px}.matrix .ic{display:block}.locked{font-size:11px;color:var(--soft);border:1px dashed var(--line);border-radius:6px;padding:3px 6px}.ia{font-size:11px;margin-top:3px}.drift{margin:4px 0 0;padding-left:14px;font-size:11px;color:#c0392b}.ok{color:#2f9e5b}
 </style>
 </head>
 <body>
 <header>
   <a class="btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">← Atlas</a>
-  <span class="brand">Vessel workbench</span>
+  <span class="brand">Workbench</span>
   <select id="pick" aria-label="Vessel" class="btn" style="border-radius:8px"></select>
   <span class="seg" role="group" aria-label="Layer">
     <button type="button" data-l="now" aria-pressed="true">Current</button>
@@ -87,7 +108,7 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);borde
     <button type="button" data-l="prop" aria-pressed="false">Proposed</button>
   </span>
   <span class="sp"></span>
-  <span id="who" class="muted small">Connecting to the map's board…</span>
+  <span id="who" class="muted small">Connecting to the atlas database…</span>
 </header>
 <main>
   <nav id="fleet" aria-label="Fleet"></nav>
@@ -101,8 +122,10 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&am
 const EL_COLOR = {Time: '#58b4f0', Charge: '#f7c948', Mass: '#e8452c', Space: '#a978f2', Omni: '#9aa7b8'};
 const SP = D.spec, FIELDS = SP.fields.map(f => ({id: f[0], label: f[1], help: f[2]})), ELS = SP.elements;
 const FLABEL = Object.fromEntries(FIELDS.map(f => [f.id, f.label]));
+const GFIELDS = (SP.game_fields || []).map(f => ({id: f[0], label: f[1], help: f[2]})), GLABEL = Object.fromEntries(GFIELDS.map(f => [f.id, f.label]));
+const GAME = 'game:', gameKeys = ch => Object.keys(ch || {}).filter(k => k.startsWith(GAME));
 const STAGE_WORD = {proposed: 'Proposed', planned: 'Planned', building: 'Enacted · building', done: 'Built', dropped: 'Dropped', map: 'Proposed on the map'};
-const S = {v: null, layer: 'now', edit: false, draft: {}, title: '', why: ''};
+const S = {v: null, game: null, compare: null, gedit: false, nav: 'vessels', layer: 'now', edit: false, draft: {}, title: '', why: ''};
 const N = {db: null, me: null, names: {}, req: [], dec: {}, app: {}};
 
 // ---------------------------------------------------------------- the reworks a vessel has: the model's and the map's
@@ -135,13 +158,14 @@ function layerValue(v, el, f, layer) {
 // ---------------------------------------------------------------- prompts (the same text as Tools/Build/vessel_rework.py)
 function prompts(v, r) {
   const F = D.fleet[v], els = ELS.filter(e => r.changes[e] && Object.keys(r.changes[e]).length);
-  const touched = new Set(els.flatMap(e => Object.keys(r.changes[e])));
+  const touched = new Set(Object.values(r.changes).flatMap(o => Object.keys(o))), games = gameKeys(r.changes).map(k => k.slice(GAME.length)).sort();
   const combos = F.combos.filter(c => els.includes(c.genome) || c.els.some(e => els.includes(e))).map(c => c.name + (c.genome ? ` (${c.genome} gene)` : ''));
   const sources = [...new Set(els.map(e => (F.now[e] || {}).source).filter(Boolean))].sort();
   const lines = [];
   for (const e of els) for (const [f, val] of Object.entries(r.changes[e])) { const was = (F.now[e] || {})[f]; lines.push(`- ${e} / ${FLABEL[f] || f}: ${was ? '"' + was + '"' : '(nothing)'} -> "${val}"`); }
+  for (const a of games) { const now = cardNow(a); for (const [f, val] of Object.entries(r.changes[GAME + a])) { const was = now[f]; lines.push(`- Game ${now.name || a} / ${GLABEL[f] || f}: ${was ? '"' + was + '"' : '(nothing)'} -> "${val}"`); } }
   const vals = {label: F.label, vessel: v, id: r.id, title: r.title || '', why: r.why || '(not given)', by: r.by || '', changes: lines.join('\n'),
-    elements: els.join(', '), combos: combos.join('; ') || 'none', branch: (r.build && r.build.branch) || 'claude/re' + r.id.replace('rw-', 'work-'),
+    elements: els.join(', ') || 'no element', games: games.join(', ') || 'none', combos: combos.join('; ') || 'none', branch: (r.build && r.build.branch) || 'claude/re' + r.id.replace('rw-', 'work-'),
     state: {proposed: 'proposed, not yet decided', planned: 'planned', building: 'enacted', done: 'built', dropped: 'dropped'}[r.stage] || r.stage,
     sources: sources.join(', ') || "the vessel's ability docs"};
   const fill = t => t.replace(/\{(\w+)\}/g, (m, k) => k in vals ? String(vals[k]) : m).trim();
@@ -154,13 +178,151 @@ function toast(t) { const el = $('#toast'); el.textContent = t; el.style.display
 
 // ---------------------------------------------------------------- render
 function renderFleet() {
-  $('#fleet').innerHTML = D.order.map(v => { const open = reworksOf(v).filter(r => ['proposed', 'planned', 'building'].includes(r.stage)).length;
-    return `<button type="button" data-v="${esc(v)}" aria-current="${v === S.v}"><span>${esc(D.fleet[v].label)}</span>${open ? `<span class="n open">${open}</span>` : ''}</button>`; }).join('');
-  $('#fleet').querySelectorAll('button').forEach(b => b.onclick = () => go(b.dataset.v));
+  const tabs = `<div class="tabs"><button type="button" data-nav="vessels" aria-current="${S.nav === 'vessels'}">Vessels</button><button type="button" data-nav="games" aria-current="${S.nav === 'games'}">Games</button></div>`;
+  let list;
+  if (S.nav === 'games') {
+    const by = {}; for (const c of Object.values(D.games || {})) { const g = c.where === 'Arcade' ? (c.party ? 'Party' : c.elements[0]) : c.where === 'Arena' ? 'Arena' : 'Not listed'; (by[g] = by[g] || []).push(c); }
+    list = ['Time', 'Charge', 'Mass', 'Space', 'Party', 'Arena', 'Not listed'].filter(g => by[g]).map(g => `<h4>${esc(g)} · ${by[g].length}</h4><button type="button" data-cmpn="${esc(g)}" aria-current="${S.compare === g}"><span class="muted">Side by side</span></button>` + by[g].sort((a, b) => a.name.localeCompare(b.name)).map(c =>
+      `<button type="button" data-g="${esc(c.asset)}" aria-current="${S.game === c.asset}"><span>${esc(c.name)}</span><span class="n">${esc(c.hulls.length === 1 ? c.hulls[0] : c.hulls.length ? c.hulls.length + ' hulls' : 'any')}</span></button>`).join('')).join('');
+  } else {
+    list = D.order.map(v => { const open = reworksOf(v).filter(r => ['proposed', 'planned', 'building'].includes(r.stage)).length;
+      return `<button type="button" data-v="${esc(v)}" aria-current="${!S.game && v === S.v}"><span>${esc(D.fleet[v].label)}</span>${open ? `<span class="n open">${open}</span>` : ''}</button>`; }).join('');
+  }
+  $('#fleet').innerHTML = tabs + list;
+  $('#fleet').querySelectorAll('[data-v]').forEach(b => b.onclick = () => go(b.dataset.v));
+  $('#fleet').querySelectorAll('[data-g]').forEach(b => b.onclick = () => openGame(b.dataset.g));
+  $('#fleet').querySelectorAll('[data-cmpn]').forEach(b => b.onclick = () => openCompare(b.dataset.cmpn));
+  $('#fleet').querySelectorAll('[data-nav]').forEach(b => b.onclick = () => { S.nav = b.dataset.nav; renderFleet(); });
   $('#pick').value = S.v;
 }
+// ---------------------------------------------------------------- games: what each one is, and what sets it apart from the others of its element
+function cardOf(name) { const a = (D.gameOf || {})[name] || name; return (D.games || {})[a] || null; }
+function gameChip(name) {
+  const c = cardOf(name);
+  return c ? `<button type="button" class="gchip" data-game="${esc(c.asset)}"><b>${esc(c.name)}</b><span>${esc(c.short || c.where)}</span></button>`
+    : `<span class="gchip" style="cursor:default"><b>${esc(name)}</b><span>no game card found</span></span>`;
+}
+const sent = t => String(t || '').trim().replace(/[.\s]+$/, '');
+const rng = a => { if (!a) return ''; const [x, y] = a; return x == null && y == null ? '' : x == null ? String(y) : y == null || x === y ? String(x) : x + '–' + y; };
+function abilityFor(c) {
+  if (c.hulls.length !== 1 || !c.elements.length) return null;
+  const F = D.fleet[c.hulls[0]], row = F && F.now[c.elements[0]]; return row ? {v: c.hulls[0], label: F.label, el: c.elements[0], row} : null;
+}
+function peersOf(c) {
+  const el = c.party ? null : c.elements[0];
+  return Object.values(D.games || {}).filter(x => x !== c && x.where === c.where && (el ? !x.party && x.elements[0] === el : x.party)).sort((a, b) => a.name.localeCompare(b.name));
+}
+function apart(c, peers) {
+  const out = [], n = peers.length + 1, el = c.party ? 'Party' : c.elements[0], A = abilityFor(c);
+  if (A) out.push(`It is the <b>${esc(A.label)}</b>’s ${esc(el)} game: it teaches <b>${esc(A.row.ability || 'its ' + el + ' ability')}</b>${A.row.does ? ': ' + esc(sent(A.row.does)) : ''}. The other ${esc(el)} games teach other vessels’ ${esc(el)} abilities.`);
+  else if (c.hulls.length > 1) out.push(`It seats ${c.hulls.length} vessels (${esc(c.hulls.join(', '))}), where ${peers.filter(p => p.hulls.length === 1).length} of the other ${esc(el)} games seat one.`);
+  const team = x => (x.teams[1] || 0) > 1, teamPeers = peers.filter(team).length;
+  if (team(c) && teamPeers < peers.length / 2) out.push(`Team play, ${esc(rng(c.teams))} teams: only ${teamPeers + 1} of the ${n} ${esc(el)} games are team games.`);
+  else if (!team(c) && teamPeers > peers.length / 2) out.push(`Solo, where ${teamPeers} of the other ${peers.length} ${esc(el)} games are team games.`);
+  const golf = peers.filter(x => x.golf).length;
+  if (c.golf && golf < peers.length / 2) out.push(`The lowest score wins (only ${golf + 1} of the ${n} ${esc(el)} games score that way).`);
+  else if (!c.golf && golf > peers.length / 2) out.push(`The highest score wins, where ${golf} of the other ${peers.length} ${esc(el)} games are won by the lowest (a race against the clock).`);
+  if (A && A.row.arch) { const archs = peers.map(abilityFor).filter(x => x && x.row.arch).map(x => x.row.arch), same = archs.filter(x => x === A.row.arch).length;
+    if (archs.length && same < archs.length / 2) { const cnt = {}; archs.forEach(x => cnt[x] = (cnt[x] || 0) + 1); const top = Object.entries(cnt).sort((x, y) => y[1] - x[1])[0];
+      const w = esc(A.row.arch.replace('_', '-'));
+      out.push(`Its ability is a <b>${w}</b> loop${A.row.trigger ? ' (' + esc(sent(A.row.trigger)) + ')' : ''}: ${same ? 'only ' + same : 'none'} of the other ${esc(el)} games' abilities ${same === 1 ? 'is' : 'are'} ${w} too, and the most common is ${esc(top[0].replace('_', '-'))} (${top[1]} games).`); } }
+  const mp = peers.map(x => x.players[1] || 0).sort((a, b) => a - b), med = mp.length ? mp[Math.floor(mp.length / 2)] : 0;
+  if (c.players[1] && med && c.players[1] !== med) out.push(`Up to ${c.players[1]} players, where most ${esc(el)} games take ${med}.`);
+  if (c.starts.length) { const s = c.starts.filter(r => r.levels).map(r => `I${r.intensity}: ${Object.entries(r.levels).map(([e, l]) => e + ' ' + l).join(', ')}`);
+    out.push(`Vessels start with element levels already raised (${esc([...new Set(s)].join('; '))}), so higher intensities show the level-5 upgrades${peers.filter(x => x.starts.length).length < peers.length / 2 ? ', which most ' + esc(el) + ' games do not' : ''}.`); }
+  if (c.intensity[0] && (c.intensity[0] !== 1 || c.intensity[1] !== 4)) out.push(`Plays at intensities ${esc(rng(c.intensity))} only, not the full I1–I4 ladder.`);
+  return out;
+}
+function renderGame() {
+  renderFleet();
+  const c = D.games[S.game]; if (!c) { go(S.v); return; }
+  const peers = peersOf(c), el = c.party ? 'Party' : c.elements.join(' + ') || 'no element', A = abilityFor(c);
+  const back = S.v && D.fleet[S.v] ? `<button class="btn" data-v="${esc(S.v)}">← ${esc(D.fleet[S.v].label)}</button>` : '';
+  let h = `<div class="row" style="margin-bottom:8px">${back}${c.hulls.filter(v => v !== S.v && D.fleet[v]).map(v => `<button class="btn" data-v="${esc(v)}">${esc(D.fleet[v].label)}’s matrix</button>`).join('')}</div>
+    <h1>${esc(c.name)}</h1><p class="lede"><b>${esc(c.short || '')}</b> ${esc(c.where)} · ${esc(el)}${c.mode !== c.asset ? ' · mode ' + esc(c.mode) : ''}</p>
+    <p style="max-width:80ch">${esc(c.desc) || '<span class="muted">The card has no description.</span>'}</p>
+    <div class="facts">${[['Vessels', c.hulls.join(', ') || 'any'], ['Players', rng(c.players)], ['Teams', rng(c.teams)], ['Intensity', c.intensity[0] ? 'I' + rng(c.intensity).replace('–', '–I') : ''],
+      ['Scoring', c.golf ? 'Lowest wins' : 'Highest wins'], ['Online', c.multiplayer ? 'Yes' : 'No'], ['Scene', c.scene]].filter(x => x[1]).map(([k, x]) => `<div><small>${k}</small>${esc(x)}</div>`).join('')}</div>`;
+  if (A) h += `<h2>The ability it teaches</h2><div class="card"><h3 style="color:${EL_COLOR[A.el]}">${esc(A.row.ability || A.el)}</h3><p style="margin:2px 0">${esc(A.row.does || '')}</p>
+    <p class="small muted" style="margin:4px 0 0">${A.row.trigger ? 'Trigger: ' + esc(A.row.trigger) + '. ' : ''}${A.row.scales ? 'More ' + esc(A.el) + ': ' + esc(sent(A.row.scales)) + '. ' : ''}${A.row.upgrade ? 'Level 5: ' + esc(A.row.upgrade) + (A.row.upgradeDoes ? ' — ' + esc(A.row.upgradeDoes) : '') : ''}</p></div>`;
+  const ap = apart(c, peers);
+  if (ap.length) h += `<h2>What sets it apart from the other ${esc(el)} games</h2><ul class="apart">${ap.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  const steps = Object.entries(c.loop || {}).sort();
+  if (steps.length) h += `<h2>Where it stands in the elemental loop</h2><div class="steps">${steps.map(([n, x]) => `<span class="${esc(x.state)}" title="${esc(x.evidence)}">${n} ${esc(x.step)}: ${esc(x.state)}${x.date ? ' · ' + esc(x.date) : ''}</span>`).join('')}</div>`;
+  if (peers.length) h += `<h2>Every ${esc(el)} game in the ${esc(c.where)}, side by side</h2>` + peerTable([c].concat(peers), c);
+  const owner = ownerOf(c);
+  h += owner ? gameEditHTML(c, owner) : `<h2>Change this game</h2><p class="muted small">It seats several vessels, so it has no single vessel’s rework to go through yet; ask in a Claude session with /arenagame.</p>`;
+  h += `<p class="small muted" style="margin-top:14px">Read from <code>${esc(c.path)}</code> (Tools/Build/game_cards.py).</p>`;
+  const keep = $('#body').scrollTop, same = renderGame.last === c.asset; renderGame.last = c.asset;
+  $('#body').innerHTML = h; $('#body').scrollTop = same ? keep : 0;
+  if (owner) wireGame(c, owner);
+  $('#body').querySelectorAll('[data-v]').forEach(b => b.onclick = () => go(b.dataset.v));
+  $('#body').querySelectorAll('[data-game]').forEach(b => b.onclick = () => openGame(b.dataset.game));
+}
+function cardNow(a) {
+  const c = (D.games || {})[a]; if (!c) return {};
+  const r = x => !x || x[0] == null ? '' : x[0] === x[1] || x[1] == null ? String(x[0]) : x[0] + '-' + x[1];
+  return {name: c.name, pitch: c.short, rules: c.desc, players: r(c.players), teams: r(c.teams), scoring: c.golf ? 'lowest' : 'highest', intensity: r(c.intensity)};
+}
+function ownerOf(c) { return c && c.hulls.length === 1 && D.fleet[c.hulls[0]] ? c.hulls[0] : null; }
+function gameLayer(v, a, f) {
+  // the card's value on the Proposed layer: Current, with the vessel's open reworks of this card laid over it
+  const now = cardNow(a)[f] || ''; let val = now, by = null;
+  for (const r of reworksOf(v)) { const ch = r.changes[GAME + a]; if (['proposed', 'planned', 'building'].includes(r.stage) && ch && ch[f] != null) { val = ch[f]; by = r; } }
+  return {val, by, was: by ? now : null};
+}
+function gameEditHTML(c, v) {
+  const key = GAME + c.asset, d = S.draft[key] || {};
+  let h = `<h2>Change this game</h2>`;
+  if (!S.gedit) {
+    const open = reworksOf(v).filter(r => r.changes[key]);
+    h += `<p class="muted small" style="margin:0 0 8px">A change to the card goes through the ${esc(D.fleet[v].label)}’s reworks: propose it, an editor plans or enacts it, and enacting sends the prompts that rebuild the game (/arcadegame).</p>
+      <div class="row" style="margin-bottom:10px"><button class="btn cta" id="gEdit">Edit the game card</button></div>` + open.map(r => reworkCard(v, r)).join('');
+    return h;
+  }
+  h += `<table class="matrix"><tbody>${GFIELDS.map(f => { const lv = gameLayer(v, c.asset, f.id), cur = d[f.id] != null ? d[f.id] : lv.val;
+    const input = f.id === 'scoring' ? `<select class="ginp ${d[f.id] != null ? 'on' : ''}" data-f="${f.id}">${['highest', 'lowest'].map(x => `<option ${x === cur ? 'selected' : ''}>${x}</option>`).join('')}</select>`
+      : `<textarea class="ginp ${d[f.id] != null ? 'on' : ''}" data-f="${f.id}" rows="${f.id === 'rules' ? 6 : 1}">${esc(cur)}</textarea>`;
+    return `<tr><th title="${esc(f.help)}">${esc(f.label)}</th><td>${input}${lv.by ? `<span class="src" style="--tone:var(--${lv.by.stage === 'proposed' ? 'prop' : 'plan'})">${esc(STAGE_WORD[lv.by.stage])}: ${esc(lv.by.title)}</span>` : ''}<span class="muted small">${esc(f.help)}</span></td></tr>`; }).join('')}</tbody></table>
+    <div class="row" style="margin-top:8px"><button class="btn" id="gStop">Stop editing</button></div>` + draftBar();
+  return h;
+}
+function wireGame(c, v) {
+  const b = $('#body'), key = GAME + c.asset;
+  const ge = $('#gEdit'); if (ge) ge.onclick = () => { S.gedit = true; renderGame(); };
+  const gs = $('#gStop'); if (gs) gs.onclick = () => { S.gedit = false; renderGame(); };
+  b.querySelectorAll('.ginp').forEach(inp => { const f = inp.dataset.f;
+    inp.addEventListener(inp.tagName === 'SELECT' ? 'change' : 'input', () => {
+      const base = gameLayer(v, c.asset, f).val, val = inp.value.trim(); S.draft[key] = S.draft[key] || {};
+      if (val === String(base).trim()) delete S.draft[key][f]; else S.draft[key][f] = val;
+      if (!Object.keys(S.draft[key]).length) delete S.draft[key];
+      inp.classList.toggle('on', !!(S.draft[key] && f in S.draft[key])); save(); refreshBar(); }); });
+  wire(v);
+}
+function peerTable(list, me) {
+  let h = `<table class="peers"><thead><tr><th>Game</th><th>Vessel</th><th>The pitch</th><th>Ability it teaches</th><th>Press loop</th><th>Players · teams</th><th>Scoring</th></tr></thead><tbody>`;
+  for (const x of list) { const ax = abilityFor(x);
+    h += `<tr class="${x === me ? 'me' : ''}"><td><button data-game="${esc(x.asset)}">${esc(x.name)}</button></td><td>${esc(x.hulls.join(', ') || 'any')}</td><td>${esc(x.short)}</td><td>${ax ? esc(ax.row.ability) : '<span class="muted">—</span>'}</td><td>${esc(ax ? (ax.row.arch || '').replace('_', '-') : '')}</td><td>${esc(rng(x.players))} · ${esc(rng(x.teams))}</td><td>${x.golf ? 'Lowest wins' : 'Highest'}</td></tr>`; }
+  return h + `</tbody></table>`;
+}
+function groupOf(c) { return c.where === 'Arcade' ? (c.party ? 'Party' : c.elements[0]) : c.where === 'Arena' ? 'Arena' : 'Not listed'; }
+function renderCompare() {
+  renderFleet();
+  const want = S.compare, all = Object.values(D.games || {});
+  const groups = ['Time', 'Charge', 'Mass', 'Space', 'Party', 'Arena', 'Not listed'].filter(g => (want === 'all' || g === want) && all.some(c => groupOf(c) === g));
+  let h = `<div class="row" style="margin-bottom:8px">${['Time', 'Charge', 'Mass', 'Space', 'Party', 'Arena'].map(g => `<button class="btn" data-cmp="${g}" ${g === want ? 'style="border-color:var(--sel)"' : ''}>${g}</button>`).join('')}<button class="btn" data-cmp="all">All</button></div>
+    <h1>${want === 'all' ? 'Every game' : esc(want) + ' games'}</h1><p class="lede">Side by side: which vessel each one is for, its pitch, and the ability it teaches. Open one for its rules and what sets it apart.</p>`;
+  for (const g of groups) { const list = all.filter(c => groupOf(c) === g).sort((a, b) => a.name.localeCompare(b.name)); h += `<h2>${esc(g)} · ${list.length}</h2>` + peerTable(list, null); }
+  $('#body').innerHTML = h; $('#body').scrollTop = 0;
+  $('#body').querySelectorAll('[data-game]').forEach(b => b.onclick = () => openGame(b.dataset.game));
+  $('#body').querySelectorAll('[data-cmp]').forEach(b => b.onclick = () => openCompare(b.dataset.cmp));
+}
+function openCompare(g) { S.compare = g; S.game = null; S.nav = 'games'; history.replaceState(null, '', '#games/' + encodeURIComponent(g)); renderCompare(); }
+function openGame(a) { if (!D.games || !D.games[a]) return; const ow = ownerOf(D.games[a]); if (ow && ow !== S.v) { S.v = ow; load(); } if (S.game !== a) S.gedit = !!(S.draft[GAME + a]); S.game = a; S.compare = null; history.replaceState(null, '', '#game/' + encodeURIComponent(a)); renderGame(); }
 function draftCount() { return Object.values(S.draft).reduce((a, o) => a + Object.keys(o).length, 0); }
 function render() {
+  if (S.game) { renderGame(); return; }
+  if (S.compare) { renderCompare(); return; }
   renderFleet();
   const v = S.v, F = D.fleet[v], els = ELS.filter(e => F.now[e]);
   let h = `<h1>${esc(F.label)}</h1><p class="lede">${F.lean ? esc(F.lean[0].toUpperCase() + F.lean.slice(1)) + '. ' : ''}Its ability matrix on the <b>${{now: 'Current', plan: 'Planned', prop: 'Proposed'}[S.layer]}</b> layer.
@@ -168,7 +330,7 @@ function render() {
     Edit it to propose a rework; an editor can plan or enact it, which sends the prompts that rebuild the vessel.</p>
     <div class="legend"><span><i style="background:var(--prop)"></i>proposed</span><span><i style="background:var(--plan)"></i>planned or enacted</span><span><i style="background:var(--cta)"></i>your edit</span></div>
     <div class="row" style="margin-bottom:10px">${S.edit ? `<button class="btn" id="stopEdit">Stop editing</button>` : `<button class="btn cta" id="startEdit">Edit the matrix</button>`}</div>
-    <table class="matrix"><thead><tr><th></th>${els.map(e => `<th style="--el:${EL_COLOR[e]}">${esc(e)}</th>`).join('')}</tr></thead><tbody>`;
+    <table class="matrix"><thead><tr><th></th>${els.map(e => `<th style="--el:${EL_COLOR[e]}">${esc(e)}</th>`).join('')}</tr></thead><tbody>` + iconRows(F, els);
   for (const f of FIELDS) {
     h += `<tr><th title="${esc(f.help)}">${esc(f.label)}</th>`;
     for (const e of els) {
@@ -185,26 +347,57 @@ function render() {
     }
     h += '</tr>';
   }
-  h += `<tr><th>Its games</th>${els.map(e => `<td data-el="${e}" class="muted small">${esc((F.now[e].games || []).join(', ')) || '—'}</td>`).join('')}</tr></tbody></table>`;
-  if (S.edit) {
-    const n = draftCount(), canEdit = !!(N.me && N.me.canEdit), on = !!N.db;
-    h += `<div id="draftBar"><b>${n ? n + ' change' + (n > 1 ? 's' : '') : 'No changes yet'}</b> <span class="muted small">kept on this device until you send them</span>
-      <input class="t" id="dTitle" maxlength="80" placeholder="Name the rework (e.g. Bastion instead of Turret Stance)" value="${esc(S.title)}">
-      <textarea class="t" id="dWhy" rows="2" maxlength="2000" placeholder="Why: what the vessel lacks today, what the change gives the player">${esc(S.why)}</textarea>
-      <div class="row"><button class="btn" data-send="rework" ${n && on ? '' : 'disabled'}>Propose</button>
-      ${canEdit ? `<button class="btn" data-send="plan" ${n && on ? '' : 'disabled'}>Plan it</button><button class="btn cta" data-send="develop" ${n && on ? '' : 'disabled'}>Enact: start the rework</button>` : ''}
-      <button class="btn" id="copyDraft" ${n ? '' : 'disabled'}>Copy the prompts</button><button class="btn warn" id="clearDraft" ${n ? '' : 'disabled'}>Discard</button></div>
-      <p class="muted small" style="margin:8px 0 0">${on ? (canEdit ? 'Propose adds it to the Proposed layer. Plan decides it. Enact decides it and opens the build order: the steward writes it into the model and starts a draft build PR; Copy the prompts starts it now in your own session.' : 'Propose adds it to the Proposed layer; the model’s owner plans or enacts it.') : 'The map’s board is not reachable here (signed out or a saved copy), so you can only copy the prompts.'}</p></div>`;
-  }
+  h += `<tr><th title="The arcade games that teach this ability. Open one for its rules and what sets it apart.">Its games</th>${els.map(e => `<td data-el="${e}">${(F.now[e].games || []).map(gameChip).join('') || '<span class="muted">—</span>'}</td>`).join('')}</tr></tbody></table>`;
+  if (S.edit) h += draftBar();
+  h += assetsHTML(v, F);
   h += `<h2>Reworks</h2>`;
   const rs = reworksOf(v).sort((a, b) => ['building', 'planned', 'proposed', 'done', 'dropped'].indexOf(a.stage) - ['building', 'planned', 'proposed', 'done', 'dropped'].indexOf(b.stage));
   h += rs.length ? rs.map(r => reworkCard(v, r)).join('') : `<p class="muted">No reworks yet. Edit the matrix to propose one.</p>`;
   $('#body').innerHTML = h;
   wire(v);
 }
+// The icons and names the Hangar and the HUD show (hud_icons.py, the ability maps) and the Fleet Codex's entry, beside
+// the workbench's own: where they disagree, the cell says so. An icon opens its asset card on the atlas, where it is
+// inspected where it is used and changed (propose, plan, enact).
+const ASSET_URL = id => 'index.html#assets/' + encodeURIComponent(id);
+let ICONS = null; fetch('icons.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { ICONS = j; if (S.v && !S.edit) render(); });
+function iconImg(path, size) { const k = 'icons/' + String(path || '').replace(/^Assets\//, ''); return path ? `<img class="ic" src="${esc((ICONS && ICONS[k]) || (ICONS ? k : ''))}" width="${size}" height="${size}" alt="" title="${esc(path)}">` : ''; }
+function iconCell(row) {
+  const ic = row && row.icon; if (!ic) return '<span class="locked">LOCKED: no icon</span>';
+  const paths = ic.sprite ? [ic.sprite] : ic.parts || []; if (!paths.length) return '<span class="locked">LOCKED: no icon</span>';
+  const main = paths[0];
+  return `<a class="plate" href="${ASSET_URL('asset:' + main)}" title="Inspect and change this icon on the atlas">${paths.slice(0, 6).map(x => iconImg(x, paths.length > 1 ? 36 : 56)).join('')}</a>${ic.upgraded ? `<span class="muted"> L5 </span><a class="plate" href="${ASSET_URL('asset:' + ic.upgraded)}">${iconImg(ic.upgraded, 28)}</a>` : ''}
+    <div class="ia"><a href="${ASSET_URL('asset:' + main)}">Fix or improve</a></div>`;
+}
+function iconRows(F, els) {
+  const drift = e => ((F.now[e] || {}).drift || []);
+  let h = `<tr><th title="The icon the HUD and the Hangar show for this element (the HUD prefab's ability row). Click one to inspect it where it is used, and to propose, plan or enact a change.">Icon</th>${els.map(e => `<td data-el="${e}" class="iconcell">${iconCell(F.now[e])}</td>`).join('')}</tr>`;
+  h += `<tr><th title="What the Hangar (the ability map) and the Fleet Codex call it. They read the shipped assets; the workbench reads the loop model.">Hangar · Codex</th>${els.map(e => { const r = F.now[e] || {}, d = drift(e);
+    return `<td data-el="${e}">${esc(r.hangar || '—')}${r.codexName === r.hangar && r.hangar ? ' <span class="ok" title="The Codex agrees">✓</span>' : ''}${d.length ? `<ul class="drift">${d.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</td>`; }).join('')}</tr>`;
+  return h;
+}
+function assetsHTML(v, F) {
+  const om = F.now.Omni, n = Object.values(F.now).reduce((a, r) => a + ((r.drift || []).length), 0);
+  let h = `<h2>What it is made of</h2><p class="muted">${n ? `<b>${n} thing${n > 1 ? 's' : ''} disagree</b> between the workbench, the Hangar and the Codex, or look wrong (above). ` : 'The workbench, the Hangar and the Codex agree. '}Every asset opens on the atlas, where you see where it is used and can propose, plan and enact a change to it.</p><div class="row">`;
+  h += Object.entries(F.assets || {}).map(([k, path]) => `<a class="btn" href="${ASSET_URL('asset:' + path)}">${esc(k)} ↗</a>`).join('');
+  h += `<a class="btn cta" href="${ASSET_URL('kit:' + v)}">All of the ${esc(F.label)}'s assets ↗</a></div>`;
+  if (om && om.icon) h += `<p>Omni crystal icon: ${iconCell(om)}${(om.drift || []).length ? `<ul class="drift">${om.drift.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</p>`;
+  return h;
+}
+function draftBar() {
+  const n = draftCount(), canEdit = !!(N.me && N.me.canEdit), on = !!N.db;
+  return `<div id="draftBar"><b>${n ? n + ' change' + (n > 1 ? 's' : '') : 'No changes yet'}</b> <span class="muted small">kept on this device until you send them</span>
+      <input class="t" id="dTitle" maxlength="80" placeholder="Name the rework (e.g. Bastion instead of Turret Stance)" value="${esc(S.title)}">
+      <textarea class="t" id="dWhy" rows="2" maxlength="2000" placeholder="Why: what the vessel or game lacks today, what the change gives the player">${esc(S.why)}</textarea>
+      <div class="row"><button class="btn" data-send="rework" ${n && on ? '' : 'disabled'}>Propose</button>
+      ${canEdit ? `<button class="btn" data-send="plan" ${n && on ? '' : 'disabled'}>Plan it</button><button class="btn cta" data-send="develop" ${n && on ? '' : 'disabled'}>Enact: start the rework</button>` : ''}
+      <button class="btn" id="copyDraft" ${n ? '' : 'disabled'}>Copy the prompts</button><button class="btn warn" id="clearDraft" ${n ? '' : 'disabled'}>Discard</button></div>
+      <p class="muted small" style="margin:8px 0 0">${on ? (canEdit ? 'Propose adds it to the Proposed layer. Plan decides it. Enact decides it and opens the build order: the steward writes it into the model and starts a draft build PR; Copy the prompts starts it now in your own session.' : 'Propose adds it to the Proposed layer; the model’s owner plans or enacts it.') : 'The atlas database is not reachable here (signed out or a saved copy), so you can only copy the prompts.'}</p></div>`;
+}
 function reworkCard(v, r) {
   const canEdit = !!(N.me && N.me.canEdit), P = prompts(v, r), open = ['proposed', 'planned', 'building'].includes(r.stage);
-  const chg = ELS.filter(e => r.changes[e]).flatMap(e => Object.entries(r.changes[e]).map(([f, val]) => `<li><b>${esc(e)} · ${esc(FLABEL[f] || f)}</b>: ${esc(val)}</li>`)).join('');
+  const chg = ELS.filter(e => r.changes[e]).flatMap(e => Object.entries(r.changes[e]).map(([f, val]) => `<li><b>${esc(e)} · ${esc(FLABEL[f] || f)}</b>: ${esc(val)}</li>`)).join('')
+    + gameKeys(r.changes).flatMap(k => Object.entries(r.changes[k]).map(([f, val]) => `<li><b>${esc((cardNow(k.slice(GAME.length)).name) || k.slice(GAME.length))} · ${esc(GLABEL[f] || f)}</b>: ${esc(val)}</li>`)).join('');
   const where = r.src === 'map' ? (r.applied ? (r.applied.pr ? `in ${esc(r.applied.pr)}` : esc(r.applied.msg)) : 'goes into the model on the next steward run') : `in the model · ${esc(r.at || '')}`;
   let acts = '';
   if (open && N.db) {
@@ -225,9 +418,10 @@ function reworkCard(v, r) {
 function draftRework() { return {id: 'rw-' + S.v.toLowerCase() + '-draft', title: S.title || 'Draft rework', stage: 'proposed', why: S.why, by: (N.me && N.me.name) || 'you', changes: S.draft}; }
 function wire(v) {
   const b = $('#body'), byId = id => reworksOf(v).find(r => r.id === id);
+  b.querySelectorAll('[data-game]').forEach(x => x.onclick = () => openGame(x.dataset.game));
   const se = $('#startEdit'); if (se) se.onclick = () => { S.edit = true; render(); };
   const st = $('#stopEdit'); if (st) st.onclick = () => { S.edit = false; render(); };
-  b.querySelectorAll('.matrix textarea, .matrix select').forEach(inp => {
+  b.querySelectorAll('.matrix textarea:not(.ginp), .matrix select:not(.ginp)').forEach(inp => {
     const e = inp.dataset.e, f = inp.dataset.f;
     const h = () => {
       const base = layerValue(v, e, f, 'prop').val, val = inp.value.trim();
@@ -257,54 +451,55 @@ function refreshBar() { // keep focus in the cell: only the bar's count and butt
 function key() { return 'vessel-workbench/' + S.v; }
 function save() { try { localStorage.setItem(key(), JSON.stringify({draft: S.draft, title: S.title, why: S.why})); } catch (e) {} }
 function load() { try { const o = JSON.parse(localStorage.getItem(key()) || 'null'); S.draft = (o && o.draft) || {}; S.title = (o && o.title) || ''; S.why = (o && o.why) || ''; } catch (e) { S.draft = {}; } }
-function go(v) { if (!D.fleet[v]) return; S.v = v; load(); S.edit = draftCount() > 0; history.replaceState(null, '', '#' + v); render(); $('#body').scrollTop = 0; }
+function go(v) { if (!D.fleet[v]) return; S.v = v; S.game = null; S.compare = null; load(); S.edit = draftCount() > 0; history.replaceState(null, '', '#' + v); render(); $('#body').scrollTop = 0; }
 
-// ---------------------------------------------------------------- the map's board: requests (anyone), decisions (editors)
+// ---------------------------------------------------------------- the atlas database: requests (anyone), decisions (editors)
 function stamp() { return {by: (N.me && N.me.id) || null, at: new Date().toISOString()}; }
 function who(id) { if (!id) return 'Someone'; const p = N.names[id]; return (p && p.name) || (N.me && N.me.id === id ? (N.me.name || 'You') : (typeof id === 'string' && !/^[a-z]+_/.test(id) ? id : 'Someone')); }
 async function send(step) {
   if (!N.db || !draftCount()) return;
-  const s = stamp(), title = (S.title.trim() || ELS.filter(e => S.draft[e]).join(', ') + ' rework').slice(0, 80);
+  const s = stamp(), title = (S.title.trim() || ELS.filter(e => S.draft[e]).concat(gameKeys(S.draft).map(k => (cardNow(k.slice(GAME.length)).name) || k.slice(GAME.length))).join(', ') + ' rework').slice(0, 80);
   try {
     const ref = await N.db.collection('requests').add({step: 'rework', vessel: S.v, name: title, note: S.why.trim().slice(0, 2000), changes: S.draft, target: S.v, by: s.by, at: s.at});
     const id = mapId(S.v, ref.id);
     if (step === 'plan' || step === 'develop') await N.db.collection('decisions').add({step, target: id, name: title, note: '', by: s.by, at: new Date().toISOString()});
-    S.draft = {}; S.title = ''; S.why = ''; S.edit = false; save();
+    S.draft = {}; S.title = ''; S.why = ''; S.edit = false; S.gedit = false; save();
     toast(step === 'develop' ? 'Enacted. The steward opens the build order and a draft PR; copy the prompts to start now.' : step === 'plan' ? 'Planned.' : 'Proposed.');
-  } catch (e) { toast('The board refused it: ' + (e && e.message || e)); }
+  } catch (e) { toast('The atlas database refused it: ' + (e && e.message || e)); }
 }
 async function decide(step, r) {
   if (!N.db || !r) return;
   const s = stamp(); try { await N.db.collection('decisions').add({step, target: r.id, name: r.title, note: '', by: s.by, at: s.at}); toast(step === 'develop' ? 'Enacted. Copy the prompts to start it now.' : step === 'drop' ? 'Dropped.' : 'Planned.'); }
-  catch (e) { toast('The board refused it: ' + (e && e.message || e)); }
+  catch (e) { toast('The atlas database refused it: ' + (e && e.message || e)); }
 }
 async function ask(step, r) {
   if (!N.db || !r) return;
   const s = stamp(); try { await N.db.collection('requests').add({step, target: r.id, name: r.title, note: '', by: s.by, at: s.at}); toast('Asked. The model’s owner decides it.'); }
-  catch (e) { toast('The board refused it: ' + (e && e.message || e)); }
+  catch (e) { toast('The atlas database refused it: ' + (e && e.message || e)); }
 }
 function names() {
   const ids = new Set(); N.req.forEach(q => q.by && ids.add(q.by)); Object.values(N.dec).forEach(d => d.by && ids.add(d.by));
   const arr = [...ids].filter(id => !N.names[id]); if (!arr.length || !N.user) return;
   N.user.profiles(arr).then(ps => { let ch = false; arr.forEach(id => { const nm = ps[id] && ps[id].name; if (nm) { N.names[id] = {name: nm}; ch = true; } }); if (ch && !S.edit) render(); }).catch(() => {});
 }
-function changed() { if (S.edit) renderFleet(); else render(); names(); }
+function changed() { if (S.edit || S.gedit || S.compare) renderFleet(); else render(); names(); }
 function connect() {
   if (!window.claude || !window.claude.use) { $('#who').textContent = 'Saved copy: read and copy prompts only.'; return; }
-  const timer = setTimeout(() => { if (!N.db) $('#who').textContent = 'Board not connected here: open the map full page while signed in to claude.ai. You can still copy prompts.'; }, 10000);
+  const timer = setTimeout(() => { if (!N.db) $('#who').textContent = 'The atlas database is not connected here: open the atlas full page while signed in to claude.ai. You can still copy prompts.'; }, 10000);
   Promise.all([window.claude.use('db'), window.claude.use('user')]).then(([db, user]) => {
     clearTimeout(timer); N.db = db; N.user = user;
-    if (!db) { $('#who').textContent = 'Board not connected here: open the map full page while signed in to claude.ai. You can still copy prompts.'; return; }
-    $('#who').textContent = 'Connected to the map’s board.';
+    if (!db) { $('#who').textContent = 'The atlas database is not connected here: open the atlas full page while signed in to claude.ai. You can still copy prompts.'; return; }
+    $('#who').textContent = 'Connected to the atlas database.';
     if (user) user.me().then(m => { N.me = m; $('#who').textContent = m && m.canEdit ? 'You can plan and enact.' : 'You can propose and ask.'; render(); }).catch(() => {});
     db.collection('requests').onSnapshot(snap => { N.req = snap.docs.map(d => { const b = d.data() || {}; return {id: d.id, step: String(b.step || ''), target: String(b.target || ''), vessel: String(b.vessel || ''), name: String(b.name || '').slice(0, 80), note: String(b.note || '').slice(0, 2000), changes: sanitize(b.changes), by: typeof b.by === 'string' ? b.by : null, at: String(b.at || '')}; }); changed(); }, () => {});
     db.collection('decisions').onSnapshot(snap => { N.dec = {}; snap.docs.forEach(d => { const b = d.data() || {}; N.dec[d.id] = {id: d.id, step: String(b.step || ''), target: String(b.target || ''), by: typeof b.by === 'string' ? b.by : null, at: String(b.at || '')}; }); changed(); }, () => {});
     db.collection('applied').onSnapshot(snap => { N.app = {}; snap.docs.forEach(d => { const b = d.data() || {}; N.app[d.id] = {ok: b.ok !== false, msg: String(b.msg || ''), pr: String(b.pr || '')}; }); changed(); }, () => {});
-  }).catch(() => { clearTimeout(timer); $('#who').textContent = 'Board not reachable: read and copy prompts only.'; });
+  }).catch(() => { clearTimeout(timer); $('#who').textContent = 'The atlas database is not reachable: read and copy prompts only.'; });
 }
 function sanitize(c) { // shared data is untrusted: keep only known elements and fields, as strings
   const out = {}; if (!c || typeof c !== 'object') return out;
   for (const e of ELS) { const o = c[e]; if (!o || typeof o !== 'object') continue; const k = {}; for (const f of FIELDS) if (typeof o[f.id] === 'string') k[f.id] = o[f.id].slice(0, 1000); if (Object.keys(k).length) out[e] = k; }
+  for (const e of Object.keys(c)) { if (!/^game:[A-Za-z0-9]{1,60}$/.test(e)) continue; const o = c[e]; if (!o || typeof o !== 'object') continue; const k = {}; for (const f of GFIELDS) if (typeof o[f.id] === 'string') k[f.id] = o[f.id].slice(0, 2000); if (Object.keys(k).length) out[e] = k; }
   return out;
 }
 
@@ -312,8 +507,15 @@ function sanitize(c) { // shared data is untrusted: keep only known elements and
 $('#pick').innerHTML = D.order.map(v => `<option value="${esc(v)}">${esc(D.fleet[v].label)}</option>`).join('');
 $('#pick').onchange = () => go($('#pick').value);
 document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { S.layer = b.dataset.l; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); });
-window.addEventListener('hashchange', () => { const v = decodeURIComponent(location.hash.slice(1)); if (v && v !== S.v) go(v); });
-go(D.fleet[decodeURIComponent(location.hash.slice(1))] ? decodeURIComponent(location.hash.slice(1)) : D.order[0]);
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h.startsWith('game/')) { const a = h.slice(5); if (D.games && D.games[a]) { if (!S.v) { const c = D.games[a]; S.v = D.fleet[c.hulls[0]] ? c.hulls[0] : D.order[0]; load(); } S.nav = 'games'; if (a !== S.game) openGame(a); return; } }
+  if (h.startsWith('games/')) { if (!S.v) { S.v = D.order[0]; load(); } openCompare(h.slice(6) || 'all'); return; }
+  if (D.fleet[h]) { if (h !== S.v || S.game || S.compare) go(h); return; }
+  if (!S.v) go(D.order[0]);
+}
+window.addEventListener('hashchange', route);
+route();
 connect();
 </script>
 </body>

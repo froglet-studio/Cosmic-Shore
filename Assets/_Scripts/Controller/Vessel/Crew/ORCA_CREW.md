@@ -151,6 +151,14 @@ second person (a rider) while someone else flies.
 | Fast gun · Mass (port boom) | **Fast gun**, and its pen | The Brittle Star's rounds: a real `Gun` firing the Sparrow's projectile from its own pool (`OrcaFastGun` on the prefab). | **30 rounds/s** while held (the Brittle Star's gun fires 90; the lab uses 30). Rounds fly at 135 u/s plus the hull's velocity for 4.5 s, slowing as they go (387 u range), and grow ×3 in flight. The round's own impact container damages prisms and scores bullet hits; our own domain's prisms are spared (`spareOwnDomain`). It **overheats after 6 s** of fire and is locked out for 5 s (`OrcaFastGun`); the heat is the Mass icon's veil. Up to 10 rounds a second also **lay prisms like a pen** (below). |
 | Bomb · Charge (starboard boom) | **Bomb**, one at a time | The Grizzly's trigger bomb: a real `Gun` firing `GrizzlyBomb.prefab` from its own pool (`OrcaBombGun`), cruising (`Projectile.Cruises`), with `GrizzlyBombVisual.Arm`. | 90 u/s plus the hull's velocity. **No cooldown, one bomb at a time** (round 6): a Fire press throws it and the next press bursts it, so the gunner must burst a bomb to throw another. It also bursts on a rival hull (`VesselStruck`, frozen there) or a hostile prism, and at a 10 s safety. The blast is `AOEGrizzlyExplosion.prefab`, radius **50 u** at rest × Space; its own vessel effect takes a rival's petals. **It never knocks our own hull about**: the Grizzly's self-launch is `GrizzlyTriggerBombExecutor.LaunchSelf`, which the Orca never calls, and the blast spares its owner (`AffectSelfOverride` off). |
 
+**The missile's burst (world-look round R3, 2026-12-09).** The body and motor used to go out in one frame at the
+burst. Now the body breaks into six prism-cut plates of its seat's element (the sniper's Space darts, the fast gun's
+Mass triangles, the bomb's Charge pentagons, the omni crystal's plates, as the crystal capture's shards are) thrown on
+along its course and gone in 0.32 s, before the warhead's blast is full (`blastSeconds` 0.5). One burst per seat is made
+once and replayed (`missileBursts`, written by `Tools/Build/look_kit/wire_orca_grizzly.py` from
+`look_kit/specs/orca_missile_burst.json`); the plates draw the seat's trail material. The plume tube is now the shared
+`FacetedWake` (unchanged in look), which the Grizzly bomb's braided comet also draws. NOT EDITOR-VERIFIED.
+
 ### The pen (round 6)
 
 The fast gun "shoots prisms like a Sparrow does when stopped, but less, and with a clean precision of calligraphy". The

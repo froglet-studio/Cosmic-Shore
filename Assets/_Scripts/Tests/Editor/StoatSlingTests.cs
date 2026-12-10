@@ -102,26 +102,28 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void Prefab_BindsEachTriggerToItsOrbit_XToTheHold_AndNothingToB()
+        public void Prefab_BindsRTToTheHole_XToTheHold_AndNothingOfTheSlingToLTOrB()
         {
             string text = Read(Prefab);
             string block = Regex.Match(text, @"  _gamepadActionOverrides:\n(?:.*\n)*?(?=  _onButtonPressed:)").Value;
             Assert.IsNotEmpty(block, "gamepad override block");
-            // 2026-11-02: the field dipole and the B mode switch were removed from the kit; each trigger is its orbit alone.
-            StringAssert.Contains("  - InputEvent: 2\n    ShipActions:\n    - {fileID: 11400000, guid: 5c382e0def5b45d7b1230d75e8be082b, type: 2}\n" +
-                                  "  - InputEvent: 1\n", block, "LT → the left orbit alone");
+            // Yash, 2026-12-10 (Docs/Stoat/CONTROLS_PLAN.md): ONE trigger. RT places the hole at the reticle; LT carries
+            // nothing of the sling (the neck latch binds it, Docs/Stoat/CHARGE_PLAN.md).
             StringAssert.Contains("  - InputEvent: 1\n    ShipActions:\n    - {fileID: 11400000, guid: 012d65baf31c49c496d38975eba8c0be, type: 2}\n" +
-                                  "  - InputEvent: 6\n", block, "RT → the right orbit alone");
+                                  "  - InputEvent: 6\n", block, "RT → the hole alone");
             StringAssert.Contains("  - InputEvent: 6\n    ShipActions:\n    - {fileID: 11400000, guid: 9b50ea11259b4b1aa750eea7f1d7f781, type: 2}\n", block, "X → StoatHoldAction");
+            StringAssert.DoesNotContain("guid: 5c382e0def5b45d7b1230d75e8be082b", text, "StoatSlingLeftAction is bound again: the sling has one trigger");
             foreach (var guid in new[] { "9eacf723b796418caecfe237336b9985", "62ce60a32bef4c70b42fd1f7cd9896ff", "f05e7ded817a4670bb78832c9c879566" })
                 StringAssert.DoesNotContain($"guid: {guid}, type: 2}}\n", block, $"{guid} (a dipole or the mode switch) is still bound");
             StringAssert.DoesNotContain("  - InputEvent: 7\n", block, "B is bound");
-            // On a phone the same three (the owner, 2026-10-21: "the stoat should join the mobile fleet"; STOAT.md "On a phone").
+            // On a phone the same entries (the owner, 2026-10-21: "the stoat should join the mobile fleet"; STOAT.md "On a phone").
             string touch = Regex.Match(text, @"  _touchActionOverrides:\n(?:.*\n)*?(?=  _gamepadActionOverrides:)").Value;
             Assert.AreEqual(block.Substring(block.IndexOf('\n') + 1), touch.Substring(touch.IndexOf('\n') + 1),
                 "the touch overrides carry exactly the gamepad's entries");
             // No DriftActionSO is bound, so the trigger analog the transformer still reads never drifts.
             StringAssert.DoesNotContain("guid: aa095c07c8cd0374698884d1a44dbdec", text, "the Squirrel's drift action must not ride the Stoat's triggers");
+            // One-thumb flight on the Stoat's own clock: its own transformer, not the scalar single-stick one.
+            StringAssert.Contains("  m_Script: {fileID: 11500000, guid: 56e62e87a26d4cdfa61577cc8346fdef, type: 3}\n", text, "StoatVesselTransformer");
         }
 
         [Test]
@@ -138,9 +140,10 @@ namespace CosmicShore.Tests
             StringAssert.Contains("  OnMiniGameTurnEnd: {fileID: 11400000, guid: 498a06d44bde9184f985c938c803b2a1, type: 2}\n", text);
             // Stage 6: the mode switch and the ripple.
             StringAssert.Contains("  - {fileID: 5137264980012345605}\n", registry, "mode executor registered");
-            StringAssert.Contains("  - {fileID: 5137264980012345606}\n", registry, "ripple executor registered");
+            StringAssert.Contains("  - {fileID: 5137264980012345606}\n", registry, "the neck latch's executor registered (the retired ripple's slot, 2026-12-10)");
             StringAssert.Contains("  config: {fileID: 11400000, guid: f05e7ded817a4670bb78832c9c879566, type: 2}\n", text, "the mode executor's config");
-            StringAssert.Contains("  config: {fileID: 11400000, guid: da077e9619f845c388ad5b7baf8da948, type: 2}\n", text, "the ripple executor's config");
+            StringAssert.Contains("  config: {fileID: 11400000, guid: c3b3cbe7f99e4823a2ffde27b3f5926e, type: 2}\n", text, "the latch executor's config");
+            StringAssert.DoesNotContain("guid: 1712753ee2d34c6294526e3c58d4b197", text, "the retired StoatRippleExecutor is back on the prefab");
             // The field dipole's executor was deleted on 2026-11-21: nothing on the prefab names it.
             StringAssert.DoesNotContain("guid: 6eee000b02734120a5138fb645997915", text, "StoatDipoleExecutor is back on the prefab");
             StringAssert.DoesNotContain("5137264980012345603", text, "the dipole executor's component is still referenced");
@@ -176,16 +179,17 @@ namespace CosmicShore.Tests
             string Entry(int element) => Regex.Match(text, $@"  - Element: {element}\n(?:    .*\n)*?    UpgradeDescription: .*\n").Value;
             string charge = Entry(1), mass = Entry(2), space = Entry(3), time = Entry(4);
             StringAssert.StartsWith("  - Element: 3\n    AbilityLabel: Catch Orbit\n", space);
-            StringAssert.Contains("    Input: 2\n", space, "the swing is on the triggers (LT; RT mirrors)");
+            StringAssert.Contains("    Input: 1\n", space, "the hole is on RT (one trigger since 2026-12-10)");
             StringAssert.Contains("    UpgradeLabel: Accretion\n", space);
             StringAssert.StartsWith("  - Element: 4\n    AbilityLabel: Timed Slingshot\n", time);
             StringAssert.Contains("    Input: 0\n", time, "the warp is passive; X's hold sits outside the four abilities");
             StringAssert.Contains("    UpgradeLabel: Chain\n", time, "Time 5 is Chain (Yash, 2026-12-04); Foresight was deleted 2026-11-21");
-            StringAssert.StartsWith("  - Element: 1\n    AbilityLabel: Ripple\n", charge);
-            StringAssert.Contains("    UpgradeLabel: Siphon\n", charge);
+            StringAssert.StartsWith("  - Element: 1\n    AbilityLabel: Neck Bite\n", charge, "Charge is the neck latch (2026-12-10)");
+            StringAssert.Contains("    Input: 2\n", charge, "the latch is on LT");
+            StringAssert.Contains("    UpgradeLabel: Big Game\n", charge);
             StringAssert.StartsWith("  - Element: 2\n    AbilityLabel: Heavy Hole\n", mass, "Mass is the swing hole's weight (2026-12-04)");
             StringAssert.Contains("    Input: 0\n", mass, "passive: nothing on B since Mass mode was removed");
-            StringAssert.Contains("    UpgradeLabel: Armoured Wake\n", mass);
+            StringAssert.Contains("    UpgradeLabel: Neutron Star\n", mass, "Mass 5 is the super-shielded stone (Yash, 2026-12-10)");
             Assert.AreEqual(4, Regex.Matches(text, @"  - Element: \d\n").Count, "one entry per element");
             StringAssert.DoesNotContain("open design slot", text, "every ability is designed");
         }
@@ -231,7 +235,8 @@ namespace CosmicShore.Tests
         public void Asset_ShipsTheStudiosPace()
         {
             var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            StringAssert.Contains("  catchWarpShare: 1.15\n", text, "studio dpWarp");
+            // 0.8 since 2026-12-10 (Yash: "slow down ... vessel overall speed"); 1.15 before.
+            StringAssert.Contains("  catchWarpShare: 0.8\n", text, "the feel pass");
             StringAssert.Contains("  catchWarpFromPress: 1\n", text, "studio dpWarpHeld");
         }
 
@@ -289,14 +294,86 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void Mass_IsTheLaunchsPower_AndArmouredWakeShieldsIt()
+        public void Mass_IsTheLaunchsPower_AndArmouredWakeIsGone()
         {
             var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
             var power = Regex.Match(text, @"  launchPower:\n(?:    .*\n)+").Value;
             StringAssert.Contains("    Min: 1\n", power);
             StringAssert.Contains("    Max: 2.5\n", power);
             StringAssert.Contains("    element: 2\n", power, "Mass");
-            StringAssert.Contains("  massUpgradeShieldsLaunchTrail: 1\n", text);
+            // Armoured Wake (the trail shielded after a swing) was Mass 5 until 2026-12-10; Neutron Star replaced it.
+            StringAssert.DoesNotContain("massUpgradeShieldsLaunchTrail", text);
+            string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
+            StringAssert.DoesNotContain("ForceShielded", exec, "the Stoat no longer shields its trail");
+            StringAssert.DoesNotContain("_launchShieldUntil", exec);
+        }
+
+        // ------------------------------------------------------------------ the stone (Yash, 2026-12-10, Docs/Stoat/MASS_PLAN.md)
+
+        [Test]
+        public void Stone_IsLinearInMassPetals_AndClamped()
+        {
+            // Yash, 2026-12-10: "The shielded and super shielded prisms are growing way too big, reduce their max size to
+            // 70%". The growth per petal and the most were cut (0.5 -> 0.305, 8 -> 5.6); the stone at Mass 0 is unchanged.
+            const float zero = 1.5f, per = 0.305f, min = 1f, max = 5.6f;
+            Assert.AreEqual(1.5f, StoatSlingMath.StoneScale(0, zero, per, min, max), 1e-5f, "Mass 0: as it was");
+            Assert.AreEqual(3.025f, StoatSlingMath.StoneScale(5, zero, per, min, max), 1e-5f, "Mass 5: the least a Neutron Star is (4 before)");
+            Assert.AreEqual(4.55f, StoatSlingMath.StoneScale(10, zero, per, min, max), 1e-5f, "Mass 10");
+            Assert.AreEqual(0.7f * 6.5f, StoatSlingMath.StoneScale(10, zero, per, min, max), 1e-4f, "70% of the 6.5 it was at Mass 10");
+            Assert.AreEqual(5.6f, StoatSlingMath.StoneScale(15, zero, per, min, max), 1e-5f, "an overcharged Mass stops at the most");
+            Assert.AreEqual(0.7f * 8f, StoatSlingMath.StoneScale(15, zero, per, min, max), 1e-4f, "70% of the 8 the most was");
+            Assert.AreEqual(1f, StoatSlingMath.StoneScale(0, 0.2f, per, min, max), 1e-5f, "never under the least");
+            Assert.AreEqual(1.5f, StoatSlingMath.StoneScale(-3, zero, per, min, max), 1e-5f, "no negative petals");
+            // Each petal adds the same.
+            for (int petals = 0; petals < 10; petals++)
+                Assert.AreEqual(per, StoatSlingMath.StoneScale(petals + 1, zero, per, min, max) - StoatSlingMath.StoneScale(petals, zero, per, min, max), 1e-5f);
+        }
+
+        [Test]
+        public void Stone_OnlyAHoleThatFedLeavesOne()
+        {
+            Assert.IsFalse(StoatSlingMath.LeavesStone(0, 3), "an empty swing leaves no litter");
+            Assert.IsFalse(StoatSlingMath.LeavesStone(2, 3));
+            Assert.IsTrue(StoatSlingMath.LeavesStone(3, 3), "at the least");
+            Assert.IsTrue(StoatSlingMath.LeavesStone(40, 3));
+            Assert.IsFalse(StoatSlingMath.LeavesStone(0, 0), "a least of 0 still needs one swallowed prism");
+            Assert.IsTrue(StoatSlingMath.LeavesStone(1, 0));
+        }
+
+        [Test]
+        public void Stone_IsSuperShieldedOnlyAtMassFive_WithTheSwitchOn()
+        {
+            Assert.AreEqual(SeedWallActionSO.ShieldMode.Shield, StoatSlingConfigSO.StoneShield(true, false), "below Mass 5");
+            Assert.AreEqual(SeedWallActionSO.ShieldMode.Shield, StoatSlingConfigSO.StoneShield(false, true), "the switch off");
+            Assert.AreEqual(SeedWallActionSO.ShieldMode.SuperShield, StoatSlingConfigSO.StoneShield(true, true), "Neutron Star");
+            string config = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Data Containers/StoatSlingConfigSO.cs");
+            StringAssert.Contains("return StoneShield(massUpgradeSuperStone, abilities && abilities.IsUpgradeActive(Element.Mass));", config,
+                "the replicated unlock bit, so every peer lays the same tier");
+        }
+
+        [Test]
+        public void Stone_ShipsYashsNumbers_AndIsLaidWhenTheFadeEnds_NeverOnADrop()
+        {
+            string asset = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
+            foreach (var row in new[] { "feedOwnDomain: 0\n", "stoneEnabled: 1\n", "stoneMinSwallowed: 3\n", "stoneScaleAtZero: 1.5\n",
+                         "stoneScalePerPetal: 0.305\n", "stoneScaleMin: 1\n", "stoneScaleMax: 5.6\n", "stoneLifetime: 0\n",
+                         "massUpgradeSuperStone: 1\n" })
+                StringAssert.Contains("  " + row, asset);
+            string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
+            StringAssert.Contains("Until = Time.time + HoleFadeSeconds,", exec, "the stone waits for the hole's fade");
+            StringAssert.Contains("if (!config.StoneEnabled || !StoatSlingMath.LeavesStone(fading.Swallowed, config.StoneMinSwallowed)) return;", exec);
+            StringAssert.Contains("StoatSlingMath.StoneScale(config.MassPetals(_status), config.StoneScaleAtZero, config.StoneScalePerPetal,", exec,
+                "the Stoat's own Mass petals, the replicated count");
+            StringAssert.Contains("StoatStone.Lay(_status, fading.Pos, fading.Rot, scale, config.StoneShield(_status));", exec);
+            StringAssert.Contains("// A hole dropped this way leaves no stone, and neither does one still fading.\n            _fading.Clear();", exec,
+                "a vessel swap or a reset leaves nothing");
+            string stone = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/StoatStone.cs");
+            StringAssert.Contains("ownDomain = status.Domain,", stone, "the stone is the Stoat's own");
+            StringAssert.Contains("prism.AdmitTargetScale(scale);", stone, "its size survives the trail's scale clamp");
+            StringAssert.Contains("prism.ActivateShield();", stone);
+            StringAssert.Contains("prism.ActivateSuperShield();", stone);
+            // The Mass card's gauge is the feed toward the next petal.
+            StringAssert.Contains("view.SetMode(sling ? sling.FeedProgress01 : 0f);", Read("Assets/_Scripts/UI/Controller/StoatHUDController.cs"));
         }
 
         // ------------------------------------------------------------------ Mass and Time 5 (Yash, 2026-12-04: "Use the proposals")
@@ -390,6 +467,42 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void Feed_PaysOneLevelPerTenRivalPrisms_AndCarriesTheRest()
+        {
+            int banked = 0;
+            Assert.AreEqual(0, StoatSlingMath.FeedLevels(ref banked, 7, 10), "seven swallowed: nothing yet");
+            Assert.AreEqual(7, banked);
+            Assert.AreEqual(1, StoatSlingMath.FeedLevels(ref banked, 6, 10), "the next hole carries the seven: 13 is one level");
+            Assert.AreEqual(3, banked, "three carried to the next level");
+            Assert.AreEqual(3, StoatSlingMath.FeedLevels(ref banked, 34, 10), "a hole in a crowd: 37 is three levels");
+            Assert.AreEqual(7, banked);
+            Assert.AreEqual(0, StoatSlingMath.FeedLevels(ref banked, -5, 10), "a negative count pays nothing");
+            Assert.AreEqual(7, banked);
+            Assert.AreEqual(0, StoatSlingMath.FeedLevels(ref banked, 50, 0), "0 per level is off");
+            Assert.AreEqual(0, banked, "off banks nothing");
+        }
+
+        [Test]
+        public void Feed_PaysMassAtTen_CountsRivalsOnly_AndGrantsOnTheSimulatingMachine()
+        {
+            string asset = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
+            StringAssert.Contains("  prismsPerFeedLevel: 10\n", asset);
+            StringAssert.Contains("  feedElement: 2\n", asset, "Mass");
+            string field = Read("Assets/_Scripts/Controller/Environment/BlackHole/BlackHoleGravityField.cs");
+            StringAssert.Contains("  feedOwnDomain: 0\n", asset, "only rival and neutral prisms feed (Yash, 2026-12-10)");
+            StringAssert.Contains("bool rival = hole != null && p.Domain != hole.OwnerDomain;", field,
+                "read before a steal recolours the prism");
+            Assert.AreEqual(3, field.Split(new[] { "hole.RivalCapturedCount++;" }, System.StringSplitOptions.None).Length - 1,
+                "every capture path (vanish, throat, consume) counts a rival's prism");
+            string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
+            StringAssert.Contains("hole.OwnerDomain = _status.Domain;", exec, "your own trail pays nothing");
+            StringAssert.Contains("if (!MantaStingActionExecutor.IsSimAuthority(_status) || VesselSilence.IsSilenced(_status)) return;", exec,
+                "only the machine that owns the levels grants, and a silenced Stoat takes nothing");
+            StringAssert.Contains("resources.GrantPetals(config.FeedElement, levels);", exec);
+            StringAssert.Contains("StepFeed();", exec);
+        }
+
+        [Test]
         public void SecondPush_NeverPassesTheCap()
         {
             Assert.AreEqual(50f, StoatSlingMath.CappedKick(50f, 160f, 1.6f), 1e-4f, "under the cap: all of it");
@@ -415,14 +528,14 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void Map_OmniIsFulmen_AndTheHudSpaceCardIsTheOrbit()
+        public void Map_OmniIsTheLookout_AndTheHudSpaceCardIsTheOrbit()
         {
             string map = Read(Map);
-            StringAssert.Contains("  omniAbilityLabel: Fulmen\n", map);
+            StringAssert.Contains("  omniAbilityLabel: Lookout\n", map);
             StringAssert.DoesNotContain("a launch's kick", map, "an apostrophe in a single-quoted YAML string must be doubled");
             string hud = Read("Assets/_Prefabs/UI Elements/VesselHUD/StoatHUDVariant.prefab");
             StringAssert.DoesNotContain("guid: 586d56db81bb568c940094830cd59abb", hud, "the Space card no longer shows the field dipole");
-            StringAssert.Contains("  omniAbilityLabel: Fulmen\n", map);
+            StringAssert.Contains("  omniAbilityLabel: Lookout\n", map);
         }
 
         [Test]
@@ -505,9 +618,11 @@ namespace CosmicShore.Tests
             Assert.AreEqual(97.5f, StoatSlingMath.SwingTriggerDegrees(0.5f, 15f, 180f), 1e-4f, "half way: the middle");
             Assert.AreEqual(180f, StoatSlingMath.SwingTriggerDegrees(1f, 15f, 180f), 1e-4f, "all the way: the full turn");
             Assert.AreEqual(180f, StoatSlingMath.SwingTriggerDegrees(3f, 15f, 180f), 1e-4f, "past full is full");
-            // The stick no longer picks it: the executor reads the triggers' live squeeze, nothing of the stick.
+            // The stick no longer picks it: the executor reads the one trigger's squeeze for both holes (a hole not held
+            // turns placedSqueeze), nothing of the stick.
             string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
-            StringAssert.Contains("StoatSlingMath.SwingTriggers(ref _swing[0].Pull, ref _swing[1].Pull, _holds[0].Now, _holds[1].Now,", exec);
+            StringAssert.Contains("StoatSlingMath.SwingTriggers(ref _swing[0].Pull, ref _swing[1].Pull, squeeze, squeeze,", exec);
+            StringAssert.Contains("  placedSqueeze: 0.3\n", Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset"));
             StringAssert.DoesNotContain("XSum", exec, "the stick picks no angle");
         }
 
@@ -570,7 +685,7 @@ namespace CosmicShore.Tests
         public void SlingConfig_ShipsTheSwing()
         {
             var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            foreach (var row in new[] { "swingAhead: 120\n", "swingSide: 60\n", "swingHorizon: 0.8\n", "swingReach: 100\n",
+            foreach (var row in new[] { "swingHorizon: 0.8\n", "swingReach: 100\n",
                          // Yash, 2026-12-03: "the black hole need to be the epicenter" and "180° turn": the swing starts
                          // level with the hole and circles it; a full squeeze turns you round. 2026-12-04, "I don't want super
                          // fast movement ... gradual slurping": wider and slower (75 u aside turns ~145 deg/s under a 180 cap),
@@ -580,7 +695,6 @@ namespace CosmicShore.Tests
                          // Swimming strokes (Yash, 2026-12-04): mirrored beside you, a little forward; Both pull ships
                          // since 2026-12-05 (the rule he picked on the lone-turn page).
                          "swimRule: 1\n", "swimLeanDegrees: 20\n", "swimMirrorReachShare: 0.9\n",
-                         "pairTriggerMargin: 0.2\n",
                          "swingSeconds: 4\n", "aiSwingFaceDegrees: 8\n",
                          // ONE slingshot (Yash, 2026-11-19): the swing's own speed-up; no second push at the exit.
                          "swingKickShare: 0\n" })
@@ -900,16 +1014,15 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void LoneTurnPairedWarp_TheSecondTriggerInsideTheWindowMakesThePair()
+        public void ThePair_IsASecondHolePlacedOnTheOtherSideOfTheNose()
         {
-            Assert.IsTrue(StoatSlingMath.PairPress(true, true, true, 0.05f, 0.1f), "inside the window, the first still held");
-            Assert.IsTrue(StoatSlingMath.PairPress(true, true, true, 0f, 0.1f), "both in one frame (the AI's pair)");
-            Assert.IsTrue(StoatSlingMath.PairPress(true, true, true, 0.1f, 0.1f), "on the window's edge");
-            Assert.IsFalse(StoatSlingMath.PairPress(true, true, true, 0.11f, 0.1f), "too late: a lone hole or a stroke");
-            Assert.IsFalse(StoatSlingMath.PairPress(true, true, false, 0.05f, 0.1f), "the first trigger already let go");
-            Assert.IsFalse(StoatSlingMath.PairPress(true, false, true, 0.05f, 0.1f), "the other hole is a stroke or a pair already");
-            Assert.IsFalse(StoatSlingMath.PairPress(false, true, true, 0.05f, 0.1f), "no other hole");
-            Assert.IsFalse(StoatSlingMath.PairPress(true, true, true, 0f, 0f), "a 0 window makes no pair");
+            // Yash, 2026-12-10 (CONTROLS_PLAN Q3): the straight warp stays, made by placing a second hole on the other side
+            // while the first is alive; no new button, no timing window. Offsets are in the hull's frame (x right, y up).
+            Assert.IsTrue(StoatSlingMath.OppositeSides(new Vector3(-20f, 0f, 100f), new Vector3(30f, 0f, 80f)), "left and right");
+            Assert.IsTrue(StoatSlingMath.OppositeSides(new Vector3(0f, 25f, 100f), new Vector3(0f, -25f, 100f)), "above and below");
+            Assert.IsFalse(StoatSlingMath.OppositeSides(new Vector3(20f, 0f, 100f), new Vector3(60f, 10f, 40f)), "the same side");
+            Assert.IsFalse(StoatSlingMath.OppositeSides(new Vector3(20f, 0f, 100f), new Vector3(0f, 30f, 100f)), "a right angle is no pair");
+            Assert.IsFalse(StoatSlingMath.OppositeSides(Vector3.forward * 100f, new Vector3(30f, 0f, 80f)), "a hole on the nose has no side");
         }
 
         [Test]
@@ -929,18 +1042,27 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void LoneTurnPairedWarp_ShipsYashsNumbers_AndTheExecutorUsesThem()
+        public void PlacedHole_ShipsYashsNumbers_AndTheExecutorUsesThem()
         {
             var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            // Set on the lone-turn page (Yash, 2026-12-05): the lone hole 100 ahead, 20 aside; the pair inside 0.1 s.
-            foreach (var row in new[] { "loneAhead: 100\n", "loneSide: 20\n", "pairWindowSeconds: 0.1\n",
+            // The reticle's plane (Yash, 2026-12-10): 100 ahead, out to 60 aside, at rest on the nose line (aimMinSide 20
+            // is the autopilot's least now), the stick's position its place; the spawn rate is still Charge's.
+            foreach (var row in new[] { "aimAhead: 85\n", "aimSideMax: 35\n", "aimMinSide: 20\n", "aimScalesWithReach: 1\n",
+                         "aimEaseSeconds: 0.12\n", "aimReturnSeconds: 0.15\n", "aimDeadZone: 0.2\n", "aimCurve: 1.5\n", "aimBendFullTilt: 1\n", "aimFrame: 0\n", "placedSqueeze: 0.3\n", "touchPlacesOnLift: 1\n",
+                         "aiAimSharpDegrees: 0\n",
                          "swingLayCooldown:\n    Enabled: 1\n    Value: 0.3\n    Min: 0.3\n    Max: 0.1\n    element: 1\n" })
                 StringAssert.Contains("  " + row, text);
+            // The two-trigger rows are gone: no fixed place, no pair window, no release delay.
+            foreach (var gone in new[] { "swingAhead:", "swingSide:", "loneAhead:", "loneSide:", "pairWindowSeconds:", "pairTriggerMargin:",
+                         "swingReleaseSeconds:", "aiWarpPressesPair:" })
+                StringAssert.DoesNotContain("  " + gone, text, $"the retired row {gone} is back");
             StringAssert.Contains("  pairMergeSeconds: 0.4\n", Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSwingReticleConfig.asset"));
             string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
-            StringAssert.Contains("config.LoneAhead, config.LoneSide)", exec, "a lone press lays the close, diagonal hole");
-            StringAssert.Contains("if (pair) RelayAsPair(1 - i, hull);", exec, "the pair moves the lone hole, no collapse");
+            StringAssert.Contains("var at = StoatSlingMath.AimWorld(hull.position, hull.rotation, _aimLocal);", exec, "a press lays the hole at the reticle");
+            StringAssert.Contains("StoatSlingMath.OppositeSides(_aimLocal, StoatSlingMath.AimLocal(hull.position, hull.rotation, other.Pos));", exec,
+                "the pair is a second hole across the nose from a live one");
             StringAssert.Contains("StoatSlingMath.LayReady(Time.time - _lastLayAt, config.LayCooldownSeconds(_status))", exec);
+            StringAssert.Contains("handler.NetStoatDipoleSink.Value = now;", exec, "the owner publishes the aim; every peer lays the same hole");
         }
 
         [Test]
@@ -1000,13 +1122,14 @@ namespace CosmicShore.Tests
         public void AimHelp_ShipsYashsNumbers_EverySpeedIs20PercentSlower_AndThePathfinderUsesThem()
         {
             var text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            foreach (var row in new[] { "flickTurnMax: 2\n", "flickTravelRate: 5\n", "flickEaseSeconds: 0.15\n", "swingSteerGain: 2\n" })
+            foreach (var row in new[] { "flickTurnMax: 1.5\n", "flickTravelRate: 5\n", "flickEaseSeconds: 0.15\n", "swingSteerGain: 1.25\n" })
                 StringAssert.Contains("  " + row, text);
             // Yash, 2026-12-05: "reduce the overall speed of the vessel by 20%". The warp, the pair and the kicks are all
             // multiples of the engine's speed, and the swing turns at v / d, so the one cruise carries every speed with it.
             var prefab = Read(Prefab);
-            StringAssert.Contains("  DefaultThrottleScaler: 48\n", prefab, "60 x 0.8");
-            StringAssert.Contains("  cruiseSpeed: 48\n", prefab, "the lope reads the same at the new cruise");
+            // ...and slower again on 2026-12-10 (Yash, after flying the aimed hole: "slow down ... vessel overall speed"): 48 -> 42.
+            StringAssert.Contains("  DefaultThrottleScaler: 42\n", prefab, "60 x 0.8, then the feel pass");
+            StringAssert.Contains("  cruiseSpeed: 42\n", prefab, "the lope reads the same at the new cruise");
             string path = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatPathfinderExecutor.cs");
             StringAssert.Contains("StoatSlingMath.SteerScale(_boost, sc.SteerSteadiness, sc.SteerFloor) * AimGain(sc) : 1f;", path,
                 "a person's thumb only, folded into the one turn writer");
@@ -1219,33 +1342,34 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void AHole_LivesWhileItsTriggerIsHeld_AndCollapsesALittleAfterTheRelease()
+        public void AHole_LivesItsFullTime_HeldOrNot_AndNeverCollapsesMidSwing()
         {
-            Assert.IsFalse(StoatSlingMath.HoleCollapses(true, 0f, 0.35f, 2f, 4f, false), "held: it stays");
-            Assert.IsFalse(StoatSlingMath.HoleCollapses(false, 0.2f, 0.35f, 1f, 4f, false), "let go, inside the delay");
-            Assert.IsTrue(StoatSlingMath.HoleCollapses(false, 0.35f, 0.35f, 1f, 4f, false), "let go, the delay over");
-            Assert.IsTrue(StoatSlingMath.HoleCollapses(true, 0f, 0.35f, 4f, 4f, false), "held past swingSeconds: it goes anyway");
-            Assert.IsFalse(StoatSlingMath.HoleCollapses(false, 5f, 0.35f, 9f, 4f, true), "swinging you: it stays until it lets you go");
+            // Yash, 2026-12-10 (CONTROLS_PLAN Q6): a placed hole lives its full swingSeconds whether or not RT is held.
+            Assert.IsFalse(StoatSlingMath.HoleCollapses(0f, 4f, false), "just placed");
+            Assert.IsFalse(StoatSlingMath.HoleCollapses(3.99f, 4f, false), "a tapped hole is still there at 3.99 s");
+            Assert.IsTrue(StoatSlingMath.HoleCollapses(4f, 4f, false), "its time is up");
+            Assert.IsFalse(StoatSlingMath.HoleCollapses(9f, 4f, true), "swinging you: it stays until it lets you go");
+            // Flown past without a swing it lives on (to eat prisms) but is no longer a hole ahead.
+            Assert.IsTrue(StoatSlingMath.HolePassed(Vector3.forward, new Vector3(0f, 0f, -120f), 100f, false));
+            Assert.IsFalse(StoatSlingMath.HolePassed(Vector3.forward, new Vector3(0f, 0f, -80f), 100f, false), "still inside its reach");
+            Assert.IsFalse(StoatSlingMath.HolePassed(Vector3.forward, new Vector3(20f, 0f, 120f), 100f, false), "ahead");
+            Assert.IsFalse(StoatSlingMath.HolePassed(Vector3.forward, new Vector3(0f, 0f, -120f), 100f, true), "swinging you");
         }
 
         [Test]
         public void OneHolePerTrigger_BothCanBeUp_NothingSnaps()
         {
             string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
-            StringAssert.Contains("readonly SwingHoleState[] _swing = new SwingHoleState[2];", exec, "a hole per trigger");
-            StringAssert.Contains("if (_swing[i].Up) EndSwing(side, flung: false);", exec, "a press replaces only its own side's hole");
+            StringAssert.Contains("readonly SwingHoleState[] _swing = new SwingHoleState[2];", exec, "two holes at most");
+            StringAssert.Contains("if (_swing[i].Up) EndSwing(i, flung: false);", exec, "a third press replaces the older hole only");
             StringAssert.DoesNotContain("One per Stoat", exec);
-            // A hole is laid from the hull where it is when that trigger is pressed: ahead on its side, or as a stroke's mirror
-            // of the other hole (SwimmingStrokes_* below).
-            StringAssert.Contains("StoatSlingMath.SwingHole(hull.position, hull.forward, hull.right, side == Side.Right, config.SwingAhead, config.SwingSide)", exec);
-            // The AI's presses and releases go through the replicated path, both sides'.
-            StringAssert.Contains("handler.PerformShipControllerActionsReplicated(other);", exec);
+            // The AI's presses and releases go through the replicated path, as a person's do.
+            StringAssert.Contains("handler.PerformShipControllerActionsReplicated(ie);", exec);
+            StringAssert.Contains("handler.StopShipControllerActionsReplicated(ie);", exec);
             string text = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            foreach (var row in new[] { "swingReleaseSeconds: 0.35\n", "pairSpeedBonus: 0.25\n", "pairFlingShare: 0.3\n",
+            foreach (var row in new[] { "pairSpeedBonus: 0.25\n", "pairFlingShare: 0.3\n",
                          // "from an approximate middle position should always slingshot straight".
-                         "pairStraighten: 0.9\n", "pairFullBalance: 0.5\n", "pairPresenceReach: 2\n",
-                         // The trained AI rows pressed one side for the warp; the pair is a switch, off until it is measured.
-                         "aiWarpPressesPair: 0\n" })
+                         "pairStraighten: 0.9\n", "pairFullBalance: 0.5\n", "pairPresenceReach: 2\n" })
                 StringAssert.Contains("  " + row, text);
             // The pass's forward push is paid on the flight clock, by its one writer.
             string path = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatPathfinderExecutor.cs");
@@ -1293,7 +1417,7 @@ namespace CosmicShore.Tests
             // Yash, 2026-11-21: "make sure all AI uses our latest slingshot mechanics, and delete all other old pathfinding and
             // other mechanics". The executor has one press, the swing, and one autopilot, the swing's; no switch picks another.
             string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
-            StringAssert.Contains("LaySwing(side);", exec);
+            StringAssert.Contains("void LaySwing(float squeeze)", exec);
             StringAssert.Contains("void AutopilotSwing()", exec);
             foreach (var gone in new[] { "Trampoline", "StoatSkim", "Skimshell", "CatchPair", "SpawnPair", "SpawnCrystalPair", "AimedExit",
                                          "StepOrbit", "UsesSwing", "UsesSkim", "UsesTrampoline", "StoatDipoleExecutor" })

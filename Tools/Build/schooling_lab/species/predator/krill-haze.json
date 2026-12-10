@@ -1,0 +1,68 @@
+{
+  "name": "Krill Haze",
+  "n": 260,
+  "genome": {
+    "r_sep": 0.4260010716480309,
+    "r_ali": 2.4640048289167518,
+    "r_coh": 7.422881016892531,
+    "w_sep": 1.830518826911983,
+    "w_ali": 0.820536194782963,
+    "w_coh": 1.3241030819395554,
+    "v_min": 0.1315752857303617,
+    "v_max": 1.6418497917648756,
+    "turn": 0.9178739796925922,
+    "blind": 0.0,
+    "level": 0.5159999760697491,
+    "mill": 0.10289013982671347,
+    "pulse_amp": 0.0,
+    "pulse_hz": 0.06048685345318404,
+    "pulse_sync": 0.07289194013982372,
+    "noise": 0.39341438415389296,
+    "home": 0.4669709627444269,
+    "leader_frac": 0.0,
+    "leader_w": 0.2067853512872158,
+    "pred_w": 1.0756491040807763,
+    "pred_r": 2.3343193540603644,
+    "split": 0.012379389289887077,
+    "vert_osc": 0.14806904274216223
+  },
+  "target": {
+    "polar": 0.1,
+    "nnd": 0.5,
+    "speed_cv": 0.5,
+    "flatness": 0.25,
+    "groups": 1
+  },
+  "achieved": {
+    "polar": 0.1006859560151557,
+    "mill": 0.11644364575595897,
+    "nnd": 0.44726839226822346,
+    "extent": 1.22588437345178,
+    "flatness": 0.1187941750501908,
+    "speed_cv": 0.47384048397699163,
+    "groups": 1.375
+  },
+  "score": -0.2653827420919176,
+  "style": {
+    "bg": [
+      20,
+      8,
+      6
+    ],
+    "body": [
+      255,
+      130,
+      90
+    ],
+    "accent": [
+      255,
+      220,
+      180
+    ],
+    "glyph": "dart",
+    "scale": 0.6,
+    "view": 0.9,
+    "orbit": 0.004
+  },
+  "notes": "Dense, jittery, unpolarised 3D cloud that barely reacts to hunters, only shivering at the edge; a feeding ground \u2014 scooping it fuels boost."
+}

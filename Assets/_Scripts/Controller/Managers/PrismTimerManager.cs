@@ -332,6 +332,10 @@ namespace CosmicShore.Gameplay
             });
         }
 
+        /// <summary>True while <paramref name="target"/> has a shield deactivation pending (a timed shield). O(1).</summary>
+        public bool HasShieldTimer(PrismStateManager target) =>
+            !ReferenceEquals(target, null) && shieldStamp.ContainsKey(target);
+
         /// <summary>
         /// Cancel all pending timers for the given PrismStateManager. O(1).
         /// Call this when the prism is destroyed or returned to pool.
