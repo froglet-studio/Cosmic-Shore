@@ -12,6 +12,13 @@ Same roster, one process: Garrett's tree 1.50 then 0.36 / 0.44 / 0.35; today 1.4
 the Sparrow's VC is the rays' shield shells, which its trail lever does not reach. Next: Caleb decides between a
 Sparrow lever (Sky Burst rays) and a REDESIGN flag. Report: `BROODRUSH_SPARROW_TRACE_2026-12-09.md`.
 
+## 2026-12-10: Broadside re-measured without the Thresher
+
+Table: [`BROADSIDE_REMEASURE_2026-12-10.md`](BROADSIDE_REMEASURE_2026-12-10.md). 45 matches, 4v4, rest start, the six
+card hulls plus Orca and Grizzly. 4 of 8 inside 0.9-1.1. Too strong: Brittle Star 1.22, Jacks 1.17. Too weak: Scarab
+0.83, Grizzly 0.72. Orca's November 1.33 is now 1.03. Nothing re-tuned. Next: the same run with the Thresher once
+Garrett's omni crystal change lands.
+
 ## 2026-12-10: Thresher Broadside reach rejected (Garrett's open call 8)
 
 - Caleb said no to raising the Thresher's `vesselHitRadius` (4 to 20-22) to seat it in Broadside: hits that far out
