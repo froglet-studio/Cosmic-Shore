@@ -429,6 +429,8 @@ namespace CosmicShore.Gameplay
                 Pull = new StoatSlingMath.SwingPull
                 {
                     Stroke = stroke, Straight = _status.AutoPilotEnabled ? 0f : AimStraight(),
+                    // A person's tilt asks its own turn, up to 180 at full tilt on a tap; an autopilot's trained turn is its own.
+                    TiltTurn = _status.AutoPilotEnabled ? 0f : config.TiltTurnShare,
                     Distance = (at - hull.position).magnitude,   // known from the press, so the straight ramp starts at 0
                 },
                 RivalSeen = FeedCount(hole),
@@ -980,6 +982,7 @@ namespace CosmicShore.Gameplay
                     Up = true,
                     Reach = config.SwingReach * Mathf.Max(1f, config.OrbitReach.EvaluateReplicated(_status)),
                     Straight = AimStraight(),
+                    TiltTurn = config.TiltTurnShare,
                 },
             }
             : new StoatSwingReticle.Hole

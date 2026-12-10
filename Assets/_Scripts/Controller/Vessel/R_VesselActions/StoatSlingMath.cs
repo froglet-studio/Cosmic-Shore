@@ -206,6 +206,22 @@ namespace CosmicShore.Gameplay
             Mathf.Lerp(minDegrees, maxDegrees, Mathf.Clamp01(squeeze01));
 
         /// <summary>
+        /// The angle one hole turns the hull, from its trigger and its aim (Yash, 2026-12-10: "we should be able to turn 180
+        /// degree just by using right thumbstick pushed to extreme left / right"). The bend is 1 − <paramref name="straight"/>
+        /// (<see cref="AimStraight"/>): 0 at rest, 1 at full tilt. The squeeze the turn reads is the trigger's
+        /// <paramref name="squeeze01"/> or <paramref name="tiltTurn"/> × the bend, whichever is more, so the stick alone
+        /// reaches the whole turn at full tilt (a TAP turned <c>placedSqueeze</c>, 64.5 degrees, before) and a held trigger
+        /// still asks more at part tilt. That angle (<see cref="SwingTriggerDegrees"/>) is then cut by the bend, so a rest
+        /// hole still turns 0 degrees. <paramref name="tiltTurn"/> 0 = the trigger alone, as before.
+        /// </summary>
+        public static float AimedTurnDegrees(float squeeze01, float straight, float tiltTurn, float minDegrees, float maxDegrees)
+        {
+            float bend = 1f - Mathf.Clamp01(straight);
+            float squeeze = Mathf.Max(Mathf.Clamp01(squeeze01), Mathf.Clamp01(tiltTurn) * bend);
+            return SwingTriggerDegrees(squeeze, minDegrees, maxDegrees) * bend;
+        }
+
+        /// <summary>
         /// The pair's lean from the two squeezes, −1..1 (Yash, 2026-12-03: "if one trigger is pressed more than other, then the
         /// space time bends in that direction, but also gets dampened by the other trigger's black hole"). Positive: hole A's
         /// trigger is the harder one. Inside <paramref name="margin"/> of each other the two count as even (0): "pressing both
@@ -230,8 +246,8 @@ namespace CosmicShore.Gameplay
         public static void SwingTriggers(ref SwingPull a, ref SwingPull b, float squeezeA, float squeezeB, float minDegrees,
             float maxDegrees, float margin)
         {
-            a.AloneDegrees = SwingTriggerDegrees(squeezeA, minDegrees, maxDegrees) * (1f - Mathf.Clamp01(a.Straight));
-            b.AloneDegrees = SwingTriggerDegrees(squeezeB, minDegrees, maxDegrees) * (1f - Mathf.Clamp01(b.Straight));
+            a.AloneDegrees = AimedTurnDegrees(squeezeA, a.Straight, a.TiltTurn, minDegrees, maxDegrees);
+            b.AloneDegrees = AimedTurnDegrees(squeezeB, b.Straight, b.TiltTurn, minDegrees, maxDegrees);
             float lean = a.Up && b.Up ? PairLean(squeezeA, squeezeB, margin) : 0f;
             a.Dampen = Mathf.Max(0f, -lean);
             b.Dampen = Mathf.Max(0f, lean);
@@ -365,6 +381,11 @@ namespace CosmicShore.Gameplay
             /// 0 = the whole turn (every hole before the rest reticle, and an autopilot's), 1 = a hole placed with the
             /// right stick at rest, which turns the hull 0 degrees: it catches you as you pass and throws you straight on.</summary>
             public float Straight;
+            /// <summary>How much of the turn the aim's tilt asks on its own, whatever the trigger, 0..1
+            /// (<see cref="AimedTurnDegrees"/>; Yash, 2026-12-10: "we should be able to turn 180 degree just by using right
+            /// thumbstick pushed to extreme left / right"). 1 = full tilt turns <c>swingMaxDegrees</c> on a tap. 0 (unset) = the
+            /// trigger alone sets the turn, as before: an autopilot's holes, and every hole before this.</summary>
+            public float TiltTurn;
         }
 
         // The circle-hold a pull's step is scaled by: 1 when unset.
@@ -733,16 +754,21 @@ namespace CosmicShore.Gameplay
         /// across <paramref name="planeRight"/> / <paramref name="planeUp"/> (the camera's right and up in the hull's frame,
         /// so up on the stick is up on the screen) out to <paramref name="sideMax"/>. At rest (<paramref name="aim"/> zero)
         /// it is ON the nose line (Yash, 2026-12-10: "the ultimate flight path will go forward straight"): that hole turns
-        /// the hull 0 degrees (<see cref="AimStraight"/>), so it never catches head-on. Every distance ×
-        /// <paramref name="reach"/> (Space). Never behind the hull.
+        /// the hull 0 degrees (<see cref="AimStraight"/>), so it never catches head-on. The stick's direction is laid flat
+        /// on the plane across the nose and its push kept whole, so a camera that lags the hull's turn (its right then leans
+        /// along the nose) still puts full tilt <paramref name="sideMax"/> off the nose line: the bend is 1 and the whole
+        /// turn is there (Yash, 2026-12-10: 180 degrees from the stick alone). Every distance × <paramref name="reach"/>
+        /// (Space). Never behind the hull.
         /// </summary>
         public static Vector3 AimOffset(Vector2 aim, Vector3 planeRight, Vector3 planeUp, float ahead, float sideMax, float reach)
         {
             float k = Mathf.Max(0.01f, reach);
             var a = Vector2.ClampMagnitude(aim, 1f);
-            var p = new Vector3(0f, 0f, Mathf.Max(0f, ahead) * k) + (planeRight * a.x + planeUp * a.y) * (Mathf.Max(0f, sideMax) * k);
-            p.z = Mathf.Max(0f, p.z);
-            return p;
+            var across = planeRight * a.x + planeUp * a.y;
+            var flat = new Vector2(across.x, across.y);
+            var side = flat.sqrMagnitude > 1e-10f ? flat.normalized * a.magnitude : Vector2.zero;
+            float outward = Mathf.Max(0f, sideMax) * k;
+            return new Vector3(side.x * outward, side.y * outward, Mathf.Max(0f, ahead) * k);
         }
 
         /// <summary>

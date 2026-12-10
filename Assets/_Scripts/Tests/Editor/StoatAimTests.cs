@@ -92,27 +92,30 @@ namespace CosmicShore.Tests
                 last = here;
             }
 
-            // The bend a TAPPED hole gives at a raw stick tilt, degrees: the trigger's turn x how far off straight it was aimed.
-            float Bend(float raw, float deadZone, float power, float sideMax, float full, float squeeze)
+            // The bend a TAPPED hole gives at a raw stick tilt, degrees: the trigger's turn (or the tilt's own, tiltTurn) x
+            // how far off straight it was aimed (StoatSlingMath.AimedTurnDegrees).
+            float Bend(float raw, float deadZone, float power, float sideMax, float full, float squeeze, float tiltTurn = 0f)
             {
                 var offset = StoatSlingMath.AimOffset(StoatSlingMath.AimTarget(new Vector2(raw, 0f), deadZone, power), Vector3.right, Vector3.up,
                     Ahead, sideMax, 1f);
-                return StoatSlingMath.SwingTriggerDegrees(squeeze, 15f, 180f) * (1f - StoatSlingMath.AimStraight(offset, sideMax, 1f, full));
+                return StoatSlingMath.AimedTurnDegrees(squeeze, StoatSlingMath.AimStraight(offset, sideMax, 1f, full), tiltTurn, 15f, 180f);
             }
-            Assert.AreEqual(0f, Bend(0f, dead, curve, side, fullTilt, tap), 1e-4f, "hands off: straight on");
-            Assert.AreEqual(64.5f, Bend(1f, dead, curve, side, fullTilt, tap), 1e-3f, "full tilt, a tap");
+            Assert.AreEqual(0f, Bend(0f, dead, curve, side, fullTilt, tap, 1f), 1e-4f, "hands off: straight on");
+            Assert.AreEqual(64.5f, Bend(1f, dead, curve, side, fullTilt, tap), 1e-3f, "the trigger alone: full tilt, a tap (the feel pass)");
+            Assert.AreEqual(180f, Bend(1f, dead, curve, side, fullTilt, tap, 1f), 1e-3f, "the tilt's own turn: full tilt, a tap, 180 degrees");
             Assert.AreEqual(180f, Bend(1f, dead, curve, side, fullTilt, 1f), 1e-3f, "full tilt and the trigger all the way: still the full turn");
             // Before (dead zone 0.15, no curve, 60 u, the whole turn from half tilt, a tap 0.5): 0.3 of the stick was
-            // already 34 degrees, half of it 80, three quarters 97.5. Now 3, 15 and 37.
-            foreach (float raw in new[] { 0.3f, 0.5f, 0.75f })
+            // already 34 degrees, half of it 80. Now 3 and 15: the tilt's own turn is under a tap's there, so it adds nothing.
+            foreach (float raw in new[] { 0.3f, 0.5f })
             {
-                float before = Bend(raw, 0.15f, 1f, 60f, 0.5f, 0.5f), now = Bend(raw, dead, curve, side, fullTilt, tap);
+                float before = Bend(raw, 0.15f, 1f, 60f, 0.5f, 0.5f), now = Bend(raw, dead, curve, side, fullTilt, tap, 1f);
                 Assert.Less(now, before / 2f, $"stick {raw}: {now:F1} against {before:F1} degrees");
+                Assert.AreEqual(Bend(raw, dead, curve, side, fullTilt, tap), now, 1e-4f, $"stick {raw}: the small tilts are the feel pass's");
             }
-            Assert.Less(Bend(0.5f, dead, curve, side, fullTilt, tap), 16f, "half the stick is a gentle bend");
+            Assert.Less(Bend(0.5f, dead, curve, side, fullTilt, tap, 1f), 16f, "half the stick is a gentle bend");
 
             var asset = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            foreach (var row in new[] { "aimDeadZone: 0.2\n", "aimCurve: 1.5\n", "aimSideMax: 35\n", "aimAhead: 85\n", "aimBendFullTilt: 1\n", "placedSqueeze: 0.3\n" })
+            foreach (var row in new[] { "aimDeadZone: 0.2\n", "aimCurve: 1.5\n", "aimSideMax: 35\n", "aimAhead: 85\n", "aimBendFullTilt: 1\n", "tiltTurnShare: 1\n", "placedSqueeze: 0.3\n" })
                 StringAssert.Contains("  " + row, asset);
             // The pace: a laid hole flies the hull at x1.6 and a swing at x2.53 of a 42 u/s cruise (x1.86 and x3.13 of 48 before).
             StringAssert.Contains("  catchWarpShare: 0.8\n", asset);
@@ -300,6 +303,79 @@ namespace CosmicShore.Tests
             var none = default(StoatSlingMath.SwingPull);
             StoatSlingMath.SwingTriggers(ref old, ref none, 0.5f, 0.5f, 15f, 180f, 0f);
             Assert.AreEqual(97.5f, old.AloneDegrees, 1e-4f);
+        }
+
+        [Test]
+        public void FullTilt_TheStickAloneTurnsYou180_ATapIsEnough()
+        {
+            // Yash, 2026-12-10: "we should be able to turn 180 degree just by using right thumbstick pushed to extreme left /
+            // right". Before, the turn was the TRIGGER's (15..180 by its squeeze) cut by the tilt, so a tap at full tilt
+            // turned placedSqueeze 0.3 = 64.5 degrees and only RT held all the way in reached 180.
+            const float tap = 0.3f;
+            Assert.AreEqual(64.5f, StoatSlingMath.AimedTurnDegrees(tap, 0f, 0f, 15f, 180f), 1e-4f, "tiltTurn 0: the trigger alone, as before");
+            Assert.AreEqual(180f, StoatSlingMath.AimedTurnDegrees(tap, 0f, 1f, 15f, 180f), 1e-4f, "full tilt, a tap: 180");
+            Assert.AreEqual(180f, StoatSlingMath.AimedTurnDegrees(0f, 0f, 1f, 15f, 180f), 1e-4f, "whatever the trigger");
+            Assert.AreEqual(0f, StoatSlingMath.AimedTurnDegrees(1f, 1f, 1f, 15f, 180f), 1e-4f, "at rest: still straight on");
+            Assert.AreEqual(97.5f * 0.5f, StoatSlingMath.AimedTurnDegrees(tap, 0.5f, 1f, 15f, 180f), 1e-4f,
+                "half the bend: the tilt asks half the trigger's range, then is cut by half");
+            Assert.AreEqual(0.5f * StoatSlingMath.SwingTriggerDegrees(0.9f, 15f, 180f), StoatSlingMath.AimedTurnDegrees(0.9f, 0.5f, 1f, 15f, 180f), 1e-4f,
+                "a held trigger still asks more at part tilt");
+            float last = 0f;
+            for (float straight = 1f; straight >= 0f; straight -= 0.01f)
+            {
+                float turn = StoatSlingMath.AimedTurnDegrees(tap, straight, 1f, 15f, 180f);
+                Assert.GreaterOrEqual(turn, last - 1e-4f, "more tilt, never less turn");
+                last = turn;
+            }
+
+            // Flown: one hole at full tilt, the trigger tapped, nothing else. The hull comes out heading back the way it came.
+            foreach (float x in new[] { 1f, -1f })
+            {
+                var offset = Offset(new Vector2(x, 0f));
+                var pull = new StoatSlingMath.SwingPull
+                {
+                    Up = true, Reach = 70f, Straight = StoatSlingMath.AimStraight(offset, SideMax, 1f, 1f), TiltTurn = 1f,
+                };
+                var points = new Vector3[600];
+                StoatSlingMath.PredictSwing(Vector3.zero, Vector3.forward, Vector3.up, Vector3.zero, offset, pull, Vector3.zero,
+                    default, tap, tap, 60f, Rules, 0.02f, 10f, 0.6f, points, out var f);
+                Assert.GreaterOrEqual(f.ReleaseIndex, 0, $"stick {x}: the swing lets go");
+                Assert.AreEqual(180f, Vector3.Angle(Vector3.forward, f.ReleaseForward), 3f, $"stick {x}: turned round");
+                Assert.AreEqual(Mathf.Sign(x), Mathf.Sign(f.ReleasePosition.x), $"stick {x}: round the side it was pushed to");
+            }
+        }
+
+        [Test]
+        public void FullTilt_IsTheRim_EvenWhileTheCameraLagsTheTurn()
+        {
+            // The camera trails the hull's turn, so its right leans along the nose in the hull's frame. Full tilt must still
+            // put the hole sideMax off the nose line (the whole bend, so the whole turn), on the plane at the aim's depth.
+            foreach (float lag in new[] { 0f, 20f, 45f })
+            {
+                float c = Mathf.Cos(lag * Mathf.Deg2Rad), s = Mathf.Sin(lag * Mathf.Deg2Rad);
+                Vector3 camRight = new Vector3(c, 0f, -s), camUp = Vector3.up;
+                var p = StoatSlingMath.AimOffset(Vector2.right, camRight, camUp, Ahead, SideMax, 1f);
+                Assert.AreEqual(SideMax, p.x, 1e-3f, $"lag {lag}: full right is the rim");
+                Assert.AreEqual(Ahead, p.z, 1e-3f, $"lag {lag}: on the aim plane");
+                Assert.AreEqual(0f, StoatSlingMath.AimStraight(p, SideMax, 1f, 1f), 1e-5f, $"lag {lag}: the whole bend");
+                var half = StoatSlingMath.AimOffset(new Vector2(0.5f, 0f), camRight, camUp, Ahead, SideMax, 1f);
+                Assert.AreEqual(0.5f * SideMax, half.x, 1e-3f, $"lag {lag}: half tilt is half way out");
+            }
+        }
+
+        [Test]
+        public void TheTiltsOwnTurn_IsAPersonsOnly_TheAutopilotKeepsItsTrainedTurn()
+        {
+            var exec = Read(Exec);
+            StringAssert.Contains("TiltTurn = _status.AutoPilotEnabled ? 0f : config.TiltTurnShare,", exec, "a laid hole: a person's only");
+            StringAssert.Contains("TiltTurn = config.TiltTurnShare,", exec, "the ghost the reticle forecasts from");
+            // An autopilot's hole (Straight 0, TiltTurn 0) asks exactly what it asked before.
+            var ai = new StoatSlingMath.SwingPull { Up = true };
+            var none = default(StoatSlingMath.SwingPull);
+            StoatSlingMath.SwingTriggers(ref ai, ref none, 1f, 1f, 15f, 180f, 0f);
+            Assert.AreEqual(180f, ai.AloneDegrees, 1e-4f);
+            StoatSlingMath.SwingTriggers(ref ai, ref none, 0.4f, 0.4f, 15f, 180f, 0f);
+            Assert.AreEqual(StoatSlingMath.SwingTriggerDegrees(0.4f, 15f, 180f), ai.AloneDegrees, 1e-4f);
         }
 
         [Test]

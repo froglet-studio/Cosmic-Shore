@@ -473,6 +473,48 @@ Yash confirmed the artifact and said "all recommended, let's play it", with two 
       (`regatta_balance.py` reads `catchWarpShare` and the dipole's boost, neither changed) are unchanged.
     - A turning swing (106 u/s) is still faster than the straight pass (87). If the straight pass should feel
       stronger still, `straightPassBonus` is the number; 0.58 would match a swing.
+15. **Full tilt alone turns you round** (Yash, 2026-12-10: "we should be able to turn 180 degree just by using right
+    thumbstick pushed to extreme left / right"). What stopped it short, from the code:
+    - **The main cause: the angle was the trigger's, and the stick could only take from it.** A hole's turn was
+      `SwingTriggerDegrees(squeeze)` (15 to 180 by RT's squeeze) x (1 - `Straight`). The tilt only ever cut that
+      angle; it never asked one. A tapped RT counts as `placedSqueeze` 0.3, so full tilt and a tap turned 64.5 degrees
+      (66 in the forecast, with the ease), and only RT held all the way in reached 180.
+    - **A second cause: a camera that lags the turn.** The reticle is placed in the camera's right and up
+      (`aimFrame` Camera). While the camera trails the hull's turn its right leans along the nose, so full tilt put the
+      hole less than `aimSideMax` off the nose line (x cos of the lag) and the bend was under 1: with the fix below a
+      30 degree lag would still have cut a full-tilt tap to about 137 degrees.
+
+    The fix:
+    - **The tilt asks its own turn** (`StoatSlingMath.AimedTurnDegrees`). The squeeze a hole's turn reads is the
+      trigger's or `tiltTurnShare` x the bend, whichever is more, and that angle is cut by the bend as before. So at
+      full tilt a tap turns `swingMaxDegrees` (180); at rest a hole still turns 0; a held trigger still asks more at
+      part tilt. Each hole carries it (`SwingPull.TiltTurn`), so the swing, the forecast and the reticle's ghost read
+      the same rule.
+    - **Full tilt is always the rim** (`StoatSlingMath.AimOffset`): the stick's direction is laid flat on the plane
+      across the nose and its push kept whole, so the camera's lag no longer shortens the reach (the hole stays on the
+      plane `aimAhead` ahead, decision 8).
+
+    | Number (`StoatSlingConfig.asset`) | Was | Now | What it does |
+    |---|---|---|---|
+    | `tiltTurnShare` (new) | none (0) | 1 | how much of the turn the tilt asks on its own: 1 = full tilt turns 180 on a tap; 0 = the trigger alone, as before |
+
+    The turn a TAPPED hole gives, by raw right-stick tilt (forecast at the shipped numbers, 106 u/s in the swing):
+
+    | Raw tilt | Before | Now |
+    |---|---|---|
+    | 0 (rest) | 0 | 0 |
+    | 0.3 | 3 | 3 |
+    | 0.5 | 15 | 15 |
+    | 0.75 | 38 | 64 |
+    | 1 (full) | 66 | 179, about 82 u wide, ending about 105 u ahead of the press |
+
+    - Up to about 0.55 of the stick nothing changes (the tilt's own turn is under a tap's there), so the feel pass's
+      gentle small tilts stay. The last part of the throw now carries the U-turn.
+    - **The AI** is unchanged: its holes are laid with `TiltTurn` 0 (and `Straight` 0) and aimed by `AiAim`, which does
+      not go through `AimOffset`; it is let go when it faces its target, as before.
+    - The aim eases over `aimEaseSeconds` (0.12 s): a stick slammed to the side and RT tapped in the same instant lays
+      the hole a little short of the rim (92 % of the way out after 0.3 s), so a little under 180. Hold the stick a
+      moment, or lower `aimEaseSeconds`.
 
 ---
 

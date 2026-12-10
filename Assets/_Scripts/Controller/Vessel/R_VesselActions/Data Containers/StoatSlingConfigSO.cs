@@ -146,11 +146,19 @@ namespace CosmicShore.ScriptableObjects
                  "the stick's range (0.5 = half tilt, 30 u off the nose). 1 = the whole turn only at full tilt.")]
         [SerializeField, Range(0.05f, 1f)] float aimBendFullTilt = 0.5f;
 
+        [Tooltip("The stick alone turns you (Yash, 2026-12-10: \"we should be able to turn 180 degree just by using right " +
+                 "thumbstick pushed to extreme left / right\"). The turn reads the trigger's squeeze or this × the tilt, " +
+                 "whichever is more, so 1 = full tilt turns swingMaxDegrees (180) on a tap, and a held trigger still asks more " +
+                 "at part tilt. 0 = the trigger alone sets the turn (a tap at full tilt turns placedSqueeze, 64.5 degrees). " +
+                 "A person's holes only: an autopilot's keep their trained turn.")]
+        [SerializeField, Range(0f, 1f)] float tiltTurnShare = 1f;
+
         [Tooltip("Camera: up on the stick is up on the screen, even while the hull banks. Hull: the hull's own right and up.")]
         [SerializeField] StoatSlingMath.AimFrame aimFrame = StoatSlingMath.AimFrame.Camera;
 
         [Tooltip("The squeeze a hole turns you by once the trigger is let go before it catches (a TAP places it): 0.5 = half " +
-                 "way between swingMinDegrees and swingMaxDegrees. While the trigger is held the live squeeze sets the turn. " +
+                 "way between swingMinDegrees and swingMaxDegrees, or the tilt's own share (tiltTurnShare) if that is more. " +
+                 "While the trigger is held the live squeeze sets the turn. " +
                  "The reticle's forecast assumes this too until the trigger is touched.")]
         [SerializeField, Range(0f, 1f)] float placedSqueeze = 0.5f;
 
@@ -334,6 +342,7 @@ namespace CosmicShore.ScriptableObjects
         public float AimDeadZone => Mathf.Clamp(aimDeadZone, 0f, 0.6f);
         public float AimCurve => Mathf.Clamp(aimCurve, 1f, 3f);
         public float AimBendFullTilt => Mathf.Clamp(aimBendFullTilt, 0.05f, 1f);
+        public float TiltTurnShare => Mathf.Clamp01(tiltTurnShare);
         public StoatSlingMath.AimFrame AimFrame => aimFrame;
         public float PlacedSqueeze => Mathf.Clamp01(placedSqueeze);
         public bool TouchPlacesOnLift => touchPlacesOnLift;
