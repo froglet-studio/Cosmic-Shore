@@ -1,0 +1,117 @@
+menu
+hud off
+spawn vessel all 4
+autopilot on
+sec 8
+tq nearest 36 30 15
+wait 90
+timescale 0
+wait 10
+colorset nocturne
+wait 8
+still e014c-nocturne
+colorset photic
+wait 8
+still e014c-photic
+colorset dartfrog
+wait 8
+still e014c-dartfrog
+colorset nacre
+wait 8
+still e014c-nacre
+colorset blueringedoctopus
+wait 8
+still e014c-blueringedoctopus
+colorset neonnoir
+wait 8
+still e014c-neonnoir
+colorset ukiyoe
+wait 8
+still e014c-ukiyoe
+colorset dusk
+wait 8
+still e014c-dusk
+colorset contrast
+wait 8
+still e014c-contrast
+colorset lowvision
+wait 8
+still e014c-lowvision
+colorset reset
+wait 4
+still e014s-base
+sky _CellOverlayStrength 0
+wait 4
+still e014s-overlay0
+sky _CellOverlayStrength 0.04
+wait 4
+still e014s-overlay04
+sky reset
+sky _NebulaStrength 0.15
+sky _DustStrength 0.15
+sky _CellOverlayStrength 0.04
+wait 4
+still e014s-calm
+sky reset
+sky _DeepColor 0,0,0,1
+sky _AtmosphereStrength 0
+sky _CellOverlayStrength 0
+sky _NebulaStrength 0.2
+wait 4
+still e014s-void
+sky reset
+lens dof 36 2 70
+wait 6
+still e014l-dof
+lens off
+lens grade 0 25 15
+wait 4
+still e014l-grade
+lens off
+lens vignette 0.35
+wait 4
+still e014l-vignette
+lens off
+lens bloom 2
+wait 4
+still e014l-bloom
+lens off
+timescale 1
+tq nearest 75 30 25
+wait 120
+timescale 0
+wait 10
+colorset nocturne
+wait 8
+still e014w-nocturne
+colorset photic
+wait 8
+still e014w-photic
+colorset dartfrog
+wait 8
+still e014w-dartfrog
+colorset nacre
+wait 8
+still e014w-nacre
+colorset blueringedoctopus
+wait 8
+still e014w-blueringedoctopus
+colorset neonnoir
+wait 8
+still e014w-neonnoir
+colorset ukiyoe
+wait 8
+still e014w-ukiyoe
+colorset dusk
+wait 8
+still e014w-dusk
+colorset contrast
+wait 8
+still e014w-contrast
+colorset lowvision
+wait 8
+still e014w-lowvision
+colorset reset
+wait 4
+look reset
+menu
