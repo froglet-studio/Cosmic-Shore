@@ -10,7 +10,8 @@ namespace CosmicShore.Tests
     /// (<see cref="StoatOmniHuntMath"/>): the view's clock, the reticle, its ray, the pulled-back camera, what is on
     /// screen, the rings' least size and the long lunge's give-up time; plus the pick itself, which is the neck latch's
     /// score (<see cref="StoatLatchMath.Score"/>) along the reticle's ray. The numbers are the shipped config's (5 s,
-    /// 1.2 screen heights a second, a 4 degree cone, 1,500 u, 1,000 u back at 35 degrees).
+    /// 0.6 screen heights a second past a 0.2 dead zone on a square curve, a 4 degree cone, 1,500 u, 1,000 u back at
+    /// 35 degrees), and the calm aim of 2026-12-11: the dead zone, the curve, the eased speed and the aim help.
     /// </summary>
     public class StoatOmniHuntTests
     {
@@ -207,8 +208,118 @@ namespace CosmicShore.Tests
                 Assert.IsTrue(config.PrismUsesStoneScale);
                 Assert.IsTrue(config.AiBites);
                 Assert.AreEqual(Mathf.Cos(4f * Mathf.Deg2Rad), config.CosReticleCone, 1e-6f);
+                Assert.AreEqual(Speed, config.ReticleSpeed, 1e-6f, "calm aim (Yash, 2026-12-11): half the first build's speed");
+                Assert.AreEqual(DeadZone, config.AimDeadZone, 1e-6f);
+                Assert.AreEqual(Curve, config.AimCurve, 1e-6f);
+                Assert.AreEqual(0.08f, config.ReticleSmoothSeconds, 1e-6f);
+                Assert.IsTrue(config.AimAssist);
+                Assert.AreEqual(AssistRadius, config.AssistRadius, 1e-6f);
+                Assert.AreEqual(0.45f, config.AssistSlow, 1e-6f);
+                Assert.AreEqual(0.18f, config.AssistEaseSeconds, 1e-6f);
             }
             finally { Object.DestroyImmediate(config); }
+        }
+
+        const float Speed = 0.6f, DeadZone = 0.2f, Curve = 2f, AssistRadius = 0.09f;
+
+        [Test]
+        public void TheShippedAsset_CarriesTheCalmAimRows()
+        {
+            string asset = System.IO.File.ReadAllText("Assets/_SO_Assets/VesselActions/Stoat/StoatOmniHuntConfig.asset");
+            foreach (var row in new[] { "reticleSpeed: 0.6", "aimDeadZone: 0.2", "aimCurve: 2", "reticleSmoothSeconds: 0.08",
+                         "aimAssist: 1", "assistRadius: 0.09", "assistSlow: 0.45", "assistEaseSeconds: 0.18" })
+                StringAssert.Contains("  " + row, asset);
+        }
+
+        [Test]
+        public void TheStick_HasADeadZone_AndASmallTiltIsSlow()
+        {
+            Assert.AreEqual(Vector2.zero, StoatOmniHuntMath.ReticleVelocity(new Vector2(0.15f, 0.1f), DeadZone, Curve, Speed),
+                "a resting thumb or a drifting stick does not move the reticle");
+            Vector2 full = StoatOmniHuntMath.ReticleVelocity(Vector2.right, DeadZone, Curve, Speed);
+            Assert.AreEqual(Speed, full.x, 1e-6f, "a full push is the top speed");
+            Vector2 half = StoatOmniHuntMath.ReticleVelocity(new Vector2(0.5f, 0f), DeadZone, Curve, Speed);
+            Assert.AreEqual(Speed * 0.375f * 0.375f, half.x, 1e-6f, "half tilt is about a seventh of the top speed");
+            Assert.Less(half.x, 0.2f * 1.2f * 0.5f, "and far below what half tilt gave before (0.6 screen heights a second)");
+            Vector2 over = StoatOmniHuntMath.ReticleVelocity(new Vector2(1f, 1f), DeadZone, Curve, Speed);
+            Assert.AreEqual(Speed, over.magnitude, 1e-5f, "a diagonal push is no faster than a straight one");
+            Vector2 up = StoatOmniHuntMath.ReticleVelocity(new Vector2(0f, -0.6f), DeadZone, Curve, Speed);
+            Assert.AreEqual(0f, up.x, 1e-6f);
+            Assert.Less(up.y, 0f, "the stick's direction is kept");
+        }
+
+        [Test]
+        public void TheReticlesSpeed_EasesInAndOut_TheSameAtAnyFrameRate()
+        {
+            Vector2 wanted = new(Speed, 0f);
+            Vector2 one = StoatOmniHuntMath.SmoothVelocity(Vector2.zero, wanted, 0.1f, 0.08f);
+            Vector2 two = Vector2.zero;
+            for (int i = 0; i < 10; i++) two = StoatOmniHuntMath.SmoothVelocity(two, wanted, 0.01f, 0.08f);
+            Assert.AreEqual(one.x, two.x, 1e-4f, "one 100 ms frame is ten 10 ms frames");
+            Assert.Less(StoatOmniHuntMath.SmoothVelocity(Vector2.zero, wanted, 1f / 60f, 0.08f).x, 0.25f * Speed,
+                "the first frame of a push is a small share of it");
+            Vector2 v = wanted;
+            for (int i = 0; i < 30; i++) v = StoatOmniHuntMath.SmoothVelocity(v, Vector2.zero, 1f / 60f, 0.08f);
+            Assert.Less(v.x, 0.01f * Speed, "half a second after letting go it has stopped");
+            Assert.AreEqual(wanted, StoatOmniHuntMath.SmoothVelocity(Vector2.zero, wanted, 0.01f, 0f), "0 seconds follows the stick");
+            Vector2 r = StoatOmniHuntMath.MoveReticle(Vector2.zero, new Vector2(10f, 10f), 1f, Aspect, Margin);
+            Assert.AreEqual(0.5f * Aspect - Margin, r.x, 1e-5f, "held on the screen");
+            Assert.AreEqual(0.5f - Margin, r.y, 1e-5f);
+        }
+
+        [Test]
+        public void TheAimHelp_HoldsAtRestAndTowardThePrey_AndLetsGoAcrossOrAway()
+        {
+            Vector2 toPrey = new(0.05f, 0f);
+            Assert.AreEqual(1f, StoatOmniHuntMath.AssistHold(toPrey, Vector2.zero, AssistRadius), 1e-6f, "the stick at rest: whole");
+            Assert.AreEqual(1f, StoatOmniHuntMath.AssistHold(toPrey, new Vector2(0.3f, 0f), AssistRadius), 1e-6f, "pushed at the prey");
+            Assert.AreEqual(0f, StoatOmniHuntMath.AssistHold(toPrey, new Vector2(-0.3f, 0f), AssistRadius), 1e-6f, "pushed away: let go");
+            Assert.AreEqual(0f, StoatOmniHuntMath.AssistHold(toPrey, new Vector2(0f, 0.3f), AssistRadius), 1e-6f, "pushed across: let go");
+            Assert.AreEqual(0f, StoatOmniHuntMath.AssistHold(new Vector2(0.1f, 0f), Vector2.zero, AssistRadius), 1e-6f, "too far: no help");
+            Assert.AreEqual(0f, StoatOmniHuntMath.AssistHold(Vector2.zero, new Vector2(0.3f, 0f), AssistRadius), 1e-6f,
+                "on the prey and pushing: let go");
+            Assert.AreEqual(0f, StoatOmniHuntMath.AssistHold(toPrey, Vector2.zero, 0f), 1e-6f, "a radius of 0 is no help");
+        }
+
+        [Test]
+        public void TheAimHelp_SlowsTheReticleNearAPrey_ButNotOnceLetGo()
+        {
+            Assert.AreEqual(0.45f, StoatOmniHuntMath.AssistSpeedShare(0f, AssistRadius, 0.45f, 1f), 1e-6f, "on the prey");
+            Assert.AreEqual(1f, StoatOmniHuntMath.AssistSpeedShare(AssistRadius, AssistRadius, 0.45f, 1f), 1e-6f, "at the edge");
+            float mid = StoatOmniHuntMath.AssistSpeedShare(0.5f * AssistRadius, AssistRadius, 0.45f, 1f);
+            Assert.AreEqual(0.725f, mid, 1e-5f, "it rises evenly between");
+            Assert.AreEqual(1f, StoatOmniHuntMath.AssistSpeedShare(0f, AssistRadius, 0.45f, 0f), 1e-6f, "let go: the whole speed");
+        }
+
+        [Test]
+        public void TheAimHelp_SettlesTheReticleOntoThePrey_AndFollowsIt()
+        {
+            Vector2 prey = new(0.3f, 0.1f), r = prey - new Vector2(0.08f, 0f);
+            Vector2 first = StoatOmniHuntMath.AssistPull(r, prey, 1f, 1f / 60f, 0.18f);
+            Assert.Less((first - r).magnitude, 0.1f * 0.08f, "no jump on the first frame");
+            for (int i = 0; i < 60; i++) r = StoatOmniHuntMath.AssistPull(r, prey, 1f, 1f / 60f, 0.18f);
+            Assert.Less((r - prey).magnitude, 0.001f, "a second later it is on the prey");
+            for (int i = 0; i < 60; i++)
+            {
+                prey += new Vector2(0.05f, 0f) / 60f;   // the prey drifts across the screen
+                r = StoatOmniHuntMath.AssistPull(r, prey, 1f, 1f / 60f, 0.18f);
+            }
+            Assert.Less((r - prey).magnitude, 0.5f * 0.0667f, "and it stays inside the pick's cone as the prey moves");
+            Assert.AreEqual(r, StoatOmniHuntMath.AssistPull(r, prey + Vector2.one, 0f, 1f / 60f, 0.18f), "let go: no pull");
+        }
+
+        [Test]
+        public void APreysScreenPlace_IsWhereTheReticleWouldPointAtIt()
+        {
+            Quaternion look = Quaternion.Euler(20f, 40f, 0f);
+            Vector3 eye = new(10f, 20f, 30f);
+            Vector2 reticle = new(0.31f, -0.22f);
+            Vector3 point = eye + StoatOmniHuntMath.ReticleDirection(reticle, look, TanHalf) * 800f;
+            Assert.IsTrue(StoatOmniHuntMath.WorldToReticle(eye, look, TanHalf, point, out var back));
+            Assert.AreEqual(reticle.x, back.x, 1e-4f);
+            Assert.AreEqual(reticle.y, back.y, 1e-4f);
+            Assert.IsFalse(StoatOmniHuntMath.WorldToReticle(eye, look, TanHalf, eye - look * Vector3.forward * 10f, out _),
+                "behind the camera");
         }
 
         static bool Score(Vector3 eye, Vector3 aim, Vector3 hull, Vector3 prey, out float score) =>

@@ -31,6 +31,73 @@ namespace CosmicShore.Gameplay
             return ClampReticle(reticle + stick * (Mathf.Max(0f, speed) * Mathf.Max(0f, dt)), aspect, margin);
         }
 
+        /// <summary>
+        /// The reticle's velocity (screen heights a second) the pilot is asking for: nothing inside the stick's
+        /// <paramref name="deadZone"/>, then the push past it raised to <paramref name="curve"/> so a small tilt moves it
+        /// slowly, up to <paramref name="speed"/> at full tilt. The hole reticle's own dead zone and curve
+        /// (<see cref="StoatSlingMath.AimTarget"/>).
+        /// </summary>
+        public static Vector2 ReticleVelocity(Vector2 stick, float deadZone, float curve, float speed) =>
+            StoatSlingMath.AimTarget(Vector2.ClampMagnitude(stick, 1f), deadZone, curve) * Mathf.Max(0f, speed);
+
+        /// <summary>The reticle's velocity eased toward what the pilot asks for over about <paramref name="seconds"/>,
+        /// the same at any frame rate, so a twitch of the stick does not throw it. 0 seconds follows the stick at once.</summary>
+        public static Vector2 SmoothVelocity(Vector2 velocity, Vector2 wanted, float dt, float seconds) =>
+            StoatSlingMath.AimEase(velocity, wanted, dt, seconds);
+
+        /// <summary>The reticle after <paramref name="dt"/> at <paramref name="velocity"/>, held inside the screen.</summary>
+        public static Vector2 MoveReticle(Vector2 reticle, Vector2 velocity, float dt, float aspect, float margin) =>
+            ClampReticle(reticle + velocity * Mathf.Max(0f, dt), aspect, margin);
+
+        /// <summary>
+        /// Where a world <paramref name="point"/> is on the screen, in the reticle's units (screen heights from the
+        /// middle): the inverse of <see cref="ReticleDirection"/>. False behind the camera.
+        /// </summary>
+        public static bool WorldToReticle(Vector3 cameraPosition, Quaternion cameraRotation, float tanHalfFov, Vector3 point,
+            out Vector2 reticle)
+        {
+            Vector3 local = Quaternion.Inverse(cameraRotation) * (point - cameraPosition);
+            reticle = default;
+            if (local.z <= 0.01f) return false;
+            float k = 2f * Mathf.Max(1e-4f, tanHalfFov) * local.z;
+            reticle = new Vector2(local.x / k, local.y / k);
+            return true;
+        }
+
+        /// <summary>
+        /// How much the aim help holds the reticle to a prey at <paramref name="toPrey"/> (the prey's screen place less
+        /// the reticle's), 0 to 1. Nothing outside <paramref name="radius"/>. With the stick at rest it is whole. With
+        /// the stick pushed it is the share of the push that goes TOWARD the prey, so pushing across or away lets go.
+        /// </summary>
+        public static float AssistHold(Vector2 toPrey, Vector2 wanted, float radius)
+        {
+            float distance = toPrey.magnitude;
+            if (radius <= 0f || distance > radius) return 0f;
+            float push = wanted.magnitude;
+            if (push <= 1e-5f) return 1f;
+            if (distance <= 1e-5f) return 0f;   // on the prey and pushing: every way is away
+            return Mathf.Clamp01(Vector2.Dot(wanted / push, toPrey / distance));
+        }
+
+        /// <summary>
+        /// The share of the reticle's speed kept near a prey: <paramref name="slow"/> on it, rising to 1 at
+        /// <paramref name="radius"/>, and 1 whenever the help has let go (<paramref name="hold"/> 0).
+        /// </summary>
+        public static float AssistSpeedShare(float distance, float radius, float slow, float hold)
+        {
+            if (radius <= 0f || hold <= 0f || distance >= radius) return 1f;
+            return Mathf.Lerp(Mathf.Clamp01(slow), 1f, Mathf.Clamp01(distance / radius));
+        }
+
+        /// <summary>The reticle eased onto the prey's screen place <paramref name="prey"/> over about
+        /// <paramref name="seconds"/>, by the share <paramref name="hold"/>; the same at any frame rate.</summary>
+        public static Vector2 AssistPull(Vector2 reticle, Vector2 prey, float hold, float dt, float seconds)
+        {
+            if (hold <= 0f) return reticle;
+            float step = seconds <= 1e-4f ? 1f : 1f - Mathf.Exp(-Mathf.Max(0f, dt) / seconds);
+            return Vector2.Lerp(reticle, prey, Mathf.Clamp01(hold) * step);
+        }
+
         /// <summary>A reticle position held inside the screen.</summary>
         public static Vector2 ClampReticle(Vector2 reticle, float aspect, float margin)
         {

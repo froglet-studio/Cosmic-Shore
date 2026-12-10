@@ -30747,3 +30747,18 @@ ring: hop through it; let go again within 0.5 s of coming out to chain, x1.25 th
 - [ ] Three AI wasps at I1 and I4: every one hops the runs and flies the U-turns, none stings an I4 creature, the race ends with a winner well under the old 230 game seconds.
 - [ ] Online, a client on the wasp: its hops count, and a chained hop let go just as it comes out is not lost.
 - [ ] Off a race (the Toybox, Gorge, Marionette): RT still stings creatures and plants as before.
+
+## 🔴 Stoat Lookout: the calm aim (2026-12-11, branch claude/stoat-lookout-calm-aim)
+
+Not run in Unity. Ran outside it: Unity's Roslyn compiled the three assemblies from the branch (0 errors) and a
+reflection runner ran `StoatOmniHuntTests`. As built: `STOAT_OMNI_HUNT.md` section 3.1. In the editor, with a gamepad:
+
+1. EditMode: `StoatOmniHuntTests` green (23).
+2. Take an omni crystal and leave the right stick alone: the reticle does not drift.
+3. A small tilt moves the reticle slowly; a full push crosses the screen's height in under two seconds; letting go
+   stops it without a jerk.
+4. Bring the reticle near a ringed prey and let go: it settles onto the prey in about a fifth of a second, the
+   bright ring comes on, and it stays on the prey as the prey moves. LT bites it.
+5. From a held prey, push toward another prey: the reticle leaves at once. It never feels stuck.
+6. Mouse: the reticle stays under the cursor and is not pulled off it.
+7. Judge `reticleSpeed` (0.6), `aimCurve` (2) and `assistRadius` (0.09) in `StoatOmniHuntConfig.asset`.
