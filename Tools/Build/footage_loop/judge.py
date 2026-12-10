@@ -59,11 +59,43 @@ def sheet(rows, cols, tiles, path):
     return path
 
 
-def load_criteria():
-    return json.load(open(os.path.join(HERE, "criteria.json")))
+TAGS = json.load(open(os.path.join(HERE, "taglines.json")))["tags"]["shot"]
+
+
+def brief_of(root):
+    """The tagline brief a loop is cutting for (ROOT/brief.json), or None for the general trailer loop."""
+    p = os.path.join(root, "brief.json") if root else None
+    return json.load(open(p)) if p and os.path.exists(p) else None
+
+
+def load_criteria(root=None):
+    """criteria.json, and when ROOT has a brief: its weights multiplied in, its slot, and its own tests as judged gates
+    (a reel that does not sell its line is not ready, however clean it is)."""
+    crit = json.load(open(os.path.join(HERE, "criteria.json")))
+    b = brief_of(root)
+    if not b:
+        return crit
+    for c in crit["criteria"]:
+        c["weight"] = round(c["weight"] * b.get("weights", {}).get(c["id"], 1.0), 3)
+    if b.get("slot"):
+        crit["slot"] = dict(crit["slot"], **b["slot"])
+    for t in b.get("tests", []):
+        crit["criteria"].append({"id": t["id"], "kind": "judged", "gate": True, "weight": 2.0,
+                                 "question": t["question"], "anchors": t["anchors"],
+                                 "source": f"brief {b['id']}: {b['line']}"})
+    crit["criteria"].append({"id": "b_promise", "kind": "judged", "gate": True, "weight": 3.0,
+                             "question": f"Would {b['audience']} believe this after one watch: \"{b['promise']}\"?",
+                             "anchors": ["0 it sells something else", "1 the line is said, the footage does not prove it",
+                                         "2 the footage proves it, a stranger would get it", "3 it sells it: they would click"],
+                             "source": f"brief {b['id']}"})
+    return crit
 
 
 # ---------------------------------------------------------------- the packet
+
+def root_of(it_dir):
+    return os.path.dirname(os.path.dirname(os.path.abspath(it_dir)))
+
 
 def packet(it_dir):
     m = json.load(open(os.path.join(it_dir, "measure.json")))
@@ -81,9 +113,14 @@ def packet(it_dir):
             for j, t in enumerate((a + 0.25, (a + b) / 2, b - 0.25)):
                 tiles.append(label(frame(video, t), f"shot {s['index']} {t:.1f}s" if j == 0 else f"{t:.1f}s"))
         sheets.append(sheet(len(tiles) // 3, 3, tiles, os.path.join(jd, f"shots{g // 5}.jpg")))
-    crit = load_criteria()
+    crit = load_criteria(root_of(it_dir))
+    b = brief_of(root_of(it_dir))
     judged = [c for c in crit["criteria"] if c["kind"] == "judged"]
-    lines = ["# Judge this video", "",
+    lines = ["# Judge this video", ""]
+    if b:
+        lines += [f"This reel sells one line: **{b['line']}**", f"- For: {b['audience']}", f"- Promise: {b['promise']}",
+                  f"- Beats, in order: " + ", ".join(f"{x['name']} ({'/'.join(x['want'])})" for x in b["beats"]), ""]
+    lines += [
              "Read every sheet in this folder (open.jpg is the first 3 s; shotsN.jpg has three frames per shot:",
              "start, middle, end, at phone size). Use the footage critique's ten tests. Answer each question on its",
              "0-3 anchors and name the shot and time that decides it. Do not look up what changed or why.", "",
@@ -98,19 +135,45 @@ def packet(it_dir):
         lines.append("  " + " / ".join(c["anchors"]))
     lines += ["", "Write `judgments.json` next to this folder from `judgments.template.json`. `tells` lists every",
               "cheap tell you saw as {shot, time, tell}; they feed the problem detector. `elements` tags each shot with",
-              "the elements it shows (pvp, maneuvering, destruction, creation), so cuts never drop the only shot of one."]
+              "the elements it shows (pvp, maneuvering, destruction, creation), so cuts never drop the only shot of one.",
+              "`tags` tags each shot with what else it shows, from: " + ", ".join(TAGS) + ". Briefs cast shots into",
+              "their beats by these tags, so tag what is on screen, not what the shot was meant to be."]
     open(os.path.join(jd, "prompt.md"), "w").write("\n".join(lines) + "\n")
     tpl = {"critic": "", "scores": {c["id"]: None for c in judged if not c.get("per_shot")},
            "per_shot": {c["id"]: {str(s["index"]): None for s in shots if s.get("kind") != "card"}
                         for c in judged if c.get("per_shot")},
            "evidence": {c["id"]: "" for c in judged}, "tells": [],
-           "elements": {str(s["index"]): [] for s in shots if s.get("kind") != "card"}}
+           "elements": {str(s["index"]): [] for s in shots if s.get("kind") != "card"},
+           "tags": {str(s["index"]): [] for s in shots if s.get("kind") != "card"}}
     json.dump(tpl, open(os.path.join(it_dir, "judgments.template.json"), "w"), indent=1)
     return sheets
 
 
+def pool_packet(pool, pd):
+    """Sheets of every usable pool shot (three frames each) and a tags template, for the critic to cast from."""
+    os.makedirs(pd, exist_ok=True)
+    shots = [x for x in pool["shots"] if x.get("kind") != "card" and x.get("use", True)]
+    tiles = []
+    for x in shots:
+        a, b = x["start"], x["end"]
+        for j, t in enumerate((a + 0.25, (a + b) / 2, max(a, b - 0.25))):
+            tiles.append(label(frame(x["src"], t), x["id"] if j == 0 else f"{t - a:.1f}s"))
+    for g in range(0, len(tiles), 15):
+        part = tiles[g:g + 15]
+        sheet(len(part) // 3, 3, part, os.path.join(pd, f"pool{g // 15}.jpg"))
+    tpl = {x["id"]: {"elements": x.get("elements", []), "tags": x.get("tags", []),
+                     "j_one_second": x.get("judged", {}).get("j_one_second")} for x in shots}
+    json.dump(tpl, open(os.path.join(pd, "tags.template.json"), "w"), indent=1)
+    open(os.path.join(pd, "prompt.md"), "w").write(
+        "# Tag the footage pool\n\nEach row of poolN.jpg is one pool shot (start, middle, end). For each, write in "
+        "tags.json (copy tags.template.json): `elements` from pvp, maneuvering, destruction, creation; `tags` from "
+        + ", ".join(TAGS) + "; `j_one_second` 0-3 (does one second of it alone look like a shipped trailer).\n"
+        "Tag what is on screen only.\n")
+    return f"{len(shots)} shots: read {pd}/prompt.md, write {pd}/tags.json, then `loop.py pool-tags ROOT --apply`"
+
+
 def check(it_dir):
-    crit = load_criteria()
+    crit = load_criteria(root_of(it_dir))
     j = json.load(open(os.path.join(it_dir, "judgments.json")))
     errs = []
     for c in crit["criteria"]:

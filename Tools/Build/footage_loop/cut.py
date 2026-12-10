@@ -30,6 +30,7 @@ import json
 import os
 import subprocess
 import sys
+import shutil
 import tempfile
 
 import numpy as np
@@ -106,9 +107,80 @@ def music_of(recipe):
     return music
 
 
+FONT = os.path.join(HERE, "..", "..", "..", "Assets", "_Graphics", "Fonts", "ChakraPetch", "ChakraPetch-SemiBold.ttf")
+
+
+def card_image(text, path, w=1920, h=1080):
+    """The end card a brief asks for: its line in the game's own face, letter-spaced, white on black."""
+    from PIL import Image, ImageDraw, ImageFont
+    img = Image.new("RGB", (w, h), (0, 0, 0))
+    d = ImageDraw.Draw(img)
+    size = 120
+    while size > 30:
+        font = ImageFont.truetype(FONT, size)
+        spaced = " ".join(text) if len(text) <= 14 else text
+        box = d.textbbox((0, 0), spaced, font=font)
+        if box[2] - box[0] <= w * 0.8:
+            break
+        size -= 6
+    x = (w - (box[2] - box[0])) / 2 - box[0]
+    y = (h - (box[3] - box[1])) / 2 - box[1]
+    d.text((x, y), spaced, font=font, fill=(245, 245, 245))
+    img.save(path)
+    return path
+
+
+def fit(shot, want):
+    have = set(shot.get("elements", [])) | set(shot.get("tags", []))
+    return len(have & set(want))
+
+
+def plan_beats(pool, recipe, music):
+    """Cast the brief's beats in order: each beat gets its share of the slot, filled with the unused shots whose
+    critic tags best match what the beat wants (quality breaks ties); every element still appears somewhere."""
+    br, cut = recipe["brief"], recipe.get("cut", {})
+    beat = 60.0 / music["bpm"]
+    game = [x for x in pool["shots"] if x.get("kind") != "card" and x.get("use", True)]
+    med = float(np.median([x["motion"] for x in game])) if game else 1.0
+    lo, hi = br.get("slot", {}).get("duration_s", [30, 60])
+    card_s = cut.get("card_s", 2.5)
+    total = min((lo + hi) / 2, music["duration_s"]) - card_s
+    s_lo, s_hi = br.get("pace", {}).get("shot_s", [2.0, 4.0])
+    used, items = set(), []
+    for bt in br["beats"]:
+        budget = bt["share"] * total
+        while budget > s_lo * 0.75:
+            cands = [x for x in game if x["id"] not in used and x["end"] - x["start"] >= s_lo]
+            if not cands:
+                break
+            pick = max(cands, key=lambda x: (fit(x, bt["want"]), quality(x, med)))
+            length = min(s_hi, budget, pick["end"] - pick["start"])
+            length = max(beat, np.floor(length / beat + 1e-6) * beat)
+            used.add(pick["id"])
+            items.append({"shot": pick, "length": float(length), "beat": bt["name"],
+                          "mode": "peak" if (not items or "blast" in bt["want"] or "destruction" in bt["want"]) else "center"})
+            budget -= length
+    for el in ("pvp", "maneuvering", "destruction", "creation"):       # Garrett's four elements, under every brief
+        if any(el in i["shot"].get("elements", []) for i in items):
+            continue
+        cands = [x for x in game if x["id"] not in used and el in x.get("elements", [])]
+        if not cands:
+            continue
+        pick = max(cands, key=lambda x: quality(x, med))
+        used.add(pick["id"])
+        at = next((k for k, i in enumerate(items) if el in [w for b in br["beats"] if b["name"] == i["beat"] for w in b["want"]]),
+                  max(0, len(items) - 1))
+        items.insert(at, {"shot": pick, "length": float(max(beat, np.floor(min(s_lo, pick["end"] - pick["start"]) / beat) * beat)),
+                          "beat": "element:" + el, "mode": "center"})
+    return items, card_s
+
+
 def plan(pool, recipe):
     cut = recipe.get("cut", {})
     music = music_of(recipe)
+    if cut.get("order") == "beats" and recipe.get("brief"):
+        items, card_s = plan_beats(pool, recipe, music)
+        return items, None, card_s, 0.0, sum(i["length"] for i in items) + card_s
     bar = 240.0 / music["bpm"]                       # four beats
     game = [s for s in pool["shots"] if s.get("kind") != "card" and s.get("use", True)]
     cards = [s for s in pool["shots"] if s.get("kind") == "card"]
@@ -205,10 +277,19 @@ def render(pool, recipe, out_dir):
              "-vf", seg_filter(s, cut, it["length"], src_len), "-t", f"{it['length']:.3f}", "-an",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", seg])
         segs.append(seg)
-        shots.append({"start": round(t, 3), "end": round(t + it["length"], 3), "kind": "gameplay",
+        shots.append({"start": round(t, 3), "end": round(t + it["length"], 3), "kind": "gameplay", "beat": it.get("beat"),
                       "pool_id": s["id"], "src_in": round(a, 3), "src_out": round(b, 3)})
         t += it["length"]
-    if card and card_s > 0:
+    if cut.get("card_text") and card_s > 0:
+        png = card_image(cut["card_text"], os.path.join(tmp, "card.png"))
+        seg = os.path.join(tmp, "card.mp4")
+        run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", "60", "-t", f"{card_s:.3f}", "-i", png,
+             "-vf", f"fade=t=in:st=0:d=0.25,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", seg])
+        segs.append(seg)
+        shots.append({"start": round(t, 3), "end": round(t + card_s, 3), "kind": "card", "pool_id": "card:" + cut["card_text"],
+                      "src_in": 0, "src_out": card_s})
+        t += card_s
+    elif card and card_s > 0:
         seg = os.path.join(tmp, "card.mp4")
         run(["ffmpeg", "-v", "error", "-y", "-ss", f"{card['start']:.3f}", "-t", f"{card_s:.3f}", "-i", card["src"],
              "-vf", seg_filter(card, cut, card_s, card_s), "-an", "-c:v", "libx264", "-preset", "veryfast",
@@ -246,9 +327,7 @@ def render(pool, recipe, out_dir):
          "-shortest", out])
     json.dump({"shots": shots, "recipe_cut": cut, "music_phase_s": phase}, open(os.path.join(out_dir, "shots.json"), "w"),
               indent=1)
-    for p in segs + [lst, vid]:
-        os.remove(p)
-    os.rmdir(tmp)
+    shutil.rmtree(tmp)
     return out
 
 

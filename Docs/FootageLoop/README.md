@@ -64,3 +64,26 @@ mostly empty, then `loop.py add-footage ROOT clip.mp4 --exp EXP` and `loop.py re
   of gameplay, no staged teach shot, no crowd and no readable PvP, so those gates wait for shoot and look levers.
 
 Self-tests: `python3 Tools/Build/footage_loop/{measure,cut,judge,loop}.py --self-test`.
+
+## Taglines (2026-12-10)
+
+Garrett: "I want you to get really good at this so I can ask for different videos with different tag lines." A reel
+sells one line to one audience. `Tools/Build/footage_loop/taglines.json` holds a brief for each line (audience,
+promise, hook, beats in order with the shot tags each beat wants, slot, pace, weights on the base criteria, and the
+brief's own tests). Briefs marked `needs` name the game or shoot work without which they cannot honestly pass.
+
+- `loop.py brief ROOT ID --from BASE` starts a tagline loop on BASE's footage pool and best recipe: the cut casts the
+  beats in order (`cut.order = "beats"`), the four elements still appear, and the end card says the line in the
+  game's face. On an existing loop it re-points the recipe.
+- The critic answers the brief's tests and `b_promise` (would this audience believe the promise) as gates, with the
+  base criteria re-weighted by the brief.
+- `loop.py pool-tags ROOT` makes sheets of every pool shot for the critic to tag (elements, shot tags, one-second
+  score); `--apply` writes them to the pool. Briefs can only cast what is tagged.
+
+## Shoot look verbs
+
+`Tools/Build/footage_loop/unity/TrailerShootLook.cs` is a drop-in beside TrailerShoot.cs in a shoot worktree:
+`colorset ID|reset` (a catalog set, previewed, never saved), `sky PROP VALUE|reset` (a copy of the sky),
+`lens dof|grade|vignette|bloom|off` (an in-memory post volume), `timescale 0` (freeze one moment and film it under
+several looks, with `wait FRAMES`), `look reset`. `shoots/e014.txt` is the first sweep: one frozen frame, ten colour
+sets, sky and lens variants, close and wide.

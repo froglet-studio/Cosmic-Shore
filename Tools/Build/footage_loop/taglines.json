@@ -1,0 +1,280 @@
+{
+ "about": "One brief per tagline. A brief says who the reel is for, what they must believe by the end (the promise), and the beats that prove it, in order. `loop.py brief ROOT ID` puts it on a loop: the critic then also answers the brief's own tests (b_*), the base criteria are re-weighted by `weights`, the cut fills `beats` in order from shots the critic tagged, and the end card says the line. Garrett's standing rules hold under every brief (every reel shows PvP, maneuvering, destruction and creation; wide and slow motion; no shot where only a hull shows) unless a brief's `overrides` says otherwise and why.",
+ "tags": {
+  "elements": ["pvp", "maneuvering", "destruction", "creation"],
+  "shot": ["crowd", "teach", "trail", "speed", "flow", "blast", "team", "variety", "humor", "place", "close", "wide", "slowmo", "calm", "chain", "puzzle", "haul"]
+ },
+ "taglines": [
+  {
+   "id": "trail_tale",
+   "line": "EVERY TRAIL TELLS A TALE",
+   "audience": "players who like expressive, skill-showing games (Tricky Towers, Rocket League clip watchers)",
+   "promise": "what you leave behind is the game: your trail is a wall, a weapon and a story of how you flew",
+   "hook": "a hull tearing through someone else's trail in slow motion, shards in the air",
+   "beats": [
+    {"name": "hook", "share": 0.12, "want": ["destruction", "slowmo"]},
+    {"name": "teach", "share": 0.25, "want": ["creation", "trail", "teach"]},
+    {"name": "use", "share": 0.33, "want": ["maneuvering", "pvp"]},
+    {"name": "payoff", "share": 0.3, "want": ["crowd", "chain", "destruction"]}
+   ],
+   "weights": {"j_teach": 2.0, "j_creation": 1.5},
+   "slot": {"duration_s": [45, 75]},
+   "pace": {"shot_s": [2.0, 4.0]},
+   "music": "builds; the drop lands on the payoff",
+   "tests": [
+    {"id": "b_trail_is_the_game", "question": "Would a stranger say what a trail does in this game after one watch?", "anchors": ["0 trails are decoration", "1 trails are visible but do nothing", "2 a trail visibly blocks or breaks something", "3 a trail is built, used and destroyed on screen, clearly cause and effect"]}
+   ]
+  },
+  {
+   "id": "fly_destroy",
+   "line": "FLY AND DESTROY",
+   "audience": "action players scrolling shorts; they decide in 2 seconds",
+   "promise": "it is fast and things blow up",
+   "hook": "the biggest blast we have, in the first second",
+   "beats": [
+    {"name": "hook", "share": 0.15, "want": ["blast", "destruction"]},
+    {"name": "fly", "share": 0.35, "want": ["speed", "maneuvering"]},
+    {"name": "destroy", "share": 0.5, "want": ["destruction", "blast", "chain"]}
+   ],
+   "weights": {"j_destruction": 2.5, "j_volume": 2.0, "j_hook": 2.0, "j_teach": 0.5, "j_creation": 0.7},
+   "slot": {"duration_s": [15, 30], "aspect": "9:16 or 16:9"},
+   "pace": {"shot_s": [0.8, 2.0]},
+   "music": "loud from frame one, hits on every cut",
+   "tests": [
+    {"id": "b_destruction_payoff", "question": "Does the destruction look like it has weight: pieces with volume, light, lingering debris?", "anchors": ["0 nothing breaks", "1 flat flashes or stickers", "2 real pieces fly", "3 a blast you would replay"]}
+   ]
+  },
+  {
+   "id": "flow_state",
+   "line": "FLOW STATE FLYING",
+   "audience": "players who love movement for its own sake (Tetris Effect, Journey, racing ghosts)",
+   "promise": "flying here feels effortless and endless; you will lose an hour",
+   "hook": "one unbroken slow line threading through structure",
+   "beats": [
+    {"name": "hook", "share": 0.2, "want": ["flow", "maneuvering", "slowmo"]},
+    {"name": "glide", "share": 0.5, "want": ["flow", "trail", "calm", "place"]},
+    {"name": "peak", "share": 0.3, "want": ["speed", "maneuvering"]}
+   ],
+   "weights": {"j_maneuver": 2.5, "j_depth_light": 1.5, "j_premium": 1.5, "j_destruction": 0.4, "j_pvp": 0.4, "escalation": 0.5},
+   "slot": {"duration_s": [30, 60]},
+   "pace": {"shot_s": [4.0, 8.0]},
+   "music": "steady pulse, no hard drops; long cuts on the phrase",
+   "overrides": {"elements": "PvP and destruction may be one short beat each: flow is the promise, Garrett's four-element rule still holds"},
+   "tests": [
+    {"id": "b_flow", "question": "Do the shots read as one continuous, graceful line of flight (camera and hull moving together, no jitter, long takes)?", "anchors": ["0 choppy", "1 smooth but aimless", "2 graceful lines", "3 hypnotic: you want to keep watching"]}
+   ]
+  },
+  {
+   "id": "create_maneuver_disrupt",
+   "line": "CREATE. MANEUVER. DISRUPT.",
+   "audience": "strategy-minded action players; they want to see the system",
+   "promise": "three verbs, one loop: build walls, fly around them, break theirs",
+   "hook": "three cuts, one per verb, each with its word",
+   "beats": [
+    {"name": "create", "share": 0.3, "want": ["creation", "trail", "teach"]},
+    {"name": "maneuver", "share": 0.3, "want": ["maneuvering", "speed"]},
+    {"name": "disrupt", "share": 0.4, "want": ["pvp", "destruction"]}
+   ],
+   "weights": {"j_teach": 2.0, "j_creation": 1.5, "j_maneuver": 1.5, "j_pvp": 1.5},
+   "slot": {"duration_s": [30, 45]},
+   "pace": {"shot_s": [1.5, 3.5]},
+   "music": "three phrases, a hit on each verb",
+   "cards": ["CREATE", "MANEUVER", "DISRUPT"],
+   "tests": [
+    {"id": "b_three_verbs", "question": "Is each verb shown by footage that could not stand for the other two?", "anchors": ["0 interchangeable footage", "1 one verb is clear", "2 two verbs are clear", "3 all three are unmistakable"]}
+   ]
+  },
+  {
+   "id": "fly_poop_destroy",
+   "line": "FLY. POOP. DESTROY.",
+   "audience": "meme-literate players (Goat Simulator, Untitled Goose Game shorts); they share what makes them laugh",
+   "promise": "it is silly and it is satisfying: the stuff you drop is the stuff that wrecks people",
+   "hook": "a hull dropping a trail like a bird, deadpan",
+   "beats": [
+    {"name": "fly", "share": 0.25, "want": ["speed", "maneuvering"]},
+    {"name": "poop", "share": 0.35, "want": ["creation", "trail", "humor", "close"]},
+    {"name": "destroy", "share": 0.4, "want": ["destruction", "pvp", "blast"]}
+   ],
+   "weights": {"j_creation": 2.5, "j_destruction": 2.0, "j_hook": 2.0, "j_premium": 0.7},
+   "slot": {"duration_s": [12, 25], "aspect": "9:16"},
+   "pace": {"shot_s": [1.0, 2.5]},
+   "music": "comic timing: a beat of silence before the payoff",
+   "overrides": {"camera": "the poop beat may be a closer shot from behind the hull so the trail leaves it, because the joke needs it"},
+   "tests": [
+    {"id": "b_joke_lands", "question": "Is the poop-to-destruction cause and effect readable and funny in one watch?", "anchors": ["0 no joke", "1 the words are funny but the footage is not", "2 you see the drop and then the wreck", "3 it lands like a punchline"]}
+   ]
+  },
+  {
+   "id": "every_vessel_poops",
+   "line": "EVERY VESSEL POOPS",
+   "audience": "the same meme crowd, plus collectors who like rosters",
+   "promise": "every hull is different, and every one leaves its own mess",
+   "hook": "rapid roster: hull after hull, each dropping its own trail",
+   "beats": [
+    {"name": "roster", "share": 0.6, "want": ["variety", "creation", "trail"]},
+    {"name": "mess", "share": 0.4, "want": ["crowd", "destruction"]}
+   ],
+   "weights": {"j_creation": 2.5, "j_crowd": 1.5, "j_hook": 1.5},
+   "slot": {"duration_s": [15, 30], "aspect": "9:16"},
+   "pace": {"shot_s": [0.8, 1.6]},
+   "music": "a counting rhythm, one hull per beat",
+   "tests": [
+    {"id": "b_roster", "question": "How many visibly different hulls, each with its own trail, does the reel show?", "anchors": ["0 one or two", "1 three or four", "2 five to seven", "3 eight or more, each distinct"]}
+   ]
+  },
+  {
+   "id": "galactic_adventure",
+   "line": "A GALACTIC ADVENTURE",
+   "audience": "explorers and story players (No Man's Sky, Outer Wilds)",
+   "promise": "there are places out there worth flying to",
+   "hook": "a vast place with a tiny hull, the scale is the point",
+   "beats": [
+    {"name": "vista", "share": 0.35, "want": ["place", "wide", "calm"]},
+    {"name": "journey", "share": 0.35, "want": ["maneuvering", "flow", "place"]},
+    {"name": "danger", "share": 0.3, "want": ["destruction", "pvp"]}
+   ],
+   "weights": {"j_depth_light": 2.5, "j_premium": 2.0, "j_ground": 2.0, "no_empty_space": 0.5},
+   "slot": {"duration_s": [45, 90]},
+   "pace": {"shot_s": [4.0, 8.0]},
+   "music": "orchestral or ambient swell",
+   "overrides": {"camera": "vistas may show a small hull, because scale is the promise; the hull must still be findable"},
+   "tests": [
+    {"id": "b_places", "question": "Does the reel show distinct places you would want to go to?", "anchors": ["0 one backdrop everywhere", "1 two places that look alike", "2 two or three distinct places", "3 a world: places with landmarks and light of their own"]}
+   ],
+   "needs": "distinct places per game (look lever l_backdrop_places); with one sky everywhere this brief cannot pass b_places"
+  },
+  {
+   "id": "fly_with_friends",
+   "line": "FLY WITH YOUR FRIENDS",
+   "audience": "groups who pick a game to play together (Fall Guys, Sea of Thieves parties)",
+   "promise": "it is better together: squads, teams, chaos you share",
+   "hook": "a squad in formation peeling off together",
+   "beats": [
+    {"name": "together", "share": 0.35, "want": ["team", "crowd"]},
+    {"name": "versus", "share": 0.35, "want": ["pvp", "crowd"]},
+    {"name": "chaos", "share": 0.3, "want": ["crowd", "destruction", "chain"]}
+   ],
+   "weights": {"j_crowd": 3.0, "j_pvp": 2.0, "subject_size": 0.6},
+   "slot": {"duration_s": [30, 60]},
+   "pace": {"shot_s": [2.0, 4.0]},
+   "music": "upbeat, party energy",
+   "tests": [
+    {"id": "b_together", "question": "Do you see several pilots acting together or against each other in one frame?", "anchors": ["0 always alone", "1 others are specks", "2 two or three hulls interacting", "3 a readable group with a shared goal"]}
+   ]
+  },
+  {
+   "id": "puzzle_space",
+   "line": "PUZZLE THROUGH SPACE",
+   "audience": "puzzle and spatial-reasoning players (Portal, Superliminal, Tetris Effect)",
+   "promise": "space itself is the puzzle: lines, gates and walls you read and solve",
+   "hook": "a hull threading an impossible gap",
+   "beats": [
+    {"name": "problem", "share": 0.3, "want": ["puzzle", "place", "wide"]},
+    {"name": "solve", "share": 0.4, "want": ["maneuvering", "puzzle"]},
+    {"name": "reward", "share": 0.3, "want": ["chain", "creation"]}
+   ],
+   "weights": {"j_teach": 2.5, "j_maneuver": 2.0, "j_destruction": 0.5},
+   "slot": {"duration_s": [30, 60]},
+   "pace": {"shot_s": [3.0, 6.0]},
+   "music": "clockwork, minimal",
+   "tests": [
+    {"id": "b_readable_puzzle", "question": "Could a viewer see the obstacle, then see the solution?", "anchors": ["0 no obstacle", "1 obstacles but no solving", "2 one clear problem and solution", "3 several, each a little smarter"]}
+   ],
+   "needs": "staged gate or wall courses filmed as problem then solution (shoot lever s_stage_teach)"
+  },
+  {
+   "id": "blow_stuff_up",
+   "line": "BLOW STUFF UP",
+   "audience": "pure spectacle; shorts and ads",
+   "promise": "explosions, all of them",
+   "hook": "a blast in the first frame",
+   "beats": [
+    {"name": "boom", "share": 1.0, "want": ["blast", "destruction", "chain"]}
+   ],
+   "weights": {"j_destruction": 3.0, "j_volume": 3.0, "j_hook": 2.0, "j_teach": 0.3, "j_creation": 0.5},
+   "slot": {"duration_s": [10, 20], "aspect": "9:16"},
+   "pace": {"shot_s": [0.6, 1.5]},
+   "music": "every cut on a hit",
+   "tests": [
+    {"id": "b_spectacle", "question": "Is every shot a blast you would rewatch?", "anchors": ["0 no blasts", "1 a few small flashes", "2 most shots have a real blast", "3 every shot is a money shot"]}
+   ],
+   "needs": "volumetric blasts (look lever l_volumetric_hits); today's 2D flashes cap b_spectacle"
+  },
+  {
+   "id": "space_extraction",
+   "line": "SPACE EXTRACTION",
+   "audience": "extraction-shooter players (Tarkov, Hunt, The Finals); they want stakes",
+   "promise": "go in, grab what you can, get out alive",
+   "hook": "a hull fleeing with something valuable, pursuers behind",
+   "beats": [
+    {"name": "in", "share": 0.25, "want": ["place", "speed"]},
+    {"name": "grab", "share": 0.35, "want": ["haul", "crowd"]},
+    {"name": "out", "share": 0.4, "want": ["pvp", "speed", "maneuvering"]}
+   ],
+   "weights": {"j_pvp": 2.5, "j_hook": 2.0, "j_teach": 1.5},
+   "slot": {"duration_s": [30, 60]},
+   "pace": {"shot_s": [1.5, 3.0]},
+   "music": "tension, a pulse that speeds up",
+   "tests": [
+    {"id": "b_stakes", "question": "Is there something to grab and someone to lose it to?", "anchors": ["0 no stakes", "1 a pickup with no threat", "2 a chase over a prize", "3 a clean steal and escape"]}
+   ],
+   "needs": "a mode with a prize to carry and lose (crystal capture, petal theft); check it is honest before cutting"
+  },
+  {
+   "id": "party_for_pilots",
+   "line": "A PARTY GAME FOR PILOTS",
+   "audience": "party-game groups who also like skill (Overcooked, Rocket League casual)",
+   "promise": "quick rounds, many modes, everyone in the air at once",
+   "hook": "a crowd launch",
+   "beats": [
+    {"name": "modes", "share": 0.5, "want": ["variety", "crowd"]},
+    {"name": "chaos", "share": 0.5, "want": ["crowd", "pvp", "destruction"]}
+   ],
+   "weights": {"j_crowd": 3.0, "j_hook": 1.5},
+   "slot": {"duration_s": [30, 45]},
+   "pace": {"shot_s": [1.2, 2.5]},
+   "music": "bright party track",
+   "tests": [
+    {"id": "b_modes", "question": "How many different games or modes can a viewer tell apart?", "anchors": ["0 one", "1 two that look alike", "2 three distinct", "3 four or more distinct"]}
+   ]
+  },
+  {
+   "id": "multi_genre_combat",
+   "line": "MULTI-GENRE SPACE COMBAT",
+   "audience": "core players browsing Steam; they read the store page",
+   "promise": "racing, combat, building and team play in one game",
+   "hook": "a racing line cut straight into a fight",
+   "beats": [
+    {"name": "race", "share": 0.25, "want": ["speed", "maneuvering"]},
+    {"name": "fight", "share": 0.25, "want": ["pvp", "destruction"]},
+    {"name": "build", "share": 0.25, "want": ["creation", "trail"]},
+    {"name": "team", "share": 0.25, "want": ["team", "crowd"]}
+   ],
+   "weights": {"j_pvp": 1.5, "j_crowd": 1.5, "j_teach": 1.5},
+   "slot": {"duration_s": [60, 90]},
+   "pace": {"shot_s": [2.0, 4.0]},
+   "music": "genre switches marked by sound",
+   "tests": [
+    {"id": "b_genres", "question": "Can a viewer name at least three genres from the footage alone?", "anchors": ["0 one", "1 two", "2 three", "3 four, each unmistakable"]}
+   ]
+  },
+  {
+   "id": "casual_for_hardcore",
+   "line": "A CASUAL GAME FOR HARDCORE GAMERS",
+   "audience": "skilled players with little time",
+   "promise": "pick up in seconds, mastery takes forever",
+   "hook": "a simple move, then the same move done by an expert",
+   "beats": [
+    {"name": "simple", "share": 0.35, "want": ["teach", "calm"]},
+    {"name": "mastery", "share": 0.65, "want": ["maneuvering", "pvp", "chain", "speed"]}
+   ],
+   "weights": {"j_teach": 2.0, "j_maneuver": 2.0, "escalation": 2.0},
+   "slot": {"duration_s": [30, 60]},
+   "pace": {"shot_s": [2.0, 4.0]},
+   "music": "starts simple, ends dense",
+   "tests": [
+    {"id": "b_easy_then_deep", "question": "Does the reel show something easy, then a skill ceiling well above it?", "anchors": ["0 neither", "1 one of the two", "2 both, loosely", "3 a clear contrast between first touch and mastery"]}
+   ]
+  }
+ ]
+}

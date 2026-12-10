@@ -60,8 +60,8 @@ def jsave(p, d):
     os.replace(tmp, p)
 
 
-def criteria():
-    return json.load(open(os.path.join(HERE, "criteria.json")))
+def criteria(root=None):
+    return judge.load_criteria(root)
 
 
 def levers():
@@ -100,7 +100,7 @@ def score(root, it):
     d = it_dir(root, it)
     m = jload(os.path.join(d, "measure.json"))
     j = jload(os.path.join(d, "judgments.json"))
-    cr = criteria()
+    cr = criteria(root)
     rows, num, den = [], 0.0, 0.0
     for c in cr["criteria"]:
         row = {"id": c["id"], "kind": c["kind"], "gate": c.get("gate", False), "guard": c.get("guard", False),
@@ -342,9 +342,10 @@ def sync_judged(root):
     for s in pool["shots"]:
         s["use"] = s.get("from_exp") not in rejected       # footage from a rejected re-shoot stays out of later cuts
     by = {s["id"]: s for s in pool["shots"]}
-    for k, els in j.get("elements", {}).items():
-        if int(k) < len(ids) and ids[int(k)] in by:
-            by[ids[int(k)]]["elements"] = els
+    for key in ("elements", "tags"):
+        for k, els in j.get(key, {}).items():
+            if int(k) < len(ids) and ids[int(k)] in by:
+                by[ids[int(k)]][key] = els
     for cid, per in j.get("per_shot", {}).items():
         for k, v in per.items():
             if v is not None and int(k) < len(ids) and ids[int(k)] in by:
@@ -421,8 +422,11 @@ def cmd_add_footage(root, clip, exp=None):
     if not os.path.exists(dst):
         shutil.copy2(clip, dst)
     m = measure.measure(dst)
-    tag = exp or f"F{len({s['src'] for s in pool['shots']}):02d}"
+    stem = os.path.splitext(os.path.basename(clip))[0]
+    tag = f"{exp}:{stem}" if exp else stem                 # one id per clip, so two clips of one experiment never collide
     new = shots_to_pool(m, tag, dst)
+    if any(s["id"] in {p["id"] for p in pool["shots"]} for s in new):
+        raise SystemExit(f"{os.path.basename(clip)} is already in the pool")
     for s in new:
         s["kind"] = "gameplay"
         s["order"] = 100 + len(pool["shots"])
@@ -516,7 +520,7 @@ def cmd_decide(root, exp):
     sa, sb = score(root, base), score(root, cand)
     ma = jload(os.path.join(it_dir(root, base), "measure.json"))["metrics"]
     mb = jload(os.path.join(it_dir(root, cand), "measure.json"))["metrics"]
-    cr = {c["id"]: c for c in criteria()["criteria"]}
+    cr = {c["id"]: c for c in criteria(root)["criteria"]}
     reasons, vetoes = [], []
     g = guard_ratios(root, cand)
     e_guard = g
@@ -619,6 +623,66 @@ def cmd_next(root):
         print("No lever left for the open problems: add a lever to levers.json (a new idea), or start a look thread.")
 
 
+def cmd_brief(root, tag_id, base=None):
+    """Start (or re-point) a loop that sells one tagline. With --from BASE, the new loop starts from BASE's footage
+    pool and its best recipe, so every tagline loop draws on the same footage and what the base loop learned."""
+    tl = {t["id"]: t for t in json.load(open(os.path.join(HERE, "taglines.json")))["taglines"]}
+    if tag_id not in tl:
+        raise SystemExit(f"no tagline {tag_id}; have: {', '.join(tl)}")
+    b = tl[tag_id]
+    os.makedirs(root, exist_ok=True)
+    jsave(os.path.join(root, "brief.json"), b)
+    if state(root):
+        rc = jload(os.path.join(root, "recipe.json"))
+        rc["brief"] = {k: b[k] for k in ("id", "line", "beats", "pace", "slot", "cards") if k in b}
+        rc["cut"].update(order="beats", card_text=b["line"])
+        jsave(os.path.join(root, "recipe.json"), rc)
+        print(f"{root} now sells {b['line']!r}; the next cut casts its beats; re-score with `score`")
+        return
+    if not base:
+        raise SystemExit("a new tagline loop needs --from BASE_ROOT (a loop with a footage pool)")
+    bst = state(base)
+    pool = jload(os.path.join(base, "pool.json"))
+    jsave(os.path.join(root, "pool.json"), pool)
+    recipe = copy.deepcopy(jload(os.path.join(it_dir(base, bst["best"]), "recipe.json")))
+    recipe["cut"].update(order="beats", card_text=b["line"])
+    recipe["brief"] = {k: b[k] for k in ("id", "line", "beats", "pace", "slot", "cards") if k in b}
+    recipe.setdefault("active", [])
+    jsave(os.path.join(root, "recipe.json"), recipe)
+    d = it_dir(root, "000")
+    os.makedirs(d, exist_ok=True)
+    jsave(os.path.join(d, "recipe.json"), recipe)
+    cutter.render(pool, recipe, d)
+    m = measure.measure(os.path.join(d, "cut.mp4"), shots_json=os.path.join(d, "shots.json"),
+                        stills_dir=os.path.join(d, "stills"))
+    jsave(os.path.join(d, "measure.json"), m)
+    save_state(root, {"created": now(), "best": "000", "next_iter": 1, "iterations": ["000"], "base": base,
+                      "history": [{"iteration": "000", "at": now(), "note": f"first cut for {b['line']!r} from {base}"}]})
+    save_ledger(root, [])
+    judge.packet(d)
+    score(root, "000")
+    print(f"{b['line']}: iteration 000 cut from {base}'s pool. Judge it: {d}/judge/prompt.md")
+
+
+def cmd_pool_tags(root, apply=False):
+    """The critic tags every usable pool shot (elements and shot tags), so a brief can cast shots it has never cut."""
+    pool = jload(os.path.join(root, "pool.json"))
+    pd = os.path.join(root, "pool-judge")
+    if apply:
+        t = jload(os.path.join(pd, "tags.json"))
+        by = {s["id"]: s for s in pool["shots"]}
+        for pid, v in t.items():
+            if pid in by:
+                by[pid]["elements"] = v.get("elements", by[pid].get("elements", []))
+                by[pid]["tags"] = v.get("tags", [])
+                if v.get("j_one_second") is not None:
+                    by[pid].setdefault("judged", {})["j_one_second"] = v["j_one_second"]
+        jsave(os.path.join(root, "pool.json"), pool)
+        print(f"tagged {len(t)} pool shots")
+        return
+    print(judge.pool_packet(pool, pd))
+
+
 def cmd_status(root):
     st, lg = state(root), ledger(root)
     lines = ["# Footage loop board", "", f"Updated {now()}. Best iteration: **{st['best']}**.", "",
@@ -716,7 +780,8 @@ def self_test():
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", nargs="?", choices=["init", "next", "score", "detect", "propose", "try", "decide",
-                                               "add-footage", "recut", "status", "void", "reject"])
+                                               "add-footage", "recut", "status", "void", "reject", "brief",
+                                               "pool-tags"])
     ap.add_argument("root", nargs="?")
     ap.add_argument("arg", nargs="?")
     ap.add_argument("--video")
@@ -726,6 +791,8 @@ def main():
     ap.add_argument("--variant", type=int)
     ap.add_argument("--exp")
     ap.add_argument("--why", default="")
+    ap.add_argument("--from", dest="base")
+    ap.add_argument("--apply", action="store_true")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
@@ -759,6 +826,10 @@ def main():
         cmd_reject(a.root, a.arg, a.why)
     elif a.cmd == "void":
         cmd_void(a.root, a.arg, a.why)
+    elif a.cmd == "brief":
+        cmd_brief(a.root, a.arg, a.base)
+    elif a.cmd == "pool-tags":
+        cmd_pool_tags(a.root, a.apply)
     elif a.cmd == "status":
         print(cmd_status(a.root))
 
