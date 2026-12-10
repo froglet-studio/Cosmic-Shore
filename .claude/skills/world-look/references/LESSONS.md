@@ -199,7 +199,7 @@ R1.4. **What the video showed but the PR left out.** The 3.5 % hull swell and th
    hull's scale and colour block belong to its animators and its colour system, and a skinned hull renders by bones,
    so a blind write fights them. They wait for an editor session, not a cloud one.
 R1.5. **An element is a shape.** Each element's shards are the plate the omni crystal is cut from for it (Mass
-   triangle, Charge pentagon, Time rhombus, Space square): the element reads with no colour (rule 7).
+   triangle, Charge pentagon, Time rhombus, Space square, since 2026-12-09 the Space dart, R3.6): the element reads with no colour (rule 7).
 
 ## 2026-12-09 - round R2, the Swordfish's blade tracers (Garrett's order: R1 the crystal capture, R2 the Swordfish's blades, R3 the Orca's missile and Grizzly bomb; on R1: "a bit more juice, but i don't want to over do it")
 
@@ -235,3 +235,11 @@ R3.4. **"Cheap" had already been answered; what was left was time.** The missile
 R3.5. **Pick a seed for the burst's shape, not just its numbers.** Six shards in a cone came out nearly planar with the
    first seed (thinnest/longest 0.15 against a 0.25 floor); a search over seeds found a round one (0.42). With few
    pieces, the seed is part of the look.
+
+R3.6. **A plate shape is an element word: triangles are Mass's.** The bomb's casing shipped as triangles "because the
+   icosahedron's faces are triangles"; Garrett, 2026-12-09: "triangles are reserved for mass. space darts would be
+   better." The plates are now the Space petal's dart (`kite` in effect.py, traced from
+   `Resources/ElementPetals/space_petal.png`). The petals are the element shapes: Mass triangle, Space dart (kite),
+   Charge pentagon, Time rhombus. Pick a plate by the element the thing means, never by the geometry it sits on.
+   Garrett then chose "make all Space plates darts": the crystal capture's Space shards, the omni mix and the Orca
+   missile's Space seat are darts too (the omni crystal MODEL itself still has its Space squares).

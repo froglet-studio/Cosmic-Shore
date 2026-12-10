@@ -240,7 +240,13 @@ def empty_event(key: str) -> str:
     return f"  {key}:\n    Guid:\n      Data1: 0\n      Data2: 0\n      Data3: 0\n      Data4: 0\n    Path: \n"
 
 
-FMOD_SLOTS = ("stingEvent", "nestEvent", "leaveEvent", "attackEvent", "suctionEvent", "burstEvent", "selectEvent")
+FMOD_SLOTS = ("stingEvent", "nestEvent", "leaveEvent", "attackEvent", "suctionEvent", "burstEvent", "selectEvent",
+              "ringHopEvent")
+# The ring hop (2026-12-09, JEWEL_WASP.md section 1a). Burrow Run's course carries a copy of these numbers and its
+# generator (author_burrowrun_assets.py) fails when the two disagree.
+RING_HOP = ("  ringChainBonus: 0.25\n  ringChainMaxLinks: 2\n  ringChainSeconds: 0.5\n  ringChainEarlySeconds: 0.15\n"
+            "  ringHopSpeed: 1100\n  ringHopFunnelDegrees: 50\n  ringHopAimDegrees: 30\n  ringHopExitDistance: 30\n"
+            "  ringHopCueDepth: 0.18\n  aiChainDelaySeconds: 0.3\n")
 FLORA_VIEW = ("  floraMinDistance: 18\n  floraFitRadii: 3.2\n  floraZoomRange: {x: 0.3, y: 4}\n  floraZoomRate: 1.4\n"
               "  floraOrbitDegrees: 100\n  floraRollDegrees: 110\n  floraFollowEase: 3\n"
               "  selectPulseSeconds: 0.35\n  selectPulseGlow: 4\n  floraAimAssistDegrees: 35\n"
@@ -250,8 +256,10 @@ FLORA_VIEW = ("  floraMinDistance: 18\n  floraFitRadii: 3.2\n  floraZoomRange: {
 def config_asset() -> str:
     t = so_head(guid_of(CONFIG_SO_META), "JewelWaspConfig", "CosmicShore.Gameplay.JewelWaspConfigSO")
     t += ("  aimConeDegrees: 14\n  stingRangeOutsideCell: 3000\n  stingSpeed: 1400\n  stingSeconds: 0.35\n"
-          "  stingCooldown: 0.6\n  stingMaxSeconds: 4\n"
-          "  hullScale: 0.45\n  nestedScale: 0.22\n  stingCurlDegrees: 72\n  nestedCurlDegrees: 34\n  nestOffset: 1.3\n  fallbackHeartRadius: 2\n"
+          "  stingCooldown: 0.6\n  stingMaxSeconds: 4\n")
+    t += efloat("ringHopReach", 140, 280, 4, 100)
+    t += RING_HOP
+    t += ("  hullScale: 0.45\n  nestedScale: 0.22\n  stingCurlDegrees: 72\n  nestedCurlDegrees: 34\n  nestOffset: 1.3\n  fallbackHeartRadius: 2\n"
           "  hostTurnDegrees: 120\n  hostRollDegrees: 110\n")
     t += efloat("hostSpeedScale", 1.5, 3, 4, 1)
     t += "  hostSlowShare: 0.45\n  burstMultiplier: 2.2\n  burstSeconds: 1.2\n  burstCooldown: 3\n"
@@ -322,7 +330,7 @@ MAP_ENTRIES = """  - Element: 1
     UpgradeDescription: 'Suction pulls from every side, not only ahead.'
   - Element: 4
     AbilityLabel: Swim / Burst
-    AbilityDescription: 'In a creature the sticks fly it at a multiple of its own top speed (sticks together slowest, apart full), and LT is a BURST of speed: 2.2x for 1.2 s, then 3 s to recharge (the card''s icon swaps to the burst while you ride). Time''s dial is HOW FAST A HOST SWIMS: x1.5 its own top speed at rest, x3 at Time 10.'
+    AbilityDescription: 'In a creature the sticks fly it at a multiple of its own top speed (sticks together slowest, apart full), and LT is a BURST of speed: 2.2x for 1.2 s, then 3 s to recharge (the card''s icon swaps to the burst while you ride). Time''s dial is HOW FAST A HOST SWIMS: x1.5 its own top speed at rest, x3 at Time 10. In a race it is also the RING HOP''s reach: hold RT at the next ring and let go to hop through it, and let go again as you come out to chain (140 u at rest, 280 u at Time 10, x1.5 on a chain).'
     Input: 2
     UnlockLevel: 5
     RelockBelowLevel: 4

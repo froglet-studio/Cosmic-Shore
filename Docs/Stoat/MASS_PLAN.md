@@ -1,0 +1,182 @@
+# Stoat Mass: the hole eats, then leaves a stone (plan)
+
+**Status:** confirmed by Yash on 2026-12-10 and being built (section 9 holds his decisions). The swing's controls
+changed on the same day (`CONTROLS_PLAN.md`): the hole is placed at the reticle, which this plan does not depend on.
+The preview artifact: https://claude.ai/artifact/8Ay8on3vMhRHXQn7EzSUMD (click to lay a hole;
+sliders set the numbers below; toggles switch Q1's reading and the L5 super-shield).
+
+**Yash's spec:**
+1. The Stoat's black holes suck in prisms, and each prism swallowed increases its Mass petals.
+2. When a black hole dies, it leaves a shielded prism whose size is proportional to the Mass petal count.
+
+**What stays fixed:** the swing, its reticle and its feel (PR #2565, settled 2026-12-04). Nothing in this plan changes
+where a hole is laid, how it turns the hull, the warp, or the fling. Mass still never pulls a vessel.
+
+## 1. What exists today (bleeding-edge 82e00ab684)
+
+| Piece | Where | Reuse |
+|---|---|---|
+| Heavy Hole: Mass scales the hole's GM on prisms (x1 to x3) | `StoatSlingConfigSO.holePull`, `StoatSlingMath.HoleStrength`, `StoatSlingExecutor.LaySwing` | Kept. It is the loop's engine: more Mass, a heavier hole, more prisms eaten |
+| Every capture counted per hole, on every peer | `BlackHole.CapturedCount`, incremented in all three capture paths of `BlackHoleGravityField` (vanish, throat, consume) | Kept as the count source |
+| A lone swing hole consumes what crosses its horizon (`PrismCaptureRule.Default`, devastate) | `BlackHoleGravityField` ~line 600 | Unchanged: the eaten prisms already die today |
+| Space 5 Accretion reads each hole's captures since it was laid | `StoatSlingExecutor.StepAccretion` (`CapturedCount - CapturedAtLay`) | Same counting pattern for Mass |
+| Petal grant to a vessel | `ResourceSystem.GrantPetals(element, petals)` (one petal = one level) | The Mass grant |
+| A hole's death | `StoatSlingExecutor.EndSwing` (every peer, from replicated release edges), then a 0.25 s fade (`BeginDespawn(0.25f)`) | The stone is laid when the fade ends |
+| Lay one prism of your own anywhere | `StarlingSwarmExecutor.LayPrism`: `VesselPrismController.PrismSpawnChannel.RaiseEvent(PrismEventData)`, then `Initialize`, `AdmitTargetScale`, `TargetScale` | The stone's spawn path |
+| A stated prism size that survives the scale clamp | `Prism.AdmitTargetScale` (widens the window; pooled prisms restore it with `RestoreAuthoredScaleWindow`) | The stone's size |
+| Shield tiers | `Prism.ActivateShield()` (no duration = stays), `Prism.ActivateSuperShield()`; `SeedWallActionSO.ShieldMode { None, Shield, SuperShield }` | The stone's shield, and the Mass L5 hook |
+| Mass 5 today: Armoured Wake (launch trail shielded) | `StoatSlingConfigSO.ShieldsLaunchTrail(status)` | The pattern for the L5 hook (a config method that reads `IsUpgradeActive(Mass)`) |
+| The Ripple on each collapse | `StoatRippleExecutor.Detonate` | Touches no prism, so it never hits the stone |
+
+### The "Feeding Hole" from #2587 never reached bleeding-edge
+
+PR #2587 merged on 2026-12-04 at 02:02 UTC. The feed commit **5294fdc832** ("the swing hole feeds you, one Mass level
+per 10 rival prisms") was pushed to `claude/stoat-mass-chain` about 15 hours later and is **not on bleeding-edge**
+(`git merge-base --is-ancestor 5294fdc832 origin/bleeding-edge` fails). It is spec item 1, already written:
+
+- `BlackHole.OwnerDomain` and `RivalCapturedCount`, counted in all three capture paths, read before a steal recolours
+  the prism (so your own trail pays nothing);
+- `StoatSlingConfigSO.prismsPerFeedLevel` (10) and `feedElement` (Mass);
+- `StoatSlingExecutor.StepFeed`: counts each hole's new rival captures through its fade, carries the remainder from
+  hole to hole, grants whole levels with `GrantPetals` on the simulating machine only, never while silenced;
+- `StoatSlingMath.FeedLevels` and two `StoatSlingTests`; `ELEMENTAL_ECONOMY.md` §2.1 (a new petal source, queued
+  for Garrett).
+
+**Step 1 of the build is to cherry-pick 5294fdc832 onto a fresh branch**, re-resolve it against today's executor (the
+swimming strokes, lone turn and 20%-slower commits landed since), and land it. Nothing in step 1 needs new code
+beyond that.
+
+## 2. The mechanic
+
+**Step 1, the hole feeds you (salvaged).** Every prism a Stoat swing hole swallows counts toward the Stoat's Mass.
+Every `prismsPerFeedLevel` swallowed prisms is one Mass petal, granted through `GrantPetals`. The remainder carries
+from hole to hole. Prisms of the Stoat's own domain do not count (no farming your own trail). The heavier hole
+(Heavy Hole) then eats more, so the loop is: eat, gain Mass, pull harder, eat more.
+
+**Step 2, the dead hole leaves a stone.** When a swing hole's fade ends, if it swallowed at least
+`stoneMinSwallowed` prisms, one prism of the Stoat's domain is laid where the hole was, shielded, at a size set by
+the Stoat's Mass petal count at that moment:
+
+```
+scale = TrailBaseScale × clamp(stoneScaleAtZero + stoneScalePerPetal × massPetals, stoneScaleMin, stoneScaleMax)
+```
+
+Linear in petals, as the spec says. With the proposed numbers (section 3) a stone is 1.5× a trail prism at Mass 0
+and 6.5× at Mass 10. The stone is a solid marker of where you fed: it blocks rivals, and it holds space for the
+Mass-Space game (Fulmen's rework scores controlled volume).
+
+**Why the vessel's petals, and not a count on the hole (open question Q1).** "Its Mass petals" reads most directly as
+the Stoat's Mass. It also keeps multiplayer simple: the Mass level is already replicated (`EvaluateReplicated`), so
+every peer lays the same-size stone from its own copy of the hole. A per-hole count would differ between peers
+(each peer simulates its own prisms' fall), so it would need its own replication. The artifact shows both readings.
+
+**The L5 seam (for the sibling session's super-shielded Mass 5).** The stone's shield tier comes from one config
+method, the same shape as `ShieldsLaunchTrail`:
+
+```csharp
+// StoatSlingConfigSO
+public SeedWallActionSO.ShieldMode StoneShield(IVesselStatus status)  // Shield today; the L5 plan returns SuperShield
+```
+
+and the spawn is one static helper that takes the tier, so L5 changes one method and adds no spawn code:
+
+```csharp
+// StoatStone.cs (new, ~80 lines, plain static class beside StoatSlingMath)
+public static Prism Lay(IVesselStatus status, Vector3 at, Quaternion rot, float scaleFactor, SeedWallActionSO.ShieldMode shield)
+```
+
+`Lay` follows `StarlingSwarmExecutor.LayPrism` (spawn channel, team, owner, `Initialize`, `AdmitTargetScale`,
+`TargetScale`) and ends with `ActivateShield()` or `ActivateSuperShield()` by tier. If the shared `ShieldMode` enum
+is felt to be Seed-wall-specific, move it to a neutral `PrismShieldTier` in the build; the plan does not need it.
+
+## 3. Numbers (all in `StoatSlingConfigSO`, header "Mass - the hole eats, the stone stays")
+
+| Field | Proposed | What it does |
+|---|---|---|
+| `prismsPerFeedLevel` | 10 (from 5294fdc832) | swallowed rival prisms per Mass petal |
+| `feedElement` | Mass (from 5294fdc832) | the element fed |
+| `feedOwnDomain` | false | whether your own prisms count (Q2) |
+| `stoneEnabled` | true | the stone at all |
+| `stoneMinSwallowed` | 3 | a hole that ate fewer leaves nothing (so empty swings leave no litter) |
+| `stoneScaleAtZero` | 1.5 | stone scale at Mass 0, × `TrailBaseScale` |
+| `stoneScalePerPetal` | 0.5 | added per Mass petal (linear) |
+| `stoneScaleMin` / `stoneScaleMax` | 1 / 8 | the clamp |
+| `stoneLifetime` | 0 (lives as a trail prism does) | seconds until it withers; 0 uses the normal prism life (Q4) |
+| `massUpgrade...` | `StoneShield(status)` | Shield below L5; the L5 plan sets SuperShield |
+
+No number lives in the executor. The pure math (`StoneScale(petals, ...)`, `LeavesStone(swallowed, min)`) goes in
+`StoatSlingMath` so tests run without the engine.
+
+## 4. Files to touch (the build, not this PR)
+
+| File | Change |
+|---|---|
+| cherry-pick of 5294fdc832 (15 files) | step 1 as written, conflicts re-resolved |
+| `StoatSlingConfigSO.cs` | the stone fields and `StoneShield(status)` |
+| `StoatSlingMath.cs` | `StoneScale`, `LeavesStone` |
+| `StoatStone.cs` (new) | `Lay` (the spawn and shield) |
+| `StoatSlingExecutor.cs` | keep each fading hole's position, swallowed count and the replicated Mass petals when `EndSwing` runs; when its fade ends, `StoatStone.Lay`. About 30 lines, using the fade tracking 5294fdc832 already adds for the feed count. `DropHoles` (mode end, disable) lays nothing |
+| `StoatSlingConfig.asset` | the new values |
+| `Stoat.asset` (ability map) | Heavy Hole's description: the feed and the stone, as authored text |
+| `StoatHUDController.cs` | the Mass gauge shows progress to the next petal (it "never moves" today, STOAT_STATUS §1) |
+| `Tools/Build/author_stoat_assets.py` | check the new fields |
+| `STOAT.md`, `STOAT_DIPOLE.md` §1b, `FLEET_MAPS.md`, `Docs/FleetCodex/abilities.json`, `ELEMENTAL_ECONOMY.md` | the doc trail |
+| `StoatSlingTests.cs` | section 7 |
+
+`StoatSlingExecutor.cs` is 799 lines; the new file keeps it well under the 1,500-line gate.
+
+## 5. How the parts meet
+
+- **Heavy Hole (#2587):** unchanged; it makes holes eat more, which feeds Mass, which makes the next hole heavier.
+  The feed is capped by the Mass ceiling, so the loop has a top.
+- **Space 5 Accretion:** a stealing hole carries the prism through instead of destroying it, but it is still counted
+  (`CapturedCount` and, after 5294fdc832, `RivalCapturedCount` read before the recolour). A steal still feeds Mass.
+- **Charge, the Ripple:** fires at the same collapse; it touches no prism, so it never breaks the new stone.
+- **Mass 5 today (Armoured Wake):** untouched. The sibling L5 plan may replace it with super-shielded stones through
+  `StoneShield`; this plan needs no other change for that.
+- **Time 5 Chain, the swing feel:** untouched.
+- **Multiplayer:** the feed grants on the simulating machine only (5294fdc832's rule) and the Mass level replicates.
+  Every peer lays its own copy of the stone at its own copy of the hole's position, sized by the replicated Mass,
+  as Armoured Wake's trail is laid today. The `stoneMinSwallowed` gate reads each peer's own count, which can differ
+  by a prism or two near the threshold; if that shows in a two-machine test, gate on the owner's count sent with the
+  release edge instead.
+
+## 6. AI
+
+- The autopilot already flies the swing; the feed and the stone are passive, so the AI gets both with no code.
+- The AI does not aim holes at prism crowds today. A bias toward dense prisms (read from `PrismSpatialIndex` near the
+  lay point) is a later AI plan step, not part of this build. AI learning is automatic (locked rule); no person runs
+  a learner. The AI commit names its `Plan step:` from `Docs/AI_SYSTEM/AI_PLAN.md`.
+- Stones are shielded obstacles in the AI's own path. Watch the AI Diagnose panel for swings that end in a stone
+  laid by the previous swing; if it happens, the AI's avoidance already treats shielded prisms as solid.
+
+## 7. Performance (perf-design rule)
+
+- The feed adds an integer compare per hole per frame. Free.
+- A stone is one prism per hole death that ate at least `stoneMinSwallowed` prisms. The prisms it ate were already
+  destroyed (lone holes consume), so the scene ends each swing with **fewer** prisms than it started, not more. No
+  cap, no thinning, no fewer prisms is proposed, so no `Design-approved-by:` is needed; run
+  `python3 Tools/Build/check_perf_design.py` anyway.
+- Measure before and after on Slingshot I4 with three AI Stoats (the #2587 bench): `BlackHole.Tick`, CPU busy, live
+  prism count. A large stone changes the spatial index's bucket spread; record it.
+
+## 8. Tests (EditMode, `StoatSlingTests`)
+
+- `StoneScale`: linear in petals, clamped at both ends, 1.5 at 0 and 6.5 at 10 with the proposed numbers.
+- `LeavesStone`: false under the minimum, true at it.
+- `FeedLevels` (from 5294fdc832): remainder carries; own-domain prisms count only when `feedOwnDomain`.
+- `StoneShield`: Shield without the Mass upgrade; the L5 plan adds its own case.
+- `author_stoat_assets.py --check` fails on a missing stone field (negative control).
+- Not runnable outside the editor: the spawn itself. Hand test on the checklist: fly Slingshot I2, swing through a
+  prism crowd, see the Mass gauge fill and a stone left where the hole was; at Mass 10 the stone is plainly larger;
+  two machines lay the same stone.
+
+## 9. Decisions, Yash 2026-12-10
+
+1. **Whose petals:** the Stoat's own Mass petals size the stone (replicated; no count kept on the hole).
+2. **Own prisms:** only rival and neutral prisms count. Your own trail feeds nothing.
+3. **Rate:** 10 swallowed prisms per Mass petal.
+4. **Stone life:** the stone lives as a trail prism does (`stoneLifetime` 0).
+5. **Empty swings:** a hole that swallowed fewer than 3 prisms leaves nothing.
+6. **Garrett:** the new petal source and the stone are queued for Garrett when the build lands
+   (`ELEMENTAL_ECONOMY.md` 2.1). Step 1 salvages commit `5294fdc832`, which never reached bleeding-edge.

@@ -223,10 +223,11 @@ muzzle (the cannon is untouched). It reads as a **sea mine**:
   (`GrizzlyBombSpikeMeshTests`).
 - **Breath** — the core's and spikes' fresnel rim **breathes** at 4/s; each peak flashes toward a
   warm spark colour.
-- **Casing ping** (`Shell` child; world-look round R3, 2026-12-09) — twenty prism-cut plates on the
+- **Casing ping** (`Shell` child; world-look round R3, 2026-12-09) — twenty prism-cut Space darts (the
+  Space petal's kite; they were triangles until Garrett, the same day: "triangles are reserved for mass") on the
   icosahedron's faces, seated between the spikes, born just outside their tips (1.8 bomb radii) and
   racing out to 5.5 while they shrink away, 1.6 times a second: a sonar return that says "live, and
-  moving". The plate is `Assets/_Models/LookKit/GrizzlyBombShellTriangle.asset`; the beats are
+  moving". The plate is `Assets/_Models/LookKit/GrizzlyBombShellKite.asset`; the beats are
   `Tools/Build/look_kit/specs/grizzly_bomb_shell.json`, gated by `look_kit/verify.py`. Each plate is
   the bomb's colour square-on and the core's dark body edge-on (the fleet's facing two-tone, through
   the core's own fresnel material with its push off and its colour pair turned round).

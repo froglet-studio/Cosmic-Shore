@@ -50,7 +50,7 @@ namespace CosmicShore.Gameplay
     /// shader, molts re-form in the shader, a proxy appears and leaves under an unchanged picture, deaths
     /// wither through the platform).
     /// </summary>
-    public class SwarmFauna : Fauna, IVirtualFaunaOwner, IVirtualPrismBudget, ISwarmEntrySink, IMacroPopulation
+    public class SwarmFauna : Fauna, IVirtualFaunaOwner, IVirtualPrismBudget, ISwarmEntrySink, IMacroPopulation, IGiantBody
     {
         [Header("Swarm")]
         [SerializeField] SwarmFaunaConfigSO config;
@@ -449,6 +449,39 @@ namespace CosmicShore.Gameplay
 
         /// <summary>The anchor is a population, not an animal: nothing eats a swarm whole.</summary>
         public override bool Predated(string predatorName, Transform devourTarget) => false;
+
+        // --- IGiantBody: the swarm hunted as ONE body (the Stoat's Charge-5 latch, R_VesselActions/STOAT_LATCH.md) ---------
+
+        static readonly GiantBite.Nearest s_bite = new();
+
+        /// <summary>Every swarm grows a body plan, so every hatched swarm is a giant.</summary>
+        bool IGiantBody.IsGiant => _job != null && _plans != null;
+        Vector3 IGiantBody.BodyCentre => AnchorWorld;
+        float IGiantBody.BodyRadius => _job != null && _plans != null ? BodyRadius : 0f;
+        int IGiantBody.LiveMembers => MemberCount;
+        bool IGiantBody.MembersAreSegments => false;
+
+        /// <summary>The <paramref name="count"/> members nearest <paramref name="at"/> become their proxies now (the
+        /// platform's materialise path, <see cref="MaterialiseForHit"/>) and die by the sealed predation death. One walk
+        /// of the members; a collapsed swarm expands first (a death needs a body, ECOLOGY_LOD §4 clause 3).</summary>
+        int IGiantBody.Bite(Vector3 at, int count, string killer, Transform mouth)
+        {
+            if (_job == null || count <= 0 || !IsSimAuthority) return 0;
+            if (_macro is { Collapsed: true }) ExpandMacro();
+            s_bite.Reset(count);
+            for (int i = 0; i < _cap; i++)
+            {
+                if (!_job.Instances[i].Alive || _gone[i]) continue;
+                s_bite.Offer(i, (Uni(_job.PoseAt(i, _alpha)) - at).sqrMagnitude);
+            }
+            int killed = 0;
+            for (int q = 0; q < s_bite.Count; q++)
+            {
+                var m = MaterialiseForHit(s_bite[q], force: true);
+                if (m && m.Predated(killer, mouth)) killed++;
+            }
+            return killed;
+        }
 
         /// <summary>
         /// Element-as-data for a POPULATION: the anchor is heartless, so a species config's element
