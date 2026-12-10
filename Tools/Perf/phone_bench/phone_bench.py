@@ -181,6 +181,11 @@ def sim_job(job_path, project, outdir):
     job = load(job_path)
     os.makedirs(outdir, exist_ok=True)
     diag = os.path.join(os.path.expanduser("~"), "Documents", DIAG_DIR)
+    # The first editor launch of a run imports and compiles before it can enter Play and has quit or hung there
+    # (2 of 2 runs, 2026-12-10): open the project once, headless, before step 0.
+    log("  sim warm-up (import + compile)")
+    subprocess.run([unity_exe(project), "-batchmode", "-quit", "-projectPath", project, "-buildTarget", "Android",
+                    "-logFile", os.path.join(outdir, "sim_warmup.log")], timeout=3 * 3600)
     results = []
     for i, step in enumerate(job["steps"]):
         job["step"] = i
@@ -190,10 +195,17 @@ def sim_job(job_path, project, outdir):
         if os.path.exists(res_path):
             os.remove(res_path)
         log(f"  sim step {i} {step.get('label')}")
-        subprocess.run([unity_exe(project), "-projectPath", project, "-buildTarget", "Android",
-                        "-executeMethod", "CosmicShore.Editor.PhoneBenchSimLauncher.Run",
-                        "-phoneBenchJob", tmp, "-logFile", os.path.join(outdir, f"sim_step{i}.log")],
-                       timeout=job.get("timeoutSeconds", 1500) + 900)
+        for attempt in range(2):  # one retry: a launch that never entered Play leaves no result
+            try:
+                subprocess.run([unity_exe(project), "-projectPath", project, "-buildTarget", "Android",
+                                "-executeMethod", "CosmicShore.Editor.PhoneBenchSimLauncher.Run",
+                                "-phoneBenchJob", tmp, "-logFile", os.path.join(outdir, f"sim_step{i}_try{attempt}.log")],
+                               timeout=job.get("timeoutSeconds", 1500) + 900)
+            except subprocess.TimeoutExpired:
+                log(f"  sim step {i} try {attempt}: editor timed out")
+                subprocess.run(["taskkill", "/F", "/IM", "Unity.exe"], capture_output=True)
+            if os.path.exists(res_path):
+                break
         res = load(res_path) or {"step": i, "label": step.get("label"), "ok": False, "fault": "no result from the editor run (see sim log)"}
         save(os.path.join(outdir, f"phone_bench_step{i}.json"), res)
         for src in [res.get("capture")] + list(res.get("ab") or []):

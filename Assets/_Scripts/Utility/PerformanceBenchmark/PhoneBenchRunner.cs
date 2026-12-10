@@ -151,7 +151,10 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             yield return WaitSeconds(step.settleSeconds, step.kind == "mode");
             if (_result.fault != null) yield break;
 
+            string before = DiagnosticsHUD.LastCapturePath;
+            yield return WhenIdle();
             yield return Console($"{DiagnosticsHUD.CaptureCommand} {step.label}-bench {step.captureSeconds}", () => DiagnosticsHUD.CaptureRunning);
+            if (DiagnosticsHUD.LastCapturePath == before) { _result.fault = "the capture did not run (refused by the HUD; see notes)"; yield break; }
             _result.capture = DiagnosticsHUD.LastCapturePath;
 
             if (step.ab is { Count: > 0 })
@@ -159,10 +162,13 @@ namespace CosmicShore.Utility.PerformanceBenchmark
                 if (step.freeze) DiagnosticsHUD.RunConsole("freeze on");
                 foreach (var ab in step.ab)
                 {
+                    yield return WhenIdle();
+                    string lastAB = DiagnosticsHUD.LastABPath;
                     string said = DiagnosticsHUD.RunConsole($"ab \"{ab.a}\" \"{ab.b}\" {ab.seconds} {ab.rounds}");
                     _result.notes.Add($"ab {ab.a} | {ab.b}: {said}");
                     yield return null;
                     while (DiagnosticsHUD.ABRunning) yield return null;
+                    if (DiagnosticsHUD.LastABPath == lastAB) { _result.fault = $"the A/B '{ab.a}' / '{ab.b}' did not run (see notes)"; yield break; }
                     _result.ab.Add(DiagnosticsHUD.LastABPath);
                     if (SceneManager.GetActiveScene().name != _result.scene) { _result.notes.Add("scene changed during the A/Bs"); break; }
                 }
@@ -262,6 +268,17 @@ namespace CosmicShore.Utility.PerformanceBenchmark
                 if (inMatch && SceneManager.GetActiveScene().name != _result.scene) { _result.fault = "the match left its scene before the capture"; yield break; }
                 yield return new WaitForSecondsRealtime(0.5f);
             }
+        }
+
+        /// <summary>Waits out any recording already under way (the editor's own scheduled S2 capture, a play-test
+        /// capture), which would make the HUD refuse the bench's command.</summary>
+        static IEnumerator WhenIdle()
+        {
+            float t0 = Time.realtimeSinceStartup;
+            while ((DiagnosticsHUD.CaptureRunning || DiagnosticsHUD.DiagRunning || DiagnosticsHUD.ABRunning)
+                   && Time.realtimeSinceStartup - t0 < 120f)
+                yield return new WaitForSecondsRealtime(0.5f);
+            yield return new WaitForSecondsRealtime(1f);
         }
 
         IEnumerator Console(string line, Func<bool> running)
