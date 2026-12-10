@@ -89,16 +89,16 @@ class Template:
         W = width @ self.B.T                                # (NS, RINGS)
         A = roll @ self.B.T
         d = torch.cat([P[:, 1:2] - P[:, 0:1], P[:, 2:] - P[:, :-2], P[:, -1:] - P[:, -2:-1]], 1)
-        t = d / (d.norm(dim=-1, keepdim=True) + 1e-9)
+        t = d / snorm(d)
         ref = torch.tensor([0.0, 1.0, 0.0]).expand_as(t[:, 0])
         alt = torch.tensor([1.0, 0.0, 0.0]).expand_as(t[:, 0])
         r0 = torch.where((t[:, 0] * ref).sum(-1, keepdim=True).abs() > 0.9, alt, ref)
         n = torch.cross(r0, t[:, 0], dim=-1)
-        n = n / (n.norm(dim=-1, keepdim=True) + 1e-9)
+        n = n / snorm(n)
         ns = [n]
         for j in range(1, RINGS):                          # rotation-minimizing frame: drop the new tangent's share
             n = n - (n * t[:, j]).sum(-1, keepdim=True) * t[:, j]
-            n = n / (n.norm(dim=-1, keepdim=True) + 1e-9)
+            n = n / snorm(n)
             ns.append(n)
         n1 = torch.stack(ns, 1)
         n2 = torch.cross(t, n1, dim=-1)
@@ -112,8 +112,13 @@ class Template:
     def face_geo(self, V):
         a, b, c = V[self.T[:, 0]], V[self.T[:, 1]], V[self.T[:, 2]]
         n = torch_cross(b - a, c - a)
-        area = n.norm(dim=-1)
-        return (a + b + c) / 3, n / (area[:, None] + 1e-12), area
+        area = snorm(n)[:, 0]
+        return (a + b + c) / 3, n / area[:, None], area
+
+
+def snorm(x):
+    """A norm whose gradient is finite at zero (a strand segment can shrink to nothing)."""
+    return ((x ** 2).sum(-1, keepdim=True) + 1e-10).sqrt()
 
 
 def torch_cross(a, b):
@@ -185,7 +190,7 @@ def init_strands(P, seed):
 def along(P, u):
     """Points at fraction u (NS,) along centrelines P (NS, RINGS, 3): linear between rings (torch)."""
     import torch
-    x = u.clamp(0, 1) * (RINGS - 1)
+    x = torch.nan_to_num(u, 0.5).clamp(0, 1) * (RINGS - 1)
     i0 = x.floor().clamp(0, RINGS - 2).long()
     f = (x - i0.float())[:, None]
     ar = torch.arange(P.shape[0])
@@ -311,12 +316,21 @@ def fit(v, t, seed=0, iters=700, n=3000, log=False):
         e3 = torch.cdist(Vt, V).min(1).values.mean()               # body VERTICES -> template vertices
         nrm = 1 - (Fn[ix] * Ntt).sum(-1).abs().mean()              # face normals, two-sided
         P_ = tm.B @ ctrl
-        seg = (P_[:, 1:] - P_[:, :-1]).norm(dim=-1)
+        seg = snorm(P_[:, 1:] - P_[:, :-1])[..., 0]
         even = ((seg - seg.mean(1, keepdim=True)) ** 2).mean() * 50
         smooth = ((ctrl[:, 2:] - 2 * ctrl[:, 1:-1] + ctrl[:, :-2]) ** 2).sum(-1).mean() * 2
         wn = 0.05 if it < iters // 2 else 0.3
         loss = e1 + e2 + 0.5 * e3 + wn * nrm + even + smooth + 0.02 * (roll[:, 1:] - roll[:, :-1]).pow(2).mean()
-        opt.zero_grad(); loss.backward(); opt.step()
+        opt.zero_grad()
+        if not torch.isfinite(loss):
+            continue
+        loss.backward()
+        params = [trunk, off, ulog, wraw, roll]
+        for p_ in params:                                              # a frame turning through a straight tangent can spike
+            if p_.grad is not None:
+                torch.nan_to_num_(p_.grad, 0.0, 0.0, 0.0)
+        torch.nn.utils.clip_grad_norm_(params, 1.0)
+        opt.step()
         if log and it % 150 == 0:
             print(it, f"v->s {e1.item():.4f} s->f {e2.item():.4f} vert {e3.item():.4f} normal {nrm.item():.3f}", flush=True)
     with torch.no_grad():
@@ -393,7 +407,16 @@ def _fit_job(args):
     if os.path.exists(os.path.join(OUT, f"{safe}.{seed}.npz")):
         return name, seed, None
     v, t = _BODIES[name]["mesh"]
-    g, err = fit(v, t, seed)
+    for attempt in range(3):
+        try:
+            g, err = fit(v, t, seed + 100 * attempt, iters=int(os.environ.get("ITERS", 700)), n=int(os.environ.get("NPTS", 3000)))
+            if all(np.isfinite(g[k]).all() for k in ("ctrl", "width", "roll")):
+                break
+        except Exception as e:                                          # a start that degenerates: start elsewhere
+            print(name, seed, "attempt", attempt, "failed:", e, flush=True)
+    else:
+        print(name, seed, "no finite fit in 3 starts", flush=True)
+        return name, seed, None
     save(name, seed, g, err)
     print(name, seed, {k: round(x, 2) for k, x in err.items()}, flush=True)
     return name, seed, err

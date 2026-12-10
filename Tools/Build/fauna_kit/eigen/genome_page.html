@@ -57,7 +57,8 @@ th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertic
 th{color:var(--muted);font-weight:400;font-size:14px}
 td.n{text-align:right;font-variant-numeric:tabular-nums}
 .note{font-size:14px;color:var(--muted);margin-top:10px}
-@media (max-width:880px){.top,.two,.dials{grid-template-columns:minmax(0,1fr)}}
+div:has(> table){overflow-x:auto}
+@media (max-width:880px){.stat{bottom:32px}.top,.two,.dials{grid-template-columns:minmax(0,1fr)}.dial .nm{flex-wrap:wrap}.dial .nm span{white-space:normal}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -116,7 +117,7 @@ function f16(b64) {
   return out;
 }
 const NS = GD.ns, NR = GD.nr, NC = GD.nc, RINGS = GD.rings, SIDES = GD.sides, M = GD.meta, N = M.length;
-const DIM = NS * NC * 5 + 1, ROLL_W = GD.roll_w, WIDTH_W = GD.width_w;
+const DIM = GD.dim, ROLL_W = GD.roll_w, WIDTH_W = GD.width_w, U_W = GD.u_w, TRUNK = GD.trunk, PARENT = GD.parent;
 const GM = f16(GD.genomes), GU = f16(GD.unmatched), MU = f16(GD.mu);
 const BASES = GD.bases.map((b) => ({ ...b, Q: f16(b.Q), C: f16(b.C), r: b.r }));
 
@@ -134,9 +135,18 @@ const TRI = (() => { const T = []; let base = 0; for (let s = 0; s < NS; s++) { 
   for (let j = 0; j < RINGS - 1; j++) for (let c = 0; c < (k > 2 ? k : 1); c++) { const a0 = base + j * k + c, a1 = base + j * k + (c + 1) % k, b0 = base + (j + 1) * k + c, b1 = base + (j + 1) * k + (c + 1) % k; T.push(a0, a1, b1, a0, b1, b0); }
   base += RINGS * k; } return T; })();
 const NV = RINGS * SIDES.reduce((a, b) => a + b, 0);
-function body(x) {          /* a genome vector -> {ctrl, width, roll, L} views */
-  const n1 = NS * NC * 3, n2 = n1 + NS * NC, n3 = n2 + NS * NC;
-  return { ctrl: x.subarray(0, n1), width: x.subarray(n1, n2), roll: x.subarray(n2, n3), L: Math.exp(x[n3] / 0.3) };
+function centreOf(ctrl, r) { const p = [0, 0, 0]; for (let c = 0; c < NC; c++) { const b = BM[r][c]; if (!b) continue; p[0] += b * ctrl[c * 3]; p[1] += b * ctrl[c * 3 + 1]; p[2] += b * ctrl[c * 3 + 2]; } return p; }
+function alongOf(ctrl, u) { const x = Math.max(0, Math.min(1, u)) * (RINGS - 1), i0 = Math.min(RINGS - 2, Math.floor(x)), f = x - i0, a = centreOf(ctrl, i0), b = centreOf(ctrl, i0 + 1); return [a[0] * (1 - f) + b[0] * f, a[1] * (1 - f) + b[1] * f, a[2] * (1 - f) + b[2] * f]; }
+function body(x) {          /* a genome vector (relative: every strand joins its parent) -> absolute control points */
+  let i = 0; const take = (n) => { const a = x.subarray(i, i + n); i += n; return a; };
+  const trunk = take(NC * 3), u = take(NS), off = take(NS * (NC - 1) * 3), width = take(NS * NC), roll = take(NS * NC), L = Math.exp(x[i] / 0.3);
+  const ctrl = new Float32Array(NS * NC * 3); ctrl.set(trunk, TRUNK * NC * 3);
+  const place = (s) => { const par = ctrl.subarray(PARENT[s] * NC * 3, (PARENT[s] + 1) * NC * 3), a = alongOf(par, u[s] / U_W), o = s * NC * 3;
+    ctrl[o] = a[0]; ctrl[o + 1] = a[1]; ctrl[o + 2] = a[2];
+    for (let c = 1; c < NC; c++) for (let d = 0; d < 3; d++) ctrl[o + c * 3 + d] = a[d] + off[(s * (NC - 1) + c - 1) * 3 + d]; };
+  for (let s = 0; s < NS; s++) if (PARENT[s] === TRUNK) place(s);
+  for (let s = 0; s < NS; s++) if (PARENT[s] >= 0 && PARENT[s] !== TRUNK) place(s);
+  return { ctrl, width, roll, L };
 }
 const norm = (v) => Math.hypot(v[0], v[1], v[2]) || 1e-9;
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];

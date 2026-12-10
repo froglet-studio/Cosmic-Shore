@@ -124,10 +124,15 @@ def match(fits, rounds=6, pick=None):
     for rnd in range(rounds):
         out, cost = {}, []
         for n in names:
-            out[n], c = _assign(gs[n], ref)
+            alts = [_assign(f, ref) + (i,) for i, f in enumerate(fits[n])]   # every fit of a body is an equally exact choice
+            h, c, i = min(alts, key=lambda a: a[1])
+            h["err"] = fits[n][i]["err"]
+            out[n] = h
+            pick[n] = i
             cost.append(c)
         ref = {k: np.mean([out[n][k] for n in names], 0) for k in ("ctrl", "width", "roll", "trunk", "u", "off")}
         print("match round", rnd, "mean strand distance", round(float(np.mean(cost)), 5), flush=True)
+    print("fits chosen among alternatives:", {n: i for n, i in pick.items() if len(fits[n]) > 1}, flush=True)
     return out
 
 
@@ -326,6 +331,97 @@ def search(X, Y, owner, iters=3000, gap_cost=1.0, seed=0, log=True):
     return mu, Q, C, lam, rep, rep0, V0, C0
 
 
+def anchored(X, Y, gap_tol=0.35, alpha=1.0):
+    """The label-anchored full-rank basis. For each readable quality, the direction in the corpus's span that tracks it
+    (ridge regression in PCA coordinates; for a shape quality averaged with what moving the mean body actually does to
+    it). Greedily, the quality that is predicted best out of sample AND carries the most corpus variance takes the next
+    dial; the rest are made orthogonal to it. Dials no quality claims are the PCA of what is left. Every dial set is
+    orthonormal and spans the whole corpus, so every body is still exact.
+    gap_tol: how far (in log eigenvalue) a dial may reach from the eigenvalues it replaces before it counts as leaving
+    the degenerate freedom; reported, not enforced."""
+    mu = X.mean(0)
+    Xc = X - mu
+    U, S, Vt = np.linalg.svd(Xc, full_matrices=False)
+    r = int((S > S[0] * 1e-6).sum())
+    V0 = Vt[:r].T
+    lam = S[:r] ** 2 / (len(X) - 1)
+    C0 = Xc @ V0
+    Z = C0 / math.sqrt(lam.sum())                                       # PCA coordinates, NOT whitened: the ridge prefers directions the corpus really spreads along
+    lab = list(Y)
+    gk = set(geo_of(unvec(mu)))
+    dirs, loo = {}, {}
+    n = len(X)
+    ZZ = Z.T @ Z
+    for k in lab:
+        y = (Y[k] - Y[k].mean()) / Y[k].std()
+        best = None
+        folds = np.arange(n) % 10
+        for a_ in (1e-3, 1e-2, 1e-1, 1.0):                              # the ridge strength that predicts best out of sample
+            pred = np.zeros(n)
+            for f in range(10):                                         # ten-fold: each tenth predicted by a fit to the rest
+                tr_, te_ = folds != f, folds == f
+                zm, ym = Z[tr_].mean(0), y[tr_].mean()
+                Zt_ = Z[tr_] - zm
+                A = Zt_.T @ Zt_ + a_ * np.trace(ZZ) / r * np.eye(r)
+                b_ = np.linalg.solve(A, Zt_.T @ (y[tr_] - ym))
+                pred[te_] = (Z[te_] - zm) @ b_ + ym
+            c_ = float(np.corrcoef(pred, y)[0, 1])
+            if best is None or c_ > best[0]:
+                best = (c_, np.linalg.solve(ZZ + a_ * np.trace(ZZ) / r * np.eye(r), Z.T @ y))
+        loo[k], beta = best
+        d = beta / np.linalg.norm(beta)
+        if k in gk:                                                     # and what the direction DOES at the mean body
+            h = 0.5
+            g = np.zeros(r)
+            for i in range(r):
+                if lam[i] < lam[0] * 1e-4:
+                    continue
+                st_ = h * math.sqrt(lam[i])
+                g[i] = (geo_of(unvec(mu + st_ * V0[:, i]))[k] - geo_of(unvec(mu - st_ * V0[:, i]))[k]) / (2 * st_)
+            if np.linalg.norm(g) > 0:
+                g = g * np.sqrt(lam)                                    # per unit of each direction's own spread
+                g = g / np.linalg.norm(g)
+                d = d + g * np.sign(d @ g if d @ g else 1.0)
+                d = d / np.linalg.norm(d)
+        dirs[k] = d
+    chosen, basis = [], []
+    left = [k for k in lab if loo[k] > 0.3]
+    while left:
+        best, bs, bd = None, -1, None
+        for k in left:
+            d = dirs[k].copy()
+            for b in basis:
+                d -= (d @ b) * b
+            if np.linalg.norm(d) < 0.3:                                 # mostly claimed already by earlier dials
+                continue
+            d /= np.linalg.norm(d)
+            share = float((d ** 2 * lam).sum() / lam.sum())             # the corpus variance this dial carries
+            score = loo[k] * math.sqrt(share)
+            if score > bs:
+                best, bs, bd = k, score, d
+        if best is None:
+            break
+        chosen.append(best)
+        basis.append(bd)
+        left.remove(best)
+    B = np.array(basis).T if basis else np.zeros((r, 0))
+    P = np.eye(r) - B @ B.T                                             # the rest: PCA of what no quality claims
+    Cr = C0 @ P
+    _, _, vt = np.linalg.svd(Cr, full_matrices=False)
+    rest = [v for v in vt if np.linalg.norm(P @ v) > 0.5][: r - B.shape[1]]
+    R = np.concatenate([B, np.array(rest).T], 1) if rest else B
+    R, _ = np.linalg.qr(R)                                              # exact orthonormality
+    R = R * np.sign(np.sum(R * np.concatenate([B, np.array(rest).T], 1), 0))
+    Q = V0 @ R
+    C = Xc @ Q
+    named = len(chosen)
+    reach = []
+    for j in range(R.shape[1]):
+        lj = float((R[:, j] ** 2 * np.log(lam)).sum())                  # the log-eigenvalue this dial sits at
+        reach.append(lj)
+    return mu, Q, C, lam, chosen, loo, V0, C0, reach, named
+
+
 def report(C, Ym, lab):
     Cz = (C - C.mean(0)) / (C.std(0) + 1e-9)
     cor = Cz.T @ Ym / (len(C) - 1)
@@ -368,19 +464,20 @@ def _lines(gs, names, pairs):
     return {"travel": float(np.median(tr)), "apart_pct": float(100 * (ap > 0).mean()), "shrink_med": float(np.median(sr)), "shrink_p5": float(np.percentile(sr, 5))}
 
 
-def _names(rep, C, names, Y):
+def _names(rep, C, names, Y, named=None):
     out = []
     for j, x in enumerate(rep):
         o = np.argsort(C[:, j])
         lo, hi = [names[i] for i in o[:2]], [names[i] for i in o[::-1][:2]]
         if x["sign"] < 0:
             lo, hi = hi, lo
-        lab = x["label"]
-        if lab.startswith("one of: "):
-            nm = lab[8:]
-        else:
-            nm = lab
-        out.append({"name": nm, "read": f"r {x['r']:.2f}", "lo": "less: " + ", ".join(lo), "hi": "more: " + ", ".join(hi), "sign": x["sign"]})
+        lab = x["label"][8:] if x["label"].startswith("one of: ") else x["label"]
+        if named is not None and j >= named:
+            out.append({"name": f"unnamed variation {j + 1 - named}", "read": "", "lo": "one end: " + ", ".join([names[i] for i in o[:2]]),
+                        "hi": "other end: " + ", ".join([names[i] for i in o[::-1][:2]]), "sign": 1})
+            continue
+        read = f"r {x['r']:.2f}" + (f", {x['loo']:.2f} out of sample" if "loo" in x else "")
+        out.append({"name": lab, "read": read, "lo": "less: " + ", ".join(lo), "hi": "more: " + ", ".join(hi), "sign": x["sign"]})
     return out
 
 
@@ -402,10 +499,10 @@ def export(path):
     print("lines", Lm, Lr, flush=True)
     fit = {}
     for n in names_o:
-        e = dict(fits[n][0]["err"])
+        e = dict(gs[n].get("err") or fits[n][0]["err"])
         fit[n] = e
     ex = [n for n in ("Shark", "Brittlestar", "Worm Colony", "Clawfish", "QuadFish", "Tadpole") if n in gs]
-    ch = {n: chamfer_pct(fits[n][0], recs[n]) for n in ex}
+    ch = {n: chamfer_pct(gs[n], recs[n]) for n in ex}
     pca = {"Shark": 2.7, "Brittlestar": 1.8, "Worm Colony": 1.0, "Clawfish": 1.9, "QuadFish": 7.7, "Tadpole": 2.4}
     neural = {"Shark": 1.1, "Brittlestar": 1.2, "Worm Colony": 1.2, "Clawfish": 0.8, "QuadFish": 2.5, "Tadpole": 1.0}
     fit_table = [["Shipped creature", "Mesh genome", "Neural (SDF)", "PCA, 24 a part"]]
@@ -426,17 +523,20 @@ def export(path):
     dc, dc0 = bz.get("dial", []), bz.get("dial0", [])
     r = bz["Q"].shape[1]
 
-    def summ(rp, d_):
-        k_ = [v for v in d_ if v is not None]
-        return [f"{np.median([x['r'] for x in rp]):.2f}", f"{sum(x['r'] > 0.6 for x in rp)} of {len(rp)}", f"{len(set(x['label'] for x in rp))}",
-                f"{sum(v > 0.8 for v in k_)} of {len(k_)}" if k_ else "–"]
-    basis_table = [["Basis (both full rank: every body exact)", "Median |r| with its best label", "Components that read clearly (|r| > 0.6)", "Distinct labels used", "Shape dials that do what they say"],
-                   ["Chosen in the degenerate freedom"] + summ(rep, dc), ["PCA as it comes"] + summ(rep0, dc0)]
+    named = int(bz.get("named", 0))
+    tv, tv0 = bz["C"].var(0).sum(), bz["C0"].var(0).sum()
+    k_ = [v for v in dc[:named] if v is not None]
+    k0 = [v for v in dc0[:named] if v is not None]
+    basis_table = [["First dials (both bases full rank: every body exact)", "Dials", "Read clearly (|r| > 0.6)", "Shape dials that move as named", "Corpus variance they carry"],
+                   ["Named by quality (out of sample r median " + f"{np.median([x['loo'] for x in rep[:named]]):.2f})", f"{named}",
+                    f"{sum(x['r'] > 0.6 for x in rep[:named])} of {named}", f"{sum(v > 0.8 for v in k_)} of {len(k_)}", f"{100 * bz['C'][:, :named].var(0).sum() / tv:.0f}%"],
+                   ["PCA as it comes, its first " + str(named), f"{named}", f"{sum(x['r'] > 0.6 for x in rep0[:named])} of {named}",
+                    f"{sum(v > 0.8 for v in k0)} of {len(k0)}", f"{100 * bz['C0'][:, :named].var(0).sum() / tv0:.0f}%"]]
     mu = bz["mu"]
     sdC, sdC0 = bz["C"].std(0), bz["C0"].std(0)
     bases = [{"title": "Chosen for meaning", "Q": _f16(bz["Q"]), "C": _f16(bz["C"]), "r": r, "sd": [float(v) for v in sdC],
-              "names": _names(rep, bz["C"], names, Y),
-              "lede": f"All {r} directions the {len(names)} bodies span, none dropped, so every body is exactly a setting of these dials. Inside groups of near-equal eigenvalues the basis is free; this one was turned within that freedom (and paid to leave it) until each dial reads as one quality. Each dial is named after the quality it tracks best, with r its correlation over the corpus."},
+              "names": _names(rep, bz["C"], names, Y, named),
+              "lede": f"All {r} directions the {len(names)} bodies span, none dropped, so every body is exactly a setting of these dials. The first {named} are each the direction that tracks one quality, chosen greedily by how well it predicts that quality on bodies it was not fitted to (r out of sample) and how much the corpus really spreads along it; for a shape quality the direction is also what moving the average body actually does to it. The rest are the PCA of what no quality claims."},
              {"title": "PCA as it comes", "Q": _f16(bz["V0"]), "C": _f16(bz["C0"]), "r": r, "sd": [float(v) for v in sdC0],
               "names": _names(rep0, bz["C0"], names, Y),
               "lede": f"The same {r} directions as PCA returns them, ordered by variance, named the same way for comparison."}]
@@ -445,11 +545,12 @@ def export(path):
         if n not in recs:
             continue
         v, t = recs[n]["mesh"]
-        g = fits[n][0]
+        g = gs[n]
         vn = (np.asarray(v, float) - g["centre"]) / g["L"]
         real[n] = {"v": _f16(vn), "t": base64.b64encode(np.asarray(t, np.uint32).tobytes()).decode()}
     fam = [recs[n]["family"] for n in names_o]
     data = {"ns": G.NS, "nr": G.NR, "nc": G.NC, "rings": G.RINGS, "sides": G.SIDES, "roll_w": ROLL_W, "width_w": WIDTH_W,
+            "u_w": U_W, "dim": DIM, "trunk": G.TRUNK, "parent": G.PARENT,
             "meta": [{"name": n, "family": f, "element": recs[n].get("element"), "in_game": bool(recs[n].get("in_game"))} for n, f in zip(names_o, fam)],
             "genomes": _f16(Xm), "unmatched": _f16(Xr), "mu": _f16(mu), "bases": bases, "fit": fit, "real": real,
             "lines": {"matched": Lm, "raw": Lr}, "fit_table": fit_table, "line_table": line_table, "basis_table": basis_table}
@@ -464,8 +565,8 @@ def texts(n, r, Lm, Lr, ch, med):
         "lede": f"Every fauna we have, {n} species with the Shark, the Brittlestar and the Worm Colony, as one wire mesh of {G.NVERT:,} vertices: {G.NR} ribbons and {G.NT} three-sided tubes swept along curves, the two parts every shipped body is built from. Each body is a setting of that mesh, fitted by comparing vertices and face normals. Pick any two: the slider runs the straight line between them, and every point of it is a whole body with the same vertices.",
         "fit_note": "Symmetric surface distance as a share of body length, the measure the PCA and neural pages used. The genome is the template's own mesh; no iso-surface is taken anywhere.",
         "line_note": "'As fitted' pairs strand i of one body with strand i of the other, whatever each happens to be. 'Searched' first renames strands (which is which, which end is the root, how far a tube is turned) so the corpus moves least; both are the same meshes at the ends.",
-        "basis_note": f"Both bases keep all {r} directions, so both rebuild every body exactly and draw the same straight lines; they differ only in which directions the dials are. With as many directions as bodies, a basis can be turned to track any label over the corpus, so the last column is the honest test: move the average body along the dial and see if the named quality changes the way the name says.",
-        "how": [f"<b>The genome.</b> {G.NS} strands; each is a cubic B-spline of {G.NC} control points with a width and a roll at each, swept into {G.RINGS} rings (a ribbon's ring is two vertices, a tube's three) along a rotation-minimizing frame. That is {G.NS * G.NC * 5 + 1:,} numbers a body, and the same {G.NVERT:,} vertices every time.",
+        "basis_note": f"Both bases keep all {r} directions, so both rebuild every body exactly and draw the same straight lines; they differ only in which directions the dials are. With as many directions as bodies, a basis could be turned to fit any label over the corpus perfectly, which proves nothing; so a named dial is chosen by how well its direction predicts its quality on bodies left out of the fit, and the shape column moves the average body along each dial and checks that the named quality rises the whole way.",
+        "how": [f"<b>The genome.</b> {G.NS} strands; each is a cubic B-spline of {G.NC} control points with a width and a roll at each, swept into {G.RINGS} rings (a ribbon's ring is two vertices, a tube's three) along a rotation-minimizing frame. The trunk leaves the heart; fifteen limbs join the trunk and sixteen ribbons join the limbs, each at a point along its parent that is itself a number of the genome, with its other control points measured from that join. That is {DIM:,} numbers a body, and the same {G.NVERT:,} vertices every time. Because every strand starts on its parent, no setting of the numbers can set a part loose.",
                 "<b>The fit.</b> Gradient descent on the genome against each body's own mesh: every genome vertex to the body's surface (and its worst 5%, so no strand strays), every surface sample to the genome's faces, every body vertex to the genome's vertices, the faces' normals two-sided, and even ring spacing and smooth curves. Strands start on k-means clusters of the surface; another seed starts them elsewhere and finds an equally good, different genome.",
                 "<b>The degenerate freedom.</b> Which strand of one body is the partner of which strand of another is not fixed by the fits: permutations, reversals and turns of a tube by a third leave every mesh unchanged. The search picks them to make straight lines short (a Hungarian assignment against a running mean). Separately, the basis is free inside groups of near-equal eigenvalues; the search turns it there to make each dial read as one quality and move few strands."],
         "limits": [f"The template is one size: {G.NS} strands. A body with more parts than that (the Worm Colony's eight bodies) is covered, not copied part for part.",
@@ -481,8 +582,33 @@ if __name__ == "__main__":
     if cmd == "match":
         fits = load_fits()
         gs = match(fits)
-        np.save(os.path.join(WORK, "matched.npy"), {n: {k: g[k] for k in KEYS} for n, g in gs.items()}, allow_pickle=True)
+        np.save(os.path.join(WORK, "matched.npy"), {n: {k: g[k] for k in KEYS + ("err",)} for n, g in gs.items()}, allow_pickle=True)
         print(len(gs), "bodies matched")
+    elif cmd == "anchor":
+        gs = np.load(os.path.join(WORK, "matched.npy"), allow_pickle=True).item()
+        names = sorted(gs)
+        recs = G.bodies(("fauna",), base_only=False)
+        Y = labels(names, recs, gs)
+        X = np.array([vec(gs[n]) for n in names])
+        mu, Q, C, lam, chosen, loo, V0, C0, reach, named = anchored(X, Y)
+        Ym = np.stack([(v - v.mean()) / v.std() for v in Y.values()], 1)
+        rep = report(C, Ym, list(Y))
+        for j in range(named):                                          # a named dial is named after its own quality
+            k = chosen[j]
+            cz = (C[:, j] - C[:, j].mean()) / C[:, j].std()
+            yz = (Y[k] - Y[k].mean()) / Y[k].std()
+            rr = float(cz @ yz / (len(cz) - 1))
+            rep[j] = {"label": k, "sign": int(np.sign(rr)), "r": abs(rr), "loo": loo[k], "second": 0.0, "var": float(C[:, j].var())}
+        rep0 = report(C0, Ym, list(Y))
+        dc, dc0 = dial_check(mu, Q, C, rep), dial_check(mu, V0, C0, rep0)
+        np.save(os.path.join(WORK, "basis.npy"), {"names": names, "mu": mu, "Q": Q, "C": C, "lam": lam, "rep": rep, "rep0": rep0, "V0": V0, "C0": C0,
+                                                   "labels": Y, "dial": dc, "dial0": dc0, "named": named, "loo": loo, "reach": reach}, allow_pickle=True)
+        print("named dials:", named, "of", Q.shape[1])
+        for j in range(named):
+            x = rep[j]
+            print(j + 1, f"{x['label']} r={x['r']:.2f} out-of-sample {x['loo']:.2f} variance {100 * x['var'] / C.var(0).sum():.1f}% dial {dc[j]}")
+        k_ = [v for v in dc[:named] if v is not None]; k0 = [v for v in dc0 if v is not None]
+        print("shape dials that do what they say: anchored", sum(v > 0.8 for v in k_), "of", len(k_), "| PCA", sum(v > 0.8 for v in k0), "of", len(k0))
     elif cmd == "search":
         gs = np.load(os.path.join(WORK, "matched.npy"), allow_pickle=True).item()
         names = sorted(gs)
