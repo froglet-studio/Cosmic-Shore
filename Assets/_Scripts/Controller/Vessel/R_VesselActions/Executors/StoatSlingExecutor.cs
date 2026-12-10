@@ -105,6 +105,7 @@ namespace CosmicShore.Gameplay
             public int RivalSeen;       // the feed: the hole's feed count already paid toward a level
             public int Swallowed;       // the feed: every prism it fed on since it was placed (its stone's gate)
             public Quaternion Laid;     // the hull's rotation at the press (the reticle's lattice frame)
+            public float LaidDistance;  // how far from the hull it was laid (the straight slingshot ramps up over it)
             public bool Lone;           // placed alone: a turn hole, which a second hole across the nose makes the pair
             public bool Pair;           // one of two placed on opposite sides of the nose: the straight warp
             public StoatSlingMath.SwingPull Pull;   // its part in the swing (the simulating machine)
@@ -203,6 +204,22 @@ namespace CosmicShore.Gameplay
         /// <summary>How much faster than the swing's warp the hull flies while two holes pull against each other (the
         /// pathfinder adds it to <see cref="StoatSlingConfigSO.OrbitSpeedBonus"/>).</summary>
         public float PairSpeedBonus => config ? config.PairSpeedBonus * PairPush01 : 0f;
+        /// <summary>The straight slingshot's speed-up now, as a share of a laid hole's warp (the pathfinder multiplies it in):
+        /// it grows as the hull closes on a hole that was aimed straight and is still ahead
+        /// (<see cref="StoatSlingMath.StraightPassBonus"/>), the larger of the two holes'. 0 with none, and for an autopilot.</summary>
+        public float StraightPassBonus
+        {
+            get
+            {
+                if (!config || config.StraightPassBonus <= 0f) return 0f;
+                float bonus = 0f;
+                for (int i = 0; i < 2; i++)
+                    if (_swing[i].Up && !_swing[i].Passed && !_swing[i].Pull.Pulling)
+                        bonus = Mathf.Max(bonus, StoatSlingMath.StraightPassBonus(_swing[i].Pull.Straight, _swing[i].Pull.Distance,
+                            _swing[i].LaidDistance, config.StraightPassBonus));
+                return bonus;
+            }
+        }
 
         public override void Initialize(IVesselStatus shipStatus)
         {
@@ -404,11 +421,16 @@ namespace CosmicShore.Gameplay
                 LaidAt = Time.time,
                 Squeeze = Mathf.Clamp01(squeeze),
                 Laid = hull.rotation,
+                LaidDistance = (at - hull.position).magnitude,
                 CapturedAtLay = hole.CapturedCount,
                 Lone = !pair && !stroke,
                 Pair = pair,
                 // An autopilot's hole keeps its whole turn (it is let go when it faces its target, StepPull).
-                Pull = new StoatSlingMath.SwingPull { Stroke = stroke, Straight = _status.AutoPilotEnabled ? 0f : AimStraight() },
+                Pull = new StoatSlingMath.SwingPull
+                {
+                    Stroke = stroke, Straight = _status.AutoPilotEnabled ? 0f : AimStraight(),
+                    Distance = (at - hull.position).magnitude,   // known from the press, so the straight ramp starts at 0
+                },
                 RivalSeen = FeedCount(hole),
             };
             // A swing is a launch: leave the hold-still stance, which would otherwise pin the hull.

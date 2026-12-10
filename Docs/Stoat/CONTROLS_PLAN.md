@@ -447,6 +447,32 @@ Yash confirmed the artifact and said "all recommended, let's play it", with two 
     cruise, 67 with a hole laid, 106 in a swing. Each Time petal now adds more: Time 5 is 143 u/s in a swing (118
     before this). Regatta's model: 5.86 / 5.39 / 4.96 / 4.90 x at I1-I4, under the 6.1 limit (about 5.5 before decision
     11). x4.2 is the least that passes; x4.4 leaves a margin. Not flown at Time 10, and the AI was not raced.
+14. **The straight slingshot accelerates** (Yash, 2026-12-10: "Going straight through black hole to slingshot forward
+    is very slow, no acceleration at all, we need to increase speed by 30 percent"). What it gave before, from the code:
+    the laid hole's warp only, x1.6 of cruise (67 u/s against a 42 cruise and a turning swing's 106). All of that
+    arrived within about 0.15 s of the PRESS (`boostRise` 20 a second), 85 u before the hole; at the hole nothing was
+    added, because a pass that turns 0 degrees is thrown the frame it is caught and never flies the swing's own clock
+    (x2.53); the throw only kept the x1.6 it already had. So the hole itself read as no boost. (`catchWarpShare` 1.15
+    -> 0.8 in decision 11 had also taken the straight pass from 89 to 67 u/s.)
+
+    | Number (`StoatSlingConfig.asset`) | Was | Now | What it does |
+    |---|---|---|---|
+    | `straightPassBonus` (new) | none | 0.3 | flying at a hole aimed straight, the hull speeds up from the laid hole's warp at the press to 30 % more at the hole |
+
+    | The straight pass | Was | Now |
+    |---|---|---|
+    | at the press | 67 u/s | 67 u/s |
+    | at the hole, and thrown on | 67 u/s | 87 u/s (x2.08 of cruise) |
+    | after the throw | fades to cruise over 6 s | the same fade, from 87 |
+    | time from the press to the hole | 1.26 s | about 1.1 s |
+
+    - **A number of its own.** The bonus is x how straight the hole was aimed (`Straight`), so a hole at full tilt gets
+      none and the bent swings of decisions 11 and 12 fly exactly as they did. A part tilt gets its share (half tilt:
+      65 % straight, so up to 19.5 % more on the way in).
+    - **The AI** lays its holes with `Straight` 0, so it gets none: its Slingshot races and the Regatta model
+      (`regatta_balance.py` reads `catchWarpShare` and the dipole's boost, neither changed) are unchanged.
+    - A turning swing (106 u/s) is still faster than the straight pass (87). If the straight pass should feel
+      stronger still, `straightPassBonus` is the number; 0.58 would match a swing.
 
 ---
 

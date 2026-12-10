@@ -205,6 +205,7 @@ the replicated edges; the squeeze does not, and the reticle is local to the pilo
 | `pairTriggerMargin` | 0.2 | two squeezes this close count as even (the pass flies straight); past it the harder trigger bends the pair its way |
 | `reticle` | `StoatSwingReticleConfig` | the swing reticle's look (material, fades, the forecast's step and length, path, fan, lattice) |
 | `swingKickShare` | **0** | the share of the second push (squeeze × Mass's `launchPower`, under `speedCapShare` / `warpKickCapCruise`) |
+| `straightPassBonus` | 0.3 | the straight slingshot: flying at a hole aimed straight, the hull speeds up to 30 % more than the laid hole's warp by the time it reaches it (67 -> 87 u/s) and keeps that as momentum; scaled by how straight the hole was aimed, none at full tilt or for an AI (Yash, 2026-12-10) |
 | `catchWarpShare` / `pressWarpShare` / `orbitSpeedBonus` / `momentumSeconds` | 0.8 (1.15 before 2026-12-10) / 0.5 / 0.15 / 6 s | the warp: its share of the boost, before the swing, the bonus while swinging, the momentum's fade |
 | `timeUpgradeChains` | on | TIME 5, Chain (2026-12-04): a swing that starts while the last throw is still fading gets that throw back, holds it through the swing, and throws at the larger of its own throw and the kept one (`StoatSlingMath.ChainFlingClock`); its own throw is read from the pathfinder's `SwingClock`, without the kept speed, so linked swings never stack |
 | `rippleSeparation` | 90 u | what the Charge ripple a collapsing hole throws reads |
