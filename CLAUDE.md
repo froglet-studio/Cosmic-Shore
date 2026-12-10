@@ -99,6 +99,7 @@ Each rule's full text, its owner's words and why are in `Docs/claude/LOCKED_RULE
 - Performance never changes the design (LOCKED, Yash, 2026-11-27): fewer prisms, trails, creatures or effects needs a
   person's yes and `Design-approved-by:` in the commit; run `python3 Tools/Build/check_perf_design.py`.
 - Every colour comes from the colour set (LOCKED, Garrett, 2026-11-10): `python3 Tools/Build/colour_trace.py --check`.
+- Trails tell the story of the flight (LOCKED, Caleb, 2026-11-19): keep every per-vessel trail modifier; fix its hazard, never flatten it.
 - Also LOCKED, in their topic files: PvP is petals only and every sound is an exposed field
   (`IMPACT_EFFECTS_AND_AUDIO.md`), the four-icon ability row (`VESSEL_HUD_AND_ELEMENTS.md`), the ecosystem principles,
   the guided-path rule (`FTUE_DIALOGUE_AI.md`), nothing in the world looks flat and world facts shown in 3D

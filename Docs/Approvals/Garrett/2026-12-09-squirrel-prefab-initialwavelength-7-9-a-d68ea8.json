@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-09-squirrel-prefab-initialwavelength-7-9-a-d68ea8",
+  "to": "Garrett",
+  "by": "Caleb",
+  "date": "2026-12-09T23:13:49+00:00",
+  "area": "the Squirrel's trail",
+  "summary": "Squirrel.prefab initialWavelength 7 -> 9: a prism every 9 u (gap 3.5 u instead of 1.5 u), about 22% fewer trail prisms; minWavelength 5 unchanged. Caleb's fly test read the old spacing as a solid tube at every frame rate.",
+  "why": "Caleb's 30/120 fps fleet check, 2026-12-09 (Docs/Manta/POLISH.md); the spacing was authored at 7, the old timed lay only opened it at top speed.",
+  "branch": "claude/fervent-pascal-o28ftt",
+  "commit": "095a8ce8e",
+  "paths": [
+    "Assets/_Prefabs/Spacevessels/Squirrel.prefab"
+  ]
+}

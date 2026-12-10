@@ -79,3 +79,12 @@ game was authored in. No area, vessel or owner is exempt and none decides otherw
 set is a bug to fix (route it through the set: `ColorTrace.Retrace`, a domain material set, a set field, the texture
 grade), never a choice to keep or a question for someone. `python3 Tools/Build/colour_trace.py --check` fails on a new
 colour that is not traced. How it works and what is still unfinished: `Docs/VesselModels/COLOR_TRACE.md`.
+
+## Trails tell the story of the flight (LOCKED rule, Caleb, 2026-11-19)
+
+A vessel's trail records how it moved: drifts, turns, boosts, speed. Every per-vessel modifier to the general lay
+equation (the drift reorient and stretch, shielded drift lines, turn flares, the Manta's speed shape, the fleet stretch,
+boost sizing, Mass growth) is part of that story and **is preserved**. When a modifier causes a problem, fix the
+problem (move the prism, time its collider, make the rider tolerate it) and keep its visible effect; never switch it
+off or flatten it. The modifier table and the Dolphin's worked example are in
+`Docs/claude/DESIGN_PHILOSOPHY_EMERGENCE.md` § Trails tell the story of the flight.
