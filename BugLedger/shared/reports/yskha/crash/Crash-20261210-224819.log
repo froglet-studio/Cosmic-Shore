@@ -1,0 +1,946 @@
+==== Cosmic Shore editor crash report ====
+written:        2026-12-10 22:48:19 (next editor launch after the abnormal exit)
+session:        20261210-170539782  (pid 15772, Unity 6000.3.17f1)
+started:        2026-12-10T17:05:39.782Z UTC
+last heartbeat: 2026-12-10T17:17:25.258Z UTC
+last state:     PlayMode
+main thread:    unresponsive for ~55s at the last heartbeat — likely a hang / freeze that was then killed
+hang dump:      B:\FrogletGames\Cosmic-Shore\Logs\CrashDetector\HangDump-20261210-170539782.dmp — open in Visual Studio / WinDbg; the main thread's stack names the deadlock
+
+---- Captured errors (crash-detector journal) ----
+==== Cosmic Shore crash-detector journal ====
+session: 20261210-170539782
+started: 2026-12-10T17:05:39.782Z UTC
+unity:   6000.3.17f1
+pid:     15772
+Errors, exceptions and asserts land here as they happen; a background thread
+flushes after every entry so the tail survives a hard crash.
+
+[22:36:25.869] ---- main thread unresponsive ~45s — wrote hang dump: B:\FrogletGames\Cosmic-Shore\Logs\CrashDetector\HangDump-20261210-170539782.dmp (open in Visual Studio or WinDbg; the main thread's stack names the deadlock) ----
+[22:37:03.062] [EditMode] Exception: DirectoryNotFoundException: Could not find a part of the path 'A:\Installed Apps\Rider\JetBrains Rider 2025.1.4\plugins\rider-unity\EditorPlugin'.
+        System.IO.Enumeration.FileSystemEnumerator`1[TResult].CreateDirectoryHandle (System.String path, System.Boolean ignoreNotFound) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        System.IO.Enumeration.FileSystemEnumerator`1[TResult]..ctor (System.String directory, System.IO.EnumerationOptions options) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        System.IO.Enumeration.FileSystemEnumerable`1+DelegateEnumerator[TResult]..ctor (System.IO.Enumeration.FileSystemEnumerable`1[TResult] enumerable) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        System.IO.Enumeration.FileSystemEnumerable`1[TResult]..ctor (System.String directory, System.IO.Enumeration.FileSystemEnumerable`1+FindTransform[TResult] transform, System.IO.EnumerationOptions options) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        System.IO.Enumeration.FileSystemEnumerableFactory.UserFiles (System.String directory, System.String expression, System.IO.EnumerationOptions options) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        System.IO.Directory.InternalEnumeratePaths (System.String path, System.String searchPattern, System.IO.SearchTarget searchTarget, System.IO.EnumerationOptions options) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        System.IO.Directory.GetFiles (System.String path, System.String searchPattern, System.IO.EnumerationOptions enumerationOptions) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        System.IO.Directory.GetFiles (System.String path, System.String searchPattern, System.IO.SearchOption searchOption) (at <41d29b352f6a475ab1bf7c6628b82790>:0)
+        ...
+[22:37:34.885] ---- main thread stalled ~115s and RECOVERED — slow, not hung ----
+[22:41:58.536] ---- entering play mode ----
+[22:42:12.625] ---- leaving play mode ----
+[22:46:02.032] ---- main thread stalled ~55s and RECOVERED — slow, not hung ----
+[22:46:03.387] ---- entering play mode ----
+[22:46:03.584] ---- domain reload begins (script compilation / play-mode transition) ----
+[22:46:30.094] ---- domain reload complete — session re-adopted ----
+[22:47:15.748] ---- main thread unresponsive ~45s — wrote hang dump: B:\FrogletGames\Cosmic-Shore\Logs\CrashDetector\HangDump-20261210-170539782.dmp (open in Visual Studio or WinDbg; the main thread's stack names the deadlock) ----
+
+---- Tail of Unity's own log (Editor-prev.log) ----
+(...truncated...)
+Unity.Jobs.IJobExtensions+JobStruct`1[[CosmicShore.Gameplay.LinearCapsuleScanJob, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null::Execute(CosmicShore.Gameplay.LinearCapsuleScanJob&, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Unity.Jobs.LowLevel.Unsafe.JobRanges&, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089)
+Unity.Jobs.IJobParallelForExtensions+ParallelForJobStruct`1[[CosmicShore.Gameplay.BlackHoleGravityField+IntegrateJob, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null::Execute(CosmicShore.Gameplay.BlackHoleGravityField+IntegrateJob&, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Unity.Jobs.LowLevel.Unsafe.JobRanges&, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089)
+Unity.Jobs.IJobParallelForExtensions+ParallelForJobStruct`1[[CosmicShore.Gameplay.PrismBoxPass+NarrowJob, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null::Execute(CosmicShore.Gameplay.PrismBoxPass+NarrowJob&, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Unity.Jobs.LowLevel.Unsafe.JobRanges&, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089)
+Unity.Jobs.IJobParallelForExtensions+ParallelForJobStruct`1[[CosmicShore.Gameplay.AOECylinderSweepQueryJob, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null::Execute(CosmicShore.Gameplay.AOECylinderSweepQueryJob&, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Unity.Jobs.LowLevel.Unsafe.JobRanges&, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089)
+Unity.Jobs.IJobParallelForExtensions+ParallelForJobStruct`1[[CosmicShore.Gameplay.SwitchbackSenseBatch+PickJob, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null::Execute(CosmicShore.Gameplay.SwitchbackSenseBatch+PickJob&, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Unity.Jobs.LowLevel.Unsafe.JobRanges&, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089)
+UnityEngine.Jobs.IJobParallelForTransformExtensions+TransformParallelForLoopStruct`1[[CosmicShore.Gameplay.BlackHoleGravityField+ReadPoseJob, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null::Execute(CosmicShore.Gameplay.BlackHoleGravityField+ReadPoseJob&, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Unity.Jobs.LowLevel.Unsafe.JobRanges&, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089)
+Unity.Jobs.IJobParallelForExtensions+ParallelForJobStruct`1[[CosmicShore.Gameplay.AOEConicSweepQueryJob, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null::Execute(CosmicShore.Gameplay.AOEConicSweepQueryJob&, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Unity.Jobs.LowLevel.Unsafe.JobRanges&, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089)
+Unity.Jobs.IJobForExtensions+ForJobStruct`1[[CosmicShore.Gameplay.SwarmHeartPoseJob, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null::Execute(CosmicShore.Gameplay.SwarmHeartPoseJob&, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Unity.Jobs.LowLevel.Unsafe.JobRanges&, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089)
+Unity.Jobs.IJobExtensions+JobStruct`1[[CosmicShore.Gameplay.PrismBoxPass+CandidatesJob, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null::Execute(CosmicShore.Gameplay.PrismBoxPass+CandidatesJob&, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Unity.Jobs.LowLevel.Unsafe.JobRanges&, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089)
+Unity.Jobs.IJobExtensions+JobStruct`1[[CosmicShore.Gameplay.FindDensestRegionJob, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null::Execute(CosmicShore.Gameplay.FindDensestRegionJob&, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|System.IntPtr, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Unity.Jobs.LowLevel.Unsafe.JobRanges&, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null|System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089)
+Duplicate assembly 'System.Runtime.CompilerServices.Unsafe.dll' with different versions detected, using 'Packages/com.unity.collections/Unity.Collections.Tests/System.Runtime.CompilerServices.Unsafe/System.Runtime.CompilerServices.Unsafe.dll, AssemblyName=System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' and ignoring 'Packages/com.unity.pipeline/Runtime/Plugins/CodeAnalysis/System.Runtime.CompilerServices.Unsafe.dll, AssemblyName=System.Runtime.CompilerServices.Unsafe, Version=4.0.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.Refreshing native plugins compatible for Editor in 19.54 ms, found 15 plugins.
+Start HTTP server: port:7801
+Editor is not in automated mode. Modal Pop up might break continuous command workflow. Start the editor with -automated
+0x00007ffe8fbc4e2e (Unity) StackWalker::ShowCallstack
+0x00007ffe913ff369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffe913ffbee (Unity) Stacktrace::GetStacktrace
+0x00007ffe8fb7587f (Unity) DebugStringToFile
+0x00007ffe8fa31b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x000001adb13a5a9d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x000001adb13a5963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x000001adb13a559b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x000001adb13a5320 (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x000001adb13a51e8 (Mono JIT Code) UnityEngine.Debug:LogWarning (object)
+0x000001adb13a513b (Mono JIT Code) Unity.Pipeline.Editor.EditorPipelineServer:ServerStarted () (at ./Library/PackageCache/com.unity.pipeline@24975d51528a/Editor/EditorPipelineServer.cs:91)
+0x000001adaf57d5e3 (Mono JIT Code) Unity.Pipeline.BasePipelineServer:Start (int) (at ./Library/PackageCache/com.unity.pipeline@24975d51528a/Runtime/Common/BasePipelineServer.cs:238)
+0x000001adaf57c8f3 (Mono JIT Code) Unity.Pipeline.Editor.PipelineServerStartup:StartServer () (at ./Library/PackageCache/com.unity.pipeline@24975d51528a/Editor/EditorPipelineStartup.cs:174)
+0x000001adaf579ca3 (Mono JIT Code) Unity.Pipeline.Editor.PipelineServerStartup:.cctor () (at ./Library/PackageCache/com.unity.pipeline@24975d51528a/Editor/EditorPipelineStartup.cs:47)
+0x000001adaf572a25 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void (object,intptr,intptr,intptr)
+0x00007ffe8ded6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ffe8de18984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ffe8de13965 (mono-2.0-bdwgc) mono_runtime_class_init_full (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:563)
+0x00007ffe8dd49fb7 (mono-2.0-bdwgc) ves_icall_System_Runtime_CompilerServices_RuntimeHelpers_RunClassConstructor (at C:/build/output/Unity-Technologies/mono/mono/metadata/icall.c:1292)
+0x00007ffe8dd7cbdc (mono-2.0-bdwgc) ves_icall_System_Runtime_CompilerServices_RuntimeHelpers_RunClassConstructor_raw (at C:/build/output/Unity-Technologies/mono/mono/metadata/icall-def.h:756)
+0x000001ad959a32aa (Mono JIT Code) (wrapper managed-to-native) System.Runtime.CompilerServices.RuntimeHelpers:RunClassConstructor (intptr)
+0x000001ad959a31bb (Mono JIT Code) System.Runtime.CompilerServices.RuntimeHelpers:RunClassConstructor (System.RuntimeTypeHandle)
+0x000001ad959a0923 (Mono JIT Code) UnityEditor.EditorAssemblies:ProcessInitializeOnLoadAttributes (System.Type[])
+0x000001b02c4d5008 (Mono JIT Code) (wrapper runtime-invoke) <Module>:runtime_invoke_void_object (object,intptr,intptr,intptr)
+0x00007ffe8ded6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ffe8de18984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ffe8de18a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ffe903ffdd4 (Unity) scripting_method_invoke
+0x00007ffe90406c93 (Unity) ScriptingInvocation::Invoke
+0x00007ffe90402235 (Unity) ScriptingInvocation::Invoke<void>
+0x00007ffe909f2433 (Unity) Scripting::UnityEditor::EditorAssembliesProxy::ProcessInitializeOnLoadAttributes
+0x00007ffe9031d9bf (Unity) MonoManager::SetupLoadedEditorAssemblies
+0x00007ffe90314cf3 (Unity) MonoManager::FinalizeReload
+0x00007ffe922e5cd4 (Unity) ScriptingInitializer::FinalizeReload
+0x00007ffe923752d6 (Unity) ImportOutOfDateAssets
+0x00007ffe9237e3fa (Unity) RefreshInternalV2
+0x00007ffe92386f17 (Unity) StopAssetImportingV2Internal
+0x00007ffe9237f51c (Unity) RefreshV2
+0x00007ffe922f1073 (Unity) AssetDatabase::Refresh
+0x00007ffe90c22951 (Unity) Application::AutoRefresh
+0x00007ffe90a54674 (Unity) ContainerPlatform::ContainerWndProc
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64dac (USER32) CallWindowProcW
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dce08 (COMCTL32) DefSubclassProc
+0x00007fff59e333f3 (AppUINativePlugin) 
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dccaf (COMCTL32) GetWindowSubclass
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64b6c (USER32) GetFocus
+0x00007fff6ad8f543 (USER32) GetWindowDpiAwarenessContext
+0x00007fff6baba424 (ntdll) KiUserCallbackDispatcher
+0x00007fff68bb1384 (win32u) NtUserMessageCall
+0x00007fff6ad67ddb (USER32) IsWindowEnabled
+0x00007fff6ad67c74 (USER32) IsWindowEnabled
+0x00007fff64c067bd (uxtheme) Ordinal75
+0x00007fff64c45c29 (uxtheme) SetWindowThemeAttribute
+0x00007fff64c088d6 (uxtheme) Ordinal75
+0x00007fff64c08091 (uxtheme) Ordinal75
+0x00007fff6ad6792a (USER32) SendMessageW
+0x00007ffe90a54c4d (Unity) ContainerPlatform::ContainerWndProc
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64dac (USER32) CallWindowProcW
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dce08 (COMCTL32) DefSubclassProc
+0x00007fff59e333f3 (AppUINativePlugin) 
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dccaf (COMCTL32) GetWindowSubclass
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad65dbd (USER32) IsWindowUnicode
+0x00007ffe90a19e08 (Unity) MainMessageLoop
+0x00007ffe90a21a12 (Unity) UnityMain
+0x00007ff6dc742f2a (Unity) __scrt_common_main_seh
+0x00007fff6a41dda7 (KERNEL32) BaseThreadInitThunk
+0x00007fff6ba19c5c (ntdll) RtlUserThreadStart
+
+DirectoryNotFoundException: Could not find a part of the path 'A:\Installed Apps\Rider\JetBrains Rider 2025.1.4\plugins\rider-unity\EditorPlugin'.
+  at System.IO.Enumeration.FileSystemEnumerator`1[TResult].CreateDirectoryHandle (System.String path, System.Boolean ignoreNotFound) [0x0004d] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.IO.Enumeration.FileSystemEnumerator`1[TResult]..ctor (System.String directory, System.IO.EnumerationOptions options) [0x00050] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.IO.Enumeration.FileSystemEnumerable`1+DelegateEnumerator[TResult]..ctor (System.IO.Enumeration.FileSystemEnumerable`1[TResult] enumerable) [0x00000] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.IO.Enumeration.FileSystemEnumerable`1[TResult]..ctor (System.String directory, System.IO.Enumeration.FileSystemEnumerable`1+FindTransform[TResult] transform, System.IO.EnumerationOptions options) [0x00042] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.IO.Enumeration.FileSystemEnumerableFactory.UserFiles (System.String directory, System.String expression, System.IO.EnumerationOptions options) [0x00014] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.IO.Directory.InternalEnumeratePaths (System.String path, System.String searchPattern, System.IO.SearchTarget searchTarget, System.IO.EnumerationOptions options) [0x0003c] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.IO.Directory.GetFiles (System.String path, System.String searchPattern, System.IO.EnumerationOptions enumerationOptions) [0x00000] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.IO.Directory.GetFiles (System.String path, System.String searchPattern, System.IO.SearchOption searchOption) [0x00008] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at Packages.Rider.Editor.RiderInitializer.Initialize (System.String editorPath) [0x0005e] in .\Library\PackageCache\com.unity.ide.rider@1f60b3138684\Rider\Editor\RiderInitializer.cs:40 
+  at Packages.Rider.Editor.RiderScriptEditor.InitializeInternal (System.String currentEditorPath) [0x002d0] in .\Library\PackageCache\com.unity.ide.rider@1f60b3138684\Rider\Editor\RiderScriptEditor.cs:294 
+  at Packages.Rider.Editor.RiderScriptEditor..cctor () [0x00020] in .\Library\PackageCache\com.unity.ide.rider@1f60b3138684\Rider\Editor\RiderScriptEditor.cs:36 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+Packages.Rider.Editor.RiderScriptEditor:.cctor() (at .\Library\PackageCache\com.unity.ide.rider@1f60b3138684\Rider\Editor\RiderScriptEditor.cs:41)
+System.Runtime.CompilerServices.RuntimeHelpers:RunClassConstructor(IntPtr)
+System.Runtime.CompilerServices.RuntimeHelpers:RunClassConstructor(RuntimeTypeHandle)
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadAttributes(Type[])
+
+(Filename: ./Library/PackageCache/com.unity.ide.rider@1f60b3138684/Rider/Editor/RiderScriptEditor.cs Line: 41)
+
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Reflex LogLevel set to Info
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:Log (object,UnityEngine.Object)
+Reflex.Logging.ReflexLogger:Log (object,Reflex.Logging.LogLevel,UnityEngine.Object) (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Logging/ReflexLogger.cs:37)
+Reflex.Logging.ReflexLogger:.cctor () (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Logging/ReflexLogger.cs:15)
+Reflex.Configuration.ReflexSettings:OnValidate () (at ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Configuration/ReflexSettings.cs:39)
+
+(Filename: ./Library/PackageCache/com.gustavopsantos.reflex@fabfbc86f712/Logging/ReflexLogger.cs Line: 15)
+
+[Licensing::Client] Successfully resolved entitlement details
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  7.065 seconds
+Domain Reload Profiling: 12330ms
+	BeginReloadAssembly (3931ms)
+		ExecutionOrderSort (11ms)
+		DisableScriptedObjects (147ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (6ms)
+		CreateAndSetChildDomain (2511ms)
+	RebuildCommonClasses (48ms)
+	RebuildNativeTypeToScriptingClass (20ms)
+	initialDomainReloadingComplete (84ms)
+	LoadAllAssembliesAndSetupDomain (1181ms)
+		LoadAssemblies (420ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (897ms)
+			TypeCache.Refresh (138ms)
+				TypeCache.ScanAssembly (98ms)
+			BuildScriptInfoCaches (703ms)
+			ResolveRequiredComponents (42ms)
+	FinalizeReload (7066ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (4824ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (98ms)
+			SetLoadedEditorAssemblies (11ms)
+			BeforeProcessingInitializeOnLoad (743ms)
+			ProcessInitializeOnLoadAttributes (3202ms)
+			ProcessInitializeOnLoadMethodAttributes (757ms)
+			AfterProcessingInitializeOnLoad (11ms)
+			EditorAssembliesLoaded (3ms)
+		ExecutionOrderSort2 (8ms)
+		AwakeInstancesAfterBackupRestoration (533ms)
+Start importing Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset using Guid(e79a09360967428cb727002bd123383a) (NativeFormatImporter) -> (artifact id: '5908e93edbddceaa386e806d35eac6a8') in 0.0093158 seconds
+Start importing Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md using Guid(137d97ea47d04e8992bf6041773af89a) (TextScriptImporter) -> (artifact id: 'cbeda44e071fe97d4dbedd2b3b4e3cd6') in 0.0020927 seconds
+Start importing Assets/_Prefabs/Spacevessels/Stoat.prefab using Guid(599b396ff054448db5bccc9307dfb4c9) (PrefabImporter) -> (artifact id: '469c0d0de07215d34d8e39655eee3738') in 0.0879656 seconds
+Start importing Assets/_Graphics/Video/Ark/bench_Nocturne_loop.mp4 using Guid(5130d0c2d87c5309a3e065efa4202a57) (VideoClipImporter)Unexpected timestamp values detected. This can occur in H.264 videos not encoded with the baseline profile. Timestamps will be skewed to correct the playback for B:\FrogletGames\Cosmic-Shore\Assets\_Graphics\Video\Ark\bench_Nocturne_loop.mp4
+Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. B:\FrogletGames\Cosmic-Shore\Assets\_Graphics\Video\Ark\bench_Nocturne_loop.mp4
+0x00007ffe8fbc4e2e (Unity) StackWalker::ShowCallstack
+0x00007ffe913ff369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffe913ffbee (Unity) Stacktrace::GetStacktrace
+0x00007ffe8fb7587f (Unity) DebugStringToFile
+0x00007ffe905bc52f (Unity) LogRepeatingStringWithFlags
+0x00007ffe91e63415 (Unity) WindowsVideoMedia::ExtractDynamicAttributes
+0x00007ffe91e6b7e3 (Unity) WindowsVideoMedia::OpenForRead
+0x00007ffe91e71352 (Unity) WindowsVideoMedia::ThreadedOpen
+0x00007ffe91e713ac (Unity) WindowsVideoMedia::ThreadedOpen
+0x00007ffe91e4ff6d (Unity) MediaAPI::Open
+0x00007ffe922965e3 (Unity) VideoClipImporter::GenerateAssetData
+0x00007ffe9231f88e (Unity) ImportToObjects
+0x00007ffe9231e712 (Unity) ImportAsset
+0x00007ffe923422d9 (Unity) AssetImportWorker::Import
+0x00007ffe92374b1a (Unity) AssetImportManager::ImportInProcess
+0x00007ffe923736b3 (Unity) AssetImportManager::Import
+0x00007ffe923755d2 (Unity) ImportOutOfDateAssets
+0x00007ffe9237e3fa (Unity) RefreshInternalV2
+0x00007ffe92386f17 (Unity) StopAssetImportingV2Internal
+0x00007ffe9237f51c (Unity) RefreshV2
+0x00007ffe922f1073 (Unity) AssetDatabase::Refresh
+0x00007ffe90c22951 (Unity) Application::AutoRefresh
+0x00007ffe90a54674 (Unity) ContainerPlatform::ContainerWndProc
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64dac (USER32) CallWindowProcW
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dce08 (COMCTL32) DefSubclassProc
+0x00007fff59e333f3 (AppUINativePlugin) 
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dccaf (COMCTL32) GetWindowSubclass
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64b6c (USER32) GetFocus
+0x00007fff6ad8f543 (USER32) GetWindowDpiAwarenessContext
+0x00007fff6baba424 (ntdll) KiUserCallbackDispatcher
+0x00007fff68bb1384 (win32u) NtUserMessageCall
+0x00007fff6ad67ddb (USER32) IsWindowEnabled
+0x00007fff6ad67c74 (USER32) IsWindowEnabled
+0x00007fff64c067bd (uxtheme) Ordinal75
+0x00007fff64c45c29 (uxtheme) SetWindowThemeAttribute
+0x00007fff64c088d6 (uxtheme) Ordinal75
+0x00007fff64c08091 (uxtheme) Ordinal75
+0x00007fff6ad6792a (USER32) SendMessageW
+0x00007ffe90a54c4d (Unity) ContainerPlatform::ContainerWndProc
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64dac (USER32) CallWindowProcW
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dce08 (COMCTL32) DefSubclassProc
+0x00007fff59e333f3 (AppUINativePlugin) 
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dccaf (COMCTL32) GetWindowSubclass
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad65dbd (USER32) IsWindowUnicode
+0x00007ffe90a19e08 (Unity) MainMessageLoop
+0x00007ffe90a21a12 (Unity) UnityMain
+0x00007ff6dc742f2a (Unity) __scrt_common_main_seh
+0x00007fff6a41dda7 (KERNEL32) BaseThreadInitThunk
+0x00007fff6ba19c5c (ntdll) RtlUserThreadStart
+
+ -> (artifact id: 'cf196a72206a43c589adf5578394cddf') in 0.3238214 seconds
+Start importing Assets/_Graphics/Video/Ark/converter_Nocturne_convert.mp4 using Guid(9710ea1711f756e0aa9831f17ce6af13) (VideoClipImporter)Unexpected timestamp values detected. This can occur in H.264 videos not encoded with the baseline profile. Timestamps will be skewed to correct the playback for B:\FrogletGames\Cosmic-Shore\Assets\_Graphics\Video\Ark\converter_Nocturne_convert.mp4
+Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. B:\FrogletGames\Cosmic-Shore\Assets\_Graphics\Video\Ark\converter_Nocturne_convert.mp4
+0x00007ffe8fbc4e2e (Unity) StackWalker::ShowCallstack
+0x00007ffe913ff369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffe913ffbee (Unity) Stacktrace::GetStacktrace
+0x00007ffe8fb7587f (Unity) DebugStringToFile
+0x00007ffe905bc52f (Unity) LogRepeatingStringWithFlags
+0x00007ffe91e63415 (Unity) WindowsVideoMedia::ExtractDynamicAttributes
+0x00007ffe91e6b7e3 (Unity) WindowsVideoMedia::OpenForRead
+0x00007ffe91e71352 (Unity) WindowsVideoMedia::ThreadedOpen
+0x00007ffe91e713ac (Unity) WindowsVideoMedia::ThreadedOpen
+0x00007ffe91e4ff6d (Unity) MediaAPI::Open
+0x00007ffe922965e3 (Unity) VideoClipImporter::GenerateAssetData
+0x00007ffe9231f88e (Unity) ImportToObjects
+0x00007ffe9231e712 (Unity) ImportAsset
+0x00007ffe923422d9 (Unity) AssetImportWorker::Import
+0x00007ffe92374b1a (Unity) AssetImportManager::ImportInProcess
+0x00007ffe923736b3 (Unity) AssetImportManager::Import
+0x00007ffe923755d2 (Unity) ImportOutOfDateAssets
+0x00007ffe9237e3fa (Unity) RefreshInternalV2
+0x00007ffe92386f17 (Unity) StopAssetImportingV2Internal
+0x00007ffe9237f51c (Unity) RefreshV2
+0x00007ffe922f1073 (Unity) AssetDatabase::Refresh
+0x00007ffe90c22951 (Unity) Application::AutoRefresh
+0x00007ffe90a54674 (Unity) ContainerPlatform::ContainerWndProc
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64dac (USER32) CallWindowProcW
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dce08 (COMCTL32) DefSubclassProc
+0x00007fff59e333f3 (AppUINativePlugin) 
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dccaf (COMCTL32) GetWindowSubclass
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64b6c (USER32) GetFocus
+0x00007fff6ad8f543 (USER32) GetWindowDpiAwarenessContext
+0x00007fff6baba424 (ntdll) KiUserCallbackDispatcher
+0x00007fff68bb1384 (win32u) NtUserMessageCall
+0x00007fff6ad67ddb (USER32) IsWindowEnabled
+0x00007fff6ad67c74 (USER32) IsWindowEnabled
+0x00007fff64c067bd (uxtheme) Ordinal75
+0x00007fff64c45c29 (uxtheme) SetWindowThemeAttribute
+0x00007fff64c088d6 (uxtheme) Ordinal75
+0x00007fff64c08091 (uxtheme) Ordinal75
+0x00007fff6ad6792a (USER32) SendMessageW
+0x00007ffe90a54c4d (Unity) ContainerPlatform::ContainerWndProc
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64dac (USER32) CallWindowProcW
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dce08 (COMCTL32) DefSubclassProc
+0x00007fff59e333f3 (AppUINativePlugin) 
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dccaf (COMCTL32) GetWindowSubclass
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad65dbd (USER32) IsWindowUnicode
+0x00007ffe90a19e08 (Unity) MainMessageLoop
+0x00007ffe90a21a12 (Unity) UnityMain
+0x00007ff6dc742f2a (Unity) __scrt_common_main_seh
+0x00007fff6a41dda7 (KERNEL32) BaseThreadInitThunk
+0x00007fff6ba19c5c (ntdll) RtlUserThreadStart
+
+ -> (artifact id: '69a8ab3d7247242a531dbbb694606bcf') in 0.2230497 seconds
+Start importing Assets/_Graphics/Video/Ark/bench_Nocturne_held.mp4 using Guid(f84f450538d859e0a56161e44e6741dd) (VideoClipImporter)Unexpected timestamp values detected. This can occur in H.264 videos not encoded with the baseline profile. Timestamps will be skewed to correct the playback for B:\FrogletGames\Cosmic-Shore\Assets\_Graphics\Video\Ark\bench_Nocturne_held.mp4
+Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. B:\FrogletGames\Cosmic-Shore\Assets\_Graphics\Video\Ark\bench_Nocturne_held.mp4
+0x00007ffe8fbc4e2e (Unity) StackWalker::ShowCallstack
+0x00007ffe913ff369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffe913ffbee (Unity) Stacktrace::GetStacktrace
+0x00007ffe8fb7587f (Unity) DebugStringToFile
+0x00007ffe905bc52f (Unity) LogRepeatingStringWithFlags
+0x00007ffe91e63415 (Unity) WindowsVideoMedia::ExtractDynamicAttributes
+0x00007ffe91e6b7e3 (Unity) WindowsVideoMedia::OpenForRead
+0x00007ffe91e71352 (Unity) WindowsVideoMedia::ThreadedOpen
+0x00007ffe91e713ac (Unity) WindowsVideoMedia::ThreadedOpen
+0x00007ffe91e4ff6d (Unity) MediaAPI::Open
+0x00007ffe922965e3 (Unity) VideoClipImporter::GenerateAssetData
+0x00007ffe9231f88e (Unity) ImportToObjects
+0x00007ffe9231e712 (Unity) ImportAsset
+0x00007ffe923422d9 (Unity) AssetImportWorker::Import
+0x00007ffe92374b1a (Unity) AssetImportManager::ImportInProcess
+0x00007ffe923736b3 (Unity) AssetImportManager::Import
+0x00007ffe923755d2 (Unity) ImportOutOfDateAssets
+0x00007ffe9237e3fa (Unity) RefreshInternalV2
+0x00007ffe92386f17 (Unity) StopAssetImportingV2Internal
+0x00007ffe9237f51c (Unity) RefreshV2
+0x00007ffe922f1073 (Unity) AssetDatabase::Refresh
+0x00007ffe90c22951 (Unity) Application::AutoRefresh
+0x00007ffe90a54674 (Unity) ContainerPlatform::ContainerWndProc
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64dac (USER32) CallWindowProcW
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dce08 (COMCTL32) DefSubclassProc
+0x00007fff59e333f3 (AppUINativePlugin) 
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dccaf (COMCTL32) GetWindowSubclass
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64b6c (USER32) GetFocus
+0x00007fff6ad8f543 (USER32) GetWindowDpiAwarenessContext
+0x00007fff6baba424 (ntdll) KiUserCallbackDispatcher
+0x00007fff68bb1384 (win32u) NtUserMessageCall
+0x00007fff6ad67ddb (USER32) IsWindowEnabled
+0x00007fff6ad67c74 (USER32) IsWindowEnabled
+0x00007fff64c067bd (uxtheme) Ordinal75
+0x00007fff64c45c29 (uxtheme) SetWindowThemeAttribute
+0x00007fff64c088d6 (uxtheme) Ordinal75
+0x00007fff64c08091 (uxtheme) Ordinal75
+0x00007fff6ad6792a (USER32) SendMessageW
+0x00007ffe90a54c4d (Unity) ContainerPlatform::ContainerWndProc
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64dac (USER32) CallWindowProcW
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dce08 (COMCTL32) DefSubclassProc
+0x00007fff59e333f3 (AppUINativePlugin) 
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dccaf (COMCTL32) GetWindowSubclass
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad65dbd (USER32) IsWindowUnicode
+0x00007ffe90a19e08 (Unity) MainMessageLoop
+0x00007ffe90a21a12 (Unity) UnityMain
+0x00007ff6dc742f2a (Unity) __scrt_common_main_seh
+0x00007fff6a41dda7 (KERNEL32) BaseThreadInitThunk
+0x00007fff6ba19c5c (ntdll) RtlUserThreadStart
+
+ -> (artifact id: '5903d81c55fa533b7ea95aa1fe4b6ef6') in 0.218126 seconds
+Start importing Assets/_Graphics/Video/Ark/bench_Nocturne_pickup.mp4 using Guid(0bce1100eb7b562996fd2543184d214b) (VideoClipImporter)Unexpected timestamp values detected. This can occur in H.264 videos not encoded with the baseline profile. Timestamps will be skewed to correct the playback for B:\FrogletGames\Cosmic-Shore\Assets\_Graphics\Video\Ark\bench_Nocturne_pickup.mp4
+Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. B:\FrogletGames\Cosmic-Shore\Assets\_Graphics\Video\Ark\bench_Nocturne_pickup.mp4
+0x00007ffe8fbc4e2e (Unity) StackWalker::ShowCallstack
+0x00007ffe913ff369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffe913ffbee (Unity) Stacktrace::GetStacktrace
+0x00007ffe8fb7587f (Unity) DebugStringToFile
+0x00007ffe905bc52f (Unity) LogRepeatingStringWithFlags
+0x00007ffe91e63415 (Unity) WindowsVideoMedia::ExtractDynamicAttributes
+0x00007ffe91e6b7e3 (Unity) WindowsVideoMedia::OpenForRead
+0x00007ffe91e71352 (Unity) WindowsVideoMedia::ThreadedOpen
+0x00007ffe91e713ac (Unity) WindowsVideoMedia::ThreadedOpen
+0x00007ffe91e4ff6d (Unity) MediaAPI::Open
+0x00007ffe922965e3 (Unity) VideoClipImporter::GenerateAssetData
+0x00007ffe9231f88e (Unity) ImportToObjects
+0x00007ffe9231e712 (Unity) ImportAsset
+0x00007ffe923422d9 (Unity) AssetImportWorker::Import
+0x00007ffe92374b1a (Unity) AssetImportManager::ImportInProcess
+0x00007ffe923736b3 (Unity) AssetImportManager::Import
+0x00007ffe923755d2 (Unity) ImportOutOfDateAssets
+0x00007ffe9237e3fa (Unity) RefreshInternalV2
+0x00007ffe92386f17 (Unity) StopAssetImportingV2Internal
+0x00007ffe9237f51c (Unity) RefreshV2
+0x00007ffe922f1073 (Unity) AssetDatabase::Refresh
+0x00007ffe90c22951 (Unity) Application::AutoRefresh
+0x00007ffe90a54674 (Unity) ContainerPlatform::ContainerWndProc
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64dac (USER32) CallWindowProcW
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dce08 (COMCTL32) DefSubclassProc
+0x00007fff59e333f3 (AppUINativePlugin) 
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dccaf (COMCTL32) GetWindowSubclass
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64b6c (USER32) GetFocus
+0x00007fff6ad8f543 (USER32) GetWindowDpiAwarenessContext
+0x00007fff6baba424 (ntdll) KiUserCallbackDispatcher
+0x00007fff68bb1384 (win32u) NtUserMessageCall
+0x00007fff6ad67ddb (USER32) IsWindowEnabled
+0x00007fff6ad67c74 (USER32) IsWindowEnabled
+0x00007fff64c067bd (uxtheme) Ordinal75
+0x00007fff64c45c29 (uxtheme) SetWindowThemeAttribute
+0x00007fff64c088d6 (uxtheme) Ordinal75
+0x00007fff64c08091 (uxtheme) Ordinal75
+0x00007fff6ad6792a (USER32) SendMessageW
+0x00007ffe90a54c4d (Unity) ContainerPlatform::ContainerWndProc
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64dac (USER32) CallWindowProcW
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dce08 (COMCTL32) DefSubclassProc
+0x00007fff59e333f3 (AppUINativePlugin) 
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dccaf (COMCTL32) GetWindowSubclass
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad65dbd (USER32) IsWindowUnicode
+0x00007ffe90a19e08 (Unity) MainMessageLoop
+0x00007ffe90a21a12 (Unity) UnityMain
+0x00007ff6dc742f2a (Unity) __scrt_common_main_seh
+0x00007fff6a41dda7 (KERNEL32) BaseThreadInitThunk
+0x00007fff6ba19c5c (ntdll) RtlUserThreadStart
+
+ -> (artifact id: '831b812ceb9432ef374ccf5e7ed655e6') in 0.2466797 seconds
+Start importing Assets/_Graphics/Video/Ark/bench_Nocturne_putdown.mp4 using Guid(3b2e9794215c523087f8026ea00e0db5) (VideoClipImporter)Unexpected timestamp values detected. This can occur in H.264 videos not encoded with the baseline profile. Timestamps will be skewed to correct the playback for B:\FrogletGames\Cosmic-Shore\Assets\_Graphics\Video\Ark\bench_Nocturne_putdown.mp4
+Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. B:\FrogletGames\Cosmic-Shore\Assets\_Graphics\Video\Ark\bench_Nocturne_putdown.mp4
+0x00007ffe8fbc4e2e (Unity) StackWalker::ShowCallstack
+0x00007ffe913ff369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffe913ffbee (Unity) Stacktrace::GetStacktrace
+0x00007ffe8fb7587f (Unity) DebugStringToFile
+0x00007ffe905bc52f (Unity) LogRepeatingStringWithFlags
+0x00007ffe91e63415 (Unity) WindowsVideoMedia::ExtractDynamicAttributes
+0x00007ffe91e6b7e3 (Unity) WindowsVideoMedia::OpenForRead
+0x00007ffe91e71352 (Unity) WindowsVideoMedia::ThreadedOpen
+0x00007ffe91e713ac (Unity) WindowsVideoMedia::ThreadedOpen
+0x00007ffe91e4ff6d (Unity) MediaAPI::Open
+0x00007ffe922965e3 (Unity) VideoClipImporter::GenerateAssetData
+0x00007ffe9231f88e (Unity) ImportToObjects
+0x00007ffe9231e712 (Unity) ImportAsset
+0x00007ffe923422d9 (Unity) AssetImportWorker::Import
+0x00007ffe92374b1a (Unity) AssetImportManager::ImportInProcess
+0x00007ffe923736b3 (Unity) AssetImportManager::Import
+0x00007ffe923755d2 (Unity) ImportOutOfDateAssets
+0x00007ffe9237e3fa (Unity) RefreshInternalV2
+0x00007ffe92386f17 (Unity) StopAssetImportingV2Internal
+0x00007ffe9237f51c (Unity) RefreshV2
+0x00007ffe922f1073 (Unity) AssetDatabase::Refresh
+0x00007ffe90c22951 (Unity) Application::AutoRefresh
+0x00007ffe90a54674 (Unity) ContainerPlatform::ContainerWndProc
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64dac (USER32) CallWindowProcW
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dce08 (COMCTL32) DefSubclassProc
+0x00007fff59e333f3 (AppUINativePlugin) 
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dccaf (COMCTL32) GetWindowSubclass
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64b6c (USER32) GetFocus
+0x00007fff6ad8f543 (USER32) GetWindowDpiAwarenessContext
+0x00007fff6baba424 (ntdll) KiUserCallbackDispatcher
+0x00007fff68bb1384 (win32u) NtUserMessageCall
+0x00007fff6ad67ddb (USER32) IsWindowEnabled
+0x00007fff6ad67c74 (USER32) IsWindowEnabled
+0x00007fff64c067bd (uxtheme) Ordinal75
+0x00007fff64c45c29 (uxtheme) SetWindowThemeAttribute
+0x00007fff64c088d6 (uxtheme) Ordinal75
+0x00007fff64c08091 (uxtheme) Ordinal75
+0x00007fff6ad6792a (USER32) SendMessageW
+0x00007ffe90a54c4d (Unity) ContainerPlatform::ContainerWndProc
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64dac (USER32) CallWindowProcW
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dce08 (COMCTL32) DefSubclassProc
+0x00007fff59e333f3 (AppUINativePlugin) 
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dccaf (COMCTL32) GetWindowSubclass
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad65dbd (USER32) IsWindowUnicode
+0x00007ffe90a19e08 (Unity) MainMessageLoop
+0x00007ffe90a21a12 (Unity) UnityMain
+0x00007ff6dc742f2a (Unity) __scrt_common_main_seh
+0x00007fff6a41dda7 (KERNEL32) BaseThreadInitThunk
+0x00007fff6ba19c5c (ntdll) RtlUserThreadStart
+
+ -> (artifact id: '2554e0a8cc95f8632e0d34f2f51af728') in 0.2450953 seconds
+Start importing Assets/_Graphics/Video/Ark/converter_Nocturne_loop.mp4 using Guid(5d5e679222c858e6ba4d939528e73c0d) (VideoClipImporter)Unexpected timestamp values detected. This can occur in H.264 videos not encoded with the baseline profile. Timestamps will be skewed to correct the playback for B:\FrogletGames\Cosmic-Shore\Assets\_Graphics\Video\Ark\converter_Nocturne_loop.mp4
+Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. B:\FrogletGames\Cosmic-Shore\Assets\_Graphics\Video\Ark\converter_Nocturne_loop.mp4
+0x00007ffe8fbc4e2e (Unity) StackWalker::ShowCallstack
+0x00007ffe913ff369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffe913ffbee (Unity) Stacktrace::GetStacktrace
+0x00007ffe8fb7587f (Unity) DebugStringToFile
+0x00007ffe905bc52f (Unity) LogRepeatingStringWithFlags
+0x00007ffe91e63415 (Unity) WindowsVideoMedia::ExtractDynamicAttributes
+0x00007ffe91e6b7e3 (Unity) WindowsVideoMedia::OpenForRead
+0x00007ffe91e71352 (Unity) WindowsVideoMedia::ThreadedOpen
+0x00007ffe91e713ac (Unity) WindowsVideoMedia::ThreadedOpen
+0x00007ffe91e4ff6d (Unity) MediaAPI::Open
+0x00007ffe922965e3 (Unity) VideoClipImporter::GenerateAssetData
+0x00007ffe9231f88e (Unity) ImportToObjects
+0x00007ffe9231e712 (Unity) ImportAsset
+0x00007ffe923422d9 (Unity) AssetImportWorker::Import
+0x00007ffe92374b1a (Unity) AssetImportManager::ImportInProcess
+0x00007ffe923736b3 (Unity) AssetImportManager::Import
+0x00007ffe923755d2 (Unity) ImportOutOfDateAssets
+0x00007ffe9237e3fa (Unity) RefreshInternalV2
+0x00007ffe92386f17 (Unity) StopAssetImportingV2Internal
+0x00007ffe9237f51c (Unity) RefreshV2
+0x00007ffe922f1073 (Unity) AssetDatabase::Refresh
+0x00007ffe90c22951 (Unity) Application::AutoRefresh
+0x00007ffe90a54674 (Unity) ContainerPlatform::ContainerWndProc
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64dac (USER32) CallWindowProcW
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dce08 (COMCTL32) DefSubclassProc
+0x00007fff59e333f3 (AppUINativePlugin) 
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dccaf (COMCTL32) GetWindowSubclass
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64b6c (USER32) GetFocus
+0x00007fff6ad8f543 (USER32) GetWindowDpiAwarenessContext
+0x00007fff6baba424 (ntdll) KiUserCallbackDispatcher
+0x00007fff68bb1384 (win32u) NtUserMessageCall
+0x00007fff6ad67ddb (USER32) IsWindowEnabled
+0x00007fff6ad67c74 (USER32) IsWindowEnabled
+0x00007fff64c067bd (uxtheme) Ordinal75
+0x00007fff64c45c29 (uxtheme) SetWindowThemeAttribute
+0x00007fff64c088d6 (uxtheme) Ordinal75
+0x00007fff64c08091 (uxtheme) Ordinal75
+0x00007fff6ad6792a (USER32) SendMessageW
+0x00007ffe90a54c4d (Unity) ContainerPlatform::ContainerWndProc
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64dac (USER32) CallWindowProcW
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dce08 (COMCTL32) DefSubclassProc
+0x00007fff59e333f3 (AppUINativePlugin) 
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dccaf (COMCTL32) GetWindowSubclass
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad65dbd (USER32) IsWindowUnicode
+0x00007ffe90a19e08 (Unity) MainMessageLoop
+0x00007ffe90a21a12 (Unity) UnityMain
+0x00007ff6dc742f2a (Unity) __scrt_common_main_seh
+0x00007fff6a41dda7 (KERNEL32) BaseThreadInitThunk
+0x00007fff6ba19c5c (ntdll) RtlUserThreadStart
+
+ -> (artifact id: '385e3e9938cf375dc7ba9cc683103d5a') in 0.1999108 seconds
+Start importing Assets/_Graphics/Video/Ark/converter_Nocturne_done.mp4 using Guid(1e79eac0756e5a209c9b02cc44c0782a) (VideoClipImporter)Unexpected timestamp values detected. This can occur in H.264 videos not encoded with the baseline profile. Timestamps will be skewed to correct the playback for B:\FrogletGames\Cosmic-Shore\Assets\_Graphics\Video\Ark\converter_Nocturne_done.mp4
+Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. B:\FrogletGames\Cosmic-Shore\Assets\_Graphics\Video\Ark\converter_Nocturne_done.mp4
+0x00007ffe8fbc4e2e (Unity) StackWalker::ShowCallstack
+0x00007ffe913ff369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffe913ffbee (Unity) Stacktrace::GetStacktrace
+0x00007ffe8fb7587f (Unity) DebugStringToFile
+0x00007ffe905bc52f (Unity) LogRepeatingStringWithFlags
+0x00007ffe91e63415 (Unity) WindowsVideoMedia::ExtractDynamicAttributes
+0x00007ffe91e6b7e3 (Unity) WindowsVideoMedia::OpenForRead
+0x00007ffe91e71352 (Unity) WindowsVideoMedia::ThreadedOpen
+0x00007ffe91e713ac (Unity) WindowsVideoMedia::ThreadedOpen
+0x00007ffe91e4ff6d (Unity) MediaAPI::Open
+0x00007ffe922965e3 (Unity) VideoClipImporter::GenerateAssetData
+0x00007ffe9231f88e (Unity) ImportToObjects
+0x00007ffe9231e712 (Unity) ImportAsset
+0x00007ffe923422d9 (Unity) AssetImportWorker::Import
+0x00007ffe92374b1a (Unity) AssetImportManager::ImportInProcess
+0x00007ffe923736b3 (Unity) AssetImportManager::Import
+0x00007ffe923755d2 (Unity) ImportOutOfDateAssets
+0x00007ffe9237e3fa (Unity) RefreshInternalV2
+0x00007ffe92386f17 (Unity) StopAssetImportingV2Internal
+0x00007ffe9237f51c (Unity) RefreshV2
+0x00007ffe922f1073 (Unity) AssetDatabase::Refresh
+0x00007ffe90c22951 (Unity) Application::AutoRefresh
+0x00007ffe90a54674 (Unity) ContainerPlatform::ContainerWndProc
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64dac (USER32) CallWindowProcW
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dce08 (COMCTL32) DefSubclassProc
+0x00007fff59e333f3 (AppUINativePlugin) 
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dccaf (COMCTL32) GetWindowSubclass
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64b6c (USER32) GetFocus
+0x00007fff6ad8f543 (USER32) GetWindowDpiAwarenessContext
+0x00007fff6baba424 (ntdll) KiUserCallbackDispatcher
+0x00007fff68bb1384 (win32u) NtUserMessageCall
+0x00007fff6ad67ddb (USER32) IsWindowEnabled
+0x00007fff6ad67c74 (USER32) IsWindowEnabled
+0x00007fff64c067bd (uxtheme) Ordinal75
+0x00007fff64c45c29 (uxtheme) SetWindowThemeAttribute
+0x00007fff64c088d6 (uxtheme) Ordinal75
+0x00007fff64c08091 (uxtheme) Ordinal75
+0x00007fff6ad6792a (USER32) SendMessageW
+0x00007ffe90a54c4d (Unity) ContainerPlatform::ContainerWndProc
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad64dac (USER32) CallWindowProcW
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dce08 (COMCTL32) DefSubclassProc
+0x00007fff59e333f3 (AppUINativePlugin) 
+0x00007fff4c5dced8 (COMCTL32) DefSubclassProc
+0x00007fff4c5dccaf (COMCTL32) GetWindowSubclass
+0x00007fff6ad652e6 (USER32) CallWindowProcW
+0x00007fff6ad65dbd (USER32) IsWindowUnicode
+0x00007ffe90a19e08 (Unity) MainMessageLoop
+0x00007ffe90a21a12 (Unity) UnityMain
+0x00007ff6dc742f2a (Unity) __scrt_common_main_seh
+0x00007fff6a41dda7 (KERNEL32) BaseThreadInitThunk
+0x00007fff6ba19c5c (ntdll) RtlUserThreadStart
+
+ -> (artifact id: 'ad56ec0a93ab560cb3986193cae57042') in 0.1985243 seconds
+Refreshing native plugins compatible for Editor in 19.02 ms, found 15 plugins.
+Preloading 2 native plugins for Editor in 0.13 ms.
+Asset Pipeline Refresh (id=36df2ceb82bfc7446bb922e6f0d0a687): Total: 67.893 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+	Summary:
+		Imports: total=18 (actual=10, local cache=8, cache server=0)
+		Asset DB Process Time: managed=4 ms, native=9522 ms
+		Asset DB Callback time: managed=890 ms, native=36 ms
+		Scripting: domain reloads=1, domain reload time=5309 ms, compile time=52130 ms, other=0 ms
+		Project Asset Count: scripts=4791, non-scripts=15358
+		Asset File Changes: new=0, changed=23, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeCustomDependenciesCallbacks: 0.002ms
+	InvokePackagesCallback: 2.830ms
+	ApplyChangesToAssetFolders: 1.065ms
+	Scan: 67.982ms
+	OnSourceAssetsModified: 0.178ms
+	CategorizeAssetsWithTransientArtifact: 0.248ms
+	ProcessAssetsWithTransientArtifactChanges: 26.180ms
+	CategorizeAssets: 271.188ms
+	ImportOutOfDateAssets: 8956.164ms (-45033.453ms without children)
+		ImportManagerImport: 1783.533ms (21.202ms without children)
+			ImportInProcess: 1762.161ms
+			UpdateCategorizedAssets: 0.169ms
+		CompileScripts: 52129.829ms
+		CollectScriptTypesHashes: 25.295ms
+		ReloadNativeAssets: 14.662ms
+		UnloadImportedAssets: 11.851ms
+		ReloadImportedAssets: 16.357ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 3.896ms
+		InitializingProgressBar: 0.001ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.001ms
+		OnDemandSchedulerStart: 4.193ms
+	PostProcessAllAssets: 894.779ms
+	Hotreload: 30.668ms
+	GatherAllCurrentPrimaryArtifactRevisions: 1.590ms
+	UnloadStreamsBegin: 0.004ms
+	PersistCurrentRevisions: 1.483ms
+	UnloadStreamsEnd: 0.002ms
+	GenerateScriptTypeHashes: 32.792ms
+	Untracked: 57638.374ms
+
+[INFO ] [relay] log Auto-shutdown timer fired after 180s inactivity, shutting down: Dedicated client disconnected
+[INFO ] [relay] log Shutdown: Initiating graceful shutdown: Dedicated client disconnected
+Asset Pipeline Refresh (id=afc7a2a4fc8a44a4c938595e433fdeae): Total: 0.028 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+Unloading 16869 unused Assets / (85.8 MB). Loaded Objects now: 50941.
+Memory consumption went from 5.16 GB to 5.08 GB.
+Total: 132.386100 ms (FindLiveObjects: 8.654200 ms CreateObjectMapping: 12.402400 ms MarkObjects: 62.748700 ms  DeleteObjects: 48.578200 ms)
+
+[Licensing::Client] Successfully resolved entitlement details
+[INFO ] [relay] relay.startup port=9001 mcpClientPort=9002 editorPid=22456
+[INFO ] [relay] log === RELAY SERVER STARTED === (unity-ai-relay v1.0.12-build.96)
+[INFO ] [relay] log Starting relay server...
+[INFO ] [relay] log Command line arguments: ["bun","B:/~BUN/root/relay_win.exe","--relay","--port","9001","--mcp-client-port","9002","--editor-pid","22456","--shutdown-delay","180","--log-dir","B:\\FrogletGames\\Cosmic-Shore\\Logs"]
+[INFO ] [relay] log Parsed config: {"port":9001,"mcpClientPort":9002,"editorPid":"22456","shutdownDelaySeconds":180}
+[INFO ] [relay] log Initializing relay components...
+[INFO ] [relay] log Creating RelayEditor...
+[INFO ] [relay] log WebSocket server started
+[INFO ] [relay] log Relay server initialization completed
+[INFO ] [relay] log MCP Client initialized at port: 9002
+[WARN ] [relay] log [shell-env] Shell environment did not contain a PATH variable
+[INFO ] [relay] log Unity MCP Relay server started | Port: 9002 | Endpoints: /mcp/start-server, /mcp/stop-server, /mcp/server-status, /mcp/call-tool
+[INFO ] [relay] log Unity client connected with ID: editor-22456-xnymkn (relay 1.0.12-build.96)
+[INFO ] [relay] connection.established clientId=editor-22456-xnymkn port=9001
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+UPID Received '3030fd69-28ab-433f-b4bd-22b9b93c5118'.
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+Asset Pipeline Refresh (id=8a11bd80f290ff045960f53e0dca5cab): Total: 0.014 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Successfully resolved entitlement details
+[LAYOUT] About to save layout B:\FrogletGames\Cosmic-Shore\UserSettings\Layouts\default-6000.dwlt
+[LAYOUT] About to save layout C:/Users/yskha/AppData/Roaming/Unity/Editor-5.x/Preferences\Layouts\current\default-6000.dwlt
+Pipeline Server stopped
+Unloading 17 Unused Serialized files (Serialized files now loaded: 0)
+[INFO ] [relay] log Shutdown request received from client editor-22456-xnymkn
+[INFO ] [relay] log Unity client requested immediate shutdown - shutting down now, reason: Shutdown requested by client
+[INFO ] [relay] log Shutdown: Initiating graceful shutdown: Shutdown requested by client
+SUCCESS: The process with PID 21892 (child process of PID 4848) has been terminated.
+SUCCESS: The process with PID 4848 (child process of PID 22456) has been terminated.
+Killing ADB server in 0.1099793 seconds.
+Refreshing native plugins compatible for Editor in 979.87 ms, found 15 plugins.
+Preloading 2 native plugins for Editor in 0.20 ms.
+Asset Pipeline Refresh (id=ddba6cd70df6f5b4e89e213d9522b0a2): Total: 6.182 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	Summary:
+		Imports: total=2 (actual=0, local cache=2, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=601 ms
+		Asset DB Callback time: managed=63 ms, native=5517 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=4791, non-scripts=15358
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 3
+	InvokeCustomDependenciesCallbacks: 0.001ms
+	InvokePackagesCallback: 0.001ms
+	ApplyChangesToAssetFolders: 0.781ms
+	Scan: 273.062ms
+	OnSourceAssetsModified: 2.269ms
+	CategorizeAssetsWithTransientArtifact: 0.013ms
+	ProcessAssetsWithTransientArtifactChanges: 0.728ms
+	CategorizeAssets: 123.547ms
+	ImportOutOfDateAssets: 127.224ms (2.047ms without children)
+		ReloadNativeAssets: 3.111ms
+		UnloadImportedAssets: 9.914ms
+		ReloadImportedAssets: 101.210ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 5.499ms
+		InitializingProgressBar: 0.001ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.002ms
+		OnDemandSchedulerStart: 5.441ms
+	PostProcessAllAssets: 4581.023ms
+	Hotreload: 997.524ms
+	GatherAllCurrentPrimaryArtifactRevisions: 4.533ms
+	UnloadStreamsBegin: 1.868ms
+	PersistCurrentRevisions: 2.204ms
+	UnloadStreamsEnd: 0.945ms
+	Untracked: 66.552ms
+
+Start importing Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigureMaelstromView.prefab using Guid(ed93dc5ea823c1def2fdf7422454ed55) (PrefabImporter) -> (artifact id: '859cef112b45deffd48dbeb2b433b29e') in 2.1444801 seconds
+Refreshing native plugins compatible for Editor in 69.65 ms, found 15 plugins.
+Preloading 2 native plugins for Editor in 0.21 ms.
+Asset Pipeline Refresh (id=2c221849f489af748b522ac711d5a7f4): Total: 10.753 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=10626 ms
+		Asset DB Callback time: managed=22 ms, native=103 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=4791, non-scripts=15358
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 6
+	InvokeCustomDependenciesCallbacks: 0.001ms
+	InvokePackagesCallback: 0.001ms
+	ApplyChangesToAssetFolders: 0.436ms
+	Scan: 58.625ms
+	OnSourceAssetsModified: 0.099ms
+	CategorizeAssetsWithTransientArtifact: 0.024ms
+	ProcessAssetsWithTransientArtifactChanges: 0.954ms
+	CategorizeAssets: 7554.630ms
+	ImportOutOfDateAssets: 2381.965ms (-183.205ms without children)
+		ImportManagerImport: 2347.985ms (200.442ms without children)
+			ImportInProcess: 2147.465ms
+			UpdateCategorizedAssets: 0.078ms
+		ReloadNativeAssets: 14.271ms
+		UnloadImportedAssets: 5.422ms
+		ReloadImportedAssets: 185.298ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 6.838ms
+		InitializingProgressBar: 0.018ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.002ms
+		OnDemandSchedulerStart: 5.334ms
+	PostProcessAllAssets: 33.230ms
+	Hotreload: 92.739ms
+	GatherAllCurrentPrimaryArtifactRevisions: 14.550ms
+	UnloadStreamsBegin: 0.614ms
+	PersistCurrentRevisions: 2.533ms
+	UnloadStreamsEnd: 0.002ms
+	Untracked: 612.234ms
+
+Start importing Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigureArenaView.prefab using Guid(6dce9d2b4c537f3cc986159e82e8ed41) (PrefabImporter) -> (artifact id: '55a77a49f35e0128a479f67f37845d1d') in 0.3844756 seconds
+Refreshing native plugins compatible for Editor in 398.65 ms, found 15 plugins.
+Preloading 2 native plugins for Editor in 0.20 ms.
+Asset Pipeline Refresh (id=1f428259ff98d754b90bd7bdc2c26112): Total: 1.584 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=1 ms, native=1053 ms
+		Asset DB Callback time: managed=53 ms, native=475 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=4791, non-scripts=15358
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 6
+	InvokeCustomDependenciesCallbacks: 0.001ms
+	InvokePackagesCallback: 0.001ms
+	ApplyChangesToAssetFolders: 0.370ms
+	Scan: 22.215ms
+	OnSourceAssetsModified: 0.098ms
+	CategorizeAssetsWithTransientArtifact: 0.030ms
+	ProcessAssetsWithTransientArtifactChanges: 0.403ms
+	CategorizeAssets: 125.236ms
+	ImportOutOfDateAssets: 867.813ms (-206.953ms without children)
+		ImportManagerImport: 633.888ms (247.284ms without children)
+			ImportInProcess: 386.389ms
+			UpdateCategorizedAssets: 0.214ms
+		ReloadNativeAssets: 133.586ms
+		UnloadImportedAssets: 23.583ms
+		ReloadImportedAssets: 212.685ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 38.557ms
+		InitializingProgressBar: 0.223ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.003ms
+		OnDemandSchedulerStart: 32.242ms
+	PostProcessAllAssets: 92.887ms
+	Hotreload: 436.266ms
+	GatherAllCurrentPrimaryArtifactRevisions: 3.164ms
+	UnloadStreamsBegin: 0.814ms
+	PersistCurrentRevisions: 2.413ms
+	UnloadStreamsEnd: 0.002ms
+	Untracked: 32.331ms
+
+Start importing Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigureView.prefab using Guid(2689c230efa4b23ef1439882fe2dbe4a) (PrefabImporter) -> (artifact id: '9e2f2813898b0b17c9c4505ca7ff114d') in 0.3007373 seconds
+Start importing Assets/_Prefabs/ArcadeGameConfigureModal.prefab using Guid(1cc3c5b34dfd8074b9e2f436955062b3) (PrefabImporter) -> (artifact id: '68fe5f625dbf9aac398b883a1ac0bd9f') in 0.3571526 seconds
+Refreshing native plugins compatible for Editor in 54.73 ms, found 15 plugins.
+Preloading 2 native plugins for Editor in 0.19 ms.
+Asset Pipeline Refresh (id=1536e0d1b6633884d9e03b6a5dd714dc): Total: 2.083 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	Summary:
+		Imports: total=2 (actual=2, local cache=0, cache server=0)
+		Asset DB Process Time: managed=8 ms, native=1975 ms
+		Asset DB Callback time: managed=17 ms, native=82 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=4791, non-scripts=15358
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 6
+	InvokeCustomDependenciesCallbacks: 0.000ms
+	InvokePackagesCallback: 0.001ms
+	ApplyChangesToAssetFolders: 3.561ms
+	Scan: 68.963ms
+	OnSourceAssetsModified: 0.106ms
+	CategorizeAssetsWithTransientArtifact: 0.025ms
+	ProcessAssetsWithTransientArtifactChanges: 0.282ms
+	CategorizeAssets: 309.097ms
+	ImportOutOfDateAssets: 1547.600ms (-549.769ms without children)
+		ImportManagerImport: 1278.582ms (601.186ms without children)
+			ImportInProcess: 677.309ms
+			UpdateCategorizedAssets: 0.086ms
+		ReloadNativeAssets: 178.736ms
+		UnloadImportedAssets: 41.851ms
+		ReloadImportedAssets: 560.347ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 16.480ms
+		InitializingProgressBar: 0.024ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.002ms
+		OnDemandSchedulerStart: 21.346ms
+	PostProcessAllAssets: 33.068ms
+	Hotreload: 66.320ms
+	GatherAllCurrentPrimaryArtifactRevisions: 1.881ms
+	UnloadStreamsBegin: 1.452ms
+	PersistCurrentRevisions: 1.486ms
+	UnloadStreamsEnd: 0.002ms
+	Untracked: 49.153ms
+
+Start importing ProjectSettings/EditorBuildSettings.asset using Guid(0000000000000000b000000000000000) (LibraryAssetImporter) -> (artifact id: '71aeaa74bcb4a3cb07150a69434c2c02') in 0.0077403 seconds
+Start importing Assets/_Graphics/Materials/ArkEngineTrail.mat using Guid(a31aea53d72743d3afa7cba41a3530f5) (NativeFormatImporter) -> (artifact id: 'ea1841b9fd591211300c35b7b468e7fd') in 0.016119 seconds
+Start importing Assets/_Graphics/Materials/Shaders/UI/SelectionRim.mat using Guid(0defcded7bc8cac24aa943184e47ffed) (NativeFormatImporter) -> (artifact id: 'c6eb17bf456d738f6fca73a832419419') in 0.0153621 seconds
+Start importing Assets/Unity Assests/TextMesh Pro/Resources/Fonts & Materials/ALDRICH-REGULAR SDF.asset using Guid(6ab8eca0e6e2b7c4a8a495d9afae2053) (NativeFormatImporter) -> (artifact id: 'ababb1ce0ba86854a47f963a017641ab') in 0.0128561 seconds
+Start importing Assets/_Graphics/Fonts/ChakraPetch/ChakraPetch-SemiBold SDF.asset using Guid(9f6e2fcf98f99f3ed5ff96934bb43d6d) (NativeFormatImporter) -> (artifact id: 'c82024d3dcc4ea6e74b0a76b64d53afc') in 0.0762856 seconds
+Refreshing native plugins compatible for Editor in 61.83 ms, found 15 plugins.
+Preloading 2 native plugins for Editor in 0.23 ms.
+Asset Pipeline Refresh (id=eabf66c5a4bea9842914dc588bce7f4c): Total: 1.008 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	Summary:
+		Imports: total=5 (actual=5, local cache=0, cache server=0)
+		Asset DB Process Time: managed=4 ms, native=746 ms
+		Asset DB Callback time: managed=104 ms, native=152 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=4791, non-scripts=15358
+		Asset File Changes: new=0, changed=4, moved=0, deleted=0
+		Scan Filter Count: 16
+	InvokeCustomDependenciesCallbacks: 0.001ms
+	InvokePackagesCallback: 0.001ms
+	ApplyChangesToAssetFolders: 0.628ms
+	Scan: 28.630ms
+	OnSourceAssetsModified: 0.194ms
+	CategorizeAssetsWithTransientArtifact: 0.032ms
+	ProcessAssetsWithTransientArtifactChanges: 0.204ms
+	CategorizeAssets: 228.897ms
+	ImportOutOfDateAssets: 449.951ms (38.585ms without children)
+		ImportManagerImport: 201.476ms (58.482ms without children)
+			ImportInProcess: 142.865ms
+			UpdateCategorizedAssets: 0.128ms
+		ReloadNativeAssets: 168.042ms
+		UnloadImportedAssets: 0.313ms
+		ReloadImportedAssets: 0.001ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 7.892ms
+		InitializingProgressBar: 0.021ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.002ms
+		OnDemandSchedulerStart: 33.621ms
+	PostProcessAllAssets: 111.232ms
+	Hotreload: 145.711ms
+	GatherAllCurrentPrimaryArtifactRevisions: 2.523ms
+	UnloadStreamsBegin: 0.003ms
+	PersistCurrentRevisions: 1.569ms
+	UnloadStreamsEnd: 0.136ms
+	Untracked: 38.315ms
+
+Unloading 180 unused Assets / (15.5 KB). Loaded Objects now: 51211.
+Memory consumption went from 4.71 GB to 4.71 GB.
+Total: 279.751200 ms (FindLiveObjects: 7.246100 ms CreateObjectMapping: 9.135200 ms MarkObjects: 262.885400 ms  DeleteObjects: 0.482700 ms)
+
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread stopped.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+[Licensing::IpcConnector] LicenseClient-yskha-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-yskha channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+abort_threads: Failed aborting id: 0000000000005770, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000005770, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 4864
+[usbmuxd] Stop listen thread
+[usbmuxd] Listen thread exiting
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1796852621438,"processId":22456,"allocatedMemory":38386238,"memoryLabels":[{"Default":29317},{"Permanent":15236},{"NewDelete":1378545},{"Thread":4249736},{"Manager":3115053},{"VertexData":8},{"Geometry":816},{"Texture":296},{"Shader":98805},{"Material":24},{"GfxDevice":58232},{"GfxThread":35328},{"Audio":2664},{"FreeType":8},{"FontEngine":736},{"Physics":2090},{"Physics2D":16},{"Serialization":497144},{"Input":14984},{"JobScheduler":33024},{"TextLib":18520},{"Mono":32},{"MonoCode":704},{"ScriptingNativeRuntime":155060},{"BaseObject":1669328},{"Resource":1336},{"Renderer":3008},{"Transform":4685},{"File":74249},{"WebCam":616},{"Culling":32},{"Terrain":11394},{"Wind":24},{"STL":40},{"String":15003},{"DynamicArray":1201450},{"HashMap":1143472},{"Utility":2660470},{"PoolAlloc":11800},{"AI":80},{"TypeTree":1018597},{"ScriptManager":512},{"RuntimeInitializeOnLoadManager":64},{"SpriteAtlas":112},{"GI":7792},{"Director":8240},{"CloudService":9360},{"WebRequest":4713},{"VR":47994},{"SceneManager":504},{"Video":208},{"LazyScriptCache":32},{"NativeArray":26312},{"Camera":17},{"Secure":3521},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":560},{"Hierarchy":608},{"CoreStats":13112},{"Identifiers":12960},{"Gui":293},{"EditorUtility":408933},{"VersionControl":4},{"Undo":947},{"AssetDatabase":20047119},{"EditorGi":328},{"UnityConnect":29472},{"Upm":1972},{"AssetCompliance":64},{"DrivenProperties":72},{"ChannelService":384},{"LocalIPC":260},{"ProfilerEditor":9746},{"CoreBusinessMetrics":2908},{"TLS":34465},{"Licensing":776},{"AssetReference":32},{"IPCStream":32}]}
+
