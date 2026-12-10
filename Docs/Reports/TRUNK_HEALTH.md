@@ -80,8 +80,8 @@ pushes while red, notes.
   `e92d9ab7c^1`, fails on `e92d9ab7c`.
 - **Fix:** fix forward (Caleb, 2026-12-10): the Stoat held out of `regatta_balance.py`'s field while it is judge-only
   (`PULLED_FROM_MODEL`), no Stoat file touched. It has been off Regatta's card since 2026-11-17, so no seat changed.
-  `--check` green, 120 generators OK. Why no Regatta-side lever fits, and when it comes back: `REGATTA_BALANCE_PLAN.md`,
-  "Stoat out of the model".
+  `--check` green, 120 generators OK. Yash's #2710 had already fixed it at the vessel (guard green at 17:18, run
+  1837), so the Stoat went back into the model the same day: `REGATTA_BALANCE_PLAN.md`, "The Stoat in the model".
 - **Tracking issue:** #2709.
 
 ### 2026-12-01 17:40 UTC: the Glasshouse check compares a line the Gyroid fix rewrote
