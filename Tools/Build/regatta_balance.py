@@ -52,8 +52,17 @@ MEASUREMENTS = os.path.join(ROOT, "Tools", "Build", "regatta_course_measurements
 K = math.pi / 180.0
 LERP_AMOUNT = 1.5            # VesselTransformer.LERP_AMOUNT - the fleet's speed lag
 LAPS = 3
-HULLS = ["Manta", "Dolphin", "Rhino", "Urchin", "Squirrel", "Serpent", "Sparrow", "Scarab", "Stoat"]
-TUNABLE = ["Manta", "Dolphin", "Serpent", "Sparrow", "Scarab", "Stoat"]   # Time reaches their speed
+# TEMPORARY (Caleb, 2026-12-10, issue #2709): the Stoat is pulled out of the modelled field while Regatta is re-fitted
+# to Yash's Stoat feel pass (#2707: cruise 48 -> 42, catchWarpShare 1.15 -> 0.8). Its modelled race at Time 10 went to
+# 7.9x the Rhino's at I1 and turned the 6.1x spread gate (author_regatta_assets.py --check) red. It has been off the
+# card since 2026-11-17 (Garrett), so no player seat changes. stoat_model and MODELS["Stoat"] stay so the re-fit can be
+# priced; bringing it back is deleting it from this tuple once a Regatta-side fix holds the gate.
+# Docs/AI_SYSTEM/REGATTA_BALANCE_PLAN.md, "Stoat pulled from the model".
+PULLED_FROM_MODEL = ("Stoat",)
+_ALL_HULLS = ["Manta", "Dolphin", "Rhino", "Urchin", "Squirrel", "Serpent", "Sparrow", "Scarab", "Stoat"]
+_ALL_TUNABLE = ["Manta", "Dolphin", "Serpent", "Sparrow", "Scarab", "Stoat"]   # Time reaches their speed
+HULLS = [h for h in _ALL_HULLS if h not in PULLED_FROM_MODEL]
+TUNABLE = [h for h in _ALL_TUNABLE if h not in PULLED_FROM_MODEL]
 MIN_LEVEL, MAX_LEVEL = -5, 10                                    # the resource system's band
 
 

@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-10-your-stoat-is-out-of-regatta-s-balance-m-e83cb9",
+  "to": "Yash",
+  "by": "Caleb",
+  "date": "2026-12-10T17:01:07+00:00",
+  "area": "the Stoat (feel pass #2707)",
+  "summary": "Your Stoat is out of Regatta's balance model for now (regatta_balance.py PULLED_FROM_MODEL) while Regatta is re-fitted to your feel pass; no Stoat file was touched and your kit stays as you tuned it.",
+  "why": "#2707's cruise 48->42 and catchWarpShare 1.15->0.8 put the modelled Stoat at 7.9x the Rhino's race at I1 (gate 6.1x), so author_regatta_assets.py --check held bleeding-edge red from 2026-12-09 19:47 UTC (#2709). The fix will be Regatta-side (starting element, course, or a re-measured STOAT_WARP_KEPT), never the kit; it was already off the card since 2026-11-17.",
+  "branch": "claude/project-thread-lm5nap",
+  "commit": "7e3976d35",
+  "paths": [
+    "Docs/AI_SYSTEM/REGATTA_BALANCE_PLAN.md",
+    "Tools/Build/regatta_balance.py"
+  ],
+  "loop": {
+    "vessels": [
+      "Stoat"
+    ],
+    "elements": [
+      "Time"
+    ]
+  }
+}
