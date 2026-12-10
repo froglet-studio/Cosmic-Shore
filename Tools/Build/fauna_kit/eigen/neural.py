@@ -512,7 +512,24 @@ def features_of(sdf):
             "fill": float(n / occ.size), "whole": float(big / n)}
 
 
-AXIS_NAMES = {}     # written by hand after looking at the axis montage (neural.py montage)
+AXIS_NAMES = {      # written by hand from the axis montages (neural.py montage 1 8, 9 16), checkpoint at step 25,039
+    0: ["slight and slender", "massive, mouth agape"],
+    1: ["one smooth hull", "branching colony growth"],
+    2: ["long stalk, heads apart", "compact bell"],
+    3: ["finned dart", "flat broad wings"],
+    4: ["limbs splayed wide", "tufted and fuzzy"],
+    5: ["cupped, four-lobed", "sleek, upright fin"],
+    6: ["clumped cushion", "reaching, poised"],
+    7: ["thicket of fronds", "clean four-point star"],
+    8: ["coiled and low-slung", "tall cross, wings raised"],
+    9: ["one plain lobe", "heads struck forward"],
+    10: ["waisted, legs tucked", "rounded tuft"],
+    11: ["scattered jaws", "one smooth spindle"],
+    12: ["knotted coils", "long ribbon"],
+    13: ["wrapped around itself", "lean four-legged runner"],
+    14: ["blocky school", "trailing tufts"],
+    15: ["upright moss shoots", "sinuous swimmer"],
+}
 
 
 def axes(Z, tr, meta, k=16):
@@ -628,6 +645,60 @@ def explore(dec, net, P, Z, tr, evals=1500, seed=3):
     return arch, tried, spread
 
 
+def _draw(dec, net, P, c, seed, n=12, guide=2.0):
+    """The most whole of n prior draws for one condition: a single draw is often scattered fragments."""
+    zs = sample(net, P, np.repeat(np.asarray(c, np.float32)[None], n, 0), guide=guide, seed=seed).numpy()
+    best, bs = zs[0], -1.0
+    for z in zs:
+        f = features_of(decode(dec, z, 48))
+        if f is None or not (1e-4 < f["fill"] < 0.15):
+            continue
+        if f["whole"] > bs:
+            best, bs = z, f["whole"]
+    return best
+
+
+def _born_conditions(cdim):
+    """The conditions behind the first two newborn sets, in their order: (condition, name, how, short, seed)."""
+    out = []
+    for ci, cn in enumerate(CONCEPTS):
+        for e_i, el in enumerate(["Time", "Charge", "Mass"]):
+            c = np.zeros(cdim, np.float32); c[ci] = 1; c[len(CONCEPTS) + ELEMS.index(el)] = 1; c[-2] = 1.0
+            if cn in ("Reef flora", "Fungi"):
+                c[len(CONCEPTS):len(CONCEPTS) + len(ELEMS)] = 0; c[len(CONCEPTS) + ELEMS.index(None)] = 1
+            out.append((0, c, f"New {cn.lower()} {e_i + 1}", f"Sampled from the prior asked for {cn.lower()}" + ("" if cn in ("Reef flora", "Fungi") else f" in its {el} form") + "; the most whole of 12 draws.", cn, 100 + 7 * ci + e_i))
+    pairs = [("Shipped fauna", "Mandelbulb flora"), ("Swarm bodies", "Fungi"), ("Manta line", "Reef flora"), ("Untested-cell fauna", "Alpine flora"),
+             ("Shipped fauna", "Swarm bodies"), ("Grown fauna", "Fungi"), ("Mandelbulb flora", "Reef flora"), ("Manta line", "Swarm bodies"), ("Alpine flora", "Fungi")]
+    for pi, (a_, b_) in enumerate(pairs):
+        c = np.zeros(cdim, np.float32); c[CONCEPTS.index(a_)] = 0.5; c[CONCEPTS.index(b_)] = 0.5; c[len(CONCEPTS)] = 1; c[-2] = 1.0
+        for r_ in range(2):
+            out.append((1, c, f"{a_.split()[0]} × {b_.split()[0]} {r_ + 1}", f"Sampled from the prior asked for half {a_.lower()} and half {b_.lower()}; the most whole of 12 draws.", f"{a_} × {b_}", 500 + 11 * pi + r_))
+    return out
+
+
+def reborn(path):
+    """Redraw the first two newborn sets of an existing export (codes from the file, decoder and prior from WORK)."""
+    import base64
+    import torch
+    torch.set_num_threads(os.cpu_count() or 4)
+    d = json.load(open(path))
+    dec, _, _ = load()
+    pr = torch.load(os.path.join(WORK, "prior.pt"))
+    net = build_prior(pr["cdim"]); net.load_state_dict(pr["net"]); net.eval()
+    P = {"mu": pr["mu"], "sd": pr["sd"], "cdim": pr["cdim"]}
+    Z = np.frombuffer(base64.b64decode(d["codes"]), np.float16).astype(np.float32).reshape(-1, ZDIM)
+    BZ = np.frombuffer(base64.b64decode(d["born_codes"]), np.float16).astype(np.float32).reshape(-1, ZDIM).copy()
+    med = np.median(np.linalg.norm(Z - Z.mean(0), axis=1))
+    for i, (_, c, name, how, short, seed) in enumerate(_born_conditions(pr["cdim"])):
+        z = _draw(dec, net, P, c, seed)
+        dd = np.linalg.norm(Z - z, axis=1); k = int(np.argmin(dd))
+        d["born"][i] = {"name": name, "how": how, "short": short, "near": d["meta"][k]["name"], "dist": float(dd[k] / med)}
+        BZ[i] = z
+    d["born_codes"] = _f16(BZ)
+    json.dump(d, open(path, "w"), separators=(",", ":"))
+    print("redrew", i + 1, "newborns in", path)
+
+
 # ---------------------------------------------------------------- export
 
 def _f16(a):
@@ -712,23 +783,10 @@ def export(path):
         born.append({"name": name, "how": how, "short": short, "near": meta[k]["name"], "dist": float(d[k] / np.median(np.linalg.norm(Z - Z.mean(0), axis=1)))})
         bz.append(np.asarray(z, np.float32))
         return len(born) - 1
-    items_c = []
-    for ci, cn in enumerate(CONCEPTS):
-        for e_i, el in enumerate(["Time", "Charge", "Mass"]):
-            c = np.zeros(pr["cdim"], np.float32); c[ci] = 1; c[len(CONCEPTS) + ELEMS.index(el)] = 1; c[-2] = 1.0
-            if cn in ("Reef flora", "Fungi"):
-                c[len(CONCEPTS):len(CONCEPTS) + len(ELEMS)] = 0; c[len(CONCEPTS) + ELEMS.index(None)] = 1
-            z = sample(net, P, c, 1, guide=2.0, seed=100 + 7 * ci + e_i)[0].numpy()
-            items_c.append(add(z, f"New {cn.lower()} {e_i + 1}", f"Sampled from the prior asked for {cn.lower()}" + ("" if cn in ("Reef flora", "Fungi") else f" in its {el} form") + ".", cn))
+    items_c, items_x = [], []
+    for set_i, c, name, how, short, seed in _born_conditions(pr["cdim"]):
+        (items_c if set_i == 0 else items_x).append(add(_draw(dec, net, P, c, seed), name, how, short))
     sets.append({"label": "One of each concept", "items": items_c})
-    pairs = [("Shipped fauna", "Mandelbulb flora"), ("Swarm bodies", "Fungi"), ("Manta line", "Reef flora"), ("Untested-cell fauna", "Alpine flora"),
-             ("Shipped fauna", "Swarm bodies"), ("Grown fauna", "Fungi"), ("Mandelbulb flora", "Reef flora"), ("Manta line", "Swarm bodies"), ("Alpine flora", "Fungi")]
-    items_x = []
-    for pi, (a_, b_) in enumerate(pairs):
-        c = np.zeros(pr["cdim"], np.float32); c[CONCEPTS.index(a_)] = 0.5; c[CONCEPTS.index(b_)] = 0.5; c[len(CONCEPTS)] = 1; c[-2] = 1.0
-        for r_ in range(2):
-            z = sample(net, P, c, 1, guide=2.0, seed=500 + 11 * pi + r_)[0].numpy()
-            items_x.append(add(z, f"{a_.split()[0]} × {b_.split()[0]} {r_ + 1}", f"Sampled from the prior asked for half {a_.lower()} and half {b_.lower()}.", f"{a_} × {b_}"))
     sets.append({"label": "Crosses between concepts", "items": items_x})
     arch, tried, spread = explore(dec, net, P, Z, tr, evals=int(os.environ.get("QD_EVALS", 1500)))
     best = sorted(arch.values(), key=lambda e: e["q"])[:24]
@@ -800,5 +858,7 @@ if __name__ == "__main__":
         prior(float(sys.argv[2]) if len(sys.argv) > 2 else 20.0)
     elif cmd == "montage":
         montage(int(sys.argv[2]), int(sys.argv[3]))
+    elif cmd == "reborn":
+        reborn(sys.argv[2])
     elif cmd == "export":
         export(sys.argv[2] if len(sys.argv) > 2 else os.path.join("/tmp", "neural_lifeforms.json"))
