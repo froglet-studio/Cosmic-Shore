@@ -6,9 +6,12 @@ atlas database, workbench) are defined in `GLOSSARY.md`.
 
 | Layer | Holds | Changing it is | Who changes it |
 | --- | --- | --- | --- |
-| **Proposed** | Suggestions, insights, fills for holes: what could be. | **Brainstorming** | Anyone, Claude included. Cheap and reversible. |
-| **Planned** | What the team decided and has not built. | **Planning** | The model's owner (Garrett, for now), or the area owner he hands it to. |
-| **Current** | What the game is today (data key `now`). | **Development** | Only by building. Current changes when the game changes. |
+| **Proposed** | Suggestions, insights, fills for holes: what could be. | **Brainstorming** | The Propose role and up, Claude included. Cheap and reversible. |
+| **Planned** | What the team decided and has not built. | **Planning** | The Plan role and up, and the area's owner where it has one. |
+| **Current** | What the game is today (data key `now`). | **Development** | Enacted by the Initiate role (the core team), then only by building. Current changes when the game changes. |
+
+Roles (View, Propose, Plan, Initiate), the roster and what enforces them on claude.ai and on the website: `ACCESS.md`
+and `model/access.yaml`.
 
 An idea **graduates** upward: Proposed, then Planned, then Current. Reaching Current does not just edit text: it opens a
 **build order**, and the build order is closed when the game has the change. That is how the atlas goes straight
@@ -66,13 +69,17 @@ repo: it lists every build order, plan and proposal (loops, items and P1 to P12)
 
 | Who | Can do on the map | Stored in |
 | --- | --- | --- |
-| Anyone who can use the page | **+ New idea** in any area; a note or suggestion on a loop's card; **Ask to plan / build / drop** anything | `requests`, `notes` (the atlas database) |
-| An editor of the page (the model's owner) | **Plan**, **Build** (enact), **Drop** at once; **Approve** or **Decline** what others asked; accept a suggestion | `decisions`, `verdicts` (editors only) |
-| The steward session | Puts it into the model and marks it | `applied` (editors only) |
+| View | Reads; copies prompts | nothing |
+| Propose | **+ New idea** in any area; a note or suggestion on a loop's card; **Ask to plan / build / drop** anything | `requests`, `notes` (the atlas database) |
+| Plan | **Plan** and **Drop** a proposal at once; **Approve** or **Decline** what others asked to plan | `moves/<your id>` (signed), or `decisions` for an editor of the page |
+| Initiate (the core team) | Also **Build** (enact) and drop a build order | the same |
+| An editor of the page | Accept or decline a suggestion | `verdicts` (editors only) |
+| The steward session | Puts it into the model and marks it; skips what the author's role does not allow | `applied` (editors only) |
 
 A loop's card on the map has the same buttons under "Move it along". Brainstorming needs nobody's yes, so ideas and
-accepted suggestions go in as they are; planning and building come only from `decisions`, which only an editor can
-write, and the steward names that editor in the ledger. Nothing a request says is a decision.
+accepted suggestions from the Propose role and up go in as they are; planning and building come only from `decisions`
+(editors) and signed `moves` (only their author writes them), each within its author's role, and the steward names
+that person in the ledger. Nothing a request says is a decision.
 
 ## Vessel reworks: edit a vessel's ability matrix
 
@@ -86,9 +93,9 @@ Current is the game, Planned lays planned and enacted reworks over it, Proposed 
 
 | Button | Who | Writes | What happens |
 | --- | --- | --- | --- |
-| **Propose** | anyone signed in | `requests` `{step: rework, vessel, changes, name, note}` | Next steward run adds it to `fleet/<Vessel>.yaml` `reworks` as `proposed`. |
-| **Plan it** | an editor | the request, plus `decisions` `{step: plan, target: rw-<vessel>-<id>}` | It goes in as `planned`; its work order is written to `reworks/<id>.md`. |
-| **Enact** | an editor | the request, plus `decisions` `{step: develop}` | It goes in as `building` with a queued build order; the steward takes it like any build order (a draft PR). |
+| **Propose** | the Propose role and up | `requests` `{step: rework, vessel, changes, name, note}` | Next steward run adds it to `fleet/<Vessel>.yaml` `reworks` as `proposed`. |
+| **Plan it** | the Plan role and up | the request, plus `{step: plan, target: rw-<vessel>-<id>}` in `moves/<your id>` (`decisions` for an editor) | It goes in as `planned`; its work order is written to `reworks/<id>.md`. |
+| **Enact** | the Initiate role | the request, plus `{step: develop}` the same way | It goes in as `building` with a queued build order; the steward takes it like any build order (a draft PR). |
 | **Copy the prompts** | anyone | nothing | The whole prompt (or one work order) on the clipboard, to start the build now in your own session. |
 
 A rework's id is `rw-<vessel>-<last six letters of the map request id>`, so the page and the steward agree on it.
