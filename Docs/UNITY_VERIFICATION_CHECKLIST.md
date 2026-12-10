@@ -30263,7 +30263,7 @@ flying straight laid 55 u drift bars), and its `TimeCreated` was its first life'
 covered it and the hull rammed its own fresh lay. `Prism.OnDisable` now re-arms a dead prism's scale animator; `Initialize`
 stamps `TimeCreated` every life. Verified: `unity_refcompile`; Caleb flew the same fix on the trail branch (straight
 trail regular, 4 own hits in a whole flight, all old trail). Not run: the EditMode tests.
-- [ ] EditMode `PrismPoolReuseTests`, `PrismRestoreTests`: all pass.
+- [x] EditMode `PrismPoolReuseTests`, `PrismRestoreTests`: all pass.
 - [x] Toybox, Dolphin: drift hard for a few minutes, then fly straight and slow. No long bars in the straight trail, no short prisms inside the drift trail, and the hull does not break prisms it just laid.
 - [x] Any hull that shoots or breaks a lot of prisms (Sparrow, Rhino): after a few minutes, new trail prisms are the hull's normal size and bloom in from zero.
 - [x] Toybox, Squirrel (2026-12-05 follow-up, `PrismFactory.ClearPriorLifeKind`): drift a lot (shielded drift lines), break some of them, then fly straight. No shielded prisms turn up in the straight trail.
@@ -30273,13 +30273,13 @@ trail regular, 4 own hits in a whole flight, all old trail). Not run: the EditMo
 From Caleb's Thresher fly test (`Docs/Manta/POLISH.md`). `ThresherBallTrail` lays one tile per spacing along the ball's
 whole path and points each from the one before; mass laid just before a plant stays fresh to the chain through the
 spin. Verified: `unity_refcompile`; Caleb flew it in Unity on 2026-12-09 and all three hand tests passed (tiles "vastly better aligned out of boosts"; passing through the last Mass prisms at the sling no longer shields them, so the gamepad haptics and visuals are smoother). Not run: the EditMode tests.
-- [ ] EditMode `TrailFlyTestFixesTests`: all pass.
+- [x] EditMode `TrailFlyTestFixesTests`: all pass.
 - [x] Toybox, Thresher in Mass Mode: sling with the boost several times. The ball trail's tiles stay in line along the
   ribbon, in the boost and out of it, with even spacing.
 - [x] Plant quickly at the end of a Mass trail (the fast trigger order) and sling: no shielded tiles at the sling point.
 - [x] Sweep the chain over your own older Mass trail: it is still shielded (the kit's own-mass rule is unchanged).
 - [x] Toybox, Squirrel (2026-12-09, `initialWavelength` 7 -> 9): the trail reads as separate prisms with a clear gap, at cruise and at top speed, at 30 and 120 fps.
-- [ ] EditMode `TrailStretchTests`: all pass (its fleet table now has the Squirrel at 9).
+- [x] EditMode `TrailStretchTests`: all pass (its fleet table now has the Squirrel at 9).
 
 ## Ark Race play test 7: strikes on an Ark (2026-12-07, claude/project-thread-0mk0xk)
 
