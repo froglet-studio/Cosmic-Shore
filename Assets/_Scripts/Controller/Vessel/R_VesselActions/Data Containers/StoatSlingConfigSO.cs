@@ -256,6 +256,13 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("Before the swing starts, a laid hole warps the flight to only this share of the swing's warp.")]
         [SerializeField, Range(0f, 1f)] float pressWarpShare = 0.5f;
 
+        [Tooltip("The STRAIGHT slingshot (Yash, 2026-12-10: \"very slow, no acceleration at all, we need to increase speed " +
+                 "by 30 percent\"): flying at a hole placed with the right stick at rest, the hull speeds up to this much more " +
+                 "than a laid hole's warp by the time it reaches the hole (0.3 = 30% more), and keeps that as it is thrown " +
+                 "straight on, fading over momentumSeconds. Scaled by how straight the hole was aimed, so a hole at full " +
+                 "tilt gets none and the bent swings fly as before. 0 = off.")]
+        [SerializeField, Range(0f, 1f)] float straightPassBonus = 0f;
+
         [Tooltip("While the swing turns the hull, it flies this much faster than the swing's warp alone (0.15 = 15% more).")]
         [SerializeField, Range(0f, 1f)] float orbitSpeedBonus = 0.15f;
 
@@ -405,6 +412,7 @@ namespace CosmicShore.ScriptableObjects
         public bool CatchWarpFromPress => catchWarpFromPress;
         public float PressWarpShare => Mathf.Clamp01(pressWarpShare);
         public float OrbitSpeedBonus => Mathf.Clamp01(orbitSpeedBonus);
+        public float StraightPassBonus => Mathf.Clamp01(straightPassBonus);
         public float MomentumSeconds => Mathf.Clamp(momentumSeconds, 0f, 10f);
         public float SteerSteadiness => Mathf.Clamp(steerSteadiness, 0f, 2f);
         public float SteerFloor => Mathf.Clamp(steerFloor, 0.1f, 1f);

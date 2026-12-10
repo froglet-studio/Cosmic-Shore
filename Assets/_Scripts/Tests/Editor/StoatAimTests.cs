@@ -75,7 +75,7 @@ namespace CosmicShore.Tests
             // Yash, 2026-12-10, after flying the aimed hole: "very uncontrollable, all the time its getting over aimed".
             // The shipped feel numbers (StoatSlingConfig.asset): dead zone 0.2, curve 1.5, 40 u at the rim, the whole turn
             // only at full tilt, a tapped hole 0.3 of the trigger's range.
-            const float dead = 0.2f, curve = 1.5f, side = 40f, fullTilt = 1f, tap = 0.3f;
+            const float dead = 0.2f, curve = 1.5f, side = 35f, fullTilt = 1f, tap = 0.3f;
             Assert.AreEqual(Vector2.zero, StoatSlingMath.AimTarget(new Vector2(0.19f, 0f), dead, curve), "a resting thumb aims nothing");
             Assert.AreEqual(1f, StoatSlingMath.AimTarget(Vector2.right, dead, curve).x, 1e-5f, "full tilt is still the rim");
             Assert.AreEqual(Mathf.Pow(0.5f, 1.5f), StoatSlingMath.AimTarget(new Vector2(0.6f, 0f), dead, curve).x, 1e-5f,
@@ -112,11 +112,71 @@ namespace CosmicShore.Tests
             Assert.Less(Bend(0.5f, dead, curve, side, fullTilt, tap), 16f, "half the stick is a gentle bend");
 
             var asset = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            foreach (var row in new[] { "aimDeadZone: 0.2\n", "aimCurve: 1.5\n", "aimSideMax: 40\n", "aimBendFullTilt: 1\n", "placedSqueeze: 0.3\n" })
+            foreach (var row in new[] { "aimDeadZone: 0.2\n", "aimCurve: 1.5\n", "aimSideMax: 35\n", "aimAhead: 85\n", "aimBendFullTilt: 1\n", "placedSqueeze: 0.3\n" })
                 StringAssert.Contains("  " + row, asset);
             // The pace: a laid hole flies the hull at x1.6 and a swing at x2.53 of a 42 u/s cruise (x1.86 and x3.13 of 48 before).
             StringAssert.Contains("  catchWarpShare: 0.8\n", asset);
             StringAssert.Contains("  DefaultThrottleScaler: 42\n", Read("Assets/_Prefabs/Spacevessels/Stoat.prefab"));
+        }
+
+        [Test]
+        public void TheStraightSlingshot_SpeedsUpIntoTheHole_AndTheBentSwingsAreLeftAlone()
+        {
+            // Yash, 2026-12-10: "Going straight through black hole to slingshot forward is very slow, no acceleration at
+            // all, we need to increase speed by 30 percent." Before, a hole on the flight line gave only the laid hole's
+            // warp (x1.6 of a 42 u/s cruise = 67 u/s), all of it within 0.15 s of the press and nothing at the hole.
+            const float bonus = 0.3f, ahead = 85f, cruise = 42f;
+            float laid = 1f + (2.2f - 1f) * 0.5f, swing = 2.2f * 1.15f;
+            Assert.AreEqual(0f, StoatSlingMath.StraightPassBonus(1f, ahead, ahead, bonus), 1e-6f, "at the press: the laid hole's warp, no more");
+            Assert.AreEqual(0.15f, StoatSlingMath.StraightPassBonus(1f, ahead / 2f, ahead, bonus), 1e-6f, "half way: half of it");
+            Assert.AreEqual(bonus, StoatSlingMath.StraightPassBonus(1f, 0f, ahead, bonus), 1e-6f, "at the hole: all of it");
+            float last = -1f;
+            for (float d = ahead; d >= 0f; d -= 1f)
+            {
+                float here = StoatSlingMath.StraightPassBonus(1f, d, ahead, bonus);
+                Assert.Greater(here, last, "it only ever speeds up on the way in");
+                last = here;
+            }
+            // The exit: 30% faster than it was, still under a turning swing.
+            float exit = cruise * laid * (1f + bonus);
+            Assert.AreEqual(87.36f, exit, 0.01f);
+            Assert.AreEqual(1.3f, exit / (cruise * laid), 1e-5f, "30 percent more than the straight pass gave");
+            Assert.Less(exit, cruise * swing, "a turning swing is still the fastest");
+            // Only a hole aimed straight: full tilt (Straight 0) and every autopilot's hole (laid with Straight 0) get none.
+            Assert.AreEqual(0f, StoatSlingMath.StraightPassBonus(0f, 0f, ahead, bonus), 1e-6f);
+            Assert.AreEqual(0.15f, StoatSlingMath.StraightPassBonus(0.5f, 0f, ahead, bonus), 1e-6f, "a part tilt: its straight share");
+            Assert.AreEqual(0f, StoatSlingMath.StraightPassBonus(1f, 200f, ahead, bonus), 1e-6f, "flown away from it: nothing");
+            Assert.AreEqual(0f, StoatSlingMath.StraightPassBonus(1f, 0f, 0f, bonus), 1e-6f, "no distance to ramp over");
+
+            StringAssert.Contains("  straightPassBonus: 0.3\n", Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset"));
+            string exec = Read(Exec);
+            StringAssert.Contains("if (_swing[i].Up && !_swing[i].Passed && !_swing[i].Pull.Pulling)", exec, "only a hole still ahead and not yet swinging you");
+            StringAssert.Contains("LaidDistance = (at - hull.position).magnitude,", exec);
+            StringAssert.Contains("(1f + (swingTop - 1f) * sc.PressWarpShare) * (1f + _sling.StraightPassBonus)",
+                Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatPathfinderExecutor.cs"),
+                "the one writer of the clock multiplies it into the laid hole's warp only");
+        }
+
+        [Test]
+        public void AFullTurn_IsATighterCircle_AndFinishesInsideTheHolesLife()
+        {
+            // Yash, 2026-12-10, after flying the feel pass: "make the turn radius and black hole distance little bit less,
+            // closer, so we get 180 degree turns easier". The hole is 85 u ahead (100 before) and full tilt is 35 u off the
+            // nose (40 before): the swing circles the hole at the distance it passes it, so that is the turn's radius.
+            const float ahead = 85f, radius = 35f, cruise = 42f, cap = 180f, life = 4f;
+            float laid = cruise * (1f + (2.2f - 1f) * 0.5f), swing = cruise * 2.2f * 1.15f;   // the warp once laid, and in the swing
+            float rate = StoatSlingMath.SwingRate(swing, radius, cap);
+            Assert.Less(rate, cap, "under the turn cap, so the hole stays the centre of the circle");
+            Assert.Greater(rate, StoatSlingMath.SwingRate(swing, 40f, cap), "it turns faster than on the 40 u circle");
+            float seconds = ahead / laid + 180f / rate;
+            Assert.Less(seconds, life, "placed, reached and turned right round before the hole's life is over");
+            Assert.Less(seconds, 100f / laid + 180f / StoatSlingMath.SwingRate(swing, 40f, cap), "sooner than before");
+            // The reticle sweeps the same share of the view: 35 / 85 against 40 / 100.
+            Assert.AreEqual(Mathf.Atan2(40f, 100f), Mathf.Atan2(radius, ahead), 0.02f);
+            // At rest the hole is still on the nose line and asks no turn: the forward slingshot.
+            var rest = StoatSlingMath.AimOffset(Vector2.zero, Vector3.right, Vector3.up, ahead, radius, 1f);
+            Assert.AreEqual(new Vector3(0f, 0f, ahead), rest);
+            Assert.AreEqual(1f, StoatSlingMath.AimStraight(rest, radius, 1f, 1f), 1e-6f);
         }
 
         [Test]

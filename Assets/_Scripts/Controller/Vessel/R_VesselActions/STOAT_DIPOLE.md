@@ -17,7 +17,7 @@ hold; §1b is still the swing's section number.
 | Element | Ability (map label) | Input | What the element scales | Level 5 |
 |---|---|---|---|---|
 | **Space** | The swing (Catch Orbit) | LT / RT | the swing's reach ×1 → ×1.4 (`orbitReach`) | **Accretion** — prisms the hole swallows are stolen; each adds 4% to its ripple, to +40% |
-| **Time** | The warp (Timed Slingshot) | passive | the flight clock's warp boost ×2.5 → ×3.125 (`StoatDipoleConfig.boost`; a swing's warp is ×2.7 → ×3.4, before its 15%) | **Chain** — a swing that starts while the last throw is fading gets that speed back; never more than one swing gives |
+| **Time** | The warp (Timed Slingshot) | passive | the flight clock's warp boost ×2.5 → ×4.4 (×3.125 before 2026-12-10; `StoatDipoleConfig.boost`; a swing's warp is ×2.2 → ×3.7, before its 15%) | **Chain** — a swing that starts while the last throw is fading gets that speed back; never more than one swing gives |
 | **Charge** | Ripple | passive, each time a swing hole collapses | the ripple's reach ×1 → ×2 | **Siphon** — stripped petals come to you |
 | **Mass** | Heavy Hole | passive | the swing hole's pull on prisms ×1 → ×3 (`holePull` on `poleGM`; no vessel feels it); also the second push ×1 → ×2.5 (`launchPower`), **shipped off** (`swingKickShare` 0) | **Neutron Star** (2026-12-10, `Docs/Stoat/MASS_L5_PLAN.md`) — the stone a dead hole leaves is SUPER-shielded (`StoatSlingConfigSO.StoneShield`, `massUpgradeSuperStone`, `IsUpgradeActive(Mass)`); Armoured Wake is retired |
 
@@ -304,7 +304,7 @@ descriptions say the swing):
 | Element | Input | Scales | L5 upgrade (gate) |
 |---|---|---|---|
 | **Space** | LT / RT | the swing's reach ×1 → ×1.4 (`StoatSlingConfigSO.orbitReach`) | **Accretion** — `StoatSlingExecutor.StepAccretion`, `IsUpgradeActive(Space)` |
-| **Time** | passive | the warp boost ×2.5 → ×3.125 (`StoatDipoleConfigSO.boost`); a swing's warp ×2.7 → ×3.4 | **Chain** — `StoatSlingExecutor.StepSwing` / `Fling`, `StoatSlingConfigSO.ChainsSwings`, `IsUpgradeActive(Time)` |
+| **Time** | passive | the warp boost ×2.5 → ×4.4 (×3.125 before 2026-12-10; `StoatDipoleConfigSO.boost`); a swing's warp ×2.7 → ×3.4 | **Chain** — `StoatSlingExecutor.StepSwing` / `Fling`, `StoatSlingConfigSO.ChainsSwings`, `IsUpgradeActive(Time)` |
 | **Charge** | passive | the ripple's reach ×1 → ×2 | **Siphon** — `StoatRippleConfigSO.Siphons`, `IsUpgradeActive(Charge)` |
 | **Mass** | passive | the swing hole's pull on prisms ×1 → ×3 (`StoatSlingConfigSO.holePull`); the second push ×1 → ×2.5 (`launchPower`), shipped off | **Neutron Star** (2026-12-10, `Docs/Stoat/MASS_L5_PLAN.md`) — the stone a dead hole leaves is SUPER-shielded (`StoatSlingConfigSO.StoneShield`, `massUpgradeSuperStone`, `IsUpgradeActive(Mass)`); Armoured Wake is retired |
 

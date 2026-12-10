@@ -244,8 +244,8 @@ No fifth icon for "aim": the reticle is the aim's display, and the right-stick h
 
 | Field | Starts at | What it is |
 |---|---|---|
-| `aimAhead` | 100 u | the aim plane's depth along the nose (was `loneAhead`) |
-| `aimSideMax` | 40 u (60 before decision 11) | the full stick's distance from the nose line |
+| `aimAhead` | 85 u (100 before decision 12) | the aim plane's depth along the nose (was `loneAhead`) |
+| `aimSideMax` | 35 u (60 before decision 11, 40 before 12) | the full stick's distance from the nose line: the radius of a full-tilt swing |
 | `aimMinSide` | 20 u | the closest to the nose line an AUTOPILOT lays a hole (was `loneSide`); a person's reticle rests on the nose line since decision 9 |
 | `aimBendFullTilt` | 1 (0.5 before decision 11) | the share of the stick's range at which a hole turns the trigger's whole turn; below it the turn is in proportion to the tilt, 0 at rest (decision 9) |
 | `aimScalesWithReach` | on | multiply the three by Space's `orbitReach` |
@@ -419,6 +419,60 @@ Yash confirmed the artifact and said "all recommended, let's play it", with two 
       small tilts), `aimSideMax` (down = smaller aim area), `catchWarpShare` (down = slower with a hole up; 0 = no
       warp at all), `placedSqueeze` (down = a tap bends less), and the cruise, `DefaultThrottleScaler` on
       `Stoat.prefab`.
+12. **A closer hole and a tighter circle** (Yash, 2026-12-10, after flying decision 11: "awesome mechanics, just make
+    the turn radius and black hole distance little bit less, closer, so we get 180 degree turns easier"). Two numbers:
+
+    | Number (`StoatSlingConfig.asset`) | Was | Now | What it does |
+    |---|---|---|---|
+    | `aimAhead` | 100 u | 85 | the hole is placed 15 % closer: reached 1.3 s after the press instead of 1.5 |
+    | `aimSideMax` | 40 u | 35 | the swing circles the hole at the distance it passes it, so a full-tilt swing's radius is 12.5 % smaller |
+
+    A 180 degree turn (full tilt, the trigger held all the way) is now 70 u wide instead of 80 and ends 120 u ahead of
+    the press instead of 140; it turns at 174 degrees a second (152 before, under the 180 cap, so the hole is still the
+    centre) and takes 2.3 s from the press instead of 2.7, inside the hole's 4 s life (a hole that is swinging you
+    stays up anyway). The reticle sweeps the same 22 degrees either side (35 / 85 against 40 / 100), and at rest the
+    hole is still on the nose line and turns you 0 degrees. `aimMinSide` (the AI's 20 u) is unchanged, but the AI's
+    hole is also laid at `aimAhead`, so it is 15 u closer too: not measured, the model has no row for it. The turn
+    still needs full tilt for its whole angle; `aimBendFullTilt` (1) is the number that would give it from less tilt.
+13. **Time gives the speed back, so Regatta stays balanced** (Yash, 2026-12-10: "dont raise regatta, rather tweak
+    stoat's speed to match it"). Decision 11's slower Stoat broke Regatta's balance gate
+    (`author_regatta_assets.py --check`: the slowest counted hull may race at most 6.1 x the fastest). The Stoat starts
+    Regatta on the top Time rung and was 7.93 x the Rhino at I1 (7.30 / 6.72 / 6.64 at I2-I4). One number:
+
+    | Number (`StoatDipoleConfig.asset`) | Was | Now | What it does |
+    |---|---|---|---|
+    | `boost` Max (the warp at Time 10) | x3.125 | x4.4 | Time raises the Stoat's warp further: at Time 10 a swing flies at 180 u/s (190 before decision 11, 130 after it) |
+
+    The warp at Time 0 (x2.5) is unchanged, so the Stoat with no Time petals flies exactly as decision 11 left it: 42
+    cruise, 67 with a hole laid, 106 in a swing. Each Time petal now adds more: Time 5 is 143 u/s in a swing (118
+    before this). Regatta's model: 5.86 / 5.39 / 4.96 / 4.90 x at I1-I4, under the 6.1 limit (about 5.5 before decision
+    11). x4.2 is the least that passes; x4.4 leaves a margin. Not flown at Time 10, and the AI was not raced.
+14. **The straight slingshot accelerates** (Yash, 2026-12-10: "Going straight through black hole to slingshot forward
+    is very slow, no acceleration at all, we need to increase speed by 30 percent"). What it gave before, from the code:
+    the laid hole's warp only, x1.6 of cruise (67 u/s against a 42 cruise and a turning swing's 106). All of that
+    arrived within about 0.15 s of the PRESS (`boostRise` 20 a second), 85 u before the hole; at the hole nothing was
+    added, because a pass that turns 0 degrees is thrown the frame it is caught and never flies the swing's own clock
+    (x2.53); the throw only kept the x1.6 it already had. So the hole itself read as no boost. (`catchWarpShare` 1.15
+    -> 0.8 in decision 11 had also taken the straight pass from 89 to 67 u/s.)
+
+    | Number (`StoatSlingConfig.asset`) | Was | Now | What it does |
+    |---|---|---|---|
+    | `straightPassBonus` (new) | none | 0.3 | flying at a hole aimed straight, the hull speeds up from the laid hole's warp at the press to 30 % more at the hole |
+
+    | The straight pass | Was | Now |
+    |---|---|---|
+    | at the press | 67 u/s | 67 u/s |
+    | at the hole, and thrown on | 67 u/s | 87 u/s (x2.08 of cruise) |
+    | after the throw | fades to cruise over 6 s | the same fade, from 87 |
+    | time from the press to the hole | 1.26 s | about 1.1 s |
+
+    - **A number of its own.** The bonus is x how straight the hole was aimed (`Straight`), so a hole at full tilt gets
+      none and the bent swings of decisions 11 and 12 fly exactly as they did. A part tilt gets its share (half tilt:
+      65 % straight, so up to 19.5 % more on the way in).
+    - **The AI** lays its holes with `Straight` 0, so it gets none: its Slingshot races and the Regatta model
+      (`regatta_balance.py` reads `catchWarpShare` and the dipole's boost, neither changed) are unchanged.
+    - A turning swing (106 u/s) is still faster than the straight pass (87). If the straight pass should feel
+      stronger still, `straightPassBonus` is the number; 0.58 would match a swing.
 
 ---
 
