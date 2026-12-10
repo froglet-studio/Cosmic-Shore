@@ -62,7 +62,7 @@ scale = TrailBaseScale × clamp(stoneScaleAtZero + stoneScalePerPetal × massPet
 ```
 
 Linear in petals, as the spec says. With the proposed numbers (section 3) a stone is 1.5× a trail prism at Mass 0
-and 6.5× at Mass 10. The stone is a solid marker of where you fed: it blocks rivals, and it holds space for the
+and 4.55× at Mass 10 (cut to 70% on 2026-12-10, Yash: "growing way too big"; 0.5 a petal, a most of 8 and 6.5x at Mass 10 before). The stone is a solid marker of where you fed: it blocks rivals, and it holds space for the
 Mass-Space game (Fulmen's rework scores controlled volume).
 
 **Why the vessel's petals, and not a count on the hole (open question Q1).** "Its Mass petals" reads most directly as
@@ -99,8 +99,8 @@ is felt to be Seed-wall-specific, move it to a neutral `PrismShieldTier` in the 
 | `stoneEnabled` | true | the stone at all |
 | `stoneMinSwallowed` | 3 | a hole that ate fewer leaves nothing (so empty swings leave no litter) |
 | `stoneScaleAtZero` | 1.5 | stone scale at Mass 0, × `TrailBaseScale` |
-| `stoneScalePerPetal` | 0.5 | added per Mass petal (linear) |
-| `stoneScaleMin` / `stoneScaleMax` | 1 / 8 | the clamp |
+| `stoneScalePerPetal` | 0.305 (0.5 before 2026-12-10) | added per Mass petal (linear) |
+| `stoneScaleMin` / `stoneScaleMax` | 1 / 5.6 (1 / 8 before 2026-12-10) | the clamp |
 | `stoneLifetime` | 0 (lives as a trail prism does) | seconds until it withers; 0 uses the normal prism life (Q4) |
 | `massUpgrade...` | `StoneShield(status)` | Shield below L5; the L5 plan sets SuperShield |
 
@@ -162,7 +162,7 @@ No number lives in the executor. The pure math (`StoneScale(petals, ...)`, `Leav
 
 ## 8. Tests (EditMode, `StoatSlingTests`)
 
-- `StoneScale`: linear in petals, clamped at both ends, 1.5 at 0 and 6.5 at 10 with the proposed numbers.
+- `StoneScale`: linear in petals, clamped at both ends, 1.5 at 0 and 4.55 at 10 with the shipped numbers.
 - `LeavesStone`: false under the minimum, true at it.
 - `FeedLevels` (from 5294fdc832): remainder carries; own-domain prisms count only when `feedOwnDomain`.
 - `StoneShield`: Shield without the Mass upgrade; the L5 plan adds its own case.
@@ -180,3 +180,28 @@ No number lives in the executor. The pure math (`StoneScale(petals, ...)`, `Leav
 5. **Empty swings:** a hole that swallowed fewer than 3 prisms leaves nothing.
 6. **Garrett:** the new petal source and the stone are queued for Garrett when the build lands
    (`ELEMENTAL_ECONOMY.md` 2.1). Step 1 salvages commit `5294fdc832`, which never reached bleeding-edge.
+
+## The largest stone is 70% of what it was (Yash, 2026-12-10)
+
+"The shielded and super shielded prisms are growing way too big, reduce their max size to 70%."
+
+| Number (`StoatSlingConfig.asset`) | Was | Now |
+|---|---|---|
+| `stoneScalePerPetal` | 0.5 | 0.305 |
+| `stoneScaleMax` | 8 | 5.6 |
+| `stoneScaleAtZero` / `stoneScaleMin` | 1.5 / 1 | unchanged |
+
+| Stone, × a trail prism | Was | Now |
+|---|---|---|
+| Mass 0 (shielded, the smallest) | 1.5 | 1.5 |
+| Mass 4 (the largest shielded) | 3.5 | 2.72 |
+| Mass 5 (the smallest super-shielded) | 4 | 3.03 |
+| Mass 10 | 6.5 | 4.55 (70%) |
+| the most (Mass 14 or more, was 13) | 8 | 5.6 (70%) |
+
+The growth was cut, not the whole curve: it is still linear in Mass petals from the same 1.5 at Mass 0, so the
+smallest stone is unchanged and only the growth Yash named is less. (Scaling every number by 0.7 instead would put
+a Mass 0 stone at 1.05, barely larger than a trail prism.) The omni crystal's super prism
+(`StoatOmniHuntConfig.prismUsesStoneScale`) reads the same numbers, so it shrinks the same. The size is one
+transform scale on the prism (`StoatStone.Lay`: `AdmitTargetScale`, `TargetScale`), so the collider and the look
+shrink together. Not seen in the editor.
