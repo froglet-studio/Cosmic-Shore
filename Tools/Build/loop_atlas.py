@@ -451,7 +451,7 @@ def do_import(page_path: Path, model_dir: Path = MODEL_DIR, template: Path = TEM
 # ------------------------------------------------------------------------------------- the lifecycle: what moves where
 
 # The three layers are three kinds of work (Garrett, 2026-11-19): changing Proposed is brainstorming, changing Planned
-# is planning, changing Now is development. An idea graduates Proposed -> Planned -> Now; reaching Now opens a build
+# is planning, changing Current (data key `now`) is development. An idea graduates Proposed -> Planned -> Current; reaching Current opens a build
 # order, and the build order closes when the game has it. Every move is one line in ledger.jsonl and shows on BOARD.md.
 LEDGER = ROOT / "ledger.jsonl"
 BOARD = ROOT / "BOARD.md"
@@ -584,7 +584,7 @@ def move(verb: str, target: str, by: str, note: str | None = None, hole: int | N
         n["plan"] = {"s": "decided", "note": text}
         _add_layer(n, "p")
         entry["text"] = text
-    elif verb == "develop":  # graduate to Now: open a build order
+    elif verb == "develop":  # enact: graduate to Current by opening a build order
         if "build" in n:
             raise AtlasError(f"'{target}' already has a build order ({n['build']['s']})")
         text = note or n.get("plan", {}).get("note") or n.get("prop", {}).get("note")
@@ -600,7 +600,7 @@ def move(verb: str, target: str, by: str, note: str | None = None, hole: int | N
         if branch:
             b["branch"] = branch
         entry["branch"] = branch
-    elif verb == "done":  # the game has it: Now is rewritten, the build order closes
+    elif verb == "done":  # the game has it: Current is rewritten, the build order closes
         b = n.pop("build", None)
         if not b:
             raise AtlasError(f"'{target}' has no build order to close")
@@ -826,7 +826,7 @@ def board_text(model: dict, ledger: list[dict]) -> str:
 
 
 def _layer_word(s: str) -> str:
-    return {"x": "Proposed", "px": "Planned", "npx": "Now"}.get(s, s)
+    return {"x": "Proposed", "px": "Planned", "npx": "Current"}.get(s, s)
 
 
 def genes_text(model: dict) -> str:
@@ -996,7 +996,7 @@ def _lifecycle_test() -> int:
         move("done", lid, "Garrett", model_dir=md, ledger=ledger)
         n = _find_loop(lid, md)[2]
         if "in" in n or "build" in n or "plan" in n or n["now"]["s"] != "built":
-            problems.append(f"done did not land the loop on Now: {n}")
+            problems.append(f"done did not land the loop on Current: {n}")
         errs = validate(assemble(md))
         if errs:
             problems.append(f"the model is invalid after the walk: {errs[0]}")
@@ -1056,7 +1056,7 @@ def _lifecycle_test() -> int:
         if sorted((d["id"], d["step"], d["by"]) for d in todo) != [("g1", "drop", "Garrett"), ("g3", "idea", "Sam")]:
             problems.append(f"gather took the wrong moves (a request is not a decision; applied ones skip): {todo}")
 
-        # vessel reworks: proposed on the workbench, planned and enacted by an editor, built, landed on Now
+        # vessel reworks: proposed on the workbench, planned and enacted by an editor, built, landed on Current
         for coll, did, data in (("requests", "RqW1", {"step": "rework", "vessel": "Sparrow", "name": "Bastion",
                                                       "note": "walls", "by": "u_s", "at": "2026-12-08T00:00:01",
                                                       "changes": {"Mass": {"ability": "Bastion", "arch": "hold"}}}),
@@ -1155,19 +1155,22 @@ def main(argv=None) -> int:
     ga.add_argument("--out", type=Path, required=True)
     for verb, what in (("propose", "brainstorm: write a loop's Proposed layer"),
                        ("plan", "planning: graduate the proposal (or --hole N's fill) to Planned"),
-                       ("develop", "development: graduate to Now by opening a build order"),
+                       ("develop", "development (enact): graduate to Current by opening a build order"),
+                       ("enact", "the same step as develop: graduate to Current by opening a build order"),
                        ("start", "a build order is being built (--branch)"),
-                       ("done", "the game has it: rewrite Now, close the build order"),
+                       ("done", "the game has it: rewrite Current, close the build order"),
                        ("drop", "drop a proposal or build order (--why)")):
         m = sub.add_parser(verb, help=what)
         m.add_argument("target", help="a loop or item id, a proposal P<n>, or a vessel rework rw-<id>")
         m.add_argument("--by", required=True, help="who decided it (a person, or Claude for propose)")
         m.add_argument("--note", help="the text; defaults to the layer below's")
         m.add_argument("--hole", type=int, help="plan: graduate this hole's fill (0-based)")
-        m.add_argument("--status", default="built", choices=["built", "part", "signed"], help="done: Now's status")
+        m.add_argument("--status", default="built", choices=["built", "part", "signed"], help="done: Current's status")
         m.add_argument("--branch", help="start/done: the branch")
         m.add_argument("--why", help="drop: the reason")
     args = ap.parse_args(argv)
+    if args.cmd == "enact":  # the glossary's word for develop (Docs/LoopAtlas/GLOSSARY.md)
+        args.cmd = "develop"
 
     try:
         if args.cmd == "import":

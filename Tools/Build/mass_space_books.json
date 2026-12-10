@@ -1,0 +1,28 @@
+{
+  "_about": "The Mass-Space games scored on the volume books, nucleus only (Garrett, 2026-12-09: 'modify every mass-space arcade game to respect these changes for scoring', then on the card: nucleus-only everywhere). Each listed game's rule scores ScoringMetric.VolumeBooks (14): every pilot's VC + VD on the books (GameDataSO.VolumeLedger, with the 2026-12-09 credit fixes), counting only what happens INSIDE the nucleus (MassSpaceBooks.OpenRound sets the zone), as in Brood Rush. With two teams the winner is the one with more volume standing in the nucleus, because a team's VD is the other's loss. Written by Tools/Build/author_mass_space_books.py, also through arcade_mode_lib.shared_fills so each mode generator agrees. 'pending' lists every other Mass-Space game and what it still needs before it can move.",
+  "card_line": "Only the nucleus counts, and your score is what you build plus what you take from rivals inside it.",
+  "games": [
+    "Tapestry",
+    "Windrow",
+    "Starweave",
+    "Palisade",
+    "Honeycomb",
+    "Warren",
+    "Reefbuild"
+  ],
+  "pending": {
+    "Haul": "its hoops are laid between the nucleus and the membrane (HaulField: nucleus radius + clearance outward); the field moves inside the nucleus first",
+    "Hedgerow": "its hedges stand 744-897 u out, outside the 392 u nucleus; the field moves inside first",
+    "Thornbush": "plays in the Jackstraw cell, which has no nucleus; it needs one, with the thorn heap inside it",
+    "Treeline": "already on the books through its own controller, whole cell; its avenues lie between the nucleus and the membrane and move inside first",
+    "Undermine": "already on the books through its own controller, whole cell; its field lies between the nucleus and the membrane and moves inside first",
+    "Glasshouse": "its score is a MEASURED garden the books never see; the garden's growth must be booked as the grower's VC first",
+    "IceShelf": "its score is a census of mass standing in each colour, not booked events; it moves when its shelf is booked",
+    "DenBuilder": "grazers eating what stands outside the core is its threat; inside the nucleus grazers eat nothing, so its threat needs a redesign",
+    "wreckers": "Rampage, Cleave, Salvo, Wrecking Ball, Sirocco, Harvest, Shatterplane, Lancefall, Fulmen, Woodpecker, Trawl, Depth Charge, Landslide, Cave-in, Blastline, Riptide, Chum, Gorge, Longshot, Bloomrush: scored on neutral mass broken. Garrett 2026-12-09: neutral mass broken in the nucleus does NOT score (elemental arcade games are training and follow the arena rules; only Party games break them). Next pass: each becomes a nucleus steal/build game on team mass, its neutral field kept as cover and stealable stock, and each race gets a volume target",
+    "Hijack": "a race to N steals; it moves with the races (a volume target)",
+    "Tollway": "scored on tolls paid at rings; the tolls' monuments would be booked as VC inside the nucleus",
+    "WildlifeLiberation": "scored on creatures killed (its quarry); not mass",
+    "BroodRush": "done (PR #2669)"
+  }
+}

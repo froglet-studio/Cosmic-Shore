@@ -605,7 +605,14 @@ namespace CosmicShore.Gameplay
         /// body reads it to know where to go: the Wrasse's kite navigator flies through it, for the local pilot and for an
         /// AI crew alike (KiteNavigator).
         /// </summary>
-        public static bool TryGetNextRing(IVessel vessel, out RaceGateRing ring)
+        public static bool TryGetNextRing(IVessel vessel, out RaceGateRing ring) => TryGetNextRing(vessel, null, out ring);
+
+        /// <summary>
+        /// <see cref="TryGetNextRing(IVessel, out RaceGateRing)"/>, reading <paramref name="passed"/> as already threaded
+        /// when it is still the one offered: a body that has just flown through it asks before the credit lands (a
+        /// client's threading reaches the server a round trip later). The Jewel Wasp's ring hop chains on it.
+        /// </summary>
+        public static bool TryGetNextRing(IVessel vessel, RaceGateRing passed, out RaceGateRing ring)
         {
             ring = null;
             var race = _current;
@@ -619,6 +626,11 @@ namespace CosmicShore.Gameplay
                          : p.RoundStats != null ? p.RoundStats.SwitchesThreaded : -1;
                 if (next < 0 || next >= race.RaceLength) return false;
                 ring = race._rings[race.RingIndexFor(next)];
+                if (passed && ring == passed)
+                {
+                    if (next + 1 >= race.RaceLength) { ring = null; return false; }
+                    ring = race._rings[race.RingIndexFor(next + 1)];
+                }
                 return ring;
             }
             return false;

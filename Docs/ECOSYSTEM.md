@@ -1367,6 +1367,52 @@ opposing-domain diet) — the split activates only where a `NucleusPrefab` exist
   modes author ONE fauna species. `SpawnProfileSO.SeedFullWaveEveryTick` switches
   the tick from deficit-seeding to a full fresh wave (cap-clamped) so every cycle
   visibly births a brood; population remains starvation/cap-bounded.
+- **The opt-in scored wave clock (2026-12-02; off in every profile, NOT COMPILED OR RUN in Unity).**
+  `SpawnProfileSO.UseScoredWaveClock` (serialized `useScoredWaveClock`) makes a cell that uses
+  `IntensityWiseLifeSpawner` (IntensityWise or CourseVariantWise) raise the same event **once per period for all
+  its species together**. With it off, that spawner still raises none. Every other cell uses
+  `RandomLifeSpawner`, which ignores the setting.
+  - **ON replaces this spawner's normal fauna loops.** There's no `InitialSpawnCount` batch or
+    `FaunaSpawnIntervalSeconds` spacing, no `FaunaSpawningEnabled` mass gate (the production hold still applies)
+    and no aggression speed-up. It uses `InitialFaunaSpawnWaitTime`, full-wave `PopulationSize` rules, the caps and
+    `FaunaFoodFloor`. **The normal loops use neither that wait nor that food floor, so set both on purpose.** Unbanded
+    creatures hatch near, and head for, the densest mass. A feeding lure comes first; with no mass, they use the
+    crystal or cell centre. The normal loops hatch them at the centre, heading for the crystal (or the centre if
+    there is none). A fauna pen can still move either kind's hatch point or goal. Banded species use their band
+    either way.
+  - **Each wave:** before hatching, one `TryGetNucleusClaim` call sets both the colour and `NucleusControlled`
+    if it succeeds. If it fails, `ControllingDomain` picks the colour and the wave never scores, even if a claim
+    lands between the two reads. A claim won or lost mid-hatch doesn't change that wave. Species hatch in roster
+    order and share 6 spawn attempts a frame; a failed spawn uses one of them. Release windows run one species at a
+    time. Then comes one event, then a full period's wait, so a late wave is never made up. `SpawnedCount` is the
+    number actually born. An empty wave still sends its event, so a claimed one can score.
+  - **This isn't `RandomLifeSpawner`'s timing.** That reads the claim **after** its hatch, sends its planned count and
+    always rolls each species' start chance. The clock skips the roll at a chance of 1 or more, because
+    `Random.value` can be exactly 1 and even a chance of 1 could lose. If every species loses its roll, the clock
+    stays off until the spawner restarts, so a scored profile must give every species a chance of at least 1.
+    Unlike `RandomLifeSpawner`, which reads its period once, the clock reads it again after every event. Its amounts
+    are re-read every wave, so an old period could change the spawn rate if mode rules change. A wait already running
+    isn't shortened, so one wave can still mix the old wait with new amounts. After a restart, the timer ring can show
+    old progress until the clock's first wave, as `RandomLifeSpawner`'s can.
+  - **Refused setups:** full waves off, an active spawn ring, any flora, a satellite cell, or no species that can
+    hatch. One error gives every reason at each start, and **this spawner hatches no fauna**: it never falls back to
+    the normal loops. A refusal doesn't stop flora. They start first, so they may already be planting, and a GO restart
+    repeats their first batch.
+  - **Each game's own checks** must prove that **only one cell, of any choice type, can send a wave event that
+    scores**. Scoring ignores the cell ID, so a `RandomLifeSpawner` cell with a nucleus and fauna can count even with
+    the clock off. The intended cell must be IntensityWise with a nucleus, and its profile must meet every rule
+    above. **CourseVariantWise support isn't approved for games.**
+  - **Before it's used:** a local, uncommitted test copy may turn it on only with its own approval. Before the
+    **first game that turns it on can merge**, these must pass (check numbers are in
+    `Docs/UNITY_VERIFICATION_CHECKLIST.md`): the Unity compile; the full EditMode suite; P1 for every cell it could
+    affect; P2's normal start and that game's relevant refusal; P3; P4; that game's GO, stop, restart and scoring
+    checks (P7); and its I1-I4 and one-cell checks (P8). It also needs a clear person-approved flight. The other Play checks
+    stay NOT RUN, but **any behaviour the game depends on must pass before it merges**. Two-machine checks must
+    pass before anyone calls it multiplayer-ready or releases it as a networked game. If it would be playable over
+    the network after merging, they must pass before the merge. Don't call network scoring proven before then.
+  - **The first change that turns it on must also fix two old texts,** after its own lane check: the `WormFauna.cs`
+    comment that says only `RandomLifeSpawner` raises this event, and the `CellRuntimeDataSO.cs` tooltip that says
+    "per species loop".
 - **Collider budget.** Zero new colliders/physics queries; nucleus checks are O(1)
   squared-distance tests inside existing loops; targeting grids shrink (interior
   mass excluded).
@@ -3189,8 +3235,9 @@ animal population. A worm's growth rate is therefore a property of the **biome**
 in rather than of the species — which is the point.
 
 **Read the PERIOD, never the wave event.** `CellRuntimeDataSO.OnFaunaWaveSpawned` is
-raised by `RandomLifeSpawner` *only*; `IntensityWiseLifeSpawner` does not raise it. An
-event subscription would therefore have been dead code in every IntensityWise cell — the
+raised by `RandomLifeSpawner`; `IntensityWiseLifeSpawner` raises it only where a profile
+turns on the scored wave clock (§13), and none does yet. An event subscription would
+therefore have been dead code in every other IntensityWise cell — the
 spawner-swap trap — and `Cell.CurrentFaunaSpawnPeriod` is served by the cell itself
 either way. (`WormColonyConfigSO.FallbackProductionPeriodSeconds`, 30s, covers only a
 cell that authors no SpawnProfile at all.)
@@ -13153,3 +13200,29 @@ stands down). No mode scores on a creature's element, so the change is the varia
   headroom, none is measured yet in the editor.
 - **Not reached:** the Angler and Jacks keeper lookups and the toy Microscene still read the profile (no ladder fauna
   there by design), and `Cell.IsBareCanvas` judges the authored config.
+
+## 70. A giant can be bitten: `IGiantBody` (Yash, 2026-12-10)
+
+The Stoat's Charge-5 latch (Big Game, `R_VesselActions/STOAT_LATCH.md`) hunts a giant as a whole. A giant is a
+population whose members make up one body, read from authored data and never from a name: every swarm
+(`SwarmFauna`), a substrate population whose species has a body plan (`SubstrateSpeciesSO.HasBodyPlan`; today the
+leviathan), and the worm colony (`WormFauna`). Each anchor implements `IGiantBody`: the body's centre and radius (one
+sphere, so an aim never walks the members), its live members, and `Bite(at, count, killer, mouth)`.
+
+Which invariants it touches, and how each holds:
+
+- **Continuity of existence, wither-to-crystal, mass conservation, the lifeform-to-crystal invariant.** A bite is the
+  platform's own death, once per member: `Fauna.Predated(killer, mouth)`. The heart drops first and the body goes into
+  the mouth. A data member is made real first through the anchor's own materialise path (`MaterialiseForHit`), so
+  nothing is removed as data. The anchor itself is never killed.
+- **No imposed death.** Nothing dies on a clock. A member dies because a pilot bit it, exactly as a pilot's shot or a
+  predator's bite kills it.
+- **Endogenous selection.** The giant answers by its own rules (a swarm re-forms, a worm splits and regrows). Nothing
+  here scripts the answer.
+- **The collider budget.** No collider and no physics query were added. The aim reads each anchor's sphere.
+- **A bite's size** is the caller's: the Stoat takes one eighth of the live members, 24 at most, 2 worm segments at
+  most (`StoatLatchConfigSO`). `GiantBite.MaxBite` (64) is the ceiling of any one bite.
+
+A bite runs on the machine that simulates fauna only (`FaunaNetworkSync.IsSimAuthority`), one walk of the members per
+bite, never per frame. Below Charge 5 the same latch kills one small creature by the same `Predated`; it never
+targets a population's anchor or a creature inside its spawn grace.

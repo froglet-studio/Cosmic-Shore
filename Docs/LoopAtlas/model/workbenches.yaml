@@ -26,6 +26,8 @@ actions:  # the card's action bar, in this order
 # owns that kind of art.
 skills:
   - {match: '/AbilityIcons/', use: [/ability-icon, /asset-surgery]}
+  - {match: 'people\.json$', use: [/pilot-creator]}
+  - {match: '^Docs/Lore', use: [/loop-atlas]}
   - {match: '/Pilots?/|Portrait', use: [/pilot-art, /asset-surgery]}
   - {match: 'CardBackgrounds/', use: [/cardart]}
   - {match: '_Models/.*\.fbx$|Spacevessels/', use: [/vessel-model, /asset-surgery]}
@@ -80,6 +82,25 @@ workbenches:
       should be: {want}. Use {skills}. Find everything that uses it first (the atlas Assets view's Used by, or grep its
       guid) and read who works there (`python3 Tools/Build/who_works_where.py query <paths>`). Keep its guid so every
       reference still holds; show a before and after still; run the gates the skill names.
+  - id: lore
+    name: Lore workbench
+    for: {kinds: [concept, faction, faction-type, place, pilot, domain, idea, question]}
+    does: "Propose new canon, revise this entry, fix a contradiction, or write speculation that stays Proposed."
+    area: lore
+    fields:
+      - {id: change, label: "What kind of change", choices: [New canon, Revise this entry, Fix a contradiction, "Speculation (stays Proposed)"]}
+      - {id: text, label: "The lore, as it should read", long: true}
+      - {id: why, label: "Why (what it adds, or what it contradicts)", long: true}
+    title: "Lore, {change}: {name}"
+    note: "{change} for {name} ({id}): {text} Why: {why}"
+    prompt: |
+      In froglet-studio/Cosmic-Shore, {change} for the lore entry {name} ({id}). It should read: {text}. Why: {why}.
+      First check it against canon: `python3 Tools/Build/lore.py find <its key words>` and read what it touches in
+      Docs/Lore/*.yaml and Docs/Pilots/art/scenes/people.json; say plainly if it contradicts anything. World, faction
+      and place entries live in Docs/Lore (each canon line names its sources; speculation keeps `layer: proposed`). A
+      pilot's name, home, faction or story lives in people.json, which the game shows: change it there with
+      {skills} and run `python3 Tools/Build/author_pilot_scene_assets.py --check`. Finish with
+      `python3 Tools/Build/lore.py check` and `python3 Tools/Build/lore.py questions`.
   - id: asset-request
     name: Asset request
     for: {ids: '.'}

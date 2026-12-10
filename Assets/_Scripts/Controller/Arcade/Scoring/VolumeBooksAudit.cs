@@ -46,6 +46,7 @@ namespace CosmicShore.Gameplay
         {
             public VolumeLedger.Line A, A2, B;
             public float ScoreA, ScoreA2, ScoreB, NucleusA, NucleusB;
+            public float ReplicatedA, ReplicatedB;
         }
 
         public static IEnumerator Run(GameDataSO gameData, Cell cell, IPlayer a, IPlayer a2, IPlayer b, List<Check> into)
@@ -65,7 +66,12 @@ namespace CosmicShore.Gameplay
                 ScoreA2 = BroodRushScoringRuleSO.PilotScore(gameData, a2.Name),
                 ScoreB = BroodRushScoringRuleSO.PilotScore(gameData, b.Name),
                 NucleusA = cell.GetNucleusDomainVolume(a.Domain), NucleusB = cell.GetNucleusDomainVolume(b.Domain),
+                ReplicatedA = Replicated(a.Name), ReplicatedB = Replicated(b.Name),
             };
+
+            // The books' replicated copy (IRoundStats.BooksTotal), which the Mass-Space build games score on
+            // (ScoringMetric.VolumeBooks, MassSpaceBooks): it must always equal the server's line.
+            float Replicated(string pilot) => gameData.TryGetRoundStats(pilot, out var s) ? s.BooksTotal : float.NaN;
 
             // Expected moves of one step: every quantity not named moves by 0.
             void Compare(string step, Snapshot before, Snapshot after, float aVC = 0, float aVD = 0, float aLost = 0,
@@ -86,6 +92,8 @@ namespace CosmicShore.Gameplay
                 Add($"{b.Domain} team score", bVC + bVD, after.ScoreB - before.ScoreB);
                 Add($"{a.Domain} nucleus control", nucA, after.NucleusA - before.NucleusA);
                 Add($"{b.Domain} nucleus control", nucB, after.NucleusB - before.NucleusB);
+                Add($"{a.Name} replicated books", after.A.Total, after.ReplicatedA);
+                Add($"{b.Name} replicated books", after.B.Total, after.ReplicatedB);
             }
 
             // A fact about the scene itself (the prism is where the step needs it): a failure here means the step did not

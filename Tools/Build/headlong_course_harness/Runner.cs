@@ -4,6 +4,8 @@
 //                                    kind folded into a count) and its Time crystals - what
 //                                    Tools/Build/headlong_stampede_model.py races
 //   --ruins                          the I4 garden ruins over 400 seeds: prisms laid, ruins a lap, wheels
+//   --debris                         the starting debris over 400 seeds: blocks a lap, and blocks a blade flying the
+//                                    gate-to-gate line meets in lap 1 (the tank that fills)
 //   --sweep                          the stampede ladder per intensity over 400 seeds: hedges, danger, crystals, prisms
 using System;
 using System.Collections.Generic;
@@ -93,6 +95,35 @@ public static class Runner
                 kept.Sort(); all.Sort(); legs.Sort();
                 Console.WriteLine($"I{i}: ruin prisms laid min {kept[0]} median {kept[200]} max {kept[399]} (before the hedges: median {all[200]}), " +
                                   $"ruins a lap min {legs[0]} median {legs[200]}, wheels on {turning} of 400 courses (before the hedges: {rawTurning})");
+            }
+            return 0;
+        }
+        if (args.Length > 0 && args[0] == "--debris")
+        {
+            var hedges = new List<HeadlongHedges.Hedge>();
+            var crystals = new List<Vector3>();
+            var parts = new List<SpearlineRuinPart>();
+            var wheels = new List<SpearlineRuinWheel>();
+            var laid = new List<bool>();
+            var debris = new List<HeadlongDebris.Piece>();
+            for (int i = 1; i <= 4; i++)
+            {
+                var blocks = new List<int>(); var met = new List<int>(); var metOff = new List<int>();
+                for (int seed = 1; seed <= 400; seed++)
+                {
+                    var c = Circuit(i, seed);
+                    HeadlongHedges.Place(c, i, hedges);
+                    HeadlongHedges.PlaceCrystals(c, i, hedges, crystals);
+                    HeadlongRuins.Lay(c, i, hedges, crystals, parts, wheels, laid);
+                    HeadlongDebris.Lay(c, i, hedges, crystals, parts, laid, wheels, debris);
+                    blocks.Add(debris.Count);
+                    met.Add(HeadlongDebris.MetOnLine(c, debris, 0f));
+                    metOff.Add(HeadlongDebris.MetOnLine(c, debris, 12f));
+                }
+                blocks.Sort(); met.Sort(); metOff.Sort();
+                Console.WriteLine($"I{i}: blocks a lap min {blocks[0]} median {blocks[200]} max {blocks[399]}; met on the line " +
+                                  $"min {met[0]} median {met[200]} (tank {met[200] * HeadlongDebris.FuelPerPrism:F2}); " +
+                                  $"12 u off the line median {metOff[200]} (tank {metOff[200] * HeadlongDebris.FuelPerPrism:F2})");
             }
             return 0;
         }
