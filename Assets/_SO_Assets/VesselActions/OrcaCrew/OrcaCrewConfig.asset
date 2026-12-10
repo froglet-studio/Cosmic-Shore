@@ -90,6 +90,10 @@ MonoBehaviour:
   missileIgnitionSeconds: 0.15
   missileBankDeg: 45
   missileBankSmooth: 0.12
+  missileBursts:
+  - {fileID: 1122205077494024624, guid: ae6bb204e6be25a15f013cb1042246eb, type: 3}
+  - {fileID: 798670655675444901, guid: c3dd4b36e584ae1d18c87fcf0ca4843b, type: 3}
+  - {fileID: 176754529706163089, guid: d1df058b4f17614d648d9d7118010045, type: 3}
   startMissiles: 2
   maxMissiles: 4
   omniMissiles: 1

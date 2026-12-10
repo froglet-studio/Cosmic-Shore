@@ -1,0 +1,108 @@
+# Froglet Atlas glossary
+
+<!-- Generated from glossary.yaml by `python3 Tools/Build/froglet_atlas terms --write`. Edit the YAML, not this file. -->
+
+Garrett, 2026-12-09: "we need the terminology so others can work on this and add their features and tools too." These are the words the atlas's pages, docs, tools and skills use. Use them in UI labels, docs, commit messages and prompts; reuse one before minting a new one, and add a new one to `glossary.yaml` in the PR that needs it. **Also known as** lists older or informal words that mean the same thing: fine in old text, not in new UI. **Avoid** phrases are flagged by `froglet_atlas terms`. The same terms are a view of the atlas (Terms), beside the loop ladder from `model/vocabulary.yaml`. How to add a view, a lens, a workbench or a tool: `CONTRIBUTING.md`.
+
+## Finding your way
+
+The page and how you move around it.
+
+| Term | What it is | Where it lives | Also known as |
+| --- | --- | --- | --- |
+| **Froglet Atlas** | The one page where everything Froglet is reached by zooming, switching between views, with workbenches for changing things. "The atlas" for short. It is the claude.ai artifact https://claude.ai/artifact/8XkvFKuTFeEpRoLfp8QQpw. See: view, workbench, Loop Atlas. | index.html (Docs/LoopAtlas/page/froglet.template.html), Tools/Build/froglet_atlas | the map, the loop map. Avoid: not "Froglet atlas" |
+| **Loop Atlas** | The model of Cosmic Shore's gameplay loops (the YAML in Docs/LoopAtlas/model) and the view that shows it. The atlas grew out of it; the name stays for the loops model, the Loops view and the /loop-atlas skill. See: Froglet Atlas, classic map, model. | Docs/LoopAtlas/model/, Tools/Build/loop_atlas.py, view `loops` |  |
+| **classic map** | The first Loop Atlas page, still served beside the atlas as loops.html. The Loops view opens it. See: Loop Atlas. | loops.html (Docs/LoopAtlas/page/atlas.template.html), `loop_atlas.py build --html` |  |
+| **Code Atlas** | The whole repository as zoomable containers, down to every serialized value; the Code view and the Code container on loops, vessels and abilities. See: view, container. | Docs/LoopAtlas/CODE.md, Tools/Build/code_atlas.py, code/ beside the page |  |
+| **view** | One way of slicing the studio, shown as one tab of the atlas (Loops, Code, Fleet, Games, People, Time, ...). A view is a tree of nodes under one root. See: view tabs, record, view generator. | views-out/<view>/view.json, Tools/Build/froglet_atlas/views/<view>.py, VIEWS.md section 9 | tab |
+| **view tabs** | The row of tabs across the top of the atlas, one per view, plus a tab per workbench. See: view, workbench. |  | the switcher |
+| **node** | One thing drawn on the atlas as a circle (a vessel, a loop, a file, a person, a week). Every node is a record with a canonical id, so the same thing can be a node in many views. See: record, container, canonical id. |  | circle, place |
+| **container** | A node that holds other nodes. You zoom into a container to see what it holds; containers nest without end (semantic zoom). The Fleet view's vessel is a container of its abilities, games, pilots and code. See: node, zoom, relation box. |  | ring |
+| **zoom** | Moving into a container (or back out). The atlas has no links to follow and no floor; you get anywhere by zooming, and the same thing is found in many places (equivalent places). See: container, equivalent. |  | dive, fly to |
+| **card** | The panel beside the canvas (a bottom sheet on phones) that describes the selected node, lists its relations, says which other views hold it ("Also in") and carries its buttons, such as the one that opens a workbench. See: node, Also in, workbench. |  | panel |
+| **Also in** | The card's list of other views that hold the same thing; one tap switches view and keeps you on it. See: canonical id, equivalent. | froglet.template.html alsoIn(), atlas.json xref |  |
+| **relation box** | A container on a node that holds its related nodes, one box per relation (Code, Docs, Owner, Did, Games ...). The related nodes are the real nodes, so you keep zooming into them. See: relation, container. | record `r`, the view's `rels` labels | box |
+| **group** | A container the page or a generator makes only to keep a crowded container readable (by family, by element, by letter). Its id starts `bucket:` and it is never linked from another view. Name a group by what is in it, never by an alphabetical range. See: container. | View.bucket(), `bucket:` ids | bucket |
+| **lens** | A measure that colours (and optionally sizes) every node of any view, rolled up through the tree, such as effort hours, commits, lines or open risks. Picked in the Lens menu. See: measure, view. | views-out/lenses/<lens>.json, a record's `m`, VIEWS.md section 7 | colour by |
+| **Find** | The search box over every loaded view's names, tags and ids. |  |  |
+| **layer menu** | The menu that dims nodes not on the chosen layer (All, Current, Planned, Proposed). See: layer. |  |  |
+
+## What a view is made of
+
+The contract every view generator keeps (VIEWS.md).
+
+| Term | What it is | Where it lives | Also known as |
+| --- | --- | --- | --- |
+| **record** | The data behind a node; one entry in a view's records, with a kind, a name, its parent and children, relations, facts, measures, layer and status. See: node, canonical id. | VIEWS.md section 3, View.add() |  |
+| **canonical id** | An id that says what a thing is, not where it sits (`V:Squirrel`, `L:arc.activation`, `P:Garrett`), so two views showing the same thing use the same id. The prefix is the kind of thing. See: equivalent. | VIEWS.md section 2 | id |
+| **equivalent** | Two ids for the same thing (`V:Squirrel` and `L:vessel/Squirrel`), or two places where the same node sits. Their cards and lenses merge. See: canonical id, zoom. | record `x` |  |
+| **kind** | What sort of node a record is within its view (vessel, ability, doc, person, week); the view gives each kind a label and colour. | record `k`, view `kinds` |  |
+| **relation** | A named link from one node to any node in any view (code, docs, owner, by, uses, feeds, measures ...). The build writes the reverse end. See: relation box. | record `r`, VIEWS.md section 4 |  |
+| **measure** | A number on a node (lines, commits, hours, events, players). Any measure can be used as a lens. See: lens. | record `m` |  |
+| **view generator** | The Python that builds one view from the repo or a snapshot. It returns records and lenses and writes no files. See: view, snapshot. | Tools/Build/froglet_atlas/views/<view>.py, `def build(ctx)` |  |
+| **snapshot** | Data from outside the repo (Notion, analytics) committed as JSON so the atlas builds offline and in CI. See: view generator. | Docs/LoopAtlas/views-in/<source>/ with a README.md on how and when it was fetched |  |
+| **model** | The YAML under Docs/LoopAtlas/model, the source of truth for loops, vessels, items and reworks. Pages and model.json are built from it, never edited by hand. See: Loop Atlas. | Docs/LoopAtlas/model/, model.json (generated) |  |
+
+## How work moves
+
+Layers, the steps that move an idea between them, and who may take each step (PROCESS.md).
+
+| Term | What it is | Where it lives | Also known as |
+| --- | --- | --- | --- |
+| **layer** | Which version of the studio a node is on. There are three, and each is a kind of work. See: Current, Planned, Proposed. | record `ly`; data keys `now`, `plan`, `prop` (`x` = only Proposed) |  |
+| **Current** | The layer that is the game (or studio) today. Changing it is development, and only building changes it. See: layer, enact, done. | data key `now` | Now. Avoid: not "Now layer"; not "graduate to Now"; not "reach Now"; not "reaching Now"; not "Now is rewritten"; not "rewrite Now"; not "Now's status" |
+| **Planned** | The layer of what the team decided and has not built. Changing it is planning, done by the model's owner or the area owner it was handed to. See: layer, plan. | data key `plan` |  |
+| **Proposed** | The layer of suggestions, insights and fills for holes. Changing it is brainstorming; anyone may, Claude included. See: layer, propose, hole. | data key `prop`, `in: x` |  |
+| **graduate** | To move an idea up a layer, Proposed to Planned to Current. Every move is a step and is logged in the ledger. See: propose, plan, enact, ledger. |  |  |
+| **propose** | The step that puts an idea on the Proposed layer. Needs nobody's yes. | `loop_atlas.py propose`, `idea`, `propose-rework`; the Propose button | brainstorm |
+| **plan** | The step that moves an idea to Planned. A person's decision; a session records whose word it was. | `loop_atlas.py plan`; the Plan button (editors) |  |
+| **enact** | The step that decides to build something and opens its build order. A person's decision. See: build order, start. | `loop_atlas.py enact` (alias of `develop`); decisions `step: develop`; the Enact button | develop, Build (old Board button) |
+| **start** | The step a session takes when it begins building a build order on a branch. | `loop_atlas.py start --branch` |  |
+| **done** | The step in the PR that lands the change; it rewrites Current and closes the build order. | `loop_atlas.py done --status built/part/signed` |  |
+| **drop** | The step that removes a proposal or a build order; the reason stays in the ledger. | `loop_atlas.py drop --why` |  |
+| **build order** | An enacted change the game does not have yet. Queued, then building on a branch, then closed by done. See: enact, start, done. | a loop's or item's `build` (`s: queued/building`), BOARD.md |  |
+| **hole** | An open question about a loop, with a proposed fill when someone has one. | a loop's `holes` |  |
+| **item** | A piece of product work outside the gameplay loops, in an area (Game, App, AI, Art and sound, Launch, Tooling). It moves through the layers like a loop. | model/items.yaml, `loop_atlas.py idea` | idea |
+| **Board** | The work list of the atlas, every build order, plan and proposal by area, where anyone asks and an editor decides. Also written to BOARD.md. "Board" never means the database. See: atlas database. | BOARD.md (generated), the Board view of the classic map | Avoid: not "The board refused it"; not "Board not connected"; not "Board not reachable" |
+| **atlas database** | The artifact's shared store that the atlas's pages write to (notes, requests, decisions, verdicts, applied). A request asks; only a decision, which only an editor can write, moves anything. See: request, decision, steward run. | collections notes, requests, decisions, verdicts, applied/<id> (PROCESS.md, "From the map") | the map's database |
+| **request** | A row anyone signed in writes to ask for a step (propose a rework, ask to plan or enact). Moves nothing alone. | database `requests` |  |
+| **decision** | A row only an editor writes that takes a step (plan, enact, drop). | database `decisions` |  |
+| **editor** | A person who may edit the atlas artifact, and so write decisions. Today the model's owner, Garrett. See: owner. |  |  |
+| **owner** | The person who decides for a piece of the model (the model's owner, an area's owner in Docs/TEAM.json). |  |  |
+| **steward run** | The daily scheduled session that applies the database's decisions to the model, proposes what it found, takes one build order, opens the PR and republishes the atlas. | /loop-atlas section 8 |  |
+| **ledger** | One line per step taken (who, what, when), appended by the tool, never edited. | Docs/LoopAtlas/ledger.jsonl |  |
+
+## Workbenches
+
+Pages of the atlas where you change one kind of thing, not only look at it.
+
+| Term | What it is | Where it lives | Also known as |
+| --- | --- | --- | --- |
+| **workbench** | A page of the atlas where you edit one kind of thing and send the edit through propose, plan and enact, with the prompts that build it. It opens from the view tabs and from the card of every node it can edit, and it writes only to the atlas database. See: Vessel workbench, rework, work order. | Docs/LoopAtlas/page/<thing>.template.html, CONTRIBUTING.md "Add a workbench" | Avoid: not "work bench" |
+| **Vessel workbench** | The workbench for a vessel's ability matrix. See: ability matrix, rework. | vessels.html (page/vessels.template.html), Tools/Build/vessel_rework.py |  |
+| **ability matrix** | A vessel's elements against its abilities, what each does, its trigger, what more of the element changes, the loop shape and the level-5 upgrade. | model/rework.yaml fields, Assets/Resources/ElementalAbilityMaps |  |
+| **rework** | A change to one vessel's ability matrix, moved through the layers like a loop. | fleet/<Vessel>.yaml `reworks`, ids `rw-<vessel>-<id>` |  |
+| **work order** | One prompt of an enacted change, for one area, naming the skill that does it. A workbench's change becomes an intro plus work orders. | model/rework.yaml, Docs/LoopAtlas/reworks/<id>.md | prompt |
+| **studio** | A separate artifact for tuning and trying things (the Vessel Studio). A studio is the source of truth for what it tunes; a workbench edits the model and sends work. See: workbench. | /vessel-studio |  |
+
+## Building on the atlas
+
+What a contributor writes to add a view, a lens, a workbench or a tool.
+
+| Term | What it is | Where it lives | Also known as |
+| --- | --- | --- | --- |
+| **skill** | A Claude routine in .claude/skills/<name>/SKILL.md, run as /<name>. Shown in the Tools view. | `skill:` ids |  |
+| **build tool** | A script or package under Tools/Build that builds, checks or writes something. Shown in the Tools view. | `tool:` ids | tool |
+| **contract** | The written rules a view, lens or workbench keeps so the atlas can load it. VIEWS.md and views.schema.json are the views' contract; `froglet_atlas check` enforces it. |  |  |
+| **republish** | Sending the built pages to the atlas artifact's same URL. Never a second atlas. | /loop-atlas section 6 |  |
+
+## Game words the atlas leans on
+
+The game's own words, defined where the game defines them. The loop ladder (Pulse to Era), drivers and handoffs live in model/vocabulary.yaml and show in the Terms view beside these.
+
+| Term | What it is | Where it lives | Also known as |
+| --- | --- | --- | --- |
+| **vessel** | A ship class a player flies (Squirrel, Sparrow, Manta ...). Its kit is four elemental abilities. | `V:` ids, Docs/LoopAtlas/model/fleet/<Vessel>.yaml | hull |
+| **element** | Time, Charge, Mass or Space (and Omni). Each ability belongs to one, and the element's level scales it. | `E:` ids |  |
+| **ability** | What a vessel does for one element. On the loop ladder it is a Verb. | `A:<Vessel>/<Element>`, equivalent to `L:verb/<Vessel>/<Element>` | verb |
+| **game** | An arcade, arena or party game, by its card. Each element of a vessel has its game. | `G:` ids | mode, card |

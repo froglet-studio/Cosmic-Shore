@@ -593,8 +593,20 @@ def _meta_lines(text: str) -> "list[str]":
 def shared_fills(rel: str, content: str) -> str:
     """What other tables own inside a generator's output, filled in before it is written or diffed: the listed
     placeholder sounds (placeholder_sounds), an arcade card's short line (card_short_line) and the Charge standard's
-    wildlife fields and card line (charge_wildlife)."""
-    return charge_wildlife(rel, card_short_line(rel, placeholder_sounds(rel, content)))
+    wildlife fields and card line (charge_wildlife), and the Mass-Space build games' books metric and card line
+    (mass_space_books)."""
+    return mass_space_books(rel, charge_wildlife(rel, card_short_line(rel, placeholder_sounds(rel, content))))
+
+
+def mass_space_books(rel: str, content: str) -> str:
+    """A Mass-Space build game's scoring rule on the volume books (VolumeBooks) and its card with the line that says
+    so, from Tools/Build/mass_space_books.json (author_mass_space_books.py, Garrett 2026-12-09). Without it a mode
+    generator re-emits its rule on volume standing and wipes the change; with it, write and --check agree."""
+    try:
+        import author_mass_space_books as amb
+    except ImportError:
+        return content
+    return amb.fill(rel, content)
 
 
 def charge_wildlife(rel: str, content: str) -> str:

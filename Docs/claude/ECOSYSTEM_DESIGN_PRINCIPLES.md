@@ -326,8 +326,9 @@ trio, and the traps).
   segment — so growth rate is a property of the BIOME, not the species (5s in the freestyle
   Lattice boot world, 30s in most cells). It is the same population heartbeat the lattice
   flora colonies breed on (`§32.7`), and it is production gating, which `§0` permits. Read
-  the PERIOD, never `OnFaunaWaveSpawned` — only `RandomLifeSpawner` raises that, so an event
-  subscription is dead code in every IntensityWise cell. Body growth is gated on being fed;
+  the PERIOD, never `OnFaunaWaveSpawned` — only `RandomLifeSpawner` and the opt-in scored wave
+  clock (`§13`, off by default) raise that, so an event subscription is dead code in every
+  IntensityWise cell without that clock. Body growth is gated on being fed;
   head/tail regrowth deliberately is not, because a headless colony cannot feed and gating
   its mouth on feeding is a deadlock. A missing end is **GROWN as its real prefab**, never
   hardened out of a body segment — wound differentiation is retired and a member's role is
