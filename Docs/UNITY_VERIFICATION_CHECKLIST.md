@@ -30839,3 +30839,23 @@ tests in Unity, any play.
 - [ ] The Thresher AI finishes every rung; race times per rung, against the old circuit's.
 - [ ] The comeback rate was sized on the old 16-gate race: does a trailing player still catch up?
 - [ ] Online, two clients: the same course and the same Belfry swing on both.
+
+## Low frame rate: switch rings and the Grizzly's own blast use the path flown over the last frame (2026-12-09, claude/low-fps-ring-blast-sweep)
+
+Garrett's 2026-12-09 report: at a very low frame rate a boosting Manta flew through switch rings that did not count,
+and a Grizzly's trigger-bomb blast sometimes did not catch the Grizzly. (1) The ring systems' step guard
+(`maxPlausibleSpeed x dt x 2 + 5`) used this frame's delta alone, but the ring system and `VesselTransformer` run in
+no set order, so a long frame followed by a short one refused a real flight as a hitch; `RingStepGuard.MaxStep` now
+takes the larger of the last two deltas (`GateRaceController`, `CrystalRaceRing`, `TandavaSeveringController`,
+`ScarabScrambleHoop`). (2) `GateRaceController` now credits every consecutive gate one frame's segment threads, not
+only the first. (3) `GrizzlyTriggerBombExecutor.LaunchSelf` tests the closest approach of the hull's path since the
+end of the frame before last (no teleport between), not only where the hull is now. Run: `unity_refcompile` player and
+editor (no errors in changed files), `ship/gates.sh` (two failures, both in files this change does not touch: the
+Wyvendo portrait drift and `MultiplayerSetup.cs` against an unfetchable package), approvals. Not run: an in-editor
+compile, the EditMode tests in Unity, any Unity play.
+
+- [ ] EditMode `RingThreadProbeTests` and `GrizzlyTriggerBombTests`: all pass.
+- [ ] Redline as the Manta with Soar held, the frame rate capped low (`Application.targetFrameRate = 8`, or a stall every few frames): every ring flown through counts, laps finish.
+- [ ] Any gate race at 60 fps: a respawn or eject still threads nothing; the Butterfly's Fold still threads nothing.
+- [ ] Grizzly Time at a capped low frame rate: release a frozen bomb as you fly past it; the launch fires (away from the bomb) as it does at 60 fps.
+- [ ] Grizzly at 60 fps: a bomb released while you are well outside its blast still throws you nowhere.
