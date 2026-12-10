@@ -100,7 +100,7 @@ namespace CosmicShore.Gameplay
                 // momentum. The flight runs at the largest, never their sum.
                 float swingTop = sc.CatchWarpTarget(target);
                 float held = _sling.IsOrbiting ? swingTop * (1f + sc.OrbitSpeedBonus + _sling.PairSpeedBonus)
-                    : _sling.WarpsFlight ? 1f + (swingTop - 1f) * sc.PressWarpShare : 1f;
+                    : _sling.WarpsFlight ? (1f + (swingTop - 1f) * sc.PressWarpShare) * (1f + _sling.StraightPassBonus) : 1f;
                 _swingClock = held;
                 target = Mathf.Max(held, _sling.MomentumWarp);
                 warped = target > 1.001f;

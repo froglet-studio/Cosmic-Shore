@@ -760,6 +760,21 @@ namespace CosmicShore.Gameplay
             return full > 1e-4f ? 1f - Mathf.Clamp01(lateral / full) : (lateral > 1e-4f ? 0f : 1f);
         }
 
+        /// <summary>
+        /// The STRAIGHT slingshot's speed-up (Yash, 2026-12-10: "going straight through black hole to slingshot forward is
+        /// very slow, no acceleration at all"): how much faster than a laid hole's warp the hull flies as it closes on a
+        /// hole aimed straight, as a share (0.3 = 30% more). It grows from 0 where the hole was laid
+        /// (<paramref name="laidDistance"/> away) to <paramref name="bonus"/> at the hole, so the hull accelerates into
+        /// it, and is scaled by how straight the hole was aimed (<paramref name="straight"/>,
+        /// <see cref="AimStraight"/>): a hole at full tilt, and every autopilot's, gets none.
+        /// </summary>
+        public static float StraightPassBonus(float straight, float distance, float laidDistance, float bonus)
+        {
+            if (laidDistance <= 1e-3f) return 0f;
+            float close = 1f - Mathf.Clamp01(distance / laidDistance);
+            return Mathf.Max(0f, bonus) * Mathf.Clamp01(straight) * close;
+        }
+
         /// <summary>The world point of a hull-frame <paramref name="offset"/> (<see cref="AimOffset"/>) for a hull at
         /// <paramref name="position"/> / <paramref name="rotation"/>. The press replicates the offset, and every peer lays its
         /// own copy of the hole from its own copy of the hull's pose.</summary>

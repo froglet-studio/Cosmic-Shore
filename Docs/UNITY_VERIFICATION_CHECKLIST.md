@@ -276,6 +276,9 @@ EditMode tests outside Unity. Nothing ran in the editor and no one has flown it.
 6. Decision 13 (same branch): the warp at Time 10 is x4.4 (was x3.125). With no Time petals the Stoat flies as in 1-3;
    with Time petals collected it gets clearly faster. Check it is still steerable at Time 5 and at Time 10 (Regatta
    starts it at Time 10).
+7. Decision 14 (`claude/stoat-straight-sling`, same checks ran, not flown): RT with the right stick at rest, fly at the
+   hole: the Stoat keeps speeding up all the way in (67 -> 87 u/s) and comes out fast, easing back over about 6 s.
+   A full-tilt swing feels as it did before.
 
 ### 🔴 Stoat: the reticle rests straight ahead, the bend follows the tilt (`claude/stoat-rest-straight`, 2026-12-10, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN
 
