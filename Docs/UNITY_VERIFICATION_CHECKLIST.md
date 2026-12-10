@@ -30611,6 +30611,23 @@ the editor (0 errors), and the pure `StoatAimTests` / `StoatSlingTests` / `OneTh
   throttle now, so compare a lap of the Stoat's Time game with one before this change.
 - [ ] Two machines: the guest sees the host's hole where the host's reticle was, and the host the guest's.
 
+## 🔴 Stoat: full right-stick tilt alone turns you 180 (2026-12-10, `Docs/Stoat/CONTROLS_PLAN.md` decision 15)
+
+Not run in the editor (it was open on B: for other work). What ran: Unity's Roslyn compile of `CosmicShore.Data`,
+`Assembly-CSharp` and `Assembly-CSharp-Editor` from the worktree (0 errors); the Stoat and Slingshot EditMode tests
+outside Unity (137 pass, 2 fail that fail on bleeding-edge too, 38 need the editor, the new forecast test among them);
+the forecast run on a pure copy of `StoatSlingMath` (full tilt and a tapped RT: 178.9 degrees, 66 before).
+
+- [ ] EditMode `StoatAimTests` (the new `FullTilt_TheStickAloneTurnsYou180_ATapIsEnough`,
+  `FullTilt_IsTheRim_EvenWhileTheCameraLagsTheTurn`, `TheTiltsOwnTurn_IsAPersonsOnly_TheAutopilotKeepsItsTrainedTurn`)
+  and `StoatSlingTests`: all pass.
+- [ ] Toybox, Stoat, gamepad: push the right stick all the way left, hold it a moment, TAP RT and touch nothing else.
+  The hull swings round the hole and leaves heading back the way it came (180 degrees). The same all the way right.
+- [ ] The reticle's exit arrow at full tilt points back past you before RT is pressed.
+- [ ] Half the stick and a tap: a gentle bend, as before (about 15 degrees). Hands off: straight through.
+- [ ] Mid-turn (the camera trailing the hull), full tilt still puts the wireframe at the rim and still turns 180.
+- [ ] An AI Stoat (Vessel Changer, AI flies, or Slingshot with AI): it lays holes and swings its turns as before.
+
 ## Stoat: the hole feeds you, one Mass level per 10 rival prisms (2026-12-04, claude/stoat-mass-chain)
 
 Yash chose a direct grant, Mass, 10 per level, after the preview (https://claude.ai/artifact/Jss4zvwtZzBPqgANqS8Eot).
