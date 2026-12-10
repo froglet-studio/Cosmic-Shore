@@ -151,6 +151,7 @@ namespace CosmicShore.Gameplay
             }
             touchStrategy.Profile = status != null ? TouchControlProfileLibrarySO.For(status.VesselType) : null;
             touchStrategy.SingleStickHull = status != null && status.IsSingleStickControls;
+            singleStickMouseStrategy.MouseAims = status != null && status.AimsWithRightStick;
         }
 
         private IVesselStatus touchProfileVessel;

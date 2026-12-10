@@ -78,7 +78,7 @@ namespace CosmicShore.Gameplay
         MeshFilter shellFilter;
         [SerializeField, Tooltip("The casing shell's renderer - the core's material, push off, colour pair turned round.")]
         Renderer shellRenderer;
-        [SerializeField, Tooltip("One casing plate in bomb radii, facing +Z (written by the look kit: Assets/_Models/LookKit/GrizzlyBombShellTriangle.asset).")]
+        [SerializeField, Tooltip("One casing plate in bomb radii, facing +Z (written by the look kit: Assets/_Models/LookKit/GrizzlyBombShellKite.asset).")]
         Mesh shellPlate;
         [SerializeField, Tooltip("The comet's MeshFilter: three braided faceted strands, rebuilt each frame in the bomb's own space.")]
         MeshFilter wakeFilter;
