@@ -118,6 +118,7 @@ except `k` and `n`. Short keys keep big views small; generators write them throu
 | `run` | string | a page beside the atlas that runs here (`labs/<id>.html`, the Labs view): the card shows **Run it here** (in the overlay) and **Open as a full page** |
 | `im` | [int] | picture indexes into the Code Atlas thumbnail sheets |
 | `src` | string | where the record's facts came from (a repo path with `#section`, or `snapshot:<file>`) |
+| `hl` | string | a container's headline: one short line of what it holds (counts, state, who), drawn under its name while its things are too small to read, in place of the list of its biggest ones |
 | `body` | string | long text (a decision's words, a doc section, a Notion page's opening); shown as the "Read" leaf |
 | `img` | string | a picture of the thing itself, beside the page (`icons/<path under Assets/>`, or `previews/<slug>.png` from `Tools/Build/asset_previews.py`; the build copies it): drawn in the node and on the card |
 | `mesh` | string | a model's 3D mesh beside the page (`meshes/<slug>.json`: `{b: [lo, hi], v: [x, y, z quantised 0..1023, ...], t: [i, j, k, ...]}`, at most ~6,000 triangles): the card shows it in a viewer you turn, zoom and see as wireframe |
@@ -231,6 +232,11 @@ Every view is drawn in one grammar, and the page's key is generated from the vie
   and how its things split by kind, status and layer.
   A container of 4 to 26 **dated** things with no form of its own (case study events, a board's months) becomes a
   **timeline** (form `timeline`): its things in date order along one axis, month or year marks under it.
+  A generator that gives its things an order (the current jog first, then the next) sets form **`rows`**: they are laid
+  out in that order, left to right and top to bottom, sized by weight, never shuffled by packing.
+  A plain container (form `pack` or `rows`, not in the Loops view) **opens only once it is 40 px across**: smaller, it
+  is one named circle with how many things wait inside (or its headline `hl`), never a blob of unreadable dots. A
+  group of one is never made: the thing stands by itself.
 - **Form** (a record's `form`, or its kind's `form`, else by kind): `orbit` puts the children that are steps (loops,
   places, verbs, abilities) on a ring with the flow drawn round it, and packs the rest in the middle. Loops, hubs,
   places and vessels are orbits by default. A vessel's orbit draws each combo (its `Chain` fact, `Element: step → ...`)
