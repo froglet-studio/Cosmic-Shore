@@ -850,7 +850,7 @@ function kidsOf(p) {
   } else {
     out = chunk(p, p.vid, p.items, node);
   }
-  if (stepped(p) && (/^(loop|place|hub|role)$/.test((rec(p.vid, p.id) || {}).k || '') || out.some(k => loopOf(k)))) { p.kids = layoutSteps(p, out); return p.kids; }
+  if (stepped(p) && (/^(loop|place|hub|role|verb|combo)$/.test((rec(p.vid, p.id) || {}).k || '') || out.some(k => loopOf(k)))) { p.kids = layoutSteps(p, out); return p.kids; }
   if (!out.length) { p.kids = []; return p.kids; }
   out.forEach((k, i) => { k.i = i; });
   sizeSiblings(out);
@@ -1603,7 +1603,8 @@ function layoutSteps(p, out) {
   else if (core) { core.x = 0; core.y = 0; core.r = 0.36; orbit(ring, LIM, 0.36, true); }
   else if (ring.length > 11) { const k1 = Math.ceil(ring.length * 0.61), o1 = orbit(ring.slice(0, k1), LIM, 0, true); orbit(ring.slice(k1), o1.rho - o1.r - 0.03, 0, false); }
   else if (ring.length) orbit(ring, LIM, 0, true);
-  else { card.x = 0; card.y = 0; card.r = 0.7; }
+  // a loop with no loops inside (a verb, a combo, a leaf loop) reads as a face: what it is, in words, in the middle
+  else { card.x = 0; card.y = -0.66; card.r = 0.17; p.leaf = true; }
   const kids = [card].concat(core ? [core] : [], ring);
   kids.forEach((k, i) => { k.i = i; });
   p.form = 'steps'; p.card = card; p.stepRing = ring; p.core = core;
@@ -1642,11 +1643,11 @@ function drawSteps(p, X, Y, R) {
   g.font = '600 ' + fs + 'px "Chakra Petch", sans-serif'; g.textBaseline = 'middle';
   for (let i = 0; i < m; i++) {
     const a = ang(i), x = X + Math.cos(a) * R, y = Y + Math.sin(a) * R;
-    g.globalAlpha = dim; g.fillStyle = col; g.beginPath(); g.moveTo(x, y - ds); g.lineTo(x + ds, y); g.lineTo(x, y + ds); g.lineTo(x - ds, y); g.closePath(); g.fill();
+    g.globalAlpha = dim; g.fillStyle = (l.pe && l.pe[i] && EL_COLOR_MAP[l.pe[i]]) || col; g.beginPath(); g.moveTo(x, y - ds); g.lineTo(x + ds, y); g.lineTo(x, y + ds); g.lineTo(x - ds, y); g.closePath(); g.fill();
     if (!labels) continue;
     const c = Math.cos(a), s = Math.sin(a), off = ds + 7, lx = x + c * off, ly = y + s * off;
     g.textAlign = Math.abs(c) < 0.25 ? 'center' : c > 0 ? 'left' : 'right';
-    const txt = (i + 1) + '  ' + (ph[i].length > 34 ? ph[i].slice(0, 33) + '…' : ph[i]);
+    const txt = (i + 1) + '  ' + (l.pe && l.pe[i] ? l.pe[i] + ': ' : '') + (ph[i].length > 34 ? ph[i].slice(0, 33) + '…' : ph[i]);
     const w = g.measureText(txt).width, bx = g.textAlign === 'center' ? lx - w / 2 : g.textAlign === 'left' ? lx : lx - w, by = ly + (Math.abs(c) < 0.25 ? (s < 0 ? -fs * 0.4 : fs * 0.4) : 0);
     g.globalAlpha = 0.82 * dim; g.fillStyle = CSS.bg; g.fillRect(bx - 3, by - fs * 0.62, w + 6, fs * 1.24);
     g.globalAlpha = dim; g.fillStyle = CSS.ink; g.fillText(txt, lx, by);
@@ -1662,11 +1663,55 @@ function drawSteps(p, X, Y, R) {
 }
 // the pass count on a loop's circle (×4: passes of this loop per step of the loop it sits in)
 function drawReps(p, X, Y, R) {
-  const l = loopOf(p); if (!l || !l.reps || R < 22) return;
+  const l = loopOf(p); if (!l || R < 22) return;
+  if (l.gene && R >= 26) { // the AI gene badge: this combo is a gene the AI searches, in its genome's colour
+    const a = Math.PI * 0.75, x = X + Math.cos(a) * R, y = Y + Math.sin(a) * R, fs = Math.max(9, Math.min(12, R / 9));
+    g.save(); g.font = '700 ' + fs + 'px "Chakra Petch", sans-serif'; const t = 'GENE', w = g.measureText(t).width + 10, h = fs + 5;
+    g.globalAlpha = dimmed(p) ? 0.3 : 1; g.fillStyle = EL_COLOR_MAP[l.gene.g] || CSS.special || CSS.sel; g.fillRect(x - w + 2, y - h / 2, w, h);
+    g.fillStyle = CSS.bg; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(t, x - 3, y + 0.5); g.restore();
+  }
+  if (!l.reps) return;
   const t = '×' + l.reps, fs = Math.max(9, Math.min(12, R / 9)), a = Math.PI / 4, x = X + Math.cos(a) * R, y = Y + Math.sin(a) * R;
   g.save(); g.font = '600 ' + fs + 'px "Chakra Petch", sans-serif'; const w = g.measureText(t).width + 8, h = fs + 5;
   g.globalAlpha = dimmed(p) ? 0.3 : 1; g.fillStyle = CSS.bg; g.strokeStyle = CSS.soft; g.lineWidth = 1; g.fillRect(x - 2, y - h / 2, w, h); g.strokeRect(x - 2, y - h / 2, w, h);
   g.fillStyle = CSS.ink; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(t, x + 2, y + 0.5); g.restore();
+}
+// a leaf loop's face (a verb, a combo, a loop with no loops inside): what it is and its key facts, in words, so the
+// circle says something at every size; the card above it holds its sources and links
+function wrapLines(t, w, max) { const out = []; let line = ''; for (const wd of String(t || '').split(/\s+/)) { const tr = line ? line + ' ' + wd : wd; if (g.measureText(tr).width > w && line) { out.push(line); line = wd; if (out.length >= max) break; } else line = tr; } if (line && out.length < max) out.push(line); else if (line && out.length) out[out.length - 1] = out[out.length - 1].replace(/\s*\S*$/, ' …'); return out; }
+function drawLeafFace(p, X, Y, R) {
+  const r = rec(p.vid, p.id); if (!r) return; const l = loopOf(p) || {}, F = Object.fromEntries((r.f || []).map(f => [f[0], f[1]]));
+  // three sizes: a small circle names itself, a middle one adds what it is, a large one its facts and gene
+  const dim = dimmed(p) ? 0.3 : 1, w = R * 1.3, fs = R < 80 ? Math.max(9, R / 6.5) : Math.max(11, Math.min(18, R / 17)), lh = fs * 1.32;
+  const rows = []; // [text, style]
+  const el = F.Element || (l.gene && l.gene.g) || '';
+  rows.push([(l.term || '').toUpperCase() + (r.k === 'verb' && el ? ' · ' + el.toUpperCase() : ''), 'term']);
+  if (R < 80) { g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = dim; g.font = '700 ' + fs * 0.7 + 'px "Chakra Petch", sans-serif'; g.fillStyle = EL_COLOR_MAP[el] || CSS.soft; g.fillText(rows[0][0], X, Y - fs * 1.1);
+    g.font = '700 ' + fs + 'px "Chakra Petch", sans-serif'; g.fillStyle = CSS.ink; wrapLines(r.n, R * 1.6, 2).forEach((t, i) => g.fillText(t, X, Y + fs * 0.15 + i * fs * 1.1)); g.restore(); return; }
+  rows.push([r.n, 'name']);
+  if (r.d) rows.push([r.d, 'body', R < 160 ? 2 : 4]);
+  if (R < 160) rows.length = Math.min(rows.length, 3);
+  const kv = r.k === 'verb' ? [['Trigger', F.Trigger], ['Scales', F.Scales]] : r.k === 'combo' ? [['Feel', F.Feel]] : [['Current', F.Current], ['Proposed', F.Proposed]];
+  if (R >= 160) for (const [k, x] of kv) if (x && x !== '—') rows.push([k + ': ' + x, 'fact', 2]);
+  if (l.gene && R >= 160) {
+    rows.push(['AI gene · ' + (l.gene.g || '') + ' genome', 'gene']);
+    if (l.gene.cue && l.gene.cue.length) rows.push(['Wakes on ' + l.gene.cue.join(', ').replace(/_/g, ' '), 'fact', 2]);
+    if (l.gene.done) rows.push(['Done when ' + l.gene.done.replace(/^./, c => c.toLowerCase()), 'fact', 2]);
+    for (const d of (l.gene.dials || []).slice(0, 3)) rows.push(['Dial ' + d[0] + ': ' + d[1] + ' (' + d[2] + '–' + d[3] + ' ' + d[4] + ')', 'dial', 1]);
+  }
+  g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
+  const font = st => st === 'name' ? '700 ' + (fs * 1.45) + 'px "Chakra Petch", sans-serif' : st === 'term' || st === 'gene' ? '700 ' + (fs * 0.78) + 'px "Chakra Petch", sans-serif' : '500 ' + (st === 'body' ? fs : fs * 0.86) + 'px "Chakra Petch", sans-serif';
+  const laid = []; let hgt = 0;
+  for (const [t, st, max] of rows) { g.font = font(st); const ls = st === 'name' || st === 'term' || st === 'gene' ? [t] : wrapLines(t, w, max || 2); const h = (st === 'name' ? fs * 1.8 : lh) * ls.length + (st === 'body' || st === 'gene' ? fs * 0.5 : 0); laid.push([ls, st, h]); hgt += h; }
+  let y = Y + 0.12 * R - hgt / 2;
+  for (const [ls, st, h] of laid) {
+    g.font = font(st); g.globalAlpha = dim * (st === 'fact' || st === 'dial' ? 0.85 : 1);
+    g.fillStyle = st === 'term' ? (EL_COLOR_MAP[el] || CSS.soft) : st === 'gene' ? (EL_COLOR_MAP[el] || CSS.special || CSS.sel) : st === 'fact' || st === 'dial' ? CSS.soft : CSS.ink;
+    const step = (h - (st === 'body' || st === 'gene' ? fs * 0.5 : 0)) / ls.length;
+    ls.forEach((t, i) => g.fillText(t, X, y + step * (i + 0.5) + (st === 'gene' ? fs * 0.5 : 0)));
+    y += h;
+  }
+  g.restore();
 }
 // the card: the loop's tier, name and time for one pass, the place its name is written; zoom in to read what it holds
 function fmtSec(s) { s = +s; for (const [u, n] of [['mo', 2592000], ['wk', 604800], ['d', 86400], ['h', 3600], ['min', 60]]) if (s >= n) return Math.round(s / n * 10) / 10 + ' ' + u; return Math.round(s * 10) / 10 + ' s'; }
@@ -1674,8 +1719,12 @@ function spanText(t) { return t && t.length === 2 ? fmtSec(t[0]) + ' to ' + fmtS
 function drawCardFace(p, X, Y, R, open) {
   const host = p.par, r = rec(host.vid, host.id), l = loopOf(host) || {}, m = (r && r.m) || {};
   g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (host.leaf && R < 22) { g.restore(); return; }
   if (!open && R < 22) { g.restore(); return; }
-  if (open) { g.globalAlpha = 1; g.fillStyle = CSS.soft; g.font = '600 ' + Math.min(18, Math.max(11, R / 9)) + 'px "Chakra Petch", sans-serif'; g.fillText('Inside ' + (r ? r.n : ''), X, Y - R * 0.86); g.restore(); return; }
+  if (open && !host.leaf) { g.globalAlpha = 1; g.fillStyle = CSS.soft; g.font = '600 ' + Math.min(18, Math.max(11, R / 9)) + 'px "Chakra Petch", sans-serif'; g.fillText('Inside ' + (r ? r.n : ''), X, Y - R * 0.86); g.restore(); return; }
+  if (host.leaf) { // a leaf's face already says what it is: its card is where its sources and links are
+    const n = (p.parts || []).length; g.globalAlpha = dimmed(host) ? 0.35 : 0.9; g.fillStyle = CSS.soft; g.font = '600 ' + Math.max(8, Math.min(13, R / 4.5)) + 'px "Chakra Petch", sans-serif';
+    g.fillText(n ? 'Sources and links' : 'No sources yet', X, Y - (R > 40 ? R * 0.12 : 0)); if (R > 40 && n) g.fillText(n + (n === 1 ? ' box' : ' boxes') + ' · zoom in', X, Y + R * 0.22); g.restore(); return; }
   // stacked top to bottom: the tier word, the name (one or two lines), the time for one pass; small cards keep the name
   const f1 = Math.max(8, Math.min(13, R / 6)), f2 = Math.max(9, Math.min(22, R / 3.8)), f3 = Math.max(8, Math.min(13, R / 6.5));
   g.globalAlpha = dimmed(host) ? 0.35 : 1;
@@ -2487,7 +2536,7 @@ function drawPlace(p, X, Y, R, depth) {
   // on a timeline the axis already says when, so a leading date in a name is dropped
   const name = p.par && p.par.form === 'timeline' ? placeName(p).replace(/^(\d{4}-\d{2}(-\d{2})?|[A-Z][a-z]+ \d{4})\s*[·:\-–]\s*/, '') : placeName(p);
   if (p.kind === 'card') drawCardFace(p, X, Y, R, !!(ks && ks.length));
-  else if (R > (p.cw ? 5 : 9) && !(p.form === 'steps' && p.card && p.card.r * R > 22)) {
+  else if (R > (p.cw ? 5 : 9) && !(p.form === 'steps' && p.card && p.card.r * R > 22) && !(p.leaf && R > 34)) {
     const hasKids = ks && ks.length;
     const fs = Math.min(hasKids ? 18 : 22, Math.max(9, R / (hasKids ? 7 : 4.2)));
     g.font = (p.kind === 'node' ? '600 ' : '500 ') + fs + 'px ' + (p.kind === 'node' ? 'Aldrich, sans-serif' : '"Chakra Petch", sans-serif');
@@ -2533,6 +2582,7 @@ function drawPlace(p, X, Y, R, depth) {
   else if (R > 14 && p.kind === 'node' && !r) { g.fillStyle = CSS.off; g.font = '12px "Chakra Petch"'; g.fillText('loading…', X, Y + R * 0.4); }
   if (R > 30 && stepped(p)) { if (!p.kids) kidsOf(p); drawSteps(p, X, Y, R); }
   if (p.kind === 'node') drawReps(p, X, Y, R);
+  if (p.leaf && R > 34) drawLeafFace(p, X, Y, R);
 }
 function draw() {
   if (!S.anchor) return;

@@ -175,7 +175,7 @@ def build(ctx):
         def add_combo(c, parent, path):
             cid = f"L:combo/{vessel}/{path}"
             gene = c.get("gene") or {}
-            facts = [["Chain", " → ".join(f"{s[0]}: {s[1]}" for s in c.get("chain", []))],
+            facts = [["Chain", " → ".join(f"{s[0]}: {s[1]}" if s[0] else s[1] for s in c.get("chain", []))],
                      ["Feel", c.get("feel", "")], ["Drivers", ", ".join(c.get("drivers", []))]]
             if gene:
                 facts += [["Gene genome", gene.get("genome", "")], ["Cue", ", ".join(gene.get("cue", []))],
@@ -186,6 +186,18 @@ def build(ctx):
                   tg=[vessel] + [s[0] for s in c.get("chain", [])])
             if gene.get("sight"):
                 v.records[cid].setdefault("r", {})["pilots"] = [f"pilot:{gene['sight']}"]
+            # the chain as steps on the combo's rim, each coloured by the element it spends (`pe`), and the AI gene
+            # it is (VIEWS.md 5.11): what wakes it, when it is done, the dials the gene search tunes
+            ch = c.get("chain", [])
+            if ch:
+                lp = {"ph": [x[1] for x in ch], "pe": [x[0] for x in ch], "tier": 2, "term": "Combo",
+                      "dv": c.get("drivers", [])}
+                if gene:
+                    lp["gene"] = {k: val for k, val in {"g": gene.get("genome", ""), "cue": gene.get("cue", []),
+                                                        "done": gene.get("done", ""),
+                                                        "dials": [[d[0], d[1], d[2], d[3], d[4]] for d in gene.get("dials", [])]}.items()
+                                  if val not in (None, "", [])}
+                v.records[cid]["loop"] = lp
             for j, s in enumerate(c.get("sub", []) or []):
                 add_combo(s, cid, f"{path}/{fa.slug(s['name'])}")
         for c in F.get("combos", []):
