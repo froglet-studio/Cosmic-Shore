@@ -127,6 +127,13 @@ artifact, with what each touches, read from the files themselves. So:
   its `SKILL.md` to `LINT_GLOBS` in `Tools/Build/froglet_atlas/glossary.py`.
 - To make a tool reachable from the things it works on (a vessel, a loop), add a relation from those nodes to its
   `tool:` or `skill:` id in the view generator that owns them.
+- Usage: skills are grouped by how often the team uses them (Used every day / every week / this month / in the last 3
+  months / no use recorded; a group of more than 14 is split by job), sized by the lens "Uses (PRs naming it)", and the
+  "Most used" card on the Tools root lists the top ten skills and build tools. The counts come from the committed
+  snapshot `views-in/skills/usage.json`; refresh it with `python3 Tools/Build/froglet_atlas/fetch_skill_usage.py`
+  (needs `gh`; it fetches about 1,500 PR descriptions and 4,000 commits of history without file contents). Nothing logs
+  a skill being run, so a use is a PR or commit that names `/<skill>`, a path in its folder or one of its scripts
+  (`gates.sh` for `/ship`). A new skill's job group is a name pattern in `JOBS` in `views/tools.py`.
 
 ## Add a depiction
 

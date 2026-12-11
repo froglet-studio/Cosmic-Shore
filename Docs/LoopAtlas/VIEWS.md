@@ -451,7 +451,7 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Decisions | `decisions` | LOCKED rules and dated decisions by person and area; the atlas ledger | `decisions.py` | built |
 | Launch | `launch` | Stages, gates, platforms, blockers | `launch.py` | built |
 | Players | `players` | Personas > their journeys through the loops (now vs proposed), the economy sim | `players.py` | built |
-| Tools | `tools` | Skills, build tools, CI workflows, artifacts the studio runs on | `tools.py` | built |
+| Tools | `tools` | Most used (the top ten skills and build tools by PRs naming them), Skills by how often they are used (Used every day, every week, this month, in the last 3 months, no use recorded; big groups split by job) with uses in 30 and 90 days, last use, who asked, when created on each card, build tools, CI workflows, artifacts; lenses: uses (PRs, 90 and 30 days), last used, job | `tools.py` + `views-in/skills/` (`fetch_skill_usage.py`) | built |
 | Risks | `risks` | Open problems: verification gaps, trunk incidents, drift, holes, proposals waiting | `risks.py` | built |
 | People | `people` | Contributors > where their hours went (kinds, lanes, loops, folders), year by year, PRs, reviews given | `people.py` (from `history_atlas.py`, `HISTORY.md`) | built |
 | Time | `time` | Years > months > weeks > days > commits; effort by kind, lane, loop and area through the years | `time.py` (from `history_atlas.py`, `HISTORY.md`) | built |
