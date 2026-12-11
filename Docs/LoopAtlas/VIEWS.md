@@ -459,6 +459,12 @@ top. A combo's chain goes round its rim as its steps, each diamond in the colour
 (`loop.pe`). A combo that is an AI gene (`loop.gene`: genome `g`, `cue`, `done`, `dials`) carries a GENE badge in its
 genome's colour, and its face lists what wakes it, when it is done and the dials the gene search tunes.
 
+**Edit in place**: Edit on any loop card (`L:`, not vessels, verbs, combos or kit slots) opens the Loop workbench
+(`model/workbenches.yaml` `loop`): its Current, Planned and Proposed text and its steps, filled in as they stand
+(`from: fact:<name>`, `from: card-steps`), with the layer you are changing. Propose sends it like every workbench;
+planning and enacting it hands a session the edit to `model/loops/*.yaml` (and, for Current, the game). A workbench's
+`for.not` names ids it never matches (the lore workbench skips loop places).
+
 ## 6. A view
 
 `views-out/<view>/view.json`:

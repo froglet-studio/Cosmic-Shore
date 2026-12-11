@@ -376,6 +376,8 @@ def workbenches(path: Path | None = None) -> dict:
             raise ValueError(f"workbenches.yaml: {wid} needs for.ids or for.kinds")
         if f.get("ids"):
             re.compile(f["ids"])
+        if f.get("not"):  # ids the workbench never matches, even when its kinds do (the lore workbench and loop places)
+            re.compile(f["not"])
         if not w.get("opens") and not w.get("fields"):
             raise ValueError(f"workbenches.yaml: {wid} needs opens or fields")
         if w.get("fields"):
