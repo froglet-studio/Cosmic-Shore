@@ -30903,6 +30903,6 @@ in-editor compile; the EditMode tests in Unity; any play.
 
 - [ ] EditMode `PrismSpindleDeathClockTests`: all pass, including `GrowingLimb_DrawsAShardInOnItsOwnCondenseClock`.
 - [ ] A cell with flora, a creature starving: each limb fades into its own shard as before, now one per limb, not one per five.
-- [ ] Right after that, new flora growing nearby: shards slide into the growing limbs and shrink to nothing as the limbs condense. No shard pops in or out.
+- [ ] Right after that, new flora growing nearby: shards corkscrew into the growing limbs, spinning and shrinking to nothing as the limbs condense. No shard pops in or out.
 - [ ] Bloomrush and a dense flora cell: no frame-time change at spawn when no limb shards are in the field.
 - [ ] A match replay of a cell with dying flora: the recorded shards appear as before, and none are drawn into limbs during the replay.

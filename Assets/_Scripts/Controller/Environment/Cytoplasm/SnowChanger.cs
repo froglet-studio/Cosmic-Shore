@@ -150,7 +150,11 @@ namespace CosmicShore.Gameplay
             public Vector3 From;
             public Vector3 To;
             public Vector3 FromScale;
+            public Quaternion FromRotation;
         }
+
+        const float SpiralTurns = 3f;     // turns a drawn-in shard makes round its path
+        const float SpiralWidth = 0.35f;  // the corkscrew's widest radius, as a share of the path's length
 
         readonly List<int> _settledMorphed = new();   // limb shards that finished condensing and can be drawn in
         readonly List<Dissolving> _dissolving = new();
@@ -408,10 +412,11 @@ namespace CosmicShore.Gameplay
             _morphedShards--;
 
             Vector3 fromScale = _instanced ? _shardScale[index] : shards[index] ? shards[index].transform.localScale : Vector3.zero;
+            Quaternion fromRotation = _instanced ? _shardRot[index] : shards[index] ? shards[index].transform.rotation : Quaternion.identity;
             _dissolving.Add(new Dissolving
             {
                 Index = index, StartTime = startTime, Duration = Mathf.Max(0.01f, duration),
-                From = ShardPosition(index), To = limbPoint, FromScale = fromScale,
+                From = ShardPosition(index), To = limbPoint, FromScale = fromScale, FromRotation = fromRotation,
             });
             return true;
         }
@@ -440,18 +445,29 @@ namespace CosmicShore.Gameplay
                 var d = _dissolving[c];
                 float t = Mathf.Clamp01((now - d.StartTime) / d.Duration);
                 float k = t * t * (3f - 2f * t);
-                Vector3 position = Vector3.Lerp(d.From, d.To, k);
+                // Bonkers on purpose (Garrett's bimodal rule, 2026-12-11: perfect science or strikingly aphysical, never
+                // nearly real): the shard does not glide in, it corkscrews round its path to the limb, spinning on it,
+                // and the spiral closes to nothing at both ends so it leaves the field and meets the limb exactly.
+                Vector3 path = d.To - d.From;
+                float length = path.magnitude;
+                Vector3 axis = length > 1e-5f ? path / length : Vector3.up;
+                Vector3 side = Vector3.Cross(axis, Mathf.Abs(axis.y) < 0.9f ? Vector3.up : Vector3.right).normalized;
+                Vector3 up = Vector3.Cross(axis, side);
+                float turn = k * SpiralTurns * 2f * Mathf.PI, radius = SpiralWidth * length * Mathf.Sin(Mathf.PI * k);
+                Vector3 position = Vector3.Lerp(d.From, d.To, k) + radius * (Mathf.Cos(turn) * side + Mathf.Sin(turn) * up);
+                Quaternion spin = Quaternion.AngleAxis(turn * Mathf.Rad2Deg, axis);
                 Vector3 scale = d.FromScale * (1f - k);
                 if (_instanced)
                 {
                     _shardPos[d.Index] = position;
+                    _shardRot[d.Index] = spin * d.FromRotation;
                     _shardScale[d.Index] = scale;
                     WriteMatrix(d.Index);
                 }
                 else
                 {
                     var go = shards[d.Index];
-                    if (go) { go.transform.position = position; go.transform.localScale = scale; }
+                    if (go) { go.transform.SetPositionAndRotation(position, spin * d.FromRotation); go.transform.localScale = scale; }
                 }
 
                 if (t < 1f) continue;

@@ -12395,7 +12395,10 @@ spindles decay into shards to replace the current shard spawning on death."* The
 - **A growing limb draws one back in.** `Spindle.StampCondense` stamps the limb's condense and, on the same start time,
   calls `DrawShardFromField`. The settled limb shard nearest the limb's middle (of the last `takeSearchLimit`, 64)
   travels into the limb and shrinks to nothing over the same 1 s as the limb condenses (`SnowChanger.TakeMorphedShard`,
-  `DissolveTick`). So the shard is gone exactly when the limb has grown, and nothing pops.
+  `DissolveTick`). So the shard is gone exactly when the limb has grown, and nothing pops. The path is bonkers on
+  purpose, by Garrett's bimodal rule (2026-12-11: a thing is perfect science or strikingly aphysical, never nearly real).
+  The shard corkscrews round the straight line to the limb, three turns at most 0.35 of the path's length wide, and spins
+  as it goes. The spiral closes at both ends.
 - **Growth never waits on a shard.** If the field holds no settled limb shard, the limb grows as it always did.
   `SnowChanger.FreeMorphedShards` (a static count) lets that common case skip the cell lookup.
 - **Only limb shards cycle.** The field's own shards are the cytoplasm that points the way to the crystal, and no limb
