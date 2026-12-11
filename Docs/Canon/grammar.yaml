@@ -405,7 +405,7 @@ cells:
   ability: Skimming
   verdict: ok
   reads: tempo
-  seen: More Time gives more boost energy for each prism you skim.
+  seen: More Time gives more boost energy for each prism you skim, and shortens the cooldown between Boost Rings.
 - vessel: Squirrel
   element: Charge
   ability: Crystal Joust
@@ -416,10 +416,10 @@ cells:
 - vessel: Squirrel
   element: Mass
   ability: Boost Ring
-  verdict: 'off'
-  reads: tempo
-  note: 'A shorter cooldown is a rate: Time''s verb on the Mass slot.'
-  seen: More Mass shortens the cooldown between rings.
+  verdict: ok
+  reads: substance
+  note: 'Fixed 2026-12-11 (finding:tempo-leaks): the ring cooldown moved to Time; Mass adds danger prisms to each ring.'
+  seen: More Mass lays more danger prisms in each ring, 8 at rest and 12 at Mass 10.
 - vessel: Squirrel
   element: Space
   ability: Steal

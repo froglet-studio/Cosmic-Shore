@@ -220,7 +220,7 @@ CALL_RES = {
     # kind          regex over comment-blanked source (matches up to and incl. the '(')
     "upgrade":  re.compile(r"IsUpgradeActive\s*\("),
     "map":      re.compile(r"\.Multiplier\s*\(\s*Element\.(\w+)\s*\)"),
-    "scale":    re.compile(r"ElementalScaling\.(Multiplier|MultiplierFromRest|Scale)\s*\("),
+    "scale":    re.compile(r"ElementalScaling\.(Multiplier|ReplicatedMultiplier|MultiplierFromRest|Scale)\s*\("),
     "growth":   re.compile(r"ElementalScaling\.(RoundGrowthFactor|RoundGrowthFactorForLevel)\s*\("),
     "raw":      re.compile(r"ElementalScaling\.(Level01|MeetsQualitativeThreshold)\s*\("),
     # A FOURTH channel: a bespoke lerp fed by a direct level read, with its endpoints
