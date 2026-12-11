@@ -70,11 +70,15 @@ namespace CosmicShore.Gameplay
                  "look knob: each shard is one more instance to draw and reorient.")]
         [SerializeField] int maxMorphedShards = 800;
 
-        [Tooltip("How many dying limbs it takes to leave one shard: 1 = every limb, 5 = every fifth " +
-                 "(Garrett, 2026-10-21: a fifth as many as one per limb). The other limbs evaporate as " +
-                 "they always did. Counted per cell, so a plant's ordered wither still leaves its " +
-                 "shards in order.")]
-        [SerializeField, Min(1)] int limbsPerMorphedShard = 5;
+        [Tooltip("How many dying limbs it takes to leave one shard: 1 = every limb (Garrett, 2026-12-11: " +
+                 "spindles decay into shards, and growing spindles draw them back in), 5 = every fifth " +
+                 "(the 2026-10-21 rate, before the shards cycled). The other limbs evaporate. Counted " +
+                 "per cell, so a plant's ordered wither still leaves its shards in order.")]
+        [SerializeField, Min(1)] int limbsPerMorphedShard = 1;
+
+        [Tooltip("How many settled limb shards a growing limb looks at to find the nearest one to draw in " +
+                 "(TakeMorphedShard). A bound on the work one limb's birth does, not a look knob.")]
+        [SerializeField, Min(1)] int takeSearchLimit = 64;
 
         // A List, not an array: dying limbs append to it (AddMorphedShard).
         List<GameObject> shards;
@@ -130,6 +134,31 @@ namespace CosmicShore.Gameplay
         readonly List<Condensing> _condensing = new();
         int _morphedShards;
         int _dyingLimbs;
+
+        // ── Shards drawn back into growing limbs (Garrett, 2026-12-11) ─────────────────────
+        // The substance cycles: a dying limb condenses into a shard (above), and a growing limb
+        // draws the nearest settled limb shard into itself, the shard travelling to the limb and
+        // shrinking to nothing on the limb's own condense clock. Only shards limbs left are ever
+        // taken: the field's own shards are the cytoplasm that points the way to the crystal.
+        // A taken shard's slot is kept (zero scale, or its GameObject inactive) and reused by the
+        // next limb that dies, so the arrays never shift and no index above goes stale.
+        struct Dissolving
+        {
+            public int Index;
+            public float StartTime;
+            public float Duration;
+            public Vector3 From;
+            public Vector3 To;
+            public Vector3 FromScale;
+        }
+
+        readonly List<int> _settledMorphed = new();   // limb shards that finished condensing and can be drawn in
+        readonly List<Dissolving> _dissolving = new();
+        readonly Stack<int> _spentSlots = new();
+        readonly HashSet<int> _spent = new();
+
+        /// <summary>Settled limb shards across every field: a growing limb skips the cell lookup when there are none.</summary>
+        public static int FreeMorphedShards { get; private set; }
 
         void OnEnable()
         {
@@ -345,10 +374,96 @@ namespace CosmicShore.Gameplay
         {
             ReplayHoldsMorphs = false;
             MorphedShardAdded = null;
+            FreeMorphedShards = 0;
         }
 
-        /// <summary>How many shards the field holds now (its own and the limbs').</summary>
-        public int ShardTotal => ShardCount;
+        /// <summary>
+        /// A growing limb draws a shard of this cytoplasm into itself (Garrett, 2026-12-11: "the spindle substance
+        /// [should] multiply from and morph from shards"). The settled limb shard nearest
+        /// <paramref name="limbPoint"/> (of the last <see cref="takeSearchLimit"/>) travels there and shrinks to
+        /// nothing over <paramref name="duration"/> seconds from <paramref name="startTime"/> (the limb's own
+        /// condense start), so the shard is gone exactly as the limb has grown. Growth never waits on a shard:
+        /// false, taking nothing, when the field holds no settled limb shard, before <see cref="Initialize"/>, or
+        /// while a match replay places the recorded field.
+        /// </summary>
+        public bool TakeMorphedShard(Vector3 limbPoint, float startTime, float duration)
+        {
+            if (ReplayHoldsMorphs || _settledMorphed.Count == 0) return false;
+            if (!_instanced && shards == null) return false;
+
+            int best = -1;
+            float bestSqr = float.PositiveInfinity;
+            int first = Mathf.Max(0, _settledMorphed.Count - Mathf.Max(1, takeSearchLimit));
+            for (int k = first; k < _settledMorphed.Count; k++)
+            {
+                float d = (ShardPosition(_settledMorphed[k]) - limbPoint).sqrMagnitude;
+                if (d < bestSqr) { bestSqr = d; best = k; }
+            }
+            if (best < 0) return false;
+
+            int index = _settledMorphed[best];
+            _settledMorphed[best] = _settledMorphed[^1];
+            _settledMorphed.RemoveAt(_settledMorphed.Count - 1);
+            FreeMorphedShards--;
+            _morphedShards--;
+
+            Vector3 fromScale = _instanced ? _shardScale[index] : shards[index] ? shards[index].transform.localScale : Vector3.zero;
+            _dissolving.Add(new Dissolving
+            {
+                Index = index, StartTime = startTime, Duration = Mathf.Max(0.01f, duration),
+                From = ShardPosition(index), To = limbPoint, FromScale = fromScale,
+            });
+            return true;
+        }
+
+        /// <summary>A recorded field replaces this one: no shard is settled, drawn in or spent any more.</summary>
+        void ForgetCycle()
+        {
+            FreeMorphedShards -= _settledMorphed.Count;
+            _settledMorphed.Clear();
+            _dissolving.Clear();
+            _spentSlots.Clear();
+            _spent.Clear();
+            if (!_instanced && shards != null)
+                for (int i = 0; i < shards.Count; i++)
+                    if (shards[i] && !shards[i].activeSelf) shards[i].SetActive(true);
+        }
+
+        Vector3 ShardPosition(int index) =>
+            _instanced ? _shardPos[index] : shards[index] ? shards[index].transform.position : Vector3.zero;
+
+        void DissolveTick()
+        {
+            float now = PrismClock.Now;
+            for (int c = _dissolving.Count - 1; c >= 0; c--)
+            {
+                var d = _dissolving[c];
+                float t = Mathf.Clamp01((now - d.StartTime) / d.Duration);
+                float k = t * t * (3f - 2f * t);
+                Vector3 position = Vector3.Lerp(d.From, d.To, k);
+                Vector3 scale = d.FromScale * (1f - k);
+                if (_instanced)
+                {
+                    _shardPos[d.Index] = position;
+                    _shardScale[d.Index] = scale;
+                    WriteMatrix(d.Index);
+                }
+                else
+                {
+                    var go = shards[d.Index];
+                    if (go) { go.transform.position = position; go.transform.localScale = scale; }
+                }
+
+                if (t < 1f) continue;
+                _dissolving.RemoveAt(c);
+                if (!_instanced && shards[d.Index]) shards[d.Index].SetActive(false);
+                _spent.Add(d.Index);
+                _spentSlots.Push(d.Index);
+            }
+        }
+
+        /// <summary>How many shards the field holds now (its own and the limbs'), less those growing limbs drew in.</summary>
+        public int ShardTotal => ShardCount - _spent.Count;
 
         /// <summary>Every shard's position, in field order, into <paramref name="into"/> (cleared first).</summary>
         public void CopyShardPositions(List<Vector3> into)
@@ -357,6 +472,7 @@ namespace CosmicShore.Gameplay
             int n = ShardCount;
             for (int i = 0; i < n; i++)
             {
+                if (_spent.Count > 0 && _spent.Contains(i)) continue;   // drawn into a limb: not in the field
                 if (_instanced) into.Add(_shardPos[i]);
                 else into.Add(shards[i] ? shards[i].transform.position : Vector3.zero);
             }
@@ -372,6 +488,7 @@ namespace CosmicShore.Gameplay
             if (positions == null || positions.Count == 0) return false;
             if (!_instanced && shards == null) return false;
             _condensing.Clear();
+            ForgetCycle();
             int n = positions.Count;
 
             if (_instanced)
@@ -425,7 +542,35 @@ namespace CosmicShore.Gameplay
         void AddMorphedShardUngated(Vector3 position, Quaternion limbRotation, float startTime, float duration)
         {
             int index;
-            if (_instanced)
+            if (_spentSlots.Count > 0)
+            {
+                // A slot a growing limb emptied: the arrays keep their order, so nothing else moves.
+                index = _spentSlots.Pop();
+                _spent.Remove(index);
+                if (_instanced)
+                {
+                    _shardPos[index] = position;
+                    _shardRot[index] = limbRotation;
+                    _shardScale[index] = Vector3.zero;
+                    WriteMatrix(index);
+                }
+                else if (shards[index])
+                {
+                    var reused = shards[index];
+                    reused.transform.SetPositionAndRotation(position, limbRotation);
+                    reused.transform.localScale = Vector3.zero;
+                    reused.SetActive(true);
+                }
+                else
+                {
+                    var fresh = Instantiate(snow, transform, true);
+                    fresh.transform.SetPositionAndRotation(position, limbRotation);
+                    fresh.transform.localScale = Vector3.zero;
+                    if (_tintMaterial) AssignTint(fresh);
+                    shards[index] = fresh;
+                }
+            }
+            else if (_instanced)
             {
                 index = _count;
                 if (index == _matrices.Length) GrowInstancedCapacity();
@@ -464,6 +609,7 @@ namespace CosmicShore.Gameplay
             // After the slice: a condensing shard the slice just set to its full law scale is
             // brought back to where its condense has reached, in the same frame.
             if (_condensing.Count > 0) CondenseTick();
+            if (_dissolving.Count > 0) DissolveTick();
             if (_instanced)
                 using (s_submit.Auto())
                     // In calls of 1023, the per-call instance limit NcaCreatureFauna's fallback draw keeps to.
@@ -507,12 +653,19 @@ namespace CosmicShore.Gameplay
                     shard.localScale = scale;
                 }
 
-                if (t >= 1f) _condensing.RemoveAt(c);
+                if (t >= 1f)
+                {
+                    _condensing.RemoveAt(c);
+                    _settledMorphed.Add(condensing.Index);   // a growing limb may draw it in now
+                    FreeMorphedShards++;
+                }
             }
         }
 
         void OnDestroy()
         {
+            FreeMorphedShards -= _settledMorphed.Count;
+            _settledMorphed.Clear();
             if (_instancedMaterial) Destroy(_instancedMaterial);
             if (_tintMaterial && _tintMaterial != _instancedMaterial) Destroy(_tintMaterial);   // the GameObject path's clone
         }
@@ -576,6 +729,7 @@ namespace CosmicShore.Gameplay
             for (int i = _reorientCursor; i < end; i++)
             {
                 var shard = shards[i];
+                if (!shard || (_spent.Count > 0 && _spent.Contains(i))) continue;   // drawn into a limb
                 float normalizedDistance;
                 if (_flow != null && _flow.TryFlow(shard.transform.position, out Vector3 flowDir, out float stretch))
                 {
@@ -615,6 +769,7 @@ namespace CosmicShore.Gameplay
         {
             for (int i = start; i < end; i++)
             {
+                if (_spent.Count > 0 && _spent.Contains(i)) continue;   // drawn into a limb: stays at zero scale
                 ShardLaw(_shardPos[i], crystal, _shardRot[i], out _shardRot[i], out _shardScale[i]);
                 WriteMatrix(i);
             }
