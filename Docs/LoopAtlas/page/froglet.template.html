@@ -788,7 +788,8 @@ function chunk(par, vid, ids, mkItem) {
   if (ids.length <= MAXK) return ids.map(mkItem);
   const used = (par && par.used) || [];
   const named = ids.map(id => { const r = rec(vid, id); return {id, r, n: labelOf(vid, id)}; });
-  const mk = (label, g, by) => mkPlace(par, {kind: 'bucket', vid, label: label + ' · ' + g.length, items: g.map(x => x.id), used: used.concat(by),
+  // a group of one is just that thing: it stands in the circle by itself, not inside a bubble named for it
+  const mk = (label, g, by) => g.length === 1 ? mkItem(g[0].id) : mkPlace(par, {kind: 'bucket', vid, label: label + ' · ' + g.length, items: g.map(x => x.id), used: used.concat(by),
     w: 1 + Math.sqrt(g.length) * 1.4});
   // a document's sections keep the document's order, in parts of MAXK, like a table of contents
   if (named.every(x => x.id.startsWith('s:'))) {
@@ -866,7 +867,7 @@ function kidsOf(p) {
   p.form = formOf(p);
   if (out.index && layoutIndex(out)) p.form = 'index';
   else if (wantsTimeline(p, out) && layoutTimeline(p, out)) p.form = 'timeline';
-  else if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web', tree = p.form === 'tree', track = p.form === 'track', ladder = p.form === 'ladder'; p.form = 'pack'; layoutKids(out); if (web && layoutWeb(out)) p.form = 'web'; else if (tree && layoutTree(out)) p.form = 'tree'; else if (track && layoutTrack(p, out)) p.form = 'track'; else if (ladder && layoutLadder(out)) p.form = 'ladder'; }
+  else if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web', tree = p.form === 'tree', track = p.form === 'track', ladder = p.form === 'ladder', rows = p.form === 'rows'; p.form = 'pack'; layoutKids(out); if (rows && layoutRows(out)) p.form = 'rows'; else if (web && layoutWeb(out)) p.form = 'web'; else if (tree && layoutTree(out)) p.form = 'tree'; else if (track && layoutTrack(p, out)) p.form = 'track'; else if (ladder && layoutLadder(out)) p.form = 'ladder'; }
   p.kids = out; return out;
 }
 // what a cluster holds, in a line: its biggest things by name, then how many more
@@ -1997,6 +1998,31 @@ function layoutTree(out) {
   return false;
 }
 // track: a queue or a sequence, in its order along a spiral that starts at the centre (next up) and winds outward.
+// rows: things in the order their record gives them (the current jog first, then the next...), sized by weight, read
+// left to right and top to bottom like a page, so an order the generator chose is never shuffled by packing
+// a container's headline (record field `hl`, written by its generator: '18 open, 10 critical, with Caleb') beats the
+// list of its biggest children as the line under its name while those are too small to read
+function headlineOf(p) { const r = p.kind === 'node' ? rec(p.vid, p.id) : null; return r && r.hl ? String(r.hl) : ''; }
+function layoutRows(out) {
+  const n = out.length; if (n < 2) return false;
+  const base = out.map(k => Math.sqrt(Math.max(k.w || 1, 0.05))), LIM = 0.86, top = -0.62;
+  const half = (y0, y1) => { const e = Math.max(Math.abs(y0), Math.abs(y1)); return e >= LIM ? 0 : Math.sqrt(LIM * LIM - e * e); };
+  for (let sc = 0.4; sc > 0.004; sc *= 0.94) {
+    const rows = []; let y = top, i = 0, ok = true;
+    while (i < n && ok) {
+      // fill a row while its things fit the circle's chord at the row's height (the tallest thing in it so far)
+      let row = [], used = 0, h = 0;
+      while (i < n) { const d = 2 * base[i] * sc * 1.08, h2 = Math.max(h, d); if (used + d > 2 * half(y, y + h2)) break; row.push(i); used += d; h = h2; i++; }
+      if (!row.length) { ok = false; break; }
+      rows.push({row, y, h, used}); y += h; if (y > LIM) ok = false;
+    }
+    if (!ok) continue;
+    const off = (LIM - y) / 2 * 0.6; // centre the block a little lower than the label band
+    for (const R of rows) { let x = -R.used / 2; for (const j of R.row) { const r = base[j] * sc; out[j].r = r; out[j].x = x + r * 1.08; out[j].y = R.y + R.h / 2 + off; x += 2 * r * 1.08; } }
+    return true;
+  }
+  return false;
+}
 function layoutTrack(p, out) {
   const n = out.length; if (n < 2 || n > 400) return false;
   const LIM = 0.84, cy = 0.06;
@@ -2535,7 +2561,10 @@ function drawPlace(p, X, Y, R, depth) {
   }
   S.drawn.push([p, X, Y, R]);
   // an Onboarding concept stays a named circle on the ladder; zoom in to see what it needs and unlocks
-  const ks = R > (p.kind === 'card' ? 150 : p.vid === 'onboarding' && p.kind === 'node' && p.id !== 'onboarding' ? 110 : 14) ? kidsOf(p) : null;
+  // a plain container (a pack or a group of things) opens only once there is room to name what is inside; until then it
+  // is one named circle with a count, never a blob of unreadable dots. Orbits, ladders and other forms keep their own.
+  const closed = p.kind === 'bucket' || (p.kind === 'node' && r && r.c && r.c.length && p.vid !== 'loops' && /^(pack|rows)$/.test(formOf(p)));
+  const ks = R > (p.kind === 'card' ? 150 : p.vid === 'onboarding' && p.kind === 'node' && p.id !== 'onboarding' ? 110 : closed ? 40 : 14) ? kidsOf(p) : null;
   const dep = r && r.vs && p.kind === 'node' ? depictOf(p.vid, r.k) : null;
   const pic = dep ? paintDepict(r, dep, X, Y, R, !!(ks && ks.length), dim) : null;
   if (pic) { /* the depiction drew what this depth calls for */ }
@@ -2559,7 +2588,7 @@ function drawPlace(p, X, Y, R, depth) {
       const kidR = Math.max(...ks.map(k => k.r)) * R;
       if (kidR < 22 && R < 900) {
         const f2 = Math.max(9, Math.min(13, fs * 0.62)); g.font = '500 ' + f2 + 'px "Chakra Petch", sans-serif'; g.fillStyle = CSS.soft;
-        wrap(summaryOf(p, ks), R * 1.25, R > 140 ? 3 : R > 55 ? 2 : 1).forEach((l, i) => g.fillText(l, X, Y - R * 0.86 + fs * 0.2 + nameH + fs * 0.85 + i * f2 * 1.2));
+        wrap(headlineOf(p) || summaryOf(p, ks), R * 1.25, R > 140 ? 3 : R > 55 ? 2 : 1).forEach((l, i) => g.fillText(l, X, Y - R * 0.86 + fs * 0.2 + nameH + fs * 0.85 + i * f2 * 1.2));
         g.fillStyle = CSS.ink;
       }
     } else if (!hasKids && pic && pic.centre) {
@@ -2575,7 +2604,11 @@ function drawPlace(p, X, Y, R, depth) {
       const lines = wrap(name, R * 1.6, R > 50 ? 3 : 2);
       const top = Y - (lines.length - 1) * fs * 0.6 - (R > 110 && r && r.d ? R * 0.25 : 0);
       lines.forEach((l, i) => g.fillText(l, X, top + i * fs * 1.15));
-      if (R > 110 && r && (r.d || r.v)) {
+      // a closed container says how many things wait inside, and its headline once there is room
+      const nIn = !closed || / · \d+$/.test(name) ? 0 : p.kind === 'bucket' ? (p.items || []).length : (r && r.c ? r.c.length : 0);
+      if (nIn && R > 18) { const f2 = Math.max(8, Math.min(13, fs * 0.6)); g.font = '500 ' + f2 + 'px "Chakra Petch", sans-serif'; g.fillStyle = CSS.soft;
+        const hl = headlineOf(p); g.fillText(R > 30 && hl ? wrap(hl, R * 1.5, 1)[0] : nIn + ' inside', X, top + lines.length * fs * 1.15 + f2 * 0.3); g.fillStyle = CSS.ink; }
+      else if (R > 110 && r && (r.d || r.v)) {
         const f2 = Math.min(15, R / 12); g.font = '500 ' + f2 + 'px "Chakra Petch", sans-serif'; g.fillStyle = CSS.soft;
         const dl = wrap(r.d || r.v, R * 1.5, Math.floor(R / f2 / 2.2)); const t2 = top + lines.length * fs * 1.15 + f2 * 0.6;
         dl.forEach((l, i) => g.fillText(l, X, t2 + i * f2 * 1.25));

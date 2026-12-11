@@ -31,6 +31,8 @@ RECORD_KEYS = {"img", "form", "mesh", "tx", "big", "vs",
     "rn",
     # Loops view: a loop's steps, the step it hangs off, its pass count, tier and drivers (VIEWS.md section 3)
     "loop",
+    # a container's headline at far zoom ('18 open, 10 critical, with Caleb'), drawn under its name (VIEWS.md 5.1)
+    "hl",
 }
 LAYERS = {"now", "plan", "prop", "x"}
 

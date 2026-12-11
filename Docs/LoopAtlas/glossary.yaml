@@ -159,6 +159,20 @@ terms:
     "the other N" circles.
   code: layoutIndex() in froglet.template.html, form `index`
   see: [group, container]
+- id: rows
+  term: rows
+  group: hub
+  is: The form a container takes when its generator gives its things an order (the current jog first, then the
+    next) - laid out in that order, left to right and top to bottom, sized by weight, never shuffled by packing.
+  code: layoutRows() in froglet.template.html, form `rows`
+  see: [timeline, container]
+- id: headline
+  term: headline
+  group: hub
+  is: One short line of what a container holds (counts, state, who), written by its generator as `hl` and drawn under
+    its name while its things are too small to read.
+  code: headlineOf() in froglet.template.html, record key `hl`
+  see: [group, container]
 - id: timeline
   term: timeline
   group: hub
