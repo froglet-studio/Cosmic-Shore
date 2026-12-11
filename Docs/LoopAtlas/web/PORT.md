@@ -62,8 +62,12 @@ web build and provides the same `window.claude.use('db' | 'user' | 'room')` the 
    ```
    It maps each person's claude.ai id to their froglet id through `access.yaml` (every `by`, person-keyed docs such
    as `passes/<id>`) and lists the ids it could not map. Drop `--dry-run` once that list is empty.
-3. **Labs.** The 41 lab pages (75 MB) live only on the artifact today. Copy them into `Docs/LoopAtlas/labs/` (the
-   build copies that folder if it exists) or onto the site by hand.
+3. **Labs.** `Docs/LoopAtlas/labs/labs.yaml` lists every lab and where its page lives; the build writes the 35 pages
+   kept in the repo (studio pages under `Docs/Studios/`, and the research pages kept in `Docs/LoopAtlas/labs/`) beside
+   the site as `labs/<id>.html`, byte for byte the artifact's copies. Six pages (62 MB) exist only on the artifact:
+   `eco-emotion`, `eco-living-cell`, `eco-builders`, `eco-hierarchy`, `nca-arms`, `nca-viewer` (`python3
+   Tools/Build/froglet_atlas labs` lists them). Their generators were on deleted branches and they are too big for git
+   without LFS: copy them from the artifact into R2 (or the site by hand) before cut-over.
 4. **The steward and live runs.** Point the daily steward at `https://<atlas>/api/db/...` with
    `Authorization: Bearer <STEWARD_SECRET>`. Start on the website needs nothing more: it starts `atlas-live-run.yml`.
    The claude.ai scheduled tasks in `LIVE_RUNS.md` keep serving the artifact until it is retired.
