@@ -38,7 +38,6 @@ except ImportError:  # pragma: no cover
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import vessel_rework  # noqa: E402  (vessel reworks: Tools/Build/vessel_rework.py)
-from froglet_atlas import flows as flow_charts  # noqa: E402  (flow charts: Tools/Build/froglet_atlas/flows.py)
 
 REPO = Path(__file__).resolve().parents[2]
 ROOT = REPO / "Docs" / "LoopAtlas"
@@ -686,6 +685,12 @@ def propose_rework(vessel: str, changes: dict, by: str, title: str = "", why: st
     return f"propose {r['id']} ({vessel}): {r['title']}"
 
 
+def _fc():
+    """The flow charts module (Tools/Build/froglet_atlas/flows.py), loaded when a flow chart step needs it."""
+    from froglet_atlas import flows  # noqa: PLC0415
+    return flows
+
+
 def _flows_root(model_dir: Path) -> Path:
     return model_dir.parent / "flows"
 
@@ -694,9 +699,9 @@ def propose_flow(slug: str, ops: list, by: str, name: str = "", note: str = "", 
                  ref: str | None = None, model_dir: Path = MODEL_DIR, ledger: Path = LEDGER) -> str:
     """File an edit of a flow chart (Docs/LoopAtlas/flows/) on the Proposed layer: flows/changes/<id>.json."""
     try:
-        path, ch = flow_charts.propose(slug, ops, by, name=name, note=note, ref=ref, new=new, std=std,
+        path, ch = _fc().propose(slug, ops, by, name=name, note=note, ref=ref, new=new, std=std,
                                        root=_flows_root(model_dir))
-    except flow_charts.FlowError as e:
+    except _fc().FlowError as e:
         raise AtlasError(str(e)) from e
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(ch, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -707,8 +712,8 @@ def propose_flow(slug: str, ops: list, by: str, name: str = "", note: str = "", 
 
 def _move_flow(verb, cid, by, note, model_dir, ledger, ref=None) -> str:
     try:
-        writes, msg = flow_charts.move(verb, cid, by, note=note, root=_flows_root(model_dir))
-    except flow_charts.FlowError as e:
+        writes, msg = _fc().move(verb, cid, by, note=note, root=_flows_root(model_dir))
+    except _fc().FlowError as e:
         raise AtlasError(str(e)) from e
     for path, text in writes:
         path.write_text(text, encoding="utf-8")
@@ -857,7 +862,7 @@ def gather(folder: Path, names: dict, model: dict, ledger: list[dict],
         if why := allowed(r.get("by"), "flow"):
             hand.append(f"flow chart edit {rid} not applied: {why}")
             continue
-        out.append({"id": rid, "step": "flow", "target": flow_charts.new_id(str(r.get("flow", "")), rid),
+        out.append({"id": rid, "step": "flow", "target": _fc().new_id(str(r.get("flow", "")), rid),
                     "flow": r.get("flow", ""), "ops": r.get("ops") or [], "std": r.get("std") or {},
                     "new": r.get("new", ""), "name": r.get("name", ""), "note": r.get("note", ""),
                     "by": name(r.get("by")) or "a teammate"})
@@ -1283,8 +1288,8 @@ def _lifecycle_test() -> int:
             print(f"  refused  a rework of a field the matrix does not have: {e}")
         # flow charts: an edit sent from flows.html is filed as a change, a planner's decision writes it in
         shutil.copytree(_flows_root(MODEL_DIR), _flows_root(md), ignore=shutil.ignore_patterns("changes"))
-        slug = flow_charts.slugs(_flows_root(md))[0]
-        first = flow_charts.load(flow_charts.path_of(slug, _flows_root(md)))["nodes"][0]["id"]
+        slug = _fc().slugs(_flows_root(md))[0]
+        first = _fc().load(_fc().path_of(slug, _flows_root(md)))["nodes"][0]["id"]
         for coll, did, data in (("requests", "RqF1", {"step": "flow", "flow": slug, "name": "Rename", "by": "u_s",
                                                       "at": "2026-12-11T00:00:01",
                                                       "ops": [{"op": "set", "id": first, "t": "Renamed here"}]}),
@@ -1295,7 +1300,7 @@ def _lifecycle_test() -> int:
         todo, hand = gather(db, {"u_g": "Garrett", "u_s": "Sam"}, assemble(md), read_ledger(ledger), acc)
         todo = [t for t in todo if t["id"].startswith("RqF")]
         res = apply_decisions(todo, md, ledger)
-        shown = flow_charts.load(flow_charts.path_of(slug, _flows_root(md)))["nodes"][0]
+        shown = _fc().load(_fc().path_of(slug, _flows_root(md)))["nodes"][0]
         if [t["id"] for t in todo] != ["RqF1", "RqF2"] or not all(r["ok"] for r in res) or shown["t"] != "Renamed here":
             problems.append(f"a flow chart edit did not go from proposed to planned into the chart: {todo} {res} {hand}")
         # a rework of the vessel's own game card (game:<Asset>), from the workbench's game page
