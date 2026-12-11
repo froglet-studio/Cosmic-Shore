@@ -331,14 +331,15 @@ cells:
   ability: Solid Fuel Pellets
   verdict: ok
   reads: tempo
+  note: 'Since 2026-12-11 Time also sets the sniper''s recovery (moved from Charge); the Codex line wants: More Time makes each pellet burn longer and shortens the sniper''s recovery between shots.'
   seen: More Time makes each pellet burn longer, not faster.
 - vessel: Serpent
   element: Charge
   ability: Scope
-  verdict: 'off'
-  reads: tempo
-  note: 'A shorter recovery between shots is a rate: Time''s verb on the Charge slot.'
-  seen: More Charge shortens the sniper's recovery between shots.
+  verdict: ok
+  reads: strike
+  note: 'Fixed 2026-12-11 (finding:tempo-leaks): the recovery moved to Time with the same numbers; Charge now sets the petals each sniper round takes (SniperShotAction.asset stripMultiplierAtFullCharge, x2 at Charge 10).'
+  seen: More Charge makes each sniper round knock more petals out of every rival it crosses.
 - vessel: Serpent
   element: Mass
   ability: Seed Wall
