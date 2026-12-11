@@ -2885,7 +2885,30 @@ function docLabel(id) {  // a doc section reads "Doc title › Section"
   let up = r.p, guard = 0; while (up && guard++ < 8) { const u = rec(hv, up); if (!u) break; if (/^f:/.test(up)) return `${u.n} › ${r.n}`; up = u.p; }
   return null;
 }
+// For you: "since you last looked". A person's card notes when each item changed ("2026-12-10T14:02 · loop impact 12",
+// foryou.py); this browser keeps when it last showed that person's card (localStorage), and an item newer than that
+// gets a dot, counted under the name. The first showing in a page visit moves the mark, so dots last the visit.
+const FYSEEN = {}, FY_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const FY_TS = /^(\d{4})-(\d\d)-(\d\d)(?:T(\d\d:\d\d))?(?: · )?/;
+function fyWhen(ts) { const m = FY_TS.exec(ts || ''); return m ? `${FY_MON[+m[2] - 1]} ${+m[3]}${m[4] ? ', ' + m[4] : ''}` : ''; }
+function fySeen(p) {  // the last look before this visit, or null the first time; records this look
+  const nm = p.id.slice(10);
+  if (!(nm in FYSEEN)) { let prev = null; try { prev = localStorage.getItem('fa.fy.seen.' + nm); localStorage.setItem('fa.fy.seen.' + nm, new Date().toISOString().slice(0, 16)); } catch (e) {} FYSEEN[nm] = prev; }
+  return FYSEEN[nm];
+}
+const fyNew = (p, note) => p.vid === 'foryou' && FYSEEN[p.id.slice(10)] && FY_TS.test(note || '') && note.slice(0, 16).split(' ')[0] > FYSEEN[p.id.slice(10)];
+function fyBanner(p, r) {
+  const seen = fySeen(p), ids = new Set();
+  for (const [k, notes] of Object.entries(r.rn || {})) (notes || []).forEach((t, i) => { if (fyNew(p, t)) ids.add(((r.r || {})[k] || [])[i]); });
+  const dot = '<span style="color:var(--cta)">●</span>';
+  return `<p class="muted" style="font-size:12px;margin:2px 0 8px">${!seen ? 'First look from this browser: next time, what changed after now gets a dot.'
+    : ids.size ? `${dot} <b>${ids.size} new</b> since you last looked (${esc(fyWhen(seen))} UTC)` : `Nothing new since you last looked (${esc(fyWhen(seen))} UTC).`}</p>`;
+}
 function relNoteRow(id, p, r, note) {
+  if (p.vid === 'foryou' && FY_TS.test(note || '')) {
+    const rest = note.replace(FY_TS, ''), when = fyWhen(note);
+    return `<div class="rnrow">${fyNew(p, note) ? '<span style="color:var(--cta)" title="New since you last looked">● </span>' : ''}${chipFor(id, p.vid, docLabel(id) || undefined)}<span class="muted">${esc([when, rest].filter(Boolean).join(' · '))}</span></div>`;
+  }
   const why = /^[ltchmv](:|$)/.test(note || '') ? relWhy(note, /^s:|^f:/.test(id) ? r : (rec(homeOf(id, p.vid), id) || r)) : note;
   return `<div class="rnrow">${chipFor(id, p.vid, docLabel(id) || undefined)}<span class="muted">${esc(why || '')}</span></div>`;
 }
@@ -2903,6 +2926,7 @@ function renderPanel() {
   const ki = kindInfo(p.vid, r.k); const st = r.st ? `<span class="chip st"><i class="dot" style="background:${statusColor(p.vid, r.st) || 'var(--idle)'}"></i>${esc(r.st)}</span>` : '';
   const ly = r.ly ? `<span class="chip st">${esc({x: 'Proposed', plan: 'Planned', prop: 'Proposed', now: 'Current'}[r.ly] || r.ly)}</span>` : '';
   let h = `<div class="kind"><span>${esc(ki.label || r.k)}</span>·<span>${esc(viewName(p.vid))}</span>${st}${ly}</div><h1>${esc(r.n)}</h1>`;
+  if (p.vid === 'foryou' && /^fy:person\//.test(p.id)) h += fyBanner(p, r);
   const desc = r.d || r.sum || r.doc || (r.k === 'value' ? '' : '');
   if (p.vid === 'onboarding' && r.quiz) h += learnHTML(p, r);
   else if (desc) h += `<p>${md(desc)}</p>`;
