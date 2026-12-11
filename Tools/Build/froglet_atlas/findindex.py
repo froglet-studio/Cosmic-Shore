@@ -36,8 +36,10 @@ TIER0 = {"vessel", "game", "loop", "person", "pilot", "element", "ability", "ski
 TIER2 = {"sec", "step", "commit", "day", "week", "month", "year", "shape", "link", "card", "move", "approval",
          "handoff", "call", "reviewee", "dir", "named", "event", "check", "fact", "cell", "change", "fate", "page",
          "history", "phase", "role", "flight", "table", "thing", "module", "doc"}
+# a "summary" card (the Tools view's Most used, Skills by how often they are used) is a headline people look for, so it
+# ranks with work items and its one-line text is searched ("most used skills" finds Most used)
 TIER3 = {"group", "section", "root", "workspace", "topic", "aspect", "kind", "origin", "canon", "area", "sec-group",
-         "summary", "list", "theme", "stage", "queue", "suite", "drive", "linked"}
+         "list", "theme", "stage", "queue", "suite", "drive", "linked"}
 # views whose records are pages of an outside source: a "lore" or "design" page there is a page, not the thing
 SOURCE_VIEWS = {"notion", "drive", "figma", "docs", "cases"}
 # the view that owns a kind: a merged row names it first
@@ -45,7 +47,7 @@ HOME = {"vessel": "fleet", "element": "fleet", "ability": "fleet", "pilot": "fle
         "person": "team", "skill": "tools", "tool": "tools", "law": "canon", "term": "terms", "loop": "loops",
         "md": "docs", "insight": "insights", "lab": "labs", "risk": "risks"}
 # kinds whose one-line text is searched (a canon law's sentence, a term's meaning, an insight's claim)
-LINE_KINDS = {"law", "term", "insight", "finding", "principle"}
+LINE_KINDS = {"law", "term", "insight", "finding", "principle", "summary"}
 THING = {"vessel", "game", "person", "pilot", "skill", "tool", "element", "faction", "lab", "term"}
 # kinds that are one thing under different names of kind: a game, the loop of its round and a vessel's combo loop in it
 # share a name ("Brood Rush" the game and "Brood Rush" the loop) and are one row; the first kind listed names the row
@@ -155,6 +157,9 @@ def build(views: list) -> dict:
                 if s and _norm(s) not in seen and len(s) < 120:
                     seen.add(_norm(s))
                     tags.append(s)
+            if m[0] == "foryou" and rr.get("k") == "person" and "foryou" not in seen:  # "for you garrett" finds the card
+                seen.add("foryou")
+                tags.insert(1, "For you")
         pic = next((p for p in (_pic(recs[m[0]][m[1]]) for m in c) if p), "") if t == 0 else ""
         line = ""
         if k in LINE_KINDS:
@@ -202,6 +207,8 @@ def self_test() -> list[str]:
                        "E:Time": {"k": "element", "n": "Time"}}),
         ("team", 70, {"P:Garrett": {"k": "person", "n": "Garrett", "tg": ["Garrett Milliron"]}}),
         ("people", 60, {"P:Garrett": {"k": "person", "n": "Garrett"}}),
+        ("foryou", 1, {"fy:person/Garrett": {"k": "person", "n": "Garrett"}}),
+        ("tools", 50, {"tools/most-used": {"k": "summary", "n": "Most used", "d": "The skills the team uses most."}}),
         ("canon", 13, {"law:x": {"k": "law", "n": "Nothing free", "d": "Every gain has a cost."}}),
         ("games", 40, {"G:BroodRush": {"k": "game", "n": "Brood Rush"}}),
         ("docs", 60, {"s:Docs/A.md#one": {"k": "sec", "n": "One"}, "s:Docs/A.md#two": {"k": "sec", "n": "Two"}}),
@@ -223,7 +230,12 @@ def self_test() -> list[str]:
     law = rows.get("law:x")
     if not law or law[-1] != "Every gain has a cost.":
         errs.append("find index: a law's sentence is not searchable")
-    if sorted(ids) != sorted(["V:Angler", "E:Time", "P:Garrett", "law:x", "G:BroodRush", "s:Docs/A.md#one", "s:Docs/A.md#two"]):
+    if not g or "For you" not in g[5] or "fy:person/Garrett" not in [t[0] for t in g[6]]:
+        errs.append(f"find index: Garrett's For you card is not found by 'for you': {g}")
+    mu = rows.get("tools/most-used")
+    if not mu or mu[-1] != "The skills the team uses most." or ix["kinds"][mu[1]][1] != 1:
+        errs.append(f"find index: the Most used summary card is not a tier-1 row with its line searchable: {mu}")
+    if sorted(ids) != sorted(["V:Angler", "E:Time", "P:Garrett", "law:x", "tools/most-used", "G:BroodRush", "s:Docs/A.md#one", "s:Docs/A.md#two"]):
         errs.append(f"find index: ids do not round-trip: {ids}")
     back = json.loads(gzip.decompress(base64.b64decode(encode(ix))))
     if back != json.loads(json.dumps(ix)):

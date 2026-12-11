@@ -907,10 +907,22 @@ def self_test() -> int:
     pv.lens_add("effort-hours", "E", {"f:Assets/_Scenes/MinigameSharkHunt.unity": 3.0},
                 by={"f:Assets/_Scenes/MinigameSharkHunt.unity": {"P:X": 3.0}})
     gm.add("G:SharkHunt", "game", "Shark Hunt", "games")
-    workedon.apply([pv, gm])
+    workedon.apply([pv, gm], team={"x": "X", "xhandle": "X"})
     got = (pv.records["P:X"].get("r", {}).get("builtGames") == ["G:SharkHunt"]
            and gm.records["G:SharkHunt"].get("r", {}).get("builtBy") == ["P:X"] and not validate(pv))
     print(("  ok   " if got else "  FAIL ") + "worked on: a person's changed scene leads to the game card, and back")
+    ok &= got
+    pv, gm = fa.View("people", "People", "people"), fa.View("games", "Games", "games")
+    pv.add("P:X", "person", "X", "people")
+    f = "f:Assets/_Scenes/MinigameSharkHunt.unity"
+    pv.lens_add("effort-hours", "E", {f: 9.0},
+                by={f: {"P:X": 2.0, "P:xhandle": 2.0, "P:unattributed": 3.0, "P:someone": 1.0, "P:octo": 1.0}})
+    gm.add("G:SharkHunt", "game", "Shark Hunt", "games")
+    workedon.apply([pv, gm], team={"x": "X", "xhandle": "X"})
+    g = gm.records["G:SharkHunt"]
+    got = (g["r"]["builtBy"] == ["P:X"] and g["rn"]["builtBy"] == ["4.0 h"]
+           and ["Others who worked on it", "other contributors (2), 2.0 h"] in g.get("f", []))
+    print(("  ok   " if got else "  FAIL ") + "worked on: a GitHub login maps to its person, unattributed is dropped, the rest are other contributors")
     ok &= got
     from froglet_atlas import history_snapshot as hsnap  # noqa: PLC0415
     lz = {"effort": {"d:A/B": 2.0, "lane:x": 1.0}, "top": {"d:A": "Yash"}}
