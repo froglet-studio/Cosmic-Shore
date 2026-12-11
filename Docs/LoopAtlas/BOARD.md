@@ -20,7 +20,7 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 | voy.meet | Round | V2 and V3. One squad hosts, one joins, in a managed peer-to-peer instance. |
 | era.meta | Era | Garrett, 2026-11-12: it will disrupt the meta on an optimized schedule before it gets stale. Each loop needs fewer people. |
 
-## Brainstorm: proposed (40)
+## Brainstorm: proposed (43)
 
 | Loop or item | Tier or area | The proposal |
 | --- | --- | --- |
@@ -64,6 +64,9 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 | a-docs-5-2-h-this-should-allow-people-to-i-hguf | Game | Docs · 5.2 h: This should allow people to interrogate the audio docs: On Docs · 5.2 h (bucket:people/unattributed/kind/docs): This should allow people to interrogate the audio docs. Why: then we can see what docs influence the audio of the game. this idea should be generalized and applied throughout so people con continue zooming into the relevant informantion of interest for every location that we zoom into |
 | a-dbrutus-for-each-user-i-should-be-able-t-gha7 | Game | dbrutus: for each user I should be able to see and inspect what game, vessel or : On dbrutus (P:dbrutus): for each user I should be able to see and inspect what game, vessel or minigame they worked on, the portal into arcade etc. should not take me to the arcade it should take me to the game he worked on in the arcade.. Why: then we can see what people did instead of just what areas they touched. |
 | a-understand-cosmic-shore-don-t-use-the-ct-zbjy | Game | Understand Cosmic Shore: don't use the CTA color for learned content.: On Understand Cosmic Shore (onboarding): don't use the CTA color for learned content.. Why: the next thing to learn should be the call to action. Something learned doesn't make sense as a call to action |
+| a-skills-there-should-be-other-views-into--31mt | Tooling | Skills: there should be other views into skills like their usage: On Skills (tools/skills): there should be other views into skills like their usage. Why: we use ship all the time but it is buried. the skills in frequent usage should have a view that shows that. |
+| jewel-wasp-kit | Game | Put the Jewel Wasp's kit in the atlas and the Fleet Codex: The Jewel Wasp ships with an ability map (Assets/Resources/ElementalAbilityMaps/JewelWasp.asset: Leave / Attack, Root, Sting / Suction, Swim / Burst) and three element games (Burrow Run, Marionette, Gorge), yet model/fleet/JewelWasp.yaml has no verbs and no combos, and Docs/FleetCodex/abilities.json has no entry. froglet_atlas insights (2026-12-11) ranks it the fleet's one high 'uneven' finding: no vessel doc, no combos, no pilots who fly it, no AI experiment. Fill the kit from the ability map's own prose, then one combo per genome so its AI has genes. |
+| stale-proposal-review | Tooling | Steward asks keep, park or drop for proposals that wait 30 days: froglet_atlas insights (2026-12-11) finds 24 'ideas everyone forgot': proposals and ideas with no task and no decision for over 30 days (P13, P15 among them). The steward run could list each one on the Board as a keep / park / drop question for its area owner (a request row, never a decision), so nothing waits silently. The Insights view already names them; this closes the loop to a person. |
 
 ## Holes: undecided (66)
 
@@ -140,6 +143,10 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 
 | Date | Step | Loop or item | By | What |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 | propose | Rhino | Claude | Combo The cruising gore (Charge gene): Gore became a real Charge verb with a Charge game (Bullrush) in the 2026-12-11 kit sync, and the drift report found no combo carrying a Charge gene. |
+| 2026-12-11 | idea | stale-proposal-review | Claude | Steward asks keep, park or drop for proposals that wait 30 days: froglet_atlas insights (2026-12-11) finds 24 'ideas everyone forgot': proposals and ideas with no task and no decision for over 30 days (P13, P15 among them). The steward run could list each one on the Board as a keep / park / drop question for its area owner (a request row, never a decision), so nothing waits silently. The Insights view already names them; this closes the loop to a person. |
+| 2026-12-11 | idea | jewel-wasp-kit | Claude | Put the Jewel Wasp's kit in the atlas and the Fleet Codex: The Jewel Wasp ships with an ability map (Assets/Resources/ElementalAbilityMaps/JewelWasp.asset: Leave / Attack, Root, Sting / Suction, Swim / Burst) and three element games (Burrow Run, Marionette, Gorge), yet model/fleet/JewelWasp.yaml has no verbs and no combos, and Docs/FleetCodex/abilities.json has no entry. froglet_atlas insights (2026-12-11) ranks it the fleet's one high 'uneven' finding: no vessel doc, no combos, no pilots who fly it, no AI experiment. Fill the kit from the ability map's own prose, then one combo per genome so its AI has genes. |
+| 2026-12-11 | idea | a-skills-there-should-be-other-views-into--31mt | Garrett | Skills: there should be other views into skills like their usage: On Skills (tools/skills): there should be other views into skills like their usage. Why: we use ship all the time but it is buried. the skills in frequent usage should have a view that shows that. |
 | 2026-12-11 | start | a-understand-cosmic-shore-don-t-use-the-ct-zbjy | Garrett |  |
 | 2026-12-11 | develop | a-understand-cosmic-shore-don-t-use-the-ct-zbjy | Garrett | On Understand Cosmic Shore (onboarding): don't use the CTA color for learned content.. Why: the next thing to learn should be the call to action. Something learned doesn't make sense as a call to action |
 | 2026-12-11 | idea | a-understand-cosmic-shore-don-t-use-the-ct-zbjy | Garrett | Understand Cosmic Shore: don't use the CTA color for learned content.: On Understand Cosmic Shore (onboarding): don't use the CTA color for learned content.. Why: the next thing to learn should be the call to action. Something learned doesn't make sense as a call to action |
@@ -161,7 +168,3 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 | 2026-12-11 | start | arc.social | Claude |  |
 | 2026-12-11 | develop | arc.social | Garrett | The breath after a won coop match names the pair's rung on that card: you two beat Medium, Hard is next, and the rematch offers it. The same two people climbing together is a reason for both to come back. |
 | 2026-12-11 | plan | arc.social | Garrett | The breath after a won coop match names the pair's rung on that card: you two beat Medium, Hard is next, and the rematch offers it. The same two people climbing together is a reason for both to come back. |
-| 2026-12-11 | done | arc.flower | Garrett | Since 2026-12-11 (PR 2837): three petals per hull, lit by a win at I3 or above in its Time, Charge or Mass-Space game, saved per account, shown once on the scoreboard and on the Hangar tile. Not flown. |
-| 2026-12-11 | start | arc.flower | Claude |  |
-| 2026-12-11 | develop | arc.flower | Garrett | Proposal P8. It gives every card an order, makes 'arcade trains for arena' visible to the player, and reuses the petal shape the HUD already teaches. |
-| 2026-12-11 | plan | arc.flower | Garrett | Proposal P8. It gives every card an order, makes 'arcade trains for arena' visible to the player, and reuses the petal shape the HUD already teaches. |
