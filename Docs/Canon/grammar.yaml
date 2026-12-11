@@ -76,8 +76,8 @@ cells:
   ability: Drift Charge
   verdict: ok
   reads: tempo
-  seen: More Time fills the boost meter faster while you drift, up to 2.5 times as fast at Time 10; it does not raise boost
-    speed.
+  seen: More Time fills the boost meter faster while you drift, up to 2.5 times as fast at Time 10, and seeds crystals
+    more often; it does not raise boost speed.
 - vessel: Dolphin
   element: Charge
   ability: Echo Sight
@@ -87,10 +87,10 @@ cells:
 - vessel: Dolphin
   element: Mass
   ability: Crystal Seeding
-  verdict: 'off'
-  reads: tempo
-  note: '"More often" is a rate: Time''s verb on the Mass slot.'
-  seen: More Mass seeds crystals more often.
+  verdict: ok
+  reads: substance
+  note: 'Fixed 2026-12-11 (finding:tempo-leaks): the recharge moved to Time; Mass sets crystals per seeding.'
+  seen: More Mass plants more crystals with each seeding, two at Mass 10 instead of one.
 - vessel: Dolphin
   element: Space
   ability: Echo Obliteration
@@ -126,36 +126,42 @@ cells:
   ability: Rush
   verdict: ok
   reads: tempo
-  seen: More Time makes each rush cost less energy.
+  note: 'Since 2026-12-11 Time also owns Dig In''s refill (moved from Charge, numbers kept): Time is the hull''s whole
+    energy tempo.'
+  seen: More Time refills a spent rush faster and refills your energy faster while dug in.
 - vessel: Grizzly
   element: Charge
   ability: Dig In
-  verdict: 'off'
-  reads: tempo
-  note: 'Refilling energy faster is a rate: Time''s verb on the Charge slot.'
-  seen: More Charge refills energy faster while dug in.
+  verdict: ok
+  reads: strike
+  note: 'Fixed 2026-12-11: a trigger bomb fired while dug in blasts wider (x1 to x1.5); the refill rate moved to Time.'
+  seen: More Charge makes a bomb you fire while dug in blast wider.
 - vessel: Grizzly
   element: Mass
   ability: Weapon Systems
-  verdict: none
-  reads: '-'
-  note: No scaling right now.
-  seen: Mass does not change this ability right now.
+  verdict: ok
+  reads: substance
+  note: 'The Codex was stale: since 2026-11-18 Mass sets the energy the claw harvests from each enemy prism it lights
+    (x2.5). Judged as what the weapons gather for the team (Garrett 2026-11-16: Mass only grows what benefits your
+    team; destructive growth is not Mass), so no bigger-round scaling was added. A designer may still want a matter
+    reading here.'
+  seen: More Mass gives back more energy for every enemy prism the claw lights.
 - vessel: Grizzly
   element: Space
   ability: Trigger Bombs
-  verdict: none
-  reads: '-'
-  note: Its scaling and level 5 still sit on the charged cannon, which no longer has a button.
-  seen: 'Space does not change the trigger bombs yet: its scaling and level-5 still sit on the charged cannon, which no
-    longer has a button.'
+  verdict: ok
+  reads: reach
+  note: 'Fixed 2026-12-11: the retired cannon''s Space scaling moved to the bombs as the throw (muzzle speed x1 to
+    x1.35, so a bomb gets further out before you freeze it). The level-5 gate stays on the cannon: the bombs already
+    spare your own domain, so moving it would grant nothing.'
+  seen: More Space throws your bombs harder, so they get further out before you freeze them, and widens your skimmer.
 - vessel: Honeyguide
   element: Time
   ability: Slip
-  verdict: special
-  reads: '-'
-  note: 'Crew vessel: the Ratel''s cards change it, not the level.'
-  seen: The map names no Time scaling for the slip itself.
+  verdict: ok
+  reads: tempo
+  note: 'Since 2026-12-11 the map names Time''s two tempo scalings: the slip''s speed and the hive cadence (moved off Mass).'
+  seen: More Time makes the slip faster and the next hive come sooner.
 - vessel: Honeyguide
   element: Charge
   ability: Flit
@@ -166,10 +172,11 @@ cells:
 - vessel: Honeyguide
   element: Mass
   ability: Hive
-  verdict: 'off'
-  reads: tempo
-  note: '"Appear sooner" is a rate: Time''s verb on the Mass slot.'
-  seen: More Mass makes new hives appear sooner.
+  verdict: ok
+  reads: substance
+  note: 'Fixed 2026-12-11 (finding:tempo-leaks): the hive cadence moved to Time; Mass lays a bigger comb (and keeps the
+    wider catch radius).'
+  seen: More Mass lays a bigger hive, its prisms up to 1.5 times the size at Mass 10, that opens from further away.
 - vessel: Honeyguide
   element: Space
   ability: Peck
@@ -206,14 +213,15 @@ cells:
   ability: Yawstery
   verdict: ok
   reads: tempo
+  note: 'Since 2026-12-11 Time also sets the shared bomb fuse (moved from Charge); the Codex line wants: More Time raises your cruise and soaring speed and makes the shared bomb fuse run longer.'
   seen: More Time raises your cruise speed and your soaring speed.
 - vessel: Manta
   element: Charge
   ability: Sting
-  verdict: 'off'
-  reads: tempo
-  note: 'A longer fuse is a duration: Time''s verb on the Charge slot.'
-  seen: 'More Charge makes the shared fuse run longer when a plant resets it: 20 s at rest, 30 s at Charge 10.'
+  verdict: ok
+  reads: strike
+  note: 'Fixed 2026-12-11 (finding:tempo-leaks): the fuse length moved to Time with the same numbers; Charge now sizes every bloom (MantaStingConfig.asset blastScale, x1.5 at Charge 10).'
+  seen: More Charge makes every bomb bloom bigger, so one sting catches more of a pack.
 - vessel: Manta
   element: Mass
   ability: Decoy
@@ -256,14 +264,13 @@ cells:
   ability: Boost Tank
   verdict: ok
   reads: tempo
-  seen: More Time refills the tank faster and makes the boost faster.
+  seen: More Time refills the tank faster, makes the boost faster, and makes the missiles fly faster and turn sharper.
 - vessel: Orca
   element: Charge
   ability: Flown Missiles
-  verdict: 'off'
-  reads: tempo
-  note: 'Flying faster and turning sharper is speed: Time''s verb on the Charge slot.'
-  seen: More Charge makes the missiles fly faster and turn sharper.
+  verdict: ok
+  reads: strike
+  seen: More Charge widens the missile and bomb blasts.
 - vessel: Orca
   element: Mass
   ability: Danger Shield
@@ -273,10 +280,9 @@ cells:
 - vessel: Orca
   element: Space
   ability: Burst
-  verdict: mixed
-  reads: reach+strike
-  note: Skim reach is Space; widening the blasts is Charge's verb (Sparrow, Dolphin, Brittle Star).
-  seen: More Space widens the missile and bomb blasts and the hull's skim reach.
+  verdict: ok
+  reads: reach
+  seen: More Space widens the hull's skim reach.
 - vessel: Rhino
   element: Time
   ability: Momentum
@@ -307,41 +313,40 @@ cells:
   ability: Throttle
   verdict: ok
   reads: tempo
-  seen: More Time raises the throttle's top speed.
+  seen: 'More Time raises the throttle''s top speed and recharges the shove faster: 4.25 s at rest, 2.125 s at Time 10.'
 - vessel: Scarab
   element: Charge
   ability: Shove
-  verdict: 'off'
-  reads: tempo
-  note: 'Recharging faster is a rate: Time''s verb on the Charge slot.'
-  seen: 'More Charge recharges the shove faster: 4.25 s at rest, 2.125 s at Charge 10.'
+  verdict: ok
+  reads: strike
+  seen: More Charge widens the shove's plate, half again as wide at Charge 10.
 - vessel: Scarab
   element: Mass
   ability: Switch
-  verdict: 'off'
-  reads: reach
-  note: 'A wider ring, "an easier mouth", is reach: Space''s verb on the Mass slot.'
-  seen: More Mass widens the switch's ring, an easier mouth for a ball to thread.
+  verdict: ok
+  reads: substance
+  seen: More Mass raises a bigger dais when a ball threads your switch; the ring's mouth keeps its size.
 - vessel: Scarab
   element: Space
   ability: Nucleus Seeding
   verdict: 'off'
   reads: substance
-  note: 'Bigger balls are size of matter: Mass''s verb on the Space slot. With Scarab Mass, the two read swapped.'
+  note: 'Bigger balls are size of matter: Mass''s verb on the Space slot. Nucleus Seeding owns no reach parameter yet (2026-12-11), so this needs a design call.'
   seen: More Space seeds bigger balls; each keeps the size it was born with.
 - vessel: Serpent
   element: Time
   ability: Solid Fuel Pellets
   verdict: ok
   reads: tempo
+  note: 'Since 2026-12-11 Time also sets the sniper''s recovery (moved from Charge); the Codex line wants: More Time makes each pellet burn longer and shortens the sniper''s recovery between shots.'
   seen: More Time makes each pellet burn longer, not faster.
 - vessel: Serpent
   element: Charge
   ability: Scope
-  verdict: 'off'
-  reads: tempo
-  note: 'A shorter recovery between shots is a rate: Time''s verb on the Charge slot.'
-  seen: More Charge shortens the sniper's recovery between shots.
+  verdict: ok
+  reads: strike
+  note: 'Fixed 2026-12-11 (finding:tempo-leaks): the recovery moved to Time with the same numbers; Charge now sets the petals each sniper round takes (SniperShotAction.asset stripMultiplierAtFullCharge, x2 at Charge 10).'
+  seen: More Charge makes each sniper round knock more petals out of every rival it crosses.
 - vessel: Serpent
   element: Mass
   ability: Seed Wall
@@ -362,11 +367,11 @@ cells:
   seen: More Time shortens the sling's cooldown.
 - vessel: Shrike
   element: Charge
-  ability: Targeting Array
-  verdict: crossed
+  ability: Void Lance
+  verdict: ok
   reads: strike
-  note: Charge changes the Void Lance, the ability under the Space mark.
-  seen: More Charge does not change the missiles; it widens your Void Lance's beam.
+  note: 'Fixed 2026-12-11 (finding:shrike-crossed): the Void Lance moved under the Charge mark, the mark its beam width already read as.'
+  seen: More Charge widens your Void Lance's beam.
 - vessel: Shrike
   element: Mass
   ability: Nest
@@ -375,11 +380,11 @@ cells:
   seen: More Mass builds each nest from more blocks and tightens your trail's wave.
 - vessel: Shrike
   element: Space
-  ability: Void Lance
-  verdict: crossed
+  ability: Targeting Array
+  verdict: ok
   reads: reach
-  note: Space changes the Targeting Array, the ability under the Charge mark.
-  seen: More Space does not change the lance; it widens the Targeting Array's lock cone.
+  note: 'Fixed 2026-12-11 (finding:shrike-crossed): the Targeting Array moved under the Space mark, the mark its lock cone already read as.'
+  seen: More Space widens your Targeting Array's lock cone.
 - vessel: Sparrow
   element: Time
   ability: Afterburner
@@ -409,7 +414,7 @@ cells:
   ability: Skimming
   verdict: ok
   reads: tempo
-  seen: More Time gives more boost energy for each prism you skim.
+  seen: More Time gives more boost energy for each prism you skim, and shortens the cooldown between Boost Rings.
 - vessel: Squirrel
   element: Charge
   ability: Crystal Joust
@@ -420,10 +425,10 @@ cells:
 - vessel: Squirrel
   element: Mass
   ability: Boost Ring
-  verdict: 'off'
-  reads: tempo
-  note: 'A shorter cooldown is a rate: Time''s verb on the Mass slot.'
-  seen: More Mass shortens the cooldown between rings.
+  verdict: ok
+  reads: substance
+  note: 'Fixed 2026-12-11 (finding:tempo-leaks): the ring cooldown moved to Time; Mass adds danger prisms to each ring.'
+  seen: More Mass lays more danger prisms in each ring, 8 at rest and 12 at Mass 10.
 - vessel: Squirrel
   element: Space
   ability: Steal
@@ -520,7 +525,8 @@ cells:
   ability: Wrecking Ball
   verdict: ok
   reads: strike
-  seen: 'More Charge lowers the speed at which the ball turns red: at Charge 10 it smashes at 0.6 of the resting smash speed.'
+  seen: 'More Charge lowers the speed at which the ball turns red (0.6 of the resting smash speed at Charge 10) and raises
+    the biggest explosion your banked energy can buy.'
 - vessel: Thresher
   element: Mass
   ability: Mass Mode
@@ -530,10 +536,9 @@ cells:
 - vessel: Thresher
   element: Space
   ability: Winch
-  verdict: 'off'
-  reads: strike
-  note: 'A bigger biggest explosion is harm: Charge''s verb on the Space slot.'
-  seen: More Space raises the biggest explosion your banked energy can buy.
+  verdict: ok
+  reads: reach
+  seen: More Space lets the slack chain carry the ball further out.
 - vessel: TigerMoth
   element: Time
   ability: Drop

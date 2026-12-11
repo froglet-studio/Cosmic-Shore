@@ -12,8 +12,9 @@ namespace CosmicShore.Gameplay
     ///   pull    → freeze the shot in flight
     ///   release → detonate it where it hangs
     ///
-    /// Element link: Space scales explosion size; at Space 5 blasts spare the
-    /// shooter's own domain's prisms. The blast moves only the shooter
+    /// Element link: none scales it since the bombs took the triggers (2026-12-11: its Space scaling moved to the
+    /// trigger bombs' throw, GrizzlyTriggerBombConfigSO.throwReach). The Space 5 gate below (blasts spare the shooter's
+    /// own domain's prisms) is still read here; the trigger bombs spare the own domain at every level already. The blast moves only the shooter
     /// (self-propulsion, VesselImpulseByExplosionEffectSO); it no longer moves any
     /// other vessel.
     /// </summary>
@@ -39,11 +40,8 @@ namespace CosmicShore.Gameplay
         [SerializeField] AOEExplosion[] aoePrefabs;
         [SerializeField, Tooltip("Explosion scale at zero charge.")]
         float minExplosionScale = 20f;
-        [SerializeField, Tooltip("Explosion scale at full charge, before Space scaling.")]
+        [SerializeField, Tooltip("Explosion scale at full charge.")]
         float maxExplosionScale = 120f;
-        [SerializeField, Tooltip("Space element multiplier on explosion scale at level 10.")]
-        float spaceScaleAtFull = 2.5f;
-        [SerializeField] float spaceScaleMinMul = 0.5f;
         [SerializeField] float explodeDelaySeconds = 0.05f;
         [SerializeField] float returnDelaySeconds = 1f;
 
@@ -57,8 +55,6 @@ namespace CosmicShore.Gameplay
         public AOEExplosion[] AoePrefabs => aoePrefabs;
         public float MinExplosionScale => minExplosionScale;
         public float MaxExplosionScale => maxExplosionScale;
-        public float SpaceScaleAtFull => spaceScaleAtFull;
-        public float SpaceScaleMinMul => spaceScaleMinMul;
         public float ExplodeDelaySeconds => explodeDelaySeconds;
         public float ReturnDelaySeconds => returnDelaySeconds;
 

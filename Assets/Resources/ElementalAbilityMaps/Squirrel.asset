@@ -35,11 +35,12 @@ MonoBehaviour:
       instead of doing nothing.
   - Element: 2
     AbilityLabel: Boost Ring
-    AbilityDescription: Deploy a ring of conserved prism mass ahead of the vessel -
-      the Squirrel's mass-creation ability, which is why it sits on Mass. Mass
-      shortens the deploy cooldown (SquirrelTubeActionSO.cooldownMultiplierAtFullMass,
-      x1 at rest -> x0.5 at level 10, floored), so a heavier pilot lays rings more
-      often. At level 5 each deploy lays a second ring.
+    AbilityDescription: Deploy a ring of conserved danger-prism mass ahead of the
+      vessel - the Squirrel's mass-creation ability, which is why it sits on Mass.
+      Mass adds prisms to every ring (SquirrelTubeActionSO.segmentsMultiplierAtFullMass,
+      8 at rest -> 12 at level 10), so a heavier pilot lays a denser wall to skim.
+      How often is Time's - the 20 s cooldown halves by Time 10. At level 5 each
+      deploy lays a second ring.
     Input: 11
     UnlockLevel: 5
     RelockBelowLevel: 4
@@ -66,7 +67,8 @@ MonoBehaviour:
     AbilityLabel: Skimming
     AbilityDescription: Skim prisms to build boost. Time raises the energy of
       every skim, up to 2x at level 10, and your cruise speed, a fifth faster by
-      level 10. At level 5 danger prisms pay 10x.
+      level 10, and halves the Boost Ring's cooldown by level 10. At level 5 danger
+      prisms pay 10x.
     Input: 0
     UnlockLevel: 5
     RelockBelowLevel: 4
