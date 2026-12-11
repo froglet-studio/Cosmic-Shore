@@ -120,9 +120,13 @@ prompts, "the atlas database" for the store.
 ## Add a tool or skill
 
 The Tools view lists every skill (`.claude/skills/*/SKILL.md`), build tool (`Tools/Build/*`), CI workflow and
-artifact, with what each touches, read from the files themselves. So:
+artifact, with what each touches, read from the files themselves, sorted by **subject** (Vessels, Ecology, Games and
+modes, UI, AI, the atlas, ...: `Tools/Build/froglet_atlas/subjects.py`), so one circle holds everything the studio has
+for that part of the game. A tool's subject comes from its name first, then its description's opening. So:
 
 - A build tool: give the script a module docstring whose first sentence says what it does; the Tools view shows it.
+  Name it `<verb>_<subject>_...` (`author_`, `check_`, `audit_`, `render_`, `measure_`, `fix_`): the verb becomes its
+  "Does" fact. If it lands in the wrong subject, add a word to that subject in `subjects.py`.
 - A skill: a `description` that says when to use it. If the skill works on the atlas, use the glossary's words and add
   its `SKILL.md` to `LINT_GLOBS` in `Tools/Build/froglet_atlas/glossary.py`.
 - To make a tool reachable from the things it works on (a vessel, a loop), add a relation from those nodes to its
