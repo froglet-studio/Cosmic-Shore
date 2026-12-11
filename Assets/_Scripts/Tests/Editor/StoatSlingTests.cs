@@ -311,6 +311,24 @@ namespace CosmicShore.Tests
         // ------------------------------------------------------------------ the stone (Yash, 2026-12-10, Docs/Stoat/MASS_PLAN.md)
 
         [Test]
+        public void ASuperShieldedStone_Is40PercentOfTheRule_AndAShieldedOneIsNot()
+        {
+            // Yash, 2026-12-12: "man those super shielded prisms are so big, they need to be reduced by 60%".
+            const float zero = 1.5f, per = 0.305f, min = 1f, max = 5.6f, super = 0.4f;
+            Assert.AreEqual(2.72f, StoatSlingMath.StoneScale(4, zero, per, min, max), 1e-4f, "Mass 4, the largest shielded stone: untouched");
+            Assert.AreEqual(1.21f, StoatSlingMath.StoneScale(5, zero, per, min, max) * super, 1e-4f, "Mass 5, the smallest Neutron Star stone (3.025 before)");
+            Assert.AreEqual(1.82f, StoatSlingMath.StoneScale(10, zero, per, min, max) * super, 1e-4f, "Mass 10 (4.55 before)");
+            Assert.AreEqual(2.24f, StoatSlingMath.StoneScale(15, zero, per, min, max) * super, 1e-4f, "the most (5.6 before)");
+            Assert.AreEqual(0.6f, StoatSlingMath.StoneScale(0, zero, per, min, max) * super, 1e-4f, "the omni crystal's super prism at Mass 0 (1.5 before)");
+
+            StringAssert.Contains("  superStoneScale: 0.4\n", Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset"));
+            StringAssert.Contains("if (config.StoneShield(_status) == SeedWallActionSO.ShieldMode.SuperShield) scale *= config.SuperStoneScale;",
+                Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs"), "only the super-shielded stone is scaled");
+            StringAssert.Contains("if (_config.PrismUsesStoneScale && slingConfig) scale *= slingConfig.SuperStoneScale;",
+                Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/StoatOmniHunt.cs"), "the omni crystal's super prism follows the same number");
+        }
+
+        [Test]
         public void Stone_IsLinearInMassPetals_AndClamped()
         {
             // Yash, 2026-12-10: "The shielded and super shielded prisms are growing way too big, reduce their max size to

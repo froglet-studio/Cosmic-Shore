@@ -240,6 +240,10 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Range(0.1f, 10f)] float stoneScaleMin = 1f;
         [Tooltip("The largest stone, x the trail prism.")]
         [SerializeField, Range(1f, 20f)] float stoneScaleMax = 8f;
+        [Tooltip("A SUPER-shielded stone's size, x the size the rule above gives (Yash, 2026-12-12: \"those super shielded " +
+                 "prisms are so big, they need to be reduced by 60%\"). The Mass 5 Neutron Star's stone and the omni crystal's " +
+                 "super prism; a plain shielded stone is not scaled. Applied after the clamp, so it may go under stoneScaleMin. 1 = the same size.")]
+        [SerializeField, Range(0.1f, 2f)] float superStoneScale = 1f;
         [Tooltip("Seconds a stone lives. 0 (Yash, 2026-12-10): it lives as a trail prism does.")]
         [SerializeField, Min(0f)] float stoneLifetime;
         [Tooltip("MASS level 5, Neutron Star (Yash, 2026-12-10; Docs/Stoat/MASS_L5_PLAN.md): the stone is laid SUPER-shielded " +
@@ -395,6 +399,7 @@ namespace CosmicShore.ScriptableObjects
         public float StoneScalePerPetal => stoneScalePerPetal;
         public float StoneScaleMin => stoneScaleMin;
         public float StoneScaleMax => stoneScaleMax;
+        public float SuperStoneScale => Mathf.Clamp(superStoneScale, 0.1f, 2f);
         public float StoneLifetime => Mathf.Max(0f, stoneLifetime);
 
         /// <summary>The Stoat's Mass petals now, as every peer reads them (the replicated count): the stone's size.</summary>

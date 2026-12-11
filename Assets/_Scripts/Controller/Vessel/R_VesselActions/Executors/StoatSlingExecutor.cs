@@ -735,6 +735,7 @@ namespace CosmicShore.Gameplay
             if (!config.StoneEnabled || !StoatSlingMath.LeavesStone(fading.Swallowed, config.StoneMinSwallowed)) return;
             float scale = StoatSlingMath.StoneScale(config.MassPetals(_status), config.StoneScaleAtZero, config.StoneScalePerPetal,
                 config.StoneScaleMin, config.StoneScaleMax);
+            if (config.StoneShield(_status) == SeedWallActionSO.ShieldMode.SuperShield) scale *= config.SuperStoneScale;
             var stone = StoatStone.Lay(_status, fading.Pos, fading.Rot, scale, config.StoneShield(_status));
             if (!stone) return;
             if (config.StoneLifetime > 0f) _timedStones.Add(new TimedStone { Prism = stone, DieAt = Time.time + config.StoneLifetime });

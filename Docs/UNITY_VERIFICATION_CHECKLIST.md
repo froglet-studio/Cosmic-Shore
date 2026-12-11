@@ -325,6 +325,10 @@ EditMode tests outside Unity. Nothing ran in the editor and no one has flown it.
 8. Smaller stones (`claude/stoat-smaller-stones`, same checks ran, not seen): feed a hole 3 or more prisms at Mass 10:
    the stone it leaves is about 4.5 x a trail prism (6.5 before), its collider the same size as its look; at Mass 0 it
    is 1.5 x as before. The omni crystal's super prism is the same size.
+9. Smaller super stones (`claude/stoat-super-stone-smaller`, same checks ran, not seen): at Mass 5 or more the stone is
+   super-shielded and small (about 1.2 x a trail prism at Mass 5, 1.8 x at Mass 10), collider the same size as its look;
+   a Mass 4 shielded stone is larger (2.7 x). Judge whether that step down looks wrong. The omni crystal's super prism
+   at low Mass is smaller than a trail prism (0.6 x at Mass 0).
 
 ### 🔴 Stoat: the reticle rests straight ahead, the bend follows the tilt (`claude/stoat-rest-straight`, 2026-12-10, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN
 
