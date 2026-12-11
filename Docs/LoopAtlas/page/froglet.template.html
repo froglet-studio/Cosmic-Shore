@@ -849,7 +849,8 @@ function kidsOf(p) {
     }
     const c = (r.c || []).filter(x => !x.startsWith('v:') || A.code), mkKid = id => mkPlace(p, {kind: 'node', id, vid: p.vid, w: weightOf(p.vid, id), own: ownSize(p.vid, id)});
     out = r.form === 'ladder' ? c.map(mkKid) : chunk(p, p.vid, c, mkKid);
-    const rel = r.r || {};
+    // a vessel on the Loops view is its kit (verbs round combos, as in a round's kit slot); its sources stay in the panel
+    const rel = p.vid === 'loops' && (r.k === 'vessel' || r.k === 'fleet') ? {} : r.r || {};
     for (const name of Object.keys(rel)) {
       if (name === 'risks') continue;  // pinned to the rim instead (rimRisks)
       const items = rel[name].filter(x => x !== p.id); if (!items.length) continue;
@@ -2540,7 +2541,7 @@ function drawPlace(p, X, Y, R, depth) {
   S.drawn.push([p, X, Y, R]);
   // an Onboarding concept stays a named circle on the ladder; zoom in to see what it needs and unlocks
   // a loop too small to show its loops legibly names itself (term and name) instead of a cluster of unreadable circles
-  const smallLoop = p.vid === 'loops' && p.kind === 'node' && !p.leaf && R <= 70 && stepped(p);
+  const smallLoop = p.vid === 'loops' && p.kind === 'node' && !p.leaf && (R <= 70 && stepped(p) || R <= 90 && r && r.k === 'vessel');
   const ks = !smallLoop && R > (p.kind === 'card' ? 150 : p.vid === 'onboarding' && p.kind === 'node' && p.id !== 'onboarding' ? 110 : 14) ? kidsOf(p) : null;
   const dep = r && r.vs && p.kind === 'node' ? depictOf(p.vid, r.k) : null;
   const pic = dep ? paintDepict(r, dep, X, Y, R, !!(ks && ks.length), dim) : null;
@@ -2552,7 +2553,7 @@ function drawPlace(p, X, Y, R, depth) {
   // on a timeline the axis already says when, so a leading date in a name is dropped
   const name = p.par && p.par.form === 'timeline' ? placeName(p).replace(/^(\d{4}-\d{2}(-\d{2})?|[A-Z][a-z]+ \d{4})\s*[·:\-–]\s*/, '') : placeName(p);
   if (p.kind === 'card') drawCardFace(p, X, Y, R, !!(ks && ks.length));
-  else if (R > (p.cw ? 5 : 9) && !(p.form === 'steps' && p.card && p.card.r * R > 22) && !((p.leaf || smallLoop) && R > 34)) {
+  else if (R > (p.cw ? 5 : 9) && !(p.form === 'steps' && p.card && p.card.r * R > 22) && !((p.leaf || smallLoop && stepped(p)) && R > 34)) {
     const hasKids = ks && ks.length;
     const fs = Math.min(hasKids ? 18 : 22, Math.max(9, R / (hasKids ? 7 : 4.2)));
     g.font = (p.kind === 'node' ? '600 ' : '500 ') + fs + 'px ' + (p.kind === 'node' ? 'Aldrich, sans-serif' : '"Chakra Petch", sans-serif');
@@ -2572,6 +2573,8 @@ function drawPlace(p, X, Y, R, depth) {
       // the picture holds the middle: the name sits under it, one or two lines
       const f1 = Math.min(18, Math.max(8, R / 5.2)); g.font = '600 ' + f1 + 'px Aldrich, sans-serif';
       const lines = wrap(name, R * 1.5, R > 70 ? 2 : 1), y1 = Y + R * (pic.below ? 0.6 : 0.56);
+      // a halo in the page colour keeps the name readable where it crosses a dark picture
+      g.save(); g.lineJoin = 'round'; g.lineWidth = Math.max(2.5, f1 / 3.2); g.strokeStyle = CSS.bg; lines.forEach((l, i) => g.strokeText(l, X, y1 + i * f1 * 1.1)); g.restore();
       lines.forEach((l, i) => g.fillText(l, X, y1 + i * f1 * 1.1));
     } else if (!hasKids && p.cw) {
       // a cell of an index: the name under the mark, as wide as the cell
