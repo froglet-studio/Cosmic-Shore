@@ -214,8 +214,8 @@ The final look, the fonts, the fade, the pad and the safe area are still the han
 (same branch, found in review). A generator's self-test that only asks "did validate() raise" passes a control caught
 by a NEIGHBOURING rule, so the rule it was written for can be dead and the self-test stays green: `expect(label,
 mutate, by="words of the rule")` fails a control caught by any other. And a hand-kept list of the tokens a template
-may name drifts from the C# that fills them: read it from the source (`PilotProfileModal.TokenNames`; `ArkPilotsPage`'s
-`TemplateText.Fill` calls, one list a line, so `{count}` is the count's alone), and check the tokens in what was
+may name drifts from the C# that fills them: read it from the source (`PilotProfileModal.TokenNames`; the page's own
+`TemplateText.Fill` calls, e.g. `HangarPilotsPage`'s, one list a line, so `{count}` is the count's alone), and check the tokens in what was
 WRITTEN to the prefab, before the rule that compares the line with its authored words.
 
 **T24 - a window that covers the nav gives its controls an explicit pad path** (same branch: the pad left the page in

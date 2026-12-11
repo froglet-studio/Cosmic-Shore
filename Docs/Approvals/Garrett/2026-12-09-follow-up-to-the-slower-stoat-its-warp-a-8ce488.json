@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-09-follow-up-to-the-slower-stoat-its-warp-a-8ce488",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-09T20:22:20+00:00",
+  "area": "Regatta balance (the Stoat's place in the fleet)",
+  "summary": "Follow-up to the slower Stoat: its warp at Time 10 is now x4.4 (was x3.125), so on Regatta's top Time rung it is back inside the 6.1x spread gate (5.86x at I1; it was 7.93x after the speed cut and about 5.5x before it). The gate's number is unchanged.",
+  "why": "Yash: do not raise Regatta's limit, tweak the Stoat's speed to match it",
+  "branch": "claude/stoat-closer-hole",
+  "commit": "c63dc407a",
+  "loop": {
+    "vessels": [
+      "Stoat"
+    ],
+    "elements": [
+      "Time"
+    ]
+  }
+}

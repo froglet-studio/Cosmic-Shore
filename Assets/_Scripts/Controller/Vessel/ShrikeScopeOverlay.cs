@@ -15,7 +15,8 @@ namespace CosmicShore.Gameplay
     ///
     /// <list type="bullet">
     /// <item><b>The window is the selected mode's ELEMENT petal</b> ("the shape of the zoom window should match the
-    /// element of the current mode"): Space mode a kite, Charge mode the gem, Time mode a diamond
+    /// element of the current mode"): the paint mode (Space, the Targeting Array) a kite, the lance mode (Charge) the gem,
+    /// the sling mode (Time) a diamond
     /// (<see cref="ElementPetalGeometry"/>, traced off the element flower's sprites; the Serpent's window is the Charge
     /// petal by the same rule).</item>
     /// <item><b>Every mark is on the WEAPONS' axis</b> ("the camera, weapons, zoom, etc. need to be aligned"): the
@@ -23,7 +24,7 @@ namespace CosmicShore.Gameplay
     /// lock cone all use; the flight reticle is projected at <c>hull.position + hull.forward × range</c>, which the
     /// Shrike's on-axis chase camera puts at screen centre in the steady state, and the projection keeps it honest through
     /// the camera's lag.</item>
-    /// <item><b>Charge mode's ring IS the lock cone</b>, its half-angle projected through each view's own field of view
+    /// <item><b>The paint mode's ring IS the lock cone</b>, its half-angle projected through each view's own field of view
     /// (the Serpent's <c>ReticlePixels</c> law), so anything inside the ring can be painted.</item>
     /// <item><b>The painted target carries a marker</b>: a spinning, pulsing diamond at its screen position.</item>
     /// <item><b>Both views carry a CROSSHAIR</b> (Garrett, 2026-10-16: "the zoom views needs crosshairs so i know where
@@ -172,7 +173,7 @@ namespace CosmicShore.Gameplay
         /// <param name="fieldOfView">The eyepiece's vertical field of view this frame (the trigger's depth).</param>
         /// <param name="element">The selected mode's element: the window's petal.</param>
         /// <param name="colour">The pilot's domain signal colour (the lance's beam and the reticles share it).</param>
-        /// <param name="coneHalfAngleDegrees">Charge mode's lock cone (both views draw it as a ring); 0 for none.</param>
+        /// <param name="coneHalfAngleDegrees">The paint mode's lock cone (both views draw it as a ring); 0 for none.</param>
         /// <param name="range">How far the selected weapon reaches: the point on the axis the flight reticle marks.</param>
         /// <param name="hasLock">Whether a painted target exists.</param>
         /// <param name="lockWorld">The painted target's world position.</param>

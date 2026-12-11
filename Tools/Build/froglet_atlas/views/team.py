@@ -5,6 +5,7 @@ team > Areas (TEAM.json owners, with the paths they cover) ; team > Swim lanes (
 the app-shell sections, the systems, every vessel and game) ; team > Hand-offs (Docs/Handoffs/) ;
 team > Approvals (Docs/Approvals/<person>/, the after-the-fact queue) grouped by person and area.
 """
+import datetime as _dt
 import json
 import re
 
@@ -19,7 +20,8 @@ def build(ctx):
                 kinds={"person": {"label": "Person", "color": "#f39a4f"}, "area": {"label": "Owned area"},
                        "lane": {"label": "Swim lane", "color": "#4fc1c6"}, "handoff": {"label": "Hand-off"},
                        "approval": {"label": "Approval entry"}, "group": {"label": "Group"}},
-                status={"core": "#f39a4f", "test": "#a978f2", "open": "#5bd38a", "risky": "#e8452c"},
+                status={"core": "#f39a4f", "test": "#a978f2", "open": "#5bd38a", "risky": "#e8452c",
+                        "pending": "#f7c948", "discuss": "#a978f2", "approved": "#5bd38a", "resolved": "#6b7280"},
                 rels={"owns": "Owns", "owner": "Owner", "code": "Paths", "lanes": "Lanes", "did": "Did",
                       "handoffs": "Hand-offs", "queue": "Approval queue", "by": "By"},
                 src=["Docs/TEAM.json", ".claude/skills/swimlanes/lanes.json", "Docs/Handoffs/", "Docs/Approvals/"],
@@ -67,16 +69,28 @@ def build(ctx):
         if lane_owner.get(name.lower()) and f"P:{lane_owner[name.lower()]}" in v.records:
             v.rel(lid, "owner", f"P:{lane_owner[name.lower()]}")
     gg = v.bucket("team/lanes", "games", "Games")
+    # a game lane sits under the element its game teaches (the game's own ModeGenre.cs, as the Games view reads it)
+    try:
+        import sys
+        sys.path.insert(0, str(ctx.repo / "Tools/Analytics/server"))
+        import mode_elements
+        modes = mode_elements.build().get("modes", {})
+    except Exception:  # the reader is optional here: without it the lanes stay in one Games circle
+        modes = {}
     for p in ctx.files("Assets/_SO_Assets/Games", "ArcadeGame*.asset"):
         key = p.stem.replace("ArcadeGame", "")
-        v.add(f"lane:{key.lower()}", "lane", key, gg, x=[f"G:{key}"])
+        el = (modes.get(key) or [None])[0]
+        parent = v.bucket(gg, f"games/{(el or 'party').lower()}", f"{el} games" if el else "Party games (no element)") \
+            if modes else gg
+        v.add(f"lane:{key.lower()}", "lane", key, parent, x=[f"G:{key}"],
+              f=[["Element", el or "none (Party)"], ["Owner", lane_owner.get(key.lower()) or "—"]])
     # hand-offs
     v.add("team/handoffs", "group", "Hand-offs", "team", d="Heads-ups with a brief, never assignments "
           "(Docs/Handoffs/, /handoff-to-<person>).")
     for p in ctx.files("Docs/Handoffs", "H-*.json"):
         h = json.loads(p.read_text())
         hid = f"handoff:{h['id']}"
-        lane = f"lane:{h.get('lane')}" if h.get("lane") else None
+        lane = f"lane:{h.get('lane').lower()}" if h.get("lane") else None
         v.add(hid, "handoff", f"{h.get('laneName') or h.get('lane')}: {h.get('by')} → {h.get('to')}", "team/handoffs",
               d=h.get("note"), body=h.get("what"), st=h.get("kind"), path=ctx.rel(p),
               f=[["Kind", h.get("kind", "")], ["On", h.get("on", "")[:10]], ["Branch", h.get("branch", "")],
@@ -94,18 +108,33 @@ def build(ctx):
     # approvals
     v.add("team/approvals", "group", "Approvals", "team", d="Changes to someone's work that went through and wait "
           "for that person's /approve (Docs/Approvals/README.md).")
-    queue = {}
+    queue, waiting = {}, {}
+    # an answer is its own file (<id>.<stamp>.reply.json, Tools/Build/approvals.py); the newest one is the entry's status
+    answer = {}
+    for p in ctx.files("Docs/Approvals", "*.reply.json"):
+        try:
+            rep = json.loads(p.read_text())
+        except ValueError:
+            continue
+        if rep.get("id") and rep.get("date", "") >= answer.get(rep["id"], {}).get("date", ""):
+            answer[rep["id"]] = rep
     for p in ctx.files("Docs/Approvals", "*.json"):
-        if p.parent.name == "Approvals":
+        if p.parent.name == "Approvals" or p.name.endswith(".reply.json"):
             continue
         a = json.loads(p.read_text())
         to = a.get("to") or p.parent.name
+        status = (answer.get(a.get("id")) or {}).get("status") or "pending"
         per = v.bucket("team/approvals", f"to/{to}", f"For {to}")
-        area = v.bucket(per, f"to/{to}/{fa.slug(a.get('area', 'other'))[:50]}", a.get("area", "other"))
+        if status not in ("pending", "discuss"):
+            per = v.bucket(per, f"to/{to}/answered", "Answered", d=f"Entries {to} has already answered (approved or "
+                           "resolved).")
+        area = v.bucket(per, f"to/{to}/{'answered/' if status not in ('pending', 'discuss') else ''}"
+                        f"{fa.slug(a.get('area', 'other'))[:50]}", a.get("area", "other"))
         eid = f"approval:{a['id']}"
         v.add(eid, "approval", fa.first_sentences(a.get("summary", ""), 1, 90), area, d=a.get("summary"),
-              body=a.get("why"), st="risky" if a.get("risky") else None, path=ctx.rel(p),
-              f=[["By", a.get("by", "")], ["Date", a.get("date", "")[:10]], ["Branch", a.get("branch", "")],
+              body=a.get("why"), st="risky" if a.get("risky") and status == "pending" else status, path=ctx.rel(p),
+              f=[["Status", status], ["By", a.get("by", "")], ["Date", a.get("date", "")[:10]],
+                 ["Branch", a.get("branch", "")],
                  ["PR", str(a.get("pr") or "")]],
               t=[a.get("date", "")[:10]] * 2 if a.get("date") else None,
               who=[f"P:{x}" for x in (a.get("by"), to) if x and re.match(r"^\S+$", x)])
@@ -114,8 +143,21 @@ def build(ctx):
         if a.get("loop"):
             r["loops"] = [f"L:{a['loop']}"]
         if a.get("lane"):
-            r["in"] = [f"lane:{a['lane']}"]
-        queue[f"P:{to}"] = queue.get(f"P:{to}", 0) + 1
+            r["in"] = [f"lane:{a['lane'].lower()}"]
+        if status in ("pending", "discuss"):
+            queue[f"P:{to}"] = queue.get(f"P:{to}", 0) + 1
+            waiting.setdefault(to, []).append((a.get("date", "")[:10], bool(a.get("risky"))))
+    # each queue says at far zoom how much waits on its person, since when, and how much is risky; the longest first
+    R = v.records
+    for to, ws in waiting.items():
+        bid = f"bucket:team/to/{to}"
+        if bid in R:
+            dates = sorted(d for d, _ in ws if d)
+            risky = sum(1 for _, rk in ws if rk)
+            R[bid]["hl"] = f"{len(ws)} waiting" + (f", oldest {_dt.date.fromisoformat(dates[0]).strftime('%b %-d')}" if dates else "") + (f", {risky} risky" if risky else "")
+    if "team/approvals" in R:
+        R["team/approvals"]["c"].sort(key=lambda c: -len(waiting.get(c.rsplit("/", 1)[-1], [])))
+        R["team/approvals"]["form"] = "rows"
     for pid, n in queue.items():
         if pid in v.records:
             v.records[pid].setdefault("m", {})["queue"] = n

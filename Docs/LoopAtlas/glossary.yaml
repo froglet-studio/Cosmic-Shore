@@ -27,6 +27,10 @@ groups:
 - id: build
   name: Building on the atlas
   is: What a contributor writes to add a view, a lens, a workbench or a tool.
+- id: learn
+  name: Learning on the atlas
+  is: The Onboarding view, where every concept and fact of the game has a node, and the tests and profiles that go with
+    it (Docs/Onboarding/README.md).
 - id: game
   name: Game words the atlas leans on
   is: The game's own words, defined where the game defines them. The loop ladder (Pulse to Era), drivers and
@@ -66,17 +70,35 @@ terms:
 - id: view
   term: view
   group: hub
-  is: One way of slicing the studio, shown as one tab of the atlas (Loops, Code, Fleet, Games, People, Time, ...).
+  is: One way of slicing the studio, chosen in the view picker (Loops, Code, Fleet, Games, People, Time, ...).
     A view is a tree of nodes under one root.
   code: views-out/<view>/view.json, Tools/Build/froglet_atlas/views/<view>.py, VIEWS.md section 9
   aka: [tab]
   see: [view-tabs, record, generator]
 - id: view-tabs
-  term: view tabs
+  term: view picker
   group: hub
-  is: The row of tabs across the top of the atlas, one per view, plus a tab per workbench.
-  aka: [the switcher]
-  see: [view, workbench]
+  is: How you choose a view. The top bar names the view you are in (with its shelf) and the views you used last;
+    clicking the name, or pressing V, opens every view on its shelf, with the atlas's other pages beside them.
+  code: page/froglet.template.html (view picker), model/shelves.yaml
+  aka: [view tabs, the switcher, All views]
+  see: [view, shelf, workbench]
+- id: shelf
+  term: shelf
+  group: hub
+  is: One group of views in the view picker, named for the question its views answer (The game, How it is made, What
+    happens next, Who and when, Where it is written). Every view sits on exactly one shelf.
+  code: Docs/LoopAtlas/model/shelves.yaml -> atlas.json `shelves`; `froglet_atlas check` names a view on no shelf
+  see: [view-tabs, view]
+- id: for-you
+  term: For you
+  group: hub
+  aka: [your day]
+  is: The view the atlas opens on when it knows who you are. Your card says in sentences what waits for you (changes to
+    your work to answer, tasks, pull requests, hand-offs, insights in your areas, ideas waiting for a decision) and
+    what changed since yesterday; each box holds the real cards, one click from the view that owns them.
+  code: Tools/Build/froglet_atlas/foryou.py -> views/foryou; the page's landForYou picks the signed-in person
+  see: [shelf, view, insight]
 - id: node
   term: node
   group: hub
@@ -98,6 +120,15 @@ terms:
     zooming, and the same thing is found in many places (equivalent places).
   aka: [dive, fly to]
   see: [container, equivalent]
+- id: depiction
+  term: depiction
+  group: hub
+  is: The pictures a kind of node shows at each zoom depth, from where the game keeps them (a silhouette at a glance,
+    the game's icon at name size, the art or the turning model at card size, detail up close). Declared in
+    model/depictions.yaml; `froglet_atlas visuals` lists the gaps.
+  code: Docs/LoopAtlas/model/depictions.yaml
+  aka: [pictures by zoom depth]
+  see: [zoom, card]
 - id: card
   term: card
   group: hub
@@ -123,11 +154,42 @@ terms:
   term: group
   group: hub
   is: A container the page or a generator makes only to keep a crowded container readable (by family, by element,
-    by letter). Its id starts `bucket:` and it is never linked from another view. Name a group by what is in it,
-    never by an alphabetical range.
+    by the flow chain, folder, fact or relation its things share). Its id starts `bucket:` and it is never linked from
+    another view. Name a group by what is in it, never by an alphabetical range or by size ("the other N"); when
+    nothing groups the things, show them as an index instead.
   code: View.bucket(), `bucket:` ids
   aka: [bucket]
   see: [container]
+- id: index
+  term: index
+  group: hub
+  is: The form a crowded container takes when nothing its things share groups them well - every thing in one grid
+    of equal cells, its name written under it, biggest first when they are sized, else by name. Never a chain of
+    "the other N" circles.
+  code: layoutIndex() in froglet.template.html, form `index`
+  see: [group, container]
+- id: rows
+  term: rows
+  group: hub
+  is: The form a container takes when its generator gives its things an order (the current jog first, then the
+    next) - laid out in that order, left to right and top to bottom, sized by weight, never shuffled by packing.
+  code: layoutRows() in froglet.template.html, form `rows`
+  see: [timeline, container]
+- id: headline
+  term: headline
+  group: hub
+  is: One short line of what a container holds (counts, state, who), written by its generator as `hl` and drawn under
+    its name while its things are too small to read.
+  code: headlineOf() in froglet.template.html, record key `hl`
+  see: [group, container]
+- id: timeline
+  term: timeline
+  group: hub
+  is: The form a container of 4 to 26 dated things takes when it has no form of its own - its things strung along
+    one axis in date order, alternating above and below it, with month or year marks, so "what happened when"
+    reads at a glance instead of as a packed blob.
+  code: layoutTimeline() and drawTimeline() in froglet.template.html, form `timeline`
+  see: [index, container]
 - id: lens
   term: lens
   group: hub
@@ -231,14 +293,15 @@ terms:
 - id: planned
   term: Planned
   group: work
-  is: The layer of what the team decided and has not built. Changing it is planning, done by the model's owner or the
-    area owner it was handed to.
+  is: The layer of what the team decided and has not built. Changing it is planning, done by people with the Plan or
+    Initiate role, and by the area's owner where the area has one.
   code: data key `plan`
   see: [layer, plan]
 - id: proposed
   term: Proposed
   group: work
-  is: The layer of suggestions, insights and fills for holes. Changing it is brainstorming; anyone may, Claude included.
+  is: The layer of suggestions, insights and fills for holes. Changing it is brainstorming; anyone with the Propose
+    role or more may, Claude included.
   code: "data key `prop`, `in: x`"
   see: [layer, propose, hole]
 - id: graduate
@@ -269,6 +332,16 @@ terms:
   group: work
   is: The step a session takes when it begins building a build order on a branch.
   code: "`loop_atlas.py start --branch`"
+- id: start-in-claude
+  term: Start in Claude
+  group: work
+  is: >-
+    The button that starts a Claude Code cloud session with an item's prompt in one click, instead of copying the prompt to
+    paste. Enact presses it for you; every "Prompt copied" bar offers it. It fires one scheduled task per person
+    ("Froglet Atlas: start from the atlas"), made on their first click; never delete that task, it would delete every
+    session it started.
+  code: "`Docs/LoopAtlas/page/start.js` (`window.FrogletStart`); the artifact's `mcp` declaration (Claude Code Remote)"
+  see: [enact, start]
 - id: done
   term: done
   group: work
@@ -319,18 +392,43 @@ terms:
 - id: request
   term: request
   group: work
-  is: A row anyone signed in writes to ask for a step (propose a rework, ask to plan or enact). Moves nothing alone.
+  is: A row someone with the Propose role or more writes to add an idea or ask for a step (propose a rework, ask to
+    plan or enact). An ask moves nothing alone.
   code: database `requests`
 - id: decision
   term: decision
   group: work
-  is: A row only an editor writes that takes a step (plan, enact, drop).
-  code: database `decisions`
+  is: A row that takes a step (plan, enact, drop), written by an editor in `decisions` or by anyone whose role allows
+    it in their own signed move. The steward applies it only if the author's role allows the step.
+  code: "database `decisions`, `moves/<author id>`"
+- id: role
+  term: role
+  group: work
+  is: What a person may do on the atlas, one of four, each with the steps before it. View reads; Propose adds to the
+    Proposed layer and asks; Plan graduates to Planned; Initiate enacts and runs builds (the core team). Someone not on
+    the roster gets no access by default.
+  code: model/access.yaml, ACCESS.md, `froglet_atlas access`, views/access.json
+  see: [roster, signed-move, steward]
+- id: roster
+  term: roster
+  group: work
+  is: The list in model/access.yaml of each person, their role and their ids on claude.ai, the website and GitHub.
+    Changing a role is a PR to it.
+  code: access.yaml `people`
+  see: [role]
+- id: signed-move
+  term: signed move
+  group: work
+  is: A plan, enact or drop kept in the author's own database document, which only they can write, so its author is
+    its path. How someone with Plan or Initiate who is not an editor of the artifact takes a step.
+  code: "database `moves/<author id>`, a list of steps"
+  see: [decision, role]
 - id: editor
   term: editor
   group: work
-  is: A person who may edit the atlas artifact, and so write decisions. Today the model's owner, Garrett.
-  see: [owner]
+  is: A person who may edit the atlas artifact, and so write decisions directly. Today the model's owner, Garrett.
+    Being an editor is claude.ai's sharing level, not a role; the steward still checks the editor's role.
+  see: [owner, role]
 - id: owner
   term: owner
   group: work
@@ -357,6 +455,71 @@ terms:
   avoid:
   - [work bench, workbench]
   see: [vessel-workbench, rework, work-order]
+- id: tasks-page
+  term: Tasks page
+  group: bench
+  is: The atlas page where the team does its project management (moved from Notion on 2026-12-11) - a board by
+    status, a list, everyone's open work, jogs, and the calls inbox. Every change is live for everyone and kept in the
+    atlas database; the daily steward run folds it into the repo.
+  code: tasks.html (page/tasks.html), Docs/LoopAtlas/TASKS.md, Tools/Build/froglet_atlas/fetch_tasks.py
+  aka: [task board]
+  see: [task, jog, calls-inbox, database, build-order]
+- id: task
+  term: task
+  group: bench
+  is: One piece of work on the Tasks page - a title, a status, who it is assigned to, a priority, a jog, and what in
+    the game it is about. Not a build order (that is a Planned item being built) and not a scheduled task.
+  code: the atlas database tasks/<id>; Docs/LoopAtlas/views-in/tasks/tasks.json; id pm:<id> in the atlas
+  aka: [issue, ticket]
+  see: [tasks-page, jog]
+- id: jog
+  term: jog
+  group: bench
+  is: Froglet's sprint - a stretch of work the team plans tasks into (Q4J3, Sprint, Vlater for later). One jog is the
+    current jog.
+  code: the atlas database taskmeta/jogs; id jog:<name>
+  aka: [sprint, milestone]
+  see: [task]
+- id: calls-inbox
+  term: calls inbox
+  group: bench
+  is: The part of the Tasks page where a team call's notes are pasted, each line is marked (make task, send to
+    Garrett/Caleb, update document, addressed, ignore), and Claude drafts tasks from the marked lines for a person to
+    confirm.
+  code: tasks.html "Calls inbox"; the atlas database calls/<id> and triage/<id>
+  aka: [notes staging area]
+  see: [task, tasks-page]
+- id: flow-chart
+  term: flow chart
+  group: bench
+  is: A board of sections, shapes and arrows that lives in the atlas (Docs/LoopAtlas/flows/<slug>.yaml) and is
+    read, searched and edited on flows.html. The studio's FigJam boards are recreated as flow charts, and new ones are
+    drawn there; FigJam is retired for them. An edit is proposed and planned like any other change.
+  code: flows.html (page/flows.template.html), Tools/Build/froglet_atlas/flows.py, import_figjam.py, FLOWS.md
+  aka: [board, FigJam board]
+  see: [planning-view, chart-concept, workbench]
+- id: planning-view
+  term: Planning view
+  group: hub
+  is: The view that holds the flow charts and what they mean, read against the game. Each shape is linked to the
+    loops it plans and marked with where the game stands on it.
+  code: Tools/Build/froglet_atlas/views/planning.py
+  see: [flow-chart, chart-concept, roadmap-stage]
+- id: chart-concept
+  term: chart concept
+  group: bench
+  is: One idea a flow chart carries (the XP track, omnicrystals, factions), found on its shapes by their text, joined
+    to the loops and drivers it is about, with where the game stands on it today (built, part, changed, absent,
+    dropped). Not an Onboarding concept.
+  code: Docs/LoopAtlas/flows/concepts.yaml (concept:<id>)
+  see: [flow-chart, roadmap-stage, concept]
+- id: roadmap-stage
+  term: roadmap stage
+  group: bench
+  is: A stage a flow chart's roadmap names (Open Beta, Early Access, Full Release), with how much of what it plans is
+    in the game, from the standing of the chart concepts on its shapes.
+  code: Docs/LoopAtlas/flows/<slug>.yaml `stages`
+  see: [chart-concept, flow-chart]
 - id: vessel-workbench
   term: Vessel workbench
   group: bench
@@ -394,6 +557,13 @@ terms:
   group: build
   is: A Claude routine in .claude/skills/<name>/SKILL.md, run as /<name>. Shown in the Tools view.
   code: "`skill:` ids"
+- id: lab
+  term: lab
+  group: build
+  is: A prototype a designer looks at or flies to decide a mechanic before it is built in Unity (/labmaker). Shown in
+    the Labs view, where a lab with a page runs beside the atlas; a vessel's or system's card lists its labs.
+  code: "`lab:` ids, Docs/LoopAtlas/labs/labs.yaml, .claude/skills/labmaker/CATALOG.md"
+  see: [skill, tool]
 - id: tool
   term: build tool
   group: build
@@ -410,6 +580,56 @@ terms:
   group: build
   is: Sending the built pages to the atlas artifact's same URL. Never a second atlas.
   code: /loop-atlas section 6
+# --------------------------------------------------------------------------------------------------------- learn
+- id: onboarding
+  term: Onboarding view
+  group: learn
+  is: The atlas tab that holds every concept and fact needed to understand Cosmic Shore and how Froglet builds it, each
+    pointing at what to understand first, bottom row first. Built from Docs/Onboarding/concepts.yaml.
+  code: "views/onboarding.py, `learn:` ids"
+  aka: [Onboarding tab, Lillypad]
+  see: [concept, fact, prerequisite, concept-test, profile]
+- id: concept
+  term: concept
+  group: learn
+  is: An idea that can make examples and questions without end, the way the Pythagorean theorem never runs out of
+    triangles. Its card holds a description (what it is, what it does, how to use it), examples, a test and the people
+    who passed it.
+  code: Docs/Onboarding/concepts.yaml
+  see: [fact, concept-test]
+- id: fact
+  term: fact
+  group: learn
+  is: A statement on the Onboarding view, presented on the assumption that you understand what it points to. It has no
+    test.
+  code: "Docs/Onboarding/concepts.yaml (`kind: fact`)"
+  see: [concept]
+- id: prerequisite
+  term: prerequisite
+  group: learn
+  is: What must be understood before a concept or fact. The Onboarding view draws it as an arrow from the node to its
+    prerequisite (the `needs` relation; the reverse is "Unlocks").
+  code: "`needs` / `neededBy`"
+- id: concept-test
+  term: concept test
+  group: learn
+  is: Five questions drawn at random from a concept's question generators. All five right is a pass.
+  code: "Tools/Build/froglet_atlas/onboarding.py, the page's `QZ`"
+  aka: [test]
+  see: [pass]
+- id: pass
+  term: pass
+  group: learn
+  is: Getting all five questions of a concept test right. A pass is kept in the atlas database under your own id
+    (`passes/<your id>`, which only you write) and shows on your profile and on the concept's card.
+  code: "the atlas database, `passes`"
+- id: profile
+  term: profile
+  group: learn
+  is: A person's page on the atlas, opened from the header or from a name under "Passed by". It shows what they learned
+    (their passes and what they are ready for next), what they did on the atlas (comments, requests, decisions), their
+    saved views (yours only) and their history in the repo.
+  code: "header ◎ Profile; `openProfile` in the page"
 # ---------------------------------------------------------------------------------------------------------- game
 - id: vessel
   term: vessel
@@ -434,3 +654,121 @@ terms:
   is: An arcade, arena or party game, by its card. Each element of a vessel has its game.
   code: "`G:` ids"
   aka: [mode, card]
+# Game words that meant more than one thing (finding:crew-four-senses, 2026-12-11): one meaning each, the newest dated
+# source deciding; the other senses are named in `is` and get their own word.
+- id: crew
+  term: crew
+  group: game
+  is: The pilots who fly for you, one for each of the eighteen callsigns (lore, 2026-12-09). Every player owns a unique
+    crew and no pilot is in two crews; you recruit into it, and a faction's standing (Stranger, Known, Trusted) is how
+    far that faction trusts your crew, not the crew itself. Never a group of players (the 2025 board's "crew" of up to
+    six players in a faction is the party or a domain's team now), and never a two-seat hull (that is a crew vessel).
+  code: "`lore:crew` (Docs/Lore/world.yaml), Tools/Build/pilot_art/roster.py, Docs/Pilots/CALLSIGNS.md, `L:arc.crew`"
+  see: [squad, crew-vessel]
+- id: crew-vessel
+  term: crew vessel
+  group: game
+  is: One vessel class with two seats (two subvessels two people, or a person and an AI, fly separately) that takes one
+    squad slot and is balanced as one vessel, such as the Goby and Pistol. Always the whole phrase; "crew" alone is
+    the pilot roster.
+  code: ICrewSeat, SO_Vessel.CrewNames, .claude/skills/duo-vessel/SKILL.md, Tools/Build/check_crew_vessels.py
+  aka: [duo vessel, two-in-one]
+  avoid:
+  - [duo vessel, crew vessel]
+  see: [vessel, squad]
+- id: squad
+  term: squad
+  group: game
+  is: The three vessels you take into a match or a voyage, each with its element, one pilot from your crew and an
+    artifact (Garrett, 2026-10-27, a twelve-card deck). Not the crew (your whole roster), not a party (the friends you
+    play with) and not creatures you tamed (that is a leash).
+  code: Docs/Pilots/CALLSIGNS.md, Docs/Pilots/ARTIFACTS.md, `SquadCloudData` (key `SQUAD_DATA`)
+  avoid:
+  - [tamed squad, leash]
+  see: [crew, crew-vessel]
+- id: domain
+  term: domain
+  group: game
+  is: A side's allegiance. There are three playable domains, Jade, Ruby and Gold, and Blue means no team or neutral;
+    every faction type belongs to one (lore, 2026-12-09). A domain is shown by its colour but is not a colour, and never
+    stands for an element. The six families a colour set is sorted into are colour families, not domains.
+  code: "`Domains` enum, `GameDataSO.ActiveDomains`, `lore:domains` (Docs/Lore/world.yaml), `law:three-domains`"
+  see: [colour-family, element]
+- id: colour-family
+  term: colour family
+  group: game
+  is: One of the six regions of colour (Fire, Gold, Lime, Jade, Blue, Ruby) that every colour a colour set uses falls
+    into, with a forbidden band between them (shaped by Garrett on 2026-10-31). Three of them share a name with a
+    domain; the family is the colour, the domain is the side.
+  code: Docs/VesselModels/COLOR_DOMAINS.md, Docs/VesselModels/colour_domains.json, Tools/Build/colour_domains.py
+  aka: [colour domain]
+  avoid:
+  - [colour domain, colour family]
+  - [color domain, colour family]
+  - [six domains, six colour families]
+  see: [domain]
+- id: test-scene
+  term: Amoebius test scene
+  group: bench
+  is: One arcade or arena game at one intensity, ready to fly in Amoebius (no Unity) from a link, or to render with
+    stills and a pass/fail smoke verdict. Shown under a card's Test scenes and in the Tests view.
+  code: "`scene:<Mode>/I<n>` ids; `Port/tools/amoebius_scenes.py`; links `amoebius://play/<Mode>?i=&p=`"
+  see: [feel-check, sign-off]
+- id: feel-check
+  term: feel check
+  group: bench
+  is: A person flying an Amoebius test scene for a minute against its checks (per element and mode), to judge what
+    no automated test can.
+  code: "`Port/tools/amoebius_scenes.yaml`"
+  see: [test-scene, sign-off]
+- id: sign-off
+  term: sign-off
+  group: bench
+  is: A person's verdict on one test scene for one build (feels right, something is off, broken), written from the
+    card. Off or broken also queues a test request.
+  code: "`requests` row `step: signoff`; `Docs/QA/scene_signoffs.jsonl` (`Tools/Build/scene_signoffs.py`)"
+  see: [test-scene, feel-check]
+# ---------------------------------------------------------------------------------------------------------- canon
+- id: canon
+  term: canon
+  group: data
+  is: The laws every part of the game answers to (Docs/Canon/), each abstracted from the rules and sources it
+    generalises, with their dates; and the findings and checks that show where the game departs from them. The Canon
+    view draws it; a card a law applies to lists it under "Canon".
+  code: Docs/Canon/, `froglet_atlas canon`, views/canon.py
+  see: [law, finding]
+- id: law
+  term: law
+  group: data
+  is: One sentence of the canon that several existing rules turn out to be instances of, so it can be applied where
+    nobody has said it yet. Not a new rule; an owner's decision is still what makes it canon.
+  code: "`law:<slug>` in Docs/Canon/laws.yaml"
+- id: finding
+  term: finding
+  group: data
+  is: A place where the game departs from a law, with dated evidence from every medium it shows in. Findings live on
+    the Proposed layer and are pinned to the cards they are about; an owner decides what to do with each.
+  code: "`finding:<slug>` in Docs/Canon/findings.yaml"
+- id: closest
+  term: closest across sources
+  group: hub
+  is: The few cards in other views a card shares the most specific links with, worked out by the build even when no
+    one linked them, so you can go from any card to the most related thing in another medium.
+  code: "`near` relation, written by `froglet_atlas build`"
+- id: insight
+  term: insight
+  group: data
+  is: One sentence the atlas learns by crossing views that no single source could tell (a card players pick that no
+    test covers, a loop the journeys pass through that no event counts, a doc that names a file that is gone), with the
+    nodes it is about and what to do. The Insights view groups them by the action they ask for; a card an insight names
+    lists it under "Insights", and the lens "Open insights" lights up every node that carries one. Not a canon
+    finding, an insight is computed on every build and disappears when its cause is fixed.
+  code: "`insight:<detector>/<slug>`, Tools/Build/froglet_atlas/insights.py, `froglet_atlas insights`"
+  see: [detector, finding, closest]
+- id: detector
+  term: detector
+  group: build
+  is: A function in insights.py that reads every built view and returns insights of one kind (untested, blind, docs,
+    designed, forgotten, homeless, twins, dangling, uneven, canon). A new cross-source check is a new detector.
+  code: "`det_<name>` in Tools/Build/froglet_atlas/insights.py (DETECTORS)"
+  see: [insight]

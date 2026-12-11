@@ -5,21 +5,21 @@
    "ability": "Erase / Lock-on",
    "does": "A narrow beam unpaints prisms. Sweep it onto a rival vessel to lock on: one creature leaves your school and chases that vessel until it dies, every bite taking petals.",
    "trigger": "Hold",
-   "scales": "Charge does not change this ability yet.",
+   "scales": "More Charge makes your hunters bite a locked rival, and take its petals, more often.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/ANGLER.md"
   },
   "Mass": {
    "ability": "Lure, Tame & Grow",
    "does": "Light the lure and stop: wild herbivores in reach turn to you, and one held in the light long enough joins your school. Plants in the light grow faster; let go to plant any seed an omni crystal left.",
    "trigger": "Hold",
-   "scales": "Mass does not change this ability yet.",
+   "scales": "More Mass lets you lead a bigger school and widens the lure's light.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/ANGLER.md"
   },
   "Space": {
    "ability": "Paint",
    "does": "A long beam paints prisms, which light up while half your school balls up ahead. Let go to throw that half at the newest painted prisms to eat them; the next throw sends the other half.",
    "trigger": "Hold, release to throw",
-   "scales": "Space does not change this ability yet.",
+   "scales": "More Space widens your paint brush.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/ANGLER.md"
   },
   "Time": {
@@ -84,7 +84,7 @@
    "ability": "Crystal Seeding",
    "does": "On a repeating timer the Dolphin drops a crystal somewhere in the open space of the cell - ammo for your next blast, but any pilot who reaches it first can take it.",
    "trigger": "Passive - on a timer",
-   "scales": "More Mass seeds crystals more often.",
+   "scales": "More Mass plants more crystals with each seeding, two at Mass 10 instead of one.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/DOLPHIN_CRYSTAL_SEEDING.md",
    "tint": {
     "rest": "omni",
@@ -104,7 +104,7 @@
    "ability": "Drift Charge",
    "does": "Hold to drift, sliding at the speed you entered with while your boost meter fills. Let go and the stored boost carries you off in a burst that fades back to cruise.",
    "trigger": "Hold, release to boost",
-   "scales": "More Time fills the boost meter faster while you drift, up to 2.5 times as fast at Time 10; it does not raise boost speed.",
+   "scales": "More Time fills the boost meter faster while you drift, up to 2.5 times as fast at Time 10, and seeds crystals more often; it does not raise boost speed.",
    "source": "Assets/Resources/ElementalAbilityMaps/Dolphin.asset"
   },
   "Omni": {
@@ -149,28 +149,28 @@
    "ability": "Dig In",
    "does": "Toggle to plant the Grizzly in place. You cannot move but can still aim, your trail stops, and energy refills faster. Rushing breaks you out.",
    "trigger": "Tap to toggle",
-   "scales": "More Charge refills energy faster while dug in.",
+   "scales": "More Charge makes a bomb you fire while dug in blast wider.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_DIG_IN.md"
   },
   "Mass": {
    "ability": "Weapon Systems",
    "does": "Cycles three weapons, and the triggers follow: bombs on each trigger, the plasma claw (one claw per trigger, sized by pressure, slashing down and across on release) or the sniper (LT scope with pressure zoom, RT fire). Every enemy prism the claw lights refills your energy.",
    "trigger": "Tap to cycle (Y or LB)",
-   "scales": "Mass does not change this ability right now.",
+   "scales": "More Mass gives back more energy for every enemy prism the claw lights.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md"
   },
   "Space": {
    "ability": "Trigger Bombs",
    "does": "In Explosives, LT and RT each own a bomb. Pull and release to fire it, sized by how hard you squeezed; pull again to freeze it; let go to set it off. Sit in your own blast and it throws you away from the bomb, so leave it behind you and blow it to be thrown forward.",
    "trigger": "Hold, release to fire",
-   "scales": "Space does not change the trigger bombs yet: its scaling and level-5 still sit on the charged cannon, which no longer has a button.",
+   "scales": "More Space throws your bombs harder, so they get further out before you freeze them, and widens your skimmer.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md"
   },
   "Time": {
    "ability": "Rush",
    "does": "Spend energy to lunge forward in a burst of speed that fades out over a second. You hold up to three rushes, refilled over time, and using one pulls you out of Dig In.",
    "trigger": "Tap",
-   "scales": "More Time makes each rush cost less energy.",
+   "scales": "More Time refills a spent rush faster and refills your energy faster while dug in.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_RUSH.md"
   }
  },
@@ -187,7 +187,7 @@
    "does": "Every so often a hive appears somewhere in the cell, marked by a turning hex frame. Fly into it and the Ratel's board becomes a hive puzzle that pays out prisms and charges.",
    "trigger": "Passive - fly into a hive",
    "source": "Assets/_Scripts/Controller/Vessel/Crew/HONEYGUIDE.md",
-   "scales": "More Mass makes new hives appear sooner."
+   "scales": "More Mass lays a bigger hive, its prisms up to 1.5 times the size at Mass 10, that opens from further away."
   },
   "Space": {
    "ability": "Peck",
@@ -201,7 +201,7 @@
    "does": "Touch a trail of a colour your battery holds with your nose along it and zip along it to its end. It spends that colour's charge, which the Ratel earns by making patterns.",
    "trigger": "Passive - nose along a trail",
    "source": "Assets/_Scripts/Controller/Vessel/Crew/HONEYGUIDE.md",
-   "scales": "The map names no Time scaling for the slip itself."
+   "scales": "More Time makes the slip faster and the next hive come sooner."
   },
   "Omni": {
    "ability": "Sparrow Vessel Ward + Omni",
@@ -251,7 +251,7 @@
    "ability": "Sting",
    "does": "Graze a rival vessel or creature to plant a bomb without them knowing; each costs the energy your skimming gathers. Every bomb shares one fuse and a new plant resets it, so they all go off together, and none can be scraped off.",
    "trigger": "Passive - skim to arm, graze to plant",
-   "scales": "More Charge makes the shared fuse run longer when a plant resets it: 20 s at rest, 30 s at Charge 10.",
+   "scales": "More Charge makes every bomb bloom bigger, so one sting catches more of a pack.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/MANTA_STING_KABLOOM.md"
   },
   "Mass": {
@@ -272,7 +272,7 @@
    "ability": "Yawstery",
    "does": "Hard, flat turns on the turn pair, one side per direction. Your trail is a plain trail; Time makes the Manta faster, cruising and soaring.",
    "trigger": "Hold, one side per direction",
-   "scales": "More Time raises your cruise speed and your soaring speed.",
+   "scales": "More Time raises your cruise and soaring speed and makes the shared bomb fuse run longer.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/MANTA_STING_KABLOOM.md"
   },
   "Omni": {
@@ -323,7 +323,7 @@
    "ability": "Flown Missiles",
    "does": "Each gunner launches missiles from its own magazine and steers them by hand; a missile collects crystals it flies through. An omni crystal gives every gunner one more missile.",
    "trigger": "Gunner seats - tap to launch, then steer",
-   "scales": "More Charge makes the missiles fly faster and turn sharper.",
+   "scales": "More Charge widens the missile and bomb blasts.",
    "source": "Assets/_Scripts/Controller/Vessel/Crew/ORCA_CREW.md"
   },
   "Mass": {
@@ -337,14 +337,14 @@
    "ability": "Burst",
    "does": "A missile bursts on contact, after five seconds, or when its gunner taps again, wrecking rival prisms nearby and taking petals from rival hulls; the bomb gunner's bomb bursts the same way.",
    "trigger": "On contact, on its fuse, or tap again",
-   "scales": "More Space widens the missile and bomb blasts and the hull's skim reach.",
+   "scales": "More Space widens the hull's skim reach.",
    "source": "Assets/_Scripts/Controller/Vessel/Crew/ORCA_CREW.md"
   },
   "Time": {
    "ability": "Boost Tank",
    "does": "The helm boosts while the tank lasts, and the tank refills on its own.",
    "trigger": "Helm seat - hold",
-   "scales": "More Time refills the tank faster and makes the boost faster.",
+   "scales": "More Time refills the tank faster, makes the boost faster, and makes the missiles fly faster and turn sharper.",
    "source": "Assets/_Scripts/Controller/Vessel/Crew/ORCA_CREW.md"
   },
   "Omni": {
@@ -389,14 +389,14 @@
    "ability": "Shove",
    "does": "Every hard dash throws a broad flat plate along your path that shreds prisms, kills creatures and debuffs any rival pilot it engulfs, flinging everything the way you dashed. It recovers in a few seconds.",
    "trigger": "Passive - rides your dash",
-   "scales": "More Charge recharges the shove faster: 4.25 s at rest, 2.125 s at Charge 10.",
+   "scales": "More Charge widens the shove's plate, half again as wide at Charge 10.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SCARAB.md"
   },
   "Mass": {
    "ability": "Switch",
    "does": "Place a curved ring around an elemental crystal on your path. Its panel deflects balls; any ball, friend or foe, that threads it pays you energy toward your next ball and breaks the switch into a dais of prisms.",
    "trigger": "Tap near a crystal",
-   "scales": "More Mass widens the switch's ring, an easier mouth for a ball to thread.",
+   "scales": "More Mass raises a bigger dais when a ball threads your switch; the ring's mouth keeps its size.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SCARAB.md"
   },
   "Space": {
@@ -410,7 +410,7 @@
    "ability": "Throttle",
    "does": "Thrust along your nose: the deeper you press, the harder you keep accelerating. Letting go is your only brake.",
    "trigger": "Hold, deeper pushes harder",
-   "scales": "More Time raises the throttle's top speed.",
+   "scales": "More Time raises the throttle's top speed and recharges the shove faster: 4.25 s at rest, 2.125 s at Time 10.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SCARAB.md"
   },
   "Omni": {
@@ -425,7 +425,7 @@
    "ability": "Scope",
    "does": "Raise a magnified eyepiece beside your flight view - the ship keeps flying as normal - with the zoom following how far you pull. While it is up, your cloak trigger fires the Sniper Shot instead.",
    "trigger": "Hold, pull deeper to zoom",
-   "scales": "More Charge shortens the sniper's recovery between shots.",
+   "scales": "More Charge makes each sniper round knock more petals out of every rival it crosses.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SERPENT_SNIPER_SCOPE.md"
   },
   "Mass": {
@@ -446,7 +446,7 @@
    "ability": "Solid Fuel Pellets",
    "does": "Each press burns one of four fuel pellets for a burst of speed; press again while one burns and the boosts stack. The tank never refills on a clock - your Seed Wall eating your own trail earns pellets back.",
    "trigger": "Tap, tap again to stack",
-   "scales": "More Time makes each pellet burn longer, not faster.",
+   "scales": "More Time makes each pellet burn longer and shortens the sniper's recovery between shots.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SERPENT_FUEL_PELLETS.md"
   },
   "Omni": {
@@ -458,10 +458,10 @@
  },
  "Shrike": {
   "Charge": {
-   "ability": "Targeting Array",
-   "does": "Paint a target - a rival first, then a creature, a plant or nearby mass - and every nest plant with a ready missile launches it. Missiles home while you paint and burst on contact, a petal hit on any rival caught.",
-   "trigger": "Select mode, then hold fire to paint",
-   "scales": "More Charge does not change the missiles; it widens your Void Lance's beam.",
+   "ability": "Void Lance",
+   "does": "Fire a long hitscan beam that breaks every block it passes, any domain, except super-shielded mass and the nest you sit in. A rival hull on the line takes a scored petal hit.",
+   "trigger": "Select mode, then hold fire",
+   "scales": "More Charge widens your Void Lance's beam.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SHRIKE.md"
   },
   "Mass": {
@@ -472,10 +472,10 @@
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SHRIKE.md"
   },
   "Space": {
-   "ability": "Void Lance",
-   "does": "Fire a long hitscan beam that breaks every block it passes, any domain, except super-shielded mass and the nest you sit in. A rival hull on the line takes a scored petal hit.",
-   "trigger": "Select mode, then hold fire",
-   "scales": "More Space does not change the lance; it widens the Targeting Array's lock cone.",
+   "ability": "Targeting Array",
+   "does": "Paint a target - a rival first, then a creature, a plant or nearby mass - and every nest plant with a ready missile launches it. Missiles home while you paint and burst on contact, a petal hit on any rival caught.",
+   "trigger": "Select mode, then hold fire to paint",
+   "scales": "More Space widens your Targeting Array's lock cone.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SHRIKE.md"
   },
   "Time": {
@@ -552,7 +552,7 @@
    "ability": "Boost Ring",
    "does": "Drops a ring of danger prisms ahead of you to fly through the middle of. Grazing it boosts you, but it slams any vessel that hits it, yours included. Twenty-second cooldown.",
    "trigger": "Tap",
-   "scales": "More Mass shortens the cooldown between rings.",
+   "scales": "More Mass lays more danger prisms in each ring, 8 at rest and 12 at Mass 10.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SQUIRREL_TUBE.md"
   },
   "Space": {
@@ -566,7 +566,7 @@
    "ability": "Skimming",
    "does": "Every prism you skim past gives you boost energy, and that energy is your speed. Keep threading close to mass to stay fast.",
    "trigger": "Passive - skim prisms",
-   "scales": "More Time gives more boost energy for each prism you skim.",
+   "scales": "More Time gives more boost energy for each prism you skim, and shortens the cooldown between Boost Rings.",
    "source": "Docs/ElementalAbilitySystem/FLEET_MAPS.md"
   },
   "Omni": {
@@ -608,11 +608,11 @@
  },
  "Stoat": {
   "Charge": {
-   "ability": "Ripple",
-   "does": "Whenever one of your swing holes collapses, it throws a space-time ripple that strips a petal of every element from each rival it sweeps over and kills creatures. More Charge also lets you lay holes faster. It never touches prisms, you or teammates.",
-   "trigger": "Passive - when your hole collapses",
-   "scales": "More Charge makes the ripple reach further.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md"
+   "ability": "Neck Bite",
+   "does": "A ring marks the creature or rival nearest the middle of your screen; press to lunge at it, laying your ribbon, and bite. A creature dies and leaves its heart; a rival loses one petal of every element it holds, never killed, moved or slowed.",
+   "trigger": "Press",
+   "scales": "More Charge lets the bite reach further (x2 at Charge 10) and lets you lay holes faster in a swing.",
+   "source": "Assets/Resources/ElementalAbilityMaps/Stoat.asset (Neck Bite, Yash 2026-12-10)"
   },
   "Mass": {
    "ability": "Heavy Hole",
@@ -683,7 +683,7 @@
    "ability": "Wrecking Ball",
    "does": "Your chained ball smashes rival prisms and bounces off your own. Swung to smash speed it turns red and blows up every prism it hits, yours too. Ball or chain striking a rival steals their petals.",
    "trigger": "Always on",
-   "scales": "More Charge lowers the speed at which the ball turns red: at Charge 10 it smashes at 0.6 of the resting smash speed.",
+   "scales": "More Charge lowers the speed at which the ball turns red (0.6 of the resting smash speed at Charge 10) and raises the biggest explosion your banked energy can buy.",
    "source": "Assets/_SO_Assets/VesselActions/Thresher/ThresherConfig.asset"
   },
   "Mass": {
@@ -697,7 +697,7 @@
    "ability": "Winch",
    "does": "Stiffen the chain: let go and it is a slack bungee, pull and it goes rigid, reeling the ball in and cracking it up to speed. The chain slices rival prisms and shields yours, banking energy for the ball's next explosion.",
    "trigger": "Hold, pull deeper to tighten",
-   "scales": "More Space raises the biggest explosion your banked energy can buy.",
+   "scales": "More Space lets the slack chain carry the ball further out.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/THRESHER.md"
   },
   "Time": {
@@ -752,32 +752,32 @@
  },
  "Urchin": {
   "Charge": {
-   "ability": "Chain Spikes",
-   "does": "Tap for an aimed shotgun of spikes, or hold and release for a burst in every direction. Each spike steals the prism it hits and sprays new spikes from it, chaining through enemy territory.",
-   "trigger": "Tap, or hold and release",
-   "scales": "More Charge makes each spike fly further and the chain run deeper.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/URCHIN_CHAIN_SPIKES.md"
+   "ability": "Burst",
+   "does": "Hold Y and release for a burst of spikes in every direction; a quick tap throws the smallest one. Each spike steals the prism it hits and sprays new spikes from it, one fewer each generation, chaining through enemy territory.",
+   "trigger": "Y: tap, or hold and release",
+   "scales": "More Charge throws more spikes in the burst and every chain, and runs the chain deeper.",
+   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/URCHIN_REWORK.md"
   },
   "Mass": {
-   "ability": "Trail Rider",
-   "does": "Fly into a trail to latch on and ride it. Your own trail grows as you pass, an enemy's is stolen, and riding refills ammo. Ride off the end to launch at grind speed.",
-   "trigger": "Passive - fly into a trail",
+   "ability": "Make Trail",
+   "does": "Press B to lay a straight stretch of your own single-track trail ahead of you, a rail to ride where the map has none. Your own prisms grow wider and taller as you ride them; an enemy's are stolen. Twenty-second cooldown.",
+   "trigger": "B",
    "scales": "More Mass makes your own prisms grow more each time you ride over them.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/URCHIN_TRAIL_RIDER.md"
+   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/URCHIN_REWORK.md"
   },
   "Space": {
-   "ability": "Track Projector",
-   "does": "Lays a straight stretch of your own trail out ahead of you - a rail to ride where the map has none. Anyone can steal it from you. Twenty-second cooldown.",
-   "trigger": "Tap",
-   "scales": "More Space makes the projected track longer.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/URCHIN_TRACK_PROJECTOR.md"
+   "ability": "Snipe",
+   "does": "Only while riding a trail. Your scope lights the prism the shot will hit. Tap X for one long-range spike; hold and release to charge it so it sprays a chain of spikes where it lands.",
+   "trigger": "X while riding: tap, or hold and release",
+   "scales": "More Space makes every spike fly further: Snipe, Burst and their chains.",
+   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/URCHIN_REWORK.md"
   },
   "Time": {
-   "ability": "Slip",
-   "does": "Let go of the trail you are riding and phase out for a moment, so you can fly clear of the mass you were in without latching back on.",
-   "trigger": "Tap while riding",
-   "scales": "More Time makes the phase-out last longer.",
-   "source": "Assets/Resources/ElementalAbilityMaps/Urchin.asset"
+   "ability": "Roll",
+   "does": "Fly into a trail to latch on and ride it; the stick rolls you round the rail and points you along it. Ride off the end to launch at grind speed. Press A on a rail to let go and phase out, so you fly clear without latching back on.",
+   "trigger": "A while riding; fly into a trail to latch",
+   "scales": "More Time makes the phase-out last longer and the ride faster.",
+   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/URCHIN_REWORK.md"
   }
  },
  "Wrasse": {

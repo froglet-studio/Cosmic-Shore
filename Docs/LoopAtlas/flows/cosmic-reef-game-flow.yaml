@@ -1,0 +1,41 @@
+# Flow chart: Cosmic Reef game flow. Edit on the atlas (flows.html#cosmic-reef-game-flow) or here.
+# Fields: Docs/LoopAtlas/FLOWS.md. One section, node or edge per line.
+schema: 1
+id: "cosmic-reef-game-flow"
+name: "Cosmic Reef game flow"
+section: "planning"
+origin: {"tool": "figjam", "key": "ifYAcqSSdTy4btM3UuTkdI", "url": "https://www.figma.com/board/ifYAcqSSdTy4btM3UuTkdI", "authored": ["2023-01-31", "2023-01-31"], "imported": "2026-12-11", "note": "Recreated from the FigJam board. The atlas copy is the one to edit; FigJam is retired for it."}
+status: {"age": "Authored 2023-01-31, when the game was Cosmic Reef.", "standing": "Historical. Capture the Biome, trading and mods are not in the game.", "use": "History; the session-length idea lives on in the loop tiers."}
+sections:
+nodes:
+- {"id": "1:155", "s": "ELLIPSE", "t": "login", "x": -568.0, "y": -608.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "1:158", "s": "ELLIPSE", "t": "Shop", "x": -688.0, "y": -320.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "1:217", "s": "ELLIPSE", "t": "Hanger\nchange default ship", "x": -928.0, "y": -320.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "1:248", "s": "ELLIPSE", "t": "Choose Game Mode", "x": -448.0, "y": -320.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "1:265", "s": "ELLIPSE", "t": "Mods", "x": -928.0, "y": -96.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "1:282", "s": "ELLIPSE", "t": "Minigame/tutorials", "x": -784.0, "y": 144.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "1:299", "s": "ELLIPSE", "t": "Capture the Biome", "x": -352.0, "y": 144.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "1:316", "s": "ELLIPSE", "t": "Seasonal", "x": -568.0, "y": 144.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "1:354", "s": "ELLIPSE", "t": "Earn rewards", "x": -568.0, "y": 352.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "1:603", "s": "ELLIPSE", "t": "social\nchat", "x": -208.0, "y": -320.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "1:666", "s": "ELLIPSE", "t": "Trading", "x": -208.0, "y": -96.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+edges:
+- {"id": "1:568", "a": "1:155", "b": "1:158"}
+- {"id": "1:582", "a": "1:155", "b": "1:248"}
+- {"id": "1:596", "a": "1:155", "b": "1:217"}
+- {"id": "1:613", "a": "1:155", "b": "1:603"}
+- {"id": "1:659", "a": "1:603", "b": "1:666"}
+- {"id": "1:704", "a": "1:666", "b": "1:158"}
+- {"id": "1:725", "a": "1:158", "b": "1:265"}
+- {"id": "1:739", "a": "1:248", "b": "1:316"}
+- {"id": "1:753", "a": "1:248", "b": "1:299"}
+- {"id": "1:767", "a": "1:158", "b": "1:316"}
+- {"id": "1:781", "a": "1:217", "b": "1:265"}
+- {"id": "1:795", "a": "1:217", "b": "1:282"}
+- {"id": "1:809", "a": "1:282", "b": "1:354"}
+- {"id": "1:823", "a": "1:316", "b": "1:354"}
+- {"id": "1:837", "a": "1:299", "b": "1:354"}
+- {"id": "1:851", "a": "1:354", "b": "1:666"}
+- {"id": "1:865", "a": "1:354", "b": "1:158"}
+- {"id": "1:932", "a": "1:158", "b": "1:217"}
+- {"id": "1:960", "a": "1:265", "b": "1:248"}

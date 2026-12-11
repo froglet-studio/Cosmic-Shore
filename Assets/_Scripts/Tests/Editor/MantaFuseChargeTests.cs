@@ -1,3 +1,4 @@
+using CosmicShore.Data;
 using CosmicShore.Gameplay;
 using NUnit.Framework;
 using UnityEditor;
@@ -6,9 +7,11 @@ using UnityEngine;
 namespace CosmicShore.Tests
 {
     /// <summary>
-    /// The Manta's CHARGE row is the shared fuse (Garrett, 2026-11-10): a plant resets the fuse to
-    /// <c>fuseSeconds</c> times <c>fuseScale</c> at the planter's Charge. It used to be the petals a bloom knocks out
-    /// of a rival, and a petal is a whole unit, too coarse a dial to tune.
+    /// The Manta's shared fuse (Garrett, 2026-11-10): a plant resets the fuse to <c>fuseSeconds</c> times
+    /// <c>fuseScale</c> at the planter's level. Charge owned it until 2026-12-11; a duration is Time's verb (Canon
+    /// finding:tempo-leaks), so the same curve now reads TIME and Charge sizes every bloom (<c>blastScale</c>). The
+    /// level-named tests below kept their Charge names for history; the curve they lock is element-blind. Before
+    /// 2026-11-10 Charge was the petals a bloom knocks out of a rival, and a petal is a whole unit, too coarse a dial.
     ///
     /// <para>Locks what a generator re-run or a hand edit could silently move: the curve's load-bearing values, that it
     /// is continuous in Charge, how a mode's override composes with it, and the two shipped assets (the fuse curve on
@@ -111,6 +114,33 @@ namespace CosmicShore.Tests
                 "Charge moved from the bloom's petals to the fuse (2026-11-10): the bite must not scale with it");
             Assert.AreEqual(1f, VesselElementalDebuffByExplosionEffectSO.ChargeScale(atFullCharge.floatValue, 10),
                 1e-6f, "a Charge 10 Manta's bloom bites exactly as hard as a Charge 0 one");
+        }
+
+        [Test]
+        public void TheShippedFuseReadsTime_AndTheShippedBloomSizeReadsCharge()
+        {
+            var shipped = AssetDatabase.LoadAssetAtPath<MantaStingConfigSO>(StingConfigPath);
+            Assert.IsNotNull(shipped, $"{StingConfigPath} is missing - author_manta_kit_assets.py writes it");
+            var so = new SerializedObject(shipped);
+            var fuseElement = so.FindProperty("fuseScale.element");
+            var blastElement = so.FindProperty("blastScale.element");
+            Assert.IsNotNull(fuseElement, "MantaStingConfigSO.fuseScale was renamed");
+            Assert.IsNotNull(blastElement, "MantaStingConfigSO.blastScale was renamed");
+            Assert.AreEqual((int)Element.Time, fuseElement.intValue, "the fuse is a duration: Time's (finding:tempo-leaks)");
+            Assert.AreEqual((int)Element.Charge, blastElement.intValue, "the bloom's size is the strike: Charge's");
+        }
+
+        [Test]
+        public void TheBloomIsItsAuthoredSizeAtRest_AndHalfAgainAtChargeTen()
+        {
+            Assert.AreEqual(1f, _config.BlastMultiplierAtLevel(Rest), 1e-4f, "Charge 0");
+            Assert.AreEqual(1.25f, _config.BlastMultiplierAtLevel(0.5f), 1e-4f, "Charge 5");
+            Assert.AreEqual(1.5f, _config.BlastMultiplierAtLevel(Full), 1e-4f, "Charge 10");
+            Assert.AreEqual(1f, _config.BlastMultiplierFor(null), 1e-4f, "no vessel to read: x1");
+
+            var shipped = AssetDatabase.LoadAssetAtPath<MantaStingConfigSO>(StingConfigPath);
+            Assert.AreEqual(1f, shipped.BlastMultiplierAtLevel(Rest), 1e-4f, "shipped, Charge 0");
+            Assert.AreEqual(1.5f, shipped.BlastMultiplierAtLevel(Full), 1e-4f, "shipped, Charge 10");
         }
     }
 }

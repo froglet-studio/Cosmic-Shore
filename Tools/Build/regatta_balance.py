@@ -52,6 +52,9 @@ MEASUREMENTS = os.path.join(ROOT, "Tools", "Build", "regatta_course_measurements
 K = math.pi / 180.0
 LERP_AMOUNT = 1.5            # VesselTransformer.LERP_AMOUNT - the fleet's speed lag
 LAPS = 3
+# The Stoat is priced although it has been off the card since 2026-11-17 (Garrett: JUDGE_ONLY_HULLS), so the spread gate
+# catches a Stoat retune that Regatta could not absorb (#2709, 2026-12-10: #2707's slower Stoat read 7.93x at I1; Yash's
+# #2710 gave the speed back through Time, 5.86x). Docs/AI_SYSTEM/REGATTA_BALANCE_PLAN.md, "The Stoat in the model".
 HULLS = ["Manta", "Dolphin", "Rhino", "Urchin", "Squirrel", "Serpent", "Sparrow", "Scarab", "Stoat"]
 TUNABLE = ["Manta", "Dolphin", "Serpent", "Sparrow", "Scarab", "Stoat"]   # Time reaches their speed
 MIN_LEVEL, MAX_LEVEL = -5, 10                                    # the resource system's band

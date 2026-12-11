@@ -23,10 +23,12 @@ LINT_GLOBS = [
     "Docs/LoopAtlas/*.md",
     "Docs/LoopAtlas/page/*.html",
     "Docs/LoopAtlas/model/rework.yaml",
+    "Docs/LoopAtlas/model/tour.yaml",
     "Tools/Build/froglet_atlas/*.py",
     "Tools/Build/froglet_atlas/views/*.py",
     "Tools/Build/loop_atlas.py",
     "Tools/Build/vessel_rework.py",
+    "Docs/Onboarding/*.md",
     ".claude/skills/loop-atlas/SKILL.md",
     ".claude/skills/froglet-atlas/SKILL.md",
 ]
