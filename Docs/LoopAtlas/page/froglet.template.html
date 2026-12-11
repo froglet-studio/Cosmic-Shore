@@ -271,6 +271,7 @@ ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2p
 #loopbar .ticks span{position:absolute;transform:translateX(-50%);font-size:9px;font-weight:500;color:var(--soft);white-space:nowrap}
 #loopbar .kv{flex:none;display:flex;align-items:center;gap:3px;color:var(--soft);text-transform:uppercase;font-size:10px;letter-spacing:.06em}
 #loopbar .kv select{background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font:600 12px "Chakra Petch",sans-serif;text-transform:none;letter-spacing:0}
+#stage.loops:not(.keyon) #legend{display:none}#loopbar .kb[aria-pressed=true]{background:var(--surf2)}
 #stage.loops #crumbs{bottom:68px}#stage.loops #hint{bottom:100px}#stage.loops #toast{bottom:100px}
 #looppane{position:absolute;left:0;right:0;top:0;bottom:58px;z-index:2;overflow:auto;background:var(--bg);padding:14px 18px 24px}
 #looppane .lede{color:var(--soft);max-width:72ch;margin:0 0 10px}
@@ -1416,7 +1417,7 @@ function layoutSteps(p, out) {
   else { card.x = 0; card.y = 0; card.r = 0.7; }
   const kids = [card].concat(core ? [core] : [], ring);
   kids.forEach((k, i) => { k.i = i; });
-  p.form = 'steps'; p.card = card; p.ring = ring; p.core = core;
+  p.form = 'steps'; p.card = card; p.stepRing = ring; p.core = core;
   return kids;
 }
 function cardKids(p) {
@@ -1432,7 +1433,7 @@ function drawSteps(p, X, Y, R) {
   // lines from each step to the loops that happen in it
   if (R > 120) {
     g.globalAlpha = 0.28 * dim; g.strokeStyle = CSS.soft; g.lineWidth = 1;
-    for (const k of p.ring || []) { const kl = loopOf(k); if (!kl || kl.at == null || kl.at >= m) continue;
+    for (const k of p.stepRing || []) { const kl = loopOf(k); if (!kl || kl.at == null || kl.at >= m) continue;
       const a = ang(kl.at), sx = X + Math.cos(a) * R, sy = Y + Math.sin(a) * R, cx = X + k.x * R, cy = Y + k.y * R, kr = k.r * R, d = Math.hypot(sx - cx, sy - cy) || 1;
       if (d <= kr) continue; g.beginPath(); g.moveTo(sx, sy); g.lineTo(cx + (sx - cx) / d * kr, cy + (sy - cy) / d * kr); g.stroke(); }
   }
@@ -1538,17 +1539,19 @@ function loopChrome() {
   const on = S.view === 'loops' && !!loopRoot();
   bar.hidden = !on; stage.classList.toggle('loops', on); if (!on) { $('#looppane').hidden = true; return; }
   const sel = S.sel && S.sel.kind === 'node' && S.sel.vid === 'loops' ? rec('loops', S.sel.id) : null, sl = sel && sel.loop, sm = (sel && sel.m) || {};
-  const key = [LB.pane, S.drv || '', kitVessel(), S.sel && S.sel.id].join('|'); if (key === LB.key) return; LB.key = key;
+  stage.classList.toggle('keyon', !!LB.keyOn);
+  const key = [LB.pane, S.drv || '', kitVessel(), S.sel && S.sel.id, LB.keyOn].join('|'); if (key === LB.key) return; LB.key = key;
   const lr = loopRoot(), tiers = lr.tiers || [];
   const lit = sl ? sl.tier : null;
   const bars = tiers.map((t, i) => `<button class="tb${t.i === lit ? ' on' : ''}" data-tier="${t.i}" title="${esc(t.term + ': ' + t.is)}" style="left:${lbX(t.t[0])}%;width:${Math.max(2, lbX(t.t[1]) - lbX(t.t[0]))}%;top:${(i % 2) * 15}px"><span>${esc(t.term)}</span></button>`).join('');
   const me = sm.tmin != null ? `<i class="me" style="left:${lbX(sm.tmin)}%;width:${Math.max(0.8, lbX(sm.tmax) - lbX(sm.tmin))}%"></i>` : '';
   const ticks = LB_TICKS.map(([s, l]) => `<span style="left:${lbX(s)}%">${l}</span>`).join('');
-  const tabs = [['map', 'Map'], ['clock', 'Timescales'], ['drivers', 'Drivers'], ['holes', 'Holes']].map(([id, l]) => `<button data-pane="${id}" aria-pressed="${LB.pane === id}">${l}</button>`).join('');
+  const tabs = [['map', 'Map'], ['clock', 'Timescales'], ['drivers', 'Drivers'], ['holes', 'Holes'], ['board', 'Board']].map(([id, l]) => `<button data-pane="${id}" aria-pressed="${LB.pane === id}">${l}</button>`).join('');
   const vs = lr.vessels || [], kv = kitVessel();
   const drv = S.drv ? `<button class="drv" data-drv="" title="Show every loop again">${esc(((lr.drivers || []).find(d => d.id === S.drv) || {}).name || S.drv)} ✕</button>` : '';
-  bar.innerHTML = `<div class="seg">${tabs}</div>${drv}<div class="clock" title="The loop's time for one pass, on the tiers' clock">${bars}${me}<div class="ticks">${ticks}</div></div>
+  bar.innerHTML = `<div class="seg">${tabs}</div><button class="kb" aria-pressed="${!!LB.keyOn}" title="What the shapes and marks mean">Key</button>${drv}<div class="clock" title="The loop's time for one pass, on the tiers' clock">${bars}${me}<div class="ticks">${ticks}</div></div>
     <label class="kv">Kit <button data-kv="-1" aria-label="Previous vessel">‹</button><select aria-label="Vessel shown in every kit">${vs.map(([v, l]) => `<option value="${esc(v)}"${v === kv ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select><button data-kv="1" aria-label="Next vessel">›</button></label>`;
+  bar.querySelector('.kb').onclick = () => { LB.keyOn = !LB.keyOn; LB.key = ''; loopChrome(); };
   bar.querySelectorAll('[data-pane]').forEach(b => b.onclick = () => { LB.pane = b.dataset.pane; LB.key = ''; loopChrome(); });
   bar.querySelectorAll('[data-tier]').forEach(b => b.onclick = () => { LB.pane = 'clock'; LB.key = ''; loopChrome(); const h = $('#looppane [data-th="' + b.dataset.tier + '"]'); if (h) h.scrollIntoView({block: 'start'}); });
   bar.querySelectorAll('[data-drv]').forEach(b => b.onclick = () => { S.drv = b.dataset.drv || null; dirty = true; LB.key = ''; loopChrome(); });
@@ -1597,8 +1600,28 @@ function paneRender() {
         h += `<div class="hrow"><button class="ln" data-go="${esc(lid)}">${esc(lr2.n)}</button><div><p>${esc(r.d || r.n)}</p>${fill && fill !== '—' ? `<p class="fill"><b>Proposed:</b> ${esc(fill)}</p>` : ''}</div></div>`; }
     }
   }
+  else if (LB.pane === 'board') {
+    const V = A.views.loops, recs = Object.entries(V.recs), loops = all, ideas = !!A.views.ideas;
+    const stageOf = r => r.ly === 'x' ? 'proposed' : r.ly === 'plan' ? 'planned' : null;
+    const sec = (t, lede, rows) => rows.length ? `<div class="th"><b>${esc(t)}</b> <span>${rows.length}</span> <em>${esc(lede)}</em></div>${rows.join('')}` : '';
+    const row = (title, d, on, go) => `<div class="hrow"><div>${go}</div><div><p><b>${esc(title)}</b>${d ? ' ' + esc(d) : ''}</p>${on && on.length ? `<div class="chips">${on.map(id => V.recs[id] ? name(id, V.recs[id]) : '').join('')}</div>` : ''}</div></div>`;
+    const ideaBtn = id => ideas ? `<button class="ln" data-idea="${esc(id)}" title="Open in the Ideas view">${esc(id.replace(/^I:/, ''))} in Ideas ↗</button>` : '';
+    const builds = recs.filter(([, r]) => r.k === 'build').map(([id, r]) => row(r.n.replace(/^Build: /, ''), ((r.f || []).find(f => f[0] === 'Branch') || [])[1] ? 'on ' + r.f.find(f => f[0] === 'Branch')[1] : '', [], V.recs[r.p] ? name(r.p, V.recs[r.p]) : ''));
+    const bd = lr.board || [], by = s => bd.filter(x => x.s === s).map(x => row(x.n, x.d, x.on, ideaBtn(x.id)));
+    const changes = loops.filter(([, r]) => !r.ly && (r.f || []).some(f => f[0] === 'Proposed')).map(([id, r]) => row(r.n, (r.f.find(f => f[0] === 'Proposed') || [])[1], [], name(id, r)));
+    const newLoops = loops.filter(([, r]) => stageOf(r) === 'proposed').map(([id, r]) => row(r.n, r.d, [], name(id, r)));
+    const planned = loops.filter(([, r]) => stageOf(r) === 'planned').map(([id, r]) => row(r.n, r.d, [], name(id, r)));
+    h = `<p class="lede">Where every idea about the loops stands. Ideas start as proposals, get planned, then built; building one opens a build order that a session takes into the game. Deciding happens on each card (Propose, Plan, Initiate) and in the Ideas view.</p>` +
+      sec('Building', 'build orders and proposals being built', builds.concat(by('building'))) +
+      sec('Planned', 'loops planned, not built', planned) +
+      sec('Proposed: new loops', 'loops proposed for the game', newLoops) +
+      sec('Proposed: changes to loops', 'what each loop would change', changes) +
+      sec('Proposals', 'the studio-wide proposals', by('proposed')) +
+      sec('In the game', 'proposals already current', by('current'));
+  }
   el.innerHTML = h + `<p class="muted foot">Kits in these panes and on the map show the ${esc(kvName)}.</p>`;
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goLoop(b.dataset.go));
+  el.querySelectorAll('[data-idea]').forEach(b => b.onclick = () => { LB.pane = 'map'; LB.key = ''; loopChrome(); openIn('ideas', b.dataset.idea); });
   el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { S.drv = S.drv === b.dataset.d && !b.dataset.t ? null : b.dataset.d; dirty = true; LB.key = ''; loopChrome(); });
 }
 // web: things that link to anything (lore, systems). Start from the pack, then let links pull linked siblings
@@ -2516,7 +2539,8 @@ function legend() {
   const ed = Object.keys(rels).filter(r => EDGE[r]).map(r => { const e = EDGE[r]; const c = e.c === 'combo' ? 'url(#lgc)' : e.c; return `<span class="k"><svg width="22" height="10"><defs><linearGradient id="lgc"><stop offset="0" stop-color="${CSS['c-blue']}"/><stop offset="1" stop-color="${CSS['c-fire']}"/></linearGradient></defs><line x1="1" y1="5" x2="${e.arrow ? 16 : 21}" y2="5" stroke="${c}" stroke-width="2" ${e.dash ? 'stroke-dasharray="2 3"' : ''}/>${e.arrow ? `<path d="M15 1L21 5L15 9Z" fill="${e.c}"/>` : ''}</svg>${esc(rels[r] || e.word)}</span>`; }).join('');
   const forms = `<span class="k">◌ orbit: one pass goes round the ring, pulses show the flow</span><span class="k"><svg width="22" height="10"><defs><linearGradient id="lgk"><stop offset="0" stop-color="${CSS['c-violet']}"/><stop offset="1" stop-color="${CSS['c-blue']}"/></linearGradient></defs><line x1="1" y1="5" x2="21" y2="5" stroke="url(#lgk)" stroke-width="2"/></svg>a vessel's combo, verb to verb in element colours</span>`;
   let open = true; try { open = localStorage.getItem('fa.key') !== '0'; } catch (x) {}
-  el.innerHTML = `<b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span>` +
+  const loopKey = S.view === 'loops' ? `<div class="lg"><span class="k">◆ 1, 2, 3: the steps of one pass, round the rim</span><span class="k">×4: passes per step of the loop around it</span><span class="k"><i style="background:#e8452c;border-radius:1px;transform:rotate(45deg)"></i>open holes</span><span class="k">the card on top: the loop's code, links and holes</span></div>` : '';
+  el.innerHTML = `<b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span>` + loopKey +
     `<div style="margin-top:4px">${kk}</div><details id="keymore"${open ? ' open' : ''}><summary>Key: shapes, layers, edges</summary><div class="lg">${lay}${halo ? ' · ' + halo : ''}</div><div class="lg">${marks}</div>` +
     (ed ? `<div class="lg">${ed}</div>` : '') + `<div class="lg">${forms}<span class="k">dashed = proposed · +N = links leaving the circle</span></div></details>`;
   const km = $('#keymore'); if (km) km.ontoggle = () => { try { localStorage.setItem('fa.key', km.open ? '1' : '0'); } catch (x) {} };

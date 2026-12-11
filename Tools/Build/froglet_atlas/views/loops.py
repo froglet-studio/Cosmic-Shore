@@ -206,6 +206,11 @@ def build(ctx):
     root = v.records["L:era"]
     root.setdefault("loop", {})["tiers"] = [{"i": t["id"], "term": t["term"], "t": t["span"], "is": t.get("is", ""),
                                              "ask": t.get("ask", "")} for t in M["tiers"]]
+    # the classic Board, for the bar's Board pane: every proposal and where it stands, and the loops it touches
+    root["loop"]["board"] = [{k: val for k, val in {"id": f"I:{pr['id']}", "n": f"{pr['id']} {pr.get('title', '')}".strip(),
+                                                    "d": pr.get("what", ""), "s": pr.get("stage") or "proposed",
+                                                    "on": [f"L:{t}" for t in pr.get("touches", []) if f"L:{t}" in v.records]}.items()
+                              if val not in (None, "", [])} for pr in M.get("proposals", [])]
     root["loop"]["vessels"] = [[V, M["fleet"][V].get("label", V)] for V in M["fleetOrder"]]
     root["loop"]["vessel"] = M.get("defaultVessel") or M["fleetOrder"][0]
     root["loop"]["drivers"] = [{"id": d["id"], "name": d["name"], "is": d.get("is", "")} for d in M["drivers"]] \
