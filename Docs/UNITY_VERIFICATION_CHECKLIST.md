@@ -31064,6 +31064,16 @@ EditMode tests, any render, the profiler.
 - [ ] Browser Toybox or any build without Entities Graphics: star-shield drops shed debris (the fold is entity-path only) and nothing is drawn wrong.
 - [ ] Profiler, Quasicrystal Lab with the field on: compare a frame that drops shields with `foldDrops` on and off (frame time, GC Alloc, entity count). Expected: no debris entity on a fold, and no closure allocated by a colour transition that has no callback; note what a drop and an engage still allocate. If the cost allows, raise `maxChangesPerSecond` above 12 and note the value that holds frame time.
 
+## Manta: the fuse moves to Time, Charge sizes the bloom (2026-12-11, claude/canon-manta-charge)
+
+Canon `finding:tempo-leaks`. `MantaStingConfig.asset` `fuseScale` now reads Time (same 20 s -> 30 s); new `blastScale`
+(Charge, x1 -> x1.5) multiplies every bloom a bomb makes, snapshotted per bomb at plant. Not run in Unity; refcompile only.
+- [ ] Test Runner: `MantaFuseChargeTests` all pass (two new: the shipped elements, the bloom curve).
+- [ ] Freestyle Manta, Charge 0 then Charge 10 (debug levels): plant on a rival and let the fuse run out. The Charge 10 bloom is visibly half again as wide (70 -> 105 diameter); the fuse is 20 s either way.
+- [ ] Time 10, Charge 0: the fuse marker runs 30 s after a plant; the blooms are the resting size.
+- [ ] Omni cash-out at Charge 10 with three bombs: blooms are 1.5x their old size before the bomb multiplier; frame time holds (performance never changes design; report numbers only).
+- [ ] Charge 5 Contagion at Charge 10: the catch reaches the wider bloom's edge; contagion bombs bloom at the planter's snapshot size.
+- [ ] Inspector: `MantaStingConfig` shows `blastScale` (Charge) under the fuse blast scale, and `fuseScale` reads Time.
 ## 🔴 Thresher element grammar: biggest blast on Charge, chain reach on Space (2026-12-11, `claude/canon-thresher-grammar`, NOT RUN IN EDITOR)
 - [ ] Toybox Vessel Changer, Thresher, collect Space crystals, release RT and turn hard: the slack chain lets the ball out further (x1 -> x1.4 of maxLen at Space 10); the camera still frames the ball.
 - [ ] Collect Charge crystals, bank chain kills (Space card gauge full): the released blast reaches x8 diameter at Charge 10 (x4 at rest); Space crystals no longer grow it.
