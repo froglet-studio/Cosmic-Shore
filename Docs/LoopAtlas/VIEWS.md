@@ -287,7 +287,10 @@ adding an entry.
 person, insight, task, law, anything else). The viewer's own Claude (the page's `sample` capability, declared when the
 map is published; one request per press) answers in at most about 120 words from the card alone: its facts, its
 relations by name and kind (about 70 at most), the excerpts of its first six Read about it docs (the Docs view's section
-text, near 400 characters each) and its first five Insights, with nothing else fetched. Claude cites `[[id]]`; the page
+text, near 400 characters each) and its first five Insights, with nothing else fetched. One hop: when the question names a
+node the card relates to (a relation, a node it holds or the one holding it; matched on names, near spellings count),
+that node's description, facts, first relations and first Read about it excerpt follow the card, and the answer says
+"Also read" with its chip. The prompt stays under about 8 KB (fewer relations first). Claude cites `[[id]]`; the page
 shows each as a chip and drops an id the card did not hold. **Turn into idea** opens Spark filled with the question
 and answer (a `requests` row only). Where sampling does not exist (the froglet.games port, a runtime without it) the
 box still shows the questions and **Copy as prompt**.
@@ -574,8 +577,24 @@ Atlas does; claude.ai serves no `.gz`). The code view is the Code Atlas build it
 }
 ```
 
-`kind` is `number`, `date` (an ISO date per id; colours from old to new) or `category` (a string per id). `rollup` is
-`sum`, `max`, `min`, `mean`, `latest` or `none`. `by` is optional: a per-person split the page shows as a stacked bar on
+`kind` is `number`, `date` (an ISO date per id; colours from old to new) or `category` (a name per id). `rollup` is
+`sum`, `max`, `min`, `mean`, `latest`, `share` or `none`.
+
+A `category` lens colours each node by its name, each name in a family of the worn colour set (never a hex). Its
+optional `categories` list orders the names (the key and card read in that order) and may give each a `label`, a
+`family` (`jade`, `gold`, `ruby`, `blue`, `lime`, `fire`, `amber`, `violet`, `teal`, `grey`; `check` refuses any
+other) and a line `d`; names it does not list take free families, and a person id (`P:<name>`) keeps that person's
+family. With `rollup: share` a container with no value of its own counts the categories among its leaves: the largest
+share fills it and a ring on its rim shows every share. The key lists each category with how many nodes of the view
+hold it; clicking one lights those nodes and dims the rest. The card reads `<lens name>: <category>` (a container: the
+share of each).
+
+```json
+{"schema": 1, "id": "measurable", "name": "Measurement", "kind": "category", "rollup": "share",
+ "categories": [{"name": "Measured", "family": "jade", "d": "Measured: the game sends an event"},
+                {"name": "No plan", "family": "ruby", "d": "Blind: no plan yet"}],
+ "values": {"L:arc.social": "Measured", "L:round.joust": "No plan"}}
+``` `by` is optional: a per-person split the page shows as a stacked bar on
 the card and as the "colour by person" mode. A lens value on an id with `x` equivalents is shared with them.
 
 ## 8. Adding a view (for the sessions feeding the atlas)
