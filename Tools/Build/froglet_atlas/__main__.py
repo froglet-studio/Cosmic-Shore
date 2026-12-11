@@ -131,6 +131,9 @@ def validate(v: fa.View) -> list[str]:
                 errs.append(f"{v.id}: {id} relation {name} must be a list of ids")
         if "x" in r and not all(isinstance(x, str) for x in r["x"]):
             errs.append(f"{v.id}: {id} x must be ids")
+        for name, notes in r.get("rn", {}).items():
+            if len(notes) != len(r.get("r", {}).get(name, [])):
+                errs.append(f"{v.id}: {id} rn.{name} needs one note per item of r.{name}")
         if "who" in r and not all(isinstance(x, str) and x.startswith("P:") for x in r["who"]):
             errs.append(f"{v.id}: {id} who must be P: ids")
     # reachability
@@ -775,6 +778,34 @@ def self_test() -> int:
     rev = "L:y" in a.records["P:X"].get("r", {}).get("did", [])
     print(("  ok   " if rev else "  FAIL ") + "writes the reverse relation into the other view")
     ok &= rev
+    import tempfile
+    from froglet_atlas import readabout, workedon  # noqa: PLC0415
+    with tempfile.TemporaryDirectory() as td:
+        (Path(td) / "Docs").mkdir()
+        (Path(td) / "Docs/SHARK.md").write_text("# Shark\n\nThe shark hunts.\n\n## Sound: AudioSystem\n\nIt plays.\n")
+        dv = fa.View("docs", "Docs", "docs")
+        dv.add("f:Docs/SHARK.md", "md", "Shark", "docs", path="Docs/SHARK.md")
+        dv.add("s:Docs/SHARK.md#sound-audiosystem", "sec", "Sound: AudioSystem", "f:Docs/SHARK.md")
+        gv = fa.View("fleet", "Fleet", "fleet")
+        gv.add("V:Shark", "vessel", "Shark", "fleet")
+        gv.add("sys:audio", "system", "Audio", "fleet", r={"code": ["f:Assets/Audio/AudioSystem.cs"]})
+        readabout.apply([dv, gv], repo=Path(td))
+        sr, ar = gv.records["V:Shark"], gv.records["sys:audio"]
+        got = (sr.get("r", {}).get("read", [None])[0] == "f:Docs/SHARK.md" and sr["rn"]["read"][0] == "t:Shark"
+               and "s:Docs/SHARK.md#sound-audiosystem" in ar.get("r", {}).get("read", [])
+               and "V:Shark" in dv.records["f:Docs/SHARK.md"].get("r", {}).get("shapes", []) and not validate(gv))
+        print(("  ok   " if got else "  FAIL ") + "read about it: a doc titled with a name comes first, a doc naming its code is found, the doc says what it shapes")
+        ok &= got
+    pv, gm = fa.View("people", "People", "people"), fa.View("games", "Games", "games")
+    pv.add("P:X", "person", "X", "people")
+    pv.lens_add("effort-hours", "E", {"f:Assets/_Scenes/MinigameSharkHunt.unity": 3.0},
+                by={"f:Assets/_Scenes/MinigameSharkHunt.unity": {"P:X": 3.0}})
+    gm.add("G:SharkHunt", "game", "Shark Hunt", "games")
+    workedon.apply([pv, gm])
+    got = (pv.records["P:X"].get("r", {}).get("builtGames") == ["G:SharkHunt"]
+           and gm.records["G:SharkHunt"].get("r", {}).get("builtBy") == ["P:X"] and not validate(pv))
+    print(("  ok   " if got else "  FAIL ") + "worked on: a person's changed scene leads to the game card, and back")
+    ok &= got
     good = fa.View("g", "G", "root")
     good.add("a", "x", "A", "root", m={"n": 1}, t=["2026-01-01", "2026-01-02"])
     clean = not validate(good)
@@ -956,6 +987,13 @@ def main(argv=None) -> int:
     print(f"closest across sources on {near_links(views, xref)} records ({time.time() - t2:.1f}s)")
     n = lift_lenses(views, code_loop_links())
     print(f"lifted {n} lens values onto records that name code ({time.time() - t1:.1f}s)")
+    t2 = time.time()
+    from froglet_atlas import readabout, workedon  # noqa: PLC0415  shared passes over every view (VIEWS.md 4.1)
+    ra = readabout.apply(views)
+    print(f"read about it on {ra.get('records', 0)} records, this doc shapes on {ra.get('docs', 0)} docs "
+          f"({time.time() - t2:.1f}s)")
+    wo = workedon.apply(views)
+    print(f"worked on: {wo.get('people', 0)} people, {wo.get('things', 0)} things with who worked on them")
     out = Path(a.out)
     write(views, out, xref)
     print(f"wrote {out}")
