@@ -493,6 +493,10 @@ def write(views: list[fa.View], out: Path, xref: dict):
     index["shelves"] = shelves()["shelves"]  # how the view picker groups the views (model/shelves.yaml)
     from froglet_atlas.subjects import SUBJECTS  # the page groups a crowded circle by studio subject (froglet_atlas/subjects.py)
     index["subjects"] = [[slug, title, words] for slug, title, _, words in SUBJECTS]
+    from froglet_atlas import findindex  # noqa: PLC0415  Find's index over every view (findindex.py, VIEWS.md 4.3)
+    fx = findindex.build([(v.id, v.order, v.records) for v in views if not v.external and v.records])
+    (out / findindex.FILE).write_text(findindex.encode(fx))
+    index["find"] = f"views/{findindex.FILE}"
     (out / "atlas.json").write_text(json.dumps(index, separators=(",", ":"), ensure_ascii=False))
     (out / "workbenches.json").write_text(json.dumps(workbenches(), separators=(",", ":"), ensure_ascii=False))
     from froglet_atlas import access  # noqa: PLC0415  who may do what (model/access.yaml, ACCESS.md)
@@ -841,6 +845,35 @@ def self_test() -> int:
                and "V:Shark" in dv.records["f:Docs/SHARK.md"].get("r", {}).get("shapes", []) and not validate(gv))
         print(("  ok   " if got else "  FAIL ") + "read about it: a doc titled with a name comes first, a doc naming its code is found, the doc says what it shapes")
         ok &= got
+    with tempfile.TemporaryDirectory() as td:  # a task reads the docs of what it is about; ties go to most mentions
+        (Path(td) / "Docs").mkdir()
+        (Path(td) / "Docs/SHARK.md").write_text("# Shark\n\nThe shark hunts.\n")
+        (Path(td) / "Docs/REEF.md").write_text("# Reef notes\n\nSharkHunt once.\n\n## Later\n\nSharkHunt SharkHunt SharkHunt.\n")
+        dv = fa.View("docs", "Docs", "docs")
+        dv.add("f:Docs/SHARK.md", "md", "Shark", "docs", path="Docs/SHARK.md")
+        dv.add("f:Docs/REEF.md", "md", "Reef notes", "docs", path="Docs/REEF.md")
+        dv.add("s:Docs/REEF.md#later", "sec", "Later", "f:Docs/REEF.md")
+        gv, tk = fa.View("fleet", "Fleet", "fleet"), fa.View("tasks", "Tasks", "tasks")
+        gv.add("V:Shark", "vessel", "Shark", "fleet")
+        gv.add("G:SharkHunt", "game", "SharkHunt", "fleet")
+        tk.add("pm:1", "task", "Retest the ScriptableObject in Unity", "tasks", r={"worksOn": ["V:Shark"]})
+        readabout.apply([dv, gv, tk], repo=Path(td))
+        t1 = tk.records["pm:1"].get("r", {}).get("read", [])
+        g1 = gv.records["G:SharkHunt"].get("r", {}).get("read", [])
+        got = (t1[:1] == ["f:Docs/SHARK.md"] and tk.records["pm:1"]["rn"]["read"][0] == "v:Shark"
+               and g1[:1] == ["s:Docs/REEF.md#later"])
+        print(("  ok   " if got else "  FAIL ") + "read about it: a task gets the docs of what it is about; a tie goes to the most mentions")
+        ok &= got
+    from froglet_atlas import cards  # noqa: PLC0415
+    cv = fa.View("games", "Games", "games", rels={"vessels": "Vessels"})
+    cv.add("G:A", "game", "A", "games", r={"vessels": ["V:S"], "near": ["V:S", "L:x"], "insights": ["insight:i"],
+                                           "read": ["f:D.md"], "builtBy": ["P:X"]}, rn={"read": ["t:A"], "builtBy": ["1 h"]})
+    cards.apply([cv])
+    cr = cv.records["G:A"]
+    got = (list(cr["r"]) == ["builtBy", "read", "insights", "vessels", "near"] and cr["r"]["near"] == ["L:x"]
+           and list(cr["rn"]) == ["builtBy", "read"] and not validate(cv))
+    print(("  ok   " if got else "  FAIL ") + "card order: who worked on it and the docs first, weak links last and never a repeat")
+    ok &= got
     pv, gm = fa.View("people", "People", "people"), fa.View("games", "Games", "games")
     pv.add("P:X", "person", "X", "people")
     pv.lens_add("effort-hours", "E", {"f:Assets/_Scenes/MinigameSharkHunt.unity": 3.0},
@@ -1007,6 +1040,11 @@ def self_test() -> int:
     print(("  ok   " if got else "  FAIL ") + "for you: a person's card holds the insights on what they own (and not "
           "the others), what they own, and the view opens first")
     ok &= bool(got)
+    from froglet_atlas import findindex  # noqa: PLC0415
+    bad = findindex.self_test()
+    print(("  ok   " if not bad else "  FAIL ") + "find index: twins are one row homed where their kind lives, ids round-trip, no bodies"
+          + ("" if not bad else ": " + "; ".join(bad)))
+    ok &= not bad
     from froglet_atlas import packs  # noqa: PLC0415
     bad = packs.self_test()
     print(("  ok   " if not bad else "  FAIL ") + "packs: small files ship inside packs that read back byte for byte"
@@ -1177,6 +1215,10 @@ def main(argv=None) -> int:
         return 1
     print(f"for you: {sum(1 for i in fy.records if i.startswith('fy:person/'))} people's days, "
           f"{sum(1 for r in fy.records.values() if r['k'] == 'change')} things changed")
+    from froglet_atlas import cards  # noqa: PLC0415  last: every card best first (VIEWS.md 4.1)
+    co = cards.apply(views)
+    print(f"card order: {co['reordered']} cards reordered, {co['sorted']} task lists live first, "
+          f"{co['dropped']} repeated weak links dropped")
     out = Path(a.out)
     write(views, out, xref)
     print(f"wrote {out}")

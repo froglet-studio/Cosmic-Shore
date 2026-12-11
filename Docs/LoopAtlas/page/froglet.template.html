@@ -242,7 +242,7 @@ aside .kind{font-size:12px;color:var(--soft);display:flex;gap:6px;flex-wrap:wrap
 aside h1{font:24px/1.15 Aldrich,sans-serif;margin:6px 0 8px;text-wrap:balance;overflow-wrap:anywhere}
 aside h2{font-size:13px;color:var(--soft);font-weight:600;margin:16px 0 6px}
 aside p{margin:0 0 8px}
-.rnrow{display:flex;align-items:center;gap:6px;min-width:0}.rnrow .chip{flex:0 1 auto;max-width:64%;margin-bottom:3px}.rnrow .muted{flex:1 1 0;min-width:0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rnrow{display:flex;align-items:center;gap:6px;min-width:0}.rnrow .chip{flex:0 1 auto;max-width:74%;margin-bottom:3px}.relgrp{margin:2px 0 6px}.relgrp>.muted{display:block;font-size:11px;margin:2px 0}button.more{border:0;background:none;color:var(--accent,inherit);text-decoration:underline;cursor:pointer;font-size:12px;padding:2px 4px}.rnrow .muted{flex:1 1 0;min-width:0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;background:var(--surf);cursor:pointer;margin:0 4px 4px 0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip:hover{border-color:var(--sel)}
 .chip.st{cursor:default}
@@ -292,12 +292,26 @@ details summary{cursor:pointer;color:var(--soft);font-size:13px}
 .body{white-space:pre-wrap;font-size:13px;color:var(--ink);background:var(--surf);border-radius:8px;padding:8px 10px;max-height:340px;overflow:auto}
 code{font-size:12px;background:var(--surf2);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
 a{color:var(--sel)}
-#results{position:absolute;z-index:5;top:54px;right:12px;width:min(440px,94vw);max-height:60vh;overflow:auto;background:var(--deep);border:1px solid var(--line);border-radius:10px;display:none;box-shadow:0 12px 40px #0008}
+#results{position:absolute;z-index:5;top:54px;right:12px;width:min(480px,94vw);max-height:70vh;overflow:auto;background:var(--deep);border:1px solid var(--line);border-radius:10px;display:none;box-shadow:0 12px 40px #0008}
 #results button{display:flex;width:100%;text-align:left;gap:8px;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 10px;cursor:pointer;align-items:baseline}
 #results button:hover,#results button.on{background:var(--surf)}
 #results .v{font-size:11px;color:var(--soft);flex:none;width:76px}
 #results .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #results .id{font-size:11px;color:var(--off);flex:none;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#results [role=option]{display:flex;gap:9px;align-items:center;padding:6px 10px;cursor:pointer;border-bottom:1px solid var(--line)}
+#results [role=option].on,#results [role=option]:hover{background:var(--surf)}
+#results h4{margin:0;padding:7px 10px 3px;font-size:11px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0;background:var(--deep);z-index:1}
+#results .t{display:flex;flex-direction:column;min-width:0;white-space:normal}
+#results .fn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+#results .fm,#results .fa{font-size:11px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#results .fl{font-size:11px;color:var(--off);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#results .fa a{color:var(--cta);cursor:pointer;text-decoration:underline dotted}
+#results mark{background:none;color:var(--cta);font-weight:700}
+#results .fp,#results .fk{flex:none;width:28px;height:28px;border-radius:7px;object-fit:contain;background:var(--plate)}
+#results .fk{display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--soft);border:1px solid var(--line);background:none}
+#results .fx.more,#results .fx.back{font-size:12px;color:var(--cta);padding-left:47px}
+#results .fx.back{padding-left:10px}
+#results p.rest{margin:0;padding:8px 10px;font-size:12px;color:var(--soft)}#results p.rest a{color:var(--cta);cursor:pointer;display:inline;padding:0;border:0}
 ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2px 4px;border-radius:6px}ol.steps li.on{background:var(--surf2)}ol.steps .chip{margin-top:3px}
 #loopbar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:10px;padding:6px 10px;background:color-mix(in srgb,var(--deep) 92%,transparent);border-top:1px solid var(--line);font:600 12px "Chakra Petch",sans-serif}
 #loopbar .seg{display:flex;gap:2px;flex:none}
@@ -868,7 +882,7 @@ function kidsOf(p) {
   sizeSiblings(out);
   p.form = formOf(p);
   // things named by month ('Oct 2026', '2026-10', 'Week 3') read in calendar order, never in packing order
-  if (p.form === 'pack' && !out.index) { const ord = calendarOrder(out); if (ord) { out.splice(0, out.length, ...ord); p.form = 'rows'; } }
+  if (p.form === 'pack' && !out.index && !wantsTimeline(p, out)) { const ord = calendarOrder(out); if (ord) { out.splice(0, out.length, ...ord); p.form = 'rows'; } }
   if (out.index && layoutIndex(out)) p.form = 'index';
   else if (wantsTimeline(p, out) && layoutTimeline(p, out)) p.form = 'timeline';
   else if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web', tree = p.form === 'tree', track = p.form === 'track', ladder = p.form === 'ladder', rows = p.form === 'rows'; p.form = 'pack'; layoutKids(out); if (rows && layoutRows(out)) p.form = 'rows'; else if (web && layoutWeb(out)) p.form = 'web'; else if (tree && layoutTree(out)) p.form = 'tree'; else if (track && layoutTrack(p, out)) p.form = 'track'; else if (ladder && layoutLadder(out)) p.form = 'ladder'; }
@@ -912,8 +926,10 @@ function circleOf(target) {
 }
 // the loop bar covers the bottom of the stage in the Loops view: a fitted circle sits above it, so the bottom step reads
 function botInset() { return S.view === 'loops' ? (S.W < 760 ? 40 : 58) : 0; }
-function fitR() { return Math.min(S.W, S.H - botInset()) * 0.44; }
-function fitY() { return (S.H - botInset()) / 2; }
+// on a phone the key sits over the top of the stage: a fitted circle starts below it, so the root's name stays readable
+function topInset() { return S.W < 640 && S.view !== 'loops' ? 46 : 0; }
+function fitR() { return Math.min(S.W, S.H - botInset() - topInset()) * 0.44; }
+function fitY() { return topInset() + (S.H - botInset() - topInset()) / 2; }
 function flyTo(p, select = true) {
   const c = circleOf(p); if (!c) return;
   if (select) setSel(p);
@@ -1737,7 +1753,8 @@ function drawKitFace(p, X, Y, R) {
 // a loop too small for its loops as circles lists them by name, in step order, with the step each happens in
 // a stepped loop lists its loops once they would draw smaller than 24 px (names cut to "Ark…"), names itself under 70 px
 function listy(p, R) {
-  if (p.vid !== 'loops' || p.kind !== 'node' || R > 160 || !stepped(p)) return false;
+  // the loop the map is fitted to always draws its loops, so a small screen can still pick one
+  if (p.vid !== 'loops' || p.kind !== 'node' || R > 160 || R >= fitR() * 0.9 || !stepped(p)) return false;
   if (R <= 70) return !p.leaf;  // as before: names itself, and its kids are never laid out
   if (!p.kids) kidsOf(p); if (p.leaf) return false; const ring = p.stepRing || [];
   return ring.length ? Math.max(...ring.map(k => k.r)) * R < 24 : R <= 70;
@@ -1746,7 +1763,7 @@ function drawListFace(p, X, Y, R) {
   const r = rec(p.vid, p.id); if (!r) return; const l = loopOf(p) || {};
   const dim = dimmed(p) ? 0.3 : 1, fs = Math.max(9, Math.min(13, R / 8.5)), lh = fs * 1.28, w = R * 1.5;
   const ring = p.stepRing || [], multi = new Set(ring.map(k => (loopOf(k) || {}).at)).size > 1;
-  const rows = [[(l.term || '').toUpperCase(), 't'], [r.n, 'h']].concat(ring.map(k => { const kl = loopOf(k) || {}; return [(multi && kl.at != null ? (kl.at + 1) + '  ' : '') + labelOf(k.vid, k.id), lyOf(rec(k.vid, k.id)) === 'prop' || lyOf(rec(k.vid, k.id)) === 'plan' ? 'p' : 'k']; }));
+  const rows = [[(l.term || '').toUpperCase(), 't'], [r.n, 'h']].concat(p.core ? [['around ' + labelOf(p.core.vid, p.core.id), 'm']] : [], ring.map(k => { const kl = loopOf(k) || {}; return [(multi && kl.at != null ? (kl.at + 1) + '  ' : '') + labelOf(k.vid, k.id), lyOf(rec(k.vid, k.id)) === 'prop' || lyOf(rec(k.vid, k.id)) === 'plan' ? 'p' : 'k']; }));
   const fit = Math.max(3, Math.floor(R * 1.55 / lh)); let shown = rows;
   if (rows.length > fit) { shown = rows.slice(0, fit - 1); shown.push(['+' + (rows.length - fit + 1) + ' more · zoom in', 'm']); }
   const y0 = Y - (shown.length - 1) * lh / 2;
@@ -1763,14 +1780,14 @@ function drawListFace(p, X, Y, R) {
 function drawLeafFace(p, X, Y, R) {
   const r = rec(p.vid, p.id); if (!r) return; const l = loopOf(p) || {}, F = Object.fromEntries((r.f || []).map(f => [f[0], f[1]]));
   // three sizes: a small circle names itself, a middle one adds what it is, a large one its facts and gene
-  const dim = dimmed(p) ? 0.3 : 1, w = R * 1.3, fs = R < 80 ? Math.max(9, R / 6.5) : Math.max(11, Math.min(18, R / 17)), lh = fs * 1.32;
+  const dim = dimmed(p) ? 0.3 : 1, w = R * 1.5, fs = R < 58 ? Math.max(9, R / 6.5) : Math.max(10, Math.min(18, R / 17)), lh = fs * 1.3;
   const rows = []; // [text, style]
   const el = F.Element || (l.gene && l.gene.g) || '';
   rows.push([(l.term || '').toUpperCase() + (r.k === 'verb' && el ? ' · ' + el.toUpperCase() : ''), 'term']);
-  if (R < 80) { g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = dim; g.font = '700 ' + fs * 0.7 + 'px "Chakra Petch", sans-serif'; g.fillStyle = EL_COLOR_MAP[el] || CSS.soft; g.fillText(rows[0][0], X, Y - fs * 1.1);
+  if (R < 58) { g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = dim; g.font = '700 ' + fs * 0.7 + 'px "Chakra Petch", sans-serif'; g.fillStyle = EL_COLOR_MAP[el] || CSS.soft; g.fillText(rows[0][0], X, Y - fs * 1.1);
     g.font = '700 ' + fs + 'px "Chakra Petch", sans-serif'; g.fillStyle = CSS.ink; wrapLines(r.n, R * 1.6, 2).forEach((t, i) => g.fillText(t, X, Y + fs * 0.15 + i * fs * 1.1)); g.restore(); return; }
   rows.push([r.n, 'name']);
-  if (r.d) rows.push([r.d, 'body', R < 160 ? 2 : 4]);
+  if (r.d) rows.push([r.d, 'body', R < 90 ? 3 : R < 160 ? 2 : 4]);
   if (R < 160) rows.length = Math.min(rows.length, 3);
   const kv = r.k === 'verb' ? [['Trigger', F.Trigger], ['Scales', F.Scales]] : r.k === 'combo' ? [['Feel', F.Feel]] : [['Current', F.Current], ['Proposed', F.Proposed]];
   if (R >= 160) for (const [k, x] of kv) if (x && x !== '—') rows.push([k + ': ' + x, 'fact', 2]);
@@ -1783,7 +1800,7 @@ function drawLeafFace(p, X, Y, R) {
   g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
   const font = st => st === 'name' ? '700 ' + (fs * 1.45) + 'px "Chakra Petch", sans-serif' : st === 'term' || st === 'gene' ? '700 ' + (fs * 0.78) + 'px "Chakra Petch", sans-serif' : '500 ' + (st === 'body' ? fs : fs * 0.86) + 'px "Chakra Petch", sans-serif';
   const laid = []; let hgt = 0;
-  for (const [t, st, max] of rows) { g.font = font(st); const ls = st === 'name' || st === 'term' || st === 'gene' ? [t] : wrapLines(t, w, max || 2); const h = (st === 'name' ? fs * 1.8 : lh) * ls.length + (st === 'body' || st === 'gene' ? fs * 0.5 : 0); laid.push([ls, st, h]); hgt += h; }
+  for (const [t, st, max] of rows) { g.font = font(st); const ls = st === 'term' || st === 'gene' ? [t] : wrapLines(t, st === 'name' ? w * 1.1 : w, st === 'name' ? 2 : max || 2); const h = (st === 'name' ? fs * 1.8 : lh) * ls.length + (st === 'body' || st === 'gene' ? fs * 0.5 : 0); laid.push([ls, st, h]); hgt += h; }
   let y = Y + 0.12 * R - hgt / 2;
   for (const [ls, st, h] of laid) {
     g.font = font(st); g.globalAlpha = dim * (st === 'fact' || st === 'dial' ? 0.85 : 1);
@@ -2593,6 +2610,7 @@ function keeperPrompt(m) {
 }
 function pinsHTML(p) {
   const list = TOG.pinBy.get(p.id) || [];
+  if (!list.length && !WB.db) return '';  // the local page cannot pin: no box that only says so on every card
   let h = `<h2>Comments${list.length ? ' · ' + list.length : ''}</h2>`;
   h += list.map(q => `<div class="pin">${esc(q.text)}<div class="muted">${esc(TOG.names[q.by] || 'Someone')} · ${esc(q.at.slice(0, 16).replace('T', ' '))}</div></div>`).join('');
   h += WB.db && !mayDo('pin') ? `<p class="muted" style="font-size:12px">${esc(roleHint('pinning a comment'))}</p>`
@@ -2837,9 +2855,11 @@ function chipFor(id, vidHint, label) {
 // a relation item with its reason (`rn`, VIEWS.md 3): Read about it, This doc shapes, what a person built
 function relWhy(note, r) {
   if (!note) return '';
-  const [c, term, n] = note.split(':'); const t = term || (r && r.n) || 'it';
-  return ({l: 'linked by hand', t: `names ${t} in its title`, h: `names ${t} in a heading`, c: `governs ${t} code`,
-    m: `mentions ${t} ${n || ''}×`}[c] || note);
+  const [c, term, n] = note.split(':'); const own = !term || (r && term.toLowerCase() === String(r.n || '').toLowerCase());
+  const q = own ? '' : `“${term}” `;
+  if (c === 'v') return 'via ' + note.slice(2);  // a task's doc, reached through what the task is about
+  return ({l: 'linked by hand', t: `${q}in the title`, h: `${q}in a heading`, c: `governs ${own ? 'its' : term} code`,
+    m: `${q}mentioned ${n || ''}×`}[c] || note);
 }
 function docLabel(id) {  // a doc section reads "Doc title › Section"
   if (!/^s:/.test(id)) return null; const hv = homeOf(id, 'docs'); const r = hv ? rec(hv, id) : null; if (!r) return null;
@@ -2847,7 +2867,7 @@ function docLabel(id) {  // a doc section reads "Doc title › Section"
   return null;
 }
 function relNoteRow(id, p, r, note) {
-  const why = /^[ltchm](:|$)/.test(note || '') ? relWhy(note, /^s:|^f:/.test(id) ? r : (rec(homeOf(id, p.vid), id) || r)) : note;
+  const why = /^[ltchmv](:|$)/.test(note || '') ? relWhy(note, /^s:|^f:/.test(id) ? r : (rec(homeOf(id, p.vid), id) || r)) : note;
   return `<div class="rnrow">${chipFor(id, p.vid, docLabel(id) || undefined)}<span class="muted">${esc(why || '')}</span></div>`;
 }
 function renderPanel() {
@@ -2881,9 +2901,9 @@ function renderPanel() {
   h += scenesHTML(p, r);
   h += benchHTML(p);
   if (r.v != null && r.k !== 'loop') h += `<p><code>${esc(r.v)}</code></p>`;
-  const facts = (r.f || []).filter(f => f[1] !== '' && f[1] != null).slice(0, 40);
+  const facts = cardFacts(p, r);
   const codeFacts = [['Type', r.ty], ['Signature', r.sig], ['Tooltip', r.tip], ['Header', r.hd], ['Trigger', r.tr], ['Scales', r.sc], ['Line', r.l]].filter(x => x[1]);
-  if (facts.length || codeFacts.length) h += `<table class="facts">${facts.concat(codeFacts).map(f => `<tr><td>${esc(f[0])}</td><td>${f[2] ? chipFor(f[2], 'code', String(f[1]).slice(0, 60)) : (/^#[0-9a-f]{6}( ×[\d.]+)?$/.test(String(f[1])) ? `<i class="sw" style="background:${String(f[1]).slice(0, 7)}"></i>${esc(f[1])}` : md(String(f[1])))}</td></tr>`).join('')}</table>`;
+  if (facts.length || codeFacts.length) h += `<table class="facts">${facts.concat(codeFacts).map(f => `<tr><td>${esc(f[0])}</td><td>${f[2] ? chipFor(f[2], 'code', String(f[1]).slice(0, 60)) : (/^#[0-9a-f]{6}( ×[\d.]+)?$/.test(String(f[1])) ? `<i class="sw" style="background:${String(f[1]).slice(0, 7)}"></i>${esc(f[1])}` : /^https?:\/\/\S+$/.test(String(f[1])) ? `<a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(String(f[1]).replace(/^https?:\/\//, '').slice(0, 36))}…</a>` : md(String(f[1])))}</td></tr>`).join('')}</table>`;
   if (r.run) h += `<h2>Run</h2><p><button class="chip go" data-run="${esc(r.run)}" data-title="${esc(r.n)}" style="background:var(--cta);color:var(--on-cta);border-color:var(--cta);font-weight:700">Run it here ▶</button> <button class="chip go" data-full="${esc(r.run)}">Open as a full page ↗</button></p><p class="muted">Runs beside the atlas. A lab that keeps a shared decision log saves it only as a full page or at its own link; in here it keeps the log in this browser.</p>`;
   const L = lensData();
   const m = Object.assign({}, r.m || {});
@@ -2895,11 +2915,13 @@ function renderPanel() {
   if (r.loop) { delete m.tier; delete m.tmin; delete m.tmax; }
   const mk = Object.keys(m).filter(k => typeof m[k] === 'number');
   if (mk.length) h += `<h2>Measures</h2><div class="stats">${mk.slice(0, 9).map(k => `<div><b>${esc(fmtVal(m[k], {}))}</b><span>${esc(k)}</span></div>`).join('')}</div>`;
-  if (r.who && r.who.length) h += `<h2>People</h2><div>${r.who.map(id => chipFor(id, 'team')).join('')}</div>`;
+  const inRel = new Set(Object.values(r.r || {}).flat()); const who = (r.who || []).filter(id => !inRel.has(id));
+  if (who.length) h += `<h2>People</h2><div>${who.map(id => chipFor(id, 'team')).join('')}</div>`;
   if (r.t) h += `<p class="muted">${esc(r.t[0] === r.t[1] ? r.t[0] : r.t[0] + ' → ' + r.t[1])}</p>`;
-  const links = [];
+  const links = [], shown = new Set();
+  if (r.path) shown.add((/\.[a-z0-9]+$/i.test(r.path) ? 'f:' : 'd:') + r.path);
   if (r.path) links.push(chipFor((/\.[a-z0-9]+$/i.test(r.path) ? 'f:' : 'd:') + r.path, 'code', '⌖ ' + r.path.split('/').slice(-2).join('/')));
-  if (r.url) links.push(`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//, '').slice(0, 48))}</a>`);
+  if (r.url) { const u = r.url.replace(/^https?:\/\//, ''); links.push(`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(u.length > 34 ? u.slice(0, 32) + '…' : u)}</a>`); }
   // the Tasks page (project management moved from Notion; TASKS.md): a task, a team call, or the view itself
   if (/^pm:/.test(p.id)) links.unshift(`<a class="btn" href="tasks.html#t=${encodeURIComponent(p.id.slice(3))}">Open on the Tasks page</a>`);
   else if (/^call:/.test(p.id)) links.unshift(`<a class="btn" href="tasks.html#call=${encodeURIComponent(p.id)}">Open in the Calls inbox</a>`);
@@ -2907,21 +2929,59 @@ function renderPanel() {
   if (links.length) h += `<h2>Open</h2><div>${links.join(' ')}</div>`;
   h += taskHTML(p, r);
   h += keeperHTML(p);
-  h += pinsHTML(p);
   const live = livePRs(p);
   if (live.length) h += `<h2>In flight · ${live.length}</h2><div>${live.slice(0, 12).map(id => { const q = LIVE.prs[id] || {}; return `<a class="chip" href="${esc(q.url || '#')}" target="_blank" rel="noopener" title="${esc(q.d || '')}"><span style="color:${q.st === 'fail' ? 'var(--bad)' : q.st === 'pass' ? 'var(--good)' : 'var(--warn)'}">●</span> ${esc((q.n || id).slice(0, 70))}</a>`; }).join(' ')}${live.length > 12 ? ` <span class="muted">and ${live.length - 12} more (Studio view)</span>` : ''}</div>`;
   const also = alsoIn(p);
   if (also.length) h += `<h2>Also in</h2><div>${also.map(([vid, id]) => `<button class="chip go" data-view="${esc(vid)}" data-id="${esc(id)}">${esc(viewName(vid))} ↗</button>`).join('')}</div>`;
-  const rel = r.r || {};
-  for (const name of Object.keys(rel)) { const items = rel[name]; if (!items.length) continue;
-    const notes = (r.rn || {})[name];
-    h += `<h2>${esc(relLabel(p.vid, name))} · ${items.length}</h2><div${notes ? ' class="rnlist"' : ''}>${items.slice(0, 40).map((id, i) => notes ? relNoteRow(id, p, r, notes[i]) : chipFor(id, p.vid)).join('')}${items.length > 40 ? `<span class="muted">+${items.length - 40} more (zoom into the box)</span>` : ''}</div>`; }
+  h += relBoxes(p, r, shown);
+  h += pinsHTML(p);
   if (r.body) h += `<details ${r.body.length < 600 ? 'open' : ''}><summary>Read</summary><div class="body">${esc(r.body)}</div></details>`;
   if (r.src) h += `<p class="muted">Source: ${esc(r.src)}</p>`;
   h += `<p class="muted" style="margin-top:14px"><code>${esc(p.id)}</code></p>`;
   if (CHIP_WAIT.size) { const vs = [...CHIP_WAIT]; CHIP_WAIT.clear(); Promise.all(vs.map(v => loadView(v).catch(() => null))).then(() => { if (S.sel === p && vs.some(v => A.views[v] && A.views[v].recs)) renderPanel(); }); }
   if (p.vid === 'foryou' && /^fy:person\//.test(p.id)) try { localStorage.setItem('fa.me', p.id.slice(10)); } catch (e) {}
-  el.innerHTML = h; wire(el); wireInside(el, p); wireActs(el, p, r); wireScenes(el, p, r); wirePins(el, p); if (p.vid === 'onboarding') wireLearn(el, p, r); const kc = el.querySelector('#keepcopy'); if (kc) kc.onclick = () => copyText(keeperPrompt(A.views[p.vid].man)); el.querySelectorAll('canvas[data-mesh]').forEach(meshViewer);
+  el.innerHTML = h; wire(el); wireMore(el); wireInside(el, p); wireActs(el, p, r); wireScenes(el, p, r); wirePins(el, p); if (p.vid === 'onboarding') wireLearn(el, p, r); const kc = el.querySelector('#keepcopy'); if (kc) kc.onclick = () => copyText(keeperPrompt(A.views[p.vid].man)); el.querySelectorAll('canvas[data-mesh]').forEach(meshViewer);
+}
+// ---- card relation boxes (cards.py orders them): best first, 10 chips then "Show all", one row per kind in a long
+// mixed box, never a doc twice, never a fact row a box already shows
+const CARD_CAP = 10, MORE = [];
+function moreBtn(html, n) { MORE.push(html); return `<button class="more" data-more="${MORE.length - 1}">Show all ${n}</button>`; }
+function wireMore(el) { el.querySelectorAll('[data-more]').forEach(b => b.onclick = () => { const box = b.parentNode; box.innerHTML = MORE[+b.dataset.more] || ''; wire(box); wireMore(box); }); }
+function chipList(ids, p, cap) {
+  const all = ids.slice(0, 400).map(id => chipFor(id, p.vid)).join('') + (ids.length > 400 ? `<span class="muted">+${ids.length - 400} more (zoom into the box)</span>` : '');
+  return ids.length <= cap + 2 ? all : ids.slice(0, cap).map(id => chipFor(id, p.vid)).join('') + moreBtn(all, ids.length);
+}
+function kindGroups(ids, p) {
+  const g = new Map();
+  for (const id of ids) { const hv = homeOf(id, p.vid), q = hv ? rec(hv, id) : null;
+    const k = q ? (kindInfo(hv, q.k).label || q.k) : 'Other'; if (!g.has(k)) g.set(k, []); g.get(k).push(id); }
+  return [...g.entries()].sort((a, b) => (a[0] === 'Other') - (b[0] === 'Other') || a[1].length - b[1].length);  // the few vessels before the hundreds of commits
+}
+function relBoxes(p, r, shown) {
+  const rel = r.r || {}, rn = r.rn || {}; let h = '';
+  for (const name of Object.keys(rel)) {
+    let items = rel[name] || [], notes = rn[name];
+    const keep = items.map((_, i) => i).filter(i => !(/^[sfd]:/.test(items[i]) && shown.has(items[i])));
+    items = keep.map(i => items[i]); if (notes) notes = keep.map(i => notes[i]);
+    if (!items.length) continue;
+    items.forEach(id => shown.add(id));
+    h += `<h2>${esc(relLabel(p.vid, name))} · ${items.length}</h2>`;
+    if (notes) { const row = i => relNoteRow(items[i], p, r, notes[i]); const all = items.map((_, i) => row(i)).join('');
+      h += `<div class="rnlist">${items.length <= CARD_CAP + 2 ? all : items.slice(0, CARD_CAP).map((_, i) => row(i)).join('') + moreBtn(all, items.length)}</div>`; continue; }
+    const groups = items.length > 14 ? kindGroups(items, p) : [];
+    if (groups.length > 1) h += `<div>${groups.slice(0, 8).map(([k, ids]) => `<div class="relgrp"><span class="muted">${esc(k)} · ${ids.length}</span>${chipList(ids, p, 6)}</div>`).join('')}${groups.length > 8 ? `<span class="muted">and ${groups.length - 8} more kinds (zoom into the box)</span>` : ''}</div>`;
+    else h += `<div>${chipList(items, p, CARD_CAP)}</div>`;
+  }
+  return h;
+}
+function cardFacts(p, r) {
+  const rel = r.r || {}, labels = new Set(), ids = new Set();
+  for (const name of Object.keys(rel)) if ((rel[name] || []).length) { labels.add(relLabel(p.vid, name).toLowerCase()); rel[name].forEach(x => ids.add(x)); }
+  return (r.f || []).filter(f => f[1] !== '' && f[1] != null).filter(f => {
+    if (labels.has(String(f[0]).toLowerCase())) return false;  // "Vessels" the fact and Vessels the box
+    const toks = String(f[1]).split(/,\s*/);  // a list of raw ids that a box already shows as names
+    return !(toks.length && toks.every(t => /^[A-Za-z]+:\S+$/.test(t) && ids.has(t)));
+  }).slice(0, 40);
 }
 function alsoIn(p) {
   const r = rec(p.vid, p.id) || {}; const out = [], seen = new Set([p.vid]);
@@ -3508,9 +3568,9 @@ function scenesHTML(p, r) {
   if (p.kind !== 'node') return '';
   const ss = scenesFor(p); if (!ss.length) return '';
   const signed = ss.filter(s => lastSignoff(s)).length, wf = (SC.data && SC.data.workflow) || '';
-  const shown = ss.length > 4 && !p.id.startsWith('G:') ? ss.filter(s => s.i === 2 || s.i === 0 || ss.length < 5).slice(0, 6) : ss;
+  const shown = ss.length > 4 && !p.id.startsWith('G:') ? ss.filter(s => s.i === 2 || s.i === 0 || ss.length < 5).slice(0, 3) : ss;
   return `<h2>Test scenes · ${ss.length}${signed ? ` · ${signed} signed off` : ''}</h2><p class="muted">Fly it in Amoebius (no Unity) for a feel check, look, and sign the build off. ${wf ? `<a href="${esc(wf)}" target="_blank" rel="noopener">Render stills on GitHub ↗</a>` : ''}</p>` +
-    shown.map(s => sceneRow(s, p)).join('') + (shown.length < ss.length ? `<p class="muted">${ss.length - shown.length} more at other intensities: open a game card.</p>` : '');
+    shown.map(s => sceneRow(s, p)).join('') + (shown.length < ss.length ? `<p class="muted">${ss.length - shown.length} more: open a game card.</p>` : '');
 }
 function wireScenes(el, p, r) {
   const byId = id => ((SC.data && SC.data.scenes) || []).find(s => s.id === id);
@@ -3564,37 +3624,166 @@ function aboutHTML() {
 }
 
 // ------------------------------------------------------------------------------------------------ find
-let hits = [], hi = 0;
-async function ensureNames() {
-  if (A.names) return A.names; A.names = [];
-  for (const v of A.order) { const V = A.views[v.id]; if (V.code) continue; try { await loadView(v.id); } catch (e) { continue; }
-    for (const [id, r] of Object.entries(V.recs || {})) if (!id.startsWith('bucket:')) A.names.push([r.n.toLowerCase() + ' ' + ((r.tg || []).join(' ')).toLowerCase(), id, v.id, r.n]); }
-  if (A.code) try { const nm = await getJSON('code/names.json'); for (const [id, n] of nm) A.names.push([n.toLowerCase(), id, 'code', n]); } catch (e) {}
-  return A.names;
+// Find searches every view at once from a small index the build writes (views/find.json.txt, froglet_atlas/findindex.py):
+// names, other names, ids, kinds, a picture, the views a thing lives in. One thing in many views is one result that
+// says where else it lives. Ranked: the exact name, then names that start with it, then a word, then other names and
+// ids, then the one-line text of laws, terms and insights, then near spellings; the game's own things (vessels,
+// games, loops, people, skills) before passing mentions. Grouped by view with counts. / or Ctrl+K focuses it.
+const FX = {p: null, rows: null, q: '', only: null, items: [], hi: 0, pics: false};
+const KIND_WORD = {md: 'doc', sec: 'doc section', pr: 'pull request', wf: 'workflow', qa: 'QA test', jog: 'task', dec: 'decision', asm: 'assembly', sim: 'simulation', fy: 'for you'};
+const fnorm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+function findRow(n, id, k, t, v, tags, tw, pic, line) {
+  const ln = String(n).toLowerCase();
+  return {n: String(n), id, k, t, v, tags: tags || '', tw: tw || [], pic: pic || '', line: line || '', ln, hay: ln + ' | ' + String(tags || '').toLowerCase() + ' | ' + String(id).toLowerCase(), ll: String(line || '').toLowerCase(), tok: null};
 }
-async function find(q) {
-  const box = $('#results'); q = q.trim().toLowerCase();
-  if (q.length < 2) { box.style.display = 'none'; return; }
-  const names = await ensureNames(); const words = q.split(/\s+/);
+async function legacyRows() {  // an older build without the index: read every view (slow, but it still finds)
   const out = [];
-  for (const row of names) { if (words.every(w => row[0].includes(w))) { out.push(row); if (out.length > 400) break; } }
-  out.sort((a, b) => (a[3].toLowerCase().startsWith(q) ? 0 : 1) - (b[3].toLowerCase().startsWith(q) ? 0 : 1) || (a[2] === S.view ? 0 : 1) - (b[2] === S.view ? 0 : 1) || a[3].length - b[3].length);
-  // a view whose name matches comes first: Find also jumps between views
-  const vhits = A.order.filter(v => words.every(w => (v.name + ' ' + v.id).toLowerCase().includes(w))).map(v => [null, null, v.id, v.name, 'view']);
-  hits = vhits.concat(out).slice(0, 60); hi = 0;
-  box.innerHTML = hits.length ? hits.map((h, i) => h[4] === 'view'
-    ? `<button role="option" data-i="${i}" class="${i === 0 ? 'on' : ''}"><span class="v">View</span><span class="t"><b>${esc(h[3])}</b></span><span class="id">open the view</span></button>`
-    : `<button role="option" data-i="${i}" class="${i === 0 ? 'on' : ''}"><span class="v">${esc(viewName(h[2]))}</span><span class="t">${esc(h[3])}</span><span class="id">${esc(h[1])}</span></button>`).join('') : '<p class="muted" style="padding:10px">Nothing found.</p>';
-  box.style.display = 'block';
-  box.querySelectorAll('button').forEach(b => b.onclick = () => pick(+b.dataset.i));
+  for (const v of A.order) { const V = A.views[v.id]; if (V.code) continue; try { await loadView(v.id); } catch (e) { continue; }
+    for (const [id, r] of Object.entries(V.recs || {})) if (!id.startsWith('bucket:')) out.push(findRow(r.n, id, r.k, 1, v.id, (r.tg || []).join(' | '))); }
+  return out;
 }
-function pick(i) { const h = hits[i]; if (!h) return; $('#results').style.display = 'none'; $('#find').blur(); if (h[4] === 'view') switchView(h[2]); else openIn(h[2], h[1]); }
+function loadFind() {
+  if (FX.p) return FX.p;
+  const f = A.index && A.index.find;
+  FX.p = (async () => {
+    let rows;
+    try {
+      if (!f) throw new Error('no index');
+      const r = await fetch(f); if (!r.ok) throw new Error(f + ' ' + r.status);
+      const ix = JSON.parse(await inflateText(await r.arrayBuffer())); let prev = '';
+      rows = ix.rows.map(x => { prev = prev.slice(0, x[2]) + x[3]; const kt = ix.kinds[x[1]] || ['', 1];
+        return findRow(x[0], prev, kt[0], kt[1], ix.views[x[4]], x[5], (x[6] || []).map(([id, vi]) => [id, ix.views[vi]]), x[7], x[8]); });
+    } catch (e) { rows = await legacyRows(); }
+    rows = rows.filter(r => A.views[r.v]);
+    if (A.code) try { const nm = await getJSON('code/names.json'); for (const [id, n] of nm) rows.push(findRow(n, id, id.slice(0, id.indexOf(':')) === 'f' ? 'file' : 'code', 1, 'code')); } catch (e) {}
+    return (FX.rows = rows);
+  })();
+  return FX.p;
+}
+function editWithin(a, b, d) {  // is the edit distance of a and b at most d (adjacent swaps count one)
+  if (Math.abs(a.length - b.length) > d) return false;
+  let pp = null, p = Array.from({length: b.length + 1}, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) { const c = [i]; let lo = i;
+    for (let j = 1; j <= b.length; j++) { let v = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (pp && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, pp[j - 2] + 1);
+      c.push(v); if (v < lo) lo = v; }
+    if (lo > d) return false; pp = p; p = c; }
+  return p[b.length] <= d;
+}
+const wordStart = (s, w) => s.startsWith(w) || new RegExp('[^a-z0-9]' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(s);
+function findRank(rows, q) {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean), qn = fnorm(q), out = [];
+  if (!words.length) return out;
+  const Q = [0, 5, 10, 16, 22, 30, 38, 46, 42], T = [0, 9, 18, 24];  // 8: only the id matches
+  const add = (r, qual) => out.push([Q[qual] + T[r.t] - (r.tw.length ? 2 : 0) - (r.v === S.view ? 1 : 0) + (qual < 3 ? Math.min(r.n.length, 80) / 40 : Math.min(r.n.length, 120) / 15), r, qual]);
+  for (const r of rows) {
+    if (!words.every(w => r.hay.includes(w) || r.ll.includes(w))) continue;
+    const nn = fnorm(r.n);
+    const ql = q.toLowerCase(), named = s => words.every(w => s.includes(w));
+    let qual = nn === qn ? 0 : r.t === 0 && r.tags && r.tags.split(' | ').some(t => fnorm(t) === qn) ? 1
+      : r.ln.startsWith(ql) ? 2 : words.every(w => wordStart(r.ln, w)) ? 3 : named(r.ln) ? 4
+      : named(r.ln + ' | ' + r.tags.toLowerCase()) ? 5 : named(r.ll + ' | ' + r.ln + ' | ' + r.tags.toLowerCase()) && r.ll ? 6 : 8;
+    add(r, qual);
+  }
+  const long = words.filter(w => w.length >= 4);
+  if (out.length < 8 && long.length) {  // near spellings: "regata" finds Regatta
+    const seen = new Set(out.map(x => x[1]));
+    for (const r of rows) {
+      if (seen.has(r)) continue;
+      if (!r.tok) r.tok = Array.from(new Set(r.ln.split(/[^a-z0-9]+/).filter(t => t.length >= 4)));  // the name's own words only
+      if (words.every(w => r.ln.includes(w) || (w.length >= 4 && r.tok.some(t => (w.length >= 6 || t[0] === w[0]) && editWithin(w, t, w.length >= 7 ? 2 : 1))))) add(r, 7);
+      if (out.length > 400) break;
+    }
+  }
+  out.sort((a, b) => a[0] - b[0]);
+  return out;
+}
+function kindWord(r) { return KIND_WORD[r.k] || String(r.k || '').replace(/-/g, ' '); }
+function where(r) {  // a doc section says which doc it is in
+  const m = /^s:(.*?)#/.exec(r.id); if (m) return 'in ' + m[1].split('/').pop();
+  const f = /^f:(.*)\//.exec(r.id); return f ? 'in ' + f[1].split('/').slice(-2).join('/') : '';
+}
+function markWords(s, words) {
+  let h = esc(s);
+  for (const w of words) { if (w.length < 2) continue; const re = new RegExp('(' + esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'i'); h = h.replace(re, '<mark>$1</mark>'); }
+  return h;
+}
+function findPic(r) {
+  if (!r.pic) return `<span class="fk">${esc((kindWord(r)[0] || '?').toUpperCase())}</span>`;
+  const u = picURL(r.pic);
+  if (!u) { if (!FX.pics && typeof picSetLoad !== 'undefined' && picSetLoad) { FX.pics = true; picSetLoad.then(() => { if ($('#results').style.display === 'block') findRender(); }); }
+    iconsReady.then(() => { if (!FX.iconsSeen) { FX.iconsSeen = true; if ($('#results').style.display === 'block') findRender(); } });
+    return `<span class="fk">${esc((kindWord(r)[0] || '?').toUpperCase())}</span>`; }
+  return `<img class="fp" alt="" src="${esc(u)}">`;
+}
+function rowHTML(x, words) {
+  const r = x[1], i = FX.items.length; FX.items.push({kind: 'row', r});
+  const also = r.tw.filter(t => t[1] !== r.v);
+  const alsoV = [...new Map(also.map(t => [t[1], t])).values()];
+  const tag = (x[2] === 1 || x[2] === 5) && r.tags ? r.tags.split(' | ').find(t => words.some(w => t.toLowerCase().includes(w))) : '';
+  const meta = [esc(kindWord(r)), esc(viewName(r.v)), esc(where(r)), tag ? markWords(tag.slice(0, 60), words) : ''].filter(Boolean).join(' · ');
+  const line = (x[2] === 6 || x[2] === 8) && r.line ? `<span class="fl">${markWords(r.line.slice(0, 160), words)}</span>` : '';
+  return `<div role="option" class="fr" data-i="${i}">${findPic(r)}<span class="t"><span class="fn">${markWords(r.n, words)}</span><span class="fm">${meta}${x[2] === 7 ? ' · near spelling' : ''}</span>${line}`
+    + (alsoV.length ? `<span class="fa">also in ${alsoV.map(t => `<a data-tw="${esc(t[1])}" data-id="${esc(t[0])}" title="Open it in ${esc(viewName(t[1]))}">${esc(viewName(t[1]))}</a>`).join(', ')}</span>` : '') + `</span></div>`;
+}
+function findRender() {
+  const box = $('#results'), q = FX.q, words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = findRank(FX.rows || [], q);
+  FX.items = []; let h = '';
+  if (FX.only) {
+    const mine = hits.filter(x => x[1].v === FX.only);
+    FX.items.push({kind: 'back'}); h += `<div role="option" class="fx back" data-i="0">← every view · ${hits.length} found</div><h4>${esc(viewName(FX.only))} · ${mine.length}</h4>`;
+    h += mine.slice(0, 200).map(x => rowHTML(x, words)).join('');
+  } else {
+    const vhits = A.order.filter(v => words.every(w => (v.name + ' ' + v.id).toLowerCase().includes(w)));
+    for (const v of vhits) { h += `<div role="option" class="fx view" data-i="${FX.items.length}"><span class="fk">◎</span><span class="t"><span class="fn">${esc(v.name)}</span><span class="fm">open the view</span></span></div>`; FX.items.push({kind: 'view', v: v.id}); }
+    const best = hits.slice(0, 7), shown = new Set(best.map(x => x[1]));
+    if (best.length) h += `<h4>Best matches${hits.length > best.length ? ` · ${hits.length >= 400 ? '400+' : hits.length} found` : ''}</h4>` + best.map(x => rowHTML(x, words)).join('');
+    const by = new Map(); for (const x of hits) { if (!by.has(x[1].v)) by.set(x[1].v, []); by.get(x[1].v).push(x); }
+    const groups = [...by.entries()].filter(([, xs]) => xs.some(x => !shown.has(x[1])));
+    groups.slice(0, 8).forEach(([v, xs]) => {
+      const rest = xs.filter(x => !shown.has(x[1])).slice(0, 3);
+      h += `<h4>${esc(viewName(v))} · ${xs.length}</h4>` + rest.map(x => rowHTML(x, words)).join('');
+      if (xs.length > rest.length + xs.filter(x => shown.has(x[1])).length) { h += `<div role="option" class="fx more" data-i="${FX.items.length}">All ${xs.length} in ${esc(viewName(v))} →</div>`; FX.items.push({kind: 'only', v}); }
+    });
+    if (groups.length > 8) h += `<p class="fx rest">${groups.slice(8).map(([v, xs]) => { const i = FX.items.length; FX.items.push({kind: 'only', v}); return `<a role="option" class="fx" data-i="${i}">${esc(viewName(v))} ${xs.length}</a>`; }).join(' · ')}</p>`;
+  }
+  box.innerHTML = h || `<p class="muted" style="padding:10px">Nothing found for “${esc(q)}”. Find searches the names, other names and ids in every view; try fewer letters.</p>`;
+  box.style.display = 'block';
+  FX.hi = Math.min(FX.hi, Math.max(0, FX.items.length - 1)); findHi(false);
+  box.querySelectorAll('[data-i]').forEach(b => b.onclick = e => { const t = e.target.closest('[data-tw]'); if (t) { findClose(); openIn(t.dataset.tw, t.dataset.id); return; } findPick(+b.dataset.i); });
+}
+function findHi(scroll) {
+  document.querySelectorAll('#results [data-i]').forEach(b => { const on = +b.dataset.i === FX.hi; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); if (on && scroll) b.scrollIntoView({block: 'nearest'}); });
+}
+function findClose() { $('#results').style.display = 'none'; $('#find').blur(); }
+function findPick(i) {
+  const it = FX.items[i]; if (!it) return;
+  if (it.kind === 'only') { FX.only = it.v; FX.hi = 1; findRender(); $('#results').scrollTop = 0; $('#find').focus(); return; }
+  if (it.kind === 'back') { FX.only = null; FX.hi = 0; findRender(); $('#find').focus(); return; }
+  findClose();
+  if (it.kind === 'view') switchView(it.v); else openIn(it.r.v, it.r.id);
+}
+let findTimer = 0;
+async function find(q) {
+  const box = $('#results'); q = q.trim();
+  FX.q = q; FX.only = null; FX.hi = 0;
+  if (q.length < 2) { box.style.display = 'none'; return; }
+  if (!FX.rows) { box.innerHTML = '<p class="muted" style="padding:10px">Reading the names in every view…</p>'; box.style.display = 'block'; await loadFind(); if (FX.q !== q) return; }
+  clearTimeout(findTimer); findTimer = setTimeout(() => { if (FX.q === q) findRender(); }, FX.rows.length > 20000 ? 60 : 0);
+}
 $('#find').addEventListener('input', e => find(e.target.value));
+$('#find').addEventListener('focus', e => { loadFind(); if (FX.q.length >= 2 && FX.rows && e.target.value.trim() === FX.q) findRender(); });
 $('#ctlmore').onclick = e => { const h = document.querySelector('header'), on = h.classList.toggle('more'); e.currentTarget.setAttribute('aria-expanded', on); e.currentTarget.textContent = on ? 'Less' : 'More'; resize(); };
 $('#find').addEventListener('keydown', e => {
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { hi = Math.max(0, Math.min(hits.length - 1, hi + (e.key === 'ArrowDown' ? 1 : -1))); document.querySelectorAll('#results button').forEach((b, i) => b.classList.toggle('on', i === hi)); e.preventDefault(); }
-  if (e.key === 'Enter') pick(hi);
-  if (e.key === 'Escape') { $('#results').style.display = 'none'; e.target.blur(); }
+  const open = $('#results').style.display === 'block';
+  if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && open) { FX.hi = Math.max(0, Math.min(FX.items.length - 1, FX.hi + (e.key === 'ArrowDown' ? 1 : -1))); findHi(true); e.preventDefault(); }
+  if (e.key === 'Enter' && open) { findPick(FX.hi); e.preventDefault(); }
+  if (e.key === 'Escape') { if (FX.only) { FX.only = null; findRender(); } else if (open) $('#results').style.display = 'none'; else e.target.blur(); e.preventDefault(); }
+});
+document.addEventListener('keydown', e => {  // Ctrl+K (or Cmd+K) finds from anywhere; / does too when you are not typing
+  if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey) && !e.altKey) { $('#find').focus(); $('#find').select(); e.preventDefault(); return; }
+  if (e.key === '/' && !e.target.matches('input,select,textarea') && !VP.open) { $('#find').focus(); $('#find').select(); e.preventDefault(); }
 });
 document.addEventListener('click', e => { if (!e.target.closest('#results') && e.target.id !== 'find') $('#results').style.display = 'none'; });
 
@@ -3629,7 +3818,6 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' || e.key === 'ArrowUp') { if (p.par) flyTo(p.par); e.preventDefault(); }
   else if (e.key === 'ArrowDown' || e.key === 'Enter') { const ks = kidsOf(p); if (ks && ks.length) flyTo(ks[0]); e.preventDefault(); }
   else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && p.par) { const ks = kidsOf(p.par); const i = ks.indexOf(p); const n = ks[(i + (e.key === 'ArrowRight' ? 1 : ks.length - 1)) % ks.length]; if (n) flyTo(n); e.preventDefault(); }
-  else if (e.key === '/') { $('#find').focus(); e.preventDefault(); }
 });
 $('#lens').onchange = e => { S.lens = e.target.value; A.roll = {}; A.dom = {}; loadLens(S.lens).then(() => { legend(); renderPanel(); if (S.sizeBy) relayout(); }); legend(); dirty = true; try { localStorage.setItem('fa.lens', S.lens); } catch (x) {} };
 $('#sizeby').onchange = e => { S.sizeBy = e.target.checked; relayout(); };
@@ -3646,7 +3834,8 @@ new MutationObserver(() => { readCSS(); dirty = true; }).observe(document.docume
 
 // test hooks for a headless check: window.__fa.state(), .open(view, id)
 window.__fa = {state: () => ({view: S.view, sel: S.sel && (S.sel.id || S.sel.label), anchor: S.anchor && (S.anchor.id || S.anchor.label), drawn: S.drawn.length}), open: openIn, views: () => Object.keys(A.views),
-  quiz: (id, n = 5) => QZ.draw(obRec(id), n), profile: openProfile, test: openQuiz, passed: () => Object.assign({}, OB.mine), answers: () => OB.q ? OB.q.qs.map(x => x.answer) : []};
+  quiz: (id, n = 5) => QZ.draw(obRec(id), n), profile: openProfile, test: openQuiz, passed: () => Object.assign({}, OB.mine), answers: () => OB.q ? OB.q.qs.map(x => x.answer) : [],
+  find: () => ({q: FX.q, only: FX.only, hi: FX.hi, items: FX.items.map(x => x.kind), rows: FX.rows ? FX.rows.length : 0})};
 
 (async () => {
   readCSS(); resize(); requestAnimationFrame(frame);

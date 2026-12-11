@@ -3,11 +3,12 @@
 label: Meerkat
 verbs:
   Time:
-    ability: Faster Ride
-    does: You rush through every tunnel faster, your own or another Meerkat's.
-    trigger: Passive - ride a tunnel
-    scales: More Time makes the rush through every tunnel stronger.
-    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/MEERKAT.md
+    ability: Ride
+    does: Fly into any soliton, your own or anyone's, and it carries you through; the Rift's void run is as fast.
+    trigger: Passive - fly into a soliton
+    scales: 'More Time makes the rush stronger (x1 at rest, x2 at level 10): a high-Time Meerkat crosses the cell through
+      its tunnels in a blink.'
+    source: Assets/Resources/ElementalAbilityMaps/Meerkat.asset (the map's own prose); Assets/_Scripts/Controller/Vessel/R_VesselActions/MEERKAT.md
     arch: passive
     t: [2, 15]
   Charge:
@@ -116,17 +117,17 @@ combos:
 - in: x
   name: Sentry line
   t: [10, 30]
-  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes). Re-aimed 2026-12-08 from the Sentry
-    AI search (Assets/_Scripts/Controller/Arcade/SENTRY.md, AI step 3, 2026-12-03): a sentinel stands where the hull
-    formed the soliton, so hunting a rival scored 0-0.02 zaps a minute and orbiting the heart at about 150 u scored
-    4.6-5.8.'
+  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes). Re-aimed 2026-12-08 from the Sentry AI
+    search (Assets/_Scripts/Controller/Arcade/SENTRY.md, AI step 3, 2026-12-03): a sentinel stands where the hull formed
+    the soliton, so hunting a rival scored 0-0.02 zaps a minute and orbiting the heart at about 150 u scored 4.6-5.8.'
   is: Sentinel Mode on, orbit the heart about 150 u out; every tunnel you form on the way leaves its entrance on the line
     every rival takes to the heart.
   chain:
   - [Charge, Sentinel Mode on]
   - - Space
     - Tunnels formed while circling the heart
-  - ['', Each entrance zaps whoever comes for it]
+  - - ''
+    - Each entrance zaps whoever comes for it
   drivers: [rival, make]
   feel: A minefield with your name on it, laid round the thing they want.
   gene:

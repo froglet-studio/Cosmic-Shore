@@ -377,6 +377,7 @@ namespace CosmicShore.UI
                 // arc.social hole 4: after a coop pair's win, the pair's rung on this card ("You two beat Easy. Next: Medium.").
                 ScoreboardCoopRung.Ensure(modeText)?.Show(gameData);
                 PopulateDynamicStats();
+                ShowPetalLine();
             }
             catch (System.Exception e)
             {
@@ -480,6 +481,30 @@ namespace CosmicShore.UI
             }
         }
 
+        // The vessel's flower (P8): decided once per result, so a board shown twice for one round still says it.
+        bool _petalDecided;
+        bool _petalLit;
+        VesselClassType _petalHull;
+        ArcadeCategory _petal;
+
+        /// <summary>
+        /// The petal this round lit, said once under the header (Loop Atlas P8; breath hole 0). Every peer decides for
+        /// its own pilot: a guest's win lights a petal on the guest's account, as the host's does on the host's.
+        /// </summary>
+        void ShowPetalLine()
+        {
+            if (!_petalDecided)
+            {
+                _petalDecided = true;
+                _petalLit = VesselFlower.TryLightPetal(gameData, LocalPlacedFirst(), out _petalHull, out _petal);
+            }
+
+            var line = ScoreboardPetalLine.Ensure(modeText);
+            if (!line) return;
+            if (_petalLit) line.Show(_petalHull, _petal);
+            else line.Hide();
+        }
+
         /// <summary>The local player's domain took first place this game (the breath's "after a win").</summary>
         bool LocalPlacedFirst()
         {
@@ -521,6 +546,8 @@ namespace CosmicShore.UI
 
         void HideScoreboard()
         {
+            _petalDecided = false;
+            _petalLit = false;
             _entranceSeq?.Kill();
             StopRematchVoteRoster();
             if (scoreboardPanel) scoreboardPanel.gameObject.SetActive(false);

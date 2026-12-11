@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-11-the-vessel-s-flower-loop-atlas-p8-the-ha-208857",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-11T12:02:48+00:00",
+  "area": "Hangar vessel card, scoreboard, HANGAR_DATA",
+  "summary": "The vessel's flower (Loop Atlas P8): the Hangar's vessel tile gets a small three-petal flower in its lower-right corner, built in code (HangarVesselFlower; HUD petal sprites, TextLight lit / InactiveLight dim). The scoreboard gets one code-made line under the header ('<Hull>'s Time petal is lit') when a round lights a new petal. HANGAR_DATA's VesselRecord gains an additive Petals list (no schema bump), written by UGSStatsManager.ReportPetal.",
+  "why": "Loop Atlas P8 / arc.flower / breath hole 0; Garrett 2026-12-11 overnight build",
+  "branch": "claude/atlas-vessel-flower",
+  "commit": "0b708fa6a",
+  "paths": [
+    "Assets/_Scripts/System/CloudData/Models/HangarCloudData.cs",
+    "Assets/_Scripts/UI/Elements/Hangar/HangarVesselFlower.cs",
+    "Assets/_Scripts/UI/Elements/Hangar/HangarVesselTile.cs",
+    "Assets/_Scripts/UI/Scoreboard.cs",
+    "Assets/_Scripts/UI/ScoreboardPetalLine.cs"
+  ]
+}

@@ -83,6 +83,9 @@ def validate(c: dict) -> list[str]:
         for e in f.get("evidence") or []:
             if not e.get("id") or not e.get("at"):
                 errs.append(f"{fid}: evidence needs id and at (its date): {e}")
+        res = f.get("resolution")
+        if res is not None and (res.get("state") not in {"met", "partly"} or not res.get("at") or not res.get("note")):
+            errs.append(f"{fid}: resolution needs state (met|partly), at and note: {res}")
     g = c["grammar"]
     for el in ELEMENTS.values():
         if el not in (g.get("grammar") or {}):
