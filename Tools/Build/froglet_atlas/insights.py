@@ -62,6 +62,12 @@ AREA = {"promised": "game", "blind": "app", "canon": "game", "uneven": "game", "
         "locked": "tooling", "skills": "tooling", "forgotten": "game", "homeless": "game", "twins": "tooling",
         "dangling": "tooling", "lessons": "tooling"}
 GROUP_NAME = {g: n for g, n, _ in GROUPS}
+# what a group is called on the map, short enough to read on a small circle; the full name opens its card
+SHORT = {"promised": "Untested promises", "blind": "Played, not measured", "canon": "Canon vs game",
+         "uneven": "Uneven siblings", "designed": "Designed, not built", "docs": "Stale docs",
+         "locked": "Stale LOCKED rules", "skills": "Broken skills", "forgotten": "Forgotten ideas",
+         "homeless": "Design work with no home", "twins": "Likely twins", "dangling": "Dangling links",
+         "lessons": "Lessons to teach"}
 SEV_WORD = {3: "high", 2: "medium", 1: "low"}
 
 # Folders whose docs are dated records (reports, prompts, night logs), not instructions: a dead path there matters less.
@@ -1061,6 +1067,7 @@ def build_view(found: list) -> fa.View:
                 rels={"flags": "About", "insights": "Insights"}, lens="insight-severity",
                 src=["Tools/Build/froglet_atlas/insights.py", "every other view"])
     root = v.records["insights"]
+    root["form"] = "rows"  # the groups in the order of GROUPS: what players meet first, then the studio's own upkeep
     root["d"] = ("What the atlas learns by crossing its sources: things promised to players but untested, played but "
                  "not measured, designed but never built, docs that point at files that are gone. Each finding is one "
                  "sentence, the nodes it is about, and what to do. Run `python3 Tools/Build/froglet_atlas insights` "
@@ -1074,7 +1081,11 @@ def build_view(found: list) -> fa.View:
         if not fs:
             continue
         hi = sum(1 for f in fs if f["sev"] == 3)
-        gid = v.bucket("insights", g, f"{name} ({len(fs)})", "group", d=what,
+        fs = sorted(fs, key=lambda f: -f["sev"])  # strongest first, and the group keeps that order (form rows)
+        worst_sev = max(f["sev"] for f in fs)
+        gid = v.bucket("insights", g, SHORT.get(g, name), "group", d=f"{name}. {what}",
+                       hl=f"{len(fs)} finding{'s' if len(fs) > 1 else ''}" + (f", {hi} high" if hi else ""),
+                       st=SEV_WORD[worst_sev], form="rows",
                        f=[["Findings", str(len(fs))], ["High", str(hi)]],
                        m={"findings": len(fs), "high": hi})
         parents = {f["id"]: gid for f in fs}
@@ -1082,7 +1093,7 @@ def build_view(found: list) -> fa.View:
             for s in (3, 2, 1):
                 sub = [f for f in fs if f["sev"] == s]
                 if sub:
-                    sid = v.bucket(gid, f"{g}/{SEV_WORD[s]}", f"{SEV_WORD[s].capitalize()} ({len(sub)})", "group",
+                    sid = v.bucket(gid, f"{g}/{SEV_WORD[s]}", f"{SEV_WORD[s].capitalize()} · {len(sub)}", "group",
                                    d=f"{name}: the {SEV_WORD[s]}-severity findings, strongest first.")
                     for f in sub:
                         parents[f["id"]] = sid
