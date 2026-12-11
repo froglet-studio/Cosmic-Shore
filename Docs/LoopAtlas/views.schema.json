@@ -379,7 +379,11 @@
         "games": "vessels",
         "lanes": "laneOf",
         "needs": "neededBy",
-        "neededBy": "needs"
+        "neededBy": "needs",
+        "governs": "governedBy",
+        "abstracts": "abstractedBy",
+        "cites": "citedBy",
+        "breaks": "brokenBy"
       }
     }
   }

@@ -26,6 +26,7 @@ The page and how you move around it.
 | **lens** | A measure that colours (and optionally sizes) every node of any view, rolled up through the tree, such as effort hours, commits, lines or open risks. Picked in the Lens menu. See: measure, view. | views-out/lenses/<lens>.json, a record's `m`, VIEWS.md section 7 | colour by |
 | **Find** | The search box over every loaded view's names, tags and ids. |  |  |
 | **layer menu** | The menu that dims nodes not on the chosen layer (All, Current, Planned, Proposed). See: layer. |  |  |
+| **closest across sources** | The few cards in other views a card shares the most specific links with, worked out by the build even when no one linked them, so you can go from any card to the most related thing in another medium. | `near` relation, written by `froglet_atlas build` |  |
 
 ## What a view is made of
 
@@ -42,6 +43,9 @@ The contract every view generator keeps (VIEWS.md).
 | **view generator** | The Python that builds one view from the repo or a snapshot. It returns records and lenses and writes no files. See: view, snapshot. | Tools/Build/froglet_atlas/views/<view>.py, `def build(ctx)` |  |
 | **snapshot** | Data from outside the repo (Notion, analytics) committed as JSON so the atlas builds offline and in CI. See: view generator. | Docs/LoopAtlas/views-in/<source>/ with a README.md on how and when it was fetched |  |
 | **model** | The YAML under Docs/LoopAtlas/model, the source of truth for loops, vessels, items and reworks. Pages and model.json are built from it, never edited by hand. See: Loop Atlas. | Docs/LoopAtlas/model/, model.json (generated) |  |
+| **canon** | The laws every part of the game answers to (Docs/Canon/), each abstracted from the rules and sources it generalises, with their dates; and the findings and checks that show where the game departs from them. The Canon view draws it; a card a law applies to lists it under "Canon". See: law, finding. | Docs/Canon/, `froglet_atlas canon`, views/canon.py |  |
+| **law** | One sentence of the canon that several existing rules turn out to be instances of, so it can be applied where nobody has said it yet. Not a new rule; an owner's decision is still what makes it canon. | `law:<slug>` in Docs/Canon/laws.yaml |  |
+| **finding** | A place where the game departs from a law, with dated evidence from every medium it shows in. Findings live on the Proposed layer and are pinned to the cards they are about; an owner decides what to do with each. | `finding:<slug>` in Docs/Canon/findings.yaml |  |
 
 ## How work moves
 
