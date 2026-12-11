@@ -344,7 +344,7 @@ ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2p
 #looppane .lbar i{position:absolute;top:3px;height:6px;background:var(--sel)}
 #looppane .lrow.ghost .lbar i{background:none;border:1px dashed var(--sel)}
 #looppane .ln{background:none;border:0;padding:2px 0;text-align:left;color:var(--ink);font:600 13px Aldrich,sans-serif;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#looppane .ln:hover{color:var(--sel)}#looppane .lrow.ghost .ln{color:var(--soft)}
+#looppane .hn{display:block;font-size:11px;color:var(--soft);font-weight:400}#looppane .hrow:has(+ .hrow.cont){border-bottom:0;padding-bottom:2px}#looppane .hrow.cont{padding-top:2px}#looppane .ln:hover{color:var(--sel)}#looppane .lrow.ghost .ln{color:var(--soft)}
 #looppane .chips{display:flex;flex-wrap:wrap;gap:4px 14px}
 #looppane .dgrid{display:grid;gap:2px;max-width:780px}
 #looppane .gh{font:600 10px "Chakra Petch",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);text-align:center;padding-bottom:3px}
@@ -1991,21 +1991,25 @@ function paneRender() {
     for (const t of tiers) {
       const tr = rows.filter(x => x[3].loop.tier === t.i); if (!tr.length) continue;
       h += `<div class="th" data-th="${t.i}"><b>${esc(t.term)}</b> <em>${esc(t.ask || '')}</em></div>`;
-      for (const [id, r, lid, lr2] of tr) { const fill = ((r.f || []).find(f => f[0] === 'Proposed fill') || [])[1];
-        h += `<div class="hrow"><button class="ln" data-go="${esc(lid)}">${esc(lr2.n)}</button><div><p>${esc(r.d || r.n)}</p>${fill && fill !== '—' ? `<p class="fill"><b>Proposed:</b> ${esc(fill)}</p>` : ''}</div></div>`; }
+      // one loop's holes sit together under its name, written once with a count
+      const order = [...new Set(tr.map(x => x[2]))], cnt = {}; tr.forEach(x => { cnt[x[2]] = (cnt[x[2]] || 0) + 1; });
+      tr.sort((a, b) => order.indexOf(a[2]) - order.indexOf(b[2]));
+      let last = null;
+      for (const [id, r, lid, lr2] of tr) { const fill = ((r.f || []).find(f => f[0] === 'Proposed fill') || [])[1], first = lid !== last; last = lid;
+        h += `<div class="hrow${first ? '' : ' cont'}">${first ? `<div><button class="ln" data-go="${esc(lid)}">${esc(lr2.n)}</button>${cnt[lid] > 1 ? `<span class="hn">${cnt[lid]} holes</span>` : ''}</div>` : '<div></div>'}<div><p>${esc(r.d || r.n)}</p>${fill && fill !== '—' ? `<p class="fill"><b>Proposed:</b> ${esc(fill)}</p>` : ''}</div></div>`; }
     }
   }
   else if (LB.pane === 'board') {
     const V = A.views.loops, recs = Object.entries(V.recs), loops = all, ideas = !!A.views.ideas;
     const stageOf = r => r.ly === 'x' ? 'proposed' : r.ly === 'plan' ? 'planned' : null;
     const sec = (t, lede, rows) => rows.length ? `<div class="th"><b>${esc(t)}</b> <span>${rows.length}</span> <em>${esc(lede)}</em></div>${rows.join('')}` : '';
-    const row = (title, d, on, go) => `<div class="hrow"><div>${go}</div><div><p><b>${esc(title)}</b>${d ? ' ' + esc(d) : ''}</p>${on && on.length ? `<div class="chips">${on.map(id => V.recs[id] ? name(id, V.recs[id]) : '').join('')}</div>` : ''}</div></div>`;
+    const row = (title, d, on, go) => `<div class="hrow"><div>${go}</div><div><p>${title ? `<b>${esc(title)}</b>` : ''}${d ? (title ? ' ' : '') + esc(d) : ''}</p>${on && on.length ? `<div class="chips">${on.map(id => V.recs[id] ? name(id, V.recs[id]) : '').join('')}</div>` : ''}</div></div>`;
     const ideaBtn = id => ideas ? `<button class="ln" data-idea="${esc(id)}" title="Open in the Ideas view">${esc(id.replace(/^I:/, ''))} in Ideas ↗</button>` : '';
     const builds = recs.filter(([, r]) => r.k === 'build').map(([id, r]) => row(r.n.replace(/^Build: /, ''), ((r.f || []).find(f => f[0] === 'Branch') || [])[1] ? 'on ' + r.f.find(f => f[0] === 'Branch')[1] : '', [], V.recs[r.p] ? name(r.p, V.recs[r.p]) : ''));
     const bd = lr.board || [], by = s => bd.filter(x => x.s === s).map(x => row(x.n, x.d, x.on, ideaBtn(x.id)));
-    const changes = loops.filter(([, r]) => !r.ly && (r.f || []).some(f => f[0] === 'Proposed')).map(([id, r]) => row(r.n, (r.f.find(f => f[0] === 'Proposed') || [])[1], [], name(id, r)));
-    const newLoops = loops.filter(([, r]) => stageOf(r) === 'proposed').map(([id, r]) => row(r.n, r.d, [], name(id, r)));
-    const planned = loops.filter(([, r]) => stageOf(r) === 'planned').map(([id, r]) => row(r.n, r.d, [], name(id, r)));
+    const changes = loops.filter(([, r]) => !r.ly && (r.f || []).some(f => f[0] === 'Proposed')).map(([id, r]) => row('', (r.f.find(f => f[0] === 'Proposed') || [])[1], [], name(id, r)));
+    const newLoops = loops.filter(([, r]) => stageOf(r) === 'proposed').map(([id, r]) => row('', r.d, [], name(id, r)));
+    const planned = loops.filter(([, r]) => stageOf(r) === 'planned').map(([id, r]) => row('', r.d, [], name(id, r)));
     h = `<p class="lede">Where every idea about the loops stands. Ideas start as proposals, get planned, then built; building one opens a build order that a session takes into the game. Deciding happens on each card (Propose, Plan, Initiate) and in the Ideas view.</p>` +
       sec('Building', 'build orders and proposals being built', builds.concat(by('building'))) +
       sec('Planned', 'loops planned, not built', planned) +
