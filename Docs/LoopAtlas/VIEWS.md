@@ -450,6 +450,13 @@ the fate. Each loop a persona reaches lists them under **Player journeys** (`jou
 steps. A loop's **Code** (`code`) is its Code Atlas links (`code/links.yaml` plus the repo paths it cites), so the
 list opens the Code view at that file or folder.
 
+**Faces** (2026-12-11): a loop with no loops inside (every verb and combo, and leaf loops such as The changers) is
+drawn as a face, not as boxes of docs: its term (and a verb's element), its name, what it is, and, when large, its key
+facts (a verb's trigger and scales; a loop's Current and Proposed). Its sources and links sit in a small card at the
+top. A combo's chain goes round its rim as its steps, each diamond in the colour of the element it spends
+(`loop.pe`). A combo that is an AI gene (`loop.gene`: genome `g`, `cue`, `done`, `dials`) carries a GENE badge in its
+genome's colour, and its face lists what wakes it, when it is done and the dials the gene search tunes.
+
 ## 6. A view
 
 `views-out/<view>/view.json`:
