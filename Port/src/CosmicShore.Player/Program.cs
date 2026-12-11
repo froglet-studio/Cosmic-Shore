@@ -85,6 +85,8 @@ namespace CosmicShore.Player
                 {
                     case "--scene" when i + 1 < args.Length: scene = args[++i]; break;
                     case "--arcade" when i + 1 < args.Length: ArcadeAutoStart.Mode = args[++i]; break;
+                    case "--arcade-intensity" when i + 1 < args.Length: int.TryParse(args[++i], out ArcadeAutoStart.Intensity); break;
+                    case "--arcade-players" when i + 1 < args.Length: int.TryParse(args[++i], out ArcadeAutoStart.Players); break;
                     case "--screenshot" when i + 1 < args.Length: screenshot = args[++i]; break;
                     case "--frames" when i + 1 < args.Length: int.TryParse(args[++i], out frames); break;
                     case "--headless": headless = true; break;
