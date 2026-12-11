@@ -497,6 +497,8 @@ def write(views: list[fa.View], out: Path, xref: dict):
     fx = findindex.build([(v.id, v.order, v.records) for v in views if not v.external and v.records])
     (out / findindex.FILE).write_text(findindex.encode(fx))
     index["find"] = f"views/{findindex.FILE}"
+    from froglet_atlas import tour  # noqa: PLC0415  the first-run tour and the ? keys panel (model/tour.yaml)
+    index["tour"] = tour.page_json()
     (out / "atlas.json").write_text(json.dumps(index, separators=(",", ":"), ensure_ascii=False))
     (out / "workbenches.json").write_text(json.dumps(workbenches(), separators=(",", ":"), ensure_ascii=False))
     from froglet_atlas import access  # noqa: PLC0415  who may do what (model/access.yaml, ACCESS.md)
@@ -1050,6 +1052,11 @@ def self_test() -> int:
     print(("  ok   " if not bad else "  FAIL ") + "packs: small files ship inside packs that read back byte for byte"
           + ("" if not bad else ": " + "; ".join(bad[:5])))
     ok &= not bad
+    from froglet_atlas import tour  # noqa: PLC0415
+    bad = tour.self_test()
+    print(("  ok   " if not bad else "  FAIL ") + "tour: the first-run tour is 3 to 7 one-sentence steps, each on a control the page has"
+          + ("" if not bad else ": " + "; ".join(bad[:5])))
+    ok &= not bad
     from froglet_atlas import access  # noqa: PLC0415
     bad = access.self_test()
     print(("  ok   " if not bad else "  FAIL ") + "roles: the roster is sound, four core initiators, each role stops at its steps"
@@ -1159,6 +1166,11 @@ def main(argv=None) -> int:
         from froglet_atlas import foryou  # noqa: PLC0415
         ferr = validate(foryou.apply(views, xref))
         ierr += ferr
+        from froglet_atlas import tour  # noqa: PLC0415  the first-run tour's steps point at controls the page has
+        terr = tour.check(tour.load())
+        ierr += terr
+        for e in terr:
+            print("  ERROR " + e, file=sys.stderr)
         for e in ferr[:20]:
             print("  ERROR " + e, file=sys.stderr)
         # a skill that names a gone file, type or skill sends every session that loads it to a dead end: say so here,
