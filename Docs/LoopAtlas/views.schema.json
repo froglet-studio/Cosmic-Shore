@@ -281,6 +281,9 @@
         "url": {
           "type": "string"
         },
+        "run": {
+          "type": "string"
+        },
         "src": {
           "type": "string"
         },
@@ -296,6 +299,20 @@
         "vs": {
           "type": "object",
           "description": "a depiction's resolved pictures (VIEWS.md 5.10)"
+        },
+        "rn": {
+          "type": "object",
+          "description": "a short reason or amount per relation item, parallel to r (VIEWS.md 3)",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "loop": {
+          "type": "object",
+          "description": "Loops view: steps (ph, pd), at, core, reps, tier, term, dv; on the root, tiers and drivers"
         }
       }
     },
@@ -389,7 +406,13 @@
         "cites": "citedBy",
         "breaks": "brokenBy",
         "worksOn": "work",
-        "work": "worksOn"
+        "work": "worksOn",
+        "labFor": "labs",
+        "labs": "labFor",
+        "flags": "insights",
+        "insights": "flags",
+        "visits": "visitedBy",
+        "visitedBy": "visits"
       }
     }
   }

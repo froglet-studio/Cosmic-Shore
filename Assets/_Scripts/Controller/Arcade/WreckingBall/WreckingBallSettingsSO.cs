@@ -53,11 +53,12 @@ namespace CosmicShore.Gameplay
                  "many units. The plate is a cylinder of 10x the hull radius (~45u) sweeping " +
                  "sideways from the hull and MIRRORED behind it, so anything inside roughly this " +
                  "range of the hull is claimed; past it a dash spends the cooldown on empty water. " +
-                 "Retune with ScarabCavitationBlast.radiusPerVesselRadius.")]
+                 "Sized for the RESTING plate: Charge widens it (up to x1.5 at Charge 10), so this stays a safe " +
+                 "range. Retune with ScarabCavitationBlast.radiusPerVesselRadius.")]
         [Min(1f)] public float aiDashRange = 70f;
 
-        [Tooltip("Seconds between an AI's dash attempts. The plate carries its own CHARGE-scaled " +
-                 "cooldown (2.5 s at rest) and the juke refuses while a roll is live, so this only " +
+        [Tooltip("Seconds between an AI's dash attempts. The plate carries its own TIME-scaled " +
+                 "cooldown (4.25 s at rest) and the juke refuses while a roll is live, so this only " +
                  "paces how often the AI ASKS.")]
         [Min(0.1f)] public float aiDashSampleSeconds = 0.5f;
 

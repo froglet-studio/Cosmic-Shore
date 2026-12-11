@@ -84,9 +84,17 @@ MonoBehaviour:
     Value: 4
     Min: 4
     Max: 8
-    element: 3
+    element: 1
     UseFloor: 1
     Floor: 2
+  chainReachScale:
+    Enabled: 1
+    Value: 1
+    Min: 1
+    Max: 1.4
+    element: 3
+    UseFloor: 1
+    Floor: 1
   spinMultiplier:
     Enabled: 1
     Value: 1

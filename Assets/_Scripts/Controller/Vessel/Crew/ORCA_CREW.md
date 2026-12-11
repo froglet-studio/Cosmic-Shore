@@ -97,7 +97,7 @@ task in "Try it"). The crew runs on one machine, as the Wrasse's seat does (see 
 
 Garrett: polish the fleet vessel by vessel as the Rhino was (#1927). The Orca's four element channels already scale one
 number each (Charge the missiles' speed and turn, Mass how long the shield rides, Space both blasts, Time the tank's
-refill), so the pass fills its four empty level-5 slots. All four are game only (the lab models no upgrades; `parity.cjs`
+refill; since 2026-12-11 Charge both blasts, Space the skim reach, Time the tank's refill and the missiles' speed and turn), so the pass fills its four empty level-5 slots. All four are game only (the lab models no upgrades; `parity.cjs`
 still passes), each gated on its own element in `OrcaCrewConfigSO` (`RearmActive`, `BulwarkActive`, `ChainBurstActive`,
 `AfterburnerActive`):
 
@@ -328,10 +328,17 @@ level-10 = rest × (1 + 2k/3). So each channel is an `ElementalFloat`, read at u
 | Lab | Field | Rest → level 10 |
 |---|---|---|
 | `boostRefill` × `kTime` 0.6 | `boostRefill` (Time) | 0.25 → 0.35 tank s/s |
-| `bombBlastR` × `kSpace` 0.8 | `bombBlastRadius` (Space) | 50 → 76.7 u |
+| `bombBlastR` × `kSpace` 0.8 | `bombBlastRadius` (Charge since 2026-12-11) | 50 → 76.7 u |
 | `shieldTime` × `kMass` 0.8 | `shieldSeconds` (Mass) | 4 → 6.13 s |
-| `blastR` × `kSpace` 0.8 | `blastRadius` (Space) | 30 → 46 u (`AOEExplosion` MaxScale twice it) |
-| `kCharge` 0.6 | `missileScale` (Charge), on missile speed and turn | 1 → 1.4 |
+| `blastR` × `kSpace` 0.8 | `blastRadius` (Charge since 2026-12-11) | 30 → 46 u (`AOEExplosion` MaxScale twice it) |
+| `kCharge` 0.6 | `missileScale` (Time since 2026-12-11), on missile speed and turn | 1 → 1.4 |
+
+**2026-12-11, the element grammar (canon `finding:tempo-leaks`, `finding:strike-in-space`):** the numbers stay the lab's
+(its k keys are unchanged, so `parity.cjs` still holds), but the game reads each channel on the element whose verb it is:
+a wider blast is Charge's strike (as on the Sparrow, Dolphin and Brittle Star), so both blasts moved from Space to Charge
+and land on the bomb's own Charge seat; faster, sharper missiles are speed, so `missileScale` moved from Charge to Time.
+Space keeps the hull's skim reach (`Skimmer.Scale` on `Orca.prefab`, 20 → 40). `author_orca_assets.py` writes the new
+elements.
 
 **The hull** is the lab's share of the Sparrow's numbers. `author_orca_assets.py` writes these values once, over the
 Sparrow's untouched ones, so a value tuned in Unity afterwards stays:
