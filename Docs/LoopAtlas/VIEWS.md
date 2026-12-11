@@ -567,8 +567,24 @@ Atlas does; claude.ai serves no `.gz`). The code view is the Code Atlas build it
 }
 ```
 
-`kind` is `number`, `date` (an ISO date per id; colours from old to new) or `category` (a string per id). `rollup` is
-`sum`, `max`, `min`, `mean`, `latest` or `none`. `by` is optional: a per-person split the page shows as a stacked bar on
+`kind` is `number`, `date` (an ISO date per id; colours from old to new) or `category` (a name per id). `rollup` is
+`sum`, `max`, `min`, `mean`, `latest`, `share` or `none`.
+
+A `category` lens colours each node by its name, each name in a family of the worn colour set (never a hex). Its
+optional `categories` list orders the names (the key and card read in that order) and may give each a `label`, a
+`family` (`jade`, `gold`, `ruby`, `blue`, `lime`, `fire`, `amber`, `violet`, `teal`, `grey`; `check` refuses any
+other) and a line `d`; names it does not list take free families, and a person id (`P:<name>`) keeps that person's
+family. With `rollup: share` a container with no value of its own counts the categories among its leaves: the largest
+share fills it and a ring on its rim shows every share. The key lists each category with how many nodes of the view
+hold it; clicking one lights those nodes and dims the rest. The card reads `<lens name>: <category>` (a container: the
+share of each).
+
+```json
+{"schema": 1, "id": "measurable", "name": "Measurement", "kind": "category", "rollup": "share",
+ "categories": [{"name": "Measured", "family": "jade", "d": "Measured: the game sends an event"},
+                {"name": "No plan", "family": "ruby", "d": "Blind: no plan yet"}],
+ "values": {"L:arc.social": "Measured", "L:round.joust": "No plan"}}
+``` `by` is optional: a per-person split the page shows as a stacked bar on
 the card and as the "colour by person" mode. A lens value on an id with `x` equivalents is shared with them.
 
 ## 8. Adding a view (for the sessions feeding the atlas)

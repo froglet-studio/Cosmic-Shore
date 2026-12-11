@@ -58,11 +58,14 @@ CI runs the first two (`.github/workflows/froglet-atlas-check.yml`). A change to
 
 ## Add a lens
 
-A lens is a number per node that colours (and with "size" ticked, sizes) every circle. Two ways:
+A lens is a number (or a category name) per node that colours (and with "size" ticked, sizes) every circle. Two ways:
 
 - Put the number on the record as a measure: `v.add(..., m={"commits": 12})`. Any `m` key is a lens with no more work.
 - Or write a lens file from the generator: `v.lens_add(id, name, values={node id: number}, unit=, kind="number"|"date"|
-  "category", rollup="sum"|"max"|"mean"|"latest"|"none", scale="linear"|"sqrt"|"log", by={node id: {"P:<name>": n}})`.
+  "category", rollup="sum"|"max"|"mean"|"latest"|"share"|"none", scale="linear"|"sqrt"|"log", by={node id: {"P:<name>": n}},
+  categories=[{"name": ..., "family": "jade", "d": ...}])`. A category lens gives each node a name instead of a number
+  (copy `measurable` in `views/data.py`): name its categories in order with a colour family each, and use
+  `rollup="share"` so containers show the share of each.
   Key values by canonical ids (a path-keyed lens, `f:`/`d:`, also reaches every node with that `path` or a `code`
   relation). `VIEWS.md` section 7 has the file.
 
