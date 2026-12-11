@@ -135,6 +135,15 @@ def fit(shot, want):
     return len(have & set(want))
 
 
+def cast_score(shot, want, med):
+    """How well a shot plays a beat: tag fit counts up to two matches, then the critic's one-second score decides,
+    so a weak shot with the right tags never beats a strong shot with one fewer (tonight's lesson: casting by tags
+    first put a drifting hull in the hook ahead of a breakthrough)."""
+    j = shot.get("judged", {}).get("j_one_second")
+    q = (j / 3.0) if j is not None else 0.5 * min(1.0, quality(shot, med))
+    return min(fit(shot, want), 2) + 2.0 * q - (1.5 if j is not None and j < 2 else 0.0)
+
+
 def plan_beats(pool, recipe, music):
     """Cast the brief's beats in order: each beat gets its share of the slot, filled with the unused shots whose
     critic tags best match what the beat wants (quality breaks ties); every element still appears somewhere."""
@@ -153,7 +162,7 @@ def plan_beats(pool, recipe, music):
             cands = [x for x in game if x["id"] not in used and x["end"] - x["start"] >= s_lo]
             if not cands:
                 break
-            pick = max(cands, key=lambda x: (fit(x, bt["want"]), quality(x, med)))
+            pick = max(cands, key=lambda x: cast_score(x, bt["want"], med))
             length = min(s_hi, budget, pick["end"] - pick["start"])
             length = max(beat, np.floor(length / beat + 1e-6) * beat)
             used.add(pick["id"])

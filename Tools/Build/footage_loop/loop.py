@@ -419,6 +419,7 @@ def cmd_add_footage(root, clip, exp=None):
     st = state(root)
     pool = jload(os.path.join(root, "pool.json"))
     dst = os.path.join(root, "source", os.path.basename(clip))
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
     if not os.path.exists(dst):
         shutil.copy2(clip, dst)
     m = measure.measure(dst)
