@@ -122,6 +122,7 @@ except `k` and `n`. Short keys keep big views small; generators write them throu
 | `tx` | string | a material's texture as a small PNG (`previews/<slug>-tex.png`), shown beside its preview |
 | `form` | string | how its children are laid out (§5.1): `pack` (default), `orbit`, `web`, `tree`, `ladder` (rows by `quiz.row`, the bottom row first, never split into groups: the Onboarding view) |
 | `quiz` | object | Onboarding view only: a concept's description parts (`does`, `use`), examples (`ex`), question generators (`gen`) and `row`; on the view's root, the `tables` the generators draw from (`Docs/Onboarding/README.md`) |
+| `loop` | object | Loops view only: the classic loop map's shape. `ph` the steps of one pass (names; `pd` their notes), `at` the step of its parent it happens in, `core` the loop its parent is built round, `reps` passes per step of the parent, `tier` + `term`, `dv` its drivers; on the view's root, `tiers` and `drivers` for the clock strip and panes. The page draws a record with `ph` as a ring with its steps on the rim (§5) |
 
 ## 4. Relations
 
@@ -385,6 +386,27 @@ The pictures (`pics/<path under Assets/>`) are shrunk when copied beside the pag
 JPEG, the rest as 128-colour PNG) and ride in `pics-<n>.json` bundles of at most 80, listed in `atlas.json` as `pics`
 and fetched the first time a depiction needs one. Keep bundles small: a file with hundreds of embedded pictures can't
 be reviewed, and then guests from outside the organisation can't open the map.
+
+### 5.11 The Loops view: the classic loop map, inside the atlas
+
+Garrett, 2026-12-11: bring the good parts of the old loop atlas (`loops.html`) into the atlas, so nobody needs the
+classic page. A record with `loop.ph` (VIEWS.md §3) is drawn as the classic map drew a loop: its **steps** go round its
+rim, numbered and named, with an arrow from each to the next and a pulse that goes round once per pass; the faster
+loops it is made of sit inside on a ring in the order of the step they happen in (`loop.at`), each joined to that
+step by a thin line; the **core** loop (`loop.core`: a sitting in the long game, a role in a round, the kit in a role)
+sits large in the middle; `loop.reps` rides on the circle as a pass-count badge (×4); open holes are one red diamond
+on the rim with their count. Everything else such a loop holds (its code, sources, links to other views, holes, build
+order) goes into one **card** in the top slot, which carries the loop's tier, name and time for one pass; zoom into the
+card to read what it holds. So a loop shows loops, and no unlabelled cluster packs into it. Tap a step's name to read
+what happens in it; the card panel lists the steps under **One pass**, with the loops that happen in each.
+
+Each round holds its **role** (the kit's job in that game, `model.json` `roles`, with its own steps) and, inside it, a
+**kit** slot (`loop.alias` = `L:vessel/{V}`) that the page fills with the vessel picked in the bar under the map; the
+verbs that lead in that game (`loop.lead`) are bright, the rest faint. The bar under the map (Loops view only) holds
+the **clock** (every tier on one log time axis, the selected loop's time for one pass lit on it), the kit vessel, a
+driver filter, and three panes over the map: **Timescales** (every loop on one clock, slowest first, passes per
+parent step), **Drivers** (loops per driver per tier; pick one to light its loops on the map) and **Holes** (every
+open hole by tier with its proposed fill). The classic Board's work lives in the Ideas and Tasks views.
 
 ## 6. A view
 

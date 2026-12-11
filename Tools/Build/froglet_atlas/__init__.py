@@ -26,6 +26,8 @@ RECORD_KEYS = {"img", "form", "mesh", "tx", "big", "vs",
     "ps", "doc", "tier", "el", "lid",
     # Onboarding view: a concept's description parts, examples and question generators (Docs/Onboarding/README.md)
     "quiz",
+    # Loops view: a loop's steps, the step it hangs off, its pass count, tier and drivers (VIEWS.md section 3)
+    "loop",
 }
 LAYERS = {"now", "plan", "prop", "x"}
 
