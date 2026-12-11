@@ -31063,3 +31063,12 @@ EditMode tests, any render, the profiler.
 - [ ] `foldDrops` off on `QuasicrystalStarShieldConfig`: drops shed one debris piece again.
 - [ ] Browser Toybox or any build without Entities Graphics: star-shield drops shed debris (the fold is entity-path only) and nothing is drawn wrong.
 - [ ] Profiler, Quasicrystal Lab with the field on: compare a frame that drops shields with `foldDrops` on and off (frame time, GC Alloc, entity count). Expected: no debris entity on a fold, and no closure allocated by a colour transition that has no callback; note what a drop and an engage still allocate. If the cost allows, raise `maxChangesPerSecond` above 12 and note the value that holds frame time.
+
+## Squirrel: the Boost Ring's cooldown is Time's, its prisms are Mass's (2026-12-11, canon finding:tempo-leaks)
+
+`SquirrelTubeActionSO.cooldownMultiplierAtFullTime` (asset key unchanged) now reads Time; new
+`segmentsMultiplierAtFullMass` (1.5) makes each ring 8 -> 12 danger prisms at Mass 10. Not run in Unity; refcompile only.
+- [ ] Toy Box, Squirrel, all elements 0: RT lays one ring of 8 danger prisms; 20 s veil on the Mass card, as before.
+- [ ] Element Charger, Mass 10, Time 0: the ring has 12 prisms, evenly spaced, not touching; the cooldown is still 20 s. Fly the centre: the hull clears the ring, the resting skimmer still grazes it.
+- [ ] Time 10, Mass 0: 8 prisms, cooldown 10 s, the veil still sweeps the Mass card. Mass 5: Twin Rings lays two rings of 10.
+- [ ] Two clients (MPPM), one Squirrel at Mass 10 lays a ring: both screens show 12 prisms in the same places.
