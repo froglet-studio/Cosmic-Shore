@@ -167,7 +167,7 @@ def RULES_DOC() -> dict:  # noqa: N802
 # ------------------------------------------------------------------------------------------------- subjects
 def hull_of(rid: str, r: dict) -> str | None:
     for i in [rid] + list(r.get("x") or []):
-        m = re.match(r"^(?:V:|L:vessel/|kit:|A:|L:verb/|L:combo/)([A-Za-z]+)", i)
+        m = re.match(r"^(?:V:|L:vessel/|kit:|A:|L:verb/|L:combo/|canon:grammar/)([A-Za-z]+)", i)
         if m and m.group(1) in fleet_hulls():
             return m.group(1)
     return None
@@ -175,7 +175,7 @@ def hull_of(rid: str, r: dict) -> str | None:
 
 def element_of(rid: str, r: dict) -> str | None:
     for i in [rid] + list(r.get("x") or []):
-        m = re.match(r"^(?:A:|L:verb/)[A-Za-z]+/(\w+)$", i) or re.match(r"^E:(\w+)$", i)
+        m = re.match(r"^(?:A:|L:verb/|canon:grammar/)[A-Za-z]+/(\w+)$", i) or re.match(r"^(?:E:|bucket:canon/)(\w+)$", i)
         if m and m.group(1) in ELEMENTS:
             return m.group(1)
     for f in r.get("f") or []:
@@ -230,9 +230,109 @@ def _hud(key):
             if one:
                 return one
             parts = [p for p in (icon_of(q) for q in x.get("parts") or []) if p]
-            return parts or None
-        return icon_of(x.get(key))
+            if parts:
+                return parts
+            own = own_icon(h, el, r)
+            if own:
+                UNWIRED[(h, el)] = own
+            return own
+        if key == "upgraded" and el == "Omni":
+            return None  # an omni ability has no level-5 upgrade
+        return icon_of(x.get(key)) or icon_of(seat_upgraded(x.get("prefab") or "").get(el))
     return res
+
+
+UNWIRED: dict = {}  # (hull, element) -> an ability icon drawn for the ability that its HUD does not wire (LOCKED there)
+
+
+@lru_cache(maxsize=64)
+def seat_upgraded(prefab: str) -> dict:
+    """{element: level-5 picture} from a crew HUD's seatIcons (the Goby's: each seat's own icon and its upgraded one,
+    `gobyUpgraded` / `pistolUpgraded`), for a HUD whose abilityIcons rows leave upgradedSprite empty."""
+    if not prefab:
+        return {}
+    try:
+        text = (fa.REPO / prefab).read_text(errors="replace")
+    except OSError:
+        return {}
+    if "seatIcons:" not in text:
+        return {}
+    block = re.split(r"\n  [A-Za-z]", text.split("seatIcons:", 1)[1], maxsplit=1)[0]
+    out, gp = {}, guid_paths()
+    names = {1: "Charge", 2: "Mass", 3: "Space", 4: "Time"}
+    for m in re.finditer(r"- element: (\d+)\n((?:    .*\n?)+)", block):
+        el = names.get(int(m.group(1)))
+        for g in re.findall(r"\w+Upgraded: \{fileID: \d+, guid: ([0-9a-f]{32})", m.group(2)):
+            if el and g in gp:
+                out.setdefault(el, gp[g])
+    return out
+
+
+@lru_cache(maxsize=1)
+def ability_maps() -> dict:
+    """{hull: {element: {label, upgrade, ...}}} from the shipped ability maps (Resources/ElementalAbilityMaps)."""
+    try:
+        from froglet_atlas.views.fleet import ability_map  # noqa: PLC0415
+    except Exception:  # noqa: BLE001
+        return {}
+    out = {}
+    for p in sorted((fa.REPO / "Assets" / "Resources" / "ElementalAbilityMaps").glob("*.asset")):
+        try:
+            out[p.stem] = ability_map(p.read_text(errors="replace"))
+        except Exception:  # noqa: BLE001
+            continue
+    return out
+
+
+def camel(s: str) -> str:
+    return "".join(w[:1].upper() + w[1:] for w in re.findall(r"[A-Za-z0-9]+", re.sub(r"['\u2019]", "", s or "")))
+
+
+def own_icon(hull: str, el: str, r: dict) -> str | None:
+    """An icon named exactly after the ability in its hull's icon folder (AbilityIcons/<Hull>/<Hull>_<Ability>.png),
+    drawn for an ability whose HUD slot has none. Never a -PLACEHOLDER file and never a part (Parts/ are fragments)."""
+    d = fa.REPO / "Assets" / "_Graphics" / "Icons" / "AbilityIcons" / hull
+    if not d.is_dir():
+        return None
+    label = ((ability_maps().get(hull) or {}).get(el) or {}).get("label") or ""
+    for name in dict.fromkeys([label, r.get("n") or ""]):
+        for piece in [name] + [x for x in re.split(r"\s*/\s*", name) if x != name]:
+            c = camel(piece)
+            if len(c) >= 4:
+                got = icon_of(f"Assets/_Graphics/Icons/AbilityIcons/{hull}/{hull}_{c}.png")
+                if got:
+                    return got
+    return None
+
+
+def art_to_make(views) -> list[dict]:
+    """The level-5 icons, trails and game icons the atlas would draw if the art existed: what the game needs made
+    (the /ability-icon skill for ability icons, /cardart for game card art), never drawn by the atlas."""
+    out = []
+    have_l5 = {(hull_of(i, r), element_of(i, r)) for v in views if not v.external for i, r in v.records.items()
+               if r.get("k") == "ability" and (r.get("vs") or {}).get("l5_icon")}
+    for h, els in sorted(ability_maps().items()):
+        for el, m in els.items():
+            if el in ("Time", "Charge", "Mass", "Space") and m.get("upgrade") and (h, el) not in have_l5:
+                f = f"Assets/_Graphics/Icons/AbilityIcons/{h}/{h}_{camel(m['upgrade'])}.png"
+                out.append({"what": "l5_icon", "for": f"{h} {el}", "name": m["upgrade"],
+                            "file": f + (" (a file by this name exists; the HUD does not wire it as the level-5 icon)"
+                                         if (fa.REPO / f).is_file() else "")})
+    for v in views:
+        if v.external or v.id != "fleet":
+            continue
+        for i, r in v.records.items():
+            if r.get("k") == "vessel" and not (r.get("vs") or {}).get("trail"):
+                h = hull_of(i, r)
+                old = sprite_fields(class_asset(h)).get("TrailPreviewImage") if h else None
+                out.append({"what": "trail", "for": r.get("n"), "name": "trail shape card",
+                            "file": f"TrailPreviewImage on {class_asset(h)}" + (f" (now {Path(old).name}, another vessel's)" if old else "")})
+    for (vid, k, s_), ids in SHARED_IDS.items():
+        for rid in ids:
+            if s_ == "game_icon":
+                out.append({"what": "game_icon", "for": rid, "name": "arcade card icon",
+                            "file": "IconActive (now a shared legacy icon)"})
+    return out
 
 
 @lru_cache(maxsize=64)
@@ -274,6 +374,38 @@ def _game_field(field):
     return res
 
 
+def _norm(x: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (x or "").lower())
+
+
+def _named_keys(rid: str, r: dict) -> list[str]:
+    """What a container is named after: its name, and the last piece of its id (lane:astroleague, bucket:tests/g/bends,
+    bucket:ideas/on/v-sparrow). Exact matches only, so "Guide" never becomes the Honeyguide."""
+    tail = re.split(r"[:/.]", rid)[-1]
+    tail = re.sub(r"^[vg]-", "", tail)
+    return [k for k in dict.fromkeys([_norm(r.get("n")), _norm(tail)]) if len(k) >= 3]
+
+
+def _named_vessel(rid, r):
+    hulls = {_norm(h): h for h in fleet_hulls()}
+    for k in _named_keys(rid, r):
+        if k in hulls:
+            return icon_of(sprite_fields(class_asset(hulls[k])).get("IconActive"))
+    return None
+
+
+GAME_ASSETS: dict = {}  # normalised game name / id -> its SO_ArcadeGame asset (filled by apply from the games view)
+
+
+def _named_game(rid, r):
+    if _named_vessel(rid, r):
+        return None  # BrittleStar is the vessel, BrittleStarTime the game
+    for k in _named_keys(rid, r):
+        if k in GAME_ASSETS:
+            return icon_of(sprite_fields(GAME_ASSETS[k]).get("CardBackground"))
+    return None
+
+
 def _chain(rid, r):
     ch = chain_of(r)
     return ch if len(ch) >= 2 else None
@@ -293,6 +425,8 @@ RESOLVERS = {
     "game_icon": _game_field("IconActive"),
     "game_card": _game_field("CardBackground"),
     "chain": _chain,
+    "named_vessel": _named_vessel,
+    "named_game": _named_game,
     "own": lambda rid, r: r.get("img"),
     "own_mesh": lambda rid, r: r.get("mesh"),
 }
@@ -344,6 +478,12 @@ def apply(views, doc: dict | None = None) -> int:
     if not doc:
         return 0
     n, shared = 0, defaultdict(list)
+    for v in views:  # the games, by name and id, for the containers named after one
+        if v.id == "games" and not v.external:
+            for rid, r in v.records.items():
+                if r.get("k") == "game" and str(r.get("path") or "").endswith(".asset"):
+                    for k in (_norm(r.get("n")), _norm(rid.split(":", 1)[-1])):
+                        GAME_ASSETS.setdefault(k, r["path"])
     for v in views:
         if v.external:
             continue
@@ -373,18 +513,34 @@ def apply(views, doc: dict | None = None) -> int:
             if vs:
                 r["vs"] = vs
                 n += 1
-    # a `distinct` layer drops a picture more than 3 records share (the 89 game cards that all show one legacy icon)
+    # a `distinct` layer drops a picture more records share than it allows (`distinct: true` allows 3; a number sets
+    # it): the 87 game cards that all show one legacy icon, the trail card of one vessel that seven others reuse. The
+    # record the picture is named after keeps it (Urchin keeps "Urchin Trail.png"; the Grizzly that reuses it does not)
     byid = {v.id: v for v in views}
-    for (vid, k, s_, _), ids in shared.items():
-        if len(ids) > 3:
+    limit = {(e["kind"], l["show"]): (3 if l.get("distinct") is True else int(l["distinct"]))
+             for e in doc.get("depict") or [] for l in e.get("layers") or [] if l.get("distinct")}
+    for (vid, k, s_, pic), ids in shared.items():
+        if len(ids) > limit.get((k, s_), 3):
+            stem = re.sub(r"[^a-z0-9]", "", Path(json.loads(pic)).stem.lower()) if pic.startswith('"') else ""
+            dropped = []
             for rid in ids:
                 r = byid[vid].records[rid]
+                nm = re.sub(r"[^a-z0-9]", "", (hull_of(rid, r) or r.get("n") or "").lower())
+                if nm and len(nm) >= 4 and stem.startswith(nm):
+                    continue
                 r["vs"].pop(s_, None)
-            NOT_DISTINCT[(vid, k, s_)] = NOT_DISTINCT.get((vid, k, s_), 0) + len(ids)
+                if not r["vs"] or set(r["vs"]) == {"el"}:
+                    r.pop("vs", None)
+                dropped.append(rid)
+            NOT_DISTINCT[(vid, k, s_)] = NOT_DISTINCT.get((vid, k, s_), 0) + len(dropped)
+            SHARED_PICS.setdefault((vid, k, s_), []).append(json.loads(pic))
+            SHARED_IDS.setdefault((vid, k, s_), []).extend(dropped)
     return n
 
 
 NOT_DISTINCT: dict = {}
+SHARED_PICS: dict = {}  # (view, kind, source) -> the pictures dropped for being shared
+SHARED_IDS: dict = {}   # (view, kind, source) -> the records that lost them
 
 
 def page_rules(doc: dict | None = None) -> list[dict]:
@@ -413,17 +569,19 @@ def report(views, doc: dict | None = None) -> dict:
         for v in views:
             if v.external or (d.get("views") and v.id not in d["views"]):
                 continue
-            recs = [(i, r) for i, r in v.records.items() if r.get("k") == d["kind"]]
-            if not recs:
+            allrecs = [(i, r) for i, r in v.records.items() if r.get("k") == d["kind"]]
+            if not allrecs:
                 continue
             for layer in d.get("layers") or []:
                 s = layer["show"]
+                recs = [(i, r) for i, r in allrecs if applies(s, i, r)]
                 have = [i for i, r in recs if (r.get("vs") or {}).get(s)]
                 rows.append({"view": v.id, "kind": d["kind"], "show": s, "at": layer.get("at", "centre"),
                              "from": layer.get("from", 0), "to": layer.get("to"), "have": len(have), "of": len(recs)})
-                for i, r in recs:
-                    if not (r.get("vs") or {}).get(s):
-                        missing[f"{v.id}/{d['kind']}/{s}"].append(r.get("n") or i)
+                for i, r in recs if not layer.get("optional") else []:  # an optional layer draws where it matches
+                    m_ = missing[f"{v.id}/{d['kind']}/{s}"]
+                    if not (r.get("vs") or {}).get(s) and (r.get("n") or i) not in m_:
+                        m_.append(r.get("n") or i)
     # pictures a depiction shows that come from a legacy or placeholder folder: the game shows them too, so they are
     # art to replace (the atlas shows what the game shows, never a nicer stand-in)
     suspect = defaultdict(list)
@@ -435,9 +593,10 @@ def report(views, doc: dict | None = None) -> dict:
                 for pic in val if isinstance(val, list) else [val]:
                     if isinstance(pic, str) and re.search(r"\{LEGACY\}|PLACEHOLDER", pic, re.I):
                         suspect[f"{v.id}/{r.get('k')}/{k}"].append(f"{r.get('n')} ({pic.split('/')[-1]})")
-    # picture fields on the game's own assets that no depiction reads
+    # picture fields on the game's own assets that no depiction reads (fields looked at and passed over, with the
+    # reason, are listed under `considered` in the YAML and not reported again)
     used_fields = {FIELDS_READ[l["show"]] for d in doc.get("depict") or [] for l in d.get("layers") or []
-                   if l.get("show") in FIELDS_READ}
+                   if l.get("show") in FIELDS_READ} | set(doc.get("considered") or {})
     unread = Counter()
     examples = defaultdict(list)
     for h in fleet_hulls():
@@ -457,6 +616,7 @@ def report(views, doc: dict | None = None) -> dict:
                         examples[("game", f)].append(pic)
     # kinds with no depiction whose records have pictures named after them somewhere under Assets/
     stems = defaultdict(list)
+    generic = {re.sub(r"[^a-z0-9]", "", str(w).lower()) for w in doc.get("generic_words") or []}
     for f in (fa.REPO / "Assets").rglob("*"):
         if f.suffix.lower() in IMAGE_EXT and "{LEGACY}" not in f.parts:
             stems[re.sub(r"[^a-z0-9]", "", f.stem.lower())].append(str(f.relative_to(fa.REPO)))
@@ -471,9 +631,11 @@ def report(views, doc: dict | None = None) -> dict:
             if not k or (k, ()) in kinds_with or (k, (v.id,)) in kinds_with or r.get("img") or k in ("root", "group"):
                 continue
             nm = re.sub(r"[^a-z0-9]", "", (r.get("n") or "").lower())
-            if len(nm) < 5:
+            if len(nm) < 5 or nm in generic:
                 continue
-            hits = [s for s in keys if s.startswith(nm) or (len(nm) >= 6 and nm in s)]
+            # the picture's own name is the record's name, alone or after a prefix (fauna_shark, Icon_Settings): a
+            # record called "Fauna" must not take fauna_shark.png
+            hits = [s for s in keys if s == nm or (s.endswith(nm) and len(s) - len(nm) <= 6)]
             if hits:
                 by_kind[k].append((r.get("n"), stems[hits[0]][0]))
         for k, lst in by_kind.items():
@@ -481,7 +643,11 @@ def report(views, doc: dict | None = None) -> dict:
             candidates.append({"view": v.id, "kind": k, "records": n_kind, "with_picture": len(lst),
                                "examples": lst[:4]})
     candidates.sort(key=lambda c: -c["with_picture"])
-    return {"layers": rows, "missing": {k: v[:12] + ([f"... {len(v) - 12} more"] if len(v) > 12 else [])
+    pv = previews()
+    return {"previews_built": bool(pv), "unwired": [{"for": f"{h} {el}", "icon": p} for (h, el), p in sorted(UNWIRED.items())],
+            "shared": [{"view": a, "kind": b, "show": c, "pictures": sorted(set(ps))} for (a, b, c), ps in SHARED_PICS.items()],
+            "art_to_make": art_to_make(views),
+            "layers": rows, "missing": {k: v[:12] + ([f"... {len(v) - 12} more"] if len(v) > 12 else [])
                                         for k, v in missing.items()},
             "suspect": {k: sorted(set(v))[:12] + ([f"... {len(set(v)) - 12} more"] if len(set(v)) > 12 else [])
                         for k, v in suspect.items()},
@@ -491,8 +657,18 @@ def report(views, doc: dict | None = None) -> dict:
             "candidates": candidates}
 
 
+def applies(show: str, rid: str, r: dict) -> bool:
+    """Whether a source can exist for the record at all: an omni ability has no level-5 upgrade."""
+    return not (show == "l5_icon" and element_of(rid, r) == "Omni")
+
+
 def print_report(rep: dict) -> None:
-    print("Depictions: what each layer resolved (have / records)")
+    if not rep.get("previews_built"):
+        print("NOTE: Docs/LoopAtlas/previews-out is not built, so model, model_mesh and the pilots' own pictures show as\n"
+              "missing. Build them first (as the publish does): python3 Tools/Build/asset_previews.py build --only models\n"
+              "and python3 Tools/Build/lore.py pictures.\n")
+    print("Depictions: what each layer resolved (have / records; a layer that cannot apply to a record, such as an\n"
+          "omni ability's level-5 icon, does not count it)")
     for r in rep["layers"]:
         rng = f"{r['from']}-{r['to'] or ''}px"
         print(f"  {r['view']:<8} {r['kind']:<8} {r['show']:<15} {r['at']:<7} {rng:<10} {r['have']:>4} / {r['of']}")
@@ -500,8 +676,26 @@ def print_report(rep: dict) -> None:
         print("\nMissing (the source found no picture):")
         for k, names in rep["missing"].items():
             print(f"  {k}: {', '.join(map(str, names))}")
+    shared = {(d["view"], d["kind"], d["show"]): d["pictures"] for d in rep.get("shared") or []}
     for d in rep.get("not_distinct") or []:
-        print(f"\nNot distinct: {d['records']} {d['view']}/{d['kind']} records share one {d['show']} picture, so it is not drawn.")
+        pics = ", ".join(p.split("/")[-1] for p in shared.get((d["view"], d["kind"], d["show"]), []))
+        print(f"\nNot distinct: {d['records']} {d['view']}/{d['kind']} records lose a {d['show']} picture other records "
+              f"share, so it is not drawn ({pics}).")
+    if rep.get("unwired"):
+        print("\nAbility icons drawn from the hull's icon folder that its HUD does not wire (LOCKED in the game):")
+        print("  " + "; ".join(f"{u['for']} ({u['icon'].split('/')[-1]})" for u in rep["unwired"]))
+    if rep.get("art_to_make"):
+        print("\nArt to make (the atlas draws it once it exists; ability icons by /ability-icon, card art by /cardart):")
+        by = defaultdict(list)
+        for a in rep["art_to_make"]:
+            by[a["what"]].append(a)
+        for what, lst in by.items():
+            print(f"  {what} ({len(lst)}):")
+            if what == "game_icon":  # one line: every one is the same field on its own SO_ArcadeGame
+                print("    IconActive is a shared legacy icon on " + ", ".join(a["for"].split(":")[-1] for a in lst))
+                continue
+            for a in lst[:200]:
+                print(f"    {a['for']}: {a['name']} -> {a['file']}")
     if rep.get("suspect"):
         print("\nPictures the game shows from a legacy or placeholder folder (art to replace):")
         for k, names in rep["suspect"].items():
