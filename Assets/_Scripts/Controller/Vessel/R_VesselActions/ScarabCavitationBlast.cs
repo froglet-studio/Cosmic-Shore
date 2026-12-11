@@ -32,13 +32,16 @@ namespace CosmicShore.Gameplay
     /// declines to fire while it is recharging. That split is deliberate: dodging is mobility and
     /// should never be rationed, while the destructive punch is a resource.
     ///
-    /// CHARGE sets how often the shove fires (Garrett, 2026-11-11: "scarab charge parameter can switch to the
-    /// cooldown on its shove plate"): the wait is <see cref="cooldownSeconds"/> times <see cref="cooldownScale"/>, 4.25 s
-    /// at rest down to 2.125 s at Charge 10 as shipped on Scarab.prefab (2.5 s until 2026-11-19, when the Broadside judge put
-    /// the knee at 4.25 s; the field default below is the old value), read at the pilot's REPLICATED level when the plate is asked whether it is
-    /// ready, so every machine that runs the dash agrees. From 2026-10-29 to 2026-11-10 Charge scaled the shove's petal
-    /// bite instead (x1 -> x2.5), a dial in whole petals and too coarse to tune; the bite is the flat price again. The
-    /// retired Charge-5 "Cavitation Shear" (shielded prisms destroyed outright) stays retired.
+    /// TIME sets how often the shove fires, CHARGE how wide it hits (canon finding:tempo-leaks, Garrett's overnight
+    /// build 2026-12-11). The wait is <see cref="cooldownSeconds"/> times <see cref="cooldownScale"/>: 4.25 s at rest down
+    /// to 2.125 s at Time 10 as shipped on Scarab.prefab. A faster recharge is a rate, Time's verb, so the same numbers
+    /// that Charge carried from 2026-11-11 (Garrett: "scarab charge parameter can switch to the cooldown on its shove
+    /// plate") now read the pilot's Time level. Charge keeps a STRIKE reading on the same plate: <see cref="plateRadiusScale"/>
+    /// widens the punch x1 at rest to x1.5 at Charge 10 (the plate's length follows its radius on the blast prefab, so a
+    /// charged shove claims a bigger slab of the sea). Both are read at the pilot's REPLICATED level when the plate fires,
+    /// so every machine that runs the dash agrees. From 2026-10-29 to 2026-11-10 Charge scaled the shove's petal bite
+    /// instead (x1 -> x2.5), a dial in whole petals and too coarse to tune; the bite stays the flat price. The retired
+    /// Charge-5 "Cavitation Shear" (shielded prisms destroyed outright) stays retired.
     ///
     /// CHARGE 5 — "BACKDRAFT": THE PLATE CLAIMS ITS OWN MIRROR IMAGE (SCARAB.md §3.9). At rest the
     /// shove only PUSHES: the volume runs from the hull forward. At Charge 5 it is reflected
@@ -80,14 +83,19 @@ namespace CosmicShore.Gameplay
                  "be measured. Matches the shipped Scarab hull, a single 4.5-unit sphere.")]
         [SerializeField, Min(0.1f)] float fallbackVesselRadius = 4.5f;
 
-        [Header("Cooldown (CHARGE)")]
-        [Tooltip("Seconds between blasts at the RESTING Charge level. Charge scales it (cooldownScale).")]
+        [Tooltip("CHARGE -> the shove's strike: the plate's radius (and so its length) is radiusPerVesselRadius x the hull " +
+                 "radius x this, by the pilot's replicated Charge. x1 at rest, x1.5 at Charge 10; the floor keeps a " +
+                 "drained Scarab's punch from shrinking below half its resting width.")]
+        [SerializeField] ElementalFloat plateRadiusScale = ElementalFloat.Multiplier(1f, 1.5f, Element.Charge, 0.5f);
+
+        [Header("Cooldown (TIME)")]
+        [Tooltip("Seconds between blasts at the RESTING Time level. Time scales it (cooldownScale).")]
         [SerializeField, Min(0f)] float cooldownSeconds = 2.5f;
 
-        [Tooltip("CHARGE → the shove's pace: how many times cooldownSeconds the plate waits, by the pilot's replicated " +
-                 "Charge. x1 at rest, x0.5 at Charge 10 (2.5 s → 1.25 s), extrapolated through the deficit and " +
+        [Tooltip("TIME → the shove's pace: how many times cooldownSeconds the plate waits, by the pilot's replicated " +
+                 "Time. x1 at rest, x0.5 at Time 10 (4.25 s → 2.125 s as shipped), extrapolated through the deficit and " +
                  "overcharge bands; the floor keeps an overcharged Scarab from firing every frame.")]
-        [SerializeField] ElementalFloat cooldownScale = ElementalFloat.Multiplier(1f, 0.5f, Element.Charge, 0.25f);
+        [SerializeField] ElementalFloat cooldownScale = ElementalFloat.Multiplier(1f, 0.5f, Element.Time, 0.25f);
 
         IVesselStatus _status;
         ScarabJukeController _juke;
@@ -97,7 +105,7 @@ namespace CosmicShore.Gameplay
         bool _wasReady = true;
         bool _warnedUnmeasurableHull;
 
-        /// <summary>True while the blast is ready — the HUD's Charge-row readout.</summary>
+        /// <summary>True while the blast is ready — the HUD's Shove (Charge-row) card readout.</summary>
         public bool IsBlastReady => Time.time - _lastFireTime >= _cooldownAtFire;
 
         /// <summary>
@@ -135,15 +143,20 @@ namespace CosmicShore.Gameplay
             OnBlastReadyChanged?.Invoke(ready, _cooldownAtFire);
         }
 
-        /// <summary>The wait between blasts: the resting cooldown times CHARGE's scale at the pilot's replicated level.
-        /// Snapshotted when a blast fires (<see cref="_cooldownAtFire"/>), so a Charge change mid-recharge moves the
+        /// <summary>The wait between blasts: the resting cooldown times TIME's scale at the pilot's replicated level.
+        /// Snapshotted when a blast fires (<see cref="_cooldownAtFire"/>), so a Time change mid-recharge moves the
         /// NEXT wait, never the running one, and the HUD's sweep and the readiness always agree.</summary>
         float CurrentCooldown() => cooldownSeconds * Mathf.Max(0f, cooldownScale.EvaluateReplicated(_status));
 
-        /// <summary>The same wait at a normalized Charge level (0 at rest, 1 at Charge 10, -0.5 to 1.5 at the band's
+        /// <summary>The same wait at a normalized Time level (0 at rest, 1 at Time 10, -0.5 to 1.5 at the band's
         /// ends): the pure form, for tests and the numbers the docs quote.</summary>
-        public float CooldownSecondsAtLevel(float chargeLevel01) =>
-            cooldownSeconds * Mathf.Max(0f, cooldownScale.EvaluateAtNormalizedLevel(chargeLevel01));
+        public float CooldownSecondsAtLevel(float timeLevel01) =>
+            cooldownSeconds * Mathf.Max(0f, cooldownScale.EvaluateAtNormalizedLevel(timeLevel01));
+
+        /// <summary>CHARGE's widening of the plate at a normalized Charge level (1 at rest, 1.5 at Charge 10): the pure
+        /// form of the multiplier <see cref="HandleJukeFired"/> applies to the measured radius.</summary>
+        public float PlateRadiusScaleAtLevel(float chargeLevel01) =>
+            Mathf.Max(0f, plateRadiusScale.EvaluateAtNormalizedLevel(chargeLevel01));
 
         /// <summary>
         /// CHARGE 5, "Backdraft": the plate also claims its mirror image behind the hull, so the
@@ -268,7 +281,9 @@ namespace CosmicShore.Gameplay
             Vector3 upHint = Mathf.Abs(Vector3.Dot(dir, ship.up)) > 0.999f ? ship.forward : ship.up;
             var rotation = Quaternion.LookRotation(dir, upHint);
 
-            float radius = ResolveVesselColliderRadius() * radiusPerVesselRadius;
+            // CHARGE widens the punch (strike), read at the replicated level like the cooldown.
+            float radius = ResolveVesselColliderRadius() * radiusPerVesselRadius
+                           * Mathf.Max(0f, plateRadiusScale.EvaluateReplicated(_status));
 
             // Charge 5 (Backdraft) decides the mirror, per fire; the reach is the prefab's.
             bool backdraft = PlateMirrors(_status.ElementalAbilityHandler != null

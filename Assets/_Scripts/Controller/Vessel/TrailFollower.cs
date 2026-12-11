@@ -23,6 +23,9 @@ namespace CosmicShore.Gameplay
         TrailFollowerDirection direction;
         public TrailFollowerDirection Direction { get { return direction; } }
 
+        /// <summary>Index of the block the follower is on in <see cref="AttachedTrail"/>'s list.</summary>
+        public int AttachedIndex => attachedBlockIndex;
+
         /// <summary>
         /// The projected point ON the trail's centerline for the current index + lerp. The
         /// follower deliberately does NOT write the vessel's transform: the ride composes the

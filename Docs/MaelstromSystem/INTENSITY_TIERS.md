@@ -12,7 +12,7 @@ A Maelstrom at intensity N deals only tier N's games. Every arcade card is in ex
 | 1 | Beginner | only games a new player can pick up and play | 6 |
 | 2 | Great | games we are afraid to change because they are so polished | 1 |
 | 3 | Good | already very fun, room to improve: we want feedback | 7 |
-| 4 | Floor | everything else: played to find games we can raise into 1-3 | 73 |
+| 4 | Floor | everything else: played to find games we can raise into 1-3 | 72 |
 
 ## How the examples fit the model
 
@@ -53,7 +53,7 @@ Each example scored by the model alone (its verdict and any blocker set aside):
 | Breakwater | Sparrow | 0.63 | 3 | 12 | 11.2 | 55 (7) | model | good: maturity 0.63 (mature, not proven settled and widely played) |
 | Serpentine | Serpent | 0.60 | 4 | 28 | 23.6 | 30 (7) | model | good: maturity 0.60 (mature, not proven settled and widely played) |
 
-## 4 Floor (73)
+## 4 Floor (72)
 
 | Game | Hull | Maturity | People | Flights | Ability/min | Commits (14 d) | Placed by | Why |
 |---|---|---:|---:|---:|---:|---:|---|---|
@@ -85,7 +85,6 @@ Each example scored by the model alone (its verdict and any blocker set aside):
 | Snap | Goby | 0.22 | 0 | 0 | - | 18 (2) | model | floor: maturity 0.22, no human flight with recorded input long enough to judge it |
 | Slip Line | Honeyguide | 0.21 | 1 | 3 | 0.8 | 2 (2) | model | floor: maturity 0.21, 0.8 ability presses a minute (not a pick-up game) |
 | Kelpwood | Angler | 0.20 | 1 | 3 | 4.9 | 2 (2) | model | floor: maturity 0.20, no human flight with recorded input long enough to judge it |
-| Fulmen | Stoat | 0.20 | 0 | 0 | - | 22 (3) | model | floor: maturity 0.20, no human flight with recorded input long enough to judge it |
 | Hood | Serpent | 0.19 | 1 | 1 | 8.8 | 3 (3) | model | floor: maturity 0.19, 8.8 ability presses a minute (not a pick-up game) |
 | Shatterplane | BrittleStar | 0.18 | 1 | 1 | 4.9 | 3 (3) | model | floor: maturity 0.18, 4.9 ability presses a minute (not a pick-up game) |
 | Sirocco | TigerMoth | 0.18 | 0 | 0 | - | 9 (0) | model | floor: maturity 0.18, no human flight with recorded input long enough to judge it |

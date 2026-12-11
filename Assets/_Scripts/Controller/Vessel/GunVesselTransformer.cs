@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using CosmicShore.Data;
 using CosmicShore.Gameplay;
@@ -111,6 +112,30 @@ namespace CosmicShore.Gameplay
                  "and disagree at the same time.")]
         [SerializeField, Range(0f, 1f)] float reverseThrottleScale = 1f;
 
+        [Header("One-thumb sphere (rework rw-urchin-1xe8jv, URCHIN_REWORK.md)")]
+        [Tooltip("ON: a human pilot drives forward on RT and reverse on LT (analog, RT - LT), on " +
+                 "a trail and off it, and steers off the LEFT STICK ALONE: off a trail it pitches " +
+                 "and yaws with no roll input (a sphere does not care about roll); on a trail " +
+                 "left/right rolls round the rail and up/down points along it. OFF: the dual-stick " +
+                 "XDiff throttle and two-stick steering the Urchin shipped with. The AI flies " +
+                 "the same controls (AIPilot writes the triggers and the left stick).")]
+        [SerializeField] bool triggerThrottle;
+
+        [Tooltip("One-thumb sphere on a trail: degrees per second the hull rolls round the rail " +
+                 "at full left stick, before the speed term. Matches the fleet's roll feel at " +
+                 "cruise; raise it if orbiting the rail feels sluggish.")]
+        [SerializeField] float railRollRate = 120f;
+
+        [Tooltip("One-thumb sphere on a trail: seconds the camera eases to a new rail pose - when the " +
+                 "hull latches on, and when releasing both triggers works out forward and back again " +
+                 "from where you face. The hull's camera blend length.")]
+        [SerializeField] float railRelatchBlend = 0.35f;
+
+        [Tooltip("ON (the reworked Urchin): a prism you ride grows in PROFILE - wider and taller " +
+                 "across the rail - and never longer, so the line you ride stays one clean track. " +
+                 "OFF: the authored growth vector, as before the rework.")]
+        [SerializeField] bool growProfile;
+
         [Tooltip("How quickly the grind speed chases the throttle (1/s, exponential) - the " +
                  "rail's WEIGHT. This is what makes letting go coast to a stop, a reversal " +
                  "swing through zero, and a friendly->hostile prism transition read as a " +
@@ -173,6 +198,14 @@ namespace CosmicShore.Gameplay
         /// broadside cannot flap the throttle mapping.</summary>
         int _facingSign = 1;
 
+        // One-thumb rail aim (URCHIN_REWORK.md section 3): the direction "away from the rail" the
+        // hull's up holds, the side the stick's centre looks to (the last roll direction), whether
+        // a trigger was held last frame, and when the current ease to a new rail pose ends.
+        Vector3 _railRadial = Vector3.up;
+        int _railChirality = 1;
+        bool _railTriggersHeld;
+        float _railBlendEnd;
+
         /// <summary>The grind's smoothed signed throttle - the rail's momentum.</summary>
         float _grindThrottle;
 
@@ -213,6 +246,8 @@ namespace CosmicShore.Gameplay
         public override void Initialize(IVessel vessel)
         {
             base.Initialize(vessel);
+            // One-thumb hull: the touch strategy, the puppetry and the AI all steer it off the left stick.
+            if (triggerThrottle) Vessel.VesselStatus.IsSingleStickControls = true;
             cameraManager = CameraManager.Instance;
             trailFollower = GetComponent<TrailFollower>();
             surfaceFollower = GetComponent<BlockscapeFollower>();
@@ -272,6 +307,47 @@ namespace CosmicShore.Gameplay
             _launchedFromTrail = null;
             _reattachBlockedUntil = 0f;
             _pendingLaunchKick = false;
+        }
+
+        /// <summary>
+        /// The hull flies the one-thumb sphere (<see cref="triggerThrottle"/>): RT/LT throttle and the
+        /// left stick, and nothing else, for a human and the AI alike (Garrett 2026-12-11: "it should
+        /// definitely only fly with the controls the vessel has"). AIPilot reads
+        /// <see cref="FliesOnTriggers"/> and writes the triggers instead of XDiff.
+        /// </summary>
+        bool OneThumb => triggerThrottle && InputStatus != null;
+
+        /// <summary>This hull's throttle is RT - LT, not the dual-stick XDiff. AIPilot drives it that way.</summary>
+        public bool FliesOnTriggers => triggerThrottle;
+
+        protected override void Pitch()
+        {
+            if (!OneThumb) { base.Pitch(); return; }
+            // Off a trail: the one-thumb pitch (SingleStickVesselTransformer). On a trail: the
+            // same stick points the hull along the rail, up one way and down the other; the
+            // facing hysteresis below decides which way the throttle runs.
+            accumulatedRotation = Quaternion.AngleAxis(
+                -InputStatus.EasedLeftJoystickPosition.y * (speed * RotationThrottleScaler + PitchScaler) * TurnScalar * FlightDeltaTime,
+                transform.right) * accumulatedRotation;
+        }
+
+        protected override void Yaw()
+        {
+            if (!OneThumb) { base.Yaw(); return; }
+            if (IsRiding) return; // on a rail, left/right is the roll round it (Roll)
+            accumulatedRotation = Quaternion.AngleAxis(
+                InputStatus.EasedLeftJoystickPosition.x * (speed * RotationThrottleScaler + YawScaler) * TurnScalar * FlightDeltaTime,
+                transform.up) * accumulatedRotation;
+        }
+
+        protected override void Roll()
+        {
+            if (!OneThumb) { base.Roll(); return; }
+            if (!IsRiding || BankIntoTurnSuppressed) return; // a sphere takes no roll input in open space
+            // While riding the hull's forward IS the rail, so a roll about it orbits the rail.
+            accumulatedRotation = Quaternion.AngleAxis(
+                -InputStatus.EasedLeftJoystickPosition.x * railRollRate * RollScalar * FlightDeltaTime,
+                transform.forward) * accumulatedRotation;
         }
 
         protected override void MoveShip()
@@ -411,6 +487,10 @@ namespace CosmicShore.Gameplay
             _facingSign = (int)trailFollower.Direction * noseVsTravel;
             _grindThrottle = ReadThrottle();
             _railOffset = transform.position - (trailFollower.CenterlinePoint + RideSurfaceOffset());
+            _railRadial = transform.up;
+            _railChirality = 1;
+            _railTriggersHeld = Mathf.Abs(_grindThrottle) > throttleDeadband;
+            _railBlendEnd = Time.time + railRelatchBlend;
         }
 
         /// <summary>
@@ -475,6 +555,60 @@ namespace CosmicShore.Gameplay
                           + half.z * Mathf.Abs(Vector3.Dot(radial, t.forward));
 
             return radial * (surface + rideSurfaceClearance);
+        }
+
+        /// <summary>
+        /// One-thumb rail facing: while a trigger is held, which way is forward along the rail is
+        /// LOCKED, so rolling and pointing never flip the run. On letting go of both triggers it is
+        /// worked out again from where the nose points (the stick's sign says which half of the arc
+        /// it is on), and the camera eases to the new pose over <see cref="railRelatchBlend"/>.
+        /// </summary>
+        void UpdateRailFacing(Vector3 axis, bool triggersHeld)
+        {
+            bool released = _railTriggersHeld && !triggersHeld;
+            _railTriggersHeld = triggersHeld;
+            if (!released) return;
+
+            float y = InputStatus.EasedLeftJoystickPosition.y;
+            if (Mathf.Abs(y) < 0.15f) return; // looking out from the rail: either way is as near
+            int faceSign = Vector3.Dot(transform.forward, axis) < 0f ? -1 : 1;
+            int sign = y < 0f ? -faceSign : faceSign;
+            if (sign == _facingSign) return;
+            _facingSign = sign;
+            _railBlendEnd = Time.time + railRelatchBlend;
+        }
+
+        /// <summary>
+        /// One-thumb rail attitude (URCHIN_REWORK.md section 3, confirmed by Garrett 2026-12-11). The
+        /// hull's up always points away from the rail. Stick left/right turns that "away" round the
+        /// rail (the hull orbits the ribbon; <see cref="RideSurfaceOffset"/> follows the up). Stick
+        /// up/down points the nose along a 180-degree arc: full up along the rail the forward way,
+        /// full down the other, centre straight out to the side - the side of the last roll
+        /// direction (the arc's chirality), chosen only while no trigger is held.
+        /// </summary>
+        void RailAim(Vector3 axis, float dt)
+        {
+            Vector2 stick = InputStatus.EasedLeftJoystickPosition;
+
+            Vector3 r = _railRadial - axis * Vector3.Dot(_railRadial, axis);
+            if (r.sqrMagnitude < 1e-6f) r = transform.up - axis * Vector3.Dot(transform.up, axis);
+            if (r.sqrMagnitude < 1e-6f) r = Vector3.Cross(axis, Mathf.Abs(axis.y) < 0.9f ? Vector3.up : Vector3.right);
+            r.Normalize();
+            if (!BankIntoTurnSuppressed && stick.x != 0f)
+                r = Quaternion.AngleAxis(-stick.x * railRollRate * RollScalar * dt, axis) * r;
+            if (!_railTriggersHeld && Mathf.Abs(stick.x) > 0.3f) _railChirality = stick.x > 0f ? 1 : -1;
+            _railRadial = r;
+
+            Vector3 along = axis * _facingSign;
+            Vector3 side = Vector3.Cross(r, along) * _railChirality;
+            float theta = Mathf.Clamp(stick.y, -1f, 1f) * 90f * Mathf.Deg2Rad;
+            Vector3 forward = along * Mathf.Sin(theta) + side * Mathf.Cos(theta);
+            var target = Quaternion.LookRotation(forward, r);
+
+            float remain = _railBlendEnd - Time.time;
+            accumulatedRotation = remain > 0f
+                ? Quaternion.Slerp(transform.rotation, target, Mathf.Clamp01(dt / remain))
+                : target;
         }
 
         /// <summary>
@@ -716,16 +850,26 @@ namespace CosmicShore.Gameplay
                 // way; anywhere inside the buffer the latched direction holds, so a bend
                 // sweeping the axis under a steady nose cannot flap the ride.
                 Vector3 axis = RibbonAxis();
-                float facingDot = Vector3.Dot(transform.forward, axis);
-                if (_facingSign > 0 ? facingDot < -facingFlipThreshold
-                                    : facingDot > facingFlipThreshold)
-                    _facingSign = -_facingSign;
+                bool triggersHeld = OneThumb && Mathf.Abs(ReadThrottle()) > throttleDeadband;
+                if (OneThumb)
+                {
+                    UpdateRailFacing(axis, triggersHeld);
+                }
+                else
+                {
+                    float facingDot = Vector3.Dot(transform.forward, axis);
+                    if (_facingSign > 0 ? facingDot < -facingFlipThreshold
+                                        : facingDot > facingFlipThreshold)
+                        _facingSign = -_facingSign;
+                }
 
                 // Direction only re-latches while the smoothed throttle is meaningfully off
                 // zero, which is what makes a reversal SWING THROUGH ZERO: the stick flips,
                 // the grind coasts down, and the direction changes as it passes through the
                 // deadband - not as an instant about-face at whatever speed you were doing.
-                if (moving)
+                // One-thumb: only while a trigger is HELD, so a coast after letting go never
+                // reverses when releasing works out forward again (UpdateRailFacing).
+                if (moving && (!OneThumb || triggersHeld))
                 {
                     int travelSign = throttle > 0f ? _facingSign : -_facingSign;
                     trailFollower.SetDirection(travelSign > 0
@@ -749,9 +893,15 @@ namespace CosmicShore.Gameplay
 
                 // Attitude: EXACTLY free flight's. Roll, yaw and pitch all run untouched, so
                 // the pilot aims and rolls while the rail carries them.
-                Roll();
-                Yaw();
-                Pitch();
+                // One-thumb: the stick rolls round the rail and points along the arc instead
+                // (RailAim, URCHIN_REWORK.md section 3).
+                if (OneThumb) RailAim(axis, dt);
+                else
+                {
+                    Roll();
+                    Yaw();
+                    Pitch();
+                }
 
                 // Position: on the prism's SURFACE, not buried in its middle. The only thing
                 // between the hull and that surface point is the offset it had at the instant
@@ -813,6 +963,9 @@ namespace CosmicShore.Gameplay
         {
             if (InputStatus == null) return 0f;
 
+            if (OneThumb)
+                return Mathf.Clamp(InputStatus.RightTriggerAnalog - InputStatus.LeftTriggerAnalog, -1f, 1f);
+
             float span = Mathf.Max(0.01f, Mathf.Max(throttleRestPosition, 1f - throttleRestPosition));
             return Mathf.Clamp((InputStatus.XDiff - throttleRestPosition) / span, -1f, 1f);
         }
@@ -836,7 +989,7 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// The ride's payoff, per prism visited, identical in every dimension: restore it if
-        /// destroyed, GROW it if it is yours (Mass-scaled; shielded at Mass 5), STEAL it if it
+        /// destroyed, GROW it if it is yours (Mass-scaled; in profile when growProfile), STEAL it if it
         /// is not. Called by <see cref="TrailFollower"/> on block crossings (via
         /// <see cref="FinalBlockSlideEffects"/>) and by <see cref="BlockscapeFollower"/> on
         /// prism hops.
@@ -852,21 +1005,70 @@ namespace CosmicShore.Gameplay
             if (prism.Domain == VesselStatus.Domain)
             {
                 // EvaluateLive, not .Value: element scaling is read at USE time so a MASS
-                // level that moved mid-ride is reflected on the very next prism.
-                prism.Grow(growthAmount.EvaluateLive(VesselStatus));
-
-                // MASS level-5 "Reinforced Wake": prisms you grow while riding come up
-                // SHIELDED. Gated on IsUpgradeActive (the replicated unlock bit), never a raw
-                // local level read - this changes the prismscape, and a local read desyncs it.
-                var abilities = VesselStatus.ElementalAbilityHandler;
-                if (abilities != null && abilities.IsUpgradeActive(Element.Mass))
-                    prism.ActivateShield();
+                // level that moved mid-ride is reflected on the very next prism. Profile growth
+                // takes the prism's local X and Y (across the rail) and leaves Z (along it).
+                float g = growthAmount.EvaluateLive(VesselStatus);
+                if (growProfile) prism.GrowAlong(new Vector3(g, g, 0f));
+                else prism.Grow(g);
             }
             else
             {
                 prism.Steal(VesselStatus.PlayerName, VesselStatus.Domain);
             }
         }
+
+        /// <summary>
+        /// MASS level-5 "Mend": the next GAP on the trail being ridden - the first contiguous run
+        /// of destroyed prisms ahead in the direction of travel, within
+        /// <paramref name="lookAhead"/> world units of the hull. Fills <paramref name="into"/>
+        /// (cleared first) and returns true when there is one. Live prisms before the gap are
+        /// skipped; the run ends at the first live prism after it.
+        /// </summary>
+        public bool FindGapAhead(float lookAhead, List<Prism> into)
+        {
+            into.Clear();
+            if (!IsRiding || _rideMode != RideMode.Trail || !trailFollower) return false;
+            var trail = trailFollower.AttachedTrail;
+            if (trail == null) return false;
+
+            var list = trail.TrailList;
+            int step = (int)trailFollower.Direction;
+            if (step == 0) step = 1;
+            float maxSqr = lookAhead * lookAhead;
+            Vector3 from = transform.position;
+
+            for (int i = trailFollower.AttachedIndex + step; i >= 0 && i < list.Count; i += step)
+            {
+                var prism = list[i];
+                if (!prism) break;
+                if ((prism.transform.position - from).sqrMagnitude > maxSqr) break;
+                if (prism.destroyed) into.Add(prism);
+                else if (into.Count > 0) break;
+            }
+            return into.Count > 0;
+        }
+
+        /// <summary>
+        /// Restore every prism of the gap ahead (<see cref="FindGapAhead"/>). Restoring is the
+        /// ride's own payoff (the books treat it like riding over them), done in one press.
+        /// Returns how many prisms came back.
+        /// </summary>
+        public int MendGapAhead(float lookAhead)
+        {
+            if (!FindGapAhead(lookAhead, _gapScratch)) return 0;
+            int mended = 0;
+            foreach (var prism in _gapScratch)
+            {
+                if (!prism || !prism.destroyed) continue;
+                prism.SetGhostPreview(false);
+                prism.Restore();
+                mended++;
+            }
+            _gapScratch.Clear();
+            return mended;
+        }
+
+        readonly List<Prism> _gapScratch = new();
 
         /// <summary>Kept as <see cref="TrailFollower"/>'s callback surface.</summary>
         public void FinalBlockSlideEffects()

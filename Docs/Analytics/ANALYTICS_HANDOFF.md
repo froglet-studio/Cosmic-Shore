@@ -471,3 +471,50 @@ list.
 |---|---|---|
 | **C7** — Instrumentation and analytics buildout (5.0 d, Shombith + Ian) | event coverage, dashboard construction, end-to-end validation | **Event coverage is done** — schema locked, envelope + match grouping + flight time shipped, `EVENT_SCHEMA.json` is the contract. Remaining C7 work is §6 **A** (turn it on), **B** (backfill), **C** (validate), and Ian's dashboard construction on top. |
 | **F4** — GDPR/COPPA consent review (1.0 d, Shombith) | review, not build | Still a review, **plus one build**: D4, server-side deletion. The rest is D1/D2/D3/D5 paperwork. Region is settled (§5), which removes the SCC question entirely. |
+
+
+---
+
+## 10. The blind spots: events to add, in order of value (2026-12-11)
+
+Garrett, 2026-12-09, on the Froglet Atlas Data view's Blind spots: "These should all be instrumented. Why: then we can
+measure when people pass through these loops." The plan is `Docs/LoopAtlas/instrumentation-plan.yaml` (the source;
+this table is a copy of it on 2026-12-11), shown in the atlas's Data view under **Blind spots: the plan to measure
+every loop**, with each event's card linking to the method it fires in (Code view). The `measurable` lens colours
+every loop by it. No game code was changed: building these is the analytics hook-up that goes with the website move.
+
+**No code needed** for 9 loops (`round.time`, `round.charge`, `round.ms`, `round.party`, `round.regatta`, `round.broadside`, `round.broodrush`, `round.astro`, `era`): `game_completed` / `game_started` already carry
+`game_mode`, so a round loop's passes are its matches (the atlas maps a mode to its loop by
+`Docs/LoopAtlas/instrumentation.yaml` `modes`, party cards first), and the long game is the D1/D7 KPIs. The Froglet
+Analytics server only needs a breakdown by loop on `/v1/series`, if wanted.
+
+**How to add one** (each is one step of this shape, the way `quest_completed` and the FTUE events were added):
+1. A constant in `UGSKeys.cs` (`Event...`), the event and its parameters in `Docs/Analytics/EVENT_SCHEMA.json` (and
+   the UGS Event Manager CSVs, §6.1), and a `Record...` method on `AnalyticsServiceFacade` (Phase 2 region).
+2. In the game, a static C# event on the type at the code location (`public static event Action<...> Finished;`,
+   raised at that moment), subscribed by the facade beside `FTUEEventManager.OnQuestNodeCompleted`: the game code
+   gains one line and no analytics dependency.
+3. A test beside `AnalyticsRound3Tests` that the event carries its parameters; then move its loops from the plan to
+   `Docs/LoopAtlas/instrumentation.yaml` `events` (the Current layer) so the atlas counts the loop as measured.
+
+| # | Event | Loops it counts | Fires when | Parameters | Code location | Confidence |
+|---|---|---|---|---|---|---|
+| 1 | `voyage_started` | `voyages`, `voy.leg` | The squad sets sail from port and the Ark gets under way with a first job. | `voyage_id`, `job_verb`, `from`, `to`, `squad_vessels`, `ai_seats`, `difficulty`, `party_size` | `VoyageRun.SetSail` (VoyageRun.cs) | high |
+| 2 | `voyage_ended` | `voyages`, `voy.home` | The voyage is over, docked (what was aboard is banked), fallen (the Ark lost) or given up. | `voyage_id`, `outcome`, `legs`, `jobs_done`, `artifacts_aboard`, `artifacts_banked`, `minutes` | `VoyageRun.Finish` (VoyageRun.cs) | high |
+| 3 | `toy_run_started` | `toy.paint`, `toy.wander`, `toy.arkway` | A toy's run begins in the Toybox (a painting starts or resumes, the Wanderway conveyor or the Arkway Ark sets off). | `toy`, `item`, `resumed_from`, `vessel_class` | `PaintingRunner.Begin` (PaintingRunner.cs); `WanderwayRun.Begin` (WanderwayRun.cs); `ArkwayRun.Begin` (ArkwayRun.cs) | high |
+| 4 | `toy_run_ended` | `toy.paint`, `toy.wander`, `toy.arkway` | A toy's run ends, finished (a painting's last stroke) or left. | `toy`, `item`, `outcome`, `progress`, `of`, `seconds` | `PaintingRunner.Celebrate` (PaintingRunner.cs); `WanderwayRun.End` (WanderwayRun.cs); `ArkwayRun.End` (ArkwayRun.cs) | medium |
+| 5 | `breath_offered` | `breath` | The scoreboard between rounds shows its one offered next step beside Play again. | `game_mode`, `intensity`, `won`, `offer`, `rounds_this_sitting` | `ScoreboardBreath.Show` (ScoreboardBreath.cs) | high |
+| 6 | `breath_taken` | `breath` | The pilot takes the offered step (the next rung, the arena crossing or the Tide job). | `game_mode`, `offer`, `seconds_on_board` | `ScoreboardBreath.Press` (ScoreboardBreath.cs) | high |
+| 7 | `toy_used` | `toy.matrix` | A choice is made at a Toybox matrix, the Spawn Matrix releases what was picked (a creature, a plant, a companion vessel) or the Cell Selector moves the pilot to another cell. | `toy`, `choice`, `vessel_class` | `SpawnMatrixToy.RecordRelease` (SpawnMatrixToy.cs); `CellSelectorToy.SelectCell` (CellSelectorToy.cs) | high |
+| 8 | `voyage_job_taken` | `voy.port` | A job is taken at port (or between stops) and the leg toward it is laid. | `voyage_id`, `job_verb`, `faction`, `pay`, `hops`, `intensity`, `chapter`, `from_news` | `VoyageRun.TakeJob` (VoyageRun.cs) | high |
+| 9 | `voyage_job_resolved` | `arc.crew`, `arc.saga` | The job under way ends, succeeded or failed, and standing, the pilot's chronicle and any saga chapter move. | `voyage_id`, `job_verb`, `faction`, `outcome`, `standing_tier`, `pilot_id`, `chapter`, `relic` | `VoyageRun.Resolve` (VoyageRun.cs); `VoyageRules.Resolve` (VoyageRules.cs) | medium |
+| 10 | `voyage_arrived` | `voy.leg`, `voy.place` | A leg's route ends and the Ark arrives at a location (or at home, which extracts). | `voyage_id`, `location`, `location_kind`, `job_verb`, `leg_seconds`, `extracts`, `rivals` | `VoyageRun.OnRouteEnded` (VoyageRun.cs) | high |
+| 11 | `ark_cell_passed` | `voy.cell`, `toy.arkway` | The Ark passes a cell of its corridor and the next one streams in. | `run`, `cell_index`, `cells`, `seconds_in_cell`, `hull_pct` | `ArkwayRun.TickCorridor` (ArkwayRun.cs) | medium |
+| 12 | `artifact_moved` | `arc.hoard` | An artifact changes hands in the hoard loop, stowed aboard the Ark (found, a relic, or a seat's carried out), banked at home, or lost with a fallen Ark. | `artifact`, `change`, `voyage_id` | `ArkHold.Stow` (ArkHold.cs); `VoyageRun.Dock` (VoyageRun.cs); `VoyageRun.OnArkFallen` (VoyageRun.cs) | medium |
+| 13 | `squad_edited` | `arc.squad` | The squad book changes, a squad made, removed, or a seat's vessel, element, pilot or artifact picked. | `action`, `squads`, `seat`, `kind` | `ArkSquadsScreen.Saved` (ArkSquadsScreen.cs) | medium |
+| 14 | `world_ticked` | `era.world` | A voyage loads the saved galaxy and ticks the days the pilot was away. | `days_away`, `days_ticked`, `news`, `chapters_open` | `VoyageRun.LoadOrBegin` (VoyageRun.cs) | low |
+| 15 | `brood_scored` | `round.broodrush` | A fauna wave is born under a team's nucleus claim in Brood Rush and scores a brood. | `domain`, `my_team`, `broods`, `target`, `seconds_in_match` | `BroodRushController.AnnounceWaveScored_ClientRpc` (BroodRushController.cs) | high |
+
+Confidence: high = the member is the moment and fires once per pass; medium = the right member but it needs a guard
+or a parameter worked out (the plan's `note` says which); low = the moment is spread out or the loop is partly built.
+Voyage events skip a guest following a friend's voyage (`_following`): each machine counts its own.

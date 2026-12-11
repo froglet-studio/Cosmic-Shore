@@ -179,6 +179,9 @@ EXCLUDE = set()
 OWNED_ELSEWHERE = {
     "Lattice ": ("prefix", "Tools/Build/author_lattice_cell.py"),
     "Garland ": ("prefix", "Tools/Build/author_garland_cell.py"),
+    # The Quasicrystal Lab (Docs/ECOSYSTEM.md 37.14): eight specimen colonies, one founder each and a
+    # cap sized so the pairs stay apart - a layout this file's rule would re-cut to the Blob caps.
+    "Quasicrystal Lab ": ("prefix", "Tools/Build/author_quasicrystal_lab_assets.py"),
     # Tollway's anchors are territory markers with a fixed census (floor = cap, no breeding),
     # authored with the rest of the mode.
     "Tollway Anchor ": ("prefix", "Tools/Build/author_tollway_assets.py"),

@@ -107,6 +107,15 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Tooltip("Under a vessel the board gives the archetype that is not in your hangar yet (shown dimmed, " +
                                  "not takeable).")]
         string notOwned = "Not in your hangar yet.";
+        [SerializeField, Tooltip("Corner of a dimmed card (a vessel not in your hangar yet): its price, the Hangar's own " +
+                                 "(SO_Vessel.UnlockCost). Token {price}. Empty shows nothing.")]
+        string notOwnedPrice = "{price} crystals";
+        [SerializeField, Tooltip("Under \"Not in your hangar yet.\" on the focused vessel: its price and your crystals now. " +
+                                 "Tokens {price} and {have}. Empty shows nothing.")]
+        string notOwnedProgress = "{price} crystals  ·  you have {have}";
+        [SerializeField, Tooltip("The call to action on a vessel not in your hangar yet: opens it in the Hangar, where its " +
+                                 "spend-crystals button is. Token {vessel}.")]
+        string seeInHangar = "SEE {vessel} IN HANGAR";
         [SerializeField, Tooltip("At the foot when the pick changes the squad's fit. Tokens {from} and {to}.")]
         string fitChange = "Squad fit {from} to {to} of 3";
         [SerializeField, Tooltip("At the foot when the pick leaves the squad's fit as it is. Token {fit}.")]
@@ -183,6 +192,9 @@ namespace CosmicShore.ScriptableObjects
         public string NeedsPerson => needsPerson;
         public string NoneOwned => noneOwned;
         public string NotOwned => notOwned;
+        public string NotOwnedPrice => notOwnedPrice;
+        public string NotOwnedProgress => notOwnedProgress;
+        public string SeeInHangar => seeInHangar;
         public string FitChange => fitChange;
         public string FitSame => fitSame;
         public string CounterLine => counterLine;

@@ -23,7 +23,7 @@ namespace CosmicShore.Gameplay
     /// <para><b>Every peer lays the same chalk</b> from the broadcast rings (<see cref="DecoyRunCourse.ChalkFor"/>), so
     /// nothing new is replicated. Super-shielded mass is never dragged by the net, so the jacks cannot herd the chalk away.</para>
     /// </summary>
-    public partial class DecoyRunController : GateRaceController, IPlayerSpawnLine, IJacksRaceCoach
+    public partial class DecoyRunController : GateRaceController, IJacksRaceCoach
     {
         [Header("Decoy Run")]
         [Tooltip("The prism every chalk dot is laid from: the environment prism (SpawnablePrism). Authored by " +
@@ -61,7 +61,7 @@ namespace CosmicShore.Gameplay
 
         // ── The start line: abreast on flat 0, boards level ──────────────
 
-        public bool TryBuildSpawnPoses(int count, out Pose[] poses)
+        public override bool TryBuildSpawnPoses(int count, out Pose[] poses)
         {
             // The course works about the ORIGIN; the cell places it (the same offset the course broadcast applies).
             poses = DecoyRunCourse.StartPoses(count);

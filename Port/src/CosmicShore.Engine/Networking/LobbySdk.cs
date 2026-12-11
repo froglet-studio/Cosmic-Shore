@@ -20,8 +20,7 @@ namespace CosmicShore.Engine.Networking
         /// <summary>Removes <paramref name="playerId"/> from the lobby <paramref name="lobbyId"/>.</summary>
         Task RemovePlayerAsync(string lobbyId, string playerId);
 
-        /// <summary>Reconnects this player to the lobby <paramref name="lobbyId"/> after its socket dropped (original contract:
-        /// ILobbyService.ReconnectToLobbyAsync, which returns the Lobby; the game only awaits it).</summary>
+        /// <summary>Rejoins <paramref name="lobbyId"/> after the lobby socket dropped (Unity's returns the Lobby; the game only awaits it).</summary>
         Task ReconnectToLobbyAsync(string lobbyId);
     }
 

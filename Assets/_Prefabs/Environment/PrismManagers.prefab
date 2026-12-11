@@ -423,6 +423,7 @@ Transform:
   - {fileID: 29521603721090003}
   - {fileID: 29521603721090004}
   - {fileID: 29521603721090005}
+  - {fileID: 29521603721090006}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2243724613634225125
@@ -892,6 +893,58 @@ MonoBehaviour:
   maxSize: 32
   enableBufferMaintenance: 1
   bufferSizeTarget: 8
+  maxInstantiateRate: 20
+  baseInstantiateRate: 5
+  maxAddsPerFrame: 4
+--- !u!1 &7354419363716200006
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 29521603721090006}
+  - component: {fileID: 1847103263696200006}
+  m_Layer: 0
+  m_Name: SpentCrystalOmniBurstPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &29521603721090006
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7354419363716200006}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 801077012243388966}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1847103263696200006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7354419363716200006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5220ec8453d948b3a0a50e9aa1e4a1ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefab: {fileID: 468421050539259395, guid: 767ebbc1f94b11f59bf987357216f5ea, type: 3}
+  defaultCapacity: 16
+  maxSize: 64
+  enableBufferMaintenance: 1
+  bufferSizeTarget: 16
   maxInstantiateRate: 20
   baseInstantiateRate: 5
   maxAddsPerFrame: 4

@@ -34,3 +34,4 @@ draft's `?`.
 | [voyages-m2-ingame](voyages-m2-ingame.md) | Rev 134 and Rev 137, the in-game voyage screens | built, in PR |
 | [rev121-c-whats-new](rev121-c-whats-new.md) | Rev 121 C, the What's new window | built, in PR |
 | [toybox-rev145h](toybox-rev145h.md) | Rev 145 H, the Toy Box and its Configure window | built, in PR |
+| [friends-rev172a](friends-rev172a.md) | Rev 172 A, the Friends drawer, row verbs and profile card | built, in PR |

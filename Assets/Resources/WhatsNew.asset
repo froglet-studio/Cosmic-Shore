@@ -22,6 +22,40 @@ MonoBehaviour:
   closeKey: B
   buttonKey: A
   updates:
+  - Id: '0.4'
+    Version: Update 0.4
+    Name: Vessels retuned
+    Date: December 2026
+    Line: 'Eleven vessels fly differently: Time sets the tempo, Charge strikes, Mass builds
+      and Space reaches.'
+    Art: {fileID: 0}
+    Features:
+    - Title: Your vessel's flower
+      Line: Every vessel in the Hangar has three petals. Win its games at Intensity 3
+        to light them.
+    - Title: Invite to a seat
+      Line: An empty seat on a crew vessel's card now invites a friend to fly it with
+        you.
+    - Title: Who you're waiting on
+      Line: Between rounds, Maelstrom names the pilots who still need to ready up.
+    Also:
+    - 'Shrike: Charge grows your Void Lance, Space your lock-on'
+    - 'Scarab: Charge widens your shove; Mass grows the dais'
+    - 'Orca: Charge widens blasts; Time speeds your missiles'
+    - 'Thresher: Charge grows the blast; Space flings the ball'
+    - 'Manta: Charge makes every bloom bigger; Time sets the fuse'
+    - 'Serpent: Charge takes more petals; Time reloads the shot'
+    - 'Dolphin: Mass seeds more crystals; Time seeds them sooner'
+    - 'Honeyguide: Time brings hives sooner; Mass grows the comb'
+    - 'Squirrel: Mass adds danger prisms; Time cuts the cooldown'
+    - 'Grizzly: Charge widens dug-in blasts; Time refills energy'
+    - 'Angler: Mass lets your school grow to 48'
+    - Voyage seats show a vessel's price and open it in the Hangar.
+    - 'Voyages: the Ark Race now seats three squads. Join an Ark and race the other two.'
+    - 'Voyages: the Lamplighter at Lastlight. Mend her, or strip her of her Lamp.'
+    - The other voyage types rest while the Ark Race is tested.
+    Button: 0
+    ButtonLabel: 
   - Id: '0.3'
     Version: Update 0.3
     Name: Voyages

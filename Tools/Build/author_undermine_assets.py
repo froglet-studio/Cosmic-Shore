@@ -499,8 +499,8 @@ for needle in ("public void CollectStructures(List<ShatterplanePlates.Structure>
 if "public readonly bool Screen;" not in g.read(PLATES_CS):
     errors.append("ShatterplanePlates.Structure lost Screen - the AI would mine the super-shielded grilles")
 stats_cs = g.read(STATS)
-for needle in ("ledger?.AddCreated(thief.Name, ledgerVolume >= 0f ? ledgerVolume : volume);",
-               "gameData.VolumeLedger.AddCreated(roundStats.Name, prismStats.Volume);",
+for needle in ("ledger.AddCreated(thief.Name, volume);",
+               "if (InBooks(prismStats)) gameData.VolumeLedger.AddCreated(roundStats.Name, prismStats.Volume);",
                "gameData.VolumeLedger.BookLoss(victimPlayerStats.Name, victimPlayerStats.Domain,"):
     if needle not in stats_cs:
         errors.append(f"StatsManager no longer has '{needle}' - Undermine relies on the platform keeping the books")

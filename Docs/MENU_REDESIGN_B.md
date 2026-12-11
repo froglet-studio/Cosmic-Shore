@@ -11642,3 +11642,196 @@ R157APause's map is rejected. In its place, the map is the Ark Race plan page's 
 four cells in a row, three routes per leg with their hoops, the side cells, every Ark at her place) redrawn in the game's
 colours, both as the pause map and as the corner race map. That is shown on the plan page section "The race map in the
 game" (https://claude.ai/artifact/Lx5fF5WcGu2TrcQqyj1fD9#gamemap, version 14) and waits on his yes before any build.
+
+## 265. Rev 170 mockups: crew seats, several people in one multi-seat vessel, picked in the lobby (2026-12-08; B picked and built)
+
+**Asked** (Shombith, 2026-12-08): "There are vessels in the game which support multi seats like the orca but in the UI
+we have no way to have 4 players play the orca we have to find up a way for this". Read as: in the configure window
+every card opens (the lobby built in Rev 164, PR 2530 / 2534), let several people of a party sit in one multi-seat hull,
+each in a named seat, before the match starts.
+
+**On the canvas**: Frogma v2, new tab **Crew Seats**, "Rev 170 - Crew seats: four of you in one Orca, picked in the
+lobby, four ways". Copies in `Docs/MenuRedesignB/board/R170*.dc.html`, generator
+`Docs/MenuRedesignB/rounds/r170_crew_seats.py`. Drawn on Depth Charge (Orcas only, 1 - 9 pilots, 2 - 3 teams): Kestrel
+(you), Marlo, Tern and Sable all in Orca 1, Orca 2 an AI crew, one hull open. The Orca's seats are Helm (Time), Sniper
+(Space), Fast gun (Mass), Bomb (Charge), from `OrcaCrew`; the role glyphs are drawn, never element marks.
+- **Compare**: the four cards side by side at 0.7, one shared state.
+- **A (recommended)**: the built lineup stays, one pedestal a hull with its crew as four small faces; the picked hull's
+  seats are four tiles on the card. Smallest change to the built window; who sits where reads at a glance.
+- **B**: the Orca drawn on the card with a face on each gun, the seat list beside it.
+- **C**: the lineup becomes one row a hull, every seat a face in it.
+- **D**: two hull cards side by side, "join a crew"; a third peeks in and scrolls.
+- Rules on every option: press an AI seat and you take it (the AI takes the seat you left); press a friend's seat and it
+  asks them to swap (pressed again on the board stands for their yes); the host adds or removes AI hulls; Domain belongs
+  to the hull; the AI seats' difficulty shows only while the hull has an AI seat.
+
+**Differs from the build**: the lineup and seat card count hulls and seats, not one pilot a hull. Game-side work any
+option needs (on the notes board): a crew seat (hull slot + seat) per party member in the lobby's synced state with a
+swap-request RPC; one hull spawned per crew, the seat-0 person owning it and the others joining as riders at match
+start (`CrewStations` Ride, today offered only in freestyle and a running arena match); `MaxPlayersAllowed` counts
+people while spawn points, end-condition counts and `RaceTrailCap` count hulls; scoreboard rows a hull with its crew;
+a rider who leaves gives the seat back to the AI. Not run in Unity. The repo copy's `canvas.json` / README are left to
+the next `pull` (three rounds were published in the same hour from other threads).
+
+**Picked (Shombith, 2026-12-08)**: "Lets build B".
+
+**Built (2026-12-08, branch `claude/project-thread-764a9f`)**: on the Arcade configure window's seat card, a crew stage
+under the seat header when the picked pedestal's hull has `SO_Vessel.CrewSeats` (the Orca: Helm, Sniper, Fast gun,
+Bomb, anchors from this round's `HOT`): the hull art with a face on each gun and a four-row list (seat, element, who,
+Sit here / Your seat / Taken). Spec `Docs/UI/specs/crew-seats.md`, sheet `Docs/Look/crew-seats_2026-12-08.jpg`,
+generator `Tools/Build/author_menu_configure.py` (`g_crew`, `validate_crew`). Game side: `LobbyCrew` rules (tested),
+`Player.NetCrewPick` (server-checked), a rider seated on the friend's hull at match start, an own-hull gunner seat at
+spawn. Not yet: one hull per crew (the rider's own hull flies on its AI), "Ask to swap", the CREWS row, Arena, glyphs,
+crew data for hulls other than the Orca. Not run in Unity.
+
+## 267. Rev 172 mockups: Friends - the halo and the tree kept, names clear of the lines, the game's own window, the right Join / Invite, a new profile card (2026-12-08; A picked and built)
+
+**Asked (Shombith, 2026-12-08):** "Friends System UI - I like the central halo circle feature and the tree connecting all
+players but the text comes below the lines and also with the blue bg it does not match the theme of other UIs in the
+game. Along with that the game has a lot of multiplayer errors like when the join button should show the invite button
+should up and a new profile hover view."
+
+**On the canvas:** Frogma v2, new tab **Friends** (`friends`), round "Rev 172 - Friends: ..." (copies
+`Docs/MenuRedesignB/board/R172*.dc.html`, generator `Docs/MenuRedesignB/rounds/r172_friends.py <root> 172`). Same content
+on every option: you (Anvil) host Bandit and Arilia with one seat open; Belko is in a party 2 / 4, Aane is alone in the
+menu, Athara is in Skim Race. Every option board is interactive: press a pilot for the profile card, press its verb
+(Invite turns to Cancel; Join and Spectate say what they would do).
+- **R172Compare**: the name against the bond, today (the bond runs through the seat to the name under it) and fixed (a
+  bond runs rim to ring, the name sits where no bond comes from); and the one verb a row shows for each of their states
+  (in the menu, in a party with room, party full, in a match, you invited, they invited you, in your party) against
+  yours (alone, party with room, party full), the cells that differ from the build marked.
+- **R172A Halo crown (recommended)**: the drawer keeps its place and width; the host in the central halo, the party in
+  one row under it, names under each seat; the grouped online list with one verb per row; the profile card beside the
+  drawer with a short selection-blue line to whoever it shows. Closest to the build, roomiest, least to rebuild.
+- **R172B Halo trunk**: one tree for everyone, as asked: the party on solid branches and the online pilots on dashed
+  ones down the same trunk; the profile slides open inside the row.
+- **R172C Orbit**: a full window: the party on the halo's ring, online pilots on an outer orbit with their verb beside
+  them, the profile always open on the right.
+- **R172D Edge fan**: the halo stays at the left edge where the orb lives, the party fans out from it, the list in its
+  own column, the card beside the drawer.
+- **R172Notes**: what changes, the four, and the multiplayer bugs below.
+
+**On every option:** the drawer is the Arcade window's own plate (ground at 90 %, the hairline, the sliver) over the sea,
+with no SurfaceDark wash (section 109's 0.45 blue) and no gradient; Join and Accept are Lime, Invite a Lime outline,
+Spectate and Cancel neutral, Ruby left to Play and Ready; the host's two slow ripples (Rev 127 D) are the only idle
+motion. The profile card: avatar with its domain ring, name, domain and Friend chips, what they are doing in words, the
+row's verb first, the other choice under it, Report and Block small at the foot.
+
+**Multiplayer bugs read in the code (not reproduced in a session):**
+1. Your party full: a lone pilot's row shows JOIN. `FriendsListPanel.PopulateOnlineEntry` turns Invite off for a full
+   party and `KitOnlineRow.VisibleParts` falls through to Join, which leaves your full party.
+2. A sent invite wins over everything (`VisibleParts`: cancel first): a pilot who joins another party or starts a match
+   still shows CANCEL for up to `partyInviteExpirationSeconds` (60 s).
+3. A pilot who invited you still offers Invite or Join on their online row; Accept is only in the Requests rows.
+4. Join never asks first: `ResolveJoinMode` looks only at their party, so Join while you host moves you out and leaves
+   your members.
+5. A lone pilot's row never shows Join (`preferInvite`), while their card shows Join and Invite with no word on what
+   Join does.
+6. Spectate greys out with no reason when they publish no session (`JoinMode.SpectateDisabled`).
+7. The profile card answers the pointer only on the avatar (`FriendProfileHover`), not on the name or the row.
+
+**Differs from the build:** `author_menu_friends_drawer.py` (the window tint, the card), `author_menu_arcade.py`
+(`build_panel`: the molecule's bonds rim to ring, label placement per seat), `FriendsListPanel.OneVerb` /
+`KitOnlineRow.VisibleParts` (the Compare board's table, a confirm before a Join that leaves your party, Accept on the
+row), `FriendProfilePopup` (the new card) and `FriendProfileHover` (the whole row answers). B and C need a new layout
+for the list; D moves the party into its own column.
+
+**Picked (Shombith, 2026-12-08):** "Lets build A".
+
+**Built (2026-12-08, not run in Unity):** spec `Docs/UI/specs/friends-rev172a.md`. The crown (`ArcadeLobbyList.crownLayout`:
+seats in one row 150 under the host, 124 apart, bonds from the host's rim (56) to each seat's ring (40); the host 84 with
+its name and role beside it), written by `author_menu_arcade.py`; the drawer without the blue wash and the profile card
+leading with the row's verb (`FriendProfilePopup.rowVerbFirst`), written by `author_menu_friends_drawer.py`. Bugs fixed:
+1 (a full party shows Invite, never Join, on a lone pilot), 2 (a sent invite gives way when they leave the menu),
+3 (a pilot who invited you shows Accept on their row), 4 (a Join that leaves your party asks first: press again within
+4 s), 7 (the whole row opens the card). Bugs 5 and 6 are left as they were: the card already offers Join beside Invite,
+and Spectate's greyed state needs a reason word the board does not give.
+
+**Second pass (2026-12-08):** Shombith, over a picture of the merged build: "Pretty sure this is the old friend UI".
+It was: the first build moved the seats and kept everything else. Now as the board draws it: the central halo (disc, ring
+and glow, 176 across, tinted the host's domain colour through `ArcadeLobbyList.hostHalo`) round the host, the host left of
+the row so its name fits beside the halo, every seat of the party in the row (`crownEverySeat`; a free seat is a ring
+with a +, "Open seat", "Invite a pilot"), no box round the party, no Invite button (the open seat is the invite; the
+fields are gone from `ArcadeLobbyList`), "You host · n seats open" left with Leave party right, one header line
+"Party 1 / 4 · 2 online", and no sea behind the drawer (`Sea_Window.mat`'s navy wash and waves were the blue). The seat
+role words are authored (`KitPartySlot`: "You · Host", "In your party"; they were C# literals).
+## 276. Rev 181 mockups: The Gullbone Cup for three squads - joining a squad, the race and the end, three ways, and how it goes online (2026-12-08, picked: Lobby A, HUD C, End A)
+
+**Asked** (Shombith, 2026-12-08): "For ark race, legendary idea 3 squads can play this ark racing voyage, so 3 squads
+controlling separate arks with multi seat vessel support. For all of these we might need to rework the specific UIs as
+well so show me variations baby". Read as: each of the three Arks (Jade, Ruby, Gold) can be a squad of people, a squad's
+hull can be a crew vessel with a person in every seat (Rev 170 B), and the lobby, the race HUD and the end board change
+for it. The salvage and piracy voyages in the same message are another thread.
+
+**On the canvas**: Frogma v2, tab "Voyages playtest", "Rev 181 - The Gullbone Cup for three squads". Generator
+`Docs/MenuRedesignB/rounds/r181_ark_race_three_squads.py` (it loads the Rev 157 race kit and the Rev 164 C lobby);
+copies `Docs/MenuRedesignB/board/R181*.dc.html`. Drawn with 7 people (Jade: you on the Orca's helm, Marlo its sniper,
+Tern a Sparrow; Ruby: Sable and Wren in the Goby and Pistol; Gold: Quill a Swordfish, Rook a Tiger Moth), the AI on 8 seats.
+- Compare: the nine boards at 0.29, A B C across, lobby / race / end down.
+- A (recommended): **Docks** lobby, three Ark columns, every seat a chip, press an AI seat to sit in it (interactive);
+  **crew on the standings**, the built HUD with each standings row carrying its crew's faces and rival people named over
+  their hulls; **podium**, the Arks on steps with each crew under hers. Smallest change to the built HUD.
+- B: **race room table** (one row a squad, room code, Open seats Friends / Anyone / AI only, Even them out, host's Start);
+  **squad card** in the race (every seat and what it carries); **ledger** end (banked, plates, hits per seat, three awards).
+- C: **start line** lobby (board an Ark to join); **rival calls** in the race (a feed of what rival people do to you,
+  brackets on them, people per Ark on the strip); **finish line** end (gaps into Gullbone, each crew's line-up).
+- Net: the networking plan. One race room (UGS Relay, up to 12 people, a squad is a party of up to 4); the host is the
+  authority for the three Arks, plates (strike reported by the shooter, checked by the host), crystals (seeded ids,
+  claimed through the host) and the result; route worlds stay parallel as PARTY.md does today; seven named messages; four
+  playable steps (room + Arks, strikes + crystals, crew vessels, open seats + race again); risks (12 vessels + 3 Arks on
+  phones, no host migration, nothing run on two machines).
+- Notes.
+
+**Differs from the build**: the race today seats one squad of people and two AI squads (Invite a friend hidden, a
+friend's Ready not shared). Any option needs the race room and host authority on the Net board, the lobby page, the
+standings rows / squad card / feed in `VoyageRaceHud`, and an end board per seat. `check_mockup.py`: the HUD boards keep
+Rev 157's lime next hoop (Regatta's) and every board exceeds the 60-element noise budget (the world and the seats are
+drawn), as Rev 157 did. Not built, not run in Unity.
+
+**Picked (Shombith, 2026-12-08 23:29):** "keep A and use C's HUD ... for the in game hud and endgame scoreboard can use the A again": Lobby A (Docks), HUD C (rival calls), End A (podium). Step 1 of the networking plan built as a PR into `voyages` (branch claude/project-thread-39pj0b-build; Docs/Voyages/ARK_RACE.md "Three squads, their own Arks").
+## 275. Rev 180 mockups: The Lamplighter at Lastlight - one broken merchant Ark, Mend her (Salvage) or Strip her (Piracy), four ways, in game and at the dock (2026-12-08; A and HUD A picked, built)
+
+**Asked** (Shombith, 2026-12-08): "There is an merchant ark broken down in the unknown region (the dark region where
+kaijus etc thrive) just at the beginning point. There can be two voyages based on the same lore ... One a salvage
+mission ... collect and bank a set to fix the ark, you receive a payment from the merchant ... One a piracy mission ...
+destroy the already broken down ark by destroying its left over prisms and once it breaks all the elemental crystals
+break out and in this line you also get an artifact. So I want this rather to a choice for the user ... in the lore
+section you can decide what do you want to do and the game suggests a crew for that. Piracy mission gets you more pay
+but loses massive morale in the pilots who are not pirates but in the salvage mission pay is less and morale loss is
+also low. ... show me variations baby"
+
+**On the canvas** (Frogma v2, tab Voyages, section "Rev 180", version 1796772061-0e99; copies `Docs/MenuRedesignB/board/R180*`,
+generator `Docs/MenuRedesignB/rounds/r180_lamplighter.py`). The voyage is named **The Lamplighter at Lastlight**: the
+Lamplighter is a Brass Lantern Company Ark (Karenth's own Company), Lastlight a new cell, the last lit one before the
+Dark. The two paths are verbs, **Mend her** (Salvage, offered by Karenth) and **Strip her** (Piracy, Jorin's plan).
+- Compare: the choice itself, A-D side by side, Strip her picked.
+- A, The fork in the briefing (recommended): the built Rev 152 B Voyage page with one new block under the lore, two
+  buttons; the giver portrait, pay, the eight-pilot mood list and the three suggested seats follow the pick. Least new
+  UI. (check_mockup's noise gate flags it at 134 elements: the mood list's ten-segment bars.)
+- B, Two offers: Karenth's contract and Jorin's whisper side by side, the wreck as a banner.
+- C, Ask the crew: a pay-against-heart balance; eight pilot cards answer each pick with morale, the suggested three
+  marked "Sails · <hull>".
+- D, The wreck decides: the wreck fills the screen, LB / RB on her two sides, one tray with the rest.
+- HUD A (HudAMend, HudAStrip): the world keeps the score (the LOCKED 3D rule): four petal sockets on her hold for Mend,
+  her prism count and the Lamp marked over her for Strip; objective box, toasts, the Dark's distance at the right edge.
+- HUD B (HudBMend, HudBStrip): one strip on top where the race strip sits, the Dark as an edge meter.
+- Dock: the end board both ways (a board-only toggle): pay, standing or the Lamp, every pilot's morale, Wyvendo leaving.
+- Notes.
+
+Proposed numbers (all new, nothing built): Mend difficulty 3, pay 600, six of each element (24) banked; Strip difficulty 5,
+pay 1,500, the Lamp (an artifact) and notoriety. Morale: Pirates -1 on Mend, +2 on Strip; Karenth +2 / -5; other
+non-Pirates 0 / +1 on Mend and -2 to -4 on Strip; a pilot at 0 leaves at the dock. Suggested crews: Mend Squirrel
+(Pumper), Tiger Moth (Enhancer), Sparrow (Harraser); Strip Thresher (Nuke), Swordfish (Sapper), Dolphin (Nuke).
+Pay and artifacts have no system yet (hooks). Open: is the pick locked at set sail; does a Strip remove the Lamplighter
+for good; does the Brass Lantern Company refuse work after.
+
+**Differs from the build**: the Voyage page (VoyageBriefChart, Rev 152 B) has no choice; a voyage has one type. The pick
+would make one voyage carry two types and two suggested crews, and the dock board would show morale moves per pilot
+(CrewMorale exists; no per-voyage-path morale yet).
+
+**Picked (Shombith, 2026-12-08 23:22 UTC, on the decision card):** "A: The fork in the briefing". HUD A picked on the card (23:32 UTC). Build: PR into `voyages`.
+
+**Built (2026-12-09, PR into `voyages`, not run in Unity):** spec `Docs/Voyages/LAMPLIGHTER.md`. The fork sits under the
+map in place of the stop buttons (the map stays; the wreck picture of board A is not drawn), the mood list under the rewards.
+HUD A: her hull regrows as a mend banks and breaks as a strip breaks her; the four petal sockets are not built. Givers are
+Merrin Tal (mend) and Cass Morrow (strip), not the mockups' Karenth and Jorin.

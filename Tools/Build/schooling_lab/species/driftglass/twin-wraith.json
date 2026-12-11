@@ -1,0 +1,66 @@
+{
+  "name": "Twin Wraith Eel",
+  "n": 160,
+  "genome": {
+    "r_sep": 1.0,
+    "r_ali": 7.251218369941197,
+    "r_coh": 6.926954556915328,
+    "w_sep": 1.9533977195060368,
+    "w_ali": 2.1884680582754554,
+    "w_coh": 0.8137564627689577,
+    "v_min": 1.0,
+    "v_max": 1.7999999999999998,
+    "turn": 0.25,
+    "blind": 0.3,
+    "level": 1.0,
+    "mill": 0.0,
+    "pulse_amp": 0.0,
+    "pulse_hz": 0.1,
+    "pulse_sync": 0.0,
+    "noise": 0.19906994049162055,
+    "home": 0.22610629844789104,
+    "leader_frac": 0.0,
+    "leader_w": 0.0,
+    "pred_w": 0.0,
+    "pred_r": 6.0,
+    "split": 1.0,
+    "vert_osc": 0.0
+  },
+  "target": {
+    "groups": 2,
+    "polar": 0.6,
+    "speed_cv": 0.08
+  },
+  "achieved": {
+    "polar": 0.6563315461444458,
+    "mill": 0.37264258639105474,
+    "nnd": 0.9845541556379378,
+    "extent": 8.9398967050762,
+    "flatness": 0.7120302390027063,
+    "speed_cv": 0.08398719843957092,
+    "groups": 2.5
+  },
+  "score": -0.19491746645278293,
+  "style": {
+    "bg": [
+      4,
+      4,
+      18
+    ],
+    "body": [
+      170,
+      140,
+      255
+    ],
+    "accent": [
+      255,
+      255,
+      255
+    ],
+    "glyph": "eel",
+    "scale": 1.7,
+    "view": 0.9,
+    "orbit": 0.005
+  },
+  "notes": "Two rival eel-schools braid past each other but never merge, twisting through debris fields; flying between them makes them close like a pincer."
+}

@@ -403,7 +403,9 @@ namespace CosmicShore.Gameplay
             onPrismVolumeModified.Raise(new PrismStats
             {
                 Volume = deltaVolume,
-                OwnName = prism.PlayerName,
+                OwnName = prism.BooksOwner ?? prism.PlayerName,
+                Position = transform.position,
+                HasPosition = true,
             });
 
             if (!prism) return;
@@ -428,13 +430,18 @@ namespace CosmicShore.Gameplay
         /// <see cref="PrismStats.Volume"/> stays 0 so every legacy VolumeCreated reader is unmoved; only the volume
         /// books read <see cref="PrismStats.ShieldVolume"/>.
         /// </summary>
-        internal void RaiseShieldVolumeDelta(float delta)
+        internal void RaiseShieldVolumeDelta(float delta, bool superShell = false)
         {
             onPrismVolumeModified.Raise(new PrismStats
             {
                 Volume = 0f,
                 ShieldVolume = delta,
-                OwnName = prism ? prism.PlayerName : null,
+                OwnName = prism ? prism.BooksOwner ?? prism.PlayerName : null,
+                // A shell coming off under a pilot's hit is theirs to take (Prism.BreakShieldsBy).
+                AttackerName = delta < 0f && prism ? prism.ShieldBreaker : null,
+                WasSuperShielded = delta < 0f && superShell,
+                Position = transform.position,
+                HasPosition = true,
             });
         }
 

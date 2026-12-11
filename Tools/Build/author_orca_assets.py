@@ -350,8 +350,8 @@ CONFIG_NUMBERS = [
     ("shieldSeconds", elemental("4", "6.1333333", MASS, "0.5")), ("shieldCooldown", "9"),
     ("shieldBlockScale", "{x: 10, y: 1, z: 1}"), ("shieldSuper", "1"), ("shieldLinger", "20"), ("mountSmooth", "0.35"), ("horizonSmooth", "3"), ("turretTurn", "160"),
     ("mouseAimRadiansPerPixel", "0.0035"), ("missileSpeed", "180"), ("missileTurn", "150"),
-    ("missileScale", elemental("1", "1.4", CHARGE, "0.5")), ("missileLife", "5"),
-    ("launchCooldown", "0.6"), ("blastRadius", elemental("30", "46", SPACE, "5")), ("blastSeconds", "0.5"),
+    ("missileScale", elemental("1", "1.4", TIME, "0.5")), ("missileLife", "5"),
+    ("launchCooldown", "0.6"), ("blastRadius", elemental("30", "46", CHARGE, "5")), ("blastSeconds", "0.5"),
     ("missileCollectRadius", "9"), ("missileContactRadius", "3.46"),
     ("missileMesh", MISSILE_MESH_REF), ("missileMaterials", "\n  - " + "\n  - ".join(MISSILE_MATERIAL_REFS)),
     ("missileLength", "7"), ("missileTrailSeconds", "3"), ("missileTrailWidth", "1.4"), ("missileTrailSpacing", "6"),
@@ -367,10 +367,10 @@ CONFIG_NUMBERS = [
     ("fastGunRoundGrowth", "3"), ("fastGunHeatSeconds", "6"), ("fastGunCoolSeconds", "5"),
     ("fastGunPenRate", "10"), ("fastGunPenReach", "120"), ("fastGunPenSpacing", "5"), ("fastGunPenFill", "2"),
     ("fastGunPenGap", "0.35"), ("fastGunPenCap", "150"), ("fastGunPenScale", "{x: 0.8, y: 0.5, z: 4.6}"),
-    ("bombSpeed", "90"), ("bombFuse", "10"), ("bombBlastRadius", elemental("50", "76.666667", SPACE, "10")),
+    ("bombSpeed", "90"), ("bombFuse", "10"), ("bombBlastRadius", elemental("50", "76.666667", CHARGE, "10")),
     ("bombScale", "3.75"), ("bombColor", "{r: 1, g: 0.072, b: 0.105, a: 1}"), ("bombLitStrength", "1"),
     ("aiSkill", "2"),
-    ("aiRetargetSeconds", "0.4"), ("aiBurns", "1"), ("aiBurnAlignDegrees", "8"), ("aiBurnMinDistance", "250"),
+    ("aiRetargetSeconds", "0.4"), ("aiRingShots", "1"), ("aiRingShotMinDistance", "150"), ("aiBurns", "1"), ("aiBurnAlignDegrees", "8"), ("aiBurnMinDistance", "250"),
     ("aiBurnMinTank", "1"), ("turretFov", "75"), ("sniperScopeFov", "22"), ("sniperCamBack", "12"),
     ("sniperCamUp", "6"), ("fastGunCamBack", "14"),
     ("fastGunCamUp", "8"), ("bombCamBack", "22"), ("bombCamUp", "10"), ("gunCamAim", "180"),
@@ -495,15 +495,15 @@ ORCA_BINDINGS = W.crew_bindings([(W.RIGHT_STICK_ACTION, W.CREW_RT_GUID), (W.LEFT
 # crew's. The level-5 upgrades came with the fundamentals pass (Garrett, 2026-11-12, ORCA_CREW.md "Level 5"). The words
 # are authored data the team edits; written once.
 ORCA_MAP_ENTRIES = [
-    (1, "Flown Missiles", "Each gunner launches missiles from its own magazine and flies them by hand; Charge makes them "
-        "faster and sharper. An omni crystal gives every gunner a missile. The card counts your missiles."),
+    (1, "Flown Missiles", "Each gunner launches missiles from its own magazine and flies them by hand; Charge widens "
+        "every missile and bomb blast. An omni crystal gives every gunner a missile. The card counts your missiles."),
     (3, "Burst", "A missile bursts on contact, after five seconds, or when its gunner presses Missile again, and the "
-        "third gunner's bomb bursts the same way; Space widens both blasts. The card flashes on every burst."),
+        "third gunner's bomb bursts the same way; Space widens the hull's skim reach. The card flashes on every burst."),
     (2, "Danger Shield", "The helm rings the hull in super-shielded prisms, open ahead, on the left trigger; they ride "
         "with the hull, then drop where they are as danger prisms. Mass carries the ring longer. The card shows its "
         "recharge."),
-    (4, "Boost Tank", "The helm boosts on the right trigger while the tank lasts; it refills on its own, faster with "
-        "Time. The card shows the tank."),
+    (4, "Boost Tank", "The helm boosts on the right trigger while the tank lasts; it refills on its own. Time refills "
+        "it faster, boosts faster, and flies the missiles faster and sharper. The card shows the tank."),
 ]
 MAP_INPUTS = {4: W.RIGHT_STICK_ACTION, 2: W.LEFT_STICK_ACTION}
 ORCA_UPGRADES = {

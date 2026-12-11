@@ -68,6 +68,20 @@ namespace CosmicShore.Gameplay
             if (points != 0) shooterStats.CombatPoints += points;
         }
 
+        /// <summary>
+        /// A pilot's creature kill was just counted (<see cref="IRoundStats.LifeformsKilled"/> already raised): pay the
+        /// mode's wildlife share, if it has one, into the same <see cref="IRoundStats.CombatPoints"/> every hit pays
+        /// into. The Charge standard (Garrett, 2026-12-09; <see cref="ScoringRuleSO.PointsForCreatureKill"/>). Two
+        /// callers, like <see cref="Credit"/>: <c>StatsManager.LifeformKilled</c> (the server's own and every AI's
+        /// kills) and <c>Player.ReportFaunaKill_ServerRpc</c> (a client's forwarded kill). Server-side only.
+        /// </summary>
+        public static void CreditCreatureKill(IRoundStats killerStats, ScoringRuleSO rule)
+        {
+            if (killerStats == null || rule == null) return;
+            int points = rule.PointsForCreatureKill(killerStats.LifeformsKilled);
+            if (points != 0) killerStats.CombatPoints += points;
+        }
+
         /// <summary>The missile class a proximity rank names - the inverse of
         /// <see cref="CombatHitClasses.MissileProximityRank"/>, needed because the wire carries
         /// the rank (a small stable int) rather than the class it superseded.</summary>

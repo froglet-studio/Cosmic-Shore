@@ -3,7 +3,6 @@
 # Loops the game already runs that no loop in the atlas spelled out (2026-11-21). Each is on the Proposed layer until
 # Garrett plans it; its prop note says what is in the game today and where.
 - id: sys.petals
-  in: x
   parent: round.charge
   at: 3
   name: Petals and silence
@@ -12,8 +11,7 @@
   t: [5, 40]
   element: Charge
   is: 'Every scored hit takes a petal, which comes loose as a crystal anyone can grab, and silences the victim for what
-    the hit is worth: their abilities still fire but harm nothing. The race for the loose petal is the duel''s second
-    half.'
+    the hit is worth: their abilities still fire but harm nothing. The race for the loose petal is the duel''s second half.'
   phases:
   - n: A scored hit lands
   - n: A petal comes loose as a crystal
@@ -38,21 +36,16 @@
       who lost them.
     first: 4
     expect: A new pilot loses a petal and wins one back in their first Charge game.
-  holes:
-  - 'on': px
-    q: Nothing tells a new pilot that the crystal leaving them is their own petal, or that a silenced pilot can still
-      take it back.
-    fill: 'The Mentor''s first Charge tip: "That crystal is your petal. Take it back." The flower''s step and the crystal
-      are the same event, so the tip points at the flower.'
-  - 'on': x
-    q: At I1 every hull starts with no petals, and only what a pilot holds above level 0 can leave, so a Charge card whose
-      verb takes held petals scores nothing until someone collects. Dustup scored zero for this reason until 2026-12-01.
-    fill: 'Make a petal source part of every Charge card: the card lays elemental crystals that grow back, like Dustup''s
-      petal bank (18 / 12 / 8 / 6 by rung, back 10 s after taken, DustupController.Bank.cs), and its generator checks
-      that one is there. Source: commit 9c76d7744, Assets/_Scripts/Controller/Arcade/DUSTUP.md.'
   src:
   - Docs/ElementalAbilitySystem/SILENCE.md section 1
   - Docs/ELEMENTAL_ECONOMY.md section 2
+  now:
+    s: built
+    note: 'Since 2026-12-11 (PR 2811): the first time a hit knocks one of your own petals loose as a crystal, a one-time
+      message says it is your petal and you can take it back, even silenced (MentorPetalTip, once per account). Not flown.
+      Since 2026-12-11 (PR 2831): author_charge_wildlife.py --check fails a petal-taking Charge card with no petal source
+      at I1; Dustup (its bank) is the only such card, since every other Charge hit scores whether or not the victim holds
+      petals.'
 - id: sys.element
   in: x
   parent: arcade
@@ -61,8 +54,8 @@
   tier: 2
   kind: loop
   t: [5, 60]
-  is: A crystal is one petal and one level of its element. The level scales the verb that element owns on this vessel,
-    a hit or a danger prism takes a level away, and recovery pulls levels back into the band at one per five seconds.
+  is: A crystal is one petal and one level of its element. The level scales the verb that element owns on this vessel, a
+    hit or a danger prism takes a level away, and recovery pulls levels back into the band at one per five seconds.
   phases:
   - n: See a crystal of an element
   - n: Take it
@@ -92,8 +85,8 @@
       between holes at rest, 0.1 s at level 10; 768418174). The Stoat''s own design call says Charge is always anti-vessel
       and anti-fauna (STOAT_DIPOLE.md 1c), and the spawn rate is a movement lever, so one petal now buys a fight verb and
       a flight verb.'
-    fill: Either name the spawn rate as part of the Ripple (more holes, more ripples, so it stays anti-vessel and the
-      element map says so), or move it to Space, which already owns where the swing starts.
+    fill: Either name the spawn rate as part of the Ripple (more holes, more ripples, so it stays anti-vessel and the element
+      map says so), or move it to Space, which already owns where the swing starts.
   src:
   - Docs/ELEMENTAL_ECONOMY.md sections 1 and 3
   - Docs/claude/VESSEL_HUD_AND_ELEMENTS.md
@@ -106,8 +99,8 @@
   kind: loop
   t: [8, 60]
   element: Mass-Space
-  is: Creatures and plants carry elemental crystals as hearts. Wither or kill one and its heart comes loose, worth one
-    petal to whoever takes it.
+  is: Creatures and plants carry elemental crystals as hearts. Wither or kill one and its heart comes loose, worth one petal
+    to whoever takes it.
   phases:
   - n: Spot a lifeform carrying a heart
     d: A crystal sight (VOLT, ANVIL, ZODIAC, SUNDIAL) shows which ones carry what.
@@ -120,8 +113,8 @@
   repsOf: hearts freed per match
   prop:
     s: add
-    note: In the game today (LifeFormCrystal, the Squirrel's crystal joust, every kill that frees a heart). Proposed as a
-      loop so hunting has a count.
+    note: In the game today (LifeFormCrystal, the Squirrel's crystal joust, every kill that frees a heart). Proposed as
+      a loop so hunting has a count.
   measure:
     in: x
     event: heart_freed
@@ -133,12 +126,11 @@
   - 'on': x
     q: 'The labs grew fast on 2026-12-06: the Fauna Lab gained about seventy bodies (24 murmuration flyers, 3 burrowing
       grazers, 40 predator and prey creatures with four forms each; FAUNA_LAB.md rounds 12 to 14) and the NCA flora labs
-      43 species (desert succulents, glowing fungi, reef). None is in a cell, so what a pilot can hunt for a heart is
-      still the shipped creatures; the five grown ones sit on the Spawn Matrix in no cell. Which reach a cell, and by
-      what rule?'
+      43 species (desert succulents, glowing fungi, reef). None is in a cell, so what a pilot can hunt for a heart is still
+      the shipped creatures; the five grown ones sit on the Spawn Matrix in no cell. Which reach a cell, and by what rule?'
     fill: One hunter and prey pair per element in each Mass-Space cell, taken from the pairs that survive Garrett's pick
-      on the lab page. The prey carries the heart and the hunter is after it too, so the step "Wither or kill it"
-      becomes a race against the hunter.
+      on the lab page. The prey carries the heart and the hunter is after it too, so the step "Wither or kill it" becomes
+      a race against the hunter.
   src:
   - Docs/ECOSYSTEM.md
   - Assets/_Scripts/Controller/Environment/FloraAndFauna/LifeFormCrystal.cs
@@ -152,8 +144,8 @@
   kind: loop
   t: [30, 180]
   element: Mass-Space
-  is: The cell's live volume sets its phase, Calm, Restless, then Frenzy, and the phase changes what spawns and how
-    the fauna behave. More mass makes a wilder cell, and a wilder cell eats mass.
+  is: The cell's live volume sets its phase, Calm, Restless, then Frenzy, and the phase changes what spawns and how the
+    fauna behave. More mass makes a wilder cell, and a wilder cell eats mass.
   phases:
   - n: Calm
   - n: Volume rises past the Restless threshold
@@ -177,9 +169,9 @@
     expect: A new pilot's first Mass-Space match reaches Restless.
   holes:
   - 'on': x
-    q: The step "Spawns and fauna shift with the phase" names no shift a pilot can see. Round 14's twenty predator and
-      prey pairs each have a learned chase and evade controller (predprey.py, kept outside the repo, FAUNA_LAB.md round
-      14), wired to nothing in the game or the lab.
+    q: The step "Spawns and fauna shift with the phase" names no shift a pilot can see. Round 14's twenty predator and prey
+      pairs each have a learned chase and evade controller (predprey.py, kept outside the repo, FAUNA_LAB.md round 14),
+      wired to nothing in the game or the lab.
     fill: Let the phase set the chase. In Calm the prey graze, in Restless the hunters arrive, and in Frenzy they hunt,
       so the cell's mood shows in the world as a chase a pilot can fly into, not as a number on the screen.
   src:
@@ -228,8 +220,8 @@
   tier: 1
   kind: loop
   t: [2, 10]
-  is: Hold LB and what your pilot's callsign sees lights through the mass, for you only. Pick one, let go, fly at it.
-    For an AI pilot the same callsign weights what it goes after.
+  is: Hold LB and what your pilot's callsign sees lights through the mass, for you only. Pick one, let go, fly at it. For
+    an AI pilot the same callsign weights what it goes after.
   phases:
   - n: Hold LB
   - n: What the callsign sees lights up

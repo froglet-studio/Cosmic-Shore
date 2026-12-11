@@ -1,0 +1,328 @@
+# The canon of Cosmic Shore: the laws every part of the game and the studio answers to, each abstracted from the
+# places it was first said, with its sources in every medium and their dates.
+#
+# Written 2026-12-11 (thread "Build canonical model and cohesion checks") from the whole Froglet Atlas: the repo and
+# its 271-entry principles ledger (Docs/claude/principles.json, atlas ids rule:P-...), the loop model, the fleet's kit
+# table, lore, Notion, Google Drive (titles and dates only), Figma and three FigJam boards read node by node.
+# README.md beside this file says how a law is made, how sources are weighed and how the checks run.
+#
+# A law is not a new rule. It is the one sentence several existing rules turn out to be instances of, said once so
+# that it can be applied where nobody has said it yet. Fields:
+#   id          law:<slug>, the atlas id
+#   name, law   a short name and the law in one sentence
+#   why         what it protects (the mission, the player, the studio)
+#   theme       the group it sits in on the atlas
+#   layer       canon (said and held by an owner), planned, proposed (Claude's abstraction, waiting for an owner)
+#   authority   locked | decided | stated | derived (who says so: an owner's LOCKED rule, a dated decision, words in a
+#               source, or derived here from several instances)
+#   abstracts   the ledger principles it generalises (rule:P-...)
+#   sources     [{id, at, says}] an atlas id in any medium, the date it was said, what it says (paraphrased, short)
+#   governs     the atlas ids it applies to (the build writes "Canon" onto each of their cards)
+#   check       the machine check that tests it, if any (froglet_atlas canon)
+laws:
+  - id: law:continuity
+    name: Nothing pops, nothing is free
+    theme: World and matter
+    layer: canon
+    authority: derived
+    law: >-
+      Everything that appears, disappears or changes hands in Cosmic Shore has a cause in the world and a conserved
+      quantity behind it; nothing is minted from nothing, nothing vanishes on a timer, and nothing pops on screen.
+    why: >-
+      The HyperSea is one living system. A player can read cause and effect only if every gain is someone's loss
+      or something's growth, and if every change is seen happening.
+    abstracts: [rule:P-world-look-25, rule:P-ftue-05, rule:P-ftue-06, rule:P-ecology-24, rule:P-prisms-13,
+      rule:P-ecology-31, rule:P-ecology-16, rule:P-economy-04, rule:P-ecology-30]
+    sources:
+      - {id: f:Docs/ELEMENTAL_ECONOMY.md, at: '2026-10', says: 'Inside a match lifeforms are the only source of petals, a hostile danger prism the only sink; everything between is a transfer.'}
+      - {id: rule:P-ecology-16, at: '2026-10-28', says: 'Mass may be made in one place only: an Ark reactor regrowing its own hull.'}
+      - {id: rule:P-world-look-25, at: '2026-11', says: 'Nothing the player can see appears or disappears instantly, UI included.'}
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-07-14', says: 'Prism Conversion and Elemental Conversion turn gathered material into omni crystals; a comment asks for an omni crystal from one of each elemental crystal.'}
+      - {id: drive:1fIQTwUCborTkvWJ5k1yDtJvIg-yCDNxs, at: '2024-02-29', says: 'UI folder "Purchase Omni (combine)": omni made by combining crystals.'}
+      - {id: L:arc.fleet, at: '2026-12-02', says: 'Since 2026-11-29 rounds pay no crystals; crystals come from voyage docks, paintings and the daily Toy Box activity.'}
+    governs: [L:arc.fleet, L:sys.petals, L:sys.element, L:arc.unlock, lore:petals, lore:prism, f:Docs/ELEMENTAL_ECONOMY.md]
+
+  - id: law:one-sea
+    name: One sea, one rule set, one word
+    theme: World and matter
+    layer: canon
+    authority: stated
+    law: >-
+      Every concept in Cosmic Shore exists once, as one system with one name; a variant is a parameter of that
+      system, never a copy, a carve-out or a second word.
+    why: >-
+      The game is learnable and the studio is buildable only if the menu, a toy, a mode and a voyage obey the same
+      rules, and if a word means the same thing in every doc, board and screen.
+    abstracts: [rule:P-other-17, rule:P-other-12, rule:P-other-15, rule:P-other-14, rule:P-modes-13, rule:P-multiplayer-06,
+      rule:P-ui-21, rule:P-ftue-04, rule:P-camera-08, rule:P-world-look-07, rule:P-vessel-06, rule:P-vessel-08]
+    sources:
+      - {id: rule:P-other-17, at: '2026-11', says: 'One HyperSea, one rule set: no "only the menu", "just cosmetic" or performance carve-outs.'}
+      - {id: rule:P-other-14, at: '2026-11', says: 'The one word for "this does something when you go through it" is Switch.'}
+      - {id: f:Docs/LoopAtlas/GLOSSARY.md, at: '2026-12-09', says: 'The atlas has one glossary; each word has one meaning and listed words to avoid.'}
+      - {id: figma:KwjIL7chRHXLXCin4nu3kp, at: '2026-05-18', says: 'Relationship capabilities graph: each kind of problem has its people; one map of who solves what.'}
+    governs: [f:Docs/LoopAtlas/GLOSSARY.md, f:Docs/claude/PRINCIPLES.md, lore:crew, lore:domains, f:Docs/VesselModels/COLOR_DOMAINS.md]
+    check: ledger-duplicates
+
+  - id: law:dominance-self-limits
+    name: Dominance limits itself
+    theme: World and matter
+    layer: proposed
+    authority: derived
+    law: >-
+      Whoever holds more of the sea, a match or the world map pays for it through the world itself; at every scale
+      there is a counterweight that grows with the lead, so no domain, crew or player runs away.
+    why: >-
+      Rivalry stays alive only while the losing side can come back, and the 2025 design made the brake part of the
+      world (a cataclysm) instead of a number added to the loser.
+    abstracts: [rule:P-ecology-04, rule:P-ecology-30, rule:P-ecology-32]
+    sources:
+      - {id: rule:P-ecology-04, at: '2026-10-21', says: 'A cell in Frenzy has too much mass, so its fauna may eat shielded mass too: hoarding feeds the predators.'}
+      - {id: f:Docs/ELEMENTAL_ECONOMY.md, at: '2026-10', says: 'ElementalComebackSystem: the trailing team gets a comeback bonus on its own layer.'}
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08', says: 'Node 164:2667: if the chain length of one domain of cells exceeds X, a cataclysm destroys the whole chain; Preservationists break chains to prevent it.'}
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08', says: 'Nodes 156:1950, 156:1941: low performing generals and factions get an automatic power shuffle.'}
+      - {id: notion:2b740e33b3f5804582c6ce9bc1710002, at: '2026-07-03', says: 'Main Story Track: Year 1 Chapter 1 opens with the Cataclysm act.'}
+      - {id: f:Docs/Voyages/VOYAGES.md, at: '2026-11', says: 'Open question 9: does the galactic war belong in voyages, and is a domain the right side to fight for?'}
+    governs: [L:era.world, L:sys.cellphase, f:Docs/ELEMENTAL_ECONOMY.md, f:Docs/Voyages/VOYAGES.md, lore:domains, lore:cell]
+
+  - id: law:element-grammar
+    name: Each element means one thing everywhere
+    theme: Elements
+    layer: canon
+    authority: derived
+    law: >-
+      Time is tempo (faster, sooner, longer-lasting), Charge is the strike (harder harm, lower thresholds, wider
+      blasts, danger), Mass is substance (more and bigger matter that stands longer) and Space is reach (further,
+      wider zones, longer range); on every hull, creature, crystal and screen an element's level moves its own verb.
+    why: >-
+      Four elements on twenty-four hulls are learnable only as four verbs. Once a player knows what Time does on one
+      hull, they should already know what it does on the next.
+    abstracts: [rule:P-ecology-44, rule:P-ecology-13, rule:P-ecology-45, rule:P-ecology-15, rule:P-vessel-38, rule:P-world-look-12]
+    sources:
+      - {id: rule:P-ecology-44, at: '2026-11', says: 'Tempo is Time''s identity: a Time plant reproduces fastest.'}
+      - {id: rule:P-ecology-45, at: '2026-11', says: 'A species authors one leaf and the four elements spend it four ways: Charge danger, Mass armoured, Space spans.'}
+      - {id: f:Docs/FleetCodex/abilities.json, at: '2026-11-02', says: '60 of the 72 judgeable element slots on the fleet already read this way.'}
+      - {id: figma:64SnbAwYENeVP9SiU92hJ1, at: '2025-07', says: 'Tutorial: the Sparrow''s Time element is tied to its boost ability, so upgrading Time raises boost speed.'}
+      - {id: notion:90a379e2e8414527b0496575da5b093d, at: '2024-06-26', says: 'Lore page: Elemental Crystals [Mass, Space, Charge, Time].'}
+      - {id: notion:27040e33b3f580f6a1dbfacfa76b8652, at: '2025-10-09', says: 'Task: update class docs to define links between element values and abilities.'}
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08', says: 'At the Ark each element is a verb: Space increases bunk space, Time replays a story mission, Mass converts to prisms, Charge plays the daily challenge.'}
+    governs: [E:Time, E:Charge, E:Mass, E:Space, lore:elements, L:sys.element, f:Docs/ELEMENTAL_ECONOMY.md]
+    check: element-grammar
+
+  - id: law:element-is-the-dial
+    name: The element level is the only dial
+    theme: Elements
+    layer: canon
+    authority: stated
+    law: >-
+      Every buff, debuff, upgrade and bonus on a vessel is a change of one of its element levels, shown on the hull
+      and travelling with it; nothing else makes a vessel stronger or weaker.
+    why: >-
+      One dial means one thing to read (the flower and the hull's morph), one thing to fight over (petals) and one
+      thing to balance.
+    abstracts: [rule:P-economy-03, rule:P-economy-04, rule:P-multiplayer-03, rule:P-vessel-38, rule:P-ui-09]
+    sources:
+      - {id: rule:P-economy-03, at: '2026-10', says: 'Every buff and debuff on a vessel or its environment is a change of elemental level; nothing else buffs or debuffs.'}
+      - {id: lore:petals, at: '2026-12-09', says: 'Petals are a vessel''s life; player against player is petals only.'}
+      - {id: lore:artifact, at: '2026-12-09', says: 'An artifact is a payload transformation with four element tracks, worked by spending elemental crystals.'}
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08', says: 'Full Release Hangar (461:3527): artifacts compatible with a vessel class show a quantitative change.'}
+      - {id: notion:39f40e33b3f5806a8f6fdf69c37a753c, at: '2026-07-16', says: 'Task: design and implement an element upgrade system with quantitative steps.'}
+    governs: [lore:artifact, lore:petals, L:sys.petals, L:arc.flower, f:Docs/ELEMENTAL_ECONOMY.md]
+
+  - id: law:sovereign-kit
+    name: Nothing outside a vessel rewrites its kit
+    theme: Vessels and kit
+    layer: canon
+    authority: locked
+    law: >-
+      A vessel's kit is changed only on the vessel; a mode, a seat, a pilot, an artifact, a device tier or a
+      performance pass may change the world around it, what its AI seeks or its element levels, never what an
+      ability does.
+    why: >-
+      A player learns a hull once and can trust it everywhere; balance happens in one place, by its owner.
+    abstracts: [rule:P-modes-19, rule:P-ai-16, rule:P-other-19, rule:P-vessel-06, rule:P-vessel-35, rule:P-ai-21]
+    sources:
+      - {id: f:Docs/claude/LOCKED_RULES.md, at: '2026-10-31', says: 'Shombith, LOCKED: a game mode never changes the vessel; track, environment and AI only.'}
+      - {id: f:Docs/claude/LOCKED_RULES.md, at: '2026-11-27', says: 'Yash, LOCKED: performance never changes the design.'}
+      - {id: rule:P-ai-16, at: '2026-11-02', says: 'A pilot card changes only what its AI goes after, never what the vessel does.'}
+      - {id: lore:artifact, at: '2026-12-09', says: 'An artifact works on any vessel and transforms the payload.'}
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08', says: 'Full Release IA: pilots give a qualitative change, artifacts a quantitative change, chosen per vessel class in the Hangar.'}
+    governs: [L:arc.squad, lore:artifact, lore:callsign, f:Docs/claude/LOCKED_RULES.md]
+
+  - id: law:hud-promise
+    name: The mark tells the truth
+    theme: Vessels and kit
+    layer: canon
+    authority: stated
+    law: >-
+      The four icons in the ability row are the four elements, and each element's level changes the ability under
+      its own mark; a level that moves another ability, or an ability that answers to no level, breaks the promise
+      the HUD makes.
+    why: >-
+      The flower and the ability row are how a player learns which element to fight for.
+    abstracts: [rule:P-ui-38, rule:P-ui-42, rule:P-ui-09, rule:P-ui-29]
+    sources:
+      - {id: rule:P-ui-38, at: '2026-11', says: 'Every vessel HUD shows exactly four ability icons, one per ability, in the order Charge, Mass, Space, Time.'}
+      - {id: rule:P-ui-09, at: '2026-10-24', says: 'The element flower owns the element; an ability icon never repeats its element''s mark.'}
+      - {id: f:Docs/FleetCodex/abilities.json, at: '2026-11-02', says: 'Each slot records what more of its element does, or that it does nothing yet.'}
+    governs: [V:Shrike, V:Angler, V:Grizzly, V:Honeyguide, f:Docs/FleetCodex/abilities.json]
+    check: element-grammar
+
+  - id: law:three-domains
+    name: Allegiance is a domain, not a colour
+    theme: Allegiance
+    layer: canon
+    authority: stated
+    law: >-
+      There are three domains, Jade (order), Ruby (freedom) and Gold (commerce), and Blue is no one; every
+      faction, pilot, prism and creature belongs to one, and a hue on a screen means a domain only when it marks a
+      team thing.
+    why: >-
+      Team identity has to read at a glance in a 3D sea, and the same three hues cannot carry a second meaning
+      without a fence.
+    abstracts: [rule:P-other-13, rule:P-ui-34, rule:P-ui-31, rule:P-ui-12, rule:P-world-look-21, rule:P-ecology-32]
+    sources:
+      - {id: rule:P-other-13, at: '2026-11', says: 'Team identity is Domain; "color" is only the casual word, never a second system.'}
+      - {id: rule:P-ui-31, at: '2026-11-03', says: 'Each of six colour families carries one meaning: Lime the call to action, Jade a claimable choice ...'}
+      - {id: rule:P-ui-34, at: '2026-11-05', says: 'A domain colour is worn only by a team thing; the UI''s own Jade, Ruby and Gold are fenced.'}
+      - {id: lore:domains, at: '2026-12-09', says: 'Ruby is freedom, Gold commerce, Jade order; a pilot''s gear is trimmed in the domain colour.'}
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08', says: 'The faction types are laid out in three bands that are exactly today''s three domains.'}
+      - {id: notion:28840e33b3f580569e1ac76bef723f68, at: '2026-04-02', says: 'Faction Design Document: how Jade, Ruby and Gold cultures choose leaders.'}
+    governs: [lore:domains, lore:factions, f:Docs/VesselModels/COLOR_DOMAINS.md, f:Docs/UI_COLOR_RULES.md]
+
+  - id: law:faction-is-its-work
+    name: A faction is what it does
+    theme: Allegiance
+    layer: canon
+    authority: derived
+    law: >-
+      Each faction type is a verb on the world (what it hunts, builds, steals, guards or studies), the intel it
+      bids for and the standing its domain pays in; a faction, a pilot's story and a job are consistent when they
+      do that verb.
+    why: >-
+      Factions are how the sea remembers a player. Their work is what a recruited pilot brings to a crew, so it has
+      to be the same work in the lore, the jobs and the world.
+    abstracts: []
+    sources:
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08', says: 'Every faction type has a decision, a bid, a verb on cells, key events and trades (Docs/Canon/faction-work.yaml).'}
+      - {id: lore:factions, at: '2026-12-09', says: 'Sixteen faction types; the faction''s work is what it will ask of your crew.'}
+      - {id: L:arc.crew, at: '2026-11-07', says: 'Recruiting a pilot brings their faction''s jobs; success raises standing; pirate work raises notoriety and a bounty.'}
+      - {id: notion:12f40e33b3f5803a9d72f0a7616b2ab7, at: '2024-10-31', says: 'Faction Challengers page.'}
+      - {id: drive:1bieVPUKy2yiZ1IyqrsdHUvYEqQ0pJnCG, at: '2024-03-26', says: 'UI folder "Faction Missions".'}
+      - {id: f:Docs/Voyages/VOYAGES.md, at: '2026-11', says: 'Open questions 7 and 8: is Notion''s faction-type table still current; do the FigJam board''s ranks still hold?'}
+    governs: [lore:factions, L:arc.crew, L:era.world, f:Docs/Voyages/VOYAGES.md]
+    check: faction-work
+
+  - id: law:reward-points-forward
+    name: Every reward opens the next door
+    theme: Progress and economy
+    layer: canon
+    authority: stated
+    law: >-
+      Whatever a player earns is the key to an experience they have not had yet; a reward that opens nothing is a
+      dead end, and a loop that pays into a dead end stops driving play.
+    why: >-
+      The meta is a chain of doors. When the last door is opened the pay has to open new ones, or the long game
+      ends with the fleet.
+    abstracts: [rule:P-economy-06, rule:P-ftue-06]
+    sources:
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08', says: 'Node 68:917: each line is an app shell experience that leads to a gameplay experience, yielding rewards related to the next app shell experience.'}
+      - {id: term:drivers/reward, at: '2026-11-19', says: 'Reward: crystals, pay and unlocks handed over at the end.'}
+      - {id: L:arc.fleet, at: '2026-11-21', says: 'Hole: crystals buy only vessels; when the fleet is owned the reward has no use.'}
+      - {id: notion:2b740e33b3f5804582c6ce9bc1710002, at: '2026-07-03', says: 'Main Story Track: omni crystals per play, spent in the Hangar.'}
+      - {id: drive:1fqeRGox_76xaTWrpct05-0aJQm071_d60onPo20TmzY, at: '2023-10-12', says: 'Cosmic Shore Virtual Economy (doc).'}
+    governs: [L:arc.fleet, L:arc.unlock, L:arc.hoard, f:Docs/ECONOMY_AND_PRICING.md]
+
+  - id: law:one-ark
+    name: Your Ark is you; another's Ark is the level
+    theme: Progress and economy
+    layer: proposed
+    authority: derived
+    law: >-
+      Every account owns one Ark, its identity, home and hold (its name, banner, bunks for pilots and the omni
+      crystal at its core behind health prisms); an Ark that belongs to someone else is a level to take down.
+    why: >-
+      The Ark is the one object that is both the player's home in the meta and the hardest thing in play. Said once,
+      both halves inform each other; said apart, they drift.
+    abstracts: [rule:P-vessel-23, rule:P-ecology-16, rule:P-ecology-28]
+    sources:
+      - {id: notion:21e40e33b3f5802c9241f20d2c5bd444, at: '2026-10-07', says: 'Ark Design Document: omni crystal lose condition behind health prisms, pilot bunks, one permanent Ark per account as player identity.'}
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08', says: 'Name your Ark, Ark banner and skins, buy bunk space for pilots, promote a pilot to Ark captain.'}
+      - {id: figma:64SnbAwYENeVP9SiU92hJ1, at: '2025-07', says: 'Tutorial: Arks have an omni crystal at their core, protected while the Ark keeps all its health prisms.'}
+      - {id: rule:P-vessel-23, at: '2026-11-16', says: 'The Ark is its own level: a kaiju guarded by three escorts.'}
+      - {id: lore:ark, at: '2026-12-09', says: 'The ship that carries the payload; take down the Ark and you take everything aboard.'}
+    governs: [lore:ark, L:arc.crew, L:arc.squad]
+
+  - id: law:teach-one-thing
+    name: Teach one thing, in play
+    theme: Teaching
+    layer: canon
+    authority: stated
+    law: >-
+      A player is taught one verb at a time by doing it, in play and without a pause, in the place they arrived,
+      and every later lesson stands on one already learned.
+    why: >-
+      The first hours decide whether a player stays; the game has more verbs than any screen of text can hold.
+    abstracts: [rule:P-modes-10, rule:P-ftue-04, rule:P-modes-03]
+    sources:
+      - {id: rule:P-modes-10, at: '2026-11-04', says: 'A vessel''s Time game teaches its Time ability alone: gently at I1, intense at I4.'}
+      - {id: figma:64SnbAwYENeVP9SiU92hJ1, at: '2025-07', says: 'Tutorial Mind Map: the dialog does not pause gameplay and pops up contextually; one stick first, then the abilities.'}
+      - {id: f:Docs/Onboarding/concepts.yaml, at: '2026-12-09', says: 'The onboarding ladder: every concept names what must be understood first.'}
+      - {id: L:arc.activation, at: '2026-11-21', says: 'Hole: activation has one door; players who arrive by invite never pass through it.'}
+      - {id: drive:1kkUS08e6IioccvGZVPQYn_W-6CKssGsnmCMRygPnMV4, at: '2025-07-10', says: 'Cosmic Shore FTUE script (doc).'}
+    governs: [L:arc.activation, L:arc.unlock, f:Docs/ACTIVATION.md]
+
+  - id: law:change-is-news
+    name: Every change is news in the sea
+    theme: Story
+    layer: proposed
+    authority: derived
+    law: >-
+      Every change a player meets (a new hull, a retuned meta, a new place, a lost Ark) arrives as an event in the
+      world with a cause in the fiction, and the pilots who were there carry it in their history.
+    why: >-
+      The studio changes the game every six weeks. Told as news with a cause, the change is a story the player is
+      part of; told as a patch note, it is a rule that moved under them.
+    abstracts: [rule:P-ftue-06]
+    sources:
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08', says: 'Researchers develop new classes, content and features through A/B testing (408:4211); a king manta kaiju''s death leads to a new Manta class (613:2852).'}
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08', says: 'Key events add to a pilot''s history; a pilot''s backstory grows with key events (403:3908, 461:4833).'}
+      - {id: notion:2b740e33b3f5804582c6ce9bc1710002, at: '2026-07-03', says: 'Main Story Track: Year 1 Chapter 1 acts (Cataclysm, Manta King Kaiju, Pirate arc) and 10-year saga notes.'}
+      - {id: L:era.meta, at: '2026-11-21', says: 'Proposed: tie each meta turn to a Tide and announce it in the What''s new window.'}
+      - {id: L:era.world, at: '2026-11', says: 'Every change in the living sea is news that reaches your port.'}
+      - {id: figma:64SnbAwYENeVP9SiU92hJ1, at: '2025-07', says: 'Cornelius Stone, commander of the Cosmic Shore, the first and largest station in the HyperSea, summons the pilot to save it.'}
+    governs: [L:era.meta, L:era.tide, L:era.world, L:arc.saga, lore:hypersea]
+
+  - id: law:fundamentals-decide
+    name: The fundamentals decide outcomes
+    theme: Studio and craft
+    layer: canon
+    authority: stated
+    law: >-
+      An outcome (who wins, who survives, how hard an AI is) is produced by the fundamentals acting on what a pilot
+      can see, never scripted, scored by a designer's function or read from privileged state.
+    why: >-
+      Emergence is the game's promise; a scripted outcome is a lie the player eventually sees.
+    abstracts: [rule:P-other-16, rule:P-ecology-46, rule:P-ai-21, rule:P-ai-01, rule:P-other-15]
+    sources:
+      - {id: rule:P-other-16, at: '2026-11', says: 'Never hard-code an outcome the fundamentals should produce.'}
+      - {id: rule:P-ecology-46, at: '2026-11', says: 'Fitness is survival itself, never a designer-scored function.'}
+      - {id: f:Docs/AI_SYSTEM/AI_PLAN.md, at: '2026-11-21', says: 'Lower AI skill with fun, non-optimal behaviour loops, never random mistakes.'}
+    governs: [f:Docs/ELEMENTAL_ECONOMY.md, f:Docs/AI_SYSTEM/AI_PLAN.md]
+
+  - id: law:pilot-is-eyes
+    name: A pilot is a pair of eyes
+    theme: Vessels and kit
+    layer: canon
+    authority: stated
+    law: >-
+      A pilot changes what the seat sees and what its AI goes after (their callsign's sight), never what the vessel
+      does.
+    why: >-
+      Pilots are people the sea remembers; giving them sight instead of stats keeps the kit sovereign and makes
+      every pilot a different way to play the same hull.
+    abstracts: [rule:P-ai-16]
+    sources:
+      - {id: lore:callsign, at: '2026-12-09', says: 'Each pilot carries one of eighteen callsigns; holding the left bumper lights what that callsign sees.'}
+      - {id: rule:P-ai-16, at: '2026-11-02', says: 'A pilot card biases the AI toward what the callsign sees.'}
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08', says: 'Full Release Hangar (461:3483): show the pilot''s image, call sign (ability name) and qualitative change.'}
+    governs: [lore:callsign, lore:crew, L:arc.squad]

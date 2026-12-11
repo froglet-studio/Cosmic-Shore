@@ -430,6 +430,14 @@ namespace CosmicShore.Gameplay
                     _entrySeat = st0.Seat;
                     _entryUntil = Time.unscaledTime + 3f;
                 }
+                else if (!CrewStations.MenuLive && _player.CrewPick is { Aboard: true } pick && pick.Helm == _player.OwnerClientId
+                         && pick.Seat > 0 && st0.IsHome)
+                {
+                    // a gunner seat of the own hull picked in the lobby (LobbyCrew): taken as the match's hull arrives
+                    _entryHull = home.VesselNetId;
+                    _entrySeat = pick.Seat;
+                    _entryUntil = Time.unscaledTime + 5f;
+                }
             }
 
             var st = _player.NetStation.Value;

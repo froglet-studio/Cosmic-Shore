@@ -11,6 +11,11 @@ namespace CosmicShore.Utility
     /// SHARED material — callers pass the crystal's exploding material as-is and
     /// must never clone it (this replaces the legacy new-Material-per-impact
     /// pattern that allocated and destroyed a material every pickup).
+    ///
+    /// A husk prefab that carries a <see cref="CrystalShardBurst"/> (the element crystals' bursts
+    /// since world-look round R1, 2026-12-09) hands the whole look to it: the shards play on the
+    /// clock and the husk goes back to its pool when they finish. The drift below is kept for the
+    /// husks that have no burst (the mine's and the maze crystal's dummy).
     /// </summary>
     public class Impact : MonoBehaviour
     {
@@ -29,17 +34,39 @@ namespace CosmicShore.Utility
 
         Renderer _renderer;
         MaterialPropertyBlock _mpb;
+        CrystalShardBurst _burst;
 
         void Awake()
         {
             _renderer = GetComponent<Renderer>();
             _mpb = new MaterialPropertyBlock();
+            if (TryGetComponent(out _burst))
+                _burst.Finished += Finish;
+        }
+
+        void OnDestroy()
+        {
+            if (_burst) _burst.Finished -= Finish;
         }
 
         public void HandleImpact(Vector3 velocity, Material material, string ID)
         {
-            _renderer.sharedMaterial = material;
+            if (_burst)
+            {
+                WriteTeamFlags(ID);
+                _burst.Play(velocity, material, _mpb);
+                return;
+            }
 
+            _renderer.sharedMaterial = material;
+            WriteTeamFlags(ID);
+            _renderer.SetPropertyBlock(_mpb);
+
+            StartCoroutine(ImpactCoroutine(velocity));
+        }
+
+        void WriteTeamFlags(string ID)
+        {
             // Mirror the legacy per-clone flag writes exactly: unset properties
             // fall back to the shared material's authored values.
             _mpb.Clear();
@@ -55,9 +82,6 @@ namespace CosmicShore.Utility
                 _mpb.SetFloat(PlayerID, 0);
                 _mpb.SetFloat(RedID, 0);
             }
-            _renderer.SetPropertyBlock(_mpb);
-
-            StartCoroutine(ImpactCoroutine(velocity));
         }
 
         IEnumerator ImpactCoroutine(Vector3 velocity)
@@ -77,6 +101,11 @@ namespace CosmicShore.Utility
                 transform.position += positionScale * distance;
             }
 
+            Finish();
+        }
+
+        void Finish()
+        {
             // Pooled instances hand themselves back (the pool deactivates the
             // GameObject, which also stops this coroutine); unpooled fallbacks
             // keep the legacy self-destroy.

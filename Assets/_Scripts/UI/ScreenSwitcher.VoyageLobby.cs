@@ -60,6 +60,11 @@ namespace CosmicShore.UI
             var board = mission && mission.IsOpen ? mission.GetComponentInChildren<VoyageBoard>(true) : null;
             var open = board ? board.Open : null;
             var domain = VoyageLobbyLink.ArkDomain;
+            // The Ark Race: each person sails in the squad of the Ark they joined (Shombith, 2026-12-08). Kept while the
+            // window is shut, so the race itself still reads the squads once the voyage scene has closed the menu.
+            if (open != null)
+                VoyageLobbyLink.RaceSquads = CosmicShore.ScriptableObjects.VoyageArchetypesSO.JobOf(open.Key)
+                    == CosmicShore.ScriptableObjects.VoyageToyDefinitionSO.RaceJobId;
             return new VoyageLobbyState
             {
                 Open = open != null && !InFreestyle,
@@ -71,6 +76,7 @@ namespace CosmicShore.UI
                 VotesRuby = VoyageLobbyLink.VotesFor(CosmicShore.Data.Domains.Ruby),
                 VotesGold = VoyageLobbyLink.VotesFor(CosmicShore.Data.Domains.Gold),
                 Seats = VoyagePartySeats.Snapshot(),
+                Squads = VoyageLobbyLink.RaceSquads,
             };
         }
 

@@ -62,15 +62,17 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void Every_pilot_starts_the_same_distance_behind_ring_zero_facing_it()
+        public void Every_pilot_starts_the_same_distance_behind_ring_zero_facing_through_it()
         {
-            foreach (int count in new[] { 1, 2, 4, 6 })
+            for (int count = 1; count <= 9; count++)
             {
                 var poses = PerchRunCourse.StartPoses(count);
                 foreach (var p in poses)
                 {
                     Assert.AreEqual(-PerchRunCourse.StartStandoff, Vector3.Dot(p.position - PerchRunCourse.StartRing, PerchRunCourse.StartAxis), 0.01f);
-                    Assert.Less(Vector3.Angle(p.rotation * Vector3.forward, PerchRunCourse.StartAxis), 0.01f);
+                    Assert.IsTrue(RaceStartGridTests.FliesThrough(p, PerchRunCourse.StartRing, PerchRunCourse.StartAxis,
+                                                                  PerchRunCourse.StartMouthRadius),
+                        $"{count} pilots: a seat flying straight misses ring 0");
                 }
             }
         }

@@ -1,0 +1,32 @@
+{
+  "_about": "The Mass-Space standard's wildlife (Garrett, 2026-12-09: 'modify every mass-space arcade game [...] to give them more reasonable and diverse ecology'). A small varied mix of the MASS and SPACE forms of the grown creatures, one Space shark to keep the grazers in check, one QuadFish slot. Written into the game by Tools/Build/author_mass_space_wildlife.py. keep_arena_fauna: the arena's own creatures are part of the game (tamed, ridden, seeded, a scavenger) and stay, with the standard species after them. Every other listed game's arena species (mostly the same tadpole and shark pair, or nothing) give way to the standard.",
+  "species": [
+    {"name": "Ray Mass", "source": "Ray Fauna Mass", "floor": 2, "cap": 3},
+    {"name": "Ray Space", "source": "Ray Fauna Space", "floor": 1, "cap": 2},
+    {"name": "Lantern Mass", "source": "Lantern Fauna Mass", "floor": 1, "cap": 2},
+    {"name": "Clawfish Mass", "source": "Clawfish Fauna Mass", "floor": 1, "cap": 2},
+    {"name": "Nettle Mass", "source": "Nettle Fauna Mass", "floor": 1, "cap": 2},
+    {"name": "Ammon Space", "source": "Ammon Fauna Space", "floor": 1, "cap": 2},
+    {"name": "Plume Space", "source": "Plume Fauna Space", "floor": 1, "cap": 2},
+    {"name": "Brittlestar Space", "source": "Brittlestar Fauna Space", "floor": 1, "cap": 2},
+    {"name": "Shark Space", "source": "Shark Fauna Space", "floor": 1, "cap": 1},
+    {"name": "QuadFish Mass", "source": "QuadFish Fauna Mass", "floor": 1, "cap": 2}
+  ],
+  "games": {
+    "Rampage": {}, "Cleave": {"_why": "its fauna were taken out on request in 2026-08 (CleaveController); Garrett's 2026-12-09 ask covers every Mass-Space game"},
+    "Salvo": {"keep_arena_fauna": true, "_why": "the Boneyard scavengers are part of the target field"},
+    "Hijack": {}, "Tollway": {}, "Bloomrush": {}, "WreckingBall": {}, "Tapestry": {}, "Sirocco": {},
+    "Harvest": {}, "Shatterplane": {},
+    "Glasshouse": {"keep_arena_fauna": true, "_why": "every omni crystal hatches a creature and a seed: the tadpoles are the garden"},
+    "Chum": {"keep_arena_fauna": true, "_why": "the tameable tadpoles are the Angler's school"},
+    "Starweave": {}, "Haul": {}, "Hedgerow": {}, "Longshot": {}, "Palisade": {}, "Thornbush": {}, "Lancefall": {},
+    "Fulmen": {}, "Honeycomb": {}, "Woodpecker": {}, "Trawl": {}, "DepthCharge": {}, "IceShelf": {}, "Windrow": {},
+    "Landslide": {}, "Warren": {}, "CaveIn": {}, "Reefbuild": {}, "Blastline": {}, "DenBuilder": {}, "Riptide": {},
+    "Gorge": {"keep_arena_fauna": true, "_why": "the Jewel Wasp rides the creatures it finds"},
+    "Treeline": {}, "Undermine": {}
+  },
+  "not_covered": {
+    "WildlifeLiberation": "its creatures are the quarry and the score (kill target); more of them would change the race",
+    "BroodRush": "the Mass-Space ARENA; its broods are the score and it is balanced on the Brood Rush judge"
+  }
+}

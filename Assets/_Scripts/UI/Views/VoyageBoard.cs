@@ -93,6 +93,37 @@ namespace CosmicShore.UI
 
             /// <summary>True when it is shown but cannot sail (Milestone 1's lock: no Set sail and not under way).</summary>
             public bool Locked => SetSail == null && string.IsNullOrEmpty(SailLabel);
+
+            /// <summary>The other path of the same lore (Frogma Rev 180 A, The Lamplighter at Lastlight; <c>NamedVoyage.Fork</c>):
+            /// the quay shows one card for the two, and the briefing's fork switches between them. Null for one path.</summary>
+            public Offer Fork;
+            /// <summary>This path's button words ("Mend her") and what it means; empty without a fork.</summary>
+            public string Path, PathLine;
+
+            /// <summary>The offer the quay's card stands for: of a fork's two paths, the one listed first.</summary>
+            public static bool IsForkSecond(IReadOnlyList<Offer> offers, int index)
+            {
+                if (offers == null || index < 0 || index >= offers.Count || offers[index]?.Fork == null) return false;
+                for (int i = 0; i < index; i++)
+                    if (ReferenceEquals(offers[i], offers[index].Fork)) return true;
+                return false;
+            }
+
+            /// <summary>Tie each offer that names a fork (<paramref name="forkOf"/>: its voyage id to the other path's) to
+            /// the other path's offer, when both are on offer.</summary>
+            public static void LinkForks(IReadOnlyList<Offer> offers, Func<string, string> forkOf)
+            {
+                if (offers == null || forkOf == null) return;
+                foreach (var a in offers)
+                {
+                    if (a == null || string.IsNullOrEmpty(a.VoyageId)) continue;
+                    string other = forkOf(a.VoyageId);
+                    a.Fork = null;
+                    if (string.IsNullOrEmpty(other)) continue;
+                    foreach (var b in offers)
+                        if (b != null && b != a && b.VoyageId == other) { a.Fork = b; break; }
+                }
+            }
         }
 
         /// <summary>The squad changed (another squad picked, a seat changed): the pilots bring the voyages, so the window

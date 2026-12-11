@@ -1,0 +1,22 @@
+{
+  "id": "2026-12-10-the-mass-stone-rows-author-stoat-assets-329068",
+  "to": "Yash",
+  "by": "Caleb",
+  "date": "2026-12-10T18:27:39+00:00",
+  "area": "the Stoat's Mass stone (author_stoat_assets.py check)",
+  "summary": "The Mass stone rows author_stoat_assets.py pins now read your #2719 values (stoneScalePerPetal 0.305, stoneScaleMax 5.6); the check still held 0.5 / 8 and turned bleeding-edge red (#2720).",
+  "why": "Trunk fix forward; only the check's expected values changed, no asset.",
+  "branch": "trunk-doctor/2026-12-10-stoat-stones",
+  "commit": "4977046d4",
+  "paths": [
+    "Tools/Build/author_stoat_assets.py"
+  ],
+  "loop": {
+    "vessels": [
+      "Stoat"
+    ],
+    "elements": [
+      "Mass"
+    ]
+  }
+}

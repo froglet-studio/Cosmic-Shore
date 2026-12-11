@@ -51,7 +51,7 @@ namespace CosmicShore.Gameplay
         // A party friend's view of the host's crews (they fly only on the host): each rival Ark's banked hold (-1 not heard
         // yet) and every crew vessel's take with its Ark.
         readonly int[] _raceHostHold = { -1, -1, -1 };
-        readonly List<(int ark, VoyageRaidTally.Seat seat)> _raceHostCrew = new();
+        readonly List<(int ark, VoyageRaidTally.Seat seat, bool person)> _raceHostCrew = new();
 
         /// <summary>The race cell Ark <paramref name="i"/> is in or sailing for: the nearer of the cell she last reached and
         /// the next one.</summary>
@@ -81,7 +81,9 @@ namespace CosmicShore.Gameplay
             _raceCrewHosts[i] ??= new RaceCrewHost(this, i);
             var domain = _arkRace.Arks[i].Domain;
             var prefabs = swapper.VesselPrefabContainer;
-            for (int seat = 0; seat < crew.Length; seat++)
+            // The people who race for her fly her first seats themselves: the AI takes only the seats nobody holds.
+            int seats = Mathf.Max(0, crew.Length - _racePeople[i]);
+            for (int seat = 0; seat < seats; seat++)
             {
                 var type = crew[seat];
                 if (!VesselRequirement.IsConcrete(type)) continue;
@@ -336,12 +338,15 @@ namespace CosmicShore.Gameplay
         {
             if (_following)
             {
-                foreach (var (ark, s) in _raceHostCrew)
+                string me = LocalVessel()?.PlayerName;
+                foreach (var (ark, s, person) in _raceHostCrew)
                     if (ark == i && s != null)
                         into.Add(new VoyageScoreboard.RaceSeat
                         {
                             Vessel = (VesselClassType)s.Vessel,
-                            Who = VoyageScoreboard.RaceSeatKind.Ai,
+                            Who = !person ? VoyageScoreboard.RaceSeatKind.Ai
+                                : s.PlayerName == me ? VoyageScoreboard.RaceSeatKind.You : VoyageScoreboard.RaceSeatKind.Friend,
+                            Name = person ? s.PlayerName : string.Empty,
                             Crystals = s.Total + s.CarriedTotal,
                         });
                 return;
@@ -359,6 +364,16 @@ namespace CosmicShore.Gameplay
                     Crystals = (seat?.Total ?? 0) + (seat?.CarriedTotal ?? 0),
                 });
             }
+            // The people of another squad who race for her (their banked crystals, reported to the host).
+            foreach (var seat in _raceCrewTally[i].Seats)
+                if (seat != null && !named.Contains(seat.PlayerName) && _raceSquadPeople.Contains(seat.PlayerName))
+                    into.Add(new VoyageScoreboard.RaceSeat
+                    {
+                        Vessel = (VesselClassType)seat.Vessel,
+                        Who = VoyageScoreboard.RaceSeatKind.Friend,
+                        Name = seat.PlayerName,
+                        Crystals = seat.Total + seat.CarriedTotal,
+                    });
         }
 
         /// <summary>The host's course to its party carries the race's holds and every crew vessel's take, since the crews fly
@@ -383,6 +398,18 @@ namespace CosmicShore.Gameplay
                     }
                     course.RaceCrewTally.Add(copy);
                     course.RaceCrewArk.Add(i);
+                    course.RaceCrewPerson.Add(false);
+                }
+            // The people of the other squads, as the host counts their banked crystals.
+            for (int i = 0; i < ArkRaceRoutes.Arks; i++)
+                foreach (var seat in _raceCrewTally[i].Seats)
+                {
+                    if (seat == null || !_raceSquadPeople.Contains(seat.PlayerName)) continue;
+                    var copy = new VoyageRaidTally.Seat { PlayerName = seat.PlayerName, Vessel = seat.Vessel };
+                    System.Array.Copy(seat.Crystals, copy.Crystals, Mathf.Min(seat.Crystals.Length, copy.Crystals.Length));
+                    course.RaceCrewTally.Add(copy);
+                    course.RaceCrewArk.Add(i);
+                    course.RaceCrewPerson.Add(true);
                 }
         }
 
@@ -394,7 +421,8 @@ namespace CosmicShore.Gameplay
             _raceHostCrew.Clear();
             if (course.RaceCrewTally == null || course.RaceCrewArk == null) return;
             for (int k = 0; k < course.RaceCrewTally.Count && k < course.RaceCrewArk.Count; k++)
-                _raceHostCrew.Add((course.RaceCrewArk[k], course.RaceCrewTally[k]));
+                _raceHostCrew.Add((course.RaceCrewArk[k], course.RaceCrewTally[k],
+                    course.RaceCrewPerson != null && k < course.RaceCrewPerson.Count && course.RaceCrewPerson[k]));
         }
 
         /// <summary>The crews go with the race: their roles disarmed and their vessels taken off the board.</summary>
@@ -416,6 +444,7 @@ namespace CosmicShore.Gameplay
                 _raceHostHold[i] = -1;
             }
             _raceHostCrew.Clear();
+            _raceSquadPeople.Clear();
         }
     }
 }

@@ -57,7 +57,7 @@ namespace CosmicShore.Tests
         [Test]
         public void Every_pilot_starts_level_on_flat_zero_the_same_distance_behind_the_line()
         {
-            foreach (int count in new[] { 1, 2, 3, 4, 6 })
+            for (int count = 1; count <= 9; count++)
             {
                 var poses = DecoyRunCourse.StartPoses(count);
                 Assert.AreEqual(count, poses.Length);
@@ -67,7 +67,11 @@ namespace CosmicShore.Tests
                     Assert.Less(Mathf.Abs(Vector3.Dot(p.position - DecoyRunCourse.StartRing, DecoyRunCourse.StartFlatNormal)), 0.01f,
                         $"{count} pilots: slot {k} is off the equator");
                     Assert.Less(Vector3.Angle(p.rotation * Vector3.up, DecoyRunCourse.StartFlatNormal), 0.1f, $"slot {k}: up");
-                    Assert.Less(Vector3.Angle(p.rotation * Vector3.forward, DecoyRunCourse.StartAxis), 0.1f, $"slot {k}: facing");
+                    Assert.Less(Mathf.Abs(Vector3.Dot(p.rotation * Vector3.forward, DecoyRunCourse.StartFlatNormal)), 1e-3f,
+                        $"slot {k}: not flying along the flat");
+                    Assert.IsTrue(RaceStartGridTests.FliesThrough(p, DecoyRunCourse.StartRing, DecoyRunCourse.StartAxis,
+                                                                  DecoyRunCourse.StartMouthRadius),
+                        $"{count} pilots: slot {k} flying straight misses ring 0");
                     Assert.AreEqual(-DecoyRunCourse.StartStandoff, Vector3.Dot(p.position - DecoyRunCourse.StartRing, DecoyRunCourse.StartAxis),
                         0.01f, $"slot {k}: standoff");
                     // the start ring is on every pilot's board, inside the mouth's on-board band

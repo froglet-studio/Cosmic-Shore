@@ -1,0 +1,51 @@
+{
+  "id": "2026-12-09-risky-merge-pr-2663-feat-arcade-start-ev-aad137",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-09T05:50:40+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2663 (feat(arcade): start every Time game pointed through its first switches) went in without waiting for you.",
+  "why": "shared AI code every AI hull runs: Assets/_Scripts/Controller/Arcade/Racing/GateRaceController.cs",
+  "branch": "claude/time-start-grid",
+  "pr": 2663,
+  "commit": "bf7f9c75f",
+  "paths": [
+    "Assets/_Scripts/Controller/Arcade/Breach/BreachController.cs",
+    "Assets/_Scripts/Controller/Arcade/Breach/BreachCourse.cs",
+    "Assets/_Scripts/Controller/Arcade/Breakwater/BreakwaterController.cs",
+    "Assets/_Scripts/Controller/Arcade/DecoyRun/DecoyRunController.cs",
+    "Assets/_Scripts/Controller/Arcade/DecoyRun/DecoyRunCourse.cs",
+    "Assets/_Scripts/Controller/Arcade/PerchRun/PerchRunController.cs",
+    "Assets/_Scripts/Controller/Arcade/PerchRun/PerchRunCourse.cs",
+    "Assets/_Scripts/Controller/Arcade/Racing/GateRaceController.StartLine.cs",
+    "Assets/_Scripts/Controller/Arcade/Racing/GateRaceController.StartLine.cs.meta",
+    "Assets/_Scripts/Controller/Arcade/Racing/GateRaceController.cs",
+    "Assets/_Scripts/Controller/Arcade/Racing/RaceStartGrid.cs",
+    "Assets/_Scripts/Controller/Arcade/Racing/RaceStartGrid.cs.meta",
+    "Assets/_Scripts/Controller/Arcade/Regatta/RegattaController.cs",
+    "Assets/_Scripts/Controller/Arcade/SerpentTime/SerpentTimeController.cs",
+    "Assets/_Scripts/Controller/Arcade/Skein/SkeinController.cs",
+    "Assets/_Scripts/Controller/Arcade/SlipLine/SlipLineController.cs",
+    "Assets/_Scripts/Controller/Arcade/SlipLine/SlipLineCourse.cs",
+    "Assets/_Scripts/Controller/Arcade/THORNLINE.md",
+    "Assets/_Scripts/Controller/Arcade/Thornline/ThornlineController.cs",
+    "Assets/_Scripts/Controller/Arcade/Thornline/ThornlineCourse.cs",
+    "Assets/_Scripts/Controller/Arcade/Thornline/ThornlineRuins.cs",
+    "Assets/_Scripts/Tests/Editor/BreachCourseTests.cs",
+    "Assets/_Scripts/Tests/Editor/DecoyRunCourseTests.cs",
+    "Assets/_Scripts/Tests/Editor/PerchRunCourseTests.cs",
+    "Assets/_Scripts/Tests/Editor/RaceStartGridTests.cs",
+    "Assets/_Scripts/Tests/Editor/RaceStartGridTests.cs.meta",
+    "Assets/_Scripts/Tests/Editor/SlipLineCourseTests.cs",
+    "Assets/_Scripts/Tests/Editor/ThornlineAIPlanTests.cs",
+    "Assets/_Scripts/Tests/Editor/ThornlineCourseTests.cs",
+    "Assets/_Scripts/Tests/Editor/ThornlineRuinsTests.cs"
+  ],
+  "risky": [
+    {
+      "key": "shared-ai",
+      "name": "shared AI code every AI hull runs",
+      "detail": "Assets/_Scripts/Controller/Arcade/Racing/GateRaceController.cs"
+    }
+  ]
+}

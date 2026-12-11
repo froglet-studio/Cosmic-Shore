@@ -89,6 +89,15 @@ namespace CosmicShore.Data
         float FriendlyVolumeDestroyed { get; set; }
         float HostileVolumeDestroyed { get; set; }
 
+        /// <summary>
+        /// This pilot's line on the Mass-Space volume books (<c>GameDataSO.VolumeLedger</c>): VC + VD, the volume they
+        /// added to their own domain plus the volume they took from the others (Garrett, 2026-11-18). The books live on
+        /// the server; this is their replicated copy, written by <c>StatsManager</c> whenever a pilot's line moves, so
+        /// every peer's HUD and results read the same number (<see cref="ScoringMetric.VolumeBooks"/>). A stand-in that
+        /// keeps no books reads 0.
+        /// </summary>
+        float BooksTotal { get => 0f; set { } }
+
         // Crystals
         int CrystalsCollected { get; set; }
         int OmniCrystalsCollected { get; set; }
@@ -219,6 +228,7 @@ namespace CosmicShore.Data
             VolumeRemaining = 0f;
             FriendlyVolumeDestroyed = 0f;
             HostileVolumeDestroyed = 0f;
+            BooksTotal = 0f;
 
             CrystalsCollected = 0;
             OmniCrystalsCollected = 0;

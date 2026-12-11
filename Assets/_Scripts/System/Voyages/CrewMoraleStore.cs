@@ -185,6 +185,44 @@ namespace CosmicShore.Core
             Save();
         }
 
+        /// <summary>One pilot's line of <see cref="PreviewConscience"/>: who, how far their morale moves, and whether it
+        /// takes them to 0 (they leave at the dock).</summary>
+        public struct ConscienceLine
+        {
+            public string PilotId;
+            public string Name;
+            public int Delta;
+            public bool Leaves;
+        }
+
+        /// <summary>
+        /// What winning the Lamplighter on <paramref name="path"/> would do to each crew pilot, by their house
+        /// (<see cref="VoyageLamplighter.MoraleShift"/>): the briefing's mood list and the end board's (Frogma Rev 180). Only
+        /// the Lamplighter's own part; the seat's usual move is settled at the dock as for any voyage. Pilots it leaves
+        /// unmoved are left out. Never the captain's leaving.
+        /// </summary>
+        public static void PreviewConscience(LampPath path, List<ConscienceLine> into)
+        {
+            into.Clear();
+            var state = State;
+            PilotLoadoutStore.GetCrew(s_crew);
+            string captain = PilotLoadoutStore.Captain?.Id;
+            foreach (var pilot in s_crew)
+            {
+                if (pilot == null || string.IsNullOrEmpty(pilot.Id)) continue;
+                int delta = VoyageLamplighter.MoraleShift(path, pilot.FactionType);
+                if (delta == 0) continue;
+                int morale = state.Of(pilot.Id)?.Morale ?? CrewMorale.Start;
+                into.Add(new ConscienceLine
+                {
+                    PilotId = pilot.Id,
+                    Name = pilot.GivenName ?? string.Empty,
+                    Delta = delta,
+                    Leaves = morale + delta <= 0 && pilot.Id != captain,
+                });
+            }
+        }
+
         /// <summary>
         /// A voyage was decided with <paramref name="seats"/> aboard: every crew pilot's morale moves
         /// (<see cref="CrewMorale.Settle"/>), who leaves is discharged into the former crew, and the record is saved.

@@ -7,9 +7,11 @@ using UnityEngine;
 namespace CosmicShore.Tests
 {
     /// <summary>
-    /// The Scarab's CHARGE row is the shove plate's cooldown (Garrett, 2026-11-11): 4.25 s at rest down to 2.125 s at
-    /// Charge 10. It was the petals the shove's debuff bit off (x1 -> x2.5), a dial in whole petals and too coarse to tune.
-    /// Locks the shipped curve on Scarab.prefab, its floor, its element, and that the bite is flat again.
+    /// The Scarab's shove plate: its cooldown, 4.25 s at rest down to 2.125 s at level 10 (Garrett, 2026-11-11), reads
+    /// TIME since canon finding:tempo-leaks (2026-12-11; a faster recharge is a rate), and CHARGE widens the plate
+    /// instead (x1 -> x1.5, a strike). Before 2026-11-11 Charge was the petals the shove's debuff bit off (x1 -> x2.5),
+    /// a dial in whole petals and too coarse to tune. Locks the shipped curves on Scarab.prefab, their floors, their
+    /// elements, and that the bite is flat.
     /// </summary>
     public class ScarabShoveCooldownTests
     {
@@ -27,30 +29,44 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void TheShoveWaits4Point25sAtRest_AndHalfThatAtChargeTen()
+        public void TheShoveWaits4Point25sAtRest_AndHalfThatAtTimeTen()
         {
             var blast = ShippedBlast();
-            Assert.AreEqual(4.25f, blast.CooldownSecondsAtLevel(0f), 1e-4f, "Charge 0");
-            Assert.AreEqual(3.1875f, blast.CooldownSecondsAtLevel(0.5f), 1e-4f, "Charge 5");
-            Assert.AreEqual(2.125f, blast.CooldownSecondsAtLevel(1f), 1e-4f, "Charge 10");
+            Assert.AreEqual(4.25f, blast.CooldownSecondsAtLevel(0f), 1e-4f, "Time 0");
+            Assert.AreEqual(3.1875f, blast.CooldownSecondsAtLevel(0.5f), 1e-4f, "Time 5");
+            Assert.AreEqual(2.125f, blast.CooldownSecondsAtLevel(1f), 1e-4f, "Time 10");
         }
 
         [Test]
-        public void ADrainedChargeSlowsTheShove_AndTheFloorKeepsItFromFiringEveryFrame()
+        public void ADrainedTimeSlowsTheShove_AndTheFloorKeepsItFromFiringEveryFrame()
         {
             var blast = ShippedBlast();
-            Assert.AreEqual(5.3125f, blast.CooldownSecondsAtLevel(-0.5f), 1e-4f, "Charge -5");
-            Assert.AreEqual(1.0625f, blast.CooldownSecondsAtLevel(1.5f), 1e-4f, "Charge 15");
+            Assert.AreEqual(5.3125f, blast.CooldownSecondsAtLevel(-0.5f), 1e-4f, "Time -5");
+            Assert.AreEqual(1.0625f, blast.CooldownSecondsAtLevel(1.5f), 1e-4f, "Time 15");
             Assert.AreEqual(1.0625f, blast.CooldownSecondsAtLevel(3f), 1e-4f,
                 "past the band the floor (x0.25) holds the wait at a quarter of the resting one");
         }
 
         [Test]
-        public void TheCooldownIsScaledByCharge()
+        public void TheCooldownIsScaledByTime()
         {
             var element = new SerializedObject(ShippedBlast()).FindProperty("cooldownScale.element");
             Assert.IsNotNull(element, "ScarabCavitationBlast.cooldownScale was renamed");
+            Assert.AreEqual((int)Element.Time, element.intValue,
+                "a faster recharge is a rate, Time's verb (canon finding:tempo-leaks, 2026-12-11)");
+        }
+
+        [Test]
+        public void ChargeWidensThePlate_HalfAgainAtChargeTen()
+        {
+            var blast = ShippedBlast();
+            var element = new SerializedObject(blast).FindProperty("plateRadiusScale.element");
+            Assert.IsNotNull(element, "ScarabCavitationBlast.plateRadiusScale was renamed");
             Assert.AreEqual((int)Element.Charge, element.intValue);
+            Assert.AreEqual(1f, blast.PlateRadiusScaleAtLevel(0f), 1e-4f, "Charge 0");
+            Assert.AreEqual(1.25f, blast.PlateRadiusScaleAtLevel(0.5f), 1e-4f, "Charge 5");
+            Assert.AreEqual(1.5f, blast.PlateRadiusScaleAtLevel(1f), 1e-4f, "Charge 10");
+            Assert.AreEqual(0.75f, blast.PlateRadiusScaleAtLevel(-0.5f), 1e-4f, "Charge -5");
         }
 
         [Test]

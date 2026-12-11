@@ -325,6 +325,7 @@ namespace CosmicShore.UI
             TickArenaHullClaim();
             TickVesselSelection();
             TickPendingDomainPick();
+            TickCrewPicks();
 
             // The pad moves focus through the EventSystem like any other screen: the configure tree
             // is plain Selectables (intensity nodes, domain tiles, each domain's + AI, Start).
@@ -1511,6 +1512,8 @@ namespace CosmicShore.UI
                 ? Mathf.Clamp(_weeklyChallengeIntensity, game.MinIntensity, game.MaxIntensity)
                 : LaunchPreferenceRules.ResolveIntensity(
                     rememberedIntensity, game.MinIntensity, game.MaxIntensity, maxUnlocked);
+
+            ApplyOpeningIntensity(game, maxUnlocked);   // a one-shot rung asked for by the opener (ToyCrossingOffer)
 
             // An arena card has no intensity row: it always plays the one arena intensity, whatever was remembered or
             // unlocked (ResolveIntensity would clamp it to a player's unlocked ceiling, which can sit below it).
@@ -2893,6 +2896,7 @@ namespace CosmicShore.UI
             _vesselConfirmed = false;
             _vesselSeat = OwnVesselSeat;
             ReleaseArenaHullClaim();
+            ReleaseCrewPick();
             ClearVesselSelectionGate();
 
             // A satellite arena is the expensive half of the preview - it must never outlive the

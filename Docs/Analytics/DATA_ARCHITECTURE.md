@@ -230,7 +230,7 @@ correlation across two payloads.
 ### 3.2 `HANGAR_DATA` — hangar ⊕ vessel stats, merged
 
 **Tier** PROGRESSION (`Unlocked`) + PREFERENCE (`SelectedVessel`) + TELEMETRY (rest) · **Authority** CLIENT · **Privacy** P0
-**Writers** `VesselUnlockSystem` (unlock), `VesselChangerToy.SelectVessel` (selection), `UGSStatsManager.ReportVesselTelemetry` (stats) · **Debounce** 2.0s
+**Writers** `VesselUnlockSystem` (unlock), `VesselChangerToy.SelectVessel` (selection), `UGSStatsManager.ReportVesselTelemetry` (stats), `UGSStatsManager.ReportPetal` (the vessel's flower) · **Debounce** 2.0s
 
 ```json
 {
@@ -247,7 +247,8 @@ correlation across two payloads.
       "BestDriftTimeSeconds": 19.834,
       "BestBoostTimeSeconds": 32.292,
       "TotalPrismsDamaged": 726,
-      "Counters": { "BestCleanStreak": 40, "JoustsWon": 37, "PrismsStolen": 12193 }
+      "Counters": { "BestCleanStreak": 40, "JoustsWon": 37, "PrismsStolen": 12193 },
+      "Petals": [ "Time" ]
     },
     "Dolphin": {
       "Unlocked": true,
@@ -266,6 +267,12 @@ correlation across two payloads.
 
 **What changed and why**
 
+- **New (2026-12-11) — `Petals`, the vessel's flower** (Loop Atlas P8). The `ArcadeCategory` names (`Time`, `Charge`,
+  `MassSpace`) of the element games the player has WON in that hull at Intensity 3 or above (`VesselFlowerRules`; Mass
+  and Space games light the one Mass-Space petal). PROGRESSION tier; a lit petal stays lit. Written by the scoreboard at
+  the end of a round (`VesselFlower.TryLightPetal`), read by the Hangar card's flower. Additive, so no schema bump: a
+  record without the field loads with an empty list (`HangarRepository.OnAfterLoad`). Not behind
+  `ProgressionBackendGate` (like the stats above, it is a record of play, not an unlock).
 - **`VESSEL_STATS` is gone**, folded in per the "couple both of these together" ask. One vessel is now
   one record. Previously answering *"how much has this player flown the vessel they've unlocked?"*
   required correlating two Cloud Save payloads client-side on a bare string key, with no guarantee the

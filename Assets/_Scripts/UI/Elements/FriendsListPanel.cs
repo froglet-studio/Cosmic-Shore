@@ -84,6 +84,14 @@ namespace CosmicShore.UI
         [Tooltip("The line shown while nobody else is online (the groups are all empty). Optional.")]
         [SerializeField] private CanvasGroup onlineEmptyLine;
 
+        [Header("Rev 172 A: the right verb (Docs/MENU_REDESIGN_B.md section 267)")]
+        [Tooltip("Said on the first press of Join (or of Accept on an inviter's row) when it would take you out of a " +
+                 "party with other pilots in it; a second press within Join Confirm Seconds goes ahead. {name} is the " +
+                 "pilot whose party you would join. Empty: no line, and the second press still goes ahead.")]
+        [SerializeField] private string joinLeavesPartyTemplate = "Press again to leave your party and join {name}.";
+        [Tooltip("How long the first press of a Join that leaves your party stays armed.")]
+        [SerializeField, Min(0.5f)] private float joinConfirmSeconds = 4f;
+
         /// <summary>What can be done with an online pilot: the group their row sits in.</summary>
         public enum OnlineGroupKind { JoinTheirParty = 0, InTheMenu = 1, InAMatch = 2, YouInvited = 3 }
 
@@ -123,6 +131,10 @@ namespace CosmicShore.UI
         /// <summary>PlayerIds for whom we've already sent an invite (keeps row in pending tint).</summary>
         readonly HashSet<string> _outgoingInvitePlayerIds = new();
 
+        // The Join waiting for its second press (it would take you out of your party), and until when.
+        string _armedJoinPlayerId;
+        float _armedJoinUntil;
+
         /// <summary>Guards the one-frame deferred request-row reconcile after a list Clear.</summary>
         bool _requestsReconcilePending;
 
@@ -132,7 +144,10 @@ namespace CosmicShore.UI
         {
             if (closeButton)
                 closeButton.onClick.AddListener(Hide);
+            OpenRequested += HandleOpenRequested;
         }
+
+        void OnDestroy() => OpenRequested -= HandleOpenRequested;
 
         void OnEnable()
         {
@@ -371,6 +386,29 @@ namespace CosmicShore.UI
         public void ShowOnlineTab() => Show();
         public void ShowRequestsTab() => Show();
 
+        /// <summary>
+        /// Raised by <see cref="RequestOpen"/>: every friends list in the scene answers it (the party panel's embedded one
+        /// moves focus into its lists, a legacy overlay opens). Subscribed in Awake, so an overlay that is shut still hears it.
+        /// </summary>
+        static event Action OpenRequested;
+
+        /// <summary>
+        /// Ask for the friends list from a window that has no reference to it (the Arcade configure window's crew seats:
+        /// an empty seat's Invite, the atlas's arc.social proposal). False when no list is in the scene.
+        /// </summary>
+        public static bool RequestOpen()
+        {
+            if (OpenRequested == null) return false;
+            OpenRequested();
+            return true;
+        }
+
+        void HandleOpenRequested()
+        {
+            if (embedded) FocusList();
+            else Show();
+        }
+
         /// <summary>True when the lists live inside the party panel rather than in an overlay.</summary>
         public bool IsEmbedded => embedded;
 
@@ -426,6 +464,13 @@ namespace CosmicShore.UI
             }
         }
 
+        /// <summary>Re-draws one pilot's online row (an invite from them arrived or was answered: its verb changes).</summary>
+        void RefreshOnlineRow(string playerId)
+        {
+            var entry = FindEntryByPlayerId<OnlineInfoEntry>(_spawnedOnline, playerId);
+            if (entry != null && TryGetOnlinePlayer(playerId, out var player)) PopulateOnlineEntry(entry, player);
+        }
+
         void SpawnOnlineEntry(PartyPlayerData player)
         {
             var entry = Instantiate(onlineInfoPrefab, onlineContent);
@@ -434,6 +479,39 @@ namespace CosmicShore.UI
             entry.ProfileChanged += () => PlaceInGroup(entry);
             PopulateOnlineEntry(entry, player);
             UpdateOnlineEmpty();
+        }
+
+        /// <summary>
+        /// Whether our outgoing invite still shows on a pilot's row (Cancel, the You Invited group): only while they could
+        /// still take it - in the menu or in a party with room. Once they are in a match, in a full party or in yours, the
+        /// row shows what they are doing now and the invite runs out on its own. Pure, so it is tested without a panel.
+        /// </summary>
+        internal static bool InviteStillShown(OnlineInfoEntry.Status status) =>
+            status is OnlineInfoEntry.Status.Online or OnlineInfoEntry.Status.InLobby;
+
+        /// <summary>
+        /// Whether a Join (or an Accept) takes you out of a party that has other pilots in it, and so asks first
+        /// (section 267, bug 4). <paramref name="partyMembers"/> counts you. Pure, so it is tested without a panel.
+        /// </summary>
+        internal static bool JoinLeavesAParty(int partyMembers) => partyMembers > 1;
+
+        /// <summary>
+        /// The two-press guard on a Join that leaves your party: the first press says so and arms it, the second (within
+        /// <see cref="joinConfirmSeconds"/>) goes ahead. Returns whether to go ahead now.
+        /// </summary>
+        bool ConfirmJoin(string playerId, string displayName)
+        {
+            int members = connectionData != null && connectionData.PartyMembers != null ? connectionData.PartyMembers.Count : 0;
+            if (!JoinLeavesAParty(members)) return true;
+            if (_armedJoinPlayerId == playerId && Time.unscaledTime <= _armedJoinUntil)
+            {
+                _armedJoinPlayerId = null;
+                return true;
+            }
+            _armedJoinPlayerId = playerId;
+            _armedJoinUntil = Time.unscaledTime + joinConfirmSeconds;
+            ShowToast(TemplateText.Fill(joinLeavesPartyTemplate, "name", displayName ?? string.Empty), ToastKind.Refusal);
+            return false;
         }
 
         /// <summary>The group a row belongs in, from what it draws. Pure, so it is tested without rows.</summary>
@@ -503,12 +581,21 @@ namespace CosmicShore.UI
 
             var joinMode = ResolveJoinMode(player, status);
             bool mayInvite = !localPartyFull;
+            // Rev 172 A (section 267, bug 3): a pilot who invited you answers on their own row - Accept, in the join slot -
+            // not Invite or Join beside the Accept in the Requests list.
+            bool invitedYou = _pendingPartyInvites.ContainsKey(player.PlayerId);
             if (oneVerbPerRow)
             {
                 var (invite, join) = OneVerb(status, joinMode);
                 mayInvite &= invite;
                 joinMode = join;
+                if (invitedYou)
+                {
+                    mayInvite = false;
+                    joinMode = OnlineInfoEntry.JoinMode.Join;
+                }
             }
+            if (entry is KitOnlineRow kitRow) kitRow.SetAccept(oneVerbPerRow && invitedYou);
 
             entry.Populate(
                 player.PlayerId,
@@ -525,8 +612,9 @@ namespace CosmicShore.UI
                 onJoin: OnJoinClicked,
                 onSpectate: OnSpectateClicked);
 
-            // Preserve pending-invite tint if we have an outgoing invite in flight.
-            if (_outgoingInvitePlayerIds.Contains(player.PlayerId))
+            // Preserve pending-invite tint if we have an outgoing invite in flight - while they can still take it
+            // (section 267, bug 2: a pilot who started a match or filled a party kept CANCEL for up to a minute).
+            if (_outgoingInvitePlayerIds.Contains(player.PlayerId) && InviteStillShown(status) && !invitedYou)
                 entry.SetInvitePending();
         }
 
@@ -795,7 +883,9 @@ namespace CosmicShore.UI
         {
             if (_pendingPartyInvites.Count == 0) return;
 
+            var inviters = new List<string>(_pendingPartyInvites.Keys);
             _pendingPartyInvites.Clear();
+            foreach (var id in inviters) RefreshOnlineRow(id);
 
             for (int i = _spawnedRequests.Count - 1; i >= 0; i--)
             {
@@ -833,6 +923,7 @@ namespace CosmicShore.UI
             var existing = FindRequestEntryByKind(invite.HostPlayerId, RequestInfoEntry.Kind.PartyInvite);
             if (existing == null)
                 SpawnPartyInviteEntry(invite);
+            RefreshOnlineRow(invite.HostPlayerId);
         }
 
         #endregion
@@ -916,12 +1007,20 @@ namespace CosmicShore.UI
         // the old solo session, so there is nothing to restore here but the failure case.
         async void OnJoinClicked(string playerId)
         {
+            // Rev 172 A: on an inviter's row the join slot is Accept.
+            if (oneVerbPerRow && _pendingPartyInvites.TryGetValue(playerId, out var invite))
+            {
+                if (ConfirmJoin(playerId, invite.HostDisplayName)) OnAcceptPartyInviteClicked(playerId);
+                return;
+            }
             if (!TryGetOnlinePlayer(playerId, out var player) || !player.HasJoinableSession)
             {
                 ShowToast(partyNotJoinableLine, ToastKind.Refusal);
                 PopulateOnlineSection();
                 return;
             }
+
+            if (!ConfirmJoin(playerId, player.DisplayName)) return;
 
             var controller = PartyInviteController.Instance;
             if (controller == null)
@@ -1013,6 +1112,7 @@ namespace CosmicShore.UI
         {
             if (!_pendingPartyInvites.TryGetValue(hostPlayerId, out var invite)) return;
             _pendingPartyInvites.Remove(hostPlayerId);
+            RefreshOnlineRow(hostPlayerId);
 
             // Optimistic UI: destroy the row now rather than waiting for
             // HostConnectionService.AcceptInviteAsync to raise OnInviteResolved.
@@ -1042,6 +1142,7 @@ namespace CosmicShore.UI
         async void OnDeclinePartyInviteClicked(string hostPlayerId)
         {
             _pendingPartyInvites.Remove(hostPlayerId);
+            RefreshOnlineRow(hostPlayerId);
 
             // Optimistic UI: same rationale as OnAcceptPartyInviteClicked.
             RemoveRequestEntryByKind(hostPlayerId, RequestInfoEntry.Kind.PartyInvite);
