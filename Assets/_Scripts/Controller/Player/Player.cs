@@ -139,6 +139,11 @@ namespace CosmicShore.Gameplay
         public NetworkVariable<MaelstromRosterTicket> NetMaelstromRoster =
             new(MaelstromRosterTicket.None, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
+        /// <summary>The Maelstrom host started this round without this pilot: the AI flies their seat for this one game
+        /// (MaelstromStandInPilot). Server-write; set in the hub, kept by the round's PrepareForNewScene, cleared by the next.</summary>
+        public NetworkVariable<bool> NetMaelstromStandIn = new(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+        bool _standInSurvivesNextLoad; // server: the next PrepareForNewScene keeps NetMaelstromStandIn
+
         /// <summary>
         /// The hull this player has CLAIMED in an arena lobby (<c>SO_ArcadeGame.ArenaRules</c>:
         /// every hull is flown by one pilot). <see cref="VesselClassType.Random"/> = no claim.
@@ -678,6 +683,16 @@ namespace CosmicShore.Gameplay
         {
             if (!IsServer || !IsSpawned) return;
             if (!NetMaelstromRound.Value.Equals(ticket)) NetMaelstromRound.Value = ticket;
+        }
+
+        public bool IsMaelstromStandIn => IsSpawned && NetMaelstromStandIn.Value;
+
+        /// <summary>Server-only: the round about to load starts without this pilot (<see cref="NetMaelstromStandIn"/>).</summary>
+        public void SetMaelstromStandInServer()
+        {
+            if (!IsServer || !IsSpawned) return;
+            NetMaelstromStandIn.Value = true;
+            _standInSurvivesNextLoad = true;
         }
 
         /// <summary>Server-only write of <see cref="NetMaelstromRoster"/>. No-op off the server.</summary>
@@ -1408,6 +1423,8 @@ namespace CosmicShore.Gameplay
                 // reads it again it is a stale answer to a question about the NEXT round.
                 NetMaelstromReady.Value = false;
                 NetMaelstromRound.Value = MaelstromRoundTicket.None;
+                if (_standInSurvivesNextLoad) _standInSurvivesNextLoad = false; // a stand-in lasts ONE round
+                else NetMaelstromStandIn.Value = false;
                 NetArenaHullClaim.Value = VesselClassType.Random;
                 // The lobby crew pick survives (it is the next match's seating); only its use in this scene is new.
                 _crewApplied = false;

@@ -269,6 +269,21 @@ def det_blind(X: X) -> list:
     for f in sorted((X.repo / "Docs/LoopAtlas/model/loops").glob("*.yaml")):
         for m in re.finditer(r"^- id: (\S+)", f.read_text(encoding="utf-8", errors="ignore"), re.M):
             loop_file[m.group(1)] = f"Docs/LoopAtlas/model/loops/{f.name}"
+    # the instrumentation plan: loop -> (event, rank, the member it fires in), best-ranked event first
+    plan_of = {}
+    try:
+        import yaml
+        plan = yaml.safe_load((X.repo / "Docs/LoopAtlas/instrumentation-plan.yaml").read_text(encoding="utf-8")) or {}
+    except Exception:  # no plan, or one that does not parse: the findings say what they said before
+        plan = {}
+    ranked = sorted((plan.get("events") or {}).items(), key=lambda kv: (kv[1].get("rank", 99), kv[0]))
+    for rank, (e, spec) in enumerate(ranked, 1):
+        for lid in spec.get("loops") or []:
+            code = next((c for c in spec.get("code") or [] if lid in (c.get("for") or [lid])), {})
+            at = (code.get("at") or "")[2:]
+            marks = lid in (spec.get("marks") or {})
+            if lid not in plan_of or (marks and not plan_of[lid][3]):   # the event that marks the loop's step wins
+                plan_of[lid] = (e, rank, ".".join(at.split(".")[-2:]) or "the code", marks)
     out, quiet = [], []
     for i, r in sorted(X.view("loops").items()):
         if r.get("k") not in ("loop", "verb", "combo") or r.get("ly") in ("x", "plan", "prop"):
@@ -291,7 +306,10 @@ def det_blind(X: X) -> list:
             n += f" ({churn[i]} journey{'s' if churn[i] > 1 else ''} churn{'' if churn[i] > 1 else 's'} there)"
             sev = max(sev, 2)
         lid = i[2:]
-        do = (f"`game_completed` already carries the mode: add `{lid}` to its loops in Docs/LoopAtlas/instrumentation.yaml "
+        planned = plan_of.get(lid)
+        do = (f"Build `{planned[0]}` (#{planned[1]} in Docs/LoopAtlas/instrumentation-plan.yaml, the Data view's Blind "
+              f"spots): it fires in `{planned[2]}`." if planned else
+              f"`game_completed` already carries the mode: add `{lid}` to its loops in Docs/LoopAtlas/instrumentation.yaml "
               f"if one completed match of {r['n']} is one pass; otherwise give it a `measure` in {loop_file.get(lid, 'model/loops')}."
               if lid.startswith("round.") else
               f"Give `{lid}` a `measure` (the event that marks one pass) in {loop_file.get(lid, 'Docs/LoopAtlas/model/loops')}, "
@@ -304,7 +322,11 @@ def det_blind(X: X) -> list:
     if quiet:
         out.append(finding("blind", "quiet-built-loops", f"{len(quiet)} built loops no journey passes through have no "
                            f"event either ({_join([X.name(q) for q in quiet[:4]])}" + (", …)" if len(quiet) > 4 else ")"),
-                           quiet, "Give each a `measure` when its loop is next touched; until then nobody can tell "
+                           quiet, ("Build their events from Docs/LoopAtlas/instrumentation-plan.yaml (" +
+                                   ", ".join(sorted({f"`{plan_of[q[2:]][0]}`" for q in quiet if q[2:] in plan_of})) +
+                                   "); until then nobody can tell whether anyone plays them.")
+                           if any(q[2:] in plan_of for q in quiet) else
+                           "Give each a `measure` when its loop is next touched; until then nobody can tell "
                            "whether anyone plays them.", 1, "blind", size=len(quiet)))
     return out
 

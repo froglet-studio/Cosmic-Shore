@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-11-the-scoreboard-now-shows-one-line-after-3d2ccf",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-11T11:49:51+00:00",
+  "area": "In-game scoreboard and analytics (coop pair ladder)",
+  "summary": "The scoreboard now shows one line after a won coop match naming the pair's rung on that card ('You two beat Easy. Next: Medium.'), from the analytics' coop pair ladder rule, kept per pair and card in PlayerPrefs. AnalyticsServiceFacade's opponent ai_difficulty resolver moved, unchanged, to OpponentAiLevel.Label so the scoreboard reads the same level the event sends (the facade shrinks by 29 lines).",
+  "why": "Loop Atlas arc.social hole 4; Garrett 2026-12-11 overnight build",
+  "branch": "claude/atlas-coop-rung",
+  "commit": "0b708fa6a",
+  "paths": [
+    "Assets/Resources/BreathConfig.asset",
+    "Assets/_Scripts/System/Instrumentation/AnalyticsServiceFacade.cs",
+    "Assets/_Scripts/UI/Scoreboard.cs",
+    "Assets/_Scripts/UI/ScoreboardCoopRung.cs",
+    "Assets/_Scripts/System/Instrumentation/OpponentAiLevel.cs"
+  ]
+}

@@ -41,5 +41,15 @@
   "not_covered": {
     "Joust": "scores Jousts, a count each client reports for itself (NetworkJoustCollisionTurnMonitor); a server-side payout would be overwritten",
     "Broadside": "the Charge ARENA, balanced on the Broadside judge; Garrett asked about the arcade games"
+  },
+  "petal_sources": {
+    "_about": "sys.petals hole 1 (Loop Atlas): at I1 every hull starts with no petals, so a Charge card whose score comes from petals a rival HOLDS (a paced contact take, which admits nothing from an empty hull, or a rule on ScoringMetric.PetalsTaken) scores nothing until someone collects. Each such card names its petal source here: a bank of elemental crystals that grow back, Dustup's recipe (DustupController.Bank.cs, commit 9c76d7744). --check finds the petal-taking cards itself and fails on one with no bank row, a bank with no crystal at I1, or a bank that never grows back. Every other Charge card scores a hit whether or not the victim holds petals (CombatHitDrain.TryAdmit), so it needs none. Wildlife hearts are petals too (every creature drops its elemental crystal), but only after a kill, so they are not counted as the source.",
+    "Dustup": {
+      "takes": ["Assets/_SO_Assets/Effects/Vessel Skimmer Effects/ButterflyScaleDustDebuffBySkimmerEffect.asset"],
+      "bank": "Assets/_SO_Assets/Games/DustupSettings.asset",
+      "by_rung": [18, 12, 8, 6],
+      "regrow_seconds": 10,
+      "_why": "the Scale Dust shreds only petals a rival holds (VesselElementalDebuffBySkimmerEffectSO.CanTakeFrom); it scored zero at I1 until the bank, 2026-12-01"
+    }
   }
 }
