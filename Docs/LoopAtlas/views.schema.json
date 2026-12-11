@@ -299,6 +299,10 @@
         "vs": {
           "type": "object",
           "description": "a depiction's resolved pictures (VIEWS.md 5.10)"
+        },
+        "loop": {
+          "type": "object",
+          "description": "Loops view: steps (ph, pd), at, core, reps, tier, term, dv; on the root, tiers and drivers"
         }
       }
     },

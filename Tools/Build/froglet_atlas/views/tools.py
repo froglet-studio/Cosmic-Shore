@@ -9,11 +9,12 @@ import ast
 import re
 
 import froglet_atlas as fa
+from froglet_atlas.subjects import ABOUT, SUBJECTS, TITLES, subject_of
 
-FAMILIES = [("author_", "Authoring (writes assets)"), ("audit_", "Audits"), ("check_", "Gates and checks"),
-            ("render_", "Renderers"), ("fix_", "One-shot fixes"), ("ai_", "AI"), ("loop_", "Loop Atlas"),
-            ("code_atlas", "Loop Atlas"), ("froglet_", "Loop Atlas"), ("compute", "Compute"),
-            ("vessel_", "Vessels"), ("colour", "Colour"), ("color", "Colour")]
+# what a build tool does, from its name: a fact on its card, and the page's second grouping inside a crowded subject
+DOES = [("author_", "Writes assets"), ("audit_", "Audits"), ("check_", "Gates a change"), ("render_", "Renders"),
+        ("fix_", "One-shot fix"), ("measure_", "Measures"), ("bake_", "Bakes"), ("fetch_", "Fetches a snapshot"),
+        ("learn", "Learns"), ("build_", "Builds"), ("make_", "Makes"), ("gen_", "Generates")]
 ART = re.compile(r"https://claude\.ai/artifact/([A-Za-z0-9]+)")
 
 
@@ -56,24 +57,30 @@ def build(ctx):
                      "Docs/LoopAtlas/views-in/ci/runs.json"],
                 color="#a978f2")
     tool_ids = {}
-    v.add("tools/build", "group", "Build tools", "tools", d="Python under Tools/Build/: generators, gates, readers.")
+    # the root holds one group per subject (Docs: froglet_atlas/subjects.py), each with that subject's skills, build
+    # tools, workflows and artifacts together, so "what do we have for vessels?" is one circle
+    for slug, title, about, _ in SUBJECTS:
+        v.add(f"tools/s/{slug}", "group", title, "tools", d=about)
+    v.add("tools/s/other", "group", "Everything else", "tools", d="Tools whose name and description name no subject.")
+
+    def home(name, text):
+        return f"tools/s/{subject_of(name, text) or 'other'}"
     for p in sorted(ctx.repo.joinpath("Tools/Build").glob("*.py")):
-        fam = next((t for pre, t in FAMILIES if p.stem.startswith(pre)), "Other")
-        gid = v.bucket("tools/build", f"fam/{fa.slug(fam)}", fam)
         doc = doc_of(p)
         tid = f"tool:{p.stem}"
         lines = p.read_text(errors="replace").count("\n")
-        v.add(tid, "tool", p.stem, gid, d=fa.first_sentences(doc, 2, 360) or None, body=doc[:4000] or None,
-              path=ctx.rel(p), m={"lines": lines}, tg=[p.stem])
+        does = next((t for pre, t in DOES if p.stem.startswith(pre)), "Reads and reports")
+        v.add(tid, "tool", p.stem, home(p.stem, doc), d=fa.first_sentences(doc, 2, 360) or None, body=doc[:4000] or None,
+              path=ctx.rel(p), m={"lines": lines}, tg=[p.stem], f=[["Does", does]])
         tool_ids[p.stem] = tid
     for d in sorted(x for x in ctx.repo.joinpath("Tools/Build").iterdir() if x.is_dir() and not x.name.startswith(("_", "."))):
-        gid = v.bucket("tools/build", "fam/packages", "Packages")
         tid = f"tool:{d.name}"
         readme = d / "README.md"
         init = d / "__init__.py"
         doc = readme.read_text(errors="replace") if readme.exists() else (doc_of(init) if init.exists() else "")
-        v.add(tid, "tool", d.name + "/", gid, d=fa.first_sentences(re.sub(r"^#.*$", "", doc, flags=re.M), 2, 360) or None,
-              path=ctx.rel(d), tg=[d.name])
+        doc = re.sub(r"^#.*$", "", doc, flags=re.M)
+        v.add(tid, "tool", d.name + "/", home(d.name, doc), d=fa.first_sentences(doc, 2, 360) or None,
+              path=ctx.rel(d), tg=[d.name], f=[["Does", "A package (a folder of tools)"]])
         tool_ids[d.name] = tid
     tool_rx = re.compile(r"Tools/Build/([A-Za-z0-9_]+)")
 
@@ -84,17 +91,15 @@ def build(ctx):
         docs = sorted({m for m in re.findall(r"\b(Docs/[A-Za-z0-9_./-]+\.md)", text) if ctx.exists(m)})
         if docs:
             v.rel(rid, "docs", ["f:" + d for d in docs][:40], reverse=False)
-    v.add("tools/skills", "group", "Skills", "tools", d="Claude skills in .claude/skills/, run as /<name>.")
     for p in sorted(ctx.repo.joinpath(".claude/skills").glob("*/SKILL.md")):
         text = p.read_text(errors="replace")
         m = re.search(r"^description:\s*(.+)$", text, re.M)
         desc = (m.group(1).strip().strip("'\"") if m else "")
         sid = f"skill:{p.parent.name}"
-        v.add(sid, "skill", "/" + p.parent.name, "tools/skills", d=fa.first_sentences(desc, 2, 400) or None,
+        v.add(sid, "skill", "/" + p.parent.name, home(p.parent.name, desc), d=fa.first_sentences(desc, 2, 400) or None,
               body=desc if len(desc) > 400 else None, path=ctx.rel(p), m={"lines": text.count("\n")},
               tg=[p.parent.name])
         link_text(sid, text)
-    v.add("tools/ci", "group", "CI workflows", "tools", d=".github/workflows/: what runs on every push and night.")
     runs = {w["file"]: w for w in (ctx.json("Docs/LoopAtlas/views-in/ci/runs.json", {}) or {}).get("workflows", [])}
     for p in sorted(ctx.repo.joinpath(".github/workflows").glob("*.y*ml")):
         text = p.read_text(errors="replace")
@@ -102,24 +107,23 @@ def build(ctx):
         on = re.findall(r"^\s{2}(push|pull_request|schedule|workflow_dispatch|workflow_run|release)\b", text, re.M)
         cron = re.findall(r"cron:\s*['\"]([^'\"]+)", text)
         wid = f"wf:{p.name}"
-        v.add(wid, "wf", (name.group(1).strip().strip("'\"") if name else p.stem), "tools/ci", path=ctx.rel(p),
+        wname = name.group(1).strip().strip("'\"") if name else p.stem
+        v.add(wid, "wf", wname, home(p.stem + " " + wname, text[:300]), path=ctx.rel(p),
               f=[["Runs on", ", ".join(dict.fromkeys(on)) or "—"], ["Schedule", ", ".join(cron) or "—"]]
               + ci_facts(runs.get(p.name)), m={"lines": text.count("\n")},
               st=(runs.get(p.name) or {}).get("state") if (runs.get(p.name) or {}).get("state") in CI_STATUS else None)
         link_text(wid, text)
-    v.add("tools/artifacts", "group", "Artifacts", "tools", d="claude.ai pages the team works in.")
     seen = {}
     for a in (ctx.json("Docs/Artifacts/artifacts.json", {}) or {}).get("artifacts", []):
         m = ART.search(a.get("url", ""))
         if not m:
             continue
         aid = f"artifact:{m.group(1)}"
-        gid = v.bucket("tools/artifacts", f"g/{fa.slug(a.get('group', 'Other'))}", a.get("group", "Other"))
-        v.add(aid, "artifact", a.get("title", m.group(1)), gid, d=a.get("summary"), url=a["url"],
-              path=a.get("dir"))
+        title = a.get("title", m.group(1))
+        v.add(aid, "artifact", title, home(title, (a.get("summary") or "") + " " + a.get("group", "")),
+              d=a.get("summary"), url=a["url"], path=a.get("dir"), f=[["Library shelf", a.get("group", "Other")]])
         seen[m.group(1)] = aid
     # artifacts linked from docs that the library does not list
-    other = None
     for p in [ctx.repo / "CLAUDE.md"] + ctx.files("Docs", "*.md") + ctx.files(".claude/skills", "SKILL.md"):
         if "/code-out/" in str(p):
             continue
@@ -129,15 +133,21 @@ def build(ctx):
             if key in seen:
                 v.rel(seen[key], "docs", "f:" + ctx.rel(p), reverse=False)
                 continue
-            if other is None:
-                other = v.bucket("tools/artifacts", "g/linked", "Linked from docs")
             line = text[max(0, m.start() - 160):m.start()]
             title = re.findall(r"\*\*([^*]{3,60})\*\*|\[([^\]]{3,60})\]\($", line)
-            nm = next((a or b for a, b in reversed(title)), None) or key
+            nm = next((a or b for a, b in reversed(title)), None)
             aid = f"artifact:{key}"
-            v.add(aid, "artifact", nm, other, url=m.group(0), d=fa.first_sentences(fa.plain(line), 1, 200) or None)
+            # an untitled link is named by the doc that links it, never by its bare key
+            nm = nm or f"Page linked from {p.stem if p.name != 'SKILL.md' else '/' + p.parent.name}"
+            v.add(aid, "artifact", nm, home(nm + " " + ctx.rel(p), fa.plain(line)), url=m.group(0),
+                  d=fa.first_sentences(fa.plain(line), 1, 200) or None, f=[["Library shelf", "Not in the library: linked from a doc"]])
             v.rel(aid, "docs", "f:" + ctx.rel(p), reverse=False)
             seen[key] = aid
+    for slug in [s[0] for s in SUBJECTS] + ["other"]:  # a subject with nothing in it is not drawn
+        gid = f"tools/s/{slug}"
+        if not v.records[gid].get("c"):
+            v.records.pop(gid)
+            v.records["tools"]["c"].remove(gid)
     v.lens_add("tool-lines", "Lines", {k: r["m"]["lines"] for k, r in v.records.items() if r.get("m", {}).get("lines")},
                unit="lines", scale="sqrt")
     v.lens = "tool-lines"
