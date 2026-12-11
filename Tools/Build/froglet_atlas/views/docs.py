@@ -1,6 +1,7 @@
 """Docs view: every design and process document by topic, down to its sections and their opening lines.
 
-docs > topics (a Docs/ folder, or a theme the loose Docs/*.md files share) > a doc (`f:<path>`, the Code Atlas id) >
+docs > studio subjects (Vessels, Ecology, Games and modes, UI ...: froglet_atlas/subjects.py, the Tools view's table) >
+the Docs/ folders and loose docs of that subject (a folder holding one doc is just that doc) > a doc (`f:<path>`, the Code Atlas id) >
 its sections (`s:<path>#<slug>`, the Code Atlas section ids) with their first sentences. Cards carry the owner from
 Docs/TEAM.json, how many LOCKED rules and dated decisions the doc holds, and the latest date written in it.
 The loops view's source docs become each doc's "About" box.
@@ -8,8 +9,9 @@ The loops view's source docs become each doc's "About" box.
 import re
 
 import froglet_atlas as fa
+from froglet_atlas.subjects import SUBJECTS, subject_of
 
-THEMES = [  # loose Docs/*.md file name -> theme (first match wins)
+THEMES = [  # (unused since docs sort by studio subject; kept for theme_of callers) loose Docs/*.md -> theme
     ("Ecology", r"ECOSYSTEM|ECOLOGY|FLORA|FAUNA|NCA|DENSITY"),
     ("Prisms", r"PRISM|BLACK_HOLE|CRYSTAL"),
     ("UI and menus", r"MENU|UI_|GAMECANVAS|HUD|TOPBAR|PANEL|PALETTE|ABILITY_LOCKUP|HOMEHUB|CODEX|LIT"),
@@ -88,22 +90,45 @@ def build(ctx):
     files = [p for p in ctx.files("Docs", "*.md") if "/code-out/" not in str(p) and "/views-out/" not in str(p)]
     files += [p for p in ctx.files("Assets", "*.md") if "/Plugins/" not in str(p) and "/ThirdParty" not in str(p)
               and "/TextMesh Pro/" not in str(p)]
+    # each doc and each Docs/ folder hangs under the studio subject it serves: the folder's own name decides when it
+    # names one, else most of its docs' names and openings do
+    for slug, title, about, _ in SUBJECTS:
+        v.add(f"docs/s/{slug}", "topic", title, "docs", d=about)
+    v.add("docs/s/other", "topic", "Everything else", "docs", d="Docs whose name and opening name no subject.")
+
+    def doc_subject(rel):
+        return subject_of(rel.rsplit("/", 1)[-1][:-3], ctx.read(rel, "")[:600])
+    folder_docs = {}
+    for p in files:
+        parts = ctx.rel(p).split("/")
+        key = "/".join(parts[:2]) if parts[0] == "Docs" and len(parts) > 2 else None
+        if key:
+            folder_docs.setdefault(key, []).append(ctx.rel(p))
+    folder_subject = {}
+    for key, rels in folder_docs.items():
+        sj = subject_of(key.split("/")[1])
+        if not sj:
+            votes = {}
+            for r in rels:
+                d = doc_subject(r)
+                if d:
+                    votes[d] = votes.get(d, 0) + 1
+            sj = max(votes, key=votes.get) if votes else None
+        folder_subject[key] = sj or "other"
     for p in files:
         rel = ctx.rel(p)
         parts = rel.split("/")
-        if parts[0] == "Docs":
-            if len(parts) == 2:
-                topic = theme_of(parts[1].upper())
-                tid = v.bucket("docs", f"theme/{fa.slug(topic)}", topic, k="topic")
+        if parts[0] == "Docs" and len(parts) > 2:
+            key = "/".join(parts[:2])
+            home = f"docs/s/{folder_subject[key]}"
+            if len(folder_docs[key]) == 1:
+                tid = home
             else:
-                tid = v.bucket("docs", f"dir/{parts[1]}", parts[1], k="topic", path="/".join(parts[:2]))
-                if len(parts) > 3:  # one more level for big folders
-                    tid = v.bucket(tid, f"dir/{parts[1]}/{parts[2]}", parts[2], k="topic", path="/".join(parts[:3]))
+                tid = v.bucket(home, f"dir/{parts[1]}", parts[1] + "/", k="topic", path=key)
+                if len(parts) > 3 and sum(1 for r in folder_docs[key] if r.startswith("/".join(parts[:3]) + "/")) > 1:
+                    tid = v.bucket(tid, f"dir/{parts[1]}/{parts[2]}", parts[2] + "/", k="topic", path="/".join(parts[:3]))
         else:
-            code = v.bucket("docs", "code", "Docs in the code", k="topic",
-                            d="Design notes that live beside the scripts and assets they describe.")
-            tid = v.bucket(code, f"code/{parts[1]}/{parts[2] if len(parts) > 3 else ''}",
-                           (parts[2] if len(parts) > 3 else parts[1]).replace("_", " "), k="topic")
+            tid = f"docs/s/{doc_subject(rel) or 'other'}"
         text = ctx.read(rel, "")
         secs = sections(text, rel)
         title = next((s[1] for s in secs if s[0] == 1), p.stem.replace("_", " "))
@@ -123,6 +148,8 @@ def build(ctx):
             facts.append(["LOCKED mentions", str(nlock)])
         if o[1]:
             facts.append(["Owned area", f"{o[1]} ({o[0]})"])
+        if parts[0] != "Docs":
+            facts.append(["Lives", "beside the code it describes"])
         v.add(did, "md", title, tid, d=intro, f=facts, path=rel, who=[f"P:{o[0]}"] if o[0] else None,
               st="locked" if nlock else None, tg=[p.stem], m={"lines": nlines, "sections": len(secs), "locked": nlock},
               t=[max(dates), max(dates)] if dates else None)
@@ -144,6 +171,10 @@ def build(ctx):
                 continue
             v.add(sid, "sec", stitle, parent, d=first or None, f=[["Line", str(line)]])
             stack.append((lvl, sid))
+    for slug in [x[0] for x in SUBJECTS] + ["other"]:
+        if not v.records[f"docs/s/{slug}"].get("c"):
+            v.records.pop(f"docs/s/{slug}")
+            v.records["docs"]["c"].remove(f"docs/s/{slug}")
     v.lens_add("doc-fresh", "Latest date written", {k: x for k, x in fresh.items() if x}, kind="date", rollup="max")
     v.lens_add("doc-locked", "LOCKED rules", locked, unit="mentions")
     v.lens_add("doc-lines", "Doc length", size, unit="lines", scale="sqrt")
