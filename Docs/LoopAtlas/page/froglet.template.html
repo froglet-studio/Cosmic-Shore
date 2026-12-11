@@ -741,6 +741,15 @@ function kidsOf(p) {
   else if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web', tree = p.form === 'tree', track = p.form === 'track', ladder = p.form === 'ladder'; p.form = 'pack'; layoutKids(out); if (web && layoutWeb(out)) p.form = 'web'; else if (tree && layoutTree(out)) p.form = 'tree'; else if (track && layoutTrack(p, out)) p.form = 'track'; else if (ladder && layoutLadder(out)) p.form = 'ladder'; }
   p.kids = out; return out;
 }
+// what a cluster holds, in a line: its biggest things by name, then how many more
+function summaryOf(p, ks) {
+  if (p.sum && p.sum[0] === ks.length) return p.sum[1];
+  const cut = t => { t = String(t).replace(/ · \d+$/, ''); return t.length > 18 ? t.slice(0, 17) + '…' : t; };
+  const order = ks.slice().sort((a, b) => b.w - a.w || a.i - b.i), top = order.slice(0, 4).map(k => cut(placeName(k)));
+  const n = ks.reduce((t, k) => t + (k.kind === 'bucket' ? k.items.length : 1), 0), shown = order.slice(0, 4).reduce((t, k) => t + (k.kind === 'bucket' ? k.items.length : 1), 0);
+  const text = top.join(' · ') + (n > shown ? ` +${n - shown}` : '');
+  p.sum = [ks.length, text]; return text;
+}
 function placeName(p) { return p.kind === 'node' ? labelOf(p.vid, p.id) : p.kind === 'box' ? p.label + ' · ' + p.items.length : p.label; }
 
 // ------------------------------------------------------------------------------------------------ camera: anchored, no floor
@@ -1966,6 +1975,13 @@ function drawPlace(p, X, Y, R, depth) {
     g.fillStyle = p.kind === 'box' ? CSS.soft : CSS.ink; g.textAlign = 'center'; g.textBaseline = 'middle';
     if (hasKids && R > 40) {
       const lines = wrap(name, R * 1.3, 1); g.fillText(lines[0] || '', X, Y - R * 0.86 + fs * 0.2);
+      // its things are too small to read yet: say what is inside under the name, the biggest first, so a cluster is never unlabeled
+      const kidR = Math.max(...ks.map(k => k.r)) * R;
+      if (kidR < 22 && R < 900) {
+        const f2 = Math.max(9, Math.min(13, fs * 0.62)); g.font = '500 ' + f2 + 'px "Chakra Petch", sans-serif'; g.fillStyle = CSS.soft;
+        wrap(summaryOf(p, ks), R * 1.25, R > 140 ? 3 : R > 55 ? 2 : 1).forEach((l, i) => g.fillText(l, X, Y - R * 0.86 + fs * 0.2 + fs * 0.85 + i * f2 * 1.2));
+        g.fillStyle = CSS.ink;
+      }
     } else if (!hasKids && pic && pic.centre) {
       // the picture holds the middle: the name sits under it, one or two lines
       const f1 = Math.min(18, Math.max(8, R / 5.2)); g.font = '600 ' + f1 + 'px Aldrich, sans-serif';
