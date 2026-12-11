@@ -573,13 +573,15 @@ function labelOf(vid, id) {
   const r = rec(vid, id); if (r) return r.n;
   return id.replace(/^[a-z]+:/i, '').split(/[/#|]/).pop() || id;
 }
-// More than MAXK things in one circle: put them in groups that mean something, trying in turn their kind, status, layer,
-// when they happened, file type, the first word of their names, and last their size. Never letter ranges.
+// More than MAXK things in one circle: put them in groups that mean something. First the partitions every record
+// carries (kind, status, layer, file type); then the one facet that summarises these things best, scored by how much it
+// covers and how even its groups are: the flow chains they form, their folder, a fact they share (Shader: X), what they
+// relate to (Concept: Factions), who made them, a tag, a word their names share; then their dates. When nothing groups
+// them, they are laid out as an index: every one named, in one grid, never a chain of "the other N" circles.
 const ID_WHAT = {'d:': 'Folders', 'f:': 'Files', 't:': 'Types', 'm:': 'Members', 'n:': 'Namespaces', 'o:': 'Unity objects', 'v:': 'Values', 's:': 'Doc sections', 'L:': 'Loops', 'V:': 'Vessels', 'G:': 'Games', 'P:': 'People'};
 const LAYER_NAMES = {now: 'Current', x: 'Current', plan: 'Planned', prop: 'Proposed'};
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function fmtDay(d) { return d ? MON[+d.slice(5, 7) - 1] + ' ' + (+d.slice(8, 10) || '') : ''; }
-function firstWord(n) { const m = String(n).replace(/^[^A-Za-z0-9]+/, '').replace(/^(?:the|a|an)\s+/i, '').match(/^[A-Z]?[a-z0-9]+|^[A-Z]+(?![a-z])|^\S+/); return m ? m[0] : String(n); }
 function plural(s) { return /s$/i.test(s) ? s : /[^aeiou]y$/i.test(s) ? s.slice(0, -1) + 'ies' : s + 's'; }
 const GROUPERS = [
   ['kind', (vid, x) => x.r && x.r.k, (vid, k) => plural(kindInfo(vid, k).label || k)],
@@ -587,7 +589,6 @@ const GROUPERS = [
   ['status', (vid, x) => x.r && x.r.st, (vid, k) => k.charAt(0).toUpperCase() + k.slice(1)],
   ['layer', (vid, x) => x.r && x.r.ly && (LAYER_NAMES[x.r.ly] || x.r.ly), (vid, k) => k],
   ['type', (vid, x) => /^f:.*\.([a-z0-9]+)$/i.test(x.id) ? x.id.replace(/^.*\./, '.').toLowerCase() : null, (vid, k) => k + ' files'],
-  ['word', (vid, x) => firstWord(x.n), (vid, k) => k + '…'],
 ];
 function tryGroups(vid, named, key) {
   const m = new Map();
@@ -602,6 +603,99 @@ function tryGroups(vid, named, key) {
   if (gs[0][1].length > named.length * 0.9) return null;
   const other = gs.find(g => g[0] == null); if (other && other[1].length > named.length * 0.35) return null;
   return gs;
+}
+const NAME_STOP = new Set(('the a an of and or to for in on with by from at is it its as be this that into per vs via new old not no all any each ' +
+  'one two three four five use uses used file files data view views asset assets prefab prefabs mat shader py cs json md yaml yml png variant ' +
+  'copy page linked are was were has have had can could should would will must may might what when where which who why how than then there ' +
+  'their they them our we you your his her she him also only just more most less very much many some such same other others own out off over ' +
+  'under up down after before again once now still yet like asked picked said says made make makes making get gets got set sets put take ' +
+  'takes give gives see seen show shows shown real first last next each every both about above below between through while because but ' +
+  'so too if else upon done doing does did let lets want wants need needs keep keeps rev feat fix tune went these those').split(' '));
+// studio subjects (froglet_atlas/subjects.py, in atlas.json): a crowded circle of mixed things can be sorted by what part of the game each serves
+let SUBJECT_RX = null;
+function subjectOf(x) {
+  if (!SUBJECT_RX) SUBJECT_RX = ((A.index && A.index.subjects) || []).map(([slug, title, words]) => { try { return [title, new RegExp('\\b(?:' + words + ')\\b', 'i')]; } catch (e) { return null; } }).filter(Boolean);
+  const split = t => String(t || '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[_\-/.]+/g, ' ');
+  const n = split(x.n); for (const [t, rx] of SUBJECT_RX) if (rx.test(n)) return t;
+  const d = split(((x.r && (x.r.d || x.r.body)) || '').slice(0, 300)); let best = null, bc = 0;
+  for (const [t, rx] of SUBJECT_RX) { const c = (d.match(new RegExp(rx.source, 'gi')) || []).length; if (c > bc) { best = t; bc = c; } }
+  return best;
+}
+// the words of a name: camelCase, snake_case and spaces split, short and common words dropped; each with how it was written
+function nameWords(n) {
+  const s = String(n).replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2'), out = [], seen = new Set();
+  for (const t of s.split(/[^A-Za-z]+/)) { const l = t.toLowerCase(); if (l.length < 3 || NAME_STOP.has(l) || seen.has(l)) continue; seen.add(l); out.push([l, t.charAt(0).toUpperCase() + t.slice(1)]); }
+  return out;
+}
+const tailOf = id => id.replace(/^[a-z]+:/i, '').split(/[/#|]/).pop() || id;
+// facet name -> Map(id -> [[key, label], ...]) for the things in one crowded circle
+function facetsOf(vid, named) {
+  const F = new Map(), put = (f, id, kv) => { if (!F.has(f)) F.set(f, new Map()); const m = F.get(f); if (!m.has(id)) m.set(id, []); m.get(id).push(kv); };
+  const withPath = named.filter(x => x.r && x.r.path);
+  if (withPath.length >= named.length * 0.9) {
+    const dirs = withPath.map(x => x.r.path.split('/').slice(0, -1)); let k = 0;
+    while (dirs.every(d => d.length > k) && new Set(dirs.map(d => d[k])).size === 1) k++;
+    withPath.forEach((x, i) => { const d = dirs[i]; if (d.length > k) put('folder', x.id, ['d' + d[k], d[k] + '/']); });
+  }
+  for (const x of named) {
+    const r = x.r || {};
+    for (const [name, ts] of Object.entries(r.r || {})) {
+      if (/^(feeds|fedBy|risks|questions|near|same|when|during)$/.test(name) || !Array.isArray(ts)) continue;
+      for (const t of ts.slice(0, 6)) put('rel:' + name, x.id, [t, labelOf(homeOf(t, vid) || vid, t) || tailOf(t)]);
+    }
+    for (const row of r.f || []) {
+      if (!Array.isArray(row) || row.length < 2) continue;
+      const lab = String(row[0]), val = String(row[1]);
+      if (/^(file|path|id|kind|size|lines)$/i.test(lab) || !val || val.length > 40 || /^[-\d.,%\s]+$/.test(val)) continue;
+      put('fact:' + lab, x.id, [val, lab + ': ' + val]);
+    }
+    if (r.who && r.who.length) put('who', x.id, [r.who[0], labelOf(homeOf(r.who[0], vid) || vid, r.who[0])]);
+    for (const t of r.tg || []) if (t !== r.n) put('tag', x.id, [t, t]);
+    for (const [l, shown] of nameWords(x.n)) put('word', x.id, [l, shown]);
+    const sj = subjectOf(x); if (sj) put('subject', x.id, [sj, sj]);
+  }
+  return F;
+}
+// greedy cover: the value that holds the most things not yet placed, then the next, until MAXK - 1 groups
+function coverBy(named, vals) {
+  const inv = new Map(), lab = new Map(), n = named.length;
+  for (const x of named) for (const [k, l] of vals.get(x.id) || []) { if (!inv.has(k)) { inv.set(k, new Set()); lab.set(k, l); } inv.get(k).add(x.id); }
+  for (const [k, s] of [...inv]) if (s.size > n * 0.7 || s.size < 2) inv.delete(k);  // a value nearly all share says nothing
+  const left = new Set(named.map(x => x.id)), groups = [];
+  while (left.size && groups.length < MAXK - 1 && inv.size) {
+    let best = null, bn = 0; for (const [k, s] of inv) { let c = 0; for (const id of s) if (left.has(id)) c++; if (c > bn || (c === bn && best && s.size < inv.get(best).size)) { best = k; bn = c; } }
+    if (bn < 2) break;
+    const got = named.filter(x => left.has(x.id) && inv.get(best).has(x.id)); got.forEach(x => left.delete(x.id)); groups.push([lab.get(best), got]); inv.delete(best);
+  }
+  return [groups, named.filter(x => left.has(x.id))];
+}
+function scoreGroups(n, groups, rest) {
+  if (groups.length < 2) return 0;
+  const big = Math.max(...groups.map(g => g[1].length)) / n;
+  if (big > 0.85 || rest.length > n * 0.35) return 0;
+  const avg = (n - rest.length) / groups.length;
+  return (1 - rest.length / n) * (avg >= 3 ? 1 : 0.6) * (1 - Math.max(0, big - 0.6));
+}
+// things that feed one another (a flow chart's shapes): each connected chain is a group, named by where it starts
+function flowGroups(vid, named) {
+  const ids = new Set(named.map(x => x.id)), up = new Map(named.map(x => [x.id, x.id]));
+  const find = i => { while (up.get(i) !== i) { up.set(i, up.get(up.get(i))); i = up.get(i); } return i; };
+  for (const x of named) for (const t of ((x.r && x.r.r && x.r.r.feeds) || [])) if (ids.has(t)) up.set(find(x.id), find(t));
+  const comp = new Map(); for (const x of named) { const k = find(x.id); if (!comp.has(k)) comp.set(k, []); comp.get(k).push(x); }
+  const cs = [...comp.values()].filter(c => c.length >= 3).sort((a, b) => b.length - a.length).slice(0, MAXK - 1);
+  if (!cs.length) return null;
+  const groups = cs.map(c => { const inC = new Set(c.map(x => x.id)); const head = c.find(x => !((x.r && x.r.r && x.r.r.fedBy) || []).some(t => inC.has(t))) || c[0];
+    const h = String(head.n); return ['From “' + (h.length > 30 ? h.slice(0, 29) + '…' : h) + '”', c]; });
+  const used = new Set(cs.flat().map(x => x.id));
+  return [groups, named.filter(x => !used.has(x.id))];
+}
+const FACET_WEIGHT = {folder: 1.05, who: 1, tag: 0.7, word: 0.8, subject: 1.12};
+function bestFacet(vid, named, used) {
+  const n = named.length; let best = null;
+  const consider = (by, gr, w) => { if (!gr) return; const sc = scoreGroups(n, gr[0], gr[1]) * w; if (sc > 0 && (!best || sc > best[0])) best = [sc, by, gr]; };
+  if (used.indexOf('flow') < 0) consider('flow', flowGroups(vid, named), 1.15);
+  for (const [f, vals] of facetsOf(vid, named)) if (used.indexOf(f) < 0) consider(f, coverBy(named, vals), FACET_WEIGHT[f] || (f.startsWith('fact:') ? 1.05 : 1));
+  return best;
 }
 function chunk(par, vid, ids, mkItem) {
   if (ids.length <= MAXK) return ids.map(mkItem);
@@ -618,9 +712,15 @@ function chunk(par, vid, ids, mkItem) {
   }
   const sized = named.every(x => ownSize(vid, x.id) != null);
   for (const [by, key, name] of GROUPERS) {
-    if (used.indexOf(by) >= 0 || (by === 'word' && sized)) continue;
+    if (used.indexOf(by) >= 0) continue;
     const gs = tryGroups(vid, named, key); if (!gs) continue;
     return gs.map(([k, g]) => mk(k == null ? 'Other' : name(vid, k), g, [by]));
+  }
+  if (used.indexOf('index') < 0) {
+    const best = bestFacet(vid, named, used);
+    if (best) { const [, by, [groups, rest]] = best; const out = groups.map(([l, g]) => mk(l, g, [by]));
+      if (rest.length) out.push(mk('Other', rest, [by]));
+      return out; }
   }
   // dated things: runs in time order, named by their dates
   if (!sized && used.indexOf('date') < 0 && named.every(x => x.r && x.r.t && x.r.t[0])) {
@@ -630,15 +730,22 @@ function chunk(par, vid, ids, mkItem) {
       out.push(mk(a.slice(0, 7) === b.slice(0, 7) ? fmtDay(a) + '–' + (+b.slice(8, 10) || '') + ' ' + a.slice(0, 4) : fmtDay(a) + ' – ' + fmtDay(b) + ' ' + b.slice(0, 4), g, ['date'])); }
     return out;
   }
-  // last: the biggest ones as themselves, the long tail in one "the other N" circle (which splits the same way)
-  named.forEach(x => { x.s = ownSize(vid, x.id) ?? weightOf(vid, x.id); }); named.sort((a, b) => b.s - a.s);
-  const top = named.slice(0, MAXK - 1), rest = named.slice(MAXK - 1);
-  const out = top.map(x => mkItem(x.id));
-  const tail = mk(sized ? 'The other ' + rest.length + ', less effort' : 'The other ' + rest.length + ', smaller', rest, ['size']);
-  tail.label = tail.label.replace(/ · \d+$/, '');
-  if (sized) tail.own = rest.reduce((t, x) => t + x.s, 0);
-  out.push(tail);
-  return out;
+  // nothing groups them: an index, every one named in one grid, the biggest first when they are sized, else by name
+  named.forEach(x => { x.s = ownSize(vid, x.id) ?? weightOf(vid, x.id); });
+  const spread = Math.max(...named.map(x => x.s)) / Math.max(1e-6, Math.min(...named.map(x => x.s)));
+  named.sort((a, b) => (sized || spread > 4 ? b.s - a.s : 0) || String(a.n).localeCompare(String(b.n), undefined, {numeric: true, sensitivity: 'base'}));
+  const out = named.map(x => mkItem(x.id)); out.index = true; return out;
+}
+// an index: equal cells in rows that fill the circle below its label band, read left to right, top to bottom; each cell
+// a small mark with its name written under it, as wide as the cell (drawPlace reads k.cw)
+function layoutIndex(out) {
+  const n = out.length, top = -0.64, rim = 0.88, AR = 2.6;
+  const cells = h => { const rows = []; for (let y = top + h / 2; y <= rim - h / 2 + 1e-9; y += h) { const w = Math.floor(2 * Math.sqrt(Math.max(0, rim * rim - (Math.abs(y) + h / 2) ** 2)) / (h * AR)); if (w > 0) rows.push([y, w]); } return rows; };
+  let lo = 0.004, hi = 0.6;
+  for (let it = 0; it < 32; it++) { const h = (lo + hi) / 2; if (cells(h).reduce((t, r) => t + r[1], 0) >= n) lo = h; else hi = h; }
+  const h = lo, rows = cells(h), cw = h * AR; let i = 0;
+  for (const [y, w] of rows) { const m = Math.min(w, n - i); if (m <= 0) break; const x0 = -(m - 1) * cw / 2; for (let j = 0; j < m; j++, i++) { const k = out[i]; k.x = x0 + j * cw; k.y = y - h * 0.16; k.r = h * 0.26; k.cw = cw * 0.96; } }
+  return i === n;
 }
 function kidsOf(p) {
   if (p.kids) return p.kids;
@@ -661,8 +768,18 @@ function kidsOf(p) {
   out.forEach((k, i) => { k.i = i; });
   sizeSiblings(out);
   p.form = formOf(p);
-  if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web', tree = p.form === 'tree', track = p.form === 'track', ladder = p.form === 'ladder'; p.form = 'pack'; layoutKids(out); if (web && layoutWeb(out)) p.form = 'web'; else if (tree && layoutTree(out)) p.form = 'tree'; else if (track && layoutTrack(p, out)) p.form = 'track'; else if (ladder && layoutLadder(out)) p.form = 'ladder'; }
+  if (out.index && layoutIndex(out)) p.form = 'index';
+  else if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web', tree = p.form === 'tree', track = p.form === 'track', ladder = p.form === 'ladder'; p.form = 'pack'; layoutKids(out); if (web && layoutWeb(out)) p.form = 'web'; else if (tree && layoutTree(out)) p.form = 'tree'; else if (track && layoutTrack(p, out)) p.form = 'track'; else if (ladder && layoutLadder(out)) p.form = 'ladder'; }
   p.kids = out; return out;
+}
+// what a cluster holds, in a line: its biggest things by name, then how many more
+function summaryOf(p, ks) {
+  if (p.sum && p.sum[0] === ks.length) return p.sum[1];
+  const cut = t => { t = String(t).replace(/ · \d+$/, ''); return t.length > 18 ? t.slice(0, 17) + '…' : t; };
+  const order = ks.slice().sort((a, b) => b.w - a.w || a.i - b.i), top = order.slice(0, 4).map(k => cut(placeName(k)));
+  const n = ks.reduce((t, k) => t + (k.kind === 'bucket' ? k.items.length : 1), 0), shown = order.slice(0, 4).reduce((t, k) => t + (k.kind === 'bucket' ? k.items.length : 1), 0);
+  const text = top.join(' · ') + (n > shown ? ` +${n - shown}` : '');
+  p.sum = [ks.length, text]; return text;
 }
 function placeName(p) { return p.kind === 'node' ? labelOf(p.vid, p.id) : p.kind === 'box' ? p.label + ' · ' + p.items.length : p.label; }
 
@@ -1178,8 +1295,10 @@ function paintFill(p, r) {
   return null;
 }
 function wrap(text, maxW, maxLines) {
-  const words = String(text).split(/\s+/), out = []; let line = '';
-  for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { out.push(line); line = w; if (out.length >= maxLines) break; } else line = t; }
+  // a word wider than the line breaks after _ / - . or between camelCase humps, and is cut with … if it still does not fit
+  const fitWord = w => { if (g.measureText(w).width <= maxW) return [w]; const parts = w.split(/(?<=[_/.\-])|(?<=[a-z])(?=[A-Z])/); if (parts.length < 2) { let t = w; while (t.length > 2 && g.measureText(t + '…').width > maxW) t = t.slice(0, -1); return [t + '…']; } return parts; };
+  const words = String(text).split(/\s+/).flatMap(fitWord), out = []; let line = '';
+  for (const w of words) { const t = line ? line + (/[_/.\-]$/.test(line) ? '' : ' ') + w : w; if (g.measureText(t).width > maxW && line) { out.push(line); line = w; if (out.length >= maxLines) break; } else line = t; }
   if (out.length < maxLines && line) out.push(line);
   if (out.length === maxLines && words.join(' ').length > out.join(' ').length) out[maxLines - 1] = out[maxLines - 1].replace(/.{0,2}$/, '…');
   return out;
@@ -1880,18 +1999,29 @@ function drawPlace(p, X, Y, R, depth) {
   g.globalAlpha = dim ? 0.35 : 1;
   // label
   const name = placeName(p);
-  if (R > 9) {
+  if (R > (p.cw ? 5 : 9)) {
     const hasKids = ks && ks.length;
     const fs = Math.min(hasKids ? 18 : 22, Math.max(9, R / (hasKids ? 7 : 4.2)));
     g.font = (p.kind === 'node' ? '600 ' : '500 ') + fs + 'px ' + (p.kind === 'node' ? 'Aldrich, sans-serif' : '"Chakra Petch", sans-serif');
     g.fillStyle = p.kind === 'box' ? CSS.soft : CSS.ink; g.textAlign = 'center'; g.textBaseline = 'middle';
     if (hasKids && R > 40) {
       const lines = wrap(name, R * 1.3, 1); g.fillText(lines[0] || '', X, Y - R * 0.86 + fs * 0.2);
+      // its things are too small to read yet: say what is inside under the name, the biggest first, so a cluster is never unlabeled
+      const kidR = Math.max(...ks.map(k => k.r)) * R;
+      if (kidR < 22 && R < 900) {
+        const f2 = Math.max(9, Math.min(13, fs * 0.62)); g.font = '500 ' + f2 + 'px "Chakra Petch", sans-serif'; g.fillStyle = CSS.soft;
+        wrap(summaryOf(p, ks), R * 1.25, R > 140 ? 3 : R > 55 ? 2 : 1).forEach((l, i) => g.fillText(l, X, Y - R * 0.86 + fs * 0.2 + fs * 0.85 + i * f2 * 1.2));
+        g.fillStyle = CSS.ink;
+      }
     } else if (!hasKids && pic && pic.centre) {
       // the picture holds the middle: the name sits under it, one or two lines
       const f1 = Math.min(18, Math.max(8, R / 5.2)); g.font = '600 ' + f1 + 'px Aldrich, sans-serif';
       const lines = wrap(name, R * 1.5, R > 70 ? 2 : 1), y1 = Y + R * (pic.below ? 0.6 : 0.56);
       lines.forEach((l, i) => g.fillText(l, X, y1 + i * f1 * 1.1));
+    } else if (!hasKids && p.cw) {
+      // a cell of an index: the name under the mark, as wide as the cell
+      const cw = p.cw * R / p.r, f1 = Math.min(16, Math.max(8, R * 0.62)); g.font = '600 ' + f1 + 'px Aldrich, sans-serif';
+      wrap(name, cw, R > 30 ? 3 : 2).forEach((l, i) => g.fillText(l, X, Y + R * 1.25 + f1 * 0.5 + i * f1 * 1.1));
     } else if (!hasKids) {
       const lines = wrap(name, R * 1.6, R > 50 ? 3 : 2);
       const top = Y - (lines.length - 1) * fs * 0.6 - (R > 110 && r && r.d ? R * 0.25 : 0);
@@ -2254,7 +2384,8 @@ function legend() {
   const marks = `<span class="k">${shapeSVG('risk', RISK_RED)}Risk (pinned to its rim)</span><span class="k">${shapeSVG('question', CSS['c-grey'])}Open question</span>`;
   const ed = Object.keys(rels).filter(r => EDGE[r]).map(r => { const e = EDGE[r]; const c = e.c === 'combo' ? 'url(#lgc)' : e.c; return `<span class="k"><svg width="22" height="10"><defs><linearGradient id="lgc"><stop offset="0" stop-color="${CSS['c-blue']}"/><stop offset="1" stop-color="${CSS['c-fire']}"/></linearGradient></defs><line x1="1" y1="5" x2="${e.arrow ? 16 : 21}" y2="5" stroke="${c}" stroke-width="2" ${e.dash ? 'stroke-dasharray="2 3"' : ''}/>${e.arrow ? `<path d="M15 1L21 5L15 9Z" fill="${e.c}"/>` : ''}</svg>${esc(rels[r] || e.word)}</span>`; }).join('');
   const forms = `<span class="k">◌ orbit: one pass goes round the ring, pulses show the flow</span><span class="k"><svg width="22" height="10"><defs><linearGradient id="lgk"><stop offset="0" stop-color="${CSS['c-violet']}"/><stop offset="1" stop-color="${CSS['c-blue']}"/></linearGradient></defs><line x1="1" y1="5" x2="21" y2="5" stroke="url(#lgk)" stroke-width="2"/></svg>a vessel's combo, verb to verb in element colours</span>`;
-  let open = true; try { open = localStorage.getItem('fa.key') !== '0'; } catch (x) {}
+  // the long key starts folded so it does not cover the map; it stays as you leave it
+  let open = false; try { open = localStorage.getItem('fa.key') === '1'; } catch (x) {}
   el.innerHTML = `<b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span>` +
     `<div style="margin-top:4px">${kk}</div><details id="keymore"${open ? ' open' : ''}><summary>Key: shapes, layers, edges</summary><div class="lg">${lay}${halo ? ' · ' + halo : ''}</div><div class="lg">${marks}</div>` +
     (ed ? `<div class="lg">${ed}</div>` : '') + `<div class="lg">${forms}<span class="k">dashed = proposed · +N = links leaving the circle</span></div></details>`;
