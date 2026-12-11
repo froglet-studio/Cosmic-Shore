@@ -31157,6 +31157,13 @@ in Unity: refcompile, `author_shrike_assets.py --check` and the icon kit's drift
 - [ ] Zoom (LT) in each mode: lance mode shows the Charge gem window, paint mode the Space kite with the lock-cone ring, sling mode the Time diamond.
 - [ ] Charge to level 10 (Fleet Codex/dev cheats): the beam is visibly wider; Charge 5 unlocks Void Pierce (the lance breaks super-shielded mass; the card's pierce part shows). Space to level 10: the lock-cone ring is wider; Space 5 unlocks Salvo (missiles twice as often; the second volley part shows while painting).
 - [ ] Tap the first and third cards on a phone: they select the lance and paint modes.
+
+## Crew seats: Wrasse, Goby, Honeyguide on the configure card, and the empty seat's Invite (arc.social, 2026-12-11)
+
+Branch `claude/atlas-seat-invites`. `CrewSeats` authored for the three two-seat crews; `ConfigureView.prefab`
+regenerated with an Invite pill under each seat face. Not run in Unity: refcompile and `author_menu_configure.py --check / --self-test` only.
+- [ ] Arcade > a Wrasse, Goby or Honeyguide card > configure (your pedestal on that hull): the crew stage shows the hull with a face on the cockpit (Grouper / Goby / Honeyguide, you) and one on the second seat (Wrasse on the tail, Pistol under the fins, Ratel on the hex); the faces sit on the hull art, not off it.
+- [ ] The second seat's face shows a small "Invite" pill; its row reads "Sit here" (your own hull). Press the pill: the card closes and focus lands in the party panel's ONLINE list (invite a friend there). With a friend seated there, the pill is gone and the row shows their name.
 ## The Mentor's petal tip (Loop Atlas sys.petals hole 0, 2026-12-11)
 
 Branch `claude/atlas-petal-tip`. `MentorPetalTip` posts toast situation 500 (authored in `GameToastConfig_Shared`) the first time this machine's pilot has a petal ejected as a crystal; once per account (Mentor seen tips). Not run in Unity: refcompile only.
