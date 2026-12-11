@@ -515,13 +515,13 @@ def export(path):
     for n in names_o:
         e = dict(gs[n].get("err") or fits[n][0]["err"])
         fit[n] = e
-    ex = [n for n in ("Shark", "Brittlestar", "Worm Colony", "Clawfish", "QuadFish", "Tadpole") if n in gs]
+    ex = [n for n in ("Shark", "Brittlestar", "Worm Colony Head", "Worm Colony Segment", "Worm Colony Tail", "Clawfish", "QuadFish", "Tadpole") if n in gs]
     ch = {n: chamfer_pct(gs[n], recs[n]) for n in ex}
     pca = {"Shark": 2.7, "Brittlestar": 1.8, "Worm Colony": 1.0, "Clawfish": 1.9, "QuadFish": 7.7, "Tadpole": 2.4}
     neural = {"Shark": 1.1, "Brittlestar": 1.2, "Worm Colony": 1.2, "Clawfish": 0.8, "QuadFish": 2.5, "Tadpole": 1.0}
     fit_table = [["Shipped creature", "Mesh genome", "Neural (SDF)", "PCA, 24 a part"]]
     for n in ex:
-        fit_table.append([n, f"{ch[n]:.2f}%", f"{neural[n]:.1f}%", f"{pca[n]:.1f}%"])
+        fit_table.append([n, f"{ch[n]:.2f}%", f"{neural[n]:.1f}%" if n in neural else "", f"{pca[n]:.1f}%" if n in pca else ""])
     bv = [fit[n]["body_verts"] for n in names_o]
     nd = [fit[n]["normal_deg"] for n in names_o]
     fit_table.append([f"All {len(names_o)} fauna: shipped vertex to genome (median)", f"{np.median(bv):.2f}%", "", ""])
@@ -529,6 +529,9 @@ def export(path):
     ns = [fit[n].get("negative_space_pct") for n in names_o if fit[n].get("negative_space_pct") is not None]
     if ns:
         fit_table.append(["Skin more than 1% off the body (median body)", f"{np.median(ns):.1f}%", "", ""])
+    furn = furniture_before_after(names_o, recs)
+    if furn:
+        fit_table.append(["Skin inside a prism or the crystal (median body; worst)", f"{furn['after_med']:.1f}%; {furn['after_max']:.1f}%", "", ""])
     line_table = [[f"Across {len(pairs)} random pairs", "Searched", "As fitted"],
                   ["Vertex travel, median (body lengths)", f"{Lm['travel']:.3f}", f"{Lr['travel']:.3f}"],
                   ["Lines that leave a strand alone", f"{Lm['apart_pct']:.1f}%", f"{Lr['apart_pct']:.1f}%"],
@@ -558,8 +561,8 @@ def export(path):
               "names": _names(rep0, bz["C0"], names, Y),
               "lede": f"The same {r} directions as PCA returns them, ordered by variance, named the same way for comparison."}]
     real = {}
-    for n in ("Shark", "Brittlestar", "Worm Colony"):
-        if n not in recs:
+    for n in ("Shark", "Brittlestar", "Worm Colony Head", "Worm Colony Segment", "Worm Colony Tail", "Manta"):
+        if n not in recs or n not in gs:
             continue
         v, t = recs[n]["mesh"]
         g = gs[n]
@@ -572,23 +575,65 @@ def export(path):
             "genomes": _f16(Xm), "unmatched": _f16(Xr), "mu": _f16(mu), "bases": bases, "fit": fit, "real": real,
             "lines": {"matched": Lm, "raw": Lr}, "fit_table": fit_table, "line_table": line_table, "basis_table": basis_table}
     # the basis was fitted on bz order; the page reads coefficients from the genome itself (x - mu) . Q, so order does not matter
-    data["text"] = texts(len(names_o), r, Lm, Lr, ch, np.median(bv))
+    data["text"] = texts(len(names_o), r, Lm, Lr, ch, np.median(bv), furn)
     json.dump(data, open(path, "w"), separators=(",", ":"))
     print("wrote", path, os.path.getsize(path) // 1024, "KB", fit_table, line_table, basis_table)
 
 
-def texts(n, r, Lm, Lr, ch, med):
+def furniture_before_after(names, recs):
+    """Share of each genome's skin inside its prisms or crystal, before the furniture term (BEFORE_DIR's fits) and now:
+    the same measure (furniture.inside_share, faces past half a percent of the body deep) on both."""
+    import furniture as FU
+    before_dir = os.environ.get("BEFORE_DIR", "/tmp/genome_v3")
+    shelved = set(n for n in names if recs[n]["family"].startswith("Shelved"))
+    b, a, both = {}, {}, []
+    for n in names:
+        fu = G.furniture(recs[n])
+        if fu is None or n in shelved:
+            continue
+        safe = "".join(ch if ch.isalnum() else "_" for ch in n)
+        for d, out in ((G.OUT, a), (before_dir, b)):
+            fs = sorted(glob.glob(os.path.join(d, safe + ".*.npz")))
+            if fs:
+                g = dict(np.load(fs[0], allow_pickle=True))
+                v, t = G.decode(g)
+                out[n] = FU.inside_share(v, t, fu, 0.005 * float(g["L"]))
+        if n in a and n in b:
+            both.append(n)
+    if not a:
+        return None
+    swallowed = sorted(n for n in a if a[n] > 90)             # the crystal (one world size, §64) is bigger than the body
+    both = [n for n in both if n not in swallowed]
+    A = np.array([a[n] for n in a if n not in swallowed])
+    out = {"after_med": float(np.median(A)), "after_max": float(A.max()), "n": len(A), "swallowed": swallowed}
+    if both:
+        out.update(before_med=float(np.median([b[n] for n in both])), after_both_med=float(np.median([a[n] for n in both])),
+                   better=sum(a[n] < b[n] for n in both), both=len(both))
+    print("furniture", out, flush=True)
+    return out
+
+
+def texts(n, r, Lm, Lr, ch, med, furn=None):
+    fu = ""
+    if furn and furn.get("both"):
+        fu = (f" Prisms and the crystal: the skin is now kept out of them too (the body's own skin inside them is no target, since some shipped and grown bodies run "
+              f"their skin through their own prisms). Across the {furn['both']} kept bodies the median share of skin inside a prism or the crystal went from "
+              f"{furn['before_med']:.1f}% to {furn['after_both_med']:.1f}%, {furn['better']} of {furn['both']} better, the worst {furn['after_max']:.1f}%.")
+        if furn.get("swallowed"):
+            fu += f" {', '.join(furn['swallowed'])}: the crystal is bigger than the whole body (every heart is one world size), so nothing can keep out of it."
     return {
         "lede": f"Every fauna we have, {n} species with the Shark, the Brittlestar and the Worm Colony, as one wire mesh of {G.NVERT:,} vertices: {G.NR} ribbons and {G.NT} three-sided tubes swept along curves, the two parts every shipped body is built from. Each body is a setting of that mesh, fitted by comparing vertices and face normals. Pick any two: the slider runs the straight line between them, and every point of it is a whole body with the same vertices.",
-        "fit_note": "Symmetric surface distance as a share of body length, the measure the PCA and neural pages used. The genome is the template's own mesh; no iso-surface is taken anywhere. Negative space: before the fit kept every face on the body, the median body had 12.6% of its skin more than 1% off the surface (ribbons spanning holes); now 3.6%, and 89 of 91 fits improved, for a small rise in vertex error (median 0.70% to 0.85%).",
+        "fit_note": "Symmetric surface distance as a share of body length, the measure the PCA and neural pages used. The genome is the template's own mesh; no iso-surface is taken anywhere. Negative space: before the fit kept every face on the body, the median body had 12.6% of its skin more than 1% off the surface (ribbons spanning holes); now 3.6%, and 89 of 91 fits improved, for a small rise in vertex error (median 0.70% to 0.85%)." + fu,
         "line_note": "'As fitted' pairs strand i of one body with strand i of the other, whatever each happens to be. 'Searched' first renames strands (which is which, which end is the root, how far a tube is turned) so the corpus moves least; both are the same meshes at the ends.",
         "basis_note": f"Both bases keep all {r} directions, so both rebuild every body exactly and draw the same straight lines; they differ only in which directions the dials are. With as many directions as bodies, a basis could be turned to fit any label over the corpus perfectly, which proves nothing; so a named dial is chosen by how well its direction predicts its quality on bodies left out of the fit, and the shape column moves the average body along each dial and checks that the named quality rises the whole way.",
         "how": [f"<b>The genome.</b> {G.NS} strands; each is a cubic B-spline of {G.NC} control points with a width and a roll at each, swept into {G.RINGS} rings (a ribbon's ring is two vertices, a tube's three) along a rotation-minimizing frame. The trunk leaves the heart; fifteen limbs join the trunk and sixteen ribbons join the limbs, each at a point along its parent that is itself a number of the genome, with its other control points measured from that join. That is {DIM:,} numbers a body, and the same {G.NVERT:,} vertices every time. Because every strand starts on its parent, no setting of the numbers can set a part loose.",
                 "<b>The fit.</b> Gradient descent on the genome against each body's own mesh: every genome vertex to the body's surface (and its worst 5%, so no strand strays), every surface sample to the genome's faces, every body vertex to the genome's vertices, every face's centre to the body (so no ribbon spans a hole: the negative space stays empty), the faces' normals two-sided, and even ring spacing and smooth curves. Strands start on k-means clusters of the surface; another seed starts them elsewhere and finds an equally good, different genome.",
                 "<b>The degenerate freedom.</b> Which strand of one body is the partner of which strand of another is not fixed by the fits: permutations, reversals and turns of a tube by a third leave every mesh unchanged. The search picks them to make straight lines short (a Hungarian assignment against a running mean). Separately, the basis is free inside groups of near-equal eigenvalues; the search turns it there to make each dial read as one quality and move few strands."],
-        "limits": [f"The template is one size: {G.NS} strands. A body with more parts than that (the Worm Colony's eight bodies) is covered, not copied part for part.",
+        "limits": [f"The template is one size: {G.NS} strands. The Worm Colony is not one body: its head, body segment and tail are three members with a genome each, and the colony is laid out and moved by WormFauna's rules on the page.",
                    "Face normals are the weakest number: a ribbon net's faces are small and many, and the genome lays fewer, longer ribbons over them.",
-                   "Prisms and the heart are not in the genome yet; it is the skin (the wire mesh) only.",
+                   "Prisms and the crystal are not genes: they come from each species' own spec and are drawn beside the genome, which is fitted to keep out of them. The element picker shows each element's armour and crystal; a Space body's eroded girth and each element's own form are not drawn.",
+                   "Motion is the game's own wherever the game has one (grown bodies' per-vertex wave, the Shark's swim clip, the QuadFish and Tadpole sway shader, the Manta's wing beats, the worm colony's steering). The Clawfish and the Brittlestar have none in the game but their rig, so they swim by published models (carangiform swimming at Strouhal 0.3; brittle-star rowing), and the Brittlestar's stride length of half an arm is assumed.",
+                   "Curation (curation.py) is a judgement by eye from a contact sheet, grouped by silhouette clusters: shelved bodies keep their fits and stay in the lists, under Shelved.",
                    "Element forms of the Manta's lines are fitted as their own bodies; the shipped element forms share one mesh, so they are fitted once."],
     }
 

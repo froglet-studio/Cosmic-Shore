@@ -52,7 +52,7 @@ def untested_fauna():
     import re
     import subprocess
     d = os.path.join(REPO, UNTESTED_CELL)
-    if os.path.isdir(d):
+    if os.path.isdir(d) and any(n.endswith(".asset") for n in os.listdir(d)):    # a sparse checkout may hold only .meta
         names = os.listdir(d)
     else:
         try:
@@ -65,7 +65,10 @@ def untested_fauna():
 
 def family_of(file, _untested=[]):
     import lab_export as LE
+    import curation as CU
     base = file.lower()
+    if CU.family_override(base):                  # curation.py: the top of the bestiary, and the shelved look-alikes
+        return CU.family_override(base)
     if not _untested:
         _untested.append(untested_fauna())
     if base in _untested[0]:
