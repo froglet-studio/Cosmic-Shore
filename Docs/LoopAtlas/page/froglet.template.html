@@ -2761,6 +2761,8 @@ function goRelated(id, vid) {
   if (p) { const ks = kidsOf(p) || [];
     for (const k of ks) { if (k.kind === 'node' && k.id === id) return flyTo(k);
       if (k.items && k.items.indexOf(id) >= 0) { const sub = kidsOf(k) || []; const hit = findIn(sub, id); if (hit) return flyTo(hit); } } }
+  const gh = !homeOf(id, vid || S.view) && /^(pr|commit):\w+$/.test(id);  // a merged PR or commit no view holds: GitHub has it
+  if (gh) return void window.open(`https://github.com/froglet-studio/cosmic-shore/${id[0] === 'p' ? 'pull' : 'commit'}/${id.split(':')[1]}`, '_blank', 'noopener');
   openIn(vid || homeOf(id, S.view) || S.view, id);
 }
 function findIn(ks, id) { for (const k of ks) { if (k.kind === 'node' && k.id === id) return k; if (k.kind === 'card') { const h = findIn(kidsOf(k) || [], id); if (h) return h; continue; } if ((k.kind === 'bucket' || (k.kind === 'box' && k.rel === 'holes')) && k.items.indexOf(id) >= 0) { const h = findIn(kidsOf(k) || [], id); if (h) return h; } } return null; }
@@ -3210,6 +3212,7 @@ function wbFormHTML(w, p, r) {
   return `<div class="wbform" data-w="${esc(w.id)}"><b>${esc(w.name)}</b> <span class="muted">${esc(w.does || '')}</span>${(w.fields || []).map(field).join('')}
     <div class="row"><button class="act" data-wbsend${WB.db && can ? '' : ' disabled'}>Propose</button><button class="act" data-wbcopy>Copy prompt</button><button class="act" data-wbclose>Close</button></div><p class="muted" style="font-size:11px">${esc(who)}</p></div>`;
 }
+function cardFact(r, name) { return String((((r && r.f) || []).find(x => x[0] === name) || [])[1] || ''); }
 function wbVals(el, p, r) { const v = cardCtx(p, r); el.querySelectorAll('[data-f]').forEach(x => { v[x.dataset.f] = x.value.trim().slice(0, 2000); }); return v; }
 function slugId(t) { return 'a-' + (String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'asset') + '-' + Date.now().toString(36).slice(-4); }
 async function sendIdea(name, area, note, extra) {
@@ -3264,7 +3267,7 @@ function wireActs(el, p, r) {
   const w = WB.open.w;
   f.querySelector('[data-wbclose]').onclick = () => { WB.open = null; renderPanel(); };
   f.querySelector('[data-wbcopy]').onclick = () => copyText(fillT(w.prompt, wbVals(f, p, r)));
-  f.querySelector('[data-wbsend]').onclick = async () => { const v = wbVals(f, p, r); const fields = {}; f.querySelectorAll('[data-f]').forEach(x => { fields[x.dataset.f] = x.value.trim().slice(0, 2000); }); if (await sendIdea(fillT(w.title || w.name, v), w.area || 'art', fillT(w.note, v), {on: p.id, wb: w.id, fields, ...(w.from ? {from: w.from} : {})})) { WB.open = null; renderPanel(); } };
+  f.querySelector('[data-wbsend]').onclick = async () => { const v = wbVals(f, p, r); const fields = {}; f.querySelectorAll('[data-f]').forEach(x => { fields[x.dataset.f] = x.value.trim().slice(0, 2000); }); if (await sendIdea(fillT(w.title || w.name, v), (w.area_from && cardFact(r, w.area_from)) || w.area || 'art', fillT(w.note, v), {on: p.id, wb: w.id, fields, ...(w.from ? {from: w.from} : {})})) { WB.open = null; renderPanel(); } };
 }
 // ------------------------------------------------------------------------------------------------ build and test from the card
 // Amoebius test scenes (views/scenes.json from Port/tools/amoebius_scenes.py): every arcade and arena card at each

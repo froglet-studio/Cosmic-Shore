@@ -20,6 +20,15 @@ def link(node: str) -> str | None:
     return None
 
 
+def _node(ctx, node: str) -> str:
+    """A commit named by a short sha joins the time view's `commit:<sha10>` record."""
+    if node.startswith("commit:") and len(node) - 7 != 10:
+        full = ctx.git("rev-parse", "--verify", "--quiet", node[7:] + "^{commit}").strip()
+        if full:
+            return "commit:" + full[:10]
+    return node
+
+
 def build(ctx):
     v = fa.View("cases", "Case studies", "cases", order=82, root_name="Cross-platform case studies",
                 root_kind="workspace",
@@ -56,6 +65,6 @@ def build(ctx):
                   f=[["Where", SOURCES.get(src, (src,))[0]], ["Node", e.get("id", "")]], tg=[src],
                   url=link(e.get("id", "")))
             if e.get("id"):
-                v.rel(eid, "same", e["id"], reverse=False)
+                v.rel(eid, "same", _node(ctx, e["id"]), reverse=False)
     v.records["cases"]["f"] = [["Studies", len(studies)]]
     return v

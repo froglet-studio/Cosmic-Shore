@@ -32,6 +32,8 @@ sys.path.insert(0, str(HERE.parent))
 import froglet_atlas as fa  # noqa: E402
 
 CODE_PREFIXES = ("d:", "f:", "t:", "m:", "n:", "o:", "v:", "s:", "img:", "L:", "code")
+# a merged PR or a commit no view holds still resolves: the page opens it on GitHub (the PR cache is local-only)
+LINKED_OUT = ("pr:", "commit:")
 SHARD_OVER = 12_000_000  # bytes of JSON above which a view is sharded
 
 
@@ -200,7 +202,7 @@ def link_views(views: list[fa.View]) -> tuple[dict, int]:
                     if id.startswith("bucket:") and holders:
                         continue  # a group is never cross-linked: no reverse onto a real record points at it
                     if not holders:
-                        if not t.startswith(CODE_PREFIXES):
+                        if not t.startswith(CODE_PREFIXES + LINKED_OUT):
                             unresolved += 1
                         continue
                     if not back:
@@ -958,6 +960,13 @@ def self_test() -> int:
            and not validate(iv) and (iv.lenses and iv.lenses[0]["values"].get("G:Toy")))
     print(("  ok   " if got else "  FAIL ") + "insights: a seat on an unknown vessel dangles, an unmeasured built loop is "
           "blind, the card gets its Insights relation and the lens counts it")
+    ok &= bool(got)
+    fake = [insights.finding("blind", f"l{k}", "x", [f"L:{k}"], "y", 2, "blind") for k in range(6)]
+    les = insights.det_lessons(fake)
+    got = len(les) == 1 and les[0]["group"] == "lessons" and "skill:loop-atlas" in les[0]["nodes"] \
+        and not insights.det_lessons(fake[:2])
+    print(("  ok   " if got else "  FAIL ") + "insights: six findings of one kind make one lesson naming the skill to "
+          "amend; two do not")
     ok &= bool(got)
     from froglet_atlas import packs  # noqa: PLC0415
     bad = packs.self_test()

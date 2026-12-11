@@ -246,6 +246,16 @@ def build(ctx):
                kind="category", rollup="none", src="history_atlas.py: the person with the most effort on the path")
     v.lens_add("last-touched-by", "Last touched by", {k: "P:" + x for k, x in lz.get("lastwho", {}).items() if x},
                kind="category", rollup="none", src="history_atlas.py: the person behind the newest commit")
+    # a reviewer or author with no commits (a bot, a guest) has no record: the PR card's facts still name them
+    for rec in v.records.values():
+        for name in ("by", "reviewedBy"):
+            lst = (rec.get("r") or {}).get(name)
+            if lst and any(x not in v.records for x in lst):
+                kept = [x for x in lst if x in v.records]
+                if kept:
+                    rec["r"][name] = kept
+                else:
+                    del rec["r"][name]
     return v
 
 
