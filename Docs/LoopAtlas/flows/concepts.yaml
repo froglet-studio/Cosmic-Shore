@@ -156,10 +156,10 @@ concepts:
   name: The XP track
   match: '\bxp\b|xp track|main track|main story track|serpent from xp track|gain from xp track'
   is: "The spine of progression: XP earned in missions fills a track whose unlocks open app shell features, vessels and story; CTAs point at it."
-  about: [L:arc.unlock]
+  about: [L:arc.unlock, rule:P-economy-06]
   drivers: [goal, reward]
   now: dropped
-  game: "'There is no XP' (L:arc.unlock): games unlock in a quest chain that clears at I2."
+  game: "Superseded by rule:P-economy-06 ('There is no XP', L:arc.unlock): games unlock in a quest chain that clears at I2."
   insight: "The chart and the tutorial mind map both route the first hour through the XP track. Any 2025 doc that says 'unlock through the XP track' now means the quest chain."
 - id: daily-challenge
   name: Daily and weekly challenge
@@ -178,7 +178,7 @@ concepts:
   about: [L:arcade, L:round.ms]
   drivers: [mastery]
   now: changed
-  game: "Each vessel has three games: Time, Charge and one Mass-Space game for team play (Docs/ArcadeRestructure/PLAN.md, 2026-11-17)."
+  game: "Superseded: each vessel has three games, Time, Charge and one Mass-Space game for team play (Docs/ArcadeRestructure/PLAN.md, 2026-11-17)."
   insight: "The 2025 pairing of two elements per game survives only in Mass-Space."
 - id: vessel-purchase
   name: Buying vessels
@@ -208,6 +208,15 @@ concepts:
   now: part
   game: "Unique people on 18 callsigns with standing and morale (L:arc.crew, CrewMorale). No bunk space, no paid search or refresh."
   insight: "Callsigns survived (CallsignSetSO, the sight a callsign gives: L:sys.sight), but a callsign is no longer the vessel's ability name. Bunk space, the cap that makes recruiting a choice, is the missing sink."
+- id: callsign-ability-name
+  name: A call sign as an ability name
+  match: 'call sign \(ability name\)|ability/call sign'
+  flows: [how-players-get-do-learn]
+  is: "2025: a pilot's call sign is the name of the ability it brings to the vessel."
+  about: [L:sys.sight, lore:callsign, rule:P-vessel-21]
+  drivers: [crew]
+  now: changed
+  game: "Superseded by rule:P-vessel-21 (Garrett, 2026-10-27): a callsign is the pilot's sight (hold LB and the one thing it sees lights up) and never swaps any part of the vessel's kit (lore:callsign)."
 - id: squads
   name: Squads
   match: 'squads?$|saved squads|squad selection|effects squad build|select vessel, element|select pilot and element|select for each squadmate|select artifacts compatible'
@@ -225,6 +234,15 @@ concepts:
   drivers: [own, stake, find]
   now: part
   game: "Finds, the stake and extraction are built (L:arc.hoard). No bidding, selling or upgrading."
+- id: artifact-per-class
+  name: Artifacts per vessel class
+  match: 'artifacts compatible with this class'
+  flows: [how-players-get-do-learn]
+  is: "2025: each artifact suits some vessel classes, and a squad seat offers only those."
+  about: [L:arc.squad, lore:artifact, rule:P-vessel-22]
+  drivers: [make]
+  now: changed
+  game: "Superseded by rule:P-vessel-22 (Garrett, 2026-10-27): an artifact transforms the Ark's payload, which any vessel of the Ark's own domain grabs and fires; it works on any vessel (lore:artifact) and is never a fifth knob on one class."
 - id: achievements
   name: Ship and element achievements
   match: 'achievement|insignia|passive quantitative'
@@ -395,7 +413,7 @@ concepts:
   match: 'solve |design |engineer|project management|notion organization|recruiting|instrumentation|lore|music|sound|illustration|3d models|website|mentor|paired programming|multiplayer|feedback|wireframes'
   flows: [relationship-capabilities]
   is: "May 2026: a graph of who on the team solves which problems."
-  about: [L:era]
-  now: part
-  game: "Docs/TEAM.json lists owners and lanes; the People and Team views show who works where from git."
+  about: [L:era, P:Shombith]
+  now: changed
+  game: "Superseded by Docs/TEAM.json (2026-12): the core four are Garrett, Caleb, Shombith and Yash, and Shombith, who has no node on this board, heads tooling, owns the UI and the backend services, and leads activation. The board is history for May 2026; TEAM.json and the People and Team views say who works where now."
   insight: "The graph names people and skills TEAM.json does not (UI/UX team, legal, finance, marketing): the atlas's people model is engineering-only."

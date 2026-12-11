@@ -654,6 +654,59 @@ terms:
   is: An arcade, arena or party game, by its card. Each element of a vessel has its game.
   code: "`G:` ids"
   aka: [mode, card]
+# Game words that meant more than one thing (finding:crew-four-senses, 2026-12-11): one meaning each, the newest dated
+# source deciding; the other senses are named in `is` and get their own word.
+- id: crew
+  term: crew
+  group: game
+  is: The pilots who fly for you, one for each of the eighteen callsigns (lore, 2026-12-09). Every player owns a unique
+    crew and no pilot is in two crews; you recruit into it, and a faction's standing (Stranger, Known, Trusted) is how
+    far that faction trusts your crew, not the crew itself. Never a group of players (the 2025 board's "crew" of up to
+    six players in a faction is the party or a domain's team now), and never a two-seat hull (that is a crew vessel).
+  code: "`lore:crew` (Docs/Lore/world.yaml), Tools/Build/pilot_art/roster.py, Docs/Pilots/CALLSIGNS.md, `L:arc.crew`"
+  see: [squad, crew-vessel]
+- id: crew-vessel
+  term: crew vessel
+  group: game
+  is: One vessel class with two seats (two subvessels two people, or a person and an AI, fly separately) that takes one
+    squad slot and is balanced as one vessel, such as the Goby and Pistol. Always the whole phrase; "crew" alone is
+    the pilot roster.
+  code: ICrewSeat, SO_Vessel.CrewNames, .claude/skills/duo-vessel/SKILL.md, Tools/Build/check_crew_vessels.py
+  aka: [duo vessel, two-in-one]
+  avoid:
+  - [duo vessel, crew vessel]
+  see: [vessel, squad]
+- id: squad
+  term: squad
+  group: game
+  is: The three vessels you take into a match or a voyage, each with its element, one pilot from your crew and an
+    artifact (Garrett, 2026-10-27, a twelve-card deck). Not the crew (your whole roster), not a party (the friends you
+    play with) and not creatures you tamed (that is a leash).
+  code: Docs/Pilots/CALLSIGNS.md, Docs/Pilots/ARTIFACTS.md, `SquadCloudData` (key `SQUAD_DATA`)
+  avoid:
+  - [tamed squad, leash]
+  see: [crew, crew-vessel]
+- id: domain
+  term: domain
+  group: game
+  is: A side's allegiance. There are three playable domains, Jade, Ruby and Gold, and Blue means no team or neutral;
+    every faction type belongs to one (lore, 2026-12-09). A domain is shown by its colour but is not a colour, and never
+    stands for an element. The six families a colour set is sorted into are colour families, not domains.
+  code: "`Domains` enum, `GameDataSO.ActiveDomains`, `lore:domains` (Docs/Lore/world.yaml), `law:three-domains`"
+  see: [colour-family, element]
+- id: colour-family
+  term: colour family
+  group: game
+  is: One of the six regions of colour (Fire, Gold, Lime, Jade, Blue, Ruby) that every colour a colour set uses falls
+    into, with a forbidden band between them (shaped by Garrett on 2026-10-31). Three of them share a name with a
+    domain; the family is the colour, the domain is the side.
+  code: Docs/VesselModels/COLOR_DOMAINS.md, Docs/VesselModels/colour_domains.json, Tools/Build/colour_domains.py
+  aka: [colour domain]
+  avoid:
+  - [colour domain, colour family]
+  - [color domain, colour family]
+  - [six domains, six colour families]
+  see: [domain]
 - id: test-scene
   term: Amoebius test scene
   group: bench

@@ -941,6 +941,20 @@ def self_test() -> int:
         bare["findings"] = [f for f in bare["findings"] if f.get("check") != "element-grammar"]
         if not [o for o in canon.run_checks(bare)["element-grammar"] if not o["finding"]]:
             bad.append("with its findings removed, the element-grammar check reported nothing new")
+        # ledger-duplicates: a twin that retired something is still live (found); a superseded twin is history (not)
+        import tempfile  # noqa: PLC0415
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "Docs/claude").mkdir(parents=True)
+            twin = {"id": "P-x-01", "rule": "every prism leaves only through an active force never decay", "words": "",
+                    "retired": "the old culler"}
+            led = {"entries": [twin, dict(twin, id="P-x-02", retired="")]}
+            (Path(tmp) / "Docs/claude/principles.json").write_text(json.dumps(led))
+            if len(canon.check_ledger_duplicates(c, Path(tmp))) != 1:
+                bad.append("ledger-duplicates missed two live twins (one with `retired` text)")
+            led["entries"][1].update(superseded_by="P-x-01", superseded_how="merged")
+            (Path(tmp) / "Docs/claude/principles.json").write_text(json.dumps(led))
+            if canon.check_ledger_duplicates(c, Path(tmp)):
+                bad.append("ledger-duplicates counted a superseded entry")
     except (OSError, ValueError, KeyError) as e:
         bad.append(str(e))
     print(("  ok   " if not bad else "  FAIL ") + "canon: the committed canon validates, a broken finding is refused, "
@@ -967,6 +981,13 @@ def self_test() -> int:
         and not insights.det_lessons(fake[:2])
     print(("  ok   " if got else "  FAIL ") + "insights: six findings of one kind make one lesson naming the skill to "
           "amend; two do not")
+    ok &= bool(got)
+    doc = ("Use `LiveThing`.\nThe old `GoneThing` (deleted 2026-10-16) did this.\n## 11. Decisions log\n`LoggedThing`\n"
+           "## 12. Next\n```\n# not a heading\n```\n`StillLive`\n")
+    kept = insights.living(doc)
+    got = "LiveThing" in kept and "StillLive" in kept and "GoneThing" not in kept and "LoggedThing" not in kept
+    print(("  ok   " if got else "  FAIL ") + "insights: a line that says its subject is gone and a log section are "
+          "not dead ends; the rest of the doc still is")
     ok &= bool(got)
     from froglet_atlas import foryou  # noqa: PLC0415  the For you view (foryou.py)
     tm = fa.View("team", "T", "team")
@@ -1102,6 +1123,12 @@ def main(argv=None) -> int:
         ierr += ferr
         for e in ferr[:20]:
             print("  ERROR " + e, file=sys.stderr)
+        # a skill that names a gone file, type or skill sends every session that loads it to a dead end: say so here,
+        # where the author of the next skill edit runs the check (a warning; the Insights view keeps the full list)
+        for id, r in sorted(iv.records.items()):
+            if id.startswith("insight:skills/") and r.get("k") == "insight":
+                do = next((f[1] for f in r.get("f", []) if len(f) > 1 and f[0] == "Do this"), "")
+                print(f"  WARN skill dead end: {r['n']}" + (f" — {do}" if do else ""))
         return glossary.run() or (1 if ierr else 0)
     if a.cmd == "list":
         for v in views:

@@ -53,6 +53,7 @@ REVERSE = {
     "worksOn": "work", "work": "worksOn",
     "governs": "governedBy", "governedBy": "governs", "abstracts": "abstractedBy", "abstractedBy": "abstracts",
     "cites": "citedBy", "citedBy": "cites", "breaks": "brokenBy", "brokenBy": "breaks",
+    "supersededBy": "supersedes", "supersedes": "supersededBy",
     "labFor": "labs", "labs": "labFor",
     "flags": "insights", "insights": "flags", "visits": "visitedBy", "visitedBy": "visits",
 }

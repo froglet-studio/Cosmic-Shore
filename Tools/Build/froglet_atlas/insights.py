@@ -485,6 +485,34 @@ def det_designed(X: X) -> list:
 CODE_SPAN = re.compile(r"`([A-Z][a-z0-9]+[A-Z][A-Za-z0-9]*)(?:\.([A-Za-z_][A-Za-z0-9_]*))?(?:\(\))?`")
 
 
+# A line that says its subject is gone ("deleted 2026-10-16", "retired", "on the lab branch") names it on purpose, and a
+# section headed as a log, a history or superseded is a dated record: neither sends a reader to a dead end.
+GONE_SAID = re.compile(r"\b(deleted|retired|removed|renamed|no longer exists?|since gone|was retired|"
+                       r"on (?:the|its|a) (?:lab |research )?branch|lab branch(?:es)?)\b", re.I)
+LOG_HEAD = re.compile(r"^(#{1,6})\s+.*\b(log|history|changelog|learnings|discoveries|superseded|retired|archived)\b",
+                      re.I)
+
+
+def living(text: str) -> str:
+    """The part of a doc that instructs today: drop log/history sections and lines that already say their subject is
+    gone. Fenced code is kept as it is (a `#` comment there is not a heading)."""
+    out, skip, fence = [], 0, False
+    for line in text.splitlines():
+        if line.lstrip().startswith("```"):
+            fence = not fence
+        h = None if fence else re.match(r"^(#{1,6})\s", line)
+        if h:
+            if skip and len(h.group(1)) <= skip:
+                skip = 0
+            m = LOG_HEAD.match(line)
+            if m and not skip:
+                skip = len(m.group(1))
+        if skip or GONE_SAID.search(line):
+            continue
+        out.append(line)
+    return "\n".join(out)
+
+
 def stale_in(X: X, text: str) -> dict:
     """What a doc's text names that the repo no longer has: files (gone or moved), C# types and members."""
     dead, moved, types, members = [], [], [], []
@@ -533,7 +561,7 @@ def det_docs(X: X) -> list:
             text = (X.repo / path).read_text(encoding="utf-8", errors="ignore")
         except OSError:
             continue
-        st = stale_in(X, text)
+        st = stale_in(X, living(text))
         if _stale_count(st):
             per[path] = st
     # the dead files and types the most docs still name (four or more): fix each everywhere in one pass
@@ -758,8 +786,10 @@ def det_skills(X: X) -> list:
     for name in sorted(names):
         text = ""
         for md in sorted((root / name).rglob("*.md")):
+            if any(h in md.name for h in HISTORICAL):  # a skill's LEARNINGS.md is a dated log, like a doc's
+                continue
             text += md.read_text(encoding="utf-8", errors="ignore") + "\n"
-        st = stale_in(X, text)
+        st = stale_in(X, living(text))
         body = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)  # trigger phrases keep old names on purpose
         refs = sorted({m for m in SKILL_REF.findall(body) if m not in names})
         gone_sk = [(m, old[m]) for m in refs if m in old]

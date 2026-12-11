@@ -103,7 +103,7 @@ stale card. The one sanctioned opt-out for a real screenshot is `HAND_CAPTURED` 
 - **Seeds are int32.** Mask derived seeds to non-negative 31 bits on both sides of the boundary.
 
 - **The harness is a second compile of shipped files, so an upstream edit can break it without touching a card.**
-  `SwitchbackCourse.cs` began naming `SwitchbackFunType` (2026-10-28) and the harness stopped compiling (CS0246) until
+  `SwitchbackCourse.cs` began naming `SwitchbackFunType` (2026-10-28; the enum was removed later) and the harness stopped compiling (CS0246) until
   the enum joined `SOURCES` (2026-10-31, rendering Serpent Gulag). `audit_prism_clipping.py` had fixed the same break
   in its own source list: when one harness breaks on a new type, grep the others' source lists for it.
 - **The harness breaks again on every merge that teaches a compiled Spawnable a new type, and three tools fall with
