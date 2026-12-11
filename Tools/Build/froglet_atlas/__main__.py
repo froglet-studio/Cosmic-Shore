@@ -381,6 +381,45 @@ def workbenches(path: Path | None = None) -> dict:
     return data
 
 
+SHELF_PAGE_OPENS = {"classic", "workbench"}
+
+
+def shelves(path: Path | None = None) -> dict:
+    """Docs/LoopAtlas/model/shelves.yaml, checked: how the view picker groups the views (and the atlas's other pages)."""
+    import yaml
+    path = path or fa.ATLAS / "model" / "shelves.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    seen, ids = set(), set()
+    for sh in data.get("shelves") or []:
+        sid = sh.get("id", "")
+        if not re.fullmatch(r"[a-z][a-z0-9-]*", sid) or sid in ids or not sh.get("name"):
+            raise ValueError(f"shelves.yaml: a shelf needs a new lower-case id and a name: {sid!r}")
+        ids.add(sid)
+        for vid in sh.get("views") or []:
+            if vid in seen:
+                raise ValueError(f"shelves.yaml: view {vid!r} is on two shelves")
+            seen.add(vid)
+        for pg in sh.get("pages") or []:
+            op = str(pg.get("open", ""))
+            if not pg.get("id") or not pg.get("name") or not (op in SHELF_PAGE_OPENS or re.fullmatch(r"[a-z0-9-]+\.html", op)):
+                raise ValueError(f"shelves.yaml: a page needs id, name and open (a .html beside the page, classic or workbench): {pg}")
+    return {"shelves": [{k: sh[k] for k in ("id", "name", "is", "views", "pages") if sh.get(k)} for sh in data.get("shelves") or []]}
+
+
+def shelf_problems(views: list, data: dict | None = None) -> list[str]:
+    """Views on no shelf, and a page copy (DEFAULT_SHELVES) that no longer matches shelves.yaml."""
+    data = data or shelves()
+    on = {v for sh in data["shelves"] for v in sh.get("views") or []}
+    out = [f"shelves.yaml: view {v.id!r} is on no shelf, so the view picker shows it under More" for v in views if v.id not in on]
+    tpl = (fa.ATLAS / "page" / "froglet.template.html").read_text(encoding="utf-8")
+    m = re.search(r"const DEFAULT_SHELVES = (\{.*?\});\s*// end DEFAULT_SHELVES", tpl, re.S)
+    if not m:
+        out.append("page/froglet.template.html: DEFAULT_SHELVES is missing")
+    elif json.loads(m.group(1)) != data:
+        out.append("page/froglet.template.html: DEFAULT_SHELVES differs from model/shelves.yaml (copy the build's `shelves` into it)")
+    return out
+
+
 def write(views: list[fa.View], out: Path, xref: dict):
     if out.exists():
         shutil.rmtree(out)
@@ -426,6 +465,7 @@ def write(views: list[fa.View], out: Path, xref: dict):
                                     "kind": lens.get("kind", "number"), "view": v.id,
                                     "file": f"views/lenses/{lens['id']}.json", "count": len(lens["values"])})
     index["xref"] = {k: v for k, v in xref.items() if len(v) > 1 or True}
+    index["shelves"] = shelves()["shelves"]  # how the view picker groups the views (model/shelves.yaml)
     (out / "atlas.json").write_text(json.dumps(index, separators=(",", ":"), ensure_ascii=False))
     (out / "workbenches.json").write_text(json.dumps(workbenches(), separators=(",", ":"), ensure_ascii=False))
     from froglet_atlas import access  # noqa: PLC0415  who may do what (model/access.yaml, ACCESS.md)
@@ -701,6 +741,15 @@ def main(argv=None) -> int:
     try:
         wb = workbenches()
         print(f"workbenches.yaml: {len(wb.get('workbenches') or [])} workbenches, {len(wb.get('actions') or [])} card actions")
+    except (ValueError, OSError) as e:
+        errs.append(str(e))
+    try:
+        sh = shelves()
+        print(f"shelves.yaml: {len(sh['shelves'])} shelves")
+        errs += [p for p in shelf_problems(views, sh) if "DEFAULT_SHELVES" in p]
+        for p in shelf_problems(views, sh):
+            if "DEFAULT_SHELVES" not in p and not only:
+                print("  WARN " + p)
     except (ValueError, OSError) as e:
         errs.append(str(e))
     xref, unresolved = link_views(views)

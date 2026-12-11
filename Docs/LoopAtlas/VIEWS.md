@@ -149,6 +149,11 @@ view when that view knows the reverse name (`views.schema.json` `$defs.reverse`)
 
 ## 5. How the page puts it together
 
+- **Choosing a view**: the top bar names the view you are in, under its shelf, and the views you used last. Click
+  the name or press V for the view picker: every view on one of five shelves by the question it answers
+  (`model/shelves.yaml`, in `atlas.json` as `shelves`), the atlas's other pages beside them, a description of the
+  one under the cursor, and a dot on each view that also holds what you have selected. Typing narrows it by name
+  (by description when no name matches); arrows move, Enter opens. Find also lists a view whose name matches.
 - **Switching views** keeps you on the same thing when it can: the node you are on, or the nearest node above it,
   is looked up in `xref` (and through `x`); if the new view holds it, the camera flies to it there.
 - **"Also in"**: every card lists the other views holding the node, one tap each.
@@ -385,7 +390,8 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
    and in CI. Never commit secrets, tokens or personal data beyond names already in `Docs/TEAM.json`.
 3. Reuse ids from §2 so your nodes link up; mint new prefixes in §2 in the same PR.
 4. `python3 Tools/Build/froglet_atlas check` must pass; `build --html /tmp/fa` and open `/tmp/fa/index.html` to see it.
-5. Add your view to the table in §9.
+5. Add your view to the table in §9, and its id to one shelf in `model/shelves.yaml` (`check` names a view on no
+   shelf; copy the build's `shelves` into `DEFAULT_SHELVES` in the page when you change that file).
 
 ## 9. The views
 
