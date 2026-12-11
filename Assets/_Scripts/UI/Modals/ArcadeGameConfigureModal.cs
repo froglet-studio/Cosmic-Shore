@@ -1513,6 +1513,8 @@ namespace CosmicShore.UI
                 : LaunchPreferenceRules.ResolveIntensity(
                     rememberedIntensity, game.MinIntensity, game.MaxIntensity, maxUnlocked);
 
+            ApplyOpeningIntensity(game, maxUnlocked);   // a one-shot rung asked for by the opener (ToyCrossingOffer)
+
             // An arena card has no intensity row: it always plays the one arena intensity, whatever was remembered or
             // unlocked (ResolveIntensity would clamp it to a player's unlocked ceiling, which can sit below it).
             if (game.ArenaRules) config.Intensity = SO_ArcadeGame.ArenaIntensity;
