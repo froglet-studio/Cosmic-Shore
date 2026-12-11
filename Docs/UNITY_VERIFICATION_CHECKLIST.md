@@ -30718,3 +30718,18 @@ ring: hop through it; let go again within 0.5 s of coming out to chain, x1.25 th
 - [ ] Three AI wasps at I1 and I4: every one hops the runs and flies the U-turns, none stings an I4 creature, the race ends with a winner well under the old 230 game seconds.
 - [ ] Online, a client on the wasp: its hops count, and a chained hop let go just as it comes out is not lost.
 - [ ] Off a race (the Toybox, Gorge, Marionette): RT still stings creatures and plants as before.
+## 🔴 Urchin rework rw-urchin-1xe8jv: the one-thumb sphere (2026-12-11, branch claude/rework-urchin-1xe8jv, DESIGN ONLY, NOT BUILT)
+
+Garrett enacted it from the atlas Vessel workbench. Design: `Assets/_Scripts/Controller/Vessel/R_VesselActions/URCHIN_REWORK.md`.
+Nothing is built yet; these are the checks the build must pass once it is.
+
+- [ ] Toybox > Urchin: A/B/X/Y are Roll, Make Trail, Snipe, Burst (the Brittle Star's order); RT drives forward, LT reverse, both or neither stops.
+- [ ] Off a trail the left stick steers with no roll; the right stick does nothing.
+- [ ] The wake is one single-track ribbon you can turn round and ride.
+- [ ] On a rail: stick left/right rolls you round it; up/down points you along it; letting go of the triggers re-picks forward and the camera eases over without a snap.
+- [ ] Snipe only works attached; the scope lights the prism it will hit; tap and charged shots both steal and chain.
+- [ ] Burst at L0 and L10 (12 and 36 spikes); child volleys shrink by one each generation; no frame hitch in a dense enemy trail.
+- [ ] Make Trail L5 on a gappy trail: the ghost prisms show and the gap fills. Charge L5 vignette shows with an enemy in Snipe range. Space L5 turns a hit omni crystal to your team for 10 s.
+- [ ] Energy volley fires on full energy (per Garrett's answer on the trigger).
+- [ ] Phone: the four cards plus Forward and Reverse buttons fly it.
+- [ ] Three AI Urchins finish Skein and Regatta I1 and I4.
