@@ -175,6 +175,7 @@ header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(
 #recent button:hover{color:var(--ink);border-color:var(--line)}
 #vpop{position:absolute;z-index:9;left:12px;top:60px;width:min(1080px,calc(100vw - 24px));max-height:calc(100dvh - 76px);display:flex;flex-direction:column;background:var(--deep);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 60px #000b}
 #vpop[hidden]{display:none}
+#loopbar[hidden],#looppane[hidden]{display:none}
 .vphead{display:flex;gap:14px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 #vpq{flex:1 1 260px;background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-height:38px}
 .vpctx{font-size:12.5px;color:var(--soft)}.vpctx i.has{display:inline-block;margin-right:6px}
@@ -351,7 +352,7 @@ ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2p
   .ctl input{width:100%}
   .ctl{width:100%}
 }
-.dprow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.dp{margin:0;width:84px;font-size:11px;text-align:center;line-height:1.25}.dp img{display:block;margin:0 auto 3px;object-fit:contain;border-radius:8px;background:#0d1322}.dpx{display:flex;align-items:center;justify-content:center;height:56px;margin-bottom:3px;border-radius:8px;background:var(--plate);font:600 12px Aldrich,sans-serif}.dpl summary{cursor:pointer;color:var(--soft);font-size:12px}
+.dprow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.dp{margin:0;width:84px;font-size:11px;text-align:center;line-height:1.25}.dp img{display:block;margin:0 auto 3px;object-fit:contain;border-radius:8px;background:var(--plate)}.dpx{display:flex;align-items:center;justify-content:center;height:56px;margin-bottom:3px;border-radius:8px;background:var(--plate);font:600 12px Aldrich,sans-serif}.dpl summary{cursor:pointer;color:var(--soft);font-size:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -895,6 +896,8 @@ let CSS = {};
 const FAMS = ['jade', 'gold', 'ruby', 'blue', 'lime', 'fire', 'amber', 'violet', 'teal', 'grey'];
 const TOKENS = ['bg', 'deep', 'surf', 'surf2', 'line', 'ink', 'soft', 'off', 'sel', 'cta', 'on-cta', 'gold', 'danger', 'plate', 'now', 'plan', 'prop',
   'good', 'warn', 'bad', 'info', 'idle', 'special', 'ramp-none', ...FAMS.map(f => 'c-' + f), ...[0, 1, 2, 3, 4, 5, 6].map(i => 'ramp-' + i)];
+// a token at some opacity, for canvas strokes (tokens are #rrggbb)
+function tokA(name, a) { const h = (CSS[name] || '#888888').replace('#', ''); const n = parseInt(h.length === 3 ? h.replace(/./g, '$&$&') : h.slice(0, 6), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; }
 function readCSS() { const s = getComputedStyle(document.documentElement); for (const k of TOKENS) CSS[k] = s.getPropertyValue('--' + k).trim(); paintTables(); }
 function paintTables() {
   PAL.length = 0; FAMS.forEach(f => PAL.push(CSS['c-' + f]));
@@ -1624,7 +1627,7 @@ function drawSteps(p, X, Y, R) {
   // open holes: a red diamond on the rim, with the count
   if (p.holeN && R > 30) {
     const a = -Math.PI / 2 + Math.PI / 5.2, x = X + Math.cos(a) * R, y = Y + Math.sin(a) * R, hs = Math.max(6, Math.min(11, R / 30));
-    g.globalAlpha = dim; g.fillStyle = '#e8452c'; g.beginPath(); g.moveTo(x, y - hs); g.lineTo(x + hs, y); g.lineTo(x, y + hs); g.lineTo(x - hs, y); g.closePath(); g.fill();
+    g.globalAlpha = dim; g.fillStyle = CSS.bad || RISK_RED; g.beginPath(); g.moveTo(x, y - hs); g.lineTo(x + hs, y); g.lineTo(x, y + hs); g.lineTo(x - hs, y); g.closePath(); g.fill();
     g.fillStyle = '#fff'; g.font = '700 ' + Math.max(9, hs * 1.05) + 'px "Chakra Petch", sans-serif'; g.textAlign = 'center'; g.fillText(String(p.holeN), x, y + 0.5);
   }
   g.restore();
@@ -1849,9 +1852,9 @@ function layoutTrack(p, out) {
 }
 function drawTrack(p, X, Y, R) {
   const pts = p.trackPts; if (!pts || pts.length < 2) return;
-  g.save(); g.strokeStyle = 'rgba(232, 69, 44, 0.35)'; g.lineWidth = Math.min(4, Math.max(1, R * 0.006)); g.setLineDash([R * 0.01 + 2, R * 0.01 + 2]);
+  g.save(); g.strokeStyle = tokA('bad', 0.35); g.lineWidth = Math.min(4, Math.max(1, R * 0.006)); g.setLineDash([R * 0.01 + 2, R * 0.01 + 2]);
   g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(X + x * R, Y + y * R) : g.moveTo(X + x * R, Y + y * R)); g.stroke();
-  g.setLineDash([]); g.fillStyle = 'rgba(232, 69, 44, 0.8)'; g.font = '600 ' + Math.max(9, Math.min(13, R / 30)) + 'px "Chakra Petch", sans-serif'; g.textAlign = 'center';
+  g.setLineDash([]); g.fillStyle = tokA('bad', 0.8); g.font = '600 ' + Math.max(9, Math.min(13, R / 30)) + 'px "Chakra Petch", sans-serif'; g.textAlign = 'center';
   if (R > 120) g.fillText('next', X + pts[0][0] * R, Y + (pts[0][1] - (p.kids[0] ? p.kids[0].r : 0.05) - 0.02) * R);
   g.restore();
 }
@@ -2252,7 +2255,7 @@ async function openSaved() {
   pop.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { list.splice(+b.dataset.del, 1); await savedStore(list); pop.hidden = true; openSaved(); });
 }
 function drawTree(p, X, Y, R) {
-  g.save(); g.strokeStyle = 'rgba(91, 211, 138, 0.55)'; g.lineCap = 'round';
+  g.save(); g.strokeStyle = tokA('good', 0.55); g.lineCap = 'round';
   g.lineWidth = Math.min(7, Math.max(1.5, R * 0.018)); g.beginPath(); g.moveTo(X, Y + R * 0.9); g.lineTo(X, Y + R * (TREE_BASE - 0.18)); g.stroke();
   for (const k of p.kids || []) { if (!k.tp) continue; const x0 = X + k.tp[0] * R, y0 = Y + k.tp[1] * R, x1 = X + k.x * R, y1 = Y + (k.y + k.r * 0.4) * R;
     g.lineWidth = Math.min(4, Math.max(1, R * k.r * 0.06)); g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(x0, (y0 + y1) / 2, x1, y1); g.stroke(); }
@@ -2495,7 +2498,7 @@ function renderPanel() {
   h += keeperHTML(p);
   h += pinsHTML(p);
   const live = livePRs(p);
-  if (live.length) h += `<h2>In flight · ${live.length}</h2><div>${live.slice(0, 12).map(id => { const q = LIVE.prs[id] || {}; return `<a class="chip" href="${esc(q.url || '#')}" target="_blank" rel="noopener" title="${esc(q.d || '')}"><span style="color:${q.st === 'fail' ? '#e8452c' : q.st === 'pass' ? '#5bd38a' : '#f7c948'}">●</span> ${esc((q.n || id).slice(0, 70))}</a>`; }).join(' ')}${live.length > 12 ? ` <span class="muted">and ${live.length - 12} more (Studio view)</span>` : ''}</div>`;
+  if (live.length) h += `<h2>In flight · ${live.length}</h2><div>${live.slice(0, 12).map(id => { const q = LIVE.prs[id] || {}; return `<a class="chip" href="${esc(q.url || '#')}" target="_blank" rel="noopener" title="${esc(q.d || '')}"><span style="color:${q.st === 'fail' ? 'var(--bad)' : q.st === 'pass' ? 'var(--good)' : 'var(--warn)'}">●</span> ${esc((q.n || id).slice(0, 70))}</a>`; }).join(' ')}${live.length > 12 ? ` <span class="muted">and ${live.length - 12} more (Studio view)</span>` : ''}</div>`;
   const also = alsoIn(p);
   if (also.length) h += `<h2>Also in</h2><div>${also.map(([vid, id]) => `<button class="chip go" data-view="${esc(vid)}" data-id="${esc(id)}">${esc(viewName(vid))} ↗</button>`).join('')}</div>`;
   const rel = r.r || {};
@@ -2756,7 +2759,7 @@ function legend() {
   const forms = `<span class="k">◌ orbit: one pass goes round the ring, pulses show the flow</span><span class="k"><svg width="22" height="10"><defs><linearGradient id="lgk"><stop offset="0" stop-color="${CSS['c-violet']}"/><stop offset="1" stop-color="${CSS['c-blue']}"/></linearGradient></defs><line x1="1" y1="5" x2="21" y2="5" stroke="url(#lgk)" stroke-width="2"/></svg>a vessel's combo, verb to verb in element colours</span>`;
   // the long key starts folded so it does not cover the map; it stays as you leave it
   let open = false; try { open = localStorage.getItem('fa.key') === '1'; } catch (x) {}
-  const loopKey = S.view === 'loops' ? `<div class="lg"><span class="k">◆ 1, 2, 3: the steps of one pass, round the rim</span><span class="k">×4: passes per step of the loop around it</span><span class="k"><i style="background:#e8452c;border-radius:1px;transform:rotate(45deg)"></i>open holes</span><span class="k">the card on top: the loop's code, links and holes</span></div>` : '';
+  const loopKey = S.view === 'loops' ? `<div class="lg"><span class="k">◆ 1, 2, 3: the steps of one pass, round the rim</span><span class="k">×4: passes per step of the loop around it</span><span class="k"><i style="background:var(--bad);border-radius:1px;transform:rotate(45deg)"></i>open holes</span><span class="k">the card on top: the loop's code, links and holes</span></div>` : '';
   el.innerHTML = `<b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span>` + loopKey +
     `<div style="margin-top:4px">${kk}</div><details id="keymore"${open ? ' open' : ''}><summary>Key: shapes, layers, edges</summary><div class="lg">${lay}${halo ? ' · ' + halo : ''}</div><div class="lg">${marks}</div>` +
     (ed ? `<div class="lg">${ed}</div>` : '') + `<div class="lg">${forms}<span class="k">dashed = proposed · +N = links leaving the circle</span></div></details>`;
