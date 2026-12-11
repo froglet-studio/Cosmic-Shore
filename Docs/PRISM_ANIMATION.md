@@ -2450,6 +2450,10 @@ releases the slot only if it still holds the fold mesh.
 before; `quiet` is passed only from `PrismStateManager`'s ambient transition. The super-shield
 (stellated) tier has no fold.
 
+**Ambient danger (2026-12-11).** `PrismStateManager.SetAmbientDanger(bool)` is the same silent path
+for the danger state, used by the breathing crystal (`Docs/ECOSYSTEM.md` 37.15), whose cages turn
+struts dangerous and back on the world's clock. A shield it covers folds, as above. Not run in Unity.
+
 **Also in this change (CPU only, same picture):** a colour transition with no completion
 callback settles through a static callback, with no closure allocated per transition
 (`MaterialPropertyAnimator.SettleClockColor`), and the engage bloom no longer builds its
