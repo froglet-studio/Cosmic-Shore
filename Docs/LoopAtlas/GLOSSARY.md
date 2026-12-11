@@ -26,6 +26,7 @@ The page and how you move around it.
 | **lens** | A measure that colours (and optionally sizes) every node of any view, rolled up through the tree, such as effort hours, commits, lines or open risks. Picked in the Lens menu. See: measure, view. | views-out/lenses/<lens>.json, a record's `m`, VIEWS.md section 7 | colour by |
 | **Find** | The search box over every loaded view's names, tags and ids. |  |  |
 | **layer menu** | The menu that dims nodes not on the chosen layer (All, Current, Planned, Proposed). See: layer. |  |  |
+| **Planning view** | The view that holds the flow charts and what they mean, read against the game. Each shape is linked to the loops it plans and marked with where the game stands on it. See: flow chart, chart concept, roadmap stage. | Tools/Build/froglet_atlas/views/planning.py |  |
 
 ## What a view is made of
 
@@ -83,6 +84,9 @@ Pages of the atlas where you change one kind of thing, not only look at it.
 | Term | What it is | Where it lives | Also known as |
 | --- | --- | --- | --- |
 | **workbench** | A page of the atlas where you edit one kind of thing and send the edit through propose, plan and enact, with the prompts that build it. It opens from the view tabs and from the card of every node it can edit, and it writes only to the atlas database. See: Vessel workbench, rework, work order. | Docs/LoopAtlas/page/<thing>.template.html, CONTRIBUTING.md "Add a workbench" | Avoid: not "work bench" |
+| **flow chart** | A board of sections, shapes and arrows that lives in the atlas (Docs/LoopAtlas/flows/<slug>.yaml) and is read, searched and edited on flows.html. The studio's FigJam boards are recreated as flow charts, and new ones are drawn there; FigJam is retired for them. An edit is proposed and planned like any other change. See: Planning view, chart concept, workbench. | flows.html (page/flows.template.html), Tools/Build/froglet_atlas/flows.py, import_figjam.py, FLOWS.md | board, FigJam board |
+| **chart concept** | One idea a flow chart carries (the XP track, omnicrystals, factions), found on its shapes by their text, joined to the loops and drivers it is about, with where the game stands on it today (built, part, changed, absent, dropped). Not an Onboarding concept. See: flow chart, roadmap stage, concept. | Docs/LoopAtlas/flows/concepts.yaml (concept:<id>) |  |
+| **roadmap stage** | A stage a flow chart's roadmap names (Open Beta, Early Access, Full Release), with how much of what it plans is in the game, from the standing of the chart concepts on its shapes. See: chart concept, flow chart. | Docs/LoopAtlas/flows/<slug>.yaml `stages` |  |
 | **Vessel workbench** | The workbench for a vessel's ability matrix. See: ability matrix, rework. | vessels.html (page/vessels.template.html), Tools/Build/vessel_rework.py |  |
 | **ability matrix** | A vessel's elements against its abilities, what each does, its trigger, what more of the element changes, the loop shape and the level-5 upgrade. | model/rework.yaml fields, Assets/Resources/ElementalAbilityMaps |  |
 | **rework** | A change to one vessel's ability matrix, moved through the layers like a loop. | fleet/<Vessel>.yaml `reworks`, ids `rw-<vessel>-<id>` |  |

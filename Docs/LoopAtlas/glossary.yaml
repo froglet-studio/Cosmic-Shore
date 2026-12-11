@@ -397,6 +397,37 @@ terms:
   avoid:
   - [work bench, workbench]
   see: [vessel-workbench, rework, work-order]
+- id: flow-chart
+  term: flow chart
+  group: bench
+  is: A board of sections, shapes and arrows that lives in the atlas (Docs/LoopAtlas/flows/<slug>.yaml) and is
+    read, searched and edited on flows.html. The studio's FigJam boards are recreated as flow charts, and new ones are
+    drawn there; FigJam is retired for them. An edit is proposed and planned like any other change.
+  code: flows.html (page/flows.template.html), Tools/Build/froglet_atlas/flows.py, import_figjam.py, FLOWS.md
+  aka: [board, FigJam board]
+  see: [planning-view, chart-concept, workbench]
+- id: planning-view
+  term: Planning view
+  group: hub
+  is: The view that holds the flow charts and what they mean, read against the game. Each shape is linked to the
+    loops it plans and marked with where the game stands on it.
+  code: Tools/Build/froglet_atlas/views/planning.py
+  see: [flow-chart, chart-concept, roadmap-stage]
+- id: chart-concept
+  term: chart concept
+  group: bench
+  is: One idea a flow chart carries (the XP track, omnicrystals, factions), found on its shapes by their text, joined
+    to the loops and drivers it is about, with where the game stands on it today (built, part, changed, absent,
+    dropped). Not an Onboarding concept.
+  code: Docs/LoopAtlas/flows/concepts.yaml (concept:<id>)
+  see: [flow-chart, roadmap-stage, concept]
+- id: roadmap-stage
+  term: roadmap stage
+  group: bench
+  is: A stage a flow chart's roadmap names (Open Beta, Early Access, Full Release), with how much of what it plans is
+    in the game, from the standing of the chart concepts on its shapes.
+  code: Docs/LoopAtlas/flows/<slug>.yaml `stages`
+  see: [chart-concept, flow-chart]
 - id: vessel-workbench
   term: Vessel workbench
   group: bench

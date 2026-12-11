@@ -45,6 +45,7 @@ steps:
   note: propose
   pin: propose
   rework: propose     # propose a vessel rework on the Vessel workbench
+  flow: propose       # propose an edit of a flow chart (flows.html): shapes, arrows, sections, where the game stands
   ask: propose        # ask someone with the role to plan, enact or drop
   test: propose       # queue a test from a card
   signoff: propose    # sign off an Amoebius test scene
