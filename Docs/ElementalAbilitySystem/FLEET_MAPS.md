@@ -64,7 +64,7 @@ day after the channel it referred to had been deleted.
 | Sparrow | 4/4 | 4/4 | 4/4 |
 | Squirrel | 4/4 | 4/4 | 4/4 |  *(Charge scaling filled 2026-09-28 — the joust's STEAL; since 2026-11-11 the least speed a joust needs, `SquirrelJoustSpeed.asset`; see the re-cut below)*
 | Urchin | 4/4 | 4/4 | 4/4 |
-| Manta | 4/4 | 4/4 | 4/4 |  *(re-measured 2026-11-10: Charge now scales the fuse, `fuseScale` on `MantaStingConfig.asset`, which the tool reads; Soar fills Time L5 since the 2026-11-07 overhaul)*
+| Manta | 4/4 | 4/4 | 4/4 |  *(re-measured 2026-11-10: Charge scaled the fuse, `fuseScale` on `MantaStingConfig.asset`, which the tool reads; since 2026-12-11 the fuse is Time's and Charge scales `blastScale`; Soar fills Time L5 since the 2026-11-07 overhaul)*
 | Serpent | 4/4 | 4/4 | 3/4 |  *(Mass filled 2026-10-09 — Seed Wall / Lockdown; Time L5 still open)*
 | Scarab | 4/4 | 4/4 | 4/4 |  *(recut 2026-10-29: Sun Cores and Core Breaker fill Mass and Space)*
 | Rhino | 4/4 | 4/4 | 4/4 | *(was 2/4 · 3/4 · 1/4 — Breaker landed 2026-10-13 on a row with no ability; the other three rows and both missing abilities were designed and shipped 2026-10-16, 0 disagreements)* |
@@ -224,10 +224,10 @@ The map as it stands (the 2026-11-07 overhaul, Charge re-cut 2026-11-10; `MANTA_
 
 | Element | Ability | Quantitative (authoring home) | L5 upgrade (shipped) |
 |---|---|---|---|
-| Charge | Sting (passive) | how long the shared fuse runs when a plant resets it: 20 s at rest → 30 s at Charge 10 (`fuseSeconds` × `fuseScale` 1 → 1.5, `MantaStingConfig.asset`). Until 2026-11-10 it was the petals a bloom knocks out of a rival (×2 at Charge 10), retired as too coarse to tune | **Contagion** — anything caught in a bloom is itself bombed, free |
+| Charge | Sting (passive) | how big every bloom of a bomb is: ×1 at rest → ×1.5 at Charge 10 (`blastScale`, `MantaStingConfig.asset`, snapshotted per bomb at plant). The fuse length it scaled 2026-11-10 → 2026-12-11 moved to Time (`fuseScale`, 20 s → 30 s at Time 10; canon `finding:tempo-leaks`). Until 2026-11-10 it was the petals a bloom knocks out of a rival (×2 at Charge 10), retired as too coarse to tune | **Contagion** — anything caught in a bloom is itself bombed, free |
 | Mass | Decoy (passive) | how long a decoy stands (`decoyLifetimeAtFullMass` 2×, `MantaStingConfig.asset`) | **Omni Decoy** — the omni crystal leaves a decoy too |
 | Space | Skim (passive) | the skimmer's size (`Manta.prefab` `Skimmer.Scale`, 20 → 40) | **Shield Breaker** — skimming a shielded rival prism pops its shield and makes it explosive |
-| Time | Yawstery (Input 12) | cruise ×1.5 (`ThrottleScalerMultiplier`) and soaring ×1.3 (`BoostSpeedMultiplier`) at Time 10 | **Soar** — the boost stays dark until Time 5 |
+| Time | Yawstery (Input 12) | cruise ×1.5 (`ThrottleScalerMultiplier`) and soaring ×1.3 (`BoostSpeedMultiplier`) at Time 10, and the shared bomb fuse a plant resets, 20 s → 30 s at Time 10 (`fuseScale`, `MantaStingConfig.asset`, from Charge 2026-12-11) | **Soar** — the boost stays dark until Time 5 |
 
 The table the remake shipped with (2026-08-26), kept as history:
 

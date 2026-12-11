@@ -203,14 +203,15 @@ cells:
   ability: Yawstery
   verdict: ok
   reads: tempo
+  note: 'Since 2026-12-11 Time also sets the shared bomb fuse (moved from Charge); the Codex line wants: More Time raises your cruise and soaring speed and makes the shared bomb fuse run longer.'
   seen: More Time raises your cruise speed and your soaring speed.
 - vessel: Manta
   element: Charge
   ability: Sting
-  verdict: 'off'
-  reads: tempo
-  note: 'A longer fuse is a duration: Time''s verb on the Charge slot.'
-  seen: 'More Charge makes the shared fuse run longer when a plant resets it: 20 s at rest, 30 s at Charge 10.'
+  verdict: ok
+  reads: strike
+  note: 'Fixed 2026-12-11 (finding:tempo-leaks): the fuse length moved to Time with the same numbers; Charge now sizes every bloom (MantaStingConfig.asset blastScale, x1.5 at Charge 10).'
+  seen: More Charge makes every bomb bloom bigger, so one sting catches more of a pack.
 - vessel: Manta
   element: Mass
   ability: Decoy
