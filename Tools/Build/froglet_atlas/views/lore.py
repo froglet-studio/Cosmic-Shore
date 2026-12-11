@@ -12,6 +12,7 @@ lore > The world (the ideas everything stands on, drawn as a web: each idea link
 Pilots come from Docs/Pilots/art/scenes/people.json (what the game shows); everything else from the YAML. Ids are
 `lore:<lore id>` and `lore:pilot/<word>`; a pilot links to its callsign (`pilot:<CALLSIGN>` in the fleet view).
 """
+import collections
 import json
 import sys
 
@@ -186,6 +187,36 @@ def build(ctx):
             if v.has(target):
                 v.rel(qid, "questionOf", target, reverse=False)
                 v.rel(target, "questions", qid, reverse=False)
+    # places group by whose home they are: the domain most of their pilots answer to (a place where two domains share
+    # the pilots is named for both), so the map of homes reads as a map of the three domains
+    R = v.records
+    pb = "bucket:lore/places"
+
+    def domain_of(i):
+        while i and not i.startswith("lore:domain/"):
+            i = R.get(i, {}).get("p")
+        return i.split("/", 1)[1] if i else None
+    if pb in R:
+        for pl in list(R[pb].get("c", [])):
+            if R.get(pl, {}).get("k") != "place":
+                continue
+            ds = collections.Counter(d for d in map(domain_of, (R[pl].get("r") or {}).get("homeOf", [])) if d)
+            if not ds:
+                key, name = "none", "No pilot lives here yet"
+            else:
+                top = ds.most_common(2)
+                if top[0][1] >= 0.6 * sum(ds.values()) or len(top) == 1:
+                    key, name = top[0][0].lower(), f"{top[0][0]} homes ({L.DOMAIN_WORD.get(top[0][0], '')})"
+                else:
+                    pair = sorted(d for d, _ in top)
+                    key, name = "-".join(pair).lower(), f"{pair[0]} and {pair[1]} homes"
+            v.place(pl, v.bucket(pb, f"places/{key}", name, d="Places most of whose pilots answer to this domain."
+                                 if "and" not in name else "Places whose pilots split between these two domains."))
+        R[pb]["c"].sort(key=lambda c: (c.endswith("/none"), "-" in c.rsplit("/", 1)[-1], c))
+        R[pb]["form"] = "rows"  # single domains first, then the shared ones, then the empty
+        for c in R[pb].get("c", []):
+            n = len(R[c].get("c", []))
+            R[c]["hl"] = f"{n} place{'s' if n > 1 else ''}"
     v.lens_add("pilots", "Pilots", {i: r["m"]["pilots"] for i, r in v.records.items() if (r.get("m") or {}).get("pilots")},
                unit="pilots", src="Docs/Pilots/art/scenes/people.json")
     return v

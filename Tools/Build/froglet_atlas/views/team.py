@@ -5,6 +5,7 @@ team > Areas (TEAM.json owners, with the paths they cover) ; team > Swim lanes (
 the app-shell sections, the systems, every vessel and game) ; team > Hand-offs (Docs/Handoffs/) ;
 team > Approvals (Docs/Approvals/<person>/, the after-the-fact queue) grouped by person and area.
 """
+import datetime as _dt
 import json
 import re
 
@@ -107,7 +108,7 @@ def build(ctx):
     # approvals
     v.add("team/approvals", "group", "Approvals", "team", d="Changes to someone's work that went through and wait "
           "for that person's /approve (Docs/Approvals/README.md).")
-    queue = {}
+    queue, waiting = {}, {}
     # an answer is its own file (<id>.<stamp>.reply.json, Tools/Build/approvals.py); the newest one is the entry's status
     answer = {}
     for p in ctx.files("Docs/Approvals", "*.reply.json"):
@@ -145,6 +146,18 @@ def build(ctx):
             r["in"] = [f"lane:{a['lane'].lower()}"]
         if status in ("pending", "discuss"):
             queue[f"P:{to}"] = queue.get(f"P:{to}", 0) + 1
+            waiting.setdefault(to, []).append((a.get("date", "")[:10], bool(a.get("risky"))))
+    # each queue says at far zoom how much waits on its person, since when, and how much is risky; the longest first
+    R = v.records
+    for to, ws in waiting.items():
+        bid = f"bucket:team/to/{to}"
+        if bid in R:
+            dates = sorted(d for d, _ in ws if d)
+            risky = sum(1 for _, rk in ws if rk)
+            R[bid]["hl"] = f"{len(ws)} waiting" + (f", oldest {_dt.date.fromisoformat(dates[0]).strftime('%b %-d')}" if dates else "") + (f", {risky} risky" if risky else "")
+    if "team/approvals" in R:
+        R["team/approvals"]["c"].sort(key=lambda c: -len(waiting.get(c.rsplit("/", 1)[-1], [])))
+        R["team/approvals"]["form"] = "rows"
     for pid, n in queue.items():
         if pid in v.records:
             v.records[pid].setdefault("m", {})["queue"] = n
