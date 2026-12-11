@@ -1811,10 +1811,10 @@ function loopChrome() {
 }
 // a journey walk: one persona's path through the loops plays on the map. The map flies to the loop each step is in,
 // a token marks where they are, and loops they never reach are dimmed; the strip says the day, the loop and why.
-const JW = {on: false, pi: 0, lay: 'now', i: 0, play: false, timer: 0, place: null, seen: null, busy: 0};
+const JW = {on: false, pi: 0, lay: 'now', i: 0, play: false, timer: 0, place: null, seen: null, busy: 0, trail: []};
 function walkData() { const lr = loopRoot(); const p = lr && lr.jn && lr.jn[JW.pi]; return p ? {lr, p, l: p.L[JW.lay]} : null; }
 function walkStart(pi, lay) {
-  Object.assign(JW, {on: true, pi, lay, i: 0, play: true});
+  Object.assign(JW, {on: true, pi, lay, i: 0, play: true, trail: []});
   const w = walkData(); if (!w) return;
   JW.seen = new Set(w.l.s.map(x => w.lr.jl[x[0]]));
   LB.pane = 'map'; LB.key = ''; loopChrome(); $('#stage').classList.add('walking');
@@ -1834,7 +1834,7 @@ async function walkGo(i) {
     const chain = await pathTo('loops', lid); if (tok !== JW.busy || !JW.on) return;
     const target = chain && top ? await descend(top, chain) : null; if (tok !== JW.busy || !JW.on) return;
     // frame the loop's parent, so the loops around it stay in view and the token is seen moving between them
-    if (target) { JW.place = target; const fr = target.par && target.par.par ? target.par : target; flyTo(fr, false); setSel(target); }
+    if (target) { if (JW.place && JW.place !== target) { JW.trail.push(JW.place); if (JW.trail.length > 4) JW.trail.shift(); } JW.place = target; const fr = target.par && target.par.par ? target.par : target; flyTo(fr, false); setSel(target); }
   }
   dirty = true;
   if (JW.play) JW.timer = setTimeout(() => walkGo(JW.i + 1), moved ? 2100 : 1100);
@@ -1846,7 +1846,7 @@ function walkStrip() {
   const via = x && x[4] >= 0 ? (w.lr.jv || [])[x[4]] : '', hm = x ? String(Math.floor(x[2] / 60) % 24).padStart(2, '0') + ':' + String(x[2] % 60).padStart(2, '0') : '';
   const VIA = {pull: 'pulled in', done: 'finished it', 'new': 'something new', tired: 'tired of it', spend: 'to spend'};
   const gone = w.l.fate[0] != null;
-  el.innerHTML = `<div class="jh"><b>${esc(w.p.n)}</b><span class="soft">${JW.lay === 'now' ? 'today' : 'with the proposals'} · step ${Math.min(JW.i + 1, n)} of ${n}</span><button data-jx title="Stop the walk" style="margin-left:auto">✕</button></div>
+  el.innerHTML = `<div class="jh"><b>${esc(w.p.n)}</b><span class="soft">${JW.lay === 'now' ? 'today' : 'with the proposals'} · step ${Math.min(JW.i + 1, n)} of ${n}</span><button data-jx title="Stop the walk (Esc). Space plays or pauses; [ and ] step." style="margin-left:auto">✕</button></div>
     ${end ? `<p class="fate ${gone ? 'gone' : 'stay'}"><b>${gone ? 'Leaves on day ' + w.l.fate[0] : 'Still playing at the end'}.</b> ${esc(w.l.fate[1] || '')}</p>` :
       `<div class="jl">Day ${x[1]}, ${hm} · ${esc(r ? r.n : lid)}${x[3] ? ' · ' + esc(fmtSec(x[3])) : ''}${via ? ` <span class="soft">(${esc(VIA[via] || via)})</span>` : ''}</div>${x[5] ? `<p class="jn">${esc(x[5])}</p>` : ''}${x[6] ? `<p class="jn hole">Hole: ${esc(x[6])}</p>` : ''}`}
     <div class="jc"><button data-j="-1" aria-label="Previous step">◀</button><button data-jp aria-label="${JW.play ? 'Pause' : 'Play'}">${JW.play ? '❚❚' : '▶'}</button><button data-j="1" aria-label="Next step">▶|</button><input type="range" min="0" max="${n}" value="${JW.i}" aria-label="Step"><button data-jo title="Walk the other layer">${JW.lay === 'now' ? 'With proposals' : 'Today'}</button></div>`;
@@ -1860,6 +1860,11 @@ function drawWalk() {
   if (!JW.on || !JW.place || S.view !== 'loops') return;
   const c = circleOf(JW.place); if (!c) return; const w = walkData(); if (!w) return;
   const [X, Y, R] = c, x = w.l.s[Math.min(JW.i, w.l.s.length - 1)];
+  // the trail: the last few loops they came from, joined to where they are now, fading with age
+  const pts = JW.trail.map(q => circleOf(q)).filter(Boolean).concat([c]);
+  if (pts.length > 1) { g.save(); g.strokeStyle = CSS['c-ruby']; g.lineCap = 'round'; g.setLineDash([6, 6]);
+    for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d < 4) continue; g.globalAlpha = 0.25 + 0.6 * i / (pts.length - 1); g.lineWidth = 1.5 + 2 * i / (pts.length - 1); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.setLineDash([]); g.beginPath(); g.arc(a[0], a[1], 4, 0, 6.2832); g.fillStyle = CSS['c-ruby']; g.fill(); g.setLineDash([6, 6]); }
+    g.restore(); }
   const t = w.p.n.split(',')[0] + (x ? ' · day ' + x[1] : ''), fs = 13;
   g.save(); g.font = '700 ' + fs + 'px "Chakra Petch", sans-serif';
   const a = -Math.PI * 0.72, px = X + Math.cos(a) * R, py = Y + Math.sin(a) * R, tw = g.measureText(t).width + 16;
@@ -2975,7 +2980,7 @@ function legend() {
   const forms = `<span class="k">◌ orbit: one pass goes round the ring, pulses show the flow</span><span class="k"><svg width="22" height="10"><defs><linearGradient id="lgk"><stop offset="0" stop-color="${CSS['c-violet']}"/><stop offset="1" stop-color="${CSS['c-blue']}"/></linearGradient></defs><line x1="1" y1="5" x2="21" y2="5" stroke="url(#lgk)" stroke-width="2"/></svg>a vessel's combo, verb to verb in element colours</span>`;
   // the long key starts folded so it does not cover the map; it stays as you leave it
   let open = false; try { open = localStorage.getItem('fa.key') === '1'; } catch (x) {}
-  const loopKey = S.view === 'loops' ? `<div class="lg"><span class="k">◆ 1, 2, 3: the steps of one pass, round the rim</span><span class="k">×4: passes per step of the loop around it</span><span class="k"><i style="background:var(--bad);border-radius:1px;transform:rotate(45deg)"></i>open holes</span><span class="k">the card on top: the loop's code, links and holes</span></div>` : '';
+  const loopKey = S.view === 'loops' ? `<div class="lg"><span class="k">◆ 1, 2, 3: the steps of one pass, round the rim</span><span class="k">×4: passes per step of the loop around it</span><span class="k"><i style="background:var(--bad);border-radius:1px;transform:rotate(45deg)"></i>open holes</span><span class="k">the card on top: the loop's code, links and holes</span><span class="k"><i style="background:${CSS['c-blue']};transform:rotate(45deg);border-radius:1px"></i>a combo step in its element's colour (Time, Charge, Mass, Space)</span><span class="k"><b style="background:${CSS['c-violet']};color:var(--bg);font-size:9px;padding:0 3px">GENE</b> a combo the AI searches, in its genome's colour</span><span class="k"><i style="background:${CSS['c-ruby']}"></i>a player on a journey walk (Journeys)</span></div>` : '';
   // the view's blurb shows two lines (tap for the rest) so the key covers as little of the map as it can
   el.innerHTML = `<div class="blurb" title="${esc(V && V.meta.blurb || '')}"><b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span></div>` + loopKey +
     `<div style="margin-top:4px">${kk}</div><details id="keymore"${open ? ' open' : ''}><summary>Key: shapes, layers, edges</summary><div class="lg">${lay}${halo ? ' · ' + halo : ''}</div><div class="lg">${marks}</div>` +
@@ -3417,6 +3422,11 @@ document.addEventListener('keydown', e => {
   if (e.target.matches('input,select,textarea')) return;
   if (VP.open) return;
   if ((e.key === 'v' || e.key === 'V') && !e.metaKey && !e.ctrlKey && !e.altKey) { openPicker(); e.preventDefault(); return; }
+  // a journey walk: space plays or pauses, [ and ] step, Esc stops it
+  if (JW.on) { const w = walkData(), n = w ? w.l.s.length : 0;
+    if (e.key === ' ') { JW.play = !JW.play; if (JW.play && JW.i >= n) JW.i = 0; walkGo(JW.i); e.preventDefault(); return; }
+    if (e.key === '[' || e.key === ']') { JW.play = false; walkGo(JW.i + (e.key === ']' ? 1 : -1)); e.preventDefault(); return; }
+    if (e.key === 'Escape') { walkStop(); e.preventDefault(); return; } }
   const p = S.sel || S.anchor; if (!p) return;
   if (e.key === 'Escape' || e.key === 'ArrowUp') { if (p.par) flyTo(p.par); e.preventDefault(); }
   else if (e.key === 'ArrowDown' || e.key === 'Enter') { const ks = kidsOf(p); if (ks && ks.length) flyTo(ks[0]); e.preventDefault(); }
