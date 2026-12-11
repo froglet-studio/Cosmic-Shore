@@ -306,13 +306,13 @@ function frame() {
 }
 
 /* ---------- drawing */
-function motionLine(i) { const B = (GD.extra || { bodies: {} }).bodies[M[i].name]; if (!B) return ''; const mo = B.motion; return ` Motion: ${mo.beats ? 'its wing beats, each limb on its parent, as its spec plays them' : MOTION_NAME[mo.kind] || mo.kind}${mo.source ? ' (' + mo.source + ')' : ''}.`; }
+function motionLine(i) { const B = (GD.extra || { bodies: {} }).bodies[M[i].name]; if (!B) return ''; const mo = B.motion; if (st.move === 'sym' && mo.kind === 'rowing') return ' Motion: by its symmetry, bonkers on purpose: all five arms curl and breathe as one while the star turns. The shipped mesh shows when Motion is Still.'; return ` Motion: ${st.move === 'sym' ? 'it has no radial symmetry to play, so by its form: ' : ''}${mo.beats ? 'its wing beats, each limb on its parent, as its spec plays them' : MOTION_NAME[mo.kind] || mo.kind}${mo.source ? ' (' + mo.source + ')' : ''}.${st.move !== 'still' && st.draw === 'both' ? ' The shipped mesh shows when Motion is Still.' : ''}`; }
 function draw() {
   if (life.phase === 'decay' && performance.now() - life.t0 > life.dur) { /* stays in the field until asked to grow */ }
   const x = current(); meshOf(x, pos); MOVE.rebase(); FURN.update(); geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); geo.computeBoundingSphere();
   Object.values(REAL).forEach((m) => root.remove(m));
   let real = null;
-  if (!st.dial && st.draw === 'both') { if (st.t < 0.02) real = REAL[M[st.a].name]; else if (st.t > 0.98) real = REAL[M[st.b].name]; }
+  if (!st.dial && st.draw === 'both' && st.move === 'still') { if (st.t < 0.02) real = REAL[M[st.a].name]; else if (st.t > 0.98) real = REAL[M[st.b].name]; }
   if (real) root.add(real);
   const nm = st.dial ? 'Moved along the dials' : st.t < 0.02 ? M[st.a].name : st.t > 0.98 ? M[st.b].name : `${M[st.a].name} → ${M[st.b].name}`;
   $('tag').innerHTML = `<b>${nm}</b>${st.dial ? 'from ' + M[st.a].name : M[st.t > 0.5 ? st.b : st.a].family}`;
@@ -619,7 +619,18 @@ const MOVE = (() => {
       for (let v = 0; v < NV; v++) { const dx = V[v * 3] - c[0], dy = V[v * 3 + 1] - c[1]; f.az[v] = Math.atan2(dy, dx); f.r[v] = Math.hypot(dx, dy); R = Math.max(R, f.r[v]); } f.R = R;
       const order = mo.arms.map((a, j) => [a, j]).sort((a, b) => a[0] - b[0]); f.role = {}; /* leading arm 0; its neighbours the front pair; the rest the rear pair */
       const lead = order.findIndex((o) => o[1] === 0), n = order.length;
-      order.forEach((o, j) => { const dj = ((j - lead) % n + n) % n, side = dj === 0 ? 0 : dj <= n / 2 ? 1 : -1, pair = Math.min(dj, n - dj); f.role[o[1]] = { side, pair }; }); }
+      order.forEach((o, j) => { const dj = ((j - lead) % n + n) % n, side = dj === 0 ? 0 : dj <= n / 2 ? 1 : -1, pair = Math.min(dj, n - dj); f.role[o[1]] = { side, pair }; });
+      /* each spindle follows ONE arm, as the rig's arms carry theirs: a strand that crosses the disk is cut where it passes
+         nearest the centre, and each half goes with the arm its outermost ring lies on (never vertex by vertex, which smeared) */
+      const near = (az) => { let best = 9, arm = 0; mo.arms.forEach((a, j) => { const d = Math.abs(Math.atan2(Math.sin(az - a), Math.cos(az - a))); if (d < best) { best = d; arm = j; } }); return arm; };
+      f.arm = new Int8Array(NV); let v0 = 0;
+      for (let s = 0; s < NS; s++) { const k = SIDES[s], rr = [], aa = [];
+        for (let r = 0; r < RINGS; r++) { let x = 0, y = 0; for (let q = 0; q < k; q++) { const v = v0 + r * k + q; x += V[v * 3] - c[0]; y += V[v * 3 + 1] - c[1]; } rr.push(Math.hypot(x / k, y / k)); aa.push(Math.atan2(y, x)); }
+        let rm = 0; rr.forEach((x, r) => { if (x < rr[rm]) rm = r; });
+        const outer = (lo, hi) => { let b = lo; for (let r = lo; r <= hi; r++) if (rr[r] > rr[b]) b = r; return near(aa[b]); };
+        const armA = outer(0, rm), armB = outer(rm, RINGS - 1);
+        for (let r = 0; r < RINGS; r++) for (let q = 0; q < k; q++) f.arm[v0 + r * k + q] = r < rm ? armA : r > rm ? armB : (rr[0] > rr[RINGS - 1] ? armA : armB);
+        v0 += k * RINGS; } }
     return (cache[k] = f);
   }
   function field(f, t, w, out) {  /* adds w * displacement at time t */
@@ -638,8 +649,16 @@ const MOVE = (() => {
     } else if (mo.kind === 'carangiform') { const [c0, c1, c2] = mo.coef;
       for (let v = 0; v < NV; v++) { const s = Math.max(0, Math.min(1, (mo.head - V[v * 3 + 2]) / (mo.head - mo.tail))); out[v * 3] += w * (c0 + c1 * s + c2 * s * s) * Math.sin(2 * Math.PI * (s / mo.lambda - mo.hz * t)); }
     } else if (mo.kind === 'rowing') { const c = mo.centre, r0 = mo.disk * f.R, T = 2 * Math.PI * mo.hz * t;
-      for (let v = 0; v < NV; v++) { if (f.r[v] <= r0) continue; let best = 9, arm = 0;
-        mo.arms.forEach((a, j) => { const d = Math.abs(Math.atan2(Math.sin(f.az[v] - a), Math.cos(f.az[v] - a))); if (d < best) { best = d; arm = j; } });
+      if (st.move === 'sym') { /* the bonkers gait: all five arms one arm, curling out of the disk in a wave that runs to the tips,
+           while the whole star turns, so the five-fold symmetry is all you see */
+        const spin = 0.35 * t, cs = Math.cos(spin), sn = Math.sin(spin), breath = 1 + 0.12 * Math.sin(T * 0.6);
+        for (let v = 0; v < NV; v++) { let x = V[v * 3], y = V[v * 3 + 1], z = V[v * 3 + 2];
+          if (f.r[v] > r0) { const s = (f.r[v] - r0) / (f.R - r0), a = mo.arms[f.arm[v]], th = 1.4 * s * s * Math.sin(T * 0.6 - 1.2 * s);
+            rotAbout([x, y, z], [c[0] + r0 * Math.cos(a), c[1] + r0 * Math.sin(a), z], [-Math.sin(a), Math.cos(a), 0], th, tmp); x = tmp[0]; y = tmp[1]; z = tmp[2]; }
+          const dx = (x - c[0]) * breath, dy = (y - c[1]) * breath; tmp[0] = c[0] + dx * cs - dy * sn; tmp[1] = c[1] + dx * sn + dy * cs; tmp[2] = z;
+          for (let d = 0; d < 3; d++) out[v * 3 + d] += w * (tmp[d] - V[v * 3 + d]); }
+        return; }
+      for (let v = 0; v < NV; v++) { if (f.r[v] <= r0) continue; const arm = f.arm[v];
         const ro = f.role[arm]; if (!ro || ro.side === 0) continue;
         const th = ro.side * mo.deg * Math.PI / 180 * Math.sin(T + (ro.pair === 2 ? Math.PI : 0)) * (f.r[v] - r0) / (f.R - r0);
         const a = mo.arms[arm], piv = [c[0] + r0 * Math.cos(a), c[1] + r0 * Math.sin(a), V[v * 3 + 2]];
@@ -647,7 +666,7 @@ const MOVE = (() => {
   }
   function rebase() { base.set(pos); }
   function step(t) {
-    if (st.move !== 'form') { if (moved) { pos.set(base); geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); moved = false; ridePrisms(null, 0); } return; }
+    if (st.move === 'still') { if (moved) { pos.set(base); geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); moved = false; ridePrisms(null, 0); } return; }
     const G_ = st.corr === 'matched' ? GM : GU; D.fill(0);
     const ends = st.dial ? [[st.a, 1]] : [[st.a, 1 - st.t], [st.b, st.t]];
     for (const [i, w] of ends) if (w > 1e-3) field(prep(i, G_), t, w, D);
@@ -799,10 +818,10 @@ const WORM = (() => {
 
 $('el').innerHTML = ['Time', 'Charge', 'Mass', 'Space'].map((e) => `<button type="button" data-k="${e}">${e}</button>`).join('');
 $('el').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st.el = b.dataset.k; if (WORM) WORM.setEl(st.el); draw(); });
-$('move').innerHTML = [['form', 'By its form'], ['still', 'Still']].map(([k, l]) => `<button type="button" data-k="${k}">${l}</button>`).join('');
+$('move').innerHTML = [['form', 'By its form'], ['sym', 'By its symmetry'], ['still', 'Still']].map(([k, l]) => `<button type="button" data-k="${k}">${l}</button>`).join('');
 $('move').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st.move = b.dataset.k; draw(); });
 buildDials(); draw(); frame();
-window.__gd = { st, draw, meshOf, current, NV, life, NSHARD, CELL, MOVE, FURN, WORM, EX };
+window.__gd = { pos, SIDES, NS, RINGS, st, draw, meshOf, current, NV, life, NSHARD, CELL, MOVE, FURN, WORM, EX };
 </script>
 </body>
 </html>
