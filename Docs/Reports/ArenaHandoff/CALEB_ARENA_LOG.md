@@ -3,6 +3,17 @@
 Project branch: `claude/caleb-arena`. Start each thread from it and read
 [`GARRETT_HANDOFF_2026-11-25.md`](GARRETT_HANDOFF_2026-11-25.md) first. Newest entry on top.
 
+## 2026-12-11: reorient onto bleeding-edge, Brood Rush and Broadside re-checked (measure only)
+
+Merged bleeding-edge ce530747a (709 commits) into the project branch; two conflicts (a Port shim comment, the
+verification checklist: both kept). Dropped #2659's Mesh shims (bleeding-edge has its own now; the copies broke the
+judge build). Refcompile and the clean-open check match plain bleeding-edge. Brood Rush with the thinner Sky Burst and
+Garrett's nucleus scoring: 5 of 17 inside the bar at 60 fps, 3 at 30 (13 / 13 before). Grizzly (2.2) and Urchin (1.6)
+now far ahead; Thresher (0.4), Manta (0.6), Stoat and Squirrel (0.7) behind; Sparrow 0.99 / 0.81. Broadside: Stoat 1.8
+and Jacks 1.25 ahead, 2 of 8 inside. Both shifts follow upstream vessel commits (element canon pass, Urchin rework,
+trail round, Stoat); the scoring change could not be split out. Nothing tuned. Results in
+`ARENA_RECHECK_AFTER_REORIENT_2026-12-11.md`.
+
 ## 2026-12-11: Sparrow Sky Burst written (thinner prisms)
 
 Caleb shaped it in the Sky Burst shaper artifact: same 72 shielded prisms on the same cone, each 0.65 as thick
