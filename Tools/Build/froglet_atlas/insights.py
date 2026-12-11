@@ -482,7 +482,8 @@ CODE_SPAN = re.compile(r"`([A-Z][a-z0-9]+[A-Z][A-Za-z0-9]*)(?:\.([A-Za-z_][A-Za-
 def stale_in(X: X, text: str) -> dict:
     """What a doc's text names that the repo no longer has: files (gone or moved), C# types and members."""
     dead, moved, types, members = [], [], [], []
-    for m in sorted(set(PATH_RE.findall(text))):
+    paths = {re.split(r"\s(?=(?:Assets|Tools|Docs|Port|ProjectSettings)/)", m)[-1] for m in PATH_RE.findall(text)}
+    for m in sorted(paths):  # (a path may hold spaces, so "see Docs/A Docs/B.md" is cut at the second root)
         if PLACEHOLDER.search(m) or X.exists(m):
             continue
         top = m.split("/", 1)[0]  # Port/ mirrors Assets/ in C#: a twin there is not where the file moved
@@ -753,7 +754,8 @@ def det_skills(X: X) -> list:
         for md in sorted((root / name).rglob("*.md")):
             text += md.read_text(encoding="utf-8", errors="ignore") + "\n"
         st = stale_in(X, text)
-        refs = sorted({m for m in SKILL_REF.findall(text) if m not in names})
+        body = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)  # trigger phrases keep old names on purpose
+        refs = sorted({m for m in SKILL_REF.findall(body) if m not in names})
         gone_sk = [(m, old[m]) for m in refs if m in old]
         for m in refs:
             if m not in old and "-" in m:
