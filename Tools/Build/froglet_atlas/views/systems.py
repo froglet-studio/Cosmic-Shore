@@ -169,13 +169,15 @@ def build(ctx):
                 fields.append(["Superseded by", f"{e['superseded_by']} ({e.get('superseded_how', '')}): {e.get('superseded_note', '')}"])
             v.add(pid, "principle", fa.first_sentences(e.get("rule", ""), 1, 100), gid, d=e.get("rule"),
                   body=e.get("words"), st="retired" if e.get("superseded_by") else e.get("status"),
-                  who=[f"P:{e['owner']}"] if e.get("owner") else None, t=[e["date"], e["date"]] if e.get("date") else None,
+                  who=[f"P:{w.strip()}" for w in re.split(r",\s*|\s+and\s+", e.get("owner") or "")
+                       if re.fullmatch(r"[A-Z][\w.' -]*", w.strip())] or None, t=[e["date"], e["date"]] if e.get("date") else None,
                   f=fields)
             for s in srcs:
                 if s.get("file"):
                     v.rel(pid, "docs", "f:" + s["file"], reverse=False)
-            if e.get("owner"):
-                v.rel(pid, "by", f"P:{e['owner']}", reverse=False)
+            for who in re.split(r",\s*|\s+and\s+", e.get("owner") or ""):
+                if re.fullmatch(r"[A-Z][\w.' -]*", who.strip()):  # "Shombith and Yash" is two people; "the designer" none
+                    v.rel(pid, "by", f"P:{who.strip()}", reverse=False)
         for e in pr["entries"]:  # after every entry exists, so the live entry gets the reverse (supersedes) link
             if e.get("superseded_by"):
                 v.rel(f"rule:{e['id']}", "supersededBy", f"rule:{e['superseded_by']}")

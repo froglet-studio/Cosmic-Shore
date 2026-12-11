@@ -4,17 +4,30 @@
 # Assets/_Scripts/Data/Inventory/FactionCatalog.cs); edit freely from here on, and `lore.py check` keeps names and
 # domains in step with the game. Lines quoted from pilots' stories carry the pilot's word in `from`.
 # Fields: see world.yaml. Text is printable ASCII.
+# Trades (finding:faction-trades, 2026-12-11): a faction type's `trades_with` (it buys from, sells to or works for that
+# type) and `preys_on` (it takes from that type) come from the type cards on the 2025 FigJam board "How players get, do,
+# and learn things" (Docs/Canon/faction-work.yaml `trades`). Each item: `to` (a faction-type lore id), `does` (the trade
+# in one line), `layer` (planned: designed, not in the game yet), `source` (board#node), and optionally `against` (the
+# type the work is aimed at), `also` (a second node) and `inferred` (what lore read into the board, and why).
 entries:
 - id: faction-type-merchant
   name: Merchant
   kind: faction-type
   layer: canon
   domain: Gold
-  summary: A Gold faction type (commerce), with 6 founding factions.
+  summary: 'A Gold faction type (commerce), with 6 founding factions. Its trades, as designed in 2025 and not in the game
+    yet: Merchants sell what they hear in port to Bounty hunters; Pirates prey on their cargo.'
   sources:
   - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Canon/faction-work.yaml
+  - Docs/LoopAtlas/flows/how-players-get-do-learn.yaml
   refs:
   - domains
+  trades_with:
+  - to: faction-type-bountyhunter
+    does: 'Sells them intel: where the criminals were last seen.'
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#141:1074
 - id: faction-brass-lantern-company
   name: Brass Lantern Company
   kind: faction
@@ -119,11 +132,27 @@ entries:
   kind: faction-type
   layer: canon
   domain: Ruby
-  summary: A Ruby faction type (freedom), with 6 founding factions.
+  summary: 'A Ruby faction type (freedom), with 6 founding factions. Its trades, as designed in 2025 and not in the game
+    yet: Hunters sell the artifacts they find to Priests, and their sightings to Researchers and Gatherers.'
   sources:
   - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Canon/faction-work.yaml
+  - Docs/LoopAtlas/flows/how-players-get-do-learn.yaml
   refs:
   - domains
+  trades_with:
+  - to: faction-type-priest
+    does: Sells them the artifacts its crews bring out of vaults.
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#141:918
+  - to: faction-type-researcher
+    does: 'Sells them intel: sightings of new cells and lifeforms.'
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#141:918
+  - to: faction-type-gatherer
+    does: 'Sells them intel: where the harvestable lifeforms are.'
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#141:918
 - id: faction-longwake-lodge
   name: Longwake Lodge
   kind: faction
@@ -232,9 +261,12 @@ entries:
   kind: faction-type
   layer: canon
   domain: Jade
-  summary: A Jade faction type (order), with 6 founding factions.
+  summary: 'A Jade faction type (order), with 6 founding factions. Its trades, as designed in 2025 and not in the game yet:
+    Aristocrats have Contractors build their strongholds; Thieves rob them.'
   sources:
   - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Canon/faction-work.yaml
+  - Docs/LoopAtlas/flows/how-players-get-do-learn.yaml
   refs:
   - domains
 - id: faction-house-verdance
@@ -348,11 +380,19 @@ entries:
   kind: faction-type
   layer: canon
   domain: Ruby
-  summary: A Ruby faction type (freedom), with 6 founding factions.
+  summary: 'A Ruby faction type (freedom), with 6 founding factions. Its trades, as designed in 2025 and not in the game
+    yet: Pirates live off Merchant cargo, and Bounty hunters hunt them for it.'
   sources:
   - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Canon/faction-work.yaml
+  - Docs/LoopAtlas/flows/how-players-get-do-learn.yaml
   refs:
   - domains
+  preys_on:
+  - to: faction-type-merchant
+    does: 'Takes their goods and shipping: the cargo and convoys Merchants run between ports.'
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#141:881
 - id: faction-black-tide
   name: Black Tide
   kind: faction
@@ -450,11 +490,32 @@ entries:
   kind: faction-type
   layer: canon
   domain: Gold
-  summary: A Gold faction type (commerce), with 3 founding factions.
+  summary: 'A Gold faction type (commerce), with 3 founding factions. Its trades, as designed in 2025 and not in the game
+    yet: Bounty hunters buy their leads from Merchants and collect the bounties on Pirates and Thieves.'
   sources:
   - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Canon/faction-work.yaml
+  - Docs/LoopAtlas/flows/how-players-get-do-learn.yaml
   refs:
   - domains
+  trades_with:
+  - to: faction-type-merchant
+    does: Buys intel on criminal sightings from them.
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#141:1074
+  preys_on:
+  - to: faction-type-pirate
+    does: Collects the bounties on pirate crews; in the first chapter of the saga a Bounty hunter's tracker catches a pirate
+      captain and the reward is split.
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#141:1077
+    also: figma:D0I4I9BYyhU8bwVsZn8SYR#625:2976
+  - to: faction-type-thief
+    does: Collects the bounties on thieves.
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#141:1077
+    inferred: The board says "retrieves bounties from criminals"; lore reads criminals as Pirates and Thieves, the two types
+      whose work is taking.
 - id: faction-writ-and-hook
   name: Writ and Hook
   kind: faction
@@ -570,11 +631,20 @@ entries:
   kind: faction-type
   layer: canon
   domain: Ruby
-  summary: A Ruby faction type (freedom), with 3 founding factions.
+  summary: 'A Ruby faction type (freedom), with 3 founding factions. Its trades, as designed in 2025 and not in the game
+    yet: Activists hire Contractors to thwart Hunters.'
   sources:
   - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Canon/faction-work.yaml
+  - Docs/LoopAtlas/flows/how-players-get-do-learn.yaml
   refs:
   - domains
+  trades_with:
+  - to: faction-type-contractor
+    does: Hires Contractors to thwart the Hunters who keep creatures penned.
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#141:915
+    against: faction-type-hunter
 - id: faction-open-current
   name: Open Current
   kind: faction
@@ -626,11 +696,19 @@ entries:
   kind: faction-type
   layer: canon
   domain: Ruby
-  summary: A Ruby faction type (freedom), with 3 founding factions.
+  summary: 'A Ruby faction type (freedom), with 3 founding factions. Its trades, as designed in 2025 and not in the game
+    yet: Thieves rob the Aristocrats, and Bounty hunters hunt them for it.'
   sources:
   - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Canon/faction-work.yaml
+  - Docs/LoopAtlas/flows/how-players-get-do-learn.yaml
   refs:
   - domains
+  preys_on:
+  - to: faction-type-aristocrat
+    does: Steals from the Aristocrats' stations.
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#116:1039
 - id: faction-velvet-gill
   name: Velvet Gill
   kind: faction
@@ -690,11 +768,27 @@ entries:
   kind: faction-type
   layer: canon
   domain: Gold
-  summary: A Gold faction type (commerce), with 3 founding factions.
+  summary: 'A Gold faction type (commerce), with 3 founding factions. Its trades, as designed in 2025 and not in the game
+    yet: Gatherers buy breakthroughs from Researchers and intel from Hunters, and have Contractors build their farms.'
   sources:
   - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Canon/faction-work.yaml
+  - Docs/LoopAtlas/flows/how-players-get-do-learn.yaml
   refs:
   - domains
+  trades_with:
+  - to: faction-type-researcher
+    does: Buys their breakthroughs.
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#116:1247
+  - to: faction-type-hunter
+    does: Buys their intel on harvestable lifeforms.
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#116:1247
+  - to: faction-type-contractor
+    does: Has Contractors build its farms.
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#141:1066
 - id: faction-driftnet-cooperative
   name: Driftnet Cooperative
   kind: faction
@@ -742,11 +836,37 @@ entries:
   kind: faction-type
   layer: canon
   domain: Gold
-  summary: A Gold faction type (commerce), with 3 founding factions.
+  summary: 'A Gold faction type (commerce), with 3 founding factions. Its trades, as designed in 2025 and not in the game
+    yet: Contractors build for others: churches for Priests, farms for Gatherers, strongholds for Aristocrats; they pierce
+    Jade chains for Preservationists and thwart Hunters for Activists.'
   sources:
   - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Canon/faction-work.yaml
+  - Docs/LoopAtlas/flows/how-players-get-do-learn.yaml
   refs:
   - domains
+  trades_with:
+  - to: faction-type-priest
+    does: Builds churches in Gold cells for them.
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#141:1066
+  - to: faction-type-preservationist
+    does: Pierces Jade chains for them.
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#141:1066
+  - to: faction-type-activist
+    does: Thwarts Hunters for them.
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#141:1066
+    against: faction-type-hunter
+  - to: faction-type-gatherer
+    does: Builds farms for them.
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#141:1066
+  - to: faction-type-aristocrat
+    does: Builds strongholds for them.
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#141:1066
 - id: faction-keel-and-rivet
   name: Keel and Rivet
   kind: faction
@@ -872,11 +992,23 @@ entries:
   kind: faction-type
   layer: canon
   domain: Jade
-  summary: A Jade faction type (order), with 3 founding factions.
+  summary: 'A Jade faction type (order), with 3 founding factions. Its trades, as designed in 2025 and not in the game yet:
+    Researchers sell their breakthroughs to Gatherers and buy sightings from Hunters.'
   sources:
   - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Canon/faction-work.yaml
+  - Docs/LoopAtlas/flows/how-players-get-do-learn.yaml
   refs:
   - domains
+  trades_with:
+  - to: faction-type-gatherer
+    does: Sells them breakthroughs.
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#116:1055
+  - to: faction-type-hunter
+    does: Buys their sightings.
+    layer: planned
+    source: figma:D0I4I9BYyhU8bwVsZn8SYR#141:918
 - id: faction-institute-of-the-shore
   name: Institute of the Shore
   kind: faction
@@ -932,9 +1064,12 @@ entries:
   kind: faction-type
   layer: canon
   domain: Jade
-  summary: A Jade faction type (order), with 3 founding factions.
+  summary: 'A Jade faction type (order), with 3 founding factions. Its trades, as designed in 2025 and not in the game yet:
+    Preservationists have Contractors pierce the Jade chains that would end in a cataclysm.'
   sources:
   - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Canon/faction-work.yaml
+  - Docs/LoopAtlas/flows/how-players-get-do-learn.yaml
   refs:
   - domains
 - id: faction-keepers-of-the-bloom
@@ -1044,9 +1179,12 @@ entries:
   kind: faction-type
   layer: canon
   domain: Jade
-  summary: A Jade faction type (order), with 3 founding factions.
+  summary: 'A Jade faction type (order), with 3 founding factions. Its trades, as designed in 2025 and not in the game yet:
+    Priests buy artifacts from Hunters and have Contractors build their churches.'
   sources:
   - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Canon/faction-work.yaml
+  - Docs/LoopAtlas/flows/how-players-get-do-learn.yaml
   refs:
   - domains
 - id: faction-choir-of-the-deep

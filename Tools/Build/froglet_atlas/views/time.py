@@ -158,7 +158,7 @@ def build(ctx):
         if fl:
             r["code"] = [("f:" if live[fi] else "f:") + (dirs[fdir[fi]] + "/" if dirs[fdir[fi]] else "") + names[fi]
                          for fi, _ in fl]
-        if n:
+        if n and n in prs:  # only a PR the cache knows has a record (people view); others would dangle
             r["prs"] = [f"pr:{n}"]
         v.add("commit:" + sha, "commit", C["s"][i][:90] or sha, dkey, d=C["s"][i], f=facts, t=[d.isoformat()[:19]] * 2,
               who=[H.person_id(who)], st=mode, m={"hours": C["h"][i], "lines": C["adds"][i] + C["dels"][i]},

@@ -195,7 +195,10 @@ def check_faction_work(c: dict, repo: Path = fa.REPO) -> list[dict]:
     traded = [t for t in types.values() if t.get("trades")]
     for t in traded:
         lt = lore_types.get(t["now"])
-        if lt and not any(o in (lt.get("summary") or "") for o in types if o != t["now"]):
+        # a type's trades are in lore when it lists them (`trades_with` / `preys_on`, finding:faction-trades) or its
+        # summary names another type
+        listed = (lt or {}).get("trades_with") or (lt or {}).get("preys_on")
+        if lt and not listed and not any(o in (lt.get("summary") or "") for o in types if o != t["now"]):
             obs.append({"check": "faction-work", "target": "lore:factions",
                         "text": f"{t['now']}: lore names none of its designed trades ({'; '.join(t['trades'])})"})
     return obs
