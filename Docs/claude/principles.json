@@ -362,7 +362,7 @@
    "rule": "A seat's special view (the Pistol's side view) is the real game drawn by the real renderer with real meshes and materials, never a stylised stand-in.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 8480
+    "line": 8502
    },
    "kind": "quote",
    "area": "camera",
@@ -394,7 +394,7 @@
    "rule": "A scope is a picture-in-picture, never a zoom of the whole gameplay camera.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 7149
+    "line": 7171
    },
    "kind": "decision",
    "area": "camera",
@@ -538,7 +538,7 @@
    "rule": "A dying limb condenses into a cytoplasm shard on its own fade clock (one limb in five; the rest evaporate), so nothing pops and no shard is ever removed to make room.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12258
+    "line": 12279
    },
    "kind": "quote",
    "area": "ecology",
@@ -634,7 +634,7 @@
    "rule": "Every creature is scaled to the one crystal size keeping its designed heart:body proportion; body-measured lengths (spacing, reach, bite) scale with it, speeds stay in world units.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12390
+    "line": 12411
    },
    "kind": "quote",
    "area": "ecology",
@@ -650,7 +650,7 @@
    "rule": "A Mass creature has size: its body holds the Mass heart's full segment swing clear of every shield, so the crystal's columns never clip the body.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12514
+    "line": 12535
    },
    "kind": "quote",
    "area": "ecology",
@@ -666,7 +666,7 @@
    "rule": "A Space creature is scaled whole beyond its Mass sibling (by the lattice's own Space:Mass reach) and eroded thinner where it is thickest, so Space takes room: more spread, more reach, a spindlier body.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12566
+    "line": 12587
    },
    "kind": "quote",
    "area": "ecology",
@@ -682,7 +682,7 @@
    "rule": "An elemental form reshapes only a creature's own body skins; the heart crystal is never stretched, eroded or scaled with the body.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12587
+    "line": 12608
    },
    "kind": "quote",
    "area": "ecology",
@@ -698,7 +698,7 @@
    "rule": "Mass is the armoured element (its shield carries its volume, hearts seated clear), Charge makes every prism of its lifeform a danger prism, and no element has chunky prisms.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12643
+    "line": 12664
    },
    "kind": "quote",
    "area": "ecology",
@@ -714,7 +714,7 @@
    "rule": "Space always out-spans Mass with significantly less volume (spindlier, thinner at its thickest), and Mass's shielding is what adds volume; a Mass form never out-spans its Space sibling.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12650
+    "line": 12671
    },
    "kind": "quote",
    "area": "ecology",
@@ -730,7 +730,7 @@
    "rule": "A vessel's own construction (the Serpent's wall) is never also a plant: the Wall flora is retired so the wall reads as the vessel's, not as ecology.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12696
+    "line": 12717
    },
    "kind": "quote",
    "area": "ecology",
@@ -746,7 +746,7 @@
    "rule": "Every lifeform, the data-driven ones (swarms, builder colonies, substrates) included, expresses all four elements by the one fleet law (heart, armour, danger, span), complete and consistent.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12849
+    "line": 12870
    },
    "kind": "quote",
    "area": "ecology",
@@ -794,7 +794,7 @@
    "rule": "A pollinator is a third fauna role beside herbivore and predator: it produces (hastens plants, builds comb), takes a productive flora's slot and budget, and is prey like every non-predator.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12913
+    "line": 12934
    },
    "kind": "quote",
    "area": "ecology",
@@ -826,7 +826,7 @@
    "rule": "Pollination is mutualism across all three domains: a bee hastens plants of any domain and builds its comb from all three; it is not a team fight.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12966
+    "line": 12987
    },
    "kind": "quote",
    "area": "ecology",
@@ -842,7 +842,7 @@
    "rule": "A creature is a celestial Etherion lifeform, never an Earth animal: a wireframe spindle body Space can thin, health prisms round it, a long skinny danger prism as its stinger, an Etherion heart that leads, and no sense of up.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12980
+    "line": 13001
    },
    "kind": "quote",
    "area": "ecology",
@@ -858,7 +858,7 @@
    "rule": "A creature's danger prism (stinger, tooth, spine) is an ordinary prism: it thins on Space with the rest and stays in the skeleton like every other body prism; no special case.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 13011
+    "line": 13032
    },
    "kind": "quote",
    "area": "ecology",
@@ -906,7 +906,7 @@
    "rule": "Every creature in a cell wears the cell's one fauna colour; taming or leashing never recolours it, because a squad is a leash, not a team.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 11831
+    "line": 11852
    },
    "kind": "LOCKED",
    "area": "ecology",
@@ -1306,7 +1306,7 @@
    "rule": "Every elemental crystal is one size (the Ark converter's) and grants exactly one petal; the omni crystal is one size too.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12321
+    "line": 12342
    },
    "kind": "quote",
    "area": "economy",
@@ -1962,7 +1962,7 @@
    "rule": "Controls for a 2D seat are designed for touch first, then gamepad, then mouse and keyboard.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 6673
+    "line": 6695
    },
    "kind": "decision",
    "area": "other",
@@ -2570,7 +2570,7 @@
    "rule": "A gunner seat is two buttons under the right thumb with aim on the left, and no vessel gets a UI-breaking text row unique to itself.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 7083
+    "line": 7105
    },
    "kind": "quote",
    "area": "ui",
@@ -2954,7 +2954,7 @@
    "rule": "Element marks everywhere in the menus (control panels, cards) use the Codex's element shapes, never the HUD petal sprite.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 3266
+    "line": 3288
    },
    "kind": "quote",
    "area": "ui",
@@ -3274,7 +3274,7 @@
    "rule": "Every crew vessel shares one notion: a seat on the hull (ICrewSeat), one card naming both, the shared seat rules, the shared two-view layout and seat camera, and the Vessel Changer as the way in.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 8445
+    "line": 8467
    },
    "kind": "quote",
    "area": "vessel",
@@ -3642,7 +3642,7 @@
    "rule": "A destroyed stretch of the Goby's trail is a real gap the Pistol must clear; a fall never hits phantom prisms and never leaves the best path uncrossable: it restores the gap it touched and sets the Pistol down beyond it.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 4645
+    "line": 4667
    },
    "kind": "quote",
    "area": "vessel",
@@ -3898,7 +3898,7 @@
    "rule": "A blast's reach is shown by lighting what it will destroy in the world, never by a ring; projectiles carry enough fidelity not to feel cheap.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 7104
+    "line": 7126
    },
    "kind": "quote",
    "area": "world-look",
@@ -4042,7 +4042,7 @@
    "rule": "Shield feedback is Lime, grow and restore are a lit domain colour (never cyan, which is Jade), and the juice plays on landing, not while it happens.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 4580
+    "line": 4602
    },
    "kind": "quote",
    "area": "world-look",

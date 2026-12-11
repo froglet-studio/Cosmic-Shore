@@ -43,7 +43,7 @@ namespace CosmicShore.Gameplay
     /// a kaiju), and <see cref="Predated"/> is sealed off — the segments are the
     /// killable surface.
     /// </summary>
-    public class WormFauna : Fauna, ISpeciesDataOverride
+    public class WormFauna : Fauna, ISpeciesDataOverride, IGiantBody
     {
         const string PLAYER_NAME = "WormColony";
         const string MouthName = "Mouth";
@@ -156,6 +156,56 @@ namespace CosmicShore.Gameplay
 
         /// <summary>Current chain length (the boss's visible health-and-history bar).</summary>
         public int SegmentCount => segments.Count;
+
+        // --- IGiantBody: the colony hunted as ONE body (the Stoat's Charge-5 latch, R_VesselActions/STOAT_LATCH.md) --------
+
+        static readonly GiantBite.Nearest s_bite = new();
+        static readonly List<WormSegmentFauna> s_bitten = new(4);
+
+        bool IGiantBody.IsGiant => segments.Count > 0;
+        Vector3 IGiantBody.BodyCentre
+        {
+            get
+            {
+                var sum = Vector3.zero;
+                int n = 0;
+                for (int i = 0; i < segments.Count; i++)
+                    if (segments[i]) { sum += segments[i].transform.position; n++; }
+                return n > 0 ? sum / n : transform.position;
+            }
+        }
+        float IGiantBody.BodyRadius
+        {
+            get
+            {
+                var centre = ((IGiantBody)this).BodyCentre;
+                float far = 0f;
+                for (int i = 0; i < segments.Count; i++)
+                    if (segments[i]) far = Mathf.Max(far, (segments[i].transform.position - centre).sqrMagnitude);
+                float girth = segments.Count > 0 && segments[0] ? segments[0].PossessionBodyRadius : 0f;
+                return Mathf.Sqrt(far) + girth;
+            }
+        }
+        int IGiantBody.LiveMembers => segments.Count;
+        bool IGiantBody.MembersAreSegments => true;
+
+        /// <summary>The <paramref name="count"/> segments nearest <paramref name="at"/> die by the sealed predation death;
+        /// the colony then splits or regrows by its own rules (<see cref="HandleSegmentDeath"/>). The targets are picked
+        /// before the first dies, because each death edits the chain.</summary>
+        int IGiantBody.Bite(Vector3 at, int count, string killer, Transform mouth)
+        {
+            if (count <= 0 || !IsSimAuthority) return 0;
+            s_bite.Reset(count);
+            for (int i = 0; i < segments.Count; i++)
+                if (segments[i] && !segments[i].IsDying) s_bite.Offer(i, (segments[i].transform.position - at).sqrMagnitude);
+            s_bitten.Clear();
+            for (int q = 0; q < s_bite.Count; q++) s_bitten.Add(segments[s_bite[q]]);
+            int killed = 0;
+            for (int q = 0; q < s_bitten.Count; q++)
+                if (s_bitten[q] && s_bitten[q].Predated(killer, mouth)) killed++;
+            s_bitten.Clear();
+            return killed;
+        }
 
         /// <summary>
         /// Squared distance from <paramref name="from"/> to the nearest point of this

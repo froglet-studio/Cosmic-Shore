@@ -37,7 +37,8 @@ namespace CosmicShore.Gameplay
     /// server credits its own directly; a client forwards the index and the server re-validates
     /// it against its own copy of the count, so a pilot can neither skip a gate nor be paid
     /// twice for one. A hull with a second threading body (<see cref="IRingThreadProbe"/>: the
-    /// Thresher's ball) threads its gate with either, tested the same way, one credit a frame.</para>
+    /// Thresher's ball) threads its gate with either, tested the same way, one credit a frame; so does every body
+    /// of an <see cref="IRingThreadProbeSet"/> (the Orca's flown missiles, one a gunner seat).</para>
     ///
     /// <para>A subclass supplies two things and inherits the rest: the mode's NAME (for logs)
     /// and its COURSE SOURCE (<see cref="CreateCourseSource"/>) - the one definition of the
@@ -605,7 +606,14 @@ namespace CosmicShore.Gameplay
         /// body reads it to know where to go: the Wrasse's kite navigator flies through it, for the local pilot and for an
         /// AI crew alike (KiteNavigator).
         /// </summary>
-        public static bool TryGetNextRing(IVessel vessel, out RaceGateRing ring)
+        public static bool TryGetNextRing(IVessel vessel, out RaceGateRing ring) => TryGetNextRing(vessel, null, out ring);
+
+        /// <summary>
+        /// <see cref="TryGetNextRing(IVessel, out RaceGateRing)"/>, reading <paramref name="passed"/> as already threaded
+        /// when it is still the one offered: a body that has just flown through it asks before the credit lands (a
+        /// client's threading reaches the server a round trip later). The Jewel Wasp's ring hop chains on it.
+        /// </summary>
+        public static bool TryGetNextRing(IVessel vessel, RaceGateRing passed, out RaceGateRing ring)
         {
             ring = null;
             var race = _current;
@@ -619,6 +627,11 @@ namespace CosmicShore.Gameplay
                          : p.RoundStats != null ? p.RoundStats.SwitchesThreaded : -1;
                 if (next < 0 || next >= race.RaceLength) return false;
                 ring = race._rings[race.RingIndexFor(next)];
+                if (passed && ring == passed)
+                {
+                    if (next + 1 >= race.RaceLength) { ring = null; return false; }
+                    ring = race._rings[race.RingIndexFor(next + 1)];
+                }
                 return ring;
             }
             return false;
@@ -1058,6 +1071,10 @@ namespace CosmicShore.Gameplay
         /// </summary>
         protected virtual void OnServerTick() { }
 
+        /// <summary>The most gates one frame's segment may thread. Two consecutive gates in one frame already needs a
+        /// very long frame at full speed; the cap only bounds the loop.</summary>
+        const int MaxGatesPerFrame = 4;
+
         static readonly Unity.Profiling.ProfilerMarker s_pmUpdate = new("Race.GateRace.Update");
         void Update()
         {
@@ -1095,7 +1112,7 @@ namespace CosmicShore.Gameplay
             LightLocalNextGate();
             TickRaceToasts();
 
-            float maxStep = maxPlausibleSpeed * Time.deltaTime * 2f + 5f;
+            float maxStep = RingStepGuard.MaxStep(maxPlausibleSpeed);
             float maxStepSqr = maxStep * maxStep;
 
             var players = gameData.Players;
@@ -1127,7 +1144,7 @@ namespace CosmicShore.Gameplay
 
                 Vector3 cur = t.position;
                 // Sampled every frame, ahead of every skip below, so the probe's next segment is one frame long.
-                bool probeFlew = run.Probe.Advance(vessel, maxStepSqr, out var probePrev, out var probeCur);
+                int probesFlew = run.Probe.Advance(vessel, maxStepSqr);
                 if (!run.HasLastPosition)
                 {
                     run.LastPosition = cur;
@@ -1157,22 +1174,36 @@ namespace CosmicShore.Gameplay
                     continue;
                 }
 
-                // A respawn, an eject or a frame-rate hitch is not a gate.
+                // A respawn or an eject is not a gate (the guard spans the last two frames: RingStepGuard).
                 if ((cur - prev).sqrMagnitude > maxStepSqr) continue;
 
-                int index = run.Optimistic;
-                if (index < 0 || index >= RaceLength) continue;   // finished the course
-
-                int ringNo = RingIndexFor(index);
-                if (!_rings[ringNo]) continue;
+                // EVERY gate the frame's segment threads, in order, not only the first. A long frame at full
+                // speed (a low frame rate, a boosting Manta) can carry a hull through the next gate AND the one
+                // after it; the next frame's segment starts past both, so a second gate left for it was never
+                // credited and the pilot was stuck short of a ring already flown (Garrett, 2026-12-09). The
+                // reports go in order, so the server's one-equality validation accepts each in turn. A gate
+                // that stands where the last one did (one hoop drawn for two) is left to the next crossing.
                 bool hullThreads = HullThreadsWhileProbeLive || !run.Probe.Live;
-                if (!(hullThreads && ThreadsGate(ringNo, prev, cur)) && !(probeFlew && ThreadsGate(ringNo, probePrev, probeCur))) continue;
+                int lastRing = -1;
+                for (int credited = 0; credited < MaxGatesPerFrame; credited++)
+                {
+                    int index = run.Optimistic;
+                    if (index < 0 || index >= RaceLength) break;   // finished the course
 
-                run.Optimistic = index + 1;
-                run.LastReportTime = Time.time;
+                    int ringNo = RingIndexFor(index);
+                    if (!_rings[ringNo] || ringNo == lastRing) break;
+                    if (lastRing >= 0 && (_rings[ringNo].transform.position - _rings[lastRing].transform.position).sqrMagnitude < 1f) break;
+                    if (!(hullThreads && ThreadsGate(ringNo, prev, cur))
+                        && !(probesFlew > 0 && run.Probe.AnyCrossed((race: this, ringNo), static (s, a, b) => s.race.ThreadsGate(s.ringNo, a, b))))
+                        break;
 
-                if (IsServer) SwitchThreadScoring.Credit(stats, index);
-                else if (p is Player netPlayer) netPlayer.ReportSwitchThreaded_ServerRpc(index);
+                    lastRing = ringNo;
+                    run.Optimistic = index + 1;
+                    run.LastReportTime = Time.time;
+
+                    if (IsServer) SwitchThreadScoring.Credit(stats, index);
+                    else if (p is Player netPlayer) netPlayer.ReportSwitchThreaded_ServerRpc(index);
+                }
             }
 
             PruneDepartedPilots(players);

@@ -40,7 +40,7 @@ from ai_nose_lead import NoseLead, effective_gain, judge_and_want   # the AI nos
 import regatta_line_sim as L
 import course_port as CP
 
-CRUISE, TURN = 48.0, 48.0                       # Stoat.prefab DefaultThrottleScaler (60 until 2026-12-05, 20% slower), Pitch/Yaw
+CRUISE, TURN = 42.0, 48.0                       # Stoat.prefab DefaultThrottleScaler (60 until 2026-12-05, 48 until 2026-12-10), Pitch/Yaw
 COMMIT, LEAD, THROUGH = 160.0, 180.0, 120.0     # MinigameSlingshot.unity aiCommitDistance, aiApproachLead, aiThroughDistance
 LEAD_SHARE, LEAD_INSIDE_SHARE = 0.4, 0.8        # GateRaceController.ApproachLeadShareOfLeg, the approach-point cap
 LAPS = 2                                        # EndConditionOverridesSO.slingshotGateTarget 16 = 2 x 8
@@ -52,7 +52,7 @@ BOOST_MIN, BOOST_MAX, BOOST_SECONDS, MISS_SHARE = 0.25, 0.9, 1.5, 0.35
 SWEET, SWEET_HALF, SWEET_FALL = 90.0, 30.0, 40.0
 # the aimed exit (2026-11-03): a release after about a second of orbit launches the ENTRY heading turned 30-45 deg
 EXIT_MIN, EXIT_MAX, EXIT_T, EXIT_HALF, EXIT_FALL = 30.0, 45.0, 1.1, 0.3, 0.4
-CATCH_WARP_SHARE = 1.15
+CATCH_WARP_SHARE = 0.8    # 1.15 until 2026-12-10 (Yash: slower, more controlled)
 # The trampoline (Yash, 2026-11-04: "remove the whole orbit ... just keep white hole, make it so that vessels can bounce off
 # with extra boost, it will be a 3D trampoline"): a soft shell round a lone white hole, laid AHEAD and line x R to the side
 # away from the bounce; inside it a spring pushes the hull out along the shell's normal (StoatSlingMath.TrampolineStep).
@@ -750,7 +750,7 @@ def self_test():
     bad = []
     # the geometry: the circle stays clear of the repulsor, a press catches a straight pass at every squeeze
     if abs(orbit_radius(1.0) - 55.0) > 1e-6 or abs(orbit_radius(0.0) - 72.0) > 1e-6: bad.append(f"radius {orbit_radius(1.0)}, {orbit_radius(0.0)}")
-    if abs(WARP_TOP - 2.725) > 1e-6: bad.append(f"warp top {WARP_TOP}")
+    if abs(WARP_TOP - 2.2) > 1e-6: bad.append(f"warp top {WARP_TOP}")
     if abs(sweet_spot(90) - 1) > 1e-9 or sweet_spot(0) > 1e-9 or sweet_spot(180) > 1e-9: bad.append("sweet spot")
     # the course port against SLINGSHOT.md section 2's harness numbers: eight gates, the mouths, a lap near 3700 u
     for i, mouth in zip((1, 2, 3, 4), (48, 40, 32, 26)):

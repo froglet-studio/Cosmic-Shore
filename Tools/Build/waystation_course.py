@@ -18,6 +18,10 @@ What it proves, per intensity, over the whole sweep:
            depending on whether a pilot found a crystal.
   worth    every fold gap is LONGER than the cluster it leaves, so folding always beats flying.
   gap      no two consecutive clusters interpenetrate.
+  cross    every gap CROSSES the cell: the exit gate is at least CROSS_MIN from the next cluster's centre, so the
+           whole gap is one long Drop (Garrett, 2026-12-09: "send players across the cell to different clumps of rings").
+  apart    no ring of one cluster comes within APART_MIN of a ring of ANY other cluster, so each crossing lands on a
+           clump of its own, not back on one the race has flown.
   square   the exit gate FACES SQUARE to the next cluster (within 0.5 deg), so a pilot who threads it
            has the next cluster under the belly and the Tiger Moth's Drop falls straight at it
            (Garrett, 2026-10-29: "keep your flow by dropping to the next cluster").
@@ -131,6 +135,9 @@ def read_tables():
     """Read ForIntensity's own arrays out of the shipped C#, so the model cannot describe a
     course the game does not lay."""
     src = CS_COURSE.read_text(encoding="utf-8")
+    # ForIntensity's own body: WithDropTowers (the Lantern Towers course) states some of the same fields.
+    src = src[src.index("public static WaystationCourseSettings ForIntensity("):]
+    src = src[:src.index("return new WaystationCourseSettings")] + src[src.index("return new WaystationCourseSettings"):src.index("};") + 2]
     out = {}
     for field in ("RingsPerCluster", "RingRadius", "CoilRadius", "CoilStepDegrees", "CoilPitch",
                   "MinHop", "MaxHop", "ExitTwistDegrees"):
@@ -142,6 +149,10 @@ def read_tables():
         m = re.search(rf"{field}\s*=\s*([0-9.]+)f", src)
         assert m, f"{field} scalar not found in {CS_COURSE.name}"
         out[field] = float(m.group(1))
+    for field in ("CrossCandidates", "TowerGaps"):
+        m = re.search(rf"\b{field}\s*=\s*([0-9]+),", src)
+        assert m, f"{field} integer not found in {CS_COURSE.name}"
+        out[field] = int(m.group(1))
     return out
 
 
@@ -177,6 +188,8 @@ NUCLEUS, COURSE_OUTER = 392.0, 1080.0
 INNER = 478.0
 PAD = 20.0
 CORNER_MARGIN = 1.20
+CROSS_MIN = 1000.0     # u: a gap shorter than this is not a crossing of the 2,160 u cell
+APART_MIN = 140.0      # u: ring to ring between any two clusters (two and a half I1 mouths)
 
 
 # ---------------------------------------------------------------- the mirror
@@ -194,6 +207,7 @@ def generate(seed, intensity, ring_target, T, inner=INNER, outer=COURSE_OUTER,
     twist = T["ExitTwistDegrees"][i]
     lead, apprch = T["ExitLead"], T["ExitApproachDegrees"]
     wander, frac = T["WanderDegrees"], T["CentreSphereOuterFraction"]
+    candidates = T.get("CrossCandidates", 1)
 
     centre_radius = max(min(inner, outer), min(outer, outer * frac))
     clusters = max(1, math.ceil(max(1, ring_target) / per))
@@ -205,25 +219,33 @@ def generate(seed, intensity, ring_target, T, inner=INNER, outer=COURSE_OUTER,
     tangent = deflect(rng, perp(pole), 180.0)
     coil_axis = mul(pole, -1)
 
+    laid = []
     for c in range(clusters):
         has_next = c + 1 < clusters
         if has_next:
             radial = safe(centre, pole)
-            tangent = deflect(rng, tangent, wander)
-            hop = None
             if clamp_instead_of_geodesic:
                 # NEGATIVE CONTROL: the deflect-and-clamp walk this design replaced.
+                tangent = deflect(rng, tangent, wander)
                 hop = rng.range(hlo, hhi)
                 cand = add(centre, mul(tangent, hop))
                 r = mag(cand)
                 nxt = mul(cand, max(inner, min(outer, r)) / r) if r > 1e-3 else centre
             else:
-                tangent = safe(sub(tangent, mul(radial, dot(tangent, radial))), perp(radial))
-                hop = rng.range(hlo, hhi)
-                sweep = 2.0 * math.asin(min(1.0, hop / (2.0 * centre_radius)))
-                axis = safe(cross(radial, tangent), perp(radial))
-                nxt = rotate_about(centre, axis, sweep)
-                tangent = safe(rotate_about(tangent, axis, sweep), tangent)
+                # CrossCandidates hops are drawn; the one landing farthest from every cluster already laid is taken
+                # (2026-12-09, "send players across the cell to different clumps of rings"). First draw wins a tie.
+                heading, best, nxt = tangent, -math.inf, centre
+                for _ in range(max(1, candidates)):
+                    t = deflect(rng, heading, wander)
+                    t = safe(sub(t, mul(radial, dot(t, radial))), perp(radial))
+                    hop = rng.range(hlo, hhi)
+                    sweep = 2.0 * math.asin(min(1.0, hop / (2.0 * centre_radius)))
+                    axis = safe(cross(radial, t), perp(radial))
+                    cand = rotate_about(centre, axis, sweep)
+                    score = min((mag(sub(cand, q)) for q in laid), default=math.inf)
+                    if score > best:
+                        best, nxt = score, cand
+                        tangent = safe(rotate_about(t, axis, sweep), t)
         else:
             nxt = add(centre, mul(coil_axis, hlo))
 
@@ -286,6 +308,7 @@ def generate(seed, intensity, ring_target, T, inner=INNER, outer=COURSE_OUTER,
 
         clust.append(pts)
         centres.append(centre)
+        laid.append(centre)
         if has_next:
             folds.append(mag(sub(nxt, pts[-1])))
             coil_axis = safe(sub(nxt, centre), coil_axis)
@@ -306,7 +329,7 @@ def measure(intensity, T, seeds, target, **kw):
     i = intensity - 1
     rad, twist = T["RingRadius"][i], T["ExitTwistDegrees"][i]
     m = dict(corner=float("inf"), lo=1e9, hi=0.0, extent=0.0,
-             fold_lo=1e9, fold_hi=0.0, gap=1e9, square=0.0, twist=0.0, rings=0)
+             fold_lo=1e9, fold_hi=0.0, gap=1e9, apart=1e9, square=0.0, twist=0.0, rings=0)
     for s in range(1, seeds + 1):
         gates, clust, centres, folds, per = generate(s, intensity, target, T, **kw)
         m["rings"] = len(gates)
@@ -334,6 +357,9 @@ def measure(intensity, T, seeds, target, **kw):
                 square = safe(sub(approach, mul(drop, dot(approach, drop))), approach)
                 m["twist"] = max(m["twist"], angle(gate[1], square))
             m["gap"] = min(m["gap"], min(mag(sub(a, b)) for a in clust[c] for b in clust[c + 1]))
+        for a in range(len(clust)):
+            for b in range(a + 1, len(clust)):
+                m["apart"] = min(m["apart"], min(mag(sub(p, q)) for p in clust[a] for q in clust[b]))
     m["mouth_span"] = 2 * rad
     m["twist_authored"] = twist
     return m
@@ -346,6 +372,8 @@ def verdicts(m, hull_r, fold_reach):
         "fold": m["fold_hi"] < fold_reach,
         "worth": m["fold_lo"] > m["extent"],
         "gap": m["gap"] > m["mouth_span"],
+        "cross": m["fold_lo"] >= CROSS_MIN,
+        "apart": m["apart"] >= APART_MIN,
         "square": m["square"] <= 0.5,
         "twist": m["twist"] <= m["twist_authored"] + 0.5,
     }
@@ -380,6 +408,10 @@ def run(seeds, target, quiet=False, **kw):
               f"{m['extent']:.0f}       {'OK' if v['worth'] else 'FAIL'}")
         print(f"    gap     min {m['gap']:7.1f} vs two mouths {m['mouth_span']:.0f}"
               f"                  {'OK' if v['gap'] else 'FAIL'}")
+        print(f"    cross   shortest gap {m['fold_lo']:7.1f} vs a crossing {CROSS_MIN:.0f}"
+              f"            {'OK' if v['cross'] else 'FAIL'}")
+        print(f"    apart   min {m['apart']:7.1f} ring to ring, any two clusters, vs {APART_MIN:.0f}"
+              f"   {'OK' if v['apart'] else 'FAIL'}")
         print(f"    square  max {m['square']:7.2f} deg off square to the next cluster"
               f"        {'OK' if v['square'] else 'FAIL'}")
         print(f"    twist   max {m['twist']:7.1f} vs authored {m['twist_authored']:.0f}"
@@ -407,20 +439,26 @@ def self_test(seeds, target):
         ("a positional clamp instead of a geodesic hop",
          dict(clamp_instead_of_geodesic=True), None, ("mouth", "worth")),
         ("a positional clamp on the exit gate, in a shell tight enough for it to engage",
-         dict(clamp_exit_gate=True), (650.0, 880.0), ("corner",)),
+         dict(clamp_exit_gate=True), (700.0, 800.0), ("corner",)),   # 650..880 until the crossings of 2026-12-09
         ("a coil ring as the aiming device instead of an exit gate",
          dict(coil_ring_aims=True), None, ("square",)),
         ("the Fold-era exit gate, facing the next cluster instead of square to it",
          dict(exit_faces_next=True), None, ("square",)),
+        ("the Drop Tower course's hops (700..1150 u), which the towers filled with short hops",
+         dict(tables=dict(MinHop=[700.0, 760.0, 820.0, 880.0], MaxHop=[950.0, 1000.0, 1080.0, 1150.0])), None,
+         ("cross",)),
+        ("one hop drawn a gap (the old walk), so a crossing can land back on a cluster already flown",
+         dict(tables=dict(CrossCandidates=1)), None, ("apart",)),
     )
     for label, kw, bounds, expect in controls:
         print(f"self-test: {label}")
         gen_kw = dict(kw)
+        TV = dict(T, **gen_kw.pop("tables", {}))
         if bounds:
             gen_kw["inner"], gen_kw["outer"] = bounds
         fired = set()
         for i in (1, 2, 3, 4):
-            m = measure(i, T, seeds, target, **gen_kw)
+            m = measure(i, TV, seeds, target, **gen_kw)
             for name, good in verdicts(m, hull_r, fold_reach).items():
                 if not good:
                     fired.add(name)
@@ -531,7 +569,7 @@ def main():
     ap.add_argument("--compile", action="store_true",
                     help="build and RUN the shipped C# and compare it gate for gate")
     ap.add_argument("--seeds", type=int, default=200)
-    ap.add_argument("--target", type=int, default=24, help="the authored ring target")
+    ap.add_argument("--target", type=int, default=24, help="the authored ring target (24 lays 6-8 clusters, more than the shipped 5, so the crossings are tested harder)")
     a = ap.parse_args()
     if a.self_test:
         return 0 if self_test(min(a.seeds, 60), a.target) else 1

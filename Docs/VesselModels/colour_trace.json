@@ -4,10 +4,10 @@
  "tool": "Tools/Build/colour_trace.py",
  "rule": "Every colour that reaches a pixel comes from the worn colour set. Photic holds the baked values; every other set computes its own from its pigments (colour_trace.py repaint). A colour is inert, a UI theme token, fixed (pure white, pure black), traced (an id below), or untraced (listed below: the work left).",
  "counts": {
-  "fixed": 2808,
-  "inert": 30062,
+  "fixed": 2799,
+  "inert": 30317,
   "token": 3676,
-  "traced": 2238,
+  "traced": 2332,
   "untraced": 17
  },
  "inert": {
@@ -18,10 +18,10 @@
   "debug": 91,
   "field-reviewed": 9,
   "fog-off": 99,
-  "gradient-key-unused": 78,
+  "gradient-key-unused": 48,
   "kit-legacy-field": 84,
   "kit-selectable": 1285,
-  "material-stale": 961,
+  "material-stale": 1245,
   "material-unused-prop": 21,
   "material-vector": 456,
   "post-identity": 8,
@@ -31,7 +31,7 @@
   "scene-not-in-build": 448,
   "script-missing": 19,
   "selectable-no-tint": 415,
-  "shader-default": 285,
+  "shader-default": 286,
   "shader-node-dead": 31,
   "shader-not-drawn": 19,
   "stale-field": 17,
@@ -3217,7 +3217,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 30,
+   "uses": 78,
    "where": [
     "Assets/_Graphics/Materials/AssemblySpindleMaterial.mat Material(Shader Graphs/SpindleGraph)",
     "Assets/_Graphics/Materials/Fauna/AmmonChargeSpindle.mat Material(Shader Graphs/SpindleGraph)",
@@ -3961,20 +3961,6 @@
    ],
    "palette": "JadeColors.SkimmerColor",
    "palette_scale": 1.002358
-  },
-  "world:0EC1B6": {
-   "role": "world",
-   "photic": [
-    0.055,
-    0.755,
-    0.712,
-    1.0
-   ],
-   "family": "jade",
-   "uses": 1,
-   "where": [
-    "Assets/_Graphics/Materials/SwordfishSwordTracerMaterial.mat Material(Custom/ViewAngleBasedColorBlendHDR)"
-   ]
   },
   "world:0F157B": {
    "role": "world",
@@ -5249,7 +5235,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 29,
+   "uses": 77,
    "where": [
     "Assets/_Graphics/Materials/AssemblySpindleMaterial.mat Material(Shader Graphs/SpindleGraph)",
     "Assets/_Graphics/Materials/Fauna/AmmonChargeSpindle.mat Material(Shader Graphs/SpindleGraph)",
@@ -5947,20 +5933,6 @@
    "where": [
     "Assets/Resources/Voyages/Voyage.asset VoyageToyDefinitionSO",
     "Assets/_Scripts/ScriptableObjects/Voyages/VoyageToyDefinitionSO.cs code"
-   ]
-  },
-  "world:99FFF7": {
-   "role": "world",
-   "photic": [
-    0.6,
-    1.0,
-    0.97,
-    1.0
-   ],
-   "family": "jade",
-   "uses": 1,
-   "where": [
-    "Assets/_Graphics/Materials/SwordfishSwordTracerMaterial.mat Material(Custom/ViewAngleBasedColorBlendHDR)"
    ]
   },
   "world:9DFF2E": {

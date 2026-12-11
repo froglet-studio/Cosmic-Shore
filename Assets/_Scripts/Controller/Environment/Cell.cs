@@ -155,18 +155,21 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// The Charge standard's wildlife (Garrett, 2026-12-09; <see cref="ChargeWildlifeSO"/>): in a Charge arcade
-        /// game it lists, the arena's species give way to the standard mix (or are followed by it, in a game whose
+        /// The Charge standard's wildlife (Garrett, 2026-12-09; <see cref="ChargeWildlifeSO"/>), and the Mass-Space
+        /// standard's (<see cref="MassSpaceWildlifeSO"/>): in an arcade game either lists, the arena's species give way to the standard mix (or are followed by it, in a game whose
         /// arena creatures are a mechanic). Same gate as the ladder's (an arcade match with a mode controller, not an
         /// arena card) and the same synced input (the game mode), so every peer builds one roster.
         /// </summary>
         IReadOnlyList<FaunaConfigurationSO> ChargeWildlifeRoster(IReadOnlyList<FaunaConfigurationSO> arena)
         {
             if (gameData == null || gameData.IsArenaMatch) return arena;
-            var wildlife = ChargeWildlifeSO.Load();
-            if (!wildlife || !wildlife.AppliesTo(gameData.GameMode)) return arena;
+            var mode = gameData.GameMode;
+            // The Mass-Space standard (MassSpaceWildlifeSO, Garrett 2026-12-09) works the same way; a game is in one.
+            WildlifeStandardSO wildlife = ChargeWildlifeSO.Load();
+            if (!wildlife || !wildlife.AppliesTo(mode)) wildlife = MassSpaceWildlifeSO.Load();
+            if (!wildlife || !wildlife.AppliesTo(mode)) return arena;
             if (!FindAnyObjectByType<MultiplayerMiniGameControllerBase>()) return arena;
-            return wildlife.RosterFor(gameData.GameMode, arena);
+            return wildlife.RosterFor(mode, arena);
         }
 
         /// <summary>The I4 rung's gate: an arcade match (a mode controller in the scene), not an arena card, at I4 or
