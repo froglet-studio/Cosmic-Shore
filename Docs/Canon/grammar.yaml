@@ -213,8 +213,8 @@ cells:
   ability: Yawstery
   verdict: ok
   reads: tempo
-  note: 'Since 2026-12-11 Time also sets the shared bomb fuse (moved from Charge); the Codex line wants: More Time raises your cruise and soaring speed and makes the shared bomb fuse run longer.'
-  seen: More Time raises your cruise speed and your soaring speed.
+  note: 'Since 2026-12-11 Time also sets the shared bomb fuse (moved from Charge, finding:tempo-leaks).'
+  seen: More Time raises your cruise and soaring speed and makes the shared bomb fuse run longer.
 - vessel: Manta
   element: Charge
   ability: Sting
@@ -338,8 +338,8 @@ cells:
   ability: Solid Fuel Pellets
   verdict: ok
   reads: tempo
-  note: 'Since 2026-12-11 Time also sets the sniper''s recovery (moved from Charge); the Codex line wants: More Time makes each pellet burn longer and shortens the sniper''s recovery between shots.'
-  seen: More Time makes each pellet burn longer, not faster.
+  note: 'Since 2026-12-11 Time also sets the sniper''s recovery (moved from Charge, finding:tempo-leaks).'
+  seen: More Time makes each pellet burn longer and shortens the sniper's recovery between shots.
 - vessel: Serpent
   element: Charge
   ability: Scope
@@ -471,12 +471,14 @@ cells:
   seen: More Time makes the warp stronger.
 - vessel: Stoat
   element: Charge
-  ability: Ripple
-  verdict: stale
-  reads: '-'
-  note: The Codex still describes Ripple; the ability map says Neck Bite (Yash, 2026-12-10). Judge again once the Codex
-    is refreshed.
-  seen: More Charge makes the ripple reach further.
+  ability: Neck Bite
+  verdict: mixed
+  reads: reach+tempo
+  note: 'Judged 2026-12-11 after the Codex refresh: Charge scales the bite''s reach (StoatLatchConfigSO.reach, x2) and the
+    swing''s hole-laying cadence (StoatSlingConfig.swingLayCooldown 0.3 -> 0.1 s): reach is Space''s verb and cadence Time''s.
+    The bite itself (a petal of every element, a creature''s heart) is the strike. Left for Yash, who built the kit 2026-12-10
+    (see the hole sys.element 0).'
+  seen: More Charge lets the bite reach further (x2 at Charge 10) and lets you lay holes faster in a swing.
 - vessel: Stoat
   element: Mass
   ability: Heavy Hole

@@ -868,7 +868,7 @@ function kidsOf(p) {
   sizeSiblings(out);
   p.form = formOf(p);
   // things named by month ('Oct 2026', '2026-10', 'Week 3') read in calendar order, never in packing order
-  if (p.form === 'pack' && !out.index) { const ord = calendarOrder(out); if (ord) { out.splice(0, out.length, ...ord); p.form = 'rows'; } }
+  if (p.form === 'pack' && !out.index && !wantsTimeline(p, out)) { const ord = calendarOrder(out); if (ord) { out.splice(0, out.length, ...ord); p.form = 'rows'; } }
   if (out.index && layoutIndex(out)) p.form = 'index';
   else if (wantsTimeline(p, out) && layoutTimeline(p, out)) p.form = 'timeline';
   else if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web', tree = p.form === 'tree', track = p.form === 'track', ladder = p.form === 'ladder', rows = p.form === 'rows'; p.form = 'pack'; layoutKids(out); if (rows && layoutRows(out)) p.form = 'rows'; else if (web && layoutWeb(out)) p.form = 'web'; else if (tree && layoutTree(out)) p.form = 'tree'; else if (track && layoutTrack(p, out)) p.form = 'track'; else if (ladder && layoutLadder(out)) p.form = 'ladder'; }
@@ -912,8 +912,10 @@ function circleOf(target) {
 }
 // the loop bar covers the bottom of the stage in the Loops view: a fitted circle sits above it, so the bottom step reads
 function botInset() { return S.view === 'loops' ? (S.W < 760 ? 40 : 58) : 0; }
-function fitR() { return Math.min(S.W, S.H - botInset()) * 0.44; }
-function fitY() { return (S.H - botInset()) / 2; }
+// on a phone the key sits over the top of the stage: a fitted circle starts below it, so the root's name stays readable
+function topInset() { return S.W < 640 && S.view !== 'loops' ? 46 : 0; }
+function fitR() { return Math.min(S.W, S.H - botInset() - topInset()) * 0.44; }
+function fitY() { return topInset() + (S.H - botInset() - topInset()) / 2; }
 function flyTo(p, select = true) {
   const c = circleOf(p); if (!c) return;
   if (select) setSel(p);
@@ -1737,7 +1739,8 @@ function drawKitFace(p, X, Y, R) {
 // a loop too small for its loops as circles lists them by name, in step order, with the step each happens in
 // a stepped loop lists its loops once they would draw smaller than 24 px (names cut to "Ark…"), names itself under 70 px
 function listy(p, R) {
-  if (p.vid !== 'loops' || p.kind !== 'node' || R > 160 || !stepped(p)) return false;
+  // the loop the map is fitted to always draws its loops, so a small screen can still pick one
+  if (p.vid !== 'loops' || p.kind !== 'node' || R > 160 || R >= fitR() * 0.9 || !stepped(p)) return false;
   if (R <= 70) return !p.leaf;  // as before: names itself, and its kids are never laid out
   if (!p.kids) kidsOf(p); if (p.leaf) return false; const ring = p.stepRing || [];
   return ring.length ? Math.max(...ring.map(k => k.r)) * R < 24 : R <= 70;
@@ -1746,7 +1749,7 @@ function drawListFace(p, X, Y, R) {
   const r = rec(p.vid, p.id); if (!r) return; const l = loopOf(p) || {};
   const dim = dimmed(p) ? 0.3 : 1, fs = Math.max(9, Math.min(13, R / 8.5)), lh = fs * 1.28, w = R * 1.5;
   const ring = p.stepRing || [], multi = new Set(ring.map(k => (loopOf(k) || {}).at)).size > 1;
-  const rows = [[(l.term || '').toUpperCase(), 't'], [r.n, 'h']].concat(ring.map(k => { const kl = loopOf(k) || {}; return [(multi && kl.at != null ? (kl.at + 1) + '  ' : '') + labelOf(k.vid, k.id), lyOf(rec(k.vid, k.id)) === 'prop' || lyOf(rec(k.vid, k.id)) === 'plan' ? 'p' : 'k']; }));
+  const rows = [[(l.term || '').toUpperCase(), 't'], [r.n, 'h']].concat(p.core ? [['around ' + labelOf(p.core.vid, p.core.id), 'm']] : [], ring.map(k => { const kl = loopOf(k) || {}; return [(multi && kl.at != null ? (kl.at + 1) + '  ' : '') + labelOf(k.vid, k.id), lyOf(rec(k.vid, k.id)) === 'prop' || lyOf(rec(k.vid, k.id)) === 'plan' ? 'p' : 'k']; }));
   const fit = Math.max(3, Math.floor(R * 1.55 / lh)); let shown = rows;
   if (rows.length > fit) { shown = rows.slice(0, fit - 1); shown.push(['+' + (rows.length - fit + 1) + ' more · zoom in', 'm']); }
   const y0 = Y - (shown.length - 1) * lh / 2;
