@@ -31163,3 +31163,7 @@ Branch `claude/atlas-dimmed-vessel-price`. Code only (no prefab or scene edit); 
 - [ ] Voyages > a job > a seat's hull > Vessels: each dimmed card shows "<price> crystals" in its top-left corner, right of the lock, not over it.
 - [ ] Focus a dimmed card: under "Not in your hangar yet." reads "<price> crystals  ·  you have <n>" (n = the Hangar's crystal pill); the call reads "SEE <VESSEL> IN HANGAR" and is pressable (A or click).
 - [ ] Press it: the Voyage window closes and the Hangar opens with that vessel selected and its spend-crystals button shown. Also from a Voyage window opened over the Hangar.
+## Maelstrom hub: "Waiting on: <names>" (round.party hole, 2026-12-11)
+
+Branch `claude/atlas-maelstrom-ready`. Code only (MaelstromSceneView.hubWaitingOn fills the existing caption); no scene edit.
+- [ ] Maelstrom with 2+ pilots (MPPM virtual player is fine), finish a round. On the hub, one pilot presses READY: both screens' caption under READY reads "Waiting on: <the other pilot>". It returns to "The round starts as soon as every pilot is ready. No timer." if that pilot un-readies, and the round launches at once when the last pilot readies (no timer). Solo: the caption never changes.

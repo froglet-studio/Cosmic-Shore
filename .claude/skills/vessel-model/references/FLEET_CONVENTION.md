@@ -241,8 +241,8 @@ Fleet-wide bindings, not per vessel: `ApplyShipMaterial` SMR `materials[0]` vs M
 (`VesselAnimation.cs:527-548`), with the same two assumptions in the Port (`Port/.../Animation/VesselAnimation.cs:129-148`, `Port/.../Vessel/VesselHelper.cs:123`; Affects:
 Shombith's engine); `ModelMaterialUsage` binding through `m_Materials` (rule 3.4); the `VesselCustomization.cs:22-32` tooltip names three roles and no Engine; `materials.py`
 `slot_names_for` (:50-61) is a second copy of the specs' `SLOTS` tuples (the contradiction at HEAD was fixed in this tree; delete it anyway: `GENERIC` (:29) is the one order,
-`ALIASES` (:41-45) move to the legacy layer); every driver's candidate list names the legacy bone first (rule 2.3); two drivers nothing references (`DolphinAnimation.cs`,
-`SingleStickAnimationController.cs`); 10-15 orphan trees per controller; `VESSEL_CONSTRUCTION.md:338-342` mixes file order and prefab-serialized order in one "submesh order"
+`ALIASES` (:41-45) move to the legacy layer); every driver's candidate list names the legacy bone first (rule 2.3); two drivers nothing referenced (deleted 2026-10-25: `DolphinAnimation.cs`,
+`SingleStickAnimationController.cs`, deleted the same day); 10-15 orphan trees per controller; `VESSEL_CONSTRUCTION.md:338-342` mixes file order and prefab-serialized order in one "submesh order"
 column.
 
 ## 10. What the pipeline already enforces vs what still needs a gate

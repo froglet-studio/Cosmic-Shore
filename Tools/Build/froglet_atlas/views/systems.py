@@ -20,7 +20,8 @@ def build(ctx):
                        "sec": {"label": "Section"}},
                 status={"law": "#e8452c", "drafted": "#f7c948", "confirmed": "#5bd38a", "retired": "#9aa7b8"},
                 rels={"code": "Classes and folders", "docs": "Explained in", "uses": "References", "usedBy":
-                      "Referenced by", "feeds": "Feeds", "fedBy": "Fed by", "same": "Same as"},
+                      "Referenced by", "feeds": "Feeds", "fedBy": "Fed by", "same": "Same as",
+                      "supersededBy": "Superseded by", "supersedes": "Supersedes (history)"},
                 src=["Docs/claude/KEY_SYSTEMS_AND_CONVENTIONS.md", "Docs/claude/", "Assets/**/*.asmdef",
                      "Docs/claude/principles.json"], color="#4fc1c6")
     names = {}
@@ -152,22 +153,34 @@ def build(ctx):
         v.add("systems/principles", "group", "Principles", "systems", path="Docs/claude/principles.json",
               d=f"The principles ledger (measured {pr.get('measured', '')}): each rule in its owner's words, "
                 "with the question that tests it.")
+        merged: dict[str, list[dict]] = {}
+        for e in pr["entries"]:
+            if e.get("superseded_by") and e.get("superseded_how") == "merged":
+                merged.setdefault(e["superseded_by"], []).append(e)
         for e in pr["entries"]:
             gid = v.bucket("systems/principles", f"area/{e.get('area', 'other')}", e.get("area", "other").capitalize())
             pid = f"rule:{e['id']}"
+            srcs = [e.get("source") or {}] + [m.get("source") or {} for m in merged.get(e["id"], [])]
+            fields = [["Owner", e.get("owner", "")], ["Date", e.get("date", "")], ["Test", e.get("test", "")],
+                      ["Kind", e.get("kind", "")], ["Source", "; ".join(f"{s.get('file', '')}:{s.get('line', '')}" for s in srcs)]]
+            if e.get("retired"):
+                fields.append(["Retires", e["retired"]])
+            if e.get("superseded_by"):
+                fields.append(["Superseded by", f"{e['superseded_by']} ({e.get('superseded_how', '')}): {e.get('superseded_note', '')}"])
             v.add(pid, "principle", fa.first_sentences(e.get("rule", ""), 1, 100), gid, d=e.get("rule"),
-                  body=e.get("words"), st="retired" if e.get("retired") else e.get("status"),
+                  body=e.get("words"), st="retired" if e.get("superseded_by") else e.get("status"),
                   who=[f"P:{w.strip()}" for w in re.split(r",\s*|\s+and\s+", e.get("owner") or "")
                        if re.fullmatch(r"[A-Z][\w.' -]*", w.strip())] or None, t=[e["date"], e["date"]] if e.get("date") else None,
-                  f=[["Owner", e.get("owner", "")], ["Date", e.get("date", "")], ["Test", e.get("test", "")],
-                     ["Kind", e.get("kind", "")], ["Source", f"{e.get('source', {}).get('file', '')}:"
-                                                             f"{e.get('source', {}).get('line', '')}"]])
-            src = (e.get("source") or {}).get("file")
-            if src:
-                v.rel(pid, "docs", "f:" + src, reverse=False)
+                  f=fields)
+            for s in srcs:
+                if s.get("file"):
+                    v.rel(pid, "docs", "f:" + s["file"], reverse=False)
             for who in re.split(r",\s*|\s+and\s+", e.get("owner") or ""):
                 if re.fullmatch(r"[A-Z][\w.' -]*", who.strip()):  # "Shombith and Yash" is two people; "the designer" none
                     v.rel(pid, "by", f"P:{who.strip()}", reverse=False)
+        for e in pr["entries"]:  # after every entry exists, so the live entry gets the reverse (supersedes) link
+            if e.get("superseded_by"):
+                v.rel(f"rule:{e['id']}", "supersededBy", f"rule:{e['superseded_by']}")
     v.lens_add("cs-lines", "C# lines", lines, unit="lines", rollup="none", scale="sqrt")
     v.lens = "cs-lines"
     return v
