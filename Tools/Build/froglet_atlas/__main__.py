@@ -1,6 +1,6 @@
 """Froglet Atlas build: run every view generator, validate, write Docs/LoopAtlas/views-out/.
 
-  python3 Tools/Build/froglet_atlas build [--only a,b] [--html DIR] [--keep-going]
+  python3 Tools/Build/froglet_atlas build [--only a,b] [--html DIR] [--web DIR] [--keep-going]
   python3 Tools/Build/froglet_atlas check            # validate every view, write nothing
   python3 Tools/Build/froglet_atlas list             # views, sizes, lenses
   python3 Tools/Build/froglet_atlas self-test        # the checks refuse what they must
@@ -390,7 +390,7 @@ def write(views: list[fa.View], out: Path, xref: dict):
     return index
 
 
-def copy_record_images(out: Path, html_dir: Path) -> int:
+def copy_record_images(out: Path, html_dir: Path, shrink: int = 200) -> int:
     """Each record's pictures and mesh (`img`, `tx`, `mesh`) are copied beside the page."""
     n = 0
     for rj in out.glob("*/records.json"):
@@ -404,7 +404,7 @@ def copy_record_images(out: Path, html_dir: Path) -> int:
             if isinstance(r, dict) and r.get("vs"):  # a depiction's pictures, shrunk to what a node can show
                 from froglet_atlas import depict  # noqa: PLC0415
                 for pic in depict.pictures(r["vs"]):
-                    n += _copy_pic(pic, html_dir, shrink=200)
+                    n += _copy_pic(pic, html_dir, shrink=shrink)
     return n
 
 
@@ -490,7 +490,74 @@ def bundle_pics(html_dir: Path) -> list[str]:
     return names
 
 
-def write_html(out: Path, html_dir: Path):
+WEB_RUNTIME = '<script src="atlas-runtime.js"></script>'
+
+
+def bundle_meshes_only(html_dir: Path) -> None:
+    """The web build keeps previews/, portraits/ and scenes/ as files; only the thinned meshes stay one bundle, which
+    the model viewer reads as one map (meshes.json)."""
+    root = html_dir / "meshes"
+    if root.exists():
+        out = {f"meshes/{f.name}": json.loads(f.read_text()) for f in sorted(root.iterdir()) if f.is_file()}
+        (html_dir / "meshes.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+        shutil.rmtree(root)
+    pv = fa.ATLAS / "previews-out"
+    for folder in ("previews", "portraits", "scenes"):  # pictures a record names that copy_record_images did not reach
+        src = pv / folder
+        if src.exists():
+            shutil.copytree(src, html_dir / folder, dirs_exist_ok=True)
+
+
+def write_web_extras(html_dir: Path, code: Path, model) -> None:
+    """Everything the artifact could not hold: the classic loop map, the history page, the Code Atlas as real files, the
+    page provider (web/runtime/atlas-runtime.js) loaded before every page's own script, and `web: true` in atlas.json."""
+    sys.path.insert(0, str(HERE.parent))
+    try:
+        import loop_atlas  # noqa: PLC0415
+        (html_dir / "loops.html").write_text(loop_atlas.render_page(model or loop_atlas.assemble()), encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        print(f"loops.html not written: {e}")
+    labs = fa.ATLAS / "labs"  # the Labs view's pages, once they are kept in the repo (today only on the artifact)
+    if labs.exists():
+        shutil.copytree(labs, html_dir / "labs", dirs_exist_ok=True)
+    hist = fa.ATLAS / "page" / "history.html"
+    if hist.exists():
+        shutil.copyfile(hist, html_dir / "history.html")
+    if code.exists():
+        shutil.rmtree(html_dir / "code", ignore_errors=True)
+        shutil.copytree(code, html_dir / "code")
+    man = fa.REPO / "Docs/Pilots/art/scenes/scenes.json"  # pilot scenes at their painted size (the artifact took 480 px)
+    if man.exists() and (html_dir / "scenes").exists():
+        try:
+            from PIL import Image  # noqa: PLC0415
+            for word, sc in json.loads(man.read_text())["scenes"].items():
+                src, dst = fa.REPO / sc["file"], html_dir / "scenes" / f"{word}.jpg"
+                if src.exists() and dst.exists():
+                    Image.open(src).convert("RGB").save(dst, "JPEG", quality=86)
+        except Exception as e:  # noqa: BLE001  the 480 px stills stay
+            print(f"full-size scenes not written: {e}")
+    shutil.copyfile(fa.ATLAS / "web" / "runtime" / "atlas-runtime.js", html_dir / "atlas-runtime.js")
+    for page in html_dir.glob("*.html"):
+        t = page.read_text(encoding="utf-8")
+        if WEB_RUNTIME not in t:
+            i = t.lower().find("<head>")
+            t = t[:i + 6] + "\n" + WEB_RUNTIME + t[i + 6:] if i >= 0 else WEB_RUNTIME + "\n" + t
+            page.write_text(t, encoding="utf-8")
+    aj = html_dir / "views" / "atlas.json"
+    if aj.exists():
+        idx = json.loads(aj.read_text(encoding="utf-8"))
+        idx["web"] = True
+        idx.pop("pics", None)
+        aj.write_text(json.dumps(idx, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    files = [f for f in html_dir.rglob("*") if f.is_file()]
+    big = [f for f in files if f.stat().st_size > 25 * 1024 * 1024]
+    print(f"web site: {len(files)} files, {sum(f.stat().st_size for f in files) / 1e6:.0f} MB"
+          + (f"; over 25 MiB (put these in R2, web/PORT.md): {[str(f.relative_to(html_dir)) for f in big]}" if big else ""))
+
+
+def write_html(out: Path, html_dir: Path, web: bool = False):
+    """The page and its data. web=True is the build for our own servers (web/PORT.md): no artifact limits, so every
+    picture, preview and mesh is its own file at full size and nothing is bundled."""
     html_dir.mkdir(parents=True, exist_ok=True)
     tpl = fa.ATLAS / "page" / "froglet.template.html"
     shutil.copy(tpl, html_dir / "index.html")
@@ -504,13 +571,16 @@ def write_html(out: Path, html_dir: Path):
     shutil.copytree(out, dst)
     for old in ("previews", "meshes", "full", "portraits", "scenes", "pics"):  # bundled below; a stale folder must not be published by mistake
         shutil.rmtree(html_dir / old, ignore_errors=True)
-    n = copy_record_images(out, html_dir)
+    n = copy_record_images(out, html_dir, shrink=0 if web else 200)
     if n:
         print(f"copied {n} record pictures and meshes beside {html_dir / 'index.html'}")
-    bundle_previews(html_dir)
     for stale in html_dir.glob("pics-*.json"):
         stale.unlink()
-    bundle_pics(html_dir)
+    if web:
+        bundle_meshes_only(html_dir)
+    else:
+        bundle_previews(html_dir)
+        bundle_pics(html_dir)
     pv = fa.ATLAS / "previews-out"  # the model viewer's full-detail bundles and material catalogue, as built
     if (pv / "full").exists():
         shutil.copytree(pv / "full", html_dir / "full")
@@ -524,10 +594,15 @@ def write_html(out: Path, html_dir: Path):
         model = loop_atlas.assemble()
         (html_dir / "vessels.html").write_text(vessel_rework.render_page(model), encoding="utf-8")
         vessel_rework.copy_icons(vessel_rework.page_data(model), html_dir)
-        vessel_rework.bundle_icons(html_dir)
+        if web:  # the pictures stay files; an empty icons.json tells the pages to use each path as it is
+            (html_dir / "icons.json").write_text("{}", encoding="utf-8")
+        else:
+            vessel_rework.bundle_icons(html_dir)
     except Exception as e:  # noqa: BLE001  the switcher still works without it
         print(f"vessels.html not written: {e}")
-    if code.exists() and not (html_dir / "code").exists():
+    if web:
+        write_web_extras(html_dir, code, model if "model" in locals() else None)
+    elif code.exists() and not (html_dir / "code").exists():
         (html_dir / "code").symlink_to(code)
     print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, views/**, and code/** if it changed;"
           f" loops.html is `loop_atlas.py build --html`)")
@@ -666,6 +741,8 @@ def main(argv=None) -> int:
     ap.add_argument("--strict", action="store_true", help="terms: fail on any phrase to avoid")
     ap.add_argument("--only", help="comma-separated view generators to run")
     ap.add_argument("--html", help="also write the page and its data into this folder")
+    ap.add_argument("--web", help="write the site for our own servers into this folder (web/PORT.md): every file "
+                                  "at full size, no bundles, the page provider loaded")
     ap.add_argument("--json", action="store_true", help="visuals: print the report as JSON")
     ap.add_argument("--keep-going", action="store_true", help="skip a generator that fails")
     ap.add_argument("--out", default=str(fa.OUT))
@@ -734,6 +811,8 @@ def main(argv=None) -> int:
     print(f"wrote {out}")
     if a.html:
         write_html(out, Path(a.html))
+    if getattr(a, "web", None):
+        write_html(out, Path(a.web), web=True)
     return 0
 
 

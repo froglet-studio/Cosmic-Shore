@@ -469,6 +469,7 @@ fetch('views/access.json').then(r => r.ok ? r.json() : null).catch(() => null).t
 function showRole() { const rl = myRole(), el = $('#who'); if (el) el.textContent = 'Your role: ' + roleName(rl) + (rl === 'initiate' ? ' (propose, plan and enact).' : rl === 'plan' ? ' (propose and plan; the core team enacts).' : rl === 'propose' ? ' (propose and ask).' : rl === 'view' ? ' (read and copy prompts).' : ' (none on the roster: you can read and copy prompts; ask a core member to add you).'); }
 function myRole(me = N.me) {
   const a = ACC.data;
+  if (me && me.atlasRole) return me.atlasRole;  // our own servers: the server's answer (web/PORT.md)
   if (!a) return !me ? 'view' : me.canEdit ? 'initiate' : 'propose';
   if (!me || !me.id) return a.guest || 'none';
   const q = (a.people || []).find(x => x.ids && (x.ids.claude === me.id || x.ids.froglet === me.id)); if (q) return q.role;

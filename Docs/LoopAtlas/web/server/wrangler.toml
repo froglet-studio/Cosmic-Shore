@@ -1,0 +1,48 @@
+# The Froglet Atlas on our own servers (Docs/LoopAtlas/web/PORT.md). Deploy from this folder: npx wrangler deploy
+# after `python3 Tools/Build/froglet_atlas build --web site` from the repository root (the workflow
+# .github/workflows/atlas-site.yml does both on every push to bleeding-edge).
+name = "froglet-atlas"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+keep_vars = true
+
+# The atlas build: every page, view, picture, model and the Code Atlas as plain files. Every request runs the
+# Worker first, so a file is served only to roster people with View (nothing is public, even by URL).
+[assets]
+directory = "../../../../site"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "none"
+
+[vars]
+# tumult-api's public address: the sign-in page's buttons call it from the browser. Add this Worker's own address
+# to tumult-api's ALLOWED_ORIGIN, or the sign-in is refused.
+ACCOUNTS_URL = "https://tumult-api.REPLACE-WITH-ACCOUNT.workers.dev"
+GITHUB_REPO = "froglet-studio/Cosmic-Shore"
+RUN_WORKFLOW = "atlas-live-run.yml"
+RUN_REF = "bleeding-edge"
+# "<account id>:<role>,..." for a role change that cannot wait for a redeploy (then put it in model/access.yaml).
+ATLAS_ROLES = ""
+# Secrets (npx wrangler secret put NAME): STEWARD_SECRET (the daily steward and the live-run workflow),
+# GITHUB_TOKEN (fine-grained, Cosmic-Shore only, Actions: read and write; lets /api/run start builds).
+
+# The same accounts as Tumult and Cosmic Shore: tumult-api, called inside Cloudflare (no public hop).
+[[services]]
+binding = "ACCOUNTS"
+service = "tumult-api"
+
+# The atlas database. `npx wrangler d1 create froglet-atlas` prints the id to paste here.
+[[d1_databases]]
+binding = "DB"
+database_name = "froglet-atlas"
+database_id = "REPLACE-WITH-D1-ID"
+migrations_dir = "migrations"
+
+# Live updates, rooms and presence: one object for the whole atlas.
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "AtlasHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AtlasHub"]

@@ -547,6 +547,7 @@ let ICONS = null; const iconsReady = getBundle('icons.json').then(j => { ICONS =
 const PICS = {}, picLoad = {};
 let PICSET = null, picSetLoad = null;  // the depictions' pictures, in small pics-<n>.json bundles (atlas.json `pics`)
 function picURL(src) {
+  if (A.index && A.index.web) return String(src);  // our own servers (web/PORT.md): every picture is its own file
   if (String(src).startsWith('pics/')) {
     if (PICSET) return PICSET[src] || '';
     if (!picSetLoad) picSetLoad = Promise.all(((A.index && A.index.pics) || []).map(f => fetch(f).then(r => r.ok ? r.json() : {}).catch(() => ({}))))
@@ -1928,6 +1929,7 @@ async function loadAccess() { try { ACC.data = await getJSON('views/access.json'
 function accPerson(me) { const a = ACC.data; if (!a || !me || !me.id) return null; return (a.people || []).find(q => q.ids && (q.ids.claude === me.id || q.ids.froglet === me.id)) || null; }
 function myRole(me = WB.me) {
   const a = ACC.data;
+  if (me && me.atlasRole) return me.atlasRole;  // our own servers: the server's answer (web/PORT.md)
   if (!a) return !me ? 'view' : me.canEdit ? 'initiate' : 'propose';  // a page published before roles: as it was
   if (!me || !me.id) return a.guest || 'none';
   const q = accPerson(me); if (q) return q.role;

@@ -20,6 +20,11 @@
      atlas/applied/<id>     what the steward applied         read: view   write: the steward only
      atlas/passes/<user>    concept tests passed             read: view   write: only that person (view)
      atlas/prefs/<user>     saved views                      read: that person only
+     atlas/runs/<id>        a live run's progress            read: view   write: the steward and the Worker's own
+                                                                          /api/run (web/server, PORT.md)
+     atlas/tasks/<id>, taskcomments, calls, triage, taskmeta
+                            the Tasks page (project work      read: view   write: propose (own; plan+ may change
+                            moved from Notion)                             or delete anyone's)
    Area owners (an item's area owner decides graduation there) are checked by the steward, which reads the model;
    this file checks roles only. A stranger (not on the roster) and a guest get `default` and `guest` (`none`: no
    access, so not even read).
@@ -126,6 +131,13 @@ export function atlasRules({ access, refuse }) {
     return { passed, at: new Date().toISOString() };
   }
 
+  /** Collections the Tasks page writes in shapes of its own (atlas-tasks): kept as given, within the size cap. */
+  const OPEN = ['tasks', 'taskcomments', 'calls', 'triage', 'taskmeta'];
+  const plain = (d, max) => {
+    const out = d && typeof d === 'object' && !Array.isArray(d) ? JSON.parse(JSON.stringify(d)) : {};
+    if (JSON.stringify(out).length > max) refuse(413, 'too-large', `at most ${max} bytes here`);
+    return out;
+  };
   const own = (user, uid) => !!(user && user.userId && user.userId === uid && !user.guest);
   const ownOr = (user, env, step) => (old) => !old || old.by === (user && user.userId) || may(env, user, step);
 
@@ -140,7 +152,7 @@ export function atlasRules({ access, refuse }) {
     const top = p[1];
     if (kind === 'list') {
       if (p.length === 2 && top === 'prefs') refuse(404, 'not-found', 'no such collection');
-      if (p.length === 2 && ['notes', 'pins', 'requests', 'decisions', 'moves', 'verdicts', 'applied', 'passes'].includes(top)) return { read };
+      if (p.length === 2 && ['notes', 'pins', 'requests', 'decisions', 'moves', 'verdicts', 'applied', 'passes', 'runs', ...OPEN].includes(top)) return { read };
       refuse(404, 'not-found', 'no such collection');
     }
     if (p.length !== 3) return { read: false, write: false };
@@ -165,7 +177,11 @@ export function atlasRules({ access, refuse }) {
         return { read, write: own(user, p[2]) && may(env, user, 'pass'), owner: p[2], max: 32 * 1024, validate: validPasses };
       case 'prefs':
         return { read: own(user, p[2]), write: own(user, p[2]) && may(env, user, 'prefs'), owner: p[2], max: 32 * 1024, validate: (d) => ({ views: Array.isArray(d && d.views) ? d.views.slice(0, 50) : [] }) };
+      case 'runs':
+        return { read, write: steward, owner: null, max: 64 * 1024, validate: (d) => plain(d, 64 * 1024) };
       default:
+        if (OPEN.includes(top))
+          return { read, write: may(env, user, 'note'), owner: me, max: 64 * 1024, writeIf: ownOr(user, env, 'verdict'), deleteIf: ownOr(user, env, 'verdict'), validate: (d) => ({ ...plain(d, 64 * 1024), by: (d && d.by) || me, at: (d && d.at) || new Date().toISOString(), editedBy: me }) };
         return { read: false, write: false };
     }
   }
