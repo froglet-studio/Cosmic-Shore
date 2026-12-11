@@ -855,6 +855,20 @@ def self_test() -> int:
         bare["findings"] = [f for f in bare["findings"] if f.get("check") != "element-grammar"]
         if not [o for o in canon.run_checks(bare)["element-grammar"] if not o["finding"]]:
             bad.append("with its findings removed, the element-grammar check reported nothing new")
+        # ledger-duplicates: a twin that retired something is still live (found); a superseded twin is history (not)
+        import tempfile  # noqa: PLC0415
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "Docs/claude").mkdir(parents=True)
+            twin = {"id": "P-x-01", "rule": "every prism leaves only through an active force never decay", "words": "",
+                    "retired": "the old culler"}
+            led = {"entries": [twin, dict(twin, id="P-x-02", retired="")]}
+            (Path(tmp) / "Docs/claude/principles.json").write_text(json.dumps(led))
+            if len(canon.check_ledger_duplicates(c, Path(tmp))) != 1:
+                bad.append("ledger-duplicates missed two live twins (one with `retired` text)")
+            led["entries"][1].update(superseded_by="P-x-01", superseded_how="merged")
+            (Path(tmp) / "Docs/claude/principles.json").write_text(json.dumps(led))
+            if canon.check_ledger_duplicates(c, Path(tmp)):
+                bad.append("ledger-duplicates counted a superseded entry")
     except (OSError, ValueError, KeyError) as e:
         bad.append(str(e))
     print(("  ok   " if not bad else "  FAIL ") + "canon: the committed canon validates, a broken finding is refused, "
