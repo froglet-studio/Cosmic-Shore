@@ -203,7 +203,9 @@ namespace CosmicShore.Gameplay
             Vector3 course = status.Course.sqrMagnitude > 1e-4f ? status.Course.normalized : ship.forward;
 
             float distance = so.PlacementDistance.EvaluateLive(status); // SPACE, live at use time
-            float radius = so.RingRadius * so.SwitchScale.EvaluateLive(status); // MASS, live
+            // The mouth is FLAT; MASS grows the dais the switch pays out (substance, canon finding:scarab-swapped).
+            float radius = so.RingRadius;
+            float daisRadius = so.RingRadius * so.SwitchScale.EvaluateLive(status); // MASS, live
             Vector3 center = ship.position + course * distance;
 
             // THE VESSEL'S OWN RULE: a switch is placed AROUND AN ELEMENTAL CRYSTAL on the flight
@@ -236,7 +238,7 @@ namespace CosmicShore.Gameplay
             // The switch owns its own ring visual and pass-through detection.
             var go = new GameObject($"ScarabSwitch::{status.PlayerName}");
             var sw = go.AddComponent<ScarabSwitch>();
-            sw.Build(prismSpawnEvent, status, center, course, radius, so.GrowthRate,
+            sw.Build(prismSpawnEvent, status, center, course, radius, daisRadius, so.GrowthRate,
                      so.Dais, so.DaisPrismsPerFrame,
                      _gameData ? _gameData.ThemeManagerData : null);
 

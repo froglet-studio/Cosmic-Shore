@@ -259,7 +259,7 @@
   }
   let strip = null, chip = null, panel = null;
   function el(tag, css, text) { const x = document.createElement(tag); if (css) x.style.cssText = css; if (text != null) x.textContent = text; return x; }
-  const C = {surf: 'var(--surf,#0b1238)', line: 'var(--line,#26305e)', ink: 'var(--ink,#e8ecff)', mute: 'var(--mute,#9aa3c7)', sel: 'var(--sel,#3fe0c5)', cta: 'var(--cta,#c6f432)', bg: 'var(--bg,#00041F)'};
+  const C = {surf: 'var(--surf,#0b1238)', line: 'var(--line,#26305e)', ink: 'var(--ink,#e8ecff)', mute: 'var(--soft,#9aa3c7)', sel: 'var(--sel,#3fe0c5)', cta: 'var(--cta,#c6f432)', bg: 'var(--bg,#00041F)'};
   const BTN = `font:inherit;font-size:12px;border-radius:7px;padding:3px 10px;cursor:pointer;border:1px solid ${C.line};background:var(--surf2,#141c4a);color:${C.ink}`;
   function ensureStrip() {
     if (strip) return;
@@ -270,7 +270,7 @@
     panel.setAttribute('role', 'region'); panel.setAttribute('aria-label', 'Live builds'); panel.setAttribute('aria-live', 'polite');
     strip.append(chip, panel);
     document.body.appendChild(strip);
-    if (!document.getElementById('fa-spin')) { const st = document.createElement('style'); st.id = 'fa-spin'; st.textContent = '@keyframes faSpin{to{transform:rotate(360deg)}}@keyframes faPulse{50%{box-shadow:0 0 0 6px rgba(198,244,50,.25)}}'; document.head.appendChild(st); }
+    if (!document.getElementById('fa-spin')) { const st = document.createElement('style'); st.id = 'fa-spin'; st.textContent = '@keyframes faSpin{to{transform:rotate(360deg)}}@keyframes faPulse{50%{box-shadow:0 0 0 6px color-mix(in oklab,var(--cta,#c6f432) 25%,transparent)}}'; document.head.appendChild(st); }
   }
   function draw() {
     const runs = allRuns();
@@ -296,7 +296,7 @@
     box.appendChild(head);
     const n = ORDER[r.stage] == null ? 0 : ORDER[r.stage];
     const steps = el('div', 'display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px');
-    if (r.stage === 'stopped') steps.appendChild(el('span', 'color:#ff7a7a', '■ Stopped'));
+    if (r.stage === 'stopped') steps.appendChild(el('span', 'color:var(--bad,#ff7a7a)', '■ Stopped'));
     else STAGES.forEach(([k, label], i) => {
       const done = n >= i + 1, now = n === i;  // stage = the last step reached; the next one is under way
       const s = el('span', `color:${done ? C.sel : now ? C.ink : C.mute};display:inline-flex;gap:4px;align-items:center`);
@@ -340,7 +340,7 @@
   }
   const KIND = {amoebius: '▶ Fly', artifact: '◧ Open', editor: '⌨ In Unity', link: '↗ Open'};
   function checkRow(r, c) {
-    const row = el('div', 'display:flex;flex-direction:column;gap:3px;padding:5px 0;border-top:1px dashed rgba(255,255,255,.08)');
+    const row = el('div', 'display:flex;flex-direction:column;gap:3px;padding:5px 0;border-top:1px dashed var(--line,rgba(255,255,255,.08))');
     const top = el('div', 'display:flex;gap:8px;align-items:center;flex-wrap:wrap');
     const u = safeUrl(c.url);
     if (u) { const a = el('a', BTN + ';text-decoration:none;font-weight:700;background:' + C.cta + ';color:' + C.bg + ';border-color:' + C.cta, KIND[c.kind] || KIND.link); a.href = u; if (!u.startsWith('amoebius:')) { a.target = '_blank'; a.rel = 'noopener'; } top.appendChild(a); }
@@ -349,7 +349,7 @@
     if (c.why) row.appendChild(el('div', `font-size:11px;color:${C.mute}`, String(c.why).slice(0, 240)));
     const k = sigKey(r, c), got = S.signed[k];
     const so = el('div', 'display:flex;gap:6px;flex-wrap:wrap');
-    if (got) so.appendChild(el('span', `font-size:12px;color:${got === 'right' ? C.sel : '#f7c948'}`, {right: '✓ Feels right', off: '△ Something is off', broken: '✕ Broken'}[got] || got));
+    if (got) so.appendChild(el('span', `font-size:12px;color:${got === 'right' ? C.sel : 'var(--warn,#f7c948)'}`, {right: '✓ Feels right', off: '△ Something is off', broken: '✕ Broken'}[got] || got));
     else if (r.stage === 'ready' && S.db) [['right', 'Feels right'], ['off', 'Something is off'], ['broken', 'Broken']].forEach(([v, t]) => {
       const b = el('button', BTN, t); b.type = 'button'; b.onclick = () => signoff(r, c, v); so.appendChild(b);
     });
