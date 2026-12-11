@@ -20,7 +20,8 @@ their folders, documents and builds were crawled, so their counts are lower boun
 API token path yet; a service account with Drive read access could be added to the fetcher later.
 
 **Privacy.** No email addresses and no Drive user ids. People are reduced to the names in `Docs/TEAM.json`; everyone
-else is `others` (so earlier collaborators show as `others`). The Administration drive is totals only. Any file whose
+else is `others` (so earlier collaborators show as `others`). The Administration drive is totals only. Pitch and
+investor documents count as private (they name the people Froglet pitched; the map has outside guests). Any file whose
 title or folder reads as personal, legal, financial or a credential shows as "Private document" with no link.
 Shared-with-me files owned outside Froglet are dropped unless they name a Froglet project. The fetcher refuses to
 write a file that holds an email address.

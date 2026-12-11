@@ -20,6 +20,7 @@ per month), so the view shows where the media is and how it grew without thousan
 Privacy (the atlas is headed for the Froglet website, roster-only viewing):
 - no email addresses, no Drive user ids; people reduced to TEAM.json names, everyone else "others";
 - the Administration drive (legal, HR, investors, accounting) is kept as totals only: no titles, no links;
+- pitch and investor documents count as private too (they name the people Froglet pitched);
 - any other file whose title or folder path reads as personal, legal, financial or a credential (CV, letter of
   recommendation, employment, contract, invoice, accounting, password vault, accounts, ...) keeps its kind, dates and
   folder but its title becomes "Private document" and it has no link;
@@ -51,7 +52,7 @@ PRIVATE_WORDS = re.compile(
     r"cap table|equity|shareholder|stock option|term ?sheet|83\(b\)|incorporation|notice of change|discontinuance|"
     r"legal|passport|ssn|passwords?|credentials?|accounts|kdbx|contacts|ficha\w*|cover letter|vacant lots|ethics|"
     r"medical|insurance|headshots?|people|personnel|bios?|financ\w*|statements?|hours|projections|counter ?offer|"
-    r"seller|petition|name change|lease|mortgage)\b", re.I)
+    r"seller|petition|name change|lease|mortgage|\w*pitch\w*|ptich|investors?|venture|fundrais\w*)\b", re.I)
 PRIVATE_EXT = {"kdbx", "pem", "key", "p12", "keystore", "jks", "env"}
 PROJECT_WORDS = re.compile(r"slipstream|cosmic ?shore|froglet|tail ?glider|trail ?glider|happy ?rails|upbright|"
                            r"mutaverse|disillusioned|amoebius|tumult|hypersea|gama|artified", re.I)
