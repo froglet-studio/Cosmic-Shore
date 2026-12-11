@@ -213,8 +213,9 @@ def det_untested(X: X) -> list:
         out.append(finding("untested", "roster-unsigned",
                            f"{len(unsigned)} of {len(games)} listed game cards have no scene sign-off "
                            f"({len(scenes) - len(signed)} of {len(scenes)} Amoebius test scenes never flown)",
-                           unsigned, "Fly the I1 scene of each card in Amoebius and record a sign-off "
-                                     "(Docs/QA/scene_signoffs.jsonl); start with the cards that have open tasks.",
+                           unsigned, "Open a game card, press Build, fly its I1 scene in Amoebius and press Sign off "
+                                     "(it lands in Docs/QA/scene_signoffs.jsonl); start with the cards that have open "
+                                     "tasks.",
                            3, "promised", size=len(unsigned),
                            d="The tests view lists a scene per card and intensity; the games view lists the cards on "
                              "the Arcade and Arena rosters. Crossed, every card a player can pick today is unproven."))
@@ -799,12 +800,13 @@ def det_forgotten(X: X) -> list:
         if became:
             out.append(finding("forgotten", f"{i.split(':', 1)[1]}-built", f"Proposal “{r['n']}” is built (loop "
                                f"“{X.name(became[0])}” is marked built) but is still listed as proposed",
-                               [i] + became, "Close the proposal with a dated decision and move its loop off the "
-                               "Proposed layer (model/proposals.yaml).", 1, "forgotten"))
+                               [i] + became, "Enact it on its card (the loop is built, so the proposal is done) and "
+                               "move its loop off the Proposed layer (model/proposals.yaml).", 1, "forgotten"))
             continue
         out.append(finding("forgotten", i.split(":", 1)[1], f"{'Proposal' if r.get('k') == 'proposal' else 'Idea'} “{r['n']}” has no task, decision, experiment "
                            "or commit linked to it", [i] + touches,
-                           "Give it a task or a dated decision (keep, park, drop) so it stops waiting silently.",
+                           "Open its card and decide: Plan it (it gets a task on the next steward run) or Drop it; "
+                           "without the Plan role, press Ask to plan. Either way it stops waiting silently.",
                            2 if r.get("k") == "proposal" else 1, "forgotten",
                            d=(r.get("d") or "")[:300]))
     return out
@@ -1048,7 +1050,36 @@ def detect(views: list, xref: dict, near_scores: dict | None = None) -> list:
             seen.add(f["id"])
             f["nodes"] = [n for n in f["nodes"] if x.held(n) or n.startswith(("f:", "d:", "insight:"))]
             found.append(f)
+    _open_prs(x, found)
     return sorted(found, key=lambda f: (-score(f), f["id"]))
+
+
+def _open_prs(X: X, found: list) -> None:
+    """An open pull request (the studio view) that already changes a file a finding is about: say so on the finding,
+    so nobody starts the same fix twice."""
+    by_file = collections.defaultdict(list)
+    for i, r in X.view("studio").items():
+        if i.startswith("pr:") and r.get("st") not in ("merged", "closed"):
+            for c in X.rel(i, "code"):
+                if c.startswith("f:"):
+                    by_file[c[2:]].append(i)
+    if not by_file:
+        return
+    for f in found:
+        files = []
+        for n in f["nodes"]:
+            path = n[2:] if n.startswith("f:") else f".claude/skills/{n[6:]}/SKILL.md" if n.startswith("skill:") \
+                else X.rec(n).get("path") or ""
+            if path in by_file:
+                files.append(path)
+        prs = list(dict.fromkeys(p for x in files for p in by_file[x]))
+        if prs:
+            first = X.rec(prs[0]).get("n", prs[0])
+            f["facts"].append(["Open pull requests on it", "; ".join(X.rec(p).get("n", p)[:90] for p in prs[:4])])
+            f["do"] = (f"Check {first.split(' ', 1)[0]} first: it already changes {files[0].rsplit('/', 1)[-1]}. "
+                       + f["do"])
+            f["nodes"] += prs[:4]
+            f["tags"].append("open-pr")
 
 
 def build_view(found: list) -> fa.View:
