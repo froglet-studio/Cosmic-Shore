@@ -3069,6 +3069,8 @@ function relBoxes(p, r, shown) {
     if (!items.length) continue;
     items.forEach(id => shown.add(id));
     h += `<h2>${esc(relLabel(p.vid, name))} · ${items.length}</h2>`;
+    const sum = name === 'testedBy' && (r.f || []).find(f => f && f[0] === 'Tested by');  // its one-line summary (cards.py)
+    if (sum && sum[1]) h += `<p class="muted" style="margin:0 0 6px">${esc(sum[1])}</p>`;
     if (notes) { const row = i => relNoteRow(items[i], p, r, notes[i]); const all = items.map((_, i) => row(i)).join('');
       h += `<div class="rnlist">${items.length <= CARD_CAP + 2 ? all : items.slice(0, CARD_CAP).map((_, i) => row(i)).join('') + moreBtn(all, items.length)}</div>`; continue; }
     const groups = items.length > 14 ? kindGroups(items, p) : [];
