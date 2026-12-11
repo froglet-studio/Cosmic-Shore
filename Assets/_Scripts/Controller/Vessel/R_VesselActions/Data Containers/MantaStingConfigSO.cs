@@ -13,16 +13,20 @@ namespace CosmicShore.Gameplay
     /// (Sting is bound to no input event, so <c>CollectBoundActions</c> can never resolve it).
     ///
     /// Who owns what:
-    ///  • CHARGE (Sting) - how long the shared fuse runs when a plant resets it (<see cref="fuseSeconds"/> times
-    ///    <see cref="fuseScale"/>, read at each reset: <see cref="FuseSecondsFor"/>); Contagion at level 5. Charge
+    ///  • CHARGE (Sting) - how BIG every bloom of a bomb is (<see cref="blastScale"/>, snapshotted per bomb at plant:
+    ///    <see cref="BlastMultiplierFor"/>), so a harder sting reaches more of a pack; Contagion at level 5. Charge
     ///    no longer touches the petals a bloom knocks out of a rival: a petal is a whole unit, too coarse a dial to
-    ///    tune (Garrett, 2026-11-10), so the bloom's take is flat (MantaBombDebuffByExplosionEffect.asset).
+    ///    tune (Garrett, 2026-11-10), so the bloom's take is flat (MantaBombDebuffByExplosionEffect.asset). Charge
+    ///    set the fuse length from 2026-11-10 to 2026-12-11; a duration is Time's verb (Canon finding:tempo-leaks),
+    ///    so the fuse moved to TIME with the same numbers.
     ///  • SPACE - the skimmer's size (authored on Manta.prefab's Skimmer.Scale, 20 → 40) and the energy the skim
     ///    gathers; skimming an opposing domain's prism primes it EXPLOSIVE, and at level 5 the skim pops its shield
     ///    first. The space card shows the energy.
     ///  • MASS (Decoy) - a collected elemental crystal leaves a decoy behind, which lasts longer with Mass
     ///    (<see cref="DecoyLifetimeFor"/>); at level 5 the omni crystal leaves one too.
-    ///  • TIME - Yawstery (the turn) and the soaring speed, with Soar unlocking at level 5 (not this asset).
+    ///  • TIME - Yawstery (the turn) and the soaring speed, with Soar unlocking at level 5 (not this asset); and how
+    ///    long the shared fuse runs when a plant resets it (<see cref="fuseSeconds"/> times <see cref="fuseScale"/>,
+    ///    read at each reset: <see cref="FuseSecondsFor"/>).
     /// </summary>
     [CreateAssetMenu(fileName = "MantaStingConfig",
         menuName = "ScriptableObjects/Vessel Actions/Manta Sting Config")]
@@ -54,19 +58,19 @@ namespace CosmicShore.Gameplay
         [Tooltip("Seconds the explosive lift takes to fade in.")]
         [SerializeField, Min(0f)] float explosiveLiftFadeSeconds = 0.25f;
 
-        [Header("Shared fuse (CHARGE card) - one timer for every bomb")]
-        [Tooltip("The shared fuse at the RESTING Charge level, seconds. Every new bomb resets it to the full length " +
+        [Header("Shared fuse (TIME sets its length; the Charge card shows it) - one timer for every bomb")]
+        [Tooltip("The shared fuse at the RESTING Time level, seconds. Every new bomb resets it to the full length " +
                  "(this times fuseScale), so every bomb on the board always goes off together. Bloomrush replaces " +
-                 "this resting length per intensity through MantaBombRules.FuseSecondsOverride; Charge still scales " +
+                 "this resting length per intensity through MantaBombRules.FuseSecondsOverride; Time still scales " +
                  "whichever applies.")]
         [SerializeField, Min(1f)] float fuseSeconds = 20f;
 
-        [Tooltip("CHARGE → the fuse: how many times fuseSeconds a plant resets the shared fuse to, by the planter's " +
-                 "Charge at that moment. x1 at rest, Max at Charge 10, extrapolated through the deficit and overcharge " +
-                 "bands; the floor keeps a drained Charge from collapsing the fuse. A plant at a higher Charge buys the " +
-                 "whole board the longer fuse. Charge used to scale the petals a bloom knocks loose - a petal is a whole " +
-                 "unit, too coarse a dial to tune (Garrett, 2026-11-10).")]
-        [SerializeField] ElementalFloat fuseScale = ElementalFloat.Multiplier(1f, 1.5f, Element.Charge, 0.5f);
+        [Tooltip("TIME → the fuse: how many times fuseSeconds a plant resets the shared fuse to, by the planter's " +
+                 "Time at that moment. x1 at rest, Max at Time 10, extrapolated through the deficit and overcharge " +
+                 "bands; the floor keeps a drained Time from collapsing the fuse. A plant at a higher Time buys the " +
+                 "whole board the longer fuse. Charge scaled this from 2026-11-10 to 2026-12-11 (a duration is Time's " +
+                 "verb, Canon finding:tempo-leaks); the numbers did not change.")]
+        [SerializeField] ElementalFloat fuseScale = ElementalFloat.Multiplier(1f, 1.5f, Element.Time, 0.5f);
 
         [Header("Planting")]
         [Tooltip("How much FASTER than the target the Manta must be moving to plant on a VESSEL (u/s). 0 = any " +
@@ -83,6 +87,12 @@ namespace CosmicShore.Gameplay
         [Tooltip("Blast MaxScale (sphere diameter) when the shared FUSE runs out, or the Manta hits a prism and " +
                  "sets the board off early. The omni crystal pays kabloomBlastScale x the bomb multiplier.")]
         [SerializeField, Min(1f)] float fuseBlastScale = 70f;
+
+        [Tooltip("CHARGE → every bloom's size: how many times its MaxScale a bomb blooms at (fuse, prism impact and " +
+                 "omni cash-out alike, and so the Contagion catch, which reads the bloom's scale), by the planter's " +
+                 "Charge when the bomb went on (snapshotted per bomb). x1 at rest, Max at Charge 10, floored for a " +
+                 "drained Charge. A harder sting reaches more of a pack; the petals a bloom takes stay flat.")]
+        [SerializeField] ElementalFloat blastScale = ElementalFloat.Multiplier(1f, 1.5f, Element.Charge, 0.5f);
 
         [Tooltip("Blast MaxScale per bomb when the OMNI crystal cashes the board, before the bomb multiplier.")]
         [SerializeField, Min(1f)] float kabloomBlastScale = 140f;
@@ -249,8 +259,8 @@ namespace CosmicShore.Gameplay
                 : Mathf.Min(omniScaleMultiplierMax, 1f + omniScalePerExtraBomb * (bombCount - 1));
 
         /// <summary>
-        /// CHARGE → the length a plant resets the shared fuse to, seconds: the resting length (a mode's override when one
-        /// is set, else <see cref="fuseSeconds"/>) times <see cref="fuseScale"/> at the planter's live Charge. The
+        /// TIME → the length a plant resets the shared fuse to, seconds: the resting length (a mode's override when one
+        /// is set, else <see cref="fuseSeconds"/>) times <see cref="fuseScale"/> at the planter's live Time. The
         /// executor reads it at each reset, on the one machine that simulates the bombs (no other machine runs the fuse),
         /// so the continuous level is the right one, and it is finer than any petal.
         /// </summary>
@@ -258,13 +268,25 @@ namespace CosmicShore.Gameplay
             Mathf.Max(1f, FuseSecondsAtRest * fuseScale.EvaluateLive(status));
 
         /// <summary>
-        /// <see cref="FuseSecondsFor"/> at a normalized Charge level (0 at rest, 1 at Charge 10, -0.5 to 1.5 at the band's
+        /// <see cref="FuseSecondsFor"/> at a normalized Time level (0 at rest, 1 at Time 10, -0.5 to 1.5 at the band's
         /// ends): the pure form, for tests and the numbers the docs quote.
         /// </summary>
-        public float FuseSecondsAtLevel(float chargeLevel01) =>
-            Mathf.Max(1f, FuseSecondsAtRest * fuseScale.EvaluateAtNormalizedLevel(chargeLevel01));
+        public float FuseSecondsAtLevel(float timeLevel01) =>
+            Mathf.Max(1f, FuseSecondsAtRest * fuseScale.EvaluateAtNormalizedLevel(timeLevel01));
 
-        /// <summary>The fuse at the resting Charge level: the mode's override when one is set, else the authored length.</summary>
+        /// <summary>
+        /// CHARGE → how many times its authored MaxScale each bloom of a bomb planted now grows to: <see cref="blastScale"/>
+        /// at the planter's live Charge. Read once at plant (the per-use snapshot, <c>MantaBombSnapshot.BlastMultiplier</c>)
+        /// on the machine that simulates the bombs; the bloom it relays to peers already carries the scaled size.
+        /// </summary>
+        public float BlastMultiplierFor(IVesselStatus status) =>
+            Mathf.Max(0.05f, blastScale.EvaluateLive(status));
+
+        /// <summary><see cref="BlastMultiplierFor"/> at a normalized Charge level (0 at rest, 1 at Charge 10): the pure form.</summary>
+        public float BlastMultiplierAtLevel(float chargeLevel01) =>
+            Mathf.Max(0.05f, blastScale.EvaluateAtNormalizedLevel(chargeLevel01));
+
+        /// <summary>The fuse at the resting Time level: the mode's override when one is set, else the authored length.</summary>
         float FuseSecondsAtRest => MantaBombRules.FuseSecondsOverride ?? fuseSeconds;
 
         /// <summary>MASS → how long one of this vessel's decoys waits to be taken, seconds.</summary>
@@ -276,7 +298,7 @@ namespace CosmicShore.Gameplay
     /// <summary>
     /// Mode-level dials for the Manta bomb system. A minigame that wants a different fuse (Bloomrush's per-intensity
     /// ladder) sets the override at round start and clears it on teardown; the executor reads it each time a bomb
-    /// resets the shared fuse. The override replaces the RESTING length only: the planter's Charge still scales it
+    /// resets the shared fuse. The override replaces the RESTING length only: the planter's Time still scales it
     /// (<see cref="MantaStingConfigSO.FuseSecondsFor"/>). Static by design, with the mandatory domain-reload reset.
     /// </summary>
     public static class MantaBombRules

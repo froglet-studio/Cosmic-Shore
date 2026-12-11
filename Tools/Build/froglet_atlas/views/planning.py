@@ -100,7 +100,8 @@ def build(ctx):
             cs = fl.concepts_of(con, slug, n)
             best = min((by[c]["now"] for c in cs), key=lambda s: list(STAND_NAME).index(s)) if cs else None
             v.add(nid, "shape", _short(n["t"]), parent, d=" ".join(n["t"].split()) if len(n["t"]) > 80 else None,
-                  st=best, url=f"flows.html#{slug}/{n['id']}", tg=[n.get("s", "").lower(), n.get("fill") or ""])
+                  st=best, url=f"flows.html#{slug}/{n['id']}", tg=[t for t in (f"{n.get('fill')} shapes" if n.get("fill") else "",
+                                                                  f"{n.get('s', '').lower().replace('_', ' ')}s" if n.get("s") else "") if t])
             if cs:
                 std_val[nid] = fl.WEIGHT[best]
         for e in f["edges"]:

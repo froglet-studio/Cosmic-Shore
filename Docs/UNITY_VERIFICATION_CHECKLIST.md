@@ -31075,3 +31075,40 @@ round takes from each pilot. Not run in Unity; refcompile only.
 - [ ] Charge 10: one hit on a rival steps every one of their element flowers down by two petals (one at Charge 0); a snipe still scores one point in Hood.
 - [ ] Two-player session (host + client Serpent): a client Serpent at Charge 10 strips two petals from the host's pilot (decided on the shooter's owner); the client's own recovery follows its Time.
 - [ ] Hood card text reads "Time reloads your rifle faster and Charge makes every hit strip more".
+## Manta: the fuse moves to Time, Charge sizes the bloom (2026-12-11, claude/canon-manta-charge)
+
+Canon `finding:tempo-leaks`. `MantaStingConfig.asset` `fuseScale` now reads Time (same 20 s -> 30 s); new `blastScale`
+(Charge, x1 -> x1.5) multiplies every bloom a bomb makes, snapshotted per bomb at plant. Not run in Unity; refcompile only.
+- [ ] Test Runner: `MantaFuseChargeTests` all pass (two new: the shipped elements, the bloom curve).
+- [ ] Freestyle Manta, Charge 0 then Charge 10 (debug levels): plant on a rival and let the fuse run out. The Charge 10 bloom is visibly half again as wide (70 -> 105 diameter); the fuse is 20 s either way.
+- [ ] Time 10, Charge 0: the fuse marker runs 30 s after a plant; the blooms are the resting size.
+- [ ] Omni cash-out at Charge 10 with three bombs: blooms are 1.5x their old size before the bomb multiplier; frame time holds (performance never changes design; report numbers only).
+- [ ] Charge 5 Contagion at Charge 10: the catch reaches the wider bloom's edge; contagion bombs bloom at the planter's snapshot size.
+- [ ] Inspector: `MantaStingConfig` shows `blastScale` (Charge) under the fuse blast scale, and `fuseScale` reads Time.
+## 🔴 Thresher element grammar: biggest blast on Charge, chain reach on Space (2026-12-11, `claude/canon-thresher-grammar`, NOT RUN IN EDITOR)
+- [ ] Toybox Vessel Changer, Thresher, collect Space crystals, release RT and turn hard: the slack chain lets the ball out further (x1 -> x1.4 of maxLen at Space 10); the camera still frames the ball.
+- [ ] Collect Charge crystals, bank chain kills (Space card gauge full): the released blast reaches x8 diameter at Charge 10 (x4 at rest); Space crystals no longer grow it.
+- [ ] Harvest (Thresher's Space game) I2/I3: plays; note how Space crystals now feel (reach, not blast).
+## 🔴 Orca element grammar: blasts on Charge, missile speed on Time (2026-12-11, `claude/canon-orca-grammar`, NOT RUN IN EDITOR)
+- [ ] Toybox Vessel Changer, Orca, collect Charge crystals: missile and bomb blasts grow (30 -> 46 u, 50 -> 76.7 u at Charge 10); missiles fly no faster.
+- [ ] Collect Time crystals: missiles fly faster and turn sharper (x1 -> x1.4), alongside the tank and boost.
+- [ ] Collect Space crystals: blasts stay the same size; the skimmer reach still grows (20 -> 40).
+### Scarab canon re-cut: shove recharge on Time, plate width on Charge, Mass grows the dais (2026-12-11, claude/canon-scarab-grammar)
+Canon findings `finding:tempo-leaks` (Scarab Charge) and `finding:scarab-swapped` (Mass half only; Space left as it was,
+see SCARAB.md §7). Not run in Unity: refcompile and gates only.
+- [ ] Run ScarabShoveCooldownTests: all pass (cooldown element Time; plate width x1 / x1.25 / x1.5 at Charge 0 / 5 / 10).
+- [ ] Freestyle Scarab, raise Charge to 10 (dev level keys or Charge crystals) and dash: the plate is visibly half again as wide as at rest and claims more prisms; its recharge (the Charge card's sweep) does not change with Charge.
+- [ ] Raise Time to 10: the shove recharges in about 2.1 s instead of 4.25 s (watch the Charge card's sweep), and the throttle behaves as before.
+- [ ] Raise Mass to 10, place a switch and thread a ball through it: the ring's mouth is the same size as at Mass 0 (24 u), and the dais that rises is about 2.5x larger than at Mass 0 with no clipping between wings. The Switch card's ball stays its rest size at every Mass level.
+- [ ] Scarab.prefab's ScarabHUDController shows no missing-field warning after the removed `placeSwitch` slot.
+## Shrike: the Void Lance under Charge, the Targeting Array under Space (finding:shrike-crossed, 2026-12-11)
+
+Branch `claude/canon-shrike-marks`. The map's Element for the two abilities swapped (each kept its button, label and
+L5 upgrade), the HUD's lance parts moved into the Charge slot and the array's parts (and missile count) into the Space
+slot, Salvo now gates on Space and Void Pierce on Charge, the executor's modes are named Lance / Paint / Sling. Not run
+in Unity: refcompile, `author_shrike_assets.py --check` and the icon kit's drift check only.
+- [ ] Freestyle, Shrike: the lower-right row reads, left to right, the Void Lance (beam card) · Nest · the Targeting Array (reticle card, with the missile count under it) · Void Sling; the chip on the first card is X and on the third Y. No `ValidateAbilityIconRow` warning in the console.
+- [ ] Press X: the FIRST (Charge) card turns the domain colour and its gauge is the lance cooldown; hold RT, the beam parts light. Press Y: the THIRD (Space) card turns the domain colour; collect a crystal, its count rises and its gauge fills.
+- [ ] Zoom (LT) in each mode: lance mode shows the Charge gem window, paint mode the Space kite with the lock-cone ring, sling mode the Time diamond.
+- [ ] Charge to level 10 (Fleet Codex/dev cheats): the beam is visibly wider; Charge 5 unlocks Void Pierce (the lance breaks super-shielded mass; the card's pierce part shows). Space to level 10: the lock-cone ring is wider; Space 5 unlocks Salvo (missiles twice as often; the second volley part shows while painting).
+- [ ] Tap the first and third cards on a phone: they select the lance and paint modes.
