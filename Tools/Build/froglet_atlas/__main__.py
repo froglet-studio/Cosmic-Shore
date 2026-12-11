@@ -731,7 +731,7 @@ def write_html(out: Path, html_dir: Path, web: bool = False):
         for sub in ("shards", "img", "views"):
             if (code / sub).is_dir():
                 shutil.copytree(code / sub, dc / sub)
-        packs.pack(html_dir)
+        packs.pack(html_dir, packs.GROUPS + packs.history_groups(html_dir))
     print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, tasks.html, flows.html, views/**, packs.json + packs/** + code/** if the code changed;"
           f" loops.html is `loop_atlas.py build --html`)")
 
