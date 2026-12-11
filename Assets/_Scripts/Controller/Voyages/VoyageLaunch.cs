@@ -86,6 +86,11 @@ namespace CosmicShore.Gameplay
                 CSDebug.LogWarning($"[Voyage] {request.Job.TemplateId} is locked for now - only the open voyages sail.");
                 return false;
             }
+            if (request.Kind == VoyageLaunchKind.Escort && VoyageToyDefinitionSO.Archived(NamedVoyage.EscortType))
+            {
+                CSDebug.LogWarning("[Voyage] The Ark escort is archived - only the open voyages sail.");
+                return false;
+            }
             gameData ??= ResolveGameData();
             if (!gameData)
             {
