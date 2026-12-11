@@ -15,7 +15,7 @@ import froglet_atlas as fa
 SRC = fa.ATLAS / "model" / "tour.yaml"
 PAGE = fa.ATLAS / "page" / "froglet.template.html"
 TOP_KEYS = {"title", "foot", "deep_hint", "next", "back", "done", "skip", "steps", "help", "keys"}
-STEP_KEYS = {"id", "at", "title", "say"}
+STEP_KEYS = {"id", "at", "title", "say", "needs", "unless"}
 MIN_STEPS, MAX_STEPS = 3, 7
 SAY_MAX = 170  # one plain sentence
 

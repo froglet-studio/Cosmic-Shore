@@ -4212,7 +4212,10 @@ window.__fa = {state: () => ({view: S.view, sel: S.sel && (S.sel.id || S.sel.lab
 // opens that card and only offers the tour in a toast; anything the person does first (click, key, scroll) puts it off
 // to the next visit. Esc skips, ? reopens it and lists every key.
 const TOUR = {on: false, i: 0, root: null, last: null, help: null};
-function tourDoc() { return (A.index && A.index.tour) || null; }
+function tourDoc() {  // a step that `needs` a view this map lacks (the guest map has no For you) is skipped; `unless` stands in
+  const d = A.index && A.index.tour; if (!d) return null;
+  return Object.assign({}, d, {steps: (d.steps || []).filter(s => (!s.needs || A.views[s.needs]) && !(s.unless && A.views[s.unless]))});
+}
 function tourSeen() { try { return localStorage.getItem('fa.tour') === '1'; } catch (e) { return true; } }  // no storage: never nag
 function tourMark() { try { localStorage.setItem('fa.tour', '1'); } catch (e) {} }
 function tourText(t) { return esc(String(t || '').replace(/\{views\}/g, String(A.order.length))); }
