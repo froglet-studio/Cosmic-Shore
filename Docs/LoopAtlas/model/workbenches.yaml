@@ -109,6 +109,23 @@ workbenches:
       pilot's name, home, faction or story lives in people.json, which the game shows: change it there with
       {skills} and run `python3 Tools/Build/author_pilot_scene_assets.py --check`. Finish with
       `python3 Tools/Build/lore.py check` and `python3 Tools/Build/lore.py questions`.
+  - id: insight
+    name: Act on this insight
+    for: {kinds: [insight]}
+    does: "Send this finding as a proposal, prefilled with what to do and why: it lands on the Proposed layer for a person to plan."
+    area: tooling
+    area_from: Area  # the card fact that names the area: an insight about the game lands in game, docs in tooling
+    fields:
+      - {id: what, label: "What to do (prefilled from the finding; edit it)", from: "card-fact:Do this", long: true}
+      - {id: why, label: "Why (the finding)", from: card-name, long: true}
+    title: "{what}"
+    note: "From the Froglet Atlas insight {id}: {why}. Do this: {what}"
+    prompt: |
+      In froglet-studio/Cosmic-Shore, act on the Froglet Atlas insight {id}: {why}. Do this: {what}. First check it
+      still holds: rerun `python3 Tools/Build/froglet_atlas insights --fresh` and read the nodes the insight flags (its
+      card in the Insights view lists them). Read who works there (`python3 Tools/Build/who_works_where.py query
+      <paths>`) and keep to their swim lanes. Make the smallest change that resolves it, show that the finding is gone
+      from a fresh `insights` run, and open a PR that names the insight id.
   - id: spark
     name: Spark an idea
     action: spark  # opened by the action bar's Spark button, not shown as a workbench chip
