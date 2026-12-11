@@ -1787,7 +1787,7 @@ function loopRecs() { const V = A.views.loops, kv = kitVessel(), roles = new Set
 function loopChrome() {
   const bar = $('#loopbar'), stage = $('#stage'); if (!bar) return;
   const on = S.view === 'loops' && !!loopRoot();
-  bar.hidden = !on; stage.classList.toggle('loops', on); if (!on) { $('#looppane').hidden = true; if (JW.on) walkStop(); return; }
+  bar.hidden = !on; stage.classList.toggle('loops', on); if (!on) { $('#looppane').hidden = true; if (JW.on) walkStop(); if (JA.on) allStop(); return; }
   const sel = S.sel && S.sel.kind === 'node' && S.sel.vid === 'loops' ? rec('loops', S.sel.id) : null, sl = sel && sel.loop, sm = (sel && sel.m) || {};
   stage.classList.toggle('keyon', !!LB.keyOn);
   const key = [LB.pane, S.drv || '', kitVessel(), S.sel && S.sel.id, LB.keyOn].join('|'); if (key === LB.key) return; LB.key = key;
@@ -1814,11 +1814,58 @@ function loopChrome() {
 const JW = {on: false, pi: 0, lay: 'now', i: 0, play: false, timer: 0, place: null, seen: null, busy: 0, trail: []};
 function walkData() { const lr = loopRoot(); const p = lr && lr.jn && lr.jn[JW.pi]; return p ? {lr, p, l: p.L[JW.lay]} : null; }
 function walkStart(pi, lay) {
+  if (JA.on) allStop();
   Object.assign(JW, {on: true, pi, lay, i: 0, play: true, trail: []});
   const w = walkData(); if (!w) return;
   JW.seen = new Set(w.l.s.map(x => w.lr.jl[x[0]]));
   LB.pane = 'map'; LB.key = ''; loopChrome(); $('#stage').classList.add('walking');
   walkGo(0);
+}
+// all six at once: a day scrubber; each player's token sits on the loop they were last in by that day (or on the
+// smallest circle drawn around it), and a player who has left shows as gone
+const JA = {on: false, lay: 'now', day: 1, play: false, timer: 0, max: 49};
+function allStart(lay) {
+  if (JW.on) walkStop();
+  const lr = loopRoot(); if (!lr || !lr.jn) return;
+  JA.max = Math.max(1, ...lr.jn.flatMap(p => (p.L[lay] ? p.L[lay].s.map(x => x[1]).concat([p.L[lay].fate[0] || 0]) : [])));
+  Object.assign(JA, {on: true, lay, day: 1, play: true});
+  LB.pane = 'map'; LB.key = ''; loopChrome(); $('#stage').classList.add('walking');
+  if (S.view === 'loops') { let top = S.anchor; while (top && top.par) top = top.par; if (top) flyTo(top, false); }
+  allGo(1);
+}
+function allStop() { clearTimeout(JA.timer); JA.on = false; JA.play = false; $('#jwalk').hidden = true; $('#stage').classList.remove('walking'); dirty = true; }
+function allGo(d) { clearTimeout(JA.timer); JA.day = Math.max(1, Math.min(JA.max, d)); allStrip(); dirty = true; if (JA.play && JA.day < JA.max) JA.timer = setTimeout(() => allGo(JA.day + 1), 900); else { JA.play = false; allStrip(); } }
+function allWhere() {
+  const lr = loopRoot(); if (!lr || !lr.jn) return [];
+  return lr.jn.map((p, i) => { const l = p.L[JA.lay]; if (!l) return null; let last = null, holes = 0; for (const x of l.s) { if (x[1] > JA.day) break; last = x; if (x[6] && x[1] === JA.day) holes++; }
+    const gone = l.fate[0] != null && l.fate[0] <= JA.day; return {i, n: p.n.split(',')[0], lid: last ? lr.jl[last[0]] : null, played: last && last[1] === JA.day, gone, hole: holes, why: gone ? l.fate[1] : ''}; }).filter(Boolean);
+}
+function allStrip() {
+  const el = $('#jwalk'); if (!JA.on) { el.hidden = true; return; } el.hidden = false;
+  const ws = allWhere(), week = Math.ceil(JA.day / 7);
+  el.innerHTML = `<div class="jh"><b>All six</b><span class="soft">${JA.lay === 'now' ? 'today' : 'with the proposals'} · day ${JA.day} of ${JA.max}, week ${week}</span><button data-ax title="Stop (Esc)" style="margin-left:auto">✕</button></div>
+    <div class="jl" style="font-weight:500">${ws.map(w => `<span style="white-space:nowrap;${w.gone ? 'color:var(--bad)' : w.played ? '' : 'color:var(--soft)'}">${esc(w.n)}${w.gone ? ' left' : w.lid ? ': ' + esc((rec('loops', w.lid) || {}).n || '') : ': not started'}${w.hole ? ' ⚠' : ''}</span>`).join(' · ')}</div>
+    <div class="jc"><button data-ap aria-label="${JA.play ? 'Pause' : 'Play'}">${JA.play ? '❚❚' : '▶'}</button><input type="range" min="1" max="${JA.max}" value="${JA.day}" aria-label="Day"><button data-ao>${JA.lay === 'now' ? 'With proposals' : 'Today'}</button></div>`;
+  el.querySelector('[data-ax]').onclick = allStop;
+  el.querySelector('[data-ap]').onclick = () => { JA.play = !JA.play; if (JA.play && JA.day >= JA.max) JA.day = 1; allGo(JA.day); };
+  el.querySelector('input').oninput = e => { JA.play = false; allGo(+e.target.value); };
+  el.querySelector('[data-ao]').onclick = () => { JA.lay = JA.lay === 'now' ? 'prop' : 'now'; allGo(JA.day); };
+}
+function drawAll() {
+  if (!JA.on || S.view !== 'loops') return;
+  const at = new Map(); for (const d of S.drawn) if (d[0].kind === 'node' && d[0].vid === 'loops') { const o = at.get(d[0].id); if (!o || d[3] > o[3]) at.set(d[0].id, d); }
+  const where = id => { let cur = id, guard = 0; while (cur && guard++ < 30) { const d = at.get(cur); if (d) return d; const r = rec('loops', cur); cur = r && r.p; } return null; };
+  const groups = new Map();
+  for (const w of allWhere()) { if (!w.lid) continue; const d = where(w.lid); if (!d) continue; const k = d[0].id; if (!groups.has(k)) groups.set(k, [d, []]); groups.get(k)[1].push(w); }
+  g.save(); g.font = '700 12px "Chakra Petch", sans-serif'; g.textBaseline = 'middle';
+  for (const [, [d, ws]] of groups) {
+    const [, X, Y, R] = d;
+    ws.forEach((w, j) => { const a = -Math.PI * 0.72 + j * 0.42, px = X + Math.cos(a) * R, py = Y + Math.sin(a) * R, col = w.gone ? CSS.soft : PAL[w.i % PAL.length];
+      g.globalAlpha = w.gone ? 0.6 : 1; g.fillStyle = col; g.beginPath(); g.arc(px, py, 9, 0, 6.2832); g.fill();
+      g.fillStyle = CSS.bg; g.textAlign = 'center'; g.fillText(w.gone ? '✕' : w.n.replace(/^The /, '')[0], px, py + 0.5);
+      if (R > 60 || ws.length === 1) { g.textAlign = 'left'; const t = w.n.replace(/^The /, '') + (w.hole ? ' ⚠' : ''), tw = g.measureText(t).width; g.globalAlpha = 0.85; g.fillStyle = CSS.bg; g.fillRect(px + 11, py - 8, tw + 6, 16); g.globalAlpha = 1; g.fillStyle = w.gone ? CSS.soft : CSS.ink; g.fillText(t, px + 14, py + 0.5); } });
+  }
+  g.restore();
 }
 function walkStop() { clearTimeout(JW.timer); Object.assign(JW, {on: false, play: false, place: null, seen: null}); $('#jwalk').hidden = true; $('#stage').classList.remove('walking'); dirty = true; }
 async function walkGo(i) {
@@ -1913,7 +1960,7 @@ function paneRender() {
       return `<div class="lane"><span class="lw">${lay === 'now' ? 'Today' : lay === 'prop' ? 'With the proposals' : 'Planned'}</span><div class="days" style="--n:${hz}">${bars}${gone ? `<b style="left:${(l.fate[0] - 0.5) / hz * 100}%" title="Leaves">✕</b>` : ''}</div>
         <span class="end ${gone ? 'gone' : 'stay'}">${gone ? 'Leaves on day ' + l.fate[0] : 'Still playing'} <button class="ln" data-walk="${pi}|${lay}" title="Play this walk on the map">Walk ▶</button></span></div>`;
     };
-    h = `<p class="lede">Six players walked through the loops for ${Math.ceil(hz / 7)} weeks, as the game is today and with the proposals. Each bar is a day they played; red days hit a hole. Press Walk to play one path on the map: the map follows them loop to loop and dims the loops they never reach.</p>` +
+    h = `<p class="lede">Six players walked through the loops for ${Math.ceil(hz / 7)} weeks, as the game is today and with the proposals. Each bar is a day they played; red days hit a hole. Press Walk to play one path on the map: the map follows them loop to loop and dims the loops they never reach. Or watch <button class="ln" data-all="now">all six, today ▶</button> <button class="ln" data-all="prop">all six, with the proposals ▶</button> day by day on the map.</p>` +
       jn.map((p, pi) => `<div class="jrow"><div><b>${esc(p.n)}</b><div class="who">${esc(p.dev)}${p.dv && p.dv.length ? ' · drivers: ' + esc(p.dv.join(', ')) : ''}</div></div><div>${Object.entries(p.L).map(([lay, l]) => lane(pi, lay, l)).join('')}</div></div>`).join('');
     // what they run into: every hole a walk hits today, by how many players hit it, where, and whether the proposals clear it
     const hit = {};
@@ -1955,6 +2002,7 @@ function paneRender() {
   }
   el.innerHTML = h + `<p class="muted foot">Kits in these panes and on the map show the ${esc(kvName)}.</p>`;
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goLoop(b.dataset.go));
+  el.querySelectorAll('[data-all]').forEach(b => b.onclick = () => allStart(b.dataset.all));
   el.querySelectorAll('[data-walk]').forEach(b => b.onclick = () => { const [pi, lay] = b.dataset.walk.split('|'); walkStart(+pi, lay); });
   el.querySelectorAll('[data-pl]').forEach(b => b.onclick = () => { LB.pane = 'map'; LB.key = ''; loopChrome(); showView('players'); });
   el.querySelectorAll('[data-idea]').forEach(b => b.onclick = () => { LB.pane = 'map'; LB.key = ''; loopChrome(); openIn('ideas', b.dataset.idea); });
@@ -2621,7 +2669,7 @@ function draw() {
   S.drawn = []; S.stepHits = []; budget = 5000;
   drawPlace(S.anchor, S.ax, S.ay, S.ar, 0);
   g.globalAlpha = 1;
-  drawWalk();
+  drawWalk(); drawAll();
 }
 let lastPulse = 0;
 function frame(now) { if (S.anim) S.anim(now); if (pulseOn && !document.hidden && now - lastPulse > 50) { lastPulse = now; dirty = true; } if (dirty) { dirty = false; pulseOn = false; draw(); crumbs(); dock(); loopChrome(); } requestAnimationFrame(frame); }
@@ -3423,6 +3471,9 @@ document.addEventListener('keydown', e => {
   if (VP.open) return;
   if ((e.key === 'v' || e.key === 'V') && !e.metaKey && !e.ctrlKey && !e.altKey) { openPicker(); e.preventDefault(); return; }
   // a journey walk: space plays or pauses, [ and ] step, Esc stops it
+  if (JA.on) { if (e.key === ' ') { JA.play = !JA.play; if (JA.play && JA.day >= JA.max) JA.day = 1; allGo(JA.day); e.preventDefault(); return; }
+    if (e.key === '[' || e.key === ']') { JA.play = false; allGo(JA.day + (e.key === ']' ? 1 : -1)); e.preventDefault(); return; }
+    if (e.key === 'Escape') { allStop(); e.preventDefault(); return; } }
   if (JW.on) { const w = walkData(), n = w ? w.l.s.length : 0;
     if (e.key === ' ') { JW.play = !JW.play; if (JW.play && JW.i >= n) JW.i = 0; walkGo(JW.i); e.preventDefault(); return; }
     if (e.key === '[' || e.key === ']') { JW.play = false; walkGo(JW.i + (e.key === ']' ? 1 : -1)); e.preventDefault(); return; }
