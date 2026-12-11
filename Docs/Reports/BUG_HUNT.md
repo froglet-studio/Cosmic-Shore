@@ -163,10 +163,10 @@
   `H-20261201-backend-09cf9c`) and the `launch-flags` 404 (E-930ca435ca, eight machines; Shombith's backend). No new
   phone session (the report still lists the 2026-11-02 one); `check_gamelist_scenes.py` is clean.
 - **Daily sweep, 2026-12-11 (236 branches): 336 open, 10 being checked after a fix** (346 issues, unchanged). Five
-  issues were seen since the 12-10 sweep; nothing was fixed in game code. New: two NullReferenceExceptions in the
-  render pipelines' own `MaterialPostprocessor.OnPostprocessAllAssets` during an asset import (URP's, E-18bfa45b5a,
-  and Shader Graph's Built-In one, E-db8386c321; Caleb's machine, also on Shombith's branch, 12-10 17:00 UTC,
-  edit mode, package code with no project frame). The one material committed to `bleeding-edge` in the day before,
+  issues were seen since the 12-10 sweep; nothing was fixed in game code. New to Caleb's machine (12-10 17:00 UTC; on
+  Shombith's since 2026-10-14): two NullReferenceExceptions in the render pipelines' own
+  `MaterialPostprocessor.OnPostprocessAllAssets` during an asset import (URP's, E-18bfa45b5a, and Shader Graph's
+  Built-In one, E-db8386c321; edit mode, package code with no project frame). The one material committed to `bleeding-edge` in the day before,
   `StoatLatchRing.mat`, names a shader that exists, so no asset here is shown to cause it; needs the import that ran
   (that minute's `Editor.log`) if it fires again. Seen again on Caleb's and Andrew's machines, not code: the Unity
   editor's account sign-in (E-742744315c, E-fffbda0c5b, E-8e979cd5be); signing in to the Unity Hub again is the
