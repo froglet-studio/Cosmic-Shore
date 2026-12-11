@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-11-after-a-pilot-has-been-ready-for-60-s-ma-16fe0e",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-11T12:42:05+00:00",
+  "area": "the Maelstrom hub ready-up",
+  "summary": "After a pilot has been ready for 60 s (MaelstromDataSO.StartWithoutThemSeconds) while someone is not, the host sees 'Start without them' in the hub; pressing it launches the round and the AI flies each unready pilot's seat on their own machine for that game only (new Player.NetMaelstromStandIn, cleared by the next scene load). No auto-start timer comes back: the host decides.",
+  "why": "Atlas hole round.party 1 (Garrett, 2026-12-11 plan); second half of PR 2808; Garrett 2026-12-11 overnight build",
+  "branch": "claude/atlas-maelstrom-host-start",
+  "lane": "maelstrom",
+  "commit": "70fe18e82",
+  "paths": [
+    "Assets/_SO_Assets/Maelstrom/MaelstromData.asset",
+    "Assets/_Scripts/Controller/Arcade/Maelstrom/MaelstromLobby.cs",
+    "Assets/_Scripts/Controller/Arcade/Maelstrom/MaelstromSceneView.cs",
+    "Assets/_Scripts/Controller/Arcade/Maelstrom/MaelstromStandInPilot.cs",
+    "Assets/_Scripts/Controller/Player/Player.cs"
+  ]
+}
