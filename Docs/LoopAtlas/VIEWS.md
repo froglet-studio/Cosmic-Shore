@@ -86,6 +86,7 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `term:` | a word of the atlas's glossary (`glossary.yaml`) or of the loop ladder (`term:tiers/<n>`, `term:drivers/<id>`) | `term:workbench` | terms view |
 | `law:` `finding:` `canon:` | a law of the canon (`Docs/Canon/laws.yaml`), a finding (where the game departs from one), and the Canon view's own records (`canon:check/<id>`, `canon:grammar/<Vessel>/<Element>`, `canon:faction/<type>`) | `law:element-grammar`, `finding:two-arks` | canon view |
 | `insight:` | an insight: a finding computed by crossing views (`insight:<detector>/<slug>`), regenerated on every build | `insight:docs/docs-team-md`, `insight:blind/l-round-time` | insights view (`insights.py`) |
+| `fy:` | the For you view's own cards: a person's day (`fy:person/<Name>`, `x` = its `P:`), what changed since yesterday (`fy:changed`, `fy:changed/<kind>`, `fy:changed/<lane>`) | `fy:person/Garrett` | for you view (`foryou.py`) |
 
 A generator that needs a new kind of thing adds a prefix here in the same PR. A view may hold ids it does not own
 (the fleet view places `f:` files under a vessel); it then writes only `p`/`c` for them, never their card, and the page
@@ -182,6 +183,9 @@ without a line in its generator:
 - **Insights** (`Tools/Build/froglet_atlas/insights.py`, after `near`): detectors cross every view and write the
   Insights view (§9); every record an insight `flags` gets `insights` back, and the lenses `insights` and
   `insight-severity` count them.
+- **For you** (`Tools/Build/froglet_atlas/foryou.py`, last): reads the Team, Tasks, Insights and People views (after
+  Worked on) and the history snapshot, and writes the For you view (§9): per person, what waits for them and what
+  changed since yesterday, each item the real node in the view that owns it. Adds nothing new to the map.
 
 ## 5. How the page puts it together
 
@@ -552,6 +556,7 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 
 | View | Root | What you zoom through | Generator | Status |
 | --- | --- | --- | --- | --- |
+| For you | `foryou` | Where a person starts the day: one card per person (`fy:person/<Name>`, core four first) whose brief says in sentences what waits for them, with boxes holding the real nodes: changes to their work to answer (`/approve`), open tasks assigned to them (critical, in progress, current jog first), open pull requests they wrote or are asked to review, hand-offs to them, insights in the areas, lanes, vessels and games they own, their ideas and requests waiting for a decision, what changed since yesterday (their areas first), what they worked on most and what they own. What changed (`fy:changed`) > the kind of thing (vessels, games, the atlas, systems) > each thing changed, one sentence per merged pull request. The page opens here on the signed-in person's card (or the name picked last) when no link names a view | `foryou.py` (a pass after Insights and Worked on, §4.1) | built |
 | Terms | `terms` | The atlas's own words (`glossary.yaml`: finding your way, what a view is made of, how work moves, workbenches, building on the atlas, game words) and the loop ladder (layers, tiers, drivers, handoffs) | `terms.py` | built |
 | Onboarding | `onboarding` | Every concept and fact needed to understand the game and the studio, on a ladder (form `ladder`): each points (`needs`) at what to understand first. A concept's card: description, examples, a five-question test drawn from generators, who passed it. Passes in the atlas database (`passes/<id>`), shown on each person's profile | `onboarding.py` + `Docs/Onboarding/concepts.yaml` | built |
 | Loops | `L:era` | The Loop Atlas: era > arcs > sessions > rounds > roles > combos > verbs > pulses, three layers | `loops.py` | built |

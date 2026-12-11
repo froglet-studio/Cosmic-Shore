@@ -90,6 +90,15 @@ terms:
     happens next, Who and when, Where it is written). Every view sits on exactly one shelf.
   code: Docs/LoopAtlas/model/shelves.yaml -> atlas.json `shelves`; `froglet_atlas check` names a view on no shelf
   see: [view-tabs, view]
+- id: for-you
+  term: For you
+  group: hub
+  aka: [your day]
+  is: The view the atlas opens on when it knows who you are. Your card says in sentences what waits for you (changes to
+    your work to answer, tasks, pull requests, hand-offs, insights in your areas, ideas waiting for a decision) and
+    what changed since yesterday; each box holds the real cards, one click from the view that owns them.
+  code: Tools/Build/froglet_atlas/foryou.py -> views/foryou; the page's landForYou picks the signed-in person
+  see: [shelf, view, insight]
 - id: node
   term: node
   group: hub
