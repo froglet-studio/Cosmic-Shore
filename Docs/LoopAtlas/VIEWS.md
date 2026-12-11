@@ -217,7 +217,9 @@ Every view is drawn in one grammar, and the page's key is generated from the vie
   names share; else runs of dates. When nothing groups them they become an
   **index** (form `index`): every one in one grid, its name written under it, biggest first or by name. Never letter
   ranges, never a chain of "the other N" circles. A generator that knows a better grouping (a subject, a game, a
-  vessel) makes its own groups (`bucket:` ids) and the page keeps them.
+  vessel) makes its own groups (`bucket:` ids) and the page keeps them. While a circle's things are too small to read,
+  a line under its name names its biggest ones; its card's **Inside** lists its groups as bars (tap one to fly there)
+  and how its things split by kind, status and layer.
 - **Form** (a record's `form`, or its kind's `form`, else by kind): `orbit` puts the children that are steps (loops,
   places, verbs, abilities) on a ring with the flow drawn round it, and packs the rest in the middle. Loops, hubs,
   places and vessels are orbits by default. A vessel's orbit draws each combo (its `Chain` fact, `Element: step → ...`)
