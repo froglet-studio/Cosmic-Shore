@@ -38,7 +38,13 @@ GROUPS = [
     ("designed", "Designed but never built",
      "Ideas drawn on the flow charts or written in the loop model that the game does not have, with no task on them."),
     ("docs", "Docs out of date with the code",
-     "Docs and LOCKED rules that name files which are no longer in the repo; a reader following them hits a dead end."),
+     "Docs and LOCKED rules that name files, C# types or members which are no longer in the repo; a reader following "
+     "them hits a dead end."),
+    ("locked", "LOCKED rules the code has moved on from",
+     "LOCKED rules whose files kept changing after the rule was set: the rule's owner should read those commits."),
+    ("skills", "Skills that send Claude to dead ends",
+     "Skills (.claude/skills) that name files, tools or other skills that no longer exist, so every session that "
+     "loads them starts from a wrong map."),
     ("forgotten", "Ideas everyone forgot",
      "Proposals and ideas that nothing links to: no task, no decision, no experiment, no commit."),
     ("homeless", "Work outside the repo with no home in the canon",
@@ -47,7 +53,14 @@ GROUPS = [
      "Records in two sources that share so many neighbours they are almost certainly about the same thing."),
     ("dangling", "Dangling links",
      "Relations that point at an id no view holds: a typo, a renamed thing, or a source the atlas does not read yet."),
+    ("lessons", "Lessons to teach",
+     "The same kind of finding in many places is a missing check or skill rule, not many chores: what to add, and "
+     "which skill or check to amend, so it stops recurring."),
 ]
+# the area a finding's proposal lands in (PROCESS.md areas: game, app, ai, art, launch, tooling)
+AREA = {"promised": "game", "blind": "app", "canon": "game", "uneven": "game", "designed": "game", "docs": "tooling",
+        "locked": "tooling", "skills": "tooling", "forgotten": "game", "homeless": "game", "twins": "tooling",
+        "dangling": "tooling", "lessons": "tooling"}
 GROUP_NAME = {g: n for g, n, _ in GROUPS}
 SEV_WORD = {3: "high", 2: "medium", 1: "low"}
 
@@ -57,7 +70,7 @@ HISTORICAL = ("Docs/Reports/", "Docs/prompts/", "/night/", "Docs/BranchArchive/"
               "_LOG", "AUDIT")
 PATH_RE = re.compile(r"(?<![\w/.-])((?:Assets|Tools|Docs|Port|ProjectSettings)/[\w./ -]*?"
                      r"\.(?:cs|md|asset|prefab|unity|shader|shadergraph|mat|py|json|yaml|uxml|uss|asmdef))(?![\w./-])")
-PLACEHOLDER = re.compile(r"(\.\.\.|…|<|>|\{|\}|\*|/[XxYy]\.|/Foo|/Bar|/Name\.|/MyNew|/New[A-Z]\w*\.|/Your|/Example)")
+PLACEHOLDER = re.compile(r"(\.\.\.|…|<|>|\{|\}|\*|/[XxYy]\.|/Foo|/Bar|/Name\.|/MyNew|/My[A-Z]|/New[A-Z]\w*\.|/Your|/Example|_x[_.]|_X[_.]|/x_)")
 
 
 def finding(det: str, key: str, n: str, nodes: list, do: str, sev: int, group: str, d: str = "",
@@ -129,6 +142,62 @@ class X:
     def exists(self, path: str) -> bool:
         return path in self.files or path.rstrip("/") in self.dirs
 
+    def git(self, *args: str) -> str:
+        return subprocess.run(["git", "-c", "gc.auto=0", "-C", str(self.repo), *args], capture_output=True, text=True,
+                              errors="replace").stdout
+
+    _code = None
+
+    def code(self) -> dict:
+        """The C# types in the repo now (name -> files) and the ones history deleted or renamed
+        (name -> (new name or None, commit, date)), from one `git grep` and one `git log`."""
+        if self._code is not None:
+            return self._code
+        types: dict[str, list] = collections.defaultdict(list)
+        for line in self.git("grep", "-o", "-E", r"\b(class|struct|enum|interface|record)\s+[A-Za-z_][A-Za-z0-9_]*",
+                             "--", "*.cs").splitlines():
+            f, _, decl = line.partition(":")
+            types[decl.split()[-1]].append(f)
+        gone: dict[str, tuple] = {}
+        sha = date = ""
+        for line in self.git("log", "-M", "--diff-filter=DR", "--name-status", "--format=@%h %ad", "--date=short",
+                             "--", "*.cs").splitlines():
+            if line.startswith("@"):
+                sha, date = line[1:].split(" ", 1)
+                continue
+            parts = line.split("\t")
+            if len(parts) < 2:
+                continue
+            old = parts[1].rsplit("/", 1)[-1][:-3]
+            new = parts[2].rsplit("/", 1)[-1][:-3] if parts[0].startswith("R") and len(parts) > 2 else None
+            if old in types or old in gone or new == old:
+                continue
+            gone[old] = (new if new in types else None, sha, date)
+        # a name still written in some C# file (an enum member, a property, a namespace) is not gone
+        camel = set(self.git("grep", "-h", "-o", "-E", r"\b[A-Z][a-z0-9]+[A-Z][A-Za-z0-9_]*", "--", "*.cs").split())
+        gone = {k: v for k, v in gone.items() if k not in camel}
+        self._code = {"types": dict(types), "gone": gone, "members": {}, "camel": camel}
+        return self._code
+
+    def member_gone(self, typ: str, member: str) -> bool:
+        """True when no C# file has the word `member` (checked in the type's own files first, then the repo)."""
+        memo = self.code()["members"]
+        if re.match(r"[A-Z][a-z0-9]+[A-Z]", member):
+            return member not in self.code()["camel"]
+        if member not in memo:
+            hit = False
+            for f in self.code()["types"].get(typ, []):
+                try:
+                    if re.search(r"\b" + re.escape(member) + r"\b", (self.repo / f).read_text(errors="ignore")):
+                        hit = True
+                        break
+                except OSError:
+                    pass
+            if not hit:  # past the budget, assume it exists: a false "gone" costs a reader more than a miss
+                hit = len(memo) >= 400 or bool(self.git("grep", "-l", "-w", "-F", "-m", "1", member, "--", "*.cs").strip())
+            memo[member] = not hit
+        return memo[member]
+
 
 # ---------------------------------------------------------------------------------------------------------------
 # detectors
@@ -166,7 +235,8 @@ def det_untested(X: X) -> list:
                            "(/vessel-ai) before the next playtest.", 2 if games_ else 1, "promised"))
     # QA items that failed and still name live things
     for i, r in sorted(X.view("tests").items()):
-        if r.get("k") == "qa" and r.get("st") in ("fail", "retest", "blocked"):
+        if r.get("k") == "qa" and r.get("st") in ("fail", "retest", "blocked") \
+                and not re.match(r"(superseded|replaced|retired)\b", r.get("n", ""), re.I):
             about = X.rel(i, "tests")
             out.append(finding("untested", f"qa-{i}", f"QA item “{r['n'][:80]}” is marked {r['st']}"
                                + (f" and names {', '.join(X.name(a) for a in about[:3])}" if about else ""),
@@ -187,7 +257,11 @@ def det_blind(X: X) -> list:
             (visits if today else later)[t] += 1
             if today and (r.get("st") == "churn" or "churn" in (r.get("tg") or [])):
                 churn[t] += 1
-    out = []
+    loop_file = {}
+    for f in sorted((X.repo / "Docs/LoopAtlas/model/loops").glob("*.yaml")):
+        for m in re.finditer(r"^- id: (\S+)", f.read_text(encoding="utf-8", errors="ignore"), re.M):
+            loop_file[m.group(1)] = f"Docs/LoopAtlas/model/loops/{f.name}"
+    out, quiet = [], []
     for i, r in sorted(X.view("loops").items()):
         if r.get("k") not in ("loop", "verb", "combo") or r.get("ly") in ("x", "plan", "prop"):
             continue
@@ -196,22 +270,34 @@ def det_blind(X: X) -> list:
         if X.rel(i, "measuredBy"):
             continue
         v, lv = visits.get(i, 0), later.get(i, 0)
-        if not v and not lv and r.get("k") != "loop":
+        if not v and not lv:
+            if r.get("k") == "loop":
+                quiet.append(i)
             continue
         personas = sorted({s.split("/")[0] for s in X.rel(i, "visitedBy")})
         sev = 3 if v >= 25 else 2 if v >= 8 or lv >= 40 else 1
         built = "built" if r.get("st") == "built" else "partly built"
         n = (f"Today's player journeys pass through “{r['n']}” {v} times, and no analytics event counts it" if v else
-             f"“{r['n']}” is {built} and the Proposed journeys pass through it {lv} times, yet no event counts it"
-             if lv else f"“{r['n']}” is {built}, and no analytics event counts it")
+             f"“{r['n']}” is {built} and the Proposed journeys pass through it {lv} times, yet no event counts it")
         if churn.get(i):
             n += f" ({churn[i]} journey{'s' if churn[i] > 1 else ''} churn{'' if churn[i] > 1 else 's'} there)"
             sev = max(sev, 2)
-        out.append(finding("blind", i, n, [i] + personas, "Name the event that counts one pass of this loop in its "
-                           "`measure` (model/loops) and add it to Docs/Analytics/instrumentation.yaml.", sev, "blind",
+        lid = i[2:]
+        do = (f"`game_completed` already carries the mode: add `{lid}` to its loops in Docs/LoopAtlas/instrumentation.yaml "
+              f"if one completed match of {r['n']} is one pass; otherwise give it a `measure` in {loop_file.get(lid, 'model/loops')}."
+              if lid.startswith("round.") else
+              f"Give `{lid}` a `measure` (the event that marks one pass) in {loop_file.get(lid, 'Docs/LoopAtlas/model/loops')}, "
+              "and if the game does not send that event yet, add it to Docs/Analytics/EVENT_SCHEMA.json.")
+        out.append(finding("blind", i, n, [i] + personas, do, sev, "blind",
                            size=max(v, lv // 3, 1), facts=[["Journey steps today", str(v)],
                                                          ["Journey steps, Proposed layer", str(lv)],
-                                                         ["Journeys that churn here today", str(churn.get(i, 0))]]))
+                                                         ["Journeys that churn here today", str(churn.get(i, 0))],
+                                                         ["Loop file", loop_file.get(lid, "—")]]))
+    if quiet:
+        out.append(finding("blind", "quiet-built-loops", f"{len(quiet)} built loops no journey passes through have no "
+                           f"event either ({_join([X.name(q) for q in quiet[:4]])}" + (", …)" if len(quiet) > 4 else ")"),
+                           quiet, "Give each a `measure` when its loop is next touched; until then nobody can tell "
+                           "whether anyone plays them.", 1, "blind", size=len(quiet)))
     return out
 
 
@@ -225,9 +311,12 @@ def det_canon(X: X) -> list:
         sev = w.get(r.get("st"), 1)
         nodes = [i] + X.rel(i, "breaks") + X.rel(i, "riskTo") + X.rel(i, "questionOf")
         law = X.rel(i, "breaks")
-        out.append(finding("canon", i.split(":", 1)[1], r["n"], nodes,
-                           f"Settle it against {X.name(law[0]) if law else 'the canon'}: change the game, or change "
-                           "the law with a dated decision (/canon-check).", sev, "canon",
+        sug = re.search(r"\*\*Suggested\.?\*\*\s*(.+?)(?:\n\n|$)", r.get("body") or "", re.S)
+        lawname = f"the law “{X.name(law[0])}”" if law else "the canon"
+        do = (f"{' '.join(sug.group(1).split())[:300].rstrip('.')}. If {lawname} is what should change instead, "
+              "record that as a dated decision (/canon-check)."
+              if sug else f"Change the game to match {lawname}, or change the law with a dated decision (/canon-check).")
+        out.append(finding("canon", i.split(":", 1)[1], r["n"], nodes, do, sev, "canon",
                            d=(r.get("d") or "")[:400]))
     # the lore never names a vessel
     vessels = [i for i, r in X.view("fleet").items() if r.get("k") == "vessel"]
@@ -344,12 +433,18 @@ def det_designed(X: X) -> list:
         shapes = len(X.rel(i, "holds"))
         about = [t for t in X.rel(i, "about") if not t.startswith("term:")]
         work = [t for a in about for t in X.rel(a, "work") if (X.rec(t).get("m") or {}).get("open")]
+        if r["st"] == "part" and work:
+            continue  # partly built and an open task is on it: work in progress, not a finding
         word = "absent from" if r["st"] == "absent" else "only partly in"
         sev = (3 if shapes >= 10 else 2) if r["st"] == "absent" else (2 if shapes >= 15 else 1)
         out.append(finding("designed", i.split(":", 1)[1],
                            f"“{r['n']}” is drawn on {shapes} flow-chart shape{'s' if shapes != 1 else ''} and is {word} the game"
                            + ("" if work else "; no open task is about it"),
-                           [i] + about, "Decide: plan it (a task and a loop change) or drop it from the charts.",
+                           [i] + about, (f"Decide at the next design review: give “{r['n']}” a task and a Planned loop, "
+                                         "or set its `now: dropped` in Docs/LoopAtlas/flows/concepts.yaml so nobody designs against it."
+                                         if r["st"] == "absent" else
+                                         f"Name the missing half of “{r['n']}” (the card's “The game today” says what "
+                                         "exists) and give it a task, or write in its `game` line (flows/concepts.yaml) that the rest was dropped."),
                            sev if not work else max(1, sev - 1), "designed", size=shapes,
                            facts=[["The game today", next((f[1] for f in r.get("f", []) if f[0] == "The game today"), "—")]]))
     for i, r in sorted(X.view("loops").items()):
@@ -361,42 +456,139 @@ def det_designed(X: X) -> list:
     return out
 
 
+CODE_SPAN = re.compile(r"`([A-Z][a-z0-9]+[A-Z][A-Za-z0-9]*)(?:\.([A-Za-z_][A-Za-z0-9_]*))?(?:\(\))?`")
+
+
+def stale_in(X: X, text: str) -> dict:
+    """What a doc's text names that the repo no longer has: files (gone or moved), C# types and members."""
+    dead, moved, types, members = [], [], [], []
+    for m in sorted(set(PATH_RE.findall(text))):
+        if PLACEHOLDER.search(m) or X.exists(m):
+            continue
+        top = m.split("/", 1)[0]  # Port/ mirrors Assets/ in C#: a twin there is not where the file moved
+        cand = [c for c in X.by_base.get(m.rsplit("/", 1)[-1], []) if c.split("/", 1)[0] == top]
+        (moved if len(cand) == 1 else dead).append((m, cand[0] if len(cand) == 1 else None))
+    code = X.code()
+    seen = set()
+    for typ, mem in CODE_SPAN.findall(text):
+        if (typ, mem) in seen:
+            continue
+        seen.add((typ, mem))
+        if typ in code["gone"]:
+            if typ not in [t for t, _ in types]:
+                types.append((typ, code["gone"][typ]))
+        elif mem and mem[0].isupper() and len(mem) > 3 and typ in code["types"] and X.member_gone(typ, mem):
+            members.append(f"{typ}.{mem}")
+    return {"dead": dead, "moved": moved, "types": types, "members": members}
+
+
+def _stale_count(st: dict) -> int:
+    return len(st["dead"]) + len(st["moved"]) + len(st["types"]) + len(st["members"])
+
+
+def _type_note(typ: str, g: tuple) -> str:
+    new, sha, date = g
+    return f"`{typ}` → `{new}` (renamed {date}, {sha})" if new else f"`{typ}` (deleted {date}, {sha})"
+
+
 def det_docs(X: X) -> list:
-    """Docs and LOCKED rules that name repo files which no longer exist."""
+    """Docs and LOCKED rules that name repo files, C# types or members which no longer exist. A file or type that is
+    gone from many docs at once is one finding (fix it everywhere); dated records (reports, prompts, logs) are left
+    alone, since they describe the past."""
     out = []
     docs = [i for i, r in X.view("docs").items() if r.get("k") == "md" and i.startswith("f:")]
-    by_folder = collections.defaultdict(list)
+    per: dict[str, dict] = {}
     for i in sorted(docs):
         path = i[2:]
+        if any(h in path for h in HISTORICAL):
+            continue
         try:
             text = (X.repo / path).read_text(encoding="utf-8", errors="ignore")
         except OSError:
             continue
-        dead, moved = [], []
-        for m in sorted(set(PATH_RE.findall(text))):
-            if PLACEHOLDER.search(m) or X.exists(m):
-                continue
-            top = m.split("/", 1)[0]  # Port/ mirrors Assets/ in C#: a twin there is not where the file moved
-            cand = [c for c in X.by_base.get(m.rsplit("/", 1)[-1], []) if c.split("/", 1)[0] == top]
-            (moved if len(cand) == 1 else dead).append((m, cand[0] if len(cand) == 1 else None))
-        if not dead and not moved:
+        st = stale_in(X, text)
+        if _stale_count(st):
+            per[path] = st
+    # the dead files and types the most docs still name (four or more): fix each everywhere in one pass
+    named = collections.defaultdict(list)
+    for path, st in per.items():
+        for m, _ in st["dead"]:
+            named[("file", m.rsplit("/", 1)[-1])].append(path)
+        for t, _ in st["types"]:
+            named[("type", t)].append(path)
+    shared = dict(sorted(((k, v) for k, v in named.items() if len(v) >= 4), key=lambda kv: -len(kv[1]))[:12])
+    for (kind, name), paths in sorted(shared.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        g = X.code()["gone"].get(name) if kind == "type" else None
+        what = f"The C# type `{name}`" if kind == "type" else f"`{name}`"
+        fix = (f"Replace `{name}` with `{g[0]}` in these {len(paths)} docs (renamed {g[2]}, {g[1]})" if g and g[0] else
+               f"Remove or replace `{name}` in these {len(paths)} docs" +
+               (f" (deleted {g[2]}, {g[1]})" if g else "; `git log --diff-filter=D -- '**/" + name + "'` shows what replaced it"))
+        out.append(finding("docs", f"shared-{kind}-{name}", f"{what} is gone, and {len(paths)} docs still send readers to it",
+                           [f"f:{p}" for p in paths], fix + ".", 2 if len(paths) >= 5 else 1, "docs", size=len(paths),
+                           facts=[["Docs", ", ".join(paths[:12]) + (" …" if len(paths) > 12 else "")]],
+                           tags=["stale-" + kind]))
+        for p in paths:
+            st = per[p]
+            if kind == "file":
+                st["dead"] = [(m, c) for m, c in st["dead"] if m.rsplit("/", 1)[-1] != name]
+            else:
+                st["types"] = [(t, x) for t, x in st["types"] if t != name]
+    # the instructions every session reads, and the 20 most out-of-date other docs, each get their own finding; the rest
+    # are summed up per folder (one finding a folder owner can work through)
+    core_p = lambda p: p.startswith(("Docs/claude/", "CLAUDE.md")) or p.endswith("SKILL.md")  # noqa: E731
+    ranked = sorted((p for p in per if _stale_count(per[p]) and not core_p(p)), key=lambda p: (-_stale_count(per[p]), p))
+    own = set(ranked[:20]) | {p for p in per if core_p(p) and _stale_count(per[p])}
+    folders = collections.defaultdict(list)
+    for p in ranked[20:]:
+        folders["/".join(p.split("/")[:2]) if p.count("/") >= 2 else (p.split("/")[0] if "/" in p else "(top level)")].append(p)
+    for folder, paths in sorted(folders.items(), key=lambda kv: (-sum(_stale_count(per[p]) for p in kv[1]), kv[0])):
+        k = sum(_stale_count(per[p]) for p in paths)
+        if len(paths) == 1:
+            own.add(paths[0])
             continue
-        hist = any(h in path for h in HISTORICAL)
-        k = len(dead) + len(moved)
-        core = path.startswith(("Docs/claude/", "CLAUDE.md", ".claude/skills/")) or path.endswith("SKILL.md")
-        sev = 1 if hist else (3 if k >= 5 or (core and k >= 2) else 2 if k >= 2 or core else 1)
-        ex = [m for m, _ in (dead + moved)[:3]]
-        n = f"{path} names {k} file{'s' if k > 1 else ''} no longer in the repo ({', '.join(e.rsplit('/', 1)[-1] for e in ex)}" \
-            + (", …)" if k > 3 else ")")
-        do = ("Update the paths" + (f"; {len(moved)} moved (e.g. now `{moved[0][1]}`)" if moved else "")
-              + ("; remove or mark as history the ones that were deleted" if dead else "") + ".")
-        f = finding("docs", path, n, [i], do, sev, "docs", size=k,
-                    facts=[["Gone", ", ".join(m for m, _ in dead[:8]) or "—"],
-                           ["Moved", ", ".join(f"{m} → {c}" for m, c in moved[:6]) or "—"],
-                           ["A dated record", "yes (lower priority)" if hist else "no"]])
-        by_folder[path.rsplit("/", 1)[0] if "/" in path else "(top level)"].append(f)
-    for fs in by_folder.values():
-        out += fs
+        tops = sorted(paths, key=lambda p: -_stale_count(per[p]))
+        out.append(finding("docs", f"folder-{folder}", f"{len(paths)} docs in {folder}/ name {k} files, C# types or "
+                           f"members the code no longer has (most in {tops[0].rsplit('/', 1)[-1]}, "
+                           f"{_stale_count(per[tops[0]])})", [f"f:{p}" for p in tops],
+                           f"Whoever owns {folder}/ walks these {len(paths)} docs (the facts list each doc's count; each "
+                           "doc's card names what is gone) and fixes or archives them in one pass.",
+                           2 if k >= 20 else 1, "docs", size=k, tags=["stale-folder"],
+                           facts=[["Docs", "; ".join(f"{p.rsplit('/', 1)[-1]} {_stale_count(per[p])}" for p in tops[:15])
+                                   + (" …" if len(tops) > 15 else "")]]))
+    for path, st in sorted(per.items()):
+        k = _stale_count(st)
+        if not k or path not in own:
+            continue
+        core = core_p(path)
+        sev = 3 if k >= 15 or (core and k >= 3) else 2 if k >= 4 or core else 1
+        names = [m.rsplit("/", 1)[-1] for m, _ in st["dead"] + st["moved"]] + [t for t, _ in st["types"]] + st["members"]
+        parts = []
+        if st["dead"] or st["moved"]:
+            nf = len(st["dead"]) + len(st["moved"])
+            parts.append(f"{nf} file{'s' if nf > 1 else ''}")
+        if st["types"]:
+            parts.append(f"{len(st['types'])} C# type{'s' if len(st['types']) > 1 else ''}")
+        if st["members"]:
+            parts.append(f"{len(st['members'])} member{'s' if len(st['members']) > 1 else ''}")
+        n = f"{path} names {_join(parts)} that the code no longer has ({', '.join(names[:3])}" + (", …)" if k > 3 else ")")
+        steps = []
+        if st["moved"]:
+            steps.append("point " + ", ".join(f"`{m.rsplit('/', 1)[-1]}` at `{c}`" for m, c in st["moved"][:3])
+                         + (" and the rest that moved" if len(st["moved"]) > 3 else ""))
+        ren = [(t, g) for t, g in st["types"] if g[0]]
+        if ren:
+            steps.append("rename " + ", ".join(f"`{t}` to `{g[0]}`" for t, g in ren[:3]))
+        if st["dead"] or len(ren) < len(st["types"]) or st["members"]:
+            gone = [m.rsplit("/", 1)[-1] for m, _ in st["dead"]] + [t for t, g in st["types"] if not g[0]] + st["members"]
+            steps.append(f"cut or replace what was deleted ({', '.join(gone[:3])}{', …' if len(gone) > 3 else ''})")
+        do = (steps[0][0].upper() + steps[0][1:] + "".join("; " + x for x in steps[1:]) + ".") if steps else "Update it."
+        tags = (["stale-file"] if st["dead"] else []) + (["moved-file"] if st["moved"] else []) + \
+               (["stale-type"] if st["types"] else []) + (["stale-member"] if st["members"] else [])
+        out.append(finding("docs", path, n, [f"f:{path}"], do, sev, "docs", size=k, tags=tags,
+                           facts=[["Gone", ", ".join(m for m, _ in st["dead"][:8]) or "—"],
+                                  ["Moved", ", ".join(f"{m} → {c}" for m, c in st["moved"][:6]) or "—"],
+                                  ["C# types gone", "; ".join(_type_note(t, g) for t, g in st["types"][:6]) or "—"],
+                                  ["Members gone", ", ".join(st["members"][:8]) or "—"]]))
     # LOCKED rules naming missing files
     for i, r in sorted(X.view("decisions").items()):
         if r.get("k") != "rule":
@@ -410,6 +602,182 @@ def det_docs(X: X) -> list:
                                "Point the rule at the file that does the job now, or retire the rule with a dated "
                                "decision; a LOCKED rule on a dead path guards nothing.", 3, "docs", size=len(gone),
                                facts=[["Gone", ", ".join(gone)]]))
+    return out
+
+
+LOCK_RE = re.compile(r"LOCKED(?: rule)?,?\s*\(?([A-Z][a-z]+),?\s+(20\d\d-\d\d-\d\d)|\(LOCKED(?: rule)?,\s*([A-Z][a-z]+),?\s+"
+                     r"(20\d\d-\d\d-\d\d)")
+CODE_EXT = (".cs", ".py", ".shader", ".shadergraph", ".asset", ".prefab", ".mat", ".unity", ".uxml", ".uss", ".json",
+            ".yaml", ".sh", ".asmdef")
+
+
+def _rule_text(X: X, path: str, line: int) -> str:
+    """The rule's own text: its section (a `##` heading) or its paragraph, from the doc."""
+    try:
+        lines = (X.repo / path).read_text(encoding="utf-8", errors="ignore").splitlines()
+    except OSError:
+        return ""
+    i = max(0, min(line - 1, len(lines) - 1))
+    j = i + 1
+    if lines[i].startswith("#"):
+        while j < len(lines) and not lines[j].startswith("#"):
+            j += 1
+    elif re.match(r"\s*([-*|]|\d+\.)\s", lines[i]):  # a list item: its own line and its indented continuation
+        while j < len(lines) and lines[j].startswith(("  ", "\t")) and not re.match(r"\s*([-*|]|\d+\.)\s", lines[j]):
+            j += 1
+    else:
+        while j < len(lines) and lines[j].strip() and not lines[j].startswith(("#", "- ", "* ", "**")):
+            j += 1
+    return "\n".join(lines[i:j])
+
+
+def det_locked(X: X) -> list:
+    """LOCKED rules whose governed files (the code its text names: paths and C# types) changed after the rule's date,
+    with the commits, so the owner can read them against the rule."""
+    rules = []
+    for i, r in sorted(X.view("decisions").items()):
+        if r.get("k") != "rule" or not r.get("t") or "LOCKED" not in (r.get("d") or ""):
+            continue
+        where = next((f[1] for f in r.get("f", []) if f[0] == "Where"), "")
+        path, _, ln = where.rpartition(":")
+        if not path or not ln.isdigit():
+            continue
+        if re.match(r"[`>]", r.get("d", "")) or path.endswith("INDEX.md"):
+            continue  # an index line describing another doc, or a generated banner: not a rule
+        text = _rule_text(X, path, int(ln)) or r.get("d", "")
+        m = LOCK_RE.search(r.get("d", "")) or LOCK_RE.search(text)
+        owner = (m.group(1) or m.group(3)) if m else (r.get("who") or ["P:?"])[0][2:]
+        date = (m.group(2) or m.group(4)) if m else str(r["t"][0])[:10]
+        files = {f for f in PATH_RE.findall(text) if X.exists(f) and f.endswith(CODE_EXT)}
+        for typ, _ in CODE_SPAN.findall(text):
+            for f in X.code()["types"].get(typ, [])[:2]:
+                if f.startswith("Assets/"):
+                    files.add(f)
+        files -= {"Docs/claude/LOCKED_RULES.md", "CLAUDE.md"}
+        if files:
+            rules.append((i, r, owner, date, sorted(files)))
+    if not rules:
+        return []
+    since = min(d for _, _, _, d, _ in rules)
+    commits, cur = [], None
+    for line in X.git("log", f"--since={since}", "--no-merges", "--name-only", "--format=@%h|%ad|%an|%s",
+                      "--date=short").splitlines():
+        if line.startswith("@"):
+            sha, date, who, subj = (line[1:].split("|", 3) + ["", "", ""])[:4]
+            cur = {"sha": sha, "date": date, "who": who, "subj": subj, "files": set()}
+            commits.append(cur)
+        elif line.strip() and cur is not None:
+            cur["files"].add(line.strip())
+    by_rule: dict[tuple, list] = collections.defaultdict(list)  # one rule said in several docs is one rule
+    for i, r, owner, date, files in rules:
+        by_rule[(owner, date)].append((i, r, files))
+    out = []
+    for (owner, date), said in sorted(by_rule.items()):
+        said.sort(key=lambda x: (not x[1].get("path", "").endswith("LOCKED_RULES.md"), x[1].get("path") != "CLAUDE.md",
+                                 len(x[1]["n"])))
+        i, r, _ = said[0]
+        files = sorted({f for _, _, fs_ in said for f in fs_})
+        fs = set(files)
+        hits = [c for c in commits if c["date"] > date and c["files"] & fs
+                and owner.lower() not in c["who"].lower()]
+        if len(hits) < 3:
+            continue
+        touched = collections.Counter(f for c in hits for f in c["files"] & fs)
+        who = collections.Counter(c["who"] for c in hits)
+        title = re.split(r"\s*\(LOCKED|\s*\(\w+, 20\d\d|:\s", re.sub(r"[*`>]", "", r["n"]).strip())[0].strip(" .")[:80]
+        sec = next((d for d in X.view("docs") if d.startswith(f"s:{r.get('path', '')}#") and
+                    fa.slug(title)[:30] in d), None)
+        out.append(finding("locked", f"{i}", f"Since “{title}” was locked ({owner}, {date}), {len(hits)} commits by "
+                           f"{_join([w.split()[0] for w, _ in who.most_common(3)])} changed the files it governs "
+                           f"({', '.join(f.rsplit('/', 1)[-1] for f, _ in touched.most_common(3))})",
+                           [i, sec or f"f:{r.get('path', '')}", f"P:{owner}"] + [x for x, _, _ in said[1:4]]
+                           + [f"f:{f}" for f, _ in touched.most_common(6)],
+                           f"{owner} reads the {min(len(hits), 8)} newest of these commits against the rule (newest: "
+                           f"{hits[0]['sha']} “{hits[0]['subj'][:60]}”); revert or fix any that break it, or add a "
+                           "dated note to the rule if it has moved on.", 2 if len(hits) >= 10 else 1, "locked",
+                           size=len(hits),
+                           facts=[["Owner", owner], ["Locked on", date], ["Commits since", str(len(hits))],
+                                  ["Said in", ", ".join(x[1].get("path", "") for x in said[:6])],
+                                  ["Files it governs", ", ".join(files[:10]) + (" …" if len(files) > 10 else "")],
+                                  ["Newest commits", "; ".join(f"{c['sha']} {c['date']} {c['who'].split()[0]}: "
+                                                               f"{c['subj'][:70]}" for c in hits[:8])]]))
+    out.sort(key=lambda f: -f["size"])
+    return out[:12]
+
+
+SKILL_REF = re.compile(r"(?:(?<=[\s`(\"'])|^)/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)(?=[\s`),.;:\"']|$)", re.M)
+
+
+def det_skills(X: X) -> list:
+    """Skills that name files, C# types or other skills that are gone: every session that loads one starts wrong."""
+    root = X.repo / ".claude/skills"
+    if not root.is_dir():
+        return []
+    names = {p.name for p in root.iterdir() if (p / "SKILL.md").exists()}
+    old: dict[str, tuple] = {}  # a skill that was deleted or renamed: name -> (new name or None, commit, date)
+    sha = date = ""
+    for line in X.git("log", "-M", "--diff-filter=DR", "--name-status", "--format=@%h %ad", "--date=short", "--",
+                      ".claude/skills").splitlines():
+        if line.startswith("@"):
+            sha, date = line[1:].split(" ", 1)
+            continue
+        parts = line.split("\t")
+        if len(parts) >= 2 and parts[1].endswith("/SKILL.md"):
+            o = parts[1].split("/")[-2]
+            n = parts[2].split("/")[-2] if parts[0].startswith("R") and len(parts) > 2 else None
+            if o not in names and o not in old:
+                old[o] = (n if n in names else None, sha, date)
+    out, never = [], collections.defaultdict(set)
+    for name in sorted(names):
+        text = ""
+        for md in sorted((root / name).rglob("*.md")):
+            text += md.read_text(encoding="utf-8", errors="ignore") + "\n"
+        st = stale_in(X, text)
+        refs = sorted({m for m in SKILL_REF.findall(text) if m not in names})
+        gone_sk = [(m, old[m]) for m in refs if m in old]
+        for m in refs:
+            if m not in old and "-" in m:
+                never[m].add(name)
+        k = _stale_count(st) + len(gone_sk)
+        if not k:
+            continue
+        bits = [m.rsplit("/", 1)[-1] for m, _ in st["dead"] + st["moved"]] + [t for t, _ in st["types"]] + \
+               ["/" + m for m, _ in gone_sk] + st["members"]
+        steps = [f"`/{m}` is now `/{g[0]}`" for m, g in gone_sk if g[0]] + \
+                [f"`{m.rsplit('/', 1)[-1]}` is now `{c}`" for m, c in st["moved"][:3]] + \
+                [f"`{t}` is now `{g[0]}`" for t, g in st["types"] if g[0]]
+        gone_n = len(st["dead"]) + sum(1 for _, g in gone_sk if not g[0]) + sum(1 for _, g in st["types"] if not g[0])
+        gone_names = [m.rsplit("/", 1)[-1] for m, _ in st["dead"]] + ["/" + m for m, g in gone_sk if not g[0]] + \
+                     [t for t, g in st["types"] if not g[0]]
+        do = f"Edit .claude/skills/{name}/SKILL.md: " + "; ".join(steps[:4] + ([("cut or replace the one that was deleted" if gone_n == 1 else
+                                                                   f"cut or replace the {gone_n} that were deleted")
+                                                                  + f" ({', '.join(gone_names[:3])}{', …' if gone_n > 3 else ''})"
+                                                                  + "; a line that says it was retired on purpose can stay"]
+                                                                 if gone_n else [])) + "."
+        use = (X.rec(f"skill:{name}").get("m") or {}).get("PRs in 90 days", 0)  # the tools view's usage snapshot
+        sev = 3 if k >= 6 else 2 if k >= 2 else 1
+        if use >= 15:  # a skill sessions load every week: its dead ends cost the most
+            sev = min(3, sev + 1)
+        out.append(finding("skills", name, f"The /{name} skill names {k} thing{'s' if k > 1 else ''} that no longer "
+                           f"exist{'s' if k == 1 else ''} ({', '.join(bits[:3])}" + (", …)" if k > 3 else ")")
+                           + (f", and {use} pull requests in 90 days used it" if use >= 15 else ""),
+                           [f"skill:{name}"], do, sev, "skills", size=k,
+                           tags=(["stale-skill-ref"] if gone_sk else []) + (["stale-file"] if st["dead"] else [])
+                           + (["moved-file"] if st["moved"] else []) + (["stale-type"] if st["types"] else [])
+                           + (["stale-member"] if st["members"] else []),
+                           facts=[["Used in", f"{use} pull requests in 90 days"],
+                                  ["Files gone", ", ".join(m for m, _ in st["dead"][:8]) or "—"],
+                                  ["Moved", ", ".join(f"{m} → {c}" for m, c in st["moved"][:6]) or "—"],
+                                  ["Skills gone", ", ".join(f"/{m}" + (f" → /{g[0]}" if g[0] else f" (deleted {g[2]})")
+                                                            for m, g in gone_sk) or "—"],
+                                  ["C# types gone", "; ".join(_type_note(t, g) for t, g in st["types"][:6]) or "—"]]))
+    for m, who in sorted(never.items(), key=lambda kv: -len(kv[1])):
+        if len(who) >= 3:
+            out.append(finding("skills", f"missing-{m}", f"{len(who)} skills send sessions to `/{m}`, and no such skill "
+                               "has ever existed", [f"skill:{w}" for w in sorted(who)],
+                               f"Write the /{m} skill (/skill-creator) or change the {len(who)} skills to name what "
+                               "does that job today.", 2, "skills", size=len(who),
+                               facts=[["Named in", ", ".join("/" + w for w in sorted(who))]]))
     return out
 
 
@@ -452,6 +820,7 @@ def det_homeless(X: X) -> list:
         return out
     y, m = int(latest[:4]), int(latest[5:7])
     cutoff = f"{y - 1:04d}-{m:02d}"
+    items = []
     for vid, kinds in (("figma", ("design", "figjam")), ("notion", ("design", "lore"))):
         for i, r in sorted(X.view(vid).items()):
             if r.get("k") not in kinds:
@@ -462,17 +831,58 @@ def det_homeless(X: X) -> list:
             links = [t for n in ("same", "about", "docs", "in") for t in X.rel(i, n) if t.startswith(canon_pre)]
             if links:
                 continue
+            if re.search(r"\btemplate\b|\(\d\)$", r.get("n", ""), re.I):
+                continue  # a template or a duplicated page is not design work
+            where = next((f[1] for f in r.get("f", []) if f[0] == "Where"), "") if vid == "notion" else ""
+            items.append((vid, i, r, end, " / ".join(where.split(" / ")[:2]) if where and where != "top level" else ""))
+    groups = collections.defaultdict(list)
+    for it in items:
+        groups[(it[0], it[4])].append(it)
+    tumult = "tumult" in X.views
+    for (vid, where), its in sorted(groups.items()):
+        if where and len(its) >= 3:
+            names = [r["n"] for _, _, r, _, _ in its]
+            tum = tumult and "tumult" in (where + " ".join(names)).lower()
+            out.append(finding("homeless", f"{vid}-{where}", f"{len(its)} Notion pages under “{where}” (last edited "
+                               f"{max(e for _, _, _, e, _ in its)}) link to no loop, vessel, game card or flow "
+                               f"(“{names[0][:40]}”, “{names[1][:40]}”, …)", [i for _, i, _, _, _ in its],
+                               ("These are Tumult pages: link them to the Tumult view's records (`links` in "
+                                "Docs/LoopAtlas/views-in/notion/pages.json) so the tabletop canon and the game's meet."
+                                if tum else
+                                "Read the section once and link each page to what it is about (`links` in "
+                                "Docs/LoopAtlas/views-in/notion/pages.json), or mark the section superseded "
+                                "(/cross-source-assimilation)."), 1, "homeless", size=len(its),
+                               facts=[["Pages", "; ".join(n[:60] for n in names[:10])]]))
+            continue
+        for _, i, r, end, _ in its:
             src = "FigJam board" if r.get("k") == "figjam" else "Figma file" if vid == "figma" else \
                 ("Notion lore page" if r.get("k") == "lore" else "Notion design page")
             out.append(finding("homeless", f"{vid}-{i}", f"{src} “{r['n'][:70]}” (last edited {end}) is linked to no "
                                "loop, vessel, game card or flow", [i],
-                               "Link it (`same`) to what it is about, import it as a flow chart, or mark it "
-                               "superseded (/cross-source-assimilation).", 2 if vid == "figma" else 1, "homeless"))
+                               ("Link it to what it is about (`links` in Docs/LoopAtlas/views-in/notion/pages.json), "
+                                "or mark it superseded (/cross-source-assimilation)." if vid == "notion" else
+                                "Import it as a flow chart (Tools/Build/froglet_atlas/import_figjam.py) or link it to "
+                                "what it is about (/cross-source-assimilation)."), 2 if vid == "figma" else 1,
+                               "homeless"))
     return out
 
 
+STOP = set("the a an and of in on to for with from by is are its it this that design document doc docs page notes "
+           "draft v1 v2 v3 new old plan game games system systems class concept concepts every each one".split())
+SAME_IN = {"notion": "its `links` in Docs/LoopAtlas/views-in/notion/pages.json",
+           "drive": "its `links` in Docs/LoopAtlas/views-in/drive/files.json",
+           "planning": "the concept's `about` in Docs/LoopAtlas/flows/concepts.yaml"}
+
+
+def _words(name: str) -> set:
+    return {w for w in re.findall(r"[a-z]{4,}", name.lower()) if w not in STOP} | \
+           {w[:-1] for w in re.findall(r"[a-z]{5,}", name.lower()) if w.endswith("s") and w[:-1] not in STOP}
+
+
 def det_twins(X: X) -> list:
-    """Pairs across sources the `near` scores tie tightly that no relation links."""
+    """Pairs across sources the `near` scores tie tightly, that share a word of their names, and that no relation
+    links. Closeness alone pairs hubs (a page about everything sits near every loop); a shared name word makes it a
+    subject, so a person can check the pair in a minute."""
     out = []
     outside = ("notion", "drive", "planning")
     inside = ("loops", "fleet", "games", "lore", "canon", "systems")
@@ -480,20 +890,23 @@ def det_twins(X: X) -> list:
     for (a, b), s in X.near.items():
         ha, hb = X.home.get(a), X.home.get(b)
         if ha in outside and hb in inside and X.rec(a).get("k") in TWIN_KINDS:
-            pairs.append((s, a, b))
+            shared = _words(X.name(a)) & _words(X.name(b))
+            if shared:
+                pairs.append((s, a, b, sorted(shared)))
     seen = set()
-    for s, a, b in sorted(pairs, key=lambda p: (-p[0], p[1], p[2])):
+    for s, a, b, shared in sorted(pairs, key=lambda p: (-p[0], p[1], p[2])):
         ra = X.rec(a).get("r") or {}
         linked = any(b in v for k, v in ra.items() if k != "near") or any(
             a in v for k, v in (X.rec(b).get("r") or {}).items() if k != "near")
-        if linked or a in seen:
+        if linked or a in seen or b in seen:
             continue
-        seen.add(a)
+        seen.update((a, b))
         out.append(finding("twins", f"{a}-{b}", f"“{X.name(a)[:60]}” ({X.home[a]}) and “{X.name(b)[:60]}” "
-                           f"({X.home[b]}) share most of their neighbours but are not linked", [a, b],
-                           f"If they are about the same thing, add `same` between them in the {X.home[a]} source.",
-                           2 if s >= 3 else 1, "twins", facts=[["Closeness", f"{s:.1f}"]]))
-        if len(out) >= 25:
+                           f"({X.home[b]}) both name “{shared[0]}” and share most of their neighbours, yet nothing "
+                           "links them", [a, b],
+                           f"Open both; if they are one subject, add `{b}` to {SAME_IN.get(X.home[a], 'its `same` links')}.",
+                           1, "twins", facts=[["Closeness", f"{s:.1f}"], ["Shared words", ", ".join(shared)]]))
+        if len(out) >= 12:
             break
     return out
 
@@ -501,6 +914,7 @@ def det_twins(X: X) -> list:
 def det_dangling(X: X) -> list:
     """Relation targets no view holds, grouped by where they come from."""
     groups = collections.defaultdict(list)
+    commits: set = set()
     for vid, v in X.views.items():
         for id, r in v.records.items():
             for name, lst in (r.get("r") or {}).items():
@@ -510,17 +924,34 @@ def det_dangling(X: X) -> list:
                     if X.held(t):
                         continue
                     if t.startswith(("f:", "d:")):
-                        if X.exists(t[2:].rstrip("/")) or vid in ("time", "studio", "people"):
-                            continue  # history and open PRs name files that are gone or not merged yet
+                        if X.exists(t[2:].rstrip("/")) or vid in ("time", "studio", "people", "team") or "*" in t:
+                            continue  # history, approvals and open PRs name files that are gone; a glob is a pattern
+                    elif t.startswith("pr:"):
+                        continue  # a merged PR no view holds opens on GitHub (the PR cache is local-only)
+                    elif t.startswith("commit:"):
+                        commits.add(t[7:])
+                        continue
                     elif t.startswith(("t:", "m:", "n:", "o:", "v:", "s:", "img:", "L:", "code")):
                         continue  # the code view resolves these when it is built
                     pre = t.split(":", 1)[0] + ":" if ":" in t else "(no prefix)"
                     groups[(vid, name, pre)].append((id, t))
+    if commits:  # a commit no view holds opens on GitHub when it exists; a sha git does not know is a typo
+        res = subprocess.run(["git", "-C", str(X.repo), "cat-file", "--batch-check"], input="\n".join(sorted(commits)),
+                             capture_output=True, text=True).stdout.splitlines()
+        bad = {c for c, line in zip(sorted(commits), res) if line.endswith("missing")}
+        for vid, v in X.views.items():
+            for id, r in v.records.items():
+                for name, lst in (r.get("r") or {}).items():
+                    if name not in ("near", "insights", "flags"):
+                        for t in lst:
+                            if t.startswith("commit:") and t[7:] in bad and not X.held(t):
+                                groups[(vid, name, "commit:")].append((id, t))
     out = []
     for (vid, name, pre), lst in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])):
         targets = list(dict.fromkeys(t for _, t in lst))
         sources = list(dict.fromkeys(i for i, _ in lst))
         why = ("files that are not in the repo any more" if pre in ("f:", "d:") else
+               "commits git does not know (a short or mistyped sha)" if pre == "commit:" else
                "a group of another view (groups are never cross-linked)" if pre == "bucket:" else
                f"`{pre}` ids no view holds")
         sev = 2 if len(lst) >= 20 else 1
@@ -534,10 +965,75 @@ def det_dangling(X: X) -> list:
     return out
 
 
+# Lessons: a kind of finding seen in many places is one missing rule. (test, min count, name, skill to amend, the rule to
+# add to it, the check that would catch the next one)
+LESSONS = [
+    (lambda f: f["det"] in ("docs", "skills") and {"stale-type", "stale-member"} & set(f["tags"]), 5,
+     "C# renames and deletions leave docs and skills behind", "refactor",
+     "After renaming or deleting a C# type or public member, `git grep -w <OldName> -- Docs .claude CLAUDE.md` and "
+     "fix every hit in the same PR (a rename is not done while a doc still teaches the old name).",
+     "`python3 Tools/Build/froglet_atlas insights --fresh --group docs` in .claude/skills/ship/gates.sh, failing on a "
+     "type this branch deleted that a doc still names."),
+    (lambda f: f["det"] in ("docs", "skills") and {"stale-file", "moved-file"} & set(f["tags"]), 5,
+     "Files move and the docs that point at them do not", "ship",
+     "When a PR moves or deletes a file, grep its basename across Docs/, .claude/ and CLAUDE.md and update the "
+     "paths before merging.", "A gate in .claude/skills/ship/gates.sh: every path the branch deleted or renamed is "
+     "absent from Docs/ and .claude/ (git diff --name-status origin/bleeding-edge... -M)."),
+    (lambda f: f["det"] == "skills", 5, "Skills rot faster than the code they teach", "froglet-skills",
+     "List each skill's dead references (`froglet_atlas insights --group skills`) when showing the skills, and fix a "
+     "skill's dead references whenever it is edited.", "The daily steward run prints `insights --group skills` and "
+     "opens one small PR per skill."),
+    (lambda f: f["det"] == "blind", 5, "Loops ship without a way to measure them", "loop-atlas",
+     "A loop is not marked built until its `measure` names the event that counts one pass and that event is in "
+     "Docs/Analytics/EVENT_SCHEMA.json or Docs/LoopAtlas/instrumentation.yaml.",
+     "`loop_atlas.py --check` warns on a built loop with no `measure` and no instrumentation.yaml event."),
+    (lambda f: f["det"] == "untested" and f["id"].startswith("insight:untested/vessel-"), 3,
+     "Vessels join the fleet with no test", "vessel",
+     "A new vessel lands with a QA block in Docs/QA/QA_BACKLOG.md and an AI parity run (/vessel-ai) before it is "
+     "seated on a game card.", "A vessel registry check: every vessel on a listed card has a QA item or an AI "
+     "experiment (the tests view's testedBy)."),
+    (lambda f: f["det"] == "forgotten", 8, "Proposals and ideas wait with no decision", "loop-atlas",
+     "The steward run gives every proposal and idea older than 30 days with no task a keep, park or drop decision "
+     "row, so nothing waits silently.", "`froglet_atlas insights --group forgotten` in the steward's daily report."),
+    (lambda f: f["det"] in ("canon", "uneven") and "grammar" in f["id"] + " ".join(f["nodes"]), 3,
+     "Element slots keep drifting from the element grammar", "elemental-loop",
+     "Before an ability's element scaling is changed, read the canon's element grammar cells for that vessel "
+     "(atlas Canon view) and keep each element doing its one thing.",
+     "`python3 Tools/Build/froglet_atlas canon --strict` in .claude/skills/ship/gates.sh for branches that touch "
+     "Docs/FleetCodex/abilities.json."),
+    (lambda f: f["det"] == "homeless", 5, "Design work outside the repo never meets the canon", "froglet-atlas",
+     "A Notion or Figma design source that the atlas reads gets its `links` (what it is about) the week it is "
+     "written; the assimilation pass links or retires the rest.", "`froglet_atlas insights --group homeless` in "
+     "the weekly steward run."),
+    (lambda f: f["det"] == "locked", 3, "LOCKED rules are not watched after they are set", "approve",
+     "Changes to the files a LOCKED rule names reach that rule's owner on their approval queue, with the rule.",
+     "`froglet_atlas insights --group locked` feeds /approve's queue for each owner."),
+]
+
+
+def det_lessons(found: list) -> list:
+    """The same kind of finding in many places: the skill rule and the check that would stop the next one."""
+    out = []
+    for test, least, name, skill, rule, check in LESSONS:
+        hits = [f for f in found if f["group"] != "lessons" and test(f)]
+        if len(hits) < least:
+            continue
+        hits.sort(key=lambda f: -score(f))
+        kinds = _join([GROUP_NAME[g][0].lower() + GROUP_NAME[g][1:]
+                       for g in dict.fromkeys(f["group"] for f in hits)])
+        out.append(finding("lessons", fa.slug(name), f"{name}: {len(hits)} findings ({kinds}) share one cause, and "
+                           f"one rule in /{skill} would stop the next ones", [f"skill:{skill}"] + [f["id"] for f in hits[:20]],
+                           f"Add this rule to .claude/skills/{skill}/SKILL.md: “{rule}”", 3 if len(hits) >= 15 else 2,
+                           "lessons", size=len(hits), tags=["lesson"],
+                           facts=[["Skill to amend", f"/{skill}"], ["Rule to add", rule], ["Check to add", check],
+                                  ["Strongest examples", "; ".join(f["n"][:90] for f in hits[:4])]]))
+    return out
+
+
 TWIN_KINDS = {"design", "lore", "engineering", "concept", "doc", "slides"}  # not hubs (whole files, build tables)
 
-DETECTORS = [det_untested, det_blind, det_canon, det_uneven, det_designed, det_docs, det_forgotten, det_homeless,
-             det_twins, det_dangling]
+DETECTORS = [det_untested, det_blind, det_canon, det_uneven, det_designed, det_docs, det_locked, det_skills,
+             det_forgotten, det_homeless, det_twins, det_dangling]
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -545,12 +1041,12 @@ DETECTORS = [det_untested, det_blind, det_canon, det_uneven, det_designed, det_d
 def detect(views: list, xref: dict, near_scores: dict | None = None) -> list:
     x = X(views, xref, near_scores)
     found, seen = [], set()
-    for det in DETECTORS:
+    for det in DETECTORS + [lambda _x: det_lessons(found)]:
         for f in det(x):
             if f["id"] in seen:
                 continue
             seen.add(f["id"])
-            f["nodes"] = [n for n in f["nodes"] if x.held(n) or n.startswith(("f:", "d:"))]
+            f["nodes"] = [n for n in f["nodes"] if x.held(n) or n.startswith(("f:", "d:", "insight:"))]
             found.append(f)
     return sorted(found, key=lambda f: (-score(f), f["id"]))
 
@@ -592,7 +1088,7 @@ def build_view(found: list) -> fa.View:
                         parents[f["id"]] = sid
         for f in fs:
             facts = [["Do this", f["do"]], ["Severity", SEV_WORD[f["sev"]]], ["Kind", name],
-                     ["Detector", f["det"]], ["Nodes", str(len(f["nodes"]))]] + f["facts"]
+                     ["Detector", f["det"]], ["Nodes", str(len(f["nodes"]))]] + f["facts"] + [["Area", AREA.get(g, "tooling")]]
             v.add(f["id"], "insight", f["n"], parents[f["id"]], d=f["d"] or None,
                   f=facts, st=SEV_WORD[f["sev"]], m={"severity": f["sev"], "size": f["size"]},
                   tg=["insight", f["det"], g, SEV_WORD[f["sev"]]] + f["tags"],

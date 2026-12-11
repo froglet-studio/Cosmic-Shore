@@ -4,6 +4,7 @@
   python3 Tools/Build/froglet_atlas check            # validate every view, write nothing
   python3 Tools/Build/froglet_atlas list             # views, sizes, lenses
   python3 Tools/Build/froglet_atlas insights [--fresh] [--top N] [--group G]   # the top findings crossed from every view
+  python3 Tools/Build/froglet_atlas fetch-history [--no-github]   # the committed history snapshot (People, Time, Worked on)
   python3 Tools/Build/froglet_atlas self-test        # the checks refuse what they must
   python3 Tools/Build/froglet_atlas terms [--write] [--strict]   # the glossary (Docs/LoopAtlas/glossary.yaml)
   python3 Tools/Build/froglet_atlas schemes [--write]  # colour schemes: the game's colour sets on every page
@@ -31,6 +32,8 @@ sys.path.insert(0, str(HERE.parent))
 import froglet_atlas as fa  # noqa: E402
 
 CODE_PREFIXES = ("d:", "f:", "t:", "m:", "n:", "o:", "v:", "s:", "img:", "L:", "code")
+# a merged PR or a commit no view holds still resolves: the page opens it on GitHub (the PR cache is local-only)
+LINKED_OUT = ("pr:", "commit:")
 SHARD_OVER = 12_000_000  # bytes of JSON above which a view is sharded
 
 
@@ -199,7 +202,7 @@ def link_views(views: list[fa.View]) -> tuple[dict, int]:
                     if id.startswith("bucket:") and holders:
                         continue  # a group is never cross-linked: no reverse onto a real record points at it
                     if not holders:
-                        if not t.startswith(CODE_PREFIXES):
+                        if not t.startswith(CODE_PREFIXES + LINKED_OUT):
                             unresolved += 1
                         continue
                     if not back:
@@ -848,6 +851,16 @@ def self_test() -> int:
            and gm.records["G:SharkHunt"].get("r", {}).get("builtBy") == ["P:X"] and not validate(pv))
     print(("  ok   " if got else "  FAIL ") + "worked on: a person's changed scene leads to the game card, and back")
     ok &= got
+    from froglet_atlas import history_snapshot as hsnap  # noqa: PLC0415
+    lz = {"effort": {"d:A/B": 2.0, "lane:x": 1.0}, "top": {"d:A": "Yash"}}
+    lb = {"effort": {"f:A/B/c.cs": {"P:Yash": 1.5}, "d:A/B": {"P:Yash": 2.0}}}
+    l2, b2 = hsnap.uncolumns(json.loads(json.dumps(hsnap.columns(lz, lb))))
+    sv, tv = fa.View("people", "People", "people"), fa.View("tools", "Tools", "tools")
+    tv.add("skill:ship", "skill", "/ship", "tools", r={"usedIn": ["pr:99999"]})
+    got = (l2 == lz and b2 == lb and hsnap.stub_prs([sv, tv]) == 1 and "pr:99999" in sv.records
+           and not validate(sv))
+    print(("  ok   " if got else "  FAIL ") + "history snapshot: lenses survive the columns, a PR newer than the history gets a card")
+    ok &= got
     good = fa.View("g", "G", "root")
     good.add("a", "x", "A", "root", m={"n": 1}, t=["2026-01-01", "2026-01-02"])
     clean = not validate(good)
@@ -948,6 +961,13 @@ def self_test() -> int:
     print(("  ok   " if got else "  FAIL ") + "insights: a seat on an unknown vessel dangles, an unmeasured built loop is "
           "blind, the card gets its Insights relation and the lens counts it")
     ok &= bool(got)
+    fake = [insights.finding("blind", f"l{k}", "x", [f"L:{k}"], "y", 2, "blind") for k in range(6)]
+    les = insights.det_lessons(fake)
+    got = len(les) == 1 and les[0]["group"] == "lessons" and "skill:loop-atlas" in les[0]["nodes"] \
+        and not insights.det_lessons(fake[:2])
+    print(("  ok   " if got else "  FAIL ") + "insights: six findings of one kind make one lesson naming the skill to "
+          "amend; two do not")
+    ok &= bool(got)
     from froglet_atlas import packs  # noqa: PLC0415
     bad = packs.self_test()
     print(("  ok   " if not bad else "  FAIL ") + "packs: small files ship inside packs that read back byte for byte"
@@ -964,7 +984,7 @@ def self_test() -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="froglet_atlas", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "insights", "labs", "list", "schemes", "self-test", "terms", "visuals"])
+    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "fetch-history", "insights", "labs", "list", "schemes", "self-test", "terms", "visuals"])
     ap.add_argument("who", nargs="?", help="access: one person, by name or id")
     ap.add_argument("--write", action="store_true", help="terms: rewrite GLOSSARY.md from glossary.yaml; schemes: regenerate page/schemes.html and sync every page")
     ap.add_argument("--strict", action="store_true", help="terms: fail on any phrase to avoid; canon: fail on a departure no finding carries")
@@ -976,6 +996,7 @@ def main(argv=None) -> int:
     ap.add_argument("--fresh", action="store_true", help="insights: recompute instead of reading the last build")
     ap.add_argument("--top", type=int, default=25, help="insights: how many findings to print (0 = all)")
     ap.add_argument("--group", help="insights: only one kind of action (e.g. docs, promised, blind)")
+    ap.add_argument("--no-github", action="store_true", help="fetch-history: reuse the PR cache, fetch no PRs")
     ap.add_argument("--keep-going", action="store_true", help="skip a generator that fails")
     ap.add_argument("--out", default=str(fa.OUT))
     a = ap.parse_args(argv)
@@ -993,6 +1014,9 @@ def main(argv=None) -> int:
     if a.cmd == "terms":
         from froglet_atlas import glossary
         return glossary.run(write=a.write, strict=a.strict)
+    if a.cmd == "fetch-history":  # the committed history snapshot (history_snapshot.py): People, Time, Worked on
+        from froglet_atlas import history_snapshot  # noqa: PLC0415
+        return history_snapshot.run(github=not a.no_github)
     if a.cmd == "insights":
         from froglet_atlas import insights
         return insights.run(fresh=a.fresh, top=a.top, group=a.group, as_json=a.json, out=Path(a.out))
@@ -1034,6 +1058,11 @@ def main(argv=None) -> int:
         errs += schemes.check()
     except (ValueError, OSError) as e:
         errs.append(str(e))
+    from froglet_atlas import history_snapshot  # noqa: PLC0415
+    nstub = history_snapshot.stub_prs(views)
+    if nstub:
+        print(f"pull requests newer than the history: {nstub} small cards under People > Newer pull requests")
+    errs += history_snapshot.check()
     xref, unresolved = link_views(views)
     for e in errs[:60]:
         print("  ERROR " + e, file=sys.stderr)

@@ -49,15 +49,17 @@ namespace CosmicShore.Gameplay
     /// explosion debris on the same terms as the prism's own pieces — one effect, two meshes
     /// (Docs/PRISM_ANIMATION.md §4.8.1). Nothing pops out of existence and mass is conserved.</para>
     ///
-    /// <para><b>Element → parameter: CHARGE sets the RECOVERY</b> (how long between shots), read at
-    /// use time. The round breaks SUPER-SHIELDED mass at every level (Garrett, 2026-10-30: "lets
+    /// <para><b>Element → parameter: TIME sets the RECOVERY</b> (how long between shots), read at
+    /// use time; <b>CHARGE sets the STRIKE</b> (petals knocked out of each pilot the round crosses,
+    /// <see cref="StripVessels"/>). Charge held the recovery until 2026-12-11 (Canon
+    /// finding:tempo-leaks: a wait is a rate, Time's verb). The round breaks SUPER-SHIELDED mass at every level (Garrett, 2026-10-30: "lets
     /// have the sniper shot destroy supershields from the beginning"); the old Charge-5 Pierce is
     /// retired. Charge 5 is now <b>Hunter's Sight</b> on the scope: a round through a rival's
     /// afterimage strips that rival (<see cref="ScopeAfterimages"/>, <see cref="StripVessels"/>).
     /// The shot itself rides the SPACE card (the cloak's trigger, scoped).</para>
     ///
     /// <para><b>Known limitation — the cooldown's element scaling is owner-local.</b> Element
-    /// levels never replicate, so a remote replica cannot derive the owner's Charge-scaled
+    /// levels never replicate, so a remote replica cannot derive the owner's Time-scaled
     /// cooldown. The press itself DOES replicate, and the owner is the only machine that can
     /// produce one, so the owner's cooldown is the only one that can be authoritative: a
     /// non-owner therefore enforces only a FLOOR (the fastest this ability can ever recover),
@@ -183,13 +185,13 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// The cooldown THIS machine enforces. The owner (and the non-networked single-player
-        /// path, which is the only machine there is) uses the real Charge-scaled value; every
+        /// path, which is the only machine there is) uses the real Time-scaled value; every
         /// other peer uses the floor. See the class summary.
         /// </summary>
         float ResolveAppliedCooldown(SniperShotActionSO so)
         {
             if (IsAuthoritativeMachine) return ResolveCooldownSeconds(so);
-            return so.CooldownSeconds * so.CooldownMultiplierAtFullCharge;
+            return so.CooldownSeconds * so.CooldownMultiplierAtFullTime;
         }
 
         bool IsAuthoritativeMachine
@@ -208,13 +210,13 @@ namespace CosmicShore.Gameplay
         float ResolveCooldownSeconds(SniperShotActionSO so)
         {
             if (so == null) return 0f;
-            // Charge SHORTENS the wait, so its multiplier is below 1 at full. minMul is the
+            // TIME SHORTENS the wait, so its multiplier is below 1 at full. minMul is the
             // authored multiplier itself: the element may reach its designed floor and no
             // further, so an overcharged Serpent cannot drive the cooldown toward zero.
             float mul = ElementalScaling.Multiplier(
-                _status, Element.Charge,
-                atFull: so.CooldownMultiplierAtFullCharge,
-                minMul: so.CooldownMultiplierAtFullCharge);
+                _status, Element.Time,
+                atFull: so.CooldownMultiplierAtFullTime,
+                minMul: so.CooldownMultiplierAtFullTime);
             return so.CooldownSeconds * mul;
         }
 
@@ -346,6 +348,16 @@ namespace CosmicShore.Gameplay
 
             _victims.Clear();
 
+            // CHARGE → the strike: the petals this round takes from each pilot, at the shooter's live
+            // Charge. Only read where the strip is decided (the shooter's owner), which is also the one
+            // machine that holds that live level, so nothing else has to agree with it.
+            float strip = decidedHere
+                ? so.VesselStripPerElement * ElementalScaling.Multiplier(
+                    _status, Element.Charge,
+                    atFull: so.StripMultiplierAtFullCharge,
+                    minMul: SniperShotActionSO.MinStripMultiplier)
+                : so.VesselStripPerElement;
+
             // Hunter's Sight (Charge 5): a round through a rival's afterimage counts as through the
             // rival. The afterimages exist only where the strip is decided, so no other peer adds any.
             if (decidedHere && scope != null)
@@ -405,7 +417,7 @@ namespace CosmicShore.Gameplay
                 // old shape) routed Local, so every peer took from its own copy and only the
                 // victim's own replay counted.
                 ElementalTransfer.ApplyAllAuthoritative(ElementalTransferForm.Eject, victim, _status,
-                                                        so.VesselStripPerElement, launch,
+                                                        strip, launch,
                                                         ElementalDebuffSources.Other);
 
                 so.OnCombatHitLanded.Raise(new CombatHitStats

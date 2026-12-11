@@ -851,7 +851,8 @@ function kidsOf(p) {
     }
     const c = (r.c || []).filter(x => !x.startsWith('v:') || A.code), mkKid = id => mkPlace(p, {kind: 'node', id, vid: p.vid, w: weightOf(p.vid, id), own: ownSize(p.vid, id)});
     out = r.form === 'ladder' ? c.map(mkKid) : chunk(p, p.vid, c, mkKid);
-    const rel = r.r || {};
+    // a vessel on the Loops view is its kit (verbs round combos, as in a round's kit slot); its sources stay in the panel
+    const rel = p.vid === 'loops' && (r.k === 'vessel' || r.k === 'fleet') ? {} : r.r || {};
     for (const name of Object.keys(rel)) {
       if (name === 'risks') continue;  // pinned to the rim instead (rimRisks)
       const items = rel[name].filter(x => x !== p.id); if (!items.length) continue;
@@ -1781,7 +1782,9 @@ function setKitVessel(v) { S.kitV = v; try { localStorage.setItem('fa.kitV', v);
 const LOG0 = -0.5, LOG1 = Math.log10(6 * 2592000) + 0.15;
 const lbX = s => (Math.log10(Math.max(0.3, s)) - LOG0) / (LOG1 - LOG0) * 100;
 const LB_TICKS = [[1, '1 s'], [10, '10 s'], [60, '1 min'], [600, '10 min'], [3600, '1 h'], [86400, '1 day'], [604800, '1 wk'], [2592000, '1 mo'], [15552000, '6 mo']];
-function loopRecs() { const V = A.views.loops; return V && V.recs ? Object.entries(V.recs).filter(([, r]) => r.loop && r.loop.tier != null && !r.loop.alias && r.k !== 'verb') : []; }
+// every loop for the panes; verbs and combos only of the vessel picked in the bar, as the kits on the map show it
+// a role is one job however many rounds hold it, so it is listed once
+function loopRecs() { const V = A.views.loops, kv = kitVessel(), roles = new Set(); return V && V.recs ? Object.entries(V.recs).filter(([id, r]) => r.loop && r.loop.tier != null && !r.loop.alias && (r.k !== 'verb' && r.k !== 'combo' || id.startsWith('L:verb/' + kv + '/') || id.startsWith('L:combo/' + kv + '/')) && !(r.k === 'role' && (roles.has(r.n) || !roles.add(r.n)))) : []; }
 function loopChrome() {
   const bar = $('#loopbar'), stage = $('#stage'); if (!bar) return;
   const on = S.view === 'loops' && !!loopRoot();
@@ -1809,10 +1812,10 @@ function loopChrome() {
 }
 // a journey walk: one persona's path through the loops plays on the map. The map flies to the loop each step is in,
 // a token marks where they are, and loops they never reach are dimmed; the strip says the day, the loop and why.
-const JW = {on: false, pi: 0, lay: 'now', i: 0, play: false, timer: 0, place: null, seen: null, busy: 0};
+const JW = {on: false, pi: 0, lay: 'now', i: 0, play: false, timer: 0, place: null, seen: null, busy: 0, trail: []};
 function walkData() { const lr = loopRoot(); const p = lr && lr.jn && lr.jn[JW.pi]; return p ? {lr, p, l: p.L[JW.lay]} : null; }
 function walkStart(pi, lay) {
-  Object.assign(JW, {on: true, pi, lay, i: 0, play: true});
+  Object.assign(JW, {on: true, pi, lay, i: 0, play: true, trail: []});
   const w = walkData(); if (!w) return;
   JW.seen = new Set(w.l.s.map(x => w.lr.jl[x[0]]));
   LB.pane = 'map'; LB.key = ''; loopChrome(); $('#stage').classList.add('walking');
@@ -1832,7 +1835,7 @@ async function walkGo(i) {
     const chain = await pathTo('loops', lid); if (tok !== JW.busy || !JW.on) return;
     const target = chain && top ? await descend(top, chain) : null; if (tok !== JW.busy || !JW.on) return;
     // frame the loop's parent, so the loops around it stay in view and the token is seen moving between them
-    if (target) { JW.place = target; const fr = target.par && target.par.par ? target.par : target; flyTo(fr, false); setSel(target); }
+    if (target) { if (JW.place && JW.place !== target) { JW.trail.push(JW.place); if (JW.trail.length > 4) JW.trail.shift(); } JW.place = target; const fr = target.par && target.par.par ? target.par : target; flyTo(fr, false); setSel(target); }
   }
   dirty = true;
   if (JW.play) JW.timer = setTimeout(() => walkGo(JW.i + 1), moved ? 2100 : 1100);
@@ -1844,7 +1847,7 @@ function walkStrip() {
   const via = x && x[4] >= 0 ? (w.lr.jv || [])[x[4]] : '', hm = x ? String(Math.floor(x[2] / 60) % 24).padStart(2, '0') + ':' + String(x[2] % 60).padStart(2, '0') : '';
   const VIA = {pull: 'pulled in', done: 'finished it', 'new': 'something new', tired: 'tired of it', spend: 'to spend'};
   const gone = w.l.fate[0] != null;
-  el.innerHTML = `<div class="jh"><b>${esc(w.p.n)}</b><span class="soft">${JW.lay === 'now' ? 'today' : 'with the proposals'} · step ${Math.min(JW.i + 1, n)} of ${n}</span><button data-jx title="Stop the walk" style="margin-left:auto">✕</button></div>
+  el.innerHTML = `<div class="jh"><b>${esc(w.p.n)}</b><span class="soft">${JW.lay === 'now' ? 'today' : 'with the proposals'} · step ${Math.min(JW.i + 1, n)} of ${n}</span><button data-jx title="Stop the walk (Esc). Space plays or pauses; [ and ] step." style="margin-left:auto">✕</button></div>
     ${end ? `<p class="fate ${gone ? 'gone' : 'stay'}"><b>${gone ? 'Leaves on day ' + w.l.fate[0] : 'Still playing at the end'}.</b> ${esc(w.l.fate[1] || '')}</p>` :
       `<div class="jl">Day ${x[1]}, ${hm} · ${esc(r ? r.n : lid)}${x[3] ? ' · ' + esc(fmtSec(x[3])) : ''}${via ? ` <span class="soft">(${esc(VIA[via] || via)})</span>` : ''}</div>${x[5] ? `<p class="jn">${esc(x[5])}</p>` : ''}${x[6] ? `<p class="jn hole">Hole: ${esc(x[6])}</p>` : ''}`}
     <div class="jc"><button data-j="-1" aria-label="Previous step">◀</button><button data-jp aria-label="${JW.play ? 'Pause' : 'Play'}">${JW.play ? '❚❚' : '▶'}</button><button data-j="1" aria-label="Next step">▶|</button><input type="range" min="0" max="${n}" value="${JW.i}" aria-label="Step"><button data-jo title="Walk the other layer">${JW.lay === 'now' ? 'With proposals' : 'Today'}</button></div>`;
@@ -1858,6 +1861,11 @@ function drawWalk() {
   if (!JW.on || !JW.place || S.view !== 'loops') return;
   const c = circleOf(JW.place); if (!c) return; const w = walkData(); if (!w) return;
   const [X, Y, R] = c, x = w.l.s[Math.min(JW.i, w.l.s.length - 1)];
+  // the trail: the last few loops they came from, joined to where they are now, fading with age
+  const pts = JW.trail.map(q => circleOf(q)).filter(Boolean).concat([c]);
+  if (pts.length > 1) { g.save(); g.strokeStyle = CSS['c-ruby']; g.lineCap = 'round'; g.setLineDash([6, 6]);
+    for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d < 4) continue; g.globalAlpha = 0.25 + 0.6 * i / (pts.length - 1); g.lineWidth = 1.5 + 2 * i / (pts.length - 1); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.setLineDash([]); g.beginPath(); g.arc(a[0], a[1], 4, 0, 6.2832); g.fillStyle = CSS['c-ruby']; g.fill(); g.setLineDash([6, 6]); }
+    g.restore(); }
   const t = w.p.n.split(',')[0] + (x ? ' · day ' + x[1] : ''), fs = 13;
   g.save(); g.font = '700 ' + fs + 'px "Chakra Petch", sans-serif';
   const a = -Math.PI * 0.72, px = X + Math.cos(a) * R, py = Y + Math.sin(a) * R, tw = g.measureText(t).width + 16;
@@ -1908,6 +1916,12 @@ function paneRender() {
     };
     h = `<p class="lede">Six players walked through the loops for ${Math.ceil(hz / 7)} weeks, as the game is today and with the proposals. Each bar is a day they played; red days hit a hole. Press Walk to play one path on the map: the map follows them loop to loop and dims the loops they never reach.</p>` +
       jn.map((p, pi) => `<div class="jrow"><div><b>${esc(p.n)}</b><div class="who">${esc(p.dev)}${p.dv && p.dv.length ? ' · drivers: ' + esc(p.dv.join(', ')) : ''}</div></div><div>${Object.entries(p.L).map(([lay, l]) => lane(pi, lay, l)).join('')}</div></div>`).join('');
+    // what they run into: every hole a walk hits today, by how many players hit it, where, and whether the proposals clear it
+    const hit = {};
+    jn.forEach(p => { for (const [lay, l] of Object.entries(p.L)) for (const x of l.s) if (x[6]) { const e = hit[x[6]] || (hit[x[6]] = {now: new Set(), prop: new Set(), loops: new Set(), n: 0}); (lay === 'now' ? e.now : e.prop).add(p.n.split(',')[0]); if (lay === 'now') { e.loops.add(lr.jl[x[0]]); e.n++; } } });
+    const rows = Object.entries(hit).filter(([, e]) => e.now.size).sort((a, b) => b[1].now.size - a[1].now.size || b[1].n - a[1].n);
+    if (rows.length) h += `<div class="th"><b>What they run into today</b> <span>${rows.length}</span> <em>each hole a walk hits, by how many of the six hit it; the last line says whether the proposals clear it</em></div>` +
+      rows.map(([t, e]) => `<div class="hrow"><div>${[...e.loops].filter(id => rec('loops', id)).map(id => name(id, rec('loops', id))).join('')}</div><div><p><b>${esc(t)}</b> ${esc([...e.now].join(', '))}${e.n > e.now.size ? ` <span class="muted">(${e.n} times)</span>` : ''}</p><p class="${e.prop.size ? 'fill' : 'muted'}">${e.prop.size ? 'Still hit with the proposals by ' + esc([...e.prop].join(', ')) : 'Cleared by the proposals ✓'}</p></div></div>`).join('');
     if (A.views.players) h += `<p class="muted">Every step, with what moved them, is in the <button class="ln" data-pl="1">Players view ↗</button>.</p>`;
   } else if (LB.pane === 'holes') {
     const V = A.views.loops, holes = Object.entries(V.recs).filter(([, r]) => r.k === 'hole');
@@ -2564,7 +2578,9 @@ function drawPlace(p, X, Y, R, depth) {
   // a plain container (a pack or a group of things) opens only once there is room to name what is inside; until then it
   // is one named circle with a count, never a blob of unreadable dots. Orbits, ladders and other forms keep their own.
   const closed = p.kind === 'bucket' || (p.kind === 'node' && r && r.c && r.c.length && p.vid !== 'loops' && /^(pack|rows)$/.test(formOf(p)));
-  const ks = R > (p.kind === 'card' ? 150 : p.vid === 'onboarding' && p.kind === 'node' && p.id !== 'onboarding' ? 110 : closed ? 40 : 14) ? kidsOf(p) : null;
+  // a loop too small to show its loops legibly names itself (term and name) instead of a cluster of unreadable circles
+  const smallLoop = p.vid === 'loops' && p.kind === 'node' && !p.leaf && (R <= 70 && stepped(p) || R <= 90 && r && r.k === 'vessel');
+  const ks = !smallLoop && R > (p.kind === 'card' ? 150 : p.vid === 'onboarding' && p.kind === 'node' && p.id !== 'onboarding' ? 110 : closed ? 40 : 14) ? kidsOf(p) : null;
   const dep = r && r.vs && p.kind === 'node' ? depictOf(p.vid, r.k) : null;
   const pic = dep ? paintDepict(r, dep, X, Y, R, !!(ks && ks.length), dim) : null;
   if (pic) { /* the depiction drew what this depth calls for */ }
@@ -2575,7 +2591,7 @@ function drawPlace(p, X, Y, R, depth) {
   // on a timeline the axis already says when, so a leading date in a name is dropped
   const name = p.par && p.par.form === 'timeline' ? placeName(p).replace(/^(\d{4}-\d{2}(-\d{2})?|[A-Z][a-z]+ \d{4})\s*[·:\-–]\s*/, '') : placeName(p);
   if (p.kind === 'card') drawCardFace(p, X, Y, R, !!(ks && ks.length));
-  else if (R > (p.cw ? 5 : 9) && !(p.form === 'steps' && p.card && p.card.r * R > 22) && !(p.leaf && R > 34)) {
+  else if (R > (p.cw ? 5 : 9) && !(p.form === 'steps' && p.card && p.card.r * R > 22) && !((p.leaf || smallLoop && stepped(p)) && R > 34)) {
     const hasKids = ks && ks.length;
     const fs = Math.min(hasKids ? 18 : 22, Math.max(9, R / (hasKids ? 7 : 4.2)));
     g.font = (p.kind === 'node' ? '600 ' : '500 ') + fs + 'px ' + (p.kind === 'node' ? 'Aldrich, sans-serif' : '"Chakra Petch", sans-serif');
@@ -2595,6 +2611,8 @@ function drawPlace(p, X, Y, R, depth) {
       // the picture holds the middle: the name sits under it, one or two lines
       const f1 = Math.min(18, Math.max(8, R / 5.2)); g.font = '600 ' + f1 + 'px Aldrich, sans-serif';
       const lines = wrap(name, R * 1.5, R > 70 ? 2 : 1), y1 = Y + R * (pic.below ? 0.6 : 0.56);
+      // a halo in the page colour keeps the name readable where it crosses a dark picture
+      g.save(); g.lineJoin = 'round'; g.lineWidth = Math.max(2.5, f1 / 3.2); g.strokeStyle = CSS.bg; lines.forEach((l, i) => g.strokeText(l, X, y1 + i * f1 * 1.1)); g.restore();
       lines.forEach((l, i) => g.fillText(l, X, y1 + i * f1 * 1.1));
     } else if (!hasKids && p.cw) {
       // a cell of an index: the name under the mark, as wide as the cell
@@ -2627,7 +2645,7 @@ function drawPlace(p, X, Y, R, depth) {
   else if (R > 14 && p.kind === 'node' && !r) { g.fillStyle = CSS.off; g.font = '12px "Chakra Petch"'; g.fillText('loading…', X, Y + R * 0.4); }
   if (R > 30 && stepped(p)) { if (!p.kids) kidsOf(p); drawSteps(p, X, Y, R); }
   if (p.kind === 'node') drawReps(p, X, Y, R);
-  if (p.leaf && R > 34) drawLeafFace(p, X, Y, R);
+  if ((p.leaf || (p.vid === 'loops' && p.kind === 'node' && R <= 70 && stepped(p))) && R > 34) drawLeafFace(p, X, Y, R);
 }
 function draw() {
   if (!S.anchor) return;
@@ -2776,6 +2794,8 @@ function goRelated(id, vid) {
   if (p) { const ks = kidsOf(p) || [];
     for (const k of ks) { if (k.kind === 'node' && k.id === id) return flyTo(k);
       if (k.items && k.items.indexOf(id) >= 0) { const sub = kidsOf(k) || []; const hit = findIn(sub, id); if (hit) return flyTo(hit); } } }
+  const gh = !homeOf(id, vid || S.view) && /^(pr|commit):\w+$/.test(id);  // a merged PR or commit no view holds: GitHub has it
+  if (gh) return void window.open(`https://github.com/froglet-studio/cosmic-shore/${id[0] === 'p' ? 'pull' : 'commit'}/${id.split(':')[1]}`, '_blank', 'noopener');
   openIn(vid || homeOf(id, S.view) || S.view, id);
 }
 function findIn(ks, id) { for (const k of ks) { if (k.kind === 'node' && k.id === id) return k; if (k.kind === 'card') { const h = findIn(kidsOf(k) || [], id); if (h) return h; continue; } if ((k.kind === 'bucket' || (k.kind === 'box' && k.rel === 'holes')) && k.items.indexOf(id) >= 0) { const h = findIn(kidsOf(k) || [], id); if (h) return h; } } return null; }
@@ -2995,7 +3015,7 @@ function legend() {
   const forms = `<span class="k">◌ orbit: one pass goes round the ring, pulses show the flow</span><span class="k"><svg width="22" height="10"><defs><linearGradient id="lgk"><stop offset="0" stop-color="${CSS['c-violet']}"/><stop offset="1" stop-color="${CSS['c-blue']}"/></linearGradient></defs><line x1="1" y1="5" x2="21" y2="5" stroke="url(#lgk)" stroke-width="2"/></svg>a vessel's combo, verb to verb in element colours</span>`;
   // the long key starts folded so it does not cover the map; it stays as you leave it
   let open = false; try { open = localStorage.getItem('fa.key') === '1'; } catch (x) {}
-  const loopKey = S.view === 'loops' ? `<div class="lg"><span class="k">◆ 1, 2, 3: the steps of one pass, round the rim</span><span class="k">×4: passes per step of the loop around it</span><span class="k"><i style="background:var(--bad);border-radius:1px;transform:rotate(45deg)"></i>open holes</span><span class="k">the card on top: the loop's code, links and holes</span></div>` : '';
+  const loopKey = S.view === 'loops' ? `<div class="lg"><span class="k">◆ 1, 2, 3: the steps of one pass, round the rim</span><span class="k">×4: passes per step of the loop around it</span><span class="k"><i style="background:var(--bad);border-radius:1px;transform:rotate(45deg)"></i>open holes</span><span class="k">the card on top: the loop's code, links and holes</span><span class="k"><i style="background:${CSS['c-blue']};transform:rotate(45deg);border-radius:1px"></i>a combo step in its element's colour (Time, Charge, Mass, Space)</span><span class="k"><b style="background:${CSS['c-violet']};color:var(--bg);font-size:9px;padding:0 3px">GENE</b> a combo the AI searches, in its genome's colour</span><span class="k"><i style="background:${CSS['c-ruby']}"></i>a player on a journey walk (Journeys)</span></div>` : '';
   // the view's blurb shows two lines (tap for the rest) so the key covers as little of the map as it can
   el.innerHTML = `<div class="blurb" title="${esc(V && V.meta.blurb || '')}"><b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span></div>` + loopKey +
     `<div style="margin-top:4px">${kk}</div><details id="keymore"${open ? ' open' : ''}><summary>Key: shapes, layers, edges</summary><div class="lg">${lay}${halo ? ' · ' + halo : ''}</div><div class="lg">${marks}</div>` +
@@ -3225,6 +3245,7 @@ function wbFormHTML(w, p, r) {
   return `<div class="wbform" data-w="${esc(w.id)}"><b>${esc(w.name)}</b> <span class="muted">${esc(w.does || '')}</span>${(w.fields || []).map(field).join('')}
     <div class="row"><button class="act" data-wbsend${WB.db && can ? '' : ' disabled'}>Propose</button><button class="act" data-wbcopy>Copy prompt</button><button class="act" data-wbclose>Close</button></div><p class="muted" style="font-size:11px">${esc(who)}</p></div>`;
 }
+function cardFact(r, name) { return String((((r && r.f) || []).find(x => x[0] === name) || [])[1] || ''); }
 function wbVals(el, p, r) { const v = cardCtx(p, r); el.querySelectorAll('[data-f]').forEach(x => { v[x.dataset.f] = x.value.trim().slice(0, 2000); }); return v; }
 function slugId(t) { return 'a-' + (String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'asset') + '-' + Date.now().toString(36).slice(-4); }
 async function sendIdea(name, area, note, extra) {
@@ -3279,7 +3300,7 @@ function wireActs(el, p, r) {
   const w = WB.open.w;
   f.querySelector('[data-wbclose]').onclick = () => { WB.open = null; renderPanel(); };
   f.querySelector('[data-wbcopy]').onclick = () => copyText(fillT(w.prompt, wbVals(f, p, r)));
-  f.querySelector('[data-wbsend]').onclick = async () => { const v = wbVals(f, p, r); const fields = {}; f.querySelectorAll('[data-f]').forEach(x => { fields[x.dataset.f] = x.value.trim().slice(0, 2000); }); if (await sendIdea(fillT(w.title || w.name, v), w.area || 'art', fillT(w.note, v), {on: p.id, wb: w.id, fields, ...(w.from ? {from: w.from} : {})})) { WB.open = null; renderPanel(); } };
+  f.querySelector('[data-wbsend]').onclick = async () => { const v = wbVals(f, p, r); const fields = {}; f.querySelectorAll('[data-f]').forEach(x => { fields[x.dataset.f] = x.value.trim().slice(0, 2000); }); if (await sendIdea(fillT(w.title || w.name, v), (w.area_from && cardFact(r, w.area_from)) || w.area || 'art', fillT(w.note, v), {on: p.id, wb: w.id, fields, ...(w.from ? {from: w.from} : {})})) { WB.open = null; renderPanel(); } };
 }
 // ------------------------------------------------------------------------------------------------ build and test from the card
 // Amoebius test scenes (views/scenes.json from Port/tools/amoebius_scenes.py): every arcade and arena card at each
@@ -3437,6 +3458,11 @@ document.addEventListener('keydown', e => {
   if (e.target.matches('input,select,textarea')) return;
   if (VP.open) return;
   if ((e.key === 'v' || e.key === 'V') && !e.metaKey && !e.ctrlKey && !e.altKey) { openPicker(); e.preventDefault(); return; }
+  // a journey walk: space plays or pauses, [ and ] step, Esc stops it
+  if (JW.on) { const w = walkData(), n = w ? w.l.s.length : 0;
+    if (e.key === ' ') { JW.play = !JW.play; if (JW.play && JW.i >= n) JW.i = 0; walkGo(JW.i); e.preventDefault(); return; }
+    if (e.key === '[' || e.key === ']') { JW.play = false; walkGo(JW.i + (e.key === ']' ? 1 : -1)); e.preventDefault(); return; }
+    if (e.key === 'Escape') { walkStop(); e.preventDefault(); return; } }
   const p = S.sel || S.anchor; if (!p) return;
   if (e.key === 'Escape' || e.key === 'ArrowUp') { if (p.par) flyTo(p.par); e.preventDefault(); }
   else if (e.key === 'ArrowDown' || e.key === 'Enter') { const ks = kidsOf(p); if (ks && ks.length) flyTo(ks[0]); e.preventDefault(); }

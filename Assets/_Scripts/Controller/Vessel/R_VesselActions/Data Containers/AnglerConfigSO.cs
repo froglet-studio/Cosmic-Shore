@@ -84,8 +84,9 @@ namespace CosmicShore.Gameplay
         [Tooltip("Charge: a squad locked on to a vessel bites it as a scored Strike (PvP is petals only) at most once per this " +
                  "many seconds at Charge 0, however many creatures are on it (CombatHitDrain's per-pair latch). biteRate divides it.")]
         [SerializeField, Min(0.1f)] float lockBiteCooldown = 1f;
-        [Tooltip("CHARGE: how often a hunter bites (vessel contract: Charge = threat). Divides lockBiteCooldown: x1 at Charge 0 " +
-                 "(one bite a second) to x2.5 at Charge 10 (one every 0.4 s), so a charged Angler's hunters take petals 2.5 times as fast.")]
+        [Tooltip("CHARGE: how hard the hunters strike - the petals they take (vessel contract: Charge = threat). Divides " +
+                 "lockBiteCooldown: x1 at Charge 0 to x2.5 at Charge 10 (5.25 s -> 2.1 s between bites at the shipped cooldown), " +
+                 "so a charged Angler's hunters take petals 2.5 times as fast. Each bite stays the Strike's fleet price.")]
         [SerializeField] ElementalFloat biteRate = ElementalFloat.Multiplier(1f, 2.5f, Element.Charge, 0.5f);
         [Tooltip("CHARGE level-5 'Swallow': with this element's upgrade active a bite's petals land on the Angler instead of " +
                  "coming loose as crystals. None = always eject.")]
@@ -93,6 +94,10 @@ namespace CosmicShore.Gameplay
         [Tooltip("MASS: the lure's size (vessel contract: Mass = physical size). Multiplies the lure reach and the hold radius " +
                  "(and the ring drawn round the esca): x1 at Mass 0 to x2 at Mass 10.")]
         [SerializeField] ElementalFloat lureScale = ElementalFloat.Multiplier(1f, 2f, Element.Mass, 0.5f);
+        [Tooltip("MASS: the school's size - more bodies (canon element grammar: Mass = substance). Multiplies squadCap, the most " +
+                 "creatures you can lead at once (taming and omni crystals alike): x1 at Mass 0 (24) to x2 at Mass 10 (48). " +
+                 "Floored at x1, so a deficit never frees a creature you already lead (2026-12-11, canon finding empty-scalings).")]
+        [SerializeField] ElementalFloat schoolScale = ElementalFloat.Multiplier(1f, 2f, Element.Mass, 1f);
         [Tooltip("SPACE: the paint brush's width (vessel contract: Space = reach / presence). Multiplies the brush's half-angle and " +
                  "its radius at the nose: x1 at Space 0 to x2 at Space 10. The eraser (Charge's beam) is unchanged.")]
         [SerializeField] ElementalFloat brushScale = ElementalFloat.Multiplier(1f, 2f, Element.Space, 0.5f);
@@ -153,6 +158,7 @@ namespace CosmicShore.Gameplay
         public ElementalFloat BiteRate => biteRate;
         public Element SwallowUpgradeElement => swallowUpgradeElement;
         public ElementalFloat LureScale => lureScale;
+        public ElementalFloat SchoolScale => schoolScale;
         public ElementalFloat BrushScale => brushScale;
         public Element RiptideUpgradeElement => riptideUpgradeElement;
 
@@ -177,6 +183,10 @@ namespace CosmicShore.Gameplay
 
         /// <summary>The lure's size for <paramref name="angler"/> (Mass): x1 at rest, x2 at Mass 10.</summary>
         public float LureScaleFor(IVesselStatus angler) => Mathf.Max(1f, lureScale.EvaluateLive(angler));
+
+        /// <summary>The most creatures <paramref name="angler"/> may lead (Mass): squadCap x1 at rest, x2 at Mass 10.</summary>
+        public int SquadCapFor(IVesselStatus angler) =>
+            Mathf.Max(squadCap, Mathf.RoundToInt(squadCap * Mathf.Max(1f, schoolScale.EvaluateLive(angler))));
 
         /// <summary>The paint brush's width for <paramref name="angler"/> (Space): x1 at rest, x2 at Space 10.</summary>
         public float BrushScaleFor(IVesselStatus angler) => Mathf.Max(1f, brushScale.EvaluateLive(angler));

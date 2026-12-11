@@ -55,7 +55,7 @@ def build(ctx):
                 rels={"by": "By", "lanes": "Swim lanes", "loops": "Loops", "prs": "Pull requests", "code": "Files",
                       "when": "When"},
                 lens="effort-hours", color="#f7c948",
-                src=["Tools/Build/history_atlas.py", "Docs/LoopAtlas/history-out/"])
+                src=["Tools/Build/history_atlas.py", "Docs/LoopAtlas/history-out/", "Docs/LoopAtlas/views-in/history/"])
     v.get("time")["url"] = H.EXPLORER
     data = H.load(ctx)
     if not data:
@@ -69,6 +69,8 @@ def build(ctx):
               f"cloud agent {H.hours_str(s['agentHours'])}."),
         "t": [s["from"][:10], s["to"][:10]], "src": "Docs/LoopAtlas/HISTORY.md",
         "m": {"attended": s["attendedHours"], "agent": s["agentHours"], "commits": s["commits"]}})
+    if H.snapshot_fact(data):
+        v.get("time")["f"] = [H.snapshot_fact(data)]
     T = h["time"]
     lane_names = {k: x.get("name", k) for k, x in h["lanes"].items()}
     kinds = h["kinds"]
@@ -126,7 +128,9 @@ def build(ctx):
               who=[H.person_id(p) for p, _ in sorted(x["who"].items(), key=lambda kv: -kv[1])[:4]],
               m={"effort": x["h"], "commits": x["c"]}, w=max(1.0, x["h"] ** 0.5))
 
-    # commits under their day, with their files (Code Atlas ids) as a relation
+    # commits under their day, with their files (Code Atlas ids) as a relation (the snapshot keeps only recent ones)
+    F = F or {"persons": [], "commit": {k: [] for k in ("sha", "t", "who", "mode", "pr", "h", "s", "adds", "dels")},
+              "touch": {"c": [], "f": [], "h": []}, "dirs": [], "file": {"n": [], "d": [], "live": []}}
     persons = F["persons"]
     C = F["commit"]
     files_of = collections.defaultdict(list)
@@ -230,7 +234,8 @@ def build(ctx):
             share[k] = round(lz.get("agent", {}).get(k, 0) / tot, 3)
     v.lens_add("agent-share", "Agent share of effort", share, unit="", rollup="none", scale="linear",
                src="history_atlas.py: agent hours / all hours on the path")
-    rec_v, rec_by = _recent(F, h)
+    rec = data.get("recentEffort")  # the snapshot precomputes it: its commit table is only the last days
+    rec_v, rec_by = (rec["values"], rec["by"]) if rec else _recent(F, h)
     v.lens_add("recent-effort", f"Effort, last {RECENT_DAYS} days", rec_v, unit="h", rollup="none", scale="sqrt",
                by=rec_by, src=f"history_atlas.py facts: file hours of commits in the {RECENT_DAYS} days before the build")
     return v
@@ -259,6 +264,8 @@ def _months_under(v, key, months: dict):
 def _recent(F, h):
     """Hours per path (live files and their folders) from commits in the last RECENT_DAYS days, split by person."""
     C, T_ = F["commit"], F["touch"]
+    if not C["t"]:
+        return {}, {}
     end = max(C["t"])
     start = end - RECENT_DAYS * 86400
     persons = F["persons"]

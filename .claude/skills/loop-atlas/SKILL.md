@@ -141,6 +141,13 @@ This run puts all of it into the model and keeps proposing. Map = https://claude
    cards, unmeasured loops, designed-but-unbuilt concepts, docs naming files that are gone). For each real suggestion, insight or hole: `propose <loop> --by Claude`, a hole by hand, or
    `idea <id> --area <area> --by Claude` for work outside the loops. Cite the source in the note. Skip what is
    already proposed. Nothing found is a fine result.
+4b. Refresh the atlas's committed snapshots, so a shallow clone, CI and the published site keep the People and Time
+   views, every "Worked on" / "Who worked on it" list and the Tools view's skill usage. On a FULL clone (check
+   `git rev-parse --is-shallow-repository` says `false`; never fetch with `--depth`, it cuts the history):
+   `python3 Tools/Build/froglet_atlas fetch-history` (PRs through `gh api`, then the history build in memory; writes
+   `Docs/LoopAtlas/views-in/history/`, under 2 MB) and `python3 Tools/Build/froglet_atlas/fetch_skill_usage.py`
+   (writes `Docs/LoopAtlas/views-in/skills/usage.json`). Commit both with the run. If `gh` is rate limited, keep the
+   old snapshot and say so.
 5. If anything changed: commit (`docs(loop-atlas): steward run <date>`), open one PR against `bleeding-edge`
    (assignee gradies, the PR template's headings), then ArtifactData `batch` a `set` of `applied/<id>`
    `{ok, msg, pr: "PR #<n>", at}` for every applied or failed entry (include declines too, so they settle).

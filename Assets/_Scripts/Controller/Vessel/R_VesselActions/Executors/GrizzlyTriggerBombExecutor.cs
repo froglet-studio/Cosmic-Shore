@@ -112,6 +112,7 @@ namespace CosmicShore.Gameplay
             public Projectile Shot;
             public int ShotGeneration;
             public float Size01;
+            public float BlastMul = 1f;   // Charge: a bomb fired while dug in blasts wider (config.DugInBlastFor)
             public float FrozenSince;
 
             // Autopilot: the input event this trigger is bound to, and an outstanding command.
@@ -365,7 +366,7 @@ namespace CosmicShore.Gameplay
 
             gun.FireGun(
                 gunTf,
-                config.ProjectileSpeed,
+                config.ProjectileSpeedFor(_status),    // Space: the throw's reach
                 inherited,
                 config.ProjectileScaleForSize(size),
                 true,                                  // ignoreCooldown - each trigger owns its rhythm
@@ -388,6 +389,7 @@ namespace CosmicShore.Gameplay
             // No fuse, no drag, no range: it flies on at this velocity until it is frozen.
             s.Shot.Cruises = true;
             s.Size01 = size;
+            s.BlastMul = config.DugInBlastFor(_status);
             s.ShotGeneration = s.Shot.FlightGeneration;
             if (s.Shot.TryGetComponent<GrizzlyBombVisual>(out var visual))
                 visual.Arm(BombColor(s.Side), _status.Domain);
@@ -470,11 +472,12 @@ namespace CosmicShore.Gameplay
             var rot = shot.transform.rotation;
             var di = shot.TryGetComponent<ProjectileImpactor>(out var impactor) ? impactor.DIContainer : null;
             float size = s.Size01;
+            float blastMul = s.BlastMul;
 
             Forget(s);
             shot.ReturnToFactory();
             SetState(s, BombState.Idle);
-            SpawnBlast(s, pos, rot, size, di);
+            SpawnBlast(s, pos, rot, size, di, blastMul);
         }
 
         /// <summary>
@@ -484,11 +487,12 @@ namespace CosmicShore.Gameplay
         /// blast. The pilot's own launch is applied here, AWAY from the bomb - see
         /// <see cref="LaunchSelf"/>.
         /// </summary>
-        void SpawnBlast(Slot s, Vector3 pos, Quaternion rot, float size01, Reflex.Core.Container di)
+        void SpawnBlast(Slot s, Vector3 pos, Quaternion rot, float size01, Reflex.Core.Container di, float blastMul = 1f)
         {
             if (!config || config.AoePrefabs == null || _status == null) return;
 
-            float scale = config.BlastScaleForSize(size01);
+            // Charge (Dig In): a bomb fired while dug in blasts wider, captured at the fire (Slot.BlastMul).
+            float scale = config.BlastScaleForSize(size01) * Mathf.Max(1f, blastMul);
             float blastSeconds = 0f;
             foreach (var prefab in config.AoePrefabs)
             {
