@@ -1,0 +1,929 @@
+{
+    "schemaVersion": 1,
+    "reportId": "e659f0503840",
+    "timestamp": "2026-12-11T23:50:10.7006727Z",
+    "source": {
+        "origin": 0,
+        "platform": "WindowsEditor",
+        "deviceModel": "To Be Filled By O.E.M. (To Be Filled By O.E.M.)",
+        "unityVersion": "6000.3.17f1"
+    },
+    "gitBranch": "bleeding-edge",
+    "gitCommitHash": "ce530747aa",
+    "trigger": "Game launch — Slingshot → MinigameSlingshot",
+    "loadKind": "launch",
+    "completionReason": "Loaded — arena complete (laid + grown), connecting screen done",
+    "interrupted": false,
+    "sceneFrom": "Menu_Main",
+    "sceneTo": "MinigameSlingshot",
+    "gameMode": "Slingshot",
+    "intensity": 4,
+    "totalPlayers": 3,
+    "humanPlayers": 1,
+    "aiBackfill": 2,
+    "isMultiplayer": true,
+    "networkRole": "Host",
+    "connectedClients": 1,
+    "totalMs": 5509.40478515625,
+    "visualReadyMs": 4340.068359375,
+    "waitMs": 720.0554809570313,
+    "humanWaitMs": 0.0,
+    "workMs": 4789.34912109375,
+    "unattributedMs": 1001.6076049804688,
+    "framesDuringLoad": 82,
+    "avgFpsDuringLoad": 14.88364028930664,
+    "worstFrameMs": 1734.6414794921875,
+    "droppedSpans": 0,
+    "spans": [
+        {
+            "id": 0,
+            "parentId": -1,
+            "depth": 0,
+            "label": "SceneLoader splash cover before load (0.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 26.5757999420166,
+            "endMs": 245.76919555664063,
+            "durationMs": 219.19338989257813,
+            "exclusiveMs": 219.19338989257813,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 1,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Scene exit drain behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 245.77220153808595,
+            "endMs": 245.77520751953126,
+            "durationMs": 0.0030059814453125,
+            "exclusiveMs": 0.0030059814453125,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 2,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Trail release behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 245.77639770507813,
+            "endMs": 616.3400268554688,
+            "durationMs": 370.5636291503906,
+            "exclusiveMs": 370.5636291503906,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 3,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Guest vessels' last writes landing before their despawn",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 616.343505859375,
+            "endMs": 616.3455200195313,
+            "durationMs": 0.00201416015625,
+            "exclusiveMs": 0.00201416015625,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 4,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Scene load → activation (MinigameSlingshot)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "startMs": 616.34912109375,
+            "endMs": 3669.64306640625,
+            "durationMs": 3053.2939453125,
+            "exclusiveMs": 3053.2939453125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 5,
+            "parentId": -1,
+            "depth": 0,
+            "label": "AI backfill spawn loop (2 AI players+vessels, single frame)",
+            "category": 4,
+            "categoryName": "AI Backfill",
+            "startMs": 3698.260498046875,
+            "endMs": 3741.227783203125,
+            "durationMs": 42.96728515625,
+            "exclusiveMs": 9.53466796875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 6,
+            "parentId": 5,
+            "depth": 1,
+            "label": "AI vessel instantiate+inject+spawn (Stoat)",
+            "category": 4,
+            "categoryName": "AI Backfill",
+            "startMs": 3703.4716796875,
+            "endMs": 3710.06494140625,
+            "durationMs": 6.59326171875,
+            "exclusiveMs": 6.59326171875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 7,
+            "parentId": 5,
+            "depth": 1,
+            "label": "Pair init - inject + vessel.Initialize (Bob)",
+            "category": 4,
+            "categoryName": "AI Backfill",
+            "startMs": 3710.382080078125,
+            "endMs": 3721.404296875,
+            "durationMs": 11.022216796875,
+            "exclusiveMs": 11.022216796875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 8,
+            "parentId": 5,
+            "depth": 1,
+            "label": "AI vessel instantiate+inject+spawn (Stoat)",
+            "category": 4,
+            "categoryName": "AI Backfill",
+            "startMs": 3725.102294921875,
+            "endMs": 3731.297607421875,
+            "durationMs": 6.1953125,
+            "exclusiveMs": 6.1953125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 9,
+            "parentId": 5,
+            "depth": 1,
+            "label": "Pair init - inject + vessel.Initialize (Mark)",
+            "category": 4,
+            "categoryName": "AI Backfill",
+            "startMs": 3731.59228515625,
+            "endMs": 3741.214111328125,
+            "durationMs": 9.621826171875,
+            "exclusiveMs": 9.621826171875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 10,
+            "parentId": -1,
+            "depth": 0,
+            "label": "preSpawnDelayMs before vessel spawn (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 3742.6220703125,
+            "endMs": 4353.98681640625,
+            "durationMs": 611.36474609375,
+            "exclusiveMs": 0.307373046875,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 11,
+            "parentId": 10,
+            "depth": 1,
+            "label": "preSpawnDelayMs before vessel spawn (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 3742.929443359375,
+            "endMs": 4353.71337890625,
+            "durationMs": 610.783935546875,
+            "exclusiveMs": 0.310302734375,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 12,
+            "parentId": 11,
+            "depth": 2,
+            "label": "preSpawnDelayMs before vessel spawn (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 3743.23974609375,
+            "endMs": 4320.82763671875,
+            "durationMs": 577.587890625,
+            "exclusiveMs": 11.200927734375,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 13,
+            "parentId": 12,
+            "depth": 3,
+            "label": "InitDelayMs gate before InitializeGame (1000ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 3754.440673828125,
+            "endMs": 4318.798828125,
+            "durationMs": 564.358154296875,
+            "exclusiveMs": 12.570556640625,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 14,
+            "parentId": 13,
+            "depth": 4,
+            "label": "Spawnable node: SlingshotOrrery (SpawnableSwitchbackFeatures)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 3767.01123046875,
+            "endMs": 3767.3974609375,
+            "durationMs": 0.38623046875,
+            "exclusiveMs": 0.291015625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 15,
+            "parentId": 14,
+            "depth": 5,
+            "label": "Streamed prism lay (SlingshotOrrery::BLOCK, 1320 prisms)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 3767.30224609375,
+            "endMs": 4564.39599609375,
+            "durationMs": 797.09375,
+            "exclusiveMs": 668.59326171875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 16,
+            "parentId": 15,
+            "depth": 6,
+            "label": "InitializeGame raise (inline listeners: cell, spawn adapters, HUD…)",
+            "category": 12,
+            "categoryName": "Game Flow & Countdown",
+            "startMs": 4319.21044921875,
+            "endMs": 4319.76171875,
+            "durationMs": 0.55126953125,
+            "exclusiveMs": 0.02001953125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 17,
+            "parentId": 16,
+            "depth": 7,
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 4319.224609375,
+            "endMs": 4319.6220703125,
+            "durationMs": 0.3974609375,
+            "exclusiveMs": 0.3974609375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 18,
+            "parentId": 16,
+            "depth": 7,
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 4319.625,
+            "endMs": 4319.7587890625,
+            "durationMs": 0.1337890625,
+            "exclusiveMs": 0.1337890625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 19,
+            "parentId": 15,
+            "depth": 6,
+            "label": "Vessel instantiate+inject+spawn (Stoat)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 4322.45654296875,
+            "endMs": 4328.7841796875,
+            "durationMs": 6.32763671875,
+            "exclusiveMs": 6.32763671875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 20,
+            "parentId": 15,
+            "depth": 6,
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 4329.0703125,
+            "endMs": 4339.7763671875,
+            "durationMs": 10.7060546875,
+            "exclusiveMs": 10.7060546875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 21,
+            "parentId": 15,
+            "depth": 6,
+            "label": "Crystal spawn (Crystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "startMs": 4340.41845703125,
+            "endMs": 4341.220703125,
+            "durationMs": 0.80224609375,
+            "exclusiveMs": 0.80224609375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 22,
+            "parentId": 15,
+            "depth": 6,
+            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 4341.2275390625,
+            "endMs": 4343.24169921875,
+            "durationMs": 2.01416015625,
+            "exclusiveMs": 2.01416015625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 23,
+            "parentId": 15,
+            "depth": 6,
+            "label": "Crystal spawn (Crystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "startMs": 4350.29931640625,
+            "endMs": 4351.1416015625,
+            "durationMs": 0.84228515625,
+            "exclusiveMs": 0.84228515625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 24,
+            "parentId": 15,
+            "depth": 6,
+            "label": "Crystal spawn (Crystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "startMs": 4351.1611328125,
+            "endMs": 4351.84423828125,
+            "durationMs": 0.68310546875,
+            "exclusiveMs": 0.68310546875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 25,
+            "parentId": 15,
+            "depth": 6,
+            "label": "Crystal spawn (Crystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "startMs": 4351.857421875,
+            "endMs": 4352.52685546875,
+            "durationMs": 0.66943359375,
+            "exclusiveMs": 0.66943359375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 26,
+            "parentId": 15,
+            "depth": 6,
+            "label": "postSpawnDelayMs before NotifyClients (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 4353.70458984375,
+            "endMs": 4459.60888671875,
+            "durationMs": 105.904296875,
+            "exclusiveMs": 105.904296875,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        }
+    ],
+    "slices": [
+        {
+            "category": 0,
+            "name": "Scene Load",
+            "attributedMs": 3053.2939453125,
+            "percent": 55.41967010498047,
+            "spanCount": 1,
+            "waitMs": 0.0
+        },
+        {
+            "category": -1,
+            "name": "Unattributed (engine & other)",
+            "attributedMs": 1001.6076049804688,
+            "percent": 18.179960250854493,
+            "spanCount": 0,
+            "waitMs": 0.0
+        },
+        {
+            "category": 2,
+            "name": "Scripted Delays",
+            "attributedMs": 720.0554809570313,
+            "percent": 13.06956958770752,
+            "spanCount": 9,
+            "waitMs": 720.0554809570313
+        },
+        {
+            "category": 5,
+            "name": "Cell & Environment",
+            "attributedMs": 671.4296875,
+            "percent": 12.186973571777344,
+            "spanCount": 5,
+            "waitMs": 0.0
+        },
+        {
+            "category": 4,
+            "name": "AI Backfill",
+            "attributedMs": 42.96728515625,
+            "percent": 0.7798897624015808,
+            "spanCount": 5,
+            "waitMs": 0.0
+        },
+        {
+            "category": 3,
+            "name": "Vessels & Players",
+            "attributedMs": 17.03369140625,
+            "percent": 0.3091748058795929,
+            "spanCount": 2,
+            "waitMs": 0.0
+        },
+        {
+            "category": 9,
+            "name": "Crystals",
+            "attributedMs": 2.9970703125,
+            "percent": 0.054399166256189349,
+            "spanCount": 4,
+            "waitMs": 0.0
+        },
+        {
+            "category": 12,
+            "name": "Game Flow & Countdown",
+            "attributedMs": 0.02001953125,
+            "percent": 0.0003633701417129487,
+            "spanCount": 1,
+            "waitMs": 0.0
+        }
+    ],
+    "topCosts": [
+        {
+            "label": "Scene load → activation (MinigameSlingshot)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "count": 1,
+            "totalMs": 3053.2939453125,
+            "exclusiveMs": 3053.2939453125,
+            "maxSingleMs": 3053.2939453125,
+            "isWait": false
+        },
+        {
+            "label": "Streamed prism lay (SlingshotOrrery::BLOCK, 1320 prisms)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 797.09375,
+            "exclusiveMs": 668.59326171875,
+            "maxSingleMs": 797.09375,
+            "isWait": false
+        },
+        {
+            "label": "Trail release behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 370.5636291503906,
+            "exclusiveMs": 370.5636291503906,
+            "maxSingleMs": 370.5636291503906,
+            "isWait": true
+        },
+        {
+            "label": "SceneLoader splash cover before load (0.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 219.19338989257813,
+            "exclusiveMs": 219.19338989257813,
+            "maxSingleMs": 219.19338989257813,
+            "isWait": true
+        },
+        {
+            "label": "postSpawnDelayMs before NotifyClients (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 105.904296875,
+            "exclusiveMs": 105.904296875,
+            "maxSingleMs": 105.904296875,
+            "isWait": true
+        },
+        {
+            "label": "AI vessel instantiate+inject+spawn (Stoat)",
+            "category": 4,
+            "categoryName": "AI Backfill",
+            "count": 2,
+            "totalMs": 12.78857421875,
+            "exclusiveMs": 12.78857421875,
+            "maxSingleMs": 6.59326171875,
+            "isWait": false
+        },
+        {
+            "label": "InitDelayMs gate before InitializeGame (1000ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 564.358154296875,
+            "exclusiveMs": 12.570556640625,
+            "maxSingleMs": 564.358154296875,
+            "isWait": true
+        },
+        {
+            "label": "preSpawnDelayMs before vessel spawn (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 3,
+            "totalMs": 1799.736572265625,
+            "exclusiveMs": 11.818603515625,
+            "maxSingleMs": 611.36474609375,
+            "isWait": true
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Bob)",
+            "category": 4,
+            "categoryName": "AI Backfill",
+            "count": 1,
+            "totalMs": 11.022216796875,
+            "exclusiveMs": 11.022216796875,
+            "maxSingleMs": 11.022216796875,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 10.7060546875,
+            "exclusiveMs": 10.7060546875,
+            "maxSingleMs": 10.7060546875,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Mark)",
+            "category": 4,
+            "categoryName": "AI Backfill",
+            "count": 1,
+            "totalMs": 9.621826171875,
+            "exclusiveMs": 9.621826171875,
+            "maxSingleMs": 9.621826171875,
+            "isWait": false
+        },
+        {
+            "label": "AI backfill spawn loop (2 AI players+vessels, single frame)",
+            "category": 4,
+            "categoryName": "AI Backfill",
+            "count": 1,
+            "totalMs": 42.96728515625,
+            "exclusiveMs": 9.53466796875,
+            "maxSingleMs": 42.96728515625,
+            "isWait": false
+        },
+        {
+            "label": "Vessel instantiate+inject+spawn (Stoat)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 6.32763671875,
+            "exclusiveMs": 6.32763671875,
+            "maxSingleMs": 6.32763671875,
+            "isWait": false
+        },
+        {
+            "label": "Crystal spawn (Crystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "count": 4,
+            "totalMs": 2.9970703125,
+            "exclusiveMs": 2.9970703125,
+            "maxSingleMs": 0.84228515625,
+            "isWait": false
+        },
+        {
+            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 2.01416015625,
+            "exclusiveMs": 2.01416015625,
+            "maxSingleMs": 2.01416015625,
+            "isWait": false
+        },
+        {
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.3974609375,
+            "exclusiveMs": 0.3974609375,
+            "maxSingleMs": 0.3974609375,
+            "isWait": false
+        },
+        {
+            "label": "Spawnable node: SlingshotOrrery (SpawnableSwitchbackFeatures)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.38623046875,
+            "exclusiveMs": 0.291015625,
+            "maxSingleMs": 0.38623046875,
+            "isWait": false
+        },
+        {
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.1337890625,
+            "exclusiveMs": 0.1337890625,
+            "maxSingleMs": 0.1337890625,
+            "isWait": false
+        },
+        {
+            "label": "InitializeGame raise (inline listeners: cell, spawn adapters, HUD…)",
+            "category": 12,
+            "categoryName": "Game Flow & Countdown",
+            "count": 1,
+            "totalMs": 0.55126953125,
+            "exclusiveMs": 0.02001953125,
+            "maxSingleMs": 0.55126953125,
+            "isWait": false
+        },
+        {
+            "label": "Scene exit drain behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 0.0030059814453125,
+            "exclusiveMs": 0.0030059814453125,
+            "maxSingleMs": 0.0030059814453125,
+            "isWait": true
+        },
+        {
+            "label": "Guest vessels' last writes landing before their despawn",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 0.00201416015625,
+            "exclusiveMs": 0.00201416015625,
+            "maxSingleMs": 0.00201416015625,
+            "isWait": true
+        }
+    ],
+    "stalls": [
+        {
+            "atMs": 4361.74853515625,
+            "durationMs": 1734.6414794921875,
+            "during": "Scene load → activation (MinigameSlingshot)"
+        },
+        {
+            "atMs": 1828.279296875,
+            "durationMs": 1180.5875244140625,
+            "during": "Scene load → activation (MinigameSlingshot)"
+        },
+        {
+            "atMs": 4489.0556640625,
+            "durationMs": 476.29541015625,
+            "during": "Streamed prism lay (SlingshotOrrery::BLOCK, 1320 prisms)"
+        },
+        {
+            "atMs": 319.7106018066406,
+            "durationMs": 256.2878112792969,
+            "during": "SceneLoader splash cover before load (0.1s)"
+        },
+        {
+            "atMs": 443.0270080566406,
+            "durationMs": 154.48899841308595,
+            "during": "Trail release behind the splash"
+        }
+    ],
+    "marks": [
+        {
+            "atMs": 0.0,
+            "label": "Load started — Game launch — Slingshot → MinigameSlingshot"
+        },
+        {
+            "atMs": 1566.3104248046875,
+            "label": "Netcode scene load begins: MinigameSlingshot"
+        },
+        {
+            "atMs": 3669.740478515625,
+            "label": "Unity scene loaded: MinigameSlingshot (Single)"
+        },
+        {
+            "atMs": 3743.251953125,
+            "label": "Game controller spawned (SlingshotController, IsServer=True)"
+        },
+        {
+            "atMs": 3863.639404296875,
+            "label": "Netcode scene load complete: MinigameSlingshot (client 0)"
+        },
+        {
+            "atMs": 3866.655517578125,
+            "label": "Netcode scene load completed on ALL clients: MinigameSlingshot"
+        },
+        {
+            "atMs": 4320.02685546875,
+            "label": "Session started (app state → InGame)"
+        },
+        {
+            "atMs": 4340.06884765625,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 4350.26904296875,
+            "label": "Flora/fauna spawner started (cell 0, RandomLifeSpawner)"
+        },
+        {
+            "atMs": 4352.576171875,
+            "label": "Connecting panel shown (holding for arena build)"
+        }
+    ],
+    "counters": [
+        {
+            "name": "AI players spawned during load",
+            "value": 2
+        },
+        {
+            "name": "Vessels spawned during load",
+            "value": 3
+        },
+        {
+            "name": "Prisms reused from the environment pool",
+            "value": 0
+        },
+        {
+            "name": "Prisms cloned by InstantiateAsync",
+            "value": 1320
+        },
+        {
+            "name": "Prisms laid during load",
+            "value": 1732
+        },
+        {
+            "name": "Frames an async clone batch waited to integrate",
+            "value": 5
+        },
+        {
+            "name": "Crystals spawned during load",
+            "value": 4
+        },
+        {
+            "name": "Active prisms when load ended",
+            "value": 1732
+        }
+    ],
+    "accumulators": [
+        {
+            "label": "Prism clone: InstantiateAsync batch, call to integrated (wall time)",
+            "count": 3,
+            "totalMs": 779.4785766601563,
+            "maxSingleMs": 528.689697265625
+        },
+        {
+            "label": "Prism lay: pool Get + component Awakes",
+            "count": 412,
+            "totalMs": 81.4843978881836,
+            "maxSingleMs": 0.42080000042915347
+        },
+        {
+            "label": "Prism creation completion (visibility, collider, grow stamp, SOAP, spatial bind)",
+            "count": 1762,
+            "totalMs": 60.01750183105469,
+            "maxSingleMs": 0.31470000743865969
+        },
+        {
+            "label": "Prism lay: Initialize (reset + grow coroutine start)",
+            "count": 1732,
+            "totalMs": 12.491800308227539,
+            "maxSingleMs": 0.04610000178217888
+        },
+        {
+            "label": "Prism lay: team + pose",
+            "count": 1732,
+            "totalMs": 4.645299911499023,
+            "maxSingleMs": 0.03240000084042549
+        },
+        {
+            "label": "Prism lay: kind + trail.Add",
+            "count": 1732,
+            "totalMs": 1.458299994468689,
+            "maxSingleMs": 0.03319999948143959
+        },
+        {
+            "label": "Prism lay: TargetScale (scale-manager registration)",
+            "count": 1732,
+            "totalMs": 0.7574999928474426,
+            "maxSingleMs": 0.0019000000320374966
+        },
+        {
+            "label": "Prism lay: authored-scale admission",
+            "count": 412,
+            "totalMs": 0.2572999894618988,
+            "maxSingleMs": 0.00139999995008111
+        }
+    ],
+    "errors": [],
+    "hints": [
+        {
+            "id": "scripted-delays",
+            "severity": 1,
+            "title": "Hardcoded delays are on the critical path",
+            "finding": "0.7s (13%) of this load is fixed UniTask.Delay-style gates.",
+            "fixAdvice": "These are free wins — replace fixed delays with event-driven readiness (SOAP events / NetworkVariable callbacks) or shrink the constants.",
+            "matchedMarker": ""
+        },
+        {
+            "id": "single-dominator",
+            "severity": 1,
+            "title": "One cost dominates this load",
+            "finding": "\"Scene load → activation (MinigameSlingshot)\" alone is 55% of the load (3.1s).",
+            "fixAdvice": "See the hot-path breakdown for its per-stage costs. Cut its workload (content/intensity tuning), pool or pre-instantiate its prefabs, or spread the work across frames.",
+            "matchedMarker": ""
+        },
+        {
+            "id": "giant-stall",
+            "severity": 1,
+            "title": "A single frame froze for over a second",
+            "finding": "Worst frame: 1.7s during \"Scene load → activation (MinigameSlingshot)\".",
+            "fixAdvice": "That work runs synchronously in one frame — spread it across frames (coroutine/UniTask batches) or pool/preload the assets.",
+            "matchedMarker": ""
+        }
+    ]
+}
