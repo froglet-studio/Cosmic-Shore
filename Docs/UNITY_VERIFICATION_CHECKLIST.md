@@ -65,6 +65,14 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Sparrow Sky Burst lays thinner prisms (`claude/caleb-arena`, 2026-12-11, Caleb) — JUDGED IN AMOEBIUS, NOT OPENED IN UNITY, NOT PLAYED
+
+`AOEConicSkyBurst.prefab` `baseBlockScale` 3 x 3 x 10 to 1.95 x 1.95 x 10 (Caleb's pick in the Sky Burst shaper): same 72 shielded
+prisms on the same cone, each 0.65 as thick. Judge: Sparrow Brood Rush index 1.49 / 1.52 to 0.97 / 1.02 (60 / 30 fps).
+- [ ] Fly the Sparrow in the Toybox, fire a Sky Burst: the blast sphere is unchanged, then a cone of thinner shielded prisms lands ahead of it.
+- [ ] The nearest, smallest prisms still read as prisms (the pool's 0.5 floor keeps them from vanishing).
+- [ ] Brood Rush with an AI Sparrow: its score is no longer far ahead of the field.
+
 ### 🔴 B60: a client Relay calls "not connected" leaves at once, not after 10 s and 800 errors (`claude/vibrant-montalcini-d9130c`, 2026-12-08, Yash) — COMPILED WITH UNITY'S ROSLYN, NOT COMPILED IN UNITY, NOT PLAYED
 
 **What landed.** A guest whose game froze long enough for the host to drop it (B36) used to sit in the dead party for

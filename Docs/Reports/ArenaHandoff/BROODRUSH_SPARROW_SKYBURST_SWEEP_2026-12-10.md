@@ -1,4 +1,22 @@
-# Sparrow Sky Burst sweep for Brood Rush, 2026-12-10 (judge only, nothing written to an asset)
+# Sparrow Sky Burst sweep for Brood Rush, 2026-12-10 (judge only)
+
+## Update 2026-12-11: written, Caleb's thinner prisms
+
+Caleb shaped the Sky Burst in the shaper artifact (https://claude.ai/artifact/UySUAmoyXMnpcJSAxnrFCY): keep all 12
+batches of 6 shielded prisms on the same cone, and make each prism **0.65 as thick** (`baseBlockScale` 3 x 3 x 10 to
+1.95 x 1.95 x 10 on `AOEConicSkyBurst.prefab`). That keeps the look and lays about 42% of today's volume, the same
+as 5 batches. It is written on `claude/caleb-arena`. Judged on the same 60-match deal as below:
+
+| | 60 fps | 30 fps |
+|---|---|---|
+| Sparrow, thinner prisms | **0.97 ± 0.07** | **1.02 ± 0.07** |
+| hulls inside 0.9-1.1 | 13 of 17 (out: TigerMoth 1.37, Orca 0.86, Urchin 0.72, Thresher 1.089 at the edge) | 13 of 17 (out: Dolphin 1.42, TigerMoth 1.23, Urchin 0.86, Scarab 0.71) |
+
+The Orca at 0.86 is its held lever (open call 1). Smaller prisms are floored at 0.5 per side by the prism pool, so the
+nearest ones lose less than 0.65; the judge reading includes that. Not opened in Unity (hand tests in
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`). Garrett has an approvals entry.
+
+## The sweep (2026-12-10)
 
 **Result.** If the Sky Burst lays **5 rays instead of 12** (`numberOfRays` on `AOEConicSkyBurst.prefab`, with the rays
 still shielded), the Sparrow reads **1.06 ± 0.07 at 60 fps and 0.98 ± 0.07 at 30 fps**. That is inside 0.9-1.1 at
