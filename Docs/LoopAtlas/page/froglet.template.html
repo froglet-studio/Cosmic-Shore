@@ -738,7 +738,13 @@ function flowGroups(vid, named) {
   const groups = cs.map(c => { const inC = new Set(c.map(x => x.id)); const head = c.find(x => !((x.r && x.r.r && x.r.r.fedBy) || []).some(t => inC.has(t))) || c[0];
     // a one-word head is usually a sticky's author or a label: name the chain by the first step it feeds instead
     let h = String(head.n); if (!/\s/.test(h.trim())) { const nx = c.find(x => ((head.r && head.r.r && head.r.r.feeds) || []).includes(x.id)); if (nx) h = String(nx.n); }
-    return ['From “' + (h.length > 30 ? h.slice(0, 29) + '…' : h) + '”', c]; });
+    const end = c.slice().reverse().find(x => !((x.r && x.r.r && x.r.r.feeds) || []).some(t => inC.has(t)));
+    return ['From “' + (h.length > 30 ? h.slice(0, 29) + '…' : h) + '”', c, end]; });
+  // two chains can start at stickies with the same words: then say where each one ends, too
+  const seen = {}; for (const g of groups) seen[g[0]] = (seen[g[0]] || 0) + 1;
+  for (const g of groups) { if (seen[g[0]] > 1 && g[2]) { const e = String(g[2].n); g[0] += ' to “' + (e.length > 24 ? e.slice(0, 23) + '…' : e) + '”'; } g.length = 2; }
+  // a board can hold the same chain twice (an older copy left beside the new one): say so rather than repeat a name
+  const again = {}; for (const g of groups) { again[g[0]] = (again[g[0]] || 0) + 1; if (again[g[0]] > 1) g[0] = g[0].replace(/ to “[^”]*”$/, '') + ', copy ' + again[g[0]]; }
   const used = new Set(cs.flat().map(x => x.id));
   return [groups, named.filter(x => !used.has(x.id))];
 }
