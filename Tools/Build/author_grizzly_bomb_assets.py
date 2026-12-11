@@ -112,7 +112,7 @@ GZ_GUN = "777000000000000412"
 TRAIL_SECONDS = 0.4   # the comet's length in time (the ribbon it replaced kept 0.4)
 SHELL_SPEC = LOOK.load_spec("grizzly_bomb_shell")
 SHELL_BEATS = SHELL_SPEC["shell"]["beats"]
-SHELL_PLATE = LOOK.mesh_guid(LOOK.mesh_name(SHELL_SPEC, "triangle"))
+SHELL_PLATE = LOOK.mesh_guid(LOOK.mesh_name(SHELL_SPEC, LOOK.shard_shapes(SHELL_SPEC, next(iter(SHELL_SPEC["shards"]["shape_by_element"])))[0]))
 
 
 def renderer_tail(materials_block: str, cast_shadows: int) -> str:

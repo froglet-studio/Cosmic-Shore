@@ -23,6 +23,7 @@ MonoBehaviour:
     UseFloor: 1
     Floor: 0.5
   orbitSpeedBonus: 0.15
+  straightPassBonus: 0.3
   launchPower:
     Enabled: 1
     Value: 1
@@ -43,8 +44,8 @@ MonoBehaviour:
   swimMirrorReachShare: 0.9
   swingEaseSeconds: 0.2
   swingHoldGain: 3
-  aimAhead: 100
-  aimSideMax: 40
+  aimAhead: 85
+  aimSideMax: 35
   aimMinSide: 20
   aimScalesWithReach: 1
   aimEaseSeconds: 0.12
@@ -52,6 +53,7 @@ MonoBehaviour:
   aimDeadZone: 0.2
   aimCurve: 1.5
   aimBendFullTilt: 1
+  tiltTurnShare: 1
   aimFrame: 0
   placedSqueeze: 0.3
   touchPlacesOnLift: 1
@@ -111,9 +113,9 @@ MonoBehaviour:
   stoneEnabled: 1
   stoneMinSwallowed: 3
   stoneScaleAtZero: 1.5
-  stoneScalePerPetal: 0.5
+  stoneScalePerPetal: 0.305
   stoneScaleMin: 1
-  stoneScaleMax: 8
+  stoneScaleMax: 5.6
   stoneLifetime: 0
   massUpgradeSuperStone: 1
   timeUpgradeChains: 1

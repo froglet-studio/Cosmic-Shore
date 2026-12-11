@@ -115,6 +115,7 @@ nav h4{margin:10px 4px 4px;font-size:11px;color:var(--soft);text-transform:upper
   <div id="body"></div>
 </main>
 <div id="toast" role="status"></div>
+<script src="start.js"></script>
 <script>
 const D = /*@vessel-workbench-data*/null;
 const $ = s => document.querySelector(s);
@@ -173,7 +174,8 @@ function prompts(v, r) {
   const intro = fill(SP.intro);
   return {intro, orders, all: intro + '\n\n' + orders.map((o, i) => `## ${i + 1}. ${o.title} (${o.skill})\n\n${o.text}`).join('\n\n')};
 }
-function copy(text, what) { navigator.clipboard.writeText(text).then(() => toast((what || 'Prompt') + ' copied. Paste it into a Claude Code session on Cosmic-Shore.'), () => toast('Copy failed; select the text and copy it.')); }
+// a copied prompt can also be started as a Claude Code session in one click (start.js, the Start in Claude bar)
+function copy(text, what) { navigator.clipboard.writeText(text).then(() => { if (!(window.FrogletStart && window.FrogletStart.offer(text, (what || 'Prompt') + ' copied.'))) toast((what || 'Prompt') + ' copied. Paste it into a Claude Code session on Cosmic-Shore.'); }, () => toast('Copy failed; select the text and copy it.')); }
 function toast(t) { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.display = 'none', 3200); }
 
 // ---------------------------------------------------------------- render
@@ -491,15 +493,18 @@ async function send(step) {
     const ref = await N.db.collection('requests').add({step: 'rework', vessel: S.v, name: title, note: S.why.trim().slice(0, 2000), changes: S.draft, target: S.v, by: s.by, at: s.at});
     const id = mapId(S.v, ref.id);
     if ((step === 'plan' || step === 'develop') && mayDo(step)) await recordMove(step, id, {name: title});
+    // Enact starts the build now (start.js): a Claude Code session applies this rework and builds it while Builds shows it live
+    const go = step === 'develop' && mayDo(step) && window.FrogletStart && window.FrogletStart.available() ? prompts(S.v, Object.assign(draftRework(), {id, title, stage: 'building'})).all : null;
     S.draft = {}; S.title = ''; S.why = ''; S.edit = false; S.gedit = false; save();
-    toast(step === 'develop' ? 'Enacted. The steward opens the build order and a draft PR; copy the prompts to start now.' : step === 'plan' ? 'Planned.' : 'Proposed.');
+    if (go) window.FrogletStart.run(go, {item: id, title});
+    else toast(step === 'develop' ? 'Enacted. The steward opens the build order and a draft PR; copy the prompts to start now.' : step === 'plan' ? 'Planned.' : 'Proposed.');
   } catch (e) { toast('The atlas database refused it: ' + (e && e.message || e)); }
 }
 async function decide(step, r) {
   if (!N.db || !r) return;
   const st = step === 'drop' && r.stage === 'building' ? 'drop-build' : step;
   if (!mayDo(st)) { toast(`Your role is ${roleName(myRole())}; ${step === 'develop' ? 'enact' : step} needs ${roleName(needsRole(st))}.`); return; }
-  try { await recordMove(step, r.id, {name: r.title}); toast(step === 'develop' ? 'Enacted. Copy the prompts to start it now.' : step === 'drop' ? 'Dropped.' : 'Planned.'); }
+  try { await recordMove(step, r.id, {name: r.title}); if (step === 'develop' && window.FrogletStart && window.FrogletStart.available()) window.FrogletStart.run(prompts(S.v, Object.assign({}, r, {stage: 'building'})).all, {item: r.id, title: r.title}); else toast(step === 'develop' ? 'Enacted. Copy the prompts to start it now.' : step === 'drop' ? 'Dropped.' : 'Planned.'); }
   catch (e) { toast('The atlas database refused it: ' + (e && e.message || e)); }
 }
 async function ask(step, r) {

@@ -8,7 +8,7 @@ Two scenes, each at real speed and then at quarter speed, the two panels in lock
   1. The Grizzly bomb (the Orca's bomb seat throws the same prefab) flying at 90 u/s, then frozen (armed). Today: the
      sea-mine core and its twelve spikes, an additive glow quad that breathes, an additive ring quad that pings out and
      collapses when armed, a flat comet ribbon. The redraw keeps the core, the spikes and every beat; the halo and ring
-     become twenty prism-cut casing plates (specs/grizzly_bomb_shell.json) and the ribbon a braided faceted comet
+     become twenty prism-cut Space darts (specs/grizzly_bomb_shell.json) and the ribbon a braided faceted comet
      (FacetedWake.cs, ported line for line below).
   2. The Orca's flown missile and its burst. Both panels keep the round-8 missile (body, motor flame, faceted plume);
      today the body vanishes in one frame at the burst, the redraw breaks it into six of its seat's element plates
@@ -426,7 +426,7 @@ def main(argv=None):
     bomb, missile = Bomb(), Missile()
     scenes = [
         (bomb, "1. The Grizzly bomb (also the Orca's bomb seat): 1.1 s flying at 90 u/s, then frozen (armed)",
-         "right: same core, spikes and beats; the glow and ring quads become 20 prism-cut casing plates, the ribbon a "
+         "right: same core, spikes and beats; the glow and ring quads become 20 prism-cut Space darts, the ribbon a "
          "braided faceted comet"),
         (missile, "2. The Orca's flown missile and its burst (the warhead's blast sphere, the same in both, left out)",
          "right: the same missile; at the burst the body breaks into 6 of its seat's element plates, gone in 0.32 s, "
