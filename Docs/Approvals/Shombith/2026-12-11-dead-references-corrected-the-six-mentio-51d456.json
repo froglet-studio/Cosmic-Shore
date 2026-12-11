@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-11-dead-references-corrected-the-six-mentio-51d456",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-11T11:14:13+00:00",
+  "area": "skills (/ship, /ship-quick, /ship-deep, /ship-tools, /multiplayer, /frogma-to-unity and others)",
+  "summary": "Dead references corrected: the six mentions of a /verify-unity skill that never existed now name bash Tools/Build/verify_unity.sh (CLAUDE.md's verify rule); MERGE_TRAPS points at the swim lanes board instead of the retired TEAM_TASKS.md; other skills' references to deleted C# types say they were deleted or name the current type. No policy changed.",
+  "why": "Froglet Atlas Insights found 15 skills sending sessions to dead ends",
+  "branch": "claude/atlas-dead-ends",
+  "commit": "b6b64cb7d",
+  "paths": [
+    ".claude/skills"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-11-a-dimmed-card-a-vessel-not-in-your-hanga-b5489a",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-11T10:31:53+00:00",
+  "area": "Voyage Vessels page (Rev 149)",
+  "summary": "A dimmed card (a vessel not in your hangar yet) now shows its Hangar price in its corner; the focused panel adds '<price> crystals · you have <n>' under 'Not in your hangar yet.', and the call to action becomes 'SEE <vessel> IN HANGAR', which closes the Voyage window and opens the Hangar on that vessel (new ScreenSwitcher.OpenHangarOn / HangarScreen.Preselect).",
+  "why": "Loop Atlas arc.fleet hole 5: the need your 0d1e0c988 dimmed card creates led nowhere; Garrett 2026-12-11 overnight build",
+  "branch": "claude/atlas-dimmed-vessel-price",
+  "commit": "1831fb1da",
+  "paths": [
+    "Assets/_Scripts/ScriptableObjects/Voyages/VoyageArchetypesSO.cs",
+    "Assets/_Scripts/UI/Views/VoyageVesselsPage.cs"
+  ]
+}

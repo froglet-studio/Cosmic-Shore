@@ -248,6 +248,8 @@ Every view is drawn in one grammar, and the page's key is generated from the vie
   group of one is never made: the thing stands by itself.
   An **open** container is always drawn as a circle, so what it holds stays inside its outline; its own shape (a page,
   a tool, a person) rides as a small badge on its upper-left rim. Closed, it keeps its shape.
+  Things named by month or week ("Oct 2026", "2026-10", "Week 3") are laid out in calendar order (form `rows`); a
+  container with no headline of its own whose things carry a status says how they split ("26: 14 High, 6 Medium").
 - **Form** (a record's `form`, or its kind's `form`, else by kind): `orbit` puts the children that are steps (loops,
   places, verbs, abilities) on a ring with the flow drawn round it, and packs the rest in the middle. Loops, hubs,
   places and vessels are orbits by default. A vessel's orbit draws each combo (its `Chain` fact, `Element: step → ...`)

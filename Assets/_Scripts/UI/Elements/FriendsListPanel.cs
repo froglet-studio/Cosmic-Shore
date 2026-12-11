@@ -144,7 +144,10 @@ namespace CosmicShore.UI
         {
             if (closeButton)
                 closeButton.onClick.AddListener(Hide);
+            OpenRequested += HandleOpenRequested;
         }
+
+        void OnDestroy() => OpenRequested -= HandleOpenRequested;
 
         void OnEnable()
         {
@@ -382,6 +385,29 @@ namespace CosmicShore.UI
         // the old tab-switching entry points. Both just open the panel.
         public void ShowOnlineTab() => Show();
         public void ShowRequestsTab() => Show();
+
+        /// <summary>
+        /// Raised by <see cref="RequestOpen"/>: every friends list in the scene answers it (the party panel's embedded one
+        /// moves focus into its lists, a legacy overlay opens). Subscribed in Awake, so an overlay that is shut still hears it.
+        /// </summary>
+        static event Action OpenRequested;
+
+        /// <summary>
+        /// Ask for the friends list from a window that has no reference to it (the Arcade configure window's crew seats:
+        /// an empty seat's Invite, the atlas's arc.social proposal). False when no list is in the scene.
+        /// </summary>
+        public static bool RequestOpen()
+        {
+            if (OpenRequested == null) return false;
+            OpenRequested();
+            return true;
+        }
+
+        void HandleOpenRequested()
+        {
+            if (embedded) FocusList();
+            else Show();
+        }
 
         /// <summary>True when the lists live inside the party panel rather than in an overlay.</summary>
         public bool IsEmbedded => embedded;
