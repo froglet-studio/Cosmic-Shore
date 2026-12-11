@@ -5,6 +5,7 @@
   python3 Tools/Build/froglet_atlas list             # views, sizes, lenses
   python3 Tools/Build/froglet_atlas self-test        # the checks refuse what they must
   python3 Tools/Build/froglet_atlas terms [--write] [--strict]   # the glossary (Docs/LoopAtlas/glossary.yaml)
+  python3 Tools/Build/froglet_atlas schemes [--write]  # colour schemes: the game's colour sets on every page
 
 Contract: Docs/LoopAtlas/VIEWS.md. Words: Docs/LoopAtlas/GLOSSARY.md. How to add a view, lens, workbench or tool:
 Docs/LoopAtlas/CONTRIBUTING.md.
@@ -719,9 +720,22 @@ def write_html(out: Path, html_dir: Path, web: bool = False):
         print(f"flows.html not written: {e}")
     if web:
         write_web_extras(html_dir, code, model if "model" in locals() else None)
-    elif code.exists() and not (html_dir / "code").exists():
-        (html_dir / "code").symlink_to(code)
-    print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, tasks.html, flows.html, views/**, and code/** if it changed;"
+    elif code.exists():  # the Code Atlas, copied and packed: the artifact holds at most 512 files (froglet_atlas/packs.py)
+        from froglet_atlas import packs
+        dc = html_dir / "code"
+        if dc.is_symlink():
+            dc.unlink()
+        elif dc.exists():
+            shutil.rmtree(dc)
+        dc.mkdir()
+        for name in ("index.json", "names.json"):
+            if (code / name).exists():
+                shutil.copyfile(code / name, dc / name)
+        for sub in ("shards", "img", "views"):
+            if (code / sub).is_dir():
+                shutil.copytree(code / sub, dc / sub)
+        packs.pack(html_dir)
+    print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, tasks.html, flows.html, views/**, packs.json + packs/** + code/** if the code changed;"
           f" loops.html is `loop_atlas.py build --html`)")
 
 
@@ -891,6 +905,11 @@ def self_test() -> int:
     print(("  ok   " if not bad else "  FAIL ") + "canon: the committed canon validates, a broken finding is refused, "
           "an uncarried departure shows as new" + ("" if not bad else ": " + "; ".join(bad[:5])))
     ok &= not bad
+    from froglet_atlas import packs  # noqa: PLC0415
+    bad = packs.self_test()
+    print(("  ok   " if not bad else "  FAIL ") + "packs: small files ship inside packs that read back byte for byte"
+          + ("" if not bad else ": " + "; ".join(bad[:5])))
+    ok &= not bad
     from froglet_atlas import access  # noqa: PLC0415
     bad = access.self_test()
     print(("  ok   " if not bad else "  FAIL ") + "roles: the roster is sound, four core initiators, each role stops at its steps"
@@ -902,9 +921,9 @@ def self_test() -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="froglet_atlas", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "list", "self-test", "terms", "visuals"])
+    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "list", "schemes", "self-test", "terms", "visuals"])
     ap.add_argument("who", nargs="?", help="access: one person, by name or id")
-    ap.add_argument("--write", action="store_true", help="terms: rewrite GLOSSARY.md from glossary.yaml")
+    ap.add_argument("--write", action="store_true", help="terms: rewrite GLOSSARY.md from glossary.yaml; schemes: regenerate page/schemes.html and sync every page")
     ap.add_argument("--strict", action="store_true", help="terms: fail on any phrase to avoid; canon: fail on a departure no finding carries")
     ap.add_argument("--only", help="comma-separated view generators to run")
     ap.add_argument("--html", help="also write the page and its data into this folder")
@@ -925,6 +944,9 @@ def main(argv=None) -> int:
     if a.cmd == "terms":
         from froglet_atlas import glossary
         return glossary.run(write=a.write, strict=a.strict)
+    if a.cmd == "schemes":
+        from froglet_atlas import schemes
+        return schemes.main(write=a.write)
     only = set(a.only.split(",")) if a.only else None
     t0 = time.time()
     views = run(only, a.keep_going)
@@ -953,6 +975,11 @@ def main(argv=None) -> int:
         for p in shelf_problems(views, sh):
             if "DEFAULT_SHELVES" not in p and not only:
                 print("  WARN " + p)
+    except (ValueError, OSError) as e:
+        errs.append(str(e))
+    try:
+        from froglet_atlas import schemes  # noqa: PLC0415
+        errs += schemes.check()
     except (ValueError, OSError) as e:
         errs.append(str(e))
     xref, unresolved = link_views(views)
