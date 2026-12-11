@@ -29,6 +29,17 @@ header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(
 #tabs button:hover{color:var(--ink);border-color:var(--line)}
 #tabs button[aria-selected=true]{color:var(--bg);background:var(--sel)}
 #tabs button .n{font-weight:500;opacity:.7;margin-left:5px;font-size:12px}
+#tabs button.allviews{color:var(--ink);border-color:var(--line);background:var(--surf)}
+#picker{position:fixed;inset:0;z-index:60;display:none;align-items:flex-start;justify-content:center;background:rgba(0,1,10,.62);padding:8vh 16px 16px}
+#picker .pk-box{width:min(980px,100%);max-height:80vh;overflow:auto;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 18px 60px rgba(0,0,0,.5)}
+#picker input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;color:var(--ink)}
+#picker h3{margin:14px 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+#picker .pk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+#picker .pk-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;min-height:44px}
+#picker .pk-t:hover,#picker .pk-t:focus-visible{border-color:var(--sel)}
+#picker .pk-t.on{border-color:var(--sel);background:rgba(63,224,197,.08)}
+#picker .pk-t .n{font-size:12px;opacity:.65}
+#picker .pk-b{flex-basis:100%;font-size:12px;color:var(--soft);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .ctl select,.ctl input{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-height:36px}
 .ctl input{width:min(260px,60vw)}
@@ -1682,12 +1693,66 @@ function equivalents(p) {
 }
 function openIn(vid, id) { showView(vid, [id]); }
 function switchView(vid) { const eq = S.sel ? equivalents(S.sel) : []; showView(vid, eq); }
-function markTab() { document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === S.view))); const on = document.querySelector('#tabs button[aria-selected=true]'); if (on) on.scrollIntoView({block: 'nearest', inline: 'nearest'}); }
+// The view picker (Garrett 2026-12-11: the tab bar outgrew itself at 20+ views). The bar keeps your recent views as
+// chips; "All views" opens a searchable panel grouped by what you came to do, with the atlas's other pages under it.
+const VIEW_GROUPS = [
+  ['The game', ['loops', 'systems', 'fleet', 'games', 'players', 'lore', 'assets', 'scenes']],
+  ['Making it', ['ideas', 'tests', 'studio', 'decisions', 'launch', 'risks', 'labs', 'tasks']],
+  ['Code and tools', ['code', 'tools', 'terms', 'skills']],
+  ['People and time', ['team', 'people', 'time', 'onboarding', 'history']],
+  ['Sources', ['docs', 'notion', 'data', 'drive', 'cases', 'figma', 'tumult', 'flows']],
+];
+const VIEW_PAGES = [
+  ['Loop map (classic)', 'The original Loop Atlas map, with its notes and board', () => openClassic()],
+  ['Vessel workbench', 'Zoom into a vessel and edit its ability matrix; propose, plan or enact a rework', () => openWorkbench('')],
+  ['Flow charts', 'The studio\'s flow charts (the FigJam boards, recreated)', () => { location.href = 'flows.html'; }],
+  ['Tasks page', 'The team\'s tasks: board, people, jogs and the calls inbox', () => { location.href = 'tasks.html'; }],
+];
+const RECENT_KEY = 'froglet-atlas-recent-views';
+function recentViews() { try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]').filter(id => A.order.some(v => v.id === id)); } catch (e) { return []; } }
+function noteRecent(id) { const r = [id, ...recentViews().filter(x => x !== id)].slice(0, 6); try { localStorage.setItem(RECENT_KEY, JSON.stringify(r)); } catch (e) {} }
+function markTab() {
+  if (S.view) noteRecent(S.view);
+  buildTabs();
+}
 function buildTabs() {
   const t = $('#tabs'); t.innerHTML = '';
-  for (const v of A.order) { const b = document.createElement('button'); b.role = 'tab'; b.dataset.v = v.id; b.title = v.blurb || ''; b.innerHTML = esc(v.name) + `<span class="n">${v.count >= 1000 ? Math.round(v.count / 1000) + 'k' : v.count || ''}</span>`; b.onclick = () => switchView(v.id); t.appendChild(b); }
-  const c = document.createElement('button'); c.textContent = 'Loop map (classic)'; c.title = 'The original Loop Atlas map, with its notes and board'; c.onclick = openClassic; t.appendChild(c); const w = document.createElement('button'); w.textContent = 'Vessel workbench'; w.title = 'Zoom into a vessel and edit its ability matrix; propose, plan or enact a rework'; w.onclick = () => openWorkbench(''); t.appendChild(w); const tk = document.createElement('button'); tk.textContent = 'Tasks page'; tk.title = 'The team\'s tasks: board, people, jogs and the calls inbox (moved from Notion)'; tk.onclick = () => { location.href = 'tasks.html'; }; t.appendChild(tk);
+  const fmt = n => n >= 1000 ? Math.round(n / 1000) + 'k' : (n || '');
+  const rec = recentViews(), show = (S.view && !rec.includes(S.view) ? [S.view, ...rec] : rec).slice(0, 6);
+  if (!show.length) show.push(...A.order.slice(0, 5).map(v => v.id));
+  for (const id of show) { const v = A.order.find(x => x.id === id); if (!v) continue; const b = document.createElement('button'); b.role = 'tab'; b.dataset.v = v.id; b.title = v.blurb || ''; b.setAttribute('aria-selected', String(v.id === S.view)); b.innerHTML = esc(v.name) + `<span class="n">${fmt(v.count)}</span>`; b.onclick = () => switchView(v.id); t.appendChild(b); }
+  const all = document.createElement('button'); all.className = 'allviews'; all.setAttribute('aria-haspopup', 'dialog'); all.title = 'Every view and page of the atlas (press V)'; all.innerHTML = `▦ All views <span class="n">${A.order.length + VIEW_PAGES.length}</span>`; all.onclick = () => openPicker(); t.appendChild(all);
 }
+function openPicker() {
+  let pk = $('#picker');
+  if (!pk) {
+    pk = document.createElement('div'); pk.id = 'picker'; pk.setAttribute('role', 'dialog'); pk.setAttribute('aria-label', 'All views');
+    pk.innerHTML = '<div class="pk-box"><input id="pkq" type="search" placeholder="Find a view: loops, people, code, lore…" autocomplete="off" aria-label="Find a view"><div id="pkl"></div></div>';
+    document.body.appendChild(pk);
+    pk.onclick = e => { if (e.target === pk) closePicker(); };
+    pk.addEventListener('keydown', e => { if (e.key === 'Escape') closePicker(); if (e.key === 'Enter') { const f = pk.querySelector('#pkl button'); if (f) f.click(); } });
+    $('#pkq').oninput = () => fillPicker($('#pkq').value);
+  }
+  pk.style.display = 'flex'; $('#pkq').value = ''; fillPicker(''); $('#pkq').focus();
+}
+function closePicker() { const pk = $('#picker'); if (pk) pk.style.display = 'none'; }
+function fillPicker(q) {
+  const ql = q.trim().toLowerCase(), hit = (name, blurb) => !ql || (name + ' ' + (blurb || '')).toLowerCase().includes(ql);
+  const used = new Set(), out = [];
+  const tile = v => `<button class="pk-t${v.id === S.view ? ' on' : ''}" data-pv="${esc(v.id)}"><b>${esc(v.name)}</b><span class="n">${v.count >= 1000 ? Math.round(v.count / 1000) + 'k' : (v.count || '')}</span><span class="pk-b">${esc(v.blurb || '')}</span></button>`;
+  for (const [g, ids] of VIEW_GROUPS) {
+    const vs = ids.map(id => A.order.find(v => v.id === id)).filter(v => v && hit(v.name, v.blurb)); vs.forEach(v => used.add(v.id));
+    if (vs.length) out.push(`<h3>${esc(g)}</h3><div class="pk-g">${vs.map(tile).join('')}</div>`);
+  }
+  const rest = A.order.filter(v => !used.has(v.id) && !VIEW_GROUPS.some(([, ids]) => ids.includes(v.id)) && hit(v.name, v.blurb));
+  if (rest.length) out.push(`<h3>More views</h3><div class="pk-g">${rest.map(tile).join('')}</div>`);
+  const pages = VIEW_PAGES.map((pg, i) => [pg, i]).filter(([pg]) => hit(pg[0], pg[1]));
+  if (pages.length) out.push(`<h3>Other pages</h3><div class="pk-g">${pages.map(([pg, i]) => `<button class="pk-t" data-pp="${i}"><b>${esc(pg[0])} ↗</b><span class="pk-b">${esc(pg[1])}</span></button>`).join('')}</div>`);
+  const l = $('#pkl'); l.innerHTML = out.join('') || '<p class="muted">No view matches.</p>';
+  l.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => { closePicker(); switchView(b.dataset.pv); });
+  l.querySelectorAll('[data-pp]').forEach(b => b.onclick = () => { closePicker(); VIEW_PAGES[+b.dataset.pp][2](); });
+}
+document.addEventListener('keydown', e => { if ((e.key === 'v' || e.key === 'V') && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '') && !(e.target && e.target.isContentEditable)) { e.preventDefault(); openPicker(); } });
 function fillLens() {
   const sel = $('#lens'); const cur = S.lens; sel.innerHTML = '<option value="">Kind</option>';
   const mine = A.index.lenses.filter(l => l.view === S.view), rest = A.index.lenses.filter(l => l.view !== S.view);
@@ -1821,7 +1886,7 @@ function toastMsg(t) { const el = $('#toast'); if (el) { el.textContent = t; el.
 // every copied prompt can also be started as a Claude Code session in one click (start.js, the Start in Claude bar)
 const START = () => window.FrogletStart && window.FrogletStart.available() ? window.FrogletStart : null;
 function copyText(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { if (!(START() && START().offer(t, 'Prompt copied.'))) toastMsg('Prompt copied: paste it into a Claude session.'); }, () => { prompt('Copy this prompt', t); }); }
-function runPrompt(t) { if (START()) START().run(t); else copyText(t); }
+function runPrompt(t, meta) { if (START()) START().run(t, meta); else copyText(t); }
 function skillsFor(path) { for (const k of (WB.data && WB.data.skills) || []) { try { if (new RegExp(k.match).test(path || '')) return k.use.join(' and '); } catch (e) {} } return '/asset-surgery where it edits a Unity file'; }
 function cardCtx(p, r) { return {name: r ? r.n : labelOf(p.vid, p.id), id: p.id, path: r && r.path ? ', ' + r.path : '', skills: skillsFor((r && r.path) || p.id)}; }
 // A form workbench's proposals are staged like a vessel rework: sent > on the atlas (Proposed) > Planned > Enacted
@@ -1847,9 +1912,10 @@ function decideHTML(p, r) {
   return `<div class="prop-row" style="margin:8px 0"><b>Do this?</b><div class="muted">${what}</div><div class="row" style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">${btns}</div></div>`;
 }
 function stageOf(q) {
-  const ap = WB.app[q.id]; if (!ap) return {k: 'sent', w: 'Sent: waits for the daily steward'};
+  const ap = WB.app[q.id], ds = WB.dec.concat(WB.mv.filter(m => mayDo(m.step, {id: m.by}))).filter(d => d.target === q.target).sort((a, b) => a.at < b.at ? -1 : 1), last = ds[ds.length - 1];
+  // a just-proposed idea can be decided before the steward adds it: an enact applies the idea first (gather order)
+  if (!ap) return last && last.step === 'develop' ? {k: 'enacted', w: 'Enacted: building (see Builds, bottom left)'} : {k: 'sent', w: 'Proposed just now: enact it here, or the daily steward adds it'};
   if (!ap.ok) return {k: 'fail', w: 'The steward could not apply it: ' + ap.msg};
-  const ds = WB.dec.concat(WB.mv.filter(m => mayDo(m.step, {id: m.by}))).filter(d => d.target === q.target).sort((a, b) => a.at < b.at ? -1 : 1), last = ds[ds.length - 1];
   if (last && last.step === 'develop') return {k: 'enacted', w: 'Enacted'};
   if (last && last.step === 'plan') return {k: 'planned', w: 'Planned'};
   if (last && last.step === 'drop') return {k: 'dropped', w: 'Dropped'};
@@ -1860,10 +1926,10 @@ function ownerOf(area) { const a = ((WB.data && WB.data.areas) || []).find(x => 
 function ownsIt(owner) { const q = accPerson(WB.me), n = (q ? q.name : String((WB.me && WB.me.name) || '')).toLowerCase(); return !!n && (n.startsWith(owner.toLowerCase()) || n.startsWith('garrett')); }
 function proposalsHTML(p) {
   const qs = WB.req.filter(q => q.step === 'idea' && q.on === p.id); if (!qs.length) return '';
-  return `<h2>Changes proposed here · ${qs.length}</h2>` + qs.map(q => { const st = stageOf(q), ready = st.k === 'proposed' || st.k === 'planned';
+  return `<h2>Changes proposed here · ${qs.length}</h2>` + qs.map(q => { const st = stageOf(q), ready = st.k === 'sent' || st.k === 'proposed' || st.k === 'planned';
     const btn = (step, label) => mayDo(step) ? `<button class="act" data-dec="${esc(step)}" data-q="${esc(q.id)}">${label}</button>` : mayDo('ask') ? `<button class="act" data-ask="${esc(step)}" data-q="${esc(q.id)}" title="${esc(roleHint(label.toLowerCase()))}">Ask to ${label.toLowerCase()}</button>` : '';
     const own = ownerOf(q.area), mine = !own || ownsIt(own), who = own ? `<div class="muted">Plan and enact: ${esc(own)}${mine ? '' : ` (your choice goes to ${esc(own)} or Garrett)`}</div>` : '';
-    return `<div class="prop-row"><b>${esc(q.name)}</b><span class="stg">${esc(st.w)}</span><div class="muted">${esc(q.note)}</div>${who}<div class="row" style="display:flex;gap:4px;margin-top:4px">${ready && st.k === 'proposed' ? btn('plan', 'Plan') : ''}${ready ? btn('develop', START() ? 'Enact and start' : 'Enact') : ''}${st.k === 'enacted' && START() ? `<button class="act" data-qstart="${esc(q.id)}" title="Start a Claude Code session with this item's prompt">▶ Start in Claude</button>` : ''}<button class="act" data-qcopy="${esc(q.id)}">Copy prompt</button></div></div>`; }).join('');
+    return `<div class="prop-row"><b>${esc(q.name)}</b><span class="stg">${esc(st.w)}</span><div class="muted">${esc(q.note)}</div>${who}<div class="row" style="display:flex;gap:4px;margin-top:4px">${ready && st.k !== 'planned' ? btn('plan', 'Plan') : ''}${ready ? btn('develop', START() ? 'Enact and start' : 'Enact') : ''}${st.k === 'enacted' && START() ? `<button class="act" data-qstart="${esc(q.id)}" title="Start a Claude Code session with this item's prompt">▶ Start in Claude</button>` : ''}<button class="act" data-qcopy="${esc(q.id)}">Copy prompt</button></div></div>`; }).join('');
 }
 function fillT(t, vals) { return String(t || '').replace(/\{(\w+)\}/g, (m, k) => vals[k] != null && vals[k] !== '' ? String(vals[k]) : '…'); }
 // station 9: the atlas and the Unity editor speak ids both ways. The Unity button copies "atlas:<id> <path>"; the
@@ -1920,7 +1986,7 @@ function slugId(t) { return 'a-' + (String(t).toLowerCase().replace(/[^a-z0-9]+/
 async function sendIdea(name, area, note, extra) {
   if (!WB.db) { toastMsg('Not connected to the atlas database: copy the prompt instead.'); return false; }
   if (!mayDo('idea')) { toastMsg(roleHint('proposing')); return false; }
-  try { await WB.db.collection('requests').add({step: 'idea', target: slugId(name), name: String(name).slice(0, 80), area, note: String(note).slice(0, 2000), ...(extra || {}), by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); toastMsg('Proposed. It joins the Proposed layer at the next steward run.'); return true; }
+  try { await WB.db.collection('requests').add({step: 'idea', target: slugId(name), name: String(name).slice(0, 80), area, note: String(note).slice(0, 2000), ...(extra || {}), by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); toastMsg(extra && extra.on ? 'Proposed. It is on this card under Changes proposed here: Enact and start builds it now.' : 'Proposed. It joins the Proposed layer at the next steward run.'); return true; }
   catch (e) { toastMsg('Could not send: ' + (e && e.message || e)); return false; }
 }
 const VIEW_AREA = {assets: 'art', fleet: 'game', games: 'game', loops: 'game', players: 'game', tools: 'tooling', code: 'tooling', systems: 'tooling', launch: 'launch', data: 'app'};
@@ -1933,7 +1999,7 @@ function wireActs(el, p, r) {
       const ask = b.dataset.ask === '1', row = {step, target: t, name: r.n, note: '', by: (WB.me && WB.me.id) || null, at: new Date().toISOString()};
       await WB.db.collection(ask ? 'requests' : 'decisions').add(row);
       if (ask) toastMsg('Asked. An editor of the atlas decides it.');
-      else if (step === 'develop' && START()) START().run(`Atlas item: ${t} (${r.n}). It was just enacted on the Froglet Atlas: put it into the model (loop_atlas.py develop via gather --only ${t}), then build its build order as /loop-atlas section 6 says, live-reporting as the header asks.\n\n${r.d || ''}`, {item: t, title: r.n});
+      else if (step === 'develop' && START()) START().run(`Atlas item: ${t} (${r.n}). It was just enacted on the Froglet Atlas: put it into the model (loop_atlas.py develop via gather --only ${t}), then build its build order as /loop-atlas section 6 says, live-reporting as the header asks.\n\n${r.d || ''}`, {item: t, title: r.n, on: p.id, enacted: true});
       else toastMsg(step === 'develop' ? 'Enacted. The prompt is copied: paste it into a Claude session to start now.' : step === 'plan' ? 'Planned. It goes into the model on the next steward run.' : 'Dropped.');
       if (!ask && step === 'develop' && !START()) copyText(`Atlas item: ${t} (${r.n}) was enacted on the Froglet Atlas. Put it into the model and build its build order as /loop-atlas section 6 says.`);
     } catch (e) { toastMsg('The atlas database refused it: ' + ((e && e.message) || e)); }
@@ -1956,8 +2022,8 @@ function wireActs(el, p, r) {
   const qOf = id => WB.req.find(q => q.id === id);
   const promptOf = q => { const w = ((WB.data && WB.data.workbenches) || []).find(x => x.id === q.wb) || (WB.open && WB.open.w) || {}; return fillT(w.prompt || q.note, Object.assign(cardCtx(p, r), q.fields)) + `\n\nAtlas item: ${q.target} (enact it on the atlas when it is built).`; };
   el.querySelectorAll('[data-qcopy]').forEach(b => b.onclick = () => { const q = qOf(b.dataset.qcopy); if (q) copyText(promptOf(q)); });
-  el.querySelectorAll('[data-qstart]').forEach(b => b.onclick = () => { const q = qOf(b.dataset.qstart); if (q) runPrompt(promptOf(q)); });
-  el.querySelectorAll('[data-dec]').forEach(b => b.onclick = async () => { const q = qOf(b.dataset.q); if (!q || !WB.db) return; if (!mayDo(b.dataset.dec)) { toastMsg(roleHint(b.dataset.dec)); return; } try { await recordMove(WB.db, WB.me, b.dataset.dec, q.target, {name: q.name}); if (b.dataset.dec !== 'develop') toastMsg('Planned.'); else if (START()) START().run(promptOf(q)); else { copyText(promptOf(q)); toastMsg('Enacted. The prompt is copied: paste it into a Claude session to start now.'); } } catch (e) { toastMsg('Could not record it: ' + (e && e.message || e)); } });
+  el.querySelectorAll('[data-qstart]').forEach(b => b.onclick = () => { const q = qOf(b.dataset.qstart); if (q) runPrompt(promptOf(q), {item: q.target, title: q.name, on: p.id}); });
+  el.querySelectorAll('[data-dec]').forEach(b => b.onclick = async () => { const q = qOf(b.dataset.q); if (!q || !WB.db) return; if (!mayDo(b.dataset.dec)) { toastMsg(roleHint(b.dataset.dec)); return; } try { await recordMove(WB.db, WB.me, b.dataset.dec, q.target, {name: q.name}); if (b.dataset.dec !== 'develop') toastMsg('Planned.'); else if (START()) START().run(promptOf(q), {item: q.target, title: q.name, on: p.id, enacted: true}); else { copyText(promptOf(q)); toastMsg('Enacted. The prompt is copied: paste it into a Claude session to start now.'); } } catch (e) { toastMsg('Could not record it: ' + (e && e.message || e)); } });
   el.querySelectorAll('[data-ask]').forEach(b => b.onclick = async () => { const q = qOf(b.dataset.q); if (!q || !WB.db) return; try { await WB.db.collection('requests').add({step: b.dataset.ask, target: q.target, name: q.name, note: '', by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); toastMsg('Asked. Someone whose role allows it decides it.'); } catch (e) { toastMsg('Could not send: ' + (e && e.message || e)); } });
   el.querySelectorAll('[data-bcopy]').forEach(b => b.onclick = () => {
     const ss = scenesFor(p), ids = ss.filter(s => s.i === 2 || ss.length <= 2).slice(0, 4).map(s => s.id).join(' ') || 'changed';

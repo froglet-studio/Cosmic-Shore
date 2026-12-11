@@ -66,6 +66,13 @@ decided by the atlas's record, which only editors write (`decisions`), and check
 `access.yaml` (step 2). The page enforces nothing. `runs` is editors-only too: a session reports live when its presser
 is an Editor of the map; for others the page still shows the press and the session link.
 
+**Pressing Start is the enact** (Garrett 2026-12-11, after a press on an idea he had just proposed stopped at step 2).
+Before it fires, `start.js` writes a `develop` decision for the item when it has none, as the presser. An editor's
+write goes through and the run builds; anyone else's is refused by the database, so the page files an ask on the item
+(`requests` step develop) instead, says so, and fires nothing. `gather` applies ideas before decisions, so an enact on an
+idea proposed minutes ago finds it. A stopped run in Builds says what to do next, links back to its card and offers
+Start again (this browser keeps its own presses' prompts for a week).
+
 ## Setting up the fast path for another initiator
 
 From a Claude Code session in that person's own Claude project for the atlas, `create_trigger` with name
