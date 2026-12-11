@@ -11,7 +11,10 @@ The doc side gets `shapes` (what the doc or section governs, from title, heading
 passing mention), so a person can stand on Docs/AudioSystem and see which game parts it shapes.
 
 Reasons (`rn` items, expanded by the page): `l` linked by hand; `t:<term>` names it in the title; `h:<term>` names it
-in a heading; `c:<term>` governs its code (a code name in a title or heading); `m:<term>:<n>` mentions it n times.
+in a heading; `c:<term>` governs its code (a code name in a title or heading); `m:<term>:<n>` mentions it n times; `v:<name>` (a task) is
+about <name>, which the doc is about. Ties go to the unit with the most mentions of the record's names. A task (`k`
+task) lists its own title and heading hits, then the first docs of each thing it is about (`worksOn`, `about`), then
+its passing mentions.
 Only ids go in `r`; the Docs view holds the text. Never reads git, never writes files.
 """
 from __future__ import annotations
@@ -45,6 +48,12 @@ other same some such over under out off up down about after before again first l
 docs doc readme notes note file files folder page view card node data list item items name names type types thing
 things part parts set get run test tests tool tools build builds code system systems main core base default common
 plan plans idea ideas task tasks day days week game games play player players level levels mode modes""".split())
+# Unity and C# words that name no part of the game: a task about "a ScriptableObject" is not about the docs naming one
+GENERIC = set("""scriptableobject monobehaviour gameobject gameobjects scriptableobjects prefab prefabs playmode editmode
+unityevent serializefield textmeshpro networkbehaviour networkobject shadergraph urp hdrp""".split())
+TASK_KINDS = ("task",)   # a task gets its docs through the things it is about (worksOn, about), VIEWS.md 4.1
+TASK_FROM = ("worksOn", "about")
+TASK_PER = 3             # docs inherited from each thing a task is about
 WORD = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
 CAMEL = re.compile(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|\d+")
 IDENT = re.compile(r"^(?:[A-Z][a-z0-9]+){2,}[A-Za-z0-9]*$|^[A-Za-z][A-Za-z0-9]*_[A-Za-z0-9_]+$")
@@ -192,7 +201,7 @@ def keys_of(id: str, r: dict) -> list[tuple]:
         add(nm, "name", 1.0)
         add(re.sub(r"^(?:the|a|an)\s+", "", nm, flags=re.I), "name", 1.0)  # The HyperSea is HyperSea in a title
     for w in WORD.findall(n):  # a code-style name inside a longer name (a task about AudioSystem)
-        if IDENT.match(w):
+        if IDENT.match(w) and w.lower() not in GENERIC:
             add(w, "name", 0.8)
     for x in [id] + list(r.get("x", [])):
         if ":" in x and not x.startswith(("bucket:", "f:", "d:", "s:")) and "/" not in x.split(":", 1)[1]:
@@ -236,6 +245,7 @@ def _seq_units(C: Corpus, seq: tuple) -> tuple[set, set, dict]:
 def score_record(C: Corpus, id: str, r: dict, cache: dict) -> list[tuple]:
     """[(unit, score, reason)] best first, for one record."""
     best: dict[int, tuple] = {}
+    ment: Counter = Counter()  # mentions of any of its names per unit: breaks ties (most mentions first)
 
     def offer(u, s, why):
         if u not in best or s > best[u][0]:
@@ -264,6 +274,7 @@ def score_record(C: Corpus, id: str, r: dict, cache: dict) -> list[tuple]:
         if len(b) <= C.df_max or len(seq) > 1 and len(b) <= C.df_max * 3:
             idf = math.log(C.n / (1 + len(b))) / math.log(C.n)
             for u, c in b.items():
+                ment[u] += c
                 rare = 2.5 if len(seq) == 1 and IDENT.match(term) else 1.0  # one mention of AudioSystem counts
                 offer(u, min(4.0, w * rare * (1 + math.log2(c)) * (0.4 + idf)), f"m:{term}:{c}")
     hand = [t for name in HAND for t in (r.get("r") or {}).get(name, [])]
@@ -273,7 +284,8 @@ def score_record(C: Corpus, id: str, r: dict, cache: dict) -> list[tuple]:
         u = C.unit_of.get(t)
         if u is not None:
             offer(u, 40.0, "l")
-    ranked = sorted(((u, s, why) for u, (s, why) in best.items() if s >= MIN_SCORE), key=lambda x: (-x[1], x[0]))
+    ranked = sorted(((u, s, why) for u, (s, why) in best.items() if s >= MIN_SCORE),
+                    key=lambda x: (-round(x[1], 6), -ment[x[0]], x[0]))
     out, per = [], Counter()
     for u, s, why in ranked:
         d = C.units[u]["doc"]
@@ -301,6 +313,7 @@ def apply(views: list[fa.View], repo=None) -> dict:
     cache: dict = {}
     shapes: dict[str, list] = defaultdict(list)
     done = 0
+    later = []
     for v in views:
         if v.external or v.id in SKIP_VIEWS:
             continue
@@ -308,6 +321,9 @@ def apply(views: list[fa.View], repo=None) -> dict:
             if id.startswith("bucket:") or (v.id, r.get("k")) in SKIP_KINDS or id == v.root:
                 continue
             got = score_record(C, id, r, cache)
+            if r.get("k") in TASK_KINDS:
+                later.append((id, r, got))
+                continue
             if not got:
                 continue
             r.setdefault("r", {})["read"] = [C.units[u]["id"] for u, _, _ in got]
@@ -320,6 +336,31 @@ def apply(views: list[fa.View], repo=None) -> dict:
                     if d != C.units[u]["id"]:
                         shapes[d].append((s * 0.8, id, why))
     names_of = {id: r.get("n") for v in views if not v.external for id, r in v.records.items()}
+    recs = {id: r for v in views if not v.external for id, r in v.records.items()}
+    for id, r, got in later:  # a task: its own strong hits, then the docs of what it is about, then mentions
+        strong = [(C.units[u]["id"], why) for u, _, why in got if why[0] in "ltch"]
+        weak = [(C.units[u]["id"], why) for u, _, why in got if why[0] not in "ltch"]
+        inherit = []
+        for t in [t for name in TASK_FROM for t in (r.get("r") or {}).get(name, [])]:
+            tr = recs.get(t) or {}
+            for d in ((tr.get("r") or {}).get("read") or [])[:TASK_PER]:
+                inherit.append((d, "v:" + (tr.get("n") or tail(t))))
+        keep, seen = [], set()
+        for d, why in strong + inherit + weak:
+            if d in seen:
+                continue
+            seen.add(d)
+            keep.append((d, why))
+            if len(keep) >= TOP:
+                break
+        if not keep:
+            continue
+        r.setdefault("r", {})["read"] = [d for d, _ in keep]
+        r.setdefault("rn", {})["read"] = [w for _, w in keep]
+        done += 1
+        for u, s, why in got:
+            if why == "l":
+                shapes[C.units[u]["id"]].append((s, id, why))
     nshape = 0
     for tid, lst in shapes.items():
         rec = dv.records.get(tid)
