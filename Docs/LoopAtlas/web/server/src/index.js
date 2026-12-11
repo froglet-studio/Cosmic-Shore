@@ -11,6 +11,8 @@
      /api/live                                        WebSocket: changes, rooms, presence, moments (hub.js)
      /api/run                                         start a live run (run.js)
      /api/import                                      the steward loads the claude.ai map's database once
+     /api/find, /api/define/<w>, /api/node/<id>       the dictionary: search, glossary, one record (know.js, web/KNOW.md)
+     /mcp                                             the same lookups as MCP tools, for Claude Code and Amoebius (mcp.js)
      /api/health                                      is it up
      everything else                                  the atlas's files, only for roster people with View
 
@@ -21,6 +23,8 @@ import ACCESS from '../access.json' with { type: 'json' };
 import { authenticate, accounts, accountOf, sessionCookie, clearCookie } from './auth.js';
 import { d1Docs, memoryDocs, getDoc, setDoc, deleteDoc, listDocs, importDocs, refuse, Refusal } from './store.js';
 import { startRun } from './run.js';
+import { knowRoute } from './know.js';
+import { mcpRoute } from './mcp.js';
 import { signinPage, donePage, deniedPage, safeBack } from './pages.js';
 export { AtlasHub } from './hub.js';
 
@@ -90,6 +94,15 @@ export async function route(request, env, ctx, deps = {}) {
 
   const user = await authenticate(request, env);
 
+  /* ───── the dictionary for agents: a read-only token opens the lookups and nothing else ───── */
+  if (user && user.reader && !(path === '/mcp' || /^\/api\/(find|define\/|node\/|know$)/.test(path)))
+    return json({ error: 'permission-denied', message: 'the reader token opens the dictionary only' }, 403);
+  if (path === '/mcp') {
+    if (!user) return json({ jsonrpc: '2.0', id: null, error: { code: -32001, message: 'unauthenticated: send Authorization: Bearer <token>' } }, 401);
+    if (!user.reader && !rules.mayRead(env, user)) return json({ jsonrpc: '2.0', id: null, error: { code: -32003, message: 'not on the atlas roster' } }, 403);
+    return mcpRoute(request, env);
+  }
+
   /* ───── the API ───── */
   if (path.startsWith('/api/')) {
     if (path === '/api/me') {
@@ -98,8 +111,10 @@ export async function route(request, env, ctx, deps = {}) {
       return json({ userId: user.userId, name: user.name, guest: !!user.guest, steward: !!user.steward, ...me, canEdit: rules.may(env, user, 'plan') });
     }
     if (!user) return json({ error: 'unauthenticated' }, 401);
-    if (!rules.mayRead(env, user)) return json({ error: 'permission-denied', message: 'not on the atlas roster' }, 403);
+    if (!user.reader && !rules.mayRead(env, user)) return json({ error: 'permission-denied', message: 'not on the atlas roster' }, 403);
 
+    const k = await knowRoute(url, env);
+    if (k) return json(k[1], k[0]);
     if (path === '/api/profiles') {
       const ids = (url.searchParams.get('ids') || '').split(',').filter((x) => /^[A-Za-z0-9_-]{1,64}$/.test(x)).slice(0, 100);
       try {

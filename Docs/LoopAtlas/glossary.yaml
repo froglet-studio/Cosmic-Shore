@@ -202,6 +202,15 @@ terms:
   term: Find
   group: hub
   is: The search box over every loaded view's names, tags and ids.
+- id: dictionary
+  term: dictionary
+  group: hub
+  is: The atlas as a lookup for people and agents on the website. Every record by its id, one search over all of them,
+    and this glossary, answered by the website's API and as MCP tools that Claude Code sessions and the Amoebius agent
+    call instead of re-reading the repo.
+  code: "`/api/find`, `/api/define/<word>`, `/api/node/<id>`, `/mcp` (web/server/src/know.js, mcp.js); files from
+    froglet_atlas/know.py; web/KNOW.md"
+  see: [find, record, canonical-id]
 - id: layer-filter
   term: layer menu
   group: hub

@@ -19,6 +19,7 @@ One Cloudflare Worker, `froglet-atlas` ([`server/`](server/)), the same shape as
 | `ACCOUNTS` service binding to `tumult-api` | The same accounts as Tumult and Cosmic Shore (Google, Discord, Cosmic Shore). No new account system. The session lives in an HttpOnly cookie on the atlas origin. |
 | D1 `froglet-atlas` | The atlas database (`requests`, `decisions`, `runs`, `tasks`, ...), checked by [`atlas-rules.js`](atlas-rules.js) on every read and write. |
 | Durable Object `AtlasHub` | Live updates, presence and rooms over one WebSocket. |
+| `/api/find`, `/api/define`, `/api/node`, `/mcp` | The dictionary: search every record, the glossary, one record, and the same as MCP tools for Claude Code and the Amoebius agent ([`KNOW.md`](KNOW.md)). |
 | `/api/run` | Start pressed by someone with Initiate: writes `runs/<id>` and starts the GitHub workflow `atlas-live-run.yml`, which builds on bleeding-edge and reports each stage back to the run. |
 
 The pages are unchanged. [`runtime/atlas-runtime.js`](runtime/atlas-runtime.js) is injected into every page by the
@@ -42,8 +43,9 @@ web build and provides the same `window.claude.use('db' | 'user' | 'room')` the 
 3. In `wrangler.toml`, set `ACCOUNTS_URL` to tumult-api's public address. Add the atlas Worker's address
    (`https://froglet-atlas.<account>.workers.dev`, since froglet.games DNS is not on Cloudflare) to tumult-api's
    `ALLOWED_ORIGIN`. tumult-api's `/auth/start/<provider>` must accept the atlas's `/auth/done` as its `return`.
-4. Secrets: `npx wrangler secret put STEWARD_SECRET` (any long random string) and `GITHUB_TOKEN` (fine-grained,
-   Cosmic-Shore only, Actions: read and write).
+4. Secrets: `npx wrangler secret put STEWARD_SECRET` (any long random string), `GITHUB_TOKEN` (fine-grained,
+   Cosmic-Shore only, Actions: read and write) and `READER_TOKEN` (another long random string: agents use it to call
+   the dictionary and `/mcp`, and it opens nothing else; [`KNOW.md`](KNOW.md)).
 5. GitHub, environment `atlas` on Cosmic-Shore. Secrets: `CLOUDFLARE_ATLAS_TOKEN` (Workers and D1 edit),
    `CLOUDFLARE_ACCOUNT_ID`, `ATLAS_STEWARD_SECRET` (the same string as step 4), `ANTHROPIC_API_KEY`. Variable:
    `ATLAS_URL` (the Worker's address).

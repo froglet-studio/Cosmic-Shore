@@ -10,7 +10,8 @@
    so every file and API request of the atlas carries it and no page script can read it. Cosmic Shore's username
    and password go to tumult-api's /auth/cosmicshore the same way. /auth/out ends the session.
 
-   The steward (the daily run, a live run's workflow) sends Authorization: Bearer <STEWARD_SECRET> instead.
+   The steward (the daily run, a live run's workflow) sends Authorization: Bearer <STEWARD_SECRET> instead. Agents
+   (Claude Code sessions, the Amoebius agent) send Bearer <READER_TOKEN>, which opens the dictionary and nothing else.
    ========================================================================== */
 export const COOKIE = 'fa_session';
 const TTL = 60_000; // an account answer is reused this long inside one isolate
@@ -67,6 +68,8 @@ export async function authenticate(request, env) {
   const bearer = h.startsWith('Bearer ') ? h.slice(7).trim() : '';
   if (bearer && env.STEWARD_SECRET && same(bearer, env.STEWARD_SECRET))
     return { userId: 'steward', name: 'Atlas steward', guest: false, steward: true };
+  if (bearer && env.READER_TOKEN && same(bearer, env.READER_TOKEN)) // agents: the dictionary only (index.js)
+    return { userId: 'reader', name: 'Atlas reader', guest: false, reader: true };
   return accountOf(env, cookieOf(request) || bearer);
 }
 

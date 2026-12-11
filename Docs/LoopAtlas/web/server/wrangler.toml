@@ -24,7 +24,8 @@ RUN_REF = "bleeding-edge"
 # "<account id>:<role>,..." for a role change that cannot wait for a redeploy (then put it in model/access.yaml).
 ATLAS_ROLES = ""
 # Secrets (npx wrangler secret put NAME): STEWARD_SECRET (the daily steward and the live-run workflow),
-# GITHUB_TOKEN (fine-grained, Cosmic-Shore only, Actions: read and write; lets /api/run start builds).
+# GITHUB_TOKEN (fine-grained, Cosmic-Shore only, Actions: read and write; lets /api/run start builds), READER_TOKEN
+# (agents: the dictionary and /mcp only, web/KNOW.md).
 
 # The same accounts as Tumult and Cosmic Shore: tumult-api, called inside Cloudflare (no public hop).
 [[services]]
