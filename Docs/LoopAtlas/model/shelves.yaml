@@ -21,7 +21,7 @@ shelves:
   views: [loops, fleet, games, players, lore, canon, tumult]
   pages:
   - {id: vessels, name: Vessel workbench, open: workbench, is: "Zoom into a vessel and edit its ability matrix; propose, plan or enact a rework."}
-  - {id: classic, name: Loop map (classic), open: classic, is: "The original Loop Atlas map, with its notes and board."}
+  - {id: classic, name: Loop map (classic), open: classic, is: "The original Loop Atlas map. Everything it showed (steps, kits, clock, timescales, drivers, holes, board) is now in the Loops view."}
 - id: make
   name: How it is made
   is: The code, the systems and assets it runs on, and how we test and measure it.
