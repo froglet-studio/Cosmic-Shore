@@ -1669,10 +1669,13 @@ function drawSteps(p, X, Y, R) {
     const a = ang(i), x = X + Math.cos(a) * R, y = Y + Math.sin(a) * R;
     g.globalAlpha = dim; g.fillStyle = (l.pe && l.pe[i] && EL_COLOR_MAP[l.pe[i]]) || col; g.beginPath(); g.moveTo(x, y - ds); g.lineTo(x + ds, y); g.lineTo(x, y + ds); g.lineTo(x - ds, y); g.closePath(); g.fill();
     if (!labels) continue;
-    const c = Math.cos(a), s = Math.sin(a), off = ds + 7, lx = x + c * off, ly = y + s * off;
+    const c = Math.cos(a), s = Math.sin(a), off = ds + 7, ly = y + s * off; let lx = x + c * off;
     g.textAlign = Math.abs(c) < 0.25 ? 'center' : c > 0 ? 'left' : 'right';
     const txt = (i + 1) + '  ' + (l.pe && l.pe[i] ? l.pe[i] + ': ' : '') + (ph[i].length > 34 ? ph[i].slice(0, 33) + '…' : ph[i]);
-    const w = g.measureText(txt).width, bx = g.textAlign === 'center' ? lx - w / 2 : g.textAlign === 'left' ? lx : lx - w, by = ly + (Math.abs(c) < 0.25 ? (s < 0 ? -fs * 0.4 : fs * 0.4) : 0);
+    const w = g.measureText(txt).width, by = ly + (Math.abs(c) < 0.25 ? (s < 0 ? -fs * 0.4 : fs * 0.4) : 0);
+    let bx = g.textAlign === 'center' ? lx - w / 2 : g.textAlign === 'left' ? lx : lx - w;
+    // a label past the stage's edge (a narrow screen) slides back in over the rim, on its backing box
+    const dx = bx < 4 ? 4 - bx : bx + w > S.W - 4 ? S.W - 4 - w - bx : 0; bx += dx; lx += dx;
     g.globalAlpha = 0.82 * dim; g.fillStyle = CSS.bg; g.fillRect(bx - 3, by - fs * 0.62, w + 6, fs * 1.24);
     g.globalAlpha = dim; g.fillStyle = CSS.ink; g.fillText(txt, lx, by);
     S.stepHits.push([p, i, bx - 3, by - fs * 0.62, w + 6, fs * 1.24]);
