@@ -867,6 +867,8 @@ function kidsOf(p) {
   out.forEach((k, i) => { k.i = i; });
   sizeSiblings(out);
   p.form = formOf(p);
+  // things named by month ('Oct 2026', '2026-10', 'Week 3') read in calendar order, never in packing order
+  if (p.form === 'pack' && !out.index) { const ord = calendarOrder(out); if (ord) { out.splice(0, out.length, ...ord); p.form = 'rows'; } }
   if (out.index && layoutIndex(out)) p.form = 'index';
   else if (wantsTimeline(p, out) && layoutTimeline(p, out)) p.form = 'timeline';
   else if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web', tree = p.form === 'tree', track = p.form === 'track', ladder = p.form === 'ladder', rows = p.form === 'rows'; p.form = 'pack'; layoutKids(out); if (rows && layoutRows(out)) p.form = 'rows'; else if (web && layoutWeb(out)) p.form = 'web'; else if (tree && layoutTree(out)) p.form = 'tree'; else if (track && layoutTrack(p, out)) p.form = 'track'; else if (ladder && layoutLadder(out)) p.form = 'ladder'; }
@@ -2086,7 +2088,32 @@ function layoutTree(out) {
 // left to right and top to bottom like a page, so an order the generator chose is never shuffled by packing
 // a container's headline (record field `hl`, written by its generator: '18 open, 10 critical, with Caleb') beats the
 // list of its biggest children as the line under its name while those are too small to read
-function headlineOf(p) { const r = p.kind === 'node' ? rec(p.vid, p.id) : null; return r && r.hl ? String(r.hl) : ''; }
+function headlineOf(p) { const r = p.kind === 'node' ? rec(p.vid, p.id) : null; return r && r.hl ? String(r.hl) : autoHeadline(p, r); }
+// with no headline of its own, a container whose things carry a status says how they split: '26: 14 High, 6 Medium'
+const HL_CACHE = new Map();
+function autoHeadline(p, r) {
+  const ids = p.kind === 'bucket' ? (p.items || []) : (r && r.c) || [], key = p.vid + '|' + (p.id || p.label) + '|' + ids.length;
+  if (HL_CACHE.has(key)) return HL_CACHE.get(key);
+  const n = {}; let with_ = 0;
+  for (const id of ids) { const x = rec(p.vid, id); if (x && x.st) { n[x.st] = (n[x.st] || 0) + 1; with_++; } }
+  const ks = Object.keys(n).sort((a, b) => n[b] - n[a]);
+  const out = ids.length >= 3 && with_ >= ids.length * 0.5 && ks.length > 1 ? ids.length + ': ' + ks.slice(0, 2).map(k => n[k] + ' ' + statusLabel(p.vid, k)).join(', ') : '';
+  HL_CACHE.set(key, out); return out;
+}
+const MONTHS = {jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12};
+function calendarKey(name) {
+  const t = String(name || '').trim(); let m;
+  if ((m = /^(\d{4})-(\d{2})(?:-(\d{2}))?\b/.exec(t))) return +m[1] * 10000 + +m[2] * 100 + (+m[3] || 0);
+  if ((m = /^([A-Za-z]{3})[a-z]*\.?\s+(\d{4})\b/.exec(t)) && MONTHS[m[1].toLowerCase()]) return +m[2] * 10000 + MONTHS[m[1].toLowerCase()] * 100;
+  if ((m = /^(?:Week|Day)\s+(\d+)\b/i.exec(t))) return +m[1];
+  return null;
+}
+function calendarOrder(out) {
+  if (out.length < 2) return null;
+  const named = out.map(k => [k, k.kind === 'node' ? calendarKey(labelOf(k.vid, k.id)) : k.kind === 'bucket' ? calendarKey(k.label) : null]);
+  const dated = named.filter(x => x[1] != null); if (dated.length < out.length - 1) return null;  // one 'Other' may trail
+  return dated.sort((a, b) => a[1] - b[1]).map(x => x[0]).concat(named.filter(x => x[1] == null).map(x => x[0]));
+}
 function layoutRows(out) {
   const n = out.length; if (n < 2) return false;
   const base = out.map(k => Math.sqrt(Math.max(k.w || 1, 0.05))), LIM = 0.86, top = -0.62;
