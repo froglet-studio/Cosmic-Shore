@@ -519,6 +519,27 @@ workspace changed since the last build, so it opens in seconds (`CosmicShore --v
 The agent has the same data through MCP: `asset_froglet_tools`, `asset_datasets`,
 `asset_dataset`, `asset_model`, `asset_model_preview`.
 
+## Test scene links (amoebius://) - fly a scene from the Froglet Atlas
+
+An **Amoebius test scene** is one arcade or arena card at one intensity (`SkimRace/I2`), listed by
+`python3 Port/tools/amoebius_scenes.py list` from the cards themselves (checks per element and mode in
+`Port/tools/amoebius_scenes.yaml`). Each has a link, `amoebius://play/SkimRace?i=2&p=3&seed=7&scene=SkimRace/I2`, shown
+on the Froglet Atlas (Tests view > Amoebius test scenes, and on every game and vessel card). Clicking it opens
+Amoebius.exe, which presses PLAY from its workspace with `--arcade MODE --arcade-intensity N --arcade-players N --seed S`:
+the card opens, its intensity and seats are set, Start is pressed, and the person presses GO, flies it for a feel check
+and signs it off on the atlas.
+
+- **Registration**: an installed `Amoebius.exe` registers the `amoebius` scheme for the current user at start-up
+  (`HKCU\Software\Classes\amoebius` on Windows, an xdg `x-scheme-handler` on Linux; macOS not yet). Start Amoebius once
+  after updating, then links work. A `dotnet run` host never registers itself.
+- **Safety**: a link only ever becomes those fixed flags with validated values (`TestSceneLink.Parse`, tested in
+  `TestSceneLinkTests`); anything else is refused and logged. A second click opens a second launcher window for now.
+- **The scene plays on the workspace's branch**, whatever branch the link came from: pick the branch first (PLAY page).
+- **Renders without a person**: `amoebius_scenes.py render SkimRace/I2 --out out/scenes` (or `--changed origin/bleeding-edge`)
+  boots the player under xvfb, flies the scene to GO and saves stills plus a pass/fail smoke verdict (it loaded, nothing
+  threw). CI: `.github/workflows/amoebius-scenes.yml` (manual, and on PRs to the scene tooling); the atlas's Build
+  action opens its Run button.
+
 ## How START works
 
 ```

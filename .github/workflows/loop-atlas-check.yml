@@ -13,6 +13,7 @@ on:
       - "Tools/Build/hud_icons.py"
       - "Tools/Build/loop_timescale_sim.py"
       - "Tools/Build/loop_journeys.py"
+      - "Tools/Build/atlas_live.py"
       - ".github/workflows/loop-atlas-check.yml"
   push:
     branches: [bleeding-edge]
@@ -24,6 +25,7 @@ on:
       - "Tools/Build/hud_icons.py"
       - "Tools/Build/loop_timescale_sim.py"
       - "Tools/Build/loop_journeys.py"
+      - "Tools/Build/atlas_live.py"
       - ".github/workflows/loop-atlas-check.yml"
   workflow_dispatch:
 
@@ -49,6 +51,8 @@ jobs:
             Tools/Build/vessel_rework.py
             Tools/Build/loop_timescale_sim.py
             Tools/Build/loop_journeys.py
+            Tools/Build/atlas_live.py
+            Docs/TEAM.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -69,5 +73,7 @@ jobs:
         run: python Tools/Build/loop_journeys.py self-test
       - name: Player journeys valid and journeys.json up to date
         run: python Tools/Build/loop_journeys.py --check
+      - name: Live runs refuse an enact nobody may initiate
+        run: python Tools/Build/atlas_live.py self-test
       - name: Drift report (informational)
         run: python Tools/Build/loop_atlas.py report
