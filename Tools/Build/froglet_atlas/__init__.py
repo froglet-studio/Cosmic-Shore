@@ -52,6 +52,7 @@ REVERSE = {
     "governs": "governedBy", "governedBy": "governs", "abstracts": "abstractedBy", "abstractedBy": "abstracts",
     "cites": "citedBy", "citedBy": "cites", "breaks": "brokenBy", "brokenBy": "breaks",
     "labFor": "labs", "labs": "labFor",
+    "flags": "insights", "insights": "flags", "visits": "visitedBy", "visitedBy": "visits",
 }
 
 ID_RE = re.compile(r"^\S(.*\S)?$")

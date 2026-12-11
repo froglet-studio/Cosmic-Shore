@@ -671,3 +671,20 @@ terms:
   is: The few cards in other views a card shares the most specific links with, worked out by the build even when no
     one linked them, so you can go from any card to the most related thing in another medium.
   code: "`near` relation, written by `froglet_atlas build`"
+- id: insight
+  term: insight
+  group: data
+  is: One sentence the atlas learns by crossing views that no single source could tell (a card players pick that no
+    test covers, a loop the journeys pass through that no event counts, a doc that names a file that is gone), with the
+    nodes it is about and what to do. The Insights view groups them by the action they ask for; a card an insight names
+    lists it under "Insights", and the lens "Open insights" lights up every node that carries one. Not a canon
+    finding, an insight is computed on every build and disappears when its cause is fixed.
+  code: "`insight:<detector>/<slug>`, Tools/Build/froglet_atlas/insights.py, `froglet_atlas insights`"
+  see: [detector, finding, closest]
+- id: detector
+  term: detector
+  group: build
+  is: A function in insights.py that reads every built view and returns insights of one kind (untested, blind, docs,
+    designed, forgotten, homeless, twins, dangling, uneven, canon). A new cross-source check is a new detector.
+  code: "`det_<name>` in Tools/Build/froglet_atlas/insights.py (DETECTORS)"
+  see: [insight]
