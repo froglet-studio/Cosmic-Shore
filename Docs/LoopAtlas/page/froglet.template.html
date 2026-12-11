@@ -441,7 +441,7 @@ function tryGroups(vid, named, key) {
   const other = gs.find(g => g[0] == null); if (other && other[1].length > named.length * 0.35) return null;
   return gs;
 }
-const NAME_STOP = new Set('the a an of and or to for in on with by from at is it its as be this that into per vs via new old not no all any each one two three use uses used file files data view views asset assets prefab prefabs mat shader py cs json md yaml yml png variant copy'.split(' '));
+const NAME_STOP = new Set('the a an of and or to for in on with by from at is it its as be this that into per vs via new old not no all any each one two three use uses used file files data view views asset assets prefab prefabs mat shader py cs json md yaml yml png variant copy page linked'.split(' '));
 // the words of a name: camelCase, snake_case and spaces split, short and common words dropped; each with how it was written
 function nameWords(n) {
   const s = String(n).replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2'), out = [], seen = new Set();
