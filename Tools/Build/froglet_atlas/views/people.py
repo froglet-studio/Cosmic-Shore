@@ -46,7 +46,7 @@ def build(ctx):
                 rels={"lanes": "Swim lanes", "did": "Loops built", "worked": "Folders", "when": "When",
                       "by": "By", "reviewed": "Reviewed", "reviewedBy": "Reviewed by", "prs": "Pull requests"},
                 lens="effort-hours", color="#4fc1c6",
-                src=["Tools/Build/history_atlas.py", "Docs/LoopAtlas/history-out/", "Docs/TEAM.json"])
+                src=["Tools/Build/history_atlas.py", "Docs/LoopAtlas/history-out/", "Docs/LoopAtlas/views-in/history/", "Docs/TEAM.json"])
     v.get("people")["url"] = H.EXPLORER
     data = H.load(ctx)
     if not data:
@@ -63,6 +63,8 @@ def build(ctx):
                  ["Attended hours", H.hours_str(s["attendedHours"])], ["Agent hours", H.hours_str(s["agentHours"])],
                  ["Review hours", H.hours_str(s["reviewHours"])], ["Lines changed", f"+{s['adds']:,} −{s['dels']:,}"],
                  ["Built from", f"{h['ref']} @ {h['head'][:10]}"]]
+    if H.snapshot_fact(data):
+        root["f"].append(H.snapshot_fact(data))
     root["m"] = {"attended": s["attendedHours"], "agent": s["agentHours"], "commits": s["commits"], "prs": s["prs"]}
     root["t"] = [s["from"][:10], s["to"][:10]]
     root["src"] = "Docs/LoopAtlas/HISTORY.md"
