@@ -37,7 +37,7 @@ def build(ctx):
                        "question": {"label": "Open question", "color": "#9aa7b8", "shape": "question"},
                        "group": {"label": "Group"}},
                 status={"starter": "#99ff80"},
-                rels={"refs": "Names", "in": "In", "holds": "Holds", "home": "Home", "homeOf": "Home of",
+                rels={"refs": "Names", "feeds": "Feeds", "fedBy": "Fed by", "in": "In", "holds": "Holds", "home": "Home", "homeOf": "Home of",
                       "sight": "Callsign", "shownIn": "Shown in", "questions": "Open questions",
                       "questionOf": "About"},
                 src=["Docs/Lore", "Docs/Pilots/art/scenes/people.json"])
@@ -88,6 +88,10 @@ def build(ctx):
         refs = [lid(r) for r in e.get("refs", []) or [] if r in ids and v.has(lid(r))]
         if refs and v.has(lid(e["id"])):
             v.rel(lid(e["id"]), "refs", refs, reverse=False)
+        # `feeds`: this idea sends players or pilots into another (Tumult's pilots into the crew); a cyan arrow
+        feeds = [lid(r) for r in e.get("feeds", []) or [] if r in ids and v.has(lid(r))]
+        if feeds and v.has(lid(e["id"])):
+            v.rel(lid(e["id"]), "feeds", feeds)
         shown = []
         for t in e.get("shown_in", []) or []:
             shown.append(t if L.ATLAS_ID.match(t) else fa.file_id(t))

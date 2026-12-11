@@ -1,4 +1,5 @@
 using UnityEngine;
+using CosmicShore.ECS;
 using CosmicShore.Utility;
 
 namespace CosmicShore.Gameplay
@@ -161,6 +162,7 @@ namespace CosmicShore.Gameplay
             // Snap to clean state when the GameObject is disabled (e.g. pooled back).
             // Prevents stale visuals on pool reuse. No ticker to unregister any more —
             // the morph is a GPU stamp with no CPU driver at all.
+            EndFold(release: true);
             if (!_isShielded) return;
 
             _isShielded = false;
@@ -246,6 +248,10 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
+            // A fold still closing is overtaken: the pose below puts the entity back on the
+            // settled shield, and the bloom stamp replaces the fold's.
+            EndFold(release: false);
+
             EnsureShieldMeshBuilt();
             _isShielded = true;
 
@@ -256,7 +262,7 @@ namespace CosmicShore.Gameplay
 
             if (!instant && engageDuration > 0f)
                 PrismShieldMorph.StampBloom(_prism, _meshRenderer, this, engageDuration,
-                    $"shieldEngage:{name}");
+                    "shieldEngage");
             else
                 PrismShieldMorph.Clear(_prism, _meshRenderer);
         }
@@ -273,12 +279,26 @@ namespace CosmicShore.Gameplay
         /// an impactless prism death gets (Docs/PRISM_ANIMATION.md §4.8.1).
         /// </param>
         /// <param name="debrisSpeedLimit">True-velocity impact ceiling, as on Prism.Damage; 0 = authored band.</param>
+        /// <param name="quiet">
+        /// Nobody broke this shield: the world lowered it on its own clock
+        /// (<c>PrismStateManager.SetAmbientShield</c>). A quiet drop FOLDS the shield back
+        /// into the prism in place (<see cref="TryBeginFold"/>) and sheds no debris. Where a
+        /// fold cannot run it is the ordinary drop.
+        /// </param>
         public void Disengage(bool instant = false, Vector3 breakVelocity = default, float debrisSpeedLimit = 0f,
-            Color? shedBright = null, Color? shedDark = null)
+            Color? shedBright = null, Color? shedDark = null, bool quiet = false)
         {
             if (!_isShielded) return;
 
             _isShielded = false;
+
+            if (quiet && !instant && TryBeginFold())
+            {
+                // Gameplay is final now, exactly as on the ordinary drop: box mass, the
+                // renderer's own mesh. Only the entity's picture is still closing.
+                ApplyUnshieldedPose();
+                return;
+            }
 
             // Queued BEFORE the pose flips: the shards are the shield that was standing
             // here, so they take this prism's transform and the material it is wearing
@@ -311,6 +331,80 @@ namespace CosmicShore.Gameplay
         /// Branchless point-in-shield test (world-space input). Only valid
         /// while <see cref="IsShielded"/> is true.
         /// </summary>
+        // --- The quiet drop: fold in place ------------------------------------
+        //
+        // The ordinary drop hands the shield's faces to a second, short-lived entity that
+        // sheds them as debris. A shield the world lowers on its own clock, many a second
+        // across a whole colony, has no blow to show, so it closes where it stands: the
+        // entity moves to the shared fold mesh (PrismFoldMesh: unstamped, it IS the settled
+        // shield, so the swap cannot be seen) and ONE stamp runs the faces shut while the
+        // prism's own box opens out of them. The stamp holds at the box, and one scheduled
+        // settle then returns the entity to the prism's own mesh, which also cannot be seen.
+        // It is the colour transition's shape (MaterialPropertyAnimator: stamp, then one
+        // scheduled clear), and like it the settle changes no gameplay state.
+
+        [Header("Quiet Drop")]
+        [Tooltip("Seconds a shield takes to fold back into its prism when the world lowers it (an ambient drop). 0 turns folding off: every drop sheds debris.")]
+        [SerializeField] private float foldDuration = 0.35f;
+
+        // The stamp holds the box from t = 1; the settle follows it by a few frames.
+        const float FoldSettleMargin = 0.1f;
+
+        static readonly System.Action<Object, float> s_settleFold = SettleFold;
+
+        private Mesh _foldMesh;   // cache-shared, never destroyed here
+        private bool _folding;
+
+        /// <summary>True from a quiet drop until its settle: the entity is on the fold mesh.</summary>
+        internal bool IsFolding => _folding;
+
+        private bool TryBeginFold()
+        {
+            if (foldDuration <= 0f || _prism == null || _octahedronMesh == null) return false;
+            // Without Entities Graphics a stamp is a property block that clears itself.
+            if (PrismRenderService.UsesMeshRendererStamps) return false;
+            // The entity must be showing OUR settled shield: anything else in the slot
+            // (a super-shield, the cradle) has taken the picture over.
+            if (!ReferenceEquals(_prism.RenderMeshOverride, _octahedronMesh)) return false;
+
+            var fold = PrismFoldMesh.Get(_octahedronMesh);
+            if (fold == null) return false;
+            // Stamp first: if there is no entity to stamp, nothing has changed yet.
+            if (!PrismShieldMorph.StampFold(_prism, foldDuration)) return false;
+
+            _prism.SetRenderMeshOverride(fold);
+            _foldMesh = fold;
+            _folding = true;
+            PrismTimerManager.EnsureInstance()?.ScheduleAction(this, foldDuration + FoldSettleMargin, s_settleFold, 0f);
+            return true;
+        }
+
+        static void SettleFold(Object owner, float _)
+        {
+            if (owner is PrismOctahedronShield shield) shield.EndFold(release: true, cancel: false);
+        }
+
+        /// <summary>
+        /// Ends a fold. With <paramref name="release"/> the entity goes back to the prism's
+        /// own mesh (the settle, a disable); without it the caller is about to put the entity
+        /// on another mesh itself (an engage).
+        /// </summary>
+        private void EndFold(bool release, bool cancel = true)
+        {
+            if (!_folding) return;
+            _folding = false;
+            if (cancel) PrismTimerManager.EnsureInstance()?.CancelScheduledActions(this);
+            if (!release || _prism == null) return;
+            // Still ours? A super-shield or a pooled reuse may have taken the slot since.
+            if (!ReferenceEquals(_prism.RenderMeshOverride, _foldMesh)) return;
+
+            // Clear BEFORE the entity leaves the fold mesh: on the prism's own box the held
+            // stamp would have nothing to fold.
+            PrismShieldMorph.Clear(_prism, _meshRenderer);
+            _prism.ClearRenderMeshOverride();
+            _prism.SetExoticVisualActive(false);
+        }
+
         public bool IsPointInsideShield(Vector3 worldPoint)
         {
             Vector3 local = transform.InverseTransformPoint(worldPoint) - _center;

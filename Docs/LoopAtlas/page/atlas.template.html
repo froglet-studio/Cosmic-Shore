@@ -1492,7 +1492,7 @@ body { background: var(--ground); color: var(--text); }
     function openMove(e, step) {
       if (!N.db || !e) return;
       composerMode('move'); cTarget = e; cStep = step; cErr.textContent = ''; cText.value = '';
-      var d = canDecide();
+      var d = canDecide(step, e);
       cTitle.textContent = (d ? STEP[step][0] : STEP[step][1]) + ': ' + e.name;
       cText.placeholder = step === 'drop' ? 'Why drop it? (kept in the record)' : d ? 'Anything the builder should know? (optional)' : 'Why now? (optional)';
       cSave.textContent = d ? STEP[step][0] : 'Ask';
@@ -1525,19 +1525,22 @@ body { background: var(--ground); color: var(--text); }
       if (cMode === 'move') {
         if (!N.db || !cTarget) return;
         if (cStep === 'drop' && !t) { cErr.textContent = 'Say why, so the reason is kept.'; return; }
+        if (!canDecide(cStep, cTarget) && !mayDo('ask')) { cErr.textContent = roleHint('asking'); return; }
         cSave.disabled = true;
-        (canDecide() ? decide(cStep, cTarget, t) : ask(cStep, cTarget, t)).then(ok, fail);
+        (canDecide(cStep, cTarget) ? decide(cStep, cTarget, t) : ask(cStep, cTarget, t)).then(ok, fail);
         return;
       }
       if (cMode === 'idea') {
         var nm = cName.value.trim();
         if (!nm || !t) { cErr.textContent = 'Give it a name and a line on what it is.'; return; }
+        if (!mayDo('idea')) { cErr.textContent = roleHint('a new idea'); return; }
         cSave.disabled = true;
         var s = stamp();
         N.db.collection('requests').add({ step: 'idea', target: slug(nm) + '-' + Date.now().toString(36).slice(-4), name: nm.slice(0, 80), area: cArea.value, note: t.slice(0, 2000), by: s.by, at: s.at }).then(ok, fail);
         return;
       }
       if (!t || !cTarget || !N.db) { cErr.textContent = 'Write something first.'; return; }
+      if (!mayDo('note')) { cErr.textContent = roleHint('a note'); return; }
       cSave.disabled = true;
       N.db.collection('notes').add({ loop: noteKey(cTarget), name: cTarget.name, layer: S.layer, kind: cKind, text: t.slice(0, 2000), by: (N.me && N.me.id) || null, at: new Date().toISOString() })
         .then(function () { cSave.disabled = false; cText.value = ''; closeComposer(); },
@@ -1568,7 +1571,29 @@ body { background: var(--ground); color: var(--text); }
     (M.items || []).forEach(function (n) { MI[n.id] = n; });
     (M.areas || []).forEach(function (a) { AREA[a.id] = a; });
     var STEP = { plan: ['Plan', 'Ask to plan', 'plan'], develop: ['Build', 'Ask to build', 'build'], drop: ['Drop', 'Ask to drop', 'drop'], idea: ['', '', 'add'], decline: ['', '', 'decline'] };
-    function canDecide() { return !!(N.me && N.me.canEdit); }
+    // roles (Docs/LoopAtlas/ACCESS.md, model/access.yaml): View < Propose < Plan < Initiate. The page shows what your
+    // role allows; the steward (claude.ai) and the website's Worker enforce it. A page editor writes `decisions`; anyone
+    // else with the role writes their own signed `moves/<id>`, which the steward checks against the roster.
+    var ACC = { data: null, R: ['view', 'propose', 'plan', 'initiate'] };
+    fetch('views/access.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      .then(function (j) { ACC.data = j; if (S.view === 'notes' || S.view === 'board') renderTable(); });
+    function myRole(me) {
+      var a = ACC.data; me = me === undefined ? N.me : me;
+      if (!a) return !me ? 'view' : me.canEdit ? 'initiate' : 'propose';
+      if (!me || !me.id) return a.guest || 'none';
+      var q = (a.people || []).filter(function (x) { return x.ids && (x.ids.claude === me.id || x.ids.froglet === me.id); })[0];
+      if (q) return q.role;
+      var n = String(me.name || '').toLowerCase().split(/\s+/)[0];
+      var byName = (a.people || []).filter(function (x) { return !(x.ids && x.ids.claude) && n && n === x.name.toLowerCase(); })[0];
+      if (byName) return ACC.R.indexOf(byName.role) > 1 ? 'propose' : byName.role;
+      return a.default || 'none';
+    }
+    function needsRole(step) { var a = ACC.data; return a ? ((a.steps || {})[step] || 'initiate') : (['plan', 'develop', 'drop', 'verdict', 'decline'].indexOf(step) >= 0 ? 'initiate' : 'propose'); }
+    function mayDo(step, me) { me = me === undefined ? N.me : me; return !!me && ACC.R.indexOf(myRole(me)) >= ACC.R.indexOf(needsRole(step)); }
+    function roleName(r) { var x = ACC.data && (ACC.data.roles || []).filter(function (y) { return y.id === r; })[0]; return x ? x.name : r === 'none' ? 'no access' : r; }
+    function roleHint(step) { return 'Your role is ' + roleName(myRole()) + '; ' + step + ' needs ' + roleName(needsRole(step)) + '.'; }
+    function stepFor(step, e) { return step === 'drop' && e && e.stage === 'building' ? 'drop-build' : step; }
+    function canDecide(step, e) { return mayDo(stepFor(step || 'plan', e)); }
     // one entry per thing that can move: a loop, an item, a proposal P<n>
     function workEntries() {
       var out = [], term = {};
@@ -1605,8 +1630,16 @@ body { background: var(--ground); color: var(--text); }
     }
     function decide(step, e, note, reqId) {
       var s = stamp(), data = { step: step, target: e.key, name: e.name, note: note || '', by: s.by, at: s.at };
-      if (reqId) { data.req = reqId; return N.db.doc('decisions/' + reqId).set(data); }
-      return N.db.collection('decisions').add(data);
+      if (N.me && N.me.canEdit) {
+        if (reqId) { data.req = reqId; return N.db.doc('decisions/' + reqId).set(data); }
+        return N.db.collection('decisions').add(data);
+      }
+      if (!N.me || !N.me.id) return Promise.reject({ code: 'permission_denied' });
+      // your own signed document: only you can write moves/<your id>; the steward applies what your role allows
+      var ref = N.db.doc('moves/' + N.me.id); delete data.by; if (reqId) data.req = reqId;
+      data.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      return ref.get().then(function (d) { var b = d && d.exists !== false && d.data ? d.data() : null; return b && Array.isArray(b.list) ? b.list : []; }, function () { return []; })
+        .then(function (list) { return ref.set({ list: list.concat([data]).slice(-200) }); });
     }
     function workChanged() { N.rev++; if (S.view === 'board') renderTable(); draw(); notesChanged(); }
     function connectWork() {
@@ -1619,7 +1652,18 @@ body { background: var(--ground); color: var(--text); }
         workChanged();
       }, function () {});
       N.db.collection('decisions').onSnapshot(function (snap) {
-        W.dec = {}; snap.docs.forEach(function (d) { var b = d.data() || {}; if (STEP[b.step]) W.dec[d.id] = { step: String(b.step), target: String(b.target || ''), name: String(b.name || ''), note: String(b.note || ''), by: typeof b.by === 'string' ? b.by : null, at: String(b.at || ''), req: b.req || null }; });
+        Object.keys(W.dec).forEach(function (k) { if (!W.dec[k].signed) delete W.dec[k]; }); snap.docs.forEach(function (d) { var b = d.data() || {}; if (STEP[b.step]) W.dec[d.id] = { step: String(b.step), target: String(b.target || ''), name: String(b.name || ''), note: String(b.note || ''), by: typeof b.by === 'string' ? b.by : null, at: String(b.at || ''), req: b.req || null }; });
+        workChanged();
+      }, function () {});
+      N.db.collection('moves').onSnapshot(function (snap) {
+        Object.keys(W.dec).forEach(function (k) { if (W.dec[k].signed) delete W.dec[k]; });
+        snap.docs.forEach(function (d) {
+          var b = d.data() || {};
+          (Array.isArray(b.list) ? b.list.slice(-200) : []).forEach(function (m) {
+            if (!m || typeof m !== 'object' || !STEP[m.step] || !mayDo(String(m.step), { id: d.id })) return;
+            W.dec[typeof m.req === 'string' && m.req ? m.req.slice(0, 60) : 'mv-' + d.id + '-' + String(m.id || '').slice(0, 40)] = { step: String(m.step), target: String(m.target || ''), name: String(m.name || ''), note: String(m.note || ''), by: d.id, at: String(m.at || ''), signed: true };
+          });
+        });
         workChanged();
       }, function () {});
       N.db.collection('applied').onSnapshot(function (snap) {
@@ -1640,17 +1684,18 @@ body { background: var(--ground); color: var(--text); }
       var p = pendingFor(e.key);
       if (p) { rows.push({ t: p.t, st: 'prop' }); return rows; }
       nextSteps(e).forEach(function (st) {
-        rows.push({ t: '→ ' + (canDecide() ? STEP[st][0] : STEP[st][1]), act: function () { openMove(e, st); } });
+        if (!canDecide(st, e) && !mayDo('ask')) return;
+        rows.push({ t: '→ ' + (canDecide(st, e) ? STEP[st][0] : STEP[st][1]), act: function () { openMove(e, st); } });
       });
       return rows;
     }
     function renderBoard() {
-      var on = N.state === 'on', dec = canDecide();
+      var on = N.state === 'on', dec = canDecide('plan');
       table.appendChild(el('p', 'la-lede', 'Where every idea stands, for the loops and for any other part of the product. Ideas start as proposals, get planned, then built; building one opens a build order that a session takes into the game. ' +
         (!on ? 'Asking and deciding work on the full-page map.' : dec ? 'You can decide: Plan, Build and Drop act at once, and you approve or decline what others ask for.' : 'Ask to plan, build or drop anything here; the model’s owner decides. Anyone can add a new idea.') +
         ' A scheduled Claude session puts decisions and ideas into the model and opens the pull request.'));
       var tools = el('div', 'la-crow'); table.appendChild(tools);
-      if (on) { var nb = el('button', 'la-btn la-cta', '+ New idea'); nb.type = 'button'; nb.addEventListener('click', openIdea); tools.appendChild(nb); }
+      if (on && mayDo('idea')) { var nb = el('button', 'la-btn la-cta', '+ New idea'); nb.type = 'button'; nb.addEventListener('click', openIdea); tools.appendChild(nb); }
       var fl = el('label', 'la-sr', 'Area'); fl.htmlFor = 'la-area-f'; tools.appendChild(fl);
       var fs = el('select', 'la-btn'); fs.id = 'la-area-f';
       [['', 'Every area'], ['loops', 'Gameplay loops']].concat((M.areas || []).map(function (a) { return [a.id, a.name]; })).forEach(function (o) {
@@ -1677,8 +1722,9 @@ body { background: var(--ground); color: var(--text); }
       // asks waiting for a decision
       var waiting = W.req.filter(function (r) { return r.step !== 'idea' && !W.dec[r.id] && inArea(byKey[r.target] ? byKey[r.target].area : 'loops'); }).reverse().map(function (r) {
         var e = byKey[r.target] || { key: r.target, name: r.name, kind: 'loop' }, acts = [];
-        if (dec) { acts.push(['Approve', function () { decide(r.step, e, r.note, r.id); }]); acts.push(['Decline', function () { decide('decline', e, '', r.id); }]); }
-        if (dec || (myId && r.by === myId)) acts.push(['Withdraw', function () { N.db.doc('requests/' + r.id).delete().catch(function () {}); }]);
+        if (canDecide(r.step, e)) acts.push(['Approve', function () { decide(r.step, e, r.note, r.id); }]);
+        if (canDecide(r.step, e) && mayDo('decline')) acts.push(['Decline', function () { decide('decline', e, '', r.id); }]);
+        if ((N.me && N.me.canEdit) || (myId && r.by === myId)) acts.push(['Withdraw', function () { N.db.doc('requests/' + r.id).delete().catch(function () {}); }]);
         return card(' sug', who(r.by) + ' asks to ' + STEP[r.step][2] + ' ' + (r.name || r.target), day(r.at), r.note, acts, goTo(e));
       });
       group('Waiting for a decision', waiting);
@@ -1690,7 +1736,7 @@ body { background: var(--ground); color: var(--text); }
       });
       W.req.forEach(function (r) {
         if (r.step !== 'idea' || W.app[r.id] || !inArea(r.area)) return;
-        var acts = (dec || (myId && r.by === myId)) ? [['Withdraw', function () { N.db.doc('requests/' + r.id).delete().catch(function () {}); }]] : [];
+        var acts = ((N.me && N.me.canEdit) || (myId && r.by === myId)) ? [['Withdraw', function () { N.db.doc('requests/' + r.id).delete().catch(function () {}); }]] : [];
         going.push([r.at, card(' sug', 'New idea: ' + r.name, ((AREA[r.area] || {}).name || r.area) + ' · ' + who(r.by) + ' · ' + day(r.at) + ' · goes onto the Proposed layer on the next steward run', r.note, acts)]);
       });
       N.list.forEach(function (x) { if (N.verdicts[x.id] === 'accepted' && inArea('loops')) going.push([x.at, card(' sug', 'Suggestion on ' + (x.name || x.loop), who(x.by) + ' · accepted · goes onto the Proposed layer on the next steward run', x.text, [])]); });
@@ -1699,7 +1745,7 @@ body { background: var(--ground); color: var(--text); }
       [['building', 'Building: build orders'], ['planned', 'Planned'], ['proposed', 'Proposed']].forEach(function (g) {
         var list = workEntries().filter(function (e) { return e.stage === g[0] && inArea(e.area); }).map(function (e) {
           var p = on ? pendingFor(e.key) : null, acts = [];
-          if (on && !p) nextSteps(e).forEach(function (st) { acts.push([dec ? STEP[st][0] : STEP[st][1], function () { openMove(e, st); }]); });
+          if (on && !p) nextSteps(e).forEach(function (st) { if (canDecide(st, e) || mayDo('ask')) acts.push([canDecide(st, e) ? STEP[st][0] : STEP[st][1], function () { openMove(e, st); }]); });
           var meta = e.where + (e.build ? ' · ' + e.build.s + (e.build.branch ? ' on ' + e.build.branch : '') + (e.build.at ? ' since ' + e.build.at : '') : '') + (p ? ' · ' + p.t : '');
           return card(e.stage === 'proposed' ? ' sug' : '', e.name, meta, e.text, acts, goTo(e));
         });
@@ -2430,7 +2476,7 @@ body { background: var(--ground); color: var(--text); }
           d.appendChild(el('p', 'la-ntext', x.text));
           var acts = el('div', 'la-nacts'); d.appendChild(acts);
           function act(label, fn) { var b = el('button', 'la-btn', label); b.type = 'button'; b.addEventListener('click', fn); acts.appendChild(b); }
-          if (canEdit && x.kind === 'suggest' && !v) { act('Accept', function () { setVerdict(x.id, 'accepted'); }); act('Decline', function () { setVerdict(x.id, 'declined'); }); }
+          if (canEdit && mayDo('verdict') && x.kind === 'suggest' && !v) { act('Accept', function () { setVerdict(x.id, 'accepted'); }); act('Decline', function () { setVerdict(x.id, 'declined'); }); }
           if (canEdit && v) act('Reopen', function () { setVerdict(x.id, null); });
           if (canEdit || (myId && x.by === myId)) act('Delete', function () { deleteNote(x.id); });
           table.appendChild(d);
