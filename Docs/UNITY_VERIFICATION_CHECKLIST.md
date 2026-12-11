@@ -31182,6 +31182,10 @@ Branch `claude/atlas-petal-tip`. `MentorPetalTip` posts toast situation 500 (aut
 
 Branch `claude/atlas-maelstrom-ready`. Code only (MaelstromSceneView.hubWaitingOn fills the existing caption); no scene edit.
 - [ ] Maelstrom with 2+ pilots (MPPM virtual player is fine), finish a round. On the hub, one pilot presses READY: both screens' caption under READY reads "Waiting on: <the other pilot>". It returns to "The round starts as soon as every pilot is ready. No timer." if that pilot un-readies, and the round launches at once when the last pilot readies (no timer). Solo: the caption never changes.
+## The coop pair's rung on the scoreboard (Loop Atlas arc.social hole 4, 2026-12-11)
+
+Branch `claude/atlas-coop-rung`. `ScoreboardCoopRung` copies the scoreboard's mode line in code (110 px under it, below the banner's rule) and fills it from `BreathConfig.asset`'s coop lines; the ladder is kept in PlayerPrefs `coop.pair.ladder.v1`. Not run in Unity: refcompile only.
+- [ ] Two players (MPPM virtual player is fine) on ONE team against AI at Easy on any card; win. Both scoreboards read "You two beat Easy. Next: Medium." under the banner, not overlapping the banner, rule or the player list. Win again at Medium: "You two beat Medium. Next: Hard." A loss, a solo game or a match against another human shows no line. A board that re-shows (Joust) shows the same line, not a second climb.
 ## The vessel's flower (Loop Atlas P8 / arc.flower, 2026-12-11)
 
 Branch `claude/atlas-vessel-flower`. Code only: the scoreboard's petal line and the Hangar card's three-petal flower are built in code (no prefab edit). Not run in Unity: refcompile only.

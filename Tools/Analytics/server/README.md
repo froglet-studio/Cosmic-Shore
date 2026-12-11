@@ -430,6 +430,11 @@ counts (All), and each build kind has its ladder too.
   the furthest step, matches with no level), the first day any pair reached each step, and per game a table of the
   pairs that reached each step, how many stand on it as their highest, and the first day.
 - Tests: `test_analytics_pairs.py`.
+- **The game shows it** (2026-12-11, Loop Atlas arc.social hole 4): after a won coop match the scoreboard names the
+  pair's rung on that card ("You two beat Easy. Next: Medium.", `ScoreboardCoopRung`). Same rule in C#
+  (`Assets/_Scripts/Data/Retention/CoopPairLadder.cs`), the same `ai_difficulty` reader (`OpponentAiLevel`), kept on
+  the device per pair (a hash of the two ids) and card in PlayerPrefs; nothing is posted. Change the rule here and
+  there together.
 
 ## Sign-ins, and the browser Toybox's data (2026-12-02)
 
