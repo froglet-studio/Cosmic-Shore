@@ -18,49 +18,42 @@ MonoBehaviour:
     AbilityLabel: Burst
     AbilityDescription: Hold and release for a burst in every direction; a quick tap
       throws the smallest one. Each spike steals the prism it hits and sprays new
-      spikes from it, chaining through enemy territory. Charge is how far each spike
-      flies and how deep the chain runs. At level 5 the cascade gains a generation and
-      stops losing reach as it spreads.
+      spikes from it, chaining through enemy territory, one spike fewer each generation.
+      Charge is how many spikes the burst and every chain throw, and how deep the chain
+      runs.
     Input: 14
     UnlockLevel: 5
     RelockBelowLevel: 4
     LatchPolicy: 0
-    UpgradeLabel: Overcharge
-    UpgradeDescription: The cascade runs one generation deeper AND stops decaying.
-      Normally each generation launches shorter than the one before it, so a deep
-      cascade peters out; overcharged, it goes further and the last generation reaches
-      as far as the first.
+    UpgradeLabel: Lime Sense
+    UpgradeDescription: When a rival vessel or creature comes inside your spike range,
+      the edge of your screen glows lime.
   - Element: 2
-    AbilityLabel: Trail Rider
-    AbilityDescription: Fly into a trail to latch onto it and ride, steering by the
-      ribbon rather than the stick. Your own trail GROWS under you as you pass;
-      an enemy's is STOLEN. Riding also recharges ammo, at double rate over shielded
-      prisms. Ride off the END of a ribbon and you launch, keeping the speed the grind
-      was doing. Mass is how much volume each friendly prism gains per pass. Passive -
-      it triggers on contact, not on a button.
-    Input: 0
-    UnlockLevel: 5
-    RelockBelowLevel: 4
-    LatchPolicy: 0
-    UpgradeLabel: Reinforced Wake
-    UpgradeDescription: Prisms you grow while riding arrive shielded. Since a shielded
-      prism pays double ammo to ride over, a fortified lap of your own trail funds
-      the next one.
-  - Element: 3
-    AbilityLabel: Track Projector
-    AbilityDescription: Project a straight stretch of single-track trail out in front
-      of you - a rail to launch off where the map has none. It is ordinary mass in your
-      own domain, so you ride it at friendly speed, grow it as you pass, and anyone else
-      can take it from you. Space is how LONG the stretch is. Twenty-second cooldown.
-      At level 5 the projection runs a further hundred units.
+    AbilityLabel: Make Trail
+    AbilityDescription: Lay a straight stretch of your own trail out ahead of you - a
+      rail to ride where the map has none. Your own trail grows as you pass; an enemy's
+      is stolen. Mass is how much your own prisms grow each time you ride over them,
+      taller and wider. Twenty-second cooldown.
     Input: 7
     UnlockLevel: 5
     RelockBelowLevel: 4
     LatchPolicy: 0
-    UpgradeLabel: Long Haul
-    UpgradeDescription: The projected track is laid a hundred units longer. A longer
-      rail is a longer grind - more ammo recharged, more prisms grown, and more speed
-      carried off the far end.
+    UpgradeLabel: Mend
+    UpgradeDescription: Used while riding, it fills the next gap ahead on your trail.
+      A gap you can mend shows as ghostly prisms until you mend it or pass it.
+  - Element: 3
+    AbilityLabel: Snipe
+    AbilityDescription: Only while riding a trail. Your scope lights the prism the shot
+      will hit. Tap for one long-range spike; hold and release to charge it so it sprays
+      a chain of spikes where it lands. Space is how far every spike flies - Snipe,
+      Burst and their chains.
+    Input: 8
+    UnlockLevel: 5
+    RelockBelowLevel: 4
+    LatchPolicy: 0
+    UpgradeLabel: Turncoat
+    UpgradeDescription: An omni crystal your spike hits turns to your team's for ten
+      seconds.
   - Element: 4
     AbilityLabel: Roll
     AbilityDescription: Fly into a trail to latch on and ride it; ride off the end to
@@ -76,4 +69,4 @@ MonoBehaviour:
     UpgradeDescription: Enemy trail is ridden at your friendly speed. Hostile mass
       normally crawls, which punishes the raid exactly when you most want to be
       moving; overcharged, you cross it at full pace while still converting it.
-  omniAbilityLabel: reloads its spikes
+  omniAbilityLabel: fires its energy volley

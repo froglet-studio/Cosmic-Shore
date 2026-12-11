@@ -1979,6 +1979,9 @@ MonoBehaviour:
   - InputEvent: 14
     ShipActions:
     - {fileID: 11400000, guid: c5624ab5aecf001b384ccc35a949f367, type: 2}
+  - InputEvent: 8
+    ShipActions:
+    - {fileID: 11400000, guid: 0586c89e129a63a7b099f418679a8bb3, type: 2}
   _resourceEventClassActions: []
   _onButtonPressed: {fileID: 11400000, guid: e284840cd85013046af88075baea6be9, type: 2}
   _onButtonReleased: {fileID: 11400000, guid: 0323078ac5f77e345a4f10b93669d97e, type: 2}
@@ -2802,6 +2805,7 @@ MonoBehaviour:
   - {fileID: 7770000000000000007}
   - {fileID: 7770000000000000010}
   - {fileID: 7770000000000000052}
+  - {fileID: 7770000000000000060}
 --- !u!1 &7770000000000000005
 GameObject:
   m_ObjectHideFlags: 0
@@ -2812,6 +2816,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7770000000000000006}
   - component: {fileID: 7770000000000000007}
+  - component: {fileID: 7770000000000000060}
   m_Layer: 0
   m_Name: SpikeActionExecutor
   m_TagString: Untagged
@@ -2865,6 +2870,28 @@ MonoBehaviour:
       Data3: 1086952125
       Data4: -723090544
     Path: event:/SFX/Oneshots/Gameplay sfx/Speed burst
+--- !u!114 &7770000000000000060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7770000000000000005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3eadef3279544bda870adefcfe53fed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gun: {fileID: 896036331441717697}
+  muzzle: {fileID: 3397189760217659071}
+  scopeConfig: {fileID: 11400000, guid: 0586c89e129a63a7b099f418679a8bb3, type: 2}
+  shotEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!1 &7770000000000000008
 GameObject:
   m_ObjectHideFlags: 0

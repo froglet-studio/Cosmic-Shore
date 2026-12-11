@@ -236,9 +236,25 @@ add(f"{ACTIONS}/UrchinTrackAction.asset", "UrchinTrackAction", "UrchinTrackActio
     "  leadSeconds: 0.35\n"
     "  spawnPerFrame: 8\n"
     "  cooldown: 20\n"
-    "  lengthMultiplierAtFullSpace: 2\n"
-    "  minLengthMultiplier: 0.5\n"
-    "  upgradeExtraLength: 100\n")
+    "  lengthMultiplierAtFullSpace: 1\n"
+    "  minLengthMultiplier: 1\n"
+    "  upgradeExtraLength: 0\n")
+
+# SPACE (rework rw-urchin-1xe8jv): Snipe, riding only. A long spike at 120 u/s for 3 s (360 u
+# at Space 0, scaled by the spike asset's Space reach curve); a charged shot chains with
+# Burst's Charge counts. The scope probes every 0.1 s and lights its target.
+add(f"{ACTIONS}/UrchinSnipeAction.asset", "UrchinSnipeAction", "UrchinSnipeActionSO",
+    f"  spikeCurves: {{fileID: 11400000, guid: {guid_for('UrchinSpikeAction')}, type: 2}}\n"
+    "  projectileSpeed: 120\n"
+    "  projectileTime: 3\n"
+    "  projectileScale: 1\n"
+    "  cooldownSeconds: 0.5\n"
+    "  minChargeSeconds: 0.35\n"
+    "  maxChargeSeconds: 2.5\n"
+    "  scopeProbeSeconds: 0.1\n"
+    "  scopeProbeRadius: 2\n"
+    "  scopeLift: 0.6\n"
+    "  scopeFadeSeconds: 0.12\n")
 
 # TIME: detach + ghost.
 add(f"{ACTIONS}/UrchinSlipAction.asset", "UrchinSlipAction", "UrchinSlipActionSO",
