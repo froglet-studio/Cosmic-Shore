@@ -152,10 +152,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;padding:14p
 .crumbs button:last-child{color:var(--ink);cursor:default}
 .crumbs i{color:var(--off);font-style:normal}
 .map{position:relative;height:min(62vh,640px);min-height:340px;border-radius:8px;overflow:hidden;background:var(--deep)}
-.map .t{position:absolute;border:2px solid var(--deep);border-radius:6px;overflow:hidden;cursor:pointer;padding:5px 7px;color:#fff;transition:filter .15s}
+.map .t{position:absolute;border:2px solid var(--deep);border-radius:6px;overflow:hidden;cursor:pointer;padding:5px 7px;color:var(--ink);transition:filter .15s}
 .map .t:hover{filter:brightness(1.18)}
-.map .t b{display:block;font:600 13px/1.2 'Chakra Petch',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #0008}
-.map .t span{font-size:12px;opacity:.9;text-shadow:0 1px 2px #0008;white-space:nowrap}
+.map .t b{display:block;font:600 13px/1.2 'Chakra Petch',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map .t span{font-size:12px;opacity:.9;white-space:nowrap}
 .map .leaf{cursor:default}
 .map .mix{position:absolute;left:0;right:0;bottom:0;height:5px;display:flex;gap:1px;background:#0006}
 .map .mix i{display:block;height:100%}
@@ -247,7 +247,6 @@ const fmtH=h=>h>=100?Math.round(h).toLocaleString()+' h':h>=10?h.toFixed(0)+' h'
 const fmtN=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'k':Math.round(n).toLocaleString();
 const MODES=['Own','Paired','Agent','Merge','Review'];
 const MODECOL=['var(--m0)','var(--m1)','var(--m2)','var(--px)','var(--m4)'];
-const PCOL=['--p1','--p2','--p3','--p4','--p5','--p6','--p7','--p8'];
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 let H,F; // history.json, facts
 let R; // unified rows
@@ -290,7 +289,10 @@ function prep(){
   const tot=new Float64Array(F.persons.length);for(let i=0;i<R.n;i++)if(R.who[i]>=0)tot[R.who[i]]+=R.h[i];
   F.porder=[...F.persons.keys()].sort((a,b)=>tot[b]-tot[a]);
   F.pcol=new Array(F.persons.length).fill('var(--px)');
-  let s=0;for(const p of F.porder){if(F.persons[p]==='unattributed')continue;if(s<8)F.pcol[p]=`var(${PCOL[s++]})`;}
+  // same person, same colour as the atlas switcher: the core four wear jade, gold, ruby, blue; others hash onto the rest
+  const FAMS=['jade','gold','ruby','blue','lime','fire','amber','violet','teal'],CORE=['Garrett','Caleb','Shombith','Yash'];
+  const famOf=n=>{const i=CORE.indexOf(n);if(i>=0)return FAMS[i];let h=0;for(const c of 'P:'+n)h=(h*31+c.charCodeAt(0))>>>0;return FAMS[4+h%5]};
+  let s=0;for(const p of F.porder){const n=F.persons[p];if(n==='unattributed')continue;if(s<8||CORE.includes(n)){F.pcol[p]=`var(--c-${famOf(n)})`;s++;}}
   F.ptot=tot;
   F.kindLabel=Object.fromEntries(Object.entries(H.kinds).map(([k,v])=>[k,v.label]));
   F.kindCol=Object.fromEntries(Object.entries(H.kinds).map(([k,v])=>[k,v.color]));
@@ -405,6 +407,11 @@ function renderCrumbs(A){
   S.focus.forEach((f,j)=>{const lv=A.L[f.lv];parts.push('<i>›</i>',`<button data-i="${j}">${esc(lv.type==='cat'?lv.name(f.key):F.tree.name[f.node])}</button>`)});
   $('#crumbs').innerHTML=parts.join('');
 }
+// Tile text: whichever of the scheme's ground and ink reads better on the tile (tiles can be any family, light or dark)
+const probe=()=>{let p=document.getElementById('ink-probe');if(!p){p=document.createElement('i');p.id='ink-probe';p.style.display='none';document.body.appendChild(p)}return p};
+function lum(c){const p=probe();p.style.color='';p.style.color=c;const m=getComputedStyle(p).color.match(/[\d.]+/g);if(!m)return 0;
+  const [r,g,b]=m.slice(0,3).map(v=>{v=v/255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*r+0.7152*g+0.0722*b}
+function inkOn(c){const L=lum(c),a=lum('var(--bg)'),b=lum('var(--ink)');const ratio=(x,y)=>(Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);return ratio(L,a)>=ratio(L,b)?'var(--bg)':'var(--ink)'}
 function colourOf(A,k,g){
   if(S.colour==='who'){ if(A.lv.col){const c=A.lv.col(k);if(c)return c;} const p=topWho(g);return p>=0?F.pcol[p]:'var(--px)'; }
   if(S.colour==='recent'){const end=F.commit.t.reduce((a,b)=>a>b?a:b,0);const age=(end-g.last)/86400;const t=Math.max(0,Math.min(1,1-Math.log10(1+age)/3));return mix(css('--surf2'),css('--sel'),t)}
@@ -423,8 +430,8 @@ function renderMap(A){
     const isLeaf=A.lv.type==='path'&&r.k!=='__other'&&F.tree.file[r.k]>=0;
     const nm=r.other?`${r.other} more`:gName(A.lv,r.k);
     const val=S.measure==='h'?fmtH(r.g.h):S.measure==='c'?fmtN(r.g.c.size)+' commits':fmtN(r.g.l)+' lines';
-    const big=r.w>60&&r.h>34;
-    return `<div class="t${isLeaf||r.other?' leaf':''}" data-j="${j}" style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;background:${colourOf(A,r.k,r.g)}">${big?`<b>${esc(nm)}</b><span>${esc(val)}</span>`:''}${r.h>16&&r.w>24?mixStrip(r.g):''}</div>`}).join('');
+    const big=r.w>60&&r.h>34;const bg=colourOf(A,r.k,r.g);
+    return `<div class="t${isLeaf||r.other?' leaf':''}" data-j="${j}" style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;background:${bg};color:${inkOn(bg)}">${big?`<b>${esc(nm)}</b><span>${esc(val)}</span>`:''}${r.h>16&&r.w>24?mixStrip(r.g):''}</div>`}).join('');
   el._rects=rects;
   // legend
   if(S.colour==='who'){
