@@ -1140,7 +1140,7 @@
    ],
    "now": {
     "s": "part",
-    "note": "Maelstrom is always unlocked and runs as a shuffle: placement points across games, first to the target. Since 2026-11-26 the tournament seats the lobby the host built (humans plus placed AI, fixed for the whole tournament), not always four (390cee00c). Since 2026-11-28 the host picks the game set it deals: All, Time, Mass-Space, Charge or a curated squad; intensity 1-3 deal 6, 8 or 9 of it and intensity 4 all of it, synced to every guest (#2431, #2435, Docs/MaelstromSystem/ARCHITECTURE.md 1.0). Since 2026-12-11 (PR 2808): the hub names the pilots not yet ready ('Waiting on: ...') once anyone has readied; letting the host start without them is not built. Not flown."
+    "note": "Maelstrom is always unlocked and runs as a shuffle: placement points across games, first to the target. Since 2026-11-26 the tournament seats the lobby the host built (humans plus placed AI, fixed for the whole tournament), not always four (390cee00c). Since 2026-11-28 the host picks the game set it deals: All, Time, Mass-Space, Charge or a curated squad; intensity 1-3 deal 6, 8 or 9 of it and intensity 4 all of it, synced to every guest (#2431, #2435, Docs/MaelstromSystem/ARCHITECTURE.md 1.0). Since 2026-12-11 (PR 2808): the hub names the pilots not yet ready ('Waiting on: ...') once anyone has readied. Since 2026-12-11 (PR 2846): after 60 s (MaelstromDataSO StartWithoutThemSeconds, 0 = off) only the host sees 'Start without them'; it starts the game and an AI flies each unready pilot's ship on their own machine for that one game; they stay in the party. Not flown."
    },
    "holes": [
     {
@@ -2603,7 +2603,6 @@
     "find",
     "rival"
    ],
-   "in": "px",
    "plan": {
     "s": "decided",
     "note": "Garrett, 2026-11-12: it will disrupt the meta on an optimized schedule before it gets stale. Each loop needs fewer people."
@@ -2621,7 +2620,11 @@
    ],
    "src": [
     "Docs/ElementalLoop/PLAYBOOK.md sections 0 and 1"
-   ]
+   ],
+   "now": {
+    "s": "part",
+    "note": "Since 2026-12-11 (PR 2847): WhatsNew.asset's newest entry 'Update 0.4 - Vessels retuned' names the eleven vessels whose elements were re-gridded that night and opens once by itself after the update (WhatsNewRules.ShouldOpenByItself). The turn's schedule (one per Tide) is not set, and no arena environment was new. Not opened in Unity."
+   }
   },
   {
    "id": "era.tide",

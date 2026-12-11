@@ -41,7 +41,6 @@
   - n: Ladders and AIs are redone for them
   - n: A new vessel enters at step 1
   drivers: [mastery, find, rival]
-  in: px
   plan:
     s: decided
     note: 'Garrett, 2026-11-12: it will disrupt the meta on an optimized schedule before it gets stale. Each loop needs
@@ -59,6 +58,11 @@
       are new.
   src:
   - Docs/ElementalLoop/PLAYBOOK.md sections 0 and 1
+  now:
+    s: part
+    note: 'Since 2026-12-11 (PR 2847): WhatsNew.asset''s newest entry ''Update 0.4 - Vessels retuned'' names the eleven
+      vessels whose elements were re-gridded that night and opens once by itself after the update (WhatsNewRules.ShouldOpenByItself).
+      The turn''s schedule (one per Tide) is not set, and no arena environment was new. Not opened in Unity.'
 - id: era.tide
   parent: era
   at: 0
