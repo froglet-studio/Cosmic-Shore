@@ -338,8 +338,14 @@ and NOT enough to ship: a creature that goes to Unity has its own anatomy for al
   unchanged body by a verdict.
 - **Ask whether the PLAN hides the animal before reworking detail.** Named after a rework: a seahorse drawn as one
   true profile that the half turn doubles (it had been a three-tailed pinwheel), a pterosaur whose wings lie level
-  in one view. Still missed: a hammerhead whose hammer shows in one view only, an anglerfish whose mouth N = 2
-  mirrors into two equal jaws. Prefer a plan whose defining shape shows in two of the four views.
+  in one view. Two more were named by both readers only in round 6, each by one change of plan:
+  - **Put the whole icon in ONE plane.** The hammerhead's hammer lay in one plane and its tail in the other, so no
+    view showed a hammerhead ("flying fish", "tuna"). With hammer, pectorals and tail in one plane, and the hammer
+    thin front to back with a neck behind it (a deep one read as a tail fluke), both readers said hammerhead.
+  - **One closed body; a mouth is a wedge cut into its front.** An anglerfish drawn as two mirrored lobes that met
+    only at the tail was a moth to both readers: the gap between the halves read as the gap between wings. One solid
+    disc with a short wedge mouth, a few thick fangs, a ring for an eye and one plain lamp was an anglerfish to both.
+  Every body readers named outright shows its whole icon in a single view; none needed two views put together.
 
 ## Into Unity (all five grown creatures are in: Ray, Plume, Lantern, Ammon, Nettle)
 

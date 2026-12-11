@@ -1,6 +1,6 @@
 # The fauna ladder: a body for every prism count, up to a kaiju longer than three cells
 
-**Status: lab work, 2026-12-11 (rounds 1 to 5 written up).** Nothing here is in Unity, and nothing has been seen in the Unity editor.
+**Status: lab work, 2026-12-11 (rounds 1 to 6 written up).** Nothing here is in Unity, and nothing has been seen in the Unity editor.
 Code: `Tools/Build/fauna_kit/ladder/`. How to work on it: `/fauna-ladder` (`.claude/skills/fauna-ladder/SKILL.md`).
 
 **Decisions for the owner** (each is spelled out in section 6; nothing below was decided for you):
@@ -8,9 +8,9 @@ Code: `Tools/Build/fauna_kit/ladder/`. How to work on it: `/fauna-ladder` (`.cla
 1. **Larvae and law L4.** The 2- and 3-prism bodies (Phage, Tripos) cannot hold three health prisms. Give L4 a larva
    allowance and move them into `specs/`, or keep the two smallest rungs outside the game's laws.
 2. **Outline.** 12 of the 19 new bodies are under the game's outline bar (0.406), nearest first: Tardigrade 0.277,
-   Narwhal 0.334, Eurypterid 0.337, Axolotl 0.337 ... For each: accept it, let the rung's other body lead, or ask for
+   Narwhal 0.330, Hammerhead 0.330, Eurypterid 0.337, Axolotl 0.337 ... For each: accept it, let the rung's other body lead, or ask for
    a new plan. Look first at the Rhamphorhynchus and the game's Ray (0.350 apart) and at the Eurypterid and the
-   Axolotl (0.337 apart).
+   Axolotl (0.337 apart), and the Hammerhead and the Narwhal (0.330 apart).
 3. **Rung leaders 7, 10 and 17.** The Bee, the Shark and the Manta were named by no blind judge in either test and
    kept their rungs because they are the game's own or curated. Keep them, or let the Dragonfly, the Brittlestar
    and the Radiolarian lead.
@@ -72,7 +72,7 @@ maker on 2026-12-11 was held to 0.522 and never compared with a hull or with the
 are therefore not quoted here; this table is the after-the-batch measurement.
 
 <!-- RUNG TABLE BEGIN (outline.py --md) -->
-Measured 13:36 UTC, 2026-12-11, after round 5: 127 bodies compared, 28 vessel hulls, bar 0.406.
+Measured 14:32 UTC, 2026-12-11, after round 6: 127 bodies compared, 28 vessel hulls, bar 0.406.
 
 | prisms | body | leads the rung | check | vertices | outline vs every body (nearest) | vs kept bodies | result |
 |---|---|---|---|---|---|---|---|
@@ -105,14 +105,14 @@ Measured 13:36 UTC, 2026-12-11, after round 5: 127 bodies compared, 28 vessel hu
 | 7 | Weaver |  | PASS | 2,798 | 0.429 (Tardigrade) | 0.429 (Tardigrade) | PASS |
 | 7 | Wisp |  | PASS | 3,461 | 0.516 (Grizzly (vessel)) | 0.516 (Grizzly (vessel)) | PASS |
 | 8 | Flyingfish | yes | PASS | 2,301 | 0.414 (Ray) | 0.414 (Ray) | PASS |
-| 8 | Narwhal |  | PASS | 3,804 | 0.334 (Marlin (vessel)) | 0.334 (Marlin (vessel)) | UNDER |
+| 8 | Narwhal |  | PASS | 3,804 | 0.330 (Hammerhead) | 0.330 (Hammerhead) | UNDER |
 | 8 | Plowsnout |  | PASS | 2,161 | 0.446 (Dart) | 0.465 (Dragonfly) | PASS |
 | 9 | Owl |  | PASS | 3,065 | 0.382 (Siskin) | 0.421 (Rhino (vessel)) | under (PASS vs kept) |
 | 9 | Ray | yes | PASS | 2,408 | 0.350 (Rhamphorhynchus) | 0.350 (Rhamphorhynchus) | UNDER |
 | 9 | Rootvole |  | PASS | 3,630 | 0.435 (Puffin) | 0.435 (Puffin) | PASS |
-| 10 | Ammon |  | PASS | 3,600 | 0.406 (Hammerhead) | 0.406 (Hammerhead) | PASS |
+| 10 | Ammon |  | PASS | 3,600 | 0.427 (Axolotl) | 0.427 (Axolotl) | PASS |
 | 10 | Brittlestar |  | the game's own body |  | 0.490 (Swallow) | 0.503 (Silkmoth) | PASS |
-| 10 | Glasscud |  | PASS | 2,694 | 0.410 (Firefly) | 0.416 (Hornet) | PASS |
+| 10 | Glasscud |  | PASS | 2,694 | 0.401 (Anglerfish) | 0.401 (Anglerfish) | UNDER |
 | 10 | Lantern |  | PASS | 5,006 | 0.433 (Jack (vessel)) | 0.433 (Jack (vessel)) | PASS |
 | 10 | Mantis |  | PASS | 2,056 | 0.479 (Whale) | 0.482 (Pike) | PASS |
 | 10 | Shark | yes | the game's own body |  | 0.428 (Eurypterid) | 0.428 (Eurypterid) | PASS |
@@ -130,7 +130,7 @@ Measured 13:36 UTC, 2026-12-11, after round 5: 127 bodies compared, 28 vessel hu
 | 13 | Cinder |  | PASS | 4,411 | 0.358 (Hobby) | 0.358 (Hobby) | UNDER |
 | 13 | Osprey |  | PASS | 4,894 | 0.477 (Stooper) | 0.477 (Stooper) | PASS |
 | 13 | Rhamphorhynchus | yes | PASS | 3,794 | 0.350 (Ray) | 0.350 (Ray) | UNDER |
-| 14 | Anglerfish |  | PASS | 3,578 | 0.384 (Squirrel (vessel)) | 0.384 (Squirrel (vessel)) | UNDER |
+| 14 | Anglerfish |  | PASS | 3,647 | 0.361 (Ark (vessel)) | 0.361 (Ark (vessel)) | UNDER |
 | 14 | Mola | yes | PASS | 3,895 | 0.352 (Pterosaur) | 0.367 (Jack (vessel)) | UNDER |
 | 15 | Squid | yes | PASS | 3,812 | 0.483 (Dolphin (vessel)) | 0.483 (Dolphin (vessel)) | PASS |
 | 16 | Axolotl |  | PASS | 3,874 | 0.337 (Eurypterid) | 0.337 (Eurypterid) | UNDER |
@@ -141,7 +141,7 @@ Measured 13:36 UTC, 2026-12-11, after round 5: 127 bodies compared, 28 vessel hu
 | 18 | Turtle | yes | PASS | 3,825 | 0.368 (Tardigrade) | 0.368 (Tardigrade) | UNDER |
 | 19 | Crab |  | PASS | 4,110 | 0.337 (Ark (vessel)) | 0.337 (Ark (vessel)) | UNDER |
 | 19 | Dandelion | yes | PASS | 2,946 | 0.579 (Dragonfly) | 0.579 (Dragonfly) | PASS |
-| 20 | Hammerhead |  | PASS | 3,764 | 0.388 (Goby (vessel)) | 0.388 (Goby (vessel)) | UNDER |
+| 20 | Hammerhead |  | PASS | 3,578 | 0.330 (Narwhal) | 0.330 (Narwhal) | UNDER |
 | 20 | Plume | yes | PASS | 4,076 | 0.359 (Urchin (vessel)) | 0.359 (Urchin (vessel)) | under, ACCEPTED |
 <!-- RUNG TABLE END -->
 
@@ -159,10 +159,11 @@ in fact named more often is what the blind test measures; this table cannot say.
 
 Under the bar, so each is the owner's decision (`silhouette.ACCEPTED`, a different leader for the rung, or a new
 plan), nearest body in brackets:
-- made for the ladder: Tardigrade 0.277 (Scarab vessel), Narwhal 0.334 (Marlin vessel), Eurypterid 0.337 (Axolotl),
-  Axolotl 0.337 (Eurypterid), Crab 0.337 (Ark vessel), Rhamphorhynchus 0.350 (Ray), Mola 0.352 (Pterosaur), Turtle
-  0.368 (Tardigrade), Tripos 0.384 (Axolotl), Anglerfish 0.384 (Squirrel vessel), Hammerhead 0.388 (Goby vessel),
-  Seahorse 0.389 (Jack vessel);
+- made for the ladder (14:32 UTC, after round 6): Tardigrade 0.277 (Scarab vessel), Narwhal 0.330 (Hammerhead),
+  Hammerhead 0.330 (Narwhal), Eurypterid 0.337 (Axolotl), Axolotl 0.337 (Eurypterid), Crab 0.337 (Ark vessel),
+  Rhamphorhynchus 0.350 (Ray), Mola 0.352 (Pterosaur), Anglerfish 0.361 (Ark vessel), Turtle 0.368 (Tardigrade),
+  Tripos 0.384 (Axolotl), Seahorse 0.389 (Jack vessel). Round 6 made the Hammerhead and the Narwhal each other's
+  nearest body (0.330): both are now a slim body with a crescent tail and one thing at the front;
 - rung leaders that were already here: Ray 0.350 (Rhamphorhynchus), Plume 0.359 (Urchin vessel), already accepted,
   Clawfish 0.364 (Pistol vessel), Tadpole 0.390 (Angler vessel), Nettle 0.396 (Rhino vessel), already accepted.
 - The two pairings to look at first: the Rhamphorhynchus is 0.350 from its nearest body (Ray) and
@@ -276,9 +277,35 @@ check` and have four element forms under 5,072 vertices:
   fins. Its Mass form is lightened 2.4 times to fit.
 - By the outline measure all three are under the bar after the round (the table above): Narwhal 0.334 (Marlin
   vessel), Anglerfish 0.384 (Squirrel vessel), Hammerhead 0.388 (Goby vessel; it was over, at 0.456).
-**As of this writing no blind test has been run on the round-5 bodies**, so whether a stranger names them is not
-known: the makers' own reading is all there is, and in blind test 2 that reading was wrong for all three.
-<!-- ROUND 5 RESULT -->
+**Blind test 3 (14:12 UTC, the 19 new bodies as they stood after round 5, two fresh judges each; the rule is ours):**
+judge A 12 HIT, 4 NEAR, 3 MISS (63% named outright); judge B 13 HIT, 3 NEAR, 3 MISS (68%). Named outright by both:
+12 of 19 (Phage, Tripos, Narwhal, Eurypterid, Seahorse, Rhamphorhynchus, Mola, Squid, Octopus, Turtle, Crab,
+Dandelion). Missed by both: 3. The Narwhal's rework held ("narwhal" from both). The other two reworks did not: the
+Anglerfish was "moth / butterfly / bat" to both and the Hammerhead "flying fish" and "tuna-like fish". The Samara was
+"moth or butterfly" to both. So the makers' reading was wrong again for two of three.
+
+### Round 6 (14:14 to 14:21 UTC): the Anglerfish and the Hammerhead, each by one change of plan
+
+- **Anglerfish.** The round-5 body was two mirrored lobes that met only at the tail, so the gap between the halves
+  read as the gap between wings. Round 6 is ONE closed disc (depth 0.95 of its length) with the mouth cut into its
+  front as a wedge (hinge on the axis at z -12, lips 36 degrees each side), four thick fangs a jaw, a ring for an
+  eye, one plain lamp on a rod over the mouth, and a small tail. 3,647 vertices; forms Time 4,553, Charge 4,707,
+  Mass 4,919, Space 3,948.
+- **Hammerhead.** The hammer lay in one plane and the tail in the other, so no single view showed a hammerhead, and
+  the deep hammer (14 front to back) read as a tail fluke. Round 6 puts hammer, pectorals and tail crescent in ONE
+  plane, thins the hammer to 5 front to back (49 across) and gives it a neck. 3,578 vertices; forms Time 4,995,
+  Charge 4,954, Mass 5,019, Space 5,064 (8 under the bar).
+- **Blind test 4 (14:22 UTC, twelve pictures: the two reworks among ten others, two fresh judges):** both judges said
+  "anglerfish" first (second guess "piranha") and both said "hammerhead shark" first. Both bodies were kept.
+- **The cost:** both fell on the outline measure (with the hulls, 14:32 UTC: Anglerfish 0.384 to 0.361, nearest the
+  Ark vessel; Hammerhead 0.388 to 0.330, nearest the Narwhal, which is now 0.330 too).
+- **Left as it is:** the Samara, "moth or butterfly" to all four judges of tests 3 and 4. A true double maple key is
+  two wings on two seeds; it is an alternate on rung 12 (the Seahorse leads), so it was not reworked again.
+- Where that leaves the 19 new bodies: test 3 named 12 outright by both judges, and round 6 adds the Anglerfish and
+  the Hammerhead by test 4. Test 4 also shows the noise in one judge: of the unchanged bodies it showed again, the
+  Mola (named by both in test 3) was "sea turtle" to one judge and the Narwhal was "whale with a drill-like snout"
+  first to one. Every new rung leader was named by both judges in test 3 except the Vorticella ("trumpet flower on a
+  twisted stalk", NEAR from both).
 
 ### The blind naming test (the independent check on "a stranger names it")
 
@@ -507,6 +534,11 @@ ROOTED now passes (41,068 of 41,068) and ARC still **fails** on 4 of 14,418 limb
 to Eel, Glasscud to Eurypterid). The flagship chain passes every bar (ARC 3,942 of 3,942, 0.817 to 1.063).
 The page that was published at 14:09 UTC is the build this run tested.
 
+**Run again after round 6** (started 14:22 UTC, same script, logs in the same place): every exit code is the same
+as above. The alternates run still exits 1 on the same four limb-frames (ARC 14,414 of 14,418, range 0.780 to
+1.231; ROOTED 41,054 of 41,054; FLOAT 12,159 of 12,159; PAIRED 134 of 134 steps). The page was then rebuilt with
+the 14:32 outline table, passed `page.js` again (0 page errors) and was republished at 14:39 UTC.
+
 ## 4. The colonies (Big, Giant, Kaiju)
 
 `python3 Tools/Build/fauna_kit/ladder/colony.py --all` (all bars pass for all seven; numbers re-measured at
@@ -667,10 +699,11 @@ stood when the 20-rung runs began (6 Tern, 11 Hornet, 12 Samara, 13 Osprey), not
    stay green. Either L4 gets a larva allowance (a body of fewer than four prisms needs one health prism per prism
    that is not a sting) and the two files move into `specs/`, or the 2 and 3 rungs stay outside the game's laws.
 2. **Bodies under the outline bar (0.406; the list is under section 2's table):** twelve of the nineteen new bodies
-   (13:36 UTC, after round 5) and three older rung leaders that are not already accepted (Ray, Clawfish, Tadpole).
+   (14:32 UTC, after round 6) and three older rung leaders that are not already accepted (Ray, Clawfish, Tadpole).
    For each: accept it (`silhouette.ACCEPTED`), let the rung's other body lead, or ask for a new plan. The two that
    most need a look: the new Rhamphorhynchus has pulled the game's own Ray under the bar (0.350 apart), and the
-   Eurypterid and the Axolotl are 0.337 from each other. Several lab bodies made before this work are under too.
+   Eurypterid and the Axolotl are 0.337 from each other; after round 6 the Hammerhead and the Narwhal are 0.330
+   from each other. Several lab bodies made before this work are under too.
 3. **Who leads each rung** where there are alternates (`FLAGSHIP` in `ladder/ladder.py`). Changed on our own
    judgment, from the blind tests: the Vorticella leads 6, the Eurypterid 11, the Seahorse 12, the Rhamphorhynchus
    13. **Not changed, and yours to decide: 7, 10 and 17.** The Bee, the Shark and the Manta are the game's own or the
@@ -780,5 +813,5 @@ One tracked kit file is changed besides the new files: `dossier.py` (`sheet` now
 ## The page
 
 **Fauna ladder**: https://claude.ai/artifact/5Ddx7LDuXr5fceWhnNvvCF (private to Garrett until he shares it; first
-published 2026-12-11 14:09 UTC from `ladder/build.js`). Republish to the SAME artifact, never a new one.
+published 2026-12-11 14:09 UTC from `ladder/build.js`, republished 14:39 UTC with the round 6 bodies). Republish to the SAME artifact, never a new one.
 

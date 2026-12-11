@@ -234,7 +234,11 @@ def motion(c, sts): ... # optional per-station numbers for the one motion formul
    Say in the report that the rule is yours, not the judges'.
 4. Rework every MISS (`references/brief_refine.md`) and test again with fresh judges.
 Baseline, 2026-12-11: the lab's bodies 13% named outright (79 pictures, one judge); the ladder's first sixteen 38%;
-after two rounds of reworks the nineteen new bodies 58% and 68% (two judges), ten named by both, four missed by both.
+after two rounds of reworks the nineteen new bodies 58% and 68% (two judges), ten named by both, four missed by both;
+after round 5, 63% and 68%, twelve named by both, three missed by both (samara, anglerfish, hammerhead); round 6 reworked
+the anglerfish and the hammerhead and both judges of a fourth test named both. Left missed: the Samara ("moth or
+butterfly"; a true double maple key IS two wings). The two plan changes that worked are in `/fauna-maker`, "Lessons
+from the ladder": the whole icon in ONE plane, and one closed body with the mouth cut into it.
 A rung's leader is the body readers name; the game's own and curated bodies keep a rung only by the owner's word.
 
 **The sparse checkout.** `recreate.py --check`, `lab_export.py --check` and `unity_port.py --dry` read prefabs and

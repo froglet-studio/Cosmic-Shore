@@ -1,21 +1,20 @@
-"""Anglerfish: a lamp-bearing ambusher of the HyperSea, a woven globe that is mostly mouth.
+"""Anglerfish: a lamp-bearing ambusher of the HyperSea, a round fish that is mostly mouth.
 
 THE REAL ANIMAL (Melanocetus, Lophiiformes / Ceratioidei, the deep-sea anglerfishes): a child draws a ball, a huge
 open mouth of needle teeth, and a rod with a lamp on it. The rod is the illicium (a modified first dorsal spine) and
 the lamp the esca, lit by symbiotic bioluminescent bacteria. It hangs nearly still, sculling with small pectoral fins;
 the lure is jigged (a slow sway with a quick flick), and the jaw gapes and snaps (Pietsch 2009, Oceanic Anglerfishes).
-THE HYPERSEA'S (round 5, for recognition): drawn for the PROFILE. On each face's plane the body is a teardrop, fat
-in front and tapering to a small tail fan, and its front third IS an open mouth: one thick jaw a face (the N = 2
-mirror makes the upper and lower jaw a pair) runs from a hinge far behind the heart out and forward to its tip, so
-the gape is an empty wedge like a sprung bear trap, the Etherion the light in its throat. Each jaw carries seven long,
-thick, slightly curved fangs (Melanocetus's depressible needle teeth) pointing across the gape like bars. A skin
-(Hide) fills the teardrop between the jaw-tip crown line and a seam near the axis, never across the gape. The lure:
-one stout rod a face rises from the brow, arches up, forward and over, and hangs a dense glowing lamp (ring, cross
-hoop and starburst) out in front of the teeth: two lamps, one per mirrored half (the deliberate bonkers choice).
-Tiny pectoral paddles in the other plane; a short whip behind carries the sting.
-Motion: the hide breathes (radial), the jaw and fangs gnash (radial, slow), the lures jig (tangent sway, flicked
-tip), the paddles scull (hind edge a beat behind), the tail fan sculls.
+THE HYPERSEA'S (round 6, for recognition): drawn for the PROFILE, mirrored top to bottom. On the face plane the body
+is ONE closed, deep, almost round disc: each face's woven Hide runs from the outer brow line in to a seam on the axis,
+so the halves join solid behind the jaw hinge. The mouth is a wedge cut into the front only: the hinge on the axis a
+third of the body back from the lips, the lips some 35 degrees off the axis, the Etherion the light in its throat.
+Each lip carries five long fangs, thick at the root and needle-tipped, pointing into the gape. One thin rod a face
+rises from the brow and arches forward over the mouth, hanging one round glowing lamp in front of the lips. A short
+stalk and a small tail fan behind; tiny pectoral paddles in the other plane; a whip carries the sting.
+Motion: the hide breathes (radial), the jaw and fangs gnash (radial, slow), the lures jig (tangent sway), the
+paddles scull (hind edge a beat behind), the tail fan sculls.
 """
+import math
 import os
 import sys
 
@@ -25,36 +24,44 @@ import _kit as K  # noqa: E402
 N = 2
 deg = 3.14159265 / 180.0
 LEAD = 13.5
-# the profile, on each face's own plane as (r, z): the mirror makes the upper and lower jaw a pair
-JAW = [(3.0, -18.0), (6.5, -12.0), (11.0, -5.0), (15.5, 1.5), (19.5, 7.5)]          # hinge (far behind the heart) to jaw tip
-BACK = [(22.5, 3.0), (23.0, -5.0), (21.0, -14.0), (16.5, -23.0), (11.0, -30.0), (6.5, -35.0), (3.5, -39.0), (2.0, -41.0)]
-SEAM = [(2.6, -23.0), (2.3, -29.0), (2.0, -34.0), (1.6, -40.0)]
-FANGS = [(0.36, 5.5), (0.47, 7.5), (0.58, 9.0), (0.69, 10.5), (0.80, 11.5), (0.90, 11.0), (0.99, 9.5)]   # (share along the jaw, length)
-ROD = [(26.5, -4.5), (28.5, 1.5), (27.0, 8.0), (22.5, 12.5), (17.0, 13.3), (15.0, 12.8)]
-ESCA = (13.0, 10.6)             # the lamp's centre (r, z): out in front of the teeth
+# the profile, on each face's own plane as (r, z): the mirror makes the upper and lower halves one round fish
+LIP = (14.0, 7.0)                                                                  # the lip's tip (the body's front)
+JAW = [(1.0, -12.0), (5.0, -5.5), (9.5, 1.0), LIP]                                 # hinge on the axis to the lip: the mouth wedge
+CROWN = [(16.5, 4.5), (19.5, -0.5), (22.0, -7.0), (22.5, -15.0), (20.5, -23.0), (16.0, -30.5), (10.0, -35.5), (5.0, -38.5), (2.5, -40.0)]
+SEAM = [(1.0, -12.0), (0.9, -19.0), (0.9, -26.0), (0.9, -33.0), (1.0, -39.5)]       # down the jaw, then back along the axis
+FANGS = [(0.50, 5.0), (0.65, 7.5), (0.80, 9.0), (0.95, 9.5)]         # (share along the jaw, length)
+ROD = [(25.0, -10.0), (28.0, -3.0), (27.5, 4.5), (23.5, 10.5), (16.0, 13.3), (9.0, 13.3)]
+ESCA = (6.5, 10.8)              # the lamp's centre (r, z): hanging in front of the lips
 SP = -54.0                      # where the spine (and the sting) ends
 
 
-core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -10.0], [0, 0, -20.0], [0, 0, -32.0]], girth=(1.6, 0.7), design="core", step=2.0)
-spine = K.grown("Spine", "Core", [[0, 0, -32.0], [0, 0, -39.0], [0, 0, -46.0], [0, 0, SP]], girth=(0.6, 0.2), design="whip",
+core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -12.0], [0, 0, -24.0], [0, 0, -38.0]], girth=(1.6, 0.8), design="core", step=2.0)
+spine = K.grown("Spine", "Core", [[0, 0, -38.0], [0, 0, -43.0], [0, 0, -48.0], [0, 0, SP]], girth=(0.7, 0.2), design="whip",
                 sway={"dir": [0, 1, 0], "amp": 1.2, "waves": 0.6, "pow": 1.5})
 breathe = {"dir": "radial", "amp": 0.8, "waves": 0.4, "pow": 1.0}
-gnash = {"dir": "radial", "amp": 1.6, "waves": 0.4, "pow": 1.3}
+gnash = {"dir": "radial", "amp": 1.4, "waves": 0.4, "pow": 1.3}
 limbs, membranes, prisms = [], [], []
 
 for k, a in enumerate(K.angles(N, phase=90.0)):
     P = lambda r, z, a=a: K.polar(r, a, z)
-    # the jaw: from the heart back to the hinge, then out and forward to the jaw's tip (the mirror makes its twin)
-    jaw = K.grown(f"Jaw{k}", None, [[0, 0, -1.6], *[P(r, z) for r, z in JAW]], girth=(2.0, 1.6), design="spar", section=2,
-                  step=2.4, sway=gnash)
-    # the body's outline: from the jaw's tip over the brow and round to the tail, a teardrop fat in front
-    back = K.grown(f"Crown{k}", f"Jaw{k}", [jaw["to"], *[P(r, z) for r, z in BACK]], girth=(1.0, 0.4), design="rib", section=2,
-                   step=2.6, sway=breathe)
-    seam = K.grown(f"Seam{k}", f"Jaw{k}", [K.along(jaw, 0.2)[0], *[P(r, z) for r, z in SEAM]], girth=(0.6, 0.3), design="rib",
-                    section=2, step=2.8, sway=dict(breathe, phase=0.5))
-    limbs += [jaw, back, seam]
+    # the jaw: from the heart back to the hinge on the axis, then out and forward to the lip (the mirror makes its twin)
+    jaw = K.grown(f"Jaw{k}", None, [[0, 0, -1.6], *[P(r, z) for r, z in JAW]], girth=(1.9, 1.6), design="rib", section=2,
+                  step=2.0, sway=gnash)
+    # the outline: from the lip over the round brow and down to the tail
+    crown = K.grown(f"Crown{k}", f"Jaw{k}", [jaw["to"], *[P(r, z) for r, z in CROWN]], girth=(1.2, 0.5), design="rib", section=2,
+                    step=2.6, sway=breathe)
+    # the seam: from the lip back down the jaw to the hinge, then along the axis to the tail, so the hide is one solid half-disc
+    seam = K.grown(f"Seam{k}", f"Jaw{k}", [jaw["to"], P(9.5, 1.0), P(5.0, -5.5), *[P(r, z) for r, z in SEAM]], girth=(0.7, 0.4),
+                   design="rib", section=2, step=2.6, sway=dict(breathe, phase=0.5))
+    limbs += [jaw, crown, seam]
+    # the eye: a small ring on the hide above the hinge (the one cue that says FISH), a bright pupil in it
+    eye_pts = [P(14.5 + 2.2 * math.cos(j * math.pi / 4), -7.5 + 2.2 * math.sin(j * math.pi / 4)) for j in range(9)]
+    limbs.append(K.grown(f"Glint{k}", f"Crown{k}", [K.along(crown, 0.2)[0]] + eye_pts, girth=(1.0, 1.0), design="rib", glow={"bright": [1.0, 1.0], "waves": 1.0},
+                         sway=dict(breathe, amp=0.4)))
+    limbs.append(K.grown(f"Spark{k}", f"Glint{k}", [eye_pts[0], P(14.5, -6.9), P(14.5, -8.1)], girth=(0.6, 0.6), design="shell",
+                         sway=dict(breathe, amp=0.4)))
     membranes.append({"name": f"Hide{k}", "a": f"Crown{k}", "b": f"Seam{k}", "across": 4})
-    # the fangs (Melanocetus: long, depressible, inward-curved needle teeth): bars across the gape, pointing at the axis
+    # the fangs: few, long, thick at the root, needle-tipped, standing on the lip and pointing into the wedge
     for i, (t, ln) in enumerate(FANGS):
         p, d = K.along(jaw, t)
         r, z = K.rz(p)
@@ -62,54 +69,48 @@ for k, a in enumerate(K.angles(N, phase=90.0)):
         tr, tz = dr - r, dz - z
         m = (tr * tr + tz * tz) ** 0.5
         tr, tz = tr / m, tz / m
-        nr, nz = -tz - 0.6 * tr, tr - 0.6 * tz
+        nr, nz = -tz - 0.12 * tr, tr - 0.12 * tz   # nearly square to the lip, into the gape, raked a little back
         m = (nr * nr + nz * nz) ** 0.5
         nr, nz = nr / m, nz / m
-        pts = [p, P(r + nr * ln * 0.5 + tr * ln * 0.12, z + nz * ln * 0.5 + tz * ln * 0.12), P(r + nr * ln - tr * ln * 0.12, z + nz * ln - tz * ln * 0.12)]
-        limbs.append(K.grown(f"Fang{k}{i}", f"Jaw{k}", pts, girth=(1.5, 0.25), design="spar", section=2, step=1.6,
+        pts = [p, P(r + nr * ln * 0.5, z + nz * ln * 0.5 + 0.4), P(r + nr * ln, z + nz * ln)]
+        limbs.append(K.grown(f"Fang{k}{i}", f"Jaw{k}", pts, girth=(2.0, 0.12), design="shell", section=2, step=1.4,
                              sway=dict(gnash, phase=0.1 * i)))
-    at, axis = K.along(jaw, 0.5)
+    at, axis = K.along(jaw, 0.33)
     prisms.append({"name": f"Tusk{k}", "spindle": jaw["name"], "kind": "health", "at": at, "size": [0.5, 1.0, 2.6], "axis": axis})
-    at, axis = K.along(back, 0.42)
-    prisms.append({"name": f"Brow{k}", "spindle": back["name"], "kind": "health", "at": at, "size": [0.5, 1.0, 2.6], "axis": axis})
-    # the lure: one stout rod from the brow, arching up, forward and over, its lamp hanging out in front of the teeth
-    rod = K.grown(f"Rod{k}", f"Crown{k}", [K.along(back, 0.2)[0], *[P(r, z) for r, z in ROD]], girth=(1.1, 0.5), design="spar",
-                  section=2, step=2.2, sway={"dir": "tangent", "amp": 2.0, "waves": 0.6, "pow": 2.0, "phase": 1.2 * k})
+    at, axis = K.along(crown, 0.45)
+    prisms.append({"name": f"Brow{k}", "spindle": crown["name"], "kind": "health", "at": at, "size": [0.5, 1.0, 2.6], "axis": axis})
+    # the lure: a thin rod from the brow arching up, forward and over the mouth, one round lamp hanging in front of the lips
+    rod = K.grown(f"Rod{k}", f"Crown{k}", [K.along(crown, 0.3)[0], *[P(r, z) for r, z in ROD]], girth=(0.9, 0.45), design="spar",
+                  section=2, step=2.2, sway={"dir": "tangent", "amp": 1.6, "waves": 0.6, "pow": 2.0, "phase": 1.2 * k})
     er, ez = ESCA
-    ring = [(er + 2.2, ez + 2.0), (er + 2.8, ez - 0.6), (er + 1.2, ez - 2.6), (er - 1.4, ez - 2.6), (er - 2.8, ez - 0.4),
-            (er - 1.6, ez + 2.2), (er + 0.6, ez + 2.8), (er + 2.2, ez + 2.0)]
-    lamp = K.grown(f"Lamp{k}", f"Rod{k}", [P(r, z) for r, z in ring], girth=(1.9, 1.5), design="rib",
+    import math as _m
+    ring = [(er + 2.5 * _m.sin(j * _m.pi / 5), ez + 2.5 * _m.cos(j * _m.pi / 5)) for j in range(11)]
+    lamp = K.grown(f"Lamp{k}", f"Rod{k}", [rod["to"]] + [P(r, z) for r, z in ring], girth=(2.0, 2.0), design="rib",
                    glow={"bright": [1.0, 1.0], "waves": 2.0},
-                   barbs={"count": 12, "length": [4.2, 3.4], "angle": 90.0, "sides": 2, "dir": "tangent", "flutter": 0.6},
-                   sway={"dir": "tangent", "amp": 1.0, "waves": 0.5, "phase": 1.2 * k + 0.4})
-    hoop = [(0.0, 1.6), (-1.6, 1.2), (-2.4, -0.2), (-1.6, -1.8), (1.6, -1.8), (2.4, -0.2), (1.6, 1.2), (0.0, 1.6)]
-    bulb = K.grown(f"Bulb{k}", f"Rod{k}", [rod["to"]] + [K.polar(er - 0.15 * abs(t), a + t * 57.29578 / er * deg, ez + dz) for t, dz in hoop],
-                   girth=(1.6, 1.3), design="rib", glow={"bright": [1.0, 1.0], "waves": 2.0},
-                   barbs={"count": 8, "length": [3.4, 2.8], "angle": 90.0, "sides": 2, "dir": "tangent", "flutter": 0.6},
-                   sway={"dir": "tangent", "amp": 1.0, "waves": 0.5, "phase": 1.2 * k + 0.6})
-    limbs += [rod, lamp, bulb]
-    for tag, t in (("a", 0.02), ("b", 0.15)):
+                   sway={"dir": "tangent", "amp": 0.8, "waves": 0.5, "phase": 1.2 * k + 0.4})
+    limbs += [rod, lamp]
+    for tag, t in (("a", 0.0), ("b", 0.09)):
         at, axis = K.along(rod, t)
-        prisms.append({"name": f"Lure{k}{tag}", "spindle": rod["name"], "kind": "health", "at": at, "size": [0.5, 1.0, 2.6], "axis": axis})
+        prisms.append({"name": f"Lure{k}{tag}", "spindle": rod["name"], "kind": "health", "at": at, "size": [0.5, 1.0, 2.4], "axis": axis})
     # a small pectoral paddle in the other plane, sculling
     R = lambda r, z, a=a - 90.0 * deg: K.polar(r, a, z)
     scull = {"dir": [0, 0, 1], "amp": 1.6, "waves": 0.6, "pow": 1.4}
-    flead = K.grown(f"FinLead{k}", f"Seam{k}", [K.along(seam, 0.15)[0], R(8.5, -18.0), R(11.5, -22.0)], girth=(0.5, 0.15),
+    flead = K.grown(f"FinLead{k}", f"Seam{k}", [K.along(seam, 0.45)[0], R(7.5, -14.0), R(10.0, -18.0)], girth=(0.5, 0.15),
                     design="spar", section=2, sway=scull)
-    ftrail = K.grown(f"FinTrail{k}", f"Seam{k}", [K.along(seam, 0.4)[0], R(8.5, -25.0), R(11.5, -22.0)], girth=(0.35, 0.1),
+    ftrail = K.grown(f"FinTrail{k}", f"Seam{k}", [K.along(seam, 0.6)[0], R(7.0, -21.0), R(10.0, -18.0)], girth=(0.35, 0.1),
                      design="vein", sway=dict(scull, phase=0.9))
     limbs += [flead, ftrail]
     membranes.append({"name": f"Paddle{k}", "a": f"FinLead{k}", "b": f"FinTrail{k}", "across": 3})
     at, axis = K.along(flead, 0.7)
     prisms.append({"name": f"Oar{k}", "spindle": flead["name"], "kind": "health", "at": at, "size": [0.5, 1.0, 2.2], "axis": axis})
-    # the tail fan: two rays a side on the face's plane (the caudal fin, seen from the side), a web between
+    # the tail: a short stalk (the spine) and a small fan, two rays a side on the face's plane, a web between
     fan = {"dir": "tangent", "amp": 1.8, "waves": 0.6, "pow": 1.4}
-    for j, (r1, z1) in enumerate(((5.0, -47.0), (11.0, -44.0))):
-        limbs.append(K.grown(f"Fan{k}{j}", f"Crown{k}", [K.along(back, 0.97)[0], P(2.4 + 1.2 * j, -41.5), P(r1 * 0.65, (z1 - 41.5) / 2.0), P(r1, z1)],
+    for j, (r1, z1) in enumerate(((4.0, -51.5), (11.0, -49.5))):
+        limbs.append(K.grown(f"Fan{k}{j}", f"Crown{k}", [crown["to"], P(1.6 + 0.6 * j, -42.0), P(r1 * 0.6, (z1 - 42.0) / 2.0), P(r1, z1)],
                              girth=(0.5, 0.15), design="vein", sway=dict(fan, phase=0.4 * j)))
     membranes.append({"name": f"Caudal{k}", "a": f"Fan{k}0", "b": f"Fan{k}1", "across": 3})
     at, axis = K.along(K.find(limbs, f"Fan{k}1"), 0.7)
-    prisms.append({"name": f"Fin{k}", "spindle": f"Fan{k}1", "kind": "health", "at": at, "size": [0.5, 1.0, 2.2], "axis": axis})
+    prisms.append({"name": f"Fin{k}", "spindle": f"Fan{k}1", "kind": "health", "at": at, "size": [0.5, 1.0, 2.0], "axis": axis})
 
 at, axis = K.along(core, 0.6)
 prisms.append({"name": "Keel", "spindle": "Core", "kind": "health", "at": at, "size": [0.5, 1.0, 2.8], "axis": [0, 0, 1]})
@@ -130,7 +131,7 @@ def lantern():
         P = lambda r, z, a=la: K.polar(r, a, z)
         lamp = K.find(limbs, f"Lamp{k}")
         r0, z0 = K.rz(lamp["to"])
-        add.append(K.grown(f"Streak{k}", f"Lamp{k}", [lamp["to"], P(r0 + 7.0, z0 - 4.0), P(r0 + 14.0, z0 - 12.0), P(r0 + 16.0, z0 - 22.0), P(r0 + 12.0, z0 - 32.0)],
+        add.append(K.grown(f"Streak{k}", f"Lamp{k}", [lamp["to"], P(r0 + 9.0, z0 - 1.5), P(r0 + 19.0, z0 - 5.0), P(r0 + 25.0, z0 - 14.0), P(r0 + 25.0, z0 - 26.0)],
                            girth=(0.6, 0.12), design="spar", glow={"bright": [1.0, 0.4], "waves": 3.0},
                            sway={"dir": "tangent", "amp": 5.0, "waves": 2.0, "pow": 1.3, "phase": 1.2 + 0.5 * k}))
     return {"feeling": "the lantern-bearer: joy. Its two lamps write bright arcs behind it.", "add": add}
@@ -159,15 +160,13 @@ def gulper():
     for k, a, la in LURE:
         change[f"Lamp{k}"] = {"barbs": {"count": 7, "length": [THORN, THORN * 0.8], "angle": 88.0, "sides": 1, "dir": out_of(la),
                                         "flutter": 0.2}}
-        change[f"Bulb{k}"] = {"barbs": {"count": 6, "length": [THORN * 0.8, THORN * 0.6], "angle": 88.0, "sides": 1, "dir": [0, 0, 1],
-                                        "flutter": 0.2}}
     for n in ["Core", "Spine"] + [f"{p}{k}" for p in ("FinLead", "FinTrail") for k in range(N)] + \
              [f"Fan{k}{j}" for k in range(N) for j in range(2)]:
         change[n] = {"barbs": False}
     return {"feeling": "the thorn-lamp: beautiful and dangerous. Its lamps are morning stars.", "add": add, "change": change}
 
 
-FLUKE = [(12.0, -38.0), (26.0, -34.0)]
+FLUKE = [(7.0, -53.0), (14.0, -51.0)]
 
 
 def abyss():
@@ -226,8 +225,8 @@ def drift():
 
 SPEC = {
     "species": "Anglerfish",
-    "premise": "An ambusher grown round its Etherion: a woven globe that is mostly mouth, a fanged gape round the "
-               "light in its throat, and two rods arching forward over the jaws with lamps hanging in front of them. It hangs and "
+    "premise": "An ambusher grown round its Etherion: a round woven fish that is mostly mouth, a fanged gape round the "
+               "light in its throat, and two rods arching forward over the jaws with a lamp hanging in front of each lip. It hangs and "
                "waits, and it is for the dread and delight of the lure in the dark.",
     "role": "predator",
     "symmetry": N,
