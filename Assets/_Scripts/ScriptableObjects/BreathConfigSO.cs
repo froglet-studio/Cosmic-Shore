@@ -35,6 +35,32 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("The Tide's daily job offer. {job} is the job's name.")]
         [SerializeField] string dailyJobLine = "Today's job: {job}";
 
+        [Header("The vessel's flower (P8): the beat that says what the round paid")]
+        [Tooltip("Under the scoreboard's header, once, when a round lights a new petal of the hull's flower. {vessel} is " +
+                 "the hull, {petal} the petal's name below.")]
+        [SerializeField] string petalLitLine = "{vessel}'s {petal} petal is lit";
+
+        [Tooltip("The Time petal's name: lit by winning a Time game (a race) at Intensity 3 or above.")]
+        [SerializeField] string timePetalName = "Time";
+
+        [Tooltip("The Charge petal's name: lit by winning a Charge game at Intensity 3 or above.")]
+        [SerializeField] string chargePetalName = "Charge";
+
+        [Tooltip("The Mass-Space petal's name: lit by winning a Mass or a Space game (one category since the arcade " +
+                 "restructure) at Intensity 3 or above.")]
+        [SerializeField] string massSpacePetalName = "Mass-Space";
+
+        public string PetalLitLine => petalLitLine;
+
+        /// <summary>The authored name of a petal of the vessel's flower; empty for a category that is not one.</summary>
+        public string PetalName(ArcadeCategory petal) => petal switch
+        {
+            ArcadeCategory.Time => timePetalName,
+            ArcadeCategory.Charge => chargePetalName,
+            ArcadeCategory.MassSpace => massSpacePetalName,
+            _ => string.Empty,
+        };
+
         public SO_GameList ArcadeGames => arcadeGames;
         public SO_GameList ArenaGames => arenaGames;
         public int RoundsBeforeCrossing => roundsBeforeCrossing;
