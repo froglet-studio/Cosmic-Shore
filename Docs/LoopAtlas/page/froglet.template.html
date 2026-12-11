@@ -2534,7 +2534,7 @@ function drawPlace(p, X, Y, R, depth) {
   g.globalAlpha = dim ? 0.35 : 1;
   // label
   // on a timeline the axis already says when, so a leading date in a name is dropped
-  const name = p.par && p.par.form === 'timeline' ? placeName(p).replace(/^\d{4}-\d{2}(-\d{2})?\s*[·:\-–]\s*/, '') : placeName(p);
+  const name = p.par && p.par.form === 'timeline' ? placeName(p).replace(/^(\d{4}-\d{2}(-\d{2})?|[A-Z][a-z]+ \d{4})\s*[·:\-–]\s*/, '') : placeName(p);
   if (p.kind === 'card') drawCardFace(p, X, Y, R, !!(ks && ks.length));
   else if (R > (p.cw ? 5 : 9) && !(p.form === 'steps' && p.card && p.card.r * R > 22) && !(p.leaf && R > 34)) {
     const hasKids = ks && ks.length;
