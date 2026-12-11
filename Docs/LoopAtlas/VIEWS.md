@@ -136,7 +136,7 @@ view when that view knows the reverse name (`views.schema.json` `$defs.reverse`)
 
 | Relation | Reverse | Meaning |
 | --- | --- | --- |
-| `code` | `loops` | the code that implements a thing (Code Atlas meaning) |
+| `code` | `loops` | the code that implements a thing (Code Atlas meaning). Only code that names a loop lands in the loop's `code`: any other record's `loops` lands under `@<its view>` ("In Players"), or the name its view sets (`View.loops_back`: games `games`, decisions `decidedBy`; players none) |
 | `docs` | `about` | documents about it |
 | `owner` | `owns` | the person or area that owns it |
 | `by` | `did` | the people who made it (commits, sign-offs, decisions) |
@@ -229,6 +229,8 @@ Every view is drawn in one grammar, and the page's key is generated from the vie
   vessel) makes its own groups (`bucket:` ids) and the page keeps them. While a circle's things are too small to read,
   a line under its name names its biggest ones; its card's **Inside** lists its groups as bars (tap one to fly there)
   and how its things split by kind, status and layer.
+  A container of 4 to 26 **dated** things with no form of its own (case study events, a board's months) becomes a
+  **timeline** (form `timeline`): its things in date order along one axis, month or year marks under it.
 - **Form** (a record's `form`, or its kind's `form`, else by kind): `orbit` puts the children that are steps (loops,
   places, verbs, abilities) on a ring with the flow drawn round it, and packs the rest in the middle. Loops, hubs,
   places and vessels are orbits by default. A vessel's orbit draws each combo (its `Chain` fact, `Element: step → ...`)
@@ -439,6 +441,29 @@ the **clock** (every tier on one log time axis, the selected loop's time for one
 driver filter, and three panes over the map: **Timescales** (every loop on one clock, slowest first, passes per
 parent step), **Drivers** (loops per driver per tier; pick one to light its loops on the map) and **Holes** (every
 open hole by tier with its proposed fill). The classic Board's work lives in the Ideas and Tasks views.
+
+**Journeys** (2026-12-11, the classic journeys page brought in): the root's `loop.jn` holds the six personas of
+`personas/journeys.json`, each layer's steps compact (`[loop index into loop.jl, day, minute, seconds, how it moved
+(index into loop.jv), note, hole]`) and its fate. The bar's Journeys pane draws each persona's days as bars (red: a
+hole was hit; a cross: the day they leave) for today and with the proposals; **Walk** plays one path on the map: the
+map follows the player loop to loop (framing the loop's parent, so the loops around stay in view), a token names
+them and the day, the loops they never reach are dimmed, and a strip gives the step's day, loop, note and hole, then
+the fate. Each loop a persona reaches lists them under **Player journeys** (`journeys`) with a fact that sums their
+steps. A loop's **Code** (`code`) is its Code Atlas links (`code/links.yaml` plus the repo paths it cites), so the
+list opens the Code view at that file or folder.
+
+**Faces** (2026-12-11): a loop with no loops inside (every verb and combo, and leaf loops such as The changers) is
+drawn as a face, not as boxes of docs: its term (and a verb's element), its name, what it is, and, when large, its key
+facts (a verb's trigger and scales; a loop's Current and Proposed). Its sources and links sit in a small card at the
+top. A combo's chain goes round its rim as its steps, each diamond in the colour of the element it spends
+(`loop.pe`). A combo that is an AI gene (`loop.gene`: genome `g`, `cue`, `done`, `dials`) carries a GENE badge in its
+genome's colour, and its face lists what wakes it, when it is done and the dials the gene search tunes.
+
+**Edit in place**: Edit on any loop card (`L:`, not vessels, verbs, combos or kit slots) opens the Loop workbench
+(`model/workbenches.yaml` `loop`): its Current, Planned and Proposed text and its steps, filled in as they stand
+(`from: fact:<name>`, `from: card-steps`), with the layer you are changing. Propose sends it like every workbench;
+planning and enacting it hands a session the edit to `model/loops/*.yaml` (and, for Current, the game). A workbench's
+`for.not` names ids it never matches (the lore workbench skips loop places).
 
 ## 6. A view
 
