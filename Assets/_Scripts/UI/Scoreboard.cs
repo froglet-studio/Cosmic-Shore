@@ -374,6 +374,8 @@ namespace CosmicShore.UI
                 ConfigureLobbyButtons();
                 RenderModeLine();
                 ShowMultiplayerView();
+                // arc.social hole 4: after a coop pair's win, the pair's rung on this card ("You two beat Easy. Next: Medium.").
+                ScoreboardCoopRung.Ensure(modeText)?.Show(gameData);
                 PopulateDynamicStats();
             }
             catch (System.Exception e)
