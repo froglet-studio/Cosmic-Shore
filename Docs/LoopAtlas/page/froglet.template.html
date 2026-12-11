@@ -850,7 +850,8 @@ function kidsOf(p) {
     }
     const c = (r.c || []).filter(x => !x.startsWith('v:') || A.code), mkKid = id => mkPlace(p, {kind: 'node', id, vid: p.vid, w: weightOf(p.vid, id), own: ownSize(p.vid, id)});
     out = r.form === 'ladder' ? c.map(mkKid) : chunk(p, p.vid, c, mkKid);
-    const rel = r.r || {};
+    // a vessel on the Loops view is its kit (verbs round combos, as in a round's kit slot); its sources stay in the panel
+    const rel = p.vid === 'loops' && (r.k === 'vessel' || r.k === 'fleet') ? {} : r.r || {};
     for (const name of Object.keys(rel)) {
       if (name === 'risks') continue;  // pinned to the rim instead (rimRisks)
       const items = rel[name].filter(x => x !== p.id); if (!items.length) continue;
@@ -1780,7 +1781,9 @@ function setKitVessel(v) { S.kitV = v; try { localStorage.setItem('fa.kitV', v);
 const LOG0 = -0.5, LOG1 = Math.log10(6 * 2592000) + 0.15;
 const lbX = s => (Math.log10(Math.max(0.3, s)) - LOG0) / (LOG1 - LOG0) * 100;
 const LB_TICKS = [[1, '1 s'], [10, '10 s'], [60, '1 min'], [600, '10 min'], [3600, '1 h'], [86400, '1 day'], [604800, '1 wk'], [2592000, '1 mo'], [15552000, '6 mo']];
-function loopRecs() { const V = A.views.loops; return V && V.recs ? Object.entries(V.recs).filter(([, r]) => r.loop && r.loop.tier != null && !r.loop.alias && r.k !== 'verb') : []; }
+// every loop for the panes; verbs and combos only of the vessel picked in the bar, as the kits on the map show it
+// a role is one job however many rounds hold it, so it is listed once
+function loopRecs() { const V = A.views.loops, kv = kitVessel(), roles = new Set(); return V && V.recs ? Object.entries(V.recs).filter(([id, r]) => r.loop && r.loop.tier != null && !r.loop.alias && (r.k !== 'verb' && r.k !== 'combo' || id.startsWith('L:verb/' + kv + '/') || id.startsWith('L:combo/' + kv + '/')) && !(r.k === 'role' && (roles.has(r.n) || !roles.add(r.n)))) : []; }
 function loopChrome() {
   const bar = $('#loopbar'), stage = $('#stage'); if (!bar) return;
   const on = S.view === 'loops' && !!loopRoot();
@@ -1907,6 +1910,12 @@ function paneRender() {
     };
     h = `<p class="lede">Six players walked through the loops for ${Math.ceil(hz / 7)} weeks, as the game is today and with the proposals. Each bar is a day they played; red days hit a hole. Press Walk to play one path on the map: the map follows them loop to loop and dims the loops they never reach.</p>` +
       jn.map((p, pi) => `<div class="jrow"><div><b>${esc(p.n)}</b><div class="who">${esc(p.dev)}${p.dv && p.dv.length ? ' · drivers: ' + esc(p.dv.join(', ')) : ''}</div></div><div>${Object.entries(p.L).map(([lay, l]) => lane(pi, lay, l)).join('')}</div></div>`).join('');
+    // what they run into: every hole a walk hits today, by how many players hit it, where, and whether the proposals clear it
+    const hit = {};
+    jn.forEach(p => { for (const [lay, l] of Object.entries(p.L)) for (const x of l.s) if (x[6]) { const e = hit[x[6]] || (hit[x[6]] = {now: new Set(), prop: new Set(), loops: new Set(), n: 0}); (lay === 'now' ? e.now : e.prop).add(p.n.split(',')[0]); if (lay === 'now') { e.loops.add(lr.jl[x[0]]); e.n++; } } });
+    const rows = Object.entries(hit).filter(([, e]) => e.now.size).sort((a, b) => b[1].now.size - a[1].now.size || b[1].n - a[1].n);
+    if (rows.length) h += `<div class="th"><b>What they run into today</b> <span>${rows.length}</span> <em>each hole a walk hits, by how many of the six hit it; the last line says whether the proposals clear it</em></div>` +
+      rows.map(([t, e]) => `<div class="hrow"><div>${[...e.loops].filter(id => rec('loops', id)).map(id => name(id, rec('loops', id))).join('')}</div><div><p><b>${esc(t)}</b> ${esc([...e.now].join(', '))}${e.n > e.now.size ? ` <span class="muted">(${e.n} times)</span>` : ''}</p><p class="${e.prop.size ? 'fill' : 'muted'}">${e.prop.size ? 'Still hit with the proposals by ' + esc([...e.prop].join(', ')) : 'Cleared by the proposals ✓'}</p></div></div>`).join('');
     if (A.views.players) h += `<p class="muted">Every step, with what moved them, is in the <button class="ln" data-pl="1">Players view ↗</button>.</p>`;
   } else if (LB.pane === 'holes') {
     const V = A.views.loops, holes = Object.entries(V.recs).filter(([, r]) => r.k === 'hole');
@@ -2535,7 +2544,9 @@ function drawPlace(p, X, Y, R, depth) {
   }
   S.drawn.push([p, X, Y, R]);
   // an Onboarding concept stays a named circle on the ladder; zoom in to see what it needs and unlocks
-  const ks = R > (p.kind === 'card' ? 150 : p.vid === 'onboarding' && p.kind === 'node' && p.id !== 'onboarding' ? 110 : 14) ? kidsOf(p) : null;
+  // a loop too small to show its loops legibly names itself (term and name) instead of a cluster of unreadable circles
+  const smallLoop = p.vid === 'loops' && p.kind === 'node' && !p.leaf && (R <= 70 && stepped(p) || R <= 90 && r && r.k === 'vessel');
+  const ks = !smallLoop && R > (p.kind === 'card' ? 150 : p.vid === 'onboarding' && p.kind === 'node' && p.id !== 'onboarding' ? 110 : 14) ? kidsOf(p) : null;
   const dep = r && r.vs && p.kind === 'node' ? depictOf(p.vid, r.k) : null;
   const pic = dep ? paintDepict(r, dep, X, Y, R, !!(ks && ks.length), dim) : null;
   if (pic) { /* the depiction drew what this depth calls for */ }
@@ -2546,7 +2557,7 @@ function drawPlace(p, X, Y, R, depth) {
   // on a timeline the axis already says when, so a leading date in a name is dropped
   const name = p.par && p.par.form === 'timeline' ? placeName(p).replace(/^(\d{4}-\d{2}(-\d{2})?|[A-Z][a-z]+ \d{4})\s*[·:\-–]\s*/, '') : placeName(p);
   if (p.kind === 'card') drawCardFace(p, X, Y, R, !!(ks && ks.length));
-  else if (R > (p.cw ? 5 : 9) && !(p.form === 'steps' && p.card && p.card.r * R > 22) && !(p.leaf && R > 34)) {
+  else if (R > (p.cw ? 5 : 9) && !(p.form === 'steps' && p.card && p.card.r * R > 22) && !((p.leaf || smallLoop && stepped(p)) && R > 34)) {
     const hasKids = ks && ks.length;
     const fs = Math.min(hasKids ? 18 : 22, Math.max(9, R / (hasKids ? 7 : 4.2)));
     g.font = (p.kind === 'node' ? '600 ' : '500 ') + fs + 'px ' + (p.kind === 'node' ? 'Aldrich, sans-serif' : '"Chakra Petch", sans-serif');
@@ -2566,6 +2577,8 @@ function drawPlace(p, X, Y, R, depth) {
       // the picture holds the middle: the name sits under it, one or two lines
       const f1 = Math.min(18, Math.max(8, R / 5.2)); g.font = '600 ' + f1 + 'px Aldrich, sans-serif';
       const lines = wrap(name, R * 1.5, R > 70 ? 2 : 1), y1 = Y + R * (pic.below ? 0.6 : 0.56);
+      // a halo in the page colour keeps the name readable where it crosses a dark picture
+      g.save(); g.lineJoin = 'round'; g.lineWidth = Math.max(2.5, f1 / 3.2); g.strokeStyle = CSS.bg; lines.forEach((l, i) => g.strokeText(l, X, y1 + i * f1 * 1.1)); g.restore();
       lines.forEach((l, i) => g.fillText(l, X, y1 + i * f1 * 1.1));
     } else if (!hasKids && p.cw) {
       // a cell of an index: the name under the mark, as wide as the cell
@@ -2594,7 +2607,7 @@ function drawPlace(p, X, Y, R, depth) {
   else if (R > 14 && p.kind === 'node' && !r) { g.fillStyle = CSS.off; g.font = '12px "Chakra Petch"'; g.fillText('loading…', X, Y + R * 0.4); }
   if (R > 30 && stepped(p)) { if (!p.kids) kidsOf(p); drawSteps(p, X, Y, R); }
   if (p.kind === 'node') drawReps(p, X, Y, R);
-  if (p.leaf && R > 34) drawLeafFace(p, X, Y, R);
+  if ((p.leaf || (p.vid === 'loops' && p.kind === 'node' && R <= 70 && stepped(p))) && R > 34) drawLeafFace(p, X, Y, R);
 }
 function draw() {
   if (!S.anchor) return;
