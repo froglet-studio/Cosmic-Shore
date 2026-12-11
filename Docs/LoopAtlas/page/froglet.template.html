@@ -2353,7 +2353,8 @@ function legend() {
   const marks = `<span class="k">${shapeSVG('risk', RISK_RED)}Risk (pinned to its rim)</span><span class="k">${shapeSVG('question', CSS['c-grey'])}Open question</span>`;
   const ed = Object.keys(rels).filter(r => EDGE[r]).map(r => { const e = EDGE[r]; const c = e.c === 'combo' ? 'url(#lgc)' : e.c; return `<span class="k"><svg width="22" height="10"><defs><linearGradient id="lgc"><stop offset="0" stop-color="${CSS['c-blue']}"/><stop offset="1" stop-color="${CSS['c-fire']}"/></linearGradient></defs><line x1="1" y1="5" x2="${e.arrow ? 16 : 21}" y2="5" stroke="${c}" stroke-width="2" ${e.dash ? 'stroke-dasharray="2 3"' : ''}/>${e.arrow ? `<path d="M15 1L21 5L15 9Z" fill="${e.c}"/>` : ''}</svg>${esc(rels[r] || e.word)}</span>`; }).join('');
   const forms = `<span class="k">◌ orbit: one pass goes round the ring, pulses show the flow</span><span class="k"><svg width="22" height="10"><defs><linearGradient id="lgk"><stop offset="0" stop-color="${CSS['c-violet']}"/><stop offset="1" stop-color="${CSS['c-blue']}"/></linearGradient></defs><line x1="1" y1="5" x2="21" y2="5" stroke="url(#lgk)" stroke-width="2"/></svg>a vessel's combo, verb to verb in element colours</span>`;
-  let open = true; try { open = localStorage.getItem('fa.key') !== '0'; } catch (x) {}
+  // the long key starts folded so it does not cover the map; it stays as you leave it
+  let open = false; try { open = localStorage.getItem('fa.key') === '1'; } catch (x) {}
   el.innerHTML = `<b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span>` +
     `<div style="margin-top:4px">${kk}</div><details id="keymore"${open ? ' open' : ''}><summary>Key: shapes, layers, edges</summary><div class="lg">${lay}${halo ? ' · ' + halo : ''}</div><div class="lg">${marks}</div>` +
     (ed ? `<div class="lg">${ed}</div>` : '') + `<div class="lg">${forms}<span class="k">dashed = proposed · +N = links leaving the circle</span></div></details>`;
