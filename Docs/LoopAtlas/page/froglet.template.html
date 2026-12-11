@@ -1558,6 +1558,7 @@ function renderPanel() {
   else if (r.big) h += `<div class="plate scene"><img src="${esc(picURL(r.big))}" alt="${esc(r.n)}"></div>`;
   else if (r.img) h += `<div class="plate"><img src="${esc(picURL(r.img))}" width="128" height="128" alt="${esc(r.n)}"><img src="${esc(picURL(r.img))}" width="60" height="60" alt="" title="At HUD size (60 px)"></div>`;
   h += actionsHTML(p, r);
+  h += decideHTML(p, r);
   h += scenesHTML(p, r);
   h += benchHTML(p);
   if (r.v != null && r.k !== 'loop') h += `<p><code>${esc(r.v)}</code></p>`;
@@ -1824,6 +1825,27 @@ function runPrompt(t) { if (START()) START().run(t); else copyText(t); }
 function skillsFor(path) { for (const k of (WB.data && WB.data.skills) || []) { try { if (new RegExp(k.match).test(path || '')) return k.use.join(' and '); } catch (e) {} } return '/asset-surgery where it edits a Unity file'; }
 function cardCtx(p, r) { return {name: r ? r.n : labelOf(p.vid, p.id), id: p.id, path: r && r.path ? ', ' + r.path : '', skills: skillsFor((r && r.path) || p.id)}; }
 // A form workbench's proposals are staged like a vessel rework: sent > on the atlas (Proposed) > Planned > Enacted
+// A card on the Proposed or Planned layer can be decided right here: Plan it, Enact and start (an editor), or ask for it.
+// The decision is a `decisions` row on the model id (loop, P<n> proposal or item), the same row the classic Board writes.
+function modelTarget(p, r) {
+  const id = String(p.id || '');
+  if (id.startsWith('I:loop/')) return id.slice(7);
+  if (id.startsWith('I:') || id.startsWith('L:')) return id.slice(2);
+  return null;
+}
+function decideHTML(p, r) {
+  if (!r || (r.ly !== 'prop' && r.ly !== 'plan')) return '';
+  const t = modelTarget(p, r); if (!t) return '';
+  const ds = (WB.dec || []).filter(d => d.target === t).sort((a, b) => a.at < b.at ? -1 : 1), last = ds[ds.length - 1];
+  const now = last ? last.step : (r.ly === 'plan' ? 'plan' : 'prop');
+  if (now === 'develop') return `<div class="prop-row" style="border-color:var(--cta)"><b>Enacted</b><span class="muted"> · building now. Watch it in Builds, bottom left.</span></div>`;
+  if (now === 'drop') return `<div class="prop-row"><b>Dropped</b></div>`;
+  const ed = WB.me && WB.me.canEdit, steps = now === 'plan' ? [['develop', 'Enact and start'], ['drop', 'Drop']] : [['plan', 'Plan it'], ['develop', 'Enact and start'], ['drop', 'Drop']];
+  const btns = steps.map(([s, w]) => ed ? `<button class="act${s === 'develop' ? ' cta' : ''}" data-mdec="${s}"${s === 'develop' ? ' style="background:var(--cta);color:var(--bg);border-color:var(--cta);font-weight:700"' : ''}>${w}</button>`
+    : s === 'drop' ? '' : `<button class="act" data-mdec="${s}" data-ask="1">Ask to ${w.replace(' and start', '').toLowerCase()}</button>`).join('');
+  const what = now === 'plan' ? 'Planned. Enact it to build it now.' : 'Proposed. Plan it to commit to it, or enact it to build it now.';
+  return `<div class="prop-row" style="margin:8px 0"><b>Do this?</b><div class="muted">${what}</div><div class="row" style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">${btns}</div></div>`;
+}
 function stageOf(q) {
   const ap = WB.app[q.id]; if (!ap) return {k: 'sent', w: 'Sent: waits for the daily steward'};
   if (!ap.ok) return {k: 'fail', w: 'The steward could not apply it: ' + ap.msg};
@@ -1903,6 +1925,20 @@ async function sendIdea(name, area, note, extra) {
 }
 const VIEW_AREA = {assets: 'art', fleet: 'game', games: 'game', loops: 'game', players: 'game', tools: 'tooling', code: 'tooling', systems: 'tooling', launch: 'launch', data: 'app'};
 function wireActs(el, p, r) {
+  // the yes buttons on a Proposed or Planned card (decideHTML): an editor decides at once, Enact also starts the build live
+  el.querySelectorAll('[data-mdec]').forEach(b => b.onclick = async () => {
+    const t = modelTarget(p, r), step = b.dataset.mdec; if (!t || !WB.db) { toastMsg('Open the atlas signed in to claude.ai to decide this.'); return; }
+    b.disabled = true;
+    try {
+      const ask = b.dataset.ask === '1', row = {step, target: t, name: r.n, note: '', by: (WB.me && WB.me.id) || null, at: new Date().toISOString()};
+      await WB.db.collection(ask ? 'requests' : 'decisions').add(row);
+      if (ask) toastMsg('Asked. An editor of the atlas decides it.');
+      else if (step === 'develop' && START()) START().run(`Atlas item: ${t} (${r.n}). It was just enacted on the Froglet Atlas: put it into the model (loop_atlas.py develop via gather --only ${t}), then build its build order as /loop-atlas section 6 says, live-reporting as the header asks.\n\n${r.d || ''}`, {item: t, title: r.n});
+      else toastMsg(step === 'develop' ? 'Enacted. The prompt is copied: paste it into a Claude session to start now.' : step === 'plan' ? 'Planned. It goes into the model on the next steward run.' : 'Dropped.');
+      if (!ask && step === 'develop' && !START()) copyText(`Atlas item: ${t} (${r.n}) was enacted on the Froglet Atlas. Put it into the model and build its build order as /loop-atlas section 6 says.`);
+    } catch (e) { toastMsg('The atlas database refused it: ' + ((e && e.message) || e)); }
+    b.disabled = false; renderPanel();
+  });
   el.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
     const a = b.dataset.act, ctx = cardCtx(p, r);
     if (a === 'read') { if (r.path) openIn('code', (/\.[a-z0-9]+$/i.test(r.path) ? 'f:' : 'd:') + r.path); else { const d = el.querySelector('details'); if (d) { d.open = true; d.scrollIntoView({block: 'nearest'}); } } }
