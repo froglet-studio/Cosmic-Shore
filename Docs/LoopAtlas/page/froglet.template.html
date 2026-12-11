@@ -227,6 +227,8 @@ table.mx td:first-child{font-weight:700;white-space:nowrap}
 #legend .row{display:flex;justify-content:space-between;color:var(--soft);gap:8px}
 #legend .k{display:inline-flex;align-items:center;gap:5px;margin-right:9px;white-space:nowrap}
 #legend .lg{margin-top:3px;font-size:11px;color:var(--soft)}
+#legend .blurb{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;pointer-events:auto;cursor:pointer}
+#legend .blurb.full{display:block}
 #legend summary{cursor:pointer;pointer-events:auto;font-size:11px;color:var(--soft);margin-top:4px}
 #legend .k i{width:9px;height:9px;border-radius:50%;display:inline-block}
 #status{position:absolute;right:10px;top:10px;font-size:12px;color:var(--soft);background:color-mix(in srgb,var(--deep) 80%,transparent);padding:3px 8px;border-radius:6px;pointer-events:none}
@@ -2792,9 +2794,11 @@ function legend() {
   // the long key starts folded so it does not cover the map; it stays as you leave it
   let open = false; try { open = localStorage.getItem('fa.key') === '1'; } catch (x) {}
   const loopKey = S.view === 'loops' ? `<div class="lg"><span class="k">◆ 1, 2, 3: the steps of one pass, round the rim</span><span class="k">×4: passes per step of the loop around it</span><span class="k"><i style="background:#e8452c;border-radius:1px;transform:rotate(45deg)"></i>open holes</span><span class="k">the card on top: the loop's code, links and holes</span></div>` : '';
-  el.innerHTML = `<b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span>` + loopKey +
+  // the view's blurb shows two lines (tap for the rest) so the key covers as little of the map as it can
+  el.innerHTML = `<div class="blurb" title="${esc(V && V.meta.blurb || '')}"><b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span></div>` + loopKey +
     `<div style="margin-top:4px">${kk}</div><details id="keymore"${open ? ' open' : ''}><summary>Key: shapes, layers, edges</summary><div class="lg">${lay}${halo ? ' · ' + halo : ''}</div><div class="lg">${marks}</div>` +
     (ed ? `<div class="lg">${ed}</div>` : '') + `<div class="lg">${forms}<span class="k">dashed = proposed · +N = links leaving the circle</span></div></details>`;
+  const bl = el.querySelector('.blurb'); if (bl) bl.onclick = () => bl.classList.toggle('full');
   const km = $('#keymore'); if (km) km.ontoggle = () => { try { localStorage.setItem('fa.key', km.open ? '1' : '0'); } catch (x) {} };
 }
 // the measure key's numbers: the range among the rings on screen (the anchor's children)
