@@ -262,6 +262,9 @@ after round 5, 63% and 68%, twelve named by both, three missed by both (samara, 
 the anglerfish and the hammerhead and both judges of a fourth test named both. Left missed: the Samara ("moth or
 butterfly"; a true double maple key IS two wings). The two plan changes that worked are in `/fauna-maker`, "Lessons
 from the ladder": the whole icon in ONE plane, and one closed body with the mouth cut into it.
+A last try on the Samara (stem, two pods, slim keys in a narrow V) and the Tardigrade (four fat rolls, stubby legs)
+left both verdicts where they were in a fifth test ("moth"; "woodlouse") and was dropped: the next try at either
+needs a different idea, not more of the same proportions. The same test named the Anglerfish and the Hammerhead again.
 A rung's leader is the body readers name; the game's own and curated bodies keep a rung only by the owner's word.
 
 **The sparse checkout.** `recreate.py --check`, `lab_export.py --check` and `unity_port.py --dry` read prefabs and

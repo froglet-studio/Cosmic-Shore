@@ -301,6 +301,12 @@ Anglerfish was "moth / butterfly / bat" to both and the Hammerhead "flying fish"
   Ark vessel; Hammerhead 0.388 to 0.330, nearest the Narwhal, which is now 0.330 too).
 - **Left as it is:** the Samara, "moth or butterfly" to all four judges of tests 3 and 4. A true double maple key is
   two wings on two seeds; it is an alternate on rung 12 (the Seahorse leads), so it was not reworked again.
+- **Blind test 5 (15:30 UTC, twelve pictures, two fresh judges): the last try, and it did not move.** The Samara
+  was redrawn as a stem, two touching pods and two slim keys in a narrow V, and the Tardigrade as four fat rolls
+  with shorter, thicker legs. Both judges still said "moth" or "butterfly" for the Samara and "woodlouse / isopod"
+  for the Tardigrade, so both reworks were dropped and the bodies stand as they were (the tries are described in
+  `/fauna-ladder`; nothing of them is in the tree). The same test showed the round 6 bodies again to two new
+  judges: "anglerfish" and "hammerhead shark" from both. Over tests 4 and 5 that is four judges of four for each.
 - Where that leaves the 19 new bodies: test 3 named 12 outright by both judges, and round 6 adds the Anglerfish and
   the Hammerhead by test 4. Test 4 also shows the noise in one judge: of the unchanged bodies it showed again, the
   Mola (named by both in test 3) was "sea turtle" to one judge and the Narwhal was "whale with a drill-like snout"
