@@ -24,7 +24,7 @@ So the confirmation has to be **asked for**, not inferred, and the commit has to
 
 **§0.05 of `/ship` (the verify rule) applies to any C# in the commit.** Nothing else in this
 skill needs a compiler — every check below is a git, `.meta` and GUID question — so do not
-run `/verify-unity` (not required until that skill merges), do not stand up a syntax-only
+run `bash Tools/Build/verify_unity.sh` (not required by the verify rule), do not stand up a syntax-only
 compiler, do not gate the commit on CI being green, and do not wait on checks after
 the push. The one compile in this document belongs to `FrogletToolShipPanel`, which runs in
 the HUMAN's editor, not here. This gate is why the setting is safe: it is exactly the check

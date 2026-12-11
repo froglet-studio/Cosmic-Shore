@@ -31164,3 +31164,7 @@ Branch `claude/atlas-seat-invites`. `CrewSeats` authored for the three two-seat 
 regenerated with an Invite pill under each seat face. Not run in Unity: refcompile and `author_menu_configure.py --check / --self-test` only.
 - [ ] Arcade > a Wrasse, Goby or Honeyguide card > configure (your pedestal on that hull): the crew stage shows the hull with a face on the cockpit (Grouper / Goby / Honeyguide, you) and one on the second seat (Wrasse on the tail, Pistol under the fins, Ratel on the hex); the faces sit on the hull art, not off it.
 - [ ] The second seat's face shows a small "Invite" pill; its row reads "Sit here" (your own hull). Press the pill: the card closes and focus lands in the party panel's ONLINE list (invite a friend there). With a friend seated there, the pill is gone and the row shows their name.
+## Maelstrom hub: "Waiting on: <names>" (round.party hole, 2026-12-11)
+
+Branch `claude/atlas-maelstrom-ready`. Code only (MaelstromSceneView.hubWaitingOn fills the existing caption); no scene edit.
+- [ ] Maelstrom with 2+ pilots (MPPM virtual player is fine), finish a round. On the hub, one pilot presses READY: both screens' caption under READY reads "Waiting on: <the other pilot>". It returns to "The round starts as soon as every pilot is ready. No timer." if that pilot un-readies, and the round launches at once when the last pilot readies (no timer). Solo: the caption never changes.

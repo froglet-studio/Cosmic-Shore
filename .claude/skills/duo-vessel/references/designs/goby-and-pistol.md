@@ -484,7 +484,11 @@ See `../ANCHORS.md`. In short:
 - **Primer, hot, flares, speed gauge, proximity speed, shared cooldowns, the shared meter, the
   warped render:** none exist. See ANCHORS.md §3.
 
-### 10.1 The Unity clone (2026-10-15)
+### 10.1 The Unity clone (2026-10-15; superseded)
+
+> The record of the first clone. The unrolled-world classes this section names (`PistolRibbon`, `PistolWarp`,
+> `PistolWorldMesh`, `PistolTrueDraw`, `GobyMath`, `PistolTargets`, `PistolWorld.shader` and their golden tests) were
+> deleted when the kit moved onto the flat frame (2026-10-22, ebbb963d9): the header is the kit as it is now.
 
 The lab's arithmetic is in the game, line for line, held to the lab's own numbers:
 
