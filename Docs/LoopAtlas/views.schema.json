@@ -300,6 +300,16 @@
           "type": "object",
           "description": "a depiction's resolved pictures (VIEWS.md 5.10)"
         },
+        "rn": {
+          "type": "object",
+          "description": "a short reason or amount per relation item, parallel to r (VIEWS.md 3)",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
         "loop": {
           "type": "object",
           "description": "Loops view: steps (ph, pd), at, core, reps, tier, term, dv; on the root, tiers and drivers"

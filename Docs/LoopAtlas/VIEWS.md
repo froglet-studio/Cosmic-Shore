@@ -123,6 +123,7 @@ except `k` and `n`. Short keys keep big views small; generators write them throu
 | `vs` | {source: path \| [path] \| [element]} | a depiction's resolved pictures (§5.10), written by the build from `model/depictions.yaml`, never by a generator; `el` = the element that tints its petals |
 | `tx` | string | a material's texture as a small PNG (`previews/<slug>-tex.png`), shown beside its preview |
 | `form` | string | how its children are laid out (§5.1): `pack` (default), `orbit`, `web`, `tree`, `ladder` (rows by `quiz.row`, the bottom row first, never split into groups: the Onboarding view) |
+| `rn` | {rel: [string]} | one short note per item of `r[rel]`, in the same order: why a doc is about it (`l` linked by hand, `t:<term>` names it in the title, `h:<term>` in a heading, `c:<term>` governs its code, `m:<term>:<n>` mentions it n times) or an amount (`12 h`). Written by the build's shared passes (§4.1), never by a generator; the card shows it beside the item
 | `quiz` | object | Onboarding view only: a concept's description parts (`does`, `use`), examples (`ex`), question generators (`gen`) and `row`; on the view's root, the `tables` the generators draw from (`Docs/Onboarding/README.md`) |
 | `loop` | object | Loops view only: the classic loop map's shape. `ph` the steps of one pass (names; `pd` their notes), `at` the step of its parent it happens in, `core` the loop its parent is built round, `reps` passes per step of the parent, `tier` + `term`, `dv` its drivers; on the view's root, `tiers` and `drivers` for the clock strip and panes. The page draws a record with `ph` as a ring with its steps on the rim (§5) |
 
@@ -154,6 +155,26 @@ view when that view knows the reverse name (`views.schema.json` `$defs.reverse`)
 | `cites` | `citedBy` | a dated source, in any medium, that a law or finding rests on |
 | `breaks` | `brokenBy` | the law a finding departs from |
 | `near` | (none) | closest across sources: written by the build (Adamic-Adar over every relation, hubs skipped), at most 3 cards in other views |
+| `read` | `shapes` | "Read about it": the doc sections and docs about a record, best first, at most 8 (two per doc), each with its reason in `rn` (§4.1). On a doc or section, `shapes` ("This doc shapes"): what it names in its title or headings, the code it governs, and what links to it by hand, game parts first |
+| `builtGames` `builtVessels` `builtOther` | `builtBy` | on a person: the games (`G:`), vessels and abilities (`V:` `A:`) and loops, systems, lore, skills, tools and experiments they changed, by attended + agent hours, with the hours in `rn`; on the thing: "Who worked on it" (§4.1) |
+
+### 4.1 Passes over every view
+
+After every view is built and linked, the build runs passes that read all views at once, so every view gains them
+without a line in its generator:
+
+- `depict.apply` (§5.10) and `near` (above).
+- **Read about it** (`Tools/Build/froglet_atlas/readabout.py`): every record (not buckets, the Docs and Time views'
+  own records, commits, days, PRs) gets `read`: the Docs view's sections (`s:`) and docs (`f:`) that name its id, name,
+  `x` twins, code-name tags, code files, types and folders (`code`, `path`) or asset paths. A title outranks a heading;
+  passing mentions count only for words in at most 2% of sections (a code name such as `AudioSystem` counts from one
+  mention); hand links (`docs`, `about`, `cites`, a `path` to a `.md`) come first. Docs get `shapes`, the reverse
+  without passing mentions. Only ids go in `r`; the Docs view holds the text.
+- **Worked on** (`Tools/Build/froglet_atlas/workedon.py`): the People view's `effort-hours` lens (hours per file, split
+  by person) mapped to things: a file a record names; a file whose path names a game mode (`MinigamePerchRun.unity`)
+  or a vessel (`SquirrelBoost.cs`); a file in a vessel's `kit:`; else a folder a record names. Writes `builtGames`,
+  `builtVessels`, `builtOther` on each person and `builtBy` on each thing. Needs the history (a full clone or
+  `history-out/`); a shallow clone builds none.
 
 ## 5. How the page puts it together
 
@@ -199,7 +220,9 @@ Every view is drawn in one grammar, and the page's key is generated from the vie
   names share; else runs of dates. When nothing groups them they become an
   **index** (form `index`): every one in one grid, its name written under it, biggest first or by name. Never letter
   ranges, never a chain of "the other N" circles. A generator that knows a better grouping (a subject, a game, a
-  vessel) makes its own groups (`bucket:` ids) and the page keeps them.
+  vessel) makes its own groups (`bucket:` ids) and the page keeps them. While a circle's things are too small to read,
+  a line under its name names its biggest ones; its card's **Inside** lists its groups as bars (tap one to fly there)
+  and how its things split by kind, status and layer.
 - **Form** (a record's `form`, or its kind's `form`, else by kind): `orbit` puts the children that are steps (loops,
   places, verbs, abilities) on a ring with the flow drawn round it, and packs the rest in the middle. Loops, hubs,
   places and vessels are orbits by default. A vessel's orbit draws each combo (its `Chain` fact, `Element: step → ...`)
@@ -495,7 +518,7 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Decisions | `decisions` | LOCKED rules and dated decisions by person and area; the atlas ledger | `decisions.py` | built |
 | Launch | `launch` | Stages, gates, platforms, blockers | `launch.py` | built |
 | Players | `players` | Personas > their journeys through the loops (now vs proposed), the economy sim | `players.py` | built |
-| Tools | `tools` | Skills, build tools, CI workflows, artifacts the studio runs on | `tools.py` | built |
+| Tools | `tools` | Most used (the top ten skills and build tools by PRs naming them) and Skills by how often they are used (one box per rhythm: used every day, every week, this month, in the last 3 months, no use recorded) first; then one group per subject (`subjects.py`) > its skills (busiest first; uses in 30 and 90 days, last use, who asked, when created on each card), build tools, CI workflows, artifacts; lenses: uses (PRs, 90 days, the default size; 30 days), last used, lines | `tools.py` + `views-in/skills/` (`fetch_skill_usage.py`) | built |
 | Risks | `risks` | Open problems: verification gaps, trunk incidents, drift, holes, proposals waiting | `risks.py` | built |
 | People | `people` | Contributors > where their hours went (kinds, lanes, loops, folders), year by year, PRs, reviews given | `people.py` (from `history_atlas.py`, `HISTORY.md`) | built |
 | Time | `time` | Years > months > weeks > days > commits; effort by kind, lane, loop and area through the years | `time.py` (from `history_atlas.py`, `HISTORY.md`) | built |
