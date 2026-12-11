@@ -31157,6 +31157,10 @@ in Unity: refcompile, `author_shrike_assets.py --check` and the icon kit's drift
 - [ ] Zoom (LT) in each mode: lance mode shows the Charge gem window, paint mode the Space kite with the lock-cone ring, sling mode the Time diamond.
 - [ ] Charge to level 10 (Fleet Codex/dev cheats): the beam is visibly wider; Charge 5 unlocks Void Pierce (the lance breaks super-shielded mass; the card's pierce part shows). Space to level 10: the lock-cone ring is wider; Space 5 unlocks Salvo (missiles twice as often; the second volley part shows while painting).
 - [ ] Tap the first and third cards on a phone: they select the lance and paint modes.
+## The Mentor's petal tip (Loop Atlas sys.petals hole 0, 2026-12-11)
+
+Branch `claude/atlas-petal-tip`. `MentorPetalTip` posts toast situation 500 (authored in `GameToastConfig_Shared`) the first time this machine's pilot has a petal ejected as a crystal; once per account (Mentor seen tips). Not run in Unity: refcompile only.
+- [ ] FrogletTools > FTUE > Reset Microgame Lessons (testing), then a Charge game: get hit so a petal crystal leaves you (it needs a petal above level 0 first). The toast feed shows the lime line "That crystal is your petal - your flower just lost it. Take it back..." once; further hits, and the next match, never show it again. `MentorPetalTipTests` pass.
 ## Maelstrom hub: "Waiting on: <names>" (round.party hole, 2026-12-11)
 
 Branch `claude/atlas-maelstrom-ready`. Code only (MaelstromSceneView.hubWaitingOn fills the existing caption); no scene edit.
