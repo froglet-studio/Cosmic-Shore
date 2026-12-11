@@ -31182,3 +31182,9 @@ Branch `claude/atlas-petal-tip`. `MentorPetalTip` posts toast situation 500 (aut
 
 Branch `claude/atlas-maelstrom-ready`. Code only (MaelstromSceneView.hubWaitingOn fills the existing caption); no scene edit.
 - [ ] Maelstrom with 2+ pilots (MPPM virtual player is fine), finish a round. On the hub, one pilot presses READY: both screens' caption under READY reads "Waiting on: <the other pilot>". It returns to "The round starts as soon as every pilot is ready. No timer." if that pilot un-readies, and the round launches at once when the last pilot readies (no timer). Solo: the caption never changes.
+
+## Voyages: the port board keeps one job within reach (Loop Atlas voy.port hole 1, 2026-12-11)
+
+Branch `claude/atlas-port-easy-job`. Rules only (`VoyageRules.Board`); the headless voyage harness passes, not run in Unity.
+- [ ] Fresh profile (or delete the voyage save) > Voyages > the port board: at least one job card shows difficulty 2.
+- [ ] Sail a job at difficulty N (pick N on the voyage page) and succeed; back on the board, at least one job shows N or less. Fail one at a higher pick: the bar stays at N.
