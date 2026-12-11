@@ -306,7 +306,7 @@ function frame() {
 }
 
 /* ---------- drawing */
-function motionLine(i) { const B = (GD.extra || { bodies: {} }).bodies[M[i].name]; if (!B) return ''; const mo = B.motion; return ` Motion: ${MOTION_NAME[mo.kind] || mo.kind}${mo.source ? ' (' + mo.source + ')' : ''}.`; }
+function motionLine(i) { const B = (GD.extra || { bodies: {} }).bodies[M[i].name]; if (!B) return ''; const mo = B.motion; return ` Motion: ${mo.beats ? 'its wing beats, each limb on its parent, as its spec plays them' : MOTION_NAME[mo.kind] || mo.kind}${mo.source ? ' (' + mo.source + ')' : ''}.`; }
 function draw() {
   if (life.phase === 'decay' && performance.now() - life.t0 > life.dur) { /* stays in the field until asked to grow */ }
   const x = current(); meshOf(x, pos); MOVE.rebase(); FURN.update(); geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); geo.computeBoundingSphere();
@@ -331,7 +331,7 @@ function draw() {
 
 /* ---------- controls */
 function opts(sel, val) {
-  const fams = [...new Set(M.map((m) => m.family))];
+  const rank = (f) => (f.startsWith('Top') ? 0 : f.startsWith('Shelved') ? 2 : 1), fams = [...new Set(M.map((m) => m.family))].sort((a, b) => rank(a) - rank(b));
   sel.innerHTML = fams.map((f) => `<optgroup label="${f}">` + M.map((m, i) => (m.family === f ? `<option value="${i}">${m.name}</option>` : '')).join('') + '</optgroup>').join('');
   sel.value = String(val);
 }
