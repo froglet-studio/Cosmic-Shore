@@ -3148,6 +3148,7 @@ async function descend(root, chain) {
   return p;
 }
 function rootPlace(vid) { const V = A.views[vid]; return mkPlace(null, {kind: 'node', id: V.man.root, vid, w: 1}); }
+let histPush = false;  // after the boot, moving from one view to another adds a history entry, so Back returns to it (a #view/id or #go/ link is replaced, never pushed past)
 async function showView(vid, focusIds) {
   if (!A.views[vid]) vid = A.order[0].id;
   S.view = vid; markTab(); fillLens();
@@ -3157,7 +3158,7 @@ async function showView(vid, focusIds) {
   const root = rootPlace(vid);
   S.anchor = root; S.ax = S.W / 2; S.ay = fitY(); S.ar = fitR(); S.sel = root;
   $('#status').textContent = viewName(vid) + ' · ' + (A.views[vid].meta.count || '') + ' things';
-  try { if (location.hash.slice(1) !== vid) history.replaceState(null, '', '#' + vid); } catch (e) {}
+  try { const was = location.hash.slice(1); if (was !== vid) { if (histPush && A.views[was]) history.pushState(null, '', '#' + vid); else history.replaceState(null, '', '#' + vid); } } catch (e) {}
   try { localStorage.setItem('fa.view', vid); } catch (e) {}
   renderPanel(); legend(); dirty = true;
   for (const id of focusIds || []) {
@@ -4347,6 +4348,7 @@ window.__fa.tour = {start: tourStart, end: tourEnd, help: tourHelp, state: () =>
   else if (h0.startsWith('go/')) goId(h0.slice(3));
   else if (!h0 || h0 === 'foryou') await landForYou(start).catch(() => {});  // a reload keeps #foryou: land on your card again
   tourBoot(!!deep || h0.startsWith('go/'));
+  histPush = true;
 })();
 // For you (views/foryou: foryou.py): with no link naming a view, open on the signed-in person's card, or the name
 // picked here last time. A guest, or someone the roster does not name, stays where they were.
