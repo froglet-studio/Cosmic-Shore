@@ -181,6 +181,7 @@ namespace CosmicShore.Gameplay
             var prism = assembler.Prism as HealthPrism;
             if (!prism || !prism.TryGetComponent(out PrismStateManager stateManager)) return;
 
+            stateManager.AmbientDropsFold = Config.FoldDrops;
             var edge = assembler.Edge;
             var fresh = new Strut
             {

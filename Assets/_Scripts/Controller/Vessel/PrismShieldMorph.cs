@@ -37,14 +37,33 @@ namespace CosmicShore.Gameplay
         /// already put the entity on the SETTLED shield mesh (SetRenderMeshOverride) and
         /// committed every piece of gameplay state — the morph animates photons only.
         /// </summary>
+        /// <param name="reasonPrefix">Names the caller in the one diagnostic this can raise
+        /// ("shieldEngage"). The object's name is added only if that diagnostic fires, so an
+        /// engage that works builds no string.</param>
         public static void StampBloom(Prism prism, MeshRenderer renderer, Object context,
-            float duration, string reasonKey)
+            float duration, string reasonPrefix)
         {
-            Stamp(prism, renderer, context, duration, BloomDirection, 0f, reasonKey);
+            Stamp(prism, renderer, context, duration, BloomDirection, 0f, reasonPrefix);
+        }
+
+        /// <summary>
+        /// Stamps a FOLD on the prism's companion entity: the shield morph run backwards with
+        /// no fly-out, so each face closes to its centroid and the stamp then HOLDS it closed.
+        /// Only meaningful on a <see cref="PrismFoldMesh"/>, where the same stamp opens the
+        /// prism's own box (the caller puts the entity on that mesh). Entity path only, with
+        /// no diagnostic: false means "not here", and the caller falls back to the debris
+        /// drop. A renderer's property-block stamp clears itself at t = 1, which on a fold
+        /// mesh would put the shield back up, so the block path is never used.
+        /// </summary>
+        public static bool StampFold(Prism prism, float duration)
+        {
+            if (prism == null || duration <= 0f) return false;
+            return PrismRenderService.StampShieldMorph(in prism.RenderHandle, PrismClock.Now, duration,
+                PrismRenderService.ShieldMorphShatter, 0f);
         }
 
         static void Stamp(Prism prism, MeshRenderer renderer, Object context,
-            float duration, float direction, float offset, string reasonKey)
+            float duration, float direction, float offset, string reasonPrefix)
         {
             if (duration <= 0f) return;
             float now = PrismClock.Now;
@@ -83,7 +102,8 @@ namespace CosmicShore.Gameplay
                     renderer, now, duration, direction, offset);
 
             if (!stamped)
-                PrismClockDiagnostics.WarnNoRenderEntity(reasonKey, context,
+                PrismClockDiagnostics.WarnNoRenderEntity(
+                    context != null ? $"{reasonPrefix}:{context.name}" : reasonPrefix, context,
                     prism.DescribeRenderEntityState());
             else if (renderer != null && renderer.sharedMaterial != null &&
                      !renderer.sharedMaterial.HasProperty(DurationId))

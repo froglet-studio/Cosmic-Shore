@@ -320,7 +320,9 @@ namespace CosmicShore.Gameplay
         /// <item>No ShieldActivate / ShieldDeactivate SFX. Both are non-spatial one-shots, so a
         /// colony arming a strut a second on the far side of the cell would tick in the pilot's
         /// ear for ever with nothing on screen to explain it.</item>
-        /// <item>The drop sheds along the debris band's authored FLOOR in a direction drawn from
+        /// <item>The drop FOLDS: the shield closes back into the prism where it stands, with no
+        /// debris (<see cref="AmbientDropsFold"/>). Where it cannot fold, or with that off, the
+        /// drop sheds along the debris band's authored FLOOR in a direction drawn from
         /// a private sequence, never <c>UnityEngine.Random</c>: this runs on a clock no gameplay
         /// event owns, and drawing from the shared sequence there would move every roll that
         /// follows it by a frame-rate-dependent amount.</item>
@@ -345,6 +347,13 @@ namespace CosmicShore.Gameplay
                 _ambientTransition = false;
             }
         }
+
+        /// <summary>
+        /// Whether an ambient drop FOLDS the shield back into the prism in place
+        /// (<c>PrismOctahedronShield</c>'s quiet drop: one stamp, no debris entity) where the
+        /// device can. On by default; false sheds debris as every other drop does.
+        /// </summary>
+        public bool AmbientDropsFold { get; set; } = true;
 
         static uint s_ambientShedState = 0x9E3779B9u;
 
@@ -408,7 +417,9 @@ namespace CosmicShore.Gameplay
             bool birth = IsBirthTransition;
             GetShedColors(PrismKind.Shielded, out var octBright, out var octDark);
             GetShedColors(PrismKind.Plain, out var stellaBright, out var stellaDark);
-            if (octahedronShield != null) octahedronShield.Disengage(birth, breakVelocity, debrisSpeedLimit, octBright, octDark);
+            if (octahedronShield != null)
+                octahedronShield.Disengage(birth, breakVelocity, debrisSpeedLimit, octBright, octDark,
+                    quiet: _ambientTransition && AmbientDropsFold);
             if (stellatedShield != null) stellatedShield.Disengage(birth, breakVelocity, debrisSpeedLimit, stellaBright, stellaDark);
 
             SyncAOERegistryShieldState();

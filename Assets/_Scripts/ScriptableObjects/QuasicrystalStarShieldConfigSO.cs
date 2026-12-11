@@ -86,6 +86,11 @@ namespace CosmicShore.ScriptableObjects
         [Min(0.1f)]
         [SerializeField] float maxChangesPerSecond = 12f;
 
+        [Tooltip("A dropped star shield folds back into its strut where it stands: one stamp on the strut's own " +
+                 "render entity, and no debris entity. Off, each drop sheds debris as a broken shield does. " +
+                 "Read when a strut is laid.")]
+        [SerializeField] bool foldDrops = true;
+
         [Tooltip("The furthest the field may advance per sweep, as a share of the loop. It bounds how many " +
                  "struts one sweep can change, which is what makes the budget self-limiting: a larger " +
                  "population or a tighter budget slows the loop instead of smearing the pattern.")]
@@ -103,6 +108,7 @@ namespace CosmicShore.ScriptableObjects
         public float DropAt => Mathf.Clamp(dropAt, 0.005f, ArmAt);
         public int StrutsPerFrame => Mathf.Max(1, strutsPerFrame);
         public float MaxChangesPerSecond => Mathf.Max(0.1f, maxChangesPerSecond);
+        public bool FoldDrops => foldDrops;
         public float MaxLoopSharePerSweep => Mathf.Clamp(maxLoopSharePerSweep, 0.00005f, 0.01f);
     }
 }
