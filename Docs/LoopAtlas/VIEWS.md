@@ -14,7 +14,9 @@ open risks), so "who did what" and "how much time went where" can be asked of lo
 
 This file is the **contract** every view generator keeps, including the ones other sessions write (contributors and
 time from git; Notion and instrumentation). `views.schema.json` beside it is the machine form; `froglet_atlas
-check` enforces it.
+check` enforces it. The words used here (view, node, container, card, relation box, group, lens, layer, workbench)
+are defined in `GLOSSARY.md`; the step-by-step guide for adding a view, lens, workbench or activity source is
+`CONTRIBUTING.md`.
 
 ## 1. The pieces
 
@@ -62,9 +64,23 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `ev:` | an analytics event name | `ev:combo_completed` | instrumentation thread (the loops' `measure.event` too) |
 | `metric:` | a measured KPI or dashboard number | `metric:d1_retention` | instrumentation thread |
 | `notion:` | a Notion page or database row (`notion:<uuid without dashes>`) | `notion:1f2e…` | Notion thread |
+| `drive:` | a Google Drive shared drive, folder or file (`drive:<Drive id>`; `drive:mydrive` and `drive:shared` for Garrett's My Drive and shared-with-him files) | `drive:0ABGbt4CZxSY3Uk9PVA` | drive view (`views-in/drive/`) |
+| `case:` | a cross-platform case study (`case:<file stem>`) and its events (`case:<study>/<nn>`) | `case:manta-remake` | case studies view |
+| `figma:` | a Figma design file or FigJam board by its file key; `figma:<key>/<page id>` for a page | `figma:fjZtY2LkKpbVEku4H4dyum` | Figma thread |
 | `day:` `week:` `month:` | a span of time (`week:2026-W48`, ISO dates) | `month:2026-11` | time view (time thread) |
 | `commit:` `pr:` | a commit (short sha) or a pull request number | `pr:2272` | people / time views |
-| `bucket:` | a box the page or a generator made to keep a ring readable; never cross-linked | `bucket:fleet/Time` | any view, local |
+| `lore:` | a lore entry in `Docs/Lore/*.yaml` (`lore:<id>`), a domain (`lore:domain/<Ruby|Gold|Jade>`), a pilot's story (`lore:pilot/<CALLSIGN>`, `x` = its `pilot:`) | `lore:hypersea`, `lore:pilot/ENSIGN` | lore view (`lore.py`) |
+| `I:` | an idea: an item of `model/items.yaml` (`I:<item id>`), a proposal (`I:P<n>`), a loop's proposed change or a new loop (`I:loop/<loop id>`) | `I:kit-drift`, `I:P6` | ideas view |
+| `job:` `exp:` | an experiment: a Froglet Compute job (`Docs/Compute/jobs/<id>.json`), a sim, sweep, harness or lab rig in `Tools/Build` (by file or folder name) | `job:drive-rhino-regatta`, `exp:loop_timescale_sim` | ideas view |
+| `qa:` `playtest:` `build:` `test:` `ci:` `scene:` | a QA backlog item (`qa:QA-…`), a submitted test session (`playtest:<results file>`), the build it ran on (`build:<sha>`), an edit-mode suite (`test:<Suite>`), a workflow's last run (`ci:<file>`, `x` = its `wf:`), an Amoebius test scene (`scene:<Mode>/I<n>`, one card at one intensity) | `qa:QA-EDITMODE-TESTS`, `test:RearViewLawTests`, `scene:SkimRace/I2` | tests view |
+| `metric:atlas/` | one of the atlas's own measures (Studio view) | `metric:atlas/prs-naming` | studio view |
+| `asset:` | a Unity asset by repo path: material, shader, model, prefab (`x` names its `f:` file) | `asset:Assets/_Models/ShieldShader_Mat.mat` | assets view |
+| `kit:` | everything one vessel is made of, in the assets view (`x` = its `V:`) | `kit:Squirrel` | assets view |
+| `bucket:` | a group: a container the page or a generator made to keep a crowded container readable; never cross-linked | `bucket:fleet/Time` | any view, local |
+| `learn:` | a concept or fact of the Onboarding tree (`Docs/Onboarding/concepts.yaml` id) | `learn:petals`, `learn:fact-pvp` | onboarding view |
+| `pm:` `jog:` `call:` | a task of the team's project management (`pm:JOG-<Notion ID>` imported, `pm:T-<id>` added on the Tasks page), a jog (sprint), a team call whose notes were triaged (`call:<date>`) | `pm:JOG-1415`, `call:2026-12-02` | tasks view (`views-in/tasks/`, `TASKS.md`) |
+| `term:` | a word of the atlas's glossary (`glossary.yaml`) or of the loop ladder (`term:tiers/<n>`, `term:drivers/<id>`) | `term:workbench` | terms view |
+| `law:` `finding:` `canon:` | a law of the canon (`Docs/Canon/laws.yaml`), a finding (where the game departs from one), and the Canon view's own records (`canon:check/<id>`, `canon:grammar/<Vessel>/<Element>`, `canon:faction/<type>`) | `law:element-grammar`, `finding:two-arks` | canon view |
 
 A generator that needs a new kind of thing adds a prefix here in the same PR. A view may hold ids it does not own
 (the fleet view places `f:` files under a vessel); it then writes only `p`/`c` for them, never their card, and the page
@@ -97,6 +113,11 @@ except `k` and `n`. Short keys keep big views small; generators write them throu
 | `im` | [int] | picture indexes into the Code Atlas thumbnail sheets |
 | `src` | string | where the record's facts came from (a repo path with `#section`, or `snapshot:<file>`) |
 | `body` | string | long text (a decision's words, a doc section, a Notion page's opening); shown as the "Read" leaf |
+| `img` | string | a picture of the thing itself, beside the page (`icons/<path under Assets/>`, or `previews/<slug>.png` from `Tools/Build/asset_previews.py`; the build copies it): drawn in the node and on the card |
+| `mesh` | string | a model's 3D mesh beside the page (`meshes/<slug>.json`: `{b: [lo, hi], v: [x, y, z quantised 0..1023, ...], t: [i, j, k, ...]}`, at most ~6,000 triangles): the card shows it in a viewer you turn, zoom and see as wireframe |
+| `tx` | string | a material's texture as a small PNG (`previews/<slug>-tex.png`), shown beside its preview |
+| `form` | string | how its children are laid out (§5.1): `pack` (default), `orbit`, `web`, `tree`, `ladder` (rows by `quiz.row`, the bottom row first, never split into groups: the Onboarding view) |
+| `quiz` | object | Onboarding view only: a concept's description parts (`does`, `use`), examples (`ex`), question generators (`gen`) and `row`; on the view's root, the `tables` the generators draw from (`Docs/Onboarding/README.md`) |
 
 ## 4. Relations
 
@@ -117,7 +138,14 @@ view when that view knows the reverse name (`views.schema.json` `$defs.reverse`)
 | `decides` | `decidedBy` | a rule or decision that settles it |
 | `risks` | `riskTo` | an open problem it carries |
 | `when` | `during` | the time spans it happened in |
+| `needs` | `neededBy` | a prerequisite: what must be understood first (Onboarding view; drawn as an arrow down to it) |
+| `worksOn` | `work` | a task of the team's project management and the vessels, modes and loops it is about (tasks view; on a vessel's card: its open and finished tasks) |
 | `same` | `same` | weaker than `x`: closely matching things in another source (a Notion page about a loop) |
+| `governs` | `governedBy` | a law of the canon that applies to it (the card shows it under "Canon") |
+| `abstracts` | `abstractedBy` | the ledger rules a law generalises |
+| `cites` | `citedBy` | a dated source, in any medium, that a law or finding rests on |
+| `breaks` | `brokenBy` | the law a finding departs from |
+| `near` | (none) | closest across sources: written by the build (Adamic-Adar over every relation, hubs skipped), at most 3 cards in other views |
 
 ## 5. How the page puts it together
 
@@ -131,8 +159,166 @@ view when that view knows the reverse name (`views.schema.json` `$defs.reverse`)
   node has none of its own), and optionally sizes circles by it. A lens keyed by `f:`/`d:` paths also reaches every
   node with a `path` or a `code` relation, so an effort lens made from git reaches loops, vessels and docs.
 - **Layers**: Current / Planned / Proposed filters dim records whose `ly` is not on the chosen layer.
-- **Time**: records with `t` can be filtered to a date window (the time slider) and laid out on a time axis.
+- **Time**: the When slider fades every record whose `t` starts after the chosen day (§5.7).
 - **Find**: one box over every loaded view's names, tags and ids.
+
+### 5.1 The visual key (shape, fill, halo, edges, form)
+
+Every view is drawn in one grammar, and the page's key is generated from the view's `kinds`, `status` and `rels`:
+
+- **Shape = kind.** A kind's `shape` in `kinds` wins; otherwise its name picks one: `circle` a thing, `hex` an asset
+  (prefab, material, model, shader, scene), `page` (folded corner) writing, lore or a doc, `diamond` a decision or rule,
+  `spark` an idea or proposal, `test` (square with a check) a test, `tool` (rounded square) a tool, skill or
+  workbench, `pill` a person, `risk` (red triangle) a risk, `question` (hollow, dashed, "?") an open question or hole.
+- **Fill = layer** (`ly`): solid is Current, tinted with a firm rim is Planned, dashed outline with no fill is Proposed.
+- **Halo = status** (`st`), coloured by the view's `status` table.
+- **Risks** in a record's `risks` relation are pinned to its rim as a red triangle with a count; they take no slot.
+- **Edges** are drawn only between siblings you can see: `feeds` cyan with an arrow, `combos`/`flies` a gradient of
+  the two element colours, `uses`/`refs` thin grey dotted, `decides` gold, `measures` jade dotted, `riskTo` red,
+  `train`/`cross` cyan/violet. An edge touching a Proposed record is dashed. Links that leave the circle end in a rim
+  stub with a count.
+- **Form** (a record's `form`, or its kind's `form`, else by kind): `orbit` puts the children that are steps (loops,
+  places, verbs, abilities) on a ring with the flow drawn round it, and packs the rest in the middle. Loops, hubs,
+  places and vessels are orbits by default. A vessel's orbit draws each combo (its `Chain` fact, `Element: step → ...`)
+  as edges from verb to verb in the element colours; selecting the combo lights its chain.
+
+### 5.2 Workbenches and the card's action bar
+
+Every card has an action bar (Read, Edit, Propose, Test, Ask, Measure) and the workbenches that match it, both from
+`model/workbenches.yaml` (written to `views/workbenches.json` by the build, checked by `froglet_atlas check`). A
+workbench either opens a page (the vessel and game workbenches in `vessels.html`) or is a form on the card that writes
+one `requests` row with step `idea` and an `items.yaml` area, which the daily steward turns into a Proposed item. Each
+form also copies a prompt, so the work can start in a Claude session at once. The form's proposals are listed on the card it was sent from (`on`) and are staged like a vessel rework: sent,
+Proposed on the atlas once the steward applied it, then Planned and Enacted by an editor (decisions rows on the item
+id; anyone can ask). Enact copies the prompt, which names the skills for that kind of asset from the file's `skills`
+table (/asset-surgery for any Unity file, /ability-icon for icons, /vessel-model for models, ...). Add a workbench by
+adding an entry.
+
+The vessel workbench shows the icon the HUD and the Hangar show for each element (`Tools/Build/hud_icons.py` reads the
+HUD prefab's ability row) and the Hangar's and the Fleet Codex's name beside its own, and lists every disagreement
+(a different name, no Codex entry, a LOCKED slot, a borrowed or non-icon sprite, placeholder art).
+
+### 5.3 Seeing the asset itself
+
+Detail rises as you zoom in (Garrett, 2026-12-09: "once a single model is opened it should no longer be a low poly
+representation"). A model's circle shows a still; its card opens a WebGL viewer that shows the thinned mesh at once,
+then loads every triangle. The viewer draws the model with its materials (as imported, from the FBX's material remap,
+or as each prefab that shows it gives them) and any slot can try any material; Clay and Wireframe modes, drag to turn,
+wheel or pinch to zoom, double-click or Reset. A material's card shows a preview (a lit sphere from the colours and texture
+its own shader declares; a particle or additive material shows its texture as a sprite) and the texture beside it.
+Both come from `python3 Tools/Build/asset_previews.py build` (about a minute, writes the gitignored
+`previews-out/`): run it before `froglet_atlas build --html`, which bundles them beside the page as `previews.json`
+and `meshes.json` (the map artifact holds at most 512 files), each fetched the first time a preview or a viewer needs it. The preview is not the shader: fresnel, scrolling and dissolve show only in
+Unity. Models are read as a scene (`Tools/Build/fbx_scene.py`, node transforms applied); the full meshes ride in
+`full/<n>.json` bundles and the material catalogue in `modelmats.json`, both fetched only when a viewer opens. A
+browser without WebGL gets the thinned mesh. Textures ignore tiling and offset.
+
+### 5.4 Lore
+
+The world's canon lives as YAML in `Docs/Lore/` (Garrett, 2026-12-09: lore in the repo, not Notion): `world.yaml`
+(the ideas: the HyperSea, cells, Etherion, elements, domains, factions, crews, prisms, petals, lifeforms ...),
+`factions.yaml` and `places.yaml` (seeded from the pilots by `python3 Tools/Build/lore.py seed`; hand edits survive,
+`--force` reseeds). Pilots are read from `Docs/Pilots/art/scenes/people.json`, the file the game ships. Every entry
+names its `sources` and the things it is `shown_in` (assets, docs, scenes); `lore.py check` (CI) fails on a broken
+id, a missing source, non-ASCII text, or drift from `FactionCatalog.cs` and the pilots. Canon is Current; speculation
+is a Proposed item in the `lore` area of `model/items.yaml`, dashed on the map until it graduates. `lore.py questions`
+finds stories that contradict canon (a pilot naming another faction's word); they sit as `?` rings on the rim of what
+they question. The world bucket uses `form: web`: a force layout of its sibling links inside the circle. A pilot's
+circle shows the portrait; the card shows the whole painted scene (`big`), both bundled as `portraits.json` and
+`scenes.json` (`lore.py pictures`, run before `froglet_atlas build --html`). The lore workbench edits an entry,
+proposes a new one, or asks a question.
+
+### 5.5 Ideas and experiments
+
+Every card's action bar has **Spark** (Garrett's roadmap, station 5): "what is missing here", a different take, an
+experiment to run, or a question. It writes a `requests` row (step `idea`, `on` = the card's id, `from` = the idea it
+branches when the card is an idea); the steward applies it to `model/items.yaml`, keeping `on` and `from`. The Ideas
+view grows every idea from what sparked it: `Sparks` holds one box per origin (a loop, a card, or an area), drawn in
+`form: tree` (a trunk from the bottom of the circle, each child at the end of a branch, row above row), and an idea
+holds its own branches the same way, so zooming in grows the next tree. Ideas come from `model/proposals.yaml`,
+loops' proposed changes and Proposed-only loops in `model.json`, and items. Graduation stays a person's call
+(plan, develop). `Experiments` holds the Froglet Compute jobs and the sims, sweeps, harnesses and lab rigs in
+`Tools/Build`, each under the vessel (else the game) it names, with `tests` to what it tests, `code`, and
+`results` = the docs that write it up. A tested thing's card shows them under "Tested by" in every view; a card
+that sparked ideas shows "Ideas sparked here".
+
+### 5.6 Tests and the test queue
+
+**Test** on any card queues a test of that thing (a unit test, a playtest, a verification pass, a still or a clip):
+a `requests` row (step `idea`, area `qa`, `on` = the card), applied by the steward like any idea; Copy prompt starts
+it now. The Tests view draws the queue in `form: track` (a spiral from the centre, next up first): those requests,
+then the QA backlog (`Docs/QA/QA_BACKLOG.md`) block by block, each item's halo its status (grey never tested,
+yellow partial, red failed, violet blocked) and its last result from `Docs/QA/RESULTS`. Playtests sit on the build
+they ran on, each verdict linked to the item it settled. Every `*Tests.cs` under an Editor folder is a suite linked
+(`covers`) to the code whose types it names, grouped by game system; a suite that failed in the last QA run
+(`Docs/QA/DEV_TASKS.md`) is red, fixed-awaiting-retest yellow. The lens `test-coverage` is keyed by `f:`, so it
+colours every loop, vessel and folder by the suites covering its code: what is untested shows by colour. CI's last
+run per workflow on bleeding-edge comes from a committed snapshot (`python3 Tools/Build/fetch_ci.py`, gh api; the
+steward refreshes it) and is the halo on each `wf:` node in the Tools view and each `ci:` node here.
+
+### 5.7 The live studio
+
+The Studio view shows today: every open pull request under the person who opened it (`pr:<n>`, halo = CI on its
+head, `code` = the files it changes) and the atlas's own measures (PRs that name an atlas id, map moves per week,
+Proposed to Current time, Current loops nothing measures, game C# files no suite names, people changing the
+atlas). It comes from a committed snapshot (`python3 Tools/Build/fetch_studio.py`, gh api: titles, branches,
+logins, file paths, states; no bodies or diffs), refreshed before a republish. On every view the page loads it at
+start: a card whose path, `code` relation or `x` meets a file an open PR changes carries gold tokens circling its
+rim (one per PR, up to six) and lists the PRs under **In flight**. The **When** slider in the header is a time
+scrubber over every view: dragged back, everything dated (`t`) after the chosen day fades. Live telemetry lenses
+wait on the analytics key (§9, Instrumentation).
+
+### 5.8 Together
+
+The atlas is a shared place, not a page each person opens alone. **Presence:** everyone with the map open shows as
+initials in the header, and on the card they are looking at (pink initials on its rim). The page shares only the
+view, the card id and its label (artifact `room`), never a cursor or anything typed. **Comments pinned on nodes:** every
+card has a Comments section; a comment is saved in the map's database (`pins`: on, view, text, by, at; read by
+viewers, written by contributors) and the node shows a white bubble with the count. Names come from people's profiles.
+**Owners approve graduation in their area:** an `items.yaml` area may name an `owner`. Plan, enact (develop) and drop on
+an item in that area apply only when the owner or Garrett (the model's owner) chose them; the steward (`loop_atlas.py
+gather`) puts anyone else's choice on its hand list with who to ask. A request can be written by any contributor, so it
+is never taken as an owner's decision. Idea cards say who approves, and proposal rows say where a choice goes. Owners
+set so far: AI = Yash, Tooling = Shombith; the other areas fall to Garrett until someone names an owner. **Saved
+views:** the header's **★ Views** saves where you are (view, card, colour lens, layer, When), kept with your account
+(`data/users/<id>/`, private) or in the browser when signed out, and copies a link to the current card.
+
+### 5.9 The atlas as the IDE
+
+**Unity speaks atlas ids both ways.** FrogletTools > Utilities > Froglet Atlas (`Assets/_Scripts/Editor/Atlas/`) shows
+the selected asset's atlas id, with Open in atlas (the map's `#go/<id>` link, which opens whichever view holds the id)
+and Copy id. A card's **Unity** button (shown when the thing is a file in the Unity project) copies
+`atlas:<id> <path>`; while the window is open and following, it notices that on the clipboard and selects and pings the
+asset. The id rules (`AtlasIds`, with edit-mode tests): `V:<Vessel>` = its ability map, `G:<Mode>` = its
+`ArcadeGame<Mode>.asset`, `test:<Suite>` = the suite's file, `asm:<Name>` = the asmdef, any other file `f:<path>`, a
+folder `d:<path>`. Unity has no web view, so the map opens in the browser.
+**A keeper per container.** Every view's manifest records what it was built from (`kept`: the last commit on its
+sources, its snapshot's time, the command that refreshes it). `python3 Tools/Build/atlas_keeper.py report` lists the
+views whose sources changed on bleeding-edge since, or whose snapshot is older than three days; `prompt <view>` prints
+the keeper's prompt (refresh, rebuild, merge the live atlas.json, republish only that view's files). The view's root
+card shows the same and copies the prompt. Nothing runs on a timer: the daily steward or a person runs the stale ones.
+**A planned task shows its PR, tests and measure.** Studio > Planned tasks holds every loop and item with a plan or a
+build order and every proposal past Proposed (`task:<id>`, the same thing as its card). A pull request builds a task
+when its branch is the task's build branch, or its title or branch names the task's id; the PR then lists the suites
+that name types in its C# (`checkedBy`), and the task's card gets a section with each PR, its CI, those suites and the
+task's measure (or says it has none).
+
+
+### Build and test from a card (Amoebius test scenes)
+
+Garrett, 2026-12-09: "we should be able to build and test from the atlas ... different test scenes are produced using
+amoebius and links are provided for quick and convenient testing where a human can do a feel check ... sign off that
+nothing breaks." Every arcade and arena card at each intensity it offers is an **Amoebius test scene**
+(`Port/tools/amoebius_scenes.py`, from the cards; checks per element and mode in `Port/tools/amoebius_scenes.yaml`).
+The build writes `views/scenes.json`; a game card, a vessel card (through the games it seats) and a `scene:` record show
+**Test scenes**: *Fly in Amoebius* (the `amoebius://` link opens Amoebius.exe at that scene), *Copy link*, *Sign off*.
+A sign-off is one `requests` row, `step: signoff`, `on: scene:<id>`, `fields: {verdict: right|off|broken, build,
+missed}`; the page shows it at once, and the steward keeps it in `Docs/QA/scene_signoffs.jsonl`
+(`Tools/Build/scene_signoffs.py ingest`). "Something is off" or "Broken" also queues a test request on the card's game.
+The **Build** action opens the `amoebius-scenes.yml` workflow (build the game in Amoebius from a branch, render the
+scenes, a pass/fail smoke verdict and stills per scene), the Android dev build prompt, or the Unity batch tests. The
+Unity batch tests still run; a scene signed off in Amoebius is risk they no longer carry alone. Lens `scene-signoffs`
+(keyed by `G:`) counts signed-off scenes per game.
 
 ## 6. A view
 
@@ -146,7 +332,7 @@ view when that view knows the reverse name (`views.schema.json` `$defs.reverse`)
   "blurb": "Every vessel: its four elements, abilities, games, pilots and genes.",
   "root": "fleet",
   "order": 30,
-  "kinds": {"vessel": {"label": "Vessel", "color": "#4fc1c6"}, "ability": {"label": "Ability"}},
+  "kinds": {"vessel": {"label": "Vessel", "color": "#4fc1c6", "form": "orbit"}, "ability": {"label": "Ability", "shape": "circle"}},
   "status": {"built": "#5bd38a", "part": "#f7c948", "dark": "#e8452c"},
   "rels": {"code": "Code", "games": "Games"},
   "lens": "lines",
@@ -188,6 +374,8 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 
 ## 8. Adding a view (for the sessions feeding the atlas)
 
+`CONTRIBUTING.md` is the longer guide (views, lenses, activity sources, workbenches, tools, terms); the short form:
+
 1. Write `Tools/Build/froglet_atlas/views/<view>.py` with `def build(ctx) -> froglet_atlas.View`. `ctx.repo` is the
    repo root, `ctx.model` the Loop Atlas `model.json`, `ctx.code_index()` the Code Atlas index when built,
    `ctx.snapshot(<source>)` reads `Docs/LoopAtlas/views-in/<source>/`, `ctx.git(...)` runs git. Return records and
@@ -203,6 +391,8 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 
 | View | Root | What you zoom through | Generator | Status |
 | --- | --- | --- | --- | --- |
+| Terms | `terms` | The atlas's own words (`glossary.yaml`: finding your way, what a view is made of, how work moves, workbenches, building on the atlas, game words) and the loop ladder (layers, tiers, drivers, handoffs) | `terms.py` | built |
+| Onboarding | `onboarding` | Every concept and fact needed to understand the game and the studio, on a ladder (form `ladder`): each points (`needs`) at what to understand first. A concept's card: description, examples, a five-question test drawn from generators, who passed it. Passes in the atlas database (`passes/<id>`), shown on each person's profile | `onboarding.py` + `Docs/Onboarding/concepts.yaml` | built |
 | Loops | `L:era` | The Loop Atlas: era > arcs > sessions > rounds > roles > combos > verbs > pulses, three layers | `loops.py` | built |
 | Code | `code` | The Code Atlas: the whole repo down to every serialized value | `code.py` (wraps `code_atlas.py`) | built |
 | Fleet | `fleet` | Elements > vessels > abilities, L5 upgrades, games, pilots, AI genes, code | `fleet.py` | built |
@@ -217,5 +407,15 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Risks | `risks` | Open problems: verification gaps, trunk incidents, drift, holes, proposals waiting | `risks.py` | built |
 | People | `people` | Contributors > where their hours went (kinds, lanes, loops, folders), year by year, PRs, reviews given | `people.py` (from `history_atlas.py`, `HISTORY.md`) | built |
 | Time | `time` | Years > months > weeks > days > commits; effort by kind, lane, loop and area through the years | `time.py` (from `history_atlas.py`, `HISTORY.md`) | built |
+| Assets | `assets` | Materials by shader (a preview, colours as swatches, numbers, textures), shaders, models (a 3D viewer), prefabs, and what uses what; material-swap and asset-request workbenches start here | `assets.py` | built |
 | Notion | `notion` | The Notion workspace by breadcrumb > pages and trackers, each linked (`same`) to the loops, vessels and modes it is about; lenses: pages about a thing, latest edit, page age, tracker rows per person and month | `notion.py` + `views-in/notion/` (`fetch_notion.py`) | built |
+| Drive | `drive` | Froglet's Google Drive: shared drives grouped by what they hold (games and projects, media and builds, the studio, Garrett's Froglet files) > folders > documents, design sources and builds; pictures, sound, video and binaries tallied per folder; files named after a loop, vessel or mode relate (`same`); Administration and personal or legal documents show totals or no title; lenses: files, days since a change | `drive.py` + `views-in/drive/` (`fetch_drive.py`) | built |
+| Case studies | `cases` | One topic traced across Drive, Notion, Figma, the repo and its history: each study > its dated events, each related (`same`) to the node it happened in; question, summary, findings and gaps on the card | `cases.py` + `Docs/LoopAtlas/case-studies/*.yaml` | built (3 studies) |
+| Figma | `figma` | Every Figma design file and FigJam board the crawl opened, grouped by kind > pages and a History container (one month per group: comments, saved versions, notifications, Notion pages that link it); `same` to the loops, vessels and modes named in it, `docs` to Notion, `when` to months; lenses: last Figma activity about a thing, files about it, comments, activity per month | `figma.py` + `views-in/figma/` (`fetch_figma.py`) | built |
+| Lore | `lore` | The world's ideas (a web), the three domains > faction types > factions > pilots (story, scene, home), places, proposed lore, open questions | `lore.py` + `Docs/Lore/` | built |
+| Ideas | `ideas` | Sparks (a tree per origin > ideas > their branches) and Experiments (by vessel or game > compute searches, sims, lab rigs, with what they test and where results are written up) | `ideas.py` | built |
+| Tests | `tests` | The test queue (track: card requests, then the QA backlog by block), playtests by build, edit-mode suites by system with the code they cover, CI's last runs, Amoebius test scenes by element and game with their last sign-off | `tests.py` + `views-in/ci/` (`fetch_ci.py`) + `Port/tools/amoebius_scenes.py` + `Docs/QA/scene_signoffs.jsonl` | built |
+| Tasks | `tasks` | The team's project management (moved from Notion, `TASKS.md`): Open work by jog (the current jog first) > status > each task (`owner` the people, `worksOn` the vessels, modes and loops it names, `in` the call it came from); Finished; Team calls. Lens `open-tasks`. Edited live on the Tasks page (`tasks.html`) | `tasks.py` + `views-in/tasks/` (`fetch_tasks.py`) | built |
+| Studio | `studio` | Open PRs by person (CI halos, the code they change; tokens on every view) and the atlas's own measures | `studio.py` + `views-in/studio/` (`fetch_studio.py`) | built |
 | Instrumentation | `data` | Event families > events (sent, or proposed by a loop's `measure`), KPIs, blind spots (Current loops nothing measures); `measures` links to loops; live lenses by mode, vessel and loop | `data.py` + `instrumentation.yaml` + `views-in/analytics/` (`fetch_analytics.py`) | built; live numbers wait on a key |
+| Canon | `canon` | The laws every part of the game answers to (by theme; each `abstracts` its ledger rules, `cites` dated sources in every medium, `governs` what it applies to), Findings on the Proposed layer (by kind; each `breaks` a law and is pinned with `riskTo`/`questionOf` to its cards), the Checks with what they found, the element grammar (a verdict per ability slot) and the 2025 board's faction work; lens `canon-tension` | `canon.py` + `Docs/Canon/` (`froglet_atlas canon`) | built (15 laws, 21 findings) |

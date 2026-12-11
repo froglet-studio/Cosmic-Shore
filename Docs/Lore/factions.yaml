@@ -1,0 +1,1149 @@
+# Factions: the sixteen types, their domains, and the founding factions with their work
+#
+# Seeded 2026-12-09 by `python3 Tools/Build/lore.py seed` from the shipped pilot data (Docs/Pilots/art/scenes/people.json,
+# Assets/_Scripts/Data/Inventory/FactionCatalog.cs); edit freely from here on, and `lore.py check` keeps names and
+# domains in step with the game. Lines quoted from pilots' stories carry the pilot's word in `from`.
+# Fields: see world.yaml. Text is printable ASCII.
+entries:
+- id: faction-type-merchant
+  name: Merchant
+  kind: faction-type
+  layer: canon
+  domain: Gold
+  summary: A Gold faction type (commerce), with 6 founding factions.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  refs:
+  - domains
+- id: faction-brass-lantern-company
+  name: Brass Lantern Company
+  kind: faction
+  layer: canon
+  type: Merchant
+  domain: Gold
+  summary: The Brass Lantern Company lights half the ports of the HyperSea. With one of its pilots aboard, the Company will
+    give your crew its dispatches to carry, and its convoys to run when a port goes dark.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-merchant
+  also:
+  - line: The Brass Lantern Company charts the trade lanes and sells passage along them. Fly with one of its pilots and
+      the Consortium will give your crew dispatches to carry, and convoys to bring to the ports its lanes have left short.
+    from: Cario
+  summary_from: VOLT
+- id: faction-tidewright-exchange
+  name: Tidewright Exchange
+  kind: faction
+  layer: canon
+  type: Merchant
+  domain: Gold
+  summary: The Tidewright Exchange keeps a desk in every port worth the name. Fly with one of its pilots and the Exchange
+    will hand your crew sealed dispatches to carry between them, and cargo for convoys bound to ports under pressure.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-merchant
+  summary_from: ANVIL
+- id: faction-house-of-seven-scales
+  name: House of Seven Scales
+  kind: faction
+  layer: canon
+  type: Merchant
+  domain: Gold
+  summary: The House of Seven Scales moves goods to every port on the Lane. Fly with one of its pilots and your crew will
+    carry its dispatches from port to port, and run its convoys to ports short of what they need.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-merchant
+  summary_from: OPAL
+- id: faction-saltmark-consortium
+  name: Saltmark Consortium
+  kind: faction
+  layer: canon
+  type: Merchant
+  domain: Gold
+  summary: The Saltmark Consortium charts the trade lanes and sells passage along them. Fly with one of its pilots and the
+    Consortium will give your crew dispatches to carry, and convoys to bring to the ports its lanes have left short.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-merchant
+  also:
+  - line: The Saltmark Consortium moves goods to every port on the Lane. Fly with one of its pilots and your crew will carry
+      its dispatches from port to port, and run its convoys to ports short of what they need.
+    from: Veveola
+  summary_from: ZODIAC
+- id: faction-amber-ledger-guild
+  name: Amber Ledger Guild
+  kind: faction
+  layer: canon
+  type: Merchant
+  domain: Gold
+  summary: The Amber Ledger Guild keeps accounts in every port. With one of its pilots aboard, your crew will carry the
+    Guild's dispatches, and run its convoys to ports under pressure.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-merchant
+  also:
+  - line: The Amber Ledger Guild keeps a desk in every port worth the name. Fly with one of its pilots and the Exchange
+      will hand your crew sealed dispatches to carry between them, and cargo for convoys bound to ports under pressure.
+    from: Sabero
+  - line: The Amber Ledger Guild lights half the ports of the HyperSea. With one of its pilots aboard, the Company will
+      give your crew its dispatches to carry, and its convoys to run when a port goes dark.
+    from: Fenra
+  summary_from: Spare03
+- id: faction-quayside-mutual
+  name: Quayside Mutual
+  kind: faction
+  layer: canon
+  type: Merchant
+  domain: Gold
+  summary: The Quayside Mutual insures cargo across the HyperSea, so it needs crews to carry its dispatches and see its
+    convoys safe to ports where trouble is brewing. With one of its pilots aboard, that work comes to you.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-merchant
+  summary_from: RAMPART
+- id: faction-type-hunter
+  name: Hunter
+  kind: faction-type
+  layer: canon
+  domain: Ruby
+  summary: A Ruby faction type (freedom), with 6 founding factions.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  refs:
+  - domains
+- id: faction-longwake-lodge
+  name: Longwake Lodge
+  kind: faction
+  layer: canon
+  type: Hunter
+  domain: Ruby
+  summary: 'The Longwake Lodge trades in rumours: a vault field glimpsed through the mist, a lair where the predators have
+    grown too bold. Fly with one of its pilots and those rumours become your crew''s work.'
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-hunter
+  also:
+  - line: Longwake Lodge hunts the vaults and lairs of the outer reaches. With one of its pilots aboard, your crew will
+      hear of vaults worth emptying, and of lairs that need hunting before they spread.
+    from: Spare02
+  summary_from: DOE
+- id: faction-the-quiet-spear
+  name: The Quiet Spear
+  kind: faction
+  layer: canon
+  type: Hunter
+  domain: Ruby
+  summary: The Quiet Spear follows rumours of old vaults and the lairs where predators gather. With one of its pilots aboard,
+    your crew will be sent to empty those vaults, and to hunt the lairs when they swell.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-hunter
+  summary_from: Strider
+- id: faction-hollowfen-trackers
+  name: Hollowfen Trackers
+  kind: faction
+  layer: canon
+  type: Hunter
+  domain: Ruby
+  summary: The Hollowfen Trackers follow sightings across the HyperSea. Fly with one of its pilots and you will hear of
+    vault fields before other crews do, and of lairs where something has grown too large to leave alone.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-hunter
+  also:
+  - line: Hollowfen Trackers follows rumours of old vaults and the lairs where predators gather. With one of its pilots
+      aboard, your crew will be sent to empty those vaults, and to hunt the lairs when they swell.
+    from: Canuar
+  summary_from: TALON
+- id: faction-order-of-the-last-lure
+  name: Order of the Last Lure
+  kind: faction
+  layer: canon
+  type: Hunter
+  domain: Ruby
+  summary: 'The Order of the Last Lure keeps a ledger of every vault field and every sighting its members have ever heard
+    of. With one of its pilots aboard, that ledger is open to your crew: vaults to open, and lairs to hunt.'
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-hunter
+  summary_from: MANGER
+- id: faction-moonsedge-pack
+  name: Moonsedge Pack
+  kind: faction
+  layer: canon
+  type: Hunter
+  domain: Ruby
+  summary: The Moonsedge Pack hears every sighting first. With one of its pilots aboard, your crew will be sent after vaults
+    the sightings point to, and into lairs when the predators gather.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-hunter
+  also:
+  - line: 'The Moonsedge Pack keeps a ledger of every vault field and every sighting its members have ever heard of. With
+      one of its pilots aboard, that ledger is open to your crew: vaults to open, and lairs to hunt.'
+    from: Quilox
+  - line: The Moonsedge Pack hunt where the water is dangerous. With one of its pilots in your crew, they will send you
+      after vaults rumoured in the shallows, and into lairs where the fauna have grown into predators.
+    from: Olone
+  summary_from: Tomahawk
+- id: faction-deepreed-stalkers
+  name: Deepreed Stalkers
+  kind: faction
+  layer: canon
+  type: Hunter
+  domain: Ruby
+  summary: The Deepreed Stalkers hunt where the water is dangerous. With one of its pilots in your crew, they will send
+    you after vaults rumoured in the shallows, and into lairs where the fauna have grown into predators.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-hunter
+  also:
+  - line: The Deepreed Stalkers follow sightings across the HyperSea. Fly with one of its pilots and you will hear of vault
+      fields before other crews do, and of lairs where something has grown too large to leave alone.
+    from: Makoola
+  summary_from: HORNET
+- id: faction-type-aristocrat
+  name: Aristocrat
+  kind: faction-type
+  layer: canon
+  domain: Jade
+  summary: A Jade faction type (order), with 6 founding factions.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  refs:
+  - domains
+- id: faction-house-verdance
+  name: House Verdance
+  kind: faction
+  layer: canon
+  type: Aristocrat
+  domain: Jade
+  summary: House Verdance trusts its clocks and its cores to the same few hands. With one of its pilots in your crew, you
+    will patrol the house's cores, answer its calls for aid, and retake a core another domain has seized.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-aristocrat
+  also:
+  - line: House Verdance holds cores in the green reaches of the HyperSea. Fly with one of its pilots and the house will
+      ask your crew to patrol them, to answer its calls for aid, and to retake the ones another domain has taken.
+    from: IVY
+  - line: The House Verdance keep watch over the cores the quiet domains rely on. With one of its pilots aboard, the Wardens
+      will ask your crew to patrol those cores, to answer when one calls for aid, and to hold it until the danger has passed.
+    from: Briola
+  summary_from: SUNDIAL
+- id: faction-the-jade-accord
+  name: The Jade Accord
+  kind: faction
+  layer: canon
+  type: Aristocrat
+  domain: Jade
+  summary: The Jade Accord binds a dozen harbours to keep each other's cores. With one of its pilots in your crew, the Accord
+    will send you to patrol them, to answer a harbour's call for aid, and to take a core back when another domain holds
+    it.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-aristocrat
+  summary_from: NEEDLE
+- id: faction-court-of-still-water
+  name: Court of Still Water
+  kind: faction
+  layer: canon
+  type: Aristocrat
+  domain: Jade
+  summary: The Court of Still Water holds cores across the cold reaches. With one of its pilots aboard, the Court will ask
+    your crew to patrol them, answer its calls for aid, and retake what another domain has taken.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-aristocrat
+  also:
+  - line: Court of Still Water trusts its clocks and its cores to the same few hands. With one of its pilots in your crew,
+      you will patrol the house's cores, answer its calls for aid, and retake a core another domain has seized.
+    from: Corrarin
+  - line: Court of Still Water binds a dozen harbours to keep each other's cores. With one of its pilots in your crew, the
+      Accord will send you to patrol them, to answer a harbour's call for aid, and to take a core back when another domain
+      holds it.
+    from: Ludira
+  summary_from: Spare05
+- id: faction-house-albrine
+  name: House Albrine
+  kind: faction
+  layer: canon
+  type: Aristocrat
+  domain: Jade
+  summary: The house holds cores across the sea for the domains it answers to. With one of its pilots in your crew, Albrine
+    will send you to patrol them, to answer its calls for aid, and to take back a core another domain has seized.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-aristocrat
+  also:
+  - line: House Albrine holds cores in the green reaches of the HyperSea. Fly with one of its pilots and the house will
+      ask your crew to patrol them, to answer its calls for aid, and to retake the ones another domain has taken.
+    from: Delliar
+  summary_from: CITADEL
+- id: faction-the-lattice-peerage
+  name: The Lattice Peerage
+  kind: faction
+  layer: canon
+  type: Aristocrat
+  domain: Jade
+  summary: The Lattice Peerage holds its cores in a web of old oaths across the bright reaches. With one of its pilots in
+    your crew, the Peerage will send you to patrol them, to answer its calls for aid, and to retake a core another domain
+    has seized.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-aristocrat
+  summary_from: Yorari
+- id: faction-wardens-of-the-calm
+  name: Wardens of the Calm
+  kind: faction
+  layer: canon
+  type: Aristocrat
+  domain: Jade
+  summary: The Wardens of the Calm keep watch over the cores the quiet domains rely on. With one of its pilots aboard, the
+    Wardens will ask your crew to patrol those cores, to answer when one calls for aid, and to hold it until the danger
+    has passed.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-aristocrat
+  summary_from: ENSIGN
+- id: faction-type-pirate
+  name: Pirate
+  kind: faction-type
+  layer: canon
+  domain: Ruby
+  summary: A Ruby faction type (freedom), with 6 founding factions.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  refs:
+  - domains
+- id: faction-black-tide
+  name: Black Tide
+  kind: faction
+  layer: canon
+  type: Pirate
+  domain: Ruby
+  summary: The Black Tide knows where the other crews hide their hoards. With one of its pilots aboard, you will hear where
+    those hoards sit, and where a fresh wreck is waiting to be stripped.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-pirate
+  summary_from: BANDIT
+- id: faction-the-rusted-grin
+  name: The Rusted Grin
+  kind: faction
+  layer: canon
+  type: Pirate
+  domain: Ruby
+  summary: The Rusted Grin raid the hoards richer crews leave behind, and strip the wrecks before the salvagers arrive.
+    With one of its pilots aboard, your crew will hear where both are waiting.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-pirate
+  summary_from: Harendek
+- id: faction-gullbone-crew
+  name: Gullbone Crew
+  kind: faction
+  layer: canon
+  type: Pirate
+  domain: Ruby
+  summary: The Gullbone Crew raid the hoards other pirates leave unguarded, and strip the wrecks nobody else will touch.
+    With one of its pilots aboard, they will tell your crew where both are.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-pirate
+  summary_from: WINGMAN
+- id: faction-red-reef-rovers
+  name: Red Reef Rovers
+  kind: faction
+  layer: canon
+  type: Pirate
+  domain: Ruby
+  summary: The Red Reef Rovers know where hoards are stashed and where wrecks have settled. With one of its pilots aboard,
+    your crew will be told where to raid, and where a wreck is waiting to be stripped.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-pirate
+  also:
+  - line: The Red Reef Rovers knows where the other crews hide their hoards. With one of its pilots aboard, you will hear
+      where those hoards sit, and where a fresh wreck is waiting to be stripped.
+    from: Maix
+  summary_from: Riptide
+- id: faction-the-unmoored
+  name: The Unmoored
+  kind: faction
+  layer: canon
+  type: Pirate
+  domain: Ruby
+  summary: The Unmoored answer to no port. Fly with one of its pilots and you will hear of hoards to raid and wrecks to
+    strip from one end of the Grey Reach to the other.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-pirate
+  summary_from: GALLEON
+- id: faction-saltjaw-brethren
+  name: Saltjaw Brethren
+  kind: faction
+  layer: canon
+  type: Pirate
+  domain: Ruby
+  summary: The Saltjaw Brethren live off what the sea gives up. Sign one of its pilots on and the Brethren will point your
+    crew at the stashes they know of, and at wrecks still fresh enough to strip.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-pirate
+  also:
+  - line: The Saltjaw Brethren raid the hoards other pirates leave unguarded, and strip the wrecks nobody else will touch.
+      With one of its pilots aboard, they will tell your crew where both are.
+    from: Mirin
+  summary_from: FLUME
+- id: faction-type-bountyhunter
+  name: Bounty hunter
+  kind: faction-type
+  layer: canon
+  domain: Gold
+  summary: A Gold faction type (commerce), with 3 founding factions.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  refs:
+  - domains
+- id: faction-writ-and-hook
+  name: Writ and Hook
+  kind: faction
+  layer: canon
+  type: BountyHunter
+  domain: Gold
+  summary: Writ and Hook carries the warrants on the most notorious crews in the HyperSea. With one of its pilots aboard,
+    your crew will be handed bounties, and told where the crew was last seen standing.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-bountyhunter
+  also:
+  - line: Writ and Hook takes the bounties others will not. With one of its pilots aboard, your crew will be handed warrants
+      on notorious crews, and told where to meet them.
+    from: Brilolia
+  summary_from: Fiest
+- id: faction-the-ninth-warrant
+  name: The Ninth Warrant
+  kind: faction
+  layer: canon
+  type: BountyHunter
+  domain: Gold
+  summary: The Ninth Warrant takes the bounties others will not. With one of its pilots aboard, your crew will be handed
+    warrants on notorious crews, and told where to meet them.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-bountyhunter
+  summary_from: Spare06
+- id: faction-copperclaim-agency
+  name: Copperclaim Agency
+  kind: faction
+  layer: canon
+  type: BountyHunter
+  domain: Gold
+  summary: Copperclaim Agency carries the warrants on the most notorious crews in the HyperSea. With one of its pilots aboard,
+    your crew will be handed bounties, and told where the crew was last seen standing.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-bountyhunter
+  summary_from: Corlilia
+- id: faction-type-explorer
+  name: Explorer
+  kind: faction-type
+  layer: canon
+  domain: Ruby
+  summary: A Ruby faction type (freedom), with 3 founding factions.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  refs:
+  - domains
+- id: faction-far-shoal-society
+  name: Far Shoal Society
+  kind: faction
+  layer: canon
+  type: Explorer
+  domain: Ruby
+  summary: The Far Shoal Society sends crews where no one has been. With one of its pilots aboard, your crew will be asked
+    to survey uncharted places, and to follow chart fragments wherever they lead.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-explorer
+  also:
+  - line: Far Shoal Society pay for places nobody has charted yet. With one of its pilots aboard, your crew will be sent
+      to survey them, and to follow the scraps of old charts that point past the edge.
+    from: Uline
+  summary_from: Longshift
+- id: faction-the-unmapped
+  name: The Unmapped
+  kind: faction
+  layer: canon
+  type: Explorer
+  domain: Ruby
+  summary: The Unmapped pay for places nobody has charted yet. With one of its pilots aboard, your crew will be sent to
+    survey them, and to follow the scraps of old charts that point past the edge.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-explorer
+  also:
+  - line: The The Unmapped sends crews where no one has been. With one of its pilots aboard, your crew will be asked to
+      survey uncharted places, and to follow chart fragments wherever they lead.
+    from: Lulaane
+  summary_from: Astrofoil
+- id: faction-lantern-reach-cartographers
+  name: Lantern Reach Cartographers
+  kind: faction
+  layer: canon
+  type: Explorer
+  domain: Ruby
+  summary: Lantern Reach Cartographers pay for places nobody has charted yet. With one of its pilots aboard, your crew will
+    be sent to survey them, and to follow the scraps of old charts that point past the edge.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-explorer
+  also:
+  - line: The Lantern Reach Cartographers sends crews where no one has been. With one of its pilots aboard, your crew will
+      be asked to survey uncharted places, and to follow chart fragments wherever they lead.
+    from: Yox
+  summary_from: Joriro
+- id: faction-type-activist
+  name: Activist
+  kind: faction-type
+  layer: canon
+  domain: Ruby
+  summary: A Ruby faction type (freedom), with 3 founding factions.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  refs:
+  - domains
+- id: faction-open-current
+  name: Open Current
+  kind: faction
+  layer: canon
+  type: Activist
+  domain: Ruby
+  summary: Open Current believes no creature should be kept behind another domain's walls. With one of its pilots aboard,
+    your crew will hear where those pens are, and be asked to break them open.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-activist
+  also:
+  - line: The Open Current tears down the pens other domains build around the HyperSea's creatures. With one of its pilots
+      aboard, your crew will be told where those pens are, and asked to break them open.
+    from: Belsiar
+  summary_from: Damsel
+- id: faction-the-unbound-choir
+  name: The Unbound Choir
+  kind: faction
+  layer: canon
+  type: Activist
+  domain: Ruby
+  summary: The Unbound Choir tears down the pens other domains build around the HyperSea's creatures. With one of its pilots
+    aboard, your crew will be told where those pens are, and asked to break them open.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-activist
+  summary_from: Hanomo
+- id: faction-free-shoals-league
+  name: Free Shoals League
+  kind: faction
+  layer: canon
+  type: Activist
+  domain: Ruby
+  summary: The Free Shoals League tears down the pens other domains build around the HyperSea's creatures. With one of its
+    pilots aboard, your crew will be told where those pens are, and asked to break them open.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-activist
+  summary_from: Shrapnel
+- id: faction-type-thief
+  name: Thief
+  kind: faction-type
+  layer: canon
+  domain: Ruby
+  summary: A Ruby faction type (freedom), with 3 founding factions.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  refs:
+  - domains
+- id: faction-velvet-gill
+  name: Velvet Gill
+  kind: faction
+  layer: canon
+  type: Thief
+  domain: Ruby
+  summary: The Velvet Gill moves news between ports before anyone knows it has moved. With one of its pilots aboard, your
+    crew will be sent to lift dispatches from rival ports, and to be gone before morning.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-thief
+  also:
+  - line: The Velvet Gill trades in news before it is news. With one of its pilots aboard, your crew will be sent to lift
+      dispatches from rival ports and carry them away first.
+    from: Spare04
+  summary_from: Siphon
+- id: faction-the-pickled-hand
+  name: The Pickled Hand
+  kind: faction
+  layer: canon
+  type: Thief
+  domain: Ruby
+  summary: The Pickled Hand trades in what other ports would rather keep. With one of its pilots aboard, your crew will
+    be sent to lift dispatches from rival ports, and the freshest news there will be yours to carry.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-thief
+  also:
+  - line: The The Pickled Hand moves news between ports before anyone knows it has moved. With one of its pilots aboard,
+      your crew will be sent to lift dispatches from rival ports, and to be gone before morning.
+    from: Ithax
+  summary_from: Krush
+- id: faction-whisperkelp
+  name: Whisperkelp
+  kind: faction
+  layer: canon
+  type: Thief
+  domain: Ruby
+  summary: Whisperkelp hears every secret that moves between ports. With one of its pilots aboard, your crew will be sent
+    to lift dispatches from rival ports, and carry the freshest news home first.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-thief
+  also:
+  - line: Whisperkelp trades in what other ports would rather keep. With one of its pilots aboard, your crew will be sent
+      to lift dispatches from rival ports, and the freshest news there will be yours to carry.
+    from: Lunulo
+  summary_from: Reaper
+- id: faction-type-gatherer
+  name: Gatherer
+  kind: faction-type
+  layer: canon
+  domain: Gold
+  summary: A Gold faction type (commerce), with 3 founding factions.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  refs:
+  - domains
+- id: faction-driftnet-cooperative
+  name: Driftnet Cooperative
+  kind: faction
+  layer: canon
+  type: Gatherer
+  domain: Gold
+  summary: Driftnet Cooperative knows when the blooms of the HyperSea will open. With one of its pilots aboard, your crew
+    will be sent to harvest them while they last.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-gatherer
+  summary_from: Mamo
+- id: faction-the-patient-harvest
+  name: The Patient Harvest
+  kind: faction
+  layer: canon
+  type: Gatherer
+  domain: Gold
+  summary: The Patient Harvest knows when the blooms of the HyperSea will open. With one of its pilots aboard, your crew
+    will be sent to harvest them while they last.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-gatherer
+  summary_from: Bushy
+- id: faction-kelpline-gleaners
+  name: Kelpline Gleaners
+  kind: faction
+  layer: canon
+  type: Gatherer
+  domain: Gold
+  summary: Kelpline Gleaners knows when the blooms of the HyperSea will open. With one of its pilots aboard, your crew will
+    be sent to harvest them while they last.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-gatherer
+  summary_from: Rolamo
+- id: faction-type-contractor
+  name: Contractor
+  kind: faction-type
+  layer: canon
+  domain: Gold
+  summary: A Gold faction type (commerce), with 3 founding factions.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  refs:
+  - domains
+- id: faction-keel-and-rivet
+  name: Keel and Rivet
+  kind: faction
+  layer: canon
+  type: Contractor
+  domain: Gold
+  summary: Keel and Rivet builds and mends for anyone who pays. With one of its pilots aboard, your crew will be sent to
+    cores under pressure, to lay prisms in the breach until the pressure drops.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-contractor
+  summary_from: Jugger
+- id: faction-bright-hull-works
+  name: Bright Hull Works
+  kind: faction
+  layer: canon
+  type: Contractor
+  domain: Gold
+  summary: Bright Hull Works mends what the HyperSea breaks. With one of its pilots aboard, your crew will be called to
+    cores under pressure, to lay prisms in the breach until it holds.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-contractor
+  also:
+  - line: Bright Hull Works builds and mends for anyone who pays. With one of its pilots aboard, your crew will be sent
+      to cores under pressure, to lay prisms in the breach until the pressure drops.
+    from: Ora
+  summary_from: Dozer
+- id: faction-steadfast-joinery
+  name: Steadfast Joinery
+  kind: faction
+  layer: canon
+  type: Contractor
+  domain: Gold
+  summary: Steadfast Joinery shores up what is about to give way. With one of its pilots aboard, your crew will be called
+    to cores under pressure, to lay prisms in the breach until it holds.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-contractor
+  also:
+  - line: Steadfast Joinery mends what the HyperSea breaks. With one of its pilots aboard, your crew will be called to cores
+      under pressure, to lay prisms in the breach until it holds.
+    from: Fenx
+  summary_from: Mason
+- id: faction-type-sport
+  name: Sport
+  kind: faction-type
+  layer: canon
+  domain: Gold
+  summary: A Gold faction type (commerce), with 3 founding factions.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  refs:
+  - domains
+- id: faction-slipstream-racing-club
+  name: Slipstream Racing Club
+  kind: faction
+  layer: canon
+  type: Sport
+  domain: Gold
+  summary: 'The Slipstream Racing Club runs exhibition courses all over the HyperSea. With one of its pilots aboard, your
+    crew will be invited to fly them: skim the course, gather the crystals, and make the crowd stand up.'
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-sport
+  also:
+  - line: Slipstream Racing Club put on exhibition runs in the brightest cells of the HyperSea. With one of its pilots aboard,
+      your crew will be invited to fly them, skimming the course for every crystal on it.
+    from: Miben
+  summary_from: Comet
+- id: faction-the-glittering-heats
+  name: The Glittering Heats
+  kind: faction
+  layer: canon
+  type: Sport
+  domain: Gold
+  summary: The Glittering Heats put on exhibition runs in the brightest cells of the HyperSea. With one of its pilots aboard,
+    your crew will be invited to fly them, skimming the course for every crystal on it.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-sport
+  also:
+  - line: 'The The Glittering Heats runs exhibition courses all over the HyperSea. With one of its pilots aboard, your crew
+      will be invited to fly them: skim the course, gather the crystals, and make the crowd stand up.'
+    from: Olo
+  - line: The Glittering Heats puts on exhibition runs wherever there is a crowd. With one of its pilots aboard, your crew
+      will be invited to fly them, skimming the course for every crystal along it.
+    from: Zeriola
+  summary_from: Flux
+- id: faction-spray-and-spin
+  name: Spray and Spin
+  kind: faction
+  layer: canon
+  type: Sport
+  domain: Gold
+  summary: Spray and Spin puts on exhibition runs wherever there is a crowd. With one of its pilots aboard, your crew will
+    be invited to fly them, skimming the course for every crystal along it.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-sport
+  also:
+  - line: Spray and Spin put on exhibition runs in the brightest cells of the HyperSea. With one of its pilots aboard, your
+      crew will be invited to fly them, skimming the course for every crystal on it.
+    from: Xalaai
+  - line: 'The Spray and Spin runs exhibition courses all over the HyperSea. With one of its pilots aboard, your crew will
+      be invited to fly them: skim the course, gather the crystals, and make the crowd stand up.'
+    from: Maloane
+  summary_from: Slingshot
+- id: faction-type-researcher
+  name: Researcher
+  kind: faction-type
+  layer: canon
+  domain: Jade
+  summary: A Jade faction type (order), with 3 founding factions.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  refs:
+  - domains
+- id: faction-institute-of-the-shore
+  name: Institute of the Shore
+  kind: faction
+  layer: canon
+  type: Researcher
+  domain: Jade
+  summary: Institute of the Shore wants to know how the HyperSea lives. With one of its pilots aboard, your crew will be
+    asked to find a creature or a bloom and stay near it long enough to study it.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-researcher
+  also:
+  - line: Institute of the Shore wants every living thing in the sea written down. With one of its pilots aboard, your crew
+      will be asked to study creatures and blooms up close, for as long as they will let you.
+    from: Athara
+  summary_from: Neloel
+- id: faction-the-tidal-archive
+  name: The Tidal Archive
+  kind: faction
+  layer: canon
+  type: Researcher
+  domain: Jade
+  summary: The Tidal Archive wants to know how the HyperSea lives. With one of its pilots aboard, your crew will be asked
+    to find a creature or a bloom and stay near it long enough to study it.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-researcher
+  also:
+  - line: The Tidal Archive wants every living thing in the sea written down. With one of its pilots aboard, your crew will
+      be asked to study creatures and blooms up close, for as long as they will let you.
+    from: Zesondo
+  summary_from: Echo
+- id: faction-lumen-college
+  name: Lumen College
+  kind: faction
+  layer: canon
+  type: Researcher
+  domain: Jade
+  summary: Lumen College wants every living thing in the sea written down. With one of its pilots aboard, your crew will
+    be asked to study creatures and blooms up close, for as long as they will let you.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-researcher
+  summary_from: Trace
+- id: faction-type-preservationist
+  name: Preservationist
+  kind: faction-type
+  layer: canon
+  domain: Jade
+  summary: A Jade faction type (order), with 3 founding factions.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  refs:
+  - domains
+- id: faction-keepers-of-the-bloom
+  name: Keepers of the Bloom
+  kind: faction
+  layer: canon
+  type: Preservationist
+  domain: Jade
+  summary: The Keepers of the Bloom look after the nurseries where the HyperSea's young things grow. With one of its pilots
+    aboard, your crew will be asked to tend a nursery and keep it safe, with no killing while you are there.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-preservationist
+  summary_from: Spare07
+- id: faction-reefward-trust
+  name: Reefward Trust
+  kind: faction
+  layer: canon
+  type: Preservationist
+  domain: Jade
+  summary: The Reefward Trust keeps the nurseries of the HyperSea alive. With one of its pilots aboard, your crew will be
+    asked to tend a nursery and hold it, with no killing while you are there.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-preservationist
+  also:
+  - line: The Reefward Trust look after the nurseries where the HyperSea's young things grow. With one of its pilots aboard,
+      your crew will be asked to tend a nursery and keep it safe, with no killing while you are there.
+    from: Oth
+  summary_from: Tender
+- id: faction-the-green-vigil
+  name: The Green Vigil
+  kind: faction
+  layer: canon
+  type: Preservationist
+  domain: Jade
+  summary: The Green Vigil keeps watch over the nurseries where the HyperSea's young things grow. With one of its pilots
+    aboard, your crew will be asked to tend a nursery and keep it safe, with no killing while you are there.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-preservationist
+  summary_from: Galsith
+- id: faction-type-firstresponder
+  name: First responder
+  kind: faction-type
+  layer: canon
+  domain: Jade
+  summary: A Jade faction type (order), with 3 founding factions.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  refs:
+  - domains
+- id: faction-lifeline-corps
+  name: Lifeline Corps
+  kind: faction
+  layer: canon
+  type: FirstResponder
+  domain: Jade
+  summary: The Lifeline Corps answers every distress call in the HyperSea. With one of its pilots aboard, your crew will
+    be sent to derelicts with crews stranded aboard, and stay until everyone is safe.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-firstresponder
+  summary_from: Spare08
+- id: faction-the-bright-buoys
+  name: The Bright Buoys
+  kind: faction
+  layer: canon
+  type: FirstResponder
+  domain: Jade
+  summary: The Bright Buoys answers the distress calls nobody else will. With one of its pilots aboard, your crew will be
+    sent to derelicts where crews are stranded, to hold on until everyone is aboard.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-firstresponder
+  summary_from: Dellalia
+- id: faction-harbour-watch
+  name: Harbour Watch
+  kind: faction
+  layer: canon
+  type: FirstResponder
+  domain: Jade
+  summary: Harbour Watch answers the distress calls nobody else will. With one of its pilots aboard, your crew will be sent
+    to derelicts where crews are stranded, to hold on until everyone is aboard.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-firstresponder
+  also:
+  - line: The Harbour Watch answers every distress call in the HyperSea. With one of its pilots aboard, your crew will be
+      sent to derelicts with crews stranded aboard, and stay until everyone is safe.
+    from: Jodiola
+  summary_from: Tenacious
+- id: faction-type-priest
+  name: Priest
+  kind: faction-type
+  layer: canon
+  domain: Jade
+  summary: A Jade faction type (order), with 3 founding factions.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  refs:
+  - domains
+- id: faction-choir-of-the-deep
+  name: Choir of the Deep
+  kind: faction
+  layer: canon
+  type: Priest
+  domain: Jade
+  summary: The Choir of the Deep keeps vigil at shrines across the HyperSea. With one of its pilots aboard, your crew will
+    be asked to hold a shrine through its vigil, and the Choir has older rites it shares only with crews it trusts.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-priest
+  summary_from: Maestro
+- id: faction-the-ninefold-shell
+  name: The Ninefold Shell
+  kind: faction
+  layer: canon
+  type: Priest
+  domain: Jade
+  summary: The Ninefold Shell keeps shrines across the HyperSea and the rite of nine that links them. With one of its pilots
+    aboard, your crew will be asked to hold a shrine through its vigil, and in time to join the ninefold rite.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-priest
+  summary_from: Spare01
+- id: faction-order-of-the-slow-tide
+  name: Order of the Slow Tide
+  kind: faction
+  layer: canon
+  type: Priest
+  domain: Jade
+  summary: The Order of the Slow Tide keeps vigil at shrines across the HyperSea. With one of its pilots aboard, your crew
+    will be asked to hold a shrine through its vigil, and the Choir has older rites it shares only with crews it trusts.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-priest
+  also:
+  - line: Order of the Slow Tide keeps shrines across the HyperSea and the rite of nine that links them. With one of its
+      pilots aboard, your crew will be asked to hold a shrine through its vigil, and in time to join the ninefold rite.
+    from: Xabedek
+  summary_from: Uthael
+- id: faction-type-diplomat
+  name: Diplomat
+  kind: faction-type
+  layer: canon
+  domain: Jade
+  summary: A Jade faction type (order), with 3 founding factions.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  refs:
+  - domains
+- id: faction-the-open-hand
+  name: The Open Hand
+  kind: faction
+  layer: canon
+  type: Diplomat
+  domain: Jade
+  summary: The Open Hand brings rivals to terms. With one of its pilots aboard, your crew will be asked to carry accords
+    to ports and crews in a feud, and arrive while both sides are still listening.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-diplomat
+  summary_from: Belkosa
+- id: faction-envoys-of-the-accord
+  name: Envoys of the Accord
+  kind: faction
+  layer: canon
+  type: Diplomat
+  domain: Jade
+  summary: Envoys of the Accord brings rivals to terms. With one of its pilots aboard, your crew will be asked to carry
+    accords to ports and crews in a feud, and arrive while both sides are still listening.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-diplomat
+  summary_from: Belthaly
+- id: faction-the-treaty-table
+  name: The Treaty Table
+  kind: faction
+  layer: canon
+  type: Diplomat
+  domain: Jade
+  summary: The Treaty Table brings rivals to terms. With one of its pilots aboard, your crew will be asked to carry accords
+    to ports and crews in a feud, and arrive while both sides are still listening.
+  sources:
+  - Assets/_Scripts/Data/Inventory/FactionCatalog.cs
+  - Docs/Pilots/art/scenes/people.json
+  refs:
+  - faction-type-diplomat
+  summary_from: Scales

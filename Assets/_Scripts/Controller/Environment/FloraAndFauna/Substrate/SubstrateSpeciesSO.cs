@@ -145,6 +145,10 @@ namespace CosmicShore.Gameplay
         public bool MacroLod => macroLod;
         public float ThawReserveSeconds => thawReserveSeconds;
 
+        /// <summary>True when this species assembles its members into ONE body (the research's BodyPlan: the leviathan).
+        /// Read by <see cref="IGiantBody.IsGiant"/>; no copy is made.</summary>
+        public bool HasBodyPlan => species != null && species.BodyK > 0;
+
         /// <summary>A private copy for one population (a tuned asset never changes a live core under it).</summary>
         public SubstrateSpeciesParams ToParams() => (species ?? new SubstrateSpeciesParams()).WithBodyScale(bodyScale);
 

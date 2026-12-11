@@ -149,6 +149,9 @@ namespace CosmicShore.Gameplay
         float _baseArcIntensity, _baseArcDuty;
         bool _hasArcIntensity, _hasArcDuty;
         float _startTime;
+        float _crystalRadiusWorld;          // the crystal as it was taken: the mate spark's size
+        bool _sparked;                      // the mate spark fires once, as the first face touches
+        float _mateBodyGain = 1f;           // the config's mate body gain, read once at the start
 
         // The approach: a crystal collected far from the hull flies in whole before it peels.
         float _approachSeconds;             // 0 = it peels where it was taken
@@ -787,6 +790,8 @@ namespace CosmicShore.Gameplay
                     go = new GameObject($"CrystalHullFusion_{crystal.name}") { layer = model.layer };
                     var fusion = go.AddComponent<CrystalHullFusion>();
                     fusion._entry = entry;
+                    var fusionConfig = CrystalHullFusionConfigSO.Load();
+                    fusion._mateBodyGain = fusionConfig ? fusionConfig.MateBodyGain : 1f;
                     fusion._hull = hull;
                     fusion._solution = ready.Solution;
                     fusion._layout = ready.Solution.Layout;
@@ -993,6 +998,7 @@ namespace CosmicShore.Gameplay
             Vector3 crystalCentre = modelWorld.MultiplyPoint3x4(solution.CrystalCentre);
             float crystalRadius = solution.CrystalRadius * (modelWorld.GetColumn(0).magnitude
                 + modelWorld.GetColumn(1).magnitude + modelWorld.GetColumn(2).magnitude) / 3f;
+            _crystalRadiusWorld = crystalRadius;
 
             // The pole: where the crystal is, seen from the posed hull's centre, in the world.
             Vector3 pole = crystalCentre - hullCentre;
@@ -1283,6 +1289,7 @@ namespace CosmicShore.Gameplay
                 WriteMesh(drawn, drawnU, anchor);
                 FadeCompanions(elapsed);
                 WriteMaterial(drawn, drawnU);
+                if (!_sparked && drawn == CrystalHullFusionConfigSO.Phase.Mate) SparkAtContact();
             }
         }
 
@@ -1384,6 +1391,27 @@ namespace CosmicShore.Gameplay
             _mesh.SetNormals(_normals);
         }
 
+        /// <summary>
+        /// The mate juice's spark (world-look R1, 2026-12-09): a few small prism shards flick off
+        /// the skin where the first face touched, in the faces' own material and colour, gone in
+        /// a fraction of the mate. Layered on the fusion; the fusion itself is unchanged.
+        /// </summary>
+        void SparkAtContact()
+        {
+            _sparked = true;
+            var cfg = CrystalHullFusionConfigSO.Load();
+            var prefab = cfg ? cfg.MateSpark : null;
+            if (!prefab || !_renderer || _faces == null || _contactFace < 0 || _contactFace >= _faces.Length) return;
+
+            var layout = _layout;
+            int patch = _faces[_contactFace].Patch;
+            Vector3 normal = _boneToWorld[layout.PatchBone[patch]].MultiplyVector(layout.PatchNormalLocal[patch]).normalized;
+            var spark = Instantiate(prefab, _faces[_contactFace].Centroid, Quaternion.identity);
+            spark.transform.localScale = Vector3.one * _crystalRadiusWorld;
+            // The burst throws against its course: a course INTO the skin throws the shards off it.
+            spark.Play(-normal, _renderer.sharedMaterial, _block);
+        }
+
         void WriteMaterial(CrystalHullFusionConfigSO.Phase phase, float u)
         {
             var e = _entry;
@@ -1400,9 +1428,13 @@ namespace CosmicShore.Gameplay
             {
                 CrystalHullFusionConfigSO.Phase.Peel => Mathf.Lerp(1f, 1.3f, u),
                 CrystalHullFusionConfigSO.Phase.Flight => Mathf.Lerp(1.3f, 1.6f, u),
-                CrystalHullFusionConfigSO.Phase.Mate => Mathf.Lerp(e.flareGain, 1.4f, CrystalHullFusionConfigSO.EaseOut(u)),
-                _ => Mathf.Lerp(1.4f, 1f, u),
+                CrystalHullFusionConfigSO.Phase.Mate => Mathf.Lerp(e.flareGain, 1f, CrystalHullFusionConfigSO.EaseOut(u)),
+                _ => 1f,
             };
+            // Contrast at the mate: the body darkens while the face brightens, both easing home.
+            float bodyFlare = phase == CrystalHullFusionConfigSO.Phase.Mate
+                ? Mathf.Lerp(_mateBodyGain, 1f, CrystalHullFusionConfigSO.EaseOut(u))
+                : phase == CrystalHullFusionConfigSO.Phase.Dissolve ? 1f : flare;
             float discharge = phase switch
             {
                 CrystalHullFusionConfigSO.Phase.Mate => 1f,
@@ -1425,7 +1457,7 @@ namespace CosmicShore.Gameplay
                     bright = Color.Lerp(bright, _targetBright, converge);
                 }
                 // A fresnel crystal's dark body is what gives its rim contrast; only the rim flares.
-                _block.SetColor(_tintDullId, _tintHoldsDull ? dull : dull.ScaleRGB(flare));
+                _block.SetColor(_tintDullId, _tintHoldsDull ? dull : dull.ScaleRGB(bodyFlare));
                 _block.SetColor(_tintBrightId, bright.ScaleRGB(flare));
             }
             if (_hasArcIntensity)

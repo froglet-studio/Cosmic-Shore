@@ -111,8 +111,10 @@ namespace CosmicShore.Gameplay
             {
                 OwnName = playerName,
                 Volume = prism.Volume,
-                AttackerName = prism.PlayerName,
+                AttackerName = prism.BooksOwner ?? prism.PlayerName,   // the pilot it is taken from: its current owner
                 ShieldVolume = prism.BookedShieldVolume, // a super-steal takes the shell with the prism
+                Position = prism.transform.position,
+                HasPosition = true,
             };
 
             // The steal's DETAIL LEVEL (Docs/PRISM_ANIMATION.md §4.12): close to the viewer and within the
@@ -121,6 +123,7 @@ namespace CosmicShore.Gameplay
             if (TryShed(newDomain)) nextGradeSeconds = 0f;
 
             ChangeTeam(newDomain);
+            prism.BooksOwner = playerName;   // the volume is the thief's now (VolumeLedger); PlayerName stays the layer's
 
             onPrismStolen.Raise(stolenStats);
         }

@@ -1,0 +1,45 @@
+# Amoebius test scenes: what a person checks when they fly one (Port/tools/amoebius_scenes.py).
+#
+# Every arcade and arena card gives one test scene per intensity it offers (`<Mode>/I<n>`), read from the cards
+# themselves. This file adds only what the cards cannot say: the feel check for each element (what a person looks
+# for in the first minute), checks for one mode, and scenes that are not a card at one intensity.
+#
+# A sign-off on the Froglet Atlas (Tests view > Amoebius test scenes) answers the scene's checks for one build:
+# feels right, something is off, or broken. Amoebius renders the stills and the smoke verdict (it reached the scene,
+# nothing threw); the feel is a person's call.
+
+defaults:
+  seed: 7
+  frames: 480        # frames after Ready that the render runs (60 per second)
+  shots: 4           # stills taken over those frames
+  checks:
+    - "The scene loads and the match starts after GO, with no error toast or frozen frame."
+    - "The vessel answers the sticks at once; boost, drift and its four abilities do what their icons say."
+    - "The HUD reads at a glance (score, timer or objective, the ability row) and nothing overlaps."
+
+element_checks:
+  Time:
+    - "The course reads ahead of you; the next gate or crystal is never a surprise."
+    - "Speed feels earned: boosting through a clean line is clearly faster than flying it plain."
+  Charge:
+    - "Charging up and spending it feels like a decision, not a meter that fills on its own."
+    - "Hits land with weight: impact effects, sound and the rival's reaction agree."
+  Mass:
+    - "Building and breaking mass is visible from a distance; what you made stays where you made it."
+  Space:
+    - "Holding space reads on the map; you can tell whose space is whose without the HUD."
+  Party:
+    - "The rules are clear from the first ten seconds of play."
+
+mode_checks:
+  SkimRace:
+    - "Skimming a rail gives boost you can feel and see (trail, sound, speed lines)."
+  Regatta:
+    - "Every hull in the fleet can finish a lap at I1; the AI rivals stay in the race."
+
+extra:   # scenes that are not one card at one intensity
+  - id: Menu/Main
+    name: Main menu
+    mode: ""
+    checks:
+      - "The menu builds, the vessel carousel turns, and every arcade card opens its configure modal."

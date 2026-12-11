@@ -1,0 +1,219 @@
+# Faction work: what each faction type DOES in the world, absorbed from the 2025 FigJam board and checked against
+# today's lore.
+#
+# Source: the FigJam board "How players get, do, and learn things" (figma:D0I4I9BYyhU8bwVsZn8SYR, activity
+# 2025-07-09 to 2025-08-26; its recreation in the atlas is flow:how-players-get-do-learn, node ids kept). The board
+# lays the faction types out in three bands that are exactly today's three domains (FactionCatalog.DomainOf), and
+# gives every type a decision, a bid, a verb on cells, the key events it causes or prevents, and the trades it makes
+# with other types. Today's lore (Docs/Lore/factions.yaml, seeded 2026-12-09 from the pilots) keeps one line per type
+# and the work each founding faction gives a crew. This file keeps the 2025 design as data so the atlas can show it
+# beside the canon, and so `python3 Tools/Build/froglet_atlas canon` can check every founding faction's work against
+# its type's verbs (law:faction-is-its-work in laws.yaml).
+#
+# `now`: the FactionType today (Assets/_Scripts/Data/Inventory/FactionCatalog.cs). `status`: kept (designed in 2025
+# and still a type), renamed, dropped (designed in 2025, no type today), new (a type today the 2025 board never
+# designed). `lexicon`: words a founding faction's work uses when it is doing this type's work (the check reads
+# Docs/Lore/factions.yaml summaries). Node ids are FigJam ids on that board.
+board: figma:D0I4I9BYyhU8bwVsZn8SYR
+flow: flow:how-players-get-do-learn
+authored: ['2025-07-09', '2025-08-26']
+domains:
+  Ruby:
+    standing: notoriety
+    standing_node: '346:1636'
+    clout: Terminal clout and reward multiplier are based on bounty.
+    clout_node: '164:2465'
+    leaders_get: an unexplored region; members get region perks
+    leaders_node: '346:1603'
+  Gold:
+    standing: wealth
+    standing_node: '346:1653'
+    clout: Clout is based on omni crystals earned for the faction.
+    clout_node: '164:2486'
+    leaders_get: a trade route; members get route perks
+    leaders_node: '346:1595'
+  Jade:
+    standing: status
+    standing_node: '346:1676'
+    clout: Rank is based on individual promotion.
+    clout_node: '164:2411'
+    leaders_get: a station; members get station perks
+    leaders_node: '346:1551'
+ranks:
+  - {node: '156:1886', says: Enter the pool available to fill teams by spending prisms.}
+  - {node: '141:1722', says: Find people to play with repeatedly (teams); suggest team members.}
+  - {node: '141:1638', says: Form a team identity within the faction; invite members to your crew.}
+  - {node: '141:1666', says: Make map decisions that influence available missions for multiple crews, and bid on intel.}
+  - {node: '141:1646', says: Assign crews to generals and define faction goals that decide its competing factions.}
+  - {node: '156:2042', says: As long as you have a pilot connected to this faction you have this privilege.}
+  - {node: '156:2022', says: Privileges up to here are not lost with clout.}
+  - {node: '156:1950', says: Low performing generals have an automatic power shuffle.}
+  - {node: '156:1941', says: Low performing factions have an automatic power shuffle for leaders.}
+world_rules:
+  - id: cataclysm
+    node: '164:2667'
+    says: If the chain length of one domain of cells exceeds X, a cataclysm occurs and destroys the whole chain.
+  - id: key-events
+    node: '403:3908'
+    says: Key events add to a pilot's history only when the triggering faction's pilot took part; responding and
+      preventing factions are never appended. A pilot's backstory grows with key events (461:4833).
+  - id: researcher-mission
+    node: '164:2695'
+    says: Aggro fauna and kite them from Ruby or Gold cells adjacent to Jade middle chain links; easier missions break
+      up Ruby and Gold chains.
+types:
+  - type: Hunter
+    now: Hunter
+    status: kept
+    domain: Ruby
+    node: '141:918'
+    decides: Choose hunting grounds; bid on lifeform, artifact and information intel. Define the faction's primary thrill.
+    cells: Explore new cells.
+    events: [New cell type discovered (discover), King kaiju death (poach), artifact-rich regions (salvage), harvestable lifeforms (find)]
+    trades: [sells artifacts to Priests, sells intel to Researchers and Gatherers]
+    lexicon: [hunt, vault, lair, sighting, track, predator]
+  - type: Pirate
+    now: Pirate
+    status: kept
+    domain: Ruby
+    node: '141:881'
+    decides: Choose patrol cells; bid on shipping intel. Define what they hoard or want to be known for (reputation).
+    cells: Steal goods and shipping.
+    events: [Unique artifact stolen (plunder), cataclysm (mistakenly provoke)]
+    trades: [steals from Merchants]
+    lexicon: [hoard, raid, wreck, strip, stash, plunder]
+  - type: Activist
+    now: Activist
+    status: kept
+    domain: Ruby
+    node: '141:915'
+    decides: Choose cells to liberate; bid on cell distress intel. Define the faction's cause.
+    cells: Liberate weakened cells.
+    events: [Stronghold liberated, cathedral destroyed, population and cataclysm threat reduced]
+    trades: [Contractors thwart Hunters for them]
+    lexicon: [pen, break, free, liberat, open]
+  - type: Thief
+    now: Thief
+    status: kept
+    domain: Ruby
+    node: '116:1039'
+    decides: Choose regions to steal from; bid on station intel. Choose between priceless artifacts, anonymity and heists.
+    cells: Steal from stations (dead cells).
+    events: [Unique artifact stolen (steal)]
+    trades: [steals from Aristocrats]
+    lexicon: [lift, steal, heist, dispatch]
+  - type: Punk
+    now: ''
+    status: dropped
+    domain: Ruby
+    node: '141:912'
+    decides: Choose stations to harass; bid on station distress intel. Define the faction's cause.
+    cells: Harass stations; vandalize weakened cells and turrets in dying cells.
+    events: [Leave a lasting mark (deface), station omni crystal collected]
+    trades: [First responders clean up after them]
+    lexicon: [harass, deface, vandal]
+  - type: Explorer
+    now: Explorer
+    status: new
+    domain: Ruby
+    lexicon: [survey, chart, uncharted, edge]
+  - type: Merchant
+    now: Merchant
+    status: kept
+    domain: Gold
+    node: '141:1074'
+    decides: Decide which regions to service; bid on shortage and surplus information. Define the good the faction can always procure.
+    cells: Buy and sell at stations.
+    events: [Critical information or goods delivered (deliver), prevents unique artifact theft]
+    trades: [sells intel to Bounty hunters]
+    lexicon: [dispatch, convoy, cargo, deliver, port]
+  - type: Bounty hunter
+    now: BountyHunter
+    status: kept
+    domain: Gold
+    node: '141:1077'
+    decides: Decide the territory to hunt; bid on criminal sightings. Define the crime to reduce.
+    cells: Hunt criminal activity.
+    events: [High bounty target brought down (hunt)]
+    trades: [retrieves bounties from criminals]
+    lexicon: [bount, warrant, notorious]
+  - type: Gatherer
+    now: Gatherer
+    status: kept
+    domain: Gold
+    node: '116:1247'
+    decides: Decide territory spread; bid on lifeform information. Define the primary cash crop.
+    cells: Farm weakened cells; gather elemental crystals.
+    events: [Harvestable lifeforms (harvest), technological breakthrough (exploit), population extinction (overconsume)]
+    trades: [buys breakthroughs from Researchers and intel from Hunters]
+    lexicon: [harvest, gather, glean, farm]
+  - type: Contractor
+    now: Contractor
+    status: kept
+    domain: Gold
+    node: '141:1066'
+    decides: Decide territory spread; bid on other mission types. Define the type of contractor.
+    cells: Build strongholds, farms and stations.
+    events: [Cathedral completion (build), new station]
+    trades: [builds churches in Gold for Priests, pierces Jade chains for Preservationists, thwarts Hunters for Activists, builds farms for Gatherers, builds strongholds for Aristocrats]
+    lexicon: [lay prisms, breach, build, pressure]
+  - type: Athlete
+    now: Sport
+    status: renamed
+    domain: Gold
+    node: '116:1047'
+    decides: Join a tournament and increase territory; accept a sponsor; define something about spectator counts.
+    cells: Compete.
+    events: [Tournament completion (compete)]
+    lexicon: [course, race, crowd, skim, fly them]
+  - type: Aristocrat
+    now: Aristocrat
+    status: kept
+    domain: Jade
+    node: '141:1178'
+    decides: Choose what gets protected; decide where new stations are formed.
+    cells: Protect strongholds in weakened cells; manage stations.
+    events: [Station succession (succeed), new station, prevents theft, station omni collection and lasting marks]
+    lexicon: [patrol, core, aid, retake, hold]
+  - type: First responder
+    now: FirstResponder
+    status: kept
+    domain: Jade
+    node: '141:1110'
+    decides: Set up patrol routes; choose between cleaning up punk mischief, answering distress and repairing churches.
+    cells: Rescue everyone.
+    events: [Critical information bearer rescued (rescue), lasting mark cleaned]
+    lexicon: [stranded, derelict, rescue, safe, aboard]
+  - type: Preservationist
+    now: Preservationist
+    status: kept
+    domain: Jade
+    node: '141:1210'
+    decides: Bid on rare species sightings; choose regions to protect, take over or contract. Determine which species to protect; a cataclysm in their territory is an automatic demotion.
+    cells: Break domain chains in threatened cells.
+    events: [Cataclysm prevented, population extinction prevented, population and cataclysm threat reduced]
+    lexicon: [nursery, tend, no killing, protect]
+  - type: Researcher
+    now: Researcher
+    status: kept
+    domain: Jade
+    node: '116:1055'
+    decides: Bid on new sightings between flora, fauna and cell types; pick new territory to catalogue. Create media shared on the website; more likes, a better faction ranking.
+    cells: Observe and experiment.
+    events: [New cell type discovered (observe), king kaiju death published (pictures), technological breakthrough (experiment), new class, content or features developed (A/B testing)]
+    trades: [sells breakthroughs to Gatherers]
+    lexicon: [study, creature, bloom, catalog]
+  - type: Priest
+    now: Priest
+    status: kept
+    domain: Jade
+    node: '141:1250'
+    decides: Choose the structures the faction builds and where; bid on cell traffic information. Choose whether to provoke cataclysms or other grand missions.
+    cells: Build and maintain structures that yield crystal types on refresh rates set by size, complexity and integrity.
+    events: [Cathedral completion (build), cataclysm (provoke)]
+    lexicon: [shrine, vigil, rite]
+  - type: Diplomat
+    now: Diplomat
+    status: new
+    domain: Jade
+    lexicon: [accord, feud, treaty]

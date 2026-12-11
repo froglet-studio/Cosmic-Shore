@@ -12,10 +12,15 @@ score:
 | what the plate catches | what happens | points |
 |---|---|---|
 | an **opposing pilot** | the plate's all-element decaying debuff — every element stripped for four seconds, one **BEND** | **3** |
-| a **creature** (its heart inside the plate) | the Squirrel's joust: the heart is freed, the body unravels from the heart outward and stands as a skeleton, one **KILL** | **1** |
+| a **creature** (its heart inside the plate) | the Squirrel's joust: the heart is freed, the body unravels from the heart outward and stands as a skeleton, one **KILL** | every **5th** kill pays **3** (one bend) |
 
-First DOMAIN to **12 points** wins — four clean bends, twelve kills, or any mix. A pilot is worth
-three creatures so the wildlife half can shorten a match but never decide one on its own.
+First DOMAIN to **12 points** wins — four clean bends, twenty kills, or any mix.
+
+**The Charge standard (Garrett, 2026-12-09).** Undertow used to pay 1 per kill over Wildlife Liberation's
+550-creature swarm, and players stopped hunting each other. Like every Charge arcade game it now flies the standard
+wildlife (`Assets/Resources/ChargeWildlife.asset`, about 11 creatures of nine kinds, the Ray among them, very few
+QuadFish) instead of the arena's swarm, and five kills pay one bend (`ScoringRuleSO.creaturesPerPayout`). One table
+writes both: `Tools/Build/charge_wildlife.json`, `author_charge_wildlife.py`. The arena's cages are unchanged.
 
 So a round reads: **find a rival through the cages → dash beside them → the plate takes them, and
 everything behind you → drag the swarm through it on the way to the next.**

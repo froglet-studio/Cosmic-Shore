@@ -1,0 +1,52 @@
+{
+  "name": "crystal_fusion_spark",
+  "round": "R1 (Docs/Shaders/WORLD_LOOK_SKILL_PLAN.md section 8)",
+  "fact": "the crystal's first face has touched the hull: a few chips of it flick off the skin where it landed",
+  "layered_on": "every vessel's own hull fusion (CrystalHullFusion), which is unchanged; Garrett 2026-12-09: keep the per-vessel morphs, a bit more juice, don't overdo it",
+  "owner": {
+    "what": "the captured crystal",
+    "size": "crystal radius",
+    "radius_units": [1.5, 6.0],
+    "chase_distance_units": 17
+  },
+  "primitive": "shard_burst",
+  "rules": [1, 3, 4, 6, 7, 9, 10, 11, 13],
+  "shards": {
+    "shape_by_element": {
+      "Fusion": "mixed"
+    },
+    "why_shapes": "the omni crystal's four plates in turn: a fusion carries any element",
+    "count": 5,
+    "plate_radius": 0.1,
+    "thickness": 0.05,
+    "bevel": 0.22,
+    "seed": 20261210
+  },
+  "motion": {
+    "life_seconds": 0.22,
+    "in": "eased",
+    "in_share": 0.15,
+    "out": "dither",
+    "out_from": 0.55,
+    "reach": [0.55, 0.85],
+    "wake_cone_degrees": [0, 45],
+    "why_cone": "the burst throws against its course; the fusion passes a course into the skin, so the chips leave along the patch normal",
+    "stagger": 0.25,
+    "tumble_revolutions": [0.5, 1.0]
+  },
+  "payoff_seconds": 0.3,
+  "payoff_note": "the mate (CrystalHullFusionConfig mateSeconds 0.3): the spark is gone before the faces start to dissolve",
+  "colour": "the fusion faces' own material and block at the moment of contact (the pilot's domain pair by then); nothing keyed by element",
+  "material": "the fusion renderer's shared material, MaterialPropertyBlock only",
+  "budget": {
+    "triangles": 200,
+    "materials": 1,
+    "renderers": 5
+  },
+  "distances": {
+    "chase": 17,
+    "far": 1000,
+    "far_note": "under 2 px at 1,000 u and gone in 0.22 s; the fusion itself carries the far view",
+    "card": "not on a card: a moment of play"
+  }
+}

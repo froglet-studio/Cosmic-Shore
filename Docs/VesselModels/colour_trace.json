@@ -4,24 +4,24 @@
  "tool": "Tools/Build/colour_trace.py",
  "rule": "Every colour that reaches a pixel comes from the worn colour set. Photic holds the baked values; every other set computes its own from its pigments (colour_trace.py repaint). A colour is inert, a UI theme token, fixed (pure white, pure black), traced (an id below), or untraced (listed below: the work left).",
  "counts": {
-  "fixed": 2780,
-  "inert": 29888,
-  "token": 3666,
-  "traced": 2167,
-  "untraced": 18
+  "fixed": 2799,
+  "inert": 30317,
+  "token": 3676,
+  "traced": 2332,
+  "untraced": 17
  },
  "inert": {
-  "ambient-mode": 291,
+  "ambient-mode": 297,
   "camera-no-clear": 8,
-  "code-fallback": 146,
-  "code-inert": 220,
+  "code-fallback": 144,
+  "code-inert": 218,
   "debug": 91,
   "field-reviewed": 9,
-  "fog-off": 97,
-  "gradient-key-unused": 78,
-  "kit-legacy-field": 69,
-  "kit-selectable": 1265,
-  "material-stale": 961,
+  "fog-off": 99,
+  "gradient-key-unused": 48,
+  "kit-legacy-field": 84,
+  "kit-selectable": 1285,
+  "material-stale": 1245,
   "material-unused-prop": 21,
   "material-vector": 456,
   "post-identity": 8,
@@ -30,17 +30,17 @@
   "ps-module-off": 1206,
   "scene-not-in-build": 448,
   "script-missing": 19,
-  "selectable-no-tint": 420,
-  "shader-default": 285,
+  "selectable-no-tint": 415,
+  "shader-default": 286,
   "shader-node-dead": 31,
   "shader-not-drawn": 19,
   "stale-field": 17,
-  "subtractive-off": 97,
-  "tmp-colour-twin": 1586,
-  "tmp-face-cache": 1586,
+  "subtractive-off": 99,
+  "tmp-colour-twin": 1602,
+  "tmp-face-cache": 1602,
   "tmp-feature-off": 52,
-  "tmp-gradient-off": 6344,
-  "unreachable": 13565
+  "tmp-gradient-off": 6408,
+  "unreachable": 13607
  },
  "inert_why": {
   "scene-not-in-build": "a colour authored in a scene the player build does not ship (EditorBuildSettings)",
@@ -79,21 +79,21 @@
   "tmp-feature-off": "a TextMesh Pro material colour whose feature is off (no GLOW_ON, UNDERLAY_ON or BEVEL_ON keyword, outline width 0)"
  },
  "tokens": {
-  "ControlActive": 449,
-  "Cta": 262,
+  "ControlActive": 454,
+  "Cta": 264,
   "Danger": 18,
   "ElementCharge": 4,
   "ElementMass": 4,
   "ElementSpace": 4,
   "ElementTime": 4,
   "InactiveLight": 9,
-  "NeutralLightest": 735,
+  "NeutralLightest": 754,
   "Purchase": 37,
   "Sea": 7,
-  "SurfaceBlack": 198,
-  "SurfaceDark": 380,
-  "SurfaceLight": 219,
-  "SurfaceVeryDark": 253,
+  "SurfaceBlack": 195,
+  "SurfaceDark": 362,
+  "SurfaceLight": 229,
+  "SurfaceVeryDark": 248,
   "TextInactive": 1,
   "TextLight": 1065,
   "Tooltip": 17
@@ -438,7 +438,7 @@
     0.97
    ],
    "family": "blue",
-   "uses": 199,
+   "uses": 196,
    "where": [
     "Assets/Resources/Pilots/PilotProfileView.prefab Image",
     "Assets/_Prefabs/UI Elements/Guide/GuideCommsView.prefab Image",
@@ -484,7 +484,7 @@
     0.55
    ],
    "family": "blue",
-   "uses": 254,
+   "uses": 249,
    "where": [
     "Assets/Resources/UI/ToastNotificationItem.prefab Image",
     "Assets/_Prefabs/CORE/GameCanvas.prefab Image",
@@ -558,7 +558,7 @@
     1.0
    ],
    "family": "jade",
-   "uses": 451,
+   "uses": 456,
    "where": [
     "Assets/Resources/Pilots/PilotProfileView.prefab Image",
     "Assets/Resources/UI/ToastNotificationItem.prefab Image",
@@ -820,7 +820,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 381,
+   "uses": 363,
    "where": [
     "Assets/_Prefabs/CORE/GameCanvas.prefab Image",
     "Assets/_Prefabs/MaelStrom/MaelStromPlayerScoreCardContainer.prefab Image",
@@ -1157,7 +1157,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 220,
+   "uses": 230,
    "where": [
     "Assets/Resources/Pilots/PilotProfileView.prefab Image",
     "Assets/Resources/UI/ToastNotificationItem.prefab Image",
@@ -1423,7 +1423,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 736,
+   "uses": 755,
    "where": [
     "Assets/Resources/Pilots/PilotProfileView.prefab TextMeshProUGUI",
     "Assets/_Graphics/Materials/Shaders/UI/Presence_Orb.mat Material(CosmicShore/UI/Presence)",
@@ -1517,12 +1517,11 @@
     1.0
    ],
    "family": "blue",
-   "uses": 4,
+   "uses": 3,
    "where": [
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Settings/SettingsView.prefab GameSettingsPanelController",
     "Assets/_Scripts/UI/MiniGameHUD.cs code",
-    "Assets/_Scripts/UI/Modals/GameSettingsPanelController.cs code",
-    "Assets/_Scripts/UI/Scoreboard.cs code"
+    "Assets/_Scripts/UI/Modals/GameSettingsPanelController.cs code"
    ]
   },
   "ui:808599": {
@@ -1562,12 +1561,12 @@
     1.0
    ],
    "family": "blue",
-   "uses": 202,
+   "uses": 218,
    "where": [
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Arcade/ArcadeGameCard.prefab Image",
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigurePoolRow.prefab Image",
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Hangar/HangarView.prefab Image",
-    "Assets/_Prefabs/UI Elements/VesselHUD/AnglerHUDVariant.prefab Image",
-    "Assets/_Prefabs/UI Elements/VesselHUD/BrittleStarHUDVariant.prefab Image",
-    "Assets/_Prefabs/UI Elements/VesselHUD/DolphinHUDVariant.prefab BlastProfileGraphic"
+    "Assets/_Prefabs/UI Elements/VesselHUD/AnglerHUDVariant.prefab Image"
    ]
   },
   "ui:848484": {
@@ -1827,7 +1826,7 @@
     0.0
    ],
    "family": "lime",
-   "uses": 263,
+   "uses": 265,
    "where": [
     "Assets/Resources/Pilots/PilotProfileView.prefab Image",
     "Assets/_Prefabs/CORE/GameCanvas.prefab Image",
@@ -2228,7 +2227,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 364,
+   "uses": 388,
    "where": [
     "Assets/_Prefabs/CORE/GameCanvas.prefab Button",
     "Assets/_Prefabs/Spacevessels/Serpent.prefab Button",
@@ -2275,7 +2274,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 21,
+   "uses": 29,
    "where": [
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigureArenaView.prefab Button",
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigureMaelstromView.prefab Button",
@@ -2529,7 +2528,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 351,
+   "uses": 367,
    "where": [
     "Assets/_Prefabs/CORE/GameCanvas.prefab Button",
     "Assets/_Prefabs/Spacevessels/Serpent.prefab Button",
@@ -2546,12 +2545,12 @@
     0.3
    ],
    "family": "blue",
-   "uses": 44,
+   "uses": 48,
    "where": [
     "Assets/_Prefabs/CORE/GameCanvas.prefab Image",
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Arcade/ArcadeGameCard.prefab Image",
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Codex/CodexGuideTile.prefab Image",
-    "Assets/_Prefabs/UI Elements/Main Menu Screens/Codex/CodexTile.prefab Image",
-    "Assets/_Prefabs/UI Elements/Main Menu Screens/Codex/CodexView.prefab Image"
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Codex/CodexTile.prefab Image"
    ]
   },
   "ui:F6F7FF": {
@@ -3218,7 +3217,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 30,
+   "uses": 78,
    "where": [
     "Assets/_Graphics/Materials/AssemblySpindleMaterial.mat Material(Shader Graphs/SpindleGraph)",
     "Assets/_Graphics/Materials/Fauna/AmmonChargeSpindle.mat Material(Shader Graphs/SpindleGraph)",
@@ -3962,20 +3961,6 @@
    ],
    "palette": "JadeColors.SkimmerColor",
    "palette_scale": 1.002358
-  },
-  "world:0EC1B6": {
-   "role": "world",
-   "photic": [
-    0.055,
-    0.755,
-    0.712,
-    1.0
-   ],
-   "family": "jade",
-   "uses": 1,
-   "where": [
-    "Assets/_Graphics/Materials/SwordfishSwordTracerMaterial.mat Material(Custom/ViewAngleBasedColorBlendHDR)"
-   ]
   },
   "world:0F157B": {
    "role": "world",
@@ -5076,11 +5061,12 @@
     1.0
    ],
    "family": "band~jade",
-   "uses": 3,
+   "uses": 4,
    "where": [
     "Assets/_SO_Assets/Environment/SolitonTunnel/SolitonNetwork.asset SolitonTunnelConfigSO",
     "Assets/_SO_Assets/Environment/SolitonTunnel/SolitonTunnel.asset SolitonTunnelConfigSO",
-    "Assets/_Scripts/Controller/Environment/SolitonTunnel/SolitonTunnelConfigSO.cs code"
+    "Assets/_Scripts/Controller/Environment/SolitonTunnel/SolitonTunnelConfigSO.cs code",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/MeerkatSolitonExecutor.cs code"
    ]
   },
   "world:500A14": {
@@ -5168,6 +5154,20 @@
     "Assets/_Prefabs/Environment/Materials/FX/fx_RedCrackle.prefab ParticleSystem"
    ]
   },
+  "world:5A2205": {
+   "role": "world",
+   "photic": [
+    0.35294117647058826,
+    0.13333333333333333,
+    0.0196078431372549,
+    1.0
+   ],
+   "family": "fire",
+   "uses": 1,
+   "where": [
+    "Assets/_Scripts/Controller/Vessel/Crew/GobyPistol/GobyPistolDuo.cs code"
+   ]
+  },
   "world:5C0D0F": {
    "role": "world",
    "photic": [
@@ -5235,7 +5235,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 29,
+   "uses": 77,
    "where": [
     "Assets/_Graphics/Materials/AssemblySpindleMaterial.mat Material(Shader Graphs/SpindleGraph)",
     "Assets/_Graphics/Materials/Fauna/AmmonChargeSpindle.mat Material(Shader Graphs/SpindleGraph)",
@@ -5933,20 +5933,6 @@
    "where": [
     "Assets/Resources/Voyages/Voyage.asset VoyageToyDefinitionSO",
     "Assets/_Scripts/ScriptableObjects/Voyages/VoyageToyDefinitionSO.cs code"
-   ]
-  },
-  "world:99FFF7": {
-   "role": "world",
-   "photic": [
-    0.6,
-    1.0,
-    0.97,
-    1.0
-   ],
-   "family": "jade",
-   "uses": 1,
-   "where": [
-    "Assets/_Graphics/Materials/SwordfishSwordTracerMaterial.mat Material(Custom/ViewAngleBasedColorBlendHDR)"
    ]
   },
   "world:9DFF2E": {
@@ -7453,6 +7439,20 @@
     "Assets/_Scripts/Controller/Arcade/Switchback/SwitchbackBlastAI.cs code"
    ]
   },
+  "world:FF8A3D": {
+   "role": "world",
+   "photic": [
+    1.0,
+    0.5411764705882353,
+    0.23921568627450981,
+    1.0
+   ],
+   "family": "band~fire",
+   "uses": 1,
+   "where": [
+    "Assets/_Scripts/Controller/Vessel/Crew/GobyPistol/GobyPistolDuo.cs code"
+   ]
+  },
   "world:FF8A7C": {
    "role": "world",
    "photic": [
@@ -8207,14 +8207,6 @@
    "component": "code",
    "field": "Color whipRimColor = new Color(1f, 0.12f, 0.08f, 1f);",
    "id": "world:FF1F14",
-   "why": "a colour literal in runtime code: read it through ColorTrace.Retrace(role, colour) where it paints"
-  },
-  {
-   "file": "Assets/_Scripts/UI/Scoreboard.cs",
-   "line": 974,
-   "component": "code",
-   "field": ": Color.gray;",
-   "id": "ui:808080",
    "why": "a colour literal in runtime code: read it through ColorTrace.Retrace(role, colour) where it paints"
   }
  ]

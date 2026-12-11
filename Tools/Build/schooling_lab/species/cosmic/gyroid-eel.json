@@ -1,0 +1,67 @@
+{
+  "name": "Gyroid Eel",
+  "n": 150,
+  "genome": {
+    "r_sep": 1.0,
+    "r_ali": 3.3666382877737067,
+    "r_coh": 6.02769183844173,
+    "w_sep": 1.7999999999999998,
+    "w_ali": 2.4545988623020363,
+    "w_coh": 0.19259769389789483,
+    "v_min": 0.9,
+    "v_max": 1.6,
+    "turn": 0.25,
+    "blind": 0.3,
+    "level": 0.0,
+    "mill": 0.0,
+    "pulse_amp": 0.0,
+    "pulse_hz": 0.1,
+    "pulse_sync": 0.0,
+    "noise": 0.044247000196856706,
+    "home": 0.2,
+    "leader_frac": 0.0,
+    "leader_w": 0.0,
+    "pred_w": 0.0,
+    "pred_r": 6.0,
+    "split": 0.0,
+    "vert_osc": 1.2074386762825038
+  },
+  "target": {
+    "polar": 0.6,
+    "flatness": 0.3,
+    "extent": 6.0,
+    "speed_cv": 0.12
+  },
+  "achieved": {
+    "polar": 0.8055257356868183,
+    "mill": 0.05171120990830414,
+    "nnd": 1.0099628828021185,
+    "extent": 5.870724554181496,
+    "flatness": 0.49136412352022424,
+    "speed_cv": 0.07452302659489617,
+    "groups": 1.75
+  },
+  "score": -0.582140833957015,
+  "style": {
+    "bg": [
+      10,
+      2,
+      20
+    ],
+    "body": [
+      200,
+      120,
+      255
+    ],
+    "accent": [
+      120,
+      255,
+      200
+    ],
+    "glyph": "eel",
+    "scale": 1.5,
+    "view": 0.8,
+    "orbit": 0.006
+  },
+  "notes": "Eels that drape into an undulating minimal-surface sheet, folding through crystal lattices; ships that skim the sheet ride its wave crests."
+}

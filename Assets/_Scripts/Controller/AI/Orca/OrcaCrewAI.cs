@@ -112,7 +112,8 @@ namespace CosmicShore.Gameplay
             if (_rng.NextDouble() < 1.5 * dt)   // the lab re-rolls its aim error 5% of its 30 Hz steps; a sniper steadies its aim
                 t.Noise = RandDir() * (Gauss() * _skill.AimNoiseDeg * OrcaCrewCore.Deg2Rad * (s == SniperSeat ? 0.4f : 1f));
             float dm = Vector3.Distance(U(mount), tg.Position);
-            bool crystal = tg.Kind == TargetKind.Omni || tg.Kind == TargetKind.Crystal;
+            // a crystal or a ring is a missile's job: only a flown missile collects one or threads one for the hull
+            bool crystal = tg.Kind == TargetKind.Omni || tg.Kind == TargetKind.Crystal || tg.Kind == TargetKind.Ring;
             bool useGun = _cfg.GunsOn && !crystal && dm < gr && GunReady(s);
             float speed = useGun ? (s == FastGunSeat ? _cfg.FastGunRoundSpeed : s == BombSeat ? _cfg.BombSpeed : 1e9f) : _s.MissileSpeed;
             var aim = OrcaCrewCore.LeadAim(mount, N(transform.position), N(tg.Position), N(tg.Velocity), speed, _skill.Lead, t.Noise);
@@ -126,7 +127,7 @@ namespace CosmicShore.Gameplay
 
         void MissileAI(int s, OrcaMissile m)
         {
-            var tg = TargetFor(s, U(m.Position), _s.MissileSpeed * _s.MissileLife * 0.8f, _mags[s].Count + 1);
+            var tg = TargetFor(s, U(m.Position), _s.MissileSpeed * _s.MissileLife * 0.8f, _mags[s].Count + 1, inFlight: true);
             if (tg.Kind == TargetKind.None) { m.StickYaw = m.StickPitch = m.StickRoll = 0f; return; }
             var pos = U(m.Position);
             float d = Vector3.Distance(pos, tg.Position), lt = d / Mathf.Max(1f, MissileSpeed) * _skill.Lead;
@@ -139,11 +140,18 @@ namespace CosmicShore.Gameplay
         }
 
         // The lab's bestTarget: an omni crystal when the seat's magazine runs low, else the nearest rival hull or hostile
-        // prism, else any crystal. Re-picked every aiRetargetSeconds.
-        Target TargetFor(int s, Vector3 from, float reach, int mag)
+        // prism, else any crystal. Re-picked every aiRetargetSeconds. In a coached race the hull's next ring comes first
+        // (RingShot): a flown missile threads it for the hull.
+        Target TargetFor(int s, Vector3 from, float reach, int mag, bool inFlight = false)
         {
-            if (Time.time < _retargetAt[s] && _targets[s].Kind != TargetKind.None) return Refresh(_targets[s]);
+            if (Time.time < _retargetAt[s] && _targets[s].Kind != TargetKind.None)
+            {
+                if (_targets[s].Kind != TargetKind.Ring) return Refresh(_targets[s]);
+                // a ring target is the NEXT ring, so once this missile (or the hull) threads one it moves on to the one after
+                if (RingShot(s, from, reach, mag, inFlight, out var next)) return _targets[s] = next;
+            }
             _retargetAt[s] = Time.time + _cfg.AiRetargetSeconds;
+            if (RingShot(s, from, reach, mag, inFlight, out var ring)) return _targets[s] = ring;
             float best = float.MaxValue;
             var pick = default(Target);
             void Offer(TargetKind kind, Vector3 p, Vector3 v, float cost, Transform follow = null) { if (cost < best) { best = cost; pick = new Target { Kind = kind, Position = p, Velocity = v, Follow = follow }; } }
@@ -188,6 +196,23 @@ namespace CosmicShore.Gameplay
                 }
             _targets[s] = pick;
             return pick;
+        }
+
+        // A ring shot (Garrett 2026-12-09: the missiles go through the rings so the hull does not have to): in a race whose
+        // coach names the rings, the hull's next ring, while it is inside the missile's reach and not so near the hull that
+        // the hull is there in a moment anyway. One ring missile in the air a crew: a seat whose missile flies goes on
+        // through the rings after; another seat leaves the rings to it.
+        bool RingShot(int s, Vector3 from, float reach, int mag, bool inFlight, out Target target)
+        {
+            target = default;
+            if (!_cfg.AIRingShots || RaceCoach == null || mag <= 0) return false;
+            if (!RaceCoach.TryGetRingAhead(this, 0, out var ring)) return false;
+            if (Vector3.Distance(from, ring.Position) >= reach) return false;
+            if (!inFlight && Vector3.Distance(transform.position, ring.Position) < _cfg.AIRingShotMinDistance) return false;
+            for (int o = Helm + 1; o < Seats; o++)
+                if (o != s && _missiles[o] != null && _targets[o].Kind == TargetKind.Ring) return false;
+            target = new Target { Kind = TargetKind.Ring, Position = ring.Position };
+            return true;
         }
 
         // a held hull target follows its hull between re-picks; a crystal or prism stays where it was picked

@@ -1,0 +1,45 @@
+{
+  "_about": "The Charge standard (Garrett, 2026-12-09): every Charge arcade game spawns a varied handful of wildlife that pays small points, and a hit on a pilot is worth clearly more. Written into the game by Tools/Build/author_charge_wildlife.py. creatures_per_hit kills pay one signature hit (payout = that game's signature hit points). keep_arena_fauna: the arena's own creatures are part of the game (a school, a host, a herd) and stay, with the standard species after them.",
+  "creatures_per_hit": 5,
+  "card_line": "Creatures score too, {n} of them are worth one hit on a pilot.",
+  "species": [
+    {"name": "Ray Charge", "source": "Ray Fauna Charge", "floor": 2, "cap": 3},
+    {"name": "Ray Space", "source": "Ray Fauna Space", "floor": 1, "cap": 2},
+    {"name": "Plume Time", "source": "Plume Fauna Time", "floor": 1, "cap": 2},
+    {"name": "Lantern Mass", "source": "Lantern Fauna Mass", "floor": 1, "cap": 2},
+    {"name": "Ammon Space", "source": "Ammon Fauna Space", "floor": 1, "cap": 2},
+    {"name": "Nettle Charge", "source": "Nettle Fauna Charge", "floor": 1, "cap": 2},
+    {"name": "Clawfish Mass", "source": "Clawfish Fauna Mass", "floor": 1, "cap": 2},
+    {"name": "Brittlestar Space", "source": "Brittlestar Fauna Space", "floor": 1, "cap": 2},
+    {"name": "Shark Time", "source": "Shark Fauna Time", "floor": 1, "cap": 1},
+    {"name": "QuadFish Time", "source": "QuadFish Fauna Time", "floor": 1, "cap": 2}
+  ],
+  "games": {
+    "Bends":       {"payout": 1},
+    "Bullrush":    {"payout": 1},
+    "CleanerRam":  {"payout": 1},
+    "Corona":      {"payout": 1},
+    "DogFight":    {"payout": 10, "_why": "a missile's shockwave tier, the least a rocket pays; ten bullets"},
+    "Dustup":      {"payout": 1},
+    "Flatline":    {"payout": 8, "_why": "a cord or saber strike, the hull's signature hit"},
+    "Flitstrike":  {"payout": 1},
+    "Jackstraw":   {"payout": 1},
+    "Kelpwood":    {"payout": 1, "keep_arena_fauna": true},
+    "Larder":      {"payout": 1},
+    "Marionette":  {"payout": 1, "keep_arena_fauna": true},
+    "PodHunt":     {"payout": 1},
+    "Railrush":    {"payout": 1},
+    "Riposte":     {"payout": 1},
+    "Sentry":      {"payout": 1},
+    "SerpentHood": {"payout": 1},
+    "Shockfront":  {"payout": 1},
+    "Snap":        {"payout": 1, "keep_arena_fauna": true},
+    "Standoff":    {"payout": 1},
+    "Stingherd":   {"payout": 1, "keep_arena_fauna": true},
+    "Undertow":    {"payout": 3, "_why": "a bend"}
+  },
+  "not_covered": {
+    "Joust": "scores Jousts, a count each client reports for itself (NetworkJoustCollisionTurnMonitor); a server-side payout would be overwritten",
+    "Broadside": "the Charge ARENA, balanced on the Broadside judge; Garrett asked about the arcade games"
+  }
+}

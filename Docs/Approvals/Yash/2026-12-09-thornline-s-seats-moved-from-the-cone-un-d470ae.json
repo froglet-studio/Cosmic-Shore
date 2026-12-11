@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-09-thornline-s-seats-moved-from-the-cone-un-d470ae",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-09T05:44:21+00:00",
+  "area": "Thornline's start (the Shrike's Time game), and the start of every Time switch game",
+  "summary": "Thornline's seats moved from the cone under the pole to behind the start thorn on the first leg's line (500 u, a ring 34 u apart, never nearer the line than 24 u), aimed 6.5 u off its centre: the gun sling still anchors on the start thorn for every seat and the nose points through the first ring (1.7 deg worst). The walk gained SeatsFit and OnStartingNose; legs, bends, snipes and clock unchanged over 400 seeds; the AI replica's rows are as fast or faster. Switchback, Waystation, Breakwater and the other gate races now start pointed through their first switch (RaceStartGrid).",
+  "why": "Garrett, 2026-12-09: every Time game should start pointed at the first ring and the second, at every player count, Thornline included.",
+  "branch": "claude/time-start-grid",
+  "commit": "e89630550",
+  "paths": [
+    "Assets/_Scripts/Controller/Arcade/Racing/GateRaceController.StartLine.cs",
+    "Assets/_Scripts/Controller/Arcade/Racing/RaceStartGrid.cs",
+    "Assets/_Scripts/Controller/Arcade/THORNLINE.md",
+    "Assets/_Scripts/Controller/Arcade/Thornline"
+  ]
+}

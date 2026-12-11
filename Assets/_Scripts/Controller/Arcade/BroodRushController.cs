@@ -66,6 +66,7 @@ namespace CosmicShore.Gameplay
 
         public override void OnNetworkDespawn()
         {
+            gameData.VolumeLedger.SetZone(null);
             onFaunaWaveSpawned.OnRaised -= HandleFaunaWave;
             gameData.OnMiniGameTurnStarted.OnRaised -= HandleTurnStarted;
             gameData.OnMiniGameTurnEnd.OnRaised -= HandleTurnEnded;
@@ -84,11 +85,19 @@ namespace CosmicShore.Gameplay
         {
             _turnActive = true;
 
+            Cell nucleusCell = null;
             var cells = Cell.ActiveCellsSnapshot;
             for (int i = 0; i < cells.Count; i++)
             {
-                if (cells[i]) cells[i].RestartSpawnerForMode();
+                if (!cells[i]) continue;
+                cells[i].RestartSpawnerForMode();
+                if (!nucleusCell && cells[i].HasNucleusControlZone) nucleusCell = cells[i];
             }
+
+            // The match is won in the nucleus, so the pilots' books count only what happens there (Garrett, 2026-12-09):
+            // mass laid, grown, shielded, destroyed or stolen in the feeding ground outside scores nothing, and the end
+            // count measures only the prisms inside. VolumeBooksAudit checks it inside and out.
+            gameData.VolumeLedger.SetZone(nucleusCell ? nucleusCell.IsInsideNucleus : null);
         }
 
         void HandleTurnEnded() => _turnActive = false;

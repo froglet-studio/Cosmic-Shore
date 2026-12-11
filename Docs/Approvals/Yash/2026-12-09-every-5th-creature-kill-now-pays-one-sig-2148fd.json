@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-09-every-5th-creature-kill-now-pays-one-sig-2148fd",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-09T07:30:16+00:00",
+  "area": "Cell.cs and the arcade Charge games' scoring",
+  "summary": "Every 5th creature kill now pays one signature hit into CombatPoints in 22 Charge games (ScoringRuleSO.creaturesPerPayout, CombatHitScoring.CreditCreatureKill, called from StatsManager.LifeformKilled and Player.ReportFaunaKill_ServerRpc); Undertow's own kill fold is retired into it. Cell.FaunaRoster swaps in the Charge wildlife roster for those games. Garrett 2026-12-09.",
+  "branch": "claude/project-thread-xftu27",
+  "commit": "fd596c686"
+}

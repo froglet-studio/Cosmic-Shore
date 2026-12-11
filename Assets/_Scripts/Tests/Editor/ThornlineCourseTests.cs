@@ -288,24 +288,10 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void Every_seat_is_the_same_sling_from_the_start_thorn_and_its_line_is_clear()
+        public void Every_seat_is_the_same_sling_from_the_start_thorn_and_faces_the_first_ring_through_it()
         {
-            for (int count = 1; count <= 8; count++)
-            {
-                var poses = ThornlineCourse.StartPoses(count);
-                Assert.AreEqual(count, poses.Length);
-                foreach (var pose in poses)
-                {
-                    Vector3 to = ThornlineCourse.StartThorn - pose.position;
-                    Assert.AreEqual(ThornlineCourse.StartSeatDistance, to.magnitude, 0.01f, "every seat is one distance from the start thorn");
-                    Assert.Less(Vector3.Angle(pose.rotation * Vector3.forward, to), 0.1f, "every seat faces the start thorn");
-                    Assert.Less(to.magnitude, ThornlineCourse.SlingRange, "the start thorn is in sling range");
-                    Assert.Greater(to.magnitude, ThornlineCourse.AiSlingMinDistance, "an AI can sling to it on the gun");
-                    Assert.Greater(ThornlineCourse.DistanceToSegment(Vector3.zero, pose.position, ThornlineCourse.StartThorn),
-                        ThornlineCourse.DefaultInnerRadius + ThornlineCourse.CoreMargin, "a seat's line grazes the nucleus");
-                }
-            }
             var thorns = new List<Vector3>();
+            float worstSecond = 0f;
             for (int i = 1; i <= 4; i++)
             {
                 var s = ThornlineCourse.ForIntensity(i);
@@ -313,8 +299,47 @@ namespace CosmicShore.Tests
                 {
                     Course(i, seed, thorns);
                     Assert.IsTrue(ThornlineCourse.SeatsClear(s, thorns, out string why), $"I{i} seed {seed}: {why}");
+                    Vector3 firstLeg = thorns[1] - thorns[0];
+                    Vector3 ring0 = (thorns[0] + thorns[1]) * 0.5f, axis0 = firstLeg.normalized;
+                    Vector3 ring1 = (thorns[1] + thorns[2]) * 0.5f;
+                    float startSize = s.ThornSize * ThornlineCourse.StartThornScale;
+                    for (int count = 1; count <= ThornlineCourse.StartSeatsCovered; count++)
+                    {
+                        var poses = ThornlineCourse.StartPoses(count, firstLeg);
+                        Assert.AreEqual(count, poses.Length);
+                        for (int p = 0; p < count; p++)
+                        {
+                            Vector3 seat = poses[p].position, fwd = poses[p].rotation * Vector3.forward;
+                            string at = $"I{i} seed {seed}, {count} pilots, seat {p}";
+                            Assert.AreEqual(ThornlineCourse.StartSeatDistance, (ThornlineCourse.StartThorn - seat).magnitude, 0.01f,
+                                $"{at}: every seat is one distance from the start thorn");
+                            Assert.GreaterOrEqual(ThornlineCourse.AnchorAlong(seat, fwd, ThornlineCourse.StartThorn, startSize), 0f,
+                                $"{at}: the sling on the gun anchors on the start thorn");
+                            Assert.Greater(ThornlineCourse.StartSeatDistance, ThornlineCourse.AiSlingMinDistance, "an AI can sling to it on the gun");
+                            // The nose carries on through the first ring, past the start thorn.
+                            float along = Vector3.Dot(ring0 - seat, axis0) / Vector3.Dot(fwd, axis0);
+                            Vector3 hit = seat + fwd * along;
+                            Assert.Less((hit - ring0).magnitude, s.RingRadius - ThornlineCourse.HullRadius,
+                                $"{at}: the nose points through the first ring");
+                            worstSecond = Mathf.Max(worstSecond, Vector3.Angle(fwd, ring1 - seat));
+                            int onNose = 0;
+                            for (int k = 0; k < thorns.Count; k++)
+                                if (Vector3.Dot(thorns[k] - seat, fwd) > 0f
+                                    && ThornlineCourse.DistanceToSegment(thorns[k], seat, seat + fwd * ThornlineCourse.SlingRangeOfLance)
+                                       < ThornlineCourse.LanceRadiusMax + ThornlineCourse.LanceCountPad) onNose++;
+                            Assert.LessOrEqual(onNose, 1, $"{at}: the gun pose arms the lance (two thorns on the nose)");
+                            Assert.LessOrEqual(seat.magnitude, ThornlineCourse.StartSeatShell + 0.01f, $"{at}: the seat is inside the shell");
+                            Assert.Greater(ThornlineCourse.DistanceToSegment(Vector3.zero, seat, ThornlineCourse.StartThorn),
+                                s.InnerRadius + ThornlineCourse.CoreMargin, $"{at}: a seat's line grazes the nucleus");
+                            for (int q = 0; q < p; q++)
+                                Assert.GreaterOrEqual((poses[q].position - seat).magnitude, ThornlineCourse.StartSeatSpacing - 0.01f,
+                                    $"{at}: seats {q} and {p} crowd each other");
+                            Assert.Less(Vector3.Angle(poses[p].rotation * Vector3.up, Vector3.up), 45f, $"{at}: the seat is level");
+                        }
+                    }
                 }
             }
+            Assert.Less(worstSecond, 45f, "the second ring lies well ahead of every seat after the first bend");
         }
 
         [Test]

@@ -4,8 +4,10 @@
   python3 Tools/Build/froglet_atlas check            # validate every view, write nothing
   python3 Tools/Build/froglet_atlas list             # views, sizes, lenses
   python3 Tools/Build/froglet_atlas self-test        # the checks refuse what they must
+  python3 Tools/Build/froglet_atlas terms [--write] [--strict]   # the glossary (Docs/LoopAtlas/glossary.yaml)
 
-Contract: Docs/LoopAtlas/VIEWS.md.
+Contract: Docs/LoopAtlas/VIEWS.md. Words: Docs/LoopAtlas/GLOSSARY.md. How to add a view, lens, workbench or tool:
+Docs/LoopAtlas/CONTRIBUTING.md.
 """
 from __future__ import annotations
 
@@ -14,6 +16,7 @@ import base64
 import gzip
 import importlib.util
 import json
+import re
 import shutil
 import sys
 import time
@@ -201,6 +204,61 @@ def link_views(views: list[fa.View]) -> tuple[dict, int]:
     return owner, unresolved
 
 
+NEAR_K, NEAR_HUB, NEAR_MIN_SHARED = 3, 300, 2
+
+
+def near_links(views: list[fa.View], xref: dict) -> int:
+    """Write `near` ("Closest across sources") onto every record: the few records in OTHER views it shares the most
+    specific neighbours with (Adamic-Adar over every relation and `x` twin, hubs over NEAR_HUB links skipped), so a
+    card leads to the most related thing in another medium even when no session linked the two. Returns the count."""
+    import math
+    adj: dict[str, set] = {}
+    home: dict[str, str] = {}
+    for v in views:
+        if v.external:
+            continue
+        for id, r in v.records.items():
+            if id.startswith("bucket:"):
+                continue
+            home.setdefault(id, v.id)
+            for name, lst in r.get("r", {}).items():
+                if name == "near":
+                    continue
+                for t in lst:
+                    if t in xref and t != id and not t.startswith("bucket:"):
+                        adj.setdefault(id, set()).add(t)
+                        adj.setdefault(t, set()).add(id)
+            for t in r.get("x", []):
+                if t in xref and t != id:
+                    adj.setdefault(id, set()).add(t)
+                    adj.setdefault(t, set()).add(id)
+    weight = {n: 1 / math.log(len(s) + 1) for n, s in adj.items() if 2 <= len(s) <= NEAR_HUB}
+    added = 0
+    for v in views:
+        if v.external:
+            continue
+        for id, r in v.records.items():
+            mine = adj.get(id)
+            if not mine:
+                continue
+            score: dict[str, float] = {}
+            shared: dict[str, int] = {}
+            for n in mine:
+                w = weight.get(n)
+                if not w:
+                    continue
+                for b in adj[n]:
+                    if b == id or b in mine or b not in weight or b in r.get("x", ()) or home.get(b, v.id) == v.id:
+                        continue
+                    score[b] = score.get(b, 0) + w
+                    shared[b] = shared.get(b, 0) + 1
+            best = sorted((b for b in score if shared[b] >= NEAR_MIN_SHARED), key=lambda b: (-score[b], b))[:NEAR_K]
+            if best:
+                r.setdefault("r", {})["near"] = best
+                added += 1
+    return added
+
+
 def code_loop_links() -> dict:
     """L: id -> the code ids the Code Atlas links to it (its `code` relation), read once from the shards."""
     idx_p = fa.ATLAS / "code-out" / "index.json"
@@ -277,6 +335,52 @@ def fnv1a(s: str) -> int:
     return h
 
 
+WB_FIELD_KEYS = {"id", "label", "from", "pick", "long", "choices"}
+
+
+def workbenches(path: Path | None = None) -> dict:
+    """Docs/LoopAtlas/model/workbenches.yaml, checked: what a card can do (the action bar, and the workbenches)."""
+    import yaml
+    path = path or fa.ATLAS / "model" / "workbenches.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    seen = set()
+    for sk in data.get("skills") or []:
+        re.compile(sk.get("match", ""))
+        if not sk.get("use") or not all(str(u).startswith("/") for u in sk["use"]):
+            raise ValueError(f"workbenches.yaml: a skills entry needs use: [/skill, ...]: {sk}")
+    for a in data.get("actions") or []:
+        if not a.get("id") or not a.get("label"):
+            raise ValueError(f"workbenches.yaml: an action needs id and label: {a}")
+    for w in data.get("workbenches") or []:
+        wid = w.get("id", "")
+        if not re.fullmatch(r"[a-z][a-z0-9-]*", wid) or wid in seen:
+            raise ValueError(f"workbenches.yaml: bad or repeated id {wid!r}")
+        seen.add(wid)
+        f = w.get("for") or {}
+        if not (f.get("ids") or f.get("kinds")):
+            raise ValueError(f"workbenches.yaml: {wid} needs for.ids or for.kinds")
+        if f.get("ids"):
+            re.compile(f["ids"])
+        if not w.get("opens") and not w.get("fields"):
+            raise ValueError(f"workbenches.yaml: {wid} needs opens or fields")
+        if w.get("fields"):
+            areas = {x["id"] for x in (yaml.safe_load((fa.ATLAS / "model" / "items.yaml").read_text()) or {}).get("areas", [])}
+            if w.get("area") not in areas:
+                raise ValueError(f"workbenches.yaml: {wid} writes an idea, so it needs an items.yaml area")
+            ids = set()
+            for fl in w["fields"]:
+                if set(fl) - WB_FIELD_KEYS or not isinstance(fl.get("id"), str):
+                    raise ValueError(f"workbenches.yaml: {wid} field {fl}")
+                ids.add(fl["id"])
+            for key in ("title", "note", "prompt"):
+                for name in re.findall(r"\{(\w+)\}", w.get(key, "")):
+                    if name not in ids | {"name", "id", "path", "skills"}:
+                        raise ValueError(f"workbenches.yaml: {wid} {key} names {{{name}}}, which no field fills")
+    data["areas"] = [{k: a[k] for k in ("id", "name", "owner") if a.get(k)}
+                     for a in (yaml.safe_load((fa.ATLAS / "model" / "items.yaml").read_text()) or {}).get("areas", [])]
+    return data
+
+
 def write(views: list[fa.View], out: Path, xref: dict):
     if out.exists():
         shutil.rmtree(out)
@@ -286,6 +390,13 @@ def write(views: list[fa.View], out: Path, xref: dict):
         d = out / v.id
         d.mkdir(parents=True, exist_ok=True)
         man = v.manifest()
+        try:  # the view's keeper: what it was built from (Tools/Build/atlas_keeper.py, VIEWS.md 5.9)
+            import atlas_keeper  # noqa: PLC0415
+            kept = atlas_keeper.keeper_facts(v.id, v.src)
+            if kept:
+                man["kept"] = kept
+        except ImportError:
+            pass
         if v.external:
             man.update(v.external_meta)
             if v.external_meta.get("nodes"):
@@ -316,13 +427,71 @@ def write(views: list[fa.View], out: Path, xref: dict):
                                     "file": f"views/lenses/{lens['id']}.json", "count": len(lens["values"])})
     index["xref"] = {k: v for k, v in xref.items() if len(v) > 1 or True}
     (out / "atlas.json").write_text(json.dumps(index, separators=(",", ":"), ensure_ascii=False))
+    (out / "workbenches.json").write_text(json.dumps(workbenches(), separators=(",", ":"), ensure_ascii=False))
+    from froglet_atlas import access  # noqa: PLC0415  who may do what (model/access.yaml, ACCESS.md)
+    (out / "access.json").write_text(json.dumps(access.page_json(access.load()), separators=(",", ":"), ensure_ascii=False))
+    # Amoebius test scenes for the cards' Test scenes section (the tests view's generator owns the catalogue)
+    tests = sys.modules.get("froglet_atlas.views.tests")
+    if tests is None:
+        spec = importlib.util.spec_from_file_location("froglet_atlas.views.tests", Path(__file__).parent / "views" / "tests.py")
+        tests = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tests)
+    (out / "scenes.json").write_text(json.dumps(tests.scenes_json(fa.REPO), separators=(",", ":"), ensure_ascii=False))
     return index
+
+
+def copy_record_images(out: Path, html_dir: Path) -> int:
+    """Each record's pictures and mesh (`img`, `tx`, `mesh`) are copied beside the page."""
+    n = 0
+    for rj in out.glob("*/records.json"):
+        try:
+            recs = json.loads(rj.read_text())
+        except ValueError:
+            continue
+        for r in recs.values() if isinstance(recs, dict) else []:
+            for key in ("img", "mesh", "tx", "big"):
+                n += _copy_pic(r.get(key) if isinstance(r, dict) else None, html_dir)
+    return n
+
+
+BUNDLED = ("previews/", "meshes/", "portraits/", "scenes/")  # from previews-out, each folder sent as one bundle
+
+
+def _copy_pic(img, html_dir: Path) -> int:
+    """icons/<path under Assets/> comes from the repo; previews/ and meshes/ from Tools/Build/asset_previews.py."""
+    if not (isinstance(img, str) and img.startswith(("icons/",) + BUNDLED)) or ".." in img:
+        return 0
+    src = fa.REPO / "Assets" / img[len("icons/"):] if img.startswith("icons/") else fa.ATLAS / "previews-out" / img
+    dst = html_dir / img
+    if not src.exists() or dst.exists():
+        return 0
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dst)
+    return 1
+
+
+def bundle_previews(html_dir: Path) -> None:
+    """previews/*.png -> previews.json (data URLs) and meshes/*.json -> meshes.json, keyed by their served path: the
+    map artifact holds at most 512 files, so the ~550 asset previews ship as two files the page fetches when needed."""
+    import base64
+    pic = lambda f: ("data:image/jpeg;base64," if f.suffix == ".jpg" else "data:image/png;base64,") + \
+        base64.b64encode(f.read_bytes()).decode()  # noqa: E731
+    for folder, bundle, read in (("previews", "previews.json", pic), ("portraits", "portraits.json", pic),
+                                 ("scenes", "scenes.json", pic), ("meshes", "meshes.json", lambda f: json.loads(f.read_text()))):
+        root = html_dir / folder
+        if not root.exists():
+            continue
+        out = {f"{folder}/{f.name}": read(f) for f in sorted(root.iterdir()) if f.is_file()}
+        (html_dir / bundle).write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+        shutil.rmtree(root)
+        print(f"bundled {len(out)} files into {bundle}")
 
 
 def write_html(out: Path, html_dir: Path):
     html_dir.mkdir(parents=True, exist_ok=True)
     tpl = fa.ATLAS / "page" / "froglet.template.html"
     shutil.copy(tpl, html_dir / "index.html")
+    shutil.copy(fa.ATLAS / "page" / "start.js", html_dir / "start.js")  # Start in Claude, shared with vessels.html
     dst = html_dir / "views"
     if dst.exists() or dst.is_symlink():
         if dst.is_symlink():
@@ -330,17 +499,36 @@ def write_html(out: Path, html_dir: Path):
         else:
             shutil.rmtree(dst)
     shutil.copytree(out, dst)
+    # the Tasks page (project management, moved from Notion; Docs/LoopAtlas/TASKS.md) and the snapshot it starts from
+    shutil.copy(fa.ATLAS / "page" / "tasks.html", html_dir / "tasks.html")
+    snap = fa.ATLAS / "views-in" / "tasks" / "tasks.json"
+    if snap.exists():
+        shutil.copyfile(snap, dst / "tasks-data.json")
+    for old in ("previews", "meshes", "full", "portraits", "scenes"):  # bundled below; a stale folder must not be published by mistake
+        shutil.rmtree(html_dir / old, ignore_errors=True)
+    n = copy_record_images(out, html_dir)
+    if n:
+        print(f"copied {n} record pictures and meshes beside {html_dir / 'index.html'}")
+    bundle_previews(html_dir)
+    pv = fa.ATLAS / "previews-out"  # the model viewer's full-detail bundles and material catalogue, as built
+    if (pv / "full").exists():
+        shutil.copytree(pv / "full", html_dir / "full")
+    if (pv / "modelmats.json").exists():
+        shutil.copyfile(pv / "modelmats.json", html_dir / "modelmats.json")
     code = fa.ATLAS / "code-out"
     try:  # the vessel workbench (edit a vessel's ability matrix, send reworks): Tools/Build/vessel_rework.py
         sys.path.insert(0, str(HERE.parent))
         import loop_atlas
         import vessel_rework
-        (html_dir / "vessels.html").write_text(vessel_rework.render_page(loop_atlas.assemble()), encoding="utf-8")
+        model = loop_atlas.assemble()
+        (html_dir / "vessels.html").write_text(vessel_rework.render_page(model), encoding="utf-8")
+        vessel_rework.copy_icons(vessel_rework.page_data(model), html_dir)
+        vessel_rework.bundle_icons(html_dir)
     except Exception as e:  # noqa: BLE001  the switcher still works without it
         print(f"vessels.html not written: {e}")
     if code.exists() and not (html_dir / "code").exists():
         (html_dir / "code").symlink_to(code)
-    print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, views/**, and code/** if it changed;"
+    print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, tasks.html, views/**, and code/** if it changed;"
           f" loops.html is `loop_atlas.py build --html`)")
 
 
@@ -388,14 +576,102 @@ def self_test() -> int:
     good.add("a", "x", "A", "root", m={"n": 1}, t=["2026-01-01", "2026-01-02"])
     clean = not validate(good)
     print(("  ok   " if clean else "  FAIL ") + "accepts a good view")
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        bad = Path(td) / "w.yaml"
+        bad.write_text("workbenches:\n  - {id: x, for: {kinds: [a]}, area: art, fields: [{id: a}], note: '{b}'}\n")
+        try:
+            workbenches(bad)
+            print("  FAIL refuses a workbench note naming a field nobody fills")
+            ok = False
+        except ValueError:
+            print("  ok   refuses a workbench note naming a field nobody fills")
+    try:
+        workbenches()
+        print("  ok   the committed workbenches.yaml passes")
+    except ValueError as e:
+        print("  FAIL the committed workbenches.yaml: " + str(e))
+        ok = False
     ok &= clean
+    from froglet_atlas import glossary as gl
+    bad = {"groups": [{"id": "g", "name": "G"}], "terms": [
+        {"id": "a", "term": "A", "group": "g", "is": "x", "see": ["ghost"]},
+        {"id": "b", "term": "a", "group": "nope", "is": "y", "avoid": [["only one"]]}]}
+    errs = gl.validate(bad)
+    expect(errs, "not a term id", "glossary refuses a see to no term")
+    expect(errs, "is the term of both", "glossary refuses one word for two terms")
+    expect(errs, "is not in groups", "glossary refuses an unknown group")
+    expect(errs, "avoid entries", "glossary refuses a malformed avoid")
+    w = "Now" + " layer"  # split so the lint does not flag its own test
+    rx = gl.avoid_rules({"terms": [{"avoid": [[w, "Current layer"]]}]})[0][0]
+    hit = bool(rx.search(f"on the {w}")) and not rx.search(w.replace(" ", "")) and not rx.search(w + "s-x")
+    print(("  ok   " if hit else "  FAIL ") + "glossary lint matches the phrase as whole words only")
+    ok &= hit
+    real = gl.validate(gl.load())
+    print(("  ok   " if not real else "  FAIL ") + "the committed glossary is valid")
+    ok &= not real
+    # the Onboarding tree (Docs/Onboarding/concepts.yaml): its checks refuse what they must, and every concept's test
+    # draws five different, answerable questions
+    from froglet_atlas import onboarding as ob
+    import random
+    for good, what in ob.self_test():
+        print(("  ok   " if good else "  FAIL ") + "onboarding " + what)
+        ok &= good
+    try:
+        data = ob.load(fa.REPO / ob.SRC)
+        tables = dict(data.get("tables") or {})
+        tables.update(ob.built_tables(fa.Ctx(), data["concepts"]))
+        bad = ob.check(data, tables)
+        rnd = random.Random(7)
+        for c in data["concepts"]:
+            for _ in range(20 if c.get("test") else 0):
+                qs = ob.draw(c, tables, rnd)
+                if len(qs) < ob.PASS_N or any(q["answer"] not in q["options"] or len(set(q["options"])) != len(q["options"])
+                                              for q in qs):
+                    bad.append(f"{c['id']}: a drawn test was short or had a broken question")
+                    break
+    except (ValueError, OSError) as e:
+        bad = [str(e)]
+    print(("  ok   " if not bad else "  FAIL ") + "the committed Onboarding tree is sound and every test draws five"
+          + ("" if not bad else ": " + "; ".join(bad[:5])))
+    ok &= not bad
+    from froglet_atlas import canon  # noqa: PLC0415
+    bad = []
+    try:
+        c = canon.load()
+        if canon.validate(c):
+            bad.append("the committed canon does not validate: " + canon.validate(c)[0])
+        import copy  # noqa: PLC0415
+        broken = copy.deepcopy(c)
+        broken["findings"].append({"id": "finding:x", "title": "x", "kind": "gap", "law": "law:nope", "severity": "low",
+                                   "says": "x", "evidence": [{"id": "V:Squirrel"}], "targets": ["V:Squirrel"]})
+        errs = canon.validate(broken)
+        if not any("law:nope" in e for e in errs) or not any("evidence needs" in e for e in errs):
+            bad.append("validate let an unknown law or undated evidence through")
+        bare = copy.deepcopy(c)
+        bare["findings"] = [f for f in bare["findings"] if f.get("check") != "element-grammar"]
+        if not [o for o in canon.run_checks(bare)["element-grammar"] if not o["finding"]]:
+            bad.append("with its findings removed, the element-grammar check reported nothing new")
+    except (OSError, ValueError, KeyError) as e:
+        bad.append(str(e))
+    print(("  ok   " if not bad else "  FAIL ") + "canon: the committed canon validates, a broken finding is refused, "
+          "an uncarried departure shows as new" + ("" if not bad else ": " + "; ".join(bad[:5])))
+    ok &= not bad
+    from froglet_atlas import access  # noqa: PLC0415
+    bad = access.self_test()
+    print(("  ok   " if not bad else "  FAIL ") + "roles: the roster is sound, four core initiators, each role stops at its steps"
+          + ("" if not bad else ": " + "; ".join(bad[:5])))
+    ok &= not bad
     return 0 if ok else 1
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="froglet_atlas", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["build", "check", "list", "self-test"])
+    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "list", "self-test", "terms"])
+    ap.add_argument("who", nargs="?", help="access: one person, by name or id")
+    ap.add_argument("--write", action="store_true", help="terms: rewrite GLOSSARY.md from glossary.yaml")
+    ap.add_argument("--strict", action="store_true", help="terms: fail on any phrase to avoid; canon: fail on a departure no finding carries")
     ap.add_argument("--only", help="comma-separated view generators to run")
     ap.add_argument("--html", help="also write the page and its data into this folder")
     ap.add_argument("--keep-going", action="store_true", help="skip a generator that fails")
@@ -403,10 +679,30 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "self-test":
         return self_test()
+    if a.cmd == "access":
+        from froglet_atlas import access
+        return access.run(a.who)
+    if a.cmd == "canon":
+        from froglet_atlas import canon
+        return canon.run(strict=a.strict)
+    if a.cmd == "terms":
+        from froglet_atlas import glossary
+        return glossary.run(write=a.write, strict=a.strict)
     only = set(a.only.split(",")) if a.only else None
     t0 = time.time()
     views = run(only, a.keep_going)
     errs = [e for v in views for e in validate(v)]
+    try:
+        from froglet_atlas import access  # noqa: PLC0415
+        acc = access.load()
+        print(f"access.yaml: {len(acc['people'])} people, {len(acc['steps'])} steps")
+    except (ValueError, OSError) as e:
+        errs.append(str(e))
+    try:
+        wb = workbenches()
+        print(f"workbenches.yaml: {len(wb.get('workbenches') or [])} workbenches, {len(wb.get('actions') or [])} card actions")
+    except (ValueError, OSError) as e:
+        errs.append(str(e))
     xref, unresolved = link_views(views)
     for e in errs[:60]:
         print("  ERROR " + e, file=sys.stderr)
@@ -417,12 +713,15 @@ def main(argv=None) -> int:
           f"{sum(len(v.lenses) for v in views)} lenses, {unresolved} relation targets outside every view "
           f"({time.time() - t0:.1f}s)")
     if a.cmd == "check":
-        return 0
+        from froglet_atlas import glossary
+        return glossary.run()
     if a.cmd == "list":
         for v in views:
             print(f"  {v.order:>3} {v.id:<10} {v.name:<16} {len(v.records):>7}  {', '.join(l['id'] for l in v.lenses)}")
         return 0
     t1 = time.time()
+    t2 = time.time()
+    print(f"closest across sources on {near_links(views, xref)} records ({time.time() - t2:.1f}s)")
     n = lift_lenses(views, code_loop_links())
     print(f"lifted {n} lens values onto records that name code ({time.time() - t1:.1f}s)")
     out = Path(a.out)

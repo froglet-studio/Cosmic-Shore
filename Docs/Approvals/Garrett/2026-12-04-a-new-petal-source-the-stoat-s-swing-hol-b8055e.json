@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-04-a-new-petal-source-the-stoat-s-swing-hol-b8055e",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-04T17:33:47+00:00",
+  "area": "the element economy and the black hole system",
+  "summary": "A new petal source: the Stoat's swing holes pay one whole Mass level per 10 RIVAL prisms they swallow (StoatSlingConfigSO.prismsPerFeedLevel / feedElement, GrantPetals on the simulating machine, never while silenced). BlackHole gains OwnerDomain and RivalCapturedCount, counted in BlackHoleGravityField's three capture paths. ELEMENTAL_ECONOMY.md 2.1 lists the source; it mints from arena prisms rather than moving a pilot's petals.",
+  "why": "Yash, 2026-12-04: placing holes in prism crowds should be a skill that pays an element; he chose a direct grant, Mass, 10 per level after the preview",
+  "branch": "claude/stoat-mass-chain",
+  "lane": "stoat",
+  "commit": "0b7ee4ec3",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/BlackHole/BlackHole.cs",
+    "Assets/_Scripts/Controller/Environment/BlackHole/BlackHoleGravityField.cs",
+    "Docs/ELEMENTAL_ECONOMY.md"
+  ],
+  "loop": {
+    "vessels": [
+      "Stoat"
+    ],
+    "elements": [
+      "Mass"
+    ],
+    "step": "1"
+  }
+}

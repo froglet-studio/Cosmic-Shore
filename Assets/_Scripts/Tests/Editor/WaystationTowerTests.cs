@@ -20,6 +20,7 @@ namespace CosmicShore.Tests
         {
             var s = WaystationCourseSettings.ForIntensity(intensity);
             s.RingTarget = Clusters * s.RingsPerCluster;
+            s = s.WithDropTowers(intensity);   // the Lantern Towers course; the shipped one lays no tower since 2026-12-09
             s.InnerRadius = 478f;
             s.OuterRadius = 1080f;
             s.FirstClusterDirection = Vector3.up;

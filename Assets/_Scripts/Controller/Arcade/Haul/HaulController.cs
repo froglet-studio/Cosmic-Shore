@@ -108,6 +108,7 @@ namespace CosmicShore.Gameplay
 
         public override void OnNetworkDespawn()
         {
+            MassSpaceBooks.CloseRound(gameData);   // the nucleus zone ends with the game
             StopProgressSampler();
             DisarmHaulers();
             ClearField();
@@ -121,6 +122,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         void ZeroCounters()
         {
+            MassSpaceBooks.OpenRound(gameData, rule);   // a books rule counts only this round (MassSpaceBooks)
             var list = gameData.RoundStatsList;
             if (list == null) return;
             for (int i = 0; i < list.Count; i++)
@@ -388,7 +390,7 @@ namespace CosmicShore.Gameplay
 
             var winnerRep = gameData.RoundStatsList
                 .Where(s => s != null && s.Domain == winningDomain)
-                .OrderByDescending(s => s.VolumeRemaining)
+                .OrderByDescending(s => MassSpaceBooks.Standing(s, rule))
                 .ThenBy(s => s.Name, System.StringComparer.Ordinal)
                 .FirstOrDefault();
             if (winnerRep == null) return;
@@ -427,7 +429,7 @@ namespace CosmicShore.Gameplay
                 nameArray[i] = new FixedString64Bytes(statsList[i].Name);
                 scoreArray[i] = statsList[i].Score;
                 domainArray[i] = (int)statsList[i].Domain;
-                volumeArray[i] = statsList[i].VolumeRemaining;
+                volumeArray[i] = MassSpaceBooks.Standing(statsList[i], rule);
                 stolenArray[i] = statsList[i].VolumeStolen;
             }
 
@@ -459,7 +461,7 @@ namespace CosmicShore.Gameplay
                 stat.Domain = (Domains)domains[i];
                 // The whistle's snapshot, not the live value: mass can still be destroyed in the
                 // frames after the server decided, and the board must show what was decided.
-                stat.VolumeRemaining = volumes[i];
+                MassSpaceBooks.SetStanding(stat, rule, volumes[i]);
                 stat.VolumeStolen = stolen[i];
             }
 
@@ -490,6 +492,7 @@ namespace CosmicShore.Gameplay
             {
                 if (s == null) continue;
                 s.VolumeRemaining = 0f;
+                s.BooksTotal = 0f;
                 s.PrismsRemaining = 0;
                 s.VolumeStolen = 0f;
                 s.PrismStolen = 0;

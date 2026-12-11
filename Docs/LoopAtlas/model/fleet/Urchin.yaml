@@ -153,3 +153,63 @@ combos:
     done: A projected rail is ridden and rival trail is stolen along it.
     sight: ENSIGN
 doc: Assets/Resources/ElementalAbilityMaps/Urchin.asset
+reworks:
+- id: rw-urchin-1xe8jv
+  title: Urchin complete rework
+  stage: building
+  why: We want the urchins elemental abilities to use the four face buttons and the same consistent mapping of the brittlestar.
+    We want it to now be a 1 thumb flyer because it is a sphere which is the quintessential profile of a vessel that doesn't
+    care about the roll axis when flying in space. so we want it to now have a single trail that is similar to the trail
+    segment it makes with its mass ability. The right and left triggers can control forward and reverse respectively while
+    flying and on a trail. When on a trail the left thumbstick points up and down with up and down (180 degrees) . it rolls
+    around the z axis of the trail with left and right. While not moving the vertical path moves around the camera z axis
+    so the camera up axis points away from the trail in both directions. the chirality is based the last roll direction
+    around the trail (left and right on the the thumbstick). if moving, the camera z axis and forward backward directions
+    are locked, one the player lets go of either trigger the forward and backward directions are redetermined based on direction
+    and camera z axis smoothly adjusts.
+  by: Garrett
+  at: '2026-12-11'
+  changes:
+    Charge:
+      ability: Burst
+      does: that releases for a burst in every direction. Each spike steals the prism it hits and sprays new spikes from
+        it, chaining through enemy territory.
+      scales: More Charge makes more spikes per initial burst. The number of spikes decays by 1 each chain reactive generation.
+        Charge effects the charge, space, and omni abilities.
+      upgradeDoes: When opposing vessels or fauna enter spike range (determined by space) then gain a lime vignette.
+    Mass:
+      ability: Make Trail
+      arch: tap
+      does: Lays a straight stretch of your own trail out ahead of you - a rail to ride where the map has none. Your own
+        trail grows as you pass, an enemy's is stolen. Twenty-second cooldown.
+      scales: More Mass makes your own prisms grow more each time you ride over them. Prisms grow to continue increasing
+        their profile (x and y) aspect ratio.
+      upgradeDoes: This ability can be used on a trail to repair the next upcoming gap in the trail.  Whenever a gap is
+        repairable it will show up as a preview of ghostly prisms until used or passed.
+    Omni:
+      does: 'Players hit and prisms stolen with spikes convert to more energy.
+
+        energy is used like a charge attack (more spikes in all directions) but it fires space shots long range in all of
+        those directions that use the current space and charge petals for amount and distance of chain reactive spikes.'
+    Space:
+      ability: Snipe
+      arch: hold_release
+      does: Once on a trail your scope comes out to let players know they can Tap to shoot a long range spike, or hold to
+        charge energy causing more (amount determined by charge) chain reactive spikes to spawn on impact. This ability
+        only works while attached to a trail. The scope should always light up prisms in range that will hit if used.
+      scales: More Space makes each of the chain reactive spikes travel further. Space effects the charge, space, and omni
+        abilities.
+      trigger: Tap, or hold and release
+      upgradeDoes: Omnicrystals hit with spikes temporarily turn them into team omnicrystals.
+    Time:
+      ability: Roll
+      does: 'Fly into a trail to latch on and ride it. Ride off the end to launch at grind speed.
+
+
+        Use to let go of the trail you are riding and phase out for a moment, so you can fly clear of the mass you were
+        in without latching back on.'
+  ref: 8qe1zoinm0ui8q1xe8jv
+  build:
+    s: queued
+    by: Garrett
+    at: '2026-12-11'

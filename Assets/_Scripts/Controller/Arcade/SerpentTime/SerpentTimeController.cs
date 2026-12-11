@@ -25,8 +25,8 @@ namespace CosmicShore.Gameplay
     /// sniper round, a ram) and the whole shape disintegrates, bursting outward from the core; it grows back
     /// <see cref="shapeRegrowSeconds"/> later, once no hull is inside it. Thread an exit, or open the ring. Nothing about
     /// the Serpent changes: the round and the ram break prisms as they do everywhere.</item>
-    /// <item><b>The start.</b> Everyone starts on a small ring behind gate 0, pointed through it (<see cref="TryBuildSpawnPoses"/>),
-    /// the course built early from the same seed it is later built from.</item>
+    /// <item><b>The start.</b> Everyone starts behind gate 0, pointed through it, with gate 1 beyond (the platform's start
+    /// line, <see cref="RaceStartGrid"/>), the course built early from the same seed it is later built from.</item>
     /// <item><b>The cell's current.</b> The cytoplasm's shards point along the race line instead of at a crystal
     /// (<see cref="SnowChanger.IFlow"/>), streaming round the circuit, so the course reads from anywhere in the cell
     /// without drawing a track.</item>
@@ -54,7 +54,7 @@ namespace CosmicShore.Gameplay
     /// Fuel Pellets (each press burns one for 6 s, burns stack; the tank refills only while its wall eats its trail). See <see cref="SerpentTimeCourse"/> and
     /// SERPENTTIME.md.</para>
     /// </summary>
-    public partial class SerpentTimeController : GateRaceController, IPlayerSpawnLine
+    public partial class SerpentTimeController : GateRaceController
     {
         [Header("AI nose lead")]
         [Tooltip("Each AI's nose lead by hull (AIPilot.NoseLeadGain) and nose follow rate (0 = the fleet lag), set as it is " +
@@ -90,10 +90,9 @@ namespace CosmicShore.Gameplay
         [SerializeField, Min(1)] int shapeRegrowPerFrame = 40;
 
         [Header("Start line")]
-        [Tooltip("How far behind gate 0 (u), against its axis, the start ring sits. Everyone starts there pointed through it.")]
+        [Tooltip("How far behind gate 0 (u) the start formation stands. Everyone starts there pointed through it, the " +
+                 "formation sized by the player count (RaceStartGrid).")]
         [SerializeField, Min(1f)] float startLineStandoff = 300f;
-        [Tooltip("Radius (u) of the start ring round gate 0's axis.")]
-        [SerializeField, Min(0f)] float startLineRadius = 90f;
 
         [Header("The cell's current")]
         [Tooltip("Shards within this distance (u) of the race line are drawn as long streaks along it; past it they shrink " +
@@ -147,7 +146,7 @@ namespace CosmicShore.Gameplay
         protected override bool AICommitFromApproachPoint => true;
 
         protected override RaceCourseSource CreateCourseSource() =>
-            new SerpentTimeCourseSource { Laps = laps };
+            new SerpentTimeCourseSource { Laps = laps, StartLineStandoff = startLineStandoff };
 
         const float ChoiceSeconds = 0.25f;
         const float PressHoldSeconds = 0.2f;
@@ -290,8 +289,6 @@ namespace CosmicShore.Gameplay
             LayGateDebris(rings);
             LayShapes(rings);
             LayRuins();
-            // The next match draws its own seed (the start line latched this one).
-            _startSeedLatched = false;
             _currentPending = _course.Count >= 2;
             TryLayCurrent();
             if (rings <= 1) return;
@@ -457,48 +454,6 @@ namespace CosmicShore.Gameplay
             _shapes.Clear();
             if (_shapeRoot && _shapeRoot.childCount == 0) Destroy(_shapeRoot.gameObject);
             _shapeRoot = null;
-        }
-
-        // ── The start line (server, during the spawn chain) ───────────────
-
-        int _startSeed;
-        bool _startSeedLatched;
-
-        /// <summary>One seed for the start line and the course: whichever asks first draws it, the other reuses it.</summary>
-        protected override int PickCourseSeed()
-        {
-            if (!_startSeedLatched)
-            {
-                _startSeed = base.PickCourseSeed();
-                _startSeedLatched = true;
-            }
-            return _startSeed;
-        }
-
-        /// <summary>
-        /// Everyone starts on a ring behind gate 0, pointed through it (Regatta's and Skein's start, <see cref="CellSpawnFormation.BuildFacingRing"/>):
-        /// the platform's cell ring stood every pilot on the equator facing the centre, with gate 0 hundreds of units up
-        /// on the pole. The course is pure geometry, so it is built here from the seed it will be built from
-        /// (<see cref="PickCourseSeed"/>), the same shell and the same gate count. Declines (the platform ring) when the
-        /// cell cannot answer yet, rather than guess a shell the course would not be built in.
-        /// </summary>
-        public bool TryBuildSpawnPoses(int count, out Pose[] poses)
-        {
-            poses = null;
-            RaceGate first;
-            if (_course.Count > 0) first = _course[0];
-            else
-            {
-                if (gameData == null || !cellData || !Cell.FindByRuntimeData(cellData)) return false;
-                ResolveShell(out float inner, out float outer);
-                var request = new RaceCourseRequest(PickCourseSeed(), Intensity, AuthoredGateTarget(), inner, outer,
-                                                    ResolveCourseConfig());
-                var course = CourseSource.Build(request, out _);
-                if (course == null || course.Count == 0) return false;
-                first = new RaceGate(course[0].Position + ResolveCellCentre(), course[0].Axis, course[0].Radius);
-            }
-            poses = CellSpawnFormation.BuildFacingRing(count, first.Position, first.Axis, startLineStandoff, startLineRadius);
-            return true;
         }
 
         // ── The cell's current (every peer) ───────────────────────────────

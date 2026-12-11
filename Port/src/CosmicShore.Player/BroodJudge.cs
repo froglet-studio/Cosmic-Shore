@@ -96,9 +96,10 @@ namespace CosmicShore.Player
             index.CopyLivePrisms(live);
             foreach (var prism in live)
             {
-                if (!prism || prism.prismProperties == null || string.IsNullOrEmpty(prism.PlayerName)) continue;
+                string owner = prism ? prism.BooksOwner ?? prism.PlayerName : null;
+                if (!prism || prism.prismProperties == null || string.IsNullOrEmpty(owner)) continue;
                 string kind = prism.Trail?.GetType().Name ?? "none";
-                if (!sums.TryGetValue(prism.PlayerName, out var byKind)) sums[prism.PlayerName] = byKind = new Dictionary<string, double>();
+                if (!sums.TryGetValue(owner, out var byKind)) sums[owner] = byKind = new Dictionary<string, double>();
                 byKind[kind] = (byKind.TryGetValue(kind, out var v) ? v : 0d)
                                + Math.Max(prism.prismProperties.volume, 0f) + prism.BookedShieldVolume;
             }
@@ -116,6 +117,63 @@ namespace CosmicShore.Player
             var o = new JsonObject { ["skill"] = f?.GetValue(pilot) is float sk ? Math.Round(sk, 3) : null };
             if (pilot.Belief is { } b) { o["reaction_s"] = Math.Round(b.Level.ReactionSeconds, 3); o["mistake"] = Math.Round(b.Level.MistakeChance, 3); }
             return o;
+        }
+
+        /// <summary>
+        /// <c>"audit": "volume-books"</c>: the volume books' scripted test scene (<see cref="VolumeBooksAudit"/>) in a live
+        /// Brood Rush match. Every vessel is held still far outside the cell with its pilot and trail off, so the only
+        /// volume events are the audit's own; two pilots of the first team and one of the second are the audit's.
+        /// </summary>
+        IEnumerator AuditVolumeBooks(GameDataSO gameData, Cell cell, List<IPlayer> ais, JsonObject race)
+        {
+            var everyone = gameData.Players.Where(p => p?.Vessel != null).ToList();
+            foreach (var p in everyone)
+            {
+                p.Vessel.VesselStatus?.VesselPrismController?.StopSpawn();
+                if (p.Vessel.VesselStatus is Component c && c && c.TryGetComponent(out AIPilot pilot)) pilot.enabled = false;
+            }
+            void Park()
+            {
+                for (int i = 0; i < everyone.Count; i++)
+                {
+                    // Abilities can switch a trail back on (the Sparrow's does): hold every spawner off every frame.
+                    everyone[i]?.Vessel?.VesselStatus?.VesselPrismController?.StopSpawn();
+                    if (everyone[i]?.Vessel?.Transform is { } t)
+                        t.position = cell.transform.position + HostParkOffset + new Vector3(i * 500f, 0f, 0f);
+                }
+            }
+            var teamA = ais.Where(p => p.Domain == ais[0].Domain).ToList();
+            var teamB = ais.Where(p => p.Domain != ais[0].Domain).ToList();
+            if (teamA.Count < 2 || teamB.Count < 1) { race["outcome"] = "audit needs two pilots on one team and one on another"; yield break; }
+            var checks = new List<VolumeBooksAudit.Check>();
+            var stack = new Stack<IEnumerator>();
+            stack.Push(VolumeBooksAudit.Run(gameData, cell, teamA[0], teamA[1], teamB[0], checks));
+            while (stack.Count > 0)
+            {
+                Park();
+                var top = stack.Peek();
+                if (!top.MoveNext()) { stack.Pop(); continue; }
+                if (top.Current is IEnumerator inner) { stack.Push(inner); continue; }
+                yield return top.Current;
+            }
+            int failed = checks.Count(c => !c.Pass);
+            race["outcome"] = failed == 0 ? "audit-pass" : "audit-fail";
+            race["nucleus_radius"] = Math.Round(cell.NucleusWorldRadius, 1);
+            race["audit"] = new JsonArray(checks.Select(c => (JsonNode)new JsonObject
+            {
+                ["step"] = c.Step, ["what"] = c.What, ["expected"] = Math.Round(c.Expected, 2),
+                ["measured"] = Math.Round(c.Measured, 2), ["pass"] = c.Pass,
+            }).ToArray());
+            race["pilots"] = new JsonArray(new[] { teamA[0], teamA[1], teamB[0] }.Select(p => (JsonNode)new JsonObject
+            {
+                ["name"] = p.Name, ["hull"] = (p.Vessel?.VesselStatus?.VesselType ?? VesselClassType.Any).ToString(), ["domain"] = p.Domain.ToString(),
+                ["blocks_created"] = p.RoundStats?.BlocksCreated, ["volume_created"] = p.RoundStats is { } rs ? Math.Round(rs.VolumeCreated, 1) : null,
+                ["spawner_on"] = p.Vessel?.VesselStatus?.VesselPrismController?.SpawnerEnabled,
+            }).ToArray());
+            Console.WriteLine($"[race-judge] volume-books audit: {checks.Count - failed}/{checks.Count} checks pass");
+            foreach (var c in checks.Where(c => !c.Pass))
+                Console.WriteLine($"[race-judge]   FAIL {c.Step} | {c.What}: expected {c.Expected:0.##}, measured {c.Measured:0.##}");
+            Flush(running: true);
         }
 
         static MultiplayerDomainGamesController FindBrood() => CosmicShore.Engine.Object.FindAnyObjectByType<MultiplayerDomainGamesController>();
@@ -164,6 +222,12 @@ namespace CosmicShore.Player
                     yield break;
                 }
                 CosmicShore.Engine.Random.InitState(unchecked(seed * 7919 + 17));
+                if (_spec["audit"]?.GetValue<string>() == "volume-books")
+                {
+                    var audit = AuditVolumeBooks(gameData, cell, ais, race);
+                    while (audit.MoveNext()) yield return audit.Current;
+                    yield break;
+                }
                 // Count every press each seat makes (inputs and the autopilot's direct actions), so a search can see
                 // whether an AI ability list is used at all. Only when nobody else (the replay recorder) watches.
                 var presses = new PressCounter(VesselActionTape.Observer is PressCounter old ? old.Inner : VesselActionTape.Observer);

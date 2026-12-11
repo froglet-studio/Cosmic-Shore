@@ -1,0 +1,151 @@
+"""Lore view: Cosmic Shore's canon, from Docs/Lore (world, factions, places) and the shipped pilots.
+
+lore > The world (the ideas everything stands on, drawn as a web: each idea linked to the ideas it names)
+     > Ruby / Gold / Jade (the domains) > faction type > founding faction > its pilots
+     > Places > each pilot's home, with the pilots who live there
+     > Proposed lore (items.yaml ideas in the `lore` area: speculation, drawn dashed, never canon)
+     > Open questions (canon that disagrees with itself, found by Tools/Build/lore.py; pinned to the rim of what it
+       concerns)
+
+Pilots come from Docs/Pilots/art/scenes/people.json (what the game shows); everything else from the YAML. Ids are
+`lore:<lore id>` and `lore:pilot/<word>`; a pilot links to its callsign (`pilot:<CALLSIGN>` in the fleet view).
+"""
+import json
+import sys
+
+import froglet_atlas as fa
+
+sys.path.insert(0, str(fa.REPO / "Tools" / "Build"))
+import lore as L  # noqa: E402
+
+LAYER = {"canon": "now", "planned": "plan", "proposed": "prop"}
+DOMAIN_COLOR = {"Ruby": "#e0465a", "Gold": "#e8b83a", "Jade": "#2fbf8f"}
+PREVIEWS = fa.ATLAS / "previews-out" / "index.json"
+
+
+def build(ctx):
+    v = fa.View("lore", "Lore", "lore", order=26, root_name="The world of Cosmic Shore",
+                blurb="Canon from Docs/Lore and the pilots the game ships: the world's ideas, the domains and their "
+                      "factions, places, and every pilot's story. Proposed lore is dashed; questions sit on the rim.",
+                kinds={"concept": {"label": "Idea", "color": "#a978f2", "shape": "page"},
+                       "domain": {"label": "Domain", "color": "#9aa7b8"},
+                       "faction-type": {"label": "Faction type", "color": "#58b4f0"},
+                       "faction": {"label": "Faction", "color": "#4fc1c6", "shape": "page"},
+                       "place": {"label": "Place", "color": "#7fd47f", "shape": "page"},
+                       "pilot": {"label": "Pilot", "color": "#f2a65a", "shape": "pill"},
+                       "idea": {"label": "Proposed lore", "color": "#c45cff", "shape": "spark"},
+                       "question": {"label": "Open question", "color": "#9aa7b8", "shape": "question"},
+                       "group": {"label": "Group"}},
+                status={"starter": "#99ff80"},
+                rels={"refs": "Names", "in": "In", "holds": "Holds", "home": "Home", "homeOf": "Home of",
+                      "sight": "Callsign", "shownIn": "Shown in", "questions": "Open questions",
+                      "questionOf": "About"},
+                src=["Docs/Lore", "Docs/Pilots/art/scenes/people.json"])
+    entries = L.all_entries()
+    if not entries:
+        return v
+    pv = json.loads(PREVIEWS.read_text()) if PREVIEWS.exists() else {}
+    ids = {e["id"]: e for e in entries}
+
+    def lid(i):
+        return "lore:" + i
+
+    def common(e):
+        return dict(d=e.get("summary"), ly=LAYER.get(e.get("layer"), "now"), path="Docs/Lore",
+                    tg=[e["name"], e.get("kind", "")])
+
+    # the world: a web of ideas
+    world = v.bucket("lore", "world", "The world", d="The ideas every story, pilot, faction and place stands on.",
+                     form="web")
+    for e in entries:
+        if e["kind"] in ("concept", "era", "event", "thing"):
+            facts = [["Sources", ", ".join(e.get("sources", []))]]
+            v.add(lid(e["id"]), "concept", e["name"], world, f=facts, **common(e))
+    # domains > types > factions
+    cat = L.catalog()
+    for dom in ("Ruby", "Gold", "Jade"):
+        v.add(f"lore:domain/{dom}", "domain", f"{dom}: {L.DOMAIN_WORD[dom]}", "lore",
+              d=f"The {dom} domain ({L.DOMAIN_WORD[dom]}) and its faction types.")
+    for e in entries:
+        if e["kind"] == "faction-type":
+            v.add(lid(e["id"]), "faction-type", e["name"], f"lore:domain/{e.get('domain', 'Jade')}",
+                  f=[["Domain", e.get("domain", "")]], **common(e))
+    for e in entries:
+        if e["kind"] == "faction":
+            parent = lid("faction-type-" + L.slug(e.get("type", "")))
+            facts = [["Type", cat.get(e.get("type"), {}).get("name", e.get("type", ""))], ["Domain", e.get("domain", "")]]
+            for w in e.get("also", []):
+                facts.append(["Also told", w["line"]])
+            v.add(lid(e["id"]), "faction", e["name"], parent if v.has(parent) else "lore", f=facts, **common(e))
+    # places
+    places = v.bucket("lore", "places", "Places", d="Every pilot's home, shown by the stories set there.")
+    for e in entries:
+        if e["kind"] == "place":
+            facts = [["Seen", w["line"]] for w in e.get("seen", [])]
+            v.add(lid(e["id"]), "place", e["name"], places, f=facts, **common(e))
+    # links between lore entries
+    for e in entries:
+        refs = [lid(r) for r in e.get("refs", []) or [] if r in ids and v.has(lid(r))]
+        if refs and v.has(lid(e["id"])):
+            v.rel(lid(e["id"]), "refs", refs, reverse=False)
+        shown = []
+        for t in e.get("shown_in", []) or []:
+            shown.append(t if L.ATLAS_ID.match(t) else fa.file_id(t))
+        if shown and v.has(lid(e["id"])):
+            v.rel(lid(e["id"]), "shownIn", shown, reverse=False)
+            v.records[lid(e["id"])]["x"] = shown
+    # pilots, under their faction
+    ppl = L.people()
+    for word, p in ppl.items():
+        fid = lid("faction-" + L.slug(p["faction"][1]))
+        pid = f"lore:pilot/{word}"
+        story = "\n\n".join(p.get("story", []))
+        facts = [["Callsign", p["callsign"]], ["Heritage", " and ".join(p.get("species", [])) + ", and human"],
+                 ["Faction", f"{p['faction'][1]} ({p['faction'][0]})"], ["Home", p.get("home", "")],
+                 ["In every starter crew", "yes" if p.get("starter") else "no"]]
+        thumb = pv.get(f"pilot:{word}") or {}
+        v.add(pid, "pilot", f"{p['given']} {p['family']}", fid if v.has(fid) else "lore", d=story, f=facts,
+              st="starter" if p.get("starter") else None, path="Docs/Pilots/art/scenes/people.json",
+              tg=[word, p["callsign"], p["given"], p["family"]] + p.get("species", []), img=thumb.get("img"),
+              big=thumb.get("big"),
+              x=[f"pilot:{p['callsign'].title()}"] if p.get("callsign") else None)
+        v.rel(pid, "sight", f"pilot:{p['callsign'].title()}", reverse=False)
+        home = lid("place-" + L.slug(p.get("home", "")))
+        if v.has(home):
+            v.rel(pid, "home", home, reverse=False)
+            v.rel(home, "homeOf", pid, reverse=False)
+    for rec in v.records.values():
+        if rec.get("k") in ("faction", "place", "faction-type"):
+            n = len(rec.get("c", [])) if rec["k"] != "place" else len((rec.get("r") or {}).get("homeOf", []))
+            rec.setdefault("m", {})["pilots"] = n
+    # proposed lore from items.yaml (the steward applies workbench requests there, area `lore`)
+    try:
+        import yaml
+        items = (yaml.safe_load((fa.ATLAS / "model" / "items.yaml").read_text()) or {}).get("items", [])
+    except Exception:  # noqa: BLE001
+        items = []
+    mine = [it for it in items if it.get("area") == "lore"]
+    if mine:
+        prop = v.bucket("lore", "proposed", "Proposed lore", d="Speculation and planned canon, from the lore workbench.")
+        for it in mine:
+            ly = {"x": "prop", "plan": "plan", "now": "now"}.get(it.get("in"), "prop")
+            v.add(f"lore:idea/{it['id']}", "idea", it.get("name", it["id"]), prop, d=it.get("note") or it.get("is"),
+                  ly=ly, path="Docs/LoopAtlas/model/items.yaml", x=[f"I:{it['id']}"])
+            on = it.get("on")
+            if on and v.has(on):
+                v.rel(f"lore:idea/{it['id']}", "refs", on, reverse=False)
+    # open questions: canon that disagrees with itself
+    qs = L.questions()
+    if qs:
+        qb = v.bucket("lore", "questions", "Open questions", d="Places where canon disagrees with itself "
+                      "(Tools/Build/lore.py questions). Each one is pinned to the rim of what it is about.")
+        for i, (about, text) in enumerate(qs):
+            qid = f"lore:question/{i}"
+            v.add(qid, "question", text[:80], qb, d=text, path="Docs/Pilots/art/scenes/people.json")
+            target = lid(about) if not about.startswith("pilot/") else f"lore:{about}"
+            if v.has(target):
+                v.rel(qid, "questionOf", target, reverse=False)
+                v.rel(target, "questions", qid, reverse=False)
+    v.lens_add("pilots", "Pilots", {i: r["m"]["pilots"] for i, r in v.records.items() if (r.get("m") or {}).get("pilots")},
+               unit="pilots", src="Docs/Pilots/art/scenes/people.json")
+    return v

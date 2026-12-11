@@ -393,14 +393,19 @@ namespace CosmicShore.Gameplay
                     skimmer.ExecuteImpactOnPrism(prism); // secondary call (booster viz, etc.)
                     if (!DoesEffectExist(esp)) return;
 
+                    bool felt = false, quiet = false;
                     for (int i = 0; i < esp.Length; i++)
                     {
                         if (IsEffectSlotEmpty(esp[i], skimmerImpactorDataContainer,
                                 nameof(SkimmerImpactorDataContainerSO.SkimmerPrismEffects), i))
                             continue;
                         var ep = esp[i];
+                        if (ep.FeelsLikeASkim) felt = true; else quiet = true;
                         try { ep.Execute(this, prismImpactor); } catch (System.Exception ex) { ReportEffectThrow(ex, ep); }
                     }
+                    // Only quiet effects ran (SkimmerPrismEffectSO.FeelsLikeASkim): the contact is not a felt skim,
+                    // exactly as if the container had no prism effects.
+                    if (quiet && !felt) return;
 
                     // The camera following this vessel feels the skim: a nudge away from the prism and a little
                     // rumble (Docs/CAMERA_FEEL.md). Every prism the effects above acted on, as the haptic does.

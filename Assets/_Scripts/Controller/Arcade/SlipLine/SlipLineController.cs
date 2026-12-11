@@ -22,7 +22,7 @@ namespace CosmicShore.Gameplay
     /// <para><b>Every peer lays the same rails</b> from the broadcast rings (<see cref="SlipLineCourse.RailsFor"/> hashes
     /// each ring's exact axis, which the broadcast carries bit for bit), so nothing new is replicated.</para>
     /// </summary>
-    public partial class SlipLineController : GateRaceController, IPlayerSpawnLine, IHoneyguideRaceCoach
+    public partial class SlipLineController : GateRaceController, IHoneyguideRaceCoach
     {
         [Header("Slip Line")]
         [Tooltip("The prism every rail is laid from: the environment prism (SpawnablePrism). Authored by " +
@@ -106,7 +106,7 @@ namespace CosmicShore.Gameplay
 
         // ── The start line: abreast, the start standoff behind ring 0 ────
 
-        public bool TryBuildSpawnPoses(int count, out Pose[] poses)
+        public override bool TryBuildSpawnPoses(int count, out Pose[] poses)
         {
             // The course works about the ORIGIN; the cell places it (the same offset the course broadcast applies).
             poses = SlipLineCourse.StartPoses(count);

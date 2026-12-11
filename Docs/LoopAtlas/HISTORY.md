@@ -72,6 +72,11 @@ A commit's hours are spread over the files it touched by weight `1 + log2(1 + li
 review's or merge's hours are spread over the files of its PR by the same weights. A commit touching more than 400
 files is flagged a sweep (a re-bake, a rename, an import); its hours are still spread.
 
+**Two numbers for a lane, loop or area.** Its own share (`h`) is the lower bound: a commit that touched the
+Squirrel's files and shared flight or HUD code gives the Squirrel only the Squirrel files' slice. `touched` counts
+every commit that touched it whole, the upper bound (shared work is then counted in every lane it touched, so
+`touched` values do not add up). The Time view shows both, e.g. "Squirrel · 51-185 h"; the real effort lies between.
+
 The knobs are constants at the top of `history_atlas.py` and are written into `history.json` (`method`), so every
 build says which numbers made it.
 
