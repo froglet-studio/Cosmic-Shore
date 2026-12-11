@@ -31064,6 +31064,15 @@ EditMode tests, any render, the profiler.
 - [ ] Browser Toybox or any build without Entities Graphics: star-shield drops shed debris (the fold is entity-path only) and nothing is drawn wrong.
 - [ ] Profiler, Quasicrystal Lab with the field on: compare a frame that drops shields with `foldDrops` on and off (frame time, GC Alloc, entity count). Expected: no debris entity on a fold, and no closure allocated by a colour transition that has no callback; note what a drop and an engage still allocate. If the cost allows, raise `maxChangesPerSecond` above 12 and note the value that holds frame time.
 
+## Honeyguide: the Mass hive's cadence is Time's, its comb's size is Mass's (2026-12-11, canon finding:tempo-leaks)
+
+`HoneyguideConfigSO.hiveTimeLevelGain` (was `massHiveLevelGain`, `[FormerlySerializedAs]`) now reads Time; new
+`combSizeScale` (Mass, x1 -> x1.5) grows the comb's prisms and spacing. Not run in Unity; refcompile only.
+- [ ] Run HoneyguideFundamentalsTests in the Test Runner: all pass (new cases: combSizeScale on Mass at 1.5, the cadence keeps 0.1 and 45 s).
+- [ ] Inspector, `HoneyguideConfig.asset`: hive Time level gain 0.1 (the rename carried the value); Comb Size Scale Mass 1 -> 1.5.
+- [ ] Honeyguide with a Ratel (human or AI seat), all elements 0: a hive appears after about 45 s; fly to it, hive mode opens, the comb looks as before.
+- [ ] Element Charger, Time 10: the next hive comes in about 22 s. Mass 10, Time 0: about 45 s again, but the comb is laid half again as large (prisms and gaps), the board still matches it cell for cell, and the Ratel's drags break the right prisms.
+- [ ] Two-machine crew (MPPM): the Ratel's board, rewards and toasts behave as before at Mass 10.
 ## Dolphin: Crystal Seeding's rate is Time's, its yield is Mass's (2026-12-11, canon finding:tempo-leaks)
 
 `DeployTeamCrystalActionSO.cooldownMultiplierAtFullTime` (was `...AtFullMass`, `[FormerlySerializedAs]`) now reads Time;
