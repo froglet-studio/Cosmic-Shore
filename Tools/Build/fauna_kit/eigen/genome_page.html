@@ -231,9 +231,12 @@ const shardGeo = (() => { const g = new THREE.BufferGeometry(), r = 0.22;
   g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(idx); g.computeVertexNormals(); return g; })();
 const shardMat = new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x2a6f8a, emissiveIntensity: 0.8, roughness: 0.25, metalness: 0.2, transparent: true, opacity: 0.92 });
 const shards = new THREE.InstancedMesh(shardGeo, shardMat, NSHARD); shards.count = 0; root.add(shards);
-const FIELD = (() => { const f = new Float32Array(NSHARD * 3); let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  for (let i = 0; i < NSHARD; i++) { const u = rnd() * 2 - 1, th = rnd() * 2 * Math.PI, rr = 0.5 + 0.4 * Math.cbrt(rnd()), s_ = Math.sqrt(1 - u * u);
-    f[i * 3] = rr * s_ * Math.cos(th); f[i * 3 + 1] = rr * u; f[i * 3 + 2] = rr * s_ * Math.sin(th); } return f; })();
+/* BONKERS, on purpose (the bimodal rule: science or strikingly aphysical, never nearly real). The cell view below is
+   the science; this show is not: a dying body's shards spiral out into a perfect shell, a Fibonacci sphere of 288 points
+   every one facing the crystal, as no cytoplasm ever would, and spiral back to grow. */
+const FIELD = (() => { const f = new Float32Array(NSHARD * 3), ga = Math.PI * (3 - Math.sqrt(5)), rr = 0.5;
+  for (let i = 0; i < NSHARD; i++) { const y = 1 - 2 * (i + 0.5) / NSHARD, s_ = Math.sqrt(1 - y * y), th = ga * i;
+    f[i * 3] = rr * s_ * Math.cos(th); f[i * 3 + 1] = rr * y; f[i * 3 + 2] = rr * s_ * Math.sin(th); } return f; })();
 const life = { phase: 'body', t0: 0, dur: 3200, k: 1 };
 const SEG_C = new Float32Array(NSHARD * 3), SEG_A = new Float32Array(NSHARD * 3), SEG_L = new Float32Array(NSHARD);
 function segments(V) {      /* each shard's place, axis and length on the body: the centre of its four rings */
@@ -264,11 +267,13 @@ function lifeStep(now) {
   for (let q = 0; q < NSHARD; q++) { const g = q % NSEG, lag = 0.45 * (1 - g / (NSEG - 1));
     const grow = ease((u - lag * 0.6) / 0.4), drift = ease((u - 0.55) / 0.45);
     const c = [SEG_C[q * 3], SEG_C[q * 3 + 1], SEG_C[q * 3 + 2]], f = [FIELD[q * 3], FIELD[q * 3 + 1], FIELD[q * 3 + 2]];
-    _v.set(c[0] + (f[0] - c[0]) * drift, c[1] + (f[1] - c[1]) * drift, c[2] + (f[2] - c[2]) * drift);
+    const px = c[0] + (f[0] - c[0]) * drift, pz = c[2] + (f[2] - c[2]) * drift;
+    const twist = drift * (1 - drift) * 4 * Math.PI * (1 + (q % 3)), ct = Math.cos(twist), st_ = Math.sin(twist);   /* zero at both ends */
+    _v.set(px * ct - pz * st_, c[1] + (f[1] - c[1]) * drift + 0.25 * Math.sin(Math.PI * drift), px * st_ + pz * ct);
     _q.setFromUnitVectors(_z, new THREE.Vector3(SEG_A[q * 3], SEG_A[q * 3 + 1], SEG_A[q * 3 + 2]).normalize());
     _q2.setFromUnitVectors(_z, _v.clone().multiplyScalar(-1).normalize());     /* in the field a shard faces the crystal, as in the game */
     _q.slerp(_q2, drift);
-    const L = Math.max(0.01, SEG_L[q]) * 0.9 * grow;
+    const L = (Math.max(0.01, SEG_L[q]) * 0.9 * (1 - drift) + 0.04 * drift) * grow * (1 + 1.2 * Math.sin(Math.PI * drift));   /* swells in flight; one size in the shell */
     _s.set(L, L, L); _m.compose(_v, _q, _s); shards.setMatrixAt(q, _m); }
   shards.count = NSHARD; shards.instanceMatrix.needsUpdate = true;
   $('stat').textContent = life.phase === 'decay' ? `decaying: ${Math.round(u * NSHARD)} of ${NSHARD} shards free` : `growing: ${Math.round((1 - u) * NSHARD)} of ${NSHARD} shards taken in`;
@@ -364,7 +369,13 @@ const CELL = (() => {
   const memb = new THREE.Mesh(new THREE.SphereGeometry(RAD, 28, 18), new THREE.MeshBasicMaterial({ color: 0x5fe3ff, wireframe: true, transparent: true, opacity: 0.035, depthWrite: false }));
   sc.add(memb);
   /* rates per tick (20 ticks a second at 1x); polymer.py's cell() runs the same rules */
-  const P = { k_on: 0.6, k_off: 0.8, fcat: 0.0015, fres: 0.25 };   /* alive: rare catastrophes, quick rescues */
+  const P = { k_off: 0.8, fcat: 0.0015, fres: 0.25 };   /* alive: rare catastrophes, quick rescues */
+  /* SCIENCE, not a look: there is no on-rate. A free shard diffuses (Gaussian steps, rms half the capture radius) and a
+     growing tip catches it when the shard's path touches the tip's capture sphere, the touch between two steps counted
+     by the Brownian-bridge chance exp(-2 d1 d2 / sigma^2). polymer.py calibrate checks this walk against the exact chance
+     that a walker hits a sphere (within 1.4%). The on-rate that results is Smoluchowski's 4 pi D a c, and it falls where
+     the tips have used up the shards near them. */
+  const CAP = 0.07, STEP = CAP / 2, SIG = STEP / Math.sqrt(3), SUBSTEPS = 2;
   let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const cs = { field: 420, speed: 1, ticks: 0 };
   const B = [0, 1].map((side) => {
@@ -393,30 +404,50 @@ const CELL = (() => {
   function scatter(i) { for (;;) { const p = [rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1]; if (Math.hypot(...p) < 0.97) { for (let d = 0; d < 3; d++) S.p[i * 3 + d] = p[d] * RAD; return; } } }
   function reset() {
     S.bound = []; for (let i = 0; i < MAXF; i++) { scatter(i); S.st[i] = 0; for (let d = 0; d < 3; d++) S.ax[i * 3 + d] = rnd() * 2 - 1; }
-    for (const b of B) { b.n.fill(0); b.grow.fill(1); b.alive = true; }
+    for (const b of B) { b.n.fill(0); b.grow.fill(1); b.alive = true; b.pending = null; }
     cs.ticks = 0;
   }
   const count = () => { let free = 0, dock = 0; for (let i = 0; i < cs.field; i++) { if (S.st[i] === 0) free++; else if (S.st[i] === 1) dock++; }
     const inB = B.map((b) => b.n.reduce((a, c) => a + c, 0)); return { free, dock, inB }; };
-  function nearestFree(tp) {          /* the free shard nearest the tip, from a sample (a tip reaches what is near it) */
-    let best = -1, bd = 1e9;
-    for (let k = 0; k < 40; k++) { const i = Math.floor(rnd() * cs.field); if (S.st[i]) continue;
-      const d = (S.p[i * 3] - tp[0]) ** 2 + (S.p[i * 3 + 1] - tp[1]) ** 2 + (S.p[i * 3 + 2] - tp[2]) ** 2; if (d < bd) { bd = d; best = i; } }
-    return best;
+  const gauss = () => { let u = 0; while (!u) u = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd()); };
+  const TIPS = new Float32Array(2 * NS * 4);           /* x, y, z, strand id (side*NS+s) of each tip that can catch now */
+  let nTips = 0;
+  function tips() {
+    nTips = 0;
+    for (const b of B) for (let s = 0; s < NS; s++) {
+      const p = PARENT[s];
+      if (!b.grow[s] || b.n[s] >= NSEG || b.pending?.[s] || !(p < 0 || b.n[p] >= b.join[s])) continue;
+      const t = tipWorld(b, s, b.n[s] + 0.5); TIPS.set([t[0], t[1], t[2], b.side * NS + s], nTips * 4); nTips++;
+    }
+  }
+  function diffuse() {                /* one substep of every free shard, then search and capture */
+    tips();
+    for (let i = 0; i < cs.field; i++) {
+      if (S.st[i] !== 0) continue;
+      const o = i * 3, x0 = S.p[o], y0 = S.p[o + 1], z0 = S.p[o + 2];
+      let x = x0 + SIG * gauss(), y = y0 + SIG * gauss(), z = z0 + SIG * gauss();
+      const r = Math.hypot(x, y, z); if (r > RAD * 0.97) { const f = RAD * 0.97 / r; x *= f; y *= f; z *= f; }   /* the membrane */
+      S.p[o] = x; S.p[o + 1] = y; S.p[o + 2] = z;
+      for (let k = 0; k < nTips; k++) {
+        const tx = TIPS[k * 4], ty = TIPS[k * 4 + 1], tz = TIPS[k * 4 + 2];
+        const d2 = Math.hypot(x - tx, y - ty, z - tz) - CAP; if (d2 > 4 * STEP) continue;
+        const d1 = Math.max(0, Math.hypot(x0 - tx, y0 - ty, z0 - tz) - CAP);
+        if (d2 < 0 || rnd() < Math.exp(-2 * d1 * Math.max(0, d2) / (SIG * SIG))) {
+          const id = TIPS[k * 4 + 3], b = B[Math.floor(id / NS)], s = id % NS;
+          S.st[i] = 1; S.t[i] = 0; S.to[i * 2] = b.side; S.to[i * 2 + 1] = s; S.from.set([x, y, z], o);
+          (b.pending ||= new Uint8Array(NS))[s] = 1; TIPS[k * 4] = 1e9;          /* one shard at a time onto a tip */
+          break;
+        }
+      }
+    }
   }
   function tick() {
     cs.ticks++;
-    let free = 0; for (let i = 0; i < cs.field; i++) if (S.st[i] === 0) free++;
     const order = []; for (const b of B) for (let s = 0; s < NS; s++) order.push([b, s]);
     for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
     for (const [b, s] of order) {
       const fc = b.alive ? P.fcat : 1, fr = b.alive ? P.fres : 0, p = PARENT[s];
-      const can = p < 0 || b.n[p] >= b.join[s];
       if (b.grow[s]) {
-        if (can && b.n[s] < NSEG && free > 0 && rnd() < P.k_on * free / cs.field && !b.pending?.[s]) {
-          const i = nearestFree(tipWorld(b, s, b.n[s]));
-          if (i >= 0) { S.st[i] = 1; S.t[i] = 0; S.to[i * 2] = b.side; S.to[i * 2 + 1] = s; for (let d = 0; d < 3; d++) S.from[i * 3 + d] = S.p[i * 3 + d]; free--; (b.pending ||= new Uint8Array(NS))[s] = 1; }
-        }
         if (rnd() < fc) b.grow[s] = 0;
       } else {
         if (b.n[s] > 0 && rnd() < P.k_off) release(b, s);
@@ -427,18 +458,18 @@ const CELL = (() => {
   }
   function release(b, s) {            /* the tip shard comes off and joins the field where the tip was */
     const i = S.bound.pop(); if (i === undefined) return; b.n[s]--;
-    const tp = tipWorld(b, s, b.n[s] + 0.5); S.st[i] = 0; for (let d = 0; d < 3; d++) S.p[i * 3 + d] = tp[d] + (rnd() - 0.5) * 0.03;
+    const tp = tipWorld(b, s, b.n[s] + 0.5), g = [gauss(), gauss(), gauss()], l = Math.hypot(...g) || 1;
+    S.st[i] = 0; for (let d = 0; d < 3; d++) S.p[i * 3 + d] = tp[d] + g[d] / l * CAP * 1.2;   /* just outside the tip */
   }
+  const _qs = Array.from({ length: MAXF }, () => new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd() * 6.3, rnd() * 6.3, rnd() * 6.3))), _qr = new THREE.Quaternion();
   const _m4 = new THREE.Matrix4(), _qa = new THREE.Quaternion(), _va = new THREE.Vector3(), _sa = new THREE.Vector3(), _ax = new THREE.Vector3();
   function move(dt) {
-    const step = 0.07 * Math.sqrt(cs.speed), shardL = 0.1 * SCALE * 0.9; let k = 0;
+    const shardL = 0.1 * SCALE * 0.9; let k = 0;
+    for (let n = 0; n < SUBSTEPS * cs.speed; n++) diffuse();
     for (let i = 0; i < cs.field; i++) {
       if (S.st[i] === 2) continue;
-      if (S.st[i] === 0) {             /* a free shard wanders, held in by the membrane */
-        for (let d = 0; d < 3; d++) S.p[i * 3 + d] += (rnd() - 0.5) * step;
-        const r = Math.hypot(S.p[i * 3], S.p[i * 3 + 1], S.p[i * 3 + 2]); if (r > RAD * 0.97) for (let d = 0; d < 3; d++) S.p[i * 3 + d] *= RAD * 0.95 / r;
-      } else {                         /* docking: it travels to the tip and becomes the next piece of strand */
-        const b = B[S.to[i * 2]], s = S.to[i * 2 + 1]; S.t[i] += dt * cs.speed / 0.45;
+      if (S.st[i] === 1) {             /* caught: it binds onto the tip it touched (it is already within reach) */
+        const b = B[S.to[i * 2]], s = S.to[i * 2 + 1]; S.t[i] += dt * cs.speed / 0.15;
         const tp = tipWorld(b, s, b.n[s] + 0.5), u = ease(S.t[i]);
         for (let d = 0; d < 3; d++) S.p[i * 3 + d] = S.from[i * 3 + d] + (tp[d] - S.from[i * 3 + d]) * u;
         if (S.t[i] >= 1) { b.pending[s] = 0;
@@ -446,8 +477,11 @@ const CELL = (() => {
           if (ok) { b.n[s]++; S.st[i] = 2; S.bound.push(i); continue; }
           S.st[i] = 0; }
       }
-      _ax.set(S.ax[i * 3], S.ax[i * 3 + 1], S.ax[i * 3 + 2]).normalize();
-      _qa.setFromAxisAngle(_ax, cs.ticks * 0.02 + i); _va.set(S.p[i * 3], S.p[i * 3 + 1], S.p[i * 3 + 2]); _sa.setScalar(shardL);
+      if (S.st[i] === 0) {             /* rotational diffusion: a small random turn each frame */
+        _ax.set(gauss(), gauss(), gauss()).normalize(); _qr.setFromAxisAngle(_ax, 0.08 * Math.sqrt(cs.speed) * Math.abs(gauss()));
+        _qs[i].premultiply(_qr);
+      }
+      _qa.copy(_qs[i]); _va.set(S.p[i * 3], S.p[i * 3 + 1], S.p[i * 3 + 2]); _sa.setScalar(shardL);
       _m4.compose(_va, _qa, _sa); inst.setMatrixAt(k++, _m4);
     }
     inst.count = k; inst.instanceMatrix.needsUpdate = true;
@@ -497,8 +531,8 @@ const CELL = (() => {
     const nf = +k; if (nf < cs.field) for (let i = nf; i < cs.field; i++) { if (S.st[i] === 2) { /* a bound shard past the new size: keep the count honest by restarting */ reset(); break; } }
     cs.field = nf; });
   segBtns('cellLife', [['k0', ''], ['k1', ''], ['reset', 'Start over']], (k) => { if (k === 'reset') return reset(); const b = B[+k[1]]; b.alive = !b.alive; if (b.alive) b.grow.fill(1); });
-  segBtns('cellSpeed', [['1', '1×'], ['4', '4×']], (k) => { cs.speed = +k; });
-  $('cellNote').textContent = 'The rules are the dynamic instability of microtubules (Mitchison and Kirschner 1984). Before the cell was trusted, a single strand under the same rules was checked against the Dogterom and Leibler model of its mean length: within 3.7% on four settings (polymer.py calibrate). Free shards plus docking shards plus shards in strands is the same number at every step.';
+  segBtns('cellSpeed', [['1', '1×'], ['4', '4×'], ['16', '16×']], (k) => { cs.speed = +k; });
+  $('cellNote').textContent = 'This view is the science half of the bimodal rule: nothing in it is tuned to look right. Strands switch between growing and shrinking by the dynamic instability of microtubules (Mitchison and Kirschner 1984), checked against the Dogterom and Leibler model of mean length (within 3.7%). There is no growth rate: shards diffuse and a growing tip catches the ones whose path touches it (search and capture, Kirschner and Mitchison 1986), checked against the exact chance that a random walker hits a sphere (within 1.4%). So the rate a body grows at is Smoluchowski\u2019s, and it slows where the tips have used up the shards near them. Free shards plus docking shards plus shards in strands is the same number at every step.';
   function bodies() { template(B[0], st.a); template(B[1], st.b); mark(); readout(); }
   reset(); bodies(); requestAnimationFrame(step);
   return { B, S, cs, count, bodies, reset, tick };
