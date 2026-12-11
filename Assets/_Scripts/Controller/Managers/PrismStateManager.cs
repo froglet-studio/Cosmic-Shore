@@ -143,7 +143,10 @@ namespace CosmicShore.Gameplay
             bool birth = IsBirthTransition;
             GetShedColors(PrismKind.Shielded, out var octBright, out var octDark);
             GetShedColors(PrismKind.Plain, out var stellaBright, out var stellaDark);
-            if (octahedronShield != null) octahedronShield.Disengage(birth, default, 0f, octBright, octDark);
+            // An ambient danger (SetAmbientDanger) folds a shield it replaces, as an ambient drop does.
+            if (octahedronShield != null)
+                octahedronShield.Disengage(birth, default, 0f, octBright, octDark,
+                    quiet: _ambientTransition && AmbientDropsFold);
             if (stellatedShield != null) stellatedShield.Disengage(birth, default, 0f, stellaBright, stellaDark);
 
             // Mirror the cleared IsShielded flag into the spatial index so the
@@ -347,6 +350,36 @@ namespace CosmicShore.Gameplay
             {
                 if (armoured) ApplyShieldState();
                 else ApplyNormalState(AmbientShedDirection() * TimedPopSpeed(), 0f);
+            }
+            finally
+            {
+                _ambientTransition = false;
+            }
+        }
+
+        /// <summary>
+        /// Danger put on or taken off by an AMBIENT process (the breathing crystal's cages, Docs/ECOSYSTEM.md
+        /// 37.15), under the same rules as <see cref="SetAmbientShield"/>: silent, no timers, and a strut that was
+        /// armoured folds its shield away instead of shattering it. In every respect a rule can read it is the
+        /// ordinary danger state, and taking it off leaves an ordinary bare prism.
+        /// </summary>
+        public void SetAmbientDanger(bool dangerous)
+        {
+            PrismTimerManager.EnsureInstance()?.CancelTimers(this);
+
+            _popImpactSpeed = 0f;
+            _popSpeedLimit = 0f;
+
+            _ambientTransition = true;
+            try
+            {
+                if (dangerous) MakeDangerous();
+                else
+                {
+                    prism.prismProperties.IsDangerous = false;
+                    prism.prismProperties.speedDebuffAmount = 0f;
+                    ApplyNormalState();
+                }
             }
             finally
             {
