@@ -138,6 +138,13 @@ This run puts all of it into the model and keeps proposing. Map = https://claude
    user: {scopes: ["profile"]}}`.
 8. Finish with a short summary: what was applied, proposed, started, and the PR links.
 
+## 8b. Live run (a session started by a press on the atlas)
+
+A first message that begins `# Live run <id>` came from a press of Enact or Start in Claude on the map. Follow
+`Docs/LoopAtlas/LIVE_RUNS.md`: attach the repo first, report each step to `runs/<id>`, check the enact with
+`Tools/Build/atlas_live.py verify` before building, apply only that item (`gather --only`), and end at `ready` with the
+checks from `atlas_live.py checks` plus your own.
+
 ## 9. Player journeys
 
 `Docs/LoopAtlas/personas/journeys.yaml` holds the personas and their paths through the loops on two layers (`now`,

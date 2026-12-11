@@ -465,13 +465,16 @@ async function send(step) {
     const ref = await N.db.collection('requests').add({step: 'rework', vessel: S.v, name: title, note: S.why.trim().slice(0, 2000), changes: S.draft, target: S.v, by: s.by, at: s.at});
     const id = mapId(S.v, ref.id);
     if (step === 'plan' || step === 'develop') await N.db.collection('decisions').add({step, target: id, name: title, note: '', by: s.by, at: new Date().toISOString()});
+    // Enact starts the build now (start.js): a Claude Code session applies this rework and builds it while Builds shows it live
+    const go = step === 'develop' && window.FrogletStart && window.FrogletStart.available() ? prompts(S.v, Object.assign(draftRework(), {id, title, stage: 'building'})).all : null;
     S.draft = {}; S.title = ''; S.why = ''; S.edit = false; S.gedit = false; save();
-    toast(step === 'develop' ? 'Enacted. The steward opens the build order and a draft PR; copy the prompts to start now.' : step === 'plan' ? 'Planned.' : 'Proposed.');
+    if (go) window.FrogletStart.run(go, {item: id, title});
+    else toast(step === 'develop' ? 'Enacted. The steward opens the build order and a draft PR; copy the prompts to start now.' : step === 'plan' ? 'Planned.' : 'Proposed.');
   } catch (e) { toast('The atlas database refused it: ' + (e && e.message || e)); }
 }
 async function decide(step, r) {
   if (!N.db || !r) return;
-  const s = stamp(); try { await N.db.collection('decisions').add({step, target: r.id, name: r.title, note: '', by: s.by, at: s.at}); toast(step === 'develop' ? 'Enacted. Copy the prompts to start it now.' : step === 'drop' ? 'Dropped.' : 'Planned.'); }
+  const s = stamp(); try { await N.db.collection('decisions').add({step, target: r.id, name: r.title, note: '', by: s.by, at: s.at}); if (step === 'develop' && window.FrogletStart && window.FrogletStart.available()) window.FrogletStart.run(prompts(S.v, Object.assign({}, r, {stage: 'building'})).all, {item: r.id, title: r.title}); else toast(step === 'develop' ? 'Enacted. Copy the prompts to start it now.' : step === 'drop' ? 'Dropped.' : 'Planned.'); }
   catch (e) { toast('The atlas database refused it: ' + (e && e.message || e)); }
 }
 async function ask(step, r) {
