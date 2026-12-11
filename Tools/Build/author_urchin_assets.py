@@ -194,6 +194,7 @@ add(f"{ACTIONS}/UrchinSpikeAction.asset", "UrchinSpikeAction", "UrchinSpikeActio
     "  coneHalfAngleDegrees: 9\n"
     "  centerSpike: 1\n"
     "  chargeEnabled: 1\n"
+    "  burstOnly: 1\n"           # rework rw-urchin-1xe8jv: Y is a burst only (URCHIN_REWORK.md 4)
     "  minChargeSeconds: 0.35\n"
     "  maxChargeSeconds: 2.5\n"
     "  chargedSpikesAtMin: 6\n"
