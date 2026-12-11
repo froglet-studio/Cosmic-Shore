@@ -579,8 +579,8 @@ def det_docs(X: X) -> list:
         if ren:
             steps.append("rename " + ", ".join(f"`{t}` to `{g[0]}`" for t, g in ren[:3]))
         if st["dead"] or len(ren) < len(st["types"]) or st["members"]:
-            steps.append("cut or replace what was deleted"
-                         + (f" ({', '.join(m.rsplit('/', 1)[-1] for m, _ in st['dead'][:3])})" if st["dead"] else ""))
+            gone = [m.rsplit("/", 1)[-1] for m, _ in st["dead"]] + [t for t, g in st["types"] if not g[0]] + st["members"]
+            steps.append(f"cut or replace what was deleted ({', '.join(gone[:3])}{', …' if len(gone) > 3 else ''})")
         do = (steps[0][0].upper() + steps[0][1:] + "".join("; " + x for x in steps[1:]) + ".") if steps else "Update it."
         tags = (["stale-file"] if st["dead"] else []) + (["moved-file"] if st["moved"] else []) + \
                (["stale-type"] if st["types"] else []) + (["stale-member"] if st["members"] else [])
@@ -747,17 +747,26 @@ def det_skills(X: X) -> list:
                 [f"`{m.rsplit('/', 1)[-1]}` is now `{c}`" for m, c in st["moved"][:3]] + \
                 [f"`{t}` is now `{g[0]}`" for t, g in st["types"] if g[0]]
         gone_n = len(st["dead"]) + sum(1 for _, g in gone_sk if not g[0]) + sum(1 for _, g in st["types"] if not g[0])
+        gone_names = [m.rsplit("/", 1)[-1] for m, _ in st["dead"]] + ["/" + m for m, g in gone_sk if not g[0]] + \
+                     [t for t, g in st["types"] if not g[0]]
         do = f"Edit .claude/skills/{name}/SKILL.md: " + "; ".join(steps[:4] + ([("cut or replace the one that was deleted" if gone_n == 1 else
                                                                    f"cut or replace the {gone_n} that were deleted")
-                                                                  + " (a line that says it was retired on purpose can stay)"]
+                                                                  + f" ({', '.join(gone_names[:3])}{', …' if gone_n > 3 else ''})"
+                                                                  + "; a line that says it was retired on purpose can stay"]
                                                                  if gone_n else [])) + "."
+        use = (X.rec(f"skill:{name}").get("m") or {}).get("PRs in 90 days", 0)  # the tools view's usage snapshot
+        sev = 3 if k >= 6 else 2 if k >= 2 else 1
+        if use >= 15:  # a skill sessions load every week: its dead ends cost the most
+            sev = min(3, sev + 1)
         out.append(finding("skills", name, f"The /{name} skill names {k} thing{'s' if k > 1 else ''} that no longer "
-                           f"exist{'s' if k == 1 else ''} ({', '.join(bits[:3])}" + (", …)" if k > 3 else ")"),
-                           [f"skill:{name}"], do, 3 if k >= 6 else 2 if k >= 2 else 1, "skills", size=k,
+                           f"exist{'s' if k == 1 else ''} ({', '.join(bits[:3])}" + (", …)" if k > 3 else ")")
+                           + (f", and {use} pull requests in 90 days used it" if use >= 15 else ""),
+                           [f"skill:{name}"], do, sev, "skills", size=k,
                            tags=(["stale-skill-ref"] if gone_sk else []) + (["stale-file"] if st["dead"] else [])
                            + (["moved-file"] if st["moved"] else []) + (["stale-type"] if st["types"] else [])
                            + (["stale-member"] if st["members"] else []),
-                           facts=[["Files gone", ", ".join(m for m, _ in st["dead"][:8]) or "—"],
+                           facts=[["Used in", f"{use} pull requests in 90 days"],
+                                  ["Files gone", ", ".join(m for m, _ in st["dead"][:8]) or "—"],
                                   ["Moved", ", ".join(f"{m} → {c}" for m, c in st["moved"][:6]) or "—"],
                                   ["Skills gone", ", ".join(f"/{m}" + (f" → /{g[0]}" if g[0] else f" (deleted {g[2]})")
                                                             for m, g in gone_sk) or "—"],
