@@ -30,6 +30,11 @@ namespace CosmicShore.UI
         const float ListW = 420f, ListTop = 150f, RowH = 80f, RowGap = 6f;
         const float Pad = 48f, HeroH = 260f;
 
+        // "Also in this update": up to this many lines stand in one column; more flow into two side by side, a little
+        // closer together, so a long update (a meta turn naming every vessel it changed) still fits above the foot.
+        const int AlsoOneColumnMost = 4;
+        const float AlsoGap = 8f, AlsoGapTwoColumns = 4f, AlsoColumnGap = 36f;
+
         VoyageKit _kit;
         WhatsNewSO _data;
         bool _built;
@@ -43,7 +48,8 @@ namespace CosmicShore.UI
         Image _art;
         TMP_Text _version, _name, _line, _featuresHeading, _alsoHeading;
         readonly List<(GameObject root, TMP_Text title, TMP_Text line)> _features = new();
-        RectTransform _alsoColumn;
+        readonly RectTransform[] _alsoColumns = new RectTransform[2];
+        readonly VerticalLayoutGroup[] _alsoStacks = new VerticalLayoutGroup[2];
         readonly List<TMP_Text> _also = new();
         Button _action;
         TMP_Text _actionWords;
@@ -260,8 +266,19 @@ namespace CosmicShore.UI
             Gap(col, 34f);
             _alsoHeading = _kit.Label(col, 14, _kit.Sub);
             Gap(col, 12f);
-            _alsoColumn = VoyageKit.Node("Also", col);
-            VoyageKit.Column(_alsoColumn, 8f);
+            var also = VoyageKit.Node("Also", col);
+            VoyageKit.Row(also, AlsoColumnGap, TextAnchor.UpperLeft, expandWidth: true);
+            for (int i = 0; i < _alsoColumns.Length; i++)
+            {
+                var c = VoyageKit.Node("AlsoColumn" + (i + 1), also);
+                // Equal halves whatever the lines' lengths: no preferred width of its own, all of it flexible.
+                var le = VoyageKit.Le(c);
+                le.minWidth = 0f;
+                le.preferredWidth = 0f;
+                le.flexibleWidth = 1f;
+                _alsoStacks[i] = VoyageKit.Column(c, AlsoGap);
+                _alsoColumns[i] = c;
+            }
         }
 
         static void Gap(RectTransform parent, float height) => VoyageKit.Le(VoyageKit.Node("Gap", parent)).preferredHeight = height;
@@ -337,11 +354,18 @@ namespace CosmicShore.UI
             VoyageKit.Set(_alsoHeading, ac > 0 ? _data.AlsoHeading : null);
             while (_also.Count < ac)
             {
-                var t = _kit.Text(_alsoColumn, 15, _kit.Sub, TextAlignmentOptions.Left);
+                var t = _kit.Text(_alsoColumns[0], 15, _kit.Sub, TextAlignmentOptions.Left);
                 _also.Add(t);
             }
+            bool twoColumns = ac > AlsoOneColumnMost;
+            int inFirst = twoColumns ? (ac + 1) / 2 : ac;
+            _alsoColumns[1].gameObject.SetActive(twoColumns);
+            foreach (var stack in _alsoStacks) stack.spacing = twoColumns ? AlsoGapTwoColumns : AlsoGap;
             for (int i = 0; i < _also.Count; i++)
             {
+                var line = _also[i].transform;
+                line.SetParent(_alsoColumns[i < inFirst ? 0 : 1], false);
+                line.SetAsLastSibling();
                 _also[i].gameObject.SetActive(i < ac);
                 VoyageKit.Set(_also[i], i < ac ? e.Also[i] : null);
             }
