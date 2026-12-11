@@ -253,7 +253,10 @@ def prune(d: dict) -> dict:
 def run(args) -> int:
     now = _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0)
     if not args.no_fetch:
-        subprocess.run(["git", "fetch", f"--depth={args.depth}", "--filter=blob:none", "origin",
+        # --depth only on a shallow clone: on a full clone it would cut the history (and the People / Time views)
+        full = git("rev-parse", "--is-shallow-repository").strip() == "false"
+        deep = [] if full else [f"--depth={args.depth}", "--filter=blob:none"]
+        subprocess.run(["git", "fetch", *deep, "origin",
                         "bleeding-edge:refs/remotes/origin/bleeding-edge"], cwd=REPO)
     prs = read_prs(Path(args.prs)) if args.prs else fetch_prs(now - _dt.timedelta(days=WINDOW + 2))
     team = load_team()

@@ -51,8 +51,10 @@ axis and made the tube read as exiting the top; that was removed.
   grazes them gets **10× boost energy** (`SkimmerBoostPrismEffect.dangerEnergyMultiplier`) — the 10×
   bonus is gated behind the vessel's **Charge level-5 upgrade ("Live Wire")**; below it danger skims
   pay base energy. **Time** shortens the deploy cooldown (`cooldownMultiplierAtFullTime`, ×0.5 at
-  level 10) and at **Time level 5 ("Twin Rings")** each deploy lays an extra ring (baseline is now
-  ONE ring; `upgradeExtraRings`). A level-0
+  level 10; on Mass from the 2026-09-24 re-cut until 2026-12-11, back on Time by canon
+  `finding:tempo-leaks`), **Mass** adds prisms to each ring (`segmentsMultiplierAtFullMass`, 8 → 12
+  at level 10, read at the replicated level because every peer lays the ring) and at **Mass level 5
+  ("Twin Rings")** each deploy lays an extra ring (baseline is ONE ring; `upgradeExtraRings`). A level-0
   Space Skimmer reaches the ring from the centre; the vessel body flies clear of it. Tune `radius`
   so that holds for the live skimmer size. Because the prisms come from the **Boost pool** (below)
   their colliders are live the instant they spawn — a skimmer can boost off them immediately, even
@@ -183,7 +185,8 @@ lines, so a naive one-line regex silently reports zero overrides.
 
 `danger`, `radius`, `segments`, `rings`, `ringSpacing`, `prismScale`, `leadSeconds`, `forwardOffset`
 (min floor), `spawnPerFrame`, `cooldown`, `cooldownMultiplierAtFullTime` (Time → cooldown, ×0.5 at
-level 10), `minCooldownMultiplier`, `upgradeExtraRings` (Time-5 Twin Rings). Grow-in speed and
+level 10), `minCooldownMultiplier`, `segmentsMultiplierAtFullMass` (Mass → prisms per ring, ×1.5 at
+level 10), `upgradeExtraRings` (Mass-5 Twin Rings). Grow-in speed and
 collider timing are pool-level, on
 `PrismFactory` (`boostPrismGrowthRate`, default 8 — `PrismScaleManager` clamps
 `growthRate * deltaTime` into [0.05, 0.1] lerp/frame, so ≥6 pins the max bloom speed) +

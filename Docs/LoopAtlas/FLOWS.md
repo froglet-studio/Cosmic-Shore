@@ -14,6 +14,14 @@ how much of what it plans is in the game.
 ## Reading a chart
 
 - Open the atlas, press **Flow charts** in the tabs (or **Edit** on any `flow:` card in the Planning view).
+- The left panel opens with **What this board plans**: how far the game is on the whole board (built counts 1,
+  partly built or done differently ½) and its concepts, most-drawn first, each with its standing. Press one to see
+  its shapes coloured by where the game is.
+- A board drawn without sections still has parts: every clump of shapes joined by arrows or drawn close together is
+  a **part of the board**, outlined and named on the chart (readable at any zoom) and listed in the left panel. A part
+  is named from its own heading or most-connected shape, a textless one by what is drawn ("Sketch: 7 violet and 9
+  light-blue circles"), or by a person (`parts` below). Its card says what it plans and where the game stands on it.
+  `flows.html#<slug>/r3` opens part r3.
 - Drag to pan, scroll or pinch to zoom, **Fit** (or `1`) to see it all. The left panel lists the roadmap stages,
   the sections and every chart; the find box searches the chart.
 - **Where the game is** colours every shape by its concept's standing: ✓ in the game, ◐ partly built, ↻ done
@@ -57,6 +65,7 @@ origin: {"tool": "figjam", "key": "...", "url": "...", "authored": ["2025-07-09"
 status: {"age": "...", "standing": "...", "use": "..."}   # how old it is and how far to trust it
 legend: {"title": "...", "fills": {colour: meaning}, "shapes": {shape: meaning}}
 stages: [{"id", "order", "name", "when", "note", "sections": [section ids], "boxes": [[x0, y0, x1, y1]]}]
+parts: [{"at": [x, y], "name": "...", "note"?: "..."}]   # a person's name for the part holding that point
 sections:
 - {"id", "name", "x", "y", "w", "h", "fill"?, "in"? (parent section), "group"? (a FigJam group: no frame drawn)}
 nodes:
@@ -93,5 +102,6 @@ python3 Tools/Build/froglet_atlas/import_figjam.py views-in/figjam/<key>.txt --p
 `--origin x,y --scale s` place the screenshot when its bounds differ from the board's. Then add the chart's
 `status` (age, standing, use), its `stages` if it draws a roadmap, and concepts for what it says.
 
-Boards: `python3 Tools/Build/froglet_atlas/flows.py list`. Not imported: the Audio workflow board (the connector
-cannot open it).
+Boards: `python3 Tools/Build/froglet_atlas/flows.py list`. Not imported: the Audio workflow board
+(`9I8G7JAMkhCtEQ6pcQoQ6I`): the Figma account the connector uses has no access to it ("could not access the requested
+file", 2026-12-11, not a rate limit). Someone with access shares it with that account, or exports its contents.

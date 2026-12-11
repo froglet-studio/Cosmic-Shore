@@ -189,7 +189,8 @@ placement from the binding, so nothing is hand-positioned.
 | `cooldown` / `minCooldown` | `DeployTeamCrystalAction` | Seeding tempo, and therefore blast tempo |
 | `bandInnerFraction` / `bandOuterFraction` | " | Where in the cytoplasm crystals land (0..1 across nucleus→membrane) |
 | `maxLiveSeeded` | " | How many of this Dolphin's crystals may stand at once (0 = uncapped) |
-| `cooldownMultiplierAtFullMass` | " | Mass's grip on the recharge (was `...AtFullCharge`; `[FormerlySerializedAs]` carries old assets over) |
+| `cooldownMultiplierAtFullTime` | " | TIME's grip on the recharge, ×0.5 at Time 10 (was `...AtFullMass`, before that `...AtFullCharge`; `[FormerlySerializedAs]` carries the shipped asset over). Moved off Mass 2026-12-11 (canon `finding:tempo-leaks`) |
+| `crystalsPerSeedAtFullMass` | " | MASS's grip on the yield: crystals each seeding plants, 1 at rest → 2 at Mass 10, fraction carried between cycles, never below 1; the `maxLiveSeeded` cap still holds mid-cycle (2026-12-11) |
 | `crystalPrefab` / `upgradedCrystalPrefab` | `Dolphin.prefab` ▸ `DeployTeamCrystalActionExecutor` | The omni seed and the Mass-5 team seed |
 | `_coreMultiplierAtRestCharge` / `_coreMultiplierAtFullCharge` / `_minCoreMultiplier` | `DolphinVesselExplosionByCrystalEffect` | Charge's grip on the blast's THICKNESS |
 | `vesselHighlightFadeSeconds` / `vesselHighlightGain` | `Dolphin.prefab` ▸ `EchoSightActionExecutor` | Pilot Echo's bloom time and brightness |
@@ -320,6 +321,14 @@ Gated on `IsUpgradeActive(Element.Charge)`, not a raw level read: this is a thin
 on their own hull.
 
 ### Mass → seeding, and Claimed Seed
+
+> **2026-12-11 (canon `finding:tempo-leaks`, Garrett's overnight build):** the recharge now belongs to
+> **Time** (`cooldownMultiplierAtFullTime`, same ×0.5 at level 10, `[FormerlySerializedAs]` on the Mass
+> name), because "more often" is Time's verb. **Mass** now sets the seeding's SUBSTANCE: crystals per
+> seeding, 1 at rest → 2 at Mass 10 (`crystalsPerSeedAtFullMass`; the fraction carries between
+> cycles, so Mass 5 plants three crystals every two cycles). This brings back a yield on Mass —
+> the old Twin Seed L5 was a yield too — but as the continuous scaling, not the L5: Claimed Seed
+> stays the tier. The history below is kept as written.
 
 The recharge multiplier moved from Charge to Mass verbatim (`cooldownMultiplierAtFullMass`, with
 `[FormerlySerializedAs]` so the shipped asset carries over). The L5 changed from a yield to a

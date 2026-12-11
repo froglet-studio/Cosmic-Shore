@@ -136,7 +136,7 @@ namespace CosmicShore.Gameplay
         // ------------------------------------------------------------------ read by the HUD
 
         public int TamedCount => _tamed.Count;
-        public int SquadCap => config ? config.SquadCap : 0;
+        public int SquadCap => config ? config.SquadCapFor(_status) : 0;   // Mass grows the school
         public int PaintedCount => _painted.Count;
         public bool Luring => _luring;
         public bool Painting => _cmdHeld && _eraseDepth <= 0.5f;
@@ -336,7 +336,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public bool OmniMorph(Vector3 at)
         {
-            if (_status == null || !config || _tamed.Count >= config.SquadCap) return false;
+            if (_status == null || !config || _tamed.Count >= config.SquadCapFor(_status)) return false;
             var cell = NearestCell(at);
             if (!cell) return false;
             var pool = config.OmniFauna;
@@ -1082,7 +1082,7 @@ namespace CosmicShore.Gameplay
                     continue;
                 }
                 m.Tame = AnglerCommandMath.TameStep(m.Tame, dL < HoldReach, dt, config.TameTime, config.TameDecay);
-                if (m.Tame >= 1f && _tamed.Count < config.SquadCap)
+                if (m.Tame >= 1f && _tamed.Count < config.SquadCapFor(_status))
                 {
                     _lured.RemoveAt(i);
                     JoinSchool(m);

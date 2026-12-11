@@ -16,8 +16,9 @@ namespace CosmicShore.Gameplay
     /// elemental crystals floats in the middle; round it, on a sphere, stand the PERCHES - Serpentine's ring shapes bent
     /// into hoods (<see cref="SerpentHoodLayout"/>), every mouth turned to the heart. A sniper sits in a hood's cup and
     /// fires out through its exits. A SNIPE - a Sniper Shot that strips a rival pilot - is one point, and the first
-    /// DOMAIN to the target wins (golf-timed). On the Serpent, Charge is the rifle's recovery (12 s at rest, 5.4 s at
-    /// Charge 10), so the heart is where a sniper reloads faster: in the open, in every perch's sights. See SERPENTHOOD.md.
+    /// DOMAIN to the target wins (golf-timed). On the Serpent, Time is the rifle's recovery (12 s at rest, 5.4 s at
+    /// Time 10) and Charge its strike (petals per hit), so the heart is where a sniper reloads faster and hits harder: in
+    /// the open, in every perch's sights. See SERPENTHOOD.md.
     ///
     /// <para><b>The hoods are laid on every peer</b> from the intensity alone (closed form, Serpentine's recipe and its
     /// owner id rule), behind the connecting panel. <b>Break a hood's core</b> (a sniper round, a ram; the vessel is
