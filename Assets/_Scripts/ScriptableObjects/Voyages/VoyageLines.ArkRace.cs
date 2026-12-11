@@ -35,6 +35,8 @@ namespace CosmicShore.ScriptableObjects
         public string RaceReadyKey = "A";
         [Tooltip("Ark Race: under the panel once you are ready. {count} pilots still to press.")]
         public string RaceReadyWaiting = "Ready. Waiting for {count} more";
+        [Tooltip("Ark Race with squads: under a friend's Ready panel once they are ready (the host starts the race).")]
+        public string RaceReadyWaitingHost = "Ready. The race starts when every squad is ready";
         [Tooltip("Ark Race: the line under the Ready button, as the arcade games'.")]
         public string RaceReadyHint = "The race starts when every pilot is ready.";
         [Tooltip("Ark Race: shown when the count reaches zero.")]
@@ -273,5 +275,30 @@ namespace CosmicShore.ScriptableObjects
         public string RaceEndTop = "Top haul of the race: {vessel}, {count}";
         [Tooltip("Ark Race end board: your own best vessel, on your Ark's card ({vessel}, {count}).")]
         public string RaceEndBest = "Your best: {vessel}, {count}";
+        // Three squads racing their own Arks (Shombith, 2026-12-08; Frogma Rev 181, picked Lobby A, HUD C, End A).
+        [Tooltip("Ark Race HUD C: over the rival feed.")]
+        public string RaceCallsHead = "Rivals";
+        [Tooltip("Ark Race HUD C: another Ark banked crystals ({ark}, {count} just banked, {hold} her hold now).")]
+        public string RaceCallBanked = "{ark} banked {count}";
+        [Tooltip("Ark Race HUD C: another Ark passed one ({ark} passed {other}).")]
+        public string RaceCallPass = "{ark} passed {other}";
+        [Tooltip("Ark Race HUD C: {other} in a pass call when it is your Ark.")]
+        public string RaceCallYou = "you";
+        [Tooltip("Ark Race HUD C: another Ark went out ({ark}).")]
+        public string RaceCallOut = "{ark} is out";
+        [Tooltip("Ark Race HUD C: another Ark came into the last cell ({ark}).")]
+        public string RaceCallIn = "{ark} is in";
+        [Tooltip("Ark Race HUD C: the route line of a standings row when people race for that Ark ({route}, {count} people).")]
+        public string RaceBoardRoutePeople = "{route} - {count} aboard";
+        [Tooltip("Ark Race lobby A: over the Arks on the Your Ark page (the host and every friend pick the Ark they race for).")]
+        public string RaceSquadHead = "JOIN AN ARK";
+        [Tooltip("Ark Race lobby A: an Ark's chip ({ark} its name, {count} the people racing for her).")]
+        public string RaceSquadChip = "{ark} {count}";
+        [Tooltip("Ark Race lobby A: under the Arks, the people racing for each ({ark}: {names}); an empty Ark is left out.")]
+        public string RaceSquadPeople = "{ark}: {names}";
+        [Tooltip("Ark Race lobby A: between the squads in the people line.")]
+        public string RaceSquadSeparator = "   ";
+        [Tooltip("Ark Race end A: under an Ark on the podium ({count} people raced for her).")]
+        public string RaceEndPeople = "{count} aboard";
     }
 }

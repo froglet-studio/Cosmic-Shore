@@ -60,6 +60,10 @@ namespace CosmicShore.Data
         Bounty = 4,
         Heist = 5,
         Leviathan = 6,
+        /// <summary>The Lamplighter at Lastlight, mended (Salvage): <see cref="VoyageLamplighter.MoraleShift"/>.</summary>
+        LampMend = 7,
+        /// <summary>The Lamplighter at Lastlight, stripped (Piracy): <see cref="VoyageLamplighter.MoraleShift"/>.</summary>
+        LampStrip = 8,
     }
 
     /// <summary>Why a pilot's morale moved at the dock; several at once. Values are fixed for serialization.</summary>
@@ -78,6 +82,8 @@ namespace CosmicShore.Data
         TooEasy = 256,
         Shaken = 512,
         Joined = 1024,
+        /// <summary>What was done to the Lamplighter, felt by the whole Ark (<see cref="VoyageLamplighter.MoraleShift"/>).</summary>
+        Conscience = 2048,
     }
 
     /// <summary>One change in a pilot's morale, kept for their file.</summary>
@@ -248,7 +254,7 @@ namespace CosmicShore.Data
             switch (drive)
             {
                 case PilotDrive.Glory: return voyage.Difficulty >= GloryDifficulty;
-                case PilotDrive.Plunder: return voyage.Work is CrewWork.Salvage or CrewWork.Heist;
+                case PilotDrive.Plunder: return voyage.Work is CrewWork.Salvage or CrewWork.Heist or CrewWork.LampStrip;
                 case PilotDrive.Duty: return voyage.Work is CrewWork.Escort or CrewWork.Hold;
                 case PilotDrive.Vendetta: return voyage.Work == CrewWork.Bounty;
                 case PilotDrive.Wanderlust: return !string.IsNullOrEmpty(voyage.To) && voyage.To != lastTo;
@@ -278,6 +284,19 @@ namespace CosmicShore.Data
             if (temper == PilotTemper.Fickle) { gain *= 2; loss *= 2; }
             if (temper == PilotTemper.Steadfast) loss /= 2;
             return Math.Clamp(gain - loss, -MaxLoss, MaxGain);
+        }
+
+        /// <summary>What a won Lamplighter does to a pilot of <paramref name="faction"/> on top of their seat or bench
+        /// (0 for any other voyage, and for a lost one).</summary>
+        public static int ConscienceShift(in CrewVoyage voyage, FactionType faction)
+        {
+            if (!voyage.Won) return 0;
+            return voyage.Work switch
+            {
+                CrewWork.LampMend => VoyageLamplighter.MoraleShift(LampPath.Mend, faction),
+                CrewWork.LampStrip => VoyageLamplighter.MoraleShift(LampPath.Strip, faction),
+                _ => 0,
+            };
         }
 
         /// <summary>What a benched pilot's morale moves by: rest brings them up to <see cref="RestTo"/>, pride wears.</summary>
@@ -351,6 +370,15 @@ namespace CosmicShore.Data
                 {
                     m.Bench++;
                     delta = BenchDelta(temper, m.Morale, m.Bench, m.Rest, out why);
+                }
+                // The Lamplighter: the whole Ark hears what was done to her, seated or benched (Docs/Voyages/LAMPLIGHTER.md
+                // section 4). A pilot it brings to 0 leaves at the dock.
+                int conscience = ConscienceShift(voyage, pilot.FactionType);
+                if (conscience != 0)
+                {
+                    delta += conscience;
+                    why |= MoraleReason.Conscience;
+                    leaves |= m.Morale + delta <= 0;
                 }
                 m.Rest = false;
                 m.New = false;
