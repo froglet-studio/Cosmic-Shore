@@ -558,7 +558,9 @@ Append one entry per lesson, newest at the bottom. State what was measured, not 
       generator must keep a bake the baker writes later, so it drops only the bakes that equal the Sparrow's.
     - **The flare renderer.** `VesselAnimation.SkinnedMeshRenderer` is serialized on the hidden Sparrow mesh, and an FBX
       sub-object id cannot be written offline, so boost lights nothing. Hand it the drawn mesh at runtime
-      (`HoneyguideBody.Awake`). The Wrasse has neither fix yet.
+      (`HoneyguideBody.Awake`). Since 2026-12-02 the flares no longer depend on this field: they light the slots
+      `VesselCustomization` resolves on the drawn geometries by material (`_engineMaterials`), so a new hull needs
+      only its Engine slot remapped to `EngineVesselMaterial`.
     - **The rule that landed while you built.** The model was built welded the morning `/vessel-model` §0.5 (hovering
       assembly) landed on bleeding-edge; only the `/ship` merge showed it. After merging the base, run
       `assembly_report.py` on every model the branch made, not only on the ones made after the rule.
@@ -680,3 +682,26 @@ Append one entry per lesson, newest at the bottom. State what was measured, not 
     - **A path inside `python -c "..."` is not converted by Git Bash on Windows.** A `/c/Users/...` path embedded in the
       code string became `C:\c\Users\...` for Blender's render output and `B:\c\...` for `os.makedirs`. Pass paths as
       arguments, or write them as Windows paths.
+
+56. **Unity's submesh order is the order the POLYGONS first use each material, not the FBX's material list
+    (2026-12-02, Garrett: "A vessel should be mostly the base material and the domain material should be like racing
+    stripes on a tron lightcycle. some vessels seem to have this relationship swapped like the manta").** The Manta's
+    file lists `accent, BASE, windsheild, N`; its first polygon is BASE, so Unity's slots are `BASE, windsheild, accent,
+    N`. The renderer's original, editor-written array `[BlueBase, Screen, GreenAccent, Lime]` was exactly that order;
+    the 2026-10-18 colour pass read it as "one slot out" against the LIST and rewrote it to `[GreenAccent, BlueBase, ...]`,
+    which put the domain placeholder on 86 % of the Manta, Termite and Falcon. The same blind spot hid a second bug:
+    with `_domainReplacesMaterials` empty, `ShipHelper.ApplyShipMaterial` paints a skinned renderer's `materials[0]`,
+    which on every hull whose first polygon is body IS the body (Goby 68 %, Honeyguide 77 %, Orca 76 %, Wrasse 74 %,
+    Serpent 64 % team colour; the Squirrel and Sparrow were right only because their first polygon happens to be
+    domain). Fixed by painting every hull by material IDENTITY and writing the Manta arrays in first-use order.
+    Rules: never trust a slot INDEX for a model (identity, or a by-name `.meta` remap, cannot be wrong about order);
+    a renderer's own `m_Materials` is written in first-use order (`domain_share.unity_slots`); the domain is trim, at
+    most 30 % of the surface and the base at least 55 % (the Butterfly and Jewel Wasp wings were 41 % domain fields and
+    became a costa line and one band inside the margin). Gate: `domain_share.py --check` (in `ship_gates.py`), which
+    reads every vessel prefab the way the game does. The flares had the same bug (`VesselAnimation` slots 3 and 0: the
+    glass on nine hulls, the whole body on most) and now find their slots by identity too: an engine part wears
+    `EngineVesselMaterial` and the prefab's `VesselCustomization._engineMaterials` names it (`COLOR.md` section 3.1).
+    Trap that cost a regression: Unity writes a prefab-instance material override's path QUOTED
+    (`propertyPath: 'm_Materials.Array.data[0]'`). A reader matching only the unquoted form saw no override on the
+    Squirrel and the Goby, so the first pass named GreenAccent as the Squirrel's domain while its slot wears
+    RedAccent (red on every team). Match `'?...'?` and negative-control a reader on a prefab that has overrides.

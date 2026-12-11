@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-01-i2-i4-the-ring-after-each-hairpin-now-fa-5e32cc",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-01T17:22:06+00:00",
+  "area": "Switchback (Dolphin Time, fun signed 2026-11-13)",
+  "summary": "I2-I4: the ring after each hairpin now faces the line you arrive on (it stood up to 47/55/60 degrees side-on); I3-I4: team Time crystals stand on the line out of a hairpin instead of beside a random ring. The Bends card now says a hit stops the victim's blast doing harm for about five seconds. No gate moved, no ability changed.",
+  "why": "Garrett 2026-12-01: the Dolphin slingshots with drifting, so the target needs to be in good places. Not compiled or flown yet; plan in Docs/ElementalLoop/DOLPHIN_KIT_PLAN.md.",
+  "branch": "claude/dolphin-games-351a94",
+  "commit": "f79b9988c",
+  "paths": [
+    "Assets/_SO_Assets/Games/ArcadeGameBends.asset",
+    "Assets/_Scripts/Controller/Arcade/Switchback/SwitchbackController.cs",
+    "Assets/_Scripts/Controller/Arcade/Switchback/SwitchbackCourse.cs",
+    "Assets/_Scripts/Controller/Arcade/Switchback/SwitchbackSling.cs"
+  ]
+}

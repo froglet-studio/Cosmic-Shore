@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73856b31c4ed2ff48bb9a5e08e0c42c3, type: 3}
   m_Name: SiroccoSettings
   m_EditorClassIdentifier:
+  arenaPrism: {fileID: 4563009547826722997, guid: ed9defc56162b4b4588e61c20984b6d9, type: 3}
   leadAnnounceFraction: 0.2
   progressSampleSeconds: 0.5
   aiRetargetSeconds: 4
   aiDustHover: 30
+  aiFlueMinStanding: 20
+  aiTubeArriveDistance: 60
+  aiTubeLegSeconds: 22
   aiModeRetrySeconds: 1

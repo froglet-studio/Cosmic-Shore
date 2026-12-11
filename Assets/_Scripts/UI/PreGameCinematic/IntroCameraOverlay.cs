@@ -7,9 +7,9 @@ namespace CosmicShore.UI
 {
     /// <summary>
     /// The intro's screen layer: letterbox bars, a white flash, and the mode's title, tagline,
-    /// objective tag and lower third. Built at runtime under the HUD canvas, just below the Skip
+    /// objective tag and lower third, and a mode intro's callouts. Built at runtime under the HUD canvas, just below the Skip
     /// button so Skip stays on top. Draws only what <see cref="PreGameCinematicController"/> sets
-    /// each frame; every word comes from <see cref="IntroModeWords"/>, never from code.
+    /// each frame; every word comes from <see cref="IntroModeWords"/> or a callout cue's authored line, never from code.
     ///
     /// <para>Laid out as the Rev 33 cell-gate board draws it (Docs/MENU_REDESIGN_B.md section 99, board A): the
     /// title, tagline and objective chip on one column 128 units in from the left, low on the frame, the title
@@ -24,6 +24,8 @@ namespace CosmicShore.UI
         const float TaglineBottom = 262f, TaglineHeight = 34f;
         const float ObjectiveBottom = 198f, ObjectiveHeight = 44f;
         const float LowerBottom = 200f, LowerHeight = 102f, LowerWidth = 560f;
+        // A mode intro's callout: centred just above the bottom bar, under the lower third's panel.
+        const float CalloutBottom = 146f, CalloutHeight = 50f, CalloutWidth = 1100f;
         const float TitleSpacing = 5f, ObjectiveSpacing = 14f, LowerTitleSpacing = 6f, LowerLineSpacing = 16f;
 
         // As authored (Photic); every use reads the worn colour set's value (ColorTrace.Retrace). The overlay is kept
@@ -35,8 +37,8 @@ namespace CosmicShore.UI
 
         RectTransform _top, _bottom;
         Image _flash, _lowerBar;
-        TextMeshProUGUI _title, _tagline, _objective, _lowerTitle, _lowerLine;
-        RectTransform _titleRect, _taglineRect, _objectiveRect, _lowerRect;
+        TextMeshProUGUI _title, _tagline, _objective, _lowerTitle, _lowerLine, _callout;
+        RectTransform _titleRect, _taglineRect, _objectiveRect, _lowerRect, _calloutRect;
         CanvasGroup _group, _objectiveGroup, _lowerGroup;
         float _letterbox;
 
@@ -98,6 +100,14 @@ namespace CosmicShore.UI
             _objective.textWrappingMode = TextWrappingModes.NoWrap;
             _objective.rectTransform.sizeDelta = new Vector2(0f, ObjectiveHeight - 2f);
 
+            // The callout: what to do in this beat, in the caption face, one line that shrinks to fit.
+            _callout = MakeText(transform, "Callout", font, style ? style.CalloutFontSize : 40f, FontStyles.Normal,
+                                TextAlignmentOptions.Center, Color.white);
+            FitLine(_callout, 22f);
+            _calloutRect = _callout.rectTransform;
+            Place(_calloutRect, new Vector2(0.5f, 0f), new Vector2(0f, CalloutBottom), new Vector2(CalloutWidth, CalloutHeight));
+            _calloutRect.pivot = new Vector2(0.5f, 0f);
+
             // The lower third: a framed panel at the right margin, a bar in the pilot's colour on its left edge.
             var lower = MakeImage(transform, "LowerThird", ColorTrace.Retrace(ColorTrace.Ui, FrameColour));
             _lowerRect = lower.rectTransform;
@@ -144,6 +154,7 @@ namespace CosmicShore.UI
             SetCaption(IntroCaptionSlot.Title, null, 0f, 1f);
             SetCaption(IntroCaptionSlot.Tagline, null, 0f, 1f);
             SetCaption(IntroCaptionSlot.Objective, null, 0f, 1f);
+            SetCaption(IntroCaptionSlot.Callout, null, 0f, 1f);
             SetLowerThird(null, null, 0f, 1f);
         }
 
@@ -170,6 +181,10 @@ namespace CosmicShore.UI
                 case IntroCaptionSlot.Tagline:
                     Show(_tagline, text, alpha);
                     _taglineRect.anchoredPosition = new Vector2(Column, TaglineBottom - (1f - e) * 12f);
+                    break;
+                case IntroCaptionSlot.Callout:
+                    Show(_callout, text, alpha);
+                    _calloutRect.anchoredPosition = new Vector2(0f, CalloutBottom - (1f - e) * 10f);
                     break;
                 default:
                     bool on = Show(_objective, text, alpha);

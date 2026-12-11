@@ -34,10 +34,12 @@ namespace CosmicShore.Gameplay
                 if (held || share <= 0f) cell.SetFeedingLure(null, squad, 0f);
                 else cell.SetFeedingLure(ark.transform, squad, share);
 
-                if (held && InCore(cell, ark.Position)) regrow = true;
+                // A world in a Frenzy heals no Ark, held or not (ArkReactor.MayHeal; the Ark re-checks its own cell).
+                if (held && !cell.IsInFrenzy && InCore(cell, ark.Position)) regrow = true;
             }
             ark.RegrowOverride = regrow;
-            if (regrow) { r.RegrowSeconds += SampleSeconds; _report.RegrowSeconds += SampleSeconds; }
+            // The report counts the seconds the reactor really may regrow (the Ark's own gate, Frenzy included).
+            if (ark.RegrowAllowed) { r.RegrowSeconds += SampleSeconds; _report.RegrowSeconds += SampleSeconds; }
         }
 
         /// <summary>"Under the team's control": a hostile world the squad PACIFIED (earned: escort.pacifyShare, min volume and

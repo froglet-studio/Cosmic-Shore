@@ -13,12 +13,13 @@ MonoBehaviour:
   m_Name: Haul Cell Config 1
   m_EditorClassIdentifier:
   CellName: Haul
-  Description: 'Hayfield - intensity 1 of Haul: ten small bales close to the core - room to learn the
-    swing. The standard 1200 u cell with its nucleus (~392 u), no environment, no flora and
-    no fauna. The field (10 bales, 640 prisms of 7 u, 0 of them shielded crust) is laid by
-    HaulController. 4 omni crystals respawn inside the nucleus (the scene''s
-    CrystalManager). Frenzy sits 25% above the full arena (11,440 prisms, 3,070,720 volume).
-    Authored by Tools/Build/author_haul_assets.py - re-run it rather than hand-editing.'
+  Description: 'Hayfield - intensity 1 of Haul: eight hoops of two rings close to the core - room to
+    learn the lap. The standard 1200 u cell with its nucleus (~392 u), no environment, no
+    flora and no fauna. The field (8 hoops of 2 rings, 784 prisms of 7 u, 0 of them a
+    shielded inner ring) is laid by HaulController. 4 omni crystals respawn inside the
+    nucleus (the scene''s CrystalManager). Frenzy sits 25% above the full arena (11,584
+    prisms, 3,120,112 volume). Authored by Tools/Build/author_haul_assets.py - re-run it
+    rather than hand-editing.'
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 1
   CellEndGameScore: 0
@@ -32,11 +33,11 @@ MonoBehaviour:
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0
   PhaseThresholds:
-    RestlessEnter: 1001
-    RestlessExit: 715
-    FrenzyEnter: 14300
-    FrenzyExit: 12155
-    RestlessEnterVolume: 268688
-    RestlessExitVolume: 191920
-    FrenzyEnterVolume: 3838400
-    FrenzyExitVolume: 3262640
+    RestlessEnter: 1014
+    RestlessExit: 724
+    FrenzyEnter: 14480
+    FrenzyExit: 12308
+    RestlessEnterVolume: 273010
+    RestlessExitVolume: 195007
+    FrenzyEnterVolume: 3900140
+    FrenzyExitVolume: 3315119

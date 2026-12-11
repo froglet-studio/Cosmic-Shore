@@ -167,3 +167,10 @@ ProfileAnalyzer/
 # (Docs/LAUNCH/BUILD_STAMP.md). After the meta negation above, so its folder meta stays ignored too.
 /Assets/Resources/Generated/
 /Assets/Resources/Generated.meta
+Docs/LoopAtlas/views-out/
+Docs/LoopAtlas/previews-out/
+Docs/LoopAtlas/history-out/
+Docs/LoopAtlas/history-cache/
+
+# The atlas site for our own servers (froglet_atlas build --web site; Docs/LoopAtlas/web/PORT.md)
+/site/

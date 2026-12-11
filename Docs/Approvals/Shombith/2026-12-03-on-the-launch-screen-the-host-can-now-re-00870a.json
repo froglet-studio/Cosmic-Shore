@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-03-on-the-launch-screen-the-host-can-now-re-00870a",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-03T02:11:05+00:00",
+  "area": "the arcade launch screen (ArcadeGameConfigureModal) and the /arcadegame skill",
+  "summary": "On the launch screen the host can now remove every AI (the seat floor is the party's humans). The one-team rule that holds Start (NeedsTwoTeams, was Maelstrom and Riposte) now also covers Joust and the 23 modes that end on the vessel-vs-vessel score (CombatPointTurnMonitorBase); a new test reads every listed card's scene and fails when such a mode is missing from it. Start shows the existing reason, 'Put a pilot on a second team to start.' The /arcadegame skill's min-players row says what MinPlayersAllowed means now.",
+  "why": "Yash, 2026-12-03 (\"Fix both\"): a solo host could not remove the last AI on 63 cards. Without the wider rule a solo Dog Fight (or any one-team lobby of those modes, which was already possible) starts a match that never ends.",
+  "branch": "claude/remove-every-ai",
+  "lane": "arcade-screen",
+  "commit": "45bc6a36c",
+  "paths": [
+    ".claude/skills/arcadegame/SKILL.md",
+    "Assets/_Scripts/Tests/Editor/OneTeamStartRuleTests.cs",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.OneTeamRule.cs",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.cs"
+  ]
+}

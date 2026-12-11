@@ -3,11 +3,12 @@
 label: Meerkat
 verbs:
   Time:
-    ability: Faster Ride
-    does: You rush through every tunnel faster, your own or another Meerkat's.
-    trigger: Passive - ride a tunnel
-    scales: More Time makes the rush through every tunnel stronger.
-    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/MEERKAT.md
+    ability: Ride
+    does: Fly into any soliton, your own or anyone's, and it carries you through; the Rift's void run is as fast.
+    trigger: Passive - fly into a soliton
+    scales: 'More Time makes the rush stronger (x1 at rest, x2 at level 10): a high-Time Meerkat crosses the cell through
+      its tunnels in a blink.'
+    source: Assets/Resources/ElementalAbilityMaps/Meerkat.asset (the map's own prose); Assets/_Scripts/Controller/Vessel/R_VesselActions/MEERKAT.md
     arch: passive
     t: [2, 15]
   Charge:
@@ -53,9 +54,9 @@ board:
 missing: ''
 arenas: []
 games:
-  Time: [Burrow Run, Warpline]
+  Time: [Warpline]
   Charge: [Sentry]
-  Mass: [Warren]
+  Mass: [Undermine, Warren]
   Space: [Cave-in]
 excused: []
 lean: null
@@ -74,4 +75,95 @@ combos:
     - A sentinel on the entrance
   drivers: [joy, make, break]
   feel: Disappearing here and arriving there.
+  gene:
+    genome: Space
+    cue: [rival_mass_ahead, verb_ready]
+    dials:
+    - - exitAim
+      - how far the tunnel's exit is aimed into rival mass
+      - 20
+      - 300
+      - u
+    - - suckDensity
+      - prisms near the entrance before a tunnel is formed
+      - 5
+      - 150
+      - count
+    done: Prisms fired out of a tunnel smash rival prisms.
+- in: x
+  name: Ride the network
+  t: [6, 20]
+  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes)'
+  is: Tunnels aimed at the next gate, ridden faster, one from the exit of the last.
+  chain:
+  - - Space
+    - Form a tunnel toward the next gate
+  - [Time, Ride it faster]
+  - - Space
+    - The next tunnel from the exit
+  drivers: [joy, mastery]
+  feel: Folding the course.
+  gene:
+    genome: Time
+    cue: [gate_next, straight_ahead]
+    dials:
+    - - tunnelAim
+      - distance ahead the tunnel is aimed
+      - 50
+      - 500
+      - u
+    done: A gate is threaded within two seconds of a tunnel exit.
+    sight: FLUME
+- in: x
+  name: Sentry line
+  t: [10, 30]
+  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes). Re-aimed 2026-12-08 from the Sentry AI
+    search (Assets/_Scripts/Controller/Arcade/SENTRY.md, AI step 3, 2026-12-03): a sentinel stands where the hull formed
+    the soliton, so hunting a rival scored 0-0.02 zaps a minute and orbiting the heart at about 150 u scored 4.6-5.8.'
+  is: Sentinel Mode on, orbit the heart about 150 u out; every tunnel you form on the way leaves its entrance on the line
+    every rival takes to the heart.
+  chain:
+  - [Charge, Sentinel Mode on]
+  - - Space
+    - Tunnels formed while circling the heart
+  - - ''
+    - Each entrance zaps whoever comes for it
+  drivers: [rival, make]
+  feel: A minefield with your name on it, laid round the thing they want.
+  gene:
+    genome: Charge
+    cue: [verb_ready]
+    dials:
+    - - heartOrbit
+      - distance from the heart the hull circles while it forms tunnels
+      - 80
+      - 400
+      - u
+    done: A sentinel knocks a petal out of a rival.
+    sight: BANDIT
+- in: x
+  name: The warren
+  t: [15, 45]
+  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes)'
+  is: Tunnel out from the nucleus; every exit leaves a hexagon of your prisms.
+  chain:
+  - - Space
+    - Tunnel out from the nucleus
+  - [Mass, A hexagon at every exit]
+  - - ''
+    - A ring of exits round the claim
+  drivers: [make, crew]
+  feel: A home with many doors.
+  gene:
+    genome: Mass
+    cue: [own_mass_gap]
+    dials:
+    - [exitSpacing, distance between exits, 10, 150, u]
+    - - warrenRadius
+      - distance from the nucleus the exits are laid
+      - 20
+      - 300
+      - u
+    done: Exit hexagons stand inside the claim.
+    sight: ENSIGN
 doc: Assets/_Scripts/Controller/Vessel/R_VesselActions/MEERKAT.md

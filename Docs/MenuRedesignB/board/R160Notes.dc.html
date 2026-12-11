@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 160 - notes: what changed from Rev 158 and what is built</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="width: 1920px; height: 900px; box-sizing: border-box; position: relative; overflow: hidden; background: #00041F; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<div style="position:absolute;left:64px;top:44px;right:64px"><div style="font-size:30px">Rev 160 - Username sign-in, round two</div><div style="margin-top:16px"><div style="display:flex;gap:28px;padding:12px 0;border-bottom:1px solid #222645"><div class="lab" style="width:260px;flex:none;color:#99FF80">What changed from Rev 158</div><div style="font-size:18px;line-height:1.45;color:#E6E9FF">Your notes on Rev 158: Username on top and highlighted, with the providers locked. Show the screen that makes an account. Draw Settings > Account as the game's own Settings window, with LINK in the call-to-action colour. A guest can save to a username or delete the account, and there is no unlinking.</div></div><div style="display:flex;gap:28px;padding:12px 0;border-bottom:1px solid #222645"><div class="lab" style="width:260px;flex:none;color:#99FF80">1 Chooser</div><div style="font-size:18px;line-height:1.45;color:#E6E9FF">Sign in with Username is the first row, and the controller cursor lands on it. Steam, Google and Apple stay on screen but locked: shown with a lock at 45 percent opacity, and a press only says the option is not available yet. BUILT on the branch (SignInChooser).</div></div><div style="display:flex;gap:28px;padding:12px 0;border-bottom:1px solid #222645"><div class="lab" style="width:260px;flex:none;color:#99FF80">2 Create, 3 Taken</div><div style="font-size:18px;line-height:1.45;color:#E6E9FF">Proposed: Create account in the sign-in window opens its own screen, Create your pilot, with a confirm-password field and the rules. Today Create account works from the same window and has no confirm field. Not built until you approve it. The new words go in the config asset.</div></div><div style="display:flex;gap:28px;padding:12px 0;border-bottom:1px solid #222645"><div class="lab" style="width:260px;flex:none;color:#99FF80">4 Account</div><div style="font-size:18px;line-height:1.45;color:#E6E9FF">The game's own Settings window (author_menu_settings.py): six hex tabs, the pilot, the guest notice, the Username row first, then the providers, Sign out and Delete account. LINK and SAVE are Lime, the call-to-action colour. LINK in Lime is BUILT (SettingsView prefab).</div></div><div style="display:flex;gap:28px;padding:12px 0;border-bottom:1px solid #222645"><div class="lab" style="width:260px;flex:none;color:#99FF80">5 Save, 6 Delete</div><div style="font-size:18px;line-height:1.45;color:#E6E9FF">A guest can save this pilot to a username or delete the account. There is no unlink. Both already work in the build.</div></div><div style="display:flex;gap:28px;padding:12px 0;border-bottom:1px solid #222645"><div class="lab" style="width:260px;flex:none;color:#99FF80">Bug fixed</div><div style="font-size:18px;line-height:1.45;color:#E6E9FF">The sign-in window sometimes showed for a player who was already signed in. Restoring the saved session took longer than 3 seconds, so the sign-in screen came up and only went away once sign-in finished. The game now waits for the restore, and the 10-second safety timeout still limits how long that can take.</div></div><div style="display:flex;gap:28px;padding:12px 0;border-bottom:1px solid #222645"><div class="lab" style="width:260px;flex:none;color:#99FF80">Waits on</div><div style="font-size:18px;line-height:1.45;color:#E6E9FF">Your approval of the boards. After that, the create-account screen gets built.</div></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

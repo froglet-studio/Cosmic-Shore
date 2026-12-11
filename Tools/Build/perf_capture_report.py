@@ -58,6 +58,19 @@ def validity(b):
         out.append("ERROR  Deep Profile was ON - every managed call is timed; script costs are inflated several-fold")
     if d.get("frameCapVSync", 0) or d.get("frameCapTarget", 0) not in (0, -1, None):
         out.append(f"WARN   frame cap active (vsync {d.get('frameCapVSync')}, target {d.get('frameCapTarget')}) - fps and frame ms are capped; use CPU busy ms, or 'fps uncap'")
+    # The main thread parked in the present, waiting for the GPU. Every capture one laptop sent on battery had
+    # it (65-317 ms a frame, even in a scene drawing 0.01 M triangles) and none it sent on mains did (a 4.9 M
+    # triangle menu at 51 fps): the power state, not the scene. diag cannot see it (its GPU ms reads ~0 and its
+    # verdict says CPU-bound), so without this rule the capture reads as a slow game (Sirocco "12 fps", 2026-12-02).
+    wait, share = present_wait(b)
+    if wait >= 5.0 and share >= 0.15:
+        if (d.get("machine") or {}).get("onBattery"):
+            out.append(f"ERROR  on battery, and the main thread waited {wait:.0f} ms a frame ({share * 100:.0f}% of it) for the GPU to "
+                       "present - a laptop throttles its GPU and CPU on battery; fps and frame ms here are the machine's, "
+                       "not the game's. Plug in and re-capture (the markers still RANK the game's CPU cost)")
+        else:
+            out.append(f"WARN   the main thread waited {wait:.0f} ms a frame ({share * 100:.0f}% of it) for the GPU to present - "
+                       "GPU-bound (or a driver frame cap), whatever the diag verdict says; CPU markers are not the frame")
     if env.get("focused") is False:
         out.append("WARN   the Game view was not focused - the editor throttles an unfocused player")
     if env.get("burstEnabled") is False:
@@ -70,6 +83,16 @@ def validity(b):
     if mj and mj > 0.2:
         rows = ", ".join(f"{r.get('caller','?')} {r.get('avgMs',0):.2f} ms" for r in (p.get("managedJobs") or [])[:4])
         out.append(f"ERROR  {mj:.2f} ms/frame of Burst jobs ran as MANAGED code ({rows}) - the Burst fix is not in effect; read the 'burst' section")
+    # The machine block (MachineState, 2026-12-01): what the computer was doing during the run, and each stuck
+    # frame split into the game's loop, the editor's loop and time neither accounts for.
+    for s in (d.get("machineSuspects") or []):
+        out.append("WARN   machine: " + s)
+    held = [s for s in (d.get("spikes") or []) if s.get("held") in ("editor", "outside")]
+    if held:
+        worst = max(held, key=lambda s: s.get("ms", 0))
+        out.append(f"WARN   {len(held)} stuck frame(s) were held outside the game's own loop (worst {worst.get('ms', 0):.0f} ms: "
+                   f"game {worst.get('playerLoopMs', 0):.0f}, editor {worst.get('editorLoopMs', 0):.0f}, "
+                   f"unaccounted {worst.get('unaccountedMs', 0):.0f}) - look at the machine or at what drives the editor, not the game")
     for n in (p.get("notes") or []):
         out.append("NOTE   prof: " + n)
     for n in (b.get("notes") or []):
@@ -108,6 +131,15 @@ def validity(b):
     if "MANAGED" in (b.get("burst") or ""):
         out.append("ERROR  the burst probe job ran MANAGED - the game's jobs are not Burst-compiled; see the burst section")
     return out
+
+
+def present_wait(b):
+    """(ms a frame the main thread spent waiting for the GPU to present, its share of the main-thread frame), from
+    the Profiler's self times. (0, 0) without a prof."""
+    p = b.get("prof") or {}
+    wait = sum(r.get("avgSelfMs") or 0 for r in (p.get("topSelf") or []) if "WaitForLastPresentation" in (r.get("name") or ""))
+    frame_ms = (p.get("mainThreadFrameMs") or {}).get("avgMs") or 0
+    return wait, (wait / frame_ms if frame_ms > 0 else 0.0)
 
 
 def editor_state(b):
@@ -256,6 +288,26 @@ def self_test():
     bad["prof"]["managedJobs"] = [{"caller": "ShellContactQueryJob", "avgMs": 1.3}]
     v = validity(bad)
     assert any("Code Optimization" in x for x in v) and any("Deep Profile" in x for x in v) and any("MANAGED" in x for x in v), v
+    sysm = json.loads(json.dumps(good))
+    sysm["diag"]["machineSuspects"] = ["free RAM 600 MB of 16000 MB: Windows is likely paging"]
+    sysm["diag"]["spikes"] = [{"ms": 1400.0, "playerLoopMs": 30.0, "editorLoopMs": 1360.0, "unaccountedMs": 10.0, "held": "editor"},
+                              {"ms": 380.0, "playerLoopMs": 378.0, "editorLoopMs": 2.0, "unaccountedMs": 0.0, "held": "game"}]
+    v = validity(sysm)
+    assert any("machine: free RAM" in x for x in v) and any("1 stuck frame(s) were held outside" in x for x in v), v
+    # The battery rule fires on a GPU wait on battery, is a warning on mains, and says nothing for a small wait or
+    # for a battery capture with no wait (that one keeps its machine warning only).
+    bat = json.loads(json.dumps(good))
+    bat["prof"]["mainThreadFrameMs"] = {"avgMs": 150.0}
+    bat["prof"]["topSelf"] = [{"name": "GfxDeviceD3D12.WaitForLastPresentation.WaitForGPU", "avgSelfMs": 64.6}]
+    bat["diag"]["machine"] = {"onBattery": True}
+    v = validity(bat)
+    assert any(x.startswith("ERROR  on battery") and "65 ms" in x for x in v), v
+    bat["diag"]["machine"] = {"onBattery": False}
+    v = validity(bat)
+    assert not any(x.startswith("ERROR") for x in v) and any("GPU-bound" in x for x in v), v
+    bat["diag"]["machine"] = {"onBattery": True}
+    bat["prof"]["topSelf"][0]["avgSelfMs"] = 2.0
+    assert validity(bat) == [], validity(bat)
     two = json.loads(json.dumps(good)); two["cameras"] = "2 enabled | Main Camera screen depth 0 | ThirdEye 960x540 rt depth 1"
     assert any("cameras" in x for x in validity(two)), validity(two)
     ed = json.loads(json.dumps(good)); ed["editor"] = "sceneViews 0 | gameView 1920x1080 | deepProfile 0 | profileEditor 0 | profilerRecording 1"

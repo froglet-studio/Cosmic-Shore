@@ -37,6 +37,9 @@ namespace CosmicShore.ScriptableObjects
         [Header("Type")]
         [Tooltip("Labels and tabs (Chakra Petch SemiBold, set in capitals). Empty: the window's own face.")]
         public TMP_FontAsset LabelFont;
+        [Tooltip("The arcade games' count, 3, 2, 1, GO (Aldrich, Docs/MENU_REDESIGN_B.md 22.2): the Ark Race's start. " +
+                 "Empty: the window's own face.")]
+        public TMP_FontAsset DisplayFont;
 
         [Header("Colours (style guide tokens)")]
         [Tooltip("Text, a quiet button's border and the table's seam (#E6E9FF).")]

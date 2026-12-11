@@ -1,0 +1,10 @@
+{
+  "id": "2026-11-28-dealaiseats-now-moves-the-last-ai-it-dea-829e4f",
+  "to": "Yash",
+  "by": "Shombith",
+  "date": "2026-11-28T21:42:07+00:00",
+  "area": "Maelstrom roster deal (MaelstromController.DealAISeats) and SceneLoader's return to the menu",
+  "summary": "DealAISeats now moves the last AI it deals to another team when every pilot would be on one domain (a one-team field can never clear Corona). The launch panel keeps Start off for a one-team Maelstrom lobby. SceneLoader ignores OnClientReady from the scene being left during a menu return, so the splash no longer lifts over the Maelstrom arena tearing down.",
+  "branch": "claude/optimistic-clarke-7bxd4m",
+  "commit": "a180769f1"
+}

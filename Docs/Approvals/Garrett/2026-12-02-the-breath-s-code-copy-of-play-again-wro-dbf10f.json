@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-02-the-breath-s-code-copy-of-play-again-wro-dbf10f",
+  "to": "Garrett",
+  "by": "Shombith",
+  "date": "2026-12-02T20:50:12+00:00",
+  "area": "Scoreboard breath (P5, ScoreboardBreath)",
+  "summary": "The breath's code copy of Play again wrote its offer into the A keycap's text and kept 'Play again' as its label, so the host saw two Play again buttons; it also kept the pad's A press, firing both. Now: the label is found by Play again's own label path, the copy loses its ControllerButtonPress and keycap, and it draws as the Default variant so Ruby stays Play again's.",
+  "branch": "claude/project-thread-30k40m",
+  "commit": "f9d659112"
+}

@@ -15,12 +15,13 @@ MonoBehaviour:
   Mode: 93
   IsMultiplayer: 1
   DisplayName: Haul
-  Description: 'Threshers only - a timed steal. Bales of loose prisms hang round the core. Your ball is
-    in Mass Mode: swing it through a bale and every prism it touches turns your colour,
-    sweep it through your own and they armour, and it lays your trail as it flies. Swing
-    through a rival''s hoard to steal it back. An omni crystal spins the ball round you for
-    twelve seconds. The most volume standing in your colour when the clock runs out wins.
-    Higher intensities put the bales farther out under a shielded crust.'
+  Description: 'Threshers only - a timed steal. Hoops of loose prisms hang round the core. Your ball is
+    in Mass Mode: hold the Winch and lap inside a hoop, and the ball rides the ring and
+    turns it your colour. Work from the inner ring out. Your chain armours what is yours and
+    cuts what is not, so a slack chain shreds the loot. Lap a rival''s hoop to steal it
+    back. The most volume standing in your colour when the clock runs out wins. Higher
+    intensities hang more hoops farther out, with a third ring and a shielded inner ring.'
+  ShortDescription: Lap hoops to steal their prisms.
   IconActive: {fileID: 21300000, guid: 1dc25875d7cbd3e478fc5a133e65eedb, type: 3}
   IconInactive: {fileID: 21300000, guid: fa9b62abd1b217b4ba3d7c5a4a2c0916, type: 3}
   CardBackground: {fileID: 21300000, guid: 6a8b6f68bfdf4dc1af696ceabb70b090, type: 3}
@@ -36,4 +37,4 @@ MonoBehaviour:
   MaxIntensity: 4
   ViewUserAction: 0
   PlayUserAction: 0
-  ComebackRatePerScoreDeficit: 0.000078
+  ComebackRatePerScoreDeficit: 0.000059

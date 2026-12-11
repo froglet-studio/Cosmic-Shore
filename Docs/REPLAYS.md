@@ -11,6 +11,14 @@ Design record with diagrams: https://claude.ai/artifact/4Ykh9qZEdf81cY6hPZonaK (
 in the header. Also Arcade -> **REPLAYS**, beside BACK. Both open My Replays: the player's last 10 games, newest first;
 **WATCH** plays one inside its arena. (Overwatch 2 keeps replays in the career profile; this follows that.)
 
+**Recording is OFF for now (Yash, 2026-12-02: "let's turn off the replay system for now, to get more performance").**
+No match records itself while `ReplayConfigSO` **Record Matches** is off, which is its code default, so no new replay
+is made in any mode: nothing is sampled during a match and nothing is written at its end. Everything below is still
+in the game: the browser opens, and replays saved earlier can be watched and deleted. To bring recording back, set the
+`recordMatches` default to `true` in `ReplayConfigSO.cs` (or tick it on a `Resources/ReplayConfig` asset). Not affected:
+the Theater's own 9 / 8 keys, Astro League's goal replay, the AI's `HumanFlightRecorder`, and Froglet Compute's
+training runs, which switch recording on in their own copy. The frame time this saves has not been measured.
+
 ---
 
 ## 1. Decisions (2026-10-15)
@@ -86,6 +94,7 @@ returns the summaries that are not on this device.
 
 | Field | Default | Meaning |
 |---|---|---|
+| Record Matches | **off** (2026-12-02) | The master switch: off, no match records itself, whatever the next three fields say |
 | Record Every Mode | on | Every mode records itself (the main menu scene never does) |
 | Auto Record Modes | Regatta | With Record Every Mode off, the modes that record |
 | Never Record Modes | Random | Never recorded, even with Record Every Mode on |
@@ -318,6 +327,8 @@ puts each live actor where its recorded one was, the way the vessels ride their 
   the host is the player). None of it is verified in the Unity editor yet (`Docs/UNITY_VERIFICATION_CHECKLIST.md`).
 
 ## 7. Try it now
+
+Recording is off for now: switch **Record Matches** on first (the note at the top).
 
 1. Play Regatta to the end screen.
 2. Look in `<repo>/Recordings/` for the `.cstheater` and its `.replay.json`.

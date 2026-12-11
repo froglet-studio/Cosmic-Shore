@@ -257,7 +257,7 @@ namespace CosmicShore.Editor
                 _note = PerfAutoCapture.StatusLine;
             float nextHeight = next == null ? 0f : wrapped.CalcHeight(new GUIContent("Next: " + next), inner);
             float noteHeight = string.IsNullOrEmpty(_note) ? 0f : wrapped.CalcHeight(new GUIContent(_note), inner);
-            float height = Pad + RowHeight + 2f + 2f * RowHeight + nextHeight + noteHeight + 6f + ButtonHeight + Pad;
+            float height = Pad + RowHeight + 2f + 3f * RowHeight + nextHeight + noteHeight + 6f + ButtonHeight + Pad;
             var r = new Rect(Margin, viewHeight - Margin - height, width, height);
 
             FrogletEditorPalette.DrawCard(r, FrogletEditorPalette.SurfaceRaised.WithAlpha(0.96f), Accent.WithAlpha(0.9f));
@@ -273,6 +273,7 @@ namespace CosmicShore.Editor
 
             Row(x, ref y, inner, "Bugs", BugLine);
             Row(x, ref y, inner, "Perf", PerfLine);
+            Row(x, ref y, inner, "Test", TestPurposePicker.BadgeLine);
             if (next != null)
             {
                 GUI.Label(new Rect(x, y, inner, nextHeight), "Next: " + next, wrapped);
@@ -319,6 +320,10 @@ namespace CosmicShore.Editor
                 BugLedgerSender.SendInBackground();
                 _note = "Sending to Claude in the background.";
             }
+
+            if (!playing && Button("Change test", FrogletEditorPalette.Cyan,
+                    "What the next play test is for: its log channels and overlays switch on at Play (the test purpose picker)."))
+                EditorApplication.delayCall += TestPurposePicker.Change;
 
             if (DebugCode && Button("Release", FrogletEditorPalette.Warn,
                     "Code Optimization is Debug: C# runs ~5x slower, so a capture is not a number. Switch to Release " +

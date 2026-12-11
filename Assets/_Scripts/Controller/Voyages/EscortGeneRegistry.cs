@@ -228,6 +228,32 @@ namespace CosmicShore.Gameplay
         public static readonly EscortGene ScarabRingCooldown = Define("ai.scarab.ringCooldown", 12f, 2f, 60f,
             "seconds between ring presses");
 
+        // ── Thresher (wrecking ball), Tiger Moth (dust), Swordfish (blade): the vanilla six (Shombith, 2026-11-29) ──
+
+        public static readonly EscortGene ThresherOvershoot = Define("ai.thresher.overshoot", 90f, 0f, 300f,
+            "how far past a creature's heart the Thresher flies, so the ball it trails on its chain sweeps through it");
+        public static readonly EscortGene ThresherSideSwing = Define("ai.thresher.sideSwing", 40f, 0f, 160f,
+            "how far beside the heart the Thresher passes, so the swung ball crosses the body");
+        public static readonly EscortGene TigerMothDustHover = Define("ai.tigermoth.dustHover", 30f, 0f, 120f,
+            "how far above a target, along its own up, the Tiger Moth flies so the dust under its hull passes over it");
+        public static readonly EscortGene TigerMothDustReach = Define("ai.tigermoth.dustReach", 220f, 40f, 600f,
+            "within this of the target the Tiger Moth holds Dust mode; farther, Mass mode lays its wide wake");
+        public static readonly EscortGene TigerMothTendRadius = Define("ai.tigermoth.tendRadius", 1.4f, 1f, 3f,
+            "with nothing to hunt, the Tiger Moth circles the Ark at this many hull radii dusting her prisms");
+        public static readonly EscortGene SwordfishStandoff = Define("ai.swordfish.standoff", 25f, 0f, 120f,
+            "how far beside a creature's heart the Swordfish passes, so the blade (not the nose) meets the body");
+
+        // ── Voyage duties (Bounty, Hold the Core) over the roles ─────────────────────────────────────────────────
+
+        public static readonly EscortGene DutyHuntLead = Define("ai.duty.huntLead", 0.6f, 0f, 2f,
+            "seconds of a rival hull's course a wingmate leads when it hunts it in a Bounty or at a core");
+        public static readonly EscortGene DutyFillRadius = Define("ai.duty.fillRadius", 0.6f, 0.1f, 1f,
+            "a wingmate laying mass in a core circles its nucleus at this fraction of the nucleus radius");
+        public static readonly EscortGene DutyFillPeriod = Define("ai.duty.fillPeriod", 14f, 4f, 60f,
+            "seconds for one lap of the nucleus while laying mass in it");
+        public static readonly EscortGene DutyGuardSeat = Define("ai.duty.guardSeat", 1f, 0f, 1f,
+            "1: in a Bounty, the first wingmate stays on the Ark while creatures threaten her");
+
         // ── Command line ─────────────────────────────────────────────────────────────────────────────────────────
 
         /// <summary>Argument naming gene overrides for a sim run: <c>-escortGenes "ai.squirrel.cultivate=0;ai.sparrow.standoff=120"</c>.

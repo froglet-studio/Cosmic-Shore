@@ -291,6 +291,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             EcologyFreezeSwitch.ReleaseIfFrozen();
             DisposeRecorders();
             _markerRecorder.Dispose();
+            _splitRecorder.Dispose();
             if (_instance == this) _instance = null;
         }
 
@@ -302,7 +303,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
         bool _frameCapOverridden;
         int _savedVSync, _savedTargetFrameRate;
 
-        const string DiagCommand = "diag";
+        public const string DiagCommand = "diag";
 
         // ── renderer census ──────────────────────────────────────────────
         // On demand only: see RendererCensus for why it is never sampled on a timer.
@@ -1146,6 +1147,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             _recFrameMs.Clear();
             _recSpikes.Clear();
             _recWarmupFrames = DiagWarmupFrames;
+            BeginMachineRun();
             // Capacity: the most frames one recorder keeps. 250 fps covers every run this
             // project makes; a faster one keeps its latest frames and says it was truncated.
             // A diagnostic must never break the tool it rides on: if the recorders cannot start,
@@ -1197,9 +1199,10 @@ namespace CosmicShore.Utility.PerformanceBenchmark
 
             float mean = _recFrames > 0 ? _recRunningSum / _recFrames : frameMs;
             float threshold = Mathf.Max(33.3f, 1.75f * mean);
+            DiagSpike spike = null;
             if (frameMs >= threshold && _recSpikes.Count < 256)
             {
-                _recSpikes.Add(new DiagSpike
+                _recSpikes.Add(spike = new DiagSpike
                 {
                     t = Time.unscaledTime - _recStart,
                     ms = frameMs,
@@ -1213,6 +1216,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
                     gpuMs = _rawGpuMs,
                 });
             }
+            TrackFrameSplit(spike);
 
             if (Time.unscaledTime >= _recEnd)
                 FinishDiagnostic();
@@ -1268,6 +1272,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             }
             // Taken AFTER sampling stopped, so its own cost can never land in the run's frames.
             r.renderers = _lastCensus = RendererCensus.Take();
+            EndMachineRun(r);
             r.environment = RunEnvironment.Capture();
             r.frameCapVSync = QualitySettings.vSyncCount;
             r.frameCapTarget = Application.targetFrameRate;
@@ -1349,6 +1354,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             if (r.renderers != null) sb.AppendLine($"renderers {r.renderers.Describe()}");
             sb.AppendLine($"frame p50 {r.p50FrameMs:F1} · p95 {r.p95FrameMs:F1} · p99 {r.p99FrameMs:F1} ms");
             if (r.environment != null) sb.AppendLine($"environment {r.environment.Describe()}");
+            AppendMachineTxt(sb, r);
             if (r.markers is { Count: > 0 })
             {
                 sb.AppendLine("markers (main thread, ms per frame over the whole run: avg / p50 / p95 / max · present · calls):");
@@ -1616,6 +1622,14 @@ namespace CosmicShore.Utility.PerformanceBenchmark
         {
             public float t, ms, fps, gcKB;
             public float cpuMs, gpuMs;
+
+            /// <summary>
+            /// What filled the frame (<see cref="FrameSplit"/>): the game's loop, the editor's loop, garbage
+            /// collection (inside one of them), and what neither accounts for. -1 = not recorded.
+            /// <c>held</c>: "game", "editor", "outside" or "mixed".
+            /// </summary>
+            public float playerLoopMs = -1f, editorLoopMs = -1f, gcMs = -1f, unaccountedMs;
+            public string held;
             public int draws;
             public long tris;
             public double rttMs;
@@ -1691,6 +1705,13 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             /// wait scale with, and no report recorded it.
             /// </summary>
             public RendererCensus renderers;
+
+            /// <summary>
+            /// What the computer was doing during the run, and what on it could explain a slow or stuck frame
+            /// (<see cref="MachineState.Suspects"/>; empty = nothing outside the game stood out).
+            /// </summary>
+            public MachineState machine;
+            public List<string> machineSuspects;
 
             public List<DiagSpike> spikes;
         }

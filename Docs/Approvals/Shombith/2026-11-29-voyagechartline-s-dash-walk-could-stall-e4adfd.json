@@ -1,0 +1,10 @@
+{
+  "id": "2026-11-29-voyagechartline-s-dash-walk-could-stall-e4adfd",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-11-29T04:10:56+00:00",
+  "area": "Voyages in-game screens (VoyageChartLine)",
+  "summary": "VoyageChartLine's dash walk could stall on float rounding (or an infinite segment) and add quads until Out of memory on your machine (E-3c78325323, 11-26 and 11-28). It now walks whole dash periods by index, skips non-finite segments and draws a segment of more than 4096 dashes solid. Same dashes otherwise. Daily bug sweep.",
+  "branch": "Ys-bleeding-edge",
+  "commit": "c0c1630da"
+}

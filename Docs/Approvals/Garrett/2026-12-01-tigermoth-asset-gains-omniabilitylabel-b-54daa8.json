@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-01-tigermoth-asset-gains-omniabilitylabel-b-54daa8",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-01T15:19:40+00:00",
+  "area": "the Tiger Moth's elemental ability map (omni crystal line)",
+  "summary": "TigerMoth.asset gains omniAbilityLabel: 'blooms its dust all around'. The map had none, so the configure window showed the panel's default Omni line. Words only; nothing in the kit changed.",
+  "why": "The six-vessel matrix listed the missing label as a gap. Confirmed from code what the omni crystal does on this hull: AOEButterflyBloom applies the Scale Dust's own outcome to every prism its wavefront reaches and cleanses the pilot and allies (ButterflyBloomDust.cs).",
+  "branch": "claude/tigermoth-games-f50212",
+  "commit": "c37d36636",
+  "paths": [
+    "Assets/Resources/ElementalAbilityMaps/TigerMoth.asset"
+  ],
+  "loop": {
+    "vessels": [
+      "TigerMoth"
+    ],
+    "step": "1"
+  }
+}

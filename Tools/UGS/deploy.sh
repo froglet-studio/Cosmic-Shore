@@ -32,7 +32,8 @@ PROJECT=3030fd69-28ab-433f-b4bd-22b9b93c5118
 # The one list of what is deployed. Tools/UGS/ugs_manifest.py reads it from here (the plan's diff and the records'
 # hashes), so a script added here is planned, deployed and recorded without another edit.
 SCRIPTS=(Tools/UGS/CloudCode/economy.js Tools/UGS/CloudCode/weekly-score.js Tools/UGS/CloudCode/match-report.js
-         Tools/UGS/CloudCode/trust.js Tools/UGS/Commerce/entitlements.js Tools/UGS/CloudCode/launch-flags.js)
+         Tools/UGS/CloudCode/trust.js Tools/UGS/Commerce/entitlements.js Tools/UGS/CloudCode/launch-flags.js
+         Tools/UGS/CloudCode/tumult-pilots.js)
 
 echo "== tests"
 for s in "${SCRIPTS[@]}"; do

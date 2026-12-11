@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-01-missions-cell-rules-voyageharbour-lays-m-b666b8",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-01T01:41:18+00:00",
+  "area": "Voyages (harbour, Ark escort healing, voyage generator) and the pause-hex volume indicator",
+  "summary": "Missions cell rules: VoyageHarbour lays MissionCellRules over every cell (Frenzy on any one domain's volume, no Ark heals in a Frenzy incl. the escort's RegrowOverride, nucleus in claimant colour and Fire+pulse in a Frenzy, timer ring Fire+pulse, fauna every 120 s with amount x(120/old)); author_voyage_assets.py now emits Voyage.asset's cellRules.",
+  "why": "Garrett's Missions frenzy and fauna rules (2026-12-01)",
+  "branch": "cece/charming-darwin-50akla",
+  "lane": "voyages",
+  "commit": "5d215267e",
+  "paths": [
+    "Assets/Resources/Voyages/Voyage.asset",
+    "Assets/_Scripts/Controller/Voyages/ArkEscortRun.Chaos.cs",
+    "Assets/_Scripts/Controller/Voyages/VoyageHarbour.cs",
+    "Assets/_Scripts/UI/DomainVolumeHexGraphic.cs",
+    "Assets/_Scripts/UI/DomainVolumeIndicator.cs",
+    "Tools/Build/author_voyage_assets.py"
+  ]
+}

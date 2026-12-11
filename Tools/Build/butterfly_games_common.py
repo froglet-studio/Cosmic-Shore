@@ -47,7 +47,22 @@ def cell_list(guids) -> str:
     return "".join(f"  - {{fileID: 11400000, guid: {g}, type: 2}}\n" for g in guids)
 
 
-def spawn_block(distance, floor, formation) -> str:
+# Rampage's ring, stated as floors: nucleus (489.9, 391.9, 293.9, 196.0 at I1-I4) + 500. Without them
+# the ring reads a nucleus of 0 at spawn (Cell.ExpectedNucleusWorldRadius cannot answer for a
+# multi-config cell before AssignConfig), so ServerPlayerVesselInitializer fell back to the
+# scene's authored points about 70 u from the centre - inside the nucleus, where the crystals are
+# (Spawn Point Codex, 2026-12-02). The floor is the ring the server builds once the cell latches.
+RAMPAGE_RING_FLOORS = [990, 892, 794, 696]
+
+
+def spawn_block(distance, floor, formation, floors=None) -> str:
+    """The initializer's spawn-ring fields. `floors` (per intensity, I1 first) also sets the
+    scalar floor to its first entry, because the server only builds a ring at spawn time when
+    the nucleus is readable OR the scalar floor is above 0."""
+    if floors:
+        return (f"  arrangeSpawnPointsAroundCell: 1\n  spawnDistanceOutsideNucleus: {distance}\n"
+                f"  spawnRingRadiusFloor: {floors[0]}\n  spawnRingRadiusFloorByIntensity:\n"
+                + "".join(f"  - {v}\n" for v in floors) + f"  spawnFormation: {formation}\n")
     return (f"  arrangeSpawnPointsAroundCell: 1\n  spawnDistanceOutsideNucleus: {distance}\n"
             f"  spawnRingRadiusFloor: {floor}\n  spawnFormation: {formation}\n")
 

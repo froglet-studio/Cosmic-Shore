@@ -1,0 +1,51 @@
+{
+  "id": "2026-12-06-risky-merge-pr-2604-feat-nca-flora-14-de-7f9d72",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-06T19:03:59+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2604 (feat(nca-flora): 14 desert succulent 3D Growing NCA species (CPU drafts)) went in without waiting for you.",
+  "why": "a swim lane someone else occupies (approvals.py check exit 2): Ecology: cells, flora and fauna",
+  "branch": "claude/desert-succulent-nca-flora",
+  "pr": 2604,
+  "commit": "d8b4b754d",
+  "paths": [
+    "Docs/Approvals/Andrew/2026-12-06-adds-research-only-desert-succulent-nca-407e20.json",
+    "Tools/NCA/desert_flora/README.md",
+    "Tools/NCA/desert_flora/rerender.py",
+    "Tools/NCA/desert_flora/results/agave_model.pt",
+    "Tools/NCA/desert_flora/results/agave_result.json",
+    "Tools/NCA/desert_flora/results/aloe_model.pt",
+    "Tools/NCA/desert_flora/results/aloe_result.json",
+    "Tools/NCA/desert_flora/results/barrel_model.pt",
+    "Tools/NCA/desert_flora/results/barrel_result.json",
+    "Tools/NCA/desert_flora/results/boojum_model.pt",
+    "Tools/NCA/desert_flora/results/boojum_result.json",
+    "Tools/NCA/desert_flora/results/candelabra_model.pt",
+    "Tools/NCA/desert_flora/results/candelabra_result.json",
+    "Tools/NCA/desert_flora/results/echeveria_model.pt",
+    "Tools/NCA/desert_flora/results/echeveria_result.json",
+    "Tools/NCA/desert_flora/results/gallery.png",
+    "Tools/NCA/desert_flora/results/hedgehog_model.pt",
+    "Tools/NCA/desert_flora/results/hedgehog_result.json",
+    "Tools/NCA/desert_flora/results/lithops_model.pt",
+    "Tools/NCA/desert_flora/results/lithops_result.json",
+    "Tools/NCA/desert_flora/results/mammillaria_model.pt",
+    "Tools/NCA/desert_flora/results/mammillaria_result.json",
+    "Tools/NCA/desert_flora/results/ocotillo_model.pt",
+    "Tools/NCA/desert_flora/results/ocotillo_result.json",
+    "Tools/NCA/desert_flora/results/organ_pipe_model.pt",
+    "Tools/NCA/desert_flora/results/organ_pipe_result.json",
+    "Tools/NCA/desert_flora/results/prickly_pear_model.pt",
+    "Tools/NCA/desert_flora/results/prickly_pear_result.json",
+    "Tools/NCA/desert_flora/results/saguaro_model.pt",
+    "Tools/NCA/desert_flora/results/saguaro_result.json"
+  ],
+  "risky": [
+    {
+      "key": "lane",
+      "name": "a swim lane someone else occupies (approvals.py check exit 2)",
+      "detail": "Ecology: cells, flora and fauna"
+    }
+  ]
+}

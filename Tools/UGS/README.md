@@ -26,6 +26,8 @@ or write to the backend goes through Shombith first.
 | (no file) | Game Center sign-in on iOS is a dashboard identity provider plus `Assets/Resources/MobileSignInConfig.asset`, below | T1 |
 | `CloudCode/launch-flags.js` | The live flags every build reads once after sign-in: the remote kill switches for the five gates, the minimum and recommended versions with their update links, disabled modes and an optional message. The flags are set only here (`Docs/LAUNCH/LIVE_FLAGS.md`) | launch |
 | `CloudCode/launch-flags.test.cjs` | `node Tools/UGS/CloudCode/launch-flags.test.cjs`: refuses an invalid flags document (semver, kill-switch names, GameModes names) | launch |
+| `CloudCode/tumult-pilots.js` | The player's own Tumult pilots for their crew (at most five, one per callsign), read from Tumult's Worker with the UGS secret `TUMULT_SYNC_SECRET`; answers `linked: false` when no Tumult account signs in with this Cosmic Shore account (`Docs/Pilots/TUMULT_PILOTS.md`) | pilots |
+| `CloudCode/tumult-pilots.test.cjs` | `node Tools/UGS/CloudCode/tumult-pilots.test.cjs`: the callsigns match `PilotVision`, the answer is cleaned (five, one per callsign, plain text), and a missing secret or an unreachable Tumult keeps the crew | pilots |
 | `deploy.sh` | The gate (every script's tests and the price check), then uploads the six scripts to one environment: `check`, `development [--dry-run]`, `production [--dry-run]` | all |
 | `ugs_manifest.py` | What a deploy uploads (deploy.sh's own `SCRIPTS` list, each file hashed) and what changed since the last deploy recorded for that environment; `self-test` | all |
 | `install_cli.sh` | Installs the pinned UGS CLI (2.0.0) from Unity's release and checks its sha256 before it runs | all |

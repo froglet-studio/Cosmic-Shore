@@ -82,34 +82,127 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void Field_GrowsEveryRung_AndOnlyTheTopRungsAreCrusted()
+        public void Field_GrowsEveryRung_AndOnlyTheTopRungsCarryTheRind()
         {
             int last = 0;
             for (int i = 1; i <= 4; i++)
             {
-                int total = ChumReef.TotalPrisms(HaulField.ForIntensity(i));
+                int total = HaulField.TotalPrisms(HaulField.ForIntensity(i));
                 Assert.Greater(total, last, $"I{i} lays more field than the rung below");
                 Assert.Less(total, 3500, $"I{i} stays under the collider budget");
                 last = total;
             }
-            Assert.IsFalse(HaulField.ForIntensity(2).Crusted);
-            Assert.IsTrue(HaulField.ForIntensity(3).Crusted && HaulField.ForIntensity(4).Crusted);
+            Assert.IsFalse(HaulField.ForIntensity(2).Rind);
+            Assert.IsTrue(HaulField.ForIntensity(3).Rind && HaulField.ForIntensity(4).Rind);
         }
 
         [Test]
         public void Field_LaysTheCountedPrisms_BetweenNucleusAndMembrane()
         {
-            var pieces = new List<ChumReef.Piece>();
+            var pieces = new List<HaulField.Piece>();
             for (int i = 1; i <= 4; i++)
             {
                 HaulField.Lay(i, 392f, 1200f, pieces);
-                Assert.AreEqual(ChumReef.TotalPrisms(HaulField.ForIntensity(i)), pieces.Count, $"I{i}");
+                Assert.AreEqual(HaulField.TotalPrisms(HaulField.ForIntensity(i)), pieces.Count, $"I{i}");
                 foreach (var p in pieces)
                 {
-                    Assert.Greater(p.Position.magnitude, 392f, $"I{i}: a bale prism inside the nucleus");
-                    Assert.Less(p.Position.magnitude, 1200f, $"I{i}: a bale prism outside the membrane");
+                    Assert.Greater(p.Position.magnitude, 392f, $"I{i}: a hoop prism inside the nucleus");
+                    Assert.Less(p.Position.magnitude, 1200f, $"I{i}: a hoop prism outside the membrane");
                 }
             }
+        }
+
+        [Test]
+        public void Hoop_IsFlatRings_RoundItsAxle_AndOnlyTheInnerRingIsShielded()
+        {
+            var pieces = new List<HaulField.Piece>();
+            for (int i = 1; i <= 4; i++)
+            {
+                var rung = HaulField.ForIntensity(i);
+                HaulField.Lay(i, 392f, 1200f, pieces);
+                foreach (var p in pieces)
+                {
+                    var hoop = HaulField.HoopAt(rung, p.Hoop, 392f, 1200f);
+                    Vector3 to = p.Position - hoop.Centre;
+                    Assert.AreEqual(0f, Vector3.Dot(to, hoop.Axis), 0.05f, $"I{i}: a prism off its hoop's plane");
+                    Assert.AreEqual(HaulField.RingRadius(p.Ring), to.magnitude, 0.05f, $"I{i}: a prism off its ring");
+                    Assert.AreEqual(rung.Rind && p.Ring == 0, p.Shielded, $"I{i}: the rind is the inner ring and only it");
+                }
+            }
+        }
+
+        [Test]
+        public void Rings_AreFartherApartThanTheBallReaches_SoABallOnOneRingNeverTouchesTheNext()
+        {
+            // The ball takes a prism within its radius (3.1 u, ThresherConfig ballR 17 x 70 / 380) plus half the cube's
+            // diagonal. Negative control: rings 9 u apart would sit inside that reach.
+            float ballReach = 3.2f + 0.5f * HaulField.PrismSize * Mathf.Sqrt(3f);
+            Assert.Greater(HaulField.RingSpacing, ballReach);
+            Assert.Less(9f, ballReach, "the control: a 9 u spacing would let one lap take two rings");
+            Assert.AreEqual(HaulField.RingSpacing, HaulField.RingRadius(1) - HaulField.RingRadius(0), 1e-4f);
+        }
+
+        [Test]
+        public void Lap_IsInsideItsRing_ByTheWinchReach_AndWiderThanTheHullsTightestTurn()
+        {
+            // 125 u/s at 120 deg/s is a 60 u circle (Thresher.prefab): the first ring's lap must leave turn to spare.
+            const float tightest = 125f / (120f * Mathf.Deg2Rad);
+            for (int ring = 0; ring < 3; ring++)
+            {
+                Assert.AreEqual(HaulField.RingRadius(ring) - HaulField.WinchReach, HaulField.LapRadius(ring), 1e-4f);
+                Assert.Greater(HaulField.LapRadius(ring), tightest * 1.3f, $"ring {ring}");
+            }
+        }
+
+        [Test]
+        public void Hoops_DoNotOverlap_AndFaceTheCore()
+        {
+            for (int i = 1; i <= 4; i++)
+            {
+                var rung = HaulField.ForIntensity(i);
+                float reach = HaulField.RingRadius(rung.Rings - 1) + HaulField.PrismSize;
+                for (int a = 0; a < rung.HoopCount; a++)
+                {
+                    var hoopA = HaulField.HoopAt(rung, a, 392f, 1200f);
+                    Assert.AreEqual(1f, Vector3.Dot(hoopA.Axis, hoopA.Centre.normalized), 1e-3f, $"I{i}: hoop {a}'s axle");
+                    for (int b = a + 1; b < rung.HoopCount; b++)
+                    {
+                        var hoopB = HaulField.HoopAt(rung, b, 392f, 1200f);
+                        Assert.Greater((hoopA.Centre - hoopB.Centre).magnitude, 2f * reach + 60f, $"I{i}: hoops {a} and {b}");
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void LapPoint_HoldsTheHullOnTheLap_AndPullsItBackWhenItDrifts()
+        {
+            var hoop = new HaulField.Hoop(new Vector3(10f, 20f, 30f), Vector3.up);
+            var go = Track(new GameObject("hull"));
+            float lap = HaulField.LapRadius(0);
+
+            // On the lap, heading round it: the point is ahead, in the hoop's plane, and outside the lap by the lead's
+            // cosine (a hull steered at a point on its own circle settles inside it).
+            go.transform.position = hoop.Centre + Vector3.right * lap;
+            go.transform.rotation = Quaternion.LookRotation(Vector3.forward, Vector3.up);
+            Vector3 on = HaulHauler.LapPoint(go.transform, hoop, lap, 40f) - hoop.Centre;
+            Assert.AreEqual(0f, on.y, 1e-3f, "in the hoop's plane");
+            Assert.Greater(Vector3.Dot(on, Vector3.forward), 0f, "ahead of the hull, the way it is flying");
+            Assert.AreEqual(lap / Mathf.Cos(40f * Mathf.Deg2Rad), on.magnitude, 0.01f);
+
+            // Inside the lap by 20 u: the point moves out, to pull the hull back. Outside by 20: it moves in.
+            go.transform.position = hoop.Centre + Vector3.right * (lap - 20f);
+            float inside = (HaulHauler.LapPoint(go.transform, hoop, lap, 40f) - hoop.Centre).magnitude;
+            go.transform.position = hoop.Centre + Vector3.right * (lap + 20f);
+            float outside = (HaulHauler.LapPoint(go.transform, hoop, lap, 40f) - hoop.Centre).magnitude;
+            Assert.Greater(inside, on.magnitude);
+            Assert.Less(outside, on.magnitude);
+
+            // Flying the other way round, the point leads the other way.
+            go.transform.position = hoop.Centre + Vector3.right * lap;
+            go.transform.rotation = Quaternion.LookRotation(Vector3.back, Vector3.up);
+            Vector3 back = HaulHauler.LapPoint(go.transform, hoop, lap, 40f) - hoop.Centre;
+            Assert.Less(Vector3.Dot(back, Vector3.forward), 0f);
         }
 
         [Test]
@@ -122,6 +215,8 @@ namespace CosmicShore.Tests
                         HaulSettingsSO.Rung(settings.aiRetargetSeconds, (int)AIDifficulty.Easy));
             Assert.Less(HaulSettingsSO.Rung(settings.aiRaidDeficitFraction, (int)AIDifficulty.Legendary),
                         HaulSettingsSO.Rung(settings.aiRaidDeficitFraction, (int)AIDifficulty.Medium));
+            Assert.Less(HaulSettingsSO.Rung(settings.aiLapError, (int)AIDifficulty.Legendary),
+                        HaulSettingsSO.Rung(settings.aiLapError, (int)AIDifficulty.Easy), "a better pilot holds a truer lap");
             Assert.AreEqual(0f, HaulSettingsSO.Rung(null, 2));
         }
 
@@ -162,6 +257,7 @@ namespace CosmicShore.Tests
         public int MissileHitsLanded { get; set; }
         public int DebuffHitsLanded { get; set; }
         public int StrikeHitsLanded { get; set; }
+        public int PetalsTaken { get; set; }
         public int CombatPoints { get; set; }
         public int SwitchesThreaded { get; set; }
         public int FusesBeaten { get; set; }
@@ -205,6 +301,7 @@ namespace CosmicShore.Tests
         public event Action<IRoundStats> OnMissileHitsLandedChanged;
         public event Action<IRoundStats> OnDebuffHitsLandedChanged;
         public event Action<IRoundStats> OnStrikeHitsLandedChanged;
+        public event Action<IRoundStats> OnPetalsTakenChanged;
         public event Action<IRoundStats> OnCombatPointsChanged;
         public event Action<IRoundStats> OnSwitchesThreadedChanged;
         public event Action<IRoundStats> OnFusesBeatenChanged;

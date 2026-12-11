@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-01-this-change-overlaps-your-ecology-work-a-4b367d",
+  "to": "Andrew",
+  "by": "Yash",
+  "date": "2026-12-01T22:11:20+00:00",
+  "area": "Missions cell rules test (#2489)",
+  "summary": "This change overlaps your Ecology work and will go ahead. It changes Ark.cs and other Ecology code in the bleeding-edge build you were asked to test.",
+  "why": "In Ark.cs it changes only how the old wake is removed. The Ark healing, nucleus and Frenzy code is unchanged. Please include this in your existing Frenzy test: check Frenzy while the Ark's wake rolls off; its link to Frenzy wasn't traced all the way through. If you've already started, note which commit you used and repeat the affected checks on the new build. Unity tests had not been run when this was queued. Not played.",
+  "branch": "claude/ys-to-be-1202",
+  "lane": "ecology",
+  "commit": "618e47bda",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/Ark.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Boid.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Fauna.Possession.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/LightFauna.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/WormFauna.cs",
+    "Assets/_Scripts/Controller/Environment/FlowField/Crystal.cs"
+  ]
+}

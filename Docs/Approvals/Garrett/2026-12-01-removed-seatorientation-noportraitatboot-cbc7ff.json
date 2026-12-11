@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-01-removed-seatorientation-noportraitatboot-cbc7ff",
+  "to": "Garrett",
+  "by": "Shombith",
+  "date": "2026-12-01T12:12:29+00:00",
+  "area": "Wrasse/crew seat orientation (SeatOrientation in CrewViews.cs)",
+  "summary": "Removed SeatOrientation.NoPortraitAtBoot, which turned a phone held upright to landscape at launch. ScreenOrientationPolicy now owns boot orientation: the splash and sign-in follow how the phone is held until the menu takes over, and the screen stays still while the loading cover is up. SeatOrientation.Portrait is unchanged.",
+  "branch": "claude/project-thread-wr9yw4",
+  "commit": "3d7035853"
+}

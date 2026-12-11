@@ -167,23 +167,31 @@ def build(ctx):
 
     # Outline index 0 sits at the root's leading corner and runs out along the LEADING edge to the tip (around index
     # n/2) and back along the trailing edge, so s near 0 is the leading edge.
+    # The domain is TRIM, not the wing (Garrett, 2026-12-02: "mostly the base material and the domain material should
+    # be like racing stripes on a tron lightcycle"): the membrane is Body, and the domain runs as two lines - the costa
+    # (the leading-edge vein, broken by the dark stigma) and one band just inside the dark tip. The wing fields wore it
+    # until then (41 % of the hull); tools: domain_share.py --check.
     def fore_pattern(t, s, vein):
-        if t < 0.22 or vein:
-            return H                                   # the dark root and the vein frame
-        if 0.56 <= t < 0.70 and s < 0.13:
-            return H                                   # the stigma: a dark cell on the leading edge
         if t >= 0.86:
             x = (s * 15) % 1.0
             return W if (t < 0.93 and 0.30 < x < 0.62) else H   # the dark tip with a row of glass cells
-        return D
+        if 0.56 <= t < 0.70 and s < 0.13:
+            return H                                   # the stigma: a dark cell on the leading edge
+        if vein and s < 3.0 / 48 and t >= 0.22:
+            return D                                   # the costa: a domain line along the leading edge
+        if t < 0.22 or vein:
+            return H                                   # the dark root and the vein frame
+        return D if t >= 0.78 else H                   # the domain band inside the tip; the cells are Body
 
     def hind_pattern(t, s, vein):
-        if t < 0.22 or vein:
-            return H
         if t >= 0.86:
             x = (s * 11) % 1.0
             return W if (t < 0.93 and 0.30 < x < 0.62) else H
-        return D
+        if vein and s < 2.0 / 48 and t >= 0.22:
+            return D
+        if t < 0.22 or vein:
+            return H
+        return D if t >= 0.78 else H
 
     n_out = 48
     fore_veins = [(0, 3), (6, 1), (11, 1), (16, 1), (21, 1), (26, 1), (31, 1), (37, 1), (43, 1)]

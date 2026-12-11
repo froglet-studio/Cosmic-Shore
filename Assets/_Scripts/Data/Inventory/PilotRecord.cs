@@ -50,6 +50,11 @@ namespace CosmicShore.Data
         /// <summary>The painted pilot this person IS (the scene's word: <c>VOLT</c>, <c>Astrofoil</c>), whose name, animals,
         /// faction, home, story and picture they carry (<c>PaintedCrewSO</c>). Empty for a rolled person.</summary>
         public string PaintedKey;
+        /// <summary>The picture this person wears when it is not their own painted pilot's: a Tumult pilot's painting
+        /// (<see cref="TumultCrew"/>, Tumult's key such as <c>SIPHON</c>, matched to a scene's word whatever its case).
+        /// Only the picture: unlike <see cref="PaintedKey"/> it gives no name, animals or story and claims no painted
+        /// pilot. Empty for everyone else.</summary>
+        public string ArtKey;
         public long MintedAtMs;
 
         /// <summary>"Given Family".</summary>

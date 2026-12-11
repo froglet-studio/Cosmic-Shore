@@ -31,4 +31,13 @@ MonoBehaviour:
   - 9
   - 7
   - 5
-  aiOrbitRadius: 160
+  aiLapError:
+  - 12
+  - 8
+  - 4
+  - 0
+  aiRingLaps: 1.4
+  aiLapLeadDegrees: 40
+  aiEnterPlaneBand: 50
+  aiWinchCheckSeconds: 0.5
+  aiCensusSeconds: 0.5

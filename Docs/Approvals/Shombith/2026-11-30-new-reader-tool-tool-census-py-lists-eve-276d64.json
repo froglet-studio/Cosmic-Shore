@@ -1,0 +1,14 @@
+{
+  "id": "2026-11-30-new-reader-tool-tool-census-py-lists-eve-276d64",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-11-30T23:31:14+00:00",
+  "area": "repo tooling (Tools/Build)",
+  "summary": "New reader tool tool_census.py: lists every tool (scripts, harness folders, FrogletTools menus, console words, workflows, skills, hooks) and ranks the weakest first. Reads only; deletes nothing.",
+  "why": "Groundwork for the tool cleanup Yash emailed you about on 2026-12-01; a low score is a question for a person, never a verdict.",
+  "branch": "Ys-bleeding-edge",
+  "commit": "58985d4d8",
+  "paths": [
+    "Tools/Build/tool_census.py"
+  ]
+}

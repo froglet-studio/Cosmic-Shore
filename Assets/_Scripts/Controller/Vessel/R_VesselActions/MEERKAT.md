@@ -12,8 +12,12 @@ Cloned from the Vessel Studio (2026-10-27, `/artifact-to-unity`): the Meerkat pa
   - the look is the **plain wormhole** of `Docs/Shaders/WORMHOLE_SHADERS.md` §16 (2026-11-01).
 - **2026-11-20 (Yash: "the visual will be like a wormhole ... anything inside a wormhole won't interact with anything
   outside the hole"):**
-  - the look is a **real wormhole** (`WORMHOLE_SHADERS.md` §17): a mouth shows the place round its other mouth, the ride
-    is a streaked throat with a clear way ahead that grows until it swallows the view, and leaving throws one ripple;
+  - the look is a **real wormhole** (`WORMHOLE_SHADERS.md` §17): a mouth shows the place round its other mouth, its
+    ring flares as it forms, and leaving throws one ripple;
+  - **riding, the camera sees only the tube's inner wall** (2026-11-22, Yash: "players should not be able to see outer
+    world that time, it's like gliding through the inner surface of the space-time hole, and exiting to the universe
+    again"; `WORMHOLE_SHADERS.md` §18): a grid on bent space that follows the tube's path, the riders in it, and the way
+    out as a light that opens onto the world;
   - **nothing inside a tube touches anything outside it**, on every machine: §11 is the audit.
 - **Still as built here:**
   - inside any tube the hull is phased (§9, round 25; widened to every machine and every kind of contact in §11);
@@ -44,6 +48,15 @@ a throat shadow, and a throat stretch inside. Wider mouths: `mouthDiameter` 44 a
 shimmer and pulses and the spindle bridge over formed tubes are removed; the reticle keeps its frame. Every field and the
 tuning tips: `Docs/Shaders/WORMHOLE_SHADERS.md` §16. This supersedes the jelly-look paragraph above and the "jelly lens
 plus the additive spindle bridge" in the next one.
+
+**Bent space only, 2026-12-03 (Yash, after flying it: "It's just like an opaque tunnel ... don't keep those glowy
+rings in the opening. Rather, the distortion itself should be an indication that there is a tunnel"):** riding a tunnel
+looks out through clear, slightly jelly glass, like an aquarium tunnel (Yash, the same day: "It's too distorted inside
+the tunnel ... just a refraction of tunnel's glass surface"; `WORMHOLE_SHADERS.md` §20). The Einstein ring and the forming flare at a mouth are removed, and the wall's edge
+light and glint fade out at each opening. The ride camera stays inside the tube (`MeerkatSolitonMath.RideCameraAlong`,
+`KeepInsideWall`). A tunnel still closes 10 seconds after its maker comes out (`staySeconds`); one nobody finished riding
+now closes too (`unriddenSeconds`, 20); a sentinel-held tunnel stands as before. Every field, what was removed and how
+to restore it: `Docs/Shaders/WORMHOLE_SHADERS.md` §19 and §20. This supersedes "an Einstein ring" in the paragraph above.
 
 **Soliton Tunnels, 2026-10-29 (Yash; supersedes the trunk / root / labyrinth wording below, which is history):** the
 Meerkat's wormhole is a **Soliton Tunnel**, an environmental fundamental (`Assets/_Scripts/Controller/Environment/SolitonTunnel/`,
@@ -220,12 +233,13 @@ line for line:
    roots' `AiStick`).
 
 `aiNoise` bends it off the mark (0, Hard, by default). Easy and Medium race on the gate race's own handicap
-(`GateRaceHandicap`) in Burrow Run. `aiWormhole` off flies without tunnels.
+(`GateRaceHandicap`) in its gate race. `aiWormhole` off flies without tunnels.
 
 ## 4. Where it is offered
 
 - **The Toybox Vessel Changer (lava lamp):** `ToyVesselRoster.Default` + `Vessel Prefab Container`.
-- **Its Time mini-game:** `GameModes.BurrowRun = 71` (`Arcade/BURROWRUN.md`), in the arcade list.
+- **Its Time mini-game:** Warpline (`GameModes.Warpline = 65`, `Arcade/WARPLINE.md`), its only one since 2026-11-22
+  (Yash). Burrow Run (71), which was built as this hull's race, now seats the Jewel Wasp (`Arcade/BURROWRUN.md`).
 - **Its Charge, Mass and Space games** (2026-11-15, `Arcade/MEERKAT_GAMES.md`): Sentry (`GameModes.Sentry = 105`, Sentinel Mode), Warren (`Warren = 106`, the exit portal) and Cave-in (`CaveIn = 107`, the soliton swallow and fire), in the arcade list. Each changes nothing about the kit and steers the AI only.
 - **Its class card** (`SO_Class_Meerkat`, the Stoat's icons as placeholders) is in `SO_Classlist_All` / `_Classes`.
 
@@ -332,7 +346,8 @@ by left thumbstick."*
 - **The Omnicrystal ability, the roots** (rounds 16-21; `SolitonTunnelMath`, `SolitonNetwork`, `MeerkatOmnicrystalField`,
   the executor's roots half):
   - **Omnicrystals** (`omniCount`, gold; `omniOn` 0 switches the ability off):
-    - In Burrow Run, half way between the rings of a lap (`BurrowRunController.OnCourseRaised`).
+    - In no race since 2026-11-22: Burrow Run laid them half way between the rings of a lap (`ForCourse`) and now
+      seats the Jewel Wasp, so nothing calls `ForCourse`. Whether Warpline lays them is open.
     - In a scene with no course (the Toybox's Vessel Changer), the local Meerkat lays them ahead of itself, 300 u on and
       200 u apart. It lays them again 6 s after the last is taken.
     - Fly within 18 u of one and it is yours.

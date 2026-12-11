@@ -23,6 +23,11 @@ namespace CosmicShore.UI
         [Header("Families")]
         [SerializeField] List<IntroFamily> families = new();
 
+        [Header("Mode intros")]
+        [Tooltip("Intros made for ONE mode, which teach what to do in it (the thing to fly at, the vessel's verb, " +
+                 "how to win). A mode with one plays it every match instead of its family's intros.")]
+        [SerializeField] List<IntroSequence> modeIntros = new();
+
         [Header("Words (empty shows nothing)")]
         [SerializeField] List<IntroModeWords> modeWords = new();
 
@@ -32,6 +37,11 @@ namespace CosmicShore.UI
         [SerializeField] float referenceRadius = 240f;
         [Tooltip("Multiplies the arena scale for every intro: raise it if intros fly too close in every mode.")]
         [SerializeField] float scaleMultiplier = 1f;
+
+        [Header("Pace")]
+        [Tooltip("The least time any intro plays, in seconds. A shorter intro is slowed down to last this long " +
+                 "(Shombith, 2026-12-02: no intro under five seconds).")]
+        [SerializeField, Min(0f)] float minimumSeconds = 5f;
 
         [Header("Look")]
         [Tooltip("Height of each letterbox bar as a fraction of the screen.")]
@@ -46,11 +56,19 @@ namespace CosmicShore.UI
         [SerializeField] float objectiveFontSize = 24f;
         [SerializeField] float lowerTitleFontSize = 44f;
         [SerializeField] float lowerLineFontSize = 18f;
+        [SerializeField] float calloutFontSize = 40f;
 
         public IReadOnlyList<IntroFamily> Families => families;
+        public IReadOnlyList<IntroSequence> ModeIntros => modeIntros;
         public IReadOnlyList<IntroModeWords> ModeWords => modeWords;
         public float ReferenceRadius => referenceRadius;
         public float ScaleMultiplier => scaleMultiplier;
+        public float MinimumSeconds => minimumSeconds;
+
+        /// <summary>How much slower than authored an intro of <paramref name="duration"/> seconds plays so that it
+        /// lasts at least <paramref name="minimum"/> seconds; 1 when it is already long enough.</summary>
+        public static float Stretch(float duration, float minimum) =>
+            duration > 0f && minimum > duration ? minimum / duration : 1f;
         public float Letterbox => letterbox;
         public TMP_FontAsset CaptionFont => captionFont;
         public TMP_FontAsset DetailFont => detailFont;
@@ -59,6 +77,7 @@ namespace CosmicShore.UI
         public float ObjectiveFontSize => objectiveFontSize;
         public float LowerTitleFontSize => lowerTitleFontSize;
         public float LowerLineFontSize => lowerLineFontSize;
+        public float CalloutFontSize => calloutFontSize;
 
         // The last intro each family played this session, so a rematch never repeats it.
         static readonly Dictionary<string, int> LastPlayed = new();
@@ -78,6 +97,17 @@ namespace CosmicShore.UI
             return null;
         }
 
+        /// <summary>The intro made for this one mode, or null when it has none.</summary>
+        public IntroSequence ModeIntroFor(GameModes mode)
+        {
+            for (int i = 0; i < modeIntros.Count; i++)
+            {
+                var s = modeIntros[i];
+                if (s != null && s.DesignedFor == mode && s.Shots.Count > 0) return s;
+            }
+            return null;
+        }
+
         /// <summary>The mode's words, or null when none are authored.</summary>
         public IntroModeWords WordsFor(GameModes mode)
         {
@@ -87,12 +117,13 @@ namespace CosmicShore.UI
         }
 
         /// <summary>
-        /// Picks one of the mode's family intros at random, avoiding the one that family played
-        /// last. False when the mode has no family or the family has no playable intro.
+        /// The mode's own intro when it has one; otherwise one of its family intros at random,
+        /// avoiding the one that family played last. False when the mode has neither.
         /// </summary>
         public bool TryPick(GameModes mode, out IntroSequence sequence)
         {
-            sequence = null;
+            sequence = ModeIntroFor(mode);
+            if (sequence != null) return true;
             var family = FamilyFor(mode);
             if (family == null || family.Sequences.Count == 0) return false;
 

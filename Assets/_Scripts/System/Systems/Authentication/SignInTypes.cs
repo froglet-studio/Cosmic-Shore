@@ -11,6 +11,11 @@ namespace CosmicShore.Core
         Steam = 2,
         Google = 3,
         Apple = 4,
+        /// <summary>
+        /// UGS username and password: TEMPORARY cross-play sign-in until the platform providers are on (Shombith,
+        /// 2026-11-29). Switched by <c>PasswordSignInConfigSO</c>; <see cref="PasswordPlatformSignIn"/> runs it.
+        /// </summary>
+        UsernamePassword = 5,
     }
 
     public enum SignInStatus

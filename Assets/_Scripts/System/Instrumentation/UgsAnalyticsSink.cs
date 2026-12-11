@@ -64,6 +64,7 @@ namespace CosmicShore.Core
             UGSKeys.EventSessionStarted,
             UGSKeys.EventMatchAbandoned,
             UGSKeys.EventClientException,
+            UGSKeys.EventSignedIn,
             UGSKeys.EventSessionEnded + "." + UGSKeys.ParamSessionId,
             UGSKeys.EventSessionEnded + "." + UGSKeys.ParamSessionSeconds,
             UGSKeys.EventGameCompleted + "." + UGSKeys.ParamScore,

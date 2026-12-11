@@ -29,7 +29,7 @@ namespace CosmicShore.Gameplay
     /// "A game mode never changes the vessel"). The nests are the mode's environment, laid on every peer from the
     /// broadcast course like Serpentine's gates.</para>
     /// </summary>
-    public class ThresherTimeController : GateRaceController
+    public partial class ThresherTimeController : GateRaceController
     {
         [Header("AI nose lead")]
         [Tooltip("Each AI's nose lead by hull (AIPilot.NoseLeadGain) and nose follow rate (0 = the fleet lag), set as it is " +
@@ -114,8 +114,8 @@ namespace CosmicShore.Gameplay
 
         protected override string ModeName => "Thresher Time";
 
-        /// <summary>The Thresher's circuit (<see cref="ThresherTimeCourseSource"/>): Headlong's solver,
-        /// <see cref="ThresherTimeCourse.ForIntensity"/>'s settings, target/laps gates per lap.</summary>
+        /// <summary>The Thresher's lap (<see cref="ThresherTimeCourseSource"/>): clumps of rings across the cell,
+        /// <see cref="ThresherTimeCourse.Build"/> (2026-12-09), flown <c>laps</c> times.</summary>
         protected override RaceCourseSource CreateCourseSource() =>
             new ThresherTimeCourseSource { Laps = laps };
 
@@ -147,6 +147,7 @@ namespace CosmicShore.Gameplay
         {
             ClearNests();
             ClearBelfry();
+            ClearRuins();
             if (IsServer && _keyManager) _keyManager.ClearCourseKeys();
             _keyManager = null;
             base.OnNetworkDespawn();
@@ -158,7 +159,9 @@ namespace CosmicShore.Gameplay
         {
             ClearNests();
             ClearBelfry();
+            ClearRuins();
             if (belfry) RaiseBelfry();
+            LayRuins();   // after the Belfry: the ruins keep out of its maces
             if (!nestsAtGates) return;   // the rings are the gates
             if (!nestPrefab)
             {
@@ -232,6 +235,7 @@ namespace CosmicShore.Gameplay
         {
             if (_belfry.Parts.Count > 0 || _belfry.Rings.Count > 0)
                 using (s_belfryMarker.Auto()) TickBelfry();
+            TickRuins();
             if (_nests.Count == 0) return;
             using (s_tickMarker.Auto()) TickNests();
         }

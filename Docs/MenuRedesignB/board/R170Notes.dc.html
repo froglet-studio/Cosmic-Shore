@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 170 notes - what was asked, the four, the game-side work</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.abs{position:absolute}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#747BAD}
+.cap{font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+.sl{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.oct{clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%)}
+.kc{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;padding:0 6px;box-sizing:border-box;border:1px solid #434C89;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;color:#E6E9FF}
+.btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 26px;white-space:nowrap;border:0;cursor:pointer;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:18px;letter-spacing:.14em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn.sm{height:34px;padding:0 14px;font-size:13px}
+.commit{background:#A600FF;color:#FFFFFF}
+.def{background:rgba(0,4,31,.78);color:#E6E9FF;box-shadow:inset 0 0 0 1px #747BAD}
+.btn .kc{border-color:currentColor;color:inherit;height:20px;min-width:22px;font-size:12px}
+.pick{background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.btn:focus-visible,.pick:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+.panel{background:rgba(0,4,31,.95)}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plate{box-sizing:border-box;height:34px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.face{object-fit:cover;object-position:50% 28%}
+.rise{animation:rise .32s cubic-bezier(.22,1,.36,1)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.mv{transition:left .3s cubic-bezier(.22,1,.36,1),top .3s cubic-bezier(.22,1,.36,1)}
+
+.grp{display:flex;flex-wrap:wrap}
+.ch{position:relative;box-sizing:border-box;height:34px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx);background:none;border:0;margin:0;cursor:pointer;transition:color .2s}
+.ch::before,.dt::before,.pc::before{content:"";position:absolute;inset:0;opacity:var(--on);pointer-events:none;transition:opacity .2s}
+.ch>*,.dt>*,.pc>*{position:relative}
+.ch:focus-visible,.dt:focus-visible,.pc:focus-visible,.rm:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+.vb{width:40px;padding:0}
+.st-tab .vg,.st-pill .vg,.st-soft .vg{gap:6px;flex-wrap:nowrap}
+.st-seg .vg{flex-wrap:nowrap}
+.dt{position:relative;box-sizing:border-box;height:46px;padding:0 14px;display:flex;align-items:center;gap:10px;border:0;margin:0;cursor:pointer;background:rgba(0,1,10,.45);color:var(--tx);font:inherit;text-align:left}
+.dt::before{background:var(--tint);box-shadow:inset 0 0 0 2px var(--c)}
+.dot{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.rm{position:absolute;width:22px;height:22px;border-radius:7px;background:#00041F;box-shadow:inset 0 0 0 1px #747BAD;display:flex;align-items:center;justify-content:center;border:0;padding:0;cursor:pointer}
+.pc{position:relative;box-sizing:border-box;flex:1;height:64px;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;border:0;margin:0;cursor:pointer;background:rgba(0,1,10,.45);box-shadow:inset 0 0 0 1px #434C89;border-radius:9px;color:var(--tx);font:inherit;text-align:left}
+.pc::before{border-radius:9px;background:rgba(0,212,255,.16);box-shadow:inset 0 0 0 1px #00D4FF}
+.st-seg .grp{gap:0;padding:3px;border:1px solid #434C89;border-radius:10px;background:rgba(0,1,10,.5);width:max-content;max-width:100%;box-sizing:border-box}
+.st-seg .ch{border-radius:7px}.st-seg .ch::before{border-radius:7px;background:rgba(0,212,255,.2);box-shadow:inset 0 0 0 1px #00D4FF}
+.st-seg .dt{border-radius:9px;box-shadow:inset 0 0 0 1px #434C89}.st-seg .dt::before{border-radius:9px}
+.st-tab .grp{gap:22px}.st-tab .ch{padding:0 2px}.st-tab .ch::before{inset:auto 0 0 0;height:2px;background:#00D4FF}
+.st-tab .vb{padding:0}
+.st-tab .dt{background:none;padding:0 6px}.st-tab .dt::before{inset:auto 0 0 0;height:3px;background:var(--c);box-shadow:none}
+.st-pill .grp{gap:8px}.st-pill .ch{border-radius:17px;box-shadow:inset 0 0 0 1px #434C89}
+.st-pill .ch::before{border-radius:17px;background:rgba(0,212,255,.2);box-shadow:inset 0 0 0 1px #00D4FF}
+.st-pill .dt{border-radius:23px;box-shadow:inset 0 0 0 1px #434C89;padding:0 18px}.st-pill .dt::before{border-radius:23px}
+.st-pill .dot{border-radius:50%}
+.st-soft .grp{gap:6px}
+.st-soft .ch,.st-soft .dt{background:rgba(34,38,69,.7);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.st-soft .ch::before{background:rgba(0,212,255,.26)}
+.st-soft .dt::before{box-shadow:none;background:linear-gradient(var(--c),var(--c)) left/4px 100% no-repeat,var(--tint)}
+
+.tile{position:relative;box-sizing:border-box;border:0;margin:0;padding:0;cursor:pointer;background:rgba(0,1,10,.45);color:#E6E9FF;font:inherit;text-align:left;border-radius:10px;box-shadow:inset 0 0 0 1px var(--e)}
+.tile:focus-visible,.hot:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+.tile::before{content:"";position:absolute;inset:0;border-radius:10px;background:rgba(0,212,255,.14);opacity:var(--on);pointer-events:none;transition:opacity .2s}
+.tile>*{pointer-events:none}
+.av{border-radius:50%;object-fit:cover;object-position:50% 28%;display:block}
+.aip{border-radius:50%;display:flex;align-items:center;justify-content:center;box-sizing:border-box;box-shadow:inset 0 0 0 1px #434C89;background:#0B1033;font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.08em;color:#747BAD}
+.tag{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:9px}
+.hot{position:absolute;border:0;padding:0;margin:0;cursor:pointer;background:none;border-radius:50%}
+.hull{object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+.line{transition:opacity .2s}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; position: relative; overflow: hidden; background: #00041F; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:radial-gradient(1200px 700px at 50% 30%,#0A1040 0%,#00041F 60%,#00010A 100%)"></div><div class="abs" style="left:70px;top:46px;font-size:34px">Rev 170 notes - crew seats in the lobby: four of you in one Orca</div><div class="abs" style="left:70px;top:130px;width:560px"><div class="lab" style="color:#E6E9FF">Asked</div><div style="margin-top:12px;font-size:16px;line-height:1.5;color:#C9CDEA">Shombith, 2026-12-08: "There are vessels in the game which support multi seats like the orca but in the UI we have no way to have 4 players play the orca we have to find up a way for this".</div><div style="margin-top:12px;font-size:16px;line-height:1.5;color:#C9CDEA">Read as: in the lobby (the configure window every card opens), let several people of a party sit in one multi-seat hull, each in a named seat, before the match starts.</div><div style="margin-top:12px;font-size:16px;line-height:1.5;color:#C9CDEA">Drawn on Depth Charge (Orcas only, 1 - 9 pilots, 2 - 3 teams). The same card works for every crew vessel: the Wrasse and Grouper, Goby and Pistol, Honeyguide and Ratel show two seats instead of four.</div><div style="margin-top:12px;font-size:16px;line-height:1.5;color:#C9CDEA">Each option: Kestrel (you), Marlo, Tern and Sable all in Orca 1; Orca 2 an AI crew; one hull open. The Orca's seats are Helm (Time), Sniper (Space), Fast gun (Mass) and Bomb (Charge), from OrcaCrew.</div></div><div class="abs" style="left:680px;top:130px;width:560px"><div class="lab" style="color:#E6E9FF">The four</div><div style="margin-top:12px;font-size:16px;line-height:1.5;color:#C9CDEA">A (recommended): the built lineup stays, one pedestal a hull, with its crew as four small faces; the picked hull's seats are four tiles on the card. Smallest change to what players have, and it reads at a glance who sits where.</div><div style="margin-top:12px;font-size:16px;line-height:1.5;color:#C9CDEA">B: the Orca drawn on the card with a face on each gun, and the seat list beside it. The most game-like; the hull picture must come from the hull's own render.</div><div style="margin-top:12px;font-size:16px;line-height:1.5;color:#C9CDEA">C: the lineup becomes one row a hull with every seat a face in it. Everyone in the match is visible at once; the rows grow with hull count (three at most here).</div><div style="margin-top:12px;font-size:16px;line-height:1.5;color:#C9CDEA">D: two hull cards side by side, 'join a crew'. Best for a party picking teams; a third hull peeks in from the right and scrolls.</div><div style="margin-top:12px;font-size:16px;line-height:1.5;color:#C9CDEA">Rules on every option: press an AI seat and you take it (the AI takes the seat you left); press a friend's seat and it asks them to swap; the host adds or removes AI hulls; Domain belongs to the hull, so a crew is always one team; Difficulty sets the hull's AI seats and hides when people fill every seat.</div></div><div class="abs" style="left:1290px;top:130px;width:560px"><div class="lab" style="color:#E6E9FF">Game-side work any option needs</div><div style="margin-top:12px;font-size:16px;line-height:1.5;color:#C9CDEA">1. A crew seat per party member in the lobby's synced state (hull slot + seat index) beside the domain and vessel it already syncs, written by the host, with the swap-request RPC.</div><div style="margin-top:12px;font-size:16px;line-height:1.5;color:#C9CDEA">2. Spawn one hull per crew, not one per human: the seat-0 person owns it; the others join as riders at match start (CrewStations' Ride, which today is offered only in freestyle and a running arena match: open it for a lobby-made crew in every mode).</div><div style="margin-top:12px;font-size:16px;line-height:1.5;color:#C9CDEA">3. MaxPlayersAllowed counts people, so 9 people can be three full Orcas; spawn points, the end-condition counts and RaceTrailCap count hulls.</div><div style="margin-top:12px;font-size:16px;line-height:1.5;color:#C9CDEA">4. Scoreboard and end screen: one row a hull, its crew's names under it. A rider who leaves gives the seat back to the AI; a rejoin puts them back in it.</div><div style="margin-top:12px;font-size:16px;line-height:1.5;color:#C9CDEA">5. Party invite flow: a friend who joins mid-lobby lands in an AI seat of the host's hull if one is free.</div><div style="margin-top:12px;font-size:16px;line-height:1.5;color:#C9CDEA">Not run in Unity. Awaiting a pick.</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

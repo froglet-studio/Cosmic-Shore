@@ -378,6 +378,15 @@ namespace CosmicShore.Gameplay
         public void SetChainRangeScale(float scale) => ChainRangeScale = Mathf.Max(0.01f, scale);
 
         /// <summary>
+        /// Spikes this projectile's chain volley sprays when it lands (<see cref="Gun.ChainVolleySize"/>);
+        /// its children carry one fewer. 0 = the legacy energy-derived count. Per-flight, cleared
+        /// by <see cref="Initialize"/>.
+        /// </summary>
+        public int ChainVolleySize { get; private set; }
+
+        public void SetChainVolleySize(int size) => ChainVolleySize = Mathf.Max(0, size);
+
+        /// <summary>
         /// How much of its reach each generation hands to the next: the children of this spike
         /// launch at <see cref="ChainRangeScale"/> × this. Below 1 the cascade visibly runs out
         /// of steam as it spreads, which is what makes a deep chain feel like a wave rather
@@ -638,6 +647,7 @@ namespace CosmicShore.Gameplay
             ChainGeneration = 0;
             ChainRangeScale = 1f;
             ChainRangeFalloff = 1f;
+            ChainVolleySize = 0;
             _embedded = false;
 
             // A chain spike carries its own gun. It is a pooled prefab, so it cannot be

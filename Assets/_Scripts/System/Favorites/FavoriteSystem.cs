@@ -46,6 +46,36 @@ namespace CosmicShore.Core
             return FavoriteGames.Contains(game);
         }
 
+        /// <summary>The favourites, in the order they were added. A copy.</summary>
+        public static List<GameModes> All()
+        {
+            if (!Initialized)
+                Init();
+            return new List<GameModes>(FavoriteGames);
+        }
+
+        /// <summary>
+        /// Replaces every favourite with <paramref name="games"/> (another device's list, RoamingPreferences) and raises
+        /// <see cref="OnFavoriteChanged"/> for each game that changed, so open cards repaint.
+        /// </summary>
+        public static void ReplaceAll(IEnumerable<GameModes> games)
+        {
+            if (!Initialized)
+                Init();
+
+            var next = new List<GameModes>();
+            foreach (var game in games)
+                if (!next.Contains(game)) next.Add(game);
+
+            var removed = FavoriteGames.FindAll(g => !next.Contains(g));
+            var added = next.FindAll(g => !FavoriteGames.Contains(g));
+            FavoriteGames = next;
+            DataAccessor.Save(GameFavoritesSaveFileName, FavoriteGames);
+
+            foreach (var game in removed) OnFavoriteChanged?.Invoke(game, false);
+            foreach (var game in added) OnFavoriteChanged?.Invoke(game, true);
+        }
+
         public static void ToggleFavorite(GameModes game)
         {
             if (!Initialized)

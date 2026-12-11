@@ -180,10 +180,12 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            // Use AI profile list for names when available; fall back to aiInitializeDatas templates.
+            // Use AI profile list for names when available; fall back to aiInitializeDatas templates. Seat i flies
+            // the pilot the configure panel showed on AI seat i's pedestal (SO_AIProfileList.ForSeat, the rule
+            // ConfigureSeatLineup draws with); it used to be a random draw, so the pilot shown never played.
             List<AIProfile> profiles = null;
             if (aiProfileList != null)
-                profiles = aiProfileList.PickRandom(aiCount);
+                profiles = aiProfileList.ForSeats(aiCount);
 
             // Maelstrom: the AI roster is dealt ONCE and replayed into every later round, so the
             // party races the same named, same-coloured opponents all tournament instead of a
@@ -307,6 +309,8 @@ namespace CosmicShore.Gameplay
                 // every handicap installed later (a gate race arming its racers) reads the same one.
                 var difficulty = gameData.RequestedAIDifficultyAt(i);
                 gameData.SetAIPilotDifficulty(aiPlayer.PlayerNetId, difficulty);
+                // Replicated too, so a guest's analytics can name the level it raced (ai_difficulty).
+                aiPlayer.NetAIDifficulty.Value = (int)AIDifficultyRules.Resolve(difficulty);
                 ConfigureAIPilot(aiVesselNO, difficulty);
             }
         }

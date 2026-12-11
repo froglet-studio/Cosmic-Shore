@@ -149,6 +149,9 @@ namespace CosmicShore.Data
                 case ScoringMetric.PrismsRemaining:
                 case ScoringMetric.PrismsStolen:
                 case ScoringMetric.VolumeRemaining:
+                // The books (VC + VD) pay making and destroying as one pair; the games scored on them are the
+                // build games, so the card reads Mass, as Treeline's does.
+                case ScoringMetric.VolumeBooks:
                     element = Element.Mass;
                     return true;
 
@@ -164,6 +167,7 @@ namespace CosmicShore.Data
                 // rocket, a debuff. The one family whose subject is a pilot rather than mass.
                 case ScoringMetric.Jousts:
                 case ScoringMetric.CombatPoints:
+                case ScoringMetric.PetalsTaken:
                     element = Element.Charge;
                     return true;
 

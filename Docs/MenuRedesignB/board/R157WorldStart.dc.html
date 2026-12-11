@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 157 WorldStart - The start: the Arks spread wide, each lane its own</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.abs{position:absolute}
+.row{display:flex;align-items:center}
+.col{display:flex;flex-direction:column}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#747BAD}
+.hd{font-family:'Chakra Petch',sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.big{font-family:'Chakra Petch',sans-serif;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+.sl{clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.kc{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;padding:0 6px;box-sizing:border-box;border:1px solid #434C89;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;color:#E6E9FF;flex:none}
+.btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 26px;white-space:nowrap;border:0;cursor:pointer;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:18px;letter-spacing:.12em;text-transform:uppercase}
+.commit{background:#A600FF;color:#FFFFFF}
+.def{background:rgba(0,4,31,.78);color:#E6E9FF;box-shadow:inset 0 0 0 1px #747BAD}
+.btn .kc{border-color:currentColor;color:inherit}
+.btn:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+.panel{background:rgba(0,4,31,.82)}
+.ark{position:absolute;object-fit:contain}
+.toast{position:absolute;left:460px;width:1000px;padding:14px 0 16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.t-event{background:linear-gradient(90deg,rgba(0,4,31,0),rgba(0,4,31,.88) 22%,rgba(0,4,31,.88) 78%,rgba(0,4,31,0))}
+.t-threat{background:linear-gradient(90deg,rgba(82,5,3,0),rgba(82,5,3,.88) 22%,rgba(82,5,3,.88) 78%,rgba(82,5,3,0))}
+.t-good{background:linear-gradient(90deg,rgba(0,4,31,0),rgba(0,4,31,.9) 22%,rgba(0,4,31,.9) 78%,rgba(0,4,31,0))}
+.turn{animation:turn 5s linear infinite}
+@keyframes turn{to{stroke-dashoffset:-240}}
+.gone{animation:gone 2.4s ease-in infinite;transform-box:fill-box;transform-origin:center}
+@keyframes gone{0%{opacity:.9;transform:scale(1)}35%{opacity:.9;transform:scale(1)}70%{opacity:0;transform:scale(1.35)}100%{opacity:0;transform:scale(1.35)}}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; position: relative; overflow: hidden; background: #00041F; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<span class="abs hd" style="left:40px;top:34px;font-size:20px;color:#B8C0F0">The start: each Ark on its own lane, far apart</span><span class="abs" style="left:40px;top:72px;width:1840px;font-size:18px;color:#B8C0F0">Leg 1 from above, to scale (cells 3000 across the membrane, 6500 apart). Here Ruby sails the badlands, you the thicket, Gold the kaiju water; the dots are each Ark's three hoops.</span><div class="abs" style="left:40px;top:130px;width:900px;height:640px;overflow:hidden;background:rgba(0,4,31,.6);box-shadow:inset 0 0 0 1px rgba(67,76,137,.6)"><svg class="abs" style="left:0;top:0" width="900" height="640" aria-hidden="true"><circle cx="255" cy="360" r="195" fill="rgba(230,233,255,.04)" stroke="rgba(230,233,255,.3)"></circle><circle cx="678" cy="360" r="195" fill="rgba(230,233,255,.04)" stroke="rgba(230,233,255,.3)"></circle><path d="M255,262 L361,272 L466,278 L572,272 L678,262" fill="none" stroke="#A600FF" stroke-width="3"></path><circle cx="361" cy="272" r="6" fill="#00041F" stroke="#A600FF" stroke-width="2"></circle><circle cx="466" cy="278" r="6" fill="#00041F" stroke="#A600FF" stroke-width="2"></circle><circle cx="572" cy="272" r="6" fill="#00041F" stroke="#A600FF" stroke-width="2"></circle><rect x="239" y="254" width="32" height="18" fill="#00041F" stroke="#A600FF" stroke-width="2"></rect><path d="M255,360 L361,337 L466,383 L572,337 L678,360" fill="none" stroke="#00D4FF" stroke-width="3"></path><circle cx="361" cy="337" r="6" fill="#00041F" stroke="#00D4FF" stroke-width="2"></circle><circle cx="466" cy="383" r="6" fill="#00041F" stroke="#00D4FF" stroke-width="2"></circle><circle cx="572" cy="337" r="6" fill="#00041F" stroke="#00D4FF" stroke-width="2"></circle><rect x="239" y="351" width="32" height="18" fill="#00041F" stroke="#00D4FF" stroke-width="2"></rect><path d="M255,458 L361,458 L466,458 L572,458 L678,458" fill="none" stroke="#FFAE00" stroke-width="3"></path><circle cx="361" cy="458" r="6" fill="#00041F" stroke="#FFAE00" stroke-width="2"></circle><circle cx="466" cy="458" r="6" fill="#00041F" stroke="#FFAE00" stroke-width="2"></circle><circle cx="572" cy="458" r="6" fill="#00041F" stroke="#FFAE00" stroke-width="2"></circle><rect x="239" y="448" width="32" height="18" fill="#00041F" stroke="#FFAE00" stroke-width="2"></rect></svg><span class="abs" style="left:0;top:0;width:900px;height:110px;background:linear-gradient(rgba(0,4,31,.95),rgba(0,4,31,.6))"></span><span class="abs hd" style="left:20px;top:16px;font-size:15px">Today</span><span class="abs" style="left:20px;top:44px;width:860px;font-size:14px;color:#B8C0F0;line-height:1.45">Lanes 1500 apart. The badlands and the thicket bend their hoops toward the next lane, so a rival's hoops can sit right beside yours.</span><span class="abs" style="left:195px;width:120px;text-align:center;top:561px;font-size:14px;color:#B8C0F0">Tollmoor</span><span class="abs" style="left:618px;width:120px;text-align:center;top:561px;font-size:14px;color:#B8C0F0">Gullfold</span><span class="abs" style="left:600px;top:606px;width:280px;text-align:right;font-size:15px;color:#E6E9FF">Closest two Arks come: 900</span></div><div class="abs" style="left:980px;top:130px;width:900px;height:640px;overflow:hidden;background:rgba(0,4,31,.6);box-shadow:inset 0 0 0 1px rgba(67,76,137,.6)"><svg class="abs" style="left:0;top:0" width="900" height="640" aria-hidden="true"><circle cx="255" cy="360" r="195" fill="rgba(230,233,255,.04)" stroke="rgba(230,233,255,.3)"></circle><circle cx="678" cy="360" r="195" fill="rgba(230,233,255,.04)" stroke="rgba(230,233,255,.3)"></circle><path d="M255,191 L361,182 L466,175 L572,182 L678,191" fill="none" stroke="#A600FF" stroke-width="3"></path><circle cx="361" cy="182" r="6" fill="#00041F" stroke="#A600FF" stroke-width="2"></circle><circle cx="466" cy="175" r="6" fill="#00041F" stroke="#A600FF" stroke-width="2"></circle><circle cx="572" cy="182" r="6" fill="#00041F" stroke="#A600FF" stroke-width="2"></circle><rect x="239" y="182" width="32" height="18" fill="#00041F" stroke="#A600FF" stroke-width="2"></rect><path d="M255,360 L361,380 L466,340 L572,380 L678,360" fill="none" stroke="#00D4FF" stroke-width="3"></path><circle cx="361" cy="380" r="6" fill="#00041F" stroke="#00D4FF" stroke-width="2"></circle><circle cx="466" cy="340" r="6" fill="#00041F" stroke="#00D4FF" stroke-width="2"></circle><circle cx="572" cy="380" r="6" fill="#00041F" stroke="#00D4FF" stroke-width="2"></circle><rect x="239" y="351" width="32" height="18" fill="#00041F" stroke="#00D4FF" stroke-width="2"></rect><path d="M255,529 L361,529 L466,529 L572,529 L678,529" fill="none" stroke="#FFAE00" stroke-width="3"></path><circle cx="361" cy="529" r="6" fill="#00041F" stroke="#FFAE00" stroke-width="2"></circle><circle cx="466" cy="529" r="6" fill="#00041F" stroke="#FFAE00" stroke-width="2"></circle><circle cx="572" cy="529" r="6" fill="#00041F" stroke="#FFAE00" stroke-width="2"></circle><rect x="239" y="520" width="32" height="18" fill="#00041F" stroke="#FFAE00" stroke-width="2"></rect></svg><span class="abs" style="left:0;top:0;width:900px;height:110px;background:linear-gradient(rgba(0,4,31,.95),rgba(0,4,31,.6))"></span><span class="abs hd" style="left:20px;top:16px;font-size:15px">Proposed</span><span class="abs" style="left:20px;top:44px;width:860px;font-size:14px;color:#B8C0F0;line-height:1.45">Lanes 2600 apart, still inside both cells. Bends swing AWAY from the other lanes, so no rival's hoop is ever in your way.</span><span class="abs" style="left:195px;width:120px;text-align:center;top:561px;font-size:14px;color:#B8C0F0">Tollmoor</span><span class="abs" style="left:618px;width:120px;text-align:center;top:561px;font-size:14px;color:#B8C0F0">Gullfold</span><span class="abs" style="left:600px;top:606px;width:280px;text-align:right;font-size:15px;color:#E6E9FF">Closest two Arks come: 2300</span></div><div class="abs col" style="left:40px;top:800px;width:1840px;gap:12px;font-size:18px;color:#B8C0F0;line-height:1.5"><span><span style="color:#E6E9FF">At the line</span> the three Arks stand side by side across Tollmoor, all three in view, each facing down its own lane (the Start board).</span><span><span style="color:#E6E9FF">Lanes are kept</span> for the whole race: the routes swap every leg, the lanes never do, so the Arks only come together in Gullfold and Gullbone.</span><span><span style="color:#E6E9FF">Tuning:</span> VoyageToyDefinitionSO raceLaneSpread 1500 to 2600; each bend turned to the outside of its lane.</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

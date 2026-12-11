@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-01-navigate-is-no-longer-greyed-out-when-th-80d69e",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-01T17:19:38+00:00",
+  "area": "Toy Box configure window (ToyConfigureModal Navigate)",
+  "summary": "Navigate is no longer greyed out when the selected row has no live world anchor: it now closes the window and returns the player to freestyle (still flies to a spawned creature when there is one). Garrett asked for it to save players the clicks back into flight.",
+  "branch": "cece/peaceful-galileo-455kdq",
+  "commit": "33e67613b"
+}

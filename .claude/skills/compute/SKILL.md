@@ -107,6 +107,9 @@ set to `promoted` (unblocking whatever waits `after` it).
   quote them with any number you report.
 - **No new dependency without saying so.** Python 3 is required; numpy, torch, Node.js and .NET are optional and
   unlock jobs; tell the person what each one unlocks before they install it.
+- **Every automated run's analytics are tagged `ai-test`** (Yash, 2026-12-02): a Unity run Compute starts carries
+  `-csAiTest`, and the game stamps `session_class = "ai-test"` on its Froglet Analytics events (README section 21, the
+  table of runners and what is still untagged). A new runner that starts the game passes `-csAiTest` too.
 - **Tooling is Shombith's area** (Docs/TEAM.md): a change to `Tools/Compute` or these skills carries
   `Affects: Shombith's tooling`.
 - **After changing `Tools/Compute`:** `python3 Tools/Compute/compute.py self-test` (about 10 s; `--quick` skips the

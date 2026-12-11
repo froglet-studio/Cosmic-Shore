@@ -1,0 +1,60 @@
+{
+ "metrics": {
+  "species": "lantern_cap",
+  "size": 20,
+  "channels": 12,
+  "hidden": 48,
+  "iters": 300,
+  "params": 3516,
+  "best_iou": 0.325,
+  "grown_iou": 0.226,
+  "stability_iou": 0.441,
+  "stability_drift": 0.007331,
+  "regen_iou": 0.364,
+  "wall_secs": 343
+ },
+ "history": [
+  {
+   "it": 0,
+   "loss": 0.02647,
+   "iou": 0.003,
+   "secs": 1
+  },
+  {
+   "it": 50,
+   "loss": 0.02248,
+   "iou": 0.152,
+   "secs": 57
+  },
+  {
+   "it": 100,
+   "loss": 0.01886,
+   "iou": 0.233,
+   "secs": 109
+  },
+  {
+   "it": 150,
+   "loss": 0.01721,
+   "iou": 0.325,
+   "secs": 166
+  },
+  {
+   "it": 200,
+   "loss": 0.01774,
+   "iou": 0.206,
+   "secs": 224
+  },
+  {
+   "it": 250,
+   "loss": 0.0143,
+   "iou": 0.297,
+   "secs": 283
+  },
+  {
+   "it": 299,
+   "loss": 0.01768,
+   "iou": 0.241,
+   "secs": 340
+  }
+ ]
+}

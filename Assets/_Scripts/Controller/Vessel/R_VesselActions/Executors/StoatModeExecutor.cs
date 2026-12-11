@@ -8,7 +8,7 @@ namespace CosmicShore.Gameplay
     /// (<see cref="StoatSlingExecutor"/>, <c>R_VesselActions/STOAT_DIPOLE.md</c> §1b).
     ///
     /// <para><b>Removed 2026-11-02</b> (Yash: "I only want to keep the second one"): Mass mode (the field dipole, its predicted
-    /// path, the thick trail and Armoured Wake) and Gate mode (the warp gate), and the B switch that stepped between the three.
+    /// path, the thick trail and the old Mass 5, Armoured Wake (retired 2026-12-10)) and Gate mode (the warp gate), and the B switch that stepped between the three.
     /// What they were and how to bring them back: <c>Docs/Studios/STOAT_FIELD_TRAJECTORY_PARKED.md</c>.</para>
     ///
     /// <para>Kept as the one place the Stoat's executors, its HUD and the flight recorder ask which mode the triggers fly, so

@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-08-a-deliberate-leave-can-now-keep-the-matc-d8e72b",
+  "to": "Yash",
+  "by": "Shombith",
+  "date": "2026-12-08T21:47:59+00:00",
+  "area": "Rejoin (section 103) and the party leave path",
+  "summary": "A deliberate Leave can now keep the match on file: LeavePartyAndReturnToMenuAsync(offerRejoin) remembers it instead of forgetting it (pause-menu Leave mid-match, the Maelstrom scoreboard and hub Leave). A Maelstrom game end re-remembers the tournament on guests instead of forgetting. Approval: a rejoin with no seat is now let in as an ordinary joiner when the host's Maelstrom is in its hub (MaelstromController.TakesBackReturningPilot), and MaelstromCatchUp sends that joiner the standings. Why: Shombith 2026-12-08, 'if someone accidentally leaves they should still have the option to rejoin the game'.",
+  "branch": "claude/project-thread-vwawkq",
+  "commit": "6a1f7b1dc"
+}

@@ -145,11 +145,34 @@ FAUNA = [
     ("Wearer Builders", ["Cell Configs/Swarm Cell/Swarm Wearer Builder Fauna Config Data.asset"]),
     # the pollinator (Docs/ECOSYSTEM.md 66): released without a hive a bee pollinates wherever it is; a hive raises its own
     ("Bee", [f"Lifeforms/Bee Fauna {e}.asset" for e in ELEMENTS]),
+    # the first GROWN creature (Tools/Build/fauna_kit/unity_port.py ray; Docs/Studios/FAUNA_LAB.md round 7)
+    ("Ray", [f"Lifeforms/Ray Fauna {e}.asset" for e in ELEMENTS]),
+    ("Plume", [f"Lifeforms/Plume Fauna {e}.asset" for e in ELEMENTS]),
+    ("Lantern", [f"Lifeforms/Lantern Fauna {e}.asset" for e in ELEMENTS]),
+    ("Ammon", [f"Lifeforms/Ammon Fauna {e}.asset" for e in ELEMENTS]),
+    ("Nettle", [f"Lifeforms/Nettle Fauna {e}.asset" for e in ELEMENTS]),
+    # the untested-lifeforms batch (2026-12-09): twelve lab creatures taken to Unity with their own four forms
+    ("Rootvole", [f"Lifeforms/Rootvole Fauna {e}.asset" for e in ELEMENTS]),
+    ("Glasscud", [f"Lifeforms/Glasscud Fauna {e}.asset" for e in ELEMENTS]),
+    ("Plowsnout", [f"Lifeforms/Plowsnout Fauna {e}.asset" for e in ELEMENTS]),
+    ("Wisp", [f"Lifeforms/Wisp Fauna {e}.asset" for e in ELEMENTS]),
+    ("Whale", [f"Lifeforms/Whale Fauna {e}.asset" for e in ELEMENTS]),
+    ("Spore", [f"Lifeforms/Spore Fauna {e}.asset" for e in ELEMENTS]),
+    ("Weaver", [f"Lifeforms/Weaver Fauna {e}.asset" for e in ELEMENTS]),
+    ("Salp", [f"Lifeforms/Salp Fauna {e}.asset" for e in ELEMENTS]),
+    ("Beetle", [f"Lifeforms/Beetle Fauna {e}.asset" for e in ELEMENTS]),
+    ("Heron", [f"Lifeforms/Heron Fauna {e}.asset" for e in ELEMENTS]),
+    ("Copepod", [f"Lifeforms/Copepod Fauna {e}.asset" for e in ELEMENTS]),
+    ("Tern", [f"Lifeforms/Tern Fauna {e}.asset" for e in ELEMENTS]),
 ]
 
 FLORA = [
     *[(n, lifeform_set(n)) for n in
       ("Arbor", "Coral", "Frond", "Lantern", "Reed", "Rosette", "Spire", "Tendril")],
+    # the alpine twelve (Tools/Build/author_alpine_flora_assets.py, 2026-12-09): untested, also in the Untested Lifeforms cell
+    *[(n, lifeform_set(n)) for n in
+      ("MossCampion", "Saxifrage", "Llareta", "Haircap", "StarMoss", "PixieCup", "MapLichen", "BeardLichen",
+       "ReindeerLichen", "RockJasmine", "RockTripe", "GlacierMouse")],
     # the Swarm cell grows no Mass forest since the element law armoured Mass (Docs/ECOSYSTEM.md 65.7: its whale band
     # grazes Time), so the cell's row is its Space and Time forks; the canonical Borromean row still offers Mass
     ("Swarm Borromean", [
@@ -261,6 +284,43 @@ DESCRIPTIONS = {
     "Bee Hive": "A comb of hexagonal cells and the bees it raises. The bees pollinate plants of every colour, which "
                 "then grow faster, and sting opposing creatures near the hive, carrying their mass home: the comb is "
                 "built from it, in the colours they brought. They eat no plants.",
+    "Ray": "A glider grown from woven wire: two great vanes that beat in a slow wave, two lobes curled round its "
+           "crystal, a long whip with a sting. It grazes mass as it passes. Ride it with a Jewel Wasp: it eats "
+           "whatever comes within its lobes.",
+    "Plume": "A feather star grown from woven wire: ten feathered arms round a cup, every one ending in a sting. It "
+             "eats on every side through its plumes and whips all ten arms at a vessel. Each element is its own "
+             "body.",
+    "Lantern": "A lit comb jelly: eight rows of beating combs round a woven body, two long stinging lines behind. "
+               "The smoothest swimmer here and quick to turn; it lunges. Each element is its own body.",
+    "Ammon": "Twin coiled shells either side of its heart, like a ram's horns, with six stinging feelers between. "
+             "It swims in jets: a kick, then a glide it turns in. Each element is its own body.",
+    "Nettle": "A woven bell that swims in pulses, eight stinging tendrils hanging from its rim and four frilled arms "
+              "beneath. It eats on every side and whips a vessel anywhere inside its tendrils. Each element is its "
+              "own body.",
+    "Rootvole": "A burrower grown from woven wire: a three-vane auger bores ahead of its crystal and three spade lobes dig behind. It shoves forward in bores and whips its feelers. Untested: each element is its own body.",
+    "Glasscud": "A herd grazer whose body is four flared glass bands with light between them. Slow and steady, it eats a wide swath as it rolls through. Untested: each element is its own body.",
+    "Plowsnout": "A pack grazer with a two-share plough for a snout and a harrow of tines behind. Quick and low, it shoves a lane open and whips the harrow. Untested: each element is its own body.",
+    "Wisp": "A drifting veil: three gauze ribbons spiral round its crystal like a scarf in the wind, each ending in a fringe. Untested: each element is its own body.",
+    "Whale": "A vast slow filter feeder whose whole front is a mouth, with a long taper and a fluke. It lunges through a swarm. Untested: each element is its own body.",
+    "Spore": "A sluggish cloud of fuzzy puffballs round its crystal, trailing wisps of spore. It barely moves. Untested: each element is its own body.",
+    "Weaver": "A slow hunter whose body is its web: a wheel of spokes with rings of thread spread across its path. Untested: each element is its own body.",
+    "Salp": "A wheel of clear jet-pulsing barrels linked round one short hub. It swims in pulses. Untested: each element is its own body.",
+    "Beetle": "An armoured grazer shut inside two great clamshell plates. Slow to start, slow to turn, hard to stop. Untested: each element is its own body.",
+    "Heron": "A wading hunter with a spear bill straight ahead and three tall stilt spars thrown wide. It waits, then stabs. Untested: each element is its own body.",
+    "Copepod": "A teardrop drifter held between two enormous sideways feelers; it hangs still, then jumps. Untested: each element is its own body.",
+    "Tern": "A long-reach grazer that is all wing and fine lattice: four long swept wings and a forked tail. Untested: each element is its own body.",
+    "MossCampion": "An untested alpine plant: A tight hemispherical dome dotted with flowers: many short tips fanned wide, a small whorl at every node and a flower crown on each tip. Each element is its own plant.",
+    "Saxifrage": "An untested alpine plant: A mound of small rosettes: five short stalks fanned out, each opening a cupped rosette of seven leaves at every node. Each element is its own plant.",
+    "Llareta": "An untested alpine plant: A lumpy noise-displaced dome mat: dense low forking with stubby jittered prisms and no whorls, wandering in every direction. Each element is its own plant.",
+    "Haircap": "An untested alpine plant: A field of thin stalks with capsules: nine hair-fine upright stalks, a sparse pair of scales every second node and a capsule on top. Each element is its own plant.",
+    "StarMoss": "An untested alpine plant: Stalks topped with six-armed stars: six bare upright stalks, each ending in one flat six-leaf star. Each element is its own plant.",
+    "PixieCup": "An untested alpine plant: Goblet stalks: four upright stalks, each flaring into a cup of nine leaves pitched steeply up. Each element is its own plant.",
+    "MapLichen": "An untested alpine plant: A thin crust spreading over a boulder: tips run out sideways, fork often and lay broad flat plates, so the plant is a sheet rather than a mound. Each element is its own plant.",
+    "BeardLichen": "An untested alpine plant: Hanging strands from a twig: one short twig that forks into long thin strands, every one drooping away from the growth axis. Each element is its own plant.",
+    "ReindeerLichen": "An untested alpine plant: A recursive branching cushion: five stems that fork and fork again at narrow angles, tapering every generation. Each element is its own plant.",
+    "RockJasmine": "An untested alpine plant: A phyllotaxis dome of florets: nine short shoots fanned into a dome, a small whorl at every node turned by a near golden twist and a floret crown on every shoot. Each element is its own plant.",
+    "RockTripe": "An untested alpine plant: A wavy leathery disc on a stub: a stub of three segments carrying one wide disc of seven broad jittered blades held almost flat. Each element is its own plant.",
+    "GlacierMouse": "An untested alpine plant: A free-rolling moss ball: fourteen tips thrown out on every side of its axis, wandering and wearing small whorls, so the plant is a fuzzy puff. Each element is its own plant.",
     "Bee": "A pollinator. It eats no plants: it makes the plants it visits, of every colour, grow faster. Released "
            "on its own it pollinates wherever it is; predators hunt it.",
     "Gyroid Topiary": "A clipped gyroid specimen for garden beds: 30-prism tiles with smaller leaves in "

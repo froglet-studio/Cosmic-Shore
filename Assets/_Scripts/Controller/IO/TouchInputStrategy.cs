@@ -866,10 +866,14 @@ namespace CosmicShore.Gameplay
             flightTouches.Clear();
             claimedTouchCount = 0;
             hasAimTouch = false;
+            // The phone's own exit gestures (a swipe in from the top or bottom edge, the shade over the
+            // app) never fly: with no touches the frame reads as a lift and everything is let go.
+            if (!SystemEdgeGuard.BeginFrame()) return;
             var touches = Touch.activeTouches;
             for (int i = 0; i < touches.Count; i++)
             {
                 var start = touches[i].startScreenPosition;
+                if (SystemEdgeGuard.Owns(start, touches[i].startTime)) continue;
                 if (!FlightTouchClaims.Claims(start))
                 {
                     flightTouches.Add(touches[i]);

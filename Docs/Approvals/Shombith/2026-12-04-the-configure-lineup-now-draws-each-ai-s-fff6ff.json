@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-04-the-configure-lineup-now-draws-each-ai-s-fff6ff",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-04T22:24:38+00:00",
+  "area": "the arcade configure screen and its seat lineup",
+  "summary": "The configure lineup now draws each AI seat's team, level and pilot from the same values the launch writes (ArcadeSeatTerms), and the launch writes the AI seats through one call that logs an error if the shown roster differs.",
+  "why": "Yash: an AI shown on Gold, untouched, flew Jade; other AIs' pedestals named the picked AI's level; the pedestal portrait was not the pilot seated.",
+  "branch": "claude/configure-shown-defaults-play",
+  "lane": "arcade-screen",
+  "commit": "3f1213832",
+  "paths": [
+    "Assets/_Scripts/UI/Elements/Configure/ConfigureSeatLineup.cs",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.GameDataSync.cs",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.SeatLineup.cs",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.cs",
+    "Assets/_Scripts/UI/Modals/ArcadeSeatTerms.cs"
+  ]
+}

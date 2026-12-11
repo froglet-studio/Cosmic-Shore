@@ -1,0 +1,51 @@
+{
+  "id": "2026-12-04-risky-merge-pr-2586-fix-vessels-the-squi-e7eb71",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-04T01:39:57+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2586 (fix(vessels): the Squirrel takes its materials by name; the engine-flare gate from #2528) went in without waiting for you.",
+  "why": "merged past a review rule (no approving review): no approving review; vessel kit numbers (abilities, stats, element maps, hull prefabs): Assets/_Prefabs/Spacevessels/Squirrel.prefab",
+  "branch": "cece/dazzling-babbage-mg6erg",
+  "pr": 2586,
+  "commit": "2b53a082f",
+  "paths": [
+    ".claude/skills/asset-surgery/references/TRAPS.md",
+    "Assets/_Models/Vessel",
+    "Assets/_Prefabs/Spacevessels/Squirrel.prefab",
+    "Assets/_SO_Assets/Color",
+    "Docs/Approvals/Shombith/2026-12-02-new-generator-tools-build-author-engine-fec9d6.json",
+    "Docs/Approvals/Yash/2026-12-02-the-squirrel-s-materials-now-come-by-nam-12704f.json",
+    "Docs/UNITY_VERIFICATION_CHECKLIST.md",
+    "Docs/VesselModels/COLOR.md",
+    "Docs/VesselModels/colour_trace.json",
+    "Models/SquirrelVessel_CosmicShoresTest1.fbx.meta",
+    "Palettes/AchromatopsiaColorSetSO.asset",
+    "Palettes/BlueRingedOctopusColorSetSO.asset",
+    "Palettes/ContrastColorSetSO.asset",
+    "Palettes/DartFrogColorSetSO.asset",
+    "Palettes/DeuteranopiaColorSetSO.asset",
+    "Palettes/DuskColorSetSO.asset",
+    "Palettes/LowVisionColorSetSO.asset",
+    "Palettes/NacreColorSetSO.asset",
+    "Palettes/NeonNoirColorSetSO.asset",
+    "Palettes/NocturneColorSetSO.asset",
+    "Palettes/PhoticColorSetSO.asset",
+    "Palettes/ProtanopiaColorSetSO.asset",
+    "Palettes/TritanopiaColorSetSO.asset",
+    "Palettes/UkiyoEColorSetSO.asset",
+    "Tools/Build/author_engine_flare_assets.py"
+  ],
+  "risky": [
+    {
+      "key": "ruleset-bypass",
+      "name": "merged past a review rule (no approving review)",
+      "detail": "no approving review"
+    },
+    {
+      "key": "vessel-kit",
+      "name": "vessel kit numbers (abilities, stats, element maps, hull prefabs)",
+      "detail": "Assets/_Prefabs/Spacevessels/Squirrel.prefab"
+    }
+  ]
+}

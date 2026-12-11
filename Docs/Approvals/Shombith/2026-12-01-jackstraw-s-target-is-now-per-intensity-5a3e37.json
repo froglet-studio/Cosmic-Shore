@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-01-jackstraw-s-target-is-now-per-intensity-5a3e37",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-01T15:49:10+00:00",
+  "area": "Jackstraw's strike target and hunter",
+  "summary": "Jackstraw's target is now per intensity, 3 / 9 / 12 / 15 (I1 keeps your 3), with a row in the End Game Conditions window; the hunter runs out after each pass.",
+  "why": "From I2 the standard element ladder starts every hull at Charge 5, and the lab has the Magnet trading a strike every 2-3 s, so 3 would be a match of seconds. Two pure-pursuit hunters also locked into a chase (Riposte's first duelist did the same). Unplayed; JACKSTRAW.md, Fun pass.",
+  "branch": "claude/thresher-games-c273fc",
+  "commit": "33e67613b",
+  "paths": [
+    "Assets/_Scripts/Controller/Arcade/Jackstraw",
+    "Assets/_Scripts/Editor/EndConditionOverridesWindow.cs",
+    "Assets/_Scripts/ScriptableObjects/EndConditionOverridesSO.cs",
+    "Tools/Build/author_jackstraw_assets.py"
+  ],
+  "loop": {
+    "vessels": [
+      "Thresher"
+    ],
+    "elements": [
+      "Charge"
+    ],
+    "step": "2"
+  }
+}

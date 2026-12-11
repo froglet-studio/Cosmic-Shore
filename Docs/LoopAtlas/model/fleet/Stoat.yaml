@@ -4,49 +4,59 @@ label: Stoat
 verbs:
   Time:
     ability: Timed Slingshot
-    does: While you orbit, your clock warps and you fly faster. Let go about a quarter-turn after the catch, when the dotted
-      circle turns lime, for the full slingshot kick; any other moment gives only a fraction.
-    trigger: Passive - release timing while orbiting
-    scales: More Time speeds up the orbit's warp and strengthens the slingshot kick.
+    does: 'While your black hole is up your clock warps and you fly faster: a little from the press, fully while it swings
+      you, and the swing''s speed stays with you for a few seconds afterwards. Level 5, Chain (2026-12-04): a swing caught
+      while the last one''s speed is still fading keeps that speed, never more than one swing gives.'
+    trigger: Passive - while a swing hole is up
+    scales: More Time makes the warp stronger.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md
     arch: hold_release
     t: [2, 12]
   Charge:
-    ability: Ripple
-    does: Whenever one of your hole pairs collapses, it throws a space-time ripple that strips a petal of every element
-      from each rival it sweeps over and kills creatures. It never touches prisms, you or teammates.
-    trigger: Passive - when your pair collapses
-    scales: More Charge makes the ripple reach further.
-    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md
-    arch: passive
-    t: [2, 15]
+    ability: Neck Bite
+    does: 'A ring marks the creature or rival nearest the middle of the screen; the left trigger lunges at it at 1,400 u/s
+      and bites. A creature dies by predation and drops its heart; a rival sheds one petal of every element and is never
+      killed, moved or slowed. 1.2 s between bites; a press with no prey costs nothing. Level 5, Big Game: the ring marks
+      giants instead (a swarm, a body-plan population, the worm), and a bite takes an eighth of their members. Replaces
+      the Ripple (Yash, 2026-12-10; the name is Garrett''s rework rw-stoat-xjdn21).'
+    trigger: Left trigger - lunge at the ringed prey
+    scales: 'More Charge reaches further: 300 u at rest to 600 u at level 10.'
+    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_LATCH.md
+    arch: tap
+    t: [1, 5]
   Mass:
-    ability: Heavy Launch
-    does: Your launch out of an orbit hits harder. Let go or flick your steering thumb to fly out of the orbit, aimed where
-      you flick or steer, and the kick carries more momentum.
-    trigger: Passive - on every launch
-    scales: More Mass makes the launch kick harder.
-    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md
+    ability: Heavy Hole
+    does: 'Mass is the weight of your black hole: it pulls prisms harder and from further out, and swallows more of them.
+      Every 10 rival or neutral prisms your holes swallow is one Mass petal; your own trail pays nothing. A hole that
+      swallowed 3 or more leaves a stone when it dies: one shielded prism of your colour where the hole was. Level 5,
+      Neutron Star: the stone is super-shielded. It never pulls a vessel and never changes your swing (2026-12-10).'
+    trigger: Passive - while your hole is up, and when it dies
+    scales: 'More Mass makes the hole pull prisms harder (x1 to x3 at level 10) and the stone bigger (x1.5 to x6.5 a trail
+      prism).'
+    source: Docs/Stoat/MASS_PLAN.md; Docs/Stoat/MASS_L5_PLAN.md
     arch: passive
     t: [2, 15]
   Space:
     ability: Catch Orbit
-    does: 'Lay a black hole and its white hole ahead, the black hole on the side you pressed. Fly past it on that side and
-      it catches you into an orbit: squeeze for a tighter circle, let go or flick to launch where you aim.'
-    trigger: Press, hold to orbit, release or flick to launch
-    scales: More Space widens the orbit your hole pair catches you into.
-    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md
+    does: 'The left stick alone flies. Hold the right stick where you want the hole (let go and the reticle returns to rest)
+      and place a black hole there with the right trigger: fly past it and it swings you round toward it, then lets you go
+      on that heading with the swing''s speed. Place a second hole on the other side while the first is up and a pass
+      between them slingshots you straight forward (2026-12-10, replacing a hole per trigger).'
+    trigger: Right stick aims, right trigger places; hold to pick the angle, release mid-swing to leave at once
+    scales: More Space starts the swing from further out and lets the reticle reach further.
+    source: Docs/Stoat/CONTROLS_PLAN.md; Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md
     arch: hold_release
     t: [2, 12]
   Omni:
-    ability: Fulmen
-    does: Fires a branching thunderbolt from your cell's centre that sets prisms along it burning; any omni crystal a branch
-      reaches sends off a smaller bolt of its own.
-    trigger: Pick up an omni crystal
+    ability: Lookout
+    does: 'Taking an omni crystal stands a super-shielded prism of your colour where it was, and the view pulls back for up
+      to 5 seconds while your autopilot flies. Move the reticle over any prey the Neck Bite may take and press the left
+      trigger: the view ends and the Neck Bite lunges at it however far it is. Replaces Fulmen (Yash, 2026-12-10).'
+    trigger: Pick up an omni crystal, then aim and press the left trigger within 5 s
     scales: ''
-    source: Assets/_Scripts/Controller/Environment/Fulmen/README.md
+    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_OMNI_HUNT.md
     arch: omni
-    t: [10, 60]
+    t: [5, 60]
 board:
   Time: b b b
   Charge: b b .
@@ -61,18 +71,141 @@ games:
   Space: [Fulmen]
 excused: [Mass]
 lean: destroyer
-leanWhy: Its Mass verb touches no mass; its Mass game is excused.
+leanWhy: Its Neck Bite strips rivals and kills creatures; since 2026-12-10 its holes also eat prisms and leave shielded
+  stones, but its Mass game is still excused.
 combos:
 - name: The slingshot
   t: [5, 15]
-  is: Lay it, catch it, time it, and the collapse hits everyone near.
+  is: Lay the pair, warp between it, leave fast, and the collapse hits everyone near.
   chain:
-  - [Space, Lay a hole pair ahead]
+  - - Space
+    - Press both triggers and warp between the pair
   - - Time
-    - Orbit, and let go when the circle turns lime
-  - [Mass, The launch kicks harder]
+    - The swing warps your clock and its speed stays with you
+  - - Mass
+    - The heavy hole swallows prisms on the way
   - - Charge
-    - 'The pair collapses: a ripple strips rivals'
+    - 'The hole collapses: a ripple strips rivals'
   drivers: [joy, mastery, rival]
   feel: Being flung.
+  gene:
+    genome: Time
+    cue: [gate_next, verb_ready]
+    dials:
+    - - holeLead
+      - distance ahead the hole pair is laid
+      - 30
+      - 200
+      - u
+    - - releaseAngle
+      - turn after the catch at which the AI lets go
+      - 60
+      - 120
+      - deg
+    - - squeeze
+      - how tight the orbit is squeezed
+      - 0
+      - 1
+      - fraction
+    done: A swing's throw threads the next gate.
+    sight: NEEDLE
+- in: x
+  name: The swim
+  t: [4, 20]
+  src: Proposed 2026-12-05 from the swimming strokes (56c474a4b) and Both pull shipping by default (768418174), STOAT.md
+    section 1
+  is: Stroke left, right, left, right through a crowd of rivals, so every hole you leave behind collapses on someone.
+  chain:
+  - - Space
+    - Turn round one hole, then press the other trigger mid-swing
+  - - Time
+    - Each stroke keeps the warp going (Chain carries the speed)
+  - - Charge
+    - 'Every old hole collapses behind you: a ripple per stroke'
+  drivers: [joy, mastery, rival]
+  feel: Swimming through space-time with both hands.
+  gene:
+    genome: Space
+    cue: [rival_near, verb_ready]
+    dials:
+    - - strokeAngle
+      - turn into a swing at which the AI strokes
+      - 30
+      - 150
+      - deg
+    - - weave
+      - how far the strokes lean toward rivals rather than the line
+      - 0
+      - 1
+      - fraction
+    done: Three strokes in a row, and at least one ripple strips a rival.
+    sight: BANDIT
+- in: x
+  name: Ripple trap
+  t: [6, 20]
+  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes)'
+  is: Lay the pair across a rival's path and let it collapse as they cross.
+  chain:
+  - - Space
+    - Lay a hole pair across a rival's path
+  - - ''
+    - Let it collapse as they cross
+  - - Charge
+    - The ripple strips a petal of every element
+  drivers: [rival, mastery]
+  feel: A trap only you can see coming.
+  gene:
+    genome: Charge
+    cue: [rival_on_line, verb_ready]
+    dials:
+    - - trapLead
+      - seconds ahead of the rival the pair is laid
+      - 0.5
+      - 4
+      - s
+    done: A ripple strips a rival's petals.
+    sight: BANDIT
+- in: x
+  name: Fulmen
+  t: [10, 30]
+  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes)'
+  is: 'Orbit near the omni crystals, launch through one: the bolt branches at the rest.'
+  chain:
+  - [Space, Orbit near omni crystals]
+  - [Mass, Heavy launch through one]
+  - - Omni
+    - The bolt burns prisms and branches at other omni crystals
+  drivers: [break, find]
+  feel: Lightning that finds its own way.
+  gene:
+    genome: Space
+    cue: [omni_near, rival_mass_ahead]
+    dials:
+    - - chainCount
+      - omni crystals in reach before one is taken
+      - 1
+      - 5
+      - count
+    - - squeeze
+      - how tight the orbit is squeezed
+      - 0
+      - 1
+      - fraction
+    done: The bolt branches at least once and burns rival prisms.
+    sight: OPAL
 doc: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md
+reworks:
+- id: rw-stoat-xjdn21
+  title: Change the name to reflect the new ability direction
+  stage: building
+  why: This ability should reflect the real life stoat's attack
+  by: Garrett
+  at: '2026-12-09'
+  changes:
+    Charge:
+      ability: Neck Bite
+  ref: bd11agte1tl00mxjdn21
+  build:
+    s: queued
+    by: Garrett
+    at: '2026-12-09'

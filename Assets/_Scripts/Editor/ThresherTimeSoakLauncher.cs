@@ -43,6 +43,7 @@ namespace CosmicShore.Editor
             PlayerPrefs.SetInt(OfflineKey, 1);
             PlayerPrefs.Save();
             EditorSceneManager.OpenScene("Assets/_Scenes/Bootstrap.unity", OpenSceneMode.Single);
+            CosmicShore.Core.AiTestSession.MarkNextPlayAsAiTest("thresher-time-soak");   // analytics tagged ai-test
             EditorApplication.isPlaying = true;
         }
 

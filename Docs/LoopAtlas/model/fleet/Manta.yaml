@@ -7,7 +7,7 @@ verbs:
     does: Hard, flat turns on the turn pair, one side per direction. Your trail is a plain trail; Time makes the Manta faster,
       cruising and soaring.
     trigger: Hold, one side per direction
-    scales: More Time raises your cruise speed and your soaring speed.
+    scales: More Time raises your cruise and soaring speed and makes the shared bomb fuse run longer.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/MANTA_STING_KABLOOM.md
     arch: hold
     t: [2, 12]
@@ -16,7 +16,7 @@ verbs:
     does: Graze a rival vessel or creature to plant a bomb without them knowing; each costs the energy your skimming gathers.
       Every bomb shares one fuse and a new plant resets it, so they all go off together, and none can be scraped off.
     trigger: Passive - skim to arm, graze to plant
-    scales: 'More Charge makes the shared fuse run longer when a plant resets it: 20 s at rest, 30 s at Charge 10.'
+    scales: More Charge makes every bomb bloom bigger, so one sting catches more of a pack.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/MANTA_STING_KABLOOM.md
     arch: passive
     t: [2, 15]
@@ -94,6 +94,22 @@ combos:
     repsOf: bombs planted before the cash-out
     feel: One more bomb is a bigger bloom, and one more chance to brush a prism and lose them all.
     src: Assets/_Scripts/Controller/Vessel/R_VesselActions/MANTA_STING_KABLOOM.md section 0
+  gene:
+    genome: Charge
+    cue: [rival_near, bank_full]
+    dials:
+    - - plantsBeforeBloom
+      - bombs planted before the AI spends an omni crystal
+      - 1
+      - 8
+      - count
+    - - grazeGap
+      - how close a graze is flown
+      - 1
+      - 15
+      - u
+    done: A Kabloom takes petals from at least one rival.
+    sight: BANDIT
 - name: The bait
   t: [10, 40]
   is: Leave a decoy and let greed do the work.
@@ -105,4 +121,73 @@ combos:
     - A rival takes the decoy into danger prisms
   drivers: [rival, joy]
   feel: A trap someone chose to walk into.
+  gene:
+    genome: Mass
+    cue: [crystal_near, rival_ahead]
+    dials:
+    - - baitRange
+      - a crystal is taken as bait when a rival is within this of it
+      - 20
+      - 300
+      - u
+    - - yawAway
+      - seconds of hard yaw away after the pickup
+      - 0.3
+      - 3
+      - s
+    done: A rival takes the decoy and its danger prisms.
+- in: x
+  name: Soar the line
+  t: [6, 20]
+  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes)'
+  is: A hard flat yaw at the gate, a skim to arm, then soar the straight.
+  chain:
+  - - Time
+    - Hard flat yaw at the gate
+  - - Space
+    - Skim the gate's mass to arm
+  - [Time, Soar the straight]
+  drivers: [joy, mastery]
+  feel: Turning on a coin.
+  gene:
+    genome: Time
+    cue: [gate_next, mass_ahead]
+    dials:
+    - - yawCommit
+      - heading error that commits a hard yaw
+      - 10
+      - 90
+      - deg
+    - - skimDetour
+      - distance flown off the line to skim
+      - 0
+      - 60
+      - u
+    done: A gate is threaded with a skim inside two seconds.
+    sight: NEEDLE
+- in: x
+  name: Chain blow
+  t: [10, 30]
+  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes)'
+  is: Skimmed rival mass turns explosive; one blast takes the field with it.
+  chain:
+  - - Space
+    - 'Skim rival mass: it turns explosive'
+  - - Charge
+    - Graze a creature or rival there and let the fuse go
+  - - ''
+    - The blasts take the explosive mass with them
+  drivers: [break, mastery]
+  feel: One match, a whole field.
+  gene:
+    genome: Space
+    cue: [rival_mass_ahead, dense_mass]
+    dials:
+    - - skimPass
+      - prisms skimmed before the fuse is let go
+      - 3
+      - 60
+      - count
+    done: A chain of explosive prisms breaks more prisms than were skimmed.
+    sight: MANGER
 doc: Assets/_Scripts/Controller/Vessel/R_VesselActions/MANTA_STING_KABLOOM.md

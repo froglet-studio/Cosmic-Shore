@@ -48,6 +48,51 @@ public static class Runner
             }
             return 0;
         }
+        if (args.Length > 0 && args[0] == "--ruins")
+        {
+            // Each rung's ruins over <count> seeds: standing prisms, hidden ones, legs with a ruin, the kinds that
+            // stand, wheels, and how many standing prisms lie within 30 u of a leg's straight CHORD (the AI's race line
+            // aims at the mouth's centre; RedlineRuins.ChordClearance keeps that line clear since 2026-12-09).
+            int count = args.Length > 1 ? int.Parse(args[1]) : 60;
+            var crystals = new List<Vector3>();
+            var parts = new List<SpearlineRuinPart>();
+            var wheels = new List<SpearlineRuinWheel>();
+            var hidden = new List<bool>();
+            for (int rung = 1; rung <= 4; rung++)
+            {
+                int total = 0, hiddenTotal = 0, legsTotal = 0, wheelsLaid = 0, wheelsHidden = 0, onChord = 0, min = int.MaxValue, max = 0;
+                var kinds = new SortedSet<int>();
+                for (int seed = 1; seed <= count; seed++)
+                {
+                    var c = Circuit(rung, seed);
+                    RedlineTimeCrystals.Place(c, rung, crystals);
+                    RedlineRuins.Lay(c, rung, crystals, parts, wheels, hidden);
+                    var legs = new HashSet<int>();
+                    int standing = 0;
+                    for (int i = 0; i < parts.Count; i++)
+                    {
+                        if (hidden[i]) { hiddenTotal++; continue; }
+                        standing++;
+                        legs.Add(parts[i].Leg);
+                        kinds.Add(SpearlineRuins.KindOf(parts[i].Leg, c[0].Position));
+                        bool turns = wheels.Any(w => i >= w.First && i < w.First + w.Count);
+                        if (turns) continue;
+                        Vector3 a = c[parts[i].Leg].Position, b = c[parts[i].Leg + 1].Position, ab = b - a;
+                        float t = Mathf.Clamp01(Vector3.Dot(parts[i].Position - a, ab) / ab.sqrMagnitude);
+                        if ((parts[i].Position - (a + ab * t)).magnitude < 30f) onChord++;
+                    }
+                    foreach (var w in wheels) { if (hidden[w.First]) wheelsHidden++; else wheelsLaid++; }
+                    total += standing; legsTotal += legs.Count;
+                    min = Math.Min(min, standing); max = Math.Max(max, standing);
+                }
+                Console.WriteLine($"I{rung} ruins over {count} seeds (lane {RedlineRuins.LaneRadius(rung):F0} u): standing mean " +
+                                  $"{total / (float)count:F0} (min {min}, max {max}), hidden mean {hiddenTotal / (float)count:F1}, " +
+                                  $"legs with a ruin mean {legsTotal / (float)count:F2}, kinds [{string.Join(",", kinds)}], " +
+                                  $"wheels laid {wheelsLaid}, wheels left out {wheelsHidden}, " +
+                                  $"standing prisms within 30 u of a chord mean {onChord / (float)count:F1}");
+            }
+            return 0;
+        }
         if (args.Length > 0 && args[0] == "--sweep")
         {
             float full = RedlineCourse.FullBoostRadius;

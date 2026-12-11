@@ -28,13 +28,16 @@ namespace CosmicShore.UI
         [SerializeField] private CanvasGroup kickGroup;
 
         [Header("Seat")]
-        [Tooltip("\"You / Host\", \"You\", \"Host\" or \"Pilot\" (Label role).")]
+        [Tooltip("Your role or theirs, from the words below (Label role).")]
         [SerializeField] private KitText roleText;
-        [Tooltip("The octagon behind the avatar. The party panel pushes the seated pilot's domain colour " +
-                 "(SO_ColorSet) every tick; Surface Dark while that domain is not known yet.")]
-        [SerializeField] private Image domainRing;
-        [Tooltip("The chrome theme, for the ring's unknown-domain colour.")]
-        [SerializeField] private UIThemeSO theme;
+        [Tooltip("The role line on your own seat while you host (Rev 172 A: \"You · Host\").")]
+        [SerializeField] private string youHostText = "You · Host";
+        [Tooltip("The role line on your own seat while someone else hosts.")]
+        [SerializeField] private string youText = "You";
+        [Tooltip("The role line on another pilot's seat while they host.")]
+        [SerializeField] private string hostText = "Host";
+        [Tooltip("The role line on another member's seat (Rev 172 A: \"In your party\").")]
+        [SerializeField] private string memberText = "In your party";
 
         // The seated pilot's domain colour, for the profile popup's ring.
         private Color? _domain;
@@ -58,13 +61,10 @@ namespace CosmicShore.UI
 
         public void RequestJoin() { }
 
-        // The ring replaces the legacy slot's generated halo, so none is built.
-        protected override void EnsureDomainGlow() { }
-
         public override void SetDomainGlow(Color? domainColour)
         {
-            if (domainRing)
-                domainRing.color = domainColour ?? UITheme.Resolve(theme, UIColorToken.SurfaceDark);
+            // The seat's avatar border (round cut, domain ring, waves, halo; Frogma Rev 127 D) is the base slot's.
+            base.SetDomainGlow(domainColour);
             if (_domain == domainColour) return;
             _domain = domainColour;
             ProfileChanged?.Invoke();
@@ -75,7 +75,7 @@ namespace CosmicShore.UI
             // Called after every seat assignment: the seat's pilot may have changed.
             ProfileChanged?.Invoke();
             if (!roleText) return;
-            roleText.SetText(isLocal ? (isHost ? "You / Host" : "You") : (isHost ? "Host" : "Pilot"));
+            roleText.SetText(isLocal ? (isHost ? youHostText : youText) : (isHost ? hostText : memberText));
             roleText.SetColorToken(isLocal ? UIColorToken.TextLight : UIColorToken.NeutralLightest);
         }
 

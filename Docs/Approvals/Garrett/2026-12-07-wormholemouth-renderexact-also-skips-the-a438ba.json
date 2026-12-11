@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-07-wormholemouth-renderexact-also-skips-the-a438ba",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-07T19:45:48+00:00",
+  "area": "the Tiger Moth wormhole's exact view",
+  "summary": "WormholeMouth.RenderExact also skips the render on a frame where Unity could not unproject a frustum corner (new WormholeGeometry.CornersUnproject, the engine's own test at clip depth 0.95); the earlier far-corner check tested a different tilt and let the error through. The picture is unchanged",
+  "why": "bug ledger E-fcf50f15ac, seen three more times on 2026-12-05 behind the first fix",
+  "branch": "claude/blissful-maxwell-a7f85e",
+  "commit": "278eda7ec",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/Wormhole/WormholeGeometry.cs",
+    "Assets/_Scripts/Controller/Environment/Wormhole/WormholeMouth.cs"
+  ]
+}

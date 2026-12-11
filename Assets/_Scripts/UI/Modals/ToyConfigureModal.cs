@@ -21,8 +21,11 @@ namespace CosmicShore.UI
     /// <para><b>The window IS the toybox.</b> Toys have no world body (2026-11-01): every toy is
     /// chosen here, and the window calls the toy's OWN <see cref="ToyShellOption.Apply"/>, so
     /// "change your domain" is literally the toy's own call - one implementation, never a second
-    /// authority. Navigate is lit only for a row with a live place in the world
-    /// (<see cref="ToyShellOption.WorldAnchor"/>: a creature the Spawn Matrix released).</para>
+    /// authority. Navigate is always lit: with a row that has a live place in the world
+    /// (<see cref="ToyShellOption.WorldAnchor"/>: a creature the Spawn Matrix released) it flies the
+    /// player there, and otherwise it hands them straight back to freestyle, so a player who used a
+    /// toy is one press from flying in the result instead of closing two windows and re-entering
+    /// (Garrett, 2026-12-01). It used to go grey once toys lost their world bodies.</para>
     ///
     /// <para><b>A row SELECTS; Switch COMMITS — except where the toy says otherwise.</b> A cell
     /// swap suctions the world away and grows another behind a veil, so firing one from a stray
@@ -86,7 +89,8 @@ namespace CosmicShore.UI
 
         [Header("Controls")]
         [SerializeField, Tooltip("Takes the player to what the selected row made (a released " +
-                 "creature). Disabled while no selected row has a live place in the world.")]
+                 "creature); with nothing made, returns the player to freestyle. Always lit while " +
+                 "the scene's freestyle toggle is wired.")]
         Button navigateButton;
 
         [SerializeField, Tooltip("Commits the SELECTED variant without flying anywhere - the " +
@@ -139,6 +143,12 @@ namespace CosmicShore.UI
         [SerializeField, Min(1f), Tooltip("Seconds to wait for the freestyle transition to " +
                  "finish before giving up on a variant that only means something in flight.")]
         float freestyleHandoffTimeout = 8f;
+
+        [Header("Motion")]
+        [SerializeField, Tooltip("Navigate's dive: the live preview grows to fill the window before the " +
+                 "player is handed to the world (Docs/MENU_REDESIGN_B.md section 235). Optional - " +
+                 "unwired, Navigate goes straight through.")]
+        KitDive dive;
 
         // The DI-registered shared asset, not a reach into MenuCrystalClickHandler's private
         // serialized copy - one reader, one registration, per the project's DI pattern.
@@ -269,6 +279,9 @@ namespace CosmicShore.UI
             // left armed would fire a previous card's callback on whatever the player pressed next.
             _watchedOption = null;
             _onWatchedApplied = null;
+
+            // The window hides by alpha, so a dive that played on the last Navigate is put back here.
+            if (dive) dive.Restore();
 
             Redraw();
             if (restoreRemembered) RestoreRememberedVariant();
@@ -622,9 +635,30 @@ namespace CosmicShore.UI
             }
 
             AutoSelectLoneRow();
+            PreviewWhileUnpicked();
             UpdateSwitchButton();
             UpdateDescription();
             DrawLabels();
+        }
+
+        /// <summary>
+        /// A layer opened with nothing picked still shows a model: the row you are on (the hull you are flying), else the
+        /// first row that can build one. The window used to open black with "Pick a variation." under it, which read as a
+        /// broken preview on the phone (Shombith, 2026-11-25). This only fills the picture; nothing is selected, so Switch
+        /// stays dark until the player picks.
+        /// </summary>
+        void PreviewWhileUnpicked()
+        {
+            if (!preview || _selected >= 0 || preview.IsWatching || preview.IsShowingVariant) return;
+
+            int pick = -1;
+            for (int i = 0; i < _rows.Count; i++)
+            {
+                if (_rows[i]?.BuildPreview == null) continue;
+                if (_rows[i].IsCurrent) { pick = i; break; }
+                if (pick < 0) pick = i;
+            }
+            if (pick >= 0) preview.ShowVariant(_rows[pick].BuildPreview);
         }
 
         /// <summary>
@@ -1042,31 +1076,20 @@ namespace CosmicShore.UI
         // ── Navigate ─────────────────────────────────────────────────────────
 
         /// <summary>
-        /// Navigate is lit only while the SELECTED row has a live place in the world - a toy has no
-        /// world body to fly to, so with nothing made there is nowhere to go.
+        /// Navigate is lit whenever it can enter freestyle. With a selected row that has a live
+        /// place in the world it flies there; with none it is the way back to flying, which is
+        /// where a player who just changed their domain, hull or world wants to be. It used to go
+        /// grey without a destination, which since toys lost their world bodies was nearly always.
         /// </summary>
         void UpdateNavigateButton()
         {
             if (!navigateButton) return;
-            var surface = LiveSurface;
-            navigateButton.interactable = surface != null && surface.ShellAvailable
-                                          && ResolveDestination().HasValue;
+            navigateButton.interactable = crystalClickHandler != null;
         }
 
         void Navigate()
         {
             CSDebug.LogVerbose(CSLogChannel.ToyBox, "[ToyBox] Navigate pressed.");
-
-            // Resolved BEFORE the window closes: closing deselects the row.
-            var found = ResolveDestination();
-            if (!found.HasValue)
-            {
-                CSDebug.LogVerbose(CSLogChannel.ToyBox,
-                    "[ToyBox] Navigate: the selected row has no live place in the world - nothing to fly to.");
-                UpdateNavigateButton();
-                return;
-            }
-            var destination = found.Value;
 
             if (!crystalClickHandler)
             {
@@ -1076,12 +1099,33 @@ namespace CosmicShore.UI
                 return;
             }
 
+            // Resolved BEFORE the window closes: closing deselects the row. Null is the ordinary
+            // case (a domain, hull or world toy made nothing to fly to): Navigate then just puts
+            // the player back at the stick wherever they are.
+            NavigateDestination? destination = ResolveDestination();
+
+            if (dive && dive.isActiveAndEnabled)
+            {
+                if (dive.IsDiving) return;
+                dive.Play(() => EnterAt(destination));
+                return;
+            }
+            EnterAt(destination);
+        }
+
+        /// <summary>
+        /// Navigate's second half, after the dive: close the window and hand the player the stick,
+        /// placed in front of <paramref name="destination"/> when there is one, left where the
+        /// vessel already is when there is not.
+        /// </summary>
+        void EnterAt(NavigateDestination? destination)
+        {
             // Already flying (the player opened the Toy Box mid-freestyle): there is no blend to
             // ride and no coast to allow for, so this is a straight teleport to the stand-off.
             if (crystalClickHandler.IsInFreestyle)
             {
                 OnCloseModal();
-                PlaceVesselAt(destination, 0f);
+                if (destination.HasValue) PlaceVesselAt(destination.Value, 0f);
                 return;
             }
 
@@ -1095,13 +1139,18 @@ namespace CosmicShore.UI
             {
                 CSDebug.LogWarning("[ToyConfigureModal] The freestyle toggle declined (already " +
                                    "transitioning, or no local vessel yet) - the player was not " +
-                                   $"moved to '{destination.Label}'.");
+                                   "returned to freestyle" +
+                                   (destination.HasValue ? $" or moved to '{destination.Value.Label}'." : "."));
                 return;
             }
 
+            // No destination: the toggle above is the whole of it - the blend flies the camera
+            // down onto the vessel where it already is.
+            if (!destination.HasValue) return;
+
             // Placed inside the SAME frame the blend started, and before the camera's LateUpdate,
             // so the very first blend frame already aims at the target.
-            PlaceVesselAt(destination, crystalClickHandler.TransitionDuration);
+            PlaceVesselAt(destination.Value, crystalClickHandler.TransitionDuration);
         }
 
         /// <summary>Where Navigate takes the player, and how big that place is.</summary>

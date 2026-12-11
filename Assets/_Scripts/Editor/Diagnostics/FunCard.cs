@@ -7,6 +7,7 @@ using System.Text.RegularExpressions;
 using CosmicShore.Editor.Froglet;
 using CosmicShore.Gameplay;
 using CosmicShore.ScriptableObjects;
+using CosmicShore.Utility;
 using CosmicShore.Utility.PerformanceBenchmark;
 using UnityEditor;
 using UnityEngine;
@@ -301,6 +302,7 @@ namespace CosmicShore.Editor
             if (fun != "yes" && weakest != "") Pair(sb, "weakest", weakest).Append(',');
             if (!string.IsNullOrWhiteSpace(note)) Pair(sb, "note", note.Trim()).Append(',');
             Pair(sb, "flight", flightFile).Append(',');
+            if (TestPurposeRun.Current.Length > 0) Pair(sb, "testPurpose", TestPurposeRun.Current).Append(',');
             sb.Append("\"finished\":").Append(finished ? "true" : "false").Append(',');
             sb.Append("\"raceSeconds\":").Append(raceSeconds.ToString("0.##", CultureInfo.InvariantCulture)).Append(',');
             Pair(sb, "by", Environment.UserName).Append(',');

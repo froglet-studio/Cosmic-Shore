@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-03-cell-refuses-to-build-a-retiring-root-sw-292c58",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-03T19:31:08+00:00",
+  "area": "Ecology: Cell retire paths",
+  "summary": "Cell refuses to build a retiring root (swap, satellite strike, scene-exit drain) while Play mode, the app or the cell's scene is ending (WorldIsClosing). The conveyor-only guards (d391dc761d, 60a65a11e7) did not hold: Cell0_RetiringWorld was left behind again on 2026-12-03 after a Menu_Main session (E-c703a8f80b, six machines). The unload already takes the world; Cell.OnDestroy retires the books.",
+  "branch": "claude/bug-ledger-top-fixes-1204",
+  "commit": "cd3464876"
+}

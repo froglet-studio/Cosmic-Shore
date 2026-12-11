@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 164 - notes: what was asked, what changed, the style guide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.abs{position:absolute}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#747BAD}
+.cap{font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+.sl{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.oct{clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%)}
+.kc{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;padding:0 6px;box-sizing:border-box;border:1px solid #434C89;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;color:#E6E9FF}
+.btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 26px;white-space:nowrap;border:0;cursor:pointer;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:18px;letter-spacing:.14em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn.sm{height:34px;padding:0 14px;font-size:13px}
+.commit{background:#A600FF;color:#FFFFFF}
+.def{background:rgba(0,4,31,.78);color:#E6E9FF;box-shadow:inset 0 0 0 1px #747BAD}
+.btn .kc{border-color:currentColor;color:inherit;height:20px;min-width:22px;font-size:12px}
+.pick{background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.btn:focus-visible,.pick:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+.panel{background:rgba(0,4,31,.95)}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plate{box-sizing:border-box;height:34px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.face{object-fit:cover;object-position:50% 28%}
+.rise{animation:rise .32s cubic-bezier(.22,1,.36,1)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.mv{transition:left .3s cubic-bezier(.22,1,.36,1),top .3s cubic-bezier(.22,1,.36,1)}
+
+.grp{display:flex;flex-wrap:wrap}
+.ch{position:relative;box-sizing:border-box;height:34px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx);background:none;border:0;margin:0;cursor:pointer;transition:color .2s}
+.ch::before,.dt::before,.pc::before{content:"";position:absolute;inset:0;opacity:var(--on);pointer-events:none;transition:opacity .2s}
+.ch>*,.dt>*,.pc>*{position:relative}
+.ch:focus-visible,.dt:focus-visible,.pc:focus-visible,.rm:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+.vb{width:40px;padding:0}
+.st-tab .vg,.st-pill .vg,.st-soft .vg{gap:6px;flex-wrap:nowrap}
+.st-seg .vg{flex-wrap:nowrap}
+.dt{position:relative;box-sizing:border-box;height:46px;padding:0 14px;display:flex;align-items:center;gap:10px;border:0;margin:0;cursor:pointer;background:rgba(0,1,10,.45);color:var(--tx);font:inherit;text-align:left}
+.dt::before{background:var(--tint);box-shadow:inset 0 0 0 2px var(--c)}
+.dot{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.rm{position:absolute;width:22px;height:22px;border-radius:7px;background:#00041F;box-shadow:inset 0 0 0 1px #747BAD;display:flex;align-items:center;justify-content:center;border:0;padding:0;cursor:pointer}
+.pc{position:relative;box-sizing:border-box;flex:1;height:64px;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;border:0;margin:0;cursor:pointer;background:rgba(0,1,10,.45);box-shadow:inset 0 0 0 1px #434C89;border-radius:9px;color:var(--tx);font:inherit;text-align:left}
+.pc::before{border-radius:9px;background:rgba(0,212,255,.16);box-shadow:inset 0 0 0 1px #00D4FF}
+.st-seg .grp{gap:0;padding:3px;border:1px solid #434C89;border-radius:10px;background:rgba(0,1,10,.5);width:max-content;max-width:100%;box-sizing:border-box}
+.st-seg .ch{border-radius:7px}.st-seg .ch::before{border-radius:7px;background:rgba(0,212,255,.2);box-shadow:inset 0 0 0 1px #00D4FF}
+.st-seg .dt{border-radius:9px;box-shadow:inset 0 0 0 1px #434C89}.st-seg .dt::before{border-radius:9px}
+.st-tab .grp{gap:22px}.st-tab .ch{padding:0 2px}.st-tab .ch::before{inset:auto 0 0 0;height:2px;background:#00D4FF}
+.st-tab .vb{padding:0}
+.st-tab .dt{background:none;padding:0 6px}.st-tab .dt::before{inset:auto 0 0 0;height:3px;background:var(--c);box-shadow:none}
+.st-pill .grp{gap:8px}.st-pill .ch{border-radius:17px;box-shadow:inset 0 0 0 1px #434C89}
+.st-pill .ch::before{border-radius:17px;background:rgba(0,212,255,.2);box-shadow:inset 0 0 0 1px #00D4FF}
+.st-pill .dt{border-radius:23px;box-shadow:inset 0 0 0 1px #434C89;padding:0 18px}.st-pill .dt::before{border-radius:23px}
+.st-pill .dot{border-radius:50%}
+.st-soft .grp{gap:6px}
+.st-soft .ch,.st-soft .dt{background:rgba(34,38,69,.7);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.st-soft .ch::before{background:rgba(0,212,255,.26)}
+.st-soft .dt::before{box-shadow:none;background:linear-gradient(var(--c),var(--c)) left/4px 100% no-repeat,var(--tint)}
+</style>
+</helmet>
+<div style="width: 1920px; height: 900px; position: relative; overflow: hidden; background: #00041F; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<div class="abs" style="left:0;top:0;width:1920px;height:900px;background:radial-gradient(1200px 700px at 50% 30%,#0A1040 0%,#00041F 60%,#00010A 100%)"></div><div class="abs" style="left:70px;top:50px;font-size:36px">Rev 164 notes - F kept, its choices drawn softer, six ways</div><div class="abs" style="left:70px;top:140px;width:560px"><div class="lab" style="color:#E6E9FF">Asked</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">Shombith, 2026-12-02, on Rev 163: "I like F but not the pilots part and the remove button thats weird and why is there no gold tab? I still dont know its too hard edges the buttons its too weird." and "Create 6 more".</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">Read as: keep F (team set-ups, the lineup, the seat's card); drop the row that picks an AI's pilot; drop the Remove button; show Gold; soften the choice buttons.</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">Gold was missing by mistake: Skim Race allows three domains and 12 pilots. Every arcade board now has Jade, Ruby and Gold.</div></div><div class="abs" style="left:680px;top:140px;width:560px"><div class="lab" style="color:#E6E9FF">What changed on every board</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">No pilot picker: the match deals the AI's pilot, as the game does today.</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">No Remove button: a small x sits on each AI's seat.</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">The seat card is Vessel (arena), Difficulty and Domain, nothing else.</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">The six differ only in how a choice is drawn: A segmented, B underline, C pills, D soft chips, E team cards with dots, F a split bar for the domain.</div></div><div class="abs" style="left:1290px;top:140px;width:560px"><div class="lab" style="color:#E6E9FF">Against the style guide</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">The style guide says nothing is rounded (the corner sliver everywhere). A, C and E round their corners, so picking one changes that rule for choice controls. B, D and F keep it.</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">START and Back stay the kit's buttons on every board.</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">Awaiting a pick.</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

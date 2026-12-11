@@ -222,10 +222,11 @@ namespace CosmicShore.Gameplay
         /// The settle is guarded by the stamp time it was scheduled FOR rather than cancelled on
         /// re-stamp, which matters twice:
         ///
-        /// * <b>Cost.</b> <c>PrismTimerManager.CancelScheduledActions</c> is a linear scan of the
-        ///   shared action list, so cancelling per stamp makes one blast over N super-shielded
-        ///   prisms O(N²) — and a blast over a super-shielded structure is precisely the case
-        ///   that stamps N prisms in one frame. The guard is O(1).
+        /// * <b>Cost.</b> Cancelling per stamp was O(N²) over one blast when
+        ///   <c>PrismTimerManager.CancelScheduledActions</c> scanned a shared list (it is O(1) since
+        ///   the 2026-12-01 heap), and a blast over a super-shielded structure is precisely the case
+        ///   that stamps N prisms in one frame. The guard stays: it is O(1) and it is what keeps a
+        ///   recycled prism safe (next point).
         /// * <b>Pool reuse.</b> A pooled prism's GameObject is deactivated, not destroyed, so the
         ///   scheduler's <c>Owner == null</c> sweep never drops the entry: a stale settle from a
         ///   previous life would fire on the RECYCLED prism and reset a culling envelope that now
@@ -240,18 +241,25 @@ namespace CosmicShore.Gameplay
             var timers = PrismTimerManager.EnsureInstance();
             if (timers == null) return;
 
-            timers.ScheduleAction(prism, duration, () =>
-            {
-                // Not the current stamp any more: a later hit re-stamped, or the prism was
-                // recycled. Either way this callback owns nothing and must not touch bounds.
-                if (prism == null || prism.LastSuperShieldJiggleTime != stampTime) return;
+            // The allocation-free overload: one cached static callback, the stamp time as its
+            // argument (a blast stamps N prisms in one frame - one closure each was N allocations).
+            timers.ScheduleAction(prism, duration, s_settle, stampTime);
+        }
 
-                PrismRenderService.ClearJiggleStamp(in prism.RenderHandle);
-                PrismMeshRendererStamps.ClearJiggleStamp(prism.StampRenderer); // §4.11 twin
-                var mesh = prism.EffectiveRenderMesh();
-                if (mesh != null)
-                    PrismRenderService.ResetBoundsToMesh(in prism.RenderHandle, mesh);
-            });
+        static readonly System.Action<UnityEngine.Object, float> s_settle = Settle;
+
+        static void Settle(UnityEngine.Object owner, float stampTime)
+        {
+            // Not the current stamp any more: a later hit re-stamped, or the prism was
+            // recycled. Either way this callback owns nothing and must not touch bounds.
+            var prism = owner as Prism;
+            if (prism == null || prism.LastSuperShieldJiggleTime != stampTime) return;
+
+            PrismRenderService.ClearJiggleStamp(in prism.RenderHandle);
+            PrismMeshRendererStamps.ClearJiggleStamp(prism.StampRenderer); // §4.11 twin
+            var mesh = prism.EffectiveRenderMesh();
+            if (mesh != null)
+                PrismRenderService.ResetBoundsToMesh(in prism.RenderHandle, mesh);
         }
     }
 }

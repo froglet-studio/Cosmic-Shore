@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-02-sparrow-prefab-and-squirrel-prefab-vesse-fc67d4",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-02T16:37:01+00:00",
+  "area": "Sparrow and Squirrel prefabs (your occupied lanes)",
+  "summary": "Sparrow.prefab and Squirrel.prefab: VesselCustomization._domainReplacesMaterials now names GreenAccentVesselMaterial, so the domain paint resolves by material identity instead of slot 0. No visual change (slot 0 already was their Domain slot by polygon order); the same line fixed Goby/Honeyguide/Orca/Wrasse/Serpent, which wore the team colour over the whole body. COLOR.md 3.1.",
+  "branch": "cece/affectionate-ritchie-sekkmk",
+  "commit": "9df939b50"
+}

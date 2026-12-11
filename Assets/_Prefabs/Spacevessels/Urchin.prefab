@@ -1713,6 +1713,10 @@ MonoBehaviour:
     UseFloor: 1
     Floor: 0.3
   ammoIndex: 0
+  triggerThrottle: 1
+  railRollRate: 120
+  railRelatchBlend: 0.35
+  growProfile: 1
 --- !u!114 &874579555101021522
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1727,10 +1731,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _onPrismSpawnedEventChannel: {fileID: 11400000, guid: 765004a68c88ffb439febbdf47d892db, type: 2}
   skimmer: {fileID: 874579554510349383}
-  BaseScale: {x: 10, y: 2.5, z: 4}
+  BaseScale: {x: 3, y: 3, z: 6}
   prismType: 0
-  initialWavelength: 10
-  minWavelength: 7
+  initialWavelength: 8
+  minWavelength: 8
   defaultWaitTime: 0.5
   minBlockScale: 1
   maxBlockScale: 1
@@ -1738,14 +1742,14 @@ MonoBehaviour:
   shielded: 0
   trailVolume:
     Enabled: 0
-    Value: 2.1
+    Value: 2.5
     Min: 1
     Max: 2.5
     element: 0
     UseFloor: 0
     Floor: 0
   offset: 0
-  Gap: 6
+  Gap: 0
   MinimumGap: 1
   TargetScale: {x: 0, y: 0, z: 0}
   spawnerEnabled: 1
@@ -1968,15 +1972,18 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   _executors: {fileID: 7770000000000000004}
   _inputEventShipActions:
-  - InputEvent: 1
-    ShipActions:
-    - {fileID: 11400000, guid: c5624ab5aecf001b384ccc35a949f367, type: 2}
-  - InputEvent: 2
-    ShipActions:
-    - {fileID: 11400000, guid: 2f10470308d7f1914ce0e1ab176b4627, type: 2}
-  - InputEvent: 7
+  - InputEvent: 6
     ShipActions:
     - {fileID: 11400000, guid: de66d37522393ebecdb29c677fb937e4, type: 2}
+  - InputEvent: 7
+    ShipActions:
+    - {fileID: 11400000, guid: 2f10470308d7f1914ce0e1ab176b4627, type: 2}
+  - InputEvent: 14
+    ShipActions:
+    - {fileID: 11400000, guid: c5624ab5aecf001b384ccc35a949f367, type: 2}
+  - InputEvent: 8
+    ShipActions:
+    - {fileID: 11400000, guid: 0586c89e129a63a7b099f418679a8bb3, type: 2}
   _resourceEventClassActions: []
   _onButtonPressed: {fileID: 11400000, guid: e284840cd85013046af88075baea6be9, type: 2}
   _onButtonReleased: {fileID: 11400000, guid: 0323078ac5f77e345a4f10b93669d97e, type: 2}
@@ -2012,6 +2019,8 @@ MonoBehaviour:
   _domainMaterialSlot: 1
   _domainReplacesMaterials:
   - {fileID: 2100000, guid: 539a8c65974bf0b48aae77d83884c13b, type: 2}
+  _engineMaterials:
+  - {fileID: 2100000, guid: 0c127fffc48780b4d93a10811a37ae8a, type: 2}
 --- !u!114 &4248184753307651523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2798,6 +2807,7 @@ MonoBehaviour:
   - {fileID: 7770000000000000007}
   - {fileID: 7770000000000000010}
   - {fileID: 7770000000000000052}
+  - {fileID: 7770000000000000060}
 --- !u!1 &7770000000000000005
 GameObject:
   m_ObjectHideFlags: 0
@@ -2808,6 +2818,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7770000000000000006}
   - component: {fileID: 7770000000000000007}
+  - component: {fileID: 7770000000000000060}
   m_Layer: 0
   m_Name: SpikeActionExecutor
   m_TagString: Untagged
@@ -2861,6 +2872,28 @@ MonoBehaviour:
       Data3: 1086952125
       Data4: -723090544
     Path: event:/SFX/Oneshots/Gameplay sfx/Speed burst
+--- !u!114 &7770000000000000060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7770000000000000005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3eadef3279544bda870adefcfe53fed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gun: {fileID: 896036331441717697}
+  muzzle: {fileID: 3397189760217659071}
+  scopeConfig: {fileID: 11400000, guid: 0586c89e129a63a7b099f418679a8bb3, type: 2}
+  shotEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!1 &7770000000000000008
 GameObject:
   m_ObjectHideFlags: 0

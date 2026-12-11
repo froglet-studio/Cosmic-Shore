@@ -116,6 +116,9 @@ namespace CosmicShore.Gameplay
             _cts = null;
 
             ReleaseTierTrailHolds();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD.ClearStats(TrailDiagSection);
+#endif
         }
 
         /// <summary>
@@ -149,6 +152,7 @@ namespace CosmicShore.Gameplay
             if (!edge && Time.unscaledTime < _nextTierTrailPolicyAt) return;
             _nextTierTrailPolicyAt = Time.unscaledTime + TierTrailPolicySeconds;
             ApplyTierTrailPolicy();
+            PublishTrailDiagnostics();
         }
 
         /// <summary>
@@ -219,6 +223,7 @@ namespace CosmicShore.Gameplay
             }
 
             _isInFreestyle = true;
+            _cellTrailWaiting.Clear(); // the two budgets keep separate hysteresis
             ApplyTierTrailPolicy();
 
             // Save current menu alphas so we can restore them exactly when exiting freestyle.
@@ -276,6 +281,7 @@ namespace CosmicShore.Gameplay
             // scheduled to recompute it. ToyboxController already treated
             // OnMenuStateTransitionStart as the end of freestyle; this brings the flag into line.
             _isInFreestyle = false;
+            _cellTrailWaiting.Clear(); // the two budgets keep separate hysteresis
             ApplyTierTrailPolicy();
 
             // Raise SOAP event early so the camera blend starts immediately.
@@ -326,9 +332,11 @@ namespace CosmicShore.Gameplay
         /// is exempt, because its tether and the way home riding it need the trail, and so is a
         /// mode preview, which shows a mode as it plays (<see cref="ModePreviewSession.AnyActive"/>).
         ///
-        /// On a tier that lays a lava-lamp trail (Desktop, MobileHigh), that trail waits at the same
-        /// budget as freestyle (B45, 2026-11-21): unbounded, it made every load out of the menu freeze
-        /// longer the longer the player had idled there.
+        /// On a tier that lays a lava-lamp trail (Desktop, MobileHigh), that trail waits at its own
+        /// budget, <see cref="PlatformProfileSO.LavaLampCellPrismBudget"/> (B45, 2026-11-21): unbounded,
+        /// it made every load out of the menu freeze longer the longer the player had idled there. It is
+        /// NOT the freestyle budget: sharing it (2026-11-21 to 11-26) lifted the player's own Toy Box pen
+        /// on PC once a cell reached 20,000 prisms, and far from the cell nothing grazed it back down.
         ///
         /// Applies to every vessel in the scene, not just the local one: a party member's vessel
         /// lays its trail on this device too. A tier that sets neither field returns before touching
@@ -337,7 +345,8 @@ namespace CosmicShore.Gameplay
         void ApplyTierTrailPolicy()
         {
             var profile = PlatformProfile.Current;
-            if (!profile || (!profile.MenuAutopilotLaysNoTrail && profile.FreestyleCellPrismBudget <= 0)) return;
+            if (!profile || (!profile.MenuAutopilotLaysNoTrail && profile.FreestyleCellPrismBudget <= 0
+                             && profile.LavaLampCellPrismBudget <= 0)) return;
 
             var players = gameData ? gameData.Players : null;
             if (players == null) return;
@@ -349,13 +358,15 @@ namespace CosmicShore.Gameplay
                 var controller = TrailControllerOf(player);
                 if (!controller) continue;
 
-                // The lava lamp waits at the same budget as freestyle (B45): its trail grew about 2,500 prisms a
-                // minute with no ceiling, and every scene load out of the menu froze for longer the longer the
-                // player had sat there (13.4 s after 17 minutes; Relay drops a host at 10 s).
+                // The lava lamp waits at its own budget (B45): its trail grew about 2,500 prisms a minute with
+                // no ceiling, and every scene load out of the menu froze for longer the longer the player had
+                // sat there (13.4 s after 17 minutes; Relay drops a host at 10 s). Freestyle keeps its own.
+                Vector3 at = controller.transform.position;
                 bool hold = !ModePreviewSession.AnyActive
                             && (_isInFreestyle
-                                ? CellTrailWaits(profile, controller.transform.position)
-                                : profile.MenuAutopilotLaysNoTrail || CellTrailWaits(profile, controller.transform.position));
+                                ? CellTrailWaits(profile.FreestyleCellPrismBudget, profile.FreestyleCellPrismResume, at)
+                                : profile.MenuAutopilotLaysNoTrail
+                                  || CellTrailWaits(profile.LavaLampCellPrismBudget, profile.LavaLampCellPrismResume, at));
 
                 controller.SetTierHold(hold);
                 if (hold) _tierHeld.Add(controller);
@@ -363,11 +374,10 @@ namespace CosmicShore.Gameplay
             }
         }
 
-        /// <summary>The cell's freestyle trail budget, with hysteresis: waiting starts at the
-        /// budget and ends at the (lower) resume count, so the pen does not flicker at the line.</summary>
-        bool CellTrailWaits(PlatformProfileSO profile, Vector3 at)
+        /// <summary>A cell trail budget (freestyle's or the lava lamp's), with hysteresis: waiting starts
+        /// at the budget and ends at the (lower) resume count, so the pen does not flicker at the line.</summary>
+        bool CellTrailWaits(int budget, int resume, Vector3 at)
         {
-            int budget = profile.FreestyleCellPrismBudget;
             if (budget <= 0 || WanderwayRun.AnyRunning) return false;
 
             var cell = Cell.FindCellContaining(at) ?? Cell.FindNearestActiveCell(at);
@@ -375,9 +385,43 @@ namespace CosmicShore.Gameplay
 
             int live = cell.LiveBlockCount;
             _cellTrailWaiting.TryGetValue(cell, out bool waiting);
-            waiting = waiting ? live >= profile.FreestyleCellPrismResume : live >= budget;
+            waiting = waiting ? live >= resume : live >= budget;
             _cellTrailWaiting[cell] = waiting;
             return waiting;
+        }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        const string TrailDiagSection = "Trail";
+#endif
+
+        /// <summary>The <c>diag</c> overlay's Trail rows (development players and the editor only): the
+        /// live prism count of the local pilot's cell against the budget that applies right now (the
+        /// freestyle one in the Toy Box, the lava lamp's in the menu), and whether that budget is
+        /// holding the trail. Read from the same cell and numbers <see cref="ApplyTierTrailPolicy"/>
+        /// decides on, once a second with it.</summary>
+        void PublishTrailDiagnostics()
+        {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            var controller = TrailControllerOf(gameData ? gameData.LocalPlayer : null);
+            if (!controller)
+            {
+                // Say why instead of hiding the section: a missing row reads as "not built", not "no vessel".
+                CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD.SetStat(TrailDiagSection, "Cell prisms", "n/a (no local vessel)");
+                CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD.SetStat(TrailDiagSection, "Trail held", "n/a");
+                return;
+            }
+
+            Vector3 at = controller.transform.position;
+            var cell = Cell.FindCellContaining(at) ?? Cell.FindNearestActiveCell(at);
+            var profile = PlatformProfile.Current;
+            int budget = !profile ? 0 : _isInFreestyle ? profile.FreestyleCellPrismBudget : profile.LavaLampCellPrismBudget;
+
+            string count = cell ? cell.LiveBlockCount.ToString("N0") : "no cell";
+            string limit = budget > 0 ? $" / {budget:N0} budget" : " (no budget)";
+            CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD.SetStat(TrailDiagSection, "Cell prisms", count + limit);
+            CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD.SetStat(TrailDiagSection, "Trail held",
+                _tierHeld.Contains(controller) ? "YES (paused by the tier trail policy)" : "no");
+#endif
         }
 
         void PruneDeadCells()

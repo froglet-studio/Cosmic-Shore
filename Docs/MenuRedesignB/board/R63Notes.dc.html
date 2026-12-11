@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 63 - notes: what each costs and how big the words are</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.ph{position:absolute;left:0;top:0;width:974px;height:450px;overflow:hidden;background:#00041F;color:#E6E9FF;font-family:'Aldrich',sans-serif;transform-origin:0 0}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.h1{font-family:'Aldrich',sans-serif;font-size:24px;margin:0;font-weight:400}
+.h2{font-family:'Aldrich',sans-serif;font-size:20px;margin:0;font-weight:400}
+.h3{font-family:'Aldrich',sans-serif;font-size:16px;margin:0;font-weight:400}
+.body{font-family:'Aldrich',sans-serif;font-size:16px;line-height:1.35;margin:0}
+.small{font-family:'Aldrich',sans-serif;font-size:13px;line-height:1.35;color:#747BAD;margin:0}
+.sls{clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.slx{clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.oct{clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%)}
+.btn{appearance:none;border:0;cursor:pointer;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:16px;letter-spacing:.08em;text-transform:uppercase;height:52px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.s{font-size:12px;height:52px;padding:0 14px}
+.ico{appearance:none;border:0;cursor:pointer;width:52px;height:52px;display:inline-flex;align-items:center;justify-content:center;background:rgba(0,212,255,.12);box-shadow:inset 0 0 0 1px #00D4FF;color:#E6E9FF;padding:0}
+.pick{appearance:none;border:0;cursor:pointer;font:inherit;color:inherit;padding:0;text-align:left;background:none}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="width: 1920px; height: 900px; position: relative; overflow: hidden; background: #00010A; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<div style="position:absolute;left:40px;top:30px;font-family:Aldrich;font-size:32px;color:#E6E9FF">Rev 63 - notes</div>
+<div style="position:absolute;left:40px;top:90px;width:1840px;display:grid;grid-template-columns:1fr 1fr;gap:28px 60px"><div><div style="font-family:Chakra Petch;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD;margin-bottom:8px">Asked</div><p style="margin:0;font-family:Aldrich;font-size:18px;line-height:1.5;color:#E6E9FF">Shombith, 2026-11-06: stick to the PC UI on phones, drop the phone layouts (they need proper planning), and support portrait - "lets just work on that same UI just portrait". Menus only; matches stay landscape.</p></div><div><div style="font-family:Chakra Petch;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD;margin-bottom:8px">What the game does today</div><p style="margin:0;font-family:Aldrich;font-size:18px;line-height:1.5;color:#E6E9FF">The canvas scales the 1920 x 1080 layout by the screen's height, blending to its width on narrow screens (AdaptiveCanvasScaler). Held upright, that is option A with every full-screen window stretched to the tall screen.</p></div><div><div style="font-family:Chakra Petch;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD;margin-bottom:8px">Rotation</div><p style="margin:0;font-family:Aldrich;font-size:18px;line-height:1.5;color:#E6E9FF">Player settings allow both orientations; the menu scene allows portrait (Screen.autorotateToPortrait) and a match locks landscape before it loads, unlocking again back in the menu.</p></div><div><div style="font-family:Chakra Petch;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD;margin-bottom:8px">The pick</div><p style="margin:0;font-family:Aldrich;font-size:18px;line-height:1.5;color:#E6E9FF">A costs nothing and cannot be read. B keeps the PC look and the PC band, at the size the PC UI already has on a phone sideways. C is the phone-app habit but moves the band. Recommended: B for Home, Arcade, Configure and Hangar, A for the rest.</p></div><div><div style="font-family:Chakra Petch;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD;margin-bottom:8px">Still the PC UI</div><p style="margin:0;font-family:Aldrich;font-size:18px;line-height:1.5;color:#E6E9FF">No new pieces or phone-only words: the same kit, tokens and text sizes. A screen that cannot be read in portrait is fixed on its PC layout (bigger for everyone), never with a portrait-only design.</p></div><div><div style="font-family:Chakra Petch;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD;margin-bottom:8px">After the pick</div><p style="margin:0;font-family:Aldrich;font-size:18px;line-height:1.5;color:#E6E9FF">Each picked screen gets its portrait pose in its own generator; the rotation lock goes in the scene flow. Nothing is built before the pick.</p></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

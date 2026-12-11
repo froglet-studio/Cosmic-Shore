@@ -36,6 +36,15 @@ namespace CosmicShore.Engine.Services
         event System.Action SignedOut;
         event System.Action Expired;
         System.Threading.Tasks.Task SignInAnonymouslyAsync(SignInOptions options = null);
+
+        // Username-password accounts (original contract). The local engine has no account store, so each refuses with
+        // InvalidParameters, which the game shows as a refused request.
+        System.Threading.Tasks.Task SignInWithUsernamePasswordAsync(string username, string password)
+            => System.Threading.Tasks.Task.FromException(new AuthenticationException(AuthenticationErrorCodes.InvalidParameters, "no username-password accounts in the local engine"));
+        System.Threading.Tasks.Task SignUpWithUsernamePasswordAsync(string username, string password)
+            => SignInWithUsernamePasswordAsync(username, password);
+        System.Threading.Tasks.Task AddUsernamePasswordAsync(string username, string password)
+            => SignInWithUsernamePasswordAsync(username, password);
         void SignOut(bool clearCredentials = false);
         void ClearSessionToken();
         void SwitchProfile(string profile);
@@ -70,6 +79,9 @@ namespace CosmicShore.Engine.Services
         public string SteamId { get; set; } = string.Empty;
         public string GetSteamId() => SteamId;
 
+        /// <summary>Original contract: the account's username-password sign-in name, or null when it has none.</summary>
+        public string Username { get; set; }
+
         /// <summary>Original contract: every external identity linked to the account.</summary>
         public System.Collections.Generic.List<Identity> Identities { get; set; } = new();
 
@@ -97,6 +109,7 @@ namespace CosmicShore.Engine.Services
     /// <summary>The codes the game reads (original: Unity.Services.Authentication.AuthenticationErrorCodes).</summary>
     public static class AuthenticationErrorCodes
     {
+        public static readonly int InvalidParameters = 10002;
         public static readonly int AccountAlreadyLinked = 10003;
     }
 

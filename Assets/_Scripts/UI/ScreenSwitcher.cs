@@ -198,6 +198,15 @@ namespace CosmicShore.UI
                  "speak alone. Deliberately generic: MenuScreens names (ARK, PORT) are internal.")]
         [SerializeField] private string disabledScreenMessage = "Not open yet.";
 
+        [Header("Quests (locked)")]
+        [Tooltip("While on, the Quests window cannot be opened: Home's quest card reads Locked and a press refuses " +
+                 "with the message below (Shombith, 2026-11-29: the quest system is outdated and stays shut until it " +
+                 "is redesigned). Turn it off when the new quest system is ready - nothing else has to change.")]
+        [SerializeField] private bool questsLocked = true;
+
+        [Tooltip("Toast a press on the locked quest card gives. Empty leaves the refusal sting to speak alone.")]
+        [SerializeField] private string questsLockedMessage = "Quests are coming soon.";
+
         [Header("Arcade Panel")]
         [Tooltip("Arcade modal window. Opens as overlay when Arcade nav is clicked.")]
         [SerializeField] private ModalWindowManager ArcadeModal;
@@ -1961,9 +1970,24 @@ namespace CosmicShore.UI
         /// <summary>The home hub's Mission entry.</summary>
         public void OnClickMissionNav() => OpenModal(ModalWindows.MISSION);
 
-        /// <summary>The Quests window (Home's quest card); the Voyage window when this build has no Quests window.</summary>
+        /// <summary>True while the quest system is shut (<see cref="questsLocked"/>): nothing opens the Quests window.</summary>
+        public bool QuestsLocked => questsLocked;
+
+        /// <summary>The reason a press on the locked quest card gives.</summary>
+        public string QuestsLockedMessage => questsLockedMessage;
+
+        /// <summary>
+        /// The Quests window (Home's quest card); the Voyage window when this build has no Quests window.
+        /// Refuses with the denied sting while <see cref="QuestsLocked"/>; Home's card refuses first, with its toast.
+        /// </summary>
         public void OnClickQuests()
         {
+            if (questsLocked)
+            {
+                var system = AudioSystem.Instance;
+                if (system) system.PlayMenuAudio(MenuAudioCategory.Denied);
+                return;
+            }
             if (FindModal(ModalWindows.QUESTS)) OpenModal(ModalWindows.QUESTS);
             else OnClickMissionNav();
         }

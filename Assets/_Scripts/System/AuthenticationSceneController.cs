@@ -1,5 +1,6 @@
 using System;
 using System.Threading;
+using System.Threading.Tasks;
 using CosmicShore.Data;
 using CosmicShore.Gameplay;
 using CosmicShore.ScriptableObjects;
@@ -63,7 +64,7 @@ namespace CosmicShore.Core
         [SerializeField] private TMP_Text usernameStatusText;
 
         [Header("Timeouts")]
-        [SerializeField, Tooltip("Seconds to wait for cached auth before showing UI.")]
+        [SerializeField, Tooltip("Seconds before the boot notes that a saved session is still signing in. The sign-in window waits for that attempt either way (bounded by the safety timeout), so a signed-in player never sees it.")]
         private float cachedAuthTimeout = 3f;
 
         [SerializeField, Tooltip("Seconds to wait for PlayerDataService init after auth.")]
@@ -247,8 +248,9 @@ namespace CosmicShore.Core
             try
             {
                 // Destroy() without Finish() would never raise the event; poll the instance
-                // as the backstop so the wait cannot outlive the overlay.
-                while (!done.Task.Status.IsCompleted() && PrivacyConsentOverlay.Current == overlay)
+                // as the backstop so the wait cannot outlive the overlay. The overlay's own null test
+                // matters: once destroyed, Current is null and Unity calls null equal to a destroyed overlay.
+                while (!done.Task.Status.IsCompleted() && overlay != null && PrivacyConsentOverlay.Current == overlay)
                     await UniTask.Yield(PlayerLoopTiming.Update, ct);
             }
             finally
@@ -353,23 +355,27 @@ namespace CosmicShore.Core
 
         async UniTask<bool> TrySignInCachedWithTimeoutAsync(CancellationToken ct)
         {
-            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            timeoutCts.CancelAfter(TimeSpan.FromSeconds(cachedAuthTimeout));
-
             try
             {
-                return await _facade.TrySignInCachedAsync().AsMainThread()
-                    .AttachExternalCancellation(timeoutCts.Token);
+                // The facade answers false AT ONCE when there is no saved session, so an attempt still running after
+                // the short wait is a saved session being restored. Giving up on it then showed the sign-in window to
+                // a player who was signed in a moment later (and the late-sign-in net only took it away again after
+                // it had been seen). So the short wait only decides whether to say so; the window waits for the
+                // attempt, and the safety timeout in RunAuthFlowAsync still bounds the whole boot.
+                var attempt = _facade.TrySignInCachedAsync();
+                var first = await Task.WhenAny(attempt, Task.Delay(TimeSpan.FromSeconds(cachedAuthTimeout), ct)).AsMainThread();
+                ct.ThrowIfCancellationRequested();
+                if (first != attempt)
+                    CSDebug.LogVerbose(CSLogChannel.Boot,
+                        $"[AuthScene] Saved session still signing in after {cachedAuthTimeout}s - holding the sign-in window until it ends.");
+
+                // .AsMainThread() inside the cancellation: the caller goes on to touch UI and PlayerPrefs (BH-1.3).
+                return await attempt.AsMainThread().AttachExternalCancellation(ct);
             }
             catch (OperationCanceledException)
             {
-                // The timeout is raised by CancelAfter's TIMER thread, and AttachExternalCancellation
-                // sits OUTSIDE AsMainThread(), so this catch resumes on that thread - not the main
-                // one. The caller goes on to touch UI/PlayerPrefs, which throws
-                // EnsureRunningOnMainThread off-thread (BH-1.3, Docs/THREADING.md).
                 await MainThreadDispatcher.SwitchToMainThreadAsync();
-                CSDebug.LogWarning("[AuthScene] Cached auth timed out.");
-                return false;
+                throw;   // only the scene leaving cancels now
             }
             catch (Exception ex)
             {
@@ -531,6 +537,12 @@ namespace CosmicShore.Core
                 return;
             }
 
+            // The username and password window is the game's own: closing it is a plain "back", not a failure.
+            if (provider == SignInProvider.UsernamePassword && outcome.Status == SignInStatus.Cancelled)
+            {
+                ShowAuthPanel();
+                return;
+            }
             CSDebug.LogWarning($"[AuthScene] {provider} sign-in ended {outcome.Status}: {outcome.Reason}");
             if (silent)
             {

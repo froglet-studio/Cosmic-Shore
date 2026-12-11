@@ -48,6 +48,10 @@ python3 Tools/Build/perf_capture_report.py <capture.json> # one capture, judged 
 - **Validity first.** A capture taken in Debug code optimization, with Deep Profile, under a frame cap, with Burst
   off, with managed job time, or with a second camera enabled (the old Third Eye window; since 2026-11-01 the Third Eye drives the main camera, so only its overlays cost) is NOT a number. The reader says
   so in its first section; the sweep refuses to compare it. Ask for a clean one rather than reading a tainted one.
+- **A laptop on battery is not a number either.** When `GfxDevice*.WaitForLastPresentation.WaitForGPU` tops the self
+  times, read `diag.machine.onBattery` before blaming triangles: every battery capture from one laptop had a 53-317 ms
+  wait a frame, at any triangle count, and none on mains did (`Docs/PERFORMANCE_OPTIMIZATION.md` §4.2b). The reader
+  marks it an ERROR; `diag` itself still says CPU-bound with GPU ms near 0.
 - **An Amoebius allocation is the game's only when the engine API does not copy.** Before filing a game task from the
   Amoebius run, read the marker's code: if its bytes come from an engine stand-in that copies on every call (today:
   `Mesh.SetVertices/SetUVs/SetTriangles(List)`, because the renderer keys on array identity), it belongs in
@@ -95,6 +99,11 @@ python3 Tools/Build/perf_capture_report.py <capture.json> # one capture, judged 
 
 Load `/unity-performance` for the method and `/csharp-zero-gc` for an allocation item; the repo's measured rules win
 where they disagree (`Docs/claude/PLUGINS_AND_CONNECTORS.md`). Before writing code, go down this list:
+
+- **Same game, cheaper; never less game (LOCKED, Yash 2026-11-27, CLAUDE.md).** Fewer or paused prisms or trails, a
+  cap, a hold, an earlier wither, fewer creatures, a thinned effect or a tier switch is a DESIGN change. Stop and ask
+  Yash and the area's owner with the numbers; commit it only with `Design-approved-by: <name> (<where>)`.
+  `py Tools/Build/check_perf_design.py` (staged) or `--range` fails without that line. Everything else is automatic.
 
 - **Hot path named.** Every per-frame cost has a `ProfilerMarker` named `System.Part` so `diag`, `prof` and the Amoebius
   run can see it. If the thing you are fixing has none, add the marker in the same commit - that is how the "after" gets

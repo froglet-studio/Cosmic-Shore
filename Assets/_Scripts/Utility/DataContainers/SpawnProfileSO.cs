@@ -111,6 +111,15 @@ namespace CosmicShore.Utility
                  "visibly births a brood in the controlling color - used by wave-scored modes (Brood Rush). " +
                  "Population is still bounded by starvation + the per-species cap; no imposed death.")]
         public bool SeedFullWaveEveryTick = false;
+        // Private with a block getter, so author_breakwater_assets.py (it makes one profile list every PUBLIC
+        // field) doesn't see it. Existing profiles don't have this key and keep the initializer below, so it must
+        // stay false. Not a general way round that check: a generator that turns this on must write and check
+        // this serialized name itself.
+        [Tooltip("OFF (default): no change. ON, in cells that use IntensityWiseLifeSpawner (IntensityWise and " +
+                 "CourseVariantWise): each period, all species hatch as one wave and send one event. Needs full " +
+                 "waves, with no flora, rings or satellite. Other cells ignore this.")]
+        [SerializeField] bool useScoredWaveClock = false;
+        public bool UseScoredWaveClock { get { return useScoredWaveClock; } }
         [Tooltip("Population control (prey-linked), authored in NOMINAL PRISMS: a herbivore population " +
                  "only spawns while the cell holds at least this many prisms' worth of opposing " +
                  "ENVIRONMENT VOLUME (value × 16, the nominal leaf volume - volume is the spine; fauna " +

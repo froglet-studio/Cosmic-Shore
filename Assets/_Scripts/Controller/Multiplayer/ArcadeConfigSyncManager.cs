@@ -156,6 +156,20 @@ namespace CosmicShore.Gameplay
             /// <summary>Server time (<c>NetworkManager.ServerTime.Time</c>) at which the turn runs out and the seat is
             /// given a random free hull.</summary>
             public double DraftTurnEndsAt;
+            /// <summary>The Maelstrom's game set (<c>CosmicShore.Data.MaelstromGameSet</c> as an int), the host's pick on
+            /// the Games row. Only meaningful on the Maelstrom card. Protocol version 42.</summary>
+            public int  MaelstromGameSet;
+            /// <summary>The intensity the host dealt <see cref="MaelstromGameSet"/> at, 1..4; 0 while nothing is dealt.</summary>
+            public int  MaelstromDealIntensity;
+            /// <summary>The host's dealt games as a mask over <c>MaelstromDataSO.GameQueue</c> positions: 0-63 here,
+            /// 64-127 in <see cref="MaelstromDealtHi"/> (<c>MaelstromGameSets.ToMask</c>). The games themselves travel,
+            /// not a seed, so every guest lists exactly what the host will draw from.</summary>
+            public ulong MaelstromDealtLo;
+            /// <summary>Queue positions 64-127 of the host's dealt games.</summary>
+            public ulong MaelstromDealtHi;
+
+            /// <summary>True once the host has dealt a Maelstrom set into this lobby.</summary>
+            public bool HasMaelstromDeal => MaelstromDealIntensity > 0;
 
             /// <summary>True while a draft turn is being picked.</summary>
             public bool DraftRunning => DraftTurn > 0;
@@ -202,13 +216,22 @@ namespace CosmicShore.Gameplay
                 serializer.SerializeValue(ref DraftClient);
                 serializer.SerializeValue(ref DraftAiOrdinal);
                 serializer.SerializeValue(ref DraftTurnEndsAt);
+                serializer.SerializeValue(ref MaelstromGameSet);
+                serializer.SerializeValue(ref MaelstromDealIntensity);
+                serializer.SerializeValue(ref MaelstromDealtLo);
+                serializer.SerializeValue(ref MaelstromDealtHi);
             }
 
             public bool Equals(LobbySnapshot o) =>
                 Generation == o.Generation && IsOpen == o.IsOpen && GameMode == o.GameMode &&
                 Intensity == o.Intensity && PlayerCount == o.PlayerCount && MaxPlayers == o.MaxPlayers &&
                 DomainCount == o.DomainCount && HumanCount == o.HumanCount &&
-                AIDifficulty == o.AIDifficulty && SameAi(o) && SameSelection(o);
+                AIDifficulty == o.AIDifficulty && SameAi(o) && SameSelection(o) && SameMaelstromDeal(o);
+
+            /// <summary>The Maelstrom's game set and dealt games are the same on both.</summary>
+            public bool SameMaelstromDeal(LobbySnapshot o) =>
+                MaelstromGameSet == o.MaelstromGameSet && MaelstromDealIntensity == o.MaelstromDealIntensity &&
+                MaelstromDealtLo == o.MaelstromDealtLo && MaelstromDealtHi == o.MaelstromDealtHi;
 
             /// <summary>The Vessels row and the draft's turn are the same on both.</summary>
             public bool SameSelection(LobbySnapshot o) =>
@@ -388,6 +411,20 @@ namespace CosmicShore.Gameplay
         /// the mode and the turn off <see cref="CurrentLobby"/>.
         /// </summary>
         public event System.Action OnVesselSelectionChangedOnClient;
+
+        /// <summary>
+        /// Raised on clients when the lobby opens with a Maelstrom deal, or the host picks another game set, deals again
+        /// or moves the intensity (each intensity deals its own size). The Maelstrom panel reads the set and the games off
+        /// <see cref="CurrentLobby"/> and lists exactly the host's deal.
+        /// </summary>
+        public event System.Action OnMaelstromDealChangedOnClient;
+
+        /// <summary>
+        /// The host's latest Maelstrom deal, kept even while no lobby is open: the panel deals when the card is bound,
+        /// which can be before <see cref="CommitConfiguration"/> opens the lobby, and the open must carry it.
+        /// </summary>
+        int _hostMaelstromGameSet, _hostMaelstromDealIntensity;
+        ulong _hostMaelstromDealtLo, _hostMaelstromDealtHi;
 
         /// <summary>
         /// Raised on clients when the host reshapes the roster mid-lobby - an AI placed on a
@@ -736,6 +773,7 @@ namespace CosmicShore.Gameplay
                 HumanCount  = Mathf.Max(1, SpectatorSession.CountHumanClients(NetworkManager.Singleton)),
                 AIDifficulty = aiDifficulty,
             };
+            if (gameMode == (int)GameModes.Maelstrom) WriteHostMaelstromDeal();
         }
 
         /// <summary>
@@ -794,6 +832,9 @@ namespace CosmicShore.Gameplay
             if (!previous.SameSelection(next))
                 OnVesselSelectionChangedOnClient?.Invoke();
 
+            if (!previous.SameMaelstromDeal(next))
+                OnMaelstromDealChangedOnClient?.Invoke();
+
             // HumanCount is not carried by the event - a client reads it off CurrentLobby - but a
             // change to it still reshapes the roster (seats minus humans is the AI count), so it
             // has to be one of the things that asks for a redraw.
@@ -819,6 +860,9 @@ namespace CosmicShore.Gameplay
                                                 lobby.PlacedAiDifficulties());
 
             OnVesselSelectionChangedOnClient?.Invoke();
+
+            if (lobby.HasMaelstromDeal)
+                OnMaelstromDealChangedOnClient?.Invoke();
         }
 
         /// <summary>
@@ -876,6 +920,32 @@ namespace CosmicShore.Gameplay
             snapshot.DraftAiOrdinal = draftAiOrdinal;
             snapshot.DraftTurnEndsAt = draftTurnEndsAt;
             if (snapshot.SameSelection(_lobby.Value)) return;
+            _lobby.Value = snapshot;
+        }
+
+        /// <summary>
+        /// Called by the Maelstrom launch panel on the host whenever it deals (a set picked, Deal again, a new intensity),
+        /// so every guest lists the same games. Remembered while no lobby is open, and written into the lobby when it
+        /// opens on the Maelstrom card.
+        /// </summary>
+        public void NotifyMaelstromDeal(int gameSet, int intensity, ulong dealtLo, ulong dealtHi)
+        {
+            if (!IsServer) return;
+            _hostMaelstromGameSet = gameSet;
+            _hostMaelstromDealIntensity = intensity;
+            _hostMaelstromDealtLo = dealtLo;
+            _hostMaelstromDealtHi = dealtHi;
+            if (_lobby.Value.IsOpen && _lobby.Value.GameMode == (int)GameModes.Maelstrom) WriteHostMaelstromDeal();
+        }
+
+        void WriteHostMaelstromDeal()
+        {
+            var snapshot = _lobby.Value;
+            snapshot.MaelstromGameSet = _hostMaelstromGameSet;
+            snapshot.MaelstromDealIntensity = _hostMaelstromDealIntensity;
+            snapshot.MaelstromDealtLo = _hostMaelstromDealtLo;
+            snapshot.MaelstromDealtHi = _hostMaelstromDealtHi;
+            if (snapshot.SameMaelstromDeal(_lobby.Value)) return;
             _lobby.Value = snapshot;
         }
 

@@ -24,9 +24,20 @@ and this paragraph is why it is anchored.
 The failure is invisible in review (the YAML looks fine), invisible to the C# gates, and only
 shows up as "that vessel does not spawn in multiplayer".
 
-SCENES ARE NOT CHECKED, deliberately: an in-scene NetworkObject is keyed by
-(GlobalObjectIdHash, sceneHandle), so the same hash appearing in several scenes is legal and
-common -- 13 such pairs exist today. Only prefab-vs-prefab is fatal.
+SCENES ARE NOT CHECKED FOR COLLISIONS, deliberately: an in-scene NetworkObject is keyed by
+(GlobalObjectIdHash, sceneHandle), so the same hash appearing in several scenes is legal. Only
+prefab-vs-prefab is fatal.
+
+SCENES ARE CHECKED FOR STALE HASHES (2026-12-01, bug ledger E-00c68d60ca / E-7f1752921e /
+E-e301146740). A mode scene is CLONED from a sibling scene on disk (arcade_mode_lib.committed_scene),
+so its in-scene NetworkObjects ("Game", "Cell") carry the DONOR scene's hashes until the Editor
+first saves the scene. `OnValidate` does not regenerate a hash in Play mode, so an editor plays the
+committed value, while anything that validates the scene outside Play computes the scene's own. Two
+peers that disagree fail the client's scene synchronisation: "NetworkPrefab hash was not found!
+In-Scene placed NetworkObject soft synchronization failure!" and "[NonAuthorityLocalSpawn] Failed to
+spawn NetworkObject!". 77 of the 98 scenes with network objects carried a donor's value (154
+objects); the 21 the Editor had saved all matched the formula below, none partly. Only objects
+DEFINED in the scene are checked: a prefab instance's hash lives in an override and is skipped.
 
 STALE HASHES BREAK EVERY JOIN (B35, Docs/PartySystem/BUGS.md)
 --------------------------------------------------------------
@@ -103,19 +114,34 @@ def expected_hash(guid, file_id):
     return xxh32(f"GlobalObjectId_V1-1-{guid}-{file_id}-0".encode())
 
 
-def stale_hashes(root):
+# A scene the Editor saved: Menu_Main.unity's guid, an in-scene NetworkObject's fileID, its hash.
+SCENE_PROBE = ("102d08d71236a7342a94518fff75949c", "1486013832", 3873588127)
+
+
+def expected_scene_hash(guid, file_id):
+    """The same, for a NetworkObject defined in a scene (identifier type 2)."""
+    return xxh32(f"GlobalObjectId_V1-2-{guid}-{file_id}-0".encode())
+
+
+def stale_scene_hashes(root):
+    """Every NetworkObject defined in a scene whose committed hash is not the scene's own."""
+    return stale_hashes(root, ".unity", expected_scene_hash)
+
+
+def stale_hashes(root, ext=".prefab", expected=None):
     """Every NetworkObject defined in a prefab file whose committed GlobalObjectIdHash is not the value
     Unity computes. Components that come from a nested prefab (stripped, or carrying a
     m_PrefabInstance) take their hash from their source prefab and are skipped."""
+    expected = expected or expected_hash
     out = []
     for dp, _, fs in os.walk(root):
         for f in fs:
-            if not f.endswith(".prefab"):
+            if not f.endswith(ext):
                 continue
             path = os.path.join(dp, f)
             try:
-                with open(path, encoding="utf-8", errors="ignore") as fh:
-                    text = fh.read()
+                with open(path, encoding="utf-8", errors="ignore", newline="") as fh:
+                    text = fh.read().replace("\r\n", "\n")
                 with open(path + ".meta", encoding="utf-8", errors="ignore") as fh:
                     g = GUID_RE.search(fh.read())
             except OSError:
@@ -127,7 +153,7 @@ def stale_hashes(root):
                 h = HASH_RE.search(body)
                 if not h or m.group(2) or "m_PrefabInstance: {fileID: 0}" not in body:
                     continue
-                want = expected_hash(g.group(1), m.group(1))
+                want = expected(g.group(1), m.group(1))
                 if int(h.group(1)) != want:
                     out.append((path, m.group(1), int(h.group(1)), want))
     return out
@@ -142,6 +168,8 @@ def fix_stale(stale):
             text = fh.read()
         for fid, have, want in rows:
             head = f"--- !u!114 &{fid}\n"
+            if head not in text:
+                head = f"--- !u!114 &{fid}\r\n"
             start = text.index(head)
             end = text.find("\n--- ", start + len(head))
             end = len(text) if end < 0 else end
@@ -210,7 +238,23 @@ def self_test():
         with open(prefab) as fh:
             fixed = fh.read()
         assert "  GlobalObjectIdHash: 3347286452\n  InScenePlacedSourceGlobalObjectIdHash: 0\n" in fixed, fixed
-        print("network-prefab-hash self-test: OK (fires on a collision and on a stale hash, quiet otherwise)")
+
+        # Scenes: the formula against a scene the Editor saved, then a clone carrying its donor's
+        # value fires, --fix writes the scene's own, then quiet.
+        assert expected_scene_hash(SCENE_PROBE[0], SCENE_PROBE[1]) == SCENE_PROBE[2], \
+            "xxh32 of a scene object's GlobalObjectId string no longer matches Unity's value"
+        scene = os.path.join(tmp, "Clone.unity")
+        with open(scene, "w") as fh:
+            fh.write(f"--- !u!114 &{SCENE_PROBE[1]}\nMonoBehaviour:\n  m_PrefabInstance: {{fileID: 0}}\n"
+                     "  GlobalObjectIdHash: 832162383\n  InScenePlacedSourceGlobalObjectIdHash: 0\n")
+        with open(scene + ".meta", "w") as fh:
+            fh.write(f"fileFormatVersion: 2\nguid: {SCENE_PROBE[0]}\n")
+        got = stale_scene_hashes(tmp)
+        assert [(r[1], r[2], r[3]) for r in got] == [(SCENE_PROBE[1], 832162383, SCENE_PROBE[2])], f"scene stale did not fire: {got}"
+        assert stale_hashes(tmp) == [], "the prefab check read a scene"
+        fix_stale(got)
+        assert stale_scene_hashes(tmp) == [], "--fix left the scene hash stale"
+        print("network-prefab-hash self-test: OK (fires on a collision and on a stale prefab or scene hash, quiet otherwise)")
         return 0
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -220,11 +264,20 @@ def main():
     if "--self-test" in sys.argv:
         return self_test()
     stale = stale_hashes(ASSETS)
-    if stale and "--fix" in sys.argv:
-        fix_stale(stale)
-        for path, fid, have, want in stale:
+    stale_scenes = stale_scene_hashes(ASSETS)
+    if (stale or stale_scenes) and "--fix" in sys.argv:
+        fix_stale(stale + stale_scenes)
+        for path, fid, have, want in stale + stale_scenes:
             print(f"FIXED: {os.path.relpath(path, os.path.join(ASSETS, '..'))} &{fid}: {have} -> {want}")
         stale = stale_hashes(ASSETS)
+        stale_scenes = stale_scene_hashes(ASSETS)
+    for path, fid, have, want in stale_scenes:
+        print(f"ERROR: {os.path.relpath(path, os.path.join(ASSETS, '..'))} in-scene NetworkObject &{fid} commits "
+              f"GlobalObjectIdHash {have}; the scene's own is {want}.")
+    if stale_scenes:
+        print("       A cloned scene carries its donor's hashes until the Editor saves it; peers that")
+        print("       disagree fail the scene's synchronisation ('NetworkPrefab hash was not found').")
+        print("       Run with --fix to write the value the Editor's save would.")
     for path, fid, have, want in stale:
         print(f"ERROR: {os.path.relpath(path, os.path.join(ASSETS, '..'))} NetworkObject &{fid} commits "
               f"GlobalObjectIdHash {have}; Unity computes {want}.")
@@ -242,9 +295,9 @@ def main():
         print("       or open the prefab in the editor and save so OnValidate regenerates it.")
     for b in gone:
         print(f"NOTE: baselined collision {b[0]} {b[1]} is gone - remove it from BASELINE.")
-    if new or stale:
+    if new or stale or stale_scenes:
         return 1
-    print(f"network-prefab-hash check: OK ({len(found)} collision(s), 0 stale hashes across all prefabs)")
+    print(f"network-prefab-hash check: OK ({len(found)} collision(s), 0 stale hashes across all prefabs and scenes)")
     return 0
 
 

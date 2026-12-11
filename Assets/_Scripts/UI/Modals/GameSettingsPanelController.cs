@@ -238,7 +238,7 @@ namespace CosmicShore.UI
 #endif
 
             // GENERAL tab exit actions - main menu only. quitGameButton may be hidden entirely here
-            // (mobile, see BindQuitButton); SetInteractable is safe either way.
+            // (iOS and web, see BindQuitButton); SetInteractable is safe either way.
             SetInteractable(bugReportButton, menu);
             SetInteractable(privacyPolicyButton, menu);
             SetInteractable(deleteDataButton, menu);
@@ -508,21 +508,22 @@ namespace CosmicShore.UI
         public void OpenPrivacyPolicy() => OpenUrl(privacyPolicyUrl);
         public void OpenDeleteDataForm() => OpenUrl(deleteDataUrl);
 
-        /// <summary>Closes the game. Desktop only - see <see cref="BindQuitButton"/>.</summary>
+        /// <summary>Closes the game. Desktop and Android - see <see cref="BindQuitButton"/>.</summary>
         public void QuitGame() => DesktopPlatformServices.Quit();
 
         /// <summary>
-        /// Shows the quit button on desktop and hides it everywhere else. A PC player expects to be
-        /// able to close the game from its own UI; a mobile player does not, and iOS review treats a
-        /// self-quit control as a defect.
+        /// Shows the quit button on desktop and Android, the same button in the same place, and hides
+        /// it on iOS and the web. A PC player expects to close the game from its own UI, and so does an
+        /// Android player in a full-screen game whose system bars are hidden; iOS review treats a
+        /// self-quit control as a defect (<see cref="DesktopPlatformServices.CanQuitFromUI"/>).
         /// </summary>
         void BindQuitButton()
         {
             if (quitGameButton == null) return;
 
-            bool desktop = DesktopPlatformServices.IsDesktop;
-            quitGameButton.gameObject.SetActive(desktop);
-            if (desktop) BindButton(quitGameButton, QuitGame);
+            bool canQuit = DesktopPlatformServices.CanQuitFromUI;
+            quitGameButton.gameObject.SetActive(canQuit);
+            if (canQuit) BindButton(quitGameButton, QuitGame);
         }
 
         public void SetDisplayModeIndex(int index) => S?.SetDisplayMode((DisplayModeSetting)index);

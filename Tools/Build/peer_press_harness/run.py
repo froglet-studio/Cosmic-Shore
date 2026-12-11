@@ -97,7 +97,9 @@ def transform(src):
             if depth == 0:
                 break
         src = src[:m.start()] + src[j + 1:]
-        params.append(m.group(1).strip())
+        # ServerRpcParams (the sender, for OwnerOnlyRpc's check, B59) is Netcode's own argument: the router
+        # below stands in for the server, so the cut methods keep only what the caller passes.
+        params.append(", ".join(p.strip() for p in m.group(1).split(",") if "ServerRpcParams" not in p))
     if params[0] != params[1]:
         sys.exit(f"peer_press_harness: press/release RPCs differ: {params}")
     return src, params[0]

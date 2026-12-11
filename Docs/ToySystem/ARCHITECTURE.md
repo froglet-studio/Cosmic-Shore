@@ -58,8 +58,11 @@ and the Thresher's switch probe. `SwapToy` (a painting's stroke gate, `ToyFactor
 `WanderwayReturnToy` (the Wanderway's way home, the Arkway's entrance) are the two.
 
 A finished painting is a branch in the Toy Box with two leaves, **Share** and **Repaint**.
-Navigate in the configure window is lit only for a row with a live `WorldAnchor` (what a Spawn
-Matrix row released): there is no toy body to fly to.
+Navigate in the configure window is always lit (Garrett, 2026-12-01): with a selected row that has a
+live `WorldAnchor` (what a Spawn Matrix row released) it flies the player there, and otherwise it
+closes the window and returns the player to freestyle, so using a toy is one press from flying in
+the result. It used to go grey without an anchor, which since toys lost their world bodies was
+nearly every toy.
 
 ### Every toy declares a category
 
@@ -206,7 +209,7 @@ Spawn button stays armed after a press (`ToyShellOption.Repeatable`).
 thing it released (for a population body - a swarm, substrate pack or builder colony,
 `IMacroPopulation` - a marker moved onto its live `MacroCentre`, because a stampede's herds or a
 mobber's roosts are seeded across a whole sector, far from their anchor GameObject), and the window's Navigate takes the player to the SELECTED row's live anchor
-before falling back to the toy (`ToyConfigureModal.ResolveDestination`; the arrow is
+and with no live anchor simply returns the player to freestyle (`ToyConfigureModal.ResolveDestination`; the arrow is
 `ToyNavigationBeacon.PointAt(Transform, …)`). That rule is generic: any toy row with a live
 `WorldAnchor` is where Navigate goes while that row is selected.
 
@@ -1988,6 +1991,23 @@ Selector still works, it just is not the only place the load is paid.
   routes through the same host-does-it / client-asks shape as the vessel swap.
 - `IsLocalUser` ensures only your own vessel trips your toys; the freestyle gate ensures the
   autopilot lava-lamp vessel never does.
+
+## The Vessel Changer's crossing (a toy's exit offers its scored cousin, 2026-12-11)
+
+Loop Atlas proposal `toy.changers` and hole `toybox 0` ("a toy's exit is a crossing"): a hull picked in the Vessel
+Changer and flown in freestyle for `ToyCrossingConfig.secondsInHull` (120 s, summed over the sitting's flights in that
+hull) is offered its **Time arcade game at Intensity 1** when the flight ends, once per hull per sitting.
+
+- Rule: `Data/Retention/ToyCrossingRules.cs` (pure, `ToyCrossingRulesTests`). Only a hull picked in the Vessel Changer
+  counts (`VesselChangerToy.SelectVessel` calls `NotePicked`): the toy's verb.
+- Words, threshold, intensity, how long the card stays, and the hull-to-Time-game table (the game kit's Time column,
+  `elemental_loop.py`): `Assets/Resources/ToyCrossingConfig.asset` (`ToyCrossingConfigSO`). A new Time game is one row.
+- Scene half: `UI/ToyCrossingOffer.cs`, added by `ToyboxController.Start`. It counts flight while freestyle is on and
+  shows the card on `OnMenuStateTransitionEnd`: never in flight (the menu canvas takes no press there and the pad
+  flies the ship), never for a party guest, during a guided path, with a window open, or on a return-to-card. The card
+  is a runtime copy of the party invite popup (`PartyInviteNotificationPanel`), the way the scoreboard's breath copies
+  Play again. Accept opens the card's launch panel through `ScreenSwitcher.OpenGame` with a one-shot
+  `ArcadeGameConfigureModal.OpenNextCardAt(1)`. Start there launches, so party, seats and ready-up stay the one launch pipeline.
 
 ## Status & follow-up
 

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 172 - notes: what changes, the Join and Invite rule, the multiplayer bugs found in the code</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.abs{position:absolute}
+.row{display:flex;align-items:center}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.lab.w{color:#E6E9FF}
+.cap{font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#E6E9FF}
+.h1{font-size:44px;line-height:1;color:#E6E9FF}
+.h2{font-size:28px;line-height:1.1;color:#E6E9FF}
+.bd{font-size:17px;line-height:1.45;color:#B9C0EE}
+.sm{font-size:14px;line-height:1.35;color:#8D95C8}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{font-variant-numeric:tabular-nums}
+.sl{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.sls{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.win{background:rgba(0,4,31,.9)}
+.solid{background:rgba(0,4,31,.98);box-shadow:inset 0 0 0 1px #434C89,0 24px 60px rgba(0,1,10,.6)}
+.edge{box-shadow:inset 0 0 0 1px #434C89}
+.pic{overflow:hidden;background:#00010A}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.shade{background:linear-gradient(180deg,rgba(0,1,10,0) 40%,rgba(0,1,10,.92) 100%)}
+.rule{height:1px;background:#262E66}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;border:0;padding:0;cursor:pointer;font-family:'Chakra Petch',sans-serif;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-sizing:border-box}
+.vb{width:120px;height:36px;font-size:14px}
+.lime{background:#99FF80;color:#00041F}
+.limeo{background:rgba(153,255,128,.08);box-shadow:inset 0 0 0 1.5px #99FF80;color:#99FF80}
+.ghost{background:rgba(0,1,10,.55);box-shadow:inset 0 0 0 1px #747BAD;color:#E6E9FF}
+.quiet{background:none;color:#747BAD;font-size:13px;letter-spacing:.14em;height:28px;padding:0 4px}
+.quiet:hover{color:#E6E9FF}
+.pick{position:absolute;inset:0;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:14px;box-shadow:inset 0 0 0 1px #434C89;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#B9C0EE;box-sizing:border-box}
+/* the avatar: round, its ring on the edge, the halo behind at 1.3x (Rev 127 D) */
+.av{position:relative;width:var(--d);height:var(--d);flex:none}
+.av>*{position:absolute;box-sizing:border-box;border-radius:50%;pointer-events:none}
+.av .face{inset:0;width:100%;height:100%;object-fit:cover}
+.av .halo{width:calc(var(--d) * 1.3);height:calc(var(--d) * 1.3);left:calc(var(--d) * -0.15);top:calc(var(--d) * -0.15);background:radial-gradient(closest-side,var(--c) 0,var(--c) 76.9%,color-mix(in srgb,var(--c) 38%,transparent) 87.3%,transparent 100%);opacity:.45}
+.av .base{inset:0;box-shadow:inset 0 0 0 calc(var(--d) * .016 + 1.6px) var(--c)}
+.av.on .base{box-shadow:inset 0 0 0 calc(var(--d) * .016 + 1.6px) var(--c),0 0 0 3px #00041F,0 0 0 5px #00D4FF}
+/* the central halo: the host inside a wide soft circle and two ripples (the one idle motion on the board) */
+.crown{position:absolute;border-radius:50%;pointer-events:none}
+.crown.glow{background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 34%,transparent) 0,color-mix(in srgb,var(--c) 14%,transparent) 62%,transparent 100%)}
+.crown.ring{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent)}
+.crown.rp{box-shadow:inset 0 0 0 2px var(--c);animation:ripple 3.2s cubic-bezier(.22,1,.36,1) infinite}
+.crown.rp2{animation-delay:-1.6s}
+@keyframes ripple{0%{transform:scale(.62);opacity:.85}100%{transform:scale(1);opacity:0}}
+.open{width:var(--d);height:var(--d);border-radius:50%;box-shadow:inset 0 0 0 1.5px #747BAD;display:flex;align-items:center;justify-content:center;box-sizing:border-box;flex:none}
+.prow{position:absolute;box-sizing:border-box}
+.prow.on{background:rgba(0,212,255,.06);box-shadow:inset 2px 0 0 #00D4FF}
+.toast{position:absolute;box-sizing:border-box;padding:0 18px;height:44px;display:flex;align-items:center;gap:12px;background:rgba(0,1,10,.92);box-shadow:inset 0 0 0 1px #434C89;font-size:15px;color:#E6E9FF}
+</style>
+</helmet>
+<div style="width: 1920px; height: 900px; box-sizing: border-box; position: relative; overflow: hidden; background: #00041F; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<img src="/_blob/ff044b93110ad560f6cbc6c65fb5a63c" alt="" class="abs" style="left:0;top:0;width:1920px;height:900px;object-fit:cover;opacity:.3"><div class="abs h2" style="left:64px;top:48px">Rev 172 notes: Friends</div><div class="abs sm" style="left:64px;top:90px;width:1700px">Asked: "I like the central halo circle feature and the tree connecting all players but the text comes below the lines and also with the blue bg it does not match the theme of other UIs ... when the join button should show the invite button shows up and a new profile hover view."</div><div class="abs lab w" style="left:64px;top:150px;font-size:15px">What changes, on every option</div><div class="abs" style="left:64px;top:182px;width:570px"><div class="sm" style="color:#B9C0EE;margin-bottom:12px;font-size:15px">Kept: the central halo round the host and the tree that bonds the party to it.</div><div class="sm" style="color:#B9C0EE;margin-bottom:12px;font-size:15px">Names never sit on a line: a bond starts at the halo's rim and stops at the seat's ring, and each name goes on the side no bond comes from (A under, B and D to the right, C outward).</div><div class="sm" style="color:#B9C0EE;margin-bottom:12px;font-size:15px">The blue goes: the drawer is the Arcade window's own plate (ground at 90 %, the hairline, the sliver), over the sea, with no SurfaceDark wash and no gradient.</div><div class="sm" style="color:#B9C0EE;margin-bottom:12px;font-size:15px">One verb per row, from the rule on the Compare board; Join and Accept in Lime, Invite as a Lime outline, Spectate and Cancel neutral; Ruby stays for Play and Ready.</div><div class="sm" style="color:#B9C0EE;margin-bottom:12px;font-size:15px">A new profile card: the pilot, their domain and Friend tag, what they are doing in words, the row's verb first, the other choice under it, Report and Block small at the foot. Opened by the pointer on the name or avatar, pad focus or a tap.</div><div class="sm" style="color:#B9C0EE;margin-bottom:12px;font-size:15px">The only idle motion is the host's two slow ripples (Rev 127 D, picked).</div></div><div class="abs lab w" style="left:674px;top:150px;font-size:15px">The four</div><div class="abs" style="left:674px;top:182px;width:570px"><div class="sm" style="color:#B9C0EE;margin-bottom:12px;font-size:15px">A Crown (recommended): closest to the build. The drawer keeps its place and width, the party hangs under the halo in one row, the list keeps its groups, the card opens beside the drawer with a short blue line to whoever it shows. Least to rebuild, roomiest.</div><div class="sm" style="color:#B9C0EE;margin-bottom:12px;font-size:15px">B Trunk: one tree for everyone, as asked: the party on solid branches, online pilots on dashed ones down the same trunk, and the profile slides open in the row instead of floating.</div><div class="sm" style="color:#B9C0EE;margin-bottom:12px;font-size:15px">C Orbit: a full window, not a drawer. The party on the halo's ring, online pilots on an outer orbit with their verb beside them, the profile always open on the right. The most striking; it covers the window behind it.</div><div class="sm" style="color:#B9C0EE;margin-bottom:12px;font-size:15px">D Edge fan: the halo stays at the left edge where the orb lives today, the party fans out from it, the list in its own column, the card grows out beside the drawer.</div></div><div class="abs lab w" style="left:1284px;top:150px;font-size:15px">Multiplayer bugs read in the code (not reproduced)</div><div class="abs" style="left:1284px;top:182px;width:570px"><div class="sm" style="color:#B9C0EE;margin-bottom:12px;font-size:14px">1. Your party full: a lone pilot's row shows JOIN. FriendsListPanel.PopulateOnlineEntry turns Invite off for a full party and KitOnlineRow.VisibleParts falls through to Join, which leaves your full party.</div><div class="sm" style="color:#B9C0EE;margin-bottom:12px;font-size:14px">2. A sent invite wins over everything (VisibleParts: cancel first), so a pilot who joins another party or starts a match still shows CANCEL for up to 60 s.</div><div class="sm" style="color:#B9C0EE;margin-bottom:12px;font-size:14px">3. A pilot who invited you still offers Invite or Join on their online row; Accept is only in the Requests rows, so one pilot shows two answers.</div><div class="sm" style="color:#B9C0EE;margin-bottom:12px;font-size:14px">4. Join never asks first: ResolveJoinMode looks only at their party, so Join while you host moves you out and leaves your members.</div><div class="sm" style="color:#B9C0EE;margin-bottom:12px;font-size:14px">5. A lone pilot's row never shows Join (preferInvite), but their card shows Join and Invite together with no word on what Join does.</div><div class="sm" style="color:#B9C0EE;margin-bottom:12px;font-size:14px">6. Spectate greys out with no reason when they publish no session (SpectateDisabled).</div><div class="sm" style="color:#B9C0EE;margin-bottom:12px;font-size:14px">7. The profile card answers the pointer only on the avatar (FriendProfileHover), not the name or the row.</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

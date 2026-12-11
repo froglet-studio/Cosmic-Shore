@@ -1,0 +1,145 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7a2538b9cd2416d93837046b0ae6caf, type: 3}
+  m_Name: VoyageIntroSternWatch
+  m_EditorClassIdentifier:
+  shots:
+  - Subject: 0
+    Seconds: 2.4
+    HardCut: 1
+    Launch: 0
+    Sound:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    FromAzimuth: 160
+    ToAzimuth: 163
+    Elevation: 14
+    FromDistance: 2.4
+    ToDistance: 2.3
+    LookAhead: -0.5
+    Title: ""
+    Line: ""
+    Frame: 1
+    Speaker: 2
+    Look: 0
+    Says:
+    - "Listen up. {objective}"
+  - Subject: 4
+    Seconds: 1.8
+    HardCut: 0
+    Launch: 1
+    Sound:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    FromAzimuth: 163
+    ToAzimuth: 166
+    Elevation: 14
+    FromDistance: 2.3
+    ToDistance: 2.25
+    LookAhead: -0.5
+    Title: ""
+    Line: ""
+    Frame: 1
+    Speaker: 1
+    Look: 0
+    Says:
+    - "{pilot}, clear of the tube. I'll take the port side."
+    - "{pilot} out. I'm on the Ark's tail."
+  - Subject: 3
+    Seconds: 1.8
+    HardCut: 0
+    Launch: 1
+    Sound:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    FromAzimuth: 166
+    ToAzimuth: 169
+    Elevation: 14
+    FromDistance: 2.25
+    ToDistance: 2.2
+    LookAhead: -0.5
+    Title: ""
+    Line: ""
+    Frame: 1
+    Speaker: 1
+    Look: 0
+    Says:
+    - "{vessel} away. Form up on me."
+  - Subject: 2
+    Seconds: 2.6
+    HardCut: 0
+    Launch: 0
+    Sound:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    FromAzimuth: 169
+    ToAzimuth: 172
+    Elevation: 14
+    FromDistance: 2.2
+    ToDistance: 2.15
+    LookAhead: -0.5
+    Title: "{voyage}"
+    Line: "{objective}"
+    Frame: 1
+    Speaker: 2
+    Look: 0
+    Says:
+    - "Stay with the Ark. Let's go."
+  variants: []
+  takesCamera: 1
+  voiceName: "{pilot} \xB7 {vessel}"
+  vessels: {fileID: 11400000, guid: 49c7c10ad2901c74589c28317a4eb17b, type: 2}
+  worldSeparator: " \xB7 "
+  cardLine: "{pilot} \xB7 {element}"
+  openingSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  goSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  goWord: GO
+  unnamedVoyageTitle: CRYSTAL RUN
+  skipHint: Hold B to skip
+  touchSkipHint: Hold here to skip
+  skippableAfterFirstRun: 1
+  holdToSkipSeconds: 0.6
+  skipGraceSeconds: 0.5
+  letterboxShare: 0.11
+  fadeSeconds: 0.3
+  cutSeconds: 0.4
+  handOverSeconds: 1
+  chaseDistance: 3
+  chaseHeight: 0.6

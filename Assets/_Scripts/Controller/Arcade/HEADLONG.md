@@ -75,6 +75,100 @@ plain hedge sprays aside with no speed lost; at I3 a thorn burns a petal (the Ti
 lets a Rhino through clean; at I4 the race starts at Time 5, a fast exit bulldozes a stampede hedge with no burn, a
 slow one burns; ploughed hedges are whole again on the next lap; an AI Rhino swerves through windows before its last lap.
 
+## 0a. Garden ruins at I4 (`HeadlongRuins`, `HeadlongController.Ruins.cs`; Yash, 2026-11-24) - compiled and AI-raced in the editor, not looked at by a person
+
+The environment update Spearline got (`SPEARLINE.md` §2a), on Headlong's circuit. `HeadlongRuins.Lay` CALLS
+`SpearlineRuins.Lay` with the lap's gates (the generator is not copied and no Spearline file is changed): one ruin on
+each leg between gates except the leg into gate 0, the seven kinds taking turns (pergola, flower head, vines, a wall
+with a doorway, a tunnel, a 3D maze, a turning wheel), every prism at least 8 u thick, a 60 u clear lane down the
+flown line (the I4 gate is 46 u), nothing within 120 u of a gate, only on legs of 380 u or more, I4 only.
+
+**What Headlong adds: the ruins keep off the stampede.** At I4 a hedge already stands across nearly every leg, about
+where a ruin stands. So a ruin prism that would reach within 14 u of a hedge's disc (`HedgeGap`), or within 50 u of a
+Time crystal (`CrystalGap`), is left out and the Blue hedge shows whole through its ruin. The wheel is laid whole or
+not at all: it is left out where its sweep would turn through a hedge or a crystal.
+
+Measured on 400 I4 courses (`bash Tools/Build/headlong_course_harness/run.sh --ruins`): 563 to 806
+ruin prisms a lap, median 680 (803 before the hedges take their share), on top of the hedges' ~1530; 6 or 7 ruins a
+lap; a wheel on 67 of the 400 courses (186 before the hedges: most I4 legs carry a hedge where the wheel would turn).
+
+Each ruin is one domain colour, Jade, Ruby and Gold in turn round the lap, so they read apart from the Blue hedges
+(`ruinDomains` on the controller; empty = Blue). They are laid in the hedges' prism by every peer from the broadcast
+course and returned to the pool with the stampede. Decoration, with the game's own prism rules and nothing else: the
+mode reads and writes no vessel.
+
+**In the editor, 2026-11-24:** it compiles, `HeadlongRuinsTests` pass 8 of 8, and three AI Rhinos finished two I4
+races (169 and 197 game seconds, 630 and 647 ruin prisms laid, no wheel on either course) with no error in the match.
+A second pass on one fixed course (seed -652407953, 633 ruin prisms, one wheel): I1 to I3 lay none; no ruin prism
+centre is nearer than 22 u to a hedge prism, 64 u to a Time crystal or 184 u to a gate; the wheel's prisms sit exactly
+where `SpearlineRuins.Pose` puts them on the network clock; the hedges stand back up and the ruins do not; the ruins
+are gone at game over. With the ruins removed the same course took 145, 175 and 193 game seconds against 160, 170, 178
+and 195 with them, and the editor ran 48 to 72 fps against 46 to 78: no difference those races can show.
+Details and what a person still has to look at: `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+**Open, not measured:**
+- A Rhino ploughs a ruin as it ploughs any prism, and since #2233 ploughed prisms feed the ramp's fuel. So on Headlong
+  the ruins are not neutral scenery the way they are for a hull that avoids prisms: a line through a ruin is fuel and a
+  spray of prisms. That is the Rhino's shipped kit meeting more prisms, not a mode rule, but the I4 times and the AI's
+  drive (`RhinoAIBoostPolicy_Headlong`) were measured without them.
+- The hedges stand back up each lap; the ruins do not (nothing re-lays them), so lap 1 meets them whole and later laps
+  meet what is left.
+- A ruin in a pilot's own domain is that pilot's colour (as on Spearline).
+- Frame rate with the ruins' prisms on top of the hedges' ~1530.
+
+Held by `HeadlongRuinsTests` (8, offline in the harness with four negative controls of their own).
+
+## 0b. Starting debris (`HeadlongDebris`, `HeadlongController.Debris.cs`; Garrett, 2026-12-09) - raced headless in the real game, not looked at by a person
+
+Garrett, 2026-12-09: "rhino time arcade game needs initial debris so the first lap is fun because your plow has stuff
+to hit."
+
+**Why lap 1 was the slow one.** Since #2233 the ramp burns a tank that only ploughing fills (0.0018 a prism, empty at
+the start), and an empty tank tops the ramp out at 125 u/s. From lap 2 on, the Rhino ploughs its OWN trail from the lap
+before, so the tank fills; on lap 1 there is no trail. A hedge is a wall 4 u thick, so a pass through one pays almost
+nothing. Measured headless (below), the shipped AI's lap 1 took 48-57 s against 20-26 s for laps 3-5.
+
+**What is laid.** Rubble on the line down the middle of every leg: a clump of tumbled plain blocks (6-12 u) every
+~45 u, each a short drift 20 u round the leg's flown line (the Hermite curve through the two rings along their axes,
+`SpearlineRuins.LinePoint`, which is where pilots fly: they stray 10-40 u off the straight gate-to-gate line, and a
+first version on that line was met about one block in eight). Nothing within 120 u of a ring, in another leg's lane
+(40 u), in a hedge, on a Time crystal or in an I4 ruin or wheel sweep. Laid once when the course is raised and never
+stood back up: lap 1 meets it whole, later laps meet what the plough threw aside. Blue, like the hedges (`debrisDomain`).
+
+| | blocks a lap (median) | a blade on the flown line ploughs, lap 1 | 12 u off the line |
+|---|---|---|---|
+| I1 | 1373 | 490 blocks, 0.88 of a tank | 0.71 |
+| I2 | 1251 | 462, 0.83 | 0.66 |
+| I3 | 1230 | 449, 0.81 | 0.63 |
+| I4 | 1279 | 473, 0.85 | 0.67 |
+
+The rungs keep the same rubble, a little thinner going up (22 / 20 / 19 / 18 blocks a clump): debris is the first lap's
+fuel, not a rung's difficulty. `bash Tools/Build/headlong_course_harness/run.sh --debris` prints the table.
+
+**The AI steers down the rubble** (`aiPloughsDebris`, `TryDebrisAim`): on a leg that still has a clump lying 60-260 u
+ahead, it aims along the bearing to that clump, 450 u out (`aiDebrisAimReach`: aimed at the clump itself, 60 u away,
+the corner brake held it at cruise). A clump with under 35% of its blocks in place is ploughed and skipped. The thorn
+window (I3) still comes first. A choice of the mode's AI, not of the vessel.
+
+**Measured** in the real game (Amoebius headless race judge, the shipped Rhino AI alone, seeds 1-3, five laps; before =
+bleeding-edge 34f9aa5b; medians, lap 1 in brackets):
+
+| | I1 | I2 | I3 | I4 |
+|---|---|---|---|---|
+| Legendary, before | 140.6 s (48.5) | 153.2 (51.0) | 191.4 (56.3) | 160.8 (52.7) |
+| Legendary, debris | 109.4 (23.0) | 112.9 (22.6) | 160.8 (44.2) | 118.3 (24.4) |
+| Medium, before | 229.0 (49.4) | 223.9 (50.2) | 234.1 (55.9) | 213.2 (52.9) |
+| Medium, debris | 118.9 (22.0) | 164.1 (43.2) | 181.4 (45.8) | 148.8 (31.4) |
+
+Lap 1 now runs as fast as the laps after it at I1, I2 and I4 (Legendary). I3 gains least: the thorn window takes the
+AI off the rubble for the 400 u before each of the three thorn hedges. Every race finished. **The ladder shape is
+unchanged and still wrong** (I3 is the slowest rung and I4 sits near I1-I2, before and after); that is the course, not
+the debris (Docs/LoopAtlas/BOARD.md "ladder").
+
+**Not measured:** frame rate with ~1300 more prisms on the hedges' 780-2000 (and the I4 ruins' ~680); how it looks;
+whether a person reads the rubble as the line to follow. Held by `HeadlongDebrisTests` (7) and four negative controls in
+the harness, which also holds `FuelPerPrism` to `RhinoPloughFuelByPrismEffect`.
+
 ## 1. What the mode is asking
 
 The Rhino's ramp boost pays **full** power only while the pilot holds full throttle and

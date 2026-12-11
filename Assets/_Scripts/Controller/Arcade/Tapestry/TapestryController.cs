@@ -21,7 +21,10 @@ namespace CosmicShore.Gameplay
     /// STEALS one in three of each rival prism it touches - a steal moves the volume straight onto
     /// your score). You cannot paint wide and raid at once.
     ///
-    /// <para><b>The arena is the bare Barren cell, and there is deliberately no food web</b> - the
+    /// <para><b>The arena is the Loom</b> (<see cref="TapestryArena"/>, TapestryController.Arena.cs): spools of
+    /// neutral cloth in the Barren cell, which Dust mode steals a slab at a time.</para>
+    ///
+    /// <para><b>The cell under it is the bare Barren cell, and there is deliberately no food web</b> - the
     /// Hijack reasoning. In a cell with fauna the herbivores graze whatever the controlling colour
     /// does not own, and the leader's colour is by definition the most abundant, so a swarm would
     /// preferentially eat whatever the TRAILING team just painted - an anti-comeback current in a
@@ -37,7 +40,7 @@ namespace CosmicShore.Gameplay
     /// <see cref="TapestryTimeTurnMonitor"/> as the scene's only monitor). BUTTERFLY-ONLY is
     /// enforced by the arcade card's Vessels list.
     /// </summary>
-    public class TapestryController : MultiplayerDomainGamesController
+    public partial class TapestryController : MultiplayerDomainGamesController
     {
         [Header("Config")]
         [Tooltip("Drag TapestrySettings.asset - crystals, lead feedback and the AI's paint/raid " +
@@ -80,9 +83,11 @@ namespace CosmicShore.Gameplay
 
         public override void OnNetworkDespawn()
         {
+            MassSpaceBooks.CloseRound(gameData);   // the nucleus zone ends with the game
             StopProgressSampler();
             DisarmPainters();
             ClearElementalCrystals();
+            ClearArena();
             base.OnNetworkDespawn();
         }
 
@@ -93,6 +98,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         void ZeroCounters()
         {
+            MassSpaceBooks.OpenRound(gameData, rule);   // a books rule counts only this round (MassSpaceBooks)
             var list = gameData.RoundStatsList;
             if (list == null) return;
             for (int i = 0; i < list.Count; i++)
@@ -111,6 +117,7 @@ namespace CosmicShore.Gameplay
             // and deterministic, so every machine must lay it.
             ClearElementalCrystals();
             SpawnElementalCrystals();
+            LayArena();
 
             if (!IsServer) return;
 
@@ -252,6 +259,7 @@ namespace CosmicShore.Gameplay
             Vector3 centre = arenaCell ? arenaCell.transform.position : Vector3.zero;
             _modes.RetrySeconds = settings ? settings.aiModeRetrySeconds : 1f;
             _aiRaiding.Clear();
+            _wakes.Clear();
 
             int index = 0;
             foreach (var p in gameData.Players)
@@ -261,9 +269,11 @@ namespace CosmicShore.Gameplay
                 if (pilot == null) continue;
 
                 var captured = p;
+                int seat = index++;
                 float nextDecision = 0f;
+                float nextClaim = 0f;   // a spool run is due at GO, then after every stretch of painting
                 // Each bot orbits on its own great circle, so two painters do not lay one arc twice.
-                var axis = Quaternion.AngleAxis(index++ * 67f, Vector3.up)
+                var axis = Quaternion.AngleAxis(seat * 67f, Vector3.up)
                            * Quaternion.AngleAxis(35f, Vector3.right) * Vector3.up;
                 var start = Vector3.Cross(axis, Vector3.forward).sqrMagnitude > 1e-4f
                     ? Vector3.Cross(axis, Vector3.forward).normalized
@@ -281,10 +291,19 @@ namespace CosmicShore.Gameplay
                         _aiRaiding[captured] = ShouldRaid(captured.Domain);
                     }
                     bool raid = _aiRaiding.TryGetValue(captured, out var r) && r;
-                    _modes.Drive(captured, wantDust: raid);
-
                     Vector3 selfPos = selfTf.position;
 
+                    // A spool run (Dust mode down a spool's bore) while it is not raiding. A raid drops the run.
+                    Vector3 claimTarget = default;
+                    bool claiming = !raid && TryClaimTarget(captured, seat, selfPos, selfTf.forward, ref nextClaim,
+                        out claimTarget);
+                    if (raid) _spools.EndRun(captured);
+                    _modes.Drive(captured, wantDust: raid || claiming);
+                    if (claiming) return claimTarget;
+
+                    SampleWakes();
+                    if (raid && settings.aiWakeSampleSeconds > 0f && TryRivalWake(captured, selfPos, out var wake))
+                        return wake + selfTf.up * settings.aiDustHover;
                     if (raid && arenaCell)
                         return arenaCell.GetExplosionTarget(captured.Domain) + selfTf.up * settings.aiDustHover;
 
@@ -327,6 +346,53 @@ namespace CosmicShore.Gameplay
 
         TimeBasedTurnMonitor _clock;
 
+        // Each pilot's recent path (its WAKE: a painter lays its keys where it flies), sampled on the server for the
+        // raiders. Oldest first; trimmed to aiWakeMemorySeconds.
+        readonly Dictionary<IPlayer, List<Vector3>> _wakes = new();
+        float _nextWakeSample;
+
+        void SampleWakes()
+        {
+            if (settings.aiWakeSampleSeconds <= 0f || Time.time < _nextWakeSample) return;
+            _nextWakeSample = Time.time + settings.aiWakeSampleSeconds;
+            int keep = Mathf.Max(2, Mathf.CeilToInt(settings.aiWakeMemorySeconds / settings.aiWakeSampleSeconds));
+            var players = gameData.Players;
+            for (int i = 0; i < players.Count; i++)
+            {
+                var c = players[i];
+                var tf = c?.Vessel?.Transform;
+                if (tf == null) continue;
+                if (!_wakes.TryGetValue(c, out var list)) _wakes[c] = list = new List<Vector3>(keep + 1);
+                list.Add(tf.position);
+                if (list.Count > keep) list.RemoveAt(0);
+            }
+        }
+
+        /// <summary>
+        /// A point on a rival's wake: the sample nearest this raider across every rival's wake, advanced
+        /// <see cref="TapestrySettingsSO.aiWakeLeadSamples"/> samples toward that rival, so the raider flies DOWN the
+        /// line of fresh keys (and catches up to the painter laying it) rather than at one voxel.
+        /// </summary>
+        bool TryRivalWake(IPlayer self, Vector3 from, out Vector3 point)
+        {
+            point = default;
+            float bestSqr = float.MaxValue;
+            foreach (var kv in _wakes)
+            {
+                var c = kv.Key;
+                if (c == null || ReferenceEquals(c, self) || c.Domain == self.Domain) continue;
+                var list = kv.Value;
+                for (int i = 0; i < list.Count; i++)
+                {
+                    float d = (list[i] - from).sqrMagnitude;
+                    if (d >= bestSqr) continue;
+                    bestSqr = d;
+                    point = list[Mathf.Min(list.Count - 1, i + settings.aiWakeLeadSamples)];
+                }
+            }
+            return bestSqr < float.MaxValue;
+        }
+
         bool TryNearestCrystal(Vector3 from, out Vector3 position)
         {
             position = default;
@@ -349,6 +415,7 @@ namespace CosmicShore.Gameplay
         {
             _modes.ReleaseAll();
             _aiRaiding.Clear();
+            _wakes.Clear();
             var players = gameData != null ? gameData.Players : null;
             if (players == null) return;
             foreach (var p in players)
@@ -372,7 +439,7 @@ namespace CosmicShore.Gameplay
 
             var winnerRep = gameData.RoundStatsList
                 .Where(s => s != null && s.Domain == winningDomain)
-                .OrderByDescending(s => s.VolumeRemaining)
+                .OrderByDescending(s => MassSpaceBooks.Standing(s, rule))
                 .ThenBy(s => s.Name, System.StringComparer.Ordinal)
                 .FirstOrDefault();
             if (winnerRep == null) return;
@@ -385,6 +452,7 @@ namespace CosmicShore.Gameplay
 
             _finalResultsSent = true;
             StopProgressSampler();
+            LogMatchSummary(winningDomain, finishTime);
             DisarmPainters();
             SyncFinalScoresSnapshot(winnerRep.Name, winningDomain);
         }
@@ -411,7 +479,7 @@ namespace CosmicShore.Gameplay
                 nameArray[i] = new FixedString64Bytes(statsList[i].Name);
                 scoreArray[i] = statsList[i].Score;
                 domainArray[i] = (int)statsList[i].Domain;
-                volumeArray[i] = statsList[i].VolumeRemaining;
+                volumeArray[i] = MassSpaceBooks.Standing(statsList[i], rule);
                 stolenArray[i] = statsList[i].VolumeStolen;
             }
 
@@ -443,7 +511,7 @@ namespace CosmicShore.Gameplay
                 stat.Domain = (Domains)domains[i];
                 // The whistle's snapshot, not the live value: mass can still be destroyed in the
                 // frames after the server decided, and the board must show what was decided.
-                stat.VolumeRemaining = volumes[i];
+                MassSpaceBooks.SetStanding(stat, rule, volumes[i]);
                 stat.VolumeStolen = stolen[i];
             }
 
@@ -469,11 +537,13 @@ namespace CosmicShore.Gameplay
             StopProgressSampler();
             DisarmPainters();
             ClearElementalCrystals();
+            ClearArena();
 
             foreach (var s in gameData.RoundStatsList)
             {
                 if (s == null) continue;
                 s.VolumeRemaining = 0f;
+                s.BooksTotal = 0f;
                 s.PrismsRemaining = 0;
                 s.VolumeStolen = 0f;
                 s.PrismStolen = 0;

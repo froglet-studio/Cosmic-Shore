@@ -10,6 +10,9 @@ using Unity.Services.Core;
 // rather than imported wholesale, because that namespace's members collide with the deprecated
 // top-level ones (CS0104) - the same convention, for the same reason, as DisplayNameRegistry.cs.
 using PlayerDeleteOptions = Unity.Services.CloudSave.Models.Data.Player.DeleteOptions;
+using PlayerSaveOptions = Unity.Services.CloudSave.Models.Data.Player.SaveOptions;
+using CloudSaveItem = Unity.Services.CloudSave.Models.SaveItem;
+using CosmicShore.ScriptableObjects;
 using CosmicShore.UI;
 using CosmicShore.Utility;
 using Newtonsoft.Json;
@@ -35,12 +38,22 @@ namespace CosmicShore.Core
         /// </summary>
         static readonly HashSet<string> _failedKeys = new();
 
+        /// <summary>
+        /// The write lock the cloud returned for each key the last time this player read or wrote
+        /// it, keyed by "playerId/key" so a sign-in as another player never reuses a lock. Sent with
+        /// the next save: if another device wrote the key in between, the locks differ and the
+        /// cloud refuses the write (<see cref="CloudSaveOutcome.Conflict"/>) instead of silently
+        /// replacing the newer record. A key with no entry saves without a lock, as before.
+        /// </summary>
+        static readonly Dictionary<string, string> _writeLocks = new();
+
         // A key failing at play exit must not suppress the next session's first failure toast;
         // AnalyticsServiceFacade's constructor subscription to OnSaveFailed has no matching -=.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
         {
             _failedKeys.Clear();
+            _writeLocks.Clear();
             OnSaveFailed = null;
         }
 
@@ -67,6 +80,23 @@ namespace CosmicShore.Core
                 }
             }
         }
+
+        static string LockKey(string key)
+        {
+            string playerId;
+            try { playerId = AuthenticationService.Instance?.PlayerId ?? ""; }
+            catch { playerId = ""; }
+            return playerId + "/" + key;
+        }
+
+        static void RememberLock(string key, string writeLock)
+        {
+            if (string.IsNullOrEmpty(writeLock)) _writeLocks.Remove(LockKey(key));
+            else _writeLocks[LockKey(key)] = writeLock;
+        }
+
+        static string KnownLock(string key) =>
+            _writeLocks.TryGetValue(LockKey(key), out var writeLock) ? writeLock : null;
 
         public async Task<T> LoadAsync<T>(string key, CancellationToken ct = default) where T : class, new()
         {
@@ -97,7 +127,14 @@ namespace CosmicShore.Core
                 var result = await CloudSaveService.Instance.Data.Player.LoadAsync(keys).AsMainThread();
 
                 if (!result.TryGetValue(key, out var item))
+                {
+                    RememberLock(key, null);   // nothing stored: the next save creates it, lock-free
                     return new CloudLoadResult<T>(CloudLoadStatus.Missing);   // the cloud answered: no such key
+                }
+
+                // The lock of the version this build now holds. Remembered even when the value
+                // cannot be read below, because the repository blocks writes in that case anyway.
+                RememberLock(key, item.WriteLock);
 
                 // Primary path: the UGS SDK deserializes via Newtonsoft, so
                 // Dictionary<,> fields round-trip correctly.
@@ -163,6 +200,7 @@ namespace CosmicShore.Core
                     .DeleteAsync(key, new PlayerDeleteOptions()).AsMainThread();
                 ct.ThrowIfCancellationRequested();
                 _failedKeys.Remove(key);
+                RememberLock(key, null);
                 return true;
             }
             catch (OperationCanceledException) { return false; }
@@ -171,6 +209,7 @@ namespace CosmicShore.Core
                 // Never existed - the caller wanted it gone, and it is. The PUBLIC exception with
                 // its typed Reason, not the internal HTTP one: an internal type is not part of the
                 // package's contract and can be renamed by a patch release.
+                RememberLock(key, null);
                 return true;
             }
             catch (Exception e)
@@ -180,17 +219,19 @@ namespace CosmicShore.Core
             }
         }
 
-        public async Task<bool> SaveAsync<T>(string key, T data, CancellationToken ct = default) where T : class
+        public async Task<bool> SaveAsync<T>(string key, T data, CancellationToken ct = default) where T : class =>
+            await TrySaveAsync(key, data, ct) == CloudSaveOutcome.Saved;
+
+        public async Task<CloudSaveOutcome> TrySaveAsync<T>(string key, T data, CancellationToken ct = default) where T : class
         {
             if (!IsAvailable)
             {
                 // Offline / not signed in - expected. Stay silent; the repository keeps
                 // the data dirty and the debounce loop retries once we reconnect.
-                return false;
+                return CloudSaveOutcome.Unavailable;
             }
 
             bool alreadyFailing = _failedKeys.Contains(key);
-            var payload = new Dictionary<string, object> { { key, data } };
             Exception last = null;
 
             for (int attempt = 0; attempt <= RetryBackoffMs.Length; attempt++)
@@ -198,19 +239,36 @@ namespace CosmicShore.Core
                 if (attempt > 0)
                 {
                     try { await Task.Delay(RetryBackoffMs[attempt - 1], ct); }
-                    catch (OperationCanceledException) { return false; }
+                    catch (OperationCanceledException) { return CloudSaveOutcome.Failed; }
                 }
 
                 try
                 {
-                    await CloudSaveService.Instance.Data.Player.SaveAsync(payload).AsMainThread();
+                    // Read the lock per attempt: a retry after a blip must send the same lock, and
+                    // a load that ran meanwhile may have moved it on.
+                    var payload = new Dictionary<string, CloudSaveItem> { { key, new CloudSaveItem(data, KnownLock(key)) } };
+                    // The options argument is explicit for the same reason as DeleteAsync: the
+                    // option-less overload is the deprecated one.
+                    var newLocks = await CloudSaveService.Instance.Data.Player
+                        .SaveAsync(payload, new PlayerSaveOptions()).AsMainThread();
+                    if (newLocks != null && newLocks.TryGetValue(key, out var newLock))
+                        RememberLock(key, newLock);
 
                     if (alreadyFailing)
                     {
                         _failedKeys.Remove(key);
                         CSDebug.LogVerbose(CSLogChannel.CloudData, $"[UGSCloudSaveProvider] Save '{key}' recovered.");
                     }
-                    return true;
+                    return CloudSaveOutcome.Saved;
+                }
+                catch (CloudSaveConflictException)
+                {
+                    // Another device wrote this key since we read it. Retrying with the same lock
+                    // fails the same way, and dropping the lock would overwrite the newer record:
+                    // hand it back to the repository to reload and merge. Not a failure episode,
+                    // so no toast and no cloud_save_failed event.
+                    CSDebug.LogVerbose(CSLogChannel.CloudData, $"[UGSCloudSaveProvider] Save '{key}' conflicts with a newer cloud write.");
+                    return CloudSaveOutcome.Conflict;
                 }
                 catch (Exception e)
                 {
@@ -228,11 +286,13 @@ namespace CosmicShore.Core
                 // Toast + analytics touch Unity/SOAP state - marshal to main thread.
                 await MainThreadDispatcher.SwitchToMainThreadAsync();
                 Debug.LogError($"[UGSCloudSaveProvider] Save '{key}' failed after {RetryBackoffMs.Length + 1} attempts: {last?.Message}");
-                ToastNotificationAPI.Show($"Failed to save data: {last?.Message}", ToastKind.Error);
+                var toast = TemplateText.Fill(CloudSaveNoticeConfigSO.LoadOrDefault().SaveFailed, "error", last?.Message);
+                if (!string.IsNullOrEmpty(toast))
+                    ToastNotificationAPI.Show(toast, ToastKind.Error);
                 OnSaveFailed?.Invoke(key);
             }
 
-            return false;
+            return CloudSaveOutcome.Failed;
         }
     }
 }

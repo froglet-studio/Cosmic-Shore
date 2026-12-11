@@ -183,7 +183,7 @@ never fold it into a fix for something else.
   empty slot in a serialized array — was the only candidate, and no amount of guessing about
   the callee was needed. (2) Before trusting the deepest frame, check whether Mono is
   **inlining frames away**: find a known one-line delegating method in the *same log*
-  (`ShardToggleActionSO.StartAction`, an expression-bodied `=> exec?.Toggle(...)`). If its
+  (it was `ShardToggleActionSO.StartAction` here, an expression-bodied `=> exec?.Toggle(...)`, since deleted). If its
   frame is present, small calls are not being elided, so the deepest frame really is where
   the throw happened and the callee is exonerated. Skip this and you will go read six effect
   implementations looking for a null that was in the array all along.
@@ -889,7 +889,7 @@ never fold it into a fix for something else.
   wrong submesh", where the material order and `_domainMaterialSlot` were swapped together.)
 - **`using System;` + `using UnityEngine;` is CS0104 on `Object`, `Random` and `Debug`, and this
   repo's convention is a `using` ALIAS, not per-site qualification** (`using Object =
-  UnityEngine.Object;` — see `InterfaceReference.cs`, `AOERadialBlocks.cs`, `CSDebug.cs`). A
+  UnityEngine.Object;` — see `ScriptableEvent.cs`, `AOERadialBlocks.cs`, `CSDebug.cs`). A
   naive detector cries wolf on all of them: make it alias-aware (skip a file with
   `^using <Name>\s*=`) or it reports 65 hits where there are two. The alias also covers the
   *next* bare use, which per-site qualification does not.
@@ -1238,3 +1238,13 @@ pointing at a parent that no longer exists. `author_voyage_window.py`'s `subtree
 kinds. Its `validate` then proves that no local `{fileID: N}` dangles anywhere in the file; that check is what makes the
 delete trustworthy. A copy that keeps the instance (QuestsView from MissionView, 2026-11-08) needs nothing special,
 because fileIDs are local to the file.
+
+### Trap: a prefab modification's `propertyPath` may be single-quoted, and a regex without the quote misses it
+
+Unity writes `propertyPath: 'm_Materials.Array.data[3]'` (quoted, because of the brackets) in some prefabs and the
+bare form in others; Goby.prefab and Squirrel.prefab carry the quoted one. A reader written against the bare form
+reports "no override" and every later check describes the wrong materials: the domain-share gate on
+`cece/affectionate-ritchie-sekkmk` (2026-12-02) read the Goby and Squirrel as wearing `GreenAccent` on the Domain slot,
+which their quoted overrides had replaced with `BlueBaseOpaque`. Match `'?m_Materials\.Array\.data\[(\d+)\]'?`, and
+the `target:` line may wrap (`guid: <g>,\n        type: 3}`), so use `\s+` there. `author_engine_flare_assets.py`'s
+`MODIFICATION` regex is a worked example; its `--self-test` feeds it the quoted, wrapped shape.

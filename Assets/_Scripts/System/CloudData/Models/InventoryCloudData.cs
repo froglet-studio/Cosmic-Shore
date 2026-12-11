@@ -11,11 +11,13 @@ namespace CosmicShore.Core
     /// per device (<see cref="AccountInventory.DeviceImportDone"/>).</para>
     /// </summary>
     [Serializable]
-    public class InventoryCloudData
+    public class InventoryCloudData : ISchemaVersionedRecord
     {
         public const int CurrentSchemaVersion = 1;
 
         public int SchemaVersion = CurrentSchemaVersion;
+        int ISchemaVersionedRecord.StoredSchemaVersion => SchemaVersion;
+        int ISchemaVersionedRecord.BuildSchemaVersion => CurrentSchemaVersion;
         public AccountInventory Inventory = new();
     }
 }

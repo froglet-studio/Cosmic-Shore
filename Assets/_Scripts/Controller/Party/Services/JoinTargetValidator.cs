@@ -57,6 +57,22 @@ namespace CosmicShore.Gameplay
             string expectedSessionId,
             bool asSpectator,
             bool offlineSession,
+            out string message) =>
+            Validate(onlinePlayers, targetPlayerId, expectedSessionId, asSpectator, offlineSession,
+                     DroppedPartySession.SawDrop(expectedSessionId), out message);
+
+        /// <summary>
+        /// The rule itself. <paramref name="sawSessionDrop"/>: this machine was just bounced out of
+        /// <paramref name="expectedSessionId"/> (<see cref="DroppedPartySession"/>), so a row that still shows that
+        /// session as full is counting a host who is gone (B58).
+        /// </summary>
+        public static JoinTargetVerdict Validate(
+            IEnumerable<PartyPlayerData> onlinePlayers,
+            string targetPlayerId,
+            string expectedSessionId,
+            bool asSpectator,
+            bool offlineSession,
+            bool sawSessionDrop,
             out string message)
         {
             message = string.Empty;
@@ -104,6 +120,12 @@ namespace CosmicShore.Gameplay
             // IS the party size, so a full party has no seat to watch from either.
             if (target.PartyMaxSlots > 0 && target.PartyMemberCount >= target.PartyMaxSlots)
             {
+                // B58: the row is the stale advertisement of a party we watched end. It is not full, it is over.
+                if (sawSessionDrop)
+                {
+                    message = $"{name}'s party is no longer available.";
+                    return JoinTargetVerdict.SessionChanged;
+                }
                 message = $"{name}'s party is full.";
                 return JoinTargetVerdict.PartyFull;
             }

@@ -9,6 +9,64 @@
 > through waypoints, and win the track". The nests of §0 (2026-11-04 to 11-07) stay in the code behind
 > `nestsAtGates`, authored OFF; the places (§0's plants and creatures) stay on.
 
+> **Since 2026-12-09 the lap is CLUMPS OF RINGS ACROSS THE CELL** (Garrett: "thresher and tiger moth have abilities that
+> are fun for covering large distances at once. their time arcade maps at all intensity levels need to be designed to
+> send players across the cell to different clumps of rings"). Section 00 below. Sections 1 and 3 (Headlong's octagon,
+> the corner ladder) are the record of the circuit it replaced.
+
+## 00. Clumps across the cell (Garrett, 2026-12-09)
+
+The octagon's legs were 470 to 610 u, so the Thresher's best move (an aimed launch, x4.8, up to 2,299 u/s, carrying about
+1,450 u above cruise before it bleeds out) was always thrown wide of the next corner. Now a lap is three or four CLUMPS on
+opposite sides of the cell, and every leg between two clumps is a crossing of the cell.
+
+- **A crossing** runs 1,000 to 1,540 u from the clump's last ring to the next clump's first: 8 to 12 s at the 125 u/s
+  cruise, about a second after an aimed launch. Every crossing is more than twice a ceiling sling's 90 % bleed (404 u),
+  so the boosted launch, not the plain sling or the cruise, is the way across.
+- **A clump is a hairpin round one point.** Its three rings stand on an arc about the clump's centre, tangent to the
+  crossing that arrives and to the one that leaves, so the arc turns the flight from one crossing onto the next. Plant at
+  the centre, swing through the rings, and the last ring already faces the next crossing: let go there. A pilot who never
+  slings flies the arc at cruise (every corner at least 1.6 times the 60 u cruise circle).
+- **The ladder:**
+
+  | | I1 | I2 | I3 | I4 |
+  |---|---|---|---|---|
+  | Shape | triangle, 3 clumps | triangle, 3 clumps | tetrahedron, 4 clumps (leaves the spawn plane) | tetrahedron, 4 clumps |
+  | Hairpin radius | 260 u (holds a ceiling sling, 229 u) | 210 u | 180 u | 150 u |
+  | Wander off the shape | 8 deg | 14 deg | 12 deg | 18 deg |
+  | Mouth | 96 | 72 | 58 | 46 |
+  | Rings a lap / a race (2 laps) | 9 / 18 | 9 / 18 | 12 / 24 | 12 / 24 |
+  | Crossings (400 seeds) | 1,094..1,222 u | 1,150..1,381 u | 1,074..1,417 u | 1,001..1,540 u |
+  | Hairpin legs | 245..268 u | 188..221 u | 164..190 u | 129..162 u |
+  | Lap (median) / race | 4,985 / 9,970 u | 4,986 / 9,972 u | 6,470 / 12,940 u | 6,423 / 12,845 u |
+
+  The octagon's race was 9.4 to 10.4 k u at every rung, so I1 and I2 are the same length and I3 and I4 are about 25 %
+  longer at cruise; most of the extra is crossing, which a launch flies in a second.
+- **Ring 0 is on the spawn pole** (every pilot on the equatorial spawn ring is the same distance from it), the lap's
+  orientation is spun by the seed, and every mouth stays inside the shell (measured [700, 1016] u against [480, 1060]).
+- **The Belfry rides on top unchanged, except for one rule:** a mace hangs only over a leg of at least
+  `ThresherBelfry.MaceMinLeg` (400 u), so the maces swing across the crossings and never inside a hairpin, and "every
+  other straight" (I2) counts crossings. Per lap: I2 2 maces, I3 4, I4 8 (two a crossing); moving prisms at most
+  45 / 82 / 128 / 448, the same 448 at I4 as before. The I4 garden ruins stand on the crossings (a hairpin leg is under
+  Spearline's 380 u minimum), the closing crossing bare: 254 to 760 standing prisms a lap.
+- **The race length is the course's.** `ThresherTimeCourseSource.AuthoredGateTarget` answers laps x
+  `ThresherTimeCourse.RingsPerLap` (18 / 18 / 24 / 24); `thresherTimeGateTarget` (16) sized the octagon and is only the
+  pre-race placeholder now. The comeback rate (0.45 a gate) was sized on 16, so a quarter-race deficit now buys a little
+  more (5-6 gates, 2.3-2.7 levels).
+- **Code.** `ThresherTimeCourse.Build` and `ClumpSettings` (pure); `ThresherTimeCourseSource.Build` calls it. The octagon's
+  `ForIntensity`, `GatesPerLap` and `BaseRadius` are gone; the card art harness and the sight-line audit lay the clump lap.
+  Tests: `ThresherTimeCourseTests` (closed lap, pole, shell, mouths apart, every crossing crosses the cell to a clump of its
+  own, hairpins flyable at cruise and tightening, rings face the flight, ladder, determinism, the Belfry's maces on the
+  crossings and its budget), `ThresherTimeRuinsTests` (ruins on crossings only). All of them, with `ThresherBelfryTests`,
+  run without Unity: `bash Tools/Build/thresher_time_course_harness/run_tests.sh --self-test` (37 tests, five negative
+  controls).
+- **Not done.** Never flown. The AI flies gate to gate as before and its trained launch policy
+  (`ThresherAIBoostPolicy_ThresherTime`) was fitted on the octagon; it relearns automatically on the new lap.
+  `Tools/Build/thresher_time_sim.py` (the offline race model the Compute evaluator uses; Compute is paused) still models
+  the octagon. The card art PNG was not re-rendered. What to look for when it is flown: do you plant at a clump and
+  launch across, or cruise the crossings? Is a crossing at cruise long enough to feel like a penalty (it should), and
+  does the I4 race land near the octagon's times or longer?
+
 ## 0a. The Belfry: a clockwork course (Yash, 2026-11-07)
 
 > "can't we make the time game of thresher different, it should be about the time element"
@@ -87,6 +145,75 @@ form, the budget).
   AI flies through the ring's centre while the I4 shutters sweep across it, and it does not time them yet. That is the
   next lever (wait or arrive on the shutters' open beat), and I4 is still about twice the pre-Belfry 111 s.
 - The AI numbers are authored by the generator (`BELFRY_AI_FIELDS`, checked equal to the C# defaults).
+
+## 0b. Garden ruins round the line at I4 (Yash, 2026-11-24)
+
+The update Spearline got (SPEARLINE.md §2a), here: at intensity 4 the legs between the rings run through the ruins of
+old flora gardens. Decoration only: plain prisms with the game's own rules (a hull, the ball or a blast breaks them,
+nothing grows back), and nothing reads or writes a vessel. No ruins at I1-I3.
+
+- **Spearline's generator is called, not copied.** `ThresherTimeRuins.Lay` hands `SpearlineRuins.Lay` this course's
+  eight gates. One ruin to a leg, the seven kinds taking turns (pergola, flower head, vines, a wall with a doorway, a
+  tunnel, a 3D maze, a turning wheel); the leg that closes the lap carries none; only legs of 380 u or more.
+- **The Belfry's clearances.** The rings swing here, so the numbers are this mode's (`ThresherTimeRuins.ForIntensity`):
+  - the clear lane is **140 u** (Spearline's is 60): the I4 ring swings 94 u from rest, plus its 46 u mouth, so the
+    line between any two poses of a leg's rings stays open by a mouth's width;
+  - no ruin prism within **140 u** of a ring's mouth at rest (Spearline's 120 + 20), which leaves at least 40 u to a
+    ring at any point of its swing.
+- **Out of the maces' way.** A ruin prism that would stand where a mace swings is not laid, and a wheel that would
+  turn through one is left out whole, so a danger mace is never hidden inside a ruin.
+- **Colours.** One domain colour a ruin, Jade, Ruby, Gold in turn (`ruinDomains` on the controller; empty = Blue), so
+  they read apart from the Belfry's Blue rings, chains, maces and shutters.
+- **The wheel** turns at 25 deg/s, posed every frame off the Belfry's shared clock, so every peer sees the same angle.
+  It is the only ruin that sweeps the line (its hub and the gaps between its spokes are open).
+- **How much.** Measured headless on 12 seeds: 830 to 1,190 standing prisms a lap on all seven legs (the Belfry itself
+  is 448 at I4); about 20 to 80 a lap are left out for the maces. A wheel was laid on 6 of the 12 courses.
+- **Code.** `ThresherTime/ThresherTimeRuins.cs` (pure), `ThresherTimeController.Ruins.cs` (the hook: `LayRuins` after
+  the Belfry is raised, `TickRuins`, `ClearRuins`). Tests: `ThresherTimeRuinsTests`.
+- **Not done.** Compiled and tested outside Unity only (§7); nobody has seen it. The AI does not know the ruins are
+  there: it flies its line, which the lane keeps clear, but a planted orbit swings wide of it. The frame cost of the
+  extra prisms at I4 is not measured.
+
+## 0c. Fun pass, on paper (PLAYBOOK step 1; 2026-12-01)
+
+Nothing in the mode changed in this pass: it is the one Thresher game that has been raced in Unity, and its numbers
+are Yash's own. This is the scoring, and what to look for.
+
+The Thresher's Time ability is the **Plant** (brake, pivot, launch; Time scales how fast the spin winds up, x1 to
+x1.75) and, at Time 5, **Anchor Ward** (danger prisms cannot drain a planted Thresher). Scored 0-10 on the six
+dimensions of `Docs/AI_SYSTEM/TIME_GAME_FUN_SCORES.md` (it scored 6 / 7 / 7 / 5 / 4 / 4 on 2026-10-27, before the
+aimed launch, the Belfry and the ruins):
+
+| Verb | Flow | Ladder | Feedback | Rivals | Fairness | Fun | Floor |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| 7 | 7 | 6 | 5 | 6 | 5 | 6.0 | 5 Feedback, Fairness |
+
+- **Verb 7.** The sling wins: an AI that launches aimed won every race of section 4's table, and the cruise-only
+  seat cleared 6 to 15 of 16 rings. The Belfry makes winding up sooner worth a window.
+- **Ladder 6.** The AI's median with the Belfry is 89 / 120 / 148 / 218 s at I1-I4 (section 0a): three even steps and
+  then a jump. At I4 it flies through the shutters and breaks about 890 Belfry prisms a race.
+- **Feedback 5.** The toasts are Redline's race beats. Nothing marks a clean thread or a launch.
+- **Rivals 6.** The AI raced and finished every rung in Unity. It still does not time the I4 shutters.
+- **Fairness 5.** People finished I1 (Garrett, 64.6 s), I2 (106.1 s) and I4 (Shombith, 120.1 s) before the Belfry.
+  Nobody is recorded on the Belfry or the I4 ruins.
+
+**The ladder with the standard element ladder.** I2 starts every hull at Time 5: the spin winds up 1.375 times as
+fast, and Anchor Ward is on. Anchor Ward does nothing until there is danger on the course, which is I3 (danger mace
+heads) and I4 (the shutters, two maces a straight). So the top two rungs ask for the one thing the upgrade gives:
+plant beside the ring, where the danger cannot drain you, and launch through on the open beat. Whether a pilot finds
+that is the thing to watch at I3.
+
+**About 90 seconds a rung.** Two laps is 89 s for the AI at I1 and near a person's times at I1 and I2. I3 and I4 run
+long for the AI (148 and 218 s) because it ploughs the danger; a person's time on the Belfry is not known. Nothing was
+changed: the levers, if I3 and I4 prove long for a person too, are the lap count (`thresherTimeGateTarget` 16, two
+laps of eight rings; one number for every rung today) and the shutters' gap (`ThresherBelfry`: each bar stays 15 % of
+the mouth's radius out from the middle when shut, a 14 u gap in the 46 u mouth). An unmerged branch,
+`claude/thresher-time-upgrade-624536` (2026-11-11, "the Carillon"), widened that gap among other things; it was never
+flown.
+
+**What to look for when it is flown:** I1, does a first lap read (the lime ring, the arrow, the gentle swing)? I2, is
+a sling worth it against the 55 u/s ring? I3, do you plant by the danger maces? I4, is the shutter gap threadable on
+the beat, and is the race near two minutes or near four?
 
 ## 0. Targets: a nest to break at every gate (Yash, 2026-11-04)
 
@@ -359,8 +486,8 @@ human who slings will beat it.
 
 | Knob | Where | Shipped |
 |---|---|---|
-| race length (laps × rings) | `Resources/EndConditionOverrides` → `thresherTimeGateTarget` | **24** |
-| laps | `MinigameThresherTime.unity` → `ThresherTimeController.laps` | **3** |
+| race length (laps × rings) | `Resources/EndConditionOverrides` → `thresherTimeGateTarget` | **16** (24 until 2026-10-26) |
+| laps | `MinigameThresherTime.unity` → `ThresherTimeController.laps` | **2** (3 until 2026-10-26) |
 | rings per lap / base circle | `ThresherTimeCourse.GatesPerLap` / `.BaseRadius` | **8** / **800** |
 | corner profile, spread, floor, mouth, presentation | `ThresherTimeCourse.ForIntensity` | §3 |
 | AI commit / lead / through | scene → `GateRaceController` | 135 / 150 / 100 |
@@ -407,16 +534,22 @@ circuits' recipe in `render_card_backgrounds.py`.
   Thresher chain harness's stubs and flying `ThresherAnalogTriggerTests`'s stand-in pilot (the same
   `Flight` model) at full-throttle cruise.
 
+- **The I4 ruins (§0b, 2026-11-24)**: `ThresherTimeRuinsTests` compiled with Roslyn against the Spearline harness's
+  shims and run, **7/7** on 12 seeds, and watched failing under two mutations (mace filter off: the mace test and its
+  control; Spearline's own lane and a narrower ring margin: the lane and ring tests). The game assembly was compiled
+  with Unity's own compiler arguments outside the editor (no error in this mode's files). Not compiled in the editor,
+  no edit-mode run in Unity, never seen in Play.
+
 ### In-editor verification
 
 1. **Arcade card.** Menu → Arcade: **Thresher Time** appears, clickable on a fresh account; its launch
    panel pins the vessel to **Thresher**.
 2. **Launch at intensity 1, 2 players.** Eight rings bloom in a closed loop; your next gate is lit and
-   the objective arrow points at it. The goal row reads 0/24.
+   the objective arrow points at it. The goal row reads 0/16.
 3. **Sling a lap.** Plant (LT full), wind in (RT), let go on the next leg's line. A long slack orbit
    then a wind-in should leave at well over 400 u/s and bleed to cruise inside two seconds. At
    intensity 1 every corner can be taken with a sling running.
-4. **Lap wrap.** After gate 8 the lit ring returns to gate 1 and the goal row reads 8/24.
+4. **Lap wrap.** After gate 8 the lit ring returns to gate 1 and the goal row reads 8/16.
 5. **Intensity 4.** A median lap is a triangle: two near-hairpins (~100–120 u) that throw a sling wide
    and a third (~200 u) that holds most of one. Planting at the hairpins should be the fast line.
 6. **AI.** Add AI Threshers: they steer and thread rings at cruise. At a sharp corner (the next ring 70°+
@@ -427,6 +560,9 @@ circuits' recipe in `render_card_backgrounds.py`.
 8. **Regressions.** Grizzly Time, Redline and Headlong unchanged.
 9. **The ball threads (2026-10-19).** Fly past the lit ring just outside its mouth and swing the ball
    through it: the ring counts once and the next one lights. A respawn beside a ring threads nothing.
+10. **Ruins (2026-11-24).** Intensity 4: each leg but the last runs through a ruin in Jade, Ruby or Gold, the lane to
+    the swinging ring is open, no mace swings through a ruin, the wheel (not on every course) turns. Intensities 1-3:
+    no ruins. Frame rate at I4 against before.
 
 ## 8. Known limitations / follow-ups
 

@@ -29,8 +29,8 @@ GateRaceScoringRuleSO. The clone swaps FIVE things and inherits the rest:
      shares an id with its donor.
   5. the arcade card's Vessels list: Thresher, not Grizzly.
 
-THE CIRCUIT GENERATOR IS SHARED, NOT CLONED. ThresherTimeCourse supplies the Thresher's settings to
-HeadlongCircuit.Generate; ThresherTimeCourseTests asserts the ladder over 400 seeds.
+THE COURSE: since 2026-12-09 ThresherTimeCourse.Build lays CLUMPS of rings across the cell (until then it supplied the
+Thresher's settings to HeadlongCircuit.Generate); ThresherTimeCourseTests asserts the lap over 400 seeds.
 """
 import os
 import re
@@ -65,6 +65,11 @@ SCRIPT_PATHS = {
     # check_ai_no_state_writes.py walks it.
     "ThresherBelfryAI":        f"{MODE_DIR}/AI/ThresherBelfryAI.cs",
     "ThresherBelfryAITests":   "Assets/_Scripts/Tests/Editor/ThresherBelfryAITests.cs",
+    # The garden ruins at I4 (2026-11-24, Yash): Spearline's generator called with this course's gates and the
+    # Belfry's clearances. ruinDomains is a field of the partial, outside this generator's block of the scene.
+    "ThresherTimeRuins":       f"{MODE_DIR}/ThresherTimeRuins.cs",
+    "ThresherTimeControllerRuins": f"{MODE_DIR}/ThresherTimeController.Ruins.cs",
+    "ThresherTimeRuinsTests":  "Assets/_Scripts/Tests/Editor/ThresherTimeRuinsTests.cs",
 }
 DOC = "Assets/_Scripts/Controller/Arcade/THRESHERTIME.md"
 CARD = "Assets/_SO_Assets/Games/ArcadeGameThresherTime.asset"
@@ -230,10 +235,16 @@ CELL_BLOCK = (_listing("CellConfigs", OWN_CELLS) + "  cellTypeChoiceOptions: 1\n
 # to size the circuit and the turn monitor asks the controller for the target, so the finish line
 # and the course cannot be different lengths. Kept in sync with
 # EndConditionOverridesSO.DefaultThresherTimeGateTarget.
+#
+# Since 2026-12-09 the lap is CLUMPS of rings across the cell (ThresherTimeCourse.Build): its ring count is a property
+# of the rung (clumps x rings a clump), and ThresherTimeCourseSource.AuthoredGateTarget answers laps x that. The
+# End Game Conditions' thresherTimeGateTarget (16, two laps of Headlong's eight-ring octagon) is kept as authored and
+# no longer shapes the course; the turn monitor races to the laid course's length either way.
 LAPS = 2
-RINGS_PER_LAP = 8                 # ThresherTimeCourse.GatesPerLap
+RINGS_PER_LAP = 8                 # the octagon's, for the End Game Conditions' nominal target only
 GATE_TARGET = LAPS * RINGS_PER_LAP
-BASE_RADIUS = 800                 # ThresherTimeCourse.BaseRadius
+CLUMPS = [3, 3, 4, 4]             # ThresherTimeCourse.ClumpSettings.Clumps, I1-I4
+RINGS_PER_CLUMP = 3               # ThresherTimeCourse.ClumpSettings.RingsPerClump
 
 # AI approach geometry. An AI Thresher races at cruise between its slings (ThresherSlingAIPolicySO presses
 # LT + RT only at a 70+ deg corner, 2026-10-26; before that it never slung), so it races at cruise - at most 0.9 throttle,
@@ -526,10 +537,15 @@ def read_or_empty(rel):
 
 
 _course = read_or_empty(SCRIPT_PATHS["ThresherTimeCourse"])
-for const, want in (("GatesPerLap", RINGS_PER_LAP), ("BaseRadius", BASE_RADIUS)):
-    m = re.search(rf"public const (?:int|float) {const} = (\d+)f?;", _course)
-    if not m or int(m.group(1)) != want:
-        errors.append(f"ThresherTimeCourse.{const} is not {want}")
+_m = re.search(r"Clumps = new\[\] \{ ([0-9, ]+) \}\[i\],", _course)
+if not _m or [int(x) for x in _m.group(1).split(",")] != CLUMPS:
+    errors.append(f"ThresherTimeCourse.ClumpSettings.Clumps is not {CLUMPS}")
+_m = re.search(r"RingsPerClump = (\d+),", _course)
+if not _m or int(_m.group(1)) != RINGS_PER_CLUMP:
+    errors.append(f"ThresherTimeCourse.ClumpSettings.RingsPerClump is not {RINGS_PER_CLUMP}")
+if "ThresherTimeCourse.RingsPerLap(intensity) * LapsPerRace(intensity)" not in read_or_empty(
+        "Assets/_Scripts/Controller/Arcade/ThresherTime/ThresherTimeCourseSource.cs"):
+    errors.append("ThresherTimeCourseSource.AuthoredGateTarget is not laps x the rung's rings a lap")
 
 _end = read_or_empty("Assets/_Scripts/ScriptableObjects/EndConditionOverridesSO.cs")
 for pat, what in ((r"DefaultThresherTimeGateTarget\s*=\s*(\d+);", "DefaultThresherTimeGateTarget"),

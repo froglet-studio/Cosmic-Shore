@@ -23,6 +23,7 @@ ls "$REFDIR"/*.dll | sed 's/^/-r:/' > "$OUT/refs.rsp"
 SB="$ROOT/Tools/Build/switchback_sim_harness"
 printf '"%s"\n' "$ROOT/Tools/Build/skimrace_sim_harness/UnityShim.cs" "$SB/ShimExtra.cs" "$SB/NUnitShim.cs" "$SB/TestRunner.cs" \
   "$ROOT/Assets/_Scripts/Controller/AI/NoseLeadSteering.cs" \
+  "$ROOT/Assets/_Scripts/Utility/Foundation/MathfNoAlloc.cs" \
   "$ROOT/Assets/_Scripts/Tests/Editor/NoseLeadRollTests.cs" > "$OUT/tests.rsp"
 "$DOTNET" "$CSC" -nologo -langversion:latest -nostdlib -noconfig -optimize+ "@$OUT/refs.rsp" \
   -nowarn:CS1591,CS0067,CS0649,CS0414,CS1574,CS0169,CS8632,CS0108,CS1587,CS0219 \

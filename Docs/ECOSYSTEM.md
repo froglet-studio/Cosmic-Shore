@@ -314,6 +314,15 @@ Phase is the single dial the rest of the ecology reads:
   friendly avoidance, ignore danger prisms (L2). The cell only leaves Frenzy when
   an active force eats its mass back below the Frenzy exit threshold.
 
+**A mode's rule set may move the Frenzy rung onto one domain** (Garrett, 2026-12-01; only the voyages today):
+`CellRuleSetSO.FrenzyMeasure = LargestDomain` makes the Frenzy rung read the largest single domain's live volume
+(`Cell.LargestDomainVolume`: Jade, Ruby or Gold, every source, the controlling squad's own included) against the same
+`FrenzyEnterVolume` / `FrenzyExitVolume` buffer; Restless and the prism-count backstop keep reading the whole cell
+(`CellPhaseRules.Compute(volume, frenzyVolume, ...)`). The voyage harbour lays `MissionCellRules.asset` over every cell
+(`Cell.SetModeRules`), which also moves the fauna cadence to 120 s with the amount per tick scaled to keep the rate
+(caps unchanged) and blocks every Ark's regrowth during a Frenzy (`ArkReactor.MayHeal`). With no rule set, nothing here
+changes. Decision record: `Docs/Voyages/HANDOFF.md` §8.
+
 ---
 
 ## 2. Full ecosystem diagram
@@ -1358,6 +1367,52 @@ opposing-domain diet) — the split activates only where a `NucleusPrefab` exist
   modes author ONE fauna species. `SpawnProfileSO.SeedFullWaveEveryTick` switches
   the tick from deficit-seeding to a full fresh wave (cap-clamped) so every cycle
   visibly births a brood; population remains starvation/cap-bounded.
+- **The opt-in scored wave clock (2026-12-02; off in every profile, NOT COMPILED OR RUN in Unity).**
+  `SpawnProfileSO.UseScoredWaveClock` (serialized `useScoredWaveClock`) makes a cell that uses
+  `IntensityWiseLifeSpawner` (IntensityWise or CourseVariantWise) raise the same event **once per period for all
+  its species together**. With it off, that spawner still raises none. Every other cell uses
+  `RandomLifeSpawner`, which ignores the setting.
+  - **ON replaces this spawner's normal fauna loops.** There's no `InitialSpawnCount` batch or
+    `FaunaSpawnIntervalSeconds` spacing, no `FaunaSpawningEnabled` mass gate (the production hold still applies)
+    and no aggression speed-up. It uses `InitialFaunaSpawnWaitTime`, full-wave `PopulationSize` rules, the caps and
+    `FaunaFoodFloor`. **The normal loops use neither that wait nor that food floor, so set both on purpose.** Unbanded
+    creatures hatch near, and head for, the densest mass. A feeding lure comes first; with no mass, they use the
+    crystal or cell centre. The normal loops hatch them at the centre, heading for the crystal (or the centre if
+    there is none). A fauna pen can still move either kind's hatch point or goal. Banded species use their band
+    either way.
+  - **Each wave:** before hatching, one `TryGetNucleusClaim` call sets both the colour and `NucleusControlled`
+    if it succeeds. If it fails, `ControllingDomain` picks the colour and the wave never scores, even if a claim
+    lands between the two reads. A claim won or lost mid-hatch doesn't change that wave. Species hatch in roster
+    order and share 6 spawn attempts a frame; a failed spawn uses one of them. Release windows run one species at a
+    time. Then comes one event, then a full period's wait, so a late wave is never made up. `SpawnedCount` is the
+    number actually born. An empty wave still sends its event, so a claimed one can score.
+  - **This isn't `RandomLifeSpawner`'s timing.** That reads the claim **after** its hatch, sends its planned count and
+    always rolls each species' start chance. The clock skips the roll at a chance of 1 or more, because
+    `Random.value` can be exactly 1 and even a chance of 1 could lose. If every species loses its roll, the clock
+    stays off until the spawner restarts, so a scored profile must give every species a chance of at least 1.
+    Unlike `RandomLifeSpawner`, which reads its period once, the clock reads it again after every event. Its amounts
+    are re-read every wave, so an old period could change the spawn rate if mode rules change. A wait already running
+    isn't shortened, so one wave can still mix the old wait with new amounts. After a restart, the timer ring can show
+    old progress until the clock's first wave, as `RandomLifeSpawner`'s can.
+  - **Refused setups:** full waves off, an active spawn ring, any flora, a satellite cell, or no species that can
+    hatch. One error gives every reason at each start, and **this spawner hatches no fauna**: it never falls back to
+    the normal loops. A refusal doesn't stop flora. They start first, so they may already be planting, and a GO restart
+    repeats their first batch.
+  - **Each game's own checks** must prove that **only one cell, of any choice type, can send a wave event that
+    scores**. Scoring ignores the cell ID, so a `RandomLifeSpawner` cell with a nucleus and fauna can count even with
+    the clock off. The intended cell must be IntensityWise with a nucleus, and its profile must meet every rule
+    above. **CourseVariantWise support isn't approved for games.**
+  - **Before it's used:** a local, uncommitted test copy may turn it on only with its own approval. Before the
+    **first game that turns it on can merge**, these must pass (check numbers are in
+    `Docs/UNITY_VERIFICATION_CHECKLIST.md`): the Unity compile; the full EditMode suite; P1 for every cell it could
+    affect; P2's normal start and that game's relevant refusal; P3; P4; that game's GO, stop, restart and scoring
+    checks (P7); and its I1-I4 and one-cell checks (P8). It also needs a clear person-approved flight. The other Play checks
+    stay NOT RUN, but **any behaviour the game depends on must pass before it merges**. Two-machine checks must
+    pass before anyone calls it multiplayer-ready or releases it as a networked game. If it would be playable over
+    the network after merging, they must pass before the merge. Don't call network scoring proven before then.
+  - **The first change that turns it on must also fix two old texts,** after its own lane check: the `WormFauna.cs`
+    comment that says only `RandomLifeSpawner` raises this event, and the `CellRuntimeDataSO.cs` tooltip that says
+    "per species loop".
 - **Collider budget.** Zero new colliders/physics queries; nucleus checks are O(1)
   squared-distance tests inside existing loops; targeting grids shrink (interior
   mass excluded).
@@ -3180,8 +3235,9 @@ animal population. A worm's growth rate is therefore a property of the **biome**
 in rather than of the species — which is the point.
 
 **Read the PERIOD, never the wave event.** `CellRuntimeDataSO.OnFaunaWaveSpawned` is
-raised by `RandomLifeSpawner` *only*; `IntensityWiseLifeSpawner` does not raise it. An
-event subscription would therefore have been dead code in every IntensityWise cell — the
+raised by `RandomLifeSpawner`; `IntensityWiseLifeSpawner` raises it only where a profile
+turns on the scored wave clock (§13), and none does yet. An event subscription would
+therefore have been dead code in every other IntensityWise cell — the
 spawner-swap trap — and `Cell.CurrentFaunaSpawnPeriod` is served by the cell itself
 either way. (`WormColonyConfigSO.FallbackProductionPeriodSeconds`, 30s, covers only a
 cell that authors no SpawnProfile at all.)
@@ -4677,6 +4733,27 @@ crystal is a handful of objects, not the 2,000-instance surface that law exists 
    crystal radii), not a reason to re-add a per-prefab duration.
 
 ---
+
+### 31.3 The look of the capture, redrawn as a layer (world-look R1, 2026-12-09)
+
+Garrett, on the first R1 sheet: *"we put a lot of work into giving each vessel its own omnicrystal effect ... i
+don't want to loose those advancements. but i can appreciate that these moments could potentially use a bit more
+juice, but i don't want to over do it."* He approved the side by side ("this seems fine"). So every vessel's own
+omni morph (§31.1a) and elemental hull fusion (`CRYSTAL_HULL_FUSION.md`) stays as it is, and:
+
+- **The flare is contrast, not brightness.** `CrystalCaptureConfigSO` now flares the bright (face) colour to
+  `faceFlareGain` 1.35 and the dull (body) colour to `bodyFlareGain` 0.45 on the same curve, in place of 3x on both
+  (a whole-crystal gain washed the facets into one band: the switch ring's lesson). The coupling with
+  `ElementalCrystalDimming` above still holds: move one and re-judge the other.
+- **The husk is the crystal's own facets.** The four element husks (rebuilt in place, same guids and ids) and a new
+  omni burst are `CrystalShardBurst`s: 8 prism-cut shards in the element's own omni plate (Mass triangle, Charge
+  pentagon, Time rhombus, Space square), sized in crystal radii, strung into the wake, gone in 0.36 s on the clock.
+  The old husk was 60 flat triangles that lived 3 / (0.07 x speed) s. The mine and the maze crystal keep the dummy.
+- **The fusion's mate** flares the faces to the entry's `flareGain` (now 1.5) while the body darkens to the config's
+  `mateBodyGain` 0.7, and the first face to touch throws a 5-shard spark (0.22 s, inside the 0.3 s mate).
+
+The look is specified once in `Tools/Build/look_kit/specs/crystal_capture.json` and `crystal_fusion_spark.json`,
+gated by `verify.py` and written by `wire_crystal_capture.py`; edit the spec, never the assets.
 
 ## 32. Flora get POPULATIONS — and the gyroid becomes a colony (Aug 2026)
 
@@ -7003,6 +7080,325 @@ even though the quasicrystal's are larger. Equalising prism counts instead would
 quasicrystal superstructure below its neighbours', which is precisely the comparison the cell
 exists to make.
 
+### 37.12 Star shields — a slow field arms the lattice in icosahedral stars (Dec 2026)
+
+**The reference** is the light that ripples through a still Penrose tiling: the tiles never move,
+bright ones gather into ten-pointed rosettes round the local ten-fold centres, and the rosettes
+dissolve and re-form round other centres. The lattice here is the three-dimensional member of the
+same family, so it can play the three-dimensional version of it: twelve-strut **icosahedral
+stars** that light up round local symmetry centres, fade, and light up elsewhere while every
+strut stays where it is.
+
+**What "lights up" means: the strut is ARMED** (Garrett, 2026-12-09). A prism's colour is its
+domain's, so the field does not tint anything. It changes the prism's **state**: a bright strut
+takes the ordinary shield (`PrismStateManager.SetAmbientShield`), a fading one drops it. The
+state is real in every respect a rule can read: `IsShielded`, the shielded tier material, the
+octahedron, the spatial index's shell, the cell's food grids and the volume books all move
+exactly as `ActivateShield` / `DeactivateShields` move them. A grazer meets armour; a pilot can
+break it. The transform, the lattice address and the collider are never written.
+
+**The field** (`QuasicrystalStarField`). Six plane waves along the six five-fold axes the lattice
+is projected with, their phases set by one slow offset `u` in perp space:
+`I(x; u) = Σ_j cos(π a_j·x + π b_j·(u + γ))`. Six phases have six degrees of freedom; three are
+physical translations, which slide the pattern off the lattice, and the other three are `u`,
+which leaves it on the lattice and changes *which* vertices are its centres. Sliding `u` is what
+makes a rosette dissolve here and form there.
+
+It never needs the physical position. At a lattice vertex the sum collapses to
+`Σ_j cos(π b_j·(u − w))`, with `w` the vertex's window-centred perp image
+(`QuasicrystalLatticeData.VertexPerp`). That is exact, so a strut carries **two constants,
+computed once when it learns its address**: its minus end's `w`, and its axis (the plus end is
+one perp axis step away). Both are bounded, so precision does not degrade as a colony grows, and
+no colony frame is involved. Near a vertex the field is `6 − π²|u − w|²` in every direction: a
+vertex is bright exactly when its perp image is close to `u`, and at `u = 0` the brightest
+vertices are the plant hearts.
+
+**A strut reads its ENDS, not its midpoint.** A rosette is every tile round a bright centre. Here
+the centres are vertices and the tiles round one are its struts, so a strut is as bright as the
+brighter of its two ends, and the struts round a bright vertex arm together. Sampling the strut's
+midpoint was built first, measured, and rejected: it lights a star's struts unevenly, so the
+armed set is mostly fragments.
+
+Measured on a 9,096-strut patch over one loop of the default path (radius 0.3):
+
+| sampling, arm / drop | armed at any moment | of those, in a whole 12-strut star | never drop | changes per strut per loop |
+|---|---|---|---|---|
+| midpoint, 2.5 / 2.0 (of a peak near 4) | 16.6% | 56% | 5.7% | 1.65 |
+| midpoint, 3.0 / 2.5 | 9.7% | 41% | 1.6% | 1.08 |
+| vertex, 4.5 / 4.0 (of a peak of 6) | 10.3% | 94.1% | 1.1% | 1.34 |
+| **vertex, 5.0 / 4.5** | **5.3%** | **99.4%** | **0.2%** | **0.94** |
+| vertex, 5.4 / 5.0 | 2.3% | 100% | 0.2% | 0.59 |
+
+The gap between arm and drop stops a strut on the rim of a star arming and dropping on alternate
+sweeps. "Never drop" is the star nearest the window centre, which a short path never leaves far
+enough behind; it is why the lower thresholds lose (a star that never dissolves is not in the
+reference, and it is armour a grazer can never wait out). At path radius 0.45 the default
+thresholds still put 90% of armed struts in whole stars; wider than that the bright vertices stop
+being twelve-coordinated and the stars go partial.
+
+**The path** is a closed Lissajous curve in perp space (3, 4 and 5 turns per loop), so the loop
+has no seam and does not retrace itself inside one pass.
+
+**Why it is cheap** (`QuasicrystalStarShields`). The state change is real, so it cannot be a
+shader effect; what keeps it off the frame is that the field is slow and the work is budgeted
+three ways (`QuasicrystalStarShieldConfigSO`, `Resources/QuasicrystalStarShieldConfig`):
+
+- **A fixed number of struts is evaluated per frame** (128), across every colony, from a
+  round-robin cursor: twelve folded-parabola cosines each (within 0.0011, against thresholds half
+  a point apart). Cost per frame does not depend on how much quasicrystal exists.
+- **`u` holds still for a whole sweep** and advances only when the sweep ends, by at most a fixed
+  share of the loop (0.4%). One sweep is one still picture of the field, and a larger population
+  slows the loop instead of costing more.
+- **Shield changes are rationed**: one per frame at most, twelve a second on average, game-wide.
+  A sweep that needs a change it cannot yet afford waits at that strut, and the field waits with
+  it. At the defaults a 600 s loop asks for about 1.6 changes a second per thousand struts.
+
+The driver itself was run outside Unity against stand-in prisms (the shipped `QuasicrystalStarShields`,
+`QuasicrystalStarField`, `QuasicrystalLatticeData` and config, compiled as they are; ten minutes of
+play at 60 fps; an x64 cloud CPU under CoreCLR, so the times are not device numbers):
+
+| | 1,944 struts | 9,096 struts |
+|---|---|---|
+| `Tick`, mean / p99 | 17 µs / 53 µs | 10 µs / 47 µs |
+| managed allocation over 36,000 ticks | 0 B | 0 B |
+| shield changes, mean / busiest second | 3.9 / 17 | 10.8 / 17 |
+| time for one loop | 600 s | about 1,130 s (the ration is the limit) |
+| armed set at the same loop point on consecutive passes | identical | identical |
+
+Off with nothing armed, the whole system is one branch per frame. What those numbers leave out
+is what a real shield transition costs (the material stamp, the octahedron, and on a drop the
+fold below): that is the profiler's to say.
+
+**A star shield FOLDS when it drops** (2026-12-11; `Docs/PRISM_ANIMATION.md` §4.8.3). Nothing
+broke it, so it sheds no debris: the octahedron's faces close and the strut's own box opens out
+of them, in place, from one stamp on the prism's entity. It saves the second, short-lived
+entity every debris drop spawned. Separately, a colour transition's settle no longer allocates a
+closure and an engage no longer builds a string.
+`foldDrops` on the config (on by default) turns it off, and a device without Entities Graphics
+sheds debris as before. A shield a pilot or a grazer takes off still shatters. The ration stays
+at 12 changes a second: nothing here has been profiled, so nothing says yet that it can rise.
+
+**Rules it keeps.**
+
+- **It only drops what it raised.** A shield from anything else (an ability, a plant's own
+  regen, a birth tier) is never touched. A star shield that something takes *off* — a grazer
+  gnaws it, a pilot breaks it — stays off until the field has left that strut, so armour that was
+  earned off does not snap back on the next sweep.
+- **The armour law is not overridden** (§65). A plant that runs its own shield regen is left to
+  it, so **Mass quasicrystals are unaffected**; a danger prism is never armed, because a shield
+  clears danger, so **Charge quasicrystals are unaffected**. With the shipped lifeforms the stars
+  therefore appear on **Time and Space**.
+- **A dead plant's skeleton sheds its star shields** and takes no new ones: it is food on its way
+  out.
+- **A pooled prism keeps its owner.** The pool does not clear `IsShielded`, so a prism released
+  wearing a star shield is born shielded in its next life; the field keeps that shield on its
+  books across the re-issue and drops it when it should.
+- **No sound.** Shield on/off SFX are non-spatial one-shots; a colony arming a strut every
+  second somewhere in the cell would tick in the pilot's ear with nothing on screen to explain
+  it. Where a drop cannot fold, its debris takes its direction from a private sequence, never
+  `UnityEngine.Random`, because this clock is owned by no gameplay event.
+- **Client-local, like the flora it runs on** (each client already grows its own).
+
+**It ships OFF.** Ambient armour changes what is food and what the volume books say in every
+cell that has a Time or Space quasicrystal, and none of that has been seen in the editor. The
+asset's switch is off; `quasistars on` in the HUD console turns it on for a session (also
+`off`, `auto`, `hold 0.25` to pin the loop for a still, `run`, `weight 0.9`).
+`QuasicrystalStarShields.RuntimeWeight` is gameplay's dial for later: it multiplies the field, so
+below `armAt / 6` (0.83) nothing arms.
+
+**Not judged yet** (the human is the gate — `Docs/UNITY_VERIFICATION_CHECKLIST.md`): how a
+shielded Time strut (a 66u needle octahedron) and Space strut (132u) read where twelve cross at a
+node and through a heart seat; whether the stars read as stars from a five-fold and a three-fold
+axis; what a twentieth of a colony under armour does to grazers and to the cell's volume ladder;
+the profiler's number for `QuasicrystalStars.Sweep` and for the transitions themselves.
+
+**Under a phason drift (§37.13) the field follows the window**: its offset is measured from the
+window's centre where that centre is now, so the stars stay on vertices that are still
+twelve-coordinated. With the drift at rest this is the field exactly as described above.
+
+### 37.13 Phason drift — the window slides and the struts re-tile round the crystals (Dec 2026)
+
+**What it is.** The star shields move an offset *inside* a window that stays put. The phason
+drift moves **the window**. A vertex exists while its perp image is inside the window, so as the
+window slides, a vertex near one face falls out and another, a short hop away in physical space,
+comes in through the opposite face: a phason flip. The structure re-tiles locally, continuously,
+and is a perfect quasicrystal at every moment. It ships **off**.
+
+**Garrett's three decisions (2026-12-09)**, and how each is met:
+
+1. **A slow, continuous, performant drift.** The window follows a closed Lissajous path (1, 2 and
+   3 turns per loop, radius 0.1 edge lengths, an hour per loop at the fastest) and the work is
+   budgeted so that it cannot cost a frame more as colonies grow (below).
+2. **A strut that goes is destroyed like any other; what rode it drops into space.** A strut
+   whose end has left the window dies by the ordinary `Prism.Damage` (devastating, so a shield
+   goes with it). Its collider goes, its debris flies, its limb fades, its plant's books and the
+   cell's are kept by the code that always keeps them. Nothing in the drift writes a transform.
+   The death is attributed to `"Phason"`, which is no player, so the stats credit nobody.
+3. **No crystal moves; everything rearranges round them.** No heart can leave the window, and
+   that is a property of the window's shape, not a measurement: a twelve-coordinated vertex has
+   all twelve neighbours inside, so it lies at least `max |N_k · b_j| = 0.8507` deep
+   (`QuasicrystalPhasonWindow.TwelveCoordinatedDepth`), and the drift's radius is capped at 0.4.
+   So the heart rule, the territories, the crystal seats and the reproduction census all stay the
+   shipped lattice's. **The founding crystal keeps all twelve of its struts at every radius the
+   config allows** (its shallowest neighbour is 0.485 deep). A heart elsewhere in a colony can
+   lose a ray or two for a while and grow it back: at the default radius every heart held nine to
+   twelve, and all twelve 93% of the time.
+
+**The two halves** (`QuasicrystalPhasonWindow` is the arithmetic, `QuasicrystalPhasonDrift` the
+runtime).
+
+- **Dissolve.** A budgeted sweep over the strut registry the star shields already keep (one
+  registry, two cursors; §37.12). A strut's depth in the shifted window is its shallower end's,
+  `S − max_k |N_k · (w − u)|`. Negative: it is destroyed.
+- **Grow.** The assembler's territory test (`IsMineToLay`) asks `QuasicrystalPhasonDrift.Admits`
+  instead of the static window, and that is the whole growth side: a plant already re-probes its
+  struts for edges to lay (it is how a grazed wound heals), so newly valid edges are found by the
+  path that exists. Ownership stays the static tree. A vertex the drift lets in is not in the
+  shipped lattice, but `TryGetOwningHeart` walks from it to its lexicographically least accepted
+  neighbour nearest a heart exactly as for any other vertex, so it hangs off the tree as a leaf
+  (checked for every vertex a shift of 0.4 lets into a patch: an owner each, within three steps).
+- **Seeding.** A daughter's first strut was always the heart's ray along axis 0. Under drift a
+  heart can be short that ray, so the seed is the first of the twelve the window holds now
+  (`QuasicrystalAssembler.SeedEdge`). At rest that is axis 0, as before.
+
+**Lay inside by a margin, dissolve outside.** An edge is laid only when both ends are inside the
+window by the lay margin (0.004); a strut dissolves only when an end is outside. The gap stops a
+strut on the window's face being laid and dissolved on alternate sweeps. With the step bound
+below it also orders a flip: the old strut has gone before the one a hop away may come, so the
+two never stand crossed. Edges inside the gap stand empty, which is the cost: in simulation the
+default kept 94% to 100% of a patch's struts standing (99% on average); a margin of 0.01 kept 88%
+to 100%.
+
+**Why it is cheap** (`QuasicrystalPhasonDriftConfigSO`, `Resources/QuasicrystalPhasonDriftConfig`).
+The same three budgets as the stars:
+
+- **A fixed number of struts is tested per frame** (128), game-wide. Most cost one compare: a
+  window moved by `|u|` changes no depth by more than `|u|`, so a strut deeper in the shipped
+  window than that (a float recorded at growth) cannot be outside. The rest cost thirty dot
+  products. The growth side uses the same bound on the shipped margin, which is memoised.
+- **The window holds still for a whole sweep** and moves only when one ends, by at most 0.002
+  edge lengths, never more than half the lay margin.
+- **Dissolves are rationed**: one per frame at most, one a second on average, game-wide. A sweep
+  that needs one it cannot yet afford waits at that strut, and the window waits with it. So a
+  larger colony runs its loop slower; it never dissolves faster.
+
+Nothing jumps. Switching on, switching off, a held phase and a changed weight all move the
+window at that same step. **Off means home**: the window walks back, the sweep clears what the
+shipped lattice does not hold, the plants regrow what it does, and then `IsActive` falls,
+`Admits` is the static test again and the system is one branch per frame.
+
+The driver was run outside Unity (the shipped drift, window, registry, lattice and config sources
+compiled as they are, against stand-in prisms and a growth model that lays by the assembler's own
+rule: `Admits` both ends, owned by the plant's heart, touching one of its struts, three random
+struts probed per plant per second; an x64 cloud CPU under CoreCLR, so the times are not device
+numbers):
+
+| defaults, 60 fps | 5,619 struts, 105 plants | 12,215 struts, 244 plants |
+|---|---|---|
+| `Tick`, mean / median / p99 | 2.6 µs / 0.2 µs / 20 µs | 1.9 µs / 0.2 µs / 16 µs |
+| managed allocation inside `Tick` | 0 B over two loops | 0 B over one loop |
+| dissolves, mean / busiest second | 0.57 / 1 | 0.69 / 1 |
+| struts replaced per loop | 4,303 (77%) | 7,384 (60%) |
+| time for one loop | 7,528 s (the ration is the limit) | 10,677 s |
+| interior struts standing, of the home lattice's | 94% to 100%, mean 99% | 96% to 100%, mean 99% |
+| layable edges not yet laid (interior), mean / max | 1 / 29 | 3 / 86 |
+| fewest rays on any interior heart; on the founding crystal | 9; 12 | 9; 12 |
+| smallest plant at any sample | 32 struts | 24 struts |
+| same loop point on consecutive passes | 23 of 5,577 struts differ | (one loop run) |
+| switched off: at rest after | 256 s | 520 s |
+| then, against the home lattice | 0 extra, 0 missing | 0 extra, 0 missing |
+
+A few ticks in each run took milliseconds (worst 6 ms); with no allocation in `Tick` that is most
+likely the container's scheduler, and it is unverified. What these numbers leave out is the cost
+of the destruction and the regrowth themselves, which are the game's existing paths at about one
+a second each: that is the profiler's to say.
+
+**What the drift leaves standing** (and looks at again next sweep): a strut still being born,
+carried or sealed; a **super-shielded** strut, which nothing ambient breaks; and **the strut a
+plant cannot lose** (`LifeForm.OneLossFromDeath`) — the drift rearranges plants and never kills
+one. A dead plant's skeleton is not re-tiled at all: it is food on its way out. Switched off, the
+sweep keeps running at home until none of these is left outside the shipped window.
+
+**What it does to the game**, none of it seen in the editor yet:
+
+- About one strut a second explodes somewhere in the colonies, with the flora-destruction
+  sound (spatial, and throttled by the audio system's burst cap) and the usual debris.
+- Destroyed mass and regrown mass move the cell's volume books and the food grids, as a graze
+  and its healing do. The colony's strut count stays within a few percent of home.
+- An Urchin riding a strut that dissolves is dropped, as when the strut is shot out.
+- Mass and Charge quasicrystals drift like the others: the armour law (§65) is about shields,
+  and a dissolve is a death. A regrown Mass strut is armoured by its plant's regen as any new
+  strut is; a regrown Charge strut is born danger.
+- **Client-local**, like the flora it runs on: every player sees a valid quasicrystal re-tiling,
+  not necessarily the same one.
+
+**Controls.** The asset's switch is off. `quasiphason on` in the HUD console turns the drift on
+for a session (also `off`, `auto`, `hold 0.25` to walk the window to a point of its path and keep
+it there, `run`, `weight 0.5`). `QuasicrystalPhasonDrift.RuntimeWeight` is gameplay's dial: it
+multiplies the radius, so 0 brings the window home.
+
+**Not judged yet** (the human is the gate — `Docs/UNITY_VERIFICATION_CHECKLIST.md`): how a flip
+reads up close and from across a cell; whether one flora-destruction sound a second is welcome;
+what the churn does to grazers, the volume ladder and a ride; the profiler's number for
+`QuasicrystalPhason.Sweep`, for the dissolves and for the regrowth; and devices.
+
+### 37.14 The Quasicrystal Lab — the new lattice beside the old one, in one cell (Dec 2026)
+
+Garrett, 2026-12-09: *"make a new cell and put these in it along with the old quasicrystal
+[flora]. no configuration needed. i should just be able to open the cell and inspect them all
+four elemental versions of the new ones compared to the previous 4 ... static [but] growing
+versions."*
+
+**The cell.** `Quasicrystal Lab` in the Cell Selector (appended to `Cell.CellConfigs` in
+`Menu_Main`, where the selector lives; never a boot world). Eight quasicrystal colonies and no
+fauna:
+
+| | Charge | Mass | Space | Time |
+|---|---|---|---|---|
+| direction from the cell centre, seen from above | +X | +Z | −X | −Z |
+| **upper ring** (28° above the equator) | star shields + phason drift | ← | ← | ← |
+| **lower ring** (28° below) | as shipped: static, growing | ← | ← | ← |
+
+Each element's two colonies sit one directly above the other on a shell at 0.62 of the membrane
+radius (744 u), 698 u apart. A colony is one founder and caps at 24 plants (about 1,400 struts,
+full two minutes after the cell opens), which keeps the largest — Space, on its ×2 lattice, a
+ball of about 265 u — clear of its pair, the nucleus and the membrane. Authored by
+`Tools/Build/author_quasicrystal_lab_assets.py` (`--check` runs with the ship gates): element
+identity read verbatim off the shipped species assets, the phase ladder derived from the mature
+forest so the cell cannot freeze its own specimens, the layout asserted from the same numbers.
+
+**What had to exist for it.** Both systems were global switches, and one cell had to show both
+states at once.
+
+- **A colony can ask for itself.** `FloraVariantTuning.QuasicrystalStarShields` and
+  `.QuasicrystalPhasonDrift`. The founder stamps them on its `QuasicrystalLatticeFrame`
+  (`StarShields`, `PhasonDrift`); a daughter shares the frame, so a colony is in or out as a whole.
+- **Who is in.** For each system: every colony when the switch is on (the config asset's, or
+  the console's `on`); otherwise only the colonies that asked; and the console's `off` silences
+  those too. The global assets still ship off, and no config outside this cell sets either flag
+  (`QuasicrystalLabCellTests` asserts it).
+- **One window.** The drift still has a single window, so the colonies that drift ride the same
+  path. A colony the window does not carry is asked the static window test by growth and is
+  skipped by the dissolve sweep on its shipped depth alone. Once the switch has carried every
+  colony out, every colony stays with the window until it is home and at rest; none is dropped
+  from a window that is away, which would leave it standing in a tiling it no longer grows by.
+- **A founder can be placed.** An assembled flora's founder now roots through
+  `Flora.ResolveDispersalPoint`, so `FloraConfigurationSO.PlantingPens` applies to lattice
+  species as it does to the others; with no pen the roll is the one it always was. Each lab
+  config authors one pen of zero width, which is a point.
+
+**What to expect.** The drift shows on all four upper colonies. The star shields show on Space
+and Time only: Charge is dangerous and Mass runs its own shield regen, and the field arms neither
+(the armour law, 65). The lower ring never changes except by growing.
+
+**Verified outside Unity only.** The shipped registry and both sweeps, run against stand-in
+prisms with one colony that asked and one that did not (2,776 struts each, both config switches
+off): the asking colony re-tiled and wore star shields; the other was strut for strut what it was
+founded as after thirty minutes, with no shield; `off` brought the first home exactly; `on`
+carried both; `auto` after `on` kept both with the window; `off` then `auto` left the old one
+standing and set the new one drifting again; 0 B allocated in 6,000 frames of both sweeps. Not
+run: the cell itself, in the editor.
+
 ---
 
 ## 38. TIME breeds faster — the second elemental law (Aug 2026)
@@ -9100,6 +9496,42 @@ second unrequested look change and the amplitude is what "barely perceptible" is
 `TARGET_TIP_DEGREES` in the authoring tool is the one number to move after the first playtest.
 
 ---
+
+### 47.8 Grown sway: a wave every vertex carries (2026-11-17, the Ray)
+
+`SpindleSway` is one shear along z, which is right for a branch or a fish and cannot make a wing ripple from shoulder
+to tip with its hind edge a beat behind. A GROWN creature (`Tools/Build/fauna_kit`) knows each vertex's wave as two
+vectors, and `SpindleGrownSway.hlsl` adds them in the vertex stage, after `SpindleSway`:
+
+    offset = _GrownSway * (TEXCOORD1.xyz * sin(t) + TEXCOORD2.xyz * cos(t))        t = _PrismClock * _GrownFrequency + _Phase
+
+- **Default 0 is the blast-radius control again.** `_GrownSway` is 0 on every material but the ones
+  `fauna_kit/unity_port.py` writes (`Assets/_Graphics/Materials/Fauna/`), and at 0 the function is a bit-identical
+  passthrough whatever a mesh holds in TEXCOORD1 and 2 (`Tools/Shaders/verify_spindle_grown_sway.py` T2, compiled from
+  the shipped file; the braid's LOD meshes keep other data there).
+- **It is wired after `SpindleSway`** (`Tools/Shaders/wire_spindle_grown_sway.py`), so `wire_spindle_lod.py`, which
+  splices into the edge that FEEDS `SpindleSway`, needed no change, and the four graphs it generates inherit the wave.
+  A creature's body draws with `SpindleDepthGraph` (`SpindleLodSystem.AddBody`), so that inheritance is how the wave
+  reaches the game.
+- **A grown body's material turns the shear off** (`_SwayAmplitude` 0), so `PrismSway` stamps nothing on its prisms
+  (`Spindle.TryGetSwayConstants` is false for a material that authors no shear). Its prisms are carried on the CPU
+  instead, by `GrownLimbDriver`, each along the wave of the limb where it sits, from `PrismClock.Now` and the
+  spindle's own phase (`Spindle.TryGetSwayPhase`): a prism is a collider and must be where it is drawn. That is nine
+  transform writes a frame for a Ray. It is the one place this sway spends CPU; §47.3's "zero per-frame CPU" still
+  holds for the mesh.
+- **Pieces of a cut body keep the body's own space** (`unity_port.joints_of`): `SpindleSway` is a function of a
+  vertex's own z, so a piece with its origin at its hinge sheared about a different point than its neighbour.
+- **The body answers its own turning (2026-11-18).** The same function takes six more floats, all 0 by default
+  (`_GrownBendX/Y/Z`, `_GrownStrokeX/Y`, `_GrownTwist`): the far parts of the body LAG its rotation
+  (`cross(Bend, p) * |p|`), the outside of a turn beats harder than the inside (the wave scaled by
+  `1 + dot(Stroke, p.xy)`), and in a roll the hind edges deflect like ailerons (`cross((Twist * p.x, 0, 0), p)`).
+  `GrownLimbDriver.AnswerTheTurn` measures the root's angular velocity, springs the lag, banks the body under the
+  root, and hands the numbers to the creature's own renderers in a `MaterialPropertyBlock`. That is the one place a
+  spindle renderer carries a per-renderer block outside a fade (`Spindle.cs` avoids them to stay SRP-batchable): it is
+  ten renderers a Ray, and it is deliberate, because the numbers are per creature and change every frame.
+- Not measured: the cost of two more vertex channels on every spindle draw (read, multiplied by 0). Not seen in the
+  editor: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, the Ray's entry, check 0.
+
 
 ## 48. Garland — a cell composed for the CAMERA, at a fifth of the weight (Sep 2026)
 
@@ -12271,6 +12703,42 @@ one new shard in its cell's cytoplasm, the `SnowChanger` field whose shards poin
 - The shard condenses by scale and turn, not by shape: it does not start as the limb's silhouette. A
   silhouette morph would need the snow graph to fade per instance.
 
+### 63.4 Spindles grow from shards and decay into them (Dec 2026)
+
+Garrett, 2026-12-11: *"i would love for the spindle substance to multiply from and morph from shards, and have these
+spindles decay into shards to replace the current shard spawning on death."* The substance now cycles both ways.
+
+- **Every dying limb leaves a shard.** `SnowChanger.limbsPerMorphedShard` is 1 (it was 5). The cap
+  (`maxMorphedShards`, thinned by `GraphicsCuts.CytoplasmDensity`) now counts the limb shards that are still in the field,
+  so the cycle never stalls at the cap while limbs keep growing.
+- **A growing limb draws one back in.** `Spindle.StampCondense` stamps the limb's condense and, on the same start time,
+  calls `DrawShardFromField`. The settled limb shard nearest the limb's middle (of the last `takeSearchLimit`, 64)
+  travels into the limb and shrinks to nothing over the same 1 s as the limb condenses (`SnowChanger.TakeMorphedShard`,
+  `DissolveTick`). So the shard is gone exactly when the limb has grown, and nothing pops. The path is bonkers on
+  purpose, by Garrett's bimodal rule (2026-12-11: a thing is perfect science or strikingly aphysical, never nearly real).
+  The shard corkscrews round the straight line to the limb, three turns at most 0.35 of the path's length wide, and spins
+  as it goes. The spiral closes at both ends.
+- **Growth never waits on a shard.** If the field holds no settled limb shard, the limb grows as it always did.
+  `SnowChanger.FreeMorphedShards` (a static count) lets that common case skip the cell lookup.
+- **Only limb shards cycle.** The field's own shards are the cytoplasm that points the way to the crystal, and no limb
+  ever takes one. A shard still condensing cannot be taken either.
+- **Slots are reused, not removed.** A taken shard keeps its slot at zero scale (its GameObject is inactive on the
+  GameObject path). The reorient slice and `CopyShardPositions` skip the slot, and the next dying limb fills it.
+  The arrays never shift, so no index into `_condensing` goes stale. `ShardTotal` leaves spent slots out.
+- **Replays.** While `ReplayHoldsMorphs`, nothing is taken. `ApplyShardPositions` forgets the cycle (settled, dissolving
+  and spent slots), because the recorded field replaces it.
+- **The invariants:**
+  - Continuity holds: the shard dissolves on the limb's condense clock.
+  - Mass is untouched: shards and spindles hold no `LiveVolume`.
+  - No death is imposed: a shard is only ever taken by a growing limb, never culled.
+  - The collider budget is unchanged: zero.
+- **Where it came from.** The research model is in `Tools/Build/fauna_kit/eigen/polymer.py`: spindles as microtubule-like
+  polymers of shards. A single strand is calibrated against the Dogterom–Leibler model. The cell view of the Mesh genomes
+  page shows two lifeforms competing for one field.
+- **Not seen in the editor.** The reference compile shows no errors in the changed files. The edit-mode test
+  `PrismSpindleDeathClockTests.GrowingLimb_DrawsAShardInOnItsOwnCondenseClock` pins the shared start time. What to look
+  at by hand is in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
 ## 64. Every elemental crystal is one size and one petal (Oct 2026)
 
 Garrett, 2026-10-26: *"the scale of the elemental crystals in the conversion animation found in
@@ -12570,6 +13038,15 @@ With size Mass's, Space's fauna identity is three things, one number - the plant
   Boid, right after `Initialize`) admits each body prism's authored size (`Prism.AuthoredScale`) into the window and
   retargets it. Reproduced in Amoebius: without it, the shark's teeth target 10 against an authored 15.
 
+  **A body of several JOINTED skins is authored eroded instead (2026-11-17, the Ray).** The erosion runs on each skin
+  about its own spine, which suits one skin and a few wings; a wing cut into jointed pieces (`fauna_kit/unity_port.py`)
+  is drawn toward the middle of each piece and tears at its hinges (`Tools/Build/fauna_kit/erosion.py Ray`, a port of
+  `SpindleErosion` pinned to `FaunaElementalFormTests`' numbers: 6.7 u). Such a body's Space PREFAB is grown at the
+  law's girth (`ErodedGirth` limb by limb, the body's thickest girth the reference), its prisms authored as the law's
+  needles (`ShapeLeaf` in the socket, less 3%), and it says `Fauna.spindleAuthoredEroded`: `ErodeSpindle` then leaves
+  skins and prisms as authored and reports `ThickestGirth`, so the body-relative dials still read the Mass girth. Its
+  config is unchanged in shape (`BaseBodyScale` 1.647 x Mass, `ErodeSpindle` on).
+
   Authored on the Space SHARK only (`Docs/Ecology/FaunaScale/sharks_four_elements.png`). Another species takes it with
   `BaseBodyScale` = 1.647 x its Mass scale, `ErodeSpindle` on, and Read/Write on its model's import.
 
@@ -12723,6 +13200,20 @@ arbitrary in-plane axis squashed it into an ellipse. The four models import read
 flora branch spindles, which never erode: memory only). The Space tadpole's school spacing follows its body (x4.573,
 on top of the Space spread); its senses stay world. The Space shark is unchanged (334.8 long); its teeth still sit
 in its crystal, as §64.8 records. Measured through the game's own `AssignLineage` in Amoebius at bind pose.
+
+**The armour did not land on a creature whose prefab crystal is not its rolled element (found and fixed 2026-11-17).**
+`LightFauna` and `Boid` call `ArmourBody` in `Initialize`, and every spawner calls `Initialize` BEFORE `AssignLineage`,
+which is where the element is rolled and the heart of that element provisioned. So the body was armed for the PREFAB's
+authored crystal. A species whose four configs share one prefab was armed for that prefab's element whatever it rolled:
+the QuadFish (a Space crystal) wore no shield as Mass and no danger as Charge. Measured by running the game's own spawn
+order (`BindSpeciesData`, `Initialize`, `AssignLineage`, `FaunaNetworkSync.ServerSpawn`) on the shipped configs in
+Amoebius: QuadFish Mass 0 of 4 plain prisms shielded at 60 and 300 frames, QuadFish Charge 0 of 4 danger, with the
+heart's element correct in both. `Fauna.AssignLineage` now calls `ArmourBody` once the heart is provisioned (it takes a
+previous arming off first and does nothing until the body prisms exist). **This changes shipped creatures**: every
+Mass light fauna and boid is now shielded and re-armoured, and every Charge one is all danger, as this section always
+said. The numbers after the fix are in `Docs/Studios/FAUNA_LAB.md` round 9; nobody has seen it in the Unity editor
+(`Docs/UNITY_VERIFICATION_CHECKLIST.md`).
+
 
 ### 65.5 The Mandelbulb family
 
@@ -13064,3 +13555,29 @@ stands down). No mode scores on a creature's element, so the change is the varia
   headroom, none is measured yet in the editor.
 - **Not reached:** the Angler and Jacks keeper lookups and the toy Microscene still read the profile (no ladder fauna
   there by design), and `Cell.IsBareCanvas` judges the authored config.
+
+## 70. A giant can be bitten: `IGiantBody` (Yash, 2026-12-10)
+
+The Stoat's Charge-5 latch (Big Game, `R_VesselActions/STOAT_LATCH.md`) hunts a giant as a whole. A giant is a
+population whose members make up one body, read from authored data and never from a name: every swarm
+(`SwarmFauna`), a substrate population whose species has a body plan (`SubstrateSpeciesSO.HasBodyPlan`; today the
+leviathan), and the worm colony (`WormFauna`). Each anchor implements `IGiantBody`: the body's centre and radius (one
+sphere, so an aim never walks the members), its live members, and `Bite(at, count, killer, mouth)`.
+
+Which invariants it touches, and how each holds:
+
+- **Continuity of existence, wither-to-crystal, mass conservation, the lifeform-to-crystal invariant.** A bite is the
+  platform's own death, once per member: `Fauna.Predated(killer, mouth)`. The heart drops first and the body goes into
+  the mouth. A data member is made real first through the anchor's own materialise path (`MaterialiseForHit`), so
+  nothing is removed as data. The anchor itself is never killed.
+- **No imposed death.** Nothing dies on a clock. A member dies because a pilot bit it, exactly as a pilot's shot or a
+  predator's bite kills it.
+- **Endogenous selection.** The giant answers by its own rules (a swarm re-forms, a worm splits and regrows). Nothing
+  here scripts the answer.
+- **The collider budget.** No collider and no physics query were added. The aim reads each anchor's sphere.
+- **A bite's size** is the caller's: the Stoat takes one eighth of the live members, 24 at most, 2 worm segments at
+  most (`StoatLatchConfigSO`). `GiantBite.MaxBite` (64) is the ceiling of any one bite.
+
+A bite runs on the machine that simulates fauna only (`FaunaNetworkSync.IsSimAuthority`), one walk of the members per
+bite, never per frame. Below Charge 5 the same latch kills one small creature by the same `Predated`; it never
+targets a population's anchor or a creature inside its spawn grace.

@@ -25,7 +25,7 @@ namespace CosmicShore.Gameplay
     /// keeps a handful of collectable omni crystals in the cytoplasm, so the ammunition for that
     /// is on the course rather than authored by this mode.</para>
     /// </summary>
-    public class SwitchbackController : GateRaceController
+    public partial class SwitchbackController : GateRaceController
     {
         [Header("AI nose lead")]
         [Tooltip("Each AI's nose lead by hull (AIPilot.NoseLeadGain), set as it is armed. A hull with no row flies with " +
@@ -150,6 +150,23 @@ namespace CosmicShore.Gameplay
 
         /// <summary>With the blast planner on, the planner decides which key an AI takes (and when not to): no blind detour.</summary>
         protected override float AICrystalDetourSlack => aiBlastPlanner && _blastAI != null ? 0f : base.AICrystalDetourSlack;
+
+        /// <summary>The layout on the course: where the team crystals' sling lines end (<see cref="SwitchbackSling"/>).</summary>
+        SwitchbackFeatureLayout _blastRunLayout;
+
+        /// <summary>I3-I4's team Time crystals stand on the line slung out of a hairpin, not beside a random ring: a
+        /// Dolphin's drift cannot detour. A mode on this controller without the Dolphin's kit (Scarab Rally turns
+        /// <see cref="BlastRunGauntlet"/> off) keeps the gate-race placement.</summary>
+        public override void CollectLadderCrystalPoints(Domains team, int count, System.Random rng, List<Vector3> into)
+        {
+            if (BlastRunGauntlet && _blastRunLayout != null)
+            {
+                var settings = SwitchbackCourseSettings.ForIntensity(Intensity);
+                settings.GateCount = _course.Count;
+                if (SwitchbackSling.CrystalPoints(_course, settings, _blastRunLayout.Stations, team, count, into)) return;
+            }
+            base.CollectLadderCrystalPoints(team, count, rng, into);
+        }
 
         protected override bool TryOverrideAim(IPlayer pilot, out Vector3 target)
         {
@@ -369,6 +386,7 @@ namespace CosmicShore.Gameplay
             var layout = LaysBlastRun(intensity)
                 ? SwitchbackBlastRun.Layout(_course, intensity, centre, clearRadius, BlastRunGauntlet)
                 : new SwitchbackFeatureLayout();
+            _blastRunLayout = layout;
             RaiseBlastRun(layout);
             ApplyFaunaCorridor(intensity);
             // The I4 gauntlet's rays light the way through every blocked gate (empty below I4).
@@ -415,6 +433,7 @@ namespace CosmicShore.Gameplay
             _blastAI?.Dispose();
             _blastAI = null;
             if (planAI) BuildBlastAI(layout);
+            LayRuins(layout);
 
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
                 $"[Switchback] BLAST RUN intensity {intensity}: {_course.Count} gates, {layout.Stations.Count} blocked gates, " +
@@ -504,6 +523,7 @@ namespace CosmicShore.Gameplay
             _rays = null;
             _hits?.Dispose();
             _hits = null;
+            ClearRuins();
             if (_blastLayout != null)
             {
                 BlastRunKeyCrystals.Clear();

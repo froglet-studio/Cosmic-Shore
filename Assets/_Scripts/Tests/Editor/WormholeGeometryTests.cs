@@ -181,6 +181,105 @@ namespace CosmicShore.Tests
             Assert.That(Vector3.Dot(end - rel, view), Is.GreaterThan(0f), "the ray runs forward, never back");
         }
 
+        // Camera.CalculateObliqueMatrix written out (Lengyel), so the test needs no camera.
+        static Matrix4x4 Oblique(Matrix4x4 p, Vector4 plane)
+        {
+            var q = new Vector4((Mathf.Sign(plane.x) + p.m02) / p.m00, (Mathf.Sign(plane.y) + p.m12) / p.m11,
+                                -1f, (1f + p.m22) / p.m23);
+            Vector4 row = plane * (2f / Vector4.Dot(plane, q));
+            p.m20 = row.x; p.m21 = row.y; p.m22 = row.z + 1f; p.m23 = row.w;
+            return p;
+        }
+
+        // The plane the mouth lays, in the space of a camera at the origin looking down -z.
+        static Vector4 CapPlane(double degreesOffAxis)
+        {
+            double a = degreesOffAxis * System.Math.PI / 180.0;
+            var centre = new Vector3((float)System.Math.Sin(a) * 400f, 0f, -(float)System.Math.Cos(a) * 400f);
+            WormholeGeometry.TryNearCapPlane(Vector3.zero, centre, 30f, out var normal, out var point);
+            return new Vector4(normal.x, normal.y, normal.z, -Vector3.Dot(point, normal));
+        }
+
+        static double FarCornerDenominator(Matrix4x4 m)
+        {
+            double vx = (-1f + m.m02) / m.m00, vy = (-1f + m.m12) / m.m11;
+            return (m.m20 - m.m30) * vx + (m.m21 - m.m31) * vy - (m.m22 - m.m32);
+        }
+
+        [Test]
+        public void FarCornersAreFinite_ForOrdinaryProjections()
+        {
+            var p = Matrix4x4.Perspective(60f, 16f / 9f, 0.3f, 12000f);
+            Assert.That(WormholeGeometry.FarCornersAreFinite(p), Is.True);
+            Assert.That(WormholeGeometry.FarCornersAreFinite(WormholeGeometry.Crop(p, new Rect(0.2f, 0.3f, 0.25f, 0.4f))), Is.True);
+            Assert.That(WormholeGeometry.FarCornersAreFinite(Oblique(p, CapPlane(0))), Is.True, "a far mouth dead ahead");
+        }
+
+        [Test]
+        public void FarCornersAreFinite_FiresOnlyAtTheTiltThatSendsACornerToInfinity()
+        {
+            // Ledger E-fcf50f15ac: "Screen position out of view frustum" from the exact view's render.
+            var p = Matrix4x4.Perspective(60f, 16f / 9f, 0.3f, 12000f);
+            double lo = -1, hi = -1;
+            for (double a = 0.001; a < 80 && lo < 0; a += 0.001)
+                if (FarCornerDenominator(Oblique(p, CapPlane(a))) * FarCornerDenominator(Oblique(p, CapPlane(a + 0.001))) < 0)
+                { lo = a; hi = a + 0.001; }
+            Assert.That(lo, Is.GreaterThan(0), "a tilt exists at which a far corner goes to infinity");
+
+            for (int i = 0; i < 40; i++)
+            {
+                double mid = (lo + hi) / 2;
+                if (FarCornerDenominator(Oblique(p, CapPlane(lo))) * FarCornerDenominator(Oblique(p, CapPlane(mid))) <= 0) hi = mid;
+                else lo = mid;
+            }
+            Assert.That(WormholeGeometry.FarCornersAreFinite(Oblique(p, CapPlane(lo))), Is.False, "fires at that tilt");
+            Assert.That(WormholeGeometry.FarCornersAreFinite(Oblique(p, CapPlane(lo + 0.5))), Is.True, "quiet half a degree past it");
+            Assert.That(WormholeGeometry.FarCornersAreFinite(Oblique(p, CapPlane(lo * 0.5))), Is.True, "quiet at half the tilt");
+        }
+
+        // Where the bottom-left corner's ray meets the surface of clip depth 0.95, the one Unity
+        // unprojects at: zero means never.
+        static double UnprojectDenominator(Matrix4x4 m) =>
+            FarCornerDenominator(m) + (1.0 - WormholeGeometry.UnprojectClipDepth);
+
+        static readonly Matrix4x4 SomeView =
+            Matrix4x4.TRS(new Vector3(310f, -45f, 780f), Quaternion.Euler(12f, 140f, 5f), Vector3.one).inverse;
+
+        [Test]
+        public void CornersUnproject_ForOrdinaryProjections()
+        {
+            var p = Matrix4x4.Perspective(60f, 16f / 9f, 0.3f, 12000f);
+            Assert.That(WormholeGeometry.CornersUnproject(p, Matrix4x4.identity), Is.True);
+            Assert.That(WormholeGeometry.CornersUnproject(p, SomeView), Is.True);
+            Assert.That(WormholeGeometry.CornersUnproject(WormholeGeometry.Crop(p, new Rect(0.2f, 0.3f, 0.25f, 0.4f)), SomeView), Is.True);
+            Assert.That(WormholeGeometry.CornersUnproject(Oblique(p, CapPlane(0)), SomeView), Is.True, "a far mouth dead ahead");
+            Assert.That(WormholeGeometry.CornersUnproject(Matrix4x4.zero, SomeView), Is.False, "no projection at all");
+        }
+
+        [Test]
+        public void CornersUnproject_FiresAtTheTiltUnityFailsAt_WhichTheFarCornerCheckMisses()
+        {
+            // Ledger E-fcf50f15ac, seen again behind FarCornersAreFinite: Unity unprojects at clip
+            // depth 0.95, not at the far plane, and that surface runs off at a different tilt.
+            var p = Matrix4x4.Perspective(60f, 16f / 9f, 0.3f, 12000f);
+            double lo = -1, hi = -1;
+            for (double a = 0.001; a < 80 && lo < 0; a += 0.001)
+                if (UnprojectDenominator(Oblique(p, CapPlane(a))) * UnprojectDenominator(Oblique(p, CapPlane(a + 0.001))) < 0)
+                { lo = a; hi = a + 0.001; }
+            Assert.That(lo, Is.GreaterThan(0), "a tilt exists at which a corner cannot be unprojected");
+
+            for (int i = 0; i < 40; i++)
+            {
+                double mid = (lo + hi) / 2;
+                if (UnprojectDenominator(Oblique(p, CapPlane(lo))) * UnprojectDenominator(Oblique(p, CapPlane(mid))) <= 0) hi = mid;
+                else lo = mid;
+            }
+            Assert.That(WormholeGeometry.CornersUnproject(Oblique(p, CapPlane(lo)), Matrix4x4.identity), Is.False, "fires at that tilt");
+            Assert.That(WormholeGeometry.FarCornersAreFinite(Oblique(p, CapPlane(lo))), Is.True, "the far-corner check is quiet there");
+            Assert.That(WormholeGeometry.CornersUnproject(Oblique(p, CapPlane(lo + 0.5)), Matrix4x4.identity), Is.True, "quiet half a degree past it");
+            Assert.That(WormholeGeometry.CornersUnproject(Oblique(p, CapPlane(lo * 0.5)), Matrix4x4.identity), Is.True, "quiet at half the tilt");
+        }
+
         [Test]
         public void Clearance_NeverBelowTheFloor_AndGrowsWithTheNearClip()
         {

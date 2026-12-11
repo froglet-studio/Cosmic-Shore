@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-01-haul-s-bales-became-hoops-you-lap-inside-9ae52b",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-01T15:49:10+00:00",
+  "area": "Haul, the Thresher's Mass game",
+  "summary": "Haul's bales became hoops you lap inside with the Winch held, and its AI (HaulHauler) now holds the Winch while it laps; counts 784 / 1,176 / 1,884 / 2,512 prisms, inner ring shielded at I3-I4.",
+  "why": "A headless lab on the shipped chain solver (Tools/Build/thresher_arcade_lab) had the first field's AI steal 0 prisms a bale: in a turn the ball rides outside the hull's lap, and the chain cuts loot in Mass Mode too. Nothing on the vessel changed. Unplayed; HAUL.md has the tables.",
+  "branch": "claude/thresher-games-c273fc",
+  "commit": "33e67613b",
+  "paths": [
+    "Assets/_Scripts/Controller/Arcade/HAUL.md",
+    "Assets/_Scripts/Controller/Arcade/Haul",
+    "Tools/Build/author_haul_assets.py"
+  ],
+  "loop": {
+    "vessels": [
+      "Thresher"
+    ],
+    "elements": [
+      "Mass"
+    ],
+    "step": "1"
+  }
+}

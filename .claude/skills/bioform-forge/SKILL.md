@@ -32,7 +32,7 @@ python3 Tools/Compute/compute.py promote bioform-forge --out /tmp/forge --top 12
 ```
 
 bakes the 12 best cells as `SwarmPlan_forge_<cell>.json` (the schema the game loads) and `<kind>.prisms.json` (an NCA
-training target). Look before choosing: the research viewers (`Tools/NCA/build_swarm_designer.py`, the play pages)
+training target). Look before choosing: the research viewers (`Tools/NCA/build_swarm_designer.py` on the `cece/swarm-x-*` lab branch, the play pages)
 render a plan; a short `/labmaker` page that loops a plan's eight frames is a fine way to show Garrett a shortlist.
 Pick for the game, not the loss: legible silhouettes, an animal a player would name, and the thin elements first.
 

@@ -112,10 +112,14 @@ LADDERS = {
     "aiRetargetSeconds":  ([2.5, 1.8, 1.2, 0.8], "down"),
     "aiHuntRange":        ([250, 400, 550, 700], "up"),
     "aiLeadSeconds":      ([0, 0.6, 1.2, 1.8], "up"),
-    "aiAimError":         ([120, 70, 35, 10], "down"),
-    "aiHoldHeartChance":  ([0.7, 0.5, 0.35, 0.25], "down"),
+    "aiAimError":         ([120, 70, 35, 0], "down"),
+    # Elemental loop step 3 (2026-12-03, AI plan step charge-arcade): the Legendary rung is the real-game search's best
+    # (Tools/Compute/evaluators/sentry_search.py: hold the heart always, points within 150 u of it, no aim error); the
+    # lower rungs blend back toward the first cut. Holding the heart beat hunting a rival on every rung (SENTRY.md, AI).
+    "aiHoldHeartChance":  ([0.4, 0.6, 0.8, 1.0], "up"),
+    "aiHeartAimRadius":   ([400, 250, 190, 150], "down"),
 }
-SHARED = {"aiHumanFocus": 1.5, "aiHeartAimRadius": 60}
+SHARED = {"aiHumanFocus": 1.5}
 
 g.emit_asset("Assets/_SO_Assets/Games/SentrySettings.asset", G_ASSET["SentrySettings"],
              lib.header_for(G_SCRIPT["SentrySettingsSO"], "SentrySettings")

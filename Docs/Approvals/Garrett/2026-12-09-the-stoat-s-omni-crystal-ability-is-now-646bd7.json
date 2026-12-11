@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-09-the-stoat-s-omni-crystal-ability-is-now-646bd7",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-09T18:29:40+00:00",
+  "area": "the Stoat rework (rw-stoat-xjdn21)",
+  "summary": "The Stoat's omni crystal ability is now the Lookout hunt instead of Fulmen: a super-shielded prism where the crystal was, then a 5 second pulled-back view in which the pilot picks a prey for a Neck Bite. Stoat.asset's omniAbilityLabel reads Lookout.",
+  "why": "Yash's design of 2026-12-10 (Docs/Stoat/OMNI_HUNT_PLAN.md). The Neck Bite label and behaviour are unchanged.",
+  "branch": "claude/stoat-omni-hunt-build",
+  "lane": "stoat",
+  "commit": "013e88d05",
+  "paths": [
+    "Assets/Resources/ElementalAbilityMaps/Stoat.asset",
+    "Assets/_Scripts/Tests/Editor/StoatSlingTests.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "Stoat"
+    ]
+  }
+}

@@ -625,6 +625,8 @@ def unity_end_to_end():
         argv0 = L.read_json(os.path.join(out, "argv.json"), []) or []
         if "-batchmode" not in argv0 or "-trainWatch" in argv0:
             bad.append(f"unity: an ordinary run should be -batchmode without -trainWatch ({argv0})")
+        if "-csAiTest" not in argv0:
+            bad.append(f"unity: every run's analytics must be tagged ai-test, so -csAiTest goes on the line ({argv0})")
         out = os.path.join(tmp, "watch")
         p = wrap(out, {"FROGLET_COMPUTE_UNITY_WATCH": "1"}, episodes=1)
         argv1 = L.read_json(os.path.join(out, "argv.json"), []) or []

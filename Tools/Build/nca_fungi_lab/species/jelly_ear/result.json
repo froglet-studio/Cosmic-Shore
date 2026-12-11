@@ -1,0 +1,60 @@
+{
+ "metrics": {
+  "species": "jelly_ear",
+  "size": 20,
+  "channels": 12,
+  "hidden": 48,
+  "iters": 300,
+  "params": 3516,
+  "best_iou": 0.304,
+  "grown_iou": 0.262,
+  "stability_iou": 0.336,
+  "stability_drift": 0.002686,
+  "regen_iou": 0.343,
+  "wall_secs": 544
+ },
+ "history": [
+  {
+   "it": 0,
+   "loss": 0.01686,
+   "iou": 0.003,
+   "secs": 1
+  },
+  {
+   "it": 50,
+   "loss": 0.01494,
+   "iou": 0.153,
+   "secs": 75
+  },
+  {
+   "it": 100,
+   "loss": 0.01324,
+   "iou": 0.215,
+   "secs": 198
+  },
+  {
+   "it": 150,
+   "loss": 0.01208,
+   "iou": 0.293,
+   "secs": 327
+  },
+  {
+   "it": 200,
+   "loss": 0.00997,
+   "iou": 0.25,
+   "secs": 431
+  },
+  {
+   "it": 250,
+   "loss": 0.00891,
+   "iou": 0.292,
+   "secs": 487
+  },
+  {
+   "it": 299,
+   "loss": 0.00861,
+   "iou": 0.304,
+   "secs": 541
+  }
+ ]
+}

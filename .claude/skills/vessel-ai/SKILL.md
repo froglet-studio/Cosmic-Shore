@@ -61,7 +61,7 @@ The six layers are in `ARCHITECTURE.md` §1. Pick the lowest one that answers th
 | Need | Layer | Example |
 |---|---|---|
 | The mode only needs to say WHERE to fly | 2: `AIPilot.SetExternalTargetProvider` / `SetDriftLookTargetProvider` | 22 modes; every `GateRaceController` race (commit / lead / through distances per mode) |
-| The hull's speed or main mechanic is an ABILITY the autopilot never presses | 4: an autopilot drive inside the executor, through the REPLICATED press / release | Manta Soar (`MantaAnalogTurnBoostExecutor`), Grizzly bomb-jump (`GrizzlyTriggerBombExecutor`), Stoat sling (`StoatSlingExecutor.AutopilotSling`) |
+| The hull's speed or main mechanic is an ABILITY the autopilot never presses | 4: an autopilot drive inside the executor, through the REPLICATED press / release | Manta Soar (`MantaAnalogTurnBoostExecutor`), Grizzly bomb-jump (`GrizzlyTriggerBombExecutor`), Stoat sling (`StoatSlingExecutor.AutopilotSwing`) |
 | A pure decision about the hull's kit in a mode | 3: a pure class in `Controller/AI/<Hull>/` plus an adapter in the mode controller | `UrchinAutopilotDriver` + `UrchinRailAssessment` (the model: pure, tested) |
 | The whole race needs its own planner | 5: a replacement pilot that stands `AIPilot` down for one mode × hull | `SkimRacePilot` (installed by `SkimRaceAIDeployment`) |
 
@@ -157,18 +157,25 @@ Climb it in order; each rung catches what the one below cannot.
 
 ### 4.1 The AI Diagnose panel (code name Third Eye; in the game scene, editor + development builds)
 
-The Third Eye is a camera tool INSIDE the game view (`Assets/_Scripts/Controller/Camera/ThirdEye/`, 2026-11-01;
-the old `FrogletTools > AI > Third Eye` window and its second render are gone). It drives the MAIN camera, so
-nothing is rendered twice. Compiled only into the editor and development builds; a release build has none of it.
+The Third Eye is a diagnose tool INSIDE the game view (`Assets/_Scripts/Controller/Camera/ThirdEye/`, 2026-11-01;
+the old `FrogletTools > AI > Third Eye` window and its second render are gone). Compiled only into the editor and
+development builds; a release build has none of it.
+
+**One camera rule (Yash, 2026-11-22): a hull is watched through the player's own camera, whoever flies it.** Handing
+your hull to the AI (Pilots: AI) changes the sticks and nothing else: the game's follow camera stays on it with the
+hull's own settings, zoom and framing. The panel has no camera that follows a hull (its Chase, Follow and Orbit cameras
+were removed: they sat at their own distances, nearer than the player flies). The one extra camera is **Free fly**,
+attached to no hull; it drives the MAIN camera, so nothing is rendered twice. To put the game's camera on another AI
+hull, take it over (You) and hand it back (AI). The same rule on the vessel side: anything a vessel does to the camera
+asks `CameraManager.ActiveRigFollowing(hull)`, never `!AutoPilotEnabled`.
 
 | Control | Does |
 |---|---|
 | **F2** | Open / close the **AI Diagnose** panel (the ONLY hotkey; ignored while the menu's god-mode camera is up or a text field has focus) |
-| Panel: Camera | Take / Release camera; Chase, Follow, Free fly, Orbit; Prev / Next / Frame pilot; Fly speed slider |
+| Panel: Camera | Free fly / Release camera (back to the game's); Prev / Next / Frame pilot (Frame jumps Free fly once to the picked pilot); Fly speed slider |
 | Panel: Pilots / Overlays / Settings | You / AI per pilot; AI thinking, trails, labels, mode gizmos |
 | Panel: Command + Send | Any DiagnosticsHUD console command (Enter also sends; `help` lists them), e.g. `aidiag cam on`, `aidiag fly`, `aidiag next`, `aidiag thinking on`, `aidiag overlay trails off`, `timescale 0.5` |
 | Free fly | Lavalamp's `FreeFlyCamera` (shared with `MenuGodModeCamera`): RMB look, WASD, E/Space up, Q/Ctrl down, Shift fast, Alt slow, wheel speed, gamepad. Your hull's input is paused while it flies. |
-| Orbit | Drag RMB round the watched pilot |
 
 - **AI thinking** (overlay): a line from each AI hull to its aim point, coloured by state, a ring on the crystal
   it is really after; the bottom strip reads the watched AI's state, heading error, recoveries, difficulty mistakes
@@ -199,7 +206,7 @@ nothing is rendered twice. Compiled only into the editor and development builds;
 
 ### 4.2 Making a new AI visible in the Third Eye
 
-`ThirdEyePilots.Read` (`Assets/_Scripts/Editor/AI/ThirdEyePilots.cs`) turns a pilot into a `ThirdEyeThinking`
+`ThirdEyePilots.Read` (`Assets/_Scripts/Controller/Camera/ThirdEye/ThirdEyePilots.cs`) turns a pilot into a `ThirdEyeThinking`
 (aim, state, colour, real target, detail). It knows the Skim Race pilot and the platform autopilot. For a new
 AI, add a branch above the autopilot one that reads the AI's diagnostics struct (§1.6), using the colours
 below. Keep it a reader: no `GetOrAdd`, no writes, nothing per frame beyond reading fields.

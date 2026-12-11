@@ -1,4 +1,9 @@
-# The look of a thing in the world (DRAFT to put to Garrett; nothing here is confirmed)
+# The look of a thing in the world (CONFIRMED by Garrett 2026-12-09)
+
+**Confirmed 2026-12-09 (Garrett, "yes", in the weekly skill-priorities thread, D2 in
+`Docs/SKILL_TRAINING_PLAN.md` §5):** "lit" means the fleet's facing two-tone, the ribbon and line effects listed
+under "The one decision" are owed a redraw as volumes in rounds, and a lens takes the lens clause. The rules below
+were put to him in summary with that decision; the open questions under "What this draft does not know" stay open.
 
 Drafted 2026-11-07 from the two LOCKED rules and the owners' dated words, for round R0 of
 `Docs/SKILL_TRAINING_PLAN.md` §3.2. The shape is the icon language's
@@ -45,7 +50,7 @@ pairing (`SPINDLE_LOD.md` §9.2). Beside them the rejected: the ring explosion's
 facets, the 3 s crystal drag, the cone missile and its ribbon, the blue tube, the spindle bridge over a tunnel, the
 bomb's "BURST" ring, the vortex ring's flat effect (each in `LESSONS.md`).
 
-## The one decision to confirm
+## The one decision (CONFIRMED, Garrett 2026-12-09)
 
 What Garrett has to say yes to before the kit is built: **every world effect is built from the fleet's prism-cut
 vocabulary in the fleet's own materials (a dark body, a bright square-on face, the domain as one accent), and

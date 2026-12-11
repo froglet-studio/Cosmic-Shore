@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-02-unity-run-py-passes-csaitest-on-every-un-847f73",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-02T17:00:46+00:00",
+  "area": "Froglet Compute tooling and the compute skills",
+  "summary": "unity_run.py passes -csAiTest on every Unity trainer run (selftest asserts it); /froglet-compute and /compute state the rule that every automated run's analytics are tagged ai-test, with a table of how each runner sets it; Compute README section 21 lists the runners and what is still untagged.",
+  "why": "Yash, 2026-12-02: modify the Froglet Compute skill so automated test data is tagged ai-test. No job was queued and nothing was run on Compute (it stays paused).",
+  "branch": "claude/compute-ai-test-analytics-tag-291304",
+  "lane": "compute",
+  "commit": "b6cdfccd6",
+  "paths": [
+    ".claude/skills/compute/SKILL.md",
+    ".claude/skills/froglet-compute/SKILL.md",
+    "Docs/Compute/README.md",
+    "Tools/Compute/selftest.py",
+    "Tools/Compute/unity_run.py"
+  ]
+}

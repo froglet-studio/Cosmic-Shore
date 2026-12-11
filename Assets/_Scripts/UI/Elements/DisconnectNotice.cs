@@ -338,7 +338,9 @@ namespace CosmicShore.UI
             SetMode(Mode.Rejoin);
             _dismissed = false;
             Show(TemplateText.Fill(recent ? _config.TitleDroppedOut : _config.TitleRejoin, "mode", mode),
-                 TemplateText.Fill(recent ? _config.BodyDroppedOut : _config.BodyRejoin, "mode", mode),
+                 TemplateText.Fill(recent ? _config.BodyDroppedOut
+                                   : record.Mode == GameModes.Maelstrom ? _config.BodyRejoinTournament
+                                   : _config.BodyRejoin, "mode", mode),
                  offerReconnect: true);
             if (_reconnectButton != null) _reconnectButton.gameObject.SetActive(true);
             Select(_reconnectButton);

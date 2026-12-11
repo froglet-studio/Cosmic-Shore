@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-01-fun-pass-on-paper-raised-through-the-env-d88360",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-01T15:19:41+00:00",
+  "area": "the Tiger Moth's Charge, Mass and Space arcade games (Dustup, Tapestry, Sirocco)",
+  "summary": "Fun pass on paper, raised through the environment only (no vessel change). Dustup: a petal bank, elemental crystals in the Boneyard (18/12/8/6 by rung) that grow back in 10 s, because the dust takes only petals a rival holds and at I1 nobody held any; the AI hunts rivals who hold petals. Tapestry: the Loom, 4/4/3/2 spools (tubes of neutral cloth) whose slabs Dust mode steals onto the score. Sirocco: flues, 4/3/2/1 dust tubes of 1/2/3/3 shells in the forest's clearing so Space is how deep a run bites, and the target goes 400 -> 60 for a one-pilot team (105 for two, 150 for three, scaled in SiroccoPrismTurnMonitor); comeback 0.015 -> 0.07. All three cards now say Tiger Moths. Waystation is scored and unchanged; its doc names one lever (a cluster fewer at I3 and I4) and leaves it to you.",
+  "why": "Your task for Yash: make each of the six vessels' arcade games as fun as possible. Sirocco's 400 was never reached in a 200 s 1v1, Tapestry's raid took under 1% of what painting made, and Dustup could not score at I1. Type-checked with Unity's compiler outside the editor and the tube layout tested (13 tests); nothing has been run in Unity. The Sirocco target and both tube yields are paper models.",
+  "branch": "claude/tigermoth-games-f50212",
+  "commit": "c37d36636",
+  "paths": [
+    "Assets/Resources/EndConditionOverrides.asset",
+    "Assets/_Scripts/Controller/Arcade/Dustup",
+    "Assets/_Scripts/Controller/Arcade/Sirocco",
+    "Assets/_Scripts/Controller/Arcade/Tapestry",
+    "Assets/_Scripts/Controller/Arcade/TigerMoth",
+    "Assets/_Scripts/Controller/Arcade/TurnMonitors/SiroccoPrismTurnMonitor.cs",
+    "Assets/_Scripts/ScriptableObjects/EndConditionOverridesSO.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "TigerMoth"
+    ],
+    "elements": [
+      "Charge",
+      "Mass",
+      "Space"
+    ],
+    "step": "1"
+  }
+}

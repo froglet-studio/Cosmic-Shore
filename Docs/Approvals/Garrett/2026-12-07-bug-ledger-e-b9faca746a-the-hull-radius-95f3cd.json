@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-07-bug-ledger-e-b9faca746a-the-hull-radius-95f3cd",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-07T19:47:15+00:00",
+  "area": "Prism occlusion corridor and the Starling swarm",
+  "summary": "Bug Ledger E-b9faca746a: the hull radius counted the Starling's free-flying swarm members (1,710 units, corridor clamped to 80). MeasureCircumscribedRadius now skips anything under a new NotVesselHull marker (on the swarm root), and a hull still hidden after the 3 s grace is sized from its hidden meshes. Both errors are kept.",
+  "branch": "claude/inspiring-shtern-a8170d",
+  "commit": "278eda7ec"
+}

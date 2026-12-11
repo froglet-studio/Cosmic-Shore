@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 156 A - Cyan wash: the active tab filled faintly in the active-squad cyan, its edge cyan - interactive</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.abs{position:absolute}
+.row{display:flex;align-items:center}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.cap{font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.kc{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;padding:0 6px;box-sizing:border-box;border:1px solid currentColor;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px}
+.pick{background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.pick:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+.tab{position:absolute;left:0;width:300px;height:44px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:0 18px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;transition:background .25s,color .25s,box-shadow .25s;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.dot{width:12px;height:12px;border-radius:50%;box-sizing:border-box;flex:none}
+.hull{object-fit:contain;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.mark{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+</style>
+</helmet>
+<div style="width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;background:#00041F;color:#E6E9FF;font-family:'Aldrich','Chakra Petch',sans-serif"><img src="/_blob/6e1e455678cafd042e19b732b1927190" alt="The Ark's hangar" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div class="abs" style="left:0;top:0;width:760px;height:1080px;background:linear-gradient(90deg,rgba(0,1,10,.78),rgba(0,1,10,0))"></div><nav aria-label="Ark rooms" class="abs row" style="left:0;right:0;top:84px;height:76px;justify-content:center;gap:56px;background:linear-gradient(180deg,rgba(0,1,10,.85),rgba(0,1,10,0))"><span class="cap" style="position:relative;font-size:18px;color:#747BAD;opacity:1">Converter</span><span class="cap" style="position:relative;font-size:18px;color:#E6E9FF;opacity:1">Squads<span class="abs" style="left:0;right:0;bottom:-12px;height:2px;background:#E6E9FF"></span></span><span class="cap" style="position:relative;font-size:18px;color:#747BAD;opacity:1">Pilots</span><span class="cap" style="position:relative;font-size:18px;color:#747BAD;opacity:.55">Artifacts</span><span class="cap" style="position:relative;font-size:18px;color:#747BAD;opacity:.55">Decor</span></nav><nav aria-label="Menu" class="abs row" style="left:0;right:0;top:0;height:84px;justify-content:center;gap:48px;background:rgba(0,1,10,.82)"><span class="cap" style="position:relative;font-size:18px;color:#747BAD">Codex</span><span class="cap" style="position:relative;font-size:18px;color:#747BAD">Hangar</span><span class="cap" style="position:relative;font-size:18px;color:#747BAD">Home</span><span class="cap" style="position:relative;font-size:18px;color:#E6E9FF">Ark<span class="abs" style="left:0;right:0;bottom:-12px;height:2px;background:#E6E9FF"></span></span><span class="cap" style="position:relative;font-size:18px;color:#747BAD">Port</span></nav><span class="cap abs" style="left:58px;top:168px;font-size:14px;color:#747BAD">&lsaquo; Squads</span><div class="abs" style="left:58px;top:196px;font-size:40px;line-height:52px">{{cur.name}}</div><div class="lab abs" style="left:58px;top:250px">Level 2 of 3  &middot;  the seats</div><div class="abs row" style="left:58px;top:286px;width:150px;height:44px;box-sizing:border-box;gap:14px;padding:0 18px;background:rgba(0,1,10,.78);box-shadow:inset 0 0 0 1px {{dom.JadeEdge}};font-size:14px;color:{{dom.JadeText}}"><span class="dot" style="border:2px solid #00D4FF;background:{{dom.JadeFill}}"></span>Jade</div><div class="abs row" style="left:220px;top:286px;width:150px;height:44px;box-sizing:border-box;gap:14px;padding:0 18px;background:rgba(0,1,10,.78);box-shadow:inset 0 0 0 1px {{dom.RubyEdge}};font-size:14px;color:{{dom.RubyText}}"><span class="dot" style="border:2px solid #A600FF;background:{{dom.RubyFill}}"></span>Ruby</div><div class="abs row" style="left:382px;top:286px;width:150px;height:44px;box-sizing:border-box;gap:14px;padding:0 18px;background:rgba(0,1,10,.78);box-shadow:inset 0 0 0 1px {{dom.GoldEdge}};font-size:14px;color:{{dom.GoldText}}"><span class="dot" style="border:2px solid #FFAE00;background:{{dom.GoldFill}}"></span>Gold</div><div class="mark abs" style="left:58px;top:344px;color:#00D4FF">Sails next</div><div class="abs" style="left:58px;top:386px;width:300px;height:220px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button class="pick tab" type="button" onClick="{{t.press}}" aria-label="{{t.name}}" style="top:{{t.y}};background:{{t.bg}};box-shadow:inset 0 0 0 1px {{t.edge}};color:{{t.text}}"><span class="dot" style="border:2px solid {{t.dom}};background:{{t.fill}};box-shadow:0 0 0 2px {{t.ring}}"></span><span style="flex:1">{{t.name}}</span><span class="mark" style="color:{{t.text}};opacity:{{t.markOn}}">{{t.mark}}</span></button></sc-for></div><span class="abs" style="left:511.0px;top:528.0px;width:238px;height:104px;border-radius:50%;box-shadow:inset 0 0 0 5px {{cur.ring}},0 0 24px {{cur.glow}}"></span><img class="hull abs" src="{{s0.src}}" alt="{{s0.vessel}}" style="left:490px;top:320px;width:280px;height:210px;opacity:{{cur.shown}};transform:translateY({{cur.lift}})"><div class="abs" style="left:460px;top:640.0px;width:340px;text-align:center;font-size:26px">{{s0.vessel}}</div><div class="abs" style="left:460px;top:680.0px;width:340px;text-align:center;font-size:18px">{{s0.pilot}}</div><div class="abs" style="left:460px;top:710.0px;width:340px;text-align:center;font-size:16px;color:#747BAD">{{s0.element}}</div><span class="abs" style="left:823.5px;top:645.0px;width:261px;height:108px;border-radius:50%;box-shadow:inset 0 0 0 5px {{cur.ring}},0 0 24px {{cur.glow}}"></span><img class="hull abs" src="{{s1.src}}" alt="{{s1.vessel}}" style="left:814px;top:439px;width:280px;height:210px;opacity:{{cur.shown}};transform:translateY({{cur.lift}})"><div class="abs" style="left:784px;top:761.0px;width:340px;text-align:center;font-size:26px">{{s1.vessel}}</div><div class="abs" style="left:784px;top:801.0px;width:340px;text-align:center;font-size:18px">{{s1.pilot}}</div><div class="abs" style="left:784px;top:831.0px;width:340px;text-align:center;font-size:16px;color:#747BAD">{{s1.element}}</div><span class="abs" style="left:1171.0px;top:539.0px;width:238px;height:104px;border-radius:50%;box-shadow:inset 0 0 0 5px {{cur.ring}},0 0 24px {{cur.glow}}"></span><img class="hull abs" src="{{s2.src}}" alt="{{s2.vessel}}" style="left:1150px;top:331px;width:280px;height:210px;opacity:{{cur.shown}};transform:translateY({{cur.lift}})"><div class="abs" style="left:1120px;top:651.0px;width:340px;text-align:center;font-size:26px">{{s2.vessel}}</div><div class="abs" style="left:1120px;top:691.0px;width:340px;text-align:center;font-size:18px">{{s2.pilot}}</div><div class="abs" style="left:1120px;top:721.0px;width:340px;text-align:center;font-size:16px;color:#747BAD">{{s2.element}}</div><div class="abs row cap" style="left:58px;top:980px;width:300px;height:52px;justify-content:center;gap:12px;font-size:14px;color:#E6E9FF;background:rgba(0,1,10,.6);box-shadow:inset 0 0 0 1px #747BAD">Remove squad</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+const D = {"SQUADS": [{"name": "Squad 1", "dom": "Jade", "seats": [{"vessel": "Squirrel", "src": "/_blob/e117128b1f966f51689cc16fe424a8e4", "pilot": "You", "element": "Time"}, {"vessel": "Sparrow", "src": "/_blob/e293d8fd0be353b6f921555f7a84c793", "pilot": "Volt", "element": "Charge"}, {"vessel": "Dolphin", "src": "/_blob/6fc402bf6f9d3f5f822c6a62fc02e17e", "pilot": "Talon", "element": "Mass"}]}, {"name": "Strike Wing", "dom": "Ruby", "seats": [{"vessel": "Swordfish", "src": "/_blob/ad0fdce412c96187ba51ca61d3469caf", "pilot": "You", "element": "Charge"}, {"vessel": "Tiger Moth", "src": "/_blob/7d03511fe7ca8517472eb48ddc332352", "pilot": "Quill", "element": "Space"}, {"vessel": "Thresher", "src": "/_blob/26bbe150b9c5f268f236e4a2e2c4fed4", "pilot": "Rook", "element": "Time"}]}, {"name": "Night Shift", "dom": "Gold", "seats": [{"vessel": "Dolphin", "src": "/_blob/6fc402bf6f9d3f5f822c6a62fc02e17e", "pilot": "You", "element": "Mass"}, {"vessel": "Thresher", "src": "/_blob/26bbe150b9c5f268f236e4a2e2c4fed4", "pilot": "Volt", "element": "Charge"}, {"vessel": "Sparrow", "src": "/_blob/e293d8fd0be353b6f921555f7a84c793", "pilot": "Quill", "element": "Time"}]}], "LOOK": [{"abg": "rgba(0,212,255,.16)", "aedge": "#00D4FF", "atext": "#E6E9FF", "dom": "#00D4FF", "ring": "none"}, {"abg": "rgba(0,212,255,.16)", "aedge": "#00D4FF", "atext": "#E6E9FF", "dom": "#A600FF", "ring": "none"}, {"abg": "rgba(0,212,255,.16)", "aedge": "#00D4FF", "atext": "#E6E9FF", "dom": "#FFAE00", "ring": "none"}], "IDLE": {"bg": "rgba(0,1,10,.78)", "edge": "#434C89", "text": "#747BAD"}, "DOM": {"Jade": "#00D4FF", "Ruby": "#A600FF", "Gold": "#FFAE00"}};
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { active: 1, shown: 1 }; }
+  press(i) {
+    if (i === this.state.active) return;
+    this.setState({ active: i, shown: 0 });
+    setTimeout(() => this.setState({ shown: 1 }), 380);
+  }
+  renderVals() {
+    const st = this.state;
+    const sq = D.SQUADS[st.active];
+    const domc = D.DOM[sq.dom];
+    const tabs = D.SQUADS.map((s, i) => {
+      const on = i === st.active, L = D.LOOK[i];
+      return { name: s.name, y: (i * 54) + 'px', dom: L.dom, fill: on ? L.dom : 'rgba(0,0,0,0)',
+        ring: on ? L.ring : 'none', bg: on ? L.abg : D.IDLE.bg, edge: on ? L.aedge : D.IDLE.edge,
+        text: on ? L.atext : D.IDLE.text, mark: 'Active', markOn: on ? '1' : '0', press: () => this.press(i) };
+    });
+    const dom = {};
+    ['Jade', 'Ruby', 'Gold'].forEach(k => {
+      const on = k === sq.dom;
+      dom[k + 'Edge'] = on ? '#00D4FF' : '#434C89';
+      dom[k + 'Text'] = on ? '#E6E9FF' : '#747BAD';
+      dom[k + 'Fill'] = on ? D.DOM[k] : 'rgba(0,0,0,0)';
+    });
+    const vals = { tabs, dom, cur: { name: sq.name, ring: domc, glow: domc + '55',
+      shown: String(st.shown), lift: st.shown ? '0px' : '-40px' } };
+    sq.seats.forEach((s, i) => { vals['s' + i] = s; });
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

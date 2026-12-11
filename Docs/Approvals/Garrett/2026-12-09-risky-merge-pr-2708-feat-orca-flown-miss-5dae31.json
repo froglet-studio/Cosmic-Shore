@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-09-risky-merge-pr-2708-feat-orca-flown-miss-5dae31",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-09T19:57:16+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2708 (feat(orca): flown missiles thread race rings; AI gunners take ring shots) went in without waiting for you.",
+  "why": "shared AI code every AI hull runs: Assets/_Scripts/Controller/Arcade/Racing/GateRaceController.cs; vessel kit numbers (abilities, stats, element maps, hull prefabs): Assets/_SO_Assets/VesselActions/OrcaCrew/OrcaCrewConfig.asset",
+  "branch": "claude/orca-missile-rings",
+  "pr": 2708,
+  "commit": "7269dbef8",
+  "paths": [
+    "Assets/_SO_Assets/VesselActions/OrcaCrew/OrcaCrewConfig.asset",
+    "Assets/_Scripts/Controller/AI/Orca/OrcaCrewAI.cs",
+    "Assets/_Scripts/Controller/Arcade/BREACH.md",
+    "Assets/_Scripts/Controller/Arcade/Breach/BreachController.cs",
+    "Assets/_Scripts/Controller/Arcade/Preview/ModePreviewGateCourse.cs",
+    "Assets/_Scripts/Controller/Arcade/Racing/CrystalRaceRing.cs",
+    "Assets/_Scripts/Controller/Arcade/Racing/GateRaceController.cs",
+    "Assets/_Scripts/Controller/Arcade/Racing/RingThreadProbe.cs",
+    "Assets/_Scripts/Controller/Arcade/Regatta/RegattaOrcaCoach.cs",
+    "Assets/_Scripts/Controller/Vessel/Crew/IOrcaRaceCoach.cs",
+    "Assets/_Scripts/Controller/Vessel/Crew/ORCA_CREW.md",
+    "Assets/_Scripts/Controller/Vessel/Crew/OrcaCrew.RingProbes.cs",
+    "Assets/_Scripts/Controller/Vessel/Crew/OrcaCrew.RingProbes.cs.meta",
+    "Assets/_Scripts/Controller/Vessel/Crew/OrcaCrew.cs",
+    "Assets/_Scripts/Controller/Vessel/Crew/OrcaCrewConfigSO.cs",
+    "Assets/_Scripts/Tests/Editor/RingThreadProbeTests.cs",
+    "Docs/UNITY_VERIFICATION_CHECKLIST.md",
+    "Tools/Build/author_orca_assets.py"
+  ],
+  "risky": [
+    {
+      "key": "shared-ai",
+      "name": "shared AI code every AI hull runs",
+      "detail": "Assets/_Scripts/Controller/Arcade/Racing/GateRaceController.cs"
+    },
+    {
+      "key": "vessel-kit",
+      "name": "vessel kit numbers (abilities, stats, element maps, hull prefabs)",
+      "detail": "Assets/_SO_Assets/VesselActions/OrcaCrew/OrcaCrewConfig.asset"
+    }
+  ]
+}

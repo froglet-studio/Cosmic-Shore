@@ -320,6 +320,18 @@ namespace CosmicShore.Tests
             AssertSameBelt(authored, applied, tier.ToString());
         }
 
+        [TestCase(DeviceTier.Desktop, 20000)]
+        [TestCase(DeviceTier.MobileHigh, 15000)]
+        public void DesktopAndMobileHigh_LavaLampWaits_ToyBoxTrailNeverDoes(DeviceTier tier, int lampBudget)
+        {
+            // 2026-11-26: the lava lamp's B45 wait first shared the freestyle budget, which lifted the
+            // player's own Toy Box pen on PC at 20,000 cell prisms (far from the cell, for good).
+            var profile = ShippedProfile(tier);
+            Assert.AreEqual(0, profile.FreestyleCellPrismBudget, $"{tier} freestyle budget");
+            Assert.AreEqual(lampBudget, profile.LavaLampCellPrismBudget, $"{tier} lava-lamp budget");
+            Assert.Less(profile.LavaLampCellPrismResume, profile.LavaLampCellPrismBudget, $"{tier} hysteresis");
+        }
+
         [Test]
         public void MobileLow_RunsTheStripsContentNumbers()
         {
@@ -427,6 +439,25 @@ namespace CosmicShore.Tests
             var browser = new DeviceFacts(false, DeviceOs.Other, 16384, 12, "WebKit WebGL", isWebPlayer: true);
             Assert.AreEqual(DeviceTier.Desktop, Classify(browser));
         }
+
+        [Test]
+        public void Web_KeepsHdr_ThroughTheLowPresetsCut()
+        {
+            // The browser starts on Low for CPU reasons (wasm), and Low's preset row cuts HDR - a
+            // mobile tile-bandwidth cut. Without the keep, HDR crystal cores and emissives clamp to
+            // 1 before bloom in every browser.
+            var web = Resources.Load<PlatformProfileSetSO>(PlatformProfileSetSO.ResourcePath).Web;
+            Assert.AreEqual(QualityPresetSetting.Low, web.AutoDetect.Preset, "Web's first-run preset");
+            Assert.IsTrue(GraphicsCuts.For(QualityPresetSetting.Low).DisableHdr, "Low's preset row cuts HDR");
+            Assert.IsFalse(web.DisableHdr, "Web HDR cut");
+            Assert.IsTrue(web.KeepHdr, "Web keeps HDR through the preset's cut");
+        }
+
+        [TestCase(DeviceTier.Desktop)]
+        [TestCase(DeviceTier.MobileHigh)]
+        [TestCase(DeviceTier.MobileLow)]
+        public void NativeTiers_FollowThePresetsHdrCut(DeviceTier tier) =>
+            Assert.IsFalse(ShippedProfile(tier).KeepHdr, $"{tier} keeps HDR through a preset cut");
 
         [Test]
         public void Web_KeepsEveryToy_AndTheNoTrailCapLaw()

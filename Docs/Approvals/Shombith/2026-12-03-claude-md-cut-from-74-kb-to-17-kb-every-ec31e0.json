@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-03-claude-md-cut-from-74-kb-to-17-kb-every-ec31e0",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-03T17:39:48+00:00",
+  "area": "CLAUDE.md and the /ship gates (tooling)",
+  "summary": "CLAUDE.md cut from 74 KB to 17 KB: every long section moved word for word into Docs/claude/ topic files (INDEX, TEAM_WORKFLOW, AMOEBIUS_AND_VESSEL_STUDIO, LOCKED_RULES, TESTING_AND_CI, EDITOR_TOOLING_AND_PREFABS, NEVER_DO, SESSION_HABITS), with a short form of every rule kept in CLAUDE.md. New gate check_claude_md_size.py (20 KB budget) in ship_gates.py and bleeding-edge-guard.yml.",
+  "why": "Every session re-reads CLAUDE.md on every turn; a smaller file is cheaper and followed more reliably. No rule was dropped: a line-by-line check found every original line in CLAUDE.md or Docs/claude/.",
+  "branch": "claude/modest-galileo-nbzidn",
+  "commit": "a04ae27fb",
+  "paths": [
+    ".github/workflows/bleeding-edge-guard.yml",
+    "CLAUDE.md",
+    "Docs/claude",
+    "Tools/Build/check_claude_md_size.py",
+    "Tools/Build/ship_gates.py"
+  ]
+}

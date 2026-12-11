@@ -58,6 +58,27 @@ namespace CosmicShore.Gameplay
 
         readonly Dictionary<string, Line> _lines = new();
 
+        /// <summary>
+        /// The ZONE the books count, or null for everywhere. Brood Rush is won in the nucleus, so a pilot's books count
+        /// only what they did there (Garrett, 2026-12-09: "only measuring the right amount that you produce inside"):
+        /// mass laid, grown, shielded, destroyed or stolen in the feeding ground outside moves no line, and the end count
+        /// measures only the prisms inside. Set by the mode on the server for its turn (<c>BroodRushController</c>).
+        /// </summary>
+        System.Func<Vector3, bool> _zone;
+
+        /// <summary>True while a zone limits what the books count.</summary>
+        public bool HasZone => _zone != null;
+
+        /// <summary>Limits the books to <paramref name="zone"/> (true = counts); null counts everywhere again.</summary>
+        public void SetZone(System.Func<Vector3, bool> zone) => _zone = zone;
+
+        /// <summary>
+        /// Does an event at <paramref name="position"/> move the books? Always, with no zone. With one, only inside it,
+        /// and never for an event that carries no place (<paramref name="hasPosition"/> false): a zoned book that
+        /// counted unplaced events would count the feeding ground through them.
+        /// </summary>
+        public bool Counts(bool hasPosition, Vector3 position) => _zone == null || (hasPosition && _zone(position));
+
         public int Count => _lines.Count;
         public IEnumerable<KeyValuePair<string, Line>> Lines => _lines;
 
@@ -79,6 +100,22 @@ namespace CosmicShore.Gameplay
         {
             if (delta > 0f) AddCreated(name, delta);
             else if (delta < 0f) AddLost(name, -delta);
+        }
+
+        /// <summary>
+        /// A change in a pilot's own SHIELD shell. A shell going up is created; a shell coming off takes back the
+        /// credit it was given, rather than booking it lost. VC is the volume a pilot increased, so a shield that goes
+        /// up and comes off again added nothing: booked gross, a hull that toggles its shield often (the Orca) read
+        /// several times its real hold on space. A shell carried away by a steal or a destruction still goes through
+        /// the destroyed and stolen paths, which book it lost and credit the attacker.
+        /// </summary>
+        public void AddShieldDelta(string name, float delta)
+        {
+            if (string.IsNullOrEmpty(name) || delta == 0f) return;
+            if (delta > 0f) { AddCreated(name, delta); return; }
+            var line = Get(name);
+            line.Created = Mathf.Max(0f, line.Created + delta);
+            _lines[name] = line;
         }
 
         public void AddCreated(string name, float volume)
@@ -148,7 +185,8 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// <see cref="CountOwned"/> over every live prism in the spatial index (server, at the match's end). Each
-        /// prism counts its box (<c>prismProperties.volume</c>, what its events booked) and its booked shell.
+        /// prism counts its box (<c>prismProperties.volume</c>, what its events booked) and its booked shell; with a
+        /// zone set, only the prisms standing inside it.
         /// </summary>
         public void CountLive(PrismSpatialIndex index, ICollection<string> roster)
         {
@@ -160,7 +198,8 @@ namespace CosmicShore.Gameplay
             {
                 var p = live[i];
                 if (!p || p.prismProperties == null) continue;
-                owned.Add(new KeyValuePair<string, float>(p.PlayerName,
+                if (!Counts(true, p.transform.position)) continue;   // outside the zone: not in the books
+                owned.Add(new KeyValuePair<string, float>(p.BooksOwner ?? p.PlayerName,
                     Mathf.Max(p.prismProperties.volume, 0f) + p.BookedShieldVolume));
             }
             CountOwned(roster, owned);

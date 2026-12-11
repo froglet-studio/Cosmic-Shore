@@ -945,7 +945,7 @@ MonoBehaviour:
   _onPrismSpawnedEventChannel: {fileID: 11400000, guid: 765004a68c88ffb439febbdf47d892db,
     type: 2}
   skimmer: {fileID: 874579554510349383}
-  BaseScale: {x: 3, y: 3, z: 0.5}
+  BaseScale: {x: 4, y: 3, z: 4}
   prismType: 5
   initialWavelength: 5
   minWavelength: 5
@@ -1161,6 +1161,8 @@ MonoBehaviour:
   _domainMaterialSlot: 1
   _domainReplacesMaterials:
   - {fileID: 2100000, guid: 539a8c65974bf0b48aae77d83884c13b, type: 2}
+  _engineMaterials:
+  - {fileID: 2100000, guid: 0c127fffc48780b4d93a10811a37ae8a, type: 2}
 --- !u!114 &4248184753307651523
 MonoBehaviour:
   m_ObjectHideFlags: 0

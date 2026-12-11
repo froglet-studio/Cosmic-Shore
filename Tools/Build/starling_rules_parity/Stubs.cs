@@ -50,6 +50,8 @@ namespace CosmicShore.Gameplay
     public class R_VesselElementalAbilityHandler : UnityEngine.Object
     {
         public int ReplicatedLevel(CosmicShore.Data.Element element) => 0;
+        public bool IsRemoteCopy => false;
+        public float RemoteOwnerLevel(CosmicShore.Data.Element element) => 0f;
     }
 
     public interface IVesselStatus

@@ -29,7 +29,7 @@ namespace CosmicShore.Gameplay
     /// </summary>
     [DefaultExecutionOrder(-50)]   // the hull is placed on its host in LateUpdate before the chase camera reads it
     [DisallowMultipleComponent]
-    public sealed class JewelWaspExecutor : ShipActionExecutorBase, IFaunaPossession
+    public sealed partial class JewelWaspExecutor : ShipActionExecutorBase, IFaunaPossession, IFaunaLeashFrame
     {
         [Header("Wiring (serialized on the prefab so a missing wire shows in the inspector)")]
         [Tooltip("Every number (Assets/_SO_Assets/VesselActions/JewelWasp/JewelWaspConfig.asset).")]
@@ -155,6 +155,7 @@ namespace CosmicShore.Gameplay
             _stingReadyAt = _burstUntil = _burstReadyAt = _attackReadyAt = _suctionAt = 0f;
             _strikeFrom = _strikeUntil = -1f;
             _graceUntil = 0f;
+            ResetHop();
             _aiLookAt = Time.time + (config ? config.AILookSeconds : 1.5f);
             RestoreDress();
             _tailsFound = false;   // a re-init may bring a new tail: found again, its own width the rest
@@ -171,6 +172,7 @@ namespace CosmicShore.Gameplay
 
         void OnDisable()
         {
+            ResetHop();
             LetGo(launch: false);
             ReleaseCamera();
             RestoreDress();
@@ -232,13 +234,15 @@ namespace CosmicShore.Gameplay
             {
                 case JewelWaspControl.Right:
                     _rightHeld = down;
-                    if (_mode == WaspMode.InFauna) { if (down) HostRight(); }
+                    if (Hopping) { if (!down) QueueChainIfLate(); }   // mid-hop: only the chain's early grace
+                    else if (_mode == WaspMode.InFauna) { if (down) HostRight(); }
                     else if (down) BeginAim(fauna: true);
                     else ReleaseAim(fauna: true);
                     break;
                 case JewelWaspControl.Left:
                     _leftHeld = down;
-                    if (_mode == WaspMode.InFauna) { if (down) Burst(); }
+                    if (Hopping) { }
+                    else if (_mode == WaspMode.InFauna) { if (down) Burst(); }
                     else if (down) BeginAim(fauna: false);
                     else ReleaseAim(fauna: false);
                     break;
@@ -270,7 +274,8 @@ namespace CosmicShore.Gameplay
                     if (IsAI) StepAIFree();
                     break;
                 case WaspMode.Stinging:
-                    StepSting(dt);
+                    if (Hopping) StepHop(dt);
+                    else StepSting(dt);
                     break;
                 case WaspMode.InFauna:
                     StepHost(dt);
@@ -282,6 +287,7 @@ namespace CosmicShore.Gameplay
             if (_mode != WaspMode.InFauna && (_rightHeld || _leftHeld)) UpdateAim(_aimFauna);
             else if (_mode == WaspMode.InFauna) SetAim(null, true);
             TickChoice();
+            TickHopCue();
             EaseModel(dt);
         }
 
@@ -295,7 +301,9 @@ namespace CosmicShore.Gameplay
             }
             else if (Mirrors && Relay.IsOwner && _mode != WaspMode.Free)
                 _status.Transform.SetPositionAndRotation(Relay.NestPosition, Relay.NestRotation);   // the server's nest
-            if (IsLocalHuman && !_status.AutoPilotEnabled) UpdateCamera(Time.deltaTime);
+            // The local player's hull, whoever holds its sticks (CameraManager.ActiveRigFollowing's rule): a ridden
+            // creature or plant is framed the same when the AI flies the hull for the player.
+            if (IsLocalHuman) UpdateCamera(Time.deltaTime);
             else ReleaseCamera();
         }
 
@@ -309,6 +317,12 @@ namespace CosmicShore.Gameplay
 
         void ReleaseAim(bool fauna)
         {
+            // In a gate race RT hops the next ring when it is in reach (section 1a), ahead of any creature.
+            if (fauna && TryHopOnRelease())
+            {
+                if (_aimFauna) SetAim(null, true);
+                return;
+            }
             if (_aimFauna != fauna) return;   // the other trigger's aim stands
             var target = _aim;
             SetAim(null, fauna);
@@ -318,6 +332,11 @@ namespace CosmicShore.Gameplay
 
         void UpdateAim(bool fauna)
         {
+            if (fauna && _mode == WaspMode.Free && HopReadyRing(out _))
+            {
+                SetAim(null, true);   // the ring is what RT takes: it breathes (TickHopCue), no creature lights
+                return;
+            }
             AimRay(out var origin, out var forward);
             Component best = fauna ? (Component)FindFaunaAhead(origin, forward, config.AimConeDegrees, out _)
                                    : FindFloraAhead(origin, forward, config.AimConeDegrees);
@@ -496,6 +515,7 @@ namespace CosmicShore.Gameplay
 
         void AbortSting()
         {
+            _hopRing = null;
             _stingTarget = null;
             _mode = WaspMode.Free;
             LetGo(launch: true);
@@ -612,7 +632,11 @@ namespace CosmicShore.Gameplay
             var host = _host;
             if (!host) return;
             float reach = config.AttackReach + host.PossessionBodyRadius;
-            var victim = NearestRival(host.PossessionNestPoint, _frame * Vector3.forward, reach * config.AttackAimReaches, 50f);
+            // a creature that aims ahead may aim farther than it strikes; one that aims all round (a cone toward 180) aims
+            // no farther than it strikes, or a rival anywhere near it would keep it from feeding
+            float cone = host.PossessionAimConeDegrees;
+            float aimReaches = Mathf.Lerp(config.AttackAimReaches, 1f, Mathf.InverseLerp(90f, 180f, cone));
+            var victim = NearestRival(host.PossessionNestPoint, _frame * Vector3.forward, reach * aimReaches, cone);
             if (victim != null)
             {
                 if (Time.time < _attackReadyAt) return;
@@ -876,6 +900,12 @@ namespace CosmicShore.Gameplay
             return true;
         }
 
+        bool IFaunaLeashFrame.TryFrameUp(Fauna creature, out Vector3 up)
+        {
+            up = _frame * Vector3.up;
+            return config && creature == _host && _mode == WaspMode.InFauna;
+        }
+
         Prism IFaunaLeash.OrderedMeal(Fauna creature) => null;   // the rider's RT decides every mouthful
 
         void IFaunaLeash.Released(Fauna creature)
@@ -1025,6 +1055,12 @@ namespace CosmicShore.Gameplay
 
         void StepAIFree()
         {
+            // Racing (a gate race's next ring is this hull's): the rings, never a creature (section 1a).
+            if (TryNextRing(out var ring))
+            {
+                StepAIHop(ring);
+                return;
+            }
             if (Time.time < _aiLookAt) return;
             _aiLookAt = Time.time + config.AILookSeconds;
             var hull = _status.Transform;
@@ -1409,6 +1445,7 @@ namespace CosmicShore.Gameplay
                 UpdateAim(_aimFauna);
             else SetAim(null, true);
             TickChoice();
+            TickHopCue();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             RecordMirrorRide();
 #endif

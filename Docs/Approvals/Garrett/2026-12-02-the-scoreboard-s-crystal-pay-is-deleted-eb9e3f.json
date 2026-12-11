@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-02-the-scoreboard-s-crystal-pay-is-deleted-eb9e3f",
+  "to": "Garrett",
+  "by": "Shombith",
+  "date": "2026-12-02T17:59:15+00:00",
+  "area": "end-of-match crystal pay (retain-economy, #2334)",
+  "summary": "The scoreboard's crystal pay is deleted, not just switched off: no reward strip, no +N on rows, no wallet write, no placement table or party pay in Scoreboard. RetentionPay.PayDomain is kept.",
+  "why": "Shombith, 2026-12-02: there is no currency in arcade or arena, so the UI should not show any.",
+  "branch": "claude/project-thread-jyvyv6",
+  "lane": "game-hud",
+  "commit": "608c455a5",
+  "paths": [
+    "Assets/_Scripts/UI/Scoreboard.cs",
+    "Tools/Build/author_ingame_hud.py"
+  ]
+}

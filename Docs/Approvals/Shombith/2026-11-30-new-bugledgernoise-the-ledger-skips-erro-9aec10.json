@@ -1,0 +1,15 @@
+{
+  "id": "2026-11-30-new-bugledgernoise-the-ledger-skips-erro-9aec10",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-11-30T20:43:01+00:00",
+  "area": "the Bug Ledger's capture (editor tooling)",
+  "summary": "new BugLedgerNoise: the ledger skips errors no game change can fix (video codec, editor state notices, Unity Remote, a dead Rider folder, the unity CLI bridge and eval); it replaces the eval-only filter of 77ec1853a2",
+  "why": "100 of the 215 open issues seen in November were of these kinds and hid the game errors",
+  "branch": "Ys-bleeding-edge",
+  "commit": "12c783676",
+  "paths": [
+    "Assets/_Scripts/Editor/Diagnostics/BugLedger.cs",
+    "Assets/_Scripts/Editor/Diagnostics/BugLedgerNoise.cs"
+  ]
+}

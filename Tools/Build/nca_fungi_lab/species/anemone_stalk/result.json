@@ -1,0 +1,60 @@
+{
+ "metrics": {
+  "species": "anemone_stalk",
+  "size": 20,
+  "channels": 12,
+  "hidden": 48,
+  "iters": 300,
+  "params": 3516,
+  "best_iou": 0.325,
+  "grown_iou": 0.207,
+  "stability_iou": 0.206,
+  "stability_drift": 0.001445,
+  "regen_iou": 0.254,
+  "wall_secs": 331
+ },
+ "history": [
+  {
+   "it": 0,
+   "loss": 0.00747,
+   "iou": 0.008,
+   "secs": 1
+  },
+  {
+   "it": 50,
+   "loss": 0.00594,
+   "iou": 0.286,
+   "secs": 57
+  },
+  {
+   "it": 100,
+   "loss": 0.0056,
+   "iou": 0.256,
+   "secs": 112
+  },
+  {
+   "it": 150,
+   "loss": 0.00547,
+   "iou": 0.325,
+   "secs": 166
+  },
+  {
+   "it": 200,
+   "loss": 0.00534,
+   "iou": 0.278,
+   "secs": 225
+  },
+  {
+   "it": 250,
+   "loss": 0.00499,
+   "iou": 0.227,
+   "secs": 277
+  },
+  {
+   "it": 299,
+   "loss": 0.00525,
+   "iou": 0.197,
+   "secs": 329
+  }
+ ]
+}

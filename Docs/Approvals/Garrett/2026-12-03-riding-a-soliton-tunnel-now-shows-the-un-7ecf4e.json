@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-03-riding-a-soliton-tunnel-now-shows-the-un-7ecf4e",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-03T01:50:23+00:00",
+  "area": "the Meerkat's look (the Soliton Tunnel ride and the aim reticle)",
+  "summary": "Riding a Soliton Tunnel now shows the universe clear through gently bent space-time (a still middle, slow swells and a slight turn toward the edges, a faint colour split; no tint or dimming), replacing the aquarium glass of #2549; and the aim reticle is drawn at half alpha through a new reticleAlpha key (0.5).",
+  "why": "Yash, 2026-12-03: the inside view was still awful; the reticle obstructed the view. WORMHOLE_SHADERS.md sections 21 and 22.",
+  "branch": "meerkat/tunnel-spacetime-view",
+  "commit": "45bc6a36c",
+  "paths": [
+    "Assets/_Graphics/Materials/Graphs/SolitonTunnel.shader",
+    "Assets/_Scripts/Controller/Environment/SolitonTunnel/SolitonTunnelLensPass.cs",
+    "Assets/_Scripts/Controller/Environment/SolitonTunnel/SolitonTunnelLook.cs",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Data Containers/MeerkatSolitonConfigSO.cs",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/MeerkatSolitonExecutor.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "Meerkat"
+    ]
+  }
+}

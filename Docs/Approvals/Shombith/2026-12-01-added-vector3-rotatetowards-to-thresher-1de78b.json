@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-01-added-vector3-rotatetowards-to-thresher-1de78b",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-01T15:49:11+00:00",
+  "area": "tooling: chain harness stubs and the card-art recipe",
+  "summary": "Added Vector3.RotateTowards to thresher_chain_harness/Stubs.cs (the shipped solver calls it now, so the harness no longer compiled), ported render_card_backgrounds.py's Haul recipe from bales to hoops (not run: the renderer does not run on Windows), and added a reader tool, Tools/Build/thresher_arcade_lab.",
+  "branch": "claude/thresher-games-c273fc",
+  "commit": "33e67613b",
+  "paths": [
+    "Tools/Build/render_card_backgrounds.py",
+    "Tools/Build/thresher_arcade_lab",
+    "Tools/Build/thresher_chain_harness/Stubs.cs"
+  ]
+}

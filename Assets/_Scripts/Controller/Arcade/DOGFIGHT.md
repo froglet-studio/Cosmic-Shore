@@ -8,6 +8,81 @@
 > code with `Tools/Build/rename_game_modes.py` + `rename_game_mode_files.py` and add the hop to
 > `GameModeRenameMigration`, which is what keeps players' cloud saves.
 
+## The fun pass and the ladder (2026-12-01, elemental loop steps 1 and 2, on paper)
+
+> **Kit slot (Yash's core game rule, 2026-12-02, `Docs/ArcadeRestructure/PLAN.md`): the Sparrow's Charge game.** It teaches Skyburst Rockets and stays. The kit plan
+> is `Docs/ElementalLoop/SPARROW_KIT_PLAN.md`.
+
+Read from the code, the assets and the recorded flights; nothing here was flown. Scored on the six fun dimensions of
+`Docs/AI_SYSTEM/TIME_GAME_FUN_SCORES.md`, with the Sparrow's Charge row (Skyburst Rockets) beside the game.
+
+> **Two numbers in this document are out of date below this section.** The point target is **40** since 2026-10-26
+> (`EndConditionOverrides.asset`, the generator's `DOGFIGHT_POINT_TARGET`), not 90, and the comeback rate is **0.27**.
+> And Space does not scale the muzzle speed any more: the guns' range is fixed (`SPARROW_SPRAY_ACCURACY.md` Round 7).
+
+| | Verb | Flow | Ladder | Feedback | Rivals | Fairness | Fun | Floor |
+|---|---|---|---|---|---|---|---|---|
+| before | 7 | 6 | 5 | 6 | 3 | 4 | 5.2 | 3 Rivals |
+| after (est.) | 7 | 6 | 6 | 6 | 3 | 4 | 5.3 | 3 Rivals |
+
+- **Verb 7.** The rocket is the game: a shockwave is 10 of 40 points, a blast 20, a direct strike 30, against 1 for a
+  bullet, and rockets come back only by gunning the wreckage (1 % of a rack a prism). So the loop is shoot the yard,
+  then land the rocket. One thing works against it: the fuze trips on creatures too, so a scavenger can eat a rocket.
+- **Rivals 3, the floor.** One hand-set lead-pursuit loop (`aiLeadSeconds` 0.6, break off at 120 u, extend 4 s) flies
+  every seat at every lobby level, and nobody has judged it: the lobby's Easy to Legendary changes nothing here. The
+  environment cannot raise this. It is loop step 3 (`Docs/ElementalLoop/PLAYBOOK.md`), which waits on the
+  per-attacker petal ledger for Charge games, and nothing was trained in this pass.
+- **Fairness 4.** Six flights by three people are on record, all at I1 against Medium, none recorded as finished
+  (the target was 90 until 2026-10-26). 40 has no measured match at I2 to I4.
+- **Ladder 5, the one the environment could raise.** What each rung adds, read from the assets:
+
+| Rung | The Boneyard | Added by the standard element ladder | What the pilot meets |
+|---|---|---|---|
+| I1 | 9,043 prisms: 4 hulks, 6 spires | hulls at rest | long sightlines, few places to hide, the guns decide most passes |
+| I2 | 16,100: 8 hulks, 12 spires (the level the arena was tuned at) | Charge 5: a wider prism blast, and skybursts spare your own domain | cover a rocket has to be thrown round; a rocket that no longer wrecks your own trail |
+| I3 | 24,807: 13 hulks, 19 spires | each team's own Charge crystals, 4 a team, regrowing | warrens; a reason to break off between passes, since Charge widens the blast that scores 20 |
+| I4 | 34,654: 19 hulks, 27 spires | the scavengers all become Charge fauna | a maze; the most creatures for a fuze to trip on |
+
+**What changed.** The cover ladder is left exactly as it is: it was spread to 3.8x on a playtest, intensity 2 is the
+tuned level, and the four Boneyard configs are shared by nine scenes. One thing on the ladder did not reach the
+pilot and is fixed: **I3's team crystals now stand inside the wreck field**
+(`DogFightController.CollectLadderCrystalPoints`, a shell from 120 to 400 u, the radius of the mode's own pickups).
+The platform default scatters them out to 0.8 of the membrane (960 u) and the yard ends at 520, so five in six of a
+team's crystals hung in open water, most of them behind the spawn shell, and the rung added nothing a pilot met.
+
+**Left as found, for a person to decide:**
+- I4's fauna rung barely reads, because the Boneyard carries scavengers on every rung; at I4 they only change
+  element. Giving Dog Fight its own I4 cell with the ladder's predators would be a visible rung, and it is a change to
+  what a duel meets, so it is Yash's or Garrett's call.
+- The target (40) and the rocket prices are unmeasured. Time a match on each rung and note the bullet and rocket split.
+
+**Verified:** the changed C# compiles with Unity's own compiler against the editor's reference list (0 errors).
+`author_dogfight_assets.py --check` passes (it authors none of this). **Not compiled inside Unity, not flown.**
+
+### The numbers behind this section, and what to measure in a flight (2026-12-01)
+
+| What | Number | How it is known |
+|---|---|---|
+| Point target | 40 on every rung | `EndConditionOverrides.asset` |
+| Ways to 40 | 40 bullet hits; 4 shockwaves; 2 blasts; 1 direct strike and 1 shockwave | the price list (1 / 10 / 20 / 30) |
+| A rocket costs | 25 prisms shot with the guns (`ammoCost` 0.25, 1 % of a rack a prism), 4 to a full rack | `SkyBurstGunAction.asset`, `Sparrow.prefab` |
+| Cover by rung | 9,043 / 16,100 / 24,807 / 34,654 prisms; 4 / 8 / 13 / 19 hulks | `boneyard_budget.py`, the exact mirror of the C# |
+| Scavengers at seed / cap | 60 / 150, 80 / 200, 100 / 250, 120 / 300 | the Boneyard's spawn profiles |
+| I3 team crystals inside the yard, before | 15.9 % of the scatter volume (0 to 960 u against a 520 u yard), 38.8 % inside the spawn shell (700 u) | arithmetic on the platform default |
+| I3 team crystals inside the yard, now | all four a team, between 120 and 400 u | `CollectLadderCrystalPoints` |
+| Recorded flights | 6 by three people, all I1 against Medium, none recorded as finished; 8 AI flights, none finished | `VESSEL_MODE_CHART.md` section 3 |
+
+**Guesses, not measurements:** that 40 lands a match near 90 s (the aim it was cut to on 2026-10-26); the 1 / 10 / 20 /
+30 prices; how often a scavenger eats a rocket; anything about the AI; the fun scores. Nothing in this section was
+flown.
+
+**Measure in the flight** (each rung flown to the end, then the fun card; the flight record keeps the time):
+- time to 40 on each rung, and the loser's points;
+- your points from bullets against points from rockets, and which rocket tier landed;
+- rockets that burst on a scavenger before reaching the rival, by rung;
+- at I3, whether you went for a team crystal, and whether the wider blast then caught the rival;
+- what the Medium AI scores in the same time (if it scores nothing, the rung is not a duel).
+
 ## Overview
 
 Dog Fight is the **Sparrow-only gun duel**. Two to four pilots hunt each other through the

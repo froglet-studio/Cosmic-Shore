@@ -1,0 +1,20 @@
+{
+  "id": "H-20261201-ecology-324a88",
+  "kind": "test",
+  "lane": "ecology",
+  "laneName": "Ecology: cells, flora and fauna",
+  "laneKind": "system",
+  "by": "Garrett",
+  "to": "Andrew",
+  "on": "2026-12-01T02:12:08+00:00",
+  "branch": "cece/charming-darwin-50akla",
+  "pr": 2489,
+  "note": "Missions cell rules are on PR #2489 (branch cece/charming-darwin-50akla), open and waiting on Shombith's code-owner review. Compiled (unity_refcompile) and the pure rules checked outside Unity; nothing has run in a scene yet.",
+  "what": "Branch cece/charming-darwin-50akla (PR #2489), or bleeding-edge once it merges. Run the 'Missions cell rules' section of Docs/UNITY_VERIFICATION_CHECKLIST.md: (1) EditMode tests MissionFrenzyRulesTests and CellPhaseRulesTests green; (2) in a Voyage, one domain's wedge on the pause hex reaching the centre starts the Frenzy, and destroying or stealing it back under the exit ends it; (3) during a Frenzy an Ark in its own held nucleus regrows nothing (HUD healing mark off), also on an Ark escort leg; (4) the nucleus wears the claimant's colour, turns Fire and pulses in a Frenzy (check Deuteranopia and Achromatopsia), and the timer ring turns Fire and pulses with it; (5) the timer ring takes 120 s a lap and waves land over about 0.75 s with no single-frame spike; (6) Toybox freestyle after a voyage is unchanged. Good = every box ticks; report anything else with the step number.",
+  "signals": {
+    "laneKind": "system",
+    "handTests": true,
+    "merged": false
+  },
+  "source": "cli"
+}

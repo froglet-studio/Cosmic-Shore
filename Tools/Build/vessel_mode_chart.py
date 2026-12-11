@@ -47,7 +47,7 @@ AI_DRIVE = {
 }
 POLICY_ASSET = {  # hull -> its drive's asset/code file, checked to exist
     "Squirrel": "Assets/_Scripts/Controller/AI/SkimRace/SkimRacePilot.cs",
-    "Stoat": "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatDipoleExecutor.cs",
+    "Stoat": "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs",
     "Manta": "Assets/_Scripts/Controller/AI/Boost/MantaSoarAITuningSO.cs",
     "Rhino": "Assets/_SO_Assets/AI Boost Policies/RhinoAIBoostPolicy.asset",
     "Urchin": "Assets/_Scripts/Controller/AI/Urchin",
@@ -127,7 +127,8 @@ def abilities():
     r = subprocess.run([sys.executable, os.path.join(HERE, "element_ability_table.py"), "--json"], capture_output=True, text=True)
     out = {}
     try:
-        for row in json.loads(r.stdout):
+        data = json.loads(r.stdout)
+        for row in (data.get("rows", []) if isinstance(data, dict) else data):  # {"rows", "kits"} since 2026-11-25
             out.setdefault(row["vessel"], {})[row["element"]] = row.get("ability") or ""
     except (ValueError, KeyError):
         pass

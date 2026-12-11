@@ -1,4 +1,4 @@
-# Bug Hunt — where it stands (2026-11-21)
+# Bug Hunt — where it stands (2026-12-02)
 
 **Owner:** Yash. **Branch:** fixes land on `Ys-bleeding-edge` first and reach `bleeding-edge` with each merge.
 **Board:** [Team Bug Board](https://claude.ai/artifact/5zNw9wDjMrxvZVjGD7KBno). Mechanism: `Docs/DIAGNOSTICS.md` § "The Bug Ledger".
@@ -7,6 +7,161 @@
 
 - **Seven machines send errors from Unity**, each to its own `bugledger/<user>` branch: Garrett (`gradi`), Shombith,
   Andrew (`owner`), jtgjones (`mrglo`), Yash (`yskha`), Caleb (`belac`), Will (`will`).
+- **Ledger on 2026-11-22 (by hand; 2026-11-21 20:37 UTC): 380 open, 40 being checked after a fix** (420 issues;
+  the Team Bug Board was mirrored with it). **Later that day: 379 open, 42 being checked** (421: one new issue,
+  fixed, and the Rider folder error on Yash's machine; section 3). Yash asked for
+  the two errors new since the 11-21 sweep, then every open one on his machine (81), then the other machines' (208
+  seen since 10-21, 53 of them naming a game script outside the multiplayer folders). Five were code and are fixed
+  (section 3), one was already fixed and is now marked, one is a missing backend deploy (the `launch-flags` Cloud
+  Code script answers 404 "Script could not be found" at sign-in, E-930ca435ca; the script is in
+  `Tools/UGS/CloudCode/`, the game keeps the default flags, Shombith deploys). Two bugs in the multiplayer folders
+  went to the multiplayer session, which fixed one and found the other already fixed (section 3). The rest have no fix to make in game code: section 4 says why by group.
+- **Daily sweep, 2026-11-22 04:00 UTC (205 branches): 378 open, 43 being checked after a fix** (421 issues). Six
+  issues were seen since the last report. Two were code and are fixed (`1424652888`, section 3): the dropped vessel
+  and domain picks on Andrew's machine (E-908f18b36f, E-853e9f9090), which with E-31b2135ed2 came from one play run
+  where the return to the menu was requested twice. Three are the Unity editor's own account sign-in on Caleb's and
+  Andrew's machines, in package code with no project frame (the services gateway token E-fffbda0c5b, the Unity AI
+  assistant's token refresh E-742744315c, Vivox's editor API answering 401 E-8e979cd5be): signing in to the Unity
+  Hub again is the remedy, nothing to fix in the game. One is the Multiplayer Tools package's `Ngo1Adapter`
+  (E-46ca22c3ef, already listed in section 2). The `launch-flags` 404 and the `weekly_challenge` board fired again
+  on Andrew's machine (Shombith's backend, unchanged). No new phone session; `check_gamelist_scenes.py` is clean.
+- **Daily sweep, 2026-11-23 03:57 UTC (205 branches): 386 open, 39 being checked after a fix** (425 issues).
+  Seventeen issues were seen since the 11-22 sweep, all on Yash's machine or shared with it; eight are new to this
+  report. None is a fault in game code, so nothing was fixed. New: the client's Netcode scene-sync errors from one
+  multiplayer test at 13:09 UTC ("NetworkPrefab hash was not found! In-Scene placed NetworkObject soft
+  synchronization failure" E-00c68d60ca, with the `[Cell]` and `[Game]` NonAuthorityLocalSpawn lines E-7f1752921e
+  and E-e301146740): recorded for the multiplayer work, not edited here. Two are an edit-mode test's own expected
+  errors (`OfflineSessionTests.Case7_StartHostThrows`, "StartHost threw: port in use" E-d369a5da76 and E-e6f444fe2c),
+  logged because the test was run through the Unity CLI's eval and not the test runner. One is the Unity CLI
+  package's `quit` command calling DontDestroyOnLoad in edit mode (E-5298b5f813, package code, no project frame).
+  Two more are Claude's editor commands timing out or losing the connection (`/api/exec` E-8909c619e5, E-49e7cdae67,
+  beside the listed E-e5bc8c31c5 and E-270a8af1ef). Seen again, unchanged: the Relay drop group (E-e5ff2abb8c,
+  E-e6054bc064, E-fda866d511, DTLS E-afa8c57ab8; multiplayer), the `weekly_challenge` board and the `launch-flags`
+  404 (E-c8e2f49696, E-930ca435ca; Shombith's backend) and the Rider folder on Yash's machine (E-15034bdc73, 52
+  sightings; Preferences > External Tools). No new phone session; `check_gamelist_scenes.py` is clean.
+- **Daily sweep, 2026-11-24 03:57 UTC (206 branches): 390 open, 30 being checked after a fix** (420 issues).
+  Seventeen issues were seen since the 11-23 sweep. Two were code and are fixed (section 3): the Jacks net drawing
+  into a destroyed renderer on Garrett's machine (E-720d217e81, 705 sightings in 19 s) and the mode smoke test started
+  while the editor was playing on Yash's machine (E-ca266cef07). The sweep's compile also found that
+  `Ys-bleeding-edge` did not compile since `f2e457b577` (a missing `using` in `GrizzlyTimeController.Ruins.cs`, on
+  no ledger branch); fixed in `2a3e56faac`. Recorded for the multiplayer work, not edited here: "Received error
+  message from Relay: not connected" (E-5fa838820d, 811 sightings, four machines), the Lobby rate limit
+  (E-4559c252c9), the pre-instantiated `StatsManager` NetworkObject at the offline host's start (E-8186f3205f), the
+  session singleton (E-81100c14a5), and a remembered domain pick dropped when the config opens from a lobby change
+  before the local Player is resolved (E-9befe1d612, Garrett's and Andrew's machines; the line numbers match today's
+  file, so `1424652888` does not cover this path). Needs a capture: "Projectile already released!" (E-fc9c4c779c,
+  three sightings since September, the stack names no caller). Not code, unchanged: Vivox and the 403s
+  (E-ca127debd0, E-33876f4909, E-ae8d2e4fa2), the services core cancel (E-3e9077e16b), the `launch-flags` 404 and
+  the `weekly_challenge` board (E-930ca435ca, E-c8e2f49696; Shombith's backend), Claude's editor commands timing out
+  (E-e5bc8c31c5, E-8909c619e5) and the Rider folder on Yash's machine (E-15034bdc73, seen again at 01:09 UTC after
+  the 11-22 setting change, one regression counted). The phone report lists one session, from 2026-11-02 on an old
+  build (warnings only: the `Boost Amount` FMOD parameter, Charles's content); `check_gamelist_scenes.py` is clean.
+  The `/ship` gates fail on `Ys-bleeding-edge` in files no fix here touched: `doc_summaries` (`VoyageRun.cs:1114`),
+  `colour_trace` (`Scoreboard.cs:1127`, `Color.gray`), `maelstrom_tiers` (two cards), and generator drift in
+  `author_harvest_assets.py`, `author_tandava_assets.py`, `author_tandava_severing_assets.py`; `author_shatterplane_assets.py`
+  has an f-string that the sweep machine's Python rejects.
+- **Daily sweep, 2026-11-25 03:58 UTC (198 branches): 412 open, 16 being checked after a fix** (428 issues).
+  Thirty-seven issues were seen since the 11-24 sweep. Two were code and are fixed (section 3): the Hangar upgrades
+  page throwing on a balance change on Shombith's machine (E-111d87fec0), and the mode smoke test again
+  (E-ca266cef07): it fired at 22:06 UTC on Yash's machine with the 11-24 fix in the checkout (the stack names the
+  fixed file's line), so that fix did not hold and `RunNext` now checks too. **One event produced 21 new issues and
+  about 4.4 million sightings on Yash's machine**: the ledger's own trail says the editor reloaded its scripts
+  while in Play mode at 22:33:32 UTC ("editor load: play=True"), and for the 63 minutes that play run went on every
+  `Update` whose state lives in a non-serialized field threw a NullReferenceException each frame: `PosterDrift`
+  (E-ed4206b1f4, 2.4 million), `CrystalFlipWave` (E-f46b6735b2, E-d9571a18d3), `VesselAnimation` (E-ca61559adc),
+  `KitAmbient` (E-f127d8f532), `CapsuleMembrane` (E-0c630aed25), `CustomCameraController` (E-194a50b4a5),
+  `PosterExit` (E-5fa83423d7), `InputController` (E-99c4b7a2b9), `BootStepBar` (E-c91d0cf94f), Unity's own
+  `AnalyticsContainer` (E-36f32a651e, E-b8f21a782f), then `ChargeSeamWalker` (E-30296bfbc7), `ElementalBarsView`
+  (E-670a324288), the rigging bind "Transform 'BoneA3' is not a child of the Animator hierarchy" (E-d451263fb3)
+  and seven Netcode teardown errors when Play ended (E-8b349e9b84, E-ea423dc7e2, E-6821a96b89, E-d25fe6be93,
+  E-207c4fcf7a, E-34127459e3, E-f7eea0fbbd). None of these is a fault in the script named: package code threw
+  beside them. `PlayModeReloadGuard` holds the reload lock for the whole of Play mode and should have prevented
+  this; what got past it is not captured (the `/api/exec` 60 s timeout E-8909c619e5 fired in the same minute, so a
+  command sent to the editor by a Claude session is the first suspect). Needs that run's `Editor.log`; left open,
+  nothing silenced. Seen again, unchanged: the Relay drop group (E-0a098d80df, E-4d0d17e44b, E-e5ff2abb8c,
+  E-e6054bc064, E-fda866d511; multiplayer), the `launch-flags` 404 (E-930ca435ca, six machines; Shombith's
+  backend), Vivox and its 403s (E-ca127debd0, E-ae8d2e4fa2, E-33876f4909), the services core cancel and closed
+  socket (E-3e9077e16b, E-fdf6dcdfc7) and Claude's editor commands timing out (E-8909c619e5, E-e5bc8c31c5). No new
+  phone session; `check_gamelist_scenes.py` is clean. The `/ship` gates still fail on `Ys-bleeding-edge` in files
+  no fix here touched: `doc_summaries` (`VoyageRun.cs:1114`), `maelstrom_tiers` (two cards), `colour_grade.json`
+  stale, and generator drift in `author_harvest_assets.py`, `author_tandava_assets.py`,
+  `author_tandava_severing_assets.py`.
+- **Daily sweep, 2026-11-26 (200 branches): 414 open, 9 being checked after a fix** (423 issues). Twenty-four
+  issues were seen since the 11-25 sweep; five are new. None needed a new code fix. Two were already fixed and
+  are now marked (section 3): the boid turning toward a zero rotation (Quaternion.Lerp assertion at `Boid.cs:1132`,
+  E-73d2a1057f, Yash's machine 15:27 UTC, fixed in `2f8c9d7c55` 24 minutes later; today's line is 1136) and the
+  crystal-explode RPC sent with no session (E-b616bf230d, the stack is the file before `e56a9f1d5d`; marked for
+  Yash's, Garrett's and Andrew's branches). New and not game faults: `SceneLoader.ReturnToMainMenu` called from a
+  Unity CLI eval in edit mode (NullReferenceException at `SceneLoader.cs:593`, E-14118549ba: a runtime call made
+  outside Play, no game path), and `OfflineSessionTests.Case7`'s expected "StartHost threw: port in use" run through
+  the CLI's eval again (E-ba3a604f7b, with E-6f8a396c25). The gyroid seed-handoff check fired again on Andrew's
+  machine (E-faa24ff5b6, 22.04u, Garrett's ecology): `verify_gyroid_octagon_tables.py` passes on today's tables
+  ("chirality-clean", worst self-centre 0.01u), so the tables are not the cause; it needs a capture of the colony.
+  Seen again, unchanged: the Relay drop group (E-ced2f8d740, E-e5ff2abb8c, E-e6054bc064) and the client scene-sync
+  errors (E-00c68d60ca, E-7f1752921e, E-e301146740; multiplayer), the `launch-flags` 404 (E-930ca435ca, seven
+  machines; Shombith's backend), the Unity account sign-in on Caleb's and Andrew's machines (E-fffbda0c5b,
+  E-742744315c, E-8e979cd5be), Vivox and the 403s (E-ca127debd0, E-33876f4909, E-ae8d2e4fa2), Claude's editor
+  commands (E-8909c619e5, E-e5bc8c31c5, E-fa89fca07b), the profiler buffer assertion (E-ffb0263d28) and the Rider
+  folder on Yash's machine (E-15034bdc73, 20:50 UTC). No new phone session; `check_gamelist_scenes.py` is clean.
+- **Daily sweep, 2026-11-27 03:58 UTC (204 branches): 414 open, 9 being checked after a fix** (423 issues, the same
+  as 11-26). Four issues were seen since the 11-26 sweep, none new and none a fault in game code, so nothing was
+  fixed: Vivox's empty server and its 403s on Garrett's, jtgjones's, Will's and Yash's machines (E-ca127debd0,
+  E-33876f4909, E-ae8d2e4fa2) and the `launch-flags` Cloud Code 404 at sign-in (E-930ca435ca, seven machines,
+  22:28 UTC; Shombith's backend deploy). No new phone session (the report still lists the 2026-11-02 one);
+  `check_gamelist_scenes.py` is clean.
+- **Daily sweep, 2026-11-28 (203 branches): 414 open, 9 being checked after a fix** (424 issues). One issue is new
+  and was already fixed, now marked (section 3): the offline boot calling `FindAnyObjectByType` off the main thread
+  after the 5 s data-init timeout (E-07a99d5bfe, Yash's machine, 2026-11-26 21:34 UTC, reached his branch after the
+  11-27 sweep; fixed in `23dd974a86` on `Ys-bleeding-edge`, not yet in `bleeding-edge`). One more was seen since the
+  11-27 sweep and it is not a fault in game code: the `launch-flags`
+  Cloud Code 404 at sign-in (E-930ca435ca, seven machines, last on Caleb's at 18:29 UTC; Shombith's backend deploy).
+  One issue moved from being checked back to open: the Rider folder on Yash's machine (E-15034bdc73, a sighting at
+  01:07 UTC on 11-27 that reached his ledger branch after that day's sweep; Preferences > External Tools, not code).
+  No new phone session (the report still lists the 2026-11-02 one); `check_gamelist_scenes.py` is clean.
+- **Daily sweep, 2026-11-29 03:57 UTC (204 branches): 415 open, 9 being checked after a fix** (424 issues). Ten
+  issues were seen since the 11-28 sweep. Two were code and are fixed on `Ys-bleeding-edge` (section 3): an
+  "Out of memory" in the Voyage chart line's dash walk on Shombith's machine (E-3c78325323, `c503160f16`, marked),
+  and `Cell0_RetiringWorld` left behind when Play mode ends, on Shombith's Voyage runs at 21:20 UTC with a checkout
+  that already had `d391dc761d`, so that fix did not hold for leaving Play mode (E-c703a8f80b, `60a65a11e7`; left
+  open, its text is shared with other causes, section 2). To fix the chart line the sweep merged `bleeding-edge`
+  into `Ys-bleeding-edge` (132 commits, clean; `c0c1630da2`). New and not game code: the Wire websocket closed by
+  the remote host on Andrew's machine (E-d08bb54dff, services package). Seen again, unchanged: the Relay drop group
+  and DTLS handshake (E-e5ff2abb8c, E-e6054bc064, E-fda866d511, E-afa8c57ab8; multiplayer), the services core
+  cancel and closed socket (E-3e9077e16b, E-fdf6dcdfc7) and the `launch-flags` Cloud Code 404 (E-930ca435ca;
+  Shombith's backend). No new phone session; `check_gamelist_scenes.py` is clean. The `/ship` gates still fail on
+  files no fix touched: `doc_summaries` (`VoyageEdgeGr…`, from `bleeding-edge`), `maelstrom_tiers`, generator drift
+  (harvest, tandava, tandava severing), `author_shatterplane_assets.py`'s f-string, and numpy missing on the sweep
+  machine.
+- **Daily sweep, 2026-11-30 (206 branches): 415 open, 9 being checked after a fix** (424 issues, the same as
+  11-29). Two issues were seen since the 11-29 sweep, neither a fault in game code, so nothing was fixed. Vivox's editor
+  API client failing a DNS lookup, "Cannot resolve destination host" (E-16885c8baa, on Yash's machine since 11-06,
+  now on Shombith's at 2026-11-29 20:05 UTC; package code, no project frame, the machine's network). Seen again: the
+  `launch-flags` Cloud Code 404 at sign-in (E-930ca435ca, seven machines, last 23:11 UTC; Shombith's backend deploy).
+  No new phone session (the report still lists the 2026-11-02 one); `check_gamelist_scenes.py` is clean.
+- **Daily sweep, 2026-12-01 (212 branches): 306 open, 117 being checked after a fix** (423 issues). The drop from
+  415 open is Yash's work on 11-30 (section 3, 2026-12-01): the ledger's noise cut and eval filter (`2db822d8a2`,
+  `77ec1853a2`, `d656cbf966`) and five fixes, 111 issues marked. Fourteen issues were seen since the 11-30 sweep; four
+  are new to this report and none is a fault in game code, so nothing was fixed. Vivox "initialization failed" with a
+  NullReferenceException inside the package, called from `FactionChatService.cs:50` (E-af714de326, Garrett's and
+  Will's machines) and the services gateway token's empty answer (E-b617cede11, Andrew's) are in the backend hand-off
+  to Shombith (`H-20261201-backend-09cf9c`). "Failed to establish connection with the Relay server (server didn't
+  answer any BIND message)" (E-ced2f8d740, four machines, last 11-30 05:39 UTC) is for the multiplayer work. URP's
+  global settings calling `AssetDatabase.SaveAssetIfDirty` during an asset import (E-13dedc42f7, Andrew's machine,
+  11-30 04:01 UTC, edit mode) has no project frame: Unity's render pipeline package, not code. Seen again, unchanged:
+  Vivox's empty server and the 403s (E-ca127debd0, E-33876f4909, E-ae8d2e4fa2), the services core cancel and closed
+  socket (E-3e9077e16b, E-fdf6dcdfc7), the Relay drop pair (E-e5ff2abb8c, E-e6054bc064), the `launch-flags` 404 and
+  the `weekly_challenge` board (E-930ca435ca, E-c8e2f49696; Shombith's backend). "Projectile already released!"
+  (E-fc9c4c779c) is being checked against `1ad3e1bd8a`. No new phone session (the report still lists the 2026-11-02
+  one); `check_gamelist_scenes.py` is clean.
+- **Daily sweep, 2026-12-02 (232 branches): 304 open, 119 being checked after a fix** (423 issues). Five issues were
+  seen since the 12-01 sweep; none is a fault in game code, so nothing was fixed. New to this report: "Blender could
+  not be found" (E-fd64b43840, Andrew's machine since 10-26, and on a second machine on 12-01, at editor load): Unity imports
+  `Assets/_Models/shield1.blend` through Blender, which those machines do not have installed (the file is old, is
+  referenced by no prefab or scene, and Amoebius's asset-tool tests read it). Machine environment: install Blender, or
+  the asset's owner moves it out of `Assets/` or converts it to FBX. Seen again, unchanged: Vivox's empty server, its
+  403s and the initialization NullReferenceException (E-ca127debd0, E-ae8d2e4fa2, E-af714de326; backend hand-off
+  `H-20261201-backend-09cf9c`) and the `launch-flags` 404 (E-930ca435ca, eight machines; Shombith's backend). No new
+  phone session (the report still lists the 2026-11-02 one); `check_gamelist_scenes.py` is clean.
 - **Ledger on 2026-11-21 (03:57 UTC sweep, 182 branches): 386 open, 35 being checked after a fix** (421 issues).
   The routine's first run with the repository attached: its push to `Ys-bleeding-edge` worked. Eight issues were new
   or seen again since the 11-20 report. One was code and is fixed (`65ffb622dd`, section 3); the rest are not code or
@@ -82,6 +237,186 @@ games the daily challenge should offer is its owner's call.
 
 ## 3. Fixed
 
+### 2026-12-03 (not compiled in Unity, no Unity tests run)
+
+- "No Player found to get domain!" (E-6e925c3b8b) came back from a fourth broadcast RPC, the silence publish, on a
+  guest still loading a scene; it also kept the window under "No-name". Earlier fixes guarded the crystal pickups and
+  the joust one at a time. The broadcast ClientRpcs on `NetworkVesselImpactor` now share one check,
+  `PilotPairedHere`, and `NetworkVesselImpactorRpcTests` fails on a broadcast RPC that skips it without a listed
+  reason. Still open: Fulmen's strike reads the igniter's domain the same way (listed, a follow-up).
+
+### 2026-12-02 (log text only; no issue marked; not compiled, no Unity tests run)
+
+- Relay timeouts (E-4d0d17e44b, E-0a098d80df) are B36: many follow a freeze of 10 s or more, and the freezes have
+  several causes. Both stay open. A `relayDrop` mark now names the longest freeze in the last 30 s that ended after the
+  previous recorded drop, not the latest one. This changes which freeze is named, not whether Relay drops anyone;
+  after a reconnect with no drop recorded it can still name an older freeze (`Docs/PartySystem/BUGS.md` B36).
+
+### 2026-12-01 (by hand; compiled in the open editor, 0 errors)
+
+Ledger after it: 198 open that were seen since 11-01, 26 being checked. The month's open errors by cause are on
+[Open Errors, November](https://claude.ai/artifact/UWuLzVxvjRSQz5YKowwAsp) (Yash's page, private until shared).
+
+- The offline "StartHost threw: port in use" and "StartHost failed" issues (E-ba3a604f7b, E-d369a5da76, E-6f8a396c25,
+  E-e6f444fe2c) were not the offline port fix of `475c34feb7` failing. They are `OfflineSessionTests.Case7`'s
+  expected errors: a session ran the test by reflection through the unity CLI's `eval`, so the stack had no Test
+  Runner frame and the ledger filed them. Fixed in `77ec1853a2`: `BugLedger.OnLogMessage` skips a stack that comes
+  from an eval. 16 open issues carried an eval frame and are marked against it. The filter was not exercised by
+  raising an error from an eval.
+- The Rider folder error on Yash's machine (E-15034bdc73) came back after the 11-22 marking: seen up to 11-27, 57
+  sightings. Why the setting returned is not known. On 12-01 the script editor is none, the folder and Rider's
+  install registration are gone, and an editor start plus a recompile were read clean from the log. Marked again.
+- Noise cut (`2db822d8a2`): `BugLedgerNoise` makes the ledger skip errors no game change can fix (one computer's
+  video codec, Unity's "fix the compiler errors" notice, the Android device tool, a dead Rider folder, the unity
+  CLI's bridge and eval; it replaces the eval-only check above, which missed the bridge's own frames). 66 open
+  issues of those kinds are marked against it, 62 of them Garrett's video files from 11-05. Ledger after it: 132
+  open that were seen since 11-01, 92 being checked. Its 15 cases pass against the shipped file outside Unity;
+  `BugLedgerNoiseTests` was not run in the Test Runner.
+- "Projectile already released! Should not call twice!" (E-fc9c4c779c, Andrew 11-30, at round end): the SkyBurst
+  round's round-end listener was bound until destroy, so every round RESTING in the pool heard the round end and
+  returned itself again. The prefab's listener now listens only while the round is live. Not played.
+- Chain fire on a destroyed pool (E-11a0f573e2, Andrew 11-02 and 11-14): an Urchin spike still flying after its
+  shooter's pools were destroyed threw from the chain-fire effect. `LoadedGun.FireGun` now asks
+  `ProjectileFactory.CanSupply` first and fires nothing. Not played. "Gun.FireSingle - Failed to spawn projectile"
+  (E-debe17fb43) has the same stack and dates but a live pool that handed back nothing; its cause is not known and
+  it stays open.
+- Multiplayer spawn errors on Yash's host (E-00c68d60ca, E-7f1752921e, E-e301146740, 11-22 to 11-27: "NetworkPrefab
+  hash was not found! In-Scene placed NetworkObject soft synchronization failure!"): the Game and Cell ids in the
+  errors are a DONOR scene's. 77 of the 98 scenes with in-scene network objects had never been saved by the
+  Editor after being cloned and carried a donor's ids (154 objects). `check_network_prefab_hashes.py` now checks
+  scenes and `--fix` wrote each scene's own values. Not played: no host and client were joined afterwards.
+- The 22 errors of 11-24 on Yash's machine (22:33 and 23:29 UTC, each seen once: NullReferenceExceptions in
+  PosterDrift, KitAmbient, InputController, BootStepBar, CrystalFlipWave and others, plus Unity Analytics, Netcode
+  and Animation Rigging in the same seconds) were one event: the scripts were recompiled while the game was
+  playing, which wipes every field Unity does not serialize. Not 22 bugs. `BugLedger` now files nothing from a
+  reload during Play until edit mode is back, and that run validates no fix. Who recompiled was not established
+  (a session committed at 22:39 UTC). Not exercised in the editor.
+- Wormhole "Screen position out of view frustum" (E-fcf50f15ac, Yash, three sightings): at one exact tilt of the
+  window camera's oblique near plane a far corner of its frustum is at infinity and Unity logs the error in
+  place of the render. `WormholeGeometry.FarCornersAreFinite` detects it and `RenderExact` skips that frame's
+  render. Shown with numbers outside the editor; not reproduced in the game.
+- Not fixed, cause unknown: the two AppManager "not found at injection time" errors of 11-26 (E-bb0801d0dc,
+  E-22344fbacd, edit mode), and the Relay timeouts (E-4d0d17e44b, E-0a098d80df).
+- Gyroid colony "INCOHERENT SEED HANDOFF" (E-0221e91bca, E-faa24ff5b6): the tables the message blames are
+  right. When a site's contributor has died, another plant stands in as donor and the daughter inherited the
+  STAND-IN's variant. With element spread on (11 Gyroid configs) one book holds lattices of several scales, so
+  a Charge or Time stand-in planted an unscaled daughter into a Mass or Space frame: 11.06 = 10.063 x (2.099 - 1)
+  and 22.04 = 10.063 x (3.1902 - 1). A frontier site now carries its contributor's variant and a stand-in
+  plants the daughter with it. Not played.
+- Mode preview "no gameplay camera to lend" (E-1eea72bc60): cause not known; five absences shared the
+  message. It now names the missing piece (`442f7e7e52`). Still open.
+- AppManager "not found at injection time" (E-bb0801d0dc, E-22344fbacd, E-99d4d23e58, E-4445f3521c): Play was
+  stopped during startup. In the three crash-detector logs that hold it (one on Yash's machine, two on
+  gradi's) and in belac's ledger times, the errors come 0.6 to 2.6 s after "leaving play mode". Play had been
+  running 1 to 14 s (Yash's 328 s run was about 316 s of a stuck main thread). No full stack survives, so the
+  late scene load is inferred, and why the managers are already gone is not known. While the editor is leaving
+  Play mode the lookup now returns null without the error; during play and in a build it still reports it. It
+  reads the editor's state, not `Application.quitting`: Reflex unhooks scene injection on that event, so an
+  injection that still runs may come before it. Not reproduced, not played. E-9fce069a8c and E-9fe3e1b54c
+  (September, same message) have no log, so they are not counted as this.
+
+### 2026-11-29 (daily sweep)
+
+- **E-3c78325323** "OutOfMemoryException: Out of memory" in `VertexHelper.AddVert` from
+  `VoyageChartLine.Segment` (Shombith, 11-26 and 11-28): the dashed line's step-by-step walk could stall on a float
+  remainder (or never end on an infinite segment) and add quads until memory ran out. It now walks whole periods by
+  index. `c503160f16`, marked on Shombith's branch; queued for his `/approve`.
+- **E-c703a8f80b** "Some objects were not cleaned up when closing the scene" listing four `Cell0_RetiringWorld`
+  (Shombith, 11-28 21:20 UTC): `CellConveyor.OnDestroy` skipped its strike only when the scene read as unloaded,
+  which leaving Play mode does not guarantee; it now also skips once `Application.quitting` fired. `60a65a11e7`,
+  not marked (shared text, section 2); queued for Shombith's `/approve`. A `Cell0_RetiringWorld` sighting from a
+  checkout with `60a65a11e7` means it did not hold.
+
+### 2026-11-28 (already fixed, marked; no new code)
+
+- **E-07a99d5bfe** "FindObjectsByType can only be called from the main thread" in
+  `OfflineModeService.EnterOfflineSessionAsync` (`OfflineModeService.cs:173`): the offline data-init timeout resumed
+  the boot on a .NET timer thread. Fixed by `23dd974a86` (2026-11-27, `AwaitWithTimeoutOnMainThread`, ends in
+  `.AsMainThread()`), after this sighting; marked on `bugledger/yskha`. Not run in the editor; its checklist entry
+  is in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+### 2026-11-26 (already fixed, marked; no new code)
+
+| Error | Machines | Cause | Fix |
+|---|---|---|---|
+| "Assertion failed on expression: '!CompareApproximately(aScalar, 0.0F)'" from `Boid.Update` (E-73d2a1057f) | one (Yash) | a new boid lerped toward a never-set (zero) `desiredRotation` before its first steering tick | `2f8c9d7c55` (already on `Ys-bleeding-edge`; the sighting predates it) |
+| "Rpc methods can only be invoked after starting the NetworkManager!" from a crystal (E-b616bf230d), seen again | three | a checkout older than the fix | `e56a9f1d5d` (marked on Yash's, Garrett's and Andrew's branches) |
+
+### 2026-11-25 (not run in the editor; `unity_refcompile` 0 errors)
+
+Hand tests: `Docs/UNITY_VERIFICATION_CHECKLIST.md` § "Bug ledger fixes (2026-11-25)".
+
+| Error | Machines | Cause | Fix |
+|---|---|---|---|
+| "NullReferenceException" in `HangarUpgradesPage.DrawFocused` (E-111d87fec0) | one (Shombith) | a balance change (the elemental converter paying crystals) redrew the page for an element with no ability entry; the earlier fix covered the ability title and line, and the upgrade block below still tested `!row.open` and read `entry.UpgradeLabel` | `3f7ec9c5a4`: the upgrade block uses the same `open` (`row.open || entry == null`) |
+| "InvalidOperationException: This cannot be used during play mode" in `ModeSmokeLauncher.RunNext` (E-ca266cef07), again | one (Yash) | `c7f4c53311` checked Play mode in `Start` only; `RunNext` runs a frame later and again after every mode, so Play entered in between still reached `OpenScene` | `0fe1070306`: `RunNext` records a harness fault on the mode that could not start and completes the run (the offline preference is put back). Affects Shombith's launch tooling (queued for `/approve`) |
+
+### 2026-11-24 (not run in the editor; `unity_refcompile` 0 errors)
+
+Hand tests: `Docs/UNITY_VERIFICATION_CHECKLIST.md` § "Bug ledger fixes (2026-11-24)".
+
+| Error | Machines | Cause | Fix |
+|---|---|---|---|
+| "MissingReferenceException: The object of type 'UnityEngine.MeshRenderer' has been destroyed" in `JacksBodies.NetMesh.Draw` (E-720d217e81) | one (Garrett) | the Jacks net is a scene-root object made in `Awake`, so it could be destroyed while the hull lived on, and the hull drew into it every frame. Which unload did it on that run is inferred, not captured | `a5a7ef89c3`: `DrawNet` builds the net again when its renderer is gone. Affects Garrett's Jacks (queued for `/approve`) |
+| "InvalidOperationException: This cannot be used during play mode" in `ModeSmokeLauncher.RunNext` (E-ca266cef07) | one (Yash) | only the menu entry checked for Play mode; `Run()` from the command line or the Unity CLI planned the run and then could not open Bootstrap | `c7f4c53311`: the check is in `Start`, for every entry point. Affects Shombith's launch tooling (queued for `/approve`) |
+| `error CS0103` twice in `GrizzlyTimeController.Ruins.cs` (no ledger issue: the branch did not compile) | the branch | `CSDebug` used without `using CosmicShore.Utility` since `f2e457b577` | `2a3e56faac` |
+
+### 2026-11-22 (not run in the editor, which did not answer the CLI; compiled with Unity's compiler, 0 errors)
+
+Hand tests: `Docs/UNITY_VERIFICATION_CHECKLIST.md` § "Grizzly scope camera at teardown", "Bug ledger fixes from
+Yash's machine" and "Serpent wall after its owner is gone" (all 2026-11-22).
+
+| Error | Machines | Cause | Fix |
+|---|---|---|---|
+| "Cannot set the parent of the GameObject 'ScopeCamera' while its new parent 'Grizzly(Clone)' is being destroyed" (E-5e0864d332) | one (Andrew) | `GrizzlyHUDView.OnDestroy` put a scope camera that was out on a round back on a hull Unity was destroying | `536a720a85`: a camera still off the hull is destroyed with the view |
+| "[OfflineModeService] StartHost failed - offline session unavailable" (E-6f8a396c25) and the bind errors with it | two (Yash, Garrett) | a second copy of the game on one computer found UDP 7777 taken, so its offline host never started | `475c34feb7`: the offline host takes any free port when 7777 is in use |
+| NullReferenceException in `MultiplayerDomainGamesController.OnReadyClicked_` (E-c223e6e8e9) | one (Yash) | Ready pressed before the local player exists | `beb7a758b0`: the press is ignored and the button stays up |
+| MissingReferenceException in `PreGameCinematicController.TransitionToPlayer` (E-b872184a91) | one (Yash) | the vessel was destroyed while the camera was moving to it | `981fff05df`: the move ends |
+| MissingReferenceException, `VesselStatus` destroyed, in `SerpentWallAssembler.LockdownActive` (E-05e4645aad) | one (Shombith) | a wall outlives its Serpent, and `?.` does not stop at a destroyed owner held as an interface | `25d287a0b2`: both reads go through the wall's `IsOwnerAlive` |
+
+Marked only where the error text has that one cause. Left open though the cause is fixed: the three transport bind
+errors that come with the offline host (E-849115e303, E-f18360ba1d, E-55c19c8f2b), whose text other causes share.
+
+Already fixed, marked on 2026-11-22: the voyage stop's NullReferenceException in `VoyageRun.StandStop`
+(E-2367abc157, Garrett's machine), fixed on 11-08 by `fe32896d7b`.
+
+From the multiplayer session, the same day:
+
+- `NetworkSceneObjectGuard.NeutralizeStray` stripped a stray NetworkObject with `DestroyImmediate` inside a physics
+  callback, which Unity refuses, so the stray stayed (E-6bc7e07601, five machines). Fixed in `97aab2a6a7`: a deferred
+  form (`Destroy` at the end of the frame) that the three creature-birth callers in `FaunaNetworkSync` use. Compiled
+  in Unity; the Angler tame hit was not replayed. Marked on all five machines.
+- "Double initialization not allowed" from `ClientPlayerVesselInitializer.ReInitializePair` (E-71cedd035d, Yash's
+  machine) was already fixed on 11-02 by `b6c5ad826` (B47: a reclaimed seat uses `ChangePlayer`, not a second
+  `Initialize`). Marked against that commit.
+
+Later the same day (ledger then: 379 open, 42 being checked, 421 issues):
+
+- Start on a game card threw NullReferenceException inside Netcode from
+  `ArcadeConfigSyncManager.ConfirmReady_ServerRpc` and left the card on "Waiting for others..." (E-31b2135ed2,
+  Andrew's machine, new on 11-21, 5 sightings). A host was listening but the card's sync manager was not spawned.
+  Fixed in `ecdcc06b6e`: `ArcadeGameConfigureModal.OnStartGameClicked` refuses Start with a warning in that state.
+  Compiled in the open editor (0 errors), not played. Why the manager was unspawned is not known: it needs Andrew's
+  editor log from such a session.
+- The Rider plugin folder error on Yash's machine (E-15034bdc73, 51 sightings) was a machine setting, not code:
+  Unity's external script editor pointed at a leftover Rider folder with no `rider-unity` plugin. The setting is now
+  none and the folder is deleted; one editor start was read clean from the log. Marked against `860bc615d2` so the
+  editor counts clean sessions.
+
+Daily sweep, 2026-11-22 04:00 UTC (not run in the editor; `unity_refcompile` OK):
+
+- A game card dropped every vessel and domain pick with "no owned local Player resolved" (E-908f18b36f,
+  E-853e9f9090, Andrew's machine, the same 950 s play run as E-31b2135ed2 above). His load reports show "Return to
+  menu" requested twice within 2.6 s from the Voyage scene, the second while the first was still in its scene exit
+  drain. Each started a scene load; Netcode refuses a second one, and `SceneLoader.LoadSceneAsync` then loads the
+  menu locally over Netcode's own load, which leaves the menu with no local Player and its network objects
+  unspawned. That is very likely the state `ecdcc06b6e` could not explain. Fixed in `1424652888`:
+  `SceneLoader.ReturnToMainMenu` drops a request made while one is loading (30 s at most, a field on the
+  SceneLoader). The cause is read from the load reports, not reproduced; the hand test is in
+  `Docs/UNITY_VERIFICATION_CHECKLIST.md` § "One return to the menu at a time". Marked on Andrew's branch only: the
+  copies on Garrett's (11-08) and Will's (09-10) machines are single older sightings with no load report to tie
+  them to this cause, and stay open.
+
 ### 2026-11-21 (not run in the editor; `unity_refcompile` OK)
 
 | Error | Machines | Cause | Fix |
@@ -120,6 +455,21 @@ Earlier fixes are in each issue's ledger note and in `git log --grep "bugledger"
 
 ## 4. Left, and for whom
 
+- **Left on 2026-11-25:**
+  - Yash (or whoever holds that machine's `Editor.log` for 2026-11-24 22:33 UTC): what reloaded the scripts during
+    Play mode past `PlayModeReloadGuard`. The 21 issues it produced stay open until the cause is known.
+  - Multiplayer: the Relay drop group, seen on all seven machines. Shombith, backend: the `launch-flags` deploy.
+
+- **Read again on 2026-11-22, nothing to fix here:**
+  - Shombith, backend: the `launch-flags` script not deployed (E-930ca435ca), the `weekly_challenge` board (42
+    sightings on five other machines), Vivox (about 38).
+  - Code that changed since the one or two sightings, so the reported line no longer matches and a new capture is
+    needed: the menu spotlight's `OnPath` (E-15b4eb64f0), `KitRectMask2D.PerformClipping` (E-4ae8006406),
+    `Crystal.ActivateCrystal` (E-57b430e550), the Meerkat zap (E-f19547a0fb), the wormhole frustum error (E-fcf50f15ac).
+  - One edit-mode session on Garrett's machine where the app never booted: the "not found at injection time" family
+    and the three toast `Start` errors (E-cb6faeeaa6, E-eb8720ddfc, E-b72940176d).
+  - Yash's machine: the Rider folder (51 sightings) and about 25 failures of Claude's own editor commands, compile
+    gates and Unity sign-in, none of them the game.
 - **With the multiplayer work (81 issues):** Relay, transport, lobby, session and party errors, including today's
   two-machine test (E-0a098d80df, E-e5ff2abb8c, E-e6054bc064, E-fda866d511, E-ced2f8d740, E-cd8ad9dbfe,
   E-abc13c880b, E-b2c9301f4c, E-f4fd02cb76, E-afa8c57ab8) and the "address already in use" family on Yash's and
@@ -245,44 +595,42 @@ T-20261015-56dd, -3e0b, -3972, -1551, -7edd.
 This block is refreshed by `python3 Tools/Build/team_report.py area bug-hunt --write`.
 
 <!-- team_report:begin (generated by Tools/Build/team_report.py; do not edit) -->
-_Generated 2026-11-21 from git (last 14 days), who_works_where.py and the team-task issues: `python3 Tools/Build/team_report.py area bug-hunt --days 14`._
+_Generated 2026-12-02 from git (last 14 days), who_works_where.py: `python3 Tools/Build/team_report.py area bug-hunt --days 14`._
 
 ### Recent changes (25+)
-- 2026-11-21 `abd59fc71` bugledger: E-8ddade9b04 fixed in 65ffb622dd — on another branch
-- 2026-11-21 `1d6969e80` bugledger: 81 open error(s) from yskha's play tests, 12 report file(s) — on another branch
-- 2026-11-20 `3f070b974` bugledger: 123 open error(s) from Shombith's play tests, 12 report file(s) — on another branch
-- 2026-11-20 `eb61686fb` chore(tooling): retire Froglet Tasks for Swim Lanes — on bleeding-edge
-- 2026-11-20 `fbb1961a4` docs(bug-hunt): why a build's scene errors never reached the ledger, and what the sweep reads now — on Ys-bleeding-edge
-- 2026-11-20 `1052af91a` bugledger: 80 open error(s) from yskha's play tests, 12 report file(s) — on another branch
-- 2026-11-20 `bcd3f0f58` bugledger: E-0de9ec6c70 fixed in 93765d6aa8 — on another branch
-- 2026-11-20 `a41069da5` bugledger: E-245165ae01 fixed in 540bac6a24 — on another branch
-- 2026-11-20 `8dfdf286b` bugledger: E-111d87fec0 fixed in 79f1ff888b — on another branch
-- 2026-11-20 `8f66c0b78` bugledger: E-75a12f0559 fixed in d8a7763cd0 — on another branch
-- 2026-11-20 `dbcabd178` bugledger: E-3e99fba873 fixed in dedc985d2a — on another branch
-- 2026-11-20 `9b2037358` bugledger: E-0f0eb8a59f fixed in c0ef0c8281 — on another branch
-- 2026-11-20 `b32a4b54a` bugledger: E-d6b3d6f496 fixed in ba3ad0569a — on another branch
-- 2026-11-20 `514077b93` bugledger: E-5f2ee86d9b fixed in ba3ad0569a — on another branch
-- 2026-11-20 `239e3b0d2` bugledger: E-e061201544 fixed in e357fbad6c — on another branch
-- 2026-11-20 `ed026cec8` bugledger: E-5a15f5e924 fixed in f3b155dd30 — on another branch
-- 2026-11-20 `3edbebf4e` bugledger: E-5103c76904 fixed in f3b155dd30 — on another branch
-- 2026-11-20 `199ee36a3` bugledger: E-6020da4524 fixed in a227e1e2bb — on another branch
-- 2026-11-20 `982bfb749` bugledger: E-4065bcae2a fixed in a227e1e2bb — on another branch
-- 2026-11-20 `e6d12f1c2` bugledger: E-cb11787d50 fixed in 5846aaab12 — on another branch
-- 2026-11-20 `baf7f83fa` bugledger: E-2f25b16a12 fixed in 5846aaab12 — on another branch
-- 2026-11-20 `283ae157d` bugledger: E-8780898fab fixed in 5846aaab12 — on another branch
-- 2026-11-20 `d81969b29` bugledger: E-5713660fbd fixed in 8df5d3359c — on another branch
-- 2026-11-20 `d05cfe7ab` bugledger: E-4ad9e5ca21 fixed in 8df5d3359c — on another branch
-- 2026-11-20 `7d8dceecd` bugledger: E-376e5a6f8d fixed in be6f1058e4 — on another branch
+- 2026-12-02 `634cc3e8c` bugledger: 27 open error(s) from belac's play tests, 12 report file(s) — on another branch
+- 2026-12-01 `6d5519446` bugledger: 27 open error(s) from belac's play tests — on another branch
+- 2026-12-01 `eabb0482f` bugledger: 6 open error(s) from ashle's play tests, 7 report file(s) — on another branch
+- 2026-12-01 `b7e8b992b` bugledger: E-faa24ff5b6 fixed in cdafa38aa8 — on another branch
+- 2026-12-01 `58972d1ff` bugledger: E-0221e91bca fixed in cdafa38aa8 — on another branch
+- 2026-12-01 `902e33dfc` feat(diag): captures record the machine's state, and an editor in Debug still sends a light record — on Ys-bleeding-edge, bleeding-edge
+- 2026-12-01 `f055de050` bugledger: 200 open error(s) from gradi's play tests, 12 report file(s) — on another branch
+- 2026-12-01 `1ca4ff373` bugledger: 30 open error(s) from belac's play tests, 12 report file(s) — on another branch
+- 2026-11-30 `d44f255b9` bugledger: E-fcf50f15ac fixed in fde492f525 — on another branch
+- 2026-11-30 `5eee3b524` bugledger: E-f7eea0fbbd fixed in d656cbf966 — on another branch
+- 2026-11-30 `151d0a889` bugledger: E-f46b6735b2 fixed in d656cbf966 — on another branch
+- 2026-11-30 `0954ca8e7` bugledger: E-f127d8f532 fixed in d656cbf966 — on another branch
+- 2026-11-30 `af25aa73b` bugledger: E-ed4206b1f4 fixed in d656cbf966 — on another branch
+- 2026-11-30 `fff3985e8` bugledger: E-ea423dc7e2 fixed in d656cbf966 — on another branch
+- 2026-11-30 `a1b68a4c6` bugledger: E-d9571a18d3 fixed in d656cbf966 — on another branch
+- 2026-11-30 `b9d33e694` bugledger: E-d451263fb3 fixed in d656cbf966 — on another branch
+- 2026-11-30 `0fa9f97dc` bugledger: E-d25fe6be93 fixed in d656cbf966 — on another branch
+- 2026-11-30 `d0c514a1d` bugledger: E-ca61559adc fixed in d656cbf966 — on another branch
+- 2026-11-30 `9a15e61c0` bugledger: E-c91d0cf94f fixed in d656cbf966 — on another branch
+- 2026-11-30 `db3135224` bugledger: E-b8f21a782f fixed in d656cbf966 — on another branch
+- 2026-11-30 `904a59a84` bugledger: E-99c4b7a2b9 fixed in d656cbf966 — on another branch
+- 2026-11-30 `34ed7e2db` bugledger: E-8b349e9b84 fixed in d656cbf966 — on another branch
+- 2026-11-30 `d3b101c35` bugledger: E-6821a96b89 fixed in d656cbf966 — on another branch
+- 2026-11-30 `6b4c88f3a` bugledger: E-670a324288 fixed in d656cbf966 — on another branch
+- 2026-11-30 `1c18b088e` bugledger: E-5fa83423d7 fixed in d656cbf966 — on another branch
 
 ### Also in flight on other branches
-- `bugledger/yskha` (Yash, 2026-11-21): bugledger: E-8ddade9b04 fixed in 65ffb622dd
-- `bugledger/shombith` (Shombith, Yash, 2026-11-21): bugledger: 123 open error(s) from Shombith's play tests, 12 report file(s)
-- `bugledger/will` (Yash, ownerbynight, 2026-11-20): bugledger: E-0de9ec6c70 fixed in 93765d6aa8
-- `bugledger/gradi` (Garrett, Yash, 2026-11-20): bugledger: E-0de9ec6c70 fixed in 93765d6aa8
-- `bugledger/owner` (Andrew, Yash, 2026-11-20): bugledger: E-245165ae01 fixed in 540bac6a24
-- `bugledger/belac` (Caleb, Yash, 2026-11-20): bugledger: E-245165ae01 fixed in 540bac6a24
-- `claude/project-thread-jw78fe` (Garrett, 2026-11-18): test(proven-win): vessel hull off-screen skinning rejected (~3 us per hull)
-
-### Open tickets (Froglet Tasks)
-- None.
+- `bugledger/belac` (Caleb, Yash, 2026-12-01): bugledger: 27 open error(s) from belac's play tests, 12 report file(s)
+- `bugledger/ashle` (HackAttack25, 2026-12-01): bugledger: 6 open error(s) from ashle's play tests, 7 report file(s)
+- `bugledger/shombith` (Shombith, Yash, 2026-12-01): bugledger: E-faa24ff5b6 fixed in cdafa38aa8
+- `bugledger/owner` (Andrew, Yash, 2026-12-01): bugledger: E-faa24ff5b6 fixed in cdafa38aa8
+- `bugledger/gradi` (Yash, Garrett, 2026-12-01): bugledger: E-faa24ff5b6 fixed in cdafa38aa8
+- `bugledger/yskha` (Yash, 2026-12-01): bugledger: E-fcf50f15ac fixed in fde492f525
+- `bugledger/will` (Yash, ownerbynight, 2026-12-01): bugledger: E-fc9c4c779c fixed in 1ad3e1bd8a
+- `bugledger/mrglo` (jtgjones, 2026-11-26): bugledger: 24 open error(s) from mrglo's play tests, 7 report file(s)
 <!-- team_report:end -->

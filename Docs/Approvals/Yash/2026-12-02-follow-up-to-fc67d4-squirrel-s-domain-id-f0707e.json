@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-02-follow-up-to-fc67d4-squirrel-s-domain-id-f0707e",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-02T20:11:07+00:00",
+  "area": "Sparrow and Squirrel vessel prefabs",
+  "summary": "Follow-up to fc67d4: Squirrel's domain identity is RedAccentVesselMaterial (its domain slot's placeholder; GreenAccent would have left it red on every team), and both prefabs gain _engineMaterials = [EngineVesselMaterial] so FlareEngine/FlareBody light the engine and the stripes by material instead of slots 3 and 0. SparrowModel1.fbx.meta remaps Engine to EngineVesselMaterial (was the embedded material).",
+  "branch": "cece/affectionate-ritchie-sekkmk",
+  "commit": "c2c3e948a"
+}

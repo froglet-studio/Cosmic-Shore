@@ -170,18 +170,28 @@ namespace CosmicShore.Gameplay
                 // window outside an 8-30 s app wait, Docs/MultiplayerArchitecture/
                 // REVIEW_INVITE_AND_RESILIENCE.md §3.3). "Started" is observed, not assumed, so a
                 // client the SDK has not begun yet still gets the full wait.
+                // B55: "connected" means connected as a CLIENT. IsConnectedClient is also true for a host, so a
+                // join whose NetworkManager had been restarted as this machine's own host counted as connected.
+                // A server here is a third exit: the join did not land, and no wait will change that.
                 bool sawListening = false;
                 await UniTask.WaitUntil(
                     () =>
                     {
                         var n = NetworkManager.Singleton;
                         if (n == null) return false;
+                        if (n.IsServer) return true;
                         if (n.IsConnectedClient) return true;
                         if (n.IsListening) { sawListening = true; return false; }
                         return sawListening;
                     },
                     cancellationToken: timeoutCts.Token);
                 var after = NetworkManager.Singleton;
+                if (after != null && after.IsServer)
+                {
+                    CSDebug.LogWarning("[NetworkTransitionService] The NetworkManager is running as a server, not as the joining client - the join did not land.");
+                    LogNetworkState(after, "after wait-for-connect found a server");
+                    return false;
+                }
                 if (after == null || !after.IsConnectedClient)
                 {
                     CSDebug.LogWarning("[NetworkTransitionService] Transport gave up before our timeout - the client stopped listening without connecting.");

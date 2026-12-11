@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-01-riposte-s-i3-i4-team-charge-crystals-now-27b7e0",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-01T17:24:23+00:00",
+  "area": "Riposte (Swordfish Charge game) and where its I3 element-ladder crystals float",
+  "summary": "Riposte's I3/I4 team Charge crystals now float in the refuel clearings instead of scattering through the whole cell; the card, hint and a new toast say a strike blunts the rival's sword",
+  "why": "By volume 76% (I3) and 61% (I4) of the default scatter fell outside the heap. The count (4 a team) and the 12 s regrow are unchanged. Your Charge rule was already in the code (silence), but the game did not say so. No vessel or ability changed. Not compiled or played. Open for you: should a silenced hull show a cue, and should Riposte's own crystals be Charge only and absent at I1 (RIPOSTE.md 4a)?",
+  "branch": "claude/swordfish-games-acb941",
+  "lane": "riposte",
+  "commit": "f79b9988c",
+  "paths": [
+    "Assets/_SO_Assets/Game Toasts/GameToastConfig_Riposte.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameRiposte.asset",
+    "Assets/_Scripts/Controller/Arcade/Riposte/RiposteController.cs",
+    "Assets/_Scripts/Controller/Arcade/Riposte/RiposteYard.cs"
+  ]
+}

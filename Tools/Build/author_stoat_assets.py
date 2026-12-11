@@ -12,8 +12,8 @@ WHAT IT MAKES (`R_VesselActions/STOAT.md`)
           (XXHash32 of the GlobalObjectId string) so the editor regenerates the same number, and
           InScenePlacedSourceGlobalObjectIdHash cleared - a disk copy keeps the donor's hash and
           Netcode then keys two prefabs on one entry (Tools/Build/check_network_prefab_hashes.py)
-        - the gamepad bindings replaced: LT (InputEvents 2) -> StoatSlingLeftAction,
-          RT (1) -> StoatSlingRightAction, X (6) -> StoatHoldAction; the touch overrides carry the
+        - the gamepad bindings replaced: LT (InputEvents 2) -> StoatLatchAction (the neck latch, 2026-12-10),
+          RT (1) -> StoatSlingRightAction (the one hole trigger since 2026-12-10), X (6) -> StoatHoldAction; the touch overrides carry the
           same entries since 2026-10-21 (the Stoat joined the mobile fleet, STOAT.md "On a phone")
         - StoatSlingExecutor + ToggleTranslationModeActionExecutor added on the ShipActions
           object and in the ActionExecutorRegistry, the stop executor wired to the hull's own
@@ -124,36 +124,41 @@ BODY_MATERIAL = "54e78ce17120fe641904833c11bc1210"   # BlueBaseVesselMaterial  (
 ACCENT_MATERIAL = "539a8c65974bf0b48aae77d83884c13b" # GreenAccentVesselMaterial (slot 1, repainted to the domain)
 # Asset guids (from the .asset.meta files).
 SLING_CONFIG = "e79a09360967428cb727002bd123383a"
-SLING_LEFT = "5c382e0def5b45d7b1230d75e8be082b"
+SLING_LEFT = "5c382e0def5b45d7b1230d75e8be082b"   # still authored; bound to nothing since the neck latch took LT (2026-12-10)
+# The neck latch (Charge, LT; R_VesselActions/STOAT_LATCH.md, Yash 2026-12-10). It took the ripple executor's slot on
+# the prefab (RIPPLE_EXECUTOR_ID): the ripple is retired from the kit, its files stay until the swing stops naming them.
+LATCH_ACTION = "16444c4a2aec4c85a418385f3038eca2"
+LATCH_CONFIG = "c3b3cbe7f99e4823a2ffde27b3f5926e"
+LATCH_EXECUTOR_SCRIPT = "a3a60dd84fef4cef8ef650da821e0ce4"
+LATCH_RELAY_SCRIPT = "92ae0830490148d889ecccaff3582b38"
+LATCH_RELAY_ID = "8100000000000000085"
 SLING_RIGHT = "012d65baf31c49c496d38975eba8c0be"
 HOLD = "9b50ea11259b4b1aa750eea7f1d7f781"
 STATIONARY_MODE_CHANGED = "0b48e834efdbe654ca3c7df60370ea3f"
 ON_MINIGAME_TURN_END = "498a06d44bde9184f985c938c803b2a1"
 
-# Stage 4: the round-15 field dipole + pathfinder (R_VesselActions/STOAT_DIPOLE.md).
-DIPOLE_EXECUTOR_ID = "5137264980012345603"
+# Stage 4: the pathfinder (the flight clock's warp and the swing's drawn reach / exit line). The round-15 field dipole it
+# came with - StoatDipoleExecutor (component 5137264980012345603), StoatDipoleActionSO and its two assets, the screen-space
+# StoatPathfinderDots and StoatDipoleTests - was deleted on 2026-11-21 (Yash: "delete all other old pathfinding"); the
+# check below fails if any of it comes back on the prefab.
+RETIRED_DIPOLE_EXECUTOR_ID = "5137264980012345603"
+RETIRED_DIPOLE_EXECUTOR_SCRIPT = "6eee000b02734120a5138fb645997915"
 PATHFINDER_EXECUTOR_ID = "5137264980012345604"
 TRANSFORMER_ID = "7686683633640807837"       # the hull's VesselTransformer
 # The studio's ftTurnScale 0.4 on the shipped rates: the hull turns less on its own and more on its poles.
 TURN_RATES = (("PitchScaler", "120", "48"), ("YawScaler", "120", "48"), ("RollScaler", "130", "52"))
 SCRIPTS = os.path.join(ROOT, "Assets", "_Scripts")
 VESSEL_ACTIONS_SRC = os.path.join(SCRIPTS, "Controller", "Vessel", "R_VesselActions")
-DIPOLE_SCRIPTS = (   # (path, guid): every script the dipole added, its .meta authored here
-    (os.path.join(VESSEL_ACTIONS_SRC, "Executors", "StoatDipoleExecutor.cs"), "6eee000b02734120a5138fb645997915"),
+DIPOLE_SCRIPTS = (   # (path, guid): every script stage 4 still owns, its .meta authored here
     (os.path.join(VESSEL_ACTIONS_SRC, "Executors", "StoatPathfinderExecutor.cs"), "ec03f8093b534dfe98ec25e13f18c576"),
     (os.path.join(VESSEL_ACTIONS_SRC, "Data Containers", "StoatDipoleConfigSO.cs"), "84eb4c6b05a348e193602462d620198f"),
-    (os.path.join(VESSEL_ACTIONS_SRC, "Data Containers", "StoatDipoleActionSO.cs"), "46100aa2bb8e43e8ae09952119374c52"),
-    (os.path.join(VESSEL_ACTIONS_SRC, "StoatPathfinderDots.cs"), "f8c8092f5de744138b2c2782cdb62136"),
     (os.path.join(VESSEL_ACTIONS_SRC, "StoatDipoleMath.cs"), "980f20f428aa4a30bf2bfd6ec5cec481"),
     (os.path.join(SCRIPTS, "Controller", "Environment", "BlackHole", "BlackHoleCrystalStrip.cs"), "f3deff9bd0464aab8296b8cc73d51678"),
-    (os.path.join(SCRIPTS, "Tests", "Editor", "StoatDipoleTests.cs"), "4eef6292b78740038ccfc2d2507bc3ba"),
 )
 DIPOLE_DOC = os.path.join(VESSEL_ACTIONS_SRC, "STOAT_DIPOLE.md")
 DIPOLE_DOC_GUID = "6623b604f5b54f83be76d9e2c44677cc"
-DIPOLE_EXECUTOR_SCRIPT = DIPOLE_SCRIPTS[0][1]
-PATHFINDER_EXECUTOR_SCRIPT = DIPOLE_SCRIPTS[1][1]
-DIPOLE_CONFIG_SCRIPT = DIPOLE_SCRIPTS[2][1]
-DIPOLE_ACTION_SCRIPT = DIPOLE_SCRIPTS[3][1]
+PATHFINDER_EXECUTOR_SCRIPT = DIPOLE_SCRIPTS[0][1]
+DIPOLE_CONFIG_SCRIPT = DIPOLE_SCRIPTS[1][1]
 DIPOLE_CONFIG = "c6ae04d75c934a21aae1b3607d52cb84"
 # Stage 5: the studio's chase camera (StoatFlightStudio.html cameraStep: 6.5 up, 21 behind, looking 40 past the
 # nose and 3 up). Before it the Stoat flew on the Squirrel's camera asset: flat, 17 straight behind.
@@ -261,7 +266,8 @@ def executor_blocks(prism_controller_id: str) -> str:
 
 
 def bindings() -> str:
-    """The SHIPPED bindings: LT the left orbit, RT the right orbit, A the hold, and nothing on B. Since 2026-11-02 (Yash)
+    """The SHIPPED bindings: LT the neck latch (2026-12-10, R_VesselActions/STOAT_LATCH.md), RT places the hole at the
+    reticle (Yash, 2026-12-10, Docs/Stoat/CONTROLS_PLAN.md: one hole trigger), A the hold, nothing on B. Since 2026-11-02 (Yash)
     the field dipole and the B mode switch are removed from the kit (Docs/Studios/STOAT_FIELD_TRAJECTORY_PARKED.md); the
     dipole assets are still authored below, bound to nothing. The SAME entries on a phone (the owner, 2026-10-21: "the
     stoat should join the mobile fleet"; STOAT.md "On a phone"): the two orbit discs press LT and RT and the Hold disc A
@@ -270,7 +276,7 @@ def bindings() -> str:
     entries = (
         "  - InputEvent: 2\n"
         "    ShipActions:\n"
-        f"    - {{fileID: 11400000, guid: {SLING_LEFT}, type: 2}}\n"
+        f"    - {{fileID: 11400000, guid: {LATCH_ACTION}, type: 2}}\n"
         "  - InputEvent: 1\n"
         "    ShipActions:\n"
         f"    - {{fileID: 11400000, guid: {SLING_RIGHT}, type: 2}}\n"
@@ -442,7 +448,7 @@ def animation_block() -> str:
         "  lopeArch: 0.45\n"
         "  lopeSquash: 0.2\n"
         "  lopeSpeedLink: 0\n"
-        "  cruiseSpeed: 60\n"
+        "  cruiseSpeed: 42\n"
         "  spineArchLift: 0.35\n"
         "  turnBendDegrees: 12\n"
         "  headTurnDegrees: 18\n"
@@ -494,10 +500,10 @@ def class_asset() -> str:
         f"  m_Script: {{fileID: 11500000, guid: {SO_VESSEL_SCRIPT}, type: 3}}\n"
         "  m_Name: SO_Class_Stoat\n  m_EditorClassIdentifier: Assembly-CSharp::SO_Vessel\n"
         f"  Class: {STOAT_CLASS_ID}\n  Name: Stoat\n"
-        "  Description: Never flies straight for long. In Mass mode the triggers lay a wormhole\n"
-        "    dipole ahead - a sink and a source you fly through - and a thick trail behind; in\n"
-        "    Time mode they lay an attractor to orbit and sling off a quarter-turn round. Every\n"
-        "    pair that dies throws a space-time ripple that strips rivals.\n"
+        "  Description: Never flies straight for long. Squeeze one trigger to lay a black hole\n"
+        "    on that side and fly past it to swing round; squeeze both to lay two holes ahead\n"
+        "    and slingshot straight through them, faster. A faint reticle only you see shows\n"
+        "    the path. Every hole that collapses throws a space-time ripple that strips rivals.\n"
         "  PrimaryElement: 3\n  Element: {fileID: 0}\n"
         "  InitialResourceLevels:\n    Mass: 0\n    Charge: 0\n    Space: 0\n    Time: 0\n"
         f"  IconActive: {{fileID: 21300000, guid: {CARD_ICON_ACTIVE}, type: 3}}\n"
@@ -616,81 +622,13 @@ def so_header(script_guid: str, name: str) -> str:
 
 
 def dipole_config_asset() -> str:
-    """StoatDipoleConfig: the studio's round-15 row as retuned in play on 2026-10-13 (StoatDipoleConfigSO's initializers)."""
+    """StoatDipoleConfig's seed (StoatDipoleConfigSO's initializers): the warp. Seeded once;
+    its numbers belong to the Vessel Studio artifact (studio_to_unity.py)."""
     return (so_header(DIPOLE_CONFIG_SCRIPT, "StoatDipoleConfig") +
-            "  holdExponent: 1.5\n"
-            "  holdRampSeconds: 1.5\n"
-            "  keySqueeze: 0.5\n"   # the studio's dpKeySqueeze
-            "  aheadDistance: 250\n"
-            "  sidewaysMax: 200\n"
-            "  lengthwaysMax: 120\n"
-            "  followRate: 6\n"
-            "  poleGM: 50000\n"
-            "  poleHorizon: 2.1\n"
-            "  sinkSofteningHorizons: 14\n"
-            "  poleSize:\n" + elemental(1, 1, 2, 3, 1) +
-            "  sourcePush: 1\n"
-            "  sourceSofteningHorizons: 2\n"
-            "  accelerationCap: 3000\n"
-            "  annihilateSeconds: 0.3\n"
-            "  sinkGrowSeconds: 0.9\n"
-            "  sourceGrowSeconds: 1.1\n"
-            "  dieSeconds: 0.7\n"
-            "  sourceSizeX: 1\n"
-            "  annihilationWaves: 1\n"   # the death light + wiggle, its light now after post-processing (2026-10-28)
-            "  birthWave: 0\n"   # the birth light at a pair's CREATION: read as a flash at the wrong moment (the user, 2026-10-14)
-            "  throughZoneRadius: 135\n"
-            "  throughDegrees: 200\n"
-            "  turnCap: 12\n"
-            "  grip: 0.5\n"
-            "  gravitySpeedCeilingCruises: 4\n"
-            "  gravityFadeSeconds: 2\n"
-            "  domainTintAmount: 0\n"   # the studio draws no tint: a black shadow, a white core
-            "  crystalStripShare: 1\n"
-            "  faunaSwallowHorizons: 1.5\n"
-            "  accretionPerPrism: 0.04\n"
-            "  accretionMax: 1\n"
-            "  pathLength: 1200\n"
-            "  pathStep: 3\n"
-            "  pathNoseOffset: 8\n"
-            "  loopMargin: 8\n"
-            "  minLoop: 60\n"
-            "  warpDegrees: 3\n"
             "  boost:\n" + elemental(2.5, 2.5, 5, 4, 1) +
             "  boostRise: 20\n"
-            "  boostFadeSeconds: 0.6\n"
-            "  dotPixels: 4\n"
-            "  dotGap: 2.5\n"
-            "  dotDepthMinScale: 0.75\n"
-            "  dotDepthFade: 0.15\n"
-            "  dotsInWorld: 1\n"          # the path in the scene, denser than the studio's 2D line (the user, 2026-10-10)
-            "  worldDotSize: 0.7\n"
-            "  worldDotSpacing: 3\n"
-            "  worldDotMinPixels: 2.5\n"
-            f"  openColor: {color(150 / 255, 166 / 255, 194 / 255)}\n"
-            f"  warpedColor: {color(157 / 255, 1, 46 / 255)}\n"
-            "  foresightLength: 500\n"
-            "  foresightRange: 1500\n"
-            "  foresightMaxRivals: 3\n"
-            "  autopilotHold01: 1\n"
-            "  autopilotMinDistance: 300\n"
-            "  autopilotHoldSeconds: 4\n"
-            "  autopilotIntervalSeconds: 2\n"
-            # the studio's path-watching field AI (aiWarpQ 1 above, aiNear, aiLimeWait)
-            "  autopilotWatchPath: 1\n"
-            "  autopilotLetGoNear: 60\n"
-            "  autopilotDrySeconds: 0.5\n"
-            "  autopilotMinHoldSeconds: 0.8\n"
-            "  autopilotMaxHoldSeconds: 15\n"
-            "  autopilotRelaySeconds: 0.25\n"
-            # the code's own default (one lap round the sink), serialized so a mode's learned copy can carry its own
-            # (StoatDipoleConfig_Warpline: Yash's pairs turned him about 78 deg, 2026-10-26)
-            "  autopilotMaxOrbitDegrees: 360\n" +
-            empty_event("openEvent") + empty_event("annihilateEvent") + empty_event("warpEvent"))
-
-
-def dipole_action_asset(name: str, side: int) -> str:
-    return so_header(DIPOLE_ACTION_SCRIPT, name) + f"  side: {side}\n"
+            "  boostFadeSeconds: 0.6\n" +
+            empty_event("warpEvent"))
 
 
 def asset_meta(guid: str) -> str:
@@ -718,9 +656,7 @@ def script_meta(guid: str) -> str:
             "  assetBundleVariant: \n")
 
 
-DIPOLE_ASSETS = (("StoatDipoleConfig", DIPOLE_CONFIG, dipole_config_asset),
-                 ("StoatDipoleLeftAction", DIPOLE_LEFT, lambda: dipole_action_asset("StoatDipoleLeftAction", 0)),
-                 ("StoatDipoleRightAction", DIPOLE_RIGHT, lambda: dipole_action_asset("StoatDipoleRightAction", 1)))
+DIPOLE_ASSETS = (("StoatDipoleConfig", DIPOLE_CONFIG, dipole_config_asset),)
 
 
 def dipole_executor_blocks() -> str:
@@ -738,7 +674,7 @@ def dipole_executor_blocks() -> str:
                 "  m_Name: \n"
                 "  m_EditorClassIdentifier: \n"
                 f"  config: {{fileID: 11400000, guid: {DIPOLE_CONFIG}, type: 2}}\n")
-    return block(DIPOLE_EXECUTOR_ID, DIPOLE_EXECUTOR_SCRIPT) + block(PATHFINDER_EXECUTOR_ID, PATHFINDER_EXECUTOR_SCRIPT)
+    return block(PATHFINDER_EXECUTOR_ID, PATHFINDER_EXECUTOR_SCRIPT)
 
 
 def transformer_block(text: str):
@@ -758,23 +694,22 @@ def apply_scale(text: str) -> str:
 
 
 def apply_dipole(text: str) -> str:
-    """Stage 4 on the committed prefab: rebind the triggers, add the two executors, slow the base turn.
+    """Stage 4 on the committed prefab: rebind the triggers, add the pathfinder executor, slow the base turn.
     Idempotent (re-applying it to its own output changes nothing); re-checks its own anchors."""
     m = re.search(r"  _touchActionOverrides:.*\n(?:.*\n)*?(?=  _onButtonPressed:)", text)
     if not m:
         raise RuntimeError("Stoat.prefab drifted: R_VesselActionHandler binding block not found")
     text = text[:m.start()] + bindings() + text[m.end():]
-    if f"  - component: {{fileID: {DIPOLE_EXECUTOR_ID}}}\n" not in text:
+    if f"  - component: {{fileID: {PATHFINDER_EXECUTOR_ID}}}\n" not in text:
         text = replace_once(text, f"  - component: {{fileID: {STOP_EXECUTOR_ID}}}\n",
                             f"  - component: {{fileID: {STOP_EXECUTOR_ID}}}\n"
-                            f"  - component: {{fileID: {DIPOLE_EXECUTOR_ID}}}\n"
                             f"  - component: {{fileID: {PATHFINDER_EXECUTOR_ID}}}\n", "ShipActions stop executor entry")
     reg = re.search(r"--- !u!114 &%s\n(?:.*\n)*?  _executors:\n((?:  - \{fileID: -?\d+\}\n)+)" % REGISTRY_ID, text)
     if not reg:
         raise RuntimeError("Stoat.prefab drifted: ActionExecutorRegistry _executors list not found")
-    if f"  - {{fileID: {DIPOLE_EXECUTOR_ID}}}\n" not in reg.group(1):
-        text = text[:reg.end(1)] + f"  - {{fileID: {DIPOLE_EXECUTOR_ID}}}\n  - {{fileID: {PATHFINDER_EXECUTOR_ID}}}\n" + text[reg.end(1):]
-    if f"--- !u!114 &{DIPOLE_EXECUTOR_ID}\n" not in text:
+    if f"  - {{fileID: {PATHFINDER_EXECUTOR_ID}}}\n" not in reg.group(1):
+        text = text[:reg.end(1)] + f"  - {{fileID: {PATHFINDER_EXECUTOR_ID}}}\n" + text[reg.end(1):]
+    if f"--- !u!114 &{PATHFINDER_EXECUTOR_ID}\n" not in text:
         end = re.search(r"--- !u!114 &%s\n(?:.*\n)*?(?=--- !u!)" % STOP_EXECUTOR_ID, text)
         if not end:
             raise RuntimeError("Stoat.prefab drifted: the stop executor's document has no successor")
@@ -914,9 +849,10 @@ BARS_VIEW_SCRIPT = "5f380cf9710e6ec478121956993a387e"
 MODE_ACTION = "f05e7ded817a4670bb78832c9c879566"
 RIPPLE_CONFIG = "da077e9619f845c388ad5b7baf8da948"
 OVERCLOCK_EFFECT = "6b508a166e124e95a6490871697185de"
-# The omni crystal's effect on the Stoat: Fulmen (FulmenByCrystalEffectSO), which replaced Overclock (Yash, cbd0ae2268).
-# The Overclock asset is still authored below; the container just no longer lists it.
-FULMEN_EFFECT = "a45807f7b21b4c898e6646a9865c0bba"
+# The omni crystal's effect on the Stoat: the Lookout hunt (StoatOmniHuntByCrystalEffectSO, Docs/Stoat/OMNI_HUNT_PLAN.md),
+# which replaced Fulmen (Yash, 2026-12-10), which had replaced Overclock (Yash, cbd0ae2268). The Overclock asset is
+# still authored below; the container just no longer lists it. The hunt's effect and config assets are hand-authored.
+OMNI_HUNT_EFFECT = "6182f212535b496eaf4353c36efcd0fa"
 CAMERA_SETTINGS = "2fb2a0bb0eaf4bd1863fdf55490fa869"
 VESSEL_CONTAINER = "63a1b912028e471b9b7a2df570e90be8"
 SKIMMER_CONTAINER = "ffdd072d412946c6ad6adf899a6ef7a6"
@@ -1128,8 +1064,16 @@ def mb_header(fid, go, script, ident="") -> str:
 def stage6_executor_blocks() -> str:
     return (mb_header(MODE_EXECUTOR_ID, SHIP_ACTIONS_GO, MODE_EXECUTOR_SCRIPT) +
             f"  config: {{fileID: 11400000, guid: {MODE_ACTION}, type: 2}}\n" +
-            mb_header(RIPPLE_EXECUTOR_ID, SHIP_ACTIONS_GO, RIPPLE_EXECUTOR_SCRIPT) +
-            f"  config: {{fileID: 11400000, guid: {RIPPLE_CONFIG}, type: 2}}\n")
+            mb_header(RIPPLE_EXECUTOR_ID, SHIP_ACTIONS_GO, LATCH_EXECUTOR_SCRIPT) +
+            f"  config: {{fileID: 11400000, guid: {LATCH_CONFIG}, type: 2}}\n"
+            f"  relay: {{fileID: {LATCH_RELAY_ID}}}\n")
+
+
+def latch_relay_block() -> str:
+    """StoatLatchNetworkRelay on the root: carries a bite to the machine that simulates the prey."""
+    return (mb_header(LATCH_RELAY_ID, ROOT_GO, LATCH_RELAY_SCRIPT) +
+            "  ShowTopMostFoldoutHeaderGroup: 1\n"
+            f"  executor: {{fileID: {RIPPLE_EXECUTOR_ID}}}\n")
 
 
 def hud_controller_block() -> str:
@@ -1138,8 +1082,8 @@ def hud_controller_block() -> str:
             "  _iconSetSwitcher: {fileID: 0}\n"
             f"  view: {{fileID: {HUD_VIEW_ID}}}\n"
             f"  mode: {{fileID: {MODE_EXECUTOR_ID}}}\n"
-            f"  dipole: {{fileID: {DIPOLE_EXECUTOR_ID}}}\n"
             f"  sling: {{fileID: {SLING_EXECUTOR_ID}}}\n"
+            f"  latch: {{fileID: {RIPPLE_EXECUTOR_ID}}}\n"
             f"  pathfinder: {{fileID: {PATHFINDER_EXECUTOR_ID}}}\n")
 
 
@@ -1480,7 +1424,7 @@ def vessel_container_asset() -> str:
             "  vesselPrismEffects:\n" + g("243d6d82ba7f20146a70bdc112b9a278") + g("4da62d4eefe03594ba35027dd537aff0") +
             g("04f85a1f6b06b9248827bf8740168b2b") + g("6c233c580949b13419f068454c74a110") +
             g("c7ccaca885824b24b716b12148d77ce1") + g("ca2d1be3880b82941a0465a1f7e45280") +
-            "  vesselCrystalEffects:\n" + g("8de915fb00503344ca89a92a0a127b00") + g(FULMEN_EFFECT) +
+            "  vesselCrystalEffects:\n" + g("8de915fb00503344ca89a92a0a127b00") + g(OMNI_HUNT_EFFECT) +
             "  vesselMassCrystalEffects: []\n  vesselChargeCrystalEffects: []\n  vesselSpaceCrystalEffects: []\n"
             "  vesselTimeCrystalEffects: []\n  vesselSkimmerEffects: []\n  vesselLifeformCrystalEffects: []\n"
             f"  omniCrystalRetirement: {{fileID: 11400000, guid: {VESSEL_ABSORB_MORPH_GUID}, type: 2}}\n")
@@ -1592,7 +1536,10 @@ def check_stage6(files, prefab, errors):
                         (SQUIRREL_AI_POLICY, "the Squirrel's AI boost policy"), ("d2af5f5040e134141a94c2b496074a65", "the SquirrelShard pool"),
                         ("e9da6bf37f53d1f4db0421348950f8ca", "the Squirrel crystal-explosion channel"), ("f076647eb7655744997dda101929faf0", "the Squirrel animator")):
         want(sguid not in prefab, f"still references {what} ({sguid})")
-    want(stage6_executor_blocks() in prefab, "the mode / ripple executor documents are not authored as expected")
+    want(stage6_executor_blocks() in prefab, "the mode / latch executor documents are not authored as expected")
+    want(latch_relay_block() in prefab and f"  - component: {{fileID: {LATCH_RELAY_ID}}}\n" in prefab,
+         "the neck latch's network relay (StoatLatchNetworkRelay) is not on the root, wired to the latch executor")
+    want(RIPPLE_EXECUTOR_SCRIPT not in prefab, "the retired ripple executor is back on the prefab (the neck latch replaced it, 2026-12-10)")
     want(hud_controller_block() in prefab, "the HUD controller is not StoatHUDController wired to the view and its four executors")
     want(hud_instance_blocks() in prefab, "the StoatHUDVariant instance is not authored as expected")
     want(collider_blocks() in prefab, "the Stoat's own hit box (StoatBody / StoatHitbox) is not authored as expected")
@@ -1619,7 +1566,7 @@ def check_stage6(files, prefab, errors):
     want(not dangling, f"dangling local references after the surgery: {dangling[:6]}")
     reg = re.search(r"--- !u!114 &%s\n(?:.*\n)*?  _executors:\n((?:  - \{fileID: -?\d+\}\n)+)" % REGISTRY_ID, prefab)
     want(reg is not None and f"  - {{fileID: {MODE_EXECUTOR_ID}}}\n" in reg.group(1) and f"  - {{fileID: {RIPPLE_EXECUTOR_ID}}}\n" in reg.group(1),
-         "the mode / ripple executors are not in the ActionExecutorRegistry")
+         "the mode / latch executors are not in the ActionExecutorRegistry")
     for path, want_text in stage6_files().items():
         rel = os.path.relpath(path, ROOT)
         if files.get(rel) != sound_placeholders.fill_file(path, want_text):
@@ -1687,19 +1634,19 @@ def check(files: "dict[str, str]") -> "list[str]":
         if dm:
             want(dm.group(1) != net.group(1), "GlobalObjectIdHash still equals the Squirrel's - Netcode would key both on one entry")
 
-    want(bindings() in prefab, "gamepad bindings are not LT->orbit left, RT->orbit right, A->hold, nothing on B (the touch overrides the same three)")
-    want(f"  - component: {{fileID: {DIPOLE_EXECUTOR_ID}}}\n" in prefab, "StoatDipoleExecutor is not on the ShipActions object")
+    want(bindings() in prefab, "gamepad bindings are not LT->neck latch, RT->the hole, A->hold, nothing on B (the touch overrides the same three)")
+    want(RETIRED_DIPOLE_EXECUTOR_ID not in prefab and RETIRED_DIPOLE_EXECUTOR_SCRIPT not in prefab,
+         "the retired StoatDipoleExecutor is back on the prefab (deleted 2026-11-21)")
     want(f"  - component: {{fileID: {PATHFINDER_EXECUTOR_ID}}}\n" in prefab, "StoatPathfinderExecutor is not on the ShipActions object")
-    want(dipole_executor_blocks() in prefab, "the dipole / pathfinder executor documents are not authored as expected (StoatDipoleConfig)")
+    want(dipole_executor_blocks() in prefab, "the pathfinder executor's document is not authored as expected (StoatDipoleConfig)")
     tb = transformer_block(prefab)
     want(tb is not None and all(f"  {k}: {new}\n" in tb.group(0) for k, _, new in TURN_RATES),
          "the VesselTransformer's turn rates are not the dipole's (pitch 48, yaw 48, roll 52)")
     want(f"  - component: {{fileID: {SLING_EXECUTOR_ID}}}\n" in prefab, "StoatSlingExecutor is not on the ShipActions object")
     want(f"  - component: {{fileID: {STOP_EXECUTOR_ID}}}\n" in prefab, "ToggleTranslationModeActionExecutor is not on the ShipActions object")
     reg = re.search(r"--- !u!114 &%s\n(?:.*\n)*?  _executors:\n((?:  - \{fileID: -?\d+\}\n)+)" % REGISTRY_ID, prefab)
-    want(reg is not None and f"  - {{fileID: {DIPOLE_EXECUTOR_ID}}}\n" in reg.group(1)
-         and f"  - {{fileID: {PATHFINDER_EXECUTOR_ID}}}\n" in reg.group(1),
-         "the dipole / pathfinder executors are not in the ActionExecutorRegistry")
+    want(reg is not None and f"  - {{fileID: {PATHFINDER_EXECUTOR_ID}}}\n" in reg.group(1),
+         "the pathfinder executor is not in the ActionExecutorRegistry")
     want(reg is not None and f"  - {{fileID: {SLING_EXECUTOR_ID}}}\n" in reg.group(1)
          and f"  - {{fileID: {STOP_EXECUTOR_ID}}}\n" in reg.group(1), "registry _executors lacks the two Stoat executors")
     try:
@@ -1744,17 +1691,28 @@ def check(files: "dict[str, str]") -> "list[str]":
     else:
         if f"  vesselClass: {STOAT_CLASS_ID}\n" not in mp:
             errors.append(f"{rel_map}: vesselClass is not {STOAT_CLASS_ID}")
-        if "    AbilityLabel: Catch Orbit\n    AbilityDescription" not in mp or "    Input: 2\n" not in mp:
-            errors.append(f"{rel_map}: Space must be the Catch Orbit on the triggers (Input 2)")
+        if "    AbilityLabel: Catch Orbit\n    AbilityDescription" not in mp or "    Input: 1\n" not in mp:
+            errors.append(f"{rel_map}: Space must be the slingshot (the swing; label Catch Orbit) on RT (Input 1)")
         if "    AbilityLabel: Timed Slingshot\n" not in mp:
             errors.append(f"{rel_map}: Time must be the Timed Slingshot")
-        if "    AbilityLabel: Ripple\n" not in mp or "    UpgradeLabel: Siphon\n" not in mp:
-            errors.append(f"{rel_map}: Charge must be the Ripple (level 5 Siphon)")
-        if "    AbilityLabel: Heavy Launch\n" not in mp:
-            errors.append(f"{rel_map}: Mass must be the Heavy Launch (passive since 2026-11-02)")
-        for label in ("Accretion", "Foresight", "Armoured Wake"):
+        if "    AbilityLabel: Neck Bite\n" not in mp or "    UpgradeLabel: Big Game\n" not in mp:
+            errors.append(f"{rel_map}: Charge must be the Neck Bite, the neck latch (level 5 Big Game; label Garrett rw-stoat-xjdn21, behaviour Yash 2026-12-10)")
+        if "    AbilityLabel: Heavy Hole\n" not in mp:
+            errors.append(f"{rel_map}: Mass must be the Heavy Hole (the swing hole's weight, 2026-12-04)")
+        if "    UpgradeLabel: Foresight\n" in mp:
+            errors.append(f"{rel_map}: Time 5 is still Foresight (deleted with the old pathfinder, 2026-11-21)")
+        for label in ("Accretion", "Neutron Star", "Chain"):
             if f"    UpgradeLabel: {label}\n" not in mp:
                 errors.append(f"{rel_map}: the level-5 '{label}' is not declared")
+    # Mass: the hole eats, the stone stays, and Mass 5 super-shields it (Docs/Stoat/MASS_PLAN.md, MASS_L5_PLAN.md).
+    sling_cfg = files.get(os.path.relpath(os.path.join(ACTIONS, "StoatSlingConfig.asset"), ROOT), "")
+    for row in ("prismsPerFeedLevel: 10", "feedElement: 2", "feedOwnDomain: 0", "stoneEnabled: 1", "stoneMinSwallowed: 3",
+                "stoneScaleAtZero: 1.5", "stoneScalePerPetal: 0.305", "stoneScaleMin: 1", "stoneScaleMax: 5.6", "stoneLifetime: 0",
+                "massUpgradeSuperStone: 1"):
+        if sling_cfg and f"  {row}\n" not in sling_cfg:
+            errors.append(f"StoatSlingConfig.asset: the Mass row '{row}' is missing or changed (Yash, 2026-12-10)")
+    if "massUpgradeShieldsLaunchTrail" in sling_cfg:
+        errors.append("StoatSlingConfig.asset: the retired Armoured Wake row (massUpgradeShieldsLaunchTrail) is back")
     seeded = seeded_assets()
     for path, want_text in dipole_files().items():
         rel = os.path.relpath(path, ROOT)
@@ -1831,7 +1789,7 @@ def self_test() -> int:
     fires("wrong vesselType", lambda f: f.__setitem__(rel, f[rel].replace(f"  vesselType: {STOAT_CLASS_ID}\n", "  vesselType: 6\n")))
     fires("donor hash kept", lambda f: f.__setitem__(rel, re.sub(r"  GlobalObjectIdHash: \d+\n", "  GlobalObjectIdHash: 2256742461\n", f[rel], count=1)))
     fires("executor dropped from registry", lambda f: f.__setitem__(rel, f[rel].replace(f"  - {{fileID: {SLING_EXECUTOR_ID}}}\n", "", 1)))
-    fires("left trigger unbound", lambda f: f.__setitem__(rel, f[rel].replace(f"    - {{fileID: 11400000, guid: {SLING_LEFT}, type: 2}}\n", "", 1)))
+    fires("hole trigger unbound", lambda f: f.__setitem__(rel, f[rel].replace(f"    - {{fileID: 11400000, guid: {SLING_RIGHT}, type: 2}}\n", "", 1)))
     fires("pathfinder dropped from registry", lambda f: f.__setitem__(rel, f[rel].replace(f"  - {{fileID: {PATHFINDER_EXECUTOR_ID}}}\n", "", 1)))
     fires("hull scale reverted", lambda f: f.__setitem__(rel, f[rel].replace(root_scale_line(), "  m_LocalScale: {x: 1, y: 1, z: 1}\n", 1)))
     fires("turn rates reverted", lambda f: f.__setitem__(rel, f[rel].replace("  PitchScaler: 48\n", "  PitchScaler: 120\n", 1)))
@@ -1840,12 +1798,12 @@ def self_test() -> int:
     fires("dipole config deleted", lambda f: f.pop(cfg, None))
     fires("container entry missing", lambda f: f.__setitem__(os.path.relpath(CONTAINER, ROOT), f[os.path.relpath(CONTAINER, ROOT)].replace(container_entry(), "")))
     fires("network entry missing", lambda f: f.__setitem__(os.path.relpath(NETWORK_PREFABS, ROOT), f[os.path.relpath(NETWORK_PREFABS, ROOT)].replace(network_entry(), "")))
-    fires("map lost the dipole's input", lambda f: f.__setitem__(os.path.relpath(MAP, ROOT), f[os.path.relpath(MAP, ROOT)].replace("    Input: 2\n", "    Input: 0\n")))
+    fires("map lost the dipole's input", lambda f: f.__setitem__(os.path.relpath(MAP, ROOT), f[os.path.relpath(MAP, ROOT)].replace("    Input: 1\n", "    Input: 0\n")))
     fires("camera back on the Squirrel's", lambda f: f.__setitem__(rel, f[rel].replace(camera_reference(CAMERA_GUID), camera_reference(SQUIRREL_CAMERA_GUID))))
     cam = os.path.relpath(CAMERA_ASSET, ROOT)
     fires("chase camera's script swapped", lambda f: f.__setitem__(cam, f.get(cam, "").replace(CAMERA_SCRIPT, "0" * 32)))
     # a tuned number is NOT a finding: the Vessel Studio window owns it
-    tuned = dict(files); tuned[cfg] = tuned[cfg].replace("  aheadDistance: 250\n", "  aheadDistance: 200\n")
+    tuned = dict(files); tuned[cfg] = tuned[cfg].replace("  boostRise: 20\n", "  boostRise: 18\n")
     ok_tuned = not check(tuned)
     print(f"  a number tuned in the Vessel Studio window passes: {'yes' if ok_tuned else 'NO'}")
     ok &= ok_tuned
@@ -1861,10 +1819,17 @@ def self_test() -> int:
           f[os.path.relpath(CLASS_LISTS[0], ROOT)].replace(class_list_entry(), "")))
     fires("Squirrel model back", lambda f: f.__setitem__(rel, f[rel] + "--- !u!1001 &8410834229753696920\nPrefabInstance:\n"))
     fires("Squirrel camera back", lambda f: f.__setitem__(rel, f[rel].replace(CAMERA_SETTINGS, SQUIRREL_CAMERA, 1)))
-    fires("the dipole bound again", lambda f: f.__setitem__(rel, f[rel].replace(f"    - {{fileID: 11400000, guid: {SLING_LEFT}, type: 2}}\n",
+    fires("the dipole bound again", lambda f: f.__setitem__(rel, f[rel].replace(f"    - {{fileID: 11400000, guid: {SLING_RIGHT}, type: 2}}\n",
                                                                                    f"    - {{fileID: 11400000, guid: {DIPOLE_LEFT}, type: 2}}\n"
-                                                                                   f"    - {{fileID: 11400000, guid: {SLING_LEFT}, type: 2}}\n", 1)))
-    fires("ripple executor dropped from registry", lambda f: f.__setitem__(rel, f[rel].replace(f"  - {{fileID: {RIPPLE_EXECUTOR_ID}}}\n", "", 1)))
+                                                                                   f"    - {{fileID: 11400000, guid: {SLING_RIGHT}, type: 2}}\n", 1)))
+    fires("the retired dipole executor back", lambda f: f.__setitem__(rel, f[rel] + f"--- !u!114 &{RETIRED_DIPOLE_EXECUTOR_ID}\n"))
+    sling_rel = os.path.relpath(os.path.join(ACTIONS, "StoatSlingConfig.asset"), ROOT)
+    fires("Mass 5 super stone switched off", lambda f: f.__setitem__(sling_rel, f[sling_rel].replace(
+        "  massUpgradeSuperStone: 1\n", "  massUpgradeSuperStone: 0\n", 1)))
+    fires("the stone's size row lost", lambda f: f.__setitem__(sling_rel, f[sling_rel].replace("  stoneScalePerPetal: 0.305\n", "", 1)))
+    fires("Time 5 Foresight back", lambda f: f.__setitem__(os.path.relpath(MAP, ROOT), f[os.path.relpath(MAP, ROOT)].replace(
+        "    UpgradeLabel: Chain\n", "    UpgradeLabel: Foresight\n", 1)))
+    fires("latch executor dropped from registry", lambda f: f.__setitem__(rel, f[rel].replace(f"  - {{fileID: {RIPPLE_EXECUTOR_ID}}}\n", "", 1)))
     fires("a dangling reference", lambda f: f.__setitem__(rel, f[rel].replace(f"  view: {{fileID: {HUD_VIEW_ID}}}\n", "  view: {fileID: 1234567}\n", 1)))
     hud_rel = os.path.relpath(HUD_VARIANT_PATH, ROOT)
     fires("HUD row lost its Time gauge", lambda f: f.__setitem__(hud_rel, f.get(hud_rel, "").replace("  timeGauge: {fileID: 7700000000000001233}\n", "  timeGauge: {fileID: 0}\n")))

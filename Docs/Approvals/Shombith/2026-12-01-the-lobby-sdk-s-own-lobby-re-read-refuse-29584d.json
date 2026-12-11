@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-01-the-lobby-sdk-s-own-lobby-re-read-refuse-29584d",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-01T15:28:01+00:00",
+  "area": "UGS request handling (the Lobby SDK log filter and UgsRequestPolicy)",
+  "summary": "The Lobby SDK's own lobby re-read refused with HTTP 429 (LobbyChannel.ProcessEvent) is now counted as a rate limit and shown as one warning line in the editor and development builds; it was an uncounted exception that opened the red error console. No UGS request of ours changed, and nothing was posted to the backend.",
+  "why": "On 2026-12-01 one such 429 in a four-player harness run covered half of a development build's screen in red (B31 in Docs/PartySystem/BUGS.md). Both reads in that second were the SDK's own; the lobby was already up to date.",
+  "branch": "claude/lobby-red-errors-f3c760",
+  "commit": "442f7e7e5",
+  "paths": [
+    "Assets/_Scripts/Tests/Editor/UgsRequestPolicyTests.cs",
+    "Assets/_Scripts/Utility/BenignLobbyLogFilter.cs",
+    "Assets/_Scripts/Utility/UgsRequestPolicy.cs"
+  ]
+}

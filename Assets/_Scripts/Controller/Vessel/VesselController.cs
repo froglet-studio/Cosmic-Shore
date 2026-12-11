@@ -41,6 +41,19 @@ namespace CosmicShore.Gameplay
         readonly NetworkVariable<bool> n_IsTranslationRestricted =
             new(writePerm: NetworkVariableWritePermission.Owner);
         
+        /// <summary>
+        /// The speed the OWNER of this hull is flying at: its live speed on the owner and offline, the last
+        /// replicated one on every other machine. A remote copy's <c>VesselStatus.Speed</c> is not that number:
+        /// this machine's own transformer also simulates the copy and writes over it every frame. A rule that
+        /// decides an outcome between two hulls reads this (<see cref="OwnerSpeedOf"/>).
+        /// </summary>
+        public float OwnerSpeed => IsNetworkClient ? n_Speed.Value : VesselStatus.Speed;
+
+        /// <summary><see cref="OwnerSpeed"/> of <paramref name="status"/>'s hull, or its local speed when the hull
+        /// is not a <see cref="VesselController"/> (nothing to replicate it).</summary>
+        public static float OwnerSpeedOf(IVesselStatus status) =>
+            status.Vessel is VesselController hull && hull ? hull.OwnerSpeed : status.Speed;
+
         public ulong PlayerNetId { get; private set; }
         public ulong VesselNetId => NetworkObjectId;
         public ulong OwnerClientNetId => OwnerClientId;
@@ -510,11 +523,13 @@ namespace CosmicShore.Gameplay
         void AddSlowedShipTransformToGameData_Local() =>
             gameData?.SlowedShipTransforms.Add(transform);
 
-        // RequireOwnership is left ON: this is the "I am moving MY OWN vessel" route, and the
-        // server already has its own direct branch for moving anybody's.
-        [ServerRpc]
+        // Owner-only: this is the "I am moving MY OWN vessel" route, and the server already has its
+        // own direct branch for moving anybody's. The check is OwnerOnlyRpc's, not Netcode's, so a
+        // call that lands after the host took the ship back at a scene exit drops without an error (B59).
+        [ServerRpc(RequireOwnership = false)]
         void SetPose_ServerRpc(Pose pose, ServerRpcParams rpc = default)
         {
+            if (!OwnerOnlyRpc.Accept(this, rpc)) return;
             // Everyone but the sender, which applied the pose before it asked (see SetPose).
             ulong sender = rpc.Receive.SenderClientId;
             var ids = NetworkManager.ConnectedClientsIds;

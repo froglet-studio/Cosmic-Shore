@@ -7,7 +7,7 @@ using UnityEngine;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// The one AI hook the Meerkat's arcade games (Sentry, Warren, Cave-in; MEERKAT_GAMES.md) share: it tells each AI
+    /// The one AI hook the Meerkat's arcade games (Sentry, Warren, Cave-in, Undermine; MEERKAT_GAMES.md) share: it tells each AI
     /// Meerkat WHERE to go, and nothing else. Server-only.
     ///
     /// <para><b>Steering only - the Meerkat's kit is untouched</b> (the LOCKED vessel rule). The hull's own autopilot
@@ -174,6 +174,115 @@ namespace CosmicShore.Gameplay
                 best = c.transform.position;
             }
             return best;
+        }
+
+        /// <summary>
+        /// A fresh point in open space round <paramref name="centre"/>, between <paramref name="inner"/> and
+        /// <paramref name="outer"/> u out, in a random direction from the seat's own stream: where a builder lays trail
+        /// and exit portals that nobody has raided yet.
+        /// </summary>
+        public static Vector3 OpenSpacePoint(Seat seat, Vector3 centre, float inner, float outer, Vector3 fallbackDir)
+        {
+            var dir = new Vector3((float)(seat.Rng.NextDouble() * 2 - 1), (float)(seat.Rng.NextDouble() * 2 - 1),
+                                  (float)(seat.Rng.NextDouble() * 2 - 1));
+            if (dir.sqrMagnitude < 1e-6f) dir = fallbackDir.sqrMagnitude > 1e-6f ? fallbackDir : Vector3.forward;
+            outer = Mathf.Max(inner + 1f, outer);
+            return centre + dir.normalized * Mathf.Lerp(inner, outer, (float)seat.Rng.NextDouble());
+        }
+
+        /// <summary>One breakable plate's face in world space: its centre, its axis, two in-plane axes and its radius.</summary>
+        public readonly struct Plate
+        {
+            public readonly Vector3 Centre, Axis, U, W;
+            public readonly float Radius;
+
+            public Plate(Vector3 centre, Vector3 axis, Vector3 u, Vector3 w, float radius)
+            {
+                Centre = centre;
+                Axis = axis;
+                U = u;
+                W = w;
+                Radius = radius;
+            }
+        }
+
+        /// <summary>
+        /// Every breakable plate of a Shatterplane environment in world space, a stack's plates one by one, into
+        /// <paramref name="into"/> (cleared first). The super-shielded screens are skipped: they never break and a
+        /// soliton never moves them. With no environment (a bare cell) the list stays empty.
+        /// </summary>
+        public static void CollectPlates(SpawnableShatterplane env, List<Plate> into)
+        {
+            into.Clear();
+            if (!env) return;
+            var structures = new List<ShatterplanePlates.Structure>();
+            env.CollectStructures(structures);
+            float front = env.FrontOffset;
+            int plates = env.PlatesPerStack;
+            float radius = env.PlateWorldRadius;
+            var tf = env.transform;
+            for (int i = 0; i < structures.Count; i++)
+            {
+                var st = structures[i];
+                if (st.Screen) continue;
+                var axis = tf.TransformDirection(st.N).normalized;
+                var u = tf.TransformDirection(st.U).normalized;
+                var w = tf.TransformDirection(st.W).normalized;
+                for (int p = 0; p < plates; p++)
+                    into.Add(new Plate(tf.TransformPoint(st.Centre + st.N * (front - p * env.ShelfGap)), axis, u, w,
+                                       radius));
+            }
+        }
+
+        /// <summary>The nearest plate to <paramref name="from"/> other than <paramref name="skip"/>, or -1 for none.</summary>
+        public static int NearestPlate(IReadOnlyList<Plate> plates, int skip, Vector3 from)
+        {
+            int best = -1;
+            float bestSqr = float.MaxValue;
+            for (int i = 0; i < plates.Count; i++)
+            {
+                if (i == skip && plates.Count > 1) continue;
+                float d = (plates[i].Centre - from).sqrMagnitude;
+                if (d >= bestSqr) continue;
+                bestSqr = d;
+                best = i;
+            }
+            return best;
+        }
+
+        /// <summary>
+        /// The plate within <paramref name="range"/> of <paramref name="from"/> that lies most nearly on the way to
+        /// <paramref name="target"/> and nearer than it (within 60 degrees), or -1. A soliton formed on this side of it
+        /// swallows its prisms and fires them out of the far side toward <paramref name="target"/>.
+        /// </summary>
+        public static int PlateToward(IReadOnlyList<Plate> plates, Vector3 from, Vector3 target, float range)
+        {
+            var way = target - from;
+            float reach = way.magnitude;
+            if (reach < 1e-3f) return -1;
+            way /= reach;
+            int best = -1;
+            float bestCos = 0.5f;
+            for (int i = 0; i < plates.Count; i++)
+            {
+                var to = plates[i].Centre - from;
+                float d = to.magnitude;
+                if (d < 1e-3f || d > range || d >= reach) continue;
+                float cos = Vector3.Dot(to / d, way);
+                if (cos <= bestCos) continue;
+                bestCos = cos;
+                best = i;
+            }
+            return best;
+        }
+
+        /// <summary>A point on <paramref name="plate"/>'s face, up to <paramref name="spread"/> of its radius from the
+        /// centre, from the seat's own stream: a soliton formed against it swallows it.</summary>
+        public static Vector3 PointOnFace(Seat seat, in Plate plate, float spread)
+        {
+            float r = plate.Radius * spread * Mathf.Sqrt((float)seat.Rng.NextDouble());
+            float a = (float)(seat.Rng.NextDouble() * Mathf.PI * 2.0);
+            return plate.Centre + (plate.U * Mathf.Cos(a) + plate.W * Mathf.Sin(a)) * r;
         }
 
         /// <summary>A point off <paramref name="at"/> by up to <paramref name="error"/> u in a random direction.</summary>

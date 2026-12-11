@@ -142,17 +142,28 @@ namespace CosmicShore.Utility
         /// backstop then forces Frenzy - with its own hysteresis on the count exit -
         /// when sheer prism count is a perf hazard even at low volume.
         /// </summary>
-        public static CellPhase Compute(float volume, int count, CellPhase current, in CellPhaseThresholds thresholds)
+        public static CellPhase Compute(float volume, int count, CellPhase current, in CellPhaseThresholds thresholds) =>
+            Compute(volume, volume, count, current, in thresholds);
+
+        /// <summary>
+        /// The same ladder with a separate measure for the Frenzy rung: <paramref name="volume"/> (the whole cell)
+        /// decides Restless, <paramref name="frenzyVolume"/> decides Frenzy - entering at FrenzyEnterVolume and leaving
+        /// below FrenzyExitVolume, so the buffer is the same one. A mode under <c>CellFrenzyMeasure.LargestDomain</c>
+        /// passes its largest single domain's volume (<c>Cell.LargestDomainVolume</c>); passing the whole cell's
+        /// volume twice is the platform rule exactly.
+        /// </summary>
+        public static CellPhase Compute(float volume, float frenzyVolume, int count, CellPhase current,
+            in CellPhaseThresholds thresholds)
         {
             int idx = IndexOf(current);
             if (idx < 0) idx = 0;
 
             while (idx + 1 < Order.Length &&
-                   volume >= thresholds.GetEnterVolume(Order[idx + 1]))
+                   MeasureFor(Order[idx + 1], volume, frenzyVolume) >= thresholds.GetEnterVolume(Order[idx + 1]))
                 idx++;
 
             while (idx > 0 &&
-                   volume < thresholds.GetExitVolume(Order[idx]))
+                   MeasureFor(Order[idx], volume, frenzyVolume) < thresholds.GetExitVolume(Order[idx]))
                 idx--;
 
             var phase = Order[idx];
@@ -167,6 +178,9 @@ namespace CosmicShore.Utility
 
             return phase;
         }
+
+        static float MeasureFor(CellPhase rung, float volume, float frenzyVolume) =>
+            rung == CellPhase.Frenzy ? frenzyVolume : volume;
 
         static int IndexOf(CellPhase phase)
         {

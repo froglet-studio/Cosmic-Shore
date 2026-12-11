@@ -26,6 +26,11 @@ namespace CosmicShore.Gameplay
     /// applies to all environment mass. So a pass over the forest erodes the other colours' plants
     /// and fortifies your own, which is the whole map read in one flight.</para>
     ///
+    /// <para><b>The flues are the mode's own</b> (<see cref="SiroccoArena"/>, SiroccoController.Arena.cs): dust
+    /// tubes laid in the forest's clearing, where the wall is under the dust whichever way the hull is rolled and
+    /// the shells behind the first are what Space reaches. An AI flies them first and the forest when they are
+    /// spent.</para>
+    ///
     /// <para><b>The AI flies EROSION RUNS</b>: Dust mode for the whole turn
     /// (<see cref="ButterflyAutopilotModeDriver"/> - a Butterfly spawns in Mass mode and an
     /// autopilot presses nothing) and steering to a point ABOVE the densest hostile mass
@@ -37,7 +42,7 @@ namespace CosmicShore.Gameplay
     /// server winner detection, snapshot SyncFinalScores_ClientRpc). BUTTERFLY-ONLY is enforced by
     /// the arcade card's Vessels list.
     /// </summary>
-    public class SiroccoController : MultiplayerDomainGamesController
+    public partial class SiroccoController : MultiplayerDomainGamesController
     {
         [Header("Config")]
         [Tooltip("Drag SiroccoSettings.asset - lead feedback and AI. The prism target lives in " +
@@ -78,6 +83,7 @@ namespace CosmicShore.Gameplay
         {
             StopProgressSampler();
             DisarmEroders();
+            ClearArena();
             base.OnNetworkDespawn();
         }
 
@@ -97,6 +103,10 @@ namespace CosmicShore.Gameplay
 
         protected override void OnCountdownTimerEnded()
         {
+            // Peer-local BEFORE the server gate (Tapestry's shape): the flues are local and a pure function of
+            // the rung, so every machine lays them.
+            LayArena();
+
             if (!IsServer) return;
 
             ZeroCounters();
@@ -168,6 +178,7 @@ namespace CosmicShore.Gameplay
             Vector3 centre = arenaCell ? arenaCell.transform.position : Vector3.zero;
             _modes.RetrySeconds = settings ? settings.aiModeRetrySeconds : 1f;
 
+            int index = 0;
             foreach (var p in gameData.Players)
             {
                 if (p == null || !p.IsInitializedAsAI) continue;
@@ -175,6 +186,7 @@ namespace CosmicShore.Gameplay
                 if (pilot == null) continue;
 
                 var captured = p;
+                int seat = index++;
                 float nextTarget = 0f;
                 Vector3 run = centre;
 
@@ -185,6 +197,11 @@ namespace CosmicShore.Gameplay
 
                     // The only destructive verb this hull has - hold it on for the whole turn.
                     if (!_finalResultsSent) _modes.Drive(captured, wantDust: true);
+
+                    // A flue first: down its bore the dust is on the wall for the whole run. The forest when
+                    // no flue has enough left for this team.
+                    if (!_finalResultsSent && TryFlueTarget(captured, seat, selfTf.position, selfTf.forward, out var flue))
+                        return flue;
 
                     if (Time.time >= nextTarget && arenaCell)
                     {
@@ -235,6 +252,7 @@ namespace CosmicShore.Gameplay
 
             _finalResultsSent = true;
             StopProgressSampler();
+            LogMatchSummary(winningDomain, finishTime);
             DisarmEroders();
             SyncFinalScoresSnapshot(winnerRep.Name, winningDomain);
         }
@@ -311,6 +329,7 @@ namespace CosmicShore.Gameplay
 
             StopProgressSampler();
             DisarmEroders();
+            ClearArena();
 
             foreach (var s in gameData.RoundStatsList)
             {

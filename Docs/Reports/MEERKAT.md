@@ -18,6 +18,12 @@ is on `bleeding-edge` until Yash has played it in the editor.
 - **2026-11-20, the wormhole revisited (Yash):** it looks and rides like a real wormhole, and nothing inside a tube
   touches anything outside it, on every machine (sections 1, 3 and 4). Compiled and tested in the open editor; the look
   was captured there on a test tunnel, not yet flown by a person.
+- **2026-12-03, after Yash flew it:** the opaque inside and the glowing rings are replaced (section 1,
+  `WORMHOLE_SHADERS.md` §19). Compiled with Unity's Roslyn and `fxc`; the new EditMode tests, the look in the real
+  renderer and the cost have NOT been run in the editor (`Docs/UNITY_VERIFICATION_CHECKLIST.md`).
+- **2026-12-03, one Mass-Space game (Yash):** Undermine (`GameModes` 129) merges Warren and Cave-in into one timed team
+  race on the volume books: build with the trail and exit portals, raid by tunnelling. Branch
+  `claude/meerkat-undermine-7c41`, not merged, not played in Unity (`Controller/Arcade/UNDERMINE.md`).
 - **None of it has been played by a person in the Unity editor yet.** That is the next step (section 5).
 
 ## 1. In one minute
@@ -36,9 +42,13 @@ is on `bleeding-edge` until Yash has played it in the editor.
 - **It looks like a real wormhole** (2026-11-20, `Docs/Shaders/WORMHOLE_SHADERS.md` §17, on top of §16's bent space and
   Einstein ring):
   - a mouth shows the place round its other mouth, so it reads as a way through;
-  - its ring flares while it forms;
-  - riding, the world outside smears into streaks running to a clear disk round the way ahead, which grows until it
-    swallows the view; leaving throws one ripple.
+  - no ring of light at a mouth (removed 2026-12-03, §19): the bending itself shows where a tunnel is;
+  - riding, you look out through the tube's clear glass, like an aquarium tunnel (2026-12-03, §20): the world shifted a
+    little where you look along the wall, slow jelly ripples, a faint tint; your hull as it is. The camera stays in the
+    tube. Leaving throws one ripple.
+- **A tunnel closes 10 seconds after its maker comes out** (`staySeconds`; already so before 2026-12-03). One nobody
+  finished riding closes after 20 seconds (`unriddenSeconds`, new). A tunnel a sentinel holds stands as long as the
+  sentinel does (Garrett's kit).
 - **Inside a tube is another dimension** (widened 2026-11-20, `R_VesselActions/MEERKAT.md` §11). No prism, crystal,
   blast, round, mine, skimmer, zap or creature outside reaches a rider, and a rider reaches none of them. What a tunnel
   carries is sealed until it is fired out. It holds on every player's machine. You are solid again when you come out.
@@ -59,8 +69,8 @@ is on `bleeding-edge` until Yash has played it in the editor.
 - **In Unity** (pull `Ys-bleeding-edge`, open the project, wait for the compile):
   1. Toybox (Lava Lamp), Vessel Changer: the Meerkat. RT a short, fat wormhole. Inside, you drop onto the wall and slide.
      Hold RT for a small push. Fly out of the far mouth a little faster than you went in.
-  2. Look at a wormhole from outside: inside the ring round its mouth you see the place at its other end. Inside, the
-     world smears into streaks round a clear way ahead that grows as you near the way out.
+  2. Look at a wormhole from outside: inside the ring round its mouth you see the place at its other end. Inside, you
+     see only the tube's wall and your hull, with a light at the way out that opens onto the world.
   3. Form a wormhole next to prisms: they are pulled in, stretched through and fired out. None catches you inside, and
      you lose no petal in the tube. Form one through a wall of prisms: you pass through and the wall stands.
   4. Fly into an omni crystal: a Soliton Network opens round you. Watch an AI Meerkat take one: its network opens too.
@@ -97,6 +107,8 @@ The design is in `Docs/Studios/MEERKAT.md` (its "Where it stands now", then the 
 | 2026-11-03 | A phone profile (ThumbLifts, prototype) | MEERKAT.md §5, `author_touch_profiles.py` |
 | 2026-11-20 | A real wormhole: the far view, the throat, the forming flare, the exit ripple; the ridden tube is no longer marched | `WORMHOLE_SHADERS.md` §17, `SolitonTunnelLensPass.Throat` |
 | 2026-11-20 | Nothing inside a tube touches anything outside it, on every machine; carried prisms and crystals are sealed | MEERKAT.md §11, `SolitonIsolation`, `MeerkatSolitonExecutor.InsideTube` |
+| 2026-11-22 | Riding shows only the tube's inner wall, never the outer world | `WORMHOLE_SHADERS.md` §18, `SolitonTunnelLensPass.Throat`, `MWInside` |
+| 2026-12-03 | Riding through clear jelly glass (§20, after the wound universe of §19 was too distorted); no rings of light at the mouths; the camera stays inside; an unridden tunnel closes | `WORMHOLE_SHADERS.md` §19 |
 
 **Shared code touched (the trail):**
 - `OmniCrystalImpactor.CollectedByVessel`: an additive event in Garrett's area.
@@ -159,9 +171,9 @@ The design is in `Docs/Studios/MEERKAT.md` (its "Where it stands now", then the 
 
 1. **Play it in the editor** (section 2). Nothing of the Meerkat has been played there by a person yet. When it passes,
    merge `Ys-bleeding-edge` to `bleeding-edge`.
-   - For the 2026-11-20 look, judge what a still cannot show: whether the streaks and the growing way ahead feel like
-     travelling, whether the ripple on leaving is welcome or a jolt, and whether a mouth's far view reads as "the other
-     end" when the other end is off screen (it then shows the mirrored edge of the frame).
+   - For the look, judge what a still cannot show: whether the wall's rings rushing past feel like travelling (the
+     2026-11-22 ride), whether the ripple on leaving is welcome or a jolt, and whether a mouth's far view reads as "the
+     other end" when the other end is off screen (it then shows the mirrored edge of the frame).
    - For the isolation, the checklist's hand test: ride through a rival's fire and a wall of prisms, with a second
      player watching.
 2. **Done (round 27, 2026-11-03): the artifact and the game agree again.** The slip-and-slide, the plain-wormhole look

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 148 - notes: what was asked, how an entry is found and filtered, what stays local</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#191919}
+*{box-sizing:border-box}
+.num{font-variant-numeric:tabular-nums}
+.ed{position:absolute;inset:0;background:#191919;font-family:Inter,sans-serif;color:#C4C4C4;font-size:13px}
+.tb{position:absolute;left:0;right:0;top:0;height:34px;background:#191919;border-bottom:1px solid #0F0F0F;display:flex;align-items:center;padding:0 12px;gap:14px;color:#9A9A9A;font-size:12px}
+.pnl{position:absolute;background:#383838;border:1px solid #0F0F0F}
+.pnl .ph{height:24px;background:#282828;display:flex;align-items:flex-end;padding-left:4px}
+.pnl .pt{height:22px;padding:0 12px;display:flex;align-items:center;background:#3C3C3C;color:#D2D2D2;font-size:12px;border-top:2px solid #3A79BB}
+.pnl .pt.off{background:#282828;color:#8A8A8A;border-top-color:transparent}
+.hrow{height:20px;display:flex;align-items:center;padding-left:18px;font-size:12px;color:#BDBDBD}
+.scene{background-color:#2B2B2B;background-image:linear-gradient(#333 1px,transparent 1px),linear-gradient(90deg,#333 1px,transparent 1px);background-size:40px 40px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.42)}
+.win{position:absolute;background:#30333A;border:1px solid #0F0F0F;box-shadow:0 18px 60px rgba(0,0,0,.6);overflow:hidden}
+.wtab{height:28px;background:#232427;display:flex;align-items:flex-end;padding-left:6px;border-bottom:1px solid #0F0F0F}
+.wtab .pt{height:25px;padding:0 14px;display:flex;align-items:center;gap:8px;background:#30333A;color:#EDF0F5;font-size:12px;font-weight:500;border-top:2px solid #3D99F2}
+.ban{position:relative;height:60px;background:#3D4047;display:flex;align-items:center;padding:0 18px 0 22px;gap:14px;border-bottom:1px solid #26282D}
+.ban::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:#3D99F2}
+.ban .t{font-size:17px;font-weight:700;color:#EDF0F5}
+.ban .s{font-size:12px;color:#8C9198;margin-top:2px}
+.bar{height:40px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #26282D;background:#2B2E34}
+.seg{display:flex;border:1px solid #1E2024;border-radius:3px;overflow:hidden}
+.seg button{appearance:none;border:0;background:#3A3D44;color:#C2C7D1;font:500 12px Inter,sans-serif;height:24px;padding:0 12px;cursor:pointer}
+.seg button.on{background:#3D99F2;color:#fff}
+.eb{appearance:none;border:1px solid #1E2024;border-radius:3px;background:#3A3D44;color:#D6DAE2;font:500 12px Inter,sans-serif;height:24px;padding:0 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.eb:hover{background:#454951}
+.eb.ok{background:rgba(41,199,143,.16);border-color:rgba(41,199,143,.55);color:#7FE3BF}
+.eb.ghost{background:transparent;border-color:transparent;color:#8C9198}
+.eb.ghost:hover{color:#EDF0F5;background:#3A3D44}
+.eb:focus-visible,.seg button:focus-visible,.rowb:focus-visible{outline:2px solid #3D99F2;outline-offset:1px}
+.search{height:24px;width:220px;background:#232427;border:1px solid #1E2024;border-radius:3px;display:flex;align-items:center;gap:6px;padding:0 8px;color:#6E737C;font-size:12px}
+.pill{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:9px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.k-feat{background:rgba(61,153,242,.18);color:#7DBBF7}
+.k-tune{background:rgba(250,191,46,.16);color:#F5CC66}
+.k-fix{background:rgba(140,145,152,.2);color:#AEB3BB}
+.k-tool{background:rgba(140,145,152,.12);color:#7E838B}
+.av{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#191919;flex:none}
+.a-Shombith{background:#9E6BF0}.a-Caleb{background:#29C7D1}.a-Yash{background:#FA8250}.a-Garrett{background:#9ED43D}
+.new{width:7px;height:7px;border-radius:50%;background:#3D99F2;flex:none}
+.muted{color:#8C9198}
+.hd{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8C9198}
+.scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#4A4E57 transparent}
+.where{display:inline-flex;align-items:center;gap:6px;color:#C2C7D1;font-size:12px}
+.rowb{appearance:none;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0;width:100%}
+.foot{position:absolute;left:0;right:0;bottom:0;height:30px;border-top:1px solid #26282D;background:#2B2E34;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:12px;color:#8C9198}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+</style>
+</helmet>
+<div style="width: 1920px; height: 900px; position: relative; overflow: hidden; background: #191919; color: #C4C4C4; font-family: Inter, sans-serif">
+<div style="position:absolute;inset:0;background:#202124"></div><div style="position:absolute;left:60px;top:50px"><div class="lab" style="color:#8C9198">Rev 148 - notes</div><div style="font-size:30px;font-weight:700;color:#EDF0F5;margin-top:6px">Tester What's New: what was asked, the reading, and what it needs</div></div><div style="position:absolute;left:60px;top:150px;width:860px;font-size:16px;line-height:1.55;color:#C2C7D1"><div class="hd" style="color:#EDF0F5;font-size:13px;margin:0px 0 10px">Asked (Shombith, 2026-11-28)</div><p style="margin:0 0 10px">"I want to create a new tester whats new updated or added kind of a tool ... it should be unity editor tool only. When anyone comes the tool should prompt whats new has been added to bleeding edge."</p><p style="margin:0 0 10px">"The tester can mark unmark or remove a report as well. There is no version but time and pushed by whom and what this changes where this changes. Mainly should focus on essentials rather than small bug fixes."</p><div class="hd" style="color:#EDF0F5;font-size:13px;margin:26px 0 10px">The reading drawn here</div><p style="margin:0 0 10px">An editor window (FrogletTools &gt; Testing &gt; What's New, drawn through FrogletEditorPalette), never in a build. One entry is one merge into bleeding-edge, newest first, with its time, who pushed it, what it changes and where.</p><p style="margin:0 0 10px">Mark means the tester has tried it (the new dot goes). Remove hides the entry for that tester only; the Removed tab brings it back. Both are kept on the tester's own machine (EditorPrefs), nothing is pushed.</p><p style="margin:0 0 10px">Essentials (the default) shows features and tuning. Fixes fold into one line per day, and tool-only changes (skills, docs, Frogma, diagnostics) appear only under Everything.</p></div><div style="position:absolute;left:1000px;top:150px;width:860px;font-size:16px;line-height:1.55;color:#C2C7D1"><div class="hd" style="color:#EDF0F5;font-size:13px;margin:0px 0 10px">Where each field comes from</div><p style="margin:0 0 10px">Time and who: the merge commit on bleeding-edge, named through Docs/TEAM.json (branches are authored by Claude sessions, so the merger is the person). Kind: the PR title's conventional type (feat, tune, fix; docs, chore, skills and tools scopes are Tools).</p><p style="margin:0 0 10px">What it changes: the PR's first summary line, in plain words. Where: the swim lane the changed paths fall in (lanes.json: a vessel, a game, a menu section). Try it: an optional line in the PR body; the field is left out when the PR has none.</p><div class="hd" style="color:#EDF0F5;font-size:13px;margin:26px 0 10px">Decisions this needs</div><p style="margin:0 0 10px">Who greets: every person who opens the project, or only those who switch the window on. The board draws every person, once per editor start, only when something is new.</p><p style="margin:0 0 10px">A Try it line in the PR template, so a tester knows where to go. Today no PR carries one; the boards show what the line would give.</p><p style="margin:0 0 10px">A recommends the Feed: everything a tester needs is on the card, and nothing needs a second click.</p></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

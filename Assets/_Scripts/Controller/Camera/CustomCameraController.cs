@@ -838,7 +838,7 @@ namespace CosmicShore.Gameplay
             Quaternion view = transform.rotation;
             float distance = Mathf.Max(1f, EffectiveOffset.magnitude * warp);
             Feel.Step(config, Time.deltaTime, followPoint, view, distance, _feelGForce, _feelResponse,
-                DriftSlip(config, view), _feelNoShake);
+                DriftSlip(config, view), _feelNoShake, _feelVesselBody && _feelVessel.IsDrifting);
 
             _feelPosition = view * (Feel.LocalOffset * (distance * scale));
             _feelRotation = Quaternion.Euler(Feel.LocalAngles * scale);

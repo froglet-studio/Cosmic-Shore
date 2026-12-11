@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 163 - notes: what was asked, the six, what it changes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.abs{position:absolute}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#747BAD}
+.cap{font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+.sl{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.oct{clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%)}
+.kc{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;padding:0 6px;box-sizing:border-box;border:1px solid #434C89;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;color:#E6E9FF}
+.btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 26px;white-space:nowrap;border:0;cursor:pointer;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:18px;letter-spacing:.14em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn.sm{height:34px;padding:0 14px;font-size:13px}
+.commit{background:#A600FF;color:#FFFFFF}
+.def{background:rgba(0,4,31,.78);color:#E6E9FF;box-shadow:inset 0 0 0 1px #747BAD}
+.btn .kc{border-color:currentColor;color:inherit;height:20px;min-width:22px;font-size:12px}
+.pick{background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.btn:focus-visible,.pick:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+.panel{background:rgba(0,4,31,.95)}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plate{box-sizing:border-box;height:34px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.face{object-fit:cover;object-position:50% 28%}
+.rise{animation:rise .32s cubic-bezier(.22,1,.36,1)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.mv{transition:left .3s cubic-bezier(.22,1,.36,1),top .3s cubic-bezier(.22,1,.36,1)}
+</style>
+</helmet>
+<div style="width: 1920px; height: 900px; position: relative; overflow: hidden; background: #00041F; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<div class="abs" style="left:0;top:0;width:1920px;height:900px;background:radial-gradient(1200px 700px at 50% 30%,#0A1040 0%,#00041F 60%,#00010A 100%)"></div><div class="abs" style="left:70px;top:50px;font-size:36px">Rev 163 notes - the lobby on A, seats and domains six ways</div><div class="abs" style="left:70px;top:140px;width:560px"><div class="lab" style="color:#E6E9FF">Asked</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">Shombith, 2026-12-02, on Rev 162: "Dont use roman numbers I like the layout of A, but improve the seat selection in all arcade, arena and show me as well, if it is too small you can provide a rad idea but all the variations should build upon A, I want the domain selection to be better than arrows as well".</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">Every option keeps A: the preview and words on the left, one panel on the right with intensity, the pilots and START. Intensity is 1 - 4.</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">Each option is drawn twice: the arcade card (Skim Race, 4 seats, Jade and Ruby) and the arena card (Regatta, 6 of 9 seats, Jade, Ruby and Gold, and a vessel per seat).</div></div><div class="abs" style="left:680px;top:140px;width:560px"><div class="lab" style="color:#E6E9FF">The six</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">A Domain tiles (recommended): the seat card gains the domain as tiles that show each team's count. One press, no arrows, and the card scales from 4 to 9 seats.</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">B Domain bays, C Press the light, D Formation (the rad one: the domains' bases on a map of the start), E Rows by domain (reads best at 9 seats), F Teams in one press (set-ups like Even teams, then a seat's tiles).</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">Arena adds a vessel row to an AI seat's card, and to yours.</div></div><div class="abs" style="left:1290px;top:140px;width:560px"><div class="lab" style="color:#E6E9FF">What it changes in the build</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">The domain is picked by pressing it, not by left / right on a focused seat (ConfigureTeamStepper).</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">An AI seat names its pilot (today the match draws one at spawn) and takes its own difficulty.</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">Arena: the seat card picks the vessel, so the separate vessel strip goes.</div><div style="margin-top:12px;font-size:17px;line-height:1.5;color:#C9CDEA">START is Ruby. Awaiting a pick.</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

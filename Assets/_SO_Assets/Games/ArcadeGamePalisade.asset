@@ -20,6 +20,8 @@ MonoBehaviour:
     make them bigger. The same blade cuts a rival's walls down, so a lit run through their wall
     leaves yours standing in its place. When the clock runs out, the team with the most standing
     wins.
+    Only the nucleus counts, and your score is what you build plus what you take from rivals inside it.
+  ShortDescription: Swing your sword to build walls.
   IconActive: {fileID: 21300000, guid: 1dc25875d7cbd3e478fc5a133e65eedb, type: 3}
   IconInactive: {fileID: 21300000, guid: fa9b62abd1b217b4ba3d7c5a4a2c0916, type: 3}
   CardBackground: {fileID: 21300000, guid: 955af4b059b249d1adfb801a6daa50d2, type: 3}
@@ -27,12 +29,12 @@ MonoBehaviour:
   SceneName: MinigamePalisade
   Vessels:
   - {fileID: 11400000, guid: a7e14c2b9d3f4a6c8b5e0d1f2c3a4b96, type: 2}
-  MinPlayersAllowed: 2
-  MaxPlayersAllowed: 9
+  MinPlayersAllowed: 4
+  MaxPlayersAllowed: 4
   MinDomainsAllowed: 2
   MaxDomainsAllowed: 3
   MinIntensity: 1
   MaxIntensity: 4
   ViewUserAction: 0
   PlayUserAction: 0
-  ComebackRatePerScoreDeficit: 0.000266
+  ComebackRatePerScoreDeficit: 0.000227

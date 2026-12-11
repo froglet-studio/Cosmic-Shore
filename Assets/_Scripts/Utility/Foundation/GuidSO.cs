@@ -10,7 +10,6 @@ namespace CosmicShore.Utility
     /// inside an Editor script.
     /// NOTE - Any scriptable object class that wants to have a unique identifier same for every instance of this project (clients for multiplayer)
     /// must have atleast one member variable. This is because the OnValidate method is called only when a member variable is changed.
-    /// eg: Check TagSO for reference.
     /// </summary>
     [Serializable]
     public abstract class GuidSO : ScriptableObject

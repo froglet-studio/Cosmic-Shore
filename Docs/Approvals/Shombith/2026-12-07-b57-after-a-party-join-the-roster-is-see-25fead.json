@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-07-b57-after-a-party-join-the-roster-is-see-25fead",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-07T17:51:47+00:00",
+  "area": "UGS party session reads (HostConnectionService join paths)",
+  "summary": "B57: after a party join the roster is seeded from the joined session's own player list (no extra read). Only when that snapshot lacks the pilot joined through, the next safety poll comes 5 s after the join instead of a whole interval later: one earlier read, no added reads.",
+  "branch": "claude/b57-joiner-tree-868ea6",
+  "commit": "a967b16e3"
+}

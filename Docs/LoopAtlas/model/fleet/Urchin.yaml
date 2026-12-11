@@ -67,4 +67,237 @@ combos:
     - Chain spikes into their territory
   drivers: [make, joy, rival]
   feel: Grinding a line nobody else can.
+  gene:
+    genome: Mass
+    cue: [rival_mass_ahead, bank_low]
+    dials:
+    - - rideShare
+      - share of a trail ridden before slipping off
+      - 0.2
+      - 1.0
+      - fraction
+    - - spikeRange
+      - distance into rival territory the spikes are fired
+      - 10
+      - 120
+      - u
+    done: A rival trail is stolen and the spikes chain through their mass.
+- in: x
+  name: Rail to the gate
+  t: [5, 15]
+  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes)'
+  is: Project a rail at the gate, ride it, slip off at the mouth.
+  chain:
+  - - Space
+    - Project a rail toward the gate
+  - [Mass, Ride it]
+  - [Time, Slip off at the mouth]
+  drivers: [joy, mastery]
+  feel: Laying your own track.
+  gene:
+    genome: Time
+    cue: [gate_next, verb_ready]
+    dials:
+    - - slipLead
+      - distance before the gate the slip is made
+      - 0
+      - 120
+      - u
+    done: A gate is threaded within a second of a slip.
+    sight: NEEDLE
+- in: x
+  name: Spike burst
+  t: [6, 20]
+  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes)'
+  is: Ride a rival's trail toward them and burst spikes as you pass.
+  chain:
+  - - Mass
+    - 'Ride a rival''s trail toward them: ammo refills'
+  - - Charge
+    - 'Hold and release: spikes in every direction'
+  drivers: [rival, break]
+  feel: Riding their road into them.
+  gene:
+    genome: Charge
+    cue: [rival_near, bank_full]
+    dials:
+    - - burstRange
+      - rival distance at which the burst is released
+      - 10
+      - 100
+      - u
+    done: Spikes chain through rival prisms around a rival.
+    sight: BANDIT
+- in: x
+  name: Rail into their land
+  t: [10, 30]
+  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes)'
+  is: A rail projected into rival territory, ridden so their trail is stolen round it.
+  chain:
+  - - Space
+    - Project a rail into rival territory
+  - - Mass
+    - 'Ride it: their trail round it is stolen'
+  - [Charge, Spikes chain on]
+  drivers: [make, rival]
+  feel: A road that takes the land it crosses.
+  gene:
+    genome: Space
+    cue: [rival_mass_ahead, verb_ready]
+    dials:
+    - - projectAim
+      - how far into rival mass the rail is aimed
+      - 20
+      - 200
+      - u
+    done: A projected rail is ridden and rival trail is stolen along it.
+    sight: ENSIGN
+- in: x
+  name: Mend and run
+  t: [8, 25]
+  src: 'Proposed 2026-12-11 for rework rw-urchin-1xe8jv: the four genes re-cued on the new kit'
+  is: Ride your own trail, press Make Trail to mend the gap ahead, and keep the run going.
+  chain:
+  - [Time, Latch onto your own trail]
+  - [Mass, 'Make Trail at level 5: the ghosted gap ahead comes back']
+  - [Charge, Burst at the far end]
+  drivers: [make, mastery]
+  feel: A road that heals under you.
+  gene:
+    genome: Mass
+    cue: [own_mass_gap, verb_ready]
+    dials:
+    - - mendLead
+      - distance to the gap when Make Trail is pressed
+      - 20
+      - 300
+      - u
+    done: A gap ahead is mended and ridden through without a stop.
+    sight: ENSIGN
+- in: x
+  name: Roll the arc
+  t: [3, 12]
+  src: 'Proposed 2026-12-11 for rework rw-urchin-1xe8jv: the four genes re-cued on the new kit'
+  is: Latch, roll round the rail to face the gate, and launch off the end at grind speed.
+  chain:
+  - [Time, 'Latch, roll round the rail, point along it']
+  - [Mass, Make Trail toward the gate if the rail runs out]
+  drivers: [joy, mastery]
+  feel: Swinging round a rail like a gymnast.
+  gene:
+    genome: Time
+    cue: [gate_next, straight_ahead]
+    dials:
+    - - rollLead
+      - degrees rolled before the launch
+      - 0
+      - 180
+      - deg
+    done: A gate is threaded within a second of leaving a rail.
+    sight: NEEDLE
+- in: x
+  name: Snipe from the rail
+  t: [4, 15]
+  src: 'Proposed 2026-12-11 for rework rw-urchin-1xe8jv: the four genes re-cued on the new kit'
+  is: Ride, aim with the arc, and snipe the rival mass or vessel the scope lights.
+  chain:
+  - [Time, Ride a trail]
+  - [Space, 'Snipe the lit prism, charged so it chains']
+  - [Charge, Burst when they close in]
+  drivers: [rival, mastery]
+  feel: A rail is a firing line.
+  gene:
+    genome: Space
+    cue: [rival_mass_ahead, verb_ready]
+    dials:
+    - - snipeCharge
+      - seconds the shot is held before release
+      - 0
+      - 2.5
+      - s
+    done: A charged Snipe steals rival prisms where it lands.
+    sight: BANDIT
+- in: x
+  name: Burst then volley
+  t: [10, 30]
+  src: 'Proposed 2026-12-11 for rework rw-urchin-1xe8jv: the four genes re-cued on the new kit'
+  is: Burst into rival mass to fill energy, then take an omni crystal for the long volley.
+  chain:
+  - [Charge, Burst into rival mass and vessels]
+  - [Time, Ride to the omni crystal]
+  - [Omni, 'Impact it: the energy volley fires']
+  drivers: [rival, break]
+  feel: Saving it all for one big release.
+  gene:
+    genome: Charge
+    cue: [omni_near, rival_near]
+    dials:
+    - - volleyEnergy
+      - energy held before taking the crystal
+      - 0
+      - 100
+      - energy
+    done: The volley fires with at least half energy.
+    sight: OPAL
 doc: Assets/Resources/ElementalAbilityMaps/Urchin.asset
+reworks:
+- id: rw-urchin-1xe8jv
+  title: Urchin complete rework
+  stage: building
+  why: We want the urchins elemental abilities to use the four face buttons and the same consistent mapping of the brittlestar.
+    We want it to now be a 1 thumb flyer because it is a sphere which is the quintessential profile of a vessel that doesn't
+    care about the roll axis when flying in space. so we want it to now have a single trail that is similar to the trail
+    segment it makes with its mass ability. The right and left triggers can control forward and reverse respectively while
+    flying and on a trail. When on a trail the left thumbstick points up and down with up and down (180 degrees) . it rolls
+    around the z axis of the trail with left and right. While not moving the vertical path moves around the camera z axis
+    so the camera up axis points away from the trail in both directions. the chirality is based the last roll direction
+    around the trail (left and right on the the thumbstick). if moving, the camera z axis and forward backward directions
+    are locked, one the player lets go of either trigger the forward and backward directions are redetermined based on direction
+    and camera z axis smoothly adjusts.
+  by: Garrett
+  at: '2026-12-11'
+  changes:
+    Charge:
+      ability: Burst
+      does: that releases for a burst in every direction. Each spike steals the prism it hits and sprays new spikes from
+        it, chaining through enemy territory.
+      scales: More Charge makes more spikes per initial burst. The number of spikes decays by 1 each chain reactive generation.
+        Charge effects the charge, space, and omni abilities.
+      upgradeDoes: When opposing vessels or fauna enter spike range (determined by space) then gain a lime vignette.
+    Mass:
+      ability: Make Trail
+      arch: tap
+      does: Lays a straight stretch of your own trail out ahead of you - a rail to ride where the map has none. Your own
+        trail grows as you pass, an enemy's is stolen. Twenty-second cooldown.
+      scales: More Mass makes your own prisms grow more each time you ride over them. Prisms grow to continue increasing
+        their profile (x and y) aspect ratio.
+      upgradeDoes: This ability can be used on a trail to repair the next upcoming gap in the trail.  Whenever a gap is
+        repairable it will show up as a preview of ghostly prisms until used or passed.
+    Omni:
+      does: 'Players hit and prisms stolen with spikes convert to more energy.
+
+        energy is used like a charge attack (more spikes in all directions) but it fires space shots long range in all of
+        those directions that use the current space and charge petals for amount and distance of chain reactive spikes.'
+    Space:
+      ability: Snipe
+      arch: hold_release
+      does: Once on a trail your scope comes out to let players know they can Tap to shoot a long range spike, or hold to
+        charge energy causing more (amount determined by charge) chain reactive spikes to spawn on impact. This ability
+        only works while attached to a trail. The scope should always light up prisms in range that will hit if used.
+      scales: More Space makes each of the chain reactive spikes travel further. Space effects the charge, space, and omni
+        abilities.
+      trigger: Tap, or hold and release
+      upgradeDoes: Omnicrystals hit with spikes temporarily turn them into team omnicrystals.
+    Time:
+      ability: Roll
+      does: 'Fly into a trail to latch on and ride it. Ride off the end to launch at grind speed.
+
+
+        Use to let go of the trail you are riding and phase out for a moment, so you can fly clear of the mass you were
+        in without latching back on.'
+  ref: 8qe1zoinm0ui8q1xe8jv
+  build:
+    s: building
+    by: Garrett
+    at: '2026-12-11'
+    branch: claude/rework-urchin-1xe8jv

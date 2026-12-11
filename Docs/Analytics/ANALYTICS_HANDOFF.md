@@ -7,9 +7,14 @@
 > Shombith + Ian) and **F4** (GDPR/COPPA consent review, 1.0 d, Shombith).
 >
 > Companions: `DATA_ARCHITECTURE.md` (the authority on schema + design), `EVENT_SCHEMA.json`
-> (machine-readable event contract), `POSTHOG_SETUP.md` (the click-by-click PostHog guide),
-> `../../Tools/Analytics/README.md` (export + backfill scripts), `ugs_step1_parameters.csv` +
-> `ugs_step2_events.csv` (the two UGS Event Manager passes).
+> (machine-readable event contract), `../../Tools/Analytics/README.md` (the analytics tools and the
+> Cloud Save export), `ugs_step1_parameters.csv` + `ugs_step2_events.csv` (the two UGS Event Manager
+> passes).
+>
+> **Since 2026-11-06 the second destination is Froglet Analytics, our own server, not PostHog**
+> (`Tools/Analytics/server/`, `Docs/Reports/ANALYTICS.md`). PostHog's history was imported and the
+> PostHog project was closed on 2026-11-23. The PostHog steps below are kept as the record of what was
+> done; those still open are marked superseded. UGS steps (A3, §6.1) are unchanged.
 
 ---
 
@@ -217,9 +222,7 @@ PostHog sink beside the first and double-sent every event.
 
 - `Tools/Analytics/export_cloud_save.py` — bulk Cloud Save export via a read-only service
   account, standard-library Python only
-- `Tools/Analytics/import_snapshot_to_posthog.py` — backfills existing players into PostHog
-  People/cohorts, so your whole player base is visible rather than only post-launch players
-- `POSTHOG_SETUP.md`, `viability-report.md`, `event-taxonomy.md`, `utm-conventions.md`,
+- `viability-report.md`, `event-taxonomy.md`, `utm-conventions.md`,
   `implementation-plan.md` — each with a provenance banner
 
 **Ported into the shipped sink** — genuine improvements it lacked:
@@ -270,12 +273,12 @@ Ordered. Everything in **A** is required before any data arrives at all.
 | # | Action | Why it matters |
 |---|---|---|
 | **A1** | ~~Paste the PostHog **Project API key** into `Assets/Resources/PostHogConfig.asset`.~~ **DONE.** Key `phc_qixNiz…` is committed and the host is `https://eu.i.posthog.com`, confirmed against the `eu.posthog.com` login. | The sink was inert until this existed. PostHog now receives events. |
-| **A2** | PostHog → *Organization settings → Billing → Product analytics → Edit billing limit → **$0***. | Makes free-tier overage a hard drop instead of a surprise bill. |
+| **A2** | ~~PostHog billing limit $0.~~ **Superseded:** PostHog closed 2026-11-23; our server has no per-event bill. | |
 | **A3** | **Hand-create 28 events and 67 parameters in the UGS Event Manager.** Full walkthrough in §6.1 — read it before starting, because the rows are permanent. | UGS rejects any custom event with no dashboard schema. This is why so little has reached UGS while the code has been recording all along. **UGS only — PostHog needs none of it.** |
-| **A4** | Play one full game. Check PostHog → *Activity* for `game_started` / `game_completed`. | End-to-end proof. Works today, independently of A3. |
+| **A4** | Play one full game. Check the Froglet Analytics console (Data health, or the player's profile) for `game_started` / `game_completed`. | End-to-end proof. Works today, independently of A3. |
 
-> **A4 is unblocked now.** A1 is done and PostHog accepts whatever the sink sends, so you can
-> confirm the PostHog half of the pipeline before touching the UGS list at all.
+> **A4 is unblocked now.** Froglet Analytics accepts every event in `EVENT_SCHEMA.json`, so you can
+> confirm that half of the pipeline before touching the UGS list at all.
 
 ### 6.1 · A3 in full — the UGS Event Manager
 
@@ -362,14 +365,13 @@ of our 42 collides with those, and none of them needs creating.
 
 ### B · Backfill the players you already have — ~1 hr, once
 
-Without this, PostHog only knows players who play *after* A1. The scripts are plain Python,
-no `pip install`.
+The export is plain Python, no `pip install`. (The second step, a snapshot per player into PostHog,
+was retired with PostHog on 2026-11-23.)
 
 | # | Action |
 |---|---|
 | **B1** | Unity Cloud → *Administration → Service Accounts* → new account `cloudsave-export`, project role **Cloud Save Viewer**. Create a key; note Key ID, Secret, and the Project ID. |
 | **B2** | Run `python3 Tools/Analytics/export_cloud_save.py` → JSONL of every player's save data. |
-| **B3** | Run `python3 Tools/Analytics/import_snapshot_to_posthog.py` → one snapshot per player into PostHog People. |
 
 Full instructions and ready-made DuckDB queries: `Tools/Analytics/README.md`.
 
@@ -392,10 +394,10 @@ and paperwork, not engineering.
 
 | # | Action | Notes |
 |---|---|---|
-| **D1** | Execute the **PostHog DPA** and review their sub-processor list. | Article 28 requirement. PostHog publishes one; it has to actually be signed. |
-| **D2** | Add **PostHog (EU)** by name to `Docs/Legal/PRIVACY_POLICY_TEMPLATE.md` and the consent dialog copy, listing the categories sent. | The opt-in gate is already correct mechanically. Consent that does not name the recipient is not informed consent. |
+| **D1** | ~~Execute the PostHog DPA.~~ **Superseded:** no third-party analytics processor since 2026-11-06. | |
+| **D2** | ~~Add PostHog (EU)~~ **Done for Froglet Analytics (2026-11-17)**: name the analytics destination in `Docs/Legal/PRIVACY_POLICY_TEMPLATE.md` and the consent dialog copy, listing the categories sent. | The opt-in gate is already correct mechanically. Consent that does not name the recipient is not informed consent. |
 | **D3** | Update **Apple Privacy Nutrition Labels** and **Google Play Data Safety** in the same release the sink ships in. | Because display name is sent, declare *user content* as linked to identity. A truthful form describing the previous build is still a false declaration. |
-| **D4** | Build **server-side PostHog person deletion**. | See §7 — this is the one item that is a code gap, not paperwork. |
+| **D4** | ~~Build server-side PostHog person deletion.~~ **Done:** Froglet Analytics erases the person on receipt of the flag. | |
 | **D5** | Confirm the store age rating / Families-policy classification. | If the game is ever listed as child-directed, third-party analytics restrictions apply — Apple's Kids Category prohibits it outright. |
 
 ### E · Housekeeping — not urgent
@@ -405,13 +407,14 @@ and paperwork, not engineering.
 | **E1** | **Delete the branch `claude/analytics-attribution-viability-vwkunw`.** PR #592 is closed, but the git proxy in my environment refuses ref deletions (`send-pack: unexpected disconnect`), so I could not remove it. One click in the GitHub UI. |
 | **E2** | ~~Fix the `SO_Vessel` asset with a blank `Name`.~~ **DONE.** It was `FalconClassSO.asset` (Class 9); its sibling `ShrikeClassSO` carried "Shrike" and Falcon's was never filled in. All 11 vessel assets now have `Name` matching their `VesselClassType`. |
 | **E4** | Falcon and Shrike both have `isLocked` unserialized, so both default to **unlocked** despite being "Planned" vessels. Probably wrong, but changing lock state is a design call — left alone. |
-| **E3** | Set `Excluded Events` on `PostHogConfig.asset` to `ui_action` if you ever approach the 1M/month free tier. UGS keeps receiving it, so nothing leaves the system of record. |
+| **E3** | ~~`Excluded Events` on `PostHogConfig.asset`.~~ **Superseded:** PostHog is gone. |
 
 ---
 
 ## 7. Known gaps — stated plainly
 
-**Erasure is only partial.** Deleting a PostHog *person* requires an admin API key that must
+**Erasure — closed 2026-11-06.** Froglet Analytics deletes the person the moment the flag arrives.
+The paragraph below is the PostHog-era gap, kept as history. Deleting a PostHog *person* requires an admin API key that must
 never ship in a client build. The in-game button stops collection, drops the pending queue, and
 sets `gdpr_deletion_requested` on the person — but the deletion itself is currently a manual
 dashboard step (*People → search the UGS PlayerId → Delete person → include events*). **Until
@@ -468,3 +471,50 @@ list.
 |---|---|---|
 | **C7** — Instrumentation and analytics buildout (5.0 d, Shombith + Ian) | event coverage, dashboard construction, end-to-end validation | **Event coverage is done** — schema locked, envelope + match grouping + flight time shipped, `EVENT_SCHEMA.json` is the contract. Remaining C7 work is §6 **A** (turn it on), **B** (backfill), **C** (validate), and Ian's dashboard construction on top. |
 | **F4** — GDPR/COPPA consent review (1.0 d, Shombith) | review, not build | Still a review, **plus one build**: D4, server-side deletion. The rest is D1/D2/D3/D5 paperwork. Region is settled (§5), which removes the SCC question entirely. |
+
+
+---
+
+## 10. The blind spots: events to add, in order of value (2026-12-11)
+
+Garrett, 2026-12-09, on the Froglet Atlas Data view's Blind spots: "These should all be instrumented. Why: then we can
+measure when people pass through these loops." The plan is `Docs/LoopAtlas/instrumentation-plan.yaml` (the source;
+this table is a copy of it on 2026-12-11), shown in the atlas's Data view under **Blind spots: the plan to measure
+every loop**, with each event's card linking to the method it fires in (Code view). The `measurable` lens colours
+every loop by it. No game code was changed: building these is the analytics hook-up that goes with the website move.
+
+**No code needed** for 9 loops (`round.time`, `round.charge`, `round.ms`, `round.party`, `round.regatta`, `round.broadside`, `round.broodrush`, `round.astro`, `era`): `game_completed` / `game_started` already carry
+`game_mode`, so a round loop's passes are its matches (the atlas maps a mode to its loop by
+`Docs/LoopAtlas/instrumentation.yaml` `modes`, party cards first), and the long game is the D1/D7 KPIs. The Froglet
+Analytics server only needs a breakdown by loop on `/v1/series`, if wanted.
+
+**How to add one** (each is one step of this shape, the way `quest_completed` and the FTUE events were added):
+1. A constant in `UGSKeys.cs` (`Event...`), the event and its parameters in `Docs/Analytics/EVENT_SCHEMA.json` (and
+   the UGS Event Manager CSVs, §6.1), and a `Record...` method on `AnalyticsServiceFacade` (Phase 2 region).
+2. In the game, a static C# event on the type at the code location (`public static event Action<...> Finished;`,
+   raised at that moment), subscribed by the facade beside `FTUEEventManager.OnQuestNodeCompleted`: the game code
+   gains one line and no analytics dependency.
+3. A test beside `AnalyticsRound3Tests` that the event carries its parameters; then move its loops from the plan to
+   `Docs/LoopAtlas/instrumentation.yaml` `events` (the Current layer) so the atlas counts the loop as measured.
+
+| # | Event | Loops it counts | Fires when | Parameters | Code location | Confidence |
+|---|---|---|---|---|---|---|
+| 1 | `voyage_started` | `voyages`, `voy.leg` | The squad sets sail from port and the Ark gets under way with a first job. | `voyage_id`, `job_verb`, `from`, `to`, `squad_vessels`, `ai_seats`, `difficulty`, `party_size` | `VoyageRun.SetSail` (VoyageRun.cs) | high |
+| 2 | `voyage_ended` | `voyages`, `voy.home` | The voyage is over, docked (what was aboard is banked), fallen (the Ark lost) or given up. | `voyage_id`, `outcome`, `legs`, `jobs_done`, `artifacts_aboard`, `artifacts_banked`, `minutes` | `VoyageRun.Finish` (VoyageRun.cs) | high |
+| 3 | `toy_run_started` | `toy.paint`, `toy.wander`, `toy.arkway` | A toy's run begins in the Toybox (a painting starts or resumes, the Wanderway conveyor or the Arkway Ark sets off). | `toy`, `item`, `resumed_from`, `vessel_class` | `PaintingRunner.Begin` (PaintingRunner.cs); `WanderwayRun.Begin` (WanderwayRun.cs); `ArkwayRun.Begin` (ArkwayRun.cs) | high |
+| 4 | `toy_run_ended` | `toy.paint`, `toy.wander`, `toy.arkway` | A toy's run ends, finished (a painting's last stroke) or left. | `toy`, `item`, `outcome`, `progress`, `of`, `seconds` | `PaintingRunner.Celebrate` (PaintingRunner.cs); `WanderwayRun.End` (WanderwayRun.cs); `ArkwayRun.End` (ArkwayRun.cs) | medium |
+| 5 | `breath_offered` | `breath` | The scoreboard between rounds shows its one offered next step beside Play again. | `game_mode`, `intensity`, `won`, `offer`, `rounds_this_sitting` | `ScoreboardBreath.Show` (ScoreboardBreath.cs) | high |
+| 6 | `breath_taken` | `breath` | The pilot takes the offered step (the next rung, the arena crossing or the Tide job). | `game_mode`, `offer`, `seconds_on_board` | `ScoreboardBreath.Press` (ScoreboardBreath.cs) | high |
+| 7 | `toy_used` | `toy.matrix` | A choice is made at a Toybox matrix, the Spawn Matrix releases what was picked (a creature, a plant, a companion vessel) or the Cell Selector moves the pilot to another cell. | `toy`, `choice`, `vessel_class` | `SpawnMatrixToy.RecordRelease` (SpawnMatrixToy.cs); `CellSelectorToy.SelectCell` (CellSelectorToy.cs) | high |
+| 8 | `voyage_job_taken` | `voy.port` | A job is taken at port (or between stops) and the leg toward it is laid. | `voyage_id`, `job_verb`, `faction`, `pay`, `hops`, `intensity`, `chapter`, `from_news` | `VoyageRun.TakeJob` (VoyageRun.cs) | high |
+| 9 | `voyage_job_resolved` | `arc.crew`, `arc.saga` | The job under way ends, succeeded or failed, and standing, the pilot's chronicle and any saga chapter move. | `voyage_id`, `job_verb`, `faction`, `outcome`, `standing_tier`, `pilot_id`, `chapter`, `relic` | `VoyageRun.Resolve` (VoyageRun.cs); `VoyageRules.Resolve` (VoyageRules.cs) | medium |
+| 10 | `voyage_arrived` | `voy.leg`, `voy.place` | A leg's route ends and the Ark arrives at a location (or at home, which extracts). | `voyage_id`, `location`, `location_kind`, `job_verb`, `leg_seconds`, `extracts`, `rivals` | `VoyageRun.OnRouteEnded` (VoyageRun.cs) | high |
+| 11 | `ark_cell_passed` | `voy.cell`, `toy.arkway` | The Ark passes a cell of its corridor and the next one streams in. | `run`, `cell_index`, `cells`, `seconds_in_cell`, `hull_pct` | `ArkwayRun.TickCorridor` (ArkwayRun.cs) | medium |
+| 12 | `artifact_moved` | `arc.hoard` | An artifact changes hands in the hoard loop, stowed aboard the Ark (found, a relic, or a seat's carried out), banked at home, or lost with a fallen Ark. | `artifact`, `change`, `voyage_id` | `ArkHold.Stow` (ArkHold.cs); `VoyageRun.Dock` (VoyageRun.cs); `VoyageRun.OnArkFallen` (VoyageRun.cs) | medium |
+| 13 | `squad_edited` | `arc.squad` | The squad book changes, a squad made, removed, or a seat's vessel, element, pilot or artifact picked. | `action`, `squads`, `seat`, `kind` | `ArkSquadsScreen.Saved` (ArkSquadsScreen.cs) | medium |
+| 14 | `world_ticked` | `era.world` | A voyage loads the saved galaxy and ticks the days the pilot was away. | `days_away`, `days_ticked`, `news`, `chapters_open` | `VoyageRun.LoadOrBegin` (VoyageRun.cs) | low |
+| 15 | `brood_scored` | `round.broodrush` | A fauna wave is born under a team's nucleus claim in Brood Rush and scores a brood. | `domain`, `my_team`, `broods`, `target`, `seconds_in_match` | `BroodRushController.AnnounceWaveScored_ClientRpc` (BroodRushController.cs) | high |
+
+Confidence: high = the member is the moment and fires once per pass; medium = the right member but it needs a guard
+or a parameter worked out (the plan's `note` says which); low = the moment is spread out or the loop is partly built.
+Voyage events skip a guest following a friend's voyage (`_following`): each machine counts its own.

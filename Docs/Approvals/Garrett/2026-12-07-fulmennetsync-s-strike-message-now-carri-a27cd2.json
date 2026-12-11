@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-07-fulmennetsync-s-strike-message-now-carri-a27cd2",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-07T17:16:04+00:00",
+  "area": "Ecology lane (Fulmen network sync under Controller/Environment)",
+  "summary": "FulmenNetSync's strike message now carries the igniter's domain, so a guest still loading no longer logs 'No Player found to get domain!' or burns as Jade (Bug Ledger E-6e925c3b8b). No flora or NCA file touched; flagged only because Fulmen sits under Controller/Environment.",
+  "branch": "claude/fulmen-strike-domain-1207",
+  "commit": "a2f16db36"
+}

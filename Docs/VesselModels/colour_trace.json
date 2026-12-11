@@ -4,43 +4,43 @@
  "tool": "Tools/Build/colour_trace.py",
  "rule": "Every colour that reaches a pixel comes from the worn colour set. Photic holds the baked values; every other set computes its own from its pigments (colour_trace.py repaint). A colour is inert, a UI theme token, fixed (pure white, pure black), traced (an id below), or untraced (listed below: the work left).",
  "counts": {
-  "fixed": 3374,
-  "inert": 31399,
-  "token": 4244,
-  "traced": 2099,
-  "untraced": 13
+  "fixed": 2799,
+  "inert": 30317,
+  "token": 3676,
+  "traced": 2332,
+  "untraced": 17
  },
  "inert": {
-  "ambient-mode": 291,
+  "ambient-mode": 297,
   "camera-no-clear": 8,
-  "code-fallback": 152,
-  "code-inert": 220,
+  "code-fallback": 144,
+  "code-inert": 218,
   "debug": 91,
   "field-reviewed": 9,
-  "fog-off": 97,
-  "gradient-key-unused": 78,
-  "kit-legacy-field": 69,
-  "kit-selectable": 1690,
-  "material-stale": 840,
-  "material-unused-prop": 20,
-  "material-vector": 452,
+  "fog-off": 99,
+  "gradient-key-unused": 48,
+  "kit-legacy-field": 84,
+  "kit-selectable": 1285,
+  "material-stale": 1245,
+  "material-unused-prop": 21,
+  "material-vector": 456,
   "post-identity": 8,
   "post-inactive": 2,
   "ps-mode-unused": 491,
   "ps-module-off": 1206,
   "scene-not-in-build": 448,
   "script-missing": 19,
-  "selectable-no-tint": 405,
-  "shader-default": 274,
+  "selectable-no-tint": 415,
+  "shader-default": 286,
   "shader-node-dead": 31,
   "shader-not-drawn": 19,
   "stale-field": 17,
-  "subtractive-off": 97,
-  "tmp-colour-twin": 1792,
-  "tmp-face-cache": 1792,
+  "subtractive-off": 99,
+  "tmp-colour-twin": 1602,
+  "tmp-face-cache": 1602,
   "tmp-feature-off": 52,
-  "tmp-gradient-off": 7168,
-  "unreachable": 13561
+  "tmp-gradient-off": 6408,
+  "unreachable": 13607
  },
  "inert_why": {
   "scene-not-in-build": "a colour authored in a scene the player build does not ship (EditorBuildSettings)",
@@ -79,23 +79,23 @@
   "tmp-feature-off": "a TextMesh Pro material colour whose feature is off (no GLOW_ON, UNDERLAY_ON or BEVEL_ON keyword, outline width 0)"
  },
  "tokens": {
-  "ControlActive": 557,
-  "Cta": 280,
+  "ControlActive": 454,
+  "Cta": 264,
   "Danger": 18,
   "ElementCharge": 4,
   "ElementMass": 4,
   "ElementSpace": 4,
   "ElementTime": 4,
-  "InactiveLight": 11,
-  "NeutralLightest": 821,
-  "Purchase": 41,
+  "InactiveLight": 9,
+  "NeutralLightest": 754,
+  "Purchase": 37,
   "Sea": 7,
-  "SurfaceBlack": 213,
-  "SurfaceDark": 473,
+  "SurfaceBlack": 195,
+  "SurfaceDark": 362,
   "SurfaceLight": 229,
-  "SurfaceVeryDark": 327,
+  "SurfaceVeryDark": 248,
   "TextInactive": 1,
-  "TextLight": 1233,
+  "TextLight": 1065,
   "Tooltip": 17
  },
  "ids": {
@@ -438,7 +438,7 @@
     0.97
    ],
    "family": "blue",
-   "uses": 214,
+   "uses": 196,
    "where": [
     "Assets/Resources/Pilots/PilotProfileView.prefab Image",
     "Assets/_Prefabs/UI Elements/Guide/GuideCommsView.prefab Image",
@@ -484,7 +484,7 @@
     0.55
    ],
    "family": "blue",
-   "uses": 328,
+   "uses": 249,
    "where": [
     "Assets/Resources/UI/ToastNotificationItem.prefab Image",
     "Assets/_Prefabs/CORE/GameCanvas.prefab Image",
@@ -558,7 +558,7 @@
     1.0
    ],
    "family": "jade",
-   "uses": 559,
+   "uses": 456,
    "where": [
     "Assets/Resources/Pilots/PilotProfileView.prefab Image",
     "Assets/Resources/UI/ToastNotificationItem.prefab Image",
@@ -820,7 +820,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 474,
+   "uses": 363,
    "where": [
     "Assets/_Prefabs/CORE/GameCanvas.prefab Image",
     "Assets/_Prefabs/MaelStrom/MaelStromPlayerScoreCardContainer.prefab Image",
@@ -1330,10 +1330,10 @@
     1.0
    ],
    "family": "blue",
-   "uses": 12,
+   "uses": 10,
    "where": [
     "Assets/_Prefabs/UI Elements/Kit/KitTopNavTab.prefab Image",
-    "Assets/_Prefabs/UI Elements/Main Menu Screens/Ark/ArkView.prefab SquadMateCard",
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Arcade/ArcadeGameCard.prefab TextMeshProUGUI",
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Hangar/HangarView.prefab Image",
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Hangar/HangarView.prefab TextMeshProUGUI"
    ],
@@ -1423,7 +1423,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 822,
+   "uses": 755,
    "where": [
     "Assets/Resources/Pilots/PilotProfileView.prefab TextMeshProUGUI",
     "Assets/_Graphics/Materials/Shaders/UI/Presence_Orb.mat Material(CosmicShore/UI/Presence)",
@@ -1561,12 +1561,12 @@
     1.0
    ],
    "family": "blue",
-   "uses": 202,
+   "uses": 218,
    "where": [
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Arcade/ArcadeGameCard.prefab Image",
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigurePoolRow.prefab Image",
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Hangar/HangarView.prefab Image",
-    "Assets/_Prefabs/UI Elements/VesselHUD/AnglerHUDVariant.prefab Image",
-    "Assets/_Prefabs/UI Elements/VesselHUD/BrittleStarHUDVariant.prefab Image",
-    "Assets/_Prefabs/UI Elements/VesselHUD/DolphinHUDVariant.prefab BlastProfileGraphic"
+    "Assets/_Prefabs/UI Elements/VesselHUD/AnglerHUDVariant.prefab Image"
    ]
   },
   "ui:848484": {
@@ -1826,7 +1826,7 @@
     0.0
    ],
    "family": "lime",
-   "uses": 281,
+   "uses": 265,
    "where": [
     "Assets/Resources/Pilots/PilotProfileView.prefab Image",
     "Assets/_Prefabs/CORE/GameCanvas.prefab Image",
@@ -2073,20 +2073,6 @@
    ],
    "token": "ElementSpace"
   },
-  "ui:B2B2B2": {
-   "role": "ui",
-   "photic": [
-    0.7,
-    0.7,
-    0.7,
-    1.0
-   ],
-   "family": "blue",
-   "uses": 1,
-   "where": [
-    "Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigureSeatPedestal.prefab ConfigureTeamStepper"
-   ]
-  },
   "ui:B3FF59": {
    "role": "ui",
    "photic": [
@@ -2241,7 +2227,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 350,
+   "uses": 388,
    "where": [
     "Assets/_Prefabs/CORE/GameCanvas.prefab Button",
     "Assets/_Prefabs/Spacevessels/Serpent.prefab Button",
@@ -2288,7 +2274,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 12,
+   "uses": 29,
    "where": [
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigureArenaView.prefab Button",
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigureMaelstromView.prefab Button",
@@ -2482,7 +2468,7 @@
     0.16
    ],
    "family": "blue",
-   "uses": 1234,
+   "uses": 1066,
    "where": [
     "Assets/Resources/Pilots/PilotProfileView.prefab Image",
     "Assets/Resources/Pilots/PilotProfileView.prefab TextMeshProUGUI",
@@ -2542,7 +2528,7 @@
     1.0
    ],
    "family": "blue",
-   "uses": 333,
+   "uses": 367,
    "where": [
     "Assets/_Prefabs/CORE/GameCanvas.prefab Button",
     "Assets/_Prefabs/Spacevessels/Serpent.prefab Button",
@@ -2559,12 +2545,12 @@
     0.3
    ],
    "family": "blue",
-   "uses": 44,
+   "uses": 48,
    "where": [
     "Assets/_Prefabs/CORE/GameCanvas.prefab Image",
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Arcade/ArcadeGameCard.prefab Image",
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Codex/CodexGuideTile.prefab Image",
-    "Assets/_Prefabs/UI Elements/Main Menu Screens/Codex/CodexTile.prefab Image",
-    "Assets/_Prefabs/UI Elements/Main Menu Screens/Codex/CodexView.prefab Image"
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Codex/CodexTile.prefab Image"
    ]
   },
   "ui:F6F7FF": {
@@ -2637,7 +2623,7 @@
    "family": "fire",
    "uses": 19,
    "where": [
-    "Assets/_Prefabs/UI Elements/Main Menu Screens/Ark/ArkView.prefab Image",
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Ark/ArkView.prefab TextMeshProUGUI",
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigureArenaView.prefab TextMeshProUGUI",
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigureMaelstromView.prefab TextMeshProUGUI",
     "Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigureView.prefab TextMeshProUGUI"
@@ -2800,12 +2786,12 @@
     1.0
    ],
    "family": "gold",
-   "uses": 42,
+   "uses": 38,
    "where": [
-    "Assets/_Prefabs/UI Elements/In Game/ScoreboardPanel.prefab Image",
-    "Assets/_Prefabs/UI Elements/In Game/ScoreboardRow.prefab Image",
-    "Assets/_Prefabs/UI Elements/In Game/ScoreboardVersusRow.prefab Image",
-    "Assets/_Prefabs/UI Elements/Kit/KitCurrencyPill.prefab Image"
+    "Assets/_Prefabs/UI Elements/Kit/KitCurrencyPill.prefab Image",
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Ark/ArkView.prefab Image",
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/LeaderboardView.prefab Image",
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Hangar/HangarView.prefab Image"
    ],
    "token": "Purchase"
   },
@@ -3231,12 +3217,12 @@
     1.0
    ],
    "family": "blue",
-   "uses": 10,
+   "uses": 78,
    "where": [
     "Assets/_Graphics/Materials/AssemblySpindleMaterial.mat Material(Shader Graphs/SpindleGraph)",
-    "Assets/_Graphics/Materials/GyroidSpindleMaterial.mat Material(Shader Graphs/SpindleGraph)",
-    "Assets/_Graphics/Materials/QuadFishSpindleMaterial.mat Material(Shader Graphs/SpindleGraph)",
-    "Assets/_Graphics/Materials/QuasicrystalSpindleMaterial.mat Material(Shader Graphs/SpindleGraph)"
+    "Assets/_Graphics/Materials/Fauna/AmmonChargeSpindle.mat Material(Shader Graphs/SpindleGraph)",
+    "Assets/_Graphics/Materials/Fauna/AmmonMassSpindle.mat Material(Shader Graphs/SpindleGraph)",
+    "Assets/_Graphics/Materials/Fauna/AmmonSpaceSpindle.mat Material(Shader Graphs/SpindleGraph)"
    ]
   },
   "world:000811": {
@@ -3624,20 +3610,6 @@
     "Assets/_Prefabs/Environment/Materials/FX/fx_BlueCrackle.prefab ParticleSystem"
    ]
   },
-  "world:040614": {
-   "role": "world",
-   "photic": [
-    0.01568627450980392,
-    0.023529411764705882,
-    0.0784313725490196,
-    1.0
-   ],
-   "family": "blue",
-   "uses": 1,
-   "where": [
-    "Assets/_Scripts/Controller/Vessel/R_VesselActions/StoatPathfinderDots.cs code"
-   ]
-  },
   "world:040EF8": {
    "role": "world",
    "photic": [
@@ -3990,20 +3962,6 @@
    "palette": "JadeColors.SkimmerColor",
    "palette_scale": 1.002358
   },
-  "world:0EC1B6": {
-   "role": "world",
-   "photic": [
-    0.055,
-    0.755,
-    0.712,
-    1.0
-   ],
-   "family": "jade",
-   "uses": 1,
-   "where": [
-    "Assets/_Graphics/Materials/SwordfishSwordTracerMaterial.mat Material(Custom/ViewAngleBasedColorBlendHDR)"
-   ]
-  },
   "world:0F157B": {
    "role": "world",
    "photic": [
@@ -4046,20 +4004,6 @@
    "where": [
     "Assets/_Prefabs/Projectile/AOEConicExplosion.prefab ParticleSystem",
     "Assets/_Prefabs/Projectile/AOEConicSkyBurst.prefab ParticleSystem"
-   ]
-  },
-  "world:120030": {
-   "role": "world",
-   "photic": [
-    0.07058824,
-    0.0,
-    0.1882353,
-    1.0
-   ],
-   "family": "blue",
-   "uses": 1,
-   "where": [
-    "Assets/_Graphics/Materials/RedAccentVesselMaterial.mat Material(Shader Graphs/VesselGraph)"
    ]
   },
   "world:121111": {
@@ -4897,6 +4841,21 @@
     "Assets/_Prefabs/CORE/GameCanvas.prefab GoalRow"
    ]
   },
+  "world:400505": {
+   "role": "world",
+   "photic": [
+    0.25,
+    0.02,
+    0.02,
+    1.0
+   ],
+   "family": "fire",
+   "uses": 2,
+   "where": [
+    "Assets/_SO_Assets/VesselActions/Grizzly/GrizzlyFlamethrowerAction.asset GrizzlyFlamethrowerActionSO",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Data Containers/GrizzlyFlamethrowerActionSO.cs code"
+   ]
+  },
   "world:408CFF": {
    "role": "world",
    "photic": [
@@ -5102,11 +5061,12 @@
     1.0
    ],
    "family": "band~jade",
-   "uses": 3,
+   "uses": 4,
    "where": [
     "Assets/_SO_Assets/Environment/SolitonTunnel/SolitonNetwork.asset SolitonTunnelConfigSO",
     "Assets/_SO_Assets/Environment/SolitonTunnel/SolitonTunnel.asset SolitonTunnelConfigSO",
-    "Assets/_Scripts/Controller/Environment/SolitonTunnel/SolitonTunnelConfigSO.cs code"
+    "Assets/_Scripts/Controller/Environment/SolitonTunnel/SolitonTunnelConfigSO.cs code",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/MeerkatSolitonExecutor.cs code"
    ]
   },
   "world:500A14": {
@@ -5194,6 +5154,20 @@
     "Assets/_Prefabs/Environment/Materials/FX/fx_RedCrackle.prefab ParticleSystem"
    ]
   },
+  "world:5A2205": {
+   "role": "world",
+   "photic": [
+    0.35294117647058826,
+    0.13333333333333333,
+    0.0196078431372549,
+    1.0
+   ],
+   "family": "fire",
+   "uses": 1,
+   "where": [
+    "Assets/_Scripts/Controller/Vessel/Crew/GobyPistol/GobyPistolDuo.cs code"
+   ]
+  },
   "world:5C0D0F": {
    "role": "world",
    "photic": [
@@ -5238,22 +5212,6 @@
     "Assets/_Scripts/Controller/Vessel/Crew/HoneyguideConfigSO.cs code"
    ]
   },
-  "world:5D00FFx1.50": {
-   "role": "world",
-   "photic": [
-    0.54901963,
-    0.0,
-    1.4980392,
-    1.0
-   ],
-   "family": "ruby",
-   "uses": 1,
-   "where": [
-    "Assets/_Graphics/Materials/RedAccentVesselMaterial.mat Material(Shader Graphs/VesselGraph)"
-   ],
-   "palette": "RubyColors.ShipColor2",
-   "palette_scale": 2.0
-  },
   "world:5D87FFx1.70": {
    "role": "world",
    "photic": [
@@ -5277,12 +5235,12 @@
     1.0
    ],
    "family": "blue",
-   "uses": 9,
+   "uses": 77,
    "where": [
     "Assets/_Graphics/Materials/AssemblySpindleMaterial.mat Material(Shader Graphs/SpindleGraph)",
-    "Assets/_Graphics/Materials/GyroidSpindleMaterial.mat Material(Shader Graphs/SpindleGraph)",
-    "Assets/_Graphics/Materials/QuadFishSpindleMaterial.mat Material(Shader Graphs/SpindleGraph)",
-    "Assets/_Graphics/Materials/QuasicrystalSpindleMaterial.mat Material(Shader Graphs/SpindleGraph)"
+    "Assets/_Graphics/Materials/Fauna/AmmonChargeSpindle.mat Material(Shader Graphs/SpindleGraph)",
+    "Assets/_Graphics/Materials/Fauna/AmmonMassSpindle.mat Material(Shader Graphs/SpindleGraph)",
+    "Assets/_Graphics/Materials/Fauna/AmmonSpaceSpindle.mat Material(Shader Graphs/SpindleGraph)"
    ]
   },
   "world:5F670C": {
@@ -5848,12 +5806,9 @@
     1.0
    ],
    "family": "blue",
-   "uses": 5,
+   "uses": 1,
    "where": [
-    "Assets/Resources/AIBoostPolicies/StoatDipoleConfig_Slingshot.asset StoatDipoleConfigSO",
-    "Assets/Resources/AIBoostPolicies/StoatDipoleConfig_Warpline.asset StoatDipoleConfigSO",
-    "Assets/_Prefabs/Spacevessels/Goby.prefab GobyPistolHUDController",
-    "Assets/_SO_Assets/VesselActions/Stoat/StoatDipoleConfig.asset StoatDipoleConfigSO"
+    "Assets/_Prefabs/Spacevessels/Goby.prefab GobyPistolHUDController"
    ]
   },
   "world:96EB29": {
@@ -5980,20 +5935,6 @@
     "Assets/_Scripts/ScriptableObjects/Voyages/VoyageToyDefinitionSO.cs code"
    ]
   },
-  "world:99FFF7": {
-   "role": "world",
-   "photic": [
-    0.6,
-    1.0,
-    0.97,
-    1.0
-   ],
-   "family": "jade",
-   "uses": 1,
-   "where": [
-    "Assets/_Graphics/Materials/SwordfishSwordTracerMaterial.mat Material(Custom/ViewAngleBasedColorBlendHDR)"
-   ]
-  },
   "world:9DFF2E": {
    "role": "world",
    "photic": [
@@ -6003,12 +5944,12 @@
     1.0
    ],
    "family": "lime",
-   "uses": 10,
+   "uses": 6,
    "where": [
-    "Assets/Resources/AIBoostPolicies/StoatDipoleConfig_Slingshot.asset StoatDipoleConfigSO",
-    "Assets/Resources/AIBoostPolicies/StoatDipoleConfig_Warpline.asset StoatDipoleConfigSO",
     "Assets/_Prefabs/Spacevessels/Goby.prefab GobyPistolHUDController",
-    "Assets/_SO_Assets/VesselActions/GobyPistol/GobyPistolConfig.asset GobyPistolConfigSO"
+    "Assets/_SO_Assets/VesselActions/GobyPistol/GobyPistolConfig.asset GobyPistolConfigSO",
+    "Assets/_SO_Assets/VesselActions/OrcaCrew/OrcaCrewConfig.asset OrcaCrewConfigSO",
+    "Assets/_Scripts/Controller/Vessel/Crew/GobyPistol/GobyPistolConfigSO.cs code"
    ]
   },
   "world:9E6BF0": {
@@ -7240,9 +7181,11 @@
     1.0
    ],
    "family": "fire",
-   "uses": 2,
+   "uses": 4,
    "where": [
     "Assets/Resources/VesselSilenceConfig.asset VesselSilenceConfigSO",
+    "Assets/_SO_Assets/VesselActions/Grizzly/GrizzlyFlamethrowerAction.asset GrizzlyFlamethrowerActionSO",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Data Containers/GrizzlyFlamethrowerActionSO.cs code",
     "Assets/_Scripts/ScriptableObjects/VesselSilenceConfigSO.cs code"
    ]
   },
@@ -7467,20 +7410,6 @@
     "Assets/_Scripts/Controller/Vessel/Crew/GobyPistol/GobyPistolDuo.cs code"
    ]
   },
-  "world:FF731F": {
-   "role": "world",
-   "photic": [
-    1.0,
-    0.45,
-    0.12,
-    1.0
-   ],
-   "family": "fire",
-   "uses": 1,
-   "where": [
-    "Assets/_Scripts/Controller/FX/GrizzlyClawConeVisual.cs code"
-   ]
-  },
   "world:FF7359": {
    "role": "world",
    "photic": [
@@ -7508,6 +7437,20 @@
    "uses": 1,
    "where": [
     "Assets/_Scripts/Controller/Arcade/Switchback/SwitchbackBlastAI.cs code"
+   ]
+  },
+  "world:FF8A3D": {
+   "role": "world",
+   "photic": [
+    1.0,
+    0.5411764705882353,
+    0.23921568627450981,
+    1.0
+   ],
+   "family": "band~fire",
+   "uses": 1,
+   "where": [
+    "Assets/_Scripts/Controller/Vessel/Crew/GobyPistol/GobyPistolDuo.cs code"
    ]
   },
   "world:FF8A7C": {
@@ -8131,6 +8074,22 @@
  },
  "untraced": [
   {
+   "file": "Assets/_SO_Assets/VesselActions/Grizzly/GrizzlyFlamethrowerAction.asset",
+   "line": 0,
+   "component": "GrizzlyFlamethrowerActionSO",
+   "field": "MonoBehaviour.whipBodyColor",
+   "id": "world:400505",
+   "why": "a colour field on GrizzlyFlamethrowerActionSO: the code that paints with it reads it through ColorTrace.Retrace"
+  },
+  {
+   "file": "Assets/_SO_Assets/VesselActions/Grizzly/GrizzlyFlamethrowerAction.asset",
+   "line": 0,
+   "component": "GrizzlyFlamethrowerActionSO",
+   "field": "MonoBehaviour.whipRimColor",
+   "id": "world:FF1F14",
+   "why": "a colour field on GrizzlyFlamethrowerActionSO: the code that paints with it reads it through ColorTrace.Retrace"
+  },
+  {
    "file": "Assets/_Scripts/Controller/Arcade/Switchback/SwitchbackBlastAI.cs",
    "line": 768,
    "component": "code",
@@ -8232,6 +8191,22 @@
    "component": "code",
    "field": "sink.Line(d.Key - d.FireUp * 40f, d.Key + d.FireUp * 40f, Color.cyan);",
    "id": "world:00FFFF",
+   "why": "a colour literal in runtime code: read it through ColorTrace.Retrace(role, colour) where it paints"
+  },
+  {
+   "file": "Assets/_Scripts/Controller/Vessel/R_VesselActions/Data Containers/GrizzlyFlamethrowerActionSO.cs",
+   "line": 137,
+   "component": "code",
+   "field": "Color whipBodyColor = new Color(0.25f, 0.02f, 0.02f, 1f);",
+   "id": "world:400505",
+   "why": "a colour literal in runtime code: read it through ColorTrace.Retrace(role, colour) where it paints"
+  },
+  {
+   "file": "Assets/_Scripts/Controller/Vessel/R_VesselActions/Data Containers/GrizzlyFlamethrowerActionSO.cs",
+   "line": 139,
+   "component": "code",
+   "field": "Color whipRimColor = new Color(1f, 0.12f, 0.08f, 1f);",
+   "id": "world:FF1F14",
    "why": "a colour literal in runtime code: read it through ColorTrace.Retrace(role, colour) where it paints"
   }
  ]

@@ -47,6 +47,13 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public float ChainRangeFalloff { get; set; } = 1f;
 
+        /// <summary>
+        /// Spikes in the NEXT chain volley a projectile this gun fires will spray, carried down the
+        /// cascade and one fewer each generation (the reworked Urchin's Burst: "the number of spikes
+        /// decays by 1 each chain reactive generation"). 0 = the legacy energy-derived count.
+        /// </summary>
+        public int ChainVolleySize { get; set; }
+
         #region Initialization
         public void Initialize(IVesselStatus vesselStatus)
         {
@@ -84,6 +91,10 @@ namespace CosmicShore.Gameplay
         {
             if (factory) projectileFactory = factory;
         }
+
+        /// <summary>Whether this gun's factory, and the pool a round of this energy comes from, still
+        /// exist. A question: it reports nothing (see <see cref="ProjectileFactory.CanSupply"/>).</summary>
+        protected bool FactoryCanSupply(int energy) => projectileFactory && projectileFactory.CanSupply(energy);
         #endregion
 
         #region Public API
@@ -340,6 +351,7 @@ namespace CosmicShore.Gameplay
             projectile.SetChainGeneration(energy);
             projectile.SetChainRangeScale(ChainRangeScale);
             projectile.SetChainRangeFalloff(ChainRangeFalloff);
+            projectile.SetChainVolleySize(ChainVolleySize);
 
             // The round's size is authored in WORLD terms and applied by the projectile itself
             // at launch (Projectile.ApplyIntendedWorldScale), AFTER any detach - never here.

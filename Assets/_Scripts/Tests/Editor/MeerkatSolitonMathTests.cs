@@ -139,5 +139,61 @@ namespace CosmicShore.Tests
                 Assert.AreEqual(0f, ((p0 + a0 * (0.5f * side)) - (p1 - a1 * (0.5f * side))).magnitude, 2e-3f, $"edge {k} meets edge {k + 1}");
             }
         }
+
+        // ---- 2026-12-03 (Yash: "our camera should not go out of the tunnel itself") ----
+
+        [Test]
+        public void TheRideCamera_FollowsTheHullInAndOut_AndIsNeverPastTheWayOut()
+        {
+            const float back = 21f, L = 240f;
+            // the dive: still on the straight run to the way in, the follow distance behind the hull
+            Assert.AreEqual(-51f, MeerkatSolitonMath.RideCameraAlong(-30f, back, L, false), 1e-5f);
+            // from the moment it crosses the way in until the hull leaves, it is in the tube, behind the hull
+            float prev = float.NegativeInfinity;
+            for (float hull = back; hull <= L; hull += 0.5f)
+            {
+                float cam = MeerkatSolitonMath.RideCameraAlong(hull, back, L, false);
+                Assert.GreaterOrEqual(cam, 0f, "inside past the way in");
+                Assert.LessOrEqual(cam, L, "inside before the way out");
+                Assert.AreEqual(back, hull - cam, 1e-4f, "the follow camera's own distance, so the hand-over is a cut");
+                Assert.Greater(cam, prev, "it only moves on with the hull");
+                prev = cam;
+            }
+            // the hull is out and flying on: the camera runs to the way out and no further
+            for (float hull = L; hull <= L + 4f * back; hull += 0.5f)
+                Assert.LessOrEqual(MeerkatSolitonMath.RideCameraAlong(hull, back, L, false), L, "never past the way out: hull at " + hull);
+            Assert.AreEqual(L, MeerkatSolitonMath.RideCameraAlong(L + 3f * back, back, L, false), 1e-5f);
+        }
+
+        [Test]
+        public void TheRideCamera_BehindAHullSlidingBack_StaysInTheTube()
+        {
+            const float back = 21f, L = 240f;
+            for (float hull = -back; hull <= L + back; hull += 0.5f)
+            {
+                float cam = MeerkatSolitonMath.RideCameraAlong(hull, back, L, true);
+                Assert.GreaterOrEqual(cam, 0f);
+                Assert.LessOrEqual(cam, L);
+            }
+            Assert.AreEqual(121f, MeerkatSolitonMath.RideCameraAlong(100f, back, L, true), 1e-5f, "behind it the way it is going");
+            Assert.AreEqual(L, MeerkatSolitonMath.RideCameraAlong(L - 5f, back, L, true), 1e-5f, "held at the far mouth, not out of it");
+            // a tunnel shorter than the follow distance, and nonsense input
+            Assert.AreEqual(10f, MeerkatSolitonMath.RideCameraAlong(5f, back, 10f, true), 1e-5f);
+            Assert.AreEqual(50f, MeerkatSolitonMath.RideCameraAlong(50f, -3f, L, false), 1e-5f, "a negative distance is none");
+        }
+
+        [Test]
+        public void ACameraInATube_IsHeldInsideItsWall()
+        {
+            float share = MeerkatSolitonMath.CameraWallShare;
+            Assert.Less(share, 0.75f, "inside the band the lens reads as fully inside the tube (SolitonTunnelLensPass.InsideAmount)");
+            var off = new Vector3(3f, 4f, 0f);   // 5 u out
+            Assert.AreEqual(off, MeerkatSolitonMath.KeepInsideWall(off, 20f), "well inside a wide channel: untouched");
+            var held = MeerkatSolitonMath.KeepInsideWall(off, 2f);   // a narrow tip: the hull's offset would be outside it
+            Assert.AreEqual(share * 2f, held.magnitude, 1e-5f);
+            Assert.AreEqual(1f, Vector3.Dot(held.normalized, off.normalized), 1e-5f, "its direction is kept");
+            Assert.AreEqual(Vector3.zero, MeerkatSolitonMath.KeepInsideWall(off, 0f), "no tube: on the centreline");
+            Assert.AreEqual(Vector3.zero, MeerkatSolitonMath.KeepInsideWall(Vector3.zero, 5f));
+        }
     }
 }

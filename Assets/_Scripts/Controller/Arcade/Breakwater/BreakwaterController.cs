@@ -30,7 +30,7 @@ namespace CosmicShore.Gameplay
     /// shared seam would be too thin to be worth it. Headlong disproved that; the retraction is in
     /// BREAKWATER.md under "What is NOT shared".</para>
     /// </summary>
-    public class BreakwaterController : GateRaceController
+    public partial class BreakwaterController : GateRaceController
     {
         [Header("AI nose lead")]
         [Tooltip("Each AI's nose lead by hull (AIPilot.NoseLeadGain) and nose follow rate (0 = the fleet lag), set as it is " +
@@ -93,6 +93,23 @@ namespace CosmicShore.Gameplay
             new BreakwaterCourseSource { LapsFallback = lapsFallback };
 
         /// <summary>
+        /// Breakwater keeps its spawn pads (<see cref="BreakwaterCourse.SpawnPadRing"/>): the course, its barriers and
+        /// its ruins are all generated clear of them, so moving the seats would stand pilots where nothing was kept
+        /// clear. Only the facing changes: each pilot on its equatorial pad is turned to look through the start gate on
+        /// the pole, at its own point inside the mouth (<see cref="RaceStartGrid.AimThrough"/>), instead of at the cell's
+        /// centre with the start gate far above its nose.
+        /// </summary>
+        public override bool TryBuildSpawnPoses(int count, out Pose[] poses)
+        {
+            poses = null;
+            if (!TryStartCourse(out var course, out _)) return false;
+            var pads = CellSpawnFormation.Build(count, ResolveCellCentre(), BreakwaterCourseSettings.DefaultSpawnRingRadius,
+                                                CellSpawnFormation.Formation.EquatorialRing);
+            poses = RaceStartGrid.AimThrough(pads, course[0], course[0].Radius * RaceStartGrid.MouthAimFraction);
+            return poses != null && poses.Length > 0;
+        }
+
+        /// <summary>
         /// The rings stand; hang the stations they are the mouths of. Called by the platform while
         /// the connecting panel still covers the screen, and BEFORE it releases — which is what
         /// the hand-off depends on: <c>Spawn</c> reaches
@@ -128,6 +145,21 @@ namespace CosmicShore.Gameplay
 
             var container = arena.Spawn(Intensity);
             if (container) container.name = "BreakwaterArena (prisms)";
+
+            LayRuins();
+            LayBarriers();
         }
+
+        // GateRaceController.Update runs the race and a subclass must not declare Update; LateUpdate is free. Declared
+        // once, here, for every partial.
+        void LateUpdate()
+        {
+            TickRuins();
+            TickBarriers();
+            TickHeat();
+        }
+
+        // The ruins are not cleared on despawn: like the arena they stand under a scene object and go with the scene
+        // (a replay reloads it), and LayRuins clears the last course's before it lays. The barriers likewise.
     }
 }

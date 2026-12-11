@@ -19,7 +19,7 @@ namespace CosmicShore.Gameplay
     /// came with this race is <see cref="OrcaCrew.RaceCoach"/>, which lets a race tell the AI helm when to burn (the shipped
     /// AI helm never burns).</para>
     /// </summary>
-    public class BreachController : GateRaceController, IPlayerSpawnLine, IOrcaRaceCoach
+    public partial class BreachController : GateRaceController, IOrcaRaceCoach
     {
         [Header("Breach")]
         [Tooltip("The prism every wall is laid from: the environment prism (SpawnablePrism), laid as danger. Authored by " +
@@ -66,7 +66,7 @@ namespace CosmicShore.Gameplay
 
         // ── The start line: abreast, the start standoff behind ring 0 ────
 
-        public bool TryBuildSpawnPoses(int count, out Pose[] poses)
+        public override bool TryBuildSpawnPoses(int count, out Pose[] poses)
         {
             // The course works about the ORIGIN; the cell places it (the same offset the course broadcast applies).
             poses = BreachCourse.StartPoses(count);
@@ -87,6 +87,7 @@ namespace CosmicShore.Gameplay
         protected override void OnCourseRaised()
         {
             ClearWalls();
+            LayRuins();
             BreachCourse.WallsFor(_course, Settings(), _wall);
             if (_wall.Count == 0) return;
             if (!wallPrefab)
@@ -120,6 +121,7 @@ namespace CosmicShore.Gameplay
         /// hull is at its wall (growing it on a hull would stop that hull dead).</summary>
         void LateUpdate()
         {
+            TickRuins();
             if (_wallPrisms.Count == 0 || !wallPrefab) return;
             float now = Time.time;
             var settings = Settings();
@@ -152,6 +154,7 @@ namespace CosmicShore.Gameplay
 
         void ClearWalls()
         {
+            ClearRuins();
             for (int i = 0; i < _wallPrisms.Count; i++)
             {
                 var prism = _wallPrisms[i];
@@ -195,6 +198,19 @@ namespace CosmicShore.Gameplay
             if (!crew || !_coached.TryGetValue(crew, out var pilot) || pilot == null) return false;
             if (!TryNext(pilot, out int next, out var hull)) return false;
             return BreachCourse.BurnWanted(hull.position, hull.forward, _course, next, Settings(), crew.BoostTankSeconds, crew.Boosting);
+        }
+
+        /// <summary>The coached hull's <paramref name="ahead"/>-th ring still to thread, for its AI gunners' missiles (a flown
+        /// missile threads a ring for its hull: <c>OrcaCrew.RingProbes.cs</c>). A wall in front of it bursts the missile, and
+        /// the burst breaks the wall.</summary>
+        public bool TryGetRingAhead(OrcaCrew crew, int ahead, out RaceGate ring)
+        {
+            ring = default;
+            if (!crew || !_coached.TryGetValue(crew, out var pilot) || pilot?.RoundStats == null || _course.Count == 0) return false;
+            int index = pilot.RoundStats.SwitchesThreaded + ahead;
+            if (index < 0 || index >= RaceLength) return false;
+            ring = _course[RingIndexFor(index)];
+            return true;
         }
 
         bool TryNext(IPlayer pilot, out int next, out Transform hull)

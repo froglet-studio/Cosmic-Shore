@@ -1,9 +1,17 @@
 # Shockfront (`GameModes.Shockfront = 119`)
 
-The Stoat's **CHARGE** game: a duel in Dog Fight's Boneyard. Squeeze a trigger to orbit, let go to sling, and when the
-pair of holes you slung out of closes, the meeting throws a **ripple** through space. Every rival its front sweeps over
+The Stoat's **CHARGE** game: a duel in Dog Fight's Boneyard. Squeeze a trigger to lay a black hole ahead, fly
+past beside it to swing round, and when the hole collapses it throws a **ripple** through space. Every rival its front sweeps over
 loses one petal of every element. **Every rival stripped is one point.** The first **domain** to the target wins,
 golf-timed.
+
+> **2026-12-10 - the hit is the Neck Latch now (Yash).** The Stoat's Charge ability changed from the Ripple to the
+> Neck Latch (`R_VesselActions/STOAT_LATCH.md`): the left trigger lunges at the rival in the middle of the screen and
+> bites it, and a bitten rival loses one petal of every element. That bite is the same Debuff-class scored hit, so the
+> rule, the monitor and the target are unchanged (their names still say ripple). The card, the hint (194), toast 82
+> and the preview were re-worded by the generator, which now asserts the latch's config and executor instead of the
+> ripple's. The Boneyard's scavengers are latch prey too (a heart each, no points). **First pass only, not flown:** see
+> "After the latch" at the end. Where the text below says ripple or strip, read latch or bite.
 
 Built 2026-11-15 for Garrett's "make all the missing games" (`Docs/ElementalLoop/GAME_KIT_ROSTER.md` row 29, which
 reserved the ids: `GameModes` 119, hint toast 194).
@@ -29,14 +37,13 @@ reserved the ids: `GameModes` 119, hint toast 194).
 
 ## The loop, in the Stoat's own terms
 
-The Stoat flies the orbit alone (`R_VesselActions/STOAT.md`, the 2026-11-02 cut): a trigger lays an attractor-repulsor
-pair beside the hull and it orbits the attractor, the release slings it out along the tangent, and the let-go pair falls
-together and annihilates where it was laid. Its **Charge ability is the Ripple** (`STOAT_DIPOLE.md` §1c), passive: every
-annihilation throws a front to `clamp(separation x 0.6, 30, 160) x Charge (x1 -> x2)` units, so a wide orbit is a wide
-ripple. A rival the front sweeps over is stripped of one whole petal of every element it holds (shed as crystals round
+The Stoat flies the swing (`R_VesselActions/STOAT_DIPOLE.md` §1b): a trigger lays one black hole 150 u ahead and 35 u to
+that side, passing beside it swings the hull toward it by the angle the stick asks, and the hole collapses when the swing
+ends, is passed or runs out of time. Its **Charge ability is the Ripple** (§1c), passive: every collapse throws a front
+from where the hole was, 54 u x Charge (x1 -> x2), and Accretion (Space 5) widens it by up to 40%. A rival the front sweeps over is stripped of one whole petal of every element it holds (shed as crystals round
 it, or with Charge 5's Siphon handed to the Stoat). Creatures it reaches die.
 
-So a round reads: **sling round close to a rival, and let your pair close where they are flying.** The Boneyard's wrecks
+So a round reads: **swing round close to a rival, so your hole collapses where they are flying.** The Boneyard's wrecks
 are cover to swing round and canyons to lose a hunter in.
 
 ## The one vessel change (made on the vessel, not by the mode)
@@ -58,9 +65,9 @@ is what `SILENCE.md` asks of every hit. Queued for the Stoat's owners through `/
 
 `ShockfrontController.ArmHunters`: every AI Stoat's steering runs at a lead point on the nearest opposing pilot
 (`aiInterceptLeadSeconds` 0.8 of the rival's velocity, humans counted `aiHumanFocus` x2 nearer, re-chosen every 1.5 s).
-That is all. The Stoat's own autopilot slings whenever its target is 30 deg or more off the nose and 120 u away
-(`StoatSlingExecutor.AutopilotSling`, the replicated press), so a hunter turning toward a rival slings round, and the pair
-it slings out of closes beside the rival. The generator fails if the controller presses an input or reads the Stoat's
+That is all. The Stoat's own autopilot lays a hole whenever its target is 20 deg or more off the nose and about 123 u
+away (`StoatSlingExecutor.AutopilotSwing`, the replicated press), so a hunter turning toward a rival swings round, and its
+hole collapses when the swing lets it go. The generator fails if the controller presses an input or reads the Stoat's
 configs (the LOCKED vessel rule).
 
 ## Intensity
@@ -74,3 +81,16 @@ density. Nothing is forked. The seat's AI difficulty is the opponent's skill, ne
 - Not flown: whether ten hits is a good race length, and whether the hunters sling close enough often enough, are the
   first two things to watch. If the AI rarely strips, lead it to a point BESIDE the rival rather than at it.
 - No offline race model: this is a Charge duel, so it is not a self-play training ground yet.
+
+## After the latch (2026-12-10): what the first pass did not do
+
+- **No rung has a giant.** The Charge-5 plan asks for a giant on a Shockfront rung so the player meets Big Game. The
+  Boneyard has no flora, and a swarm with nothing to graze starves down (`SwarmFauna.Starving`). A rung with a giant
+  needs its own cell (a fork of one Boneyard rung with a food band for the giant), and that is an ecology decision to
+  make by flying it. Until then Big Game is met in the Swarm cell.
+- **The rungs are not re-tuned.** Target 10, comeback 0.6 and the AI's retarget numbers were set for a passive ripple
+  that hit everything within reach. A latch is one aimed press per 1.2 s on one rival, so a race to 10 may run long.
+  Fly it before changing the target.
+- **The AI.** A hunter's nose is steered at its rival by this mode (unchanged), and the Stoat's own autopilot presses
+  the latch when a rival has sat inside a 9 degree cone of its nose for 0.5 s (`StoatLatchConfigSO`, belief only).
+  Whether it bites often enough is the first thing to watch.

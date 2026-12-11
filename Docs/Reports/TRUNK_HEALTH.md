@@ -51,11 +51,59 @@ Output of `trunk_doctor.py history --pages 9 --diagnose`, 2026-11-12 16:50 UTC:
 | 2026-10-28 23:28 | 2026-11-01 22:15 | 3d 22h 46m | #1630 | Yash (YsKhan61) | 48 | generator: author_meerkat_assets.py (drift); at the end: author_regatta_assets.py (drift) (#1631, #1681; Docs/Reports/CI.md) |
 | 2026-11-06 19:28 | 2026-11-06 19:55 | 0h 27m | #1766 | Shombith (Shombith03) | 0 | generator: author_payload_assets.py (drift); author_thresher_assets.py (drift) (#1767) |
 | 2026-11-09 23:38 | still red | 2d 17h 1m | #1863 | Shombith (Shombith03) | 31 | generator: author_flatline_assets.py (crash: numpy missing); at the end: + author_corona_assets.py, author_shatterplane_assets.py (crash: numpy missing) (#1867, #1872, #1889, #1897) |
+| 2026-11-21 12:19 | still red | 1d 16h | #2309 | Shombith (Shombith03) | 8 | infra, misclassified static: the Unity licence never activates (sign-in only; licensing 404 "com.unity.editor.headless was not found", the account has no headless entitlement), and the "Compile with Unity" step ran under GitHub's implicit `bash -e`, so it failed the job before the reference-compile fallback (which passed, exit 0, from run 1145) could stand in. Fix forward on `claude/charming-fermi-0l7h1x`: explicit `set +e`, fail only when the exit is not a licence failure. The licence itself still needs a UNITY_LICENSE (.ulf) or UNITY_SERIAL in the unity-ci environment (#2311) |
 
 ## Incidents
 
 One entry per incident `/trunk-doctor` handled, newest first. Shape: went red, cause, introduced by, red for, fix,
 pushes while red, notes.
+
+### 2026-12-10 18:04 UTC: the Stoat check still pins the stone sizes #2719 shrank
+
+- **Went red:** guard run 48611772347 (run 1841) on `18e2df615d` (#2718, docs and a model constant only). The cause
+  was the push before it, #2719 (`claude/stoat-smaller-stones`, Yash), whose own run was cancelled by #2718's push.
+  Last green: run 1837, `7454ee78e0`.
+- **Cause (class: generator):** `author_stoat_assets.py --check`: "the Mass row 'stoneScalePerPetal: 0.5' / 'stoneScaleMax:
+  8' is missing or changed". #2719 shrank the stone to 70% (0.305, 5.6) on purpose and did not update the pinned rows.
+  Passes on `7454ee78e`, fails on `ad329791fc`.
+- **Fix:** fix forward (Caleb, 2026-12-10): the pinned rows and the negative control read the new values. 120 generators
+  OK. Tracking issue: #2720.
+
+### 2026-12-09 19:47 UTC: the Stoat feel pass moves Regatta's modelled spread past 6.1x
+
+- **Went red:** guard run 48389967694 (run 1822) on `e92d9ab7c6`, #2707 (`claude/stoat-feel-pass`) by Yash, merged by
+  Yash. Last green: run 1816, `85e9ac404e`. Two more pushes (Garrett, #2706 and #2714) landed on the red trunk.
+- **Cause (class: generator):** `author_regatta_assets.py --check`: "tuned lap-time spread exceeds 6.1x" at I1 7.93x,
+  I2 7.30x, I3 6.72x, I4 6.64x. #2707 lowered the Stoat's cruise (48 -> 42) and `catchWarpShare` (1.15 -> 0.8), both
+  read by `regatta_balance.py`'s `stoat_model`, so its modelled Time-10 race went to 141-172 s against the Rhino's
+  17.8-25.9 s. The change was right for the vessel; the Regatta model had no rung that reached it. Passes on
+  `e92d9ab7c^1`, fails on `e92d9ab7c`.
+- **Fix:** fix forward (Caleb, 2026-12-10): the Stoat held out of `regatta_balance.py`'s field while it is judge-only
+  (`PULLED_FROM_MODEL`), no Stoat file touched. It has been off Regatta's card since 2026-11-17, so no seat changed.
+  `--check` green, 120 generators OK. Yash's #2710 had already fixed it at the vessel (guard green at 17:18, run
+  1837), so the Stoat went back into the model the same day: `REGATTA_BALANCE_PLAN.md`, "The Stoat in the model".
+- **Tracking issue:** #2709.
+
+### 2026-12-01 17:40 UTC: the Glasshouse check compares a line the Gyroid fix rewrote
+
+- **Went red:** guard run 46705081913 on `6423177d83` (#2496). Static validation failed at 17:40:21. A newer push then
+  cancelled the run, so it has no verdict and the measured table has no row for it. Last green: `33e67613bd`.
+- **It was red before the merge.** #2496's own Static validation (run 46703803459) failed at 17:32:39, and it was merged
+  at 17:36:14. The `/ship` gates had not been run on that commit.
+- **Cause (class: generator):** `author_glasshouse_assets.py --check` said "Flora.SpawnOffspring no longer plants a
+  child in its parent's domain". The code still does. `cdafa38aa8` changed `inherit: _variantPick` to
+  `inherit: OffspringVariantPick`, and the check compares the whole line. Both logs show only this error, and on
+  `6423177d83` every later Static validation step passed.
+- **Fix:** #2498 (`455789392b`). The check expects the new line and also requires the default variant to be the plant's
+  own. Its Static validation passed at 17:43:57 (116 generator checks, 0 errors), 50 seconds after it was merged at
+  17:43:07 as `cc9d654828`. The guard on that commit (run 46706414484) passed at 17:59:43.
+- **Not a Unity compile.** On `6423177d83`, the Unity compile was cancelled with no result. On `cc9d654828`, the licence
+  did not activate in four attempts, so the 2026-11-21 fallback below ran the reference compile on player code only:
+  0 errors in project code and 4 missing-type errors it could not verify. `Unity.Cinemachine`,
+  `Unity.InputSystem.ForUI` and `Unity.RenderPipelines.Universal.2D.Runtime` did not compile there, so the game code
+  was compiled without them. It compiled no editor code and ran no edit-mode tests. `33e67613bd` used the same fallback.
+- **Watch for:** `trunk_doctor.py --gate` skips cancelled and unfinished runs, so it can say GREEN for an older commit.
+  Check that the commit it names is the tip.
 
 ### 2026-11-21 12:32 UTC: the first hosted Unity compile cannot activate a licence
 

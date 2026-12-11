@@ -52,6 +52,9 @@ namespace CosmicShore.Gameplay
 
         public static void Unregister(IOccupant occupant) => s_occupants.Remove(occupant);
 
+        /// <summary>Every hull that may be inside a tube (the lens asks which ride the tube a camera is in).</summary>
+        public static IReadOnlyList<IOccupant> Occupants => s_occupants;
+
         /// <summary>Cargo goes into <paramref name="tube"/> (a carried prism or crystal). Pair with <see cref="Unseal"/>.</summary>
         public static void Seal(Object cargo, object tube)
         {
@@ -71,6 +74,15 @@ namespace CosmicShore.Gameplay
             for (int i = 0; i < s_occupants.Count; i++)
                 if (ReferenceEquals(s_occupants[i].Status, hull)) return s_occupants[i].Tube;
             return null;
+        }
+
+        /// <summary>Whether any hull is inside <paramref name="tube"/> now (its maker or anyone else riding it).</summary>
+        public static bool AnyoneIn(object tube)
+        {
+            if (tube == null) return false;
+            for (int i = 0; i < s_occupants.Count; i++)
+                if (ReferenceEquals(s_occupants[i].Tube, tube)) return true;
+            return false;
         }
 
         /// <summary>The tube carrying <paramref name="cargo"/>, or null.</summary>

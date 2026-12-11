@@ -32,9 +32,28 @@
     q: The Lesson teaches a ship's Time verb. Nothing yet teaches a combo or a role.
     fill: 'The Mentor''s stream is ordered by the ladder of tiers: Pulse and Verb in the Lesson, the kit''s first Combo
       after three races, the Role the first time the player enters a Mass-Space game.'
+  - 'on': p
+    q: 'Activation is one funnel: every new player is led to a flying race. Simulated, a player who came for the Ratel''s
+      puzzle flies 62% of her arcade rounds today and all of them once the gate flips (the Honeyguide''s cards open only
+      after the chain), and leaves (D30 3 to 4%).'
+    fill: 'Activation has doors, each measured on its own: fly (first race finished), solve (first Ratel board played, P14),
+      make (first painting shared, P16), crew (first match with a friend, P15). The first-login guide asks which one and
+      spotlights it.'
+  - 'on': p
+    q: Nothing says how often a new player should win their first ten rounds. Simulated against an I1 AI of strength 0.15,
+      a non-flyer takes first in 16% of them, a commuter 32%, the teen core 37%.
+    fill: 'Target: a new player takes first in at least half of their first ten rounds, read from game_completed placement
+      in the first sittings. The I1 AI reaches it with fun, suboptimal behaviour loops (the AI complexity rule), never random
+      mistakes.'
+  - 'on': npx
+    q: 'Activation has one door: first launch, the spotlight, a Lesson that flies a Time verb. Two of the six journeys (Mira,
+      the night crew) arrive by invite and never pass through it, and Mira does not want to fly at all.'
+    fill: 'Activation starts where the player arrived: an invite starts in the inviter''s party and the seat it named, and
+      the Lesson for that seat (a crew board, a hull) runs there.'
   src:
   - Docs/ACTIVATION.md
   - Docs/ModePreview/TRAINING_PLAN.md
+  - Docs/LoopAtlas/sim/REPORT.md
 - id: arc.unlock
   parent: era
   at: 3
@@ -53,8 +72,9 @@
   reps: '4'
   repsOf: quests before the Hangar
   now:
-    s: dark
-    note: Scurry, Hex Race, Joust, Maelstrom, then the Vessel Hangar. Stood down by the master unlock.
+    s: built
+    note: A quest clears at I2, so the chain is about four to eight wins, and I3 and I4 stay the ladder's challenge after
+      the Hangar.
   holes:
   - 'on': np
     q: The chain orders 4 cards. About 80 others have no order, so after the Hangar opens nothing says what to play next.
@@ -63,6 +83,7 @@
   src:
   - Docs/MENU_PROGRESSION_AND_IAP.md section 2
   - Docs/QUEST_TRACK_AND_BREADCRUMB.md
+  - Docs/LoopAtlas/sim/REPORT.md
 - id: arc.fleet
   parent: era
   at: 4
@@ -82,8 +103,11 @@
   repsOf: wins per vessel (200 a win, 4000 a vessel)
   now:
     s: part
-    note: 'The economy is live: the winner is paid 200, everyone else nothing; five vessels cost 4000 each. Twenty-three
-      hulls exist; most are not priced or in the shipping list.'
+    note: 'Five vessels cost 4000 each. Since 2026-11-29 arcade and arena rounds pay no crystals (2d0e07964), and since
+      2026-12-02 the scoreboard''s crystal pay is deleted, not switched off (abca67a8e). Crystals now come from voyage docks
+      (VoyageRun, capped per dock), paintings (PaintingPay) and the daily Toy Box activity. Twenty-three hulls exist; most
+      are not priced or in the shipping list. Since 2026-12-11 (PR 2817): a voyage seat''s dimmed vessel shows its crystal
+      price and your crystals, and its button opens it in the Hangar. Not flown.'
   prop:
     s: change
     note: Crystals get a second sink so the loop does not end with the last vessel.
@@ -95,9 +119,35 @@
     q: Which of the 23 hulls ship, at what price and in what order, is not decided beyond the first five.
     fill: 'Price by how many loops a hull opens: a solo hull 4000, a crew vessel 6000 because it opens a second seat for
       a friend.'
+  - 'on': np
+    q: A daily arena player owns all seven priced vessels by day 12 to 14 and holds about 60,000 crystals nobody can spend
+      by day 42 (simulated). P7's three sinks add about nine days. A casual or puzzle player never reaches the first vessel
+      at all.
+    fill: 'Two ends to fix. For the core: open the other hulls over the Tides (one or two per Tide), so the fleet has a
+      new goal every six weeks, and keep P7''s sinks. For the casual end: their first vessel comes from the doors they play
+      (a solved board, a shared painting, a daily job), not only from placing.'
+  - 'on': n
+    q: 'Today the master unlock owns every vessel, so crystals buy nothing and no playtest can measure the economy: whatever
+      testers earn is banked and never spent.'
+    fill: A tester build that keeps the unlock for modes and the Hangar but locks vessels, so the earn-to-buy step can be
+      watched before launch.
+  - 'on': npx
+    q: Only the winner is paid. In a group of friends who beat each other, the one who wins least owns nothing new after
+      two weeks; in the night crew journey that friend leaves on day 17 and the crew shrinks.
+    fill: Pay a team win to every seat on the team, crew seats included, and pay a little for finishing, so a friend's fleet
+      grows at the group's pace.
+  - 'on': npx
+    q: Since 2026-12-02 winning a round pays nothing (the scoreboard's crystal pay is deleted; RetentionPay.PayDomain is
+      kept). The loop's first phase, Win rounds, no longer feeds Crystals add up, so a player who only plays Arcade or arena
+      games never earns toward a vessel; the earlier holes about paying only the winner now describe a pay that is gone.
+      Is match pay coming back, or does the fleet now grow from voyages and the Toy Box only?
+    fill: 'Decide one of two shapes and redraw the loop to it: match pay returns in the party-pay form (every seat on a
+      winning team, a little for finishing), or the loop''s first phase becomes Dock a voyage and the arcade feeds the fleet
+      through what it trains, not through crystals.'
   src:
   - Docs/ECONOMY_AND_PRICING.md
   - Docs/MENU_PROGRESSION_AND_IAP.md section 2c
+  - Docs/LoopAtlas/sim/REPORT.md
 - id: fleet
   parent: arc.fleet
   at: 3
@@ -115,7 +165,6 @@
 - id: arc.flower
   parent: era
   at: 4
-  in: x
   name: The vessel's flower
   tier: 6
   kind: loop
@@ -134,11 +183,11 @@
   drivers: [mastery, own, goal]
   reps: '3'
   repsOf: petals per vessel
-  prop:
-    s: add
-    note: Proposal P8. It gives every card an order, makes 'arcade trains for arena' visible to the player, and reuses the
-      petal shape the HUD already teaches.
   src: [proposal]
+  now:
+    s: part
+    note: 'Since 2026-12-11 (PR 2837): three petals per hull, lit by a win at I3 or above in its Time, Charge or Mass-Space
+      game, saved per account, shown once on the scoreboard and on the Hangar tile. Not flown.'
 - id: arc.squad
   parent: era
   at: 4
@@ -193,9 +242,11 @@
   - Docs/Pilots/CALLSIGNS.md
   prop:
     s: change
-    note: 'Since 2026-11-19 every account holds one crew of 18 dealt from the 126 painted pilots (commit 5a34332f9). Make
-      that dealt crew the start of this loop: recruiting becomes choosing which of your 18 to seat, and standing is earned
-      per pilot of that crew, so the device-side standing stand-in and the dealt crew are one roster instead of two.'
+    note: 'Since 2026-11-21 the painted pool holds 324 pilots (PRs 2318, 2328: 17 roster crews, each pilot a species pair
+      no earlier one had), and an account is dealt 18 of them once (PaintedCrewSO). Make the dealt crew the start of this
+      loop and the other ~300 its recruit pool: "Recruit a pilot" at port offers someone outside your crew, a species pair
+      you do not hold yet, and standing is earned per pilot. Each new painted batch then restocks the port, a reason to
+      come back that the Returner persona lacks (loop_timescale_sim, PR 2338: Returner 12% at D30 with every fix).'
 - id: arc.hoard
   parent: era
   at: 3
@@ -245,8 +296,14 @@
     q: A saga does not run again, so four sagas are a fixed amount of story. 'A season could reseed it' is a default, not
       a decision.
     fill: Each Tide reseeds one saga and adds one, so there is always an unfinished thread.
+  - 'on': np
+    q: 'Four sagas of three chapters last a weekend-binge group about three weekends (simulated: spent by day 19 to 20 in
+      a third of the Night Crew''s runs as planned, in all of them with chapters and one currency).'
+    fill: Each Tide reseeds one saga (era.tide phase 3), so a binge group meets a new chapter every six weeks, and a saga's
+      chapter length follows the voyage chapter (P13), not a whole voyage.
   src:
   - Docs/Voyages/DEPTH.md section 5
+  - Docs/LoopAtlas/sim/REPORT.md
 - id: arc.social
   parent: era
   at: 0
@@ -266,20 +323,45 @@
   reps: null
   repsOf: sittings with a friend
   now:
-    s: built
-    note: The party lobby, invites, friends and AI backfill exist. Crew vessels (two to four seats on one hull) are local
-      only until networked.
-  prop:
-    s: change
-    note: 'A crew vessel''s empty seat is the invite: ''fly the kite on my Wrasse''.'
+    s: part
+    note: 'A party match pays every member by the party''s best placing. Losing still pays nothing in solo play, as decided.
+      Since 2026-12-11 (PR 2814): the Orca, Wrasse, Goby and Honeyguide list their seats (Grouper+Wrasse, Goby+Pistol, Honeyguide+Ratel)
+      and their rider seats are networked (Docs/CREW_STATIONS.md); every empty seat a friend could take shows Invite, which
+      opens the party panel''s friends list. Counting a friend''s seat pick as party-up is not built. Not flown. Since 2026-12-11
+      (PR 2838): after two people on one team beat a card''s AI together, both scoreboards name the pair''s rung and the
+      next (''You two beat Easy. Next: Medium.''), stored per pair and card on the device. The rematch at the next level
+      is not built.'
   holes:
   - 'on': np
     q: Nothing a party does together lasts past the sitting, so a friend is a reason to play tonight and not a reason to
       return.
-    fill: 'A party shares one voyage record: the Ark, its hoard and the saga thread belong to the party that sailed it.'
+    fill: 'A party shares one voyage record: the Ark, its hoard and the saga thread belong to the party that sailed it.
+      Since 2026-11-21 friends follow the host into one voyage and sail one Ark domain the host picks and friends vote on
+      (commits 00373d12f, 2d72d986f), so the party the record would belong to now exists.'
+  - 'on': np
+    q: Since 2026-11-21 a party on two builds is kept apart (the protocol version gates matchmaking and every join by id,
+      commit 8697ef19f) and the friend sees only a mismatch toast, so the older friend has no way back to the party from
+      that moment. The live flags' update wall (commit 7324953ba) answers only the flags' minimum version, not a friend's
+      newer build.
+    fill: The protocol mismatch toast carries the live flags' per-platform update link for whichever side is older, so a
+      split party ends in an update instead of a lost evening.
+  - 'on': np
+    q: 'A group of four meets three seats everywhere: a squad, a voyage party, a team in Brood Rush. Simulated, one of the
+      Night Crew sits out 47% of their team matches. No crew vessel has an arena card, so a crew vessel cannot take the
+      fourth.'
+    fill: 'P15: every crew vessel seats at least one arena card and a voyage squad, so two people share one seat and four
+      friends fit three seats.'
+  - 'on': n
+    q: Party up has no measure. In the 2-5 Dec tests a joiner saw the rest of the party only 17 to 20 s after being seated
+      (B57), and a guest bounced when the host left was told the re-hosted party was full (B58); both fixes merged on 2026-12-07
+      (Docs/Reports/MULTIPLAYER.md).
+    fill: Count party up from the join press to every member shown, with a target under 2 s (the report's test 1), and a
+      re-host that seats a returning friend on the first Join within 30 s (test 2).
   src:
   - Docs/claude/MULTIPLAYER_AND_SOCIAL.md
+  - Docs/Reports/MULTIPLAYER.md
   - Docs/Voyages/PARTY.md
+  - Docs/LoopAtlas/sim/REPORT.md
 - id: arc.replay
   parent: era
   at: 3

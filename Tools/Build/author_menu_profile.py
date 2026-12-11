@@ -65,7 +65,8 @@ S = dict(
 )
 # Rev 10 (section 56): the pilot record window's data.
 VESSEL_LIST = "Assets/_SO_Assets/Classes/SO_Classlist_Classes.asset"   # the Hangar's roster (HangarScreen.ShipList)
-CAPTAIN_LIST = "Assets/_SO_Assets/Captains/Elemental/ElementalCaptains.asset"
+# The painted pilots' close-ups: the favourite pilot's portrait and the picker's tiles (the crew, 2026-11-29).
+PILOT_SCENES = "Assets/_SO_Assets/Pilots/PilotSceneCatalog.asset"
 SOUNDTRACK_ASSET = "Assets/_SO_Assets/Audio/Soundtrack.asset"
 SOUNDTRACK_GUID = "6a1c3e5b7d9f4b2a8c0e1f3a5b7c9d10"
 # The nine tracks in event:/Music/Music today (the FMOD project's Music event, a random multi-sound).
@@ -421,30 +422,25 @@ KINDS = (("Starter", "Yours from the start", "NeutralLightest", None),
          ("ColorBlind", "Color Blind supported (Free)", "TextLight", "chrome_eye"),
          ("Premium", "Premium", "Purchase", "chrome_crystal"))
 FILTERS = (("All", "All"), ("ColorBlind", "Color Blind supported (Free)"), ("Premium", "Premium"))
-TIERS = 3
-TRAIL = 4
-HULL_LIT_MAT = M._lattice_guid("hull_lit_mat")   # Hull_Lit.mat: the near-black hull renders lifted and rimmed (section 73)
 TILE_SEA_ALPHA = 0.35                            # the tiles' sea lines sit back so the prisms and hulls read (section 190)
-# One hull per domain for the Vessels tile: each SO_Class_<Hull>.IconActive (the vessel selector's icon).
-VESSEL_ICONS = (("Squirrel", "5d8f022f56d65ef4fae2cea4428a990f"), ("Sparrow", "ba44f040361ef7a48bc5af4f07dc0123"),
-                ("Dolphin", "c07463db6e8244c45b639760efd18f9e"), ("Manta", "3cf78c88592fff3419945dc7d6a4889a"))
-NOSE = 40                          # the board's assumption; the game's icons each have their own (ICON_POSE)
-# Each IconActive's own pose, measured from its alpha (principal axis, and the centroid against the 256 px canvas;
-# section 190): (nose degrees above level, centroid x, centroid y). A hull is turned by its own nose and placed by its
-# centroid, so it sits on its trail's line.
-ICON_POSE = {"Squirrel": (28, 132, 129), "Sparrow": (15, 128, 128), "Dolphin": (25, 124, 129), "Manta": (35, 144, 115)}   # Manta by eye: its blobs give no clear axis (elongation 2.6)
-# The Codex's crystal renders (author_menu_codex.py, its Elements page): (name, centre x as a fraction of the tile, top, size).
-CRYSTALS = (("omni", 0.5, 40, 92), ("charge", 0.12, 54, 46), ("mass", 0.12, 112, 46), ("space", 0.88, 54, 46),
-            ("time", 0.88, 112, 46))
+# The 3D pictures (ColorSetPreviewStage; Shombith, 2026-11-29: "put actual vessel ark and prisms including danger and
+# other stuff important so the user can see exactly what changes not 2D icons"): the world behind the page and the
+# Prisms, Vessels and Ark tiles are rendered from the game's own prisms, hulls and Ark in the domain materials the
+# preview repaints. The stage's numbers are its script defaults; these are the assets it draws.
+STAGE_SCRIPT = C.script("ColorSetPreviewStage")
+VESSEL_PREFABS = "Assets/_SO_Assets/Vessel Prefab Container.asset"
+ARK_MODEL = "Assets/_SO_Assets/Toys/ArkRoundModel.asset"
+PRISM_MESH = "Assets/_Models/Testing/Prism.asset"   # the trail prisms' mesh (Prism Interactive, Squirrel Prism, ...)
+# One hull per domain (Jade, Ruby, Gold, Blue), as the icons were: VesselClassType Squirrel, Sparrow, Dolphin, Manta.
+STAGE_FLEET = (6, 11, 2, 1)
+STAGE_ARK_DOMAIN = 3                                # Domains.Blue: the world's three lanes are Ruby, Gold and Jade
+# The three rendered tiles, in order (the Menus tile is the fourth): (node key, title, the word on what it shows).
+TILE_PICTURES = (("Prisms", "Prisms", "shields and danger"), ("Vessels", "Vessels and trails", "every team"),
+                 ("Ark", "The Ark", "its prism hull"))
 # The world behind the page (section 189): the board's world (r112_colour_sets_catalog.world, the same seed), in the UI.
 WORLD_W, WORLD_H = 1920, 996
-WORLD_PRISMS = 46
 WORLD_CENTRES = {"jade": (.2, .44), "ruby": (.8, .36), "gold": (.52, .26), "blue": (.44, .72)}
 DOMAIN_KEYS = ("jade", "ruby", "gold", "blue")
-# (domain, the cubic its vessel flies (fractions of the world), scale): Ruby top left, Gold right, Jade the hero.
-WORLD_LANES = (("ruby", ((.02, .2), (.14, .16), (.22, .1), (.32, .12)), .62),
-               ("gold", ((1.02, .62), (.94, .58), (.9, .48), (.84, .44)), .72),
-               ("jade", ((-.01, .86), (.25, .8), (.42, .52), (.66, .32)), 1.0))
 SCROLL_INTO = K.kit_script("KitScrollIntoView")
 ROW_SCRIPT = C.script("ColorSetRowView")
 
@@ -528,28 +524,6 @@ def card_sea(parent, key, inset=4, alpha=1.0):
     return sea
 
 
-def hull_at(parent, key, name, hull, cx, cy, size, heading):
-    """A hull icon flying along `heading` (degrees above level) with its visual centre at (cx, cy) in page units."""
-    nose, gx, gy = ICON_POSE[hull]
-    rot = heading - nose
-    ox, oy = (gx - 128) * size / 256, -(gy - 128) * size / 256      # the centroid's offset, y up
-    c, s_ = math.cos(math.radians(rot)), math.sin(math.radians(rot))
-    rx, ry = ox * c - oy * s_, ox * s_ + oy * c                      # turned with the icon
-    guid = dict(VESSEL_ICONS)[hull]
-    return hull_node(parent, key, name, TL(round(cx - rx - size / 2), round(cy + ry - size / 2), round(size), round(size)),
-                     guid, rot=round(rot, 1))
-
-
-def hull_node(parent, key, name, r, guid, rot=0):
-    """A vessel's IconActive drawn with Hull_Lit.mat (lifted toward grey, edged in white: the renders are near black),
-    its Image colour the domain's vessel colour, painted at run time."""
-    n = tint_node(parent, key, name, r, guid, rot=rot)
-    n.comps = [(k_, cid, (lambda body: (lambda ctx, go: body(ctx, go).replace(
-        "  m_Material: {fileID: 0}\n", f"  m_Material: {{fileID: 2100000, guid: {HULL_LIT_MAT}, type: 2}}\n", 1)))(b))
-               if k_ == "img" else (k_, cid, b) for k_, cid, b in n.comps]
-    return n
-
-
 def big_name(node, size=NAME_SIZE):
     """The hero name: Display's face at the board's size (no KitText, which would set the role's size back)."""
     base = text("", "Display", tok("TextLight"))
@@ -580,73 +554,12 @@ def build_colour_sets(root):
     pg.add("colours", 114, lambda ctx, go: mono(go, S["colours"], colour_sets_body(ctx)))
 
 
-def _rand(seed):
-    s_ = seed & 0x7FFFFFFF
-
-    def r():
-        nonlocal s_
-        s_ = (s_ * 1103515245 + 12345) & 0x7FFFFFFF
-        return s_ / 0x7FFFFFFF
-    return r
-
-
-def _bez(p, t):
-    (x0, y0), (x1, y1), (x2, y2), (x3, y3) = p
-    m = 1 - t
-    x = m ** 3 * x0 + 3 * m * m * t * x1 + 3 * m * t * t * x2 + t ** 3 * x3
-    y = m ** 3 * y0 + 3 * m * m * t * y1 + 3 * m * t * t * y2 + t ** 3 * y3
-    dx = 3 * m * m * (x1 - x0) + 6 * m * t * (x2 - x1) + 3 * t * t * (x3 - x2)
-    dy = 3 * m * m * (y1 - y0) + 6 * m * t * (y2 - y1) + 3 * t * t * (y3 - y2)
-    return x, y, math.degrees(math.atan2(dy, dx))
-
-
-def world_layout():
-    """The world's prisms and vessels, in page units: [(x, y, w, rot_ui, domain, tier, alpha)] back to front, and
-    [(x, y, size, rot_ui, domain)]. The board's world (r112_colour_sets_catalog.world, seed 11) at 1920 x 996: near
-    prisms large and opaque, far ones small and faint; each lane a line of prisms across the flight path, its hull's
-    icon at the head (SVG angles are clockwise, a UI rotation counter-clockwise, hence the sign)."""
-    w, h = WORLD_W, WORLD_H
-    r = _rand(11)
-    sc = min(w, h) / 864
-    for _ in range(int(60 * w * h / (1840 * 864)) + 8):   # the board's stars, drawn first from the same stream
-        r(), r(), r(), r()
-    items = []
-    for i in range(WORLD_PRISMS):
-        d = i % 4
-        cx, cy = WORLD_CENTRES[DOMAIN_KEYS[d]]
-        z = r()
-        x = (cx + (r() - .5) * .44) * w
-        y = (cy + (r() - .5) * .4) * h
-        t = 0 if r() < .62 else (1 if r() < .7 else 2)
-        size = sc * (12 + z * z * 44)
-        items.append((z, x, y, size, d, t, (r() - .5) * 70))
-    items.sort()
-    prisms = [(x, y, size, -rot, d, t, round(.45 + z * .55, 3)) for z, x, y, size, d, t, rot in items]
-    vessels = []
-    for dom, pts, a in WORLD_LANES:
-        d = DOMAIN_KEYS.index(dom)
-        pts = [(px * w, py * h) for px, py in pts]
-        samples = [_bez(pts, i / 400) for i in range(401)]
-        marks, run, last = [], 0.0, samples[0]
-        for sx, sy, ang in samples[1:]:
-            run += math.hypot(sx - last[0], sy - last[1])
-            last = (sx, sy, ang)
-            if run >= 26 * sc * a:
-                marks.append((sx, sy, ang))
-                run = 0.0
-        marks = marks[:-2]
-        for j, (x, y, ang) in enumerate(marks):
-            prisms.append((x, y, 15 * sc * a, -ang, d, 0, round(a * (.35 + .65 * j / max(1, len(marks))), 3)))
-        hx, hy, ha = samples[-1]
-        vessels.append((hx, hy, 120 * sc * a, -ha, d))   # the heading, degrees above level (page y runs down)
-    return prisms, vessels
-
-
 def build_world(pg):
-    """The preview behind the page (Shombith on the build: "Where is the whole background preview image?"): the
-    board's world in the UI - the sea, each domain's glow, prisms in depth, three vessels laying prism trails - every
-    colour painted from the set shown (ProfileColorSetsPanel.PaintWorld). The sea is 80 % opaque, so the real cell,
-    which wears the set too, still moves behind it."""
+    """The preview behind the page (Shombith on the build: "Where is the whole background preview image?"): the sea,
+    each domain's glow (ProfileColorSetsPanel.PaintWorld), and over them the stage's render of the world - the Ark, three
+    vessels laying prism trails, prisms of every kind in depth - in the real materials the preview repaints (a RawImage
+    that starts switched off; ColorSetPreviewStage switches it on with its first frame). The sea is 80 % opaque, so the
+    real cell, which wears the set too, still moves behind it."""
     k = "ColourSets/World"
     wd = pg.child(N(k, "World", STRETCH))
     sea = wd.child(N(f"{k}/Sea", "Sea", STRETCH))
@@ -655,12 +568,7 @@ def build_world(pg):
         cx, cy = WORLD_CENTRES[dom]
         tint_node(wd, f"{k}/Wash{d}", f"Wash{DOMAIN_NAMES[d]}", TL(round(cx * WORLD_W - 620), round(cy * WORLD_H - 380), 1240, 760),
                   K.kit_sprite("kit_ring_glow"), preserve=False)
-    prisms, vessels = world_layout()
-    for i, (x, y, size, rot, *_rest) in enumerate(prisms):
-        ph = size * 2.3
-        prism_nodes(wd, f"{k}/P{i}", TL(round(x - size / 2), round(y - ph / 2), round(size, 1), round(ph, 1)), rot=round(rot, 1))
-    for i, (x, y, size, rot, _) in enumerate(vessels):
-        hull_at(wd, f"{k}/Vessel{i}", f"Vessel{i}", VESSEL_ICONS[_][0], x, y, size, rot)
+    render_node(wd, f"{k}/Render", "Render", STRETCH)
     # The words' backing: the world darkens toward the foot, where the name, the pigments and the tiles sit.
     fade = wd.child(N(f"{k}/Fade", "Fade", TL(0, 360, WORLD_W, 260)))
     fade.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image((0.0, 0.004, 0.04, 0.9), K.kit_sprite("kit_fade_v"), False))
@@ -711,36 +619,26 @@ def tile_frame(parent, key, name, r, title, sub):
     return t
 
 
+def render_node(parent, key, name, r):
+    """A picture ColorSetPreviewStage renders into: a RawImage switched off until its first frame (no texture draws
+    white)."""
+    n = parent.child(N(key, name, r))
+    n.add("cr", 222, K.canvas_renderer()).add("raw", 114, C.raw_image(enabled=False))
+    return n
+
+
 def build_tiles(pg):
-    """What the set repaints, each tile painted from the set shown: prisms in three shields, vessels with their prism
-    trails, crystals, menus (ColorSetUITheme)."""
+    """What the set repaints: the game's own prisms in every kind (plain, shielded, super-shielded, danger), its vessels
+    laying prism trails and the Ark with its prism hull, each rendered in 3D by ColorSetPreviewStage (the component on
+    this node) in the real domain materials; and menus in the set's UI theme (ColorSetUITheme)."""
     k = "ColourSets/Tiles"
     tiles = pg.child(N(k, "Tiles", TL(TILES_X, TILES_Y, TILES_W, TILES_H)))
     tw = (TILES_W - 3 * TILE_GAP) // 4
     x = lambda i: i * (tw + TILE_GAP)
-    # Prisms: a column per domain, its plain, shielded and super-shielded prism stepping down and right.
-    p = tile_frame(tiles, f"{k}/Prisms", "Prisms", TL(x(0), 0, tw, TILES_H), "Prisms", "three shields")
-    for d in range(4):
-        for t in range(TIERS):
-            prism_nodes(p, f"{k}/Prisms/P{d}{t}", TL(34 + d * 66 + t * 12, 44 + t * 44, 20, 44), rot=12)
-    # Vessels and trails: a cell per domain, its hull at the head of a line of prisms, on that line (section 190: the
-    # vessel used to sit to one side of where its trail pointed). The trail rises at HEADING; each prism stands across
-    # it; the hull's nose is turned from NOSE onto the same heading.
-    v = tile_frame(tiles, f"{k}/Vessels", "Vessels", TL(x(1), 0, tw, TILES_H), "Vessels and trails", "every team")
-    heading, step, pw, ph, hull = 18, 17, 11, 25, 60
-    ux, uy = math.cos(math.radians(heading)), -math.sin(math.radians(heading))   # page y runs down
-    for d, (name, guid) in enumerate(VESSEL_ICONS):
-        sx, sy = 16 + (d % 2) * (tw - 16) // 2, 92 + (d // 2) * 66              # the trail's oldest prism, centred
-        for j in range(TRAIL):
-            px, py = sx + ux * step * j, sy + uy * step * j
-            prism_nodes(v, f"{k}/Vessels/T{d}{j}", TL(round(px - pw / 2), round(py - ph / 2), pw, ph), rot=heading)
-        reach = step * (TRAIL - 1) + step + hull * 0.42                        # the hull's centre, just past the newest prism
-        hull_at(v, f"{k}/Vessels/Hull{d}", f"Hull{name}", name, sx + ux * reach, sy + uy * reach, hull, heading)
-    # Crystals: the Codex's own renders (its Elements page), the Omni crystal large among the four elemental ones.
-    c_ = tile_frame(tiles, f"{k}/Crystals", "Crystals", TL(x(2), 0, tw, TILES_H), "Crystals", "omni and elemental")
-    for i, (name, cx, cy, sz) in enumerate(CRYSTALS):
-        tint_node(c_, f"{k}/Crystals/{name.capitalize()}", name.capitalize(), TL(round(cx * tw - sz / 2), cy, sz, sz),
-                  K.meta_guid(f"Assets/_Graphics/Codex/ethirion_{name}.png"))
+    view = TL(6, 36, tw - 12, TILES_H - 42)
+    for i, (key, title, sub) in enumerate(TILE_PICTURES):
+        t = tile_frame(tiles, f"{k}/{key}", key, TL(x(i), 0, tw, TILES_H), title, sub)
+        render_node(t, f"{k}/{key}/View", "View", view)
     # Menus: a panel in the set's UI theme with a picked card, a plain card, a call to action and a purchase.
     m = tile_frame(tiles, f"{k}/Menus", "Menus", TL(x(3), 0, tw, TILES_H), "Menus", "panels, picks, buttons")
     mw = tw - 48
@@ -749,6 +647,22 @@ def build_tiles(pg):
     tint_node(m, f"{k}/Menus/Line", "Line", TL(38 + mw // 2 - 8, 60, mw // 2 - 20, 40), K.kit_sprite("kit_sliver10_line1"), sliced=True, preserve=False)
     tint_node(m, f"{k}/Menus/Cta", "Cta", TL(38, 116, mw // 2 - 20, 38), K.kit_sprite("kit_sliver10_fill"), sliced=True, preserve=False)
     tint_node(m, f"{k}/Menus/Purchase", "Purchase", TL(38 + mw // 2 - 8, 116, mw // 2 - 20, 38), K.kit_sprite("kit_sliver10_fill"), sliced=True, preserve=False)
+    tiles.add("stage", 114, lambda ctx, go: mono(go, STAGE_SCRIPT, stage_body(ctx)))
+
+
+def stage_body(ctx):
+    k = "ColourSets/Tiles"
+    prism = K.meta_guid(PRISM_MESH)
+    return (f"  worldView: {ref(ctx.c('ColourSets/World/Render', 'raw'))}\n"
+            + "".join(f"  {field}: {ref(ctx.c(f'{k}/{key}/View', 'raw'))}\n"
+                      for field, (key, *_r) in zip(("prismsView", "vesselsView", "arkView"), TILE_PICTURES))
+            + f"  prefabs: {asset_ref(VESSEL_PREFABS)}\n"
+            + "  fleet:\n" + "".join(f"  - {v}\n" for v in STAGE_FLEET)
+            + f"  arkModel: {asset_ref(ARK_MODEL)}\n  arkDomain: {STAGE_ARK_DOMAIN}\n"
+            f"  prismMesh: {{fileID: 4300000, guid: {prism}, type: 2}}\n"
+            "  prismSize: {x: 2.1, y: 0.8, z: 4.7}\n  trailPrismSize: {x: 3, y: 0.45, z: 1.1}\n  trailLength: 5\n"
+            "  fieldPrisms: 40\n  fieldSeed: 112\n  turnDegreesPerSecond: 12\n  rockDegrees: 22\n"
+            "  renderRate: 20\n  worldResolution: 1280\n  tileResolution: 512\n")
 
 
 def build_list(pg):
@@ -831,13 +745,8 @@ def row_body(ctx, k):
 
 def world_body(ctx):
     k = "ColourSets/World"
-    prisms, vessels = world_layout()
     seq = lambda name, ids: f"  {name}:\n" + "".join(f"  - {ref(x)}\n" for x in ids)
-    part = lambda p: [ctx.c(f"{k}/P{i}/{p}", "img") for i in range(len(prisms))]
-    return (seq("worldFaces", part("Face")) + seq("worldRims", part("Rim")) + seq("worldLits", part("Lit"))
-            + "  worldPrisms:\n" + "".join(f"  - {{x: {d}, y: {t}, z: {K.f32(a)}}}\n" for *_x, d, t, a in prisms)
-            + seq("worldVessels", [ctx.c(f"{k}/Vessel{i}", "img") for i in range(len(vessels))])
-            + "  worldVesselDomains:\n" + "".join(f"  - {d}\n" for *_x, d in vessels)
+    return (f"  previewStage: {ref(ctx.c('ColourSets/Tiles', 'stage'))}\n"
             + seq("worldWashes", [ctx.c(f"{k}/Wash{d}", "img") for d in range(4)])
             + "  washAlpha: 0.18\n")
 
@@ -846,8 +755,6 @@ def colour_sets_body(ctx):
     k0, k, kt, kl = "ColourSets", "ColourSets/Shown", "ColourSets/Tiles", "ColourSets/List"
     ck = f"{kl}/Scroll/Viewport/Content"
     seq = lambda name, ids: f"  {name}:\n" + "".join(f"  - {ref(x)}\n" for x in ids)
-    prism_parts = lambda part: [ctx.c(f"{kt}/Prisms/P{d}{t}/{part}", "img") for d in range(4) for t in range(TIERS)]
-    trail_parts = lambda part: [ctx.c(f"{kt}/Vessels/T{d}{j}/{part}", "img") for d in range(4) for j in range(TRAIL)]
     words = "".join(f"  {name}: {v}\n" for name, v in COLOUR_WORDS)
     return (f"  recordTab: {ref(ctx.c('Tabs/RecordTab', 'tab'))}\n"
             f"  colourSetsTab: {ref(ctx.c('Tabs/ColourSetsTab', 'tab'))}\n"
@@ -879,10 +786,6 @@ def colour_sets_body(ctx):
             f"  unlockCaption: {ref(ctx.iref('UnlockColourSet', 'Label#tmp'))}\n"
             f"  equippedMark: {ref(ctx.go(f'{k}/Equipped'))}\n"
             f"  shortMark: {ref(ctx.go(f'{k}/Short'))}\n"
-            + seq("prismFaces", prism_parts("Face")) + seq("prismRims", prism_parts("Rim")) + seq("prismLits", prism_parts("Lit"))
-            + seq("vesselIcons", [ctx.c(f"{kt}/Vessels/Hull{d}", "img") for d in range(4)])
-            + seq("trailFaces", trail_parts("Face")) + seq("trailRims", trail_parts("Rim"))
-            + f"  trailLength: {TRAIL}\n"
             + world_body(ctx)
             + f"  menuPanel: {ref(ctx.c(f'{kt}/Menus/Panel', 'img'))}\n"
             f"  menuLine: {ref(ctx.c(f'{kt}/Menus/Line', 'img'))}\n"
@@ -1085,7 +988,7 @@ def record_body(ctx):
     return (f"  group: {ref(ctx.c('Record', 'cg'))}\n"
             "  closeButton: {fileID: 0}\n"
             f"  picker: {ref(ctx.c('Record/Picker', 'picker'))}\n"
-            f"  vessels: {asset_ref(VESSEL_LIST)}\n  captains: {asset_ref(CAPTAIN_LIST)}\n"
+            f"  vessels: {asset_ref(VESSEL_LIST)}\n  scenes: {asset_ref(PILOT_SCENES)}\n"
             f"  vesselBarTint: {K.TOKEN_INDEX['ControlActive']}\n"
             "  nameText: {fileID: 0}\n  flightTimeText: {fileID: 0}\n  gamesText: {fileID: 0}\n  sessionsText: {fileID: 0}\n"
             f"  sinceText: {ref(ctx.c('Pilot/SinceValue', 'tmp'))}\n"
@@ -1131,9 +1034,9 @@ def picker_body(ctx):
         f"    nameText: {ref(ctx.c(f'{k0}/Tile{i}/Name', 'tmp'))}\n"
         f"    lineText: {ref(ctx.c(f'{k0}/Tile{i}/Line', 'tmp'))}\n"
         f"    favouriteMark: {ref(ctx.go(f'{k0}/Tile{i}/Favourite'))}\n" for i in range(PILOT_TILES))
-    return (f"  group: {ref(ctx.c(k0, 'cg'))}\n  captains: {asset_ref(CAPTAIN_LIST)}\n"
+    return (f"  group: {ref(ctx.c(k0, 'cg'))}\n  scenes: {asset_ref(PILOT_SCENES)}\n"
             f"  record: {ref(ctx.c('Record', 'record'))}\n"
-            f"  vesselText: {ref(ctx.c(f'{k0}/Vessel/Name', 'tmp'))}\n"
+            f"  pageText: {ref(ctx.c(f'{k0}/Vessel/Name', 'tmp'))}\n"
             f"  previousButton: {ref(ctx.iref('PickerPrev', 'root#button'))}\n"
             f"  nextButton: {ref(ctx.iref('PickerNext', 'root#button'))}\n"
             "  tiles:\n" + tiles
@@ -1591,7 +1494,9 @@ def validate(files):
 
 def validate_colour_sets(files):
     """Rev 112 D (section 187): the Colour sets page is wired whole, its list grows from one inactive template row, every
-    card (the template row and the four tiles) carries the sea lines, and no heading or filter says a bare "Free"."""
+    card (the template row and the four tiles) carries the sea lines, and no heading or filter says a bare "Free". The
+    world and three tiles are 3D renders (2026-11-29): the stage is wired to the game's own prism mesh, hull table and
+    Ark, and each picture starts switched off."""
     view = files[prefab_path("ProfileView")]
     V = K.FileIds("ProfileView")
     _, body = A.doc_of(view, V("ColourSets#colours"))
@@ -1599,9 +1504,7 @@ def validate_colour_sets(files):
     for m in re.finditer(r"^  (?!m_)(\w+): \{fileID: 0\}", body, re.M):
         raise AssertionError(f"ProfileColorSetsPanel.{m.group(1)} is not wired")
     for name, n in (("headings", 3), ("headingCounts", 3), ("filterCounts", 3), ("kindLabels", 3), ("pairRims", 4),
-                    ("prismFaces", 4 * TIERS), ("prismRims", 4 * TIERS), ("prismLits", 4 * TIERS), ("vesselIcons", 4),
-                    ("trailFaces", 4 * TRAIL), ("trailRims", 4 * TRAIL), ("worldWashes", 4), ("worldVessels", len(WORLD_LANES)),
-                    ("worldFaces", len(world_layout()[0])), ("worldRims", len(world_layout()[0]))):
+                    ("worldWashes", 4)):
         m = re.search(rf"^  {name}:\n((?:  - .*\n)*)", body, re.M)
         got = re.findall(r"\{fileID: (-?\d+)\}", m.group(1)) if m else []
         assert len(got) == n and "0" not in got, f"ProfileColorSetsPanel.{name} needs {n} references (has {len(got)})"
@@ -1612,8 +1515,7 @@ def validate_colour_sets(files):
         raise AssertionError(f"ColorSetRowView.{m.group(1)} is not wired")
     m = re.search(r"m_Name: RowTemplate\n(?:.*\n)*?  m_IsActive: (\d)", view)
     assert m and m.group(1) == "0", "the template row ships active (the panel clones it; the template itself stays hidden)"
-    for key in (f"{row_key}/Sea", "ColourSets/Tiles/Prisms/Sea", "ColourSets/Tiles/Vessels/Sea",
-                "ColourSets/Tiles/Crystals/Sea", "ColourSets/Tiles/Menus/Sea"):
+    for key in [f"{row_key}/Sea", "ColourSets/Tiles/Menus/Sea"] + [f"ColourSets/Tiles/{t}/Sea" for t, *_ in TILE_PICTURES]:
         _, sea = A.doc_of(view, V(f"{key}#img"))
         assert sea and M.SEA_PANEL_MAT in sea, f"{key}: the card has no sea lines (Sea_Panel.mat; Shombith on Rev 112 D)"
     # A RectTransform turns about its pivot: every turned node (prisms, hulls) pivots at its centre (section 190).
@@ -1624,12 +1526,19 @@ def validate_colour_sets(files):
         if rz and abs(float(rz.group(1))) > 1e-6:
             assert "  m_Pivot: {x: 0.5, y: 0.5}\n" in doc, \
                 f"a turned node pivots off its centre and swings off its place ({doc.split(chr(10), 1)[0]})"
-    # The icons and the crystals are real art: an Image whose sprite does not resolve draws a plain square.
-    for hull, guid in VESSEL_ICONS:
-        assert f"m_Sprite: {{fileID: 21300000, guid: {guid}, type: 3}}" in view, f"the {hull} icon is not the vessel's IconActive sprite"
-    for name, *_ in CRYSTALS:
-        g = K.meta_guid(f"Assets/_Graphics/Codex/ethirion_{name}.png")
-        assert f"m_Sprite: {{fileID: 21300000, guid: {g}, type: 3}}" in view, f"the {name} crystal is not the Codex's render"
+    # The 3D pictures: the stage wired whole, to the game's own prism mesh, hull table and Ark, and every picture a
+    # RawImage that starts switched off (a RawImage with no texture draws a white box until the first frame).
+    _, stage = A.doc_of(view, V("ColourSets/Tiles#stage"))
+    assert stage and STAGE_SCRIPT in stage, "ProfileView: no ColorSetPreviewStage on the colour tiles"
+    for m in re.finditer(r"^  (?!m_)(\w+): \{fileID: 0\}", stage, re.M):
+        raise AssertionError(f"ColorSetPreviewStage.{m.group(1)} is not wired")
+    for what, path in (("prism mesh", PRISM_MESH), ("hull table", VESSEL_PREFABS), ("Ark model", ARK_MODEL)):
+        assert f"guid: {K.meta_guid(path)}" in stage, f"ColorSetPreviewStage does not draw the game's own {what} ({path})"
+    for key in ["ColourSets/World/Render"] + [f"ColourSets/Tiles/{t}/View" for t, *_ in TILE_PICTURES]:
+        _, raw = A.doc_of(view, V(f"{key}#raw"))
+        assert raw and C.RAW_IMAGE in raw and "  m_Enabled: 0\n" in raw, f"{key}: the picture must be a RawImage that starts switched off"
+    _, panel = A.doc_of(view, V("ColourSets#colours"))
+    assert re.search(r"^  previewStage: \{fileID: -?[1-9]", panel, re.M), "ProfileColorSetsPanel.previewStage is not wired"
     for words in re.findall(r"^  m_text: (.*)$", view, re.M):
         assert words.strip().strip("'").upper() != "FREE", "a heading or filter says a bare FREE (Rev 112 D: Color Blind supported (Free))"
 
@@ -1656,7 +1565,7 @@ def validate_rev10(files, sc):
     assert studio.count("    tile: {fileID: ") == len(TRACKS), f"the Audio Studio needs {len(TRACKS)} track rows"
     _, rec = A.doc_of(view, V("Record#record"))
     assert rec.count("    fill: {fileID: ") == VESSEL_ROWS, f"the pilot record needs {VESSEL_ROWS} vessel rows"
-    for path in (VESSEL_LIST, CAPTAIN_LIST):
+    for path in (VESSEL_LIST, PILOT_SCENES):
         assert f"guid: {K.meta_guid(path)}" in rec, f"ProfileRecordWindow does not read {path}"
     # Rev 13: the record is the profile's body; ProfileScreen opens it when the screen comes on.
     mount = ViewMount()
@@ -1749,12 +1658,13 @@ def self_test(files):
             re.sub(r"(  priceText: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[prefab_path("ProfileView")], count=1))),
         ("a colour tile without its sea lines", lambda f: f.__setitem__(prefab_path("ProfileView"),
             f[prefab_path("ProfileView")].replace(M.SEA_PANEL_MAT, M.SEA_WINDOW_MAT, 1))),
-        ("the colour panel missing a trail prism", lambda f: f.__setitem__(prefab_path("ProfileView"),
-            re.sub(r"(  trailRims:\n)  - \{fileID: -?\d+\}\n", r"\1", f[prefab_path("ProfileView")], count=1))),
+        ("the preview stage drawing no prisms", lambda f: f.__setitem__(prefab_path("ProfileView"),
+            re.sub(r"(  prismMesh: )\{[^}]*\}", r"\1{fileID: 0}", f[prefab_path("ProfileView")], count=1))),
         ("a heading back to a bare Free", lambda f: f.__setitem__(prefab_path("ProfileView"),
             f[prefab_path("ProfileView")].replace("  m_text: Color Blind supported (Free)\n", "  m_text: Free\n", 1))),
-        ("a vessel icon that does not resolve (a plain square)", lambda f: f.__setitem__(prefab_path("ProfileView"),
-            f[prefab_path("ProfileView")].replace(f"m_Sprite: {{fileID: 21300000, guid: {VESSEL_ICONS[0][1]}, type: 3}}", "m_Sprite: {fileID: 0}"))),
+        ("a 3D picture that ships switched on (a white box)", lambda f: f.__setitem__(prefab_path("ProfileView"),
+            re.sub(r"(m_Enabled: )0(\n(?:  .*\n)*?  m_Script: \{fileID: 11500000, guid: " + C.RAW_IMAGE + ")",
+                   r"\g<1>1\2", f[prefab_path("ProfileView")], count=1))),
         ("a turned prism pivoting at its corner", lambda f: f.__setitem__(prefab_path("ProfileView"), re.sub(
             r"(m_LocalRotation: \{x: 0, y: 0, z: -?0\.[1-9][\d.e-]*, w: [\d.e-]+\}\n(?:  .*\n)*?  m_Pivot: )\{x: 0\.5, y: 0\.5\}",
             r"\1{x: 0, y: 1}", f[prefab_path("ProfileView")], count=1))),

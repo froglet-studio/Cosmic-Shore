@@ -49,6 +49,7 @@ namespace CosmicShore.Data
         public event Action<IRoundStats> OnDebuffHitsLandedChanged;
         public event Action<IRoundStats> OnStrikeHitsLandedChanged;
         public event Action<IRoundStats> OnCombatPointsChanged;
+        public event Action<IRoundStats> OnPetalsTakenChanged;
         public event Action<IRoundStats> OnSwitchesThreadedChanged;
         public event Action<IRoundStats> OnFusesBeatenChanged;
 
@@ -73,12 +74,13 @@ namespace CosmicShore.Data
         int _friendlyPrismsDestroyedLocal, _hostilePrismsDestroyedLocal;
         float _totalVolumeDestroyedLocal, _volumeRestoredLocal, _volumeStolenLocal, _volumeRemainingLocal;
         float _friendlyVolumeDestroyedLocal, _hostileVolumeDestroyedLocal;
+        float _booksTotalLocal;
 
         int _crystalsCollectedLocal, _omniCrystalsCollectedLocal, _elementalCrystalsCollectedLocal;
         float _chargeCrystalValueLocal, _massCrystalValueLocal, _spaceCrystalValueLocal, _timeCrystalValueLocal;
         int _skimmerShipCollisionsLocal, _joustCollisionsLocal, _goalsScoredLocal, _lifeformsKilledLocal;
         int _bulletHitsLandedLocal, _missileHitsLandedLocal, _debuffHitsLandedLocal, _combatPointsLocal;
-        int _strikeHitsLandedLocal;
+        int _strikeHitsLandedLocal, _petalsTakenLocal;
         int _switchesThreadedLocal;
         int _fusesBeatenLocal;
 
@@ -196,6 +198,9 @@ namespace CosmicShore.Data
         readonly NetworkVariable<int> n_CombatPoints =
             new(readPerm: NetworkVariableReadPermission.Everyone, writePerm: NetworkVariableWritePermission.Server);
 
+        readonly NetworkVariable<int> n_PetalsTaken =
+            new(readPerm: NetworkVariableReadPermission.Everyone, writePerm: NetworkVariableWritePermission.Server);
+
         readonly NetworkVariable<int> n_SwitchesThreaded =
             new(readPerm: NetworkVariableReadPermission.Everyone, writePerm: NetworkVariableWritePermission.Server);
 
@@ -221,6 +226,11 @@ namespace CosmicShore.Data
             new(readPerm: NetworkVariableReadPermission.Everyone, writePerm: NetworkVariableWritePermission.Server);
 
         readonly NetworkVariable<float> n_Button3AbilityActiveTime =
+            new(readPerm: NetworkVariableReadPermission.Everyone, writePerm: NetworkVariableWritePermission.Server);
+
+        // The pilot's VC + VD on the Mass-Space volume books (IRoundStats.BooksTotal). Last, so every older
+        // variable keeps its place (protocol 48).
+        readonly NetworkVariable<float> n_BooksTotal =
             new(readPerm: NetworkVariableReadPermission.Everyone, writePerm: NetworkVariableWritePermission.Server);
 
         //–––––––––––––––––––––––––––––––––––––––––
@@ -292,6 +302,7 @@ namespace CosmicShore.Data
             OnDebuffHitsLandedChanged = null;
             OnStrikeHitsLandedChanged = null;
             OnCombatPointsChanged = null;
+            OnPetalsTakenChanged = null;
             OnSwitchesThreadedChanged = null;
             OnFusesBeatenChanged = null;
 
@@ -537,6 +548,20 @@ namespace CosmicShore.Data
             }
         }
 
+        /// <summary>VC + VD on the Mass-Space volume books, replicated (<see cref="IRoundStats.BooksTotal"/>).</summary>
+        public float BooksTotal
+        {
+            get => _booksTotalLocal;
+            set
+            {
+                _booksTotalLocal = value;
+                if (IsSpawned && IsServer) n_BooksTotal.Value = value;
+
+                if (!IsSpawned)
+                    OnAnyStatChanged?.Invoke(this);
+            }
+        }
+
         public int CrystalsCollected
         {
             get => _crystalsCollectedLocal;
@@ -742,6 +767,18 @@ namespace CosmicShore.Data
             }
         }
 
+        public int PetalsTaken
+        {
+            get => _petalsTakenLocal;
+            set
+            {
+                _petalsTakenLocal = value;
+                if (IsSpawned && IsServer) n_PetalsTaken.Value = value;
+
+                RaiseSpecific(OnPetalsTakenChanged);
+            }
+        }
+
         public int SwitchesThreaded
         {
             get => _switchesThreadedLocal;
@@ -923,6 +960,7 @@ namespace CosmicShore.Data
             _debuffHitsLandedLocal      = n_DebuffHitsLanded.Value;
             _strikeHitsLandedLocal      = n_StrikeHitsLanded.Value;
             _combatPointsLocal          = n_CombatPoints.Value;
+            _petalsTakenLocal           = n_PetalsTaken.Value;
             _switchesThreadedLocal      = n_SwitchesThreaded.Value;
             _fusesBeatenLocal           = n_FusesBeaten.Value;
 
@@ -933,6 +971,7 @@ namespace CosmicShore.Data
             _button1AbilityActiveTimeLocal           = n_Button1AbilityActiveTime.Value;
             _button2AbilityActiveTimeLocal           = n_Button2AbilityActiveTime.Value;
             _button3AbilityActiveTimeLocal           = n_Button3AbilityActiveTime.Value;
+            _booksTotalLocal                         = n_BooksTotal.Value;
 
         }
 
@@ -1150,6 +1189,13 @@ namespace CosmicShore.Data
                     RaiseSpecific(OnCombatPointsChanged);
             };
 
+            n_PetalsTaken.OnValueChanged += (_, v) =>
+            {
+                _petalsTakenLocal = v;
+                if (!IsServer)
+                    RaiseSpecific(OnPetalsTakenChanged);
+            };
+
             n_SwitchesThreaded.OnValueChanged += (_, v) =>
             {
                 _switchesThreadedLocal = v;
@@ -1204,6 +1250,12 @@ namespace CosmicShore.Data
             {
                 _button3AbilityActiveTimeLocal = v;
                 RaiseSpecific(OnButton3AbilityActiveTimeChanged);
+            };
+
+            n_BooksTotal.OnValueChanged += (_, v) =>
+            {
+                _booksTotalLocal = v;
+                OnAnyStatChanged?.Invoke(this);
             };
 
             SyncVesselStatsFromNetwork();

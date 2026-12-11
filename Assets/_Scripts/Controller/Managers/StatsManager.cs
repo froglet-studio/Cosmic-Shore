@@ -72,6 +72,8 @@ namespace CosmicShore.Gameplay
             // Event_CombatHitStats must throw here rather than silently un-score every mode.
             if (gameData != null)
                 gameData.OnCombatHitLanded.OnRaised += CombatHitLanded;
+
+            PetalLedger.Credited += PetalsTaken;
         }
 
         void OnDisable()
@@ -84,6 +86,8 @@ namespace CosmicShore.Gameplay
 
             if (gameData != null)
                 gameData.OnCombatHitLanded.OnRaised -= CombatHitLanded;
+
+            PetalLedger.Credited -= PetalsTaken;
         }
 
         void OnDestroy()
@@ -145,7 +149,10 @@ namespace CosmicShore.Gameplay
                 // Server: credit directly. Covers the host's own kills and every AI's (AI
                 // players are server-owned, so their creatures ARE the server's simulation).
                 if (gameData.TryGetRoundStats(killerName, out IRoundStats killerStats))
+                {
                     killerStats.LifeformsKilled++;
+                    CombatHitScoring.CreditCreatureKill(killerStats, gameData.ScoringRule);
+                }
                 return;
             }
 
@@ -229,6 +236,21 @@ namespace CosmicShore.Gameplay
             var local = gameData.LocalPlayer;
             if (local is Player netPlayer && local.IsLocalUser && local.Name == hit.ShooterName)
                 netPlayer.ReportCombatHit_ServerRpc((int)hit.HitClass, hit.SupersededRank);
+        }
+
+        /// <summary>
+        /// The per-attacker petal ledger credited <paramref name="attackerName"/> with
+        /// <paramref name="petals"/> an opponent lost (<see cref="PetalLedger"/>,
+        /// <c>Docs/ElementalAbilitySystem/SILENCE.md</c> §6). Server only, like every stat: a client's
+        /// take reaches the server's ledger through the victim hull's relay
+        /// (<c>NetworkVesselImpactor.ReportPetalsTaken</c>), so it is counted here exactly once. A
+        /// name with no round stats (a creature's prism, a pilot who left) is simply not scored.
+        /// </summary>
+        public void PetalsTaken(string attackerName, int petals)
+        {
+            if (!_allowRecord) return;
+            if (gameData.TryGetRoundStats(attackerName, out IRoundStats stats))
+                stats.PetalsTaken += petals;
         }
 
         public void CrystalCollected(CrystalStats crystalStats)
@@ -322,8 +344,27 @@ namespace CosmicShore.Gameplay
             roundStats.PrismsRemaining++;
             roundStats.VolumeCreated += prismStats.Volume;
             roundStats.VolumeRemaining += prismStats.Volume;
-            gameData.VolumeLedger.AddCreated(roundStats.Name, prismStats.Volume);
+            if (InBooks(prismStats)) gameData.VolumeLedger.AddCreated(roundStats.Name, prismStats.Volume);
+            else return;
+            MirrorBooks(roundStats.Name);
         }
+
+        /// <summary>
+        /// The books moved for these pilots: copy their lines into their replicated round stats
+        /// (<see cref="IRoundStats.BooksTotal"/>), so a game scored on the books (<see cref="ScoringMetric.VolumeBooks"/>)
+        /// reads the same number on every peer. Server only, like every booking.
+        /// </summary>
+        void MirrorBooks(string pilot, string other = null)
+        {
+            var books = gameData.VolumeLedger;
+            if (!string.IsNullOrEmpty(pilot) && gameData.TryGetRoundStats(pilot, out var a))
+                a.BooksTotal = books.Get(pilot).Total;
+            if (!string.IsNullOrEmpty(other) && other != pilot && gameData.TryGetRoundStats(other, out var b))
+                b.BooksTotal = books.Get(other).Total;
+        }
+
+        /// <summary>Does this event move the volume books? Only inside the mode's zone, when it set one (VolumeLedger.Counts).</summary>
+        bool InBooks(in PrismStats s) => gameData.VolumeLedger.Counts(s.HasPosition, s.Position);
 
         /// <summary>
         /// Is a destroyed ENVIRONMENT prism (one with no roster entry - flora, fauna bodies, laid
@@ -371,10 +412,14 @@ namespace CosmicShore.Gameplay
 
             // The books (VolumeLedger): the victim loses the prism and its shell; an attacker on another team gains it
             // as VD. A pilot's own prisms are on every peer, so this server-side path sees every one of them.
-            gameData.VolumeLedger.BookLoss(victimPlayerStats.Name, victimPlayerStats.Domain,
-                hasAttacker ? attackerPlayerStats.Name : null,
-                hasAttacker ? attackerPlayerStats.Domain : Domains.Blue,
-                prismStats.Volume + prismStats.ShieldVolume, prismStats.WasSuperShielded);
+            if (InBooks(prismStats))
+            {
+                gameData.VolumeLedger.BookLoss(victimPlayerStats.Name, victimPlayerStats.Domain,
+                    hasAttacker ? attackerPlayerStats.Name : null,
+                    hasAttacker ? attackerPlayerStats.Domain : Domains.Blue,
+                    prismStats.Volume + prismStats.ShieldVolume, prismStats.WasSuperShielded);
+                MirrorBooks(victimPlayerStats.Name, hasAttacker ? attackerPlayerStats.Name : null);
+            }
         }
 
         /// <summary>
@@ -485,7 +530,9 @@ namespace CosmicShore.Gameplay
             roundStats.PrismsRemaining++;
             roundStats.VolumeRestored += prismStats.Volume;
             roundStats.VolumeRemaining += prismStats.Volume;
-            gameData.VolumeLedger.AddCreated(roundStats.Name, prismStats.Volume);
+            if (InBooks(prismStats)) gameData.VolumeLedger.AddCreated(roundStats.Name, prismStats.Volume);
+            else return;
+            MirrorBooks(roundStats.Name);
         }
 
         public void PrismVolumeModified(PrismStats prismStats)
@@ -500,9 +547,28 @@ namespace CosmicShore.Gameplay
             roundStats.VolumeCreated += prismStats.Volume;
             roundStats.VolumeRemaining += prismStats.Volume;
 
-            // The books split the change by sign (Garrett, 2026-11-18): growing is created, shrinking destroyed, and a
-            // shield's shell going up or coming off rides ShieldVolume. VolumeCreated keeps its legacy signed sum.
-            gameData.VolumeLedger.AddDelta(roundStats.Name, prismStats.Volume + prismStats.ShieldVolume);
+            // The books split the change by sign (Garrett, 2026-11-18): growing is created, shrinking lost. A shield's
+            // shell rides ShieldVolume and nets out: up is created, off takes that credit back (VolumeLedger.AddShieldDelta).
+            // VolumeCreated keeps its legacy signed sum.
+            if (!InBooks(prismStats)) return;
+            gameData.VolumeLedger.AddDelta(roundStats.Name, prismStats.Volume);
+
+            // A shell broken by a pilot of another team is theirs to take: the owner's loss and the breaker's VD, as
+            // if they had destroyed that much of the prism (Prism.BreakShieldsBy). Any other shell change - raised, timed
+            // out, dropped by its owner or a team-mate - nets out of the owner's VC.
+            if (prismStats.ShieldVolume < 0f && !string.IsNullOrEmpty(prismStats.AttackerName)
+                && gameData.TryGetRoundStats(prismStats.AttackerName, out IRoundStats breaker)
+                && breaker.Domain != roundStats.Domain)
+            {
+                gameData.VolumeLedger.BookLoss(roundStats.Name, roundStats.Domain, breaker.Name, breaker.Domain,
+                    -prismStats.ShieldVolume, prismStats.WasSuperShielded);
+                MirrorBooks(roundStats.Name, breaker.Name);
+            }
+            else
+            {
+                gameData.VolumeLedger.AddShieldDelta(roundStats.Name, prismStats.ShieldVolume);
+                MirrorBooks(roundStats.Name);
+            }
         }
 
         /// <summary>
@@ -511,17 +577,28 @@ namespace CosmicShore.Gameplay
         /// (<c>Player.ReportPrismStolen_ServerRpc</c>) and the server's own local detection
         /// share one accounting rule instead of two copies that drift.
         /// </summary>
-        /// <para>A steal counts as both in the volume books (Garrett, 2026-11-18): CREATED for the thief here,
-        /// DESTROYED for the victim in <see cref="DebitPrismSteal"/>. <paramref name="ledgerVolume"/> adds the shell a
-        /// super-steal carries off.</para>
-        internal static void CreditPrismSteal(IRoundStats thief, float volume, VolumeLedger ledger = null, float ledgerVolume = -1f)
+        /// <para>The volume books are not moved here: <see cref="BookSteal"/>.</para>
+        internal static void CreditPrismSteal(IRoundStats thief, float volume)
         {
             if (thief == null) return;
             thief.PrismStolen++;
             thief.PrismsRemaining++;
             thief.VolumeStolen += volume;
             thief.VolumeRemaining += volume;
-            ledger?.AddCreated(thief.Name, ledgerVolume >= 0f ? ledgerVolume : volume);
+        }
+
+        /// <summary>
+        /// A steal in the volume books (Garrett, 2026-11-18: a steal counts as both): the thief's VC, and when it was
+        /// taken from a pilot of another team, that pilot's loss and the thief's VD too. <paramref name="volume"/> is the
+        /// box and any shell the steal carried off. Booked by the server from its OWN field for every thief, local or
+        /// remote - the same field its trail destructions, nucleus control and end count are read from - so the books
+        /// always describe the prisms the server holds (the client's report moves only the legacy counters).
+        /// </summary>
+        internal static void BookSteal(VolumeLedger ledger, IRoundStats thief, IRoundStats victim, float volume)
+        {
+            if (ledger == null || thief == null || volume <= 0f) return;
+            ledger.AddCreated(thief.Name, volume);
+            if (victim != null) ledger.BookLoss(victim.Name, victim.Domain, thief.Name, thief.Domain, volume);
         }
 
         /// <summary>
@@ -531,16 +608,12 @@ namespace CosmicShore.Gameplay
         /// the thief's half, so a remote client's steal inflated the victim's
         /// PrismsRemaining/VolumeRemaining (URCHIN_BACKLOG U2, Docs/ScoringSystem/BUGS.md B19).
         /// </summary>
-        /// <para>In the volume books the victim loses it, and a <paramref name="thief"/> on another team gains it as VD
-        /// as well as the VC <see cref="CreditPrismSteal"/> gave: a steal counts as both.</para>
-        internal static void DebitPrismSteal(IRoundStats victim, float volume, VolumeLedger ledger = null, float ledgerVolume = -1f,
-            IRoundStats thief = null)
+        /// <para>The volume books are not moved here: <see cref="BookSteal"/>.</para>
+        internal static void DebitPrismSteal(IRoundStats victim, float volume)
         {
             if (victim == null) return;
             victim.PrismsRemaining--;
             victim.VolumeRemaining -= volume;
-            ledger?.BookLoss(victim.Name, victim.Domain, thief?.Name, thief?.Domain ?? Domains.Blue,
-                ledgerVolume >= 0f ? ledgerVolume : volume);
         }
 
         public void PrismStolen(PrismStats prismStats)
@@ -555,26 +628,32 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
+            var stealingPlayerName = prismStats.OwnName;
+            if (!gameData.TryGetRoundStats(stealingPlayerName, out IRoundStats stealingPlayerStats))
+                return;
+            var hasVictim = gameData.TryGetRoundStats(prismStats.AttackerName, out IRoundStats victimPlayerStats);
+
+            // The volume books read the server's own field for every thief (BookSteal).
+            if (InBooks(prismStats))
+            {
+                BookSteal(gameData.VolumeLedger, stealingPlayerStats, hasVictim ? victimPlayerStats : null,
+                    prismStats.Volume + prismStats.ShieldVolume);
+                MirrorBooks(stealingPlayerStats.Name, hasVictim ? victimPlayerStats.Name : null);
+            }
+
             // The server must not double-credit a steal a REMOTE player made and then reported
             // for themselves. Same rule as environment kills: each machine accounts only for
             // the players it simulates.
             if (!OwnsAttacker(prismStats.OwnName)) return;
 
-            var stealingPlayerName = prismStats.OwnName;
-            if (!gameData.TryGetRoundStats(stealingPlayerName, out IRoundStats stealingPlayerStats))
-                return;
-
-            float ledgerVolume = prismStats.Volume + prismStats.ShieldVolume;
-            CreditPrismSteal(stealingPlayerStats, prismStats.Volume, gameData.VolumeLedger, ledgerVolume);
+            CreditPrismSteal(stealingPlayerStats, prismStats.Volume);
 
             // A REMOTE player's steal returned at the OwnsAttacker gate above, so its victim is
             // debited where the credit lands: Player.ReportPrismStolen_ServerRpc, which carries
             // the victim's name for exactly this. Each steal is debited once on either path.
-            var victimPlayerName = prismStats.AttackerName;
-            if (!gameData.TryGetRoundStats(victimPlayerName, out IRoundStats victimPlayerStats))
-                return;
+            if (!hasVictim) return;
 
-            DebitPrismSteal(victimPlayerStats, prismStats.Volume, gameData.VolumeLedger, ledgerVolume, stealingPlayerStats);
+            DebitPrismSteal(victimPlayerStats, prismStats.Volume);
         }
 
         public void RegisterAbilityExecuted(AbilityStats abilityStats)

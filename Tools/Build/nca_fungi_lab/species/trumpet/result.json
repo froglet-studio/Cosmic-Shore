@@ -1,0 +1,60 @@
+{
+ "metrics": {
+  "species": "trumpet",
+  "size": 20,
+  "channels": 12,
+  "hidden": 48,
+  "iters": 300,
+  "params": 3516,
+  "best_iou": 0.343,
+  "grown_iou": 0.268,
+  "stability_iou": 0.491,
+  "stability_drift": 0.00761,
+  "regen_iou": 0.511,
+  "wall_secs": 552
+ },
+ "history": [
+  {
+   "it": 0,
+   "loss": 0.02726,
+   "iou": 0.002,
+   "secs": 1
+  },
+  {
+   "it": 50,
+   "loss": 0.02121,
+   "iou": 0.287,
+   "secs": 69
+  },
+  {
+   "it": 100,
+   "loss": 0.01814,
+   "iou": 0.315,
+   "secs": 193
+  },
+  {
+   "it": 150,
+   "loss": 0.01755,
+   "iou": 0.278,
+   "secs": 322
+  },
+  {
+   "it": 200,
+   "loss": 0.015,
+   "iou": 0.305,
+   "secs": 437
+  },
+  {
+   "it": 250,
+   "loss": 0.01455,
+   "iou": 0.309,
+   "secs": 491
+  },
+  {
+   "it": 299,
+   "loss": 0.01251,
+   "iou": 0.343,
+   "secs": 549
+  }
+ ]
+}

@@ -55,12 +55,125 @@ namespace CosmicShore.Player
         }
 
         /// <summary>The live vessel's trail volume multiplier as its prism controller evaluates it now (proves an override reached the spawn).</summary>
+        /// <summary>Starts per vessel and action (or input), for the seat's "presses".</summary>
+        sealed class PressCounter : IVesselActionObserver
+        {
+            readonly Dictionary<IVesselStatus, Dictionary<string, int>> _n = new();
+            public readonly IVesselActionObserver Inner;   // the replay recorder, when one watches: still told everything
+            public PressCounter(IVesselActionObserver inner) => Inner = inner;
+            void Add(IVesselStatus v, string key)
+            {
+                if (v == null) return;
+                if (!_n.TryGetValue(v, out var d)) _n[v] = d = new Dictionary<string, int>();
+                d[key] = d.TryGetValue(key, out int c) ? c + 1 : 1;
+            }
+            public void OnInputAction(IVesselStatus vessel, InputEvents input, byte device, bool down) { Inner?.OnInputAction(vessel, input, device, down); if (down) Add(vessel, input.ToString()); }
+            public void OnDirectAction(IVesselStatus vessel, ShipActionSO action, bool start) { Inner?.OnDirectAction(vessel, action, start); if (start && action) Add(vessel, action.name.Replace("(Clone)", "")); }
+            public JsonObject Of(IVesselStatus v)
+            {
+                var o = new JsonObject();
+                if (v != null && _n.TryGetValue(v, out var d)) foreach (var (k, c) in d) o[k] = c;
+                return o;
+            }
+        }
+
         static double? TrailVolumeOf(IPlayer p)
         {
             var pc = p.Vessel?.VesselStatus?.VesselPrismController;
             if (pc == null) return null;
             var f = typeof(VesselPrismController).GetField("trailVolume", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
             return f?.GetValue(pc) is ElementalFloat ef ? Math.Round(ef.EvaluateLive(p.Vessel.VesselStatus), 3) : null;
+        }
+
+        /// <summary>Every standing prism's volume (box plus booked shield, as <c>VolumeLedger.CountLive</c> counts it), by
+        /// pilot and then by the type of the trail that laid it.</summary>
+        static Dictionary<string, JsonObject> HeldByTrail()
+        {
+            var sums = new Dictionary<string, Dictionary<string, double>>();
+            var index = PrismSpatialIndex.Instance;
+            if (index == null) return new Dictionary<string, JsonObject>();
+            var live = new List<Prism>(index.LiveCount);
+            index.CopyLivePrisms(live);
+            foreach (var prism in live)
+            {
+                string owner = prism ? prism.BooksOwner ?? prism.PlayerName : null;
+                if (!prism || prism.prismProperties == null || string.IsNullOrEmpty(owner)) continue;
+                string kind = prism.Trail?.GetType().Name ?? "none";
+                if (!sums.TryGetValue(owner, out var byKind)) sums[owner] = byKind = new Dictionary<string, double>();
+                byKind[kind] = (byKind.TryGetValue(kind, out var v) ? v : 0d)
+                               + Math.Max(prism.prismProperties.volume, 0f) + prism.BookedShieldVolume;
+            }
+            return sums.ToDictionary(kv => kv.Key,
+                kv => new JsonObject(kv.Value.Select(x => KeyValuePair.Create(x.Key, (JsonNode)Math.Round(x.Value, 1)))));
+        }
+
+        /// <summary>The live AI pilot's difficulty as the spawn configured it (ServerPlayerVesselInitializerWithAI.ConfigureAIPilotForMode):
+        /// its autopilot skill (arena: Easy 0.25 .. Legendary 1) and its belief's mistakes (null on Legendary). Proves the spec's
+        /// "difficulty" reached every seat the way Unity's launch panel does.</summary>
+        static JsonObject PilotOf(IPlayer p)
+        {
+            if (p.Vessel?.VesselStatus is not Component c || !c || !c.TryGetComponent(out AIPilot pilot)) return null;
+            var f = typeof(AIPilot).GetField("skillLevel", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            var o = new JsonObject { ["skill"] = f?.GetValue(pilot) is float sk ? Math.Round(sk, 3) : null };
+            if (pilot.Belief is { } b) { o["reaction_s"] = Math.Round(b.Level.ReactionSeconds, 3); o["mistake"] = Math.Round(b.Level.MistakeChance, 3); }
+            return o;
+        }
+
+        /// <summary>
+        /// <c>"audit": "volume-books"</c>: the volume books' scripted test scene (<see cref="VolumeBooksAudit"/>) in a live
+        /// Brood Rush match. Every vessel is held still far outside the cell with its pilot and trail off, so the only
+        /// volume events are the audit's own; two pilots of the first team and one of the second are the audit's.
+        /// </summary>
+        IEnumerator AuditVolumeBooks(GameDataSO gameData, Cell cell, List<IPlayer> ais, JsonObject race)
+        {
+            var everyone = gameData.Players.Where(p => p?.Vessel != null).ToList();
+            foreach (var p in everyone)
+            {
+                p.Vessel.VesselStatus?.VesselPrismController?.StopSpawn();
+                if (p.Vessel.VesselStatus is Component c && c && c.TryGetComponent(out AIPilot pilot)) pilot.enabled = false;
+            }
+            void Park()
+            {
+                for (int i = 0; i < everyone.Count; i++)
+                {
+                    // Abilities can switch a trail back on (the Sparrow's does): hold every spawner off every frame.
+                    everyone[i]?.Vessel?.VesselStatus?.VesselPrismController?.StopSpawn();
+                    if (everyone[i]?.Vessel?.Transform is { } t)
+                        t.position = cell.transform.position + HostParkOffset + new Vector3(i * 500f, 0f, 0f);
+                }
+            }
+            var teamA = ais.Where(p => p.Domain == ais[0].Domain).ToList();
+            var teamB = ais.Where(p => p.Domain != ais[0].Domain).ToList();
+            if (teamA.Count < 2 || teamB.Count < 1) { race["outcome"] = "audit needs two pilots on one team and one on another"; yield break; }
+            var checks = new List<VolumeBooksAudit.Check>();
+            var stack = new Stack<IEnumerator>();
+            stack.Push(VolumeBooksAudit.Run(gameData, cell, teamA[0], teamA[1], teamB[0], checks));
+            while (stack.Count > 0)
+            {
+                Park();
+                var top = stack.Peek();
+                if (!top.MoveNext()) { stack.Pop(); continue; }
+                if (top.Current is IEnumerator inner) { stack.Push(inner); continue; }
+                yield return top.Current;
+            }
+            int failed = checks.Count(c => !c.Pass);
+            race["outcome"] = failed == 0 ? "audit-pass" : "audit-fail";
+            race["nucleus_radius"] = Math.Round(cell.NucleusWorldRadius, 1);
+            race["audit"] = new JsonArray(checks.Select(c => (JsonNode)new JsonObject
+            {
+                ["step"] = c.Step, ["what"] = c.What, ["expected"] = Math.Round(c.Expected, 2),
+                ["measured"] = Math.Round(c.Measured, 2), ["pass"] = c.Pass,
+            }).ToArray());
+            race["pilots"] = new JsonArray(new[] { teamA[0], teamA[1], teamB[0] }.Select(p => (JsonNode)new JsonObject
+            {
+                ["name"] = p.Name, ["hull"] = (p.Vessel?.VesselStatus?.VesselType ?? VesselClassType.Any).ToString(), ["domain"] = p.Domain.ToString(),
+                ["blocks_created"] = p.RoundStats?.BlocksCreated, ["volume_created"] = p.RoundStats is { } rs ? Math.Round(rs.VolumeCreated, 1) : null,
+                ["spawner_on"] = p.Vessel?.VesselStatus?.VesselPrismController?.SpawnerEnabled,
+            }).ToArray());
+            Console.WriteLine($"[race-judge] volume-books audit: {checks.Count - failed}/{checks.Count} checks pass");
+            foreach (var c in checks.Where(c => !c.Pass))
+                Console.WriteLine($"[race-judge]   FAIL {c.Step} | {c.What}: expected {c.Expected:0.##}, measured {c.Measured:0.##}");
+            Flush(running: true);
         }
 
         static MultiplayerDomainGamesController FindBrood() => CosmicShore.Engine.Object.FindAnyObjectByType<MultiplayerDomainGamesController>();
@@ -86,7 +199,8 @@ namespace CosmicShore.Player
                     }
                     yield return 0.25f;
                 }
-                var race = new JsonObject { ["seed"] = seed, ["mode"] = "teams", ["game"] = _mode, ["intensity"] = intensity, ["host_hull"] = hostHull.ToString() };
+                var race = new JsonObject { ["seed"] = seed, ["mode"] = "teams", ["game"] = _mode, ["intensity"] = intensity, ["host_hull"] = hostHull.ToString(),
+                    ["difficulty"] = gameData.RequestedAIDifficulty.ToString(), ["domains"] = gameData.RequestedDomainCount };
                 _races.Add(race);
                 if (controller == null || (cell == null && _mode == "BroodRush") || ais == null || ais.Count < _hulls.Count)
                 {
@@ -108,6 +222,21 @@ namespace CosmicShore.Player
                     yield break;
                 }
                 CosmicShore.Engine.Random.InitState(unchecked(seed * 7919 + 17));
+                if (_spec["audit"]?.GetValue<string>() == "volume-books")
+                {
+                    var audit = AuditVolumeBooks(gameData, cell, ais, race);
+                    while (audit.MoveNext()) yield return audit.Current;
+                    yield break;
+                }
+                // Count every press each seat makes (inputs and the autopilot's direct actions), so a search can see
+                // whether an AI ability list is used at all. Only when nobody else (the replay recorder) watches.
+                var presses = new PressCounter(VesselActionTape.Observer is PressCounter old ? old.Inner : VesselActionTape.Observer);
+                VesselActionTape.Observer = presses;
+
+                // Elemental crystal pickups by pilot: ElementalCrystalImpactor raises its own event, not StatsManager's.
+                var elementalTaken = new Dictionary<string, int>();
+                void OnElemental(string who) => elementalTaken[who ?? ""] = (elementalTaken.TryGetValue(who ?? "", out var n) ? n : 0) + 1;
+                ElementalCrystalImpactor.OnCrystalCollected += OnElemental;
 
                 var host = gameData.LocalPlayer;
                 // "ai_objective": "nucleus" - an experiment, in memory only: every AI steers for the nucleus while outside it and
@@ -163,10 +292,12 @@ namespace CosmicShore.Player
                     yield return null;
                 }
                 float raceS = Time.time - start;
+                ElementalCrystalImpactor.OnCrystalCollected -= OnElemental;
                 // The controller counts the live field at its own end; count again here so a timeout reads the same way.
                 var roster = gameData.RoundStatsList.Where(s => s != null).Select(s => s.Name).ToList();
                 gameData.VolumeLedger.CountLive(PrismSpatialIndex.Instance, roster);
                 var books = gameData.VolumeLedger;
+                var heldByTrail = HeldByTrail();
 
                 var broods = new JsonObject();
                 foreach (var d in GameDataSO.ActiveDomains.Take(gameData.RequestedDomainCount))
@@ -186,6 +317,9 @@ namespace CosmicShore.Player
                         ["vd"] = Math.Round(line.Reduced, 1),
                         ["lost"] = Math.Round(line.Lost, 1),
                         ["held"] = line.HasCount ? Math.Round(line.Counted, 1) : null,
+                        // The same standing volume split by the trail that laid it (the vessel's own trail is "Trail";
+                        // an ability's prisms carry their own, e.g. the Swordfish's "RhinoAfterimageTrail").
+                        ["held_by_trail"] = heldByTrail.TryGetValue(p.Name, out var byTrail) ? byTrail : new JsonObject(),
                         ["super_shields"] = line.SuperShieldsBroken,
                         ["nucleus_s"] = Math.Round(insideS[k], 1),
                         ["start_levels"] = startLevels[k],
@@ -196,7 +330,10 @@ namespace CosmicShore.Player
                         ["stolen"] = p.RoundStats is { } rs1 ? Math.Round(rs1.VolumeStolen, 1) : null,
                         ["destroyed"] = p.RoundStats is { } rs2 ? Math.Round(rs2.HostileVolumeDestroyed, 1) : null,
                         ["crystals"] = p.RoundStats?.CrystalsCollected,
+                        ["elemental_crystals"] = elementalTaken.TryGetValue(p.Name, out var taken) ? taken : 0,
                         ["trail_volume"] = TrailVolumeOf(p),
+                        ["pilot"] = PilotOf(p),
+                        ["presses"] = presses.Of(p.Vessel?.VesselStatus),
                         ["ability_s"] = p.RoundStats is { } rs3 ? new JsonArray(Math.Round(rs3.Button1AbilityActiveTime, 1), Math.Round(rs3.Button2AbilityActiveTime, 1),
                             Math.Round(rs3.Button3AbilityActiveTime, 1), Math.Round(rs3.LeftStickAbilityActiveTime, 1), Math.Round(rs3.RightStickAbilityActiveTime, 1),
                             Math.Round(rs3.FullSpeedStraightAbilityActiveTime, 1)) : null,

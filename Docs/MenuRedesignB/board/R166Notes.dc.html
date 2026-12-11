@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 166 - notes: what each option changes, what is shared, what differs from the build</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.abs{position:absolute}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.lab.w{color:#E6E9FF}
+.h1{font-size:52px;line-height:1;color:#E6E9FF}
+.h2{font-size:30px;line-height:1.1;color:#E6E9FF}
+.bd{font-size:17px;line-height:1.45;color:#B9C0EE}
+.sm{font-size:14px;line-height:1.4;color:#8D95C8}
+.num{font-variant-numeric:tabular-nums}
+.sl{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.panel{background:rgba(0,4,31,.86);box-shadow:inset 0 0 0 1px #434C89}
+.pic{overflow:hidden;background:#00010A;box-shadow:inset 0 0 0 1px #434C89}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.shade{background:linear-gradient(180deg,rgba(0,1,10,0) 40%,rgba(0,1,10,.92) 100%)}
+.chip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:17px;box-shadow:inset 0 0 0 1px #434C89;background:rgba(0,1,10,.5);font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#B9C0EE;box-sizing:border-box}
+.chip.on{box-shadow:inset 0 0 0 1px #00D4FF;background:rgba(0,212,255,.18);color:#E6E9FF}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;border:0;cursor:pointer;font-family:'Chakra Petch',sans-serif;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.commit{background:#A600FF;font-size:24px}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 4px;box-shadow:inset 0 0 0 1px currentColor;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;box-sizing:border-box}
+.ghost{background:rgba(0,1,10,.6);box-shadow:inset 0 0 0 1px #747BAD;font-size:14px;color:#E6E9FF}
+.oct{clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.row{display:flex;align-items:center}
+.rule{height:1px;background:#262E66}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.hull{object-fit:contain;filter:drop-shadow(0 0 10px rgba(0,212,255,.25))}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live i{width:8px;height:8px;border-radius:50%;background:#00D4FF;display:block}
+@keyframes reel{0%,14%{opacity:1}17%,97%{opacity:0}100%{opacity:1}}
+.reel>img{position:absolute;inset:0;opacity:0;animation:reel 24s linear infinite}
+@keyframes seg{0%{width:0}16.6%,100%{width:100%}}
+.seg{flex:1;height:3px;background:#262E66;overflow:hidden}
+.seg b{display:block;height:100%;width:0;background:#E6E9FF;animation:seg 24s linear infinite}
+@keyframes cap{0%,14%{opacity:1}17%,97%{opacity:0}100%{opacity:1}}
+.cap{position:absolute;left:28px;right:28px;bottom:46px;opacity:0;animation:cap 24s linear infinite}
+button:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+</style>
+</helmet>
+<div style="width: 1920px; height: 900px; box-sizing: border-box; position: relative; overflow: hidden; background: #00041F; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+
+<div class="abs lab w" style="left:70px;top:56px;">Rev 166 - notes</div>
+<div class="abs" style="left:70px;top:96px;width:1500px;">
+<div class="h2">Picked: menu B (the dealt wall) and hub D (the briefing card).</div>
+<div class="bd" style="margin-top:18px">This board is B with what it lacked. The right column is the Arcade window's card: intensity, the pilot lineup (press a seat to pick it, the open seat adds an AI, x removes one), and the picked seat's Difficulty and Domain. Games moved over the dealt games; the test set (curated squad) is gone.</div>
+<div class="bd" style="margin-top:12px">Format moved under the title line: first domain to 6 points, 6 pilots, AI fill the open seats.</div>
+<div class="bd" style="margin-top:12px">The one-line descriptions are drafts; the game needs a short line per game.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -75,8 +75,9 @@ namespace CosmicShore.Gameplay
                 !UnityLiveness.Alive(impacteeVessel.VesselStatus.Player))
                 return;
 
-            // Only trigger if the skimmer's vessel is faster than the impactor
-            if (impacteeVessel.VesselStatus.Speed <= impactorVessel.VesselStatus.Speed)
+            // Only trigger if the skimmer's vessel is faster than the impactor (the same question, on the same
+            // speeds, as the petal theft this point is one event with)
+            if (!VesselCombatHitBySkimmerEffectSO.IsFaster(impacteeVessel.VesselStatus, impactorVessel.VesselStatus))
                 return;
 
             // Joust points are scored only by overtaking an opponent. Overtaking a

@@ -13,12 +13,13 @@ MonoBehaviour:
   m_Name: Haul Cell Config 2
   m_EditorClassIdentifier:
   CellName: Haul
-  Description: 'Harvest - intensity 2 of Haul: fourteen bales farther out, and every rival''s ball
+  Description: 'Harvest - intensity 2 of Haul: twelve hoops farther out, and every rival''s ball
     stealing too. The standard 1200 u cell with its nucleus (~392 u), no environment, no
-    flora and no fauna. The field (14 bales, 896 prisms of 7 u, 0 of them shielded crust) is
-    laid by HaulController. 3 omni crystals respawn inside the nucleus (the scene''s
-    CrystalManager). Frenzy sits 25% above the full arena (11,696 prisms, 3,158,528 volume).
-    Authored by Tools/Build/author_haul_assets.py - re-run it rather than hand-editing.'
+    flora and no fauna. The field (12 hoops of 2 rings, 1,176 prisms of 7 u, 0 of them a
+    shielded inner ring) is laid by HaulController. 3 omni crystals respawn inside the
+    nucleus (the scene''s CrystalManager). Frenzy sits 25% above the full arena (11,976
+    prisms, 3,254,568 volume). Authored by Tools/Build/author_haul_assets.py - re-run it
+    rather than hand-editing.'
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 2
   CellEndGameScore: 0
@@ -32,11 +33,11 @@ MonoBehaviour:
   EnvironmentIntensity: 2
   SenseRadiusOverride: 0
   PhaseThresholds:
-    RestlessEnter: 1023
-    RestlessExit: 731
-    FrenzyEnter: 14620
-    FrenzyExit: 12427
-    RestlessEnterVolume: 276371
-    RestlessExitVolume: 197408
-    FrenzyEnterVolume: 3948160
-    FrenzyExitVolume: 3355936
+    RestlessEnter: 1048
+    RestlessExit: 748
+    FrenzyEnter: 14970
+    FrenzyExit: 12724
+    RestlessEnterVolume: 284775
+    RestlessExitVolume: 203410
+    FrenzyEnterVolume: 4068210
+    FrenzyExitVolume: 3457978

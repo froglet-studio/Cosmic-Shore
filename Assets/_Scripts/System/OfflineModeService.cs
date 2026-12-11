@@ -31,7 +31,31 @@ namespace CosmicShore.Core
     /// </summary>
     public class OfflineModeService
     {
+        /// <summary>
+        /// The port the offline host listens on: the authored one when it is free, else any free port. A second copy of
+        /// the game on the same computer (an editor beside a build, two test players) already holds the authored port,
+        /// and the transport then fails to bind and the host shuts down, leaving that copy with no session at all.
+        /// Nobody joins an offline host, so which port it holds does not matter.
+        /// </summary>
+        static ushort ResolveLocalHostPort()
+        {
+            try
+            {
+                using var probe = new System.Net.Sockets.UdpClient(
+                    new System.Net.IPEndPoint(System.Net.IPAddress.Any, LOCAL_HOST_PORT));
+                return LOCAL_HOST_PORT;
+            }
+            catch (System.Net.Sockets.SocketException)
+            {
+                CSDebug.LogVerbose(CSLogChannel.Boot,
+                    $"[OfflineModeService] Port {LOCAL_HOST_PORT} is in use; the offline host takes any free port.");
+                return ANY_FREE_PORT;
+            }
+        }
+
         const ushort LOCAL_HOST_PORT = 7777;
+        /// <summary>Port 0 asks the system for any free port.</summary>
+        const ushort ANY_FREE_PORT = 0;
         const float HOST_START_TIMEOUT_SECONDS = 10f;
         const float DATA_INIT_TIMEOUT_SECONDS = 5f;
 
@@ -68,7 +92,17 @@ namespace CosmicShore.Core
         /// </summary>
         public bool OfflinePreferred
         {
-            get => PlayerPrefs.GetInt(OFFLINE_PREFERENCE_KEY, 0) == 1;
+            get
+            {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                // An automatic multiplayer run (-csMpAutoHost / -csMpAutoJoin) is an online test by definition: a saved
+                // "play offline" choice on the test machine sent both players offline (run of 2026-11-22). Read-only
+                // here, so the player's saved choice is left as it was.
+                var autoArgs = CosmicShore.Gameplay.MultiplayerAutoPilot.Args;
+                if (autoArgs != null && autoArgs.IsActive) return false;
+#endif
+                return PlayerPrefs.GetInt(OFFLINE_PREFERENCE_KEY, 0) == 1;
+            }
             set
             {
                 PlayerPrefs.SetInt(OFFLINE_PREFERENCE_KEY, value ? 1 : 0);
@@ -109,7 +143,7 @@ namespace CosmicShore.Core
             {
                 try
                 {
-                    await hcs.ResetPartyLayerAsync().AttachExternalCancellation(ct);
+                    await hcs.ResetPartyLayerAsync().AttachExternalCancellation(ct).AsMainThread();
                 }
                 catch (OperationCanceledException) { throw; }
                 catch (Exception e)
@@ -162,7 +196,7 @@ namespace CosmicShore.Core
             if (UsesInMemoryTransport)
                 UseSinglePlayerTransport(nm);
             else if (nm.TryGetComponent<UnityTransport>(out var transport))
-                transport.SetConnectionData("127.0.0.1", LOCAL_HOST_PORT, "0.0.0.0");
+                transport.SetConnectionData("127.0.0.1", ResolveLocalHostPort(), "0.0.0.0");
 
             // 6. The flag goes up before StartHost and comes down again on failure - see
             //    TryStartOfflineHost.
@@ -288,21 +322,49 @@ namespace CosmicShore.Core
             if (dataService.IsInitialized)
                 return;
 
-            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            timeoutCts.CancelAfter(TimeSpan.FromSeconds(DATA_INIT_TIMEOUT_SECONDS));
             try
             {
-                await dataService.InitializeOfflineAsync(timeoutCts.Token)
-                    .AsUniTask()
-                    .AttachExternalCancellation(timeoutCts.Token);
+                if (!await AwaitWithTimeoutOnMainThread(dataService.InitializeOfflineAsync,
+                        TimeSpan.FromSeconds(DATA_INIT_TIMEOUT_SECONDS), ct))
+                    CSDebug.LogWarning("[OfflineModeService] Offline data init timed out - continuing with defaults.");
             }
-            catch (OperationCanceledException) when (!ct.IsCancellationRequested)
-            {
-                CSDebug.LogWarning("[OfflineModeService] Offline data init timed out - continuing with defaults.");
-            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
             catch (Exception e)
             {
                 CSDebug.LogWarning($"[OfflineModeService] Offline data init failed: {e.Message} - continuing with defaults.");
+            }
+        }
+
+        /// <summary>
+        /// Awaits <paramref name="work"/> for at most <paramref name="timeout"/> and returns true when it finished in
+        /// time, false when the timeout fired. Every outcome (finished, timed out, faulted, cancelled by
+        /// <paramref name="ct"/>) resumes on Unity's MAIN THREAD.
+        ///
+        /// <para>
+        /// Why it matters: <see cref="CancellationTokenSource.CancelAfter(TimeSpan)"/> fires on a .NET timer thread, and
+        /// <c>AttachExternalCancellation</c> completes the await from that cancel callback, so before this helper the code
+        /// after a TIMEOUT ran on the timer thread. On 2026-11-27 an editor ticking slowly in the background hit the 5 s
+        /// data-init timeout, and the rest of <see cref="EnterOfflineSessionAsync"/> (FindAnyObjectByType, StartHost)
+        /// threw off the main thread: the boot died in the Boot scene before the menu. A slow phone can take the same
+        /// path. <c>.AsMainThread()</c> marshals every outcome back (Docs/claude/ARCHITECTURE_CORE.md § Threading).
+        /// </para>
+        /// </summary>
+        internal static async UniTask<bool> AwaitWithTimeoutOnMainThread(
+            Func<CancellationToken, System.Threading.Tasks.Task> work, TimeSpan timeout, CancellationToken ct)
+        {
+            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeoutCts.CancelAfter(timeout);
+            try
+            {
+                await work(timeoutCts.Token)
+                    .AsUniTask()
+                    .AttachExternalCancellation(timeoutCts.Token)
+                    .AsMainThread();
+                return true;
+            }
+            catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+            {
+                return false;
             }
         }
     }

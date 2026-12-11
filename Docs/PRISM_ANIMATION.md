@@ -48,7 +48,7 @@ A prism visual change has exactly three CPU touchpoints, ever:
 
 Everything in the visual between touchpoints 1 and 3 is `f(clock, initial conditions)`.
 The end time is **analytic** — computable at stamp time — so the swap is scheduled
-through a flat timer list (`PrismTimerManager`-class), never discovered by per-frame
+through a timer queue (`PrismTimerManager`-class), never discovered by per-frame
 progress polling.
 
 ### What conforms and what does not
@@ -57,7 +57,7 @@ progress polling.
 |---|---|
 | One-shot `sharedMaterial` swap + `SyncRenderMaterial()` | ✅ conforming (this IS the end-swap primitive) |
 | One-shot per-instance override stamp (`[MaterialProperty]` IComponentData / one MPB write) | ✅ conforming (this IS the start-stamp primitive) |
-| Flat timer list executing one callback at a known future time (`PrismTimerManager`) | ✅ conforming (this IS the swap scheduler; an O(active timers) due-check per frame is bookkeeping, not animation) |
+| Timer queue executing one callback at a known future time (`PrismTimerManager`: two min-heaps on the end time) | ✅ conforming (this IS the swap scheduler; its per-frame due-check, which takes only due entries off the heap, is bookkeeping, not animation) |
 | A single O(1) global uniform write per frame (a clock publisher) | ✅ conforming (it is not per-prism) |
 | Per-frame/per-tick writes of transform scale, colors, shader params, or positions to animate a visual | ❌ violation |
 | Per-frame mesh rebuild for a morph | ❌ violation |
@@ -131,7 +131,7 @@ re-plumbing, not invention:
 | One-structural-op pooled entity creation | `PrismRenderService.Create` (prototype instantiate + non-structural `SetComponentData`) |
 | The end-state material swap | `MaterialPropertyAnimator.UpdateMaterial`'s `OnAnimationComplete` — already ends every color transition with a `sharedMaterial` swap + `SyncRenderMaterial()` |
 | The end-state mesh swap (pool-equivalent exchange) | The shields' settled handoff: `OctahedronMeshGenerator.GetSharedShieldMesh` + `Prism.SetRenderMeshOverride` + `SetExoticVisualActive(false)` — a per-prism-unique animation settling into a cache-shared batched end state. **This is the reference implementation of "swap to a prism in the end state."** |
-| The swap scheduler | `PrismTimerManager` — flat timer list, one callback at a known future time, already used for shield deactivation |
+| The swap scheduler | `PrismTimerManager` — two min-heaps on the end time, one callback at a known future time, already used for shield deactivation |
 | The clock | The **`_PrismClock` global uniform**, published once per frame by `PrismClock`'s publisher from the SAME value the stamps use (`Time.time`) — CPU and GPU read the same number BY CONSTRUCTION (O(1) per frame, the law's allowed clock publisher). Do NOT use the shader Time node: URP feeds `_Time` from a different clock domain than naive CPU stamps (scaled time since startup, not since level load), which made every bloom evaluate as already finished — prisms popped in fully grown, silently. `Time.time` is scaled, so hitstop/pause freeze prism animation for free — desired. |
 | GPU-driven animation precedent | Blend shapes are already converted to textures for shader-driven animation with no controller scripts (CLAUDE.md ▸ Shader & Visual Development); the explosion/implosion shaders are already parametric in an "amount" — the CPU merely feeds them per frame today. |
 
@@ -713,7 +713,7 @@ the prompter's direction.** `ClockAnimationEnabled` is constant `true`; the form
   global uniform every frame (the graphs' Clock input — never the Time node),
   plus `SettledPast` for behind-the-veil instant settling.
 - **`PrismTimerManager.ScheduleAction` / `CancelScheduledActions`** — the generalized
-  touchpoint-3 scheduler (flat list, one delegate per animation event).
+  touchpoint-3 scheduler (a min-heap on the end time; one delegate per animation event, or a cached static one).
 - No MPB stamp twins, by decision (§4.1): the clock path rides the instanced
   renderer; GameObject-fallback prisms keep the legacy CPU managers until those
   retire.
@@ -903,6 +903,13 @@ A shield engaged **later**, on live mass — a skim, a steal, an ability — sti
 its faces exactly as before. `SegmentSpawner.SuperShieldSpawnedPrisms`, which pokes the
 shield component directly rather than going through `PrismStateManager`, honours the
 same rule explicitly.
+
+**Corollary: a recycled prism re-themes AFTER `Initialize`, never before.** The birth window
+opens when `Initialize` clears `IsCreationComplete`. A prism re-posed from the pool is still
+`IsCreationComplete` from its previous life until then, so a kind wipe run before `Initialize`
+is a live disengage: shatter debris and a `ShieldDeactivate` SFX on every recycled shielded
+prism. `Microscene.RearrangeIntoAsync` (the Wanderway conveyor) calls `PrismKinds.Retheme`
+once, after `Initialize` (2026-10-26, salvaged from `claude/prism-clock-followup-prompts-two-mhvad9`).
 
 ### 4.6 The batched pure-entity debris carrier (both death visuals, shipped 2026-08-02/04)
 
@@ -2114,7 +2121,8 @@ Four properties carry it, all Hybrid Per Instance: `_ShieldMorphStartTime`,
 `_ShieldMorphDuration` (0 = unstamped = render the mesh as authored),
 `_ShieldMorphDirection`, `_ShieldMorphOffset`. (Since §4.8.1 the DISENGAGE no longer
 stamps them at all — the shatter is ordinary explosion debris — so in practice only the
-engage bloom drives this morph.) `PrismShieldMorph_float` lives in
+engage bloom drives this morph, plus, since §4.8.3, the QUIET drop's fold, which stamps the
+shatter direction with offset 0.) `PrismShieldMorph_float` lives in
 `PrismClockAnimation.hlsl`; `Tools/Shaders/wire_prism_shield_morph.py` wires **both**
 live-prism graphs (BlockGraph + ExplodingBlockGraph — the same census as the corridor and
 the flight clock, because `TransparentPrismMaterial` rests on the latter).
@@ -2144,8 +2152,8 @@ Five properties of the result are worth carrying to the next migration:
   queues a frame's disengages per shield mesh and spawns them through
   `SpawnExplosionDebrisBatch` with the debris pipeline's own material, the shield's team
   palette riding per-entity colour overrides. This morph's shatter direction survives in
-  the properties for compatibility but nothing stamps it any more — only the engage
-  bloom drives it.
+  the properties, and one caller stamps it: the quiet drop of §4.8.3, with offset 0, on a
+  mesh built so that the same stamp opens the prism's box.
 - **A shatter is never cancelled.** The old `StopShatter()` deleted visible, mass-shaped
   geometry mid-flight on a re-engage — the thing "nothing pops out of existence" forbids.
   Re-engaging now lets the old shards finish while the new shield blooms.
@@ -2383,6 +2391,85 @@ the face geometry above re-derived from the generators' own construction),
 geometry, and both producers), and FrogletTools > Ecology > Prism Animation > **Validate Clock
 Wiring**, which now requires `_FacePivotFromCentroid` on ExplodingBlockGraph.
 
+### 4.8.3 The QUIET drop — a shield the world lowers folds back into its prism (2026-12-11, B4b; not yet seen in the editor)
+
+§4.8.1 made every dropped shield explosion debris, which is right when something BROKE it.
+A shield the world lowers on its own clock (`PrismStateManager.SetAmbientShield`, used by the
+quasicrystal star shields, `Docs/ECOSYSTEM.md` §37.12) has no blow to show, and it happens
+many times a second across a colony. Each debris drop costs a second, short-lived entity.
+So an ambient drop **folds**: the faces close and the prism's own box opens out of them, in
+place, with no second entity.
+
+**The mesh carries both shapes, so the existing stamp does all of it.** `PrismFoldMesh.Get(shieldMesh)`
+returns one shared mesh per shield mesh: the settled shield's vertices unchanged, plus the
+prism's unit box (24 vertices, the same face basis, corners, normals and UVs as
+`HighPolyPrismMesh` at its lowest subdivision) with the two position streams EXCHANGED. A box
+vertex stores its face centre in POSITION and its true corner in TEXCOORD1, the channel the
+shield keeps its face centroid in. Under the §4.8 expression that gives:
+
+```
+unstamped (Duration 0):        shield at its vertices, box collapsed to six points  = the settled shield
+shatter direction, Offset 0:   shield  p = centroid + (1 - t) * (v - centroid)      closes
+                               box     p = corner   + (1 - t) * (centre - corner)   opens
+held at t = 1:                 shield collapsed to its centroids, box at its corners = the prism's box
+```
+
+No graph, no HLSL and no per-instance property changed. `PrismShieldMorph.StampFold` is the
+existing `StampShieldMorph` call with `ShieldMorphShatter` and offset 0.
+
+**Order of a quiet drop** (`PrismOctahedronShield.Disengage(quiet: true)` → `TryBeginFold`):
+
+1. Stamp the fold on the companion entity. If there is no entity to stamp, nothing has
+   changed and the drop falls through to the debris drop.
+2. Move the entity to the fold mesh (`SetRenderMeshOverride`). Unstamped, that mesh IS the
+   settled shield, so the swap cannot be seen.
+3. `ApplyUnshieldedPose`: collider, mass and the renderer's own mesh are final now, exactly
+   as on the debris drop. Only the entity's picture is still closing.
+4. ONE scheduled settle at `foldDuration + 0.1 s` (`PrismTimerManager.ScheduleAction` with a
+   static callback, so it allocates no closure): clear the stamp, then return the entity to the
+   prism's own mesh. The stamp is cleared BEFORE the mesh changes, for the reason §4.8 gives.
+
+This is the colour transition's shape (stamp, then one scheduled clear, §3.2), and like it
+the settle changes no gameplay state. The entity-path stamp holds at t = 1, so a late settle
+shows nothing.
+
+**It falls back to the debris drop, never to a broken picture**, when any of these hold:
+
+- `foldDuration` is 0, or `AmbientDropsFold` is off (`QuasicrystalStarShieldConfigSO.foldDrops`).
+- The device has no Entities Graphics (`PrismRenderService.UsesMeshRendererStamps`, §4.11): a
+  property-block stamp clears itself at t = 1, which on a fold mesh would put the shield back up.
+- The entity's mesh slot is not holding this shield's own mesh (a super-shield or the Urchin's
+  cradle has the picture).
+- The shield mesh carries no face centroids.
+
+**Overtaken, not cancelled.** A re-engage during a fold ends the fold without releasing the
+slot and blooms from the settled shield; a disable or a pooled reuse releases it. The settle
+releases the slot only if it still holds the fold mesh.
+
+**Only ambient drops fold.** A shield broken by a pilot, a creature or gunfire sheds debris as
+before; `quiet` is passed only from `PrismStateManager`'s ambient transition. The super-shield
+(stellated) tier has no fold.
+
+**Also in this change (CPU only, same picture):** a colour transition with no completion
+callback settles through a static callback, with no closure allocated per transition
+(`MaterialPropertyAnimator.SettleClockColor`), and the engage bloom no longer builds its
+diagnostic key string unless the diagnostic fires.
+
+**Measured, and not measured.** A stand-in harness built `PrismFoldMesh` from the shipped
+source for two prism sizes: unstamped it equals the settled shield with a zero-area box;
+folded it is the unit cube (area 6, eight corners, faces on their normals, the box's
+winding); 48 vertices and 20 triangles; the bounds hold both shapes. Nothing was run in
+Unity: the look of the fold, that both swaps are invisible (this assumes the prism's own mesh
+is the unit box `HighPolyPrismMesh` matches, as the cradle assumes), the frame cost of a
+drop, and allocations per drop are hand tests in `Docs/UNITY_VERIFICATION_CHECKLIST.md`. The
+star shields' ration (`maxChangesPerSecond`, 12) is unchanged until a profiler pass says it
+can rise.
+
+Gate: `PrismFoldMeshTests` (edit-mode, assets only): shared per shield mesh, the settled
+shield when unstamped, the prism's box when folded, bounds across the fold.
+
+---
+
 ### 4.9 The super-shield deflection jiggle (shipped 2026-08-15, C14)
 
 Super-shielded mass is **fully invulnerable** — `Prism.Damage`, `Prism.Consume`, the Burst AOE
@@ -2487,13 +2574,14 @@ The under-covered prism frustum-culls away mid-wobble at the screen edge, which 
 mass blinking out. The four rows are pinned by `PrismSuperShieldJiggleTests` so the formula
 cannot quietly regress to the uniform one.
 
-**The settle is guarded, not cancelled.** `PrismTimerManager.CancelScheduledActions` is a linear
-scan of the shared list, so cancelling per stamp would make one blast over N super-shielded
-prisms O(N²) — exactly the case that stamps N prisms in a frame. Instead the callback carries the
-stamp time it was scheduled for and no-ops unless `Prism.LastSuperShieldJiggleTime` still matches,
-which is O(1) and also invalidates a settle left over from a previous life (a pooled prism is
-deactivated, not destroyed, so the scheduler's own null-owner sweep never drops it —
-`Prism.ResetState` clears the stamp time).
+**The settle is guarded, not cancelled.** `PrismTimerManager.CancelScheduledActions` was once a
+linear scan of a shared list, so cancelling per stamp would have made one blast over N
+super-shielded prisms O(N²). It now marks an owner's entries stale without scanning them, apart
+from an occasional heap compaction. The guard stays: the callback carries the stamp time it was
+scheduled for and no-ops unless `Prism.LastSuperShieldJiggleTime` still matches. That check is O(1)
+and also invalidates a settle left over from a previous life (a pooled prism is deactivated, not
+destroyed, so the scheduler's destroyed-owner check does not skip it — `Prism.ResetState` clears
+the stamp time).
 
 **Tuning** is `PrismSuperShieldJiggleConfigSO` (`Resources/PrismSuperShieldJiggleConfig`): duration,
 the tilt floor/ceiling and the impact speed that reaches the ceiling, both wobble rates, and the
@@ -3032,6 +3120,7 @@ Phase B — migrate the engines (each retires a per-frame pass):
 | B2 | Color/state transitions → clock lerp (start colors + t₀; target = material authored; end-state material bound at START, settle scheduled) | ✅ LIVE (strict, the only path) 2026-08-01 — `MaterialStateManager` DELETED (D2, 2026-08-02). Graph wiring ✅ (playtest-confirmed smooth on BlockGraph; the transparent-prism color cluster on ExplodingBlockGraph is wired too — 2026-08-02 — so transparent steals/repaints fade instead of snapping) |
 | B3 | Explosion/implosion → clock (stamp `{t₀, velocity, speed, duration}` / `{t₀, duration, direction, delay, location}`) | ✅ LIVE (strict, the only path) 2026-08-01 — moving-target DECIDED as the §1 exception (a snapshot would suck prisms toward where the fauna WAS): progress rides the clock, `PrismEffectsManager` refreshes `_Location` only (one float3/frame) while the target lives. Animation passes + Burst jobs DELETED (D2, 2026-08-02 — the manager keeps only convergence refresh + zombie audit). Graph wiring ✅ both graphs, PLAYTEST-CONFIRMED 2026-08-02: explosions ✅ (GPU-side world→object conversion inside `PrismExplosionClock` — raw inverse-model multiply, never the normalizing Direction-mode Transform — + flight-envelope bounds) and suction ✅ (`EncapsulateBoundsPoint` envelope). **Mass-death carrier upgraded 2026-08-02**: prism-death explosions spawn as BATCHED PURE-ENTITY debris (`PrismDebris` + `PrismRenderService.SpawnExplosionDebrisBatch` — no GameObject/pool/per-effect timer; full duration always); pooled death spawn retired D4 2026-08-25 (Grow stays pooled). **Implosion batch port shipped 2026-08-04** (`SpawnImplosionDebrisBatch` + `RefreshImplosionDebrisBatch`): suctions ride the same carrier, and the moving-target §1 exception moved onto it as a per-record `_Location` refresh with a CPU-mirrored culling envelope — see §4.6 for the carrier's rules and the death-path marker split that shipped with it |
 | B4 | Shield morphs → GPU (vertex-shader bloom/shatter from per-vertex face data + t₀; settled shared-mesh swap already conforms) | ✅ **SHIPPED 2026-08-15 — Phase B is complete and the LAST sanctioned CPU ticker is DELETED** (`PrismOctahedronShieldManager` + `IPrismShieldMorphTicker`; its active set is empty by construction because no shield registers any more, and an edit-mode test fails if the file returns). Both tiers' engage bloom and disengage shatter are now `f(clock, stamp)` via `PrismShieldMorph_float` + four Hybrid-Per-Instance properties, wired into **both** live-prism graphs by `Tools/Shaders/wire_prism_shield_morph.py`. The mesh generators bake each vertex's FACE CENTROID into TEXCOORD1, which makes the cache-shared **settled** mesh also the morph mesh — so no "anim variant" mesh was needed (the audit's sketch), no scheduled end-callback was needed (the shader clamps at t = 1, which IS the settled shield), the exotic-visual window collapses entirely (`SetExoticVisualActive` is now only ever driven FALSE; `SetRenderMeshOverride` still carries the handoff), and same-size shields stay in ONE batch through the whole animation instead of each minting a unique mesh + draw call. The shatter overlay's per-prism child GameObject is replaced by batched pure-entity debris on the §4.6 carrier (`PrismShieldShatter` → `SpawnShieldShatterBatch`, grouped by mesh × material × layer since shields vary in size and domain) and is no longer cancellable on re-engage — deleting shards mid-flight was a continuity-law breach. `AnimationCurve.EaseInOut(0,0,1,1)` == `smoothstep` (zero end tangents — verified against Unity's own serialization of that constructor), so every runtime-added shield is reproduced EXACTLY; the two prefabs that serialize a hand-altered curve (`BlueBlock`, `OctahedronShieldTest`, end tangents 2) now ease like the fleet, a stated deviation of up to 0.192. Curve fields retired. Design + the five carryable properties: §4.8. **Follow-up 2026-08-24 (§4.8.1, final form):** the DISENGAGE no longer uses this morph at all — a dropped shield sheds its faces as ORDINARY prism-explosion debris on the shield's own mesh (`PrismShieldShatter` → `SpawnExplosionDebrisBatch`; the generators bake the debris attribute set — UV0 + per-face normals AND tangents — so `RotateFacesAlongAxis` and `PrismErosionFade` run unmodified). Net shader delta: zero. Four bespoke intermediate shapes (an HLSL re-expression of the rotation, its retune, a mirrored back-face bake that z-fought under Cull Off, a BlockGraph erosion splice) shipped and were all reverted; the rule they bought — port the MESH into the pipeline, never the pipeline into the mesh — is §4.8.1's record. Only the ENGAGE bloom drives this morph now |
+| B4b | Quiet shield drop → fold in place (the §4.8 stamp run backwards on a mesh that holds the shield and the prism's box; no debris entity, one scheduled settle) | 🟡 **BUILT 2026-12-11, not yet seen in the editor** (§4.8.3). Ambient drops only (`PrismStateManager.SetAmbientShield` → `PrismOctahedronShield.Disengage(quiet: true)`); a broken shield still sheds §4.8.1 debris. No graph or HLSL change. Falls back to the debris drop without Entities Graphics, when another claimant holds the mesh slot, or with `foldDrops` off. `PrismFoldMeshTests`; hand tests in `Docs/UNITY_VERIFICATION_CHECKLIST.md` |
 
 Phase C — rogue paths & ecosystem visuals (each is standalone):
 

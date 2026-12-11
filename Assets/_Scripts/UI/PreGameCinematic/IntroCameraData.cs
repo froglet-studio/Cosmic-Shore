@@ -89,6 +89,9 @@ namespace CosmicShore.UI
         Title = 0,
         Tagline = 1,
         Objective = 2,
+        /// <summary>The cue's own line, shown big under the picture: what to do in this beat
+        /// ("Fly through the omni crystals to score"). Mode intros teach with these.</summary>
+        Callout = 3,
     }
 
     [Serializable]
@@ -121,16 +124,20 @@ namespace CosmicShore.UI
         [Tooltip("Seconds after the shot starts.")]
         [SerializeField] float at;
         [SerializeField] float duration;
+        [Tooltip("Callout cues only: the line shown. Player-facing text; empty shows nothing.")]
+        [SerializeField] string text;
 
         public IntroCaptionSlot Slot => slot;
         public float At => at;
         public float Duration => duration;
+        public string Text => text;
 
-        public IntroCue(IntroCaptionSlot slot, float at, float duration)
+        public IntroCue(IntroCaptionSlot slot, float at, float duration, string text = null)
         {
             this.slot = slot;
             this.at = at;
             this.duration = duration;
+            this.text = text;
         }
     }
 

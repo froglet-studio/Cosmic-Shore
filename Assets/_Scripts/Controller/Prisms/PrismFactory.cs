@@ -180,6 +180,7 @@ namespace CosmicShore.Gameplay
         {
             if (interactivePrismPool == null) { CSDebug.LogWarning("[PrismFactory] interactivePrismPool not set."); return null; }
             var prism = interactivePrismPool.Get(data.SpawnPosition, data.Rotation, interactivePrismPool.transform);
+            ClearPriorLifeKind(prism);
             return prism ? prism.gameObject : null;
         }
             
@@ -187,6 +188,7 @@ namespace CosmicShore.Gameplay
         {
             if (dolphinPrismPool == null) { CSDebug.LogWarning("[PrismFactory] dolphinPrismPool not set."); return null; }
             var prism = dolphinPrismPool.Get(data.SpawnPosition, data.Rotation, dolphinPrismPool.transform);
+            ClearPriorLifeKind(prism);
             return prism ? prism.gameObject : null;
         }
 
@@ -194,6 +196,7 @@ namespace CosmicShore.Gameplay
         {
             if (serpentPrismPool == null) { CSDebug.LogWarning("[PrismFactory] serpentPrismPool not set."); return null; }
             var prism = serpentPrismPool.Get(data.SpawnPosition, data.Rotation, serpentPrismPool.transform);
+            ClearPriorLifeKind(prism);
             return prism ? prism.gameObject : null;
         }
 
@@ -201,6 +204,7 @@ namespace CosmicShore.Gameplay
         {
             if (sparrowPrismPool == null) { CSDebug.LogWarning("[PrismFactory] sparrowPrismPool not set."); return null; }
             var prism = sparrowPrismPool.Get(data.SpawnPosition, data.Rotation, sparrowPrismPool.transform);
+            ClearPriorLifeKind(prism);
             return prism ? prism.gameObject : null;
         }
 
@@ -208,6 +212,7 @@ namespace CosmicShore.Gameplay
         {
             if (mantaPrismPool == null) { CSDebug.LogWarning("[PrismFactory] mantaPrismPool not set."); return null; }
             var prism = mantaPrismPool.Get(data.SpawnPosition, data.Rotation, mantaPrismPool.transform);
+            ClearPriorLifeKind(prism);
             return prism ? prism.gameObject : null;
         }
 
@@ -215,6 +220,7 @@ namespace CosmicShore.Gameplay
         {
             if (squirrelPrismPool == null) { CSDebug.LogWarning("[PrismFactory] squirrelPrismPool not set."); return null; }
             var prism = squirrelPrismPool.Get(data.SpawnPosition, data.Rotation, squirrelPrismPool.transform);
+            ClearPriorLifeKind(prism);
             return prism ? prism.gameObject : null;
         }
 
@@ -222,6 +228,7 @@ namespace CosmicShore.Gameplay
         {
             if (rhinoPrismPool == null) { CSDebug.LogWarning("[PrismFactory] rhinoPrismPool not set."); return null; }
             var prism = rhinoPrismPool.Get(data.SpawnPosition, data.Rotation, rhinoPrismPool.transform);
+            ClearPriorLifeKind(prism);
             return prism ? prism.gameObject : null;
         }
 
@@ -239,19 +246,26 @@ namespace CosmicShore.Gameplay
             prism.waitTime = 0f;
             prism.SetGrowthRate(boostPrismGrowthRate);
 
-            // Pooled reuse: prismProperties kind flags persist across pool lives and
-            // Initialize re-engages from them, so a prior life's shield/danger state
-            // would leak into this one (the same boost pool serves shielded omnicrystal
-            // rings AND danger joust rings). Clear them here; the consumer applies its
+            // The same boost pool serves shielded omnicrystal rings AND danger joust rings; the consumer applies its
             // own kind after Initialize (see BoostRingBuilder.LayOne).
-            if (prism.prismProperties != null)
-            {
-                prism.prismProperties.IsShielded = false;
-                prism.prismProperties.IsSuperShielded = false;
-                prism.prismProperties.IsDangerous = false;
-                prism.prismProperties.speedDebuffAmount = 0f;
-            }
+            ClearPriorLifeKind(prism);
             return prism.gameObject;
+        }
+
+        /// <summary>
+        /// Pooled reuse: prismProperties kind flags persist across pool lives and Initialize re-engages from them, so
+        /// a prior life's shield or danger would leak into this one. Every pool this factory serves clears them at Get;
+        /// the requester sets its own kind after the spawn returns (VesselPrismController.CreateBlock only ever sets
+        /// IsShielded to true). Until 2026-12-05 only the boost pool did: once PrismRecycler returned dead prisms, a
+        /// Squirrel's drift-shielded prisms came back shielded in its straight trail (Caleb's fly test).
+        /// </summary>
+        static void ClearPriorLifeKind(Prism prism)
+        {
+            if (!prism || prism.prismProperties == null) return;
+            prism.prismProperties.IsShielded = false;
+            prism.prismProperties.IsSuperShielded = false;
+            prism.prismProperties.IsDangerous = false;
+            prism.prismProperties.speedDebuffAmount = 0f;
         }
         
         GameObject SpawnExplosion(PrismEventData data)

@@ -18,9 +18,12 @@ namespace CosmicShore.Gameplay
     /// controls only call in.
     ///
     /// <list type="bullet">
-    /// <item><b>Modes</b> (X Space · RB Charge · B Time): the mode decides what the RIGHT TRIGGER does —
-    /// Space fires the <b>Void Lance</b> (held), Charge <b>paints</b> a target for the flora's missiles (held), Time
-    /// shoots the <b>Void Sling</b> (press).</item>
+    /// <item><b>Modes</b> (X lance · Y paint · B sling): the mode decides what the RIGHT TRIGGER does — the lance mode
+    /// fires the <b>Void Lance</b> (held), the paint mode <b>paints</b> a target for the flora's missiles (held), the
+    /// sling mode shoots the <b>Void Sling</b> (press). Modes are named by ability; each one's element is its ability's
+    /// mark on the map (<see cref="ModeElement"/>): lance Charge, paint Space, sling Time (2026-12-11, canon finding
+    /// <c>finding:shrike-crossed</c>: the lance was under Space and the array under Charge, each scaled by the
+    /// other's element).</item>
     /// <item><b>Zoom</b> (LT, always): the flight view narrows and a scope in the mode's own shape comes up.</item>
     /// <item><b>Docking</b>: a touch on any block docks the hull (translation pinned, the nose aims faster, the camera
     /// eases back). Docked, every cooldown runs ×1.6, ×2.5 in a nest or on super-shielded mass.</item>
@@ -28,9 +31,11 @@ namespace CosmicShore.Gameplay
     /// missile.</item>
     /// <item><b>Crystals</b> (<see cref="ShrikeCrystalEffectSO"/>): the crystal becomes a nest flora that visibly grows
     /// large missiles; the sling resets.</item>
-    /// <item><b>Void Lance</b> (Space): breaks every block it passes; SUPER-SHIELDED mass only with the Space upgrade.</item>
-    /// <item><b>Targeting Array</b> (Charge): locks vessels, then fauna, then flora, then mass; while painted, every flora
-    /// with a ready missile launches it. The Charge card counts the missiles left across all flora.</item>
+    /// <item><b>Void Lance</b> (Charge; Charge widens the beam): breaks every block it passes; SUPER-SHIELDED mass only
+    /// with the Charge upgrade, Void Pierce.</item>
+    /// <item><b>Targeting Array</b> (Space; Space widens the lock cone): locks vessels, then fauna, then flora, then mass;
+    /// while painted, every flora with a ready missile launches it. The Space card counts the missiles left across all
+    /// flora; the Space upgrade is Salvo.</item>
     /// </list>
     ///
     /// <para><b>Simulated on EVERY peer</b> (the Brittle Star's rule): the presses and crystal pickups replicate, so every
@@ -42,8 +47,9 @@ namespace CosmicShore.Gameplay
     /// </summary>
     public sealed class ShrikeExecutor : ShipActionExecutorBase
     {
-        /// <summary>What the right trigger does (values serialized nowhere; the order is the HUD's).</summary>
-        public enum Mode { Space = 0, Charge = 1, Time = 2 }
+        /// <summary>What the right trigger does (values serialized nowhere). Named by ability: the element each wears is
+        /// <see cref="ModeElement"/>'s (lance Charge, paint Space, sling Time).</summary>
+        public enum Mode { Lance = 0, Paint = 1, Sling = 2 }
 
         [Header("Wiring (serialized on the prefab so a missing wire shows in the inspector)")]
         [Tooltip("Every number this executor reads. Wired directly (vessel rule 20).")]
@@ -99,7 +105,7 @@ namespace CosmicShore.Gameplay
 
         IVesselStatus _status;
         bool _pinned;
-        Mode _mode = Mode.Space;
+        Mode _mode = Mode.Lance;
         bool _triggerHeld;
         bool _zoomHeld;
 
@@ -184,16 +190,16 @@ namespace CosmicShore.Gameplay
         public bool DockedInNest => _dock == DockKind.Nest;
         public bool Slinging => _slinging;
         public bool Tethering => _tethering;
-        public bool Painting => _mode == Mode.Charge && _triggerHeld;
-        /// <summary>RT held in Space mode: the Void Lance is firing. The HUD's Space card.</summary>
-        public bool Lancing => _mode == Mode.Space && _triggerHeld;
+        public bool Painting => _mode == Mode.Paint && _triggerHeld;
+        /// <summary>RT held in the lance mode: the Void Lance is firing. The HUD's Charge card.</summary>
+        public bool Lancing => _mode == Mode.Lance && _triggerHeld;
         public bool Locked => _lock != ShrikeRules.LockClass.None;
         public bool Zooming => _zoomHeld;
         /// <summary>0 just fired … 1 ready.</summary>
         public float Lance01 => config ? 1f - Mathf.Clamp01(_lanceCd / config.LanceCooldown) : 0f;
         public float Nest01 => config && config.NestCooldown > 0f ? 1f - Mathf.Clamp01(_nestCd / config.NestCooldown) : 1f;
         public float Sling01 => config ? 1f - Mathf.Clamp01(_slingCd / Mathf.Max(0.01f, config.SlingCooldown.EvaluateReplicated(_status))) : 0f;
-        /// <summary>The ready missiles across every nest flora — what the Charge card counts.</summary>
+        /// <summary>The ready missiles across every nest flora — what the Space card (the Targeting Array) counts.</summary>
         public int MissilesReady { get { int n = 0; foreach (var f in _flora) if (!f.Dead) n += f.Ready; return n; } }
         public int FloraCount { get { int n = 0; foreach (var f in _flora) if (!f.Dead) n++; return n; } }
 
@@ -206,7 +212,7 @@ namespace CosmicShore.Gameplay
             if (!hull && _status != null && _status.Transform)
                 hull = _status.Transform.Find(HullName);
             ResolveHullParts();
-            _mode = Mode.Space;
+            _mode = Mode.Lance;
             _lanceCd = _slingCd = _nestCd = 0f;
             _lockId = 0;
             _boundInputs.Clear();
@@ -321,15 +327,15 @@ namespace CosmicShore.Gameplay
             if (config) PlayAt(config.ModeEvent, HullPosition);
         }
 
-        /// <summary>RT down: Space fires the lance while held, Charge paints while held, Time shoots the sling.</summary>
+        /// <summary>RT down: the lance mode fires while held, the paint mode paints while held, the sling mode shoots the sling.</summary>
         public void BeginTrigger()
         {
             if (_triggerHeld) return;
             _triggerHeld = true;
             switch (_mode)
             {
-                case Mode.Charge: _lockId++; break;   // a fresh paint is a fresh salvo
-                case Mode.Time: PressSling(); break;
+                case Mode.Paint: _lockId++; break;   // a fresh paint is a fresh salvo
+                case Mode.Sling: PressSling(); break;
             }
         }
 
@@ -476,7 +482,7 @@ namespace CosmicShore.Gameplay
             _dockedFor = Docked ? _dockedFor + dt : 0f;
 
             UpdateTrailSpacing();
-            if (_mode == Mode.Space && _triggerHeld && _lanceCd <= 0f && !_slinging) FireLance();
+            if (_mode == Mode.Lance && _triggerHeld && _lanceCd <= 0f && !_slinging) FireLance();
             StepTether(dt);
             UpdateLock();
             StepFlora(dt);
@@ -495,18 +501,27 @@ namespace CosmicShore.Gameplay
         void LateUpdate()
         {
             if (!config || _status == null || !_status.Transform) return;
-            if (!IsLocalPilot())
+            if (!IsLocalHull())
             {
                 ReleaseCamera();
                 if (_overlay) _overlay.Hide();
                 return;
             }
             float dt = Time.deltaTime;
+            // The docked pull-back is the hull's own framing: it runs whoever holds the sticks. The scope, its zoom and
+            // its lighting are the pilot's hand and eye, so they stay with a human pilot.
             UpdateCamera(dt);
+            if (!IsLocalPilot())
+            {
+                _zoom01 = 0f;
+                ClearLit();
+                if (_overlay) _overlay.Hide();
+                return;
+            }
             UpdateZoom(dt);
             UpdateLit();
             if (!_overlay) _overlay = ShrikeScopeOverlay.Create();
-            float cone = _mode == Mode.Charge ? Mathf.Max(0.5f, config.LockCone.EvaluateReplicated(_status)) : 0f;
+            float cone = _mode == Mode.Paint ? Mathf.Max(0.5f, config.LockCone.EvaluateReplicated(_status)) : 0f;
             _overlay.Drive(_status.Transform, _zoom01 > 0.01f, ScopeFieldOfView, ModeElement(_mode), DomainColour(),
                 cone, ModeRange(_mode), Painting && Locked, LockPosition, CameraManager.ViewCamera);
         }
@@ -516,8 +531,8 @@ namespace CosmicShore.Gameplay
 
         float ModeRange(Mode mode) => mode switch
         {
-            Mode.Charge => config.LockRange,
-            Mode.Time => config.SlingRange,
+            Mode.Paint => config.LockRange,
+            Mode.Sling => config.SlingRange,
             _ => config.LanceRange,
         };
 
@@ -537,6 +552,10 @@ namespace CosmicShore.Gameplay
         // ------------------------------------------------------------------ the local pilot's camera and zoom
 
         bool IsLocalPilot() => _status.Player != null && _status.Player.IsLocalPilot && !_status.AutoPilotEnabled;
+
+        /// <summary>The local player's hull, whoever holds its sticks: the hull the camera frames
+        /// (<see cref="CameraManager.ActiveRigFollowing"/>).</summary>
+        bool IsLocalHull() => _status.Player != null && _status.Player.IsLocalPilot;
 
         /// <summary>"After colliding with a prism the camera should move further away": docked, the chase eases back to
         /// <c>dockedCameraPullBack</c> × its authored distance; undocked, it eases home. Written only while this hull is
@@ -605,9 +624,9 @@ namespace CosmicShore.Gameplay
         /// eyepiece is up, the mass the selected mode would act on is LIT through the platform's <see cref="PrismLit"/>
         /// (a GPU volume test on every prism, no per-prism CPU work), in the pilot's domain colour:
         /// <list type="bullet">
-        /// <item><b>Space</b> — the Void Lance's own swept cylinder, along the axis, at its range and radius.</item>
-        /// <item><b>Charge</b> — the lock cone, and a sphere on the painted target (the missiles' blast for mass).</item>
-        /// <item><b>Time</b> — the sling's path to the anchor the tether would take, and the anchor itself; nothing when
+        /// <item><b>Lance</b> — the Void Lance's own swept cylinder, along the axis, at its range and radius.</item>
+        /// <item><b>Paint</b> — the lock cone, and a sphere on the painted target (the missiles' blast for mass).</item>
+        /// <item><b>Sling</b> — the sling's path to the anchor the tether would take, and the anchor itself; nothing when
         /// there is nothing to anchor to (the sling would not fire).</item>
         /// </list>
         /// Local pilot only: it is this pilot's aiming instrument, not a sentence for rivals.
@@ -623,14 +642,14 @@ namespace CosmicShore.Gameplay
             int id = GetInstanceID();
             switch (_mode)
             {
-                case Mode.Space:
+                case Mode.Lance:
                 {
                     float r = Mathf.Max(0.1f, config.LanceRadius.EvaluateReplicated(_status));
                     PrismLit.PublishLight(id, LitVolume.Cylinder(o, f, config.LanceRange, r, false), strength, domain);
                     PrismLit.ClearLight(~id);
                     break;
                 }
-                case Mode.Charge:
+                case Mode.Paint:
                 {
                     float cone = Mathf.Max(0.5f, config.LockCone.EvaluateReplicated(_status)) * Mathf.Deg2Rad;
                     PrismLit.PublishLight(id, LitVolume.Cone(o, f, _status.Transform.right, config.LockRange, Mathf.Tan(cone), 0f),
@@ -905,7 +924,7 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>Each flora grows its missiles (twice as fast while you sit in its nest) and, while you paint a lock in
-        /// Charge mode, launches a ready one every <c>missileEvery</c>.</summary>
+        /// the paint mode, launches a ready one every <c>missileEvery</c>.</summary>
         void StepFlora(float dt)
         {
             bool fire = Painting && LockAlive;
@@ -922,19 +941,20 @@ namespace CosmicShore.Gameplay
             }
         }
 
-        // ------------------------------------------------------------------ the Void Lance (Space)
+        // ------------------------------------------------------------------ the Void Lance (Charge)
 
         bool IsPierceUnlocked
         {
             get
             {
                 var elemental = _status?.ElementalAbilityHandler;
-                return elemental != null && elemental.IsUpgradeActive(Element.Space);
+                // Charge 5 'Void Pierce': the lance's own mark (it was Space's until 2026-12-11, finding:shrike-crossed).
+                return elemental != null && elemental.IsUpgradeActive(Element.Charge);
             }
         }
 
-        /// <summary>Page <c>fireLance</c>: every block the beam passes breaks, super-shielded mass only with the Space
-        /// upgrade (the beam passes it below), except the nest you are docked in and the block you sit on; a rival
+        /// <summary>Page <c>fireLance</c>: every block the beam passes breaks, super-shielded mass only with the Charge
+        /// upgrade, Void Pierce (the beam passes it below), except the nest you are docked in and the block you sit on; a rival
         /// hull on the line is a petal hit.</summary>
         void FireLance()
         {
@@ -1153,7 +1173,7 @@ namespace CosmicShore.Gameplay
             if (prisms) prisms.SetSpawnerPaused(false);
         }
 
-        // ------------------------------------------------------------------ the Targeting Array (Charge)
+        // ------------------------------------------------------------------ the Targeting Array (Space)
 
         /// <summary>
         /// While painting: the lock goes to the best target in the cone by CLASS first — vessels, then fauna, then flora,
@@ -1301,7 +1321,7 @@ namespace CosmicShore.Gameplay
         void Launch(Flora flora)
         {
             flora.Ready--;
-            flora.LaunchCooldown = config.MissileEveryFor(_status);   // Charge 5 Salvo
+            flora.LaunchCooldown = config.MissileEveryFor(_status);   // Space 5 Salvo
             Vector3 from = flora.View.LaunchPoint;
             Vector3 up = flora.View.transform.up;
             var missile = TakeMissile();
@@ -1528,9 +1548,9 @@ namespace CosmicShore.Gameplay
         // ------------------------------------------------------------------ autopilot (input-only)
 
         /// <summary>
-        /// The AI flies the Shrike with the SAME replicated controls a human presses (vessel-ai's input-only rule): Charge
-        /// with the trigger held while a rival hull is in the cone and it has missiles; Space with the trigger held while
-        /// rival mass lies on the line; otherwise Time, pressing the trigger to sling at a far target ahead. Docked a few
+        /// The AI flies the Shrike with the SAME replicated controls a human presses (vessel-ai's input-only rule): paint
+        /// with the trigger held while a rival hull is in the cone and it has missiles; lance with the trigger held while
+        /// rival mass lies on the line; otherwise sling, pressing the trigger to sling at a far target ahead. Docked a few
         /// seconds, it presses Mass to detach and leave a nest.
         /// </summary>
         void Autopilot()
@@ -1552,10 +1572,10 @@ namespace CosmicShore.Gameplay
 
             Vector3 toTarget = ai.TargetPosition - pos;
             var coach = AiSlingAccept;
-            Mode want = _aiEnemyAhead && MissilesReady > 0 ? Mode.Charge
-                      : _aiTargetsAhead >= config.AiLanceMinTargets ? Mode.Space
-                      : Mode.Time;
-            if (coach != null) want = Mode.Time;   // a race coach flies the sling only
+            Mode want = _aiEnemyAhead && MissilesReady > 0 ? Mode.Paint
+                      : _aiTargetsAhead >= config.AiLanceMinTargets ? Mode.Lance
+                      : Mode.Sling;
+            if (coach != null) want = Mode.Sling;   // a race coach flies the sling only
             if (want != _mode && now >= _aiNextMode && TryResolve(handler, ModeControl(want), out var modeInput))
             {
                 _aiNextMode = now + 0.5f;
@@ -1572,8 +1592,8 @@ namespace CosmicShore.Gameplay
             {
                 bool hold = _mode switch
                 {
-                    Mode.Charge => _aiEnemyAhead && MissilesReady > 0,
-                    Mode.Space => _aiTargetsAhead >= config.AiLanceMinTargets || _aiEnemyAhead,
+                    Mode.Paint => _aiEnemyAhead && MissilesReady > 0,
+                    Mode.Lance => _aiTargetsAhead >= config.AiLanceMinTargets || _aiEnemyAhead,
                     _ => false,
                 };
                 if (hold != _aiHoldingTrigger)
@@ -1582,7 +1602,7 @@ namespace CosmicShore.Gameplay
                     if (hold) handler.PerformShipControllerActionsReplicated(trigger);
                     else handler.StopShipControllerActionsReplicated(trigger);
                 }
-                if (_mode == Mode.Time && !_slinging && !_tethering && _slingCd <= 0f
+                if (_mode == Mode.Sling && !_slinging && !_tethering && _slingCd <= 0f
                     && (coach != null
                         ? FindSlingAnchor(out _, out var anchorPoint) && coach(anchorPoint)   // the coach's anchors only
                         : toTarget.magnitude >= config.AiSlingMinDistance && Vector3.Angle(fwd, toTarget) <= config.AiSlingDegrees
@@ -1605,9 +1625,9 @@ namespace CosmicShore.Gameplay
 
         static ShrikeControl ModeControl(Mode mode) => mode switch
         {
-            Mode.Charge => ShrikeControl.ChargeMode,
-            Mode.Time => ShrikeControl.TimeMode,
-            _ => ShrikeControl.SpaceMode,
+            Mode.Paint => ShrikeControl.PaintMode,
+            Mode.Sling => ShrikeControl.SlingMode,
+            _ => ShrikeControl.LanceMode,
         };
 
         int CountRivalPrisms(Vector3 a, Vector3 b, float radius)

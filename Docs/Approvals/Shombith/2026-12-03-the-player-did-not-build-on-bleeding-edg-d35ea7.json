@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-03-the-player-did-not-build-on-bleeding-edg-d35ea7",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-03T05:32:41+00:00",
+  "area": "Amoebius engine (Port/)",
+  "summary": "The player did not build on bleeding-edge (b7383b0a): added the UGS look-alikes the game now calls (SaveItem and a SaveItem SaveAsync overload, CloudSaveConflictException, ISession.Changed, PlayerInfo.Username, AuthenticationErrorCodes.InvalidParameters, the username-password calls, CommonErrorCodes); and RaceJudge takes mode Sentry (combat path) and reports petals_taken and Sentry's standing sentinels.",
+  "why": "So the real-game judge could run Sentry for the Meerkat's elemental loop step 3.",
+  "branch": "claude/meerkat-sentry-ai",
+  "commit": "b7383b0a3",
+  "paths": [
+    "Port/src/CosmicShore.Engine/Networking/ISession.cs",
+    "Port/src/CosmicShore.Engine/Services",
+    "Port/src/CosmicShore.Player/RaceJudge.cs"
+  ]
+}

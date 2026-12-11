@@ -1,29 +1,28 @@
-// SolitonTunnel.shader - THE Soliton look: a PLAIN WORMHOLE (2026-11-01, Yash: "plain worm hole with wider mouth looking
-// cool from outside and inside, bending and warping of space time"), drawn in ONE full-screen pass by SolitonTunnelLensPass.cs
-// after the transparents, from its copy of the camera colour (_MeerkatSceneColor). Every formed Soliton Tunnel
-// (_MWTubeShape.y 0) and every channel of a Soliton Network (_MWTubeShape.y 1), made by a vessel or placed, is bent space:
-//   - WALL BEND (the contour lens, 53b34e076 / 435ce058c): each pixel's ray is marched through a thin shell on every nearby
-//     tube's wall, graded to zero at the shell's edges, and pulled along the tube there; the shell's gradient refracts it a
-//     little (LENS) and the bend breathes slowly along the tube (WOBBLE). A faint clear RIM, GLINT and GLOW mark the wall.
-//   - MOUTH LENS (from outside; the 435ce058c mouth wells, now a point-mass lens): each live mouth (_MWWell*) bends the
-//     scene round it like a gravitational lens - the image at angle th from the mouth's centre shows the scene at
-//     th - thE^2 / th, so the world round the flared mouth curls into an EINSTEIN RING and, looking straight in, turns over
-//     and magnifies; a thin bright ring at thE and a hint of shadow in the throat's core make it read as a hole.
-//   - THROAT STRETCH (from inside, _MWHole): riding a tube, the view stretches out from where you are heading and the
-//     warp streams toward the way out (log-polar waves) with a slight twist; the middle of the screen stays still.
-//   - its DOMAIN TINT (_MWTubeTint): a faint wash through the wall and the colour of its rim and ring. No fog.
-// 2026-11-20 (Yash: "the visual will be like a wormhole ... the enjoyment of creating a real wormhole and travelling through
-// it"; WORMHOLE_SHADERS.md §17), still this one pass, no second camera and no new texture:
-//   - FAR VIEW: inside its Einstein ring a mouth shows the place round its OTHER mouth (the same scene copy, sampled round
-//     the far mouth's place on screen, wide-angle, the rim dark as a sphere's limb), so it reads as a way through, not a lens.
-//   - THE THROAT (riding, _MWThroat*): the way ahead is a clear disk that grows until it swallows the view; the world outside
-//     the tube smears into streaks running to it (MW_STREAK_TAPS taps of the scene copy), dimmed, washed in the tube's tint,
-//     a bright ring round the way ahead. The ridden tube's wall is not marched (the throat draws it), so riding costs a few
-//     taps instead of the march; leaving throws one ripple out from the centre (the POP).
-//   - FORMING: the ring flares while the tube opens (folded in on the C# side).
+// SolitonTunnel.shader - THE Soliton look: a wormhole shown by BENT SPACE ALONE, drawn in ONE full-screen pass by
+// SolitonTunnelLensPass.cs after the transparents, from its copy of the camera colour (_MeerkatSceneColor). Every formed
+// Soliton Tunnel (_MWTubeShape.y 0) and every channel of a Soliton Network (_MWTubeShape.y 1), made by a vessel or placed:
+//   - WALL BEND (from outside; the contour lens, 53b34e076 / 435ce058c): each pixel's ray is marched through a thin shell
+//     on every nearby tube's wall, graded to zero at the shell's edges, and pulled along the tube there; the shell's
+//     gradient refracts it a little (LENS) and the bend breathes slowly along the tube (WOBBLE). A faint clear RIM, GLINT
+//     and GLOW lie on the wall along the tube; they fade out toward each opening (MW_LIP_CLEAR), so no light circles a mouth.
+//   - MOUTH LENS (from outside): each live mouth (_MWWell*) bends the scene round it like a gravitational lens - the image
+//     at angle th from the mouth's centre shows the scene at th - thE^2 / th. Inside thE it shows the place round its
+//     tube's OTHER mouth (FAR VIEW, the same scene copy), the rim dark as a sphere's limb. No ring of light: the bending
+//     is what says a tunnel is there (Yash, 2026-12-03: "don't keep those glowy rings in the opening. Rather, the
+//     distortion itself should be an indication that there is a tunnel").
+//   - THE THROAT (riding, _MWThroat*, _MWRing*, _MWHull; Yash, 2026-12-03, after the wound universe and the aquarium
+//     glass: "check our old effects, we had created before some cool transparent like space-time deformation, try
+//     something good looking, subtle effect, but looks nice"): a camera inside a tube sees the universe CLEAR, through
+//     gently bent space-time. The middle of the view is still; toward its edges space is drawn a little toward the
+//     tube's line and swells in slow waves that run out from the way ahead (the throat stretch of 2026-11-01, made
+//     calmer), turned a touch round the line, the bent light split a touch by colour. Nothing is tinted, dimmed or
+//     ringed, and the bend eases away as the way out grows, so leaving has no edge. The riders in the tube are never
+//     bent. One read of the scene copy per pixel (three with the colour split). An eye diving at a mouth is eased into
+//     this view before it crosses (the approach). Leaving throws one ripple out from the centre (the POP).
+//   - its DOMAIN TINT (_MWTubeTint): a faint wash through the wall. No fog.
 // Comfort's Distortion intensity and every speed cap are folded in on the C# side. A vessel in front of a tube or a mouth
-// is neither bent nor lit. Removed 2026-11-01 (Docs/Shaders/WORMHOLE_SHADERS.md §16, restore from this commit's parent):
-// the trunk / root (network) shimmer and pulses, the spindle bridge over formed tubes. Earlier shaders: §12-§15.
+// is not bent. History and how to restore each earlier look: Docs/Shaders/WORMHOLE_SHADERS.md (the grid wall of
+// 2026-11-22, the Einstein ring / forming flare and the wound universe: section 19; the aquarium glass: 20; this: 21).
 Shader "CosmicShore/SolitonTunnel"
 {
     Properties
@@ -62,16 +61,24 @@ Shader "CosmicShore/SolitonTunnel"
             #define MEERKAT_FIELD_STEPS 256
             #define MW_PI 3.14159265
             #define MW_GRAZE 0.9      // a grazing crossing bends nearly as much as a square one (the Tube Lens Lab's 0.9)
-            // The throat's streaks: taps of the scene copy per pixel while riding (dithered, so few read as smooth). The
-            // march-free variant is the phone's: fewer taps. A tube the eye is inside past MW_RIDE_SKIP draws no wall (the
-            // throat draws it); the march-free wall cannot draw a tube from inside at all, so there any insideness skips it.
+            // A tube the eye is inside past MW_RIDE_SKIP draws no wall from outside (the throat draws it); the march-free
+            // wall cannot draw a tube from inside at all, so there any insideness skips it.
             #if defined(_MW_STANDIN)
-            #define MW_STREAK_TAPS 4
             #define MW_RIDE_SKIP 0.0
             #else
-            #define MW_STREAK_TAPS 6
             #define MW_RIDE_SKIP 0.5
             #endif
+            #define MW_RINGS 16
+            // RIDING (the space-time bend): space bends from the steady middle out to the steady centre + this (screen
+            // heights) and fully beyond; it unbends as the way out grows on screen from MW_EXIT_FROM to MW_EXIT_TO
+            // (screen heights of its radius); and it is calm out to this many times a rider's disc
+            #define MW_BEND_REACH 0.45
+            #define MW_EXIT_FROM 0.15
+            #define MW_EXIT_TO 0.9
+            #define MW_HULL_CALM 1.6
+            // the wall's rim and glint (from outside) fade out over this share of the tube at each opening
+            #define MW_LIP_CLEAR 0.18
+            #define MW_HULLS 4
             #define MW_FAR_FIELD 0.45   // how wide a field of the far side a mouth shows (screen heights at its rim)
 
             // x the camera's aspect, y how far the eye is inside a tube (0..1), z that tube's steady centre (screen heights),
@@ -106,22 +113,32 @@ Shader "CosmicShore/SolitonTunnel"
 
             // The mouths (SolitonTunnelLensPass.ScreenWells): C (x, y screen heights from the centre, y up; z depth; w the
             // mouth's world radius, the foreground margin), P (x Einstein angle thE in screen heights, y lens strength,
-            // z ring brightness, w throat shadow), T its tube's tint (rgb, a strength).
+            // z unused, w throat shadow).
             #define MEERKAT_LENS_MAX_WELLS 8
             float4 _MWWellC[MEERKAT_LENS_MAX_WELLS];
             float4 _MWWellP[MEERKAT_LENS_MAX_WELLS];
-            float4 _MWWellT[MEERKAT_LENS_MAX_WELLS];
-            // x mouths in the bank, y the throat stretch (x how far inside), z its flow phase, w its twist
+            // x mouths in the bank, z the throat's wave phase (y, w unused)
             float4 _MWHole;
             // F per mouth: xy its tube's OTHER mouth on screen (screen heights), z how much of the far side it shows (0: none)
             float4 _MWWellF[MEERKAT_LENS_MAX_WELLS];
-            // Riding (SolitonTunnelLensPass.Throat): xy the way ahead on screen (screen heights), z its clear disk's radius,
-            // w how far into the ride the eye is (0..1, eased); 2: x the streaks' reach, y the dim, z the exit pop's
-            // strength now, w its radius now; 3: x the ring round the way ahead; Tint: the ridden tube's (rgb, a strength).
+            // Riding (SolitonTunnelLensPass.Throat): x the distance over which the film reaches full (u), y the swells per
+            // e-fold of distance from the way ahead, z the film of tint, w how far into the tube's view the eye is
+            // (0..1: 1 inside; rising on the dive at a mouth);
+            // 2: x the throat's lens (share of the way toward the tube's line at the edges), y the colour split (x the
+            // bend), z the exit pop's strength now, w its radius now;
+            // 3: x the swells' depth, y the twist at the edges (rad, signed by the way you ride), z the steady centre
+            // (screen heights), w the camera's focal length (screen heights); Tint: the ridden tube's.
             float4 _MWThroat;
             float4 _MWThroat2;
             float4 _MWThroat3;
             float4 _MWThroatTint;
+            // The ridden tube's wall as rings ahead of the eye, nearest first, the last at the tube's end: C xy the ring's
+            // centre on screen, z its radius (screen heights); S x how far along the tube it is (u), y how far ahead of
+            // the eye (u).
+            float4 _MWRingC[MW_RINGS];
+            float4 _MWRingS[MW_RINGS];
+            // The riders in the ridden tube: xy on screen, z the radius of the disc kept in sight, w its depth (0: none).
+            float4 _MWHull[MW_HULLS];
 
             TEXTURE2D(_MeerkatSceneColor);
 
@@ -316,7 +333,8 @@ Shader "CosmicShore/SolitonTunnel"
                             float3 hv = normalize(_MWLightDir.xyz - dir);
                             float network = k > 0 ? 1.0 : 0.0;
                             float4 l2 = _MWLook[k + 2];
-                            la += lw * float4(1.0, pow(max(gr, 0.0), l2.y), pow(saturate(abs(dot(nW, hv))), 48.0), network);
+                            float lip = smoothstep(0.0, MW_LIP_CLEAR, min(q.u, 1.0 - q.u));   // no light round an opening
+                            la += lw * float4(1.0, pow(max(gr, 0.0), l2.y) * lip, pow(saturate(abs(dot(nW, hv))), 48.0) * lip, network);
                             lu += lw * q.u; lphi += lw * q.phi;
                             float4 tt = _MWTubeTint[j];
                             lt += lw * float4(tt.rgb * tt.a, tt.a);
@@ -368,11 +386,12 @@ Shader "CosmicShore/SolitonTunnel"
             }
 
             // The mouths: a point-mass lens round each (the scene at th - thE^2 / th, softened at the centre, fading out by
-            // 3 thE), the Einstein ring's light and the throat's shadow. FAR VIEW: inside the ring the mouth shows the place
-            // round its tube's other mouth - far.xy where to sample the scene copy (the far mouth's place on screen, plus this
-            // pixel's place in the disk squared out to a wide field: the middle magnified, the far side's whole sky crowding
-            // the rim, as a wormhole's does), far.z how much, far.w its shade (the rim dark, a sphere's limb).
-            float2 MWWells(float2 p, float sceneZ, inout float3 light, inout float shadow, inout float4 far)
+            // 3 thE) and the throat's shadow. No light is added: the bending alone shows the mouth. FAR VIEW: inside thE the
+            // mouth shows the place round its tube's other mouth - far.xy where to sample the scene copy (the far mouth's
+            // place on screen, plus this pixel's place in the disk squared out to a wide field: the middle magnified, the
+            // far side's whole sky crowding the rim, as a wormhole's does), far.z how much, far.w its shade (the rim dark,
+            // a sphere's limb).
+            float2 MWWells(float2 p, float sceneZ, inout float shadow, inout float4 far)
             {
                 float2 disp = float2(0.0, 0.0);
                 int n = (int)_MWHole.x;
@@ -389,10 +408,6 @@ Shader "CosmicShore/SolitonTunnel"
                     float2 dir = d / max(r, 1e-6);
                     float soft = 0.15 * te;
                     disp -= dir * (w.y * te * te * r / (r * r + soft * soft)) * m;
-                    float4 t = _MWWellT[i];
-                    float3 tc = lerp(float3(1.0, 1.0, 1.0), t.rgb, saturate(t.a));
-                    float k = (r - te) / (0.06 * te);
-                    light += tc * (w.z * exp(-k * k) * m);
                     float4 fv = _MWWellF[i];
                     shadow = max(shadow, w.w * (1.0 - saturate(fv.z)) * (1.0 - smoothstep(0.15 * te, 0.6 * te, r)));
                     if (fv.z > 0.0 && r < te)
@@ -406,17 +421,6 @@ Shader "CosmicShore/SolitonTunnel"
                 return disp;
             }
 
-            // Riding: the throat stretches out from the way ahead (_MWThroat.xy), streaming toward it, slightly twisted.
-            float2 MWStretch(float2 p)
-            {
-                if (_MWHole.y <= 0.0) return float2(0.0, 0.0);
-                float2 q = p - _MWThroat.xy;
-                float r = length(q);
-                float wave = 0.6 + 0.4 * sin(2.0 * MW_PI * (log(max(r, 1e-3)) * 1.6 - _MWHole.z));
-                float k = smoothstep(0.05, 0.6, r) * wave;
-                return (-q * _MWHole.y + float2(-q.y, q.x) * _MWHole.w) * k;
-            }
-
             // Leaving a tube: one ripple thrown out from the middle of the screen (space closing behind you).
             float2 MWPop(float2 p)
             {
@@ -425,64 +429,102 @@ Shader "CosmicShore/SolitonTunnel"
                 return p / max(r, 1e-4) * (-_MWThroat2.z * exp(-k * k));
             }
 
-            // The scene as a rider sees it at s: inside the clear disk round the way ahead, as it is; outside it, smeared
-            // into streaks running to the way ahead (taps toward it, dithered per pixel so few taps read as smooth).
-            // mask: how much of the throat this pixel is (0 in the disk and when not riding).
-            float3 MWThroatScene(float2 s, float aspect, float2 pix, out float mask, out float2 q)
+            // RIDING: what a camera inside a tube sees - the universe, clear, through gently bent space-time (section 21 of
+            // Docs/Shaders/WORMHOLE_SHADERS.md; Yash, 2026-12-03: "try something good looking, subtle effect, but looks nice").
+            // The wall is given as MW_RINGS rings ahead of the eye (_MWRingC / _MWRingS), each a circle on screen; they
+            // shrink with distance and slide sideways where the tube bends. This pixel's ray meets the wall between the last
+            // ring it is inside and the first it is outside: there the tube's line is at c on screen, d u ahead, r wide.
+            // A pixel inside every ring takes the last ring (the way out).
+            //   - reach: how bent space is here. None in the steady middle (_MWThroat3.z), all of it toward the edges of
+            //     the view; none round a rider's disc (a rider is inside the bent space with you, so it is never smeared);
+            //     and all of it eases off as the way out grows on screen (one number a frame, so no edge can show where a
+            //     flaring mouth makes the rings overlap).
+            //   - the pixel reads the scene a little closer to the tube's line (_MWThroat2.x, the throat's lens: the edges
+            //     of the view drawn out toward you), swelling and easing in slow waves that run out from the way ahead
+            //     (log-polar, _MWThroat.y waves per e-fold, drifting at the capped flow phase), and turned a little round
+            //     the line (_MWThroat3.y). Light gathers a few per cent where a swell squeezes space (a lens's caustic).
+            //   - the bent light splits a touch by colour (_MWThroat2.y x the bend): red bent more, blue less.
+            //   - the faintest film of the tube's tint where you look along its wall far ahead (_MWThroat.z, 0 shipped).
+            //   - riders: a scene pixel inside a rider's disc AND within its sphere's depths is that rider: shown as it is.
+            // No ring, no rim, no glass edge: the world is never covered or dimmed.
+            float3 MWInside(float2 p, float sceneZ, float aspect)
             {
-                mask = 0.0;
-                q = s - _MWThroat.xy;
-                if (_MWThroat.w <= 0.0) return MWScene(s, aspect);
-                float r = length(q), R = _MWThroat.z;
-                mask = _MWThroat.w * smoothstep(R, R * 1.5 + 0.06, r);
-                float reach = _MWThroat2.x * mask;
-                if (reach <= 0.002) return MWScene(s, aspect);
-                float jitter = frac(52.9829189 * frac(dot(pix, float2(0.06711056, 0.00583715))));
-                float3 acc = float3(0.0, 0.0, 0.0);
-                for (int k = 0; k < MW_STREAK_TAPS; k++)
-                    acc += MWScene(_MWThroat.xy + q * (1.0 - reach * (k + jitter) / MW_STREAK_TAPS), aspect);
-                return acc / MW_STREAK_TAPS;
+                float gPrev = length(p - _MWRingC[0].xy) - _MWRingC[0].z;
+                int hit = MW_RINGS;
+                float t = 0.0;
+                for (int k = 1; k < MW_RINGS; k++)
+                {
+                    float g = length(p - _MWRingC[k].xy) - _MWRingC[k].z;
+                    if (hit == MW_RINGS)
+                    {
+                        if (g > 0.0) { hit = k; t = gPrev < 0.0 ? saturate(gPrev / (gPrev - g)) : 0.0; }
+                        else gPrev = g;
+                    }
+                }
+                int k1 = min(hit, MW_RINGS - 1);
+                float tt = hit == MW_RINGS ? 1.0 : t;
+                float2 c = lerp(_MWRingC[k1 - 1].xy, _MWRingC[k1].xy, tt);
+                float r = lerp(_MWRingC[k1 - 1].z, _MWRingC[k1].z, tt);
+                float d = lerp(_MWRingS[k1 - 1].y, _MWRingS[k1].y, tt);
+                float2 q = p - c;
+                float rho = length(q);
+                float steady = _MWThroat3.z;
+                float unbend = 1.0 - smoothstep(MW_EXIT_FROM, MW_EXIT_TO, _MWRingC[MW_RINGS - 1].z);
+                float free = 1.0;
+                for (int j = 0; j < MW_HULLS; j++)
+                {
+                    float4 Hj = _MWHull[j];
+                    if (Hj.w > 0.0) free *= smoothstep(Hj.z, MW_HULL_CALM * Hj.z, length(p - Hj.xy));
+                }
+                // still round the tube's line AND round the middle of the screen: where the tube bends, the way ahead
+                // slides off the middle, and the middle (where the pilot looks) must not swell with it
+                float reach = smoothstep(0.5 * steady, steady + MW_BEND_REACH, min(rho, length(p))) * unbend * free;
+                float ph = 2.0 * MW_PI * (log(max(rho, 1e-3)) * _MWThroat.y - _MWHole.z);
+                float swell = _MWThroat3.x;
+                float pull = reach * (_MWThroat2.x + swell * sin(ph));
+                float tw = _MWThroat3.y * reach;
+                float cs = cos(tw), sn = sin(tw);
+                float2 bend = c + float2(q.x * cs - q.y * sn, q.x * sn + q.y * cs) * (1.0 - pull) - p;
+                float3 col = MWScene(p + bend, aspect);
+                float split = _MWThroat2.y;
+                if (split > 0.0)
+                {
+                    col.r = MWScene(p + bend * (1.0 + split), aspect).r;
+                    col.b = MWScene(p + bend * (1.0 - split), aspect).b;
+                }
+                col *= 1.0 + 2.0 * swell * reach * cos(ph);
+                float rf = r / max(_MWThroat3.w, 1e-3);
+                float thick = (1.0 - exp(-d / max(_MWThroat.x, 1.0))) * rsqrt(1.0 + rf * rf) * unbend * free;
+                col += _MWThroatTint.rgb * (_MWThroat.z * thick);
+                float rider = 0.0;
+                for (int h = 0; h < MW_HULLS; h++)
+                {
+                    float4 H = _MWHull[h];
+                    if (H.w <= 0.0) continue;
+                    float hold = H.z * H.w / max(_MWThroat3.w, 1e-3);   // the sphere's radius (u)
+                    rider = max(rider, (1.0 - smoothstep(0.85 * H.z, H.z, length(p - H.xy))) * step(abs(sceneZ - H.w), hold));
+                }
+                if (rider > 0.0) col = lerp(col, MWScene(p, aspect), rider);
+                return col;
             }
 
-            // The bent scene (one sample), darkened in a throat, washed by the domain tint through the wall, then the light:
-            // the wall's rim, glint and glow, and the mouths' Einstein rings.
-            half4 MWShade(float2 p, float2 disp, float aspect, float3 ring, float shadow, float4 far, float2 pix)
+            // The bent scene (one sample), darkened in a throat, washed by the domain tint through the wall, then the wall's
+            // own faint light along the tube (rim, glint, glow; none round an opening).
+            half4 MWShade(float2 p, float2 disp, float aspect, float shadow, float4 far)
             {
                 float4 L = g_mwLayer.a;
                 float od = L.x;
-                if (dot(disp, disp) < 1e-12 && od < 1e-4 && dot(ring, ring) < 1e-8 && far.z <= 0.0 && _MWThroat.w <= 0.0) discard;
-                // riding a tube: the way ahead stays still (comfort)
+                if (dot(disp, disp) < 1e-12 && od < 1e-4 && shadow <= 0.0 && far.z <= 0.0 && _MWThroat.w <= 0.0) discard;
+                // partly inside a tube (crossing its wall): the middle of the screen stays still (comfort)
                 if (_MWView.y > 0.0 && _MWView.z > 0.0)
-                    disp *= lerp(1.0, smoothstep(0.4 * _MWView.z, _MWView.z, length(p - _MWThroat.xy)), _MWView.y);
+                    disp *= lerp(1.0, smoothstep(0.4 * _MWView.z, _MWView.z, length(p)), _MWView.y);
                 float3 col = float3(0.0, 0.0, 0.0);
-                if (far.z < 0.999)
-                {
-                    float mask = 0.0; float2 q = float2(0.0, 0.0);
-                    col = MWThroatScene(p + disp, aspect, pix, mask, q) * (1.0 - shadow);
-                    if (mask > 0.0)
-                    {
-                        // the throat's wall: streak lines round the way ahead, their light running to it; dimmed, washed
-                        // in the tube's tint, and a bright ring round the way ahead
-                        float r = length(q), ang = atan2(q.y, q.x);
-                        float lines = 0.5 + 0.5 * sin(ang * 23.0 + 3.0 * sin(ang * 7.0));
-                        float flow = 0.5 + 0.5 * sin(2.0 * MW_PI * (log(max(r, 1e-3)) * 1.6 - _MWHole.z) + MW_PI * lines);
-                        col *= 1.0 - _MWThroat2.y * mask * (0.55 + 0.45 * lines * (1.0 - flow));
-                        float4 tt = _MWThroatTint;
-                        col = lerp(col, col * lerp(float3(1.0, 1.0, 1.0), tt.rgb * 1.25, 0.6) + tt.rgb * 0.03, saturate(tt.a) * mask);
-                    }
-                    if (_MWThroat.w > 0.0 && _MWThroat3.x > 0.0)
-                    {
-                        float R = _MWThroat.z, kr = (length(q) - (R * 1.25 + 0.03)) / (0.012 + 0.04 * R);   // a thin ring, however big
-                        col += lerp(float3(1.0, 1.0, 1.0), _MWThroatTint.rgb, saturate(_MWThroatTint.a))
-                               * (_MWThroat3.x * _MWThroat.w * exp(-kr * kr));
-                    }
-                }
+                if (far.z < 0.999) col = MWScene(p + disp, aspect) * (1.0 - shadow);
                 if (far.z > 0.0)   // a mouth's far view: the place round its other mouth
                 {
                     float3 fc = MWScene(far.xy, aspect) * far.w;
                     col = far.z >= 0.999 ? fc : lerp(col, fc, far.z);
                 }
-                col += ring;
                 if (od < 1e-4) return half4(col, 1.0);
                 float layer = 1.0 - exp(-od);
                 float net = saturate(L.w / od);              // the share of it that was a network channel (its own numbers)
@@ -512,18 +554,22 @@ Shader "CosmicShore/SolitonTunnel"
                 float aspect = _MWView.x;
                 float2 p = (uv - 0.5) * float2(aspect, 1.0);
                 float sceneZ = LinearEyeDepth(SampleSceneDepth(uv), _ZBufferParams);
+                // riding: the world through the tube's clear glass; fully inside, nothing else is worked out
+                float ride = _MWThroat.w;
+                float3 inside = float3(0.0, 0.0, 0.0);
+                if (ride > 0.0) inside = MWInside(p, sceneZ, aspect);
+                if (ride >= 0.999) return half4(inside, 1.0);
                 #if defined(_MW_STANDIN)
                 float2 disp = MWContourStandin(p, sceneZ);
                 #else
                 float2 disp = MWContour(p, sceneZ);
                 #endif
-                float3 ring = float3(0.0, 0.0, 0.0);
                 float shadow = 0.0;
                 float4 far = float4(0.0, 0.0, 0.0, 1.0);
-                disp += MWWells(p, sceneZ, ring, shadow, far);
-                disp += MWStretch(p);
+                disp += MWWells(p, sceneZ, shadow, far);
                 disp += MWPop(p);
-                return MWShade(p, disp, aspect, ring, shadow, far, input.positionCS.xy);
+                half4 outside = MWShade(p, disp, aspect, shadow, far);
+                return half4(lerp(outside.rgb, inside, ride), 1.0);   // diving at a mouth, or just out of one: one eases into the other
             }
             ENDHLSL
         }

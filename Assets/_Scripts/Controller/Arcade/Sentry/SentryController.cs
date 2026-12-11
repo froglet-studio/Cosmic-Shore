@@ -118,7 +118,7 @@ namespace CosmicShore.Gameplay
             bool holdHeart = rival == null ||
                              seat.Rng.NextDouble() < MeerkatArcadeSteer.Rung(settings.aiHoldHeartChance, level);
             Vector3 pick = holdHeart
-                ? MeerkatArcadeSteer.Jitter(seat, Centre, settings.aiHeartAimRadius)
+                ? MeerkatArcadeSteer.Jitter(seat, Centre, MeerkatArcadeSteer.Rung(settings.aiHeartAimRadius, level))
                 : MeerkatArcadeSteer.Led(rival, MeerkatArcadeSteer.Rung(settings.aiLeadSeconds, level));
             return MeerkatArcadeSteer.Jitter(seat, pick, MeerkatArcadeSteer.Rung(settings.aiAimError, level));
         }

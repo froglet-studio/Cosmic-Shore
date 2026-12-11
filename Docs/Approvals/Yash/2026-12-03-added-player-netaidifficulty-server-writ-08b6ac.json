@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-03-added-player-netaidifficulty-server-writ-08b6ac",
+  "to": "Yash",
+  "by": "Shombith",
+  "date": "2026-12-03T23:09:35+00:00",
+  "area": "Multiplayer netcode (Player NetworkVariables, protocol version)",
+  "summary": "Added Player.NetAIDifficulty (server-write int, the level each AI pilot flies, stamped where ServerPlayerVesselInitializerWithAI seats the bot) and raised NetworkConfig.ProtocolVersion 42 -> 43, so a coop guest can send ai_difficulty on game_completed / match_abandoned (Garrett's coop pair ladder). If Ys-bleeding-edge bumps the protocol too, keep the higher number on merge.",
+  "branch": "claude/project-thread-sxquo2",
+  "commit": "503f45644"
+}

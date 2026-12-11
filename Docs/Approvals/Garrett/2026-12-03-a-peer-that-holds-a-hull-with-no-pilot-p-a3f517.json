@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-03-a-peer-that-holds-a-hull-with-no-pilot-p-a3f517",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-03T03:51:32+00:00",
+  "area": "Silence (VesselSilence, Docs/ElementalAbilitySystem/SILENCE.md)",
+  "summary": "A peer that holds a hull with no pilot paired yet (still loading) now skips a hit's silence publish. Before, it kept the window under 'No-name' in the Jade fallback and logged 'No Player found to get domain!' (Bug Ledger E-6e925c3b8b). That peer's window starts with the next hit it hears of. The deciding peer and the owner are unchanged.",
+  "branch": "claude/broadcast-rpc-pilot-paired",
+  "commit": "b7383b0a3",
+  "paths": [
+    "Assets/_Scripts/Controller/ImpactEffects/Impactors/NetworkVesselImpactor.cs"
+  ]
+}

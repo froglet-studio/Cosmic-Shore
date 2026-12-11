@@ -74,7 +74,8 @@ renderer, so it plays the real modes, AIs, HUD and replay system with no Unity. 
    ended at 28 s), and everything after is a still. The results screen is bright and the race is dark, so the cut is
    the first frame whose mean brightness jumps (`ffmpeg ... -vf signalstats` `YAVG`, 31 -> 235 there); keep about 3 s
    after it. Finding it this way costs no frames read.
-5. **The replay** the match records lands in `~/.local/share/CosmicShore-<profile>/Recordings/` (`.cstheater` +
+5. **The replay** (only while `ReplayConfigSO` Record Matches is on; off since 2026-12-02, `Docs/REPLAYS.md`) the
+   match records lands in `~/.local/share/CosmicShore-<profile>/Recordings/` (`.cstheater` +
    `.replay.json`, the same format the editor reads from `<repo>/Recordings/`). It is written the moment the end
    screen shows, with results (winner, pilots, the race rings); quitting before that saves it as "app closed",
    without results. The person drops both files into `<repo>/Recordings/` and the match is the first row in My

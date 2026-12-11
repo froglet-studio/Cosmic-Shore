@@ -1,0 +1,56 @@
+{
+ "flocklab_metrics": {
+  "polarization": 0.15159498072129698,
+  "pol_fluct": 0.11942655829931956,
+  "milling": 0.07111116713677043,
+  "spread": 14.298472617562146,
+  "speed_cv": 0.20607813305878953,
+  "nn_dist": 1.0008328589897795,
+  "wave": 0.4040172151205035,
+  "shape_change": 0.40506731444947136
+ },
+ "behaviour": {
+  "spread_vs_predclose_corr_lag6": -0.2622416563300745,
+  "spread_min": 2.8949786198302747,
+  "spread_max": 26.30150766182548,
+  "burst_ratio": 9.085216544460094
+ },
+ "search": {
+  "n_sims": 10,
+  "best_score": 0.7377583436699255,
+  "searched": true,
+  "default_score": 0.38652777681045647,
+  "best_params": {
+   "burst": 3.9382384283175957,
+   "alarm_r": 5.606520087751269,
+   "recondense": 1.9488732024674253,
+   "w_coh": 1.2192823026574544,
+   "k": 10
+  },
+  "score": 0.7377583436699255
+ },
+ "params": {
+  "N": 260,
+  "steps": 480,
+  "k": 10,
+  "w_coh": 1.2192823026574544,
+  "w_align": 1.0,
+  "w_sep": 1.5,
+  "v0": 2.0,
+  "w_roost": 0.08,
+  "roost_r": 18.0,
+  "w_pred": 0.0,
+  "pred_r": 4.0,
+  "noise": 0.3,
+  "max_acc": 6.0,
+  "strike_period": 110,
+  "strike_R": 30.0,
+  "strike_speed": 5.0,
+  "strike_start": 40,
+  "burst": 3.9382384283175957,
+  "alarm_r": 5.606520087751269,
+  "recondense": 1.9488732024674253,
+  "w_strike": 1.0,
+  "seed": 3
+ }
+}

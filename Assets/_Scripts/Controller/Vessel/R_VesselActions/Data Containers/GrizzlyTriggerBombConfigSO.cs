@@ -1,3 +1,4 @@
+using CosmicShore.Data;
 using CosmicShore.ScriptableObjects;
 using FMODUnity;
 using UnityEngine;
@@ -51,13 +52,25 @@ namespace CosmicShore.Gameplay
 
         [Header("Projectile")]
         [SerializeField, Tooltip("Muzzle speed ADDED to the hull's own velocity, u/s. The bomb then CRUISES at that velocity - no drag, no range limit - until the trigger or another vessel freezes it, so it always leaves faster than the Grizzly that fired it.")]
-        float projectileSpeed = 90f;
+        float projectileSpeed = 180f;
         [SerializeField, Tooltip("Visible bomb scale of a minimum bomb. Small on purpose: a bomb is a little hot thing that becomes a huge blast (design ask, 2026-10-08).")]
         float minProjectileScale = 2f;
         [SerializeField, Tooltip("Visible bomb scale of a maximum bomb - still small; the glow halo (GrizzlyBombVisual) carries the read.")]
         float maxProjectileScale = 4f;
         [SerializeField, Tooltip("Degrees each trigger's bomb is yawed off the muzzle (LT left, RT right) so the two bombs read as two.")]
         float sideYawDegrees = 3f;
+
+        [Header("Elements")]
+        [SerializeField, Tooltip("SPACE (the Trigger Bombs card): the throw's reach. Multiplies the muzzle speed, so a bomb gets " +
+                                 "further out in the same pull-release-pull: x1 at rest (180 u/s) to x1.35 at Space 10 (243 u/s, " +
+                                 "still under the 250 u/s the design owner called too fast on 2026-10-16). Moved here from the " +
+                                 "retired charged cannon (2026-12-11, canon finding empty-scalings).")]
+        ElementalFloat throwReach = ElementalFloat.Multiplier(1f, 1.35f, Element.Space, 1f);
+        [SerializeField, Tooltip("CHARGE (the Dig In card): a bomb fired while DUG IN blasts wider - blast scale, and with it the " +
+                                 "rival harm, the prisms caught and the self-launch, x1 at rest to x1.5 at Charge 10. Read at the " +
+                                 "fire, off the replicated stance (IsTranslationRestricted), so every peer sizes the same blast. " +
+                                 "Dig in and bombard (2026-12-11, canon finding tempo-leaks).")]
+        ElementalFloat dugInBlast = ElementalFloat.Multiplier(1f, 1.5f, Element.Charge, 1f);
 
         [Header("Blast")]
         [SerializeField, Tooltip("Explosion prefab(s) spawned at detonation. Spawned with AffectSelfOverride OFF: the pilot's own domain is spared (own trail shields, teammates untouched); enemy mass and pilots are hit and knocked back. The pilot's own launch is applied by the executor (Self Launch below).")]
@@ -108,6 +121,16 @@ namespace CosmicShore.Gameplay
         public float MinAmmoCost => minAmmoCost;
         public float MaxAmmoCost => maxAmmoCost;
         public float ProjectileSpeed => projectileSpeed;
+        public ElementalFloat ThrowReach => throwReach;
+        public ElementalFloat DugInBlast => dugInBlast;
+
+        /// <summary>Space: the muzzle speed for <paramref name="status"/>'s pilot (the owner's level on every peer).</summary>
+        public float ProjectileSpeedFor(IVesselStatus status) =>
+            projectileSpeed * Mathf.Max(1f, throwReach.EvaluateAsOwner(status));
+
+        /// <summary>Charge: the blast multiplier for a bomb fired by <paramref name="status"/> - the dial while dug in, else 1.</summary>
+        public float DugInBlastFor(IVesselStatus status) =>
+            status != null && status.IsTranslationRestricted ? Mathf.Max(1f, dugInBlast.EvaluateAsOwner(status)) : 1f;
         public float SideYawDegrees => sideYawDegrees;
         public AOEExplosion[] AoePrefabs => aoePrefabs;
         public float MinBlastScale => minBlastScale;

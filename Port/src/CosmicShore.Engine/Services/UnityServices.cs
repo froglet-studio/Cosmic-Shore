@@ -85,6 +85,15 @@ namespace CosmicShore.Engine.Services
         public RequestFailedException(int errorCode, string message, System.Exception innerException)
             : base(message, innerException) => ErrorCode = errorCode;
     }
+
+    /// <summary>The request layer's shared error codes (original: Unity.Services.Core.CommonErrorCodes; the codes the game reads).</summary>
+    public static class CommonErrorCodes
+    {
+        public const int Unknown = 0;
+        public const int TransportError = 1;
+        public const int Timeout = 2;
+        public const int ServiceUnavailable = 3;
+    }
 }
 
 namespace CosmicShore.Engine.Services
@@ -110,6 +119,14 @@ namespace CosmicShore.Engine.Services
     public class CloudSaveValidationException : CloudSaveException
     {
         public CloudSaveValidationException(CloudSaveExceptionReason reason, int errorCode, string message, System.Exception innerException = null)
+            : base(reason, errorCode, message, innerException) { }
+    }
+
+    /// <summary>Raised when a save's write lock is older than the stored record's (original contract). The local store keeps
+    /// no locks, so it never raises this.</summary>
+    public class CloudSaveConflictException : CloudSaveException
+    {
+        public CloudSaveConflictException(CloudSaveExceptionReason reason, int errorCode, string message, System.Exception innerException = null)
             : base(reason, errorCode, message, innerException) { }
     }
 

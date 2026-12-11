@@ -11,8 +11,8 @@ namespace CosmicShore.Gameplay
     /// decides a strike, strikes crystals and ignites prisms; clients replay it from three compact reliable messages
     /// sent on the collector's <see cref="NetworkVesselImpactor"/> (so they share one ordered channel):
     /// <list type="bullet">
-    /// <item><b>Strike</b> (<see cref="StrikeMsg"/>, 40 B): id, config, seed, centre, range, excluded crystal, server
-    /// time - the client grows the identical root bolt.</item>
+    /// <item><b>Strike</b> (<see cref="StrikeMsg"/>, 41 B): id, config, seed, centre, range, excluded crystal, server
+    /// time and the igniter's domain - the client grows the identical root bolt.</item>
     /// <item><b>Child</b> (<see cref="ChildMsg"/>, 28 B): strike id, crystal id, child seed, generation, origin, range -
     /// sent as the server derived it, never re-derived on the client (no float drift).</item>
     /// <item><b>Burns</b> (<see cref="BurnBatch"/>, 11 B + 8 B a prism, ≤ <see cref="MaxPerMessage"/> a message): every
@@ -44,6 +44,12 @@ namespace CosmicShore.Gameplay
             public float Range;
             public int ConfigId, Seed, ExcludeCrystal;
             public ushort Id;
+            /// <summary>
+            /// The igniter's <see cref="Domains"/>, as the server knew it. A guest still loading the scene holds the
+            /// collector's hull before its pilot is paired there, so reading the domain from the hull logged "No
+            /// Player found to get domain!" and burned as Jade (Bug Ledger E-6e925c3b8b, 2026-12-05).
+            /// </summary>
+            public byte Domain;
         }
 
         public struct ChildMsg : INetworkSerializeByMemcpy
@@ -147,6 +153,7 @@ namespace CosmicShore.Gameplay
             {
                 Id = id, ConfigId = l.Config.NetId, Seed = seed, Centre = l.Centre, Range = range,
                 ExcludeCrystal = excludeCrystal, ServerTime = Nm != null ? Nm.ServerTime.Time : 0d,
+                Domain = (byte)l.Domain,
             });
         }
 
@@ -218,9 +225,12 @@ namespace CosmicShore.Gameplay
             using var _ = s_mApply.Auto();
             var config = FulmenConfigSO.ByNetId(m.ConfigId);
             if (config == null) return;
+            // The domain comes from the server; the name only from a pilot already paired here (a guest still loading
+            // has none yet, and reading it would warn): an unnamed bolt burns the same prisms.
             var status = relay.VesselImpactor ? relay.VesselImpactor.Vessel?.VesselStatus : null;
-            string igniter = status?.PlayerName;
-            var domain = status != null ? status.Domain : default;
+            var player = status?.Player;
+            string igniter = player != null ? player.Name : null;
+            var domain = (Domains)m.Domain;
             s_live[m.Id % Ring] = new Live
             {
                 Id = m.Id, Relay = relay, Config = config, Centre = m.Centre, Igniter = igniter, Domain = domain,

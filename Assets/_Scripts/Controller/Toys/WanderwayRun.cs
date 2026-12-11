@@ -237,27 +237,38 @@ namespace CosmicShore.Gameplay
             RollOne(controller.SecondaryTrail, budget);
         }
 
+        readonly List<Prism> _rollScratch = new(64);
+
         void RollOne(Trail trail, int budget)
         {
             if (trail == null) return;
 
             // Bound the work per tick: a burst (a lag spike, a speed boost) drains over a few
             // ticks rather than stalling one.
+            // Decided over the front first, then detached in ONE cut (the Trail re-indexes its
+            // survivors once, not once per prism); each prism withers after it has left the ribbon,
+            // as before (perf hunt 2026-12-01).
+            var list = trail.TrailList;
+            int take = 0;
             int guard = 64;
-            while (trail.TrailList.Count > budget && guard-- > 0)
+            _rollScratch.Clear();
+            while (list.Count - take > budget && guard-- > 0)
             {
-                var oldest = trail.TrailList[0];
+                var oldest = list[take];
 
                 // Already gone (eaten, exploded) - just drop the slot, nothing to retire.
-                if (!oldest) { trail.RemoveOldest(); continue; }
+                if (!oldest) { take++; continue; }
 
                 // Not ours to recycle: stop here rather than skipping past it, so the ribbon
                 // stays contiguous and we retry next tick.
                 if (oldest.OnReturnToPool == null) break;
 
-                trail.RemoveOldest();
-                BeginWither(oldest);
+                take++;
+                _rollScratch.Add(oldest);
             }
+            if (take > 0) trail.RemoveOldest(take);
+            for (int i = 0; i < _rollScratch.Count; i++) BeginWither(_rollScratch[i]);
+            _rollScratch.Clear();
         }
 
         /// <summary>

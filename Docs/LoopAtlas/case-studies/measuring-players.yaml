@@ -1,0 +1,31 @@
+id: measuring-players
+title: "Measuring players: the 2023 plan and the 2026 server"
+question: What did Froglet plan to measure, and how much of that plan is what the game measures today?
+summary: >-
+  In autumn 2023 Froglet wrote a full measurement plan in Drive: a framework of KPIs by customer cycle (acquisition,
+  activation, engagement, gameplay, retention, technical, monetisation), a tech map (Firebase, Unity Analytics, an
+  MMP) and an instrumentation spec with event names (page_view, match_start, match_exit, match_completion) drafted by
+  an outside contractor. Notion got engineering pages the same month, and the repo got Firebase and Unity Analytics
+  SDKs. Then it went quiet. In 2026 the same questions came back through PostHog (July) and Froglet's own analytics
+  server (November), with new event names; the atlas's instrumentation file (December) maps them to loops. The 2023
+  documents are never cited.
+sources: [drive, notion, repo]
+events:
+  - {date: 2022-09-01, source: repo, id: "commit:ac08935b9", title: Add Firebase, what: The first analytics SDK in the repo.}
+  - {date: 2023-09-12, source: drive, id: "drive:1I4HOt1_uJO6BbLQKFRZKNrwhZCZqPoCGlQocLDi0uCE", title: Cosmic Shore Measurement Framework, what: "KPIs by stage: installs, onboard completion %, sessions, game launches, win-loss, D1/D7 retention, churn, crashes; a glossary and a tech map. Last edited 2024-10-12."}
+  - {date: 2023-10-12, source: notion, id: "notion:94f1fe2b2f344ba8b70b402bf1ec5247", title: Analytics Instrumentation (Notion), what: "Engineering pages the same day: Analytics Mindmap, Backend, How to QA."}
+  - {date: 2023-10-12, source: repo, id: "commit:415a281d0", title: Added firebase analytics and auth sdk, what: "Echo Yin's analytics work begins; Unity Analytics follows on 10-23."}
+  - {date: 2023-11-14, source: drive, id: "drive:1sFGD0qthMdmAaQoIoXj6LkNc0tuP0_-yK4FUZ4zy7w8", title: Cosmic Shore Instrumentation Spec, what: "Menu events (page_view, path_selection, class_selection, game_launch) and gameplay events (match_start, match_exit, match_completion), v1.1 in December 2023."}
+  - {date: 2024-11-14, source: repo, id: "commit:01c5e28ba", title: Update instrumentation controllers, what: The last pre-2026 instrumentation work.}
+  - {date: 2026-07-28, source: repo, id: "commit:4b882cd80", title: Data architecture spec (PostHog), what: "A new schema written from scratch: game_started, game_completed, match envelope."}
+  - {date: 2026-11-05, source: repo, id: "d:Tools/Analytics/server", title: Froglet Analytics server, what: Shombith's own server replaces PostHog.}
+  - {date: 2026-12-05, source: repo, id: "f:Docs/LoopAtlas/instrumentation.yaml", title: Atlas instrumentation map, what: "Events and KPIs mapped to loops; match_abandoned is the 2023 spec's match_exit under a new name."}
+  - {date: 2026-12-05, source: repo, id: "ev:match_abandoned", title: match_abandoned, what: The event the 2023 spec called match_exit.}
+  - {date: 2026-12-05, source: repo, id: "L:arc.activation", title: Activation loop, what: "The 2023 framework's Activation column (first-time sessions, onboard completion %) is this loop's measure today."}
+findings:
+  - "The 2026 schema re-derived most of the 2023 plan without reading it: match_start/exit/completion became game_started / match_abandoned / game_completed; onboard completion % became the activation loop's measure."
+  - "Parts of the 2023 framework are still unmeasured: acquisition (installs, cost per install, paid/organic) and social shares. They are blind spots worth adding to the Instrumentation view."
+  - "The plan lived in Drive, the build notes in Notion, the code in the repo; nothing linked the three until this index."
+gaps:
+  - "Live numbers still wait on the analytics read key (the Instrumentation view)."
+  - "The Figma dashboards for analytics, if any, wait on the Figma thread."

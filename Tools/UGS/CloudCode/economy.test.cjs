@@ -70,6 +70,23 @@ async function test(name, fn) { await fn(); passed++; console.log("ok -", name);
     assert.equal(r.ok, false); assert.equal(r.reason, "too_soon"); assert.equal(r.crystalBalance, 200);
   });
 
+  await test("a voyage dock pays at most three jobs and no faster than a Crystal Run", () => {
+    const e = emptyEconomy(); const t = Date.UTC(2026, 10, 21, 1);
+    assert.equal(apply(e, { action: "earn", source: "voyage_dock", amount: 600 }, t, "production").ok, true);
+    assert.equal(apply(e, { action: "earn", source: "voyage_dock", amount: 600 }, t + 30000, "production").reason, "too_soon");
+    assert.equal(apply(e, { action: "earn", source: "voyage_dock", amount: 5000 }, t + 600000, "production").reason, "bad_amount");
+  });
+
+  await test("a finished painting pays twice a day at most", () => {
+    const e = emptyEconomy(); let t = Date.UTC(2026, 10, 21, 1);
+    assert.equal(apply(e, { action: "earn", source: "painting", amount: 150 }, t, "production").ok, true);
+    t += 61000;
+    assert.equal(apply(e, { action: "earn", source: "painting", amount: 150 }, t, "production").ok, true);
+    t += 61000;
+    assert.equal(apply(e, { action: "earn", source: "painting", amount: 150 }, t, "production").ok, false);
+    assert.equal(apply(e, { action: "earn", source: "painting", amount: 500 }, t + 86400000, "production").reason, "bad_amount");
+  });
+
   await test("the daily cap holds", () => {
     const e = emptyEconomy(); let t = Date.UTC(2026, 9, 24, 1); let ok = 0;
     for (let i = 0; i < 100; i++) { if (apply(e, { action: "earn", source: "game_placement", amount: 200 }, t, "production").ok) ok++; t += 31000; }
@@ -127,10 +144,10 @@ async function test(name, fn) { await fn(); passed++; console.log("ok -", name);
 
   await test("a vessel is bought at its catalog price and recorded in the same write", () => {
     const e = funded(5000);
-    const r = apply(e, { action: "unlockVessel", vessel: "Dolphin" }, T, "production");
-    assert.equal(r.ok, true); assert.equal(e.crystalBalance, 5000 - CATALOG.vessels.Dolphin.cost);
-    assert.deepEqual(e.vessels, ["Dolphin"]); assert.equal(e.spendLog.at(-1).item, "vessel:Dolphin");
-    assert.equal(apply(e, { action: "unlockVessel", vessel: "Dolphin" }, T, "production").reason, "already_owned");
+    const r = apply(e, { action: "unlockVessel", vessel: "Manta" }, T, "production");
+    assert.equal(r.ok, true); assert.equal(e.crystalBalance, 5000 - CATALOG.vessels.Manta.cost);
+    assert.deepEqual(e.vessels, ["Manta"]); assert.equal(e.spendLog.at(-1).item, "vessel:Manta");
+    assert.equal(apply(e, { action: "unlockVessel", vessel: "Manta" }, T, "production").reason, "already_owned");
     assert.equal(e.crystalBalance, 1000, "never charged twice");
   });
 
@@ -158,10 +175,10 @@ async function test(name, fn) { await fn(); passed++; console.log("ok -", name);
   await test("old unlocks come across once, capped by their value; starters and unknown names are skipped", () => {
     const e = funded(0);
     const r = apply(e, { action: "migrateUnlocks",
-      vessels: ["Dolphin", "Manta", "Rhino", "Serpent", "Sparrow", "Urchin", "Squirrel", "Fake"],
+      vessels: ["Dolphin", "Manta", "Rhino", "Serpent", "Falcon", "Termite", "Urchin", "Squirrel", "Fake"],
       hangar: [{ vessel: 1, element: 0, level: 3 }] }, T, "production");
     assert.equal(r.ok, true); assert.equal(e.unlocksMigrated, true);
-    assert.deepEqual(e.vessels, ["Dolphin", "Manta", "Rhino", "Serpent", "Sparrow"], "20000 of value: five 4000 vessels, then the cap");
+    assert.deepEqual(e.vessels, ["Manta", "Rhino", "Serpent", "Falcon", "Termite"], "20000 of value: five 4000 vessels, then the cap");
     assert.equal(e.hangar["1:0"], undefined, "the cap is spent, so no Hangar levels either");
     assert.equal(e.crystalBalance, 0, "migrating costs no crystals");
     assert.equal(apply(e, { action: "migrateUnlocks", vessels: ["Urchin"] }, T, "production").reason, "already_migrated");

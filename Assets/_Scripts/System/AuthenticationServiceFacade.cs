@@ -466,7 +466,9 @@ namespace CosmicShore.Core
             Log("Reset for reconnect - OnSignedIn will re-raise on the next sign-in.");
         }
 
-        // Provider stubs for future platform sign-in
+        // Provider stubs for future platform sign-in. Kept on purpose (Shombith, 2026-11-29): the sign-in UI stays, and
+        // the buttons of providers that are not switched on are locked (SignInProvidersSO.showUnavailableAsLocked).
+        // These do nothing; the real sign-ins are System/Steam/SteamSignIn.cs and System/PlatformSignIn/.
         public Task SignInWithGoogleAsync(string idToken) => Task.CompletedTask;
         public Task SignInWithAppleAsync(string identityToken) => Task.CompletedTask;
         public Task SignInWithFacebookAsync(string accessToken) => Task.CompletedTask;
@@ -488,6 +490,20 @@ namespace CosmicShore.Core
         /// </summary>
         void SwitchMppmProfileIfNeeded()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            // A standalone development player launched with -csMpProfile (MultiplayerAutoArgs) names its own
+            // profile, so two players on one PC are two UGS players. It wins over the MPPM tags below.
+            var autoArgs = CosmicShore.Gameplay.MultiplayerAutoPilot.Args;
+            if (autoArgs != null && !string.IsNullOrEmpty(autoArgs.Profile))
+            {
+                if (TryGetAuthService(out var autoSvc))
+                {
+                    autoSvc.SwitchProfile(autoArgs.Profile);
+                    Log($"Command line: switched to auth profile '{autoArgs.Profile}'.");
+                }
+                return;
+            }
+#endif
 #if UNITY_EDITOR
             if (CurrentPlayer.IsMainEditor)
                 return;

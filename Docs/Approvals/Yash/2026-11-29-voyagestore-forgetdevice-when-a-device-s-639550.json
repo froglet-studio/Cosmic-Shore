@@ -1,0 +1,10 @@
+{
+  "id": "2026-11-29-voyagestore-forgetdevice-when-a-device-s-639550",
+  "to": "Yash",
+  "by": "Shombith",
+  "date": "2026-11-29T21:53:02+00:00",
+  "area": "Voyages (VoyageStore)",
+  "summary": "VoyageStore.ForgetDevice: when a device signs in as a different pilot, its saved galaxy is dropped locally (never pushed) so the new pilot takes their own from VOYAGE_STATE. Part of the temporary username sign-in, PR #2462.",
+  "branch": "claude/project-thread-nj555p",
+  "commit": "4972e8632"
+}
