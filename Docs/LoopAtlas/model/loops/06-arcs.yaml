@@ -103,10 +103,11 @@
   repsOf: wins per vessel (200 a win, 4000 a vessel)
   now:
     s: part
-    note: Five vessels cost 4000 each. Since 2026-11-29 arcade and arena rounds pay no crystals (2d0e07964), and since 2026-12-02
-      the scoreboard's crystal pay is deleted, not switched off (abca67a8e). Crystals now come from voyage docks (VoyageRun,
-      capped per dock), paintings (PaintingPay) and the daily Toy Box activity. Twenty-three hulls exist; most are not priced
-      or in the shipping list.
+    note: 'Five vessels cost 4000 each. Since 2026-11-29 arcade and arena rounds pay no crystals (2d0e07964), and since
+      2026-12-02 the scoreboard''s crystal pay is deleted, not switched off (abca67a8e). Crystals now come from voyage docks
+      (VoyageRun, capped per dock), paintings (PaintingPay) and the daily Toy Box activity. Twenty-three hulls exist; most
+      are not priced or in the shipping list. Since 2026-12-11 (PR 2817): a voyage seat''s dimmed vessel shows its crystal
+      price and your crystals, and its button opens it in the Hangar. Not flown.'
   prop:
     s: change
     note: Crystals get a second sink so the loop does not end with the last vessel.
@@ -135,12 +136,6 @@
       two weeks; in the night crew journey that friend leaves on day 17 and the crew shrinks.
     fill: Pay a team win to every seat on the team, crew seats included, and pay a little for finishing, so a friend's fleet
       grows at the group's pace.
-  - 'on': np
-    q: Since 2026-11-28 a voyage's Vessels page lists every vessel of the archetype a seat asks for, and dims the ones not
-      in the hangar ("Not in your hangar yet.", 0d1e0c988, Shombith's pick). It is the first place the game shows a vessel
-      the player wants for a reason, but the dimmed card says neither its price nor how to get it, so the need leads nowhere.
-    fill: The dimmed card shows its price against the crystals banked and opens its Hangar card, so a voyage seat the player
-      cannot fill becomes the next vessel to buy.
   - 'on': npx
     q: Since 2026-12-02 winning a round pays nothing (the scoreboard's crystal pay is deleted; RetentionPay.PayDomain is
       kept). The loop's first phase, Win rounds, no longer feeds Crystals add up, so a player who only plays Arcade or arena
@@ -329,15 +324,11 @@
   reps: null
   repsOf: sittings with a friend
   now:
-    s: built
-    note: A party match pays every member by the party's best placing. Losing still pays nothing in solo play, as decided.
-  prop:
-    s: change
-    note: 'A crew vessel''s empty seat is the invite: ''fly the kite on my Wrasse''. Since 2026-12-08 the Arcade configure
-      window shows the picked hull with a face on each seat and lets a friend pick one, checked by the server (Rev 170 B,
-      e70c69715), but only the Orca lists its seats (SO_Vessel.CrewSeats). Put an Invite on every empty seat face and give
-      the Wrasse, Goby and Honeyguide their seat lists, so the seat card is where a party starts, and count a seat picked
-      by a friend as the party-up measure the hole below asks for.'
+    s: part
+    note: 'A party match pays every member by the party''s best placing. Losing still pays nothing in solo play, as decided.
+      Since 2026-12-11 (PR 2814): the Orca, Wrasse, Goby and Honeyguide list their seats (Grouper+Wrasse, Goby+Pistol, Honeyguide+Ratel)
+      and their rider seats are networked (Docs/CREW_STATIONS.md); every empty seat a friend could take shows Invite, which
+      opens the party panel''s friends list. Counting a friend''s seat pick as party-up is not built. Not flown.'
   holes:
   - 'on': np
     q: Nothing a party does together lasts past the sitting, so a friend is a reason to play tonight and not a reason to
@@ -352,9 +343,6 @@
       newer build.
     fill: The protocol mismatch toast carries the live flags' per-platform update link for whichever side is older, so a
       split party ends in an update instead of a lost evening.
-  - 'on': n
-    q: The now note says crew vessels are local only, but Docs/CREW_STATIONS.md has the rider seat networked on the Orca,
-      Honeyguide, Wrasse and Goby. One of them is stale.
   - 'on': np
     q: 'A group of four meets three seats everywhere: a squad, a voyage party, a team in Brood Rush. Simulated, one of the
       Night Crew sits out 47% of their team matches. No crew vessel has an arena card, so a crew vessel cannot take the
