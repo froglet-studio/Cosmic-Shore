@@ -86,6 +86,20 @@ div:has(> table){overflow-x:auto}
 </div></section>
 
 <section class="band"><div class="wrap">
+  <h2>Dying down the ladder</h2>
+  <p id="ladLede"></p>
+  <table id="tierTab"></table>
+  <div class="grp" style="margin-top:18px"><div class="lab">One crystal, one body for every prism count</div><div id="ladGrid" style="display:grid;grid-template-columns:repeat(10,1fr);gap:6px"></div></div>
+  <div class="top" style="margin-top:14px;grid-template-columns:1fr">
+    <div class="panel">
+      <div class="grp"><div class="lab">Hurt it (it plays in the viewer above)</div><div class="seg" id="ladAct"></div></div>
+      <div><div class="big" id="ladBig"></div><p class="read" id="ladRead"></p></div>
+    </div>
+  </div>
+  <p class="note" id="ladNote"></p>
+</div></section>
+
+<section class="band"><div class="wrap">
   <h2>The worm colony, member by member</h2>
   <p id="wormLede"></p>
   <div class="top">
@@ -821,7 +835,59 @@ $('el').addEventListener('click', (e) => { const b = e.target.closest('button');
 $('move').innerHTML = [['form', 'By its form'], ['sym', 'By its symmetry'], ['still', 'Still']].map(([k, l]) => `<button type="button" data-k="${k}">${l}</button>`).join('');
 $('move').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st.move = b.dataset.k; draw(); });
 buildDials(); draw(); frame();
-window.__gd = { pos, SIDES, NS, RINGS, st, draw, meshOf, current, NV, life, NSHARD, CELL, MOVE, FURN, WORM, EX };
+
+/* ---------- the death ladder (Garrett 2026-12-11): a fauna's form follows its prism count. At most 20 prisms a crystal,
+   so a body sheds a crystal with every 20 prisms it loses, and an assassin's crystal takes its 20 prisms with it. A body
+   keeps its form until its prisms fall below the form's own count, then becomes the body whose count is the largest it
+   still has, and the prisms that body has no place for are freed. One crystal: 1 to 20 prisms, ending as a tadpole. */
+const LADDER = (() => {
+  const EXB = (GD.extra || { bodies: {} }).bodies, PER = 20;
+  const TIERS = [['Small', 1, 1], ['Big', 3, 10], ['Giant', 20, 30], ['Kaiju', 50, 100]];
+  const tierOf = (c) => TIERS.find((t) => c >= t[1] && c <= t[2]) || (c > 100 ? TIERS[3] : null);
+  const kept = (m) => !m.family.startsWith('Shelved') && !m.name.startsWith('Worm Colony') && m.name !== 'Whale';
+  const prismsOf = (nm) => (EXB[nm] ? EXB[nm].furniture.prisms.length : 0);
+  const byCount = {}; M.forEach((m, i) => { const n = prismsOf(m.name); if (!n || n > PER || !kept(m)) return; (byCount[n] = byCount[n] || []).push(i); });
+  const shelvedFill = {}; M.forEach((m, i) => { const n = prismsOf(m.name); if (!n || n > PER || byCount[n] || !m.family.startsWith('Shelved') || m.name === 'Whale') return; (shelvedFill[n] = shelvedFill[n] || []).push(i); });
+  const forms = (n) => byCount[n] || shelvedFill[n] || [];
+  const dist = (i, j) => { let d = 0; for (let k = 0; k < DIM; k++) { const e = GM[i * DIM + k] - GM[j * DIM + k]; d += e * e; } return d; };
+  const L = { cur: -1, prisms: 0, crystals: 1, freed: 0, swarm: 0, busy: false, log: '' };
+  function nextForm(from, n) { for (let c = n; c >= 1; c--) { const f = forms(c); if (f.length) return f.reduce((a, b) => (dist(from, a) <= dist(from, b) ? a : b)); } return -1; }
+  function morph(to, then) { const from = L.cur; L.busy = true; st.a = from; st.b = to; st.dial = null; $('pa').value = from; $('pb').value = to; const t0 = performance.now(), dur = 1400;
+    (function tick() { const u = Math.min(1, (performance.now() - t0) / dur); st.t = u * u * (3 - 2 * u); $('t').value = Math.round(st.t * 100); draw();
+      if (u < 1) requestAnimationFrame(tick); else { st.a = to; st.t = 0; $('pa').value = to; $('t').value = 0; draw(); L.cur = to; L.busy = false; then && then(); show(); } })(); }
+  function start() { const top = forms(PER)[0] ?? nextForm(st.a, PER); L.cur = top; L.prisms = prismsOf(M[top].name); L.crystals = 1; L.freed = 0; L.swarm = 0; L.log = '';
+    st.a = top; st.t = 0; st.dial = null; $('pa').value = top; $('t').value = 0; draw(); show(); }
+  function kill() { if (L.busy || L.cur < 0 || L.prisms <= 0) return; L.prisms -= 1;
+    if (L.prisms === 0) { L.log = 'Its last prism is gone: it decays into shards.'; L.crystals = 0; $('life').querySelector('[data-k=decay]').click(); show(); return; }
+    const own = prismsOf(M[L.cur].name); if (L.prisms >= own) { show(); return; }
+    const to = nextForm(L.cur, L.prisms), keep = prismsOf(M[to].name); L.freed += L.prisms - keep;
+    L.log = `${M[L.cur].name} had ${own} places for prisms and now holds ${L.prisms}: it becomes ${M[to].name}` + (L.prisms > keep ? `, and ${L.prisms - keep} prism${L.prisms - keep > 1 ? 's' : ''} it has no place for go free.` : '.');
+    L.prisms = keep; morph(to); }
+  function assassin() { if (L.busy || L.cur < 0) return; L.log = 'A squirrel or a stoat takes its crystal: a one-crystal body has no other, so it decays into shards and every prism goes free.';
+    L.freed += L.prisms; L.prisms = 0; L.crystals = 0; $('life').querySelector('[data-k=decay]').click(); show(); }
+  function swarm() { if (L.busy) return; const tad = M.findIndex((m) => m.name === 'Tadpole'), whale = M.findIndex((m) => m.name === 'Whale'); if (tad < 0 || whale < 0) return;
+    if (L.cur !== tad || L.swarm === 0) { L.cur = tad; L.swarm = 1; L.freed = 0; st.a = tad; st.t = 0; $('pa').value = tad; draw(); }
+    L.swarm += 1; L.prisms = L.swarm; L.crystals = L.swarm;
+    if (L.swarm >= TIERS[1][1]) { L.log = `${L.swarm} tadpoles, ${L.swarm} crystals between them: enough crystals for a Big body, so the swarm becomes a whale.`; morph(whale, () => { L.swarm = 0; }); }
+    else { L.log = `${L.swarm} tadpoles swarm in the shape of a whale; at ${TIERS[1][1]} crystals they become one.`; show(); } }
+  function show() { if (L.cur < 0) return; const nm = M[L.cur].name, t = tierOf(L.crystals);
+    $('ladBig').textContent = L.crystals ? `${nm}: ${L.prisms} prism${L.prisms === 1 ? '' : 's'}, ${L.crystals} crystal${L.crystals === 1 ? '' : 's'}${t ? ' (' + t[0] + ')' : ''}` : `${nm}: shards`;
+    $('ladRead').textContent = (L.log ? L.log + ' ' : '') + (L.freed ? `Prisms freed so far: ${L.freed}.` : ''); grid(); }
+  function grid() { let h = ''; for (let n = 1; n <= PER; n++) { const f = forms(n), here = L.cur >= 0 && f.includes(L.cur), sh = !byCount[n] && f.length;
+      h += `<div title="${f.map((i) => M[i].name).join(', ') || 'no body yet'}" style="border:1px solid ${here ? '#7fdcff' : 'rgba(255,255,255,.14)'};border-radius:6px;padding:6px 7px;font-size:12px;line-height:1.3;${f.length ? '' : 'opacity:.55;border-style:dashed'}"><b>${n}</b><br>${f.length ? f.map((i) => M[i].name).slice(0, 3).join(', ') + (f.length > 3 ? ` +${f.length - 3}` : '') + (sh ? ' (shelved)' : '') : 'needed'}</div>`; }
+    $('ladGrid').innerHTML = h; }
+  const missing = []; for (let n = 1; n <= PER; n++) if (!forms(n).length) missing.push(n);
+  $('ladLede').textContent = 'A body is as big as its prisms, and its form follows them. Kill its prisms and it becomes the smaller fauna whose count it now matches, until it is a tadpole; tadpoles swarm and become a whale. A crystal holds at most 20 prisms, so losing 20 prisms loses a crystal, and an assassin such as a squirrel or a stoat takes a crystal directly. Every fauna we have today is Small: one crystal.';
+  $('tierTab').innerHTML = '<tr><th>Size</th><th>Crystals</th><th>Prisms (20 a crystal at most)</th><th>Hurt until it becomes the size below</th></tr>' +
+    TIERS.map((t, k) => `<tr><td>${t[0]}</td><td>${t[1] === t[2] ? t[1] : t[1] + ' to ' + t[2]}</td><td>${t[1] === 1 ? '1 to 20' : t[1] * PER + ' to ' + t[2] * PER}</td><td>${k ? TIERS[k - 1][2] * PER + ' prisms (' + TIERS[k - 1][2] + ' crystal' + (TIERS[k - 1][2] > 1 ? 's' : '') + '): it becomes ' + TIERS[k - 1][0] : 'down to 1 prism: a tadpole'}</td></tr>`).join('');
+  $('ladNote').textContent = `The grid needs a body for every count from 1 to 20. ${missing.length ? 'No body has ' + missing.join(', ') + ' prisms yet; until one does, a body passing through those counts becomes the next smaller one and frees the rest.' : 'Every count has one.'} A body whose count only a shelved look-alike has shows that body. Where several bodies share a count, the one nearest the dying body in the genome is chosen, so it changes as little as it can. The Big, Giant and Kaiju sizes have no bodies yet: a kaiju of 2,000 prisms (100 crystals) is hurt down to 600 (30 crystals) and becomes a Giant, a Giant at 200 becomes Big, a Big at 20 becomes Small.`;
+  $('ladAct').innerHTML = [['start', 'Start at 20 prisms'], ['kill', 'Kill a prism'], ['assassin', 'Assassin takes a crystal'], ['swarm', 'Add a tadpole to the swarm']].map(([k, l]) => `<button type="button" data-k="${k}">${l}</button>`).join('');
+  $('ladAct').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; ({ start, kill, assassin, swarm })[b.dataset.k](); });
+  grid();
+  return { L, forms, nextForm, missing, start, kill, assassin, swarm };
+})();
+
+window.__gd = { LADDER, pos, SIDES, NS, RINGS, st, draw, meshOf, current, NV, life, NSHARD, CELL, MOVE, FURN, WORM, EX };
 </script>
 </body>
 </html>
