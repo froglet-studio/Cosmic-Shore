@@ -27,6 +27,10 @@ groups:
 - id: build
   name: Building on the atlas
   is: What a contributor writes to add a view, a lens, a workbench or a tool.
+- id: learn
+  name: Learning on the atlas
+  is: The Onboarding view, where every concept and fact of the game has a node, and the tests and profiles that go with
+    it (Docs/Onboarding/README.md).
 - id: game
   name: Game words the atlas leans on
   is: The game's own words, defined where the game defines them. The loop ladder (Pulse to Era), drivers and
@@ -231,14 +235,15 @@ terms:
 - id: planned
   term: Planned
   group: work
-  is: The layer of what the team decided and has not built. Changing it is planning, done by the model's owner or the
-    area owner it was handed to.
+  is: The layer of what the team decided and has not built. Changing it is planning, done by people with the Plan or
+    Initiate role, and by the area's owner where the area has one.
   code: data key `plan`
   see: [layer, plan]
 - id: proposed
   term: Proposed
   group: work
-  is: The layer of suggestions, insights and fills for holes. Changing it is brainstorming; anyone may, Claude included.
+  is: The layer of suggestions, insights and fills for holes. Changing it is brainstorming; anyone with the Propose
+    role or more may, Claude included.
   code: "data key `prop`, `in: x`"
   see: [layer, propose, hole]
 - id: graduate
@@ -329,18 +334,43 @@ terms:
 - id: request
   term: request
   group: work
-  is: A row anyone signed in writes to ask for a step (propose a rework, ask to plan or enact). Moves nothing alone.
+  is: A row someone with the Propose role or more writes to add an idea or ask for a step (propose a rework, ask to
+    plan or enact). An ask moves nothing alone.
   code: database `requests`
 - id: decision
   term: decision
   group: work
-  is: A row only an editor writes that takes a step (plan, enact, drop).
-  code: database `decisions`
+  is: A row that takes a step (plan, enact, drop), written by an editor in `decisions` or by anyone whose role allows
+    it in their own signed move. The steward applies it only if the author's role allows the step.
+  code: "database `decisions`, `moves/<author id>`"
+- id: role
+  term: role
+  group: work
+  is: What a person may do on the atlas, one of four, each with the steps before it. View reads; Propose adds to the
+    Proposed layer and asks; Plan graduates to Planned; Initiate enacts and runs builds (the core team). Someone not on
+    the roster gets no access by default.
+  code: model/access.yaml, ACCESS.md, `froglet_atlas access`, views/access.json
+  see: [roster, signed-move, steward]
+- id: roster
+  term: roster
+  group: work
+  is: The list in model/access.yaml of each person, their role and their ids on claude.ai, the website and GitHub.
+    Changing a role is a PR to it.
+  code: access.yaml `people`
+  see: [role]
+- id: signed-move
+  term: signed move
+  group: work
+  is: A plan, enact or drop kept in the author's own database document, which only they can write, so its author is
+    its path. How someone with Plan or Initiate who is not an editor of the artifact takes a step.
+  code: "database `moves/<author id>`, a list of steps"
+  see: [decision, role]
 - id: editor
   term: editor
   group: work
-  is: A person who may edit the atlas artifact, and so write decisions. Today the model's owner, Garrett.
-  see: [owner]
+  is: A person who may edit the atlas artifact, and so write decisions directly. Today the model's owner, Garrett.
+    Being an editor is claude.ai's sharing level, not a role; the steward still checks the editor's role.
+  see: [owner, role]
 - id: owner
   term: owner
   group: work
@@ -420,6 +450,56 @@ terms:
   group: build
   is: Sending the built pages to the atlas artifact's same URL. Never a second atlas.
   code: /loop-atlas section 6
+# --------------------------------------------------------------------------------------------------------- learn
+- id: onboarding
+  term: Onboarding view
+  group: learn
+  is: The atlas tab that holds every concept and fact needed to understand Cosmic Shore and how Froglet builds it, each
+    pointing at what to understand first, bottom row first. Built from Docs/Onboarding/concepts.yaml.
+  code: "views/onboarding.py, `learn:` ids"
+  aka: [Onboarding tab, Lillypad]
+  see: [concept, fact, prerequisite, concept-test, profile]
+- id: concept
+  term: concept
+  group: learn
+  is: An idea that can make examples and questions without end, the way the Pythagorean theorem never runs out of
+    triangles. Its card holds a description (what it is, what it does, how to use it), examples, a test and the people
+    who passed it.
+  code: Docs/Onboarding/concepts.yaml
+  see: [fact, concept-test]
+- id: fact
+  term: fact
+  group: learn
+  is: A statement on the Onboarding view, presented on the assumption that you understand what it points to. It has no
+    test.
+  code: "Docs/Onboarding/concepts.yaml (`kind: fact`)"
+  see: [concept]
+- id: prerequisite
+  term: prerequisite
+  group: learn
+  is: What must be understood before a concept or fact. The Onboarding view draws it as an arrow from the node to its
+    prerequisite (the `needs` relation; the reverse is "Unlocks").
+  code: "`needs` / `neededBy`"
+- id: concept-test
+  term: concept test
+  group: learn
+  is: Five questions drawn at random from a concept's question generators. All five right is a pass.
+  code: "Tools/Build/froglet_atlas/onboarding.py, the page's `QZ`"
+  aka: [test]
+  see: [pass]
+- id: pass
+  term: pass
+  group: learn
+  is: Getting all five questions of a concept test right. A pass is kept in the atlas database under your own id
+    (`passes/<your id>`, which only you write) and shows on your profile and on the concept's card.
+  code: "the atlas database, `passes`"
+- id: profile
+  term: profile
+  group: learn
+  is: A person's page on the atlas, opened from the header or from a name under "Passed by". It shows what they learned
+    (their passes and what they are ready for next), what they did on the atlas (comments, requests, decisions), their
+    saved views (yours only) and their history in the repo.
+  code: "header ◎ Profile; `openProfile` in the page"
 # ---------------------------------------------------------------------------------------------------------- game
 - id: vessel
   term: vessel
