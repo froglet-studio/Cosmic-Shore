@@ -103,9 +103,10 @@ def _exists(rel: str | None) -> str | None:
 
 
 def icon_of(rel: str | None) -> str | None:
-    """A repo picture as the page's `icons/<path under Assets/>` (the build copies and shrinks it)."""
+    """A repo picture as the page's `pics/<path under Assets/>`: the build copies and shrinks it and ships it in small
+    pics-<n>.json bundles (a file holding hundreds of embedded pictures can't be reviewed for outside guests)."""
     rel = _exists(rel)
-    return "icons/" + rel[len("Assets/"):] if rel and rel.startswith("Assets/") else None
+    return "pics/" + rel[len("Assets/"):] if rel and rel.startswith("Assets/") else None
 
 
 @lru_cache(maxsize=512)

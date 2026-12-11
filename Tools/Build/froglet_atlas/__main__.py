@@ -397,7 +397,7 @@ def copy_record_images(out: Path, html_dir: Path) -> int:
             if isinstance(r, dict) and r.get("vs"):  # a depiction's pictures, shrunk to what a node can show
                 from froglet_atlas import depict  # noqa: PLC0415
                 for pic in depict.pictures(r["vs"]):
-                    n += _copy_pic(pic, html_dir, shrink=320)
+                    n += _copy_pic(pic, html_dir, shrink=200)
     return n
 
 
@@ -406,26 +406,25 @@ BUNDLED = ("previews/", "meshes/", "portraits/", "scenes/")  # from previews-out
 
 def _copy_pic(img, html_dir: Path, shrink: int = 0) -> int:
     """icons/<path under Assets/> comes from the repo; previews/ and meshes/ from Tools/Build/asset_previews.py."""
-    if not (isinstance(img, str) and img.startswith(("icons/",) + BUNDLED)) or ".." in img:
+    if not (isinstance(img, str) and img.startswith(("icons/", "pics/") + BUNDLED)) or ".." in img:
         return 0
-    src = fa.REPO / "Assets" / img[len("icons/"):] if img.startswith("icons/") else fa.ATLAS / "previews-out" / img
+    src = fa.REPO / "Assets" / img.split("/", 1)[1] if img.startswith(("icons/", "pics/")) else fa.ATLAS / "previews-out" / img
     dst = html_dir / img
     if not src.exists() or dst.exists():
         return 0
     dst.parent.mkdir(parents=True, exist_ok=True)
-    if shrink and img.startswith("icons/") and dst.suffix.lower() in (".png", ".jpg", ".jpeg"):
-        try:  # card art and Hangar previews are up to 960 px; a node never draws a picture wider than ~320 px
+    if shrink and img.startswith("pics/") and dst.suffix.lower() in (".png", ".jpg", ".jpeg"):
+        try:  # card art and Hangar previews are up to 960 px; a node's crest is at most ~150 px
             from PIL import Image  # noqa: PLC0415
             with Image.open(src) as im:
                 im = im.convert("RGBA")
                 opaque = im.getchannel("A").getextrema()[0] == 255
-                if max(im.size) > shrink or (opaque and src.stat().st_size > 40_000):
-                    im.thumbnail((shrink, shrink))
-                    if opaque:  # card art and scenes: JPEG bytes under the same name (icons.json sniffs the type)
-                        im.convert("RGB").save(dst, format="JPEG", quality=82, optimize=True)
-                    else:
-                        im.save(dst, format="PNG", optimize=True)
-                    return 1
+                im.thumbnail((shrink, shrink) if opaque else (shrink * 4 // 5, shrink * 4 // 5))
+                if opaque:  # card art and scenes: JPEG bytes under the same name (the bundle sniffs the type)
+                    im.convert("RGB").save(dst, format="JPEG", quality=74, optimize=True)
+                else:
+                    im.quantize(colors=128, method=Image.Quantize.FASTOCTREE).save(dst, format="PNG", optimize=True)
+                return 1
         except Exception:  # noqa: BLE001  fall back to the original file
             pass
     shutil.copyfile(src, dst)
@@ -449,6 +448,36 @@ def bundle_previews(html_dir: Path) -> None:
         print(f"bundled {len(out)} files into {bundle}")
 
 
+PICS_PER_BUNDLE = 80
+
+
+def bundle_pics(html_dir: Path) -> list[str]:
+    """pics/ (the depictions' pictures) -> pics-<n>.json bundles of at most 80 data URLs each, listed in the page's
+    views/atlas.json as `pics`. Small bundles: a file with hundreds of embedded pictures can't be reviewed, and then
+    guests from outside the organisation can't open the map."""
+    import base64
+    root = html_dir / "pics"
+    files = sorted(f for f in root.rglob("*") if f.is_file()) if root.exists() else []
+    names = []
+    for i in range(0, len(files), PICS_PER_BUNDLE):
+        part = {}
+        for f in files[i:i + PICS_PER_BUNDLE]:
+            raw = f.read_bytes()
+            mime = "image/jpeg" if raw[:3] == b"\xff\xd8\xff" else "image/png"
+            part["pics/" + str(f.relative_to(root)).replace("\\", "/")] = f"data:{mime};base64," + base64.b64encode(raw).decode()
+        name = f"pics-{i // PICS_PER_BUNDLE}.json"
+        (html_dir / name).write_text(json.dumps(part, separators=(",", ":")), encoding="utf-8")
+        names.append(name)
+    shutil.rmtree(root, ignore_errors=True)
+    aj = html_dir / "views" / "atlas.json"
+    if names and aj.exists():
+        idx = json.loads(aj.read_text(encoding="utf-8"))
+        idx["pics"] = names
+        aj.write_text(json.dumps(idx, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+        print(f"bundled {len(files)} depiction pictures into {len(names)} pics-<n>.json")
+    return names
+
+
 def write_html(out: Path, html_dir: Path):
     html_dir.mkdir(parents=True, exist_ok=True)
     tpl = fa.ATLAS / "page" / "froglet.template.html"
@@ -461,12 +490,15 @@ def write_html(out: Path, html_dir: Path):
         else:
             shutil.rmtree(dst)
     shutil.copytree(out, dst)
-    for old in ("previews", "meshes", "full", "portraits", "scenes"):  # bundled below; a stale folder must not be published by mistake
+    for old in ("previews", "meshes", "full", "portraits", "scenes", "pics"):  # bundled below; a stale folder must not be published by mistake
         shutil.rmtree(html_dir / old, ignore_errors=True)
     n = copy_record_images(out, html_dir)
     if n:
         print(f"copied {n} record pictures and meshes beside {html_dir / 'index.html'}")
     bundle_previews(html_dir)
+    for stale in html_dir.glob("pics-*.json"):
+        stale.unlink()
+    bundle_pics(html_dir)
     pv = fa.ATLAS / "previews-out"  # the model viewer's full-detail bundles and material catalogue, as built
     if (pv / "full").exists():
         shutil.copytree(pv / "full", html_dir / "full")

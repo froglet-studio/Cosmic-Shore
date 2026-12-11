@@ -330,8 +330,10 @@ every kind with no depiction whose records have pictures named after them under 
 the callsigns' scenes and the elements' Etherion stills were found). Work that list from the top: name the depth at
 which each picture carries meaning, add the layer, rebuild, look at the node zoomed out and in.
 
-The pictures are shrunk to at most 320 px when copied beside the page (opaque art as JPEG) and ride in `icons.json`
-with the other icons.
+The pictures (`pics/<path under Assets/>`) are shrunk when copied beside the page (at most 200 px; opaque art as
+JPEG, the rest as 128-colour PNG) and ride in `pics-<n>.json` bundles of at most 80, listed in `atlas.json` as `pics`
+and fetched the first time a depiction needs one. Keep bundles small: a file with hundreds of embedded pictures can't
+be reviewed, and then guests from outside the organisation can't open the map.
 
 ## 6. A view
 

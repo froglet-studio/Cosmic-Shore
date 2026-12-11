@@ -539,7 +539,14 @@ let ICONS = null; const iconsReady = fetch('icons.json').then(r => r.ok ? r.json
 // previews/ (asset stills), portraits/ (pilot avatars, on the map) and scenes/ (pilot scenes, on the card) each ride in
 // their own bundle, fetched the first time one of its pictures is needed: detail rises as you zoom in.
 const PICS = {}, picLoad = {};
+let PICSET = null, picSetLoad = null;  // the depictions' pictures, in small pics-<n>.json bundles (atlas.json `pics`)
 function picURL(src) {
+  if (String(src).startsWith('pics/')) {
+    if (PICSET) return PICSET[src] || '';
+    if (!picSetLoad) picSetLoad = Promise.all(((A.index && A.index.pics) || []).map(f => fetch(f).then(r => r.ok ? r.json() : {}).catch(() => ({}))))
+      .then(parts => { PICSET = Object.assign({}, ...parts); ping(); if (typeof S !== 'undefined' && S.sel) renderPanel(); });
+    return '';
+  }
   const m = /^(previews|portraits|scenes)\//.exec(String(src));
   if (m) {
     const b = m[1];
@@ -683,7 +690,7 @@ function paintDepict(r, layers, X, Y, R, hasKids, dim) {
       const n = items.length, s = Math.max(8, Math.min(R * (as === 'petals' ? 0.2 : 0.17), 46)), gap = s * 1.12, y0 = hasKids ? Y + R * 0.84 : Y + R * 0.4 + (as === 'row' || as === 'pic' ? 0 : 0);
       let x0 = X - (n - 1) * gap / 2; ok = true;
       items.forEach((it, i) => {
-        if (as === 'petals') { if (!petalsOf('icons/Resources/ElementPetals/' + String(it).toLowerCase() + '_petal.png', EL_COLOR_MAP[it] || CSS.soft, x0 + i * gap, y0, s * 1.3, 1)) ok = false;
+        if (as === 'petals') { if (!petalsOf('pics/Resources/ElementPetals/' + String(it).toLowerCase() + '_petal.png', EL_COLOR_MAP[it] || CSS.soft, x0 + i * gap, y0, s * 1.3, 1)) ok = false;
           if (i + 1 < n) { g.strokeStyle = CSS.soft; g.globalAlpha = base * 0.6; g.lineWidth = 1; g.beginPath(); g.moveTo(x0 + i * gap + s * 0.32, y0); g.lineTo(x0 + (i + 1) * gap - s * 0.32, y0); g.stroke(); g.globalAlpha = base; } }
         else { const im = ownImg(it); if (im) { plate(x0 + i * gap, y0, s * 0.6, base, true); fitDraw(im, x0 + i * gap, y0, s * 0.86); } else ok = false; }
       });
