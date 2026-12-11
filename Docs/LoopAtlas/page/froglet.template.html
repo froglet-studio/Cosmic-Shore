@@ -1845,7 +1845,7 @@ function walkStrip() {
   const via = x && x[4] >= 0 ? (w.lr.jv || [])[x[4]] : '', hm = x ? String(Math.floor(x[2] / 60) % 24).padStart(2, '0') + ':' + String(x[2] % 60).padStart(2, '0') : '';
   const VIA = {pull: 'pulled in', done: 'finished it', 'new': 'something new', tired: 'tired of it', spend: 'to spend'};
   const gone = w.l.fate[0] != null;
-  el.innerHTML = `<div class="jh"><b>${esc(w.p.n)}</b><span class="soft">${JW.lay === 'now' ? 'today' : 'with the proposals'} · step ${Math.min(JW.i + 1, n)} of ${n}</span><button data-jx title="Stop the walk" style="margin-left:auto">✕</button></div>
+  el.innerHTML = `<div class="jh"><b>${esc(w.p.n)}</b><span class="soft">${JW.lay === 'now' ? 'today' : 'with the proposals'} · step ${Math.min(JW.i + 1, n)} of ${n}</span><button data-jx title="Stop the walk (Esc). Space plays or pauses; [ and ] step." style="margin-left:auto">✕</button></div>
     ${end ? `<p class="fate ${gone ? 'gone' : 'stay'}"><b>${gone ? 'Leaves on day ' + w.l.fate[0] : 'Still playing at the end'}.</b> ${esc(w.l.fate[1] || '')}</p>` :
       `<div class="jl">Day ${x[1]}, ${hm} · ${esc(r ? r.n : lid)}${x[3] ? ' · ' + esc(fmtSec(x[3])) : ''}${via ? ` <span class="soft">(${esc(VIA[via] || via)})</span>` : ''}</div>${x[5] ? `<p class="jn">${esc(x[5])}</p>` : ''}${x[6] ? `<p class="jn hole">Hole: ${esc(x[6])}</p>` : ''}`}
     <div class="jc"><button data-j="-1" aria-label="Previous step">◀</button><button data-jp aria-label="${JW.play ? 'Pause' : 'Play'}">${JW.play ? '❚❚' : '▶'}</button><button data-j="1" aria-label="Next step">▶|</button><input type="range" min="0" max="${n}" value="${JW.i}" aria-label="Step"><button data-jo title="Walk the other layer">${JW.lay === 'now' ? 'With proposals' : 'Today'}</button></div>`;
@@ -3415,6 +3415,11 @@ document.addEventListener('keydown', e => {
   if (e.target.matches('input,select,textarea')) return;
   if (VP.open) return;
   if ((e.key === 'v' || e.key === 'V') && !e.metaKey && !e.ctrlKey && !e.altKey) { openPicker(); e.preventDefault(); return; }
+  // a journey walk: space plays or pauses, [ and ] step, Esc stops it
+  if (JW.on) { const w = walkData(), n = w ? w.l.s.length : 0;
+    if (e.key === ' ') { JW.play = !JW.play; if (JW.play && JW.i >= n) JW.i = 0; walkGo(JW.i); e.preventDefault(); return; }
+    if (e.key === '[' || e.key === ']') { JW.play = false; walkGo(JW.i + (e.key === ']' ? 1 : -1)); e.preventDefault(); return; }
+    if (e.key === 'Escape') { walkStop(); e.preventDefault(); return; } }
   const p = S.sel || S.anchor; if (!p) return;
   if (e.key === 'Escape' || e.key === 'ArrowUp') { if (p.par) flyTo(p.par); e.preventDefault(); }
   else if (e.key === 'ArrowDown' || e.key === 'Enter') { const ks = kidsOf(p); if (ks && ks.length) flyTo(ks[0]); e.preventDefault(); }
