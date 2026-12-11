@@ -92,6 +92,9 @@ Pages of the atlas where you change one kind of thing, not only look at it.
 | **rework** | A change to one vessel's ability matrix, moved through the layers like a loop. | fleet/<Vessel>.yaml `reworks`, ids `rw-<vessel>-<id>` |  |
 | **work order** | One prompt of an enacted change, for one area, naming the skill that does it. A workbench's change becomes an intro plus work orders. | model/rework.yaml, Docs/LoopAtlas/reworks/<id>.md | prompt |
 | **studio** | A separate artifact for tuning and trying things (the Vessel Studio). A studio is the source of truth for what it tunes; a workbench edits the model and sends work. See: workbench. | /vessel-studio |  |
+| **Amoebius test scene** | One arcade or arena game at one intensity, ready to fly in Amoebius (no Unity) from a link, or to render with stills and a pass/fail smoke verdict. Shown under a card's Test scenes and in the Tests view. See: feel check, sign-off. | `scene:<Mode>/I<n>` ids; `Port/tools/amoebius_scenes.py`; links `amoebius://play/<Mode>?i=&p=` |  |
+| **feel check** | A person flying an Amoebius test scene for a minute against its checks (per element and mode), to judge what no automated test can. See: Amoebius test scene, sign-off. | `Port/tools/amoebius_scenes.yaml` |  |
+| **sign-off** | A person's verdict on one test scene for one build (feels right, something is off, broken), written from the card. Off or broken also queues a test request. See: Amoebius test scene, feel check. | `requests` row `step: signoff`; `Docs/QA/scene_signoffs.jsonl` (`Tools/Build/scene_signoffs.py`) |  |
 
 ## Building on the atlas
 

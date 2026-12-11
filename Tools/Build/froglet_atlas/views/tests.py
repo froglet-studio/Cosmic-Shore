@@ -5,12 +5,16 @@ tests > Test queue (form track: the QA backlog in its order, plus tests asked fo
       > Edit-mode tests (one box per game system, each suite linked to the code it covers; suites that failed in the
         last QA run are red, fixed-awaiting-retest yellow)
       > CI on bleeding-edge (every workflow's last run, from the committed snapshot of Tools/Build/fetch_ci.py)
+      > Amoebius test scenes (every arcade and arena card at each intensity, flown from an amoebius:// link for a feel
+        check and signed off per build; Port/tools/amoebius_scenes.py, sign-offs in Docs/QA/scene_signoffs.jsonl)
 
 Sources: Docs/QA/QA_BACKLOG.md, Docs/QA/RESULTS/*.md, Docs/QA/DEV_TASKS.md, every `*Tests.cs` under an Editor folder,
 model/items.yaml (area `qa`), Docs/LoopAtlas/views-in/ci/runs.json. Ids: `qa:<QA item id>`, `playtest:<results file>`,
-`build:<sha>`, `test:<Suite>`, `ci:<workflow file>`. The lens `test-coverage` is keyed by `f:` so it colours every
+`build:<sha>`, `test:<Suite>`, `ci:<workflow file>`, `scene:<Mode>/I<n>`. The lens `test-coverage` is keyed by `f:` so it colours every
 loop, vessel and folder by how many test suites cover its code: what is untested shows by colour.
 """
+import importlib.util
+import json
 import re
 
 import froglet_atlas as fa
@@ -23,6 +27,59 @@ CI = {"pass": "pass", "fail": "fail", "running": "running", "skipped": "skipped"
 TYPE_DECL = re.compile(r"\b(?:class|struct|interface|enum|record)\s+([A-Z][A-Za-z0-9_]{3,})")
 IDENT = re.compile(r"\b[A-Z][A-Za-z0-9_]{4,}\b")
 PATH = re.compile(r"`((?:Assets|Docs|Tools)/[^`\s]+)`")
+
+
+SIGNOFF = {"right": "pass", "off": "partial", "broken": "fail"}
+SCENES_WORKFLOW = "https://github.com/froglet-studio/Cosmic-Shore/actions/workflows/amoebius-scenes.yml"
+
+
+def scene_catalogue(repo) -> list:
+    """Amoebius test scenes (Port/tools/amoebius_scenes.py, the Amoebius PR): [] where that tool is not in the tree."""
+    path = repo / "Port/tools/amoebius_scenes.py"
+    if not path.exists():
+        return []
+    spec = importlib.util.spec_from_file_location("amoebius_scenes", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.catalogue()
+
+
+def scene_signoffs(repo) -> dict:
+    """scene id -> its sign-offs, newest last (Docs/QA/scene_signoffs.jsonl, written by Tools/Build/scene_signoffs.py)."""
+    out: dict[str, list] = {}
+    p = repo / "Docs/QA/scene_signoffs.jsonl"
+    if p.exists():
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                row = json.loads(line)
+                out.setdefault(row.get("scene", ""), []).append(row)
+    for rows in out.values():
+        rows.sort(key=lambda r: r.get("at", ""))
+    return out
+
+
+def scenes_json(repo) -> dict:
+    """views/scenes.json for the page: every scene, compact (checks deduplicated), its last sign-off and render."""
+    cat, signed = scene_catalogue(repo), scene_signoffs(repo)
+    run = {}
+    rp = repo / "Docs/LoopAtlas/views-in/scenes/run.json"
+    if rp.exists():
+        run = {r["id"]: r for r in (json.loads(rp.read_text()) or {}).get("scenes", [])}
+    checks: list[str] = []
+    rows = []
+    for s in cat:
+        ix = []
+        for c in s["checks"]:
+            if c not in checks:
+                checks.append(c)
+            ix.append(checks.index(c))
+        last = (signed.get(s["id"]) or [None])[-1]
+        r = run.get(s["id"])
+        rows.append({k: v for k, v in {"id": s["id"], "n": s["name"], "mode": s["mode"], "i": s["intensity"],
+                                         "p": s["players"], "g": s["game"], "el": s["element"], "link": s["link"],
+                                         "c": ix, "so": last and {k: last.get(k) for k in ("verdict", "build", "by", "at", "note")},
+                                         "run": r and {k: r.get(k) for k in ("verdict", "build", "at")}}.items() if v not in (None, "", [])})
+    return {"workflow": SCENES_WORKFLOW, "checks": checks, "scenes": rows}
 
 
 def type_index(ctx) -> dict:
@@ -57,12 +114,14 @@ def build(ctx):
                        "build": {"label": "Build tested", "color": "#9aa7b8"},
                        "check": {"label": "CI workflow", "color": "#58b4f0", "shape": "tool"},
                        "queue": {"label": "Queue", "color": "#e8452c", "form": "track"},
+                       "scene": {"label": "Amoebius test scene", "color": "#3fd0c9", "shape": "test"},
                        "group": {"label": "Group"}},
                 status=STATUS,
                 rels={"covers": "Covers", "coveredBy": "Covered by", "tests": "Tests", "verdicts": "Verdicts",
                       "verdictOf": "Settled by", "code": "Code", "docs": "Written in", "same": "Same as"},
                 src=["Docs/QA", "Assets/_Scripts/Tests/Editor", "Docs/LoopAtlas/model/items.yaml",
-                     "Docs/LoopAtlas/views-in/ci/runs.json"], color="#e8452c")
+                     "Docs/LoopAtlas/views-in/ci/runs.json", "Port/tools/amoebius_scenes.py", "Docs/QA/scene_signoffs.jsonl"],
+                color="#e8452c")
     vessels = sorted(p.stem for p in ctx.files("Docs/LoopAtlas/model/fleet", "*.yaml"))
 
     def named_vessels(text: str) -> list[str]:
@@ -211,6 +270,39 @@ def build(ctx):
                   f=[["Last run", w.get("state", "none") + (f", {w['at'][:16].replace('T', ' ')} UTC" if w.get("at") else "")],
                      ["Commit", w.get("sha", "")], ["Trigger", w.get("event") or ""]])
             v.rel(cid, "same", f"wf:{w['file']}", reverse=False)
+    # ------------------------------------------------------------------ Amoebius test scenes, signed off per build
+    cat = scene_catalogue(ctx.repo)
+    if cat:
+        signed = scene_signoffs(ctx.repo)
+        sc = v.bucket("tests", "scenes", "Amoebius test scenes",
+                      d="Every arcade and arena card at each intensity it offers, ready to fly in Amoebius from its "
+                        "amoebius:// link (no Unity): feel-check it, look at the stills, and sign the build off. The "
+                        "Unity batch tests still run; a signed-off scene is risk they no longer carry alone.",
+                      path="Port/tools/amoebius_scenes.py")
+        signed_n: dict[str, int] = {}
+        for s in cat:
+            el = s.get("element") or "Other"
+            eb = v.bucket(sc, "el/" + fa.slug(el), el, k="group", d=f"{el} test scenes.")
+            gb = v.bucket(eb, "g/" + fa.slug(s["mode"] or s["id"]), s["name"].rsplit(",", 1)[0], k="group",
+                          d=f"{s['mode'] or s['id']} at each intensity.")
+            rows = signed.get(s["id"]) or []
+            last = rows[-1] if rows else None
+            facts = [["Fly it", s["link"] or "(boots to the menu)"], ["Mode", s["mode"] or "-"],
+                     ["Intensity", f"I{s['intensity']}" if s["intensity"] else "-"], ["Seats", str(s["players"] or "-")],
+                     ["Checks", " · ".join(s["checks"])]]
+            if last:
+                facts.append(["Last sign-off", f"{last.get('verdict')} on {last.get('build', '?')} by {last.get('by', '?')} "
+                                               f"({str(last.get('at', ''))[:10]}): {last.get('note', '')}"[:400]])
+            sid = f"scene:{s['id']}"
+            v.add(sid, "scene", s["name"], gb, st=SIGNOFF.get((last or {}).get("verdict")), path="Port/tools/amoebius_scenes.yaml",
+                  d=f"Fly {s['name']} in Amoebius and check: " + " ".join(s["checks"][:3]), f=facts,
+                  tg=[s["mode"], s.get("element") or ""], m={"signoffs": len(rows)})
+            if s.get("game"):
+                v.rel(sid, "tests", s["game"], reverse=False)
+                if rows:
+                    signed_n[s["game"]] = signed_n.get(s["game"], 0) + 1
+        v.lens_add("scene-signoffs", "Test scenes signed off", signed_n, unit="scenes",
+                   src="Docs/QA/scene_signoffs.jsonl (sign-offs from the atlas)")
     v.lens_add("test-coverage", "Test suites covering", cover_n, unit="suites",
                src="every *Tests.cs under an Editor folder")
     return v
