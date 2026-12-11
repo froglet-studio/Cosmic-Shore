@@ -15,9 +15,9 @@
   "rules": [1, 3, 4, 5, 6, 7, 9, 10, 11, 13],
   "shards": {
     "shape_by_element": {
-      "Casing": "triangle"
+      "Space": "kite"
     },
-    "why_shapes": "the casing's own geometry: the icosahedron's faces, seated between the twelve spikes on its vertex axes. Not an element plate: the bomb's fact is danger, not an element",
+    "why_shapes": "Space darts (Garrett 2026-12-09: 'triangles are reserved for mass. space darts would be better'): the Space petal's dart (Resources/ElementPetals/space_petal.png), seated on the icosahedron's face axes between the twelve spikes. The colour stays the bomb's danger colour",
     "count": 20,
     "plate_radius": 0.3,
     "thickness": 0.12,
@@ -49,7 +49,8 @@
   "colour": "the bomb's danger colour at full value on the square-on face, the core's dark body edge-on (GrizzlyTriggerBombConfigSO.BombColor, the Orca's BombColor); nothing keyed by element",
   "material": "the core's shared SpreadFresnel material, MaterialPropertyBlock only (push off, colour pair turned round)",
   "budget": {
-    "triangles": 500,
+    "triangles": 600,
+    "triangles_note": "20 darts x 28 triangles = 560 (the triangle plates were 400); raised from 500 for the Space darts",
     "materials": 1,
     "renderers": 1
   },

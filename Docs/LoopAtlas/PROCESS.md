@@ -95,7 +95,7 @@ Current is the game, Planned lays planned and enacted reworks over it, Proposed 
 | --- | --- | --- | --- |
 | **Propose** | the Propose role and up | `requests` `{step: rework, vessel, changes, name, note}` | Next steward run adds it to `fleet/<Vessel>.yaml` `reworks` as `proposed`. |
 | **Plan it** | the Plan role and up | the request, plus `{step: plan, target: rw-<vessel>-<id>}` in `moves/<your id>` (`decisions` for an editor) | It goes in as `planned`; its work order is written to `reworks/<id>.md`. |
-| **Enact** | the Initiate role | the request, plus `{step: develop}` the same way | It goes in as `building` with a queued build order; the steward takes it like any build order (a draft PR). |
+| **Enact: start the rework** | the Initiate role | the request, plus `{step: develop}` the same way | A Claude Code session starts at once in the presser's account, applies it and builds it, live in **Builds** ([LIVE_RUNS.md](LIVE_RUNS.md)); without Claude Code Remote it goes in as `building` with a queued build order for the steward. |
 | **Copy the prompts** | anyone | nothing | The whole prompt (or one work order) on the clipboard, to start the build now in your own session. |
 
 A rework's id is `rw-<vessel>-<last six letters of the map request id>`, so the page and the steward agree on it.
@@ -104,6 +104,11 @@ actions and ability map, names, icon, Fleet Codex, AI genes, the atlas), each na
 rw-...` in the build's PR rewrites the vessel's Current kit from the change. Steps by hand:
 `loop_atlas.py propose-rework <Vessel> --changes '{"Mass": {"ability": "Bastion"}}' --by <who>`, then
 `plan|enact|start|done|drop rw-...` as for a loop; `vessel_rework.py prompt rw-...` prints the prompts.
+
+## Live runs: press, watch it build, fly it
+
+Enact on the atlas starts the build at once and the map shows it live until a person can fly it and sign it off:
+[LIVE_RUNS.md](LIVE_RUNS.md). The steward run below still sweeps up everything else.
 
 ## The steward run
 

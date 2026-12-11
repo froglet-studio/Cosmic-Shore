@@ -1291,6 +1291,8 @@ def main(argv=None) -> int:
     ga.add_argument("folder", type=Path, help="where ArtifactData saved requests/, decisions/, applied/, notes/, verdicts/")
     ga.add_argument("--names", type=Path, help="JSON {person id: name} from ArtifactData profiles")
     ga.add_argument("--out", type=Path, required=True)
+    ga.add_argument("--only", action="append", default=[], help="keep only entries for this item (its id or target; "
+                    "repeatable): a live run started from the atlas applies its one item at once (LIVE_RUNS.md)")
     for verb, what in (("propose", "brainstorm: write a loop's Proposed layer"),
                        ("plan", "planning: graduate the proposal (or --hole N's fill) to Planned"),
                        ("develop", "development (enact): graduate to Current by opening a build order"),
@@ -1327,6 +1329,10 @@ def main(argv=None) -> int:
         if args.cmd == "gather":
             names = json.loads(args.names.read_text(encoding="utf-8")) if args.names else {}
             todo, hand = gather(args.folder, names, assemble(), read_ledger())
+            if args.only:
+                keep = set(args.only)
+                todo = [t for t in todo if t["id"] in keep or t.get("target") in keep]
+                hand = [h for h in hand if any(k in h for k in keep)]
             args.out.write_text(json.dumps(todo, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             print(f"{len(todo)} to apply -> {args.out}")
             for h in hand:

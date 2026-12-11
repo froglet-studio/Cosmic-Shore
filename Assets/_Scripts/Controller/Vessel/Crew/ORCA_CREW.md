@@ -152,7 +152,7 @@ second person (a rider) while someone else flies.
 | Bomb · Charge (starboard boom) | **Bomb**, one at a time | The Grizzly's trigger bomb: a real `Gun` firing `GrizzlyBomb.prefab` from its own pool (`OrcaBombGun`), cruising (`Projectile.Cruises`), with `GrizzlyBombVisual.Arm`. | 90 u/s plus the hull's velocity. **No cooldown, one bomb at a time** (round 6): a Fire press throws it and the next press bursts it, so the gunner must burst a bomb to throw another. It also bursts on a rival hull (`VesselStruck`, frozen there) or a hostile prism, and at a 10 s safety. The blast is `AOEGrizzlyExplosion.prefab`, radius **50 u** at rest × Space; its own vessel effect takes a rival's petals. **It never knocks our own hull about**: the Grizzly's self-launch is `GrizzlyTriggerBombExecutor.LaunchSelf`, which the Orca never calls, and the blast spares its owner (`AffectSelfOverride` off). |
 
 **The missile's burst (world-look round R3, 2026-12-09).** The body and motor used to go out in one frame at the
-burst. Now the body breaks into six prism-cut plates of its seat's element (the sniper's Space squares, the fast gun's
+burst. Now the body breaks into six prism-cut plates of its seat's element (the sniper's Space darts, the fast gun's
 Mass triangles, the bomb's Charge pentagons, the omni crystal's plates, as the crystal capture's shards are) thrown on
 along its course and gone in 0.32 s, before the warhead's blast is full (`blastSeconds` 0.5). One burst per seat is made
 once and replayed (`missileBursts`, written by `Tools/Build/look_kit/wire_orca_grizzly.py` from
@@ -212,6 +212,37 @@ world solution over the 2d flat text solution." Lab round 8 (`Docs/Studios/CREW_
   out. It cannot use the aimed channel: that channel is cone-only (the Echo Sight's). `bombLitStrength` (1) scales it;
   0 turns it off.
 
+### Missiles thread race rings (Garrett, 2026-12-09)
+
+"The guided missiles fired by the weapon seats could go through the rings so the orca doesn't have to slowly fly
+through them itself. That would make its time arcade games interesting and give it a chance in regatta."
+
+- **A flown missile threads a race ring for its hull** (`OrcaCrew.RingProbes.cs`). Each gunner seat is one slot of an
+  `IRingThreadProbeSet` (`Arcade/Racing/RingThreadProbe.cs`), the several-body form of the Thresher's ball. Every ring
+  system tests each missile's path with the hull's own mouth test: `GateRaceController` (Breach, Regatta, every gate
+  race), `CrystalRaceRing` and the arcade preview.
+  - The ring must be the hull's next one, and it is credited once, by the same owner-detects / server-records path as
+    the hull.
+  - The missile flies on, so a gunner who steers it on can take the ring after too.
+- **Nothing about the missile changed.** A ring does not stop, burst or refill it. A hostile prism (a Breach wall)
+  still bursts it. The magazine is the limit: 2 a seat at the start, 4 at most, +1 a seat for an omni crystal.
+- **A new missile is a new body**: its launch moves the seat's epoch on, so the line from the last burst to the next
+  launch threads nothing.
+- **A missile never stands in for the hull.** Wrasse Run's "the kite threads instead of the hull" rule reads only the
+  hull's own second body.
+- **AI gunners take ring shots** where a race's coach names the rings (`IOrcaRaceCoach.TryGetRingAhead`: Breach,
+  Regatta):
+  - The hull's next ring comes first while it is inside the missile's reach, unless it is nearer the hull than
+    `aiRingShotMinDistance` (150 u).
+  - A ring missile in the air follows the next ring as each one is threaded.
+  - One ring missile at a time a crew.
+  - `aiRingShots` off restores the fighting-only gunners.
+- **Not yet:** a rider's missile (a person manning a gunner seat from another machine) flies on their machine, where
+  the rings do not test this hull, so it threads nothing. The Wrasse kite's path replay (`RingProbeReplay`) is the
+  shape of the follow-up.
+- **Not yet:** AI gunners on a person's own helm are not coached, so they do not take ring shots for them. The person
+  can step to a gunner seat and fly a missile through the ring themselves.
+
 **Changing seat.** The **D-pad**, the **left / right arrow keys** and a **two-finger swipe** on a touch screen
 (`PilotSwapGesture`) step helm -> gunners -> the next hull, round the domain's one list of seats (`Docs/CREW_STATIONS.md`,
 2026-10-23; the two-finger tap and keys 1-4 as direct picks went then, and the turret turns on A / D, not the arrows).
@@ -230,8 +261,8 @@ While the person holds a gunner seat:
   - Otherwise they launch a **missile**: always for a crystal (only a missile collects), and beyond 60% of the gun's
     range.
   - They fly the missile at the target and burst it close enough.
-- **Targets**, re-picked every 0.4 s: an omni crystal when the seat's magazine is down to one, else the nearest rival
-  hull or hostile prism, else any crystal.
+- **Targets**, re-picked every 0.4 s: in a coached race the hull's next ring (above), else an omni crystal when the
+  seat's magazine is down to one, else the nearest rival hull or hostile prism, else any crystal.
 - **The AI helm** raises the shield when a rival Orca's missile closes on the hull.
 - **The AI helm burns** (2026-11-07; before that it never did, so an AI Orca flew every mode at cruise). A race's coach
   says when (`RaceCoach`, `IOrcaRaceCoach`, Breach); everywhere else `HelmAIWantsBurn` (`AI/Orca/OrcaCrewAI.cs`) burns

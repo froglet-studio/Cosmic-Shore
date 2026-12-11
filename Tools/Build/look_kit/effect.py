@@ -42,8 +42,8 @@ sys.path.insert(0, os.path.dirname(HERE))
 import author_primitive_meshes as PM  # noqa: E402  (the Unity Mesh .asset writer: Builder, emit, fmt)
 
 PRIMITIVES = ("shard_burst", "swept_volume", "shard_shell")
-SHAPES = ("triangle", "square", "rhombus", "pentagon")
-MIXED_ORDER = ("triangle", "pentagon", "rhombus", "square")   # Omni: the four plates in turn
+SHAPES = ("triangle", "square", "rhombus", "pentagon", "kite")
+MIXED_ORDER = ("triangle", "pentagon", "rhombus", "kite")   # Omni: the four element plates in turn (Space is the dart)
 EASES_IN = ("eased", "born_inside_owner")   # born inside its owner's volume: nothing to pop in
 EASES_OUT = ("dither", "eased", "taper")
 RING_PRIMITIVES = ("ring", "arc", "bar")
@@ -124,6 +124,10 @@ def polygon(shape: str) -> np.ndarray:
     elif shape == "rhombus":
         # a 60 degree rhombus (the Time crystal's rhombi): long diagonal on X
         return np.array([[1.0, 0.0], [0.0, 0.577], [-1.0, 0.0], [0.0, -0.577]])
+    elif shape == "kite":
+        # the Space dart: Resources/ElementPetals/space_petal.png traced (tip, wings, tail at 127,117 / 82,53 /
+        # 173,53 / 127,20 px), long tip on +Y; counter-clockwise like the others
+        return np.array([[0.0, 1.0], [-0.938, -0.320], [0.0, -1.0], [0.938, -0.320]])
     else:
         raise ValueError(shape)
     return np.stack([np.cos(a), np.sin(a)], axis=1)

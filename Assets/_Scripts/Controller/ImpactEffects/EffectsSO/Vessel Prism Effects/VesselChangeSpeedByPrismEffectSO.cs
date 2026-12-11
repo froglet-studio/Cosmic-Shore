@@ -23,6 +23,12 @@ namespace CosmicShore.Gameplay
         [Tooltip("Multiplies the recovery duration when the impacted prism is dangerous (1 = same window as normal prisms)")]
         [SerializeField] float dangerSlowDurationMultiplier = 1f;
 
+        [Tooltip("Share of the hull's built-up speed (its tracked speed, boost included) a full-strength hit leaves it, " +
+                 "0..1. 1 = the slow only dips the output and the hull's momentum is untouched (every hull before 2026-12-09). " +
+                 "Below 1 the hit also bleeds the momentum, scaled by the hit's strength against maxSlowStrength, never below " +
+                 "the hull's unboosted cruise, and the hull winds it back up at its own rate: on the Manta, a hit costs Soar.")]
+        [SerializeField, Range(0f, 1f)] float momentumRetained = 1f;
+
         public override void Execute(VesselImpactor impactor, PrismImpactor prismImpactee)
         {
             var shipStatus = impactor.Vessel.VesselStatus;
@@ -54,7 +60,19 @@ namespace CosmicShore.Gameplay
                 duration = speedModifierDuration;
             }
 
-            shipStatus.VesselTransformer.ModifyThrottle(Mathf.Clamp01(1f - slowStrength), duration);
+            var transformer = shipStatus.VesselTransformer;
+            transformer.ModifyThrottle(Mathf.Clamp01(1f - slowStrength), duration);
+
+            if (momentumRetained < 1f && maxSlowStrength > 0f)
+                transformer.BleedSpeed(MomentumKept(slowStrength), transformer.UnboostedCruise);
+        }
+
+        /// <summary>The share of its tracked speed a hit of <paramref name="slowStrength"/> leaves the hull: all of
+        /// <see cref="momentumRetained"/>'s bite at <see cref="maxSlowStrength"/> or more (a danger prism), in proportion below it.</summary>
+        public float MomentumKept(float slowStrength)
+        {
+            float share = maxSlowStrength > 0f ? Mathf.Clamp01(slowStrength / maxSlowStrength) : 0f;
+            return 1f - (1f - momentumRetained) * share;
         }
     }
 }
