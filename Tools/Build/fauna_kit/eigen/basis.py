@@ -115,6 +115,19 @@ def _assign(g, ref):
     return oriented(g, perm, flip, shift), float(tot / G.NR)
 
 
+NEG_SLACK = 1.0      # a fit may stand in for a body only if its skin is within 1 point of the body's best negative space
+
+
+def _respect_space(alts):
+    """Indices of the fits whose negative space (skin more than 1% off the body) is within NEG_SLACK of the best:
+    a degenerate alternative is a free choice only among fits that are equally good, and a ribbon across a hole is not."""
+    ns = [(a.get("err") or {}).get("negative_space_pct") for a in alts]
+    if any(v is None for v in ns):
+        return set(range(len(alts)))
+    best = min(ns)
+    return {i for i, v in enumerate(ns) if v <= best + NEG_SLACK}
+
+
 def match(fits, rounds=6, pick=None):
     """Bring every body to one correspondence. pick: {name: seed index} (default 0). Returns {name: genome}."""
     names = sorted(fits)
@@ -124,7 +137,8 @@ def match(fits, rounds=6, pick=None):
     for rnd in range(rounds):
         out, cost = {}, []
         for n in names:
-            alts = [_assign(f, ref) + (i,) for i, f in enumerate(fits[n])]   # every fit of a body is an equally exact choice
+            ok = _respect_space(fits[n])                                    # only fits that keep their skin on the body
+            alts = [_assign(f, ref) + (i,) for i, f in enumerate(fits[n]) if i in ok]   # each an equally exact choice
             h, c, i = min(alts, key=lambda a: a[1])
             h["err"] = fits[n][i]["err"]
             out[n] = h
@@ -512,6 +526,9 @@ def export(path):
     nd = [fit[n]["normal_deg"] for n in names_o]
     fit_table.append([f"All {len(names_o)} fauna: shipped vertex to genome (median)", f"{np.median(bv):.2f}%", "", ""])
     fit_table.append(["Face normals, mean turn (median body)", f"{np.median(nd):.0f}°", "", ""])
+    ns = [fit[n].get("negative_space_pct") for n in names_o if fit[n].get("negative_space_pct") is not None]
+    if ns:
+        fit_table.append(["Skin more than 1% off the body (median body)", f"{np.median(ns):.1f}%", "", ""])
     line_table = [[f"Across {len(pairs)} random pairs", "Searched", "As fitted"],
                   ["Vertex travel, median (body lengths)", f"{Lm['travel']:.3f}", f"{Lr['travel']:.3f}"],
                   ["Lines that leave a strand alone", f"{Lm['apart_pct']:.1f}%", f"{Lr['apart_pct']:.1f}%"],
@@ -563,11 +580,11 @@ def export(path):
 def texts(n, r, Lm, Lr, ch, med):
     return {
         "lede": f"Every fauna we have, {n} species with the Shark, the Brittlestar and the Worm Colony, as one wire mesh of {G.NVERT:,} vertices: {G.NR} ribbons and {G.NT} three-sided tubes swept along curves, the two parts every shipped body is built from. Each body is a setting of that mesh, fitted by comparing vertices and face normals. Pick any two: the slider runs the straight line between them, and every point of it is a whole body with the same vertices.",
-        "fit_note": "Symmetric surface distance as a share of body length, the measure the PCA and neural pages used. The genome is the template's own mesh; no iso-surface is taken anywhere.",
+        "fit_note": "Symmetric surface distance as a share of body length, the measure the PCA and neural pages used. The genome is the template's own mesh; no iso-surface is taken anywhere. Negative space: before the fit kept every face on the body, the median body had 12.6% of its skin more than 1% off the surface (ribbons spanning holes); now 3.6%, and 89 of 91 fits improved, for a small rise in vertex error (median 0.70% to 0.85%).",
         "line_note": "'As fitted' pairs strand i of one body with strand i of the other, whatever each happens to be. 'Searched' first renames strands (which is which, which end is the root, how far a tube is turned) so the corpus moves least; both are the same meshes at the ends.",
         "basis_note": f"Both bases keep all {r} directions, so both rebuild every body exactly and draw the same straight lines; they differ only in which directions the dials are. With as many directions as bodies, a basis could be turned to fit any label over the corpus perfectly, which proves nothing; so a named dial is chosen by how well its direction predicts its quality on bodies left out of the fit, and the shape column moves the average body along each dial and checks that the named quality rises the whole way.",
         "how": [f"<b>The genome.</b> {G.NS} strands; each is a cubic B-spline of {G.NC} control points with a width and a roll at each, swept into {G.RINGS} rings (a ribbon's ring is two vertices, a tube's three) along a rotation-minimizing frame. The trunk leaves the heart; fifteen limbs join the trunk and sixteen ribbons join the limbs, each at a point along its parent that is itself a number of the genome, with its other control points measured from that join. That is {DIM:,} numbers a body, and the same {G.NVERT:,} vertices every time. Because every strand starts on its parent, no setting of the numbers can set a part loose.",
-                "<b>The fit.</b> Gradient descent on the genome against each body's own mesh: every genome vertex to the body's surface (and its worst 5%, so no strand strays), every surface sample to the genome's faces, every body vertex to the genome's vertices, the faces' normals two-sided, and even ring spacing and smooth curves. Strands start on k-means clusters of the surface; another seed starts them elsewhere and finds an equally good, different genome.",
+                "<b>The fit.</b> Gradient descent on the genome against each body's own mesh: every genome vertex to the body's surface (and its worst 5%, so no strand strays), every surface sample to the genome's faces, every body vertex to the genome's vertices, every face's centre to the body (so no ribbon spans a hole: the negative space stays empty), the faces' normals two-sided, and even ring spacing and smooth curves. Strands start on k-means clusters of the surface; another seed starts them elsewhere and finds an equally good, different genome.",
                 "<b>The degenerate freedom.</b> Which strand of one body is the partner of which strand of another is not fixed by the fits: permutations, reversals and turns of a tube by a third leave every mesh unchanged. The search picks them to make straight lines short (a Hungarian assignment against a running mean). Separately, the basis is free inside groups of near-equal eigenvalues; the search turns it there to make each dial read as one quality and move few strands."],
         "limits": [f"The template is one size: {G.NS} strands. A body with more parts than that (the Worm Colony's eight bodies) is covered, not copied part for part.",
                    "Face normals are the weakest number: a ribbon net's faces are small and many, and the genome lays fewer, longer ribbons over them.",

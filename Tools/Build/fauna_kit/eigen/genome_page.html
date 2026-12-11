@@ -299,7 +299,7 @@ function draw() {
   if (st.dial) { $('rdBig').textContent = 'Dials moved'; $('rd').textContent = 'Every dial is a direction in the genome; the body is the mean plus each dial times its direction. Put them back with the line slider.'; }
   else if (st.t < 0.02 || st.t > 0.98) { const i = st.t < 0.02 ? st.a : st.b, f = e(i);
     $('rdBig').textContent = f ? `${f.body_verts.toFixed(2)}% off` : '';
-    $('rd').textContent = f ? `The genome's vertices sit ${f.vert_to_surface.toFixed(2)}% of its length from the shipped surface, the shipped vertices ${f.body_verts.toFixed(2)}% from the genome's, and its faces turn ${f.normal_deg.toFixed(0)}° from the shipped faces on average.` : ''; }
+    $('rd').textContent = f ? `The genome's vertices sit ${f.vert_to_surface.toFixed(2)}% of its length from the shipped surface, the shipped vertices ${f.body_verts.toFixed(2)}% from the genome's, and its faces turn ${f.normal_deg.toFixed(0)}° from the shipped faces on average.` + (f.negative_space_pct != null ? ` ${f.negative_space_pct.toFixed(1)}% of its skin lies more than 1% off the body, where the body has none.` : '') : ''; }
   else { const L = GD.lines[st.corr]; $('rdBig').textContent = `${Math.round(st.t * 100)}% of the way`;
     $('rd').textContent = `Every vertex is on its own straight line between its two partners, so the body stays one mesh of the same ${NV.toLocaleString()} vertices. Across the corpus, a line with this correspondence moves a vertex ${L.travel.toFixed(2)} body-lengths on median, and ${L.apart_pct.toFixed(1)}% of lines leave a strand off on its own.`; }
   $('tOut').textContent = `${Math.round(st.t * 100)}%`;
