@@ -463,6 +463,10 @@ zoom in and its steps and loops appear.
 A vessel under 90 px shows its picture and name; on the Loops view a vessel and the fleet carry no relation boxes (a
 vessel is its kit; its sources are in the panel). The Journeys pane ends with **What they run into today**: each hole
 a walk hits, by how many of the six hit it, where, and whether the walks with the proposals still hit it.
+**All six** (from the Journeys pane) plays every persona at once, day by day: a token per player on the loop they were
+last in by that day (or the smallest circle drawn round it), a cross once they have left, and a strip naming where
+each one is; Today and With proposals swap in place. A single walk leaves a fading trail of the loops it came from.
+Keys while either plays: space, `[` `]`, Esc.
 
 **Edit in place**: Edit on any loop card (`L:`, not vessels, verbs, combos or kit slots) opens the Loop workbench
 (`model/workbenches.yaml` `loop`): its Current, Planned and Proposed text and its steps, filled in as they stand
