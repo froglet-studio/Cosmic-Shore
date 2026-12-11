@@ -3,7 +3,7 @@
 # The switcher (Docs/LoopAtlas/page/froglet.template.html) reads this file as views/workbenches.json (written by
 # `python3 Tools/Build/froglet_atlas build`). Every card gets the action bar below; a workbench adds itself to the
 # cards it matches (`for`: a regex over ids, or a list of record kinds). A workbench either opens a page (`opens`,
-# with {vessel} / {game} filled from the id), or is a form on the card that writes one row to the atlas database.
+# with {vessel} / {game} / {flow} filled from the id), or is a form on the card that writes one row to the atlas database.
 #
 # Writes use the database's existing collections and rules only (Docs/LoopAtlas/VIEWS.md, /loop-atlas section 8):
 # a `requests` row with step `idea` becomes a Proposed item in model/items.yaml when the daily steward applies it, in
@@ -53,6 +53,11 @@ workbenches:
     for: {ids: '^G:'}
     opens: 'vessels.html#game/{game}'
     does: "Read the game's rules, what sets it apart from the other games of its element, and edit its card."
+  - id: flow
+    name: Flow chart
+    for: {ids: '^flow:'}
+    opens: 'flows.html#{flow}'
+    does: "Open the flow chart on its page: read it, see where the game stands, draw and propose an edit."
   - id: material-swap
     name: Material swap
     for: {kinds: [material, prefab]}

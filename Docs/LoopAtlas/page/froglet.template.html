@@ -1792,6 +1792,7 @@ function legend() {
 function openWorkbench(v) { location.href = 'vessels.html' + (v ? '#' + v.split('/').map(encodeURIComponent).join('/') : ''); }
 // Workbenches reachable from the map: the place you are zoomed into (or have selected) says which one, and opens it there.
 const EL_ORDER = ['Time', 'Charge', 'Mass', 'Space', 'Omni'];
+function flowOf(id) { const m = /^flow:([a-z0-9-]+)(?:\/(?!stage\/)([^/]+))?/.exec(id || ''); return m ? m[1] + (m[2] ? '/' + m[2] : '') : null; } // flow:<chart>[/<shape>] -> flows.html#<chart>[/<shape>]
 function vesselOf(id) { const m = /^(?:V:|A:|L:vessel\/|L:verb\/)([A-Za-z]+)/.exec(id || ''); return m ? m[1] : null; }
 function gameOf(id) { const m = /^G:(.+)$/.exec(id || ''); return m ? m[1] : null; }
 function idsUnder(p, depth = 2) {
@@ -2008,7 +2009,7 @@ function wireActs(el, p, r) {
   el.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
     const a = b.dataset.act, ctx = cardCtx(p, r);
     if (a === 'read') { if (r.path) openIn('code', (/\.[a-z0-9]+$/i.test(r.path) ? 'f:' : 'd:') + r.path); else { const d = el.querySelector('details'); if (d) { d.open = true; d.scrollIntoView({block: 'nearest'}); } } }
-    if (a === 'edit') { const w = wbFor(p, r).find(x => x.opens); if (w) location.href = fillT(w.opens, {vessel: vesselOf(p.id) || '', game: gameOf(p.id) || ''}); else { const f = wbFor(p, r).find(x => x.fields); if (f) { WB.open = {p, w: f}; renderPanel(); } } }
+    if (a === 'edit') { const w = wbFor(p, r).find(x => x.opens); if (w) location.href = fillT(w.opens, {vessel: vesselOf(p.id) || '', game: gameOf(p.id) || '', flow: flowOf(p.id) || ''}); else { const f = wbFor(p, r).find(x => x.fields); if (f) { WB.open = {p, w: f}; renderPanel(); } } }
     if (a === 'propose') { WB.open = {p, w: {id: 'propose', name: 'Propose a change', does: `to ${ctx.name}`, area: VIEW_AREA[p.vid] || 'game', fields: [{id: 'what', label: 'What should change'}, {id: 'why', label: 'Why', long: true}], title: `${ctx.name}: {what}`, note: `On ${ctx.name} (${p.id}): {what}. Why: {why}`, prompt: `In froglet-studio/Cosmic-Shore, on ${ctx.name} (${p.id}${ctx.path}): {what}. Why: {why}. Read who works there first (python3 Tools/Build/who_works_where.py query <paths>).`}}; renderPanel(); }
     if (a === 'spark') { const w = wbFor(p, r).find(x => x.action === 'spark'); if (w) { const item = /^I:(?!P\d|loop\/)/.test(p.id) ? p.id.slice(2) : null; WB.open = {p, w: Object.assign({}, w, {area: p.vid === 'lore' ? 'lore' : VIEW_AREA[p.vid] || w.area || 'game', from: item})}; renderPanel(); } }
     if (a === 'test' && wbFor(p, r).find(x => x.action === 'test')) { WB.open = {p, w: Object.assign({}, wbFor(p, r).find(x => x.action === 'test'))}; renderPanel(); }

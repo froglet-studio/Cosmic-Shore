@@ -1,0 +1,401 @@
+# Concepts: what the flow charts MEAN, joined to the atlas.
+#
+# A flow chart (Docs/LoopAtlas/flows/<slug>.yaml) is drawn shapes and arrows. This file is its semantic layer: each
+# concept names one idea the charts carry, finds the shapes that carry it (`match`, a case-insensitive regex over a
+# shape's text; `flows` limits it to some charts), joins it to the atlas things it is about (`about`: L: loops, V:
+# vessels, G: games, E: elements; `drivers`: the loop model's drivers, shown as term:drivers/<id>) and says where the
+# game stands on it today (`now`). The Planning view and the flow chart page (flows.html) read it: every matched shape
+# shows its concept's standing, and each chart's roadmap stages add the standings up.
+#
+#   now:  built    in the game as the chart has it
+#         part     some of it is in the game
+#         changed  the game does this differently now (`game` says how); the chart is out of date here
+#         absent   not built and still open: the chart may answer a question the model has not
+#         dropped  decided against (`game` names the decision)
+#   game:    what the game has today, with evidence (a loop's now-note, a file, a decision and its date)
+#   insight: what joining the chart to the model shows that neither showed alone
+#   flows / skip: the charts the concept is read on (default every chart) / never read on
+#   answers: a model loop or item whose open gap this concept may answer (shown as a lead, never applied by itself)
+#
+# Charts are old: say when a standing was checked (`checked`). Update this file when the game moves, and the chart's
+# roadmap moves with it. Fields and process: Docs/LoopAtlas/FLOWS.md.
+checked: "2026-12-11"
+concepts:
+# ---------------------------------------------------------------- places (the app shell)
+- id: home
+  name: Home screen
+  match: '^home$|main nav'
+  is: "The landing screen of every staged IA: main nav, the next step of the journey, the daily challenge."
+  about: [L:sitting]
+  drivers: [goal]
+  now: built
+  game: "Home, Hangar and Profile are open (L:sitting)."
+- id: hangar
+  name: Hangar
+  match: 'hangar|hanger'
+  is: "Where vessels are viewed, bought, upgraded and learned: overview, abilities, pilots, achievements, a learning resource per vessel."
+  about: [L:sitting, L:arc.fleet]
+  drivers: [own, mastery]
+  now: built
+  game: "The Hangar is open and sells vessels for crystals (L:arc.fleet: five vessels at 4000 each)."
+- id: profile
+  name: Profile
+  match: 'profile|profile bust'
+  is: "Your own and friends' profiles: favourite ship, games played, notoriety, bust, friends list."
+  about: [L:sitting, L:arc.social, L:arc.replay]
+  drivers: [crew, own]
+  now: part
+  game: "Profile is open and reaches Replays (L:arc.replay). No profile bust, no friend code; notoriety lives in voyages (L:arc.crew)."
+- id: settings
+  name: Settings
+  match: 'change settings|invert y|invert throttle|music, fx, haptics'
+  is: "Invert Y and throttle, joystick visuals, music, FX and haptics."
+  now: built
+  game: "Invert Y is in the game (18 scripts name InvertY)."
+- id: arcade
+  name: Arcade
+  match: '^arcade$|minigames?$|select minigame|configure minigame|view minigames|sort minigames|favorite a game|play minigame'
+  is: "Pick a minigame, configure player count, teams and intensity 1-4, play. Game of the day carries a CTA."
+  about: [L:arcade, L:ladder]
+  drivers: [mastery, goal]
+  now: built
+  game: "About 80 hull-locked cards in four categories with a filter, each played at I1-I4 (L:arcade, L:ladder)."
+  insight: "The chart's 'Select intensity level (1-4)' is the ladder the elemental loop now rests on (I1 intro to I4 very hard). The rung count was set here, in July 2025."
+- id: toybox
+  name: Toy Box
+  match: 'toy ?box|lava lamp'
+  is: "A Full Release place; lava lamp play by double-tapping the crystal."
+  about: [L:toybox]
+  drivers: [joy, make]
+  now: changed
+  game: "The Toybox is built and is the menu's background, so every sitting starts in it (L:toybox). The chart put it last, at Full Release; the game made it first."
+  insight: "The roadmap's order was inverted on purpose: the free-play place became the front door."
+- id: arena
+  name: Arena
+  match: '^arena( games)?$'
+  is: "A Full Release place for arena games."
+  about: [L:arena]
+  drivers: [rival, crew]
+  now: part
+  game: "Regatta, Broadside, Brood Rush and Astro League are on the roster (L:arena)."
+- id: voyages
+  name: Voyages and missions
+  match: 'voyages?$|missions?$|mission select|configure mission|play mission|ready/play configured|select from three missions|escort mission|explore mission|protect mission|harvesting mining'
+  is: "Missions (Early Access) become Voyages (Full Release): pick one of three, configure difficulty 1-4, squads only used here."
+  about: [L:voyages, L:voy.port]
+  drivers: [stake, find, story]
+  now: changed
+  game: "Voyages are built as the slice (L:voyages). Jobs come from the Port board, and every voyage sails at the difficulty its pilot recommends (Shombith, 2026-11-29), not a difficulty the player configures."
+  insight: "The chart's escort, explore, protect and harvest missions map onto today's nine work verbs; the 1-4 difficulty picker did not survive."
+- id: codex
+  name: Codex
+  match: '^codex$|cataloging unique information'
+  is: "A Full Release place cataloguing what you have met."
+  about: [L:arc.flower]
+  drivers: [own, find]
+  now: part
+  game: "Codex appears in 59 scripts; the Fleet Codex artifact shows every vessel's kit."
+- id: ark
+  name: The Ark screen
+  match: '^arks?$|ark internal|ark skin|ark banner|name of ark|ark link|ark unlocks|select for ark|in the ark$|randomly acquire through ark'
+  is: "Early Access: a home ship holding the converter, crew and squads, decor, banner, skins and a name; unlocked by enough element crystals."
+  about: [L:sitting, L:voyages]
+  drivers: [own, make, crew]
+  now: changed
+  game: "The Ark screen is the Elemental Converter only (L:sitting). The Ark sails in voyages (L:voyages), but the networked Ark is not built."
+  insight: "The chart's Ark is a place you own and dress; the game's Ark is a vessel you escort. Cosmetics, decor and naming have no home in the model yet."
+  answers: L:voyages
+- id: port-hub
+  name: Port as a social hub
+  match: '^port$|port \(always|removed from port'
+  is: "Early Access and Full Release: the Port is where factions live, chat, bid and send emissaries."
+  about: [L:voy.port, L:arc.crew]
+  drivers: [crew, rival]
+  now: changed
+  game: "Port today is the voyage job board (L:voy.port), and Port/ in the repo is Amoebius. Three meanings share one word."
+  insight: "Name collision. The atlas should say 'Port (social hub, 2025 chart)' vs 'Port board (voyages)' vs 'Port/ (Amoebius)' wherever they meet."
+# ---------------------------------------------------------------- the economy: currencies and sinks
+- id: omnicrystals
+  name: Omnicrystals
+  match: 'omni ?crystals?|omincrystals'
+  is: "The meta currency: earned from the daily challenge, missions and conversion; spent on vessels, pilot search, bunk space, refreshing pilots, faction bids."
+  about: [L:arc.fleet]
+  drivers: [own, reward]
+  now: part
+  game: "Crystals buy vessels (L:arc.fleet). Since 2026-11-29 arcade and arena rounds pay none; crystals come from voyage docks, paintings and the daily Toy Box activity."
+  insight: "The chart lists four sinks beyond vessels (pilot search, bunk space, refreshing pilots, faction bids). The model's fleet loop has one sink and asks for a second."
+  answers: L:arc.fleet
+- id: elemental-crystals
+  name: Elemental crystals as a currency
+  match: 'elemental crystals|element crystals|elemental conversion|space - increase bunk|time - replay story|mass - convert to prisms|charge - play daily'
+  is: "A meta currency per element: Space buys bunk space, Time replays a story mission, Mass converts to prisms, Charge plays the daily challenge."
+  about: [L:sys.element, E:Time, E:Charge, E:Mass, E:Space]
+  drivers: [own, reward]
+  now: changed
+  game: "An element crystal today is an in-round petal and one level of its element (L:sys.element). The Elemental Converter turns them into omnicrystals."
+  insight: "Same words, two meanings: the chart's elemental crystals are banked and spent per element; the game's are spent inside a round. Read 2025 docs that say 'elemental crystals' as a currency, not as the meter."
+- id: prisms-currency
+  name: Prisms as a currency
+  match: 'prisms \(3 domains\)|prism conversion|convert prisms|enter the pool available'
+  is: "Prisms in three domains are earned and converted to omnicrystals, and spent to enter a team pool."
+  about: [L:sys.trail]
+  drivers: [own]
+  now: changed
+  game: "Prisms are the trail a vessel lays and the world's material, not a banked currency."
+- id: episodes
+  name: Episodes and episode tokens
+  match: 'episode|purchase with fiat|real moolah|infinite tokens|3 buttons: purchase'
+  is: "Real money. One token for 5 USD, 12 for 30, 90 for infinite; every dollar after counts toward infinite tokens. Episodes unlock after the first mission; special friend invites come with a purchase."
+  about: [L:arc.support]
+  drivers: [story, own]
+  now: absent
+  game: "One episode asset priced at 0; no storefront is wired (L:arc.support, dark)."
+  insight: "The only priced design of the support loop the studio has written down. It is a ready answer to arc.support's empty price sheet, from 2025, so check it against store rules before reuse."
+  answers: L:arc.support
+- id: xp-track
+  name: The XP track
+  match: '\bxp\b|xp track|main track|main story track|serpent from xp track|gain from xp track'
+  is: "The spine of progression: XP earned in missions fills a track whose unlocks open app shell features, vessels and story; CTAs point at it."
+  about: [L:arc.unlock]
+  drivers: [goal, reward]
+  now: dropped
+  game: "'There is no XP' (L:arc.unlock): games unlock in a quest chain that clears at I2."
+  insight: "The chart and the tutorial mind map both route the first hour through the XP track. Any 2025 doc that says 'unlock through the XP track' now means the quest chain."
+- id: daily-challenge
+  name: Daily and weekly challenge
+  match: 'daily challenge|daily minigame|minigame of the day|weekly chall|daily quests|game of the day'
+  is: "A daily minigame with a faction leaderboard, paying omnicrystals; a weekly challenge with a CTA."
+  about: [L:era.tide, L:arcade]
+  drivers: [goal, rival, reward]
+  now: part
+  game: "DailyChallenge (14 scripts) and WeeklyChallenge (46 scripts) exist; the daily Toy Box activity pays crystals. The Tide (weekly beat, L:era.tide) is proposed."
+  answers: L:era.tide
+# ---------------------------------------------------------------- vessels, pilots, squads
+- id: game-kit
+  name: Each vessel's games
+  match: 'select from 2 games each tied to two elements'
+  is: "Select from two games, each tied to two elements."
+  about: [L:arcade, L:round.ms]
+  drivers: [mastery]
+  now: changed
+  game: "Each vessel has three games: Time, Charge and one Mass-Space game for team play (Docs/ArcadeRestructure/PLAN.md, 2026-11-17)."
+  insight: "The 2025 pairing of two elements per game survives only in Mass-Space."
+- id: vessel-purchase
+  name: Buying vessels
+  match: 'purchase vessels?|vessle purchasing|purchase with omnicrystals after|purchase with space crystals'
+  is: "Vessels are bought with omnicrystals, some after encountering them; buying one unlocks pilot features."
+  about: [L:arc.fleet, L:toy.changers]
+  drivers: [own]
+  now: built
+  game: "Five vessels cost 4000 crystals (L:arc.fleet); every new hull first becomes flyable in the Vessel Changer (L:toybox)."
+  insight: "'Purchase after encountering' is the Toybox's Vessel Changer rule, seen from the shop."
+- id: upgrades
+  name: Upgrading vessels
+  match: 'upgrade vessels|upgrades?$|upgrade artifacts|what will happen when upgraded|relative to upgrade'
+  is: "Upgrade a vessel's element with a confirmation modal that shows what changes."
+  about: [L:sys.element, L:arc.flower]
+  drivers: [mastery, own]
+  now: changed
+  game: "An element's level rises inside a round (L:sys.element); the level-5 upgrade is gated per ability. Permanent upgrades are not a meta loop."
+  answers: L:arc.flower
+- id: pilots
+  name: Pilots and recruiting
+  skip: [relationship-capabilities]
+  match: 'pilots?$|recruit|pilot search|refresh available pilots|discontinue pilot|select pilot|call sign|bunk space|select crew member'
+  is: "Pilots are recruited (a choice of 2-3 per vessel), searched by vessel or faction for omnicrystals, kept in bunk space, discontinued. A pilot's call sign is its ability name."
+  about: [L:arc.crew, L:arc.squad, L:sys.sight]
+  drivers: [own, crew]
+  now: part
+  game: "Unique people on 18 callsigns with standing and morale (L:arc.crew, CrewMorale). No bunk space, no paid search or refresh."
+  insight: "Callsigns survived (CallsignSetSO, the sight a callsign gives: L:sys.sight), but a callsign is no longer the vessel's ability name. Bunk space, the cap that makes recruiting a choice, is the missing sink."
+- id: squads
+  name: Squads
+  match: 'squads?$|saved squads|squad selection|effects squad build|select vessel, element|select pilot and element|select for each squadmate|select artifacts compatible'
+  is: "Four saved squads, each seat a vessel, element, pilot and artifact; squads are used only in missions."
+  about: [L:arc.squad]
+  drivers: [make, mastery]
+  now: built
+  game: "The squad book: three seats of vessel, element, pilot and optional artifact; artifacts apply in voyages only (L:arc.squad)."
+  insight: "Squads are a three-seat deck in the game and a per-seat effects build on the chart: the same idea, already landed."
+- id: artifacts
+  name: Artifacts
+  match: 'artifacts?\b'
+  is: "Artifacts are found, bid on, sold to factions, upgraded and slotted per squad seat."
+  about: [L:arc.hoard, L:arc.squad]
+  drivers: [own, stake, find]
+  now: part
+  game: "Finds, the stake and extraction are built (L:arc.hoard). No bidding, selling or upgrading."
+- id: achievements
+  name: Ship and element achievements
+  match: 'achievement|insignia|passive quantitative'
+  is: "Per ship and element achievements in the Hangar; two passive achievements unlock per element; insignia as rewards."
+  about: [L:arc.flower]
+  drivers: [mastery, own]
+  now: absent
+  game: "No achievements screen. The proposed vessel flower lights a petal when an element's game is cleared at I3 (L:arc.flower)."
+  insight: "The 2025 chart and the 2026 flower proposal arrive at the same shape (a mark per vessel and element) from two directions: a strong sign the flower is right."
+  answers: L:arc.flower
+- id: cosmetics
+  name: Cosmetics
+  match: 'cosmetic|skins?\b|color sets?|material sets|jet fx tint|ping insignia|emotes?|taunt|music tracks|decor|personali[sz]'
+  is: "Colour sets, vessel and ability skins, jet FX tints, ship decals, emotes, Ark skins and decor, music tracks."
+  about: [L:arc.social]
+  drivers: [own, make]
+  now: part
+  game: "Colour sets are built (ColorSet, 120 scripts; the /colour-set skill). No skins store, emotes or decals; the Jukebox has 2 scripts."
+  insight: "Cosmetics are a whole column of the chart and almost absent from the loop model: no loop owns them."
+# ---------------------------------------------------------------- social and factions
+- id: friends
+  name: Friends and party
+  match: 'friend|invite|party|unfriend|link'
+  is: "Friend codes, invites to party, squad and minigame, accept or reject, view online friends."
+  about: [L:arc.social]
+  drivers: [crew]
+  now: part
+  game: "Party and friends are built (L:arc.social). There is no friend code."
+- id: factions
+  name: Factions
+  match: 'faction|hunter|pirate|activist|thief|punk|merchant|athlete|gatherer|contractor|researcher|preservationist|priest|aristocrat|first responder|emissary|clout|notoriety|wealth determines|status determines|generals'
+  is: "Fifteen faction types with privileges by rank, interactions with each other, resources, cells and key events, chat, bids and decisions. Rank comes from notoriety, wealth or status."
+  about: [L:arc.crew, L:voy.port, L:arc.saga]
+  drivers: [crew, rival, story]
+  now: part
+  game: "Jobs for all 16 faction types in nine work verbs (L:voy.port); standing, notoriety and grudges on the device (L:arc.crew). No backend roster, ranks, chat or generals."
+  insight: "The chart's ranks, generals and faction decisions are the design the crew loop's open gap ('the backend faction roster and the captain UI are not built') never had written down."
+  answers: L:arc.crew
+- id: teams
+  name: Teams inside a faction
+  match: 'team identity|join a team|form team|teams\)'
+  is: "Teams of up to 6 inside a faction, to play with the same people again."
+  about: [L:arc.social, L:arc.crew]
+  drivers: [crew]
+  now: absent
+  game: "No persistent teams; a party lasts one session (L:arc.social)."
+- id: tournaments
+  name: Tournaments
+  match: 'tournament'
+  is: "Join a tournament to increase territory."
+  about: [L:arena]
+  drivers: [rival]
+  now: absent
+  game: "Tournament appears in 7 scripts; no tournament loop."
+- id: cells-world
+  name: Cells and domains
+  match: 'cells?\b|domains|ruby|gold|jade|stations|nucleus|membrane'
+  is: "Cells of three domains (Ruby, Gold, Jade), threatened, weakened, holy or dead (stations); factions choose cells to protect, liberate or harass."
+  about: [L:voy.cell, L:sys.cellphase, L:era.world]
+  drivers: [find, stake]
+  now: part
+  game: "Cells stream along a voyage leg and the Ark regrows in a held nucleus (L:voy.cell); the living sea changes daily (L:era.world). Domains are lore (lore:domain/Ruby)."
+- id: cataclysm
+  name: Cataclysms and key events
+  match: 'cataclysm|key events|kaiju|cathedral|population|refugees|stronghold|technological breakthrough|maelstrom'
+  is: "World events that become pilot history: cataclysms when one domain's chain grows too long, Kaiju discovered and killed, cathedrals built and destroyed."
+  about: [L:era.world, L:arc.saga, L:era.tide]
+  drivers: [story, stake]
+  now: part
+  game: "The living sea makes every change news (L:era.world); four sagas of three chapters end in a named relic (L:arc.saga). Kaiju appear in 29 scripts. No cataclysm rule."
+  insight: "The King Manta Kaiju chain (discovery, death, a baby Kaiju, a new Manta class) is a ready saga that also explains a vessel's origin."
+  answers: L:arc.saga
+- id: ecology
+  name: Flora, fauna and harvest
+  match: 'flora|fauna|lifeform|etherions|harvestable|rare life|sightings'
+  is: "Flora and fauna as harvestable lifeforms, rare sightings to bid on, fauna spawning and mass control."
+  about: [L:era.world]
+  drivers: [find]
+  now: part
+  game: "Ecology is built under LOCKED principles (Docs/claude/ECOSYSTEM_DESIGN_PRINCIPLES.md); no bidding on sightings."
+# ---------------------------------------------------------------- learning (the ladders and the tutorial)
+- id: learning-ladder
+  name: Things players need to know
+  match: 'introduction to cosmic shore|basic flying|two thumb flying|complete training games|training|train$|play training game|view training video|hangar learning resource'
+  is: "The learning ladder for the vertical slice and the demo: intro, basic then two-thumb flying, training games per vessel, a training video per element."
+  about: [L:arc.activation]
+  drivers: [mastery]
+  now: changed
+  game: "Activation is built and dark: a spotlight guide, a Lesson per ship with a ghost, then a Mentor's tips (L:arc.activation). Every game plays a four-beat intro (2026-12-02). The Onboarding tab tests concepts (learn:)."
+  insight: "Training games became each vessel's arcade kit and the four-beat intro; the 'training video per element' is still a gap the Onboarding tab could fill."
+  answers: L:arc.activation
+- id: cta
+  name: Calls to action
+  match: '\bcta\b|click on cta|call to action'
+  is: "Every step of the first hour is a highlighted call to action pointing at the next thing."
+  about: [L:arc.activation]
+  drivers: [goal]
+  now: changed
+  game: "The spotlight guide of L:arc.activation; the guided-path rule is LOCKED (Docs/claude/FTUE_DIALOGUE_AI.md)."
+- id: mentor
+  name: Cornelius, the guide
+  match: 'cornelius|captain can introduce'
+  flows: [tutorial-mind-map, how-players-get-do-learn]
+  is: "Cornelius talks the player through the first hour, the Sparrow's kit and the Hangar, and later becomes a Kaiju hunter."
+  about: [L:arc.activation]
+  drivers: [story]
+  now: changed
+  game: "The game's guide is a Mentor with tips (L:arc.activation). Cornelius is in no lore file and no script."
+  insight: "A named character with lines and an arc, written in 2025, that the lore canon never took in. Either bring him into Docs/Lore or retire him on purpose."
+- id: sparrow-first
+  name: The Sparrow first
+  match: 'sparrow'
+  is: "The tutorial starts on the Sparrow (a one-stick gunship) and its training games."
+  about: [V:Sparrow, L:arc.activation]
+  drivers: [mastery]
+  now: part
+  game: "The first lesson is per ship; the master unlock is on in shipped builds, so a fresh install gets every lock open (L:arc.activation)."
+# ---------------------------------------------------------------- the older boards
+- id: reef-modes
+  name: Cosmic Reef's session shapes
+  match: 'capture the biome|casual|midcore|hardcore|minutes|no time|low engagement|high engagement'
+  flows: [cosmic-reef-game-flow, cosmic-reef-game-flow-v2]
+  is: "2023: sessions sized by commitment, from no time (1 minute) to hardcore (~30 minutes), with Capture the Biome as the core mode."
+  about: [L:sitting, L:breath]
+  drivers: [goal]
+  now: changed
+  game: "Sittings are sized by the loop tiers (term:tiers) and round lengths by the round standards (L:round.time)."
+  insight: "The first statement of 'a sitting should fit the time the player has', three years before the loop ladder."
+- id: reef-economy
+  name: Cosmic Reef's shop and seasons
+  match: 'shop|trading|seasonal|event passes|subscriptions|mods'
+  flows: [cosmic-reef-game-flow, cosmic-reef-game-flow-v2]
+  is: "2023: a shop, trading, mods, seasonal events, event passes and subscriptions."
+  about: [L:arc.support, L:era.tide]
+  drivers: [own, reward]
+  now: dropped
+  game: "Real money is one token per episode (L:arc.support); trading and mods are not in the model."
+- id: element-scales-verb
+  name: Each element scales one verb
+  match: '^(time|charge|mass|space):'
+  flows: [termite-class]
+  is: "2025 Termite class: Time is how fast the termites move, Charge the rate of energy gain, Mass the speed of shrinking, Space the size of influence."
+  about: [L:sys.element, E:Time, E:Charge, E:Mass, E:Space]
+  drivers: [mastery]
+  now: built
+  game: "An element's level scales the verb that element owns on this vessel (L:sys.element)."
+  insight: "The element rule was already whole in February 2025 on a vessel that was never built."
+- id: termite
+  name: The Termite class
+  match: 'termite|queen|drones?|mound'
+  flows: [termite-class]
+  is: "A swarm vessel: a queen, drones that carry mass home, shared mounds that grow blocks, team crystals."
+  about: [L:fleet, L:round.broodrush]
+  drivers: [make, crew]
+  now: absent
+  game: "No Termite in the fleet (model/fleet/). Brood Rush's queen-and-brood play is the closest game."
+- id: ai-weights
+  name: Behaviour weights for AI pilots
+  match: 'aipilot|behavior|weights|guide|events e\.g'
+  flows: [ai-refactor]
+  is: "2024: an AI pilot picks a behaviour by weights the guide sets and events modify."
+  about: [L:arena]
+  drivers: [mastery]
+  now: changed
+  game: "AI now follows one plan (Docs/AI_SYSTEM/AI_PLAN.md, LOCKED): drives trained per vessel game, combos as genes."
+- id: team-capabilities
+  name: Who solves what
+  match: 'solve |design |engineer|project management|notion organization|recruiting|instrumentation|lore|music|sound|illustration|3d models|website|mentor|paired programming|multiplayer|feedback|wireframes'
+  flows: [relationship-capabilities]
+  is: "May 2026: a graph of who on the team solves which problems."
+  about: [L:era]
+  now: part
+  game: "Docs/TEAM.json lists owners and lanes; the People and Team views show who works where from git."
+  insight: "The graph names people and skills TEAM.json does not (UI/UX team, legal, finance, marketing): the atlas's people model is engineering-only."

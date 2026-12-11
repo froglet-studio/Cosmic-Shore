@@ -526,9 +526,20 @@ def write_html(out: Path, html_dir: Path):
         vessel_rework.bundle_icons(html_dir)
     except Exception as e:  # noqa: BLE001  the switcher still works without it
         print(f"vessels.html not written: {e}")
+    try:  # the flow charts of the Planning view (the boards that replace FigJam): Tools/Build/froglet_atlas/flows.py
+        from froglet_atlas import flows as flow_charts
+        shutil.copy(fa.ATLAS / "page" / "flows.template.html", html_dir / "flows.html")
+        try:
+            fmodel = model
+        except NameError:
+            fmodel = None
+        n = flow_charts.write_page(dst, model=fmodel)
+        print(f"flows.html and {n} chart files under views/flows/")
+    except Exception as e:  # noqa: BLE001
+        print(f"flows.html not written: {e}")
     if code.exists() and not (html_dir / "code").exists():
         (html_dir / "code").symlink_to(code)
-    print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, tasks.html, views/**, and code/** if it changed;"
+    print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, tasks.html, flows.html, views/**, and code/** if it changed;"
           f" loops.html is `loop_atlas.py build --html`)")
 
 
