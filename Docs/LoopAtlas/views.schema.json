@@ -292,6 +292,10 @@
           "items": {
             "type": "integer"
           }
+        },
+        "vs": {
+          "type": "object",
+          "description": "a depiction's resolved pictures (VIEWS.md 5.10)"
         }
       }
     },
