@@ -133,6 +133,8 @@ def build_block() -> tuple[str, dict]:
             for i, c in enumerate(stops):
                 L = lo + (hi - lo) * (i / (len(stops) - 1)) ** 0.8
                 t["ramp-%d" % i] = to_hex(lightness(c, L))
+            for i in range(8):   # the loop map's tier ladder: the Blue family, stepping toward the text colour
+                t["tier-%d" % i] = to_hex(mix(fam["blue"], steps["ink"], i * 0.09))
             t["ramp-none"] = to_hex(mix(steps["surf2"], steps["line"], 0.5))
             out[look] = t
             report.setdefault(s["id"], {})[look] = {
@@ -170,7 +172,7 @@ def _decl(t: dict, look: str) -> str:
 
 def _aliases() -> str:
     """Older token names some pages still use, declared once: each follows whichever scheme is worn."""
-    rows = [f"--{a}:var(--{b})" for a, b in ALIASES.items()] + [f"--tier-{i}:color-mix(in oklab,var(--c-blue),var(--ink) {i * 9}%)" for i in range(8)]
+    rows = [f"--{a}:var(--{b})" for a, b in ALIASES.items()]
     return ":root{" + ";".join(rows) + "}"
 
 
@@ -244,9 +246,9 @@ S.snap=function(hex){var x=lab(hex);if(!x)return'grey';var k=Math.hypot(x[1],x[2
  var best='grey',bd=1e9,h=Math.atan2(x[2],x[1]);for(var f2 in refLab){var r=refLab[f2],d=Math.abs(Math.atan2(r[2],r[1])-h);if(d>Math.PI)d=2*Math.PI-d;if(d<bd){bd=d;best=f2}}return best};
 S.colour=function(hex){return S.family(S.snap(hex))};
 // a set of category names -> distinct families, keeping each one's own hue where it can
-S.assign=function(names,hint){var out={},used={},order=S.order.filter(function(f){return f!=='grey'});
+S.assign=function(names,hint){var out={},used={},k=0,order=S.order.filter(function(f){return f!=='grey'});
  names.forEach(function(n){var h=hint&&hint(n);if(h==='none'){out[n]='grey';return}var f=h?S.snap(h):null;if(f&&f!=='grey'&&!used[f]){out[n]=f;used[f]=1}});
- names.forEach(function(n){if(out[n])return;var h=hint&&hint(n);if(h&&S.snap(h)==='grey'){out[n]='grey';return}for(var i=0;i<order.length;i++)if(!used[order[i]]){out[n]=order[i];used[order[i]]=1;return}out[n]='grey'});
+ names.forEach(function(n){if(out[n])return;var h=hint&&hint(n);if(h&&S.snap(h)==='grey'){out[n]='grey';return}for(var i=0;i<order.length;i++)if(!used[order[i]]){out[n]=order[i];used[order[i]]=1;return}out[n]=order[(k++)%order.length]});
  return out};
 // the picker: a button that opens the schemes, Deep Sea / Shore, and Auto (follow Claude)
 S.mount=function(el,opts){if(!el)return;opts=opts||{};var b=document.createElement('button');b.type='button';b.className='asx-btn';b.title='Colour scheme: the game\'s colour sets, dark or light';

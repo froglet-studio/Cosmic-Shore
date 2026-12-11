@@ -472,6 +472,8 @@ def write(views: list[fa.View], out: Path, xref: dict):
     except (ValueError, OSError, ImportError) as e:
         print(f"depictions not written: {e}", file=sys.stderr)
     index["shelves"] = shelves()["shelves"]  # how the view picker groups the views (model/shelves.yaml)
+    from froglet_atlas.subjects import SUBJECTS  # the page groups a crowded circle by studio subject (froglet_atlas/subjects.py)
+    index["subjects"] = [[slug, title, words] for slug, title, _, words in SUBJECTS]
     (out / "atlas.json").write_text(json.dumps(index, separators=(",", ":"), ensure_ascii=False))
     (out / "workbenches.json").write_text(json.dumps(workbenches(), separators=(",", ":"), ensure_ascii=False))
     from froglet_atlas import access  # noqa: PLC0415  who may do what (model/access.yaml, ACCESS.md)
@@ -717,9 +719,22 @@ def write_html(out: Path, html_dir: Path, web: bool = False):
         print(f"flows.html not written: {e}")
     if web:
         write_web_extras(html_dir, code, model if "model" in locals() else None)
-    elif code.exists() and not (html_dir / "code").exists():
-        (html_dir / "code").symlink_to(code)
-    print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, tasks.html, flows.html, views/**, and code/** if it changed;"
+    elif code.exists():  # the Code Atlas, copied and packed: the artifact holds at most 512 files (froglet_atlas/packs.py)
+        from froglet_atlas import packs
+        dc = html_dir / "code"
+        if dc.is_symlink():
+            dc.unlink()
+        elif dc.exists():
+            shutil.rmtree(dc)
+        dc.mkdir()
+        for name in ("index.json", "names.json"):
+            if (code / name).exists():
+                shutil.copyfile(code / name, dc / name)
+        for sub in ("shards", "img", "views"):
+            if (code / sub).is_dir():
+                shutil.copytree(code / sub, dc / sub)
+        packs.pack(html_dir)
+    print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, tasks.html, flows.html, views/**, packs.json + packs/** + code/** if the code changed;"
           f" loops.html is `loop_atlas.py build --html`)")
 
 
@@ -860,6 +875,11 @@ def self_test() -> int:
         bad.append(str(e))
     print(("  ok   " if not bad else "  FAIL ") + "canon: the committed canon validates, a broken finding is refused, "
           "an uncarried departure shows as new" + ("" if not bad else ": " + "; ".join(bad[:5])))
+    ok &= not bad
+    from froglet_atlas import packs  # noqa: PLC0415
+    bad = packs.self_test()
+    print(("  ok   " if not bad else "  FAIL ") + "packs: small files ship inside packs that read back byte for byte"
+          + ("" if not bad else ": " + "; ".join(bad[:5])))
     ok &= not bad
     from froglet_atlas import access  # noqa: PLC0415
     bad = access.self_test()
