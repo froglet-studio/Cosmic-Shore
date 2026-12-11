@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CosmicShore.Core;
 using CosmicShore.Data;
 using CosmicShore.Gameplay;
 using CosmicShore.ScriptableObjects;
@@ -50,7 +51,7 @@ namespace CosmicShore.UI
         readonly List<VesselClassType> _fitScratch = new();
 
         VoyageSeats.HullView _hull;
-        TMP_Text _name, _fit, _line, _counters, _why, _askLabel, _askName, _fitText;
+        TMP_Text _name, _fit, _line, _counters, _why, _cost, _askLabel, _askName, _fitText;
         VoyageGlyph _askGlyph;
         readonly List<(VoyageMetMark met, TMP_Text words)> _ranks = new();
         readonly Image[] _fitSegments = new Image[3];
@@ -132,6 +133,7 @@ namespace CosmicShore.UI
             _line = _screen.Wrap(p, "Line", 30f, 0f, w, 48f, 15f, _kit.Sub);
             _counters = _screen.Wrap(p, "Counters", 30f, 0f, w, 44f, 14f, _kit.Sub);
             _why = _screen.Text(p, "Why", 30f, 0f, w, 22f, 14f, _screen.Muted);
+            _cost = _screen.Text(p, "Cost", 30f, 0f, w, 22f, 14f, _kit.Light);
         }
 
         void BuildFit()
@@ -318,7 +320,11 @@ namespace CosmicShore.UI
             _rules.SetHull(_cardHulls[i], VoyageSeats.HullOf(_rules.VesselOf(o.Vessel)));
             VoyageKit.Set(card.Name, o.Name);
             VoyageKit.Set(card.Line, ArchetypeList(o.Vessel));
-            VoyageKit.Set(card.Corner, now ? _words.InSeat : null);
+            // The corner: "In this seat" on the vessel in it; on a dimmed one its price, beside the lock.
+            bool priced = !owned && !now;
+            VoyageKit.At((RectTransform)card.Corner.rectTransform.parent, priced ? 34f : 10f, 8f, CardWidth - (priced ? 74f : 50f), 18f);
+            card.Corner.color = now ? _kit.Cyan : _kit.Light;
+            VoyageKit.Set(card.Corner, now ? _words.InSeat : priced ? PriceWords(o.Vessel) : null);
             _cardMets[i].gameObject.SetActive(_ask != VesselArchetype.None);
             _cardMets[i].Set(Meets(o.Vessel), _kit.Light);
             _screen.Mark(card, o.Vessel == _focused, now, can || now, !owned && !now);
@@ -356,9 +362,42 @@ namespace CosmicShore.UI
                 : TemplateText.Fill(_archetypes.CountersLine, "list", NameList(_archetypes.Counters(primary))) + "  " +
                   TemplateText.Fill(_archetypes.CounteredByLine, "list", NameList(_archetypes.CounteredBy(primary)));
             y = VoyagePickScreen.Place(_counters, y, counters, 14f);
-            bool can = CanTake(squad, _focused);
-            VoyagePickScreen.Place(_why, y, can || _focused == default ? null : Owned(_focused) ? _archetypes.NeedsPerson : _archetypes.NotOwned, 0f);
-            _screen.SetCta(TemplateText.Fill(_archetypes.Take, "vessel", vessel ? vessel.CardName.ToUpperInvariant() : string.Empty), can);
+            bool can = CanTake(squad, _focused), locked = Locked(_focused);
+            y = VoyagePickScreen.Place(_why, y, can || _focused == default ? null : Owned(_focused) ? _archetypes.NeedsPerson : _archetypes.NotOwned, 4f);
+            // A vessel not in your hangar yet: its price and your crystals, and the call opens it in the Hangar.
+            VoyagePickScreen.Place(_cost, y, locked ? ProgressWords(vessel) : null, 0f);
+            string upper = vessel ? vessel.CardName.ToUpperInvariant() : string.Empty;
+            if (locked) _screen.SetCta(TemplateText.Fill(_archetypes.SeeInHangar, "vessel", upper), true);
+            else _screen.SetCta(TemplateText.Fill(_archetypes.Take, "vessel", upper), can);
+        }
+
+        /// <summary>A vessel of the fleet that is not in your hangar yet (the dimmed cards).</summary>
+        bool Locked(VesselClassType vessel) => vessel != default && _rules.VesselOf(vessel) && !Owned(vessel);
+
+        // "1200 crystals": the Hangar's price for the vessel; nothing when it has none.
+        string PriceWords(VesselClassType cls)
+        {
+            var v = _rules.VesselOf(cls);
+            return v && v.UnlockCost > 0
+                ? TemplateText.Fill(_archetypes.NotOwnedPrice, "price", v.UnlockCost.ToString(System.Globalization.CultureInfo.InvariantCulture))
+                : null;
+        }
+
+        // "1200 crystals  ·  you have 340": the price and the crystals you hold now.
+        string ProgressWords(SO_Vessel v)
+        {
+            if (!v || v.UnlockCost <= 0) return null;
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            return TemplateText.Fill(_archetypes.NotOwnedProgress, "price", v.UnlockCost.ToString(inv),
+                "have", VesselUnlockSystem.GetCurrencyBalance().ToString(inv));
+        }
+
+        // Open the focused vessel in the Hangar, where its spend-crystals button is (the Voyage window closes).
+        void OpenInHangar()
+        {
+            var vessel = _rules.VesselOf(_focused);
+            var switcher = UnityEngine.Object.FindFirstObjectByType<ScreenSwitcher>(FindObjectsInactive.Include);
+            if (vessel && switcher) switcher.OpenHangarOn(vessel);
         }
 
 
@@ -430,6 +469,11 @@ namespace CosmicShore.UI
         // Take the vessel: the focused one goes in the seat for this voyage, and Your Ark shows it.
         void Take()
         {
+            if (Locked(_focused))
+            {
+                OpenInHangar();
+                return;
+            }
             var squad = VoyageSeatRecord.Get(_key);
             if (squad != null && _focused != default && squad.GetSlot(_seat).Vessel != _focused && CanTake(squad, _focused))
                 foreach (var o in _offered)

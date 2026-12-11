@@ -31157,3 +31157,9 @@ in Unity: refcompile, `author_shrike_assets.py --check` and the icon kit's drift
 - [ ] Zoom (LT) in each mode: lance mode shows the Charge gem window, paint mode the Space kite with the lock-cone ring, sling mode the Time diamond.
 - [ ] Charge to level 10 (Fleet Codex/dev cheats): the beam is visibly wider; Charge 5 unlocks Void Pierce (the lance breaks super-shielded mass; the card's pierce part shows). Space to level 10: the lock-cone ring is wider; Space 5 unlocks Salvo (missiles twice as often; the second volley part shows while painting).
 - [ ] Tap the first and third cards on a phone: they select the lance and paint modes.
+## Voyage Vessels page: a dimmed vessel's price and the way to the Hangar (arc.fleet hole 5, 2026-12-11)
+
+Branch `claude/atlas-dimmed-vessel-price`. Code only (no prefab or scene edit); refcompile only, not run in Unity.
+- [ ] Voyages > a job > a seat's hull > Vessels: each dimmed card shows "<price> crystals" in its top-left corner, right of the lock, not over it.
+- [ ] Focus a dimmed card: under "Not in your hangar yet." reads "<price> crystals  ·  you have <n>" (n = the Hangar's crystal pill); the call reads "SEE <VESSEL> IN HANGAR" and is pressable (A or click).
+- [ ] Press it: the Voyage window closes and the Hangar opens with that vessel selected and its spend-crystals button shown. Also from a Voyage window opened over the Hangar.
