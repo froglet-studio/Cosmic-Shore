@@ -76,7 +76,7 @@ def build(ctx):
     for p in ctx.files("Docs/Handoffs", "H-*.json"):
         h = json.loads(p.read_text())
         hid = f"handoff:{h['id']}"
-        lane = f"lane:{h.get('lane')}" if h.get("lane") else None
+        lane = f"lane:{h.get('lane').lower()}" if h.get("lane") else None
         v.add(hid, "handoff", f"{h.get('laneName') or h.get('lane')}: {h.get('by')} → {h.get('to')}", "team/handoffs",
               d=h.get("note"), body=h.get("what"), st=h.get("kind"), path=ctx.rel(p),
               f=[["Kind", h.get("kind", "")], ["On", h.get("on", "")[:10]], ["Branch", h.get("branch", "")],
@@ -114,7 +114,7 @@ def build(ctx):
         if a.get("loop"):
             r["loops"] = [f"L:{a['loop']}"]
         if a.get("lane"):
-            r["in"] = [f"lane:{a['lane']}"]
+            r["in"] = [f"lane:{a['lane'].lower()}"]
         queue[f"P:{to}"] = queue.get(f"P:{to}", 0) + 1
     for pid, n in queue.items():
         if pid in v.records:

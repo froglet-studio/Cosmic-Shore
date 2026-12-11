@@ -3,6 +3,7 @@
   python3 Tools/Build/froglet_atlas build [--only a,b] [--html DIR] [--web DIR] [--keep-going]
   python3 Tools/Build/froglet_atlas check            # validate every view, write nothing
   python3 Tools/Build/froglet_atlas list             # views, sizes, lenses
+  python3 Tools/Build/froglet_atlas insights [--fresh] [--top N] [--group G]   # the top findings crossed from every view
   python3 Tools/Build/froglet_atlas self-test        # the checks refuse what they must
   python3 Tools/Build/froglet_atlas terms [--write] [--strict]   # the glossary (Docs/LoopAtlas/glossary.yaml)
 
@@ -186,6 +187,8 @@ def link_views(views: list[fa.View]) -> tuple[dict, int]:
                 back = fa.REVERSE.get(name)
                 for t in lst:
                     holders = owner.get(t)
+                    if id.startswith("bucket:") and holders:
+                        continue  # a group is never cross-linked: no reverse onto a real record points at it
                     if not holders:
                         if not t.startswith(CODE_PREFIXES):
                             unresolved += 1
@@ -207,7 +210,7 @@ def link_views(views: list[fa.View]) -> tuple[dict, int]:
 NEAR_K, NEAR_HUB, NEAR_MIN_SHARED = 3, 300, 2
 
 
-def near_links(views: list[fa.View], xref: dict) -> int:
+def near_links(views: list[fa.View], xref: dict, scores: dict | None = None) -> int:
     """Write `near` ("Closest across sources") onto every record: the few records in OTHER views it shares the most
     specific neighbours with (Adamic-Adar over every relation and `x` twin, hubs over NEAR_HUB links skipped), so a
     card leads to the most related thing in another medium even when no session linked the two. Returns the count."""
@@ -255,6 +258,9 @@ def near_links(views: list[fa.View], xref: dict) -> int:
             best = sorted((b for b in score if shared[b] >= NEAR_MIN_SHARED), key=lambda b: (-score[b], b))[:NEAR_K]
             if best:
                 r.setdefault("r", {})["near"] = best
+                if scores is not None:
+                    for b in best:
+                        scores[(id, b)] = round(score[b], 3)
                 added += 1
     return added
 
@@ -860,6 +866,21 @@ def self_test() -> int:
     print(("  ok   " if not bad else "  FAIL ") + "canon: the committed canon validates, a broken finding is refused, "
           "an uncarried departure shows as new" + ("" if not bad else ": " + "; ".join(bad[:5])))
     ok &= not bad
+    from froglet_atlas import insights  # noqa: PLC0415  findings crossed from every view (insights.py)
+    gv = fa.View("games", "G", "games")
+    gv.add("G:Toy", "game", "Toy", "games", st="listed", r={"vessels": ["V:No Such"]})
+    lv = fa.View("loops", "L", "L:era")
+    lv.add("L:toy", "loop", "Toy loop", "L:era", st="built")
+    tv = [gv, lv]
+    xr, _ = link_views(tv)
+    iv = insights.apply(tv, xr)
+    ids = [i for i, r in iv.records.items() if r["k"] == "insight"]
+    got = (any(i.startswith("insight:dangling/") for i in ids) and any(i.startswith("insight:blind/") for i in ids)
+           and any(i in (gv.records["G:Toy"].get("r") or {}).get("insights", []) for i in ids)
+           and not validate(iv) and (iv.lenses and iv.lenses[0]["values"].get("G:Toy")))
+    print(("  ok   " if got else "  FAIL ") + "insights: a seat on an unknown vessel dangles, an unmeasured built loop is "
+          "blind, the card gets its Insights relation and the lens counts it")
+    ok &= bool(got)
     from froglet_atlas import access  # noqa: PLC0415
     bad = access.self_test()
     print(("  ok   " if not bad else "  FAIL ") + "roles: the roster is sound, four core initiators, each role stops at its steps"
@@ -871,7 +892,7 @@ def self_test() -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="froglet_atlas", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "list", "self-test", "terms", "visuals"])
+    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "insights", "list", "self-test", "terms", "visuals"])
     ap.add_argument("who", nargs="?", help="access: one person, by name or id")
     ap.add_argument("--write", action="store_true", help="terms: rewrite GLOSSARY.md from glossary.yaml")
     ap.add_argument("--strict", action="store_true", help="terms: fail on any phrase to avoid; canon: fail on a departure no finding carries")
@@ -880,6 +901,9 @@ def main(argv=None) -> int:
     ap.add_argument("--web", help="write the site for our own servers into this folder (web/PORT.md): every file "
                                   "at full size, no bundles, the page provider loaded")
     ap.add_argument("--json", action="store_true", help="visuals: print the report as JSON")
+    ap.add_argument("--fresh", action="store_true", help="insights: recompute instead of reading the last build")
+    ap.add_argument("--top", type=int, default=25, help="insights: how many findings to print (0 = all)")
+    ap.add_argument("--group", help="insights: only one kind of action (e.g. docs, promised, blind)")
     ap.add_argument("--keep-going", action="store_true", help="skip a generator that fails")
     ap.add_argument("--out", default=str(fa.OUT))
     a = ap.parse_args(argv)
@@ -894,6 +918,9 @@ def main(argv=None) -> int:
     if a.cmd == "terms":
         from froglet_atlas import glossary
         return glossary.run(write=a.write, strict=a.strict)
+    if a.cmd == "insights":
+        from froglet_atlas import insights
+        return insights.run(fresh=a.fresh, top=a.top, group=a.group, as_json=a.json, out=Path(a.out))
     only = set(a.only.split(",")) if a.only else None
     t0 = time.time()
     views = run(only, a.keep_going)
@@ -934,8 +961,13 @@ def main(argv=None) -> int:
           f"{sum(len(v.lenses) for v in views)} lenses, {unresolved} relation targets outside every view "
           f"({time.time() - t0:.1f}s)")
     if a.cmd == "check":
-        from froglet_atlas import glossary
-        return glossary.run()
+        from froglet_atlas import glossary, insights  # noqa: PLC0415
+        iv = insights.apply(views, xref)
+        ierr = validate(iv)
+        for e in ierr[:20]:
+            print("  ERROR " + e, file=sys.stderr)
+        print(f"insights: {sum(1 for r in iv.records.values() if r['k'] == 'insight')} findings")
+        return glossary.run() or (1 if ierr else 0)
     if a.cmd == "list":
         for v in views:
             print(f"  {v.order:>3} {v.id:<10} {v.name:<16} {len(v.records):>7}  {', '.join(l['id'] for l in v.lenses)}")
@@ -953,7 +985,18 @@ def main(argv=None) -> int:
         return 0
     t1 = time.time()
     t2 = time.time()
-    print(f"closest across sources on {near_links(views, xref)} records ({time.time() - t2:.1f}s)")
+    near_scores: dict = {}
+    print(f"closest across sources on {near_links(views, xref, near_scores)} records ({time.time() - t2:.1f}s)")
+    t2 = time.time()
+    from froglet_atlas import insights  # noqa: PLC0415
+    iv = insights.apply(views, xref, near_scores)
+    ierr = validate(iv)
+    if ierr:
+        for e in ierr[:20]:
+            print("  ERROR " + e, file=sys.stderr)
+        return 1
+    print(f"insights: {sum(1 for r in iv.records.values() if r['k'] == 'insight')} findings crossed from every view "
+          f"({time.time() - t2:.1f}s)")
     n = lift_lenses(views, code_loop_links())
     print(f"lifted {n} lens values onto records that name code ({time.time() - t1:.1f}s)")
     out = Path(a.out)

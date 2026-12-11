@@ -49,6 +49,7 @@ The contract every view generator keeps (VIEWS.md).
 | **canon** | The laws every part of the game answers to (Docs/Canon/), each abstracted from the rules and sources it generalises, with their dates; and the findings and checks that show where the game departs from them. The Canon view draws it; a card a law applies to lists it under "Canon". See: law, finding. | Docs/Canon/, `froglet_atlas canon`, views/canon.py |  |
 | **law** | One sentence of the canon that several existing rules turn out to be instances of, so it can be applied where nobody has said it yet. Not a new rule; an owner's decision is still what makes it canon. | `law:<slug>` in Docs/Canon/laws.yaml |  |
 | **finding** | A place where the game departs from a law, with dated evidence from every medium it shows in. Findings live on the Proposed layer and are pinned to the cards they are about; an owner decides what to do with each. | `finding:<slug>` in Docs/Canon/findings.yaml |  |
+| **insight** | One sentence the atlas learns by crossing views that no single source could tell (a card players pick that no test covers, a loop the journeys pass through that no event counts, a doc that names a file that is gone), with the nodes it is about and what to do. The Insights view groups them by the action they ask for; a card an insight names lists it under "Insights", and the lens "Open insights" lights up every node that carries one. Not a canon finding, an insight is computed on every build and disappears when its cause is fixed. See: detector, finding, closest across sources. | `insight:<detector>/<slug>`, Tools/Build/froglet_atlas/insights.py, `froglet_atlas insights` |  |
 
 ## How work moves
 
@@ -116,6 +117,7 @@ What a contributor writes to add a view, a lens, a workbench or a tool.
 | **build tool** | A script or package under Tools/Build that builds, checks or writes something. Shown in the Tools view. | `tool:` ids | tool |
 | **contract** | The written rules a view, lens or workbench keeps so the atlas can load it. VIEWS.md and views.schema.json are the views' contract; `froglet_atlas check` enforces it. |  |  |
 | **republish** | Sending the built pages to the atlas artifact's same URL. Never a second atlas. | /loop-atlas section 6 |  |
+| **detector** | A function in insights.py that reads every built view and returns insights of one kind (untested, blind, docs, designed, forgotten, homeless, twins, dangling, uneven, canon). A new cross-source check is a new detector. See: insight. | `det_<name>` in Tools/Build/froglet_atlas/insights.py (DETECTORS) |  |
 
 ## Learning on the atlas
 

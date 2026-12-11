@@ -81,7 +81,7 @@ def build(ctx):
                 kinds={"topic": {"label": "Topic"}, "md": {"label": "Doc", "color": "#f7c948"},
                        "sec": {"label": "Section"}},
                 status={"locked": "#e8452c"},
-                rels={"about": "About (loops)", "owner": "Owner", "decides": "Decisions"},
+                rels={"about": "What it documents", "loops": "Commits, risks and checks that touch it", "owner": "Owner", "decides": "Decisions"},
                 src=["Docs/", "Assets/**/*.md", "Docs/TEAM.json"], color="#f7c948")
     own = owners(ctx)
     fresh, locked, size = {}, {}, {}
