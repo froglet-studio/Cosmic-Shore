@@ -1,0 +1,66 @@
+{
+  "id": "H-20261211-home-toybox-fb58a0",
+  "kind": "to",
+  "lane": "home-toybox",
+  "laneName": "Home hub and Toybox",
+  "laneKind": "shell",
+  "by": "Garrett",
+  "to": "Shombith",
+  "on": "2026-12-11T07:18:38+00:00",
+  "branch": "cece/practical-planck-fuq2v8",
+  "pr": 2748,
+  "note": "HDR-in-the-browser fix is merged (PR #2748, 7075d855b0 on bleeding-edge) but not on the website: live is still 0.3.0-web4. Please build the WebGL Toybox from bleeding-edge in Unity, upload it with publish_toybox.py upload --root production (or try the never-run toybox-publish.yml stage -> promote), then run the browser checks in UNITY_VERIFICATION_CHECKLIST.md 'The website keeps HDR...'. Untested: not compiled in Unity, never run in a browser.",
+  "signals": {
+    "laneKind": "shell",
+    "handTests": false,
+    "merged": true
+  },
+  "source": "cli",
+  "brief": {
+    "summary": "HDR colours were not blooming in the browser Toybox: the Web profile starts on the Low preset, and Low cut HDR. The fix (PlatformProfileSO.keepHdr, on only for PlatformProfile_Web) merged into bleeding-edge in PR #2748, merge 7075d855b0. It is NOT on www.froglet.games/play yet: live is still 0.3.0-web4 (commit ffe9dea06, hand-uploaded 2026-12-03). A cloud session has neither Unity nor the R2 keys, so the build and upload need you.",
+    "decisions": [
+      "Garrett: ship it and put it on the website; the deploy goes to Shombith.",
+      "Only HDR is kept in the browser. Low's other cuts (quarter-resolution bloom, 3 levels, baked sky, 80% scale) stay.",
+      "Native players are unchanged: Desktop, MobileHigh and MobileLow still lose HDR on Low."
+    ],
+    "open": [
+      [
+        "Deploy route",
+        "Hand path (how every live build so far went up) or the toybox-publish.yml stage -> promote pipeline, which has never run (UBA's commit field and R2 CopyObject are unproven against the real services)."
+      ],
+      [
+        "Frame rate",
+        "HDR doubles colour bandwidth; if a weak laptop GPU drops frames, decide whether that is acceptable for the web."
+      ],
+      [
+        "Bloom look",
+        "If bloom still looks soft or blocky on the site, Low's bloomAtQuarterResolution / bloomMaxIterations in QualityPresetCuts.asset are the next lever (not touched)."
+      ]
+    ],
+    "steps": [
+      "Check out bleeding-edge at or after 7075d855b0.",
+      "Unity: File > Build Profiles > Web > Switch Platform, then FrogletTools > Build > WebGL Toybox (output Builds/WebGLToybox/).",
+      "Optional local look: python3 Tools/Build/publish_toybox.py serve --build-dir Builds/WebGLToybox, open http://localhost:8000.",
+      "With R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET set: python3 Tools/Build/publish_toybox.py upload --root production --build-dir Builds/WebGLToybox --version 0.3.0-web5 --commit <the sha you built>.",
+      "python3 Tools/Build/publish_toybox.py check --root https://pub-9f94c53ca4e4416fa39c5622426f1ccc.r2.dev/toybox must end 'All good'.",
+      "On www.froglet.games/play: crystal cores and emissive highlights bloom and keep their hue, as on PC High.",
+      "Run the rest of Docs/UNITY_VERIFICATION_CHECKLIST.md 'The website keeps HDR...': the EditMode tests DeviceTierTests.Web_KeepsHdr_ThroughTheLowPresetsCut and NativeTiers_FollowThePresetsHdrCut, the HDR camera target, and fps on a weak laptop.",
+      "If anything fails: rollback is python3 Tools/Build/publish_toybox.py rollback (previous = 0.3.0-web4); fix on a new branch."
+    ],
+    "reading": [
+      [
+        "Docs/WEBGL_TOYBOX.md",
+        "read first"
+      ],
+      [
+        "Docs/UNITY_VERIFICATION_CHECKLIST.md",
+        "read"
+      ],
+      [
+        "Docs/PLATFORM_UNIFICATION.md",
+        "skim"
+      ]
+    ],
+    "doc": "Docs/WEBGL_TOYBOX.md"
+  }
+}
