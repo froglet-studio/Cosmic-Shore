@@ -31064,6 +31064,15 @@ EditMode tests, any render, the profiler.
 - [ ] Browser Toybox or any build without Entities Graphics: star-shield drops shed debris (the fold is entity-path only) and nothing is drawn wrong.
 - [ ] Profiler, Quasicrystal Lab with the field on: compare a frame that drops shields with `foldDrops` on and off (frame time, GC Alloc, entity count). Expected: no debris entity on a fold, and no closure allocated by a colour transition that has no callback; note what a drop and an engage still allocate. If the cost allows, raise `maxChangesPerSecond` above 12 and note the value that holds frame time.
 
+## Angler Mass grows the school (2026-12-11)
+
+Not run in the Unity editor (canon finding empty-scalings). `AnglerConfigSO.schoolScale` (Mass, x1 -> x2, floored at
+x1) multiplies `squadCap`: the most creatures the Angler leads goes 24 -> 48 at Mass 10, for taming and omni crystals.
+`lureScale` is unchanged. Unity reference compile and `author_angler_assets.py --check` only.
+
+- [ ] Toybox, Angler at Mass 10: tame past 24 creatures - the school keeps growing to 48; at Mass 0 the 25th creature refuses to join.
+- [ ] Drop Mass below the count you lead: nobody leaves the school; new tames wait until the count falls under the cap.
+- [ ] `AnglerFundamentalsTests` pass (the bite test now checks the 2.5x ratio, not a 0.4 s bite, since lockBiteCooldown is 5.25 s).
 ## Grizzly element grammar: Dig In refill to Time, dug-in bomb blast on Charge, bomb throw on Space (2026-12-11)
 
 Not run in the Unity editor (canon findings empty-scalings and tempo-leaks). `dugInFill` reads Time (x2 -> x5, numbers

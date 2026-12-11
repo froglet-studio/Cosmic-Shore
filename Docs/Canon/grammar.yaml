@@ -26,24 +26,27 @@ cells:
 - vessel: Angler
   element: Charge
   ability: Erase / Lock-on
-  verdict: none
-  reads: '-'
-  note: No scaling yet.
-  seen: Charge does not change this ability yet.
+  verdict: ok
+  reads: strike
+  note: 'The Codex was stale: since 2026-11-12 Charge sets how fast the hunters take petals (biteRate, x2.5), the same
+    reading as Tiger Moth''s dust.'
+  seen: More Charge makes your hunters bite a locked rival, and take its petals, more often.
 - vessel: Angler
   element: Mass
   ability: Lure, Tame & Grow
-  verdict: none
-  reads: '-'
-  note: No scaling yet.
-  seen: Mass does not change this ability yet.
+  verdict: mixed
+  reads: substance+reach
+  note: 'Since 2026-12-11 Mass grows the school (schoolScale: lead up to 24 -> 48 creatures), substance. The light''s
+    reach and hold (lureScale, 2026-11-12) also grow with Mass: that half is pull reach, Space''s verb, but moving it to
+    Space would scale the lure from another element''s card (law:hud-promise), so a designer decides whether it stays.'
+  seen: More Mass lets you lead a bigger school and widens the lure's light.
 - vessel: Angler
   element: Space
   ability: Paint
-  verdict: none
-  reads: '-'
-  note: No scaling yet.
-  seen: Space does not change this ability yet.
+  verdict: ok
+  reads: reach
+  note: 'The Codex was stale: since 2026-11-12 Space widens the paint brush (brushScale, x2).'
+  seen: More Space widens your paint brush.
 - vessel: BrittleStar
   element: Time
   ability: Speed Mode
