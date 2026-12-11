@@ -1737,7 +1737,8 @@ function drawKitFace(p, X, Y, R) {
 // a loop too small for its loops as circles lists them by name, in step order, with the step each happens in
 // a stepped loop lists its loops once they would draw smaller than 24 px (names cut to "Ark…"), names itself under 70 px
 function listy(p, R) {
-  if (p.vid !== 'loops' || p.kind !== 'node' || R > 160 || !stepped(p)) return false;
+  // the loop the map is fitted to always draws its loops, so a small screen can still pick one
+  if (p.vid !== 'loops' || p.kind !== 'node' || R > 160 || R >= fitR() * 0.9 || !stepped(p)) return false;
   if (R <= 70) return !p.leaf;  // as before: names itself, and its kids are never laid out
   if (!p.kids) kidsOf(p); if (p.leaf) return false; const ring = p.stepRing || [];
   return ring.length ? Math.max(...ring.map(k => k.r)) * R < 24 : R <= 70;
@@ -1746,7 +1747,7 @@ function drawListFace(p, X, Y, R) {
   const r = rec(p.vid, p.id); if (!r) return; const l = loopOf(p) || {};
   const dim = dimmed(p) ? 0.3 : 1, fs = Math.max(9, Math.min(13, R / 8.5)), lh = fs * 1.28, w = R * 1.5;
   const ring = p.stepRing || [], multi = new Set(ring.map(k => (loopOf(k) || {}).at)).size > 1;
-  const rows = [[(l.term || '').toUpperCase(), 't'], [r.n, 'h']].concat(ring.map(k => { const kl = loopOf(k) || {}; return [(multi && kl.at != null ? (kl.at + 1) + '  ' : '') + labelOf(k.vid, k.id), lyOf(rec(k.vid, k.id)) === 'prop' || lyOf(rec(k.vid, k.id)) === 'plan' ? 'p' : 'k']; }));
+  const rows = [[(l.term || '').toUpperCase(), 't'], [r.n, 'h']].concat(p.core ? [['around ' + labelOf(p.core.vid, p.core.id), 'm']] : [], ring.map(k => { const kl = loopOf(k) || {}; return [(multi && kl.at != null ? (kl.at + 1) + '  ' : '') + labelOf(k.vid, k.id), lyOf(rec(k.vid, k.id)) === 'prop' || lyOf(rec(k.vid, k.id)) === 'plan' ? 'p' : 'k']; }));
   const fit = Math.max(3, Math.floor(R * 1.55 / lh)); let shown = rows;
   if (rows.length > fit) { shown = rows.slice(0, fit - 1); shown.push(['+' + (rows.length - fit + 1) + ' more · zoom in', 'm']); }
   const y0 = Y - (shown.length - 1) * lh / 2;
