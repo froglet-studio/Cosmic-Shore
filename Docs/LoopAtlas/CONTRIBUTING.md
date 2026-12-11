@@ -138,6 +138,11 @@ for that part of the game. A tool's subject comes from its name first, then its 
   `python3 Tools/Build/froglet_atlas/fetch_skill_usage.py` (needs `gh`; it fetches about 1,500 PR descriptions and
   4,000 commits of history without file contents). Nothing logs a skill being run, so a use is a PR or commit that
   names `/<skill>`, a path in its folder or one of its scripts (`gates.sh` for `/ship`).
+- History: the People and Time views and every "Worked on" / "Who worked on it" list read the git history. A clone
+  without it (shallow, CI, the froglet.games port) builds them from the committed snapshot `views-in/history/`;
+  refresh it on a full clone with `python3 Tools/Build/froglet_atlas fetch-history` (needs `gh`; about 7 minutes the
+  first time, then only the PRs that changed). A `pr:<n>` some view links that the history does not hold yet gets a
+  small card under People > Newer pull requests, so its link always opens.
 
 ## Add a depiction
 

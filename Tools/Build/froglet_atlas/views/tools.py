@@ -189,6 +189,23 @@ def build(ctx):
 
     def home(name, text):
         return f"tools/s/{subject_of(name, text) or 'other'}"
+    # a tool that authors one game's assets (author_<game>_assets) is named by that game: say which game and the
+    # element it teaches (the game's own ModeGenre.cs, as the Games view reads it), so 100 of them group by element
+    try:
+        import sys
+        sys.path.insert(0, str(ctx.repo / "Tools/Analytics/server"))
+        import mode_elements
+        modes = mode_elements.build().get("modes", {})
+    except Exception:  # optional: without the reader the tools stay grouped by what they do
+        modes = {}
+    mode_by_slug = {m.lower(): m for m in modes}
+
+    def game_of(stem):
+        m = re.match(r"(?:author|build|bake|wire|make)_(.+?)(?:_assets|_scene|_game)?$", stem)
+        if not m:
+            return None, None
+        key = mode_by_slug.get(m.group(1).replace("_", ""))
+        return (key, (modes.get(key) or [None])[0]) if key else (None, None)
     for p in sorted(ctx.repo.joinpath("Tools/Build").glob("*.py")):
         doc = doc_of(p)
         tid = f"tool:{p.stem}"
@@ -197,6 +214,10 @@ def build(ctx):
         v.add(tid, "tool", p.stem, home(p.stem, doc), d=fa.first_sentences(doc, 2, 360) or None, body=doc[:4000] or None,
               path=ctx.rel(p), m=tool_measures(lines, t_use.get(p.stem)), tg=[p.stem],
               f=[["Does", does]] + usage_facts(t_use.get(p.stem, {}), usage, [], tool=True))
+        game, el = game_of(p.stem)
+        if game:
+            v.records[tid].setdefault("f", []).insert(1, ["Game", f"{el} games" if el else "Party games"])
+            v.rel(tid, "game", f"G:{game}", reverse=False)
         tool_ids[p.stem] = tid
     for d in sorted(x for x in ctx.repo.joinpath("Tools/Build").iterdir() if x.is_dir() and not x.name.startswith(("_", "."))):
         tid = f"tool:{d.name}"

@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-11-angler-mass-now-also-grows-the-school-s-658e07",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-11T09:00:28+00:00",
+  "area": "Angler element scaling",
+  "summary": "Angler: Mass now also grows the school's leash cap (squadCap 24 -> 48 at Mass 10, schoolScale, floored at x1). lockBiteCooldown (your 5.25 s Broadside tune) is untouched; only the map/doc text now states it.",
+  "why": "Canon finding finding:empty-scalings; Garrett 2026-12-11 overnight build",
+  "branch": "claude/canon-angler-scalings",
+  "commit": "fa352601c",
+  "paths": [
+    "Assets/_SO_Assets/VesselActions/Angler/AnglerConfig.asset"
+  ]
+}

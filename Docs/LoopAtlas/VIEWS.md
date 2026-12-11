@@ -176,8 +176,8 @@ without a line in its generator:
 - **Worked on** (`Tools/Build/froglet_atlas/workedon.py`): the People view's `effort-hours` lens (hours per file, split
   by person) mapped to things: a file a record names; a file whose path names a game mode (`MinigamePerchRun.unity`)
   or a vessel (`SquirrelBoost.cs`); a file in a vessel's `kit:`; else a folder a record names. Writes `builtGames`,
-  `builtVessels`, `builtOther` on each person and `builtBy` on each thing. Needs the history (a full clone or
-  `history-out/`); a shallow clone builds none.
+  `builtVessels`, `builtOther` on each person and `builtBy` on each thing. Needs the history: `history-out/`, a full
+  clone, or the committed snapshot `views-in/history/` (`froglet_atlas fetch-history`), which a shallow clone uses.
 - **Insights** (`Tools/Build/froglet_atlas/insights.py`, after `near`): detectors cross every view and write the
   Insights view (§9); every record an insight `flags` gets `insights` back, and the lenses `insights` and
   `insight-severity` count them.
@@ -556,8 +556,8 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Players | `players` | Personas > their journeys through the loops (now vs proposed), the economy sim | `players.py` | built |
 | Tools | `tools` | Most used (the top ten skills and build tools by PRs naming them) and Skills by how often they are used (one box per rhythm: used every day, every week, this month, in the last 3 months, no use recorded) first; then one group per subject (`subjects.py`) > its skills (busiest first; uses in 30 and 90 days, last use, who asked, when created on each card), build tools, CI workflows, artifacts; lenses: uses (PRs, 90 days, the default size; 30 days), last used, lines | `tools.py` + `views-in/skills/` (`fetch_skill_usage.py`) | built |
 | Risks | `risks` | Open problems: verification gaps, trunk incidents, drift, holes, proposals waiting | `risks.py` | built |
-| People | `people` | Contributors > where their hours went (kinds, lanes, loops, folders), year by year, PRs, reviews given | `people.py` (from `history_atlas.py`, `HISTORY.md`) | built |
-| Time | `time` | Years > months > weeks > days > commits; effort by kind, lane, loop and area through the years | `time.py` (from `history_atlas.py`, `HISTORY.md`) | built |
+| People | `people` | Contributors > where their hours went (kinds, lanes, loops, folders), year by year, PRs, reviews given | `people.py` (from `history_atlas.py`, `HISTORY.md`; without the history, the snapshot `views-in/history/`) | built |
+| Time | `time` | Years > months > weeks > days > commits; effort by kind, lane, loop and area through the years | `time.py` (from `history_atlas.py`, `HISTORY.md`; without the history, the snapshot `views-in/history/`, commit cards for its last 14 days) | built |
 | Assets | `assets` | Materials by shader (a preview, colours as swatches, numbers, textures), shaders, models (a 3D viewer), prefabs, and what uses what; material-swap and asset-request workbenches start here | `assets.py` | built |
 | Notion | `notion` | The Notion workspace by breadcrumb > pages and trackers, each linked (`same`) to the loops, vessels and modes it is about; lenses: pages about a thing, latest edit, page age, tracker rows per person and month | `notion.py` + `views-in/notion/` (`fetch_notion.py`) | built |
 | Drive | `drive` | Froglet's Google Drive: shared drives grouped by what they hold (games and projects, media and builds, the studio, Garrett's Froglet files) > folders > documents, design sources and builds; pictures, sound, video and binaries tallied per folder; files named after a loop, vessel or mode relate (`same`); Administration and personal or legal documents show totals or no title; lenses: files, days since a change | `drive.py` + `views-in/drive/` (`fetch_drive.py`) | built |

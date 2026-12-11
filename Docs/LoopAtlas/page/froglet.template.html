@@ -719,12 +719,13 @@ function facetsOf(vid, named) {
     const r = x.r || {};
     for (const [name, ts] of Object.entries(r.r || {})) {
       if (/^(feeds|fedBy|risks|questions|near|same|when|during)$/.test(name) || !Array.isArray(ts)) continue;
-      for (const t of ts.slice(0, 6)) put('rel:' + name, x.id, [t, labelOf(homeOf(t, vid) || vid, t) || tailOf(t)]);
+      // a doc section ('1. Quick wins - S (117)') or a sentence makes a poor group name: relate by short names only
+      for (const t of ts.slice(0, 6)) { const l = labelOf(homeOf(t, vid) || vid, t) || tailOf(t); if (String(l).length <= 40 && !/^\d+(\.\d+)*[.\s]/.test(l)) put('rel:' + name, x.id, [t, l]); }
     }
     for (const row of r.f || []) {
       if (!Array.isArray(row) || row.length < 2) continue;
       const lab = String(row[0]), val = String(row[1]);
-      if (/^(file|path|id|kind|size|lines)$/i.test(lab) || !val || val.length > 40 || /^[-\d.,%\s]+$/.test(val)) continue;
+      if (/^(file|path|id|kind|size|lines)$/i.test(lab) || !val || val.length > 40 || /^[-\d.,%\s]+$/.test(val) || /^\d/.test(val)) continue;  // counts and dates make no group
       put('fact:' + lab, x.id, [val, val]);  // the card's Inside says 'by <fact>'
     }
     if (r.who && r.who.length) put('who', x.id, [r.who[0], labelOf(homeOf(r.who[0], vid) || vid, r.who[0])]);
@@ -2030,7 +2031,8 @@ function datedOf(k) { if (k.kind !== 'node') return null; const r = rec(k.vid, k
 function wantsTimeline(p, out) {
   if (p.form !== 'pack' || out.index) return false;
   const r = p.kind === 'node' ? rec(p.vid, p.id) : null; if (r && r.form) return false;
-  const dated = out.filter(datedOf); if (dated.length < 4 || dated.length > MAXK) return false;
+  // most of its things must carry a date, or the axis says little and the undated pile up beside it
+  const dated = out.filter(datedOf); if (dated.length < 4 || dated.length > MAXK || dated.length < out.length * 0.75) return false;
   if (out.some(k => k.kind === 'bucket')) return false;
   const ds = dated.map(datedOf).sort(); return ds[0].slice(0, 10) !== ds[ds.length - 1].slice(0, 10);
 }

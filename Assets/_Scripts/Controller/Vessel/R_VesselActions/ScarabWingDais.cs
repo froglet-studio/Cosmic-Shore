@@ -191,8 +191,9 @@ namespace CosmicShore.Gameplay
         /// <param name="axis">The dais normal — the switch's placement axis (the vessel's course).</param>
         /// <param name="basisU">Unit vector in the dais plane; the pair-0 axis direction.</param>
         /// <param name="basisV">The in-plane vector completing a right-handed frame (<c>basisU × basisV == axis</c>).</param>
-        /// <param name="ringRadius">The switch ring's radius. Everything scales off it, so the Mass
-        /// element grows the whole rosette with the ring and nothing needs a second dial.</param>
+        /// <param name="ringRadius">The dais radius: the switch's authored ring radius x MASS's switchScale
+        /// (<c>ScarabSwitch.DaisRadius</c>). Everything scales off it, so the Mass element grows the whole
+        /// rosette and nothing needs a second dial. The ring's own mouth stays flat (2026-12-11).</param>
         public static void Generate(in ScarabWingDaisSettings settings, Vector3 center, Vector3 axis,
                                     Vector3 basisU, Vector3 basisV, float ringRadius,
                                     List<Element> into)
@@ -498,8 +499,9 @@ namespace CosmicShore.Gameplay
 
     /// <summary>
     /// Authored shape of the <see cref="ScarabWingDais"/>. Every distance is a MULTIPLE OF THE
-    /// SWITCH RING RADIUS, so the Mass element grows the rosette with the ring it surrounds and
-    /// there is exactly one size dial (SCARAB.md §7's one-parameter-per-element contract).
+    /// SWITCH RING RADIUS x MASS's switchScale (the dais radius), so the Mass element grows the rosette
+    /// and there is exactly one size dial (SCARAB.md §7's one-parameter-per-element contract). Since
+    /// 2026-12-11 the ring's mouth itself stays at the authored radius (canon finding:scarab-swapped).
     ///
     /// <para>Every dial below is coupled to the others — move <see cref="SunRadius"/> and the spar
     /// length follows it, widen <see cref="HingeWidthScale"/> and the wrap follows that — so a
