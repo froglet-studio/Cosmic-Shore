@@ -235,6 +235,9 @@ table.mx td:first-child{font-weight:700;white-space:nowrap}
 @media (max-width:640px){#legend{max-width:62%;padding:6px 8px;font-size:11px}#legend .blurb{-webkit-line-clamp:1}#legend:not(.kopen) .kinds{display:none}}
 #legend summary{cursor:pointer;pointer-events:auto;font-size:11px;color:var(--soft);margin-top:4px}
 #legend .k i{width:9px;height:9px;border-radius:50%;display:inline-block}
+#legend .cats{display:flex;flex-wrap:wrap;gap:3px 4px;margin:5px 0 3px;pointer-events:auto}
+#legend .cat{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;padding:2px 8px;font:inherit;font-size:11px;cursor:pointer}
+#legend .cat:hover,#legend .cat.on{border-color:var(--sel)}#legend .cat.off{opacity:.45}
 #status{position:absolute;right:10px;top:10px;font-size:12px;color:var(--soft);background:color-mix(in srgb,var(--deep) 80%,transparent);padding:3px 8px;border-radius:6px;pointer-events:none}
 #hint{position:absolute;right:10px;bottom:44px;font-size:12px;color:var(--off);pointer-events:none;text-align:right}
 aside{border-left:1px solid var(--line);background:var(--deep);overflow:auto;padding:14px 16px 40px;min-height:0}
@@ -327,7 +330,7 @@ ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2p
 #loopbar .ticks span{position:absolute;transform:translateX(-50%);font-size:9px;font-weight:500;color:var(--soft);white-space:nowrap}
 #loopbar .kv{flex:none;display:flex;align-items:center;gap:3px;color:var(--soft);text-transform:uppercase;font-size:10px;letter-spacing:.06em}
 #loopbar .kv select{background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font:600 12px "Chakra Petch",sans-serif;text-transform:none;letter-spacing:0}
-#stage.loops:not(.keyon) #legend{display:none}
+#stage.loops:not(.keyon):not(.lenson) #legend{display:none}
 #jwalk{position:absolute;left:10px;bottom:100px;z-index:3;max-width:min(560px,calc(100% - 20px));background:color-mix(in srgb,var(--deep) 94%,transparent);border:1px solid var(--line);border-left:4px solid var(--c-ruby);border-radius:8px;padding:8px 10px;font:500 13px/1.35 "Chakra Petch",sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.18)}
 #jwalk .jh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}#jwalk .jh b{font-weight:700}#jwalk .jh .soft{color:var(--soft);font-size:12px}
 #jwalk .jl{margin:4px 0 6px;font-weight:600}#jwalk .jn{color:var(--soft);margin:0 0 6px}#jwalk .jn.hole{color:var(--bad)}
@@ -610,6 +613,59 @@ function ramp(t) { t = Math.max(0, Math.min(1, t)); const x = t * (RAMP.length -
 function mix(a, b, f) { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16); const c = s => Math.round(((pa >> s) & 255) * (1 - f) + ((pb >> s) & 255) * f); return '#' + ((1 << 24) | (c(16) << 16) | (c(8) << 8) | c(0)).toString(16).slice(1); }
 function scaleT(v, d, L) { if (d.hi === d.lo) return 1; const sc = L.scale || 'linear'; const f = x => sc === 'log' ? Math.log1p(Math.max(0, x - d.lo)) : sc === 'sqrt' ? Math.sqrt(Math.max(0, x - d.lo)) : x - d.lo; return f(v) / f(d.hi); }
 function fmtVal(v, L) { if (v == null) return '—'; if (L.kind === 'date') return new Date(v).toISOString().slice(0, 10); const a = Math.abs(v); return (a >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : a >= 1e4 ? (v / 1e3).toFixed(0) + 'k' : a >= 100 ? Math.round(v).toLocaleString() : +v.toFixed(2)) + (L.unit ? ' ' + L.unit : ''); }
+// a category lens (kind: category) gives each id a name, not a number: a node wears its category's family of the worn
+// set; a container with no value of its own rolls up to the share of each category among what it holds (the largest
+// fills it, a ring on its rim shows the shares). Click a category in the key to light those nodes and dim the rest.
+let CATF = {};
+function isCat(L) { return !!L && L.kind === 'category'; }
+function catLabel(L, c) { const d = (L.categories || []).find(x => x.name === c); return d && d.label || String(c).replace(/^P:/, ''); }
+function catRank(L, c) { const i = (L.categories || []).findIndex(x => x.name === c); return i < 0 ? 999 : i; }
+function catOf(vid, id) {
+  const L = lensData(); if (!isCat(L) || !id) return null;
+  const cache = A.roll[S.lens] || (A.roll[S.lens] = {}), key = 'c|' + vid + '|' + id;
+  if (key in cache) return cache[key];
+  const r = rec(vid, id), raw = rawVal(L, id, r); let out = null;
+  if (raw != null && raw !== '') { const c = String(raw); out = {own: c, n: {[c]: 1}, total: 1, top: c}; }
+  else if (L.rollup !== 'none' && r && r.c && A.views[vid] && A.views[vid].recs) {
+    cache[key] = null; // cycle guard
+    const n = {}; let total = 0;
+    for (const c of r.c) { const x = catOf(vid, c); if (!x) continue; for (const k in x.n) { n[k] = (n[k] || 0) + x.n[k]; total += x.n[k]; } }
+    if (total) out = {own: null, n, total, top: catOrder(L, n)[0]};
+  }
+  return (cache[key] = out);
+}
+function catOrder(L, n) { return Object.keys(n).sort((a, b) => catRank(L, a) - catRank(L, b) || n[b] - n[a] || (a < b ? -1 : 1)); }
+// how many nodes of the view on screen hold each category (their own value, not a roll-up)
+function catCounts(L) {
+  const key = 'cc|' + S.lens + '|' + S.view; if (A.dom[key]) return A.dom[key];
+  const V = A.views[S.view], n = {};
+  if (V && V.recs) for (const id in V.recs) { const v = rawVal(L, id, V.recs[id]); if (v != null && v !== '') n[v] = (n[v] || 0) + 1; }
+  if (!Object.keys(n).length) for (const id in L.values) { const v = L.values[id]; if (v != null && v !== '') n[v] = (n[v] || 0) + 1; }
+  return (A.dom[key] = n);
+}
+// a category's family: the lens names one (categories[].family), a person keeps their own, the rest take free families
+function catFamily(L, c) {
+  let m = CATF[S.lens];
+  if (!m) {
+    m = CATF[S.lens] = {}; for (const d of L.categories || []) if (d.family) m[d.name] = d.family;
+    const n = {}; for (const v of Object.values(L.values)) if (v != null && v !== '') n[v] = (n[v] || 0) + 1;
+    // the core four keep their own families; everyone and everything else takes a free one, most held first, and once
+    // the set runs out the long tail shares grey (the key names each one)
+    for (const c in n) if (CORE_PEOPLE.includes(c)) m[c] = personFamily(c);
+    const used = new Set(Object.values(m)), free = FAMS.filter(f => f !== 'grey' && !used.has(f));
+    for (const c of catOrder(L, n)) if (!m[c]) m[c] = free.shift() || 'grey';
+  }
+  return m[c] || 'grey';
+}
+function catColor(L, c) { return CSS['c-' + catFamily(L, c)] || CSS.soft; }
+// the shares of a rolled-up container, as a ring of arcs just inside its rim (largest first, from twelve o'clock)
+function catRing(p, X, Y, R, dim) {
+  const L = lensData(); if (!isCat(L) || p.kind !== 'node' || R < 9) return;
+  const x = catOf(p.vid, p.id); if (!x || x.own != null) return;
+  const lw = Math.max(2, Math.min(7, R * 0.05)), rr = R - lw / 2; let a = -Math.PI / 2;
+  g.lineWidth = lw; g.globalAlpha = dim ? 0.3 : 0.95;
+  for (const c of catOrder(L, x.n)) { const da = 2 * Math.PI * x.n[c] / x.total; g.beginPath(); g.arc(X, Y, rr, a, a + da); g.strokeStyle = catColor(L, c); g.stroke(); a += da; }
+}
 
 // ------------------------------------------------------------------------------------------------ circle packing (front chain, after d3-hierarchy's packSiblings)
 function placeC(b, a, c) {
@@ -984,11 +1040,12 @@ function paintTables() {
   RISK_RED = CSS.bad || CSS.danger;
   Object.assign(EL_COLOR_MAP, {Time: CSS['c-blue'], Charge: CSS['c-gold'], Mass: CSS['c-fire'], Space: CSS['c-violet'], Omni: CSS['c-grey']});
   for (const k in EDGE) if (EDGE[k].f) EDGE[k].c = CSS['c-' + EDGE[k].f];
-  KC = {}; PC = {};
+  KC = {}; PC = {}; CATF = {};
 }
 function resize() { const r = $('#stage').getBoundingClientRect(); S.dpr = Math.min(2, devicePixelRatio || 1); S.W = r.width; S.H = r.height; cv.width = r.width * S.dpr; cv.height = r.height * S.dpr; dirty = true; }
 function dimmed(p) {
   if (p.kind !== 'node') return false;
+  if (S.catPick != null && isCat(lensData())) { const x = catOf(p.vid, p.id); if (!x || !x.n[S.catPick]) return true; }
   if (p.vid === 'loops') {
     const l = loopOf(p);
     if (S.drv && l && l.dv && l.tier != null && l.tier > 1 && !l.dv.includes(S.drv)) return true;
@@ -1410,6 +1467,7 @@ function fillOf(p) {
   const L = lensData();
   // a measure colours each circle against its neighbours in the same ring, so every ring you dive into has its own
   // brightest; the ring you stand in shows its children, never a flood of its own total
+  if (isCat(L)) { const x = catOf(p.vid, p.id); return x && p.par ? catColor(L, x.top) : null; }
   if (L) { const v = lensVal(p.vid, p.id); if (v == null) return null; if (!p.par) return null; const d = sibDomain(p, L); return d ? ramp(scaleT(v, d, L)) : null; }
   const r = rec(p.vid, p.id);
   if (S.lens && S.lens[0] === '@') return r ? paintFill(p, r) : null;
@@ -2758,6 +2816,7 @@ function drawPlace(p, X, Y, R, depth) {
     const st = r && statusColor(p.vid, r.st);
     if (st && R > 5 && p.kind === 'node') { g.globalAlpha = dim ? 0.3 : 0.85; g.lineWidth = Math.max(1, Math.min(2.5, R / 40)); shapePath(sh, X, Y, Rs + Math.max(2, Math.min(6, R * 0.05))); g.strokeStyle = st; g.stroke(); }
     if (p.kind === 'node') { g.globalAlpha = dim ? 0.3 : 0.9; g.strokeStyle = tone || CSS.line; shapeMark(sh, X, Y, Rs); }
+    catRing(p, X, Y, Rs, dim);
     if (badge) { const bx = X - R * 0.7071, by = Y - R * 0.7071, br = Math.max(5, Math.min(13, R * 0.08)); shapePath(badge, bx, by, br); g.globalAlpha = dim ? 0.3 : 1; g.fillStyle = CSS.bg; g.fill(); g.fillStyle = tone || CSS.surf; g.globalAlpha = dim ? 0.2 : 0.5; g.fill(); g.globalAlpha = dim ? 0.3 : 0.95; g.lineWidth = 1; g.strokeStyle = tone || CSS.line; g.stroke(); shapeMark(badge, bx, by, br); }
     const rk = r && r.r && r.r.risks; if (rk && rk.length && R > 6) rimRisks(X, Y, Rs, rk.length);
     const qk = r && r.r && r.r.questions; if (qk && qk.length && R > 6) rimQuestions(X, Y, Rs, qk.length);
@@ -2926,7 +2985,8 @@ function renderPanel() {
   if (r.run) h += `<h2>Run</h2><p><button class="chip go" data-run="${esc(r.run)}" data-title="${esc(r.n)}" style="background:var(--cta);color:var(--on-cta);border-color:var(--cta);font-weight:700">Run it here ▶</button> <button class="chip go" data-full="${esc(r.run)}">Open as a full page ↗</button></p><p class="muted">Runs beside the atlas. A lab that keeps a shared decision log saves it only as a full page or at its own link; in here it keeps the log in this browser.</p>`;
   const L = lensData();
   const m = Object.assign({}, r.m || {});
-  if (L) { const v = lensVal(p.vid, p.id); h += `<h2>${esc(L.name)}</h2><div class="stats"><div><b>${esc(fmtVal(v, L))}</b><span>${rawVal(L, p.id, r) == null && v != null ? 'rolled up' : 'this node'}</span></div></div>`;
+  if (isCat(L)) h += catCardHTML(p, L);
+  else if (L) { const v = lensVal(p.vid, p.id); h += `<h2>${esc(L.name)}</h2><div class="stats"><div><b>${esc(fmtVal(v, L))}</b><span>${rawVal(L, p.id, r) == null && v != null ? 'rolled up' : 'this node'}</span></div></div>`;
     const by = L.by && (L.by[p.id] || (r.x || []).map(x => L.by[x]).find(Boolean));
     if (by) { const tot = Object.values(by).reduce((a, b) => a + b, 0) || 1; const ent = Object.entries(by).sort((a, b) => b[1] - a[1]);
       h += `<div class="split">${ent.map(([k, x], i) => `<i style="width:${(100 * x / tot).toFixed(1)}%;background:${PAL[i % PAL.length]}" title="${esc(k)}"></i>`).join('')}</div><div>${ent.slice(0, 8).map(([k, x], i) => `<span class="chip st"><i class="dot" style="background:${PAL[i % PAL.length]}"></i>${esc(k.replace(/^P:/, ''))} ${esc(fmtVal(x, L))}</span>`).join('')}</div>`; } }
@@ -3238,8 +3298,29 @@ function shapeSVG(sh, c, ly = 'now') {
   const mark = sh === 'question' ? '<text x="7" y="10" font-size="8" text-anchor="middle" fill="currentColor">?</text>' : sh === 'test' ? '<path d="M4 7L6 9L10 4.5" fill="none" stroke="currentColor" stroke-width="1.2"/>' : '';
   return `<svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px"><path d="${P}" fill="${fill}" fill-opacity="${fo}" stroke="${c}" stroke-width="${ly === 'plan' ? 1.8 : 1.1}"${dash}/>${mark}</svg>`;
 }
+// the card's line for a category lens: "Measurement: No plan", or for a container the share of each category inside
+function catCardHTML(p, L) {
+  const x = catOf(p.vid, p.id), d = x && x.own != null && (L.categories || []).find(c => c.name === x.own);
+  if (!x) return `<table class="facts"><tr><td>${esc(L.name)}</td><td class="muted">no value</td></tr></table>`;
+  if (x.own != null) return `<table class="facts"><tr><td>${esc(L.name)}</td><td><i class="sw" style="background:${catColor(L, x.own)}"></i>${esc(catLabel(L, x.own))}${d && d.d ? ` <span class="muted">· ${esc(d.d)}</span>` : ''}</td></tr></table>`;
+  const ord = catOrder(L, x.n);
+  return `<table class="facts"><tr><td>${esc(L.name)}</td><td>${esc(catLabel(L, x.top))} <span class="muted">· most of the ${x.total} inside</span></td></tr></table>` +
+    `<div class="split">${ord.map(c => `<i style="width:${(100 * x.n[c] / x.total).toFixed(1)}%;background:${catColor(L, c)}" title="${esc(catLabel(L, c))}: ${x.n[c]}"></i>`).join('')}</div>` +
+    `<div>${ord.slice(0, 10).map(c => `<span class="chip st"><i class="dot" style="background:${catColor(L, c)}"></i>${esc(catLabel(L, c))} ${x.n[c]}</span>`).join('')}</div>`;
+}
+// the key for a category lens: each category with its colour and how many nodes of this view hold it; a click lights
+// that category's nodes (and the containers holding them) and dims the rest; a second click clears it
+function catLegend(el, L) {
+  const n = catCounts(L), ord = catOrder(L, n), top = ord.length > 12 ? ord.slice(0, 12) : ord, more = ord.length - top.length;
+  if (S.catPick != null && !n[S.catPick]) S.catPick = null;
+  el.innerHTML = `<b>${esc(L.name)}</b><div class="cats">${top.map(c => `<button type="button" class="cat${S.catPick === c ? ' on' : ''}${S.catPick != null && S.catPick !== c ? ' off' : ''}" data-cat="${esc(c)}" title="${esc(((L.categories || []).find(d => d.name === c) || {}).d || 'Light these and dim the rest')}"><i class="sw" style="background:${catColor(L, c)}"></i>${esc(catLabel(L, c))} <span class="muted">${n[c]}</span></button>`).join('')}${more ? `<span class="muted">+${more} more</span>` : ''}</div>` +
+    `<div class="muted" style="font-size:11px">${S.catPick != null ? 'showing ' + esc(catLabel(L, S.catPick)) + ' · click it again for all · ' : 'click a category to light it · '}<i class="sw" style="background:var(--ramp-none)"></i> no value${L.rollup !== 'none' ? ' · a container wears its largest share, its rim ring shows them all' : ''}</div>`;
+  el.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { S.catPick = S.catPick === b.dataset.cat ? null : b.dataset.cat; catLegend(el, L); dirty = true; });
+}
 function legend() {
   const el = $('#legend'), L = lensData();
+  $('#stage').classList.toggle('lenson', !!L);  // a lens's key shows even where the view's own key is folded away (Loops)
+  if (isCat(L)) { catLegend(el, L); return; }
   if (L) { const d = legendDomain(L); el.innerHTML = `<b>${esc(L.name)}</b><div class="bar" style="background:linear-gradient(90deg,${RAMP.join(',')})"></div><div class="row"><span>${esc(fmtVal(d.lo, L))}</span><span>${esc(fmtVal(d.hi, L))}</span></div><div class="muted" style="font-size:11px">each ring against its neighbours: the brightest holds the most there · <i class="sw" style="background:var(--ramp-none)"></i> no value${L.rollup && L.rollup !== 'none' ? ' · parents ' + esc(L.rollup) + ' their children' : ''}</div>`; return; }
   if (S.lens && S.lens[0] === '@') { el.innerHTML = paintLegend(); return; }
   const V = A.views[S.view]; const kinds = (V && V.man && V.man.kinds) || {}, rels = (V && V.man && V.man.rels) || {};
@@ -4021,7 +4102,7 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowDown' || e.key === 'Enter') { const ks = kidsOf(p); if (ks && ks.length) flyTo(ks[0]); e.preventDefault(); }
   else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && p.par) { const ks = kidsOf(p.par); const i = ks.indexOf(p); const n = ks[(i + (e.key === 'ArrowRight' ? 1 : ks.length - 1)) % ks.length]; if (n) flyTo(n); e.preventDefault(); }
 });
-$('#lens').onchange = e => { S.lens = e.target.value; A.roll = {}; A.dom = {}; loadLens(S.lens).then(() => { legend(); renderPanel(); if (S.sizeBy) relayout(); }); legend(); dirty = true; try { localStorage.setItem('fa.lens', S.lens); } catch (x) {} };
+$('#lens').onchange = e => { S.lens = e.target.value; S.catPick = null; A.roll = {}; A.dom = {}; loadLens(S.lens).then(() => { legend(); renderPanel(); if (S.sizeBy) relayout(); }); legend(); dirty = true; try { localStorage.setItem('fa.lens', S.lens); } catch (x) {} };
 $('#sizeby').onchange = e => { S.sizeBy = e.target.checked; relayout(); };
 $('#layer').onchange = e => { S.layer = e.target.value; dirty = true; };
 // the time scrubber: 2022-01-01 .. today; the right end is "now" (nothing fades)

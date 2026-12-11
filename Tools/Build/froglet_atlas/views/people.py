@@ -243,9 +243,9 @@ def build(ctx):
     v.lens_add("bus-factor", "Bus factor", lz.get("busfactor", {}), unit="people", rollup="none", scale="linear",
                src="history_atlas.py: fewest people holding half the path's effort")
     v.lens_add("top-contributor", "Top contributor", {k: "P:" + x for k, x in lz.get("top", {}).items()},
-               kind="category", rollup="none", src="history_atlas.py: the person with the most effort on the path")
+               kind="category", rollup="share", src="history_atlas.py: the person with the most effort on the path")
     v.lens_add("last-touched-by", "Last touched by", {k: "P:" + x for k, x in lz.get("lastwho", {}).items() if x},
-               kind="category", rollup="none", src="history_atlas.py: the person behind the newest commit")
+               kind="category", rollup="share", src="history_atlas.py: the person behind the newest commit")
     # a reviewer or author with no commits (a bot, a guest) has no record: the PR card's facts still name them
     for rec in v.records.values():
         for name in ("by", "reviewedBy"):
