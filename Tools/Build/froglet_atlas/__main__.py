@@ -5,6 +5,7 @@
   python3 Tools/Build/froglet_atlas list             # views, sizes, lenses
   python3 Tools/Build/froglet_atlas self-test        # the checks refuse what they must
   python3 Tools/Build/froglet_atlas terms [--write] [--strict]   # the glossary (Docs/LoopAtlas/glossary.yaml)
+  python3 Tools/Build/froglet_atlas schemes [--write]  # colour schemes: the game's colour sets on every page
 
 Contract: Docs/LoopAtlas/VIEWS.md. Words: Docs/LoopAtlas/GLOSSARY.md. How to add a view, lens, workbench or tool:
 Docs/LoopAtlas/CONTRIBUTING.md.
@@ -871,9 +872,9 @@ def self_test() -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="froglet_atlas", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "list", "self-test", "terms", "visuals"])
+    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "list", "schemes", "self-test", "terms", "visuals"])
     ap.add_argument("who", nargs="?", help="access: one person, by name or id")
-    ap.add_argument("--write", action="store_true", help="terms: rewrite GLOSSARY.md from glossary.yaml")
+    ap.add_argument("--write", action="store_true", help="terms: rewrite GLOSSARY.md from glossary.yaml; schemes: regenerate page/schemes.html and sync every page")
     ap.add_argument("--strict", action="store_true", help="terms: fail on any phrase to avoid; canon: fail on a departure no finding carries")
     ap.add_argument("--only", help="comma-separated view generators to run")
     ap.add_argument("--html", help="also write the page and its data into this folder")
@@ -894,6 +895,9 @@ def main(argv=None) -> int:
     if a.cmd == "terms":
         from froglet_atlas import glossary
         return glossary.run(write=a.write, strict=a.strict)
+    if a.cmd == "schemes":
+        from froglet_atlas import schemes
+        return schemes.main(write=a.write)
     only = set(a.only.split(",")) if a.only else None
     t0 = time.time()
     views = run(only, a.keep_going)
@@ -922,6 +926,11 @@ def main(argv=None) -> int:
         for p in shelf_problems(views, sh):
             if "DEFAULT_SHELVES" not in p and not only:
                 print("  WARN " + p)
+    except (ValueError, OSError) as e:
+        errs.append(str(e))
+    try:
+        from froglet_atlas import schemes  # noqa: PLC0415
+        errs += schemes.check()
     except (ValueError, OSError) as e:
         errs.append(str(e))
     xref, unresolved = link_views(views)
