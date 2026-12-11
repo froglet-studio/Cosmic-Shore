@@ -69,7 +69,7 @@ Update Docs/FleetCodex/abilities.json for the Urchin (Time, Charge, Mass, Space,
 
 ## 6. Retune the AI genes that ride it (/vessel-ai)
 
-These combos lean on the changed elements and their AI genes may no longer fit: The rail thief (Mass gene); Rail to the gate (Time gene); Spike burst (Charge gene); Rail into their land (Space gene).
+These combos lean on the changed elements and their AI genes may no longer fit: The rail thief (Mass gene); Rail to the gate (Time gene); Spike burst (Charge gene); Rail into their land (Space gene); Mend and run (Mass gene); Roll the arc (Time gene); Snipe from the rail (Space gene); Burst then volley (Charge gene).
 Load /vessel-ai. If the Urchin has an AI, make it fly the new ability; then correct each gene's cue, dials and
 done line in Docs/LoopAtlas/model/fleet/Urchin.yaml on the Proposed layer (genes go to the AI owner to plan,
 never graduate them yourself).

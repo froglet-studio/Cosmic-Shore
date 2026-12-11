@@ -136,6 +136,11 @@ add(f"{EFFECTS}/Vessel Projectile Effects/UrchinEnergyByVesselHitEffect.asset",
 add(f"{EFFECTS}/Vessel Crystal Effects/UrchinEnergyVolleyByCrystalEffect.asset",
     "UrchinEnergyVolleyByCrystalEffect", "UrchinEnergyVolleyByCrystalEffectSO", "")
 
+# --- Turncoat (Space level 5): a spike that touches an omni crystal holds it for the team.
+add(f"{EFFECTS}/Projectile Crystal Effects/UrchinTurncoatByProjectileCrystalEffect.asset",
+    "UrchinTurncoatByProjectileCrystalEffect", "UrchinTurncoatByProjectileCrystalEffectSO",
+    "  seconds: 10\n")
+
 # --- the spike's own impact container ----------------------------------------
 # projectileEndEffects is NOT optional: MoveProjectileAsync deliberately does not call
 # ReturnToFactory, so a spike that expires without hitting anything would leak its pool
@@ -159,7 +164,9 @@ add(f"{EFFECTS}/Effect Containers/Projectile Containers/UrchinSpikeProjectileImp
     f"  - {nref('ProjectileChainFirePrismEffect')}\n"
     "  projectileMineEffects: []\n"
     "  projectileEndEffects:\n"
-    f"  - {aref('DetonateSparrowProjectileEndEffect')}\n")
+    f"  - {aref('DetonateSparrowProjectileEndEffect')}\n"
+    "  projectileCrystalEffects:\n"
+    f"  - {nref('UrchinTurncoatByProjectileCrystalEffect')}\n")
 
 # --- the vessel's own impact container ---------------------------------------
 # VesselDamagePrismEffect is safe to list here ONLY because VesselDamagePrismEffectSO

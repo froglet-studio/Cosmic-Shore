@@ -752,32 +752,32 @@
  },
  "Urchin": {
   "Charge": {
-   "ability": "Chain Spikes",
-   "does": "Tap for an aimed shotgun of spikes, or hold and release for a burst in every direction. Each spike steals the prism it hits and sprays new spikes from it, chaining through enemy territory.",
-   "trigger": "Tap, or hold and release",
-   "scales": "More Charge makes each spike fly further and the chain run deeper.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/URCHIN_CHAIN_SPIKES.md"
+   "ability": "Burst",
+   "does": "Hold Y and release for a burst of spikes in every direction; a quick tap throws the smallest one. Each spike steals the prism it hits and sprays new spikes from it, one fewer each generation, chaining through enemy territory.",
+   "trigger": "Y: tap, or hold and release",
+   "scales": "More Charge throws more spikes in the burst and every chain, and runs the chain deeper.",
+   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/URCHIN_REWORK.md"
   },
   "Mass": {
-   "ability": "Trail Rider",
-   "does": "Fly into a trail to latch on and ride it. Your own trail grows as you pass, an enemy's is stolen, and riding refills ammo. Ride off the end to launch at grind speed.",
-   "trigger": "Passive - fly into a trail",
+   "ability": "Make Trail",
+   "does": "Press B to lay a straight stretch of your own single-track trail ahead of you, a rail to ride where the map has none. Your own prisms grow wider and taller as you ride them; an enemy's are stolen. Twenty-second cooldown.",
+   "trigger": "B",
    "scales": "More Mass makes your own prisms grow more each time you ride over them.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/URCHIN_TRAIL_RIDER.md"
+   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/URCHIN_REWORK.md"
   },
   "Space": {
-   "ability": "Track Projector",
-   "does": "Lays a straight stretch of your own trail out ahead of you - a rail to ride where the map has none. Anyone can steal it from you. Twenty-second cooldown.",
-   "trigger": "Tap",
-   "scales": "More Space makes the projected track longer.",
-   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/URCHIN_TRACK_PROJECTOR.md"
+   "ability": "Snipe",
+   "does": "Only while riding a trail. Your scope lights the prism the shot will hit. Tap X for one long-range spike; hold and release to charge it so it sprays a chain of spikes where it lands.",
+   "trigger": "X while riding: tap, or hold and release",
+   "scales": "More Space makes every spike fly further: Snipe, Burst and their chains.",
+   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/URCHIN_REWORK.md"
   },
   "Time": {
-   "ability": "Slip",
-   "does": "Let go of the trail you are riding and phase out for a moment, so you can fly clear of the mass you were in without latching back on.",
-   "trigger": "Tap while riding",
-   "scales": "More Time makes the phase-out last longer.",
-   "source": "Assets/Resources/ElementalAbilityMaps/Urchin.asset"
+   "ability": "Roll",
+   "does": "Fly into a trail to latch on and ride it; the stick rolls you round the rail and points you along it. Ride off the end to launch at grind speed. Press A on a rail to let go and phase out, so you fly clear without latching back on.",
+   "trigger": "A while riding; fly into a trail to latch",
+   "scales": "More Time makes the phase-out last longer and the ride faster.",
+   "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/URCHIN_REWORK.md"
   }
  },
  "Wrasse": {

@@ -100,7 +100,7 @@ hold and release to charge it, so it sprays a chain of spikes on impact (count f
 - Long spike: **120 u/s for 3 s (360 u)** at L0, twice a Burst spike's 60 u/s so it reads as a shot, not a net.
   Tap cooldown **0.5 s**; charge window 0.35 to 2.5 s (Burst's).
 - **The scope lights the prisms it will hit**: a ray along the aim every 0.1 s through `PrismSpatialIndex`, the first
-  prism in range drawn lime. No physics, never per-frame.
+  prism in range drawn lit (its own colour lifted, `Prism.SetColorLift`). No physics, never per-frame.
 - **Space = how far each chain spike travels**: the existing range multiplier (1 to 2.5) moves from Charge to Space and
   applies to Burst's chain, Snipe and the Omni volley.
 - **Level 5:** an omni crystal hit by a spike turns into **your team's crystal for 10 s** (long enough to fly to it from
@@ -131,3 +131,26 @@ pickup does.
 - Players read the names in: the ability map, HUD lockups, control hints, the touch profile row, the Fleet Codex.
 - Games that seat the Urchin: Regatta, BroodRush, Skein (its Time game). The Urchin AI rides rails on the old
   dual-stick throttle and must be re-flown (order 6), with its four combo genes re-cued on the Proposed layer.
+
+## 7. As built (2026-12-11, PR 2735)
+
+Every order above is built; none of it has been flown in the Unity editor yet (hand tests: the "Urchin rework" section
+of `Docs/UNITY_VERIFICATION_CHECKLIST.md`). Where the build chose something the design left open:
+
+- **Level-5 names** are Claude's, not Garrett's: Lime Sense (Charge), Mend (Mass), Turncoat (Space). Rename them in
+  `Assets/Resources/ElementalAbilityMaps/Urchin.asset`.
+- **Rail aim** (`GunVesselTransformer.RailAim`): the hull's up holds "away from the rail", left/right turns that round
+  the rail, up/down sweeps the nose from along-the-rail one way, through straight out to the side, to the other way.
+  The side the centre looks to is the last roll direction (chosen only with no trigger held). Forward is locked while a
+  trigger is held; releasing both works it out again from the nose, eased over `railRelatchBlend` 0.35 s, which also
+  eases the latch.
+- **Single track**: the hull's own lay is one prism wide (`Gap 0`) at the track's size and spacing (3 x 3 x 6, every
+  8 u). Approved as Garrett's rework design.
+- **Mend** restores the first run of destroyed prisms ahead within 300 u (`UrchinTrackActionSO.mendLookAhead`); the
+  ghosts are the destroyed prisms drawn see-through on the local pilot's screen only.
+- **Lime Sense** uses a second, lower-priority channel on the vignette (`PostProcessingManager.SetSenseVignette`):
+  silence still wins. Range is Snipe's while riding, a Burst spike's off the rail. Rival vessels come from the game's
+  player list; creatures from a sphere query, five times a second.
+- **Turncoat** needed a new impact row, `ProjectileCrystalEffectSO` (a round touching an omni crystal). Collection
+  stays a vessel's; a hold ends when the crystal is collected.
+- Reinforced Wake (Mass 5 shields) and Long Haul (Space 5) are retired; `FLEET_MAPS.md` has the new table.

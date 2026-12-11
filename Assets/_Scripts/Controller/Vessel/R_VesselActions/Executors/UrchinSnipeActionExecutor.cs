@@ -1,7 +1,10 @@
 using System.Collections.Generic;
 using CosmicShore.Core;
 using CosmicShore.Data;
+using CosmicShore.ScriptableObjects;
+using CosmicShore.Utility;
 using FMODUnity;
+using Reflex.Attributes;
 using UnityEngine;
 
 namespace CosmicShore.Gameplay
@@ -37,6 +40,19 @@ namespace CosmicShore.Gameplay
 
         [Tooltip("Spikes in the smallest volley (any energy above zero).")]
         [SerializeField, Range(2, 64)] int volleyMinSpikes = 6;
+
+        [Header("Lime Sense (Charge level 5)")]
+        [Tooltip("Edge colour while a rival vessel or a creature is in reach. Authored from the " +
+                 "colour set's lime and worn through ColorTrace, so a palette swap recolours it.")]
+        [SerializeField] Color limeSenseColor = new(0.59f, 0.92f, 0.16f, 1f);
+        [Tooltip("Vignette intensity at full sense.")]
+        [SerializeField, Range(0f, 1f)] float limeSenseIntensity = 0.35f;
+        [Tooltip("Vignette smoothness at full sense.")]
+        [SerializeField, Range(0.01f, 1f)] float limeSenseSmoothness = 0.6f;
+        [Tooltip("Seconds the edge takes to fade in or out.")]
+        [SerializeField] float limeSenseFadeSeconds = 0.25f;
+        [Tooltip("Seconds between reach checks (a sphere query and a walk of the roster).")]
+        [SerializeField] float limeSenseProbeSeconds = 0.2f;
 
         [Header("Audio")]
         [Tooltip("FMOD event for a shot. Leave empty for silence.")]
@@ -135,6 +151,7 @@ namespace CosmicShore.Gameplay
 
         void Update()
         {
+            TickLimeSense();
             if (_charging && !Riding) _charging = null;
             if (!_scopeConfig || !Riding) { ClearScope(); return; }
             // The scope is a look on the machine that shows it: only the local pilot draws it.
@@ -224,6 +241,83 @@ namespace CosmicShore.Gameplay
         {
             _charging = null;
             ClearScope();
+            if (_senseDriving) DriveSense(0f);
+        }
+
+        // ---------------- Lime Sense (Charge level 5) ----------------
+
+        [Inject] GameDataSO gameData;
+
+        static readonly Collider[] s_senseHits = new Collider[64];
+        static int s_senseMask = -1;
+        float _senseWeight;
+        bool _senseOn, _senseDriving;
+        float _nextSense;
+
+        /// <summary>
+        /// The local pilot's edge glows lime while a rival vessel or a creature is inside the reach
+        /// a shot would cover right now: Snipe's range on a rail, the spike's range off it. A look on
+        /// the machine that shows it; it changes nothing in the world.
+        /// </summary>
+        void TickLimeSense()
+        {
+            bool local = _status != null && _status.IsLocalUser && !_status.IsInitializedAsAI;
+            var abilities = local ? _status.ElementalAbilityHandler : null;
+            if (abilities == null || !abilities.IsUpgradeActive(Element.Charge) || !_scopeConfig)
+            {
+                if (_senseDriving) DriveSense(0f);
+                return;
+            }
+
+            if (Time.time >= _nextSense)
+            {
+                _nextSense = Time.time + Mathf.Max(0.02f, limeSenseProbeSeconds);
+                _senseOn = SenseInReach(SenseRange());
+            }
+            float w = Mathf.MoveTowards(_senseWeight, _senseOn ? 1f : 0f,
+                Time.deltaTime / Mathf.Max(0.01f, limeSenseFadeSeconds));
+            if (w != _senseWeight || (w > 0f && !_senseDriving)) DriveSense(w);
+        }
+
+        float SenseRange()
+        {
+            if (Riding) return _scopeConfig.ResolveRange(_status);
+            var spike = _scopeConfig.SpikeCurves;
+            return spike ? spike.ProjectileSpeed * spike.ResolveRangeScale(_status) * spike.ProjectileTime : 0f;
+        }
+
+        bool SenseInReach(float range)
+        {
+            if (!(range > 0f) || !_status.Transform) return false;
+            Vector3 at = _status.Transform.position;
+            float r2 = range * range;
+
+            if (gameData != null)
+                foreach (var player in gameData.Players)
+                {
+                    if (player.Domain == _status.Domain || player.Vessel == null) continue;
+                    var t = player.Vessel.Transform;
+                    if (t && (t.position - at).sqrMagnitude <= r2) return true;
+                }
+
+            if (s_senseMask == -1) s_senseMask = ~LayerMask.GetMask("TrailBlocks", "Mound", "Crystals", "UI");
+            int n = Physics.OverlapSphereNonAlloc(at, range, s_senseHits, s_senseMask, QueryTriggerInteraction.Collide);
+            for (int i = 0; i < n; i++)
+            {
+                var fauna = s_senseHits[i] ? s_senseHits[i].GetComponentInParent<Fauna>() : null;
+                if (fauna && fauna.IsAlivePrey) return true;
+            }
+            return false;
+        }
+
+        void DriveSense(float weight)
+        {
+            _senseWeight = weight;
+            _senseDriving = weight > 0f;
+            var post = PostProcessingManager.Instance;
+            if (!post) return;
+            post.SetSenseVignette(weight, ColorTrace.Retrace(ColorTrace.Ui, limeSenseColor),
+                limeSenseIntensity, limeSenseSmoothness);
         }
 
         void OnDestroy()

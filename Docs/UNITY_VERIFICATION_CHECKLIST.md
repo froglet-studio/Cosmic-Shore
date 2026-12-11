@@ -30802,10 +30802,12 @@ ring: hop through it; let go again within 0.5 s of coming out to chain, x1.25 th
 - [ ] Three AI wasps at I1 and I4: every one hops the runs and flies the U-turns, none stings an I4 creature, the race ends with a winner well under the old 230 game seconds.
 - [ ] Online, a client on the wasp: its hops count, and a chained hop let go just as it comes out is not lost.
 - [ ] Off a race (the Toybox, Gorge, Marionette): RT still stings creatures and plants as before.
-## 🔴 Urchin rework rw-urchin-1xe8jv: the one-thumb sphere (2026-12-11, branch claude/rework-urchin-1xe8jv, DESIGN ONLY, NOT BUILT)
+## 🔴 Urchin rework rw-urchin-1xe8jv: the one-thumb sphere (2026-12-11, branch claude/rework-urchin-1xe8jv, BUILT, NOT FLOWN)
 
 Garrett enacted it from the atlas Vessel workbench. Design: `Assets/_Scripts/Controller/Vessel/R_VesselActions/URCHIN_REWORK.md`.
-Nothing is built yet; these are the checks the build must pass once it is.
+Built on PR 2735; as built: section 7 of the design. Verified outside Unity only: CI pr-compile (the reference
+compile), `author_urchin_assets.py --check`. Not run: an in-editor compile, any play. Judge in play: `railRollRate` 120,
+`railRelatchBlend` 0.35, the single-track size (3 x 3 x 6 every 8 u), the Lime Sense edge (0.35 intensity).
 
 - [ ] Toybox > Urchin: A/B/X/Y are Roll, Make Trail, Snipe, Burst (the Brittle Star's order); RT drives forward, LT reverse, both or neither stops.
 - [ ] Off a trail the left stick steers with no roll; the right stick does nothing.
@@ -30814,6 +30816,11 @@ Nothing is built yet; these are the checks the build must pass once it is.
 - [ ] Snipe only works attached; the scope lights the prism it will hit; tap and charged shots both steal and chain.
 - [ ] Burst at L0 and L10 (12 and 36 spikes); child volleys shrink by one each generation; no frame hitch in a dense enemy trail.
 - [ ] Make Trail L5 on a gappy trail: the ghost prisms show and the gap fills. Charge L5 vignette shows with an enemy in Snipe range. Space L5 turns a hit omni crystal to your team for 10 s.
+- [ ] Ghosts: destroyed prisms ahead draw see-through only on your screen, never collide, and vanish once mended or passed.
+- [ ] Silence an Urchin at Charge 5 with a rival in range: the silence edge wins, and the lime edge returns after it.
+- [ ] Turncoat: does a spike reach an omni crystal at all (the round and the crystal must touch through physics)? A rival cannot collect it for 10 s; your team can; it goes back to lime after.
+- [ ] Ride your own trail at Mass 5: prisms get wider and taller, not longer; no prism comes up shielded any more.
+- [ ] On a rail with no trigger: roll left, centre the stick, and the nose looks out to the left; roll right, it looks right.
 - [ ] Fill energy with spike hits, then fly into an omni crystal: the long-range volley fires in every direction; with no energy the pickup does nothing extra.
 - [ ] Phone: the four cards plus Forward and Reverse buttons fly it.
 - [ ] Three AI Urchins finish Skein and Regatta I1 and I4.
