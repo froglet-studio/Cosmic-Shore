@@ -1,0 +1,345 @@
+{
+    "schemaVersion": 1,
+    "reportId": "ad9876d07e3b",
+    "timestamp": "2026-12-11T23:29:49.4526130Z",
+    "source": {
+        "origin": 0,
+        "platform": "WindowsEditor",
+        "deviceModel": "System Product Name (ASUS)",
+        "unityVersion": "6000.3.17f1"
+    },
+    "gitBranch": "bleeding-edge",
+    "gitCommitHash": "ce530747aa",
+    "trigger": "Netcode scene load (client) — Maelstrom",
+    "loadKind": "launch",
+    "completionReason": "Superseded by new load (Cell swap -> Skim Race)",
+    "interrupted": false,
+    "sceneFrom": "MinigameSwitchback",
+    "sceneTo": "Maelstrom",
+    "gameMode": "",
+    "intensity": 0,
+    "totalPlayers": 0,
+    "humanPlayers": 0,
+    "aiBackfill": 0,
+    "isMultiplayer": false,
+    "networkRole": "Client",
+    "connectedClients": 0,
+    "totalMs": 2156.77001953125,
+    "visualReadyMs": 1468.554443359375,
+    "waitMs": 95.2236328125,
+    "humanWaitMs": 0.0,
+    "workMs": 2061.54638671875,
+    "unattributedMs": 604.5974731445313,
+    "framesDuringLoad": 4,
+    "avgFpsDuringLoad": 1.8546252250671387,
+    "worstFrameMs": 1556.7098388671875,
+    "droppedSpans": 0,
+    "spans": [
+        {
+            "id": 0,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Client scene load (Maelstrom)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "startMs": 0.33820000290870669,
+            "endMs": 1427.6212158203125,
+            "durationMs": 1427.282958984375,
+            "exclusiveMs": 1427.1162109375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 1,
+            "parentId": 0,
+            "depth": 1,
+            "label": "Roster pull retry wait (client, 1500ms)",
+            "category": 1,
+            "categoryName": "Netcode & Sync",
+            "startMs": 1427.4544677734375,
+            "endMs": 1552.5107421875,
+            "durationMs": 125.0562744140625,
+            "exclusiveMs": 95.2236328125,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 2,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pair init - inject + vessel.Initialize (Kyoki)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 1443.42236328125,
+            "endMs": 1456.7532958984375,
+            "durationMs": 13.3309326171875,
+            "exclusiveMs": 13.3309326171875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 3,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 1456.7696533203125,
+            "endMs": 1463.320068359375,
+            "durationMs": 6.5504150390625,
+            "exclusiveMs": 6.5504150390625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 4,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pair init - inject + vessel.Initialize (medium child)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 1463.33154296875,
+            "endMs": 1468.5535888671875,
+            "durationMs": 5.2220458984375,
+            "exclusiveMs": 5.2220458984375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 5,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pair init - inject + vessel.Initialize (RedshirtBrownpants)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 1468.5682373046875,
+            "endMs": 1472.94775390625,
+            "durationMs": 4.3795166015625,
+            "exclusiveMs": 4.3795166015625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 6,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 1473.9547119140625,
+            "endMs": 1474.226806640625,
+            "durationMs": 0.2720947265625,
+            "exclusiveMs": 0.2720947265625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 7,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 1474.2279052734375,
+            "endMs": 1474.3055419921875,
+            "durationMs": 0.07763671875,
+            "exclusiveMs": 0.07763671875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        }
+    ],
+    "slices": [
+        {
+            "category": 0,
+            "name": "Scene Load",
+            "attributedMs": 1427.1162109375,
+            "percent": 66.16914367675781,
+            "spanCount": 1,
+            "waitMs": 0.0
+        },
+        {
+            "category": -1,
+            "name": "Unattributed (engine & other)",
+            "attributedMs": 604.5974731445313,
+            "percent": 28.032543182373048,
+            "spanCount": 0,
+            "waitMs": 0.0
+        },
+        {
+            "category": 1,
+            "name": "Netcode & Sync",
+            "attributedMs": 95.2236328125,
+            "percent": 4.415103912353516,
+            "spanCount": 1,
+            "waitMs": 95.2236328125
+        },
+        {
+            "category": 3,
+            "name": "Vessels & Players",
+            "attributedMs": 29.48291015625,
+            "percent": 1.3669936656951905,
+            "spanCount": 4,
+            "waitMs": 0.0
+        },
+        {
+            "category": 5,
+            "name": "Cell & Environment",
+            "attributedMs": 0.3497314453125,
+            "percent": 0.01621551811695099,
+            "spanCount": 2,
+            "waitMs": 0.0
+        }
+    ],
+    "topCosts": [
+        {
+            "label": "Client scene load (Maelstrom)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "count": 1,
+            "totalMs": 1427.282958984375,
+            "exclusiveMs": 1427.1162109375,
+            "maxSingleMs": 1427.282958984375,
+            "isWait": false
+        },
+        {
+            "label": "Roster pull retry wait (client, 1500ms)",
+            "category": 1,
+            "categoryName": "Netcode & Sync",
+            "count": 1,
+            "totalMs": 125.0562744140625,
+            "exclusiveMs": 95.2236328125,
+            "maxSingleMs": 125.0562744140625,
+            "isWait": true
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Kyoki)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 13.3309326171875,
+            "exclusiveMs": 13.3309326171875,
+            "maxSingleMs": 13.3309326171875,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 6.5504150390625,
+            "exclusiveMs": 6.5504150390625,
+            "maxSingleMs": 6.5504150390625,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (medium child)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 5.2220458984375,
+            "exclusiveMs": 5.2220458984375,
+            "maxSingleMs": 5.2220458984375,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (RedshirtBrownpants)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 4.3795166015625,
+            "exclusiveMs": 4.3795166015625,
+            "maxSingleMs": 4.3795166015625,
+            "isWait": false
+        },
+        {
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.2720947265625,
+            "exclusiveMs": 0.2720947265625,
+            "maxSingleMs": 0.2720947265625,
+            "isWait": false
+        },
+        {
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.07763671875,
+            "exclusiveMs": 0.07763671875,
+            "maxSingleMs": 0.07763671875,
+            "isWait": false
+        }
+    ],
+    "stalls": [
+        {
+            "atMs": 2066.38232421875,
+            "durationMs": 1556.7098388671875,
+            "during": "Client scene load (Maelstrom)"
+        }
+    ],
+    "marks": [
+        {
+            "atMs": 0.0,
+            "label": "Load started — Netcode scene load (client) — Maelstrom"
+        },
+        {
+            "atMs": 0.33709999918937685,
+            "label": "Netcode scene load begins: Maelstrom"
+        },
+        {
+            "atMs": 1384.623046875,
+            "label": "Unity scene loaded: Maelstrom (Single)"
+        },
+        {
+            "atMs": 1427.620361328125,
+            "label": "Netcode scene load complete: Maelstrom (client 1)"
+        },
+        {
+            "atMs": 1468.5546875,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 1472.94873046875,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 1474.307373046875,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 2053.836181640625,
+            "label": "Client ready — splash cleared, vessel visible"
+        }
+    ],
+    "counters": [],
+    "accumulators": [],
+    "errors": [],
+    "hints": [
+        {
+            "id": "giant-stall",
+            "severity": 1,
+            "title": "A single frame froze for over a second",
+            "finding": "Worst frame: 1.6s during \"Client scene load (Maelstrom)\".",
+            "fixAdvice": "That work runs synchronously in one frame — spread it across frames (coroutine/UniTask batches) or pool/preload the assets.",
+            "matchedMarker": ""
+        }
+    ]
+}

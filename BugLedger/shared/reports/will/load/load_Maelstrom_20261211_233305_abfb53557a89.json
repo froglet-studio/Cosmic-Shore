@@ -1,0 +1,601 @@
+{
+    "schemaVersion": 1,
+    "reportId": "abfb53557a89",
+    "timestamp": "2026-12-11T23:33:05.4104187Z",
+    "source": {
+        "origin": 0,
+        "platform": "WindowsEditor",
+        "deviceModel": "System Product Name (ASUS)",
+        "unityVersion": "6000.3.17f1"
+    },
+    "gitBranch": "bleeding-edge",
+    "gitCommitHash": "ce530747aa",
+    "trigger": "Netcode scene load (client) — Maelstrom",
+    "loadKind": "launch",
+    "completionReason": "Superseded by new load (Cell swap -> Breakwater)",
+    "interrupted": false,
+    "sceneFrom": "MinigameRedline",
+    "sceneTo": "Maelstrom",
+    "gameMode": "",
+    "intensity": 0,
+    "totalPlayers": 0,
+    "humanPlayers": 0,
+    "aiBackfill": 0,
+    "isMultiplayer": false,
+    "networkRole": "Client",
+    "connectedClients": 0,
+    "totalMs": 3942.067138671875,
+    "visualReadyMs": 2772.1337890625,
+    "waitMs": 185.72607421875,
+    "humanWaitMs": 0.0,
+    "workMs": 3756.341064453125,
+    "unattributedMs": 1010.5465087890625,
+    "framesDuringLoad": 4,
+    "avgFpsDuringLoad": 1.0146960020065308,
+    "worstFrameMs": 2797.66943359375,
+    "droppedSpans": 0,
+    "spans": [
+        {
+            "id": 0,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Client scene load (Maelstrom)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "startMs": 0.33730000257492068,
+            "endMs": 2605.186279296875,
+            "durationMs": 2604.848876953125,
+            "exclusiveMs": 2604.7216796875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 1,
+            "parentId": 0,
+            "depth": 1,
+            "label": "Roster pull retry wait (client, 1500ms)",
+            "category": 1,
+            "categoryName": "Netcode & Sync",
+            "startMs": 2605.05908203125,
+            "endMs": 2931.85791015625,
+            "durationMs": 326.798828125,
+            "exclusiveMs": 185.72607421875,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 2,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pool prewarm (ProjectilePoolManager, 90 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "startMs": 2611.0087890625,
+            "endMs": 2615.28759765625,
+            "durationMs": 4.27880859375,
+            "exclusiveMs": 4.27880859375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 3,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pool prewarm (BlockProjectilePoolManager, 120 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "startMs": 2617.142822265625,
+            "endMs": 2633.7041015625,
+            "durationMs": 16.561279296875,
+            "exclusiveMs": 16.561279296875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 4,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pool prewarm (ProjectilePoolManager, 5 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "startMs": 2634.017578125,
+            "endMs": 2635.06884765625,
+            "durationMs": 1.05126953125,
+            "exclusiveMs": 1.05126953125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 5,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pool prewarm (ProjectilePoolManager, 90 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "startMs": 2641.49853515625,
+            "endMs": 2645.531005859375,
+            "durationMs": 4.032470703125,
+            "exclusiveMs": 4.032470703125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 6,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pool prewarm (BlockProjectilePoolManager, 120 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "startMs": 2645.5791015625,
+            "endMs": 2661.643798828125,
+            "durationMs": 16.064697265625,
+            "exclusiveMs": 16.064697265625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 7,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pool prewarm (ProjectilePoolManager, 5 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "startMs": 2661.694580078125,
+            "endMs": 2662.712890625,
+            "durationMs": 1.018310546875,
+            "exclusiveMs": 1.018310546875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 8,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pool prewarm (ProjectilePoolManager, 90 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "startMs": 2667.330078125,
+            "endMs": 2671.343505859375,
+            "durationMs": 4.013427734375,
+            "exclusiveMs": 4.013427734375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 9,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pool prewarm (BlockProjectilePoolManager, 120 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "startMs": 2671.389892578125,
+            "endMs": 2687.227783203125,
+            "durationMs": 15.837890625,
+            "exclusiveMs": 15.837890625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 10,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pool prewarm (ProjectilePoolManager, 5 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "startMs": 2687.27734375,
+            "endMs": 2688.31787109375,
+            "durationMs": 1.04052734375,
+            "exclusiveMs": 1.04052734375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 11,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pool prewarm (ProjectilePoolManager, 90 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "startMs": 2692.897216796875,
+            "endMs": 2696.802490234375,
+            "durationMs": 3.9052734375,
+            "exclusiveMs": 3.9052734375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 12,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pool prewarm (BlockProjectilePoolManager, 120 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "startMs": 2696.84765625,
+            "endMs": 2712.74365234375,
+            "durationMs": 15.89599609375,
+            "exclusiveMs": 15.89599609375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 13,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pool prewarm (ProjectilePoolManager, 5 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "startMs": 2712.795166015625,
+            "endMs": 2713.808837890625,
+            "durationMs": 1.013671875,
+            "exclusiveMs": 1.013671875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 14,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pair init - inject + vessel.Initialize (RedshirtBrownpants)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2716.11474609375,
+            "endMs": 2745.175537109375,
+            "durationMs": 29.060791015625,
+            "exclusiveMs": 29.060791015625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 15,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pair init - inject + vessel.Initialize (Kyoki)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2745.1943359375,
+            "endMs": 2752.7373046875,
+            "durationMs": 7.54296875,
+            "exclusiveMs": 7.54296875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 16,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2752.739990234375,
+            "endMs": 2760.181396484375,
+            "durationMs": 7.44140625,
+            "exclusiveMs": 7.44140625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 17,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pair init - inject + vessel.Initialize (medium child)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 2760.184326171875,
+            "endMs": 2772.133056640625,
+            "durationMs": 11.94873046875,
+            "exclusiveMs": 11.94873046875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 18,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 2773.616943359375,
+            "endMs": 2773.913330078125,
+            "durationMs": 0.29638671875,
+            "exclusiveMs": 0.29638671875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 19,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 2773.914794921875,
+            "endMs": 2773.983642578125,
+            "durationMs": 0.06884765625,
+            "exclusiveMs": 0.06884765625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        }
+    ],
+    "slices": [
+        {
+            "category": 0,
+            "name": "Scene Load",
+            "attributedMs": 2604.7216796875,
+            "percent": 66.07501983642578,
+            "spanCount": 1,
+            "waitMs": 0.0
+        },
+        {
+            "category": -1,
+            "name": "Unattributed (engine & other)",
+            "attributedMs": 1010.5465087890625,
+            "percent": 25.634939193725587,
+            "spanCount": 0,
+            "waitMs": 0.0
+        },
+        {
+            "category": 1,
+            "name": "Netcode & Sync",
+            "attributedMs": 185.72607421875,
+            "percent": 4.711388111114502,
+            "spanCount": 1,
+            "waitMs": 185.72607421875
+        },
+        {
+            "category": 10,
+            "name": "Pooling & Prewarm",
+            "attributedMs": 84.713623046875,
+            "percent": 2.1489644050598146,
+            "spanCount": 12,
+            "waitMs": 0.0
+        },
+        {
+            "category": 3,
+            "name": "Vessels & Players",
+            "attributedMs": 55.993896484375,
+            "percent": 1.420419692993164,
+            "spanCount": 4,
+            "waitMs": 0.0
+        },
+        {
+            "category": 5,
+            "name": "Cell & Environment",
+            "attributedMs": 0.365234375,
+            "percent": 0.009265047498047352,
+            "spanCount": 2,
+            "waitMs": 0.0
+        }
+    ],
+    "topCosts": [
+        {
+            "label": "Client scene load (Maelstrom)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "count": 1,
+            "totalMs": 2604.848876953125,
+            "exclusiveMs": 2604.7216796875,
+            "maxSingleMs": 2604.848876953125,
+            "isWait": false
+        },
+        {
+            "label": "Roster pull retry wait (client, 1500ms)",
+            "category": 1,
+            "categoryName": "Netcode & Sync",
+            "count": 1,
+            "totalMs": 326.798828125,
+            "exclusiveMs": 185.72607421875,
+            "maxSingleMs": 326.798828125,
+            "isWait": true
+        },
+        {
+            "label": "Pool prewarm (BlockProjectilePoolManager, 120 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "count": 4,
+            "totalMs": 64.35986328125,
+            "exclusiveMs": 64.35986328125,
+            "maxSingleMs": 16.561279296875,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (RedshirtBrownpants)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 29.060791015625,
+            "exclusiveMs": 29.060791015625,
+            "maxSingleMs": 29.060791015625,
+            "isWait": false
+        },
+        {
+            "label": "Pool prewarm (ProjectilePoolManager, 90 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "count": 4,
+            "totalMs": 16.22998046875,
+            "exclusiveMs": 16.22998046875,
+            "maxSingleMs": 4.27880859375,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (medium child)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 11.94873046875,
+            "exclusiveMs": 11.94873046875,
+            "maxSingleMs": 11.94873046875,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Kyoki)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 7.54296875,
+            "exclusiveMs": 7.54296875,
+            "maxSingleMs": 7.54296875,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 7.44140625,
+            "exclusiveMs": 7.44140625,
+            "maxSingleMs": 7.44140625,
+            "isWait": false
+        },
+        {
+            "label": "Pool prewarm (ProjectilePoolManager, 5 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "count": 4,
+            "totalMs": 4.123779296875,
+            "exclusiveMs": 4.123779296875,
+            "maxSingleMs": 1.05126953125,
+            "isWait": false
+        },
+        {
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.29638671875,
+            "exclusiveMs": 0.29638671875,
+            "maxSingleMs": 0.29638671875,
+            "isWait": false
+        },
+        {
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.06884765625,
+            "exclusiveMs": 0.06884765625,
+            "maxSingleMs": 0.06884765625,
+            "isWait": false
+        }
+    ],
+    "stalls": [
+        {
+            "atMs": 3720.5078125,
+            "durationMs": 2797.66943359375,
+            "during": "Client scene load (Maelstrom)"
+        },
+        {
+            "atMs": 2935.011962890625,
+            "durationMs": 372.9582214355469,
+            "during": "Roster pull retry wait (client, 1500ms)"
+        },
+        {
+            "atMs": 186.7220001220703,
+            "durationMs": 186.2469024658203,
+            "during": "Client scene load (Maelstrom)"
+        }
+    ],
+    "marks": [
+        {
+            "atMs": 0.0,
+            "label": "Load started — Netcode scene load (client) — Maelstrom"
+        },
+        {
+            "atMs": 0.3361000120639801,
+            "label": "Netcode scene load begins: Maelstrom"
+        },
+        {
+            "atMs": 2500.051025390625,
+            "label": "Unity scene loaded: Maelstrom (Single)"
+        },
+        {
+            "atMs": 2605.185546875,
+            "label": "Netcode scene load complete: Maelstrom (client 1)"
+        },
+        {
+            "atMs": 2772.134033203125,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 2772.148193359375,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 2773.985107421875,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 3707.630859375,
+            "label": "Client ready — splash cleared, vessel visible"
+        }
+    ],
+    "counters": [
+        {
+            "name": "Pool objects prewarmed during load",
+            "value": 860
+        },
+        {
+            "name": "Active prisms when load ended",
+            "value": 12
+        }
+    ],
+    "accumulators": [
+        {
+            "label": "Prism creation completion (visibility, collider, grow stamp, SOAP, spatial bind)",
+            "count": 24,
+            "totalMs": 0.944599986076355,
+            "maxSingleMs": 0.2092999964952469
+        }
+    ],
+    "errors": [],
+    "hints": [
+        {
+            "id": "giant-stall",
+            "severity": 1,
+            "title": "A single frame froze for over a second",
+            "finding": "Worst frame: 2.8s during \"Client scene load (Maelstrom)\".",
+            "fixAdvice": "That work runs synchronously in one frame — spread it across frames (coroutine/UniTask batches) or pool/preload the assets.",
+            "matchedMarker": ""
+        }
+    ]
+}
