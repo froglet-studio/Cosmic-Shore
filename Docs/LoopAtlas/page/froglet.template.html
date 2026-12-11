@@ -2798,9 +2798,12 @@ function crumbs() {
   ch.slice(-9).forEach(q => { const b = document.createElement('button'); b.textContent = placeName(q); b.title = placeName(q); b.onclick = () => flyTo(q); el.appendChild(b); });
 }
 function md(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>'); }
+// views a card's chips name things from but that are not loaded yet: renderPanel loads them and draws the card again
+const CHIP_WAIT = new Set();
 function chipFor(id, vidHint, label) {
   const hv = homeOf(id, vidHint); const r = hv ? rec(hv, id) : null;
   const name = label || (r ? r.n : id.replace(/^[a-z]+:/i, '').split(/[/#|]/).pop());
+  if (!r && !label && hv && A.views[hv] && !A.views[hv].recs && !A.views[hv].code) CHIP_WAIT.add(hv);
   const col = r ? kindColor(hv, r.k) : CSS.off;
   return `<button class="chip" data-go="${esc(id)}" data-v="${esc(hv || '')}" title="${esc(id)}"><i class="dot" style="background:${col}"></i>${esc(name)}</button>`;
 }
@@ -2889,6 +2892,8 @@ function renderPanel() {
   if (r.body) h += `<details ${r.body.length < 600 ? 'open' : ''}><summary>Read</summary><div class="body">${esc(r.body)}</div></details>`;
   if (r.src) h += `<p class="muted">Source: ${esc(r.src)}</p>`;
   h += `<p class="muted" style="margin-top:14px"><code>${esc(p.id)}</code></p>`;
+  if (CHIP_WAIT.size) { const vs = [...CHIP_WAIT]; CHIP_WAIT.clear(); Promise.all(vs.map(v => loadView(v).catch(() => null))).then(() => { if (S.sel === p && vs.some(v => A.views[v] && A.views[v].recs)) renderPanel(); }); }
+  if (p.vid === 'foryou' && /^fy:person\//.test(p.id)) try { localStorage.setItem('fa.me', p.id.slice(10)); } catch (e) {}
   el.innerHTML = h; wire(el); wireInside(el, p); wireActs(el, p, r); wireScenes(el, p, r); wirePins(el, p); if (p.vid === 'onboarding') wireLearn(el, p, r); const kc = el.querySelector('#keepcopy'); if (kc) kc.onclick = () => copyText(keeperPrompt(A.views[p.vid].man)); el.querySelectorAll('canvas[data-mesh]').forEach(meshViewer);
 }
 function alsoIn(p) {
@@ -2983,7 +2988,7 @@ function switchView(vid) { const eq = S.sel ? equivalents(S.sel) : []; showView(
 // `shelves`), with the atlas's other pages beside them. Type to narrow it; a green dot marks the views that also hold
 // what you have selected, and opening one lands on it there. DEFAULT_SHELVES is that file's copy, for a map built
 // before it (`froglet_atlas check` keeps the two the same).
-const DEFAULT_SHELVES = {"shelves":[{"id":"game","name":"The game","is":"What players meet, and the world it lives in.","views":["loops","fleet","games","players","lore","canon","tumult"],"pages":[{"id":"vessels","name":"Vessel workbench","open":"workbench","is":"Zoom into a vessel and edit its ability matrix; propose, plan or enact a rework."},{"id":"classic","name":"Loop map (classic)","open":"classic","is":"The original Loop Atlas map. Everything it showed (steps, kits, clock, timescales, drivers, holes, board) is now in the Loops view."}]},{"id":"make","name":"How it is made","is":"The code, the systems and assets it runs on, and how we test and measure it.","views":["code","systems","assets","tests","labs","data","tools"]},{"id":"plan","name":"What happens next","is":"Work in flight, the plan, the ideas and decisions behind it, and what could go wrong.","views":["insights","studio","tasks","planning","ideas","decisions","risks","launch"],"pages":[{"id":"tasks-page","name":"Tasks page","open":"tasks.html","is":"The team's tasks: board, people, jogs and the calls inbox."},{"id":"flows","name":"Flow charts","open":"flows.html","is":"The FigJam boards, recreated as flows you can edit."}]},{"id":"team","name":"Who and when","is":"The people, who owns what, the whole history, and how to learn your way in.","views":["team","people","time","onboarding","terms"]},{"id":"sources","name":"Where it is written","is":"Every place Froglet keeps knowledge, and topics followed across all of them.","views":["docs","notion","drive","figma","cases"]}]}; // end DEFAULT_SHELVES
+const DEFAULT_SHELVES = {"shelves":[{"id":"game","name":"The game","is":"What players meet, and the world it lives in.","views":["loops","fleet","games","players","lore","canon","tumult"],"pages":[{"id":"vessels","name":"Vessel workbench","open":"workbench","is":"Zoom into a vessel and edit its ability matrix; propose, plan or enact a rework."},{"id":"classic","name":"Loop map (classic)","open":"classic","is":"The original Loop Atlas map. Everything it showed (steps, kits, clock, timescales, drivers, holes, board) is now in the Loops view."}]},{"id":"make","name":"How it is made","is":"The code, the systems and assets it runs on, and how we test and measure it.","views":["code","systems","assets","tests","labs","data","tools"]},{"id":"plan","name":"What happens next","is":"Work in flight, the plan, the ideas and decisions behind it, and what could go wrong.","views":["foryou","insights","studio","tasks","planning","ideas","decisions","risks","launch"],"pages":[{"id":"tasks-page","name":"Tasks page","open":"tasks.html","is":"The team's tasks: board, people, jogs and the calls inbox."},{"id":"flows","name":"Flow charts","open":"flows.html","is":"The FigJam boards, recreated as flows you can edit."}]},{"id":"team","name":"Who and when","is":"The people, who owns what, the whole history, and how to learn your way in.","views":["team","people","time","onboarding","terms"]},{"id":"sources","name":"Where it is written","is":"Every place Froglet keeps knowledge, and topics followed across all of them.","views":["docs","notion","drive","figma","cases"]}]}; // end DEFAULT_SHELVES
 const VP = {open: false, items: [], at: -1, has: new Set(), pages: {}};
 const fmtN = n => n >= 1000 ? Math.round(n / 1000) + 'k' : String(n || '');
 function shelvesNow() {
@@ -3632,7 +3637,23 @@ window.__fa = {state: () => ({view: S.view, sel: S.sel && (S.sel.id || S.sel.lab
   if (S.lens) { $('#lens').value = S.lens; legend(); }
   if (deep) openIn(start, deep);
   else if (h0.startsWith('go/')) goId(h0.slice(3));
+  else if (!h0) landForYou(start);
 })();
+// For you (views/foryou: foryou.py): with no link naming a view, open on the signed-in person's card, or the name
+// picked here last time. A guest, or someone the roster does not name, stays where they were.
+async function landForYou(start) {
+  if (!A.views.foryou) return;
+  const at = () => S.view === start && !location.hash.slice(1).includes('/');
+  let who = null;
+  try { const me = window.claude && window.claude.use ? await Promise.race([window.claude.use('user').then(u => u && u.me()), new Promise(r => setTimeout(r, 2500))]) : null;
+    if (me) { if (!ACC.data) await loadAccess(); const q = accPerson(me); who = q ? q.name : null;
+      if (!who && me.name) { const n = String(me.name).split(/\s+/)[0].toLowerCase(); const b = ((ACC.data && ACC.data.people) || []).find(x => x.name.toLowerCase() === n); who = b ? b.name : null; } } } catch (e) {}
+  if (!who) try { who = localStorage.getItem('fa.me'); } catch (e) {}
+  if (!who || !at()) return;
+  await loadView('foryou').catch(() => null);
+  const id = 'fy:person/' + who;
+  if (rec('foryou', id) && at()) openIn('foryou', id);
+}
 }
 </script>
 </body>
