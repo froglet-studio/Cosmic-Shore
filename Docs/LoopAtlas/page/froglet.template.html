@@ -329,7 +329,7 @@ ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2p
 #looppane .days i.h{background:var(--bad);opacity:1}#looppane .days b{position:absolute;top:-2px;font:700 12px sans-serif;color:var(--bad);transform:translateX(-50%)}
 #looppane .lane .end{font-size:12px}#looppane .lane .end.gone{color:var(--bad)}#looppane .lane .end.stay{color:var(--good)}
 @media (max-width:760px){#loopbar{overflow-x:auto;gap:6px;padding:4px 6px;scrollbar-width:none}#loopbar>*{flex:none}#loopbar .clock{display:none}#loopbar button{padding:3px 7px}#stage.loops #crumbs{bottom:44px}#stage.loops #hint{display:none}#looppane{bottom:38px;padding:10px}#looppane .lrow{grid-template-columns:minmax(90px,130px) 1fr 40px;gap:6px}#looppane .hrow{grid-template-columns:1fr}#looppane .jrow{grid-template-columns:1fr}#looppane .lane{grid-template-columns:80px 1fr}#looppane .lane .end{grid-column:2}#jwalk{bottom:44px;left:4px;right:4px;max-width:none;padding:6px 8px;font-size:12px}#jwalk .jn{display:none}#jwalk .jc button[data-jo]{display:none}}#loopbar .kb[aria-pressed=true]{background:var(--surf2)}
-#stage.loops #crumbs{bottom:68px}#stage.loops #hint{bottom:100px}#stage.loops #toast{bottom:100px}
+#stage.loops #crumbs{bottom:68px}#stage.loops #hint{bottom:64px;max-width:240px;line-height:1.35}#stage.loops #toast{bottom:100px}
 #looppane{position:absolute;left:0;right:0;top:0;bottom:58px;z-index:2;overflow:auto;background:var(--bg);padding:14px 18px 24px}
 #looppane .lede{color:var(--soft);max-width:72ch;margin:0 0 10px}
 #looppane .th{margin:16px 0 4px;padding-left:8px;border-left:3px solid var(--sel);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
@@ -906,11 +906,14 @@ function circleOf(target) {
   for (let i = down.length - 1; i >= 0; i--) [X, Y, R] = childCircle(X, Y, R, down[i]);
   return [X, Y, R];
 }
-function fitR() { return Math.min(S.W, S.H) * 0.44; }
+// the loop bar covers the bottom of the stage in the Loops view: a fitted circle sits above it, so the bottom step reads
+function botInset() { return S.view === 'loops' ? (S.W < 760 ? 40 : 58) : 0; }
+function fitR() { return Math.min(S.W, S.H - botInset()) * 0.44; }
+function fitY() { return (S.H - botInset()) / 2; }
 function flyTo(p, select = true) {
   const c = circleOf(p); if (!c) return;
   if (select) setSel(p);
-  const [tx, ty, tr] = c, k = fitR() / tr, cx = S.W / 2, cy = S.H / 2;
+  const [tx, ty, tr] = c, k = fitR() / tr, cx = S.W / 2, cy = fitY();
   const a0 = {anchor: S.anchor, ax: S.ax, ay: S.ay, ar: S.ar};
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dur = reduce ? 1 : Math.min(1600, 420 + 140 * Math.abs(Math.log(k)));
@@ -1635,7 +1638,18 @@ function drawSteps(p, X, Y, R) {
     g.globalAlpha = 0.28 * dim; g.strokeStyle = CSS.soft; g.lineWidth = 1;
     for (const k of p.stepRing || []) { const kl = loopOf(k); if (!kl || kl.at == null || kl.at >= m) continue;
       const a = ang(kl.at), sx = X + Math.cos(a) * R, sy = Y + Math.sin(a) * R, cx = X + k.x * R, cy = Y + k.y * R, kr = k.r * R, d = Math.hypot(sx - cx, sy - cy) || 1;
-      if (d <= kr) continue; g.beginPath(); g.moveTo(sx, sy); g.lineTo(cx + (sx - cx) / d * kr, cy + (sy - cy) / d * kr); g.stroke(); }
+      if (d <= kr) continue;
+      // a long tether crosses the map unlabelled: draw it only for the picked loop; every loop wears its step number instead
+      if (d - kr > R * 0.42 && S.sel !== k) continue;
+      g.beginPath(); g.moveTo(sx, sy); g.lineTo(cx + (sx - cx) / d * kr, cy + (sy - cy) / d * kr); g.stroke(); }
+    g.globalAlpha = dim;
+    for (const k of p.stepRing || []) { const kl = loopOf(k); if (!kl || kl.at == null || kl.at >= m) continue;
+      const kr = k.r * R; if (kr < 16 || kr > 170) continue;
+      const a = ang(kl.at), cx = X + k.x * R, cy = Y + k.y * R, sx = X + Math.cos(a) * R, sy = Y + Math.sin(a) * R, ta = Math.atan2(sy - cy, sx - cx);
+      const bx = cx + Math.cos(ta) * kr, by = cy + Math.sin(ta) * kr, br = Math.max(6, Math.min(9, kr * 0.16));
+      g.fillStyle = CSS.bg; g.strokeStyle = (l.pe && l.pe[kl.at] && EL_COLOR_MAP[l.pe[kl.at]]) || col; g.lineWidth = 1.5;
+      g.beginPath(); g.arc(bx, by, br, 0, 2 * Math.PI); g.fill(); g.stroke();
+      g.fillStyle = CSS.ink; g.font = `600 ${Math.round(br * 1.25)}px "Chakra Petch"`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(kl.at + 1), bx, by + 0.5); }
   }
   // arrows along the rim, one between each step and the next
   g.globalAlpha = 0.85 * dim; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = lw;
@@ -2846,7 +2860,7 @@ async function showView(vid, focusIds) {
   await loadView(vid);
   if (A.views[vid].code && !A.code) { $('#panel').innerHTML = '<p class="muted">The Code view needs the Code Atlas files beside the page.</p>'; }
   const root = rootPlace(vid);
-  S.anchor = root; S.ax = S.W / 2; S.ay = S.H / 2; S.ar = fitR(); S.sel = root;
+  S.anchor = root; S.ax = S.W / 2; S.ay = fitY(); S.ar = fitR(); S.sel = root;
   $('#status').textContent = viewName(vid) + ' · ' + (A.views[vid].meta.count || '') + ' things';
   try { if (location.hash.slice(1) !== vid) history.replaceState(null, '', '#' + vid); } catch (e) {}
   try { localStorage.setItem('fa.view', vid); } catch (e) {}
