@@ -29,7 +29,9 @@ namespace CosmicShore.Gameplay
         VesselClassType VesselType { get; } R_VesselActionHandler ActionHandler { get; }
         InputController InputController { get; } IInputStatus InputStatus { get; }
         Vector3 Course { get; }
+        IPlayer Player { get; }   // MentorPetalTip.NotifyEjected (bleeding-edge 1280326ef7) reads the pilot
     }
+    public interface IPlayer { bool IsLocalPilot { get; } }
     public interface IVessel { IVesselStatus VesselStatus { get; } Transform Transform { get; } }
     public class ModePreviewGateCourse : MonoBehaviour
     {

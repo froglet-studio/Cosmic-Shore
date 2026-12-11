@@ -75,6 +75,15 @@ namespace CosmicShore.UI
     // The real class is a MonoBehaviour; only its nested enum is read here. Copied VERBATIM by
     // run.sh from InputDeviceIconSetSwitcher.cs so the values cannot drift.
     public partial class InputDeviceIconSetSwitcher { }
+
+    // MentorPetalTip (in the drill folder since bleeding-edge 1280326ef7) posts one toast. The real
+    // API resolves it against the scene's toast controller; here a post is only recorded.
+    public static class GameToastAPI
+    {
+        public static readonly List<(CosmicShore.Data.GameToastSituation situation, CosmicShore.Data.Domains domain)> Posted = new();
+        public static void Post(CosmicShore.Data.GameToastSituation situation, CosmicShore.Data.Domains domain = CosmicShore.Data.Domains.Blue)
+            => Posted.Add((situation, domain));
+    }
 }
 namespace CosmicShore.Core
 {

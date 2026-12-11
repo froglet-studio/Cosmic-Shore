@@ -28,6 +28,7 @@ static class RunnerDriver
         public InputController InputController { get; set; } = new();
         public IInputStatus InputStatus => In;
         public Vector3 Course { get; set; } = Vector3.forward;
+        public IPlayer Player { get; set; }
         public Input In = new();
     }
 
