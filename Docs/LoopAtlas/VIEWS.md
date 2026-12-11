@@ -33,6 +33,15 @@ are defined in `GLOSSARY.md`; the step-by-step guide for adding a view, lens, wo
 (ignored by git, like `code-out/`). `build --html DIR` also writes the page (`page/froglet.template.html`) and
 everything it loads, ready to publish. `check` validates without writing. `list` prints the views and lenses.
 
+**Publishing: the claude.ai map is the guest build (2026-12-11).** Invited guests from outside the studio can open the
+claude.ai map, so it is always built with `build --html DIR --guest` (`froglet_atlas/guest.py`): no For you view (no
+`fy:` record, shelf entry, `xref` entry, Find row or tour step), no `views/access.json` (the roster with Claude user
+ids; the page falls back to its default role), and none of the Team view's approval queues (`approval:`) or hand-offs
+(`handoff:`), with every link, lens value and `queue` count that named them. The map then lands on its usual start
+view, and the tour shows its `unless: foryou` step instead (`model/tour.yaml`). The build fails if any of that is left
+in the folder. The froglet.games site (`build --web DIR`, `web/PORT.md`, behind the roster-only Worker) is always the
+full build; `--guest --web` is refused.
+
 ## 2. Canonical ids
 
 An id says what a thing **is**, not where it sits, so two views that show the same thing use the same id. The prefix
