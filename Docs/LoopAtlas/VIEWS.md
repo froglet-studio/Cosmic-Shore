@@ -276,6 +276,15 @@ id; anyone can ask). Enact copies the prompt, which names the skills for that ki
 table (/asset-surgery for any Unity file, /ability-icon for icons, /vessel-model for models, ...). Add a workbench by
 adding an entry.
 
+**Ask** opens a question box on the card with three suggested questions for its kind (vessel, ability, game, loop, doc,
+person, insight, task, law, anything else). The viewer's own Claude (the page's `sample` capability, declared when the
+map is published; one request per press) answers in at most about 120 words from the card alone: its facts, its
+relations by name and kind (about 70 at most), the excerpts of its first six Read about it docs (the Docs view's section
+text, near 400 characters each) and its first five Insights, with nothing else fetched. Claude cites `[[id]]`; the page
+shows each as a chip and drops an id the card did not hold. **Turn into idea** opens Spark filled with the question
+and answer (a `requests` row only). Where sampling does not exist (the froglet.games port, a runtime without it) the
+box still shows the questions and **Copy as prompt**.
+
 The vessel workbench shows the icon the HUD and the Hangar show for each element (`Tools/Build/hud_icons.py` reads the
 HUD prefab's ability row) and the Hangar's and the Fleet Codex's name beside its own, and lists every disagreement
 (a different name, no Codex entry, a LOCKED slot, a borrowed or non-icon sprite, placeholder art).
