@@ -27,6 +27,7 @@ LINT_GLOBS = [
     "Tools/Build/froglet_atlas/views/*.py",
     "Tools/Build/loop_atlas.py",
     "Tools/Build/vessel_rework.py",
+    "Docs/Onboarding/*.md",
     ".claude/skills/loop-atlas/SKILL.md",
     ".claude/skills/froglet-atlas/SKILL.md",
 ]

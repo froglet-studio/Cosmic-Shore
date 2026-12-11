@@ -18,6 +18,7 @@ walks a session through this guide.
 | Change a thing from the atlas and send the work off | **workbench** | `Docs/LoopAtlas/page/<thing>.template.html` + a Python writer | [Add a workbench](#add-a-workbench) |
 | Find a tool, skill or workflow from the atlas | nothing: the Tools view finds it | `.claude/skills/`, `Tools/Build/`, `.github/workflows/` | [Add a tool](#add-a-tool-or-skill) |
 | Use a new word | **term** | `Docs/LoopAtlas/glossary.yaml` | [Add a term](#add-a-term) |
+| Teach a concept of the game (with examples and a test) | **concept** or **fact** on the Onboarding view | `Docs/Onboarding/concepts.yaml` | [`Docs/Onboarding/README.md`](../Onboarding/README.md) |
 
 Before you start: `/swimlanes` (the atlas lane is `loop-atlas`, owner Garrett) and
 `python3 Tools/Build/who_works_where.py query Docs/LoopAtlas Tools/Build/froglet_atlas`. Several sessions work on the
@@ -80,7 +81,8 @@ Data from outside the repo (Notion, analytics, a dashboard, another service) nev
 ## Add a workbench
 
 A **workbench** is a page of the atlas where you change one kind of thing (a vessel's ability matrix today) and send
-the change through the layers: **Propose** (anyone signed in), **Plan** and **Enact** (an editor), with the prompts
+the change through the layers: **Propose**, **Plan** and **Enact**, each shown only to the roles that may take it
+(`ACCESS.md`), with the prompts
 that build it. The Vessel workbench (`vessels.html`, `PROCESS.md` "Vessel reworks") is the one to copy.
 
 A workbench must:
@@ -88,9 +90,10 @@ A workbench must:
 1. **Edit the model, not the game.** What it changes is a field set in the YAML (for vessels, `model/rework.yaml`
    lists the fields; reworks live in `fleet/<Vessel>.yaml`). Add a field list for your thing the same way.
 2. **Write only to the atlas database, in the existing shapes.** Propose = a `requests` row with a `step` naming your
-   thing (vessels use `step: rework`). Plan and Enact = the same request plus a `decisions` row
-   `{step: plan|develop, target: <your id>}`. No new collections and no new database rules: the atlas's capability
-   rules in `PROCESS.md` stay as they are.
+   thing (vessels use `step: rework`). Plan and Enact = the same request plus `{step: plan|develop, target: <your
+   id>}`, written with the page's `recordMove` (a `decisions` row for an editor, the author's signed `moves/<id>` for
+   anyone else). Ask `mayDo(<step>)` before showing a button; a step `access.yaml` does not list needs Initiate. No
+   new collections and no new database rules: the atlas's capability rules in `PROCESS.md` stay as they are.
 3. **Give every change a stable id** both the page and the steward compute the same way (vessels:
    `rw-<vessel>-<last six letters of the request id>`).
 4. **Teach the steward.** `loop_atlas.py gather` turns your request rows into steps and `apply` writes them into the

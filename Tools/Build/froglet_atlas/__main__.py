@@ -373,6 +373,8 @@ def write(views: list[fa.View], out: Path, xref: dict):
     index["xref"] = {k: v for k, v in xref.items() if len(v) > 1 or True}
     (out / "atlas.json").write_text(json.dumps(index, separators=(",", ":"), ensure_ascii=False))
     (out / "workbenches.json").write_text(json.dumps(workbenches(), separators=(",", ":"), ensure_ascii=False))
+    from froglet_atlas import access  # noqa: PLC0415  who may do what (model/access.yaml, ACCESS.md)
+    (out / "access.json").write_text(json.dumps(access.page_json(access.load()), separators=(",", ":"), ensure_ascii=False))
     # Amoebius test scenes for the cards' Test scenes section (the tests view's generator owns the catalogue)
     tests = sys.modules.get("froglet_atlas.views.tests")
     if tests is None:
@@ -548,13 +550,44 @@ def self_test() -> int:
     real = gl.validate(gl.load())
     print(("  ok   " if not real else "  FAIL ") + "the committed glossary is valid")
     ok &= not real
+    # the Onboarding tree (Docs/Onboarding/concepts.yaml): its checks refuse what they must, and every concept's test
+    # draws five different, answerable questions
+    from froglet_atlas import onboarding as ob
+    import random
+    for good, what in ob.self_test():
+        print(("  ok   " if good else "  FAIL ") + "onboarding " + what)
+        ok &= good
+    try:
+        data = ob.load(fa.REPO / ob.SRC)
+        tables = dict(data.get("tables") or {})
+        tables.update(ob.built_tables(fa.Ctx(), data["concepts"]))
+        bad = ob.check(data, tables)
+        rnd = random.Random(7)
+        for c in data["concepts"]:
+            for _ in range(20 if c.get("test") else 0):
+                qs = ob.draw(c, tables, rnd)
+                if len(qs) < ob.PASS_N or any(q["answer"] not in q["options"] or len(set(q["options"])) != len(q["options"])
+                                              for q in qs):
+                    bad.append(f"{c['id']}: a drawn test was short or had a broken question")
+                    break
+    except (ValueError, OSError) as e:
+        bad = [str(e)]
+    print(("  ok   " if not bad else "  FAIL ") + "the committed Onboarding tree is sound and every test draws five"
+          + ("" if not bad else ": " + "; ".join(bad[:5])))
+    ok &= not bad
+    from froglet_atlas import access  # noqa: PLC0415
+    bad = access.self_test()
+    print(("  ok   " if not bad else "  FAIL ") + "roles: the roster is sound, four core initiators, each role stops at its steps"
+          + ("" if not bad else ": " + "; ".join(bad[:5])))
+    ok &= not bad
     return 0 if ok else 1
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="froglet_atlas", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["build", "check", "list", "self-test", "terms"])
+    ap.add_argument("cmd", choices=["access", "build", "check", "list", "self-test", "terms"])
+    ap.add_argument("who", nargs="?", help="access: one person, by name or id")
     ap.add_argument("--write", action="store_true", help="terms: rewrite GLOSSARY.md from glossary.yaml")
     ap.add_argument("--strict", action="store_true", help="terms: fail on any phrase to avoid")
     ap.add_argument("--only", help="comma-separated view generators to run")
@@ -564,6 +597,9 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "self-test":
         return self_test()
+    if a.cmd == "access":
+        from froglet_atlas import access
+        return access.run(a.who)
     if a.cmd == "terms":
         from froglet_atlas import glossary
         return glossary.run(write=a.write, strict=a.strict)
@@ -571,6 +607,12 @@ def main(argv=None) -> int:
     t0 = time.time()
     views = run(only, a.keep_going)
     errs = [e for v in views for e in validate(v)]
+    try:
+        from froglet_atlas import access  # noqa: PLC0415
+        acc = access.load()
+        print(f"access.yaml: {len(acc['people'])} people, {len(acc['steps'])} steps")
+    except (ValueError, OSError) as e:
+        errs.append(str(e))
     try:
         wb = workbenches()
         print(f"workbenches.yaml: {len(wb.get('workbenches') or [])} workbenches, {len(wb.get('actions') or [])} card actions")

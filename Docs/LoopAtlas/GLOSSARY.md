@@ -51,8 +51,8 @@ Layers, the steps that move an idea between them, and who may take each step (PR
 | --- | --- | --- | --- |
 | **layer** | Which version of the studio a node is on. There are three, and each is a kind of work. See: Current, Planned, Proposed. | record `ly`; data keys `now`, `plan`, `prop` (`x` = only Proposed) |  |
 | **Current** | The layer that is the game (or studio) today. Changing it is development, and only building changes it. See: layer, enact, done. | data key `now` | Now. Avoid: not "Now layer"; not "graduate to Now"; not "reach Now"; not "reaching Now"; not "Now is rewritten"; not "rewrite Now"; not "Now's status" |
-| **Planned** | The layer of what the team decided and has not built. Changing it is planning, done by the model's owner or the area owner it was handed to. See: layer, plan. | data key `plan` |  |
-| **Proposed** | The layer of suggestions, insights and fills for holes. Changing it is brainstorming; anyone may, Claude included. See: layer, propose, hole. | data key `prop`, `in: x` |  |
+| **Planned** | The layer of what the team decided and has not built. Changing it is planning, done by people with the Plan or Initiate role, and by the area's owner where the area has one. See: layer, plan. | data key `plan` |  |
+| **Proposed** | The layer of suggestions, insights and fills for holes. Changing it is brainstorming; anyone with the Propose role or more may, Claude included. See: layer, propose, hole. | data key `prop`, `in: x` |  |
 | **graduate** | To move an idea up a layer, Proposed to Planned to Current. Every move is a step and is logged in the ledger. See: propose, plan, enact, ledger. |  |  |
 | **propose** | The step that puts an idea on the Proposed layer. Needs nobody's yes. | `loop_atlas.py propose`, `idea`, `propose-rework`; the Propose button | brainstorm |
 | **plan** | The step that moves an idea to Planned. A person's decision; a session records whose word it was. | `loop_atlas.py plan`; the Plan button (editors) |  |
@@ -66,9 +66,12 @@ Layers, the steps that move an idea between them, and who may take each step (PR
 | **item** | A piece of product work outside the gameplay loops, in an area (Game, App, AI, Art and sound, Launch, Tooling). It moves through the layers like a loop. | model/items.yaml, `loop_atlas.py idea` | idea |
 | **Board** | The work list of the atlas, every build order, plan and proposal by area, where anyone asks and an editor decides. Also written to BOARD.md. "Board" never means the database. See: atlas database. | BOARD.md (generated), the Board view of the classic map | Avoid: not "The board refused it"; not "Board not connected"; not "Board not reachable" |
 | **atlas database** | The artifact's shared store that the atlas's pages write to (notes, requests, decisions, verdicts, applied). A request asks; only a decision, which only an editor can write, moves anything. See: request, decision, steward run. | collections notes, requests, decisions, verdicts, applied/<id> (PROCESS.md, "From the map") | the map's database |
-| **request** | A row anyone signed in writes to ask for a step (propose a rework, ask to plan or enact). Moves nothing alone. | database `requests` |  |
-| **decision** | A row only an editor writes that takes a step (plan, enact, drop). | database `decisions` |  |
-| **editor** | A person who may edit the atlas artifact, and so write decisions. Today the model's owner, Garrett. See: owner. |  |  |
+| **request** | A row someone with the Propose role or more writes to add an idea or ask for a step (propose a rework, ask to plan or enact). An ask moves nothing alone. | database `requests` |  |
+| **decision** | A row that takes a step (plan, enact, drop), written by an editor in `decisions` or by anyone whose role allows it in their own signed move. The steward applies it only if the author's role allows the step. | database `decisions`, `moves/<author id>` |  |
+| **role** | What a person may do on the atlas, one of four, each with the steps before it. View reads; Propose adds to the Proposed layer and asks; Plan graduates to Planned; Initiate enacts and runs builds (the core team). Someone not on the roster gets no access by default. See: roster, signed move, steward run. | model/access.yaml, ACCESS.md, `froglet_atlas access`, views/access.json |  |
+| **roster** | The list in model/access.yaml of each person, their role and their ids on claude.ai, the website and GitHub. Changing a role is a PR to it. See: role. | access.yaml `people` |  |
+| **signed move** | A plan, enact or drop kept in the author's own database document, which only they can write, so its author is its path. How someone with Plan or Initiate who is not an editor of the artifact takes a step. See: decision, role. | database `moves/<author id>`, a list of steps |  |
+| **editor** | A person who may edit the atlas artifact, and so write decisions directly. Today the model's owner, Garrett. Being an editor is claude.ai's sharing level, not a role; the steward still checks the editor's role. See: owner, role. |  |  |
 | **owner** | The person who decides for a piece of the model (the model's owner, an area's owner in Docs/TEAM.json). |  |  |
 | **steward run** | The daily scheduled session that applies the database's decisions to the model, proposes what it found, takes one build order, opens the PR and republishes the atlas. | /loop-atlas section 8 |  |
 | **ledger** | One line per step taken (who, what, when), appended by the tool, never edited. | Docs/LoopAtlas/ledger.jsonl |  |
@@ -99,6 +102,20 @@ What a contributor writes to add a view, a lens, a workbench or a tool.
 | **build tool** | A script or package under Tools/Build that builds, checks or writes something. Shown in the Tools view. | `tool:` ids | tool |
 | **contract** | The written rules a view, lens or workbench keeps so the atlas can load it. VIEWS.md and views.schema.json are the views' contract; `froglet_atlas check` enforces it. |  |  |
 | **republish** | Sending the built pages to the atlas artifact's same URL. Never a second atlas. | /loop-atlas section 6 |  |
+
+## Learning on the atlas
+
+The Onboarding view, where every concept and fact of the game has a node, and the tests and profiles that go with it (Docs/Onboarding/README.md).
+
+| Term | What it is | Where it lives | Also known as |
+| --- | --- | --- | --- |
+| **Onboarding view** | The atlas tab that holds every concept and fact needed to understand Cosmic Shore and how Froglet builds it, each pointing at what to understand first, bottom row first. Built from Docs/Onboarding/concepts.yaml. See: concept, fact, prerequisite, concept test, profile. | views/onboarding.py, `learn:` ids | Onboarding tab, Lillypad |
+| **concept** | An idea that can make examples and questions without end, the way the Pythagorean theorem never runs out of triangles. Its card holds a description (what it is, what it does, how to use it), examples, a test and the people who passed it. See: fact, concept test. | Docs/Onboarding/concepts.yaml |  |
+| **fact** | A statement on the Onboarding view, presented on the assumption that you understand what it points to. It has no test. See: concept. | Docs/Onboarding/concepts.yaml (`kind: fact`) |  |
+| **prerequisite** | What must be understood before a concept or fact. The Onboarding view draws it as an arrow from the node to its prerequisite (the `needs` relation; the reverse is "Unlocks"). | `needs` / `neededBy` |  |
+| **concept test** | Five questions drawn at random from a concept's question generators. All five right is a pass. See: pass. | Tools/Build/froglet_atlas/onboarding.py, the page's `QZ` | test |
+| **pass** | Getting all five questions of a concept test right. A pass is kept in the atlas database under your own id (`passes/<your id>`, which only you write) and shows on your profile and on the concept's card. | the atlas database, `passes` |  |
+| **profile** | A person's page on the atlas, opened from the header or from a name under "Passed by". It shows what they learned (their passes and what they are ready for next), what they did on the atlas (comments, requests, decisions), their saved views (yours only) and their history in the repo. | header ◎ Profile; `openProfile` in the page |  |
 
 ## Game words the atlas leans on
 
