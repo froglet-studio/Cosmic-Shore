@@ -1780,7 +1780,9 @@ function setKitVessel(v) { S.kitV = v; try { localStorage.setItem('fa.kitV', v);
 const LOG0 = -0.5, LOG1 = Math.log10(6 * 2592000) + 0.15;
 const lbX = s => (Math.log10(Math.max(0.3, s)) - LOG0) / (LOG1 - LOG0) * 100;
 const LB_TICKS = [[1, '1 s'], [10, '10 s'], [60, '1 min'], [600, '10 min'], [3600, '1 h'], [86400, '1 day'], [604800, '1 wk'], [2592000, '1 mo'], [15552000, '6 mo']];
-function loopRecs() { const V = A.views.loops; return V && V.recs ? Object.entries(V.recs).filter(([, r]) => r.loop && r.loop.tier != null && !r.loop.alias && r.k !== 'verb') : []; }
+// every loop for the panes; verbs and combos only of the vessel picked in the bar, as the kits on the map show it
+// a role is one job however many rounds hold it, so it is listed once
+function loopRecs() { const V = A.views.loops, kv = kitVessel(), roles = new Set(); return V && V.recs ? Object.entries(V.recs).filter(([id, r]) => r.loop && r.loop.tier != null && !r.loop.alias && (r.k !== 'verb' && r.k !== 'combo' || id.startsWith('L:verb/' + kv + '/') || id.startsWith('L:combo/' + kv + '/')) && !(r.k === 'role' && (roles.has(r.n) || !roles.add(r.n)))) : []; }
 function loopChrome() {
   const bar = $('#loopbar'), stage = $('#stage'); if (!bar) return;
   const on = S.view === 'loops' && !!loopRoot();
