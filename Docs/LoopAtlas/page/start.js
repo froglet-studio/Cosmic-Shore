@@ -198,10 +198,30 @@
     });
   }
 
+  // The latest run for an item, from every viewer's reported runs and this browser's own presses.
+  function runFor(item) {
+    if (!item) return null;
+    const out = Object.assign({}, S.mine);
+    for (const [id, r] of Object.entries(S.runs)) out[id] = Object.assign({}, S.mine[id] || {}, r, {id});
+    return Object.values(out).filter(r => r.item === item).sort((a, b) => (a.at || '') < (b.at || '') ? 1 : -1)[0] || null;
+  }
+  // A press never rebuilds what is built or doubles what is building (Garrett 2026-12-11: Start went to an idea that
+  // was already merged). A stopped run can always be started again.
+  function heldBack(m, meta) {
+    const r = meta && meta.again ? null : runFor(m.item);
+    if (!r || r.stage === 'stopped') return '';
+    const pr = r.pr && typeof r.pr === 'object' && r.pr.n ? ' in PR #' + r.pr.n : '';
+    if (r.merged || (r.stage === 'ready' && pr)) return `Already built: "${r.title || m.item}"${pr}${r.merged ? ', merged' : ''}. To build more, propose the next change on its card and start that.`;
+    if (Date.now() - Date.parse(r.at || 0) < 3 * 3600000) return `Already building: "${r.title || m.item}" is in Builds, bottom left.`;
+    return '';
+  }
+
   // Start one session with the prompt. Resolves {sid, link, rid}; rejects {message, maybe} (maybe: it may have started).
   function start(prompt, meta) {
     if (!S.ok) return Promise.reject({message: window.__FROGLET_WEB__ ? 'Starting work needs the Initiate role on the atlas.' : 'Starting a session needs the atlas open in claude.ai, signed in, with Claude Code Remote connected.'});
     if (S.busy) return Promise.reject({message: 'A session is already starting.'});
+    const held = heldBack(guessMeta(prompt, meta), meta);
+    if (held) return Promise.reject({message: held, asked: true});
     S.busy = true;
     if (S.run) {  // our own servers: one call, and the server checks the presser's role and starts the build
       const mm = guessMeta(prompt, meta);
@@ -411,14 +431,14 @@
       });
     });
   }
-  function offer(prompt, lead, meta) {
+  function offer(prompt, lead, meta, label) {
     if (!S.ok) return false;
-    const b = el('button', BTN + `;background:${C.cta};border-color:${C.cta};color:${C.bg};font-weight:700`, '▶ Start it in Claude Code');
+    const b = el('button', BTN + `;background:${C.cta};border-color:${C.cta};color:${C.bg};font-weight:700`, label || '▶ Start it in Claude Code');
     b.type = 'button'; b.onclick = () => run(prompt, meta);
     show([el('span', '', lead || 'Prompt copied.'), b], 15000);
     return true;
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', connect); else connect();
-  window.FrogletStart = Object.freeze({ready, available: () => S.ok, start, run, offer});
+  window.FrogletStart = Object.freeze({ready, available: () => S.ok, start, run, offer, runFor});
 })();

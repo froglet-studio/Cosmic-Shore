@@ -3556,11 +3556,15 @@ function stageOf(q) {
 function ownerOf(area) { const a = ((WB.data && WB.data.areas) || []).find(x => x.id === area); return (a && a.owner) || ''; }
 function ownsIt(owner) { const q = accPerson(WB.me), n = (q ? q.name : String((WB.me && WB.me.name) || '')).toLowerCase(); return !!n && (n.startsWith(owner.toLowerCase()) || n.startsWith('garrett')); }
 function proposalsHTML(p) {
-  const qs = WB.req.filter(q => q.step === 'idea' && q.on === p.id); if (!qs.length) return '';
-  return `<h2>Changes proposed here · ${qs.length}</h2>` + qs.map(q => { const st = stageOf(q), ready = st.k === 'sent' || st.k === 'proposed' || st.k === 'planned';
+  // newest first, the one you just proposed marked, so a press aims at the idea you made (Garrett 2026-12-11: Start hit
+  // an older, already-built idea on the same card)
+  const qs = WB.req.filter(q => q.step === 'idea' && q.on === p.id).sort((a, b) => (a.at || '') < (b.at || '') ? 1 : -1); if (!qs.length) return '';
+  const runOf = q => START() && START().runFor ? START().runFor(q.target) : null;
+  const runNote = run => !run ? '' : run.merged || (run.stage === 'ready' && run.pr) ? `<span class="muted">Built${run.pr && run.pr.url ? ` · <a href="${esc(run.pr.url)}" target="_blank" rel="noopener">PR #${esc(String(run.pr.n || ''))}</a>` : ''}${run.merged ? ' (merged)' : ''}</span>` : run.stage !== 'stopped' ? '<span class="muted">Building now: see Builds, bottom left</span>' : '';
+  return `<h2>Changes proposed here · ${qs.length}</h2>` + qs.map(q => { const st = stageOf(q), ready = st.k === 'sent' || st.k === 'proposed' || st.k === 'planned', run = runOf(q), busy = run && run.stage !== 'stopped', just = WB.justProposed === q.target;
     const btn = (step, label) => mayDo(step) ? `<button class="act" data-dec="${esc(step)}" data-q="${esc(q.id)}">${label}</button>` : mayDo('ask') ? `<button class="act" data-ask="${esc(step)}" data-q="${esc(q.id)}" title="${esc(roleHint(label.toLowerCase()))}">Ask to ${label.toLowerCase()}</button>` : '';
     const own = ownerOf(q.area), mine = !own || ownsIt(own), who = own ? `<div class="muted">Plan and enact: ${esc(own)}${mine ? '' : ` (your choice goes to ${esc(own)} or Garrett)`}</div>` : '';
-    return `<div class="prop-row"><b>${esc(q.name)}</b><span class="stg">${esc(st.w)}</span><div class="muted">${esc(q.note)}</div>${who}<div class="row" style="display:flex;gap:4px;margin-top:4px">${ready && st.k !== 'planned' ? btn('plan', 'Plan') : ''}${ready ? btn('develop', START() ? 'Enact and start' : 'Enact') : ''}${st.k === 'enacted' && START() ? `<button class="act" data-qstart="${esc(q.id)}" title="Start a Claude Code session with this item's prompt">▶ Start in Claude</button>` : ''}<button class="act" data-qcopy="${esc(q.id)}">Copy prompt</button></div></div>`; }).join('');
+    return `<div class="prop-row"${just ? ' style="outline:2px solid var(--cta);border-radius:8px"' : ''}>${just ? '<span class="stg" style="background:var(--cta);color:var(--bg)">Just proposed</span> ' : ''}<b>${esc(q.name)}</b><span class="stg">${esc(st.w)}</span><div class="muted">${esc(q.note)}</div>${who}<div class="row" style="display:flex;gap:4px;margin-top:4px">${ready && st.k !== 'planned' ? btn('plan', 'Plan') : ''}${ready ? btn('develop', START() ? 'Enact and start' : 'Enact') : ''}${runNote(run)}${st.k === 'enacted' && START() && !busy ? `<button class="act" data-qstart=""${esc(q.id)}" title="Start a Claude Code session with this item's prompt">▶ Start in Claude</button>` : ''}<button class="act" data-qcopy="${esc(q.id)}">Copy prompt</button></div></div>`; }).join('');
 }
 function fillT(t, vals) { return String(t || '').replace(/\{(\w+)\}/g, (m, k) => vals[k] != null && vals[k] !== '' ? String(vals[k]) : '…'); }
 // station 9: the atlas and the Unity editor speak ids both ways. The Unity button copies "atlas:<id> <path>"; the
@@ -3622,8 +3626,11 @@ function slugId(t) { return 'a-' + (String(t).toLowerCase().replace(/[^a-z0-9]+/
 async function sendIdea(name, area, note, extra) {
   if (!WB.db) { toastMsg('Not connected to the atlas database: copy the prompt instead.'); return false; }
   if (!mayDo('idea')) { toastMsg(roleHint('proposing')); return false; }
-  try { await WB.db.collection('requests').add({step: 'idea', target: slugId(name), name: String(name).slice(0, 80), area, note: String(note).slice(0, 2000), ...(extra || {}), by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); toastMsg(extra && extra.on ? 'Proposed. It is on this card under Changes proposed here: Enact and start builds it now.' : 'Proposed. It joins the Proposed layer at the next steward run.'); return true; }
+  const target = slugId(name);
+  try { await WB.db.collection('requests').add({step: 'idea', target, name: String(name).slice(0, 80), area, note: String(note).slice(0, 2000), ...(extra || {}), by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); toastMsg(extra && extra.on ? 'Proposed: it is at the top of Changes proposed here on this card.' : 'Proposed. It joins the Proposed layer at the next steward run.'); }
   catch (e) { toastMsg('Could not send: ' + (e && e.message || e)); return false; }
+  WB.justProposed = target;
+  return {target, name: String(name).slice(0, 80), area, note: String(note).slice(0, 2000), ...(extra || {})};
 }
 const VIEW_AREA = {assets: 'art', fleet: 'game', games: 'game', loops: 'game', players: 'game', tools: 'tooling', code: 'tooling', systems: 'tooling', launch: 'launch', data: 'app'};
 function wireActs(el, p, r) {
@@ -3672,7 +3679,12 @@ function wireActs(el, p, r) {
   const w = WB.open.w;
   f.querySelector('[data-wbclose]').onclick = () => { WB.open = null; renderPanel(); };
   f.querySelector('[data-wbcopy]').onclick = () => copyText(fillT(w.prompt, wbVals(f, p, r)));
-  f.querySelector('[data-wbsend]').onclick = async () => { const v = wbVals(f, p, r); const fields = {}; f.querySelectorAll('[data-f]').forEach(x => { fields[x.dataset.f] = x.value.trim().slice(0, 2000); }); if (await sendIdea(fillT(w.title || w.name, v), (w.area_from && cardFact(r, w.area_from)) || w.area || 'art', fillT(w.note, v), {on: p.id, wb: w.id, fields, ...(w.from ? {from: w.from} : {})})) { WB.open = null; renderPanel(); } };
+  f.querySelector('[data-wbsend]').onclick = async () => { const v = wbVals(f, p, r); const fields = {}; f.querySelectorAll('[data-f]').forEach(x => { fields[x.dataset.f] = x.value.trim().slice(0, 2000); }); const sent = await sendIdea(fillT(w.title || w.name, v), (w.area_from && cardFact(r, w.area_from)) || w.area || 'art', fillT(w.note, v), {on: p.id, wb: w.id, fields, ...(w.from ? {from: w.from} : {})});
+    if (!sent) return;
+    WB.open = null; renderPanel();
+    // one press: the idea you just made, enacted and started (start.js writes the enact as you, or asks an editor)
+    if (START() && (mayDo('develop') || mayDo('ask'))) START().offer(promptOf(sent), 'Proposed: it is at the top of Changes proposed here.', {item: sent.target, title: sent.name, on: p.id, area: sent.area}, mayDo('develop') ? '▶ Enact and start it' : '▶ Ask to start it');
+  };
 }
 // ------------------------------------------------------------------------------------------------ Ask: a question to the card
 // The card's Ask action (workbenches.yaml `ask`): a person types a question and gets a short answer from the viewer's own
