@@ -168,6 +168,8 @@ When the pushed output touches a vessel (a map, prefab, class asset, HUD or abil
 - Which commit carries the output, and what §5 checked on it.
 - What was retired, and what was kept with the reason.
 - Anything a human must still do (an unrun tool, an unsaved editor), stated as a blocker.
+- Last, when nothing is left (output pushed, no blocker, nothing running): the `/ship` §6.6 one-line suggestion to
+  archive the thread. A blocker above means no suggestion.
 
 ---
 
