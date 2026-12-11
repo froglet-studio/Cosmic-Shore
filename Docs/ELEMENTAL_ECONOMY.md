@@ -308,7 +308,9 @@ The two gaps were not the same kind of gap, and that mattered:
 ⚠ **The Serpent's magnitude is a placeholder, not a price.** `vesselStripPerElement` (0.1 = one
 petal) is authored on `SniperShotAction.asset` rather than derived from Broadside's price table,
 because this hull has no priced anti-vessel class yet — *what a sniper round is worth* is part of
-the per-vessel Charge pass. Playtest it.
+the per-vessel Charge pass. Playtest it. Since 2026-12-11 the Serpent's Charge scales it (`stripMultiplierAtFullCharge`,
+×1 → ×2: two petals of every element per pilot at Charge 10), read at the shooter's live Charge where the strip is
+decided.
 
 ## 6. The consequence that will surprise you in playtest
 

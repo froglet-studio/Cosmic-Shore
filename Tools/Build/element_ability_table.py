@@ -277,7 +277,7 @@ def scan_symbols(prescanned):
     """Project-wide {property -> backing field} and {field -> code default}.
 
     An endpoint is regularly authored on a DIFFERENT script from the one that reads it
-    (`DeployTeamCrystalActionExecutor` reads `so.CooldownMultiplierAtFullMass`, declared on
+    (`DeployTeamCrystalActionExecutor` reads `so.CooldownMultiplierAtFullTime`, declared on
     `DeployTeamCrystalActionSO`), and that SO carries no elemental site of its own -- so
     resolving the name inside the reading file alone finds nothing and the tool reports a
     scaling site with no numbers. The lookup has to span the project."""

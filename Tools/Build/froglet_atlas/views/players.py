@@ -10,6 +10,16 @@ import froglet_atlas as fa
 LAYER = {"now": ("Today", None), "prop": ("With the proposals", "x"), "plan": ("Planned", "plan")}
 
 
+def summary(steps, most):
+    """The loops a run of steps visits, in order, by their short names: 'social, crew, ratel +2'."""
+    seen = []
+    for s in steps:
+        nm = (s.get("loop") or "").split(".")[-1]
+        if nm and nm not in seen:
+            seen.append(nm)
+    return ", ".join(seen[:most]) + (f" +{len(seen) - most}" if len(seen) > most else "") or "no loop"
+
+
 def build(ctx):
     J = ctx.json("Docs/LoopAtlas/personas/journeys.json", {})
     v = fa.View("players", "Players", "players", order=50, root_name="Our players",
@@ -17,8 +27,9 @@ def build(ctx):
                 kinds={"persona": {"label": "Persona", "color": "#e478c0"}, "journey": {"label": "Journey"},
                        "step": {"label": "Step"}, "fate": {"label": "Fate", "color": "#e8452c"}},
                 status={"churn": "#e8452c", "stay": "#5bd38a"},
-                rels={"loops": "Loop", "risks": "Hole hit"},
+                rels={"visits": "Loop", "risks": "Hole hit"},
                 src=["Docs/LoopAtlas/personas/journeys.json"], color="#e478c0")
+    v.loops_back = None  # the Loops view sums each persona's steps per loop itself (views/loops.py journeys)
     churn_day, visits = {}, {}
     for p in J.get("personas", []):
         pid = f"persona:{p['id']}"
@@ -38,25 +49,41 @@ def build(ctx):
                   m={"steps": len(data.get("steps", [])), **({"churnDay": fate["day"]} if gone else {})})
             if gone:
                 churn_day[jid] = fate["day"]
-            days = {}
-            for i, s in enumerate(data.get("steps", [])):
-                day = s.get("day", 0)
-                did = days.get(day)
-                if did is None:
-                    did = f"{jid}/d{day}"
-                    v.add(did, "journey", f"Day {day}", jid, ly=ly)
-                    days[day] = did
-                loop = s.get("loop")
-                sid = f"{jid}/s{i}"
-                lname = loop
-                v.add(sid, "step", f"{lname}" + (f" ({s.get('via')})" if s.get("via") else ""), did, ly=ly,
-                      d=s.get("note"), f=[["Day", str(day)], ["Minute", str(s.get("minute", ""))],
-                                          ["Loop", " > ".join(s.get("path", []))], ["Seconds", str(s.get("dur_s", ""))],
-                                          ["Hole hit", s.get("hole") or "—"]],
-                      st="churn" if s.get("hole") else None)
-                if loop:
-                    v.rel(sid, "loops", f"L:{loop}", reverse=False)
-                    visits[f"L:{loop}"] = visits.get(f"L:{loop}", 0) + 1
+            steps = data.get("steps", [])
+            # a long journey reads week by week; each day and week is named by what happens in it (its loops), so the
+            # circle says something before you zoom into its steps
+            by_day = {}
+            for i, s in enumerate(steps):
+                by_day.setdefault(s.get("day", 0), []).append((i, s))
+            weekly = len(by_day) > 12
+            for day, its in sorted(by_day.items()):
+                parent = jid
+                if weekly:
+                    wk = max(0, day - 1) // 7 + 1
+                    parent = f"{jid}/w{wk}"
+                    if not v.has(parent):
+                        in_week = [s for d2, ss in by_day.items() if max(0, d2 - 1) // 7 + 1 == wk for _, s in ss]
+                        v.add(parent, "journey", f"Week {wk} · days {(wk - 1) * 7 + 1}–{wk * 7}", jid, ly=ly,
+                              d=f"{len(in_week)} steps on {len({s.get('day') for s in in_week})} days: "
+                                + summary(in_week, 4) + ".",
+                              m={"steps": len(in_week), "minutes": round(sum(s.get("dur_s") or 0 for s in in_week) / 60)},
+                              st="churn" if any(s.get("hole") for s in in_week) else None)
+                did = f"{jid}/d{day}"
+                v.add(did, "journey", f"Day {day}: {summary([s for _, s in its], 3)}", parent, ly=ly,
+                      d=next((s.get("note") for _, s in its if s.get("note")), None),
+                      m={"steps": len(its), "minutes": round(sum(s.get("dur_s") or 0 for _, s in its) / 60)},
+                      st="churn" if any(s.get("hole") for _, s in its) else None)
+                for i, s in its:
+                    loop = s.get("loop")
+                    sid = f"{jid}/s{i}"
+                    v.add(sid, "step", f"{loop}" + (f" ({s.get('via')})" if s.get("via") else ""), did, ly=ly,
+                          d=s.get("note"), f=[["Day", str(day)], ["Minute", str(s.get("minute", ""))],
+                                              ["Loop", " > ".join(s.get("path", []))], ["Seconds", str(s.get("dur_s", ""))],
+                                              ["Hole hit", s.get("hole") or "—"]],
+                          st="churn" if s.get("hole") else None)
+                    if loop:
+                        v.rel(sid, "visits", f"L:{loop}", reverse=False)
+                        visits[f"L:{loop}"] = visits.get(f"L:{loop}", 0) + 1
             if gone:
                 v.add(f"{jid}/fate", "fate", f"Leaves, day {fate['day']}", jid, d=fate.get("why"), ly=ly, st="churn")
     v.lens_add("churn-day", "Day they leave", churn_day, unit="day", rollup="min")

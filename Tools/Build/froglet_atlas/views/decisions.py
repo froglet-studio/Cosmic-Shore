@@ -126,4 +126,5 @@ def build(ctx):
     v.lens_add("locked-per-doc", "LOCKED rules", locked_by_doc, unit="rules")
     v.lens_add("decisions-by-person", "Decisions said", by_person, unit="decisions")
     v.lens = "decisions-per-doc"
+    v.loops_back = "decidedBy"  # a loop lists the decisions about it under Decided by
     return v
