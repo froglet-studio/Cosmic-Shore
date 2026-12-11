@@ -32,7 +32,9 @@ LORE = REPO / "Docs" / "Lore"
 PEOPLE = REPO / "Docs" / "Pilots" / "art" / "scenes" / "people.json"
 CATALOG = REPO / "Assets" / "_Scripts" / "Data" / "Inventory" / "FactionCatalog.cs"
 LAYERS = ("canon", "planned", "proposed")
-KINDS = ("concept", "faction-type", "faction", "place", "era", "event", "thing")
+KINDS = ("concept", "faction-type", "faction", "place", "era", "event", "thing", "person")
+TRADES = ("trades_with", "preys_on")
+CITE = re.compile(r"^(figma|notion|drive|rule|L|law|finding):\S+$")
 ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 ATLAS_ID = re.compile(r"^([A-Za-z]+:|bucket:)")
 DOMAIN_WORD = {"Ruby": "freedom", "Gold": "commerce", "Jade": "order"}
@@ -206,6 +208,27 @@ def check(quiet: bool = False) -> list[str]:
             for r in e.get(key, []) or []:
                 if r not in ids:
                     errs.append(f"{e['id']}: {key} unknown lore id {r}")
+        # trades between faction types (finding:faction-trades): each names a known type, says what it does, cites a source
+        for key in TRADES:
+            for t in e.get(key, []) or []:
+                for k in ("to", "against"):
+                    if k in t and (t[k] not in ids or ids[t[k]].get("kind") != "faction-type"):
+                        errs.append(f"{e['id']}: {key} {k} {t[k]!r} is not a faction-type lore id")
+                if not t.get("does"):
+                    errs.append(f"{e['id']}: {key} to {t.get('to')} says nothing in `does`")
+                if t.get("layer", e.get("layer")) not in LAYERS:
+                    errs.append(f"{e['id']}: {key} to {t.get('to')} has layer {t.get('layer')!r}")
+                src = str(t.get("source", ""))
+                if not (CITE.match(src) or (REPO / src).exists()):
+                    errs.append(f"{e['id']}: {key} to {t.get('to')} cites no source")
+        # `cites`: sources outside the repo (a board, a Notion page, a ledger rule), as atlas ids
+        for c in e.get("cites", []) or []:
+            if not CITE.match(str(c.get("id", "") if isinstance(c, dict) else c)):
+                errs.append(f"{e['id']}: cites {c!r} is not an atlas id (figma:, notion:, rule:, ...)")
+        # `questions`: what lore was asked and what it answers; an open one has no `answer`
+        for q in e.get("questions", []) or []:
+            if not q.get("q"):
+                errs.append(f"{e['id']}: a question with no `q`")
     # drift against the game
     cat, ppl = catalog(), people()
     if ids:
@@ -320,6 +343,18 @@ def self_test() -> int:
         all_entries = real
     good = any("unknown lore id nope" in e for e in errs) and any("canon names no source" in e for e in errs)
     print(("  ok   " if good else "  FAIL ") + "refuses a dangling ref and canon without a source")
+    ok &= good
+    fake = [{"id": "faction-type-a", "name": "A", "kind": "faction-type", "layer": "proposed", "summary": "s",
+             "trades_with": [{"to": "faction-type-nope", "does": "sells", "source": "figma:X#1:2"}],
+             "preys_on": [{"to": "faction-type-a", "does": "", "source": "nowhere"}]}]
+    all_entries = lambda: fake  # noqa: E731
+    try:
+        errs = check(quiet=True)
+    finally:
+        all_entries = real
+    good = any("not a faction-type lore id" in e for e in errs) and any("says nothing" in e for e in errs) and \
+        any("cites no source" in e for e in errs)
+    print(("  ok   " if good else "  FAIL ") + "refuses a trade with an unknown type, no words or no source")
     ok &= good
     return 0 if ok else 1
 

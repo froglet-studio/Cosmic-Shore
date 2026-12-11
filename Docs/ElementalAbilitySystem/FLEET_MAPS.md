@@ -621,13 +621,13 @@ because that tool reads assets.
 
 | Element | Ability | Quantitative | L5 upgrade |
 |---|---|---|---|
-| Charge | **Shove** (the dash's plate; the class is still `ScarabCavitationBlast`) | **since 2026-11-11 the shove's cooldown**, 4.25 s at rest → **2.125 s at L10** (2.5 → 1.25 until 2026-11-19, when the Broadside judge put the knee at 4.25 s) (`cooldownSeconds` × `cooldownScale` ×1 → ×0.5, floored ×0.25, on `Scarab.prefab`'s `ScarabCavitationBlast`, read at the replicated level and snapshotted when the plate fires); the debuff is the flat price. 2026-10-29 to 2026-11-10 it was the debuff, ×1 → ×2.5 (`magnitudeAtFullCharge`), retired as too coarse to tune | **Backdraft** — the plate claims its mirror image behind the hull: push AND pull, the cylinder doubled (`ScarabCavitationBlast.PlateMirrors`, per fire) |
-| Mass | **Switch** | ring aperture (`switchScale` ElementalFloat 1→2.5) | **Sun Cores** — a scored switch's dais rises WITH its super-shielded suns (`ScarabSwitch.LaysDaisElement`, snapshot at placement) |
+| Charge | **Shove** (the dash's plate; the class is still `ScarabCavitationBlast`) | **since 2026-12-11 the plate's WIDTH**, ×1 → **×1.5 at L10** (`plateRadiusScale` on `Scarab.prefab`, read at the replicated level when the plate fires; canon finding:tempo-leaks). From 2026-11-11 to 2026-12-10 Charge was the shove's cooldown, which now reads **Time** with the same numbers: 4.25 s at rest → **2.125 s at L10** (2.5 → 1.25 until 2026-11-19, when the Broadside judge put the knee at 4.25 s) (`cooldownSeconds` × `cooldownScale` ×1 → ×0.5, floored ×0.25, on `Scarab.prefab`'s `ScarabCavitationBlast`, read at the replicated level and snapshotted when the plate fires); the debuff is the flat price. 2026-10-29 to 2026-11-10 it was the debuff, ×1 → ×2.5 (`magnitudeAtFullCharge`), retired as too coarse to tune | **Backdraft** — the plate claims its mirror image behind the hull: push AND pull, the cylinder doubled (`ScarabCavitationBlast.PlateMirrors`, per fire) |
+| Mass | **Switch** | the payout **dais** size (`switchScale` ElementalFloat 1→2.5 on the radius the rosette is built on; the ring's mouth is flat since 2026-12-11, canon finding:scarab-swapped — it was the ring aperture before) | **Sun Cores** — a scored switch's dais rises WITH its super-shielded suns (`ScarabSwitch.LaysDaisElement`, snapshot at placement) |
 | Space | **Nucleus Seeding** (balls of your domain embedded in the nucleus membrane) | seeded **ball size**, ×1 → **×4 at L10** (`ScarabBallForge.SizeScaleFor`, a `static readonly ElementalFloat`) | **Core Breaker** — your balls destroy super-shielded prisms and fly on (`AstroLeagueBall` replicated stamp, set when the ball is seeded or forged) |
-| Time | **Throttle** | top speed of the throttle ramp (`ThrottleScalerMultiplier` 1→1.5; shipped band 216 → 324) | **Snap Dash** — double-tap the throttle: 500 u/s along the nose (5× the old 100), 5 s cooldown |
+| Time | **Throttle** | top speed of the throttle ramp (`ThrottleScalerMultiplier` 1→1.5; shipped band 216 → 324); since 2026-12-11 also the **shove's recharge**, 4.25 s → 2.125 s at L10 (`ScarabCavitationBlast.cooldownScale`, moved from Charge) | **Snap Dash** — double-tap the throttle: 500 u/s along the nose (5× the old 100), 5 s cooldown |
 
 **The right-stick dash is base kit and has no cooldown** — it is not a map row. Only the
-cavitation blast riding it is paced, which is the Charge row. Snap Dash is the *throttle's*
+cavitation blast riding it is paced, by Time since 2026-12-11 (it was the Charge row). Snap Dash is the *throttle's*
 upgrade, not the dash's; do not conflate them.
 
 Superseded passes (kept for the record): the vessel was "Mantis", Astro-League-only, with a single
@@ -645,9 +645,9 @@ One parameter per element, each an `ElementalFloat` on `ThresherConfigSO` read w
 
 | Element | Ability (input) | Scales | Level 5 | Gated at |
 |---|---|---|---|---|
-| Charge | **Wrecking Ball** (passive) — the ball and chain also reach enemy vessels: a scored Strike that steals petals | petals stolen per enemy-vessel hit 1 → 3 per element | **Magnet** — the free ball is drawn toward the nearest enemy vessel | `ThresherExecutor.MagnetActive` |
+| Charge | **Wrecking Ball** (passive) — the ball and chain also reach enemy vessels: a scored Strike that steals petals | smash speed ×1 → ×0.6 (turns red on a lazier swing) and, since 2026-12-11, the largest blast the chain's bank can buy ×4 → ×8 diameter | **Magnet** — the free ball is drawn toward the nearest enemy vessel | `ThresherExecutor.MagnetActive` |
 | Mass | **Mass Mode** (A, toggle; spawns on) — the ball steals rival prisms, shields its own, lays a trail and banks the chain's energy instead of exploding | Mass Mode trail prism size ×1 → ×2 | **Armoured Trail** — those trail prisms are laid shielded | `ThresherExecutor.ArmouredTrailActive` |
-| Space | **Winch** (RT) — the chain, taut or slack, slices rivals and shields own mass; the Space card shows the banked explosion radius | largest blast the chain's bank can buy ×4 → ×8 diameter | **Breaker** — a red ball's direct hit destroys super-shielded prisms | `ThresherExecutor.BreakerActive` |
+| Space | **Winch** (RT) — the chain, taut or slack, slices rivals and shields own mass; the Space card shows the banked explosion radius | how far the slack chain lets the ball out ×1 → ×1.4 (since 2026-12-11; was the largest blast) | **Breaker** — a red ball's direct hit destroys super-shielded prisms | `ThresherExecutor.BreakerActive` |
 | Time | **Plant** (LT) — a fast spin hands the camera to the launch view; LT up launches from the chosen point | orbit spin-up rate and cap ×1 → ×1.75 (how fast it winds up to launch) | **open (design needed)** — "Perfect Release" retired 2026-10-13: every aimed launch now leaves ×4.8 (`launchBoost`), so the timing reward it was is gone | — (gate deleted) |
 
 Re-cut 2026-10-13 (round 3, Garrett's spec). Retired with their gates: Charge "Lit", Mass "Wrecker",

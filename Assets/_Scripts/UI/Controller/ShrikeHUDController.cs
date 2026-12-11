@@ -42,10 +42,12 @@ namespace CosmicShore.UI
             var mode = shrike.CurrentMode;
             int missiles = shrike.MissilesReady;
             view.SetMissileCount(missiles);
-            view.SetCharge(missiles > 0 ? 1f : 0f, mode == ShrikeExecutor.Mode.Charge);
+            // Each card is its ability's mark on the map (2026-12-11, finding:shrike-crossed): Charge the Void Lance,
+            // Space the Targeting Array.
+            view.SetCharge(shrike.Lance01, mode == ShrikeExecutor.Mode.Lance);
             view.SetMass(shrike.Nest01, shrike.Docked);
-            view.SetSpace(shrike.Lance01, mode == ShrikeExecutor.Mode.Space);
-            view.SetTime(shrike.Sling01, mode == ShrikeExecutor.Mode.Time);
+            view.SetSpace(missiles > 0 ? 1f : 0f, mode == ShrikeExecutor.Mode.Paint);
+            view.SetTime(shrike.Sling01, mode == ShrikeExecutor.Mode.Sling);
             view.SetDomainColor(ResolveDomainSignalColor());
             view.SetKit(shrike.Painting && shrike.Locked && missiles > 0, shrike.Docked, shrike.FloraCount > 0,
                         shrike.Lancing, shrike.Tethering, shrike.Slinging);
