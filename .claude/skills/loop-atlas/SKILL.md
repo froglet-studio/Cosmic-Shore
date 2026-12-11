@@ -86,6 +86,15 @@ merges:
    to `db`, `room` and `user`; `read_declaration` shows it. Without it the pages fall back to Copy prompt. Read the artifact first, as it
    may have been edited. Never send `index.html` = the classic map again: that would hide every other view.
 
+**Limits and file packs (2026-12-11).** The map artifact holds at most 512 files and 256 MiB. The artifact build
+(`--html`, not `--web`) therefore copies the Code Atlas into the page folder and ships the files it owns outright in
+packs (`Tools/Build/froglet_atlas/packs.py`): `code/shards/**` in ~27 `packs/code-shards-NN.json`, `full/*.json` and
+`meshes.json` gzipped in `packs/full-NN.json` / `packs/meshes-00.json`, all listed in `packs.json`. A small loader at
+the top of `froglet.template.html` and `atlas.template.html` answers `fetch()`/`<img src>` of a packed path from its
+pack. Publish `packs.json` + `packs/**` together, and `remove` the loose files they replace. Never publish a packed
+path as a loose file (the pack wins); never pack a folder another session publishes (views/**). Before a publish, read
+the live `views/atlas.json` and keep the views the build lacks (labs; people and time unless history-out was built).
+
 The page keeps its notes database. Never publish a second map.
 
 The map's **Code** rings read the Code Atlas files next to the page (`Docs/LoopAtlas/CODE.md`). To refresh them:
