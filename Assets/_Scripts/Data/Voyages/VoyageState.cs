@@ -65,6 +65,11 @@ namespace CosmicShore.Data
         /// <summary>Jobs finished since the last dock: what the dock pays in wallet crystals (P10, one currency;
         /// <c>RetentionPay.VoyageWalletCrystals</c>). Lost with the haul when the voyage is given up.</summary>
         public int JobsDoneSinceDock;
+        /// <summary>The difficulty (1-9) the last job this crew succeeded at sailed at (its pick, else its pilot's
+        /// recommendation); 0 before the first. The port board always offers one job recommended at or below it (the
+        /// lowest recommendation while it is 0; <c>VoyageRules.EasyBar</c>, Loop Atlas voy.port hole 1). A record saved
+        /// before it loads 0, which reads as never finished.</summary>
+        public int LastFinishedDifficulty;
         /// <summary>A voyage waiting at sea (P13, voyage chapters): the leg's worlds, saved when the leg began. Empty when
         /// no waypoint waits.</summary>
         public List<int> WaypointRoute = new();

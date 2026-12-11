@@ -111,9 +111,11 @@ namespace CosmicShore.Data
             var usedNews = new List<NewsItem>();
             var usedTo = new List<string>();
             var drawn = new HashSet<string>();
+            var drawnBy = new List<string>();
             void Draw(string pilotId, VoyageJob job)
             {
                 board.Add(job);
+                drawnBy.Add(pilotId);
                 if (job.Source != null) usedNews.Add(job.Source);
                 if (job.Carried != null) usedNews.Add(job.Carried);
                 usedTo.Add(job.To);
@@ -158,11 +160,96 @@ namespace CosmicShore.Data
             }
 
             // Work every squad is offered, whoever is seated (Crystal Run), before the way home.
-            board.AddRange(VoyageRaid.AlwaysOffered(state, content, here, seatedPilotIds, usedTo));
+            var always = VoyageRaid.AlwaysOffered(state, content, here, seatedPilotIds, usedTo);
+            // One job is always within the squad's reach: at or below the last difficulty it finished (voy.port hole 1).
+            KeepOneWithinReach(state, content, here, ledger, board, drawnBy, always);
+            board.AddRange(always);
 
             if (state.At != state.Home && content.Location(state.Home) != null)
                 board.Add(ReturnJob(state, content));
             return board;
+        }
+
+        /// <summary>
+        /// The highest recommended difficulty the board must offer at least one job at or under: the difficulty the crew
+        /// last finished a job at, never under the lowest a pilot recommends (an intensity 1 course), and that lowest
+        /// while the crew has finished nothing (Loop Atlas voy.port hole 1).
+        /// </summary>
+        public static int EasyBar(VoyageState state)
+        {
+            int lowest = VoyageDifficulty.Recommended(1);
+            int last = state?.LastFinishedDifficulty ?? 0;
+            return last > 0 ? Math.Max(lowest, VoyageDifficulty.Clamp(last)) : lowest;
+        }
+
+        /// <summary>
+        /// Keep one job on <paramref name="board"/> (with <paramref name="always"/>, the work every squad is offered)
+        /// recommended at or below <see cref="EasyBar"/>. When none is, one pilot's job is re-picked from the same
+        /// pilot's own candidates (the ones <see cref="Candidates"/> already ranks, so nothing is added to the pool),
+        /// trying the last seat first so the lead pilot's pick stands: that pilot's best-ranked job within reach. When no
+        /// pilot has one, the easiest candidate any pilot has replaces that pilot's job if it is easier than the board's
+        /// easiest. When even that is above the bar (no course from here runs that cool), the easiest job is recommended
+        /// at the bar, its course intensity and pay following (<see cref="VoyageDifficulty.At"/>): the same job, never a
+        /// new one. Seeded by the same state as the board, so a board re-read is the same board.
+        /// </summary>
+        static void KeepOneWithinReach(VoyageState state, VoyageContent content, VoyageLocation here, PortLedger ledger,
+            List<VoyageJob> board, List<string> drawnBy, List<VoyageJob> always)
+        {
+            int bar = EasyBar(state);
+            int easiest = int.MaxValue;
+            foreach (var j in board) if (j != null) easiest = Math.Min(easiest, VoyageSea.DifficultyOf(j));
+            foreach (var j in always) if (j != null) easiest = Math.Min(easiest, VoyageSea.DifficultyOf(j));
+            if (easiest <= bar || board.Count == 0) return;
+
+            int fallbackSlot = -1;
+            VoyageJob fallback = null;
+            int fallbackDifficulty = easiest;
+            for (int slot = board.Count - 1; slot >= 0; slot--)
+            {
+                var person = content.Person(drawnBy[slot]);
+                if (person == null) continue;
+                // What the other jobs on the board already hold, so the re-pick takes no news or place twice.
+                var usedNews = new List<NewsItem>();
+                var usedTo = new List<string>();
+                for (int i = 0; i < board.Count; i++)
+                {
+                    if (i == slot || board[i] == null) continue;
+                    if (board[i].Source != null) usedNews.Add(board[i].Source);
+                    if (board[i].Carried != null) usedNews.Add(board[i].Carried);
+                    usedTo.Add(board[i].To);
+                }
+                foreach (var j in always) if (j != null) usedTo.Add(j.To);
+                foreach (var option in Candidates(state, content, here, ledger, person, usedNews, usedTo, forRival: false))
+                {
+                    if (option == null || usedTo.Contains(option.To)) continue;
+                    int d = VoyageSea.DifficultyOf(option);
+                    if (d <= bar)
+                    {
+                        board[slot] = option;
+                        return;
+                    }
+                    if (d < fallbackDifficulty)
+                    {
+                        fallbackDifficulty = d;
+                        fallback = option;
+                        fallbackSlot = slot;
+                    }
+                }
+            }
+            if (fallback != null) board[fallbackSlot] = fallback;
+
+            // No pilot here has work that easy (every course from this port runs hotter than the bar): the easiest
+            // pilot's job is recommended at the bar instead, its course and pay following as a pick on the voyage page
+            // would (VoyageDifficulty.At). The Kaiju is never offered easier (DEPTH.md §3).
+            int easySlot = -1, easyDifficulty = int.MaxValue;
+            for (int slot = board.Count - 1; slot >= 0; slot--)
+            {
+                var j = board[slot];
+                if (j == null || j.IsReturn || j.Source?.Tag == NewsTag.Kaiju) continue;
+                int d = VoyageSea.DifficultyOf(j);
+                if (d < easyDifficulty) { easyDifficulty = d; easySlot = slot; }
+            }
+            if (easySlot >= 0 && easyDifficulty > bar) board[easySlot] = VoyageDifficulty.At(board[easySlot], bar);
         }
 
         /// <summary>
@@ -1119,6 +1206,8 @@ namespace CosmicShore.Data
                 if (ok) state.AddOwed(t.RewardElement, job.Pay > 0 ? job.Pay : t.Reward);
                 if (ok) state.Log.JobsDone++; else state.Log.JobsFailed++;
                 if (ok) state.JobsDoneSinceDock++;
+                // The level the squad has shown it can finish: the next board keeps one job at or below it.
+                if (ok) state.LastFinishedDifficulty = VoyageSea.DifficultyOf(job);
 
                 // Standing and notoriety (DEPTH.md §6).
                 if (t.Faction != FactionType.None && t.StandingDelta != 0)
