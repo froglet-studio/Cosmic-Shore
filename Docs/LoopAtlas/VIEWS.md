@@ -70,6 +70,7 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `day:` `week:` `month:` | a span of time (`week:2026-W48`, ISO dates) | `month:2026-11` | time view (time thread) |
 | `commit:` `pr:` | a commit (short sha) or a pull request number | `pr:2272` | people / time views |
 | `lore:` | a lore entry in `Docs/Lore/*.yaml` (`lore:<id>`), a domain (`lore:domain/<Ruby|Gold|Jade>`), a pilot's story (`lore:pilot/<CALLSIGN>`, `x` = its `pilot:`) | `lore:hypersea`, `lore:pilot/ENSIGN` | lore view (`lore.py`) |
+| `artifact:` | a claude.ai artifact by its link id: the library's (`Docs/Artifacts/artifacts.json`) or one linked from a doc, named by the bold title or link text before the link | `artifact:25CvRSxBrjcxEUngEiCzEn` | tools view (`tools.py`) |
 | `I:` | an idea: an item of `model/items.yaml` (`I:<item id>`), a proposal (`I:P<n>`), a loop's proposed change or a new loop (`I:loop/<loop id>`) | `I:kit-drift`, `I:P6` | ideas view |
 | `job:` `exp:` | an experiment: a Froglet Compute job (`Docs/Compute/jobs/<id>.json`), a sim, sweep, harness or lab rig in `Tools/Build` (by file or folder name) | `job:drive-rhino-regatta`, `exp:loop_timescale_sim` | ideas view |
 | `qa:` `playtest:` `build:` `test:` `ci:` `scene:` | a QA backlog item (`qa:QA-…`), a submitted test session (`playtest:<results file>`), the build it ran on (`build:<sha>`), an edit-mode suite (`test:<Suite>`), a workflow's last run (`ci:<file>`, `x` = its `wf:`), an Amoebius test scene (`scene:<Mode>/I<n>`, one card at one intensity) | `qa:QA-EDITMODE-TESTS`, `test:RearViewLawTests`, `scene:SkimRace/I2` | tests view |
@@ -226,7 +227,9 @@ finds stories that contradict canon (a pilot naming another faction's word); the
 they question. The world bucket uses `form: web`: a force layout of its sibling links inside the circle. A pilot's
 circle shows the portrait; the card shows the whole painted scene (`big`), both bundled as `portraits.json` and
 `scenes.json` (`lore.py pictures`, run before `froglet_atlas build --html`). The lore workbench edits an entry,
-proposes a new one, or asks a question.
+proposes a new one, or asks a question. The HyperSea's galaxy, physics and Tumult sources (the Voyage Board, Fact Sheet, Lore Bible, Etherion
+Laws and Tumult World Model artifacts) are kept as repo copies in `Docs/Lore/HyperSea/` (README: what is canon, planned
+and open); lore entries cite them and name each artifact in `shown_in` (`artifact:<id>`).
 
 ### 5.5 Ideas and experiments
 

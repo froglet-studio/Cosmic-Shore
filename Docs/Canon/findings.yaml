@@ -400,3 +400,154 @@ findings:
     suggest: >-
       Treat Docs/TEAM.json as the source; mark the board as history in the planning flow.
     check: null
+
+  # --- From the HyperSea sources brought in 2026-12-11 (Docs/Lore/HyperSea/README.md)
+  - id: finding:hypersea-k-stale
+    title: The lore skill draft and a project note still say the sea is compressed 7.9e13 times; the Fact Sheet says 8.4e7
+    kind: stale
+    law: law:one-sea
+    severity: low
+    says: >-
+      The first draft of the scale anchors put compression at k = 7.9e13. The Fact Sheet replaced it with 8.4e7, the
+      factor at which interstellar hydrogen feels exactly like water, and every perceived number (a cell as 2.25
+      million km, light as 3.6 m/s) follows from it. The shared lore skill draft still quotes the old number, so a
+      session that loads it derives a different sea.
+    evidence:
+      - {id: f:Docs/Lore/HyperSea/LORE_SKILL_DRAFT.md, at: '2026-11-01', says: 'Scale anchors table: compression k ~ 7.9e13.'}
+      - {id: f:Docs/Lore/HyperSea/FACT_SHEET.md, at: '2026-11-06', says: 'k = 8.4e7 in open HyperSea; perceived g/cm3 equal real atoms per cm3.'}
+      - {id: f:Docs/Lore/HyperSea/LORE_BIBLE.md, at: '2026-11-07', says: 'Decision 6: correct the skill to 8.4e7.'}
+    targets: [lore:compression, f:Docs/Lore/HyperSea/LORE_SKILL_DRAFT.md]
+    suggest: >-
+      Correct the skill's table to k = 8.4e7 before it is installed, and point it at lore:compression.
+    check: null
+
+  - id: finding:cell-lattice-answered
+    title: BCC or FCC cells, still open on Garrett's card, was answered by the voyages owner a week later
+    kind: question
+    law: law:one-sea
+    severity: low
+    says: >-
+      Garrett asked for FCC cells on 2026-11-06; the board was built BCC because the truncated octahedron it draws is
+      BCC's cell (FCC's is the rhombic dodecahedron), and the choice was put to him as VOYAGE_BOARD.md decision 10 and
+      the Lore Bible's decision 2. On 2026-11-13 Shombith, who had taken over Voyages, asked for "a Kelvin foam BCC
+      structure", and the board and HyperSeaCells.cs now build a loosened BCC foam. The newer owner's word answers the
+      question; the two decision lists still show it as open.
+    evidence:
+      - {id: f:Docs/Voyages/VOYAGE_BOARD.md, at: '2026-11-07', says: 'Decision 10: truncated octahedra are BCC''s cells, not FCC''s; confirm or switch.'}
+      - {id: f:Docs/Voyages/VOYAGE_BOARD.md, at: '2026-11-13', says: 'Section 4d: Shombith asked for the cells to pack in a Kelvin foam BCC structure; built in cells.js and HyperSeaCells.cs.'}
+      - {id: f:Docs/Lore/HyperSea/LORE_BIBLE.md, at: '2026-11-07', says: 'Decision 2: cells on a BCC lattice, not FCC (recommended).'}
+    targets: [lore:cell-foam, f:Docs/Voyages/VOYAGE_BOARD.md]
+    suggest: >-
+      Garrett confirms BCC; mark decision 10 and Lore Bible decision 2 answered.
+    check: null
+
+  - id: finding:courses-on-hexagons
+    title: Cells are drawn as a 3D foam, but courses are still routed and timed on the old flat hexagons
+    kind: drift
+    law: law:one-sea
+    severity: medium
+    says: >-
+      The board and the Unity Voyage window draw the sea as 3D cells, yet a course's cells, minutes and crossings are
+      still counted on the 20 ly hexagon grid the board started with. A player can count cells on the chart that the
+      voyage's time does not match.
+    evidence:
+      - {id: f:Docs/Voyages/VOYAGE_BOARD.md, at: '2026-11-08', says: 'Decision 11: route and time courses on the 3D cells instead of the hexagons.'}
+      - {id: f:Docs/Voyages/VoyageBoard/deepzoom/cells.js, at: '2026-11-27', says: 'The foam is built; routing does not read it.'}
+    targets: [lore:voyage-chart, lore:cell-foam]
+    suggest: >-
+      Route and time courses over cell lookups (cellAt) on the board and in HyperSeaCells.cs, once decision 11 is yes.
+    check: null
+
+  - id: finding:voyage-legs-short
+    title: A voyage leg sails 1-2 cells in play while its real places are 27-62 cells apart
+    kind: inconsistency
+    law: law:continuity
+    severity: medium
+    says: >-
+      Canon puts the Ark at one cell a minute, and the chart shows the real distance between a voyage's places. The
+      Arkway still sails each leg in 1-2 cells, so the time a crew spends is not the distance the chart says it
+      covered.
+    evidence:
+      - {id: f:Docs/Voyages/VOYAGE_BOARD.md, at: '2026-11-01', says: 'Decision 8: the slice''s lanes sail 1-2 cells while the real sea puts the same places 27-62 cells apart.'}
+      - {id: f:Docs/Lore/HyperSea/FACT_SHEET.md, at: '2026-11-01', says: 'The Ark sails 20 ly a minute, one cell a minute.'}
+    targets: [lore:ark, lore:voyage-chart]
+    suggest: >-
+      Garrett picks one: keep short legs and say on the card that the Ark is under way between them, or make a leg's
+      length its real cells.
+    check: null
+
+  - id: finding:hypersea-dimension-stale
+    title: The HyperSea Design Document still calls the sea a parallel dimension
+    kind: stale
+    law: law:one-sea
+    severity: low
+    says: >-
+      The Project Brief and the Initial Onboarding say the HyperSea is our own galaxy seen at cosmic scale, not another
+      dimension, and lore:hypersea now says so. The older Design Document's heading still reads "a quasi-parallel
+      dimension".
+    evidence:
+      - {id: notion:2af40e33b3f580329d5cc26a19c82fd2, at: '2026-07-03', says: 'The Hypersea Design Document: a quasi-parallel dimension.'}
+      - {id: notion:31140e33b3f58147a6f6ee7aafe3f3b9, at: '2026-05-01', says: 'Project Brief: the HyperSea is not a dimension.'}
+      - {id: notion:31140e33b3f5819ebee6ee3a48b754d0, at: '2026-10-06', says: 'Initial Onboarding: the galaxy compressed to the density of a liquid.'}
+      - {id: f:Docs/Lore/HyperSea/LORE_BIBLE.md, at: '2026-11-07', says: 'Decision 4: update the Design Document heading.'}
+    targets: [lore:hypersea, lore:milky-way, notion:2af40e33b3f580329d5cc26a19c82fd2]
+    suggest: >-
+      Edit the Notion heading, or mark the page superseded on that point.
+    check: null
+
+  - id: finding:voyage-board-artifact-behind
+    title: The published Voyage Board is two weeks behind the board in the repo
+    kind: drift
+    law: law:one-sea
+    severity: low
+    says: >-
+      The repo board has the wet foam (Shombith's cells, 2026-11-13, merged 2026-11-27); the artifact everyone opens is
+      still version 11 of 2026-11-07, with even octahedra. Anyone judging the cells from the link sees the old look.
+    evidence:
+      - {id: f:Docs/Voyages/VOYAGE_BOARD.md, at: '2026-11-13', says: 'The committed board is no longer byte for byte the artifact''s version 11; that artifact was not republished.'}
+      - {id: artifact:25CvRSxBrjcxEUngEiCzEn, at: '2026-11-07', says: 'Last published version.'}
+    targets: [lore:voyage-chart, artifact:25CvRSxBrjcxEUngEiCzEn]
+    suggest: >-
+      Republish the artifact from Docs/Voyages/VoyageBoard/voyage-board.html (Garrett's OK).
+    check: null
+
+  - id: finding:etherion-names
+    title: Etherion, petal and crystal mean different things in lore and in the etherion-laws proposal
+    kind: question
+    law: law:one-sea
+    severity: medium
+    says: >-
+      In lore an Etherion is the player's word for a crystal and a petal is a vessel's life. The Etherion Laws propose
+      muton for one quantum, etherion for the particle family and petal for one game crystal, and the Lore Bible
+      (from Notion Onboarding) makes etherions a third particle class that crystallises. Until one set of words is
+      chosen, a writer can use "petal" for two different things.
+    evidence:
+      - {id: lore:etherion, at: '2026-12-09', says: 'The player''s word for a crystal; a heart is worth one petal.'}
+      - {id: lore:petals, at: '2026-12-09', says: 'A vessel''s life.'}
+      - {id: f:Docs/Lore/HyperSea/ETHERION_LAWS.md, at: '2026-11-01', says: 'Names (proposed): muton = one quantum, etherion = the family, petal = one game crystal.'}
+      - {id: f:Docs/Lore/HyperSea/LORE_BIBLE.md, at: '2026-11-07', says: 'Decision 7: names muton, etherion, petal.'}
+    targets: [lore:etherion, lore:petals, lore:etherion-laws]
+    suggest: >-
+      Keep lore's meanings (a crystal is an Etherion, a petal is life) and let the laws use "muton" for the quantum;
+      Garrett decides.
+    check: null
+
+  - id: finding:hypersea-decisions-open
+    title: About fifty HyperSea lore and map decisions have waited on Garrett since early November
+    kind: question
+    law: law:one-sea
+    severity: medium
+    says: >-
+      The Voyage Board (11), the Fact Sheet (4 assumptions and the k-with-depth law), the Etherion Laws (3), the Tumult
+      World Model (5) and the Lore Bible (24, overlapping the others) each end with decisions for Garrett. None has an
+      answer recorded. Their proposals are in lore as `proposed` (dashed), so nobody builds on them as canon, but
+      regional design (pirates, kaiju) and path work wait on the biggest: Tumult's lens and Keel, every star has a
+      shore, Saga Year 1, and short legs against real cells.
+    evidence:
+      - {id: f:Docs/Lore/HyperSea/LORE_BIBLE.md, at: '2026-11-07', says: 'Decisions for Garrett, 24 calls, biggest first.'}
+      - {id: f:Docs/Voyages/VOYAGE_BOARD.md, at: '2026-11-08', says: 'Section 5, open decisions 1-11.'}
+      - {id: f:Docs/Lore/HyperSea/TUMULT_WORLD_MODEL.md, at: '2026-11-01', says: 'Decisions for Garrett 1-5.'}
+    targets: [lore:keel, lore:shore, lore:saga-calendar, lore:kaiju, lore:height-lanes, lore:the-heart, lore:etherion-laws]
+    suggest: >-
+      Answer the Lore Bible's list by number (it covers most of the others); move each yes to canon in world.yaml.
+    check: null

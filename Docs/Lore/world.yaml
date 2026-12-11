@@ -11,19 +11,24 @@ entries:
     kind: concept
     layer: canon
     summary: >-
-      The space Cosmic Shore is set in. Its life is celestial, not of Earth: every lifeform is grown round an Etherion,
-      has no sense of up, and lives or dies by the food web.
-    sources: [Docs/claude/ECOSYSTEM_DESIGN_PRINCIPLES.md, .claude/skills/fauna-creation/SKILL.md]
-    refs: [cell, etherion, lifeform]
+      The space Cosmic Shore is set in: our own Milky Way, seen by beings expanded to cosmic scale, one living body of
+      about 1.9 billion cells. Its life is celestial, not of Earth: every lifeform is grown round an Etherion, has no
+      sense of up, and lives or dies by the food web.
+    sources: [Docs/claude/ECOSYSTEM_DESIGN_PRINCIPLES.md, .claude/skills/fauna-creation/SKILL.md,
+      Docs/Lore/HyperSea/LORE_BIBLE.md, Docs/Lore/HyperSea/FACT_SHEET.md]
+    refs: [cell, etherion, lifeform, milky-way, expansion]
+    shown_in: [artifact:GA2ST3w5QkwWEf4bSqv5Nm, f:Docs/Lore/HyperSea/README.md]
   - id: cell
     name: Cells
     kind: concept
     layer: canon
     summary: >-
       The living volumes of the HyperSea where play happens: each holds its flora, fauna, crystals and prisms, and its
-      phase moves with how full it is. Pilots' homes sit inside cells, some the size of a valley.
-    sources: [Docs/ECOSYSTEM.md, Docs/Pilots/art/scenes/people.json]
-    refs: [hypersea, lifeform, prism]
+      phase moves with how full it is. Pilots' homes sit inside cells, some the size of a valley. A cell is 20 light
+      years across and 2,400 game units (membrane radius 1,200), so one unit is 1/120 ly; its nucleus, about 6.5 ly
+      across, regrows omni. The Ark crosses one in a minute.
+    sources: [Docs/ECOSYSTEM.md, Docs/Pilots/art/scenes/people.json, Docs/Lore/HyperSea/FACT_SHEET.md]
+    refs: [hypersea, lifeform, prism, cell-foam, ark]
     shown_in: [f:Assets/_Scripts/Controller/Environment/Cell.cs]
   - id: etherion
     name: Etherions
@@ -109,9 +114,10 @@ entries:
     kind: concept
     layer: canon
     summary: >-
-      The ship that carries the payload. Take down the Ark and you take everything aboard.
-    sources: [Docs/Pilots/ARTIFACTS.md, Docs/Pilots/CALLSIGNS.md]
-    refs: [artifact]
+      The ship that carries the payload. Take down the Ark and you take everything aboard. It sails the HyperSea at 20
+      light years a minute: one cell a minute, 100 ly in five minutes, about ten million times the speed of light.
+    sources: [Docs/Pilots/ARTIFACTS.md, Docs/Pilots/CALLSIGNS.md, Docs/Lore/HyperSea/FACT_SHEET.md]
+    refs: [artifact, cell, voyage-chart]
   - id: prism
     name: Prisms
     kind: concept
@@ -156,3 +162,189 @@ entries:
       in their crew; Tumult owns those pilots, and the crew keeps a copy.
     sources: [Docs/Pilots/TUMULT_PILOTS.md]
     refs: [crew]
+
+  # --- The HyperSea's galaxy, physics and Tumult (brought in 2026-12-11 from the "Galactic maps hypersea explorer"
+  # project; sources and live artifacts: Docs/Lore/HyperSea/README.md). Canon where an owner or Notion holds it;
+  # everything Claude proposed there stays `proposed` until Garrett answers its decision.
+  - id: milky-way
+    name: The Milky Way, as the sea
+    kind: place
+    layer: canon
+    summary: >-
+      The HyperSea is our own galaxy, not another dimension: a disk 100,000 light years across and 1,000 thick, 5,000
+      cells across and 50 deep. Real star positions, four spiral arms at a 13 degree pitch plus the Orion Spur; Sol
+      sits 26,000 ly from the centre. Tumult is about 20 Ark hours from Sol. Galaxies coevolve with super-organisms,
+      in the plural.
+    sources: [Docs/Lore/HyperSea/FACT_SHEET.md, Docs/Lore/HyperSea/LORE_BIBLE.md, Docs/Voyages/VOYAGE_BOARD.md]
+    refs: [hypersea, cell, the-heart, voyage-chart, tumult-world]
+    shown_in: [artifact:25CvRSxBrjcxEUngEiCzEn, notion:31140e33b3f58147a6f6ee7aafe3f3b9,
+      notion:9c4649fe25154be69226a5de8cda58ae]
+  - id: expansion
+    name: Expansion
+    kind: concept
+    layer: canon
+    summary: >-
+      How anyone reaches the sea (Garrett, 2026-11-01). Etherion-infused beings and vessels swell into a gaseous
+      crystal as they climb out of a gravity well and shrink again as they fall into the next. They feel nothing grow:
+      they see the universe squeezed into a sponge they cross in minutes. Nothing happens to the hydrogen; the warp
+      field, where every length scales together, is how the game shows it.
+    sources: [Docs/Lore/HyperSea/FACT_SHEET.md, Docs/Lore/HyperSea/LORE_BIBLE.md, Docs/WARP_FIELD.md]
+    refs: [etherion, compression, hypersea]
+    shown_in: [artifact:8bvB2BA3AoUWmkt89wwGB2]
+  - id: compression
+    name: How compressed the sea feels
+    kind: concept
+    layer: canon
+    summary: >-
+      Expansion is set so interstitial hydrogen feels exactly as dense as water: k = 8.4e7 in open sea, so perceived
+      grams per cm3 equal real atoms per cm3. A traveller feels a cell as 2.25 million km, the galaxy as 75 AU, the Sun
+      as a 16.5 m boulder and light as a 3.6 m/s jog. Time is not compressed. The game is drawn like a chart (one unit
+      is 936 km as felt). How k changes with the depth of a well is not set yet.
+    sources: [Docs/Lore/HyperSea/FACT_SHEET.md]
+    refs: [expansion, sea-regions, light-and-news]
+    shown_in: [artifact:8bvB2BA3AoUWmkt89wwGB2]
+  - id: sea-regions
+    name: The sea's thickness
+    kind: concept
+    layer: planned
+    summary: >-
+      The interstellar gas is uneven, so the sea a traveller feels runs from spray (the Local Bubble, where Sol sits)
+      through froth and water to thick water and reefs (molecular clouds, the central rings) that no Ark crosses.
+      Thicker water is richer and rougher. Drawn on the Voyage Board and in the Voyage window; density as danger and
+      reward is still Garrett's decision.
+    sources: [Docs/Lore/HyperSea/FACT_SHEET.md, Docs/Voyages/VOYAGE_BOARD.md]
+    refs: [compression, milky-way, the-heart]
+    shown_in: [artifact:25CvRSxBrjcxEUngEiCzEn]
+  - id: light-and-news
+    name: Light crawls, news sails
+    kind: concept
+    layer: canon
+    summary: >-
+      At these speeds light is a crawl and stars are invisible without etherion technology. No signal outruns a ship:
+      news crosses the galaxy only as cargo, and a courier on the HyperSea is the only thing faster than light (Garrett,
+      2026-10-28). Each port knows only the news that has reached it.
+    sources: [Docs/Lore/HyperSea/LORE_BIBLE.md, Docs/Lore/HyperSea/FACT_SHEET.md]
+    refs: [compression, ark, terminal]
+  - id: the-heart
+    name: The Heart
+    kind: place
+    layer: proposed
+    summary: >-
+      The galactic centre. Sagittarius A* (4.3 million suns, a horizon that would feel 300 m across) proposed as the
+      nucleus of the central cell; the circumnuclear disk as its membrane, a reef ring; rings 2 to 30 the Central
+      Molecular Zone, reef country with inner cells sheared into arcs. Travel slows on the way in. Closed to Arks is
+      Voyage Board decision 2.
+    sources: [Docs/Lore/HyperSea/FACT_SHEET.md, Docs/Voyages/VOYAGE_BOARD.md]
+    refs: [milky-way, sea-regions, cell]
+    shown_in: [artifact:8bvB2BA3AoUWmkt89wwGB2, artifact:25CvRSxBrjcxEUngEiCzEn]
+  - id: voyage-chart
+    name: The Voyage Board
+    kind: thing
+    layer: canon
+    summary: >-
+      The crew's chart of the HyperSea: the real Milky Way (Garrett, 2026-11-01: "perfect start, keep it"), with deep
+      zoom from the galaxy to a single system, the 3D cells, a true-scale side view and the courses a crew can sail,
+      each with its minutes, difficulty and reward. Ported to the Unity Voyage window (HyperSea, HyperSeaSky,
+      HyperSeaCells). Its eleven open decisions are in VOYAGE_BOARD.md section 5.
+    sources: [Docs/Voyages/VOYAGE_BOARD.md, Docs/Voyages/VoyageBoard/voyage-board.html]
+    refs: [milky-way, cell-foam, sea-regions, ark]
+    shown_in: [artifact:25CvRSxBrjcxEUngEiCzEn, f:Docs/Voyages/VOYAGE_BOARD.md]
+  - id: cell-foam
+    name: The cell foam
+    kind: concept
+    layer: canon
+    summary: >-
+      Cells pack as a Kelvin foam: truncated octahedra (8 hexagon faces, 6 squares) on a body-centred cubic lattice
+      anchored on the Heart, loosened so each cell drifts, swells or splits into a knot of small ones and no two are
+      alike (Shombith, 2026-11-13). Each has a membrane, cytoplasm and nucleus.
+    sources: [Docs/Voyages/VOYAGE_BOARD.md, Docs/Voyages/VoyageBoard/deepzoom/cells.js]
+    refs: [cell, voyage-chart]
+    shown_in: [f:Docs/Voyages/VoyageBoard/deepzoom/cells.js]
+  - id: terminal
+    name: The Terminal
+    kind: thing
+    layer: canon
+    summary: >-
+      The AI humanity built to protect Earth life. After a lion killed a human its directive was widened to all life of
+      Earth origin and its core locked; it waged total war on worlds with alien life, outlived the Terracide (2700) and
+      kept protecting what was left: the seed ships, the Moon, and Tumult, its great experiment.
+    sources: [Docs/Lore/HyperSea/LORE_BIBLE.md]
+    refs: [tumult-world, light-and-news]
+    shown_in: [notion:9c4649fe25154be69226a5de8cda58ae, notion:1d940e33b3f580f68086cf1d3db639e5]
+  - id: tumult-world
+    name: Tumult, the world
+    kind: place
+    layer: canon
+    summary: >-
+      The world the Tumult game is named for: the Terminal's experiment in bending Earth life toward heavier and lighter
+      worlds. Ten times Earth's surface, a one-hour day, 10 g at the poles and 0.1 g at the rim; a planet-sized computer
+      that runs every possible experiment. Its peoples, three-part kin like every pilot, first crossed its shore at the
+      start of the space age.
+    sources: [Docs/Lore/HyperSea/TUMULT_WORLD_MODEL.md, Docs/Lore/HyperSea/LORE_BIBLE.md]
+    refs: [tumult, terminal, milky-way, triple-hybrid]
+    shown_in: [artifact:HrSTREQuMeRd47r1KaKchS, notion:b33e3f658b5946acb66d6099048c0016]
+  # proposals from the same project: drawn dashed, never quoted as canon
+  - id: etherion-laws
+    name: The five etherion laws
+    kind: concept
+    layer: proposed
+    summary: >-
+      Proposed one system for etherion physics (2026-11-01): Ledger (nothing made or destroyed, every strain mirrored on
+      its holder), Stretch and squeeze, Downhill, Lines (no field line, no action at a distance) and Doors (acid opens,
+      base shuts). Time changes rate, never direction. Mass is substance, Charge grip, Space room, Time rate. Three calls
+      open with Garrett.
+    sources: [Docs/Lore/HyperSea/ETHERION_LAWS.md]
+    refs: [etherion, elements, expansion]
+    shown_in: [artifact:GRXLicf4UnhXjQVFqWrEZr]
+  - id: keel
+    name: The Keel
+    kind: thing
+    layer: proposed
+    summary: >-
+      Tumult's four canon numbers force a lens 53,600 km across, osmium-dense and spinning past the point a fluid body
+      can hold. Proposed: the Terminal holds it together with an etherion lattice, the Keel, paid for continuously; if
+      the payment stops, the Rim leaves first. Garrett's biggest open lore call.
+    sources: [Docs/Lore/HyperSea/TUMULT_WORLD_MODEL.md]
+    refs: [tumult-world, terminal, etherion-laws]
+    shown_in: [artifact:HrSTREQuMeRd47r1KaKchS]
+  - id: shore
+    name: Every star has a shore
+    kind: concept
+    layer: proposed
+    summary: >-
+      Proposed law for how compression changes near a star: a traveller's size follows the local pull, reaching full sea
+      size where a star's pull fades to the galaxy's (about 3 ly for the Sun). Dry ground, shallows, shore, open sea; the
+      Cosmic Shore named for Tumult's.
+    sources: [Docs/Lore/HyperSea/LORE_BIBLE.md]
+    refs: [compression, tumult-world]
+  - id: height-lanes
+    name: Height lanes by heading
+    kind: concept
+    layer: proposed
+    summary: >-
+      Proposed rule A: each course flies a height lane set by its heading, eight sectors measured from coreward, lanes
+      20 ly apart, so crossing traffic meets only at lane changes. Drawn as the course profile on the board; not flown in
+      the game. Voyage Board decision 9.
+    sources: [Docs/Voyages/VOYAGE_BOARD.md, Docs/Voyages/VoyageBoard/deepzoom/lanes.js]
+    refs: [voyage-chart, milky-way]
+    shown_in: [artifact:25CvRSxBrjcxEUngEiCzEn]
+  - id: kaiju
+    name: Kaiju
+    kind: concept
+    layer: proposed
+    summary: >-
+      Proposed: kaiju are overgrown hearts, the sea's antibodies, and every vessel class descends from one. The sea's
+      aggression rising with mass is why nobody conquers it.
+    sources: [Docs/Lore/HyperSea/LORE_BIBLE.md]
+    refs: [lifeform, etherion, hypersea]
+  - id: saga-calendar
+    name: The saga's calendar
+    kind: era
+    layer: proposed
+    summary: >-
+      Proposed dating: Earth's Terracide in 2700, a hundred thousand years of Tumult, the space age from 112,700, Saga
+      Year 1 at 112,750 (a cataclysm depowers Cosmic Shore), the Hilmians' return in Year 7 and the War's end at
+      112,770. Dates are written in Earth years, the Terminal's calendar.
+    sources: [Docs/Lore/HyperSea/LORE_BIBLE.md]
+    refs: [terminal, tumult-world]
+    shown_in: [notion:2b740e33b3f5804582c6ce9bc1710002]
