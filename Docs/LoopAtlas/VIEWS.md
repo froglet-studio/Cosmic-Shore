@@ -472,6 +472,8 @@ facts (a verb's trigger and scales; a loop's Current and Proposed). Its sources 
 top. A combo's chain goes round its rim as its steps, each diamond in the colour of the element it spends
 (`loop.pe`). A combo that is an AI gene (`loop.gene`: genome `g`, `cue`, `done`, `dials`) carries a GENE badge in its
 genome's colour, and its face lists what wakes it, when it is done and the dials the gene search tunes.
+A loop with no loops inside (a round, a verb, a combo) says what it is from 58 px across (term, name wrapped to two
+lines, three lines of description) and names itself below that.
 A loop drawn under 70 px across names itself (term and name) instead of drawing its loops as unreadable circles;
 zoom in and its steps and loops appear.
 A stepped loop whose loops would draw under 24 px (names cut to "Ark…") lists them by name instead, in step order with

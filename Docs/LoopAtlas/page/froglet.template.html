@@ -1763,14 +1763,14 @@ function drawListFace(p, X, Y, R) {
 function drawLeafFace(p, X, Y, R) {
   const r = rec(p.vid, p.id); if (!r) return; const l = loopOf(p) || {}, F = Object.fromEntries((r.f || []).map(f => [f[0], f[1]]));
   // three sizes: a small circle names itself, a middle one adds what it is, a large one its facts and gene
-  const dim = dimmed(p) ? 0.3 : 1, w = R * 1.3, fs = R < 80 ? Math.max(9, R / 6.5) : Math.max(11, Math.min(18, R / 17)), lh = fs * 1.32;
+  const dim = dimmed(p) ? 0.3 : 1, w = R * 1.5, fs = R < 58 ? Math.max(9, R / 6.5) : Math.max(10, Math.min(18, R / 17)), lh = fs * 1.3;
   const rows = []; // [text, style]
   const el = F.Element || (l.gene && l.gene.g) || '';
   rows.push([(l.term || '').toUpperCase() + (r.k === 'verb' && el ? ' · ' + el.toUpperCase() : ''), 'term']);
-  if (R < 80) { g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = dim; g.font = '700 ' + fs * 0.7 + 'px "Chakra Petch", sans-serif'; g.fillStyle = EL_COLOR_MAP[el] || CSS.soft; g.fillText(rows[0][0], X, Y - fs * 1.1);
+  if (R < 58) { g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = dim; g.font = '700 ' + fs * 0.7 + 'px "Chakra Petch", sans-serif'; g.fillStyle = EL_COLOR_MAP[el] || CSS.soft; g.fillText(rows[0][0], X, Y - fs * 1.1);
     g.font = '700 ' + fs + 'px "Chakra Petch", sans-serif'; g.fillStyle = CSS.ink; wrapLines(r.n, R * 1.6, 2).forEach((t, i) => g.fillText(t, X, Y + fs * 0.15 + i * fs * 1.1)); g.restore(); return; }
   rows.push([r.n, 'name']);
-  if (r.d) rows.push([r.d, 'body', R < 160 ? 2 : 4]);
+  if (r.d) rows.push([r.d, 'body', R < 90 ? 3 : R < 160 ? 2 : 4]);
   if (R < 160) rows.length = Math.min(rows.length, 3);
   const kv = r.k === 'verb' ? [['Trigger', F.Trigger], ['Scales', F.Scales]] : r.k === 'combo' ? [['Feel', F.Feel]] : [['Current', F.Current], ['Proposed', F.Proposed]];
   if (R >= 160) for (const [k, x] of kv) if (x && x !== '—') rows.push([k + ': ' + x, 'fact', 2]);
@@ -1783,7 +1783,7 @@ function drawLeafFace(p, X, Y, R) {
   g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
   const font = st => st === 'name' ? '700 ' + (fs * 1.45) + 'px "Chakra Petch", sans-serif' : st === 'term' || st === 'gene' ? '700 ' + (fs * 0.78) + 'px "Chakra Petch", sans-serif' : '500 ' + (st === 'body' ? fs : fs * 0.86) + 'px "Chakra Petch", sans-serif';
   const laid = []; let hgt = 0;
-  for (const [t, st, max] of rows) { g.font = font(st); const ls = st === 'name' || st === 'term' || st === 'gene' ? [t] : wrapLines(t, w, max || 2); const h = (st === 'name' ? fs * 1.8 : lh) * ls.length + (st === 'body' || st === 'gene' ? fs * 0.5 : 0); laid.push([ls, st, h]); hgt += h; }
+  for (const [t, st, max] of rows) { g.font = font(st); const ls = st === 'term' || st === 'gene' ? [t] : wrapLines(t, st === 'name' ? w * 1.1 : w, st === 'name' ? 2 : max || 2); const h = (st === 'name' ? fs * 1.8 : lh) * ls.length + (st === 'body' || st === 'gene' ? fs * 0.5 : 0); laid.push([ls, st, h]); hgt += h; }
   let y = Y + 0.12 * R - hgt / 2;
   for (const [ls, st, h] of laid) {
     g.font = font(st); g.globalAlpha = dim * (st === 'fact' || st === 'dial' ? 0.85 : 1);
