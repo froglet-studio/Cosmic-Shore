@@ -118,10 +118,10 @@
       live at once and the heavier species (Shark, Clawfish) only at I4, then read the I3-to-I4 gap with the fixed AI as
       the hole above asks.'
   - 'on': n
-    q: 'Three of the Stoat''s combos, its AI genes (The slingshot, the stroke through a crowd, the pair laid across a
-      rival''s path), end in a collapsing hole''s ripple, which was retired on 2026-12-10 for the Neck Bite (9e459a522).
-      The gene search and step 3''s AI now chase a payoff the hull no longer has, and the new verbs (the bite, the stone,
-      the Lookout) are in no combo.'
+    q: Three of the Stoat's combos, its AI genes (The slingshot, the stroke through a crowd, the pair laid across a rival's
+      path), end in a collapsing hole's ripple, which was retired on 2026-12-10 for the Neck Bite (9e459a522). The gene
+      search and step 3's AI now chase a payoff the hull no longer has, and the new verbs (the bite, the stone, the Lookout)
+      are in no combo.
     fill: 'Rewrite the three as latch combos, keeping the swing that leads into each: leave a swing fast and bite on the
       exit, lay a hole a rival must fly round and bite as they come out. Keep the old ripple genes only as the gentler,
       fun-but-suboptimal behaviours the AI complexity rule asks for, if the search still finds them roughly as effective.'
@@ -270,11 +270,11 @@
       flues), scale the score target with the largest team (Sirocco: 60, then 75% more per pilot), and flag a card whose
       volume books show removed under a tenth of made. Source: commit 9c76d7744, TAPESTRY.md, SIROCCO.md.'
   - 'on': np
-    q: 'The Stoat''s Mass game is excused because its Mass verb touched no mass. Since 2026-12-10 its holes eat prisms,
-      every 10 swallowed is a Mass petal, and a hole that ate 3 or more leaves a shielded stone of the Stoat''s colour
-      (super-shielded at Mass 5; MASS_PLAN.md, ef5d71d16). The same day its omni crystal became the Lookout hunt, so its
-      Space game Fulmen, built on the Fulmen bolt, is parked (9501b9d6d). The Stoat now both removes and makes volume and
-      has no Mass-Space game at all.'
+    q: The Stoat's Mass game is excused because its Mass verb touched no mass. Since 2026-12-10 its holes eat prisms, every
+      10 swallowed is a Mass petal, and a hole that ate 3 or more leaves a shielded stone of the Stoat's colour (super-shielded
+      at Mass 5; MASS_PLAN.md, ef5d71d16). The same day its omni crystal became the Lookout hunt, so its Space game Fulmen,
+      built on the Fulmen bolt, is parked (9501b9d6d). The Stoat now both removes and makes volume and has no Mass-Space
+      game at all.
     fill: 'Lift the excuse and give the Stoat a Mass-Space game on the nucleus books: holes eat the rival team''s mass and
       every stone they leave is claimed volume, so a raid builds as it steals. The board (STATUS.md) still lists Fulmen
       until it is regenerated; take Fulmen off the Stoat''s games then.'
@@ -307,14 +307,13 @@
   - n: Again
   drivers: [crew, joy, find]
   now:
-    s: built
+    s: part
     note: 'Maelstrom is always unlocked and runs as a shuffle: placement points across games, first to the target. Since
       2026-11-26 the tournament seats the lobby the host built (humans plus placed AI, fixed for the whole tournament),
       not always four (390cee00c). Since 2026-11-28 the host picks the game set it deals: All, Time, Mass-Space, Charge
       or a curated squad; intensity 1-3 deal 6, 8 or 9 of it and intensity 4 all of it, synced to every guest (#2431, #2435,
-      Docs/MaelstromSystem/ARCHITECTURE.md 1.0).'
-  plan:
-    note: Trains for nothing downstream, by decision.
+      Docs/MaelstromSystem/ARCHITECTURE.md 1.0). Since 2026-12-11 (PR 2808): the hub names the pilots not yet ready (''Waiting
+      on: ...'') once anyone has readied; letting the host start without them is not built. Not flown.'
   holes:
   - 'on': npx
     q: A Maelstrom dealt from the Time, Charge or Mass-Space set is a run of one element's games across several hulls, so
@@ -322,12 +321,5 @@
       and its rounds count toward no vessel's ladder or flower.
     fill: 'Count an element-set Maelstrom as a run of that element: each round counts for its vessel as its own card would
       (the result names what it trained), and only the All and curated sets stay Party.'
-  - 'on': npx
-    q: 'Since 2026-12-02 Maelstrom has no timer between matches: the 30 s auto-start and the countdown ship at 0 and the
-      next game launches only when every pilot has readied (3b0821297, Shombith''s ask). A pilot who never readies (away,
-      or a phone that went to sleep) now holds the whole party between games, and nothing tells the others who they are
-      waiting on.'
-    fill: Name the pilots not yet ready on every seat card, and after a long wait let the host start without them, an AI
-      flying their seat for that game.
   src:
   - Docs/ArcadeRestructure/PLAN.md rulings 4 and 5
