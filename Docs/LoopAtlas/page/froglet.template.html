@@ -288,6 +288,47 @@ a{color:var(--sel)}
 #results .v{font-size:11px;color:var(--soft);flex:none;width:76px}
 #results .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #results .id{font-size:11px;color:var(--off);flex:none;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2px 4px;border-radius:6px}ol.steps li.on{background:var(--surf2)}ol.steps .chip{margin-top:3px}
+#loopbar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:10px;padding:6px 10px;background:color-mix(in srgb,var(--deep) 92%,transparent);border-top:1px solid var(--line);font:600 12px "Chakra Petch",sans-serif}
+#loopbar .seg{display:flex;gap:2px;flex:none}
+#loopbar button{border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:6px;padding:4px 9px;cursor:pointer;font:inherit}
+#loopbar .seg button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--bg)}
+#loopbar .drv{border-color:var(--sel);color:var(--sel)}
+#loopbar .clock{position:relative;flex:1 1 auto;min-width:160px;height:44px}
+#loopbar .clock .tb{position:absolute;height:14px;padding:0;border:0;border-bottom:3px solid var(--soft);border-radius:0;background:none;opacity:.55}
+#loopbar .clock .tb span{position:absolute;left:0;bottom:2px;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+#loopbar .clock .tb.on{opacity:1;border-color:var(--sel)}#loopbar .clock .tb.on span{color:var(--ink)}
+#loopbar .clock .me{position:absolute;top:0;height:30px;background:var(--sel);opacity:.25;pointer-events:none}
+#loopbar .ticks{position:absolute;left:0;right:0;top:30px;height:14px;border-top:1px solid var(--line)}
+#loopbar .ticks span{position:absolute;transform:translateX(-50%);font-size:9px;font-weight:500;color:var(--soft);white-space:nowrap}
+#loopbar .kv{flex:none;display:flex;align-items:center;gap:3px;color:var(--soft);text-transform:uppercase;font-size:10px;letter-spacing:.06em}
+#loopbar .kv select{background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font:600 12px "Chakra Petch",sans-serif;text-transform:none;letter-spacing:0}
+#stage.loops:not(.keyon) #legend{display:none}#loopbar .kb[aria-pressed=true]{background:var(--surf2)}
+#stage.loops #crumbs{bottom:68px}#stage.loops #hint{bottom:100px}#stage.loops #toast{bottom:100px}
+#looppane{position:absolute;left:0;right:0;top:0;bottom:58px;z-index:2;overflow:auto;background:var(--bg);padding:14px 18px 24px}
+#looppane .lede{color:var(--soft);max-width:72ch;margin:0 0 10px}
+#looppane .th{margin:16px 0 4px;padding-left:8px;border-left:3px solid var(--sel);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+#looppane .th b{font:700 13px "Chakra Petch",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+#looppane .th span,#looppane .th em{font-size:12px;color:var(--soft);font-style:normal}
+#looppane .lrow{display:grid;grid-template-columns:minmax(120px,230px) 1fr 60px;gap:12px;align-items:center;padding:2px 8px}
+#looppane .lrow:hover{background:var(--deep)}
+#looppane .lrow.head{font-size:10px;color:var(--soft)}
+#looppane .lrow>span{text-align:right;font:600 12px "Chakra Petch",sans-serif;color:var(--soft)}
+#looppane .lbar{position:relative;height:12px;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
+#looppane .lrow.head .lbar{background:none;height:14px}#looppane .lrow.head .lbar span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+#looppane .lbar i{position:absolute;top:3px;height:6px;background:var(--sel)}
+#looppane .lrow.ghost .lbar i{background:none;border:1px dashed var(--sel)}
+#looppane .ln{background:none;border:0;padding:2px 0;text-align:left;color:var(--ink);font:600 13px Aldrich,sans-serif;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#looppane .ln:hover{color:var(--sel)}#looppane .lrow.ghost .ln{color:var(--soft)}
+#looppane .chips{display:flex;flex-wrap:wrap;gap:4px 14px}
+#looppane .dgrid{display:grid;gap:2px;max-width:780px}
+#looppane .gh{font:600 10px "Chakra Petch",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);text-align:center;padding-bottom:3px}
+#looppane .gname{background:none;border:0;text-align:left;padding:5px 6px;font:600 13px "Chakra Petch",sans-serif;color:var(--ink);cursor:pointer}
+#looppane .gname.on,#looppane .gname:hover{background:var(--deep);box-shadow:inset 3px 0 0 var(--sel)}
+#looppane .gc{position:relative;border:0;padding:6px 0;font:600 13px "Chakra Petch",sans-serif;color:var(--ink);cursor:pointer;background:color-mix(in srgb,var(--sel) calc(var(--a) * 55%),var(--surf))}
+#looppane .hrow{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:12px;align-items:start;padding:6px 8px;border-bottom:1px solid var(--line)}
+#looppane .hrow p{margin:0 0 3px}#looppane .hrow .fill{color:var(--soft)}
+#looppane .foot{margin-top:18px}
 #classic{position:absolute;inset:0;z-index:4;display:none;background:var(--bg)}
 #classic iframe{width:100%;height:100%;border:0}
 #classic button{position:absolute;right:12px;top:12px;z-index:2;background:var(--cta);color:var(--on-cta);border:0;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
@@ -341,6 +382,8 @@ a{color:var(--sel)}
     <div id="quizpop" role="dialog" aria-label="Concept test" hidden></div>
     <div id="hint">scroll or pinch to dive · drag to pan · click a circle · arrows walk the tree · Esc goes up · V picks a view</div>
     <div id="crumbs"></div>
+    <div id="looppane" hidden></div>
+    <div id="loopbar" hidden></div>
     <div id="dock" aria-live="polite"></div>
     <div id="classic"><button type="button" id="classicClose">Back to the atlas</button><iframe title="Classic loop map" loading="lazy"></iframe></div>
   </div>
@@ -574,13 +617,15 @@ function labelOf(vid, id) {
   const r = rec(vid, id); if (r) return r.n;
   return id.replace(/^[a-z]+:/i, '').split(/[/#|]/).pop() || id;
 }
-// More than MAXK things in one circle: put them in groups that mean something, trying in turn their kind, status, layer,
-// when they happened, file type, the first word of their names, and last their size. Never letter ranges.
+// More than MAXK things in one circle: put them in groups that mean something. First the partitions every record
+// carries (kind, status, layer, file type); then the one facet that summarises these things best, scored by how much it
+// covers and how even its groups are: the flow chains they form, their folder, a fact they share (Shader: X), what they
+// relate to (Concept: Factions), who made them, a tag, a word their names share; then their dates. When nothing groups
+// them, they are laid out as an index: every one named, in one grid, never a chain of "the other N" circles.
 const ID_WHAT = {'d:': 'Folders', 'f:': 'Files', 't:': 'Types', 'm:': 'Members', 'n:': 'Namespaces', 'o:': 'Unity objects', 'v:': 'Values', 's:': 'Doc sections', 'L:': 'Loops', 'V:': 'Vessels', 'G:': 'Games', 'P:': 'People'};
 const LAYER_NAMES = {now: 'Current', x: 'Current', plan: 'Planned', prop: 'Proposed'};
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function fmtDay(d) { return d ? MON[+d.slice(5, 7) - 1] + ' ' + (+d.slice(8, 10) || '') : ''; }
-function firstWord(n) { const m = String(n).replace(/^[^A-Za-z0-9]+/, '').replace(/^(?:the|a|an)\s+/i, '').match(/^[A-Z]?[a-z0-9]+|^[A-Z]+(?![a-z])|^\S+/); return m ? m[0] : String(n); }
 function plural(s) { return /s$/i.test(s) ? s : /[^aeiou]y$/i.test(s) ? s.slice(0, -1) + 'ies' : s + 's'; }
 const GROUPERS = [
   ['kind', (vid, x) => x.r && x.r.k, (vid, k) => plural(kindInfo(vid, k).label || k)],
@@ -588,7 +633,6 @@ const GROUPERS = [
   ['status', (vid, x) => x.r && x.r.st, (vid, k) => k.charAt(0).toUpperCase() + k.slice(1)],
   ['layer', (vid, x) => x.r && x.r.ly && (LAYER_NAMES[x.r.ly] || x.r.ly), (vid, k) => k],
   ['type', (vid, x) => /^f:.*\.([a-z0-9]+)$/i.test(x.id) ? x.id.replace(/^.*\./, '.').toLowerCase() : null, (vid, k) => k + ' files'],
-  ['word', (vid, x) => firstWord(x.n), (vid, k) => k + '…'],
 ];
 function tryGroups(vid, named, key) {
   const m = new Map();
@@ -603,6 +647,99 @@ function tryGroups(vid, named, key) {
   if (gs[0][1].length > named.length * 0.9) return null;
   const other = gs.find(g => g[0] == null); if (other && other[1].length > named.length * 0.35) return null;
   return gs;
+}
+const NAME_STOP = new Set(('the a an of and or to for in on with by from at is it its as be this that into per vs via new old not no all any each ' +
+  'one two three four five use uses used file files data view views asset assets prefab prefabs mat shader py cs json md yaml yml png variant ' +
+  'copy page linked are was were has have had can could should would will must may might what when where which who why how than then there ' +
+  'their they them our we you your his her she him also only just more most less very much many some such same other others own out off over ' +
+  'under up down after before again once now still yet like asked picked said says made make makes making get gets got set sets put take ' +
+  'takes give gives see seen show shows shown real first last next each every both about above below between through while because but ' +
+  'so too if else upon done doing does did let lets want wants need needs keep keeps rev feat fix tune went these those').split(' '));
+// studio subjects (froglet_atlas/subjects.py, in atlas.json): a crowded circle of mixed things can be sorted by what part of the game each serves
+let SUBJECT_RX = null;
+function subjectOf(x) {
+  if (!SUBJECT_RX) SUBJECT_RX = ((A.index && A.index.subjects) || []).map(([slug, title, words]) => { try { return [title, new RegExp('\\b(?:' + words + ')\\b', 'i')]; } catch (e) { return null; } }).filter(Boolean);
+  const split = t => String(t || '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[_\-/.]+/g, ' ');
+  const n = split(x.n); for (const [t, rx] of SUBJECT_RX) if (rx.test(n)) return t;
+  const d = split(((x.r && (x.r.d || x.r.body)) || '').slice(0, 300)); let best = null, bc = 0;
+  for (const [t, rx] of SUBJECT_RX) { const c = (d.match(new RegExp(rx.source, 'gi')) || []).length; if (c > bc) { best = t; bc = c; } }
+  return best;
+}
+// the words of a name: camelCase, snake_case and spaces split, short and common words dropped; each with how it was written
+function nameWords(n) {
+  const s = String(n).replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2'), out = [], seen = new Set();
+  for (const t of s.split(/[^A-Za-z]+/)) { const l = t.toLowerCase(); if (l.length < 3 || NAME_STOP.has(l) || seen.has(l)) continue; seen.add(l); out.push([l, t.charAt(0).toUpperCase() + t.slice(1)]); }
+  return out;
+}
+const tailOf = id => id.replace(/^[a-z]+:/i, '').split(/[/#|]/).pop() || id;
+// facet name -> Map(id -> [[key, label], ...]) for the things in one crowded circle
+function facetsOf(vid, named) {
+  const F = new Map(), put = (f, id, kv) => { if (!F.has(f)) F.set(f, new Map()); const m = F.get(f); if (!m.has(id)) m.set(id, []); m.get(id).push(kv); };
+  const withPath = named.filter(x => x.r && x.r.path);
+  if (withPath.length >= named.length * 0.9) {
+    const dirs = withPath.map(x => x.r.path.split('/').slice(0, -1)); let k = 0;
+    while (dirs.every(d => d.length > k) && new Set(dirs.map(d => d[k])).size === 1) k++;
+    withPath.forEach((x, i) => { const d = dirs[i]; if (d.length > k) put('folder', x.id, ['d' + d[k], d[k] + '/']); });
+  }
+  for (const x of named) {
+    const r = x.r || {};
+    for (const [name, ts] of Object.entries(r.r || {})) {
+      if (/^(feeds|fedBy|risks|questions|near|same|when|during)$/.test(name) || !Array.isArray(ts)) continue;
+      for (const t of ts.slice(0, 6)) put('rel:' + name, x.id, [t, labelOf(homeOf(t, vid) || vid, t) || tailOf(t)]);
+    }
+    for (const row of r.f || []) {
+      if (!Array.isArray(row) || row.length < 2) continue;
+      const lab = String(row[0]), val = String(row[1]);
+      if (/^(file|path|id|kind|size|lines)$/i.test(lab) || !val || val.length > 40 || /^[-\d.,%\s]+$/.test(val)) continue;
+      put('fact:' + lab, x.id, [val, lab + ': ' + val]);
+    }
+    if (r.who && r.who.length) put('who', x.id, [r.who[0], labelOf(homeOf(r.who[0], vid) || vid, r.who[0])]);
+    for (const t of r.tg || []) if (t !== r.n) put('tag', x.id, [t, t]);
+    for (const [l, shown] of nameWords(x.n)) put('word', x.id, [l, shown]);
+    const sj = subjectOf(x); if (sj) put('subject', x.id, [sj, sj]);
+  }
+  return F;
+}
+// greedy cover: the value that holds the most things not yet placed, then the next, until MAXK - 1 groups
+function coverBy(named, vals) {
+  const inv = new Map(), lab = new Map(), n = named.length;
+  for (const x of named) for (const [k, l] of vals.get(x.id) || []) { if (!inv.has(k)) { inv.set(k, new Set()); lab.set(k, l); } inv.get(k).add(x.id); }
+  for (const [k, s] of [...inv]) if (s.size > n * 0.7 || s.size < 2) inv.delete(k);  // a value nearly all share says nothing
+  const left = new Set(named.map(x => x.id)), groups = [];
+  while (left.size && groups.length < MAXK - 1 && inv.size) {
+    let best = null, bn = 0; for (const [k, s] of inv) { let c = 0; for (const id of s) if (left.has(id)) c++; if (c > bn || (c === bn && best && s.size < inv.get(best).size)) { best = k; bn = c; } }
+    if (bn < 2) break;
+    const got = named.filter(x => left.has(x.id) && inv.get(best).has(x.id)); got.forEach(x => left.delete(x.id)); groups.push([lab.get(best), got]); inv.delete(best);
+  }
+  return [groups, named.filter(x => left.has(x.id))];
+}
+function scoreGroups(n, groups, rest) {
+  if (groups.length < 2) return 0;
+  const big = Math.max(...groups.map(g => g[1].length)) / n;
+  if (big > 0.85 || rest.length > n * 0.35) return 0;
+  const avg = (n - rest.length) / groups.length;
+  return (1 - rest.length / n) * (avg >= 3 ? 1 : 0.6) * (1 - Math.max(0, big - 0.6));
+}
+// things that feed one another (a flow chart's shapes): each connected chain is a group, named by where it starts
+function flowGroups(vid, named) {
+  const ids = new Set(named.map(x => x.id)), up = new Map(named.map(x => [x.id, x.id]));
+  const find = i => { while (up.get(i) !== i) { up.set(i, up.get(up.get(i))); i = up.get(i); } return i; };
+  for (const x of named) for (const t of ((x.r && x.r.r && x.r.r.feeds) || [])) if (ids.has(t)) up.set(find(x.id), find(t));
+  const comp = new Map(); for (const x of named) { const k = find(x.id); if (!comp.has(k)) comp.set(k, []); comp.get(k).push(x); }
+  const cs = [...comp.values()].filter(c => c.length >= 3).sort((a, b) => b.length - a.length).slice(0, MAXK - 1);
+  if (!cs.length) return null;
+  const groups = cs.map(c => { const inC = new Set(c.map(x => x.id)); const head = c.find(x => !((x.r && x.r.r && x.r.r.fedBy) || []).some(t => inC.has(t))) || c[0];
+    const h = String(head.n); return ['From “' + (h.length > 30 ? h.slice(0, 29) + '…' : h) + '”', c]; });
+  const used = new Set(cs.flat().map(x => x.id));
+  return [groups, named.filter(x => !used.has(x.id))];
+}
+const FACET_WEIGHT = {folder: 1.05, who: 1, tag: 0.7, word: 0.8, subject: 1.12};
+function bestFacet(vid, named, used) {
+  const n = named.length; let best = null;
+  const consider = (by, gr, w) => { if (!gr) return; const sc = scoreGroups(n, gr[0], gr[1]) * w; if (sc > 0 && (!best || sc > best[0])) best = [sc, by, gr]; };
+  if (used.indexOf('flow') < 0) consider('flow', flowGroups(vid, named), 1.15);
+  for (const [f, vals] of facetsOf(vid, named)) if (used.indexOf(f) < 0) consider(f, coverBy(named, vals), FACET_WEIGHT[f] || (f.startsWith('fact:') ? 1.05 : 1));
+  return best;
 }
 function chunk(par, vid, ids, mkItem) {
   if (ids.length <= MAXK) return ids.map(mkItem);
@@ -619,9 +756,15 @@ function chunk(par, vid, ids, mkItem) {
   }
   const sized = named.every(x => ownSize(vid, x.id) != null);
   for (const [by, key, name] of GROUPERS) {
-    if (used.indexOf(by) >= 0 || (by === 'word' && sized)) continue;
+    if (used.indexOf(by) >= 0) continue;
     const gs = tryGroups(vid, named, key); if (!gs) continue;
     return gs.map(([k, g]) => mk(k == null ? 'Other' : name(vid, k), g, [by]));
+  }
+  if (used.indexOf('index') < 0) {
+    const best = bestFacet(vid, named, used);
+    if (best) { const [, by, [groups, rest]] = best; const out = groups.map(([l, g]) => mk(l, g, [by]));
+      if (rest.length) out.push(mk('Other', rest, [by]));
+      return out; }
   }
   // dated things: runs in time order, named by their dates
   if (!sized && used.indexOf('date') < 0 && named.every(x => x.r && x.r.t && x.r.t[0])) {
@@ -631,22 +774,37 @@ function chunk(par, vid, ids, mkItem) {
       out.push(mk(a.slice(0, 7) === b.slice(0, 7) ? fmtDay(a) + '–' + (+b.slice(8, 10) || '') + ' ' + a.slice(0, 4) : fmtDay(a) + ' – ' + fmtDay(b) + ' ' + b.slice(0, 4), g, ['date'])); }
     return out;
   }
-  // last: the biggest ones as themselves, the long tail in one "the other N" circle (which splits the same way)
-  named.forEach(x => { x.s = ownSize(vid, x.id) ?? weightOf(vid, x.id); }); named.sort((a, b) => b.s - a.s);
-  const top = named.slice(0, MAXK - 1), rest = named.slice(MAXK - 1);
-  const out = top.map(x => mkItem(x.id));
-  const tail = mk(sized ? 'The other ' + rest.length + ', less effort' : 'The other ' + rest.length + ', smaller', rest, ['size']);
-  tail.label = tail.label.replace(/ · \d+$/, '');
-  if (sized) tail.own = rest.reduce((t, x) => t + x.s, 0);
-  out.push(tail);
-  return out;
+  // nothing groups them: an index, every one named in one grid, the biggest first when they are sized, else by name
+  named.forEach(x => { x.s = ownSize(vid, x.id) ?? weightOf(vid, x.id); });
+  const spread = Math.max(...named.map(x => x.s)) / Math.max(1e-6, Math.min(...named.map(x => x.s)));
+  named.sort((a, b) => (sized || spread > 4 ? b.s - a.s : 0) || String(a.n).localeCompare(String(b.n), undefined, {numeric: true, sensitivity: 'base'}));
+  const out = named.map(x => mkItem(x.id)); out.index = true; return out;
+}
+// an index: equal cells in rows that fill the circle below its label band, read left to right, top to bottom; each cell
+// a small mark with its name written under it, as wide as the cell (drawPlace reads k.cw)
+function layoutIndex(out) {
+  const n = out.length, top = -0.64, rim = 0.88, AR = 2.6;
+  const cells = h => { const rows = []; for (let y = top + h / 2; y <= rim - h / 2 + 1e-9; y += h) { const w = Math.floor(2 * Math.sqrt(Math.max(0, rim * rim - (Math.abs(y) + h / 2) ** 2)) / (h * AR)); if (w > 0) rows.push([y, w]); } return rows; };
+  let lo = 0.004, hi = 0.6;
+  for (let it = 0; it < 32; it++) { const h = (lo + hi) / 2; if (cells(h).reduce((t, r) => t + r[1], 0) >= n) lo = h; else hi = h; }
+  const h = lo, rows = cells(h), cw = h * AR; let i = 0;
+  for (const [y, w] of rows) { const m = Math.min(w, n - i); if (m <= 0) break; const x0 = -(m - 1) * cw / 2; for (let j = 0; j < m; j++, i++) { const k = out[i]; k.x = x0 + j * cw; k.y = y - h * 0.16; k.r = h * 0.26; k.cw = cw * 0.96; } }
+  return i === n;
 }
 function kidsOf(p) {
+  if (p.kids && p.kitV !== undefined && p.kitV !== kitVessel()) p.kids = null;
   if (p.kids) return p.kids;
+  if (p.kind === 'card') { p.kids = cardKids(p); return p.kids; }
   let out = [];
   const node = id => { const hv = homeOf(id, p.vid) || p.vid; return mkPlace(p, {kind: 'node', id, vid: hv, w: weightOf(hv, id), own: ownSize(hv, id)}); };
   if (p.kind === 'node') {
     const r = rec(p.vid, p.id); if (!r) return null;
+    if (r.loop && r.loop.alias) {
+      // a round's kit slot: the kit of the vessel picked in the Loops bar
+      p.kitV = kitVessel(); const tr = rec(p.vid, r.loop.alias.replace('{V}', p.kitV)); out = ((tr && tr.c) || []).map(id => mkPlace(p, {kind: 'node', id, vid: p.vid, w: weightOf(p.vid, id), own: ownSize(p.vid, id)}));
+      if (!out.length) { p.kids = []; return p.kids; }
+      out.forEach((k, i) => { k.i = i; }); p.form = 'orbit'; if (!layoutOrbit(p, out)) { p.form = 'pack'; layoutKids(out); } p.kids = out; return out;
+    }
     const c = (r.c || []).filter(x => !x.startsWith('v:') || A.code), mkKid = id => mkPlace(p, {kind: 'node', id, vid: p.vid, w: weightOf(p.vid, id), own: ownSize(p.vid, id)});
     out = r.form === 'ladder' ? c.map(mkKid) : chunk(p, p.vid, c, mkKid);
     const rel = r.r || {};
@@ -658,14 +816,25 @@ function kidsOf(p) {
   } else {
     out = chunk(p, p.vid, p.items, node);
   }
+  if (stepped(p) && (/^(loop|place|hub|role)$/.test((rec(p.vid, p.id) || {}).k || '') || out.some(k => loopOf(k)))) { p.kids = layoutSteps(p, out); return p.kids; }
   if (!out.length) { p.kids = []; return p.kids; }
   out.forEach((k, i) => { k.i = i; });
   sizeSiblings(out);
   p.form = formOf(p);
-  if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web', tree = p.form === 'tree', track = p.form === 'track', ladder = p.form === 'ladder'; p.form = 'pack'; layoutKids(out); if (web && layoutWeb(out)) p.form = 'web'; else if (tree && layoutTree(out)) p.form = 'tree'; else if (track && layoutTrack(p, out)) p.form = 'track'; else if (ladder && layoutLadder(out)) p.form = 'ladder'; }
+  if (out.index && layoutIndex(out)) p.form = 'index';
+  else if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web', tree = p.form === 'tree', track = p.form === 'track', ladder = p.form === 'ladder'; p.form = 'pack'; layoutKids(out); if (web && layoutWeb(out)) p.form = 'web'; else if (tree && layoutTree(out)) p.form = 'tree'; else if (track && layoutTrack(p, out)) p.form = 'track'; else if (ladder && layoutLadder(out)) p.form = 'ladder'; }
   p.kids = out; return out;
 }
-function placeName(p) { return p.kind === 'node' ? labelOf(p.vid, p.id) : p.kind === 'box' ? p.label + ' · ' + p.items.length : p.label; }
+// what a cluster holds, in a line: its biggest things by name, then how many more
+function summaryOf(p, ks) {
+  if (p.sum && p.sum[0] === ks.length) return p.sum[1];
+  const cut = t => { t = String(t).replace(/ · \d+$/, ''); return t.length > 18 ? t.slice(0, 17) + '…' : t; };
+  const order = ks.slice().sort((a, b) => b.w - a.w || a.i - b.i), top = order.slice(0, 4).map(k => cut(placeName(k)));
+  const n = ks.reduce((t, k) => t + (k.kind === 'bucket' ? k.items.length : 1), 0), shown = order.slice(0, 4).reduce((t, k) => t + (k.kind === 'bucket' ? k.items.length : 1), 0);
+  const text = top.join(' · ') + (n > shown ? ` +${n - shown}` : '');
+  p.sum = [ks.length, text]; return text;
+}
+function placeName(p) { const al = p.kind === 'node' && loopOf(p); if (al && al.alias) { const t = rec(p.vid, al.alias.replace('{V}', kitVessel())); return (t ? t.n : kitVessel()) + ' kit'; } return p.kind === 'node' ? labelOf(p.vid, p.id) : p.kind === 'box' ? p.label + ' · ' + p.items.length : p.kind === 'card' ? 'Inside ' + p.label : p.label; }
 
 // ------------------------------------------------------------------------------------------------ camera: anchored, no floor
 function childCircle(X, Y, R, k) { return [X + k.x * R, Y + k.y * R, k.r * R]; }
@@ -731,6 +900,12 @@ function paintTables() {
 function resize() { const r = $('#stage').getBoundingClientRect(); S.dpr = Math.min(2, devicePixelRatio || 1); S.W = r.width; S.H = r.height; cv.width = r.width * S.dpr; cv.height = r.height * S.dpr; dirty = true; }
 function dimmed(p) {
   if (p.kind !== 'node') return false;
+  if (p.vid === 'loops') {
+    const l = loopOf(p);
+    if (S.drv && l && l.dv && l.tier != null && l.tier > 1 && !l.dv.includes(S.drv)) return true;
+    // inside a role, the kit's lead verbs are the ones this game spends; the others are drawn faint
+    const pl = loopOf(p.par); if (pl && pl.alias && pl.lead && pl.lead.length) { const r = rec(p.vid, p.id); if (r && r.k === 'verb' && !pl.lead.includes(elOfId(p.vid, p.id))) return true; }
+  }
   if (S.when) { const r0 = rec(p.vid, p.id); if (r0 && r0.t && r0.t[0] && r0.t[0] > S.when) return true; }
   if (S.layer === 'all') return false;
   const r = rec(p.vid, p.id); const ly = r && r.ly;
@@ -1179,8 +1354,10 @@ function paintFill(p, r) {
   return null;
 }
 function wrap(text, maxW, maxLines) {
-  const words = String(text).split(/\s+/), out = []; let line = '';
-  for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { out.push(line); line = w; if (out.length >= maxLines) break; } else line = t; }
+  // a word wider than the line breaks after _ / - . or between camelCase humps, and is cut with … if it still does not fit
+  const fitWord = w => { if (g.measureText(w).width <= maxW) return [w]; const parts = w.split(/(?<=[_/.\-])|(?<=[a-z])(?=[A-Z])/); if (parts.length < 2) { let t = w; while (t.length > 2 && g.measureText(t + '…').width > maxW) t = t.slice(0, -1); return [t + '…']; } return parts; };
+  const words = String(text).split(/\s+/).flatMap(fitWord), out = []; let line = '';
+  for (const w of words) { const t = line ? line + (/[_/.\-]$/.test(line) ? '' : ' ') + w : w; if (g.measureText(t).width > maxW && line) { out.push(line); line = w; if (out.length >= maxLines) break; } else line = t; }
   if (out.length < maxLines && line) out.push(line);
   if (out.length === maxLines && words.join(' ').length > out.join(' ').length) out[maxLines - 1] = out[maxLines - 1].replace(/.{0,2}$/, '…');
   return out;
@@ -1346,6 +1523,257 @@ function layoutOrbit(p, out) {
   }
   p.rho = rho; p.ringN = n; p.ring = ring; p.flow = !kit;
   return true;
+}
+// ------------------------------------------------------------------------------------------------ the classic loop map's shape
+// A loop of the Loops view (a record with `loop.ph`) is drawn the way the classic loop map drew it: its steps go round
+// its rim, numbered, with an arrow from each step to the next and a pulse that goes round once per pass; the faster
+// loops it is made of sit inside on a ring, in the order of the step they happen in (`loop.at`), each joined to that
+// step; the core loop (`loop.core`, a sitting inside the long game) sits large in the middle; the pass count rides on
+// each circle as a badge (×4); open holes are a red diamond on the rim with their count. Everything else a loop holds
+// (its code, sources, links to other views, holes, build order) goes into one card at the top of the ring, the place
+// the loop's own name is written: zoom into the card to read it. So a loop shows loops, and nothing else packs into it.
+function loopOf(p) { if (!p || p.kind !== 'node') return null; const r = rec(p.vid, p.id); return r && r.loop ? r.loop : null; }
+function stepped(p) { const l = loopOf(p); return !!(l && l.ph && l.ph.length); }
+function layoutSteps(p, out) {
+  const ring = [], extra = []; let core = null;
+  for (const k of out) {
+    const l = loopOf(k);
+    if (l && l.core && !core) core = k; else if (l || (k.kind === 'node' && /^(loop|place|hub|fleet|vessel)$/.test((rec(k.vid, k.id) || {}).k || ''))) ring.push(k); else extra.push(k);
+  }
+  // holes travel as one relation box, the rest of the extras as they are
+  const holes = extra.filter(k => k.kind === 'node' && (rec(k.vid, k.id) || {}).k === 'hole'), rest = extra.filter(k => !holes.includes(k));
+  const r0 = rec(p.vid, p.id), card = mkPlace(p, {kind: 'card', vid: p.vid, of: p.id, label: r0 ? r0.n : p.id, w: 1});
+  card.parts = rest.slice();
+  if (holes.length) card.parts.unshift(mkPlace(card, {kind: 'box', vid: p.vid, rel: 'holes', label: 'Holes', items: holes.map(k => k.id), w: 0.6 + Math.sqrt(holes.length) * 0.9}));
+  for (const k of card.parts) k.par = card;
+  p.holeN = holes.length;
+  const at = k => { const l = loopOf(k); return l && l.at != null ? l.at : 99; };
+  ring.sort((a, b) => at(a) - at(b) || a.i - b.i);
+  // classic orbit(): k circles of equal size round a ring of radius rho, the card in the top slot
+  const orbit = (list, limit, inner, withCard) => {
+    const k = list.length + (withCard ? 1 : 0); if (!k) return null;
+    const s = Math.sin(Math.PI / Math.max(k, 2)); let rho, r;
+    if (k === 1) { r = (limit - inner) / 2 * 0.92; rho = (limit + inner) / 2; if (inner === 0) { rho = 0; r = limit * 0.66; } }
+    else { rho = limit / (1 + 0.88 * s); r = 0.88 * s * rho; if (rho - r < inner + 0.03) { r = Math.min(r, (limit - inner - 0.03) / 2); rho = limit - r; r = Math.min(r, 0.88 * s * rho); } }
+    const th0 = -Math.PI / 2;
+    if (withCard) { card.x = 0; card.y = -rho; card.r = Math.min(r, 0.3); }
+    list.forEach((c, i) => { const th = th0 + 2 * Math.PI * (i + (withCard ? 1 : 0)) / k; c.x = Math.cos(th) * rho; c.y = Math.sin(th) * rho; c.r = r * 0.97; c.th = th; });
+    return {rho, r};
+  };
+  const LIM = 0.84;
+  if (core && !ring.length) { card.x = 0; card.y = -0.57; card.r = 0.25; core.x = 0; core.y = 0.3; core.r = 0.53; }
+  else if (core) { core.x = 0; core.y = 0; core.r = 0.36; orbit(ring, LIM, 0.36, true); }
+  else if (ring.length > 11) { const k1 = Math.ceil(ring.length * 0.61), o1 = orbit(ring.slice(0, k1), LIM, 0, true); orbit(ring.slice(k1), o1.rho - o1.r - 0.03, 0, false); }
+  else if (ring.length) orbit(ring, LIM, 0, true);
+  else { card.x = 0; card.y = 0; card.r = 0.7; }
+  const kids = [card].concat(core ? [core] : [], ring);
+  kids.forEach((k, i) => { k.i = i; });
+  p.form = 'steps'; p.card = card; p.stepRing = ring; p.core = core;
+  return kids;
+}
+function cardKids(p) {
+  const out = p.parts || [];
+  if (out.length) { out.forEach((k, i) => { k.i = i; }); sizeSiblings(out); layoutKids(out); }
+  return out;
+}
+// the steps on the rim, the arrows between them, the pulse, the lines from a step to the loops that happen in it
+function drawSteps(p, X, Y, R) {
+  const l = loopOf(p), ph = l.ph, m = ph.length, ang = i => -Math.PI / 2 + 2 * Math.PI * i / m;
+  const col = EDGE.feeds.c, lw = Math.max(1, Math.min(2.4, R / 260)), dim = dimmed(p) ? 0.3 : 1;
+  g.save();
+  // lines from each step to the loops that happen in it
+  if (R > 120) {
+    g.globalAlpha = 0.28 * dim; g.strokeStyle = CSS.soft; g.lineWidth = 1;
+    for (const k of p.stepRing || []) { const kl = loopOf(k); if (!kl || kl.at == null || kl.at >= m) continue;
+      const a = ang(kl.at), sx = X + Math.cos(a) * R, sy = Y + Math.sin(a) * R, cx = X + k.x * R, cy = Y + k.y * R, kr = k.r * R, d = Math.hypot(sx - cx, sy - cy) || 1;
+      if (d <= kr) continue; g.beginPath(); g.moveTo(sx, sy); g.lineTo(cx + (sx - cx) / d * kr, cy + (sy - cy) / d * kr); g.stroke(); }
+  }
+  // arrows along the rim, one between each step and the next
+  g.globalAlpha = 0.85 * dim; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = lw;
+  for (let i = 0; i < m; i++) {
+    const a1 = ang(i), a2 = ang(i + 1), mid = (a1 + a2) / 2, hx = X + R * Math.cos(mid), hy = Y + R * Math.sin(mid), tx = -Math.sin(mid), ty = Math.cos(mid), sz = Math.max(4, lw * 3.2);
+    g.beginPath(); g.moveTo(hx + tx * sz * 0.6, hy + ty * sz * 0.6); g.lineTo(hx - tx * sz * 0.6 + Math.cos(mid) * sz * 0.55, hy - ty * sz * 0.6 + Math.sin(mid) * sz * 0.55); g.lineTo(hx - tx * sz * 0.6 - Math.cos(mid) * sz * 0.55, hy - ty * sz * 0.6 - Math.sin(mid) * sz * 0.55); g.closePath(); g.fill();
+  }
+  // the pulse: one dot that goes round once per second of drawing, so a pass reads as motion
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && R > 90 && !dimmed(p)) {
+    pulseOn = true; const t = performance.now() / 1000, a = -Math.PI / 2 + ((t * 0.1) % 1) * 2 * Math.PI;
+    g.globalAlpha = 0.9; g.beginPath(); g.arc(X + R * Math.cos(a), Y + R * Math.sin(a), Math.max(2, Math.min(5, R / 110)), 0, 6.2832); g.fill();
+  }
+  // the steps: a diamond each, numbered and named outside the rim
+  const ds = Math.max(3, Math.min(7, R / 50)), labels = R > 110, fs = Math.max(10, Math.min(14, R / 26));
+  g.font = '600 ' + fs + 'px "Chakra Petch", sans-serif'; g.textBaseline = 'middle';
+  for (let i = 0; i < m; i++) {
+    const a = ang(i), x = X + Math.cos(a) * R, y = Y + Math.sin(a) * R;
+    g.globalAlpha = dim; g.fillStyle = col; g.beginPath(); g.moveTo(x, y - ds); g.lineTo(x + ds, y); g.lineTo(x, y + ds); g.lineTo(x - ds, y); g.closePath(); g.fill();
+    if (!labels) continue;
+    const c = Math.cos(a), s = Math.sin(a), off = ds + 7, lx = x + c * off, ly = y + s * off;
+    g.textAlign = Math.abs(c) < 0.25 ? 'center' : c > 0 ? 'left' : 'right';
+    const txt = (i + 1) + '  ' + (ph[i].length > 34 ? ph[i].slice(0, 33) + '…' : ph[i]);
+    const w = g.measureText(txt).width, bx = g.textAlign === 'center' ? lx - w / 2 : g.textAlign === 'left' ? lx : lx - w, by = ly + (Math.abs(c) < 0.25 ? (s < 0 ? -fs * 0.4 : fs * 0.4) : 0);
+    g.globalAlpha = 0.82 * dim; g.fillStyle = CSS.bg; g.fillRect(bx - 3, by - fs * 0.62, w + 6, fs * 1.24);
+    g.globalAlpha = dim; g.fillStyle = CSS.ink; g.fillText(txt, lx, by);
+    S.stepHits.push([p, i, bx - 3, by - fs * 0.62, w + 6, fs * 1.24]);
+  }
+  // open holes: a red diamond on the rim, with the count
+  if (p.holeN && R > 30) {
+    const a = -Math.PI / 2 + Math.PI / 5.2, x = X + Math.cos(a) * R, y = Y + Math.sin(a) * R, hs = Math.max(6, Math.min(11, R / 30));
+    g.globalAlpha = dim; g.fillStyle = '#e8452c'; g.beginPath(); g.moveTo(x, y - hs); g.lineTo(x + hs, y); g.lineTo(x, y + hs); g.lineTo(x - hs, y); g.closePath(); g.fill();
+    g.fillStyle = '#fff'; g.font = '700 ' + Math.max(9, hs * 1.05) + 'px "Chakra Petch", sans-serif'; g.textAlign = 'center'; g.fillText(String(p.holeN), x, y + 0.5);
+  }
+  g.restore();
+}
+// the pass count on a loop's circle (×4: passes of this loop per step of the loop it sits in)
+function drawReps(p, X, Y, R) {
+  const l = loopOf(p); if (!l || !l.reps || R < 22) return;
+  const t = '×' + l.reps, fs = Math.max(9, Math.min(12, R / 9)), a = Math.PI / 4, x = X + Math.cos(a) * R, y = Y + Math.sin(a) * R;
+  g.save(); g.font = '600 ' + fs + 'px "Chakra Petch", sans-serif'; const w = g.measureText(t).width + 8, h = fs + 5;
+  g.globalAlpha = dimmed(p) ? 0.3 : 1; g.fillStyle = CSS.bg; g.strokeStyle = CSS.soft; g.lineWidth = 1; g.fillRect(x - 2, y - h / 2, w, h); g.strokeRect(x - 2, y - h / 2, w, h);
+  g.fillStyle = CSS.ink; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(t, x + 2, y + 0.5); g.restore();
+}
+// the card: the loop's tier, name and time for one pass, the place its name is written; zoom in to read what it holds
+function fmtSec(s) { s = +s; for (const [u, n] of [['mo', 2592000], ['wk', 604800], ['d', 86400], ['h', 3600], ['min', 60]]) if (s >= n) return Math.round(s / n * 10) / 10 + ' ' + u; return Math.round(s * 10) / 10 + ' s'; }
+function spanText(t) { return t && t.length === 2 ? fmtSec(t[0]) + ' to ' + fmtSec(t[1]) : ''; }
+function drawCardFace(p, X, Y, R, open) {
+  const host = p.par, r = rec(host.vid, host.id), l = loopOf(host) || {}, m = (r && r.m) || {};
+  g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (!open && R < 22) { g.restore(); return; }
+  if (open) { g.globalAlpha = 1; g.fillStyle = CSS.soft; g.font = '600 ' + Math.min(18, Math.max(11, R / 9)) + 'px "Chakra Petch", sans-serif'; g.fillText('Inside ' + (r ? r.n : ''), X, Y - R * 0.86); g.restore(); return; }
+  // stacked top to bottom: the tier word, the name (one or two lines), the time for one pass; small cards keep the name
+  const f1 = Math.max(8, Math.min(13, R / 6)), f2 = Math.max(9, Math.min(22, R / 3.8)), f3 = Math.max(8, Math.min(13, R / 6.5));
+  g.globalAlpha = dimmed(host) ? 0.35 : 1;
+  g.font = '600 ' + f2 + 'px Aldrich, sans-serif'; const lines = wrap(r ? r.n : '', R * 1.6, R > 34 ? 2 : 1);
+  const showT = R > 34 && l.term, showS = R > 40 && m.tmin != null;
+  const hgt = (showT ? f1 * 1.25 : 0) + lines.length * f2 * 1.1 + (showS ? f3 * 1.3 : 0);
+  let y = Y - hgt / 2;
+  if (showT) { g.fillStyle = CSS.sel; g.font = '600 ' + f1 + 'px "Chakra Petch", sans-serif'; g.fillText(l.term.toUpperCase(), X, y + f1 * 0.6); y += f1 * 1.25; }
+  g.fillStyle = CSS.ink; g.font = '600 ' + f2 + 'px Aldrich, sans-serif';
+  for (const t of lines) { g.fillText(t, X, y + f2 * 0.55); y += f2 * 1.1; }
+  if (showS) { g.fillStyle = CSS.soft; g.font = '500 ' + f3 + 'px "Chakra Petch", sans-serif'; g.fillText(spanText([m.tmin, m.tmax]), X, y + f3 * 0.7); }
+  g.restore();
+}
+// a step's label on the rim: tapping it selects the loop and says what happens in that step
+function stepAt(x, y) {
+  for (const [p, i, bx, by, w, h] of S.stepHits || []) if (x >= bx && x <= bx + w && y >= by && y <= by + h) {
+    const l = loopOf(p); setSel(p); toastMsg('Step ' + (i + 1) + ' of ' + labelOf(p.vid, p.id) + ': ' + l.ph[i] + (l.pd && l.pd[i] ? '. ' + l.pd[i] : ''));
+    const li = $('#panel').querySelector('[data-step="' + i + '"]'); if (li) { li.classList.add('on'); li.scrollIntoView({block: 'nearest'}); }
+    return true;
+  }
+  return false;
+}
+// the panel's "One pass" list: the steps in order, and the faster loops that happen in each
+function stepsHTML(p, r) {
+  const l = r && r.loop;
+  if (l && l.alias) { const V = kitVessel(), t = rec(p.vid, l.alias.replace('{V}', V)); return `<p class="muted">This round shows the ${esc(t ? t.n : V)} kit${l.lead && l.lead.length ? `; its ${esc(l.lead.join(' and '))} verb${l.lead.length > 1 ? 's lead' : ' leads'} here` : ''}. Pick another vessel in the bar under the map.</p><div>${chipFor(l.alias.replace('{V}', V), p.vid)}</div>`; }
+  if (!l || !l.ph || !l.ph.length) return '';
+  const inStep = {}; for (const c of r.c || []) { const cr = rec(p.vid, c); const cl = cr && cr.loop; if (cl && cl.at != null) (inStep[cl.at] = inStep[cl.at] || []).push(c); }
+  return `<h2>One pass</h2><ol class="steps">${l.ph.map((n, i) => `<li data-step="${i}"><b>${esc(n)}</b>${l.pd && l.pd[i] ? ` <span class="muted">${esc(l.pd[i])}</span>` : ''}${(inStep[i] || []).length ? `<div>${inStep[i].map(id => chipFor(id, p.vid)).join('')}</div>` : ''}</li>`).join('')}</ol>`;
+}
+// ------------------------------------------------------------------------------------------------ the Loops view's own bar
+// What the classic loop map had besides the map, for the Loops view: the clock (every tier on one log time axis, the
+// selected loop's time for one pass lit on it), the vessel whose kit every round shows, a driver filter, and three
+// panes over the map: Timescales (every loop on one clock), Drivers (where each driver works, by tier) and Holes.
+const LB = {pane: 'map', key: ''};
+function loopRoot() { const V = A.views.loops; return V && V.recs && V.recs['L:era'] && V.recs['L:era'].loop || null; }
+function kitVessel() {
+  if (S.kitV) return S.kitV;
+  const lr = loopRoot(); let v = null; try { v = localStorage.getItem('fa.kitV'); } catch (e) {}
+  const ok = lr && (lr.vessels || []).some(x => x[0] === v);
+  S.kitV = ok ? v : (lr && lr.vessel) || 'Dolphin'; return S.kitV;
+}
+function setKitVessel(v) { S.kitV = v; try { localStorage.setItem('fa.kitV', v); } catch (e) {} dirty = true; LB.key = ''; loopChrome(); }
+const LOG0 = -0.5, LOG1 = Math.log10(6 * 2592000) + 0.15;
+const lbX = s => (Math.log10(Math.max(0.3, s)) - LOG0) / (LOG1 - LOG0) * 100;
+const LB_TICKS = [[1, '1 s'], [10, '10 s'], [60, '1 min'], [600, '10 min'], [3600, '1 h'], [86400, '1 day'], [604800, '1 wk'], [2592000, '1 mo'], [15552000, '6 mo']];
+function loopRecs() { const V = A.views.loops; return V && V.recs ? Object.entries(V.recs).filter(([, r]) => r.loop && r.loop.tier != null && !r.loop.alias && r.k !== 'verb') : []; }
+function loopChrome() {
+  const bar = $('#loopbar'), stage = $('#stage'); if (!bar) return;
+  const on = S.view === 'loops' && !!loopRoot();
+  bar.hidden = !on; stage.classList.toggle('loops', on); if (!on) { $('#looppane').hidden = true; return; }
+  const sel = S.sel && S.sel.kind === 'node' && S.sel.vid === 'loops' ? rec('loops', S.sel.id) : null, sl = sel && sel.loop, sm = (sel && sel.m) || {};
+  stage.classList.toggle('keyon', !!LB.keyOn);
+  const key = [LB.pane, S.drv || '', kitVessel(), S.sel && S.sel.id, LB.keyOn].join('|'); if (key === LB.key) return; LB.key = key;
+  const lr = loopRoot(), tiers = lr.tiers || [];
+  const lit = sl ? sl.tier : null;
+  const bars = tiers.map((t, i) => `<button class="tb${t.i === lit ? ' on' : ''}" data-tier="${t.i}" title="${esc(t.term + ': ' + t.is)}" style="left:${lbX(t.t[0])}%;width:${Math.max(2, lbX(t.t[1]) - lbX(t.t[0]))}%;top:${(i % 2) * 15}px"><span>${esc(t.term)}</span></button>`).join('');
+  const me = sm.tmin != null ? `<i class="me" style="left:${lbX(sm.tmin)}%;width:${Math.max(0.8, lbX(sm.tmax) - lbX(sm.tmin))}%"></i>` : '';
+  const ticks = LB_TICKS.map(([s, l]) => `<span style="left:${lbX(s)}%">${l}</span>`).join('');
+  const tabs = [['map', 'Map'], ['clock', 'Timescales'], ['drivers', 'Drivers'], ['holes', 'Holes'], ['board', 'Board']].map(([id, l]) => `<button data-pane="${id}" aria-pressed="${LB.pane === id}">${l}</button>`).join('');
+  const vs = lr.vessels || [], kv = kitVessel();
+  const drv = S.drv ? `<button class="drv" data-drv="" title="Show every loop again">${esc(((lr.drivers || []).find(d => d.id === S.drv) || {}).name || S.drv)} ✕</button>` : '';
+  bar.innerHTML = `<div class="seg">${tabs}</div><button class="kb" aria-pressed="${!!LB.keyOn}" title="What the shapes and marks mean">Key</button>${drv}<div class="clock" title="The loop's time for one pass, on the tiers' clock">${bars}${me}<div class="ticks">${ticks}</div></div>
+    <label class="kv">Kit <button data-kv="-1" aria-label="Previous vessel">‹</button><select aria-label="Vessel shown in every kit">${vs.map(([v, l]) => `<option value="${esc(v)}"${v === kv ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select><button data-kv="1" aria-label="Next vessel">›</button></label>`;
+  bar.querySelector('.kb').onclick = () => { LB.keyOn = !LB.keyOn; LB.key = ''; loopChrome(); };
+  bar.querySelectorAll('[data-pane]').forEach(b => b.onclick = () => { LB.pane = b.dataset.pane; LB.key = ''; loopChrome(); });
+  bar.querySelectorAll('[data-tier]').forEach(b => b.onclick = () => { LB.pane = 'clock'; LB.key = ''; loopChrome(); const h = $('#looppane [data-th="' + b.dataset.tier + '"]'); if (h) h.scrollIntoView({block: 'start'}); });
+  bar.querySelectorAll('[data-drv]').forEach(b => b.onclick = () => { S.drv = b.dataset.drv || null; dirty = true; LB.key = ''; loopChrome(); });
+  bar.querySelector('select').onchange = e => setKitVessel(e.target.value);
+  bar.querySelectorAll('[data-kv]').forEach(b => b.onclick = () => { const i = vs.findIndex(x => x[0] === kv), j = (i + +b.dataset.kv + vs.length) % vs.length; setKitVessel(vs[j][0]); });
+  paneRender();
+}
+function goLoop(id) { LB.pane = 'map'; LB.key = ''; loopChrome(); openIn('loops', id); }
+function paneRender() {
+  const el = $('#looppane'); if (LB.pane === 'map') { el.hidden = true; return; }
+  el.hidden = false;
+  const lr = loopRoot(), tiers = (lr.tiers || []).slice().reverse(), all = loopRecs();
+  const byTier = t => all.filter(([, r]) => r.loop.tier === t.i);
+  const kv = kitVessel(), kvName = ((lr.vessels || []).find(x => x[0] === kv) || [])[1] || kv;
+  const name = (id, r) => `<button class="ln${r.ly ? ' ly-' + r.ly : ''}" data-go="${esc(id)}" title="${esc(r.d || '')}">${esc(r.n)}</button>`;
+  let h = '';
+  if (LB.pane === 'clock') {
+    h = `<p class="lede">Every loop on one clock, slowest at the top. A bar is how long one pass takes; the number is how many passes before the loop above takes its next step. Dashed bars are planned or proposed. Pick a row to open that loop on the map.</p>
+      <div class="lrow head"><span></span><div class="lbar">${LB_TICKS.map(([s, l]) => `<span style="left:${lbX(s)}%">${l}</span>`).join('')}</div><span>passes</span></div>`;
+    for (const t of tiers) {
+      const rows = byTier(t); if (!rows.length) continue;
+      h += `<div class="th" data-th="${t.i}"><b>${esc(t.term)}</b> <span>${esc(spanText(t.t))}</span> <em>${esc(t.is)}</em></div>`;
+      for (const [id, r] of rows) { const m = r.m || {}; h += `<div class="lrow${r.ly ? ' ghost' : ''}">${name(id, r)}<div class="lbar">${m.tmin != null ? `<i style="left:${lbX(m.tmin)}%;width:${Math.max(0.6, lbX(m.tmax) - lbX(m.tmin))}%"></i>` : ''}</div><span>${r.loop.reps ? '×' + esc(r.loop.reps) : r.loop.core ? '' : '?'}</span></div>`; }
+    }
+  } else if (LB.pane === 'drivers') {
+    const ds = lr.drivers || [], ts = (lr.tiers || []);
+    const cnt = {}; let max = 1;
+    for (const [, r] of all) for (const d of r.loop.dv || []) { const k = d + '|' + r.loop.tier; cnt[k] = (cnt[k] || 0) + 1; max = Math.max(max, cnt[k]); }
+    h = `<p class="lede">Where each driver works. A cell counts the loops at that tier that the driver keeps a player in; an empty cell is a tier where that driver does nothing yet. Pick a driver to light its loops on the map.</p>
+      <div class="dgrid" style="grid-template-columns:minmax(110px,150px) repeat(${ts.length},minmax(34px,1fr))"><span></span>${ts.map(t => `<span class="gh">${esc(t.term)}</span>`).join('')}
+      ${ds.map(d => `<button class="gname${S.drv === d.id ? ' on' : ''}" data-d="${esc(d.id)}" title="${esc(d.is)}">${esc(d.name)}</button>${ts.map(t => { const n = cnt[d.id + '|' + t.i] || 0; return `<button class="gc" data-d="${esc(d.id)}" data-t="${t.i}" style="--a:${n / max}">${n || '·'}</button>`; }).join('')}`).join('')}</div>`;
+    if (S.drv) {
+      const d = ds.find(x => x.id === S.drv) || {};
+      h += `<h3>${esc(d.name || S.drv)}</h3><p class="lede">${esc(d.is || '')}</p>`;
+      for (const t of tiers) { const rows = byTier(t).filter(([, r]) => (r.loop.dv || []).includes(S.drv)); if (rows.length) h += `<div class="th"><b>${esc(t.term)}</b></div><div class="chips">${rows.map(([id, r]) => name(id, r)).join('')}</div>`; }
+    }
+  } else if (LB.pane === 'holes') {
+    const V = A.views.loops, holes = Object.entries(V.recs).filter(([, r]) => r.k === 'hole');
+    const up = id => { let p = V.recs[id] && V.recs[id].p; while (p && V.recs[p] && !(V.recs[p].loop && V.recs[p].loop.tier != null && !V.recs[p].loop.alias)) p = V.recs[p].p; return p; };
+    h = `<p class="lede">${holes.length} holes: loops that are missing, switched off, unplayed or uncounted, each with the fill proposed for it. Pick a row to open its loop.</p>`;
+    const rows = holes.map(([id, r]) => { const lid = up(id); return [id, r, lid, lid ? V.recs[lid] : null]; }).filter(x => x[3]);
+    for (const t of tiers) {
+      const tr = rows.filter(x => x[3].loop.tier === t.i); if (!tr.length) continue;
+      h += `<div class="th" data-th="${t.i}"><b>${esc(t.term)}</b> <em>${esc(t.ask || '')}</em></div>`;
+      for (const [id, r, lid, lr2] of tr) { const fill = ((r.f || []).find(f => f[0] === 'Proposed fill') || [])[1];
+        h += `<div class="hrow"><button class="ln" data-go="${esc(lid)}">${esc(lr2.n)}</button><div><p>${esc(r.d || r.n)}</p>${fill && fill !== '—' ? `<p class="fill"><b>Proposed:</b> ${esc(fill)}</p>` : ''}</div></div>`; }
+    }
+  }
+  else if (LB.pane === 'board') {
+    const V = A.views.loops, recs = Object.entries(V.recs), loops = all, ideas = !!A.views.ideas;
+    const stageOf = r => r.ly === 'x' ? 'proposed' : r.ly === 'plan' ? 'planned' : null;
+    const sec = (t, lede, rows) => rows.length ? `<div class="th"><b>${esc(t)}</b> <span>${rows.length}</span> <em>${esc(lede)}</em></div>${rows.join('')}` : '';
+    const row = (title, d, on, go) => `<div class="hrow"><div>${go}</div><div><p><b>${esc(title)}</b>${d ? ' ' + esc(d) : ''}</p>${on && on.length ? `<div class="chips">${on.map(id => V.recs[id] ? name(id, V.recs[id]) : '').join('')}</div>` : ''}</div></div>`;
+    const ideaBtn = id => ideas ? `<button class="ln" data-idea="${esc(id)}" title="Open in the Ideas view">${esc(id.replace(/^I:/, ''))} in Ideas ↗</button>` : '';
+    const builds = recs.filter(([, r]) => r.k === 'build').map(([id, r]) => row(r.n.replace(/^Build: /, ''), ((r.f || []).find(f => f[0] === 'Branch') || [])[1] ? 'on ' + r.f.find(f => f[0] === 'Branch')[1] : '', [], V.recs[r.p] ? name(r.p, V.recs[r.p]) : ''));
+    const bd = lr.board || [], by = s => bd.filter(x => x.s === s).map(x => row(x.n, x.d, x.on, ideaBtn(x.id)));
+    const changes = loops.filter(([, r]) => !r.ly && (r.f || []).some(f => f[0] === 'Proposed')).map(([id, r]) => row(r.n, (r.f.find(f => f[0] === 'Proposed') || [])[1], [], name(id, r)));
+    const newLoops = loops.filter(([, r]) => stageOf(r) === 'proposed').map(([id, r]) => row(r.n, r.d, [], name(id, r)));
+    const planned = loops.filter(([, r]) => stageOf(r) === 'planned').map(([id, r]) => row(r.n, r.d, [], name(id, r)));
+    h = `<p class="lede">Where every idea about the loops stands. Ideas start as proposals, get planned, then built; building one opens a build order that a session takes into the game. Deciding happens on each card (Propose, Plan, Initiate) and in the Ideas view.</p>` +
+      sec('Building', 'build orders and proposals being built', builds.concat(by('building'))) +
+      sec('Planned', 'loops planned, not built', planned) +
+      sec('Proposed: new loops', 'loops proposed for the game', newLoops) +
+      sec('Proposed: changes to loops', 'what each loop would change', changes) +
+      sec('Proposals', 'the studio-wide proposals', by('proposed')) +
+      sec('In the game', 'proposals already current', by('current'));
+  }
+  el.innerHTML = h + `<p class="muted foot">Kits in these panes and on the map show the ${esc(kvName)}.</p>`;
+  el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goLoop(b.dataset.go));
+  el.querySelectorAll('[data-idea]').forEach(b => b.onclick = () => { LB.pane = 'map'; LB.key = ''; loopChrome(); openIn('ideas', b.dataset.idea); });
+  el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { S.drv = S.drv === b.dataset.d && !b.dataset.t ? null : b.dataset.d; dirty = true; LB.key = ''; loopChrome(); });
 }
 // web: things that link to anything (lore, systems). Start from the pack, then let links pull linked siblings
 // together and every pair push apart, inside the parent's circle; the edges between siblings are drawn as usual.
@@ -1848,6 +2276,7 @@ function drawOrbit(p, X, Y, R) {
 let budget = 0;
 function drawPlace(p, X, Y, R, depth) {
   if (X + R < 0 || X - R > S.W || Y + R < 0 || Y - R > S.H || R < 1.2) return;
+  if (p.kind === 'card' && R < 22) return;  // too small to carry its words: the loop's own label shows instead
   if (--budget < 0) return;
   const dim = dimmed(p), isSel = S.sel === p;
   const fill = fillOf(p);
@@ -1855,6 +2284,7 @@ function drawPlace(p, X, Y, R, depth) {
   g.globalAlpha = dim ? 0.25 : 1;
   const sh = r ? shapeOf(p.vid, r.k, p.id) : 'circle', ly = lyOf(r);
   if (p.kind === 'box') { g.beginPath(); g.arc(X, Y, R, 0, 6.2832); g.setLineDash([Math.max(2, R / 30), Math.max(3, R / 20)]); g.strokeStyle = CSS.soft; g.lineWidth = 1; g.stroke(); g.setLineDash([]); }
+  else if (p.kind === 'card') { g.beginPath(); g.arc(X, Y, R, 0, 6.2832); g.fillStyle = CSS.surf; g.globalAlpha = dimmed(p.par) ? 0.3 : 0.92; g.fill(); g.globalAlpha = 0.9; g.strokeStyle = CSS.line; g.lineWidth = 1; g.stroke(); }
   else {
     const Rs = sh === 'circle' || p.kind !== 'node' ? R : R * 0.94;
     const tone = sh === 'risk' ? RISK_RED : (r && r.k === 'material' && matColor(r)) || fill;
@@ -1872,7 +2302,7 @@ function drawPlace(p, X, Y, R, depth) {
   }
   S.drawn.push([p, X, Y, R]);
   // an Onboarding concept stays a named circle on the ladder; zoom in to see what it needs and unlocks
-  const ks = R > (p.vid === 'onboarding' && p.kind === 'node' && p.id !== 'onboarding' ? 110 : 14) ? kidsOf(p) : null;
+  const ks = R > (p.kind === 'card' ? 150 : p.vid === 'onboarding' && p.kind === 'node' && p.id !== 'onboarding' ? 110 : 14) ? kidsOf(p) : null;
   const dep = r && r.vs && p.kind === 'node' ? depictOf(p.vid, r.k) : null;
   const pic = dep ? paintDepict(r, dep, X, Y, R, !!(ks && ks.length), dim) : null;
   if (pic) { /* the depiction drew what this depth calls for */ }
@@ -1881,18 +2311,30 @@ function drawPlace(p, X, Y, R, depth) {
   g.globalAlpha = dim ? 0.35 : 1;
   // label
   const name = placeName(p);
-  if (R > 9) {
+  if (p.kind === 'card') drawCardFace(p, X, Y, R, !!(ks && ks.length));
+  else if (R > (p.cw ? 5 : 9) && !(p.form === 'steps' && p.card && p.card.r * R > 22)) {
     const hasKids = ks && ks.length;
     const fs = Math.min(hasKids ? 18 : 22, Math.max(9, R / (hasKids ? 7 : 4.2)));
     g.font = (p.kind === 'node' ? '600 ' : '500 ') + fs + 'px ' + (p.kind === 'node' ? 'Aldrich, sans-serif' : '"Chakra Petch", sans-serif');
     g.fillStyle = p.kind === 'box' ? CSS.soft : CSS.ink; g.textAlign = 'center'; g.textBaseline = 'middle';
     if (hasKids && R > 40) {
       const lines = wrap(name, R * 1.3, 1); g.fillText(lines[0] || '', X, Y - R * 0.86 + fs * 0.2);
+      // its things are too small to read yet: say what is inside under the name, the biggest first, so a cluster is never unlabeled
+      const kidR = Math.max(...ks.map(k => k.r)) * R;
+      if (kidR < 22 && R < 900) {
+        const f2 = Math.max(9, Math.min(13, fs * 0.62)); g.font = '500 ' + f2 + 'px "Chakra Petch", sans-serif'; g.fillStyle = CSS.soft;
+        wrap(summaryOf(p, ks), R * 1.25, R > 140 ? 3 : R > 55 ? 2 : 1).forEach((l, i) => g.fillText(l, X, Y - R * 0.86 + fs * 0.2 + fs * 0.85 + i * f2 * 1.2));
+        g.fillStyle = CSS.ink;
+      }
     } else if (!hasKids && pic && pic.centre) {
       // the picture holds the middle: the name sits under it, one or two lines
       const f1 = Math.min(18, Math.max(8, R / 5.2)); g.font = '600 ' + f1 + 'px Aldrich, sans-serif';
       const lines = wrap(name, R * 1.5, R > 70 ? 2 : 1), y1 = Y + R * (pic.below ? 0.6 : 0.56);
       lines.forEach((l, i) => g.fillText(l, X, y1 + i * f1 * 1.1));
+    } else if (!hasKids && p.cw) {
+      // a cell of an index: the name under the mark, as wide as the cell
+      const cw = p.cw * R / p.r, f1 = Math.min(16, Math.max(8, R * 0.62)); g.font = '600 ' + f1 + 'px Aldrich, sans-serif';
+      wrap(name, cw, R > 30 ? 3 : 2).forEach((l, i) => g.fillText(l, X, Y + R * 1.25 + f1 * 0.5 + i * f1 * 1.1));
     } else if (!hasKids) {
       const lines = wrap(name, R * 1.6, R > 50 ? 3 : 2);
       const top = Y - (lines.length - 1) * fs * 0.6 - (R > 110 && r && r.d ? R * 0.25 : 0);
@@ -1913,20 +2355,22 @@ function drawPlace(p, X, Y, R, depth) {
   if (ks && ks.length && R > 70 && depth < 60) drawEdges(ks, X, Y, R);
   if (ks && ks.length && depth < 60) { for (const k of ks) { const c = childCircle(X, Y, R, k); drawPlace(k, c[0], c[1], c[2], depth + 1); }  if (R > 50 && p.form === 'orbit' && !p.flow) { g.globalAlpha = 1; drawOrbit(p, X, Y, R); } }
   else if (R > 14 && p.kind === 'node' && !r) { g.fillStyle = CSS.off; g.font = '12px "Chakra Petch"'; g.fillText('loading…', X, Y + R * 0.4); }
+  if (R > 30 && stepped(p)) { if (!p.kids) kidsOf(p); drawSteps(p, X, Y, R); }
+  if (p.kind === 'node') drawReps(p, X, Y, R);
 }
 function draw() {
   if (!S.anchor) return;
   g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
   g.clearRect(0, 0, S.W, S.H);
-  S.drawn = []; budget = 5000;
+  S.drawn = []; S.stepHits = []; budget = 5000;
   drawPlace(S.anchor, S.ax, S.ay, S.ar, 0);
   g.globalAlpha = 1;
 }
 let lastPulse = 0;
-function frame(now) { if (S.anim) S.anim(now); if (pulseOn && !document.hidden && now - lastPulse > 50) { lastPulse = now; dirty = true; } if (dirty) { dirty = false; pulseOn = false; draw(); crumbs(); dock(); } requestAnimationFrame(frame); }
+function frame(now) { if (S.anim) S.anim(now); if (pulseOn && !document.hidden && now - lastPulse > 50) { lastPulse = now; dirty = true; } if (dirty) { dirty = false; pulseOn = false; draw(); crumbs(); dock(); loopChrome(); } requestAnimationFrame(frame); }
 
 // ------------------------------------------------------------------------------------------------ selection, panel, crumbs
-function setSel(p) { S.sel = p; renderPanel(); dirty = true; }
+function setSel(p) { S.sel = p && p.kind === 'card' ? p.par : p; renderPanel(); dirty = true; }
 function chainOf(p) { const a = []; for (let q = p; q; q = q.par) a.unshift(q); return a; }
 let lastCrumb = '';
 function crumbs() {
@@ -1983,6 +2427,7 @@ function renderPanel() {
   else if (r.big) h += `<div class="plate scene"><img src="${esc(picURL(r.big))}" alt="${esc(r.n)}"></div>`;
   else if (r.img) h += `<div class="plate"><img src="${esc(picURL(r.img))}" width="128" height="128" alt="${esc(r.n)}"><img src="${esc(picURL(r.img))}" width="60" height="60" alt="" title="At HUD size (60 px)"></div>`;
   h += depictHTML(p, r);
+  h += stepsHTML(p, r);
   h += actionsHTML(p, r);
   h += decideHTML(p, r);
   h += scenesHTML(p, r);
@@ -2057,7 +2502,7 @@ function goRelated(id, vid) {
       if (k.items && k.items.indexOf(id) >= 0) { const sub = kidsOf(k) || []; const hit = findIn(sub, id); if (hit) return flyTo(hit); } } }
   openIn(vid || homeOf(id, S.view) || S.view, id);
 }
-function findIn(ks, id) { for (const k of ks) { if (k.kind === 'node' && k.id === id) return k; if (k.kind === 'bucket' && k.items.indexOf(id) >= 0) { const h = findIn(kidsOf(k) || [], id); if (h) return h; } } return null; }
+function findIn(ks, id) { for (const k of ks) { if (k.kind === 'node' && k.id === id) return k; if (k.kind === 'card') { const h = findIn(kidsOf(k) || [], id); if (h) return h; continue; } if ((k.kind === 'bucket' || (k.kind === 'box' && k.rel === 'holes')) && k.items.indexOf(id) >= 0) { const h = findIn(kidsOf(k) || [], id); if (h) return h; } } return null; }
 
 // ------------------------------------------------------------------------------------------------ views and navigation
 async function pathTo(vid, id) {
@@ -2272,8 +2717,10 @@ function legend() {
   const marks = `<span class="k">${shapeSVG('risk', RISK_RED)}Risk (pinned to its rim)</span><span class="k">${shapeSVG('question', CSS['c-grey'])}Open question</span>`;
   const ed = Object.keys(rels).filter(r => EDGE[r]).map(r => { const e = EDGE[r]; const c = e.c === 'combo' ? 'url(#lgc)' : e.c; return `<span class="k"><svg width="22" height="10"><defs><linearGradient id="lgc"><stop offset="0" stop-color="${CSS['c-blue']}"/><stop offset="1" stop-color="${CSS['c-fire']}"/></linearGradient></defs><line x1="1" y1="5" x2="${e.arrow ? 16 : 21}" y2="5" stroke="${c}" stroke-width="2" ${e.dash ? 'stroke-dasharray="2 3"' : ''}/>${e.arrow ? `<path d="M15 1L21 5L15 9Z" fill="${e.c}"/>` : ''}</svg>${esc(rels[r] || e.word)}</span>`; }).join('');
   const forms = `<span class="k">◌ orbit: one pass goes round the ring, pulses show the flow</span><span class="k"><svg width="22" height="10"><defs><linearGradient id="lgk"><stop offset="0" stop-color="${CSS['c-violet']}"/><stop offset="1" stop-color="${CSS['c-blue']}"/></linearGradient></defs><line x1="1" y1="5" x2="21" y2="5" stroke="url(#lgk)" stroke-width="2"/></svg>a vessel's combo, verb to verb in element colours</span>`;
-  let open = true; try { open = localStorage.getItem('fa.key') !== '0'; } catch (x) {}
-  el.innerHTML = `<b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span>` +
+  // the long key starts folded so it does not cover the map; it stays as you leave it
+  let open = false; try { open = localStorage.getItem('fa.key') === '1'; } catch (x) {}
+  const loopKey = S.view === 'loops' ? `<div class="lg"><span class="k">◆ 1, 2, 3: the steps of one pass, round the rim</span><span class="k">×4: passes per step of the loop around it</span><span class="k"><i style="background:#e8452c;border-radius:1px;transform:rotate(45deg)"></i>open holes</span><span class="k">the card on top: the loop's code, links and holes</span></div>` : '';
+  el.innerHTML = `<b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span>` + loopKey +
     `<div style="margin-top:4px">${kk}</div><details id="keymore"${open ? ' open' : ''}><summary>Key: shapes, layers, edges</summary><div class="lg">${lay}${halo ? ' · ' + halo : ''}</div><div class="lg">${marks}</div>` +
     (ed ? `<div class="lg">${ed}</div>` : '') + `<div class="lg">${forms}<span class="k">dashed = proposed · +N = links leaving the circle</span></div></details>`;
   const km = $('#keymore'); if (km) km.ontoggle = () => { try { localStorage.setItem('fa.key', km.open ? '1' : '0'); } catch (x) {} };
@@ -2698,7 +3145,7 @@ cv.addEventListener('pointermove', e => {
   else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch0) { zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, d / pinch0); dragged = true; } pinch0 = d; }
 });
 const up = e => { ptrs.delete(e.pointerId); if (!ptrs.size) cv.classList.remove('drag'); pinch0 = 0; };
-cv.addEventListener('pointerup', e => { const was = dragged; up(e); if (!was && e.button === 0) { const h = hitAt(e.offsetX, e.offsetY); if (h) flyTo(h[0]); } });
+cv.addEventListener('pointerup', e => { const was = dragged; up(e); if (!was && e.button === 0) { if (stepAt(e.offsetX, e.offsetY)) return; const h = hitAt(e.offsetX, e.offsetY); if (h) flyTo(h[0]); } });
 cv.addEventListener('pointercancel', up);
 cv.addEventListener('wheel', e => { e.preventDefault(); S.anim = null; zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016))); }, {passive: false});
 cv.addEventListener('dblclick', e => { zoomAt(e.offsetX, e.offsetY, 2.4); });

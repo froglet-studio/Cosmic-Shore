@@ -123,6 +123,7 @@ except `k` and `n`. Short keys keep big views small; generators write them throu
 | `form` | string | how its children are laid out (§5.1): `pack` (default), `orbit`, `web`, `tree`, `ladder` (rows by `quiz.row`, the bottom row first, never split into groups: the Onboarding view) |
 | `rn` | {rel: [string]} | one short note per item of `r[rel]`, in the same order: why a doc is about it (`l` linked by hand, `t:<term>` names it in the title, `h:<term>` in a heading, `c:<term>` governs its code, `m:<term>:<n>` mentions it n times) or an amount (`12 h`). Written by the build's shared passes (§4.1), never by a generator; the card shows it beside the item
 | `quiz` | object | Onboarding view only: a concept's description parts (`does`, `use`), examples (`ex`), question generators (`gen`) and `row`; on the view's root, the `tables` the generators draw from (`Docs/Onboarding/README.md`) |
+| `loop` | object | Loops view only: the classic loop map's shape. `ph` the steps of one pass (names; `pd` their notes), `at` the step of its parent it happens in, `core` the loop its parent is built round, `reps` passes per step of the parent, `tier` + `term`, `dv` its drivers; on the view's root, `tiers` and `drivers` for the clock strip and panes. The page draws a record with `ph` as a ring with its steps on the rim (§5) |
 
 ## 4. Relations
 
@@ -207,6 +208,16 @@ Every view is drawn in one grammar, and the page's key is generated from the vie
   the two element colours, `uses`/`refs` thin grey dotted, `decides` gold, `measures` jade dotted, `riskTo` red,
   `train`/`cross` cyan/violet. An edge touching a Proposed record is dashed. Links that leave the circle end in a rim
   stub with a count.
+- **Crowded containers summarise themselves.** More than 26 children are put in **groups** named by what they share,
+  tried in this order: their kind, status, layer or file type (when these split them); else the one facet that covers
+  them best with even groups (scored by coverage and balance): the flow chains they form through `feeds` (named "From
+  'first step'"), their sub-folder, a fact they share (`Shader: X`), what they relate to (a concept, a doc, a vessel),
+  the studio subject their name or description names (Vessels, Ecology, Games and modes, UI ...: the table in
+  `Tools/Build/froglet_atlas/subjects.py`, written to `atlas.json` as `subjects`), who made them, a tag, a word their
+  names share; else runs of dates. When nothing groups them they become an
+  **index** (form `index`): every one in one grid, its name written under it, biggest first or by name. Never letter
+  ranges, never a chain of "the other N" circles. A generator that knows a better grouping (a subject, a game, a
+  vessel) makes its own groups (`bucket:` ids) and the page keeps them.
 - **Form** (a record's `form`, or its kind's `form`, else by kind): `orbit` puts the children that are steps (loops,
   places, verbs, abilities) on a ring with the flow drawn round it, and packs the rest in the middle. Loops, hubs,
   places and vessels are orbits by default. A vessel's orbit draws each combo (its `Chain` fact, `Element: step → ...`)
@@ -374,7 +385,16 @@ sources into `vs`; the card lists them under "Pictures by zoom depth" with the d
 A source is a resolver in `depict.py` (vessel class fields, HUD icons, petals, the model of a vessel's prefab, ...)
 or, with no code, a path pattern in the YAML (`{pattern: "Assets/_Graphics/Icons/Artifacts/artifact_{lower}.png"}`).
 `distinct: true` drops a picture more than three records of the kind share (87 game cards still point at one legacy
-icon: it says nothing about any of them).
+icon: it says nothing about any of them). `distinct: <n>` sets the limit, and the record the file is named after keeps it (seven
+vessels reuse the legacy "Astrofoil Trail" card, `distinct: 1`, so only a vessel's own trail is drawn). `optional: true`
+marks a layer that draws only where it matches. A **container named exactly after one vessel or one game** (its swim
+lane, its test group, the ideas on it, its round loop, its docs folder) wears that thing's card art as its crest
+(`named_vessel`, `named_game`), so a cluster of 92 lanes reads as 92 games at a glance with no new pictures.
+`considered` in the YAML lists Sprite fields looked at and passed over, with why; `generic_words` lists names that never
+earn a picture. The gap finder also lists the **art to make** (each missing L5 icon by its upgrade's name and the file
+it would be, each vessel with no trail card of its own, each game on the shared legacy icon) and ability icons drawn
+from the hull's folder that the HUD does not wire. Model and pilot pictures come from `previews-out` (git-ignored):
+build it first (`asset_previews.py build --only models`, `lore.py pictures`), or the finder says so.
 
 **The process for any part of the atlas** (`python3 Tools/Build/froglet_atlas visuals`, `--json`): it prints what each
 layer resolved and for which records it found nothing; pictures a depiction shows from a `{LEGACY}` or placeholder
@@ -387,6 +407,27 @@ The pictures (`pics/<path under Assets/>`) are shrunk when copied beside the pag
 JPEG, the rest as 128-colour PNG) and ride in `pics-<n>.json` bundles of at most 80, listed in `atlas.json` as `pics`
 and fetched the first time a depiction needs one. Keep bundles small: a file with hundreds of embedded pictures can't
 be reviewed, and then guests from outside the organisation can't open the map.
+
+### 5.11 The Loops view: the classic loop map, inside the atlas
+
+Garrett, 2026-12-11: bring the good parts of the old loop atlas (`loops.html`) into the atlas, so nobody needs the
+classic page. A record with `loop.ph` (VIEWS.md §3) is drawn as the classic map drew a loop: its **steps** go round its
+rim, numbered and named, with an arrow from each to the next and a pulse that goes round once per pass; the faster
+loops it is made of sit inside on a ring in the order of the step they happen in (`loop.at`), each joined to that
+step by a thin line; the **core** loop (`loop.core`: a sitting in the long game, a role in a round, the kit in a role)
+sits large in the middle; `loop.reps` rides on the circle as a pass-count badge (×4); open holes are one red diamond
+on the rim with their count. Everything else such a loop holds (its code, sources, links to other views, holes, build
+order) goes into one **card** in the top slot, which carries the loop's tier, name and time for one pass; zoom into the
+card to read what it holds. So a loop shows loops, and no unlabelled cluster packs into it. Tap a step's name to read
+what happens in it; the card panel lists the steps under **One pass**, with the loops that happen in each.
+
+Each round holds its **role** (the kit's job in that game, `model.json` `roles`, with its own steps) and, inside it, a
+**kit** slot (`loop.alias` = `L:vessel/{V}`) that the page fills with the vessel picked in the bar under the map; the
+verbs that lead in that game (`loop.lead`) are bright, the rest faint. The bar under the map (Loops view only) holds
+the **clock** (every tier on one log time axis, the selected loop's time for one pass lit on it), the kit vessel, a
+driver filter, and three panes over the map: **Timescales** (every loop on one clock, slowest first, passes per
+parent step), **Drivers** (loops per driver per tier; pick one to light its loops on the map) and **Holes** (every
+open hole by tier with its proposed fill). The classic Board's work lives in the Ideas and Tasks views.
 
 ## 6. A view
 

@@ -475,6 +475,8 @@ def write(views: list[fa.View], out: Path, xref: dict):
     except (ValueError, OSError, ImportError) as e:
         print(f"depictions not written: {e}", file=sys.stderr)
     index["shelves"] = shelves()["shelves"]  # how the view picker groups the views (model/shelves.yaml)
+    from froglet_atlas.subjects import SUBJECTS  # the page groups a crowded circle by studio subject (froglet_atlas/subjects.py)
+    index["subjects"] = [[slug, title, words] for slug, title, _, words in SUBJECTS]
     (out / "atlas.json").write_text(json.dumps(index, separators=(",", ":"), ensure_ascii=False))
     (out / "workbenches.json").write_text(json.dumps(workbenches(), separators=(",", ":"), ensure_ascii=False))
     from froglet_atlas import access  # noqa: PLC0415  who may do what (model/access.yaml, ACCESS.md)
@@ -734,7 +736,7 @@ def write_html(out: Path, html_dir: Path, web: bool = False):
         for sub in ("shards", "img", "views"):
             if (code / sub).is_dir():
                 shutil.copytree(code / sub, dc / sub)
-        packs.pack(html_dir)
+        packs.pack(html_dir, packs.GROUPS + packs.history_groups(html_dir))
     print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, tasks.html, flows.html, views/**, packs.json + packs/** + code/** if the code changed;"
           f" loops.html is `loop_atlas.py build --html`)")
 
@@ -761,6 +763,17 @@ def self_test() -> int:
     depict.apply([dv], {"sources": {"own": "."}, "depict": [{"kind": "x", "layers": [{"show": "own", "distinct": True}]}]})
     got = (dv.records["u"].get("vs") or {}).get("own") == "icons/own.png" and not (dv.records["s0"].get("vs") or {}).get("own")
     print(("  ok   " if got else "  FAIL ") + "depictions: a distinct layer keeps a record's own picture and drops one five records share")
+    ok &= got
+    dv = fa.View("t", "T", "root")  # distinct: 1 drops a picture two records share, but not from the one it is named after
+    dv.add("Urchin", "x", "Urchin", "root", img="icons/Urchin Trail.png")
+    dv.add("Grizzly", "x", "Grizzly", "root", img="icons/Urchin Trail.png")
+    depict.apply([dv], {"sources": {"own": "."}, "depict": [{"kind": "x", "layers": [{"show": "own", "distinct": 1}]}]})
+    got = (dv.records["Urchin"].get("vs") or {}).get("own") and not (dv.records["Grizzly"].get("vs") or {}).get("own")
+    print(("  ok   " if got else "  FAIL ") + "depictions: a shared picture stays only on the record it is named after")
+    ok &= got
+    got = bool(depict._named_keys("lane:astroleague", {"n": "AstroLeague"})) and \
+        depict._named_vessel("lane:guide", {"n": "Guide"}) is None and depict._named_vessel("x:y", {"n": "Arcade"}) is None
+    print(("  ok   " if got else "  FAIL ") + "depictions: a container takes a vessel's picture only by its exact name")
     ok &= got
     v = fa.View("t", "T", "root")
     v.add("a", "x", "A", "root")

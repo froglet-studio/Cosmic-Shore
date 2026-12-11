@@ -306,6 +306,10 @@
               "type": "string"
             }
           }
+        },
+        "loop": {
+          "type": "object",
+          "description": "Loops view: steps (ph, pd), at, core, reps, tier, term, dv; on the root, tiers and drivers"
         }
       }
     },

@@ -87,7 +87,8 @@ merges:
 **Limits and file packs (2026-12-11).** The map artifact holds at most 512 files and 256 MiB. The artifact build
 (`--html`, not `--web`) therefore copies the Code Atlas into the page folder and ships the files it owns outright in
 packs (`Tools/Build/froglet_atlas/packs.py`): `code/shards/**` in ~27 `packs/code-shards-NN.json`, `full/*.json` and
-`meshes.json` gzipped in `packs/full-NN.json` / `packs/meshes-00.json`, all listed in `packs.json`. A small loader at
+`meshes.json` gzipped in `packs/full-NN.json` / `packs/meshes-00.json`, and the history views' records and lenses
+(People, Time) gzipped in `packs/hist-*.json`, all listed in `packs.json`. A small loader at
 the top of `froglet.template.html` and `atlas.template.html` answers `fetch()`/`<img src>` of a packed path from its
 pack. Publish `packs.json` + `packs/**` together, and `remove` the loose files they replace. Never publish a packed
 path as a loose file (the pack wins); never pack a folder another session publishes (views/**). Before a publish, read
