@@ -12384,6 +12384,42 @@ one new shard in its cell's cytoplasm, the `SnowChanger` field whose shards poin
 - The shard condenses by scale and turn, not by shape: it does not start as the limb's silhouette. A
   silhouette morph would need the snow graph to fade per instance.
 
+### 63.4 Spindles grow from shards and decay into them (Dec 2026)
+
+Garrett, 2026-12-11: *"i would love for the spindle substance to multiply from and morph from shards, and have these
+spindles decay into shards to replace the current shard spawning on death."* The substance now cycles both ways.
+
+- **Every dying limb leaves a shard.** `SnowChanger.limbsPerMorphedShard` is 1 (it was 5). The cap
+  (`maxMorphedShards`, thinned by `GraphicsCuts.CytoplasmDensity`) now counts the limb shards that are still in the field,
+  so the cycle never stalls at the cap while limbs keep growing.
+- **A growing limb draws one back in.** `Spindle.StampCondense` stamps the limb's condense and, on the same start time,
+  calls `DrawShardFromField`. The settled limb shard nearest the limb's middle (of the last `takeSearchLimit`, 64)
+  travels into the limb and shrinks to nothing over the same 1 s as the limb condenses (`SnowChanger.TakeMorphedShard`,
+  `DissolveTick`). So the shard is gone exactly when the limb has grown, and nothing pops. The path is bonkers on
+  purpose, by Garrett's bimodal rule (2026-12-11: a thing is perfect science or strikingly aphysical, never nearly real).
+  The shard corkscrews round the straight line to the limb, three turns at most 0.35 of the path's length wide, and spins
+  as it goes. The spiral closes at both ends.
+- **Growth never waits on a shard.** If the field holds no settled limb shard, the limb grows as it always did.
+  `SnowChanger.FreeMorphedShards` (a static count) lets that common case skip the cell lookup.
+- **Only limb shards cycle.** The field's own shards are the cytoplasm that points the way to the crystal, and no limb
+  ever takes one. A shard still condensing cannot be taken either.
+- **Slots are reused, not removed.** A taken shard keeps its slot at zero scale (its GameObject is inactive on the
+  GameObject path). The reorient slice and `CopyShardPositions` skip the slot, and the next dying limb fills it.
+  The arrays never shift, so no index into `_condensing` goes stale. `ShardTotal` leaves spent slots out.
+- **Replays.** While `ReplayHoldsMorphs`, nothing is taken. `ApplyShardPositions` forgets the cycle (settled, dissolving
+  and spent slots), because the recorded field replaces it.
+- **The invariants:**
+  - Continuity holds: the shard dissolves on the limb's condense clock.
+  - Mass is untouched: shards and spindles hold no `LiveVolume`.
+  - No death is imposed: a shard is only ever taken by a growing limb, never culled.
+  - The collider budget is unchanged: zero.
+- **Where it came from.** The research model is in `Tools/Build/fauna_kit/eigen/polymer.py`: spindles as microtubule-like
+  polymers of shards. A single strand is calibrated against the Dogterom–Leibler model. The cell view of the Mesh genomes
+  page shows two lifeforms competing for one field.
+- **Not seen in the editor.** The reference compile shows no errors in the changed files. The edit-mode test
+  `PrismSpindleDeathClockTests.GrowingLimb_DrawsAShardInOnItsOwnCondenseClock` pins the shared start time. What to look
+  at by hand is in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
 ## 64. Every elemental crystal is one size and one petal (Oct 2026)
 
 Garrett, 2026-10-26: *"the scale of the elemental crystals in the conversion animation found in

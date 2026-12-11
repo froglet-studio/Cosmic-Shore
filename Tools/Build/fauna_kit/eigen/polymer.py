@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """SPINDLES AS POLYMERS of cytoplasm shards: the rules the page's cell runs, and their calibration.
 
-    python3 polymer.py calibrate      # a single strand against the Dogterom-Leibler model (the oracle)
+    python3 polymer.py calibrate      # a single strand against Dogterom-Leibler; diffusive capture against the exact
+                                      # hitting probability of a sphere (the two oracles)
     python3 polymer.py cell [seed]    # a whole body growing out of a cell's shard field, living, dying back into it
 
 Garrett, 2026-12-11: "i would love for the spindle substance to multiply from and morph from shards, and have these
@@ -70,6 +71,40 @@ def calibrate():
     return worst
 
 
+def capture(a=1.0, r0=2.0, R=8.0, step=0.5, n=20000, seed=0):
+    """SEARCH AND CAPTURE: a free shard diffuses (Gaussian steps of rms `step`) until a strand tip (an absorbing sphere
+    of radius a) catches it or it wanders past R. Between two positions the path may have touched the sphere unseen;
+    the Brownian-bridge chance exp(-2 d1 d2 / sigma^2) (d = distances outside the sphere, sigma the per-axis step)
+    counts that, which is what lets the page take steps as large as half the capture radius. Returns (simulated
+    capture probability, exact): a walker from r0 hits the sphere before R with (1/r0 - 1/R) / (1/a - 1/R)."""
+    rng = np.random.default_rng(seed)
+    p = np.zeros((n, 3))
+    p[:, 0] = r0
+    alive, hit, s = np.ones(n, bool), 0, step / math.sqrt(3)
+    r_prev = np.linalg.norm(p, axis=1)
+    while alive.any():
+        p[alive] += rng.normal(0, s, (alive.sum(), 3))
+        r = np.linalg.norm(p, axis=1)
+        d1, d2 = np.maximum(r_prev - a, 0), np.maximum(r - a, 0)
+        h = alive & ((r < a) | (rng.random(n) < np.exp(-2 * d1 * d2 / s ** 2)))
+        hit += h.sum()
+        alive &= ~h
+        alive &= ~(r > R)
+        r_prev = r
+    return hit / n, (1 / r0 - 1 / R) / (1 / a - 1 / R)
+
+
+def calibrate_capture():
+    worst = 0.0
+    for r0, R, step in [(2.0, 8.0, 0.5), (1.5, 6.0, 0.5), (4.0, 10.0, 0.5), (2.0, 8.0, 0.25)]:
+        sim, th = capture(r0=r0, R=R, step=step)
+        err = abs(sim - th) / th
+        worst = max(worst, err)
+        print(f"start {r0:.1f} radii out, edge {R:.0f}, step {step:.2f} radius  exact {th:.4f}  simulated {sim:.4f}  off {100 * err:.1f}%")
+    print("worst", f"{100 * worst:.1f}%", "PASS" if worst < 0.03 else "FAIL", "(bar: within 3%, 20,000 walkers each)")
+    return worst
+
+
 def cell(seed=0, ns=32, nseg=9, parent=None, field=600, steps=3000, die_at=2000, k_on=0.6, k_off=0.8, fcat=0.004, fres=0.08, join=None):
     """A whole body polymerizing out of a field. parent[s] (-1 for the trunk), join[s] the fraction along the parent
     a strand needs before it can nucleate. Returns the history of (free shards, shards per strand)."""
@@ -108,6 +143,7 @@ def cell(seed=0, ns=32, nseg=9, parent=None, field=600, steps=3000, die_at=2000,
 if __name__ == "__main__":
     if sys.argv[1] == "calibrate":
         calibrate()
+        calibrate_capture()
     elif sys.argv[1] == "cell":
         h = cell(int(sys.argv[2]) if len(sys.argv) > 2 else 0)
         for t in (0, 50, 200, 500, 1000, 1999, 2050, 2200, 2999):
