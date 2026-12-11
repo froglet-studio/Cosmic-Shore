@@ -17,6 +17,7 @@ walks a session through this guide.
 | See activity from outside the repo (Notion, analytics, a service) | **snapshot** feeding a view | `Docs/LoopAtlas/views-in/<source>/` | [Add an activity source](#add-an-activity-source) |
 | Change a thing from the atlas and send the work off | **workbench** | `Docs/LoopAtlas/page/<thing>.template.html` + a Python writer | [Add a workbench](#add-a-workbench) |
 | Find a tool, skill or workflow from the atlas | nothing: the Tools view finds it | `.claude/skills/`, `Tools/Build/`, `.github/workflows/` | [Add a tool](#add-a-tool-or-skill) |
+| See the thing itself at the right zoom depth (its silhouette, icon, art, model) | **depiction** | `Docs/LoopAtlas/model/depictions.yaml` | [Add a depiction](#add-a-depiction) |
 | Use a new word | **term** | `Docs/LoopAtlas/glossary.yaml` | [Add a term](#add-a-term) |
 | Teach a concept of the game (with examples and a test) | **concept** or **fact** on the Onboarding view | `Docs/Onboarding/concepts.yaml` | [`Docs/Onboarding/README.md`](../Onboarding/README.md) |
 
@@ -126,6 +127,16 @@ artifact, with what each touches, read from the files themselves. So:
   its `SKILL.md` to `LINT_GLOBS` in `Tools/Build/froglet_atlas/glossary.py`.
 - To make a tool reachable from the things it works on (a vessel, a loop), add a relation from those nodes to its
   `tool:` or `skill:` id in the view generator that owns them.
+
+## Add a depiction
+
+Every kind of node can show pictures that change with zoom depth (`VIEWS.md` section 5.10). Start from the gap list:
+`python3 Tools/Build/froglet_atlas visuals`. For a kind it names, decide which picture says something at a glance, at
+name size, at card size and up close, and take each from where the game keeps it (the asset's own Sprite field, the
+HUD, the config the game reads), never a hand-picked stand-in. Add an entry to `model/depictions.yaml`: a path
+`pattern` source needs no code; anything else gets a resolver in `Tools/Build/froglet_atlas/depict.py`. Mark a layer
+`distinct: true` when many records might share one placeholder picture. Rebuild with `--html`, then look at the node
+zoomed out and in: the name must stay readable and the children must stay visible.
 
 ## Add a term
 

@@ -102,6 +102,15 @@ terms:
     zooming, and the same thing is found in many places (equivalent places).
   aka: [dive, fly to]
   see: [container, equivalent]
+- id: depiction
+  term: depiction
+  group: hub
+  is: The pictures a kind of node shows at each zoom depth, from where the game keeps them (a silhouette at a glance,
+    the game's icon at name size, the art or the turning model at card size, detail up close). Declared in
+    model/depictions.yaml; `froglet_atlas visuals` lists the gaps.
+  code: Docs/LoopAtlas/model/depictions.yaml
+  aka: [pictures by zoom depth]
+  see: [zoom, card]
 - id: card
   term: card
   group: hub

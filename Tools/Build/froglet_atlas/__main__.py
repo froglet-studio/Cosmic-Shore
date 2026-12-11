@@ -371,6 +371,11 @@ def write(views: list[fa.View], out: Path, xref: dict):
                                     "kind": lens.get("kind", "number"), "view": v.id,
                                     "file": f"views/lenses/{lens['id']}.json", "count": len(lens["values"])})
     index["xref"] = {k: v for k, v in xref.items() if len(v) > 1 or True}
+    try:  # what each kind of node shows at each zoom depth (model/depictions.yaml, VIEWS.md 5.10)
+        from froglet_atlas import depict  # noqa: PLC0415
+        index["depict"] = depict.page_rules()
+    except (ValueError, OSError, ImportError) as e:
+        print(f"depictions not written: {e}", file=sys.stderr)
     (out / "atlas.json").write_text(json.dumps(index, separators=(",", ":"), ensure_ascii=False))
     (out / "workbenches.json").write_text(json.dumps(workbenches(), separators=(",", ":"), ensure_ascii=False))
     from froglet_atlas import access  # noqa: PLC0415  who may do what (model/access.yaml, ACCESS.md)
@@ -389,13 +394,17 @@ def copy_record_images(out: Path, html_dir: Path) -> int:
         for r in recs.values() if isinstance(recs, dict) else []:
             for key in ("img", "mesh", "tx", "big"):
                 n += _copy_pic(r.get(key) if isinstance(r, dict) else None, html_dir)
+            if isinstance(r, dict) and r.get("vs"):  # a depiction's pictures, shrunk to what a node can show
+                from froglet_atlas import depict  # noqa: PLC0415
+                for pic in depict.pictures(r["vs"]):
+                    n += _copy_pic(pic, html_dir, shrink=320)
     return n
 
 
 BUNDLED = ("previews/", "meshes/", "portraits/", "scenes/")  # from previews-out, each folder sent as one bundle
 
 
-def _copy_pic(img, html_dir: Path) -> int:
+def _copy_pic(img, html_dir: Path, shrink: int = 0) -> int:
     """icons/<path under Assets/> comes from the repo; previews/ and meshes/ from Tools/Build/asset_previews.py."""
     if not (isinstance(img, str) and img.startswith(("icons/",) + BUNDLED)) or ".." in img:
         return 0
@@ -404,6 +413,21 @@ def _copy_pic(img, html_dir: Path) -> int:
     if not src.exists() or dst.exists():
         return 0
     dst.parent.mkdir(parents=True, exist_ok=True)
+    if shrink and img.startswith("icons/") and dst.suffix.lower() in (".png", ".jpg", ".jpeg"):
+        try:  # card art and Hangar previews are up to 960 px; a node never draws a picture wider than ~320 px
+            from PIL import Image  # noqa: PLC0415
+            with Image.open(src) as im:
+                im = im.convert("RGBA")
+                opaque = im.getchannel("A").getextrema()[0] == 255
+                if max(im.size) > shrink or (opaque and src.stat().st_size > 40_000):
+                    im.thumbnail((shrink, shrink))
+                    if opaque:  # card art and scenes: JPEG bytes under the same name (icons.json sniffs the type)
+                        im.convert("RGB").save(dst, format="JPEG", quality=82, optimize=True)
+                    else:
+                        im.save(dst, format="PNG", optimize=True)
+                    return 1
+        except Exception:  # noqa: BLE001  fall back to the original file
+            pass
     shutil.copyfile(src, dst)
     return 1
 
@@ -474,6 +498,19 @@ def self_test() -> int:
         print(("  ok   " if hit else "  FAIL ") + what)
         ok &= hit
 
+    from froglet_atlas import depict  # noqa: PLC0415  the depictions rule (model/depictions.yaml)
+    expect(depict.check_rules({"sources": {}, "depict": [{"kind": "x", "layers": [{"show": "nope"}]}]}),
+           "not listed under sources", "depictions: refuses a layer whose source is not declared")
+    expect(depict.check_rules({"sources": {"own": "."}, "depict": [{"kind": "x", "layers": [{"show": "own", "at": "top"}]}]}),
+           "at must be", "depictions: refuses an unknown place in the node")
+    dv = fa.View("t", "T", "root")
+    for i in range(5):
+        dv.add(f"s{i}", "x", f"S{i}", "root", img="icons/same.png")
+    dv.add("u", "x", "U", "root", img="icons/own.png")
+    depict.apply([dv], {"sources": {"own": "."}, "depict": [{"kind": "x", "layers": [{"show": "own", "distinct": True}]}]})
+    got = (dv.records["u"].get("vs") or {}).get("own") == "icons/own.png" and not (dv.records["s0"].get("vs") or {}).get("own")
+    print(("  ok   " if got else "  FAIL ") + "depictions: a distinct layer keeps a record's own picture and drops one five records share")
+    ok &= got
     v = fa.View("t", "T", "root")
     v.add("a", "x", "A", "root")
     v.records["a"]["zz"] = 1
@@ -578,12 +615,13 @@ def self_test() -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="froglet_atlas", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["access", "build", "check", "list", "self-test", "terms"])
+    ap.add_argument("cmd", choices=["access", "build", "check", "list", "self-test", "terms", "visuals"])
     ap.add_argument("who", nargs="?", help="access: one person, by name or id")
     ap.add_argument("--write", action="store_true", help="terms: rewrite GLOSSARY.md from glossary.yaml")
     ap.add_argument("--strict", action="store_true", help="terms: fail on any phrase to avoid")
     ap.add_argument("--only", help="comma-separated view generators to run")
     ap.add_argument("--html", help="also write the page and its data into this folder")
+    ap.add_argument("--json", action="store_true", help="visuals: print the report as JSON")
     ap.add_argument("--keep-going", action="store_true", help="skip a generator that fails")
     ap.add_argument("--out", default=str(fa.OUT))
     a = ap.parse_args(argv)
@@ -606,6 +644,12 @@ def main(argv=None) -> int:
     except (ValueError, OSError) as e:
         errs.append(str(e))
     try:
+        from froglet_atlas import depict  # noqa: PLC0415
+        dp = depict.load()
+        print(f"depictions.yaml: {len(dp.get('depict') or [])} kinds, {len(dp.get('sources') or {})} sources")
+    except (ValueError, OSError) as e:
+        errs.append(str(e))
+    try:
         wb = workbenches()
         print(f"workbenches.yaml: {len(wb.get('workbenches') or [])} workbenches, {len(wb.get('actions') or [])} card actions")
     except (ValueError, OSError) as e:
@@ -625,6 +669,17 @@ def main(argv=None) -> int:
     if a.cmd == "list":
         for v in views:
             print(f"  {v.order:>3} {v.id:<10} {v.name:<16} {len(v.records):>7}  {', '.join(l['id'] for l in v.lenses)}")
+        return 0
+    t1 = time.time()
+    from froglet_atlas import depict  # noqa: PLC0415
+    nd = depict.apply(views)
+    print(f"depicted {nd} records: pictures by zoom depth ({time.time() - t1:.1f}s)")
+    if a.cmd == "visuals":
+        rep = depict.report(views)
+        if a.json:
+            print(json.dumps(rep, indent=1, ensure_ascii=False))
+        else:
+            depict.print_report(rep)
         return 0
     t1 = time.time()
     n = lift_lenses(views, code_loop_links())

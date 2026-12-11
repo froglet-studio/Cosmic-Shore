@@ -398,8 +398,9 @@ def bundle_icons(html_dir: Path) -> int:
     as one file (an artifact publish takes at most 256 files a call)."""
     import base64
     root, out = html_dir / "icons", {}
-    for f in sorted(root.rglob("*.png")) if root.exists() else []:
-        out["icons/" + str(f.relative_to(root)).replace("\\", "/")] = "data:image/png;base64," + base64.b64encode(f.read_bytes()).decode()
+    for f in sorted(x for x in root.rglob("*") if x.suffix.lower() in (".png", ".jpg", ".jpeg")) if root.exists() else []:
+        mime = "image/jpeg" if f.read_bytes()[:3] == b"\xff\xd8\xff" else "image/png"  # depictions ship card art as JPEG
+        out["icons/" + str(f.relative_to(root)).replace("\\", "/")] = f"data:{mime};base64," + base64.b64encode(f.read_bytes()).decode()
     (html_dir / "icons.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
     return len(out)
 

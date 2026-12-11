@@ -112,6 +112,7 @@ except `k` and `n`. Short keys keep big views small; generators write them throu
 | `body` | string | long text (a decision's words, a doc section, a Notion page's opening); shown as the "Read" leaf |
 | `img` | string | a picture of the thing itself, beside the page (`icons/<path under Assets/>`, or `previews/<slug>.png` from `Tools/Build/asset_previews.py`; the build copies it): drawn in the node and on the card |
 | `mesh` | string | a model's 3D mesh beside the page (`meshes/<slug>.json`: `{b: [lo, hi], v: [x, y, z quantised 0..1023, ...], t: [i, j, k, ...]}`, at most ~6,000 triangles): the card shows it in a viewer you turn, zoom and see as wireframe |
+| `vs` | {source: path \| [path] \| [element]} | a depiction's resolved pictures (§5.10), written by the build from `model/depictions.yaml`, never by a generator; `el` = the element that tints its petals |
 | `tx` | string | a material's texture as a small PNG (`previews/<slug>-tex.png`), shown beside its preview |
 | `form` | string | how its children are laid out (§5.1): `pack` (default), `orbit`, `web`, `tree`, `ladder` (rows by `quiz.row`, the bottom row first, never split into groups: the Onboarding view) |
 | `quiz` | object | Onboarding view only: a concept's description parts (`does`, `use`), examples (`ex`), question generators (`gen`) and `row`; on the view's root, the `tables` the generators draw from (`Docs/Onboarding/README.md`) |
@@ -293,6 +294,43 @@ build order and every proposal past Proposed (`task:<id>`, the same thing as its
 when its branch is the task's build branch, or its title or branch names the task's id; the PR then lists the suites
 that name types in its C# (`checkedBy`), and the task's card gets a section with each PR, its CI, those suites and the
 task's measure (or says it has none).
+
+### 5.10 Pictures at every zoom depth (depictions)
+
+Garrett, 2026-12-11: "recognize the semantic value that the visually presentable content has at each zoom depth in each
+location that it belong[s] ... generalize what we are doing there and find a process that applies it to the whole
+project." The rule: **a picture earns its place at the depth where a reader can take in what it says.** At a glance a
+*mark* tells kinds or elements apart (a vessel's silhouette, an element's petal); at name size the *icon* the game
+itself shows (the HUD's ability icon, the arcade card's icon); at card size the *art* (the card art, the element's
+flower, the L5 icon beside the base icon, the model turning); deepest the *detail* that only pays off up close (the
+trail shape, the upgrade ladder, the Etherion crystal). Pictures come from where the game decided what the thing looks
+like (a ScriptableObject's Sprite fields, the HUD prefab's ability row, `ElementalBarsConfig`'s petals, the model
+previews), so the atlas and the game cannot disagree, and art the game is missing shows up as missing on the map too.
+
+`Docs/LoopAtlas/model/depictions.yaml` declares it: per record kind (optionally per view), a list of **layers**, each a
+**source** (`show`), a place in the node (`at`: `centre`, `rim` badge, `beside` the centre picture, a `below` row, a
+`back`drop), how it is drawn (`as`: `pic`, `mark` one colour through its alpha, `petal`, `flower` = the petal five
+times, 72 degrees apart, as `ElementalBarsView` lays the HUD's flower, `mesh` a turning model, `stack` live icon
+parts, `row`, `petals` a chain of elements) and the on-screen radius range it holds (`from`, `to`, CSS px). For each
+place the first layer that is in range and loaded wins, so a still stands in until its mesh arrives. A `centre`
+picture on a container whose children are drawn moves to a **crest** on its left rim (an L5 icon sits beside it), so
+it never hides what the node holds. The build (`froglet_atlas build`, `depict.py`) resolves each matching record's
+sources into `vs`; the card lists them under "Pictures by zoom depth" with the depth each one takes over at.
+
+A source is a resolver in `depict.py` (vessel class fields, HUD icons, petals, the model of a vessel's prefab, ...)
+or, with no code, a path pattern in the YAML (`{pattern: "Assets/_Graphics/Icons/Artifacts/artifact_{lower}.png"}`).
+`distinct: true` drops a picture more than three records of the kind share (87 game cards still point at one legacy
+icon: it says nothing about any of them).
+
+**The process for any part of the atlas** (`python3 Tools/Build/froglet_atlas visuals`, `--json`): it prints what each
+layer resolved and for which records it found nothing; pictures a depiction shows from a `{LEGACY}` or placeholder
+folder (art to replace); pictures too shared to be drawn; Sprite fields the game fills that no depiction reads yet; and
+every kind with no depiction whose records have pictures named after them under `Assets/` (how the artifact icons,
+the callsigns' scenes and the elements' Etherion stills were found). Work that list from the top: name the depth at
+which each picture carries meaning, add the layer, rebuild, look at the node zoomed out and in.
+
+The pictures are shrunk to at most 320 px when copied beside the page (opaque art as JPEG) and ride in `icons.json`
+with the other icons.
 
 ## 6. A view
 
