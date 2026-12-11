@@ -232,6 +232,7 @@ table.mx td:first-child{font-weight:700;white-space:nowrap}
 #legend .lg{margin-top:3px;font-size:11px;color:var(--soft)}
 #legend .blurb{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;pointer-events:auto;cursor:pointer}
 #legend .blurb.full{display:block}
+@media (max-width:640px){#legend{max-width:62%;padding:6px 8px;font-size:11px}#legend .blurb{-webkit-line-clamp:1}#legend:not(.kopen) .kinds{display:none}}
 #legend summary{cursor:pointer;pointer-events:auto;font-size:11px;color:var(--soft);margin-top:4px}
 #legend .k i{width:9px;height:9px;border-radius:50%;display:inline-block}
 #status{position:absolute;right:10px;top:10px;font-size:12px;color:var(--soft);background:color-mix(in srgb,var(--deep) 80%,transparent);padding:3px 8px;border-radius:6px;pointer-events:none}
@@ -2673,7 +2674,7 @@ function drawPlace(p, X, Y, R, depth) {
       // a closed container says how many things wait inside, and its headline once there is room
       const nIn = !closed || / · \d+$/.test(name) ? 0 : p.kind === 'bucket' ? (p.items || []).length : (r && r.c ? r.c.length : 0);
       if (nIn && R > 18) { const f2 = Math.max(8, Math.min(13, fs * 0.6)); g.font = '500 ' + f2 + 'px "Chakra Petch", sans-serif'; g.fillStyle = CSS.soft;
-        const hl = headlineOf(p); g.fillText(R > 30 && hl ? wrap(hl, R * 1.5, 1)[0] : nIn + ' inside', X, top + lines.length * fs * 1.15 + f2 * 0.3); g.fillStyle = CSS.ink; }
+        const hl = headlineOf(p); g.fillText(hl && g.measureText(hl).width <= R * 1.55 ? hl : nIn + ' inside', X, top + lines.length * fs * 1.15 + f2 * 0.3); g.fillStyle = CSS.ink; }
       else if (R > 110 && r && (r.d || r.v)) {
         const f2 = Math.min(15, R / 12); g.font = '500 ' + f2 + 'px "Chakra Petch", sans-serif'; g.fillStyle = CSS.soft;
         const dl = wrap(r.d || r.v, R * 1.5, Math.floor(R / f2 / 2.2)); const t2 = top + lines.length * fs * 1.15 + f2 * 0.6;
@@ -3066,10 +3067,10 @@ function legend() {
   const loopKey = S.view === 'loops' ? `<div class="lg"><span class="k">◆ 1, 2, 3: the steps of one pass, round the rim</span><span class="k">×4: passes per step of the loop around it</span><span class="k"><i style="background:var(--bad);border-radius:1px;transform:rotate(45deg)"></i>open holes</span><span class="k">the card on top: the loop's code, links and holes</span><span class="k"><i style="background:${CSS['c-blue']};transform:rotate(45deg);border-radius:1px"></i>a combo step in its element's colour (Time, Charge, Mass, Space)</span><span class="k"><b style="background:${CSS['c-violet']};color:var(--bg);font-size:9px;padding:0 3px">GENE</b> a combo the AI searches, in its genome's colour</span><span class="k"><i style="background:${CSS['c-ruby']}"></i>a player on a journey walk (Journeys)</span></div>` : '';
   // the view's blurb shows two lines (tap for the rest) so the key covers as little of the map as it can
   el.innerHTML = `<div class="blurb" title="${esc(V && V.meta.blurb || '')}"><b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span></div>` + loopKey +
-    `<div style="margin-top:4px">${kk}</div><details id="keymore"${open ? ' open' : ''}><summary>Key: shapes, layers, edges</summary><div class="lg">${lay}${halo ? ' · ' + halo : ''}</div><div class="lg">${marks}</div>` +
+    `<div class="kinds" style="margin-top:4px">${kk}</div><details id="keymore"${open ? ' open' : ''}><summary>Key: shapes, layers, edges</summary><div class="lg">${lay}${halo ? ' · ' + halo : ''}</div><div class="lg">${marks}</div>` +
     (ed ? `<div class="lg">${ed}</div>` : '') + `<div class="lg">${forms}<span class="k">dashed = proposed · +N = links leaving the circle</span></div></details>`;
   const bl = el.querySelector('.blurb'); if (bl) bl.onclick = () => bl.classList.toggle('full');
-  const km = $('#keymore'); if (km) km.ontoggle = () => { try { localStorage.setItem('fa.key', km.open ? '1' : '0'); } catch (x) {} };
+  const km = $('#keymore'); if (km) { el.classList.toggle('kopen', km.open); km.ontoggle = () => { el.classList.toggle('kopen', km.open); try { localStorage.setItem('fa.key', km.open ? '1' : '0'); } catch (x) {} }; }
 }
 // the measure key's numbers: the range among the rings on screen (the anchor's children)
 function legendDomain(L) {
