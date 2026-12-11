@@ -217,9 +217,11 @@ without a line in its generator:
 - **Find**: one box over every view's names, tags and ids, from a small index the build writes (`views/find.json.txt`,
   `froglet_atlas/findindex.py`: names, other names, ids, kind, home view, one picture; never bodies), fetched when the box
   is first focused. One thing in many views (same id, an `x` twin of the same name, or a same-named vessel, game, person,
-  skill...) is one result that says "also in" its other views. Ranked exact name, then prefix, a word, other names, ids,
+  skill..., or a game and the loop or combo loop of the same name) is one result that says "also in" its other views. Ranked exact name, then prefix, a word, other names, ids,
   the one-line text of laws, terms and insights, then near spellings; the game's own things before passing mentions.
   Results come grouped by view with counts ("All N in Docs" narrows to one view); arrows, Enter, Esc; `/` or Ctrl+K focuses it.
+  `in:<view>` keeps what lives in a view (`in:docs audio`) and `kind:<kind>` what is of a kind (`kind:game rush`);
+  typing either offers the view or kind names to complete.
 
 ### 5.1 The visual key (shape, fill, halo, edges, form)
 

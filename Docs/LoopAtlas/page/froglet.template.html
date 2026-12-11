@@ -3777,6 +3777,8 @@ function aboutHTML() {
 // says where else it lives. Ranked: the exact name, then names that start with it, then a word, then other names and
 // ids, then the one-line text of laws, terms and insights, then near spellings; the game's own things (vessels,
 // games, loops, people, skills) before passing mentions. Grouped by view with counts. / or Ctrl+K focuses it.
+// `in:<view>` keeps the things that live in a view (`in:docs audio`) and `kind:<kind>` the things of a kind
+// (`kind:game rush`); typing either offers the view or kind names to complete.
 const FX = {p: null, rows: null, q: '', only: null, items: [], hi: 0, pics: false};
 const KIND_WORD = {md: 'doc', sec: 'doc section', pr: 'pull request', wf: 'workflow', qa: 'QA test', jog: 'task', dec: 'decision', asm: 'assembly', sim: 'simulation', fy: 'for you'};
 const fnorm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -3819,6 +3821,30 @@ function editWithin(a, b, d) {  // is the edit distance of a and b at most d (ad
   return p[b.length] <= d;
 }
 const wordStart = (s, w) => s.startsWith(w) || new RegExp('[^a-z0-9]' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(s);
+function findParse(q) {  // the words of a query and its in:/kind: filters; `part` is a filter being typed last
+  const f = {words: [], vs: null, ks: null, part: null}, toks = q.split(/\s+/).filter(Boolean);
+  toks.forEach((t, i) => {
+    const m = /^(in|kind):(.*)$/i.exec(t);
+    if (!m) { f.words.push(t); return; }
+    const key = m[1].toLowerCase(), val = fnorm(m[2]);
+    if (key === 'in') {
+      const exact = A.order.filter(v => fnorm(v.id) === val || fnorm(v.name) === val);
+      const list = exact.length ? exact : A.order.filter(v => fnorm(v.id).startsWith(val) || fnorm(v.name).startsWith(val) || fnorm(v.name).includes(val));
+      if (val) f.vs = new Set(list.map(v => v.id));
+      if (i === toks.length - 1 && !/\s$/.test(q) && !exact.length) f.part = {key, tok: t, opts: list.map(v => [v.id, v.name])};
+    } else {
+      const ks = new Map(); for (const r of FX.rows || []) { const w = kindWord(r); if (fnorm(w).startsWith(val) || fnorm(r.k).startsWith(val)) ks.set(r.k, (ks.get(r.k) || 0) + 1); }
+      const exact = [...ks.keys()].filter(k => fnorm(k) === val || fnorm(KIND_WORD[k] || '') === val);
+      if (val) f.ks = new Set(exact.length ? exact : ks.keys());
+      if (i === toks.length - 1 && !/\s$/.test(q) && !exact.length) f.part = {key, tok: t, opts: [...ks.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, c]) => [k, kindWord({k}) + ' · ' + c])};
+    }
+  });
+  return f;
+}
+function findFilter(rows, f) {
+  if (!f.vs && !f.ks) return rows;
+  return rows.filter(r => (!f.ks || f.ks.has(r.k)) && (!f.vs || f.vs.has(r.v) || r.tw.some(t => f.vs.has(t[1]))));
+}
 function findRank(rows, q) {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean), qn = fnorm(q), out = [];
   if (!words.length) return out;
@@ -3875,15 +3901,22 @@ function rowHTML(x, words) {
     + (alsoV.length ? `<span class="fa">also in ${alsoV.map(t => `<a data-tw="${esc(t[1])}" data-id="${esc(t[0])}" title="Open it in ${esc(viewName(t[1]))}">${esc(viewName(t[1]))}</a>`).join(', ')}</span>` : '') + `</span></div>`;
 }
 function findRender() {
-  const box = $('#results'), q = FX.q, words = q.toLowerCase().split(/\s+/).filter(Boolean);
-  const hits = findRank(FX.rows || [], q);
+  const box = $('#results'), f = findParse(FX.q), q = f.words.join(' '), words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = findRank(findFilter(FX.rows || [], f), q);
   FX.items = []; let h = '';
-  if (FX.only) {
+  if (f.part && f.part.opts.length) {  // complete the view or kind being typed
+    h += `<h4>${f.part.key === 'in' ? 'In the view' : 'Of the kind'}</h4>` + f.part.opts.slice(0, 12).map(([id, label]) => { const i = FX.items.length;
+      FX.items.push({kind: 'complete', text: f.part.key + ':' + id, tok: f.part.tok});
+      return `<div role="option" class="fx" data-i="${i}"><span class="fk">${f.part.key === 'in' ? '◎' : '#'}</span><span class="t"><span class="fn">${esc(f.part.key + ':' + id)}</span><span class="fm">${esc(label)}</span></span></div>`; }).join('');
+  }
+  if (!words.length) {
+    if (!h) h = `<p class="muted" style="padding:10px">${f.vs || f.ks ? 'Type a word to find within the filter.' : ''}</p>`;
+  } else if (FX.only) {
     const mine = hits.filter(x => x[1].v === FX.only);
     FX.items.push({kind: 'back'}); h += `<div role="option" class="fx back" data-i="0">← every view · ${hits.length} found</div><h4>${esc(viewName(FX.only))} · ${mine.length}</h4>`;
     h += mine.slice(0, 200).map(x => rowHTML(x, words)).join('');
   } else {
-    const vhits = A.order.filter(v => words.every(w => (v.name + ' ' + v.id).toLowerCase().includes(w)));
+    const vhits = f.vs || f.ks ? [] : A.order.filter(v => words.every(w => (v.name + ' ' + v.id).toLowerCase().includes(w)));
     for (const v of vhits) { h += `<div role="option" class="fx view" data-i="${FX.items.length}"><span class="fk">◎</span><span class="t"><span class="fn">${esc(v.name)}</span><span class="fm">open the view</span></span></div>`; FX.items.push({kind: 'view', v: v.id}); }
     const best = hits.slice(0, 7), shown = new Set(best.map(x => x[1]));
     if (best.length) h += `<h4>Best matches${hits.length > best.length ? ` · ${hits.length >= 400 ? '400+' : hits.length} found` : ''}</h4>` + best.map(x => rowHTML(x, words)).join('');
@@ -3896,7 +3929,7 @@ function findRender() {
     });
     if (groups.length > 8) h += `<p class="fx rest">${groups.slice(8).map(([v, xs]) => { const i = FX.items.length; FX.items.push({kind: 'only', v}); return `<a role="option" class="fx" data-i="${i}">${esc(viewName(v))} ${xs.length}</a>`; }).join(' · ')}</p>`;
   }
-  box.innerHTML = h || `<p class="muted" style="padding:10px">Nothing found for “${esc(q)}”. Find searches the names, other names and ids in every view; try fewer letters.</p>`;
+  box.innerHTML = h || `<p class="muted" style="padding:10px">Nothing found for “${esc(FX.q)}”. Find searches the names, other names and ids in every view; try fewer letters${f.vs || f.ks ? ' or drop the in: or kind: filter' : ''}.</p>`;
   box.style.display = 'block';
   FX.hi = Math.min(FX.hi, Math.max(0, FX.items.length - 1)); findHi(false);
   box.querySelectorAll('[data-i]').forEach(b => b.onclick = e => { const t = e.target.closest('[data-tw]'); if (t) { findClose(); openIn(t.dataset.tw, t.dataset.id); return; } findPick(+b.dataset.i); });
@@ -3909,6 +3942,8 @@ function findPick(i) {
   const it = FX.items[i]; if (!it) return;
   if (it.kind === 'only') { FX.only = it.v; FX.hi = 1; findRender(); $('#results').scrollTop = 0; $('#find').focus(); return; }
   if (it.kind === 'back') { FX.only = null; FX.hi = 0; findRender(); $('#find').focus(); return; }
+  if (it.kind === 'complete') { const el = $('#find'), v = el.value, at = v.lastIndexOf(it.tok);
+    el.value = (at >= 0 ? v.slice(0, at) : v + ' ') + it.text + ' '; el.focus(); find(el.value); return; }
   findClose();
   if (it.kind === 'view') switchView(it.v); else openIn(it.r.v, it.r.id);
 }
