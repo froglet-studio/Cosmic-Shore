@@ -319,6 +319,8 @@ def workbenches(path: Path | None = None) -> dict:
                 for name in re.findall(r"\{(\w+)\}", w.get(key, "")):
                     if name not in ids | {"name", "id", "path", "skills"}:
                         raise ValueError(f"workbenches.yaml: {wid} {key} names {{{name}}}, which no field fills")
+    data["areas"] = [{k: a[k] for k in ("id", "name", "owner") if a.get(k)}
+                     for a in (yaml.safe_load((fa.ATLAS / "model" / "items.yaml").read_text()) or {}).get("areas", [])]
     return data
 
 
@@ -331,6 +333,13 @@ def write(views: list[fa.View], out: Path, xref: dict):
         d = out / v.id
         d.mkdir(parents=True, exist_ok=True)
         man = v.manifest()
+        try:  # the view's keeper: what it was built from (Tools/Build/atlas_keeper.py, VIEWS.md 5.9)
+            import atlas_keeper  # noqa: PLC0415
+            kept = atlas_keeper.keeper_facts(v.id, v.src)
+            if kept:
+                man["kept"] = kept
+        except ImportError:
+            pass
         if v.external:
             man.update(v.external_meta)
             if v.external_meta.get("nodes"):

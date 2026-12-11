@@ -251,6 +251,41 @@ rim (one per PR, up to six) and lists the PRs under **In flight**. The **When** 
 scrubber over every view: dragged back, everything dated (`t`) after the chosen day fades. Live telemetry lenses
 wait on the analytics key (§9, Instrumentation).
 
+### 5.8 Together
+
+The atlas is a shared place, not a page each person opens alone. **Presence:** everyone with the map open shows as
+initials in the header, and on the card they are looking at (pink initials on its rim). The page shares only the
+view, the card id and its label (artifact `room`), never a cursor or anything typed. **Comments pinned on nodes:** every
+card has a Comments section; a comment is saved in the map's database (`pins`: on, view, text, by, at; read by
+viewers, written by contributors) and the node shows a white bubble with the count. Names come from people's profiles.
+**Owners approve graduation in their area:** an `items.yaml` area may name an `owner`. Plan, enact (develop) and drop on
+an item in that area apply only when the owner or Garrett (the model's owner) chose them; the steward (`loop_atlas.py
+gather`) puts anyone else's choice on its hand list with who to ask. A request can be written by any contributor, so it
+is never taken as an owner's decision. Idea cards say who approves, and proposal rows say where a choice goes. Owners
+set so far: AI = Yash, Tooling = Shombith; the other areas fall to Garrett until someone names an owner. **Saved
+views:** the header's **★ Views** saves where you are (view, card, colour lens, layer, When), kept with your account
+(`data/users/<id>/`, private) or in the browser when signed out, and copies a link to the current card.
+
+### 5.9 The atlas as the IDE
+
+**Unity speaks atlas ids both ways.** FrogletTools > Utilities > Froglet Atlas (`Assets/_Scripts/Editor/Atlas/`) shows
+the selected asset's atlas id, with Open in atlas (the map's `#go/<id>` link, which opens whichever view holds the id)
+and Copy id. A card's **Unity** button (shown when the thing is a file in the Unity project) copies
+`atlas:<id> <path>`; while the window is open and following, it notices that on the clipboard and selects and pings the
+asset. The id rules (`AtlasIds`, with edit-mode tests): `V:<Vessel>` = its ability map, `G:<Mode>` = its
+`ArcadeGame<Mode>.asset`, `test:<Suite>` = the suite's file, `asm:<Name>` = the asmdef, any other file `f:<path>`, a
+folder `d:<path>`. Unity has no web view, so the map opens in the browser.
+**A keeper per container.** Every view's manifest records what it was built from (`kept`: the last commit on its
+sources, its snapshot's time, the command that refreshes it). `python3 Tools/Build/atlas_keeper.py report` lists the
+views whose sources changed on bleeding-edge since, or whose snapshot is older than three days; `prompt <view>` prints
+the keeper's prompt (refresh, rebuild, merge the live atlas.json, republish only that view's files). The view's root
+card shows the same and copies the prompt. Nothing runs on a timer: the daily steward or a person runs the stale ones.
+**A planned task shows its PR, tests and measure.** Studio > Planned tasks holds every loop and item with a plan or a
+build order and every proposal past Proposed (`task:<id>`, the same thing as its card). A pull request builds a task
+when its branch is the task's build branch, or its title or branch names the task's id; the PR then lists the suites
+that name types in its C# (`checkedBy`), and the task's card gets a section with each PR, its CI, those suites and the
+task's measure (or says it has none).
+
 ## 6. A view
 
 `views-out/<view>/view.json`:

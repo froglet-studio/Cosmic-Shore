@@ -684,6 +684,15 @@ def propose_rework(vessel: str, changes: dict, by: str, title: str = "", why: st
 
 
 DECISION_STEPS = ("idea", "rework", "propose", "plan", "develop", "drop")
+MODEL_OWNER = "Garrett"  # owns the loop model (strategy doc, 2026-11-19); may decide in every area
+OWNED_STEPS = ("plan", "develop", "drop")  # graduation in an area with an owner waits for that owner
+
+
+def area_owner(model: dict, target: str) -> str:
+    """The owner of the area an item sits in, or "" (no item, or the area names nobody)."""
+    item = next((i for i in model.get("items", []) if i["id"] == target), None)
+    area = next((a for a in model.get("areas", []) if item and a["id"] == item.get("area")), None)
+    return (area or {}).get("owner", "")
 
 
 def apply_decisions(decisions: list[dict], model_dir: Path = MODEL_DIR, ledger: Path = LEDGER) -> list[dict]:
@@ -759,6 +768,11 @@ def gather(folder: Path, names: dict, model: dict, ledger: list[dict]) -> tuple[
             continue
         if not name(d.get("by")):
             hand.append(f"decision {did}: no name for {d.get('by')}; resolve it with ArtifactData profiles")
+            continue
+        owner = area_owner(model, d.get("target", "")) if d.get("step") in OWNED_STEPS else ""
+        if owner and name(d["by"]).lower() not in (owner.lower(), MODEL_OWNER.lower()):
+            hand.append(f"decision {did}: {name(d['by'])} chose {d['step']} on {d['target']}, but its area is "
+                        f"{owner}'s; ask {owner} (or {MODEL_OWNER}) to decide it on the map")
             continue
         out.append({"id": did, "step": d["step"], "target": d["target"], "by": name(d["by"]),
                     "note": d.get("note") or None, "why": d.get("note") or None})
@@ -1066,6 +1080,20 @@ def _lifecycle_test() -> int:
         todo, _ = gather(db, {"u_g": "Garrett", "u_s": "Sam"}, assemble(md), read_ledger(ledger))
         if sorted((d["id"], d["step"], d["by"]) for d in todo) != [("g1", "drop", "Garrett"), ("g3", "idea", "Sam")]:
             problems.append(f"gather took the wrong moves (a request is not a decision; applied ones skip): {todo}")
+
+        # owners approve graduation in their area: an editor who is not the owner goes to the hand list
+        for coll, did, data in (("decisions", "o1", {"step": "plan", "target": "test.g", "by": "u_s"}),
+                                ("decisions", "o2", {"step": "plan", "target": "test.g", "by": "u_y"})):
+            (db / coll).mkdir(parents=True, exist_ok=True)
+            (db / coll / f"{did}.json").write_text(json.dumps({"id": did, "data": data}), encoding="utf-8")
+        owned = assemble(md)
+        owned["items"].append({"id": "test.g", "area": "ai"})
+        todo, hand = gather(db, {"u_g": "Garrett", "u_s": "Sam", "u_y": "Yash"}, owned, read_ledger(ledger))
+        took = {d["id"] for d in todo}
+        if "o2" not in took or "o1" in took or not any("o1" in h and "Yash" in h for h in hand):
+            problems.append(f"area owners: only the AI area's owner may plan its item: {sorted(took)} {hand}")
+        for did in ("o1", "o2"):
+            (db / "decisions" / f"{did}.json").unlink()
 
         # vessel reworks: proposed on the workbench, planned and enacted by an editor, built, landed on Now
         for coll, did, data in (("requests", "RqW1", {"step": "rework", "vessel": "Sparrow", "name": "Bastion",

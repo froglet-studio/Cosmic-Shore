@@ -106,6 +106,7 @@ def build(ctx):
         v.rel(iid, "sparkedFrom", f"L:{lid}", reverse=False)
     items = (ctx.yaml("Docs/LoopAtlas/model/items.yaml", {}) or {})
     area_name = {a["id"]: a["name"] for a in items.get("areas", [])}
+    area_owner = {a["id"]: a["owner"] for a in items.get("areas", []) if a.get("owner")}
     by_id = {}
     for it in items.get("items", []) or []:
         on = it.get("on")
@@ -117,7 +118,8 @@ def build(ctx):
         by_id[it["id"]] = iid
         v.add(iid, "idea", it.get("name", it["id"]), parent, d=(it.get("prop") or {}).get("note") or it.get("is"),
               ly=LAYER.get(it.get("in"), "prop"), path="Docs/LoopAtlas/model/items.yaml",
-              f=[["Area", area_name.get(it.get("area"), it.get("area", ""))], ["Source", "; ".join(it.get("src") or [])]],
+              f=[["Area", area_name.get(it.get("area"), it.get("area", ""))], ["Source", "; ".join(it.get("src") or [])],
+                 ["Approves plan and build", area_owner.get(it.get("area"), "Garrett (the model's owner)")]],
               tg=[it["id"]])
         if on:
             v.rel(iid, "sparkedFrom", on, reverse=False)
