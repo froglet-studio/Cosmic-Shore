@@ -20,11 +20,16 @@
      atlas/applied/<id>     what the steward applied         read: view   write: the steward only
      atlas/passes/<user>    concept tests passed             read: view   write: only that person (view)
      atlas/prefs/<user>     saved views                      read: that person only
+     atlas/tasks/<id>       a task (the Tasks page; TASKS.md) read: view   write: propose (task); changing its jog or
+                                                                          setting Critical needs plan (jog); delete
+                                                                          needs plan (task-delete)
+     atlas/taskcomments/<id> a comment on a task             read: view   write: propose (own; plan+ may delete)
+     atlas/calls/<id>       a team call's notes, triaged      read: view   write: propose (triage)
+     atlas/triage/<id>      a call line made into a task or   read: view   write: propose (triage)
+                            marked handled
      atlas/runs/<id>        a live run's progress            read: view   write: the steward and the Worker's own
                                                                           /api/run (web/server, PORT.md)
-     atlas/tasks/<id>, taskcomments, calls, triage, taskmeta
-                            the Tasks page (project work      read: view   write: propose (own; plan+ may change
-                            moved from Notion)                             or delete anyone's)
+     atlas/taskmeta/<id>    the Tasks page's own settings     read: view   write: propose (own; plan+ may change)
    Area owners (an item's area owner decides graduation there) are checked by the steward, which reads the model;
    this file checks roles only. A stranger (not on the roster) and a guest get `default` and `guest` (`none`: no
    access, so not even read).
@@ -131,8 +136,28 @@ export function atlasRules({ access, refuse }) {
     return { passed, at: new Date().toISOString() };
   }
 
-  /** Collections the Tasks page writes in shapes of its own (atlas-tasks): kept as given, within the size cap. */
-  const OPEN = ['tasks', 'taskcomments', 'calls', 'triage', 'taskmeta'];
+  const TASK_TEXT = { title: 300, status: 20, priority: 20, jog: 30, cat: 30, type: 60, note: 4000, froglet: 60, project: 80, call: 80 };
+  function validTask(d, before, user, env) {
+    const t = {};
+    for (const [k, n] of Object.entries(TASK_TEXT)) if (k in d) t[k] = str(d[k], n);
+    for (const k of ['who', 'x']) if (Array.isArray(d[k])) t[k] = d[k].filter((s) => typeof s === 'string').map((s) => s.slice(0, 80)).slice(0, 12);
+    if (Array.isArray(d.due)) t.due = d.due.map((x) => str(x, 10)).slice(0, 2);
+    if (Number.isInteger(d.n)) t.n = d.n;
+    if (Array.isArray(d.log)) t.log = d.log.slice(-50);
+    if (d.gone === true) t.gone = true;
+    const b = before || {};
+    const planning = ('jog' in t && t.jog !== (b.jog || '')) || (t.priority === '0 - Critical' && b.priority !== '0 - Critical');
+    if (planning && !may(env, user, 'jog')) refuse(403, 'permission-denied', 'planning a jog needs Plan');
+    if (t.gone && !may(env, user, 'task-delete')) refuse(403, 'permission-denied', 'removing a task needs Plan');
+    return { ...t, by: b.by || (user && user.userId), at: b.at || new Date().toISOString(), editedBy: user && user.userId, edited: new Date().toISOString() };
+  }
+  function validCall(d, user) {
+    const lines = (Array.isArray(d.lines) ? d.lines : []).slice(0, 800).map((l) => ({ t: str(l && l.t, 2000), m: str(l && l.m, 12), ...(l && typeof l.task === 'string' ? { task: l.task.slice(0, 40) } : {}) }));
+    return { date: str(d.date, 10), title: str(d.title, 120), speakers: (Array.isArray(d.speakers) ? d.speakers : []).map((x) => str(x, 40)).slice(0, 12), lines, ...stamp(user) };
+  }
+
+  /** Kept as given within the size cap: the Tasks page's settings, and a live run's report (steward only). */
+  const OPEN = ['taskmeta'];
   const plain = (d, max) => {
     const out = d && typeof d === 'object' && !Array.isArray(d) ? JSON.parse(JSON.stringify(d)) : {};
     if (JSON.stringify(out).length > max) refuse(413, 'too-large', `at most ${max} bytes here`);
@@ -152,7 +177,7 @@ export function atlasRules({ access, refuse }) {
     const top = p[1];
     if (kind === 'list') {
       if (p.length === 2 && top === 'prefs') refuse(404, 'not-found', 'no such collection');
-      if (p.length === 2 && ['notes', 'pins', 'requests', 'decisions', 'moves', 'verdicts', 'applied', 'passes', 'runs', ...OPEN].includes(top)) return { read };
+      if (p.length === 2 && ['notes', 'pins', 'requests', 'decisions', 'moves', 'verdicts', 'applied', 'passes', 'tasks', 'taskcomments', 'calls', 'triage', 'runs', ...OPEN].includes(top)) return { read };
       refuse(404, 'not-found', 'no such collection');
     }
     if (p.length !== 3) return { read: false, write: false };
@@ -179,6 +204,14 @@ export function atlasRules({ access, refuse }) {
         return { read: own(user, p[2]), write: own(user, p[2]) && may(env, user, 'prefs'), owner: p[2], max: 32 * 1024, validate: (d) => ({ views: Array.isArray(d && d.views) ? d.views.slice(0, 50) : [] }) };
       case 'runs':
         return { read, write: steward, owner: null, max: 64 * 1024, validate: (d) => plain(d, 64 * 1024) };
+      case 'tasks':
+        return { read, write: may(env, user, 'task'), owner: null, max: 32 * 1024, deleteIf: () => may(env, user, 'task-delete'), validate: (d, before) => validTask(d || {}, before, user, env) };
+      case 'taskcomments':
+        return { read, write: may(env, user, 'task'), owner: me, max: 8 * 1024, writeIf: ownOr(user, env, 'jog'), deleteIf: ownOr(user, env, 'jog'), validate: (d) => ({ task: str(d && d.task, 60), text: str(d && d.text, 2000), ...stamp(user) }) };
+      case 'calls':
+        return { read, write: may(env, user, 'triage'), owner: null, max: 256 * 1024, validate: (d) => validCall(d || {}, user) };
+      case 'triage':
+        return { read, write: may(env, user, 'triage'), owner: null, max: 2048, validate: (d) => ({ line: str(d && d.line, 120), mark: str(d && d.mark, 12), task: str(d && d.task, 40), ...stamp(user) }) };
       default:
         if (OPEN.includes(top))
           return { read, write: may(env, user, 'note'), owner: me, max: 64 * 1024, writeIf: ownOr(user, env, 'verdict'), deleteIf: ownOr(user, env, 'verdict'), validate: (d) => ({ ...plain(d, 64 * 1024), by: (d && d.by) || me, at: (d && d.at) || new Date().toISOString(), editedBy: me }) };

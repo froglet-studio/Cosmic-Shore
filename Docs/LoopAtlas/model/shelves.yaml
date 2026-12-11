@@ -1,0 +1,43 @@
+# Shelves: how the view picker at the top of the Froglet Atlas groups its views.
+#
+# Garrett, 2026-12-11: the top bar "has outgrown its current solution for picking which tab you want to use".
+# A row of 30 tabs stopped fitting, so the bar shows the view you are in and the ones you used last, and the picker
+# (click the view's name, or press V) lays every view out on a handful of shelves, by the question it answers.
+#
+# The page reads this file as `shelves` in views/atlas.json (written by `python3 Tools/Build/froglet_atlas build`).
+# The page also carries a copy (DEFAULT_SHELVES in page/froglet.template.html) so a map built before this file
+# still groups its views; `froglet_atlas check` fails when the two differ.
+#
+# To add a view: put its id on the one shelf whose question it answers (`check` names any view on no shelf).
+# A shelf may name a view this branch does not build yet; the page skips it until it exists.
+# `pages` are the atlas's other pages, opened from the picker beside the views: `open` is a file beside index.html,
+# or `classic` (the classic loop map, in place) or `workbench` (the vessel workbench). A page whose file is missing
+# from the published map is hidden.
+schema: 1
+shelves:
+- id: game
+  name: The game
+  is: What players meet, and the world it lives in.
+  views: [loops, fleet, games, players, lore, canon, tumult]
+  pages:
+  - {id: vessels, name: Vessel workbench, open: workbench, is: "Zoom into a vessel and edit its ability matrix; propose, plan or enact a rework."}
+  - {id: classic, name: Loop map (classic), open: classic, is: "The original Loop Atlas map, with its notes and board."}
+- id: make
+  name: How it is made
+  is: The code, the systems and assets it runs on, and how we test and measure it.
+  views: [code, systems, assets, tests, labs, data, tools]
+- id: plan
+  name: What happens next
+  is: Work in flight, the plan, the ideas and decisions behind it, and what could go wrong.
+  views: [studio, tasks, planning, ideas, decisions, risks, launch]
+  pages:
+  - {id: tasks-page, name: Tasks page, open: tasks.html, is: "The team's tasks: board, people, jogs and the calls inbox."}
+  - {id: flows, name: Flow charts, open: flows.html, is: "The FigJam boards, recreated as flows you can edit."}
+- id: team
+  name: Who and when
+  is: The people, who owns what, the whole history, and how to learn your way in.
+  views: [team, people, time, onboarding, terms]
+- id: sources
+  name: Where it is written
+  is: Every place Froglet keeps knowledge, and topics followed across all of them.
+  views: [docs, notion, drive, figma, cases]

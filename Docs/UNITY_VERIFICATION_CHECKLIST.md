@@ -65,6 +65,22 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 The website keeps HDR, so bloom sees HDR colours again (`cece/practical-planck-fuq2v8`, 2026-12-11, Garrett) — REF-COMPILED (0 errors in changed files; 33 from packages this session could not fetch), NOT COMPILED IN UNITY, NOT RUN IN A BROWSER
+
+**What landed.** The Web profile starts every browser on the Low preset (for CPU reasons), and Low's row in
+`QualityPresetCuts.asset` turns HDR off, so on www.froglet.games/play colours above 1 clamped before bloom.
+`PlatformProfileSO.keepHdr` (new; on only in `PlatformProfile_Web.asset`) keeps HDR through a preset's HDR cut;
+`GraphicsCuts.DisableHdr` reads it. Low's other cuts (quarter-resolution bloom, 3 levels, baked sky) still apply.
+
+**Verify in editor.**
+1. Run EditMode `DeviceTierTests.Web_KeepsHdr_ThroughTheLowPresetsCut` and `NativeTiers_FollowThePresetsHdrCut`.
+2. A WebGL Development build in a desktop browser: crystal cores and emissive highlights bloom and keep their hue, as on
+   PC High. Frame Debugger or F7 console: the camera colour target is HDR (B10G11R11), not RGBA8.
+3. The same build on a weak laptop GPU: note any fps drop against the previous build (HDR doubles colour bandwidth).
+4. Desktop on Low: HDR still off (unchanged).
+
+---
+
 ### 🔴 The Manta: a prism hit bleeds its Soar; Redline: a garden of ruins at every intensity (`claude/manta-collision-redline-courses`, 2026-12-09, Garrett) — COMPILED WITH UNITY'S ROSLYN (unity_refcompile), REDLINE TESTS RUN HEADLESS, NOT COMPILED IN UNITY, NOT FLOWN
 
 **What landed.**
@@ -30912,3 +30928,19 @@ in-editor compile, the EditMode tests in Unity, any Unity play, any networked ma
 - [ ] Breach and Regatta with an AI Orca: its gunners send missiles through the next ring once it is in reach, one at a time; the hull's AI steering moves on to the following ring.
 - [ ] Thresher in a gate race, Wrasse in Wrasse Run: the ball and the kite thread exactly as before (the shared sampler changed).
 - [ ] Regatta online, two clients, a client flying the Orca: a missile through the ring is credited on the host.
+
+## Spindles grow from shards and decay into them (2026-12-11, claude/shard-spindles-1796953646)
+
+Garrett, 2026-12-11: "i would love for the spindle substance to multiply from and morph from shards, and have these spindles
+decay into shards to replace the current shard spawning on death." Every dying limb now leaves a shard. A growing limb draws
+the nearest settled limb shard into itself on its own condense clock (`Docs/ECOSYSTEM.md` §63.4). What ran:
+`unity_refcompile` player, with 0 errors in changed files; the remaining errors come from packages this session's proxy
+could not fetch. Also run: `check_console_logging`, `check_perf_design`, `check_conditional_compilation`,
+`check_agent_first`. What did not run: `gates.sh`, which failed in a sparse checkout on assets it could not open; an
+in-editor compile; the EditMode tests in Unity; any play.
+
+- [ ] EditMode `PrismSpindleDeathClockTests`: all pass, including `GrowingLimb_DrawsAShardInOnItsOwnCondenseClock`.
+- [ ] A cell with flora, a creature starving: each limb fades into its own shard as before, now one per limb, not one per five.
+- [ ] Right after that, new flora growing nearby: shards corkscrew into the growing limbs, spinning and shrinking to nothing as the limbs condense. No shard pops in or out.
+- [ ] Bloomrush and a dense flora cell: no frame-time change at spawn when no limb shards are in the field.
+- [ ] A match replay of a cell with dying flora: the recorded shards appear as before, and none are drawn into limbs during the replay.

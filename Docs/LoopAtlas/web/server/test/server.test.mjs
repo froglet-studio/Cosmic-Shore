@@ -13,7 +13,7 @@ const access = {
   default: 'none', guest: 'none',
   steps: { read: 'view', pass: 'view', prefs: 'view', idea: 'propose', note: 'propose', pin: 'propose', rework: 'propose', ask: 'propose',
     test: 'propose', signoff: 'propose', plan: 'plan', verdict: 'plan', decline: 'plan', drop: 'plan', develop: 'initiate', start: 'initiate',
-    done: 'initiate', build: 'initiate' },
+    done: 'initiate', build: 'initiate', task: 'propose', 'task-delete': 'plan', jog: 'plan', triage: 'propose' },
   people: [
     { name: 'Core', role: 'initiate', ids: { froglet: 'u_core' } },
     { name: 'Pat', role: 'plan', ids: { froglet: 'u_plan' } },
@@ -111,11 +111,10 @@ test('the database follows the roles: propose notes, plan decisions, only initia
 
 test('update merges into an existing document and refuses a missing one; delete follows deleteIf', async () => {
   const w = world();
-  await w.call('PUT', '/api/db/tasks/t1', { token: 'tprop', body: { data: { title: 'A', meta: { a: 1 } } } });
-  let r = await w.call('PATCH', '/api/db/tasks/t1', { token: 'tprop', body: { data: { meta: { b: 2 } } } });
+  await w.call('PUT', '/api/db/tasks/t1', { token: 'tprop', body: { data: { title: 'A', status: 'Open' } } });
+  let r = await w.call('PATCH', '/api/db/tasks/t1', { token: 'tprop', body: { data: { note: 'more' } } });
   const kept = (await r.json()).data;
-  assert.deepEqual(kept.meta, { a: 1, b: 2 });
-  assert.equal(kept.title, 'A');
+  assert.deepEqual([kept.title, kept.status, kept.note, kept.by], ['A', 'Open', 'more', 'u_prop']);
   r = await w.call('PATCH', '/api/db/tasks/none', { token: 'tprop', body: { data: { a: 1 } } });
   assert.equal(r.status, 400);
   r = await w.call('DELETE', '/api/db/tasks/t1', { token: 'tview' });

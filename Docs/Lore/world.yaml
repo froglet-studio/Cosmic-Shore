@@ -3,7 +3,8 @@
 # Canon lives in Docs/Lore (Garrett, 2026-12-09: "YAML in Docs/Lore beside the loop model, seeded from Docs/Pilots").
 # Each entry says only what a source already says; `sources` names where. `layer`: canon (in the game or decided),
 # planned (agreed, not written into the game yet), proposed (speculation: drawn dashed on the atlas, never quoted as
-# canon). `refs` are other lore ids; `shown_in` are atlas ids or repo paths where a player meets it.
+# canon). `refs` are other lore ids; `feeds` are lore ids it sends pilots or players into (a cyan arrow on the atlas);
+# `shown_in` are atlas ids or repo paths where a player meets it.
 # Check: `python3 Tools/Build/lore.py check`. Read: README.md here. Text is printable ASCII.
 entries:
   - id: hypersea
@@ -152,7 +153,10 @@ entries:
     kind: concept
     layer: canon
     summary: >-
-      The web tabletop game. A player who signs in to Tumult with their Cosmic Shore account finds their Tumult pilots
-      in their crew; Tumult owns those pilots, and the crew keeps a copy.
-    sources: [Docs/Pilots/TUMULT_PILOTS.md]
+      The web tabletop game, set in the same world. It signs in with Cosmic Shore accounts: a player who signs in to
+      Tumult with their Cosmic Shore account finds the pilots they make there in their crew; Tumult owns those pilots,
+      and the crew keeps a copy. Both games draw a pilot with the same painting.
+    sources: [Docs/Pilots/TUMULT_PILOTS.md, Docs/LoopAtlas/views-in/tumult/tumult.json]
     refs: [crew]
+    feeds: [crew]
+    shown_in: [tumult:link]

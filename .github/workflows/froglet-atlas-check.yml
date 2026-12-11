@@ -19,6 +19,7 @@ on:
       - ".claude/skills/froglet-atlas/**"
       - "Docs/LoopAtlas/model/workbenches.yaml"
       - "Docs/LoopAtlas/model/access.yaml"
+      - "Docs/LoopAtlas/flows/**"
       - "Docs/LoopAtlas/web/**"
       - "Tools/Build/hud_icons.py"
       - "Tools/Build/asset_previews.py"
@@ -31,6 +32,9 @@ on:
       - "Docs/Lore/**"
       - "Docs/Onboarding/**"
       - "Docs/FleetCodex/abilities.json"
+      - "Docs/Canon/**"
+      - "Docs/claude/principles.json"
+      - "Assets/Resources/ElementalAbilityMaps/**"
       - ".github/workflows/froglet-atlas-check.yml"
   push:
     branches: [bleeding-edge]
@@ -41,7 +45,9 @@ on:
       - "Docs/LoopAtlas/glossary.yaml"
       - "Docs/Onboarding/**"
       - "Docs/LoopAtlas/model/access.yaml"
+      - "Docs/LoopAtlas/flows/**"
       - "Docs/LoopAtlas/web/**"
+      - "Docs/Canon/**"
   workflow_dispatch:
 
 permissions:
@@ -87,6 +93,12 @@ jobs:
         run: python Tools/Build/lore.py self-test && python Tools/Build/lore.py check
       - name: The view keepers (stale views, keeper prompts)
         run: python Tools/Build/atlas_keeper.py self-test
+      - name: Canon (Docs/Canon is sound; departures no finding carries yet are listed, not failed)
+        run: python Tools/Build/froglet_atlas canon
+      - name: The task snapshot (no unknown status, no email or Notion user id; Docs/LoopAtlas/TASKS.md)
+        run: python Tools/Build/froglet_atlas/fetch_tasks.py --check
+      - name: Flow charts (Docs/LoopAtlas/flows/, FLOWS.md) and their concepts
+        run: python Tools/Build/froglet_atlas/flows.py self-test && python Tools/Build/froglet_atlas/flows.py check
       - name: Every view builds and validates (and GLOSSARY.md matches glossary.yaml; phrases to avoid are warnings)
         run: python Tools/Build/froglet_atlas check
       - name: The page's script parses
@@ -95,5 +107,8 @@ jobs:
           import re, pathlib
           s = pathlib.Path("Docs/LoopAtlas/page/froglet.template.html").read_text()
           pathlib.Path("/tmp/page.js").write_text(re.findall(r"<script>(.*?)</script>", s, re.S)[-1])
+          f = pathlib.Path("Docs/LoopAtlas/page/flows.template.html").read_text()
+          pathlib.Path("/tmp/flows.js").write_text(re.findall(r"<script>(.*?)</script>", f, re.S)[-1])
           PY
           node --check /tmp/page.js
+          node --check /tmp/flows.js

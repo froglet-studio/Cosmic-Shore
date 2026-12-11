@@ -15,7 +15,7 @@ const access = {
   default: 'none', guest: 'none',
   steps: { read: 'view', pass: 'view', prefs: 'view', idea: 'propose', note: 'propose', pin: 'propose', rework: 'propose', ask: 'propose',
     test: 'propose', signoff: 'propose', plan: 'plan', verdict: 'plan', decline: 'plan', drop: 'plan', develop: 'initiate', start: 'initiate',
-    done: 'initiate', 'drop-build': 'initiate', build: 'initiate' },
+    done: 'initiate', 'drop-build': 'initiate', build: 'initiate', task: 'propose', triage: 'propose', jog: 'plan', 'task-delete': 'plan' },
   people: [
     { name: 'Garrett', role: 'initiate', core: true, ids: { froglet: 'u_core' } },
     { name: 'Pat', role: 'plan', ids: { froglet: 'u_plan' } },
@@ -139,4 +139,20 @@ test('/api/me carries the atlas role and the steps it allows', () => {
   assert.ok(R.me(env, plan).atlasSteps.includes('plan'));
   assert.ok(!R.me(env, plan).atlasSteps.includes('develop'));
   assert.deepEqual(R.me(env, stranger).atlasSteps, []);
+});
+
+test('tasks: Propose adds and edits; planning a jog, Critical and removing need Plan', async () => {
+  const s = store();
+  const t = await s.set('atlas/tasks/T-1', { title: 'Fix the lobby exit', status: 'Open', who: ['Caleb'] }, prop);
+  assert.equal(t.title, 'Fix the lobby exit');
+  assert.equal(t.by, 'u_prop');
+  await s.set('atlas/tasks/T-1', { title: 'Fix the lobby exit', status: 'In Frogress', who: ['Caleb'] }, prop);
+  await refused(s.set('atlas/tasks/T-1', { title: 'Fix the lobby exit', jog: 'Q4J4' }, prop));
+  await refused(s.set('atlas/tasks/T-1', { title: 'Fix the lobby exit', priority: '0 - Critical' }, prop));
+  await s.set('atlas/tasks/T-1', { title: 'Fix the lobby exit', jog: 'Q4J4', priority: '0 - Critical' }, plan);
+  await refused(s.set('atlas/tasks/T-2', { title: 'x' }, view));
+  await refused(s.del('atlas/tasks/T-1', prop));
+  await s.del('atlas/tasks/T-1', plan);
+  await s.set('atlas/calls/c-2026-12-11', { date: '2026-12-11', title: 'Standup', lines: [{ t: 'Caleb: test it', m: 'task' }] }, prop);
+  await refused(s.set('atlas/calls/c-2026-12-12', { date: '2026-12-12', lines: [] }, view));
 });

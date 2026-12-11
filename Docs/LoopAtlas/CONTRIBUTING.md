@@ -105,7 +105,7 @@ A workbench must:
    session.
 6. **Show the three layers** the way the Vessel workbench does: Current is the game, Planned lays planned and enacted
    changes over it, Proposed lays proposals over that.
-7. **Open from where the thing is.** A tab in the view tabs, and a button on the card of every node it can edit
+7. **Open from where the thing is.** A row in the view picker, and a button on the card of every node it can edit
    (vessels: "Edit the <Vessel>'s ability matrix"). It opens as the page itself (not a frame), because the database is
    served only to the full page, signed in.
 8. **Be written by the build.** `froglet_atlas build --html` writes it beside `index.html` (see `write_html` in

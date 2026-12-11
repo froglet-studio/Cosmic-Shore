@@ -45,6 +45,7 @@ steps:
   note: propose
   pin: propose
   rework: propose     # propose a vessel rework on the Vessel workbench
+  flow: propose       # propose an edit of a flow chart (flows.html): shapes, arrows, sections, where the game stands
   ask: propose        # ask someone with the role to plan, enact or drop
   test: propose       # queue a test from a card
   signoff: propose    # sign off an Amoebius test scene
@@ -57,6 +58,11 @@ steps:
   done: initiate
   drop-build: initiate
   build: initiate     # the Build action on a card (CI workflow, Android prompt)
+  # The Tasks page (tasks.html; Docs/LoopAtlas/TASKS.md): the team's project management, moved from Notion.
+  task: propose       # add a task, edit one, assign it, move it to another status, comment on it
+  triage: propose     # the Calls inbox: paste a call's notes, mark each line, make tasks from it (Jake's work)
+  jog: plan           # plan a jog: move tasks into or out of a jog, set Critical, start the next jog
+  task-delete: plan   # remove a task (it stays in the snapshot's history)
 
 # The roster. `ids` are the person's account ids on each system the atlas runs on:
 #   claude: the claude.ai id the map writes as `by` (the profile shows yours: Profile > "Your atlas id")
@@ -93,6 +99,11 @@ people:
 - name: dbrutus
   role: propose
   ids: {claude: '', froglet: '', github: dbrutus93}
+# Jake turns the team's call notes into tasks and keeps the task list current (he did it in Notion until 2026-12-11).
+# Propose covers that work (tasks and the Calls inbox); planning jogs stays with Plan and the core team.
+- name: Jake
+  role: propose
+  ids: {claude: '', froglet: '', github: ''}
 - name: studyholic
   role: propose
   ids: {claude: '', froglet: '', github: ''}
