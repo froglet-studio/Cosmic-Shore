@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-11-arcadegameconfiguremodal-opennextcardat-0042c5",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-11T10:38:16+00:00",
+  "area": "Arcade launch panel intensity",
+  "summary": "ArcadeGameConfigureModal.OpenNextCardAt(int): a one-shot opening intensity (clamped to card and unlocks, ignored for the weekly challenge) taken by the next card open; used by the Vessel Changer's crossing to open a Time game at I1.",
+  "why": "Loop Atlas toy.changers; Garrett 2026-12-11 overnight build",
+  "branch": "claude/atlas-toy-offers",
+  "commit": "1831fb1da",
+  "paths": [
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.cs"
+  ]
+}
