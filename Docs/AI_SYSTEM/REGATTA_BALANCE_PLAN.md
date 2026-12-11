@@ -122,6 +122,17 @@ weight (0.02 per level of mean) keeps the tuning as small as the gap allows. **P
 (`who_works_where.py query` on its assets); the levels become its elemental baseline through
 `author_regatta_assets.py`'s StartingElements and the vessel's own assets.
 
+## The Stoat in the model (Caleb, 2026-12-10)
+
+`regatta_balance.py` prices the Stoat though it has been off the card since 2026-11-17 (Garrett: `JUDGE_ONLY_HULLS`), so
+the 6.1x spread gate catches a Stoat retune Regatta cannot absorb. On 2026-12-09 Yash's feel pass (#2707: cruise 48 -> 42,
+`catchWarpShare` 1.15 -> 0.8) put it at 7.93 / 7.30 / 6.72 / 6.64x (I1-I4) and held bleeding-edge red (#2709); about 63%
+of that was the share, 37% the cruise. No Regatta-side lever reached 6.1x at I1 (it is already at Time 10;
+`STOAT_WARP_KEPT`, measured on the orbit deleted 2026-11-21, at its 1.0 ceiling fits I3-I4 only), so #2718 held it out
+of the model. Yash's #2710 gave the speed back through Time (`StoatDipoleConfig` boost Max 3.125 -> 4.4; "dont raise
+regatta, rather tweak stoat's speed to match it"): 104 / 117 / 127 / 127 s, 5.86 / 5.39 / 4.96 / 4.90x. Caleb put it back
+in the model the same day.
+
 ## Decisions waiting
 
 1. **The target spread** (Garrett / Yash): stage 2 minimises; what spread counts as "level" for the plan to move on?
@@ -137,6 +148,7 @@ weight (0.02 per level of mean) keeps the tuning as small as the gap allows. **P
 
 | Date | What moved |
 |---|---|
+| 2026-12-10 | Trunk fix (#2709): the Stoat held out of `regatta_balance.py`'s field while it is judge-only, after #2707 put its modelled race at 7.9x the Rhino's (see "The Stoat in the model"); back in the same day after Yash's #2710. Caleb. Plan step: time-arcade |
 | 2026-10-26 | Plan set (Garrett). Compute system, the three evaluators and the stage 1-3 jobs built (`Docs/Compute/README.md`); today's spread measured (2.05-2.18x) |
 | 2026-11-02 | The Stoat is the next hull, on the orbit alone (Yash). `regatta_balance.py`'s `stoat_model` follows the kit (its Time 10 race 48.5 → 49.4 s at I1; the card's level is unchanged). No compute job yet: it needs Slingshot races first, then a `drive_fit` model from `stoat_orbit_sim.py` |
 | 2026-11-02 | The Thresher is the hull after the Stoat (Yash). The hulls Yash picks to race Regatta: Squirrel, Dolphin, Stoat, Thresher (the Sparrow stays on the card). The rule holds: the Thresher trains in Thresher Time first, and Regatta's card and design wait for that (`MINIGAME_TRAINING_PLAN.md` §12) |

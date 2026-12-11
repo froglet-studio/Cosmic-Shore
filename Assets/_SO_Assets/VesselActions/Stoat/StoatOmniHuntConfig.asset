@@ -22,7 +22,14 @@ MonoBehaviour:
   holdHeading: 1
   restartOnSecondCrystal: 1
   leftStickAims: 0
-  reticleSpeed: 1.2
+  reticleSpeed: 0.6
+  aimDeadZone: 0.2
+  aimCurve: 2
+  reticleSmoothSeconds: 0.08
+  aimAssist: 1
+  assistRadius: 0.09
+  assistSlow: 0.45
+  assistEaseSeconds: 0.18
   reticleConeDegrees: 4
   reticleMargin: 0.03
   reticleScreenRadius: 0.04
