@@ -17,7 +17,8 @@ should be able to plug my phone in and you just run the test with no playtesting
 
 ## 2. What runs by itself
 
-`Tools/Perf/phone_bench/phone_bench.py watch` runs as a scheduled task on Gbox. For each `queued` item of
+`Tools/Perf/phone_bench/phone_bench.py watch` runs as a scheduled task on Gbox, **only at night, 02:00-08:00**,
+sharing the PC with the video job by turns (section 6). For each `queued` item of
 `Tools/Perf/phone_bench/queue.json` it builds the APK if none exists (`androidbuild.ps1`, no Discord post), runs the
 simulation as soon as the item is queued, and when a phone appears in `adb devices` runs the hardware pass, writes
 `Logs/PhoneBench/<item>/REPORT.md` (frame budget per step plus every A/B in the batch, simulation beside phone) and
@@ -57,3 +58,27 @@ The only phone data is Yash's Galaxy M36 (Mali-G68, Vulkan, 2340x1080, Quality M
 790k triangles; URP 4.9 ms, BehaviourUpdate 2.3, UGUI UpdateBatches 1.8, LateBehaviourUpdate 1.1), thermal status 2.
 A Sirocco editor capture of 2026-12-02 (battery) put the spindle LOD itself at ~10 ms of CPU: the `spindle-lod` A/B
 reports CPU and GPU both, because on a phone the LOD may cost more CPU than it saves on the GPU.
+
+## 6. The night window on Gbox, shared with the video job by turns
+
+Garrett, 2026-12-11: the bench uses Gbox, his PC, **only from 02:00 to 08:00**, when he is not using it, and the
+video production job is told to use the same window. Video work running beside a benchmark ruins the numbers, so the
+two **take turns, one unit of work at a time**; while one holds the PC, the other's cloud session analyses its last
+results. A fix goes to the phone only after its simulation passes, every night, with no one at the keyboard.
+
+- **The task**: Windows scheduled task "Cosmic Shore Phone Bench", daily at 02:00, stopped after 6 h, hidden; it
+  runs `C:\CosmicShoreBuild\phone_bench_watch.ps1`, which keeps `phone_bench.py watch` running in the build worktree
+  inside the window and at 08:00 kills the bench's own process tree (never another Unity: a person's editor may be
+  open on another checkout). A unit cut off early runs again the next night; a simulation that failed gets one fresh
+  try per night. Log: `C:\CosmicShoreBuild\phone_bench_watch.log`.
+- **The turns**: `Tools/Perf/phone_bench/gbox_turn.py` takes `C:\GboxNight\turn.lock` for each PC-heavy unit (the
+  sim warm-up, each sim step try, each APK build) and gives it back after; if the other job waits
+  (`C:\GboxNight\waiting\<owner>`), it gets the next turn. Phone steps load only the phone and take no turn. It
+  starts no unit that cannot finish by 08:00. A hung editor is cut off at twice the step's expected length.
+- **The protocol** (for the video job to adopt), also at `C:\GboxNight\PROTOCOL.md`: create the lock exclusively,
+  JSON `{"owner", "pid", "started", "expected_end", "what"}`; if it exists, touch `waiting\<owner>` and retry each
+  minute; stale = pid dead or past `expected_end` + 15 min; release as soon as the unit ends and let a waiting job go
+  first; start nothing that cannot finish by 08:00; at 08:00 kill only your own processes. Until the video job takes
+  the lock, the bench also yields to its processes (Unity on `D:\FlywheelGbox*`, `D:\ReelNight`, `D:\StoryWork`;
+  `ffmpeg`).
+- **By hand in the daytime**: `PHONE_BENCH_NO_TURN=1` skips the turns (only with Garrett's say-so: the day is his).

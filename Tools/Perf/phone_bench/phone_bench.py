@@ -22,6 +22,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "Tools", "Perf"))
 from android_logs_report import find_adb, PKG_DEFAULT  # noqa: E402
+sys.path.insert(0, HERE)
+from gbox_turn import turn, NightOver  # noqa: E402  the shared night on Gbox (C:\GboxNight\PROTOCOL.md)
+
+TURN_OWNER = "phone-bench"
 
 QUEUE = os.path.join(HERE, "queue.json")
 LOGS = os.path.join(REPO, "Logs", "PhoneBench")
@@ -177,6 +181,13 @@ def unity_exe(project):
     raise RuntimeError(f"no Unity {ver} found; set PHONE_BENCH_UNITY")
 
 
+def step_minutes(step):
+    """Expected wall time of one step in the editor: boot ~4 min, settle, capture, each A/B (2 arms x rounds, +17%)."""
+    s = 240 + step.get("settleSeconds", 0) + step.get("captureSeconds", 0)
+    s += sum(ab.get("seconds", 20) * ab.get("rounds", 6) * 2 * 1.17 for ab in step.get("ab") or [])
+    return int(s // 60) + 1
+
+
 def sim_job(job_path, project, outdir):
     job = load(job_path)
     os.makedirs(outdir, exist_ok=True)
@@ -184,8 +195,9 @@ def sim_job(job_path, project, outdir):
     # The first editor launch of a run imports and compiles before it can enter Play and has quit or hung there
     # (2 of 2 runs, 2026-12-10): open the project once, headless, before step 0.
     log("  sim warm-up (import + compile)")
-    subprocess.run([unity_exe(project), "-batchmode", "-quit", "-projectPath", project, "-buildTarget", "Android",
-                    "-logFile", os.path.join(outdir, "sim_warmup.log")], timeout=3 * 3600)
+    with turn(TURN_OWNER, 20, "sim warm-up"):  # one unit of the shared night (gbox_turn.py)
+        subprocess.run([unity_exe(project), "-batchmode", "-quit", "-projectPath", project, "-buildTarget", "Android",
+                        "-logFile", os.path.join(outdir, "sim_warmup.log")], timeout=3 * 3600)
     results = []
     for i, step in enumerate(job["steps"]):
         job["step"] = i
@@ -195,20 +207,25 @@ def sim_job(job_path, project, outdir):
         if os.path.exists(res_path):
             os.remove(res_path)
         log(f"  sim step {i} {step.get('label')}")
+        est = step_minutes(step)
+        # A launch that hangs (2026-12-10: at licensing, before any scene) is cut off at twice the step's expected
+        # length, not the job's 40-minute ceiling: the night is shared with the video job.
+        hang_s = min(job.get("timeoutSeconds", 1500) + 900, max(2 * est, 25) * 60)
         for attempt in range(2):  # one retry: a launch that never entered Play leaves no result
-            proc = subprocess.Popen([unity_exe(project), "-projectPath", project, "-buildTarget", "Android",
-                                     "-executeMethod", "CosmicShore.Editor.PhoneBenchSimLauncher.Run",
-                                     "-phoneBenchJob", tmp, "-logFile", os.path.join(outdir, f"sim_step{i}_try{attempt}.log")])
-            try:
-                proc.wait(timeout=job.get("timeoutSeconds", 1500) + 900)
-            except subprocess.TimeoutExpired:
-                log(f"  sim step {i} try {attempt}: editor timed out")
-                # Only the editor this run started (and its import workers): never /IM Unity.exe, which also kills
-                # a person's own editor open on another checkout of the same machine.
-                subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
-                proc.wait()
-            if os.path.exists(res_path):
-                break
+            with turn(TURN_OWNER, hang_s // 60 + 5, f"sim step {i} {step.get('label')} try {attempt}"):
+                proc = subprocess.Popen([unity_exe(project), "-projectPath", project, "-buildTarget", "Android",
+                                         "-executeMethod", "CosmicShore.Editor.PhoneBenchSimLauncher.Run",
+                                         "-phoneBenchJob", tmp, "-logFile", os.path.join(outdir, f"sim_step{i}_try{attempt}.log")])
+                try:
+                    proc.wait(timeout=hang_s)
+                except subprocess.TimeoutExpired:
+                    log(f"  sim step {i} try {attempt}: editor timed out")
+                    # Only the editor this run started (and its import workers): never /IM Unity.exe, which also kills
+                    # a person's own editor open on another checkout of the same machine.
+                    subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+                    proc.wait()
+                if os.path.exists(res_path):
+                    break
         res = load(res_path) or {"step": i, "label": step.get("label"), "ok": False, "fault": "no result from the editor run (see sim log)"}
         save(os.path.join(outdir, f"phone_bench_step{i}.json"), res)
         for src in [res.get("capture")] + list(res.get("ab") or []):
@@ -298,8 +315,9 @@ def find_apk(item):
 def build(item):
     ps = os.path.join(REPO, ".claude", "skills", "androidbuild", "androidbuild.ps1")
     log(f"build {item['id']}: {item['branch']}")
-    r = subprocess.run(["powershell", "-ExecutionPolicy", "Bypass", "-File", ps, "-Branch", item["branch"]],
-                       capture_output=True, text=True, timeout=3 * 3600)
+    with turn(TURN_OWNER, 90, f"APK build {item['branch']}"):  # ~45-50 min on Gbox
+        r = subprocess.run(["powershell", "-ExecutionPolicy", "Bypass", "-File", ps, "-Branch", item["branch"]],
+                           capture_output=True, text=True, timeout=3 * 3600)
     last = (r.stdout.strip().splitlines() or ["FAIL no output"])[-1]
     log(f"  {last}")
     return find_apk(item) if last.startswith("RESULT") else None
@@ -338,10 +356,11 @@ def run_item(item, serial, force=False):
         if not apk:
             apk = os.path.join(LOGS, item["id"], "provenwin_bench.apk")
             specs = ";".join(os.path.join(REPO, p) for p in item["specs"])
-            subprocess.run([unity_exe(BUILD_WT), "-batchmode", "-quit", "-projectPath", BUILD_WT, "-buildTarget", "Android",
-                            "-executeMethod", "CosmicShore.Editor.ProvenWin.ProvenWinDeviceBenchBuilder.Build",
-                            "-abSpec", specs, "-apk", apk, "-logFile", os.path.join(LOGS, item["id"], "device_build.log")],
-                           timeout=3 * 3600)
+            with turn(TURN_OWNER, 90, "shader A/B APK build"):
+                subprocess.run([unity_exe(BUILD_WT), "-batchmode", "-quit", "-projectPath", BUILD_WT, "-buildTarget", "Android",
+                                "-executeMethod", "CosmicShore.Editor.ProvenWin.ProvenWinDeviceBenchBuilder.Build",
+                                "-abSpec", specs, "-apk", apk, "-logFile", os.path.join(LOGS, item["id"], "device_build.log")],
+                               timeout=3 * 3600)
             if not os.path.exists(apk):
                 s["status"] = "device bench build failed"; save(STATE, st); return
             s["apk"] = apk
@@ -361,13 +380,25 @@ def pending(st):
 
 def cmd_watch(args):
     log("watching for the phone (Ctrl+C to stop)")
+    try:
+        _watch(args)
+    except NightOver as e:  # the shared night window (gbox_turn.py) is over or too short for the next unit
+        log(f"stopping: {e}; what did not finish runs again next night")
+
+
+def _sim_due(s):
+    """A sim that never ran, or one that failed on an earlier night (a flaky launch gets a fresh try each night)."""
+    return not s.get("simPass") and (not s.get("simAt") or s["simAt"][:8] != time.strftime("%Y%m%d"))
+
+
+def _watch(args):
     while True:
         st = state()
         todo = pending(st)
         # Simulation needs no phone: do it as soon as an item is queued, so the phone's time is spent only on passes.
         for item in todo:
-            if item["kind"] == "build" and not item_state(st, item["id"]).get("simPass") and not item_state(st, item["id"]).get("simAt"):
-                run_item(item, None)
+            if item["kind"] == "build" and _sim_due(item_state(st, item["id"])):
+                run_item(item, None, force=True)
         dev = pick_device()
         if dev and todo:
             log(f"phone attached: {dev[1]} ({dev[0]})")
