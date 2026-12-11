@@ -829,6 +829,7 @@ function kidsOf(p) {
   sizeSiblings(out);
   p.form = formOf(p);
   if (out.index && layoutIndex(out)) p.form = 'index';
+  else if (wantsTimeline(p, out) && layoutTimeline(p, out)) p.form = 'timeline';
   else if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web', tree = p.form === 'tree', track = p.form === 'track', ladder = p.form === 'ladder'; p.form = 'pack'; layoutKids(out); if (web && layoutWeb(out)) p.form = 'web'; else if (tree && layoutTree(out)) p.form = 'tree'; else if (track && layoutTrack(p, out)) p.form = 'track'; else if (ladder && layoutLadder(out)) p.form = 'ladder'; }
   p.kids = out; return out;
 }
@@ -1847,6 +1848,39 @@ function layoutTrack(p, out) {
   }
   return false;
 }
+// a timeline: dated things in date order along an axis, alternating above and below it, so "what happened when" reads
+// left to right; anything undated in the same circle (a relation box) sits in a row along the top
+function datedOf(k) { if (k.kind !== 'node') return null; const r = rec(k.vid, k.id); return r && r.t && r.t[0] ? String(r.t[0]) : null; }
+function wantsTimeline(p, out) {
+  if (p.form !== 'pack' || out.index) return false;
+  const r = p.kind === 'node' ? rec(p.vid, p.id) : null; if (r && r.form) return false;
+  const dated = out.filter(datedOf); if (dated.length < 4 || dated.length > MAXK) return false;
+  if (out.some(k => k.kind === 'bucket')) return false;
+  const ds = dated.map(datedOf).sort(); return ds[0].slice(0, 10) !== ds[ds.length - 1].slice(0, 10);
+}
+function layoutTimeline(p, out) {
+  const dated = out.filter(datedOf).sort((a, b) => datedOf(a).localeCompare(datedOf(b))), rest = out.filter(k => !datedOf(k));
+  const n = dated.length, W = 0.7, ax = 0.1, step = n > 1 ? 2 * W / (n - 1) : 0, r = Math.min(0.13, Math.max(0.02, step * 0.95));
+  dated.forEach((k, i) => { k.x = n > 1 ? -W + i * step : 0; k.y = ax + (i % 2 ? 1 : -1) * (r + 0.07); k.r = r; });
+  const rr = Math.min(0.09, 1.2 / Math.max(1, rest.length) / 2); rest.forEach((k, i) => { k.x = (i - (rest.length - 1) / 2) * rr * 2.2; k.y = -0.56; k.r = rr; });
+  p.timeline = {ax, x0: dated[0].x, x1: dated[n - 1].x, items: dated};
+  return true;
+}
+function drawTimeline(p, X, Y, R) {
+  const T = p.timeline; if (!T) return;
+  g.save(); g.strokeStyle = CSS.soft; g.globalAlpha = 0.7; g.lineWidth = Math.max(1, Math.min(3, R / 220));
+  g.beginPath(); g.moveTo(X + (T.x0 - 0.05) * R, Y + T.ax * R); g.lineTo(X + (T.x1 + 0.05) * R, Y + T.ax * R); g.stroke();
+  const fs = Math.max(9, Math.min(14, R / 40)); g.font = '500 ' + fs + 'px "Chakra Petch", sans-serif'; g.fillStyle = CSS.soft; g.textAlign = 'center'; g.textBaseline = 'middle';
+  let last = '';
+  T.items.forEach((k, i) => {
+    const x = X + k.x * R, y = Y + k.y * R, above = k.y < T.ax;
+    g.beginPath(); g.moveTo(x, Y + T.ax * R); g.lineTo(x, y + (above ? k.r : -k.r) * R); g.stroke();
+    g.beginPath(); g.arc(x, Y + T.ax * R, Math.max(1.5, R / 260), 0, 6.2832); g.fill();
+    if (R > 180) { const d = datedOf(k), lab = d.slice(0, 7) === last.slice(0, 7) ? '' : (d.slice(0, 4) === last.slice(0, 4) ? fmtDay(d).split(' ')[0] : fmtDay(d).split(' ')[0] + ' ' + d.slice(0, 4)); last = d;
+      if (lab) g.fillText(lab, x, Y + T.ax * R + (above ? 1 : -1) * fs * 0.9); }
+  });
+  g.restore();
+}
 function drawTrack(p, X, Y, R) {
   const pts = p.trackPts; if (!pts || pts.length < 2) return;
   g.save(); g.strokeStyle = 'rgba(232, 69, 44, 0.35)'; g.lineWidth = Math.min(4, Math.max(1, R * 0.006)); g.setLineDash([R * 0.01 + 2, R * 0.01 + 2]);
@@ -2387,6 +2421,7 @@ function drawPlace(p, X, Y, R, depth) {
   if (ks && ks.length && p.form === 'ladder') drawLadder(p, X, Y, R);
   if (ks && ks.length && R > 40 && p.form === 'tree') drawTree(p, X, Y, R);
   if (ks && ks.length && R > 40 && p.form === 'track') drawTrack(p, X, Y, R);
+  if (ks && ks.length && R > 40 && p.form === 'timeline') drawTimeline(p, X, Y, R);
   if (ks && ks.length && R > 70 && depth < 60) drawEdges(ks, X, Y, R);
   if (ks && ks.length && depth < 60) { for (const k of ks) { const c = childCircle(X, Y, R, k); drawPlace(k, c[0], c[1], c[2], depth + 1); }  if (R > 50 && p.form === 'orbit' && !p.flow) { g.globalAlpha = 1; drawOrbit(p, X, Y, R); } }
   else if (R > 14 && p.kind === 'node' && !r) { g.fillStyle = CSS.off; g.font = '12px "Chakra Petch"'; g.fillText('loading…', X, Y + R * 0.4); }

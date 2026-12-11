@@ -159,6 +159,14 @@ terms:
     "the other N" circles.
   code: layoutIndex() in froglet.template.html, form `index`
   see: [group, container]
+- id: timeline
+  term: timeline
+  group: hub
+  is: The form a container of 4 to 26 dated things takes when it has no form of its own - its things strung along
+    one axis in date order, alternating above and below it, with month or year marks, so "what happened when"
+    reads at a glance instead of as a packed blob.
+  code: layoutTimeline() and drawTimeline() in froglet.template.html, form `timeline`
+  see: [index, container]
 - id: lens
   term: lens
   group: hub
