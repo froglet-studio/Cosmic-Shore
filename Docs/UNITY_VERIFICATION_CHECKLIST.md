@@ -30814,7 +30814,7 @@ Nothing is built yet; these are the checks the build must pass once it is.
 - [ ] Snipe only works attached; the scope lights the prism it will hit; tap and charged shots both steal and chain.
 - [ ] Burst at L0 and L10 (12 and 36 spikes); child volleys shrink by one each generation; no frame hitch in a dense enemy trail.
 - [ ] Make Trail L5 on a gappy trail: the ghost prisms show and the gap fills. Charge L5 vignette shows with an enemy in Snipe range. Space L5 turns a hit omni crystal to your team for 10 s.
-- [ ] Energy volley fires on full energy (per Garrett's answer on the trigger).
+- [ ] Fill energy with spike hits, then fly into an omni crystal: the long-range volley fires in every direction; with no energy the pickup does nothing extra.
 - [ ] Phone: the four cards plus Forward and Reverse buttons fly it.
 - [ ] Three AI Urchins finish Skein and Regatta I1 and I4.
 

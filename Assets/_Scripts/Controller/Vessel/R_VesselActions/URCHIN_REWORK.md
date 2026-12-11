@@ -41,7 +41,7 @@ The Urchin lays **one single-track ribbon** behind it, one prism wide, the same 
 (today's Track Projector). So its own wake is a rail it can ride back along, and Make Trail is the same thing laid ahead
 instead of behind. Prism size and spacing are the track's (no new numbers).
 
-## 3. Riding a trail: stick and camera (my reading; Garrett to confirm)
+## 3. Riding a trail: stick and camera (confirmed by Garrett 2026-12-11)
 
 - **Stick left/right rolls you around the rail** (around the trail's z axis). The hull orbits the ribbon; the rail
   stays under you.
@@ -109,18 +109,18 @@ hold and release to charge it, so it sprays a chain of spikes on impact (count f
 ### Omni crystal: Energy volley - new
 
 Players hit and prisms stolen by your spikes fill **energy**: +1 per prism stolen, +10 per player hit, 100 to fill.
-Full energy is spent like a Burst (spikes in every direction), but each spike is a **Snipe shot** (long range), with
-counts from Charge and reach from Space. My pick for the trigger: **the next Burst you release on full energy fires as
-the Energy volley** (no new button; the omni card shows the energy). Garrett to confirm.
+Energy is spent like a Burst (spikes in every direction), but each spike is a **Snipe shot** (long range), with
+counts from Charge and reach from Space. **It fires when the Urchin impacts an omni crystal** (Garrett 2026-12-11): the
+crystal pickup is the trigger, no button. The omni card shows the stored energy. With full energy (100) the volley is
+the full Charge count; with less it scales down to a floor of 6 spikes; with none the pickup does only what every hull's
+pickup does.
 
-## 5. Open questions for Garrett
+## 5. Garrett's answers (2026-12-11)
 
-1. Section 3 is my reading of the rail stick and camera; is the 180-degree up/down arc "where you look along the
-   rail", or something else?
-2. Omni: does full energy fire on the next Burst (my pick), on picking up an omni crystal, or on its own button?
-3. The Charge text in the workbench starts mid-sentence ("that releases for a burst"); I read it as "Hold and release
-   for a burst". Should a quick tap of Y do anything else?
-4. Ammo is gone (section 4 Mass). Keep it that way, or should Snipe spend ammo refilled by riding?
+1. Section 3's rail stick reading is right: up/down points you along the rail through the 180-degree arc.
+2. The Energy volley fires on impact with an omni crystal.
+3. A quick tap of Y is just the small burst; nothing else.
+4. No ammo on the Urchin is intended.
 
 ## 6. What it touches (orders 2 to 7)
 
