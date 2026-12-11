@@ -157,15 +157,17 @@ def build(ctx):
             pid = f"rule:{e['id']}"
             v.add(pid, "principle", fa.first_sentences(e.get("rule", ""), 1, 100), gid, d=e.get("rule"),
                   body=e.get("words"), st="retired" if e.get("retired") else e.get("status"),
-                  who=[f"P:{e['owner']}"] if e.get("owner") else None, t=[e["date"], e["date"]] if e.get("date") else None,
+                  who=[f"P:{w.strip()}" for w in re.split(r",\s*|\s+and\s+", e.get("owner") or "")
+                       if re.fullmatch(r"[A-Z][\w.' -]*", w.strip())] or None, t=[e["date"], e["date"]] if e.get("date") else None,
                   f=[["Owner", e.get("owner", "")], ["Date", e.get("date", "")], ["Test", e.get("test", "")],
                      ["Kind", e.get("kind", "")], ["Source", f"{e.get('source', {}).get('file', '')}:"
                                                              f"{e.get('source', {}).get('line', '')}"]])
             src = (e.get("source") or {}).get("file")
             if src:
                 v.rel(pid, "docs", "f:" + src, reverse=False)
-            if e.get("owner"):
-                v.rel(pid, "by", f"P:{e['owner']}", reverse=False)
+            for who in re.split(r",\s*|\s+and\s+", e.get("owner") or ""):
+                if re.fullmatch(r"[A-Z][\w.' -]*", who.strip()):  # "Shombith and Yash" is two people; "the designer" none
+                    v.rel(pid, "by", f"P:{who.strip()}", reverse=False)
     v.lens_add("cs-lines", "C# lines", lines, unit="lines", rollup="none", scale="sqrt")
     v.lens = "cs-lines"
     return v

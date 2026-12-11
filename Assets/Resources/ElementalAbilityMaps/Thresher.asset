@@ -16,7 +16,7 @@ MonoBehaviour:
   entries:
   - Element: 1
     AbilityLabel: Wrecking Ball
-    AbilityDescription: 'The ball itself - PASSIVE, always destructive, and its destruction is binary. Below smash speed it wears your DOMAIN colour, destroys rival prisms it touches and BOUNCES off your own domain''s; at smash speed it turns RED, destroys every prism it hits (yours included) and every hit sets off an explosion. The ball and the chain also reach ENEMY VESSELS: each contact is a scored Strike that STEALS petals (the PvP-is-petals-only rule). Charge lowers the smash speed: ThresherConfigSO.smashSpeedScale, x1 at rest -> x0.6 at level 10, so a charged ball turns red on a lazier swing.'
+    AbilityDescription: 'The ball itself - PASSIVE, always destructive, and its destruction is binary. Below smash speed it wears your DOMAIN colour, destroys rival prisms it touches and BOUNCES off your own domain''s; at smash speed it turns RED, destroys every prism it hits (yours included) and every hit sets off an explosion. The ball and the chain also reach ENEMY VESSELS: each contact is a scored Strike that STEALS petals (the PvP-is-petals-only rule). Charge lowers the smash speed: ThresherConfigSO.smashSpeedScale, x1 at rest -> x0.6 at level 10, so a charged ball turns red on a lazier swing. Charge also raises the LARGEST explosion the chain''s bank can buy: ThresherConfigSO.energyMaxDiameterScale, x4 diameter at rest -> x8 at level 10 (floor x2).'
     Input: 0
     UnlockLevel: 5
     RelockBelowLevel: 4
@@ -34,7 +34,7 @@ MonoBehaviour:
     UpgradeDescription: 'The prisms the ball lays in Mass Mode are laid SHIELDED (per-lay snapshot). Gated on IsUpgradeActive(Mass) in ThresherExecutor.LayTrailPrism (ArmouredTrailActive).'
   - Element: 3
     AbilityLabel: Winch
-    AbilityDescription: 'The RIGHT trigger is the chain''s RIGIDITY (analog): released, the chain is a slack bungee the turns and the spin carry the ball out on; pulled, it is rigid. Tightening reels the ball in and spins it up - the crack - and the chain eases to lime when a tighten now would crack it past smash speed. The chain, taut or slack, SLICES rival prisms it touches and SHIELDS your own; each kill banks energy for the ball''s next explosion (the Space card shows how much radius is banked). Space scales the LARGEST explosion the bank can buy: ThresherConfigSO.energyMaxDiameterScale, x4 diameter at rest -> x8 at level 10 (floor x2).'
+    AbilityDescription: 'The RIGHT trigger is the chain''s RIGIDITY (analog): released, the chain is a slack bungee the turns and the spin carry the ball out on; pulled, it is rigid. Tightening reels the ball in and spins it up - the crack - and the chain eases to lime when a tighten now would crack it past smash speed. The chain, taut or slack, SLICES rival prisms it touches and SHIELDS your own; each kill banks energy for the ball''s next explosion (the Space card shows how much radius is banked). Space is the Winch''s REACH: the slack chain lets the ball out further, ThresherConfigSO.chainReachScale on the chain''s let-out length (maxLen), x1 at rest -> x1.4 at level 10 (never under x1).'
     Input: 1
     UnlockLevel: 5
     RelockBelowLevel: 4

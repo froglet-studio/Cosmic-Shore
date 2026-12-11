@@ -63,6 +63,8 @@ each names. Copy the prompts on the page start the same text in any session.
 
 ## 5. Inspect
 
+- `froglet_atlas insights [--group blind|promised|designed|docs|...]`: what the atlas learns by crossing its views
+  (the Insights view); fix the cause and the finding disappears on the next build.
 - `loop_atlas.py report`: drift (missing source docs, timescales outside their tier). Report, don't "fix" a loop that
   is under development (Activation, 2026-11-19: Garrett says it will become clearer as it materialises).
 - Answer "what is planned / being built / proposed for X" from `BOARD.md` and the ledger, never from memory.
@@ -83,6 +85,16 @@ merges:
    `mcp` for `Claude Code Remote` (tools `list_environments`, `list_triggers`, `create_trigger`, `fire_trigger`) next
    to `db`, `room` and `user`; `read_declaration` shows it. Without it the pages fall back to Copy prompt. Read the artifact first, as it
    may have been edited. Never send `index.html` = the classic map again: that would hide every other view.
+
+**Limits and file packs (2026-12-11).** The map artifact holds at most 512 files and 256 MiB. The artifact build
+(`--html`, not `--web`) therefore copies the Code Atlas into the page folder and ships the files it owns outright in
+packs (`Tools/Build/froglet_atlas/packs.py`): `code/shards/**` in ~27 `packs/code-shards-NN.json`, `full/*.json` and
+`meshes.json` gzipped in `packs/full-NN.json` / `packs/meshes-00.json`, and the history views' records and lenses
+(People, Time) gzipped in `packs/hist-*.json`, all listed in `packs.json`. A small loader at
+the top of `froglet.template.html` and `atlas.template.html` answers `fetch()`/`<img src>` of a packed path from its
+pack. Publish `packs.json` + `packs/**` together, and `remove` the loose files they replace. Never publish a packed
+path as a loose file (the pack wins); never pack a folder another session publishes (views/**). Before a publish, read
+the live `views/atlas.json` and keep the views the build lacks (labs; people and time unless history-out was built).
 
 The page keeps its notes database. Never publish a second map.
 
@@ -124,8 +136,9 @@ This run puts all of it into the model and keeps proposing. Map = https://claude
    Then `python3 Tools/Build/scene_signoffs.py ingest <scratch>/db --names <scratch>/names.json`: Amoebius test-scene
    sign-offs (`requests` with `step: signoff`) go into `Docs/QA/scene_signoffs.jsonl`; they need no `applied` row.
 4. Brainstorm, at most five per run: `git log --since=<last steward run> --name-only origin/bleeding-edge -- Docs`
-   for changed design docs and playtest notes, the drift `report`, and the Code Atlas (a loop with no code, code with
-   no loop). For each real suggestion, insight or hole: `propose <loop> --by Claude`, a hole by hand, or
+   for changed design docs and playtest notes, the drift `report`, the Code Atlas (a loop with no code, code with
+   no loop), and `python3 Tools/Build/froglet_atlas insights` (the top findings crossed from every view: untested
+   cards, unmeasured loops, designed-but-unbuilt concepts, docs naming files that are gone). For each real suggestion, insight or hole: `propose <loop> --by Claude`, a hole by hand, or
    `idea <id> --area <area> --by Claude` for work outside the loops. Cite the source in the note. Skip what is
    already proposed. Nothing found is a fine result.
 5. If anything changed: commit (`docs(loop-atlas): steward run <date>`), open one PR against `bleeding-edge`
