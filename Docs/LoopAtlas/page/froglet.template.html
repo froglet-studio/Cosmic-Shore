@@ -868,7 +868,7 @@ function kidsOf(p) {
   sizeSiblings(out);
   p.form = formOf(p);
   // things named by month ('Oct 2026', '2026-10', 'Week 3') read in calendar order, never in packing order
-  if (p.form === 'pack' && !out.index) { const ord = calendarOrder(out); if (ord) { out.splice(0, out.length, ...ord); p.form = 'rows'; } }
+  if (p.form === 'pack' && !out.index && !wantsTimeline(p, out)) { const ord = calendarOrder(out); if (ord) { out.splice(0, out.length, ...ord); p.form = 'rows'; } }
   if (out.index && layoutIndex(out)) p.form = 'index';
   else if (wantsTimeline(p, out) && layoutTimeline(p, out)) p.form = 'timeline';
   else if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web', tree = p.form === 'tree', track = p.form === 'track', ladder = p.form === 'ladder', rows = p.form === 'rows'; p.form = 'pack'; layoutKids(out); if (rows && layoutRows(out)) p.form = 'rows'; else if (web && layoutWeb(out)) p.form = 'web'; else if (tree && layoutTree(out)) p.form = 'tree'; else if (track && layoutTrack(p, out)) p.form = 'track'; else if (ladder && layoutLadder(out)) p.form = 'ladder'; }
@@ -912,8 +912,10 @@ function circleOf(target) {
 }
 // the loop bar covers the bottom of the stage in the Loops view: a fitted circle sits above it, so the bottom step reads
 function botInset() { return S.view === 'loops' ? (S.W < 760 ? 40 : 58) : 0; }
-function fitR() { return Math.min(S.W, S.H - botInset()) * 0.44; }
-function fitY() { return (S.H - botInset()) / 2; }
+// on a phone the key sits over the top of the stage: a fitted circle starts below it, so the root's name stays readable
+function topInset() { return S.W < 640 && S.view !== 'loops' ? 46 : 0; }
+function fitR() { return Math.min(S.W, S.H - botInset() - topInset()) * 0.44; }
+function fitY() { return topInset() + (S.H - botInset() - topInset()) / 2; }
 function flyTo(p, select = true) {
   const c = circleOf(p); if (!c) return;
   if (select) setSel(p);
