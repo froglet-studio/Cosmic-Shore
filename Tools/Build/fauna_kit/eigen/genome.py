@@ -38,6 +38,7 @@ NVERT = RINGS * (2 * NR + 3 * NT)
 TRUNK = NR                                  # the first tube is the trunk: it leaves the heart
 PARENT = [NR + i for i in range(NR)] + [-1] + [TRUNK] * (NT - 1)   # ribbon i hangs on tube i (ribbon 0 on the trunk); tubes on the trunk
 BRIDGE = RINGS // (NC - 3)                  # rings before a rooted strand's second control point: the wire that joins it on
+NEG_W = float(os.environ.get("NEG_W", 3.0))   # weight of the negative-space term (faces must lie on the body)
 WMAX = 0.03               # widest a strand may be, of the body's length (the shipped wires are thin)
 
 
@@ -299,6 +300,7 @@ def fit(v, t, seed=0, iters=700, n=3000, log=False):
     ulog = torch.tensor(np.log(np.clip(u0, 0.02, 0.98) / (1 - np.clip(u0, 0.02, 0.98))), dtype=torch.float32, requires_grad=True)
     off = torch.tensor(off0, requires_grad=True)
     bw = torch.tensor(bridge_weight())
+    fw = bw[tm.T].min(1).values                                         # a face on a joining wire may cross open water
     wraw = torch.full((NS, NC), -2.0, requires_grad=True)          # width = WMAX * sigmoid(wraw): starts ~0.005 of the body
     roll = torch.zeros((NS, NC), requires_grad=True)
     opt = torch.optim.Adam([{"params": [trunk, off], "lr": 4e-3}, {"params": [ulog], "lr": 1e-2}, {"params": [wraw, roll], "lr": 2e-2}])
@@ -315,12 +317,14 @@ def fit(v, t, seed=0, iters=700, n=3000, log=False):
         e2 = mn.mean()
         e3 = torch.cdist(Vt, V).min(1).values.mean()               # body VERTICES -> template vertices
         nrm = 1 - (Fn[ix] * Ntt).sum(-1).abs().mean()              # face normals, two-sided
+        df = torch.cdist(Fc, Pt).min(1).values * fw                    # NEGATIVE SPACE: every face (not just its corners) on the body,
+        e4 = (df * Fa).sum() / ((Fa * fw).sum() + 1e-9) + 0.5 * df.topk(len(df) // 20).values.mean()   # so a ribbon cannot span a hole
         P_ = tm.B @ ctrl
         seg = snorm(P_[:, 1:] - P_[:, :-1])[..., 0]
         even = ((seg - seg.mean(1, keepdim=True)) ** 2).mean() * 50
         smooth = ((ctrl[:, 2:] - 2 * ctrl[:, 1:-1] + ctrl[:, :-2]) ** 2).sum(-1).mean() * 2
         wn = 0.05 if it < iters // 2 else 0.3
-        loss = e1 + e2 + 0.5 * e3 + wn * nrm + even + smooth + 0.02 * (roll[:, 1:] - roll[:, :-1]).pow(2).mean()
+        loss = e1 + e2 + 0.5 * e3 + NEG_W * e4 + wn * nrm + even + smooth + 0.02 * (roll[:, 1:] - roll[:, :-1]).pow(2).mean()
         opt.zero_grad()
         if not torch.isfinite(loss):
             continue
@@ -343,10 +347,20 @@ def fit(v, t, seed=0, iters=700, n=3000, log=False):
         err = {"vert_to_surface": float((dvf * bw).sum() / bw.sum()) * 100,
                "surface_to_mesh": float(mn.mean()) * 100,
                "body_verts": float(torch.cdist(Vt, V).min(1).values.mean()) * 100,
-               "normal_deg": float(torch.rad2deg(torch.arccos((Fn[ix] * Ntt).sum(-1).abs().clamp(0, 1))).mean())}
+               "normal_deg": float(torch.rad2deg(torch.arccos((Fn[ix] * Ntt).sum(-1).abs().clamp(0, 1))).mean()),
+               "negative_space_pct": negative_space(Fc, Fa, fw, Pt)}
     g = {"ctrl": ctrl.detach().numpy(), "width": w.numpy(), "roll": roll.detach().numpy(), "centre": c0, "L": L,
          "trunk": trunk.detach().numpy(), "u": torch.sigmoid(ulog).detach().numpy(), "off": off.detach().numpy()}
     return g, err
+
+
+def negative_space(Fc, Fa, fw, Pt, delta=0.01):
+    """Share of the genome's skin (by area, joining wires left out) that lies more than delta (1% of the body) off the
+    body's surface: skin where the body has none, a ribbon across a hole. The acceptance number for negative space."""
+    import torch
+    d = torch.cdist(Fc, Pt).min(1).values
+    a = Fa * (fw > 0.5)
+    return float(100 * (a * (d > delta)).sum() / (a.sum() + 1e-12))
 
 
 def decode(g):

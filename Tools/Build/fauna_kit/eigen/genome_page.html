@@ -77,9 +77,25 @@ div:has(> table){overflow-x:auto}
       <div class="grp"><div class="lab"><label for="t">Along the straight line</label><output id="tOut"></output></div><input type="range" id="t" min="0" max="100" value="0"></div>
       <div class="grp"><div class="lab">Which strand is which</div><div class="seg" id="corr"></div></div>
       <div class="grp"><div class="lab">Draw</div><div class="seg" id="draw"></div></div>
+      <div class="grp"><div class="lab">Life of the substance</div><div class="seg" id="life"></div></div>
       <div id="readout"><div class="big" id="rdBig"></div><p class="read" id="rd"></p></div>
     </div>
   </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>A cell of shards</h2>
+  <p>Spindles here are polymers of the cytoplasm's shards, the way microtubules are polymers of tubulin. The heart crystal nucleates the trunk; a limb can start only once its parent has grown past its join; the genome is the template each strand grows along, and it says where the next shard docks, never whether one is free. A growing tip takes a free shard at a rate set by how many are left; at random a strand switches to shrinking (a catastrophe) and back (a rescue). Death is a catastrophe that never rescues: every shard goes back to the field, where the other body can take it. The two bodies below are the From and To lifeforms above, sharing one field.</p>
+  <div class="top">
+    <div class="tank" id="cellTank"><div class="tag" id="cellTag"></div><div class="stat" id="cellStat"></div></div>
+    <div class="panel">
+      <div class="grp"><div class="lab">Shards in the cell</div><div class="seg" id="cellField"></div></div>
+      <div class="grp"><div class="lab">Life</div><div class="seg" id="cellLife"></div></div>
+      <div class="grp"><div class="lab">Speed</div><div class="seg" id="cellSpeed"></div></div>
+      <div><div class="big" id="cellBig"></div><p class="read" id="cellRead"></p></div>
+    </div>
+  </div>
+  <p class="note" id="cellNote"></p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -207,15 +223,69 @@ const view = { yaw: 0.7, pitch: 0.35, drag: null, spin: !matchMedia('(prefers-re
 tank.addEventListener('pointerdown', (e) => { view.drag = [e.clientX, e.clientY, view.yaw, view.pitch]; view.spin = false; tank.setPointerCapture(e.pointerId); });
 tank.addEventListener('pointermove', (e) => { if (!view.drag) return; view.yaw = view.drag[2] - (e.clientX - view.drag[0]) * 0.01; view.pitch = Math.max(-1.3, Math.min(1.3, view.drag[3] + (e.clientY - view.drag[1]) * 0.01)); });
 tank.addEventListener('pointerup', () => (view.drag = null));
+/* ---------- the substance: a body is shards, and goes back to shards */
+const SEG = 4, NSEG = Math.floor(RINGS / SEG);              /* a shard is four rings of a strand */
+const NSHARD = NS * NSEG;
+const shardGeo = (() => { const g = new THREE.BufferGeometry(), r = 0.22;
+  const v = [0, 0, 0.5, r, 0, 0, 0, r, 0, -r, 0, 0, 0, -r, 0, 0, 0, -0.5], idx = [0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 1, 5, 2, 1, 5, 3, 2, 5, 4, 3, 5, 1, 4];
+  g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(idx); g.computeVertexNormals(); return g; })();
+const shardMat = new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x2a6f8a, emissiveIntensity: 0.8, roughness: 0.25, metalness: 0.2, transparent: true, opacity: 0.92 });
+const shards = new THREE.InstancedMesh(shardGeo, shardMat, NSHARD); shards.count = 0; root.add(shards);
+const FIELD = (() => { const f = new Float32Array(NSHARD * 3); let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < NSHARD; i++) { const u = rnd() * 2 - 1, th = rnd() * 2 * Math.PI, rr = 0.5 + 0.4 * Math.cbrt(rnd()), s_ = Math.sqrt(1 - u * u);
+    f[i * 3] = rr * s_ * Math.cos(th); f[i * 3 + 1] = rr * u; f[i * 3 + 2] = rr * s_ * Math.sin(th); } return f; })();
+const life = { phase: 'body', t0: 0, dur: 3200, k: 1 };
+const SEG_C = new Float32Array(NSHARD * 3), SEG_A = new Float32Array(NSHARD * 3), SEG_L = new Float32Array(NSHARD);
+function segments(V) {      /* each shard's place, axis and length on the body: the centre of its four rings */
+  let base = 0, q = 0;
+  for (let s_ = 0; s_ < NS; s_++) { const k = SIDES[s_];
+    const ringC = (j) => { const c = [0, 0, 0]; for (let c_ = 0; c_ < k; c_++) for (let d = 0; d < 3; d++) c[d] += V[(base + j * k + c_) * 3 + d] / k; return c; };
+    for (let g = 0; g < NSEG; g++, q++) { const a = ringC(g * SEG), b = ringC(Math.min(RINGS - 1, g * SEG + SEG));
+      for (let d = 0; d < 3; d++) { SEG_C[q * 3 + d] = (a[d] + b[d]) / 2; SEG_A[q * 3 + d] = b[d] - a[d]; }
+      SEG_L[q] = Math.hypot(SEG_A[q * 3], SEG_A[q * 3 + 1], SEG_A[q * 3 + 2]); }
+    base += RINGS * k; }
+}
+const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _z = new THREE.Vector3(0, 0, 1), _s = new THREE.Vector3();
+function lifeStep(now) {
+  if (life.phase === 'body') { shards.count = 0; return false; }
+  const x = Math.min(1, (now - life.t0) / life.dur);
+  /* decay: limbs condense into shards that drift out to the field; grow: field shards gather and open into limbs */
+  const u = life.phase === 'decay' ? x : 1 - x;                 /* 0 = body, 1 = field */
+  const V = meshOf(current(), pos); segments(V);
+  let base = 0, q0 = 0;
+  for (let s_ = 0; s_ < NS; s_++) { const k = SIDES[s_];
+    for (let j = 0; j < RINGS; j++) { const g = Math.min(NSEG - 1, Math.floor(j / SEG)), q = q0 + g;
+      /* a limb goes from its tip inward, so a dying body withers in order */
+      const lag = 0.45 * (1 - g / (NSEG - 1)), w = ease((u - lag * 0.6) / 0.4), keep = 1 - w;
+      for (let c_ = 0; c_ < k; c_++) for (let d = 0; d < 3; d++) { const i = (base + j * k + c_) * 3 + d; V[i] = SEG_C[q * 3 + d] + (V[i] - SEG_C[q * 3 + d]) * keep; } }
+    base += RINGS * k; q0 += NSEG; }
+  geo.attributes.position.needsUpdate = true; geo.computeVertexNormals();
+  for (let q = 0; q < NSHARD; q++) { const g = q % NSEG, lag = 0.45 * (1 - g / (NSEG - 1));
+    const grow = ease((u - lag * 0.6) / 0.4), drift = ease((u - 0.55) / 0.45);
+    const c = [SEG_C[q * 3], SEG_C[q * 3 + 1], SEG_C[q * 3 + 2]], f = [FIELD[q * 3], FIELD[q * 3 + 1], FIELD[q * 3 + 2]];
+    _v.set(c[0] + (f[0] - c[0]) * drift, c[1] + (f[1] - c[1]) * drift, c[2] + (f[2] - c[2]) * drift);
+    _q.setFromUnitVectors(_z, new THREE.Vector3(SEG_A[q * 3], SEG_A[q * 3 + 1], SEG_A[q * 3 + 2]).normalize());
+    _q2.setFromUnitVectors(_z, _v.clone().multiplyScalar(-1).normalize());     /* in the field a shard faces the crystal, as in the game */
+    _q.slerp(_q2, drift);
+    const L = Math.max(0.01, SEG_L[q]) * 0.9 * grow;
+    _s.set(L, L, L); _m.compose(_v, _q, _s); shards.setMatrixAt(q, _m); }
+  shards.count = NSHARD; shards.instanceMatrix.needsUpdate = true;
+  $('stat').textContent = life.phase === 'decay' ? `decaying: ${Math.round(u * NSHARD)} of ${NSHARD} shards free` : `growing: ${Math.round((1 - u) * NSHARD)} of ${NSHARD} shards taken in`;
+  if (x >= 1 && life.phase === 'grow') { life.phase = 'body'; shards.count = 0; draw(); return false; }
+  return true;
+}
 function frame() {
   const w = tank.clientWidth, h = tank.clientHeight; if (R3.domElement.width !== Math.round(w * R3.getPixelRatio())) { R3.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
   if (view.spin) view.yaw += 0.003;
   const d = 2.1; cam.position.set(d * Math.cos(view.pitch) * Math.sin(view.yaw), d * Math.sin(view.pitch), d * Math.cos(view.pitch) * Math.cos(view.yaw)); cam.lookAt(0, 0, 0);
+  lifeStep(performance.now());
   R3.render(scene, cam); requestAnimationFrame(frame);
 }
 
 /* ---------- drawing */
 function draw() {
+  if (life.phase === 'decay' && performance.now() - life.t0 > life.dur) { /* stays in the field until asked to grow */ }
   const x = current(); meshOf(x, pos); geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); geo.computeBoundingSphere();
   Object.values(REAL).forEach((m) => root.remove(m));
   let real = null;
@@ -243,13 +313,15 @@ function opts(sel, val) {
   sel.value = String(val);
 }
 opts($('pa'), st.a); opts($('pb'), st.b);
-$('pa').addEventListener('change', (e) => { st.a = +e.target.value; st.dial = null; st.t = 0; $('t').value = 0; draw(); syncDials(); });
-$('pb').addEventListener('change', (e) => { st.b = +e.target.value; st.dial = null; st.t = 1; $('t').value = 100; draw(); syncDials(); });
+$('pa').addEventListener('change', (e) => { st.a = +e.target.value; st.dial = null; st.t = 0; $('t').value = 0; draw(); syncDials(); CELL.bodies(); });
+$('pb').addEventListener('change', (e) => { st.b = +e.target.value; st.dial = null; st.t = 1; $('t').value = 100; draw(); syncDials(); CELL.bodies(); });
 $('t').addEventListener('input', (e) => { st.t = +e.target.value / 100; st.dial = null; draw(); syncDials(); });
 const seg = (id, items, key) => { $(id).innerHTML = items.map(([k, l]) => `<button type="button" data-k="${k}">${l}</button>`).join('');
   $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st[key] = key === 'basis' ? +b.dataset.k : b.dataset.k; if (key !== 'draw') st.dial = null; draw(); if (key === 'basis') buildDials(); else syncDials(); }); };
 seg('corr', [['matched', 'Searched (least travel)'], ['raw', 'As fitted (no search)']], 'corr');
 seg('draw', [['both', 'Genome + shipped mesh'], ['genome', 'Genome only']], 'draw');
+$('life').innerHTML = [['decay', 'Decay into shards'], ['grow', 'Grow from shards']].map(([k, l]) => `<button type="button" data-k="${k}">${l}</button>`).join('');
+$('life').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; life.phase = b.dataset.k; life.t0 = performance.now(); $('draw').querySelector('[data-k=genome]').click(); });
 seg('basisSel', BASES.map((b, i) => [String(i), b.title]), 'basis');
 
 /* ---------- dials */
@@ -280,8 +352,159 @@ tab('basisTab', GD.basis_table); $('basisNote').textContent = GD.text.basis_note
 $('lede').textContent = GD.text.lede;
 $('how').innerHTML = GD.text.how.map((p) => `<p>${p}</p>`).join('');
 $('limits').innerHTML = GD.text.limits.map((p) => `<p>${p}</p>`).join('');
+/* ---------- a cell of shards: spindles as polymers (the rules of polymer.py, calibrated against Dogterom-Leibler) */
+const CELL = (() => {
+  const tankC = $('cellTank'), R = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  R.setPixelRatio(Math.min(2, devicePixelRatio)); tankC.appendChild(R.domElement);
+  const sc = new THREE.Scene(), cm = new THREE.PerspectiveCamera(34, 4 / 3, 0.01, 100);
+  sc.add(new THREE.HemisphereLight(0x9fdcff, 0x0a1020, 0.8));
+  const l1 = new THREE.DirectionalLight(0xffffff, 0.9); l1.position.set(3, 5, 4); sc.add(l1);
+  const l2 = new THREE.DirectionalLight(0xb48cff, 0.6); l2.position.set(-4, -1, -5); sc.add(l2);
+  const RAD = 1.5, SCALE = 1.0, OFF = 0.62, MAXF = 800;
+  const memb = new THREE.Mesh(new THREE.SphereGeometry(RAD, 28, 18), new THREE.MeshBasicMaterial({ color: 0x5fe3ff, wireframe: true, transparent: true, opacity: 0.035, depthWrite: false }));
+  sc.add(memb);
+  /* rates per tick (20 ticks a second at 1x); polymer.py's cell() runs the same rules */
+  const P = { k_on: 0.6, k_off: 0.8, fcat: 0.0015, fres: 0.25 };   /* alive: rare catastrophes, quick rescues */
+  let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const cs = { field: 420, speed: 1, ticks: 0 };
+  const B = [0, 1].map((side) => {
+    const g = new THREE.BufferGeometry(), V = new Float32Array(NV * 3), F = new Float32Array(NV * 3);
+    g.setAttribute('position', new THREE.BufferAttribute(V, 3)); g.setIndex(TRI); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const m = new THREE.Mesh(g, mat); m.position.x = side ? OFF : -OFF; m.scale.setScalar(SCALE); sc.add(m);
+    const heart = new THREE.Mesh(new THREE.IcosahedronGeometry(0.032, 0), new THREE.MeshStandardMaterial({ color: 0xfff1b8, emissive: 0xffc24a, emissiveIntensity: 0.9 }));
+    m.add(heart);
+    return { side, g, V, F, m, heart, n: new Int32Array(NS), grow: new Uint8Array(NS).fill(1), join: new Int32Array(NS), alive: true, rc: new Float32Array(NS * RINGS * 3), idx: -1 };
+  });
+  /* shards: 0 free, 1 docking (on its way to a tip), 2 bound (part of a strand, not drawn) */
+  const S = { p: new Float32Array(MAXF * 3), from: new Float32Array(MAXF * 3), st: new Uint8Array(MAXF), t: new Float32Array(MAXF), to: new Int32Array(MAXF * 2), ax: new Float32Array(MAXF * 3), bound: [] };
+  const inst = new THREE.InstancedMesh(shardGeo, shardMat, MAXF); sc.add(inst);
+  function template(b, i) {           /* the full body of lifeform i: its vertices and ring centres, in body space */
+    b.idx = i; meshOf(genomeOf(GM, i), b.F);
+    let base = 0;
+    for (let s = 0; s < NS; s++) { const k = SIDES[s];
+      for (let j = 0; j < RINGS; j++) for (let d = 0; d < 3; d++) { let c = 0; for (let c_ = 0; c_ < k; c_++) c += b.F[(base + j * k + c_) * 3 + d]; b.rc[(s * RINGS + j) * 3 + d] = c / k; }
+      base += RINGS * k; }
+    const x = genomeOf(GM, i), uo = NC * 3;
+    for (let s = 0; s < NS; s++) b.join[s] = PARENT[s] < 0 ? 0 : Math.max(1, Math.ceil(Math.max(0, Math.min(1, x[uo + s] / U_W)) * NSEG));
+    const h = b.rc.subarray(TRUNK * RINGS * 3, TRUNK * RINGS * 3 + 3); b.heart.position.set(h[0], h[1], h[2]);
+  }
+  const tipWorld = (b, s, n) => { const j = Math.min(RINGS - 1, n * SEG), o = (s * RINGS + j) * 3;
+    return [b.m.position.x + SCALE * b.rc[o], SCALE * b.rc[o + 1], SCALE * b.rc[o + 2]]; };
+  function scatter(i) { for (;;) { const p = [rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1]; if (Math.hypot(...p) < 0.97) { for (let d = 0; d < 3; d++) S.p[i * 3 + d] = p[d] * RAD; return; } } }
+  function reset() {
+    S.bound = []; for (let i = 0; i < MAXF; i++) { scatter(i); S.st[i] = 0; for (let d = 0; d < 3; d++) S.ax[i * 3 + d] = rnd() * 2 - 1; }
+    for (const b of B) { b.n.fill(0); b.grow.fill(1); b.alive = true; }
+    cs.ticks = 0;
+  }
+  const count = () => { let free = 0, dock = 0; for (let i = 0; i < cs.field; i++) { if (S.st[i] === 0) free++; else if (S.st[i] === 1) dock++; }
+    const inB = B.map((b) => b.n.reduce((a, c) => a + c, 0)); return { free, dock, inB }; };
+  function nearestFree(tp) {          /* the free shard nearest the tip, from a sample (a tip reaches what is near it) */
+    let best = -1, bd = 1e9;
+    for (let k = 0; k < 40; k++) { const i = Math.floor(rnd() * cs.field); if (S.st[i]) continue;
+      const d = (S.p[i * 3] - tp[0]) ** 2 + (S.p[i * 3 + 1] - tp[1]) ** 2 + (S.p[i * 3 + 2] - tp[2]) ** 2; if (d < bd) { bd = d; best = i; } }
+    return best;
+  }
+  function tick() {
+    cs.ticks++;
+    let free = 0; for (let i = 0; i < cs.field; i++) if (S.st[i] === 0) free++;
+    const order = []; for (const b of B) for (let s = 0; s < NS; s++) order.push([b, s]);
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    for (const [b, s] of order) {
+      const fc = b.alive ? P.fcat : 1, fr = b.alive ? P.fres : 0, p = PARENT[s];
+      const can = p < 0 || b.n[p] >= b.join[s];
+      if (b.grow[s]) {
+        if (can && b.n[s] < NSEG && free > 0 && rnd() < P.k_on * free / cs.field && !b.pending?.[s]) {
+          const i = nearestFree(tipWorld(b, s, b.n[s]));
+          if (i >= 0) { S.st[i] = 1; S.t[i] = 0; S.to[i * 2] = b.side; S.to[i * 2 + 1] = s; for (let d = 0; d < 3; d++) S.from[i * 3 + d] = S.p[i * 3 + d]; free--; (b.pending ||= new Uint8Array(NS))[s] = 1; }
+        }
+        if (rnd() < fc) b.grow[s] = 0;
+      } else {
+        if (b.n[s] > 0 && rnd() < P.k_off) release(b, s);
+        if (rnd() < fr) b.grow[s] = 1;
+      }
+      if (p >= 0 && b.n[p] < b.join[s] && b.n[s] > 0) b.grow[s] = 0;         /* its parent shrank below the join */
+    }
+  }
+  function release(b, s) {            /* the tip shard comes off and joins the field where the tip was */
+    const i = S.bound.pop(); if (i === undefined) return; b.n[s]--;
+    const tp = tipWorld(b, s, b.n[s] + 0.5); S.st[i] = 0; for (let d = 0; d < 3; d++) S.p[i * 3 + d] = tp[d] + (rnd() - 0.5) * 0.03;
+  }
+  const _m4 = new THREE.Matrix4(), _qa = new THREE.Quaternion(), _va = new THREE.Vector3(), _sa = new THREE.Vector3(), _ax = new THREE.Vector3();
+  function move(dt) {
+    const step = 0.07 * Math.sqrt(cs.speed), shardL = 0.1 * SCALE * 0.9; let k = 0;
+    for (let i = 0; i < cs.field; i++) {
+      if (S.st[i] === 2) continue;
+      if (S.st[i] === 0) {             /* a free shard wanders, held in by the membrane */
+        for (let d = 0; d < 3; d++) S.p[i * 3 + d] += (rnd() - 0.5) * step;
+        const r = Math.hypot(S.p[i * 3], S.p[i * 3 + 1], S.p[i * 3 + 2]); if (r > RAD * 0.97) for (let d = 0; d < 3; d++) S.p[i * 3 + d] *= RAD * 0.95 / r;
+      } else {                         /* docking: it travels to the tip and becomes the next piece of strand */
+        const b = B[S.to[i * 2]], s = S.to[i * 2 + 1]; S.t[i] += dt * cs.speed / 0.45;
+        const tp = tipWorld(b, s, b.n[s] + 0.5), u = ease(S.t[i]);
+        for (let d = 0; d < 3; d++) S.p[i * 3 + d] = S.from[i * 3 + d] + (tp[d] - S.from[i * 3 + d]) * u;
+        if (S.t[i] >= 1) { b.pending[s] = 0;
+          const p = PARENT[s], ok = b.n[s] < NSEG && (p < 0 || b.n[p] >= b.join[s]);
+          if (ok) { b.n[s]++; S.st[i] = 2; S.bound.push(i); continue; }
+          S.st[i] = 0; }
+      }
+      _ax.set(S.ax[i * 3], S.ax[i * 3 + 1], S.ax[i * 3 + 2]).normalize();
+      _qa.setFromAxisAngle(_ax, cs.ticks * 0.02 + i); _va.set(S.p[i * 3], S.p[i * 3 + 1], S.p[i * 3 + 2]); _sa.setScalar(shardL);
+      _m4.compose(_va, _qa, _sa); inst.setMatrixAt(k++, _m4);
+    }
+    inst.count = k; inst.instanceMatrix.needsUpdate = true;
+  }
+  function shape(b) {                 /* a strand of n shards: rings past n*SEG fold into its tip, so it looks grown, not cut */
+    let base = 0;
+    for (let s = 0; s < NS; s++) { const k = SIDES[s], m = Math.min(RINGS - 1, b.n[s] * SEG), o = (s * RINGS + m) * 3;
+      for (let j = 0; j < RINGS; j++) for (let c_ = 0; c_ < k; c_++) { const v = (base + j * k + c_) * 3;
+        if (b.n[s] > 0 && j <= m) for (let d = 0; d < 3; d++) b.V[v + d] = b.F[v + d];
+        else { const a = b.n[s] > 0 ? m : 0, oo = (s * RINGS + a) * 3; for (let d = 0; d < 3; d++) b.V[v + d] = b.rc[oo + d]; } }
+      base += RINGS * k; }
+    b.g.attributes.position.needsUpdate = true; b.g.computeVertexNormals(); b.g.computeBoundingSphere();
+  }
+  const view_ = { yaw: 0.3, pitch: 0.25, drag: null };
+  tankC.addEventListener('pointerdown', (e) => { view_.drag = [e.clientX, e.clientY, view_.yaw, view_.pitch]; tankC.setPointerCapture(e.pointerId); });
+  tankC.addEventListener('pointermove', (e) => { if (!view_.drag) return; view_.yaw = view_.drag[2] - (e.clientX - view_.drag[0]) * 0.01; view_.pitch = Math.max(-1.3, Math.min(1.3, view_.drag[3] + (e.clientY - view_.drag[1]) * 0.01)); });
+  tankC.addEventListener('pointerup', () => (view_.drag = null));
+  let visible = false, last = 0, acc = 0;
+  new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(tankC);
+  function readout() {
+    const c = count(), names = B.map((b) => M[b.idx].name), need = NS * NSEG;
+    $('cellTag').innerHTML = `<b>${names[0]} and ${names[1]}</b>one cell, ${cs.field} shards`;
+    $('cellStat').textContent = `${c.free} free, ${c.dock} docking, ${c.inB[0]} in ${names[0]}, ${c.inB[1]} in ${names[1]}: ${c.free + c.dock + c.inB[0] + c.inB[1]} in all`;
+    $('cellBig').textContent = B.map((b, i) => `${Math.round(100 * c.inB[i] / need)}%`).join(' · ');
+    $('cellRead').textContent = `How much of each body is built (${need} shards each). ` + (cs.field < 2 * need ? `There are fewer shards than both bodies need, so they compete: kill one and watch the other finish from its remains.` : `There are shards enough for both; a dead body's shards wait in the field.`);
+  }
+  function step(now) {
+    const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now;
+    if (visible) {
+      acc += dt * 20 * cs.speed; let n = 0; while (acc >= 1 && n++ < 40) { tick(); acc -= 1; }
+      move(dt); B.forEach(shape);
+      const w = tankC.clientWidth, h = tankC.clientHeight; if (R.domElement.width !== Math.round(w * R.getPixelRatio())) { R.setSize(w, h, false); cm.aspect = w / h; cm.updateProjectionMatrix(); }
+      if (!view_.drag && !matchMedia('(prefers-reduced-motion: reduce)').matches) view_.yaw += 0.0015;
+      const d = 4.0; cm.position.set(d * Math.cos(view_.pitch) * Math.sin(view_.yaw), d * Math.sin(view_.pitch), d * Math.cos(view_.pitch) * Math.cos(view_.yaw)); cm.lookAt(0, 0, 0);
+      R.render(sc, cm); if (cs.ticks % 5 === 0) readout();
+    }
+    requestAnimationFrame(step);
+  }
+  const segBtns = (id, items, on) => { $(id).innerHTML = items.map(([k, l]) => `<button type="button" data-k="${k}">${l}</button>`).join('');
+    $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; on(b.dataset.k); mark(); readout(); }); };
+  function mark() {
+    $('cellField').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.k === cs.field)));
+    $('cellSpeed').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.k === cs.speed)));
+    $('cellLife').querySelectorAll('button').forEach((b) => { const k = b.dataset.k; if (k === 'k0' || k === 'k1') { const bb = B[+k[1]]; b.textContent = `${bb.alive ? 'Kill' : 'Revive'} ${M[bb.idx].name}`; } });
+  }
+  segBtns('cellField', [['420', 'Scarce (420)'], ['800', 'The game’s cap (800)']], (k) => {
+    const nf = +k; if (nf < cs.field) for (let i = nf; i < cs.field; i++) { if (S.st[i] === 2) { /* a bound shard past the new size: keep the count honest by restarting */ reset(); break; } }
+    cs.field = nf; });
+  segBtns('cellLife', [['k0', ''], ['k1', ''], ['reset', 'Start over']], (k) => { if (k === 'reset') return reset(); const b = B[+k[1]]; b.alive = !b.alive; if (b.alive) b.grow.fill(1); });
+  segBtns('cellSpeed', [['1', '1×'], ['4', '4×']], (k) => { cs.speed = +k; });
+  $('cellNote').textContent = 'The rules are the dynamic instability of microtubules (Mitchison and Kirschner 1984). Before the cell was trusted, a single strand under the same rules was checked against the Dogterom and Leibler model of its mean length: within 3.7% on four settings (polymer.py calibrate). Free shards plus docking shards plus shards in strands is the same number at every step.';
+  function bodies() { template(B[0], st.a); template(B[1], st.b); mark(); readout(); }
+  reset(); bodies(); requestAnimationFrame(step);
+  return { B, S, cs, count, bodies, reset, tick };
+})();
 buildDials(); draw(); frame();
-window.__gd = { st, draw, meshOf, current, NV };
+window.__gd = { st, draw, meshOf, current, NV, life, NSHARD, CELL };
 </script>
 </body>
 </html>
