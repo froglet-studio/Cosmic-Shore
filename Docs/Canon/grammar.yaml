@@ -149,10 +149,10 @@ cells:
 - vessel: Honeyguide
   element: Time
   ability: Slip
-  verdict: special
-  reads: '-'
-  note: 'Crew vessel: the Ratel''s cards change it, not the level.'
-  seen: The map names no Time scaling for the slip itself.
+  verdict: ok
+  reads: tempo
+  note: 'Since 2026-12-11 the map names Time''s two tempo scalings: the slip''s speed and the hive cadence (moved off Mass).'
+  seen: More Time makes the slip faster and the next hive come sooner.
 - vessel: Honeyguide
   element: Charge
   ability: Flit
@@ -163,10 +163,11 @@ cells:
 - vessel: Honeyguide
   element: Mass
   ability: Hive
-  verdict: 'off'
-  reads: tempo
-  note: '"Appear sooner" is a rate: Time''s verb on the Mass slot.'
-  seen: More Mass makes new hives appear sooner.
+  verdict: ok
+  reads: substance
+  note: 'Fixed 2026-12-11 (finding:tempo-leaks): the hive cadence moved to Time; Mass lays a bigger comb (and keeps the
+    wider catch radius).'
+  seen: More Mass lays a bigger hive, its prisms up to 1.5 times the size at Mass 10, that opens from further away.
 - vessel: Honeyguide
   element: Space
   ability: Peck
