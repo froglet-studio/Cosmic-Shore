@@ -19,6 +19,7 @@ actions:  # the card's action bar, in this order
   - {id: propose, label: Propose, does: "Suggest a change to this thing; it lands on the Proposed layer."}
   - {id: spark, label: Spark, does: "Grow an idea from this thing: what is missing, a different take, an experiment. It shows as a branch in the Ideas view."}
   - {id: test, label: Test, does: "Queue a test of this thing (a unit test, a playtest, a verification pass, a clip), or copy the prompt to start one now."}
+  - {id: build, label: Build, does: "Build and test what this thing is in: the Amoebius build that renders its test scenes (GitHub), an Android dev build, or the Unity batch tests. Its test scenes show below the card: fly one in Amoebius and sign the build off."}
   - {id: ask, label: Ask, does: "Copy a prompt that asks a Claude session about this thing, with its id and path."}
   - {id: measure, label: Measure, does: "Colour the map by one of this thing's measures."}
   - {id: unity, label: Unity, does: "Copy this thing for the Unity editor: the Froglet Atlas window (FrogletTools > Atlas) picks it up and selects the asset. Shown when the thing is a file in the Unity project."}

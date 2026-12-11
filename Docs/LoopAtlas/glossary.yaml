@@ -524,3 +524,24 @@ terms:
   is: An arcade, arena or party game, by its card. Each element of a vessel has its game.
   code: "`G:` ids"
   aka: [mode, card]
+- id: test-scene
+  term: Amoebius test scene
+  group: bench
+  is: One arcade or arena game at one intensity, ready to fly in Amoebius (no Unity) from a link, or to render with
+    stills and a pass/fail smoke verdict. Shown under a card's Test scenes and in the Tests view.
+  code: "`scene:<Mode>/I<n>` ids; `Port/tools/amoebius_scenes.py`; links `amoebius://play/<Mode>?i=&p=`"
+  see: [feel-check, sign-off]
+- id: feel-check
+  term: feel check
+  group: bench
+  is: A person flying an Amoebius test scene for a minute against its checks (per element and mode), to judge what
+    no automated test can.
+  code: "`Port/tools/amoebius_scenes.yaml`"
+  see: [test-scene, sign-off]
+- id: sign-off
+  term: sign-off
+  group: bench
+  is: A person's verdict on one test scene for one build (feels right, something is off, broken), written from the
+    card. Off or broken also queues a test request.
+  code: "`requests` row `step: signoff`; `Docs/QA/scene_signoffs.jsonl` (`Tools/Build/scene_signoffs.py`)"
+  see: [test-scene, feel-check]
