@@ -138,17 +138,34 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             Finish();
         }
 
+        const string MatchLeftFault = "the match left its scene before the capture";
+
         IEnumerator Run(Step step)
         {
-            yield return WaitForMenu();
-            if (_result.fault != null) yield break;
-            if (step.kind == "mode")
+            float settle = step.settleSeconds;
+            for (int attempt = 1; ; attempt++)
             {
-                yield return LaunchMode(step);
+                yield return WaitForMenu();
                 if (_result.fault != null) yield break;
+                if (step.kind == "mode")
+                {
+                    yield return LaunchMode(step);
+                    if (_result.fault != null) yield break;
+                }
+                _result.scene = SceneManager.GetActiveScene().name;
+                float matchStart = Time.realtimeSinceStartup;
+                yield return WaitSeconds(settle, step.kind == "mode");
+                // A short match (an AI-flown race can finish inside the settle) ends before the capture: launch it
+                // again with a third of the settle, once, and record how long the match lasted.
+                if (_result.fault == MatchLeftFault && attempt < 2)
+                {
+                    _result.notes.Add($"attempt {attempt}: the match ended {Time.realtimeSinceStartup - matchStart:0} s after it started; relaunching with settle {settle / 3f:0} s");
+                    _result.fault = null;
+                    settle /= 3f;
+                    continue;
+                }
+                break;
             }
-            _result.scene = SceneManager.GetActiveScene().name;
-            yield return WaitSeconds(step.settleSeconds, step.kind == "mode");
             if (_result.fault != null) yield break;
 
             string before = DiagnosticsHUD.LastCapturePath;
@@ -265,7 +282,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             float t0 = Time.realtimeSinceStartup;
             while (Time.realtimeSinceStartup - t0 < seconds)
             {
-                if (inMatch && SceneManager.GetActiveScene().name != _result.scene) { _result.fault = "the match left its scene before the capture"; yield break; }
+                if (inMatch && SceneManager.GetActiveScene().name != _result.scene) { _result.fault = MatchLeftFault; yield break; }
                 yield return new WaitForSecondsRealtime(0.5f);
             }
         }
