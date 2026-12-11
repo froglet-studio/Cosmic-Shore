@@ -172,6 +172,9 @@ namespace CosmicShore.Gameplay
         [SerializeField] TMP_Text captionText;
         [Tooltip("The pad hints along the bottom.")]
         [SerializeField] TMP_Text keyHintText;
+        [Tooltip("Optional line for \"Waiting on: <names>\". Empty: the waiting line takes the caption's place " +
+                 "while the party is held, and the caption comes back once nobody is being waited on.")]
+        [SerializeField] TMP_Text waitingOnText;
 
         [Header("Words (every line the hub and summary write; empty = the line shows nothing)")]
         [Tooltip("Tokens: {round} {mode} {played} {target} {domain} {drawable} {total} {ceiling}.")]
@@ -186,6 +189,12 @@ namespace CosmicShore.Gameplay
         [SerializeField] string previewNextLabel = "Next round";
         [SerializeField] string previewLastLabel = "Last arena";
         [SerializeField] string hubCaption = "The round starts as soon as every pilot is ready. No timer.";
+        [Tooltip("Who the party is waiting on, once at least one pilot has readied and someone has not. Takes the " +
+                 "caption's place (or fills waitingOnText when that is wired). Token: {names}. Empty = never shown. " +
+                 "There is no timer between rounds (Shombith, 2026-12-02), so this names who holds the party.")]
+        [SerializeField] string hubWaitingOn = "Waiting on: {names}";
+        [Tooltip("Between the names in {names}.")]
+        [SerializeField] string hubWaitingOnSeparator = ", ";
         [SerializeField] string statsCaptionWinner = "{domain} takes the {mode}. Next shows the trophy.";
         [SerializeField] string statsCaptionNoWinner = "The tournament is decided. Next shows the trophy.";
         [Tooltip("Pad hints. Shown only where controls are named (a phone with no pad shows none).")]
@@ -457,6 +466,76 @@ namespace CosmicShore.Gameplay
             }
 
             RefreshReadySeats();
+            RefreshWaitingOn();
+        }
+
+        int _waitingSignature = int.MinValue;
+        readonly List<(string name, bool ready)> _waitingScratch = new();
+
+        /// <summary>
+        /// "Waiting on: Ana, Bo" - the pilots who have not readied, once somebody has. With no timer between
+        /// rounds a pilot who never readies (away, a phone asleep) holds the whole party, and the tally alone
+        /// does not say who. Read from the replicated ready flag every peer already holds
+        /// (<see cref="IPlayer.IsMaelstromReady"/> via <see cref="MaelstromLobby.HumanPlayers"/>), so every
+        /// peer shows the same names. Rebuilt only when a name or a ready flag changes.
+        /// </summary>
+        void RefreshWaitingOn()
+        {
+            if (_screen != MaelstromScreen.Hub) return;
+            var target = waitingOnText ? waitingOnText : captionText;
+            if (!target) return;
+
+            var humans = lobby.HumanPlayers;
+            int signature = humans.Count;
+            for (int i = 0; i < humans.Count; i++)
+            {
+                var h = humans[i];
+                signature = signature * 31 + (h.Name != null ? h.Name.GetHashCode() : 0);
+                signature = signature * 31 + (h.IsMaelstromReady ? 1 : 0);
+            }
+            if (signature == _waitingSignature) return;
+            _waitingSignature = signature;
+
+            _waitingScratch.Clear();
+            for (int i = 0; i < humans.Count; i++)
+                _waitingScratch.Add((humans[i].Name, humans[i].IsMaelstromReady));
+
+            string line = WaitingOnLine(hubWaitingOn, hubWaitingOnSeparator, _waitingScratch);
+            if (waitingOnText)
+            {
+                waitingOnText.text = line;
+                waitingOnText.gameObject.SetActive(line.Length > 0);
+            }
+            else
+            {
+                captionText.text = line.Length > 0 ? line : Words(hubCaption);
+            }
+        }
+
+        /// <summary>
+        /// The waiting line for a hub roster, or empty when nobody is being waited on: no pilot has readied
+        /// yet (nobody is held), or every pilot has (the round is launching). A solo hub therefore never shows
+        /// it. Names keep the roster's order; a pilot with no name is skipped.
+        /// </summary>
+        internal static string WaitingOnLine(string template, string separator,
+                                             IReadOnlyList<(string name, bool ready)> pilots)
+        {
+            if (string.IsNullOrEmpty(template) || pilots == null) return string.Empty;
+
+            int ready = 0;
+            for (int i = 0; i < pilots.Count; i++)
+                if (pilots[i].ready) ready++;
+            if (ready == 0 || ready == pilots.Count) return string.Empty;
+
+            var names = new StringBuilder();
+            for (int i = 0; i < pilots.Count; i++)
+            {
+                if (pilots[i].ready || string.IsNullOrEmpty(pilots[i].name)) continue;
+                if (names.Length > 0) names.Append(separator);
+                names.Append(pilots[i].name);
+            }
+            if (names.Length == 0) return string.Empty;
+            return TemplateText.Fill(template, "names", names.ToString());
         }
 
         int _seatSignature = int.MinValue;
@@ -565,6 +644,8 @@ namespace CosmicShore.Gameplay
             RenderStandings();
             RenderHubCopy(stats);
             _seatSignature = int.MinValue;
+            _waitingSignature = int.MinValue;
+            if (waitingOnText) waitingOnText.gameObject.SetActive(false);
             KitVisibility.SetShown(readySeatsGroup, !stats);
 
             _shownRoster = null;          // a re-entry rebuilds; see RefreshRoster
@@ -1230,6 +1311,7 @@ namespace CosmicShore.Gameplay
                 if (!leadingDomainText) leadingDomainText = Text(cfg, "LeadingDomainText");
                 if (!gameStartText) gameStartText = Text(cfg, "GameStartText");
                 if (!readyTallyText) readyTallyText = Text(cfg, "ReadyTallyText");
+                if (!waitingOnText) waitingOnText = Text(cfg, "WaitingOnText");
                 if (!configurationContent) configurationContent = FindChild(cfg, "ConfigurationContent") as RectTransform;
 
                 if (!readyButton) readyButton = Find<Button>(cfg, "ReadyButton", "Start Button");
