@@ -117,6 +117,8 @@ This run puts all of it into the model and keeps proposing. Map = https://claude
    person, and a core member either raises the role in `access.yaml` or decides it themselves.
    Workbench reworks (`requests` with `step: rework`) come first in the list, then the decisions that plan or enact
    them; `apply` writes them into `reworks` and the work orders.
+   Then `python3 Tools/Build/scene_signoffs.py ingest <scratch>/db --names <scratch>/names.json`: Amoebius test-scene
+   sign-offs (`requests` with `step: signoff`) go into `Docs/QA/scene_signoffs.jsonl`; they need no `applied` row.
 4. Brainstorm, at most five per run: `git log --since=<last steward run> --name-only origin/bleeding-edge -- Docs`
    for changed design docs and playtest notes, the drift `report`, and the Code Atlas (a loop with no code, code with
    no loop). For each real suggestion, insight or hole: `propose <loop> --by Claude`, a hole by hand, or
