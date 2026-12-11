@@ -19,11 +19,20 @@ OUT = ATLAS / "views-out"
 VIEWS_IN = ATLAS / "views-in"
 
 # Record keys a generator may write (VIEWS.md section 3). The build refuses any other key.
-RECORD_KEYS = {
+RECORD_KEYS = {"img", "form", "mesh", "tx", "big", "vs",
     "k", "n", "p", "c", "r", "x", "d", "f", "m", "ly", "st", "who", "t", "tg", "w", "path", "url", "im", "src", "body",
+    "run",  # Labs view: the lab page beside the atlas (labs/<id>.html) that "Run it here" opens
     # Code Atlas keys the code view carries through unchanged
     "ck", "cn", "l", "ty", "v", "sig", "tip", "hd", "ser", "mods", "tk", "uc", "wh", "lines", "sum", "ws", "tr", "sc",
     "ps", "doc", "tier", "el", "lid",
+    # Onboarding view: a concept's description parts, examples and question generators (Docs/Onboarding/README.md)
+    "quiz",
+    # a reason or amount per relation item, parallel to `r` (VIEWS.md 3): Read about it, Worked on (the build writes it)
+    "rn",
+    # Loops view: a loop's steps, the step it hangs off, its pass count, tier and drivers (VIEWS.md section 3)
+    "loop",
+    # a container's headline at far zoom ('18 open, 10 critical, with Caleb'), drawn under its name (VIEWS.md 5.1)
+    "hl",
 }
 LAYERS = {"now", "plan", "prop", "x"}
 
@@ -35,6 +44,18 @@ REVERSE = {
     "decides": "decidedBy", "decidedBy": "decides", "risks": "riskTo", "riskTo": "risks",
     "when": "during", "during": "when", "same": "same", "games": "vessels", "vessels": "games",
     "elements": "abilities", "pilots": "flies", "lanes": "laneOf", "laneOf": "lanes",
+    "questions": "questionOf", "questionOf": "questions", "home": "homeOf", "homeOf": "home",
+    "branchOf": "branches", "branches": "branchOf", "tests": "testedBy", "testedBy": "tests",
+    "sparkedFrom": "sparked", "sparked": "sparkedFrom",
+    "covers": "coveredBy", "coveredBy": "covers", "verdicts": "verdictOf", "verdictOf": "verdicts",
+    "task": "prs", "prs": "task", "checkedBy": "checks", "checks": "checkedBy",
+    "needs": "neededBy", "neededBy": "needs",
+    "worksOn": "work", "work": "worksOn",
+    "governs": "governedBy", "governedBy": "governs", "abstracts": "abstractedBy", "abstractedBy": "abstracts",
+    "cites": "citedBy", "citedBy": "cites", "breaks": "brokenBy", "brokenBy": "breaks",
+    "supersededBy": "supersedes", "supersedes": "supersededBy",
+    "labFor": "labs", "labs": "labFor",
+    "flags": "insights", "insights": "flags", "visits": "visitedBy", "visitedBy": "visits",
 }
 
 ID_RE = re.compile(r"^\S(.*\S)?$")
@@ -132,12 +153,16 @@ class View:
         return bid
 
     def lens_add(self, id: str, name: str, values: dict, unit: str = "", kind: str = "number", rollup: str = "sum",
-                 scale: str = "linear", by: dict | None = None, src: str = ""):
+                 scale: str = "linear", by: dict | None = None, src: str = "", categories: list | None = None):
+        """A lens over ids. kind "category": values are names; `categories` (optional) orders them and may give each a
+        `label`, a colour `family` of the worn set (jade, gold, ruby, ...) and a line `d` for the card and key."""
         lens = {"schema": SCHEMA, "id": id, "name": name, "unit": unit, "kind": kind, "rollup": rollup,
                 "scale": scale, "values": values, "src": src or f"Tools/Build/froglet_atlas/views/{self.id}.py",
                 "built": now_iso()}
         if by:
             lens["by"] = by
+        if categories:
+            lens["categories"] = categories
         self.lenses.append(lens)
 
     def manifest(self) -> dict:

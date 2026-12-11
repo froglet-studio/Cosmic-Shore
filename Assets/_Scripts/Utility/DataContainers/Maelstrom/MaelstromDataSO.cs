@@ -222,6 +222,13 @@ namespace CosmicShore.Utility
                  "are never delayed. See MaelstromController.MinLoadSplashDwellSeconds.")]
         public float BetweenGameSummaryDwellSeconds = 2f;
 
+        [Tooltip("Seconds after the first pilot readies in the hub before the HOST is offered \"Start without them\" " +
+                 "(MaelstromLobby.StartWithoutThem): the round launches at once and the AI flies the seat of every pilot " +
+                 "not yet ready, for that game only. Nothing starts by itself: the host decides (no timer between " +
+                 "rounds, Shombith 2026-12-02). 0 = never offered.\n\n" +
+                 "Atlas hole round.party 1 (Garrett, 2026-12-11).")]
+        [Min(0f)] public float StartWithoutThemSeconds = 60f;
+
         [Header("SOAP Events")]
         public ScriptableEventNoParam OnMaelstromStarted;
         public ScriptableEventNoParam OnGameResultRecorded;

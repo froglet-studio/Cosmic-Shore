@@ -66,7 +66,9 @@ namespace CosmicShore.Core
             get
             {
                 var profile = PlatformProfile.Current;
-                return (profile && profile.DisableHdr) || (Current?.DisableHdr ?? false);
+                if (profile && profile.DisableHdr) return true;
+                // A tier on a low preset for CPU reasons (Web) keeps HDR through the preset's cut.
+                return !(profile && profile.KeepHdr) && (Current?.DisableHdr ?? false);
             }
         }
 

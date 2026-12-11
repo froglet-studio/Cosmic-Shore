@@ -1,7 +1,7 @@
 # Vessel reworks: what an edit of a vessel's ability matrix asks the game to change, and the prompts that start it.
 # Read by Tools/Build/vessel_rework.py (work orders under Docs/LoopAtlas/reworks/) and by the map's vessel workbench
 # (vessels.html), so the prompt the page hands out and the one the steward writes are the same text.
-# Placeholders: {label} {vessel} {id} {title} {why} {by} {state} {changes} {elements} {combos} {branch} {sources}.
+# Placeholders: {label} {vessel} {id} {title} {why} {by} {state} {changes} {elements} {games} {combos} {branch} {sources}.
 fields:
 - [ability, Ability, The ability's name, as the HUD and the ability map show it]
 - [does, What it does, One or two plain sentences on what the player does and what happens]
@@ -11,6 +11,15 @@ fields:
 - [upgrade, Level-5 upgrade, The upgrade's name in the ability map]
 - [upgradeDoes, Upgrade does, What the level-5 upgrade adds]
 elements: [Time, Charge, Mass, Space, Omni]
+# A rework can also change the vessel's own game cards: a change key `game:<Asset>` (ArcadeGame<Asset>.asset, a card
+# that seats this vessel alone) with these fields. Current values come from the card (Tools/Build/game_cards.py).
+game_fields:
+- [pitch, Pitch, The card's one-line ShortDescription]
+- [rules, Rules, "The card's Description: how the game plays, how it is won, what higher intensities add"]
+- [players, Players, 'MinPlayersAllowed-MaxPlayersAllowed, e.g. 2-9']
+- [teams, Teams, 'MinDomainsAllowed-MaxDomainsAllowed, e.g. 2-3 (1 = solo)']
+- [scoring, Scoring, 'highest or lowest wins (GolfScoring)']
+- [intensity, Intensities, 'MinIntensity-MaxIntensity, e.g. 1-4']
 stages:
   proposed: Brainstorm. Anyone can propose; nothing changes in the game.
   planned: Decided by the model's owner. Still no code; the work orders are ready.
@@ -21,7 +30,7 @@ intro: |
   Rework the {label} (froglet-studio/Cosmic-Shore, base bleeding-edge) by ability-matrix change {id}
   "{title}" ({state}; by {by}). Why: {why}
 
-  The change, element by element (was -> becomes):
+  The change, element by element and game by game (was -> becomes):
   {changes}
 
   Branch `{branch}`. If the rework is enacted, run `python3 Tools/Build/loop_atlas.py start {id} --branch {branch}
@@ -78,10 +87,21 @@ orders:
     Load /vessel-ai. If the {label} has an AI, make it fly the new ability; then correct each gene's cue, dials and
     done line in Docs/LoopAtlas/model/fleet/{vessel}.yaml on the Proposed layer (genes go to the AI owner to plan,
     never graduate them yourself).
+- id: game
+  title: Change the game card and make the game match it
+  skill: /arcadegame
+  when: [pitch, rules, players, teams, scoring, intensity]
+  text: |
+    Load /arcadegame. For {games}: change the card (Assets/_SO_Assets/Games/ArcadeGame<name>.asset: ShortDescription,
+    Description, Min/MaxPlayersAllowed, Min/MaxDomainsAllowed, GolfScoring, Min/MaxIntensity) through the mode's
+    generator if it has one, then make the mode play the way the new card says: its controller, scoring rule, turn
+    monitor, end conditions and intensity ladder (cell configs). Every word a player reads stays an authored field.
+    Re-render the card art with /cardart if the arena changed, check `python3 Tools/Build/game_cards.py --name <name>`
+    shows the new card, and add the hand test to Docs/UNITY_VERIFICATION_CHECKLIST.md.
 - id: atlas
   title: Land it on the atlas
   skill: /loop-atlas
-  when: [ability, does, trigger, scales, arch, upgrade, upgradeDoes]
+  when: [ability, does, trigger, scales, arch, upgrade, upgradeDoes, pitch, rules, players, teams, scoring, intensity]
   text: |
     In the same PR: `python3 Tools/Build/loop_atlas.py done {id} --by <person> --status part` (a person turns it to
     signed after flying it). That rewrites the {label}'s Current kit in Docs/LoopAtlas/model/fleet/{vessel}.yaml from

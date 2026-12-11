@@ -258,7 +258,7 @@ namespace CosmicShore.Gameplay
                     baseRotation * Quaternion.AngleAxis(cfg.SpinDegrees(phase, u), spinAxis));
                 crystalTransform.localScale = baseScale * cfg.ScaleMultiplier(phase, u);
 
-                crystal.ApplyCaptureVisual(cfg.FlareMultiplier(phase, u),
+                crystal.ApplyCaptureVisual(cfg.FaceFlareMultiplier(phase, u), cfg.BodyFlareMultiplier(phase, u),
                                            CrystalCaptureConfigSO.Opacity(phase, u));
 
                 elapsed += Time.deltaTime;

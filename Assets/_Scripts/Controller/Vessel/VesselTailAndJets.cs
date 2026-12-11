@@ -15,7 +15,8 @@ namespace CosmicShore.Gameplay
     /// <b>Scope is the MARKERS, not every TrailRenderer under the vessel.</b> That distinction is
     /// the whole reason <see cref="VesselTail"/> and <see cref="VesselJet"/> exist as components
     /// rather than as a naming convention. A vessel can carry streaks that are not identity at
-    /// all — the Rhino's five <c>RhinoSwordBladeTracer</c>s are a STATE readout owned by
+    /// all — the Swordfish's five <c>RhinoSwordBladeTracer</c>s (VolumeTrails since 2026-12-09, so no
+    /// longer TrailRenderers a sweep would find, but the rule stands) are a STATE readout owned by
     /// <c>SwordfishSwordFXController</c>, which drives their colour from the blade's energy and its
     /// impact flash. Sweeping every trail under the vessel repaints those with the domain and
     /// fights the controller for them every frame. Anything that wants the domain says so by

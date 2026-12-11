@@ -127,10 +127,10 @@ public sealed class RaceReplica
         _racers.Clear();
     }
 
-    /// <summary>Seat <paramref name="count"/> AIs on the start cone (ThornlineCourse.StartPoses), one row each.</summary>
+    /// <summary>Seat <paramref name="count"/> AIs behind the start thorn (ThornlineCourse.StartPoses), one row each.</summary>
     public void Seat(IReadOnlyList<ThornlineAIRow> rows)
     {
-        var poses = ThornlineCourse.StartPoses(rows.Count);
+        var poses = ThornlineCourse.StartPoses(rows.Count, _thorns[1] - _thorns[0]);
         for (int i = 0; i < rows.Count; i++)
             _racers.Add(new Racer
             {

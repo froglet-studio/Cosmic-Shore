@@ -11,6 +11,7 @@ From the burrowing-grazer lab (Tools/Build/fauna_kit/grazer_lab): the Rootvole t
 
 For a rider: it shoves forward in bores (a kick, then a glide) and bites what the auger meets.
 """
+import math
 import os
 import sys
 
@@ -50,6 +51,83 @@ for k, a in enumerate(K.angles(N, phase=30.0)):
     prisms.append({"name": f"Sting{k}", "spindle": f"Feeler{k}", "kind": "danger", "role": "stinger", "at": P(4.5, -44.0),
                    "size": [0.5, 0.5, 6.0], "axis": [0, 0, 1]})
 
+
+SPADE_PHASE = 150.0
+spadeA = [K.find(limbs, f"SpadeA{k}") for k in range(N)]
+spadeB = [K.find(limbs, f"SpadeB{k}") for k in range(N)]
+
+
+def sprinter():
+    """TIME, the sprinter: joy. From the trailing tip of every spade a long streamer is flung out and back, so the
+    dig reads as speed: earth thrown behind it in three bright arcs."""
+    add = []
+    for k, a in enumerate(K.angles(N, phase=SPADE_PHASE)):
+        P = lambda r, z, d=0.0, a=a: K.polar(r, a + d, z)
+        at = K.along(spadeB[k], 0.95)[0]
+        r, z = K.rz(at)
+        add.append(K.grown(f"Spoil{k}", spadeB[k]["name"], [at, P(r + 9.0, z - 3.0, 0.25), P(r + 18.0, z - 7.0, 0.4),
+                                                           P(r + 26.0, z - 10.0, 0.5)],
+                           girth=(0.3, 0.04), design="whip",
+                           sway={"dir": "tangent", "amp": 4.0, "waves": 1.8, "pow": 1.3, "phase": 0.9 * k}))
+    return {"feeling": "the sprinter: joy. Spoil flung out behind it in three bright arcs.", "add": add}
+
+
+def gouger():
+    """CHARGE, the gouger: beautiful and dangerous. The fore spar of every spade runs on into one great hooked claw
+    that curls a quarter turn round the body and forward, like a mole's nail grown into a sickle; thorns stand out
+    along the spar."""
+    add, change = [], {}
+    for k, a in enumerate(K.angles(N, phase=SPADE_PHASE)):
+        at = K.along(spadeA[k], 1.0)[0]
+        r, z = K.rz(at)
+        b = math.atan2(at[1], at[0])
+        hook = [(r + 5.0, 12.0, z + 2.0), (r + 9.0, 32.0, z + 4.0), (r + 9.0, 55.0, z + 3.0), (r + 5.0, 75.0, z + 0.5)]
+        add.append(K.grown(f"Sickle{k}", spadeA[k]["name"],
+                           [at] + [K.polar(rr, b + math.radians(d), zz) for rr, d, zz in hook],
+                           girth=(0.8, 0.05), design="spar", barbs=False))
+        change[spadeA[k]["name"]] = {"barbs": {"count": 9, "length": [2.4, 0.8], "angle": 62.0, "sides": 1,
+                                               "dir": K.polar(1.0, a, 0.0), "flutter": 0.2}}
+    return {"feeling": "the gouger: do not touch. Sickle claws hooked round the auger.", "add": add, "change": change}
+
+
+def excavator():
+    """MASS, the excavator: heavy, calm, old. Two struts brace every spade from fore spar to hind spar, and a broad
+    flange of armour fans out from the hind spar's root."""
+    add, webs = [], []
+    for k, a in enumerate(K.angles(N, phase=SPADE_PHASE)):
+        for i, t in enumerate((0.45, 0.8)):
+            p, q = K.along(spadeA[k], t)[0], K.along(spadeB[k], t)[0]
+            mid = [(p[c] + q[c]) / 2 for c in range(3)]
+            strut = K.grown(f"Brace{k}{i}", spadeB[k]["name"], [q, mid, p], girth=(0.45, 0.32), design="rib", step=2.0)
+            strut["to_limb"] = spadeA[k]["name"]
+            add.append(strut)
+        for i, (t, fan, dz) in enumerate(((0.35, -0.55, -2.0), (0.55, -0.9, -8.0))):
+            at = K.along(spadeB[k], t)[0]
+            r, z = K.rz(at)
+            Q = lambda rr, zz, f, a=a: K.polar(rr, a + f, zz)
+            add.append(K.grown(f"Flange{k}{i}", spadeB[k]["name"], [at, Q(r + 8.0, z + dz * 0.5, fan * 0.5),
+                                                                    Q(r + 16.0, z + dz, fan)],
+                               girth=(0.8, 0.5), design="spar", step=2.0))
+        webs.append({"name": f"FlangeWeb{k}", "a": f"Flange{k}0", "b": f"Flange{k}1", "across": 5})
+    return {"feeling": "the excavator: heavy and calm. Braced spades, flanged armour.", "add": add, "membranes": webs}
+
+
+def rootling():
+    """SPACE, the rootling: vast, thin, lonely. From the outer ends of every spade fine root hairs hang out and
+    drift apart, with wide gaps between them, like a burrower that has been underground too long."""
+    add = []
+    for k, a in enumerate(K.angles(N, phase=SPADE_PHASE)):
+        for i, (lb, t, off, reach) in enumerate(((spadeA[k], 0.9, -0.35, 30.0), (spadeB[k], 0.9, 0.35, 26.0))):
+            b = a + off
+            P = lambda r, z, b=b: K.polar(r, b, z)
+            at = K.along(lb, t)[0]
+            r, z = K.rz(at)
+            pts = [at, P(r + reach * 0.35, z - 2.0), P(r + reach * 0.7, z - 4.0), P(r + reach, z - 5.0)]
+            add.append(K.grown(f"RootHair{k}{i}", lb["name"], pts, girth=(0.14, 0.02), design="vein",
+                               sway={"dir": [0, 1, 0], "amp": 4.0, "waves": 1.4, "pow": 1.2, "phase": 0.9 + 0.8 * i}))
+    return {"feeling": "the rootling: vast and lonely. Root hairs drifting off the spades.", "add": add}
+
+
 SPEC = {
     "species": "Rootvole",
     "premise": "A blind burrower that bores through flora beds with a living auger. It is the feeling of tunnelling: "
@@ -67,6 +145,7 @@ SPEC = {
     "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
+    "forms": {"Time": sprinter(), "Charge": gouger(), "Mass": excavator(), "Space": rootling()},
     "possession": {"top_speed": 20.0, "mouth_reach": 34.0, "attack": "whip", "turn_rate": 7.0,
                    "motion": {"kind": "pulse", "period": 1.1, "kick": 1.9, "glide": 0.6, "glide_turn": 8.0},
                    "feel": "It bores: a shove, a spin of the auger, a shove. The meadow opens ahead of you."},

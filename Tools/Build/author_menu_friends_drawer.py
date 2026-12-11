@@ -176,7 +176,9 @@ def window_node(parent):
     fill.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceBlack"), K.kit_sprite("kit_sliver14_fill"), True, raycast=True))
     # Rev 6: the living lattice behind the panel and a Space (people) rim round it. Rev 7: the two-layer window lattice
     # (with its element energy) rather than the faint panel one - the party panel no longer covers it with a slab.
-    w.children.append(M.window_sea_node("Drawer/Window/Lattice", name="Sea"))
+    # Rev 172 A, second pass (Shombith, 2026-12-08, over the first build: "Pretty sure this is the old friend UI"): no sea
+    # behind the drawer either - its wash (Sea_Window.mat's WashTop, a navy at 0.75) and wave lines were the blue the
+    # board took away. The board draws the drawer flat: the ground, its hairline and the sliver.
     bord = w.child(N("Drawer/Window/Border", "Border", STRETCH))
     bord.add("cr", 222, K.canvas_renderer()).add("img", 114, K.image(tok("SurfaceLight"), K.kit_sprite("kit_sliver14_line1"), True))
     glyph = w.child(N("Drawer/Window/TitleGlyph", "TitleGlyph", TL(20, 16, 24, 24)))
@@ -543,7 +545,9 @@ def validate_orb(sc, ctx):
     border = sc.docs[str(ctx.c("Drawer/Window/Border", "img"))]
     assert not any(f"guid: {g}" in border for g in M.RETIRED_RIM_GUIDS), \
         "the drawer window is lit with an element rim again (Docs/UI_COLOR_RULES.md)"
-    assert f"guid: {M.SEA_WINDOW_MAT}" in sc.docs[str(ctx.c("Drawer/Window/Lattice", "img"))], "the drawer window has no sea behind it"
+    window = sc.docs[str(ctx.rt("Drawer/Window"))]
+    assert f"fileID: {ctx.rt('Drawer/Window/Lattice')}}}" not in window, \
+        "the drawer has the sea behind it again (its navy wash and waves are the blue Rev 172 A took away)"
 
 
 def subtree_rts(sc, rt):
@@ -603,6 +607,8 @@ def self_test(files):
             f"m_AnchoredPosition: {K.v2(*SECONDARY[0])}"))),
         ("the blue wash back on the drawer", lambda f: f.__setitem__(SCENE, in_doc(
             f[SCENE], ctx.rt("Drawer/Window"), "  m_Children:\n", f"  m_Children:\n  - {{fileID: {ctx.rt('Drawer/Window/Tint')}}}\n"))),
+        ("the sea back behind the drawer", lambda f: f.__setitem__(SCENE, in_doc(
+            f[SCENE], ctx.rt("Drawer/Window"), "  m_Children:\n", f"  m_Children:\n  - {{fileID: {ctx.rt('Drawer/Window/Lattice')}}}\n"))),
         ("the card back to its authored Join and Invite places", lambda f: f.__setitem__(SCENE, in_doc(
             f[SCENE], ctx.c("Drawer/Profile", "popup"), "  rowVerbFirst: 1\n", "  rowVerbFirst: 0\n"))),
         ("the report reasons back to copies of INVITE", lambda f: f.__setitem__(SCENE, re.sub(

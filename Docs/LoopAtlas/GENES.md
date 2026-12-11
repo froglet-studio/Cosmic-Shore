@@ -44,7 +44,7 @@ Genes per vessel and genome. A dash is a genome the vessel has a verb for and no
 | Swordfish | 1 | 1 | 1 | 1 |
 | Thresher | 2 | 1 | 1 | 1 |
 | Tiger Moth | 1 | 1 | 1 | 1 |
-| Urchin | 1 | 1 | 1 | 1 |
+| Urchin | 2 | 2 | 2 | 2 |
 | Wrasse | 1 | 1 | 1 | 1 |
 
 ## Genes, vessel by vessel
@@ -247,6 +247,10 @@ Genes per vessel and genome. A dash is a genome the vessel has a verb for and no
 | Rail to the gate | Time | gate_next, verb_ready | `slipLead` distance before the gate the slip is made (0 to 120 u) | A gate is threaded within a second of a slip. | NEEDLE | Proposed |
 | Spike burst | Charge | rival_near, bank_full | `burstRange` rival distance at which the burst is released (10 to 100 u) | Spikes chain through rival prisms around a rival. | BANDIT | Proposed |
 | Rail into their land | Space | rival_mass_ahead, verb_ready | `projectAim` how far into rival mass the rail is aimed (20 to 200 u) | A projected rail is ridden and rival trail is stolen along it. | ENSIGN | Proposed |
+| Mend and run | Mass | own_mass_gap, verb_ready | `mendLead` distance to the gap when Make Trail is pressed (20 to 300 u) | A gap ahead is mended and ridden through without a stop. | ENSIGN | Proposed |
+| Roll the arc | Time | gate_next, straight_ahead | `rollLead` degrees rolled before the launch (0 to 180 deg) | A gate is threaded within a second of leaving a rail. | NEEDLE | Proposed |
+| Snipe from the rail | Space | rival_mass_ahead, verb_ready | `snipeCharge` seconds the shot is held before release (0 to 2.5 s) | A charged Snipe steals rival prisms where it lands. | BANDIT | Proposed |
+| Burst then volley | Charge | omni_near, rival_near | `volleyEnergy` energy held before taking the crystal (0 to 100 energy) | The volley fires with at least half energy. | OPAL | Proposed |
 
 ### Wrasse
 

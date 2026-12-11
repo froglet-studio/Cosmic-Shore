@@ -7,7 +7,7 @@ verbs:
     does: Spend energy to lunge forward in a burst of speed that fades out over a second. You hold up to three rushes, refilled
       over time, and using one pulls you out of Dig In.
     trigger: Tap
-    scales: More Time makes each rush cost less energy.
+    scales: More Time refills a spent rush faster and refills your energy faster while dug in.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_RUSH.md
     arch: tap
     t: [2, 20]
@@ -16,26 +16,28 @@ verbs:
     does: Toggle to plant the Grizzly in place. You cannot move but can still aim, your trail stops, and energy refills
       faster. Rushing breaks you out.
     trigger: Tap to toggle
-    scales: More Charge refills energy faster while dug in.
+    scales: More Charge makes a bomb you fire while dug in blast wider.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_DIG_IN.md
     arch: mode
     t: [5, 30]
   Mass:
     ability: Weapon Systems
-    does: 'Cycles your fire between three weapons: explosive shells, a sniper shot, and a plasma claw that sets enemy prisms
-      on fire with a burn that spreads and destroys them.'
-    trigger: Tap to cycle
-    scales: Mass does not change this ability right now.
-    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_PLASMA_CLAW.md
+    does: 'Cycles three weapons, and the triggers follow: bombs on each trigger, the plasma claw (one claw per trigger,
+      sized by pressure, slashing down and across on release) or the sniper (LT scope with pressure zoom, RT fire). Every
+      enemy prism the claw lights refills your energy.'
+    trigger: Tap to cycle (Y or LB)
+    scales: More Mass gives back more energy for every enemy prism the claw lights.
+    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md
     arch: mode
     t: [5, 30]
   Space:
-    ability: Charged Cannon
-    does: Hold to charge a shell from your energy and release to fire it. Press again to freeze it where it is, then let
-      go to set it off. Bigger charge, bigger blast, and the blast can launch you.
+    ability: Trigger Bombs
+    does: In Explosives, LT and RT each own a bomb. Pull and release to fire it, sized by how hard you squeezed; pull again
+      to freeze it; let go to set it off. Sit in your own blast and it throws you away from the bomb, so leave it behind
+      you and blow it to be thrown forward.
     trigger: Hold, release to fire
-    scales: More Space makes the cannon's explosions bigger.
-    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_CHARGED_CANNON.md
+    scales: More Space throws your bombs harder, so they get further out before you freeze them, and widens your skimmer.
+    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md
     arch: hold_release
     t: [2, 12]
 board:

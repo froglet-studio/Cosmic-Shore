@@ -24,7 +24,7 @@ namespace CosmicShore.Launcher
         }
 
         /// <summary>
-        /// Amoebius [--page play|build|options|console] [--screenshot out.png --frames N] [--offline] [--auto play|play-online|update|android|ios|claude-install|launcher-update:REV] [--updated FROM]
+        /// Amoebius [--page play|build|options|console] [--screenshot out.png --frames N] [--offline] [amoebius://play/MODE?i=N&amp;p=N] [--auto play|play-online|update|android|ios|claude-install|launcher-update:REV] [--updated FROM]
         /// The flags exist for docs and tests: a scripted run renders N frames, saves a screenshot and exits.
         /// </summary>
         [STAThread]
@@ -35,8 +35,10 @@ namespace CosmicShore.Launcher
             bool offline = false; int tour = -1;
             string? auto = null, updatedFrom = null, installTo = null, clone = null;
             int waitPid = 0;
+            string? link = null;
             for (int i = 0; i < args.Length; i++)
             {
+                if (TestSceneLink.IsLink(args[i])) { link = args[i]; auto = "link"; continue; }   // a clicked amoebius:// link
                 switch (args[i])
                 {
                     case "--screenshot" when i + 1 < args.Length: shot = args[++i]; break;
@@ -55,7 +57,7 @@ namespace CosmicShore.Launcher
             if (shot != null && frames <= 0) frames = 90;
             CrashLog.Install();
             PreloadBundledNatives();
-            new LauncherApp(new LauncherApp.Args(shot, frames, page, offline, auto, updatedFrom, tour, clone)).Run();
+            new LauncherApp(new LauncherApp.Args(shot, frames, page, offline, auto, updatedFrom, tour, clone, link)).Run();
             return 0;
         }
     }

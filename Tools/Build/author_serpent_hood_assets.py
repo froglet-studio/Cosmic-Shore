@@ -109,7 +109,7 @@ SNIPE_TARGET = 3          # Shombith, 2026-10-31: "make the score to 3 shots not
 SNIPE_POINTS = 1
 DEBUFF_CLASS = 2          # CombatHitClass.Debuff - what SniperShotAction reports its pilot strip as
 # Comeback - a FUNCTION OF THE TARGET (bonusLevels = deficit x rate). A quarter of the race behind (0.75 snipes) buys
-# 1.125 element levels; on this hull a Charge level is a faster rifle.
+# 1.125 element levels; on this hull a Time level is a faster rifle and a Charge level a harder-striking one.
 COMEBACK_RATE = 1.5
 
 # ── The arena (Cleave's x3 membrane at every rung) ───────────────────────────
@@ -219,8 +219,8 @@ g.emit_asset("Assets/_SO_Assets/Games/SerpentHoodSettings.asset", G_ASSET["Serpe
 # ── 4. Arcade card ───────────────────────────────────────────────────────────
 # MinPlayers 2 / MinDomains 2 is a RULE: the rifle never strips a team-mate, so a solo lobby has nobody to score on.
 DESCRIPTION = ("Serpents only - a sniper duel across a crystal heart. Hoods stand round the heart, every mouth "
-               "turned to it - sit in a hood's cup and fire out through its gaps. Charge reloads your rifle faster, so "
-               "the heart is where you load up, in every hood's sights. Hold LT to scope and RT to fire - a round that "
+               "turned to it - sit in a hood's cup and fire out through its gaps. Time reloads your rifle faster and "
+               "Charge makes every hit strip more, so the heart is where you load up, in every hood's sights. Hold LT to scope and RT to fire - a round that "
                "strips a rival pilot is one snipe. Break a hood's core and the whole hood falls, flushing whoever hid "
                "in it. Higher intensities pull the hoods in, deepen their cups and stand shutters across the heart. "
                "First team to the target wins.")

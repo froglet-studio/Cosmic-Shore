@@ -215,7 +215,8 @@ pattern should be a stored use of the ability for the honeyguide."
   bank is empty the base power is back. The chip beside the small board shows the current ability and one `tickGlyph` a
   banked use. After any fire a trigger waits `postFireCooldown` (0.25 s).
 - **No boost button.** A card's boost burns at once, as before. The prefab's Button2 boost and the AIPilot's boost are gone.
-- **Mass is a passive**: every `massHiveSeconds` (45 s, faster by `massHiveLevelGain` a Mass level) a hive is planted in
+- **Mass is a passive**: every `massHiveSeconds` (45 s, faster by `hiveTimeLevelGain` a **Time** level since 2026-12-11; it was
+  `massHiveLevelGain` a Mass level) a hive is planted in
   the cell at least `hiveMinDistance` (150 u) away, marked by a turning hexagonal frame (`HoneyguideCrew.MassHive.cs`).
   Flying within `hiveReach` (25 u) opens hive mode there, the omnicrystal's path. The strip counts it too.
 - **Time is the Slip**, the base the others build on.
@@ -251,13 +252,20 @@ and every gate reads its own element field on `HoneyguideConfigSO` (`element_abi
 | Element | Scales | Level 5 |
 |---|---|---|
 | Charge | `flitStrikeScale` x1 -> x2: Flit's strike radius (8 -> 16 u) | **Relentless** (new): a Flit that strikes a vessel or creature is ready again at once (`RelentlessActive`) |
-| Mass | `hiveReachScale` x1 -> x2: how near the hull must pass a hive (25 -> 50 u); the hive still comes sooner with Mass | **Hive Chain** (new): reaching a hive plants the next one at once (`HiveChainActive`) |
+| Mass | `hiveReachScale` x1 -> x2: how near the hull must pass a hive (25 -> 50 u); `combSizeScale` x1 -> x1.5 (2026-12-11): the comb's prisms and their spacing, so a heavier hull lays a bigger hive | **Hive Chain** (new): reaching a hive plants the next one at once (`HiveChainActive`) |
 | Space | `peckBurstScale` x1 -> x2: shots in a Peck (3 -> 6) | Piercing Pecks (unchanged, the gun's own upgrade) |
-| Time | `slipSpeedScale` x1 -> x1.5: the Slip's top speed | **Slipstream** (new): a slip carries `slipstreamExitScale` (2) times `zipExitBoost` out (`ZipExitBoostFor`) |
+| Time | `slipSpeedScale` x1 -> x1.5: the Slip's top speed; `hiveTimeLevelGain` (0.1 a level, 2026-12-11): the next Mass hive comes sooner | **Slipstream** (new): a slip carries `slipstreamExitScale` (2) times `zipExitBoost` out (`ZipExitBoostFor`) |
 
 The Sparrow parts the hull was cloned with still carry their own gates (`FireGunActionExecutor`, the block-shoot
 executor, `VesselElementalImmunity` while translation is restricted); the Honeyguide never fires those, so they are
 inert here. Tests: `HoneyguideFundamentalsTests`.
+
+**Tempo out of Mass (2026-12-11, canon `finding:tempo-leaks`, Garrett's overnight build).** "Hives appear sooner" is a
+rate, Time's verb, so the hive timer's level gain moved to Time with its number (`hiveTimeLevelGain`, `[FormerlySerializedAs]`
+on `massHiveLevelGain`; `HoneyguideCrew.MassHive.cs` reads `Element.Time`). Mass got a substance reading in its place:
+`combSizeScale` multiplies the comb's prism size and `hiveCellSpacing` together when the comb is laid (x1.5 at Mass 10), so
+the board still maps cell for cell. Only the hull's machine lays the comb; the Ratel's seat, the board and the rewards are
+untouched.
 
 **Its own HUD (2026-11-13).** The Honeyguide no longer draws the Sparrow's HUD: `HoneyguideHUDVariant` (forked by
 `Tools/Build/author_honeyguide_hud.py`, `--check`) carries `HoneyguideHUDView`, so the round-1 cards show at last, each

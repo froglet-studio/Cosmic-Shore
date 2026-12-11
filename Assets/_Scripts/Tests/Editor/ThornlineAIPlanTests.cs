@@ -58,7 +58,7 @@ namespace CosmicShore.Tests
             /// <summary>Where a pilot sits after docking on thorn k: on its face toward where it came from.</summary>
             public Vector3 DockedOn(int k)
             {
-                Vector3 from = k == 0 ? ThornlineCourse.StartPoses(1)[0].position : Thorns[k - 1];
+                Vector3 from = k == 0 ? ThornlineCourse.StartPoses(1, Thorns[1] - Thorns[0])[0].position : Thorns[k - 1];
                 return Thorns[k] - (Thorns[k] - from).normalized * (0.5f * Sizes[k] + ThornlineCourse.HullRadius);
             }
         }

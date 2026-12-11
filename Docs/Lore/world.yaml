@@ -1,0 +1,329 @@
+# The world of Cosmic Shore: the ideas every story, pilot, faction and place stands on.
+#
+# Canon lives in Docs/Lore (Garrett, 2026-12-09: "YAML in Docs/Lore beside the loop model, seeded from Docs/Pilots").
+# Each entry says only what a source already says; `sources` names where. `layer`: canon (in the game or decided),
+# planned (agreed, not written into the game yet), proposed (speculation: drawn dashed on the atlas, never quoted as
+# canon). `refs` are other lore ids; `feeds` are lore ids it sends pilots or players into (a cyan arrow on the atlas);
+# `shown_in` are atlas ids or repo paths where a player meets it.
+# `cites` are sources outside the repo, as atlas ids with their date (figma:<board>#<node>, notion:<page>, rule:<ledger
+# id>, L:<loop>); `inferred` says, in words, what lore read into its sources that no source says outright; `questions`
+# are questions asked of this idea ({q, answer, by, status: answered|open}); `kind: person` is a named character.
+# Check: `python3 Tools/Build/lore.py check`. Read: README.md here. Text is printable ASCII.
+entries:
+  - id: hypersea
+    name: The HyperSea
+    kind: concept
+    layer: canon
+    summary: >-
+      The space Cosmic Shore is set in. Its life is celestial, not of Earth: every lifeform is grown round an Etherion,
+      has no sense of up, and lives or dies by the food web.
+    sources: [Docs/claude/ECOSYSTEM_DESIGN_PRINCIPLES.md, .claude/skills/fauna-creation/SKILL.md]
+    refs: [cell, etherion, lifeform]
+  - id: cell
+    name: Cells
+    kind: concept
+    layer: canon
+    summary: >-
+      The living volumes of the HyperSea where play happens: each holds its flora, fauna, crystals and prisms, and its
+      phase moves with how full it is. Pilots' homes sit inside cells, some the size of a valley.
+    sources: [Docs/ECOSYSTEM.md, Docs/Pilots/art/scenes/people.json]
+    refs: [hypersea, lifeform, prism]
+    shown_in: [f:Assets/_Scripts/Controller/Environment/Cell.cs]
+  - id: etherion
+    name: Etherions
+    kind: concept
+    layer: canon
+    summary: >-
+      The player's word for a crystal: Charge, Mass, Space, Time and Omni. A lifeform's heart is its element's
+      Etherion, one size for every species and worth one petal. The Codex files them in its Elements chapter.
+    sources: [Docs/CODEX.md, Docs/claude/ECOSYSTEM_DESIGN_PRINCIPLES.md]
+    refs: [elements, lifeform, petals]
+    shown_in: [f:Assets/Resources/Codex.asset]
+  - id: elements
+    name: The elements
+    kind: concept
+    layer: canon
+    summary: >-
+      Time, Charge, Mass and Space, with Omni as the crystal of all four. Elements decide how strongly a vessel does
+      what its kit does; every vessel is pushed through one loop per element.
+    sources: [Docs/ElementalLoop/PLAYBOOK.md, Docs/Pilots/CALLSIGNS.md]
+    refs: [etherion]
+    shown_in: [E:Time, E:Charge, E:Mass, E:Space, E:Omni]
+  - id: domains
+    name: The three domains
+    kind: concept
+    layer: canon
+    summary: >-
+      Ruby, Gold and Jade. Every faction type belongs to one: Ruby is freedom (hunters, pirates, explorers, activists,
+      thieves), Gold is commerce (merchants, bounty hunters, gatherers, contractors, sport) and Jade is order (the
+      rest). A pilot's gear is trimmed in their faction's domain colour.
+    sources: [Assets/_Scripts/Data/Inventory/FactionCatalog.cs, Tools/Build/pilot_art/brief.py,
+              Docs/claude/DESIGN_PHILOSOPHY_EMERGENCE.md]
+    refs: [factions, triple-hybrid, cell]
+    shown_in: [f:Assets/_Scripts/Data/Inventory/FactionCatalog.cs]
+    questions:
+      - q: Are domains like biomes?
+        answer: >-
+          No. A domain is an allegiance, not a kind of place: Ruby, Gold and Jade are who you stand with. Territory is
+          held cell by cell, because the Cell is the unit of territory; a cell is held by a domain, and when one
+          domain's chain of cells grows too long the Cataclysm can take the whole chain.
+        by: rule:P-ecology-27
+        status: answered
+        asked: figma:D0I4I9BYyhU8bwVsZn8SYR (2025-07-09)
+  - id: factions
+    name: Factions
+    kind: concept
+    layer: canon
+    summary: >-
+      Sixteen faction types, each with its founding factions. A pilot belongs to one faction, and the faction's work is
+      what it will ask of your crew (factions.yaml). The types are not alone: they trade with and prey on each other
+      (each type's `trades_with` and `preys_on`, from the 2025 board). Pirates take Merchant cargo and Thieves rob the
+      Aristocrats, while Bounty hunters buy leads from Merchants and collect on both; Hunters sell artifacts to Priests
+      and sightings to Researchers and Gatherers; Researchers sell breakthroughs to Gatherers; Contractors build for
+      everyone. So a faction is a place in an economy, and the job one crew takes is often the trouble another crew
+      is sent to stop.
+    sources: [Assets/_Scripts/Data/Inventory/FactionCatalog.cs, Docs/Pilots/art/scenes/people.json,
+              Docs/Canon/faction-work.yaml]
+    cites: ['figma:D0I4I9BYyhU8bwVsZn8SYR']
+    refs: [domains, crew]
+  - id: triple-hybrid
+    name: Triple-hybrid people
+    kind: concept
+    layer: canon
+    summary: >-
+      The people of Cosmic Shore are each three heritages: two animals and a human. The first animal owns the face, the
+      second the crown and the nape, and the human the bearing, the clothes and the gaze. "Only we have triple hybrid
+      people."
+    sources: [Docs/Pilots/PORTRAITS.md]
+    refs: [crew, domains]
+  - id: callsign
+    name: Callsigns and sight
+    kind: concept
+    layer: canon
+    summary: >-
+      A pilot is a pair of eyes. Each carries one of eighteen callsigns, and holding the left bumper lights the one kind
+      of thing that callsign sees while everything else is quieted. Seeing one thing costs you everything else.
+    sources: [Docs/Pilots/CALLSIGNS.md]
+    refs: [crew]
+    shown_in: [bucket:fleet/pilots]
+  - id: crew
+    name: Crews
+    kind: concept
+    layer: canon
+    summary: >-
+      A crew is one pilot for each of the eighteen callsigns. Every player is meant to own a unique crew, and no pilot
+      is in two crews; a squad takes three of its pilots into a match. The crew lives aboard your Ark, a bunk for each
+      pilot. Seat a pilot and their faction's jobs come with them; promote one to captain of your Ark and the captain
+      joins a faction, which is how your Ark comes to stand with one.
+    sources: [Tools/Build/pilot_art/roster.py, Docs/Pilots/CALLSIGNS.md, Docs/LoopAtlas/model/loops/06-arcs.yaml]
+    cites: ['figma:D0I4I9BYyhU8bwVsZn8SYR#49:1318', 'L:arc.crew']
+    refs: [callsign, triple-hybrid, tumult, ark, factions]
+    questions:
+      - q: What does promoting a pilot to captain do?
+        answer: >-
+          The captain joins a faction (arc.crew's last phase, "Promote a captain: join a faction"). The 2025 board said
+          the same: promoting a pilot to Ark captain changes your faction.
+        by: L:arc.crew
+        status: answered
+        asked: figma:D0I4I9BYyhU8bwVsZn8SYR (2025-07-09)
+      - q: Can a discontinued pilot come back?
+        status: open
+        asked: figma:D0I4I9BYyhU8bwVsZn8SYR#61:1087 (2025, "Discontinue Pilot")
+        note: >-
+          The 2025 board lets a player discontinue a pilot and never says whether they can return. Nothing since
+          answers it; the owner of arc.crew decides.
+  - id: artifact
+    name: Artifacts and the payload
+    kind: concept
+    layer: canon
+    summary: >-
+      An artifact is a payload transformation with four element tracks, worked by spending elemental crystals; it works
+      on any vessel. The payload is what a squad fights over.
+    sources: [Docs/Pilots/ARTIFACTS.md, Docs/Pilots/pilots_and_artifacts.json]
+    refs: [ark, elements]
+    shown_in: [bucket:fleet/artifacts]
+  - id: ark
+    name: The Ark
+    kind: concept
+    layer: canon
+    summary: >-
+      Your home in the HyperSea, and who you are there. Every account has one Ark, named once and for good; the sea
+      knows you by it, and the story and the mission records speak of your Ark, not of any one pilot. It flies your
+      banner and wears your skins, outside and in, the one cosmetic everyone sees in play. Your crew sleeps in its
+      bunks (three to start, more bought with omni crystals, and a bunk opens for a friend's emissary pilot). At its
+      core sits an omni crystal behind health prisms: while the prisms hold, the Ark gives its squad energy and
+      shielding, and once they fall the core can be taken. The Ark hoards your artifacts and carries the payload,
+      a parcel of its own hull; it deploys one squad at a time, and friends join your Ark to fly in it. That is why
+      vessels have no health: what you can lose is the Ark, and take down an Ark and you take everything aboard. Not
+      every Ark has a home: see the wild Ark.
+    sources: [Docs/Pilots/ARTIFACTS.md, Docs/Pilots/CALLSIGNS.md, Docs/LoopAtlas/flows/how-players-get-do-learn.yaml,
+              Docs/LoopAtlas/flows/tutorial-mind-map.yaml, Docs/Canon/laws.yaml]
+    cites:
+      - {id: notion:21e40e33b3f5802c9241f20d2c5bd444, at: '2026-10-07', says: 'Ark Design Document: one Ark per account, permanently named, the player''s identity; three bunks; omni crystal behind health prisms.'}
+      - {id: 'figma:D0I4I9BYyhU8bwVsZn8SYR#515:3480', at: '2025-08', says: 'Name your Ark; banner, external and internal skins; buy bunk space with omni crystals.'}
+      - {id: 'figma:64SnbAwYENeVP9SiU92hJ1#323:506', at: '2025-07', says: 'Cornelius: your Ark gives your squad energy and shielding, but is vulnerable itself; omni crystal at its core (325:528).'}
+      - {id: 'law:one-ark', at: '2026-12-11', says: 'Your Ark is you; another''s Ark is the level.'}
+    refs: [artifact, crew, wild-ark, etherion, prism]
+    shown_in: [f:Docs/Pilots/ARTIFACTS.md]
+  - id: wild-ark
+    name: The wild Ark
+    kind: thing
+    layer: canon
+    summary: >-
+      A feral Ark: an Ark with no account aboard, flying for its domain alone. It is a level in itself, a kaiju
+      guarded by three escorts launched from its hangar, its hull set with shielded, super-shielded and danger prisms.
+      Its payload arms only vessels of its own domain (an Ark never arms the ones who would kill it), and its
+      omni-crystal reactor regrows the hull one prism a beat, but only inside a cell nucleus its domain controls; a
+      fallen wild Ark never regrows. Your own Ark is its kin, the same kind of ship tamed into a home, which is why
+      the two share a core, a hold and a payload.
+    sources: [Docs/VesselModels/ArkReverse.md, Docs/claude/principles.json, Docs/Canon/laws.yaml]
+    cites:
+      - {id: 'rule:P-vessel-23', at: '2026-11-16', says: 'The Ark is its own level: a kaiju guarded by three escorts, regrowing only inside a nucleus its domain controls.'}
+      - {id: 'finding:two-arks', at: '2026-12-11', says: 'Suggested: a wild Ark the player''s Ark is kin to.'}
+    inferred: >-
+      The ledger calls this ship "the Ark". The name "wild Ark" and its kinship with the player's Ark are lore's
+      reading (finding:two-arks), chosen so both sources stay true; nothing in game code is renamed.
+    refs: [ark, cell, prism]
+  - id: prism
+    name: Prisms
+    kind: concept
+    layer: canon
+    summary: >-
+      The mass vessels lay down and fight over. A prism can be shielded, super-shielded (what a payload is for) or
+      dangerous (it burns the petals of whoever touches it).
+    sources: [Docs/Pilots/CALLSIGNS.md]
+    refs: [petals, artifact]
+  - id: petals
+    name: Petals
+    kind: concept
+    layer: canon
+    summary: >-
+      A vessel's life. Player against player is petals only, and an Etherion heart is worth one petal.
+    sources: [Docs/claude/IMPACT_EFFECTS_AND_AUDIO.md, Docs/claude/ECOSYSTEM_DESIGN_PRINCIPLES.md]
+    refs: [prism, etherion]
+  - id: lifeform
+    name: Lifeforms
+    kind: concept
+    layer: canon
+    summary: >-
+      The flora and fauna of the HyperSea. A creature's Etherion leads and its body trails behind as a wireframe of
+      braid spindles with health prisms around it; plants grow the way they wither, run backwards.
+    sources: [.claude/skills/fauna-creation/SKILL.md, Docs/ECOSYSTEM.md]
+    refs: [etherion, hypersea, cell]
+  - id: soliton
+    name: Solitons
+    kind: concept
+    layer: canon
+    summary: >-
+      Channels through the HyperSea, otherwise seen only by their lensing; the Meerkat's tunnels are the first. The
+      FLUME callsign sees where each leads and how long it is.
+    sources: [Docs/Pilots/CALLSIGNS.md, Docs/Studios/MEERKAT.md]
+    refs: [callsign]
+  - id: tumult
+    name: Tumult
+    kind: concept
+    layer: canon
+    summary: >-
+      The web tabletop game, set in the same world. It signs in with Cosmic Shore accounts: a player who signs in to
+      Tumult with their Cosmic Shore account finds the pilots they make there in their crew; Tumult owns those pilots,
+      and the crew keeps a copy. Both games draw a pilot with the same painting.
+    sources: [Docs/Pilots/TUMULT_PILOTS.md, Docs/LoopAtlas/views-in/tumult/tumult.json]
+    refs: [crew]
+    feeds: [crew]
+    shown_in: [tumult:link]
+  # ---- the story's spine (finding:story-missing, 2026-12-11): the station, its commander, the Cataclysm and the first
+  # chapter of the saga, from the 2025 board, the 2025 tutorial and Notion's Main Story Track (2026-07-03). Written in
+  # 2025-2026 and not yet in the game (the first hour runs through Activation's Mentor today), so `planned`.
+  - id: cosmic-shore
+    name: The Cosmic Shore
+    kind: place
+    layer: planned
+    summary: >-
+      The first and largest space station in the HyperSea, and the place the game is named for. Its commander is
+      Cornelius Stone. The story opens "three years ago at the Cosmic Shore", when Cornelius summons a new pilot to
+      save the station from annihilation; then the Cataclysm depowers it and its people become refugees, relocated
+      before the hunt for the Manta King begins.
+    sources: [Docs/LoopAtlas/flows/tutorial-mind-map.yaml, Docs/LoopAtlas/flows/how-players-get-do-learn.yaml,
+              Docs/Canon/laws.yaml]
+    cites:
+      - {id: 'figma:64SnbAwYENeVP9SiU92hJ1#339:511', at: '2025-07', says: 'Cornelius: Welcome, pilot, to the Cosmic Shore: the first and largest space station in the Hypersea.'}
+      - {id: 'figma:64SnbAwYENeVP9SiU92hJ1#317:454', at: '2025-07', says: '3 years ago at the Cosmic Shore.'}
+      - {id: 'figma:D0I4I9BYyhU8bwVsZn8SYR#613:2838', at: '2025-08-26', says: 'Cataclysm depowers Cosmic Shore; Refugees relocated (613:3056).'}
+      - {id: notion:2b740e33b3f5804582c6ce9bc1710002, at: '2026-07-03', says: 'Main Story Track, Year 1 Chapter 1, Act 1: Introduction to Cosmic Shore; Cataclysm depowers Cosmic Shore.'}
+    refs: [hypersea, cornelius-stone, cataclysm, saga-year-one]
+  - id: cornelius-stone
+    name: Cornelius Stone
+    kind: person
+    layer: planned
+    summary: >-
+      Commander of the Cosmic Shore. He summons the player to the station to save it, and teaches the first flight
+      himself. He lends the new pilot his personal Serpent while a Sparrow is outfitted, sends them to clear the fauna
+      from their Ark, shows them how breaking a lifeform's health prisms frees its elemental crystal heart, and warns
+      them to keep their Ark's omni core behind its prisms. "The Hypersea is a dangerous place and your Ark provides energy and shielding to your squad ... but it is
+      vulnerable to attack itself." After the Manta King dies, Cornelius becomes a Kaiju hunter.
+    sources: [Docs/LoopAtlas/flows/tutorial-mind-map.yaml, Docs/LoopAtlas/flows/how-players-get-do-learn.yaml,
+              Docs/LoopAtlas/flows/concepts.yaml]
+    cites:
+      - {id: 'figma:64SnbAwYENeVP9SiU92hJ1#524:652', at: '2025-07', says: 'I am the station commander, Cornelius Stone. I summoned you here because I need your help saving Cosmic Shore.'}
+      - {id: 'figma:64SnbAwYENeVP9SiU92hJ1#524:653', at: '2025-07', says: 'Take out my personal Serpent class ship while we finish outfitting a Sparrow.'}
+      - {id: 'figma:D0I4I9BYyhU8bwVsZn8SYR#622:2885', at: '2025-08-26', says: 'Cornelius becomes a Kaiju hunter.'}
+      - {id: notion:2b740e33b3f5804582c6ce9bc1710002, at: '2026-07-03', says: 'Act 3: Manta King Kaiju death leads to: Cornelius becomes a Kaiju hunter.'}
+    inferred: >-
+      In the game today the first hour is taught by Activation's Mentor, and Cornelius is in no script; whether the
+      Mentor is Cornelius is not decided.
+    refs: [cosmic-shore, ark, etherion, manta-king]
+  - id: cataclysm
+    name: The Cataclysm
+    kind: event
+    layer: planned
+    summary: >-
+      The disaster that opens the story: the Cataclysm depowers the Cosmic Shore and sends its people out as refugees.
+      In the world's rules a cataclysm is what happens when one domain's chain of cells grows too long: it destroys the
+      whole chain. So factions live with it: Pirates can provoke one by mistake, Priests may choose to provoke one,
+      Preservationists break chains to prevent it (and are demoted if one strikes their territory), and Activists
+      lower the threat by liberating cells.
+    sources: [Docs/Canon/faction-work.yaml, Docs/LoopAtlas/flows/how-players-get-do-learn.yaml, Docs/Canon/laws.yaml]
+    cites:
+      - {id: 'figma:D0I4I9BYyhU8bwVsZn8SYR#164:2667', at: '2025-08', says: 'If the chain length of one domain of cells exceeds X, a cataclysm occurs and destroys the whole chain.'}
+      - {id: 'figma:D0I4I9BYyhU8bwVsZn8SYR#613:2838', at: '2025-08-26', says: 'Cataclysm depowers Cosmic Shore.'}
+      - {id: notion:2b740e33b3f5804582c6ce9bc1710002, at: '2026-07-03', says: 'Year 1 Chapter 1, Act 1: The Cataclysm.'}
+    inferred: >-
+      That the story's Cataclysm is one of the world's chain cataclysms is lore's reading; the sources name both but
+      never join them. The game has no cataclysm rule yet.
+    refs: [cosmic-shore, domains, cell, factions, saga-year-one]
+  - id: manta-king
+    name: The Manta King
+    kind: thing
+    layer: planned
+    summary: >-
+      A King Kaiju of the HyperSea, discovered after the Cataclysm. Its hunt is the first great hunt of the story: the
+      Manta King dies, and a baby manta kaiju is born. From its study comes a new vessel class, the Manta, and a
+      Researcher pilot with a shielding ability joins your crew. A King Kaiju's death is the kind of key event the
+      factions fight over: Hunters poach it and Researchers publish the pictures.
+    sources: [Docs/LoopAtlas/flows/how-players-get-do-learn.yaml, Docs/Canon/faction-work.yaml,
+              Docs/LoopAtlas/flows/concepts.yaml]
+    cites:
+      - {id: 'figma:D0I4I9BYyhU8bwVsZn8SYR#613:2877', at: '2025-08-26', says: 'King Manta Kaiju discovery; Manta King Kaiju death and birth of baby manta kaiju (613:2845); New Manta Class Developed (613:2852).'}
+      - {id: notion:2b740e33b3f5804582c6ce9bc1710002, at: '2026-07-03', says: 'Acts 2-4: King Manta Kaiju discovery; its death and the birth of a baby manta kaiju; a new Manta class; a Researcher pilot joins with a shielding ability.'}
+    inferred: >-
+      The Manta class of the story is a vessel the fleet does not have today; the name is the story's, not a decision
+      to build one.
+    refs: [lifeform, cornelius-stone, saga-year-one, crew]
+  - id: saga-year-one
+    name: 'The saga, Year 1, Chapter 1'
+    kind: era
+    layer: planned
+    summary: >-
+      The first chapter of the main story, in five acts, each act a kind of mission. 1, The Cataclysm: an introduction
+      to the Cosmic Shore (protect), then the Cataclysm depowers it. 2, Discovery and survival: refugees relocated
+      (merchant work), the Manta King discovered (protect). 3, The hunt: the Manta King dies and a baby manta kaiju is
+      born; Cornelius becomes a Kaiju hunter and the research path opens. 4, Development and new allies: a new Manta
+      class (research) and a Researcher pilot who shields. 5, The pirate arc: catch a pirate captain with a Bounty
+      hunter's tracker, who splits the reward, and the bounty hunt goes on. It is the first chapter of a saga meant to
+      run for years; the later years are not written yet.
+    sources: [Docs/LoopAtlas/flows/how-players-get-do-learn.yaml, Docs/Canon/laws.yaml]
+    cites:
+      - {id: notion:2b740e33b3f5804582c6ce9bc1710002, at: '2026-07-03', says: 'Main Story Track: Year 1, Chapter 1, Acts 1-5.'}
+      - {id: 'figma:D0I4I9BYyhU8bwVsZn8SYR#625:2976', at: '2025-08-26', says: 'Catch Pirate captain with tracker from bounty hunter who splits reward.'}
+      - {id: 'L:arc.saga', at: '2026-12', says: 'The saga loop the chapter would fill.'}
+    refs: [cosmic-shore, cataclysm, manta-king, cornelius-stone, faction-type-pirate, faction-type-bountyhunter]

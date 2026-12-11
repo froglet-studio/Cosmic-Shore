@@ -236,7 +236,7 @@ namespace CosmicShore.Gameplay
 
             if (!instant && engageDuration > 0f)
                 PrismShieldMorph.StampBloom(_prism, _meshRenderer, this, engageDuration,
-                    $"superShieldEngage:{name}");
+                    "superShieldEngage");
             else
                 PrismShieldMorph.Clear(_prism, _meshRenderer);
         }

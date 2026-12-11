@@ -33,6 +33,14 @@ and pass `--git-dir` to that clone. Everything it writes is ignored by git: `his
 line counts, so a rebuild takes about a minute) and `history-out/` (`history.json`, `lenses.json`, `facts.json`).
 The nightly `history-atlas.yml` workflow builds it and keeps the output as a workflow artifact.
 
+**The committed snapshot.** So the People and Time views, and every "Worked on" and "Who worked on it" list, build on
+a shallow clone, in CI and on the froglet.games port, `python3 Tools/Build/froglet_atlas fetch-history` (on a full
+clone; fetches the PRs, then builds in memory) writes a compact summary of the same build to
+`Docs/LoopAtlas/views-in/history/` (under 2 MB, committed; the daily steward refreshes it). It keeps every person,
+pull request, swim lane, loop, area and month / week / day, the folder lenses, per-file effort split by person, and
+the commit cards of the last 14 days. The atlas reads, in order: `history-out/`, a live build when the clone is full
+and holds the PR cache, the snapshot, a live build without PRs (`views/_history.py`).
+
 ## Who: one person and one mode per commit
 
 Most commits are written by Claude, so a commit's git author rarely names the person who drove it. Each commit is
@@ -71,6 +79,11 @@ A commit's hours are spread over the files it touched by weight `1 + log2(1 + li
 0.2 and a binary 1. So a folder's hours are its share of the sittings spent on it, and folder totals add up. A
 review's or merge's hours are spread over the files of its PR by the same weights. A commit touching more than 400
 files is flagged a sweep (a re-bake, a rename, an import); its hours are still spread.
+
+**Two numbers for a lane, loop or area.** Its own share (`h`) is the lower bound: a commit that touched the
+Squirrel's files and shared flight or HUD code gives the Squirrel only the Squirrel files' slice. `touched` counts
+every commit that touched it whole, the upper bound (shared work is then counted in every lane it touched, so
+`touched` values do not add up). The Time view shows both, e.g. "Squirrel · 51-185 h"; the real effort lies between.
 
 The knobs are constants at the top of `history_atlas.py` and are written into `history.json` (`method`), so every
 build says which numbers made it.

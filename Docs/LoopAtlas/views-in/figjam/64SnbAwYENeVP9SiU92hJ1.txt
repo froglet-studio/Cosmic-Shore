@@ -1,0 +1,531 @@
+<canvas id="0:1" name="Page 1" x="0" y="0" width="0" height="0">
+  <section id="220:378" name="Shombith&#39;s Shenanigans" x="-3808" y="-3168" width="6720" height="6686">
+    <section id="1:465" name="FTUE" x="1120" y="2624" width="2816" height="1472">
+      <shape-with-text id="1:424" x="336" y="400" width="208" height="208" name="ELLIPSE">Player gets introduced to our comic style story narration through a dialog</shape-with-text>
+      <shape-with-text id="1:425" x="48" y="416.36376953125" width="176" height="176" name="ELLIPSE">Player opens Cosmic Shore for the first time</shape-with-text>
+      <connector id="1:426" x="228" y="504" connectorStart="1:425" connectorStartCap="NONE" connectorEnd="1:424" connectorEndCap="ARROW_LINES"></connector>
+      <shape-with-text id="1:670" x="672" y="384" width="240" height="240" name="ELLIPSE">Dialog (and optionally CTA) guides player to  Free style match by clicking in the center of the main menu</shape-with-text>
+      <shape-with-text id="1:711" x="344" y="736" width="192" height="128" name="SQUARE">Captain can introduce player to our world / game lore.</shape-with-text>
+      <shape-with-text id="2:75" x="1056" y="400" width="208" height="208" name="ELLIPSE">Player spawns as sparrow, then enters a dialog for next step</shape-with-text>
+      <connector id="2:76" x="916" y="504" connectorStart="1:670" connectorStartCap="NONE" connectorEnd="2:75" connectorEndCap="ARROW_LINES"></connector>
+      <shape-with-text id="2:157" x="1424" y="344" width="320" height="320" name="ELLIPSE">We introduce our player to the flight, ability, and crystal activation effects of Sparrow, and thus how those mechanics are activated for most ships.</shape-with-text>
+      <connector id="2:158" x="1268" y="504" connectorStart="2:75" connectorStartCap="NONE" connectorEnd="2:157" connectorEndCap="ARROW_LINES"></connector>
+      <shape-with-text id="2:323" x="1904" y="393" width="224" height="222" name="ELLIPSE">Dialogue invites player to enjoy immersive environment, and they can leave for menu when ready</shape-with-text>
+      <shape-with-text id="2:395" x="688" y="64" width="208" height="208" name="SQUARE">This is where things get immersive. We animate out our main menu and zoom in our camera and drop them in the environment in the background.</shape-with-text>
+      <connector id="2:396" x="792" y="276" connectorStart="1:670" connectorStartCap="NONE" connectorEnd="2:395" connectorEndCap="ARROW_LINES"></connector>
+      <connector id="2:446" x="900" y="168" connectorStart="2:395" connectorStartCap="NONE" connectorEnd="2:75" connectorEndCap="ARROW_LINES"></connector>
+      <shape-with-text id="2:465" x="2232" y="353" width="304" height="301.28570556640625" name="DIAMOND">They click “quit game” or whatever equivalent we are using to re-enter menu</shape-with-text>
+      <shape-with-text id="2:505" x="2253" y="998" width="262.16217041015625" height="242.5" name="ELLIPSE">Player sees a menu with Hangar and Home Screen populated, and a dialog pops up saying they received (x) exp (and anything else we want)</shape-with-text>
+      <shape-with-text id="2:946" x="336" y="48" width="208" height="208" name="SQUARE">An alternate style to this is we enter the player directly into the environment scene. Or, the Main Menu.</shape-with-text>
+      <connector id="2:947" x="440" y="260" connectorStart="1:424" connectorStartCap="NONE" connectorEnd="2:946" connectorEndCap="ARROW_LINES"></connector>
+      <shape-with-text id="4:982" x="1472" y="32" width="224" height="222" name="SQUARE">If the player stays idle for some time, we can vibrate the controls and show movement tips to the player by highlighting UI elements.</shape-with-text>
+      <connector id="4:1039" x="1584" y="260" connectorStart="4:982" connectorStartCap="NONE" connectorEnd="2:157" connectorEndCap="ARROW_LINES"></connector>
+      <connector id="116:332" x="548" y="504" connectorStart="1:424" connectorStartCap="NONE" connectorEnd="1:670" connectorEndCap="ARROW_LINES"></connector>
+      <connector id="116:408" x="440" y="614.5" connectorStart="1:711" connectorStartCap="NONE" connectorEnd="1:424" connectorEndCap="ARROW_LINES"></connector>
+      <connector id="116:489" x="1750" y="504" connectorStart="2:157" connectorStartCap="NONE" connectorEnd="2:323" connectorEndCap="ARROW_LINES"></connector>
+      <connector id="116:538" x="2134" y="503.6428527832031" connectorStart="2:323" connectorStartCap="NONE" connectorEnd="2:465" connectorEndCap="ARROW_LINES"></connector>
+      <connector id="116:559" x="2521.662109375" y="503.6428527832031" connectorStart="2:465" connectorStartCap="NONE" connectorEnd="2:505" connectorEndCap="ARROW_LINES"></connector>
+      <shape-with-text id="116:690" x="1896" y="998" width="240" height="242.5" name="ELLIPSE">This dialog gives CTA to Sparrow training minigame, which brings them to the Hangar, where we WON’T show all it’s mechanics atm</shape-with-text>
+      <connector id="116:1511" x="2142.5" y="1119.25" connectorStart="2:505" connectorStartCap="NONE" connectorEnd="116:690" connectorEndCap="ARROW_LINES"></connector>
+      <shape-with-text id="116:1540" x="1464" y="998" width="240" height="242.5" name="DIAMOND">Player clicks to Hangar and begins next instruction set</shape-with-text>
+      <connector id="116:1541" x="1710.5" y="1119.25" connectorStart="116:690" connectorStartCap="NONE" connectorEnd="116:1540" connectorEndCap="ARROW_LINES"></connector>
+    </section>
+    <shape-with-text id="116:744" x="2224" y="4432" width="192" height="194" name="DIAMOND">Player clicks XP Track</shape-with-text>
+    <shape-with-text id="116:617" x="2592" y="4464" width="192" height="194" name="ELLIPSE">CTA on first reward, the Hangar</shape-with-text>
+    <shape-with-text id="116:195" x="1792" y="4144" width="208" height="208" name="ELLIPSE">We can have our main character (captain) to welcome the user.</shape-with-text>
+    <text id="5:1146" name="3 - Play Duel for the Cell (ON HOLD)" x="1120" y="575" width="3579.52001953125" height="300" />
+    <shape-with-text id="5:1147" x="2451" y="993" width="210.119873046875" height="201.0000762939453" name="ELLIPSE">Upon completing track, player unlocks Port</shape-with-text>
+    <shape-with-text id="5:1148" x="1644" y="911" width="361.23712158203125" height="365" name="ELLIPSE">Call to Action highlight ushers player to Squad configuration on bottom of screen  (I think to access squads you just click anywhere on the menu? Or do you click on an individual squadmate/yourself to open just that configuration menu?)</shape-with-text>
+    <shape-with-text id="5:1149" x="2076" y="954" width="272" height="277.2734375" name="DIAMOND">We can implement Yash’s Multiplayer setup.</shape-with-text>
+    <connector id="5:1150" x="2009.2371826171875" y="1092.63671875" connectorStart="5:1148" connectorStartCap="NONE" connectorEnd="5:1149" connectorEndCap="ARROW_LINES"></connector>
+    <connector id="5:1151" x="2352" y="1093.500244140625" connectorStart="5:1149" connectorStartCap="NONE" connectorEnd="5:1147" connectorEndCap="ARROW_LINES"></connector>
+    <shape-with-text id="5:1153" x="1140" y="911" width="361.23712158203125" height="365" name="ELLIPSE">Player Clicks on Duel Cell</shape-with-text>
+    <connector id="5:1154" x="1505.237060546875" y="1093.5" connectorStart="5:1148" connectorStartCap="NONE" connectorEnd="5:1153" connectorEndCap="ARROW_LINES"></connector>
+    <text id="5:1082" name="2 - Complete Sparrow Training games" x="1120" y="1474" width="3579.52001953125" height="300" />
+    <shape-with-text id="5:1083" x="2037" y="1812" width="237" height="226.71353149414062" name="ELLIPSE">CTA on first training minigame for Sparrow</shape-with-text>
+    <shape-with-text id="5:1084" x="2369" y="1820" width="210.119873046875" height="210.119873046875" name="DIAMOND">Player clicks on the first minigame</shape-with-text>
+    <connector id="5:1085" x="2278" y="1925.0599365234375" connectorStart="5:1083" connectorStartCap="NONE" connectorEnd="5:1084" connectorEndCap="ARROW_LINES"></connector>
+    <shape-with-text id="5:1086" x="2674" y="1807" width="237" height="237" name="ELLIPSE">Minigame loads and plays normally, intensity 1, 1 player</shape-with-text>
+    <connector id="5:1087" x="2583.119873046875" y="1925.5" connectorStart="5:1084" connectorStartCap="NONE" connectorEnd="5:1086" connectorEndCap="ARROW_LINES"></connector>
+    <shape-with-text id="5:1088" x="2994" y="1807" width="237" height="237" name="DIAMOND">Player completes the minigame</shape-with-text>
+    <connector id="5:1089" x="2915" y="1925.5" connectorStart="5:1086" connectorStartCap="NONE" connectorEnd="5:1088" connectorEndCap="ARROW_LINES"></connector>
+    <shape-with-text id="5:1091" x="1120" y="1841.7275390625" width="176" height="176" name="ELLIPSE">CTA on Sparrow from Hangar</shape-with-text>
+    <shape-with-text id="5:1092" x="1408" y="1841.7275390625" width="176" height="176" name="DIAMOND">Player clicks Sparrow</shape-with-text>
+    <connector id="5:1093" x="1300" y="1929.7275390625" connectorStart="5:1091" connectorStartCap="NONE" connectorEnd="5:1092" connectorEndCap="ARROW_LINES"></connector>
+    <connector id="5:1094" x="1588" y="1925.3568115234375" connectorStart="5:1092" connectorStartCap="NONE" connectorEnd="5:1083" connectorEndCap="ARROW_LINES"></connector>
+    <shape-with-text id="5:1095" x="3318" y="1797" width="247.753173828125" height="256" name="DIAMOND">Player clicks Main Menu from minigame completion screen</shape-with-text>
+    <shape-with-text id="5:1096" x="3654" y="1797" width="247.753173828125" height="256" name="ELLIPSE">Dialogue that guides player towards XP track with CTA</shape-with-text>
+    <shape-with-text id="5:1097" x="3990" y="1797" width="247.753173828125" height="256" name="DIAMOND">Player clicks on XP Track</shape-with-text>
+    <connector id="5:1098" x="3905.753173828125" y="1925" connectorStart="5:1096" connectorStartCap="NONE" connectorEnd="5:1097" connectorEndCap="ARROW_LINES"></connector>
+    <connector id="5:1099" x="3569.753173828125" y="1925" connectorStart="5:1095" connectorStartCap="NONE" connectorEnd="5:1096" connectorEndCap="ARROW_LINES"></connector>
+    <connector id="5:1100" x="3235" y="1925.5" connectorStart="5:1095" connectorStartCap="NONE" connectorEnd="5:1088" connectorEndCap="ARROW_LINES"></connector>
+    <shape-with-text id="4:1058" x="480" y="2624" width="476" height="444" name="ELLIPSE">Circles show a game state or an action done by a game</shape-with-text>
+    <shape-with-text id="4:1059" x="480" y="3184" width="476" height="444" name="ELLIPSE">CTA means “Call to Action”, which is the thing the players click</shape-with-text>
+    <shape-with-text id="4:1060" x="480" y="3792" width="476" height="492" name="SQUARE">Squares are notes/comments</shape-with-text>
+    <text id="4:1046" name="1 - First time playing Cosmic Shore" x="1120" y="2291.272705078125" width="2004.53125" height="168" />
+    <section id="1:466" name="Template" x="3008" y="5424" width="2209" height="677.1430053710938">
+      <shape-with-text id="1:467" x="1443" y="100" width="238" height="232" name="ELLIPSE">Invisible timer spawns in for 60 seconds</shape-with-text>
+      <shape-with-text id="1:468" x="291" y="112" width="208" height="208" name="ELLIPSE">Player enters Freeplay mode with Sparrow on intensity 1</shape-with-text>
+      <shape-with-text id="1:469" x="48" y="128.36376953125" width="176" height="176" name="ELLIPSE">Player opens Cosmic Shore for the first time</shape-with-text>
+      <connector id="1:470" x="228" y="216" connectorStart="1:469" connectorStartCap="NONE" connectorEnd="1:468" connectorEndCap="ARROW_LINES"></connector>
+      <shape-with-text id="1:471" x="1923" y="95" width="238" height="243" name="ELLIPSE">Once timer is up, pause button receives CTA and an attention-grabbing animation</shape-with-text>
+      <shape-with-text id="1:472" x="1466" y="372" width="288" height="257.14300537109375" name="SQUARE">The full reward will be given upon next boot, if the player quits the game at this point in the path</shape-with-text>
+      <shape-with-text id="1:473" x="1107" y="112" width="208" height="208" name="DIAMOND">Player clicks “Go”</shape-with-text>
+      <connector id="1:474" x="1319" y="216" connectorStart="1:473" connectorStartCap="NONE" connectorEnd="1:467" connectorEndCap="ARROW_LINES"></connector>
+      <connector id="1:475" x="1685" y="216.5" connectorStart="1:467" connectorStartCap="NONE" connectorEnd="1:471" connectorEndCap="ARROW_LINES"></connector>
+      <shape-with-text id="1:476" x="635" y="48" width="336" height="336" name="ELLIPSE">Popup text with “Go” underneath it shows. Text reads: (Learn how to soar with Sparrow?)</shape-with-text>
+      <connector id="1:477" x="503" y="216" connectorStart="1:468" connectorStartCap="NONE" connectorEnd="1:476" connectorEndCap="ARROW_LINES"></connector>
+      <connector id="1:478" x="975" y="216" connectorStart="1:476" connectorStartCap="NONE" connectorEnd="1:473" connectorEndCap="ARROW_LINES"></connector>
+    </section>
+    <shape-with-text id="4:1073" x="398" y="4400" width="640" height="572" name="DIAMOND">Diamonds show a player action or decision</shape-with-text>
+    <shape-with-text id="116:932" x="1703" y="1812" width="237" height="237" name="ELLIPSE">Dialog explains why to do training missions (involves a touch of lore), along with the expected reward (more on this later)</shape-with-text>
+    <connector id="116:933" x="1588" y="1929.7275390625" connectorStart="5:1092" connectorStartCap="NONE" connectorEnd="116:932" connectorEndCap="ARROW_LINES"></connector>
+    <shape-with-text id="116:1097" x="4326" y="1797" width="247.753173828125" height="256" name="ELLIPSE"> CTA on (X) Omnicrystals reward, enough to buy another ship</shape-with-text>
+    <connector id="116:1098" x="4241.7529296875" y="1925" connectorStart="5:1097" connectorStartCap="NONE" connectorEnd="116:1097" connectorEndCap="ARROW_LINES"></connector>
+    <shape-with-text id="116:1249" x="4662" y="1760" width="320" height="330.65167236328125" name="DIAMOND">Player accepts omnicrystals and it populates wherever it showes how much currency they have</shape-with-text>
+    <connector id="116:1250" x="4577.7529296875" y="1925.3258056640625" connectorStart="116:1097" connectorStartCap="NONE" connectorEnd="116:1249" connectorEndCap="ARROW_LINES"></connector>
+    <shape-with-text id="116:1291" x="5040" y="1782" width="277.41741943359375" height="286.65167236328125" name="ELLIPSE">Dialogue introduces player to where they get more things (Store), and sets a CTA on it.</shape-with-text>
+    <connector id="116:1292" x="4986" y="1925.3258056640625" connectorStart="116:1249" connectorStartCap="NONE" connectorEnd="116:1291" connectorEndCap="ARROW_LINES"></connector>
+    <shape-with-text id="116:1325" x="5375" y="1782" width="277.41741943359375" height="286.65167236328125" name="DIAMOND">Player navigates to Store</shape-with-text>
+    <connector id="116:1326" x="5321.41748046875" y="1925.325927734375" connectorStart="116:1291" connectorStartCap="NONE" connectorEnd="116:1325" connectorEndCap="ARROW_LINES"></connector>
+    <shape-with-text id="116:1352" x="5728" y="1782" width="277.41741943359375" height="286.65167236328125" name="ELLIPSE">Player has enough currency to buy whatever ship they want, and is teased about the expanding crew size function for later updates</shape-with-text>
+    <connector id="116:1353" x="5656.41748046875" y="1925.325927734375" connectorStart="116:1325" connectorStartCap="NONE" connectorEnd="116:1352" connectorEndCap="ARROW_LINES"></connector>
+    <shape-with-text id="116:1372" x="6081" y="1782" width="277.41741943359375" height="286.65167236328125" name="ELLIPSE">Player optionally purchases a ship, but as soon as they navigate to any other part of the menu, they get a dialog for the next learning phase (duel for the cell)</shape-with-text>
+    <connector id="116:1373" x="6009.41748046875" y="1925.3258056640625" connectorStart="116:1352" connectorStartCap="NONE" connectorEnd="116:1372" connectorEndCap="ARROW_LINES"></connector>
+  </section>
+  <connector id="205:412" x="3808" y="3168" connectorStart="0:1" connectorStartCap="NONE" connectorEnd="0:1" connectorEndCap="ARROW_LINES"></connector>
+  <shape-with-text id="198:340" x="4752" y="-3027" width="567.67626953125" height="576" name="SQUARE">Dialogue invites player to enjoy immersive environment, and informs to click on screen maybe?</shape-with-text>
+  <shape-with-text id="524:650" x="31730" y="-2849" width="567.67626953125" height="576" name="SQUARE">Dialogue invites player to enjoy immersive environment, and informs to click on screen maybe?</shape-with-text>
+  <shape-with-text id="660:1034" x="30864" y="-2849" width="567.67626953125" height="576" name="SQUARE">Player presses start</shape-with-text>
+  <shape-with-text id="317:454" x="4752" y="-3328.772705078125" width="567.67626953125" height="142.227294921875" name="SQUARE">3 years ago at the Cosmic Shore</shape-with-text>
+  <shape-with-text id="524:651" x="31730" y="-3080" width="567.67626953125" height="142.227294921875" name="SQUARE">3 years ago at the Cosmic Shore</shape-with-text>
+  <shape-with-text id="339:511" x="4752" y="-3600" width="567.67626953125" height="160" name="SPEECH_BUBBLE">Cornelius: Welcome, pilot, to the Cosmic Shore: The first and largest space station in the Hypersea. I am its leader, Cornelius Stone. I summoned you to the station because I need your help saving it from annihilation.</shape-with-text>
+  <shape-with-text id="524:652" x="31730" y="-3328" width="567.67626953125" height="160" name="SPEECH_BUBBLE">Cornelius: Welcome, pilot, to the Cosmic Shore: The first and largest space station in the Hypersea. I am the station commander, Cornelius Stone. I summoned you here because I need your help saving Cosmic Shore from a terrible catastrophe.</shape-with-text>
+  <shape-with-text id="436:660" x="4752" y="-3871" width="567.67626953125" height="142.227294921875" name="SPEECH_BUBBLE">Cornelius: I realize you’re new to this, so I’ll help get you oriented before sending you out there to save us all. Let’s familiarize you with the Sparrow since that’s what you’ll be flying on this mission.</shape-with-text>
+  <shape-with-text id="524:653" x="31730" y="-3578.772705078125" width="567.67626953125" height="160" name="SPEECH_BUBBLE">Cornelius: I realize you’re new to this, so I’ll help get you oriented before sending you out there to save us all. Go ahead and take out my personal Serpent class ship while we finish outfitting a Sparrow gunship for you.</shape-with-text>
+  <shape-with-text id="322:806" x="4815" y="-528" width="567.67626953125" height="152" name="SPEECH_BUBBLE">Cornelius: Go ahead and read the Sparrow’s abilities, then train with it by clearing the fauna away from your Ark. Bring back some of their elemental crystals to upgrade your vessel.</shape-with-text>
+  <shape-with-text id="524:654" x="31793" y="-356" width="567.67626953125" height="152" name="SPEECH_BUBBLE">Cornelius: Go ahead and read the Sparrow’s abilities, then train with it by clearing the fauna away from your Ark. Bring back some of their elemental crystals to upgrade your vessel.</shape-with-text>
+  <shape-with-text id="323:506" x="6931" y="-704" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: The Hypersea is a dangerous place and your Ark provides energy and shielding to your squad that makes you impervious to harm, but it is vulnerable to attack itself.</shape-with-text>
+  <shape-with-text id="524:655" x="33909" y="-532" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: The Hypersea is a dangerous place and your Ark provides energy and shielding to your squad that makes you impervious to harm, but it is vulnerable to attack itself.</shape-with-text>
+  <shape-with-text id="497:716" x="6931" y="-272" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: At the heart of every life form in the Hypersea you will find a crystal that is a concentrated form of one of the four universal elements: Mass, Charge, Space, and Time.</shape-with-text>
+  <shape-with-text id="524:656" x="33909" y="-100" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: At the heart of every life form in the Hypersea you will find a crystal that is a concentrated form of one of the four universal elements: Mass, Charge, Space, and Time.</shape-with-text>
+  <shape-with-text id="377:651" x="10297" y="-272" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: When you collect an Elemental crystal it will immediately upgrade that element on your vessel. This upgrade is temporary and will only last until the end of a mission. However, with enough crystals you can make it last.</shape-with-text>
+  <shape-with-text id="524:657" x="37275" y="-100" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: When you collect an Elemental crystal it will immediately upgrade that element on your vessel. This upgrade is temporary and will only last until the end of a mission. However, with enough crystals you can make it last.</shape-with-text>
+  <shape-with-text id="377:673" x="10297" y="-500" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: Go ahead and collect [X] more crystals from those [training game lifeform name] then come back and I’ll show you where you can use them to permanently upgrade your vessel.</shape-with-text>
+  <shape-with-text id="524:658" x="37275" y="-328" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: Go ahead and collect [X] more crystals from those [training game lifeform name] then come back and I’ll show you where you can use them to permanently upgrade your vessel.</shape-with-text>
+  <shape-with-text id="382:791" x="5540" y="1728" width="567.67626953125" height="128" name="SQUARE">Cornelius:</shape-with-text>
+  <shape-with-text id="524:659" x="32518" y="1900" width="567.67626953125" height="128" name="SQUARE">Cornelius:</shape-with-text>
+  <shape-with-text id="371:561" x="6931" y="-496" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: If you destroy all of the health prisms on a life form then its elemental crystal heart will activate. You can collect activated elemental crystals to upgrade your vessels.</shape-with-text>
+  <shape-with-text id="524:660" x="33909" y="-324" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: If you destroy all of the health prisms on a life form then its elemental crystal heart will activate. You can collect activated elemental crystals to upgrade your vessels.</shape-with-text>
+  <shape-with-text id="325:528" x="6931" y="-928" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: Rather than elemental crystals, Arks have omni crystals at their core that fauna and enemy vessels will be drawn to. The omni crystal is protected as long as your Ark still has all of it’s health prisms.</shape-with-text>
+  <shape-with-text id="524:661" x="33909" y="-756" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: Rather than elemental crystals, Arks have omni crystals at their core that fauna and enemy vessels will be drawn to. The omni crystal is protected as long as your Ark still has all of it’s health prisms.</shape-with-text>
+  <shape-with-text id="469:880" x="4815" y="-272" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: Here in the Hangar you can buy new vessels, check your vessels’ specs, upgrade their elemental values, and access training exercises for them.</shape-with-text>
+  <shape-with-text id="524:662" x="31793" y="-100" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: Here in the Hangar you can buy new vessels, check your vessels’ specs, upgrade their elemental values, and access training exercises for them.</shape-with-text>
+  <shape-with-text id="487:662" x="8325" y="-272" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: Every vessel has a unique set of abilities and their elemental values are each linked to one of these abilities. For instance, Sparrow’s time element is tied to its Velocity Surge ability, so upgrading its time element will increase your boost speed.</shape-with-text>
+  <shape-with-text id="524:663" x="35303" y="-100" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: Every vessel has a unique set of abilities and their elemental values are each linked to one of these abilities. For instance, Sparrow’s time element is tied to its Velocity Surge ability, so upgrading its time element will increase your boost speed.</shape-with-text>
+  <shape-with-text id="497:893" x="4815" y="2240" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: To upgrade one of your vessels elemental values you’ll need at least ten elemental crystals per level of upgrade. Select the element you want to upgrade (go ahead and pick Time for now) then click the ‘Upgrade’ button. Click ‘Yes’ to spend your crystals.</shape-with-text>
+  <shape-with-text id="524:664" x="31793" y="2412" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: To upgrade one of your vessels elemental values you’ll need at least ten elemental crystals per level of upgrade. Select the element you want to upgrade (go ahead and pick Time for now) then click the ‘Upgrade’ button. Click ‘Yes’ to spend your crystals.</shape-with-text>
+  <shape-with-text id="322:741" x="7587" y="-3800" width="567.67626953125" height="112" name="SPEECH_BUBBLE">Cornelius:  Go ahead and fly around until you’ve collected an omni crystal, Then I’ll bring you back and show you how to track your progress.</shape-with-text>
+  <shape-with-text id="524:665" x="34565" y="-3448" width="567.67626953125" height="112" name="SPEECH_BUBBLE">Cornelius:  Go ahead and fly around until you’ve collected an omni crystal, Then I’ll bring you back and show you how to track your progress.</shape-with-text>
+  <shape-with-text id="527:1210" x="30192" y="-440" width="567.67626953125" height="112" name="SPEECH_BUBBLE">Cornelius:  Go ahead and fly around until you’ve collected an omni crystal, Then I’ll bring you back and show you how to track your progress.</shape-with-text>
+  <shape-with-text id="393:645" x="7587" y="-3215" width="567.67626953125" height="112" name="SPEECH_BUBBLE">Cornelius: The Sparrow is a one-stick gunship, so your left control stick will steer you up, down, left, and right. Your right and left triggers will fire your lasers and your rockets, respectively.</shape-with-text>
+  <shape-with-text id="524:666" x="34565" y="-3043" width="567.67626953125" height="179" name="SPEECH_BUBBLE">Cornelius: The Serpent has a one-stick helm, so your left control stick will steer you up, down, left, and right, while your right stick does nothing on this vessel. Your right trigger will make you temporarily invisible while leaving a stationary decoy in your place. Your left trigger does nothing.</shape-with-text>
+  <shape-with-text id="527:1211" x="30192" y="145" width="567.67626953125" height="112" name="SPEECH_BUBBLE">Cornelius: The Sparrow is a one-stick gunship, so your left control stick will steer you up, down, left, and right. Your right and left triggers will fire your lasers and your rockets, respectively.</shape-with-text>
+  <shape-with-text id="393:648" x="7587" y="-3424" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: You can collect the lime green omni crystals to replace any rockets you’ve used. There is only one omni crystal in a Cell at a time, and the small white shards you see scattered around are always pointing at it.</shape-with-text>
+  <shape-with-text id="524:667" x="33760" y="-3448" width="567.67626953125" height="150" name="SPEECH_BUBBLE">Cornelius: You can collect the lime green omni crystals to replace any rockets you’ve used. There is only one omni crystal in a Cell at a time, and the small white shards you see scattered around are always pointing at it.</shape-with-text>
+  <shape-with-text id="527:1212" x="30192" y="-64" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: You can collect the lime green omni crystals to replace any rockets you’ve used. There is only one omni crystal in a Cell at a time, and the small white shards you see scattered around are always pointing at it.</shape-with-text>
+  <shape-with-text id="393:651" x="7587" y="-3612" width="567.67626953125" height="112" name="SPEECH_BUBBLE">Cornelius: Pressing the ‘A’ button will bring you to a full stop. Press it again to resume flight. Holding the ‘B’ button down will boost your speed.</shape-with-text>
+  <shape-with-text id="524:668" x="34565" y="-3260" width="567.67626953125" height="123" name="SPEECH_BUBBLE">Cornelius: Pressing the ‘B’ button will bring you to a full stop and start building a wall at your location. Press it again to resume flight. The ‘A’ button will use one of your four speed boosts.</shape-with-text>
+  <shape-with-text id="527:1213" x="30192" y="-252" width="567.67626953125" height="112" name="SPEECH_BUBBLE">Cornelius: Pressing the ‘A’ button will bring you to a full stop. Press it again to resume flight. Holding the ‘B’ button down will boost your speed.</shape-with-text>
+  <shape-with-text id="317:553" x="10437" y="-3243" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: I hope you enjoyed flying the Sparrow. You can practice with it anytime in your hangar. You can unlock your hangar now in your XP track.</shape-with-text>
+  <shape-with-text id="524:669" x="37415" y="-3071" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius: I hope you enjoyed flying the Sparrow. You can practice with it anytime in your hangar. You can unlock your hangar now in your XP track.</shape-with-text>
+  <shape-with-text id="463:642" x="10437" y="-3448" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius:The XP track is both the timeline of main events and a sequence of your primary objectives. It will display any rewards or changes associated with those events and objectives.</shape-with-text>
+  <shape-with-text id="524:670" x="37415" y="-3276" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius:The XP track is both the timeline of main events and a sequence of your primary objectives. It will display any rewards or changes associated with those events and objectives.</shape-with-text>
+  <shape-with-text id="383:882" x="10437" y="-3653" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius:  You can check your XP track anytime from your profile to see what tools or toys you’ll unlock next. Collect your Hangar then close the track for now.</shape-with-text>
+  <shape-with-text id="524:671" x="37415" y="-3481" width="567.67626953125" height="128" name="SPEECH_BUBBLE">Cornelius:  You can check your XP track anytime from your profile to see what tools or toys you’ll unlock next. Collect your Hangar then close the track for now.</shape-with-text>
+  <shape-with-text id="198:210" x="4064" y="3957" width="879.0508422851562" height="954.4148559570312" name="ELLIPSE">omni crystals</shape-with-text>
+  <shape-with-text id="524:672" x="31042" y="4129" width="879.0508422851562" height="954.4148559570312" name="ELLIPSE">omni crystals</shape-with-text>
+  <shape-with-text id="198:211" x="12567.36328125" y="692.8004150390625" width="615.9891357421875" height="668.7999877929688" name="ELLIPSE">elemental crystals (4 types)</shape-with-text>
+  <shape-with-text id="524:673" x="39545.36328125" y="864.8004150390625" width="615.9891357421875" height="668.7999877929688" name="ELLIPSE">elemental crystals (4 types)</shape-with-text>
+  <shape-with-text id="198:213" x="5956.7626953125" y="5744.4296875" width="844.3301391601562" height="939.9254760742188" name="ELLIPSE">Minigames</shape-with-text>
+  <shape-with-text id="524:674" x="32934.76171875" y="5916.4296875" width="844.3301391601562" height="939.9254760742188" name="ELLIPSE">Minigames</shape-with-text>
+  <shape-with-text id="198:215" x="8231.310546875" y="9006" width="879.0508422851562" height="950" name="SQUARE">Earn omni crystals through daily challenge</shape-with-text>
+  <shape-with-text id="524:675" x="35209.3125" y="9178" width="879.0508422851562" height="950" name="SQUARE">Earn omni crystals through daily challenge</shape-with-text>
+  <shape-with-text id="198:217" x="11729" y="624" width="615.9891357421875" height="759.6004638671875" name="SQUARE">Earn elemental crystals through training</shape-with-text>
+  <shape-with-text id="524:676" x="38707" y="796" width="615.9891357421875" height="759.6004638671875" name="SQUARE">Earn elemental crystals through training</shape-with-text>
+  <shape-with-text id="198:218" x="5769.37548828125" y="3179.52587890625" width="656.1332397460938" height="712.3857421875" name="SQUARE">Upgrade vessels</shape-with-text>
+  <shape-with-text id="524:677" x="32747.375" y="3351.52587890625" width="656.1332397460938" height="712.3857421875" name="SQUARE">Upgrade vessels</shape-with-text>
+  <shape-with-text id="198:222" x="6571.96923828125" y="673.8002319335938" width="615.9891357421875" height="668.7999877929688" name="SQUARE">Train</shape-with-text>
+  <shape-with-text id="524:678" x="33549.96875" y="845.80029296875" width="615.9891357421875" height="668.7999877929688" name="SQUARE">Train</shape-with-text>
+  <shape-with-text id="198:224" x="4815" y="5744.4296875" width="844.3301391601562" height="939.9254760742188" name="SQUARE">Arcade</shape-with-text>
+  <shape-with-text id="524:679" x="31793" y="5916.4296875" width="844.3301391601562" height="939.9254760742188" name="SQUARE">Arcade</shape-with-text>
+  <shape-with-text id="198:228" x="7042.5947265625" y="9005.677734375" width="879.0508422851562" height="954.4148559570312" name="SQUARE">two thumb Flying</shape-with-text>
+  <shape-with-text id="524:680" x="34020.59375" y="9177.677734375" width="879.0508422851562" height="954.4148559570312" name="SQUARE">two thumb Flying</shape-with-text>
+  <shape-with-text id="198:229" x="5938.78662109375" y="9005.677734375" width="879.0508422851562" height="954.4148559570312" name="SQUARE">Cultivators</shape-with-text>
+  <shape-with-text id="524:681" x="32916.7890625" y="9177.677734375" width="879.0508422851562" height="954.4148559570312" name="SQUARE">Cultivators</shape-with-text>
+  <shape-with-text id="198:230" x="10054.4072265625" y="673.8002319335938" width="615.9891357421875" height="668.7999877929688" name="SQUARE">Elemental crystals</shape-with-text>
+  <shape-with-text id="524:682" x="37032.40625" y="845.80029296875" width="615.9891357421875" height="668.7999877929688" name="SQUARE">Elemental crystals</shape-with-text>
+  <shape-with-text id="198:231" x="10504" y="-1489" width="865.70556640625" height="940" name="SQUARE">Omni Crystals</shape-with-text>
+  <shape-with-text id="524:683" x="43874" y="-988" width="865.70556640625" height="940" name="SQUARE">Omni Crystals</shape-with-text>
+  <shape-with-text id="198:232" x="9165.423828125" y="673.8002319335938" width="615.9891357421875" height="668.7999877929688" name="SQUARE">Lifeform as Ark threat</shape-with-text>
+  <shape-with-text id="524:684" x="36143.421875" y="845.80029296875" width="615.9891357421875" height="668.7999877929688" name="SQUARE">Lifeform as Ark threat</shape-with-text>
+  <shape-with-text id="198:233" x="10205" y="3162" width="656.1332397460938" height="712.3857421875" name="SQUARE">Fauna spawning and mass control</shape-with-text>
+  <shape-with-text id="524:685" x="43632" y="-2052" width="656.1332397460938" height="712.3857421875" name="SQUARE">Fauna spawning and mass control</shape-with-text>
+  <shape-with-text id="198:234" x="9110" y="3162" width="656.1332397460938" height="729.599853515625" name="SQUARE">Trail Prisms</shape-with-text>
+  <shape-with-text id="524:686" x="42537" y="-2052" width="656.1332397460938" height="729.599853515625" name="SQUARE">Trail Prisms</shape-with-text>
+  <shape-with-text id="198:235" x="11313" y="3180" width="656.1332397460938" height="712" name="SQUARE">Vessel Archetypes (destroyer vs. guardian)</shape-with-text>
+  <shape-with-text id="524:687" x="44740" y="-2034" width="656.1332397460938" height="712" name="SQUARE">Vessel Archetypes (destroyer vs. guardian)</shape-with-text>
+  <shape-with-text id="198:236" x="7436.45361328125" y="685.1998291015625" width="615.9891357421875" height="668.7999877929688" name="SQUARE">Arks</shape-with-text>
+  <shape-with-text id="524:688" x="34414.453125" y="857.1998291015625" width="615.9891357421875" height="668.7999877929688" name="SQUARE">Arks</shape-with-text>
+  <shape-with-text id="198:237" x="4815" y="9016.525390625" width="857.3458862304688" height="939.5703125" name="SQUARE">Play fake daily challenge (locked on Squirrel training game)</shape-with-text>
+  <shape-with-text id="524:689" x="31793" y="9188.525390625" width="857.3458862304688" height="939.5703125" name="SQUARE">Play fake daily challenge (locked on Squirrel training game)</shape-with-text>
+  <shape-with-text id="198:238" x="8432.1875" y="5744.4296875" width="1458.388427734375" height="939.5703125" name="SQUARE">Play Minigame</shape-with-text>
+  <shape-with-text id="524:690" x="35410.1875" y="5916.4296875" width="1458.388427734375" height="939.5703125" name="SQUARE">Play Minigame</shape-with-text>
+  <shape-with-text id="198:239" x="7194.47998046875" y="5744.4296875" width="844.3301391601562" height="939.9254760742188" name="SQUARE">Configure minigame</shape-with-text>
+  <shape-with-text id="524:691" x="34172.48046875" y="5916.4296875" width="844.3301391601562" height="939.9254760742188" name="SQUARE">Configure minigame</shape-with-text>
+  <connector id="198:240" x="9789.4130859375" y="1008.2001953125" connectorStart="198:232" connectorStartCap="NONE" connectorEnd="198:230" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:692" x="36767.4140625" y="1180.2001953125" connectorStart="524:684" connectorStartCap="NONE" connectorEnd="524:682" connectorEndCap="ARROW_LINES"></connector>
+  <shape-with-text id="198:242" x="6801" y="3180" width="775.43017578125" height="712" name="TRIANGLE_UP">Serpent from XP track earned from upgrading a vessel</shape-with-text>
+  <shape-with-text id="524:693" x="33779" y="3352" width="775.43017578125" height="712" name="TRIANGLE_UP">Serpent from XP track earned from upgrading a vessel</shape-with-text>
+  <shape-with-text id="198:243" x="12345" y="3162" width="1318" height="730" name="TRIANGLE_UP">Cellular Brawl minigame and Arcade from serpent training</shape-with-text>
+  <shape-with-text id="524:694" x="45772" y="-2052" width="1318" height="730" name="TRIANGLE_UP">Cellular Brawl minigame and Arcade from serpent training</shape-with-text>
+  <shape-with-text id="198:244" x="10810.39453125" y="654.800048828125" width="727.9871826171875" height="729.5999755859375" name="TRIANGLE_UP">Elemental Crystals from training</shape-with-text>
+  <shape-with-text id="524:695" x="37788.39453125" y="826.800048828125" width="727.9871826171875" height="729.5999755859375" name="TRIANGLE_UP">Elemental Crystals from training</shape-with-text>
+  <shape-with-text id="198:245" x="13323" y="655" width="1061" height="729" name="TRIANGLE_UP">Ark unlocks from enough Element crystals</shape-with-text>
+  <shape-with-text id="524:696" x="40301" y="827" width="1061" height="729" name="TRIANGLE_UP">Ark unlocks from enough Element crystals</shape-with-text>
+  <shape-with-text id="198:246" x="11907" y="9005.3544921875" width="1213.689453125" height="954.415283203125" name="TRIANGLE_UP">Vessel purchasing unlocks from gaining omnicrystals</shape-with-text>
+  <shape-with-text id="524:697" x="38885" y="9177.3544921875" width="1213.689453125" height="954.415283203125" name="TRIANGLE_UP">Vessel purchasing unlocks from gaining omnicrystals</shape-with-text>
+  <shape-with-text id="198:247" x="10543.814453125" y="9006" width="1097.185546875" height="950" name="TRIANGLE_UP">omni crystals granted from daily challenge</shape-with-text>
+  <shape-with-text id="524:698" x="37521.8125" y="9178" width="1097.185546875" height="950" name="TRIANGLE_UP">omni crystals granted from daily challenge</shape-with-text>
+  <shape-with-text id="198:248" x="11571" y="5757" width="1023.1066284179688" height="927.474609375" name="TRIANGLE_UP">Daily challenge unlocked by playing cellular brawl</shape-with-text>
+  <shape-with-text id="524:699" x="38549" y="5929" width="1023.1066284179688" height="927.474609375" name="TRIANGLE_UP">Daily challenge unlocked by playing cellular brawl</shape-with-text>
+  <shape-with-text id="198:250" x="8300.9384765625" y="673.8002319335938" width="615.9891357421875" height="668.7999877929688" name="SQUARE">Prisms and health prisms</shape-with-text>
+  <shape-with-text id="524:700" x="35278.9375" y="845.80029296875" width="615.9891357421875" height="668.7999877929688" name="SQUARE">Prisms and health prisms</shape-with-text>
+  <shape-with-text id="198:251" x="8015" y="3162" width="656.1332397460938" height="729.599853515625" name="SQUARE">Cells - membrane, nucleus, cytoplasm (shards)</shape-with-text>
+  <shape-with-text id="524:701" x="41442" y="-2052" width="656.1332397460938" height="729.599853515625" name="SQUARE">Cells - membrane, nucleus, cytoplasm (shards)</shape-with-text>
+  <shape-with-text id="198:209" x="5693.484375" y="673.8002319335938" width="615.9891357421875" height="677.7173461914062" name="ELLIPSE">Vessels</shape-with-text>
+  <shape-with-text id="524:702" x="32671.484375" y="845.80029296875" width="615.9891357421875" height="677.7173461914062" name="ELLIPSE">Vessels</shape-with-text>
+  <shape-with-text id="198:212" x="10595.5947265625" y="-2343.02734375" width="683.7918701171875" height="576.7999877929688" name="ELLIPSE">App shell functionality granted through XP track</shape-with-text>
+  <shape-with-text id="524:703" x="37573.59375" y="-2171.02734375" width="683.7918701171875" height="576.7999877929688" name="ELLIPSE">App shell functionality granted through XP track</shape-with-text>
+  <shape-with-text id="198:214" x="9863.548828125" y="-2055.486083984375" width="567.67626953125" height="616.3450317382812" name="ELLIPSE">XP</shape-with-text>
+  <shape-with-text id="524:704" x="36841.546875" y="-1883.486083984375" width="567.67626953125" height="616.3450317382812" name="ELLIPSE">XP</shape-with-text>
+  <shape-with-text id="198:216" x="11443.8837890625" y="-2357.984375" width="567.67626953125" height="616.3450317382812" name="SQUARE">Earned prizes through XP track</shape-with-text>
+  <shape-with-text id="524:705" x="38421.8828125" y="-2185.984375" width="567.67626953125" height="616.3450317382812" name="SQUARE">Earned prizes through XP track</shape-with-text>
+  <shape-with-text id="198:219" x="7379.96484375" y="-2080" width="567.67626953125" height="662.903564453125" name="SQUARE">Play in lobby</shape-with-text>
+  <shape-with-text id="524:706" x="34357.96484375" y="-1908" width="567.67626953125" height="662.903564453125" name="SQUARE">Play in lobby</shape-with-text>
+  <shape-with-text id="198:220" x="8186.3232421875" y="-2033.44140625" width="567.67626953125" height="616.344970703125" name="SQUARE">CTA</shape-with-text>
+  <shape-with-text id="524:707" x="35164.32421875" y="-1861.44140625" width="567.67626953125" height="616.344970703125" name="SQUARE">CTA</shape-with-text>
+  <shape-with-text id="198:241" x="12260" y="-2343.02734375" width="1197" height="601.4705200195312" name="TRIANGLE_UP">Hangar unlocked from playing lobby</shape-with-text>
+  <shape-with-text id="524:708" x="39238" y="-2171.02734375" width="1197" height="601.4705200195312" name="TRIANGLE_UP">Hangar unlocked from playing lobby</shape-with-text>
+  <shape-with-text id="198:221" x="6573.60693359375" y="-2080" width="567.67626953125" height="662.903564453125" name="SQUARE">Change settings</shape-with-text>
+  <shape-with-text id="524:709" x="33551.609375" y="-1908" width="567.67626953125" height="662.903564453125" name="SQUARE">Change settings</shape-with-text>
+  <shape-with-text id="198:223" x="4815" y="685.1998291015625" width="615.9891357421875" height="668.7999877929688" name="SQUARE">Hanger</shape-with-text>
+  <shape-with-text id="524:710" x="31793" y="857.1998291015625" width="615.9891357421875" height="668.7999877929688" name="SQUARE">Hanger</shape-with-text>
+  <shape-with-text id="198:225" x="4815" y="3180" width="656.1332397460938" height="712.3857421875" name="SQUARE">Ark</shape-with-text>
+  <shape-with-text id="524:711" x="31793" y="3352" width="656.1332397460938" height="712.3857421875" name="SQUARE">Ark</shape-with-text>
+  <shape-with-text id="198:226" x="5767.24853515625" y="-2037.0213623046875" width="567.67626953125" height="616.3450317382812" name="SQUARE">Home</shape-with-text>
+  <shape-with-text id="524:712" x="32745.248046875" y="-1865.0213623046875" width="567.67626953125" height="616.3450317382812" name="SQUARE">Home</shape-with-text>
+  <shape-with-text id="198:227" x="9057.1904296875" y="-2051.984375" width="567.67626953125" height="616.3450317382812" name="SQUARE">basic Flying</shape-with-text>
+  <shape-with-text id="524:713" x="36035.19140625" y="-1879.984375" width="567.67626953125" height="616.3450317382812" name="SQUARE">basic Flying</shape-with-text>
+  <shape-with-text id="198:249" x="4848" y="-2055.486083984375" width="670.89013671875" height="616.3450317382812" name="TRIANGLE_UP">Sparrow</shape-with-text>
+  <shape-with-text id="524:714" x="31826" y="-1883.486083984375" width="670.89013671875" height="616.3450317382812" name="TRIANGLE_UP">Serpent</shape-with-text>
+  <shape-with-text id="205:298" x="5872" y="-5376" width="669" height="662.903564453125" name="ELLIPSE">Purple circle shows an action the player does</shape-with-text>
+  <shape-with-text id="524:715" x="32850" y="-5204" width="669" height="662.903564453125" name="ELLIPSE">Purple circle shows an action the player does</shape-with-text>
+  <shape-with-text id="696:1046" x="13913" y="14928" width="640" height="616" name="ELLIPSE">An action the player does</shape-with-text>
+  <shape-with-text id="697:1143" x="13408" y="16912" width="640" height="616" name="ELLIPSE">Player opens app for 1st time ever</shape-with-text>
+  <shape-with-text id="698:1213" x="16150" y="16912" width="640" height="616" name="ELLIPSE">Player presses Arcade button</shape-with-text>
+  <shape-with-text id="698:1231" x="18892" y="16912" width="640" height="616" name="ELLIPSE">Player presses Hex Race button</shape-with-text>
+  <shape-with-text id="703:1350" x="21604" y="16912" width="640" height="616" name="ELLIPSE">Player presses Confirm button</shape-with-text>
+  <shape-with-text id="703:1421" x="24220" y="16912" width="640" height="616" name="ELLIPSE">Player presses Start Game button</shape-with-text>
+  <shape-with-text id="706:1474" x="26836" y="16912" width="640" height="616" name="ELLIPSE">Player presses Go button</shape-with-text>
+  <shape-with-text id="205:299" x="6780" y="-5329" width="639.9998168945312" height="616.344970703125" name="SQUARE">Purple square means a dialogue explaining anything</shape-with-text>
+  <shape-with-text id="524:716" x="33758" y="-5157" width="639.9998168945312" height="616.344970703125" name="SQUARE">Purple square means a dialogue explaining anything</shape-with-text>
+  <shape-with-text id="696:1047" x="14722" y="14928" width="639.9998168945312" height="616.344970703125" name="SQUARE">Goals of attached Dialog</shape-with-text>
+  <shape-with-text id="698:1270" x="19709" y="16912" width="568" height="616.344970703125" name="SQUARE">Inform player we will explain the settings later and lock in 1:1:1 for now</shape-with-text>
+  <shape-with-text id="703:1365" x="22389" y="16912" width="568" height="616.344970703125" name="SQUARE">Tell player we’ll worry about teams another time</shape-with-text>
+  <shape-with-text id="205:300" x="7518" y="-5329" width="567.67626953125" height="616" name="SQUARE">Blue squares are notes/comments</shape-with-text>
+  <shape-with-text id="524:717" x="34496" y="-5157" width="567.67626953125" height="616" name="SQUARE">Blue squares are notes/comments</shape-with-text>
+  <shape-with-text id="696:1048" x="16222" y="14928" width="567.67626953125" height="616" name="SQUARE">Current on-screen modal, process, or display</shape-with-text>
+  <shape-with-text id="697:1149" x="14240" y="16912" width="567.67626953125" height="616" name="SQUARE">1st time welcome message then points player at Arcade</shape-with-text>
+  <shape-with-text id="698:1219" x="16982" y="16912" width="567.67626953125" height="616" name="SQUARE">Direct player to Hex Race</shape-with-text>
+  <shape-with-text id="701:1308" x="16982" y="17680" width="567.67626953125" height="616" name="SQUARE">Arcade modal. Only Hex Race thumbnail/button is displayed.</shape-with-text>
+  <shape-with-text id="701:1299" x="14240" y="17680" width="567.67626953125" height="616" name="SQUARE">Main Menu. As message displays All clickable elements except Settings and Arcade become inactive and turn grey.</shape-with-text>
+  <shape-with-text id="698:1237" x="19709" y="17680" width="567.67626953125" height="616" name="SQUARE">Hex Race modal. Clickable elements are greyed until the moment they are mentioned in dialog then greyed again after. Only confirm button is active and colored at end of dialog.</shape-with-text>
+  <shape-with-text id="703:1374" x="22389" y="17680" width="567.67626953125" height="616" name="SQUARE">Team Select modal. Team elements are greyed and inactive with selector locked on ‘Random’. Only Start Game button is colored and active.</shape-with-text>
+  <shape-with-text id="706:1436" x="25005" y="17680" width="567.67626953125" height="616" name="SQUARE">Start of Hex Race. ‘Go’ button is inactive while NPC identifies and explains basic game elements. Camera  zooms in on each element as NPC names and explains it.</shape-with-text>
+  <shape-with-text id="697:1131" x="19190" y="14928" width="567.67626953125" height="616" name="SQUARE">Notes/comments</shape-with-text>
+  <shape-with-text id="697:1125" x="15515" y="14928" width="567.67626953125" height="616" name="SQUARE">What the player needs to know</shape-with-text>
+  <shape-with-text id="706:1524" x="25718" y="17680" width="567.67626953125" height="616" name="SQUARE">Crystals</shape-with-text>
+  <shape-with-text id="697:1158" x="15515" y="14586" width="568" height="214" name="SQUARE">On-screen text to the player when we don’t want dialog
+</shape-with-text>
+  <shape-with-text id="436:742" x="7587" y="-4080" width="568" height="183" name="SQUARE">As soon as player collects an omni crystal AFTER last dialogue a 3 second count down is displayed then the player is brought back to the Home screen</shape-with-text>
+  <shape-with-text id="524:718" x="34565" y="-3808" width="568" height="183" name="SQUARE">As soon as player collects an omni crystal AFTER last dialogue a 3 second count down is displayed then the player is brought back to the Home screen</shape-with-text>
+  <shape-with-text id="205:301" x="8202" y="-5697" width="973" height="616" name="CHEVRON">Purple Chevron means Call to Action (CTA) and what it is pointing them to (does not include exact steps)</shape-with-text>
+  <shape-with-text id="524:719" x="35180" y="-5525" width="973" height="616" name="CHEVRON">Purple Chevron means Call to Action (CTA) and what it is pointing them to (does not include exact steps)</shape-with-text>
+  <shape-with-text id="696:1049" x="16906" y="14560" width="973" height="616" name="CHEVRON">Call to Action (CTA) and what it is pointing them to (does not include exact steps)</shape-with-text>
+  <shape-with-text id="698:1207" x="15000" y="16912" width="973" height="616" name="CHEVRON">CTA on Arcade</shape-with-text>
+  <shape-with-text id="698:1225" x="17742" y="16912" width="973" height="616" name="CHEVRON">CTA on Hex Race</shape-with-text>
+  <shape-with-text id="703:1356" x="23102" y="16912" width="973" height="616" name="CHEVRON">CTA on Start Game</shape-with-text>
+  <shape-with-text id="706:1500" x="20454" y="16912" width="973" height="616" name="CHEVRON">CTA on Confirm</shape-with-text>
+  <shape-with-text id="706:1475" x="25718" y="16912" width="973" height="616" name="CHEVRON">CTA on Go</shape-with-text>
+  <shape-with-text id="317:629" x="8202" y="-5008" width="973" height="616" name="CHEVRON">Teal Chevron means Mission objective</shape-with-text>
+  <shape-with-text id="524:720" x="35180" y="-4836" width="973" height="616" name="CHEVRON">Teal Chevron means Mission objective</shape-with-text>
+  <shape-with-text id="696:1050" x="16906" y="15249" width="973" height="616" name="CHEVRON">Mission objective</shape-with-text>
+  <shape-with-text id="205:388" x="5469" y="-3027" width="567.67626953125" height="576" name="CHEVRON">CTA glow on the center of the screen (all else disabled)</shape-with-text>
+  <shape-with-text id="524:721" x="32447" y="-2855" width="567.67626953125" height="576" name="CHEVRON">CTA glow on the center of the screen (all else disabled)</shape-with-text>
+  <connector id="205:408" x="5330.17626953125" y="-2739" connectorStart="198:340" connectorStartCap="NONE" connectorEnd="205:388" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:722" x="32308.17578125" y="-2567" connectorStart="524:650" connectorStartCap="NONE" connectorEnd="524:721" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="252:417" x="5330.17626953125" y="-2739" connectorStart="198:340" connectorStartCap="NONE" connectorEnd="205:388" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:723" x="32308.17578125" y="-2567" connectorStart="524:650" connectorStartCap="NONE" connectorEnd="524:721" connectorEndCap="ARROW_LINES"></connector>
+  <shape-with-text id="205:423" x="9094" y="-3028" width="567.67626953125" height="576" name="CHEVRON">reminder to go to overview after dialog disappears</shape-with-text>
+  <shape-with-text id="524:724" x="36072" y="-2856" width="567.67626953125" height="576" name="CHEVRON">reminder to go to overview after dialog disappears</shape-with-text>
+  <shape-with-text id="317:616" x="8340" y="-3023" width="567.67626953125" height="576" name="CHEVRON">CTA on main menu and leave game</shape-with-text>
+  <shape-with-text id="524:725" x="35318" y="-2851" width="567.67626953125" height="576" name="CHEVRON">CTA on main menu and leave game</shape-with-text>
+  <shape-with-text id="205:442" x="6288" y="-3024" width="524" height="576" name="SQUARE">I don’t think there needs to be any CTA on Change Settings, but it is clickable</shape-with-text>
+  <shape-with-text id="524:726" x="33266" y="-2852" width="524" height="576" name="SQUARE">I don’t think there needs to be any CTA on Change Settings, but it is clickable</shape-with-text>
+  <shape-with-text id="205:467" x="6931" y="-3021" width="567.67626953125" height="573" name="ELLIPSE">Player plays freestyle</shape-with-text>
+  <shape-with-text id="524:727" x="33909" y="-2849" width="567.67626953125" height="573" name="ELLIPSE">Player plays freestyle</shape-with-text>
+  <shape-with-text id="205:491" x="7587" y="-3021" width="567.67626953125" height="573" name="SQUARE">One stick flight instructions for Sparrow.
+Flight practice ends with the collection of an omni crystal.</shape-with-text>
+  <shape-with-text id="524:728" x="34565" y="-2849" width="567.67626953125" height="573" name="SQUARE">One stick flight instructions for Serpent.
+Flight practice ends with the collection of an omni crystal.</shape-with-text>
+  <shape-with-text id="205:518" x="10437" y="-3030" width="567.67626953125" height="573" name="SQUARE">Dialogue about XP track and why to use it</shape-with-text>
+  <shape-with-text id="524:729" x="37415" y="-2858" width="567.67626953125" height="573" name="SQUARE">Dialogue about XP track and why to use it</shape-with-text>
+  <shape-with-text id="205:527" x="9765" y="-3028" width="567.67626953125" height="576" name="CHEVRON">CTA on XP track</shape-with-text>
+  <shape-with-text id="524:730" x="36743" y="-2856" width="567.67626953125" height="576" name="CHEVRON">CTA on XP track</shape-with-text>
+  <shape-with-text id="465:776" x="4128" y="-48" width="567.67626953125" height="576" name="CHEVRON">CTA on Hangar</shape-with-text>
+  <shape-with-text id="524:731" x="31106" y="124" width="567.67626953125" height="576" name="CHEVRON">CTA on Hangar</shape-with-text>
+  <shape-with-text id="205:536" x="11112" y="-3029.5" width="567.67626953125" height="573" name="ELLIPSE">Player gets hangar in XP track, and anything else we want</shape-with-text>
+  <shape-with-text id="524:732" x="38090" y="-2857.5" width="567.67626953125" height="573" name="ELLIPSE">Player gets hangar in XP track, and anything else we want</shape-with-text>
+  <shape-with-text id="205:545" x="4815" y="-48" width="567.67626953125" height="573" name="SQUARE">Dialog about hangar, what vessels are, and what must be learned in the training session</shape-with-text>
+  <shape-with-text id="524:733" x="31793" y="124" width="567.67626953125" height="573" name="SQUARE">Dialog about hangar, what vessels are, and what must be learned in the training session</shape-with-text>
+  <shape-with-text id="205:554" x="5540" y="-48" width="567.67626953125" height="576" name="CHEVRON">CTA on Wildlife blitz (sparrow training game 1)</shape-with-text>
+  <shape-with-text id="524:734" x="32518" y="124" width="567.67626953125" height="576" name="CHEVRON">CTA on Wildlife blitz (sparrow training game 1)</shape-with-text>
+  <shape-with-text id="205:583" x="6266" y="-48" width="567.67626953125" height="573" name="ELLIPSE">Player starts and plays the training mode</shape-with-text>
+  <shape-with-text id="524:735" x="33244" y="124" width="567.67626953125" height="573" name="ELLIPSE">Player starts and plays the training mode</shape-with-text>
+  <shape-with-text id="205:610" x="6931" y="-45" width="567.67626953125" height="573" name="SQUARE">Dialog that covers the 4 teal blocks down there, but it doesn’t pause gameplay and it doesn’t all show at the same time. It should probably pop up contextually when relevant in-game.</shape-with-text>
+  <shape-with-text id="524:736" x="33909" y="127" width="567.67626953125" height="573" name="SQUARE">Dialog that covers the 4 teal blocks down there, but it doesn’t pause gameplay and it doesn’t all show at the same time. It should probably pop up contextually when relevant in-game.</shape-with-text>
+  <shape-with-text id="207:628" x="7634" y="-45" width="567.67626953125" height="576" name="CHEVRON">Once all things are taught and game has been played for at least a few minutes, CTA towards main menu OR DIALOG</shape-with-text>
+  <shape-with-text id="524:737" x="34612" y="127" width="567.67626953125" height="576" name="CHEVRON">Once all things are taught and game has been played for at least a few minutes, CTA towards main menu OR DIALOG</shape-with-text>
+  <shape-with-text id="207:637" x="8325" y="-44" width="567.67626953125" height="573" name="SQUARE">Dialog that discusses the elemental crystals they got, plus how to use them</shape-with-text>
+  <shape-with-text id="524:738" x="35303" y="128" width="567.67626953125" height="573" name="SQUARE">Dialog that discusses the elemental crystals they got, plus how to use them</shape-with-text>
+  <shape-with-text id="207:646" x="8990" y="-44" width="567.67626953125" height="576" name="CHEVRON">CTA on whatever training game required to get more elemental crystals</shape-with-text>
+  <shape-with-text id="524:739" x="35968" y="128" width="567.67626953125" height="576" name="CHEVRON">CTA on whatever training game required to get more elemental crystals</shape-with-text>
+  <shape-with-text id="207:655" x="9641" y="-41" width="567.67626953125" height="573" name="ELLIPSE">Player plays the training to get more elemental crystals</shape-with-text>
+  <shape-with-text id="524:740" x="36619" y="131" width="567.67626953125" height="573" name="ELLIPSE">Player plays the training to get more elemental crystals</shape-with-text>
+  <shape-with-text id="207:664" x="10297" y="-48" width="567.67626953125" height="573" name="SQUARE">Dialogue could say, after a while, that they can leave anytime to get their elemental crystals</shape-with-text>
+  <shape-with-text id="524:741" x="37275" y="124" width="567.67626953125" height="573" name="SQUARE">Dialogue could say, after a while, that they can leave anytime to get their elemental crystals</shape-with-text>
+  <shape-with-text id="207:673" x="11753" y="-44" width="567.67626953125" height="576" name="CHEVRON">CTA on XP track probably? to get elemental crystals? Unless it all happens in-game? And possibly CTA on Ark too?</shape-with-text>
+  <shape-with-text id="524:742" x="38731" y="128" width="567.67626953125" height="576" name="CHEVRON">CTA on XP track probably? to get elemental crystals? Unless it all happens in-game? And possibly CTA on Ark too?</shape-with-text>
+  <shape-with-text id="207:687" x="11024" y="-41" width="567.67626953125" height="573" name="ELLIPSE">Player is allowed to leave once they get enough crystals, animation shows them that they did it</shape-with-text>
+  <shape-with-text id="524:743" x="38002" y="131" width="567.67626953125" height="573" name="ELLIPSE">Player is allowed to leave once they get enough crystals, animation shows them that they did it</shape-with-text>
+  <shape-with-text id="207:701" x="12480" y="-48" width="567.67626953125" height="573" name="SQUARE">If CTA on Ark, dialog gives more lore and details for Ark before player goes in</shape-with-text>
+  <shape-with-text id="524:744" x="39458" y="124" width="567.67626953125" height="573" name="SQUARE">If CTA on Ark, dialog gives more lore and details for Ark before player goes in</shape-with-text>
+  <shape-with-text id="207:710" x="4815" y="2464" width="567.67626953125" height="573" name="SQUARE">Dialog explains upgrading vessels and anything else we want</shape-with-text>
+  <shape-with-text id="524:745" x="31793" y="2636" width="567.67626953125" height="573" name="SQUARE">Dialog explains upgrading vessels and anything else we want</shape-with-text>
+  <shape-with-text id="207:719" x="5471" y="2467" width="567.67626953125" height="576" name="CHEVRON">CTA modal that hyperlinks player to the xp track and then highlights serpent</shape-with-text>
+  <shape-with-text id="524:746" x="32449" y="2639" width="567.67626953125" height="576" name="CHEVRON">CTA modal that hyperlinks player to the xp track and then highlights serpent</shape-with-text>
+  <shape-with-text id="208:728" x="6776" y="2467" width="567.67626953125" height="576" name="CHEVRON">CTA to serpent training mode</shape-with-text>
+  <shape-with-text id="524:747" x="33754" y="2639" width="567.67626953125" height="576" name="CHEVRON">CTA to serpent training mode</shape-with-text>
+  <shape-with-text id="208:737" x="6127" y="2461" width="567.67626953125" height="573" name="ELLIPSE">Players gets serpent from xp track</shape-with-text>
+  <shape-with-text id="524:748" x="33105" y="2633" width="567.67626953125" height="573" name="ELLIPSE">Players gets serpent from xp track</shape-with-text>
+  <shape-with-text id="208:761" x="6225" y="4976" width="567.67626953125" height="573" name="SQUARE">Dialog maybe about some minigame options, good configurations, something like that. Possibly about the rewards too.</shape-with-text>
+  <shape-with-text id="524:749" x="33203" y="5148" width="567.67626953125" height="573" name="SQUARE">Dialog maybe about some minigame options, good configurations, something like that. Possibly about the rewards too.</shape-with-text>
+  <shape-with-text id="209:775" x="7447" y="2461" width="567.67626953125" height="573" name="ELLIPSE">Player plays the serpent game mode</shape-with-text>
+  <shape-with-text id="524:750" x="40874" y="-2753" width="567.67626953125" height="573" name="ELLIPSE">Player plays the serpent game mode</shape-with-text>
+  <shape-with-text id="210:784" x="8118" y="2461" width="567.67626953125" height="573" name="SQUARE">If a player is playing the mode that covers these items, the dialog could explain some of the items WITHOUT interrupting gameplay</shape-with-text>
+  <shape-with-text id="524:751" x="41545" y="-2753" width="567.67626953125" height="573" name="SQUARE">If a player is playing the mode that covers these items, the dialog could explain some of the items WITHOUT interrupting gameplay</shape-with-text>
+  <shape-with-text id="213:793" x="8817" y="2452" width="567.67626953125" height="576" name="CHEVRON">CTA on Cellular brawl mode in XP track</shape-with-text>
+  <shape-with-text id="524:752" x="42244" y="-2762" width="567.67626953125" height="576" name="CHEVRON">CTA on Cellular brawl mode in XP track</shape-with-text>
+  <shape-with-text id="213:802" x="4815" y="4976" width="567.67626953125" height="573" name="SQUARE">Dialog from xp track after unlocking Arcade and what is in there, what can be, configuration details</shape-with-text>
+  <shape-with-text id="524:753" x="31793" y="5148" width="567.67626953125" height="573" name="SQUARE">Dialog from xp track after unlocking Arcade and what is in there, what can be, configuration details</shape-with-text>
+  <shape-with-text id="213:811" x="5520" y="4976" width="567.67626953125" height="573" name="CHEVRON">CTA on the Arcade</shape-with-text>
+  <shape-with-text id="524:754" x="32498" y="5148" width="567.67626953125" height="573" name="CHEVRON">CTA on the Arcade</shape-with-text>
+  <shape-with-text id="213:835" x="6930" y="4976" width="567.67626953125" height="573" name="ELLIPSE">Player configures and starts a minigame, plays it to completion.</shape-with-text>
+  <shape-with-text id="524:755" x="33908" y="5148" width="567.67626953125" height="573" name="ELLIPSE">Player configures and starts a minigame, plays it to completion.</shape-with-text>
+  <shape-with-text id="213:859" x="7576" y="4976" width="567.67626953125" height="573" name="SQUARE">Dialog congratulates, explains daily challenge (and maybe how it will shift stuff?), what to use Omni crystals on.</shape-with-text>
+  <shape-with-text id="524:756" x="34554" y="5148" width="567.67626953125" height="573" name="SQUARE">Dialog congratulates, explains daily challenge (and maybe how it will shift stuff?), what to use Omni crystals on.</shape-with-text>
+  <shape-with-text id="214:868" x="8281" y="4976" width="567.67626953125" height="573" name="CHEVRON">CTA to cellular brawl</shape-with-text>
+  <shape-with-text id="524:757" x="35259" y="5148" width="567.67626953125" height="573" name="CHEVRON">CTA to cellular brawl</shape-with-text>
+  <shape-with-text id="234:378" x="8892" y="4976" width="567.67626953125" height="573" name="ELLIPSE">Player plays cellular brawl</shape-with-text>
+  <shape-with-text id="524:758" x="35870" y="5148" width="567.67626953125" height="573" name="ELLIPSE">Player plays cellular brawl</shape-with-text>
+  <shape-with-text id="234:389" x="9597" y="4976" width="567.67626953125" height="573" name="SQUARE">Dialog says to unlock daily challenge, or something like that</shape-with-text>
+  <shape-with-text id="524:759" x="36575" y="5148" width="567.67626953125" height="573" name="SQUARE">Dialog says to unlock daily challenge, or something like that</shape-with-text>
+  <shape-with-text id="234:398" x="4815" y="8272" width="567.67626953125" height="573" name="CHEVRON">CTA to daily challenge</shape-with-text>
+  <shape-with-text id="524:760" x="31793" y="8444" width="567.67626953125" height="573" name="CHEVRON">CTA to daily challenge</shape-with-text>
+  <shape-with-text id="234:412" x="5520" y="8272" width="567.67626953125" height="573" name="ELLIPSE">Player begins playing daily challenge</shape-with-text>
+  <shape-with-text id="524:761" x="32498" y="8444" width="567.67626953125" height="573" name="ELLIPSE">Player begins playing daily challenge</shape-with-text>
+  <shape-with-text id="235:421" x="6225" y="8272" width="567.67626953125" height="573" name="SQUARE">in-game dialog explains two thumb flying and it’s differences from one, plus cultivation. Encourages flying around a little extra</shape-with-text>
+  <shape-with-text id="524:762" x="33203" y="8444" width="567.67626953125" height="573" name="SQUARE">in-game dialog explains two thumb flying and it’s differences from one, plus cultivation. Encourages flying around a little extra</shape-with-text>
+  <shape-with-text id="235:439" x="6930" y="8272" width="567.67626953125" height="573" name="ELLIPSE">Player completes daily challenge and gets omni crystals</shape-with-text>
+  <shape-with-text id="524:763" x="33908" y="8444" width="567.67626953125" height="573" name="ELLIPSE">Player completes daily challenge and gets omni crystals</shape-with-text>
+  <shape-with-text id="235:448" x="7635" y="8272" width="567.67626953125" height="573" name="SQUARE">Dialog being very happy about omnicrystals, possibly offering further explanation beyond the previous scene’s explanation of them</shape-with-text>
+  <shape-with-text id="524:764" x="34613" y="8444" width="567.67626953125" height="573" name="SQUARE">Dialog being very happy about omnicrystals, possibly offering further explanation beyond the previous scene’s explanation of them</shape-with-text>
+  <shape-with-text id="235:462" x="8340" y="8272" width="567.67626953125" height="573" name="CHEVRON">CTA on XP track to get vessel unlocking</shape-with-text>
+  <shape-with-text id="524:765" x="35318" y="8444" width="567.67626953125" height="573" name="CHEVRON">CTA on XP track to get vessel unlocking</shape-with-text>
+  <connector id="252:433" x="6047.17626953125" y="-2739" connectorStart="205:388" connectorStartCap="NONE" connectorEnd="0:1" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:766" x="33025.17578125" y="-2567" connectorStart="524:721" connectorStartCap="NONE" connectorEnd="0:1" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="252:437" x="6822.5" y="-2736" connectorStart="205:442" connectorStartCap="NONE" connectorEnd="205:467" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:767" x="33800.5" y="-2564" connectorStart="524:726" connectorStartCap="NONE" connectorEnd="524:727" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="252:441" x="7509.17626953125" y="-2734.5" connectorStart="205:467" connectorStartCap="NONE" connectorEnd="205:491" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:768" x="34487.17578125" y="-2562.5" connectorStart="524:727" connectorStartCap="NONE" connectorEnd="524:728" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="252:445" x="8991" y="-2740" connectorStart="0:1" connectorStartCap="NONE" connectorEnd="205:423" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:769" x="35969" y="-2568" connectorStart="0:1" connectorStartCap="NONE" connectorEnd="524:724" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="252:449" x="9672.17578125" y="-2740" connectorStart="205:423" connectorStartCap="NONE" connectorEnd="205:527" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:770" x="36650.17578125" y="-2568" connectorStart="524:724" connectorStartCap="NONE" connectorEnd="524:730" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="252:461" x="10937.4912109375" y="-2471.572021484375" connectorStart="205:536" connectorStartCap="NONE" connectorEnd="198:212" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:771" x="37915.4921875" y="-2299.572021484375" connectorStart="524:732" connectorStartCap="NONE" connectorEnd="524:703" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="252:465" x="5393.17626953125" y="238.5" connectorStart="205:545" connectorStartCap="NONE" connectorEnd="205:554" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:772" x="32371.17578125" y="410.5" connectorStart="524:733" connectorStartCap="NONE" connectorEnd="524:734" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="252:469" x="6118.17626953125" y="238.5" connectorStart="205:554" connectorStartCap="NONE" connectorEnd="205:583" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:773" x="33096.17578125" y="410.5" connectorStart="524:734" connectorStartCap="NONE" connectorEnd="524:735" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="252:473" x="6844.17626953125" y="238.5" connectorStart="205:583" connectorStartCap="NONE" connectorEnd="205:610" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:774" x="33822.17578125" y="410.5" connectorStart="524:735" connectorStartCap="NONE" connectorEnd="524:736" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="252:481" x="7509.17578125" y="241.58782958984375" connectorStart="205:610" connectorStartCap="NONE" connectorEnd="207:628" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:775" x="34487.17578125" y="413.58782958984375" connectorStart="524:736" connectorStartCap="NONE" connectorEnd="524:737" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="252:485" x="8212.17578125" y="242.5" connectorStart="207:628" connectorStartCap="NONE" connectorEnd="207:637" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:776" x="35190.17578125" y="414.5" connectorStart="524:737" connectorStartCap="NONE" connectorEnd="524:738" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="252:489" x="8903.17578125" y="242.61143493652344" connectorStart="207:637" connectorStartCap="NONE" connectorEnd="207:646" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:777" x="35881.17578125" y="414.6114501953125" connectorStart="524:738" connectorStartCap="NONE" connectorEnd="524:739" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="252:493" x="9568.1748046875" y="244.18899536132812" connectorStart="207:646" connectorStartCap="NONE" connectorEnd="207:655" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:778" x="36546.17578125" y="416.18896484375" connectorStart="524:739" connectorStartCap="NONE" connectorEnd="524:740" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="252:497" x="10219.1435546875" y="239.32955932617188" connectorStart="207:655" connectorStartCap="NONE" connectorEnd="207:664" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:779" x="37197.14453125" y="411.32958984375" connectorStart="524:740" connectorStartCap="NONE" connectorEnd="524:741" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="252:501" x="10875.166015625" y="238.96087646484375" connectorStart="207:664" connectorStartCap="NONE" connectorEnd="207:687" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:780" x="37853.1640625" y="410.96087646484375" connectorStart="524:741" connectorStartCap="NONE" connectorEnd="524:743" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="252:505" x="11602.17578125" y="244.0767059326172" connectorStart="207:687" connectorStartCap="NONE" connectorEnd="207:673" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:781" x="38580.17578125" y="416.07672119140625" connectorStart="524:743" connectorStartCap="NONE" connectorEnd="524:742" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="252:509" x="12331.169921875" y="238.8622589111328" connectorStart="207:673" connectorStartCap="NONE" connectorEnd="207:701" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:782" x="39309.171875" y="410.86224365234375" connectorStart="524:742" connectorStartCap="NONE" connectorEnd="524:744" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="317:466" x="5035.837890625" y="-3176.04541015625" connectorStart="198:340" connectorStartCap="NONE" connectorEnd="317:454" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:783" x="32013.837890625" y="-2927.272705078125" connectorStart="524:650" connectorStartCap="NONE" connectorEnd="524:651" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="339:519" x="5035.83837890625" y="-3453.42529296875" connectorStart="317:454" connectorStartCap="NONE" connectorEnd="339:511" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:784" x="32013.837890625" y="-3181.42529296875" connectorStart="524:651" connectorStartCap="NONE" connectorEnd="524:652" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="436:675" x="5035.837890625" y="-3453.42529296875" connectorStart="317:454" connectorStartCap="NONE" connectorEnd="339:511" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:785" x="32013.837890625" y="-3181.42529296875" connectorStart="524:651" connectorStartCap="NONE" connectorEnd="524:652" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="317:565" x="10720.837890625" y="-3123.64013671875" connectorStart="205:518" connectorStartCap="NONE" connectorEnd="317:553" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:786" x="37698.8359375" y="-2951.64013671875" connectorStart="524:729" connectorStartCap="NONE" connectorEnd="524:669" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="317:687" x="8165.17626953125" y="-2734.5" connectorStart="205:491" connectorStartCap="NONE" connectorEnd="317:616" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:787" x="35143.17578125" y="-2562.5" connectorStart="524:728" connectorStartCap="NONE" connectorEnd="524:725" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="322:818" x="5098.837890625" y="-128" connectorStart="205:545" connectorStartCap="NONE" connectorEnd="0:1" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:788" x="32076.837890625" y="44" connectorStart="524:733" connectorStartCap="NONE" connectorEnd="0:1" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="325:521" x="7214.837890625" y="-128" connectorStart="205:610" connectorStartCap="NONE" connectorEnd="0:1" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:789" x="34192.8359375" y="44" connectorStart="524:736" connectorStartCap="NONE" connectorEnd="0:1" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="325:576" x="7214.837890625" y="-808.6401977539062" connectorStart="323:506" connectorStartCap="NONE" connectorEnd="325:528" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:790" x="34192.8359375" y="-636.6401977539062" connectorStart="524:655" connectorStartCap="NONE" connectorEnd="524:661" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="325:591" x="6108" y="1720" connectorStart="0:1" connectorStartCap="NONE" connectorEnd="0:1" connectorEndCap="NONE"></connector>
+  <connector id="524:791" x="35200" y="-4147" connectorStart="0:1" connectorStartCap="NONE" connectorEnd="0:1" connectorEndCap="NONE"></connector>
+  <text id="325:600" name="←Stopping point" x="6124" y="1720" width="543" height="288" />
+  <text id="524:792" name="←Stopping point" x="35216" y="-4147" width="543" height="288" />
+  <connector id="382:765" x="10580.837890625" y="-152.6401824951172" connectorStart="207:664" connectorStartCap="NONE" connectorEnd="377:651" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:793" x="37558.8359375" y="19.35980224609375" connectorStart="524:741" connectorStartCap="NONE" connectorEnd="524:657" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="382:776" x="10580.837890625" y="-380.64019775390625" connectorStart="377:651" connectorStartCap="NONE" connectorEnd="377:673" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:794" x="37558.8359375" y="-208.64019775390625" connectorStart="524:657" connectorStartCap="NONE" connectorEnd="524:658" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="393:686" x="7870.837890625" y="-3109.24755859375" connectorStart="205:491" connectorStartCap="NONE" connectorEnd="393:645" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:795" x="34848.83984375" y="-2880.266357421875" connectorStart="524:728" connectorStartCap="NONE" connectorEnd="524:666" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="436:721" x="5035.837890625" y="-3739.540283203125" connectorStart="339:511" connectorStartCap="NONE" connectorEnd="436:660" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:796" x="32013.837890625" y="-3432.197998046875" connectorStart="524:652" connectorStartCap="NONE" connectorEnd="524:653" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="436:818" x="7870.837890625" y="-3304.64013671875" connectorStart="393:645" connectorStartCap="NONE" connectorEnd="393:648" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:797" x="34848.83984375" y="-3144.892578125" connectorStart="524:666" connectorStartCap="NONE" connectorEnd="524:668" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="527:1215" x="30475.8359375" y="55.35986328125" connectorStart="527:1211" connectorStartCap="NONE" connectorEnd="527:1212" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="436:855" x="7870.837890625" y="-3506.24755859375" connectorStart="393:648" connectorStartCap="NONE" connectorEnd="393:651" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="527:1216" x="30475.8359375" y="-146.24755859375" connectorStart="527:1212" connectorStartCap="NONE" connectorEnd="527:1213" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="436:863" x="7870.837890625" y="-3694.24755859375" connectorStart="393:651" connectorStartCap="NONE" connectorEnd="322:741" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:799" x="34848.8359375" y="-3342.24755859375" connectorStart="524:668" connectorStartCap="NONE" connectorEnd="524:665" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="527:1217" x="30475.8359375" y="-334.24755859375" connectorStart="527:1213" connectorStartCap="NONE" connectorEnd="527:1210" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="436:878" x="7871" y="-3886.5" connectorStart="322:741" connectorStartCap="NONE" connectorEnd="436:742" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:800" x="34849" y="-3614.5" connectorStart="524:665" connectorStartCap="NONE" connectorEnd="524:718" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="439:935" x="8165.17626953125" y="-3168" connectorStart="205:491" connectorStartCap="NONE" connectorEnd="205:527" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:803" x="35143.17578125" y="-2996" connectorStart="524:728" connectorStartCap="NONE" connectorEnd="524:730" connectorEndCap="ARROW_LINES"></connector>
+  <shape-with-text id="440:568" x="1436" y="-6682" width="176" height="176" name="SQUARE">Game feature/toy</shape-with-text>
+  <shape-with-text id="440:882" x="108" y="-6770" width="176" height="176" name="SQUARE">Game feature/toy</shape-with-text>
+  <shape-with-text id="440:627" x="1372" y="-7274" width="176" height="176" name="SQUARE">Game feature/toy</shape-with-text>
+  <shape-with-text id="440:578" x="1868" y="-6682" width="176" height="176" name="SQUARE">App feature/toy</shape-with-text>
+  <shape-with-text id="440:883" x="540" y="-6770" width="176" height="176" name="SQUARE">App feature/toy</shape-with-text>
+  <shape-with-text id="440:628" x="1612" y="-7274" width="176" height="176" name="SQUARE">App feature/toy</shape-with-text>
+  <connector id="440:603" x="1620" y="-6594" connectorStart="440:568" connectorStartCap="NONE" connectorEnd="440:578" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="440:884" x="292" y="-6682" connectorStart="440:882" connectorStartCap="NONE" connectorEnd="440:883" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="440:629" x="1556" y="-7186" connectorStart="440:627" connectorStartCap="NONE" connectorEnd="440:628" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="440:617" x="1404" y="-6714" connectorStart="440:578" connectorStartCap="NONE" connectorEnd="440:568" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="440:885" x="76" y="-6802" connectorStart="440:883" connectorStartCap="NONE" connectorEnd="440:882" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="440:630" x="1340" y="-7306" connectorStart="440:628" connectorStartCap="NONE" connectorEnd="440:627" connectorEndCap="ARROW_LINES"></connector>
+  <shape-with-text id="440:624" x="748" y="-7274" width="176" height="176" name="SQUARE">FTUE - Basic Activation</shape-with-text>
+  <connector id="440:650" x="932" y="-7186" connectorStart="440:624" connectorStartCap="NONE" connectorEnd="440:627" connectorEndCap="ARROW_LINES"></connector>
+  <shape-with-text id="440:676" x="1516" y="-6858" width="176" height="176" name="SPEECH_BUBBLE">dialog</shape-with-text>
+  <shape-with-text id="440:886" x="124" y="-6946" width="176" height="176" name="SPEECH_BUBBLE">dialog</shape-with-text>
+  <shape-with-text id="440:697" x="1900" y="-6858" width="176" height="176" name="SPEECH_BUBBLE">dialog</shape-with-text>
+  <shape-with-text id="440:887" x="572" y="-6946" width="176" height="176" name="SPEECH_BUBBLE">dialog</shape-with-text>
+  <shape-with-text id="440:705" x="1436" y="-6426" width="176" height="176" name="ELLIPSE">CTA</shape-with-text>
+  <shape-with-text id="440:888" x="108" y="-6514" width="176" height="176" name="ELLIPSE">CTA</shape-with-text>
+  <shape-with-text id="440:757" x="1868" y="-6426" width="176" height="176" name="ELLIPSE">CTA</shape-with-text>
+  <shape-with-text id="440:889" x="540" y="-6514" width="176" height="176" name="ELLIPSE">CTA</shape-with-text>
+  <connector id="440:729" x="1524" y="-6497.5" connectorStart="440:705" connectorStartCap="NONE" connectorEnd="440:568" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="440:890" x="196" y="-6585.5" connectorStart="440:888" connectorStartCap="NONE" connectorEnd="440:882" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="440:769" x="1956" y="-6497.5" connectorStart="440:757" connectorStartCap="NONE" connectorEnd="440:578" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="440:891" x="628" y="-6585.5" connectorStart="440:889" connectorStartCap="NONE" connectorEnd="440:883" connectorEndCap="ARROW_LINES"></connector>
+  <shape-with-text id="440:827" x="-192" y="-6946" width="176" height="176" name="SQUARE">Railroad</shape-with-text>
+  <connector id="440:956" x="-8" y="-6858" connectorStart="440:827" connectorStartCap="NONE" connectorEnd="440:886" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="464:725" x="10720.837890625" y="-3328.64013671875" connectorStart="317:553" connectorStartCap="NONE" connectorEnd="463:642" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:804" x="37698.8359375" y="-3156.64013671875" connectorStart="524:669" connectorStartCap="NONE" connectorEnd="524:670" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="464:733" x="10720.837890625" y="-3533.64013671875" connectorStart="463:642" connectorStartCap="NONE" connectorEnd="383:882" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:805" x="37698.8359375" y="-3361.64013671875" connectorStart="524:670" connectorStartCap="NONE" connectorEnd="524:671" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="464:754" x="10343.17578125" y="-2743.5" connectorStart="205:527" connectorStartCap="NONE" connectorEnd="205:518" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:806" x="37321.17578125" y="-2571.5" connectorStart="524:730" connectorStartCap="NONE" connectorEnd="524:729" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="464:762" x="11015.17578125" y="-2743" connectorStart="205:518" connectorStartCap="NONE" connectorEnd="205:536" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:807" x="37993.17578125" y="-2571" connectorStart="524:729" connectorStartCap="NONE" connectorEnd="524:732" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="465:860" x="4706.17626953125" y="238.5" connectorStart="465:776" connectorStartCap="NONE" connectorEnd="205:545" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:808" x="31684.17578125" y="410.5" connectorStart="524:731" connectorStartCap="NONE" connectorEnd="524:733" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="487:693" x="5098.837890625" y="-388.2289733886719" connectorStart="469:880" connectorStartCap="NONE" connectorEnd="322:806" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:809" x="32076.837890625" y="-216.22897338867188" connectorStart="524:662" connectorStartCap="NONE" connectorEnd="524:654" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="497:754" x="7214.837890625" y="-376.64019775390625" connectorStart="497:716" connectorStartCap="NONE" connectorEnd="371:561" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:810" x="34192.8359375" y="-204.64019775390625" connectorStart="524:656" connectorStartCap="NONE" connectorEnd="524:660" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="497:783" x="7214.837890625" y="-584.6401977539062" connectorStart="371:561" connectorStartCap="NONE" connectorEnd="323:506" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:811" x="34192.8359375" y="-412.64019775390625" connectorStart="524:660" connectorStartCap="NONE" connectorEnd="524:655" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="497:876" x="8608.837890625" y="-152.6401824951172" connectorStart="207:637" connectorStartCap="NONE" connectorEnd="487:662" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:812" x="35586.8359375" y="19.35980224609375" connectorStart="524:738" connectorStartCap="NONE" connectorEnd="524:663" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="502:1013" x="5098.837890625" y="2359.35986328125" connectorStart="207:710" connectorStartCap="NONE" connectorEnd="497:893" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="524:813" x="32076.837890625" y="2531.35986328125" connectorStart="524:745" connectorStartCap="NONE" connectorEnd="524:664" connectorEndCap="ARROW_LINES"></connector>
+  <text id="524:1185" name="Serpent first Track" x="32361" y="-6788.181640625" width="5405" height="900" />
+  <connector id="660:1062" x="31437.67578125" y="-2561" connectorStart="660:1034" connectorStartCap="NONE" connectorEnd="524:650" connectorEndCap="ARROW_LINES"></connector>
+  <text id="690:1043" name="New FTUE Path" x="19504" y="13808" width="5312" height="1110" />
+  <connector id="690:1044" x="-3248" y="19952" connectorStart="0:1" connectorStartCap="NONE" connectorEnd="0:1" connectorEndCap="NONE"></connector>
+  <shape-with-text id="690:1048" x="-4080" y="19728" width="816" height="736" name="SQUARE">Hypersea is discovered by Tumult</shape-with-text>
+  <shape-with-text id="691:1051" x="62208" y="19392" width="1136" height="1136" name="SQUARE">Hilma reenters the galactic plane</shape-with-text>
+  <shape-with-text id="696:1061" x="18048" y="14928" width="973" height="616" name="TRIANGLE_UP">App Shell unlock</shape-with-text>
+  <shape-with-text id="697:1071" x="18144" y="14272" width="800" height="616" name="TRIANGLE_UP">Item unlock</shape-with-text>
+  <shape-with-text id="697:1074" x="18144" y="15584" width="800" height="616" name="TRIANGLE_UP">Rewards</shape-with-text>
+  <text id="697:1094" name="Symbol Key" x="15376" y="13921.9091796875" width="1618" height="450" />
+  <shape-with-text id="697:1107" x="14722" y="14586" width="640" height="214" name="SPEECH_BUBBLE">In-game Dialog</shape-with-text>
+  <shape-with-text id="697:1173" x="14204" y="16480" width="640" height="304" name="SPEECH_BUBBLE">Cornelius??: Hello, Pilot. Welcome to the Cosmic Shore. Let’s go to the Arcade for now, and we’ll get you flying in no time.</shape-with-text>
+  <shape-with-text id="701:1317" x="16946" y="16480" width="640" height="304" name="SPEECH_BUBBLE">Cornelius??: We’ll use one of the empty race tracks to train you on the Squirrel vessel.</shape-with-text>
+  <shape-with-text id="698:1293" x="19673" y="16480" width="640" height="304" name="SPEECH_BUBBLE">Cornelius??: I’ll go ahead and set up our session this time. In the future you’ll be able to see an explanation of each setting by hovering over it.</shape-with-text>
+  <shape-with-text id="703:1380" x="22353" y="16480" width="640" height="304" name="SPEECH_BUBBLE">Cornelius??: We’ll worry about teams when we’re actually racing. let’s just get you flying.</shape-with-text>
+  <shape-with-text id="706:1437" x="24969" y="16480" width="640" height="304" name="SPEECH_BUBBLE">Cornelius??:</shape-with-text>
+  <connector id="697:1179" x="14523.837890625" y="16764.5" connectorStart="697:1149" connectorStartCap="NONE" connectorEnd="697:1173" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="697:1183" x="14523.837890625" y="16764.5" connectorStart="697:1149" connectorStartCap="NONE" connectorEnd="697:1173" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="697:1195" x="14058.5" y="17220" connectorStart="697:1143" connectorStartCap="NONE" connectorEnd="697:1149" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="697:1199" x="14818.17578125" y="17220" connectorStart="697:1149" connectorStartCap="NONE" connectorEnd="698:1207" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="698:1250" x="15983.5" y="17220" connectorStart="698:1207" connectorStartCap="NONE" connectorEnd="698:1213" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="698:1254" x="16800.5" y="17220" connectorStart="698:1213" connectorStartCap="NONE" connectorEnd="698:1219" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="698:1258" x="17560.17578125" y="17220" connectorStart="698:1219" connectorStartCap="NONE" connectorEnd="698:1225" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="698:1262" x="18725.5" y="17220" connectorStart="698:1225" connectorStartCap="NONE" connectorEnd="698:1231" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="698:1285" x="19542.5" y="17220.171875" connectorStart="698:1231" connectorStartCap="NONE" connectorEnd="698:1270" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="698:1289" x="19993" y="16764.5" connectorStart="698:1270" connectorStartCap="NONE" connectorEnd="698:1293" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="703:1389" x="20287.5" y="17220" connectorStart="698:1270" connectorStartCap="NONE" connectorEnd="706:1500" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="703:1393" x="22254.5" y="17220.171875" connectorStart="703:1350" connectorStartCap="NONE" connectorEnd="703:1365" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="703:1397" x="22967.5" y="17220" connectorStart="703:1365" connectorStartCap="NONE" connectorEnd="703:1356" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="703:1401" x="22673" y="16764.5" connectorStart="703:1365" connectorStartCap="NONE" connectorEnd="703:1380" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="706:1438" x="25289" y="16764.5" connectorStart="706:1435" connectorStartCap="NONE" connectorEnd="706:1437" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="703:1405" x="22672.837890625" y="17538.845703125" connectorStart="703:1365" connectorStartCap="NONE" connectorEnd="703:1374" connectorEndCap="NONE"></connector>
+  <connector id="706:1439" x="25288.837890625" y="17538.5" connectorStart="706:1435" connectorStartCap="NONE" connectorEnd="706:1436" connectorEndCap="NONE"></connector>
+  <connector id="703:1409" x="19992.837890625" y="17538.845703125" connectorStart="698:1270" connectorStartCap="NONE" connectorEnd="698:1237" connectorEndCap="NONE"></connector>
+  <connector id="703:1413" x="17265.837890625" y="17538.5" connectorStart="698:1219" connectorStartCap="NONE" connectorEnd="701:1308" connectorEndCap="NONE"></connector>
+  <connector id="703:1417" x="14523.837890625" y="17538.5" connectorStart="697:1149" connectorStartCap="NONE" connectorEnd="701:1299" connectorEndCap="NONE"></connector>
+  <connector id="703:1427" x="24085.5" y="17220" connectorStart="703:1356" connectorStartCap="NONE" connectorEnd="703:1421" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="706:1476" x="26701.5" y="17220" connectorStart="706:1475" connectorStartCap="NONE" connectorEnd="706:1474" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="703:1431" x="17266" y="16764.5" connectorStart="698:1219" connectorStartCap="NONE" connectorEnd="701:1317" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="706:1470" x="24870.5" y="17220" connectorStart="703:1421" connectorStartCap="NONE" connectorEnd="706:1435" connectorEndCap="ARROW_LINES"></connector>
+  <shape-with-text id="706:1435" x="25005" y="16912" width="568" height="616" name="SQUARE">Defer explanation of Hex Race to identify and explain basic game elements (crystal, trails/track, shards, etc).</shape-with-text>
+  <connector id="706:1496" x="25583.5" y="17220" connectorStart="706:1435" connectorStartCap="NONE" connectorEnd="706:1475" connectorEndCap="ARROW_LINES"></connector>
+  <connector id="706:1520" x="21437.5" y="17220" connectorStart="706:1500" connectorStartCap="NONE" connectorEnd="703:1350" connectorEndCap="ARROW_LINES"></connector>
+</canvas>

@@ -1,0 +1,56 @@
+{
+  "id": "2026-12-09-risky-merge-pr-2662-perf-serpent-the-see-77f274",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-09T05:31:41+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2662 (perf(serpent): the seed wall grows in constant batches; only omni crystals shield it) went in without waiting for you.",
+  "why": "merged past a review rule (no approving review): no approving review; vessel kit numbers (abilities, stats, element maps, hull prefabs): Assets/_SO_Assets/VesselActions/Serpent/SeedWallAction.asset",
+  "branch": "cece/youthful-albattani-x0m2t2",
+  "pr": 2662,
+  "commit": "2f114f9a3",
+  "paths": [
+    "Assets/_SO_Assets/Effects/Effect",
+    "Assets/_SO_Assets/Effects/Skimmer",
+    "Assets/_SO_Assets/VesselActions/Serpent/SeedWallAction.asset",
+    "Assets/_Scripts/Controller/Assemblers/SerpentWallAssembler.cs",
+    "Assets/_Scripts/Controller/Assemblers/SerpentWallEdgePool.cs",
+    "Assets/_Scripts/Controller/Assemblers/SerpentWallEdgePool.cs.meta",
+    "Assets/_Scripts/Controller/Assemblers/SerpentWallStealPlanner.cs",
+    "Assets/_Scripts/Controller/ImpactEffects/EffectsSO/Abstract",
+    "Assets/_Scripts/Controller/ImpactEffects/EffectsSO/Skimmer",
+    "Assets/_Scripts/Controller/ImpactEffects/EffectsSO/Vessel",
+    "Assets/_Scripts/Controller/ImpactEffects/Impactors/SkimmerImpactor.cs",
+    "Assets/_Scripts/Controller/Managers/PrismStateManager.cs",
+    "Assets/_Scripts/Controller/Managers/PrismTimerManager.cs",
+    "Assets/_Scripts/Controller/Vessel/Prism.Shield.cs",
+    "Assets/_Scripts/Controller/Vessel/Prism.Shield.cs.meta",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Data",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/SERPENT_SEED_WALL.md",
+    "Assets/_Scripts/Tests/Editor/SerpentCrystalPickupTests.cs",
+    "Assets/_Scripts/Tests/Editor/SerpentWallEdgePoolTests.cs",
+    "Assets/_Scripts/Tests/Editor/SerpentWallEdgePoolTests.cs.meta",
+    "Assets/_Scripts/Tests/Editor/SerpentWallStealPlannerTests.cs",
+    "Containers/SeedWallActionSO.cs",
+    "Containers/SkimmerContainers/SerpentSkimmerImpactorDataContainer.asset",
+    "Containers/VesselContainers/SerpentImpactorDataContainer.asset",
+    "Crystal",
+    "Docs/UNITY_VERIFICATION_CHECKLIST.md",
+    "Effect",
+    "Effects/SerpentWallShieldByCrystalEffectSO.cs",
+    "Effects/SkimmerHandsCrystalToHullEffectSO.cs",
+    "Effects/SkimmerWakesSerpentWallPrismEffect.asset"
+  ],
+  "risky": [
+    {
+      "key": "ruleset-bypass",
+      "name": "merged past a review rule (no approving review)",
+      "detail": "no approving review"
+    },
+    {
+      "key": "vessel-kit",
+      "name": "vessel kit numbers (abilities, stats, element maps, hull prefabs)",
+      "detail": "Assets/_SO_Assets/VesselActions/Serpent/SeedWallAction.asset"
+    }
+  ]
+}

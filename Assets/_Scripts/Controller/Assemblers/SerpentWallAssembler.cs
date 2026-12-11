@@ -1,4 +1,4 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
 using CosmicShore.Data;
 using CosmicShore.ScriptableObjects;
@@ -36,24 +36,33 @@ namespace CosmicShore.Gameplay
     /// the owner's Space multiplier, and the Space upgrade lets the wall take an opponent's
     /// SHIELDED prisms (without it they are left alone; super-shielded prisms never move).</para>
     ///
-    /// <para><b>Cost.</b> One spatial query per sweep, a few waves of claims inside it, and
-    /// per-frame work only for the prisms still in flight. A standing brick is checked once a
-    /// sweep, not once a frame.</para>
+    /// <para><b>Cost: constant batches, whatever the wall's size</b> (2026-12-08). The filled sites, the edge,
+    /// the edge's chunks and Lockdown's closed holes are kept incrementally by <see cref="SerpentWallEdgePool"/>.
+    /// A sweep visits a few CHUNKS of the edge (<see cref="SeedWallActionSO.EdgeChunkSites"/> sites a side), one
+    /// spatial query each, sized by the chunk and the steal radius: the hot chunks first (where the wall just grew,
+    /// lost a brick, or the Serpent's skimmer passed: <see cref="WakeWallsOf"/>), then a few round-robin. Per frame:
+    /// the prisms still in flight, a few standing bricks checked for loss, and the shared budgets of the shield
+    /// ripple and the panels. (Until 2026-12-08 one query covered the whole wall, its edge was rebuilt from every
+    /// brick each sweep and Lockdown re-scanned every brick on each landing, so a big wall broke the frame.)</para>
     ///
     /// <para><b>The wall's SIZE is snapshotted at placement</b> (<see cref="Snapshot"/>): brick
     /// size and spacing from the Mass level. A wall keeps the size it was born with even if the
     /// pilot's Mass moves afterwards.</para>
     ///
-    /// <para><b>Crystals</b> (<see cref="SerpentWallShieldByCrystalEffectSO"/>, omni and every
-    /// element) draw a beam from the crystal to the seed of every active wall the collecting
-    /// Serpent owns and ripple a shield through each wall, ring by ring. That is all a crystal
-    /// does.</para>
+    /// <para><b>Omni crystals</b> (<see cref="SerpentWallShieldByCrystalEffectSO"/>, omni only since
+    /// 2026-12-09; elemental crystals no longer shield) draw a beam from the crystal to the seed of every active wall the collecting
+    /// Serpent owns and ripple a shield through each wall, ring by ring, in slow motion: ring r
+    /// comes due r x <see cref="SeedWallActionSO.ShieldRippleStep"/> after the crystal, and at most
+    /// <see cref="SeedWallActionSO.ShieldsPerFrame"/> bricks go up in a frame across every wall. That
+    /// is all a crystal does.</para>
     ///
     /// <para><b>Lockdown</b> (the Mass upgrade, Garrett 2026-10-29): while it is active, every
     /// square hole whose four surrounding bricks have all closed is sealed with a flat danger
-    /// panel, a crack's width short of the shields around it. It no longer waits for a crystal:
-    /// a hole is sealed as its fourth brick lands, and the holes already closed when the upgrade
-    /// comes on are sealed at the next steal sweep.</para>
+    /// panel, a crack's width short of the shields around it. Whether a hole is closed is decided
+    /// once, as its fourth brick lands (taken from the edge pool); when the upgrade comes on every
+    /// hole already closed is queued once, and the queue is sealed over time, at most
+    /// <see cref="SeedWallActionSO.PanelsPerFrame"/> panels a frame across every wall. A panel that
+    /// is shot out is found by a round-robin check and its hole queued again.</para>
     ///
     /// <para><b>Multiplayer.</b> Like the legacy wall and the Scarab switch, the wall is rebuilt
     /// independently on every peer from replicated inputs: the cloak press (an AI's too:
@@ -94,6 +103,8 @@ namespace CosmicShore.Gameplay
             public float BornAt;
             public Vector2Int Site;
             public bool Landed;
+            /// <summary>Index in <see cref="_landed"/> while standing, else -1.</summary>
+            public int Slot = -1;
         }
 
         sealed class Panel
@@ -102,12 +113,22 @@ namespace CosmicShore.Gameplay
             public float BornAt;
         }
 
-        /// <summary>Every wall whose seed is alive, for the omni-crystal re-shield.</summary>
+        /// <summary>Every wall whose seed is alive, for the omni-crystal re-shield and the skimmer's wake.</summary>
         public static readonly List<SerpentWallAssembler> Live = new();
 
-        // A prism can belong to one wall at a time; a second wall must not pull it out of the first.
+        // A prism can belong to one wall at a time; a second wall must not pull it out of the first. A wall's own
+        // Lockdown panels are claimed too, so no wall (its own included) eats a panel back as a brick.
         static readonly HashSet<Prism> s_claimed = new();
         static readonly List<Prism> s_scratch = new(64);
+
+        // Per-frame budgets shared by every wall, refilled on the first wall's Update of each frame: the crystal's
+        // shield ripple and Lockdown's panels cost the same in a frame however many walls are answering.
+        static int s_budgetFrame = -1;
+        static int s_shieldBudget;
+        static int s_panelBudget;
+
+        static readonly Comparison<Member> ByRing = (a, b) =>
+            SerpentWallLattice.Ring(a.Site).CompareTo(SerpentWallLattice.Ring(b.Site));
 
         Snapshot _shape;
         bool _configured;
@@ -117,28 +138,41 @@ namespace CosmicShore.Gameplay
         Quaternion _frame;
 
         Quaternion _toWall;
-        bool _panelsDirty;
         float _nextSweepAt;
         bool _growing;
-        int _maxRing;
+        /// <summary>The steal radius the last sweep used: how near the wall a skimmed prism must be to wake it.</summary>
+        float _reach;
 
+        // Members by site: only bricks the wall still holds (a lost brick is removed, its site reopened).
         readonly Dictionary<Vector2Int, Member> _members = new();
-        // Sites holding a brick, standing or in flight, plus the seed's (0, 0): the planner's
-        // "filled" set, kept in step with _members so a sweep never rebuilds it.
-        readonly HashSet<Vector2Int> _filled = new();
+        // Filled, edge, edge chunks and Lockdown closure, all kept incrementally.
+        readonly SerpentWallEdgePool _pool = new();
         // Members still flying to their site: the only bricks touched every frame.
         readonly List<Member> _inFlight = new();
+        // Standing members, checked round-robin for having been shot out.
+        readonly List<Member> _landed = new();
+        int _lostCursor;
 
         readonly SerpentWallStealPlanner _planner = new();
         readonly List<Prism> _candidates = new();
         readonly List<Vector3> _candidateLocal = new();
         readonly List<SerpentWallStealPlanner.Claim> _claims = new();
+        readonly List<Vector2Int> _batch = new();
+        readonly List<Vector2Int> _edgeBatch = new();
+
         readonly Dictionary<Vector2Int, Panel> _panels = new();
-        readonly HashSet<Vector2Int> _cellScratch = new();
+        readonly List<Vector2Int> _panelCells = new();
+        int _panelCursor;
+        bool _warnedNoChannel;
+
+        // The crystal's shield ripple: every brick in ring order, shielded a few a frame as each ring comes due.
+        readonly List<Member> _ripple = new();
+        int _rippleCursor;
+        float _rippleStartAt;
+        bool _rippling;
 
         bool _locked;
         bool _held;
-        Coroutine _ripple;
 
         public override Prism Prism { get; set; }
         public override Spindle Spindle { get; set; }
@@ -175,8 +209,11 @@ namespace CosmicShore.Gameplay
         {
             if (_configured && IsSeedAlive)
             {
-                // The stance stopping on a live wall's seed holds that wall too.
+                // The stance stopping on a live wall's seed holds that wall too. A wall that comes back to life
+                // re-queues its closed holes once: the ones at the seed were skipped while it stood ended.
+                bool wasHeld = _held;
                 _held |= shape.HeldByStance;
+                if (_held && !wasHeld) _pool.QueueAllClosed();
                 return;
             }
 
@@ -195,14 +232,9 @@ namespace CosmicShore.Gameplay
             _toWall = Quaternion.Inverse(_frame);
             Prism.transform.rotation = _frame;
             Prism.NotifyPositionChanged();
-            _panelsDirty = false;
-            _maxRing = 0;
-            _members.Clear();
-            _inFlight.Clear();
-            _filled.Clear();
-            _filled.Add(Vector2Int.zero);
-            _panels.Clear();
-            _locked = false;
+            ClearState();
+            _pool.Reset(shape.Config.EdgeChunkSites);
+            _reach = shape.Config.StealRadius * shape.MassMultiplier;
             _held = shape.HeldByStance;
 
             // The seed is site (0, 0) and keeps its own long axis up; it takes the brick shape too.
@@ -236,28 +268,43 @@ namespace CosmicShore.Gameplay
 
         void OnDestroy() => Dissolve();
 
-        /// <summary>The seed is gone: release every brick back to the world and leave the roster.
+        /// <summary>The seed is gone: release every brick and panel back to the world and leave the roster.
         /// The bricks and panels stay where they are as ordinary prisms.</summary>
         void Dissolve()
         {
             Live.Remove(this);
             foreach (var m in _members.Values)
                 if (HasRef(m.Prism)) s_claimed.Remove(m.Prism);
-            _members.Clear();
-            _inFlight.Clear();
-            _filled.Clear();
-            _panels.Clear();
+            foreach (var panel in _panels.Values)
+                if (HasRef(panel.Prism)) s_claimed.Remove(panel.Prism);
+            ClearState();
             _growing = false;
             _configured = false;
             _held = false;
-            if (_ripple != null) { StopCoroutine(_ripple); _ripple = null; }
+        }
+
+        void ClearState()
+        {
+            _members.Clear();
+            _inFlight.Clear();
+            _landed.Clear();
+            _lostCursor = 0;
+            _panels.Clear();
+            _panelCells.Clear();
+            _panelCursor = 0;
+            _ripple.Clear();
+            _rippleCursor = 0;
+            _rippling = false;
+            _locked = false;
         }
 
         // Diagnostic markers only (2026-10-31: SerpentWallAssembler.Update was the top self-time in a Serpent Time capture,
         // 4.1 ms avg / 37 ms max over five walls); they change nothing the wall does.
         static readonly ProfilerMarker s_sweepMarker = new("SerpentWall.Sweep");
         static readonly ProfilerMarker s_steerMarker = new("SerpentWall.SteerMembers");
+        static readonly ProfilerMarker s_lostMarker = new("SerpentWall.CheckLostBricks");
         static readonly ProfilerMarker s_panelsMarker = new("SerpentWall.LayPanels");
+        static readonly ProfilerMarker s_rippleMarker = new("SerpentWall.ShieldRipple");
 
         void Update()
         {
@@ -270,31 +317,44 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            if (_growing && !IsActive) _growing = false;
+            var cfg = _shape.Config;
+            if (s_budgetFrame != Time.frameCount)
+            {
+                s_budgetFrame = Time.frameCount;
+                s_shieldBudget = cfg.ShieldsPerFrame;
+                s_panelBudget = cfg.PanelsPerFrame;
+            }
+
+            bool active = IsActive;
+            if (_growing && !active) _growing = false;
 
             if (Time.time >= _nextSweepAt)
             {
-                _nextSweepAt = Time.time + _shape.Config.StealSweepInterval;
-                // Lockdown follows the owner's upgrade: on, every closed hole is due a panel; off,
-                // no new panels (the ones laid stay as ordinary prisms).
+                _nextSweepAt = Time.time + cfg.StealSweepInterval;
+                // Lockdown follows the owner's upgrade: on, every closed hole is queued once and sealed over
+                // time; off, no new panels (the ones laid stay as ordinary prisms).
                 bool lockdown = LockdownActive();
-                if (lockdown && !_locked) _panelsDirty = true;
-                _locked = lockdown;
-                // An ended wall steals nothing, but still lets go of bricks that were shot out, so
-                // they do not stay claimed (and out of every other wall's reach) until its seed dies.
+                if (lockdown != _locked)
+                {
+                    _locked = lockdown;
+                    _pool.SetSealing(lockdown);
+                }
                 using (s_sweepMarker.Auto())
                 {
                     if (_growing) Sweep();
-                    else ReleaseLostBricks();
+                    CheckLostPanels();
                 }
             }
 
-            // A Lockdown wall seals each hole as soon as its four bricks stand.
-            if (_panelsDirty && _locked)
-            {
-                _panelsDirty = false;
-                using (s_panelsMarker.Auto()) LayPanels();
-            }
+            // An ended wall steals nothing, but still lets go of bricks that were shot out, so they do not stay
+            // claimed (and out of every other wall's reach) until its seed dies.
+            using (s_lostMarker.Auto()) CheckLostBricks();
+
+            if (_locked)
+                using (s_panelsMarker.Auto()) LayQueuedPanels(active);
+
+            if (_rippling)
+                using (s_rippleMarker.Auto()) AdvanceRipple(active);
 
             using (s_steerMarker.Auto()) SteerMembers();
         }
@@ -302,14 +362,13 @@ namespace CosmicShore.Gameplay
         // ---------------- Growth ----------------
 
         /// <summary>
-        /// One steal sweep: drop the bricks that were lost since the last one, gather the loose
-        /// prisms that could be in reach of the edge with a single spatial query, let the planner
-        /// pair them with edge sites, and send each claimed prism flying.
+        /// One steal sweep over a constant batch of the edge: the hot chunks first (where the wall just grew, lost
+        /// a brick, or was skimmed past), then a few more round-robin. Each chunk is one spatial query, sized by the
+        /// chunk and the steal radius, never by the wall; the planner pairs that chunk's edge sites with the loose
+        /// prisms in reach and creeps on from the bricks it places, as many waves as before.
         /// </summary>
         void Sweep()
         {
-            ReleaseLostBricks();
-
             var index = PrismSpatialIndex.EnsureInstance();
             if (index == null || !index.IsAvailable) return;
 
@@ -319,37 +378,52 @@ namespace CosmicShore.Gameplay
             float space = ElementalScaling.ReplicatedMultiplier(_shape.Owner, Element.Space,
                 atFull: cfg.SpaceStealRadiusMultiplierAtFull, minMul: cfg.MinSpaceStealRadiusMultiplier);
             float radius = cfg.StealRadius * _shape.MassMultiplier * space;
+            _reach = radius;
             var abilities = IsOwnerAlive ? _shape.Owner.ElementalAbilityHandler : null;   // a destroyed owner is not null to ?.
             bool takeShielded = abilities && abilities.IsUpgradeActive(Element.Space);
 
-            // Every edge site lies within one diagonal pitch of the outermost ring.
-            float queryRadius = (_maxRing + 1) * _pitch * 1.4143f + radius;
-            int n = index.QuerySphere(_origin, queryRadius, s_scratch);
-            _candidates.Clear();
-            _candidateLocal.Clear();
-            for (int i = 0; i < n; i++)
-            {
-                var p = s_scratch[i];
-                if (!p) continue;
-                // The plane test first: the query sphere grows with the wall, so most hits lie off the wall's
-                // slab, and IsRecruitable's component lookups were the sweep's cost (4.1 ms a frame, Serpent
-                // Time 2026-10-29). Same answer either way: every test is a pure read.
-                Vector3 local = _toWall * (p.transform.position - _origin);
-                if (Mathf.Abs(local.z) > radius) continue;
-                if (!IsRecruitable(p, takeShielded)) continue;
-                _candidates.Add(p);
-                _candidateLocal.Add(local);
-            }
-            if (_candidates.Count == 0) return;
+            // Every edge site of a chunk lies within its half-diagonal of the chunk's centre.
+            float queryRadius = _pool.ChunkSites * 0.5f * _pitch * 1.4143f + radius;
+            int claimsLeft = cfg.MaxStealsPerSweep;
 
-            _planner.Plan(_filled, _candidateLocal, _pitch, radius,
-                cfg.MaxStealsPerSweep, cfg.StealWavesPerSweep, _claims);
-            foreach (var claim in _claims)
-                Recruit(claim.Site, _candidates[claim.Candidate]);
+            _pool.NextBatch(cfg.HotChunksPerSweep, cfg.ColdChunksPerSweep, _batch);
+            foreach (var chunk in _batch)
+            {
+                if (claimsLeft <= 0) break;
+                if (_pool.EdgesIn(chunk, _edgeBatch) == 0) continue;
+
+                Vector2 c = _pool.ChunkCentreSites(chunk) * _pitch;
+                Vector3 centre = _origin + _frame * new Vector3(c.x, c.y, 0f);
+                int n = index.QuerySphere(centre, queryRadius, s_scratch);
+                _candidates.Clear();
+                _candidateLocal.Clear();
+                for (int i = 0; i < n; i++)
+                {
+                    var p = s_scratch[i];
+                    // Claimed first: the wall's own bricks and panels fill most of every query, and a hash lookup
+                    // costs less than the transform read the plane test needs.
+                    if (!p || s_claimed.Contains(p)) continue;
+                    // The plane test next: most other hits lie off the wall's slab, and IsRecruitable's component
+                    // lookups were the sweep's cost (4.1 ms a frame, Serpent Time 2026-10-29).
+                    Vector3 local = _toWall * (p.transform.position - _origin);
+                    if (Mathf.Abs(local.z) > radius) continue;
+                    if (!IsRecruitable(p, takeShielded)) continue;
+                    _candidates.Add(p);
+                    _candidateLocal.Add(local);
+                }
+                if (_candidates.Count == 0) continue;
+
+                _planner.PlanFromEdge(_pool.Filled, _edgeBatch, _candidateLocal, _pitch, radius,
+                    claimsLeft, cfg.StealWavesPerSweep, _claims);
+                foreach (var claim in _claims)
+                    Recruit(claim.Site, _candidates[claim.Candidate]);
+                claimsLeft -= _claims.Count;
+            }
         }
 
         void Recruit(Vector2Int site, Prism prism)
         {
+            if (!_pool.Fill(site)) return;
             s_claimed.Add(prism);
             var brick = SerpentWallLattice.BrickScale(_shape.ShortSide, _shape.Depth);
             prism.AdmitTargetScale(brick);
@@ -363,20 +437,23 @@ namespace CosmicShore.Gameplay
                 Landed = false,
             };
             _members[site] = member;
-            _filled.Add(site);
             _inFlight.Add(member);
-            _maxRing = Mathf.Max(_maxRing, SerpentWallLattice.Ring(site));
         }
 
-        /// <summary>Standing bricks that were shot out (destroyed, or returned to the pool) since
-        /// the last sweep: their sites reopen and become edge again. A pooled prism REUSED between
-        /// two sweeps is not caught: <c>TimeCreated</c> is stamped in <c>Prism.Awake</c> only
+        /// <summary>A constant number of standing bricks a frame, round-robin: one that was shot out (destroyed,
+        /// or returned to the pool) reopens its site as edge, which wakes its chunk. A pooled prism REUSED before
+        /// its turn comes is not caught: <c>TimeCreated</c> is stamped in <c>Prism.Awake</c> only
         /// (BACKLOG.md, Seed Wall rows).</summary>
-        void ReleaseLostBricks()
+        void CheckLostBricks()
         {
-            foreach (var m in _members.Values)
-                if (HasRef(m.Prism) && m.Landed && !IsAlive(m.Prism, m.BornAt))
-                    Release(m);
+            int checks = Mathf.Min(_shape.Config.LostBrickChecksPerFrame, _landed.Count);
+            for (int k = 0; k < checks && _landed.Count > 0; k++)
+            {
+                if (_lostCursor >= _landed.Count) _lostCursor = 0;
+                var m = _landed[_lostCursor];
+                if (IsAlive(m.Prism, m.BornAt)) _lostCursor++;
+                else Release(m);   // swap-removes: the next brick takes this slot
+            }
         }
 
         /// <summary>The member still holds a reference, even to a destroyed prism: Unity's
@@ -386,8 +463,18 @@ namespace CosmicShore.Gameplay
 
         void Release(Member m)
         {
-            s_claimed.Remove(m.Prism);
-            _filled.Remove(m.Site);
+            if (HasRef(m.Prism)) s_claimed.Remove(m.Prism);
+            if (_members.TryGetValue(m.Site, out var held) && held == m) _members.Remove(m.Site);
+            _pool.Unfill(m.Site);
+            if (m.Slot >= 0)
+            {
+                int last = _landed.Count - 1;
+                var moved = _landed[last];
+                _landed[m.Slot] = moved;
+                moved.Slot = m.Slot;
+                _landed.RemoveAt(last);
+                m.Slot = -1;
+            }
             m.Prism = null;
             m.Landed = false;
         }
@@ -444,7 +531,7 @@ namespace CosmicShore.Gameplay
                 if (!m.Prism || !IsAlive(m.Prism, m.BornAt))
                 {
                     // Shot down in flight, or returned to the pool: the site is edge again.
-                    if (HasRef(m.Prism)) Release(m);
+                    Release(m);
                     RemoveInFlight(i);
                     continue;
                 }
@@ -461,12 +548,15 @@ namespace CosmicShore.Gameplay
                 {
                     t.SetPositionAndRotation(target, rot);
                     m.Landed = true;
+                    m.Slot = _landed.Count;
+                    _landed.Add(m);
                     RemoveInFlight(i);
+                    // Taken from the edge pool and standing: decide, once, whether the holes it closes are closed.
+                    _pool.Land(m.Site);
                     if (!own) m.Prism.Steal(_shape.PlayerName, _shape.Domain, true);
                     // The wall ate the owner's own trail: that building refills its fuel pellets.
                     else if (_shape.Fuel && m.Prism.PlayerName == _shape.PlayerName)
                         _shape.Fuel.CreditWallBuilding();
-                    if (_locked) _panelsDirty = true;
                 }
                 m.Prism.NotifyPositionChanged();
             }
@@ -477,6 +567,37 @@ namespace CosmicShore.Gameplay
             int last = _inFlight.Count - 1;
             _inFlight[i] = _inFlight[last];
             _inFlight.RemoveAt(last);
+        }
+
+        // ---------------- The skimmer ----------------
+
+        /// <summary>
+        /// The owner's skimmer met <paramref name="prism"/> (<see cref="SkimmerWakesSerpentWallPrismEffectSO"/>):
+        /// every active wall of that owner with an edge in reach of it looks there first on its next sweep. A few
+        /// lookups per wall, whatever the wall's size; the prism itself is judged by the sweep, as any other.
+        /// </summary>
+        public static int WakeWallsOf(IVesselStatus owner, Prism prism)
+        {
+            if (owner == null || Live.Count == 0 || !prism) return 0;
+            int woken = 0;
+            bool read = false;
+            Vector3 world = default;
+            for (int i = Live.Count - 1; i >= 0; i--)
+            {
+                var wall = Live[i];
+                if (!wall || !wall._growing || wall.Owner != owner) continue;
+                if (!read) { world = prism.transform.position; read = true; }
+                if (wall.Wake(world)) woken++;
+            }
+            return woken;
+        }
+
+        bool Wake(Vector3 world)
+        {
+            Vector3 local = _toWall * (world - _origin);
+            if (Mathf.Abs(local.z) > _reach) return false;
+            _pool.WakeNear(new Vector2(local.x / _pitch, local.y / _pitch), _reach / _pitch);
+            return true;
         }
 
         // ---------------- Crystals ----------------
@@ -509,31 +630,59 @@ namespace CosmicShore.Gameplay
                 startWidth: cfg.BeamWidth, endWidth: cfg.BeamWidth * 0.5f, colour: beamColour,
                 beamSeconds: cfg.BeamSeconds, flareRadius: _shape.ShortSide,
                 flareSeconds: cfg.BeamSeconds, hit: true);
-            if (_ripple != null) StopCoroutine(_ripple);
-            _ripple = StartCoroutine(RippleAndLock());
+
+            // A new crystal restarts the wave from the seed. The order is taken once, here (one sort); every frame
+            // after that shields at most the shared budget. Bricks still in flight are in it: each is shielded
+            // when its ring comes due if it has landed by then, as the ring-by-ring ripple always did.
+            _ripple.Clear();
+            _ripple.AddRange(_landed);
+            _ripple.AddRange(_inFlight);
+            _ripple.Sort(ByRing);
+            _rippleCursor = 0;
+            _rippleStartAt = Time.time;
+            _rippling = _ripple.Count > 0;
         }
 
-        IEnumerator RippleAndLock()
+        /// <summary>
+        /// The shield wave, in slow motion: ring r comes due <c>r x shieldRippleStep</c> after the crystal, and the
+        /// bricks of the rings that are due are shielded in order, at most the shared per-frame budget across every
+        /// wall, so a big ring spreads over frames instead of landing in one. A brick that already holds an
+        /// untimed shield is passed over at no cost (it would only replay the shield's sound and material swap).
+        /// </summary>
+        void AdvanceRipple(bool active)
         {
-            var cfg = _shape.Config;
-            int maxRing = 0;
-            foreach (var site in _members.Keys) maxRing = Mathf.Max(maxRing, SerpentWallLattice.Ring(site));
-
-            for (int ring = 1; ring <= maxRing; ring++)
+            if (!active)
             {
-                if (cfg.ShieldRippleStep > 0f) yield return CosmicShore.Utility.WaitCache.Seconds(cfg.ShieldRippleStep);
-                if (!IsActive) yield break;
-                foreach (var m in _members.Values)
-                {
-                    if (!m.Landed || SerpentWallLattice.Ring(m.Site) != ring) continue;
-                    if (!IsAlive(m.Prism, m.BornAt) || m.Prism.Domain != _shape.Domain) continue;
-                    if (m.Prism.prismProperties is { IsSuperShielded: true }) continue;
-                    m.Prism.ActivateShield();
-                }
+                _ripple.Clear();
+                _rippling = false;
+                return;
             }
 
-            _ripple = null;
+            float step = _shape.Config.ShieldRippleStep;
+            int dueRing = step > 0f ? Mathf.FloorToInt((Time.time - _rippleStartAt) / step) : int.MaxValue;
+            // Passing over shielded or lost bricks is cheap but not free: bound it too.
+            int looks = Mathf.Max(32, _shape.Config.ShieldsPerFrame * 8);
+
+            while (_rippleCursor < _ripple.Count && looks-- > 0 && s_shieldBudget > 0)
+            {
+                var m = _ripple[_rippleCursor];
+                if (SerpentWallLattice.Ring(m.Site) > dueRing) return;
+                _rippleCursor++;
+                if (!m.Landed || !IsAlive(m.Prism, m.BornAt) || m.Prism.Domain != _shape.Domain) continue;
+                if (m.Prism.prismProperties is { IsSuperShielded: true }) continue;
+                if (m.Prism.HoldsUntimedShield) continue;
+                m.Prism.ActivateShield();
+                s_shieldBudget--;
+            }
+
+            if (_rippleCursor >= _ripple.Count)
+            {
+                _ripple.Clear();
+                _rippling = false;
+            }
         }
+
+        // ---------------- Lockdown ----------------
 
         /// <summary>The owner's Mass upgrade (Lockdown), read from the REPLICATED unlock bit, so
         /// every peer decides the same way and a wall laid before the upgrade still locks once it
@@ -544,47 +693,80 @@ namespace CosmicShore.Gameplay
             return abilities && abilities.IsUpgradeActive(Element.Mass);
         }
 
-        /// <summary>Seal every hole whose four corner bricks are standing. Re-run on every brick
-        /// landing while locked, so a panel that was shot out comes back as the wall grows.</summary>
-        void LayPanels()
+        /// <summary>
+        /// Seal the holes the pool has queued, at most the shared per-frame budget: closure was decided once, as
+        /// each hole's fourth brick landed (or once for all, when Lockdown came on), so this never walks the wall.
+        /// Each hole's four corners are confirmed alive before its panel is laid; a dead corner is released on the
+        /// spot, which reopens its site and its holes.
+        /// </summary>
+        void LayQueuedPanels(bool active)
         {
+            if (s_panelBudget <= 0 || _pool.PendingSeals == 0) return;
             var channel = _shape.Config.PrismSpawnChannel;
             if (channel == null)
             {
-                Debug.LogWarning("[SerpentWallAssembler] SeedWallActionSO has no Prism Spawn Channel, " +
-                                 "so a Mass-5 wall cannot lay its danger panels.", _shape.Config);
+                if (!_warnedNoChannel)
+                {
+                    _warnedNoChannel = true;
+                    Debug.LogWarning("[SerpentWallAssembler] SeedWallActionSO has no Prism Spawn Channel, " +
+                                     "so a Mass-5 wall cannot lay its danger panels.", _shape.Config);
+                }
                 return;
             }
 
-            // Runs on every brick landing once a wall is locked: reuse one set, no allocation.
-            var cells = _cellScratch;
-            cells.Clear();
-            foreach (var site in _members.Keys)
-                for (int dx = -1; dx <= 0; dx++)
-                for (int dy = -1; dy <= 0; dy++)
-                    cells.Add(new Vector2Int(site.x + dx, site.y + dy));
-
-            foreach (var cell in cells)
+            while (s_panelBudget > 0 && _pool.TryNextSeal(out var cell))
             {
-                if (!CornerStanding(cell.x, cell.y) || !CornerStanding(cell.x + 1, cell.y) ||
-                    !CornerStanding(cell.x + 1, cell.y + 1) || !CornerStanding(cell.x, cell.y + 1))
-                    continue;
-                if (_panels.TryGetValue(cell, out var existing) && IsAlive(existing.Prism, existing.BornAt))
-                    continue;
+                // An ended wall lays no panel at its seed; the hole is queued again if the wall is held again.
+                if (!active && SerpentWallEdgePool.TouchesSeed(cell)) continue;
+                if (_panels.TryGetValue(cell, out var existing) && IsAlive(existing.Prism, existing.BornAt)) continue;
+                if (!CornersAlive(cell)) continue;
 
                 var panel = LayPanel(channel, cell);
-                if (panel) _panels[cell] = new Panel
+                s_panelBudget--;
+                if (!panel) continue;
+                if (existing == null) _panelCells.Add(cell);
+                else if (HasRef(existing.Prism)) s_claimed.Remove(existing.Prism);
+                _panels[cell] = new Panel
                 {
                     Prism = panel,
                     BornAt = panel.prismProperties != null ? panel.prismProperties.TimeCreated : 0f,
                 };
+                s_claimed.Add(panel);
             }
         }
 
-        bool CornerStanding(int i, int j)
+        bool CornersAlive(Vector2Int cell) =>
+            CornerAlive(cell.x, cell.y) && CornerAlive(cell.x + 1, cell.y) &&
+            CornerAlive(cell.x + 1, cell.y + 1) && CornerAlive(cell.x, cell.y + 1);
+
+        bool CornerAlive(int i, int j)
         {
-            if (i == 0 && j == 0) return IsActive;
-            return _members.TryGetValue(new Vector2Int(i, j), out var m) && m.Landed && IsAlive(m.Prism, m.BornAt);
+            if (i == 0 && j == 0) return true;   // the seed: Update has just confirmed it alive
+            if (!_members.TryGetValue(new Vector2Int(i, j), out var m) || !m.Landed) return false;
+            if (IsAlive(m.Prism, m.BornAt)) return true;
+            Release(m);
+            return false;
+        }
+
+        /// <summary>A few panels a sweep, round-robin: one that was shot out is forgotten, and its hole, if still
+        /// closed, is queued to be sealed again.</summary>
+        void CheckLostPanels()
+        {
+            int checks = Mathf.Min(_shape.Config.PanelChecksPerSweep, _panelCells.Count);
+            for (int k = 0; k < checks && _panelCells.Count > 0; k++)
+            {
+                if (_panelCursor >= _panelCells.Count) _panelCursor = 0;
+                var cell = _panelCells[_panelCursor];
+                var panel = _panels[cell];
+                if (IsAlive(panel.Prism, panel.BornAt)) { _panelCursor++; continue; }
+
+                if (HasRef(panel.Prism)) s_claimed.Remove(panel.Prism);
+                _panels.Remove(cell);
+                int last = _panelCells.Count - 1;
+                _panelCells[_panelCursor] = _panelCells[last];
+                _panelCells.RemoveAt(last);
+                _pool.QueueSeal(cell);
+            }
         }
 
         /// <summary>Same ordering contract as ScarabSwitch.TryLay: ChangeTeam (never the Domain

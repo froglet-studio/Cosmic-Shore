@@ -336,8 +336,11 @@ namespace CosmicShore.Gameplay
             var rot = Quaternion.LookRotation(normal, up);
             _combAt = at;
             _combNormal = normal;
-            var scale = spawner.TrailBaseScale;
-            float sp = _cfg.HiveCellSpacing, root3 = Mathf.Sqrt(3f);
+            // Mass = substance (canon finding:tempo-leaks, 2026-12-11): a heavier hull lays a bigger comb - every prism and
+            // the spacing between them grow together, so the comb keeps its shape and the board still maps cell for cell.
+            float size = _cfg.CombSizeFor(_status);
+            var scale = spawner.TrailBaseScale * size;
+            float sp = _cfg.HiveCellSpacing * size, root3 = Mathf.Sqrt(3f);
             for (int i = 0; i < DynamoCore.CellCount; i++)
             {
                 var x = _hive.Cells[i];

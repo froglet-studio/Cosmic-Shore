@@ -446,6 +446,7 @@ rider's own velocity, no stick steering). A single tunnel or a **Soliton Network
 |---|---|---|
 | FTUE | Quest Graph Editor, Dialogue Editor, Layout All Phases (Rows) | The FTUE quest graph and its dialogue, authored in place. |
 | Utilities | Find Asset by GUID, Force Re-Serialize All ScriptableObjects, Audit Stray Network Objects | Project-wide lookups and integrity checks. |
+| Utilities | **Froglet Atlas** | The atlas and Unity speak the same ids: the selected asset's atlas id with Open in atlas, and a card's Unity button selects the asset here. A reader. See `Docs/LoopAtlas/VIEWS.md` §5.9. |
 | Build | **Pending Tool Changes** | Uncommitted asset output from editor tools. Validate, push, retire. The last gate before a branch ships. |
 | Build | **Source Control** | GitHub Desktop's day-to-day work inside the editor (changes with diffs, commit, discard, history, branches, fetch / pull / push, update from bleeding-edge, open the pull request on GitHub) plus the checks Desktop never runs, before every commit and push: `Tools/Build/push_checks.py` (stale base, FMOD events saved nowhere, Unity re-saves that collide with branches in flight, junk, build-scene / define / package changes, .meta pairs, conflict markers, huge files) and the /ship gates (`Tools/Build/ship_gates.py`). Finds the git GitHub Desktop bundles when none is on PATH; needs Python 3 for the checks. A git client, not an asset writer: no ledger, no ship panel. See `Docs/SOURCE_CONTROL.md`. |
 | Game Modes | **Game Mode Prefab Kit** | The prefabs a new game-mode scene needs; Add to Scene / Open Prefab / Validate, plus cross-scene drift detection and consolidation. See `Docs/GAMECANVAS.md`. |
@@ -484,6 +485,7 @@ rider's own velocity, no stick steering). A single tunnel or a **Soliton Network
 | Launch Amoebius (builds and opens the engine) | `Assets/_Scripts/Editor/LaunchAmoebius.cs` |
 | Auto-discovery | `Assets/_Scripts/Editor/FrogletTools/FrogletToolRegistry.cs` |
 | Metadata attribute | `Assets/_Scripts/Editor/FrogletTools/FrogletToolAttribute.cs` |
+| Froglet Atlas window and its id rules | `Assets/_Scripts/Editor/Atlas/FrogletAtlasWindow.cs`, `Assets/_Scripts/Editor/Atlas/AtlasIds.cs` |
 | Shared palette / widgets | `Assets/_Scripts/Editor/FrogletTools/FrogletEditorPalette.cs` |
 | Ship panel (Validate & Push / Retire Tool) | `Assets/_Scripts/Editor/FrogletTools/FrogletToolShipPanel.cs` |
 | Tool-output ledger | `Assets/_Scripts/Editor/FrogletTools/FrogletToolChangeLedger.cs` |
