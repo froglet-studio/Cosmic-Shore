@@ -31191,3 +31191,8 @@ Branch `claude/atlas-coop-rung`. `ScoreboardCoopRung` copies the scoreboard's mo
 Branch `claude/atlas-vessel-flower`. Code only: the scoreboard's petal line and the Hangar card's three-petal flower are built in code (no prefab edit). Not run in Unity: refcompile only.
 - [ ] Win a hull's Time game at Intensity 3 (e.g. Squirrel, Skim Race I3). The scoreboard shows "Squirrel's Time petal is lit" centred under the header rule, clear of the pilot list; Play it again and win: the line does not return. Win at I2: no line.
 - [ ] Menu > Hangar: that hull's card shows a small three-petal flower in its lower-right corner, one petal lit (TextLight), two dim (InactiveLight); it does not overlap the name / status lines at phone 390x844 and PC 16:9. Other hulls show three dim petals. Restart the app: the petal stays lit (HANGAR_DATA `Petals`).
+
+## What's new: Update 0.4, vessels retuned (Loop Atlas era.meta, 2026-12-11)
+
+Branch `claude/atlas-whats-new-vessels`. A new top entry in `Assets/Resources/WhatsNew.asset` (id 0.4) and the window's "Also" list flowing into two columns past four lines (code only). Not run in Unity: refcompile only.
+- [ ] Menu at rest after the update: What's new opens by itself once on "Vessels retuned"; the twelve Also lines stand in two columns of six, none cut short with "...", the last row clear of Close at PC 16:9 and phone 390x844. Close, restart the app: it does not open again. Settings > What's new still opens it; Update 0.3 (Voyages) still shows its three Also lines in one column and its Set sail button only when it is newest (it is not now).

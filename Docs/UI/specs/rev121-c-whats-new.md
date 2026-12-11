@@ -45,6 +45,10 @@ per update: version, name, date, line, features, also, button words). Sizes as t
 line 18, feature title 20, feature line and also 15, buttons 18. The version line is "{version}  -  {date}": the board's
 middle dot is not in the menu font (voyage_slice.json: printable ASCII only).
 
+"Also in this update" stands in one column up to four lines; more flow into two equal columns, 4 apart instead of 8
+(2026-12-11, Update 0.4, which names the eleven vessels its meta turn changed). Each line is one row, never wrapped:
+keep a line within about 60 characters when an entry has more than four.
+
 ## Icons
 
 None. The keycaps (B, A) are the kit's outlined boxes.
