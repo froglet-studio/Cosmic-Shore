@@ -249,7 +249,7 @@ aside p{margin:0 0 8px}
 .chip .dot{width:8px;height:8px;border-radius:50%;flex:none}
 .chip.go{border-color:var(--cta);color:var(--cta)}
 .acts{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px}.act{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:7px;padding:3px 9px;cursor:pointer}.act:hover:not([disabled]){border-color:var(--sel)}.act[disabled]{opacity:.4;cursor:default}
-.wbs{margin:0 0 6px}.wbform{border:1px solid var(--cta);border-radius:10px;padding:8px 10px;margin:6px 0 10px;background:var(--deep)}.wbform label{display:block;font-size:12px;color:var(--soft);margin-top:6px}.wbform input,.wbform select,.wbform textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:13px;margin-top:2px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surf);color:var(--ink)}.wbform .row{display:flex;gap:6px;margin-top:8px}
+.wbs{margin:0 0 6px}.wbform{border:1px solid var(--cta);border-radius:10px;padding:8px 10px;margin:6px 0 10px;background:var(--deep)}.wbform label{display:block;font-size:12px;color:var(--soft);margin-top:6px}.wbform input,.wbform select,.wbform textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:13px;margin-top:2px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surf);color:var(--ink)}.wbform .row{display:flex;gap:6px;margin-top:8px}.askform .sugg{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.askform .sugg button{font-size:12px;text-align:left;white-space:normal;max-width:100%}.askform .ans{margin:8px 0 2px;line-height:1.5}.askform .ans .chip{margin:0 2px;padding:1px 6px;font-size:11px}.askform .ans p{margin:0 0 6px}.askform .ans ul{margin:0 0 6px;padding-left:18px}
 #here{display:inline-flex;gap:3px;align-items:center}
 #here button{width:24px;height:24px;border-radius:50%;border:2px solid var(--bg);background:var(--c-ruby);color:var(--on-cta);font:700 11px "Chakra Petch",sans-serif;cursor:pointer;padding:0}
 #savedpop{position:absolute;right:12px;top:8px;z-index:6;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:10px;width:260px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:13px}
@@ -3415,7 +3415,7 @@ function actionsHTML(p, r) {
   const bar = (WB.data.actions || []).map(a => `<button class="act" data-act="${esc(a.id)}" title="${esc(a.does || '')}"${can[a.id] ? '' : ' disabled'}>${esc(a.label)}</button>`).join('');
   const forms = wbs.filter(w => w.fields && !w.action).map(w => `<button class="chip go" data-wbf="${esc(w.id)}" title="${esc(w.does || '')}">✎ ${esc(w.name)}</button>`).join('');
   let h = `<div class="acts">${bar}</div>${forms ? `<div class="wbs">${forms}</div>` : ''}`;
-  if (WB.open && WB.open.p === p) h += WB.open.w.id === 'build' ? buildHTML(p, r) : wbFormHTML(WB.open.w, p, r);
+  if (WB.open && WB.open.p === p) h += WB.open.w.id === 'build' ? buildHTML(p, r) : WB.open.w.id === 'ask' ? askHTML(p, r) : wbFormHTML(WB.open.w, p, r);
   return h + proposalsHTML(p);
 }
 function optList(ids, vid) { return ids.map(id => `<option value="${esc(labelOf(homeOf(id, vid) || vid, id))}">`).join(''); }
@@ -3429,6 +3429,7 @@ function wbFormHTML(w, p, r) {
   const field = f => {
     let v = '', list = '';
     if (f.from === 'card-name') v = ctx.name;
+    const pre = WB.open && WB.open.pre && WB.open.pre[f.id]; if (pre != null && !f.choices) v = String(pre);  // Turn into idea (Ask) fills the form
     // a loop edited in place: its layers' text and its steps, as they stand, ready to change
     if (f.from && f.from.startsWith('fact:') && r) v = ((r.f || []).find(x => x[0] === f.from.slice(5)) || [])[1] || '';
     if (f.from === 'card-steps' && r && r.loop && r.loop.ph) v = r.loop.ph.join('\n');
@@ -3437,7 +3438,7 @@ function wbFormHTML(w, p, r) {
     if (f.pick === 'material') list = allMats.slice(0, 400).map(([, x]) => `<option value="${esc(x.n)}">${esc(((x.f || [])[0] || [])[1] || '')}</option>`).join('');
     const dl = list ? `wbl-${w.id}-${f.id}` : '';
     const inp = f.long ? `<textarea data-f="${esc(f.id)}" rows="${Math.min(8, Math.max(3, Math.ceil(v.length / 46) + (v.match(/\n/g) || []).length))}">${esc(v)}</textarea>`
-      : f.choices ? `<select data-f="${esc(f.id)}">${f.choices.map(c => `<option>${esc(c)}</option>`).join('')}</select>`
+      : f.choices ? `<select data-f="${esc(f.id)}">${f.choices.map(c => `<option${WB.open && WB.open.pre && WB.open.pre[f.id] === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>`
       : `<input data-f="${esc(f.id)}" value="${esc(v)}"${dl ? ` list="${dl}"` : ''}>${dl ? `<datalist id="${dl}">${list}</datalist>` : ''}`;
     return `<label>${esc(f.label)}${inp}</label>`;
   };
@@ -3480,7 +3481,7 @@ function wireActs(el, p, r) {
     if (a === 'spark') { const w = wbFor(p, r).find(x => x.action === 'spark'); if (w) { const item = /^I:(?!P\d|loop\/)/.test(p.id) ? p.id.slice(2) : null; WB.open = {p, w: Object.assign({}, w, {area: p.vid === 'lore' ? 'lore' : VIEW_AREA[p.vid] || w.area || 'game', from: item})}; renderPanel(); } }
     if (a === 'test' && wbFor(p, r).find(x => x.action === 'test')) { WB.open = {p, w: Object.assign({}, wbFor(p, r).find(x => x.action === 'test'))}; renderPanel(); }
     else if (a === 'test') copyText(`In froglet-studio/Cosmic-Shore, check ${ctx.name} (${p.id}${ctx.path}) works as described: find its tests (Assets/_Scripts/Tests/Editor/, the Tools/Build checks that read it), run the ones that cover it, add a missing one, and show a still or a short clip if it is something you see. Say plainly which checks really ran.`);
-    if (a === 'ask') copyText(`In froglet-studio/Cosmic-Shore, tell me about ${ctx.name} (${p.id}${ctx.path}, ${viewName(p.vid)} view of the Froglet Atlas): what it is, who works on it, what uses it and what it uses, and what is open on it. Read the code and docs, not memory.`);
+    if (a === 'ask') { WB.open = WB.open && WB.open.p === p && WB.open.w.id === 'ask' ? null : {p, w: {id: 'ask'}}; askPrep(p, r); renderPanel(); }
     if (a === 'unity') { const up = unityPath(p, r); if (up) { const s = `atlas:${p.id} ${up}`; (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(() => toastMsg('Copied for Unity: the Froglet Atlas window (FrogletTools > Atlas) selects it.'), () => toastMsg(s)); } }
     if (a === 'build') { WB.open = WB.open && WB.open.p === p && WB.open.w.id === 'build' ? null : {p, w: {id: 'build'}}; renderPanel(); }
     if (a === 'measure') { const l = A.index.lenses.find(x => x.view === p.vid); if (l) { $('#lens').value = l.id; $('#lens').onchange({target: $('#lens')}); toastMsg('Coloured by ' + l.name + '.'); } }
@@ -3498,11 +3499,158 @@ function wireActs(el, p, r) {
     else copyText(`In froglet-studio/Cosmic-Shore, make an Android dev build for testing ${cardCtx(p, r).name} (${p.id}): /androidbuild from the branch it is on (bleeding-edge unless a PR names another), and post the link. Its Amoebius test scenes: ${ids}.`);
   });
   const bc = el.querySelector('[data-bclose]'); if (bc) bc.onclick = () => { WB.open = null; renderPanel(); };
-  const f = el.querySelector('.wbform:not([data-scform])'); if (!f || !WB.open || WB.open.w.id === 'build') return;
+  wireAsk(el, p, r);
+  const f = el.querySelector('.wbform:not([data-scform]):not(.askform)'); if (!f || !WB.open || WB.open.w.id === 'build' || WB.open.w.id === 'ask') return;
   const w = WB.open.w;
   f.querySelector('[data-wbclose]').onclick = () => { WB.open = null; renderPanel(); };
   f.querySelector('[data-wbcopy]').onclick = () => copyText(fillT(w.prompt, wbVals(f, p, r)));
   f.querySelector('[data-wbsend]').onclick = async () => { const v = wbVals(f, p, r); const fields = {}; f.querySelectorAll('[data-f]').forEach(x => { fields[x.dataset.f] = x.value.trim().slice(0, 2000); }); if (await sendIdea(fillT(w.title || w.name, v), (w.area_from && cardFact(r, w.area_from)) || w.area || 'art', fillT(w.note, v), {on: p.id, wb: w.id, fields, ...(w.from ? {from: w.from} : {})})) { WB.open = null; renderPanel(); } };
+}
+// ------------------------------------------------------------------------------------------------ Ask: a question to the card
+// The card's Ask action (workbenches.yaml `ask`): a person types a question and gets a short answer from the viewer's own
+// Claude (the page's `sample` capability, with their consent; one request per press, never a loop), built only from what
+// the page already holds: the card's facts, its relations by name and kind, the excerpts of its Read about it docs (the
+// Docs view's section text, already capped near 400 characters each) and its Insights. Claude cites ids as [[id]]; the
+// page shows each as a chip and drops an id it was not given. Where sampling does not exist (froglet.games, an old
+// runtime) the panel still offers the questions and "Copy as prompt". Turn into idea opens Spark prefilled (a
+// `requests` row only, PROCESS.md).
+const ASK = {sample: undefined, by: {}};
+function askSampler() {
+  if (ASK.sample !== undefined) return ASK.sample;
+  if (!window.claude || !window.claude.use) { ASK.sample = null; return null; }
+  ASK.sample = 'waiting';
+  Promise.race([window.claude.use('sample'), new Promise(res => setTimeout(() => res('late'), 20000))])
+    .then(s => { if (s === 'late') { ASK.sample = undefined; return; } ASK.sample = s || null; if (WB.open && WB.open.w.id === 'ask') renderPanel(); })
+    .catch(() => { ASK.sample = null; if (WB.open && WB.open.w.id === 'ask') renderPanel(); });
+  return ASK.sample;
+}
+// three questions per kind, so the action shows what it can do
+const ASK_Q = [
+  [/^V:/, ['What makes this vessel different from the others in its element?', 'Which games and loops show it best, and which are missing?', 'What would break if we changed one of its abilities?']],
+  [/^A:/, ['What does this ability do in a game, step by step?', 'Which games lean on it the most?', 'What would break if we changed it?']],
+  [/^G:/, ['How does a player win this game, in plain words?', 'Which vessels fit it best, and why?', 'What is untested or unclear about it?']],
+  [/^(L:|loop)/, ['Why does this loop exist: what does it give the player?', 'Which games and vessels run it?', 'Where is it weak or unproven?']],
+  [/^(s:|f:Docs|d:Docs)/, ['What does this doc decide, in three lines?', 'Which docs disagree with it?', 'What does it shape in the game?']],
+  [/^P:/, ['What does this person work on most?', 'Who should they talk to about their current work?', 'What is open on their work right now?']],
+  [/^insight:/, ['Why does this insight matter?', 'What is the smallest change that resolves it?', 'Who should look at it?']],
+  [/^(pm:|task:)/, ['What is this task really asking for?', 'Which docs and code does it touch?', 'What would done look like?']],
+  [/^law:/, ['What does this law forbid, with an example?', 'Where does the game break it today?', 'Which decisions rest on it?']],
+  [/./, ['What is this, in plain words?', 'What uses it and what does it use?', 'Which docs disagree about this?']],
+];
+function askSuggest(p, r) {
+  const kind = r && r.k;
+  const byKind = {vessel: 0, ability: 1, game: 2, loop: 3, sec: 4, md: 4, doc: 4, person: 5, insight: 6, task: 7, law: 8};
+  if (kind in byKind) return ASK_Q[byKind[kind]][1];
+  return (ASK_Q.find(([re]) => re.test(p.id)) || ASK_Q[ASK_Q.length - 1])[1];
+}
+function askPrep(p, r) {
+  askSampler();
+  const rel = (r && r.r) || {};
+  // load the Docs and Insights views now, so their text is there when the person presses Ask
+  if ((rel.read || []).length && A.views.docs && !A.views.docs.recs) loadView('docs').catch(() => {});
+  if ((rel.insights || []).length && A.views.insights && !A.views.insights.recs) loadView('insights').catch(() => {});
+}
+const clip = (t, n) => { t = String(t == null ? '' : t).replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
+// the card as compact text, and the ids Claude may cite
+function askContext(p, r) {
+  const ids = new Set([p.id]), lines = [];
+  const nameOf = id => { const hv = homeOf(id, p.vid); const x = hv ? rec(hv, id) : null; return {x, hv, n: x ? x.n : id.replace(/^[a-z]+:/i, '').split(/[/#|]/).pop()}; };
+  lines.push(`CARD [[${p.id}]] ${clip(r.n, 120)} (a ${r.k || 'thing'} in the ${viewName(p.vid)} view${r.path ? ', file ' + r.path : ''})`);
+  if (r.d || r.sum) lines.push('About: ' + clip(r.d || r.sum, 500));
+  const facts = (r.f || []).filter(f => f[1] != null && f[1] !== '' && f[1] !== '—').slice(0, 16);
+  if (facts.length) lines.push('Facts: ' + facts.map(f => `${f[0]}: ${clip(f[1], 140)}`).join('; '));
+  if (r.p && r.p !== p.vid) { ids.add(r.p); lines.push(`Inside: [[${r.p}]] ${clip(nameOf(r.p).n, 80)}`); }
+  const rel = r.r || {}, skip = new Set(['read', 'insights']);
+  let budget = 70;
+  for (const [k, list] of Object.entries(rel)) {
+    if (skip.has(k) || !Array.isArray(list) || !list.length || budget <= 0) continue;
+    const take = list.slice(0, Math.min(8, budget)); budget -= take.length;
+    lines.push(`${relLabel(p.vid, k)}: ` + take.map(id => { ids.add(id); const o = nameOf(id); return `[[${id}]] ${clip(o.n, 60)}${o.x && o.x.k && o.x.k !== 'missing' ? ' (' + o.x.k + ')' : ''}`; }).join(', ') + (list.length > take.length ? ` (+${list.length - take.length} more)` : ''));
+  }
+  if ((r.c || []).length) lines.push('Holds: ' + r.c.slice(0, 10).map(id => { ids.add(id); return `[[${id}]] ${clip(nameOf(id).n, 50)}`; }).join(', ') + (r.c.length > 10 ? ` (+${r.c.length - 10} more)` : ''));
+  const D = A.views.docs && A.views.docs.recs;
+  const docs = (rel.read || []).slice(0, 6);
+  if (docs.length) {
+    lines.push('READ ABOUT IT (doc excerpts, best first):');
+    for (const id of docs) { ids.add(id); const x = D && D[id]; const up = x && x.p && D[x.p]; lines.push(`- [[${id}]] ${up && /^f:/.test(x.p) ? clip(up.n, 60) + ' › ' : ''}${clip(x ? x.n : id, 80)}${x && x.d ? ': ' + clip(x.d, 420) : ''}`); }
+  }
+  const I = A.views.insights && A.views.insights.recs;
+  const ins = (rel.insights || []).slice(0, 5);
+  if (ins.length) {
+    lines.push('INSIGHTS (what the checks found):');
+    for (const id of ins) { ids.add(id); const x = I && I[id]; const todo = x ? ((x.f || []).find(f => f[0] === 'Do this') || [])[1] : ''; lines.push(`- [[${id}]] ${clip(x ? x.n : id, 160)}${todo ? '. Do this: ' + clip(todo, 200) : ''}`); }
+  }
+  return {text: lines.join('\n'), ids};
+}
+function askPrompt(q, ctx) {
+  return `You answer questions about one card of the Froglet Atlas, the map of the game studio Froglet's game Cosmic Shore (vessels, games, loops, docs, people, insights). Use ONLY the card below; do not invent facts. Answer in plain words, at most 120 words, in short sentences or a few bullet lines starting with "- ". After each claim put the id it came from in double brackets, exactly as given, like [[V:Angler]]. Cite only ids that appear in the card. If the card does not hold the answer, say so in one line and name the doc or relation (by id) most likely to have it.\n\n${ctx.text}\n\nQUESTION: ${clip(q, 400)}`;
+}
+// the answer as HTML: escaped text, **bold**, bullet lines, and [[id]] as chips (unknown ids dropped)
+function askAnswerHTML(text, ids, vid) {
+  const one = line => esc(line).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[\[([^\]\s]{1,200})\]\]/g, (m, raw) => {
+    const id = raw.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+    return ids.has(id) ? chipFor(id, vid) : '';
+  });
+  const ls = String(text || '').split(/\n+/).map(l => l.trim()).filter(Boolean);
+  let h = '', inList = false;
+  for (const l of ls) {
+    const b = /^[-*•]\s+/.test(l);
+    if (b && !inList) { h += '<ul>'; inList = true; } else if (!b && inList) { h += '</ul>'; inList = false; }
+    h += b ? `<li>${one(l.replace(/^[-*•]\s+/, ''))}</li>` : `<p>${one(l)}</p>`;
+  }
+  return h + (inList ? '</ul>' : '');
+}
+function askCopyText(p, r, q) {
+  const ctx = cardCtx(p, r);
+  return `In froglet-studio/Cosmic-Shore, about ${ctx.name} (${p.id}${ctx.path}, ${viewName(p.vid)} view of the Froglet Atlas): ${q || 'tell me what it is, who works on it, what uses it and what it uses, and what is open on it'}. Read the code and docs, not memory, and name the files you used.`;
+}
+function askHTML(p, r) {
+  const st = ASK.by[p.id] || (ASK.by[p.id] = {q: '', a: '', busy: false, err: ''});
+  const s = askSampler(), live = s && s !== 'waiting';
+  const note = s === 'waiting' ? 'Checking whether Claude can answer here…' : live ? 'Your own Claude answers from this card only: its facts, relations, Read about it docs and Insights. Each claim links to the node it came from.' : 'Asking Claude is not available on this page here (it works on the atlas on claude.ai). Copy as prompt hands the question to a Claude session.';
+  return `<div class="wbform askform"><b>Ask about ${esc(r.n)}</b>
+    <div class="sugg">${askSuggest(p, r).map((q, i) => `<button class="chip go" data-askq="${i}">${esc(q)}</button>`).join('')}</div>
+    <input data-askin placeholder="Ask a question about this card" value="${esc(st.q)}" maxlength="400">
+    <div class="row"><button class="act" data-askgo${live && !st.busy ? '' : ' disabled'}>${st.busy ? 'Claude is reading the card…' : 'Ask'}</button><button class="act" data-askcopy>Copy as prompt</button><button class="act" data-askclose>Close</button></div>
+    ${st.err ? `<p class="note warn" style="font-size:12px">${esc(st.err)}</p>` : ''}
+    ${st.a ? `<div class="ans">${askAnswerHTML(st.a, st.ids || new Set(), p.vid)}</div><div class="row"><button class="act" data-askidea${wbFor(p, r).find(x => x.action === 'spark') ? '' : ' disabled'} title="Open Spark with this question and answer filled in: it proposes an idea grown from this card">Turn into idea</button></div>` : ''}
+    <p class="muted" style="font-size:11px">${esc(note)}</p></div>`;
+}
+function wireAsk(el, p, r) {
+  const f = el.querySelector('.askform'); if (!f) return;
+  const st = ASK.by[p.id], inp = f.querySelector('[data-askin]');
+  inp.oninput = () => { st.q = inp.value; };
+  const go = async () => {
+    const s = ASK.sample; st.q = inp.value.trim(); if (!st.q || !s || s === 'waiting' || st.busy) return;
+    st.busy = true; st.err = ''; st.a = ''; renderPanel();
+    // the Docs and Insights text, if it is still loading (a few seconds at most; names alone otherwise)
+    const wait = ['docs', 'insights'].filter(v => A.views[v] && !A.views[v].recs && A.views[v].loading).map(v => A.views[v].loading.catch(() => null));
+    if (wait.length) await Promise.race([Promise.all(wait), new Promise(res => setTimeout(res, 6000))]);
+    const ctx = askContext(p, r); st.ids = ctx.ids;
+    try {
+      const out = await s(askPrompt(st.q, ctx), {modelTier: 'default', onText: o => { st.a = o.text; const box = document.querySelector('.askform .ans'); if (box && S.sel === p) box.innerHTML = askAnswerHTML(st.a, st.ids, p.vid); else if (S.sel === p) renderPanel(); }});
+      st.a = (out && out.text) || st.a || '';
+      if (!st.a) st.err = 'Claude gave no answer. Try asking it another way.';
+    } catch (e) {
+      st.err = e && e.code === 'not_granted' ? 'Claude was not allowed here. Copy as prompt asks a Claude session instead.' : e && e.code === 'rate_limited' ? 'Claude is busy: wait a minute, then ask again.' : 'Claude could not answer: ' + ((e && e.message) || e);
+      if (e && e.text) st.a = e.text;
+    }
+    st.busy = false; if (S.sel === p) renderPanel();
+  };
+  f.querySelectorAll('[data-askq]').forEach(b => b.onclick = () => { inp.value = st.q = askSuggest(p, r)[+b.dataset.askq]; if (ASK.sample && ASK.sample !== 'waiting') go(); else inp.focus(); });
+  inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
+  f.querySelector('[data-askgo]').onclick = go;
+  f.querySelector('[data-askcopy]').onclick = () => copyText(askCopyText(p, r, inp.value.trim()));
+  f.querySelector('[data-askclose]').onclick = () => { WB.open = null; renderPanel(); };
+  const idea = f.querySelector('[data-askidea]');
+  if (idea) idea.onclick = () => {
+    const w = wbFor(p, r).find(x => x.action === 'spark'); if (!w) return;
+    const plain = String(st.a || '').replace(/\[\[([^\]\s]+)\]\]/g, (m, id) => st.ids && st.ids.has(id) ? `(${id})` : '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+    const item = /^I:(?!P\d|loop\/)/.test(p.id) ? p.id.slice(2) : null;
+    WB.open = {p, w: Object.assign({}, w, {area: p.vid === 'lore' ? 'lore' : VIEW_AREA[p.vid] || w.area || 'game', from: item}),
+      pre: {kind: 'A question to answer', idea: clip(st.q, 200), more: clip(`Asked on the card; Claude answered from the atlas: ${plain}`, 1900)}};
+    renderPanel();
+  };
 }
 // ------------------------------------------------------------------------------------------------ build and test from the card
 // Amoebius test scenes (views/scenes.json from Port/tools/amoebius_scenes.py): every arcade and arena card at each

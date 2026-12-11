@@ -165,7 +165,8 @@ This run puts all of it into the model and keeps proposing. Map = https://claude
    kept (`code/index.json`, `code/views/`, the shards). Republish with the capabilities in `PROCESS.md`'s table:
    `{db: {rules: [notes, requests, pins: write interact; verdicts, decisions, applied, moves: write admin;
    moves/{self}, passes/{self}: write interact; all read view]},
-   user: {scopes: ["profile"]}}`.
+   user: {scopes: ["profile"]}, sample: {}}` (`sample` is the card's Ask action: the viewer's own Claude answers from the card;
+   declare it before publishing a page that uses it).
 8. Finish with a short summary: what was applied, proposed, started, and the PR links.
 
 ## 8b. Live run (a session started by a press on the atlas)
