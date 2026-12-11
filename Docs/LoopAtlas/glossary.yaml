@@ -70,17 +70,26 @@ terms:
 - id: view
   term: view
   group: hub
-  is: One way of slicing the studio, shown as one tab of the atlas (Loops, Code, Fleet, Games, People, Time, ...).
+  is: One way of slicing the studio, chosen in the view picker (Loops, Code, Fleet, Games, People, Time, ...).
     A view is a tree of nodes under one root.
   code: views-out/<view>/view.json, Tools/Build/froglet_atlas/views/<view>.py, VIEWS.md section 9
   aka: [tab]
   see: [view-tabs, record, generator]
 - id: view-tabs
-  term: view tabs
+  term: view picker
   group: hub
-  is: The row of tabs across the top of the atlas, one per view, plus a tab per workbench.
-  aka: [the switcher]
-  see: [view, workbench]
+  is: How you choose a view. The top bar names the view you are in (with its shelf) and the views you used last;
+    clicking the name, or pressing V, opens every view on its shelf, with the atlas's other pages beside them.
+  code: page/froglet.template.html (view picker), model/shelves.yaml
+  aka: [view tabs, the switcher, All views]
+  see: [view, shelf, workbench]
+- id: shelf
+  term: shelf
+  group: hub
+  is: One group of views in the view picker, named for the question its views answer (The game, How it is made, What
+    happens next, Who and when, Where it is written). Every view sits on exactly one shelf.
+  code: Docs/LoopAtlas/model/shelves.yaml -> atlas.json `shelves`; `froglet_atlas check` names a view on no shelf
+  see: [view-tabs, view]
 - id: node
   term: node
   group: hub
