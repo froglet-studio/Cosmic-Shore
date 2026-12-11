@@ -1638,7 +1638,7 @@ function drawSteps(p, X, Y, R) {
   const col = EDGE.feeds.c, lw = Math.max(1, Math.min(2.4, R / 260)), dim = dimmed(p) ? 0.3 : 1;
   g.save();
   // lines from each step to the loops that happen in it
-  if (R > 120) {
+  if (R > 120 && !listy(p, R)) {  // a listed loop's loops are not drawn (drawListFace)
     g.globalAlpha = 0.28 * dim; g.strokeStyle = CSS.soft; g.lineWidth = 1;
     for (const k of p.stepRing || []) { const kl = loopOf(k); if (!kl || kl.at == null || kl.at >= m) continue;
       const a = ang(kl.at), sx = X + Math.cos(a) * R, sy = Y + Math.sin(a) * R, cx = X + k.x * R, cy = Y + k.y * R, kr = k.r * R, d = Math.hypot(sx - cx, sy - cy) || 1;
@@ -1731,6 +1731,32 @@ function drawKitFace(p, X, Y, R) {
     if (s2 !== txt) s2 = s2.replace(/\s*\S?$/, '') + '…';
     const y = y0 + i * lh; g.fillText(s2, X, y);
     if (e && EL_COLOR_MAP[e]) { const tw = g.measureText(s2).width; g.fillStyle = EL_COLOR_MAP[e]; g.beginPath(); g.arc(X - tw / 2 - fs * 0.55, y, fs * 0.28, 0, 2 * Math.PI); g.fill(); }
+  });
+  g.restore();
+}
+// a loop too small for its loops as circles lists them by name, in step order, with the step each happens in
+// a stepped loop lists its loops once they would draw smaller than 24 px (names cut to "Ark…"), names itself under 70 px
+function listy(p, R) {
+  if (p.vid !== 'loops' || p.kind !== 'node' || R > 160 || !stepped(p)) return false;
+  if (R <= 70) return !p.leaf;  // as before: names itself, and its kids are never laid out
+  if (!p.kids) kidsOf(p); if (p.leaf) return false; const ring = p.stepRing || [];
+  return ring.length ? Math.max(...ring.map(k => k.r)) * R < 24 : R <= 70;
+}
+function drawListFace(p, X, Y, R) {
+  const r = rec(p.vid, p.id); if (!r) return; const l = loopOf(p) || {};
+  const dim = dimmed(p) ? 0.3 : 1, fs = Math.max(9, Math.min(13, R / 8.5)), lh = fs * 1.28, w = R * 1.5;
+  const ring = p.stepRing || [], multi = new Set(ring.map(k => (loopOf(k) || {}).at)).size > 1;
+  const rows = [[(l.term || '').toUpperCase(), 't'], [r.n, 'h']].concat(ring.map(k => { const kl = loopOf(k) || {}; return [(multi && kl.at != null ? (kl.at + 1) + '  ' : '') + labelOf(k.vid, k.id), lyOf(rec(k.vid, k.id)) === 'prop' || lyOf(rec(k.vid, k.id)) === 'plan' ? 'p' : 'k']; }));
+  const fit = Math.max(3, Math.floor(R * 1.55 / lh)); let shown = rows;
+  if (rows.length > fit) { shown = rows.slice(0, fit - 1); shown.push(['+' + (rows.length - fit + 1) + ' more · zoom in', 'm']); }
+  const y0 = Y - (shown.length - 1) * lh / 2;
+  g.save(); g.globalAlpha = dim; g.textAlign = 'center'; g.textBaseline = 'middle';
+  shown.forEach(([txt, st], i) => {
+    if (!txt) return;
+    g.font = st === 't' ? '600 ' + Math.round(fs * 0.75) + 'px "Chakra Petch", sans-serif' : st === 'h' ? '600 ' + Math.round(fs * 1.2) + 'px Aldrich, sans-serif' : '500 ' + (st === 'm' ? Math.round(fs * 0.85) : fs) + 'px "Chakra Petch", sans-serif';
+    g.fillStyle = st === 't' ? (CSS['c-teal'] || CSS.soft) : st === 'h' || st === 'k' ? CSS.ink : CSS.soft;
+    let s2 = txt; while (s2.length > 4 && g.measureText(s2).width > w) s2 = s2.slice(0, -2); if (s2 !== txt) s2 = s2.replace(/\s*\S?$/, '') + '…';
+    g.fillText(s2, X, y0 + i * lh);
   });
   g.restore();
 }
@@ -2705,7 +2731,7 @@ function drawPlace(p, X, Y, R, depth) {
   // is one named circle with a count, never a blob of unreadable dots. Orbits, ladders and other forms keep their own.
   const closed = p.kind === 'bucket' || (p.kind === 'node' && r && r.c && r.c.length && p.vid !== 'loops' && /^(pack|rows)$/.test(formOf(p)));
   // a loop too small to show its loops legibly names itself (term and name) instead of a cluster of unreadable circles
-  const smallLoop = p.vid === 'loops' && p.kind === 'node' && !p.leaf && (R <= 70 && stepped(p) || R <= 90 && r && r.k === 'vessel' || R <= 190 && isKit(p));
+  const smallLoop = p.vid === 'loops' && p.kind === 'node' && !p.leaf && (listy(p, R) || R <= 90 && r && r.k === 'vessel' || R <= 190 && isKit(p));
   const ks = !smallLoop && R > (p.kind === 'card' ? 150 : p.vid === 'onboarding' && p.kind === 'node' && p.id !== 'onboarding' ? 110 : closed ? 40 : 14) ? kidsOf(p) : null;
   const dep = r && r.vs && p.kind === 'node' ? depictOf(p.vid, r.k) : null;
   const pic = dep ? paintDepict(r, dep, X, Y, R, !!(ks && ks.length), dim) : null;
@@ -2771,7 +2797,8 @@ function drawPlace(p, X, Y, R, depth) {
   else if (R > 14 && p.kind === 'node' && !r) { g.fillStyle = CSS.off; g.font = '12px "Chakra Petch"'; g.fillText('loading…', X, Y + R * 0.4); }
   if (R > 30 && stepped(p)) { if (!p.kids) kidsOf(p); drawSteps(p, X, Y, R); }
   if (p.kind === 'node') drawReps(p, X, Y, R);
-  if ((p.leaf || (p.vid === 'loops' && p.kind === 'node' && R <= 70 && stepped(p))) && R > 34) drawLeafFace(p, X, Y, R);
+  if ((p.leaf || (p.vid === 'loops' && p.kind === 'node' && listy(p, R) && (R <= 70 || !(p.stepRing || []).length))) && R > 34) drawLeafFace(p, X, Y, R);
+  else if (p.vid === 'loops' && p.kind === 'node' && R > 34 && listy(p, R)) drawListFace(p, X, Y, R);
   else if (p.vid === 'loops' && p.kind === 'node' && R <= 190 && R > 34 && isKit(p)) drawKitFace(p, X, Y, R);
 }
 function draw() {

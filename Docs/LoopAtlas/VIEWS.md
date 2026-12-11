@@ -474,7 +474,9 @@ top. A combo's chain goes round its rim as its steps, each diamond in the colour
 genome's colour, and its face lists what wakes it, when it is done and the dials the gene search tunes.
 A loop drawn under 70 px across names itself (term and name) instead of drawing its loops as unreadable circles;
 zoom in and its steps and loops appear.
-A round's kit under 190 px reads as a list: the picked vessel's verbs by element (the verbs that lead in that round
+A stepped loop whose loops would draw under 24 px (names cut to "Ark…") lists them by name instead, in step order with
+the step number, planned and proposed ones softer, "+N more · zoom in" when they do not fit; zoom in and the circles
+come back. A round's kit under 190 px reads as a list: the picked vessel's verbs by element (the verbs that lead in that round
 first, in bold) and a combo count, instead of a cluster of unreadable circles. On a stepped loop each loop wears the
 number of the step it happens in, on the side facing that step, when its loops span two steps or more; the faint
 tether from a step is drawn only when short, or for the picked loop. The fitted map sits above the loop bar.
