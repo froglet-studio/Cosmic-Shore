@@ -74,6 +74,14 @@ web build and provides the same `window.claude.use('db' | 'user' | 'room')` the 
 5. **Cut over.** Tell the team the new address, then stop republishing the artifact. The artifact can stay up,
    read-only, as the old copy.
 
+## The analytics hook-up that goes with the move
+
+Garrett asked (2026-12-09) for every loop to be measurable. 16 Current loops wait on an event the game does not send;
+14 events would cover them (a 15th measures inside Brood Rush), ranked by value, each with the method it fires in:
+the table is `Docs/Analytics/ANALYTICS_HANDOFF.md` section 10 (source: `Docs/LoopAtlas/instrumentation-plan.yaml`; in the atlas:
+Data view > Blind spots, and the `measurable` lens). Nine more loops need no code: they are `game_completed` split by
+`game_mode`, or the D1/D7 KPIs.
+
 ## Checks
 
 - `node --test Docs/LoopAtlas/web/server/test/*.test.mjs`: files behind roles, sign-in, `/api/me`, the database
