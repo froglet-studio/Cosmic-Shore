@@ -123,29 +123,35 @@ cells:
   ability: Rush
   verdict: ok
   reads: tempo
-  seen: More Time makes each rush cost less energy.
+  note: 'Since 2026-12-11 Time also owns Dig In''s refill (moved from Charge, numbers kept): Time is the hull''s whole
+    energy tempo.'
+  seen: More Time refills a spent rush faster and refills your energy faster while dug in.
 - vessel: Grizzly
   element: Charge
   ability: Dig In
-  verdict: 'off'
-  reads: tempo
-  note: 'Refilling energy faster is a rate: Time''s verb on the Charge slot.'
-  seen: More Charge refills energy faster while dug in.
+  verdict: ok
+  reads: strike
+  note: 'Fixed 2026-12-11: a trigger bomb fired while dug in blasts wider (x1 to x1.5); the refill rate moved to Time.'
+  seen: More Charge makes a bomb you fire while dug in blast wider.
 - vessel: Grizzly
   element: Mass
   ability: Weapon Systems
-  verdict: none
-  reads: '-'
-  note: No scaling right now.
-  seen: Mass does not change this ability right now.
+  verdict: ok
+  reads: substance
+  note: 'The Codex was stale: since 2026-11-18 Mass sets the energy the claw harvests from each enemy prism it lights
+    (x2.5). Judged as what the weapons gather for the team (Garrett 2026-11-16: Mass only grows what benefits your
+    team; destructive growth is not Mass), so no bigger-round scaling was added. A designer may still want a matter
+    reading here.'
+  seen: More Mass gives back more energy for every enemy prism the claw lights.
 - vessel: Grizzly
   element: Space
   ability: Trigger Bombs
-  verdict: none
-  reads: '-'
-  note: Its scaling and level 5 still sit on the charged cannon, which no longer has a button.
-  seen: 'Space does not change the trigger bombs yet: its scaling and level-5 still sit on the charged cannon, which no
-    longer has a button.'
+  verdict: ok
+  reads: reach
+  note: 'Fixed 2026-12-11: the retired cannon''s Space scaling moved to the bombs as the throw (muzzle speed x1 to
+    x1.35, so a bomb gets further out before you freeze it). The level-5 gate stays on the cannon: the bombs already
+    spare your own domain, so moving it would grant nothing.'
+  seen: More Space throws your bombs harder, so they get further out before you freeze them, and widens your skimmer.
 - vessel: Honeyguide
   element: Time
   ability: Slip
