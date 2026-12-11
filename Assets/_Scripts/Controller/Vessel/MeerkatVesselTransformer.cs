@@ -101,7 +101,7 @@ namespace CosmicShore.Gameplay
                 VesselStatus.Course = heading;
                 VesselStatus.Speed = rideSpeed;
                 _rodeLastFrame = true;
-                if (cameOut) LeaveRide(TrackedExitSpeed(rideSpeed, wormhole.RideExitMultiplier));
+                if (cameOut) LeaveRide(TrackedExitSpeed(rideSpeed, wormhole.RideExitMultiplier, wormhole.ExitCarryCap), wormhole.ExitBleedRate);
                 return;
             }
             if (wormhole && wormhole.StepNetwork(Time.deltaTime, out position, out rotation, out rideSpeed, out heading, out cameOut))
@@ -111,20 +111,43 @@ namespace CosmicShore.Gameplay
                 VesselStatus.Course = heading;
                 VesselStatus.Speed = rideSpeed;
                 _rodeLastFrame = true;
-                if (cameOut) LeaveRide(TrackedExitSpeed(rideSpeed, wormhole.RideExitMultiplier));   // the network's way out is published too
+                if (cameOut) LeaveRide(TrackedExitSpeed(rideSpeed, wormhole.RideExitMultiplier, wormhole.ExitCarryCap), wormhole.ExitBleedRate);   // the network's way out is published too
                 return;
             }
             if (_rodeLastFrame) LeaveRide(speed);
+            DropCarryOffLine(wormhole);
             base.MoveShip();
+        }
+
+        // proposal option D: the carried speed holds only along the line the tunnel threw the hull on
+        Vector3 _carryHeading;
+        bool _carrying;
+
+        void DropCarryOffLine(MeerkatSolitonExecutor wormhole)
+        {
+            if (!_carrying) return;
+            float cone = wormhole ? wormhole.ExitCarryConeDegrees : 0f;
+            if (speed <= CruiseSpeed + 0.5f) { _carrying = false; return; }
+            bool offLine = cone > 0f && Vector3.Angle(transform.forward, _carryHeading) > cone;
+            float brake = wormhole ? wormhole.AiCarryBrakeDegrees : 0f;
+            var ai = VesselStatus.AIPilot;
+            bool aiBrakes = brake > 0f && ai && VesselStatus.IsInitializedAsAI &&
+                            Vector3.Angle(transform.forward, ai.TargetPosition - transform.position) > brake;
+            if (!offLine && !aiBrakes) return;
+            _carrying = false;
+            SetSpeedTrackingRate(0f);   // off the line: back to the shipped ease toward cruise
         }
 
         /// <summary>Out of the tunnel: fly on from where it left the hull, at the speed it went in with.
         /// <paramref name="trackedSpeed"/> is in the transformer's own units (<see cref="VesselTransformer.TrackedSpeed"/>).</summary>
-        void LeaveRide(float trackedSpeed)
+        void LeaveRide(float trackedSpeed, float bleedRate = 0f)
         {
             _rodeLastFrame = false;
             AdoptCurrentMotion();   // the facing (and the vector model) from where the tunnel left the hull
             SetInitialSpeed(trackedSpeed);
+            if (bleedRate > 0f) SetSpeedTrackingRate(bleedRate);   // proposal option B: carry the slingshot
+            _carrying = bleedRate > 0f;
+            _carryHeading = transform.forward;
         }
 
         /// <summary>
@@ -136,11 +159,12 @@ namespace CosmicShore.Gameplay
         /// infinity (worst in a warp field's far side, where the scale grows the further out it flies). Never more than
         /// rideExitMultiplier x the cruise it is heading for, so nothing a tunnel is fed can compound.
         /// </summary>
-        float TrackedExitSpeed(float publishedExitSpeed, float exitMultiplier)
+        float TrackedExitSpeed(float publishedExitSpeed, float exitMultiplier, float carryCap = 0f)
         {
             float scale = throttleMultiplier * WarpFieldRuntime.ScaleAt(transform.position);
             float tracked = scale > 1e-3f ? publishedExitSpeed / scale : publishedExitSpeed;
-            float cap = Mathf.Max(0f, Mathf.Max(CurrentThrottleTarget, CruiseSpeed)) * Mathf.Max(1f, exitMultiplier);
+            float cap = Mathf.Max(0f, Mathf.Max(CurrentThrottleTarget, CruiseSpeed)) *
+                        (carryCap > 0f ? carryCap : Mathf.Max(1f, exitMultiplier));
             if (float.IsNaN(tracked) || float.IsInfinity(tracked)) tracked = cap;
             return Mathf.Clamp(tracked, 0f, cap);
         }
