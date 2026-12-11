@@ -493,6 +493,10 @@ def write(views: list[fa.View], out: Path, xref: dict):
     index["shelves"] = shelves()["shelves"]  # how the view picker groups the views (model/shelves.yaml)
     from froglet_atlas.subjects import SUBJECTS  # the page groups a crowded circle by studio subject (froglet_atlas/subjects.py)
     index["subjects"] = [[slug, title, words] for slug, title, _, words in SUBJECTS]
+    from froglet_atlas import findindex  # noqa: PLC0415  Find's index over every view (findindex.py, VIEWS.md 4.3)
+    fx = findindex.build([(v.id, v.order, v.records) for v in views if not v.external and v.records])
+    (out / findindex.FILE).write_text(findindex.encode(fx))
+    index["find"] = f"views/{findindex.FILE}"
     (out / "atlas.json").write_text(json.dumps(index, separators=(",", ":"), ensure_ascii=False))
     (out / "workbenches.json").write_text(json.dumps(workbenches(), separators=(",", ":"), ensure_ascii=False))
     from froglet_atlas import access  # noqa: PLC0415  who may do what (model/access.yaml, ACCESS.md)
@@ -1036,6 +1040,11 @@ def self_test() -> int:
     print(("  ok   " if got else "  FAIL ") + "for you: a person's card holds the insights on what they own (and not "
           "the others), what they own, and the view opens first")
     ok &= bool(got)
+    from froglet_atlas import findindex  # noqa: PLC0415
+    bad = findindex.self_test()
+    print(("  ok   " if not bad else "  FAIL ") + "find index: twins are one row homed where their kind lives, ids round-trip, no bodies"
+          + ("" if not bad else ": " + "; ".join(bad)))
+    ok &= not bad
     from froglet_atlas import packs  # noqa: PLC0415
     bad = packs.self_test()
     print(("  ok   " if not bad else "  FAIL ") + "packs: small files ship inside packs that read back byte for byte"
