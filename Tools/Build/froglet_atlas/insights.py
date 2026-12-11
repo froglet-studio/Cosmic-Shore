@@ -48,7 +48,8 @@ GROUPS = [
     ("forgotten", "Ideas everyone forgot",
      "Proposals and ideas that nothing links to: no task, no decision, no experiment, no commit."),
     ("homeless", "Work outside the repo with no home in the canon",
-     "Recent Figma, FigJam and Notion design work that is linked to no loop, vessel or game card."),
+     "Recent Figma, FigJam and Notion design work linked to no loop, vessel or game card, and lab pages that live "
+     "only on the live artifact."),
     ("twins", "Probably the same thing, never linked",
      "Records in two sources that share so many neighbours they are almost certainly about the same thing."),
     ("dangling", "Dangling links",
@@ -360,7 +361,6 @@ def det_uneven(X: X) -> list:
             "combos in the loop model": bool(rels("combos")),
             "pilots who fly it": bool(flown.get(key)),
             "an asset kit": i in kits,
-            "Notion pages": any(t.startswith("notion:") for t in rels("same")),
             "tasks": bool(rels("work")),
             "a QA item": any(t.startswith("qa:") for t in rels("testedBy")),
             "an AI experiment": any(t.startswith(("exp:", "job:")) for t in rels("testedBy")),
@@ -371,7 +371,6 @@ def det_uneven(X: X) -> list:
     for i, r in games.items():
         gfeats[i] = {
             "a design doc": bool(X.rel(i, "docs")),
-            "Notion pages": any(t.startswith("notion:") for t in X.rel(i, "same")),
             "tasks": bool(X.rel(i, "work")),
             "a QA item": any(t.startswith("qa:") for t in X.rel(i, "testedBy")),
             "an AI or compute run": any(t.startswith(("exp:", "job:")) for t in X.rel(i, "testedBy")),
@@ -399,6 +398,23 @@ def det_uneven(X: X) -> list:
     return out
 
 
+# where each missing piece of a vessel or a game card is made (the Notion pages were dropped: the team left Notion)
+GAP_HOW = {
+    "a vessel doc": "write Assets/_Scripts/Controller/Vessel/R_VesselActions/{doc}.md (/vessel)",
+    "four abilities": "finish the kit (/vessel, /elemental-loop)",
+    "game cards": "give it a Time game first (/arcadegame, /elemental-loop step 0)",
+    "combos in the loop model": "name two combos in Docs/LoopAtlas/model/loops (/loop-atlas)",
+    "pilots who fly it": "add a pilot who flies it (/pilot-creator)",
+    "an asset kit": "add its kit to the Assets view's kits (Tools/Build/froglet_atlas/views/assets.py)",
+    "tasks": "add a task for its next step",
+    "a QA item": "add a QA block to Docs/QA/QA_BACKLOG.md (/qa-backlog)",
+    "an AI experiment": "run an AI parity check (/vessel-ai)",
+    "an AI or compute run": "run its AI at I1 to I4 (/vessel-ai)",
+    "a design doc": "write its design doc beside its controller (/arcadegame)",
+    "a card picture": "render its card art (/cardart)",
+}
+
+
 def _outliers(det: str, feats: dict, X: X, what: str, where: str) -> list:
     if not feats:
         return []
@@ -412,8 +428,11 @@ def _outliers(det: str, feats: dict, X: X, what: str, where: str) -> list:
             continue
         has = [f for f in names if feats[i][f]]
         sev = 3 if len(miss) >= 4 else 2 if len(miss) >= 3 else 1
+        do = "; ".join(f"{m}: {GAP_HOW.get(m, 'add it')}" for m in miss[:4]).format(
+            doc=X.name(i).upper().replace(" ", "_")) + "."
+        do = do[:1].upper() + do[1:]
         out.append(finding(det, i, f"{X.name(i)} lacks {_join(miss)}, which most of the {where} has",
-                           [i], f"Fill the gaps in that order; the {what} has {_join(has) or 'none of them'}.",
+                           [i], do,
                            sev, "uneven", size=len(miss),
                            facts=[["Missing", ", ".join(miss)], ["Has", ", ".join(has) or "—"],
                                   ["How common", ", ".join(f"{f} {round(share[f] * 100)}%" for f in common)]]))
@@ -869,6 +888,32 @@ def det_homeless(X: X) -> list:
     return out
 
 
+def det_labs(X: X) -> list:
+    """Labs (labs.yaml) crossed with the repo and the game: a lab page that lives only on the live artifact (its source
+    branch is gone), and labs the game has moved past."""
+    out = []
+    labs = {i: r for i, r in X.view("labs").items() if r.get("k") in ("lab", "rig", "linked")}
+    homeless = sorted(i for i, r in labs.items() if "needs a home" in (r.get("tg") or []))
+    if homeless:
+        mb = sum((labs[i].get("m") or {}).get("MB", 0) for i in homeless)
+        out.append(finding("labs", "artifact-only", f"{len(homeless)} lab pages live only on the live atlas artifact "
+                           f"({', '.join(labs[i]['n'] for i in homeless[:3])}" + (", …" if len(homeless) > 3 else "")
+                           + f"; {mb:.0f} MB): the branches that made them are deleted, so one bad publish loses them",
+                           homeless, "Copy each page from the artifact into Docs/LoopAtlas/labs/ and point its labs.yaml "
+                           "entry at it (/labmaker); a page over the size limit goes in as its generator instead.",
+                           2, "homeless", size=len(homeless),
+                           facts=[["Labs", ", ".join(labs[i]["n"] for i in homeless)]]))
+    behind = sorted(i for i, r in labs.items() if r.get("st") == "behind")
+    if behind:
+        out.append(finding("labs", "behind", f"{len(behind)} labs are behind the game "
+                           f"({', '.join(labs[i]['n'] for i in behind[:3])}" + (", …)" if len(behind) > 3 else ")")
+                           + ": what they show is no longer what players fly",
+                           behind, "For each, rebuild it from the game's current numbers (/labmaker) or mark it retired "
+                           "in Docs/LoopAtlas/labs/labs.yaml so nobody decides from it.", 1, "docs", size=len(behind),
+                           facts=[["Labs", ", ".join(labs[i]["n"] for i in behind)]]))
+    return out
+
+
 STOP = set("the a an and of in on to for with from by is are its it this that design document doc docs page notes "
            "draft v1 v2 v3 new old plan game games system systems class concept concepts every each one".split())
 SAME_IN = {"notion": "its `links` in Docs/LoopAtlas/views-in/notion/pages.json",
@@ -1035,7 +1080,7 @@ def det_lessons(found: list) -> list:
 TWIN_KINDS = {"design", "lore", "engineering", "concept", "doc", "slides"}  # not hubs (whole files, build tables)
 
 DETECTORS = [det_untested, det_blind, det_canon, det_uneven, det_designed, det_docs, det_locked, det_skills,
-             det_forgotten, det_homeless, det_twins, det_dangling]
+             det_labs, det_forgotten, det_homeless, det_twins, det_dangling]
 
 
 # ---------------------------------------------------------------------------------------------------------------
