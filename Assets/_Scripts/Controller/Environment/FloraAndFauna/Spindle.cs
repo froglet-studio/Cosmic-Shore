@@ -752,8 +752,31 @@ namespace CosmicShore.Gameplay
 
         void StampCondense()
         {
-            StampDeathFade(PrismClock.Now, DeathFadeDuration, DeathDirectionCondense, OnCondenseSettled);
+            // One start time for both: the shard it draws in is gone exactly as the limb has grown.
+            float start = PrismClock.Now;
+            StampDeathFade(start, DeathFadeDuration, DeathDirectionCondense, OnCondenseSettled);
+            DrawShardFromField(start);
         }
+
+        /// <summary>
+        /// A growing limb draws its substance from its cell's cytoplasm (Garrett, 2026-12-11; Docs/ECOSYSTEM.md,
+        /// "Spindles grow from shards and decay into them"): the nearest shard a dying limb left travels into this
+        /// limb and shrinks to nothing on the limb's own condense clock. Growth never waits on it: with no limb
+        /// shard in the field (the common case, checked without a cell lookup) the limb grows as it always did.
+        /// </summary>
+        void DrawShardFromField(float startTime)
+        {
+            if (SnowChanger.FreeMorphedShards <= 0 || !gameObject.scene.isLoaded) return;
+            Vector3 at = LimbMiddle();
+            var cell = Cell.FindCellContaining(at);
+            if (cell && cell.Cytoplasm)
+                cell.Cytoplasm.TakeMorphedShard(at, startTime, DeathFadeDuration);
+        }
+
+        /// <summary>The limb's middle, not its root: a limb is posed from its root along its forward.
+        /// Local bounds read the same whether or not the LOD has the renderer switched off.</summary>
+        Vector3 LimbMiddle() =>
+            RenderedObject ? RenderedObject.transform.TransformPoint(RenderedObject.localBounds.center) : transform.position;
 
         void StampEvaporate(float delay)
         {
@@ -769,18 +792,15 @@ namespace CosmicShore.Gameplay
         /// SnowChanger's shard list where the limb stood and condenses on the limb's own fade
         /// clock, so the limb fades as the shard grows and an ordered wither stays ordered. Every
         /// death of a spindle runs through <see cref="StampEvaporate"/> exactly once (both callers
-        /// latch <c>dying</c>), so a limb makes at most one shard. No cell, a satellite (no
+        /// latch <c>dying</c>), so a limb makes at most one shard; since 2026-12-11 every limb makes one, and a
+        /// growing limb draws them back in (<see cref="DrawShardFromField"/>). No cell, a satellite (no
         /// cytoplasm), or a full field: the limb evaporates as it always did.
         /// </summary>
         void MorphIntoShard(float startTime)
         {
             if (!gameObject.scene.isLoaded) return;
 
-            // The limb's middle, not its root: a limb is posed from its root along its forward.
-            // Local bounds read the same whether or not the LOD has the renderer switched off.
-            Vector3 at = transform.position;
-            if (RenderedObject)
-                at = RenderedObject.transform.TransformPoint(RenderedObject.localBounds.center);
+            Vector3 at = LimbMiddle();
 
             var cell = Cell.FindCellContaining(at);
             if (cell && cell.Cytoplasm)
