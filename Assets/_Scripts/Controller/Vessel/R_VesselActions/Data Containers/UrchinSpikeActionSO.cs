@@ -71,6 +71,12 @@ namespace CosmicShore.Gameplay
                  "and nothing is lost by holding.")]
         [SerializeField] bool chargeEnabled = true;
 
+        [Tooltip("Burst (rework rw-urchin-1xe8jv): the press fires NOTHING and every release " +
+                 "fires the omni burst, a tap under the minimum charge as the smallest one. The " +
+                 "aimed shotgun is retired (the aimed shot is the Space ability, Snipe). Needs " +
+                 "the charge on.")]
+        [SerializeField] bool burstOnly;
+
         [Tooltip("Hold shorter than this and the release fires nothing - the pull was a tap. " +
                  "Keep it above a human's fastest deliberate tap or every shot ends in a burst.")]
         [SerializeField, Range(0.05f, 2f)] float minChargeSeconds = 0.35f;
@@ -158,6 +164,7 @@ namespace CosmicShore.Gameplay
         public bool CenterSpike => centerSpike;
 
         public bool ChargeEnabled => chargeEnabled;
+        public bool BurstOnly => burstOnly && chargeEnabled;
         public float MinChargeSeconds => Mathf.Max(0f, minChargeSeconds);
         public float MaxChargeSeconds => Mathf.Max(MinChargeSeconds + 0.01f, maxChargeSeconds);
         public float ChargedAmmoCost => Mathf.Max(0f, chargedAmmoCost);

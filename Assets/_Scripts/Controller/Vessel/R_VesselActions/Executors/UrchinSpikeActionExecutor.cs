@@ -104,8 +104,12 @@ namespace CosmicShore.Gameplay
             _active = so;
             _cts = CancellationTokenSource.CreateLinkedTokenSource(this.GetCancellationTokenOnDestroy());
 
-            if (so.RepeatWhileHeld) FireLoopAsync(so, _cts.Token).Forget();
-            else FireOnce(so);
+            // Burst-only (the reworked Urchin): the press is the start of the charge, nothing more.
+            if (!so.BurstOnly)
+            {
+                if (so.RepeatWhileHeld) FireLoopAsync(so, _cts.Token).Forget();
+                else FireOnce(so);
+            }
 
             // The press has already fired. Charging starts here rather than instead of the
             // shot, so holding is strictly additive: a tap is a shot, a hold is a shot plus a
@@ -150,7 +154,9 @@ namespace CosmicShore.Gameplay
         {
             float held = Time.time - _chargeStartTime;
             _charging = null;
-            if (held < so.MinChargeSeconds) return;
+            // A tap under the minimum: an ordinary press already fired the aimed shot; a
+            // burst-only weapon fires its smallest burst instead (Charge01 reads 0 there).
+            if (held < so.MinChargeSeconds && !so.BurstOnly) return;
 
             if (FireChargedBurst(so, so.Charge01(held)))
                 PlayOneShot(chargedReleaseEvent);
