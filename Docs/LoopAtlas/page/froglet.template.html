@@ -251,6 +251,13 @@ aside p{margin:0 0 8px}
 .chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;background:var(--surf);cursor:pointer;margin:0 4px 4px 0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip:hover{border-color:var(--sel)}
 .chip.st{cursor:default}
+.arr{display:flex;flex-wrap:wrap;gap:0}.arr .chip.on{border-color:var(--sel);font-weight:700}
+.unr{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}.unr.top{padding-left:0;border-left:0}
+.unr li{margin:0;padding:1px 0 1px 6px;position:relative}.unr li.br{border-left:3px solid var(--bc);margin-left:-2px}
+.unr .rl{display:block;font-size:11px;color:var(--soft,inherit);opacity:.8;margin:3px 0 1px}.unr .row{display:flex;align-items:center;gap:4px;min-width:0}
+.unr .row .chip{margin:0 0 2px;flex:0 1 auto;min-width:0;max-width:64%}.unr .tg{border:0;background:none;color:inherit;cursor:pointer;width:16px;padding:0;font-size:11px;flex:none}
+.unr .tag{font-size:10px;padding:0 6px;border-radius:999px;border:1px solid var(--bc,var(--line));white-space:nowrap;cursor:pointer;background:none;color:inherit}
+.unr .again{font-size:11px;opacity:.7;white-space:nowrap}.unrf{display:flex;flex-wrap:wrap;margin:2px 0 6px}.unrf .chip{font-size:11px}.unrf .chip.off{opacity:.45;text-decoration:line-through}
 .chip .dot{width:8px;height:8px;border-radius:50%;flex:none}
 .chip.go{border-color:var(--cta);color:var(--cta)}
 .acts{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px}.act{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:7px;padding:3px 9px;cursor:pointer}.act:hover:not([disabled]){border-color:var(--sel)}.act[disabled]{opacity:.4;cursor:default}
@@ -942,7 +949,7 @@ function kidsOf(p) {
       out.forEach((k, i) => { k.i = i; }); p.form = 'orbit'; if (!layoutOrbit(p, out)) { p.form = 'pack'; layoutKids(out); } p.kids = out; return out;
     }
     const c = (r.c || []).filter(x => !x.startsWith('v:') || A.code), mkKid = id => mkPlace(p, {kind: 'node', id, vid: p.vid, w: weightOf(p.vid, id), own: ownSize(p.vid, id)});
-    out = r.form === 'ladder' ? c.map(mkKid) : chunk(p, p.vid, c, mkKid);
+    out = formOf(p) === 'ladder' ? c.map(mkKid) : chunk(p, p.vid, c, mkKid);
     // a vessel on the Loops view is its kit (verbs round combos, as in a round's kit slot); its sources stay in the panel
     const rel = p.vid === 'loops' && (r.k === 'vessel' || r.k === 'fleet') ? {} : r.r || {};
     for (const name of Object.keys(rel)) {
@@ -1656,6 +1663,7 @@ const RING_KINDS = /^(loop|hub|place|verb|ability|step|phase|stage)$/;
 function formOf(p) {
   if (p.kind !== 'node') return 'pack';
   const r = rec(p.vid, p.id); if (!r) return 'pack';
+  const o = arrOf(p); if (o) return o;
   return r.form || kindInfo(p.vid, r.k).form || (ORBIT_KINDS.test(r.k || '') ? 'orbit' : 'pack');
 }
 function onRing(k) { if (k.kind !== 'node') return false; const r = rec(k.vid, k.id); return !!r && RING_KINDS.test(r.k || ''); }
@@ -3051,6 +3059,8 @@ function renderPanel() {
   if (live.length) h += `<h2>In flight · ${live.length}</h2><div>${live.slice(0, 12).map(id => { const q = LIVE.prs[id] || {}; return `<a class="chip" href="${esc(q.url || '#')}" target="_blank" rel="noopener" title="${esc(q.d || '')}"><span style="color:${q.st === 'fail' ? 'var(--bad)' : q.st === 'pass' ? 'var(--good)' : 'var(--warn)'}">●</span> ${esc((q.n || id).slice(0, 70))}</a>`; }).join(' ')}${live.length > 12 ? ` <span class="muted">and ${live.length - 12} more (Studio view)</span>` : ''}</div>`;
   const also = alsoIn(p);
   if (also.length) h += `<h2>Also in</h2><div>${also.map(([vid, id]) => `<button class="chip go" data-view="${esc(vid)}" data-id="${esc(id)}">${esc(viewName(vid))} ↗</button>`).join('')}</div>`;
+  h += arrangeHTML(p, r);
+  h += unravelHTML(p, r);
   h += relBoxes(p, r, shown);
   h += pinsHTML(p);
   if (r.body) h += `<details ${r.body.length < 600 ? 'open' : ''}><summary>Read</summary><div class="body">${esc(r.body)}</div></details>`;
@@ -3058,7 +3068,7 @@ function renderPanel() {
   h += `<p class="muted" style="margin-top:14px"><code>${esc(p.id)}</code></p>`;
   if (CHIP_WAIT.size) { const vs = [...CHIP_WAIT]; CHIP_WAIT.clear(); Promise.all(vs.map(v => loadView(v).catch(() => null))).then(() => { if (S.sel === p && vs.some(v => A.views[v] && A.views[v].recs)) renderPanel(); }); }
   if (p.vid === 'foryou' && /^fy:person\//.test(p.id)) try { localStorage.setItem('fa.me', p.id.slice(10)); } catch (e) {}
-  el.innerHTML = h; wire(el); wireMore(el); wireInside(el, p); wireActs(el, p, r); wireScenes(el, p, r); wirePins(el, p); if (p.vid === 'onboarding') wireLearn(el, p, r); const kc = el.querySelector('#keepcopy'); if (kc) kc.onclick = () => copyText(keeperPrompt(A.views[p.vid].man)); el.querySelectorAll('canvas[data-mesh]').forEach(meshViewer);
+  el.innerHTML = h; wire(el); wireMore(el); wireInside(el, p); wireActs(el, p, r); wireScenes(el, p, r); wirePins(el, p); if (p.vid === 'onboarding') wireLearn(el, p, r); wireArrange(el, p); wireUnravel(el, p); const kc = el.querySelector('#keepcopy'); if (kc) kc.onclick = () => copyText(keeperPrompt(A.views[p.vid].man)); el.querySelectorAll('canvas[data-mesh]').forEach(meshViewer);
 }
 // ---- card relation boxes (cards.py orders them): best first, 10 chips then "Show all", one row per kind in a long
 // mixed box, never a doc twice, never a fact row a box already shows
@@ -3093,6 +3103,81 @@ function relBoxes(p, r, shown) {
     else h += `<div>${chipList(items, p, CARD_CAP)}</div>`;
   }
   return h;
+}
+// ------------------------------------------------------------------------------------------------ arrange + unravel
+// Garrett 2026-12-11 (idea a-understand-cosmic-shore-we-should-be-abl-47qh): "we should be able to rearrange different
+// graphs into different views", and beside each graph "a tree with non unique locations as onezoom does with incestuous
+// genealogy ... especially when they have loops", with "a quick ability to filter and expand those connections" and
+// bridges between "equivalent nodes in different atlas pages", their edges coloured "so we know ... we are changing graphs".
+// Arrange: a reader picks the form of any container (kept in this browser). Unravel: the card grows the selected thing's
+// connections into a tree; a thing met twice appears again where it is met (↺), so a loop never folds the tree back.
+let ARR = {}; try { ARR = JSON.parse(localStorage.getItem('fa.arr') || '{}') || {}; } catch (e) { ARR = {}; }
+function arrOf(p) { return p && p.kind === 'node' ? ARR[p.vid + '|' + p.id] || null : null; }
+const ARR_FORMS = [['pack', 'Packed', 'Circles packed by size'], ['web', 'Web', 'Linked things pulled together, so the connections show'], ['ladder', 'Ladder', 'Rows: what needs nothing at the bottom, each row resting on the one below'], ['tree', 'Tree', 'Branches rising from a trunk, row above row'], ['rows', 'Rows', 'In the order the record gives, read like a page']];
+function arrangeHTML(p, r) {
+  const c = (r.c || []); if (c.length < 3) return '';
+  const ids = new Set(c); let linked = false, ranked = false;
+  for (const id of c.slice(0, 200)) { const x = rec(p.vid, id); if (!x) continue; if (x.quiz && x.quiz.row) ranked = true;
+    for (const nm in (x.r || {})) if ((x.r[nm] || []).some(t => t !== id && ids.has(t))) { linked = true; if (/^(needs|neededBy|branchOf|sparkedFrom|fedBy|feeds)$/.test(nm)) ranked = true; } }
+  const base = r.form || kindInfo(p.vid, r.k).form || 'pack', cur = arrOf(p) || base;
+  const ok = f => f === 'web' ? linked : f === 'ladder' ? ranked : true;
+  const btns = ARR_FORMS.filter(([f]) => ok(f) || f === cur).map(([f, n, t]) => `<button class="chip${f === cur ? ' on' : ''}" data-arr="${f}" title="${esc(t)}">${esc(n)}${f === base ? ' · usual' : ''}</button>`).join('');
+  return `<h2>Arrange</h2><div class="arr">${btns}</div>`;
+}
+function wireArrange(el, p) {
+  el.querySelectorAll('[data-arr]').forEach(b => b.onclick = () => {
+    const r = rec(p.vid, p.id) || {}, base = r.form || kindInfo(p.vid, r.k).form || 'pack', key = p.vid + '|' + p.id;
+    if (b.dataset.arr === base) delete ARR[key]; else ARR[key] = b.dataset.arr;
+    try { localStorage.setItem('fa.arr', JSON.stringify(ARR)); } catch (e) {}
+    p.kids = null; p.sum = null; ping(); renderPanel();
+  });
+}
+// a view's edge colour: a family of the worn set, the same for that view everywhere
+function viewColor(vid) { if (!PAL.length) return 'var(--sel)'; let h = 0; for (const ch of vid || '') h = (h * 31 + ch.charCodeAt(0)) >>> 0; return PAL[h % PAL.length]; }
+const UNR = {root: null, open: new Set(), off: new Set(), more: new Set()};
+const UNR_SKIP = /^(risks|questionOf|read|shapes|citedBy|cites|prs|checks|checkedBy)$/;
+function unrRels(vid, id) {
+  const r = rec(vid, id); if (!r || !r.r) return [];
+  return Object.keys(r.r).filter(nm => !UNR.off.has(nm) && (r.r[nm] || []).some(t => t !== id)).map(nm => [nm, r.r[nm].filter(t => t !== id)]);
+}
+function unravelHTML(p, r) {
+  const rels = Object.keys(r.r || {}).filter(nm => (r.r[nm] || []).some(t => t !== p.id));
+  if (!rels.length) return '';
+  const key = p.vid + '|' + p.id;
+  if (UNR.root !== key) { UNR.root = key; UNR.open = new Set([p.id]); UNR.more = new Set(); UNR.off = new Set(rels.filter(nm => UNR_SKIP.test(nm))); }
+  const seen = new Map(); let rows = 0;
+  const walk = (vid, id, path, depth) => {
+    let h = '';
+    for (const [nm, items] of unrRels(vid, id)) {
+      const pk = path.join('>') + '#' + nm, cap = UNR.more.has(pk) ? 200 : 12;
+      h += `<li><span class="rl">${esc(relLabel(vid, nm))} · ${items.length}</span><ul class="unr">`;
+      for (const t of items.slice(0, cap)) {
+        if (rows++ > 400) break;
+        const hv = homeOf(t, vid) || vid, tp = path.concat(t), tk = tp.join('>'), loop = path.includes(t), again = !loop && seen.has(t);
+        if (!seen.has(t)) seen.set(t, tk);
+        const kids = !loop && !again && depth < 7 && unrRels(hv, t).length, open = kids && UNR.open.has(tk), bridge = hv !== p.vid;
+        const xs = (A.xref[t] || []).filter(v => v !== hv && v !== p.vid).slice(0, 4);
+        h += `<li${bridge ? ` class="br" style="--bc:${viewColor(hv)}"` : ''}><div class="row">${kids ? `<button class="tg" data-unr="${esc(tk)}" aria-expanded="${open}" title="${open ? 'Fold' : 'Unfold'} its connections">${open ? '▾' : '▸'}</button>` : '<span class="tg"></span>'}${chipFor(t, vid)}`
+          + (loop ? '<span class="again" title="Already on this branch: the graph loops here, so the tree stops">↺ loops back</span>' : again ? '<span class="again" title="Shown elsewhere in this tree too; it appears again here because it is reached this way as well">↺ again</span>' : '')
+          + (bridge ? `<button class="tag" style="--bc:${viewColor(hv)}" data-view="${esc(hv)}" data-id="${esc(t)}" title="This connection crosses into the ${esc(viewName(hv))} view">↗ ${esc(viewName(hv))}</button>` : '')
+          + xs.map(v => `<button class="tag" style="--bc:${viewColor(v)}" data-view="${esc(v)}" data-id="${esc(t)}" title="The same thing in the ${esc(viewName(v))} view">${esc(viewName(v))}</button>`).join('')
+          + `</div>${open ? `<ul class="unr">${walk(hv, t, tp, depth + 1)}</ul>` : ''}</li>`;
+      }
+      if (items.length > cap) h += `<li><button class="more" data-unrmore="${esc(pk)}">Show all ${items.length}</button></li>`;
+      h += '</ul></li>';
+    }
+    return h;
+  };
+  const body = walk(p.vid, p.id, [p.id], 0);
+  const filt = rels.map(nm => `<button class="chip${UNR.off.has(nm) ? ' off' : ''}" data-unroff="${esc(nm)}" title="${UNR.off.has(nm) ? 'Follow' : 'Hide'} ${esc(relLabel(p.vid, nm))}">${esc(relLabel(p.vid, nm))}</button>`).join('');
+  return `<h2>Unravelled</h2><p class="muted" style="margin:0 0 4px">Its connections grown into a tree. Unfold any branch with ▸. A thing reached twice shows again where it is reached (↺), so loops never fold the tree back; a coloured edge crosses into another view.</p>`
+    + `<div class="unrf">${filt}</div><ul class="unr top">${body}</ul>`;
+}
+function wireUnravel(el, p) {
+  const again = () => { const sc = el.scrollTop; renderPanel(); el.scrollTop = sc; };
+  el.querySelectorAll('[data-unr]').forEach(b => b.onclick = () => { const k = b.dataset.unr; UNR.open.has(k) ? UNR.open.delete(k) : UNR.open.add(k); again(); });
+  el.querySelectorAll('[data-unroff]').forEach(b => b.onclick = () => { const k = b.dataset.unroff; UNR.off.has(k) ? UNR.off.delete(k) : UNR.off.add(k); again(); });
+  el.querySelectorAll('[data-unrmore]').forEach(b => b.onclick = () => { UNR.more.add(b.dataset.unrmore); again(); });
 }
 function cardFacts(p, r) {
   const rel = r.r || {}, labels = new Set(), ids = new Set();

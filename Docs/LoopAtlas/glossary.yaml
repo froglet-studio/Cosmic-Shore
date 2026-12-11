@@ -198,6 +198,21 @@ terms:
   code: views-out/lenses/<lens>.json, a record's `m`, VIEWS.md section 7
   aka: [colour by]
   see: [measure, view]
+- id: arrange
+  term: arrange
+  group: hub
+  is: Pick how a container lays out what it holds (Packed, Web, Ladder, Tree or Rows) from the card's Arrange row. The
+    choice is kept in your browser; the view's usual form is marked.
+  code: page/froglet.template.html arrangeHTML, formOf; localStorage fa.arr
+  see: [container, unravelled]
+- id: unravelled
+  term: unravelled tree
+  group: hub
+  is: A card's connections grown into a tree you unfold branch by branch. A thing reached twice shows again where it is
+    reached (marked with a repeat sign), so a graph with loops never folds the tree back; an edge coloured by view
+    crosses into another view, a bridge to the same thing there.
+  code: page/froglet.template.html unravelHTML
+  see: [arrange, view, node]
 - id: find
   term: Find
   group: hub
