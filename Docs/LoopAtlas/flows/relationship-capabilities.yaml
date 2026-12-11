@@ -1,0 +1,217 @@
+# Flow chart: Relationship capabilities graph. Edit on the atlas (flows.html#relationship-capabilities) or here.
+# Fields: Docs/LoopAtlas/FLOWS.md. One section, node or edge per line.
+schema: 1
+id: "relationship-capabilities"
+name: "Relationship capabilities graph"
+section: "planning"
+origin: {"tool": "figjam", "key": "KwjIL7chRHXLXCin4nu3kp", "url": "https://www.figma.com/board/KwjIL7chRHXLXCin4nu3kp", "authored": ["2026-05-18", "2026-05-18"], "imported": "2026-12-11", "note": "Recreated from the FigJam board. The atlas copy is the one to edit; FigJam is retired for it."}
+status: {"age": "Authored 2026-05-18.", "standing": "Recent. Names roles the team files do not: UI/UX team, legal, finance, marketing, recruiting.", "use": "Who to ask for what. Docs/TEAM.json and the People view are the record for code ownership."}
+sections:
+nodes:
+- {"id": "1:2", "s": "ELLIPSE", "t": "Garrett", "x": -368.0, "y": -192.0, "w": 112.0, "h": 96.0, "fill": "violet"}
+- {"id": "1:22", "s": "ELLIPSE", "t": "Isaiah", "x": 240.0, "y": -152.0, "w": 112.0, "h": 112.0, "fill": "yellow"}
+- {"id": "1:71", "s": "ELLIPSE", "t": "Caleb", "x": 64.0, "y": -704.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "2:78", "s": "ELLIPSE", "t": "Grace", "x": -368.0, "y": -928.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "2:179", "s": "ELLIPSE", "t": "Solve lore problems", "x": 56.0, "y": -521.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "28:243", "s": "ELLIPSE", "t": "Solve copy, and product problems", "x": -160.0, "y": -560.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "2:240", "s": "ELLIPSE", "t": "Solve UI/UX problems", "x": -768.0, "y": -528.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "3:316", "s": "ELLIPSE", "t": "Solve high level Aesthetic problems", "x": -384.0, "y": -722.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "3:347", "s": "ELLIPSE", "t": "Solving hard well defined engineering  problems", "x": -32.0, "y": -208.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "163:421", "s": "ELLIPSE", "t": "Yash", "x": 208.0, "y": 800.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "3:447", "s": "ELLIPSE", "t": "Solve backend Problems", "x": 448.0, "y": 16.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "3:503", "s": "ELLIPSE", "t": "engineer and implement UI/UX", "x": -944.0, "y": -736.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "3:607", "s": "ELLIPSE", "t": "design and build website", "x": -96.0, "y": -928.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "4:779", "s": "ELLIPSE", "t": "Solve Financial/Admin Problems", "x": -780.0, "y": -13.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "195:282", "s": "ELLIPSE", "t": "Organizing AI notes", "x": -1004.0, "y": 16.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "4:834", "s": "ELLIPSE", "t": "Solve legal problems", "x": -576.0, "y": -13.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "96:461", "s": "ELLIPSE", "t": "Solve marketing problems", "x": -400.0, "y": 512.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "4:835", "s": "ELLIPSE", "t": "Dean", "x": -544.0, "y": 288.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "195:262", "s": "ELLIPSE", "t": "Jake", "x": -972.0, "y": 400.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "4:875", "s": "ELLIPSE", "t": "explore and refine Biomes, minigames, and classes", "x": -32.0, "y": -13.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "158:391", "s": "ELLIPSE", "t": "Angelo", "x": -544.0, "y": -1256.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "89:550", "s": "ELLIPSE", "t": "Tim", "x": 624.0, "y": -1256.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "4:953", "s": "ELLIPSE", "t": "Review wireframes, organizational changes, feedback", "x": -1000.0, "y": -296.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "4:954", "s": "ELLIPSE", "t": "Will", "x": -1200.0, "y": -264.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "4:1190", "s": "ELLIPSE", "t": "Convert user flow wireframes into UI/UX prototypes and Design high level interconnecting systems", "x": -1232.0, "y": -623.0, "w": 176.0, "h": 271.0, "fill": "deep-blue"}
+- {"id": "4:1243", "s": "ELLIPSE", "t": "Notion organization", "x": -1232.0, "y": -64.0, "w": 176.0, "h": 176.5, "fill": "deep-blue"}
+- {"id": "89:313", "s": "ELLIPSE", "t": "sound and haptics", "x": 144.0, "y": -1176.0, "w": 176.0, "h": 176.5, "fill": "deep-blue"}
+- {"id": "89:577", "s": "ELLIPSE", "t": "music", "x": 480.0, "y": -1088.0, "w": 176.0, "h": 176.5, "fill": "deep-blue"}
+- {"id": "89:635", "s": "ELLIPSE", "t": "illustrations and concept art", "x": 816.0, "y": -960.0, "w": 176.0, "h": 176.5, "fill": "deep-blue"}
+- {"id": "82:430", "s": "ELLIPSE", "t": "Collect organize, and distill feedback from user testing and community", "x": -1680.0, "y": -64.0, "w": 212.0, "h": 176.5, "fill": "deep-blue"}
+- {"id": "4:1306", "s": "ELLIPSE", "t": "Expand lore into stories", "x": 272.0, "y": -648.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "4:1382", "s": "ELLIPSE", "t": "Julius", "x": 512.0, "y": -616.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "4:1424", "s": "ELLIPSE", "t": "Evan", "x": -1472.0, "y": 176.0, "w": 112.0, "h": 112.0, "fill": "yellow"}
+- {"id": "4:1479", "s": "ELLIPSE", "t": "Mentor", "x": -2032.0, "y": -848.0, "w": 112.0, "h": 112.0, "fill": "yellow"}
+- {"id": "4:1496", "s": "ELLIPSE", "t": "Review collected data reports", "x": 232.0, "y": -368.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "6:2059", "s": "ELLIPSE", "t": "Ian", "x": 784.0, "y": -400.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "160:393", "s": "ELLIPSE", "t": "Jonathan", "x": 1144.0, "y": -312.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "189:472", "s": "ELLIPSE", "t": "Bhumika", "x": 136.0, "y": 324.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "134:387", "s": "ELLIPSE", "t": "Brad", "x": 248.0, "y": -816.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "19:203", "s": "ELLIPSE", "t": "Design UI assets", "x": -768.0, "y": -960.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "19:390", "s": "ELLIPSE", "t": "UI/UX Team", "x": -1184.0, "y": -960.0, "w": 212.0, "h": 176.0, "fill": "dark-green"}
+- {"id": "21:433", "s": "ELLIPSE", "t": "Paired programming", "x": -280.0, "y": 8.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "82:501", "s": "ELLIPSE", "t": "Multiplayer", "x": 176.0, "y": 512.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "96:502", "s": "ELLIPSE", "t": "recruiting", "x": -240.0, "y": 688.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "38:233", "s": "ELLIPSE", "t": "3D models, FX and animation", "x": -576.0, "y": -468.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "44:317", "s": "ELLIPSE", "t": "Sean", "x": -208.0, "y": -752.0, "w": 112.0, "h": 112.0, "fill": "yellow"}
+- {"id": "44:414", "s": "ELLIPSE", "t": "Project management", "x": -280.0, "y": -420.0, "w": 152.0, "h": 140.0, "fill": "deep-blue"}
+- {"id": "62:234", "s": "ELLIPSE", "t": "Camryn", "x": -1360.0, "y": -928.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "95:313", "s": "ELLIPSE", "t": "Instrumentation and reporting", "x": 1056.0, "y": 131.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "105:403", "s": "ELLIPSE", "t": "Bioinspired systems design", "x": -640.0, "y": 656.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "126:356", "s": "ELLIPSE", "t": "Robert", "x": -120.0, "y": 184.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "197:272", "s": "ELLIPSE", "t": "Garrett", "x": 5152.0, "y": -416.0, "w": 112.0, "h": 96.0, "fill": "violet"}
+- {"id": "197:273", "s": "ELLIPSE", "t": "Isaiah", "x": 5760.0, "y": -376.0, "w": 112.0, "h": 112.0, "fill": "yellow"}
+- {"id": "197:274", "s": "ELLIPSE", "t": "Caleb", "x": 5584.0, "y": -928.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "197:275", "s": "ELLIPSE", "t": "Grace", "x": 5152.0, "y": -1152.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "197:276", "s": "ELLIPSE", "t": "Solve lore problems", "x": 5576.0, "y": -745.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:277", "s": "ELLIPSE", "t": "Solve copy, and product problems", "x": 5360.0, "y": -784.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:279", "s": "ELLIPSE", "t": "Solve UI/UX problems", "x": 4752.0, "y": -752.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:281", "s": "ELLIPSE", "t": "Solve high level Aesthetic problems", "x": 5136.0, "y": -946.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:283", "s": "ELLIPSE", "t": "Solving hard well defined engineering  problems", "x": 5488.0, "y": -432.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:285", "s": "ELLIPSE", "t": "Yash", "x": 5728.0, "y": 576.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "197:286", "s": "ELLIPSE", "t": "Solve backend Problems", "x": 5968.0, "y": -208.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:288", "s": "ELLIPSE", "t": "engineer and implement UI/UX", "x": 4576.0, "y": -960.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:289", "s": "ELLIPSE", "t": "design and build website", "x": 5424.0, "y": -1152.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:292", "s": "ELLIPSE", "t": "Solve Financial/Admin Problems", "x": 4740.0, "y": -237.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:293", "s": "ELLIPSE", "t": "Organizing AI notes", "x": 4516.0, "y": -208.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:295", "s": "ELLIPSE", "t": "Solve legal problems", "x": 4944.0, "y": -237.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:296", "s": "ELLIPSE", "t": "Solve marketing problems", "x": 5120.0, "y": 288.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:298", "s": "ELLIPSE", "t": "Jake", "x": 4548.0, "y": 176.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "197:300", "s": "ELLIPSE", "t": "explore and refine Biomes, minigames, and classes", "x": 5488.0, "y": -237.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:301", "s": "ELLIPSE", "t": "Angelo", "x": 4976.0, "y": -1480.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "197:302", "s": "ELLIPSE", "t": "Tim", "x": 6144.0, "y": -1480.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "197:304", "s": "ELLIPSE", "t": "Review wireframes, organizational changes, feedback", "x": 4520.0, "y": -520.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:305", "s": "ELLIPSE", "t": "Will", "x": 4320.0, "y": -488.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "197:307", "s": "ELLIPSE", "t": "Convert user flow wireframes into UI/UX prototypes and Design high level interconnecting systems", "x": 4288.0, "y": -847.0, "w": 176.0, "h": 271.0, "fill": "deep-blue"}
+- {"id": "197:309", "s": "ELLIPSE", "t": "Notion organization", "x": 4288.0, "y": -288.0, "w": 176.0, "h": 176.5, "fill": "deep-blue"}
+- {"id": "197:310", "s": "ELLIPSE", "t": "sound and haptics", "x": 5664.0, "y": -1400.0, "w": 176.0, "h": 176.5, "fill": "deep-blue"}
+- {"id": "197:311", "s": "ELLIPSE", "t": "music", "x": 6000.0, "y": -1312.0, "w": 176.0, "h": 176.5, "fill": "deep-blue"}
+- {"id": "197:312", "s": "ELLIPSE", "t": "illustrations and concept art", "x": 6336.0, "y": -1184.0, "w": 176.0, "h": 176.5, "fill": "deep-blue"}
+- {"id": "197:313", "s": "ELLIPSE", "t": "Collect organize, and distill feedback from user testing and community", "x": 3840.0, "y": -288.0, "w": 212.0, "h": 176.5, "fill": "deep-blue"}
+- {"id": "197:315", "s": "ELLIPSE", "t": "Expand lore into stories", "x": 5792.0, "y": -872.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:318", "s": "ELLIPSE", "t": "Evan", "x": 4048.0, "y": -48.0, "w": 112.0, "h": 112.0, "fill": "yellow"}
+- {"id": "197:319", "s": "ELLIPSE", "t": "Mentor", "x": 3488.0, "y": -1072.0, "w": 112.0, "h": 112.0, "fill": "yellow"}
+- {"id": "197:320", "s": "ELLIPSE", "t": "Review collected data reports", "x": 5752.0, "y": -592.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:328", "s": "ELLIPSE", "t": "Ian", "x": 6304.0, "y": -624.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "197:329", "s": "ELLIPSE", "t": "Jonathan", "x": 6664.0, "y": -536.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "197:330", "s": "ELLIPSE", "t": "Bhumika", "x": 5656.0, "y": 100.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "197:331", "s": "ELLIPSE", "t": "Brad", "x": 5768.0, "y": -1040.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "197:334", "s": "ELLIPSE", "t": "Design UI assets", "x": 4752.0, "y": -1184.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:336", "s": "ELLIPSE", "t": "UI/UX Team", "x": 4336.0, "y": -1184.0, "w": 212.0, "h": 176.0, "fill": "dark-green"}
+- {"id": "197:340", "s": "ELLIPSE", "t": "Paired programming", "x": 5240.0, "y": -216.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:341", "s": "ELLIPSE", "t": "Multiplayer", "x": 5696.0, "y": 288.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:342", "s": "ELLIPSE", "t": "recruiting", "x": 5280.0, "y": 464.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:347", "s": "ELLIPSE", "t": "3D models, FX and animation", "x": 4944.0, "y": -692.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:349", "s": "ELLIPSE", "t": "Sean", "x": 5312.0, "y": -976.0, "w": 112.0, "h": 112.0, "fill": "yellow"}
+- {"id": "197:351", "s": "ELLIPSE", "t": "Project management", "x": 5240.0, "y": -644.0, "w": 152.0, "h": 140.0, "fill": "deep-blue"}
+- {"id": "197:354", "s": "ELLIPSE", "t": "Camryn", "x": 4160.0, "y": -1152.0, "w": 112.0, "h": 112.0, "fill": "violet"}
+- {"id": "197:362", "s": "ELLIPSE", "t": "Instrumentation and reporting", "x": 6576.0, "y": -93.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "197:365", "s": "ELLIPSE", "t": "Bioinspired systems design", "x": 4880.0, "y": 432.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+edges:
+- {"id": "2:219", "a": "1:2", "b": "2:179"}
+- {"id": "2:277", "a": "1:2", "b": "2:240"}
+- {"id": "3:326", "a": "1:2", "b": "3:316"}
+- {"id": "3:379", "a": "1:2", "b": "3:347"}
+- {"id": "3:457", "a": "1:22", "b": "3:447"}
+- {"id": "3:638", "a": "2:78", "b": "3:607"}
+- {"id": "3:772", "a": "1:71", "b": "3:607"}
+- {"id": "4:789", "a": "1:2", "b": "4:779"}
+- {"id": "4:851", "a": "1:2", "b": "4:834"}
+- {"id": "4:906", "a": "1:2", "b": "4:875"}
+- {"id": "4:970", "a": "1:2", "b": "4:953"}
+- {"id": "4:1200", "a": "4:954", "b": "4:1190"}
+- {"id": "4:1271", "a": "4:954", "b": "4:1243"}
+- {"id": "4:1316", "a": "1:71", "b": "4:1306"}
+- {"id": "4:1563", "a": "1:71", "b": "2:179"}
+- {"id": "4:1642", "a": "1:22", "b": "3:347"}
+- {"id": "4:1718", "a": "1:2", "b": "4:1496"}
+- {"id": "4:1744", "a": "4:835", "b": "4:834"}
+- {"id": "4:1851", "a": "2:78", "b": "3:316"}
+- {"id": "4:1865", "a": "4:1382", "b": "4:1306"}
+- {"id": "4:1944", "a": "4:954", "b": "4:953"}
+- {"id": "6:2076", "a": "6:2059", "b": "4:1496"}
+- {"id": "6:2156", "a": "6:2059", "b": "4:1306"}
+- {"id": "19:224", "a": "2:78", "b": "19:203"}
+- {"id": "19:400", "a": "19:390", "b": "19:203"}
+- {"id": "19:435", "a": "19:390", "b": "2:240"}
+- {"id": "19:456", "a": "19:390", "b": "3:503"}
+- {"id": "21:450", "a": "1:2", "b": "21:433"}
+- {"id": "28:236", "a": "6:2059", "b": "2:179"}
+- {"id": "28:253", "a": "1:2", "b": "28:243"}
+- {"id": "28:274", "a": "1:71", "b": "28:243"}
+- {"id": "38:329", "a": "1:2", "b": "38:233"}
+- {"id": "44:373", "a": "44:317", "b": "3:607"}
+- {"id": "44:449", "a": "1:2", "b": "44:414"}
+- {"id": "44:483", "a": "44:317", "b": "44:414"}
+- {"id": "82:445", "a": "62:234", "b": "82:430"}
+- {"id": "82:464", "a": "4:954", "b": "82:430"}
+- {"id": "82:516", "a": "1:22", "b": "82:501"}
+- {"id": "89:444", "a": "1:71", "b": "89:313"}
+- {"id": "89:606", "a": "89:550", "b": "89:577"}
+- {"id": "89:658", "a": "2:78", "b": "89:635"}
+- {"id": "89:696", "a": "89:550", "b": "89:635"}
+- {"id": "96:476", "a": "1:2", "b": "96:461"}
+- {"id": "96:517", "a": "1:2", "b": "96:502"}
+- {"id": "105:441", "a": "1:2", "b": "105:403"}
+- {"id": "126:381", "a": "126:356", "b": "21:433"}
+- {"id": "134:414", "a": "134:387", "b": "44:414"}
+- {"id": "160:408", "a": "160:393", "b": "4:1306"}
+- {"id": "160:452", "a": "160:393", "b": "2:179"}
+- {"id": "160:491", "a": "160:393", "b": "21:433"}
+- {"id": "163:440", "a": "163:421", "b": "82:501"}
+- {"id": "189:417", "a": "158:391", "b": "38:233"}
+- {"id": "189:493", "a": "189:472", "b": "82:501"}
+- {"id": "195:292", "a": "195:262", "b": "195:282"}
+- {"id": "195:306", "a": "1:2", "b": "195:282"}
+- {"id": "197:278", "a": "197:272", "b": "197:276"}
+- {"id": "197:280", "a": "197:272", "b": "197:279"}
+- {"id": "197:282", "a": "197:272", "b": "197:281"}
+- {"id": "197:284", "a": "197:272", "b": "197:283"}
+- {"id": "197:287", "a": "197:273", "b": "197:286"}
+- {"id": "197:290", "a": "197:275", "b": "197:289"}
+- {"id": "197:291", "a": "197:274", "b": "197:289"}
+- {"id": "197:294", "a": "197:272", "b": "197:292"}
+- {"id": "197:299", "a": "197:272", "b": "197:295"}
+- {"id": "197:303", "a": "197:272", "b": "197:300"}
+- {"id": "197:306", "a": "197:272", "b": "197:304"}
+- {"id": "197:308", "a": "197:305", "b": "197:307"}
+- {"id": "197:314", "a": "197:305", "b": "197:309"}
+- {"id": "197:316", "a": "197:274", "b": "197:315"}
+- {"id": "197:321", "a": "197:274", "b": "197:276"}
+- {"id": "197:322", "a": "197:273", "b": "197:283"}
+- {"id": "197:323", "a": "197:272", "b": "197:320"}
+- {"id": "197:325", "a": "197:275", "b": "197:281"}
+- {"id": "197:327", "a": "197:305", "b": "197:304"}
+- {"id": "197:332", "a": "197:328", "b": "197:320"}
+- {"id": "197:333", "a": "197:328", "b": "197:315"}
+- {"id": "197:335", "a": "197:275", "b": "197:334"}
+- {"id": "197:337", "a": "197:336", "b": "197:334"}
+- {"id": "197:338", "a": "197:336", "b": "197:279"}
+- {"id": "197:339", "a": "197:336", "b": "197:288"}
+- {"id": "197:343", "a": "197:272", "b": "197:340"}
+- {"id": "197:344", "a": "197:328", "b": "197:276"}
+- {"id": "197:345", "a": "197:272", "b": "197:277"}
+- {"id": "197:346", "a": "197:274", "b": "197:277"}
+- {"id": "197:348", "a": "197:272", "b": "197:347"}
+- {"id": "197:350", "a": "197:349", "b": "197:289"}
+- {"id": "197:352", "a": "197:272", "b": "197:351"}
+- {"id": "197:353", "a": "197:349", "b": "197:351"}
+- {"id": "197:355", "a": "197:354", "b": "197:313"}
+- {"id": "197:356", "a": "197:305", "b": "197:313"}
+- {"id": "197:357", "a": "197:273", "b": "197:341"}
+- {"id": "197:358", "a": "197:274", "b": "197:310"}
+- {"id": "197:359", "a": "197:302", "b": "197:311"}
+- {"id": "197:360", "a": "197:275", "b": "197:312"}
+- {"id": "197:361", "a": "197:302", "b": "197:312"}
+- {"id": "197:363", "a": "197:272", "b": "197:296"}
+- {"id": "197:364", "a": "197:272", "b": "197:342"}
+- {"id": "197:366", "a": "197:272", "b": "197:365"}
+- {"id": "197:369", "a": "197:331", "b": "197:351"}
+- {"id": "197:370", "a": "197:329", "b": "197:315"}
+- {"id": "197:371", "a": "197:329", "b": "197:276"}
+- {"id": "197:372", "a": "197:329", "b": "197:340"}
+- {"id": "197:373", "a": "197:285", "b": "197:341"}
+- {"id": "197:374", "a": "197:301", "b": "197:347"}
+- {"id": "197:375", "a": "197:330", "b": "197:341"}
+- {"id": "197:376", "a": "197:298", "b": "197:293"}
+- {"id": "197:377", "a": "197:272", "b": "197:293"}

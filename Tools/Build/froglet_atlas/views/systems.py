@@ -20,7 +20,7 @@ def build(ctx):
                        "sec": {"label": "Section"}},
                 status={"law": "#e8452c", "drafted": "#f7c948", "confirmed": "#5bd38a", "retired": "#9aa7b8"},
                 rels={"code": "Classes and folders", "docs": "Explained in", "uses": "References", "usedBy":
-                      "Referenced by"},
+                      "Referenced by", "feeds": "Feeds", "fedBy": "Fed by", "same": "Same as"},
                 src=["Docs/claude/KEY_SYSTEMS_AND_CONVENTIONS.md", "Docs/claude/", "Assets/**/*.asmdef",
                      "Docs/claude/principles.json"], color="#4fc1c6")
     names = {}
@@ -54,6 +54,41 @@ def build(ctx):
             if code:
                 v.rel(sid, "code", code, reverse=False)
             v.rel(sid, "docs", "f:Docs/claude/KEY_SYSTEMS_AND_CONVENTIONS.md", reverse=False)
+    # links to other games: Tumult shares Cosmic Shore's accounts and sends its pilots into the crew
+    if ctx.exists("Docs/Pilots/TUMULT_PILOTS.md"):
+        v.add("systems/links", "group", "Links to other games", "systems", path="Docs/Pilots/TUMULT_PILOTS.md",
+              d="Systems that join Cosmic Shore to Froglet's other games. Tumult (the web tabletop game) signs in "
+                "with Cosmic Shore accounts, and the pilots made there join the player's crew.", form="web")
+        links = [
+            ("sys:ugs-accounts", "UGS accounts (shared)", "Unity Gaming Services player accounts: Cosmic Shore signs "
+             "in with them, and Tumult's Worker checks a Cosmic Shore username and password against the same "
+             "Username & Password sign-in, keeping only the UGS player id.", ["UgsRequestPolicy"], []),
+            ("sys:tumult-worker", "Tumult's Worker", "Tumult's Cloudflare Worker (froglet-studio/TumultTTG, "
+             "server/src/cosmicshore.js) owns the pilots made in Tumult and answers GET /api/cosmicshore/pilots for "
+             "a UGS player id, with a shared secret.", [], []),
+            ("sys:tumult-pilots", "Tumult pilots in the crew", "The UGS Cloud Code script tumult-pilots asks "
+             "Tumult's Worker once a run; TumultPilotsService takes the answer and TumultCrew.Reconcile makes the "
+             "crew's Tumult pilots match it (new join, changed rewritten, deleted leave).",
+             ["TumultPilotsService", "TumultCrew", "PilotRecord"],
+             ["Tools/UGS/CloudCode/tumult-pilots.js", "Assets/_Scripts/System/CloudData/TumultPilotsService.cs",
+              "Assets/_Scripts/Data/Inventory/TumultCrew.cs"]),
+        ]
+        for sid, title, d, classes, paths in links:
+            v.add(sid, "system", title, "systems/links", d=d, tg=["Tumult"] + classes,
+                  f=[["Classes", ", ".join(classes)]] if classes else None, url="https://github.com/froglet-studio/"
+                  "TumultTTG" if sid == "sys:tumult-worker" else None)
+            code = [names[c] for c in classes if c in names] + [fa.file_id(p) for p in paths if ctx.exists(p)]
+            if code:
+                v.rel(sid, "code", code, reverse=False)
+            v.rel(sid, "docs", "f:Docs/Pilots/TUMULT_PILOTS.md", reverse=False)
+        v.rel("sys:tumult-worker", "uses", "sys:ugs-accounts")
+        v.rel("sys:tumult-pilots", "uses", "sys:ugs-accounts")
+        v.rel("sys:tumult-worker", "feeds", "sys:tumult-pilots")
+        # the same link, step by step, in the Tumult view
+        v.rel("sys:tumult-worker", "same", ["tumult:link/worker", "tumult:server/server/src/cosmicshore.js"],
+              reverse=False)
+        v.rel("sys:tumult-pilots", "same", "tumult:link", reverse=False)
+        v.rel("sys:tumult-pilots", "feeds", "lore:crew", reverse=False)
     # architecture topics
     v.add("systems/topics", "group", "Architecture docs", "systems", d="The topic files every session reads "
           "before touching their area (CLAUDE.md index).")

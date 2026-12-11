@@ -563,6 +563,8 @@ def move(verb: str, target: str, by: str, note: str | None = None, hole: int | N
         return _move_proposal(verb, target, by, note, branch, why, model_dir, ledger, ref)
     if target.startswith("rw-"):
         return _move_rework(verb, target, by, note, branch, why, status, model_dir, ledger, ref)
+    if target.startswith("fl-"):
+        return _move_flow(verb, target, by, note, model_dir, ledger, ref)
     path, data, n = _find_loop(target, model_dir)
     entry = {"verb": verb, "target": target, "by": by, "ref": ref}
 
@@ -683,7 +685,44 @@ def propose_rework(vessel: str, changes: dict, by: str, title: str = "", why: st
     return f"propose {r['id']} ({vessel}): {r['title']}"
 
 
-DECISION_STEPS = ("idea", "rework", "propose", "plan", "develop", "drop")
+def _fc():
+    """The flow charts module (Tools/Build/froglet_atlas/flows.py), loaded when a flow chart step needs it."""
+    from froglet_atlas import flows  # noqa: PLC0415
+    return flows
+
+
+def _flows_root(model_dir: Path) -> Path:
+    return model_dir.parent / "flows"
+
+
+def propose_flow(slug: str, ops: list, by: str, name: str = "", note: str = "", new: str = "", std: dict | None = None,
+                 ref: str | None = None, model_dir: Path = MODEL_DIR, ledger: Path = LEDGER) -> str:
+    """File an edit of a flow chart (Docs/LoopAtlas/flows/) on the Proposed layer: flows/changes/<id>.json."""
+    try:
+        path, ch = _fc().propose(slug, ops, by, name=name, note=note, ref=ref, new=new, std=std,
+                                       root=_flows_root(model_dir))
+    except _fc().FlowError as e:
+        raise AtlasError(str(e)) from e
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(ch, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    _log({k: v for k, v in {"verb": "propose", "target": ch["id"], "by": by, "text": f"flow chart {slug}: {ch['name']}",
+                             "ref": ref}.items() if v is not None}, ledger)
+    return f"propose {ch['id']} (flow chart {slug}): {ch['name']}"
+
+
+def _move_flow(verb, cid, by, note, model_dir, ledger, ref=None) -> str:
+    try:
+        writes, msg = _fc().move(verb, cid, by, note=note, root=_flows_root(model_dir))
+    except _fc().FlowError as e:
+        raise AtlasError(str(e)) from e
+    for path, text in writes:
+        path.write_text(text, encoding="utf-8")
+    _log({k: v for k, v in {"verb": verb, "target": cid, "by": by, "text": msg, "ref": ref}.items() if v is not None},
+         ledger)
+    return msg
+
+
+DECISION_STEPS = ("idea", "rework", "flow", "propose", "plan", "develop", "drop")
 MODEL_OWNER = "Garrett"  # owns the loop model (strategy doc, 2026-11-19); may decide in every area
 OWNED_STEPS = ("plan", "develop", "drop")  # graduation in an area with an owner waits for that owner
 
@@ -720,6 +759,10 @@ def apply_decisions(decisions: list[dict], model_dir: Path = MODEL_DIR, ledger: 
             if step == "rework":
                 msg = propose_rework(d["vessel"], d.get("changes") or {}, by, title=d.get("name", ""),
                                      why=d.get("note", ""), ref=did, model_dir=model_dir, ledger=ledger)
+            elif step == "flow":
+                msg = propose_flow(d["flow"], d.get("ops") or [], by, name=d.get("name", ""), note=d.get("note", ""),
+                                   new=d.get("new", ""), std=d.get("std") or None, ref=did, model_dir=model_dir,
+                                   ledger=ledger)
             elif step == "idea":
                 msg = new_item(d["target"], d.get("area", ""), d.get("name", ""), d.get("note", ""), by,
                                src=f"map idea, {by}, {_today()}", ref=did, model_dir=model_dir, ledger=ledger,
@@ -812,6 +855,17 @@ def gather(folder: Path, names: dict, model: dict, ledger: list[dict],
         out.append({"id": rid, "step": "rework", "target": vessel_rework.new_id(r.get("vessel", ""), rid),
                     "vessel": r.get("vessel", ""), "changes": r.get("changes") or {}, "name": r.get("name", ""),
                     "note": r.get("note", ""), "by": name(r.get("by")) or "a teammate"})
+    # flow chart edits from flows.html: filed as changes on the Proposed layer before any decision on them
+    for rid, r in sorted(reqs.items(), key=lambda kv: kv[1].get("at", "")):
+        if rid in done or r.get("step") != "flow":
+            continue
+        if why := allowed(r.get("by"), "flow"):
+            hand.append(f"flow chart edit {rid} not applied: {why}")
+            continue
+        out.append({"id": rid, "step": "flow", "target": _fc().new_id(str(r.get("flow", "")), rid),
+                    "flow": r.get("flow", ""), "ops": r.get("ops") or [], "std": r.get("std") or {},
+                    "new": r.get("new", ""), "name": r.get("name", ""), "note": r.get("note", ""),
+                    "by": name(r.get("by")) or "a teammate"})
     # ideas go in before decisions too, so pressing Start on an idea just proposed (an enact in the same run) finds it
     for rid, r in sorted(reqs.items(), key=lambda kv: kv[1].get("at", "")):
         if rid in done or r.get("step") != "idea":
@@ -1148,7 +1202,7 @@ def _lifecycle_test() -> int:
             (db / coll).mkdir(parents=True, exist_ok=True)
             (db / coll / f"{did}.json").write_text(json.dumps({"id": did, "data": data}), encoding="utf-8")
         acc = {"roles": [{"id": r} for r in ("view", "propose", "plan", "initiate")], "default": "view",
-               "guest": "view", "steps": {"idea": "propose", "note": "propose", "rework": "propose", "plan": "plan",
+               "guest": "view", "steps": {"idea": "propose", "note": "propose", "rework": "propose", "flow": "propose", "plan": "plan",
                                           "verdict": "plan", "drop": "plan", "develop": "initiate"},
                "people": [{"name": n, "role": "initiate", "ids": {"claude": i}}
                           for n, i in (("Garrett", "u_g"), ("Sam", "u_s"), ("Yash", "u_y"))]}
@@ -1235,6 +1289,23 @@ def _lifecycle_test() -> int:
             problems.append("MISSED  a rework of a field the matrix does not have")
         except AtlasError as e:
             print(f"  refused  a rework of a field the matrix does not have: {e}")
+        # flow charts: an edit sent from flows.html is filed as a change, a planner's decision writes it in
+        shutil.copytree(_flows_root(MODEL_DIR), _flows_root(md), ignore=shutil.ignore_patterns("changes"))
+        slug = _fc().slugs(_flows_root(md))[0]
+        first = _fc().load(_fc().path_of(slug, _flows_root(md)))["nodes"][0]["id"]
+        for coll, did, data in (("requests", "RqF1", {"step": "flow", "flow": slug, "name": "Rename", "by": "u_s",
+                                                      "at": "2026-12-11T00:00:01",
+                                                      "ops": [{"op": "set", "id": first, "t": "Renamed here"}]}),
+                                ("decisions", "RqF2", {"step": "plan", "target": f"fl-{slug}-rqf1", "by": "u_g",
+                                                       "at": "2026-12-11T00:00:02"})):
+            (db / coll).mkdir(parents=True, exist_ok=True)
+            (db / coll / f"{did}.json").write_text(json.dumps({"id": did, "data": data}), encoding="utf-8")
+        todo, hand = gather(db, {"u_g": "Garrett", "u_s": "Sam"}, assemble(md), read_ledger(ledger), acc)
+        todo = [t for t in todo if t["id"].startswith("RqF")]
+        res = apply_decisions(todo, md, ledger)
+        shown = _fc().load(_fc().path_of(slug, _flows_root(md)))["nodes"][0]
+        if [t["id"] for t in todo] != ["RqF1", "RqF2"] or not all(r["ok"] for r in res) or shown["t"] != "Renamed here":
+            problems.append(f"a flow chart edit did not go from proposed to planned into the chart: {todo} {res} {hand}")
         # a rework of the vessel's own game card (game:<Asset>), from the workbench's game page
         try:
             propose_rework("Sparrow", {"game:Breakwater": {"players": "2-6", "scoring": "lowest"}}, "Claude",

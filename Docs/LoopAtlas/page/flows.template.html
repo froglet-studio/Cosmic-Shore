@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow charts · Froglet Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* The Froglet Atlas's flow charts (the Planning section): the studio's boards, recreated from FigJam and edited here.
+   Read a chart, see where the game stands on the roadmap it draws, follow a shape to the loops it is about, draw new
+   shapes and arrows, and send the edit on as a proposal or a plan. Data: views/flows/*.json, written by
+   Tools/Build/froglet_atlas/flows.py from Docs/LoopAtlas/flows/. Same tokens as the switcher and the workbench. */
+:root{color-scheme:dark;--bg:#00041F;--deep:#00010A;--surf:#0d1236;--surf2:#222645;--line:#2c3466;--ink:#E6E9FF;--soft:#8c93c4;--off:#5C5F70;--cta:#99FF80;--sel:#00D4FF;--jade:#0EC0B6;--gold:#FFA700;--danger:#FF4B3A;--prop:#c58bff;--plan:#FFA700;--wire:#8c93c4;--secA:.10}
+:root[data-theme=light]{color-scheme:light;--bg:#F4F5FF;--deep:#E6E9FF;--surf:#FFFFFF;--surf2:#DDE1F7;--line:#B8C0F0;--ink:#00041F;--soft:#434C89;--off:#8A8FAE;--cta:#487C1F;--sel:#007D73;--jade:#007D73;--prop:#7a2bc4;--plan:#a35f00;--wire:#5d6380;--secA:.55}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#F4F5FF;--deep:#E6E9FF;--surf:#FFFFFF;--surf2:#DDE1F7;--line:#B8C0F0;--ink:#00041F;--soft:#434C89;--off:#8A8FAE;--cta:#487C1F;--sel:#007D73;--jade:#007D73;--prop:#7a2bc4;--plan:#a35f00;--wire:#5d6380;--secA:.55}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 "Chakra Petch",system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:8px;padding:7px 12px;background:var(--deep);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font:19px/1 Aldrich,sans-serif;white-space:nowrap}
+.brand a{color:inherit;text-decoration:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px}
+.seg button{border:0;background:none;border-radius:999px;padding:4px 11px;cursor:pointer;color:var(--soft);font-weight:600;min-height:30px}
+.seg button[aria-pressed=true]{background:var(--sel);color:var(--bg)}
+select.pick,input.q{background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:5px 12px;min-height:32px}
+input.q{width:190px}
+.sp{flex:1}
+.muted{color:var(--soft)}.small{font-size:12px}
+:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--surf);border-radius:999px;padding:5px 13px;cursor:pointer;font-weight:600;min-height:32px;white-space:nowrap}
+.btn:hover{border-color:var(--sel)}
+.btn.go{background:var(--cta);color:#00041F;border-color:var(--cta)}
+.btn.plan{border-color:var(--plan);color:var(--plan)}
+.btn[aria-pressed=true]{background:var(--sel);color:var(--bg);border-color:var(--sel)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+main{display:grid;grid-template-columns:250px 1fr 340px;min-height:0}
+aside{background:var(--deep);overflow:auto;padding:10px 10px 60px}
+#left{border-right:1px solid var(--line)}
+#card{border-left:1px solid var(--line)}
+h1{font:22px/1.15 Aldrich,sans-serif;margin:0 0 4px}
+h2{font-size:11.5px;color:var(--soft);font-weight:700;margin:16px 0 6px;text-transform:uppercase;letter-spacing:.07em}
+h3{font-size:14px;margin:8px 0 2px}
+p{margin:4px 0 8px}
+.lede{color:var(--soft)}
+.nav button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:1px solid transparent;background:none;border-radius:7px;padding:4px 8px;cursor:pointer;color:var(--ink);gap:6px;min-height:30px}
+.nav button:hover{border-color:var(--line)}
+.nav button.sub{padding-left:20px;font-size:13px;color:var(--soft)}
+.nav .n{font-size:11px;border-radius:999px;padding:0 7px;background:var(--surf2);color:var(--soft)}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--surf);padding:10px 12px;margin:0 0 9px}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:12px;margin:0 4px 4px 0;white-space:nowrap;background:none;color:inherit;text-decoration:none;cursor:pointer}
+a.chip:hover,button.chip:hover{border-color:var(--sel)}
+.st{font-weight:700;border:0;color:#00041F}
+.st.built{background:#66d575}.st.part{background:#ffcd29}.st.changed{background:#3dadff}.st.absent{background:#b3b3b3}.st.dropped{background:#ff7a66}
+.bar{display:flex;height:9px;border-radius:5px;overflow:hidden;background:var(--surf2);margin:4px 0 2px}
+.bar i{display:block;height:100%}
+.road{display:grid;gap:6px}
+.road button{text-align:left;border:1px solid var(--line);background:var(--surf);border-radius:9px;padding:7px 9px;cursor:pointer;color:inherit}
+.road button:hover{border-color:var(--sel)}
+.road b{display:flex;justify-content:space-between}
+textarea.t,input.t,select.t{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:6px 8px;margin:3px 0 7px}
+textarea.t{min-height:70px;resize:vertical}
+.sw{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
+.sw button{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{border-color:var(--sel);box-shadow:0 0 0 2px var(--sel)}
+.shp{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:4px 0 8px}
+.shp button{border:1px solid var(--line);background:var(--bg);border-radius:6px;cursor:pointer;height:34px;padding:3px}
+.shp button[aria-pressed=true]{border-color:var(--sel);background:var(--surf2)}
+.shp svg{width:100%;height:100%}
+#stage{position:relative;overflow:hidden;background:var(--bg);touch-action:none;cursor:grab}
+#stage.panning{cursor:grabbing}
+#stage.placing{cursor:crosshair}
+#svg{width:100%;height:100%;display:block;user-select:none}
+.fo{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:Inter,system-ui,sans-serif;line-height:1.2;word-break:break-word;white-space:pre-wrap;padding:6%}
+.fo.left{justify-content:flex-start;align-items:flex-start;text-align:left;padding:0;white-space:pre;overflow:visible}
+.lod .fo{display:none}
+.shape{cursor:pointer}
+.edge{fill:none;stroke:var(--wire);stroke-width:2.5}
+.ah{fill:var(--wire)}
+.edge.hit{stroke:transparent;stroke-width:18;cursor:pointer}
+.dim{opacity:.22}
+.ghost{opacity:.35}
+.hl>*:first-child{stroke:var(--sel)!important;stroke-width:8px!important}
+.sel-ring{fill:none;stroke:var(--sel);stroke-width:3;vector-effect:non-scaling-stroke;stroke-dasharray:6 4;pointer-events:none}
+.handle{fill:var(--sel);cursor:nwse-resize}
+.seclabel{font:600 24px Inter,system-ui,sans-serif;fill:var(--ink);cursor:pointer}
+.badge text{font:700 22px Inter,sans-serif;fill:#00041F;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#hud{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#hud .btn{background:var(--deep)}
+#tools{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:none;gap:4px;background:var(--deep);border:1px solid var(--line);border-radius:999px;padding:4px;align-items:center}
+.editing #tools{display:flex}
+#draft{position:absolute;right:10px;bottom:10px;max-width:min(560px,90%);background:var(--deep);border:1px solid var(--prop);border-radius:12px;padding:10px 12px;display:none}
+#draft.on{display:block}
+#draft .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--surf2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;display:none;z-index:9}
+.res button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:5px 2px;cursor:pointer;color:inherit;font-size:13px}
+.legend div{display:flex;gap:7px;align-items:flex-start;font-size:12.5px;margin:3px 0}
+.legend i{flex:0 0 14px;height:14px;border-radius:3px;border:1px solid var(--line);margin-top:2px}
+.chg{border-left:3px solid var(--prop);padding-left:8px;margin:6px 0}
+.chg.planned{border-color:var(--plan)}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:11px}
+@media (max-width:1000px){main{grid-template-columns:1fr}#left,#card{display:none}main.card-open #card{display:block;position:absolute;right:0;top:48px;bottom:0;width:min(360px,92vw);z-index:5}}
+</style>
+</head>
+<body>
+<header>
+  <span class="brand"><a href="index.html" title="Back to the Froglet Atlas">Froglet Atlas</a> · Flow charts</span>
+  <select class="pick" id="pick" aria-label="Flow chart"></select>
+  <span class="seg" role="group" aria-label="Layer">
+    <button data-l="current" aria-pressed="true" title="The chart as it is saved">Current</button>
+    <button data-l="planned" aria-pressed="false" title="With the changes someone planned, before the steward writes them in">Planned</button>
+    <button data-l="proposed" aria-pressed="false" title="With every proposed change, shown live as people send them">Proposed</button>
+  </span>
+  <button class="btn" id="roadBtn" aria-pressed="false" title="Colour every shape by where the game stands on it today">Where the game is</button>
+  <input class="q" id="q" type="search" placeholder="Search this chart" aria-label="Search this chart">
+  <span class="sp"></span>
+  <span class="muted small" id="who">Connecting…</span>
+  <button class="btn" id="editBtn" aria-pressed="false" title="Draw and edit; nothing changes for others until you propose it">Edit</button>
+</header>
+<main id="main">
+  <aside id="left"></aside>
+  <div id="stage">
+    <svg id="svg" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--wire)"/></marker>
+        <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity=".28"/></filter>
+      </defs>
+      <g id="world"></g>
+    </svg>
+    <div id="tools" role="toolbar" aria-label="Draw">
+      <button class="btn" data-mode="select" aria-pressed="true" title="Select and move (V)">Select</button>
+      <button class="btn" data-mode="add" title="Click the canvas to place a shape (S)">Shape</button>
+      <button class="btn" data-mode="sticky" title="Click the canvas to place a sticky note (N)">Sticky</button>
+      <button class="btn" data-mode="text" title="Click the canvas to place text (T)">Text</button>
+      <button class="btn" data-mode="connect" title="Click one shape, then another, to draw an arrow (C)">Arrow</button>
+      <button class="btn" data-mode="section" title="Click the canvas to place a section (F)">Section</button>
+      <button class="btn" id="undo" title="Undo (Ctrl+Z)">Undo</button>
+    </div>
+    <div id="hud">
+      <button class="btn" id="fit" title="Fit the chart (1)">Fit</button>
+      <button class="btn" id="zin" aria-label="Zoom in">+</button>
+      <button class="btn" id="zout" aria-label="Zoom out">−</button>
+      <span class="muted small" id="zl"></span>
+    </div>
+    <div id="draft" aria-live="polite"></div>
+  </div>
+  <aside id="card"></aside>
+</main>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+function toast(t) { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.display = 'none', 3600); }
+function copyText(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copied.'), () => { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); toast('Copied.'); } catch (e) { toast('Copy failed: select the text by hand.'); } a.remove(); }); }
+
+// ---------------------------------------------------------------- the FigJam palette and shapes (flows.py keeps the same lists)
+const PAL = {'gray': '#757575', 'light-gray': '#d9d9d9', 'lighter-gray': '#e6e6e6', 'white': '#ffffff', 'black': '#1e1e1e', 'red': '#f24822', 'light-red': '#ffc7c2', 'orange': '#ff9e42', 'light-orange': '#ffe0c2', 'yellow': '#ffcd29', 'light-yellow': '#ffecbd', 'lime': '#a5e86b', 'green': '#66d575', 'light-green': '#cdf4d3', 'dark-green': '#14ae5c', 'teal': '#5ad8cc', 'light-teal': '#c6faf6', 'blue': '#3dadff', 'light-blue': '#c2e5ff', 'deep-blue': '#0d99ff', 'violet': '#874fff', 'light-violet': '#dcccff', 'pink': '#ff24bd', 'light-pink': '#ffc2ec', 'section-gray': '#f5f5f5', 'medium-gray': '#b3b3b3'};
+const PICK = ['white', 'light-gray', 'gray', 'black', 'light-red', 'red', 'light-orange', 'orange', 'light-yellow', 'yellow', 'light-green', 'green', 'lime', 'light-teal', 'teal', 'light-blue', 'blue', 'light-violet', 'violet', 'light-pink', 'pink'];
+const SHAPES = ['SQUARE', 'ROUNDED_RECTANGLE', 'ELLIPSE', 'DIAMOND', 'TRIANGLE_UP', 'TRIANGLE_DOWN', 'TRIANGLE_LEFT', 'TRIANGLE_RIGHT', 'HEXAGON', 'OCTAGON', 'PENTAGON', 'STAR', 'TRAPEZOID', 'MANUAL_INPUT', 'PARALLELOGRAM_RIGHT', 'CHEVRON', 'DOCUMENT_SINGLE', 'SHIELD', 'SPEECH_BUBBLE', 'ENG_DATABASE', 'PLUS', 'ARROW_RIGHT', 'STICKY', 'TEXT'];
+const DRAW = SHAPES.slice(0, 20).concat(['PLUS', 'ARROW_RIGHT']);
+const STAND = {built: ['In the game', '✓'], part: ['Partly built', '◐'], changed: ['Done differently now', '↻'], absent: ['Not built yet', '○'], dropped: ['Decided against', '✕']};
+const STC = {built: '#66d575', part: '#ffcd29', changed: '#3dadff', absent: '#b3b3b3', dropped: '#ff7a66'};
+const WEIGHT = {built: 1, part: .5, changed: .5, absent: 0, dropped: 0};
+const ID = /^[A-Za-z0-9:;_-]{1,60}$/, SLUG = /^[a-z0-9][a-z0-9-]{0,59}$/;
+function lum(hex) { const n = parseInt(hex.slice(1), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
+function pts(a) { return a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '); }
+function shapeSvg(s, x, y, w, h, attrs) {
+  const r = (x0, y0, x1, y1) => [x + w * x0, y + h * y0, x1, y1], P = l => `<polygon points="${pts(l.map(p => [x + w * p[0], y + h * p[1]]))}" ${attrs}/>`;
+  switch (s) {
+    case 'ELLIPSE': return `<ellipse cx="${x + w / 2}" cy="${y + h / 2}" rx="${w / 2}" ry="${h / 2}" ${attrs}/>`;
+    case 'ROUNDED_RECTANGLE': return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(w, h) * .22}" ${attrs}/>`;
+    case 'DIAMOND': return P([[.5, 0], [1, .5], [.5, 1], [0, .5]]);
+    case 'TRIANGLE_UP': return P([[.5, 0], [1, 1], [0, 1]]);
+    case 'TRIANGLE_DOWN': return P([[0, 0], [1, 0], [.5, 1]]);
+    case 'TRIANGLE_LEFT': return P([[1, 0], [1, 1], [0, .5]]);
+    case 'TRIANGLE_RIGHT': return P([[0, 0], [1, .5], [0, 1]]);
+    case 'HEXAGON': return P([[.25, 0], [.75, 0], [1, .5], [.75, 1], [.25, 1], [0, .5]]);
+    case 'OCTAGON': return P([[.29, 0], [.71, 0], [1, .29], [1, .71], [.71, 1], [.29, 1], [0, .71], [0, .29]]);
+    case 'PENTAGON': return P([[.5, 0], [1, .38], [.81, 1], [.19, 1], [0, .38]]);
+    case 'STAR': { const l = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? .4 : 1; l.push([.5 + .5 * q * Math.cos(a), .52 + .5 * q * Math.sin(a)]); } return P(l); }
+    case 'TRAPEZOID': return P([[.18, 0], [.82, 0], [1, 1], [0, 1]]);
+    case 'MANUAL_INPUT': return P([[0, .28], [1, 0], [1, 1], [0, 1]]);
+    case 'PARALLELOGRAM_RIGHT': return P([[.2, 0], [1, 0], [.8, 1], [0, 1]]);
+    case 'PARALLELOGRAM_LEFT': return P([[0, 0], [.8, 0], [1, 1], [.2, 1]]);
+    case 'CHEVRON': return P([[0, 0], [.75, 0], [1, .5], [.75, 1], [0, 1], [.25, .5]]);
+    case 'ARROW_RIGHT': return P([[0, .25], [.6, .25], [.6, 0], [1, .5], [.6, 1], [.6, .75], [0, .75]]);
+    case 'ARROW_LEFT': return P([[1, .25], [.4, .25], [.4, 0], [0, .5], [.4, 1], [.4, .75], [1, .75]]);
+    case 'PLUS': return P([[.33, 0], [.67, 0], [.67, .33], [1, .33], [1, .67], [.67, .67], [.67, 1], [.33, 1], [.33, .67], [0, .67], [0, .33], [.33, .33]]);
+    case 'DOCUMENT_SINGLE': case 'DOCUMENT_MULTIPLE': return `<path d="M${x},${y} H${x + w} V${y + h * .85} C${x + w * .75},${y + h * .7} ${x + w * .5},${y + h * 1.05} ${x},${y + h * .9} Z" ${attrs}/>`;
+    case 'SHIELD': return `<path d="M${x},${y} H${x + w} V${y + h * .45} C${x + w},${y + h * .8} ${x + w * .6},${y + h * .92} ${x + w / 2},${y + h} C${x + w * .4},${y + h * .92} ${x},${y + h * .8} ${x},${y + h * .45} Z" ${attrs}/>`;
+    case 'SPEECH_BUBBLE': return `<path d="M${x},${y} H${x + w} V${y + h * .8} H${x + w * .35} L${x + w * .15},${y + h} V${y + h * .8} H${x} Z" ${attrs}/>`;
+    case 'ENG_DATABASE': return `<path d="M${x},${y + h * .12} A${w / 2},${h * .12} 0 0 1 ${x + w},${y + h * .12} V${y + h * .88} A${w / 2},${h * .12} 0 0 1 ${x},${y + h * .88} Z" ${attrs}/>`;
+    case 'STICKY': return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" filter="url(#shadow)" ${attrs}/>`;
+    case 'TEXT': return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent" stroke="none"/>`;
+    default: return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" ${attrs}/>`;
+  }
+}
+
+// ---------------------------------------------------------------- state
+const S = {slug: null, layer: 'current', road: false, edit: false, mode: 'select', addShape: 'SQUARE', addFill: 'light-yellow', sel: null, q: '', view: {x: 0, y: 0, k: .1}, connectFrom: null, title: '', why: ''};
+const I = {index: null, flows: {}};               // views/flows/index.json and each chart
+const N = {db: null, user: null, me: null, req: [], dec: {}, app: {}, names: {}};
+let V = null;                                      // the chart as shown: base + layer changes + your draft
+let D = {ops: [], std: {}};                        // your draft: ops on the chart, standing edits on concepts
+
+// ---------------------------------------------------------------- applying edits (the same ops as flows.py apply_ops)
+function num(v) { return typeof v === 'number' && isFinite(v); }
+function cleanRow(row, keys) {
+  if (!row || typeof row !== 'object') return null; const o = {};
+  for (const k of keys) { if (!(k in row)) continue; const v = row[k];
+    if ('xywh'.includes(k) && k.length === 1) { if (!num(v)) return null; o[k] = Math.round(v * 10) / 10; }
+    else if (k === 'id' || k === 'a' || k === 'b') { if (typeof v !== 'string' || !ID.test(v)) return null; o[k] = v; }
+    else if (k === 'in') { if (v === null) o[k] = null; else if (typeof v === 'string' && ID.test(v)) o[k] = v; else return null; }
+    else if (k === 'fill') { if (v !== null && !PAL[v]) return null; o[k] = v; }
+    else if (k === 's') { if (!SHAPES.includes(v)) return null; o[k] = v; }
+    else if (k === 'cap') { if (!['none', 'start', 'end', 'both'].includes(v)) return null; o[k] = v; }
+    else if (typeof v === 'string') o[k] = v.slice(0, k === 'name' ? 200 : 4000);
+  }
+  return o;
+}
+const NK = ['id', 's', 't', 'x', 'y', 'w', 'h', 'fill', 'in'], SK = ['id', 'name', 'x', 'y', 'w', 'h', 'fill', 'in'], EK = ['id', 'a', 'b', 'cap', 't'];
+// Apply ops to a copy. `tag` marks what each op touched (for the layers); `ghost` keeps deleted rows, marked.
+function applyOps(f, ops, tag, ghost) {
+  const g = {...f, sections: f.sections.map(s => ({...s})), nodes: f.nodes.map(n => ({...n})), edges: f.edges.map(e => ({...e}))};
+  let bad = 0;
+  for (const op of Array.isArray(ops) ? ops : []) {
+    if (!op || typeof op !== 'object') { bad++; continue; }
+    const nodes = new Map(g.nodes.map(n => [n.id, n])), secs = new Map(g.sections.map(s => [s.id, s])), edges = new Map(g.edges.map(e => [e.id, e]));
+    const taken = id => nodes.has(id) || secs.has(id) || edges.has(id);
+    const mark = r => { if (tag) r._tag = tag; };
+    switch (op.op) {
+      case 'add': { const n = cleanRow(op.node, NK); if (!n || !n.id || taken(n.id) || !num(n.x) || !num(n.w)) { bad++; break; } n.s = n.s || 'SQUARE'; n.t = n.t || ''; mark(n); g.nodes.push(n); break; }
+      case 'set': { const t = nodes.get(op.id), c = cleanRow(op, NK.filter(k => k !== 'id')); if (!t || !c) { bad++; break; } Object.assign(t, c); for (const k in t) if (t[k] === null) delete t[k]; mark(t); break; }
+      case 'del': { const t = nodes.get(op.id); if (!t) { bad++; break; } if (ghost) { t._del = tag; } else { g.nodes = g.nodes.filter(n => n.id !== op.id); g.edges = g.edges.filter(e => e.a !== op.id && e.b !== op.id); } break; }
+      case 'edge': { const e = cleanRow(op.edge, EK); if (!e || !e.id || taken(e.id) || !(nodes.has(e.a) || secs.has(e.a)) || !(nodes.has(e.b) || secs.has(e.b))) { bad++; break; } mark(e); g.edges.push(e); break; }
+      case 'unedge': { const e = edges.get(op.id); if (!e) { bad++; break; } if (ghost) e._del = tag; else g.edges = g.edges.filter(x => x.id !== op.id); break; }
+      case 'section': { const s = cleanRow(op.section, SK); if (!s || !s.id || taken(s.id) || !num(s.w)) { bad++; break; } s.name = s.name || 'Section'; mark(s); g.sections.push(s); break; }
+      case 'setsec': { const t = secs.get(op.id), c = cleanRow(op, SK.filter(k => k !== 'id')); if (!t || !c) { bad++; break; } Object.assign(t, c); for (const k in t) if (t[k] === null) delete t[k]; mark(t); break; }
+      case 'delsec': { const s = secs.get(op.id); if (!s) { bad++; break; } if (ghost) { s._del = tag; break; } g.sections = g.sections.filter(x => x.id !== s.id); g.edges = g.edges.filter(e => e.a !== s.id && e.b !== s.id); for (const r of g.nodes.concat(g.sections)) if (r.in === s.id) { if (s.in) r.in = s.in; else delete r.in; } break; }
+      case 'meta': if (typeof op.name === 'string' && op.name.trim()) g.name = op.name.slice(0, 200); break;
+      default: bad++;
+    }
+  }
+  g._bad = (f._bad || 0) + bad;
+  return g;
+}
+function newId(slug, ref) { return 'fl-' + slug + '-' + String(ref || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(-6); }
+function freshId(p) { const used = new Set(V.nodes.map(n => n.id).concat(V.sections.map(s => s.id), V.edges.map(e => e.id))); let id; do { id = p + Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 5); } while (used.has(id)); return id; }
+
+// ---------------------------------------------------------------- meaning: concepts, standing, stages
+function concepts() { return (I.index && I.index.concepts) || []; }
+function stdOf(c, extra) { return (extra && extra[c.id] && extra[c.id].now) || (D.std[c.id] && D.std[c.id].now) || c.now; }
+const RX = new Map();
+function rx(c) { if (!RX.has(c.id)) { let r = null; try { r = new RegExp(c.match, 'i'); } catch (e) {} RX.set(c.id, r); } return RX.get(c.id); }
+function conceptsOf(n) { const t = String(n.t || '').replace(/\s+/g, ' ').trim(); if (!t) return []; return concepts().filter(c => (!c.flows || c.flows.includes(S.slug)) && !(c.skip || []).includes(S.slug) && rx(c) && rx(c).test(t)); }
+function bestStd(cs, extra) { const o = Object.keys(STAND); let b = null; for (const c of cs) { const s = stdOf(c, extra); if (b === null || o.indexOf(s) < o.indexOf(b)) b = s; } return b; }
+function layerStd() { const out = {}; if (S.layer === 'current') return out; for (const ch of layerChanges()) for (const [k, v] of Object.entries(ch.std || {})) out[k] = v; return out; }
+function stageOf(n, parents) {
+  const chain = []; let cur = n.in; while (cur && !chain.includes(cur)) { chain.push(cur); cur = parents[cur]; }
+  const cx = n.x + n.w / 2, cy = n.y + n.h / 2;
+  for (const st of V.stages || []) if ((st.sections || []).some(s => chain.includes(s))) return st.id;
+  for (const st of V.stages || []) for (const b of st.boxes || []) if (cx >= b[0] && cx <= b[2] && cy >= b[1] && cy <= b[3]) return st.id;
+  return null;
+}
+function standing() {
+  const parents = Object.fromEntries(V.sections.map(s => [s.id, s.in || null])), extra = layerStd(), out = {};
+  for (const st of V.stages || []) out[st.id] = {shapes: 0, meant: 0, n: {built: 0, part: 0, changed: 0, absent: 0, dropped: 0}, concepts: {}};
+  for (const n of V.nodes) { if (n._del) continue; const sid = stageOf(n, parents); if (!sid) continue; const row = out[sid]; row.shapes++; const cs = conceptsOf(n); if (!cs.length) continue; row.meant++; row.n[bestStd(cs, extra)]++; for (const c of cs) row.concepts[c.id] = (row.concepts[c.id] || 0) + 1; }
+  for (const r of Object.values(out)) r.score = r.meant ? Object.entries(r.n).reduce((a, [s, k]) => a + WEIGHT[s] * k, 0) / r.meant : null;
+  return out;
+}
+function barHtml(n, total) { return `<div class="bar" aria-hidden="true">${Object.keys(STAND).map(s => n[s] ? `<i style="width:${100 * n[s] / total}%;background:${STC[s]}" title="${STAND[s][0]}: ${n[s]}"></i>` : '').join('')}</div>`; }
+
+// ---------------------------------------------------------------- the layers: Current, Planned, Proposed
+function done() { return new Set(((I.index && I.index.done) || [])); }
+function changesFromDb() {
+  // requests rows (step flow) are proposals; the page shows them at once, before the steward files them
+  const d = done(), out = [];
+  for (const q of N.req) { if (q.step !== 'flow' || !q.flow) continue; const id = newId(q.flow, q.id); if (d.has(id)) continue; out.push({id, req: q.id, flow: q.flow, name: q.name, note: q.note, ops: q.ops, std: q.std, by: q.by, at: q.at, isNew: q.isNew, src: 'db'}); }
+  return out;
+}
+function allChanges() {
+  const seen = new Set(), out = [];
+  for (const c of changesFromDb().concat(((I.index && I.index.changes) || []).map(c => ({...c, std: c.std, src: 'repo'})))) { if (seen.has(c.id)) continue; seen.add(c.id); out.push(c); }
+  const dec = Object.values(N.dec);
+  for (const c of out) { const ds = dec.filter(x => x.target === c.id).sort((a, b) => (a.at || '').localeCompare(b.at || '')); const last = ds[ds.length - 1]; c.stage = last ? (last.step === 'drop' ? 'dropped' : last.step === 'plan' || last.step === 'develop' ? 'planned' : 'proposed') : 'proposed'; c.decidedBy = last && last.by; }
+  return out.filter(c => c.stage !== 'dropped').sort((a, b) => (a.at || '').localeCompare(b.at || ''));
+}
+function layerChanges() { const cs = allChanges().filter(c => c.flow === S.slug); return S.layer === 'planned' ? cs.filter(c => c.stage === 'planned') : S.layer === 'proposed' ? cs : []; }
+function compose() {
+  const base = I.flows[S.slug]; if (!base) { V = null; return; }
+  let f = base;
+  for (const c of layerChanges()) f = applyOps(f, c.ops, c.stage === 'planned' ? 'planned' : 'proposed', true);
+  V = applyOps(f, D.ops, 'draft', false);
+}
+
+// ---------------------------------------------------------------- drawing
+const world = $('#world'), svg = $('#svg'), stage = $('#stage');
+function fontFor(n) {
+  const t = String(n.t || ''), lines = t.split('\n').length;
+  if (n.s === 'TEXT') return Math.max(10, Math.min(n.h / (lines * 1.22), 200));
+  const area = n.w * n.h * .55, len = Math.max(t.length, 6);
+  return Math.max(9, Math.min(Math.sqrt(area / len) * .95, n.h * .32, 34));
+}
+function centerOf(id) { const n = V.nodes.find(x => x.id === id) || V.sections.find(x => x.id === id); return n ? {x: n.x + n.w / 2, y: n.y + n.h / 2, n} : null; }
+function clip(c, toward) { // where the line from c's centre toward a point leaves c's box
+  const n = c.n, dx = toward.x - c.x, dy = toward.y - c.y; if (!dx && !dy) return c;
+  const sx = dx ? (n.w / 2) / Math.abs(dx) : Infinity, sy = dy ? (n.h / 2) / Math.abs(dy) : Infinity, s = Math.min(sx, sy, 1);
+  const ell = n.s === 'ELLIPSE' || n.s === 'DIAMOND' || (n.s || '').startsWith('TRIANGLE') || n.s === 'HEXAGON' || n.s === 'OCTAGON' || n.s === 'STAR';
+  const k = ell ? 1 / Math.sqrt((dx * s / (n.w / 2)) ** 2 + (dy * s / (n.h / 2)) ** 2 || 1) : 1;
+  const m = ell ? Math.min(s * Math.min(k, 1), s) : s;
+  return {x: c.x + dx * (ell ? s * Math.min(k, 1) : m), y: c.y + dy * (ell ? s * Math.min(k, 1) : m)};
+}
+function secLabel(s, size) { // a section's name above it, shrunk to fit its width, hidden when it would be unreadable
+  const w = String(s.name || '').length * .56 * size, fit = w > s.w ? size * s.w / w : size;
+  if (fit * S.view.k < 9) return '';
+  return `<text class="seclabel" x="${s.x + 4}" y="${s.y - fit * .35}" style="font-size:${fit}px">${esc(s.name)}</text>`;
+}
+function matchQ(n) { return S.q && String(n.t || '').toLowerCase().includes(S.q); }
+function render() {
+  if (!V) { world.innerHTML = ''; return; }
+  const extra = layerStd(), out = [], road = S.road, k = S.view.k;
+  const depth = {}; const par = Object.fromEntries(V.sections.map(s => [s.id, s.in])); for (const s of V.sections) { let d = 0, c = s.in; while (c && d < 20) { d++; c = par[c]; } depth[s.id] = d; }
+  const secs = V.sections.slice().sort((a, b) => depth[a.id] - depth[b.id]);
+  const labelSize = Math.max(24, 13 / k);
+  for (const s of secs) {
+    const col = PAL[s.fill] || PAL['section-gray'], cls = (s._del ? 'ghost ' : '') + (S.sel && S.sel.id === s.id ? 'hl' : '');
+    const tagStroke = s._tag === 'draft' ? 'var(--sel)' : s._tag === 'planned' ? 'var(--plan)' : s._tag === 'proposed' ? 'var(--prop)' : col;
+    out.push(`<g class="sec ${cls}" data-sec="${esc(s.id)}"><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="12" fill="${col}" fill-opacity="${s.group ? 0 : 'var(--secA)'}" style="fill-opacity:${s.group ? 0 : 'var(--secA)'}" stroke="${tagStroke}" stroke-opacity="${s._tag ? 1 : .55}" stroke-width="${s._tag ? 6 : 2}" ${s._tag && s._tag !== 'draft' ? 'stroke-dasharray="18 10"' : ''} vector-effect="non-scaling-stroke"/>` +
+      (s.group ? '' : secLabel(s, labelSize)) + `</g>`);
+  }
+  for (const e of V.edges) {
+    const a = centerOf(e.a), b = centerOf(e.b); if (!a || !b) continue;
+    const p = clip(a, b), q = clip(b, a), cap = e.cap || 'end';
+    const col = e._tag === 'draft' ? 'var(--sel)' : e._tag === 'planned' ? 'var(--plan)' : e._tag === 'proposed' ? 'var(--prop)' : '';
+    const dim = road || S.q ? ' dim' : '';
+    const sw = Math.max(3, 1.2 / k), hs = Math.max(20, 5 / k), head = (from, to) => { const dx = to.x - from.x, dy = to.y - from.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L; return `<polygon class="ah${dim}" points="${pts([[to.x, to.y], [to.x - ux * hs - uy * hs * .5, to.y - uy * hs + ux * hs * .5], [to.x - ux * hs + uy * hs * .5, to.y - uy * hs - ux * hs * .5]])}" ${col ? `style="fill:${col}"` : ''}/>`; };
+    out.push(`<g data-edge="${esc(e.id)}" class="${e._del ? 'ghost' : ''}${S.sel && S.sel.id === e.id ? ' hl' : ''}"><line class="edge${dim}" x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" style="stroke-width:${sw}px${col ? ';stroke:' + col : ''}"/>${cap === 'end' || cap === 'both' ? head(p, q) : ''}${cap === 'start' || cap === 'both' ? head(q, p) : ''}<line class="edge hit" x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" vector-effect="non-scaling-stroke"/></g>`);
+  }
+  for (const n of V.nodes) {
+    if (n.hidden) continue;
+    const fill = n.s === 'TEXT' ? 'none' : (PAL[n.fill] || (n.s === 'STICKY' ? PAL['light-yellow'] : PAL['white'])), dark = n.s !== 'TEXT' && lum(fill === 'none' ? '#ffffff' : fill) < .3;
+    let stroke = n._tag === 'draft' ? 'var(--sel)' : n._tag === 'planned' ? 'var(--plan)' : n._tag === 'proposed' ? 'var(--prop)' : n.s === 'TEXT' || n.s === 'STICKY' ? 'none' : 'rgba(0,0,0,.25)';
+    let sw = n._tag ? 6 : 1.5, cls = 'shape', badge = '';
+    const cs = road || S.sel ? conceptsOf(n) : [];
+    if (road) { const st = cs.length ? bestStd(cs, extra) : null; if (st) { stroke = STC[st]; sw = 7; const r = Math.max(14, Math.min(26, n.w * .12)); badge = `<g class="badge"><circle cx="${n.x + n.w}" cy="${n.y}" r="${r}" fill="${STC[st]}" stroke="#00041F" stroke-width="2"/><text x="${n.x + n.w}" y="${n.y}" style="font-size:${r * 1.1}px">${STAND[st][1]}</text></g>`; } else cls += ' dim'; }
+    if (S.q && !matchQ(n)) cls += ' dim';
+    if (S.q && matchQ(n)) { stroke = 'var(--sel)'; sw = 8; }
+    if (n._del) cls += ' ghost';
+    const fs = fontFor(n), txtCol = n.s === 'TEXT' ? 'var(--ink)' : dark ? '#ffffff' : '#1e1e1e';
+    const inset = n.s === 'DIAMOND' || n.s === 'STAR' || (n.s || '').startsWith('TRIANGLE') ? .2 : n.s === 'ELLIPSE' || n.s === 'HEXAGON' || n.s === 'OCTAGON' ? .1 : 0;
+    out.push(`<g class="${cls}" data-node="${esc(n.id)}">${shapeSvg(n.s, n.x, n.y, n.w, n.h, `fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${n._tag && n._tag !== 'draft' ? 'stroke-dasharray="14 8"' : ''} vector-effect="non-scaling-stroke"`)}` +
+      (n.t ? `<foreignObject x="${n.x + n.w * inset}" y="${n.y + n.h * inset}" width="${n.w * (1 - 2 * inset)}" height="${n.h * (1 - 2 * inset)}" pointer-events="none"${n.s === 'TEXT' ? ' style="overflow:visible"' : ''}><div xmlns="http://www.w3.org/1999/xhtml" class="fo${n.s === 'TEXT' ? ' left' : ''}" style="font-size:${fs}px;color:${txtCol}${n._del ? ';text-decoration:line-through' : ''}">${esc(n.t)}</div></foreignObject>` : '') + badge + `</g>`);
+  }
+  if (S.sel) { const r = S.sel.kind === 'node' ? V.nodes.find(n => n.id === S.sel.id) : S.sel.kind === 'sec' ? V.sections.find(s => s.id === S.sel.id) : null;
+    if (r) { out.push(`<rect class="sel-ring" x="${r.x - 6}" y="${r.y - 6}" width="${r.w + 12}" height="${r.h + 12}" rx="8"/>`); if (S.edit) { const h = 14 / k; out.push(`<rect class="handle" data-resize="1" x="${r.x + r.w - h / 2}" y="${r.y + r.h - h / 2}" width="${h}" height="${h}"/>`); } } }
+  if (S.connectFrom) { const a = centerOf(S.connectFrom); if (a) out.push(`<circle cx="${a.x}" cy="${a.y}" r="${10 / k}" fill="var(--sel)"/>`); }
+  world.innerHTML = out.join('');
+  applyView();
+}
+function applyView() { const v = S.view; world.setAttribute('transform', `translate(${v.x},${v.y}) scale(${v.k})`); svg.classList.toggle('lod', v.k < .045); $('#zl').textContent = Math.round(v.k * 100) + '%'; }
+let reTimer = null;
+function zoomed() { applyView(); clearTimeout(reTimer); reTimer = setTimeout(render, 140); }
+function bounds(rows) { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const r of rows) { x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y); x1 = Math.max(x1, r.x + r.w); y1 = Math.max(y1, r.y + r.h); } return isFinite(x0) ? {x0, y0, x1, y1} : {x0: 0, y0: 0, x1: 1000, y1: 800}; }
+function fitTo(b, pad = 60) { const r = stage.getBoundingClientRect(), k = Math.min((r.width - pad * 2) / (b.x1 - b.x0 || 1), (r.height - pad * 2) / (b.y1 - b.y0 || 1), 1.5); S.view = {k, x: r.width / 2 - k * (b.x0 + b.x1) / 2, y: r.height / 2 - k * (b.y0 + b.y1) / 2}; render(); }
+function fitAll() { if (V) fitTo(bounds(V.nodes.concat(V.sections))); }
+function focusNode(id) { const n = V.nodes.find(x => x.id === id) || V.sections.find(x => x.id === id); if (!n) return; const isSec = !V.nodes.includes(n); S.sel = {kind: isSec ? 'sec' : 'node', id}; const pad = Math.max(n.w, n.h) * (isSec ? .06 : 1.6); fitTo({x0: n.x - pad, y0: n.y - pad, x1: n.x + n.w + pad, y1: n.y + n.h + pad}); renderCard(); }
+
+// ---------------------------------------------------------------- the panels
+function renderLeft() {
+  const el = $('#left'); if (!V) { el.innerHTML = ''; return; }
+  const meta = (I.index.flows || []).find(f => f.id === S.slug) || {}, o = V.origin || meta.origin || {}, h = [];
+  h.push(`<h1>${esc(V.name)}</h1><p class="muted small">${V.nodes.length} shapes · ${V.edges.length} arrows · ${V.sections.length} sections${o.tool === 'figjam' ? ` · from FigJam, ${esc((o.authored || []).join(' to '))}` : o.made ? ` · made on the atlas ${esc(o.made)}` : ''}</p>`);
+  if (V.stages && V.stages.length) {
+    const st = standing();
+    h.push(`<h2>Where the game is on this roadmap</h2><div class="road">` + V.stages.slice().sort((a, b) => (a.order || 0) - (b.order || 0)).map(s => { const r = st[s.id]; return `<button data-stage="${esc(s.id)}" title="${esc(s.note || '')}"><b><span>${esc(s.name)}</span><span class="muted small">${r && r.score != null ? Math.round(r.score * 100) + '%' : '–'}</span></b>${r && r.meant ? barHtml(r.n, r.meant) : ''}<span class="muted small">${r ? `${r.meant} of ${r.shapes} shapes carry a concept` : ''}</span></button>`; }).join('') + `</div><p class="muted small">Built counts 1, partly built or done differently ½. Checked ${esc(I.index.checked || '')}. Turn on <b>Where the game is</b> to see it on every shape.</p>`);
+  }
+  if (S.q) { const hits = V.nodes.filter(matchQ).slice(0, 60); h.push(`<h2>${hits.length} found</h2><div class="res">${hits.map(n => `<button data-go="${esc(n.id)}">${esc(String(n.t).slice(0, 90))}</button>`).join('') || '<p class="muted small">Nothing on this chart says that.</p>'}</div>`); }
+  const tops = V.sections.filter(s => !s.in && !s.group), kids = id => V.sections.filter(s => s.in === id && !s.group), count = id => V.nodes.filter(n => n.in === id).length;
+  if (tops.length) h.push(`<h2>Sections</h2><div class="nav">` + tops.sort((a, b) => a.y - b.y || a.x - b.x).map(s => `<button data-go="${esc(s.id)}"><span>${esc(s.name)}</span><span class="n">${count(s.id) + kids(s.id).reduce((a, k) => a + count(k.id), 0)}</span></button>` + kids(s.id).sort((a, b) => a.y - b.y || a.x - b.x).map(k => `<button class="sub" data-go="${esc(k.id)}"><span>${esc(k.name)}</span><span class="n">${count(k.id)}</span></button>`).join('')).join('') + `</div>`);
+  const lg = V.legend;
+  if (lg) h.push(`<h2>${esc(lg.title || 'Key')}</h2><div class="legend">` + Object.entries(lg.fills || {}).map(([f, t]) => `<div><i style="background:${PAL[f] || '#fff'}"></i><span>${esc(t)}</span></div>`).join('') + Object.entries(lg.shapes || {}).map(([s, t]) => `<div><svg width="16" height="16" viewBox="0 0 16 16">${shapeSvg(s, 1, 1, 14, 14, 'fill="none" stroke="currentColor" stroke-width="1.5"')}</svg><span>${esc(t)}</span></div>`).join('') + `</div>`);
+  h.push(`<h2>Every chart</h2><div class="nav">` + (I.index.flows || []).concat(draftCharts()).map(f => `<button data-flow="${esc(f.id)}"${f.id === S.slug ? ' aria-current="true"' : ''}><span>${esc(f.name)}</span><span class="n">${esc(f.origin && f.origin.authored ? f.origin.authored[1].slice(0, 4) : f.draft ? 'draft' : '')}</span></button>`).join('') + `</div><p><button class="btn" id="newChart">New flow chart</button></p><div id="newForm" hidden><input class="t" id="newName" placeholder="Name of the new chart" maxlength="120"><button class="btn go" id="newMake">Start drawing</button></div>`);
+  el.innerHTML = h.join('');
+  el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { focusNode(b.dataset.go); go(S.slug, b.dataset.go); });
+  el.querySelectorAll('[data-flow]').forEach(b => b.onclick = () => go(b.dataset.flow));
+  el.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => { const s = V.stages.find(x => x.id === b.dataset.stage); const par = Object.fromEntries(V.sections.map(x => [x.id, x.in || null])); const rows = V.nodes.filter(n => stageOf(n, par) === s.id); if (rows.length) fitTo(bounds(rows)); S.sel = null; S.stage = s.id; renderCard(); });
+  const nb = $('#newChart'); if (nb) nb.onclick = () => { $('#newForm').hidden = false; $('#newName').focus(); };
+  const nm = $('#newMake'); if (nm) nm.onclick = makeChart;
+}
+function atlasLink(id, label) { return `<a class="chip" href="index.html#go/${encodeURIComponent(id)}" title="Open ${esc(id)} in the atlas">${esc(label || id)}</a>`; }
+function loopName(id) { const l = I.index.loops || {}; return id.startsWith('L:') && l[id.slice(2)] ? l[id.slice(2)] : id.replace(/^[A-Z]+:/, ''); }
+function stChip(s) { return `<span class="chip st ${s}" title="${esc(STAND[s][0])}">${STAND[s][1]} ${esc(STAND[s][0])}</span>`; }
+function conceptHtml(c) {
+  const s = stdOf(c, layerStd()), d = I.index.drivers || {}, edited = D.std[c.id];
+  return `<div class="card"><h3>${esc(c.name)}</h3>${stChip(s)}${edited ? '<span class="chip" style="border-color:var(--sel)">your edit</span>' : ''}
+    <p class="small"><b>The chart:</b> ${esc(c.is)}</p>${c.game || edited ? `<p class="small"><b>The game today:</b> ${esc(edited && edited.game || c.game)}</p>` : ''}
+    ${c.insight ? `<p class="small"><b>What joining them shows:</b> ${esc(c.insight)}</p>` : ''}
+    ${c.answers ? `<p class="small"><b>May answer:</b> ${atlasLink(c.answers, loopName(c.answers))}</p>` : ''}
+    <div>${(c.about || []).map(id => atlasLink(id, loopName(id))).join('')}${(c.drivers || []).map(x => atlasLink('term:drivers/' + x, '♦ ' + (d[x] || x))).join('')}</div>
+    ${S.edit ? `<details><summary class="small">Update where the game stands</summary><select class="t" data-std="${esc(c.id)}">${Object.keys(STAND).map(k => `<option value="${k}"${k === s ? ' selected' : ''}>${esc(STAND[k][0])}</option>`).join('')}</select><textarea class="t" data-game="${esc(c.id)}" placeholder="What the game has today, with evidence">${esc(edited && edited.game || c.game || '')}</textarea></details>` : ''}</div>`;
+}
+function swatches(cur, attr) { return `<div class="sw">${PICK.map(f => `<button ${attr}="${f}" style="background:${PAL[f]}" title="${f}" aria-label="${f}" aria-pressed="${f === cur}"></button>`).join('')}</div>`; }
+function shapePicker(cur, attr) { return `<div class="shp">${DRAW.map(s => `<button ${attr}="${s}" title="${s.toLowerCase().replace(/_/g, ' ')}" aria-pressed="${s === cur}"><svg viewBox="0 0 24 24">${shapeSvg(s, 3, 3, 18, 18, 'fill="none" stroke="currentColor" stroke-width="1.6"')}</svg></button>`).join('')}</div>`; }
+function figmaLink(id) { const o = V.origin || {}; return o.tool === 'figjam' && o.url && /^\d+:\d+$/.test(id) ? `<a class="chip" href="${esc(o.url)}?node-id=${esc(id.replace(':', '-'))}" target="_blank" rel="noopener" title="The retired FigJam original">FigJam original</a>` : ''; }
+function renderCard() {
+  const el = $('#card'); if (!V) { el.innerHTML = ''; return; }
+  const h = [], sel = S.sel;
+  if (S.edit && S.mode !== 'select') h.push(`<div class="card"><h3>${S.mode === 'connect' ? 'Draw an arrow' : 'Place a ' + (S.mode === 'add' ? 'shape' : S.mode)}</h3><p class="small muted">${S.mode === 'connect' ? (S.connectFrom ? 'Now click the shape the arrow points to.' : 'Click the shape the arrow starts from.') : 'Click the canvas where it goes.'} <kbd>Esc</kbd> to stop.</p>${S.mode === 'add' ? shapePicker(S.addShape, 'data-addshape') : ''}${S.mode !== 'connect' && S.mode !== 'text' ? swatches(S.addFill, 'data-addfill') : ''}</div>`);
+  if (sel && sel.kind === 'node') {
+    const n = V.nodes.find(x => x.id === sel.id);
+    if (n) {
+      const cs = conceptsOf(n), sec = V.sections.find(s => s.id === n.in), ins = V.edges.filter(e => e.b === n.id), outs = V.edges.filter(e => e.a === n.id), lbl = id => { const m = V.nodes.find(x => x.id === id) || V.sections.find(x => x.id === id); return m ? String(m.t || m.name || '').slice(0, 50) || '(empty)' : id; };
+      h.push(`<div class="card">${S.edit ? `<textarea class="t" id="txt" aria-label="Text">${esc(n.t)}</textarea>${n.s !== 'TEXT' ? shapePicker(n.s, 'data-setshape') + swatches(n.fill, 'data-setfill') : ''}<button class="btn" id="delSel">Delete</button> <button class="btn" id="arrowFrom">Arrow from here</button>` : `<h3 style="white-space:pre-wrap">${esc(n.t || '(no text)')}</h3>`}
+        <p class="small muted">${sec ? 'In ' + esc(sec.name) + ' · ' : ''}${esc(String(n.s || '').toLowerCase().replace(/_/g, ' '))}${n.fill ? ' · ' + esc(n.fill) : ''}${n._tag && n._tag !== 'draft' ? ` · <b style="color:var(--${n._tag === 'planned' ? 'plan' : 'prop'})">${n._tag}</b>` : ''}${n._del ? ' · <b>deleted in a ' + esc(n._del) + ' change</b>' : ''}</p>
+        ${outs.length ? `<p class="small"><b>Leads to</b> ${outs.map(e => `<button class="chip" data-go="${esc(e.b)}">${esc(lbl(e.b))}</button>`).join('')}</p>` : ''}${ins.length ? `<p class="small"><b>Comes from</b> ${ins.map(e => `<button class="chip" data-go="${esc(e.a)}">${esc(lbl(e.a))}</button>`).join('')}</p>` : ''}
+        <div>${atlasLink('flow:' + S.slug + '/' + n.id, 'In the Planning view')}${figmaLink(n.id)}</div></div>`);
+      h.push(cs.length ? `<h2>What it means</h2>` + cs.map(conceptHtml).join('') : `<p class="small muted">No concept reads this shape yet. Concepts live in Docs/LoopAtlas/flows/concepts.yaml.</p>`);
+    }
+  } else if (sel && sel.kind === 'sec') {
+    const s = V.sections.find(x => x.id === sel.id);
+    if (s) { const under = new Set([s.id]); let grew = true; while (grew) { grew = false; for (const x of V.sections) if (x.in && under.has(x.in) && !under.has(x.id)) { under.add(x.id); grew = true; } } const inside = V.nodes.filter(n => under.has(n.in)), cs = {}; for (const n of inside) for (const c of conceptsOf(n)) cs[c.id] = (cs[c.id] || 0) + 1;
+      h.push(`<div class="card">${S.edit ? `<input class="t" id="secName" value="${esc(s.name)}" aria-label="Section name">${swatches(s.fill, 'data-secfill')}<button class="btn" id="delSel">Delete section (keeps its shapes)</button>` : `<h3>${esc(s.name)}</h3>`}<p class="small muted">${inside.length} shapes${figmaLink(s.id) ? ' · ' + figmaLink(s.id) : ''}</p></div>`);
+      const top = Object.entries(cs).sort((a, b) => b[1] - a[1]); if (top.length) h.push(`<h2>Concepts in this section</h2>` + top.map(([id]) => conceptHtml(concepts().find(c => c.id === id))).join(''));
+    }
+  } else if (sel && sel.kind === 'edge') {
+    const e = V.edges.find(x => x.id === sel.id);
+    if (e) h.push(`<div class="card"><h3>Arrow</h3><p class="small">From <button class="chip" data-go="${esc(e.a)}">${esc(String((centerOf(e.a) || {n: {}}).n.t || e.a).slice(0, 40))}</button> to <button class="chip" data-go="${esc(e.b)}">${esc(String((centerOf(e.b) || {n: {}}).n.t || e.b).slice(0, 40))}</button></p>${S.edit ? `<div class="seg" role="group" aria-label="Arrowheads">${['end', 'both', 'none'].map(c => `<button data-cap="${c}" aria-pressed="${(e.cap || 'end') === c}">${c === 'end' ? 'One way' : c === 'both' ? 'Both ways' : 'No head'}</button>`).join('')}</div> <button class="btn" id="delSel">Delete</button>` : ''}</div>`);
+  } else {
+    const meta = (I.index.flows || []).find(f => f.id === S.slug) || {}, st = V.status || meta.status || {}, o = V.origin || {};
+    h.push(`<div class="card"><h3>About this chart</h3>${st.age ? `<p class="small"><b>Age:</b> ${esc(st.age)}</p>` : ''}${st.standing ? `<p class="small"><b>Standing:</b> ${esc(st.standing)}</p>` : ''}${st.use ? `<p class="small"><b>How to use it:</b> ${esc(st.use)}</p>` : ''}${o.note ? `<p class="small muted">${esc(o.note)}</p>` : ''}<div>${atlasLink('flow:' + S.slug, 'In the Planning view')}${o.tool === 'figjam' ? `<a class="chip" href="${esc(o.url)}" target="_blank" rel="noopener">FigJam original (retired)</a>` : ''}</div></div>`);
+    if (S.stage && V.stages) { const s = V.stages.find(x => x.id === S.stage), r = standing()[S.stage]; if (s && r) h.push(`<h2>${esc(s.name)}</h2><p class="small muted">${esc(s.note || '')}</p>` + Object.entries(r.concepts).sort((a, b) => b[1] - a[1]).map(([id]) => conceptHtml(concepts().find(c => c.id === id))).join('')); }
+    const chs = allChanges().filter(c => c.flow === S.slug);
+    h.push(`<h2>Changes waiting (${chs.length})</h2>` + (chs.map(c => `<div class="chg ${c.stage}"><b>${esc(c.name || 'Change')}</b> <span class="muted small">${esc(c.stage)} · ${esc(who(c.by))} · ${(c.ops || []).length} edits${c.std && Object.keys(c.std).length ? ` · ${Object.keys(c.std).length} standings` : ''}</span>${c.note ? `<p class="small">${esc(c.note)}</p>` : ''}<div>${c.stage === 'proposed' ? (mayDo('plan') ? `<button class="btn plan" data-plan="${esc(c.id)}">Plan it</button> ` : `<button class="btn" data-ask="${esc(c.id)}">Ask to plan it</button> `) : ''}${mayDo('drop') ? `<button class="btn" data-drop="${esc(c.id)}">Drop</button>` : ''} <button class="btn" data-show="${esc(c.id)}">Show</button></div></div>`).join('') || `<p class="small muted">None. Press <b>Edit</b> to draw; your edit goes out as a proposal.</p>`));
+    h.push(`<h2>How editing works</h2><p class="small muted">Edit draws on your own copy (kept in this browser). <b>Propose</b> sends it to the atlas database: everyone sees it at once on the Proposed layer. Someone whose role allows <b>plan</b> plans it, and the steward writes it into Docs/LoopAtlas/flows/${esc(S.slug)}.yaml. Roles: Docs/LoopAtlas/ACCESS.md.</p>`);
+  }
+  el.innerHTML = h.join('');
+  wireCard(el);
+}
+function wireCard(el) {
+  el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => focusNode(b.dataset.go));
+  el.querySelectorAll('[data-addshape]').forEach(b => b.onclick = () => { S.addShape = b.dataset.addshape; renderCard(); });
+  el.querySelectorAll('[data-addfill]').forEach(b => b.onclick = () => { S.addFill = b.dataset.addfill; renderCard(); });
+  el.querySelectorAll('[data-setshape]').forEach(b => b.onclick = () => op({op: 'set', id: S.sel.id, s: b.dataset.setshape}));
+  el.querySelectorAll('[data-setfill]').forEach(b => b.onclick = () => op({op: 'set', id: S.sel.id, fill: b.dataset.setfill}));
+  el.querySelectorAll('[data-secfill]').forEach(b => b.onclick = () => op({op: 'setsec', id: S.sel.id, fill: b.dataset.secfill}));
+  el.querySelectorAll('[data-cap]').forEach(b => b.onclick = () => { const e = V.edges.find(x => x.id === S.sel.id); op({op: 'unedge', id: e.id}, true); op({op: 'edge', edge: {...strip(e), cap: b.dataset.cap === 'end' ? undefined : b.dataset.cap}}); });
+  const txt = $('#txt'); if (txt) txt.onchange = () => op({op: 'set', id: S.sel.id, t: txt.value});
+  const sn = $('#secName'); if (sn) sn.onchange = () => op({op: 'setsec', id: S.sel.id, name: sn.value});
+  const ds = $('#delSel'); if (ds) ds.onclick = delSel;
+  const af = $('#arrowFrom'); if (af) af.onclick = () => { setMode('connect'); S.connectFrom = S.sel.id; render(); renderCard(); };
+  el.querySelectorAll('[data-std]').forEach(s => s.onchange = () => { const id = s.dataset.std; D.std[id] = {...(D.std[id] || {}), now: s.value}; saveDraft(); refresh(); });
+  el.querySelectorAll('[data-game]').forEach(t => t.onchange = () => { const id = t.dataset.game; D.std[id] = {...(D.std[id] || {}), now: (D.std[id] && D.std[id].now) || concepts().find(c => c.id === id).now, game: t.value.slice(0, 1000)}; saveDraft(); refresh(); });
+  el.querySelectorAll('[data-plan]').forEach(b => b.onclick = () => decide('plan', b.dataset.plan));
+  el.querySelectorAll('[data-drop]').forEach(b => b.onclick = () => decide('drop', b.dataset.drop));
+  el.querySelectorAll('[data-ask]').forEach(b => b.onclick = () => ask('plan', b.dataset.ask));
+  el.querySelectorAll('[data-show]').forEach(b => b.onclick = () => { setLayer('proposed'); const c = allChanges().find(x => x.id === b.dataset.show); const ids = (c && c.ops || []).map(o => o.id || (o.node && o.node.id) || (o.section && o.section.id)).filter(Boolean); const rows = V.nodes.concat(V.sections).filter(r => ids.includes(r.id)); if (rows.length) fitTo(bounds(rows), 120); });
+}
+function strip(r) { const o = {}; for (const k in r) if (!k.startsWith('_') && r[k] !== undefined) o[k] = r[k]; return o; }
+function renderDraft() {
+  const el = $('#draft'), n = D.ops.length + Object.keys(D.std).length; el.classList.toggle('on', n > 0);
+  if (!n) { el.innerHTML = ''; return; }
+  const canSend = N.db && mayDo('flow'), canPlan = N.db && mayDo('plan');
+  el.innerHTML = `<div class="row"><b>${n} edit${n > 1 ? 's' : ''} not sent</b><span class="muted small">${D.isNew ? 'new chart · ' : ''}kept in this browser</span><span class="sp"></span><button class="btn" id="dUndo">Undo</button><button class="btn" id="dDrop">Discard</button></div>
+    <input class="t" id="dTitle" placeholder="What this change does (shown to the team)" maxlength="120" value="${esc(S.title)}">
+    <textarea class="t" id="dWhy" placeholder="Why (optional)" style="min-height:44px">${esc(S.why)}</textarea>
+    <div class="row"><button class="btn go" id="dProp" ${canSend ? '' : 'disabled'} title="${canSend ? 'Send it to the Proposed layer' : N.db ? 'Your role does not allow proposing: ' + esc(roleName(myRole())) : 'Open the atlas signed in to claude.ai to send it'}">Propose</button>${canPlan ? '<button class="btn plan" id="dPlan" title="Propose and plan it in one go">Propose and plan</button>' : ''}<button class="btn" id="dYaml" title="The chart with your edits, for the repo">Download YAML</button><button class="btn" id="dCopy" title="A prompt for a Claude session to write it into the repo">Copy prompt</button></div>`;
+  $('#dUndo').onclick = undo; $('#dDrop').onclick = () => { D = {ops: [], std: {}}; S.title = S.why = ''; saveDraft(); refresh(); };
+  $('#dTitle').oninput = e => { S.title = e.target.value; saveDraft(); }; $('#dWhy').oninput = e => { S.why = e.target.value; saveDraft(); };
+  $('#dProp').onclick = () => send(false); const p = $('#dPlan'); if (p) p.onclick = () => send(true);
+  $('#dYaml').onclick = downloadYaml; $('#dCopy').onclick = () => copyText(prompt());
+}
+
+// ---------------------------------------------------------------- editing
+function op(o, quiet) {
+  const last = D.ops[D.ops.length - 1]; // a run of edits to one field of one shape is one edit
+  if (last && o.op === 'set' && last.op === 'set' && last.id === o.id && Object.keys(o).join() === Object.keys(last).join()) D.ops[D.ops.length - 1] = o; else D.ops.push(o);
+  if (!quiet) { saveDraft(); refresh(); }
+}
+function undo() { if (D.ops.length) D.ops.pop(); else { const k = Object.keys(D.std).pop(); if (k) delete D.std[k]; } saveDraft(); refresh(); }
+function delSel() { const s = S.sel; if (!s) return; op(s.kind === 'node' ? {op: 'del', id: s.id} : s.kind === 'sec' ? {op: 'delsec', id: s.id} : {op: 'unedge', id: s.id}); S.sel = null; refresh(); }
+function draftKey(slug) { return 'fa.flow.' + (slug || S.slug); }
+function saveDraft() { try { localStorage.setItem(draftKey(), JSON.stringify({ops: D.ops, std: D.std, isNew: D.isNew || null, title: S.title, why: S.why})); } catch (e) {} }
+function loadDraft() { try { const o = JSON.parse(localStorage.getItem(draftKey()) || 'null') || {}; D = {ops: Array.isArray(o.ops) ? o.ops : [], std: o.std && typeof o.std === 'object' ? o.std : {}, isNew: o.isNew || null}; S.title = o.title || ''; S.why = o.why || ''; } catch (e) { D = {ops: [], std: {}}; } }
+function draftCharts() { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!k.startsWith('fa.flow.')) continue; const slug = k.slice(8), o = JSON.parse(localStorage.getItem(k) || '{}'); if (o.isNew && !I.flows[slug] && !(I.index.flows || []).some(f => f.id === slug)) out.push({id: slug, name: o.isNew, draft: true}); } } catch (e) {} return out; }
+function makeChart() {
+  const name = ($('#newName').value || '').trim(); if (!name) { toast('Name the chart first.'); return; }
+  let slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'chart'; while (I.flows[slug] || (I.index.flows || []).some(f => f.id === slug)) slug += '-2';
+  I.flows[slug] = blankChart(slug, name);
+  try { localStorage.setItem(draftKey(slug), JSON.stringify({ops: [], std: {}, isNew: name})); } catch (e) {}
+  go(slug); setEdit(true); setMode('add');
+}
+function blankChart(slug, name) { return {schema: 1, id: slug, name, section: 'planning', origin: {tool: 'atlas', made: new Date().toISOString().slice(0, 10)}, sections: [], nodes: [], edges: [], _new: true}; }
+function setMode(m) { S.mode = m; S.connectFrom = null; document.querySelectorAll('#tools [data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m))); stage.classList.toggle('placing', m !== 'select'); renderCard(); }
+function setEdit(on) { S.edit = on; $('#editBtn').setAttribute('aria-pressed', String(on)); $('#editBtn').textContent = on ? 'Done editing' : 'Edit'; stage.classList.toggle('editing', on); if (!on) setMode('select'); render(); renderCard(); }
+function setLayer(l) { S.layer = l; document.querySelectorAll('.seg [data-l]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l))); refresh(); }
+function refresh() { compose(); if (S.sel && !(V.nodes.concat(V.sections, V.edges).some(r => r.id === S.sel.id))) S.sel = null; render(); renderLeft(); renderCard(); renderDraft(); }
+function place(wx, wy) {
+  const m = S.mode;
+  if (m === 'section') { const id = freshId('s'); op({op: 'section', section: {id, name: 'Section', x: Math.round(wx), y: Math.round(wy), w: 1200, h: 800, fill: 'section-gray'}}); S.sel = {kind: 'sec', id}; }
+  else { const id = freshId('n'), s = m === 'sticky' ? 'STICKY' : m === 'text' ? 'TEXT' : S.addShape, w = s === 'TEXT' ? 320 : s === 'STICKY' ? 240 : 176, h = s === 'TEXT' ? 48 : s === 'STICKY' ? 240 : 176;
+    const host = V.sections.filter(x => !x._del && wx >= x.x && wx <= x.x + x.w && wy >= x.y && wy <= x.y + x.h).sort((a, b) => a.w * a.h - b.w * b.h)[0];
+    op({op: 'add', node: {id, s, t: '', x: Math.round(wx - w / 2), y: Math.round(wy - h / 2), w, h, ...(s === 'TEXT' ? {} : {fill: s === 'STICKY' && S.addFill === 'white' ? 'light-yellow' : S.addFill}), ...(host ? {in: host.id} : {})}}); S.sel = {kind: 'node', id}; }
+  setMode('select'); refresh(); const t = $('#txt') || $('#secName'); if (t) t.focus();
+}
+
+// ---------------------------------------------------------------- pointer: pan, zoom, select, move, resize, connect
+function toWorld(cx, cy) { const r = svg.getBoundingClientRect(), v = S.view; return {x: (cx - r.left - v.x) / v.k, y: (cy - r.top - v.y) / v.k}; }
+function zoomAt(f, cx, cy) { const r = svg.getBoundingClientRect(), v = S.view, k = Math.max(.005, Math.min(4, v.k * f)), px = cx - r.left, py = cy - r.top; S.view = {k, x: px - (px - v.x) * k / v.k, y: py - (py - v.y) * k / v.k}; zoomed(); }
+svg.addEventListener('wheel', e => { e.preventDefault(); const pan = !e.ctrlKey && !e.metaKey && (Math.abs(e.deltaX) > 0 || (e.deltaMode === 0 && Math.abs(e.deltaY) < 40)); if (pan) { S.view.x -= e.deltaX; S.view.y -= e.deltaY; applyView(); } else zoomAt(Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0022)), e.clientX, e.clientY); }, {passive: false});
+const P = {ptrs: new Map(), drag: null};
+svg.addEventListener('pointerdown', e => {
+  try { svg.setPointerCapture(e.pointerId); } catch (err) {} P.ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
+  if (P.ptrs.size === 2) { const [a, b] = [...P.ptrs.values()]; P.drag = {pinch: Math.hypot(a.x - b.x, a.y - b.y), k: S.view.k}; return; }
+  const t = e.target.closest('[data-node],[data-sec],[data-edge],[data-resize]'), w = toWorld(e.clientX, e.clientY);
+  if (S.edit && S.mode !== 'select' && S.mode !== 'connect') { if (!t || !t.dataset.node) { place(w.x, w.y); P.drag = null; return; } }
+  if (S.edit && S.mode === 'connect') { if (t && (t.dataset.node || t.dataset.sec)) { const id = t.dataset.node || t.dataset.sec; if (!S.connectFrom) { S.connectFrom = id; render(); renderCard(); } else if (id !== S.connectFrom) { const from = S.connectFrom; S.connectFrom = null; S.mode = 'select'; op({op: 'edge', edge: {id: freshId('e'), a: from, b: id}}); setMode('select'); } } return; }
+  if (t && t.dataset.resize && S.sel) { const r = (S.sel.kind === 'node' ? V.nodes : V.sections).find(x => x.id === S.sel.id); P.drag = {resize: r, w0: r.w, h0: r.h, sx: w.x, sy: w.y}; return; }
+  if (t) {
+    const kind = t.dataset.node ? 'node' : t.dataset.sec ? 'sec' : 'edge', id = t.dataset.node || t.dataset.sec || t.dataset.edge;
+    // a click on a section's empty area selects it, but only by its label or when editing; reading pans
+    if (kind === 'sec' && !S.edit && !e.target.classList.contains('seclabel')) { P.drag = {pan: true, x: e.clientX, y: e.clientY, vx: S.view.x, vy: S.view.y, moved: 0, clear: true}; stage.classList.add('panning'); return; }
+    S.sel = {kind, id}; S.stage = null;
+    if (S.edit && kind !== 'edge') { const r = (kind === 'node' ? V.nodes : V.sections).find(x => x.id === id); const kids = kind === 'sec' ? V.nodes.filter(n => n.in === id).concat(V.sections.filter(s => s.in === id)) : []; P.drag = {move: r, kids, x0: r.x, y0: r.y, k0: kids.map(c => [c.x, c.y]), sx: w.x, sy: w.y, moved: 0}; }
+    render(); renderCard(); history.replaceState(null, '', '#' + encodeURIComponent(S.slug) + '/' + encodeURIComponent(id)); return;
+  }
+  P.drag = {pan: true, x: e.clientX, y: e.clientY, vx: S.view.x, vy: S.view.y, moved: 0, clear: true}; stage.classList.add('panning');
+});
+svg.addEventListener('pointermove', e => {
+  if (!P.ptrs.has(e.pointerId)) return; P.ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY}); const d = P.drag; if (!d) return;
+  if (d.pinch) { const [a, b] = [...P.ptrs.values()]; if (!b) return; const f = Math.hypot(a.x - b.x, a.y - b.y) / d.pinch; zoomAt(d.k * f / S.view.k, (a.x + b.x) / 2, (a.y + b.y) / 2); return; }
+  if (d.pan) { d.moved += Math.abs(e.movementX) + Math.abs(e.movementY); S.view.x = d.vx + e.clientX - d.x; S.view.y = d.vy + e.clientY - d.y; applyView(); return; }
+  const w = toWorld(e.clientX, e.clientY);
+  if (d.move) { const dx = w.x - d.sx, dy = w.y - d.sy; d.moved = Math.abs(dx) + Math.abs(dy); d.move.x = d.x0 + dx; d.move.y = d.y0 + dy; d.kids.forEach((c, i) => { c.x = d.k0[i][0] + dx; c.y = d.k0[i][1] + dy; }); render(); return; }
+  if (d.resize) { d.resize.w = Math.max(20, d.w0 + w.x - d.sx); d.resize.h = Math.max(20, d.h0 + w.y - d.sy); render(); }
+});
+function endPtr(e) {
+  P.ptrs.delete(e.pointerId); const d = P.drag; if (P.ptrs.size) return; P.drag = null; stage.classList.remove('panning'); if (!d) return;
+  if (d.pan && d.clear && d.moved < 4) { S.sel = null; render(); renderCard(); return; }
+  const r1 = n => Math.round(n * 10) / 10;
+  if (d.move && d.moved > 1 / S.view.k) { const r = d.move, isSec = d.kids.length || V.sections.includes(r); D.ops.push(isSec ? {op: 'setsec', id: r.id, x: r1(r.x), y: r1(r.y)} : {op: 'set', id: r.id, x: r1(r.x), y: r1(r.y)}); for (const c of d.kids) D.ops.push(V.sections.includes(c) ? {op: 'setsec', id: c.id, x: r1(c.x), y: r1(c.y)} : {op: 'set', id: c.id, x: r1(c.x), y: r1(c.y)}); saveDraft(); refresh(); }
+  if (d.resize) { const r = d.resize; op(V.sections.includes(r) ? {op: 'setsec', id: r.id, w: r1(r.w), h: r1(r.h)} : {op: 'set', id: r.id, w: r1(r.w), h: r1(r.h)}); }
+}
+svg.addEventListener('pointerup', endPtr); svg.addEventListener('pointercancel', endPtr);
+svg.addEventListener('dblclick', e => { const t = e.target.closest('[data-node]'); if (t) { if (!S.edit) setEdit(true); S.sel = {kind: 'node', id: t.dataset.node}; renderCard(); const x = $('#txt'); if (x) { x.focus(); x.select(); } } });
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input,textarea,select')) return;
+  if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); undo(); return; }
+  if (e.key === 'Escape') { if (S.mode !== 'select') setMode('select'); else { S.sel = null; render(); renderCard(); } return; }
+  if (e.key === '1') { fitAll(); return; }
+  if (!S.edit) { if (e.key === 'e') setEdit(true); return; }
+  if ((e.key === 'Delete' || e.key === 'Backspace') && S.sel) { e.preventDefault(); delSel(); return; }
+  const m = {v: 'select', s: 'add', n: 'sticky', t: 'text', c: 'connect', f: 'section'}[e.key]; if (m) setMode(m);
+});
+
+// ---------------------------------------------------------------- yaml, prompt
+// the same bytes as flows.py dump(): Python's json.dumps spacing, and x y w h always written as floats
+function pyJson(v, key) {
+  if (Array.isArray(v)) return '[' + v.map(x => pyJson(x)).join(', ') + ']';
+  if (v && typeof v === 'object') return '{' + Object.entries(v).filter(([k, x]) => x !== undefined).map(([k, x]) => JSON.stringify(k) + ': ' + pyJson(x, k)).join(', ') + '}';
+  if (typeof v === 'number' && 'xywh'.includes(key || '-') && key && key.length === 1) return Number.isInteger(v) ? v.toFixed(1) : String(v);
+  return JSON.stringify(v);
+}
+function dumpYaml(f) {
+  const j = v => pyJson(v), row = r => '- ' + pyJson(strip(r));
+  const L = [`# Flow chart: ${f.name}. Edit on the atlas (flows.html#${f.id}) or here.`, '# Fields: Docs/LoopAtlas/FLOWS.md. One section, node or edge per line.'];
+  for (const k of ['schema', 'id', 'name', 'section', 'origin', 'status', 'legend', 'stages']) if (f[k] !== undefined) L.push(`${k}: ${j(f[k])}`);
+  for (const k of ['sections', 'nodes', 'edges']) { L.push(k + ':'); for (const r of f[k].filter(x => !x._del)) L.push(row(r)); }
+  return L.join('\n') + '\n';
+}
+function downloadYaml() { const f = applyOps(I.flows[S.slug], D.ops), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([dumpYaml(f)], {type: 'text/yaml'})); a.download = S.slug + '.yaml'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+function prompt() {
+  return `Apply this edit to the Froglet Atlas flow chart "${V.name}" (Docs/LoopAtlas/flows/${S.slug}.yaml${D.isNew ? ', a NEW chart' : ''}).\n` +
+    `${S.title ? 'What it does: ' + S.title + '\n' : ''}${S.why ? 'Why: ' + S.why + '\n' : ''}` +
+    `Write the ops below to a file and run: python3 Tools/Build/froglet_atlas/flows.py apply ${S.slug} <file> --by <your name>` + (D.isNew ? ` (create the chart first: a schema 1 file with id ${S.slug}, name "${D.isNew}", section planning)` : '') +
+    `, then python3 Tools/Build/froglet_atlas/flows.py check.\n` + (Object.keys(D.std).length ? `Also update these concepts in Docs/LoopAtlas/flows/concepts.yaml (now / game): ${JSON.stringify(D.std)}\n` : '') +
+    `Read Docs/LoopAtlas/FLOWS.md first. Open a PR against bleeding-edge.\n\nops:\n${JSON.stringify(D.ops, null, 1)}`;
+}
+
+// ---------------------------------------------------------------- the atlas database (same roles and collections as the vessel workbench)
+function stamp() { return {by: (N.me && N.me.id) || null, at: new Date().toISOString()}; }
+const ACC = {data: null, R: ['view', 'propose', 'plan', 'initiate']};
+fetch('views/access.json').then(r => r.ok ? r.json() : null).catch(() => null).then(j => { ACC.data = j; if (N.me) { showRole(); renderDraft(); renderCard(); } });
+function showRole() { const rl = myRole(); $('#who').textContent = 'Your role: ' + roleName(rl) + (rl === 'view' || rl === 'none' ? ' (read; drafts stay in your browser)' : ''); }
+function myRole(me = N.me) {
+  const a = ACC.data;
+  if (!a) return !me ? 'view' : me.canEdit ? 'initiate' : 'propose';
+  if (!me || !me.id) return a.guest || 'none';
+  const q = (a.people || []).find(x => x.ids && (x.ids.claude === me.id || x.ids.froglet === me.id)); if (q) return q.role;
+  const n = String(me.name || '').toLowerCase().split(/\s+/)[0], byName = (a.people || []).find(x => !(x.ids && x.ids.claude) && n && n === x.name.toLowerCase());
+  if (byName) return ACC.R.indexOf(byName.role) > 1 ? 'propose' : byName.role;
+  return a.default || 'none';
+}
+function needsRole(step) { const a = ACC.data; return a ? ((a.steps || {})[step] || 'initiate') : (['plan', 'develop', 'drop'].includes(step) ? 'initiate' : 'propose'); }
+function mayDo(step, me = N.me) { return !!me && ACC.R.indexOf(myRole(me)) >= ACC.R.indexOf(needsRole(step)); }
+function roleName(r) { const x = ACC.data && (ACC.data.roles || []).find(y => y.id === r); return x ? x.name : r === 'none' ? 'no access' : r; }
+async function recordMove(step, target, extra) {
+  const row = Object.assign({step, target, note: '', at: new Date().toISOString()}, extra || {}), me = N.me;
+  if (me && me.canEdit) return N.db.collection('decisions').add(Object.assign({by: me.id}, row));
+  if (!me || !me.id) throw new Error('sign in first');
+  const ref = N.db.doc('moves/' + me.id); let list = [];
+  try { const d = await ref.get(); const b = d && d.exists !== false && d.data ? d.data() : null; if (b && Array.isArray(b.list)) list = b.list; } catch (e) {}
+  return ref.set({list: list.concat([Object.assign({id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6)}, row)]).slice(-200)});
+}
+function who(id) { if (!id) return 'Someone'; const p = N.names[id]; return (p && p.name) || (N.me && N.me.id === id ? (N.me.name || 'You') : (typeof id === 'string' && !/^[a-z]+_/.test(id) ? id : 'Someone')); }
+async function send(andPlan) {
+  if (!N.db) return; if (!mayDo('flow')) { toast(`Your role is ${roleName(myRole())}; proposing needs ${roleName(needsRole('flow'))}.`); return; }
+  const s = stamp(), name = (S.title.trim() || `${D.ops.length} edits to ${V.name}`).slice(0, 120);
+  try {
+    const row = {step: 'flow', flow: S.slug, target: S.slug, name, note: S.why.trim().slice(0, 2000), ops: D.ops, std: D.std, by: s.by, at: s.at};
+    if (D.isNew) row.new = String(D.isNew).slice(0, 200);
+    const ref = await N.db.collection('requests').add(row);
+    const id = newId(S.slug, ref.id);
+    if (andPlan && mayDo('plan')) await recordMove('plan', id, {name});
+    D = {ops: [], std: {}, isNew: D.isNew}; S.title = S.why = ''; saveDraft(); setLayer(andPlan ? 'planned' : 'proposed');
+    toast(andPlan ? 'Planned. It shows on the Planned layer; the steward writes it into the chart.' : 'Proposed. Everyone sees it now on the Proposed layer.');
+  } catch (e) { toast('The atlas database refused it: ' + (e && e.message || e)); }
+}
+async function decide(step, cid) {
+  if (!N.db) return; if (!mayDo(step)) { toast(`Your role is ${roleName(myRole())}; ${step} needs ${roleName(needsRole(step))}.`); return; }
+  const c = allChanges().find(x => x.id === cid); try { await recordMove(step, cid, {name: c && c.name || ''}); toast(step === 'drop' ? 'Dropped.' : 'Planned.'); } catch (e) { toast('The atlas database refused it: ' + (e && e.message || e)); }
+}
+async function ask(step, cid) {
+  if (!N.db) return; const s = stamp(), c = allChanges().find(x => x.id === cid);
+  try { await N.db.collection('requests').add({step, target: cid, name: c && c.name || '', note: '', by: s.by, at: s.at}); toast('Asked. Someone whose role allows it decides it.'); } catch (e) { toast('The atlas database refused it: ' + (e && e.message || e)); }
+}
+function names() { const ids = new Set(); N.req.forEach(q => q.by && ids.add(q.by)); Object.values(N.dec).forEach(d => d.by && ids.add(d.by)); const arr = [...ids].filter(id => !N.names[id]); if (!arr.length || !N.user) return; N.user.profiles(arr).then(ps => { let ch = false; arr.forEach(id => { const nm = ps[id] && ps[id].name; if (nm) { N.names[id] = {name: nm}; ch = true; } }); if (ch) renderCard(); }).catch(() => {}); }
+let chTimer = null;
+function changed() { clearTimeout(chTimer); chTimer = setTimeout(() => { if (P.drag) return; refresh(); names(); }, 60); }
+function sanOps(o) { return Array.isArray(o) ? o.slice(0, 2000).filter(x => x && typeof x === 'object' && typeof x.op === 'string') : []; }
+function sanStd(o) { const out = {}; if (!o || typeof o !== 'object') return out; for (const [k, v] of Object.entries(o)) if (SLUG.test(k) && v && STAND[v.now]) out[k] = {now: v.now, ...(typeof v.game === 'string' ? {game: v.game.slice(0, 1000)} : {})}; return out; }
+function connect() {
+  if (!window.claude || !window.claude.use) { $('#who').textContent = 'Saved copy: read, draw and download only.'; return; }
+  const off = () => { $('#who').textContent = 'The atlas database is not connected here: open the atlas signed in to claude.ai. You can still draw and download.'; };
+  const timer = setTimeout(() => { if (!N.db) off(); }, 10000);
+  Promise.all([window.claude.use('db'), window.claude.use('user')]).then(([db, user]) => {
+    clearTimeout(timer); N.db = db; N.user = user; if (!db) { off(); return; }
+    $('#who').textContent = 'Connected to the atlas database.';
+    if (user) user.me().then(m => { N.me = m; showRole(); refresh(); }).catch(() => {});
+    db.collection('requests').onSnapshot(snap => { N.req = snap.docs.map(d => { const b = d.data() || {}; return {id: d.id, step: String(b.step || ''), flow: SLUG.test(String(b.flow || '')) ? String(b.flow) : '', target: String(b.target || ''), name: String(b.name || '').slice(0, 120), note: String(b.note || '').slice(0, 2000), ops: sanOps(b.ops), std: sanStd(b.std), isNew: typeof b.new === 'string' ? b.new.slice(0, 200) : null, by: typeof b.by === 'string' ? b.by : null, at: String(b.at || '')}; }); newCharts(); changed(); }, () => {});
+    db.collection('decisions').onSnapshot(snap => { N.dec = Object.fromEntries(Object.entries(N.dec).filter(([k]) => k.startsWith('mv-'))); snap.docs.forEach(d => { const b = d.data() || {}; N.dec[d.id] = {id: d.id, step: String(b.step || ''), target: String(b.target || ''), by: typeof b.by === 'string' ? b.by : null, at: String(b.at || '')}; }); changed(); }, () => {});
+    db.collection('moves').onSnapshot(snap => { for (const k of Object.keys(N.dec)) if (k.startsWith('mv-')) delete N.dec[k];
+      snap.docs.forEach(d => { const b = d.data() || {}; for (const m of Array.isArray(b.list) ? b.list.slice(-200) : []) if (m && typeof m === 'object' && mayDo(String(m.step || ''), {id: d.id})) { const k = 'mv-' + d.id + '-' + String(m.id || '').slice(0, 40); N.dec[k] = {id: k, step: String(m.step || ''), target: String(m.target || ''), by: d.id, at: String(m.at || '')}; } }); changed(); }, () => {});
+  }).catch(() => { clearTimeout(timer); off(); });
+}
+function newCharts() { // a new chart someone proposed shows for everyone as a chart of its own
+  for (const q of N.req) if (q.step === 'flow' && q.isNew && q.flow && !I.flows[q.flow] && !(I.index.flows || []).some(f => f.id === q.flow)) { I.flows[q.flow] = blankChart(q.flow, q.isNew); I.index.flows.push({id: q.flow, name: q.isNew + ' (proposed)', origin: {tool: 'atlas'}, proposedNew: true}); }
+}
+
+// ---------------------------------------------------------------- start
+async function loadChart(slug) {
+  if (I.flows[slug]) return I.flows[slug];
+  const r = await fetch('views/flows/' + encodeURIComponent(slug) + '.json'); if (!r.ok) throw new Error('no chart ' + slug);
+  const f = await r.json(); I.flows[slug] = f; return f;
+}
+async function go(slug, focus) {
+  if (!SLUG.test(slug || '')) return;
+  if (slug !== S.slug) {
+    try { await loadChart(slug); } catch (e) { const d = draftCharts().find(x => x.id === slug); if (d) I.flows[slug] = blankChart(slug, d.name); else { toast('That chart is not here.'); return; } }
+    S.slug = slug; S.sel = null; S.stage = null; RX.clear(); loadDraft(); compose(); $('#pick').value = slug; renderLeft(); renderCard(); renderDraft(); fitAll();
+  }
+  if (focus) focusNode(focus);
+  history.replaceState(null, '', '#' + encodeURIComponent(slug) + (focus ? '/' + encodeURIComponent(focus) : ''));
+}
+function fillPick() { $('#pick').innerHTML = (I.index.flows || []).concat(draftCharts()).map(f => `<option value="${esc(f.id)}">${esc(f.name)}${f.origin && f.origin.authored ? ' (' + esc(f.origin.authored[1].slice(0, 4)) + ')' : f.draft ? ' (your draft)' : ''}</option>`).join(''); if (S.slug) $('#pick').value = S.slug; }
+async function start() {
+  try { I.index = await (await fetch('views/flows/index.json')).json(); } catch (e) { $('#left').innerHTML = '<p>The flow charts did not load (views/flows/index.json).</p>'; return; }
+  fillPick();
+  $('#pick').onchange = () => go($('#pick').value);
+  document.querySelectorAll('.seg [data-l]').forEach(b => b.onclick = () => setLayer(b.dataset.l));
+  $('#roadBtn').onclick = () => { S.road = !S.road; $('#roadBtn').setAttribute('aria-pressed', String(S.road)); render(); };
+  $('#q').oninput = e => { S.q = e.target.value.trim().toLowerCase(); render(); renderLeft(); };
+  $('#editBtn').onclick = () => setEdit(!S.edit);
+  document.querySelectorAll('#tools [data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+  $('#undo').onclick = undo; $('#fit').onclick = fitAll;
+  $('#zin').onclick = () => { const r = svg.getBoundingClientRect(); zoomAt(1.4, r.left + r.width / 2, r.top + r.height / 2); };
+  $('#zout').onclick = () => { const r = svg.getBoundingClientRect(); zoomAt(1 / 1.4, r.left + r.width / 2, r.top + r.height / 2); };
+  window.addEventListener('resize', () => render());
+  const h = decodeURIComponent(location.hash.slice(1)), cut = h.indexOf('/'), slug = cut > 0 ? h.slice(0, cut) : h;
+  const first = (I.index.flows || []).some(f => f.id === slug) || draftCharts().some(f => f.id === slug) ? slug : (I.index.flows.find(f => f.id === 'how-players-get-do-learn') || I.index.flows[0] || {}).id;
+  await go(first, cut > 0 && slug === first ? h.slice(cut + 1) : null);
+  connect();
+}
+window.addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)), cut = h.indexOf('/'); const slug = cut > 0 ? h.slice(0, cut) : h; if (slug && slug !== S.slug) go(slug, cut > 0 ? h.slice(cut + 1) : null); });
+window.__flows = {S, I, N, go, focusNode, applyOps, dumpYaml, refresh, standing: () => standing(), get V() { return V; }, get D() { return D; }};
+start();
+</script>
+</body>
+</html>

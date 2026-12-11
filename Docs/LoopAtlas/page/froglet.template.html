@@ -13,7 +13,7 @@
    PICTURE: the canvas itself, full bleed; every circle a loop, file, vessel, person, decision; pictures from the game.
    COLOUR and TYPE: Froglet Deep Sea tokens (Docs/UI/froglet.css): ground #00041F, Jade selection, Lime for the one action;
    Aldrich for names, Chakra Petch for chrome. Elements keep their game colours in the data, never in the chrome.
-   LAYOUT: one top bar (views as tabs, find, lens, layer), canvas, a right card panel (bottom sheet on phones). */
+   LAYOUT: one top bar (the view picker, find, lens, layer), canvas, a right card panel (bottom sheet on phones). */
 :root{color-scheme:dark;--bg:#00041F;--deep:#00010A;--surf:#0d1236;--surf2:#222645;--line:#2c3466;--ink:#E6E9FF;--soft:#8c93c4;--off:#5C5F70;--cta:#99FF80;--sel:#00D4FF;--jade:#0EC0B6;--gold:#FFA700;--danger:#FF4B3A;--violet:#A600FF}
 :root[data-theme=light]{color-scheme:light;--bg:#F4F5FF;--deep:#E6E9FF;--surf:#FFFFFF;--surf2:#DDE1F7;--line:#B8C0F0;--ink:#00041F;--soft:#434C89;--off:#8A8FAE;--cta:#487C1F;--sel:#007D73;--jade:#007D73}
 @media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#F4F5FF;--deep:#E6E9FF;--surf:#FFFFFF;--surf2:#DDE1F7;--line:#B8C0F0;--ink:#00041F;--soft:#434C89;--off:#8A8FAE;--cta:#487C1F;--sel:#007D73;--jade:#007D73}}
@@ -24,22 +24,42 @@ button,input,select{font:inherit;color:inherit}
 header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--deep);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .brand{font:20px/1 Aldrich,sans-serif;letter-spacing:.02em;white-space:nowrap;display:flex;align-items:center;gap:8px}
 .brand svg{flex:none}
-#tabs{display:flex;gap:4px;overflow-x:auto;flex:1 1 420px;scrollbar-width:thin;padding-bottom:2px}
-#tabs button{flex:none;border:1px solid transparent;background:none;padding:6px 11px;border-radius:999px;cursor:pointer;color:var(--soft);font-weight:600;min-height:36px}
-#tabs button:hover{color:var(--ink);border-color:var(--line)}
-#tabs button[aria-selected=true]{color:var(--bg);background:var(--sel)}
-#tabs button .n{font-weight:500;opacity:.7;margin-left:5px;font-size:12px}
-#tabs button.allviews{color:var(--ink);border-color:var(--line);background:var(--surf)}
-#picker{position:fixed;inset:0;z-index:60;display:none;align-items:flex-start;justify-content:center;background:rgba(0,1,10,.62);padding:8vh 16px 16px}
-#picker .pk-box{width:min(980px,100%);max-height:80vh;overflow:auto;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 18px 60px rgba(0,0,0,.5)}
-#picker input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;color:var(--ink)}
-#picker h3{margin:14px 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-#picker .pk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
-#picker .pk-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;min-height:44px}
-#picker .pk-t:hover,#picker .pk-t:focus-visible{border-color:var(--sel)}
-#picker .pk-t.on{border-color:var(--sel);background:rgba(63,224,197,.08)}
-#picker .pk-t .n{font-size:12px;opacity:.65}
-#picker .pk-b{flex-basis:100%;font-size:12px;color:var(--soft);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* the view picker: the bar holds the view you are in and the ones you used last; #vpop lays every view out on shelves */
+#vp{display:flex;align-items:center;gap:8px;flex:1 1 380px}
+#vpbtn{flex:none;display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surf);border-radius:10px;padding:3px 10px 3px 12px;min-height:42px;cursor:pointer;text-align:left}
+#vpbtn:hover,#vpbtn[aria-expanded=true]{border-color:var(--sel)}
+#vpbtn .sh{display:block;font-size:10px;line-height:1.2;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
+#vpbtn b{display:flex;align-items:baseline;gap:6px;font:17px/1.15 Aldrich,sans-serif;font-weight:400;white-space:nowrap}
+#vpbtn b .n{font:500 12px "Chakra Petch",sans-serif;color:var(--soft);font-variant-numeric:tabular-nums}
+#vpbtn svg{flex:none;color:var(--soft);transition:transform .15s}
+#vpbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+#recent{display:flex;gap:2px;overflow:hidden;flex:1;min-width:0}
+#recent button{flex:none;border:1px solid transparent;background:none;padding:5px 10px;border-radius:999px;cursor:pointer;color:var(--soft);font-weight:600;min-height:34px}
+#recent button:hover{color:var(--ink);border-color:var(--line)}
+#vpop{position:absolute;z-index:9;left:12px;top:60px;width:min(1080px,calc(100vw - 24px));max-height:calc(100dvh - 76px);display:flex;flex-direction:column;background:var(--deep);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 60px #000b}
+#vpop[hidden]{display:none}
+.vphead{display:flex;gap:14px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#vpq{flex:1 1 260px;background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-height:38px}
+.vpctx{font-size:12.5px;color:var(--soft)}.vpctx i.has{display:inline-block;margin-right:6px}
+#vpx{display:none;border:1px solid var(--line);background:var(--surf);border-radius:8px;min-height:38px;padding:0 12px;cursor:pointer}
+.vpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px 16px;padding:12px 14px 14px;overflow:auto}
+.vpshelf h3{font:400 13px/1.2 Aldrich,sans-serif;letter-spacing:.07em;text-transform:uppercase;margin:0 0 2px 8px}
+.vpshelf p{font-size:11.5px;line-height:1.35;color:var(--soft);margin:0 0 6px 8px;min-height:3.9em}
+.vpshelf button{display:flex;align-items:center;gap:7px;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:5px 8px;cursor:pointer;min-height:34px}
+.vpshelf button.on{background:var(--surf2)}
+.vpshelf button[aria-current=true]{background:var(--sel);color:var(--bg)}
+.vpshelf button .nm{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vpshelf button .n{font-size:11.5px;opacity:.7;font-variant-numeric:tabular-nums}
+.vpshelf button.pg .nm{font-weight:500;color:var(--soft)}
+.vpshelf button.pg[aria-current] .nm,.vpshelf button.pg.on .nm{color:var(--ink)}
+.vpshelf button.pg .n{opacity:.55}
+i.has{flex:none;width:7px;height:7px;border-radius:50%;background:transparent}
+i.has.on{background:var(--cta)}
+.vpshelf.empty,.vpshelf button.dim{display:none}
+.vpfoot{display:flex;gap:16px;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:9px 14px;font-size:12.5px;color:var(--soft);min-height:40px}
+.vpfoot b{color:var(--ink);font-weight:600}
+.vpfoot .keys{flex:none;font-size:11.5px;color:var(--off)}
+.vpnone{grid-column:1/-1;color:var(--soft);font-size:13px;padding:6px 8px}
 .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .ctl select,.ctl input{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-height:36px}
 .ctl input{width:min(260px,60vw)}
@@ -139,6 +159,11 @@ a{color:var(--sel)}
   main{grid-template-columns:1fr;grid-template-rows:1fr 42vh}
   aside{border-left:0;border-top:1px solid var(--line)}
   #hint{display:none}
+  #recent{display:none}
+  #vpop{left:0;top:0;width:100vw;max-height:100dvh;height:100dvh;border-radius:0}
+  .vpgrid{grid-template-columns:1fr 1fr}
+  .vpfoot .keys,.vpctx{display:none}
+  #vpx{display:block}
   .ctl input{width:100%}
   .ctl{width:100%}
 }
@@ -148,7 +173,10 @@ a{color:var(--sel)}
 <body>
 <header>
   <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#00D4FF" stroke-width="1.6"/><circle cx="9" cy="11" r="5" fill="none" stroke="#0EC0B6" stroke-width="1.4"/><circle cx="17" cy="15" r="4" fill="none" stroke="#99FF80" stroke-width="1.4"/><circle cx="17" cy="15" r="1.4" fill="#99FF80"/></svg>Froglet Atlas</div>
-  <nav id="tabs" role="tablist" aria-label="Views"></nav>
+  <div id="vp">
+    <button id="vpbtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="vpop" title="Choose a view (V)"><span><span class="sh" id="vpsh"></span><b><span id="vpname">Views</span><span class="n" id="vpn"></span></b></span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5L6 8.5L10 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <nav id="recent" aria-label="Views you used last"></nav>
+  </div>
   <div class="ctl">
     <input id="find" type="search" placeholder="Find anything: a loop, file, vessel, person…" autocomplete="off" aria-label="Find">
     <label>Colour <select id="lens" aria-label="Colour by"></select></label>
@@ -161,6 +189,7 @@ a{color:var(--sel)}
   </div>
 </header>
 <div id="results" role="listbox"></div>
+<div id="vpop" role="dialog" aria-label="Choose a view" hidden></div>
 <main>
   <div id="stage">
     <canvas id="cv" aria-label="Zoomable atlas. Use the arrow keys: Up to the ring above, Down into the first ring, Left and Right through siblings."></canvas>
@@ -170,7 +199,7 @@ a{color:var(--sel)}
     <div id="savedpop" hidden></div>
     <div id="profpop" hidden></div>
     <div id="quizpop" role="dialog" aria-label="Concept test" hidden></div>
-    <div id="hint">scroll or pinch to dive · drag to pan · click a circle · arrows walk the tree · Esc goes up</div>
+    <div id="hint">scroll or pinch to dive · drag to pan · click a circle · arrows walk the tree · Esc goes up · V picks a view</div>
     <div id="crumbs"></div>
     <div id="dock" aria-live="polite"></div>
     <div id="classic"><button type="button" id="classicClose">Back to the atlas</button><iframe title="Classic loop map" loading="lazy"></iframe></div>
@@ -1693,66 +1722,137 @@ function equivalents(p) {
 }
 function openIn(vid, id) { showView(vid, [id]); }
 function switchView(vid) { const eq = S.sel ? equivalents(S.sel) : []; showView(vid, eq); }
-// The view picker (Garrett 2026-12-11: the tab bar outgrew itself at 20+ views). The bar keeps your recent views as
-// chips; "All views" opens a searchable panel grouped by what you came to do, with the atlas's other pages under it.
-const VIEW_GROUPS = [
-  ['The game', ['loops', 'systems', 'fleet', 'games', 'players', 'lore', 'assets', 'scenes']],
-  ['Making it', ['ideas', 'tests', 'studio', 'decisions', 'launch', 'risks', 'labs', 'tasks']],
-  ['Code and tools', ['code', 'tools', 'terms', 'skills']],
-  ['People and time', ['team', 'people', 'time', 'onboarding', 'history']],
-  ['Sources', ['docs', 'notion', 'data', 'drive', 'cases', 'figma', 'tumult', 'flows']],
-];
-const VIEW_PAGES = [
-  ['Loop map (classic)', 'The original Loop Atlas map, with its notes and board', () => openClassic()],
-  ['Vessel workbench', 'Zoom into a vessel and edit its ability matrix; propose, plan or enact a rework', () => openWorkbench('')],
-  ['Flow charts', 'The studio\'s flow charts (the FigJam boards, recreated)', () => { location.href = 'flows.html'; }],
-  ['Tasks page', 'The team\'s tasks: board, people, jogs and the calls inbox', () => { location.href = 'tasks.html'; }],
-];
-const RECENT_KEY = 'froglet-atlas-recent-views';
-function recentViews() { try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]').filter(id => A.order.some(v => v.id === id)); } catch (e) { return []; } }
-function noteRecent(id) { const r = [id, ...recentViews().filter(x => x !== id)].slice(0, 6); try { localStorage.setItem(RECENT_KEY, JSON.stringify(r)); } catch (e) {} }
-function markTab() {
-  if (S.view) noteRecent(S.view);
-  buildTabs();
+// ------------------------------------------------------------------------------------------------ view picker
+// The bar holds the view you are in and the ones you used last. The picker (click the view's name, or press V) lays
+// every view out on a few shelves, by the question each answers (model/shelves.yaml, written into atlas.json as
+// `shelves`), with the atlas's other pages beside them. Type to narrow it; a green dot marks the views that also hold
+// what you have selected, and opening one lands on it there. DEFAULT_SHELVES is that file's copy, for a map built
+// before it (`froglet_atlas check` keeps the two the same).
+const DEFAULT_SHELVES = {"shelves":[{"id":"game","name":"The game","is":"What players meet, and the world it lives in.","views":["loops","fleet","games","players","lore","canon","tumult"],"pages":[{"id":"vessels","name":"Vessel workbench","open":"workbench","is":"Zoom into a vessel and edit its ability matrix; propose, plan or enact a rework."},{"id":"classic","name":"Loop map (classic)","open":"classic","is":"The original Loop Atlas map, with its notes and board."}]},{"id":"make","name":"How it is made","is":"The code, the systems and assets it runs on, and how we test and measure it.","views":["code","systems","assets","tests","labs","data","tools"]},{"id":"plan","name":"What happens next","is":"Work in flight, the plan, the ideas and decisions behind it, and what could go wrong.","views":["studio","tasks","planning","ideas","decisions","risks","launch"],"pages":[{"id":"tasks-page","name":"Tasks page","open":"tasks.html","is":"The team's tasks: board, people, jogs and the calls inbox."},{"id":"flows","name":"Flow charts","open":"flows.html","is":"The FigJam boards, recreated as flows you can edit."}]},{"id":"team","name":"Who and when","is":"The people, who owns what, the whole history, and how to learn your way in.","views":["team","people","time","onboarding","terms"]},{"id":"sources","name":"Where it is written","is":"Every place Froglet keeps knowledge, and topics followed across all of them.","views":["docs","notion","drive","figma","cases"]}]}; // end DEFAULT_SHELVES
+const VP = {open: false, items: [], at: -1, has: new Set(), pages: {}};
+const fmtN = n => n >= 1000 ? Math.round(n / 1000) + 'k' : String(n || '');
+function shelvesNow() {
+  const placed = new Set();
+  const out = ((A.index && A.index.shelves) || DEFAULT_SHELVES.shelves).map(sh => {
+    const views = (sh.views || []).filter(v => A.views[v] && !placed.has(v)); views.forEach(v => placed.add(v));
+    return {id: sh.id, name: sh.name, is: sh.is || '', views, pages: (sh.pages || []).filter(pg => VP.pages[pg.open] !== false)};
+  });
+  const more = A.order.map(v => v.id).filter(v => !placed.has(v));
+  if (more.length) out.push({id: 'more', name: 'More', is: 'Views that are on no shelf yet (model/shelves.yaml).', views: more, pages: []});
+  return out.filter(sh => sh.views.length || sh.pages.length);
 }
-function buildTabs() {
-  const t = $('#tabs'); t.innerHTML = '';
-  const fmt = n => n >= 1000 ? Math.round(n / 1000) + 'k' : (n || '');
-  const rec = recentViews(), show = (S.view && !rec.includes(S.view) ? [S.view, ...rec] : rec).slice(0, 6);
-  if (!show.length) show.push(...A.order.slice(0, 5).map(v => v.id));
-  for (const id of show) { const v = A.order.find(x => x.id === id); if (!v) continue; const b = document.createElement('button'); b.role = 'tab'; b.dataset.v = v.id; b.title = v.blurb || ''; b.setAttribute('aria-selected', String(v.id === S.view)); b.innerHTML = esc(v.name) + `<span class="n">${fmt(v.count)}</span>`; b.onclick = () => switchView(v.id); t.appendChild(b); }
-  const all = document.createElement('button'); all.className = 'allviews'; all.setAttribute('aria-haspopup', 'dialog'); all.title = 'Every view and page of the atlas (press V)'; all.innerHTML = `▦ All views <span class="n">${A.order.length + VIEW_PAGES.length}</span>`; all.onclick = () => openPicker(); t.appendChild(all);
+function recentViews() { let r = []; try { r = JSON.parse(localStorage.getItem('froglet-atlas-recent-views') || '[]'); } catch (e) {} return Array.isArray(r) ? r.filter(v => A.views[v]) : []; }
+function markTab() {
+  const m = A.views[S.view] && A.views[S.view].meta; if (!m) return;
+  const sh = shelvesNow().find(x => x.views.includes(S.view));
+  $('#vpsh').textContent = sh ? sh.name : 'View'; $('#vpname').textContent = m.name; $('#vpn').textContent = m.count > 1 ? fmtN(m.count) : '';
+  $('#vpbtn').title = (m.blurb ? m.blurb + '\n\n' : '') + 'Choose another view (V)';
+  const rec = [S.view].concat(recentViews().filter(v => v !== S.view)).slice(0, 8);
+  try { localStorage.setItem('froglet-atlas-recent-views', JSON.stringify(rec)); } catch (e) {}
+  // the ones used last, topped up from the front of the atlas for a first visit
+  const show = rec.slice(1).concat(A.order.map(v => v.id).filter(v => !rec.includes(v))).slice(0, 6);
+  $('#recent').innerHTML = show.map(v => `<button type="button" data-v="${esc(v)}" title="${esc(A.views[v].meta.blurb || '')}">${esc(viewName(v))}</button>`).join('');
+  $('#recent').querySelectorAll('button').forEach(b => b.onclick = () => switchView(b.dataset.v));
+  fitRecent();
+  if (VP.open) renderPicker();
+}
+function fitRecent() {  // show only the recent views that fit whole
+  const box = $('#recent'), w = box.clientWidth; let used = 0;
+  box.querySelectorAll('button').forEach(b => { b.hidden = false; used += b.offsetWidth + 2; b.hidden = used > w; });
+}
+function selIds() {  // the selected node and its twins in other views (not its rings: those are everywhere)
+  const p = S.sel; if (!p || p.kind !== 'node' || !p.par) return [];
+  const r = rec(p.vid, p.id), out = [p.id].concat((r && r.x) || []);
+  if (r && r.path) out.push('f:' + r.path, 'd:' + r.path);
+  return out;
 }
 function openPicker() {
-  let pk = $('#picker');
-  if (!pk) {
-    pk = document.createElement('div'); pk.id = 'picker'; pk.setAttribute('role', 'dialog'); pk.setAttribute('aria-label', 'All views');
-    pk.innerHTML = '<div class="pk-box"><input id="pkq" type="search" placeholder="Find a view: loops, people, code, lore…" autocomplete="off" aria-label="Find a view"><div id="pkl"></div></div>';
-    document.body.appendChild(pk);
-    pk.onclick = e => { if (e.target === pk) closePicker(); };
-    pk.addEventListener('keydown', e => { if (e.key === 'Escape') closePicker(); if (e.key === 'Enter') { const f = pk.querySelector('#pkl button'); if (f) f.click(); } });
-    $('#pkq').oninput = () => fillPicker($('#pkq').value);
-  }
-  pk.style.display = 'flex'; $('#pkq').value = ''; fillPicker(''); $('#pkq').focus();
+  if (!A.order.length) return;
+  VP.open = true; $('#vpop').hidden = false; $('#vpbtn').setAttribute('aria-expanded', 'true'); $('#results').style.display = 'none';
+  VP.has = new Set(); for (const id of selIds()) for (const v of A.xref[id] || []) if (v !== S.view) VP.has.add(v);
+  renderPicker(); const q = $('#vpq'); q.value = ''; filterPicker(); q.focus();
 }
-function closePicker() { const pk = $('#picker'); if (pk) pk.style.display = 'none'; }
-function fillPicker(q) {
-  const ql = q.trim().toLowerCase(), hit = (name, blurb) => !ql || (name + ' ' + (blurb || '')).toLowerCase().includes(ql);
-  const used = new Set(), out = [];
-  const tile = v => `<button class="pk-t${v.id === S.view ? ' on' : ''}" data-pv="${esc(v.id)}"><b>${esc(v.name)}</b><span class="n">${v.count >= 1000 ? Math.round(v.count / 1000) + 'k' : (v.count || '')}</span><span class="pk-b">${esc(v.blurb || '')}</span></button>`;
-  for (const [g, ids] of VIEW_GROUPS) {
-    const vs = ids.map(id => A.order.find(v => v.id === id)).filter(v => v && hit(v.name, v.blurb)); vs.forEach(v => used.add(v.id));
-    if (vs.length) out.push(`<h3>${esc(g)}</h3><div class="pk-g">${vs.map(tile).join('')}</div>`);
-  }
-  const rest = A.order.filter(v => !used.has(v.id) && !VIEW_GROUPS.some(([, ids]) => ids.includes(v.id)) && hit(v.name, v.blurb));
-  if (rest.length) out.push(`<h3>More views</h3><div class="pk-g">${rest.map(tile).join('')}</div>`);
-  const pages = VIEW_PAGES.map((pg, i) => [pg, i]).filter(([pg]) => hit(pg[0], pg[1]));
-  if (pages.length) out.push(`<h3>Other pages</h3><div class="pk-g">${pages.map(([pg, i]) => `<button class="pk-t" data-pp="${i}"><b>${esc(pg[0])} ↗</b><span class="pk-b">${esc(pg[1])}</span></button>`).join('')}</div>`);
-  const l = $('#pkl'); l.innerHTML = out.join('') || '<p class="muted">No view matches.</p>';
-  l.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => { closePicker(); switchView(b.dataset.pv); });
-  l.querySelectorAll('[data-pp]').forEach(b => b.onclick = () => { closePicker(); VIEW_PAGES[+b.dataset.pp][2](); });
+function closePicker(back) {
+  if (!VP.open) return; VP.open = false; $('#vpop').hidden = true; $('#vpbtn').setAttribute('aria-expanded', 'false');
+  if (back) $('#vpbtn').focus();
 }
-document.addEventListener('keydown', e => { if ((e.key === 'v' || e.key === 'V') && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '') && !(e.target && e.target.isContentEditable)) { e.preventDefault(); openPicker(); } });
+function renderPicker() {
+  const q = $('#vpq') ? $('#vpq').value : '', p = S.sel, r = p && p.kind === 'node' && p.par ? rec(p.vid, p.id) : null;
+  VP.items = [];
+  const ctx = VP.has.size && r ? `<i class="has on"></i>Views with a dot also hold <b>${esc(r.n)}</b>: open one to land on it there.` : '';
+  let h = `<div class="vphead"><input id="vpq" type="search" placeholder="Jump to a view or page…" autocomplete="off" spellcheck="false" aria-label="Narrow the views" aria-controls="vpgrid"><span class="vpctx">${ctx}</span><button type="button" id="vpx">Close</button></div><div class="vpgrid" id="vpgrid">`;
+  shelvesNow().forEach((sh, col) => {
+    h += `<section class="vpshelf" data-col="${col}"><h3>${esc(sh.name)}</h3><p>${esc(sh.is)}</p>`;
+    for (const v of sh.views) {
+      const m = A.views[v].meta, i = VP.items.length;
+      VP.items.push({kind: 'view', id: v, name: m.name, about: m.blurb || '', n: m.count, col, words: (m.name + ' ' + v + ' ' + (m.blurb || '') + ' ' + sh.name).toLowerCase()});
+      h += `<button type="button" data-i="${i}"${v === S.view ? ' aria-current="true"' : ''}><i class="has${VP.has.has(v) ? ' on' : ''}"></i><span class="nm">${esc(m.name)}</span><span class="n">${m.count > 1 ? fmtN(m.count) : ''}</span></button>`;
+    }
+    for (const pg of sh.pages) {
+      const i = VP.items.length;
+      VP.items.push({kind: 'page', id: pg.id, open: pg.open, name: pg.name, about: pg.is || '', col, words: (pg.name + ' ' + pg.id + ' page ' + (pg.is || '') + ' ' + sh.name).toLowerCase()});
+      h += `<button type="button" class="pg" data-i="${i}"><i class="has"></i><span class="nm">${esc(pg.name)}</span><span class="n">↗</span></button>`;
+    }
+    h += '</section>';
+  });
+  h += `<p class="vpnone" hidden>No view or page by that name. Find (top right) searches inside every view.</p></div><div class="vpfoot"><span id="vpabout"></span><span class="keys">arrows move · Enter opens · Esc closes</span></div>`;
+  $('#vpop').innerHTML = h;
+  const inp = $('#vpq'); inp.value = q;
+  inp.oninput = filterPicker;
+  inp.onkeydown = pickerKey;
+  $('#vpx').onclick = () => closePicker(true);
+  $('#vpop').querySelectorAll('.vpgrid button').forEach(b => { b.onclick = () => pickItem(+b.dataset.i); b.onmouseenter = () => focusItem(+b.dataset.i); b.onkeydown = pickerKey; });
+  filterPicker();
+}
+function filterPicker() {
+  const words = $('#vpq').value.trim().toLowerCase().split(/\s+/).filter(Boolean), pop = $('#vpop');
+  // a name that matches wins; only when no name does, the descriptions are searched too
+  const named = it => words.every(w => (it.name + ' ' + it.id).toLowerCase().includes(w)), byName = VP.items.some(named);
+  VP.items.forEach((it, i) => { it.hit = byName ? named(it) : words.every(w => it.words.includes(w)); pop.querySelector(`button[data-i="${i}"]`).classList.toggle('dim', !it.hit); });
+  pop.querySelectorAll('.vpshelf').forEach(s => s.classList.toggle('empty', !s.querySelector('button:not(.dim)')));
+  const vis = VP.items.map((it, i) => it.hit ? i : -1).filter(i => i >= 0);
+  pop.querySelector('.vpnone').hidden = !!vis.length;
+  // with nothing typed, start on the view you are in; with a word, on the best name match
+  const cur = VP.items.findIndex(it => it.kind === 'view' && it.id === S.view), q = words.join(' ');
+  const best = q ? (vis.find(i => VP.items[i].name.toLowerCase().startsWith(q)) ?? vis.find(i => VP.items[i].name.toLowerCase().includes(q)) ?? vis[0]) : cur;
+  focusItem(best ?? -1);
+}
+function focusItem(i) {
+  VP.at = i; const pop = $('#vpop');
+  pop.querySelectorAll('.vpgrid button.on').forEach(b => b.classList.remove('on'));
+  const it = VP.items[i], b = it && pop.querySelector(`button[data-i="${i}"]`);
+  if (b) { b.classList.add('on'); b.scrollIntoView({block: 'nearest'}); }
+  $('#vpabout').innerHTML = it ? `<b>${esc(it.name)}</b>${it.kind === 'view' ? (it.n > 1 ? ' · ' + fmtN(it.n) + ' things' : '') : ' · a page of its own'}${it.about ? ' — ' + esc(it.about) : ''}${VP.has.has(it.id) ? ' <span style="color:var(--cta)">· has your selection</span>' : ''}` : '';
+}
+function pickerKey(e) {
+  const vis = VP.items.map((it, i) => it.hit ? i : -1).filter(i => i >= 0);
+  if (e.key === 'Escape') { closePicker(true); e.preventDefault(); e.stopPropagation(); return; }
+  if (e.key === 'Enter') { if (VP.at >= 0) pickItem(VP.at); e.preventDefault(); return; }
+  if (!vis.length || !/^Arrow(Up|Down|Left|Right)$/.test(e.key)) return;
+  if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target.id === 'vpq' && e.target.value) return;  // move the caret
+  e.preventDefault();
+  const at = vis.includes(VP.at) ? VP.at : vis[0], it = VP.items[at];
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const k = vis.indexOf(at) + (e.key === 'ArrowDown' ? 1 : -1); focusItem(vis[(k + vis.length) % vis.length]); return; }
+  // left and right go to the next shelf over, to the row at the same height
+  const cols = [...new Set(vis.map(i => VP.items[i].col))], c = cols.indexOf(it.col), nc = cols[(c + (e.key === 'ArrowRight' ? 1 : cols.length - 1)) % cols.length];
+  const row = vis.filter(i => VP.items[i].col === it.col).indexOf(at), there = vis.filter(i => VP.items[i].col === nc);
+  focusItem(there[Math.min(row, there.length - 1)]);
+}
+function pickItem(i) {
+  const it = VP.items[i]; if (!it) return; closePicker(false);
+  if (it.kind === 'view') { if (it.id !== S.view) switchView(it.id); return; }
+  if (it.open === 'classic') openClassic(); else if (it.open === 'workbench') openWorkbench(''); else location.href = it.open;
+}
+function buildTabs() {
+  $('#vpbtn').onclick = e => { e.stopPropagation(); VP.open ? closePicker(true) : openPicker(); };
+  document.addEventListener('click', e => { if (VP.open && !e.target.closest('#vpop')) closePicker(false); });
+  window.addEventListener('resize', fitRecent);
+  // hide a page that is not published beside this one (a 404); keep it when the host will not say
+  const seen = new Set();
+  for (const sh of (A.index.shelves || DEFAULT_SHELVES.shelves)) for (const pg of sh.pages || []) if (/\.html$/.test(pg.open) && !seen.has(pg.open)) {
+    seen.add(pg.open); fetch(pg.open, {method: 'HEAD'}).then(r => { VP.pages[pg.open] = r.status !== 404; }).catch(() => {}).then(() => { if (VP.open) renderPicker(); });
+  }
+}
 function fillLens() {
   const sel = $('#lens'); const cur = S.lens; sel.innerHTML = '<option value="">Kind</option>';
   const mine = A.index.lenses.filter(l => l.view === S.view), rest = A.index.lenses.filter(l => l.view !== S.view);
@@ -1792,6 +1892,7 @@ function legend() {
 function openWorkbench(v) { location.href = 'vessels.html' + (v ? '#' + v.split('/').map(encodeURIComponent).join('/') : ''); }
 // Workbenches reachable from the map: the place you are zoomed into (or have selected) says which one, and opens it there.
 const EL_ORDER = ['Time', 'Charge', 'Mass', 'Space', 'Omni'];
+function flowOf(id) { const m = /^flow:([a-z0-9-]+)(?:\/(?!stage\/)([^/]+))?/.exec(id || ''); return m ? m[1] + (m[2] ? '/' + m[2] : '') : null; } // flow:<chart>[/<shape>] -> flows.html#<chart>[/<shape>]
 function vesselOf(id) { const m = /^(?:V:|A:|L:vessel\/|L:verb\/)([A-Za-z]+)/.exec(id || ''); return m ? m[1] : null; }
 function gameOf(id) { const m = /^G:(.+)$/.exec(id || ''); return m ? m[1] : null; }
 function idsUnder(p, depth = 2) {
@@ -2008,7 +2109,7 @@ function wireActs(el, p, r) {
   el.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
     const a = b.dataset.act, ctx = cardCtx(p, r);
     if (a === 'read') { if (r.path) openIn('code', (/\.[a-z0-9]+$/i.test(r.path) ? 'f:' : 'd:') + r.path); else { const d = el.querySelector('details'); if (d) { d.open = true; d.scrollIntoView({block: 'nearest'}); } } }
-    if (a === 'edit') { const w = wbFor(p, r).find(x => x.opens); if (w) location.href = fillT(w.opens, {vessel: vesselOf(p.id) || '', game: gameOf(p.id) || ''}); else { const f = wbFor(p, r).find(x => x.fields); if (f) { WB.open = {p, w: f}; renderPanel(); } } }
+    if (a === 'edit') { const w = wbFor(p, r).find(x => x.opens); if (w) location.href = fillT(w.opens, {vessel: vesselOf(p.id) || '', game: gameOf(p.id) || '', flow: flowOf(p.id) || ''}); else { const f = wbFor(p, r).find(x => x.fields); if (f) { WB.open = {p, w: f}; renderPanel(); } } }
     if (a === 'propose') { WB.open = {p, w: {id: 'propose', name: 'Propose a change', does: `to ${ctx.name}`, area: VIEW_AREA[p.vid] || 'game', fields: [{id: 'what', label: 'What should change'}, {id: 'why', label: 'Why', long: true}], title: `${ctx.name}: {what}`, note: `On ${ctx.name} (${p.id}): {what}. Why: {why}`, prompt: `In froglet-studio/Cosmic-Shore, on ${ctx.name} (${p.id}${ctx.path}): {what}. Why: {why}. Read who works there first (python3 Tools/Build/who_works_where.py query <paths>).`}}; renderPanel(); }
     if (a === 'spark') { const w = wbFor(p, r).find(x => x.action === 'spark'); if (w) { const item = /^I:(?!P\d|loop\/)/.test(p.id) ? p.id.slice(2) : null; WB.open = {p, w: Object.assign({}, w, {area: p.vid === 'lore' ? 'lore' : VIEW_AREA[p.vid] || w.area || 'game', from: item})}; renderPanel(); } }
     if (a === 'test' && wbFor(p, r).find(x => x.action === 'test')) { WB.open = {p, w: Object.assign({}, wbFor(p, r).find(x => x.action === 'test'))}; renderPanel(); }
@@ -2022,8 +2123,8 @@ function wireActs(el, p, r) {
   const qOf = id => WB.req.find(q => q.id === id);
   const promptOf = q => { const w = ((WB.data && WB.data.workbenches) || []).find(x => x.id === q.wb) || (WB.open && WB.open.w) || {}; return fillT(w.prompt || q.note, Object.assign(cardCtx(p, r), q.fields)) + `\n\nAtlas item: ${q.target} (enact it on the atlas when it is built).`; };
   el.querySelectorAll('[data-qcopy]').forEach(b => b.onclick = () => { const q = qOf(b.dataset.qcopy); if (q) copyText(promptOf(q)); });
-  el.querySelectorAll('[data-qstart]').forEach(b => b.onclick = () => { const q = qOf(b.dataset.qstart); if (q) runPrompt(promptOf(q), {item: q.target, title: q.name, on: p.id}); });
-  el.querySelectorAll('[data-dec]').forEach(b => b.onclick = async () => { const q = qOf(b.dataset.q); if (!q || !WB.db) return; if (!mayDo(b.dataset.dec)) { toastMsg(roleHint(b.dataset.dec)); return; } try { await recordMove(WB.db, WB.me, b.dataset.dec, q.target, {name: q.name}); if (b.dataset.dec !== 'develop') toastMsg('Planned.'); else if (START()) START().run(promptOf(q), {item: q.target, title: q.name, on: p.id, enacted: true}); else { copyText(promptOf(q)); toastMsg('Enacted. The prompt is copied: paste it into a Claude session to start now.'); } } catch (e) { toastMsg('Could not record it: ' + (e && e.message || e)); } });
+  el.querySelectorAll('[data-qstart]').forEach(b => b.onclick = () => { const q = qOf(b.dataset.qstart); if (q) runPrompt(promptOf(q), {item: q.target, title: q.name, on: p.id, area: q.area}); });
+  el.querySelectorAll('[data-dec]').forEach(b => b.onclick = async () => { const q = qOf(b.dataset.q); if (!q || !WB.db) return; if (!mayDo(b.dataset.dec)) { toastMsg(roleHint(b.dataset.dec)); return; } try { await recordMove(WB.db, WB.me, b.dataset.dec, q.target, {name: q.name}); if (b.dataset.dec !== 'develop') toastMsg('Planned.'); else if (START()) START().run(promptOf(q), {item: q.target, title: q.name, on: p.id, area: q.area, enacted: true}); else { copyText(promptOf(q)); toastMsg('Enacted. The prompt is copied: paste it into a Claude session to start now.'); } } catch (e) { toastMsg('Could not record it: ' + (e && e.message || e)); } });
   el.querySelectorAll('[data-ask]').forEach(b => b.onclick = async () => { const q = qOf(b.dataset.q); if (!q || !WB.db) return; try { await WB.db.collection('requests').add({step: b.dataset.ask, target: q.target, name: q.name, note: '', by: (WB.me && WB.me.id) || null, at: new Date().toISOString()}); toastMsg('Asked. Someone whose role allows it decides it.'); } catch (e) { toastMsg('Could not send: ' + (e && e.message || e)); } });
   el.querySelectorAll('[data-bcopy]').forEach(b => b.onclick = () => {
     const ss = scenesFor(p), ids = ss.filter(s => s.i === 2 || ss.length <= 2).slice(0, 4).map(s => s.id).join(' ') || 'changed';
@@ -2155,12 +2256,16 @@ async function find(q) {
   const out = [];
   for (const row of names) { if (words.every(w => row[0].includes(w))) { out.push(row); if (out.length > 400) break; } }
   out.sort((a, b) => (a[3].toLowerCase().startsWith(q) ? 0 : 1) - (b[3].toLowerCase().startsWith(q) ? 0 : 1) || (a[2] === S.view ? 0 : 1) - (b[2] === S.view ? 0 : 1) || a[3].length - b[3].length);
-  hits = out.slice(0, 60); hi = 0;
-  box.innerHTML = hits.length ? hits.map((h, i) => `<button role="option" data-i="${i}" class="${i === 0 ? 'on' : ''}"><span class="v">${esc(viewName(h[2]))}</span><span class="t">${esc(h[3])}</span><span class="id">${esc(h[1])}</span></button>`).join('') : '<p class="muted" style="padding:10px">Nothing found.</p>';
+  // a view whose name matches comes first: Find also jumps between views
+  const vhits = A.order.filter(v => words.every(w => (v.name + ' ' + v.id).toLowerCase().includes(w))).map(v => [null, null, v.id, v.name, 'view']);
+  hits = vhits.concat(out).slice(0, 60); hi = 0;
+  box.innerHTML = hits.length ? hits.map((h, i) => h[4] === 'view'
+    ? `<button role="option" data-i="${i}" class="${i === 0 ? 'on' : ''}"><span class="v">View</span><span class="t"><b>${esc(h[3])}</b></span><span class="id">open the view</span></button>`
+    : `<button role="option" data-i="${i}" class="${i === 0 ? 'on' : ''}"><span class="v">${esc(viewName(h[2]))}</span><span class="t">${esc(h[3])}</span><span class="id">${esc(h[1])}</span></button>`).join('') : '<p class="muted" style="padding:10px">Nothing found.</p>';
   box.style.display = 'block';
   box.querySelectorAll('button').forEach(b => b.onclick = () => pick(+b.dataset.i));
 }
-function pick(i) { const h = hits[i]; if (!h) return; $('#results').style.display = 'none'; $('#find').blur(); openIn(h[2], h[1]); }
+function pick(i) { const h = hits[i]; if (!h) return; $('#results').style.display = 'none'; $('#find').blur(); if (h[4] === 'view') switchView(h[2]); else openIn(h[2], h[1]); }
 $('#find').addEventListener('input', e => find(e.target.value));
 $('#find').addEventListener('keydown', e => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { hi = Math.max(0, Math.min(hits.length - 1, hi + (e.key === 'ArrowDown' ? 1 : -1))); document.querySelectorAll('#results button').forEach((b, i) => b.classList.toggle('on', i === hi)); e.preventDefault(); }
@@ -2186,6 +2291,8 @@ cv.addEventListener('dblclick', e => { zoomAt(e.offsetX, e.offsetY, 2.4); });
 cv.tabIndex = 0;
 document.addEventListener('keydown', e => {
   if (e.target.matches('input,select,textarea')) return;
+  if (VP.open) return;
+  if ((e.key === 'v' || e.key === 'V') && !e.metaKey && !e.ctrlKey && !e.altKey) { openPicker(); e.preventDefault(); return; }
   const p = S.sel || S.anchor; if (!p) return;
   if (e.key === 'Escape' || e.key === 'ArrowUp') { if (p.par) flyTo(p.par); e.preventDefault(); }
   else if (e.key === 'ArrowDown' || e.key === 'Enter') { const ks = kidsOf(p); if (ks && ks.length) flyTo(ks[0]); e.preventDefault(); }
@@ -2199,7 +2306,7 @@ $('#layer').onchange = e => { S.layer = e.target.value; dirty = true; };
 const WHEN0 = Date.UTC(2022, 0, 1);
 $('#when').oninput = e => { const v = +e.target.value; if (v >= 1000) { S.when = null; $('#whenlbl').textContent = 'now'; } else { const d = new Date(WHEN0 + (Date.now() - WHEN0) * v / 1000).toISOString().slice(0, 10); S.when = d; $('#whenlbl').textContent = d; } dirty = true; };
 function relayout() { const eq = S.sel ? [S.sel.id].concat(equivalents(S.sel)) : []; showView(S.view, eq.filter(Boolean)); }
-window.addEventListener('resize', () => { resize(); reanchor(); });
+window.addEventListener('resize', () => { resize(); if (S.anchor) reanchor(); });
 window.addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)), c = h.indexOf('/'); if (h.startsWith('go/')) { goId(h.slice(3)); return; } if (c > 0 && A.views[h.slice(0, c)]) { openIn(h.slice(0, c), h.slice(c + 1)); return; } if (h && A.views[h] && h !== S.view) switchView(h); });
 matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { readCSS(); dirty = true; });
 new MutationObserver(() => { readCSS(); dirty = true; }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});

@@ -35,6 +35,15 @@
   // the atlas's tools. Such a task cannot take a message with its run, so the press queues the item in the database
   // (`requests` step `run`) and fires it bare; the session claims the oldest queued run (LIVE_RUNS.md).
   const NAME_LIVE = 'Froglet Atlas: live run';
+  // Routes (Garrett 2026-12-11: work started from the atlas lands in the project for that work, not in the atlas's own
+  // project). A press is routed by what it is for; each route is a live-run task named NAME_LIVE + ' · ' + route, made
+  // in the destination project. Atlas tooling keeps the plain NAME_LIVE (the atlas project). A route with no task yet
+  // falls back to the plain one, so a route switches on the moment its task exists: no republish (LIVE_RUNS.md, Routes).
+  const ROUTES = [
+    ['game', m => /^rw-/.test(m.item || '') || /^(V|G|L|scene|asset|lore):|^I:loop\//.test(m.on || '') ||
+      /^(game|app|ai|art|qa|lore|launch)$/.test(m.area || '')],
+  ];
+  const routeOf = m => (ROUTES.find(([, test]) => test(m)) || ['atlas'])[0];
   const NEEDS = ['list_environments', 'list_triggers', 'create_trigger', 'fire_trigger'];
   const BRIEF = [
     'You were started from the Froglet Atlas (the Cosmic Shore studio hub, ' + MAP + ') by a press of one of its buttons.',
@@ -85,12 +94,18 @@
       return id;
     });
   }
-  function liveTask() {
-    if (S.live !== undefined) return Promise.resolve(S.live);
-    return call('list_triggers', {limit: 100, enabled: true}).then(p => {
-      const t = listOf(p, 'triggers', 'data').find(x => x && x.name === NAME_LIVE && x.enabled !== false);
-      S.live = t ? (t.id || t.trigger_id) : null; return S.live;
-    }, () => { S.live = null; return null; });
+  // the live-run task for a route: {id, route} (the route actually served), or null. Listed account-wide where the
+  // server allows it, since a route's task lives in another project.
+  function liveTask(route) {
+    const pickFor = ts => {
+      const find = n => ts.find(x => x && x.name === n && x.enabled !== false);
+      const t = (route !== 'atlas' && find(NAME_LIVE + ' · ' + route)) || null, base = find(NAME_LIVE);
+      return t ? {id: t.id || t.trigger_id, route} : base ? {id: base.id || base.trigger_id, route: 'atlas'} : null;
+    };
+    const list = all => call('list_triggers', Object.assign({limit: 100, enabled: true}, all ? {all_in_account: true} : {}))
+      .then(p => listOf(p, 'triggers', 'data'));
+    const got = S.tasks ? Promise.resolve(S.tasks) : list(true).catch(() => list(false)).then(ts => (S.tasks = ts), () => (S.tasks = []));
+    return got.then(pickFor);
   }
   function task() {
     if (S.trig) return Promise.resolve(S.trig);
@@ -186,18 +201,19 @@
     const text = (liveHeader(rid, m) + '\n' + String(prompt)).slice(0, 60000);
     let fired = false;
     const fire = id => { fired = true; return call('fire_trigger', {trigger_id: id, text}); };
-    const queue = () => S.db ? S.db.collection('requests').add({step: 'run', run: rid, target: m.item || '', name: m.title,
-      on: m.on || '', note: '', by: (S.me && S.me.id) || null, at: new Date().toISOString()}) : Promise.reject({message: 'The atlas database is not connected here.'});
-    const viaLive = () => liveTask().then(id => id && m.item && S.db
-      ? queue().then(() => { fired = true; return call('fire_trigger', {trigger_id: id}); }).then(() => ({live: true}))
+    const want = routeOf(m);
+    const queue = route => S.db ? S.db.collection('requests').add({step: 'run', run: rid, target: m.item || '', name: m.title,
+      on: m.on || '', route, wanted: want, note: '', by: (S.me && S.me.id) || null, at: new Date().toISOString()}) : Promise.reject({message: 'The atlas database is not connected here.'});
+    const viaLive = () => liveTask(want).then(t => t && m.item && S.db
+      ? queue(t.route).then(() => { fired = true; return call('fire_trigger', {trigger_id: t.id}); }).then(() => ({live: true, route: t.route}))
       : null);
     return ensureEnact(m).then(viaLive).then(r => r ? r : task().then(id => fire(id).catch(e => {
       // a task deleted since we found it: make a new one once, then fire that
       if (e && e.code === 'tool_error' && /not.?found/i.test(e.message || '')) { S.trig = null; fired = false; return task().then(fire); }
       throw e;
-    })).then(sessionOf).then(sid => ({sid}))).then(({sid, live}) => {
+    })).then(sessionOf).then(sid => ({sid}))).then(({sid, live, route}) => {
       const link = sid ? 'https://claude.ai/code/' + sid : live ? null : 'https://claude.ai/code';
-      remember({id: rid, title: m.title, item: m.item, on: m.on || '', at: new Date().toISOString(), session: link, stage: 'pressed', prompt: String(prompt).slice(0, 8000)});
+      remember({id: rid, title: m.title, item: m.item, on: m.on || '', at: new Date().toISOString(), session: link, stage: 'pressed', route: route || '', prompt: String(prompt).slice(0, 8000)});
       return {sid, link, rid};
     })
       .catch(e => { throw e && e.asked ? e : {message: why(e, fired), maybe: fired}; })
@@ -275,7 +291,7 @@
       steps.appendChild(s);
     });
     box.appendChild(steps);
-    const msg = r.stage === 'pressed' ? 'Pressed. A Claude Code session is starting; it reports here within a couple of minutes.' : r.msg;
+    const msg = r.stage === 'pressed' ? 'Pressed. A Claude Code session is starting' + (r.route === 'game' ? ' in the game project' : '') + '; it reports here within a couple of minutes.' : r.msg;
     if (msg) box.appendChild(el('div', `color:${C.mute};font-size:12px`, String(msg).slice(0, 300)));
     if (r.stage === 'stopped') box.appendChild(el('div', `font-size:12px`, nextStep(r)));
     const links = el('div', 'display:flex;gap:10px;flex-wrap:wrap;font-size:12px');

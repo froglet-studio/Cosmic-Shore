@@ -1,0 +1,1496 @@
+# Flow chart: How players get, do, and learn things. Edit on the atlas (flows.html#how-players-get-do-learn) or here.
+# Fields: Docs/LoopAtlas/FLOWS.md. One section, node or edge per line.
+schema: 1
+id: "how-players-get-do-learn"
+name: "How players get, do, and learn things"
+section: "planning"
+origin: {"tool": "figjam", "key": "D0I4I9BYyhU8bwVsZn8SYR", "url": "https://www.figma.com/board/D0I4I9BYyhU8bwVsZn8SYR", "authored": ["2025-07-09", "2025-08-26"], "imported": "2026-12-11", "note": "Recreated from the FigJam board. The atlas copy is the one to edit; FigJam is retired for it."}
+status: {"age": "Authored 2025-07-09 to 2025-08-26, sixteen months before the import.", "standing": "Partly current. The places mostly exist, but the game reordered them (the Toybox is the front door, not Full Release), dropped the XP track for a quest chain, and kept elemental crystals inside the round. The faction, episode and omnicrystal-sink designs are still the only written answers to open gaps in the model.", "use": "Read it as the 2025 intent for the meta: where it disagrees with Current, Current wins; where Current is silent, it is guidance."}
+legend: {"title": "Color and shape key (from the board)", "fills": {"light-yellow": "Home", "light-blue": "Hangar", "light-green": "Ark", "light-violet": "Arcade", "light-teal": "Gameplay", "light-orange": "Mission", "light-red": "Profile", "light-pink": "Port"}, "shapes": {"ELLIPSE": "Thing players get (green: currency or progression; teal: story, experiences and privileges; violet: personalization, toys and minigames; pink: cosmetics; blue: effects squad build)", "SQUARE": "What players do (potentially with stuff)", "TRIANGLE_UP": "Gain: from the XP track by CTA, in the intended fashion", "HEXAGON": "Thing that does stuff", "OCTAGON": "New specific thing that helps the user journey"}}
+stages: [{"id": "vslice", "order": 1, "name": "Vertical slice", "when": "2025 (archived on the board)", "sections": ["129:2225"], "note": "Information Architecture for V Slice, with the first economy map."}, {"id": "vslice2", "order": 2, "name": "Vertical slice 2.0c", "when": "2025 (archived on the board)", "sections": ["264:1397"], "note": "The second slice IA; Port duties moved to the squad screen."}, {"id": "learning", "order": 3, "name": "What players need to know (VS, Demo, later)", "when": "VS and Demo", "boxes": [[7800, 5500, 16500, 9300]], "note": "The learning ladders: each line is an app shell experience leading to play."}, {"id": "open-beta", "order": 4, "name": "Open Beta", "when": "Open Beta", "sections": ["494:2651"], "boxes": [[8000, -7500, 16500, -3700]], "note": "Home, Hangar, Profile, Arcade, and how players get stuff and what they can do at Open Beta."}, {"id": "early-access", "order": 5, "name": "Early Access", "when": "Early Access", "sections": ["361:1757"], "boxes": [[8000, -3700, 16500, 1800]], "note": "Adds the Ark, Port and Missions."}, {"id": "full-release", "order": 6, "name": "Full Release", "when": "Full Release", "sections": ["389:1827"], "boxes": [[7800, 1800, 16500, 5500]], "note": "Adds the Codex, Toy Box, Arena, Voyages and Settings."}, {"id": "factions", "order": 7, "name": "Factions", "when": "Full Release (Port factions)", "boxes": [[16450, 2800, 31500, 9200]], "note": "Fifteen faction types, privileges by rank, interactions with factions, resources, cells and key events, faction decisions."}]
+sections:
+- {"id": "443:1922", "name": "Archive", "x": -1172.0, "y": 19696.0, "w": 7408.0, "h": 8608.0, "fill": "section-gray"}
+- {"id": "129:2225", "name": "current thoughts", "x": -724.0, "y": 20187.0, "w": 6576.0, "h": 3883.0, "fill": "white", "in": "443:1922"}
+- {"id": "264:1397", "name": "current thoughts", "x": -724.0, "y": 24720.0, "w": 6576.0, "h": 3165.0, "fill": "white", "in": "443:1922"}
+- {"id": "264:2223", "name": "shape key", "x": 3324.7, "y": 24720.0, "w": 639.3, "h": 330.0, "fill": "white", "in": "264:1397"}
+- {"id": "361:1757", "name": "Information Architecture for Early Access", "x": -4938.0, "y": -3382.0, "w": 11812.0, "h": 4515.0, "fill": "section-gray"}
+- {"id": "467:9328", "name": "Port", "x": 5718.0, "y": -2406.0, "w": 1056.0, "h": 2000.0, "fill": "section-gray", "in": "361:1757"}
+- {"id": "467:9327", "name": "Profile", "x": 4358.0, "y": -2406.0, "w": 1152.0, "h": 1663.0, "fill": "section-gray", "in": "361:1757"}
+- {"id": "467:9326", "name": "Home", "x": 966.0, "y": -2662.0, "w": 1584.0, "h": 1229.0, "fill": "section-gray", "in": "361:1757"}
+- {"id": "467:9325", "name": "Ark", "x": -2122.0, "y": -2630.0, "w": 1824.0, "h": 2544.0, "fill": "section-gray", "in": "361:1757"}
+- {"id": "467:9324", "name": "Hangar", "x": -4778.0, "y": -2662.0, "w": 2592.0, "h": 3184.0, "fill": "section-gray", "in": "361:1757"}
+- {"id": "467:9189", "name": "Missions", "x": 1816.0, "y": -1423.0, "w": 2158.0, "h": 1481.0, "fill": "section-gray", "in": "361:1757"}
+- {"id": "467:9177", "name": "Arcade", "x": 134.0, "y": -1387.0, "w": 1376.0, "h": 1365.0, "fill": "section-gray", "in": "361:1757"}
+- {"id": "466:7355", "name": "shape key", "x": 3209.0, "y": -3315.0, "w": 2351.3, "h": 330.0, "fill": "white", "in": "361:1757"}
+- {"id": "494:2651", "name": "Information Architecture for Open Beta", "x": -1000.0, "y": -7456.0, "w": 7874.0, "h": 3614.0, "fill": "section-gray"}
+- {"id": "494:2675", "name": "Profile", "x": 5592.0, "y": -6642.0, "w": 1054.0, "h": 878.0, "fill": "section-gray", "in": "494:2651"}
+- {"id": "494:2691", "name": "Home", "x": 3864.0, "y": -6817.0, "w": 1584.0, "h": 1229.0, "fill": "section-gray", "in": "494:2651"}
+- {"id": "494:2732", "name": "Hangar", "x": -840.0, "y": -6736.0, "w": 2592.0, "h": 2638.0, "fill": "light-blue", "in": "494:2651"}
+- {"id": "494:2790", "name": "Arcade", "x": 3461.0, "y": -5366.0, "w": 1376.0, "h": 1365.0, "fill": "section-gray", "in": "494:2651"}
+- {"id": "494:2813", "name": "shape key", "x": 3958.0, "y": -7369.0, "w": 2351.3, "h": 330.0, "fill": "white", "in": "494:2651"}
+- {"id": "494:3261", "name": "Key", "x": 7075.0, "y": -3571.0, "w": 720.0, "h": 1667.0, "fill": "white"}
+- {"id": "389:1827", "name": "Information Architecture for Full Release", "x": -13008.0, "y": 2508.0, "w": 19562.0, "h": 7758.0, "fill": "section-gray"}
+- {"id": "952:3446", "name": "Codex", "x": -12688.0, "y": 4512.0, "w": 1968.0, "h": 3959.0, "fill": "section-gray", "in": "389:1827"}
+- {"id": "467:9318", "name": "Port", "x": 4906.0, "y": 5155.0, "w": 1272.0, "h": 3168.0, "fill": "section-gray", "in": "389:1827"}
+- {"id": "467:9317", "name": "Profile", "x": -6368.0, "y": 3298.0, "w": 1968.0, "h": 1592.0, "fill": "section-gray", "in": "389:1827"}
+- {"id": "467:9316", "name": "Home", "x": -3392.0, "y": 3472.0, "w": 2208.0, "h": 1202.0, "fill": "section-gray", "in": "389:1827"}
+- {"id": "467:9315", "name": "Hangar", "x": -10254.0, "y": 3879.0, "w": 3597.0, "h": 4592.0, "fill": "section-gray", "in": "389:1827"}
+- {"id": "467:9314", "name": "Ark", "x": 2680.0, "y": 4941.0, "w": 1872.0, "h": 3115.0, "fill": "section-gray", "in": "389:1827"}
+- {"id": "467:9295", "name": "Voyages", "x": -20.0, "y": 6435.0, "w": 2096.0, "h": 2068.0, "fill": "section-gray", "in": "389:1827"}
+- {"id": "888:3554", "name": "Settings", "x": -624.0, "y": 3584.0, "w": 960.0, "h": 1306.0, "fill": "section-gray", "in": "389:1827"}
+- {"id": "467:9280", "name": "Arcade", "x": -4304.0, "y": 6435.0, "w": 1696.0, "h": 2068.0, "fill": "section-gray", "in": "389:1827"}
+- {"id": "886:3263", "name": "Arena", "x": -2162.0, "y": 6435.0, "w": 1696.0, "h": 2068.0, "fill": "section-gray", "in": "389:1827"}
+- {"id": "886:3358", "name": "Toy Box", "x": -6192.0, "y": 6403.0, "w": 1696.0, "h": 2068.0, "fill": "section-gray", "in": "389:1827"}
+- {"id": "389:1828", "name": "shape key", "x": 3658.0, "y": 2704.0, "w": 2608.0, "h": 330.0, "fill": "white", "in": "389:1827"}
+- {"id": "444:1980", "name": "Group 12", "x": 1783.3, "y": 8140.5, "w": 1240.7, "h": 681.3, "group": true, "in": "389:1827"}
+- {"id": "96:1114", "name": "Group 8", "x": 8921.0, "y": 2438.0, "w": 486.0, "h": 530.0, "group": true}
+- {"id": "61:2161", "name": "Group 5", "x": 8133.0, "y": 2937.0, "w": 256.0, "h": 968.0, "group": true}
+- {"id": "94:1005", "name": "Group 7", "x": 10557.0, "y": 2314.0, "w": 1349.0, "h": 775.0, "group": true}
+- {"id": "234:1398", "name": "Group 9", "x": 10446.0, "y": 3404.0, "w": 1506.0, "h": 1381.0, "group": true}
+- {"id": "403:4083", "name": "Group 11", "x": 20383.0, "y": 5004.0, "w": 608.0, "h": 799.0, "group": true}
+- {"id": "403:4082", "name": "Group 10", "x": 27228.0, "y": 5114.0, "w": 1264.0, "h": 748.0, "group": true}
+- {"id": "779:3866", "name": "Group 17", "x": 8665.0, "y": -1842.0, "w": 256.0, "h": 968.0, "group": true}
+- {"id": "779:3070", "name": "Group 15", "x": 11132.0, "y": -7273.0, "w": 1349.0, "h": 775.0, "group": true}
+- {"id": "779:3927", "name": "Group 18", "x": 11089.0, "y": -2465.0, "w": 1349.0, "h": 775.0, "group": true}
+- {"id": "779:3080", "name": "Group 16", "x": 11021.0, "y": -6183.0, "w": 1506.0, "h": 1381.0, "group": true}
+- {"id": "779:3937", "name": "Group 19", "x": 10978.0, "y": -1375.0, "w": 1506.0, "h": 1381.0, "group": true}
+nodes:
+- {"id": "129:1371", "s": "SQUARE", "t": "Purchase bunk space with omnicrystals", "x": 1830.0, "y": 22999.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "129:2225"}
+- {"id": "129:1372", "s": "SQUARE", "t": "Spend omni crystals  recruit from 3 pilots", "x": 1830.0, "y": 22412.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "129:2225"}
+- {"id": "129:1373", "s": "SQUARE", "t": "Purchase  Episode tokens with real moolah in XP track", "x": 12.0, "y": 21582.0, "w": 176.0, "h": 212.0, "fill": "light-yellow", "in": "129:2225"}
+- {"id": "129:1374", "s": "SQUARE", "t": "Daily Challenge", "x": 3768.0, "y": 21894.0, "w": 176.0, "h": 176.0, "fill": "light-violet", "in": "129:2225"}
+- {"id": "129:1380", "s": "SQUARE", "t": "Purchase Vessels with omnicrystals in the Ark", "x": 964.0, "y": 22588.0, "w": 176.0, "h": 212.0, "fill": "light-green", "in": "129:2225"}
+- {"id": "129:1877", "s": "SQUARE", "t": "Prism Conversion", "x": 2056.0, "y": 21270.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "129:2225"}
+- {"id": "129:1878", "s": "SQUARE", "t": "Elemental Conversion", "x": 1830.0, "y": 21284.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "129:2225"}
+- {"id": "129:777", "s": "TEXT", "t": "Information Architecture for V Slice", "x": 2436.0, "y": 20804.7, "w": 1048.0, "h": 96.0, "in": "129:2225"}
+- {"id": "129:1969", "s": "ELLIPSE", "t": "Music tracks", "x": 2106.0, "y": 22096.0, "w": 176.0, "h": 176.0, "fill": "violet", "in": "129:2225"}
+- {"id": "129:1381", "s": "SQUARE", "t": "Upgrade vessels", "x": 964.0, "y": 22361.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "129:2225"}
+- {"id": "129:1382", "s": "SQUARE", "t": "Play Protect Mission", "x": 2814.0, "y": 21776.0, "w": 304.0, "h": 299.0, "fill": "light-yellow", "in": "129:2225"}
+- {"id": "129:1383", "s": "SQUARE", "t": "Configure mission difficulty", "x": 2878.0, "y": 22119.0, "w": 176.0, "h": 189.3, "fill": "light-yellow", "in": "129:2225"}
+- {"id": "129:1384", "s": "SQUARE", "t": "Invite friend to and from squad", "x": 2878.0, "y": 22656.0, "w": 176.0, "h": 189.3, "fill": "light-yellow", "in": "129:2225"}
+- {"id": "129:1385", "s": "SQUARE", "t": "Invite friend to squad from friend’s list", "x": 4664.0, "y": 21270.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "129:2225"}
+- {"id": "129:2044", "s": "SQUARE", "t": "squad selection", "x": 4688.0, "y": 21776.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "129:2225"}
+- {"id": "129:1386", "s": "SQUARE", "t": "Play in lobby", "x": 2872.0, "y": 21544.0, "w": 176.0, "h": 189.3, "fill": "light-yellow", "in": "129:2225"}
+- {"id": "129:1387", "s": "SQUARE", "t": "CTA", "x": 2872.0, "y": 20470.0, "w": 176.0, "h": 189.3, "fill": "lime", "in": "129:2225"}
+- {"id": "129:1879", "s": "SQUARE", "t": "Inspect own profile", "x": 2878.0, "y": 22399.0, "w": 176.0, "h": 189.3, "fill": "light-yellow", "in": "129:2225"}
+- {"id": "129:1388", "s": "SQUARE", "t": "Change settings", "x": 2872.0, "y": 21270.0, "w": 176.0, "h": 189.3, "fill": "light-yellow", "in": "129:2225"}
+- {"id": "129:1389", "s": "SQUARE", "t": "Training games", "x": 904.0, "y": 21251.0, "w": 296.5, "h": 278.0, "fill": "light-blue", "in": "129:2225"}
+- {"id": "129:2031", "s": "SQUARE", "t": "view vessels, overview, abilities, pilots, achievements", "x": 904.0, "y": 21582.0, "w": 296.5, "h": 470.0, "fill": "light-blue", "in": "129:2225"}
+- {"id": "129:1956", "s": "SQUARE", "t": "Episode track", "x": 12.0, "y": 21368.0, "w": 176.0, "h": 176.0, "fill": "light-yellow", "in": "129:2225"}
+- {"id": "206:1182", "s": "SQUARE", "t": "XP track", "x": -228.0, "y": 21350.0, "w": 176.0, "h": 176.0, "fill": "light-yellow", "in": "129:2225"}
+- {"id": "129:1408", "s": "SQUARE", "t": "Refresh available pilots", "x": 2139.0, "y": 22489.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "129:2225"}
+- {"id": "129:1881", "s": "SQUARE", "t": "Remove song from default shuffle", "x": 1930.0, "y": 21819.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "129:2225"}
+- {"id": "129:1882", "s": "SQUARE", "t": "Selecting Name of Ark", "x": 2056.0, "y": 21528.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "129:2225"}
+- {"id": "129:1409", "s": "SQUARE", "t": "Play Minigame", "x": 3708.0, "y": 21270.0, "w": 296.5, "h": 278.0, "fill": "light-violet", "in": "129:2225"}
+- {"id": "129:1410", "s": "SQUARE", "t": "Configure minigame", "x": 3832.0, "y": 21633.0, "w": 171.7, "h": 176.0, "fill": "light-violet", "in": "129:2225"}
+- {"id": "129:1411", "s": "SQUARE", "t": "Invite a friend to minigame", "x": 3768.0, "y": 22155.0, "w": 176.0, "h": 176.0, "fill": "light-violet", "in": "129:2225"}
+- {"id": "129:1970", "s": "ELLIPSE", "t": "Color Sets", "x": 1830.0, "y": 22096.0, "w": 176.0, "h": 176.0, "fill": "violet", "in": "129:2225"}
+- {"id": "129:1883", "s": "SQUARE", "t": "Select jet  FX tint for each Domain", "x": 1830.0, "y": 21561.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "129:2225"}
+- {"id": "129:1412", "s": "SQUARE", "t": "Select pilot and element for each squadmate", "x": 2006.0, "y": 22722.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "129:2225"}
+- {"id": "129:1413", "s": "SQUARE", "t": "Discontinue Pilot", "x": 2139.0, "y": 22999.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "129:2225"}
+- {"id": "129:1414", "s": "SQUARE", "t": "Send Friend request using friend Code", "x": 4536.0, "y": 21529.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "129:2225"}
+- {"id": "129:1929", "s": "SQUARE", "t": "Input friend code", "x": 4840.0, "y": 21529.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "129:2225"}
+- {"id": "129:850", "s": "SQUARE", "t": "Hangar\nlearning resource", "x": 904.0, "y": 21007.0, "w": 352.0, "h": 176.0, "fill": "light-blue", "in": "129:2225"}
+- {"id": "129:851", "s": "SQUARE", "t": "Port", "x": 4688.0, "y": 21009.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "129:2225"}
+- {"id": "129:852", "s": "SQUARE", "t": "Arcade", "x": 3784.0, "y": 21009.0, "w": 176.0, "h": 176.0, "fill": "light-violet", "in": "129:2225"}
+- {"id": "129:853", "s": "SQUARE", "t": "Ark", "x": 1912.0, "y": 21009.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "129:2225"}
+- {"id": "129:854", "s": "SQUARE", "t": "Home", "x": 2872.0, "y": 21009.0, "w": 176.0, "h": 176.0, "fill": "light-yellow", "in": "129:2225"}
+- {"id": "129:1698", "s": "SQUARE", "t": "XP Track", "x": -164.0, "y": 21007.0, "w": 176.0, "h": 176.0, "fill": "light-yellow", "in": "129:2225"}
+- {"id": "128:1292", "s": "HEXAGON", "t": "ship and element specific achievement in the hangar", "x": 924.0, "y": 22132.0, "w": 256.0, "h": 176.0, "fill": "light-blue", "in": "129:2225"}
+- {"id": "129:2261", "s": "TEXT", "t": "squads are only used in missions both singleplayer or multiplayer minigames no squad, pre-selected pilots and vessels to choose from if you are in the same squad, you are in the same lobby", "x": -468.0, "y": 23077.7, "w": 1120.0, "h": 864.0, "in": "129:2225"}
+- {"id": "264:2197", "s": "OCTAGON", "t": "Modal", "x": 3435.0, "y": 24770.0, "w": 176.0, "h": 189.3, "fill": "light-gray", "in": "264:2223"}
+- {"id": "264:2215", "s": "TRAPEZOID", "t": "Main Nav", "x": 3681.0, "y": 24783.0, "w": 176.0, "h": 176.0, "fill": "light-gray", "in": "264:2223"}
+- {"id": "264:1398", "s": "SQUARE", "t": "Purchase bunk space with omnicrystals", "x": 1830.0, "y": 26432.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "264:1397"}
+- {"id": "264:1400", "s": "SQUARE", "t": "Spend omni crystals  recruit from 3 pilots", "x": 1830.0, "y": 26227.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "264:1397"}
+- {"id": "264:1402", "s": "SQUARE", "t": "Purchase  Episode tokens with real moolah in XP track", "x": 3113.0, "y": 25854.0, "w": 176.0, "h": 212.0, "fill": "light-red", "in": "264:1397"}
+- {"id": "264:1404", "s": "SQUARE", "t": "Daily Challenge", "x": 2762.0, "y": 27362.0, "w": 176.0, "h": 176.0, "fill": "light-violet", "in": "264:1397"}
+- {"id": "264:1406", "s": "SQUARE", "t": "Purchase Vessels with omnicrystals in the Ark", "x": 964.0, "y": 26633.0, "w": 176.0, "h": 212.0, "fill": "light-blue", "in": "264:1397"}
+- {"id": "264:1408", "s": "SQUARE", "t": "Prism Conversion", "x": 2044.0, "y": 25584.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "264:1397"}
+- {"id": "264:1410", "s": "SQUARE", "t": "Elemental Conversion", "x": 1830.0, "y": 25584.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "264:1397"}
+- {"id": "264:1412", "s": "TEXT", "t": "Information Architecture for V Slice 2.0c", "x": 2436.0, "y": 25104.7, "w": 1192.0, "h": 96.0, "in": "264:1397"}
+- {"id": "264:1414", "s": "OCTAGON", "t": "View Music tracks", "x": 1830.0, "y": 25906.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "264:1397"}
+- {"id": "264:1416", "s": "SQUARE", "t": "Upgrade vessels", "x": 964.0, "y": 26405.0, "w": 176.0, "h": 176.0, "fill": "light-blue", "in": "264:1397"}
+- {"id": "264:1725", "s": "OCTAGON", "t": "ship and element achievements", "x": 2737.0, "y": 25570.0, "w": 221.0, "h": 176.0, "fill": "light-yellow", "in": "264:1397"}
+- {"id": "264:1418", "s": "SQUARE", "t": "Missions", "x": 3214.0, "y": 26464.0, "w": 221.0, "h": 224.0, "fill": "light-orange", "in": "264:1397"}
+- {"id": "264:1420", "s": "SQUARE", "t": "Arcade", "x": 2762.0, "y": 26432.0, "w": 221.0, "h": 224.0, "fill": "light-violet", "in": "264:1397"}
+- {"id": "264:1422", "s": "SQUARE", "t": "Play Protect Mission", "x": 3172.7, "y": 26739.0, "w": 304.0, "h": 299.0, "fill": "light-orange", "in": "264:1397"}
+- {"id": "264:1424", "s": "SQUARE", "t": "Configure mission difficulty", "x": 3410.7, "y": 27169.0, "w": 176.0, "h": 189.3, "fill": "light-orange", "in": "264:1397"}
+- {"id": "264:1426", "s": "SQUARE", "t": "Invite friend to and from squad", "x": 3189.7, "y": 27169.0, "w": 176.0, "h": 189.3, "fill": "light-orange", "in": "264:1397"}
+- {"id": "264:1428", "s": "SQUARE", "t": "Invite friend to squad from friend’s list", "x": 5410.8, "y": 27333.4, "w": 176.0, "h": 189.3, "fill": "lighter-gray", "in": "264:1397"}
+- {"id": "264:1430", "s": "SQUARE", "t": "squad selection", "x": 5171.0, "y": 27334.0, "w": 176.0, "h": 189.3, "fill": "light-gray", "in": "264:1397"}
+- {"id": "264:1432", "s": "OCTAGON", "t": "Play in lobby", "x": 2937.0, "y": 26182.0, "w": 176.0, "h": 189.3, "fill": "light-yellow", "in": "264:1397"}
+- {"id": "264:1434", "s": "SQUARE", "t": "CTA", "x": 2872.0, "y": 24770.0, "w": 176.0, "h": 189.3, "fill": "lime", "in": "264:1397"}
+- {"id": "264:1435", "s": "SQUARE", "t": "Inspect own profile", "x": 3857.0, "y": 25776.0, "w": 176.0, "h": 189.3, "fill": "light-red", "in": "264:1397"}
+- {"id": "264:1437", "s": "OCTAGON", "t": "Inspect XP track", "x": 3165.0, "y": 25587.0, "w": 176.0, "h": 189.3, "fill": "light-red", "in": "264:1397"}
+- {"id": "264:1439", "s": "OCTAGON", "t": "Change settings", "x": 2761.0, "y": 25829.0, "w": 176.0, "h": 189.3, "fill": "light-yellow", "in": "264:1397"}
+- {"id": "264:1441", "s": "SQUARE", "t": "Training games", "x": 904.0, "y": 25551.0, "w": 296.5, "h": 278.0, "fill": "light-blue", "in": "264:1397"}
+- {"id": "264:1443", "s": "SQUARE", "t": "view vessels, overview, abilities, pilots, achievements", "x": 904.0, "y": 25882.0, "w": 296.5, "h": 470.0, "fill": "light-blue", "in": "264:1397"}
+- {"id": "264:1445", "s": "SQUARE", "t": "Episode track", "x": 3341.0, "y": 25789.0, "w": 176.0, "h": 176.0, "fill": "light-red", "in": "264:1397"}
+- {"id": "264:1447", "s": "SQUARE", "t": "Refresh available pilots", "x": 2097.0, "y": 26227.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "264:1397"}
+- {"id": "264:1449", "s": "SQUARE", "t": "Remove song from default shuffle (Client side)", "x": 2097.0, "y": 25882.0, "w": 176.0, "h": 212.0, "fill": "light-green", "in": "264:1397"}
+- {"id": "264:1451", "s": "SQUARE", "t": "Selecting Name of Ark", "x": 3857.0, "y": 25543.0, "w": 176.0, "h": 176.0, "fill": "light-red", "in": "264:1397"}
+- {"id": "264:1453", "s": "SQUARE", "t": "Play Minigame", "x": 2700.0, "y": 26739.0, "w": 296.5, "h": 278.0, "fill": "light-violet", "in": "264:1397"}
+- {"id": "264:1455", "s": "SQUARE", "t": "Configure minigame", "x": 2762.0, "y": 27125.0, "w": 171.7, "h": 176.0, "fill": "light-violet", "in": "264:1397"}
+- {"id": "264:1457", "s": "SQUARE", "t": "Invite a friend to minigame", "x": 2762.0, "y": 27599.0, "w": 176.0, "h": 176.0, "fill": "light-violet", "in": "264:1397"}
+- {"id": "264:1461", "s": "SQUARE", "t": "Select jet  FX tint for each Domain", "x": 1901.9, "y": 27029.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "264:1397"}
+- {"id": "264:2229", "s": "SQUARE", "t": "Change color set (Client side)", "x": 2172.0, "y": 27029.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "264:1397"}
+- {"id": "264:2134", "s": "SQUARE", "t": "Customize cosmetics other details for each saved squad configuration", "x": 1609.0, "y": 27029.0, "w": 221.0, "h": 212.0, "fill": "light-green", "in": "264:1397"}
+- {"id": "264:1463", "s": "OCTAGON", "t": "Personalize", "x": 1888.6, "y": 26770.0, "w": 182.7, "h": 176.0, "fill": "light-green", "in": "264:1397"}
+- {"id": "264:1465", "s": "SQUARE", "t": "Discontinue Pilot", "x": 2074.0, "y": 26432.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "264:1397"}
+- {"id": "264:1467", "s": "SQUARE", "t": "Send Friend request using friend Code", "x": 4688.0, "y": 25806.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "264:1397"}
+- {"id": "264:1833", "s": "SQUARE", "t": "view/manage friends list", "x": 4688.0, "y": 25551.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "264:1397"}
+- {"id": "264:1469", "s": "SQUARE", "t": "Input friend code", "x": 4688.0, "y": 26033.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "264:1397"}
+- {"id": "264:1471", "s": "TRAPEZOID", "t": "Hangar\nlearning resource", "x": 896.7, "y": 25319.0, "w": 366.5, "h": 152.0, "fill": "light-blue", "in": "264:1397"}
+- {"id": "264:1473", "s": "TRAPEZOID", "t": "Port", "x": 4688.0, "y": 25309.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "264:1397"}
+- {"id": "264:1475", "s": "TRAPEZOID", "t": "Ark", "x": 1912.0, "y": 25309.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "264:1397"}
+- {"id": "264:1477", "s": "TRAPEZOID", "t": "Home", "x": 2937.0, "y": 25309.0, "w": 176.0, "h": 176.0, "fill": "light-yellow", "in": "264:1397"}
+- {"id": "264:1486", "s": "TRAPEZOID", "t": "Profile", "x": 3857.0, "y": 25309.0, "w": 176.0, "h": 176.0, "fill": "light-red", "in": "264:1397"}
+- {"id": "264:1776", "s": "TEXT", "t": "removed (duplicates)", "x": 5175.0, "y": 27232.5, "w": 441.0, "h": 60.0, "in": "264:1397"}
+- {"id": "264:1792", "s": "TEXT", "t": "removed from port, you will be able to do this from the squad screen tied to the “play” screen squad selections", "x": 5244.0, "y": 27564.2, "w": 304.0, "h": 72.0, "in": "264:1397"}
+- {"id": "264:1818", "s": "TEXT", "t": "very bare bones for V slice, but would include faction stuff and messages in the future", "x": 4652.0, "y": 26260.2, "w": 236.0, "h": 72.0, "in": "264:1397"}
+- {"id": "467:8486", "s": "SQUARE", "t": "Send Friend request using friend Code", "x": 6187.0, "y": -1847.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "467:9328"}
+- {"id": "467:8487", "s": "MANUAL_INPUT", "t": "Friends", "x": 5851.0, "y": -2111.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "467:9328"}
+- {"id": "467:8488", "s": "TRAPEZOID", "t": "Port", "x": 6086.0, "y": -2375.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9328"}
+- {"id": "467:8489", "s": "ROUNDED_RECTANGLE", "t": "View all friends online and offline", "x": 6187.0, "y": -2109.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "467:9328"}
+- {"id": "467:8618", "s": "DOCUMENT_SINGLE", "t": "Unfriend", "x": 6472.0, "y": -1658.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "467:9328"}
+- {"id": "467:8711", "s": "DOCUMENT_SINGLE", "t": "Invite to squad", "x": 6472.0, "y": -1433.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "467:9328"}
+- {"id": "467:8742", "s": "DOCUMENT_SINGLE", "t": "Invite to party", "x": 6472.0, "y": -1194.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "467:9328"}
+- {"id": "467:9005", "s": "SQUARE", "t": "Input friend code", "x": 6187.0, "y": -1568.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "467:9328"}
+- {"id": "467:9144", "s": "OCTAGON", "t": "Pilot Search", "x": 5831.0, "y": -831.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9328"}
+- {"id": "467:9145", "s": "SQUARE", "t": "spend omni to Search by Vessel", "x": 6141.0, "y": -907.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9328"}
+- {"id": "467:9146", "s": "SQUARE", "t": "recruit pilot among a choice of 3", "x": 6449.0, "y": -831.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9328"}
+- {"id": "467:9148", "s": "SQUARE", "t": "spend omni to Search by Faction type", "x": 6141.0, "y": -712.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9328"}
+- {"id": "467:8315", "s": "OCTAGON", "t": "Inspect XP track", "x": 4978.0, "y": -1969.4, "w": 176.0, "h": 189.3, "fill": "light-red", "in": "467:9327"}
+- {"id": "467:8316", "s": "ROUNDED_RECTANGLE", "t": "Browse the content in the XP track and all episodes", "x": 4831.0, "y": -1608.4, "w": 176.0, "h": 260.0, "fill": "light-red", "in": "467:9327"}
+- {"id": "467:8317", "s": "SQUARE", "t": "Purchase episode", "x": 5041.0, "y": -1573.4, "w": 176.0, "h": 189.3, "fill": "light-red", "in": "467:9327"}
+- {"id": "467:8318", "s": "SQUARE", "t": "filter and sort episodes", "x": 5251.0, "y": -1574.0, "w": 176.0, "h": 189.3, "fill": "light-red", "in": "467:9327"}
+- {"id": "467:8319", "s": "OCTAGON", "t": "View episode token amount/Episode token store", "x": 4518.0, "y": -1573.4, "w": 268.0, "h": 189.3, "fill": "light-red", "in": "467:9327"}
+- {"id": "467:8321", "s": "SQUARE", "t": "Select Name of Ark", "x": 4564.0, "y": -1956.4, "w": 176.0, "h": 176.0, "fill": "light-red", "in": "467:9327"}
+- {"id": "467:8324", "s": "TRAPEZOID", "t": "Profile", "x": 4898.0, "y": -2340.0, "w": 176.0, "h": 176.0, "fill": "light-red", "in": "467:9327"}
+- {"id": "467:8328", "s": "SQUARE", "t": "3 buttons:\nPurchase 1 token for 5 USD. 12 tokens for 30, infinite for 90", "x": 4445.0, "y": -1198.4, "w": 219.3, "h": 222.0, "fill": "light-red", "in": "467:9327"}
+- {"id": "467:8330", "s": "ROUNDED_RECTANGLE", "t": "View progress toward infinite tokens . Every dollar after 30 reduces the price of infinite by 1 dollar. Every dollar after 90 reduces the price of the 12 token bundle by a dollar", "x": 4715.0, "y": -1266.4, "w": 344.0, "h": 355.0, "fill": "light-red", "in": "467:9327"}
+- {"id": "769:2897", "s": "SQUARE", "t": "Change profile bust", "x": 4771.0, "y": -1963.0, "w": 176.0, "h": 176.0, "fill": "light-red", "in": "467:9327"}
+- {"id": "466:7395", "s": "OCTAGON", "t": "Missions", "x": 2227.0, "y": -1711.0, "w": 221.0, "h": 224.0, "fill": "light-yellow", "in": "467:9326"}
+- {"id": "466:7396", "s": "OCTAGON", "t": "Arcade", "x": 1416.0, "y": -1711.0, "w": 221.0, "h": 224.0, "fill": "light-yellow", "in": "467:9326"}
+- {"id": "466:7408", "s": "STAR", "t": "Play in lava lamp by double tapping the crystal in the lava lamp", "x": 1429.0, "y": -2041.0, "w": 387.0, "h": 278.0, "fill": "light-yellow", "in": "467:9326"}
+- {"id": "466:7412", "s": "OCTAGON", "t": "Change settings", "x": 1866.0, "y": -2320.0, "w": 176.0, "h": 189.3, "fill": "light-yellow", "in": "467:9326"}
+- {"id": "466:7417", "s": "TRAPEZOID", "t": "Home", "x": 1534.0, "y": -2577.0, "w": 176.0, "h": 176.0, "fill": "light-yellow", "in": "467:9326"}
+- {"id": "466:7423", "s": "SHIELD", "t": "Music, FX, Haptics", "x": 2227.0, "y": -2496.0, "w": 176.0, "h": 189.3, "fill": "light-yellow", "in": "467:9326"}
+- {"id": "466:7424", "s": "SQUARE", "t": "toggle Invert y, invert throttle, and joystick visuals", "x": 2205.0, "y": -2222.0, "w": 221.0, "h": 278.0, "fill": "light-yellow", "in": "467:9326"}
+- {"id": "467:9875", "s": "OCTAGON", "t": "Accept/reject Friend, party, or Squad request", "x": 1110.0, "y": -2355.0, "w": 224.0, "h": 224.0, "fill": "lime", "in": "467:9326"}
+- {"id": "875:3296", "s": "OCTAGON", "t": "Toybox", "x": 1005.0, "y": -1711.0, "w": 232.3, "h": 224.0, "fill": "light-yellow", "in": "467:9326"}
+- {"id": "875:3297", "s": "OCTAGON", "t": "Arena", "x": 1816.0, "y": -1711.0, "w": 232.3, "h": 224.0, "fill": "light-yellow", "in": "467:9326"}
+- {"id": "461:5101", "s": "SQUARE", "t": "Purchase bunk space with omnicrystals", "x": -1601.0, "y": -1454.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "467:9325"}
+- {"id": "461:5102", "s": "SQUARE", "t": "Select crew member", "x": -1601.0, "y": -1099.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "467:9325"}
+- {"id": "461:5103", "s": "ROUNDED_RECTANGLE", "t": "View ability/call sign, name, compatible vessels, specific faction, faction type, and backstory (that grows with key events)", "x": -1343.0, "y": -1175.0, "w": 912.2, "h": 176.0, "fill": "light-green", "in": "467:9325"}
+- {"id": "461:5104", "s": "OCTAGON", "t": "Pilot Search", "x": -1333.5, "y": -1506.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9325"}
+- {"id": "461:5105", "s": "SQUARE", "t": "Convert prisms to Omnicrystals", "x": -1601.0, "y": -1910.0, "w": 219.3, "h": 176.0, "fill": "light-green", "in": "467:9325"}
+- {"id": "461:5106", "s": "SQUARE", "t": "Elemental Conversion", "x": -1601.0, "y": -2118.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "467:9325"}
+- {"id": "461:5107", "s": "DOCUMENT_SINGLE", "t": "Select 1 of 4 saved squads", "x": -1558.0, "y": -613.6, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "467:9325"}
+- {"id": "461:5109", "s": "SQUARE", "t": "Discontinue Pilot", "x": -1343.0, "y": -954.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "467:9325"}
+- {"id": "461:5111", "s": "TRAPEZOID", "t": "Ark", "x": -1375.0, "y": -2499.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "467:9325"}
+- {"id": "461:5112", "s": "MANUAL_INPUT", "t": "Converter", "x": -2063.0, "y": -2085.0, "w": 328.5, "h": 278.0, "fill": "light-green", "in": "467:9325"}
+- {"id": "461:5113", "s": "MANUAL_INPUT", "t": "Pilots", "x": -2063.0, "y": -1438.0, "w": 328.5, "h": 278.0, "fill": "light-green", "in": "467:9325"}
+- {"id": "461:5114", "s": "MANUAL_INPUT", "t": "Squads", "x": -2063.0, "y": -664.6, "w": 328.5, "h": 278.0, "fill": "light-green", "in": "467:9325"}
+- {"id": "461:5118", "s": "SQUARE", "t": "spend omni to Search by Vessel", "x": -1023.5, "y": -1582.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9325"}
+- {"id": "461:5119", "s": "SQUARE", "t": "recruit pilot among a choice of 3", "x": -715.5, "y": -1506.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9325"}
+- {"id": "461:5121", "s": "SQUARE", "t": "spend omni to Search by Faction type", "x": -1023.5, "y": -1387.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9325"}
+- {"id": "461:5131", "s": "OCTAGON", "t": "Select Vessel, element, and pilot for each squad mate", "x": -1205.0, "y": -654.0, "w": 207.0, "h": 256.0, "fill": "light-green", "in": "467:9325"}
+- {"id": "461:4077", "s": "STAR", "t": "Play Training game", "x": -2767.0, "y": -483.6, "w": 176.0, "h": 189.3, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4078", "s": "MANUAL_INPUT", "t": "Training", "x": -4295.0, "y": -528.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4079", "s": "MANUAL_INPUT", "t": "Pilots", "x": -4330.0, "y": 114.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4081", "s": "SQUARE", "t": "Select pilot from those that can use this class of vessel", "x": -3828.0, "y": 114.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4083", "s": "MANUAL_INPUT", "t": "Specs", "x": -4295.0, "y": -2190.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4084", "s": "MANUAL_INPUT", "t": "Vessel class Select", "x": -4756.0, "y": -1448.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4086", "s": "TRAPEZOID", "t": "Hangar\nlearning resource", "x": -3932.0, "y": -2499.0, "w": 366.5, "h": 152.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4089", "s": "SQUARE", "t": "Select intensity level (1-4)", "x": -3828.0, "y": -465.0, "w": 912.2, "h": 152.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4090", "s": "ROUNDED_RECTANGLE", "t": "View training video and description", "x": -3316.0, "y": -717.0, "w": 912.2, "h": 152.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4097", "s": "SQUARE", "t": "Select between Brief, vibe, and all 4 abilities", "x": -3859.5, "y": -2190.0, "w": 407.5, "h": 278.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4099", "s": "ROUNDED_RECTANGLE", "t": "Display text and a graphic depending on selection", "x": -3308.0, "y": -2190.0, "w": 480.0, "h": 278.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4101", "s": "OCTAGON", "t": "Upgrade vessels with confirmation modal", "x": -3212.0, "y": -1518.0, "w": 187.0, "h": 190.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4102", "s": "SQUARE", "t": "Element selection (X4)", "x": -3564.0, "y": -1511.0, "w": 176.0, "h": 176.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4103", "s": "MANUAL_INPUT", "t": "Elements", "x": -4295.0, "y": -1448.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4107", "s": "ROUNDED_RECTANGLE", "t": "View a description of what it does relative to upgrade level 0.", "x": -3884.0, "y": -1213.0, "w": 568.0, "h": 176.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4108", "s": "ROUNDED_RECTANGLE", "t": "A description of what will happen when upgraded and the upgrade requirements.", "x": -3276.0, "y": -1205.0, "w": 568.0, "h": 176.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4111", "s": "SQUARE", "t": "Upgrade", "x": -2892.0, "y": -1643.0, "w": 187.0, "h": 190.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4112", "s": "SQUARE", "t": "Cancel", "x": -2895.0, "y": -1439.0, "w": 187.0, "h": 190.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4115", "s": "SQUARE", "t": "Purchase Vessels with omnicrystals", "x": -4680.0, "y": -929.0, "w": 176.0, "h": 212.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4120", "s": "ROUNDED_RECTANGLE", "t": "Show the pilots image, name, and qualitative change", "x": -3364.0, "y": 114.0, "w": 453.0, "h": 278.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "461:4125", "s": "DOCUMENT_SINGLE", "t": "keyword descriptive test as necessary", "x": -2775.0, "y": 114.0, "w": 491.0, "h": 278.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "877:3354", "s": "MANUAL_INPUT", "t": "Etherions", "x": -4745.0, "y": -1913.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "877:3355", "s": "MANUAL_INPUT", "t": "Ecology", "x": -4756.0, "y": -615.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "467:9324"}
+- {"id": "466:7397", "s": "STAR", "t": "Ready/Play Configured Mission", "x": 2042.0, "y": -1329.0, "w": 361.0, "h": 357.0, "fill": "light-orange", "in": "467:9189"}
+- {"id": "466:7399", "s": "MANUAL_INPUT", "t": "Squad", "x": 2927.0, "y": -1209.0, "w": 176.0, "h": 189.3, "fill": "light-orange", "in": "467:9189"}
+- {"id": "466:7401", "s": "DOCUMENT_SINGLE", "t": "Select 1 of 4 saved squads", "x": 3049.0, "y": -942.0, "w": 176.0, "h": 189.3, "fill": "light-orange", "in": "467:9189"}
+- {"id": "466:7403", "s": "SQUARE", "t": "Invite friend to squad", "x": 2790.0, "y": -942.0, "w": 176.0, "h": 189.3, "fill": "light-orange", "in": "467:9189"}
+- {"id": "466:7406", "s": "SQUARE", "t": "change difficulty 1-4", "x": 3500.0, "y": -907.0, "w": 344.0, "h": 189.3, "fill": "light-orange", "in": "467:9189"}
+- {"id": "466:7407", "s": "OCTAGON", "t": "rewards", "x": 2134.0, "y": -771.0, "w": 176.0, "h": 189.3, "fill": "light-orange", "in": "467:9189"}
+- {"id": "466:7410", "s": "STAR", "t": "lava lamp", "x": 2486.0, "y": -1227.0, "w": 168.0, "h": 156.0, "fill": "light-yellow", "in": "467:9189"}
+- {"id": "466:7411", "s": "OCTAGON", "t": "Inspect XP track", "x": 2134.0, "y": -418.0, "w": 176.0, "h": 189.3, "fill": "light-red", "in": "467:9189"}
+- {"id": "466:7420", "s": "OCTAGON", "t": "Select Vessel, element, pilot, each squad mate", "x": 3008.0, "y": -645.0, "w": 258.5, "h": 295.5, "fill": "light-green", "in": "467:9189"}
+- {"id": "466:7452", "s": "ROUNDED_RECTANGLE", "t": "View estimated time, reward range, and mission summary", "x": 3492.0, "y": -1209.0, "w": 361.0, "h": 189.3, "fill": "light-orange", "in": "467:9189"}
+- {"id": "466:7393", "s": "OCTAGON", "t": "Daily Challenge", "x": 906.0, "y": -1222.0, "w": 176.0, "h": 190.0, "fill": "light-violet", "in": "467:9177"}
+- {"id": "466:7409", "s": "STAR", "t": "lava lamp", "x": 1276.0, "y": -301.0, "w": 168.0, "h": 156.0, "fill": "light-yellow", "in": "467:9177"}
+- {"id": "466:7415", "s": "OCTAGON", "t": "Select   minigame", "x": 548.0, "y": -1215.0, "w": 171.7, "h": 176.0, "fill": "light-violet", "in": "467:9177"}
+- {"id": "466:7416", "s": "SQUARE", "t": "Invite a friend to minigame", "x": 1268.0, "y": -1215.0, "w": 176.0, "h": 176.0, "fill": "light-violet", "in": "467:9177"}
+- {"id": "466:7421", "s": "SQUARE", "t": "Select player count, team count, intensity", "x": 931.3, "y": -907.0, "w": 171.7, "h": 212.0, "fill": "light-violet", "in": "467:9177"}
+- {"id": "466:7431", "s": "ROUNDED_RECTANGLE", "t": "View minigames", "x": 249.0, "y": -1215.0, "w": 176.0, "h": 176.0, "fill": "light-violet", "in": "467:9177"}
+- {"id": "466:7435", "s": "SQUARE", "t": "Favorite a game", "x": 249.0, "y": -871.0, "w": 176.0, "h": 176.0, "fill": "light-violet", "in": "467:9177"}
+- {"id": "466:7437", "s": "SQUARE", "t": "All players select ship, pilot, team", "x": 931.3, "y": -591.0, "w": 171.7, "h": 176.0, "fill": "light-violet", "in": "467:9177"}
+- {"id": "466:7438", "s": "STAR", "t": "Ready/play", "x": 931.0, "y": -311.0, "w": 171.7, "h": 176.0, "fill": "light-violet", "in": "467:9177"}
+- {"id": "466:7442", "s": "ROUNDED_RECTANGLE", "t": "view minigame name, video, and description", "x": 530.0, "y": -861.0, "w": 208.0, "h": 156.0, "fill": "light-violet", "in": "467:9177"}
+- {"id": "361:1780", "s": "SQUARE", "t": "CTA", "x": 2866.0, "y": -3245.0, "w": 176.0, "h": 189.3, "fill": "lime", "in": "361:1757"}
+- {"id": "466:7356", "s": "OCTAGON", "t": "Full screen Modal", "x": 3319.3, "y": -3265.0, "w": 176.0, "h": 189.3, "fill": "light-gray", "in": "466:7355"}
+- {"id": "466:7357", "s": "TRAPEZOID", "t": "Main Nav", "x": 3565.3, "y": -3252.0, "w": 176.0, "h": 176.0, "fill": "light-gray", "in": "466:7355"}
+- {"id": "466:7358", "s": "MANUAL_INPUT", "t": "sub Nav (tab)", "x": 4303.3, "y": -3292.0, "w": 213.0, "h": 306.5, "fill": "light-gray", "in": "466:7355"}
+- {"id": "466:7359", "s": "SQUARE", "t": "Buttons", "x": 4586.3, "y": -3303.0, "w": 213.0, "h": 306.5, "fill": "light-gray", "in": "466:7355"}
+- {"id": "466:7360", "s": "ROUNDED_RECTANGLE", "t": "info", "x": 5224.3, "y": -3303.0, "w": 213.0, "h": 306.5, "fill": "light-gray", "in": "466:7355"}
+- {"id": "466:7361", "s": "STAR", "t": "Gameplay", "x": 3792.8, "y": -3266.0, "w": 213.0, "h": 204.0, "fill": "light-gray", "in": "466:7355"}
+- {"id": "466:7362", "s": "DOCUMENT_SINGLE", "t": "menu item", "x": 4057.3, "y": -3252.0, "w": 213.0, "h": 204.0, "fill": "light-gray", "in": "466:7355"}
+- {"id": "466:7363", "s": "SHIELD", "t": "Slider", "x": 4869.3, "y": -3272.0, "w": 285.0, "h": 195.5, "fill": "light-gray", "in": "466:7355"}
+- {"id": "494:2676", "s": "OCTAGON", "t": "Inspect Main story", "x": 6212.0, "y": -6205.4, "w": 176.0, "h": 189.3, "fill": "light-red", "in": "494:2675"}
+- {"id": "494:2681", "s": "SQUARE", "t": "Select Name of Ark", "x": 5696.0, "y": -6192.0, "w": 176.0, "h": 176.0, "fill": "light-red", "in": "494:2675"}
+- {"id": "769:2891", "s": "SQUARE", "t": "Change profile bust", "x": 5954.0, "y": -6192.0, "w": 176.0, "h": 176.0, "fill": "light-red", "in": "494:2675"}
+- {"id": "494:2682", "s": "TRAPEZOID", "t": "Profile", "x": 6132.0, "y": -6576.0, "w": 176.0, "h": 176.0, "fill": "light-red", "in": "494:2675"}
+- {"id": "494:2693", "s": "OCTAGON", "t": "Arcade", "x": 4616.0, "y": -5918.0, "w": 221.0, "h": 224.0, "fill": "light-yellow", "in": "494:2691"}
+- {"id": "494:2694", "s": "STAR", "t": "Play in lava lamp by double tapping the crystal in the lava lamp", "x": 4327.0, "y": -6196.0, "w": 387.0, "h": 278.0, "fill": "light-yellow", "in": "494:2691"}
+- {"id": "494:2695", "s": "OCTAGON", "t": "Change settings", "x": 4764.0, "y": -6475.0, "w": 176.0, "h": 189.3, "fill": "light-yellow", "in": "494:2691"}
+- {"id": "494:2696", "s": "TRAPEZOID", "t": "Home", "x": 4432.0, "y": -6732.0, "w": 176.0, "h": 176.0, "fill": "light-yellow", "in": "494:2691"}
+- {"id": "494:2697", "s": "SHIELD", "t": "Music, FX, Haptics", "x": 5125.0, "y": -6651.0, "w": 176.0, "h": 189.3, "fill": "light-yellow", "in": "494:2691"}
+- {"id": "494:2698", "s": "SQUARE", "t": "toggle Invert y, invert throttle, and joystick visuals", "x": 5103.0, "y": -6377.0, "w": 221.0, "h": 278.0, "fill": "light-yellow", "in": "494:2691"}
+- {"id": "875:3283", "s": "OCTAGON", "t": "Toybox", "x": 4016.0, "y": -5918.0, "w": 221.0, "h": 224.0, "fill": "light-yellow", "in": "494:2691"}
+- {"id": "494:2733", "s": "STAR", "t": "Play Training game", "x": 1171.0, "y": -4557.6, "w": 176.0, "h": 189.3, "fill": "light-blue", "in": "494:2732"}
+- {"id": "494:2734", "s": "MANUAL_INPUT", "t": "Training", "x": -357.0, "y": -4602.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "494:2732"}
+- {"id": "494:2737", "s": "MANUAL_INPUT", "t": "Specs", "x": -357.0, "y": -6264.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "494:2732"}
+- {"id": "494:2738", "s": "MANUAL_INPUT", "t": "Vessel class Select", "x": -818.0, "y": -5522.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "494:2732"}
+- {"id": "494:2740", "s": "TRAPEZOID", "t": "Hangar\nlearning resource", "x": 6.0, "y": -6573.0, "w": 366.5, "h": 152.0, "fill": "light-blue", "in": "494:2732"}
+- {"id": "494:2741", "s": "SQUARE", "t": "Select intensity level (1-4)", "x": 110.0, "y": -4539.0, "w": 912.2, "h": 152.0, "fill": "light-blue", "in": "494:2732"}
+- {"id": "494:2742", "s": "ROUNDED_RECTANGLE", "t": "View training video and description", "x": 622.0, "y": -4791.0, "w": 912.2, "h": 152.0, "fill": "light-blue", "in": "494:2732"}
+- {"id": "494:2746", "s": "SQUARE", "t": "Select between Brief, vibe, and all 4 abilities", "x": 78.5, "y": -6264.0, "w": 407.5, "h": 278.0, "fill": "light-blue", "in": "494:2732"}
+- {"id": "494:2748", "s": "ROUNDED_RECTANGLE", "t": "Display text and a graphic depending on selection", "x": 630.0, "y": -6264.0, "w": 480.0, "h": 278.0, "fill": "light-blue", "in": "494:2732"}
+- {"id": "494:2750", "s": "OCTAGON", "t": "Upgrade vessels with confirmation modal", "x": 726.0, "y": -5592.0, "w": 187.0, "h": 190.0, "fill": "light-blue", "in": "494:2732"}
+- {"id": "494:2751", "s": "SQUARE", "t": "Element selection (X4)", "x": 374.0, "y": -5585.0, "w": 176.0, "h": 176.0, "fill": "light-blue", "in": "494:2732"}
+- {"id": "494:2752", "s": "MANUAL_INPUT", "t": "Elements", "x": -357.0, "y": -5522.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "494:2732"}
+- {"id": "494:2756", "s": "ROUNDED_RECTANGLE", "t": "View a description of what it does relative to upgrade level 0.", "x": 54.0, "y": -5287.0, "w": 568.0, "h": 176.0, "fill": "light-blue", "in": "494:2732"}
+- {"id": "494:2757", "s": "ROUNDED_RECTANGLE", "t": "A description of what will happen when upgraded and the upgrade requirements.", "x": 662.0, "y": -5279.0, "w": 568.0, "h": 176.0, "fill": "light-blue", "in": "494:2732"}
+- {"id": "494:2760", "s": "SQUARE", "t": "Upgrade", "x": 1046.0, "y": -5717.0, "w": 187.0, "h": 190.0, "fill": "light-blue", "in": "494:2732"}
+- {"id": "494:2761", "s": "SQUARE", "t": "Cancel", "x": 1043.0, "y": -5513.0, "w": 187.0, "h": 190.0, "fill": "light-blue", "in": "494:2732"}
+- {"id": "494:2764", "s": "SQUARE", "t": "Purchase Vessels with omnicrystals", "x": -742.0, "y": -5003.0, "w": 176.0, "h": 212.0, "fill": "light-blue", "in": "494:2732"}
+- {"id": "877:3360", "s": "MANUAL_INPUT", "t": "Etherions", "x": -824.0, "y": -5963.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "494:2732"}
+- {"id": "877:3361", "s": "MANUAL_INPUT", "t": "Ecology", "x": -835.0, "y": -4665.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "494:2732"}
+- {"id": "494:2791", "s": "OCTAGON", "t": "Daily Challenge", "x": 4233.0, "y": -5201.0, "w": 176.0, "h": 190.0, "fill": "light-violet", "in": "494:2790"}
+- {"id": "494:2793", "s": "OCTAGON", "t": "Select   minigame", "x": 3875.0, "y": -5194.0, "w": 171.7, "h": 176.0, "fill": "light-violet", "in": "494:2790"}
+- {"id": "494:2795", "s": "SQUARE", "t": "Select player count, team count, intensity", "x": 4258.3, "y": -4886.0, "w": 171.7, "h": 212.0, "fill": "light-violet", "in": "494:2790"}
+- {"id": "494:2797", "s": "ROUNDED_RECTANGLE", "t": "View minigames", "x": 3576.0, "y": -5194.0, "w": 176.0, "h": 176.0, "fill": "light-violet", "in": "494:2790"}
+- {"id": "494:2799", "s": "SQUARE", "t": "Favorite a game", "x": 3576.0, "y": -4850.0, "w": 176.0, "h": 176.0, "fill": "light-violet", "in": "494:2790"}
+- {"id": "494:2801", "s": "SQUARE", "t": "All players select ship, pilot, team", "x": 4258.3, "y": -4570.0, "w": 171.7, "h": 176.0, "fill": "light-violet", "in": "494:2790"}
+- {"id": "494:2802", "s": "STAR", "t": "play", "x": 4258.0, "y": -4290.0, "w": 171.7, "h": 176.0, "fill": "light-violet", "in": "494:2790"}
+- {"id": "494:2806", "s": "ROUNDED_RECTANGLE", "t": "view minigame name, video, and description", "x": 3857.0, "y": -4840.0, "w": 208.0, "h": 156.0, "fill": "light-violet", "in": "494:2790"}
+- {"id": "494:2811", "s": "SQUARE", "t": "CTA", "x": 3285.0, "y": -7299.0, "w": 176.0, "h": 189.3, "fill": "lime", "in": "494:2651"}
+- {"id": "494:2814", "s": "OCTAGON", "t": "Full screen Modal", "x": 4068.3, "y": -7319.0, "w": 176.0, "h": 189.3, "fill": "light-gray", "in": "494:2813"}
+- {"id": "494:2815", "s": "TRAPEZOID", "t": "Main Nav", "x": 4314.3, "y": -7306.0, "w": 176.0, "h": 176.0, "fill": "light-gray", "in": "494:2813"}
+- {"id": "494:2816", "s": "MANUAL_INPUT", "t": "sub Nav (tab)", "x": 5052.3, "y": -7346.0, "w": 213.0, "h": 306.5, "fill": "light-gray", "in": "494:2813"}
+- {"id": "494:2817", "s": "SQUARE", "t": "Buttons", "x": 5335.3, "y": -7357.0, "w": 213.0, "h": 306.5, "fill": "light-gray", "in": "494:2813"}
+- {"id": "494:2818", "s": "ROUNDED_RECTANGLE", "t": "info", "x": 5973.3, "y": -7357.0, "w": 213.0, "h": 306.5, "fill": "light-gray", "in": "494:2813"}
+- {"id": "494:2819", "s": "STAR", "t": "Gameplay", "x": 4541.8, "y": -7320.0, "w": 213.0, "h": 204.0, "fill": "light-gray", "in": "494:2813"}
+- {"id": "494:2820", "s": "DOCUMENT_SINGLE", "t": "menu item", "x": 4806.3, "y": -7306.0, "w": 213.0, "h": 204.0, "fill": "light-gray", "in": "494:2813"}
+- {"id": "494:2821", "s": "SHIELD", "t": "Slider", "x": 5618.3, "y": -7326.0, "w": 285.0, "h": 195.5, "fill": "light-gray", "in": "494:2813"}
+- {"id": "230:1330", "s": "SQUARE", "t": "Hanger", "x": 7484.0, "y": -3204.0, "w": 176.0, "h": 176.0, "fill": "light-blue", "in": "494:3261"}
+- {"id": "230:1331", "s": "SQUARE", "t": "Port", "x": 7484.0, "y": -2164.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "494:3261"}
+- {"id": "230:1332", "s": "SQUARE", "t": "Arcade", "x": 7181.0, "y": -2770.3, "w": 171.7, "h": 153.0, "fill": "light-violet", "in": "494:3261"}
+- {"id": "230:1333", "s": "SQUARE", "t": "Ark", "x": 7484.0, "y": -2946.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "494:3261"}
+- {"id": "230:1334", "s": "SQUARE", "t": "Home", "x": 7484.0, "y": -2684.0, "w": 176.0, "h": 176.0, "fill": "light-yellow", "in": "494:3261"}
+- {"id": "230:1383", "s": "SQUARE", "t": "Profile", "x": 7484.0, "y": -2422.3, "w": 176.0, "h": 176.0, "fill": "light-red", "in": "494:3261"}
+- {"id": "230:1355", "s": "SQUARE", "t": "Mission", "x": 7181.0, "y": -2575.3, "w": 176.0, "h": 153.0, "fill": "light-orange", "in": "494:3261"}
+- {"id": "230:1347", "s": "SQUARE", "t": "Gameplay", "x": 7434.0, "y": -3464.0, "w": 256.0, "h": 228.0, "fill": "light-teal", "in": "494:3261"}
+- {"id": "875:3331", "s": "MANUAL_INPUT", "t": "Ecology", "x": -12272.0, "y": 5696.0, "w": 328.5, "h": 278.0, "fill": "teal", "in": "952:3446"}
+- {"id": "952:3507", "s": "MANUAL_INPUT", "t": "Domains", "x": -12272.0, "y": 6416.0, "w": 328.5, "h": 278.0, "fill": "teal", "in": "952:3446"}
+- {"id": "875:3325", "s": "MANUAL_INPUT", "t": "Etherions", "x": -12272.0, "y": 5024.0, "w": 328.5, "h": 278.0, "fill": "teal", "in": "952:3446"}
+- {"id": "952:3520", "s": "MANUAL_INPUT", "t": "Flora", "x": -11776.0, "y": 5616.0, "w": 328.5, "h": 278.0, "fill": "teal", "in": "952:3446"}
+- {"id": "952:3527", "s": "MANUAL_INPUT", "t": "Fauna", "x": -11776.0, "y": 5920.0, "w": 328.5, "h": 278.0, "fill": "teal", "in": "952:3446"}
+- {"id": "952:3567", "s": "MANUAL_INPUT", "t": "Ruby", "x": -11799.0, "y": 6320.0, "w": 328.5, "h": 278.0, "fill": "teal", "in": "952:3446"}
+- {"id": "952:3581", "s": "MANUAL_INPUT", "t": "Jade", "x": -11799.0, "y": 6672.0, "w": 328.5, "h": 278.0, "fill": "teal", "in": "952:3446"}
+- {"id": "952:3608", "s": "MANUAL_INPUT", "t": "Gold", "x": -11799.0, "y": 7072.0, "w": 328.5, "h": 278.0, "fill": "teal", "in": "952:3446"}
+- {"id": "952:3621", "s": "MANUAL_INPUT", "t": "Factions", "x": -11264.0, "y": 6672.0, "w": 328.5, "h": 278.0, "fill": "teal", "in": "952:3446"}
+- {"id": "952:3672", "s": "MANUAL_INPUT", "t": "Elements and Omnicrystals", "x": -11776.0, "y": 4838.0, "w": 328.5, "h": 278.0, "fill": "teal", "in": "952:3446"}
+- {"id": "952:3707", "s": "MANUAL_INPUT", "t": "Switches", "x": -11776.0, "y": 5190.0, "w": 328.5, "h": 278.0, "fill": "teal", "in": "952:3446"}
+- {"id": "467:8295", "s": "MANUAL_INPUT", "t": "Faction", "x": 5075.0, "y": 7138.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "467:9318"}
+- {"id": "389:1874", "s": "SQUARE", "t": "Input friend code", "x": 5390.0, "y": 5983.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:8939", "s": "SQUARE", "t": "Send Friend request using friend Code", "x": 5390.0, "y": 5733.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:8940", "s": "MANUAL_INPUT", "t": "Friends", "x": 5054.0, "y": 5469.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:8941", "s": "TRAPEZOID", "t": "Port", "x": 5054.0, "y": 5227.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:8942", "s": "ROUNDED_RECTANGLE", "t": "View all friends online and offline", "x": 5390.0, "y": 5471.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:9329", "s": "ROUNDED_RECTANGLE", "t": "View faction chat", "x": 5390.0, "y": 7138.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:8943", "s": "DOCUMENT_SINGLE", "t": "Inspect friend profile", "x": 5710.0, "y": 5471.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:8944", "s": "DOCUMENT_SINGLE", "t": "Unfriend", "x": 5710.0, "y": 5696.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:8945", "s": "DOCUMENT_SINGLE", "t": "Invite to squad", "x": 5710.0, "y": 5921.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:8946", "s": "DOCUMENT_SINGLE", "t": "Invite to party", "x": 5710.0, "y": 6160.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "467:9318"}
+- {"id": "534:3571", "s": "DOCUMENT_SINGLE", "t": "Ark link invitation", "x": 5710.0, "y": 6399.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:9100", "s": "OCTAGON", "t": "Pilot Search", "x": 5075.0, "y": 6724.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:9101", "s": "SQUARE", "t": "spend omni to Search by Vessel", "x": 5385.0, "y": 6648.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:9102", "s": "SQUARE", "t": "recruit pilot among a choice of 3", "x": 5693.0, "y": 6724.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:9104", "s": "SQUARE", "t": "spend omni to Search by Faction type", "x": 5385.0, "y": 6843.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:9367", "s": "SQUARE", "t": "Post text, squad or party invites to Faction chat", "x": 5390.0, "y": 7463.0, "w": 176.0, "h": 212.0, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:9473", "s": "SQUARE", "t": "Challenge faction with Minigame of the day", "x": 5612.0, "y": 7463.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:9490", "s": "SQUARE", "t": "Post artifacts to faction", "x": 5834.0, "y": 7463.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:9381", "s": "OCTAGON", "t": "View Daily challenge faction leaderboard", "x": 5374.0, "y": 7731.0, "w": 187.0, "h": 190.0, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:9673", "s": "OCTAGON", "t": "View faction clout", "x": 5612.0, "y": 7731.0, "w": 187.0, "h": 190.0, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:9699", "s": "SQUARE", "t": "Accept/reject/resign promotion (members can join a team, team leaders can form teams, generals passively receive special missions that affect multiple teams, and faction leaders get special missions that affect the entire faction)", "x": 5306.0, "y": 8014.0, "w": 702.5, "h": 245.0, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:9585", "s": "ROUNDED_RECTANGLE", "t": "bid on artifacts that appear in chat", "x": 5710.0, "y": 7138.0, "w": 176.0, "h": 189.3, "fill": "light-pink", "in": "467:9318"}
+- {"id": "467:9723", "s": "SQUARE", "t": "request to Join a team (max 6) or\nform team depending on rank", "x": 5869.0, "y": 7698.0, "w": 187.0, "h": 256.0, "fill": "light-pink", "in": "467:9318"}
+- {"id": "389:1840", "s": "SQUARE", "t": "View Music tracks", "x": -5223.0, "y": 4051.0, "w": 176.0, "h": 176.0, "fill": "light-red", "in": "467:9317"}
+- {"id": "389:1853", "s": "ROUNDED_RECTANGLE", "t": "View favorite ship, games played, current notoriety", "x": -4713.0, "y": 3701.0, "w": 219.3, "h": 189.3, "fill": "light-red", "in": "467:9317"}
+- {"id": "389:1861", "s": "DOCUMENT_SINGLE", "t": "Remove song from default shuffle (Client side)", "x": -5223.0, "y": 4302.0, "w": 176.0, "h": 295.5, "fill": "light-red", "in": "467:9317"}
+- {"id": "389:1862", "s": "SQUARE", "t": "Select Name of Ark", "x": -6211.0, "y": 3714.0, "w": 176.0, "h": 176.0, "fill": "light-red", "in": "467:9317"}
+- {"id": "389:1867", "s": "SQUARE", "t": "Change color set (Client side)", "x": -4983.0, "y": 4051.0, "w": 176.0, "h": 176.0, "fill": "light-red", "in": "467:9317"}
+- {"id": "389:1870", "s": "OCTAGON", "t": "Personalize (Stream facing, user exclusive)", "x": -5178.0, "y": 3701.0, "w": 304.0, "h": 176.0, "fill": "light-red", "in": "467:9317"}
+- {"id": "389:1879", "s": "TRAPEZOID", "t": "Profile", "x": -5491.0, "y": 3352.0, "w": 176.0, "h": 176.0, "fill": "light-red", "in": "467:9317"}
+- {"id": "769:2911", "s": "SQUARE", "t": "Change profile bust", "x": -5485.0, "y": 3714.0, "w": 176.0, "h": 176.0, "fill": "light-red", "in": "467:9317"}
+- {"id": "389:1897", "s": "SQUARE", "t": "", "x": -4930.0, "y": 4401.0, "w": 176.0, "h": 189.3, "in": "467:9317", "hidden": true}
+- {"id": "389:1842", "s": "ROUNDED_RECTANGLE", "t": "Daily Quests", "x": -3293.0, "y": 3857.0, "w": 221.0, "h": 176.0, "fill": "light-yellow", "in": "467:9316"}
+- {"id": "480:2642", "s": "ROUNDED_RECTANGLE", "t": "Profile", "x": -3293.0, "y": 3632.0, "w": 221.0, "h": 176.0, "fill": "light-yellow", "in": "467:9316"}
+- {"id": "389:1843", "s": "OCTAGON", "t": "Voyages", "x": -1797.0, "y": 4414.0, "w": 221.0, "h": 224.0, "fill": "light-yellow", "in": "467:9316"}
+- {"id": "389:1844", "s": "OCTAGON", "t": "Arcade", "x": -2518.0, "y": 4414.0, "w": 221.0, "h": 224.0, "fill": "light-yellow", "in": "467:9316"}
+- {"id": "875:3250", "s": "OCTAGON", "t": "Toy Box", "x": -2884.0, "y": 4414.0, "w": 232.3, "h": 224.0, "fill": "light-yellow", "in": "467:9316"}
+- {"id": "952:3335", "s": "OCTAGON", "t": "Friends", "x": -3344.0, "y": 4414.0, "w": 176.0, "h": 176.0, "fill": "light-yellow", "in": "467:9316"}
+- {"id": "875:3241", "s": "OCTAGON", "t": "Arena", "x": -2163.0, "y": 4414.0, "w": 232.3, "h": 224.0, "fill": "light-yellow", "in": "467:9316"}
+- {"id": "389:1851", "s": "STAR", "t": "Play in lava lamp by double tapping the crystal in the lava lamp", "x": -2550.0, "y": 3919.0, "w": 387.0, "h": 278.0, "fill": "light-yellow", "in": "467:9316"}
+- {"id": "389:1856", "s": "OCTAGON", "t": "Change settings", "x": -1490.0, "y": 3579.0, "w": 176.0, "h": 189.3, "fill": "light-yellow", "in": "467:9316"}
+- {"id": "389:1878", "s": "TRAPEZOID", "t": "Home", "x": -2416.0, "y": 3526.0, "w": 176.0, "h": 176.0, "fill": "light-yellow", "in": "467:9316"}
+- {"id": "952:3412", "s": "ROUNDED_RECTANGLE", "t": "Toast", "x": -1568.0, "y": 3888.0, "w": 320.0, "h": 309.0, "fill": "white", "in": "467:9316"}
+- {"id": "467:9813", "s": "HEXAGON", "t": "Accept/reject an emissary into your crew", "x": -3648.0, "y": 4736.0, "w": 204.0, "h": 205.0, "fill": "lime", "in": "389:1827"}
+- {"id": "467:8857", "s": "HEXAGON", "t": "Accept/reject Friend, Team, party, or Squad request", "x": -3936.0, "y": 4717.0, "w": 224.0, "h": 224.0, "fill": "lime", "in": "389:1827"}
+- {"id": "454:2481", "s": "STAR", "t": "Play Training game", "x": -8215.0, "y": 5936.4, "w": 176.0, "h": 189.3, "fill": "light-blue", "in": "467:9315"}
+- {"id": "389:1857", "s": "MANUAL_INPUT", "t": "Abilities", "x": -9743.0, "y": 5892.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "461:3314", "s": "MANUAL_INPUT", "t": "Pilots", "x": -9748.0, "y": 7503.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "952:3487", "s": "MANUAL_INPUT", "t": "Games", "x": -9708.0, "y": 6736.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "461:3527", "s": "MANUAL_INPUT", "t": "Artifacts", "x": -9799.5, "y": 7986.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "461:3444", "s": "SQUARE", "t": "Select pilot from those that can use this class of vessel", "x": -9284.5, "y": 7503.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "461:3528", "s": "SQUARE", "t": "Select artifacts compatible with this class of vessel", "x": -9284.5, "y": 7986.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "457:2804", "s": "MANUAL_INPUT", "t": "Overview", "x": -9743.0, "y": 4230.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "454:2617", "s": "MANUAL_INPUT", "t": "Vessel class Select", "x": -10204.0, "y": 4972.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "389:1875", "s": "TRAPEZOID", "t": "Hangar\nlearning resource", "x": -9380.0, "y": 3921.0, "w": 366.5, "h": 152.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "454:2345", "s": "SQUARE", "t": "Select from 2 games each tied to two elements", "x": -9271.0, "y": 5849.0, "w": 912.2, "h": 152.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "461:3816", "s": "SQUARE", "t": "Two passive quantitative achievements unlock, one for each element; clicking them reveals their cosmetic unlock and progress. After unlocking, the achievement continues to record and periodically rewards the corresponding elemental crystal", "x": -7620.0, "y": 5786.0, "w": 912.2, "h": 490.6, "fill": "light-blue", "in": "467:9315"}
+- {"id": "454:2383", "s": "SQUARE", "t": "Select intensity level (1-4)", "x": -9271.0, "y": 6037.0, "w": 912.2, "h": 152.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "454:2677", "s": "ROUNDED_RECTANGLE", "t": "View training video and description", "x": -8775.0, "y": 5588.0, "w": 912.2, "h": 152.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "457:2854", "s": "SQUARE", "t": "Select between Brief, vibe, and all 4 abilities", "x": -9307.5, "y": 4230.0, "w": 407.5, "h": 278.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "457:2883", "s": "ROUNDED_RECTANGLE", "t": "Display text and a graphic depending on selection", "x": -8756.0, "y": 4230.0, "w": 480.0, "h": 278.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "389:1841", "s": "OCTAGON", "t": "Upgrade vessels with confirmation modal", "x": -8660.0, "y": 4902.0, "w": 187.0, "h": 190.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "461:2988", "s": "SQUARE", "t": "Element selection (X4)", "x": -9076.0, "y": 4909.0, "w": 176.0, "h": 176.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "460:2918", "s": "MANUAL_INPUT", "t": "Upgrades", "x": -9743.0, "y": 4972.0, "w": 328.5, "h": 278.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "461:3081", "s": "ROUNDED_RECTANGLE", "t": "View a video for the element’s effect, a description of what it does relative to upgrade level 0.", "x": -9332.0, "y": 5207.0, "w": 568.0, "h": 176.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "461:3141", "s": "ROUNDED_RECTANGLE", "t": "A description of what will happen when upgraded and the upgrade requirements.", "x": -8724.0, "y": 5215.0, "w": 568.0, "h": 176.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "461:3197", "s": "SQUARE", "t": "Upgrade", "x": -8340.0, "y": 4777.0, "w": 187.0, "h": 190.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "461:3218", "s": "SQUARE", "t": "Cancel", "x": -8343.0, "y": 4981.0, "w": 187.0, "h": 190.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "389:1836", "s": "SQUARE", "t": "Purchase Vessels with omnicrystals", "x": -10128.0, "y": 5491.0, "w": 176.0, "h": 212.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "461:3483", "s": "ROUNDED_RECTANGLE", "t": "Show the pilot’s image, call sign (ability name), and qualitative change", "x": -8820.5, "y": 7503.0, "w": 453.0, "h": 309.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "461:3530", "s": "ROUNDED_RECTANGLE", "t": "Show artifact image, name, and quantitative change", "x": -8812.0, "y": 7986.0, "w": 453.0, "h": 278.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "461:3565", "s": "DOCUMENT_SINGLE", "t": "keyword descriptive test as necessary", "x": -8231.5, "y": 7503.0, "w": 491.0, "h": 278.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "461:3595", "s": "DOCUMENT_SINGLE", "t": "keyword descriptive test as necessary", "x": -8258.5, "y": 7986.0, "w": 491.0, "h": 278.0, "fill": "light-blue", "in": "467:9315"}
+- {"id": "461:3750", "s": "ELLIPSE", "t": "Complete training games", "x": -7940.0, "y": 5943.0, "w": 208.0, "h": 176.0, "fill": "gray", "in": "467:9315"}
+- {"id": "389:1832", "s": "SQUARE", "t": "Purchase bunk space with omnicrystals", "x": 3265.0, "y": 5733.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "467:9314"}
+- {"id": "461:4790", "s": "SQUARE", "t": "Select crew member", "x": 3265.0, "y": 6088.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "467:9314"}
+- {"id": "461:4833", "s": "ROUNDED_RECTANGLE", "t": "View ability/call sign, name, compatible vessels, specific faction, faction type, and backstory (that grows with key events)", "x": 3523.0, "y": 6012.0, "w": 912.2, "h": 176.0, "fill": "light-green", "in": "467:9314"}
+- {"id": "389:1833", "s": "OCTAGON", "t": "Pilot Search", "x": 3532.5, "y": 5681.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9314"}
+- {"id": "389:1837", "s": "SQUARE", "t": "Convert prisms to Omnicrystals", "x": 3265.0, "y": 5441.0, "w": 219.3, "h": 176.0, "fill": "light-green", "in": "467:9314"}
+- {"id": "389:1838", "s": "SQUARE", "t": "Elemental Conversion", "x": 3265.0, "y": 5233.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "467:9314"}
+- {"id": "461:4917", "s": "DOCUMENT_SINGLE", "t": "Select 1 of 4 saved squads", "x": 3308.0, "y": 6887.4, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "467:9314"}
+- {"id": "389:1868", "s": "SQUARE", "t": "Customize cosmetic (friend facing) details for each saved squad mate", "x": 3704.0, "y": 7086.4, "w": 221.0, "h": 212.0, "fill": "light-green", "in": "467:9314"}
+- {"id": "515:3480", "s": "SQUARE", "t": "Customize cosmetics for Ark: Banner, external skin, internal skin", "x": 3358.0, "y": 7609.0, "w": 221.0, "h": 212.0, "fill": "light-green", "in": "467:9314"}
+- {"id": "389:1871", "s": "SQUARE", "t": "Discontinue Pilot", "x": 3523.0, "y": 6233.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "467:9314"}
+- {"id": "461:4876", "s": "SQUARE", "t": "Promote to Captain (change faction)", "x": 3523.0, "y": 6450.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "467:9314"}
+- {"id": "389:1877", "s": "TRAPEZOID", "t": "Ark", "x": 3523.0, "y": 4991.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "467:9314"}
+- {"id": "461:4379", "s": "MANUAL_INPUT", "t": "Converter", "x": 2803.0, "y": 5266.0, "w": 328.5, "h": 278.0, "fill": "light-green", "in": "467:9314"}
+- {"id": "461:4446", "s": "MANUAL_INPUT", "t": "Crew", "x": 2803.0, "y": 5749.0, "w": 328.5, "h": 278.0, "fill": "light-green", "in": "467:9314"}
+- {"id": "461:4895", "s": "MANUAL_INPUT", "t": "Squads", "x": 2803.0, "y": 6836.4, "w": 328.5, "h": 278.0, "fill": "light-green", "in": "467:9314"}
+- {"id": "514:3464", "s": "MANUAL_INPUT", "t": "Decor", "x": 2803.0, "y": 7576.0, "w": 328.5, "h": 278.0, "fill": "light-green", "in": "467:9314"}
+- {"id": "461:4592", "s": "SQUARE", "t": "spend omni to Search by Vessel", "x": 3842.5, "y": 5605.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9314"}
+- {"id": "461:4658", "s": "SQUARE", "t": "recruit pilot among a choice of 3", "x": 4150.5, "y": 5681.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9314"}
+- {"id": "461:4609", "s": "SQUARE", "t": "spend omni to Search by Faction type", "x": 3842.5, "y": 5800.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "467:9314"}
+- {"id": "461:4965", "s": "OCTAGON", "t": "Select Vessel, element, pilot, and artifact for each squad mate", "x": 3703.5, "y": 6724.5, "w": 258.5, "h": 295.5, "fill": "light-green", "in": "467:9314"}
+- {"id": "389:1845", "s": "STAR", "t": "Ready/Play Configured Mission", "x": 16.0, "y": 7235.0, "w": 361.0, "h": 357.0, "fill": "light-orange", "in": "467:9295"}
+- {"id": "389:1846", "s": "MANUAL_INPUT", "t": "Mission Select", "x": 777.0, "y": 7336.0, "w": 176.0, "h": 189.3, "fill": "light-orange", "in": "467:9295"}
+- {"id": "466:7059", "s": "MANUAL_INPUT", "t": "Squad", "x": 1612.0, "y": 7341.0, "w": 176.0, "h": 189.3, "fill": "light-orange", "in": "467:9295"}
+- {"id": "466:6907", "s": "OCTAGON", "t": "View expanded mission details including preceding lore", "x": 996.0, "y": 8042.0, "w": 344.0, "h": 189.3, "fill": "light-orange", "in": "467:9295"}
+- {"id": "466:6573", "s": "DOCUMENT_SINGLE", "t": "Select 1 of 4 saved squads", "x": 1612.0, "y": 7638.0, "w": 176.0, "h": 189.3, "fill": "light-orange", "in": "467:9295"}
+- {"id": "389:1848", "s": "OCTAGON", "t": "rewards", "x": 109.0, "y": 7782.0, "w": 176.0, "h": 189.3, "fill": "light-orange", "in": "467:9295"}
+- {"id": "466:7274", "s": "STAR", "t": "the shore", "x": 493.0, "y": 7336.0, "w": 168.0, "h": 156.0, "fill": "light-yellow", "in": "467:9295"}
+- {"id": "466:6560", "s": "OCTAGON", "t": "Select Vessel, element, pilot, and artifact for each squad mate", "x": 1571.0, "y": 7935.0, "w": 258.5, "h": 295.5, "fill": "light-green", "in": "467:9295"}
+- {"id": "466:6515", "s": "DOCUMENT_SINGLE", "t": "Select from three missions", "x": 661.0, "y": 7731.0, "w": 176.0, "h": 189.3, "fill": "light-orange", "in": "467:9295"}
+- {"id": "466:6610", "s": "ROUNDED_RECTANGLE", "t": "View estimated time, difficulty, reward range, and mission summary", "x": 987.0, "y": 7731.0, "w": 361.0, "h": 189.3, "fill": "light-orange", "in": "467:9295"}
+- {"id": "467:8114", "s": "SQUARE", "t": "Purchase episode", "x": 1872.0, "y": 6887.0, "w": 176.0, "h": 189.3, "fill": "light-red", "in": "467:9295"}
+- {"id": "466:7737", "s": "OCTAGON", "t": "View episode token amount/Episode token store", "x": 1696.0, "y": 6467.0, "w": 268.0, "h": 189.3, "fill": "light-red", "in": "467:9295"}
+- {"id": "891:4069", "s": "OCTAGON", "t": "Episodes", "x": 1340.0, "y": 6699.0, "w": 416.0, "h": 423.0, "fill": "light-violet", "in": "467:9295"}
+- {"id": "891:4116", "s": "OCTAGON", "t": "Main track this should display the next leg of the journey", "x": 400.0, "y": 6674.0, "w": 416.0, "h": 423.0, "fill": "light-violet", "in": "467:9295"}
+- {"id": "466:7835", "s": "ROUNDED_RECTANGLE", "t": "View progress toward infinite tokens . Every dollar after 30 reduces the price of infinite by 1 dollar. Every dollar after 90 reduces the price of the 12 token bundle by a dollar", "x": 1280.0, "y": 6051.0, "w": 344.0, "h": 355.0, "fill": "light-red", "in": "389:1827"}
+- {"id": "466:7775", "s": "SQUARE", "t": "3 buttons:\nPurchase 1 token for 5 USD. 12 tokens for 30, infinite for 90", "x": 1875.0, "y": 6051.0, "w": 219.3, "h": 222.0, "fill": "light-red", "in": "389:1827"}
+- {"id": "464:5428", "s": "SHIELD", "t": "Music, FX, Haptics", "x": -448.0, "y": 3768.0, "w": 176.0, "h": 189.3, "fill": "light-yellow", "in": "888:3554"}
+- {"id": "465:5523", "s": "SQUARE", "t": "toggle Invert y, invert throttle, and joystick visuals", "x": -448.0, "y": 4040.0, "w": 221.0, "h": 278.0, "fill": "light-yellow", "in": "888:3554"}
+- {"id": "466:6373", "s": "STAR", "t": "lava lamp", "x": -2865.0, "y": 8102.0, "w": 168.0, "h": 156.0, "fill": "light-yellow", "in": "467:9280"}
+- {"id": "465:6057", "s": "OCTAGON", "t": "Maelstrom", "x": -3226.0, "y": 6649.0, "w": 361.0, "h": 365.0, "fill": "light-violet", "in": "467:9280"}
+- {"id": "389:1864", "s": "OCTAGON", "t": "Select   minigame", "x": -3593.0, "y": 7188.0, "w": 171.7, "h": 176.0, "fill": "light-violet", "in": "467:9280"}
+- {"id": "389:1865", "s": "SQUARE", "t": "Invite a friend to minigame", "x": -2873.0, "y": 7188.0, "w": 176.0, "h": 176.0, "fill": "light-violet", "in": "467:9280"}
+- {"id": "462:5312", "s": "SQUARE", "t": "Select player count, team count, intensity", "x": -3209.7, "y": 7496.0, "w": 171.7, "h": 212.0, "fill": "light-violet", "in": "467:9280"}
+- {"id": "465:5692", "s": "ROUNDED_RECTANGLE", "t": "View minigames with game of the day having a CTA until played, and sitting in spot 1, regardless of sort.", "x": -3892.0, "y": 7170.0, "w": 176.0, "h": 212.0, "fill": "light-violet", "in": "467:9280"}
+- {"id": "465:5717", "s": "SQUARE", "t": "Sort minigames (alphabetical, most played)", "x": -4201.0, "y": 7188.0, "w": 176.0, "h": 176.0, "fill": "light-violet", "in": "467:9280"}
+- {"id": "465:5791", "s": "SQUARE", "t": "Favorite a game", "x": -3892.0, "y": 7532.0, "w": 176.0, "h": 176.0, "fill": "light-violet", "in": "467:9280"}
+- {"id": "465:5860", "s": "SQUARE", "t": "All players select ship, pilot, team", "x": -3209.7, "y": 7812.0, "w": 171.7, "h": 176.0, "fill": "light-violet", "in": "467:9280"}
+- {"id": "465:5924", "s": "STAR", "t": "Ready/play", "x": -3210.0, "y": 8092.0, "w": 171.7, "h": 176.0, "fill": "light-violet", "in": "467:9280"}
+- {"id": "465:5987", "s": "ROUNDED_RECTANGLE", "t": "view minigame name, video, and description", "x": -3611.0, "y": 7542.0, "w": 208.0, "h": 156.0, "fill": "light-violet", "in": "467:9280"}
+- {"id": "389:1835", "s": "OCTAGON", "t": "Weekly Challenge with CTA until played", "x": -4080.0, "y": 6737.0, "w": 176.0, "h": 190.0, "fill": "light-violet", "in": "467:9280"}
+- {"id": "389:1863", "s": "STAR", "t": "play the challenge", "x": -3758.0, "y": 6785.0, "w": 296.5, "h": 278.0, "fill": "light-violet", "in": "467:9280"}
+- {"id": "467:9393", "s": "OCTAGON", "t": "View Daily challenge faction leaderboard", "x": -3726.0, "y": 6547.0, "w": 187.0, "h": 190.0, "fill": "light-pink", "in": "467:9280"}
+- {"id": "888:3706", "s": "OCTAGON", "t": "Tournament", "x": -1216.0, "y": 6659.0, "w": 416.0, "h": 423.0, "fill": "light-violet", "in": "886:3263"}
+- {"id": "891:3970", "s": "OCTAGON", "t": "Weekly Challenege", "x": -1856.0, "y": 6691.0, "w": 320.0, "h": 352.0, "fill": "light-violet", "in": "886:3263"}
+- {"id": "389:1895", "s": "OCTAGON", "t": "", "x": -5705.0, "y": 7314.0, "w": 176.0, "h": 189.3, "in": "886:3358", "hidden": true}
+- {"id": "389:1898", "s": "STAR", "t": "", "x": -6095.0, "y": 7051.0, "w": 361.0, "h": 357.0, "in": "886:3358", "hidden": true}
+- {"id": "891:4002", "s": "OCTAGON", "t": "Random cell, domain, vessels", "x": -5184.0, "y": 6547.0, "w": 416.0, "h": 423.0, "fill": "light-violet", "in": "886:3358"}
+- {"id": "891:4008", "s": "OCTAGON", "t": "Weekly activity\ne.g. go a certain distance in wanderway. paint a certain thing. etc.", "x": -5824.0, "y": 6547.0, "w": 416.0, "h": 423.0, "fill": "light-violet", "in": "886:3358"}
+- {"id": "389:1829", "s": "OCTAGON", "t": "Full screen Modal", "x": 3768.3, "y": 2754.0, "w": 176.0, "h": 189.3, "fill": "light-gray", "in": "389:1828"}
+- {"id": "389:1830", "s": "TRAPEZOID", "t": "Main Nav", "x": 4014.3, "y": 2767.0, "w": 176.0, "h": 176.0, "fill": "light-gray", "in": "389:1828"}
+- {"id": "454:2502", "s": "MANUAL_INPUT", "t": "sub Nav (tab)", "x": 4752.3, "y": 2727.0, "w": 213.0, "h": 306.5, "fill": "light-gray", "in": "389:1828"}
+- {"id": "454:2659", "s": "SQUARE", "t": "Buttons", "x": 5035.3, "y": 2716.0, "w": 213.0, "h": 306.5, "fill": "light-gray", "in": "389:1828"}
+- {"id": "454:2668", "s": "ROUNDED_RECTANGLE", "t": "info", "x": 5673.3, "y": 2716.0, "w": 213.0, "h": 306.5, "fill": "light-gray", "in": "389:1828"}
+- {"id": "480:2787", "s": "HEXAGON", "t": "Toast", "x": 5938.0, "y": 2755.0, "w": 213.0, "h": 227.0, "fill": "light-gray", "in": "389:1828"}
+- {"id": "389:1831", "s": "STAR", "t": "Gameplay", "x": 4241.8, "y": 2753.0, "w": 213.0, "h": 204.0, "fill": "light-gray", "in": "389:1828"}
+- {"id": "454:2489", "s": "DOCUMENT_SINGLE", "t": "menu item", "x": 4506.3, "y": 2767.0, "w": 213.0, "h": 204.0, "fill": "light-gray", "in": "389:1828"}
+- {"id": "464:5443", "s": "SHIELD", "t": "Slider", "x": 5318.3, "y": 2747.0, "w": 285.0, "h": 195.5, "fill": "light-gray", "in": "389:1828"}
+- {"id": "389:1852", "s": "SQUARE", "t": "CTA", "x": 3296.0, "y": 2704.0, "w": 176.0, "h": 189.3, "fill": "lime", "in": "389:1827"}
+- {"id": "50:2124", "s": "SQUARE", "t": "Select for Ark", "x": 12437.0, "y": 3366.3, "w": 369.0, "h": 1066.0, "fill": "light-green"}
+- {"id": "50:2104", "s": "SQUARE", "t": "Select for each Squadmate", "x": 13245.0, "y": 3213.3, "w": 1414.0, "h": 212.0, "fill": "light-green"}
+- {"id": "28:226", "s": "SQUARE", "t": "", "x": 9531.0, "y": 2958.0, "w": 486.0, "h": 1049.0, "fill": "light-gray"}
+- {"id": "28:227", "s": "SQUARE", "t": "", "x": 9495.0, "y": 4368.0, "w": 256.0, "h": 1176.0, "fill": "light-gray"}
+- {"id": "28:232", "s": "SQUARE", "t": "", "x": 8832.0, "y": 4709.0, "w": 256.0, "h": 277.0, "fill": "violet"}
+- {"id": "28:233", "s": "ELLIPSE", "t": "Vessels", "x": 9076.0, "y": 3474.0, "w": 176.0, "h": 178.3, "fill": "blue"}
+- {"id": "61:959", "s": "ELLIPSE", "t": "Vessels", "x": 9311.0, "y": 6377.0, "w": 176.0, "h": 178.3, "fill": "blue"}
+- {"id": "51:2889", "s": "ELLIPSE", "t": "Vessels", "x": 13259.0, "y": 3364.3, "w": 176.0, "h": 178.3, "fill": "blue"}
+- {"id": "28:234", "s": "ELLIPSE", "t": "Bunk space", "x": 9841.0, "y": 4423.0, "w": 176.0, "h": 178.3, "fill": "blue"}
+- {"id": "61:961", "s": "ELLIPSE", "t": "Bunk space", "x": 10308.0, "y": 7939.0, "w": 176.0, "h": 178.3, "fill": "blue"}
+- {"id": "28:235", "s": "ELLIPSE", "t": "pilots", "x": 9841.0, "y": 4127.3, "w": 176.0, "h": 176.0, "fill": "blue"}
+- {"id": "61:962", "s": "ELLIPSE", "t": "pilots", "x": 9489.0, "y": 7950.0, "w": 176.0, "h": 176.0, "fill": "blue"}
+- {"id": "61:963", "s": "ELLIPSE", "t": "Artifacts", "x": 13689.0, "y": 6840.0, "w": 176.0, "h": 176.0, "fill": "blue"}
+- {"id": "56:4118", "s": "SQUARE", "t": "Faction bidding", "x": 7901.0, "y": 3646.0, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "83:1516", "s": "SQUARE", "t": "click on CTA", "x": 7901.0, "y": 2971.0, "w": 176.0, "h": 176.0, "fill": "lime"}
+- {"id": "61:964", "s": "SQUARE", "t": "Faction bidding on artifacts", "x": 13394.0, "y": 7086.0, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "56:4157", "s": "SQUARE", "t": "Sell artifact to faction", "x": 8589.0, "y": 2876.0, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "61:1965", "s": "SQUARE", "t": "Sell artifact to faction", "x": 13520.0, "y": 6601.0, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "56:4297", "s": "ELLIPSE", "t": "Expired artifact bids", "x": 8843.0, "y": 3871.0, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "61:966", "s": "ELLIPSE", "t": "Expired artifact bids", "x": 13689.0, "y": 7086.0, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "28:238", "s": "ELLIPSE", "t": "omni crystals", "x": 8586.0, "y": 3172.7, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "61:2030", "s": "ELLIPSE", "t": "omni crystals", "x": 10525.0, "y": 7338.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "28:239", "s": "ELLIPSE", "t": "elemental crystals (4 types)", "x": 8531.0, "y": 3750.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "61:2317", "s": "ELLIPSE", "t": "elemental crystals (4 types)", "x": 11275.0, "y": 6382.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "28:241", "s": "HEXAGON", "t": "Achievement (insignia unlock)", "x": 9587.0, "y": 3527.3, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "28:242", "s": "HEXAGON", "t": "Achievement (insignia unlock)", "x": 9575.0, "y": 3054.0, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "61:970", "s": "HEXAGON", "t": "Achievement (insignia unlock)", "x": 13964.0, "y": 8030.0, "w": 176.0, "h": 176.0, "fill": "light-yellow"}
+- {"id": "28:243", "s": "ELLIPSE", "t": "Material Sets", "x": 9535.0, "y": 4432.3, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "61:971", "s": "ELLIPSE", "t": "Color Sets", "x": 12680.0, "y": 7415.3, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "28:244", "s": "ELLIPSE", "t": "Pilot skins", "x": 9587.0, "y": 3298.3, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "61:972", "s": "ELLIPSE", "t": "Pilot skins", "x": 13964.0, "y": 8258.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "28:245", "s": "ELLIPSE", "t": "Ark Banner (insignia for a Ark)", "x": 9315.0, "y": 3054.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "61:974", "s": "ELLIPSE", "t": "Vessel skins", "x": 13966.0, "y": 7338.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "28:247", "s": "ELLIPSE", "t": "overview skin", "x": 9804.0, "y": 3766.3, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "61:975", "s": "ELLIPSE", "t": "overview skin", "x": 13952.0, "y": 8486.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "61:976", "s": "ELLIPSE", "t": "Vessel ability skins", "x": 14216.0, "y": 7087.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "61:977", "s": "ELLIPSE", "t": "prism ability geometric change", "x": 13961.0, "y": 7557.0, "w": 176.0, "h": 203.0, "fill": "pink"}
+- {"id": "61:978", "s": "ELLIPSE", "t": "Story elements", "x": 14180.0, "y": 8030.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "28:228", "s": "SQUARE", "t": "", "x": 8921.0, "y": 2438.0, "w": 486.0, "h": 530.0, "fill": "light-gray", "in": "96:1114"}
+- {"id": "28:246", "s": "ELLIPSE", "t": "Vessel skins", "x": 8975.0, "y": 2729.0, "w": 176.0, "h": 176.0, "fill": "pink", "in": "96:1114"}
+- {"id": "28:248", "s": "ELLIPSE", "t": "Vessel ability skins", "x": 8975.0, "y": 2508.0, "w": 176.0, "h": 176.0, "fill": "pink", "in": "96:1114"}
+- {"id": "28:250", "s": "ELLIPSE", "t": "prism ability geometric change", "x": 9193.0, "y": 2702.0, "w": 176.0, "h": 203.0, "fill": "pink", "in": "96:1114"}
+- {"id": "28:253", "s": "ELLIPSE", "t": "ability FX", "x": 9193.0, "y": 2508.0, "w": 176.0, "h": 176.0, "fill": "pink", "in": "96:1114"}
+- {"id": "61:979", "s": "ELLIPSE", "t": "ability FX", "x": 14218.0, "y": 7335.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "28:254", "s": "ELLIPSE", "t": "Music tracks", "x": 9534.0, "y": 4890.3, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "61:980", "s": "ELLIPSE", "t": "Music tracks", "x": 12428.0, "y": 7653.3, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "28:255", "s": "ELLIPSE", "t": "Emotes", "x": 9587.0, "y": 3767.3, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "61:981", "s": "ELLIPSE", "t": "Emotes", "x": 14190.0, "y": 8486.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "61:982", "s": "ELLIPSE", "t": "episode progress", "x": 9786.0, "y": 8648.3, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "28:257", "s": "ELLIPSE", "t": "App shell functionality", "x": 8864.0, "y": 4756.0, "w": 212.0, "h": 176.0, "fill": "violet"}
+- {"id": "61:983", "s": "ELLIPSE", "t": "App shell functionality granted through XP track", "x": 10982.0, "y": 6087.0, "w": 212.0, "h": 255.0, "fill": "violet"}
+- {"id": "28:258", "s": "ELLIPSE", "t": "Ping insignia (ship decal)", "x": 9304.0, "y": 3513.0, "w": 176.0, "h": 203.0, "fill": "pink"}
+- {"id": "83:1149", "s": "ELLIPSE", "t": "Ping insignia (ship decal)", "x": 14231.0, "y": 7788.0, "w": 176.0, "h": 203.0, "fill": "pink"}
+- {"id": "28:259", "s": "ELLIPSE", "t": "Arena games", "x": 9534.0, "y": 4661.3, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "61:985", "s": "ELLIPSE", "t": "Minigames", "x": 9824.1, "y": 6994.0, "w": 171.7, "h": 176.0, "fill": "violet"}
+- {"id": "61:986", "s": "ELLIPSE", "t": "XP", "x": 10760.0, "y": 6108.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "61:987", "s": "ELLIPSE", "t": "Faction clout", "x": 13395.0, "y": 6826.7, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "28:230", "s": "SQUARE", "t": "", "x": 8133.0, "y": 2937.0, "w": 256.0, "h": 968.0, "fill": "light-gray", "in": "61:2161"}
+- {"id": "28:236", "s": "ELLIPSE", "t": "Artifacts", "x": 8175.0, "y": 3646.0, "w": 176.0, "h": 176.0, "fill": "blue", "in": "61:2161"}
+- {"id": "28:260", "s": "ELLIPSE", "t": "XP", "x": 8175.0, "y": 2971.0, "w": 176.0, "h": 176.0, "fill": "green", "in": "61:2161"}
+- {"id": "28:261", "s": "ELLIPSE", "t": "Faction clout", "x": 8175.0, "y": 3196.0, "w": 176.0, "h": 176.0, "fill": "green", "in": "61:2161"}
+- {"id": "28:262", "s": "ELLIPSE", "t": "Prisms  (3 domains)", "x": 8173.0, "y": 3421.0, "w": 176.0, "h": 176.0, "fill": "green", "in": "61:2161"}
+- {"id": "61:988", "s": "ELLIPSE", "t": "Prisms  (3 domains)", "x": 12659.0, "y": 7180.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "28:263", "s": "SQUARE", "t": "Purchase with space crystals in Ark", "x": 10127.0, "y": 4425.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "61:989", "s": "SQUARE", "t": "Purchase bunk space with omnicrystals", "x": 10558.0, "y": 7943.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "28:264", "s": "SQUARE", "t": "Randomly acquire through Ark", "x": 10127.0, "y": 4127.3, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "61:990", "s": "SQUARE", "t": "Recruit from two available pilots for each Vessel", "x": 9767.0, "y": 7939.0, "w": 176.0, "h": 212.0, "fill": "light-green"}
+- {"id": "28:265", "s": "SQUARE", "t": "Purchase with fiat in Main track", "x": 8865.0, "y": 4127.0, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "61:991", "s": "SQUARE", "t": "Purchase  Episode tokens with fiat in XP track", "x": 10956.0, "y": 8630.3, "w": 176.0, "h": 212.0, "fill": "light-yellow"}
+- {"id": "28:267", "s": "HEXAGON", "t": "ship and element specific achievement in the hangar", "x": 9036.0, "y": 3228.0, "w": 256.0, "h": 176.0, "fill": "light-blue"}
+- {"id": "61:992", "s": "HEXAGON", "t": "ship and element specific achievement in the hangar", "x": 13924.0, "y": 7802.0, "w": 256.0, "h": 176.0, "fill": "light-blue"}
+- {"id": "28:268", "s": "SQUARE", "t": "Earn through daily challenge", "x": 8832.0, "y": 3052.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "61:2283", "s": "SQUARE", "t": "Earn omni crystals through daily challenge", "x": 10279.0, "y": 7320.0, "w": 176.0, "h": 212.0, "fill": "light-violet"}
+- {"id": "28:269", "s": "SQUARE", "t": "Earn through Main track", "x": 9200.0, "y": 4760.0, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "61:994", "s": "SQUARE", "t": "Earned prizes through XP track", "x": 11245.0, "y": 6109.0, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "28:270", "s": "SQUARE", "t": "Earn through missions", "x": 8118.0, "y": 4127.0, "w": 286.0, "h": 270.0, "fill": "light-orange"}
+- {"id": "61:2031", "s": "TRIANGLE_UP", "t": "Earn XP and all 5 crystals through missions", "x": 10790.0, "y": 8250.0, "w": 233.0, "h": 288.0, "fill": "teal"}
+- {"id": "28:271", "s": "SQUARE", "t": "Earn through training", "x": 8476.0, "y": 4127.0, "w": 286.0, "h": 272.0, "fill": "light-blue"}
+- {"id": "61:2318", "s": "SQUARE", "t": "Earn elemental crystals through training", "x": 11017.0, "y": 6364.0, "w": 176.0, "h": 212.0, "fill": "light-blue"}
+- {"id": "28:273", "s": "SQUARE", "t": "Buy Episode", "x": 9379.0, "y": 4127.0, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "61:997", "s": "SQUARE", "t": "Buy Episode", "x": 10616.0, "y": 8648.3, "w": 208.0, "h": 176.0, "fill": "light-yellow"}
+- {"id": "28:274", "s": "ELLIPSE", "t": "Episode token", "x": 9110.0, "y": 4127.0, "w": 208.0, "h": 176.0, "fill": "green"}
+- {"id": "61:998", "s": "ELLIPSE", "t": "Episode token", "x": 10343.0, "y": 8648.3, "w": 208.0, "h": 176.0, "fill": "green"}
+- {"id": "28:594", "s": "SQUARE", "t": "Purchase with omnicrystals after encountering", "x": 9076.0, "y": 3802.0, "w": 205.0, "h": 176.0, "fill": "light-green"}
+- {"id": "61:999", "s": "SQUARE", "t": "Purchase Vessels with omnicrystals", "x": 10272.0, "y": 7653.0, "w": 176.0, "h": 212.0, "fill": "light-blue"}
+- {"id": "56:4771", "s": "SQUARE", "t": "Elemental Conversion", "x": 8689.0, "y": 3421.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "61:2167", "s": "SQUARE", "t": "Prism Conversion", "x": 8476.0, "y": 3421.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "61:2269", "s": "SQUARE", "t": "Prism Conversion", "x": 12659.0, "y": 6880.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "61:1994", "s": "SQUARE", "t": "Elemental Conversion", "x": 12433.0, "y": 6894.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "46:390", "s": "TEXT", "t": "How players get stuff", "x": 8394.0, "y": 2258.0, "w": 627.0, "h": 96.0}
+- {"id": "61:1001", "s": "TEXT", "t": "VLater", "x": 13695.0, "y": 5870.7, "w": 627.0, "h": 96.0}
+- {"id": "61:1635", "s": "TEXT", "t": "Things players need to know for VS", "x": 8433.0, "y": 6118.7, "w": 627.0, "h": 192.0}
+- {"id": "494:3262", "s": "TEXT", "t": "Things players need to know for Demo", "x": 8483.0, "y": 7685.7, "w": 627.0, "h": 192.0}
+- {"id": "61:1641", "s": "TEXT", "t": "Nice to Support in VS and continue User Journey in Vnext.", "x": 12445.0, "y": 5849.7, "w": 627.0, "h": 288.0}
+- {"id": "47:447", "s": "ELLIPSE", "t": "elemental crystals (4 types)", "x": 14846.0, "y": 3383.3, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "47:461", "s": "ELLIPSE", "t": "Music tracks", "x": 12365.0, "y": 4100.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "50:1934", "s": "ELLIPSE", "t": "Minigames", "x": 14274.0, "y": 3867.3, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "49:1161", "s": "ELLIPSE", "t": "XP", "x": 13010.0, "y": 2610.3, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "47:469", "s": "ELLIPSE", "t": "Prisms  (3 domains)", "x": 13202.0, "y": 3691.3, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "49:1318", "s": "SQUARE", "t": "Promote a pilot to Ark Captain (change faction and account bust)", "x": 13482.0, "y": 3612.3, "w": 176.0, "h": 284.0, "fill": "light-green"}
+- {"id": "61:1008", "s": "SQUARE", "t": "Promote a pilot to Ark Captain (change faction and account bust)", "x": 13690.0, "y": 7335.3, "w": 176.0, "h": 284.0, "fill": "light-green"}
+- {"id": "47:473", "s": "SQUARE", "t": "Upgrade vessels", "x": 15181.0, "y": 3448.3, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "61:1009", "s": "SQUARE", "t": "Upgrade vessels", "x": 9559.0, "y": 6692.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "49:1420", "s": "SQUARE", "t": "Upgrade Artifacts", "x": 15181.0, "y": 3651.3, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "49:1492", "s": "SQUARE", "t": "Convert to omni crystals", "x": 15181.0, "y": 3854.3, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "49:1169", "s": "SQUARE", "t": "Get XP track unlocks", "x": 13346.0, "y": 2610.3, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "49:1374", "s": "SQUARE", "t": "Go on missions with crew factions (not the captain’s faction)", "x": 13487.0, "y": 3929.3, "w": 176.0, "h": 248.0, "fill": "light-orange"}
+- {"id": "61:1013", "s": "SQUARE", "t": "Go on missions with crew factions (not the captain’s faction)", "x": 13695.0, "y": 8103.3, "w": 176.0, "h": 248.0, "fill": "light-yellow"}
+- {"id": "54:3516", "s": "SQUARE", "t": "Play Mission", "x": 12370.0, "y": 2690.3, "w": 304.0, "h": 299.0, "fill": "light-orange"}
+- {"id": "61:1014", "s": "SQUARE", "t": "Play Protect Mission", "x": 10179.0, "y": 8273.0, "w": 304.0, "h": 299.0, "fill": "light-yellow"}
+- {"id": "56:4652", "s": "SQUARE", "t": "Configure mission", "x": 12674.0, "y": 2800.0, "w": 176.0, "h": 189.3, "fill": "light-orange"}
+- {"id": "61:1015", "s": "SQUARE", "t": "Configure mission difficulty", "x": 9945.0, "y": 8302.0, "w": 176.0, "h": 189.3, "fill": "light-yellow"}
+- {"id": "57:6262", "s": "SQUARE", "t": "Invite friend to squad", "x": 12816.0, "y": 3073.3, "w": 176.0, "h": 189.3, "fill": "light-orange"}
+- {"id": "61:1016", "s": "SQUARE", "t": "Invite friend to and from squad", "x": 10763.0, "y": 8959.0, "w": 176.0, "h": 189.3, "fill": "light-yellow"}
+- {"id": "57:6324", "s": "SQUARE", "t": "Invite friend to squad", "x": 15167.0, "y": 2934.3, "w": 176.0, "h": 189.3, "fill": "light-pink"}
+- {"id": "61:1017", "s": "SQUARE", "t": "Invite friend to squad from friend’s list", "x": 10996.0, "y": 8959.0, "w": 176.0, "h": 189.3, "fill": "light-pink"}
+- {"id": "57:6225", "s": "SQUARE", "t": "Play in lobby", "x": 12373.0, "y": 3073.3, "w": 176.0, "h": 189.3, "fill": "light-yellow"}
+- {"id": "61:1018", "s": "SQUARE", "t": "Play in lobby", "x": 9990.0, "y": 6101.0, "w": 176.0, "h": 189.3, "fill": "light-yellow"}
+- {"id": "109:752", "s": "SQUARE", "t": "CTA", "x": 10240.0, "y": 6101.0, "w": 176.0, "h": 189.3, "fill": "lime"}
+- {"id": "57:6233", "s": "SQUARE", "t": "Inspect own profile", "x": 12590.0, "y": 3073.3, "w": 176.0, "h": 189.3, "fill": "light-red"}
+- {"id": "61:1019", "s": "SQUARE", "t": "Inspect own profile", "x": 12428.0, "y": 7894.3, "w": 176.0, "h": 189.3, "fill": "light-yellow"}
+- {"id": "57:6249", "s": "SQUARE", "t": "Inspect friend’s profile", "x": 15167.0, "y": 2707.3, "w": 176.0, "h": 189.3, "fill": "light-pink"}
+- {"id": "61:1020", "s": "SQUARE", "t": "Inspect friend’s profile", "x": 13662.0, "y": 8449.0, "w": 242.0, "h": 189.3, "fill": "light-pink"}
+- {"id": "57:6337", "s": "SQUARE", "t": "Send Friend request using friend Code", "x": 14846.0, "y": 2989.3, "w": 176.0, "h": 189.3, "fill": "light-pink"}
+- {"id": "57:6285", "s": "SQUARE", "t": "Change settings", "x": 12373.0, "y": 2417.3, "w": 176.0, "h": 189.3, "fill": "light-yellow"}
+- {"id": "61:1022", "s": "SQUARE", "t": "Change settings", "x": 9740.0, "y": 6101.0, "w": 176.0, "h": 189.3, "fill": "light-yellow"}
+- {"id": "56:4016", "s": "SQUARE", "t": "Recruit from two available pilots for each Vessel", "x": 12925.0, "y": 4300.3, "w": 176.0, "h": 212.0, "fill": "light-green"}
+- {"id": "53:3341", "s": "SQUARE", "t": "Go on faction missions without paying prisms", "x": 14011.0, "y": 3717.0, "w": 176.0, "h": 248.0, "fill": "light-orange"}
+- {"id": "61:1024", "s": "SQUARE", "t": "Go on faction missions", "x": 13396.0, "y": 7594.3, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "53:3385", "s": "SQUARE", "t": "Chat", "x": 14004.0, "y": 4015.0, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "61:1025", "s": "SQUARE", "t": "Chat", "x": 13396.0, "y": 7789.3, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "53:3322", "s": "SQUARE", "t": "Invite to Link", "x": 15167.0, "y": 2493.3, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "61:1026", "s": "SQUARE", "t": "Invite to Link", "x": 13809.0, "y": 6604.0, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "56:3559", "s": "SQUARE", "t": "Sell artifact to faction", "x": 13762.0, "y": 3637.3, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "61:1028", "s": "SQUARE", "t": "Train", "x": 9562.0, "y": 6377.0, "w": 176.0, "h": 176.0, "fill": "light-blue"}
+- {"id": "49:1204", "s": "SQUARE", "t": "Get Episode unlocks", "x": 13346.0, "y": 2813.3, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "61:1029", "s": "SQUARE", "t": "Get Episode unlocks", "x": 10065.0, "y": 8648.3, "w": 176.0, "h": 176.0, "fill": "light-yellow"}
+- {"id": "49:1500", "s": "ELLIPSE", "t": "Episode token", "x": 13928.0, "y": 2730.3, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "61:1038", "s": "SQUARE", "t": "Hangar", "x": 9060.0, "y": 6380.0, "w": 176.0, "h": 176.0, "fill": "light-blue"}
+- {"id": "61:1039", "s": "SQUARE", "t": "Port (always unlocked but lead to now)", "x": 9980.0, "y": 8953.0, "w": 208.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "61:1040", "s": "SQUARE", "t": "Arcade", "x": 9592.0, "y": 6994.0, "w": 171.7, "h": 176.0, "fill": "light-violet"}
+- {"id": "61:1041", "s": "SQUARE", "t": "Ark", "x": 9303.0, "y": 6698.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "61:1042", "s": "SQUARE", "t": "Home", "x": 9490.0, "y": 6113.3, "w": 176.0, "h": 176.0, "fill": "light-yellow"}
+- {"id": "51:2604", "s": "SQUARE", "t": "taunt/ping/cheer", "x": 12057.0, "y": 3673.0, "w": 176.0, "h": 176.0, "fill": "light-teal"}
+- {"id": "61:1045", "s": "SQUARE", "t": "taunt/ping/cheer", "x": 12683.0, "y": 7653.0, "w": 176.0, "h": 176.0, "fill": "light-teal"}
+- {"id": "65:3744", "s": "SQUARE", "t": "basic Flying", "x": 10510.0, "y": 6109.0, "w": 176.0, "h": 176.0, "fill": "light-teal"}
+- {"id": "65:4074", "s": "SQUARE", "t": "two thumb Flying", "x": 10041.0, "y": 7338.0, "w": 176.0, "h": 176.0, "fill": "light-teal"}
+- {"id": "109:895", "s": "SQUARE", "t": "Cultivators", "x": 9820.0, "y": 7338.0, "w": 176.0, "h": 176.0, "fill": "light-teal"}
+- {"id": "88:1015", "s": "SQUARE", "t": "Mission threats", "x": 10571.0, "y": 8320.0, "w": 176.0, "h": 176.0, "fill": "light-teal"}
+- {"id": "65:3757", "s": "SQUARE", "t": "Elemental crystals", "x": 10557.0, "y": 6377.0, "w": 176.0, "h": 176.0, "fill": "light-teal"}
+- {"id": "65:3780", "s": "SQUARE", "t": "Omni Crystals", "x": 10729.0, "y": 7004.0, "w": 176.0, "h": 176.0, "fill": "light-teal"}
+- {"id": "65:3788", "s": "SQUARE", "t": "Lifeform as Ark threat", "x": 10303.0, "y": 6377.0, "w": 176.0, "h": 176.0, "fill": "light-teal"}
+- {"id": "65:3796", "s": "SQUARE", "t": "Fauna spawning and mass control", "x": 10686.0, "y": 6674.0, "w": 176.0, "h": 176.0, "fill": "light-teal"}
+- {"id": "109:829", "s": "SQUARE", "t": "Trail Prisms", "x": 10455.0, "y": 6674.0, "w": 176.0, "h": 176.0, "fill": "light-teal"}
+- {"id": "65:3857", "s": "SQUARE", "t": "Vessel Archetypes (destroyer vs. guardian)", "x": 10954.0, "y": 6674.0, "w": 176.0, "h": 176.0, "fill": "light-teal"}
+- {"id": "65:3870", "s": "SQUARE", "t": "Arks", "x": 9809.0, "y": 6380.0, "w": 176.0, "h": 176.0, "fill": "light-teal"}
+- {"id": "47:716", "s": "ELLIPSE", "t": "omni crystals", "x": 12925.0, "y": 3903.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "48:913", "s": "SQUARE", "t": "Purchase Vessel after encountering", "x": 13208.0, "y": 3903.0, "w": 213.0, "h": 176.0, "fill": "light-blue"}
+- {"id": "49:1134", "s": "SQUARE", "t": "Play daily challenge", "x": 13221.0, "y": 4346.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "61:1049", "s": "SQUARE", "t": "Play fake daily challenge (locked on Squirrel training game)", "x": 9595.0, "y": 7296.0, "w": 171.7, "h": 284.0, "fill": "light-violet"}
+- {"id": "50:1817", "s": "SQUARE", "t": "Refresh available pilots", "x": 13221.0, "y": 4134.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "61:1050", "s": "SQUARE", "t": "Refresh available pilots", "x": 10047.0, "y": 7943.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "49:1589", "s": "SQUARE", "t": "Buy Episode", "x": 14187.0, "y": 2730.3, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "56:4089", "s": "SQUARE", "t": "Buy Episode Token with fiat", "x": 13658.0, "y": 2730.3, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "50:1752", "s": "SQUARE", "t": "Remove song from default shuffle", "x": 12085.0, "y": 4100.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "61:1062", "s": "SQUARE", "t": "Remove song from default shuffle", "x": 12428.0, "y": 7412.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "56:4501", "s": "SQUARE", "t": "Name of Ark", "x": 12651.0, "y": 3314.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "61:1063", "s": "SQUARE", "t": "Selecting Name of Ark", "x": 12683.0, "y": 7901.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "50:1942", "s": "SQUARE", "t": "Play Minigame", "x": 14531.0, "y": 3756.3, "w": 304.0, "h": 278.0, "fill": "light-violet"}
+- {"id": "83:1380", "s": "SQUARE", "t": "Train", "x": 12898.0, "y": 3314.0, "w": 304.0, "h": 278.0, "fill": "light-blue"}
+- {"id": "61:1067", "s": "SQUARE", "t": "Play Minigame", "x": 10327.4, "y": 6994.0, "w": 296.5, "h": 278.0, "fill": "light-violet"}
+- {"id": "56:4623", "s": "SQUARE", "t": "Configure", "x": 14531.0, "y": 4069.3, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "61:1068", "s": "SQUARE", "t": "Configure minigame", "x": 10075.8, "y": 6994.0, "w": 171.7, "h": 176.0, "fill": "light-violet"}
+- {"id": "57:4895", "s": "SQUARE", "t": "Invite a friend", "x": 14531.0, "y": 4264.3, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "61:1069", "s": "SQUARE", "t": "Invite a friend to minigame", "x": 10522.0, "y": 8959.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "50:1973", "s": "SQUARE", "t": "Challenge the faction chat", "x": 14531.0, "y": 4466.3, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "61:1070", "s": "SQUARE", "t": "Challenge the faction chat to a minigame", "x": 13690.0, "y": 7883.3, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "51:2544", "s": "SQUARE", "t": "Use in faction chat", "x": 12056.0, "y": 3478.3, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "61:1071", "s": "SQUARE", "t": "Use in faction chat", "x": 13966.0, "y": 6827.0, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "50:2041", "s": "ELLIPSE", "t": "Color Sets", "x": 12365.0, "y": 3366.3, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "50:2087", "s": "ELLIPSE", "t": "Emotes", "x": 12365.0, "y": 3593.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "50:2223", "s": "ELLIPSE", "t": "overview skin", "x": 12365.0, "y": 3884.3, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "52:3254", "s": "ELLIPSE", "t": "Ark Internal", "x": 12667.0, "y": 4308.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "56:3905", "s": "ELLIPSE", "t": "Ark Internal", "x": 9810.0, "y": 3534.3, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "61:1078", "s": "ELLIPSE", "t": "Ark Internal", "x": 13966.0, "y": 7086.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "52:3277", "s": "ELLIPSE", "t": "Ark Skin", "x": 9810.0, "y": 3298.3, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "61:1079", "s": "ELLIPSE", "t": "Ark Skin", "x": 14180.0, "y": 8250.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "56:3923", "s": "ELLIPSE", "t": "Ark Skin", "x": 12674.0, "y": 4100.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "51:2272", "s": "ELLIPSE", "t": "Vessel skins", "x": 14274.0, "y": 3091.3, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "51:2273", "s": "ELLIPSE", "t": "Vessel ability skins (e.g. missile skin)", "x": 14274.0, "y": 3349.8, "w": 176.0, "h": 254.0, "fill": "pink"}
+- {"id": "51:2274", "s": "ELLIPSE", "t": "prism ability geometric change", "x": 14483.0, "y": 3084.3, "w": 176.0, "h": 203.0, "fill": "pink"}
+- {"id": "51:2275", "s": "ELLIPSE", "t": "ability FX", "x": 14478.0, "y": 3370.3, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "52:3148", "s": "SQUARE", "t": "Select jet  FX tint for each Domain", "x": 13828.0, "y": 3086.3, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "61:1085", "s": "SQUARE", "t": "Select jet  FX tint for each Domain", "x": 12428.0, "y": 7167.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "56:3885", "s": "SQUARE", "t": "Select element", "x": 13259.0, "y": 3092.3, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "61:1086", "s": "SQUARE", "t": "Select pilot and element for each squadmate", "x": 11140.0, "y": 7939.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "56:4376", "s": "SQUARE", "t": "Discontinue Pilot", "x": 13487.0, "y": 4336.3, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "61:1087", "s": "SQUARE", "t": "Discontinue Pilot", "x": 10849.0, "y": 7943.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "51:2706", "s": "SQUARE", "t": "Play only through episode or XP track", "x": 14846.0, "y": 2597.3, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "51:2535", "s": "ELLIPSE", "t": "Ping insignia (Ship decal)", "x": 14031.0, "y": 3370.3, "w": 215.0, "h": 176.0, "fill": "pink"}
+- {"id": "51:2674", "s": "ELLIPSE", "t": "Story elements", "x": 14575.0, "y": 2567.3, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "51:2730", "s": "ELLIPSE", "t": "Ark Banner (insignia for a ark)", "x": 12365.0, "y": 4307.7, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "83:1095", "s": "ELLIPSE", "t": "Ark Banner (insignia for a ark)", "x": 14216.0, "y": 7573.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "51:2768", "s": "ELLIPSE", "t": "Pilot skins", "x": 14051.0, "y": 3086.3, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "51:2796", "s": "HEXAGON", "t": "Achievement (insignia unlocks)", "x": 14575.0, "y": 2786.3, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "51:2871", "s": "ELLIPSE", "t": "pilots", "x": 13482.0, "y": 3370.3, "w": 176.0, "h": 176.0, "fill": "blue"}
+- {"id": "51:2880", "s": "ELLIPSE", "t": "Artifacts", "x": 13762.0, "y": 3370.0, "w": 176.0, "h": 176.0, "fill": "blue"}
+- {"id": "166:2843", "s": "ELLIPSE", "t": "Artifacts", "x": 20784.0, "y": 6703.0, "w": 176.0, "h": 176.0, "fill": "blue"}
+- {"id": "179:5019", "s": "ELLIPSE", "t": "Elemental Crystals", "x": 22336.0, "y": 6703.0, "w": 176.0, "h": 176.0, "fill": "blue"}
+- {"id": "179:3941", "s": "ELLIPSE", "t": "Goods", "x": 21576.0, "y": 5924.0, "w": 176.0, "h": 176.0, "fill": "blue"}
+- {"id": "393:1790", "s": "ELLIPSE", "t": "Cataclysms", "x": 26744.0, "y": 5445.0, "w": 208.0, "h": 176.0, "fill": "gray"}
+- {"id": "393:1820", "s": "ELLIPSE", "t": "Station succession", "x": 25534.0, "y": 5972.0, "w": 208.0, "h": 176.0, "fill": "light-gray"}
+- {"id": "409:1987", "s": "ELLIPSE", "t": "New Station", "x": 25998.0, "y": 5669.0, "w": 208.0, "h": 176.0, "fill": "gray"}
+- {"id": "396:2389", "s": "ELLIPSE", "t": "Critical information/goods delivered", "x": 25964.0, "y": 6109.5, "w": 208.0, "h": 204.0, "fill": "gray"}
+- {"id": "396:2436", "s": "ELLIPSE", "t": "Critical information bearer rescued", "x": 26347.0, "y": 5273.0, "w": 208.0, "h": 204.0, "fill": "gray"}
+- {"id": "398:2863", "s": "ELLIPSE", "t": "Station omni crystal collected", "x": 24572.0, "y": 5287.0, "w": 208.0, "h": 176.0, "fill": "gray"}
+- {"id": "554:3590", "s": "ELLIPSE", "t": "Stronghold liberated", "x": 24940.0, "y": 6284.0, "w": 208.0, "h": 176.0, "fill": "light-gray"}
+- {"id": "396:2367", "s": "ELLIPSE", "t": "Population extinction", "x": 26508.0, "y": 6488.0, "w": 208.0, "h": 176.0, "fill": "gray"}
+- {"id": "408:4408", "s": "ELLIPSE", "t": "Population threat level reduced", "x": 27586.0, "y": 6664.0, "w": 208.0, "h": 176.0, "fill": "gray"}
+- {"id": "409:1910", "s": "ELLIPSE", "t": "Cataclysm threat level reduced", "x": 27578.0, "y": 6975.0, "w": 208.0, "h": 176.0, "fill": "gray"}
+- {"id": "395:2035", "s": "ELLIPSE", "t": "King Kaiju Death/Publication", "x": 25452.0, "y": 7337.0, "w": 208.0, "h": 176.0, "fill": "gray"}
+- {"id": "518:3511", "s": "ELLIPSE", "t": "Kaiju Death", "x": 25182.0, "y": 7161.0, "w": 208.0, "h": 176.0, "fill": "light-gray"}
+- {"id": "395:2151", "s": "ELLIPSE", "t": "Harvestable lifeforms", "x": 25615.0, "y": 6840.0, "w": 208.0, "h": 176.0, "fill": "light-gray"}
+- {"id": "395:2187", "s": "ELLIPSE", "t": "discover Artifact rich regions", "x": 24140.0, "y": 7033.0, "w": 208.0, "h": 176.0, "fill": "light-gray"}
+- {"id": "411:2154", "s": "ELLIPSE", "t": "Unique Artifact found", "x": 25087.0, "y": 6840.0, "w": 208.0, "h": 176.0, "fill": "gray"}
+- {"id": "398:2945", "s": "ELLIPSE", "t": "Leave a lasting Mark (debuff/buff effect threshold)", "x": 25521.0, "y": 5247.5, "w": 208.0, "h": 255.0, "fill": "light-gray"}
+- {"id": "396:2269", "s": "ELLIPSE", "t": "New Cell Type Discovery", "x": 25119.0, "y": 7593.0, "w": 208.0, "h": 176.0, "fill": "gray"}
+- {"id": "396:2318", "s": "ELLIPSE", "t": "Technological breakthrough", "x": 25919.0, "y": 7417.0, "w": 240.0, "h": 176.0, "fill": "gray"}
+- {"id": "408:4211", "s": "ELLIPSE", "t": "New Class/content/features Developed", "x": 26121.0, "y": 7754.5, "w": 240.0, "h": 205.0, "fill": "gray"}
+- {"id": "396:2579", "s": "ELLIPSE", "t": "High Bounty Target brought down", "x": 26331.0, "y": 4900.0, "w": 240.0, "h": 176.0, "fill": "gray"}
+- {"id": "396:2611", "s": "ELLIPSE", "t": "Unique Artifact stolen", "x": 24734.0, "y": 5693.0, "w": 240.0, "h": 176.0, "fill": "gray"}
+- {"id": "396:2476", "s": "ELLIPSE", "t": "Tournament Completion", "x": 25513.0, "y": 4881.0, "w": 240.0, "h": 176.0, "fill": "gray"}
+- {"id": "393:1828", "s": "ELLIPSE", "t": "Cathedral completion", "x": 26744.0, "y": 5845.0, "w": 208.0, "h": 176.0, "fill": "gray"}
+- {"id": "575:2943", "s": "ELLIPSE", "t": "Cathedral destroyed", "x": 27467.0, "y": 6352.0, "w": 208.0, "h": 176.0, "fill": "gray"}
+- {"id": "179:4430", "s": "ELLIPSE", "t": "Stations (dead cells)", "x": 23254.0, "y": 6693.5, "w": 208.0, "h": 176.0, "fill": "light-blue"}
+- {"id": "179:4878", "s": "ELLIPSE", "t": "Threatened cells", "x": 23254.0, "y": 6107.5, "w": 208.0, "h": 176.0, "fill": "light-blue"}
+- {"id": "179:4457", "s": "ELLIPSE", "t": "New cells", "x": 23254.0, "y": 5604.0, "w": 208.0, "h": 176.0, "fill": "light-blue"}
+- {"id": "513:3376", "s": "ELLIPSE", "t": "Holy cells (has cathedral)", "x": 23254.0, "y": 5841.9, "w": 208.0, "h": 176.0, "fill": "light-blue"}
+- {"id": "179:4617", "s": "ELLIPSE", "t": "Weakened cells", "x": 23254.0, "y": 6351.5, "w": 208.0, "h": 176.0, "fill": "light-blue"}
+- {"id": "179:3405", "s": "ELLIPSE", "t": "rare life sightings", "x": 21544.0, "y": 6703.0, "w": 208.0, "h": 176.0, "fill": "orange"}
+- {"id": "179:3747", "s": "ELLIPSE", "t": "Experimental results and observations", "x": 21904.0, "y": 7079.0, "w": 208.0, "h": 176.0, "fill": "orange"}
+- {"id": "179:3455", "s": "ELLIPSE", "t": "Shipping details", "x": 21042.0, "y": 6303.0, "w": 208.0, "h": 176.0, "fill": "orange"}
+- {"id": "179:4506", "s": "ELLIPSE", "t": "Station distress", "x": 20448.0, "y": 6303.0, "w": 208.0, "h": 176.0, "fill": "orange"}
+- {"id": "179:4346", "s": "ELLIPSE", "t": "criminal activity", "x": 21952.0, "y": 6314.0, "w": 208.0, "h": 176.0, "fill": "orange"}
+- {"id": "53:3298", "s": "ELLIPSE", "t": "Faction", "x": 13762.0, "y": 3893.3, "w": 176.0, "h": 176.0, "fill": "blue"}
+- {"id": "53:3404", "s": "ELLIPSE", "t": "Faction clout", "x": 13746.0, "y": 4430.3, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "53:3405", "s": "HEXAGON", "t": "Faction specific privilages", "x": 14004.0, "y": 4445.0, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "61:2807", "s": "SQUARE", "t": "Play the Daily Minigame", "x": 14004.0, "y": 4660.0, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "61:2823", "s": "SQUARE", "t": "Play the Daily Minigame", "x": 14241.0, "y": 6846.0, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "61:1105", "s": "HEXAGON", "t": "Faction specific privilages", "x": 13396.0, "y": 8222.3, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "53:3467", "s": "SQUARE", "t": "View Daily challenge faction leaderboard", "x": 14009.0, "y": 4230.0, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "61:1106", "s": "SQUARE", "t": "View Daily challenge faction leaderboard", "x": 13401.0, "y": 8001.3, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "59:6647", "s": "SQUARE", "t": "Invite faction to squad", "x": 14274.0, "y": 4230.0, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "61:1107", "s": "SQUARE", "t": "Invite faction to squad", "x": 13396.0, "y": 8456.3, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "56:4567", "s": "SQUARE", "t": "Send emissary (invite to faction)", "x": 15167.0, "y": 3161.3, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "61:1108", "s": "SQUARE", "t": "Send emissary (invite to faction)", "x": 14098.0, "y": 6601.0, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "56:4245", "s": "SQUARE", "t": "Bid on faction artifacts", "x": 13220.0, "y": 4549.0, "w": 176.0, "h": 176.0, "fill": "light-pink"}
+- {"id": "47:741", "s": "TEXT", "t": "What players can do", "x": 13259.0, "y": 2397.0, "w": 599.0, "h": 96.0}
+- {"id": "68:917", "s": "SQUARE", "t": "Each Line represents an app shell experience, that leads to a game play experience, yielding rewards related to the next app shell experience.", "x": 9249.0, "y": 5599.0, "w": 1451.0, "h": 384.0, "fill": "medium-gray"}
+- {"id": "61:2753", "s": "SQUARE", "t": "Upgrade Artifacts", "x": 13400.0, "y": 7335.3, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "61:2865", "s": "SQUARE", "t": "Send Friend request using friend Code", "x": 10261.0, "y": 8953.0, "w": 176.0, "h": 189.3, "fill": "light-pink"}
+- {"id": "56:3867", "s": "SQUARE", "t": "Play/preview\n(often not listed)", "x": 11153.0, "y": 3146.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "57:4933", "s": "SQUARE", "t": "", "x": 10557.0, "y": 2314.0, "w": 1349.0, "h": 775.0, "fill": "medium-gray", "in": "94:1005"}
+- {"id": "51:2920", "s": "TEXT", "t": "Shape Key", "x": 11123.0, "y": 2390.3, "w": 312.0, "h": 96.0, "in": "94:1005"}
+- {"id": "47:742", "s": "ELLIPSE", "t": "Thing that does stuff", "x": 10595.0, "y": 2713.0, "w": 176.0, "h": 176.0, "fill": "green", "in": "94:1005"}
+- {"id": "48:809", "s": "ELLIPSE", "t": "(optional) thing you potentially get by doing stuff", "x": 11618.0, "y": 2765.0, "w": 215.0, "h": 255.0, "fill": "white", "in": "94:1005"}
+- {"id": "47:745", "s": "SQUARE", "t": "What players do (potentially with stuff)", "x": 11144.0, "y": 2497.0, "w": 176.0, "h": 176.0, "fill": "white", "in": "94:1005"}
+- {"id": "28:293", "s": "HEXAGON", "t": "Thing players get that is a way to get things", "x": 11618.0, "y": 2390.0, "w": 212.0, "h": 176.0, "fill": "white", "in": "94:1005"}
+- {"id": "65:4207", "s": "TRIANGLE_UP", "t": "New specific thing that helps user journey", "x": 10626.0, "y": 2358.0, "w": 208.0, "h": 240.0, "fill": "white", "in": "94:1005"}
+- {"id": "57:4949", "s": "SQUARE", "t": "", "x": 10446.0, "y": 3404.0, "w": 1506.0, "h": 1381.0, "fill": "medium-gray", "in": "234:1398"}
+- {"id": "28:298", "s": "ELLIPSE", "t": "Currency or Progression", "x": 10864.0, "y": 3738.7, "w": 212.0, "h": 176.0, "fill": "green", "in": "234:1398"}
+- {"id": "28:299", "s": "ELLIPSE", "t": "Effects Squad Build", "x": 10886.0, "y": 3490.7, "w": 176.0, "h": 176.0, "fill": "blue", "in": "234:1398"}
+- {"id": "28:300", "s": "ELLIPSE", "t": "Cosmetics", "x": 10882.0, "y": 4526.7, "w": 176.0, "h": 176.0, "fill": "pink", "in": "234:1398"}
+- {"id": "28:301", "s": "ELLIPSE", "t": "Personalization, toys, and minigames", "x": 10842.0, "y": 4266.7, "w": 256.0, "h": 176.0, "fill": "violet", "in": "234:1398"}
+- {"id": "28:302", "s": "ELLIPSE", "t": "Story, experiences,and privilages", "x": 10862.0, "y": 3988.7, "w": 208.0, "h": 203.0, "fill": "teal", "in": "234:1398"}
+- {"id": "28:304", "s": "SQUARE", "t": "Hanger", "x": 11196.0, "y": 3487.0, "w": 176.0, "h": 176.0, "fill": "light-blue", "in": "234:1398"}
+- {"id": "28:305", "s": "SQUARE", "t": "Port", "x": 11196.0, "y": 4527.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "234:1398"}
+- {"id": "28:307", "s": "SQUARE", "t": "Arcade", "x": 11412.0, "y": 3914.7, "w": 176.0, "h": 176.0, "fill": "light-violet", "in": "234:1398"}
+- {"id": "42:376", "s": "SQUARE", "t": "Ark", "x": 11196.0, "y": 3745.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "234:1398"}
+- {"id": "28:308", "s": "SQUARE", "t": "Home", "x": 11196.0, "y": 4007.0, "w": 176.0, "h": 176.0, "fill": "light-yellow", "in": "234:1398"}
+- {"id": "234:1305", "s": "SQUARE", "t": "Profile", "x": 11196.0, "y": 4266.7, "w": 176.0, "h": 176.0, "fill": "light-red", "in": "234:1398"}
+- {"id": "28:311", "s": "TEXT", "t": "Color Key", "x": 11506.0, "y": 3547.5, "w": 284.0, "h": 96.0, "in": "234:1398"}
+- {"id": "51:2912", "s": "SQUARE", "t": "Gameplay", "x": 11628.0, "y": 3972.7, "w": 256.0, "h": 228.0, "fill": "light-teal", "in": "234:1398"}
+- {"id": "234:1306", "s": "SQUARE", "t": "Mission", "x": 11412.0, "y": 4111.7, "w": 176.0, "h": 153.0, "fill": "light-orange", "in": "234:1398"}
+- {"id": "83:1331", "s": "TRIANGLE_UP", "t": "Gain from XP track directed by CTA", "x": 10562.0, "y": 4225.7, "w": 208.0, "h": 240.0, "fill": "yellow", "in": "234:1398"}
+- {"id": "83:1339", "s": "TRIANGLE_UP", "t": "Start", "x": 10534.0, "y": 3716.7, "w": 208.0, "h": 176.0, "fill": "green", "in": "234:1398"}
+- {"id": "83:1360", "s": "TRIANGLE_UP", "t": "Gain in the intended fashion", "x": 10547.0, "y": 3994.7, "w": 208.0, "h": 192.0, "fill": "teal", "in": "234:1398"}
+- {"id": "65:4345", "s": "TRIANGLE_UP", "t": "Hangar unlocked from playing lobby", "x": 11496.0, "y": 6089.0, "w": 208.0, "h": 240.0, "fill": "yellow"}
+- {"id": "65:4401", "s": "TRIANGLE_UP", "t": "Serpent from XP track earned from upgrading a vessel", "x": 9833.0, "y": 6618.0, "w": 208.0, "h": 288.0, "fill": "yellow"}
+- {"id": "65:4414", "s": "TRIANGLE_UP", "t": "Cellular Brawl minigame and Arcade from serpent training", "x": 11222.0, "y": 6640.0, "w": 243.0, "h": 240.0, "fill": "yellow"}
+- {"id": "68:908", "s": "TRIANGLE_UP", "t": "Elemental Crystals from training", "x": 10773.0, "y": 6372.0, "w": 208.0, "h": 192.0, "fill": "teal"}
+- {"id": "83:1499", "s": "TRIANGLE_UP", "t": "Ark unlocks from enough Element crystals", "x": 11484.0, "y": 6336.0, "w": 208.0, "h": 240.0, "fill": "yellow"}
+- {"id": "65:4477", "s": "TRIANGLE_UP", "t": "Vessle purchasing unlocks from gaining omnicrystals", "x": 10992.0, "y": 7282.0, "w": 243.0, "h": 288.0, "fill": "yellow"}
+- {"id": "88:986", "s": "TRIANGLE_UP", "t": "Unlock pilot features from purchasing a vessel", "x": 10490.0, "y": 7590.0, "w": 243.0, "h": 288.0, "fill": "yellow"}
+- {"id": "65:4584", "s": "TRIANGLE_UP", "t": "omni crystals granted from daily challenge", "x": 10742.0, "y": 7306.0, "w": 208.0, "h": 240.0, "fill": "teal"}
+- {"id": "65:4597", "s": "TRIANGLE_UP", "t": "Daily challenge unlocked by playing cellular brawl", "x": 10960.0, "y": 6934.0, "w": 208.0, "h": 288.0, "fill": "yellow"}
+- {"id": "65:4511", "s": "TRIANGLE_UP", "t": "Mission unlocks when they have pilots for each vessel to complete a squad", "x": 11358.0, "y": 7863.0, "w": 282.0, "h": 288.0, "fill": "yellow"}
+- {"id": "65:4523", "s": "TRIANGLE_UP", "t": "Episode unlocks when they complete first mission", "x": 11063.0, "y": 8250.0, "w": 208.0, "h": 288.0, "fill": "yellow"}
+- {"id": "65:4546", "s": "TRIANGLE_UP", "t": "Special friend invites unlocked with purchase of episode using free token", "x": 11197.0, "y": 8572.0, "w": 243.0, "h": 288.0, "fill": "yellow"}
+- {"id": "65:4332", "s": "TRIANGLE_UP", "t": "Sparrow", "x": 9205.0, "y": 6108.0, "w": 208.0, "h": 176.0, "fill": "green"}
+- {"id": "109:795", "s": "SQUARE", "t": "Prisms and health prisms", "x": 10056.0, "y": 6377.0, "w": 176.0, "h": 176.0, "fill": "light-teal"}
+- {"id": "109:837", "s": "SQUARE", "t": "Cells - membrane, nucleus, cytoplasm (shards)", "x": 10187.0, "y": 6656.0, "w": 176.0, "h": 212.0, "fill": "light-teal"}
+- {"id": "116:1039", "s": "HEXAGON", "t": "Thief", "x": 16724.0, "y": 4629.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "396:2619", "s": "HEXAGON", "t": "Thief", "x": 24350.0, "y": 5892.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "166:2881", "s": "HEXAGON", "t": "Thief", "x": 20784.0, "y": 6303.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "214:1360", "s": "HEXAGON", "t": "Thief", "x": 18892.0, "y": 7161.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "179:4422", "s": "HEXAGON", "t": "Thief", "x": 22896.0, "y": 6806.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "179:4696", "s": "HEXAGON", "t": "Punk", "x": 22896.0, "y": 6579.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "141:912", "s": "HEXAGON", "t": "Punk", "x": 16724.0, "y": 4856.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "398:2677", "s": "HEXAGON", "t": "Punk", "x": 25103.0, "y": 5287.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "179:4529", "s": "HEXAGON", "t": "Punk", "x": 20120.0, "y": 6303.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "402:3535", "s": "HEXAGON", "t": "Punk", "x": 19398.0, "y": 5199.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "179:3694", "s": "HEXAGON", "t": "Criminals", "x": 19395.0, "y": 5638.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "141:915", "s": "HEXAGON", "t": "Activist", "x": 16724.0, "y": 4402.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "398:2678", "s": "HEXAGON", "t": "Activist", "x": 25822.0, "y": 6475.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "179:4594", "s": "HEXAGON", "t": "Activist", "x": 22896.0, "y": 6352.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "176:3172", "s": "HEXAGON", "t": "Activist", "x": 19398.0, "y": 6329.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "141:918", "s": "HEXAGON", "t": "Hunter", "x": 16724.0, "y": 3939.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "179:3356", "s": "HEXAGON", "t": "Hunter", "x": 21164.0, "y": 6703.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "179:4449", "s": "HEXAGON", "t": "Hunter", "x": 22896.0, "y": 5604.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "395:2061", "s": "HEXAGON", "t": "Hunter", "x": 24586.0, "y": 7033.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "403:3613", "s": "HEXAGON", "t": "Hunter", "x": 19792.0, "y": 6278.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "141:881", "s": "HEXAGON", "t": "Pirate", "x": 16724.0, "y": 4165.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "398:2679", "s": "HEXAGON", "t": "Pirate", "x": 24350.0, "y": 5605.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "176:3343", "s": "HEXAGON", "t": "Pirate", "x": 21256.0, "y": 6100.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "214:1180", "s": "HEXAGON", "t": "Pirate", "x": 18282.0, "y": 5631.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "116:1047", "s": "HEXAGON", "t": "Athlete", "x": 16724.0, "y": 6113.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "396:2468", "s": "HEXAGON", "t": "Athlete", "x": 25049.0, "y": 4881.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "179:3639", "s": "HEXAGON", "t": "Athlete", "x": 19012.0, "y": 5862.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "179:3647", "s": "HEXAGON", "t": "Athlete", "x": 19395.0, "y": 5872.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "141:1110", "s": "HEXAGON", "t": "First responder", "x": 16724.0, "y": 6678.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "396:2444", "s": "HEXAGON", "t": "First responder", "x": 25962.0, "y": 5287.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "179:3774", "s": "HEXAGON", "t": "First responder", "x": 19014.0, "y": 5404.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "179:3782", "s": "HEXAGON", "t": "everyone", "x": 19395.0, "y": 5404.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "141:1066", "s": "HEXAGON", "t": "Contractor", "x": 16724.0, "y": 5881.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "396:2506", "s": "HEXAGON", "t": "Contractor", "x": 26369.0, "y": 5946.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "408:4319", "s": "HEXAGON", "t": "Contractor", "x": 23652.0, "y": 5892.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "166:2973", "s": "HEXAGON", "t": "Contractor", "x": 18926.0, "y": 6447.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "141:1074", "s": "HEXAGON", "t": "Merchant", "x": 16724.0, "y": 5187.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "396:2397", "s": "HEXAGON", "t": "Merchant", "x": 25534.0, "y": 6299.5, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "179:4831", "s": "HEXAGON", "t": "Merchant", "x": 23632.0, "y": 6830.5, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "214:1181", "s": "HEXAGON", "t": "Merchant", "x": 18663.0, "y": 5626.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "179:3832", "s": "HEXAGON", "t": "Merchant", "x": 21968.0, "y": 5924.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "141:1077", "s": "HEXAGON", "t": "Bounty Hunter", "x": 16724.0, "y": 5417.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "396:2587", "s": "HEXAGON", "t": "Bounty Hunter", "x": 25969.0, "y": 4900.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "179:3686", "s": "HEXAGON", "t": "Bounty Hunter", "x": 19006.0, "y": 5633.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "179:4389", "s": "HEXAGON", "t": "Bounty Hunter", "x": 22416.0, "y": 6314.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "116:1247", "s": "HEXAGON", "t": "Gatherer", "x": 16724.0, "y": 5649.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "179:4602", "s": "HEXAGON", "t": "Gatherer", "x": 23644.0, "y": 6284.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "179:3606", "s": "HEXAGON", "t": "Gatherer", "x": 22336.0, "y": 7079.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "176:3240", "s": "HEXAGON", "t": "Gatherer", "x": 19398.0, "y": 6110.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "396:2543", "s": "HEXAGON", "t": "Gatherer", "x": 26127.0, "y": 6664.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "116:1055", "s": "HEXAGON", "t": "Researcher", "x": 16724.0, "y": 7131.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "396:2296", "s": "HEXAGON", "t": "Researcher", "x": 25631.0, "y": 7689.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "179:3594", "s": "HEXAGON", "t": "Researcher", "x": 21560.0, "y": 7079.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "403:3554", "s": "HEXAGON", "t": "Researcher", "x": 19014.0, "y": 6110.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "141:1210", "s": "HEXAGON", "t": "Preservationist", "x": 16716.0, "y": 6895.0, "w": 200.0, "h": 176.0, "fill": "teal"}
+- {"id": "393:1851", "s": "HEXAGON", "t": "Preservationist", "x": 27161.0, "y": 6840.0, "w": 200.0, "h": 176.0, "fill": "teal"}
+- {"id": "179:3622", "s": "HEXAGON", "t": "Preservationist", "x": 21912.0, "y": 6703.0, "w": 200.0, "h": 176.0, "fill": "teal"}
+- {"id": "166:2981", "s": "HEXAGON", "t": "Preservationist", "x": 19386.0, "y": 6806.0, "w": 200.0, "h": 176.0, "fill": "teal"}
+- {"id": "179:4870", "s": "HEXAGON", "t": "Preservationist", "x": 22896.0, "y": 6107.5, "w": 200.0, "h": 176.0, "fill": "teal"}
+- {"id": "141:1250", "s": "HEXAGON", "t": "Priest", "x": 16724.0, "y": 7370.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "166:3029", "s": "HEXAGON", "t": "Priest", "x": 19398.0, "y": 6574.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "393:1908", "s": "HEXAGON", "t": "Priest", "x": 26369.0, "y": 5635.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "513:3394", "s": "HEXAGON", "t": "Priest", "x": 22896.0, "y": 5841.9, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "166:2835", "s": "HEXAGON", "t": "Priest", "x": 20448.0, "y": 6703.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "141:1178", "s": "HEXAGON", "t": "Aristocrat", "x": 16716.0, "y": 6454.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "179:4664", "s": "HEXAGON", "t": "Aristocrat", "x": 23652.0, "y": 6527.5, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "393:1890", "s": "HEXAGON", "t": "Aristocrat", "x": 25182.0, "y": 5812.5, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "214:1223", "s": "HEXAGON", "t": "Aristocrat", "x": 19387.0, "y": 7054.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "245:1436", "s": "HEXAGON", "t": "Aristocrat", "x": 21576.0, "y": 6287.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "116:1338", "s": "SQUARE", "t": "Decide territory spread, Bid on lifeform information (Specific Lifeforms to harvest)", "x": 17448.0, "y": 5654.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "141:1371", "s": "SQUARE", "t": "Decide territory hunt, bid on criminal sightings", "x": 17444.0, "y": 5422.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "141:1389", "s": "SQUARE", "t": "Decide which regions to service, Bid on Shortage and surplus information (specific things to transport)", "x": 17448.0, "y": 5192.0, "w": 176.0, "h": 200.0, "fill": "light-violet"}
+- {"id": "141:1353", "s": "SQUARE", "t": "Decide territory spread, Bid on other mission types", "x": 17448.0, "y": 5886.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "116:1215", "s": "SQUARE", "t": "join a tournament, increase territory", "x": 17448.0, "y": 6118.0, "w": 176.0, "h": 176.0, "fill": "light-blue"}
+- {"id": "116:1231", "s": "SQUARE", "t": "accept a sponsor, Define something about spectator counts", "x": 17692.0, "y": 6118.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "116:1346", "s": "SQUARE", "t": "Define your primary cash crop", "x": 17692.0, "y": 5654.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "166:2711", "s": "SQUARE", "t": "Harvesting mining mission.", "x": 16980.0, "y": 5654.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "141:1373", "s": "SQUARE", "t": "Define the crime you want to reduce", "x": 17692.0, "y": 5422.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "141:1391", "s": "SQUARE", "t": "Define the good your faction can always procure", "x": 17692.0, "y": 5192.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "141:1355", "s": "SQUARE", "t": "Define the type of contractor", "x": 17692.0, "y": 5886.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "141:1638", "s": "ELLIPSE", "t": "Form a team identity within the faction. Invite members to your crew.", "x": 17204.0, "y": 3677.0, "w": 176.0, "h": 176.0, "fill": "light-blue"}
+- {"id": "215:1431", "s": "ELLIPSE", "t": "crews = 6 people. difficulty range", "x": 16996.0, "y": 2877.0, "w": 176.0, "h": 176.0, "fill": "light-blue"}
+- {"id": "141:1722", "s": "ELLIPSE", "t": "Find people to play with repeatedly (teams). suggest team members.", "x": 16964.0, "y": 3681.5, "w": 176.0, "h": 167.0, "fill": "light-blue"}
+- {"id": "156:1886", "s": "ELLIPSE", "t": "Enter the pool available to fill teams by spending prisms", "x": 16724.0, "y": 3677.0, "w": 176.0, "h": 176.0, "fill": "light-teal"}
+- {"id": "141:1646", "s": "ELLIPSE", "t": "Assign crews to generals and define faction goals among a list that determines their competing factions", "x": 17692.0, "y": 3655.5, "w": 176.0, "h": 271.0, "fill": "light-violet"}
+- {"id": "156:1941", "s": "HEXAGON", "t": "Low performing factions have automatic power shuffle for leaders.", "x": 17692.0, "y": 3445.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "156:1950", "s": "HEXAGON", "t": "Low performing generals have automatic power shuffle.", "x": 17444.0, "y": 3445.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "156:2022", "s": "HEXAGON", "t": "privileges up to here are not lost with clout", "x": 17044.0, "y": 3604.0, "w": 176.0, "h": 176.0, "fill": "light-blue"}
+- {"id": "156:2042", "s": "HEXAGON", "t": "As long as you have a pilot connected to this faction you have this privilege", "x": 16724.0, "y": 3445.0, "w": 176.0, "h": 176.0, "fill": "light-teal"}
+- {"id": "141:1666", "s": "ELLIPSE", "t": "Make map decisions that influence available missions for multiple crews and bid on intel", "x": 17444.0, "y": 3639.5, "w": 176.0, "h": 251.0, "fill": "light-violet"}
+- {"id": "140:871", "s": "SQUARE", "t": "Choose stations to harrass. Bid on station Distress intel (specific types of conflict)", "x": 17444.0, "y": 4861.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "176:3224", "s": "SQUARE", "t": "Vandalize turrets in dying cells", "x": 16964.0, "y": 4856.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "141:1407", "s": "SQUARE", "t": "Setup patrol routes", "x": 17448.0, "y": 6695.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "141:1443", "s": "SQUARE", "t": "Choose what gets protected", "x": 17440.0, "y": 6459.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "141:1461", "s": "SQUARE", "t": "Bid on new sightings between flora, fauna, cell types. Pick new territory to catalogue", "x": 17448.0, "y": 7138.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "141:1479", "s": "SQUARE", "t": "Bid on rare species sightings. Choose regions to protect, take over, and which to contract taking over.", "x": 17452.0, "y": 6904.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "141:1497", "s": "SQUARE", "t": "Choose the structures that your faction will build and where they build. Bid on cell traffic information.", "x": 17448.0, "y": 7385.0, "w": 176.0, "h": 200.0, "fill": "white"}
+- {"id": "164:2639", "s": "SQUARE", "t": "Build, maintain blue structures that provide different crystals types on refresh rates that are a function of size, complexity, and current integrity.", "x": 16996.0, "y": 7370.0, "w": 176.0, "h": 248.0, "fill": "white"}
+- {"id": "141:885", "s": "SQUARE", "t": "Choose patrol cells. Bid on shipping intel (specific things to steal)", "x": 17444.0, "y": 4170.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "141:1299", "s": "SQUARE", "t": "Choose regions to steal from, Bid on Station intel (specific things to steal)", "x": 17444.0, "y": 4634.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "141:1317", "s": "SQUARE", "t": "Choose hunting grounds, Bid on Lifeform, artifact, information intel (specific things to hunt)", "x": 17444.0, "y": 3944.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "141:1335", "s": "SQUARE", "t": "Choose cells to liberate, Bid on cell distress intel (specific types of conflict or egregious killing of lifeforms)", "x": 17444.0, "y": 4407.0, "w": 176.0, "h": 200.0, "fill": "light-violet"}
+- {"id": "140:873", "s": "SQUARE", "t": "Define their faction’s cause", "x": 17684.0, "y": 4861.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "141:1409", "s": "SQUARE", "t": "Decides between cleaning up the Hypersea from punk mischief, answering distress, repairing churches.", "x": 17692.0, "y": 6683.0, "w": 176.0, "h": 200.0, "fill": "white"}
+- {"id": "141:1445", "s": "SQUARE", "t": "Decide where new Stations are formed", "x": 17684.0, "y": 6459.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "346:1551", "s": "SQUARE", "t": "Leaders get a station/ Members get station perks", "x": 17940.0, "y": 6459.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "346:1595", "s": "SQUARE", "t": "Leaders get a trade route / members get route perks", "x": 17940.0, "y": 5192.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "346:1603", "s": "SQUARE", "t": "Leaders get an unexplored region/ members get region perks", "x": 17940.0, "y": 3944.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "141:1463", "s": "SQUARE", "t": "Create media that gets shared on the website and the more likes the better faction ranking", "x": 17692.0, "y": 7138.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "141:1481", "s": "SQUARE", "t": "Determine which species the faction wants to protect. If cataclysms occur in their territory it is an automatic demotion.", "x": 17696.0, "y": 6904.0, "w": 176.0, "h": 200.0, "fill": "white"}
+- {"id": "141:1499", "s": "SQUARE", "t": "Choose whether your faction provoke cataclysms or other grand missions", "x": 17692.0, "y": 7385.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "164:2667", "s": "SQUARE", "t": "If chain length of one domain of cells exceeds X cataclysm occurs and destroys the whole chain.", "x": 17940.0, "y": 6916.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "164:2703", "s": "SQUARE", "t": "Cataloging unique information about new content. generating migration and growth information bought by gatherers", "x": 16996.0, "y": 7131.0, "w": 176.0, "h": 224.0, "fill": "white"}
+- {"id": "164:2695", "s": "SQUARE", "t": "Aggro fuana and kite them from ruby or gold cells adjacent to jade middle chain links. Easier missions are breaking up ruby and gold chains.", "x": 17000.0, "y": 6895.0, "w": 176.0, "h": 224.0, "fill": "white"}
+- {"id": "141:887", "s": "SQUARE", "t": "define things they want to hoard or be known for (reputation)", "x": 17684.0, "y": 4170.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "141:1301", "s": "SQUARE", "t": "choose between priceless artifacts, anonymity, heists", "x": 17684.0, "y": 4634.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "141:1319", "s": "SQUARE", "t": "define their factions primary thrill", "x": 17684.0, "y": 3944.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "141:1337", "s": "SQUARE", "t": "Define their faction’s cause", "x": 17684.0, "y": 4407.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "164:2408", "s": "SQUARE", "t": "Explore Mission", "x": 16484.0, "y": 3939.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "346:1636", "s": "SQUARE", "t": "Notoriety determines faction rank", "x": 16244.0, "y": 4477.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "346:1653", "s": "SQUARE", "t": "Wealth determines faction rank", "x": 16244.0, "y": 5753.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "346:1676", "s": "SQUARE", "t": "Status determines faction rank", "x": 16228.0, "y": 6904.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "164:2465", "s": "ELLIPSE", "t": "Terminal clout and reward multiplier are based on bounty", "x": 16244.0, "y": 3939.0, "w": 176.0, "h": 176.0, "fill": "pink"}
+- {"id": "164:2409", "s": "ELLIPSE", "t": "These are the factions that will recruit and reward with prisms", "x": 16484.0, "y": 3677.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "164:2410", "s": "SQUARE", "t": "Escort Mission", "x": 16484.0, "y": 5187.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "166:2756", "s": "SQUARE", "t": "Protect Mission", "x": 16476.0, "y": 6454.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "164:2486", "s": "ELLIPSE", "t": "Clout is based on omincrystals earned for faction", "x": 16244.0, "y": 5192.0, "w": 176.0, "h": 176.0, "fill": "yellow"}
+- {"id": "164:2411", "s": "ELLIPSE", "t": "Rank is based on individual promotion", "x": 16236.0, "y": 6454.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "179:4583", "s": "TEXT", "t": "Inter-faction interactions", "x": 18817.0, "y": 4835.0, "w": 252.0, "h": 120.0}
+- {"id": "179:4820", "s": "TEXT", "t": "Faction privileges by rank", "x": 17044.0, "y": 3248.5, "w": 496.0, "h": 60.0}
+- {"id": "179:4584", "s": "TEXT", "t": "Faction-resource interactions", "x": 21544.0, "y": 5550.5, "w": 336.0, "h": 120.0}
+- {"id": "214:1212", "s": "TEXT", "t": "Faction-cell interactions", "x": 23190.0, "y": 5076.0, "w": 336.0, "h": 120.0}
+- {"id": "393:1753", "s": "TEXT", "t": "Faction-Key Event interactions", "x": 24632.0, "y": 4531.0, "w": 336.0, "h": 120.0}
+- {"id": "179:4817", "s": "SQUARE", "t": "", "x": 20383.0, "y": 5004.0, "w": 608.0, "h": 799.0, "fill": "light-gray", "in": "403:4083"}
+- {"id": "179:3397", "s": "ELLIPSE", "t": "Information", "x": 20727.0, "y": 5339.0, "w": 208.0, "h": 176.0, "fill": "orange", "in": "403:4083"}
+- {"id": "179:4786", "s": "ELLIPSE", "t": "Physical Goods", "x": 20727.0, "y": 5563.0, "w": 208.0, "h": 176.0, "fill": "blue", "in": "403:4083"}
+- {"id": "393:1772", "s": "ELLIPSE", "t": "Cells", "x": 20727.0, "y": 5118.0, "w": 208.0, "h": 176.0, "fill": "light-blue", "in": "403:4083"}
+- {"id": "179:4760", "s": "TEXT", "t": "Key", "x": 20465.0, "y": 5261.6, "w": 470.4, "h": 84.0, "in": "403:4083"}
+- {"id": "249:1468", "s": "ELLIPSE", "t": "Story elements", "x": 9531.0, "y": 5119.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "858:3239", "s": "ELLIPSE", "t": "Fly-by-numbers drawing", "x": 9531.0, "y": 5348.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "403:3916", "s": "SQUARE", "t": "", "x": 27228.0, "y": 5114.0, "w": 1264.0, "h": 748.0, "fill": "white", "in": "403:4082"}
+- {"id": "403:3908", "s": "ELLIPSE", "t": "Key events (add to pilot history)", "x": 27748.0, "y": 5334.0, "w": 223.9, "h": 176.0, "fill": "gray", "in": "403:4082"}
+- {"id": "411:2197", "s": "ELLIPSE", "t": "non recorded events", "x": 28012.0, "y": 5141.0, "w": 223.9, "h": 176.0, "fill": "light-gray", "in": "403:4082"}
+- {"id": "403:3935", "s": "HEXAGON", "t": "Triggering Faction", "x": 27278.0, "y": 5338.0, "w": 189.5, "h": 176.0, "fill": "white", "in": "403:4082"}
+- {"id": "403:3958", "s": "HEXAGON", "t": "Preventing Faction", "x": 27765.7, "y": 5665.0, "w": 189.5, "h": 176.0, "fill": "white", "in": "403:4082"}
+- {"id": "403:3966", "s": "HEXAGON", "t": "Responding Faction", "x": 28252.0, "y": 5338.0, "w": 189.5, "h": 176.0, "fill": "white", "in": "403:4082"}
+- {"id": "403:3924", "s": "TEXT", "t": "Key", "x": 27590.2, "y": 5232.6, "w": 506.4, "h": 84.0, "in": "403:4082"}
+- {"id": "404:4089", "s": "TEXT", "t": "Faction Decisions", "x": 30412.0, "y": 4511.0, "w": 325.0, "h": 60.0}
+- {"id": "613:2838", "s": "ELLIPSE", "t": "Cataclysm depowers Cosmic Shore", "x": 23644.0, "y": 8392.5, "w": 208.0, "h": 204.0, "fill": "gray"}
+- {"id": "613:2845", "s": "ELLIPSE", "t": "Manta King Kaiju Death and birth of baby manta kaiju", "x": 24940.0, "y": 8324.5, "w": 208.0, "h": 255.0, "fill": "gray"}
+- {"id": "613:2852", "s": "ELLIPSE", "t": "New Manta Class Developed", "x": 25534.0, "y": 8463.0, "w": 240.0, "h": 176.0, "fill": "gray"}
+- {"id": "625:2976", "s": "ELLIPSE", "t": "Catch Pirate captain with tracker from bounty hunter who splits reward", "x": 26076.0, "y": 8397.0, "w": 240.0, "h": 307.0, "fill": "gray"}
+- {"id": "664:2887", "s": "ELLIPSE", "t": "", "x": 26700.0, "y": 8427.0, "w": 240.0, "h": 176.0, "fill": "gray"}
+- {"id": "613:2877", "s": "ELLIPSE", "t": "King Manta Kaiju discovery", "x": 24468.0, "y": 8463.0, "w": 208.0, "h": 176.0, "fill": "gray"}
+- {"id": "613:2902", "s": "ELLIPSE", "t": "Introduction to Cosmic Shore", "x": 23072.0, "y": 8503.0, "w": 208.0, "h": 176.0, "fill": "light-gray"}
+- {"id": "613:3056", "s": "ELLIPSE", "t": "Refugees relocated", "x": 24044.0, "y": 8240.0, "w": 208.0, "h": 176.0, "fill": "light-gray"}
+- {"id": "613:3150", "s": "SPEECH_BUBBLE", "t": "", "x": 24940.0, "y": 8666.0, "w": 208.0, "h": 176.0, "fill": "gray"}
+- {"id": "622:2885", "s": "ELLIPSE", "t": "Cornelius becomes a Kaiju hunter", "x": 25148.0, "y": 8095.0, "w": 208.0, "h": 176.0, "fill": "light-gray"}
+- {"id": "622:2936", "s": "ELLIPSE", "t": "researcher Pilot joins crew with shielding ability", "x": 25550.0, "y": 8751.0, "w": 208.0, "h": 255.0, "fill": "light-gray"}
+- {"id": "779:3854", "s": "SQUARE", "t": "", "x": 10276.0, "y": -1004.0, "w": 256.0, "h": 1500.0, "fill": "light-gray"}
+- {"id": "779:2881", "s": "SQUARE", "t": "", "x": 8977.0, "y": -6040.0, "w": 256.0, "h": 277.0, "fill": "violet"}
+- {"id": "779:3855", "s": "SQUARE", "t": "", "x": 9620.0, "y": -631.0, "w": 256.0, "h": 277.0, "fill": "violet"}
+- {"id": "779:2882", "s": "ELLIPSE", "t": "Vessels", "x": 9935.0, "y": -6414.0, "w": 176.0, "h": 178.3, "fill": "blue"}
+- {"id": "779:3856", "s": "ELLIPSE", "t": "Vessels", "x": 10035.0, "y": -1871.0, "w": 176.0, "h": 178.3, "fill": "blue"}
+- {"id": "779:2883", "s": "ELLIPSE", "t": "Vessels", "x": 13457.0, "y": -6132.7, "w": 176.0, "h": 178.3, "fill": "blue"}
+- {"id": "779:3857", "s": "ELLIPSE", "t": "Vessels", "x": 13791.0, "y": -1414.7, "w": 176.0, "h": 178.3, "fill": "blue"}
+- {"id": "779:3858", "s": "ELLIPSE", "t": "pilots", "x": 10323.0, "y": 233.0, "w": 176.0, "h": 176.0, "fill": "blue"}
+- {"id": "779:2887", "s": "SQUARE", "t": "click on CTA", "x": 8519.0, "y": -6371.7, "w": 176.0, "h": 176.0, "fill": "lime"}
+- {"id": "779:3859", "s": "SQUARE", "t": "click on CTA", "x": 8433.0, "y": -1808.0, "w": 176.0, "h": 176.0, "fill": "lime"}
+- {"id": "779:2890", "s": "ELLIPSE", "t": "omni crystals", "x": 9161.0, "y": -6393.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "779:3860", "s": "ELLIPSE", "t": "omni crystals", "x": 9118.0, "y": -1606.3, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "779:3861", "s": "ELLIPSE", "t": "elemental crystals (4 types)", "x": 9063.0, "y": -1029.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "779:3862", "s": "ELLIPSE", "t": "Color Sets", "x": 10323.0, "y": -907.7, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "779:3863", "s": "ELLIPSE", "t": "Music tracks", "x": 10323.0, "y": -221.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "779:2906", "s": "ELLIPSE", "t": "App shell functionality", "x": 9009.0, "y": -5993.0, "w": 212.0, "h": 176.0, "fill": "violet"}
+- {"id": "779:3864", "s": "ELLIPSE", "t": "App shell functionality", "x": 9652.0, "y": -584.0, "w": 212.0, "h": 176.0, "fill": "violet"}
+- {"id": "779:3865", "s": "ELLIPSE", "t": "Minigames", "x": 10322.0, "y": -678.7, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "839:3280", "s": "ELLIPSE", "t": "Paint-by-crystals template", "x": 10323.0, "y": -451.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "779:2912", "s": "ELLIPSE", "t": "Story progress", "x": 8793.0, "y": -6371.7, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "779:3867", "s": "SQUARE", "t": "", "x": 8665.0, "y": -1842.0, "w": 256.0, "h": 968.0, "fill": "light-gray", "in": "779:3866"}
+- {"id": "779:3868", "s": "ELLIPSE", "t": "Story progress", "x": 8707.0, "y": -1808.0, "w": 176.0, "h": 176.0, "fill": "green", "in": "779:3866"}
+- {"id": "779:3869", "s": "ELLIPSE", "t": "Prisms  (3 domains)", "x": 8705.0, "y": -1358.0, "w": 176.0, "h": 176.0, "fill": "green", "in": "779:3866"}
+- {"id": "779:3870", "s": "SQUARE", "t": "Purchase with fiat in Main track", "x": 9653.0, "y": -1213.0, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "779:2919", "s": "SQUARE", "t": "Earn through daily challenge", "x": 9474.0, "y": -6392.7, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "779:3871", "s": "SQUARE", "t": "Earn through daily challenge", "x": 9364.0, "y": -1727.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "779:2920", "s": "SQUARE", "t": "Earn through Main track", "x": 9345.0, "y": -5989.0, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "779:3872", "s": "SQUARE", "t": "Earn through Main track", "x": 9988.0, "y": -580.0, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "779:3873", "s": "SQUARE", "t": "Earn through training", "x": 9008.0, "y": -652.0, "w": 286.0, "h": 272.0, "fill": "light-blue"}
+- {"id": "779:3874", "s": "SQUARE", "t": "Buy Episode", "x": 10167.0, "y": -1213.0, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "779:3875", "s": "ELLIPSE", "t": "Episode token", "x": 9898.0, "y": -1213.0, "w": 208.0, "h": 176.0, "fill": "green"}
+- {"id": "779:2925", "s": "SQUARE", "t": "Purchase with omnicrystals after encountering", "x": 9920.0, "y": -6086.0, "w": 205.0, "h": 176.0, "fill": "light-green"}
+- {"id": "779:3876", "s": "SQUARE", "t": "Purchase with omnicrystals after encountering", "x": 10020.0, "y": -1543.0, "w": 205.0, "h": 176.0, "fill": "light-green"}
+- {"id": "779:3877", "s": "SQUARE", "t": "Elemental Conversion", "x": 9221.0, "y": -1358.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "779:3878", "s": "SQUARE", "t": "Prism Conversion", "x": 9008.0, "y": -1358.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "779:2929", "s": "TEXT", "t": "How players get stuff", "x": 8969.0, "y": -7329.0, "w": 627.0, "h": 96.0}
+- {"id": "779:3880", "s": "TEXT", "t": "How players get stuff", "x": 8926.0, "y": -2521.0, "w": 627.0, "h": 96.0}
+- {"id": "779:3881", "s": "ELLIPSE", "t": "elemental crystals (4 types)", "x": 15108.0, "y": -1333.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "779:3882", "s": "ELLIPSE", "t": "Music tracks", "x": 12897.0, "y": -679.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "779:2932", "s": "ELLIPSE", "t": "Minigames", "x": 13933.0, "y": -5671.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "779:3883", "s": "ELLIPSE", "t": "Minigames", "x": 14267.0, "y": -953.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "779:2933", "s": "ELLIPSE", "t": "Story progress", "x": 13585.0, "y": -6855.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "779:3884", "s": "ELLIPSE", "t": "Story progress", "x": 13542.0, "y": -2047.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "779:3885", "s": "SQUARE", "t": "Convert to omni crystals", "x": 15443.0, "y": -1050.3, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "779:2940", "s": "SQUARE", "t": "Get Main story track unlocks", "x": 13921.0, "y": -6855.0, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "779:3886", "s": "SQUARE", "t": "Get Main story track unlocks", "x": 13878.0, "y": -2047.0, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "779:2946", "s": "SQUARE", "t": "Play in lobby", "x": 12948.0, "y": -6513.7, "w": 176.0, "h": 189.3, "fill": "light-yellow"}
+- {"id": "779:3887", "s": "SQUARE", "t": "Play in lobby", "x": 12905.0, "y": -1705.7, "w": 176.0, "h": 189.3, "fill": "light-yellow"}
+- {"id": "779:2947", "s": "SQUARE", "t": "Inspect own profile", "x": 13165.0, "y": -6513.7, "w": 176.0, "h": 189.3, "fill": "light-red"}
+- {"id": "779:3888", "s": "SQUARE", "t": "Inspect own profile", "x": 13122.0, "y": -1705.7, "w": 176.0, "h": 189.3, "fill": "light-red"}
+- {"id": "779:2949", "s": "SQUARE", "t": "Send Friend request using friend Code", "x": 14046.0, "y": -6377.0, "w": 176.0, "h": 189.3, "fill": "light-pink"}
+- {"id": "779:3889", "s": "SQUARE", "t": "Send Friend request using friend Code", "x": 15108.0, "y": -1727.0, "w": 176.0, "h": 189.3, "fill": "light-pink"}
+- {"id": "779:2950", "s": "SQUARE", "t": "Change settings", "x": 12948.0, "y": -6822.0, "w": 176.0, "h": 189.3, "fill": "light-yellow"}
+- {"id": "779:3890", "s": "SQUARE", "t": "Change settings", "x": 12905.0, "y": -2014.0, "w": 176.0, "h": 189.3, "fill": "light-yellow"}
+- {"id": "779:3891", "s": "SQUARE", "t": "Get Episode unlocks", "x": 13878.0, "y": -1844.0, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "779:3892", "s": "ELLIPSE", "t": "Episode token", "x": 14460.0, "y": -1927.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "779:2959", "s": "ELLIPSE", "t": "omni crystals", "x": 12961.0, "y": -5655.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "779:3893", "s": "ELLIPSE", "t": "omni crystals", "x": 13295.0, "y": -937.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "779:2961", "s": "SQUARE", "t": "Purchase Vessel after encountering", "x": 13244.0, "y": -5655.0, "w": 213.0, "h": 176.0, "fill": "light-blue"}
+- {"id": "779:3894", "s": "SQUARE", "t": "Purchase Vessel after encountering", "x": 13578.0, "y": -937.0, "w": 213.0, "h": 176.0, "fill": "light-blue"}
+- {"id": "779:2962", "s": "SQUARE", "t": "Play daily challenge", "x": 13244.0, "y": -5398.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "779:3895", "s": "SQUARE", "t": "Play daily challenge", "x": 13578.0, "y": -680.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "779:3901", "s": "SQUARE", "t": "Buy Episode", "x": 14719.0, "y": -1927.0, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "779:3902", "s": "SQUARE", "t": "Buy Episode Token with fiat", "x": 14190.0, "y": -1927.0, "w": 176.0, "h": 176.0, "fill": "light-red"}
+- {"id": "779:2980", "s": "SQUARE", "t": "Play Minigame", "x": 14190.0, "y": -5782.0, "w": 304.0, "h": 278.0, "fill": "light-violet"}
+- {"id": "779:3904", "s": "SQUARE", "t": "Play Minigame", "x": 14524.0, "y": -1064.0, "w": 304.0, "h": 278.0, "fill": "light-violet"}
+- {"id": "779:2981", "s": "SQUARE", "t": "Train", "x": 13096.0, "y": -6183.0, "w": 304.0, "h": 278.0, "fill": "light-blue"}
+- {"id": "779:3905", "s": "SQUARE", "t": "Train", "x": 13430.0, "y": -1465.0, "w": 304.0, "h": 278.0, "fill": "light-blue"}
+- {"id": "779:2982", "s": "SQUARE", "t": "Configure", "x": 14190.0, "y": -5469.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "779:3906", "s": "SQUARE", "t": "Configure", "x": 14524.0, "y": -751.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "779:2983", "s": "SQUARE", "t": "Invite a friend", "x": 14190.0, "y": -5274.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "779:3907", "s": "SQUARE", "t": "Invite a friend", "x": 14524.0, "y": -556.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "779:3909", "s": "ELLIPSE", "t": "Color Sets", "x": 12897.0, "y": -948.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "779:3910", "s": "ELLIPSE", "t": "pilots", "x": 14014.0, "y": -1408.7, "w": 176.0, "h": 176.0, "fill": "blue"}
+- {"id": "779:3036", "s": "TEXT", "t": "What players can do", "x": 13834.0, "y": -7190.0, "w": 599.0, "h": 96.0}
+- {"id": "779:3913", "s": "TEXT", "t": "What players can do", "x": 13791.0, "y": -2382.0, "w": 599.0, "h": 96.0}
+- {"id": "779:3069", "s": "SQUARE", "t": "Play/preview\n(often not listed)", "x": 11728.0, "y": -6441.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "779:3926", "s": "SQUARE", "t": "Play/preview\n(often not listed)", "x": 11685.0, "y": -1633.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "779:3071", "s": "SQUARE", "t": "", "x": 11132.0, "y": -7273.0, "w": 1349.0, "h": 775.0, "fill": "medium-gray", "in": "779:3070"}
+- {"id": "779:3072", "s": "TEXT", "t": "Shape Key", "x": 11698.0, "y": -7196.7, "w": 312.0, "h": 96.0, "in": "779:3070"}
+- {"id": "779:3073", "s": "ELLIPSE", "t": "Thing that does stuff", "x": 11170.0, "y": -6874.0, "w": 176.0, "h": 176.0, "fill": "green", "in": "779:3070"}
+- {"id": "779:3074", "s": "ELLIPSE", "t": "(optional) thing you potentially get by doing stuff", "x": 12193.0, "y": -6822.0, "w": 215.0, "h": 255.0, "fill": "white", "in": "779:3070"}
+- {"id": "779:3075", "s": "SQUARE", "t": "What players do (potentially with stuff)", "x": 11719.0, "y": -7090.0, "w": 176.0, "h": 176.0, "fill": "white", "in": "779:3070"}
+- {"id": "779:3078", "s": "HEXAGON", "t": "Thing players get that is a way to get things", "x": 12193.0, "y": -7197.0, "w": 212.0, "h": 176.0, "fill": "white", "in": "779:3070"}
+- {"id": "779:3079", "s": "TRIANGLE_UP", "t": "New specific thing that helps user journey", "x": 11201.0, "y": -7229.0, "w": 208.0, "h": 240.0, "fill": "white", "in": "779:3070"}
+- {"id": "779:3928", "s": "SQUARE", "t": "", "x": 11089.0, "y": -2465.0, "w": 1349.0, "h": 775.0, "fill": "medium-gray", "in": "779:3927"}
+- {"id": "779:3929", "s": "TEXT", "t": "Shape Key", "x": 11655.0, "y": -2388.7, "w": 312.0, "h": 96.0, "in": "779:3927"}
+- {"id": "779:3930", "s": "ELLIPSE", "t": "Thing that does stuff", "x": 11127.0, "y": -2066.0, "w": 176.0, "h": 176.0, "fill": "green", "in": "779:3927"}
+- {"id": "779:3931", "s": "ELLIPSE", "t": "(optional) thing you potentially get by doing stuff", "x": 12150.0, "y": -2014.0, "w": 215.0, "h": 255.0, "fill": "white", "in": "779:3927"}
+- {"id": "779:3932", "s": "SQUARE", "t": "What players do (potentially with stuff)", "x": 11676.0, "y": -2282.0, "w": 176.0, "h": 176.0, "fill": "white", "in": "779:3927"}
+- {"id": "779:3935", "s": "HEXAGON", "t": "Thing players get that is a way to get things", "x": 12150.0, "y": -2389.0, "w": 212.0, "h": 176.0, "fill": "white", "in": "779:3927"}
+- {"id": "779:3936", "s": "TRIANGLE_UP", "t": "New specific thing that helps user journey", "x": 11158.0, "y": -2421.0, "w": 208.0, "h": 240.0, "fill": "white", "in": "779:3927"}
+- {"id": "779:3081", "s": "SQUARE", "t": "", "x": 11021.0, "y": -6183.0, "w": 1506.0, "h": 1381.0, "fill": "medium-gray", "in": "779:3080"}
+- {"id": "779:3082", "s": "ELLIPSE", "t": "Currency or Progression", "x": 11439.0, "y": -5848.3, "w": 212.0, "h": 176.0, "fill": "green", "in": "779:3080"}
+- {"id": "779:3083", "s": "ELLIPSE", "t": "Effects Squad Build", "x": 11461.0, "y": -6096.3, "w": 176.0, "h": 176.0, "fill": "blue", "in": "779:3080"}
+- {"id": "779:3085", "s": "ELLIPSE", "t": "Personalization, toys, and minigames", "x": 11417.0, "y": -5320.3, "w": 256.0, "h": 176.0, "fill": "violet", "in": "779:3080"}
+- {"id": "779:3086", "s": "ELLIPSE", "t": "Story, experiences,and privileges", "x": 11437.0, "y": -5598.3, "w": 208.0, "h": 203.0, "fill": "teal", "in": "779:3080"}
+- {"id": "779:3087", "s": "SQUARE", "t": "Hanger", "x": 11771.0, "y": -6100.0, "w": 176.0, "h": 176.0, "fill": "light-blue", "in": "779:3080"}
+- {"id": "779:3088", "s": "SQUARE", "t": "Port", "x": 11771.0, "y": -5060.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "779:3080"}
+- {"id": "779:3089", "s": "SQUARE", "t": "Arcade", "x": 11987.0, "y": -5672.3, "w": 176.0, "h": 176.0, "fill": "light-violet", "in": "779:3080"}
+- {"id": "779:3091", "s": "SQUARE", "t": "Home", "x": 11771.0, "y": -5580.0, "w": 176.0, "h": 176.0, "fill": "light-yellow", "in": "779:3080"}
+- {"id": "779:3092", "s": "SQUARE", "t": "Profile", "x": 11771.0, "y": -5320.3, "w": 176.0, "h": 176.0, "fill": "light-red", "in": "779:3080"}
+- {"id": "779:3093", "s": "TEXT", "t": "Color Key", "x": 12081.0, "y": -6039.5, "w": 284.0, "h": 96.0, "in": "779:3080"}
+- {"id": "779:3094", "s": "SQUARE", "t": "Gameplay", "x": 12203.0, "y": -5614.3, "w": 256.0, "h": 228.0, "fill": "light-teal", "in": "779:3080"}
+- {"id": "779:3096", "s": "TRIANGLE_UP", "t": "Gain from XP track directed by CTA", "x": 11137.0, "y": -5361.3, "w": 208.0, "h": 240.0, "fill": "yellow", "in": "779:3080"}
+- {"id": "779:3097", "s": "TRIANGLE_UP", "t": "Start", "x": 11109.0, "y": -5870.3, "w": 208.0, "h": 176.0, "fill": "green", "in": "779:3080"}
+- {"id": "779:3098", "s": "TRIANGLE_UP", "t": "Gain in the intended fashion", "x": 11122.0, "y": -5592.3, "w": 208.0, "h": 192.0, "fill": "teal", "in": "779:3080"}
+- {"id": "779:3938", "s": "SQUARE", "t": "", "x": 10978.0, "y": -1375.0, "w": 1506.0, "h": 1381.0, "fill": "medium-gray", "in": "779:3937"}
+- {"id": "779:3939", "s": "ELLIPSE", "t": "Currency or Progression", "x": 11396.0, "y": -1040.3, "w": 212.0, "h": 176.0, "fill": "green", "in": "779:3937"}
+- {"id": "779:3940", "s": "ELLIPSE", "t": "Effects Squad Build", "x": 11418.0, "y": -1288.3, "w": 176.0, "h": 176.0, "fill": "blue", "in": "779:3937"}
+- {"id": "779:3941", "s": "ELLIPSE", "t": "Cosmetics", "x": 11414.0, "y": -252.3, "w": 176.0, "h": 176.0, "fill": "pink", "in": "779:3937"}
+- {"id": "779:3942", "s": "ELLIPSE", "t": "Personalization, toys, and minigames", "x": 11374.0, "y": -512.3, "w": 256.0, "h": 176.0, "fill": "violet", "in": "779:3937"}
+- {"id": "779:3943", "s": "ELLIPSE", "t": "Story, experiences,and privilages", "x": 11394.0, "y": -790.3, "w": 208.0, "h": 203.0, "fill": "teal", "in": "779:3937"}
+- {"id": "779:3944", "s": "SQUARE", "t": "Hanger", "x": 11728.0, "y": -1292.0, "w": 176.0, "h": 176.0, "fill": "light-blue", "in": "779:3937"}
+- {"id": "779:3945", "s": "SQUARE", "t": "Port", "x": 11728.0, "y": -252.0, "w": 176.0, "h": 176.0, "fill": "light-pink", "in": "779:3937"}
+- {"id": "779:3946", "s": "SQUARE", "t": "Arcade", "x": 11944.0, "y": -864.3, "w": 176.0, "h": 176.0, "fill": "light-violet", "in": "779:3937"}
+- {"id": "779:3947", "s": "SQUARE", "t": "Ark", "x": 11728.0, "y": -1034.0, "w": 176.0, "h": 176.0, "fill": "light-green", "in": "779:3937"}
+- {"id": "779:3948", "s": "SQUARE", "t": "Home", "x": 11728.0, "y": -772.0, "w": 176.0, "h": 176.0, "fill": "light-yellow", "in": "779:3937"}
+- {"id": "779:3949", "s": "SQUARE", "t": "Profile", "x": 11728.0, "y": -512.3, "w": 176.0, "h": 176.0, "fill": "light-red", "in": "779:3937"}
+- {"id": "779:3950", "s": "TEXT", "t": "Color Key", "x": 12038.0, "y": -1231.5, "w": 284.0, "h": 96.0, "in": "779:3937"}
+- {"id": "779:3951", "s": "SQUARE", "t": "Gameplay", "x": 12160.0, "y": -806.3, "w": 256.0, "h": 228.0, "fill": "light-teal", "in": "779:3937"}
+- {"id": "779:3952", "s": "SQUARE", "t": "Mission", "x": 11944.0, "y": -667.3, "w": 176.0, "h": 153.0, "fill": "light-orange", "in": "779:3937"}
+- {"id": "779:3953", "s": "TRIANGLE_UP", "t": "Gain from XP track directed by CTA", "x": 11094.0, "y": -553.3, "w": 208.0, "h": 240.0, "fill": "yellow", "in": "779:3937"}
+- {"id": "779:3954", "s": "TRIANGLE_UP", "t": "Start", "x": 11066.0, "y": -1062.3, "w": 208.0, "h": 176.0, "fill": "green", "in": "779:3937"}
+- {"id": "779:3955", "s": "TRIANGLE_UP", "t": "Gain in the intended fashion", "x": 11079.0, "y": -784.3, "w": 208.0, "h": 192.0, "fill": "teal", "in": "779:3937"}
+- {"id": "779:3957", "s": "ELLIPSE", "t": "Story elements", "x": 10323.0, "y": 6.0, "w": 176.0, "h": 176.0, "fill": "teal"}
+- {"id": "779:3664", "s": "SQUARE", "t": "Space - Increase Bunk space", "x": 15123.0, "y": 4069.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "779:3700", "s": "SQUARE", "t": "Time - Replay story mission", "x": 15123.0, "y": 4272.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "779:3717", "s": "SQUARE", "t": "Mass - Convert to prisms", "x": 15123.0, "y": 4493.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+- {"id": "779:3734", "s": "SQUARE", "t": "Charge - Play daily challenge", "x": 15123.0, "y": 4707.0, "w": 176.0, "h": 176.0, "fill": "light-green"}
+edges:
+- {"id": "219:1176", "a": "129:1881", "b": "129:1969"}
+- {"id": "219:1184", "a": "129:1372", "b": "129:1408"}
+- {"id": "264:2024", "a": "264:1437", "b": "264:1402", "cap": "none"}
+- {"id": "264:2028", "a": "264:1437", "b": "264:1445", "cap": "none"}
+- {"id": "264:2032", "a": "264:1432", "b": "264:1420", "cap": "none"}
+- {"id": "264:2036", "a": "264:1432", "b": "264:1418", "cap": "none"}
+- {"id": "264:2040", "a": "264:1420", "b": "264:1453", "cap": "none"}
+- {"id": "264:2044", "a": "264:1453", "b": "264:1455", "cap": "none"}
+- {"id": "264:2048", "a": "264:1455", "b": "264:1404", "cap": "none"}
+- {"id": "264:2052", "a": "264:1404", "b": "264:1457", "cap": "none"}
+- {"id": "264:2056", "a": "264:1418", "b": "264:1422", "cap": "none"}
+- {"id": "264:2060", "a": "264:1422", "b": "264:1426", "cap": "none"}
+- {"id": "264:2068", "a": "264:1422", "b": "264:1424", "cap": "none"}
+- {"id": "264:2072", "a": "264:1398", "b": "264:1465", "cap": "none"}
+- {"id": "264:2076", "a": "264:1447", "b": "264:1465", "cap": "none"}
+- {"id": "264:2080", "a": "264:1400", "b": "264:1398", "cap": "none"}
+- {"id": "264:2084", "a": "264:1400", "b": "264:1447", "cap": "none"}
+- {"id": "264:2164", "a": "264:1463", "b": "264:1461", "cap": "none"}
+- {"id": "264:2183", "a": "264:1463", "b": "264:2134", "cap": "none"}
+- {"id": "264:2243", "a": "264:1463", "b": "264:2229", "cap": "none"}
+- {"id": "264:2293", "a": "264:1414", "b": "264:1449", "cap": "none"}
+- {"id": "467:8490", "a": "467:8487", "b": "467:8489"}
+- {"id": "467:8558", "a": "467:8487", "b": "467:8486"}
+- {"id": "467:8674", "a": "467:8489", "b": "467:8618"}
+- {"id": "467:8762", "a": "467:8489", "b": "467:8711"}
+- {"id": "467:8787", "a": "467:8489", "b": "467:8742"}
+- {"id": "467:9029", "a": "467:8487", "b": "467:9005"}
+- {"id": "467:9147", "a": "467:9145", "b": "467:9146"}
+- {"id": "467:9149", "a": "467:9144", "b": "467:9145"}
+- {"id": "467:9150", "a": "467:9144", "b": "467:9148"}
+- {"id": "467:9151", "a": "467:9148", "b": "467:9146"}
+- {"id": "467:8327", "a": "467:8315", "b": "467:8319"}
+- {"id": "467:8329", "a": "467:8319", "b": "467:8328"}
+- {"id": "467:8331", "a": "467:8319", "b": "467:8330"}
+- {"id": "467:8333", "a": "467:8315", "b": "467:8316"}
+- {"id": "467:8334", "a": "467:8315", "b": "467:8317"}
+- {"id": "467:8335", "a": "467:8315", "b": "467:8318"}
+- {"id": "466:7425", "a": "466:7412", "b": "466:7423"}
+- {"id": "466:7426", "a": "466:7412", "b": "466:7424"}
+- {"id": "461:5115", "a": "461:5112", "b": "461:5106"}
+- {"id": "461:5116", "a": "461:5112", "b": "461:5105"}
+- {"id": "461:5117", "a": "461:5113", "b": "461:5101"}
+- {"id": "461:5120", "a": "461:5118", "b": "461:5119"}
+- {"id": "461:5122", "a": "461:5104", "b": "461:5118"}
+- {"id": "461:5123", "a": "461:5104", "b": "461:5121"}
+- {"id": "461:5124", "a": "461:5121", "b": "461:5119"}
+- {"id": "461:5125", "a": "461:5101", "b": "461:5104"}
+- {"id": "461:5126", "a": "461:5113", "b": "461:5102"}
+- {"id": "461:5127", "a": "461:5102", "b": "461:5109"}
+- {"id": "461:5128", "a": "461:5102", "b": "461:5103"}
+- {"id": "461:5130", "a": "461:5114", "b": "461:5107"}
+- {"id": "461:5132", "a": "461:5107", "b": "461:5131"}
+- {"id": "461:4085", "a": "461:4084", "b": "461:4078"}
+- {"id": "461:4092", "a": "461:4078", "b": "461:4089"}
+- {"id": "461:4094", "a": "461:4089", "b": "461:4077"}
+- {"id": "461:4096", "a": "461:4084", "b": "461:4083"}
+- {"id": "461:4098", "a": "461:4083", "b": "461:4097"}
+- {"id": "461:4100", "a": "461:4097", "b": "461:4099"}
+- {"id": "461:4104", "a": "461:4084", "b": "461:4103"}
+- {"id": "461:4105", "a": "461:4103", "b": "461:4102"}
+- {"id": "461:4106", "a": "461:4102", "b": "461:4101"}
+- {"id": "461:4109", "a": "461:4102", "b": "461:4107"}
+- {"id": "461:4110", "a": "461:4102", "b": "461:4108"}
+- {"id": "461:4113", "a": "461:4101", "b": "461:4111"}
+- {"id": "461:4114", "a": "461:4101", "b": "461:4112"}
+- {"id": "461:4116", "a": "461:4084", "b": "461:4115"}
+- {"id": "461:4117", "a": "461:4084", "b": "461:4079"}
+- {"id": "461:4118", "a": "461:4079", "b": "461:4081"}
+- {"id": "461:4122", "a": "461:4081", "b": "461:4120"}
+- {"id": "461:4127", "a": "461:4120", "b": "461:4125"}
+- {"id": "461:4345", "a": "461:4078", "b": "461:4090"}
+- {"id": "466:7402", "a": "466:7399", "b": "466:7401"}
+- {"id": "466:7404", "a": "466:7399", "b": "466:7403"}
+- {"id": "466:7418", "a": "466:7407", "b": "466:7411"}
+- {"id": "466:7419", "a": "466:7397", "b": "466:7407"}
+- {"id": "466:7451", "a": "466:7401", "b": "466:7420"}
+- {"id": "466:7454", "a": "466:7397", "b": "466:7410"}
+- {"id": "466:7422", "a": "466:7415", "b": "466:7421"}
+- {"id": "466:7434", "a": "466:7431", "b": "466:7415"}
+- {"id": "466:7436", "a": "466:7431", "b": "466:7435"}
+- {"id": "466:7439", "a": "466:7438", "b": "466:7409"}
+- {"id": "466:7440", "a": "466:7421", "b": "466:7437"}
+- {"id": "466:7441", "a": "466:7437", "b": "466:7438"}
+- {"id": "466:7443", "a": "466:7415", "b": "466:7442"}
+- {"id": "466:7444", "a": "466:7442", "b": "466:7435"}
+- {"id": "466:7445", "a": "466:7437", "b": "466:7442"}
+- {"id": "466:7446", "a": "466:7416", "b": "466:7437"}
+- {"id": "467:9182", "a": "466:7396", "b": "467:9177"}
+- {"id": "467:9197", "a": "466:7395", "b": "467:9189"}
+- {"id": "494:2699", "a": "494:2695", "b": "494:2697"}
+- {"id": "494:2700", "a": "494:2695", "b": "494:2698"}
+- {"id": "494:2739", "a": "494:2738", "b": "494:2734"}
+- {"id": "494:2743", "a": "494:2734", "b": "494:2741"}
+- {"id": "494:2744", "a": "494:2741", "b": "494:2733"}
+- {"id": "494:2745", "a": "494:2738", "b": "494:2737"}
+- {"id": "494:2747", "a": "494:2737", "b": "494:2746"}
+- {"id": "494:2749", "a": "494:2746", "b": "494:2748"}
+- {"id": "494:2753", "a": "494:2738", "b": "494:2752"}
+- {"id": "494:2754", "a": "494:2752", "b": "494:2751"}
+- {"id": "494:2755", "a": "494:2751", "b": "494:2750"}
+- {"id": "494:2758", "a": "494:2751", "b": "494:2756"}
+- {"id": "494:2759", "a": "494:2751", "b": "494:2757"}
+- {"id": "494:2762", "a": "494:2750", "b": "494:2760"}
+- {"id": "494:2763", "a": "494:2750", "b": "494:2761"}
+- {"id": "494:2765", "a": "494:2738", "b": "494:2764"}
+- {"id": "494:2772", "a": "494:2734", "b": "494:2742"}
+- {"id": "494:2796", "a": "494:2793", "b": "494:2795"}
+- {"id": "494:2798", "a": "494:2797", "b": "494:2793"}
+- {"id": "494:2800", "a": "494:2797", "b": "494:2799"}
+- {"id": "494:2804", "a": "494:2795", "b": "494:2801"}
+- {"id": "494:2805", "a": "494:2801", "b": "494:2802"}
+- {"id": "494:2807", "a": "494:2793", "b": "494:2806"}
+- {"id": "494:2808", "a": "494:2806", "b": "494:2799"}
+- {"id": "494:2809", "a": "494:2801", "b": "494:2806"}
+- {"id": "494:2822", "a": "494:2693", "b": "494:2790"}
+- {"id": "952:3521", "a": "875:3331", "b": "952:3520"}
+- {"id": "952:3547", "a": "875:3331", "b": "952:3527"}
+- {"id": "952:3568", "a": "952:3507", "b": "952:3567"}
+- {"id": "952:3594", "a": "952:3507", "b": "952:3581"}
+- {"id": "952:3622", "a": "952:3567", "b": "952:3621"}
+- {"id": "952:3650", "a": "952:3581", "b": "952:3621"}
+- {"id": "952:3658", "a": "952:3608", "b": "952:3621"}
+- {"id": "952:3673", "a": "875:3325", "b": "952:3672"}
+- {"id": "952:3697", "a": "952:3507", "b": "952:3608"}
+- {"id": "952:3723", "a": "875:3325", "b": "952:3707"}
+- {"id": "467:8947", "a": "467:8940", "b": "467:8942"}
+- {"id": "467:8948", "a": "467:8940", "b": "467:8939"}
+- {"id": "467:8949", "a": "467:8942", "b": "467:8943"}
+- {"id": "467:8950", "a": "467:8942", "b": "467:8944"}
+- {"id": "467:8951", "a": "467:8942", "b": "467:8945"}
+- {"id": "467:8952", "a": "467:8942", "b": "467:8946"}
+- {"id": "467:9048", "a": "467:8940", "b": "389:1874"}
+- {"id": "467:9103", "a": "467:9101", "b": "467:9102"}
+- {"id": "467:9105", "a": "467:9100", "b": "467:9101"}
+- {"id": "467:9106", "a": "467:9100", "b": "467:9104"}
+- {"id": "467:9107", "a": "467:9104", "b": "467:9102"}
+- {"id": "467:9341", "a": "467:8295", "b": "467:9329"}
+- {"id": "467:9509", "a": "467:8295", "b": "467:9367"}
+- {"id": "467:9586", "a": "467:9329", "b": "467:9585"}
+- {"id": "467:9604", "a": "467:8295", "b": "467:9473"}
+- {"id": "467:9615", "a": "467:8295", "b": "467:9490"}
+- {"id": "467:9644", "a": "467:8295", "b": "467:9381"}
+- {"id": "467:9685", "a": "467:8295", "b": "467:9673"}
+- {"id": "467:9711", "a": "467:9673", "b": "467:9699"}
+- {"id": "467:9724", "a": "467:9673", "b": "467:9723"}
+- {"id": "534:3583", "a": "467:8942", "b": "534:3571"}
+- {"id": "389:1893", "a": "389:1870", "b": "389:1867"}
+- {"id": "389:1894", "a": "389:1870", "b": "389:1840"}
+- {"id": "467:8068", "a": "389:1840", "b": "389:1861"}
+- {"id": "886:3457", "a": "875:3241", "b": "886:3263"}
+- {"id": "952:3387", "a": "480:2642", "b": "467:9317"}
+- {"id": "467:9830", "a": "952:3335", "b": "467:9813"}
+- {"id": "467:8898", "a": "952:3335", "b": "467:8857"}
+- {"id": "454:2629", "a": "454:2617", "b": "389:1857"}
+- {"id": "454:2346", "a": "389:1857", "b": "454:2345"}
+- {"id": "454:2398", "a": "389:1857", "b": "454:2383"}
+- {"id": "454:2558", "a": "454:2345", "b": "454:2481"}
+- {"id": "454:2569", "a": "454:2383", "b": "454:2481"}
+- {"id": "454:2695", "a": "454:2345", "b": "454:2677"}
+- {"id": "457:2840", "a": "454:2617", "b": "457:2804"}
+- {"id": "457:2855", "a": "457:2804", "b": "457:2854"}
+- {"id": "457:2884", "a": "457:2854", "b": "457:2883"}
+- {"id": "460:2933", "a": "454:2617", "b": "460:2918"}
+- {"id": "461:3010", "a": "460:2918", "b": "461:2988"}
+- {"id": "461:3030", "a": "461:2988", "b": "389:1841"}
+- {"id": "461:3082", "a": "461:2988", "b": "461:3081"}
+- {"id": "461:3166", "a": "461:2988", "b": "461:3141"}
+- {"id": "461:3198", "a": "389:1841", "b": "461:3197"}
+- {"id": "461:3243", "a": "389:1841", "b": "461:3218"}
+- {"id": "461:3307", "a": "454:2617", "b": "389:1836"}
+- {"id": "461:3437", "a": "454:2617", "b": "461:3314"}
+- {"id": "461:3457", "a": "461:3314", "b": "461:3444"}
+- {"id": "461:3529", "a": "461:3527", "b": "461:3528"}
+- {"id": "461:3484", "a": "461:3444", "b": "461:3483"}
+- {"id": "461:3531", "a": "461:3528", "b": "461:3530"}
+- {"id": "461:3551", "a": "454:2617", "b": "461:3527"}
+- {"id": "461:3566", "a": "461:3483", "b": "461:3565"}
+- {"id": "461:3611", "a": "461:3530", "b": "461:3595"}
+- {"id": "461:3780", "a": "454:2481", "b": "461:3750"}
+- {"id": "461:3828", "a": "461:3750", "b": "461:3816"}
+- {"id": "461:4458", "a": "461:4379", "b": "389:1838"}
+- {"id": "461:4481", "a": "461:4379", "b": "389:1837"}
+- {"id": "461:4531", "a": "461:4446", "b": "389:1832"}
+- {"id": "461:4713", "a": "461:4592", "b": "461:4658"}
+- {"id": "461:4593", "a": "389:1833", "b": "461:4592"}
+- {"id": "461:4621", "a": "389:1833", "b": "461:4609"}
+- {"id": "461:4724", "a": "461:4609", "b": "461:4658"}
+- {"id": "461:4746", "a": "389:1832", "b": "389:1833"}
+- {"id": "461:4812", "a": "461:4446", "b": "461:4790"}
+- {"id": "461:4826", "a": "461:4790", "b": "389:1871"}
+- {"id": "461:4845", "a": "461:4790", "b": "461:4833"}
+- {"id": "461:4888", "a": "461:4790", "b": "461:4876"}
+- {"id": "461:4933", "a": "461:4895", "b": "461:4917"}
+- {"id": "461:4966", "a": "461:4917", "b": "461:4965"}
+- {"id": "461:5094", "a": "461:4917", "b": "389:1868"}
+- {"id": "515:3492", "a": "514:3464", "b": "515:3480"}
+- {"id": "466:7094", "a": "466:7059", "b": "466:6573"}
+- {"id": "389:1899", "a": "389:1845", "b": "389:1848"}
+- {"id": "466:6516", "a": "389:1846", "b": "466:6515"}
+- {"id": "466:6547", "a": "389:1848", "b": "389:1846"}
+- {"id": "466:6599", "a": "466:6573", "b": "466:6560"}
+- {"id": "466:6976", "a": "466:6610", "b": "466:6907"}
+- {"id": "466:7285", "a": "389:1845", "b": "466:7274"}
+- {"id": "890:3926", "a": "466:6515", "b": "466:6610"}
+- {"id": "467:8159", "a": "891:4069", "b": "467:8114"}
+- {"id": "466:7836", "a": "466:7737", "b": "466:7835"}
+- {"id": "466:7776", "a": "466:7737", "b": "466:7775"}
+- {"id": "465:5567", "a": "389:1856", "b": "465:5523"}
+- {"id": "464:5429", "a": "389:1856", "b": "464:5428"}
+- {"id": "462:5313", "a": "389:1864", "b": "462:5312"}
+- {"id": "465:5730", "a": "465:5717", "b": "465:5692"}
+- {"id": "465:5765", "a": "465:5692", "b": "389:1864"}
+- {"id": "465:5792", "a": "465:5692", "b": "465:5791"}
+- {"id": "466:6390", "a": "465:5924", "b": "466:6373"}
+- {"id": "465:5861", "a": "462:5312", "b": "465:5860"}
+- {"id": "465:5959", "a": "465:5860", "b": "465:5924"}
+- {"id": "465:5988", "a": "389:1864", "b": "465:5987"}
+- {"id": "466:6223", "a": "465:5987", "b": "465:5791"}
+- {"id": "466:6246", "a": "465:5860", "b": "465:5987"}
+- {"id": "466:6265", "a": "389:1865", "b": "465:5860"}
+- {"id": "466:6276", "a": "389:1865", "b": "389:1864"}
+- {"id": "467:9409", "a": "389:1835", "b": "467:9393"}
+- {"id": "888:3687", "a": "389:1835", "b": "389:1863"}
+- {"id": "886:3465", "a": "875:3250", "b": "886:3358"}
+- {"id": "467:9288", "a": "389:1844", "b": "467:9280"}
+- {"id": "467:9307", "a": "389:1843", "b": "467:9295"}
+- {"id": "61:2179", "a": "28:262", "b": "61:2167"}
+- {"id": "48:976", "a": "47:716", "b": "48:913"}
+- {"id": "49:1149", "a": "47:716", "b": "49:1134"}
+- {"id": "49:1186", "a": "49:1161", "b": "49:1169"}
+- {"id": "49:1216", "a": "49:1161", "b": "49:1204"}
+- {"id": "49:1350", "a": "47:469", "b": "49:1318"}
+- {"id": "49:1386", "a": "47:469", "b": "49:1374"}
+- {"id": "49:1442", "a": "47:447", "b": "47:473"}
+- {"id": "49:1471", "a": "47:447", "b": "49:1420"}
+- {"id": "49:1515", "a": "47:447", "b": "49:1492"}
+- {"id": "49:1590", "a": "49:1500", "b": "49:1589"}
+- {"id": "50:1780", "a": "47:461", "b": "50:1752"}
+- {"id": "50:1832", "a": "47:716", "b": "50:1817"}
+- {"id": "50:1961", "a": "50:1934", "b": "50:1942"}
+- {"id": "50:2004", "a": "50:1934", "b": "50:1973"}
+- {"id": "51:2563", "a": "50:2087", "b": "51:2544"}
+- {"id": "51:2634", "a": "50:2087", "b": "51:2604"}
+- {"id": "51:2718", "a": "51:2674", "b": "51:2706"}
+- {"id": "51:2813", "a": "51:2796", "b": "51:2706"}
+- {"id": "52:3096", "a": "51:2871", "b": "49:1318"}
+- {"id": "52:3230", "a": "51:2889", "b": "83:1380"}
+- {"id": "53:3353", "a": "53:3298", "b": "53:3341"}
+- {"id": "53:3406", "a": "53:3404", "b": "53:3405"}
+- {"id": "53:3424", "a": "53:3298", "b": "53:3405"}
+- {"id": "53:3445", "a": "53:3298", "b": "53:3385"}
+- {"id": "53:3479", "a": "53:3298", "b": "53:3467"}
+- {"id": "56:3571", "a": "51:2880", "b": "56:3559"}
+- {"id": "56:3627", "a": "53:3298", "b": "56:3559"}
+- {"id": "56:4231", "a": "56:4157", "b": "28:238"}
+- {"id": "56:4265", "a": "47:716", "b": "56:4245"}
+- {"id": "56:4276", "a": "53:3298", "b": "56:4245"}
+- {"id": "56:4674", "a": "50:1934", "b": "56:4623"}
+- {"id": "57:4846", "a": "53:3385", "b": "50:1973"}
+- {"id": "57:5249", "a": "49:1318", "b": "53:3298"}
+- {"id": "57:5260", "a": "56:4089", "b": "49:1500"}
+- {"id": "57:5309", "a": "28:270", "b": "28:230"}
+- {"id": "57:5430", "a": "56:4118", "b": "28:236"}
+- {"id": "57:5491", "a": "28:270", "b": "28:238"}
+- {"id": "57:5535", "a": "28:268", "b": "28:238"}
+- {"id": "57:5580", "a": "28:271", "b": "28:239"}
+- {"id": "57:5652", "a": "28:239", "b": "56:4771"}
+- {"id": "57:5663", "a": "56:4771", "b": "28:238"}
+- {"id": "57:5741", "a": "56:4297", "b": "28:239"}
+- {"id": "57:5766", "a": "28:267", "b": "28:239"}
+- {"id": "57:5789", "a": "28:263", "b": "28:234"}
+- {"id": "57:5823", "a": "28:264", "b": "28:235"}
+- {"id": "57:5888", "a": "28:273", "b": "28:235"}
+- {"id": "57:5899", "a": "28:273", "b": "28:227"}
+- {"id": "57:5910", "a": "28:269", "b": "28:227"}
+- {"id": "57:5921", "a": "28:269", "b": "28:232"}
+- {"id": "57:5936", "a": "28:273", "b": "28:226"}
+- {"id": "57:5975", "a": "28:241", "b": "28:258"}
+- {"id": "57:5993", "a": "28:242", "b": "28:245"}
+- {"id": "57:6024", "a": "28:594", "b": "28:233"}
+- {"id": "57:6055", "a": "28:233", "b": "28:267"}
+- {"id": "57:6082", "a": "28:267", "b": "28:228"}
+- {"id": "57:6117", "a": "28:265", "b": "28:274"}
+- {"id": "57:6154", "a": "28:274", "b": "28:273"}
+- {"id": "59:6427", "a": "57:6337", "b": "57:6249"}
+- {"id": "59:6453", "a": "57:6337", "b": "57:6324"}
+- {"id": "59:6469", "a": "57:6337", "b": "53:3322"}
+- {"id": "59:6549", "a": "57:6337", "b": "56:4567"}
+- {"id": "60:699", "a": "53:3385", "b": "59:6647"}
+- {"id": "61:2139", "a": "28:270", "b": "28:239"}
+- {"id": "61:2194", "a": "61:2167", "b": "28:238"}
+- {"id": "65:3960", "a": "65:3788", "b": "65:3757"}
+- {"id": "57:5238", "a": "47:745", "b": "48:809"}
+- {"id": "47:751", "a": "47:742", "b": "47:745"}
+- {"id": "83:1528", "a": "83:1516", "b": "28:260"}
+- {"id": "166:2860", "a": "166:2835", "b": "166:2843"}
+- {"id": "179:3511", "a": "176:3343", "b": "179:3455"}
+- {"id": "179:3770", "a": "179:3606", "b": "179:3747"}
+- {"id": "179:3602", "a": "179:3594", "b": "179:3405"}
+- {"id": "179:3635", "a": "179:3622", "b": "179:3405"}
+- {"id": "166:2893", "a": "166:2881", "b": "166:2843", "cap": "both"}
+- {"id": "179:3618", "a": "179:3594", "b": "179:3747", "cap": "both"}
+- {"id": "176:3257", "a": "166:2973", "b": "166:3029", "cap": "both"}
+- {"id": "176:3280", "a": "166:2973", "b": "166:2981", "cap": "both"}
+- {"id": "176:3291", "a": "166:2973", "b": "176:3172", "cap": "both"}
+- {"id": "176:3302", "a": "166:2973", "b": "176:3240", "cap": "both"}
+- {"id": "179:3371", "a": "179:3356", "b": "179:3405", "cap": "both"}
+- {"id": "179:3587", "a": "179:3356", "b": "166:2843", "cap": "both"}
+- {"id": "179:3456", "a": "166:2881", "b": "179:3455", "cap": "both"}
+- {"id": "179:3679", "a": "179:3639", "b": "179:3647", "cap": "both"}
+- {"id": "179:3706", "a": "179:3686", "b": "179:3694", "cap": "both"}
+- {"id": "179:3825", "a": "179:3774", "b": "179:3782", "cap": "both"}
+- {"id": "179:3844", "a": "176:3343", "b": "179:3941", "cap": "both"}
+- {"id": "179:3967", "a": "166:2881", "b": "179:3941", "cap": "both"}
+- {"id": "179:4100", "a": "179:3832", "b": "179:3941", "cap": "both"}
+- {"id": "245:1459", "a": "245:1436", "b": "179:3941", "cap": "both"}
+- {"id": "179:4366", "a": "179:3832", "b": "179:4346", "cap": "both"}
+- {"id": "179:4401", "a": "179:4389", "b": "179:4346"}
+- {"id": "179:4442", "a": "179:4422", "b": "179:4430"}
+- {"id": "179:4499", "a": "179:4449", "b": "179:4457"}
+- {"id": "179:4522", "a": "166:2881", "b": "179:4506", "cap": "both"}
+- {"id": "179:4541", "a": "179:4529", "b": "179:4506"}
+- {"id": "179:4641", "a": "179:4594", "b": "179:4617"}
+- {"id": "179:4652", "a": "179:4602", "b": "179:4617"}
+- {"id": "179:4684", "a": "179:4664", "b": "179:4617"}
+- {"id": "179:4708", "a": "179:4696", "b": "179:4430"}
+- {"id": "179:4753", "a": "179:4664", "b": "179:4430"}
+- {"id": "179:4851", "a": "179:4831", "b": "179:4430"}
+- {"id": "179:4890", "a": "179:4870", "b": "179:4878"}
+- {"id": "179:4933", "a": "176:3343", "b": "166:2843", "cap": "both"}
+- {"id": "179:5005", "a": "179:3832", "b": "179:3941"}
+- {"id": "179:5042", "a": "179:3606", "b": "179:5019", "cap": "both"}
+- {"id": "214:1200", "a": "214:1180", "b": "214:1181"}
+- {"id": "214:1386", "a": "214:1360", "b": "214:1223"}
+- {"id": "245:1448", "a": "245:1436", "b": "179:3941"}
+- {"id": "393:1883", "a": "393:1851", "b": "393:1790"}
+- {"id": "396:2380", "a": "393:1851", "b": "396:2367"}
+- {"id": "393:1933", "a": "393:1908", "b": "393:1790"}
+- {"id": "393:1963", "a": "393:1890", "b": "393:1820"}
+- {"id": "393:2018", "a": "393:1908", "b": "393:1828"}
+- {"id": "396:2284", "a": "395:2061", "b": "396:2269"}
+- {"id": "396:2311", "a": "396:2296", "b": "396:2269"}
+- {"id": "400:3057", "a": "396:2296", "b": "395:2035"}
+- {"id": "396:2355", "a": "396:2296", "b": "396:2318"}
+- {"id": "396:2417", "a": "396:2397", "b": "396:2389"}
+- {"id": "396:2456", "a": "396:2444", "b": "396:2436"}
+- {"id": "396:2499", "a": "396:2468", "b": "396:2476"}
+- {"id": "396:2521", "a": "396:2506", "b": "393:1828"}
+- {"id": "396:2572", "a": "396:2543", "b": "395:2151"}
+- {"id": "396:2599", "a": "396:2587", "b": "396:2579"}
+- {"id": "396:2647", "a": "396:2619", "b": "396:2611"}
+- {"id": "396:2665", "a": "393:1890", "b": "396:2611"}
+- {"id": "398:2892", "a": "393:1890", "b": "398:2863"}
+- {"id": "398:2777", "a": "396:2397", "b": "396:2611"}
+- {"id": "398:2840", "a": "398:2679", "b": "396:2611"}
+- {"id": "398:2957", "a": "398:2677", "b": "398:2945"}
+- {"id": "400:3009", "a": "395:2061", "b": "395:2035"}
+- {"id": "400:3116", "a": "395:2061", "b": "395:2187"}
+- {"id": "401:3205", "a": "396:2543", "b": "396:2318"}
+- {"id": "402:3413", "a": "396:2543", "b": "396:2367"}
+- {"id": "402:3485", "a": "396:2444", "b": "398:2945"}
+- {"id": "402:3547", "a": "179:3774", "b": "402:3535", "cap": "both"}
+- {"id": "403:3566", "a": "403:3554", "b": "176:3240"}
+- {"id": "403:3633", "a": "403:3613", "b": "166:3029"}
+- {"id": "403:3671", "a": "403:3613", "b": "403:3554"}
+- {"id": "403:3678", "a": "403:3613", "b": "176:3240"}
+- {"id": "403:3686", "a": "214:1181", "b": "179:3686"}
+- {"id": "409:1940", "a": "403:3935", "b": "403:3908"}
+- {"id": "403:4005", "a": "403:3966", "b": "403:3908"}
+- {"id": "403:4024", "a": "403:3935", "b": "403:3908"}
+- {"id": "403:4035", "a": "403:3958", "b": "403:3908"}
+- {"id": "408:4120", "a": "393:1890", "b": "398:2945"}
+- {"id": "408:4161", "a": "179:4696", "b": "179:4617"}
+- {"id": "408:4243", "a": "396:2296", "b": "408:4211"}
+- {"id": "408:4335", "a": "408:4319", "b": "179:4617"}
+- {"id": "408:4386", "a": "166:2973", "b": "214:1223", "cap": "both"}
+- {"id": "408:4470", "a": "393:1851", "b": "408:4408"}
+- {"id": "409:1926", "a": "393:1851", "b": "409:1910"}
+- {"id": "409:2003", "a": "393:1890", "b": "409:1987"}
+- {"id": "409:2023", "a": "396:2506", "b": "409:1987"}
+- {"id": "411:2169", "a": "395:2061", "b": "411:2154"}
+- {"id": "411:2263", "a": "395:2061", "b": "395:2151"}
+- {"id": "511:3287", "a": "393:1890", "b": "393:1790"}
+- {"id": "511:3308", "a": "396:2397", "b": "393:1790"}
+- {"id": "511:3322", "a": "398:2679", "b": "393:1790"}
+- {"id": "513:3423", "a": "408:4319", "b": "513:3376"}
+- {"id": "513:3434", "a": "513:3394", "b": "513:3376"}
+- {"id": "518:3526", "a": "395:2061", "b": "518:3511"}
+- {"id": "554:3610", "a": "393:1890", "b": "554:3590"}
+- {"id": "554:3639", "a": "398:2678", "b": "554:3590"}
+- {"id": "575:2883", "a": "398:2677", "b": "398:2863"}
+- {"id": "575:2953", "a": "398:2678", "b": "575:2943"}
+- {"id": "575:3038", "a": "398:2678", "b": "408:4408"}
+- {"id": "575:3052", "a": "398:2678", "b": "409:1910"}
+- {"id": "613:2891", "a": "613:3056", "b": "613:2877"}
+- {"id": "613:2898", "a": "613:2902", "b": "613:2838"}
+- {"id": "613:2954", "a": "613:2877", "b": "613:2845"}
+- {"id": "613:3037", "a": "613:2845", "b": "613:2852"}
+- {"id": "625:2982", "a": "613:2852", "b": "625:2976"}
+- {"id": "664:2893", "a": "625:2976", "b": "664:2887"}
+- {"id": "613:3085", "a": "613:2838", "b": "613:3056"}
+- {"id": "613:3151", "a": "613:2845", "b": "613:3150"}
+- {"id": "622:2911", "a": "613:2845", "b": "622:2885"}
+- {"id": "622:2958", "a": "613:2852", "b": "622:2936"}
+- {"id": "779:3879", "a": "779:3869", "b": "779:3878"}
+- {"id": "779:2964", "a": "779:2959", "b": "779:2961"}
+- {"id": "779:3896", "a": "779:3893", "b": "779:3894"}
+- {"id": "779:2965", "a": "779:2959", "b": "779:2962"}
+- {"id": "779:3897", "a": "779:3893", "b": "779:3895"}
+- {"id": "779:2966", "a": "779:2933", "b": "779:2940"}
+- {"id": "779:3898", "a": "779:3884", "b": "779:3886"}
+- {"id": "779:3899", "a": "779:3884", "b": "779:3891"}
+- {"id": "779:3900", "a": "779:3881", "b": "779:3885"}
+- {"id": "779:3903", "a": "779:3892", "b": "779:3901"}
+- {"id": "779:2986", "a": "779:2932", "b": "779:2980"}
+- {"id": "779:3908", "a": "779:3883", "b": "779:3904"}
+- {"id": "779:3016", "a": "779:2883", "b": "779:2981"}
+- {"id": "779:3911", "a": "779:3857", "b": "779:3905"}
+- {"id": "779:3034", "a": "779:2932", "b": "779:2982"}
+- {"id": "779:3912", "a": "779:3883", "b": "779:3906"}
+- {"id": "779:3914", "a": "779:3902", "b": "779:3892"}
+- {"id": "779:3042", "a": "779:2919", "b": "779:2890"}
+- {"id": "779:3915", "a": "779:3871", "b": "779:3860"}
+- {"id": "779:3916", "a": "779:3873", "b": "779:3861"}
+- {"id": "779:3917", "a": "779:3861", "b": "779:3877"}
+- {"id": "779:3918", "a": "779:3877", "b": "779:3860"}
+- {"id": "779:3919", "a": "779:3874", "b": "779:3854"}
+- {"id": "779:3920", "a": "779:3872", "b": "779:3854"}
+- {"id": "779:3053", "a": "779:2920", "b": "779:2881"}
+- {"id": "779:3921", "a": "779:3872", "b": "779:3855"}
+- {"id": "779:3057", "a": "779:2925", "b": "779:2882"}
+- {"id": "779:3922", "a": "779:3876", "b": "779:3856"}
+- {"id": "779:3923", "a": "779:3870", "b": "779:3875"}
+- {"id": "779:3924", "a": "779:3875", "b": "779:3874"}
+- {"id": "779:3925", "a": "779:3878", "b": "779:3860"}
+- {"id": "779:3076", "a": "779:3075", "b": "779:3074"}
+- {"id": "779:3077", "a": "779:3073", "b": "779:3075"}
+- {"id": "779:3933", "a": "779:3932", "b": "779:3931"}
+- {"id": "779:3934", "a": "779:3930", "b": "779:3932"}
+- {"id": "779:3099", "a": "779:2887", "b": "779:2912"}
+- {"id": "779:3956", "a": "779:3859", "b": "779:3868"}
+- {"id": "779:3665", "a": "47:447", "b": "779:3664"}
+- {"id": "779:3710", "a": "47:447", "b": "779:3700"}
+- {"id": "779:3727", "a": "47:447", "b": "779:3717"}
+- {"id": "779:3748", "a": "47:447", "b": "779:3734"}
