@@ -125,7 +125,7 @@ except `k` and `n`. Short keys keep big views small; generators write them throu
 | `vs` | {source: path \| [path] \| [element]} | a depiction's resolved pictures (§5.10), written by the build from `model/depictions.yaml`, never by a generator; `el` = the element that tints its petals |
 | `tx` | string | a material's texture as a small PNG (`previews/<slug>-tex.png`), shown beside its preview |
 | `form` | string | how its children are laid out (§5.1): `pack` (default), `orbit`, `web`, `tree`, `ladder` (rows by `quiz.row`, the bottom row first, never split into groups: the Onboarding view) |
-| `rn` | {rel: [string]} | one short note per item of `r[rel]`, in the same order: why a doc is about it (`l` linked by hand, `t:<term>` names it in the title, `h:<term>` in a heading, `c:<term>` governs its code, `m:<term>:<n>` mentions it n times) or an amount (`12 h`). Written by the build's shared passes (§4.1), never by a generator; the card shows it beside the item
+| `rn` | {rel: [string]} | one short note per item of `r[rel]`, in the same order: why a doc is about it (`l` linked by hand, `t:<term>` names it in the title, `h:<term>` in a heading, `c:<term>` governs its code, `m:<term>:<n>` mentions it n times, `v:<name>` a task's doc reached through what it is about) or an amount (`12 h`). Written by the build's shared passes (§4.1), never by a generator; the card shows it beside the item
 | `quiz` | object | Onboarding view only: a concept's description parts (`does`, `use`), examples (`ex`), question generators (`gen`) and `row`; on the view's root, the `tables` the generators draw from (`Docs/Onboarding/README.md`) |
 | `loop` | object | Loops view only: the classic loop map's shape. `ph` the steps of one pass (names; `pd` their notes), `at` the step of its parent it happens in, `core` the loop its parent is built round, `reps` passes per step of the parent, `tier` + `term`, `dv` its drivers; on the view's root, `tiers` and `drivers` for the clock strip and panes. The page draws a record with `ph` as a ring with its steps on the rim (§5) |
 
@@ -182,6 +182,15 @@ without a line in its generator:
 - **Insights** (`Tools/Build/froglet_atlas/insights.py`, after `near`): detectors cross every view and write the
   Insights view (§9); every record an insight `flags` gets `insights` back, and the lenses `insights` and
   `insight-severity` count them.
+- **Card order** (`Tools/Build/froglet_atlas/cards.py`, last): orders every record's `r` so a card reads best first:
+  what a person built; what the thing is about (an insight's `flags`, a lab's `labFor`, a doc's `shapes`, a task's
+  `worksOn`, its `owner`, a Notion, Drive or Figma page's `same`); then Who worked on it, Read about it, Tested by, Labs, Insights,
+  Tasks; then the view's own relations in the generator's order; last the weak or huge ones (`same` as a weak match,
+  `near`, `did`, `worked`, `prs`, `when`). Task lists (`work`, `owns`) go open first, newest first; `same` and
+  `near` drop what another box of the card already shows. Read about it ranks ties by mention count and gives a task
+  the docs of the things it is about. The card shows 10 chips per box (best first, "Show all" for the rest), splits a
+  long box holding several kinds into one row per kind, never repeats a doc another box shows, and drops a fact row
+  that a box with the same name already shows.
 
 ## 5. How the page puts it together
 

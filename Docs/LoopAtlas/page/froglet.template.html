@@ -242,7 +242,7 @@ aside .kind{font-size:12px;color:var(--soft);display:flex;gap:6px;flex-wrap:wrap
 aside h1{font:24px/1.15 Aldrich,sans-serif;margin:6px 0 8px;text-wrap:balance;overflow-wrap:anywhere}
 aside h2{font-size:13px;color:var(--soft);font-weight:600;margin:16px 0 6px}
 aside p{margin:0 0 8px}
-.rnrow{display:flex;align-items:center;gap:6px;min-width:0}.rnrow .chip{flex:0 1 auto;max-width:64%;margin-bottom:3px}.rnrow .muted{flex:1 1 0;min-width:0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rnrow{display:flex;align-items:center;gap:6px;min-width:0}.rnrow .chip{flex:0 1 auto;max-width:74%;margin-bottom:3px}.relgrp{margin:2px 0 6px}.relgrp>.muted{display:block;font-size:11px;margin:2px 0}button.more{border:0;background:none;color:var(--accent,inherit);text-decoration:underline;cursor:pointer;font-size:12px;padding:2px 4px}.rnrow .muted{flex:1 1 0;min-width:0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;background:var(--surf);cursor:pointer;margin:0 4px 4px 0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip:hover{border-color:var(--sel)}
 .chip.st{cursor:default}
@@ -2495,6 +2495,7 @@ function keeperPrompt(m) {
 }
 function pinsHTML(p) {
   const list = TOG.pinBy.get(p.id) || [];
+  if (!list.length && !WB.db) return '';  // the local page cannot pin: no box that only says so on every card
   let h = `<h2>Comments${list.length ? ' · ' + list.length : ''}</h2>`;
   h += list.map(q => `<div class="pin">${esc(q.text)}<div class="muted">${esc(TOG.names[q.by] || 'Someone')} · ${esc(q.at.slice(0, 16).replace('T', ' '))}</div></div>`).join('');
   h += WB.db && !mayDo('pin') ? `<p class="muted" style="font-size:12px">${esc(roleHint('pinning a comment'))}</p>`
@@ -2720,8 +2721,10 @@ function crumbs() {
   ch.slice(-9).forEach(q => { const b = document.createElement('button'); b.textContent = placeName(q); b.title = placeName(q); b.onclick = () => flyTo(q); el.appendChild(b); });
 }
 function md(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>'); }
+const PANEL_MISS = new Set();  // views a card's chips need before they can show names (renderPanel loads them, then redraws)
 function chipFor(id, vidHint, label) {
   const hv = homeOf(id, vidHint); const r = hv ? rec(hv, id) : null;
+  if (hv && !r && A.views[hv] && !A.views[hv].recs && !A.views[hv].code) PANEL_MISS.add(hv);
   const name = label || (r ? r.n : id.replace(/^[a-z]+:/i, '').split(/[/#|]/).pop());
   const col = r ? kindColor(hv, r.k) : CSS.off;
   return `<button class="chip" data-go="${esc(id)}" data-v="${esc(hv || '')}" title="${esc(id)}"><i class="dot" style="background:${col}"></i>${esc(name)}</button>`;
@@ -2729,9 +2732,11 @@ function chipFor(id, vidHint, label) {
 // a relation item with its reason (`rn`, VIEWS.md 3): Read about it, This doc shapes, what a person built
 function relWhy(note, r) {
   if (!note) return '';
-  const [c, term, n] = note.split(':'); const t = term || (r && r.n) || 'it';
-  return ({l: 'linked by hand', t: `names ${t} in its title`, h: `names ${t} in a heading`, c: `governs ${t} code`,
-    m: `mentions ${t} ${n || ''}×`}[c] || note);
+  const [c, term, n] = note.split(':'); const own = !term || (r && term.toLowerCase() === String(r.n || '').toLowerCase());
+  const q = own ? '' : `“${term}” `;
+  if (c === 'v') return 'via ' + note.slice(2);  // a task's doc, reached through what the task is about
+  return ({l: 'linked by hand', t: `${q}in the title`, h: `${q}in a heading`, c: `governs ${own ? 'its' : term} code`,
+    m: `${q}mentioned ${n || ''}×`}[c] || note);
 }
 function docLabel(id) {  // a doc section reads "Doc title › Section"
   if (!/^s:/.test(id)) return null; const hv = homeOf(id, 'docs'); const r = hv ? rec(hv, id) : null; if (!r) return null;
@@ -2739,11 +2744,11 @@ function docLabel(id) {  // a doc section reads "Doc title › Section"
   return null;
 }
 function relNoteRow(id, p, r, note) {
-  const why = /^[ltchm](:|$)/.test(note || '') ? relWhy(note, /^s:|^f:/.test(id) ? r : (rec(homeOf(id, p.vid), id) || r)) : note;
+  const why = /^[ltchmv](:|$)/.test(note || '') ? relWhy(note, /^s:|^f:/.test(id) ? r : (rec(homeOf(id, p.vid), id) || r)) : note;
   return `<div class="rnrow">${chipFor(id, p.vid, docLabel(id) || undefined)}<span class="muted">${esc(why || '')}</span></div>`;
 }
 function renderPanel() {
-  const p = S.sel, el = $('#panel'); sharePresence();
+  const p = S.sel, el = $('#panel'); sharePresence(); PANEL_MISS.clear();
   if (!p) { el.innerHTML = aboutHTML(); return; }
   if (p.kind !== 'node') {
     const items = p.items || [];
@@ -2773,9 +2778,9 @@ function renderPanel() {
   h += scenesHTML(p, r);
   h += benchHTML(p);
   if (r.v != null && r.k !== 'loop') h += `<p><code>${esc(r.v)}</code></p>`;
-  const facts = (r.f || []).filter(f => f[1] !== '' && f[1] != null).slice(0, 40);
+  const facts = cardFacts(p, r);
   const codeFacts = [['Type', r.ty], ['Signature', r.sig], ['Tooltip', r.tip], ['Header', r.hd], ['Trigger', r.tr], ['Scales', r.sc], ['Line', r.l]].filter(x => x[1]);
-  if (facts.length || codeFacts.length) h += `<table class="facts">${facts.concat(codeFacts).map(f => `<tr><td>${esc(f[0])}</td><td>${f[2] ? chipFor(f[2], 'code', String(f[1]).slice(0, 60)) : (/^#[0-9a-f]{6}( ×[\d.]+)?$/.test(String(f[1])) ? `<i class="sw" style="background:${String(f[1]).slice(0, 7)}"></i>${esc(f[1])}` : md(String(f[1])))}</td></tr>`).join('')}</table>`;
+  if (facts.length || codeFacts.length) h += `<table class="facts">${facts.concat(codeFacts).map(f => `<tr><td>${esc(f[0])}</td><td>${f[2] ? chipFor(f[2], 'code', String(f[1]).slice(0, 60)) : (/^#[0-9a-f]{6}( ×[\d.]+)?$/.test(String(f[1])) ? `<i class="sw" style="background:${String(f[1]).slice(0, 7)}"></i>${esc(f[1])}` : /^https?:\/\/\S+$/.test(String(f[1])) ? `<a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(String(f[1]).replace(/^https?:\/\//, '').slice(0, 36))}…</a>` : md(String(f[1])))}</td></tr>`).join('')}</table>`;
   if (r.run) h += `<h2>Run</h2><p><button class="chip go" data-run="${esc(r.run)}" data-title="${esc(r.n)}" style="background:var(--cta);color:var(--on-cta);border-color:var(--cta);font-weight:700">Run it here ▶</button> <button class="chip go" data-full="${esc(r.run)}">Open as a full page ↗</button></p><p class="muted">Runs beside the atlas. A lab that keeps a shared decision log saves it only as a full page or at its own link; in here it keeps the log in this browser.</p>`;
   const L = lensData();
   const m = Object.assign({}, r.m || {});
@@ -2787,11 +2792,13 @@ function renderPanel() {
   if (r.loop) { delete m.tier; delete m.tmin; delete m.tmax; }
   const mk = Object.keys(m).filter(k => typeof m[k] === 'number');
   if (mk.length) h += `<h2>Measures</h2><div class="stats">${mk.slice(0, 9).map(k => `<div><b>${esc(fmtVal(m[k], {}))}</b><span>${esc(k)}</span></div>`).join('')}</div>`;
-  if (r.who && r.who.length) h += `<h2>People</h2><div>${r.who.map(id => chipFor(id, 'team')).join('')}</div>`;
+  const inRel = new Set(Object.values(r.r || {}).flat()); const who = (r.who || []).filter(id => !inRel.has(id));
+  if (who.length) h += `<h2>People</h2><div>${who.map(id => chipFor(id, 'team')).join('')}</div>`;
   if (r.t) h += `<p class="muted">${esc(r.t[0] === r.t[1] ? r.t[0] : r.t[0] + ' → ' + r.t[1])}</p>`;
-  const links = [];
+  const links = [], shown = new Set();
+  if (r.path) shown.add((/\.[a-z0-9]+$/i.test(r.path) ? 'f:' : 'd:') + r.path);
   if (r.path) links.push(chipFor((/\.[a-z0-9]+$/i.test(r.path) ? 'f:' : 'd:') + r.path, 'code', '⌖ ' + r.path.split('/').slice(-2).join('/')));
-  if (r.url) links.push(`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//, '').slice(0, 48))}</a>`);
+  if (r.url) { const u = r.url.replace(/^https?:\/\//, ''); links.push(`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(u.length > 34 ? u.slice(0, 32) + '…' : u)}</a>`); }
   // the Tasks page (project management moved from Notion; TASKS.md): a task, a team call, or the view itself
   if (/^pm:/.test(p.id)) links.unshift(`<a class="btn" href="tasks.html#t=${encodeURIComponent(p.id.slice(3))}">Open on the Tasks page</a>`);
   else if (/^call:/.test(p.id)) links.unshift(`<a class="btn" href="tasks.html#call=${encodeURIComponent(p.id)}">Open in the Calls inbox</a>`);
@@ -2799,19 +2806,58 @@ function renderPanel() {
   if (links.length) h += `<h2>Open</h2><div>${links.join(' ')}</div>`;
   h += taskHTML(p, r);
   h += keeperHTML(p);
-  h += pinsHTML(p);
   const live = livePRs(p);
   if (live.length) h += `<h2>In flight · ${live.length}</h2><div>${live.slice(0, 12).map(id => { const q = LIVE.prs[id] || {}; return `<a class="chip" href="${esc(q.url || '#')}" target="_blank" rel="noopener" title="${esc(q.d || '')}"><span style="color:${q.st === 'fail' ? 'var(--bad)' : q.st === 'pass' ? 'var(--good)' : 'var(--warn)'}">●</span> ${esc((q.n || id).slice(0, 70))}</a>`; }).join(' ')}${live.length > 12 ? ` <span class="muted">and ${live.length - 12} more (Studio view)</span>` : ''}</div>`;
   const also = alsoIn(p);
   if (also.length) h += `<h2>Also in</h2><div>${also.map(([vid, id]) => `<button class="chip go" data-view="${esc(vid)}" data-id="${esc(id)}">${esc(viewName(vid))} ↗</button>`).join('')}</div>`;
-  const rel = r.r || {};
-  for (const name of Object.keys(rel)) { const items = rel[name]; if (!items.length) continue;
-    const notes = (r.rn || {})[name];
-    h += `<h2>${esc(relLabel(p.vid, name))} · ${items.length}</h2><div${notes ? ' class="rnlist"' : ''}>${items.slice(0, 40).map((id, i) => notes ? relNoteRow(id, p, r, notes[i]) : chipFor(id, p.vid)).join('')}${items.length > 40 ? `<span class="muted">+${items.length - 40} more (zoom into the box)</span>` : ''}</div>`; }
+  h += relBoxes(p, r, shown);
+  h += pinsHTML(p);
   if (r.body) h += `<details ${r.body.length < 600 ? 'open' : ''}><summary>Read</summary><div class="body">${esc(r.body)}</div></details>`;
   if (r.src) h += `<p class="muted">Source: ${esc(r.src)}</p>`;
   h += `<p class="muted" style="margin-top:14px"><code>${esc(p.id)}</code></p>`;
-  el.innerHTML = h; wire(el); wireInside(el, p); wireActs(el, p, r); wireScenes(el, p, r); wirePins(el, p); if (p.vid === 'onboarding') wireLearn(el, p, r); const kc = el.querySelector('#keepcopy'); if (kc) kc.onclick = () => copyText(keeperPrompt(A.views[p.vid].man)); el.querySelectorAll('canvas[data-mesh]').forEach(meshViewer);
+  el.innerHTML = h; wire(el); wireMore(el); wireInside(el, p);
+  if (PANEL_MISS.size) Promise.all([...PANEL_MISS].map(vid => loadView(vid))).then(() => { if (S.sel === p) renderPanel(); }, () => {}); wireActs(el, p, r); wireScenes(el, p, r); wirePins(el, p); if (p.vid === 'onboarding') wireLearn(el, p, r); const kc = el.querySelector('#keepcopy'); if (kc) kc.onclick = () => copyText(keeperPrompt(A.views[p.vid].man)); el.querySelectorAll('canvas[data-mesh]').forEach(meshViewer);
+}
+// ---- card relation boxes (cards.py orders them): best first, 10 chips then "Show all", one row per kind in a long
+// mixed box, never a doc twice, never a fact row a box already shows
+const CARD_CAP = 10, MORE = [];
+function moreBtn(html, n) { MORE.push(html); return `<button class="more" data-more="${MORE.length - 1}">Show all ${n}</button>`; }
+function wireMore(el) { el.querySelectorAll('[data-more]').forEach(b => b.onclick = () => { const box = b.parentNode; box.innerHTML = MORE[+b.dataset.more] || ''; wire(box); wireMore(box); }); }
+function chipList(ids, p, cap) {
+  const all = ids.slice(0, 400).map(id => chipFor(id, p.vid)).join('') + (ids.length > 400 ? `<span class="muted">+${ids.length - 400} more (zoom into the box)</span>` : '');
+  return ids.length <= cap + 2 ? all : ids.slice(0, cap).map(id => chipFor(id, p.vid)).join('') + moreBtn(all, ids.length);
+}
+function kindGroups(ids, p) {
+  const g = new Map();
+  for (const id of ids) { const hv = homeOf(id, p.vid), q = hv ? rec(hv, id) : null;
+    const k = q ? (kindInfo(hv, q.k).label || q.k) : 'Other'; if (!g.has(k)) g.set(k, []); g.get(k).push(id); }
+  return [...g.entries()].sort((a, b) => (a[0] === 'Other') - (b[0] === 'Other') || a[1].length - b[1].length);  // the few vessels before the hundreds of commits
+}
+function relBoxes(p, r, shown) {
+  const rel = r.r || {}, rn = r.rn || {}; let h = '';
+  for (const name of Object.keys(rel)) {
+    let items = rel[name] || [], notes = rn[name];
+    const keep = items.map((_, i) => i).filter(i => !(/^[sfd]:/.test(items[i]) && shown.has(items[i])));
+    items = keep.map(i => items[i]); if (notes) notes = keep.map(i => notes[i]);
+    if (!items.length) continue;
+    items.forEach(id => shown.add(id));
+    h += `<h2>${esc(relLabel(p.vid, name))} · ${items.length}</h2>`;
+    if (notes) { const row = i => relNoteRow(items[i], p, r, notes[i]); const all = items.map((_, i) => row(i)).join('');
+      h += `<div class="rnlist">${items.length <= CARD_CAP + 2 ? all : items.slice(0, CARD_CAP).map((_, i) => row(i)).join('') + moreBtn(all, items.length)}</div>`; continue; }
+    const groups = items.length > 14 ? kindGroups(items, p) : [];
+    if (groups.length > 1) h += `<div>${groups.slice(0, 8).map(([k, ids]) => `<div class="relgrp"><span class="muted">${esc(k)} · ${ids.length}</span>${chipList(ids, p, 6)}</div>`).join('')}${groups.length > 8 ? `<span class="muted">and ${groups.length - 8} more kinds (zoom into the box)</span>` : ''}</div>`;
+    else h += `<div>${chipList(items, p, CARD_CAP)}</div>`;
+  }
+  return h;
+}
+function cardFacts(p, r) {
+  const rel = r.r || {}, labels = new Set(), ids = new Set();
+  for (const name of Object.keys(rel)) if ((rel[name] || []).length) { labels.add(relLabel(p.vid, name).toLowerCase()); rel[name].forEach(x => ids.add(x)); }
+  return (r.f || []).filter(f => f[1] !== '' && f[1] != null).filter(f => {
+    if (labels.has(String(f[0]).toLowerCase())) return false;  // "Vessels" the fact and Vessels the box
+    const toks = String(f[1]).split(/,\s*/);  // a list of raw ids that a box already shows as names
+    return !(toks.length && toks.every(t => /^[A-Za-z]+:\S+$/.test(t) && ids.has(t)));
+  }).slice(0, 40);
 }
 function alsoIn(p) {
   const r = rec(p.vid, p.id) || {}; const out = [], seen = new Set([p.vid]);
@@ -3398,9 +3444,9 @@ function scenesHTML(p, r) {
   if (p.kind !== 'node') return '';
   const ss = scenesFor(p); if (!ss.length) return '';
   const signed = ss.filter(s => lastSignoff(s)).length, wf = (SC.data && SC.data.workflow) || '';
-  const shown = ss.length > 4 && !p.id.startsWith('G:') ? ss.filter(s => s.i === 2 || s.i === 0 || ss.length < 5).slice(0, 6) : ss;
+  const shown = ss.length > 4 && !p.id.startsWith('G:') ? ss.filter(s => s.i === 2 || s.i === 0 || ss.length < 5).slice(0, 3) : ss;
   return `<h2>Test scenes · ${ss.length}${signed ? ` · ${signed} signed off` : ''}</h2><p class="muted">Fly it in Amoebius (no Unity) for a feel check, look, and sign the build off. ${wf ? `<a href="${esc(wf)}" target="_blank" rel="noopener">Render stills on GitHub ↗</a>` : ''}</p>` +
-    shown.map(s => sceneRow(s, p)).join('') + (shown.length < ss.length ? `<p class="muted">${ss.length - shown.length} more at other intensities: open a game card.</p>` : '');
+    shown.map(s => sceneRow(s, p)).join('') + (shown.length < ss.length ? `<p class="muted">${ss.length - shown.length} more: open a game card.</p>` : '');
 }
 function wireScenes(el, p, r) {
   const byId = id => ((SC.data && SC.data.scenes) || []).find(s => s.id === id);

@@ -841,6 +841,35 @@ def self_test() -> int:
                and "V:Shark" in dv.records["f:Docs/SHARK.md"].get("r", {}).get("shapes", []) and not validate(gv))
         print(("  ok   " if got else "  FAIL ") + "read about it: a doc titled with a name comes first, a doc naming its code is found, the doc says what it shapes")
         ok &= got
+    with tempfile.TemporaryDirectory() as td:  # a task reads the docs of what it is about; ties go to most mentions
+        (Path(td) / "Docs").mkdir()
+        (Path(td) / "Docs/SHARK.md").write_text("# Shark\n\nThe shark hunts.\n")
+        (Path(td) / "Docs/REEF.md").write_text("# Reef notes\n\nSharkHunt once.\n\n## Later\n\nSharkHunt SharkHunt SharkHunt.\n")
+        dv = fa.View("docs", "Docs", "docs")
+        dv.add("f:Docs/SHARK.md", "md", "Shark", "docs", path="Docs/SHARK.md")
+        dv.add("f:Docs/REEF.md", "md", "Reef notes", "docs", path="Docs/REEF.md")
+        dv.add("s:Docs/REEF.md#later", "sec", "Later", "f:Docs/REEF.md")
+        gv, tk = fa.View("fleet", "Fleet", "fleet"), fa.View("tasks", "Tasks", "tasks")
+        gv.add("V:Shark", "vessel", "Shark", "fleet")
+        gv.add("G:SharkHunt", "game", "SharkHunt", "fleet")
+        tk.add("pm:1", "task", "Retest the ScriptableObject in Unity", "tasks", r={"worksOn": ["V:Shark"]})
+        readabout.apply([dv, gv, tk], repo=Path(td))
+        t1 = tk.records["pm:1"].get("r", {}).get("read", [])
+        g1 = gv.records["G:SharkHunt"].get("r", {}).get("read", [])
+        got = (t1[:1] == ["f:Docs/SHARK.md"] and tk.records["pm:1"]["rn"]["read"][0] == "v:Shark"
+               and g1[:1] == ["s:Docs/REEF.md#later"])
+        print(("  ok   " if got else "  FAIL ") + "read about it: a task gets the docs of what it is about; a tie goes to the most mentions")
+        ok &= got
+    from froglet_atlas import cards  # noqa: PLC0415
+    cv = fa.View("games", "Games", "games", rels={"vessels": "Vessels"})
+    cv.add("G:A", "game", "A", "games", r={"vessels": ["V:S"], "near": ["V:S", "L:x"], "insights": ["insight:i"],
+                                           "read": ["f:D.md"], "builtBy": ["P:X"]}, rn={"read": ["t:A"], "builtBy": ["1 h"]})
+    cards.apply([cv])
+    cr = cv.records["G:A"]
+    got = (list(cr["r"]) == ["builtBy", "read", "insights", "vessels", "near"] and cr["r"]["near"] == ["L:x"]
+           and list(cr["rn"]) == ["builtBy", "read"] and not validate(cv))
+    print(("  ok   " if got else "  FAIL ") + "card order: who worked on it and the docs first, weak links last and never a repeat")
+    ok &= got
     pv, gm = fa.View("people", "People", "people"), fa.View("games", "Games", "games")
     pv.add("P:X", "person", "X", "people")
     pv.lens_add("effort-hours", "E", {"f:Assets/_Scenes/MinigameSharkHunt.unity": 3.0},
@@ -1118,6 +1147,10 @@ def main(argv=None) -> int:
           f"({time.time() - t2:.1f}s)")
     wo = workedon.apply(views)
     print(f"worked on: {wo.get('people', 0)} people, {wo.get('things', 0)} things with who worked on them")
+    from froglet_atlas import cards  # noqa: PLC0415  last: every card best first (VIEWS.md 4.1)
+    co = cards.apply(views)
+    print(f"card order: {co['reordered']} cards reordered, {co['sorted']} task lists live first, "
+          f"{co['dropped']} repeated weak links dropped")
     out = Path(a.out)
     write(views, out, xref)
     print(f"wrote {out}")
