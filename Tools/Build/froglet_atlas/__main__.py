@@ -968,6 +968,13 @@ def self_test() -> int:
     print(("  ok   " if got else "  FAIL ") + "insights: six findings of one kind make one lesson naming the skill to "
           "amend; two do not")
     ok &= bool(got)
+    doc = ("Use `LiveThing`.\nThe old `GoneThing` (deleted 2026-10-16) did this.\n## 11. Decisions log\n`LoggedThing`\n"
+           "## 12. Next\n```\n# not a heading\n```\n`StillLive`\n")
+    kept = insights.living(doc)
+    got = "LiveThing" in kept and "StillLive" in kept and "GoneThing" not in kept and "LoggedThing" not in kept
+    print(("  ok   " if got else "  FAIL ") + "insights: a line that says its subject is gone and a log section are "
+          "not dead ends; the rest of the doc still is")
+    ok &= bool(got)
     from froglet_atlas import packs  # noqa: PLC0415
     bad = packs.self_test()
     print(("  ok   " if not bad else "  FAIL ") + "packs: small files ship inside packs that read back byte for byte"
@@ -1079,6 +1086,12 @@ def main(argv=None) -> int:
         for e in ierr[:20]:
             print("  ERROR " + e, file=sys.stderr)
         print(f"insights: {sum(1 for r in iv.records.values() if r['k'] == 'insight')} findings")
+        # a skill that names a gone file, type or skill sends every session that loads it to a dead end: say so here,
+        # where the author of the next skill edit runs the check (a warning; the Insights view keeps the full list)
+        for id, r in sorted(iv.records.items()):
+            if id.startswith("insight:skills/") and r.get("k") == "insight":
+                do = next((f[1] for f in r.get("f", []) if len(f) > 1 and f[0] == "Do this"), "")
+                print(f"  WARN skill dead end: {r['n']}" + (f" — {do}" if do else ""))
         return glossary.run() or (1 if ierr else 0)
     if a.cmd == "list":
         for v in views:
