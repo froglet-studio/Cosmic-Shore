@@ -116,8 +116,8 @@ namespace CosmicShore.Gameplay
                  "a trail and off it, and steers off the LEFT STICK ALONE: off a trail it pitches " +
                  "and yaws with no roll input (a sphere does not care about roll); on a trail " +
                  "left/right rolls round the rail and up/down points along it. OFF: the dual-stick " +
-                 "XDiff throttle and two-stick steering the Urchin shipped with. An autopilot " +
-                 "always flies the dual-stick path (it writes XDiff and XSum/YSum).")]
+                 "XDiff throttle and two-stick steering the Urchin shipped with. The AI flies " +
+                 "the same controls (AIPilot writes the triggers and the left stick).")]
         [SerializeField] bool triggerThrottle;
 
         [Tooltip("One-thumb sphere on a trail: degrees per second the hull rolls round the rail " +
@@ -227,6 +227,8 @@ namespace CosmicShore.Gameplay
         public override void Initialize(IVessel vessel)
         {
             base.Initialize(vessel);
+            // One-thumb hull: the touch strategy, the puppetry and the AI all steer it off the left stick.
+            if (triggerThrottle) Vessel.VesselStatus.IsSingleStickControls = true;
             cameraManager = CameraManager.Instance;
             trailFollower = GetComponent<TrailFollower>();
             surfaceFollower = GetComponent<BlockscapeFollower>();
@@ -289,17 +291,19 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// A human flies the one-thumb sphere this frame (<see cref="triggerThrottle"/>). Read live:
-        /// the autopilot can take and hand back the seat mid-flight, and the AI writes the
-        /// dual-stick mix (XDiff, XSum/YSum), so it keeps the dual-stick path until order 6 of the
-        /// rework re-flies it.
+        /// The hull flies the one-thumb sphere (<see cref="triggerThrottle"/>): RT/LT throttle and the
+        /// left stick, and nothing else, for a human and the AI alike (Garrett 2026-12-11: "it should
+        /// definitely only fly with the controls the vessel has"). AIPilot reads
+        /// <see cref="FliesOnTriggers"/> and writes the triggers instead of XDiff.
         /// </summary>
-        bool OneThumbHuman => triggerThrottle && InputStatus != null && VesselStatus != null
-                              && !VesselStatus.AutoPilotEnabled;
+        bool OneThumb => triggerThrottle && InputStatus != null;
+
+        /// <summary>This hull's throttle is RT - LT, not the dual-stick XDiff. AIPilot drives it that way.</summary>
+        public bool FliesOnTriggers => triggerThrottle;
 
         protected override void Pitch()
         {
-            if (!OneThumbHuman) { base.Pitch(); return; }
+            if (!OneThumb) { base.Pitch(); return; }
             // Off a trail: the one-thumb pitch (SingleStickVesselTransformer). On a trail: the
             // same stick points the hull along the rail, up one way and down the other; the
             // facing hysteresis below decides which way the throttle runs.
@@ -310,7 +314,7 @@ namespace CosmicShore.Gameplay
 
         protected override void Yaw()
         {
-            if (!OneThumbHuman) { base.Yaw(); return; }
+            if (!OneThumb) { base.Yaw(); return; }
             if (IsRiding) return; // on a rail, left/right is the roll round it (Roll)
             accumulatedRotation = Quaternion.AngleAxis(
                 InputStatus.EasedLeftJoystickPosition.x * (speed * RotationThrottleScaler + YawScaler) * TurnScalar * FlightDeltaTime,
@@ -319,7 +323,7 @@ namespace CosmicShore.Gameplay
 
         protected override void Roll()
         {
-            if (!OneThumbHuman) { base.Roll(); return; }
+            if (!OneThumb) { base.Roll(); return; }
             if (!IsRiding || BankIntoTurnSuppressed) return; // a sphere takes no roll input in open space
             // While riding the hull's forward IS the rail, so a roll about it orbits the rail.
             accumulatedRotation = Quaternion.AngleAxis(
@@ -329,10 +333,6 @@ namespace CosmicShore.Gameplay
 
         protected override void MoveShip()
         {
-            // Live, not latched (InputController reads it every frame): the touch strategy and the
-            // puppetry steer one-thumb only while a human has the seat.
-            if (triggerThrottle) VesselStatus.IsSingleStickControls = OneThumbHuman;
-
             if (VesselStatus.IsAttached && !attached)
             {
                 if (IsReattachBlocked(VesselStatus.AttachedPrism) || !TryBeginRide())
@@ -870,7 +870,7 @@ namespace CosmicShore.Gameplay
         {
             if (InputStatus == null) return 0f;
 
-            if (OneThumbHuman)
+            if (OneThumb)
                 return Mathf.Clamp(InputStatus.RightTriggerAnalog - InputStatus.LeftTriggerAnalog, -1f, 1f);
 
             float span = Mathf.Max(0.01f, Mathf.Max(throttleRestPosition, 1f - throttleRestPosition));

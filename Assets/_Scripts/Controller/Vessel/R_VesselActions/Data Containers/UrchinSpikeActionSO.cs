@@ -77,6 +77,23 @@ namespace CosmicShore.Gameplay
                  "the charge on.")]
         [SerializeField] bool burstOnly;
 
+        [Tooltip("Burst only: spikes in a FULL-charge burst at CHARGE level 0. The level scales the " +
+                 "full-charge count from this to the next field; a partial hold scales down to " +
+                 "chargedSpikesAtMin. 12 keeps a low-level burst readable as a net.")]
+        [SerializeField, Range(1, 64)] int burstFullAtRestingCharge = 12;
+
+        [Tooltip("Burst only: spikes in a FULL-charge burst at CHARGE level 10. 36 is the gapless " +
+                 "golden-spiral sphere.")]
+        [SerializeField, Range(1, 64)] int burstFullAtFullCharge = 36;
+
+        [Tooltip("Burst only: spikes the FIRST chain volley sprays from a hit at CHARGE level 0; " +
+                 "each later generation sprays one fewer (Garrett: 'decays by 1 each chain " +
+                 "reactive generation'). 0 = the legacy energy-derived chain counts.")]
+        [SerializeField, Range(0, 16)] int chainVolleyAtRestingCharge = 4;
+
+        [Tooltip("Burst only: the first chain volley's spikes at CHARGE level 10.")]
+        [SerializeField, Range(0, 16)] int chainVolleyAtFullCharge = 7;
+
         [Tooltip("Hold shorter than this and the release fires nothing - the pull was a tap. " +
                  "Keep it above a human's fastest deliberate tap or every shot ends in a burst.")]
         [SerializeField, Range(0.05f, 2f)] float minChargeSeconds = 0.35f;
@@ -138,7 +155,10 @@ namespace CosmicShore.Gameplay
                  "generation deeper AND stops losing reach as it spreads.")]
         [SerializeField] bool chainsOnChargeUpgrade;
 
-        /// <summary>CHARGE -> spike reach: x1 at the resting level, x2.5 at level 10, floored at x0.4.
+        /// <summary>SPACE -> spike reach since rework rw-urchin-1xe8jv (Garrett: "More Space makes each of
+        /// the chain reactive spikes travel further"); it was CHARGE before. The field keeps its old
+        /// name so the asset's value carries over; the asset's ElementalFloat element says Space.
+        /// x1 at the resting level, x2.5 at level 10, floored at x0.5.
         /// Migrated verbatim from the retired ElementalAbilityMapSO generic
         /// multiplier (atFull 2.5, minMultiplier 0.4) — see
         /// Docs/ElementalAbilitySystem/ELEMENT_SCALING_UNIFICATION.md. Lives here, on the
@@ -147,7 +167,7 @@ namespace CosmicShore.Gameplay
         /// over ElementalShipComponent MonoBehaviours), so it holds no per-vessel state.
         /// </summary>
         [SerializeField] ElementalFloat chargeRangeMultiplier =
-            ElementalFloat.Multiplier(1f, 2.5f, Element.Charge, 0.5f);
+            ElementalFloat.Multiplier(1f, 2.5f, Element.Space, 0.5f);
 
         public FiringPatterns FiringPattern => firingPattern;
         public bool RepeatWhileHeld => repeatWhileHeld;
@@ -165,6 +185,43 @@ namespace CosmicShore.Gameplay
 
         public bool ChargeEnabled => chargeEnabled;
         public bool BurstOnly => burstOnly && chargeEnabled;
+
+        /// <summary>The replicated CHARGE level (every peer re-executes a volley), local off-vessel.</summary>
+        static int ChargeLevel(IVesselStatus status)
+        {
+            var abilities = status?.ElementalAbilityHandler;
+            var resources = status?.ResourceSystem;
+            return abilities != null
+                ? abilities.ReplicatedLevel(Element.Charge)
+                : resources ? resources.GetLevel(Element.Charge) : 0;
+        }
+
+        public static int LerpByLevel(int atResting, int atFull, int level, int min, int max)
+            => Mathf.Clamp(Mathf.RoundToInt(Mathf.LerpUnclamped(atResting, atFull, level / 10f)), min, max);
+
+        /// <summary>
+        /// Spikes a release throws for this hold AND this vessel's CHARGE level. Burst-only, the
+        /// level sets the full-charge count (12 at level 0, 36 at 10); otherwise the authored
+        /// curve alone (<see cref="ChargedSpikeCount(float)"/>).
+        /// </summary>
+        public int ChargedSpikeCount(float charge01, IVesselStatus status)
+        {
+            if (!BurstOnly) return ChargedSpikeCount(charge01);
+            int full = LerpByLevel(burstFullAtRestingCharge, burstFullAtFullCharge, ChargeLevel(status), 1, 64);
+            int min = Mathf.Min(chargedSpikesAtMin, full);
+            return Mathf.Clamp(Mathf.RoundToInt(Mathf.Lerp(min, full, Mathf.Clamp01(charge01))), 1, 64);
+        }
+
+        /// <summary>
+        /// Spikes the first chain volley of a burst sprays from each hit, by CHARGE level; the
+        /// cascade loses one per generation (<c>LoadedGun</c>). 0 = legacy counts (not burst-only,
+        /// or both fields authored 0).
+        /// </summary>
+        public int ResolveChainVolley(IVesselStatus status)
+        {
+            if (!BurstOnly || (chainVolleyAtRestingCharge <= 0 && chainVolleyAtFullCharge <= 0)) return 0;
+            return LerpByLevel(chainVolleyAtRestingCharge, chainVolleyAtFullCharge, ChargeLevel(status), 2, 16);
+        }
         public float MinChargeSeconds => Mathf.Max(0f, minChargeSeconds);
         public float MaxChargeSeconds => Mathf.Max(MinChargeSeconds + 0.01f, maxChargeSeconds);
         public float ChargedAmmoCost => Mathf.Max(0f, chargedAmmoCost);

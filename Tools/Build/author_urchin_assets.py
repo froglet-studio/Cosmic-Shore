@@ -183,7 +183,7 @@ add(f"{ACTIONS}/UrchinSpikeAction.asset", "UrchinSpikeAction", "UrchinSpikeActio
     "    Value: 1\n"
     "    Min: 1\n"
     "    Max: 2.5\n"
-    "    element: 1\n"            # Element.Charge
+    "    element: 3\n"            # Element.Space: reach is Space's since rework rw-urchin-1xe8jv
     "    UseFloor: 1\n"
     "    Floor: 0.5\n"
     "  firingPattern: 2\n"          # ConcentricRings - the shotgun

@@ -310,6 +310,7 @@ namespace CosmicShore.Gameplay
 
             gun.ChainRangeScale = rangeScale;
             gun.ChainRangeFalloff = so.ResolveRangeFalloff(_status);
+            gun.ChainVolleySize = so.ResolveChainVolley(_status);
 
             Vector3 inherited = _status != null
                 ? _status.Course * _status.Speed
@@ -319,7 +320,8 @@ namespace CosmicShore.Gameplay
                         so.ChargedProjectileSpeed * rangeScale, inherited,
                         so.ProjectileScale, true, so.ProjectileTime, 0,
                         FiringPatterns.Spherical, generations,
-                        sphericalPoints: so.ChargedSpikeCount(charge01));
+                        sphericalPoints: so.ChargedSpikeCount(charge01, _status));
+            gun.ChainVolleySize = 0; // the vessel gun's other shots keep the legacy counts
 
             Pay(so.AmmoIndex, so.ChargedAmmoCost);
             return true;
