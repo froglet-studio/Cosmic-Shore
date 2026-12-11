@@ -133,7 +133,7 @@ view when that view knows the reverse name (`views.schema.json` `$defs.reverse`)
 
 | Relation | Reverse | Meaning |
 | --- | --- | --- |
-| `code` | `loops` | the code that implements a thing (Code Atlas meaning) |
+| `code` | `loops` | the code that implements a thing (Code Atlas meaning). Only code that names a loop lands in the loop's `code`: any other record's `loops` lands under `@<its view>` ("In Players"), or the name its view sets (`View.loops_back`: games `games`, decisions `decidedBy`; players none) |
 | `docs` | `about` | documents about it |
 | `owner` | `owns` | the person or area that owns it |
 | `by` | `did` | the people who made it (commits, sign-offs, decisions) |
@@ -430,6 +430,16 @@ the **clock** (every tier on one log time axis, the selected loop's time for one
 driver filter, and three panes over the map: **Timescales** (every loop on one clock, slowest first, passes per
 parent step), **Drivers** (loops per driver per tier; pick one to light its loops on the map) and **Holes** (every
 open hole by tier with its proposed fill). The classic Board's work lives in the Ideas and Tasks views.
+
+**Journeys** (2026-12-11, the classic journeys page brought in): the root's `loop.jn` holds the six personas of
+`personas/journeys.json`, each layer's steps compact (`[loop index into loop.jl, day, minute, seconds, how it moved
+(index into loop.jv), note, hole]`) and its fate. The bar's Journeys pane draws each persona's days as bars (red: a
+hole was hit; a cross: the day they leave) for today and with the proposals; **Walk** plays one path on the map: the
+map follows the player loop to loop (framing the loop's parent, so the loops around stay in view), a token names
+them and the day, the loops they never reach are dimmed, and a strip gives the step's day, loop, note and hole, then
+the fate. Each loop a persona reaches lists them under **Player journeys** (`journeys`) with a fact that sums their
+steps. A loop's **Code** (`code`) is its Code Atlas links (`code/links.yaml` plus the repo paths it cites), so the
+list opens the Code view at that file or folder.
 
 ## 6. A view
 

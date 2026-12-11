@@ -103,4 +103,5 @@ def build(ctx):
     v.lens_add("game-vessels", "Vessels seated", {g: r["m"]["vessels"] for g, r in v.records.items() if r["k"] == "game" and "m" in r},
                unit="vessels")
     v.lens = "game-vessels"
+    v.loops_back = "games"  # a loop lists the game cards that play it under Games
     return v
