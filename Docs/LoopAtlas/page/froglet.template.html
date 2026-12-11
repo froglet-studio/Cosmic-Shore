@@ -4292,6 +4292,8 @@ function tourKey(e) {
   if (!TOUR.on) return;
   if (e.key === 'Tab') { const f = [...TOUR.root.querySelectorAll('button')], k = f.indexOf(document.activeElement);  // focus stays in the bubble
     f[(k + (e.shiftKey ? f.length - 1 : 1) + f.length) % f.length].focus(); e.preventDefault(); e.stopPropagation(); return; }
+  // a key the tour itself names (V, / and Ctrl+K) ends it and reaches the page, so pressing it does what the step says
+  if (!e.altKey && ((!e.ctrlKey && !e.metaKey && /^[vV/]$/.test(e.key)) || ((e.ctrlKey || e.metaKey) && /^[kK]$/.test(e.key)))) { tourEnd(); return; }
   e.stopPropagation();  // the atlas under the tour hears no key while it is open
   if (e.key === 'Escape') { tourEnd(); e.preventDefault(); }
   else if (e.key === 'ArrowRight') { tourGo(TOUR.i + 1); e.preventDefault(); }
@@ -4343,7 +4345,7 @@ window.__fa.tour = {start: tourStart, end: tourEnd, help: tourHelp, state: () =>
   if (S.lens) { $('#lens').value = S.lens; legend(); }
   if (deep) openIn(start, deep);
   else if (h0.startsWith('go/')) goId(h0.slice(3));
-  else if (!h0) await landForYou(start).catch(() => {});
+  else if (!h0 || h0 === 'foryou') await landForYou(start).catch(() => {});  // a reload keeps #foryou: land on your card again
   tourBoot(!!deep || h0.startsWith('go/'));
 })();
 // For you (views/foryou: foryou.py): with no link naming a view, open on the signed-in person's card, or the name
