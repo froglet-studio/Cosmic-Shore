@@ -76,7 +76,7 @@ hull winds it back at its own rate: at Time 6 full Soar (1104 u/s) drops to 552 
 Rhino's absence is a DESIGN statement since 2026-10-16, not a gap — "the bulldozer ignores mass"**:
 its hull ploughs prisms aside (`RhinoPloughPrismEffect`) and ramming costs it no speed, recorded in
 the Time row of its elemental map so the next audit reads it as intent.
-Note also that a *name* is not evidence of a slow: `SparrowDebuffByRhinoDangerPrismEffectSO` carried
+Note also that a *name* is not evidence of a slow: `SparrowDebuffByRhinoDangerPrismEffectSO` (deleted 2026-10-17) carried
 a `vesselSlowedByRhinoDangerPrismEvent` field and a "Slow Viewer Integration" header, and only ever
 muted an input — the victim's Button2 for 5 s, on ANY danger prism, and only on the two hulls whose
 containers carried it (Sparrow, Grizzly). It was **deleted 2026-10-17** with its asset and
