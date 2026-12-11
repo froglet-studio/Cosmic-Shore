@@ -31064,6 +31064,10 @@ EditMode tests, any render, the profiler.
 - [ ] Browser Toybox or any build without Entities Graphics: star-shield drops shed debris (the fold is entity-path only) and nothing is drawn wrong.
 - [ ] Profiler, Quasicrystal Lab with the field on: compare a frame that drops shields with `foldDrops` on and off (frame time, GC Alloc, entity count). Expected: no debris entity on a fold, and no closure allocated by a colour transition that has no callback; note what a drop and an engage still allocate. If the cost allows, raise `maxChangesPerSecond` above 12 and note the value that holds frame time.
 
+## 🔴 Orca element grammar: blasts on Charge, missile speed on Time (2026-12-11, `claude/canon-orca-grammar`, NOT RUN IN EDITOR)
+- [ ] Toybox Vessel Changer, Orca, collect Charge crystals: missile and bomb blasts grow (30 -> 46 u, 50 -> 76.7 u at Charge 10); missiles fly no faster.
+- [ ] Collect Time crystals: missiles fly faster and turn sharper (x1 -> x1.4), alongside the tank and boost.
+- [ ] Collect Space crystals: blasts stay the same size; the skimmer reach still grows (20 -> 40).
 ### Scarab canon re-cut: shove recharge on Time, plate width on Charge, Mass grows the dais (2026-12-11, claude/canon-scarab-grammar)
 Canon findings `finding:tempo-leaks` (Scarab Charge) and `finding:scarab-swapped` (Mass half only; Space left as it was,
 see SCARAB.md §7). Not run in Unity: refcompile and gates only.

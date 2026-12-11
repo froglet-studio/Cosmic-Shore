@@ -253,14 +253,13 @@ cells:
   ability: Boost Tank
   verdict: ok
   reads: tempo
-  seen: More Time refills the tank faster and makes the boost faster.
+  seen: More Time refills the tank faster, makes the boost faster, and makes the missiles fly faster and turn sharper.
 - vessel: Orca
   element: Charge
   ability: Flown Missiles
-  verdict: 'off'
-  reads: tempo
-  note: 'Flying faster and turning sharper is speed: Time''s verb on the Charge slot.'
-  seen: More Charge makes the missiles fly faster and turn sharper.
+  verdict: ok
+  reads: strike
+  seen: More Charge widens the missile and bomb blasts.
 - vessel: Orca
   element: Mass
   ability: Danger Shield
@@ -270,10 +269,9 @@ cells:
 - vessel: Orca
   element: Space
   ability: Burst
-  verdict: mixed
-  reads: reach+strike
-  note: Skim reach is Space; widening the blasts is Charge's verb (Sparrow, Dolphin, Brittle Star).
-  seen: More Space widens the missile and bomb blasts and the hull's skim reach.
+  verdict: ok
+  reads: reach
+  seen: More Space widens the hull's skim reach.
 - vessel: Rhino
   element: Time
   ability: Momentum
