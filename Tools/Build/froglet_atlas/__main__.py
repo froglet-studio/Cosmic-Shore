@@ -159,6 +159,17 @@ def validate(v: fa.View) -> list[str]:
         elif lens.get("kind", "number") == "number" and not all(
                 isinstance(x, (int, float)) for x in lens["values"].values()):
             errs.append(f"{v.id}: lens {lens['id']} has non-numeric values")
+        elif lens.get("kind") == "category":
+            if not all(isinstance(x, str) for x in lens["values"].values()):
+                errs.append(f"{v.id}: category lens {lens['id']} has a value that is not a name")
+            from froglet_atlas.schemes import CATEGORY  # noqa: PLC0415
+            fams = set(CATEGORY)
+            for c in lens.get("categories") or []:
+                if not isinstance(c, dict) or not c.get("name"):
+                    errs.append(f"{v.id}: category lens {lens['id']} lists a category without a name")
+                elif c.get("family") and c["family"] not in fams:
+                    errs.append(f"{v.id}: category lens {lens['id']}: family {c['family']!r} is not in the colour set "
+                                f"({', '.join(sorted(fams))})")
     return errs
 
 

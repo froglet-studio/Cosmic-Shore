@@ -13,7 +13,8 @@ foryou > one card per person (`fy:person/<Name>`: the core four first, then ever
 A person's card is a short brief (what waits for them, in sentences) and relation boxes that hold the real nodes, so
 one click lands on the real card in the view that owns it:
 
-  approve   changes to their work still waiting for their /approve (Docs/Approvals/<Name>/, no answer or "discuss")
+  approve   changes to their work still waiting for their /approve (Docs/Approvals/<Name>/, no answer or "discuss"),
+            in the /approve queue's order (Tools/Build/approvals.py `queue_key`: loop impact first, then risky merges)
   tasks     open tasks assigned to them, in progress and critical first (Tasks view)
   review    open pull requests they wrote or are asked to review (history snapshot)
   handoffs  hand-offs to them from the last three weeks, unread first (Docs/Handoffs/)
@@ -23,6 +24,9 @@ one click lands on the real card in the view that owns it:
   changed   what changed since yesterday, the things in their areas first
   areas     what they worked on most (Worked on), and `owns`: the areas and lanes they own
 
+Each item of approve, tasks, review, handoffs, ideas and changed notes when it changed (`rn`: "2026-12-10T14:02 · loop
+impact 12"), so the page can mark what is new since this browser last showed the card ("since you last looked").
+
 Nothing here is new to the map: every item is already on another view (Team, Tasks, Insights, People, Time). The page
 opens on the signed-in person's card when no link names a view (page/froglet.template.html, `landForYou`).
 """
@@ -30,6 +34,7 @@ from __future__ import annotations
 
 import collections
 import datetime as _dt
+import importlib.util
 import json
 import re
 
@@ -42,6 +47,9 @@ STATUS_RANK = {"In Frogress": 0, "Test": 1, "Open": 2, "Paused": 3, "Known": 4}
 KIND_GROUP = {"vessel": ("vessels", "Vessels"), "game": ("games", "Games"),
               "shell": ("shell", "The app around the game"), "system": ("systems", "Systems and tools")}
 ATLAS_LANES = {"loop-atlas"}
+# boxes whose items carry when they changed (`rn`: "2026-12-10T14:02 · loop impact 12"): the page marks those newer
+# than this browser's last look at the card with a dot and counts them under the name
+NOTED = ("approve", "tasks", "review", "handoffs", "ideas", "changed")
 CC = re.compile(r"^\s*([A-Za-z]+)(\(([^)]*)\))?!?:\s*")
 
 
@@ -61,6 +69,12 @@ def _sentence(title: str) -> str:
 def _scope(title: str) -> str | None:
     m = CC.match(title or "")
     return m.group(3) if m and m.group(3) else None
+
+
+def _short(text: str, n: int = 100) -> str:
+    """At most n characters, cut at a word, with an ellipsis when cut."""
+    t = re.sub(r"\s+", " ", text or "").strip()
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(" ,;:(") + "…"
 
 
 def _day(d: str) -> str:
@@ -98,14 +112,44 @@ def _approvals(ctx) -> dict[str, list[dict]]:
             a.setdefault("to", p.parent.name)
             entries[a["id"]] = a
     out = collections.defaultdict(list)
+    ap, el, board = _approvals_tool(ctx)
     for eid, a in entries.items():
         rs = sorted(replies.get(eid, []), key=lambda r: r.get("date", ""))
         status = rs[-1].get("status") if rs else "pending"
         if status in ("pending", "discuss"):
-            out[a["to"]].append(dict(a, status=status))
-    for lst in out.values():
-        lst.sort(key=lambda a: (not a.get("risky"), a.get("status") != "discuss", a.get("date", "")))
+            e = dict(a, status=status)
+            if ap and board:
+                try:
+                    e["loopImpact"], e["loopRework"] = ap.loop_impact(e, el, board)
+                except Exception:  # noqa: BLE001  a reader: an entry it cannot score still lists
+                    e["loopImpact"], e["loopRework"] = 0, []
+            out[a["to"]].append(e)
+    for lst in out.values():  # the /approve queue's own order (approvals.queue_key): loop impact first
+        lst.sort(key=ap.queue_key if ap else
+                 lambda a: (not a.get("risky"), a.get("status") != "discuss", a.get("date", "")))
     return out
+
+
+def _approvals_tool(ctx):
+    """(Tools/Build/approvals.py, elemental_loop, its board), to rank approvals by loop impact the way /approve does;
+    Nones when it cannot be read (the queue still lists, risky first)."""
+    path = ctx.path("Tools/Build/approvals.py")
+    if not path.exists():
+        return None, None, None
+    try:
+        spec = importlib.util.spec_from_file_location("froglet_atlas_approvals", path)
+        ap = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ap)
+        el, board = ap.loop_board(str(ctx.repo))
+        return ap, el, board
+    except Exception:  # noqa: BLE001
+        return None, None, None
+
+
+def _when(ts) -> str:
+    """A time as the card's note writes it, minutes in UTC ('2026-12-10T14:02'), or '' (the page reads it)."""
+    t = str(ts or "").strip().replace(" ", "T")
+    return t[:16] if re.match(r"\d{4}-\d\d-\d\d", t) else ""
 
 
 def _handoffs(ctx, today: str) -> dict[str, list[dict]]:
@@ -324,6 +368,17 @@ def apply(views: list, xref: dict, ctx: fa.Ctx | None = None) -> fa.View:
         own = owned[name]
         own["ids"].add(f"P:{name}")
         R: dict[str, list] = {}
+        W: dict[str, str] = {}  # when each item changed, for the page's "since you last looked" (rn notes)
+        for a in approvals.get(name, []):
+            imp = a.get("loopImpact") or 0
+            W[f"approval:{a['id']}"] = " · ".join(x for x in (_when(a.get("date")), f"loop impact {imp}" if imp else "",
+                                                               "risky merge" if a.get("risky") else "") if x)
+        for t in tasks.get(name, []) + asked.get(name, []):
+            W[f"pm:{t['id']}"] = _when(t.get("at"))
+        for h in handoffs.get(name, []):
+            W[f"handoff:{h['id']}"] = _when(h.get("on"))
+        for s in subjects:
+            W[f"fy:changed/{s['key']}"] = _when(s["prs"][-1].get("merged"))
         R["approve"] = [f"approval:{a['id']}" for a in approvals.get(name, [])]
         R["tasks"] = [f"pm:{t['id']}" for t in tasks.get(name, [])]
         # asked to review first, then their own; newest first in each
@@ -331,6 +386,8 @@ def apply(views: list, xref: dict, ctx: fa.Ctx | None = None) -> fa.View:
                            or name in (p.get("reviewers") or [])), key=lambda p: p.get("created", ""), reverse=True)
         mine_prs.sort(key=lambda p: p.get("author") == name)
         R["review"] = [f"pr:{p['n']}" for p in mine_prs]
+        for p in mine_prs:
+            W[f"pr:{p['n']}"] = _when(p.get("updated") or p.get("created"))
         R["handoffs"] = [f"handoff:{h['id']}" for h in handoffs.get(name, [])]
         ins = []
         if iv:
@@ -410,15 +467,24 @@ def apply(views: list, xref: dict, ctx: fa.Ctx | None = None) -> fa.View:
                                                      ("review", "Open pull requests"), ("handoffs", "Hand-offs"),
                                                      ("insights", "Insights in your areas"),
                                                      ("ideas", "Ideas waiting")) if n[k]]
+        if n["approve"] and approvals[name][0].get("loopImpact"):
+            top = approvals[name][0]
+            hit = sum(1 for a in approvals[name] if a.get("loopImpact"))
+            bits.insert(1, f"{_plural(hit, 'of them touches', 'of them touch')} a vessel the elemental loop is building "
+                           f"on, listed first: answer **{_short(top.get('summary') or top['id'])}** first (loop "
+                           f"impact {top['loopImpact']}, the loop work a late \"this is wrong\" would send back).")
         cards.append((name not in core, names.index(name) if name in core else -waiting, pid, name, dict(
             d=" ".join(bits), hl=hl, f=facts, st="waiting" if waiting else "clear", x=[f"P:{name}"],
-            w=3 if name in core else 1.5, tg=[name, "for you", "my day", "inbox"]), R))
-    for _, _, pid, name, fields, R in sorted(cards):
+            w=3 if name in core else 1.5, tg=[name, "for you", "my day", "inbox"]), R, W))
+    for _, _, pid, name, fields, R, W in sorted(cards, key=lambda c: c[:4]):
         v.add(pid, "person", name, VIEW, **fields)
         for rel in ("approve", "tasks", "review", "handoffs", "insights", "ideas", "changed", "areas", "owns"):
             ids = [i for i in R[rel] if i in held or i.startswith(("fy:", "pr:"))][:MAX[rel]]
             if ids:
                 v.rel(pid, rel, ids, reverse=False)
+                got = v.records[pid]["r"][rel]
+                if rel in NOTED and any(W.get(i) for i in got):
+                    v.records[pid].setdefault("rn", {})[rel] = [W.get(i, "") for i in got]
     # the people first, then what changed (which every person's card also points into)
     kids = root.get("c", [])
     root["c"] = [k for k in kids if k.startswith("fy:person/")] + [k for k in kids if not k.startswith("fy:person/")]

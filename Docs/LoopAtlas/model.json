@@ -414,16 +414,9 @@
     "proposal"
    ],
    "now": {
-    "s": "built",
-    "note": "Proposal P5. The scoreboard already knows the placing and the volume books; this adds the hand-off."
-   },
-   "holes": [
-    {
-     "on": "np",
-     "q": "The second phase, See what it paid, has nothing to show since 2026-12-02: the end-of-game scoreboard shows no currency and pays none (abca67a8e). With no payout the pause between rounds loses its reward beat, and the next step is offered without anything landing first.",
-     "fill": "Fill the beat with progress the round really made: the rung reached, the petal lit on the vessel's flower, or the daily job's step, so the breath still pays something before it offers the next step."
-    }
-   ]
+    "s": "part",
+    "note": "Proposal P5. The scoreboard already knows the placing and the volume books; this adds the hand-off. Since 2026-12-11 the beat shows real progress when there is some: a newly lit petal of the vessel's flower (PR 2837) and the coop pair's rung (PR 2838)."
+   }
   },
   {
    "id": "toybox",
@@ -2129,7 +2122,6 @@
    "id": "arc.flower",
    "parent": "era",
    "at": 4,
-   "in": "x",
    "name": "The vessel's flower",
    "tier": 6,
    "kind": "loop",
@@ -2163,13 +2155,13 @@
    ],
    "reps": "3",
    "repsOf": "petals per vessel",
-   "prop": {
-    "s": "add",
-    "note": "Proposal P8. It gives every card an order, makes 'arcade trains for arena' visible to the player, and reuses the petal shape the HUD already teaches."
-   },
    "src": [
     "proposal"
-   ]
+   ],
+   "now": {
+    "s": "part",
+    "note": "Since 2026-12-11 (PR 2837): three petals per hull, lit by a win at I3 or above in its Time, Charge or Mass-Space game, saved per account, shown once on the scoreboard and on the Hangar tile. Not flown."
+   }
   },
   {
    "id": "arc.squad",
@@ -2408,7 +2400,7 @@
    "repsOf": "sittings with a friend",
    "now": {
     "s": "part",
-    "note": "A party match pays every member by the party's best placing. Losing still pays nothing in solo play, as decided. Since 2026-12-11 (PR 2814): the Orca, Wrasse, Goby and Honeyguide list their seats (Grouper+Wrasse, Goby+Pistol, Honeyguide+Ratel) and their rider seats are networked (Docs/CREW_STATIONS.md); every empty seat a friend could take shows Invite, which opens the party panel's friends list. Counting a friend's seat pick as party-up is not built. Not flown."
+    "note": "A party match pays every member by the party's best placing. Losing still pays nothing in solo play, as decided. Since 2026-12-11 (PR 2814): the Orca, Wrasse, Goby and Honeyguide list their seats (Grouper+Wrasse, Goby+Pistol, Honeyguide+Ratel) and their rider seats are networked (Docs/CREW_STATIONS.md); every empty seat a friend could take shows Invite, which opens the party panel's friends list. Counting a friend's seat pick as party-up is not built. Not flown. Since 2026-12-11 (PR 2838): after two people on one team beat a card's AI together, both scoreboards name the pair's rung and the next ('You two beat Easy. Next: Medium.'), stored per pair and card on the device. The rematch at the next level is not built."
    },
    "holes": [
     {
@@ -2425,11 +2417,6 @@
      "on": "np",
      "q": "A group of four meets three seats everywhere: a squad, a voyage party, a team in Brood Rush. Simulated, one of the Night Crew sits out 47% of their team matches. No crew vessel has an arena card, so a crew vessel cannot take the fourth.",
      "fill": "P15: every crew vessel seats at least one arena card and a voyage squad, so two people share one seat and four friends fit three seats."
-    },
-    {
-     "on": "np",
-     "q": "Since 2026-12-04 analytics counts a coop pair ladder (two people beating a game's AI together, Easy to Legendary, each level only after the one below; 6a9c01c63), but nothing in the game shows the pair where they stand, so the climb the studio measures is one the two players cannot see.",
-     "fill": "The breath after a won coop match names the pair's rung on that card: you two beat Medium, Hard is next, and the rematch offers it. The same two people climbing together is a reason for both to come back."
     },
     {
      "on": "n",
@@ -2747,20 +2734,13 @@
     "first": 4,
     "expect": "A new pilot loses a petal and wins one back in their first Charge game."
    },
-   "holes": [
-    {
-     "on": "x",
-     "q": "At I1 every hull starts with no petals, and only what a pilot holds above level 0 can leave, so a Charge card whose verb takes held petals scores nothing until someone collects. Dustup scored zero for this reason until 2026-12-01.",
-     "fill": "Make a petal source part of every Charge card: the card lays elemental crystals that grow back, like Dustup's petal bank (18 / 12 / 8 / 6 by rung, back 10 s after taken, DustupController.Bank.cs), and its generator checks that one is there. Source: commit 9c76d7744, Assets/_Scripts/Controller/Arcade/DUSTUP.md."
-    }
-   ],
    "src": [
     "Docs/ElementalAbilitySystem/SILENCE.md section 1",
     "Docs/ELEMENTAL_ECONOMY.md section 2"
    ],
    "now": {
     "s": "built",
-    "note": "Since 2026-12-11 (PR 2811): the first time a hit knocks one of your own petals loose as a crystal, a one-time message says it is your petal and you can take it back, even silenced (MentorPetalTip, once per account). Not flown."
+    "note": "Since 2026-12-11 (PR 2811): the first time a hit knocks one of your own petals loose as a crystal, a one-time message says it is your petal and you can take it back, even silenced (MentorPetalTip, once per account). Not flown. Since 2026-12-11 (PR 2831): author_charge_wildlife.py --check fails a petal-taking Charge card with no petal source at I1; Dustup (its bank) is the only such card, since every other Charge hit scores whether or not the victim holds petals."
    }
   },
   {
@@ -3842,7 +3822,9 @@
    "touches": [
     "arc.flower",
     "arc.unlock"
-   ]
+   ],
+   "stage": "current",
+   "branch": "claude/atlas-vessel-flower"
   },
   {
    "id": "P9",
