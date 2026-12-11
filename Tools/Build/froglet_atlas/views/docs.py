@@ -6,6 +6,7 @@ its sections (`s:<path>#<slug>`, the Code Atlas section ids) with their first se
 Docs/TEAM.json, how many LOCKED rules and dated decisions the doc holds, and the latest date written in it.
 The loops view's source docs become each doc's "About" box.
 """
+import datetime
 import re
 
 import froglet_atlas as fa
@@ -175,6 +176,28 @@ def build(ctx):
         if not v.records[f"docs/s/{slug}"].get("c"):
             v.records.pop(f"docs/s/{slug}")
             v.records["docs"]["c"].remove(f"docs/s/{slug}")
+    # each subject and folder says at far zoom how many docs it holds, how many were written to in the last month
+    # (the newest date a doc carries) and how many hold LOCKED rules: what is alive, and what to read first
+    R = v.records
+    newest = max((x for x in fresh.values() if x), default="")
+    if newest:
+        cut = (datetime.date.fromisoformat(newest[:10]) - datetime.timedelta(days=30)).isoformat()
+
+        def docs_under(i):
+            for c in R.get(i, {}).get("c", []):
+                if c.startswith("f:"):
+                    yield c
+                elif c.startswith(("docs/s/", "bucket:")):
+                    yield from docs_under(c)
+        for i, rec in R.items():
+            if not (i.startswith("docs/s/") or i.startswith("bucket:docs/dir/")):
+                continue
+            ds = list(docs_under(i))
+            if len(ds) < 2:
+                continue
+            new = sum(1 for d in ds if (fresh.get(d) or "") >= cut)
+            lk = sum(1 for d in ds if locked.get(d))
+            rec["hl"] = f"{len(ds)} docs" + (f", {new} this month" if new else "") + (f", {lk} LOCKED" if lk else "")
     v.lens_add("doc-fresh", "Latest date written", {k: x for k, x in fresh.items() if x}, kind="date", rollup="max")
     v.lens_add("doc-locked", "LOCKED rules", locked, unit="mentions")
     v.lens_add("doc-lines", "Doc length", size, unit="lines", scale="sqrt")
