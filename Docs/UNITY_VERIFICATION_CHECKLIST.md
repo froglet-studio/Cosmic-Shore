@@ -6313,7 +6313,7 @@ sword only steal as the charge L5 upgrade."; design record `R_VesselActions/RHIN
 **Verified without the editor:** `unity_refcompile` player and editor configs, 0 errors in project code;
 `check_generated_assets.py` OK on the 5 changed assets; `element_ability_table.py Rhino` resolves both gates
 (Charge 'Sword Steal' at `VesselOvertakeBySkimmerEffectSO.cs`, Space 'Shield Breaker' at
-`RhinoSkimmerDamagePrismEffectSO.cs`). New `RhinoLevelFiveKeysTests` not run (no editor). No `unity` CLI, so
+`SwordfishSkimmerDamagePrismEffectSO.cs`). New `RhinoLevelFiveKeysTests` not run (no editor). No `unity` CLI, so
 `/verify-unity` did not run.
 
 **To check in the editor:** run `RhinoLevelFiveKeysTests`; then RHINO_ENERGY_SWORD.md § "In-editor verification"
@@ -6329,7 +6329,7 @@ the staggered-stance fix, AI combos and the ramp's line on the Time card; design
 `R_VesselActions/RHINO_ENERGY_SWORD.md` § "No energy"):
 
 - **No energy.** The Rhino's `Shield` resource is deleted; no energy per cut, no energize cost, no surge fill, no
-  heat ramp. `RhinoSwordNetworkRelay` lost `n_energy` → **`NetworkConfig.ProtocolVersion` 14 → 15**.
+  heat ramp. `SwordfishSwordNetworkRelay` lost `n_energy` → **`NetworkConfig.ProtocolVersion` 14 → 15**.
 - **Charge = steal.** `RhinoSwordStealBySkimmerEffect.stealScale` Charge ×1 → ×2.5 (the Squirrel joust's numbers).
   The Charge card is "Sword Steal"; its gauge shows the energize (stance fill, lit, tail draining).
 - **Space alone = length** (24 → 40, eased 30 u/s); the local pilot's camera pulls back in proportion
@@ -6348,7 +6348,7 @@ cases pass, including the AI's tap timing, and the old detector fails the 4 new 
 editor or `unity` CLI, so `/verify-unity` did not run; nothing seen in play.
 
 **Test in the editor:**
-1. `RhinoSwordComboTests`, `RhinoSurgeSwordRingTests` pass.
+1. `SwordfishSwordComboTests`, `SwordfishSurgeSwordRingTests` pass.
 2. Freestyle Rhino: kills change nothing about the blade. Raise Space (`SpaceTestHarness` on the Rhino's
    `ResourceSystem`, 0 → 1): the blade eases from 24 to 40 and the camera pulls back with it (70 → ~117), blade the
    same size on screen. Back to 0: both ease back.
@@ -6363,7 +6363,7 @@ editor or `unity` CLI, so `/verify-unity` did not run; nothing seen in play.
 8. Omni crystal: the ring and camera as before; the element levels do NOT rise.
 
 **First-pass tuning:** `ShieldSkimmerScaleConfig` `spaceLengthEaseSpeed` 30, `cameraFollowsBladeLength` 1;
-`RhinoSwordAutopilot` (Rhino.prefab) `energizeCrowd` 6, `comboChance` 0.35, `finisherChance` 0.4, `comboTapSeconds`
+`SwordfishSwordAutopilot` (Rhino.prefab) `energizeCrowd` 6, `comboChance` 0.35, `finisherChance` 0.4, `comboTapSeconds`
 0.08, `comboGapSeconds` 0.1, `comboRecoverSeconds` 0.9; `RhinoHUDController.bentLineGaugeAlpha` 0.3; combo toast
 template `'{name}'` (in `author_rhino_sword_combos.py`, `COMBO_TOAST_TEMPLATE`).
 
@@ -6379,21 +6379,21 @@ triggers. this can an 8 second state"; design record `R_VesselActions/RHINO_ENER
   (`1.5 × 24 × 4.8`). The driver still holds `Skimmer.HasExternalScaleDriver`, and the prefab's Space
   `Skimmer.Scale` override is pinned 24 → 24, so nothing can resize it. The length/burst keys are gone from
   `ShieldSkimmerScaleConfig.asset`. **Space now has no scaling** (an open slot; Breaker L5 is unchanged).
-- **The Surge** (`surgeSeconds` 6 → **8**): `RhinoSurgeSwordRing` clones the blade 7 times (8 swords, 45° apart
+- **The Surge** (`surgeSeconds` 6 → **8**): `SwordfishSurgeSwordRing` clones the blade 7 times (8 swords, 45° apart
   round the nose axis), each posed from the blade's live trigger pose, cutting through the same effect chain;
   the local pilot's camera eases to `CustomCameraController.SurroundFraming01` (straight back ×2, centred on
   the hull). Energized hold, element lending and afterimages are unchanged.
 
 **Verified without the editor:** `unity_refcompile` player: 88 assemblies, 0 errors (it caught one real
-error in the first draft of `RhinoSurgeSwordRing`, fixed); editor config compiles the new tests with no new
+error in the first draft of `SwordfishSurgeSwordRing`, fixed); editor config compiles the new tests with no new
 errors; `check_abstract_member_implementations`, `check_conditional_compilation`, `check_console_logging`,
 `check_using_directives`, `check_elemental_floats`, `check_self_referential_locals` all OK;
 `element_ability_table.py Rhino` shows the Rhino's Space channel inert (24 → 24). No Unity editor or `unity`
-CLI in the session, so `/verify-unity` did not run. Not run: the new `RhinoSurgeSwordRingTests`, and
+CLI in the session, so `/verify-unity` did not run. Not run: the new `SwordfishSurgeSwordRingTests`, and
 nothing here has been seen in play.
 
 **Test in the editor:**
-1. `RhinoSurgeSwordRingTests` and `CameraLookAheadTests` / `RearViewLawTests` pass.
+1. `SwordfishSurgeSwordRingTests` and `CameraLookAheadTests` / `RearViewLawTests` pass.
 2. Freestyle Rhino: cut ~30 prisms — the Charge gauge fills and the blade brightens, and its LENGTH NEVER
    CHANGES. Level Space with crystals: still no change.
 3. Fly through an omni crystal: flash + shake; seven red swords fan out of the blade into a ring (8 in all)
@@ -6402,7 +6402,7 @@ nothing here has been seen in play.
    super-shielded ones. After 8 s it folds back into the blade and the camera eases in.
 4. No console errors, and the pilot's five blade tracers still follow ONLY the pilot's blade.
 5. Hierarchy during a surge: `ForceFieldSkimmer::SurgeRing` holds `ForceFieldSkimmer::Surge1..7`, none carrying
-   a `RhinoSwordFXController`.
+   a `SwordfishSwordFXController`.
 6. MPPM two clients: B sees A's ring on the same edge, posed by A's triggers; B's camera does not move.
 7. Lava lamp (Menu_Main, AI Rhino): an AI surge raises the ring and the menu camera does NOT pull back.
 
@@ -9141,10 +9141,10 @@ the authoring session, so `/verify-unity` did not run.
   (unchanged). Time **Ramp Spool** + L5 **Momentum** (above 70% of top speed, 588 of 840 u/s, danger
   prisms cannot drain the Rhino). The omni crystal is now a **Surge**
   (`RhinoVesselSurgeByCrystalEffect`); the per-petal sword crystal burst is deleted. Blade pose,
-  energy, energize phase and Surge replicate (`RhinoSwordNetworkRelay`, trigger mirrors). AI:
+  energy, energize phase and Surge replicate (`SwordfishSwordNetworkRelay`, trigger mirrors). AI:
   `RampBoostAIPolicySO` / `RhinoAIBoostPolicy.asset` (this branch's cut was replaced by bleeding-edge's
   ramp / brake / off driver in merge `5b09c6896`; "The Rhino AI brakes on the ramp" below,
-  `AI/AI_BOOST.md`) and `RhinoSwordAutopilot`. HUD: the row binds
+  `AI/AI_BOOST.md`) and `SwordfishSwordAutopilot`. HUD: the row binds
   4/4 with placeholder icons; Charge lit while energized + cooldown veil, Mass lit while afterimages
   lay, Time lit while Momentum holds (superseded 2026-10-17: Time lit while boosting, see item 12).
 
@@ -9209,7 +9209,7 @@ run). Offline: `Tools/Build/unity_refcompile` player + editor configs, 0 errors;
 | Charge → energy per cut | `RhinoSkimmerDamagePrismEffect.asset` `chargeEnergyGainMultiplier` | ×1 → ×2, floor ×0.5 (on 0.04 / kill, 0.12 / super-shield pop) |
 | Momentum threshold | `Rhino.prefab` `VesselElementalImmunity` `topSpeedFraction` | 0.7 (588 of 840 u/s) |
 | AI ramp re-arm | `RhinoAIBoostPolicy.asset` `minRearmSeconds` | 0.5 s (corner speed / brake knobs: `AI/AI_BOOST.md`, Ramp) |
-| AI sword think | `Rhino.prefab` `RhinoSwordAutopilot` `thinkSeconds` | 0.15 s |
+| AI sword think | `Rhino.prefab` `SwordfishSwordAutopilot` `thinkSeconds` | 0.15 s |
 | AI stroke / rest | same, `strokeSeconds` / `restSeconds` | 0.3 s / 0.45 s |
 | AI energize margin | same, `energizeMargin` | 0.05 over the 0.1 cost |
 | AI energize when full | same, `energizeWhenFull` | 0.75 |
@@ -11492,7 +11492,7 @@ kick). Verify H2-H4b as rewritten.*
 
 ### 🔴 Rhino Space-5 "Breaker" — the sword cuts shielded prisms in one slice (`cece/magical-meitner-56obj5`, 2026-10-13) — NOT EDITOR-VERIFIED
 
-**What landed:** `RhinoSkimmerDamagePrismEffectSO.breakerElement` (authored `Space`). While
+**What landed:** `SwordfishSkimmerDamagePrismEffectSO.breakerElement` (authored `Space`). While
 `IsUpgradeActive(Space)`, a SHIELDED prism's shield is shed and its core cut in the same sword hit;
 below the upgrade the first hit pops the shield and the second kills, as before. Super-shielded
 mass is unchanged (energized blade only). The map's Space entry names the upgrade; its ability slot
@@ -14234,7 +14234,7 @@ simulating machine (the `SkimRacePilot` limitation).
 `UrchinHUDVariant.prefab` (Prefab Variant of `VesselHUDPrefab`) binds Chain Spikes / Trail Rider /
 Track Projector / Slip with the ammo fill on the Charge card's gauge, a binary riding indicator on
 Mass and the Track Projector recharge veil on Space. `Urchin.prefab` gains a `ShipHUDContainer`, an
-`UrchinVesselHUDController` (serialized `trackExecutor`), and `VesselStatus.vesselHUDController`.
+`UrchinHUDController` (serialized `trackExecutor`), and `VesselStatus.vesselHUDController`.
 Controller fixes: detach before the pilot check, null-`Player` guard, no shadowing `OnDestroy`.
 Four placeholder sprites under `Assets/_Graphics/Icons/AbilityIcons/Urchin/`. Everything written by
 `Tools/Build/author_urchin_hud.py` (`--check`). Full-project `unity_refcompile` (player config) 0
@@ -14246,7 +14246,7 @@ below. QA item: `QA-URCHIN-HUD`.
 1. `UrchinHUDVariant.prefab` is a variant of `VesselHUDPrefab`; `UrchinVesselHUDView` holds 4
    `abilityIcons` (Charge/Mass/Space/Time) with `ammoFill` / `ridingIndicator` bound. If Unity
    rewrites anything on save, note what.
-2. `Urchin.prefab`: `VesselStatus.vesselHUDController` = `UrchinVesselHUDController`; its
+2. `Urchin.prefab`: `VesselStatus.vesselHUDController` = `UrchinHUDController`; its
    `baseView`/`view` point at the nested variant, `trackExecutor` at the `UrchinTrackActionExecutor`;
    no Missing references.
 3. **Audit Vessel Ability Rows**: Urchin 4/4, in order, uniform, chips drawn (Trail Rider's
@@ -16678,7 +16678,7 @@ was not**.
 - ~~The Urchin still has **no HUD** (`URCHIN_BACKLOG.md` U3), so neither the charge nor the track's
   cooldown is visible.~~ [Edit 2026-10-06: #973 gave the Urchin its HUD. The track's cooldown is
   now drawn as the recharge veil on the Space card (`UrchinTrackActionExecutor.CooldownRemaining01`
-  is read by `UrchinVesselHUDController`); the Chain Spikes hold-to-charge still has no gauge,
+  is read by `UrchinHUDController`); the Chain Spikes hold-to-charge still has no gauge,
   because the executor does not expose charge progress. See the #973 entry.]
 - Three `EventReference` fields ship **empty** (charge start, charged release, track deploy) —
   the abilities are silent by design until they are given a voice.
@@ -17887,7 +17887,7 @@ The load-bearing checks, in risk order:
    only re-seats each emitter across ONE evenly-divided span, inset at each end by half the
    width of the streak sitting there so widening an end one grows it into the blade, never past
    the point — spacing stays even even when their widths differ. Authored hairline: 0.5 / 0.15. Add or
-   remove array entries on `RhinoSwordFXController.bladeTracers` — the spread follows the count.
+   remove array entries on `SwordfishSwordFXController.bladeTracers` — the spread follows the count.
    All five tint from the live blade colour, so they should change state with the sword.
 5a. **Home position lowered** — the sword mount is now local y **−1** (was 9.38, ~3 units above
    the hull top; −1 is about the hull's own vertical centre). Judge where the grip sits; if the
@@ -18898,7 +18898,7 @@ GameObject, a removed resource slot, and renamed serialized fields.
 - The Sparrow boost icon's radial gauge became a **binary roll-charge pip**
   (`SparrowHUDView.SetRollCharge`), driven by
   `BarrelRollController.OnRollChargeChanged`.
-- `SquirrelVesselHUDController` lost its `OverheatingActionExecutor` lookup — it
+- `SquirrelHUDController` lost its `OverheatingActionExecutor` lookup — it
   compiled against a Sparrow-only component and always resolved to null on a
   Squirrel, so the Squirrel's heat gauge never moved. Pure dead-code removal.
 
@@ -31157,6 +31157,10 @@ in Unity: refcompile, `author_shrike_assets.py --check` and the icon kit's drift
 - [ ] Zoom (LT) in each mode: lance mode shows the Charge gem window, paint mode the Space kite with the lock-cone ring, sling mode the Time diamond.
 - [ ] Charge to level 10 (Fleet Codex/dev cheats): the beam is visibly wider; Charge 5 unlocks Void Pierce (the lance breaks super-shielded mass; the card's pierce part shows). Space to level 10: the lock-cone ring is wider; Space 5 unlocks Salvo (missiles twice as often; the second volley part shows while painting).
 - [ ] Tap the first and third cards on a phone: they select the lance and paint modes.
+## Vessel Changer offers the hull's Time game (Loop Atlas toy.changers, 2026-12-11)
+
+Branch `claude/atlas-toy-offers`. Not run in Unity: refcompile only. The card is a runtime copy of the party invite popup.
+- [ ] Toybox > Vessel Changer > pick the Squirrel, fly about 2 minutes, leave flight (Volume/Pause or Select): a small card in the invite popup's place reads "Race the Squirrel's Time game" / "Skim Race at Intensity 1" with the Squirrel's icon; it drains and hides after 10 s. Accept opens Skim Race's launch panel on Intensity 1; Decline hides it. Fly the Squirrel again: no second offer this run. A party invite still shows and works as before.
 ## Voyage Vessels page: a dimmed vessel's price and the way to the Hangar (arc.fleet hole 5, 2026-12-11)
 
 Branch `claude/atlas-dimmed-vessel-price`. Code only (no prefab or scene edit); refcompile only, not run in Unity.

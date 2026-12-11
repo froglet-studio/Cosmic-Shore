@@ -518,8 +518,8 @@ def stale_in(X: X, text: str) -> dict:
     dead, moved, types, members = [], [], [], []
     paths = {re.split(r"\s(?=(?:Assets|Tools|Docs|Port|ProjectSettings)/)", m)[-1] for m in PATH_RE.findall(text)}
     for m in sorted(paths):  # (a path may hold spaces, so "see Docs/A Docs/B.md" is cut at the second root)
-        if PLACEHOLDER.search(m) or X.exists(m):
-            continue
+        if PLACEHOLDER.search(m) or X.exists(m) or re.search(r"\s--?[a-z]|\.(?:sh|py|cjs|mjs|js)\s", m):
+            continue  # "tool.cjs --ref x.json" / "trace.sh x.json" is a command line, not a path
         top = m.split("/", 1)[0]  # Port/ mirrors Assets/ in C#: a twin there is not where the file moved
         cand = [c for c in X.by_base.get(m.rsplit("/", 1)[-1], []) if c.split("/", 1)[0] == top]
         (moved if len(cand) == 1 else dead).append((m, cand[0] if len(cand) == 1 else None))
@@ -530,6 +530,10 @@ def stale_in(X: X, text: str) -> dict:
             continue
         seen.add((typ, mem))
         if typ in code["gone"]:
+            new = code["gone"][typ][0]
+            # "`Old` → `New`" on one line is a rename note, not a dead end
+            if new and all(new in ln for ln in text.splitlines() if f"`{typ}" in ln):
+                continue
             if typ not in [t for t, _ in types]:
                 types.append((typ, code["gone"][typ]))
         elif mem and mem[0].isupper() and len(mem) > 3 and typ in code["types"] and X.member_gone(typ, mem):

@@ -989,6 +989,24 @@ def self_test() -> int:
     print(("  ok   " if got else "  FAIL ") + "insights: a line that says its subject is gone and a log section are "
           "not dead ends; the rest of the doc still is")
     ok &= bool(got)
+    from froglet_atlas import foryou  # noqa: PLC0415  the For you view (foryou.py)
+    tm = fa.View("team", "T", "team")
+    tm.add("P:Garrett", "person", "Garrett", "team")
+    tm.add("lane:toy", "lane", "Toy", "team", x=["G:Toy"])
+    tm.rel("lane:toy", "owner", "P:Garrett")
+    ivw = fa.View("insights", "I", "insights")
+    ivw.add("insight:t/a", "insight", "Toy is untested", "insights", m={"severity": 3}, r={"flags": ["G:Toy"]})
+    ivw.add("insight:t/b", "insight", "Someone else's", "insights", m={"severity": 3}, r={"flags": ["G:Other"]})
+    tv = [tm, ivw]
+    xr, _ = link_views(tv)
+    fyv = foryou.apply(tv, xr)
+    card = fyv.records.get("fy:person/Garrett") or {}
+    got = (not validate(fyv) and (card.get("r") or {}).get("insights") == ["insight:t/a"]
+           and (card.get("r") or {}).get("owns") == ["lane:toy"] and "foryou" in xr.get("fy:person/Garrett", [])
+           and fyv.order < min(v.order for v in tv if v.id != "foryou"))
+    print(("  ok   " if got else "  FAIL ") + "for you: a person's card holds the insights on what they own (and not "
+          "the others), what they own, and the view opens first")
+    ok &= bool(got)
     from froglet_atlas import packs  # noqa: PLC0415
     bad = packs.self_test()
     print(("  ok   " if not bad else "  FAIL ") + "packs: small files ship inside packs that read back byte for byte"
@@ -1100,6 +1118,11 @@ def main(argv=None) -> int:
         for e in ierr[:20]:
             print("  ERROR " + e, file=sys.stderr)
         print(f"insights: {sum(1 for r in iv.records.values() if r['k'] == 'insight')} findings")
+        from froglet_atlas import foryou  # noqa: PLC0415
+        ferr = validate(foryou.apply(views, xref))
+        ierr += ferr
+        for e in ferr[:20]:
+            print("  ERROR " + e, file=sys.stderr)
         # a skill that names a gone file, type or skill sends every session that loads it to a dead end: say so here,
         # where the author of the next skill edit runs the check (a warning; the Insights view keeps the full list)
         for id, r in sorted(iv.records.items()):
@@ -1145,6 +1168,15 @@ def main(argv=None) -> int:
           f"({time.time() - t2:.1f}s)")
     wo = workedon.apply(views)
     print(f"worked on: {wo.get('people', 0)} people, {wo.get('things', 0)} things with who worked on them")
+    from froglet_atlas import foryou  # noqa: PLC0415  the For you view, read from every other view (foryou.py)
+    fy = foryou.apply(views, xref)
+    ferr = validate(fy)
+    for e in ferr[:20]:
+        print("  ERROR " + e, file=sys.stderr)
+    if ferr:
+        return 1
+    print(f"for you: {sum(1 for i in fy.records if i.startswith('fy:person/'))} people's days, "
+          f"{sum(1 for r in fy.records.values() if r['k'] == 'change')} things changed")
     out = Path(a.out)
     write(views, out, xref)
     print(f"wrote {out}")
