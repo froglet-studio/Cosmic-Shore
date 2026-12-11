@@ -31191,3 +31191,8 @@ Branch `claude/atlas-coop-rung`. `ScoreboardCoopRung` copies the scoreboard's mo
 Branch `claude/atlas-vessel-flower`. Code only: the scoreboard's petal line and the Hangar card's three-petal flower are built in code (no prefab edit). Not run in Unity: refcompile only.
 - [ ] Win a hull's Time game at Intensity 3 (e.g. Squirrel, Skim Race I3). The scoreboard shows "Squirrel's Time petal is lit" centred under the header rule, clear of the pilot list; Play it again and win: the line does not return. Win at I2: no line.
 - [ ] Menu > Hangar: that hull's card shows a small three-petal flower in its lower-right corner, one petal lit (TextLight), two dim (InactiveLight); it does not overlap the name / status lines at phone 390x844 and PC 16:9. Other hulls show three dim petals. Restart the app: the petal stays lit (HANGAR_DATA `Petals`).
+## Maelstrom hub: "Start without them" (round.party hole, 2026-12-11)
+
+Branch `claude/atlas-maelstrom-host-start`. Code only: the button is a copy of Ready made at runtime (no scene edit); place a real `startWithoutButton` in the Maelstrom scene if the copy sits badly.
+- [ ] Maelstrom with 2+ pilots (MPPM), finish a round or start fresh. One pilot readies, the other never does. After 60 s the HOST (only) sees "Start without them" by the Ready button; the guest never does. Pressing it launches the round at once.
+- [ ] In that round the unready pilot's hull flies itself (their sticks do nothing) for the whole game, scores for their team, and they are still in the party. Back in the hub the flag is gone: if they ready, the next round is theirs to fly.
