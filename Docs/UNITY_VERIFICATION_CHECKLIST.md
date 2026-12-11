@@ -65,6 +65,22 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 The website keeps HDR, so bloom sees HDR colours again (`cece/practical-planck-fuq2v8`, 2026-12-11, Garrett) — REF-COMPILED (0 errors in changed files; 33 from packages this session could not fetch), NOT COMPILED IN UNITY, NOT RUN IN A BROWSER
+
+**What landed.** The Web profile starts every browser on the Low preset (for CPU reasons), and Low's row in
+`QualityPresetCuts.asset` turns HDR off, so on www.froglet.games/play colours above 1 clamped before bloom.
+`PlatformProfileSO.keepHdr` (new; on only in `PlatformProfile_Web.asset`) keeps HDR through a preset's HDR cut;
+`GraphicsCuts.DisableHdr` reads it. Low's other cuts (quarter-resolution bloom, 3 levels, baked sky) still apply.
+
+**Verify in editor.**
+1. Run EditMode `DeviceTierTests.Web_KeepsHdr_ThroughTheLowPresetsCut` and `NativeTiers_FollowThePresetsHdrCut`.
+2. A WebGL Development build in a desktop browser: crystal cores and emissive highlights bloom and keep their hue, as on
+   PC High. Frame Debugger or F7 console: the camera colour target is HDR (B10G11R11), not RGBA8.
+3. The same build on a weak laptop GPU: note any fps drop against the previous build (HDR doubles colour bandwidth).
+4. Desktop on Low: HDR still off (unchanged).
+
+---
+
 ### 🔴 The Manta: a prism hit bleeds its Soar; Redline: a garden of ruins at every intensity (`claude/manta-collision-redline-courses`, 2026-12-09, Garrett) — COMPILED WITH UNITY'S ROSLYN (unity_refcompile), REDLINE TESTS RUN HEADLESS, NOT COMPILED IN UNITY, NOT FLOWN
 
 **What landed.**
