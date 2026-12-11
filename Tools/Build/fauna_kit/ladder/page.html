@@ -510,7 +510,8 @@ function moving(r, U) { const O = r.o, k = r.k, g = r.g, M = r.M, Rm = r.Rm, Ro 
     const x = (1 - k) * (Rm[0] * ax + Rm[1] * ay + Rm[2] * az) + k * (Ro[0] * bx + Ro[1] * by + Ro[2] * bz), y = (1 - k) * (Rm[3] * ax + Rm[4] * ay + Rm[5] * az) + k * (Ro[3] * bx + Ro[4] * by + Ro[5] * bz), z = (1 - k) * (Rm[6] * ax + Rm[7] * ay + Rm[8] * az) + k * (Ro[6] * bx + Ro[7] * by + Ro[8] * bz);
     if (i) Lm += Math.hypot(x - px, y - py, z - pz); px = x; py = y; pz = z; M[i * 3] = x; M[i * 3 + 1] = y; M[i * 3 + 2] = z; }
   const Lt = (1 - k) * U.len + k * O.len, f = Lm > 1e-6 ? Math.min(1.6, Math.max(0.6, Lt / Lm)) : 1; r.f = f; r.Lt = Lt;
-  for (let i = 0; i < 33; i++) { M[i * 3] = r.root[0] + f * M[i * 3]; M[i * 3 + 1] = r.root[1] + f * M[i * 3 + 1]; M[i * 3 + 2] = r.root[2] + f * M[i * 3 + 2]; } }
+  const fe = f * (r.e !== undefined ? r.e : 1);
+  for (let i = 0; i < 33; i++) { M[i * 3] = r.root[0] + fe * M[i * 3]; M[i * 3 + 1] = r.root[1] + fe * M[i * 3 + 1]; M[i * 3 + 2] = r.root[2] + fe * M[i * 3 + 2]; } }
 /* where the middle of a limb's wire stands off its centreline at s (a ribbon that winds round its line), as it is drawn now:
    a root that walks a limb walks the wire, not the line inside it */
 function midOf(L, U) { const n = U.rings, k = U.strands, R = L.rest, md = U.mid = new Float32Array(n * 4);
@@ -534,10 +535,42 @@ function unpairedOff(L, roles, i) { const U = L.units[i], r = roles[i], off = r.
 /* the wave a paired limb's root is drawn with, before any correction: its own and its partner's, each turned and weighed as the limb is */
 function rootSway(r, U, O, k, out) { const Rm = r.Rm, Ro = r.Ro; rotM(r.g.n, r.g.th * k, Rm); rotM(r.g.n, -r.g.th * (1 - k), Ro); swayAt(U.rs, 0, s6a); swayAt(O.rs, 0, s6b);
   for (let h = 0; h < 6; h += 3) for (let c = 0; c < 3; c++) out[h + c] = (1 - k) * (Rm[c * 3] * s6a[h] + Rm[c * 3 + 1] * s6a[h + 1] + Rm[c * 3 + 2] * s6a[h + 2]) + k * (Ro[c * 3] * s6b[h] + Ro[c * 3 + 1] * s6b[h + 1] + Ro[c * 3 + 2] * s6b[h + 2]); return out; }
+/* ---------- a pair's WIRE, held to the length that lies between its two wires.
+   moving() holds the LINE a pair is drawn on to the blend of the two lines' lengths. The wire on that line also waves, and
+   a wave is not a length: half of each of two waves makes a shorter wire than half of each wire's length (length grows as
+   the square of a wave), and while the two bodies' beats run into one phase the wave drawn is not the wave either body has
+   at that moment (a ring that breathes is a tenth shorter or longer with the beat). So the line takes one more scale, r.e:
+   the old body's wire, as it is drawn now, stays within a tenth of the blend of that wire as its own body waves it now and
+   that wire laid on its partner's line, as long as the partner's wire is against its line now. The scale is the nearest to
+   1 that does it, it fades to nothing at both ends of the change (each end is its body at rest, exactly), and both wires
+   and everything that rides them are on the one scaled line. */
+function ringWave(L, U) { const n = U.rings, k = U.strands, a = U.rw = new Float32Array(n * 9), R = L.rest, S = L.S, C = L.C;
+  for (let r = 0; r < n; r++) { const o = r * 9; for (let j = 0; j < k; j++) { const v = (U.v0 + r * k + j) * 3; for (let c = 0; c < 3; c++) { a[o + c] += R[v + c] / k; a[o + 3 + c] += S[v + c] / k; a[o + 6 + c] += C[v + c] / k; } } } return a; }
+function wireLen(U, th) { const a = U.rw, sn = Math.sin(th), cs = Math.cos(th); let s = 0, px = 0, py = 0, pz = 0;
+  for (let r = 0; r < U.rings; r++) { const o = r * 9, x = a[o] + a[o + 3] * sn + a[o + 6] * cs, y = a[o + 1] + a[o + 4] * sn + a[o + 7] * cs, z = a[o + 2] + a[o + 5] * sn + a[o + 8] * cs; if (r) s += Math.hypot(x - px, y - py, z - pz); px = x; py = y; pz = z; } return s; }
+let gB = new Float64Array(192), gD = new Float64Array(192);
+function scaledLen(n, e) { let s = 0; for (let r = 0; r + 1 < n; r++) { const o = r * 3; s += Math.hypot(e * (gB[o + 3] - gB[o]) + gD[o + 3] - gD[o], e * (gB[o + 4] - gB[o + 1]) + gD[o + 4] - gD[o + 1], e * (gB[o + 5] - gB[o + 2]) + gD[o + 5] - gD[o + 2]); } return s; }
+const WIRE_BAND = 0.1, WIRE_LO = 0.7, WIRE_HI = 1.45;
+/* rA: the old body's role of the pair, set for this moment with the line at scale 1 (moving, thick); returns the scale */
+function pairScale(T, LA, LB, rA, UA, UB) { const k = rA.k, n = UA.rings; if (!n || n < 2 || UA.mesh || UB.mesh || !k || rA.ws === undefined || T.pa === undefined) return 1;
+  const ends = clamp01(Math.min(k, 1 - k) * 16); if (ends <= 0) return 1;
+  if (!UA.rw) ringWave(LA, UA); if (UB.rings && !UB.rw) ringWave(LB, UB); const md = UA.mid || midOf(LA, UA), Rm = rA.Rm, Ro = rA.Ro, ws = rA.ws, th = phaseOf(LA, 0), sn = Math.sin(th), cs = Math.cos(th), rw = UA.rw, root = rA.root;
+  if (n * 3 > gB.length) { gB = new Float64Array(n * 3); gD = new Float64Array(n * 3); }
+  if (rA.onL === undefined) { let q = 0; for (let r = 0; r < n; r++) { sampleCurve(UB.curve, md[r * 4], c4); if (r) q += Math.hypot(c4[0] - c3[0], c4[1] - c3[1], c4[2] - c3[2]); c3[0] = c4[0]; c3[1] = c4[1]; c3[2] = c4[2]; } rA.onL = q; }
+  for (let r = 0; r < n; r++) { const s = md[r * 4], mx = md[r * 4 + 1] * ws, my = md[r * 4 + 2] * ws, mz = md[r * 4 + 3] * ws, o = r * 3, w9 = r * 9; sampleFlat(rA.M, s, c4); swayAt(UB.rs, s, s6b);
+    const ax = (rw[w9 + 3] * sn + rw[w9 + 6] * cs) * (1 - k) + mx, ay = (rw[w9 + 4] * sn + rw[w9 + 7] * cs) * (1 - k) + my, az = (rw[w9 + 5] * sn + rw[w9 + 8] * cs) * (1 - k) + mz, bx = (s6b[0] * sn + s6b[3] * cs) * k, by = (s6b[1] * sn + s6b[4] * cs) * k, bz = (s6b[2] * sn + s6b[5] * cs) * k;
+    for (let c = 0; c < 3; c++) { gB[o + c] = c4[c] - root[c]; gD[o + c] = Rm[c * 3] * ax + Rm[c * 3 + 1] * ay + Rm[c * 3 + 2] * az + Ro[c * 3] * bx + Ro[c * 3 + 1] * by + Ro[c * 3 + 2] * bz; } }
+  const want = (1 - k) * wireLen(UA, T.pa) + k * rA.onL * (UB.rings ? wireLen(UB, T.pb) : UB.len) / Math.max(UB.len, 1e-9), got = scaledLen(n, 1), lo = want * (1 - WIRE_BAND), hi = want * (1 + WIRE_BAND);
+  if (!(want > 1e-6) || (got >= lo && got <= hi)) return 1;
+  /* a longer line is a longer wire: bisect between 1 and the bound for the edge of the band */
+  const aim = got < lo ? lo : hi; let a = 1, b = aim > got ? WIRE_HI : WIRE_LO; if ((scaledLen(n, b) - aim) * (got - aim) > 0) return 1 + (b - 1) * ends;
+  for (let j = 0; j < 14; j++) { const m = 0.5 * (a + b); if ((scaledLen(n, m) - aim) * (got - aim) > 0) a = m; else b = m; }
+  return 1 + (0.5 * (a + b) - 1) * ends; }
 function settle(T, w) { const firstA = w <= 0.5, F = firstA ? T.A : T.B, S = firstA ? T.B : T.A, rF = firstA ? T.rolesA : T.rolesB, rS = firstA ? T.rolesB : T.rolesA, v = firstA ? w : 1 - w;
   for (const i of F.order) { const U = F.units[i], r = rF[i]; if (!r.o) { unpairedOff(F, rF, i); continue; }
     if (r.fold) { foldSettle(F, S, rF, r, U); continue; }
     const O = r.o, k = r.k, root = r.root, a0 = U.curve[0], b0 = O.curve[0];
+    { const r2 = rS[r.oi]; r.e = r2.e = 1; moving(r, U); r2.Rm.set(r.Ro); r2.Ro.set(r.Rm); r2.f = r.f; thick(F, S, r, U, O, k); thick(S, F, r2, O, U, 1 - k); r.e = r2.e = firstA ? pairScale(T, F, S, r, U, O) : pairScale(T, S, F, r2, O, U); }
     if (r.cons) { if (U.par < 0) { const kr = U.mesh || O.mesh ? clamp01(k) : k;      /* a mesh part's line can start far from the crystal: the swing's wind-up and overshoot turn the limb, they do not throw its root past either end */
         for (let c = 0; c < 3; c++) root[c] = a0[c] + kr * (b0[c] - a0[c]); } else { drawnCentre(F, rF, U.par, U.sAtt + k * (O.sAtt - U.sAtt), undefined, undefined, c3); for (let c = 0; c < 3; c++) root[c] = c3[c] + U.res[c] + k * (O.res[c] - U.res[c]);
         /* where it rides its parent now is not where either end joined it: it takes the wave of the wire under its root */
@@ -646,7 +679,7 @@ function stepTransition(time, uf) {
   B.units.forEach((U, i) => { const r = T.rolesB[i]; if (r.fold) { r.k = (1 - kw) * FOLD; alB[i] = fadeOf(r.o, U, w) * (1 + (r.dim - 1) * clamp01(1 - kw)); } else if (r.o) { r.k = 1 - kw; alB[i] = U.mesh && !r.o.mesh ? meshIn(w) : fadeOf(r.o, U, w); } else { const g = ease((tG - T.sB.start[i]) / T.sB.dur[i] + 1e-5); if (U.whole) r.infl = g; else r.gone = g; alB[i] = g > 0.001 ? 1 : 0; } });
   /* both bodies ride the one crystal as it moves from where the old body holds it to where the new one does */
   for (let c = 0; c < 3; c++) { Hc[c] = A.heart[c] * (1 - w) + B.heart[c] * w; A.shift[c] = Hc[c] - A.heart[c]; B.shift[c] = Hc[c] - B.heart[c]; } A.mesh.position.set(A.shift[0], A.shift[1], A.shift[2]); B.mesh.position.set(B.shift[0], B.shift[1], B.shift[2]);
-  { const a = 2 * Math.PI * A.hz * time, b = 2 * Math.PI * B.hz * time; if (T.turn === undefined) T.turn = Math.round((b - a) / (2 * Math.PI)); const th = w <= 0 ? a : w >= 1 ? b : (1 - w) * a + w * (b - 2 * Math.PI * T.turn); A.th = w <= 0 ? a : th; B.th = w >= 1 ? b : th; }
+  { const a = 2 * Math.PI * A.hz * time, b = 2 * Math.PI * B.hz * time; T.pa = a; T.pb = b; if (T.turn === undefined) T.turn = Math.round((b - a) / (2 * Math.PI)); const th = w <= 0 ? a : w >= 1 ? b : (1 - w) * a + w * (b - 2 * Math.PI * T.turn); A.th = w <= 0 ? a : th; B.th = w >= 1 ? b : th; }
   settle(T, w);
   pose(A, time, T.rolesA, alA, 1 - w); pose(B, time, T.rolesB, alB, w);
   /* a few shards leave the fronts drawing back for the fronts growing */

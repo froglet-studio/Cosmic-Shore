@@ -539,6 +539,21 @@ as above. The alternates run still exits 1 on the same four limb-frames (ARC 14,
 1.231; ROOTED 41,054 of 41,054; FLOAT 12,159 of 12,159; PAIRED 134 of 134 steps). The page was then rebuilt with
 the 14:32 outline table, passed `page.js` again (0 page errors) and was republished at 14:39 UTC.
 
+**The ARC bar, fixed (14:49 to 14:57 UTC, the whole script again, every stage exit 0).** The four failing
+limb-frames were not the shape blend: the pair's line was already held to the blended length, but the wire on that
+line also waves, and mid-change the two bodies' beats run into one phase, so half of each of two waves drew a
+shorter (Vorticella to Eel) or longer (Glasscud to Eurypterid, whose ring breathes from 7.2 to 10.7 u) wire than
+the blend. `page.html` now gives each pair one more scale (`pairScale()`, applied in `settle()`): the scale nearest
+1 that keeps the drawn wire within a tenth of the blend, fading to nothing at both ends so the end bodies stay
+exact. No bar, test or step was special-cased. ARC on the alternates run: 14,418 of 14,418, range 0.870 to 1.116;
+on the flagship chain 3,942 of 3,942, 0.832 to 1.063. Every other bar passes with the same counts as before. The
+page was republished at 15:00 UTC. **No bar of the page's suite fails now.**
+
+Still weak, and not fixed: Seahorse to Eurypterid and Rhamphorhynchus to Seahorse are a starburst on the crystal at
+t 0.4 to 0.6. Every pair whose parents are not a pair walks its root to the crystal, crosses there and walks out,
+all in the same window. Untangling it means staggering limbs in time, which `settle()` does not do today (it splits
+the change into a first and a second half for the whole body at once).
+
 ## 4. The colonies (Big, Giant, Kaiju)
 
 `python3 Tools/Build/fauna_kit/ladder/colony.py --all` (all bars pass for all seven; numbers re-measured at
@@ -813,5 +828,5 @@ One tracked kit file is changed besides the new files: `dossier.py` (`sheet` now
 ## The page
 
 **Fauna ladder**: https://claude.ai/artifact/5Ddx7LDuXr5fceWhnNvvCF (private to Garrett until he shares it; first
-published 2026-12-11 14:09 UTC from `ladder/build.js`, republished 14:39 UTC with the round 6 bodies). Republish to the SAME artifact, never a new one.
+published 2026-12-11 14:09 UTC from `ladder/build.js`, republished 14:39 UTC with the round 6 bodies and 15:00 UTC with the ARC fix). Republish to the SAME artifact, never a new one.
 
