@@ -30960,7 +30960,7 @@ run: the EditMode tests in Unity, the sweep against real prisms, any render, the
 - [ ] Spawn Matrix toy, the four quasicrystals grown: `quasistars on`. Within a minute Time and Space struts start arming in clusters; Mass looks as it did (its own armour) and Charge stays all danger. `quasistars` prints struts, star-shielded, and a loop value that climbs.
 - [ ] `quasistars hold 0` then wait for the count to settle: the armed struts are twelve-strut stars centred on plant hearts. Look down a five-fold axis (along a strut) and a three-fold axis: each star shows that symmetry. Try `hold 0.25` and `hold 0.5`: the stars sit on different vertices, and they are whole stars, not fragments.
 - [ ] The look: a shielded Time strut is a 66u needle octahedron and a Space strut 132u. Where twelve cross at a node and at a heart seat, judge whether it reads as a star or as a tangle. If it tangles, say so; the fix is a design choice, not a tuning one.
-- [ ] `quasistars run` and watch for five minutes: stars fade and others arm with no pop, no sound, no hitch; a drop sheds one small debris piece.
+- [ ] `quasistars run` and watch for five minutes: stars fade and others arm with no pop, no sound, no hitch; a drop folds back into the strut with no debris (the entry "Quiet shield drop" below; with `foldDrops` off it sheds one small debris piece).
 - [ ] Break a star-shielded strut's shield with a vessel, and let a grazer gnaw one: it stays bare while the star around it is still armed, and can arm again only after that star has gone.
 - [ ] Kill a Time quasicrystal plant that has armed struts: its skeleton sheds the shields within a sweep or two and is eaten as usual.
 - [ ] `quasistars off`: every star shield drops over the next seconds (about 12 a second) and shields from other sources stay. `quasistars` then shows star-shielded 0.
@@ -31021,3 +31021,23 @@ pen on a real assembled flora, any render.
 - [ ] Leave the lab for another cell (Lattice): its quasicrystals do not drift and wear no star shields.
 - [ ] A cell with planting pens on a non-lattice species (Swarm) and one with none on a lattice species (Lattice, Blob): founders root where they did before.
 - [ ] Profiler in the lab at cap: `QuasicrystalStars.Sweep` and `QuasicrystalPhason.Sweep` per frame, GC Alloc 0 B.
+
+## Quiet shield drop: a shield the world lowers folds back into its prism (2026-12-11, cece/upbeat-fermat-ex7sws)
+
+Garrett, 2026-12-11: speed up the state swap. An ambient shield drop (the quasicrystal star shields) no longer spawns
+a debris entity: the octahedron's faces close and the prism's own box opens out of them in place, from the existing
+shield-morph stamp on a mesh that holds both shapes (`Docs/PRISM_ANIMATION.md` 4.8.3). A colour transition's settle no longer
+allocates a closure and an engage bloom no longer builds a string. A shield something BREAKS still shatters. Not run in Unity. Verified outside it
+only: `unity_refcompile` shows no error in any changed file; `PrismFoldMesh` built from the shipped source under
+stand-ins for two prism sizes is the settled shield unstamped and the unit box folded (21 checks). Not run: the
+EditMode tests, any render, the profiler.
+- [ ] Run PrismFoldMeshTests in the Test Runner: all four pass. Run PrismShieldMorphTests: still all pass.
+- [ ] Quasicrystal Lab cell (or Spawn Matrix with `quasistars on`), a Time or Space strut dropping its star shield: the octahedron closes into the strut over about a third of a second, no shards fly, and nothing pops at the start or at the end of the fold (the two mesh swaps). If the strut flickers, changes size or shading at either end, the prism's own mesh is not the box the fold mesh assumes: report it and set `foldDrops` off on `QuasicrystalStarShieldConfig`.
+- [ ] The same drop seen from close up and edge-on: the box that opens is the strut's own, lit and coloured like its neighbours, with no dark or inside-out face during the fold.
+- [ ] A star shield that arms again while its fold is still closing: it blooms from a full octahedron, and no strut is left drawn as a collapsed or missing shape afterwards.
+- [ ] Break a star-shielded strut with a vessel and let a grazer gnaw one: it still SHATTERS (debris), as before. Any other shield in the game (an ability, a plant's own armour, a timed shield running out) drops exactly as it did.
+- [ ] Super-shield a strut that is mid-fold (or cradle it with the Urchin): the super-shield or cradle shows correctly and the strut is right again when it ends.
+- [ ] Leave the cell during folds and enter another (prisms re-issued from the pool): no reused prism is drawn as a fold mesh or holds a stale stamp.
+- [ ] `foldDrops` off on `QuasicrystalStarShieldConfig`: drops shed one debris piece again.
+- [ ] Browser Toybox or any build without Entities Graphics: star-shield drops shed debris (the fold is entity-path only) and nothing is drawn wrong.
+- [ ] Profiler, Quasicrystal Lab with the field on: compare a frame that drops shields with `foldDrops` on and off (frame time, GC Alloc, entity count). Expected: no debris entity on a fold, and no closure allocated by a colour transition that has no callback; note what a drop and an engage still allocate. If the cost allows, raise `maxChangesPerSecond` above 12 and note the value that holds frame time.

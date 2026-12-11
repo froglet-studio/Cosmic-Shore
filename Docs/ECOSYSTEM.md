@@ -7166,8 +7166,17 @@ play at 60 fps; an x64 cloud CPU under CoreCLR, so the times are not device numb
 | armed set at the same loop point on consecutive passes | identical | identical |
 
 Off with nothing armed, the whole system is one branch per frame. What those numbers leave out
-is what a real shield transition costs (the material stamp, the octahedron, one debris entity on
-a drop): that is the profiler's to say.
+is what a real shield transition costs (the material stamp, the octahedron, and on a drop the
+fold below): that is the profiler's to say.
+
+**A star shield FOLDS when it drops** (2026-12-11; `Docs/PRISM_ANIMATION.md` §4.8.3). Nothing
+broke it, so it sheds no debris: the octahedron's faces close and the strut's own box opens out
+of them, in place, from one stamp on the prism's entity. It saves the second, short-lived
+entity every debris drop spawned. Separately, a colour transition's settle no longer allocates a
+closure and an engage no longer builds a string.
+`foldDrops` on the config (on by default) turns it off, and a device without Entities Graphics
+sheds debris as before. A shield a pilot or a grazer takes off still shatters. The ration stays
+at 12 changes a second: nothing here has been profiled, so nothing says yet that it can rise.
 
 **Rules it keeps.**
 
@@ -7186,8 +7195,8 @@ a drop): that is the profiler's to say.
   books across the re-issue and drops it when it should.
 - **No sound.** Shield on/off SFX are non-spatial one-shots; a colony arming a strut every
   second somewhere in the cell would tick in the pilot's ear with nothing on screen to explain
-  it. The drop's debris takes its direction from a private sequence, never `UnityEngine.Random`,
-  because this clock is owned by no gameplay event.
+  it. Where a drop cannot fold, its debris takes its direction from a private sequence, never
+  `UnityEngine.Random`, because this clock is owned by no gameplay event.
 - **Client-local, like the flora it runs on** (each client already grows its own).
 
 **It ships OFF.** Ambient armour changes what is food and what the volume books say in every
