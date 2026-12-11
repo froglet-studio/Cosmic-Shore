@@ -513,7 +513,8 @@ cells:
   ability: Wrecking Ball
   verdict: ok
   reads: strike
-  seen: 'More Charge lowers the speed at which the ball turns red: at Charge 10 it smashes at 0.6 of the resting smash speed.'
+  seen: 'More Charge lowers the speed at which the ball turns red (0.6 of the resting smash speed at Charge 10) and raises
+    the biggest explosion your banked energy can buy.'
 - vessel: Thresher
   element: Mass
   ability: Mass Mode
@@ -523,10 +524,9 @@ cells:
 - vessel: Thresher
   element: Space
   ability: Winch
-  verdict: 'off'
-  reads: strike
-  note: 'A bigger biggest explosion is harm: Charge''s verb on the Space slot.'
-  seen: More Space raises the biggest explosion your banked energy can buy.
+  verdict: ok
+  reads: reach
+  seen: More Space lets the slack chain carry the ball further out.
 - vessel: TigerMoth
   element: Time
   ability: Drop
