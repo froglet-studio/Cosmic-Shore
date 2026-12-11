@@ -328,7 +328,7 @@ ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2p
 #looppane .days i{position:absolute;bottom:0;width:max(2px,calc(100% / var(--n) - 1px));background:var(--sel);opacity:.75}
 #looppane .days i.h{background:var(--bad);opacity:1}#looppane .days b{position:absolute;top:-2px;font:700 12px sans-serif;color:var(--bad);transform:translateX(-50%)}
 #looppane .lane .end{font-size:12px}#looppane .lane .end.gone{color:var(--bad)}#looppane .lane .end.stay{color:var(--good)}
-@media (max-width:760px){#loopbar{overflow-x:auto;gap:6px;padding:4px 6px;scrollbar-width:none}#loopbar>*{flex:none}#loopbar .clock{display:none}#loopbar button{padding:3px 7px}#stage.loops #crumbs{bottom:44px}#stage.loops #hint{display:none}#looppane{bottom:38px;padding:10px}#looppane .lrow{grid-template-columns:minmax(90px,130px) 1fr 40px;gap:6px}#looppane .hrow{grid-template-columns:1fr}#looppane .jrow{grid-template-columns:1fr}#looppane .lane{grid-template-columns:80px 1fr}#looppane .lane .end{grid-column:2}#jwalk{bottom:44px;left:4px;right:4px;max-width:none}}#loopbar .kb[aria-pressed=true]{background:var(--surf2)}
+@media (max-width:760px){#loopbar{overflow-x:auto;gap:6px;padding:4px 6px;scrollbar-width:none}#loopbar>*{flex:none}#loopbar .clock{display:none}#loopbar button{padding:3px 7px}#stage.loops #crumbs{bottom:44px}#stage.loops #hint{display:none}#looppane{bottom:38px;padding:10px}#looppane .lrow{grid-template-columns:minmax(90px,130px) 1fr 40px;gap:6px}#looppane .hrow{grid-template-columns:1fr}#looppane .jrow{grid-template-columns:1fr}#looppane .lane{grid-template-columns:80px 1fr}#looppane .lane .end{grid-column:2}#jwalk{bottom:44px;left:4px;right:4px;max-width:none;padding:6px 8px;font-size:12px}#jwalk .jn{display:none}#jwalk .jc button[data-jo]{display:none}}#loopbar .kb[aria-pressed=true]{background:var(--surf2)}
 #stage.loops #crumbs{bottom:68px}#stage.loops #hint{bottom:100px}#stage.loops #toast{bottom:100px}
 #looppane{position:absolute;left:0;right:0;top:0;bottom:58px;z-index:2;overflow:auto;background:var(--bg);padding:14px 18px 24px}
 #looppane .lede{color:var(--soft);max-width:72ch;margin:0 0 10px}
@@ -359,8 +359,15 @@ ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2p
 #classic button{position:absolute;right:12px;top:12px;z-index:2;background:var(--cta);color:var(--on-cta);border:0;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
 #about{font-size:13px;color:var(--soft)}
 .muted{color:var(--soft);font-size:13px}
+#ctlmore{display:none}
 @media (max-width:820px){
-  main{grid-template-columns:1fr;grid-template-rows:1fr 42vh}
+  /* a phone gives the map the room: the controls past Find fold behind More, and the panel takes a third */
+  #ctlmore{display:inline-flex;flex:none}
+  .ctl{flex-wrap:nowrap}.ctl #find{flex:1;min-width:0}
+  header:not(.more) .ctl>:not(#find):not(#ctlmore){display:none}
+  header.more .ctl{flex-wrap:wrap}
+  header{gap:6px;padding:6px 8px}
+  main{grid-template-columns:1fr;grid-template-rows:1fr 34vh}
   aside{border-left:0;border-top:1px solid var(--line)}
   #hint{display:none}
   #recent{display:none}
@@ -384,6 +391,7 @@ ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2p
   </div>
   <div class="ctl">
     <input id="find" type="search" placeholder="Find anything: a loop, file, vessel, person…" autocomplete="off" aria-label="Find">
+    <button id="ctlmore" type="button" class="act" aria-expanded="false" aria-controls="find" title="Colour, layer, time and your views">More</button>
     <label>Colour <select id="lens" aria-label="Colour by"></select></label>
     <label><input id="sizeby" type="checkbox"> size</label>
     <label title="Drag back to see the map as it was: things dated after the chosen day fade">When <input id="when" type="range" min="0" max="1000" value="1000" aria-label="Time scrubber" style="width:110px"><span id="whenlbl" class="muted">now</span></label>
@@ -3365,6 +3373,7 @@ async function find(q) {
 }
 function pick(i) { const h = hits[i]; if (!h) return; $('#results').style.display = 'none'; $('#find').blur(); if (h[4] === 'view') switchView(h[2]); else openIn(h[2], h[1]); }
 $('#find').addEventListener('input', e => find(e.target.value));
+$('#ctlmore').onclick = e => { const h = document.querySelector('header'), on = h.classList.toggle('more'); e.currentTarget.setAttribute('aria-expanded', on); e.currentTarget.textContent = on ? 'Less' : 'More'; resize(); };
 $('#find').addEventListener('keydown', e => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { hi = Math.max(0, Math.min(hits.length - 1, hi + (e.key === 'ArrowDown' ? 1 : -1))); document.querySelectorAll('#results button').forEach((b, i) => b.classList.toggle('on', i === hi)); e.preventDefault(); }
   if (e.key === 'Enter') pick(hi);
