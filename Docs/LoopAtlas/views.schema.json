@@ -281,6 +281,9 @@
         "url": {
           "type": "string"
         },
+        "run": {
+          "type": "string"
+        },
         "src": {
           "type": "string"
         },
@@ -404,6 +407,8 @@
         "breaks": "brokenBy",
         "worksOn": "work",
         "work": "worksOn",
+        "labFor": "labs",
+        "labs": "labFor",
         "flags": "insights",
         "insights": "flags",
         "visits": "visitedBy",

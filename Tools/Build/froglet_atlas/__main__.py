@@ -624,9 +624,6 @@ def write_web_extras(html_dir: Path, code: Path, model) -> None:
         (html_dir / "loops.html").write_text(loop_atlas.render_page(model or loop_atlas.assemble()), encoding="utf-8")
     except Exception as e:  # noqa: BLE001
         print(f"loops.html not written: {e}")
-    labs = fa.ATLAS / "labs"  # the Labs view's pages, once they are kept in the repo (today only on the artifact)
-    if labs.exists():
-        shutil.copytree(labs, html_dir / "labs", dirs_exist_ok=True)
     if (fa.ATLAS / "history-out" / "history.json").exists():  # the History explorer (its own artifact on claude.ai)
         try:
             import history_atlas  # noqa: PLC0415
@@ -726,6 +723,11 @@ def write_html(out: Path, html_dir: Path, web: bool = False):
         print(f"flows.html and {n} chart files under views/flows/")
     except Exception as e:  # noqa: BLE001
         print(f"flows.html not written: {e}")
+    try:  # the Labs view's pages (Docs/LoopAtlas/labs/labs.yaml): every lab page kept in the repo, as labs/<id>.html
+        from froglet_atlas import labs as lab_pages  # noqa: PLC0415
+        lab_pages.publish(html_dir)
+    except Exception as e:  # noqa: BLE001
+        print(f"labs/ not written: {e}")
     if web:
         write_web_extras(html_dir, code, model if "model" in locals() else None)
     elif code.exists():  # the Code Atlas, copied and packed: the artifact holds at most 512 files (froglet_atlas/packs.py)
@@ -955,7 +957,7 @@ def self_test() -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="froglet_atlas", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "insights", "list", "schemes", "self-test", "terms", "visuals"])
+    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "insights", "labs", "list", "schemes", "self-test", "terms", "visuals"])
     ap.add_argument("who", nargs="?", help="access: one person, by name or id")
     ap.add_argument("--write", action="store_true", help="terms: rewrite GLOSSARY.md from glossary.yaml; schemes: regenerate page/schemes.html and sync every page")
     ap.add_argument("--strict", action="store_true", help="terms: fail on any phrase to avoid; canon: fail on a departure no finding carries")
@@ -972,6 +974,9 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "self-test":
         return self_test()
+    if a.cmd == "labs":  # where every lab page lives (Docs/LoopAtlas/labs/labs.yaml) and which still need a home
+        from froglet_atlas import labs as lab_pages  # noqa: PLC0415
+        return lab_pages.report()
     if a.cmd == "access":
         from froglet_atlas import access
         return access.run(a.who)

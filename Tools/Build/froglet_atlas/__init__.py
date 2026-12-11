@@ -21,6 +21,7 @@ VIEWS_IN = ATLAS / "views-in"
 # Record keys a generator may write (VIEWS.md section 3). The build refuses any other key.
 RECORD_KEYS = {"img", "form", "mesh", "tx", "big", "vs",
     "k", "n", "p", "c", "r", "x", "d", "f", "m", "ly", "st", "who", "t", "tg", "w", "path", "url", "im", "src", "body",
+    "run",  # Labs view: the lab page beside the atlas (labs/<id>.html) that "Run it here" opens
     # Code Atlas keys the code view carries through unchanged
     "ck", "cn", "l", "ty", "v", "sig", "tip", "hd", "ser", "mods", "tk", "uc", "wh", "lines", "sum", "ws", "tr", "sc",
     "ps", "doc", "tier", "el", "lid",
@@ -50,6 +51,7 @@ REVERSE = {
     "worksOn": "work", "work": "worksOn",
     "governs": "governedBy", "governedBy": "governs", "abstracts": "abstractedBy", "abstractedBy": "abstracts",
     "cites": "citedBy", "citedBy": "cites", "breaks": "brokenBy", "brokenBy": "breaks",
+    "labFor": "labs", "labs": "labFor",
     "flags": "insights", "insights": "flags", "visits": "visitedBy", "visitedBy": "visits",
 }
 
