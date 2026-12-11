@@ -1,12 +1,12 @@
 # AI learning: what the last races taught
 
-Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-10 22:21 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
+Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-11 22:24 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
 
-**13 new flight(s)** since the last learn.
+**3 new flight(s)** since the last learn.
 
-## Friction
+## Corona
 
-New flights: Squirrel 4.
+New flights: Manta 1.
 
 - `learn_drives_from_flights --write`: OK. nothing.
 - `learn_drives_from_flights --check`: OK. check: OK
@@ -15,10 +15,7 @@ The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Squirrel | I1 | 3 | 0 | - | 3 of 3 | 2026-12-10 09:23 |
-| Squirrel | I2 | 4 | 0 | - | 3 of 3 | 2026-12-10 09:25 |
-| Squirrel | I3 | 1 | 0 | - | 1 of 1 | 2026-12-04 10:54 |
-| Squirrel | I4 | 2 | 0 | - | - | 2026-12-10 09:28 |
+| Manta | I1 | 2 | 0 | - | 2 of 2 | 2026-12-10 23:53 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
@@ -26,45 +23,52 @@ The AI rivals in those races (`regatta_rival_report.py`; judge only races flown 
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
 ```
 
-## Slingshot
+## SkimRace
 
-New flights: Stoat 9.
+New flights: Squirrel 2.
 
-- **Stoat: measured, not written** - its ability is still being made (Yash, 2026-11-10: "The stoat is not ready, ignore its AI, I'm trying to make the Stoat ability better"): reported, never written, until Yash says the kit is ready.
+- `learn_from_flights --mode SkimRace --write`: OK. wrote Docs/AI_SYSTEM/LEARNED_FROM_FLIGHTS_SkimRace.md
 
 The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Stoat | I1 | 39 | 10 | 48 s | 11 of 39 | 2026-12-10 23:22 |
-| Stoat | I2 | 15 | 1 | 75 s | 1 of 15 | 2026-11-03 04:33 |
-| Stoat | I3 | 22 | 1 | 90 s | 1 of 20 | 2026-11-21 05:03 |
-| Stoat | I4 | 46 | 0 | - | 1 of 43 | 2026-12-10 23:49 |
+| Squirrel | I1 | 25 | 3 | 58 s | 3 of 12 | 2026-12-11 00:14 |
+| Squirrel | I2 | 15 | 0 | - | 0 of 7 | 2026-11-17 02:02 |
+| Squirrel | I3 | 1 | 0 | - | 0 of 1 | 2026-10-26 06:31 |
+| Squirrel | I4 | 1 | 0 | - | - | 2026-10-31 17:16 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
 ```
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-stoat        242     15   15.1   147       0%     1%  113/242  0: 89, 1: 38, 5: 28, 2: 20
+squirrel      78      0    0.0   176       1%     2%    0/78   0: 76
 ```
 
 ## Files the learners changed
 
-- `Docs/AI_SYSTEM/LEARNED_DRIVES_Friction.md`
+- `Docs/AI_SYSTEM/LEARNED_DRIVES_Corona.md`
+- `Docs/AI_SYSTEM/LEARNED_FROM_FLIGHTS_SkimRace.md`
 
-## What the sweep judged (2026-12-10)
+## What the sweep judged (2026-12-11)
 
-13 new flights: 4 Friction Squirrel races (belac) and 9 Slingshot Stoat races (yskha). No asset under
-`Assets/Resources/AIBoostPolicies` changed; only the race counts in `LEARNED_DRIVES_Friction.md` moved.
-`promote_trained_drives.py --check`: OK.
+3 new flights by ashle (flown on `bleeding-edge` 5243667c66, an editor-local merge not on origin; flown 2026-12-10/11,
+well after the last Manta AI change e6ac45cd9d of 2026-11-24 and the last AI-layer change e0d9ac465a of 2026-12-01
+reached `bleeding-edge`, so they measure the current AI). No asset under `Assets/Resources/AIBoostPolicies` changed;
+only `LEARNED_DRIVES_Corona.md` and `LEARNED_FROM_FLIGHTS_SkimRace.md` moved. `promote_trained_drives.py --check`: OK.
 
-- **Friction (Squirrel, I1-I4)**: the learner wrote nothing (too few boost-ring moments in the fastest 3 races; it needs
-  6). The person won every match with a result (7 of 7), but Friction still leaves no rival rows, so the AI cannot be
-  judged from races: this stays on the no-rival-rows item below. The person table says 0 finished while the learner
-  counts 9 of 10 finished: the two read "finished" differently in this mode, so add that to the same recorder item.
-- **Slingshot (Stoat, I1 and I4)**: report only; the Stoat is not judged (Yash's rule).
+- **Corona (Manta, I1)**: the person won in 139 s while the AI seat had **13 blooms left**. This is the second match
+  where Corona's Manta AI does not finish (2026-11-21: 9 left at 472 s). Numbers cannot fix it: the learner has 2 of the
+  3 finished races it needs, and the Soar band it would write is the one the AI cannot fly (the Manta item below).
+  Corona leaves no rival rows either, so it joins the recorder item. Whoever owns the Manta AI (Garrett's last change).
+- **Skim Race (Squirrel, I1)**: the person finished both, 24/24, in 152 s and 135 s, and won; report only (each intensity
+  is simulation-tuned). The results table lists only the person, and rival ring progress still reads 0 of 78: the
+  Skim Race recorder item stands, so the AI cannot be judged from these races.
+- The person tables count Corona's races as 0 finished while the learner counts 2 of 2: the same "finished" mismatch as
+  Friction (2026-12-10), so it goes on the same recorder fix.
 
 ## Waiting on
+
 
 - **Brood Rush and Broadside are arena games the learner writes into** (2026-11-23, Yash's call on `ai_learn.py`,
   Garrett's on the plan): add them to `HOLD` beside Regatta, or say the committed `DolphinAIBoostPolicy_BroodRush`
@@ -117,3 +121,5 @@ stoat        242     15   15.1   147       0%     1%  113/242  0: 89, 1: 38, 5: 
   finish by a person: the I3 drive waits on a finished race, not on anyone's fix.
 - **2026-12-10:** Friction's Squirrel (4 more races, 10 now) is still on the no-rival-rows item, and the person table
   there counts 0 finished while the learner counts 9 of 10: check both in the same recorder fix.
+- **2026-12-11:** Corona's Manta AI left 13 blooms when the person won in 139 s (second match that the AI does not
+  finish); Corona joins the no-rival-rows item and the "finished" mismatch item with Friction.
