@@ -192,6 +192,15 @@ textarea.t{min-height:70px;resize:vertical}
 .sel-ring{fill:none;stroke:var(--sel);stroke-width:3;vector-effect:non-scaling-stroke;stroke-dasharray:6 4;pointer-events:none}
 .handle{fill:var(--sel);cursor:nwse-resize}
 .seclabel{font:600 24px Inter,system-ui,sans-serif;fill:var(--ink);cursor:pointer}
+.reg{fill:none;stroke:var(--soft);stroke-opacity:.55;stroke-width:1.5;stroke-dasharray:7 5;vector-effect:non-scaling-stroke;pointer-events:none}
+.reg.hl{stroke:var(--sel);stroke-opacity:1;stroke-width:3}
+.reglabel{font:650 24px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-linejoin:round;cursor:pointer}
+.reglabel tspan.n{font-weight:400;fill:var(--soft)}
+.road .sum{border:1px solid var(--line);background:var(--surf);border-radius:9px;padding:7px 9px}
+.plans{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.plans button{border:1px solid var(--line);background:var(--surf);border-radius:999px;padding:2px 8px;font-size:12px;cursor:pointer;color:inherit}
+.plans button:hover{border-color:var(--sel)}
+.plans .n{color:var(--soft)}
 .badge text{font:700 22px Inter,sans-serif;fill:var(--on-cta);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 #hud{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 #hud .btn{background:var(--deep)}
@@ -425,6 +434,21 @@ function secLabel(s, size) { // a section's name above it, shrunk to fit its wid
   if (fit * S.view.k < 9) return '';
   return `<text class="seclabel" x="${s.x + 4}" y="${s.y - fit * .35}" style="font-size:${fit}px">${esc(s.name)}</text>`;
 }
+function regs() { const f = I.flows[S.slug]; return S.edit || !f ? [] : f.regions || []; } // derived parts (flows.py regions); hidden while editing, since shapes move
+function regLabels(R, k, pad) { // each part's name, about 14px on screen; the biggest parts place first, above their box,
+  // else below it; a name that would sit on another is left off (the part stays in the left panel and its dashed box)
+  const fs = Math.max(20, 14 / k), taken = [], out = [];
+  const hit = b => taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]);
+  for (const r of R.slice().sort((a, b) => b.shapes - a.shapes)) {
+    const [x, y, w, h] = r.box, name = r.name.length > 48 ? r.name.slice(0, 46) + '...' : r.name, wd = (name.length + 4 + String(r.shapes).length) * fs * .56;
+    const tries = [y - pad - fs * .3, y + h + pad + fs * 1.05];
+    const at = tries.find(ty => !hit([x - pad, ty - fs, x - pad + wd, ty + fs * .3]));
+    if (at === undefined) continue;
+    taken.push([x - pad, at - fs, x - pad + wd, at + fs * .3]);
+    out.push(`<text class="reglabel" data-reg="${esc(r.id)}" x="${x - pad}" y="${at}" style="font-size:${fs}px;stroke-width:${fs * .28}px"><title>${esc(r.name)}</title>${esc(name)}<tspan class="n"> · ${r.shapes}</tspan></text>`);
+  }
+  return out;
+}
 function matchQ(n) { return S.q && String(n.t || '').toLowerCase().includes(S.q); }
 function render() {
   if (!V) { world.innerHTML = ''; return; }
@@ -438,6 +462,8 @@ function render() {
     out.push(`<g class="sec ${cls}" data-sec="${esc(s.id)}"><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="12" fill="${col}" fill-opacity="${s.group ? 0 : 'var(--secA)'}" style="fill-opacity:${s.group ? 0 : 'var(--secA)'}" stroke="${tagStroke}" stroke-opacity="${s._tag ? 1 : .55}" stroke-width="${s._tag ? 6 : 2}" ${s._tag && s._tag !== 'draft' ? 'stroke-dasharray="18 10"' : ''} vector-effect="non-scaling-stroke"/>` +
       (s.group ? '' : secLabel(s, labelSize)) + `</g>`);
   }
+  const R = regs(), pad = Math.max(16, 8 / k);
+  for (const r of R) { const [x, y, w, h] = r.box; out.push(`<rect class="reg${S.sel && S.sel.kind === 'reg' && S.sel.id === r.id ? ' hl' : ''}" x="${x - pad}" y="${y - pad}" width="${w + 2 * pad}" height="${h + 2 * pad}" rx="${pad}"/>`); }
   for (const e of V.edges) {
     const a = centerOf(e.a), b = centerOf(e.b); if (!a || !b) continue;
     const p = clip(a, b), q = clip(b, a), cap = e.cap || 'end';
@@ -463,6 +489,7 @@ function render() {
   }
   if (S.sel) { const r = S.sel.kind === 'node' ? V.nodes.find(n => n.id === S.sel.id) : S.sel.kind === 'sec' ? V.sections.find(s => s.id === S.sel.id) : null;
     if (r) { out.push(`<rect class="sel-ring" x="${r.x - 6}" y="${r.y - 6}" width="${r.w + 12}" height="${r.h + 12}" rx="8"/>`); if (S.edit) { const h = 14 / k; out.push(`<rect class="handle" data-resize="1" x="${r.x + r.w - h / 2}" y="${r.y + r.h - h / 2}" width="${h}" height="${h}"/>`); } } }
+  out.push(...regLabels(R, k, pad));
   if (S.connectFrom) { const a = centerOf(S.connectFrom); if (a) out.push(`<circle cx="${a.x}" cy="${a.y}" r="${10 / k}" fill="var(--sel)"/>`); }
   world.innerHTML = out.join('');
   applyView();
@@ -473,6 +500,7 @@ function zoomed() { applyView(); clearTimeout(reTimer); reTimer = setTimeout(ren
 function bounds(rows) { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const r of rows) { x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y); x1 = Math.max(x1, r.x + r.w); y1 = Math.max(y1, r.y + r.h); } return isFinite(x0) ? {x0, y0, x1, y1} : {x0: 0, y0: 0, x1: 1000, y1: 800}; }
 function fitTo(b, pad = 60) { const r = stage.getBoundingClientRect(), k = Math.min((r.width - pad * 2) / (b.x1 - b.x0 || 1), (r.height - pad * 2) / (b.y1 - b.y0 || 1), 1.5); S.view = {k, x: r.width / 2 - k * (b.x0 + b.x1) / 2, y: r.height / 2 - k * (b.y0 + b.y1) / 2}; render(); }
 function fitAll() { if (V) fitTo(bounds(V.nodes.concat(V.sections))); }
+function selRegion(id, fit) { const r = ((I.flows[S.slug] || {}).regions || []).find(x => x.id === id); if (!r) return; S.sel = {kind: 'reg', id}; S.stage = null; S.concept = null; if (fit) { const [x, y, w, h] = r.box, p = Math.max(w, h) * .08; fitTo({x0: x - p, y0: y - p, x1: x + w + p, y1: y + h + p}); } else render(); renderCard(); }
 function focusNode(id) { const n = V.nodes.find(x => x.id === id) || V.sections.find(x => x.id === id); if (!n) return; const isSec = !V.nodes.includes(n); S.sel = {kind: isSec ? 'sec' : 'node', id}; const pad = Math.max(n.w, n.h) * (isSec ? .06 : 1.6); fitTo({x0: n.x - pad, y0: n.y - pad, x1: n.x + n.w + pad, y1: n.y + n.h + pad}); renderCard(); }
 
 // ---------------------------------------------------------------- the panels
@@ -480,6 +508,12 @@ function renderLeft() {
   const el = $('#left'); if (!V) { el.innerHTML = ''; return; }
   const meta = (I.index.flows || []).find(f => f.id === S.slug) || {}, o = V.origin || meta.origin || {}, h = [];
   h.push(`<h1>${esc(V.name)}</h1><p class="muted small">${V.nodes.length} shapes · ${V.edges.length} arrows · ${V.sections.length} sections${o.tool === 'figjam' ? ` · from FigJam, ${esc((o.authored || []).join(' to '))}` : o.made ? ` · made on the atlas ${esc(o.made)}` : ''}</p>`);
+  const sm = meta.summary;
+  if (sm && sm.meant) {
+    const top = sm.plans.slice(0, 10), byId = Object.fromEntries(concepts().map(c => [c.id, c]));
+    h.push(`<h2>What this board plans</h2><div class="road"><div class="sum"><b style="display:flex;justify-content:space-between"><span>Where the game stands</span><span class="muted small">${sm.score != null ? Math.round(sm.score * 100) + '%' : '–'}</span></b>${barHtml(sm.n, sm.meant)}<span class="muted small">${sm.meant} of ${V.nodes.length} shapes carry ${sm.plans.length === 1 ? 'its one concept' : 'one of ' + sm.plans.length + ' concepts'}</span></div></div>` +
+      `<div class="plans">${top.map(([id, n]) => { const c = byId[id]; if (!c) return ''; const s = stdOf(c, layerStd()); return `<button data-concept="${esc(id)}" title="${esc(STAND[s][0])}: ${esc(c.is || '')}"><span style="color:${STC[s]}">${STAND[s][1]}</span> ${esc(c.name)} <span class="n">${n}</span></button>`; }).join('')}${sm.plans.length > top.length ? `<span class="muted small">+${sm.plans.length - top.length} more</span>` : ''}</div>`);
+  }
   if (V.stages && V.stages.length) {
     const st = standing();
     h.push(`<h2>Where the game is on this roadmap</h2><div class="road">` + V.stages.slice().sort((a, b) => (a.order || 0) - (b.order || 0)).map(s => { const r = st[s.id]; return `<button data-stage="${esc(s.id)}" title="${esc(s.note || '')}"><b><span>${esc(s.name)}</span><span class="muted small">${r && r.score != null ? Math.round(r.score * 100) + '%' : '–'}</span></b>${r && r.meant ? barHtml(r.n, r.meant) : ''}<span class="muted small">${r ? `${r.meant} of ${r.shapes} shapes carry a concept` : ''}</span></button>`; }).join('') + `</div><p class="muted small">Built counts 1, partly built or done differently ½. Checked ${esc(I.index.checked || '')}. Turn on <b>Where the game is</b> to see it on every shape.</p>`);
@@ -487,12 +521,16 @@ function renderLeft() {
   if (S.q) { const hits = V.nodes.filter(matchQ).slice(0, 60); h.push(`<h2>${hits.length} found</h2><div class="res">${hits.map(n => `<button data-go="${esc(n.id)}">${esc(String(n.t).slice(0, 90))}</button>`).join('') || '<p class="muted small">Nothing on this chart says that.</p>'}</div>`); }
   const tops = V.sections.filter(s => !s.in && !s.group), kids = id => V.sections.filter(s => s.in === id && !s.group), count = id => V.nodes.filter(n => n.in === id).length;
   if (tops.length) h.push(`<h2>Sections</h2><div class="nav">` + tops.sort((a, b) => a.y - b.y || a.x - b.x).map(s => `<button data-go="${esc(s.id)}"><span>${esc(s.name)}</span><span class="n">${count(s.id) + kids(s.id).reduce((a, k) => a + count(k.id), 0)}</span></button>` + kids(s.id).sort((a, b) => a.y - b.y || a.x - b.x).map(k => `<button class="sub" data-go="${esc(k.id)}"><span>${esc(k.name)}</span><span class="n">${count(k.id)}</span></button>`).join('')).join('') + `</div>`);
+  const R = (I.flows[S.slug] || {}).regions || [];
+  if (R.length) h.push(`<h2>Parts of the board</h2><p class="muted small">Groups of shapes drawn without a section, named from their own heading${R.some(r => r.named) ? ' or by a person' : ''}.</p><div class="nav">` + R.map(r => `<button data-reg="${esc(r.id)}" title="${esc(r.note || '')}"><span>${esc(r.name)}</span><span class="n">${r.shapes}</span></button>`).join('') + `</div>`);
   const lg = V.legend;
   if (lg) h.push(`<h2>${esc(lg.title || 'Key')}</h2><div class="legend">` + Object.entries(lg.fills || {}).map(([f, t]) => `<div><i style="background:${PAL[f] || '#fff'}"></i><span>${esc(t)}</span></div>`).join('') + Object.entries(lg.shapes || {}).map(([s, t]) => `<div><svg width="16" height="16" viewBox="0 0 16 16">${shapeSvg(s, 1, 1, 14, 14, 'fill="none" stroke="currentColor" stroke-width="1.5"')}</svg><span>${esc(t)}</span></div>`).join('') + `</div>`);
   h.push(`<h2>Every chart</h2><div class="nav">` + (I.index.flows || []).concat(draftCharts()).map(f => `<button data-flow="${esc(f.id)}"${f.id === S.slug ? ' aria-current="true"' : ''}><span>${esc(f.name)}</span><span class="n">${esc(f.origin && f.origin.authored ? f.origin.authored[1].slice(0, 4) : f.draft ? 'draft' : '')}</span></button>`).join('') + `</div><p><button class="btn" id="newChart">New flow chart</button></p><div id="newForm" hidden><input class="t" id="newName" placeholder="Name of the new chart" maxlength="120"><button class="btn go" id="newMake">Start drawing</button></div>`);
   el.innerHTML = h.join('');
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { focusNode(b.dataset.go); go(S.slug, b.dataset.go); });
   el.querySelectorAll('[data-flow]').forEach(b => b.onclick = () => go(b.dataset.flow));
+  el.querySelectorAll('[data-reg]').forEach(b => b.onclick = () => selRegion(b.dataset.reg, true));
+  el.querySelectorAll('[data-concept]').forEach(b => b.onclick = () => { const c = concepts().find(x => x.id === b.dataset.concept), rows = V.nodes.filter(n => conceptsOf(n).includes(c)); if (rows.length) fitTo(bounds(rows)); S.sel = null; S.stage = null; S.concept = c.id; S.road = true; $('#roadBtn').setAttribute('aria-pressed', 'true'); render(); renderCard(); });
   el.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => { const s = V.stages.find(x => x.id === b.dataset.stage); const par = Object.fromEntries(V.sections.map(x => [x.id, x.in || null])); const rows = V.nodes.filter(n => stageOf(n, par) === s.id); if (rows.length) fitTo(bounds(rows)); S.sel = null; S.stage = s.id; renderCard(); });
   const nb = $('#newChart'); if (nb) nb.onclick = () => { $('#newForm').hidden = false; $('#newName').focus(); };
   const nm = $('#newMake'); if (nm) nm.onclick = makeChart;
@@ -532,12 +570,18 @@ function renderCard() {
       h.push(`<div class="card">${S.edit ? `<input class="t" id="secName" value="${esc(s.name)}" aria-label="Section name">${swatches(s.fill, 'data-secfill')}<button class="btn" id="delSel">Delete section (keeps its shapes)</button>` : `<h3>${esc(s.name)}</h3>`}<p class="small muted">${inside.length} shapes${figmaLink(s.id) ? ' · ' + figmaLink(s.id) : ''}</p></div>`);
       const top = Object.entries(cs).sort((a, b) => b[1] - a[1]); if (top.length) h.push(`<h2>Concepts in this section</h2>` + top.map(([id]) => conceptHtml(concepts().find(c => c.id === id))).join(''));
     }
+  } else if (sel && sel.kind === 'reg') {
+    const r = ((I.flows[S.slug] || {}).regions || []).find(x => x.id === sel.id);
+    if (r) { const total = Object.values(r.n || {}).reduce((a, b) => a + b, 0);
+      h.push(`<div class="card"><h3>${esc(r.name)}</h3><p class="small muted">A part of the board: ${r.shapes} shapes drawn together without a section. ${r.named ? 'Named by a person (parts in the chart file).' : 'Named from its own ' + (r.from ? 'heading or most-connected shape' : 'concepts') + '.'}</p>${r.note ? `<p class="small">${esc(r.note)}</p>` : ''}${total ? `<p class="small"><b>Where the game stands:</b> ${total} of its shapes carry a concept</p>${barHtml(r.n, total)}` : `<p class="small muted">No concept reads its shapes yet.</p>`}${r.from ? `<p><button class="chip" data-go="${esc(r.from)}">The shape it is named from</button></p>` : ''}</div>`);
+      if (r.concepts && r.concepts.length) h.push(`<h2>What it plans</h2>` + r.concepts.map(id => concepts().find(c => c.id === id)).filter(Boolean).map(conceptHtml).join('')); }
   } else if (sel && sel.kind === 'edge') {
     const e = V.edges.find(x => x.id === sel.id);
     if (e) h.push(`<div class="card"><h3>Arrow</h3><p class="small">From <button class="chip" data-go="${esc(e.a)}">${esc(String((centerOf(e.a) || {n: {}}).n.t || e.a).slice(0, 40))}</button> to <button class="chip" data-go="${esc(e.b)}">${esc(String((centerOf(e.b) || {n: {}}).n.t || e.b).slice(0, 40))}</button></p>${S.edit ? `<div class="seg" role="group" aria-label="Arrowheads">${['end', 'both', 'none'].map(c => `<button data-cap="${c}" aria-pressed="${(e.cap || 'end') === c}">${c === 'end' ? 'One way' : c === 'both' ? 'Both ways' : 'No head'}</button>`).join('')}</div> <button class="btn" id="delSel">Delete</button>` : ''}</div>`);
   } else {
     const meta = (I.index.flows || []).find(f => f.id === S.slug) || {}, st = V.status || meta.status || {}, o = V.origin || {};
     h.push(`<div class="card"><h3>About this chart</h3>${st.age ? `<p class="small"><b>Age:</b> ${esc(st.age)}</p>` : ''}${st.standing ? `<p class="small"><b>Standing:</b> ${esc(st.standing)}</p>` : ''}${st.use ? `<p class="small"><b>How to use it:</b> ${esc(st.use)}</p>` : ''}${o.note ? `<p class="small muted">${esc(o.note)}</p>` : ''}<div>${atlasLink('flow:' + S.slug, 'In the Planning view')}${o.tool === 'figjam' ? `<a class="chip" href="${esc(o.url)}" target="_blank" rel="noopener">FigJam original (retired)</a>` : ''}</div></div>`);
+    if (S.concept) { const c = concepts().find(x => x.id === S.concept); if (c) h.push(`<h2>Shapes about this, coloured by where the game is</h2>` + conceptHtml(c)); }
     if (S.stage && V.stages) { const s = V.stages.find(x => x.id === S.stage), r = standing()[S.stage]; if (s && r) h.push(`<h2>${esc(s.name)}</h2><p class="small muted">${esc(s.note || '')}</p>` + Object.entries(r.concepts).sort((a, b) => b[1] - a[1]).map(([id]) => conceptHtml(concepts().find(c => c.id === id))).join('')); }
     const chs = allChanges().filter(c => c.flow === S.slug);
     h.push(`<h2>Changes waiting (${chs.length})</h2>` + (chs.map(c => `<div class="chg ${c.stage}"><b>${esc(c.name || 'Change')}</b> <span class="muted small">${esc(c.stage)} · ${esc(who(c.by))} · ${(c.ops || []).length} edits${c.std && Object.keys(c.std).length ? ` · ${Object.keys(c.std).length} standings` : ''}</span>${c.note ? `<p class="small">${esc(c.note)}</p>` : ''}<div>${c.stage === 'proposed' ? (mayDo('plan') ? `<button class="btn plan" data-plan="${esc(c.id)}">Plan it</button> ` : `<button class="btn" data-ask="${esc(c.id)}">Ask to plan it</button> `) : ''}${mayDo('drop') ? `<button class="btn" data-drop="${esc(c.id)}">Drop</button>` : ''} <button class="btn" data-show="${esc(c.id)}">Show</button></div></div>`).join('') || `<p class="small muted">None. Press <b>Edit</b> to draw; your edit goes out as a proposal.</p>`));
@@ -621,6 +665,7 @@ const P = {ptrs: new Map(), drag: null};
 svg.addEventListener('pointerdown', e => {
   try { svg.setPointerCapture(e.pointerId); } catch (err) {} P.ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
   if (P.ptrs.size === 2) { const [a, b] = [...P.ptrs.values()]; P.drag = {pinch: Math.hypot(a.x - b.x, a.y - b.y), k: S.view.k}; return; }
+  const rg = !S.edit && e.target.closest('[data-reg]'); if (rg) { selRegion(rg.dataset.reg, false); P.drag = null; return; }
   const t = e.target.closest('[data-node],[data-sec],[data-edge],[data-resize]'), w = toWorld(e.clientX, e.clientY);
   if (S.edit && S.mode !== 'select' && S.mode !== 'connect') { if (!t || !t.dataset.node) { place(w.x, w.y); P.drag = null; return; } }
   if (S.edit && S.mode === 'connect') { if (t && (t.dataset.node || t.dataset.sec)) { const id = t.dataset.node || t.dataset.sec; if (!S.connectFrom) { S.connectFrom = id; render(); renderCard(); } else if (id !== S.connectFrom) { const from = S.connectFrom; S.connectFrom = null; S.mode = 'select'; op({op: 'edge', edge: {id: freshId('e'), a: from, b: id}}); setMode('select'); } } return; }
@@ -766,9 +811,9 @@ async function go(slug, focus) {
   if (!SLUG.test(slug || '')) return;
   if (slug !== S.slug) {
     try { await loadChart(slug); } catch (e) { const d = draftCharts().find(x => x.id === slug); if (d) I.flows[slug] = blankChart(slug, d.name); else { toast('That chart is not here.'); return; } }
-    S.slug = slug; S.sel = null; S.stage = null; RX.clear(); loadDraft(); compose(); $('#pick').value = slug; renderLeft(); renderCard(); renderDraft(); fitAll();
+    S.slug = slug; S.sel = null; S.stage = null; S.concept = null; RX.clear(); loadDraft(); compose(); $('#pick').value = slug; renderLeft(); renderCard(); renderDraft(); fitAll();
   }
-  if (focus) focusNode(focus);
+  if (focus) { if (/^r\d+$/.test(focus) && ((I.flows[slug] || {}).regions || []).some(r => r.id === focus)) selRegion(focus, true); else focusNode(focus); }
   history.replaceState(null, '', '#' + encodeURIComponent(slug) + (focus ? '/' + encodeURIComponent(focus) : ''));
 }
 function fillPick() { $('#pick').innerHTML = (I.index.flows || []).concat(draftCharts()).map(f => `<option value="${esc(f.id)}">${esc(f.name)}${f.origin && f.origin.authored ? ' (' + esc(f.origin.authored[1].slice(0, 4)) + ')' : f.draft ? ' (your draft)' : ''}</option>`).join(''); if (S.slug) $('#pick').value = S.slug; }
