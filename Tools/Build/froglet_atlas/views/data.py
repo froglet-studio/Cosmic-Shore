@@ -52,7 +52,7 @@ def build(ctx):
     loops = {n["id"]: n for n in M["nodes"]}
     v = fa.View("data", "Instrumentation", "data", order=85, root_name="Instrumentation", root_kind="root",
                 blurb="Every analytics event and KPI, the loops each one measures, and the live numbers behind them. Blind "
-                      "spots is the plan to measure every loop; colour any view by Unmeasured to see which loops wait.",
+                      "spots is the plan to measure every loop; colour any view by Measurement to see which loops wait.",
                 kinds={"group": {"label": "Group"}, "event": {"label": "Event", "color": "#58b4f0"},
                        "metric": {"label": "KPI", "color": "#5bd38a"}, "mode": {"label": "Game mode"},
                        "gap": {"label": "Blind spot", "color": "#e8452c"}},
@@ -189,8 +189,10 @@ def build(ctx):
     v.lens_add("instrumented", "Events measuring it", {k: len(x) for k, x in measured_by.items()} |
                {f"L:{lid}": 0 for lid in loops if f"L:{lid}" not in measured_by}, unit="events",
                src="Docs/LoopAtlas/instrumentation.yaml + loop measures")
-    # 0 measured, 1 countable by splitting a sent event, 2 event and code moment found, 3 code moment to find, 4 no plan
-    v.lens_add("measurable", "Unmeasured (0 measured, 4 no plan)", plan_summary["lens"], unit="", rollup="max",
+    # a category per Current loop: measured, countable by splitting a sent event, planned (code moment found or not), no plan
+    v.lens_add("measurable", "Measurement", plan_summary["lens"], kind="category", rollup="share",
+               categories=[{"name": MEASURABLE_LABEL[k], "family": MEASURABLE_FAMILY[k], "d": MEASURABLE[k].split(": ", 1)[-1]}
+                           for k in MEASURABLE],
                src="Docs/LoopAtlas/instrumentation.yaml + instrumentation-plan.yaml + loop measures")
     v.records["data"]["f"] = [["Events in the schema", len(schema)], ["Loops measured", len(measured_by)],
                               ["Events proposed to cover the blind spots", plan_summary["events"]],
@@ -198,14 +200,17 @@ def build(ctx):
     return v
 
 
-MEASURABLE = {  # what closes each Current loop's blind spot, best first; the `measurable` lens is its index (work left)
+MEASURABLE = {  # what closes each Current loop's blind spot, best first; the `measurable` lens names each loop's one
     "sent": "Measured: the game sends an event",
     "covered": "Countable today: split a sent event",
     "found": "Planned: event and code moment found",
     "named": "Planned: event named, code moment to find",
     "blind": "Blind: no plan yet",
 }
-WORK_LEFT = {k: i for i, k in enumerate(MEASURABLE)}
+# the `measurable` lens's category names (best first) and their colour families in the worn set
+MEASURABLE_LABEL = {"sent": "Measured", "covered": "Countable by a split", "found": "Event planned, code found",
+                    "named": "Event named, code to find", "blind": "No plan"}
+MEASURABLE_FAMILY = {"sent": "jade", "covered": "lime", "found": "gold", "named": "amber", "blind": "ruby"}
 
 
 def _code_found(ctx, at: str, file_id: str) -> bool:
@@ -371,6 +376,6 @@ def _plan(v, ctx, loops, measured_by, schema, records) -> dict:
             v.add(f"bucket:data/gap/{lid}", "gap", n["name"], box, st=st, d=d2, f=f, ly=None,
                   hl=MEASURABLE[key].split(":")[0])
             v.rel(f"bucket:data/gap/{lid}", "about", f"L:{lid}", reverse=False)
-    return {"lens": {f"L:{lid}": WORK_LEFT[c] for lid, c in cat.items()} |
-                    {f"bucket:data/gap/{lid}": WORK_LEFT[cat[lid]] for lid in gaps_all},
+    return {"lens": {f"L:{lid}": MEASURABLE_LABEL[c] for lid, c in cat.items()} |
+                    {f"bucket:data/gap/{lid}": MEASURABLE_LABEL[cat[lid]] for lid in gaps_all},
             "events": len(planned_events)}

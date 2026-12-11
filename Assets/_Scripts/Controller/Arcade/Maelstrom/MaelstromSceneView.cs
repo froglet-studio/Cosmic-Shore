@@ -121,6 +121,12 @@ namespace CosmicShore.Gameplay
         [SerializeField] string hubLeaveHostLine = "End Maelstrom";
         [Tooltip("The hub's leave button, for a guest (they leave; the menu offers to rejoin).")]
         [SerializeField] string hubLeaveGuestLine = "Leave";
+        [Tooltip("The host's \"Start without them\" (atlas hole round.party 1): shown once a pilot has been ready for " +
+                 "MaelstromDataSO.StartWithoutThemSeconds while someone is not. Pressing it launches the round and the AI " +
+                 "flies each unready pilot's seat for that game. Empty: a copy of the Ready button is made beside it.")]
+        [SerializeField] Button startWithoutButton;
+        [Tooltip("The label of the host's \"Start without them\" button. Empty = the button shows no words.")]
+        [SerializeField] string hubStartWithout = "Start without them";
 
         [Header("Summary panel")]
         [SerializeField] GameObject summaryRoot;
@@ -252,6 +258,7 @@ namespace CosmicShore.Gameplay
             if (mainMenuButton) mainMenuButton.onClick.AddListener(OnMainMenuPressed);
             if (hubLeaveButton) hubLeaveButton.onClick.AddListener(OnHubLeavePressed);
             if (hubSettingsButton) hubSettingsButton.onClick.AddListener(OnHubSettingsPressed);
+            EnsureStartWithoutButton();
 
             EnsureLobby();
             EnsurePreviewHost();
@@ -266,6 +273,7 @@ namespace CosmicShore.Gameplay
             if (mainMenuButton) mainMenuButton.onClick.RemoveListener(OnMainMenuPressed);
             if (hubLeaveButton) hubLeaveButton.onClick.RemoveListener(OnHubLeavePressed);
             if (hubSettingsButton) hubSettingsButton.onClick.RemoveListener(OnHubSettingsPressed);
+            if (startWithoutButton) startWithoutButton.onClick.RemoveListener(OnStartWithoutPressed);
         }
 
         void OnEnable()
@@ -377,6 +385,47 @@ namespace CosmicShore.Gameplay
             RefreshRoster();
             RefreshReadyState();
             RefreshCountdown();
+            RefreshStartWithout();
+        }
+
+        /// <summary>
+        /// The host's "Start without them" (atlas hole round.party 1). A scene that wires none gets a copy of the Ready
+        /// button beside it (its own click event, the authored label), so the action exists without a scene edit.
+        /// </summary>
+        void EnsureStartWithoutButton()
+        {
+            if (!startWithoutButton && readyButton)
+            {
+                var rt = (RectTransform)readyButton.transform;
+                startWithoutButton = Instantiate(readyButton, rt.parent);
+                startWithoutButton.name = "StartWithoutButton";
+                startWithoutButton.onClick = new Button.ButtonClickedEvent();
+                startWithoutButton.transform.SetSiblingIndex(rt.GetSiblingIndex() + 1);
+                // Above Ready when nothing lays the row out: the caption sits under it.
+                if (!rt.parent || !rt.parent.TryGetComponent<LayoutGroup>(out _))
+                    ((RectTransform)startWithoutButton.transform).anchoredPosition =
+                        rt.anchoredPosition + new Vector2(0f, rt.rect.height + 16f);
+            }
+            if (!startWithoutButton) return;
+            var label = startWithoutButton.GetComponentInChildren<TMP_Text>(true);
+            if (label) label.text = hubStartWithout ?? string.Empty;
+            startWithoutButton.onClick.AddListener(OnStartWithoutPressed);
+            startWithoutButton.gameObject.SetActive(false);
+        }
+
+        void RefreshStartWithout()
+        {
+            if (!startWithoutButton) return;
+            bool show = lobby.CanStartWithoutThem;
+            if (startWithoutButton.gameObject.activeSelf != show) startWithoutButton.gameObject.SetActive(show);
+        }
+
+        /// <summary>Host: launch now; the AI flies the seat of every pilot not yet ready, for this game.</summary>
+        public void OnStartWithoutPressed()
+        {
+            if (_screen != MaelstromScreen.Hub || lobby == null || !lobby.StartWithoutThem()) return;
+            startWithoutButton.gameObject.SetActive(false);
+            RefreshReadyState();
         }
 
         string _shownRoster;
@@ -905,6 +954,7 @@ namespace CosmicShore.Gameplay
             if (mainMenuButton) mainMenuButton.gameObject.SetActive(false);
             if (statsScreenButton) statsScreenButton.gameObject.SetActive(false);
             if (readyButton) readyButton.gameObject.SetActive(false);
+            if (startWithoutButton) startWithoutButton.gameObject.SetActive(false);
             if (nextButton) nextButton.gameObject.SetActive(false);
             if (hubLeaveButton) hubLeaveButton.gameObject.SetActive(false);
             if (hubSettingsButton) hubSettingsButton.gameObject.SetActive(false);

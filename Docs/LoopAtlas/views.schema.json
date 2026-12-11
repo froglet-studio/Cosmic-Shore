@@ -352,8 +352,24 @@
             "min",
             "mean",
             "latest",
+            "share",
             "none"
-          ]
+          ],
+          "description": "How a container with no value of its own takes one from its children. share (category lenses): the count of each category among them; the largest colours it"
+        },
+        "categories": {
+          "description": "kind category: the categories in order (best or first-read first), each with an optional label, colour family of the worn set and a line for the card and key",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": {"type": "string"},
+              "label": {"type": "string"},
+              "family": {"enum": ["jade", "gold", "ruby", "blue", "lime", "fire", "amber", "violet", "teal", "grey"]},
+              "d": {"type": "string"}
+            }
+          }
         },
         "scale": {
           "enum": [

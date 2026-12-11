@@ -146,6 +146,25 @@ it (`SecondsRemaining <= 3`). The snap is deliberately **one-way**: un-readying 
 been shown a 3-2-1 does not push the deadline back out, because that is a griefing lever on a screen
 whose whole job is to get everyone into the next round.
 
+**Start without them (2026-12-11, atlas hole round.party 1).** Since 2026-12-02 the timers above ship at 0
+(Shombith: "remove the ready timer in maelstrom between matches"): the round launches when every pilot has
+readied, and the hub names who it is waiting on (PR 2808). A pilot who never readies would hold the party
+forever, so once a pilot has been ready for `MaelstromDataSO.StartWithoutThemSeconds` (60) while someone is
+not, the HOST is offered **Start without them** (`MaelstromLobby.CanStartWithoutThem`; the button is the
+view's `startWithoutButton`, or a copy of Ready made beside it, label `hubStartWithout`). Nothing starts by
+itself. Pressing it (`MaelstromLobby.StartWithoutThem`) readies the host, marks every other unready human
+with `Player.NetMaelstromStandIn` (server-write, everyone-read) and sets the deadline to now, so the launch
+is the ordinary one (hub bots down, arena hand-over, load). In the round, **on the stand-in's own machine**
+(a hull is flown where it is owned; the host's AIPilot cannot steer a guest's hull),
+`MaelstromStandInPilot` hands their hull to its AIPilot while the turn runs: the menu hand-back's input
+pause plus `ToggleAIPilot`, configured like a backfill bot (`ConfigureAIPilotForMode`, the Skim Race pilot
+in Skim Race and Regatta), re-asserted each frame because the round's start unpauses the local human after
+the turn starts. Score follows the pilot, so their team keeps a full seat. The flag lives one scene load:
+it survives the round's `PrepareForNewScene` and the next one clears it, so the pilot is back in their own
+seat for the next game, and stays in the party throughout. Mode steering that only the server can arm
+(`IAIPilotArming`) is not armed on a guest's hull: it flies the platform autopilot's seeking for that mode,
+as the editor's idle-guest autopilot does.
+
 **`MaelstromLobbyNetwork` is retired.** It was a `NetworkBehaviour` that had to be placed in the
 Maelstrom scene to exist, and it never was — the scene shipped `lobbyNetwork: {fileID: 0}`, so the
 ready-up had not run once and the hub fell through to a local fallback where the host's button
