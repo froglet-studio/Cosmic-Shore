@@ -176,6 +176,8 @@ header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(
 #vpop{position:absolute;z-index:9;left:12px;top:60px;width:min(1080px,calc(100vw - 24px));max-height:calc(100dvh - 76px);display:flex;flex-direction:column;background:var(--deep);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 60px #000b}
 #vpop[hidden]{display:none}
 #loopbar[hidden],#looppane[hidden]{display:none}
+/* element names in a card read in ink; the element's colour is the dot beside the word (small coloured text fails on Shore) */
+.mxel{white-space:nowrap}.mxel i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
 .vphead{display:flex;gap:14px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 #vpq{flex:1 1 260px;background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-height:38px}
 .vpctx{font-size:12.5px;color:var(--soft)}.vpctx i.has{display:inline-block;margin-right:6px}
@@ -228,6 +230,8 @@ table.mx td:first-child{font-weight:700;white-space:nowrap}
 #legend .row{display:flex;justify-content:space-between;color:var(--soft);gap:8px}
 #legend .k{display:inline-flex;align-items:center;gap:5px;margin-right:9px;white-space:nowrap}
 #legend .lg{margin-top:3px;font-size:11px;color:var(--soft)}
+#legend .blurb{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;pointer-events:auto;cursor:pointer}
+#legend .blurb.full{display:block}
 #legend summary{cursor:pointer;pointer-events:auto;font-size:11px;color:var(--soft);margin-top:4px}
 #legend .k i{width:9px;height:9px;border-radius:50%;display:inline-block}
 #status{position:absolute;right:10px;top:10px;font-size:12px;color:var(--soft);background:color-mix(in srgb,var(--deep) 80%,transparent);padding:3px 8px;border-radius:6px;pointer-events:none}
@@ -753,7 +757,13 @@ function flowGroups(vid, named) {
   const groups = cs.map(c => { const inC = new Set(c.map(x => x.id)); const head = c.find(x => !((x.r && x.r.r && x.r.r.fedBy) || []).some(t => inC.has(t))) || c[0];
     // a one-word head is usually a sticky's author or a label: name the chain by the first step it feeds instead
     let h = String(head.n); if (!/\s/.test(h.trim())) { const nx = c.find(x => ((head.r && head.r.r && head.r.r.feeds) || []).includes(x.id)); if (nx) h = String(nx.n); }
-    return ['From “' + (h.length > 30 ? h.slice(0, 29) + '…' : h) + '”', c]; });
+    const end = c.slice().reverse().find(x => !((x.r && x.r.r && x.r.r.feeds) || []).some(t => inC.has(t)));
+    return ['From “' + (h.length > 30 ? h.slice(0, 29) + '…' : h) + '”', c, end]; });
+  // two chains can start at stickies with the same words: then say where each one ends, too
+  const seen = {}; for (const g of groups) seen[g[0]] = (seen[g[0]] || 0) + 1;
+  for (const g of groups) { if (seen[g[0]] > 1 && g[2]) { const e = String(g[2].n); g[0] += ' to “' + (e.length > 24 ? e.slice(0, 23) + '…' : e) + '”'; } g.length = 2; }
+  // a board can hold the same chain twice (an older copy left beside the new one): say so rather than repeat a name
+  const again = {}; for (const g of groups) { again[g[0]] = (again[g[0]] || 0) + 1; if (again[g[0]] > 1) g[0] = g[0].replace(/ to “[^”]*”$/, '') + ', copy ' + again[g[0]]; }
   const used = new Set(cs.flat().map(x => x.id));
   return [groups, named.filter(x => !used.has(x.id))];
 }
@@ -846,6 +856,7 @@ function kidsOf(p) {
   sizeSiblings(out);
   p.form = formOf(p);
   if (out.index && layoutIndex(out)) p.form = 'index';
+  else if (wantsTimeline(p, out) && layoutTimeline(p, out)) p.form = 'timeline';
   else if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web', tree = p.form === 'tree', track = p.form === 'track', ladder = p.form === 'ladder'; p.form = 'pack'; layoutKids(out); if (web && layoutWeb(out)) p.form = 'web'; else if (tree && layoutTree(out)) p.form = 'tree'; else if (track && layoutTrack(p, out)) p.form = 'track'; else if (ladder && layoutLadder(out)) p.form = 'ladder'; }
   p.kids = out; return out;
 }
@@ -1991,6 +2002,39 @@ function layoutTrack(p, out) {
   }
   return false;
 }
+// a timeline: dated things in date order along an axis, alternating above and below it, so "what happened when" reads
+// left to right; anything undated in the same circle (a relation box) sits in a row along the top
+function datedOf(k) { if (k.kind !== 'node') return null; const r = rec(k.vid, k.id); return r && r.t && r.t[0] ? String(r.t[0]) : null; }
+function wantsTimeline(p, out) {
+  if (p.form !== 'pack' || out.index) return false;
+  const r = p.kind === 'node' ? rec(p.vid, p.id) : null; if (r && r.form) return false;
+  const dated = out.filter(datedOf); if (dated.length < 4 || dated.length > MAXK) return false;
+  if (out.some(k => k.kind === 'bucket')) return false;
+  const ds = dated.map(datedOf).sort(); return ds[0].slice(0, 10) !== ds[ds.length - 1].slice(0, 10);
+}
+function layoutTimeline(p, out) {
+  const dated = out.filter(datedOf).sort((a, b) => datedOf(a).localeCompare(datedOf(b))), rest = out.filter(k => !datedOf(k));
+  const n = dated.length, W = 0.7, ax = 0.1, step = n > 1 ? 2 * W / (n - 1) : 0, r = Math.min(0.13, Math.max(0.02, step * 0.95));
+  dated.forEach((k, i) => { k.x = n > 1 ? -W + i * step : 0; k.y = ax + (i % 2 ? 1 : -1) * (r + 0.07); k.r = r; });
+  const rr = Math.min(0.09, 1.2 / Math.max(1, rest.length) / 2); rest.forEach((k, i) => { k.x = (i - (rest.length - 1) / 2) * rr * 2.2; k.y = -0.56; k.r = rr; });
+  p.timeline = {ax, x0: dated[0].x, x1: dated[n - 1].x, items: dated};
+  return true;
+}
+function drawTimeline(p, X, Y, R) {
+  const T = p.timeline; if (!T) return;
+  g.save(); g.strokeStyle = CSS.soft; g.globalAlpha = 0.7; g.lineWidth = Math.max(1, Math.min(3, R / 220));
+  g.beginPath(); g.moveTo(X + (T.x0 - 0.05) * R, Y + T.ax * R); g.lineTo(X + (T.x1 + 0.05) * R, Y + T.ax * R); g.stroke();
+  const fs = Math.max(9, Math.min(14, R / 40)); g.font = '500 ' + fs + 'px "Chakra Petch", sans-serif'; g.fillStyle = CSS.soft; g.textAlign = 'center'; g.textBaseline = 'middle';
+  let last = '';
+  T.items.forEach((k, i) => {
+    const x = X + k.x * R, y = Y + k.y * R, above = k.y < T.ax;
+    g.beginPath(); g.moveTo(x, Y + T.ax * R); g.lineTo(x, y + (above ? k.r : -k.r) * R); g.stroke();
+    g.beginPath(); g.arc(x, Y + T.ax * R, Math.max(1.5, R / 260), 0, 6.2832); g.fill();
+    if (R > 180) { const d = datedOf(k), lab = d.slice(0, 7) === last.slice(0, 7) ? '' : (d.slice(0, 4) === last.slice(0, 4) ? fmtDay(d).split(' ')[0] : fmtDay(d).split(' ')[0] + ' ' + d.slice(0, 4)); last = d;
+      if (lab) g.fillText(lab, x, Y + T.ax * R + (above ? 1 : -1) * fs * 0.9); }
+  });
+  g.restore();
+}
 function drawTrack(p, X, Y, R) {
   const pts = p.trackPts; if (!pts || pts.length < 2) return;
   g.save(); g.strokeStyle = tokA('bad', 0.35); g.lineWidth = Math.min(4, Math.max(1, R * 0.006)); g.setLineDash([R * 0.01 + 2, R * 0.01 + 2]);
@@ -2489,7 +2533,8 @@ function drawPlace(p, X, Y, R, depth) {
   else if (R > 26) { const ims = images(p); if (ims) paintImages(ims, X, Y, R * 0.98, Math.min(0.42, (R - 26) / 140) * (R > 220 ? Math.max(0.1, 1 - (R - 220) / 420) : 1) * (dim ? 0.3 : 1)); }
   g.globalAlpha = dim ? 0.35 : 1;
   // label
-  const name = placeName(p);
+  // on a timeline the axis already says when, so a leading date in a name is dropped
+  const name = p.par && p.par.form === 'timeline' ? placeName(p).replace(/^\d{4}-\d{2}(-\d{2})?\s*[·:\-–]\s*/, '') : placeName(p);
   if (p.kind === 'card') drawCardFace(p, X, Y, R, !!(ks && ks.length));
   else if (R > (p.cw ? 5 : 9) && !(p.form === 'steps' && p.card && p.card.r * R > 22) && !(p.leaf && R > 34)) {
     const hasKids = ks && ks.length;
@@ -2531,6 +2576,7 @@ function drawPlace(p, X, Y, R, depth) {
   if (ks && ks.length && p.form === 'ladder') drawLadder(p, X, Y, R);
   if (ks && ks.length && R > 40 && p.form === 'tree') drawTree(p, X, Y, R);
   if (ks && ks.length && R > 40 && p.form === 'track') drawTrack(p, X, Y, R);
+  if (ks && ks.length && R > 40 && p.form === 'timeline') drawTimeline(p, X, Y, R);
   if (ks && ks.length && R > 70 && depth < 60) drawEdges(ks, X, Y, R);
   if (ks && ks.length && depth < 60) { for (const k of ks) { const c = childCircle(X, Y, R, k); drawPlace(k, c[0], c[1], c[2], depth + 1); }  if (R > 50 && p.form === 'orbit' && !p.flow) { g.globalAlpha = 1; drawOrbit(p, X, Y, R); } }
   else if (R > 14 && p.kind === 'node' && !r) { g.fillStyle = CSS.off; g.font = '12px "Chakra Petch"'; g.fillText('loading…', X, Y + R * 0.4); }
@@ -2905,9 +2951,11 @@ function legend() {
   // the long key starts folded so it does not cover the map; it stays as you leave it
   let open = false; try { open = localStorage.getItem('fa.key') === '1'; } catch (x) {}
   const loopKey = S.view === 'loops' ? `<div class="lg"><span class="k">◆ 1, 2, 3: the steps of one pass, round the rim</span><span class="k">×4: passes per step of the loop around it</span><span class="k"><i style="background:var(--bad);border-radius:1px;transform:rotate(45deg)"></i>open holes</span><span class="k">the card on top: the loop's code, links and holes</span></div>` : '';
-  el.innerHTML = `<b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span>` + loopKey +
+  // the view's blurb shows two lines (tap for the rest) so the key covers as little of the map as it can
+  el.innerHTML = `<div class="blurb" title="${esc(V && V.meta.blurb || '')}"><b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span></div>` + loopKey +
     `<div style="margin-top:4px">${kk}</div><details id="keymore"${open ? ' open' : ''}><summary>Key: shapes, layers, edges</summary><div class="lg">${lay}${halo ? ' · ' + halo : ''}</div><div class="lg">${marks}</div>` +
     (ed ? `<div class="lg">${ed}</div>` : '') + `<div class="lg">${forms}<span class="k">dashed = proposed · +N = links leaving the circle</span></div></details>`;
+  const bl = el.querySelector('.blurb'); if (bl) bl.onclick = () => bl.classList.toggle('full');
   const km = $('#keymore'); if (km) km.ontoggle = () => { try { localStorage.setItem('fa.key', km.open ? '1' : '0'); } catch (x) {} };
 }
 // the measure key's numbers: the range among the rings on screen (the anchor's children)
@@ -3272,7 +3320,7 @@ function benchHTML(p) {
     const gamesOf = r => { const f = (r.f || []).find(x => x[0] === 'Its games'); return f && f[1] ? String(f[1]).split(/,\s*/) : []; };
     const gid = n => { const hit = Object.entries((A.views.games && A.views.games.recs) || {}).find(([id, r]) => id.startsWith('G:') && r.n.replace(/[^a-z0-9]/gi, '').toLowerCase() === n.replace(/[^a-z0-9]/gi, '').toLowerCase()); return hit ? hit[0].slice(2) : n.replace(/[^A-Za-z0-9]/g, ''); };
     return `<h2>Workbench</h2><p><button class="chip go wb" data-wb="${esc(b.v)}" style="background:var(--cta);color:var(--on-cta);border-color:var(--cta);font-weight:700">✎ Edit the ${esc(nameOfV(b.v))}'s ability matrix ↗</button></p>` +
-      (kids.length ? `<table class="mx">${kids.map(([el, r]) => `<tr><td style="color:${EL_COLOR_MAP[el] || 'inherit'}">${esc(el)}</td><td><b>${esc(r.n)}</b> <span class="muted">${esc(r.d || '')}</span><div>${gamesOf(r).map(n => `<button class="chip go" data-wb="game/${esc(gid(n))}">▶ ${esc(n)}</button>`).join('')}</div></td></tr>`).join('')}</table>` : '') +
+      (kids.length ? `<table class="mx">${kids.map(([el, r]) => `<tr><td class="mxel"><i style="background:${EL_COLOR_MAP[el] || 'var(--c-grey)'}"></i>${esc(el)}</td><td><b>${esc(r.n)}</b> <span class="muted">${esc(r.d || '')}</span><div>${gamesOf(r).map(n => `<button class="chip go" data-wb="game/${esc(gid(n))}">▶ ${esc(n)}</button>`).join('')}</div></td></tr>`).join('')}</table>` : '') +
       `<p class="muted">Propose, plan or enact a change; enacting sends the prompts that rebuild the vessel. Open a game for its rules and what sets it apart.</p>`;
   }
   if (b.k === 'game') return `<h2>Workbench</h2><p><button class="chip go wb" data-wb="game/${esc(b.g)}" style="background:var(--cta);color:var(--on-cta);border-color:var(--cta);font-weight:700">▶ ${esc(nameOfG(b.g))}: the ability it teaches and what sets it apart ↗</button></p>`;
