@@ -29,6 +29,7 @@ def build(ctx):
                 status={"churn": "#e8452c", "stay": "#5bd38a"},
                 rels={"visits": "Loop", "risks": "Hole hit"},
                 src=["Docs/LoopAtlas/personas/journeys.json"], color="#e478c0")
+    v.loops_back = None  # the Loops view sums each persona's steps per loop itself (views/loops.py journeys)
     churn_day, visits = {}, {}
     for p in J.get("personas", []):
         pid = f"persona:{p['id']}"

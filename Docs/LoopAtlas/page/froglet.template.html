@@ -313,7 +313,22 @@ ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2p
 #loopbar .kv{flex:none;display:flex;align-items:center;gap:3px;color:var(--soft);text-transform:uppercase;font-size:10px;letter-spacing:.06em}
 #loopbar .kv select{background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font:600 12px "Chakra Petch",sans-serif;text-transform:none;letter-spacing:0}
 #stage.loops:not(.keyon) #legend{display:none}
-@media (max-width:760px){#loopbar{overflow-x:auto;gap:6px;padding:4px 6px;scrollbar-width:none}#loopbar>*{flex:none}#loopbar .clock{display:none}#loopbar button{padding:3px 7px}#stage.loops #crumbs{bottom:44px}#stage.loops #hint{display:none}#looppane{bottom:38px;padding:10px}#looppane .lrow{grid-template-columns:minmax(90px,130px) 1fr 40px;gap:6px}#looppane .hrow{grid-template-columns:1fr}}#loopbar .kb[aria-pressed=true]{background:var(--surf2)}
+#jwalk{position:absolute;left:10px;bottom:100px;z-index:3;max-width:min(560px,calc(100% - 20px));background:color-mix(in srgb,var(--deep) 94%,transparent);border:1px solid var(--line);border-left:4px solid var(--c-ruby);border-radius:8px;padding:8px 10px;font:500 13px/1.35 "Chakra Petch",sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+#jwalk .jh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}#jwalk .jh b{font-weight:700}#jwalk .jh .soft{color:var(--soft);font-size:12px}
+#jwalk .jl{margin:4px 0 6px;font-weight:600}#jwalk .jn{color:var(--soft);margin:0 0 6px}#jwalk .jn.hole{color:var(--bad)}
+#jwalk .jc{display:flex;align-items:center;gap:4px}#jwalk .jc input{flex:1;min-width:80px;accent-color:var(--sel)}
+#jwalk button{border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:6px;padding:2px 8px;cursor:pointer;font:600 12px "Chakra Petch",sans-serif}
+#jwalk .fate{margin:6px 0 0;padding:6px 8px;border-radius:6px;background:var(--surf)}#jwalk .fate.gone{border-left:3px solid var(--bad)}#jwalk .fate.stay{border-left:3px solid var(--good)}
+#stage.walking #hint{display:none}
+#looppane .jrow{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:6px 14px;padding:8px;border-bottom:1px solid var(--line)}
+#looppane .jrow .who{font-size:12px;color:var(--soft)}
+#looppane .lane{display:grid;grid-template-columns:118px 1fr 150px;gap:8px;align-items:center;margin:2px 0}
+#looppane .lane .lw{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+#looppane .days{position:relative;height:16px;border-bottom:1px solid var(--line)}
+#looppane .days i{position:absolute;bottom:0;width:max(2px,calc(100% / var(--n) - 1px));background:var(--sel);opacity:.75}
+#looppane .days i.h{background:var(--bad);opacity:1}#looppane .days b{position:absolute;top:-2px;font:700 12px sans-serif;color:var(--bad);transform:translateX(-50%)}
+#looppane .lane .end{font-size:12px}#looppane .lane .end.gone{color:var(--bad)}#looppane .lane .end.stay{color:var(--good)}
+@media (max-width:760px){#loopbar{overflow-x:auto;gap:6px;padding:4px 6px;scrollbar-width:none}#loopbar>*{flex:none}#loopbar .clock{display:none}#loopbar button{padding:3px 7px}#stage.loops #crumbs{bottom:44px}#stage.loops #hint{display:none}#looppane{bottom:38px;padding:10px}#looppane .lrow{grid-template-columns:minmax(90px,130px) 1fr 40px;gap:6px}#looppane .hrow{grid-template-columns:1fr}#looppane .jrow{grid-template-columns:1fr}#looppane .lane{grid-template-columns:80px 1fr}#looppane .lane .end{grid-column:2}#jwalk{bottom:44px;left:4px;right:4px;max-width:none}}#loopbar .kb[aria-pressed=true]{background:var(--surf2)}
 #stage.loops #crumbs{bottom:68px}#stage.loops #hint{bottom:100px}#stage.loops #toast{bottom:100px}
 #looppane{position:absolute;left:0;right:0;top:0;bottom:58px;z-index:2;overflow:auto;background:var(--bg);padding:14px 18px 24px}
 #looppane .lede{color:var(--soft);max-width:72ch;margin:0 0 10px}
@@ -393,6 +408,7 @@ ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2p
     <div id="hint">scroll or pinch to dive · drag to pan · click a circle · arrows walk the tree · Esc goes up · V picks a view</div>
     <div id="crumbs"></div>
     <div id="looppane" hidden></div>
+    <div id="jwalk" role="region" aria-label="A player walking the loops" hidden></div>
     <div id="loopbar" hidden></div>
     <div id="dock" aria-live="polite"></div>
     <div id="classic"><button type="button" id="classicClose">Back to the atlas</button><iframe title="Classic loop map" loading="lazy"></iframe></div>
@@ -511,7 +527,7 @@ function personFamily(id) {
   const i = CORE_PEOPLE.indexOf(id); if (i >= 0) return (PC[id] = FAMS[i]);
   let h = 0; for (const c of id || '') h = (h * 31 + c.charCodeAt(0)) >>> 0; return (PC[id] = FAMS[4 + h % 5]);
 }
-function relLabel(vid, name) { const V = A.views[vid]; return (V && V.man && V.man.rels && V.man.rels[name]) || ({code: 'Code', task: 'Builds', prs: 'Pull requests building it', checkedBy: 'Suites that test its code', checks: 'Checks these PRs', loops: 'Loops', docs: 'Docs', about: 'About', owner: 'Owner', owns: 'Owns', by: 'By', did: 'Did', in: 'In', holds: 'Holds', uses: 'Uses', usedBy: 'Used by', feeds: 'Feeds', fedBy: 'Fed by', measures: 'Measured by', measuredBy: 'Measures', decides: 'Decides', decidedBy: 'Decided by', risks: 'Risks', riskTo: 'Risk to', same: 'Same as', games: 'Games', vessels: 'Vessels', tests: 'Tests', testedBy: 'Tested by', sparkedFrom: 'Sparked from', sparked: 'Ideas sparked here', branches: 'Branches', branchOf: 'Branch of', questions: 'Open questions', questionOf: 'About', home: 'Home', homeOf: 'Home of', governs: 'Governs', governedBy: 'Canon', abstracts: 'Abstracts', abstractedBy: 'Abstracted into', cites: 'Sources', citedBy: 'Cited by', breaks: 'Departs from', brokenBy: 'Departures found', near: 'Closest across sources', worksOn: 'About', work: 'Tasks', read: 'Read about it', shapes: 'This doc shapes', builtGames: 'Games worked on', builtVessels: 'Vessels and abilities worked on', builtOther: 'Also worked on', builtBy: 'Who worked on it', flags: 'About', insights: 'Insights', visits: 'Loop', visitedBy: 'Journeys through it', labFor: 'Decides for', labs: 'Labs'}[name] || name); }
+function relLabel(vid, name) { const V = A.views[vid]; if (name[0] === '@') return 'In ' + viewName(name.slice(1)); return (V && V.man && V.man.rels && V.man.rels[name]) || ({journeys: 'Player journeys', code: 'Code', task: 'Builds', prs: 'Pull requests building it', checkedBy: 'Suites that test its code', checks: 'Checks these PRs', loops: 'Loops', docs: 'Docs', about: 'About', owner: 'Owner', owns: 'Owns', by: 'By', did: 'Did', in: 'In', holds: 'Holds', uses: 'Uses', usedBy: 'Used by', feeds: 'Feeds', fedBy: 'Fed by', measures: 'Measured by', measuredBy: 'Measures', decides: 'Decides', decidedBy: 'Decided by', risks: 'Risks', riskTo: 'Risk to', same: 'Same as', games: 'Games', vessels: 'Vessels', tests: 'Tests', testedBy: 'Tested by', sparkedFrom: 'Sparked from', sparked: 'Ideas sparked here', branches: 'Branches', branchOf: 'Branch of', questions: 'Open questions', questionOf: 'About', home: 'Home', homeOf: 'Home of', governs: 'Governs', governedBy: 'Canon', abstracts: 'Abstracts', abstractedBy: 'Abstracted into', cites: 'Sources', citedBy: 'Cited by', breaks: 'Departs from', brokenBy: 'Departures found', near: 'Closest across sources', worksOn: 'About', work: 'Tasks', read: 'Read about it', shapes: 'This doc shapes', builtGames: 'Games worked on', builtVessels: 'Vessels and abilities worked on', builtOther: 'Also worked on', builtBy: 'Who worked on it', flags: 'About', insights: 'Insights', visits: 'Loop', visitedBy: 'Journeys through it', labFor: 'Decides for', labs: 'Labs'}[name] || name); }
 
 // ------------------------------------------------------------------------------------------------ lenses
 const S = {view: null, lens: '', layer: 'all', sizeBy: false, sel: null, anchor: null, ax: 0, ay: 0, ar: 100, W: 0, H: 0, dpr: 1, anim: null, drawn: []};
@@ -924,6 +940,7 @@ function dimmed(p) {
   if (p.vid === 'loops') {
     const l = loopOf(p);
     if (S.drv && l && l.dv && l.tier != null && l.tier > 1 && !l.dv.includes(S.drv)) return true;
+    if (JW.on && JW.seen && l && l.tier != null && l.tier > 1 && !l.alias && !JW.seen.has(p.id)) { const r0 = rec(p.vid, p.id); if (r0 && r0.k !== 'role') return true; }
     // inside a role, the kit's lead verbs are the ones this game spends; the others are drawn faint
     const pl = loopOf(p.par); if (pl && pl.alias && pl.lead && pl.lead.length) { const r = rec(p.vid, p.id); if (r && r.k === 'verb' && !pl.lead.includes(elOfId(p.vid, p.id))) return true; }
   }
@@ -1709,7 +1726,7 @@ function loopRecs() { const V = A.views.loops; return V && V.recs ? Object.entri
 function loopChrome() {
   const bar = $('#loopbar'), stage = $('#stage'); if (!bar) return;
   const on = S.view === 'loops' && !!loopRoot();
-  bar.hidden = !on; stage.classList.toggle('loops', on); if (!on) { $('#looppane').hidden = true; return; }
+  bar.hidden = !on; stage.classList.toggle('loops', on); if (!on) { $('#looppane').hidden = true; if (JW.on) walkStop(); return; }
   const sel = S.sel && S.sel.kind === 'node' && S.sel.vid === 'loops' ? rec('loops', S.sel.id) : null, sl = sel && sel.loop, sm = (sel && sel.m) || {};
   stage.classList.toggle('keyon', !!LB.keyOn);
   const key = [LB.pane, S.drv || '', kitVessel(), S.sel && S.sel.id, LB.keyOn].join('|'); if (key === LB.key) return; LB.key = key;
@@ -1718,7 +1735,7 @@ function loopChrome() {
   const bars = tiers.map((t, i) => `<button class="tb${t.i === lit ? ' on' : ''}" data-tier="${t.i}" title="${esc(t.term + ': ' + t.is)}" style="left:${lbX(t.t[0])}%;width:${Math.max(2, lbX(t.t[1]) - lbX(t.t[0]))}%;top:${(i % 2) * 15}px"><span>${esc(t.term)}</span></button>`).join('');
   const me = sm.tmin != null ? `<i class="me" style="left:${lbX(sm.tmin)}%;width:${Math.max(0.8, lbX(sm.tmax) - lbX(sm.tmin))}%"></i>` : '';
   const ticks = LB_TICKS.map(([s, l]) => `<span style="left:${lbX(s)}%">${l}</span>`).join('');
-  const tabs = [['map', 'Map'], ['clock', 'Timescales'], ['drivers', 'Drivers'], ['holes', 'Holes'], ['board', 'Board']].map(([id, l]) => `<button data-pane="${id}" aria-pressed="${LB.pane === id}">${l}</button>`).join('');
+  const tabs = [['map', 'Map'], ['clock', 'Timescales'], ['drivers', 'Drivers'], ['journeys', 'Journeys'], ['holes', 'Holes'], ['board', 'Board']].map(([id, l]) => `<button data-pane="${id}" aria-pressed="${LB.pane === id}">${l}</button>`).join('');
   const vs = lr.vessels || [], kv = kitVessel();
   const drv = S.drv ? `<button class="drv" data-drv="" title="Show every loop again">${esc(((lr.drivers || []).find(d => d.id === S.drv) || {}).name || S.drv)} ✕</button>` : '';
   bar.innerHTML = `<div class="seg">${tabs}</div><button class="kb" aria-pressed="${!!LB.keyOn}" title="What the shapes and marks mean">Key</button>${drv}<div class="clock" title="The loop's time for one pass, on the tiers' clock">${bars}${me}<div class="ticks">${ticks}</div></div>
@@ -1730,6 +1747,66 @@ function loopChrome() {
   bar.querySelector('select').onchange = e => setKitVessel(e.target.value);
   bar.querySelectorAll('[data-kv]').forEach(b => b.onclick = () => { const i = vs.findIndex(x => x[0] === kv), j = (i + +b.dataset.kv + vs.length) % vs.length; setKitVessel(vs[j][0]); });
   paneRender();
+}
+// a journey walk: one persona's path through the loops plays on the map. The map flies to the loop each step is in,
+// a token marks where they are, and loops they never reach are dimmed; the strip says the day, the loop and why.
+const JW = {on: false, pi: 0, lay: 'now', i: 0, play: false, timer: 0, place: null, seen: null, busy: 0};
+function walkData() { const lr = loopRoot(); const p = lr && lr.jn && lr.jn[JW.pi]; return p ? {lr, p, l: p.L[JW.lay]} : null; }
+function walkStart(pi, lay) {
+  Object.assign(JW, {on: true, pi, lay, i: 0, play: true});
+  const w = walkData(); if (!w) return;
+  JW.seen = new Set(w.l.s.map(x => w.lr.jl[x[0]]));
+  LB.pane = 'map'; LB.key = ''; loopChrome(); $('#stage').classList.add('walking');
+  walkGo(0);
+}
+function walkStop() { clearTimeout(JW.timer); Object.assign(JW, {on: false, play: false, place: null, seen: null}); $('#jwalk').hidden = true; $('#stage').classList.remove('walking'); dirty = true; }
+async function walkGo(i) {
+  const w = walkData(); if (!w) return walkStop();
+  clearTimeout(JW.timer); JW.i = Math.max(0, Math.min(w.l.s.length, i));
+  walkStrip();
+  if (JW.i >= w.l.s.length) { JW.play = false; walkStrip(); return; }
+  const lid = w.lr.jl[w.l.s[JW.i][0]], prev = JW.i > 0 ? w.lr.jl[w.l.s[JW.i - 1][0]] : null, moved = lid !== prev || !JW.place;
+  if (moved) {
+    const tok = ++JW.busy;
+    if (S.view !== 'loops') await showView('loops');
+    let top = S.anchor; while (top && top.par) top = top.par;
+    const chain = await pathTo('loops', lid); if (tok !== JW.busy || !JW.on) return;
+    const target = chain && top ? await descend(top, chain) : null; if (tok !== JW.busy || !JW.on) return;
+    // frame the loop's parent, so the loops around it stay in view and the token is seen moving between them
+    if (target) { JW.place = target; const fr = target.par && target.par.par ? target.par : target; flyTo(fr, false); setSel(target); }
+  }
+  dirty = true;
+  if (JW.play) JW.timer = setTimeout(() => walkGo(JW.i + 1), moved ? 2100 : 1100);
+}
+function walkStrip() {
+  const el = $('#jwalk'), w = walkData(); if (!w || !JW.on) { el.hidden = true; return; }
+  el.hidden = false;
+  const n = w.l.s.length, x = w.l.s[Math.min(JW.i, n - 1)], end = JW.i >= n, lid = x ? w.lr.jl[x[0]] : null, r = lid ? rec('loops', lid) : null;
+  const via = x && x[4] >= 0 ? (w.lr.jv || [])[x[4]] : '', hm = x ? String(Math.floor(x[2] / 60) % 24).padStart(2, '0') + ':' + String(x[2] % 60).padStart(2, '0') : '';
+  const VIA = {pull: 'pulled in', done: 'finished it', 'new': 'something new', tired: 'tired of it', spend: 'to spend'};
+  const gone = w.l.fate[0] != null;
+  el.innerHTML = `<div class="jh"><b>${esc(w.p.n)}</b><span class="soft">${JW.lay === 'now' ? 'today' : 'with the proposals'} · step ${Math.min(JW.i + 1, n)} of ${n}</span><button data-jx title="Stop the walk" style="margin-left:auto">✕</button></div>
+    ${end ? `<p class="fate ${gone ? 'gone' : 'stay'}"><b>${gone ? 'Leaves on day ' + w.l.fate[0] : 'Still playing at the end'}.</b> ${esc(w.l.fate[1] || '')}</p>` :
+      `<div class="jl">Day ${x[1]}, ${hm} · ${esc(r ? r.n : lid)}${x[3] ? ' · ' + esc(fmtSec(x[3])) : ''}${via ? ` <span class="soft">(${esc(VIA[via] || via)})</span>` : ''}</div>${x[5] ? `<p class="jn">${esc(x[5])}</p>` : ''}${x[6] ? `<p class="jn hole">Hole: ${esc(x[6])}</p>` : ''}`}
+    <div class="jc"><button data-j="-1" aria-label="Previous step">◀</button><button data-jp aria-label="${JW.play ? 'Pause' : 'Play'}">${JW.play ? '❚❚' : '▶'}</button><button data-j="1" aria-label="Next step">▶|</button><input type="range" min="0" max="${n}" value="${JW.i}" aria-label="Step"><button data-jo title="Walk the other layer">${JW.lay === 'now' ? 'With proposals' : 'Today'}</button></div>`;
+  el.querySelector('[data-jx]').onclick = walkStop;
+  el.querySelector('[data-jp]').onclick = () => { JW.play = !JW.play; if (JW.play && JW.i >= n) JW.i = 0; walkGo(JW.i); };
+  el.querySelectorAll('[data-j]').forEach(b => b.onclick = () => { JW.play = false; walkGo(JW.i + +b.dataset.j); });
+  el.querySelector('input').oninput = e => { JW.play = false; walkGo(+e.target.value); };
+  el.querySelector('[data-jo]').onclick = () => { const o = JW.lay === 'now' ? 'prop' : 'now'; if (w.p.L[o]) walkStart(JW.pi, o); };
+}
+function drawWalk() {
+  if (!JW.on || !JW.place || S.view !== 'loops') return;
+  const c = circleOf(JW.place); if (!c) return; const w = walkData(); if (!w) return;
+  const [X, Y, R] = c, x = w.l.s[Math.min(JW.i, w.l.s.length - 1)];
+  const t = w.p.n.split(',')[0] + (x ? ' · day ' + x[1] : ''), fs = 13;
+  g.save(); g.font = '700 ' + fs + 'px "Chakra Petch", sans-serif';
+  const a = -Math.PI * 0.72, px = X + Math.cos(a) * R, py = Y + Math.sin(a) * R, tw = g.measureText(t).width + 16;
+  g.strokeStyle = CSS['c-ruby']; g.lineWidth = 3; g.globalAlpha = 0.9; g.beginPath(); g.arc(X, Y, R + 3, 0, Math.PI * 2); g.stroke();
+  g.globalAlpha = 1; g.fillStyle = CSS['c-ruby']; g.beginPath(); g.arc(px, py, 7, 0, Math.PI * 2); g.fill();
+  const bx = Math.max(4, Math.min(S.W - tw - 4, px - tw / 2)), by = Math.max(4, py - 34);
+  g.beginPath(); g.roundRect ? g.roundRect(bx, by, tw, 22, 11) : g.rect(bx, by, tw, 22); g.fill();
+  g.fillStyle = CSS.bg; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(t, bx + 8, by + 11.5); g.restore();
 }
 function goLoop(id) { LB.pane = 'map'; LB.key = ''; loopChrome(); openIn('loops', id); }
 function paneRender() {
@@ -1760,6 +1837,19 @@ function paneRender() {
       h += `<h3>${esc(d.name || S.drv)}</h3><p class="lede">${esc(d.is || '')}</p>`;
       for (const t of tiers) { const rows = byTier(t).filter(([, r]) => (r.loop.dv || []).includes(S.drv)); if (rows.length) h += `<div class="th"><b>${esc(t.term)}</b></div><div class="chips">${rows.map(([id, r]) => name(id, r)).join('')}</div>`; }
     }
+  } else if (LB.pane === 'journeys') {
+    const jn = lr.jn || [], hz = Math.max(1, ...jn.flatMap(p => Object.values(p.L).flatMap(l => l.s.map(x => x[1]))), ...jn.flatMap(p => Object.values(p.L).map(l => l.fate[0] || 0)));
+    const lane = (pi, lay, l) => {
+      const days = {}; for (const x of l.s) { const d = days[x[1]] || (days[x[1]] = [0, 0]); d[0]++; if (x[6]) d[1]++; }
+      const max = Math.max(1, ...Object.values(days).map(d => d[0]));
+      const bars = Object.entries(days).map(([d, c]) => `<i class="${c[1] ? 'h' : ''}" style="left:${(d - 1) / hz * 100}%;height:${30 + 70 * c[0] / max}%" title="Day ${d}: ${c[0]} steps${c[1] ? ', ' + c[1] + ' hit a hole' : ''}"></i>`).join('');
+      const gone = l.fate[0] != null;
+      return `<div class="lane"><span class="lw">${lay === 'now' ? 'Today' : lay === 'prop' ? 'With the proposals' : 'Planned'}</span><div class="days" style="--n:${hz}">${bars}${gone ? `<b style="left:${(l.fate[0] - 0.5) / hz * 100}%" title="Leaves">✕</b>` : ''}</div>
+        <span class="end ${gone ? 'gone' : 'stay'}">${gone ? 'Leaves on day ' + l.fate[0] : 'Still playing'} <button class="ln" data-walk="${pi}|${lay}" title="Play this walk on the map">Walk ▶</button></span></div>`;
+    };
+    h = `<p class="lede">Six players walked through the loops for ${Math.ceil(hz / 7)} weeks, as the game is today and with the proposals. Each bar is a day they played; red days hit a hole. Press Walk to play one path on the map: the map follows them loop to loop and dims the loops they never reach.</p>` +
+      jn.map((p, pi) => `<div class="jrow"><div><b>${esc(p.n)}</b><div class="who">${esc(p.dev)}${p.dv && p.dv.length ? ' · drivers: ' + esc(p.dv.join(', ')) : ''}</div></div><div>${Object.entries(p.L).map(([lay, l]) => lane(pi, lay, l)).join('')}</div></div>`).join('');
+    if (A.views.players) h += `<p class="muted">Every step, with what moved them, is in the <button class="ln" data-pl="1">Players view ↗</button>.</p>`;
   } else if (LB.pane === 'holes') {
     const V = A.views.loops, holes = Object.entries(V.recs).filter(([, r]) => r.k === 'hole');
     const up = id => { let p = V.recs[id] && V.recs[id].p; while (p && V.recs[p] && !(V.recs[p].loop && V.recs[p].loop.tier != null && !V.recs[p].loop.alias)) p = V.recs[p].p; return p; };
@@ -1793,6 +1883,8 @@ function paneRender() {
   }
   el.innerHTML = h + `<p class="muted foot">Kits in these panes and on the map show the ${esc(kvName)}.</p>`;
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goLoop(b.dataset.go));
+  el.querySelectorAll('[data-walk]').forEach(b => b.onclick = () => { const [pi, lay] = b.dataset.walk.split('|'); walkStart(+pi, lay); });
+  el.querySelectorAll('[data-pl]').forEach(b => b.onclick = () => { LB.pane = 'map'; LB.key = ''; loopChrome(); showView('players'); });
   el.querySelectorAll('[data-idea]').forEach(b => b.onclick = () => { LB.pane = 'map'; LB.key = ''; loopChrome(); openIn('ideas', b.dataset.idea); });
   el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { S.drv = S.drv === b.dataset.d && !b.dataset.t ? null : b.dataset.d; dirty = true; LB.key = ''; loopChrome(); });
 }
@@ -2449,6 +2541,7 @@ function draw() {
   S.drawn = []; S.stepHits = []; budget = 5000;
   drawPlace(S.anchor, S.ax, S.ay, S.ar, 0);
   g.globalAlpha = 1;
+  drawWalk();
 }
 let lastPulse = 0;
 function frame(now) { if (S.anim) S.anim(now); if (pulseOn && !document.hidden && now - lastPulse > 50) { lastPulse = now; dirty = true; } if (dirty) { dirty = false; pulseOn = false; draw(); crumbs(); dock(); loopChrome(); } requestAnimationFrame(frame); }
@@ -2528,6 +2621,8 @@ function renderPanel() {
     const by = L.by && (L.by[p.id] || (r.x || []).map(x => L.by[x]).find(Boolean));
     if (by) { const tot = Object.values(by).reduce((a, b) => a + b, 0) || 1; const ent = Object.entries(by).sort((a, b) => b[1] - a[1]);
       h += `<div class="split">${ent.map(([k, x], i) => `<i style="width:${(100 * x / tot).toFixed(1)}%;background:${PAL[i % PAL.length]}" title="${esc(k)}"></i>`).join('')}</div><div>${ent.slice(0, 8).map(([k, x], i) => `<span class="chip st"><i class="dot" style="background:${PAL[i % PAL.length]}"></i>${esc(k.replace(/^P:/, ''))} ${esc(fmtVal(x, L))}</span>`).join('')}</div>`; } }
+  // a loop's tier and time for one pass are already its facts (Tier, One pass); they are not measures
+  if (r.loop) { delete m.tier; delete m.tmin; delete m.tmax; }
   const mk = Object.keys(m).filter(k => typeof m[k] === 'number');
   if (mk.length) h += `<h2>Measures</h2><div class="stats">${mk.slice(0, 9).map(k => `<div><b>${esc(fmtVal(m[k], {}))}</b><span>${esc(k)}</span></div>`).join('')}</div>`;
   if (r.who && r.who.length) h += `<h2>People</h2><div>${r.who.map(id => chipFor(id, 'team')).join('')}</div>`;
@@ -3226,7 +3321,7 @@ document.addEventListener('click', e => { if (!e.target.closest('#results') && e
 // ------------------------------------------------------------------------------------------------ input
 function hitAt(x, y) { let best = null; for (const d of S.drawn) { const [p, X, Y, R] = d; if (Math.hypot(x - X, y - Y) <= R && (!best || R < best[3])) best = d; } return best; }
 const ptrs = new Map(); let dragged = false, pinch0 = 0;
-cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.offsetX, e.offsetY]); dragged = false; S.anim = null; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); } cv.classList.add('drag'); });
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.offsetX, e.offsetY]); dragged = false; S.anim = null; if (JW.play) { JW.play = false; clearTimeout(JW.timer); walkStrip(); } if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); } cv.classList.add('drag'); });
 cv.addEventListener('pointermove', e => {
   if (!ptrs.has(e.pointerId)) return; const prev = ptrs.get(e.pointerId); const cur = [e.offsetX, e.offsetY]; ptrs.set(e.pointerId, cur);
   if (ptrs.size === 1) { const dx = cur[0] - prev[0], dy = cur[1] - prev[1]; if (Math.abs(dx) + Math.abs(dy) > 0.5) { if (Math.abs(dx) + Math.abs(dy) > 2) dragged = true; S.ax += dx; S.ay += dy; reanchor(); dirty = true; } }
@@ -3235,7 +3330,7 @@ cv.addEventListener('pointermove', e => {
 const up = e => { ptrs.delete(e.pointerId); if (!ptrs.size) cv.classList.remove('drag'); pinch0 = 0; };
 cv.addEventListener('pointerup', e => { const was = dragged; up(e); if (!was && e.button === 0) { if (stepAt(e.offsetX, e.offsetY)) return; const h = hitAt(e.offsetX, e.offsetY); if (h) flyTo(h[0]); } });
 cv.addEventListener('pointercancel', up);
-cv.addEventListener('wheel', e => { e.preventDefault(); S.anim = null; zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016))); }, {passive: false});
+cv.addEventListener('wheel', e => { e.preventDefault(); S.anim = null; if (JW.play) { JW.play = false; clearTimeout(JW.timer); walkStrip(); } zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016))); }, {passive: false});
 cv.addEventListener('dblclick', e => { zoomAt(e.offsetX, e.offsetY, 2.4); });
 cv.tabIndex = 0;
 document.addEventListener('keydown', e => {
