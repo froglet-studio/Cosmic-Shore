@@ -30586,6 +30586,17 @@ in-editor compile, the EditMode tests in Unity, any Unity play, any networked ma
 - [ ] Treeline and Undermine (no zone): scores still count the whole cell, and a steal still scores VC + VD.
 - [ ] Brood Rush: a Shrike's super-shielded nest inside the nucleus holds the claim for its team; Astro League's neutral lining still claims nothing.
 
+## Froglet Atlas window: the atlas and Unity speak ids both ways (2026-12-09, claude/atlas-ide)
+
+Roadmap station 9 of the Froglet Atlas vision. Ran: `unity_refcompile --config editor` (0 errors in the three changed
+files; the tree's other errors are in files this change does not touch), the atlas build, a headless page test. Not run:
+an in-editor compile, the EditMode tests in Unity, the window itself.
+
+- [ ] EditMode `AtlasIdsTests`: all pass.
+- [ ] FrogletTools > Utilities > Froglet Atlas opens; selecting `Assets/Resources/ElementalAbilityMaps/Squirrel.asset` shows `V:Squirrel`, and Open in atlas opens the map on the Squirrel card.
+- [ ] On the atlas, a Fleet vessel card's Unity button, then focus Unity with the window open: the Squirrel ability map is selected and pinged; "From the atlas" lists it.
+- [ ] Typing `test:AtlasIdsTests` into Go selects the test file; `L:era` says nothing in this project.
+
 ## 🔴 Orca missile and Grizzly bomb R3: casing shell, braided comet, missile burst (2026-12-09, branch claude/project-thread-v6zfuy)
 
 Not run in Unity (no editor in the cloud session; `unity_refcompile` 0 errors in the changed files, player and editor
