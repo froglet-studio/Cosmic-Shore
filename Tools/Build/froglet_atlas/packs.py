@@ -11,7 +11,7 @@ Every page carries a small loader (the "File packs" script at the top of froglet
 that answers fetch() and <img src> for a packed path from its pack, and sends everything else to the network. A site
 without packs.json (`froglet_atlas build --web`, our own servers) is unchanged: nothing is packed there.
 
-Only files that this build owns outright are packed (code/, full/, meshes.json): a packed path is always answered from its pack, so a
+Only files that this build owns outright are packed (code/, full/, meshes.json, and the history views people/time): a packed path is always answered from its pack, so a
 path that another session republishes as a loose file must never be packed.
 """
 from __future__ import annotations
@@ -31,6 +31,28 @@ GROUPS = (
     ("full", "full", 1, True),
     ("meshes.json", "meshes", 1, True),
 )
+# Views that only the history build writes (Docs/LoopAtlas/HISTORY.md): their records and lenses (~55 MB of JSON)
+# ship gzipped. Nobody else publishes these paths, so packing them is safe.
+HISTORY_VIEWS = ("people", "time")
+
+
+def history_groups(html_dir: Path) -> tuple:
+    """Pack groups for the history views' files, read from views/atlas.json (one gzipped pack per file)."""
+    html_dir = Path(html_dir)
+    try:
+        idx = json.loads((html_dir / "views" / "atlas.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ()
+    out = []
+    for v in idx.get("views", []):
+        if v.get("id") in HISTORY_VIEWS and (html_dir / "views" / v["id"]).is_dir():
+            out.append((f"views/{v['id']}", f"hist-{v['id']}", 1, True))
+    for lens in idx.get("lenses", []):
+        if lens.get("view") in HISTORY_VIEWS and (html_dir / lens["file"]).is_file():
+            out.append((lens["file"], f"hist-lens-{lens['id']}", 1, True))
+    return tuple(out)
+
+
 TEXT = {".json", ".txt", ".svg", ".js", ".css", ".html", ".md"}
 
 
@@ -58,6 +80,7 @@ def pack(html_dir: Path, groups=GROUPS) -> dict:
         files = [src] if src.is_file() else sorted(p for p in src.rglob("*") if p.is_file()) if src.is_dir() else []
         if not files:
             continue
+        files = [f for f in files if f.name != "view.json"]  # a view's manifest stays loose: atlas.json points at it
         chunk: dict = {}
         size = 0
         n = 0
@@ -87,7 +110,8 @@ def pack(html_dir: Path, groups=GROUPS) -> dict:
             print(f"packed {folder} into packs/{name}-00.json" + (" (gzip)" if gz else ""))
             continue
         for d in sorted((p for p in src.rglob("*") if p.is_dir()), key=lambda p: -len(p.parts)):
-            d.rmdir()
+            if not any(d.iterdir()):
+                d.rmdir()
         if src.exists() and not any(src.iterdir()):
             src.rmdir()
         total = sum(len(v) for k, v in manifest["packs"].items() if k.startswith(f"packs/{name}-"))
