@@ -1,0 +1,70 @@
+# The first-run tour of the Froglet Atlas and the "?" keys panel.
+#
+# Read by Tools/Build/froglet_atlas/tour.py, which checks it and writes it into views/atlas.json as `tour`; the page
+# (Docs/LoopAtlas/page/froglet.template.html, the TOUR block) draws it. Edit the words here, never in the page.
+#
+# A step spotlights the first element of `at` (CSS selectors) that is on screen, so a control folded away on a phone
+# falls back to the next one. `say` is one plain sentence in the glossary's words (Docs/LoopAtlas/GLOSSARY.md; run
+# `python3 Tools/Build/froglet_atlas terms`). `{views}` is replaced by how many views the atlas has.
+# The tour shows once per browser, after the landing renders, never on a link to one card; `?` opens it again.
+
+title: The atlas in a minute
+foot: Esc skips. Press ? any time for this tour and every key.
+deep_hint: New here? Press ? for a one-minute tour of the atlas.
+next: Next
+back: Back
+done: Done
+skip: Skip
+
+steps:
+  - id: foryou
+    at: ["#vpbtn"]
+    title: What needs you
+    say: For you shows what needs each person today and what changed since yesterday; press V to pick any of the {views} views.
+  - id: zoom
+    at: ["#stage"]
+    title: Zoom
+    say: Every circle is a node; click one to go inside, scroll to dive, and Esc goes back out.
+  - id: card
+    at: ["#panel .acts", "#panel"]
+    title: The card
+    say: The card describes what you picked; on every card you can Read about it, Ask about it, or Spark an idea.
+  - id: find
+    at: ["#find"]
+    title: Find
+    say: Press / or Ctrl+K to find anything, from a loop or a vessel to a file or a person.
+  - id: layers
+    at: ["#layer", "#ctlmore"]
+    title: Layers
+    say: "The layer menu shows what is (Current), what is planned (Planned) and what is proposed (Proposed)."
+  - id: insights
+    at: ['#recent [data-v="insights"]', "#vpbtn"]
+    title: Insights
+    say: The Insights view holds what only the whole atlas can see, found by crossing every view.
+
+# The "?" panel: the tour button, then every key the page answers to (gathered from the page's keydown handlers).
+help:
+  title: Keys
+  tour: Take the tour again
+  note: What you may change depends on your role (View, Propose, Plan or Initiate); everyone can read and Ask.
+keys:
+  - keys: ["?"]
+    does: This panel
+  - keys: ["/", "Ctrl+K"]
+    does: Find anything
+  - keys: ["V"]
+    does: Choose a view
+  - keys: ["Esc"]
+    does: Zoom out one ring, or close what is open
+  - keys: ["↑"]
+    does: Zoom out to the ring above
+  - keys: ["↓", "Enter"]
+    does: Zoom into the first ring
+  - keys: ["←", "→"]
+    does: Walk through the rings beside this one
+  - keys: ["Space"]
+    does: Play or pause a journey walk
+  - keys: ["[", "]"]
+    does: Step a journey walk back or on
+  - keys: ["↑", "↓", "Enter"]
+    does: In Find and the view picker, choose and open

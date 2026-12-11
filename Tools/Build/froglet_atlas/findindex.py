@@ -47,6 +47,9 @@ HOME = {"vessel": "fleet", "element": "fleet", "ability": "fleet", "pilot": "fle
 # kinds whose one-line text is searched (a canon law's sentence, a term's meaning, an insight's claim)
 LINE_KINDS = {"law", "term", "insight", "finding", "principle"}
 THING = {"vessel", "game", "person", "pilot", "skill", "tool", "element", "faction", "lab", "term"}
+# kinds that are one thing under different names of kind: a game, the loop of its round and a vessel's combo loop in it
+# share a name ("Brood Rush" the game and "Brood Rush" the loop) and are one row; the first kind listed names the row
+SAME_THING = ("game", "loop", "combo")
 PIC_KEYS = ("vessel_icon", "game_icon", "artifact_icon", "element_shape", "game_card", "petal", "silhouette",
             "named_vessel", "named_game", "callsign_scene")
 
@@ -113,7 +116,11 @@ def build(views: list) -> dict:
                         union((vid, id), n)
             if r.get("k") in THING and vid not in SOURCE_VIEWS:
                 things[(r["k"], _norm(r.get("n", "")))].append((vid, id))
-    for ns in things.values():
+            if r.get("k") in SAME_THING and vid not in SOURCE_VIEWS:
+                things[("same", _norm(r.get("n", "")))].append((vid, id))
+    for key, ns in things.items():
+        if key[0] == "same" and len({recs[v][i].get("k") for v, i in ns}) < 2:
+            continue  # same-named things of one kind merge by the rule above, not this one
         if len({v for v, _ in ns}) > 1 and len(ns) <= 6:
             for n in ns[1:]:
                 union(ns[0], n)
@@ -128,7 +135,8 @@ def build(views: list) -> dict:
         def rank(n):
             vid, id = n
             k = recs[vid][id].get("k", "")
-            return (tier(vid, k), 0 if HOME.get(k) == vid else 1, vorder[vid], id)
+            same = SAME_THING.index(k) if k in SAME_THING else len(SAME_THING)
+            return (tier(vid, k), same, 0 if HOME.get(k) == vid else 1, vorder[vid], id)
         c.sort(key=rank)
         vid, id = c[0]
         r = recs[vid][id]
@@ -187,6 +195,7 @@ def self_test() -> list[str]:
     errs = []
     views = [
         ("loops", 10, {"L:vessel/Angler": {"k": "vessel", "n": "Angler", "x": ["V:Angler"]},
+                       "L:round.broodrush": {"k": "loop", "n": "Brood Rush"},
                        "bucket:x": {"k": "group", "n": "Bucket"}}),
         ("fleet", 30, {"V:Angler": {"k": "vessel", "n": "Angler", "x": ["L:vessel/Angler"],
                                     "vs": {"vessel_icon": "pics/a.png"}},
@@ -194,6 +203,7 @@ def self_test() -> list[str]:
         ("team", 70, {"P:Garrett": {"k": "person", "n": "Garrett", "tg": ["Garrett Milliron"]}}),
         ("people", 60, {"P:Garrett": {"k": "person", "n": "Garrett"}}),
         ("canon", 13, {"law:x": {"k": "law", "n": "Nothing free", "d": "Every gain has a cost."}}),
+        ("games", 40, {"G:BroodRush": {"k": "game", "n": "Brood Rush"}}),
         ("docs", 60, {"s:Docs/A.md#one": {"k": "sec", "n": "One"}, "s:Docs/A.md#two": {"k": "sec", "n": "Two"}}),
     ]
     ix = build(views)
@@ -207,10 +217,13 @@ def self_test() -> list[str]:
     g = rows.get("P:Garrett")
     if not g or ix["views"][g[4]] != "team" or "Garrett Milliron" not in g[5]:
         errs.append(f"find index: Garrett is not one row homed in the Team with his other name: {g}")
+    br = rows.get("G:BroodRush")
+    if "L:round.broodrush" in rows or not br or [t[0] for t in br[6]] != ["L:round.broodrush"]:
+        errs.append(f"find index: the Brood Rush game and loop are not one row homed in the Games: {br}")
     law = rows.get("law:x")
     if not law or law[-1] != "Every gain has a cost.":
         errs.append("find index: a law's sentence is not searchable")
-    if sorted(ids) != sorted(["V:Angler", "E:Time", "P:Garrett", "law:x", "s:Docs/A.md#one", "s:Docs/A.md#two"]):
+    if sorted(ids) != sorted(["V:Angler", "E:Time", "P:Garrett", "law:x", "G:BroodRush", "s:Docs/A.md#one", "s:Docs/A.md#two"]):
         errs.append(f"find index: ids do not round-trip: {ids}")
     back = json.loads(gzip.decompress(base64.b64decode(encode(ix))))
     if back != json.loads(json.dumps(ix)):
