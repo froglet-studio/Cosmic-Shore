@@ -73,6 +73,7 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `commit:` `pr:` | a commit (short sha) or a pull request number | `pr:2272` | people / time views |
 | `lore:` | a lore entry in `Docs/Lore/*.yaml` (`lore:<id>`), a domain (`lore:domain/<Ruby|Gold|Jade>`), a pilot's story (`lore:pilot/<CALLSIGN>`, `x` = its `pilot:`) | `lore:hypersea`, `lore:pilot/ENSIGN` | lore view (`lore.py`) |
 | `I:` | an idea: an item of `model/items.yaml` (`I:<item id>`), a proposal (`I:P<n>`), a loop's proposed change or a new loop (`I:loop/<loop id>`) | `I:kit-drift`, `I:P6` | ideas view |
+| `lab:` | a lab: a prototype rig in a browser page, editor window or headless model (`Docs/LoopAtlas/labs/labs.yaml` id) | `lab:angler-command-lab` | labs view (`labs.py`) |
 | `job:` `exp:` | an experiment: a Froglet Compute job (`Docs/Compute/jobs/<id>.json`), a sim, sweep, harness or lab rig in `Tools/Build` (by file or folder name) | `job:drive-rhino-regatta`, `exp:loop_timescale_sim` | ideas view |
 | `qa:` `playtest:` `build:` `test:` `ci:` `scene:` | a QA backlog item (`qa:QA-…`), a submitted test session (`playtest:<results file>`), the build it ran on (`build:<sha>`), an edit-mode suite (`test:<Suite>`), a workflow's last run (`ci:<file>`, `x` = its `wf:`), an Amoebius test scene (`scene:<Mode>/I<n>`, one card at one intensity) | `qa:QA-EDITMODE-TESTS`, `test:RearViewLawTests`, `scene:SkimRace/I2` | tests view |
 | `metric:atlas/` | one of the atlas's own measures (Studio view) | `metric:atlas/prs-naming` | studio view |
@@ -113,6 +114,7 @@ except `k` and `n`. Short keys keep big views small; generators write them throu
 | `w` | number | layout weight (default: the square root of its descendant count, at least 1) |
 | `path` | string | a repo path (opened as the Code Atlas node `f:`/`d:` of that path) |
 | `url` | string | an outside link (Notion, GitHub, a dashboard, an artifact); shown as a link on the card |
+| `run` | string | a page beside the atlas that runs here (`labs/<id>.html`, the Labs view): the card shows **Run it here** (in the overlay) and **Open as a full page** |
 | `im` | [int] | picture indexes into the Code Atlas thumbnail sheets |
 | `src` | string | where the record's facts came from (a repo path with `#section`, or `snapshot:<file>`) |
 | `body` | string | long text (a decision's words, a doc section, a Notion page's opening); shown as the "Read" leaf |
@@ -143,6 +145,7 @@ view when that view knows the reverse name (`views.schema.json` `$defs.reverse`)
 | `risks` | `riskTo` | an open problem it carries |
 | `when` | `during` | the time spans it happened in |
 | `needs` | `neededBy` | a prerequisite: what must be understood first (Onboarding view; drawn as an arrow down to it) |
+| `labFor` | `labs` | a lab and the vessels, elements, games, systems, lore and skills it decides something about (on their cards: "Labs") |
 | `worksOn` | `work` | a task of the team's project management and the vessels, modes and loops it is about (tasks view; on a vessel's card: its open and finished tasks) |
 | `same` | `same` | weaker than `x`: closely matching things in another source (a Notion page about a loop) |
 | `governs` | `governedBy` | a law of the canon that applies to it (the card shows it under "Canon") |
@@ -463,6 +466,7 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Planning | `planning` | The flow charts (FigJam boards recreated in full, and charts drawn on the atlas) > roadmap stages, sections > shapes; Concepts by where the game stands > each concept. A shape is `in` its concepts, an arrow is `feeds` between shapes, a concept is `about` loops, vessels, elements and drivers; lenses: where the game stands on each shape, shapes per concept. Each chart is read and edited on `flows.html` | `planning.py` + `flows/` (`flows.py`, `import_figjam.py`) | built |
 | Lore | `lore` | The world's ideas (a web), the three domains > faction types > factions > pilots (story, scene, home), places, proposed lore, open questions | `lore.py` + `Docs/Lore/` | built |
 | Tumult | `tumult` | The web tabletop game in the same world: the link that brings its pilots into your crew (same accounts; an orbit from sign-in to the crew, gold steps in Tumult, cyan in Cosmic Shore), its own loops, bloodlines > trait cards, the shared paintings, the island, its server, its docs. The link also shows as a `feeds` edge in Lore (Tumult > Crews) and Systems (Links to other games), and Games lists it | `tumult.py` + `views-in/tumult/` (`fetch_tumult.py`) | built |
+| Labs | `labs` | Every lab, grouped by what it decides (shipped vessels' feel and controls > one box per vessel, new vessel concepts, crystals and screen effects, colour, creatures and ecology research, the lab kit) > each lab: what it decides, `labFor` the things it decides for, `uses` the Ideas view's `exp:` rigs it runs on, `docs` its write-ups, where its page lives; a lab with a page has `run` (Run it here). Lens `lab-mb`. The build writes every lab page kept in the repo beside the atlas as `labs/<id>.html` (`froglet_atlas/labs.py`; `froglet_atlas labs` lists where each lives) | `labs.py` + `Docs/LoopAtlas/labs/labs.yaml` | built |
 | Ideas | `ideas` | Sparks (a tree per origin > ideas > their branches) and Experiments (by vessel or game > compute searches, sims, lab rigs, with what they test and where results are written up) | `ideas.py` | built |
 | Tests | `tests` | The test queue (track: card requests, then the QA backlog by block), playtests by build, edit-mode suites by system with the code they cover, CI's last runs, Amoebius test scenes by element and game with their last sign-off | `tests.py` + `views-in/ci/` (`fetch_ci.py`) + `Port/tools/amoebius_scenes.py` + `Docs/QA/scene_signoffs.jsonl` | built |
 | Tasks | `tasks` | The team's project management (moved from Notion, `TASKS.md`): Open work by jog (the current jog first) > status > each task (`owner` the people, `worksOn` the vessels, modes and loops it names, `in` the call it came from); Finished; Team calls. Lens `open-tasks`. Edited live on the Tasks page (`tasks.html`) | `tasks.py` + `views-in/tasks/` (`fetch_tasks.py`) | built |

@@ -113,6 +113,7 @@ What a contributor writes to add a view, a lens, a workbench or a tool.
 | Term | What it is | Where it lives | Also known as |
 | --- | --- | --- | --- |
 | **skill** | A Claude routine in .claude/skills/<name>/SKILL.md, run as /<name>. Shown in the Tools view. | `skill:` ids |  |
+| **lab** | A prototype a designer looks at or flies to decide a mechanic before it is built in Unity (/labmaker). Shown in the Labs view, where a lab with a page runs beside the atlas; a vessel's or system's card lists its labs. See: skill, build tool. | `lab:` ids, Docs/LoopAtlas/labs/labs.yaml, .claude/skills/labmaker/CATALOG.md |  |
 | **build tool** | A script or package under Tools/Build that builds, checks or writes something. Shown in the Tools view. | `tool:` ids | tool |
 | **contract** | The written rules a view, lens or workbench keeps so the atlas can load it. VIEWS.md and views.schema.json are the views' contract; `froglet_atlas check` enforces it. |  |  |
 | **republish** | Sending the built pages to the atlas artifact's same URL. Never a second atlas. | /loop-atlas section 6 |  |

@@ -281,6 +281,9 @@
         "url": {
           "type": "string"
         },
+        "run": {
+          "type": "string"
+        },
         "src": {
           "type": "string"
         },
@@ -389,7 +392,9 @@
         "cites": "citedBy",
         "breaks": "brokenBy",
         "worksOn": "work",
-        "work": "worksOn"
+        "work": "worksOn",
+        "labFor": "labs",
+        "labs": "labFor"
       }
     }
   }
