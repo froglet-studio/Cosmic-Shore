@@ -144,3 +144,17 @@ When you need a word the glossary does not have, add it to `Docs/LoopAtlas/gloss
 `is`; `code` for where it lives; `aka` for older words; `avoid` only for a wrong phrase someone actually used, as
 `[phrase, say instead]`), then `python3 Tools/Build/froglet_atlas terms --write` and commit `GLOSSARY.md` with it.
 Reuse a word before minting one. The Terms view shows the glossary on the atlas itself.
+
+## Colour: wear the colour set, never pick a hex
+
+Every atlas page wears one of the game's colour sets (Photic, Nocturne, Dart Frog, the colour-vision sets, ...), in
+Deep Sea or Shore, from the scheme picker in its bar; the choice is kept in this browser and every page follows it.
+The tokens come from one generated block, `page/schemes.html`, that each page carries between `<!--atlas-schemes-->`
+and `<!--/atlas-schemes-->` (`Tools/Build/froglet_atlas/schemes.py`; `froglet_atlas check` fails when a page's copy
+differs). In a page, colour with a token: `var(--ink)`, `var(--soft)`, `var(--cta)` with `var(--on-cta)` text on it,
+the families `var(--c-jade)` ... `var(--c-grey)`, the meanings `var(--now)` `var(--plan)` `var(--prop)` (layers) and
+`var(--good)` `var(--warn)` `var(--bad)` `var(--info)` `var(--idle)` (status), and `var(--ramp-0)` ... `var(--ramp-6)`
+for a measure. A canvas reads them with `ATLAS_SCHEMES.token(name)` and repaints on the `atlas-scheme` event. A
+generator may still give a kind or a status a hex in its manifest: the page snaps it to the nearest family of the worn
+set, and gives each kind of a view a different family. When the game's colour sets change,
+`python3 Tools/Build/froglet_atlas schemes --write` regenerates the block and syncs every page.
