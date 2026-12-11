@@ -74,6 +74,21 @@ web build and provides the same `window.claude.use('db' | 'user' | 'room')` the 
 5. **Cut over.** Tell the team the new address, then stop republishing the artifact. The artifact can stay up,
    read-only, as the old copy.
 
+## Sensitive content stays behind the highest permission level (Garrett, 2026-12-11)
+
+Garrett: "this sensitive content must remain behind the highest level of permissions". Sensitive means the team's
+internal working material: the Tasks snapshot `views/tasks-data.json` and the database's `tasks`, `taskcomments`,
+`calls` and `triage` (Jake's call notes and their triage), the For you view (`views/foryou/**`, what each named person
+owes today), the Team view's per-person approval queues and hand-offs, and the roster `views/access.json`.
+
+- **On claude.ai** the map is reachable only through Garrett's limited pool of invites. That invite list is the
+  permission level today. It also admits outside guests, so the map is published from `froglet_atlas build --guest`
+  (no For you, no roster, no per-person queues). The Tasks snapshot and call notes are on the guest map because
+  Garrett chose so (2026-12-11).
+- **On the website** the same material must not be readable by everyone who may view: gate those files and
+  collections at the highest role in `model/access.yaml`, not at `read`. Keep `--web` the full build, and add a test
+  in `server/test/` that a View or Propose account gets 403 on each of them before cut-over.
+
 ## The analytics hook-up that goes with the move
 
 Garrett asked (2026-12-09) for every loop to be measurable. 16 Current loops wait on an event the game does not send;
