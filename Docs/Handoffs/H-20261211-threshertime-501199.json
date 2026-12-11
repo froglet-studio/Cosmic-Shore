@@ -1,0 +1,18 @@
+{
+  "id": "H-20261211-threshertime-501199",
+  "kind": "open",
+  "lane": "threshertime",
+  "laneName": "Thresher Time",
+  "laneKind": "game",
+  "by": "Garrett",
+  "on": "2026-12-11T04:03:16+00:00",
+  "branch": "claude/cross-cell-time-clumps",
+  "pr": 2727,
+  "note": "Merged in #2727: Thresher Time is clumps of three rings (3/3/4/4 clumps at I1-I4) across the cell, hairpins to plant and aim, 1000-1540 u crossings to launch; maces and I4 ruins on crossings only; race length from the laid course (10.0k-12.9k u). Next: fly I1-I4 in Unity and run the EditMode tests (Docs/UNITY_VERIFICATION_CHECKLIST.md, 'Thresher Time: clumps of rings'). Untested: the AI on the new course, catch-up on the longer I3/I4 races, online parity. Stale: thresher_time_sim.py and the card art. Start from bleeding-edge.",
+  "signals": {
+    "laneKind": "game",
+    "handTests": false,
+    "merged": true
+  },
+  "source": "cli"
+}
