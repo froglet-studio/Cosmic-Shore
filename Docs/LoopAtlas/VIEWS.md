@@ -460,6 +460,9 @@ top. A combo's chain goes round its rim as its steps, each diamond in the colour
 genome's colour, and its face lists what wakes it, when it is done and the dials the gene search tunes.
 A loop drawn under 70 px across names itself (term and name) instead of drawing its loops as unreadable circles;
 zoom in and its steps and loops appear.
+A vessel under 90 px shows its picture and name; on the Loops view a vessel and the fleet carry no relation boxes (a
+vessel is its kit; its sources are in the panel). The Journeys pane ends with **What they run into today**: each hole
+a walk hits, by how many of the six hit it, where, and whether the walks with the proposals still hit it.
 
 **Edit in place**: Edit on any loop card (`L:`, not vessels, verbs, combos or kit slots) opens the Loop workbench
 (`model/workbenches.yaml` `loop`): its Current, Planned and Proposed text and its steps, filled in as they stand
