@@ -10,7 +10,7 @@ proposal, `I:loop/<loop id>` for a loop's proposed change or a new loop.
 
 Experiments: Froglet Compute jobs (Docs/Compute/jobs, status from board.json: `job:<id>`), the sims, sweeps, harnesses
 and lab rigs in Tools/Build (`exp:<name>`), each linked to the vessels and games it names and to the docs that write
-up its results. The Labs view (another session's) holds the browser labs themselves.
+up its results. The Labs view (labs.py, Docs/LoopAtlas/labs/labs.yaml) holds the labs themselves and relates each to its rigs here.
 """
 import json
 import re

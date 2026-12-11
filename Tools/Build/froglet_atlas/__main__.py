@@ -3,8 +3,10 @@
   python3 Tools/Build/froglet_atlas build [--only a,b] [--html DIR] [--web DIR] [--keep-going]
   python3 Tools/Build/froglet_atlas check            # validate every view, write nothing
   python3 Tools/Build/froglet_atlas list             # views, sizes, lenses
+  python3 Tools/Build/froglet_atlas insights [--fresh] [--top N] [--group G]   # the top findings crossed from every view
   python3 Tools/Build/froglet_atlas self-test        # the checks refuse what they must
   python3 Tools/Build/froglet_atlas terms [--write] [--strict]   # the glossary (Docs/LoopAtlas/glossary.yaml)
+  python3 Tools/Build/froglet_atlas schemes [--write]  # colour schemes: the game's colour sets on every page
 
 Contract: Docs/LoopAtlas/VIEWS.md. Words: Docs/LoopAtlas/GLOSSARY.md. How to add a view, lens, workbench or tool:
 Docs/LoopAtlas/CONTRIBUTING.md.
@@ -131,6 +133,9 @@ def validate(v: fa.View) -> list[str]:
                 errs.append(f"{v.id}: {id} relation {name} must be a list of ids")
         if "x" in r and not all(isinstance(x, str) for x in r["x"]):
             errs.append(f"{v.id}: {id} x must be ids")
+        for name, notes in r.get("rn", {}).items():
+            if len(notes) != len(r.get("r", {}).get(name, [])):
+                errs.append(f"{v.id}: {id} rn.{name} needs one note per item of r.{name}")
         if "who" in r and not all(isinstance(x, str) and x.startswith("P:") for x in r["who"]):
             errs.append(f"{v.id}: {id} who must be P: ids")
     # reachability
@@ -186,6 +191,8 @@ def link_views(views: list[fa.View]) -> tuple[dict, int]:
                 back = fa.REVERSE.get(name)
                 for t in lst:
                     holders = owner.get(t)
+                    if id.startswith("bucket:") and holders:
+                        continue  # a group is never cross-linked: no reverse onto a real record points at it
                     if not holders:
                         if not t.startswith(CODE_PREFIXES):
                             unresolved += 1
@@ -207,7 +214,7 @@ def link_views(views: list[fa.View]) -> tuple[dict, int]:
 NEAR_K, NEAR_HUB, NEAR_MIN_SHARED = 3, 300, 2
 
 
-def near_links(views: list[fa.View], xref: dict) -> int:
+def near_links(views: list[fa.View], xref: dict, scores: dict | None = None) -> int:
     """Write `near` ("Closest across sources") onto every record: the few records in OTHER views it shares the most
     specific neighbours with (Adamic-Adar over every relation and `x` twin, hubs over NEAR_HUB links skipped), so a
     card leads to the most related thing in another medium even when no session linked the two. Returns the count."""
@@ -255,6 +262,9 @@ def near_links(views: list[fa.View], xref: dict) -> int:
             best = sorted((b for b in score if shared[b] >= NEAR_MIN_SHARED), key=lambda b: (-score[b], b))[:NEAR_K]
             if best:
                 r.setdefault("r", {})["near"] = best
+                if scores is not None:
+                    for b in best:
+                        scores[(id, b)] = round(score[b], 3)
                 added += 1
     return added
 
@@ -471,6 +481,8 @@ def write(views: list[fa.View], out: Path, xref: dict):
     except (ValueError, OSError, ImportError) as e:
         print(f"depictions not written: {e}", file=sys.stderr)
     index["shelves"] = shelves()["shelves"]  # how the view picker groups the views (model/shelves.yaml)
+    from froglet_atlas.subjects import SUBJECTS  # the page groups a crowded circle by studio subject (froglet_atlas/subjects.py)
+    index["subjects"] = [[slug, title, words] for slug, title, _, words in SUBJECTS]
     (out / "atlas.json").write_text(json.dumps(index, separators=(",", ":"), ensure_ascii=False))
     (out / "workbenches.json").write_text(json.dumps(workbenches(), separators=(",", ":"), ensure_ascii=False))
     from froglet_atlas import access  # noqa: PLC0415  who may do what (model/access.yaml, ACCESS.md)
@@ -612,9 +624,6 @@ def write_web_extras(html_dir: Path, code: Path, model) -> None:
         (html_dir / "loops.html").write_text(loop_atlas.render_page(model or loop_atlas.assemble()), encoding="utf-8")
     except Exception as e:  # noqa: BLE001
         print(f"loops.html not written: {e}")
-    labs = fa.ATLAS / "labs"  # the Labs view's pages, once they are kept in the repo (today only on the artifact)
-    if labs.exists():
-        shutil.copytree(labs, html_dir / "labs", dirs_exist_ok=True)
     if (fa.ATLAS / "history-out" / "history.json").exists():  # the History explorer (its own artifact on claude.ai)
         try:
             import history_atlas  # noqa: PLC0415
@@ -714,11 +723,29 @@ def write_html(out: Path, html_dir: Path, web: bool = False):
         print(f"flows.html and {n} chart files under views/flows/")
     except Exception as e:  # noqa: BLE001
         print(f"flows.html not written: {e}")
+    try:  # the Labs view's pages (Docs/LoopAtlas/labs/labs.yaml): every lab page kept in the repo, as labs/<id>.html
+        from froglet_atlas import labs as lab_pages  # noqa: PLC0415
+        lab_pages.publish(html_dir)
+    except Exception as e:  # noqa: BLE001
+        print(f"labs/ not written: {e}")
     if web:
         write_web_extras(html_dir, code, model if "model" in locals() else None)
-    elif code.exists() and not (html_dir / "code").exists():
-        (html_dir / "code").symlink_to(code)
-    print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, tasks.html, flows.html, views/**, and code/** if it changed;"
+    elif code.exists():  # the Code Atlas, copied and packed: the artifact holds at most 512 files (froglet_atlas/packs.py)
+        from froglet_atlas import packs
+        dc = html_dir / "code"
+        if dc.is_symlink():
+            dc.unlink()
+        elif dc.exists():
+            shutil.rmtree(dc)
+        dc.mkdir()
+        for name in ("index.json", "names.json"):
+            if (code / name).exists():
+                shutil.copyfile(code / name, dc / name)
+        for sub in ("shards", "img", "views"):
+            if (code / sub).is_dir():
+                shutil.copytree(code / sub, dc / sub)
+        packs.pack(html_dir, packs.GROUPS + packs.history_groups(html_dir))
+    print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, tasks.html, flows.html, views/**, packs.json + packs/** + code/** if the code changed;"
           f" loops.html is `loop_atlas.py build --html`)")
 
 
@@ -744,6 +771,17 @@ def self_test() -> int:
     depict.apply([dv], {"sources": {"own": "."}, "depict": [{"kind": "x", "layers": [{"show": "own", "distinct": True}]}]})
     got = (dv.records["u"].get("vs") or {}).get("own") == "icons/own.png" and not (dv.records["s0"].get("vs") or {}).get("own")
     print(("  ok   " if got else "  FAIL ") + "depictions: a distinct layer keeps a record's own picture and drops one five records share")
+    ok &= got
+    dv = fa.View("t", "T", "root")  # distinct: 1 drops a picture two records share, but not from the one it is named after
+    dv.add("Urchin", "x", "Urchin", "root", img="icons/Urchin Trail.png")
+    dv.add("Grizzly", "x", "Grizzly", "root", img="icons/Urchin Trail.png")
+    depict.apply([dv], {"sources": {"own": "."}, "depict": [{"kind": "x", "layers": [{"show": "own", "distinct": 1}]}]})
+    got = (dv.records["Urchin"].get("vs") or {}).get("own") and not (dv.records["Grizzly"].get("vs") or {}).get("own")
+    print(("  ok   " if got else "  FAIL ") + "depictions: a shared picture stays only on the record it is named after")
+    ok &= got
+    got = bool(depict._named_keys("lane:astroleague", {"n": "AstroLeague"})) and \
+        depict._named_vessel("lane:guide", {"n": "Guide"}) is None and depict._named_vessel("x:y", {"n": "Arcade"}) is None
+    print(("  ok   " if got else "  FAIL ") + "depictions: a container takes a vessel's picture only by its exact name")
     ok &= got
     v = fa.View("t", "T", "root")
     v.add("a", "x", "A", "root")
@@ -775,6 +813,34 @@ def self_test() -> int:
     rev = "L:y" in a.records["P:X"].get("r", {}).get("did", [])
     print(("  ok   " if rev else "  FAIL ") + "writes the reverse relation into the other view")
     ok &= rev
+    import tempfile
+    from froglet_atlas import readabout, workedon  # noqa: PLC0415
+    with tempfile.TemporaryDirectory() as td:
+        (Path(td) / "Docs").mkdir()
+        (Path(td) / "Docs/SHARK.md").write_text("# Shark\n\nThe shark hunts.\n\n## Sound: AudioSystem\n\nIt plays.\n")
+        dv = fa.View("docs", "Docs", "docs")
+        dv.add("f:Docs/SHARK.md", "md", "Shark", "docs", path="Docs/SHARK.md")
+        dv.add("s:Docs/SHARK.md#sound-audiosystem", "sec", "Sound: AudioSystem", "f:Docs/SHARK.md")
+        gv = fa.View("fleet", "Fleet", "fleet")
+        gv.add("V:Shark", "vessel", "Shark", "fleet")
+        gv.add("sys:audio", "system", "Audio", "fleet", r={"code": ["f:Assets/Audio/AudioSystem.cs"]})
+        readabout.apply([dv, gv], repo=Path(td))
+        sr, ar = gv.records["V:Shark"], gv.records["sys:audio"]
+        got = (sr.get("r", {}).get("read", [None])[0] == "f:Docs/SHARK.md" and sr["rn"]["read"][0] == "t:Shark"
+               and "s:Docs/SHARK.md#sound-audiosystem" in ar.get("r", {}).get("read", [])
+               and "V:Shark" in dv.records["f:Docs/SHARK.md"].get("r", {}).get("shapes", []) and not validate(gv))
+        print(("  ok   " if got else "  FAIL ") + "read about it: a doc titled with a name comes first, a doc naming its code is found, the doc says what it shapes")
+        ok &= got
+    pv, gm = fa.View("people", "People", "people"), fa.View("games", "Games", "games")
+    pv.add("P:X", "person", "X", "people")
+    pv.lens_add("effort-hours", "E", {"f:Assets/_Scenes/MinigameSharkHunt.unity": 3.0},
+                by={"f:Assets/_Scenes/MinigameSharkHunt.unity": {"P:X": 3.0}})
+    gm.add("G:SharkHunt", "game", "Shark Hunt", "games")
+    workedon.apply([pv, gm])
+    got = (pv.records["P:X"].get("r", {}).get("builtGames") == ["G:SharkHunt"]
+           and gm.records["G:SharkHunt"].get("r", {}).get("builtBy") == ["P:X"] and not validate(pv))
+    print(("  ok   " if got else "  FAIL ") + "worked on: a person's changed scene leads to the game card, and back")
+    ok &= got
     good = fa.View("g", "G", "root")
     good.add("a", "x", "A", "root", m={"n": 1}, t=["2026-01-01", "2026-01-02"])
     clean = not validate(good)
@@ -860,6 +926,26 @@ def self_test() -> int:
     print(("  ok   " if not bad else "  FAIL ") + "canon: the committed canon validates, a broken finding is refused, "
           "an uncarried departure shows as new" + ("" if not bad else ": " + "; ".join(bad[:5])))
     ok &= not bad
+    from froglet_atlas import insights  # noqa: PLC0415  findings crossed from every view (insights.py)
+    gv = fa.View("games", "G", "games")
+    gv.add("G:Toy", "game", "Toy", "games", st="listed", r={"vessels": ["V:No Such"]})
+    lv = fa.View("loops", "L", "L:era")
+    lv.add("L:toy", "loop", "Toy loop", "L:era", st="built")
+    tv = [gv, lv]
+    xr, _ = link_views(tv)
+    iv = insights.apply(tv, xr)
+    ids = [i for i, r in iv.records.items() if r["k"] == "insight"]
+    got = (any(i.startswith("insight:dangling/") for i in ids) and any(i.startswith("insight:blind/") for i in ids)
+           and any(i in (gv.records["G:Toy"].get("r") or {}).get("insights", []) for i in ids)
+           and not validate(iv) and (iv.lenses and iv.lenses[0]["values"].get("G:Toy")))
+    print(("  ok   " if got else "  FAIL ") + "insights: a seat on an unknown vessel dangles, an unmeasured built loop is "
+          "blind, the card gets its Insights relation and the lens counts it")
+    ok &= bool(got)
+    from froglet_atlas import packs  # noqa: PLC0415
+    bad = packs.self_test()
+    print(("  ok   " if not bad else "  FAIL ") + "packs: small files ship inside packs that read back byte for byte"
+          + ("" if not bad else ": " + "; ".join(bad[:5])))
+    ok &= not bad
     from froglet_atlas import access  # noqa: PLC0415
     bad = access.self_test()
     print(("  ok   " if not bad else "  FAIL ") + "roles: the roster is sound, four core initiators, each role stops at its steps"
@@ -871,20 +957,26 @@ def self_test() -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="froglet_atlas", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "list", "self-test", "terms", "visuals"])
+    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "insights", "labs", "list", "schemes", "self-test", "terms", "visuals"])
     ap.add_argument("who", nargs="?", help="access: one person, by name or id")
-    ap.add_argument("--write", action="store_true", help="terms: rewrite GLOSSARY.md from glossary.yaml")
+    ap.add_argument("--write", action="store_true", help="terms: rewrite GLOSSARY.md from glossary.yaml; schemes: regenerate page/schemes.html and sync every page")
     ap.add_argument("--strict", action="store_true", help="terms: fail on any phrase to avoid; canon: fail on a departure no finding carries")
     ap.add_argument("--only", help="comma-separated view generators to run")
     ap.add_argument("--html", help="also write the page and its data into this folder")
     ap.add_argument("--web", help="write the site for our own servers into this folder (web/PORT.md): every file "
                                   "at full size, no bundles, the page provider loaded")
     ap.add_argument("--json", action="store_true", help="visuals: print the report as JSON")
+    ap.add_argument("--fresh", action="store_true", help="insights: recompute instead of reading the last build")
+    ap.add_argument("--top", type=int, default=25, help="insights: how many findings to print (0 = all)")
+    ap.add_argument("--group", help="insights: only one kind of action (e.g. docs, promised, blind)")
     ap.add_argument("--keep-going", action="store_true", help="skip a generator that fails")
     ap.add_argument("--out", default=str(fa.OUT))
     a = ap.parse_args(argv)
     if a.cmd == "self-test":
         return self_test()
+    if a.cmd == "labs":  # where every lab page lives (Docs/LoopAtlas/labs/labs.yaml) and which still need a home
+        from froglet_atlas import labs as lab_pages  # noqa: PLC0415
+        return lab_pages.report()
     if a.cmd == "access":
         from froglet_atlas import access
         return access.run(a.who)
@@ -894,6 +986,12 @@ def main(argv=None) -> int:
     if a.cmd == "terms":
         from froglet_atlas import glossary
         return glossary.run(write=a.write, strict=a.strict)
+    if a.cmd == "insights":
+        from froglet_atlas import insights
+        return insights.run(fresh=a.fresh, top=a.top, group=a.group, as_json=a.json, out=Path(a.out))
+    if a.cmd == "schemes":
+        from froglet_atlas import schemes
+        return schemes.main(write=a.write)
     only = set(a.only.split(",")) if a.only else None
     t0 = time.time()
     views = run(only, a.keep_going)
@@ -924,6 +1022,11 @@ def main(argv=None) -> int:
                 print("  WARN " + p)
     except (ValueError, OSError) as e:
         errs.append(str(e))
+    try:
+        from froglet_atlas import schemes  # noqa: PLC0415
+        errs += schemes.check()
+    except (ValueError, OSError) as e:
+        errs.append(str(e))
     xref, unresolved = link_views(views)
     for e in errs[:60]:
         print("  ERROR " + e, file=sys.stderr)
@@ -934,8 +1037,13 @@ def main(argv=None) -> int:
           f"{sum(len(v.lenses) for v in views)} lenses, {unresolved} relation targets outside every view "
           f"({time.time() - t0:.1f}s)")
     if a.cmd == "check":
-        from froglet_atlas import glossary
-        return glossary.run()
+        from froglet_atlas import glossary, insights  # noqa: PLC0415
+        iv = insights.apply(views, xref)
+        ierr = validate(iv)
+        for e in ierr[:20]:
+            print("  ERROR " + e, file=sys.stderr)
+        print(f"insights: {sum(1 for r in iv.records.values() if r['k'] == 'insight')} findings")
+        return glossary.run() or (1 if ierr else 0)
     if a.cmd == "list":
         for v in views:
             print(f"  {v.order:>3} {v.id:<10} {v.name:<16} {len(v.records):>7}  {', '.join(l['id'] for l in v.lenses)}")
@@ -953,9 +1061,27 @@ def main(argv=None) -> int:
         return 0
     t1 = time.time()
     t2 = time.time()
-    print(f"closest across sources on {near_links(views, xref)} records ({time.time() - t2:.1f}s)")
+    near_scores: dict = {}
+    print(f"closest across sources on {near_links(views, xref, near_scores)} records ({time.time() - t2:.1f}s)")
+    t2 = time.time()
+    from froglet_atlas import insights  # noqa: PLC0415
+    iv = insights.apply(views, xref, near_scores)
+    ierr = validate(iv)
+    if ierr:
+        for e in ierr[:20]:
+            print("  ERROR " + e, file=sys.stderr)
+        return 1
+    print(f"insights: {sum(1 for r in iv.records.values() if r['k'] == 'insight')} findings crossed from every view "
+          f"({time.time() - t2:.1f}s)")
     n = lift_lenses(views, code_loop_links())
     print(f"lifted {n} lens values onto records that name code ({time.time() - t1:.1f}s)")
+    t2 = time.time()
+    from froglet_atlas import readabout, workedon  # noqa: PLC0415  shared passes over every view (VIEWS.md 4.1)
+    ra = readabout.apply(views)
+    print(f"read about it on {ra.get('records', 0)} records, this doc shapes on {ra.get('docs', 0)} docs "
+          f"({time.time() - t2:.1f}s)")
+    wo = workedon.apply(views)
+    print(f"worked on: {wo.get('people', 0)} people, {wo.get('things', 0)} things with who worked on them")
     out = Path(a.out)
     write(views, out, xref)
     print(f"wrote {out}")

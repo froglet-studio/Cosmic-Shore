@@ -78,7 +78,7 @@ def build(ctx):
               m={"vessels": len(c["hulls"]), "maxPlayers": int(field(text, "MaxPlayersAllowed") or 0)})
         r = v.records[gid].setdefault("r", {})
         if c["hulls"]:
-            r["vessels"] = [f"V:{h}" for h in c["hulls"]]
+            r["vessels"] = [f"V:{h.replace(' ', '')}" for h in c["hulls"]]  # the fleet's id has no space (V:BrittleStar)
         loop = ARENA_LOOP.get(key) or (EL_LOOP.get(prim) if parent.startswith("games/arcade") else None)
         if loop:
             r["loops"] = [loop]

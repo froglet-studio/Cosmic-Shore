@@ -37,7 +37,8 @@ def build(ctx):
                 kinds={"loop": {"label": "Loop"}, "place": {"label": "Place"}, "hub": {"label": "Sitting"},
                        "fleet": {"label": "Fleet"}, "vessel": {"label": "Vessel"}, "verb": {"label": "Verb"},
                        "combo": {"label": "Combo"}, "hole": {"label": "Hole", "color": "#e8452c"},
-                       "build": {"label": "Build order", "color": "#f7c948"}, "phase": {"label": "Phase"}},
+                       "build": {"label": "Build order", "color": "#f7c948"}, "phase": {"label": "Phase"},
+                       "role": {"label": "Role", "color": "#a978f2"}, "kit": {"label": "Kit", "form": "orbit"}},
                 status={"signed": "#5bd38a", "built": "#4fc1c6", "part": "#f7c948", "dark": "#e8452c",
                         "queued": "#f7c948", "building": "#58b4f0"},
                 rels={"code": "Code", "feeds": "Feeds", "fedBy": "Fed by", "measures": "Measured by",
@@ -55,7 +56,7 @@ def build(ctx):
             facts.append(["Passes per parent", f"{n['reps']} {n.get('repsOf', '')}".strip()])
         if n.get("drivers"):
             facts.append(["Drivers", ", ".join(n["drivers"])])
-        for lay, word in (("now", "Now"), ("plan", "Planned"), ("prop", "Proposed")):
+        for lay, word in (("now", "Current"), ("plan", "Planned"), ("prop", "Proposed")):
             if n.get(lay):
                 facts.append([word, f"{n[lay].get('s', '')}: {n[lay].get('note', '')}".strip(": ")])
         body = "\n".join(f"{i + 1}. {p['n']}" + (f" — {p['d']}" if p.get("d") else "")
@@ -73,6 +74,23 @@ def build(ctx):
                 docs.append(fa.file_id(path))
         if docs:
             v.records[rid].setdefault("r", {})["docs"] = docs
+        # the classic loop map's shape (page: form orbit with steps): the steps of one pass go round the loop's rim,
+        # each faster loop hangs off the step it happens in (`at`), the core loop sits in the middle, and the pass count
+        # rides on the circle as a badge
+        lp = {"tier": n["tier"], "term": tiers.get(n["tier"], {}).get("term", "")}
+        if n.get("phases"):
+            lp["ph"] = [p["n"] for p in n["phases"]]
+            if any(p.get("d") for p in n["phases"]):
+                lp["pd"] = [p.get("d", "") for p in n["phases"]]
+        if n.get("at") is not None:
+            lp["at"] = n["at"]
+        if n.get("core"):
+            lp["core"] = True
+        if n.get("reps"):
+            lp["reps"] = str(n["reps"]).replace("-", "–")
+        if n.get("drivers"):
+            lp["dv"] = n["drivers"]
+        v.records[rid]["loop"] = lp
         if n.get("measure"):
             ev = n["measure"].get("event")
             if ev:
@@ -81,6 +99,33 @@ def build(ctx):
         n = nodes[nid]
         if n.get("parent"):
             v.place(f"L:{nid}", f"L:{n['parent']}")
+    # a round's role and, inside it, the kit of the vessel the reader picks (the page fills `alias` with it), as the
+    # classic map drew them: Round > its role (the kit's job in this game, with its own steps) > the vessel's kit
+    roles = M.get("roles", {})
+    for nid in order:
+        n = nodes[nid]
+        kk = n.get("kit")
+        if not kk or kk not in roles:
+            continue
+        ro = roles[kk]
+        lead = ["Mass", "Space"] if n.get("element") == "Mass-Space" else [n["element"]] if n.get("element") else []
+        role_id = f"L:{nid}/role"
+        v.add(role_id, "role", ro["name"], f"L:{nid}", d=ro.get("is"), ly=layer_of(n),
+              f=[["One pass", fmt_span(ro.get("t"))], ["Passes", f"{ro.get('reps') or '?'} {ro.get('repsOf', '')}".strip()],
+                 ["Drivers", ", ".join(ro.get("drivers", []))]],
+              m={"tier": 3, "tmin": ro["t"][0], "tmax": ro["t"][1]} if ro.get("t") else {"tier": 3},
+              src="Docs/ElementalLoop/PLAYBOOK.md section 1")
+        v.records[role_id]["loop"] = {k: val for k, val in {
+            "ph": [p["n"] for p in ro.get("phases", [])], "core": True, "tier": 3, "term": "Role",
+            "reps": str(ro["reps"]).replace("-", "–") if ro.get("reps") else None, "dv": ro.get("drivers", []),
+            "lead": lead}.items() if val not in (None, [])}
+        hole_list = [] if kk == "free" else (M.get("roleHoles", []) if kk in ("ms", "cell") else M.get("roleHoles", [])[:1])
+        for i, h in enumerate(hole_list):
+            v.add(f"{role_id}#hole{i}", "hole", h["q"][:80], role_id, d=h["q"], ly="x",
+                  f=[["On layers", h.get("on", "")], ["Proposed fill", h.get("fill", "—")]], st="open")
+        v.add(f"L:{nid}/kit", "kit", "Kit", role_id, d=M.get("kit", {}).get("is"),
+              f=[["Lead", ", ".join(lead) or "—"]], m={"tier": 2})
+        v.records[f"L:{nid}/kit"]["loop"] = {"alias": "L:vessel/{V}", "core": True, "tier": 2, "term": "Kit", "lead": lead}
     # holes and build orders
     for nid in order:
         n = nodes[nid]
@@ -118,6 +163,11 @@ def build(ctx):
             v.add(aid, "verb", vb.get("ability", el), vid, x=[f"A:{vessel}/{el}"], d=vb.get("does"),
                   f=[["Element", el], ["Trigger", vb.get("trigger", "")], ["Scales", vb.get("scales", "")]],
                   tg=[el, vessel], m={"tier": 1})
+            # one use of the verb, as steps on its rim: the hand-written pass, or else the archetype's (Proposed)
+            hand, arch = vb.get("hand") or {}, M.get("archetypes", {}).get(vb.get("arch") or "", {})
+            ph = hand.get("phases") or arch.get("phases") or []
+            if ph:
+                v.records[aid]["loop"] = {"ph": list(ph), "tier": 1, "term": "Verb", "dv": M.get("elementDrivers", {}).get(el, [])}
             src = vb.get("source")
             if src and ctx.exists(src):
                 v.records[aid].setdefault("r", {})["docs"] = [fa.file_id(src)]
@@ -152,4 +202,17 @@ def build(ctx):
     v.lens_add("loop-holes", "Open holes", holes, unit="holes", src="Docs/LoopAtlas/model.json")
     v.lens_add("loop-proposals", "Proposals touching", touched, unit="proposals", src="model/proposals.yaml")
     v.lens = "loop-holes"
+    # what the Loops view's clock strip and panes need: the tier ladder and the drivers, on the root
+    root = v.records["L:era"]
+    root.setdefault("loop", {})["tiers"] = [{"i": t["id"], "term": t["term"], "t": t["span"], "is": t.get("is", ""),
+                                             "ask": t.get("ask", "")} for t in M["tiers"]]
+    # the classic Board, for the bar's Board pane: every proposal and where it stands, and the loops it touches
+    root["loop"]["board"] = [{k: val for k, val in {"id": f"I:{pr['id']}", "n": f"{pr['id']} {pr.get('title', '')}".strip(),
+                                                    "d": pr.get("what", ""), "s": pr.get("stage") or "proposed",
+                                                    "on": [f"L:{t}" for t in pr.get("touches", []) if f"L:{t}" in v.records]}.items()
+                              if val not in (None, "", [])} for pr in M.get("proposals", [])]
+    root["loop"]["vessels"] = [[V, M["fleet"][V].get("label", V)] for V in M["fleetOrder"]]
+    root["loop"]["vessel"] = M.get("defaultVessel") or M["fleetOrder"][0]
+    root["loop"]["drivers"] = [{"id": d["id"], "name": d["name"], "is": d.get("is", "")} for d in M["drivers"]] \
+        if isinstance(M["drivers"][0], dict) else []
     return v

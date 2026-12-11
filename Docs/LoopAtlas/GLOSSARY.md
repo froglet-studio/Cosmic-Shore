@@ -24,7 +24,8 @@ The page and how you move around it.
 | **card** | The panel beside the canvas (a bottom sheet on phones) that describes the selected node, lists its relations, says which other views hold it ("Also in") and carries its buttons, such as the one that opens a workbench. See: node, Also in, workbench. |  | panel |
 | **Also in** | The card's list of other views that hold the same thing; one tap switches view and keeps you on it. See: canonical id, equivalent. | froglet.template.html alsoIn(), atlas.json xref |  |
 | **relation box** | A container on a node that holds its related nodes, one box per relation (Code, Docs, Owner, Did, Games ...). The related nodes are the real nodes, so you keep zooming into them. See: relation, container. | record `r`, the view's `rels` labels | box |
-| **group** | A container the page or a generator makes only to keep a crowded container readable (by family, by element, by letter). Its id starts `bucket:` and it is never linked from another view. Name a group by what is in it, never by an alphabetical range. See: container. | View.bucket(), `bucket:` ids | bucket |
+| **group** | A container the page or a generator makes only to keep a crowded container readable (by family, by element, by the flow chain, folder, fact or relation its things share). Its id starts `bucket:` and it is never linked from another view. Name a group by what is in it, never by an alphabetical range or by size ("the other N"); when nothing groups the things, show them as an index instead. See: container. | View.bucket(), `bucket:` ids | bucket |
+| **index** | The form a crowded container takes when nothing its things share groups them well - every thing in one grid of equal cells, its name written under it, biggest first when they are sized, else by name. Never a chain of "the other N" circles. See: group, container. | layoutIndex() in froglet.template.html, form `index` |  |
 | **lens** | A measure that colours (and optionally sizes) every node of any view, rolled up through the tree, such as effort hours, commits, lines or open risks. Picked in the Lens menu. See: measure, view. | views-out/lenses/<lens>.json, a record's `m`, VIEWS.md section 7 | colour by |
 | **Find** | The search box over every loaded view's names, tags and ids. |  |  |
 | **layer menu** | The menu that dims nodes not on the chosen layer (All, Current, Planned, Proposed). See: layer. |  |  |
@@ -49,6 +50,7 @@ The contract every view generator keeps (VIEWS.md).
 | **canon** | The laws every part of the game answers to (Docs/Canon/), each abstracted from the rules and sources it generalises, with their dates; and the findings and checks that show where the game departs from them. The Canon view draws it; a card a law applies to lists it under "Canon". See: law, finding. | Docs/Canon/, `froglet_atlas canon`, views/canon.py |  |
 | **law** | One sentence of the canon that several existing rules turn out to be instances of, so it can be applied where nobody has said it yet. Not a new rule; an owner's decision is still what makes it canon. | `law:<slug>` in Docs/Canon/laws.yaml |  |
 | **finding** | A place where the game departs from a law, with dated evidence from every medium it shows in. Findings live on the Proposed layer and are pinned to the cards they are about; an owner decides what to do with each. | `finding:<slug>` in Docs/Canon/findings.yaml |  |
+| **insight** | One sentence the atlas learns by crossing views that no single source could tell (a card players pick that no test covers, a loop the journeys pass through that no event counts, a doc that names a file that is gone), with the nodes it is about and what to do. The Insights view groups them by the action they ask for; a card an insight names lists it under "Insights", and the lens "Open insights" lights up every node that carries one. Not a canon finding, an insight is computed on every build and disappears when its cause is fixed. See: detector, finding, closest across sources. | `insight:<detector>/<slug>`, Tools/Build/froglet_atlas/insights.py, `froglet_atlas insights` |  |
 
 ## How work moves
 
@@ -113,9 +115,11 @@ What a contributor writes to add a view, a lens, a workbench or a tool.
 | Term | What it is | Where it lives | Also known as |
 | --- | --- | --- | --- |
 | **skill** | A Claude routine in .claude/skills/<name>/SKILL.md, run as /<name>. Shown in the Tools view. | `skill:` ids |  |
+| **lab** | A prototype a designer looks at or flies to decide a mechanic before it is built in Unity (/labmaker). Shown in the Labs view, where a lab with a page runs beside the atlas; a vessel's or system's card lists its labs. See: skill, build tool. | `lab:` ids, Docs/LoopAtlas/labs/labs.yaml, .claude/skills/labmaker/CATALOG.md |  |
 | **build tool** | A script or package under Tools/Build that builds, checks or writes something. Shown in the Tools view. | `tool:` ids | tool |
 | **contract** | The written rules a view, lens or workbench keeps so the atlas can load it. VIEWS.md and views.schema.json are the views' contract; `froglet_atlas check` enforces it. |  |  |
 | **republish** | Sending the built pages to the atlas artifact's same URL. Never a second atlas. | /loop-atlas section 6 |  |
+| **detector** | A function in insights.py that reads every built view and returns insights of one kind (untested, blind, docs, designed, forgotten, homeless, twins, dangling, uneven, canon). A new cross-source check is a new detector. See: insight. | `det_<name>` in Tools/Build/froglet_atlas/insights.py (DETECTORS) |  |
 
 ## Learning on the atlas
 
