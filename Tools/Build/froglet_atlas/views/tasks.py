@@ -12,6 +12,7 @@ is the copy the daily steward run folds back in. Where task data lives: Docs/Loo
 Lens `open-tasks`: open tasks about each atlas thing (a vessel with many open tasks shows hot on every view).
 """
 import collections
+import re
 import json
 
 import froglet_atlas as fa
@@ -19,6 +20,20 @@ import froglet_atlas as fa
 STATUS_COLORS = {"Known": "#9aa7b8", "Open": "#58b4f0", "In Frogress": "#a978f2", "Paused": "#f7c948",
                  "Test": "#f39a4f", "Done": "#5bd38a", "Closed": "#6b7280"}
 PRIORITY_WORD = {"0 - Critical": "critical", "1 - High": "high", "2 - Low": "low"}
+
+
+def jog_headline(ts: list, by_status: dict, is_open: bool) -> str:
+    """What a jog holds at a glance: '12 open: 5 In progress, 4 Not started. 2 critical. Mostly Garrett and Yash.'"""
+    parts = ", ".join(f"{len(v)} {k}" for k, v in sorted(by_status.items(), key=lambda kv: -len(kv[1]))[:3])
+    out = f"{len(ts)} {'open' if is_open else 'finished'}: {parts}."
+    crit = sum(1 for t in ts if t.get("priority") == "0 - Critical")
+    if crit and is_open:
+        out += f" {crit} critical."
+    who = collections.Counter(p for t in ts for p in t.get("who", []))
+    if who:
+        names = [w for w, _ in who.most_common(2)]
+        out += f" {'Mostly ' if len(who) > 2 else 'With '}{' and '.join(names)}."
+    return out
 
 
 def jog_rank(meta_jogs: list) -> dict:
@@ -59,8 +74,8 @@ def build(ctx):
                      f"snapshot of {snap.get('updated', '?')}.")
     rec_root["url"] = "tasks.html"
     openb = v.bucket("tasks", "open", "Open work", d="Tasks not yet Done or Closed, by jog: the current jog first, then "
-                                                     "the jogs after it, older jogs, and work not planned into a jog.")
-    doneb = v.bucket("tasks", "finished", "Finished", d="Done and Closed tasks, by the jog they finished in.")
+                                                     "the jogs after it, older jogs, and work not planned into a jog.", form="rows")
+    doneb = v.bucket("tasks", "finished", "Finished", d="Done and Closed tasks, by the jog they finished in.", form="rows")
     callb = v.bucket("tasks", "calls", "Team calls", d="Calls whose notes were triaged into tasks (Jake's notes "
                                                        "inbox): each call's tasks and the lines still to act on.")
 
@@ -76,14 +91,16 @@ def build(ctx):
     open_about = collections.Counter()
     for (is_open, jog), ts in sorted(groups.items(), key=lambda kv: (not kv[0][0], jog_sort(kv[0][1]))):
         parent = openb if is_open else doneb
-        name = jog or "Not in a jog"
-        jid = v.bucket(parent, ("o/" if is_open else "f/") + (jog or "none").replace(" ", ""),
-                       name + (" (current)" if jog == cur and is_open else ""), k="jog",
-                       d=next((j.get("is") for j in snap.get("jogs", []) if j["id"] == jog), None),
-                       m={"tasks": len(ts)})
+        name = re.sub(r"^(Q\d)J(\d)$", r"\1 J\2", jog) if jog else "Not in a jog"
         by_status = collections.defaultdict(list)
         for t in ts:
             by_status[t.get("status") or "Known"].append(t)
+        about = next((j.get("is") for j in snap.get("jogs", []) if j["id"] == jog), None)
+        jid = v.bucket(parent, ("o/" if is_open else "f/") + (jog or "none").replace(" ", ""),
+                       name + (" (current)" if jog == cur and is_open else ""), k="jog",
+                       hl=jog_headline(ts, by_status, is_open),
+                       d=" ".join(x for x in (jog_headline(ts, by_status, is_open), about) if x),
+                       m={"tasks": len(ts)}, form="rows" if len(by_status) > 1 else None)
         for st in [s["id"] for s in snap.get("statuses", [])] + sorted(set(by_status) - set(STATUS_COLORS)):
             if st not in by_status:
                 continue

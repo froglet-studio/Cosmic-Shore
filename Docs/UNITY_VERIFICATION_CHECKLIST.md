@@ -31161,3 +31161,7 @@ in Unity: refcompile, `author_shrike_assets.py --check` and the icon kit's drift
 
 Branch `claude/atlas-toy-offers`. Not run in Unity: refcompile only. The card is a runtime copy of the party invite popup.
 - [ ] Toybox > Vessel Changer > pick the Squirrel, fly about 2 minutes, leave flight (Volume/Pause or Select): a small card in the invite popup's place reads "Race the Squirrel's Time game" / "Skim Race at Intensity 1" with the Squirrel's icon; it drains and hides after 10 s. Accept opens Skim Race's launch panel on Intensity 1; Decline hides it. Fly the Squirrel again: no second offer this run. A party invite still shows and works as before.
+## Maelstrom hub: "Waiting on: <names>" (round.party hole, 2026-12-11)
+
+Branch `claude/atlas-maelstrom-ready`. Code only (MaelstromSceneView.hubWaitingOn fills the existing caption); no scene edit.
+- [ ] Maelstrom with 2+ pilots (MPPM virtual player is fine), finish a round. On the hub, one pilot presses READY: both screens' caption under READY reads "Waiting on: <the other pilot>". It returns to "The round starts as soon as every pilot is ready. No timer." if that pilot un-readies, and the round launches at once when the last pilot readies (no timer). Solo: the caption never changes.
