@@ -17,6 +17,7 @@ role is a PR to that file.
 | **View** | Read every view, card and layer; copy prompts; take concept tests for your own profile; save views | none (reads) |
 | **Propose** | New ideas and Spark, notes and suggestions on cards, pinned comments, vessel rework proposals, asking for a step, queueing a test, signing off a test scene | Proposed |
 | **Plan** | Plan (graduate to Planned), accept or decline a suggestion, decline an ask, drop a proposal | Planned |
+| (Tasks page) | Propose: add, edit, assign and comment on tasks, and the calls inbox. Plan: plan a jog, set Critical, remove a task (`TASKS.md`) | none (project management) |
 | **Initiate** | Enact (graduate toward Current: opens a build order), start, done, drop a build order, the Build action | Current |
 
 Who has which today (`python3 Tools/Build/froglet_atlas access` prints it):
@@ -25,6 +26,7 @@ Who has which today (`python3 Tools/Build/froglet_atlas access` prints it):
 - **Propose**: the other collaborators in `Docs/TEAM.json` (Iggy, Andrew, aradia1, dbrutus, studyholic), who could
   already propose and ask before roles.
 - **Plan**: nobody yet. Add someone with `role: plan`.
+- Jake (call notes into tasks, the Tasks page; `TASKS.md`) has Propose.
 - **Not on the roster** and **guests**: `none` (no access). Set `default` or `guest` to a role to open it up.
 
 Area owners still apply on top of roles: graduation of an item in an area with an owner (`model/items.yaml`

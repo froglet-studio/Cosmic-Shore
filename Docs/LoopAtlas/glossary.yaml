@@ -397,6 +397,40 @@ terms:
   avoid:
   - [work bench, workbench]
   see: [vessel-workbench, rework, work-order]
+- id: tasks-page
+  term: Tasks page
+  group: bench
+  is: The atlas page where the team does its project management (moved from Notion on 2026-12-11) - a board by
+    status, a list, everyone's open work, jogs, and the calls inbox. Every change is live for everyone and kept in the
+    atlas database; the daily steward run folds it into the repo.
+  code: tasks.html (page/tasks.html), Docs/LoopAtlas/TASKS.md, Tools/Build/froglet_atlas/fetch_tasks.py
+  aka: [task board]
+  see: [task, jog, calls-inbox, database, build-order]
+- id: task
+  term: task
+  group: bench
+  is: One piece of work on the Tasks page - a title, a status, who it is assigned to, a priority, a jog, and what in
+    the game it is about. Not a build order (that is a Planned item being built) and not a scheduled task.
+  code: the atlas database tasks/<id>; Docs/LoopAtlas/views-in/tasks/tasks.json; id pm:<id> in the atlas
+  aka: [issue, ticket]
+  see: [tasks-page, jog]
+- id: jog
+  term: jog
+  group: bench
+  is: Froglet's sprint - a stretch of work the team plans tasks into (Q4J3, Sprint, Vlater for later). One jog is the
+    current jog.
+  code: the atlas database taskmeta/jogs; id jog:<name>
+  aka: [sprint, milestone]
+  see: [task]
+- id: calls-inbox
+  term: calls inbox
+  group: bench
+  is: The part of the Tasks page where a team call's notes are pasted, each line is marked (make task, send to
+    Garrett/Caleb, update document, addressed, ignore), and Claude drafts tasks from the marked lines for a person to
+    confirm.
+  code: tasks.html "Calls inbox"; the atlas database calls/<id> and triage/<id>
+  aka: [notes staging area]
+  see: [task, tasks-page]
 - id: flow-chart
   term: flow chart
   group: bench
@@ -576,3 +610,30 @@ terms:
     card. Off or broken also queues a test request.
   code: "`requests` row `step: signoff`; `Docs/QA/scene_signoffs.jsonl` (`Tools/Build/scene_signoffs.py`)"
   see: [test-scene, feel-check]
+# ---------------------------------------------------------------------------------------------------------- canon
+- id: canon
+  term: canon
+  group: data
+  is: The laws every part of the game answers to (Docs/Canon/), each abstracted from the rules and sources it
+    generalises, with their dates; and the findings and checks that show where the game departs from them. The Canon
+    view draws it; a card a law applies to lists it under "Canon".
+  code: Docs/Canon/, `froglet_atlas canon`, views/canon.py
+  see: [law, finding]
+- id: law
+  term: law
+  group: data
+  is: One sentence of the canon that several existing rules turn out to be instances of, so it can be applied where
+    nobody has said it yet. Not a new rule; an owner's decision is still what makes it canon.
+  code: "`law:<slug>` in Docs/Canon/laws.yaml"
+- id: finding
+  term: finding
+  group: data
+  is: A place where the game departs from a law, with dated evidence from every medium it shows in. Findings live on
+    the Proposed layer and are pinned to the cards they are about; an owner decides what to do with each.
+  code: "`finding:<slug>` in Docs/Canon/findings.yaml"
+- id: closest
+  term: closest across sources
+  group: hub
+  is: The few cards in other views a card shares the most specific links with, worked out by the build even when no
+    one linked them, so you can go from any card to the most related thing in another medium.
+  code: "`near` relation, written by `froglet_atlas build`"

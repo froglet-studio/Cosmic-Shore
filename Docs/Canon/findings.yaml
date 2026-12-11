@@ -1,0 +1,402 @@
+# Findings: where Cosmic Shore departs from its own canon (laws.yaml), found by reading every medium against every
+# other. Each finding is on the atlas's Proposed layer: an insight waiting for an owner, never a decision.
+#
+# First pass 2026-12-11 (thread "Build canonical model and cohesion checks"). A finding is kept only when the evidence
+# is in at least one place the reader can open (an atlas id); dates say how old each piece of evidence is, so a reader
+# can see when the old board is the one that is right.
+#
+# Fields:
+#   id        finding:<slug>
+#   title     the departure in one line
+#   kind      inconsistency (two places disagree) | gap (canon needs a thing nobody built or wrote) | drift (a copy
+#             fell behind its source) | stale (an older source says what is no longer true) | question (an old
+#             question canon now answers, or still cannot) | duplicate (one rule said twice)
+#   law       the law it departs from or tests (law:<slug>)
+#   severity  high (players would feel it) | medium (designers would build on the wrong thing) | low (words, records)
+#   says      what is wrong and why it matters, plain words
+#   evidence  [{id, at, says}] where it is seen, in any medium, with the date of that source
+#   targets   atlas ids that carry it (the build pins it to their cards: a red triangle, or "?" for a question)
+#   suggest   the smallest change that would restore cohesion (a suggestion; the owner decides)
+#   check     the machine check that finds it again, if one does
+findings:
+  - id: finding:tempo-leaks
+    title: Tempo leaked out of Time into eight Charge and Mass slots
+    kind: inconsistency
+    law: law:element-grammar
+    severity: high
+    says: >-
+      Time is the tempo element (faster, sooner, more often). On eight slots Charge or Mass also scales a cooldown,
+      a rate or a duration, so on those hulls two elements are the same dial and a player cannot learn what Charge or
+      Mass means by flying. The other 60 judged slots read cleanly, which is why these stand out.
+    evidence:
+      - {id: rule:P-ecology-44, at: '2026-11', says: 'Tempo is Time''s identity.'}
+      - {id: f:Docs/FleetCodex/abilities.json, at: '2026-12-10', says: 'Charge scales a rate or cooldown on Grizzly, Manta, Orca, Scarab, Serpent; Mass on Dolphin, Honeyguide, Squirrel.'}
+      - {id: figma:64SnbAwYENeVP9SiU92hJ1, at: '2025', says: 'Tutorial Mind Map: Sparrow''s Time is its boost speed (the tempo reading, already in 2025).'}
+    targets: [A:Grizzly/Charge, A:Manta/Charge, A:Orca/Charge, A:Scarab/Charge, A:Serpent/Charge, A:Dolphin/Mass,
+      A:Honeyguide/Mass, A:Squirrel/Mass]
+    suggest: >-
+      Move the tempo half of each of these scalings to the hull's Time slot and give the slot its own element's
+      reading (Charge harder harm, Mass more matter). Grammar cells say which reading each needs.
+    check: element-grammar
+
+  - id: finding:strike-in-space
+    title: Space buys harder harm on Thresher, and half of it on Orca; Urchin's Charge buys half reach
+    kind: inconsistency
+    law: law:element-grammar
+    severity: medium
+    says: >-
+      Space is reach. Thresher's Space raises the biggest explosion its banked energy can buy, which is Charge's verb,
+      and Orca's Space widens its blasts as well as its skim reach. Urchin's Charge sends its spikes further, which is
+      Space's verb. Urchin is in rework (one-thumb sphere, 2026-12-11), the right moment to settle its grammar.
+    evidence:
+      - {id: f:Docs/FleetCodex/abilities.json, at: '2026-12-10', says: 'Thresher Space: a bigger biggest explosion; Orca Space: wider blasts and skim; Urchin Charge: spikes fly further.'}
+      - {id: rule:P-ecology-45, at: '2026-11', says: 'Charge spends the leaf as danger.'}
+    targets: [A:Thresher/Space, A:Orca/Space, A:Urchin/Charge]
+    suggest: >-
+      Move explosion size to Thresher's Charge, blast width to Orca's Charge, and spike range to Urchin's Space, each
+      slot keeping the half that is its own.
+    check: element-grammar
+
+  - id: finding:scarab-swapped
+    title: Scarab's Mass reads as reach and its Space as substance
+    kind: inconsistency
+    law: law:element-grammar
+    severity: medium
+    says: >-
+      Scarab's Mass slot widens a zone and its Space slot adds matter, the exact swap of what the two elements
+      mean everywhere else. Swapping the two scalings fixes both without touching the abilities.
+    evidence:
+      - {id: f:Docs/FleetCodex/abilities.json, at: '2026-12-10', says: 'Scarab Mass scales reach; Scarab Space scales substance.'}
+      - {id: rule:P-ecology-13, at: '2026-10', says: 'Space out-spans Mass: Space is reach.'}
+    targets: [A:Scarab/Mass, A:Scarab/Space]
+    suggest: >-
+      Swap what Mass and Space scale on Scarab.
+    check: element-grammar
+
+  - id: finding:shrike-crossed
+    title: Shrike's Charge and Space each scale the other's ability
+    kind: inconsistency
+    law: law:hud-promise
+    severity: high
+    says: >-
+      The HUD shows each element's mark on its own ability. On Shrike, Charge scales Void Lance, which sits under
+      the Space mark, and Space scales Targeting Array, which sits under the Charge mark, so the HUD tells the player
+      the wrong button gets stronger.
+    evidence:
+      - {id: f:Docs/FleetCodex/abilities.json, at: '2026-12-10', says: 'Shrike Charge scales Void Lance; Shrike Space scales Targeting Array.'}
+      - {id: f:Assets/Resources/ElementalAbilityMaps/Shrike.asset, at: '2026-12', says: 'The map binds Void Lance to Space and Targeting Array to Charge.'}
+    targets: [A:Shrike/Charge, A:Shrike/Space, V:Shrike]
+    suggest: >-
+      Either swap the scalings or swap the bindings; one change, and the four-icon row tells the truth again.
+    check: element-grammar
+
+  - id: finding:empty-scalings
+    title: Five element slots scale nothing (Angler three, Grizzly two)
+    kind: gap
+    law: law:element-is-the-dial
+    severity: medium
+    says: >-
+      Every element a player collects is meant to change how their vessel plays. Angler's Charge, Mass and Space and
+      Grizzly's Mass and Space change nothing the Codex can name; Grizzly's Space scaling is on a cannon that has no
+      button.
+    evidence:
+      - {id: f:Docs/FleetCodex/abilities.json, at: '2026-12-10', says: 'No scaling text for Angler C/M/S and Grizzly M/S.'}
+      - {id: rule:P-ecology-45, at: '2026-11', says: 'The four elements spend one leaf four ways.'}
+    targets: [A:Angler/Charge, A:Angler/Mass, A:Angler/Space, A:Grizzly/Mass, A:Grizzly/Space]
+    suggest: >-
+      Give each a scaling in its element's reading, or mark the slot as deliberately empty in the Codex.
+    check: element-grammar
+
+  - id: finding:codex-drift
+    title: The Fleet Codex still shows Stoat's Ripple and has no Jewel Wasp
+    kind: drift
+    law: law:one-sea
+    severity: low
+    says: >-
+      The ability map changed Stoat's Charge to Neck Bite on 2026-12-10; the Codex (and anything reading it, the
+      atlas's fleet cards included) still says Ripple. Jewel Wasp has an ability map but no Codex entry.
+    evidence:
+      - {id: f:Assets/Resources/ElementalAbilityMaps/Stoat.asset, at: '2026-12-10', says: 'Charge = Neck Bite.'}
+      - {id: f:Docs/FleetCodex/abilities.json, at: '2026-12-10', says: 'Stoat Charge = Ripple; no JewelWasp.'}
+    targets: [A:Stoat/Charge, V:Stoat, V:JewelWasp]
+    suggest: >-
+      Regenerate the Codex from the ability maps (/fleet-codex).
+    check: element-grammar
+
+  - id: finding:faction-trades
+    title: Factions do their work alone; the 2025 design had them trade with and prey on each other
+    kind: gap
+    law: law:faction-is-its-work
+    severity: high
+    says: >-
+      All 54 founding factions of the 13 types the 2025 board designed still do work that matches the verbs their types had on the 2025 board, so the faction
+      model is cohesive. What was lost is the web between them: Pirates take Merchant cargo, Thieves rob Aristocrats,
+      Hunters sell artifacts to Priests and intel to Researchers and Gatherers, Contractors build for others,
+      Researchers sell breakthroughs to Gatherers, Merchants sell intel to Bounty hunters. Without it a faction is a
+      flavour, not a place in an economy, and arc.crew and era.world have nothing to be about.
+    evidence:
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-07-09', says: 'Each faction type card lists its trades with other types (faction-work.yaml `trades`).'}
+      - {id: f:Docs/Lore/factions.yaml, at: '2026-12-09', says: '16 types, each with its own work; no type names another as partner or prey (Thief now lifts dispatches, Merchant cargo).'}
+      - {id: f:Docs/Voyages/VOYAGES.md, at: '2026-11', says: 'Open question 7: is the Notion faction-type table current?'}
+      - {id: notion:28840e33b3f580569e1ac76bef723f68, at: '2026-04-02', says: 'Faction Design Document.'}
+    targets: [lore:factions, L:arc.crew, L:era.world, f:Docs/Voyages/VOYAGES.md]
+    suggest: >-
+      Add each type's trades from faction-work.yaml to Docs/Lore/factions.yaml as `trades_with` / `preys_on`,
+      and let faction missions (Drive "Faction Missions", 2024) be those trades.
+    check: faction-work
+
+  - id: finding:notoriety-one-type
+    title: Notoriety comes only from pirate work; in 2025 it was the standing of every Ruby faction
+    kind: inconsistency
+    law: law:three-domains
+    severity: medium
+    says: >-
+      Each domain had its own standing in 2025, earned by its own kind of work (Ruby notoriety from bounties, Gold
+      wealth from omni earned for the faction, Jade status from promotion), and each domain's leaders got a reward
+      (an unexplored region, a trade route, a station). Today notoriety exists for pirates only, and Gold and Jade
+      have no standing at all, so the three domains differ in colour but not in what they ask of a player.
+    evidence:
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-07-09', says: 'Ruby: standing = notoriety, clout from bounty; Gold: wealth, clout = omni earned for faction; Jade: status, rank by promotion.'}
+      - {id: L:arc.crew, at: '2026-12-02', says: 'Notoriety only from pirate work; standing Stranger / Known / Trusted.'}
+      - {id: lore:domains, at: '2026-12-09', says: 'Three domains as allegiances; no per-domain standing.'}
+    targets: [L:arc.crew, lore:domain/Ruby, lore:domain/Gold, lore:domain/Jade]
+    suggest: >-
+      Make standing per domain (notoriety, wealth, status) with the 2025 leader rewards; Stranger / Known /
+      Trusted can stay as the ladder each standing climbs.
+    check: faction-work
+
+  - id: finding:faction-types-changed
+    title: Punk was dropped and Explorer and Diplomat were never designed
+    kind: stale
+    law: law:faction-is-its-work
+    severity: low
+    says: >-
+      The 2025 board designed 13 of today's 16 types. Punk (harass, deface, take unowned station omni) is gone
+      without a recorded decision; Explorer and Diplomat exist in lore with no work, ranks or trades; Athlete became
+      Sport.
+    evidence:
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-07-09', says: 'Punk card with its verbs; no Explorer or Diplomat card.'}
+      - {id: lore:faction-type-explorer, at: '2026-12-09', says: 'One-line summary only.'}
+      - {id: lore:faction-type-diplomat, at: '2026-12-09', says: 'One-line summary only.'}
+    targets: [lore:faction-type-explorer, lore:faction-type-diplomat, lore:faction-type-sport, lore:factions]
+    suggest: >-
+      Record whether Punk is retired; design Explorer's and Diplomat's work in the 2025 card's shape.
+    check: faction-work
+
+  - id: finding:two-arks
+    title: The Ark means two different things
+    kind: inconsistency
+    law: law:one-ark
+    severity: high
+    says: >-
+      In Notion, the 2025 board and the tutorial the Ark is the player's home and identity (a name, a banner, bunks,
+      an omni core). Since 2026-11-16 the ledger also calls a hostile kaiju level an Ark. Lore's Ark entry is too thin
+      to say which, so each new design picks one.
+    evidence:
+      - {id: notion:21e40e33b3f5802c9241f20d2c5bd444, at: '2026-10-07', says: 'Ark Design Document: the account''s home and identity.'}
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-07-09', says: 'Ark: name, banner, bunks for pilots.'}
+      - {id: rule:P-vessel-23, at: '2026-11-16', says: 'An Ark as a hostile kaiju level.'}
+      - {id: lore:ark, at: '2026-12-09', says: 'Short entry; no home, no hostile reading.'}
+    targets: [lore:ark, rule:P-vessel-23]
+    suggest: >-
+      Decide whether the hostile one is a different word (or a wild Ark the player's Ark is kin to), then write
+      it into lore:ark.
+    check: null
+
+  - id: finding:story-missing
+    title: The story's spine (Cosmic Shore station, Cornelius Stone, the Cataclysm) is not in lore
+    kind: gap
+    law: law:continuity
+    severity: medium
+    says: >-
+      The station the game is named for, its commander Cornelius Stone, the Cataclysm and the Manta King kaiju and
+      pirate saga run through the 2025 board, the 2025 tutorial and Notion's 2026 story track, but Docs/Lore has none
+      of them, so lore-driven work (pilots, voyages, the saga arc) is built without its spine.
+    evidence:
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08-26', says: 'Story section: Cosmic Shore station, Cornelius Stone, the Cataclysm.'}
+      - {id: figma:64SnbAwYENeVP9SiU92hJ1, at: '2025', says: 'Tutorial Mind Map: the station and its commander.'}
+      - {id: notion:2b740e33b3f5804582c6ce9bc1710002, at: '2026-07-03', says: 'Main Story Track.'}
+    targets: [lore:hypersea, L:arc.saga]
+    suggest: >-
+      Add lore entries for the station, its commander and the Cataclysm from these three sources.
+    check: null
+
+  - id: finding:crystals-from-nothing
+    title: Meta crystals are minted from nothing
+    kind: inconsistency
+    law: law:continuity
+    severity: high
+    says: >-
+      Since 2026-11-29 crystals come from voyage docks, paintings and a daily Toy Box activity, none of which turn
+      anything into them. The 2024 and 2025 designs made omni by combining what was gathered (one of each elemental
+      crystal), which keeps the meta economy as conserved as the match economy.
+    evidence:
+      - {id: L:arc.fleet, at: '2026-12-02', says: 'Crystals from docks, paintings, Toy Box daily.'}
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-07-14', says: 'Prism Conversion and Elemental Conversion; omni from one of each elemental crystal.'}
+      - {id: drive:1fIQTwUCborTkvWJ5k1yDtJvIg-yCDNxs, at: '2024-02-29', says: 'Purchase Omni (combine).'}
+    targets: [L:arc.fleet, f:Docs/ELEMENTAL_ECONOMY.md]
+    suggest: >-
+      Make each crystal source a conversion of something the player gathered or did (petals banked, prisms
+      painted) and keep omni as the combination of the four.
+    check: null
+
+  - id: finding:reward-dead-end
+    title: Crystals buy only vessels; canon already has the missing sinks
+    kind: gap
+    law: law:reward-points-forward
+    severity: high
+    says: >-
+      Once a player has the vessels they want, crystals stop meaning anything. Three sources independently name the
+      same sinks (recruit or refresh pilots, refit the Ark, bunk space, artifact upgrades), and lore already says
+      artifacts are worked by spending elemental crystals, which the economy model does not have.
+    evidence:
+      - {id: L:arc.unlock, at: '2026-12-02', says: 'Crystals unlock vessels; no XP.'}
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-07-09', says: 'Sinks: bunk space, refresh/recruit pilots, artifact upgrades, faction artifact bids, episode tokens.'}
+      - {id: lore:artifact, at: '2026-12-09', says: 'Artifacts are worked by spending elemental crystals.'}
+      - {id: L:arc.fleet#hole0, at: '2026-12-02', says: 'Proposed sinks: pilot recruit, Ark refit, colour sets.'}
+    targets: [L:arc.unlock, L:arc.fleet, lore:artifact]
+    suggest: >-
+      Add artifact work as the first crystal sink in the economy model; it is already canon in lore.
+    check: null
+
+  - id: finding:leader-advantage
+    title: Fauna spawn in the controlling colour, so the leader gets richer
+    kind: inconsistency
+    law: law:dominance-self-limits
+    severity: medium
+    says: >-
+      Spawning fauna in the colour that controls a cell feeds whoever is ahead. Frenzy brakes this inside a cell;
+      nothing brakes it at world scale. The 2025 board had the brake (a cataclysm when one domain's chain grows past a
+      limit), which is also the missing answer to era.world's galactic war.
+    evidence:
+      - {id: f:Docs/ELEMENTAL_ECONOMY.md, at: '2026-10', says: 'Open question §4: fauna spawn in the controlling colour.'}
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-07-09', says: 'Cataclysm when a domain chain exceeds X.'}
+      - {id: f:Docs/Voyages/VOYAGES.md, at: '2026-11', says: 'Open question 9: galactic war, domain as side?'}
+    targets: [f:Docs/ELEMENTAL_ECONOMY.md, L:era.world, L:sys.cellphase]
+    suggest: >-
+      Write the cataclysm into era.world as the world-scale brake.
+    check: null
+
+  - id: finding:comeback-reads-score
+    title: The comeback system reads the score, not the play
+    kind: question
+    law: law:fundamentals-decide
+    severity: low
+    says: >-
+      ElementalComebackSystem helps whoever is behind on score. If the brake should come from the world (fewer
+      petals near the leader, more danger), it should read the world, not the scoreboard. Worth an owner's look.
+    evidence:
+      - {id: rule:P-other-16, at: '2026-11', says: 'Fundamentals decide the outcome.'}
+      - {id: f:Assets/_Scripts/Controller/Arcade/ElementalComebackSystem.cs, at: '2026-12', says: 'Reads the score deficit.'}
+    targets: [f:Assets/_Scripts/Controller/Arcade/ElementalComebackSystem.cs, rule:P-other-16]
+    suggest: >-
+      Decide whether score-based comeback is allowed by the fundamentals rule.
+    check: null
+
+  - id: finding:crew-four-senses
+    title: '"Crew" means four things, "domain" two'
+    kind: inconsistency
+    law: law:one-sea
+    severity: medium
+    says: >-
+      Crew is the 18-pilot roster (lore), a two-seat vessel (the duo skill), a team of up to six players in a
+      faction (2025 board) and a standing ladder (arc.crew). Domain is the three team allegiances, and also the six
+      colour families of the colour set. The glossary covers atlas words but not game words, so nothing catches it.
+    evidence:
+      - {id: lore:crew, at: '2026-12-09', says: 'The pilots who fly for you.'}
+      - {id: skill:duo-vessel, at: '2026-11', says: 'A crew vessel carries two seats.'}
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-07-09', says: 'Crew: up to six players in a faction.'}
+      - {id: f:Docs/VesselModels/COLOR_DOMAINS.md, at: '2026-11', says: 'Six colour domains: Fire, Gold, Lime, Jade, Blue, Ruby.'}
+    targets: [lore:crew, lore:domains, L:arc.crew, f:Docs/VesselModels/COLOR_DOMAINS.md]
+    suggest: >-
+      Add game words to glossary.yaml (crew, squad, domain, colour family) with one meaning each and the others
+      as `avoid`.
+    check: null
+
+  - id: finding:ledger-duplicates
+    title: Eleven rules are said twice in the principles ledger
+    kind: duplicate
+    law: law:one-sea
+    severity: low
+    says: >-
+      Each pair says the same rule in different words, so a change to one leaves the other standing. Four pairs were
+      found by reading; the word-overlap check finds seven, three of them the same.
+    pairs: [[P-ui-37, P-ui-39], [P-ui-38, P-ui-42], [P-prisms-12, P-prisms-18], [P-ecology-24, P-prisms-13],
+      [P-vessel-11, P-vessel-14], [P-other-09, P-other-11], [P-ecology-02, P-ecology-06], [P-ecology-12, P-ecology-17],
+      [P-ai-10, P-ai-11], [P-ui-10, P-ui-13], [P-prisms-17, P-world-look-03]]
+    evidence:
+      - {id: f:Docs/claude/principles.json, at: '2026-12', says: 'Eleven pairs with the same rule in two entries.'}
+    targets: [rule:P-ui-37, rule:P-ui-38, rule:P-prisms-12, rule:P-ecology-24, rule:P-vessel-11, rule:P-other-09,
+      rule:P-ecology-02, rule:P-ecology-12, rule:P-ai-10, rule:P-ui-10, rule:P-prisms-17]
+    suggest: Merge each pair into one entry with both sources.
+    check: ledger-duplicates
+
+  - id: finding:silence-ledger-stale
+    title: The ledger keeps the first, narrower silence rule beside the one that replaced it
+    kind: stale
+    law: law:one-sea
+    severity: medium
+    says: >-
+      Garrett's first words on silence (2026-10-20) silenced only Charge and Space attacks and left Mass and Time
+      untouched; his next words, which SILENCE.md and the impact rules now state, make every ability harmless while
+      silenced. P-vessel-11 still records the first version, so a session reading the ledger alone would let a
+      silenced Mass or Time ability harm.
+    evidence:
+      - {id: rule:P-vessel-11, at: '2026-10-20', says: 'Charge and Space attacks cannot harm; Mass and Time untouched.'}
+      - {id: rule:P-vessel-14, at: '2026-10-20', says: 'Every ability still works but harms nothing and lays no danger.'}
+      - {id: f:Docs/ElementalAbilitySystem/SILENCE.md, at: '2026-12-10', says: 'Section 1: while silenced, nothing any ability does can harm.'}
+    targets: [rule:P-vessel-11]
+    suggest: Retire P-vessel-11 in favour of P-vessel-14 (principles.py), keeping its quote as history.
+    check: ledger-duplicates
+
+  - id: finding:board-outdated
+    title: Four parts of the 2025 board no longer hold
+    kind: stale
+    law: law:sovereign-kit
+    severity: low
+    says: >-
+      The 2025 board gives artifacts per vessel class (lore now lets any vessel carry one), a call sign as an ability
+      name (it is now the pilot's sight), an XP track (no XP since the quests decision) and two games each tied to two
+      elements (now a Time, a Charge and a Mass-Space game). The flow view should show these as superseded, not lose
+      them.
+    evidence:
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08-22', says: 'Double elements, 2 games; Hangar artifacts per class; call sign = ability name; XP track.'}
+      - {id: rule:P-economy-06, at: '2026-11', says: 'No XP.'}
+      - {id: f:Docs/ArcadeRestructure/PLAN.md, at: '2026-11-17', says: 'Mass and Space merge into one Mass-Space game.'}
+    targets: [figma:D0I4I9BYyhU8bwVsZn8SYR, lore:artifact, lore:callsign]
+    suggest: >-
+      Mark these nodes superseded in the planning flow, each pointing at the rule that replaced it.
+    check: null
+
+  - id: finding:old-questions
+    title: Three questions from the 2025 board; canon answers two
+    kind: question
+    law: law:continuity
+    severity: low
+    says: '"Are domains like biomes?" No: domains are allegiances and the Cell is the unit of territory. "What does
+      promoting a pilot to captain do?" arc.crew: the captain joins a faction. "Can a discontinued pilot come back?"
+      Still open.'
+    evidence:
+      - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-07-09', says: 'The three questions on the board.'}
+      - {id: rule:P-ecology-27, at: '2026-10', says: 'The Cell is the unit of territory.'}
+      - {id: L:arc.crew, at: '2026-12-02', says: 'A promoted captain joins a faction.'}
+    targets: [lore:domains, L:arc.crew, lore:crew]
+    suggest: >-
+      Decide whether a discontinued pilot can return; write it into lore:crew.
+    check: null
+
+  - id: finding:team-map-stale
+    title: The relationship-capabilities board predates Shombith's lead role
+    kind: stale
+    law: law:one-sea
+    severity: low
+    says: >-
+      The May 2026 board of who solves what has no Shombith, who has since become one of the core four and heads
+      tooling, UX and activation. Anyone using it to find the right person is sent elsewhere.
+    evidence:
+      - {id: figma:KwjIL7chRHXLXCin4nu3kp, at: '2026-05-18', says: 'No Shombith node.'}
+      - {id: f:Docs/TEAM.json, at: '2026-12', says: 'Shombith heads tooling and activation.'}
+    targets: [figma:KwjIL7chRHXLXCin4nu3kp, P:Shombith]
+    suggest: >-
+      Treat Docs/TEAM.json as the source; mark the board as history in the planning flow.
+    check: null

@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-11-a-swim-lanes-page-sync-committed-your-se-81dd8c",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-11T06:01:42+00:00",
+  "area": "the Voyages map lane",
+  "summary": "A Swim Lanes page sync committed your 'seen' click on Garrett's Voyages hand-off (Docs/Handoffs/H-20261113-voyages-399835...seen.json). Nothing in your Voyages work changed; it merged past the lane collision on Garrett's go-ahead.",
+  "why": "Garrett asked to merge the hand-off branch; the only Voyages file is your own page click.",
+  "branch": "claude/cross-cell-time-clumps",
+  "pr": 2745,
+  "lane": "voyages",
+  "commit": "1ad49ef68",
+  "paths": [
+    "Docs/Handoffs/H-20261113-voyages-399835.20261113T162718.seen.json"
+  ]
+}

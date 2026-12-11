@@ -27,6 +27,7 @@ The page and how you move around it.
 | **Find** | The search box over every loaded view's names, tags and ids. |  |  |
 | **layer menu** | The menu that dims nodes not on the chosen layer (All, Current, Planned, Proposed). See: layer. |  |  |
 | **Planning view** | The view that holds the flow charts and what they mean, read against the game. Each shape is linked to the loops it plans and marked with where the game stands on it. See: flow chart, chart concept, roadmap stage. | Tools/Build/froglet_atlas/views/planning.py |  |
+| **closest across sources** | The few cards in other views a card shares the most specific links with, worked out by the build even when no one linked them, so you can go from any card to the most related thing in another medium. | `near` relation, written by `froglet_atlas build` |  |
 
 ## What a view is made of
 
@@ -43,6 +44,9 @@ The contract every view generator keeps (VIEWS.md).
 | **view generator** | The Python that builds one view from the repo or a snapshot. It returns records and lenses and writes no files. See: view, snapshot. | Tools/Build/froglet_atlas/views/<view>.py, `def build(ctx)` |  |
 | **snapshot** | Data from outside the repo (Notion, analytics) committed as JSON so the atlas builds offline and in CI. See: view generator. | Docs/LoopAtlas/views-in/<source>/ with a README.md on how and when it was fetched |  |
 | **model** | The YAML under Docs/LoopAtlas/model, the source of truth for loops, vessels, items and reworks. Pages and model.json are built from it, never edited by hand. See: Loop Atlas. | Docs/LoopAtlas/model/, model.json (generated) |  |
+| **canon** | The laws every part of the game answers to (Docs/Canon/), each abstracted from the rules and sources it generalises, with their dates; and the findings and checks that show where the game departs from them. The Canon view draws it; a card a law applies to lists it under "Canon". See: law, finding. | Docs/Canon/, `froglet_atlas canon`, views/canon.py |  |
+| **law** | One sentence of the canon that several existing rules turn out to be instances of, so it can be applied where nobody has said it yet. Not a new rule; an owner's decision is still what makes it canon. | `law:<slug>` in Docs/Canon/laws.yaml |  |
+| **finding** | A place where the game departs from a law, with dated evidence from every medium it shows in. Findings live on the Proposed layer and are pinned to the cards they are about; an owner decides what to do with each. | `finding:<slug>` in Docs/Canon/findings.yaml |  |
 
 ## How work moves
 
@@ -84,6 +88,10 @@ Pages of the atlas where you change one kind of thing, not only look at it.
 | Term | What it is | Where it lives | Also known as |
 | --- | --- | --- | --- |
 | **workbench** | A page of the atlas where you edit one kind of thing and send the edit through propose, plan and enact, with the prompts that build it. It opens from the view tabs and from the card of every node it can edit, and it writes only to the atlas database. See: Vessel workbench, rework, work order. | Docs/LoopAtlas/page/<thing>.template.html, CONTRIBUTING.md "Add a workbench" | Avoid: not "work bench" |
+| **Tasks page** | The atlas page where the team does its project management (moved from Notion on 2026-12-11) - a board by status, a list, everyone's open work, jogs, and the calls inbox. Every change is live for everyone and kept in the atlas database; the daily steward run folds it into the repo. See: task, jog, calls inbox, atlas database, build order. | tasks.html (page/tasks.html), Docs/LoopAtlas/TASKS.md, Tools/Build/froglet_atlas/fetch_tasks.py | task board |
+| **task** | One piece of work on the Tasks page - a title, a status, who it is assigned to, a priority, a jog, and what in the game it is about. Not a build order (that is a Planned item being built) and not a scheduled task. See: Tasks page, jog. | the atlas database tasks/<id>; Docs/LoopAtlas/views-in/tasks/tasks.json; id pm:<id> in the atlas | issue, ticket |
+| **jog** | Froglet's sprint - a stretch of work the team plans tasks into (Q4J3, Sprint, Vlater for later). One jog is the current jog. See: task. | the atlas database taskmeta/jogs; id jog:<name> | sprint, milestone |
+| **calls inbox** | The part of the Tasks page where a team call's notes are pasted, each line is marked (make task, send to Garrett/Caleb, update document, addressed, ignore), and Claude drafts tasks from the marked lines for a person to confirm. See: task, Tasks page. | tasks.html "Calls inbox"; the atlas database calls/<id> and triage/<id> | notes staging area |
 | **flow chart** | A board of sections, shapes and arrows that lives in the atlas (Docs/LoopAtlas/flows/<slug>.yaml) and is read, searched and edited on flows.html. The studio's FigJam boards are recreated as flow charts, and new ones are drawn there; FigJam is retired for them. An edit is proposed and planned like any other change. See: Planning view, chart concept, workbench. | flows.html (page/flows.template.html), Tools/Build/froglet_atlas/flows.py, import_figjam.py, FLOWS.md | board, FigJam board |
 | **chart concept** | One idea a flow chart carries (the XP track, omnicrystals, factions), found on its shapes by their text, joined to the loops and drivers it is about, with where the game stands on it today (built, part, changed, absent, dropped). Not an Onboarding concept. See: flow chart, roadmap stage, concept. | Docs/LoopAtlas/flows/concepts.yaml (concept:<id>) |  |
 | **roadmap stage** | A stage a flow chart's roadmap names (Open Beta, Early Access, Full Release), with how much of what it plans is in the game, from the standing of the chart concepts on its shapes. See: chart concept, flow chart. | Docs/LoopAtlas/flows/<slug>.yaml `stages` |  |

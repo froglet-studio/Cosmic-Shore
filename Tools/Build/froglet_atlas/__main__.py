@@ -204,6 +204,61 @@ def link_views(views: list[fa.View]) -> tuple[dict, int]:
     return owner, unresolved
 
 
+NEAR_K, NEAR_HUB, NEAR_MIN_SHARED = 3, 300, 2
+
+
+def near_links(views: list[fa.View], xref: dict) -> int:
+    """Write `near` ("Closest across sources") onto every record: the few records in OTHER views it shares the most
+    specific neighbours with (Adamic-Adar over every relation and `x` twin, hubs over NEAR_HUB links skipped), so a
+    card leads to the most related thing in another medium even when no session linked the two. Returns the count."""
+    import math
+    adj: dict[str, set] = {}
+    home: dict[str, str] = {}
+    for v in views:
+        if v.external:
+            continue
+        for id, r in v.records.items():
+            if id.startswith("bucket:"):
+                continue
+            home.setdefault(id, v.id)
+            for name, lst in r.get("r", {}).items():
+                if name == "near":
+                    continue
+                for t in lst:
+                    if t in xref and t != id and not t.startswith("bucket:"):
+                        adj.setdefault(id, set()).add(t)
+                        adj.setdefault(t, set()).add(id)
+            for t in r.get("x", []):
+                if t in xref and t != id:
+                    adj.setdefault(id, set()).add(t)
+                    adj.setdefault(t, set()).add(id)
+    weight = {n: 1 / math.log(len(s) + 1) for n, s in adj.items() if 2 <= len(s) <= NEAR_HUB}
+    added = 0
+    for v in views:
+        if v.external:
+            continue
+        for id, r in v.records.items():
+            mine = adj.get(id)
+            if not mine:
+                continue
+            score: dict[str, float] = {}
+            shared: dict[str, int] = {}
+            for n in mine:
+                w = weight.get(n)
+                if not w:
+                    continue
+                for b in adj[n]:
+                    if b == id or b in mine or b not in weight or b in r.get("x", ()) or home.get(b, v.id) == v.id:
+                        continue
+                    score[b] = score.get(b, 0) + w
+                    shared[b] = shared.get(b, 0) + 1
+            best = sorted((b for b in score if shared[b] >= NEAR_MIN_SHARED), key=lambda b: (-score[b], b))[:NEAR_K]
+            if best:
+                r.setdefault("r", {})["near"] = best
+                added += 1
+    return added
+
+
 def code_loop_links() -> dict:
     """L: id -> the code ids the Code Atlas links to it (its `code` relation), read once from the shards."""
     idx_p = fa.ATLAS / "code-out" / "index.json"
@@ -444,6 +499,11 @@ def write_html(out: Path, html_dir: Path):
         else:
             shutil.rmtree(dst)
     shutil.copytree(out, dst)
+    # the Tasks page (project management, moved from Notion; Docs/LoopAtlas/TASKS.md) and the snapshot it starts from
+    shutil.copy(fa.ATLAS / "page" / "tasks.html", html_dir / "tasks.html")
+    snap = fa.ATLAS / "views-in" / "tasks" / "tasks.json"
+    if snap.exists():
+        shutil.copyfile(snap, dst / "tasks-data.json")
     for old in ("previews", "meshes", "full", "portraits", "scenes"):  # bundled below; a stale folder must not be published by mistake
         shutil.rmtree(html_dir / old, ignore_errors=True)
     n = copy_record_images(out, html_dir)
@@ -479,7 +539,7 @@ def write_html(out: Path, html_dir: Path):
         print(f"flows.html not written: {e}")
     if code.exists() and not (html_dir / "code").exists():
         (html_dir / "code").symlink_to(code)
-    print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, flows.html, views/**, and code/** if it changed;"
+    print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, tasks.html, flows.html, views/**, and code/** if it changed;"
           f" loops.html is `loop_atlas.py build --html`)")
 
 
@@ -586,6 +646,28 @@ def self_test() -> int:
     print(("  ok   " if not bad else "  FAIL ") + "the committed Onboarding tree is sound and every test draws five"
           + ("" if not bad else ": " + "; ".join(bad[:5])))
     ok &= not bad
+    from froglet_atlas import canon  # noqa: PLC0415
+    bad = []
+    try:
+        c = canon.load()
+        if canon.validate(c):
+            bad.append("the committed canon does not validate: " + canon.validate(c)[0])
+        import copy  # noqa: PLC0415
+        broken = copy.deepcopy(c)
+        broken["findings"].append({"id": "finding:x", "title": "x", "kind": "gap", "law": "law:nope", "severity": "low",
+                                   "says": "x", "evidence": [{"id": "V:Squirrel"}], "targets": ["V:Squirrel"]})
+        errs = canon.validate(broken)
+        if not any("law:nope" in e for e in errs) or not any("evidence needs" in e for e in errs):
+            bad.append("validate let an unknown law or undated evidence through")
+        bare = copy.deepcopy(c)
+        bare["findings"] = [f for f in bare["findings"] if f.get("check") != "element-grammar"]
+        if not [o for o in canon.run_checks(bare)["element-grammar"] if not o["finding"]]:
+            bad.append("with its findings removed, the element-grammar check reported nothing new")
+    except (OSError, ValueError, KeyError) as e:
+        bad.append(str(e))
+    print(("  ok   " if not bad else "  FAIL ") + "canon: the committed canon validates, a broken finding is refused, "
+          "an uncarried departure shows as new" + ("" if not bad else ": " + "; ".join(bad[:5])))
+    ok &= not bad
     from froglet_atlas import access  # noqa: PLC0415
     bad = access.self_test()
     print(("  ok   " if not bad else "  FAIL ") + "roles: the roster is sound, four core initiators, each role stops at its steps"
@@ -597,10 +679,10 @@ def self_test() -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="froglet_atlas", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["access", "build", "check", "list", "self-test", "terms"])
+    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "list", "self-test", "terms"])
     ap.add_argument("who", nargs="?", help="access: one person, by name or id")
     ap.add_argument("--write", action="store_true", help="terms: rewrite GLOSSARY.md from glossary.yaml")
-    ap.add_argument("--strict", action="store_true", help="terms: fail on any phrase to avoid")
+    ap.add_argument("--strict", action="store_true", help="terms: fail on any phrase to avoid; canon: fail on a departure no finding carries")
     ap.add_argument("--only", help="comma-separated view generators to run")
     ap.add_argument("--html", help="also write the page and its data into this folder")
     ap.add_argument("--keep-going", action="store_true", help="skip a generator that fails")
@@ -611,6 +693,9 @@ def main(argv=None) -> int:
     if a.cmd == "access":
         from froglet_atlas import access
         return access.run(a.who)
+    if a.cmd == "canon":
+        from froglet_atlas import canon
+        return canon.run(strict=a.strict)
     if a.cmd == "terms":
         from froglet_atlas import glossary
         return glossary.run(write=a.write, strict=a.strict)
@@ -646,6 +731,8 @@ def main(argv=None) -> int:
             print(f"  {v.order:>3} {v.id:<10} {v.name:<16} {len(v.records):>7}  {', '.join(l['id'] for l in v.lenses)}")
         return 0
     t1 = time.time()
+    t2 = time.time()
+    print(f"closest across sources on {near_links(views, xref)} records ({time.time() - t2:.1f}s)")
     n = lift_lenses(views, code_loop_links())
     print(f"lifted {n} lens values onto records that name code ({time.time() - t1:.1f}s)")
     out = Path(a.out)

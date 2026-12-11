@@ -146,6 +146,30 @@ namespace CosmicShore.Tests
                 "draw must read _count.");
         }
 
+        /// <summary>
+        /// Docs/ECOSYSTEM.md §63.4: a growing limb draws a limb shard back in on its OWN condense clock, after the
+        /// condense is stamped (growth never waits on a shard), and only the shards limbs left are ever taken.
+        /// </summary>
+        [Test]
+        public void GrowingLimb_DrawsAShardInOnItsOwnCondenseClock()
+        {
+            string src = File.ReadAllText(SpindlePath);
+            var condense = Regex.Match(src, @"void StampCondense\(\)\s*\{(?<body>[^}]*)\}");
+            Assert.IsTrue(condense.Success, "Spindle.StampCondense() is missing.");
+            string body = condense.Groups["body"].Value;
+            int stamp = body.IndexOf("StampDeathFade(start,", System.StringComparison.Ordinal);
+            int draw = body.IndexOf("DrawShardFromField(start)", System.StringComparison.Ordinal);
+            Assert.IsTrue(stamp >= 0, "StampCondense must stamp the condense from the local start time it hands the shard.");
+            Assert.IsTrue(draw > stamp,
+                "StampCondense must draw its shard AFTER stamping the condense, on the same start: growth never waits on a shard.");
+
+            string snow = File.ReadAllText(SnowChangerPath);
+            Assert.IsTrue(snow.Contains("public bool TakeMorphedShard("),
+                "SnowChanger.TakeMorphedShard is missing - growing limbs have no shard to draw in.");
+            Assert.IsTrue(snow.Contains("_settledMorphed.Add(condensing.Index)"),
+                "Only a limb shard that finished condensing may be drawn in; the field's own shards never are.");
+        }
+
         [Test]
         public void OrderedWither_StampsOffsetsInOnePass()
         {
