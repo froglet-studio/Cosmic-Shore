@@ -1645,7 +1645,9 @@ function drawSteps(p, X, Y, R) {
       if (d - kr > R * 0.42 && S.sel !== k) continue;
       g.beginPath(); g.moveTo(sx, sy); g.lineTo(cx + (sx - cx) / d * kr, cy + (sy - cy) / d * kr); g.stroke(); }
     g.globalAlpha = dim;
-    for (const k of p.stepRing || []) { const kl = loopOf(k); if (!kl || kl.at == null || kl.at >= m) continue;
+    // a number every loop shares tells nothing: badges only when the ring spans two steps or more
+    const atSet = new Set((p.stepRing || []).map(k => (loopOf(k) || {}).at).filter(a => a != null));
+    for (const k of atSet.size > 1 ? p.stepRing : []) { const kl = loopOf(k); if (!kl || kl.at == null || kl.at >= m) continue;
       const kr = k.r * R; if (kr < 16 || kr > 170) continue;
       const a = ang(kl.at), cx = X + k.x * R, cy = Y + k.y * R, sx = X + Math.cos(a) * R, sy = Y + Math.sin(a) * R, ta = Math.atan2(sy - cy, sx - cx);
       const bx = cx + Math.cos(ta) * kr, by = cy + Math.sin(ta) * kr, br = Math.max(6, Math.min(9, kr * 0.16));
@@ -1708,6 +1710,28 @@ function drawReps(p, X, Y, R) {
 // a leaf loop's face (a verb, a combo, a loop with no loops inside): what it is and its key facts, in words, so the
 // circle says something at every size; the card above it holds its sources and links
 function wrapLines(t, w, max) { const out = []; let line = ''; for (const wd of String(t || '').split(/\s+/)) { const tr = line ? line + ' ' + wd : wd; if (g.measureText(tr).width > w && line) { out.push(line); line = wd; if (out.length >= max) break; } else line = tr; } if (line && out.length < max) out.push(line); else if (line && out.length) out[out.length - 1] = out[out.length - 1].replace(/\s*\S*$/, ' …'); return out; }
+// a round's kit, too small for its verbs as circles, reads as a list: the vessel's verbs by element, the leading ones first
+function isKit(p) { const l = p.kind === 'node' && loopOf(p); return !!(l && l.alias); }
+function drawKitFace(p, X, Y, R) {
+  const l = loopOf(p), t = rec(p.vid, l.alias.replace('{V}', kitVessel())); if (!t) return;
+  const lead = l.lead || [], verbs = [], combos = [];
+  for (const id of t.c || []) { const r = rec(p.vid, id); if (!r) continue; if (r.k === 'verb') verbs.push([id.split('/').pop(), r.n]); else if (r.k === 'combo') combos.push(r.n); }
+  verbs.sort((a, b) => (lead.includes(b[0]) ? 1 : 0) - (lead.includes(a[0]) ? 1 : 0));
+  const dim = dimmed(p) ? 0.3 : 1, fs = Math.max(9, Math.min(14, R / 8)), lh = fs * 1.3, w = R * 1.45;
+  const rows = [[placeName(p), 'h']].concat(verbs.map(([e, n]) => [e + ': ' + n, lead.includes(e) ? 'lead' : 'v', e]));
+  if (combos.length) rows.push([combos.length + ' combo' + (combos.length > 1 ? 's' : '') + ' · zoom in', 'm']);
+  const n = Math.min(rows.length, Math.floor(R * 1.5 / lh)), y0 = Y - (n - 1) * lh / 2;
+  g.save(); g.globalAlpha = dim; g.textAlign = 'center'; g.textBaseline = 'middle';
+  rows.slice(0, n).forEach(([txt, st, e], i) => {
+    g.font = (st === 'h' ? '600 ' + Math.round(fs * 1.15) + 'px Aldrich' : st === 'lead' ? '600 ' + fs + 'px "Chakra Petch"' : (st === 'm' ? '500 ' + Math.round(fs * 0.9) : '500 ' + fs) + 'px "Chakra Petch"') + ', sans-serif';
+    g.fillStyle = st === 'm' ? CSS.soft : st === 'v' ? CSS.soft : CSS.ink;
+    let s2 = txt; while (s2.length > 4 && g.measureText(s2).width > w) s2 = s2.slice(0, -2);
+    if (s2 !== txt) s2 = s2.replace(/\s*\S?$/, '') + '…';
+    const y = y0 + i * lh; g.fillText(s2, X, y);
+    if (e && EL_COLOR_MAP[e]) { const tw = g.measureText(s2).width; g.fillStyle = EL_COLOR_MAP[e]; g.beginPath(); g.arc(X - tw / 2 - fs * 0.55, y, fs * 0.28, 0, 2 * Math.PI); g.fill(); }
+  });
+  g.restore();
+}
 function drawLeafFace(p, X, Y, R) {
   const r = rec(p.vid, p.id); if (!r) return; const l = loopOf(p) || {}, F = Object.fromEntries((r.f || []).map(f => [f[0], f[1]]));
   // three sizes: a small circle names itself, a middle one adds what it is, a large one its facts and gene
@@ -2654,7 +2678,7 @@ function drawPlace(p, X, Y, R, depth) {
   // is one named circle with a count, never a blob of unreadable dots. Orbits, ladders and other forms keep their own.
   const closed = p.kind === 'bucket' || (p.kind === 'node' && r && r.c && r.c.length && p.vid !== 'loops' && /^(pack|rows)$/.test(formOf(p)));
   // a loop too small to show its loops legibly names itself (term and name) instead of a cluster of unreadable circles
-  const smallLoop = p.vid === 'loops' && p.kind === 'node' && !p.leaf && (R <= 70 && stepped(p) || R <= 90 && r && r.k === 'vessel');
+  const smallLoop = p.vid === 'loops' && p.kind === 'node' && !p.leaf && (R <= 70 && stepped(p) || R <= 90 && r && r.k === 'vessel' || R <= 190 && isKit(p));
   const ks = !smallLoop && R > (p.kind === 'card' ? 150 : p.vid === 'onboarding' && p.kind === 'node' && p.id !== 'onboarding' ? 110 : closed ? 40 : 14) ? kidsOf(p) : null;
   const dep = r && r.vs && p.kind === 'node' ? depictOf(p.vid, r.k) : null;
   const pic = dep ? paintDepict(r, dep, X, Y, R, !!(ks && ks.length), dim) : null;
@@ -2666,7 +2690,7 @@ function drawPlace(p, X, Y, R, depth) {
   // on a timeline the axis already says when, so a leading date in a name is dropped
   const name = p.par && p.par.form === 'timeline' ? placeName(p).replace(/^(\d{4}-\d{2}(-\d{2})?|[A-Z][a-z]+ \d{4})\s*[·:\-–]\s*/, '') : placeName(p);
   if (p.kind === 'card') drawCardFace(p, X, Y, R, !!(ks && ks.length));
-  else if (R > (p.cw ? 5 : 9) && !(p.form === 'steps' && p.card && p.card.r * R > 22) && !((p.leaf || smallLoop && stepped(p)) && R > 34)) {
+  else if (R > (p.cw ? 5 : 9) && !(p.form === 'steps' && p.card && p.card.r * R > 22) && !((p.leaf || smallLoop && stepped(p)) && R > 34) && !(smallLoop && isKit(p) && R > 34)) {
     const hasKids = ks && ks.length;
     const fs = Math.min(hasKids ? 18 : 22, Math.max(9, R / (hasKids ? 7 : 4.2)));
     g.font = (p.kind === 'node' ? '600 ' : '500 ') + fs + 'px ' + (p.kind === 'node' ? 'Aldrich, sans-serif' : '"Chakra Petch", sans-serif');
@@ -2721,6 +2745,7 @@ function drawPlace(p, X, Y, R, depth) {
   if (R > 30 && stepped(p)) { if (!p.kids) kidsOf(p); drawSteps(p, X, Y, R); }
   if (p.kind === 'node') drawReps(p, X, Y, R);
   if ((p.leaf || (p.vid === 'loops' && p.kind === 'node' && R <= 70 && stepped(p))) && R > 34) drawLeafFace(p, X, Y, R);
+  else if (p.vid === 'loops' && p.kind === 'node' && R <= 190 && R > 34 && isKit(p)) drawKitFace(p, X, Y, R);
 }
 function draw() {
   if (!S.anchor) return;
