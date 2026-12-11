@@ -1,0 +1,23 @@
+menu
+hud off
+spawn vessel all 4
+autopilot on
+sec 8
+tq nearest 36 30 15
+wait 90
+timescale 0
+wait 10
+colorset photic
+wait 8
+still e015-photic
+sky _CellOverlayStrength 0.04
+wait 4
+still e015-photic-ov04
+sky _CellOverlayStrength 0
+wait 4
+still e015-photic-ov0
+lens grade 0 15 10
+wait 4
+still e015-photic-ov0-grade
+look reset
+menu

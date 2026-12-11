@@ -1,0 +1,11 @@
+menu
+hud off
+colorset photic
+sky _CellOverlayStrength 0.04
+vessel Sparrow
+spawn vessel all 4
+autopilot on
+sec 8
+chase local 16 4 0
+record lib-speed 360
+menu

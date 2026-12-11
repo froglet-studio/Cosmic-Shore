@@ -1,0 +1,12 @@
+menu
+hud off
+colorset photic
+sky _CellOverlayStrength 0.04
+spawn vessel all 6
+autopilot on
+sec 10
+tq nearest 40 30 14
+slowmo 4
+cue 90 blast nearest 3 40
+record lib-blast-a 480
+menu

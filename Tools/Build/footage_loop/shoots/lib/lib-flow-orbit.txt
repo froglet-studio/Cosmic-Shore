@@ -1,0 +1,12 @@
+menu
+hud off
+colorset photic
+sky _CellOverlayStrength 0.04
+vessel Dolphin
+spawn vessel all 3
+autopilot on
+sec 10
+orbit local 45 12 10
+slowmo 2
+record lib-flow-orbit 720
+menu
