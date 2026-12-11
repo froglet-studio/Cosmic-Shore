@@ -165,7 +165,6 @@
 - id: arc.flower
   parent: era
   at: 4
-  in: x
   name: The vessel's flower
   tier: 6
   kind: loop
@@ -184,11 +183,11 @@
   drivers: [mastery, own, goal]
   reps: '3'
   repsOf: petals per vessel
-  prop:
-    s: add
-    note: Proposal P8. It gives every card an order, makes 'arcade trains for arena' visible to the player, and reuses the
-      petal shape the HUD already teaches.
   src: [proposal]
+  now:
+    s: part
+    note: 'Since 2026-12-11 (PR 2837): three petals per hull, lit by a win at I3 or above in its Time, Charge or Mass-Space
+      game, saved per account, shown once on the scoreboard and on the Hangar tile. Not flown.'
 - id: arc.squad
   parent: era
   at: 4
@@ -328,7 +327,10 @@
     note: 'A party match pays every member by the party''s best placing. Losing still pays nothing in solo play, as decided.
       Since 2026-12-11 (PR 2814): the Orca, Wrasse, Goby and Honeyguide list their seats (Grouper+Wrasse, Goby+Pistol, Honeyguide+Ratel)
       and their rider seats are networked (Docs/CREW_STATIONS.md); every empty seat a friend could take shows Invite, which
-      opens the party panel''s friends list. Counting a friend''s seat pick as party-up is not built. Not flown.'
+      opens the party panel''s friends list. Counting a friend''s seat pick as party-up is not built. Not flown. Since 2026-12-11
+      (PR 2838): after two people on one team beat a card''s AI together, both scoreboards name the pair''s rung and the
+      next (''You two beat Easy. Next: Medium.''), stored per pair and card on the device. The rematch at the next level
+      is not built.'
   holes:
   - 'on': np
     q: Nothing a party does together lasts past the sitting, so a friend is a reason to play tonight and not a reason to
@@ -349,12 +351,6 @@
       fourth.'
     fill: 'P15: every crew vessel seats at least one arena card and a voyage squad, so two people share one seat and four
       friends fit three seats.'
-  - 'on': np
-    q: Since 2026-12-04 analytics counts a coop pair ladder (two people beating a game's AI together, Easy to Legendary,
-      each level only after the one below; 6a9c01c63), but nothing in the game shows the pair where they stand, so the climb
-      the studio measures is one the two players cannot see.
-    fill: 'The breath after a won coop match names the pair''s rung on that card: you two beat Medium, Hard is next, and
-      the rematch offers it. The same two people climbing together is a reason for both to come back.'
   - 'on': n
     q: Party up has no measure. In the 2-5 Dec tests a joiner saw the rest of the party only 17 to 20 s after being seated
       (B57), and a guest bounced when the host left was told the re-hosted party was full (B58); both fixes merged on 2026-12-07
