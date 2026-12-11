@@ -330,7 +330,7 @@ ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2p
 #looppane .days i.h{background:var(--bad);opacity:1}#looppane .days b{position:absolute;top:-2px;font:700 12px sans-serif;color:var(--bad);transform:translateX(-50%)}
 #looppane .lane .end{font-size:12px}#looppane .lane .end.gone{color:var(--bad)}#looppane .lane .end.stay{color:var(--good)}
 @media (max-width:760px){#loopbar{overflow-x:auto;gap:6px;padding:4px 6px;scrollbar-width:none}#loopbar>*{flex:none}#loopbar .clock{display:none}#loopbar button{padding:3px 7px}#stage.loops #crumbs{bottom:44px}#stage.loops #hint{display:none}#looppane{bottom:38px;padding:10px}#looppane .lrow{grid-template-columns:minmax(90px,130px) 1fr 40px;gap:6px}#looppane .hrow{grid-template-columns:1fr}#looppane .jrow{grid-template-columns:1fr}#looppane .lane{grid-template-columns:80px 1fr}#looppane .lane .end{grid-column:2}#jwalk{bottom:44px;left:4px;right:4px;max-width:none;padding:6px 8px;font-size:12px}#jwalk .jn{display:none}#jwalk .jc button[data-jo]{display:none}}#loopbar .kb[aria-pressed=true]{background:var(--surf2)}
-#stage.loops #crumbs{bottom:68px}#stage.loops #hint{bottom:100px}#stage.loops #toast{bottom:100px}
+#stage.loops #crumbs{bottom:68px}#stage.loops #hint{bottom:64px;max-width:240px;line-height:1.35}#stage.loops #toast{bottom:100px}
 #looppane{position:absolute;left:0;right:0;top:0;bottom:58px;z-index:2;overflow:auto;background:var(--bg);padding:14px 18px 24px}
 #looppane .lede{color:var(--soft);max-width:72ch;margin:0 0 10px}
 #looppane .th{margin:16px 0 4px;padding-left:8px;border-left:3px solid var(--sel);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
@@ -345,7 +345,7 @@ ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2p
 #looppane .lbar i{position:absolute;top:3px;height:6px;background:var(--sel)}
 #looppane .lrow.ghost .lbar i{background:none;border:1px dashed var(--sel)}
 #looppane .ln{background:none;border:0;padding:2px 0;text-align:left;color:var(--ink);font:600 13px Aldrich,sans-serif;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#looppane .ln:hover{color:var(--sel)}#looppane .lrow.ghost .ln{color:var(--soft)}
+#looppane .hn{display:block;font-size:11px;color:var(--soft);font-weight:400}#looppane .hrow:has(+ .hrow.cont){border-bottom:0;padding-bottom:2px}#looppane .hrow.cont{padding-top:2px}#looppane .ln:hover{color:var(--sel)}#looppane .lrow.ghost .ln{color:var(--soft)}
 #looppane .chips{display:flex;flex-wrap:wrap;gap:4px 14px}
 #looppane .dgrid{display:grid;gap:2px;max-width:780px}
 #looppane .gh{font:600 10px "Chakra Petch",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);text-align:center;padding-bottom:3px}
@@ -908,11 +908,14 @@ function circleOf(target) {
   for (let i = down.length - 1; i >= 0; i--) [X, Y, R] = childCircle(X, Y, R, down[i]);
   return [X, Y, R];
 }
-function fitR() { return Math.min(S.W, S.H) * 0.44; }
+// the loop bar covers the bottom of the stage in the Loops view: a fitted circle sits above it, so the bottom step reads
+function botInset() { return S.view === 'loops' ? (S.W < 760 ? 40 : 58) : 0; }
+function fitR() { return Math.min(S.W, S.H - botInset()) * 0.44; }
+function fitY() { return (S.H - botInset()) / 2; }
 function flyTo(p, select = true) {
   const c = circleOf(p); if (!c) return;
   if (select) setSel(p);
-  const [tx, ty, tr] = c, k = fitR() / tr, cx = S.W / 2, cy = S.H / 2;
+  const [tx, ty, tr] = c, k = fitR() / tr, cx = S.W / 2, cy = fitY();
   const a0 = {anchor: S.anchor, ax: S.ax, ay: S.ay, ar: S.ar};
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dur = reduce ? 1 : Math.min(1600, 420 + 140 * Math.abs(Math.log(k)));
@@ -1637,7 +1640,20 @@ function drawSteps(p, X, Y, R) {
     g.globalAlpha = 0.28 * dim; g.strokeStyle = CSS.soft; g.lineWidth = 1;
     for (const k of p.stepRing || []) { const kl = loopOf(k); if (!kl || kl.at == null || kl.at >= m) continue;
       const a = ang(kl.at), sx = X + Math.cos(a) * R, sy = Y + Math.sin(a) * R, cx = X + k.x * R, cy = Y + k.y * R, kr = k.r * R, d = Math.hypot(sx - cx, sy - cy) || 1;
-      if (d <= kr) continue; g.beginPath(); g.moveTo(sx, sy); g.lineTo(cx + (sx - cx) / d * kr, cy + (sy - cy) / d * kr); g.stroke(); }
+      if (d <= kr) continue;
+      // a long tether crosses the map unlabelled: draw it only for the picked loop; every loop wears its step number instead
+      if (d - kr > R * 0.42 && S.sel !== k) continue;
+      g.beginPath(); g.moveTo(sx, sy); g.lineTo(cx + (sx - cx) / d * kr, cy + (sy - cy) / d * kr); g.stroke(); }
+    g.globalAlpha = dim;
+    // a number every loop shares tells nothing: badges only when the ring spans two steps or more
+    const atSet = new Set((p.stepRing || []).map(k => (loopOf(k) || {}).at).filter(a => a != null));
+    for (const k of atSet.size > 1 ? p.stepRing : []) { const kl = loopOf(k); if (!kl || kl.at == null || kl.at >= m) continue;
+      const kr = k.r * R; if (kr < 16 || kr > 170) continue;
+      const a = ang(kl.at), cx = X + k.x * R, cy = Y + k.y * R, sx = X + Math.cos(a) * R, sy = Y + Math.sin(a) * R, ta = Math.atan2(sy - cy, sx - cx);
+      const bx = cx + Math.cos(ta) * kr, by = cy + Math.sin(ta) * kr, br = Math.max(6, Math.min(9, kr * 0.16));
+      g.fillStyle = CSS.bg; g.strokeStyle = (l.pe && l.pe[kl.at] && EL_COLOR_MAP[l.pe[kl.at]]) || col; g.lineWidth = 1.5;
+      g.beginPath(); g.arc(bx, by, br, 0, 2 * Math.PI); g.fill(); g.stroke();
+      g.fillStyle = CSS.ink; g.font = `600 ${Math.round(br * 1.25)}px "Chakra Petch"`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(kl.at + 1), bx, by + 0.5); }
   }
   // arrows along the rim, one between each step and the next
   g.globalAlpha = 0.85 * dim; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = lw;
@@ -1657,10 +1673,13 @@ function drawSteps(p, X, Y, R) {
     const a = ang(i), x = X + Math.cos(a) * R, y = Y + Math.sin(a) * R;
     g.globalAlpha = dim; g.fillStyle = (l.pe && l.pe[i] && EL_COLOR_MAP[l.pe[i]]) || col; g.beginPath(); g.moveTo(x, y - ds); g.lineTo(x + ds, y); g.lineTo(x, y + ds); g.lineTo(x - ds, y); g.closePath(); g.fill();
     if (!labels) continue;
-    const c = Math.cos(a), s = Math.sin(a), off = ds + 7, lx = x + c * off, ly = y + s * off;
+    const c = Math.cos(a), s = Math.sin(a), off = ds + 7, ly = y + s * off; let lx = x + c * off;
     g.textAlign = Math.abs(c) < 0.25 ? 'center' : c > 0 ? 'left' : 'right';
     const txt = (i + 1) + '  ' + (l.pe && l.pe[i] ? l.pe[i] + ': ' : '') + (ph[i].length > 34 ? ph[i].slice(0, 33) + '…' : ph[i]);
-    const w = g.measureText(txt).width, bx = g.textAlign === 'center' ? lx - w / 2 : g.textAlign === 'left' ? lx : lx - w, by = ly + (Math.abs(c) < 0.25 ? (s < 0 ? -fs * 0.4 : fs * 0.4) : 0);
+    const w = g.measureText(txt).width, by = ly + (Math.abs(c) < 0.25 ? (s < 0 ? -fs * 0.4 : fs * 0.4) : 0);
+    let bx = g.textAlign === 'center' ? lx - w / 2 : g.textAlign === 'left' ? lx : lx - w;
+    // a label past the stage's edge (a narrow screen) slides back in over the rim, on its backing box
+    const dx = bx < 4 ? 4 - bx : bx + w > S.W - 4 ? S.W - 4 - w - bx : 0; bx += dx; lx += dx;
     g.globalAlpha = 0.82 * dim; g.fillStyle = CSS.bg; g.fillRect(bx - 3, by - fs * 0.62, w + 6, fs * 1.24);
     g.globalAlpha = dim; g.fillStyle = CSS.ink; g.fillText(txt, lx, by);
     S.stepHits.push([p, i, bx - 3, by - fs * 0.62, w + 6, fs * 1.24]);
@@ -1691,6 +1710,28 @@ function drawReps(p, X, Y, R) {
 // a leaf loop's face (a verb, a combo, a loop with no loops inside): what it is and its key facts, in words, so the
 // circle says something at every size; the card above it holds its sources and links
 function wrapLines(t, w, max) { const out = []; let line = ''; for (const wd of String(t || '').split(/\s+/)) { const tr = line ? line + ' ' + wd : wd; if (g.measureText(tr).width > w && line) { out.push(line); line = wd; if (out.length >= max) break; } else line = tr; } if (line && out.length < max) out.push(line); else if (line && out.length) out[out.length - 1] = out[out.length - 1].replace(/\s*\S*$/, ' …'); return out; }
+// a round's kit, too small for its verbs as circles, reads as a list: the vessel's verbs by element, the leading ones first
+function isKit(p) { const l = p.kind === 'node' && loopOf(p); return !!(l && l.alias); }
+function drawKitFace(p, X, Y, R) {
+  const l = loopOf(p), t = rec(p.vid, l.alias.replace('{V}', kitVessel())); if (!t) return;
+  const lead = l.lead || [], verbs = [], combos = [];
+  for (const id of t.c || []) { const r = rec(p.vid, id); if (!r) continue; if (r.k === 'verb') verbs.push([id.split('/').pop(), r.n]); else if (r.k === 'combo') combos.push(r.n); }
+  verbs.sort((a, b) => (lead.includes(b[0]) ? 1 : 0) - (lead.includes(a[0]) ? 1 : 0));
+  const dim = dimmed(p) ? 0.3 : 1, fs = Math.max(9, Math.min(14, R / 8)), lh = fs * 1.3, w = R * 1.45;
+  const rows = [[placeName(p), 'h']].concat(verbs.map(([e, n]) => [e + ': ' + n, lead.includes(e) ? 'lead' : 'v', e]));
+  if (combos.length) rows.push([combos.length + ' combo' + (combos.length > 1 ? 's' : '') + ' · zoom in', 'm']);
+  const n = Math.min(rows.length, Math.floor(R * 1.5 / lh)), y0 = Y - (n - 1) * lh / 2;
+  g.save(); g.globalAlpha = dim; g.textAlign = 'center'; g.textBaseline = 'middle';
+  rows.slice(0, n).forEach(([txt, st, e], i) => {
+    g.font = (st === 'h' ? '600 ' + Math.round(fs * 1.15) + 'px Aldrich' : st === 'lead' ? '600 ' + fs + 'px "Chakra Petch"' : (st === 'm' ? '500 ' + Math.round(fs * 0.9) : '500 ' + fs) + 'px "Chakra Petch"') + ', sans-serif';
+    g.fillStyle = st === 'm' ? CSS.soft : st === 'v' ? CSS.soft : CSS.ink;
+    let s2 = txt; while (s2.length > 4 && g.measureText(s2).width > w) s2 = s2.slice(0, -2);
+    if (s2 !== txt) s2 = s2.replace(/\s*\S?$/, '') + '…';
+    const y = y0 + i * lh; g.fillText(s2, X, y);
+    if (e && EL_COLOR_MAP[e]) { const tw = g.measureText(s2).width; g.fillStyle = EL_COLOR_MAP[e]; g.beginPath(); g.arc(X - tw / 2 - fs * 0.55, y, fs * 0.28, 0, 2 * Math.PI); g.fill(); }
+  });
+  g.restore();
+}
 function drawLeafFace(p, X, Y, R) {
   const r = rec(p.vid, p.id); if (!r) return; const l = loopOf(p) || {}, F = Object.fromEntries((r.f || []).map(f => [f[0], f[1]]));
   // three sizes: a small circle names itself, a middle one adds what it is, a large one its facts and gene
@@ -1979,21 +2020,25 @@ function paneRender() {
     for (const t of tiers) {
       const tr = rows.filter(x => x[3].loop.tier === t.i); if (!tr.length) continue;
       h += `<div class="th" data-th="${t.i}"><b>${esc(t.term)}</b> <em>${esc(t.ask || '')}</em></div>`;
-      for (const [id, r, lid, lr2] of tr) { const fill = ((r.f || []).find(f => f[0] === 'Proposed fill') || [])[1];
-        h += `<div class="hrow"><button class="ln" data-go="${esc(lid)}">${esc(lr2.n)}</button><div><p>${esc(r.d || r.n)}</p>${fill && fill !== '—' ? `<p class="fill"><b>Proposed:</b> ${esc(fill)}</p>` : ''}</div></div>`; }
+      // one loop's holes sit together under its name, written once with a count
+      const order = [...new Set(tr.map(x => x[2]))], cnt = {}; tr.forEach(x => { cnt[x[2]] = (cnt[x[2]] || 0) + 1; });
+      tr.sort((a, b) => order.indexOf(a[2]) - order.indexOf(b[2]));
+      let last = null;
+      for (const [id, r, lid, lr2] of tr) { const fill = ((r.f || []).find(f => f[0] === 'Proposed fill') || [])[1], first = lid !== last; last = lid;
+        h += `<div class="hrow${first ? '' : ' cont'}">${first ? `<div><button class="ln" data-go="${esc(lid)}">${esc(lr2.n)}</button>${cnt[lid] > 1 ? `<span class="hn">${cnt[lid]} holes</span>` : ''}</div>` : '<div></div>'}<div><p>${esc(r.d || r.n)}</p>${fill && fill !== '—' ? `<p class="fill"><b>Proposed:</b> ${esc(fill)}</p>` : ''}</div></div>`; }
     }
   }
   else if (LB.pane === 'board') {
     const V = A.views.loops, recs = Object.entries(V.recs), loops = all, ideas = !!A.views.ideas;
     const stageOf = r => r.ly === 'x' ? 'proposed' : r.ly === 'plan' ? 'planned' : null;
     const sec = (t, lede, rows) => rows.length ? `<div class="th"><b>${esc(t)}</b> <span>${rows.length}</span> <em>${esc(lede)}</em></div>${rows.join('')}` : '';
-    const row = (title, d, on, go) => `<div class="hrow"><div>${go}</div><div><p><b>${esc(title)}</b>${d ? ' ' + esc(d) : ''}</p>${on && on.length ? `<div class="chips">${on.map(id => V.recs[id] ? name(id, V.recs[id]) : '').join('')}</div>` : ''}</div></div>`;
+    const row = (title, d, on, go) => `<div class="hrow"><div>${go}</div><div><p>${title ? `<b>${esc(title)}</b>` : ''}${d ? (title ? ' ' : '') + esc(d) : ''}</p>${on && on.length ? `<div class="chips">${on.map(id => V.recs[id] ? name(id, V.recs[id]) : '').join('')}</div>` : ''}</div></div>`;
     const ideaBtn = id => ideas ? `<button class="ln" data-idea="${esc(id)}" title="Open in the Ideas view">${esc(id.replace(/^I:/, ''))} in Ideas ↗</button>` : '';
     const builds = recs.filter(([, r]) => r.k === 'build').map(([id, r]) => row(r.n.replace(/^Build: /, ''), ((r.f || []).find(f => f[0] === 'Branch') || [])[1] ? 'on ' + r.f.find(f => f[0] === 'Branch')[1] : '', [], V.recs[r.p] ? name(r.p, V.recs[r.p]) : ''));
     const bd = lr.board || [], by = s => bd.filter(x => x.s === s).map(x => row(x.n, x.d, x.on, ideaBtn(x.id)));
-    const changes = loops.filter(([, r]) => !r.ly && (r.f || []).some(f => f[0] === 'Proposed')).map(([id, r]) => row(r.n, (r.f.find(f => f[0] === 'Proposed') || [])[1], [], name(id, r)));
-    const newLoops = loops.filter(([, r]) => stageOf(r) === 'proposed').map(([id, r]) => row(r.n, r.d, [], name(id, r)));
-    const planned = loops.filter(([, r]) => stageOf(r) === 'planned').map(([id, r]) => row(r.n, r.d, [], name(id, r)));
+    const changes = loops.filter(([, r]) => !r.ly && (r.f || []).some(f => f[0] === 'Proposed')).map(([id, r]) => row('', (r.f.find(f => f[0] === 'Proposed') || [])[1], [], name(id, r)));
+    const newLoops = loops.filter(([, r]) => stageOf(r) === 'proposed').map(([id, r]) => row('', r.d, [], name(id, r)));
+    const planned = loops.filter(([, r]) => stageOf(r) === 'planned').map(([id, r]) => row('', r.d, [], name(id, r)));
     h = `<p class="lede">Where every idea about the loops stands. Ideas start as proposals, get planned, then built; building one opens a build order that a session takes into the game. Deciding happens on each card (Propose, Plan, Initiate) and in the Ideas view.</p>` +
       sec('Building', 'build orders and proposals being built', builds.concat(by('building'))) +
       sec('Planned', 'loops planned, not built', planned) +
@@ -2605,7 +2650,11 @@ function drawPlace(p, X, Y, R, depth) {
   const fill = fillOf(p);
   const r = p.kind === 'node' ? rec(p.vid, p.id) : null;
   g.globalAlpha = dim ? 0.25 : 1;
-  const sh = r ? shapeOf(p.vid, r.k, p.id) : 'circle', ly = lyOf(r);
+  const sh0 = r ? shapeOf(p.vid, r.k, p.id) : 'circle', ly = lyOf(r);
+  // an open container is always a circle, so what it holds stays inside its outline; its own shape (a page, a tool, a
+  // person) rides as a small badge on the upper-left rim
+  const badge = p.kind === 'node' && r && r.c && r.c.length && R > 40 && !/^(circle|risk|question)$/.test(sh0) && p.vid !== 'loops' ? sh0 : null;
+  const sh = badge ? 'circle' : sh0;
   if (p.kind === 'box') { g.beginPath(); g.arc(X, Y, R, 0, 6.2832); g.setLineDash([Math.max(2, R / 30), Math.max(3, R / 20)]); g.strokeStyle = CSS.soft; g.lineWidth = 1; g.stroke(); g.setLineDash([]); }
   else if (p.kind === 'card') { g.beginPath(); g.arc(X, Y, R, 0, 6.2832); g.fillStyle = CSS.surf; g.globalAlpha = dimmed(p.par) ? 0.3 : 0.92; g.fill(); g.globalAlpha = 0.9; g.strokeStyle = CSS.line; g.lineWidth = 1; g.stroke(); }
   else {
@@ -2620,6 +2669,7 @@ function drawPlace(p, X, Y, R, depth) {
     const st = r && statusColor(p.vid, r.st);
     if (st && R > 5 && p.kind === 'node') { g.globalAlpha = dim ? 0.3 : 0.85; g.lineWidth = Math.max(1, Math.min(2.5, R / 40)); shapePath(sh, X, Y, Rs + Math.max(2, Math.min(6, R * 0.05))); g.strokeStyle = st; g.stroke(); }
     if (p.kind === 'node') { g.globalAlpha = dim ? 0.3 : 0.9; g.strokeStyle = tone || CSS.line; shapeMark(sh, X, Y, Rs); }
+    if (badge) { const bx = X - R * 0.7071, by = Y - R * 0.7071, br = Math.max(5, Math.min(13, R * 0.08)); shapePath(badge, bx, by, br); g.globalAlpha = dim ? 0.3 : 1; g.fillStyle = CSS.bg; g.fill(); g.fillStyle = tone || CSS.surf; g.globalAlpha = dim ? 0.2 : 0.5; g.fill(); g.globalAlpha = dim ? 0.3 : 0.95; g.lineWidth = 1; g.strokeStyle = tone || CSS.line; g.stroke(); shapeMark(badge, bx, by, br); }
     const rk = r && r.r && r.r.risks; if (rk && rk.length && R > 6) rimRisks(X, Y, Rs, rk.length);
     const qk = r && r.r && r.r.questions; if (qk && qk.length && R > 6) rimQuestions(X, Y, Rs, qk.length);
   }
@@ -2629,7 +2679,7 @@ function drawPlace(p, X, Y, R, depth) {
   // is one named circle with a count, never a blob of unreadable dots. Orbits, ladders and other forms keep their own.
   const closed = p.kind === 'bucket' || (p.kind === 'node' && r && r.c && r.c.length && p.vid !== 'loops' && /^(pack|rows)$/.test(formOf(p)));
   // a loop too small to show its loops legibly names itself (term and name) instead of a cluster of unreadable circles
-  const smallLoop = p.vid === 'loops' && p.kind === 'node' && !p.leaf && (R <= 70 && stepped(p) || R <= 90 && r && r.k === 'vessel');
+  const smallLoop = p.vid === 'loops' && p.kind === 'node' && !p.leaf && (R <= 70 && stepped(p) || R <= 90 && r && r.k === 'vessel' || R <= 190 && isKit(p));
   const ks = !smallLoop && R > (p.kind === 'card' ? 150 : p.vid === 'onboarding' && p.kind === 'node' && p.id !== 'onboarding' ? 110 : closed ? 40 : 14) ? kidsOf(p) : null;
   const dep = r && r.vs && p.kind === 'node' ? depictOf(p.vid, r.k) : null;
   const pic = dep ? paintDepict(r, dep, X, Y, R, !!(ks && ks.length), dim) : null;
@@ -2641,7 +2691,7 @@ function drawPlace(p, X, Y, R, depth) {
   // on a timeline the axis already says when, so a leading date in a name is dropped
   const name = p.par && p.par.form === 'timeline' ? placeName(p).replace(/^(\d{4}-\d{2}(-\d{2})?|[A-Z][a-z]+ \d{4})\s*[·:\-–]\s*/, '') : placeName(p);
   if (p.kind === 'card') drawCardFace(p, X, Y, R, !!(ks && ks.length));
-  else if (R > (p.cw ? 5 : 9) && !(p.form === 'steps' && p.card && p.card.r * R > 22) && !((p.leaf || smallLoop && stepped(p)) && R > 34)) {
+  else if (R > (p.cw ? 5 : 9) && !(p.form === 'steps' && p.card && p.card.r * R > 22) && !((p.leaf || smallLoop && stepped(p)) && R > 34) && !(smallLoop && isKit(p) && R > 34)) {
     const hasKids = ks && ks.length;
     const fs = Math.min(hasKids ? 18 : 22, Math.max(9, R / (hasKids ? 7 : 4.2)));
     g.font = (p.kind === 'node' ? '600 ' : '500 ') + fs + 'px ' + (p.kind === 'node' ? 'Aldrich, sans-serif' : '"Chakra Petch", sans-serif');
@@ -2696,6 +2746,7 @@ function drawPlace(p, X, Y, R, depth) {
   if (R > 30 && stepped(p)) { if (!p.kids) kidsOf(p); drawSteps(p, X, Y, R); }
   if (p.kind === 'node') drawReps(p, X, Y, R);
   if ((p.leaf || (p.vid === 'loops' && p.kind === 'node' && R <= 70 && stepped(p))) && R > 34) drawLeafFace(p, X, Y, R);
+  else if (p.vid === 'loops' && p.kind === 'node' && R <= 190 && R > 34 && isKit(p)) drawKitFace(p, X, Y, R);
 }
 function draw() {
   if (!S.anchor) return;
@@ -2926,7 +2977,7 @@ async function showView(vid, focusIds) {
   await loadView(vid);
   if (A.views[vid].code && !A.code) { $('#panel').innerHTML = '<p class="muted">The Code view needs the Code Atlas files beside the page.</p>'; }
   const root = rootPlace(vid);
-  S.anchor = root; S.ax = S.W / 2; S.ay = S.H / 2; S.ar = fitR(); S.sel = root;
+  S.anchor = root; S.ax = S.W / 2; S.ay = fitY(); S.ar = fitR(); S.sel = root;
   $('#status').textContent = viewName(vid) + ' · ' + (A.views[vid].meta.count || '') + ' things';
   try { if (location.hash.slice(1) !== vid) history.replaceState(null, '', '#' + vid); } catch (e) {}
   try { localStorage.setItem('fa.view', vid); } catch (e) {}
