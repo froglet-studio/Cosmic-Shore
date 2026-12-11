@@ -61,7 +61,7 @@ The six layers are in `ARCHITECTURE.md` §1. Pick the lowest one that answers th
 | Need | Layer | Example |
 |---|---|---|
 | The mode only needs to say WHERE to fly | 2: `AIPilot.SetExternalTargetProvider` / `SetDriftLookTargetProvider` | 22 modes; every `GateRaceController` race (commit / lead / through distances per mode) |
-| The hull's speed or main mechanic is an ABILITY the autopilot never presses | 4: an autopilot drive inside the executor, through the REPLICATED press / release | Manta Soar (`MantaAnalogTurnBoostExecutor`), Grizzly bomb-jump (`GrizzlyTriggerBombExecutor`), Stoat sling (`StoatSlingExecutor.AutopilotSling`) |
+| The hull's speed or main mechanic is an ABILITY the autopilot never presses | 4: an autopilot drive inside the executor, through the REPLICATED press / release | Manta Soar (`MantaAnalogTurnBoostExecutor`), Grizzly bomb-jump (`GrizzlyTriggerBombExecutor`), Stoat sling (`StoatSlingExecutor.AutopilotSwing`) |
 | A pure decision about the hull's kit in a mode | 3: a pure class in `Controller/AI/<Hull>/` plus an adapter in the mode controller | `UrchinAutopilotDriver` + `UrchinRailAssessment` (the model: pure, tested) |
 | The whole race needs its own planner | 5: a replacement pilot that stands `AIPilot` down for one mode × hull | `SkimRacePilot` (installed by `SkimRaceAIDeployment`) |
 
@@ -206,7 +206,7 @@ asks `CameraManager.ActiveRigFollowing(hull)`, never `!AutoPilotEnabled`.
 
 ### 4.2 Making a new AI visible in the Third Eye
 
-`ThirdEyePilots.Read` (`Assets/_Scripts/Editor/AI/ThirdEyePilots.cs`) turns a pilot into a `ThirdEyeThinking`
+`ThirdEyePilots.Read` (`Assets/_Scripts/Controller/Camera/ThirdEye/ThirdEyePilots.cs`) turns a pilot into a `ThirdEyeThinking`
 (aim, state, colour, real target, detail). It knows the Skim Race pilot and the platform autopilot. For a new
 AI, add a branch above the autopilot one that reads the AI's diagnostics struct (§1.6), using the colours
 below. Keep it a reader: no `GetOrAdd`, no writes, nothing per frame beyond reading fields.

@@ -31161,3 +31161,7 @@ in Unity: refcompile, `author_shrike_assets.py --check` and the icon kit's drift
 
 Branch `claude/atlas-petal-tip`. `MentorPetalTip` posts toast situation 500 (authored in `GameToastConfig_Shared`) the first time this machine's pilot has a petal ejected as a crystal; once per account (Mentor seen tips). Not run in Unity: refcompile only.
 - [ ] FrogletTools > FTUE > Reset Microgame Lessons (testing), then a Charge game: get hit so a petal crystal leaves you (it needs a petal above level 0 first). The toast feed shows the lime line "That crystal is your petal - your flower just lost it. Take it back..." once; further hits, and the next match, never show it again. `MentorPetalTipTests` pass.
+## Maelstrom hub: "Waiting on: <names>" (round.party hole, 2026-12-11)
+
+Branch `claude/atlas-maelstrom-ready`. Code only (MaelstromSceneView.hubWaitingOn fills the existing caption); no scene edit.
+- [ ] Maelstrom with 2+ pilots (MPPM virtual player is fine), finish a round. On the hub, one pilot presses READY: both screens' caption under READY reads "Waiting on: <the other pilot>". It returns to "The round starts as soon as every pilot is ready. No timer." if that pilot un-readies, and the round launches at once when the last pilot readies (no timer). Solo: the caption never changes.
