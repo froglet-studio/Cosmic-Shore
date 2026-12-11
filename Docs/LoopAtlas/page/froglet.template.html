@@ -1810,10 +1810,10 @@ function loopChrome() {
 }
 // a journey walk: one persona's path through the loops plays on the map. The map flies to the loop each step is in,
 // a token marks where they are, and loops they never reach are dimmed; the strip says the day, the loop and why.
-const JW = {on: false, pi: 0, lay: 'now', i: 0, play: false, timer: 0, place: null, seen: null, busy: 0};
+const JW = {on: false, pi: 0, lay: 'now', i: 0, play: false, timer: 0, place: null, seen: null, busy: 0, trail: []};
 function walkData() { const lr = loopRoot(); const p = lr && lr.jn && lr.jn[JW.pi]; return p ? {lr, p, l: p.L[JW.lay]} : null; }
 function walkStart(pi, lay) {
-  Object.assign(JW, {on: true, pi, lay, i: 0, play: true});
+  Object.assign(JW, {on: true, pi, lay, i: 0, play: true, trail: []});
   const w = walkData(); if (!w) return;
   JW.seen = new Set(w.l.s.map(x => w.lr.jl[x[0]]));
   LB.pane = 'map'; LB.key = ''; loopChrome(); $('#stage').classList.add('walking');
@@ -1833,7 +1833,7 @@ async function walkGo(i) {
     const chain = await pathTo('loops', lid); if (tok !== JW.busy || !JW.on) return;
     const target = chain && top ? await descend(top, chain) : null; if (tok !== JW.busy || !JW.on) return;
     // frame the loop's parent, so the loops around it stay in view and the token is seen moving between them
-    if (target) { JW.place = target; const fr = target.par && target.par.par ? target.par : target; flyTo(fr, false); setSel(target); }
+    if (target) { if (JW.place && JW.place !== target) { JW.trail.push(JW.place); if (JW.trail.length > 4) JW.trail.shift(); } JW.place = target; const fr = target.par && target.par.par ? target.par : target; flyTo(fr, false); setSel(target); }
   }
   dirty = true;
   if (JW.play) JW.timer = setTimeout(() => walkGo(JW.i + 1), moved ? 2100 : 1100);
@@ -1859,6 +1859,11 @@ function drawWalk() {
   if (!JW.on || !JW.place || S.view !== 'loops') return;
   const c = circleOf(JW.place); if (!c) return; const w = walkData(); if (!w) return;
   const [X, Y, R] = c, x = w.l.s[Math.min(JW.i, w.l.s.length - 1)];
+  // the trail: the last few loops they came from, joined to where they are now, fading with age
+  const pts = JW.trail.map(q => circleOf(q)).filter(Boolean).concat([c]);
+  if (pts.length > 1) { g.save(); g.strokeStyle = CSS['c-ruby']; g.lineCap = 'round'; g.setLineDash([6, 6]);
+    for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d < 4) continue; g.globalAlpha = 0.25 + 0.6 * i / (pts.length - 1); g.lineWidth = 1.5 + 2 * i / (pts.length - 1); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.setLineDash([]); g.beginPath(); g.arc(a[0], a[1], 4, 0, 6.2832); g.fillStyle = CSS['c-ruby']; g.fill(); g.setLineDash([6, 6]); }
+    g.restore(); }
   const t = w.p.n.split(',')[0] + (x ? ' · day ' + x[1] : ''), fs = 13;
   g.save(); g.font = '700 ' + fs + 'px "Chakra Petch", sans-serif';
   const a = -Math.PI * 0.72, px = X + Math.cos(a) * R, py = Y + Math.sin(a) * R, tw = g.measureText(t).width + 16;
