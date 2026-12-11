@@ -65,6 +65,49 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 The website keeps HDR, so bloom sees HDR colours again (`cece/practical-planck-fuq2v8`, 2026-12-11, Garrett) — REF-COMPILED (0 errors in changed files; 33 from packages this session could not fetch), NOT COMPILED IN UNITY, NOT RUN IN A BROWSER
+
+**What landed.** The Web profile starts every browser on the Low preset (for CPU reasons), and Low's row in
+`QualityPresetCuts.asset` turns HDR off, so on www.froglet.games/play colours above 1 clamped before bloom.
+`PlatformProfileSO.keepHdr` (new; on only in `PlatformProfile_Web.asset`) keeps HDR through a preset's HDR cut;
+`GraphicsCuts.DisableHdr` reads it. Low's other cuts (quarter-resolution bloom, 3 levels, baked sky) still apply.
+
+**Verify in editor.**
+1. Run EditMode `DeviceTierTests.Web_KeepsHdr_ThroughTheLowPresetsCut` and `NativeTiers_FollowThePresetsHdrCut`.
+2. A WebGL Development build in a desktop browser: crystal cores and emissive highlights bloom and keep their hue, as on
+   PC High. Frame Debugger or F7 console: the camera colour target is HDR (B10G11R11), not RGBA8.
+3. The same build on a weak laptop GPU: note any fps drop against the previous build (HDR doubles colour bandwidth).
+4. Desktop on Low: HDR still off (unchanged).
+
+---
+
+### 🔴 The Manta: a prism hit bleeds its Soar; Redline: a garden of ruins at every intensity (`claude/manta-collision-redline-courses`, 2026-12-09, Garrett) — COMPILED WITH UNITY'S ROSLYN (unity_refcompile), REDLINE TESTS RUN HEADLESS, NOT COMPILED IN UNITY, NOT FLOWN
+
+**What landed.**
+- **Collisions** (every mode the Manta flies): `MantaVesselChangeSpeedByPrism.momentumRetained` 0.5, through the new
+  `VesselChangeSpeedByPrismEffectSO.momentumRetained` (default 1, no other hull changes) and
+  `VesselTransformer.BleedSpeed` / `UnboostedCruise` (`VesselTransformer.Impact.cs`). A full-strength hit keeps half the
+  Manta's tracked speed, never below its unboosted cruise, on top of the unchanged one-second output dip. Expected: at
+  Time 6, full Soar 1104 u/s drops to about 552 on a ruin or a rival's rail and winds back over ~1.5 s.
+- **Redline ruins** (`RedlineRuins`, REDLINE.md 4b): I1 arches, a tunnel and vines (3 legs, 110 u lane); I2 adds a flower
+  head and a wall with a doorway (5 legs, 88 u); I3 adds the maze (6 legs, 72 u); I4 all seven with the wheel (60 u).
+  At every rung no ruin prism stands within 30 u of the straight line between two mouths.
+
+**Verify in editor.**
+1. Run EditMode `MantaCollisionMomentumTests` (4) and `RedlineRuinsTests` (12). The Redline set also passes headless
+   (`bash Tools/Build/redline_course_harness/run.sh --self-test`, 40 tests, 8 negative controls).
+2. Redline I1-I4 (Toybox or Arcade, Manta): each rung shows its own ruins round the line, and no prism sits on the
+   straight line between two gates. Console: `[Redline] intensity N: ... ruin prisms` (LogVerbose) at every rung.
+3. Fly into a ruin at full Soar: the speed readout halves and climbs back over a second or two; flying the lane costs
+   nothing. A ruin in your own domain colour does not slow you (the effect skips own-domain prisms): note whether that
+   reads as a bug.
+4. Rivals (Easy to Legendary): every race still finishes at every rung; note any rival that ploughs the ruins.
+5. Elsewhere: Regatta, Bloomrush and Corona with the Manta. A Manta that clips rails in Regatta is now slower (it was the
+   fastest hull there by far). Note anything that feels like a stall.
+
+**First-pass tuning.** `momentumRetained` 0.5 on the Manta's asset; `RedlineRuins.ChordClearance` 30 u; the kinds per
+rung (`RedlineRuins.KindsByRung`). None are settled.
+
 ### 🔴 The Untested Lifeforms cell: twelve alpine flora and twelve grown fauna, one of each in each element (`claude/untested-lifeforms-cell`, 2026-12-09, Garrett) — NO C#, GENERATED ASSETS ONLY, NOT OPENED IN UNITY, NOT PLAYED
 
 **What landed.** A new Cell Selector world, **Untested Lifeforms** (`Tools/Build/author_untested_lifeforms_cell.py`),
@@ -257,6 +300,54 @@ A pilot who joined a party saw only themselves and the host for 17-20 s. Both jo
 - [ ] Two PCs in one party (A hosts, B joined), then a third (C) presses Join on A's row. Expect: C's party tree shows A and B at once. In `net_logs.py show`, C has `partyAdd` for itself, A and B within 2 s of its `party JoiningParty->InParty`; no `partyAdd` of a member arrives 17-20 s later.
 - [ ] The same with an invite: A invites C, C accepts. Expect the same marks on C.
 - [ ] C leaves and joins again. Expect no member listed twice and no `partyRemove` of a member who is still there.
+
+### 🔴 Stoat: the feel pass - slower, a smaller aim area, a gentler bend (`claude/stoat-feel-pass`, 2026-12-10, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN
+
+Numbers only, plus `aimCurve` (`Docs/Stoat/CONTROLS_PLAN.md` section 14, decision 11, has the table). Ran: Unity's csc
+on `CosmicShore.Data`, `Assembly-CSharp`, `Assembly-CSharp-Editor` from the worktree (0 errors); the Stoat and Slingshot
+EditMode tests outside Unity. Nothing ran in the editor and no one has flown it. By hand, on a gamepad:
+1. Hands off both sticks: the Stoat flies straight. RT with the right stick at rest: it flies through the hole and
+   straight on, faster for a few seconds.
+2. A small tilt of the right stick, RT: a small bend (about 15 degrees at half tilt). Full tilt, RT tapped: about 65
+   degrees. Full tilt, RT held all the way: still a turn back the way you came.
+3. With a hole up the Stoat is clearly slower than before (about 67 u/s laid, 106 in the swing) and the left stick can
+   still steer it; a quick flick of the left stick does not throw the nose.
+4. Slingshot at I1 and I4 with AI Stoats: they finish, slower than before (about a third longer).
+5. Decision 12 (`claude/stoat-closer-hole`, same day, same checks ran, not flown): the hole is 85 u ahead and full
+   tilt 35 u aside. Full tilt with RT held all the way turns you right round in a tighter circle; RT at rest still
+   goes straight on; AI Stoats still catch their holes and finish a Slingshot race.
+6. Decision 13 (same branch): the warp at Time 10 is x4.4 (was x3.125). With no Time petals the Stoat flies as in 1-3;
+   with Time petals collected it gets clearly faster. Check it is still steerable at Time 5 and at Time 10 (Regatta
+   starts it at Time 10).
+7. Decision 14 (`claude/stoat-straight-sling`, same checks ran, not flown): RT with the right stick at rest, fly at the
+   hole: the Stoat keeps speeding up all the way in (67 -> 87 u/s) and comes out fast, easing back over about 6 s.
+   A full-tilt swing feels as it did before.
+8. Smaller stones (`claude/stoat-smaller-stones`, same checks ran, not seen): feed a hole 3 or more prisms at Mass 10:
+   the stone it leaves is about 4.5 x a trail prism (6.5 before), its collider the same size as its look; at Mass 0 it
+   is 1.5 x as before. The omni crystal's super prism is the same size.
+
+### 🔴 Stoat: the reticle rests straight ahead, the bend follows the tilt (`claude/stoat-rest-straight`, 2026-12-10, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN
+
+**What landed:** with the right stick at rest the hole reticle sits ON the nose line and a hole placed there turns you
+0 degrees (you fly through it and are thrown straight on, keeping the warp). The turn grows with the tilt and is the
+trigger's whole turn from `aimBendFullTilt` 0.5 of the stick's range out (`Docs/Stoat/CONTROLS_PLAN.md` section 14,
+decision 9). **What ran:** Unity 6000.3.17f1's own csc on `CosmicShore.Data`, `Assembly-CSharp` and
+`Assembly-CSharp-Editor` from the worktree (0 errors), and `StoatAimTests` / `StoatSlingTests` /
+`StoatSwingReticleCacheTests` / `StoatRippleTests` outside Unity: 88 pass, 0 fail, 20 need the editor (they call
+`Quaternion.AngleAxis` or `ScriptableObject.CreateInstance`), among them the new
+`Tilted_ThePathBendsTowardTheTiltedSide_InProportionToTheTilt`, whose numbers were checked with a Python port of the
+forecast instead. **Not run:** an in-editor compile, the Test Runner, any flight.
+- [ ] Unity compiles with 0 errors; Test Runner `StoatAimTests` and `StoatSlingTests` pass (all of them, in the editor).
+- [ ] Toybox, Stoat, right stick untouched: the wireframe hole is dead ahead on the flight line, the path is a straight line through it with the arrow pointing forward, whichever way you fly or bank.
+- [ ] Tap RT at rest and fly on: you speed up toward the hole, pass through it, it collapses (ripple) and you keep the speed on the same heading. No turn, no camera swing. Flying through your own hole does nothing else to you.
+- [ ] Tilt the right stick a little: the hole slides off the nose line with no jump and the arrow bends a little toward that side; more tilt, more bend; from half tilt the tap's turn is the old 97.5 degrees. Up, down and diagonals bend that way too.
+- [ ] Let go of the stick: the reticle is back dead ahead in about 0.15 s and the arrow is straight again.
+- [ ] Hold RT at rest: still straight, at any squeeze. Hold RT at full tilt: the squeeze picks 15 to 180 degrees as before.
+- [ ] The pair still works: tilt left, RT, tilt right, RT, fly between. A rest hole plus a tilted hole is NOT a pair.
+- [ ] RT again at rest while a hole swings you: a straight hole appears ahead; coming level with it throws you on your heading then. Say if this feels wrong.
+- [ ] Touch: a tap of the RT disc with no drag places the straight hole; a drag bends.
+- [ ] Smoothness (Yash: the reticle was "very jaggery"): sweep the right stick slowly and fast through the centre, in circles, and let it snap back: the hole glides, with no jump across the nose. Steer hard with the left stick while holding a tilt: the reticle stays steady in front of the hull, no shake. (Fixed from the code: the old least-side jump is gone and the reticle is built in LateUpdate. Not seen in the editor. If it still shakes, say whether it is while the hull turns, at high speed, or with the stick still.)
+- [ ] Slingshot and Regatta with AI Stoats: they swing round their holes and let go facing their target, as before.
 
 ### 🔴 Stoat: swimming strokes (Hand-over and Both pull) and the smooth, eased swing (`claude/stoat-swim-strokes`, 2026-12-04, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN
 
@@ -486,6 +577,94 @@ no editor was open, so nothing was played and the frame time saved was not measu
 1. Play any match to the end screen. **Pass:** no new `.cstheater` or `.replay.json` in `<repo>/Recordings/`.
 2. Open MY REPLAYS. **Pass:** replays saved earlier are still listed, and WATCH still plays one.
 3. The replay checks further down need Record Matches on first.
+
+---
+
+### 🔴 Scored wave clock for cells using `IntensityWiseLifeSpawner`, off by default (`claude/scored-wave-clock-1202`, 2026-12-02, Yash) — NOT COMPILED IN UNITY, NOT RUN, NOT EDITOR-VERIFIED
+
+`SpawnProfileSO.UseScoredWaveClock` adds the opt-in clock (`Docs/ECOSYSTEM.md` §13) to cells using
+`IntensityWiseLifeSpawner` (IntensityWise and CourseVariantWise). Every profile leaves it off. **Every check below is
+NOT RUN, and this list doesn't approve running any.** Its runtime behaviour isn't proven.
+Outside Unity, the code in this commit compiled with 0 errors across 18 assemblies (2026-12-02). This isn't a Unity compile or a test run.
+
+**Before it's used:** a local, uncommitted test copy may turn it on only with its own approval. Before the **first game
+that turns it on can merge**, these must pass:
+- the Unity compile and the full EditMode suite;
+- P1 for every cell it could affect, P2's normal start and that game's relevant refusal, P3 and P4;
+- that game's final GO, stop, restart and scoring checks (P7), and its I1-I4 and one-cell checks (P8);
+- a clear person-approved flight.
+
+The other Play checks stay NOT RUN, but **any behaviour the game depends on must pass before it merges**. Two-machine
+checks must pass before anyone calls it multiplayer-ready or releases it as a networked game. If it would be playable
+over the network after merging, they must pass before the merge. Don't call network scoring proven before then.
+
+**Play checks:** record the commit, scene, config, profile, intensity and start state, plus logs, fps, memory and errors.
+Don't recompile during Play. Use committed assets with the clock off. With it on, use uncommitted copies of a cell using
+this spawner, with a nucleus, full waves, and no flora or rings; never save a shared asset. `freeze on` holds
+production in every cell, so finish with `freeze off`. **Don't use the `cells` report during claim checks:** it reads
+`ControllingDomain`, which can publish new volume results. What each check needs:
+- **Probe:** a small test-only listener or probe. None exists.
+- **Route:** a way to run the copied scene with GO and scoring. None has been chosen.
+- **Hook:** a production test hook. None exists. Each of these needs its own review and go-ahead.
+
+- [ ] **EditMode, NOT RUN:** the project compiles; `ScoredWaveClockTests` and the full EditMode suite pass. Each new test must
+      also be seen to fail on the code change it guards (**still open**). They cover defaults, refusals, the start-roll
+      rule at, above and below 1, and the frame budget. They **don't** test the event, a Cell or timing:
+      `ScriptableEvent.Raise` does nothing outside Play.
+- [ ] **P1. OFF, before and after. Needs Probe; NOT RUN.** Compare the commit before this change with this one, using the
+      same start state and seed. Use an IntensityWise game, Regatta (CourseVariantWise), a cell with no fauna, freestyle,
+      and a voyage (mission and Frenzy intervals, release windows, timer ring). Pass: rolls, frames, births, GO and logs
+      match; there's no wave event from this spawner; old cells and scenes are unchanged. This covers only the states tested. If rolls or
+      the seed can't be matched, that part needs Hook; reading the code can't prove it.
+- [ ] **P2. Starts and refusals. Needs Probe, plus Route for GO; NOT RUN.** A supported cell sends its first event with no
+      refusal error. Each refusal, and several together, gives one error per start listing every reason, with no event
+      and no fauna from this spawner; check again after a restart. If there's no approved satellite setup, that case
+      stays NOT RUN. Flora may already be planting, and GO tries its first batch again. If every species loses its
+      start roll: one warning and no clock until restart (Hook if it can't be set up reliably; don't force it).
+- [ ] **P3. One event per wave. Needs Probe; NOT RUN.** Listen through at least two whole waves. No species that can hatch
+      sends 0 events; one or two species send exactly 1 per wave. With `freeze on`, it's still 1, with `SpawnedCount` 0.
+      This checks events, not scoring.
+- [ ] **P4. Claims. Needs Probe; NOT RUN; must pass before the first game that turns it on can merge.** During a hatch of three or more frames,
+      use **real prisms** to gain, lose and change the claim, in separate waves. Log when the cell publishes
+      each change. Pass: that wave's colour and `NucleusControlled` don't change. An unclaimed nucleus and a cell with
+      no zone never send `NucleusControlled=true`. Setting the leader in code isn't a real claim. Anything that can't
+      be set up reliably stays NOT RUN.
+- [ ] **P5. Timing, pause and stalls. Needs Probe; NOT RUN.** Check the first wait and a full wait after each event, including
+      hatches over several frames or longer than two periods. Unlike Random, the period is read again after every event:
+      change it mid-wait with `Cell.SetModeRules`, check that only the next wait changes, then restore the old rules.
+      Pause between waves, during a hatch and during a release window; also pause the Editor. Scaled time is limited to 0.333 s a frame, so a normal stall may not skip a
+      period. Use a short-period copy; raise `Time.maximumDeltaTime` **for this check only**, stall for over two periods,
+      confirm the jump and **always restore it, even if the check fails**. Pass: one wave, then a full wait, with no
+      burst. The exact wait is checked in the code; this check can't measure a difference of a few milliseconds.
+- [ ] **P6. Births, gates and frame limit. Needs Probe; NOT RUN.** For one species, compare births per frame, places and
+      goals with `RandomLifeSpawner`, plus the calculation; matching positions once isn't proof. Keep the period the same
+      while comparing: unlike Random, the clock reads it again after every event. Check real births against
+      `SpawnedCount`, the cap during a long hatch, food, release tiers, hold, predators after earlier births, and
+      bands. Check 6 attempts a frame across two species, with no frame added after the last attempt. Check release
+      windows with `Cell.SetModeRules`, then restore the old rules. **No safe one-PC way was found to make a valid species'
+      spawn fail:** use the two-machine check; a one-PC check needs Hook.
+- [ ] **P7. GO, stops and scoring. Needs Probe and Route; NOT RUN.** Try GO before the cell is ready and with old
+      creatures. Mid-hatch, try GO, restart, stop and cell removal. Pass: births stay, the cut-short wave sends no event, and
+      each restart has only one clock. Later waves don't score after turn end. A real claim with `freeze on` scores a
+      zero-birth wave once. With no flora, GO plants none. This doesn't prove network scoring.
+- [ ] **P8. I1-I4 and one scored cell. Needs Route, plus Probe for events; NOT RUN.** In an IntensityWise cell, each
+      intensity uses its own config and clock, and scores once. In a copy only, confirm that a second cell that can score
+      makes it score twice. It can be any choice type: a Random cell with a nucleus and fauna can count even with the clock
+      off. That's why every game needs a one-cell check. This proves only the copied setup.
+- [ ] **Two machines. Needs its own plan; NOT RUN.** On one commit, log both sides. Pass: the server scores each wave once
+      and no client adds another score. Cover different births (a client's `NetworkSynced` spawn counts 0), late join,
+      reconnect and GO. Record what happens if the host leaves; today's behaviour is unknown. A local host test isn't proof.
+- [ ] **Performance, NOT RUN:** compare OFF and ON frame time and memory, for one and two species, using the same Release
+      build settings and device. Don't claim a gain.
+- [ ] **Each game that turns it on, NOT RUN:** replace the "every profile is off" test with an explicit profile-to-game list.
+      Its EditMode check covers the saved setting, and that **only one cell, of any choice type, can send a wave event that
+      scores**; a Random cell with a nucleus and fauna can count even with the clock off. That one cell must be
+      IntensityWise with a nucleus (CourseVariantWise isn't approved for games), with full waves, no flora, rings or
+      satellite, and a chance of at least 1 for every species. Its generator writes
+      `useScoredWaveClock` and fails if it's missing or false. Its launch check needs a first event and no refusal error. With
+      several species, its own tests and flight also cover hatch time, changing caps, prey order and release
+      windows. After its own lane check, the first such change fixes the outdated `WormFauna.cs` comment and the
+      `CellRuntimeDataSO.cs` tooltip that says "per species loop".
 
 ---
 
@@ -1183,6 +1362,21 @@ anything: `SlipLineController.Ruins.cs` and the three lines added to `SlipLineCo
 - [ ] Two AI Honeyguides still finish at I4; note a leg where one ploughs a ruin turning out to a leaning rail.
 - [ ] Leave the race and start another: the old ruins are gone and the new course has its own.
 - [ ] Frame time at I4 with about 660 more prisms in the cell (not measured).
+
+## 🔴 Headlong: starting debris on the flown line (2026-12-09, Claude for Garrett; raced headless, never opened in Unity)
+
+Rubble laid once down every leg so lap 1 has mass to plough (`Assets/_Scripts/Controller/Arcade/HEADLONG.md` section
+0b), and the AI steers down it. Run without Unity: `HeadlongDebrisTests` 7 of 7 with the hedge and ruin tests
+(`bash Tools/Build/headlong_course_harness/run.sh --self-test`, four debris negative controls), `unity_refcompile` (0
+errors in changed files), and the race judge in Amoebius headless (Legendary and Medium, I1-I4, seeds 1-3: every race
+finished, Legendary lap 1 48-57 s -> 22-27 s at I1, I2, I4). Not run: a Unity compile or play.
+
+1. Open `MinigameHeadlong`, play I1 as a Rhino: rubble lies in clumps down the middle of every leg, none in a ring's
+   mouth, a hedge or a crystal. Ploughing through it throws blocks aside and the ramp climbs past 125 u/s in lap 1.
+2. Lap 2: the rubble you threw aside stays where it landed; the hedges stand back up, the rubble does not.
+3. An AI Rhino flies down the rubble and through it, then threads the ring; at I3 it still swerves for thorn windows.
+4. I4: the rubble keeps out of the ruins and the wheel. Note the frame rate (about 1300 more prisms a lap).
+5. Look: does the rubble read as the line to follow, and as mass to hit?
 
 ## 🟡 Headlong: garden ruins at I4 (2026-11-24, Yash, compiled, tested and AI-raced in the editor; the look is a person's)
 
@@ -30127,10 +30321,23 @@ flying straight laid 55 u drift bars), and its `TimeCreated` was its first life'
 covered it and the hull rammed its own fresh lay. `Prism.OnDisable` now re-arms a dead prism's scale animator; `Initialize`
 stamps `TimeCreated` every life. Verified: `unity_refcompile`; Caleb flew the same fix on the trail branch (straight
 trail regular, 4 own hits in a whole flight, all old trail). Not run: the EditMode tests.
-- [ ] EditMode `PrismPoolReuseTests`, `PrismRestoreTests`: all pass.
-- [ ] Toybox, Dolphin: drift hard for a few minutes, then fly straight and slow. No long bars in the straight trail, no short prisms inside the drift trail, and the hull does not break prisms it just laid.
-- [ ] Any hull that shoots or breaks a lot of prisms (Sparrow, Rhino): after a few minutes, new trail prisms are the hull's normal size and bloom in from zero.
-- [ ] Toybox, Squirrel (2026-12-05 follow-up, `PrismFactory.ClearPriorLifeKind`): drift a lot (shielded drift lines), break some of them, then fly straight. No shielded prisms turn up in the straight trail.
+- [x] EditMode `PrismPoolReuseTests`, `PrismRestoreTests`: all pass.
+- [x] Toybox, Dolphin: drift hard for a few minutes, then fly straight and slow. No long bars in the straight trail, no short prisms inside the drift trail, and the hull does not break prisms it just laid.
+- [x] Any hull that shoots or breaks a lot of prisms (Sparrow, Rhino): after a few minutes, new trail prisms are the hull's normal size and bloom in from zero.
+- [x] Toybox, Squirrel (2026-12-05 follow-up, `PrismFactory.ClearPriorLifeKind`): drift a lot (shielded drift lines), break some of them, then fly straight. No shielded prisms turn up in the straight trail.
+
+## Thresher Mass Mode: the ball trail in the slingshot boost (2026-12-09, claude/fervent-pascal-o28ftt)
+
+From Caleb's Thresher fly test (`Docs/Manta/POLISH.md`). `ThresherBallTrail` lays one tile per spacing along the ball's
+whole path and points each from the one before; mass laid just before a plant stays fresh to the chain through the
+spin. Verified: `unity_refcompile`; Caleb flew it in Unity on 2026-12-09 and all three hand tests passed (tiles "vastly better aligned out of boosts"; passing through the last Mass prisms at the sling no longer shields them, so the gamepad haptics and visuals are smoother). Not run: the EditMode tests.
+- [x] EditMode `TrailFlyTestFixesTests`: all pass.
+- [x] Toybox, Thresher in Mass Mode: sling with the boost several times. The ball trail's tiles stay in line along the
+  ribbon, in the boost and out of it, with even spacing.
+- [x] Plant quickly at the end of a Mass trail (the fast trigger order) and sling: no shielded tiles at the sling point.
+- [x] Sweep the chain over your own older Mass trail: it is still shielded (the kit's own-mass rule is unchanged).
+- [x] Toybox, Squirrel (2026-12-09, `initialWavelength` 7 -> 9): the trail reads as separate prisms with a clear gap, at cruise and at top speed, at 30 and 120 fps.
+- [x] EditMode `TrailStretchTests`: all pass (its fleet table now has the Squirrel at 9).
 
 ## Ark Race play test 7: strikes on an Ark (2026-12-07, claude/project-thread-0mk0xk)
 
@@ -30395,6 +30602,49 @@ in-editor compile, the EditMode tests in Unity, any Unity play, any networked ma
 - [ ] Treeline and Undermine (no zone): scores still count the whole cell, and a steal still scores VC + VD.
 - [ ] Brood Rush: a Shrike's super-shielded nest inside the nucleus holds the claim for its team; Astro League's neutral lining still claims nothing.
 
+## Froglet Atlas window: the atlas and Unity speak ids both ways (2026-12-09, claude/atlas-ide)
+
+Roadmap station 9 of the Froglet Atlas vision. Ran: `unity_refcompile --config editor` (0 errors in the three changed
+files; the tree's other errors are in files this change does not touch), the atlas build, a headless page test. Not run:
+an in-editor compile, the EditMode tests in Unity, the window itself.
+
+- [ ] EditMode `AtlasIdsTests`: all pass.
+- [ ] FrogletTools > Utilities > Froglet Atlas opens; selecting `Assets/Resources/ElementalAbilityMaps/Squirrel.asset` shows `V:Squirrel`, and Open in atlas opens the map on the Squirrel card.
+- [ ] On the atlas, a Fleet vessel card's Unity button, then focus Unity with the window open: the Squirrel ability map is selected and pinged; "From the atlas" lists it.
+- [ ] Typing `test:AtlasIdsTests` into Go selects the test file; `L:era` says nothing in this project.
+
+## Amoebius test scenes: fly a scene from the atlas and sign it off (2026-12-09, claude/amoebius-test-scenes + claude/atlas-build-test)
+
+Garrett's "build and test from the atlas". Ran: `amoebius_scenes.py check` (357 scenes, 92 modes), the atlas build and a
+headless page test (Build panel, Test scenes, sign-off form), `scene_signoffs.py --self-test`, the isolation check. Not
+run here (no .NET in the session): the launcher and player builds and `TestSceneLinkTests`; the `amoebius-scenes`
+workflow on PR #2711 builds and renders SkimRace/I2.
+
+- [ ] Windows: update Amoebius, start it once, then click *Fly in Amoebius* on the atlas's Skim Race card (I2): Amoebius opens, PLAY builds, the Skim Race card opens at I2 and starts; GO is yours to press.
+- [ ] A bad link (`amoebius://play/Skim%20Race`) is refused with a line in Amoebius's log and starts nothing.
+- [ ] Sign off a scene on the live atlas: it shows at once under Test scenes; "Something is off" also adds a test request on the game.
+
+## 🔴 Orca missile and Grizzly bomb R3: casing shell, braided comet, missile burst (2026-12-09, branch claude/project-thread-v6zfuy)
+
+Not run in Unity (no editor in the cloud session; `unity_refcompile` 0 errors in the changed files, player and editor
+configs; 33 elsewhere from packages the sandbox could not fetch). Merged on Garrett's go. Offline side by side:
+`/mnt/project-files/world-look/orca-grizzly-r3-side-by-side.mp4`. In the editor:
+
+1. EditMode: `WorldLookR3Tests`, `GrizzlyBombSpikeMeshTests`, `GrizzlyTriggerBombTests` green.
+2. Grizzly: throw a bomb (LT or RT). The core and spikes look as before; around it a shell of small red prism plates
+   pings outward and shrinks away about 1.6 times a second; behind it three thin faceted strands braid and unravel
+   (no flat ribbon, no glow sprite, no ring sprite). Each plate shows a bright face and a dark edge, not one flat red.
+3. Freeze it (second pull): spikes snap out as before, the plates flash once, then the shell collapses onto the bomb
+   about 3.5 times a second; the comet tapers away where it flew. Nothing pops at the switch.
+4. Two bombs at once (LT and RT): the two shades still read as two; a pooled bomb thrown again starts with a clean comet.
+5. Orca: each gunner seat launches and bursts a missile: at the burst the body breaks into 6 small plates (sniper
+   squares, fast gun triangles, bomb pentagons) that fly on and are gone in about a third of a second; the plume keeps
+   tapering where it flew exactly as before. The Orca's bomb seat shows the new bomb look.
+6. Check the shell and comet are not inflated by the fresnel shader's push (they should hug the bomb, not stand a unit
+   proud) and are not dark or black (the edge colour is written as a linear vector).
+7. Phone tier (Low): the plates and strands still read; Profiler: no allocation per frame from `GrizzlyBombVisual`
+   or `FacetedWake` beyond the mesh upload.
+
 ## 🔴 Crystal capture R1: contrast flare, shard burst, mate spark (2026-12-09, branch claude/project-thread-oy9di0)
 
 Not run in Unity (no editor in the cloud session; `unity_refcompile` 0 errors in the changed files). Garrett
@@ -30411,3 +30661,286 @@ approved the offline side by side (`/mnt/project-files/world-look/crystal-captur
 5. Every other vessel's own omni morph (Squirrel ring, Scarab ball, Dolphin, Honeyguide ...) is unchanged.
 6. Phone tier (Low): the shards still read; Profiler shows no allocation per pickup beyond the fusion's spark.
 
+
+## 🔴 Swordfish blade tracers R2: five faceted volumes in place of the hairline ribbons (2026-12-09, branch claude/project-thread-uuy8st)
+
+Not run in Unity (no editor in the cloud session; `unity_refcompile` player and editor configs: 0 errors in the changed
+files). Offline side by side: `/mnt/project-files/world-look/swordfish-blades-side-by-side.mp4`. Affects: the
+Swordfish's sword FX (`SwordfishSwordFXController`), `TeleportContinuity`. In the editor:
+
+1. EditMode: `VolumeTrailGeometryTests` green (six tests, the prefab check among them).
+2. Fly the Swordfish and swipe: five fine white streaks trail the blade tip to hilt, each a faceted square-diamond
+   (a bright face and a dark side visible from the 70 u chase camera), tapering to a point within 0.15 s. No streak
+   while the blade is still. No pink (missing shader) and no console warning from `SwordfishSwordFXController`.
+3. Energize (hold): the streaks go danger red with the blade; a kill's white-out flashes them too.
+4. The streaks are born inside the blade (none hangs past the point at the tip or the hilt), at rest Space and at full
+   Space (the 240 u blade).
+5. Surge (omni crystal): the eight-sword ring shows no streaks on the copies (as before); the pilot's sword keeps its own.
+6. Teleport (a wormhole or a Butterfly fold) with the sword mid-swing: no streak is drawn across the jump.
+7. Phone tier (Low): the streaks still read; Profiler shows no per-frame GC from `VolumeTrail.LateUpdate` and five
+   draws for the streaks at most.
+
+## Stoat: the placed hole, one thumb, one trigger (2026-12-10, `Docs/Stoat/CONTROLS_PLAN.md`)
+
+Not run in the editor. What ran: Unity's own Roslyn compile of `Assembly-CSharp` and `Assembly-CSharp-Editor` outside
+the editor (0 errors), and the pure `StoatAimTests` / `StoatSlingTests` / `OneThumbVesselCoverageTests` outside Unity.
+
+- [ ] EditMode `StoatAimTests`, `StoatSlingTests`, `StoatSwingReticleCacheTests`, `OneThumbVesselCoverageTests`: all
+  pass (the tests that build a ScriptableObject or a mesh only run in the editor).
+- [ ] Toybox, Stoat, gamepad: the LEFT stick alone flies (pitch, yaw, bank); the right stick does not turn the hull.
+  The hull warps and slings as before (the flight clock still rises in a swing).
+- [ ] The right stick moves a wireframe hole ahead of the nose: where the stick is held is where the hole is, and
+  letting go returns it to rest (the last side pushed, close to the nose) in about 0.15 s. Up on the stick
+  is up on the screen while the hull is banked. It never sits on the nose line.
+- [ ] RT places a black hole exactly where the wireframe was. Tap RT and fly past: a half turn, no throw on the tap.
+  Hold RT, squeeze and fly past: the squeeze picks the angle; letting go mid-swing throws you at once.
+- [ ] A tapped hole lives 4 s. A second hole placed on the other side of the nose while the first is up: a pass between
+  them throws you straight ahead. A third RT replaces the older hole.
+- [ ] LT does nothing (until the neck latch lands). The Space card's control chip reads RT.
+- [ ] Mouse and keys: WASD flies, the mouse moves the reticle, the RT key places.
+- [ ] Phone (or the touch simulator): one thumb flies; hold the RT disc and drag: the reticle moves; lift: the hole is
+  placed there. There is no LT disc.
+- [ ] An AI Stoat (Vessel Changer, AI flies) still places holes and swings round its turns; it flies one thumb at full
+  throttle now, so compare a lap of the Stoat's Time game with one before this change.
+- [ ] Two machines: the guest sees the host's hole where the host's reticle was, and the host the guest's.
+
+## 🔴 Stoat: full right-stick tilt alone turns you 180 (2026-12-10, `Docs/Stoat/CONTROLS_PLAN.md` decision 15)
+
+Not run in the editor (it was open on B: for other work). What ran: Unity's Roslyn compile of `CosmicShore.Data`,
+`Assembly-CSharp` and `Assembly-CSharp-Editor` from the worktree (0 errors); the Stoat and Slingshot EditMode tests
+outside Unity (137 pass, 2 fail that fail on bleeding-edge too, 38 need the editor, the new forecast test among them);
+the forecast run on a pure copy of `StoatSlingMath` (full tilt and a tapped RT: 178.9 degrees, 66 before).
+
+- [ ] EditMode `StoatAimTests` (the new `FullTilt_TheStickAloneTurnsYou180_ATapIsEnough`,
+  `FullTilt_IsTheRim_EvenWhileTheCameraLagsTheTurn`, `TheTiltsOwnTurn_IsAPersonsOnly_TheAutopilotKeepsItsTrainedTurn`)
+  and `StoatSlingTests`: all pass.
+- [ ] Toybox, Stoat, gamepad: push the right stick all the way left, hold it a moment, TAP RT and touch nothing else.
+  The hull swings round the hole and leaves heading back the way it came (180 degrees). The same all the way right.
+- [ ] The reticle's exit arrow at full tilt points back past you before RT is pressed.
+- [ ] Half the stick and a tap: a gentle bend, as before (about 15 degrees). Hands off: straight through.
+- [ ] Mid-turn (the camera trailing the hull), full tilt still puts the wireframe at the rim and still turns 180.
+- [ ] An AI Stoat (Vessel Changer, AI flies, or Slingshot with AI): it lays holes and swings its turns as before.
+
+## Stoat: the hole feeds you, one Mass level per 10 rival prisms (2026-12-04, claude/stoat-mass-chain)
+
+Yash chose a direct grant, Mass, 10 per level, after the preview (https://claude.ai/artifact/Jss4zvwtZzBPqgANqS8Eot).
+Verified: Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor against B:'s references (0 errors);
+`StoatSlingTests` outside Unity: the two feed tests pass (the 12 that need the engine's native calls not run there);
+`check_elemental_economy.py`, `author_stoat_assets.py --check`. Not run: anything in the editor, multiplayer included.
+- [ ] EditMode `StoatSlingTests` and the BlackHole suites: all pass.
+- [ ] Toybox or Slingshot, Stoat at Mass 0: lay a swing hole in a crowd of rival trails. The Mass flower gains a petal for every 10 prisms it swallows (about 3 for a good crowd); a hole in open space gains none, and the count carries to the next hole.
+- [ ] Lay holes in your OWN trail only: no Mass is gained.
+- [ ] Mass 10 holes reach further and fill the flower faster; the flower stops at 10.
+- [ ] Two machines (host and client), the client's Stoat feeds: its Mass petals rise once on its own HUD and the same on the host's view of it (no double grant).
+- [ ] A silenced Stoat (just hit) gains nothing from what its hole swallows during the silence.
+- [ ] Slingshot with AI Stoats: their Mass rises as their holes eat, and nothing in the console.
+
+## Stoat Mass: the stone a fed hole leaves (2026-12-10, `Docs/Stoat/MASS_PLAN.md`)
+
+Not run in the editor. What ran is in the PR body.
+
+- [ ] EditMode `StoatSlingTests`: the feed and stone tests pass.
+- [ ] Slingshot I2 (or the Toybox with a rival trail), Stoat: place a hole in a crowd of rival prisms. The Mass flower
+  gains a petal for every 10 prisms swallowed, and the Mass card's gauge fills toward the next petal between them.
+- [ ] A hole placed in your OWN trail feeds nothing and leaves nothing.
+- [ ] When a hole that swallowed 3 prisms or more fades, one shielded prism of your colour is left exactly where the
+  hole was. A hole that swallowed 0 to 2 leaves nothing.
+- [ ] Mass 0 then Mass 10 (the Vessel Changer's element levels): the stone at Mass 10 is plainly larger (x6.5 a trail
+  prism against x1.5).
+- [ ] The Ripple thrown by the same collapse does not break the stone. A rival flying into the stone is blocked as by
+  any shielded prism.
+- [ ] Swapping vessel or ending the round while a hole is up leaves no stone.
+- [ ] Two machines: both see a stone of the same size in the same place.
+- [ ] An AI Stoat's holes feed it and leave stones too; it does not fly into its own stones more than into any
+  shielded prism.
+- [ ] Mass 5, Neutron Star (`Docs/Stoat/MASS_L5_PLAN.md`): at Mass 5 and at Mass 10 a hole that swallowed 3 or more
+  leaves a STELLATED (super-shielded) stone, of two sizes. Shoot it: it wobbles and stays. Place a second hole beside
+  it: it does not move. A rival Stoat's hole beside it: it does not move.
+- [ ] Mass falls to 4: the next stone is plainly shielded again, and the super stones already laid stay super.
+- [ ] At Mass 5 the trail laid after a swing is NOT shielded any more (Armoured Wake is retired).
+- [ ] The Hangar's Stoat ability row: the Mass upgrade reads "Neutron Star" with its description.
+
+
+## 🔴 Stoat Neck Latch and Big Game (2026-12-10, branch claude/stoat-latch-build)
+
+Not run in Unity. Ran outside it: Unity's Roslyn compiled `CosmicShore.Data`, `Assembly-CSharp` and
+`Assembly-CSharp-Editor` from the branch with the editor's references (0 errors); `StoatLatchTests` on a reflection
+runner (16 passed); `author_stoat_assets.py --check` and `author_shockfront_assets.py`. As built:
+`Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_LATCH.md`. Affects: the Stoat prefab, its ability map and HUD
+row, `SwarmFauna`, `SubstrateFauna`, `WormFauna`, Shockfront's card and toasts. In the editor:
+
+1. EditMode: `StoatLatchTests` green (16). Console clean on entering Play with a Stoat (no missing script on
+   `Stoat.prefab`, no `[Stoat]` error about a missing config, no pink ring).
+2. Fly the Stoat where creatures live. Put one near the middle of the screen: a faceted ring in your domain colour
+   appears round it inside 300 u, tightens as you centre it, and moves to whichever creature is nearest the centre.
+3. Press LT: the Stoat flies straight to it in about a fifth of a second, its ribbon laid along the way, the creature's
+   body goes into the Stoat and its heart is left. The Stoat flies on at the speed it had. The ring is dashed for 1.2 s
+   and the Charge card's gauge refills over the same time. LT with no ring does nothing.
+4. Press LT during a swing: the hole lets go first, then the lunge.
+5. Shockfront, two pilots: the ring on a rival is the danger colour. A bite sheds one petal of each element round the
+   rival as crystals, scores one hit (toast 82 "bit a rival"), and silences the rival. The rival is not moved or
+   slowed. A teammate never wears the ring. A warded rival loses nothing and no hit scores.
+6. Charge 5 in the Swarm cell (Big Game): small creatures no longer wear the ring; a swarm does, where the crosshair
+   meets its body. A latch kills about an eighth of its members (24 at most), each leaving a heart, with nothing
+   popping. Below Charge 5 a swarm never wears the ring. Wildlife Liberation: a latch on the worm takes 2 segments.
+7. Host and client: the client's lunge shows on the host without a snap back; the creature the client bites dies on
+   both; a rival bitten by the client loses the same petals on both and the hit scores once.
+8. AI Stoats in Shockfront press the latch on a rival ahead of them and never lunge at a teammate. An AI Stoat's lunge
+   leaves it flying, never stopped.
+9. Phone tier (Low): the ring reads; the Profiler shows no per-frame GC from `StoatLatchExecutor.Update`.
+10. With the controls build (PR #2694): RT places the hole at the reticle and LT latches; LT while a hole is up collapses
+    it without a fling and then lunges.
+
+## 🔴 Stoat omni crystal: the Lookout hunt (2026-12-10, branch claude/stoat-omni-hunt-build)
+
+Not run in Unity. Ran outside it: Unity's Roslyn compiled `CosmicShore.Data`, `Assembly-CSharp` and
+`Assembly-CSharp-Editor` from the branch with the editor's references (0 errors); on a reflection runner
+`StoatOmniHuntTests` (13 of 16 ran and passed; 3 need the editor) and `StoatLatchTests` (16 passed). As built:
+`Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_OMNI_HUNT.md`. Affects: the Stoat's omni slot (Fulmen is off
+it), `StoatLatchExecutor` (its aim pass was moved into one method), `StoatSlingExecutor` (one condition), the Fulmen
+arcade card (parked: off `ArcadeGames`, `OrganicRematchGames` and `MaelstromData`). In the editor:
+
+1. EditMode: `StoatOmniHuntTests` (16), `StoatLatchTests` (16) and `StoatSlingTests` green. Console clean on entering
+   Play with a Stoat.
+2. The Neck Bite is unchanged in normal flight: the ring, LT, the lunge, the cooldown (the latch checklist above).
+3. Fly the Stoat into an omni crystal in the Toybox: a super-shielded prism of your colour stands where the crystal
+   was; no Fulmen bolt fires. At Mass 0 the prism is 1.5 x a trail prism, larger with Mass.
+4. The camera pulls back in about a third of a second, the Stoat stays in the middle of the screen, and the Stoat
+   keeps flying by itself. It places no hole and bites nothing on its own. The left stick does nothing.
+5. The right stick moves a ring-shaped reticle; it stops at the screen's edges; its ring drains over 5 seconds. The
+   mouse places it. Every creature on screen wears a faint ring in your domain colour and every rival one in the danger
+   colour; none is too small to see. The one under the reticle wears a bright turning ring.
+6. LT on a ringed creature: the view returns and the Stoat flies straight to it, however far, and bites it (its heart
+   is left). LT with nothing under the reticle does nothing.
+7. Wait 5 seconds without pressing: the view returns, the prism stays, and the left stick, RT and LT all work at once.
+8. LT on a rival: it loses one petal of each element, the hit scores once, and it is not moved or slowed.
+9. Charge 5 in the Swarm cell: small creatures wear no ring, the swarm does, and a bite takes about an eighth of it.
+10. Take a second omni crystal during the view (the autopilot may fly through one): a second prism, and the reticle's
+    ring refills.
+11. Take the crystal during a swing: the hole lets go. Take it while the latch cools: LT in the view still bites.
+12. Pause, a round's end or a vessel swap during the view: the camera returns and the controls are the pilot's.
+13. Host and client, the client takes the crystal: the prism is on both machines; the host's camera does not move; the
+    client's Stoat keeps flying on the host during the view; the bite lands on both.
+14. An AI Stoat takes an omni crystal: the prism appears and, with a prey ahead of it inside 1,500 u, it lunges once.
+15. The arcade grid, the rematch list and Maelstrom no longer offer Fulmen. No console error names a missing card.
+16. Frame time and memory during the view in a forest cell (Rampage's), from the existing instruments, against the
+    chase view in the same cell.
+## Burrow Run: the Jewel Wasp's ring hop and the hop-chain course (2026-12-09, Garrett's ask, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-09: "jumping through rings should be the fun part." The wasp gained a Ring Hop (RT at a gate race's next
+ring: hop through it; let go again within 0.5 s of coming out to chain, x1.25 then x1.5 reach; Time scales the reach,
+`JEWEL_WASP.md` 1a) and Burrow Run's course is laid as hop chains in its numbers (`BURROWRUN.md` 1-2). Ran:
+`Tools/Build/burrowrun_course_harness/run.sh --self-test` (17 of 17 tests, three negative controls fired),
+`unity_refcompile` (no error in a changed file), the generator's `--check`. Not run: anything in Unity.
+
+- [ ] EditMode `BurrowRunCourseTests` and `BurrowRunRuinsTests`: all pass.
+- [ ] Burrow Run I1, a person on the wasp: hold RT near a ring's front and it breathes; let go and the wasp darts through its centre and comes out along its axis at the speed it went in; the ring counts (the next one lights lime).
+- [ ] I2: let go again as the wasp comes out and it chains through a ring past the cold reach; wait a second and the same ring does not breathe until it is flown closer.
+- [ ] I3/I4: a chained ring off the nose breathes only after a flick toward it, inside the window.
+- [ ] Three AI wasps at I1 and I4: every one hops the runs and flies the U-turns, none stings an I4 creature, the race ends with a winner well under the old 230 game seconds.
+- [ ] Online, a client on the wasp: its hops count, and a chained hop let go just as it comes out is not lost.
+- [ ] Off a race (the Toybox, Gorge, Marionette): RT still stings creatures and plants as before.
+
+## 🔴 Stoat Lookout: the calm aim (2026-12-11, branch claude/stoat-lookout-calm-aim)
+
+Not run in Unity. Ran outside it: Unity's Roslyn compiled the three assemblies from the branch (0 errors) and a
+reflection runner ran `StoatOmniHuntTests`. As built: `STOAT_OMNI_HUNT.md` section 3.1. In the editor, with a gamepad:
+
+1. EditMode: `StoatOmniHuntTests` green (23).
+2. Take an omni crystal and leave the right stick alone: the reticle does not drift.
+3. A small tilt moves the reticle slowly; a full push crosses the screen's height in under two seconds; letting go
+   stops it without a jerk.
+4. Bring the reticle near a ringed prey and let go: it settles onto the prey in about a fifth of a second, the
+   bright ring comes on, and it stays on the prey as the prey moves. LT bites it.
+5. From a held prey, push toward another prey: the reticle leaves at once. It never feels stuck.
+6. Mouse: the reticle stays under the cursor and is not pulled off it.
+7. Judge `reticleSpeed` (0.6), `aimCurve` (2) and `assistRadius` (0.09) in `StoatOmniHuntConfig.asset`.
+
+## Waystation: every gap crosses the cell, no towers (2026-12-09, claude/cross-cell-time-clumps)
+
+Waystation's course (`WaystationCourse.ForIntensity`) now lays every gap between ring clusters across the cell: each
+hop is 1150-1400 u (was 650-1250), drawn as the best of ten seeded headings by distance from every cluster already laid,
+so the next cluster is never beside one already flown. The Lantern Towers no longer stand on the shipped course
+(`TowerGaps = 0`); `WithDropTowers` keeps the old tower course for its tests and models. Measured over 200 seeds, 5
+clusters: gaps 1039-1563 u, rings of different clusters at least 287 u apart (WAYSTATION.md "Crossings"). Verified
+outside Unity only: `unity_refcompile` (no errors in changed files), `waystation_tower_harness/run_tests.sh --self-test`
+(36 tests), `waystation_course.py --check --self-test --compile`, `waystation_tower_course.py --check --compile
+--self-test`, `author_waystation_assets.py --check`. Not run: an in-editor compile, the EditMode tests in Unity, any play.
+
+- [ ] EditMode `WaystationCourseTests`, `WaystationTowerTests`, `WaystationHopPlanTests`, `WaystationRuinsTests`: all pass.
+- [ ] Waystation at I1-I4: no tower walls or lanterns anywhere; every cluster sits across the cell from the last one, and
+      a full Drop from a cluster's exit lands near the next.
+- [ ] The Tiger Moth AI (Legendary) takes each crossing with a Drop and finishes every rung.
+- [ ] At I1 a cluster takes about 5 s to fly and the Drop recharges for up to 10 s: does the wait at the next exit feel bad?
+- [ ] I4 ruins stand clear of every ring and of the fall lines.
+
+## Thresher Time: clumps of rings across the cell (2026-12-09, claude/cross-cell-time-clumps)
+
+The octagon circuit is gone. `ThresherTimeCourse.Build` lays 3, 3, 4, 4 clumps of three rings (I1-I4) on opposite sides of
+the cell, each clump a hairpin (260, 210, 180, 150 u) the Thresher flies round to plant and aim, with crossings of
+1000-1540 u between clumps for the aimed launch. Ring 0 sits on the pole. The Belfry hangs maces on crossings only
+(`MaceMinLeg = 400`), I4 ruins stand on crossings only, and the race length comes from the laid course (10.0k, 10.0k, 12.9k,
+12.8k u at I1-I4, was about 10k u). THRESHERTIME.md "00. Clumps across the cell" has the measured table. Verified outside
+Unity only: `unity_refcompile` (no errors in changed files), `thresher_time_course_harness/run_tests.sh --self-test` (37
+tests, five negative controls), `author_thresher_time_assets.py --check`. Not run: an in-editor compile, the EditMode
+tests in Unity, any play.
+
+- [ ] EditMode `ThresherTimeCourseTests`, `ThresherTimeRuinsTests`: all pass.
+- [ ] I1-I4: the clumps sit across the cell from each other; a hairpin is flyable at cruise, and a sling planted in a clump
+      launches across to the next.
+- [ ] The swinging rings, maces (crossings only) and I4 shutters read and can be threaded; no mace on a hairpin leg.
+- [ ] The Thresher AI finishes every rung; race times per rung, against the old circuit's.
+- [ ] The comeback rate was sized on the old 16-gate race: does a trailing player still catch up?
+- [ ] Online, two clients: the same course and the same Belfry swing on both.
+
+## Low frame rate: switch rings and the Grizzly's own blast use the path flown over the last frame (2026-12-09, claude/low-fps-ring-blast-sweep)
+
+Garrett's 2026-12-09 report: at a very low frame rate a boosting Manta flew through switch rings that did not count,
+and a Grizzly's trigger-bomb blast sometimes did not catch the Grizzly. (1) The ring systems' step guard
+(`maxPlausibleSpeed x dt x 2 + 5`) used this frame's delta alone, but the ring system and `VesselTransformer` run in
+no set order, so a long frame followed by a short one refused a real flight as a hitch; `RingStepGuard.MaxStep` now
+takes the larger of the last two deltas (`GateRaceController`, `CrystalRaceRing`, `TandavaSeveringController`,
+`ScarabScrambleHoop`). (2) `GateRaceController` now credits every consecutive gate one frame's segment threads, not
+only the first. (3) `GrizzlyTriggerBombExecutor.LaunchSelf` tests the closest approach of the hull's path since the
+end of the frame before last (no teleport between), not only where the hull is now. Run: `unity_refcompile` player and
+editor (no errors in changed files), `ship/gates.sh` (two failures, both in files this change does not touch: the
+Wyvendo portrait drift and `MultiplayerSetup.cs` against an unfetchable package), approvals. Not run: an in-editor
+compile, the EditMode tests in Unity, any Unity play.
+
+- [ ] EditMode `RingThreadProbeTests` and `GrizzlyTriggerBombTests`: all pass.
+- [ ] Redline as the Manta with Soar held, the frame rate capped low (`Application.targetFrameRate = 8`, or a stall every few frames): every ring flown through counts, laps finish.
+- [ ] Any gate race at 60 fps: a respawn or eject still threads nothing; the Butterfly's Fold still threads nothing.
+- [ ] Grizzly Time at a capped low frame rate: release a frozen bomb as you fly past it; the launch fires (away from the bomb) as it does at 60 fps.
+- [ ] Grizzly at 60 fps: a bomb released while you are well outside its blast still throws you nowhere.
+
+## Orca missiles thread race rings; AI gunners take ring shots in Breach and Regatta (2026-12-09, claude/orca-missile-rings)
+
+Garrett, 2026-12-09: "the guided missiles fired by the weapon seats could go through the rings so the orca doesn't have to
+slowly fly through them itself." Each gunner seat's flown missile is a slot of an `IRingThreadProbeSet`
+(`OrcaCrew.RingProbes.cs`); `RingThreadProbeSample` now samples every body under a hull, and `GateRaceController`,
+`CrystalRaceRing` and `ModePreviewGateCourse` test each. Ran: `unity_refcompile` player and editor (0 errors in changed
+files; the rest are the proxy's unfetchable packages), `approvals.py check`, `check_console_logging.py`. Not run: an
+in-editor compile, the EditMode tests in Unity, any Unity play, any networked match, a Breach or Regatta judge.
+
+- [ ] EditMode `RingThreadProbeTests` (five new set tests) and `RingProbeReplayTests`: all pass.
+- [ ] Breach I1, a person at a gunner seat: a missile flown through the lit next ring threads it (the next ring lights, the count rises); steered on, it takes the ring after too.
+- [ ] Breach I3: a missile flown at a walled ring bursts on the wall and breaks it.
+- [ ] Breach and Regatta with an AI Orca: its gunners send missiles through the next ring once it is in reach, one at a time; the hull's AI steering moves on to the following ring.
+- [ ] Thresher in a gate race, Wrasse in Wrasse Run: the ball and the kite thread exactly as before (the shared sampler changed).
+- [ ] Regatta online, two clients, a client flying the Orca: a missile through the ring is credited on the host.
+
+## Spindles grow from shards and decay into them (2026-12-11, claude/shard-spindles-1796953646)
+
+Garrett, 2026-12-11: "i would love for the spindle substance to multiply from and morph from shards, and have these spindles
+decay into shards to replace the current shard spawning on death." Every dying limb now leaves a shard. A growing limb draws
+the nearest settled limb shard into itself on its own condense clock (`Docs/ECOSYSTEM.md` §63.4). What ran:
+`unity_refcompile` player, with 0 errors in changed files; the remaining errors come from packages this session's proxy
+could not fetch. Also run: `check_console_logging`, `check_perf_design`, `check_conditional_compilation`,
+`check_agent_first`. What did not run: `gates.sh`, which failed in a sparse checkout on assets it could not open; an
+in-editor compile; the EditMode tests in Unity; any play.
+
+- [ ] EditMode `PrismSpindleDeathClockTests`: all pass, including `GrowingLimb_DrawsAShardInOnItsOwnCondenseClock`.
+- [ ] A cell with flora, a creature starving: each limb fades into its own shard as before, now one per limb, not one per five.
+- [ ] Right after that, new flora growing nearby: shards corkscrew into the growing limbs, spinning and shrinking to nothing as the limbs condense. No shard pops in or out.
+- [ ] Bloomrush and a dense flora cell: no frame-time change at spawn when no limb shards are in the field.
+- [ ] A match replay of a cell with dying flora: the recorded shards appear as before, and none are drawn into limbs during the replay.

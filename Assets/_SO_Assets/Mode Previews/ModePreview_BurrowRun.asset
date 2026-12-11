@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: ModePreview_BurrowRun
   m_EditorClassIdentifier:
   Mode: 71
-  Notes: 'OPEN-ENDED, shell-only: Slingshot''s eight-ring circuit, laid as rings at match start, so a
-    preview has no gates. It teaches the Barren cell and the Jewel Wasp''s free flight. One cell serves
-    every intensity.'
+  Notes: 'OPEN-ENDED, shell-only: the hop-chain course is laid as rings at match start, so a preview
+    has no gates. It teaches the Barren cell and the Jewel Wasp''s free flight. One cell serves every
+    intensity.'
   PreviewCell: {fileID: 11400000, guid: 52de45c2fab54ea0a35bc37a311d80e6, type: 2}
   PreviewCellsByIntensity: []
   StructurePrefab: {fileID: 0}
@@ -23,7 +23,7 @@ MonoBehaviour:
   PreviewFauna: {fileID: 0}
   PreviewFaunaCount: 4
   Vessel: 31
-  ObjectiveText: Thread the rings in order
+  ObjectiveText: Hop the rings in order
   ObjectiveMetric: 9
   ObjectiveTarget: 0
   DurationSeconds: 60

@@ -1,0 +1,108 @@
+# Who may do what on the Froglet Atlas: roles, the steps each role may take, and the roster of people.
+# Garrett, 2026-12-10: "we will want different accounts to have different permissions. some can view, some can
+# propose, some can plan, and the core team of four can initiate the work."
+#
+# Read by: Tools/Build/froglet_atlas/access.py (checks this file, writes views/access.json for the pages),
+# Tools/Build/loop_atlas.py gather (the steward applies only what the author's role allows), and the website's Worker
+# (Docs/LoopAtlas/web/atlas-rules.js, which refuses a write the author's role does not allow).
+# What is enforced where, and how the website port uses it: Docs/LoopAtlas/ACCESS.md.
+#
+# Roles are cumulative: each one can do everything the roles before it can.
+# Changing someone's role is a PR to this file. After it merges, republish the atlas (the pages read views/access.json)
+# and redeploy the website Worker, or set ATLAS_ROLES there for a change that cannot wait (ACCESS.md, "Website").
+schema: 1
+roles:
+- id: view
+  name: View
+  is: Reads every view, card and layer, copies prompts, and takes concept tests for their own profile.
+- id: propose
+  name: Propose
+  is: Also adds to the Proposed layer (new ideas, Spark, notes and suggestions on cards, pinned comments, vessel
+    rework proposals), asks for a step, queues a test and signs off a test scene.
+- id: plan
+  name: Plan
+  is: Also graduates proposals to Planned, accepts or declines suggestions, and drops proposals.
+- id: initiate
+  name: Initiate
+  is: Also enacts (graduates to Current, which opens a build order), starts and closes build orders, drops build
+    orders, and runs Build from a card. The core team.
+
+# A signed-in person who is not on the roster, and a guest (no account, or not signed in): a role, or `none` (no
+# access: the website serves them nothing, and the steward applies nothing they write). On claude.ai, who can open the
+# map at all is the artifact's sharing; there the page still shows the views to everyone it is shared with.
+default: none
+guest: none
+
+# The least role each step needs. A step is the `step` a page writes (requests, decisions, moves) or the name of the
+# collection it writes (notes, pins, verdicts). Area owners still decide graduation in their area on top of this
+# (model/items.yaml areas[].owner; PROCESS.md): an initiator outside the area asks its owner, or Garrett.
+steps:
+  read: view
+  copy-prompt: view
+  pass: view          # concept tests on the Onboarding view: your own passes only
+  prefs: view         # saved views: your own only
+  idea: propose
+  note: propose
+  pin: propose
+  rework: propose     # propose a vessel rework on the Vessel workbench
+  ask: propose        # ask someone with the role to plan, enact or drop
+  test: propose       # queue a test from a card
+  signoff: propose    # sign off an Amoebius test scene
+  plan: plan
+  verdict: plan       # accept or decline a suggestion
+  decline: plan       # decline what someone asked
+  drop: plan          # a proposal; a build order needs initiate (drop-build)
+  develop: initiate   # enact
+  start: initiate
+  done: initiate
+  drop-build: initiate
+  build: initiate     # the Build action on a card (CI workflow, Android prompt)
+  # The Tasks page (tasks.html; Docs/LoopAtlas/TASKS.md): the team's project management, moved from Notion.
+  task: propose       # add a task, edit one, assign it, move it to another status, comment on it
+  triage: propose     # the Calls inbox: paste a call's notes, mark each line, make tasks from it (Jake's work)
+  jog: plan           # plan a jog: move tasks into or out of a jog, set Critical, start the next jog
+  task-delete: plan   # remove a task (it stays in the snapshot's history)
+
+# The roster. `ids` are the person's account ids on each system the atlas runs on:
+#   claude: the claude.ai id the map writes as `by` (the profile shows yours: Profile > "Your atlas id")
+#   froglet: the website account id (u_..., the Tumult / froglet.games account; /api/me shows yours)
+#   github: the GitHub login, for the Build action and PR tokens
+# An id left empty is matched by nothing: the person reads as `default` there until it is filled in.
+people:
+- name: Garrett
+  role: initiate
+  core: true
+  ids: {claude: u_iVUqhJucFKPI3xu1pL3R5g, froglet: '', github: gradies}
+- name: Caleb
+  role: initiate
+  core: true
+  ids: {claude: '', froglet: '', github: FenrysUnchained}
+- name: Shombith
+  role: initiate
+  core: true
+  ids: {claude: '', froglet: '', github: Shombith03}
+- name: Yash
+  role: initiate
+  core: true
+  ids: {claude: '', froglet: '', github: YsKhan61}
+# Collaborators (Docs/TEAM.json) keep what they could do before roles: propose and ask.
+- name: Iggy
+  role: propose
+  ids: {claude: '', froglet: '', github: kidIgarus}
+- name: Andrew
+  role: propose
+  ids: {claude: '', froglet: '', github: Soncub}
+- name: aradia1
+  role: propose
+  ids: {claude: '', froglet: '', github: aradia1}
+- name: dbrutus
+  role: propose
+  ids: {claude: '', froglet: '', github: dbrutus93}
+# Jake turns the team's call notes into tasks and keeps the task list current (he did it in Notion until 2026-12-11).
+# Propose covers that work (tasks and the Calls inbox); planning jogs stays with Plan and the core team.
+- name: Jake
+  role: propose
+  ids: {claude: '', froglet: '', github: ''}
+- name: studyholic
+  role: propose
+  ids: {claude: '', froglet: '', github: ''}

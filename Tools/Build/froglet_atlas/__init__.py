@@ -24,6 +24,8 @@ RECORD_KEYS = {"img", "form", "mesh", "tx", "big",
     # Code Atlas keys the code view carries through unchanged
     "ck", "cn", "l", "ty", "v", "sig", "tip", "hd", "ser", "mods", "tk", "uc", "wh", "lines", "sum", "ws", "tr", "sc",
     "ps", "doc", "tier", "el", "lid",
+    # Onboarding view: a concept's description parts, examples and question generators (Docs/Onboarding/README.md)
+    "quiz",
 }
 LAYERS = {"now", "plan", "prop", "x"}
 
@@ -36,6 +38,14 @@ REVERSE = {
     "when": "during", "during": "when", "same": "same", "games": "vessels", "vessels": "games",
     "elements": "abilities", "pilots": "flies", "lanes": "laneOf", "laneOf": "lanes",
     "questions": "questionOf", "questionOf": "questions", "home": "homeOf", "homeOf": "home",
+    "branchOf": "branches", "branches": "branchOf", "tests": "testedBy", "testedBy": "tests",
+    "sparkedFrom": "sparked", "sparked": "sparkedFrom",
+    "covers": "coveredBy", "coveredBy": "covers", "verdicts": "verdictOf", "verdictOf": "verdicts",
+    "task": "prs", "prs": "task", "checkedBy": "checks", "checks": "checkedBy",
+    "needs": "neededBy", "neededBy": "needs",
+    "worksOn": "work", "work": "worksOn",
+    "governs": "governedBy", "governedBy": "governs", "abstracts": "abstractedBy", "abstractedBy": "abstracts",
+    "cites": "citedBy", "citedBy": "cites", "breaks": "brokenBy", "brokenBy": "breaks",
 }
 
 ID_RE = re.compile(r"^\S(.*\S)?$")

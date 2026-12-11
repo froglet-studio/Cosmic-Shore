@@ -1,0 +1,610 @@
+# The element grammar: what each element means on every hull, and each ability's verdict against it.
+#
+# Derived 2026-12-11 (Build canonical model and cohesion checks) from three places that say the same thing in
+# different words: the ecology's principles (P-ecology-44 "Tempo is Time's identity", P-ecology-13 Space out-spans
+# Mass, P-ecology-45 the four elements spend one leaf four ways: Charge danger, Mass armour), the fleet's own kit table
+# (Docs/FleetCodex/abilities.json: 92 element slots on 23 hulls, most of which already read this way), and the 2025
+# Tutorial Mind Map (Sparrow's Time is its boost speed). Law: law:element-grammar in laws.yaml.
+#
+# `verdict`: ok (reads as its element), off (reads as another element: `reads` says which), mixed (half of each),
+# crossed (the element scales the ability under ANOTHER element's mark), none (no scaling), special (an accepted
+# design of its own: card pickers, motes, crew seats), stale (the Codex text no longer matches the ability map).
+# `seen` is the Codex text the verdict was given for. `python3 Tools/Build/froglet_atlas canon` flags a cell whose
+# Codex text changed since (judge it again) and any ability the Codex names that the map does not.
+grammar:
+  Time: {reads: tempo, is: "faster, sooner, more often, longer-lasting: rates, cooldowns, recharges, durations, speed"}
+  Charge: {reads: strike, is: "harder harm: more petals taken, a lower speed or threshold to strike, a wider or thicker blast, more danger"}
+  Mass: {reads: substance, is: "more and bigger matter: prisms, blocks, bodies, breeding, heavier throws, structure that stands longer"}
+  Space: {reads: reach, is: "further and wider zones: range, skim and pull reach, longer tracks and tunnels, larger lock cones"}
+cells:
+- vessel: Angler
+  element: Time
+  ability: Dash to the School
+  verdict: ok
+  reads: tempo
+  seen: More Time makes your tamed creatures swim faster.
+- vessel: Angler
+  element: Charge
+  ability: Erase / Lock-on
+  verdict: none
+  reads: '-'
+  note: No scaling yet.
+  seen: Charge does not change this ability yet.
+- vessel: Angler
+  element: Mass
+  ability: Lure, Tame & Grow
+  verdict: none
+  reads: '-'
+  note: No scaling yet.
+  seen: Mass does not change this ability yet.
+- vessel: Angler
+  element: Space
+  ability: Paint
+  verdict: none
+  reads: '-'
+  note: No scaling yet.
+  seen: Space does not change this ability yet.
+- vessel: BrittleStar
+  element: Time
+  ability: Speed Mode
+  verdict: ok
+  reads: tempo
+  seen: More Time makes Speed Mode faster still.
+- vessel: BrittleStar
+  element: Charge
+  ability: Charge Mode
+  verdict: ok
+  reads: strike
+  seen: More Charge widens the cords' cut, grows the rounds and thickens the thrown ring's blast disk.
+- vessel: BrittleStar
+  element: Mass
+  ability: Creation Mode
+  verdict: ok
+  reads: substance
+  seen: More Mass makes every block you lay wider and taller, never longer.
+- vessel: BrittleStar
+  element: Space
+  ability: Space Mode
+  verdict: ok
+  reads: reach
+  seen: More Space gives every gun longer range and lets the guns hold more heat before they overheat.
+- vessel: Dolphin
+  element: Time
+  ability: Drift Charge
+  verdict: ok
+  reads: tempo
+  seen: More Time fills the boost meter faster while you drift, up to 2.5 times as fast at Time 10; it does not raise boost
+    speed.
+- vessel: Dolphin
+  element: Charge
+  ability: Echo Sight
+  verdict: ok
+  reads: strike
+  seen: More Charge makes your blast thicker across the beam, trading a long thin beam for a fat round one.
+- vessel: Dolphin
+  element: Mass
+  ability: Crystal Seeding
+  verdict: 'off'
+  reads: tempo
+  note: '"More often" is a rate: Time''s verb on the Mass slot.'
+  seen: More Mass seeds crystals more often.
+- vessel: Dolphin
+  element: Space
+  ability: Echo Obliteration
+  verdict: ok
+  reads: reach
+  seen: More Space makes the blast reach further ahead.
+- vessel: Goby
+  element: Time
+  ability: Dart
+  verdict: ok
+  reads: tempo
+  seen: More Time makes each dart faster and the next one ready sooner (under half a second at level 10).
+- vessel: Goby
+  element: Charge
+  ability: Vortex Sting
+  verdict: ok
+  reads: strike
+  seen: More Charge makes each ring hit take more petals from every one of a rival's elements.
+- vessel: Goby
+  element: Mass
+  ability: Dens
+  verdict: ok
+  reads: substance
+  seen: More Mass builds more den prisms from the same energy.
+- vessel: Goby
+  element: Space
+  ability: Undertow
+  verdict: ok
+  reads: reach
+  seen: More Space pulls mass in from further away and widens the hull's skim reach.
+- vessel: Grizzly
+  element: Time
+  ability: Rush
+  verdict: ok
+  reads: tempo
+  seen: More Time makes each rush cost less energy.
+- vessel: Grizzly
+  element: Charge
+  ability: Dig In
+  verdict: 'off'
+  reads: tempo
+  note: 'Refilling energy faster is a rate: Time''s verb on the Charge slot.'
+  seen: More Charge refills energy faster while dug in.
+- vessel: Grizzly
+  element: Mass
+  ability: Weapon Systems
+  verdict: none
+  reads: '-'
+  note: No scaling right now.
+  seen: Mass does not change this ability right now.
+- vessel: Grizzly
+  element: Space
+  ability: Trigger Bombs
+  verdict: none
+  reads: '-'
+  note: Its scaling and level 5 still sit on the charged cannon, which no longer has a button.
+  seen: 'Space does not change the trigger bombs yet: its scaling and level-5 still sit on the charged cannon, which no
+    longer has a button.'
+- vessel: Honeyguide
+  element: Time
+  ability: Slip
+  verdict: special
+  reads: '-'
+  note: 'Crew vessel: the Ratel''s cards change it, not the level.'
+  seen: The map names no Time scaling for the slip itself.
+- vessel: Honeyguide
+  element: Charge
+  ability: Flit
+  verdict: special
+  reads: '-'
+  note: 'Crew vessel: the Ratel''s cards change it, not the level.'
+  seen: The map names no Charge scaling for the dart; Charge cards from the Ratel are what change it.
+- vessel: Honeyguide
+  element: Mass
+  ability: Hive
+  verdict: 'off'
+  reads: tempo
+  note: '"Appear sooner" is a rate: Time''s verb on the Mass slot.'
+  seen: More Mass makes new hives appear sooner.
+- vessel: Honeyguide
+  element: Space
+  ability: Peck
+  verdict: special
+  reads: '-'
+  note: 'Crew vessel: the Ratel''s cards change it, not the level.'
+  seen: The map names no Space scaling for the pecks; Space cards from the Ratel are what change them.
+- vessel: Jacks
+  element: Time
+  ability: Decoys
+  verdict: ok
+  reads: tempo
+  seen: More Time makes your herd swim faster.
+- vessel: Jacks
+  element: Charge
+  ability: Danger Share
+  verdict: ok
+  reads: strike
+  seen: More Charge makes more of your herd dangerous, from none of it to all of it.
+- vessel: Jacks
+  element: Mass
+  ability: The Call
+  verdict: ok
+  reads: substance
+  seen: More Mass makes your herd breed faster, each birth costing less food.
+- vessel: Jacks
+  element: Space
+  ability: Wide
+  verdict: ok
+  reads: reach
+  seen: More Space widens the ring your jacks and decoy push the herd away with.
+- vessel: Manta
+  element: Time
+  ability: Yawstery
+  verdict: ok
+  reads: tempo
+  seen: More Time raises your cruise speed and your soaring speed.
+- vessel: Manta
+  element: Charge
+  ability: Sting
+  verdict: 'off'
+  reads: tempo
+  note: 'A longer fuse is a duration: Time''s verb on the Charge slot.'
+  seen: 'More Charge makes the shared fuse run longer when a plant resets it: 20 s at rest, 30 s at Charge 10.'
+- vessel: Manta
+  element: Mass
+  ability: Decoy
+  verdict: ok
+  reads: substance
+  seen: More Mass makes a decoy stand longer.
+- vessel: Manta
+  element: Space
+  ability: Skim
+  verdict: ok
+  reads: reach
+  seen: More Space widens your skimmer.
+- vessel: Meerkat
+  element: Time
+  ability: Ride
+  verdict: ok
+  reads: tempo
+  seen: 'More Time makes the rush stronger (x1 at rest, x2 at level 10): a high-Time Meerkat crosses the cell through its
+    tunnels in a blink.'
+- vessel: Meerkat
+  element: Charge
+  ability: Sentinel Mode
+  verdict: ok
+  reads: strike
+  seen: More Charge makes each sentinel zap knock out more of a rival's petals.
+- vessel: Meerkat
+  element: Mass
+  ability: Exit Portal
+  verdict: ok
+  reads: substance
+  seen: More Mass makes the exit portal's prisms bigger.
+- vessel: Meerkat
+  element: Space
+  ability: Soliton
+  verdict: ok
+  reads: reach
+  seen: More Space gives every tunnel more surface, so a tunnel of any length comes out fatter.
+- vessel: Orca
+  element: Time
+  ability: Boost Tank
+  verdict: ok
+  reads: tempo
+  seen: More Time refills the tank faster and makes the boost faster.
+- vessel: Orca
+  element: Charge
+  ability: Flown Missiles
+  verdict: 'off'
+  reads: tempo
+  note: 'Flying faster and turning sharper is speed: Time''s verb on the Charge slot.'
+  seen: More Charge makes the missiles fly faster and turn sharper.
+- vessel: Orca
+  element: Mass
+  ability: Danger Shield
+  verdict: ok
+  reads: substance
+  seen: More Mass carries the shield ring with the hull for longer before it drops.
+- vessel: Orca
+  element: Space
+  ability: Burst
+  verdict: mixed
+  reads: reach+strike
+  note: Skim reach is Space; widening the blasts is Charge's verb (Sparrow, Dolphin, Brittle Star).
+  seen: More Space widens the missile and bomb blasts and the hull's skim reach.
+- vessel: Rhino
+  element: Time
+  ability: Momentum
+  verdict: ok
+  reads: tempo
+  seen: More Time builds speed faster (x1 at rest to x2.5 at level 10); the top speed itself stays the same.
+- vessel: Rhino
+  element: Charge
+  ability: Gore
+  verdict: ok
+  reads: strike
+  seen: More Charge lowers the ram speed a gore needs (150 u/s at rest, 50 u/s at level 10, so a cruising Rhino gores) and
+    lets a thrown prism fly further on to hit another.
+- vessel: Rhino
+  element: Mass
+  ability: Heft
+  verdict: ok
+  reads: substance
+  seen: More Mass throws every ploughed prism further, at any speed.
+- vessel: Rhino
+  element: Space
+  ability: Blade
+  verdict: ok
+  reads: reach
+  seen: More Space makes the plough blade wider (14 u at rest, 40 u at level 10), so it reaches more mass.
+- vessel: Scarab
+  element: Time
+  ability: Throttle
+  verdict: ok
+  reads: tempo
+  seen: More Time raises the throttle's top speed.
+- vessel: Scarab
+  element: Charge
+  ability: Shove
+  verdict: 'off'
+  reads: tempo
+  note: 'Recharging faster is a rate: Time''s verb on the Charge slot.'
+  seen: 'More Charge recharges the shove faster: 4.25 s at rest, 2.125 s at Charge 10.'
+- vessel: Scarab
+  element: Mass
+  ability: Switch
+  verdict: 'off'
+  reads: reach
+  note: 'A wider ring, "an easier mouth", is reach: Space''s verb on the Mass slot.'
+  seen: More Mass widens the switch's ring, an easier mouth for a ball to thread.
+- vessel: Scarab
+  element: Space
+  ability: Nucleus Seeding
+  verdict: 'off'
+  reads: substance
+  note: 'Bigger balls are size of matter: Mass''s verb on the Space slot. With Scarab Mass, the two read swapped.'
+  seen: More Space seeds bigger balls; each keeps the size it was born with.
+- vessel: Serpent
+  element: Time
+  ability: Solid Fuel Pellets
+  verdict: ok
+  reads: tempo
+  seen: More Time makes each pellet burn longer, not faster.
+- vessel: Serpent
+  element: Charge
+  ability: Scope
+  verdict: 'off'
+  reads: tempo
+  note: 'A shorter recovery between shots is a rate: Time''s verb on the Charge slot.'
+  seen: More Charge shortens the sniper's recovery between shots.
+- vessel: Serpent
+  element: Mass
+  ability: Seed Wall
+  verdict: ok
+  reads: substance
+  seen: More Mass makes the wall's bricks bigger and more widely spaced.
+- vessel: Serpent
+  element: Space
+  ability: Cloak / Sniper Shot
+  verdict: ok
+  reads: reach
+  seen: More Space lets your Seed Walls reach further to steal prisms.
+- vessel: Shrike
+  element: Time
+  ability: Void Sling
+  verdict: ok
+  reads: tempo
+  seen: More Time shortens the sling's cooldown.
+- vessel: Shrike
+  element: Charge
+  ability: Targeting Array
+  verdict: crossed
+  reads: strike
+  note: Charge changes the Void Lance, the ability under the Space mark.
+  seen: More Charge does not change the missiles; it widens your Void Lance's beam.
+- vessel: Shrike
+  element: Mass
+  ability: Nest
+  verdict: ok
+  reads: substance
+  seen: More Mass builds each nest from more blocks and tightens your trail's wave.
+- vessel: Shrike
+  element: Space
+  ability: Void Lance
+  verdict: crossed
+  reads: reach
+  note: Space changes the Targeting Array, the ability under the Charge mark.
+  seen: More Space does not change the lance; it widens the Targeting Array's lock cone.
+- vessel: Sparrow
+  element: Time
+  ability: Afterburner
+  verdict: ok
+  reads: tempo
+  seen: More Time raises your boost speed.
+- vessel: Sparrow
+  element: Charge
+  ability: Skyburst Rockets
+  verdict: ok
+  reads: strike
+  seen: More Charge widens the rockets' prism-tearing blast.
+- vessel: Sparrow
+  element: Mass
+  ability: Turret Stance
+  verdict: ok
+  reads: substance
+  seen: More Mass stretches the prisms you fire and swells every round bigger as it flies.
+- vessel: Sparrow
+  element: Space
+  ability: Pulsefire Cannons
+  verdict: ok
+  reads: reach
+  seen: More Space widens your skimmer, the zone that grazes trails; the cannons' range stays fixed.
+- vessel: Squirrel
+  element: Time
+  ability: Skimming
+  verdict: ok
+  reads: tempo
+  seen: More Time gives more boost energy for each prism you skim.
+- vessel: Squirrel
+  element: Charge
+  ability: Crystal Joust
+  verdict: ok
+  reads: strike
+  seen: 'More Charge lowers the speed a joust needs: 90 u/s at rest, 45 u/s at Charge 10. The Charge card''s gauge marks
+    it.'
+- vessel: Squirrel
+  element: Mass
+  ability: Boost Ring
+  verdict: 'off'
+  reads: tempo
+  note: 'A shorter cooldown is a rate: Time''s verb on the Mass slot.'
+  seen: More Mass shortens the cooldown between rings.
+- vessel: Squirrel
+  element: Space
+  ability: Steal
+  verdict: ok
+  reads: reach
+  seen: More Space grows your skimmer, so each pass steals from further away.
+- vessel: Starling
+  element: Time
+  ability: Pick the Time card
+  verdict: special
+  reads: '-'
+  note: 'Card picker: each card''s own level sets its strength.'
+  seen: Your Time level does not change this; each card's own level sets its strength.
+- vessel: Starling
+  element: Charge
+  ability: Pick the Charge card
+  verdict: special
+  reads: '-'
+  note: Card picker.
+  seen: Your Charge level does not change this; each card's own level sets its strength.
+- vessel: Starling
+  element: Mass
+  ability: Pick the Mass card
+  verdict: special
+  reads: '-'
+  note: Card picker.
+  seen: Your Mass level does not change this; each card's own level sets its strength.
+- vessel: Starling
+  element: Space
+  ability: Pick the Space card
+  verdict: special
+  reads: '-'
+  note: Card picker.
+  seen: Your Space level does not change this; each card's own level sets its strength.
+- vessel: Stoat
+  element: Time
+  ability: Timed Slingshot
+  verdict: ok
+  reads: tempo
+  seen: More Time makes the warp stronger.
+- vessel: Stoat
+  element: Charge
+  ability: Ripple
+  verdict: stale
+  reads: '-'
+  note: The Codex still describes Ripple; the ability map says Neck Bite (Yash, 2026-12-10). Judge again once the Codex
+    is refreshed.
+  seen: More Charge makes the ripple reach further.
+- vessel: Stoat
+  element: Mass
+  ability: Heavy Hole
+  verdict: ok
+  reads: substance
+  seen: More Mass makes the hole pull prisms harder (x1 to x3 at level 10) and the stone bigger (x1.5 to x6.5 a trail prism).
+- vessel: Stoat
+  element: Space
+  ability: Catch Orbit
+  verdict: ok
+  reads: reach
+  seen: More Space starts the swing from further out and lets the reticle reach further.
+- vessel: Swordfish
+  element: Time
+  ability: Quickdraw
+  verdict: ok
+  reads: tempo
+  seen: More Time shortens the hold to light the sword (1 s at rest, 0.4 s at Time 10), its cooldown (5 s to 2 s) and each
+    swipe's recovery (0.35 s to 0.14 s).
+- vessel: Swordfish
+  element: Charge
+  ability: Energize
+  verdict: ok
+  reads: strike
+  seen: More Charge knocks more petals off a rival with each sword hit.
+- vessel: Swordfish
+  element: Mass
+  ability: Afterimage
+  verdict: ok
+  reads: substance
+  seen: More Mass makes the afterimage prisms bigger.
+- vessel: Swordfish
+  element: Space
+  ability: Blade Reach
+  verdict: ok
+  reads: reach
+  seen: More Space makes the sword longer, and your camera pulls back to match.
+- vessel: Thresher
+  element: Time
+  ability: Plant
+  verdict: ok
+  reads: tempo
+  seen: More Time winds the spin up to launch speed faster.
+- vessel: Thresher
+  element: Charge
+  ability: Wrecking Ball
+  verdict: ok
+  reads: strike
+  seen: 'More Charge lowers the speed at which the ball turns red: at Charge 10 it smashes at 0.6 of the resting smash speed.'
+- vessel: Thresher
+  element: Mass
+  ability: Mass Mode
+  verdict: ok
+  reads: substance
+  seen: More Mass makes the trail prisms the ball lays bigger.
+- vessel: Thresher
+  element: Space
+  ability: Winch
+  verdict: 'off'
+  reads: strike
+  note: 'A bigger biggest explosion is harm: Charge''s verb on the Space slot.'
+  seen: More Space raises the biggest explosion your banked energy can buy.
+- vessel: TigerMoth
+  element: Time
+  ability: Drop
+  verdict: ok
+  reads: tempo
+  seen: More Time shortens the drop's recharge, down to half at the top.
+- vessel: TigerMoth
+  element: Charge
+  ability: Scale Dust
+  verdict: ok
+  reads: strike
+  seen: More Charge makes the dust steal petals faster, up to ten a second.
+- vessel: TigerMoth
+  element: Mass
+  ability: Mass / Dust Mode
+  verdict: ok
+  reads: substance
+  seen: More Mass widens the wake you paint in Mass mode.
+- vessel: TigerMoth
+  element: Space
+  ability: Dust Reach
+  verdict: ok
+  reads: reach
+  seen: More Space makes the dust that falls below you longer.
+- vessel: Urchin
+  element: Time
+  ability: Slip
+  verdict: ok
+  reads: tempo
+  seen: More Time makes the phase-out last longer.
+- vessel: Urchin
+  element: Charge
+  ability: Chain Spikes
+  verdict: mixed
+  reads: reach+strike
+  note: Spikes flying further is reach (Space); the chain running deeper is the strike.
+  seen: More Charge makes each spike fly further and the chain run deeper.
+- vessel: Urchin
+  element: Mass
+  ability: Trail Rider
+  verdict: ok
+  reads: substance
+  seen: More Mass makes your own prisms grow more each time you ride over them.
+- vessel: Urchin
+  element: Space
+  ability: Track Projector
+  verdict: ok
+  reads: reach
+  seen: More Space makes the projected track longer.
+- vessel: Wrasse
+  element: Time
+  ability: Saved Boosts
+  verdict: special
+  reads: '-'
+  note: Motes.
+  seen: More Time makes Time motes turn up more often and makes each boost faster.
+- vessel: Wrasse
+  element: Charge
+  ability: Kite Ram
+  verdict: special
+  reads: '-'
+  note: 'Motes: each element makes its own motes turn up more often, one rule for all four.'
+  seen: More Charge makes Charge motes turn up more often on the kite's board.
+- vessel: Wrasse
+  element: Mass
+  ability: Mass Cluster
+  verdict: special
+  reads: '-'
+  note: Motes.
+  seen: More Mass makes Mass motes turn up more often on the kite's board.
+- vessel: Wrasse
+  element: Space
+  ability: Space Blast
+  verdict: special
+  reads: '-'
+  note: Motes.
+  seen: More Space makes Space motes turn up more often and widens the hull's skim reach.

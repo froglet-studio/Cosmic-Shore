@@ -244,7 +244,7 @@ namespace CosmicShore.Gameplay
             // Unscaled, like the rest of the preview: the menu is free to touch timeScale.
             float maxStep = MaxPlausibleSpeed * Mathf.Max(Time.unscaledDeltaTime, Time.deltaTime) * 2f + 5f;
             // Sampled every frame, ahead of every skip below, so the probe's next segment is one frame long.
-            bool probeFlew = _probe.Advance(_pilot, maxStep * maxStep, out var probePrev, out var probeCur);
+            int probesFlew = _probe.Advance(_pilot, maxStep * maxStep);
             if (!_hasLastPosition)
             {
                 _lastPosition = cur;
@@ -266,7 +266,8 @@ namespace CosmicShore.Gameplay
 
             var ring = _rings[ringIndex];
             if (!ring) return;
-            if (!ring.CrossedMouth(prev, cur) && !(probeFlew && ring.CrossedMouth(probePrev, probeCur))) return;
+            if (!ring.CrossedMouth(prev, cur) && !(probesFlew > 0 && _probe.AnyCrossed(ring, static (r, a, b) => r.CrossedMouth(a, b))))
+                return;
 
             _raceThreaded++;
             Threaded++;

@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-11-every-dying-spindle-now-leaves-a-cytopla-a301c9",
+  "to": "Andrew",
+  "by": "Garrett",
+  "date": "2026-12-11T02:08:12+00:00",
+  "area": "Ecology: cells, flora and fauna",
+  "summary": "Every dying spindle now leaves a cytoplasm shard (was one in five), and growing spindles draw limb shards back in (SnowChanger.TakeMorphedShard)",
+  "why": "Garrett 2026-12-11: spindles grow from shards and decay into them; the lane should not block this",
+  "branch": "claude/shard-spindles-1796953646",
+  "lane": "Ecology",
+  "commit": "d2c82b3b5",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/Cytoplasm/SnowChanger.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Spindle.cs"
+  ]
+}
