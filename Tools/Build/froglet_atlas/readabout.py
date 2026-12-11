@@ -31,7 +31,8 @@ SKIP_VIEWS = {"docs", "time", "code", "players"}
 SKIP_KINDS = {("team", "approval"), ("figma", "event"), ("figma", "month"), ("drive", "build"), ("studio", "pr"),
               ("people", "pr"), ("people", "month"), ("people", "year"), ("people", "kind"), ("people", "lane"),
               ("people", "loop"), ("people", "dir"), ("people", "reviewee"), ("tests", "scene"),
-              ("decisions", "decision"), ("decisions", "move"), ("notion", "month"), ("tasks", "call")}
+              ("decisions", "decision"), ("decisions", "move"), ("notion", "month"), ("tasks", "call"),
+              ("loops", "kit")}  # a kit slot stands in for the vessel picked under the map: its reading is the vessel's
 GAME_PARTS = ("G:", "V:", "A:", "E:", "L:", "sys:", "lore:", "kit:", "pilot:", "learn:", "concept:")
 CODE_PARTS = ("asset:", "asm:", "d:", "f:", "t:")
 WORK = ("lane:", "area:", "skill:", "tool:", "wf:", "test:", "qa:", "exp:", "job:", "I:", "risk:", "law:", "finding:",

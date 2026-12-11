@@ -190,6 +190,11 @@ def link_views(views: list[fa.View]) -> tuple[dict, int]:
         for id, r in list(v.records.items()):
             for name, lst in list(r.get("r", {}).items()):
                 back = fa.REVERSE.get(name)
+                if name == "loops" and not id.startswith(CODE_PREFIXES):
+                    # code names its loops and a loop lists that code (`code`); anything else that names a loop lands
+                    # on the loop under the view it comes from ("@players" reads "In Players"), or not at all when the
+                    # view says so (the Loops view sums persona steps up itself)
+                    back = getattr(v, "loops_back", "@" + v.id)
                 for t in lst:
                     holders = owner.get(t)
                     if id.startswith("bucket:") and holders:
