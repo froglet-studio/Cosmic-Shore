@@ -397,6 +397,40 @@ terms:
   avoid:
   - [work bench, workbench]
   see: [vessel-workbench, rework, work-order]
+- id: tasks-page
+  term: Tasks page
+  group: bench
+  is: The atlas page where the team does its project management (moved from Notion on 2026-12-11) - a board by
+    status, a list, everyone's open work, jogs, and the calls inbox. Every change is live for everyone and kept in the
+    atlas database; the daily steward run folds it into the repo.
+  code: tasks.html (page/tasks.html), Docs/LoopAtlas/TASKS.md, Tools/Build/froglet_atlas/fetch_tasks.py
+  aka: [task board]
+  see: [task, jog, calls-inbox, database, build-order]
+- id: task
+  term: task
+  group: bench
+  is: One piece of work on the Tasks page - a title, a status, who it is assigned to, a priority, a jog, and what in
+    the game it is about. Not a build order (that is a Planned item being built) and not a scheduled task.
+  code: the atlas database tasks/<id>; Docs/LoopAtlas/views-in/tasks/tasks.json; id pm:<id> in the atlas
+  aka: [issue, ticket]
+  see: [tasks-page, jog]
+- id: jog
+  term: jog
+  group: bench
+  is: Froglet's sprint - a stretch of work the team plans tasks into (Q4J3, Sprint, Vlater for later). One jog is the
+    current jog.
+  code: the atlas database taskmeta/jogs; id jog:<name>
+  aka: [sprint, milestone]
+  see: [task]
+- id: calls-inbox
+  term: calls inbox
+  group: bench
+  is: The part of the Tasks page where a team call's notes are pasted, each line is marked (make task, send to
+    Garrett/Caleb, update document, addressed, ignore), and Claude drafts tasks from the marked lines for a person to
+    confirm.
+  code: tasks.html "Calls inbox"; the atlas database calls/<id> and triage/<id>
+  aka: [notes staging area]
+  see: [task, tasks-page]
 - id: vessel-workbench
   term: Vessel workbench
   group: bench

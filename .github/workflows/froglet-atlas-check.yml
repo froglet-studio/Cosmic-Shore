@@ -91,6 +91,8 @@ jobs:
         run: python Tools/Build/atlas_keeper.py self-test
       - name: Canon (Docs/Canon is sound; departures no finding carries yet are listed, not failed)
         run: python Tools/Build/froglet_atlas canon
+      - name: The task snapshot (no unknown status, no email or Notion user id; Docs/LoopAtlas/TASKS.md)
+        run: python Tools/Build/froglet_atlas/fetch_tasks.py --check
       - name: Every view builds and validates (and GLOSSARY.md matches glossary.yaml; phrases to avoid are warnings)
         run: python Tools/Build/froglet_atlas check
       - name: The page's script parses
