@@ -1906,6 +1906,12 @@ function paneRender() {
     };
     h = `<p class="lede">Six players walked through the loops for ${Math.ceil(hz / 7)} weeks, as the game is today and with the proposals. Each bar is a day they played; red days hit a hole. Press Walk to play one path on the map: the map follows them loop to loop and dims the loops they never reach.</p>` +
       jn.map((p, pi) => `<div class="jrow"><div><b>${esc(p.n)}</b><div class="who">${esc(p.dev)}${p.dv && p.dv.length ? ' · drivers: ' + esc(p.dv.join(', ')) : ''}</div></div><div>${Object.entries(p.L).map(([lay, l]) => lane(pi, lay, l)).join('')}</div></div>`).join('');
+    // what they run into: every hole a walk hits today, by how many players hit it, where, and whether the proposals clear it
+    const hit = {};
+    jn.forEach(p => { for (const [lay, l] of Object.entries(p.L)) for (const x of l.s) if (x[6]) { const e = hit[x[6]] || (hit[x[6]] = {now: new Set(), prop: new Set(), loops: new Set(), n: 0}); (lay === 'now' ? e.now : e.prop).add(p.n.split(',')[0]); if (lay === 'now') { e.loops.add(lr.jl[x[0]]); e.n++; } } });
+    const rows = Object.entries(hit).filter(([, e]) => e.now.size).sort((a, b) => b[1].now.size - a[1].now.size || b[1].n - a[1].n);
+    if (rows.length) h += `<div class="th"><b>What they run into today</b> <span>${rows.length}</span> <em>each hole a walk hits, by how many of the six hit it; the last line says whether the proposals clear it</em></div>` +
+      rows.map(([t, e]) => `<div class="hrow"><div>${[...e.loops].filter(id => rec('loops', id)).map(id => name(id, rec('loops', id))).join('')}</div><div><p><b>${esc(t)}</b> ${esc([...e.now].join(', '))}${e.n > e.now.size ? ` <span class="muted">(${e.n} times)</span>` : ''}</p><p class="${e.prop.size ? 'fill' : 'muted'}">${e.prop.size ? 'Still hit with the proposals by ' + esc([...e.prop].join(', ')) : 'Cleared by the proposals ✓'}</p></div></div>`).join('');
     if (A.views.players) h += `<p class="muted">Every step, with what moved them, is in the <button class="ln" data-pl="1">Players view ↗</button>.</p>`;
   } else if (LB.pane === 'holes') {
     const V = A.views.loops, holes = Object.entries(V.recs).filter(([, r]) => r.k === 'hole');
