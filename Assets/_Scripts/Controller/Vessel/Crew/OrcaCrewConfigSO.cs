@@ -90,18 +90,18 @@ namespace CosmicShore.Gameplay
         [SerializeField, Min(0f)] float mouseAimRadiansPerPixel = 0.0035f;
 
         [Header("Missiles (flown by the gunner that released them)")]
-        [Tooltip("lab missileSpeed: u/s at Charge 0 (x missileScale).")]
+        [Tooltip("lab missileSpeed: u/s at rest (x missileScale, a Time channel).")]
         [SerializeField, Min(1f)] float missileSpeed = 180f;
-        [Tooltip("lab missileTurn: deg/s at full stick, at Charge 0 (x missileScale).")]
+        [Tooltip("lab missileTurn: deg/s at full stick, at rest (x missileScale, a Time channel).")]
         [SerializeField, Min(1f)] float missileTurn = 150f;
-        [Tooltip("lab kCharge: missile speed and turn both scale by this. 1 at rest; the lab's kCharge 0.6 is 1.4 at level 10.")]
-        [SerializeField] ElementalFloat missileScale = ElementalFloat.Multiplier(1f, 1.4f, Element.Charge, 0.5f);
+        [Tooltip("Time (tempo): missile speed and turn both scale by this. 1 at rest, 1.4 at level 10 (the lab's kCharge 0.6; the channel moved from Charge to Time on 2026-12-11, canon finding:tempo-leaks, same numbers).")]
+        [SerializeField] ElementalFloat missileScale = ElementalFloat.Multiplier(1f, 1.4f, Element.Time, 0.5f);
         [Tooltip("lab missileLife: a missile bursts this long after launch (s). Garrett 2026-10-20: \"explode on contact or after 5 seconds\".")]
         [SerializeField, Min(0.25f)] float missileLife = 5f;
         [Tooltip("lab launchCd: a turret's reload after its missile ends (s).")]
         [SerializeField, Min(0f)] float launchCooldown = 0.6f;
-        [Tooltip("lab blastR x Space: the burst's radius (u). 30 at rest (AOEExplosion MaxScale 60 is twice it); the lab's kSpace 0.8 is 46 at level 10.")]
-        [SerializeField] ElementalFloat blastRadius = ElementalFloat.Multiplier(30f, 46f, Element.Space, 15f);
+        [Tooltip("Charge (strike): the burst's radius (u). 30 at rest (AOEExplosion MaxScale 60 is twice it), 46 at level 10 (the lab's kSpace 0.8; the channel moved from Space to Charge on 2026-12-11, canon finding:strike-in-space, same numbers).")]
+        [SerializeField] ElementalFloat blastRadius = ElementalFloat.Multiplier(30f, 46f, Element.Charge, 15f);
         [Tooltip("lab blastTime: seconds the burst takes to reach full size (AOEExplosion's own ExplosionDuration is 3 s). What it takes from a rival hull is the explosion's own vessel effect (VesselCombatHitByMissileBlast: petals, a scored hit).")]
         [SerializeField, Min(0.05f)] float blastSeconds = 0.5f;
         [Tooltip("lab: a crystal within this of a flown missile is collected for the hull (u; the lab's 81 = 9 squared).")]
@@ -213,8 +213,8 @@ namespace CosmicShore.Gameplay
         [SerializeField, Min(0.1f)] float bombFuse = 10f;
         [Tooltip("Seconds after a bomb bursts before the next can be thrown: still one bomb at a time, then this wait (Garrett 2026-11-19 amended his 2026-10-21 \"no cooldown\" rule for Broadside balance). 0 = no wait, the shipped round-6 behaviour.")]
         [SerializeField, Min(0f)] float bombRearmSeconds = 0f;
-        [Tooltip("lab bombBlastR x Space: the blast radius (u). 50 at rest (the Grizzly's mid-charge MaxScale 100); the lab's kSpace 0.8 is 76.7 at level 10.")]
-        [SerializeField] ElementalFloat bombBlastRadius = ElementalFloat.Multiplier(50f, 76.666667f, Element.Space, 25f);
+        [Tooltip("Charge (strike): the blast radius (u). 50 at rest (the Grizzly's mid-charge MaxScale 100), 76.7 at level 10 (the lab's kSpace 0.8; the channel moved from Space to Charge on 2026-12-11, canon finding:strike-in-space, same numbers).")]
+        [SerializeField] ElementalFloat bombBlastRadius = ElementalFloat.Multiplier(50f, 76.666667f, Element.Charge, 25f);
         [Tooltip("The bomb's projectile scale (GrizzlyTriggerBombConfig 2.5-5 by charge; the middle).")]
         [SerializeField, Min(0.1f)] float bombScale = 3.75f;
         [Tooltip("The bomb's colour (the Grizzly's danger red).")]
