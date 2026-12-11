@@ -198,6 +198,11 @@ without a line in its generator:
 
 ## 5. How the page puts it together
 
+- **First-run tour**: a newcomer's first visit spotlights six controls in turn (For you, zoom, the card, Find, the
+  layer menu, Insights), one sentence each, from `model/tour.yaml` (checked by `froglet_atlas/tour.py`, in
+  `atlas.json` as `tour`). It shows once per browser after the landing renders; a link to one card only offers it in a
+  toast, and anything the person does first puts it off to the next visit. Esc skips; the `?` button (or the ? key)
+  opens it again with every keyboard shortcut. Edit the words in the YAML, never in the page.
 - **Choosing a view**: the top bar names the view you are in, under its shelf, and the views you used last. Click
   the name or press V for the view picker: every view on one of five shelves by the question it answers
   (`model/shelves.yaml`, in `atlas.json` as `shelves`), the atlas's other pages beside them, a description of the
