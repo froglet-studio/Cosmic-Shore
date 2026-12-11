@@ -31063,3 +31063,15 @@ EditMode tests, any render, the profiler.
 - [ ] `foldDrops` off on `QuasicrystalStarShieldConfig`: drops shed one debris piece again.
 - [ ] Browser Toybox or any build without Entities Graphics: star-shield drops shed debris (the fold is entity-path only) and nothing is drawn wrong.
 - [ ] Profiler, Quasicrystal Lab with the field on: compare a frame that drops shields with `foldDrops` on and off (frame time, GC Alloc, entity count). Expected: no debris entity on a fold, and no closure allocated by a colour transition that has no callback; note what a drop and an engage still allocate. If the cost allows, raise `maxChangesPerSecond` above 12 and note the value that holds frame time.
+
+## Grizzly element grammar: Dig In refill to Time, dug-in bomb blast on Charge, bomb throw on Space (2026-12-11)
+
+Not run in the Unity editor (canon findings empty-scalings and tempo-leaks). `dugInFill` reads Time (x2 -> x5, numbers
+kept); `GrizzlyTriggerBombConfigSO.dugInBlast` (Charge, x1 -> x1.5) widens a bomb fired while dug in;
+`throwReach` (Space, x1 -> x1.35) multiplies the bombs' 180 u/s muzzle speed. The retired cannon lost its Space blast
+scaling; its Space 5 gate stays (the bombs already spare the own domain). Unity reference compile only.
+
+- [ ] Toybox, Grizzly, Time 0 vs Time 10: dig in after a Rush - the energy bar refills visibly faster at Time 10; Charge 10 alone no longer changes it.
+- [ ] Charge 10: dig in, full-squeeze a bomb, freeze and blow it - the blast is about 1.5x wider than the same bomb fired while flying.
+- [ ] Space 0 vs Space 10 in flight: a bomb visibly outruns the hull faster at Space 10 and is still easy to track; freeze and blow still work.
+- [ ] Two clients: a dug-in Charge 10 bomb blasts the same size on both machines.

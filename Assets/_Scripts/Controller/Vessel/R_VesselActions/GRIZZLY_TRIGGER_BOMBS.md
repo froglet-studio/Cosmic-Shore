@@ -451,9 +451,17 @@ Not run in the editor — no Unity in the authoring sessions. Steps:
   its authored scale. Zeroing `_Spread` in the core's property block would make the table's sizes
   true, at the cost of shrinking every bomb — a look decision, not made here.
 
-- **No element scales the trigger bombs** — the four elements are spoken for (Space = cannon, Mass
-  = weapon systems, Charge = Dig In, Time = Rush). Candidates for design: Space on blast scale,
-  Time on ammo regen.
+- **Two elements scale the trigger bombs (2026-12-11, canon findings empty-scalings and tempo-leaks).**
+  **Space** (this card) is the throw's reach: `throwReach` multiplies `projectileSpeed`, x1 at rest
+  (180 u/s) to x1.35 at Space 10 (243 u/s, under the 250 the design owner called too fast on
+  2026-10-16); it moved here from the retired charged cannon's explosion size. **Charge** (the Dig In
+  card) is the bombardment: `dugInBlast` widens the blast of a bomb fired while dug in, x1 to x1.5.
+  Both read the owner's level (`EvaluateAsOwner`) so every peer flies and sizes the same bomb. Blast
+  width stays Charge's (the fleet's reading, `Docs/Canon/grammar.yaml`), not Space's.
+- **Space 5 (Safe Detonation) is still gated on the retired cannon** (`GrizzlyChargedShotActionExecutor`).
+  It was not moved: the bombs already spare the pilot's own domain at every level
+  (`AffectSelfOverride = false`), so on the bombs the upgrade would grant nothing. A new Space 5 for
+  the bombs is a design call (an open slot), not made here.
 - **No per-trigger HUD pips** beyond the Ammo bar. `OnBombStateChanged` / `OnBombFired` /
   `OnBombDetonated` are the hooks — a hanging bomb is a good candidate for one (it is easy to
   forget which trigger has a bomb out).
