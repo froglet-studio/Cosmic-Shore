@@ -20,7 +20,8 @@ exactly the things a rushed ship drops, so they are the things this mode keeps w
 
 **Start with the triage** (`python3 Tools/Build/ship_triage.py`, `/ship` §0.0): its `depth` line measures the refusal
 rules below for you, and its trap and LAB / CODEX lines say what this branch still needs. Start the gates in the
-background straight away. **End with `/ship` §6.5** (offer the hand-off) on a GO.
+background straight away. **End with `/ship` §6.5** (offer the hand-off) on a GO, then §6.6 (suggest archiving the thread once everything is
+done).
 
 ## Refuse the fast lane when
 

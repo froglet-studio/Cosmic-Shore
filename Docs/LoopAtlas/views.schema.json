@@ -380,6 +380,10 @@
         "lanes": "laneOf",
         "needs": "neededBy",
         "neededBy": "needs",
+        "governs": "governedBy",
+        "abstracts": "abstractedBy",
+        "cites": "citedBy",
+        "breaks": "brokenBy",
         "worksOn": "work",
         "work": "worksOn"
       }

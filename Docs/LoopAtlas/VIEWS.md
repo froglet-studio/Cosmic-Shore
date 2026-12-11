@@ -80,6 +80,7 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `learn:` | a concept or fact of the Onboarding tree (`Docs/Onboarding/concepts.yaml` id) | `learn:petals`, `learn:fact-pvp` | onboarding view |
 | `pm:` `jog:` `call:` | a task of the team's project management (`pm:JOG-<Notion ID>` imported, `pm:T-<id>` added on the Tasks page), a jog (sprint), a team call whose notes were triaged (`call:<date>`) | `pm:JOG-1415`, `call:2026-12-02` | tasks view (`views-in/tasks/`, `TASKS.md`) |
 | `term:` | a word of the atlas's glossary (`glossary.yaml`) or of the loop ladder (`term:tiers/<n>`, `term:drivers/<id>`) | `term:workbench` | terms view |
+| `law:` `finding:` `canon:` | a law of the canon (`Docs/Canon/laws.yaml`), a finding (where the game departs from one), and the Canon view's own records (`canon:check/<id>`, `canon:grammar/<Vessel>/<Element>`, `canon:faction/<type>`) | `law:element-grammar`, `finding:two-arks` | canon view |
 
 A generator that needs a new kind of thing adds a prefix here in the same PR. A view may hold ids it does not own
 (the fleet view places `f:` files under a vessel); it then writes only `p`/`c` for them, never their card, and the page
@@ -140,6 +141,11 @@ view when that view knows the reverse name (`views.schema.json` `$defs.reverse`)
 | `needs` | `neededBy` | a prerequisite: what must be understood first (Onboarding view; drawn as an arrow down to it) |
 | `worksOn` | `work` | a task of the team's project management and the vessels, modes and loops it is about (tasks view; on a vessel's card: its open and finished tasks) |
 | `same` | `same` | weaker than `x`: closely matching things in another source (a Notion page about a loop) |
+| `governs` | `governedBy` | a law of the canon that applies to it (the card shows it under "Canon") |
+| `abstracts` | `abstractedBy` | the ledger rules a law generalises |
+| `cites` | `citedBy` | a dated source, in any medium, that a law or finding rests on |
+| `breaks` | `brokenBy` | the law a finding departs from |
+| `near` | (none) | closest across sources: written by the build (Adamic-Adar over every relation, hubs skipped), at most 3 cards in other views |
 
 ## 5. How the page puts it together
 
@@ -412,3 +418,4 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Tasks | `tasks` | The team's project management (moved from Notion, `TASKS.md`): Open work by jog (the current jog first) > status > each task (`owner` the people, `worksOn` the vessels, modes and loops it names, `in` the call it came from); Finished; Team calls. Lens `open-tasks`. Edited live on the Tasks page (`tasks.html`) | `tasks.py` + `views-in/tasks/` (`fetch_tasks.py`) | built |
 | Studio | `studio` | Open PRs by person (CI halos, the code they change; tokens on every view) and the atlas's own measures | `studio.py` + `views-in/studio/` (`fetch_studio.py`) | built |
 | Instrumentation | `data` | Event families > events (sent, or proposed by a loop's `measure`), KPIs, blind spots (Current loops nothing measures); `measures` links to loops; live lenses by mode, vessel and loop | `data.py` + `instrumentation.yaml` + `views-in/analytics/` (`fetch_analytics.py`) | built; live numbers wait on a key |
+| Canon | `canon` | The laws every part of the game answers to (by theme; each `abstracts` its ledger rules, `cites` dated sources in every medium, `governs` what it applies to), Findings on the Proposed layer (by kind; each `breaks` a law and is pinned with `riskTo`/`questionOf` to its cards), the Checks with what they found, the element grammar (a verdict per ability slot) and the 2025 board's faction work; lens `canon-tension` | `canon.py` + `Docs/Canon/` (`froglet_atlas canon`) | built (15 laws, 21 findings) |
