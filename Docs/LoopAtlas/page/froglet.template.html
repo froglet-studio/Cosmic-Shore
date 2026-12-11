@@ -2541,21 +2541,25 @@ function drawLearn(p, X, Y, R) {
   if (p.kind !== 'node' || p.vid !== 'onboarding' || R < 6 || !obIsConcept(p.id)) return;
   const passed = !!OB.mine[p.id], ready = !passed && obReady(p.id);
   if (!passed && !ready) return;
-  g.save(); g.lineWidth = Math.max(1.5, Math.min(4, R / 14)); g.strokeStyle = passed ? CSS.good : CSS.cta; if (ready) g.setLineDash([Math.max(3, R / 10), Math.max(3, R / 12)]);
+  // learned is quiet (a soft ring and tick); what to learn next is the call to action (Garrett 2026-12-11: "the next thing to
+  // learn should be the call to action. Something learned doesn't make sense as a call to action")
+  g.save(); g.lineWidth = Math.max(1.5, Math.min(4, R / 14)) * (ready ? 1.5 : 1); g.strokeStyle = passed ? CSS.soft : CSS.cta; if (passed) g.globalAlpha = 0.7;
   g.beginPath(); g.arc(X, Y, R + g.lineWidth * 1.6, 0, 6.2832); g.stroke(); g.setLineDash([]);
   if (passed && R > 10) { const a = -Math.PI / 4, bx = X + R * Math.cos(a), by = Y + R * Math.sin(a), br = Math.max(6, Math.min(12, R / 6));
-    g.fillStyle = CSS.good; g.beginPath(); g.arc(bx, by, br, 0, 6.2832); g.fill(); g.strokeStyle = CSS['on-cta']; g.lineWidth = Math.max(1.5, br / 4);
+    g.globalAlpha = 1; g.fillStyle = CSS.soft; g.beginPath(); g.arc(bx, by, br, 0, 6.2832); g.fill(); g.strokeStyle = CSS.bg; g.lineWidth = Math.max(1.5, br / 4);
     g.beginPath(); g.moveTo(bx - br * 0.45, by); g.lineTo(bx - br * 0.1, by + br * 0.38); g.lineTo(bx + br * 0.5, by - br * 0.35); g.stroke(); }
   g.restore();
 }
+// the next thing to learn is the one call to action on the Onboarding view (a learned concept never wears it)
+function obNextChip(id) { return chipFor(id, 'onboarding').replace('class="chip"', 'class="chip go"'); }
 function obName(uid) { if (WB.me && uid === WB.me.id) return 'You'; return TOG.names[uid] || 'Someone'; }
 function learnHTML(p, r) {
   const q = r.quiz || {};
   if (p.id === 'onboarding') {
     const all = obConcepts(), mine = all.filter(id => OB.mine[id]), next = all.filter(id => obReady(id));
-    return `<p>${md(r.d || '')}</p><h2>Your progress</h2><div class="split" title="${mine.length} of ${all.length} concepts passed"><i style="width:${all.length ? (100 * mine.length / all.length).toFixed(1) : 0}%;background:var(--good)"></i></div>
-      <p class="muted">${mine.length} of ${all.length} concepts passed. A green ring marks what you passed; a dashed ring marks what you are ready for.</p>
-      ${next.length ? `<h2>Ready for you · ${next.length}</h2><div>${next.map(id => chipFor(id, 'onboarding')).join('')}</div>` : ''}
+    return `<p>${md(r.d || '')}</p><h2>Your progress</h2><div class="split" title="${mine.length} of ${all.length} concepts passed"><i style="width:${all.length ? (100 * mine.length / all.length).toFixed(1) : 0}%;background:var(--soft)"></i></div>
+      <p class="muted">${mine.length} of ${all.length} concepts passed. A bright ring marks what to learn next; a quiet ring with a tick marks what you passed.</p>
+      ${next.length ? `<h2>Learn next · ${next.length}</h2><div>${next.map(id => obNextChip(id)).join('')}</div>` : ''}
       <p><button class="act" data-prof="">Open your profile</button></p>`;
   }
   if (q.kind === 'fact') return `<p class="muted">A fact. It is stated, not tested, and assumes you understand what it points to.</p><p>${md(r.d || '')}</p>`;
@@ -2565,7 +2569,7 @@ function learnHTML(p, r) {
     <h2>2 · Examples</h2><ul class="learn">${(q.ex || []).map(e => `<li>${md(e)}</li>`).join('')}</ul><div id="obex"></div><button class="act" id="obmore" title="A new worked example, drawn from the same generators as the test">Another example ↻</button>
     <h2>3 · Test</h2><p class="muted">${q.pass || 5} questions drawn at random${qn ? ` from the ${esc(qn)} it can ask` : ''}. All ${q.pass || 5} right is a pass.</p>
     ${unmet.length && !me ? `<p class="muted">Understand these first: ${unmet.slice(0, 8).map(id => chipFor(id, 'onboarding')).join('')}</p>` : ''}
-    ${me ? `<p><span class="chip st"><i class="dot" style="background:var(--good)"></i>You passed it ${esc(me.slice(0, 10))}</span></p>` : ''}
+    ${me ? `<p><span class="chip st"><i class="dot" style="background:var(--soft)"></i>You passed it ${esc(me.slice(0, 10))}</span></p>` : ''}
     <p><button class="chip go" id="obtest" style="background:var(--cta);color:var(--on-cta);border-color:var(--cta);font-weight:700">${me ? 'Take it again' : 'Take the test'}</button></p>
     <h2>4 · Passed by · ${passers.length}</h2><div>${passers.length ? passers.map(u => `<button class="chip" data-prof="${esc(u)}" title="Passed ${esc(OB.all[u].passed[p.id].slice(0, 10))}">${esc(obName(u))}</button>`).join('') : `<span class="muted">${OB.db ? 'Nobody yet. Be the first.' : 'Open the atlas full page, signed in, to see who passed it.'}</span>`}</div>`;
 }
@@ -2619,9 +2623,9 @@ async function openProfile(uid) {
   pop.innerHTML = `<div class="sv"><b style="flex:1">${esc(name)}</b><button class="act" id="profclose" title="Close">×</button></div>
     ${self && uid ? `<p class="muted">Your role: <b>${esc(roleName(myRole()))}</b>${ACC.data ? ' · ' + esc(((ACC.data.roles || []).find(x => x.id === myRole()) || {}).is || '') : ''}<br>Your atlas id: <code>${esc(uid)}</code> (a core member puts it in Docs/LoopAtlas/model/access.yaml to give you a role).</p>` : ''}
     ${!uid ? `<p class="muted">Not signed in: this is what this browser kept. Open the atlas full page, signed in, to keep it with your account.</p>` : ''}
-    ${sec('Learned', `${got.length} of ${all.length}`, `<div class="split"><i style="width:${all.length ? (100 * got.length / all.length).toFixed(1) : 0}%;background:var(--good)"></i></div>` +
-      (got.length ? `<div>${got.map(id => `<button class="chip go" data-view="onboarding" data-id="${esc(id)}" title="Passed ${esc(passed[id].slice(0, 10))}">${esc(labelOf('onboarding', id))}</button>`).join('')}</div>` : '<p class="muted">No tests passed yet.</p>'))}
-    ${next.length ? sec('Ready next', next.length, `<div>${next.map(id => `<button class="chip" data-view="onboarding" data-id="${esc(id)}">${esc(labelOf('onboarding', id))}</button>`).join('')}</div>`) : ''}
+    ${sec('Learned', `${got.length} of ${all.length}`, `<div class="split"><i style="width:${all.length ? (100 * got.length / all.length).toFixed(1) : 0}%;background:var(--soft)"></i></div>` +
+      (got.length ? `<div>${got.map(id => `<button class="chip" data-view="onboarding" data-id="${esc(id)}" title="Passed ${esc(passed[id].slice(0, 10))}">${esc(labelOf('onboarding', id))}</button>`).join('')}</div>` : '<p class="muted">No tests passed yet.</p>'))}
+    ${next.length ? sec('Learn next', next.length, `<div>${next.map(id => `<button class="chip go" data-view="onboarding" data-id="${esc(id)}">${esc(labelOf('onboarding', id))}</button>`).join('')}</div>`) : ''}
     ${sec('Did on the atlas', pins.length + reqs.length + decs.length, (pins.length + reqs.length + decs.length) ? `<ul class="learn">${
       pins.map(x => ({at: x.at, h: `Commented on <a data-view="${esc(x.view)}" data-id="${esc(x.on)}" style="cursor:pointer">${esc(labelOf(x.view, x.on))}</a>: ${esc(x.text.slice(0, 90))}`})).concat(
       reqs.map(x => ({at: x.at, h: `Asked to ${esc(x.step)} ${esc(x.name || x.target || x.on)}`})), decs.map(x => ({at: x.at, h: `Decided: ${esc(x.step)} ${esc(x.target)}`})))
