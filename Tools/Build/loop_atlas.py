@@ -812,6 +812,16 @@ def gather(folder: Path, names: dict, model: dict, ledger: list[dict],
         out.append({"id": rid, "step": "rework", "target": vessel_rework.new_id(r.get("vessel", ""), rid),
                     "vessel": r.get("vessel", ""), "changes": r.get("changes") or {}, "name": r.get("name", ""),
                     "note": r.get("note", ""), "by": name(r.get("by")) or "a teammate"})
+    # ideas go in before decisions too, so pressing Start on an idea just proposed (an enact in the same run) finds it
+    for rid, r in sorted(reqs.items(), key=lambda kv: kv[1].get("at", "")):
+        if rid in done or r.get("step") != "idea":
+            continue
+        if why := allowed(r.get("by"), "idea"):
+            hand.append(f"idea {rid} not applied: {why}")
+            continue
+        out.append({"id": rid, "step": "idea", "target": r["target"], "area": r.get("area", ""), "name": r.get("name", ""),
+                    "note": r.get("note", ""), "by": name(r.get("by")) or "a teammate",
+                    **{k: r[k] for k in ("on", "from") if r.get(k)}})
     # signed moves: moves/<author id> {list: [{id, step, target, note, at}]}; the database lets only the author write
     # their own document, so the author is the document's id, not a `by` the page wrote
     signed = {}
@@ -838,15 +848,6 @@ def gather(folder: Path, names: dict, model: dict, ledger: list[dict],
             continue
         out.append({"id": did, "step": d["step"], "target": d["target"], "by": name(d["by"]),
                     "note": d.get("note") or None, "why": d.get("note") or None})
-    for rid, r in sorted(reqs.items(), key=lambda kv: kv[1].get("at", "")):
-        if rid in done or r.get("step") != "idea":
-            continue
-        if why := allowed(r.get("by"), "idea"):
-            hand.append(f"idea {rid} not applied: {why}")
-            continue
-        out.append({"id": rid, "step": "idea", "target": r["target"], "area": r.get("area", ""), "name": r.get("name", ""),
-                    "note": r.get("note", ""), "by": name(r.get("by")) or "a teammate",
-                    **{k: r[k] for k in ("on", "from") if r.get(k)}})
     for nid, n in sorted(notes.items(), key=lambda kv: kv[1].get("at", "")):
         if (verdicts.get(nid) or {}).get("s") != "accepted" or nid in done:
             continue
@@ -1154,6 +1155,8 @@ def _lifecycle_test() -> int:
         todo, _ = gather(db, {"u_g": "Garrett", "u_s": "Sam"}, assemble(md), read_ledger(ledger), acc)
         if sorted((d["id"], d["step"], d["by"]) for d in todo) != [("g1", "drop", "Garrett"), ("g3", "idea", "Sam")]:
             problems.append(f"gather took the wrong moves (a request is not a decision; applied ones skip): {todo}")
+        if [d["id"] for d in todo].index("g3") > [d["id"] for d in todo].index("g1"):
+            problems.append("gather put a decision before an idea: an enact on an idea just proposed would find nothing")
 
         # owners approve graduation in their area: an editor who is not the owner goes to the hand list
         for coll, did, data in (("decisions", "o1", {"step": "plan", "target": "test.g", "by": "u_s"}),
