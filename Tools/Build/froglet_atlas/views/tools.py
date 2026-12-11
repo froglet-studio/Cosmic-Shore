@@ -1,8 +1,9 @@
 """Tools view: what the studio builds the game with.
 
-tools > Most used (top 10 skills and build tools by PRs naming them) ; tools > Skills by how often they are used (Used
-every day / week / this month / ...; .claude/skills/*/SKILL.md: what each is for, usage from
-Docs/LoopAtlas/views-in/skills/usage.json, the tools, docs and skills it names) ; tools > Build tools
+tools > Most used (the top 10 skills and build tools by pull requests naming them, from
+Docs/LoopAtlas/views-in/skills/usage.json) ; tools > Skills by how often they are used (one relation box per rhythm:
+Used every day / every week / this month / ...) ; then one group per subject. Skills (.claude/skills/*/SKILL.md: what
+each is for, its usage facts, the tools, docs and skills it names) ; tools > Build tools
 (Tools/Build/*.py by family: author_*, audit_*, check_*, ... with each one's docstring) ; tools > CI workflows
 (.github/workflows/: name, triggers, the tools each runs) ; tools > Artifacts (Docs/Artifacts/artifacts.json and every
 claude.ai artifact a doc links).
@@ -12,11 +13,12 @@ import collections
 import re
 
 import froglet_atlas as fa
+from froglet_atlas.subjects import ABOUT, SUBJECTS, TITLES, subject_of
 
-FAMILIES = [("author_", "Authoring (writes assets)"), ("audit_", "Audits"), ("check_", "Gates and checks"),
-            ("render_", "Renderers"), ("fix_", "One-shot fixes"), ("ai_", "AI"), ("loop_", "Loop Atlas"),
-            ("code_atlas", "Loop Atlas"), ("froglet_", "Loop Atlas"), ("compute", "Compute"),
-            ("vessel_", "Vessels"), ("colour", "Colour"), ("color", "Colour")]
+# what a build tool does, from its name: a fact on its card, and the page's second grouping inside a crowded subject
+DOES = [("author_", "Writes assets"), ("audit_", "Audits"), ("check_", "Gates a change"), ("render_", "Renders"),
+        ("fix_", "One-shot fix"), ("measure_", "Measures"), ("bake_", "Bakes"), ("fetch_", "Fetches a snapshot"),
+        ("learn", "Learns"), ("build_", "Builds"), ("make_", "Makes"), ("gen_", "Generates")]
 ART = re.compile(r"https://claude\.ai/artifact/([A-Za-z0-9]+)")
 
 
@@ -57,29 +59,6 @@ TIERS = [("daily", 30, "Used every day", "Named in at least 30 pull requests in 
           "commit in the last 90."),
          ("none", -1, "No use recorded in 3 months", "No pull request or commit named it in 90 days. Some are run "
           "without leaving a trace (a look-up, a hand-off); some are waiting for their first use.")]
-
-
-# What a skill is for, by its name: the sub-groups of a usage group too big to read at a glance, and the Job lens.
-JOBS = [("Shipping and review", r"^(ship|approve|refactor|reorient|trunk-doctor|to-bleeding-edge|ui-redesign-tracker"
-         r"|qa-backlog)"),
-        ("Hand-offs and lanes", r"^(handoff-|swimlanes)"),
-        ("Bugs and performance", r"^(bug-|perf-hunt|phone-hunt|proven-win)"),
-        ("Launch and builds", r"^(launch-flow|androidbuild|multiplayer)"),
-        ("Creatures and ecology", r"^(fauna|flora|ecology|spindle|bioform)"),
-        ("Vessels and AI", r"^(vessel|duo-vessel|fleet-codex|element-ability|elemental-loop|regatta|ability-icon"
-         r"|artifact-to-unity|prism-morph)"),
-        ("Games and modes", r"^(arcadegame|arenagame|EndGameConditions|cardart|ab-test)"),
-        ("Look, art and design", r"^(frogma|colour-set|world-look|unity-look|pilot-|sound-brief|asset-surgery)"),
-        ("Atlas, docs and decks", r"^(loop-atlas|froglet-atlas|froglet-skills|cosmic-shore-deck)"),
-        ("Engine, labs and compute", r"^(amoebius|labmaker|compute|froglet-compute|ambitious)")]
-SPLIT_OVER = 14  # a usage group with more skills than this is split by job
-
-
-def job_of(name: str) -> str:
-    return next((j for j, rx in JOBS if re.match(rx, name)), "Other skills")
-
-
-TIER_W = {"daily": 9, "weekly": 8, "monthly": 7, "quarter": 5, "none": 4}  # frequent tiers drawn larger
 
 
 def use_score(u: dict) -> float:
@@ -166,8 +145,23 @@ def most_used(v, usage: dict, s_use: dict, t_use: dict):
             f"Counted from the {usage.get('prs_opened_in_window', 0)} pull requests opened in the last "
             f"{usage.get('window_days', 90)} days (a use is a PR that names it).",
           body=body, f=[[v.get(r)["n"], f"{a} PRs in 30 days, {b} in 90"] for r, a, b in sk[:5]],
-          src="snapshot:" + USAGE, w=10)
+          src="snapshot:" + USAGE, w=14)
     v.rel("tools/most-used", "top", [r for r, _, _ in sk] + [r for r, _, _ in tl], reverse=False)
+
+
+def by_use(v, usage: dict, s_use: dict, skills: list):
+    """A card beside Most used: every skill in the box of how often it is used (it stays in its subject's circle)."""
+    boxes = collections.defaultdict(list)
+    for n in sorted(skills, key=lambda n: (-use_score(s_use.get(n, {})), n)):
+        boxes[usage_tier(s_use.get(n, {}))[0]].append(f"skill:{n}")
+    v.add("tools/by-use", "summary", "Skills by how often they are used", "tools",
+          d="Every skill in one box per rhythm: " + "; ".join(f"{name.lower()} ({len(boxes[k])})"
+                                                           for k, _, name, _ in TIERS if boxes[k])
+            + ". A use is a pull request that names the skill (see Most used).",
+          body="\n\n".join(f"**{name}**: {d}" for _, _, name, d in TIERS), src="snapshot:" + USAGE, w=14)
+    for k, _, _, _ in TIERS:
+        if boxes[k]:
+            v.rel("tools/by-use", "use_" + k, boxes[k], reverse=False)
 
 
 def build(ctx):
@@ -178,34 +172,41 @@ def build(ctx):
                                                                                          "color": "#f39a4f"},
                        "group": {"label": "Group"}, "summary": {"label": "Summary", "color": "#f7c948"}},
                 rels={"top": "Most used", "uses": "Uses", "usedBy": "Used by", "users": "Used by people",
-                      "usedIn": "Recent pull requests naming it", "docs": "Docs", "code": "Files"},
+                      "usedIn": "Recent pull requests naming it", "docs": "Docs", "code": "Files",
+                      **{"use_" + k: name for k, _, name, _ in TIERS}},
                 status=CI_STATUS,
                 src=[".claude/skills/", "Tools/Build/", ".github/workflows/", "Docs/Artifacts/artifacts.json",
                      "Docs/LoopAtlas/views-in/ci/runs.json", USAGE],
                 color="#a978f2")
     usage = ctx.json(USAGE, {}) or {}
-    t_use = usage.get("tools", {})
+    s_use, t_use = usage.get("skills", {}), usage.get("tools", {})
     tool_ids = {}
-    v.add("tools/build", "group", "Build tools", "tools", d="Python under Tools/Build/: generators, gates, readers.")
+    # the root holds one group per subject (Docs: froglet_atlas/subjects.py), each with that subject's skills, build
+    # tools, workflows and artifacts together, so "what do we have for vessels?" is one circle
+    for slug, title, about, _ in SUBJECTS:
+        v.add(f"tools/s/{slug}", "group", title, "tools", d=about)
+    v.add("tools/s/other", "group", "Everything else", "tools", d="Tools whose name and description name no subject.")
+
+    def home(name, text):
+        return f"tools/s/{subject_of(name, text) or 'other'}"
     for p in sorted(ctx.repo.joinpath("Tools/Build").glob("*.py")):
-        fam = next((t for pre, t in FAMILIES if p.stem.startswith(pre)), "Other")
-        gid = v.bucket("tools/build", f"fam/{fa.slug(fam)}", fam)
         doc = doc_of(p)
         tid = f"tool:{p.stem}"
         lines = p.read_text(errors="replace").count("\n")
-        v.add(tid, "tool", p.stem, gid, d=fa.first_sentences(doc, 2, 360) or None, body=doc[:4000] or None,
-              path=ctx.rel(p), m=tool_measures(lines, t_use.get(p.stem)), f=usage_facts(t_use.get(p.stem, {}), usage, [], tool=True) or None,
-              tg=[p.stem])
+        does = next((t for pre, t in DOES if p.stem.startswith(pre)), "Reads and reports")
+        v.add(tid, "tool", p.stem, home(p.stem, doc), d=fa.first_sentences(doc, 2, 360) or None, body=doc[:4000] or None,
+              path=ctx.rel(p), m=tool_measures(lines, t_use.get(p.stem)), tg=[p.stem],
+              f=[["Does", does]] + usage_facts(t_use.get(p.stem, {}), usage, [], tool=True))
         tool_ids[p.stem] = tid
     for d in sorted(x for x in ctx.repo.joinpath("Tools/Build").iterdir() if x.is_dir() and not x.name.startswith(("_", "."))):
-        gid = v.bucket("tools/build", "fam/packages", "Packages")
         tid = f"tool:{d.name}"
         readme = d / "README.md"
         init = d / "__init__.py"
         doc = readme.read_text(errors="replace") if readme.exists() else (doc_of(init) if init.exists() else "")
-        v.add(tid, "tool", d.name + "/", gid, d=fa.first_sentences(re.sub(r"^#.*$", "", doc, flags=re.M), 2, 360) or None,
-              path=ctx.rel(d), m=tool_measures(None, t_use.get(d.name)) or None,
-              f=usage_facts(t_use.get(d.name, {}), usage, [], tool=True) or None, tg=[d.name])
+        doc = re.sub(r"^#.*$", "", doc, flags=re.M)
+        v.add(tid, "tool", d.name + "/", home(d.name, doc), d=fa.first_sentences(doc, 2, 360) or None,
+              path=ctx.rel(d), tg=[d.name], m=tool_measures(None, t_use.get(d.name)) or None,
+              f=[["Does", "A package (a folder of tools)"]] + usage_facts(t_use.get(d.name, {}), usage, [], tool=True))
         tool_ids[d.name] = tid
     tool_rx = re.compile(r"Tools/Build/([A-Za-z0-9_]+)")
 
@@ -216,48 +217,32 @@ def build(ctx):
         docs = sorted({m for m in re.findall(r"\b(Docs/[A-Za-z0-9_./-]+\.md)", text) if ctx.exists(m)})
         if docs:
             v.rel(rid, "docs", ["f:" + d for d in docs][:40], reverse=False)
-    usage = ctx.json(USAGE, {}) or {}
-    s_use, t_use = usage.get("skills", {}), usage.get("tools", {})
-    v.add("tools/skills", "group", "Skills", "tools", w=22 if usage else None,
-          d="Claude skills in .claude/skills/, run as /<name>, grouped by how often the team uses them"
-          + (f" (pull requests that name each one, {usage['fetched'][:10]} snapshot)." if usage else "."))
-    skill_text = {}
-    for p in sorted(ctx.repo.joinpath(".claude/skills").glob("*/SKILL.md")):
-        skill_text[p.parent.name] = (p, p.read_text(errors="replace"))
+    skill_text = {p.parent.name: (p, p.read_text(errors="replace"))
+                  for p in sorted(ctx.repo.joinpath(".claude/skills").glob("*/SKILL.md"))}
     named_by = skill_refs(ctx, skill_text)
-    tier_size = collections.Counter(usage_tier(s_use.get(n, {}))[0] for n in skill_text) if usage else {}
+    # most used first, so each subject's circle lists its busiest skills first
     for name, (p, text) in sorted(skill_text.items(), key=lambda kv: (-use_score(s_use.get(kv[0], {})), kv[0])):
         m = re.search(r"^description:\s*(.+)$", text, re.M)
         desc = (m.group(1).strip().strip("'\"") if m else "")
         sid = f"skill:{name}"
         u = s_use.get(name, {})
-        tier = usage_tier(u) if usage else None
-        parent = (v.bucket("tools/skills", f"use/{tier[0]}", tier[1], d=tier[2], w=TIER_W[tier[0]]) if tier
-                  else "tools/skills")
-        if tier and tier_size[tier[0]] > SPLIT_OVER:
-            job = job_of(name)
-            parent = v.bucket(parent, f"use/{tier[0]}/{fa.slug(job)}", job, d=f"{tier[1]}: skills for {job.lower()}.")
         meas = {"lines": text.count("\n")}
         if usage:
             meas.update({U30: u.get("prs30", 0), U90: u.get("prs90", 0)})
-        v.add(sid, "skill", "/" + name, parent, d=fa.first_sentences(desc, 2, 400) or None,
+        v.add(sid, "skill", "/" + name, home(name, desc), d=fa.first_sentences(desc, 2, 400) or None,
               body=desc if len(desc) > 400 else None, path=ctx.rel(p), m=meas,
               f=usage_facts(u, usage, named_by.get(name, [])) or None,
               t=[u["created"], u.get("last") or u["created"]] if u.get("created") else None,
-              tg=[name, job_of(name)] + ([tier[1]] if tier else []), src="snapshot:" + USAGE if u else None)
+              tg=[name] + ([usage_tier(u)[2]] if usage else []), src="snapshot:" + USAGE if u else None)
         link_text(sid, text)
         if u.get("who"):
             v.rel(sid, "users", ["P:" + w for w in u["who"]], reverse=False)
         if u.get("prs"):
             v.rel(sid, "usedIn", [f"pr:{n}" for n in u["prs"]], reverse=False)
-    if usage:  # tiers in their own order, however the skills arrived
-        order = {f"bucket:tools/use/{k}": i for i, (k, *_r) in enumerate(TIERS)}
-        v.get("tools/skills")["c"].sort(key=lambda c: order.get(c, 99))
     for name, refs in named_by.items():
-        others = [f"skill:{r}" for r in refs if r in skill_text and r != name]
-        for o in others:
-            v.rel(o, "uses", f"skill:{name}")
-    v.add("tools/ci", "group", "CI workflows", "tools", d=".github/workflows/: what runs on every push and night.")
+        for r in refs:
+            if r in skill_text and r != name:
+                v.rel(f"skill:{r}", "uses", f"skill:{name}")
     runs = {w["file"]: w for w in (ctx.json("Docs/LoopAtlas/views-in/ci/runs.json", {}) or {}).get("workflows", [])}
     for p in sorted(ctx.repo.joinpath(".github/workflows").glob("*.y*ml")):
         text = p.read_text(errors="replace")
@@ -265,24 +250,23 @@ def build(ctx):
         on = re.findall(r"^\s{2}(push|pull_request|schedule|workflow_dispatch|workflow_run|release)\b", text, re.M)
         cron = re.findall(r"cron:\s*['\"]([^'\"]+)", text)
         wid = f"wf:{p.name}"
-        v.add(wid, "wf", (name.group(1).strip().strip("'\"") if name else p.stem), "tools/ci", path=ctx.rel(p),
+        wname = name.group(1).strip().strip("'\"") if name else p.stem
+        v.add(wid, "wf", wname, home(p.stem + " " + wname, text[:300]), path=ctx.rel(p),
               f=[["Runs on", ", ".join(dict.fromkeys(on)) or "—"], ["Schedule", ", ".join(cron) or "—"]]
               + ci_facts(runs.get(p.name)), m={"lines": text.count("\n")},
               st=(runs.get(p.name) or {}).get("state") if (runs.get(p.name) or {}).get("state") in CI_STATUS else None)
         link_text(wid, text)
-    v.add("tools/artifacts", "group", "Artifacts", "tools", d="claude.ai pages the team works in.")
     seen = {}
     for a in (ctx.json("Docs/Artifacts/artifacts.json", {}) or {}).get("artifacts", []):
         m = ART.search(a.get("url", ""))
         if not m:
             continue
         aid = f"artifact:{m.group(1)}"
-        gid = v.bucket("tools/artifacts", f"g/{fa.slug(a.get('group', 'Other'))}", a.get("group", "Other"))
-        v.add(aid, "artifact", a.get("title", m.group(1)), gid, d=a.get("summary"), url=a["url"],
-              path=a.get("dir"))
+        title = a.get("title", m.group(1))
+        v.add(aid, "artifact", title, home(title, (a.get("summary") or "") + " " + a.get("group", "")),
+              d=a.get("summary"), url=a["url"], path=a.get("dir"), f=[["Library shelf", a.get("group", "Other")]])
         seen[m.group(1)] = aid
     # artifacts linked from docs that the library does not list
-    other = None
     for p in [ctx.repo / "CLAUDE.md"] + ctx.files("Docs", "*.md") + ctx.files(".claude/skills", "SKILL.md"):
         if "/code-out/" in str(p):
             continue
@@ -292,22 +276,28 @@ def build(ctx):
             if key in seen:
                 v.rel(seen[key], "docs", "f:" + ctx.rel(p), reverse=False)
                 continue
-            if other is None:
-                other = v.bucket("tools/artifacts", "g/linked", "Linked from docs")
             line = text[max(0, m.start() - 160):m.start()]
             title = re.findall(r"\*\*([^*]{3,60})\*\*|\[([^\]]{3,60})\]\($", line)
-            nm = next((a or b for a, b in reversed(title)), None) or key
+            nm = next((a or b for a, b in reversed(title)), None)
             aid = f"artifact:{key}"
-            v.add(aid, "artifact", nm, other, url=m.group(0), d=fa.first_sentences(fa.plain(line), 1, 200) or None)
+            # an untitled link is named by the doc that links it, never by its bare key
+            nm = nm or f"Page linked from {p.stem if p.name != 'SKILL.md' else '/' + p.parent.name}"
+            v.add(aid, "artifact", nm, home(nm + " " + ctx.rel(p), fa.plain(line)), url=m.group(0),
+                  d=fa.first_sentences(fa.plain(line), 1, 200) or None, f=[["Library shelf", "Not in the library: linked from a doc"]])
             v.rel(aid, "docs", "f:" + ctx.rel(p), reverse=False)
             seen[key] = aid
+    for slug in [s[0] for s in SUBJECTS] + ["other"]:  # a subject with nothing in it is not drawn
+        gid = f"tools/s/{slug}"
+        if not v.records[gid].get("c"):
+            v.records.pop(gid)
+            v.records["tools"]["c"].remove(gid)
     v.lens_add("tool-lines", "Lines", {k: r["m"]["lines"] for k, r in v.records.items() if r.get("m", {}).get("lines")},
                unit="lines", scale="sqrt")
     v.lens = "tool-lines"
     if usage:
         src = f"snapshot:{USAGE} ({usage.get('fetched', '')[:10]})"
-        uses = {k: r["m"][U90] for k, r in v.records.items() if r.get("m", {}).get(U90)}
-        v.lens_add("tool-uses", f"Uses (PRs naming it, {usage.get('window_days', 90)} days)", uses, unit="PRs",
+        v.lens_add("tool-uses", f"Uses (PRs naming it, {usage.get('window_days', 90)} days)",
+                   {k: r["m"][U90] for k, r in v.records.items() if r.get("m", {}).get(U90)}, unit="PRs",
                    scale="sqrt", src=src)
         v.lens_add("tool-uses-30", "Uses (PRs naming it, 30 days)",
                    {k: r["m"][U30] for k, r in v.records.items() if r.get("m", {}).get(U30)}, unit="PRs",
@@ -318,12 +308,11 @@ def build(ctx):
                 if u.get("last") and v.has(pre + n):
                     last[pre + n] = u["last"]
         v.lens_add("tool-last-used", "Last used", last, kind="date", rollup="latest", src=src)
-        v.lens_add("skill-job", "Job (skills)", {f"skill:{n}": job_of(n) for n in skill_text}, kind="category",
-                   rollup="none")
         v.lens = "tool-uses"
         most_used(v, usage, s_use, t_use)
-    # the most used things first: Most used, Skills, then the rest as built
-    first = [x for x in ("tools/most-used", "tools/skills") if v.has(x)]
-    kids = v.get("tools")["c"]
-    v.get("tools")["c"] = first + [k for k in kids if k not in first]
+        by_use(v, usage, s_use, list(skill_text))
+        # the most used things first on the root, then the subjects
+        first = [x for x in ("tools/most-used", "tools/by-use") if v.has(x)]
+        kids = v.get("tools")["c"]
+        v.get("tools")["c"] = first + [k for k in kids if k not in first]
     return v

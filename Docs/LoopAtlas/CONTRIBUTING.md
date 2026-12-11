@@ -120,20 +120,24 @@ prompts, "the atlas database" for the store.
 ## Add a tool or skill
 
 The Tools view lists every skill (`.claude/skills/*/SKILL.md`), build tool (`Tools/Build/*`), CI workflow and
-artifact, with what each touches, read from the files themselves. So:
+artifact, with what each touches, read from the files themselves, sorted by **subject** (Vessels, Ecology, Games and
+modes, UI, AI, the atlas, ...: `Tools/Build/froglet_atlas/subjects.py`), so one circle holds everything the studio has
+for that part of the game. A tool's subject comes from its name first, then its description's opening. So:
 
 - A build tool: give the script a module docstring whose first sentence says what it does; the Tools view shows it.
+  Name it `<verb>_<subject>_...` (`author_`, `check_`, `audit_`, `render_`, `measure_`, `fix_`): the verb becomes its
+  "Does" fact. If it lands in the wrong subject, add a word to that subject in `subjects.py`.
 - A skill: a `description` that says when to use it. If the skill works on the atlas, use the glossary's words and add
   its `SKILL.md` to `LINT_GLOBS` in `Tools/Build/froglet_atlas/glossary.py`.
 - To make a tool reachable from the things it works on (a vessel, a loop), add a relation from those nodes to its
   `tool:` or `skill:` id in the view generator that owns them.
-- Usage: skills are grouped by how often the team uses them (Used every day / every week / this month / in the last 3
-  months / no use recorded; a group of more than 14 is split by job), sized by the lens "Uses (PRs naming it)", and the
-  "Most used" card on the Tools root lists the top ten skills and build tools. The counts come from the committed
-  snapshot `views-in/skills/usage.json`; refresh it with `python3 Tools/Build/froglet_atlas/fetch_skill_usage.py`
-  (needs `gh`; it fetches about 1,500 PR descriptions and 4,000 commits of history without file contents). Nothing logs
-  a skill being run, so a use is a PR or commit that names `/<skill>`, a path in its folder or one of its scripts
-  (`gates.sh` for `/ship`). A new skill's job group is a name pattern in `JOBS` in `views/tools.py`.
+- Usage: two cards open the Tools root: "Most used" (the top ten skills and build tools) and "Skills by how often
+  they are used" (a box per rhythm: used every day, every week, this month, in the last 3 months, no use recorded).
+  Every skill and tool card says how often it is used, and the lens "Uses (PRs naming it)" sizes them. The counts come
+  from the committed snapshot `views-in/skills/usage.json`; refresh it with
+  `python3 Tools/Build/froglet_atlas/fetch_skill_usage.py` (needs `gh`; it fetches about 1,500 PR descriptions and
+  4,000 commits of history without file contents). Nothing logs a skill being run, so a use is a PR or commit that
+  names `/<skill>`, a path in its folder or one of its scripts (`gates.sh` for `/ship`).
 
 ## Add a depiction
 
@@ -151,3 +155,17 @@ When you need a word the glossary does not have, add it to `Docs/LoopAtlas/gloss
 `is`; `code` for where it lives; `aka` for older words; `avoid` only for a wrong phrase someone actually used, as
 `[phrase, say instead]`), then `python3 Tools/Build/froglet_atlas terms --write` and commit `GLOSSARY.md` with it.
 Reuse a word before minting one. The Terms view shows the glossary on the atlas itself.
+
+## Colour: wear the colour set, never pick a hex
+
+Every atlas page wears one of the game's colour sets (Photic, Nocturne, Dart Frog, the colour-vision sets, ...), in
+Deep Sea or Shore, from the scheme picker in its bar; the choice is kept in this browser and every page follows it.
+The tokens come from one generated block, `page/schemes.html`, that each page carries between `<!--atlas-schemes-->`
+and `<!--/atlas-schemes-->` (`Tools/Build/froglet_atlas/schemes.py`; `froglet_atlas check` fails when a page's copy
+differs). In a page, colour with a token: `var(--ink)`, `var(--soft)`, `var(--cta)` with `var(--on-cta)` text on it,
+the families `var(--c-jade)` ... `var(--c-grey)`, the meanings `var(--now)` `var(--plan)` `var(--prop)` (layers) and
+`var(--good)` `var(--warn)` `var(--bad)` `var(--info)` `var(--idle)` (status), and `var(--ramp-0)` ... `var(--ramp-6)`
+for a measure. A canvas reads them with `ATLAS_SCHEMES.token(name)` and repaints on the `atlas-scheme` event. A
+generator may still give a kind or a status a hex in its manifest: the page snaps it to the nearest family of the worn
+set, and gives each kind of a view a different family. When the game's colour sets change,
+`python3 Tools/Build/froglet_atlas schemes --write` regenerates the block and syncs every page.
