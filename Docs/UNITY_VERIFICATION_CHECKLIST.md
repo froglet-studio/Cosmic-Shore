@@ -320,7 +320,7 @@ EditMode tests outside Unity. Nothing ran in the editor and no one has flown it.
    with Time petals collected it gets clearly faster. Check it is still steerable at Time 5 and at Time 10 (Regatta
    starts it at Time 10).
 7. Decision 14 (`claude/stoat-straight-sling`, same checks ran, not flown): RT with the right stick at rest, fly at the
-   hole: the Stoat keeps speeding up all the way in (67 -> 87 u/s) and comes out fast, easing back over about 6 s.
+   hole: the Stoat keeps speeding up all the way in (67 -> 105 u/s since decision 15, `claude/stoat-straight-sling-faster`, not flown; 87 before) and comes out fast, easing back over about 6 s.
    A full-tilt swing feels as it did before.
 8. Smaller stones (`claude/stoat-smaller-stones`, same checks ran, not seen): feed a hole 3 or more prisms at Mass 10:
    the stone it leaves is about 4.5 x a trail prism (6.5 before), its collider the same size as its look; at Mass 0 it

@@ -515,6 +515,23 @@ Yash confirmed the artifact and said "all recommended, let's play it", with two 
     - The aim eases over `aimEaseSeconds` (0.12 s): a stick slammed to the side and RT tapped in the same instant lays
       the hole a little short of the rim (92 % of the way out after 0.3 s), so a little under 180. Hold the stick a
       moment, or lower `aimEaseSeconds`.
+15. **The straight slingshot, 20 % faster again** (Yash, 2026-12-12: "the forward slingshot need to be more fast, by
+    20%"). The same number, the same ramp into the hole and the same fade after it.
+
+    | Number (`StoatSlingConfig.asset`) | Was | Now |
+    |---|---|---|
+    | `straightPassBonus` | 0.3 | 0.56 (1.3 x 1.2 = 1.56) |
+
+    | The straight pass | Before decision 14 | Decision 14 | Now |
+    |---|---|---|---|
+    | at the press | 67 u/s | 67 u/s | 67 u/s |
+    | at the hole, and thrown on | 67 u/s | 87 u/s | 105 u/s (x2.5 of cruise) |
+    | time from the press to the hole | 1.26 s | 1.1 s | about 1.0 s |
+
+    - The straight pass now all but matches a turning swing (106 u/s); it is still just under it. Past 0.58 the
+      straight pass would be the fastest thing the Stoat does.
+    - A half tilt gets its share (65 % straight: up to 36 % more on the way in). A hole at full tilt and every AI's
+      hole still get none, so the bent swings, the AI's races and the Regatta model are unchanged.
 
 ---
 
