@@ -22,7 +22,15 @@ from a mined file, the seed step). Stdlib only.
            source line in its source file: the record moved or was rewritten, so the entry is unfounded;
   locked   a LOCKED rule heading in CLAUDE.md or Docs/claude/*.md (a heading line, or a bold line at the start
            of a line, that says LOCKED) has no entry in that file within 2 lines of it;
-  ids      two entries share an id.
+  ids      two entries share an id;
+  supersede an entry's `superseded_by` names no entry, or an entry that is itself superseded.
+
+An entry is never deleted to change its mind: an entry an owner's later words replaced, or that says the same rule as
+another, keeps its words and source as history and gains `superseded_by` (the id of the live entry that now holds the
+rule), `superseded_how` (`replaced` = a later rule changed it; `merged` = the same rule said twice) and
+`superseded_note` (one line, dated). A superseded entry leaves the live table: --md lists it under "superseded",
+and a merged entry's source is shown beside the live entry's as a second source. (`retired` is something else: what
+the rule itself retired.)
 Every failure prints as file:line and the id. Exit 0 ok, 1 a failure, 2 a setup error.
 """
 from __future__ import annotations
@@ -144,6 +152,17 @@ def check(ledger: dict, root: str = ROOT) -> list[str]:
     for i, n in seen.items():
         if n > 1:
             failures.append(f"ids    {i} appears {n} times")
+    by_id = {e["id"]: e for e in ledger.get("entries", [])}
+    for e in ledger.get("entries", []):
+        to = e.get("superseded_by")
+        if not to:
+            continue
+        if to not in by_id:
+            failures.append(f"supersede {e['id']} is superseded by {to}, which is no entry")
+        elif by_id[to].get("superseded_by"):
+            failures.append(f"supersede {e['id']} is superseded by {to}, which is itself superseded by {by_id[to]['superseded_by']}")
+        if e.get("superseded_how") not in ("replaced", "merged"):
+            failures.append(f"supersede {e['id']} superseded_how {e.get('superseded_how')!r} (replaced or merged)")
     by_file: dict[str, list[tuple[int, str]]] = {}
     for e in ledger.get("entries", []):
         by_file.setdefault(e["source"]["file"], []).append((int(e["source"]["line"]), e["id"]))
@@ -154,14 +173,43 @@ def check(ledger: dict, root: str = ROOT) -> list[str]:
     return failures
 
 
-def table(entries: list[dict]) -> str:
+def live(entries: list[dict]) -> list[dict]:
+    """The entries that hold a rule now (not superseded)."""
+    return [e for e in entries if not e.get("superseded_by")]
+
+
+def merged_into(entries: list[dict]) -> dict[str, list[dict]]:
+    """live id -> the entries merged into it (the same rule said elsewhere), whose sources are its second sources."""
+    out: dict[str, list[dict]] = {}
+    for e in entries:
+        if e.get("superseded_by") and e.get("superseded_how") == "merged":
+            out.setdefault(e["superseded_by"], []).append(e)
+    return out
+
+
+def table(entries: list[dict], also: dict[str, list[dict]] | None = None) -> str:
     rows = ["| id | owner | date | rule | words | source |", "|---|---|---|---|---|---|"]
     for e in entries:
         words = e["words"].replace("|", "/").replace("\n", " ")
         if len(words) > 110:
             words = words[:107] + "..."
         rule = e["rule"].replace("|", "/").replace("\n", " ")
-        rows.append(f"| {e['id']} | {e.get('owner', '')} | {e.get('date', '')} | {rule} | {words} | `{e['source']['file']}:{e['source']['line']}` |")
+        src = f"`{e['source']['file']}:{e['source']['line']}`"
+        for m in (also or {}).get(e["id"], []):
+            src += f"; also `{m['source']['file']}:{m['source']['line']}` (was {m['id']})"
+        rows.append(f"| {e['id']} | {e.get('owner', '')} | {e.get('date', '')} | {rule} | {words} | {src} |")
+    return "\n".join(rows)
+
+
+def superseded_table(entries: list[dict]) -> str:
+    rows = ["| id | owner | date | superseded by | how | why | words | source |", "|---|---|---|---|---|---|---|---|"]
+    for e in entries:
+        words = e["words"].replace("|", "/").replace("\n", " ")
+        if len(words) > 110:
+            words = words[:107] + "..."
+        note = (e.get("superseded_note") or "").replace("|", "/").replace("\n", " ")
+        rows.append(f"| {e['id']} | {e.get('owner', '')} | {e.get('date', '')} | {e['superseded_by']} | "
+                    f"{e.get('superseded_how', '')} | {note} | {words} | `{e['source']['file']}:{e['source']['line']}` |")
     return "\n".join(rows)
 
 
@@ -172,19 +220,25 @@ def write_md(ledger: dict, root: str = ROOT, doc: str = DOC) -> int:
     if BEGIN not in text or END not in text:
         print(f"principles: {doc} has no {BEGIN} / {END} markers", file=sys.stderr)
         return 2
-    entries = sorted(ledger["entries"], key=lambda e: (AREAS.index(e["area"]) if e["area"] in AREAS else 99, e["id"]))
+    everything = sorted(ledger["entries"], key=lambda e: (AREAS.index(e["area"]) if e["area"] in AREAS else 99, e["id"]))
+    entries = live(everything)
+    also = merged_into(everything)
     parts = []
     for area in AREAS:
         group = [e for e in entries if e["area"] == area]
         if not group:
             continue
-        parts.append(f"\n### {area} ({len(group)})\n\n{table(group)}\n")
+        parts.append(f"\n### {area} ({len(group)})\n\n{table(group, also)}\n")
+    gone = [e for e in everything if e.get("superseded_by")]
+    if gone:
+        parts.append(f"\n### superseded ({len(gone)})\n\nKept as history: each entry's words and source still stand, "
+                     f"but the rule now lives in the entry it points to.\n\n{superseded_table(gone)}\n")
     block = f"{BEGIN}\n{''.join(parts)}\n{END}"
     head, rest = text.split(BEGIN, 1)
     _, tail = rest.split(END, 1)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(head + block + tail)
-    print(f"principles: wrote {len(entries)} entries into {doc}")
+    print(f"principles: wrote {len(entries)} live entries ({len(gone)} superseded) into {doc}")
     return 0
 
 
@@ -281,6 +335,16 @@ def self_test() -> int:
         assert any(f.startswith("locked") for f in check(bad, tmp)), check(bad, tmp)
         bad = json.loads(json.dumps(good)); bad["entries"][1]["id"] = "P-modes-01"
         assert any(f.startswith("ids") for f in check(bad, tmp)), check(bad, tmp)
+        # superseded_by: a valid one passes and leaves the live table; a dangling, chained or unexplained one fails
+        sup = json.loads(json.dumps(good)); sup["entries"][1].update(superseded_by="P-modes-01", superseded_how="merged", superseded_note="n")
+        assert check(sup, tmp) == [], check(sup, tmp)
+        assert [e["id"] for e in live(sup["entries"])] == ["P-modes-01"] and "was P-world-look-01" in table(live(sup["entries"]), merged_into(sup["entries"]))
+        bad = json.loads(json.dumps(sup)); bad["entries"][1]["superseded_by"] = "P-nope-01"
+        assert any(f.startswith("supersede") for f in check(bad, tmp)), check(bad, tmp)
+        bad = json.loads(json.dumps(sup)); bad["entries"][0].update(superseded_by="P-world-look-01", superseded_how="replaced")
+        assert any(f.startswith("supersede") for f in check(bad, tmp)), check(bad, tmp)
+        bad = json.loads(json.dumps(sup)); bad["entries"][1]["superseded_how"] = "because"
+        assert any(f.startswith("supersede") for f in check(bad, tmp)), check(bad, tmp)
         # fix_lines: a drifted entry is re-anchored (the gate fails first, passes after), words and status kept;
         # an entry whose words left the file is reported and left alone
         with open(os.path.join(tmp, "Docs", "claude", "Y.md"), "w", encoding="utf-8") as fh:
@@ -366,7 +430,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if failures else 0
     if args.md:
         return write_md(ledger)
-    entries = ledger["entries"]
+    entries = ledger["entries"] if args.json else live(ledger["entries"])
     if args.area:
         entries = [e for e in entries if e["area"] == args.area]
     if args.owner:
@@ -374,8 +438,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(json.dumps(entries, indent=1, ensure_ascii=False))
     else:
-        print(table(entries))
-        print(f"\n{len(entries)} entries")
+        print(table(entries, merged_into(ledger["entries"])))
+        print(f"\n{len(entries)} live entries")
     return 0
 
 

@@ -210,7 +210,8 @@ def _toks(s: str) -> set:
 
 def check_ledger_duplicates(c: dict, repo: Path = fa.REPO) -> list[dict]:
     entries = json.loads((repo / "Docs/claude/principles.json").read_text(encoding="utf-8")).get("entries") or []
-    live = [p for p in entries if not p.get("retired")]
+    # live = not superseded (principles.py); `retired` names what a rule retired, not that the entry is retired
+    live = [p for p in entries if not p.get("superseded_by")]
     toks = {p["id"]: _toks(p.get("rule", "") + " " + p.get("words", "")) for p in live}
     ids = list(toks)
     obs = []
