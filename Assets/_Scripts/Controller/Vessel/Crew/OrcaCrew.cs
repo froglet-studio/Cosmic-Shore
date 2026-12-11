@@ -27,7 +27,8 @@ namespace CosmicShore.Gameplay
     /// laid as clean strokes (<see cref="OrcaPen"/>); the bomb is the Grizzly's without its self-launch, with no cooldown
     /// but one at a time: a press throws it, the next bursts it. Missile launches one of the seat's missiles and hands the gunner its
     /// controls; it bursts on contact, at its 5 s fuse or on a second press (<c>AOEExplosion</c>), and collects any
-    /// crystal it flies through for the hull. An omni crystal gives every seat a missile
+    /// crystal it flies through for the hull, and threads any race ring it flies through for the hull
+    /// (<c>OrcaCrew.RingProbes.cs</c>). An omni crystal gives every seat a missile
     /// (<see cref="OrcaOmniCrystalEffectSO"/>).</item>
     /// </list>
     /// The rules are <see cref="OrcaCrewCore"/>'s, held to the lab page by <c>Tools/Build/orca_crew_lab/parity.cjs</c>;
@@ -64,7 +65,7 @@ namespace CosmicShore.Gameplay
 
         // Rider: the person on this machine mans one gunner seat of a hull another machine flies (only that seat runs here)
         enum Mode { Idle = 0, LocalHuman = 1, AICrew = 2, Rider = 3 }
-        enum TargetKind { None = 0, Hull = 1, Prism = 2, Crystal = 3, Omni = 4 }
+        enum TargetKind { None = 0, Hull = 1, Prism = 2, Crystal = 3, Omni = 4, Ring = 5 }
         struct Target { public TargetKind Kind; public Vector3 Position, Velocity; public Transform Follow; }
 
         OrcaCrewConfigSO _cfg;
@@ -760,6 +761,7 @@ namespace CosmicShore.Gameplay
             m.Launch(mount, t.Aim, _pod.U, N(transform.right));
             _mags[s].Take();
             _missiles[s] = m;
+            MissileLaunched(s);   // a new body for the rings to test (OrcaCrew.RingProbes.cs)
             t.React = 0f;
             _retargetAt[s] = 0f;
             Play(_cfg.MissileLaunchSound, U(mount));

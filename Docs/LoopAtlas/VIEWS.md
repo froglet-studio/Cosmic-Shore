@@ -14,7 +14,9 @@ open risks), so "who did what" and "how much time went where" can be asked of lo
 
 This file is the **contract** every view generator keeps, including the ones other sessions write (contributors and
 time from git; Notion and instrumentation). `views.schema.json` beside it is the machine form; `froglet_atlas
-check` enforces it.
+check` enforces it. The words used here (view, node, container, card, relation box, group, lens, layer, workbench)
+are defined in `GLOSSARY.md`; the step-by-step guide for adding a view, lens, workbench or activity source is
+`CONTRIBUTING.md`.
 
 ## 1. The pieces
 
@@ -62,6 +64,7 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `ev:` | an analytics event name | `ev:combo_completed` | instrumentation thread (the loops' `measure.event` too) |
 | `metric:` | a measured KPI or dashboard number | `metric:d1_retention` | instrumentation thread |
 | `notion:` | a Notion page or database row (`notion:<uuid without dashes>`) | `notion:1f2e…` | Notion thread |
+| `figma:` | a Figma design file or FigJam board by its file key; `figma:<key>/<page id>` for a page | `figma:fjZtY2LkKpbVEku4H4dyum` | Figma thread |
 | `day:` `week:` `month:` | a span of time (`week:2026-W48`, ISO dates) | `month:2026-11` | time view (time thread) |
 | `commit:` `pr:` | a commit (short sha) or a pull request number | `pr:2272` | people / time views |
 | `lore:` | a lore entry in `Docs/Lore/*.yaml` (`lore:<id>`), a domain (`lore:domain/<Ruby|Gold|Jade>`), a pilot's story (`lore:pilot/<CALLSIGN>`, `x` = its `pilot:`) | `lore:hypersea`, `lore:pilot/ENSIGN` | lore view (`lore.py`) |
@@ -71,7 +74,8 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `metric:atlas/` | one of the atlas's own measures (Studio view) | `metric:atlas/prs-naming` | studio view |
 | `asset:` | a Unity asset by repo path: material, shader, model, prefab (`x` names its `f:` file) | `asset:Assets/_Models/ShieldShader_Mat.mat` | assets view |
 | `kit:` | everything one vessel is made of, in the assets view (`x` = its `V:`) | `kit:Squirrel` | assets view |
-| `bucket:` | a box the page or a generator made to keep a ring readable; never cross-linked | `bucket:fleet/Time` | any view, local |
+| `bucket:` | a group: a container the page or a generator made to keep a crowded container readable; never cross-linked | `bucket:fleet/Time` | any view, local |
+| `term:` | a word of the atlas's glossary (`glossary.yaml`) or of the loop ladder (`term:tiers/<n>`, `term:drivers/<id>`) | `term:workbench` | terms view |
 
 A generator that needs a new kind of thing adds a prefix here in the same PR. A view may hold ids it does not own
 (the fleet view places `f:` files under a vessel); it then writes only `p`/`c` for them, never their card, and the page
@@ -357,6 +361,8 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 
 ## 8. Adding a view (for the sessions feeding the atlas)
 
+`CONTRIBUTING.md` is the longer guide (views, lenses, activity sources, workbenches, tools, terms); the short form:
+
 1. Write `Tools/Build/froglet_atlas/views/<view>.py` with `def build(ctx) -> froglet_atlas.View`. `ctx.repo` is the
    repo root, `ctx.model` the Loop Atlas `model.json`, `ctx.code_index()` the Code Atlas index when built,
    `ctx.snapshot(<source>)` reads `Docs/LoopAtlas/views-in/<source>/`, `ctx.git(...)` runs git. Return records and
@@ -372,6 +378,7 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 
 | View | Root | What you zoom through | Generator | Status |
 | --- | --- | --- | --- | --- |
+| Terms | `terms` | The atlas's own words (`glossary.yaml`: finding your way, what a view is made of, how work moves, workbenches, building on the atlas, game words) and the loop ladder (layers, tiers, drivers, handoffs) | `terms.py` | built |
 | Loops | `L:era` | The Loop Atlas: era > arcs > sessions > rounds > roles > combos > verbs > pulses, three layers | `loops.py` | built |
 | Code | `code` | The Code Atlas: the whole repo down to every serialized value | `code.py` (wraps `code_atlas.py`) | built |
 | Fleet | `fleet` | Elements > vessels > abilities, L5 upgrades, games, pilots, AI genes, code | `fleet.py` | built |
@@ -388,6 +395,7 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Time | `time` | Years > months > weeks > days > commits; effort by kind, lane, loop and area through the years | `time.py` (from `history_atlas.py`, `HISTORY.md`) | built |
 | Assets | `assets` | Materials by shader (a preview, colours as swatches, numbers, textures), shaders, models (a 3D viewer), prefabs, and what uses what; material-swap and asset-request workbenches start here | `assets.py` | built |
 | Notion | `notion` | The Notion workspace by breadcrumb > pages and trackers, each linked (`same`) to the loops, vessels and modes it is about; lenses: pages about a thing, latest edit, page age, tracker rows per person and month | `notion.py` + `views-in/notion/` (`fetch_notion.py`) | built |
+| Figma | `figma` | Every Figma design file and FigJam board the crawl opened, grouped by kind > pages and a History container (one month per group: comments, saved versions, notifications, Notion pages that link it); `same` to the loops, vessels and modes named in it, `docs` to Notion, `when` to months; lenses: last Figma activity about a thing, files about it, comments, activity per month | `figma.py` + `views-in/figma/` (`fetch_figma.py`) | built |
 | Lore | `lore` | The world's ideas (a web), the three domains > faction types > factions > pilots (story, scene, home), places, proposed lore, open questions | `lore.py` + `Docs/Lore/` | built |
 | Ideas | `ideas` | Sparks (a tree per origin > ideas > their branches) and Experiments (by vessel or game > compute searches, sims, lab rigs, with what they test and where results are written up) | `ideas.py` | built |
 | Tests | `tests` | The test queue (track: card requests, then the QA backlog by block), playtests by build, edit-mode suites by system with the code they cover, CI's last runs, Amoebius test scenes by element and game with their last sign-off | `tests.py` + `views-in/ci/` (`fetch_ci.py`) + `Port/tools/amoebius_scenes.py` + `Docs/QA/scene_signoffs.jsonl` | built |

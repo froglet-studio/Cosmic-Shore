@@ -185,6 +185,23 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// The Jewel Wasp's hop cue for the local pilot (<c>JEWEL_WASP.md</c> section 1a): the DRAWING shrinks by
+        /// <paramref name="depth01"/> of its size (0 = drawn whole), so a ring a hop would take breathes. Only ever
+        /// smaller than the mouth, the legal direction (see <see cref="Build"/>); detection never changes.
+        /// </summary>
+        public void SetHopCue(float depth01)
+        {
+            if (_visualOwner != null) { _visualOwner.SetHopCue(depth01); return; }
+            if (_retired || !_visual) return;
+            float scale = 1f - Mathf.Clamp(depth01, 0f, 0.5f);
+            if (depth01 <= 0f && _hopCueScale >= 1f) return;
+            _hopCueScale = scale;
+            _visual.localScale = Vector3.one * scale;
+        }
+
+        float _hopCueScale = 1f;
+
+        /// <summary>
         /// Did the segment <paramref name="prev"/> to <paramref name="cur"/> cross this ring's
         /// plane INSIDE the mouth? Direction-agnostic: a gate threaded backwards is still
         /// threaded, which is the honest reading for a race - you still had to fly there.

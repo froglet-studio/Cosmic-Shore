@@ -1,0 +1,56 @@
+{
+  "id": "2026-12-09-risky-merge-pr-2676-feat-mass-space-nucl-f33962",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-09T10:51:15+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2676 (feat(mass-space): nucleus books for Mass-Space build games + Mass-Space wildlife standard) went in without waiting for you.",
+  "why": "merged past a review rule (no approving review): no approving review; multiplayer wire format (NetworkConfig.ProtocolVersion): Assets/_Prefabs/CORE/NetworkManager.prefab",
+  "branch": "claude/project-thread-iupjkc",
+  "pr": 2676,
+  "commit": "836520b75",
+  "paths": [
+    "Ammon",
+    "Assets/Resources/MassSpaceWildlife.asset",
+    "Assets/Resources/MassSpaceWildlife.asset.meta",
+    "Assets/_Prefabs/CORE/NetworkManager.prefab",
+    "Assets/_SO_Assets/Games/ArcadeGameBullrush.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameCleanerRam.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameCorona.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameFlatline.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameHoneycomb.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameJackstraw.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameKelpwood.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameLarder.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameMarionette.asset",
+    "Assets/_SO_Assets/Games/ArcadeGamePalisade.asset",
+    "Assets/_SO_Assets/Games/ArcadeGamePodHunt.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameRailrush.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameReefbuild.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameSentry.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameSerpentHood.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameSnap.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameStandoff.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameStarweave.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameStingherd.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameTapestry.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameWarren.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameWindrow.asset",
+    "Assets/_SO_Assets/Mass-Space",
+    "Assets/_SO_Assets/Scoring",
+    "Assets/_Scripts/Controller/Arcade/Haul/HaulController.cs",
+    "Assets/_Scripts/Controller/Arcade/Hedgerow/HedgerowController.cs"
+  ],
+  "risky": [
+    {
+      "key": "ruleset-bypass",
+      "name": "merged past a review rule (no approving review)",
+      "detail": "no approving review"
+    },
+    {
+      "key": "protocol",
+      "name": "multiplayer wire format (NetworkConfig.ProtocolVersion)",
+      "detail": "Assets/_Prefabs/CORE/NetworkManager.prefab"
+    }
+  ]
+}

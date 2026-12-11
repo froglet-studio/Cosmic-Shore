@@ -559,6 +559,8 @@ namespace CosmicShore.Gameplay
                     {
                         int by = _capturedBy[i];
                         var hole = by >= 0 && by < _wellHoles.Length ? _wellHoles[by] : null;
+                        // Read before a steal recolours it: was this the hole owner's own prism? (BlackHole.RivalCapturedCount)
+                        bool rival = hole != null && p.Domain != hole.OwnerDomain;
                         // A PAIRED sink is a throat, not a singularity: nothing is consumed, so the pair
                         // conserves the mass it moves, and the body stays a body (the job keeps
                         // integrating it, now under the other pole). How it comes out depends on the pair:
@@ -577,6 +579,7 @@ namespace CosmicShore.Gameplay
                         {
                             RemoveAt(i, clearComponent: true);
                             hole.CapturedCount++;
+                            if (rival) hole.RivalCapturedCount++;
                             p.Vanish(hole.CaptureOwnerName);
                             CapturedTotal++;
                             CapturedThisSecond++;
@@ -595,11 +598,13 @@ namespace CosmicShore.Gameplay
                                     throat.transform.position, throat.HorizonRadius, throat.transform.position - hole.transform.position);
                             p.NotifyPositionChanged();
                             hole.CapturedCount++;
+                            if (rival) hole.RivalCapturedCount++;
                             ThroatTransitsTotal++;
                             break;
                         }
                         Transform sink = hole != null ? hole.transform : p.transform;
                         if (hole != null) hole.CapturedCount++;
+                        if (rival) hole.RivalCapturedCount++;
                         RemoveAt(i, clearComponent: true);
                         // Devastate: a shield is not an answer to a singularity. The suction's
                         // sink is the hole's own transform, so the debris converges on it as it

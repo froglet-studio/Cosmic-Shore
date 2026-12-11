@@ -7,7 +7,11 @@ namespace CosmicShore.Gameplay
     /// <summary>
     /// The Stoat's SWING RETICLE (Yash, 2026-12-03: "show the player in the least minimal way possible the trajectory of his
     /// path ... a very faded wireframe space-time curvature reticle"; design E, "Fan in the lattice", picked on the design page
-    /// https://claude.ai/artifact/RBRCSirr2rnhdoNHWTibLe). While a swing hole is up and the hull is near it:
+    /// https://claude.ai/artifact/RBRCSirr2rnhdoNHWTibLe). Since 2026-12-09 it is also the AIM (Yash: "a NEW wireframe
+    /// black-hole reticle ... the bent space-time and an arrow along the curved path"): before a hole is placed, the same
+    /// picture is drawn fainter at the point the right stick aims (a <see cref="Hole.Ghost"/>), with a wireframe horizon,
+    /// and the path shows the swing a press would give; a hole that would not catch shows a dim path with no arrow.
+    /// While a swing hole is up and the hull is near it:
     /// <list type="bullet">
     /// <item>a faded space-time LATTICE round each hole, two grid discs (the hull's plane at the press and the upright one
     /// across it) pinched toward the hole, brightest where the path passes nearest;</item>
@@ -33,8 +37,13 @@ namespace CosmicShore.Gameplay
             public Vector3 Position;
             /// <summary>The hull's rotation when the hole was laid: the lattice's frame.</summary>
             public Quaternion Laid;
-            /// <summary>One of the pair laid by both triggers together: the two share one lattice.</summary>
+            /// <summary>One of the pair (two holes on opposite sides of the nose): the two share one lattice.</summary>
             public bool Pair;
+            /// <summary>Not placed yet: the wireframe of the hole a press would place now, at the aim. Drawn fainter, with a
+            /// wireframe horizon of <see cref="Horizon"/>; it is in the forecast only while no placed hole is up.</summary>
+            public bool Ghost;
+            /// <summary>The hole's horizon, world units (a ghost's wireframe sphere, × the look's AimHorizonScale).</summary>
+            public float Horizon;
             public StoatSlingMath.SwingPull Pull;
         }
 
@@ -49,8 +58,10 @@ namespace CosmicShore.Gameplay
             /// flies the sticks as they are held, so the exit arrow follows them (Yash, 2026-12-05).</summary>
             public Vector3 SteerRate;
             public float Speed;
-            /// <summary>LT's and RT's squeeze now, 0..1 (the live sample, not the hold's peak).</summary>
+            /// <summary>Hole A's and hole B's squeeze now, 0..1 (the live sample, not the hold's peak).</summary>
             public float SqueezeA, SqueezeB;
+            /// <summary>One trigger sets both squeezes (the Stoat since 2026-12-09): the fan of exits moves both together.</summary>
+            public bool OneTrigger;
             public Color Colour;
         }
 
@@ -94,6 +105,10 @@ namespace CosmicShore.Gameplay
         StoatSlingMath.SwingForecast _forecast;
         int _vc, _tc;
         float _alpha;
+        // Each hole's own share of the picture (its distance fade; a ghost's AimAlpha), and the path's.
+        readonly float[] _holeAlpha = new float[2];
+        float _pathAlpha;
+        bool _pathExits = true;
         float _fadeFrom;
         float _fadeAt = float.NegativeInfinity;
         float _lastSqueezeMove = float.NegativeInfinity;
@@ -151,13 +166,26 @@ namespace CosmicShore.Gameplay
             {
                 _holes[0] = a;
                 _holes[1] = b;
+                // A ghost (the aim) is flown through only while no placed hole is up: with one up, the path is that hole's.
+                bool placed = (a.Up && !a.Ghost) || (b.Up && !b.Ghost);
+                if (placed)
+                {
+                    if (a.Ghost) _holes[0].Pull.Up = false;
+                    if (b.Ghost) _holes[1].Pull.Up = false;
+                }
+                if (pilot.OneTrigger) _fanSide = _holes[0].Up && _holes[0].Pull.Up ? 0 : 1;
                 _colour = pilot.Colour;
-                StoatSlingMath.PredictSwing(pilot.Position, pilot.Forward, pilot.Up, pilot.TurnRate, pilot.SteerRate, a.Position, a.Pull,
-                    b.Position, b.Pull,
+                StoatSlingMath.PredictSwing(pilot.Position, pilot.Forward, pilot.Up, pilot.TurnRate, pilot.SteerRate, a.Position,
+                    _holes[0].Pull, b.Position, _holes[1].Pull,
                     pilot.SqueezeA, pilot.SqueezeB, pilot.Speed, rules, _look.ForecastStep, _look.ForecastSeconds, _look.TailSeconds,
                     _path, out _forecast);
                 _hasForecast = true;
                 _alpha = Visibility(pilot.Position, now);
+                // The path: a placed hole's at its own visibility; the aim's fainter, and dim with no arrow when the hole
+                // would not catch.
+                float placedAlpha = Mathf.Max(a.Up && !a.Ghost ? _holeAlpha[0] : 0f, b.Up && !b.Ghost ? _holeAlpha[1] : 0f);
+                _pathExits = placed || _forecast.CatchIndex >= 0;
+                _pathAlpha = placed ? placedAlpha : _pathExits ? _look.AimAlpha : _look.AimFailAlpha;
                 _fadeFrom = _alpha;
                 _fadeAt = now;
             }
@@ -167,6 +195,8 @@ namespace CosmicShore.Gameplay
                 _holes[0].Up = _holes[1].Up = false;
                 float fade = _look.FadeOutSeconds > 0f ? 1f - (now - _fadeAt) / _look.FadeOutSeconds : 0f;
                 _alpha = _fadeFrom * Mathf.Clamp01(fade);
+                _pathAlpha = _alpha;
+                _pathExits = true;
             }
 
             if (!_hasForecast || _alpha <= 0.004f)
@@ -203,7 +233,15 @@ namespace CosmicShore.Gameplay
             for (int i = 0; i < 2; i++)
             {
                 var h = _holes[i];
+                _holeAlpha[i] = 0f;
                 if (!h.Up) continue;
+                if (h.Ghost)
+                {
+                    // The aim is always shown, fainter than a placed hole.
+                    _holeAlpha[i] = _look.AimAlpha;
+                    best = Mathf.Max(best, _holeAlpha[i]);
+                    continue;
+                }
                 float near;
                 if (h.Pull.Pulling) near = 1f;
                 else
@@ -212,6 +250,7 @@ namespace CosmicShore.Gameplay
                     near = Smooth01(edge * (1f + band), edge * (1f - band), Vector3.Distance(hull, h.Position));
                 }
                 float born = _look.FadeInSeconds > 0f ? Mathf.Clamp01((now - _upSince[i]) / _look.FadeInSeconds) : 1f;
+                _holeAlpha[i] = near * born;
                 best = Mathf.Max(best, near * born);
             }
             return best;
@@ -225,7 +264,12 @@ namespace CosmicShore.Gameplay
             if (_merging) MergedLattice(now);
             else
                 for (int i = 0; i < 2; i++)
-                    if (_holes[i].Up) Lattice(_lattice[i], _holes[i], i == 0 ? _forecast.ClosestA : _forecast.ClosestB);
+                {
+                    if (!_holes[i].Up) continue;
+                    // The fade-out (nothing live) draws no lattice; live, each hole at its own share.
+                    Lattice(_lattice[i], _holes[i], i == 0 ? _forecast.ClosestA : _forecast.ClosestB, _holeAlpha[i]);
+                    if (_holes[i].Ghost) Horizon(_holes[i], _holeAlpha[i]);
+                }
             Path();
             if (live) Fan(pilot, rules, now);
             using var _ = s_upload.Auto();
@@ -241,7 +285,7 @@ namespace CosmicShore.Gameplay
         // the hole (where it stands, the hull's rotation when it was laid, its reach) and the look, none of which move while
         // the hole is up, so it is worked out once per hole (LatticeCache.Fit) and each frame only the colours (the glow
         // toward the path's nearest point and the fades) are new. The same tubes in the same order as building it afresh.
-        void Lattice(LatticeCache cache, in Hole hole, Vector3 closest)
+        void Lattice(LatticeCache cache, in Hole hole, Vector3 closest, float shown)
         {
             cache.Fit(_look, hole);
             int lines = cache.Lines, samples = cache.Samples;
@@ -252,7 +296,7 @@ namespace CosmicShore.Gameplay
             int sample = 0, segment = 0;
             for (int disc = 0; disc < 2; disc++)
             {
-                float discAlpha = _alpha * (disc == 0 ? _look.LatticeAlpha.x : _look.LatticeAlpha.y);
+                float discAlpha = shown * (disc == 0 ? _look.LatticeAlpha.x : _look.LatticeAlpha.y);
                 if (discAlpha <= 0.004f)
                 {
                     sample += lines * 2 * (samples + 1);
@@ -271,6 +315,28 @@ namespace CosmicShore.Gameplay
                         if (s > 0) CachedTube(cache, segment++, prevAlpha, alpha);
                         prevAlpha = alpha;
                     }
+                }
+            }
+        }
+
+        // The aim's wireframe horizon: three rings round the point a press would place the hole, so the hole itself reads
+        // at range before it exists.
+        void Horizon(in Hole hole, float shown)
+        {
+            float radius = Mathf.Max(0.1f, hole.Horizon) * _look.AimHorizonScale;
+            float alpha = shown * _look.PathAlpha;
+            const int Segments = 16;
+            for (int ring = 0; ring < 3; ring++)
+            {
+                Vector3 u = hole.Laid * (ring == 0 ? Vector3.right : ring == 1 ? Vector3.up : Vector3.forward);
+                Vector3 v = hole.Laid * (ring == 0 ? Vector3.up : ring == 1 ? Vector3.forward : Vector3.right);
+                var prev = hole.Position + u * radius;
+                for (int s = 1; s <= Segments; s++)
+                {
+                    float q = s * (2f * Mathf.PI / Segments);
+                    var next = hole.Position + (u * Mathf.Cos(q) + v * Mathf.Sin(q)) * radius;
+                    Tube(prev, next, alpha, alpha, _look.LatticeRadius);
+                    prev = next;
                 }
             }
         }
@@ -480,7 +546,7 @@ namespace CosmicShore.Gameplay
         {
             var f = _forecast;
             if (f.Count < 2) return;
-            float top = _alpha * _look.PathAlpha;
+            float top = _pathAlpha * _look.PathAlpha;
             int end = f.ReleaseIndex >= 0 ? Mathf.Min(f.Count - 1, f.ReleaseIndex + 1) : f.Count - 1;
             float gap = _look.NoseGap, flown = 0f;
             int drawn = 0;
@@ -497,24 +563,25 @@ namespace CosmicShore.Gameplay
                 prevAlpha = alpha;
                 drawn++;
             }
-            if (f.ReleaseIndex < 0) return;
+            if (f.ReleaseIndex < 0 || !_pathExits) return;
             var dir = f.ReleaseForward;
             var tip = f.ReleasePosition + dir * _look.ExitLength;
-            Tube(f.ReleasePosition, tip, _alpha * _look.ExitAlpha.x, _alpha * _look.ExitAlpha.y, _look.PathRadius);
-            Arrow(tip, dir, _look.ArrowSize.x, _look.ArrowSize.y, _alpha * Mathf.Max(_look.ExitAlpha.x, _look.ExitAlpha.y));
+            Tube(f.ReleasePosition, tip, _pathAlpha * _look.ExitAlpha.x, _pathAlpha * _look.ExitAlpha.y, _look.PathRadius);
+            Arrow(tip, dir, _look.ArrowSize.x, _look.ArrowSize.y, _pathAlpha * Mathf.Max(_look.ExitAlpha.x, _look.ExitAlpha.y));
         }
 
         // The exits the trigger that moved last offers, the other trigger held where it is.
         void Fan(in Pilot pilot, in StoatSlingMath.SwingRules rules, float now)
         {
             var hold = _look.FanHoldSeconds;
-            float shown = _alpha * (1f - Smooth01(hold.x, Mathf.Max(hold.x + 1e-3f, hold.y), now - _lastSqueezeMove));
+            float shown = _pathAlpha * (1f - Smooth01(hold.x, Mathf.Max(hold.x + 1e-3f, hold.y), now - _lastSqueezeMove));
             var shares = _look.FanSqueeze;
             if (shown <= 0.004f || shares == null || !_holes[_fanSide].Up) return;
             for (int k = 0; k < shares.Length; k++)
             {
                 float share = Mathf.Clamp01(shares[k]);
-                float squeezeA = _fanSide == 0 ? share : pilot.SqueezeA, squeezeB = _fanSide == 1 ? share : pilot.SqueezeB;
+                float squeezeA = pilot.OneTrigger || _fanSide == 0 ? share : pilot.SqueezeA;
+                float squeezeB = pilot.OneTrigger || _fanSide == 1 ? share : pilot.SqueezeB;
                 StoatSlingMath.PredictSwing(pilot.Position, pilot.Forward, pilot.Up, pilot.TurnRate, pilot.SteerRate, _holes[0].Position,
                     _holes[0].Pull,
                     _holes[1].Position, _holes[1].Pull, squeezeA, squeezeB, pilot.Speed, rules, _look.ForecastStep,
