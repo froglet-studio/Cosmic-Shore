@@ -25,7 +25,8 @@ namespace CosmicShore.Gameplay
     /// Rings are laid a few per frame and the prisms returned to the pool on teardown - never
     /// Instantiate/Destroy. Each blooms in, registers with the spatial index, and is removed only by
     /// an active force. A long cooldown gates re-use (surfaced to the HUD via
-    /// <see cref="CooldownRemaining01"/>).
+    /// <see cref="CooldownRemaining01"/>); TIME shortens it and MASS adds prisms to each ring
+    /// (2026-12-11, canon finding:tempo-leaks).
     /// </summary>
     public sealed class SquirrelTubeActionExecutor : ShipActionExecutorBase
     {
@@ -100,11 +101,12 @@ namespace CosmicShore.Gameplay
             SpawnTube(so, status, new Pose(origin, vessel.rotation));
             ReportDiagnostic(status, $"laid {offset:F0}u ahead");
 
-            // MASS -> cooldown: the boost-ring recharge shortens as the vessel's live Mass level
-            // rises (atFull authored on the SO). Deficit Mass lengthens it. The ring is the
-            // Squirrel's mass-CREATION ability, which is why Mass owns how often it can be laid.
+            // TIME -> cooldown: the boost-ring recharge shortens as the vessel's live Time level
+            // rises (atFull authored on the SO). Deficit Time lengthens it. Moved off Mass
+            // 2026-12-11 (canon finding:tempo-leaks): how OFTEN is Time's verb; Mass owns how MUCH
+            // each ring lays (RingSegments).
             float cooldown = so.Cooldown * ElementalScaling.Multiplier(
-                status, Element.Mass, so.CooldownMultiplierAtFullMass, so.MinCooldownMultiplier);
+                status, Element.Time, so.CooldownMultiplierAtFullTime, so.MinCooldownMultiplier);
             _activeCooldown = cooldown;
             _cooldownEndTime = Time.time + cooldown;
         }
@@ -151,7 +153,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         async UniTaskVoid SpawnTubeAsync(SquirrelTubeActionSO so, IVesselStatus status, Pose pose, CancellationToken ct)
         {
-            var spec = new BoostRingSpec(so.Segments, so.Radius, Vector3.one * so.PrismScale,
+            var spec = new BoostRingSpec(RingSegments(so, status), so.Radius, Vector3.one * so.PrismScale,
                 so.Danger ? PrismKind.Danger : PrismKind.Plain);
             string playerName = status.PlayerName;
             Domains domain = status.Domain;
@@ -175,6 +177,21 @@ namespace CosmicShore.Gameplay
                 if ((z + 1) % ringsPerFrame == 0)
                     await UniTask.Yield(PlayerLoopTiming.Update, ct);
             }
+        }
+
+        /// <summary>
+        /// MASS -> prisms per ring (canon finding:tempo-leaks, 2026-12-11): the ring is the
+        /// Squirrel's mass-CREATION ability, so a heavier Squirrel lays more danger mass in each
+        /// ring - <see cref="SquirrelTubeActionSO.Segments"/> at rest, x
+        /// <see cref="SquirrelTubeActionSO.SegmentsMultiplierAtFullMass"/> at level 10, rounded,
+        /// never fewer than the resting count. Read at the REPLICATED level (a per-deploy snapshot)
+        /// because every peer lays the ring for itself and all of them must lay the same prisms.
+        /// </summary>
+        static int RingSegments(SquirrelTubeActionSO so, IVesselStatus status)
+        {
+            float mult = ElementalScaling.ReplicatedMultiplier(status, Element.Mass,
+                so.SegmentsMultiplierAtFullMass, 1f);
+            return Mathf.Max(so.Segments, Mathf.RoundToInt(so.Segments * mult));
         }
 
         // ---------------- Cleanup ----------------

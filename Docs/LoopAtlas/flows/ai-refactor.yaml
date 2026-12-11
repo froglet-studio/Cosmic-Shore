@@ -5,15 +5,15 @@ id: "ai-refactor"
 name: "Ai refactor"
 section: "planning"
 origin: {"tool": "figjam", "key": "xUBG1jWZRLhkzE2hjUQRy0", "url": "https://www.figma.com/board/xUBG1jWZRLhkzE2hjUQRy0", "authored": ["2024-03-05", "2024-03-05"], "imported": "2026-12-11", "note": "Recreated from the FigJam board. The atlas copy is the one to edit; FigJam is retired for it."}
-status: {"age": "Authored 2024-03-05.", "standing": "Superseded by the AI plan (Docs/AI_SYSTEM/AI_PLAN.md, locked 2026-11-02). Colours were not read: Figma's daily limit ran out.", "use": "History of how AI pilots chose behaviours."}
+status: {"age": "Authored 2024-03-05.", "standing": "Superseded by the AI plan (Docs/AI_SYSTEM/AI_PLAN.md, locked 2026-11-02).", "use": "History of how AI pilots chose behaviours."}
 sections:
 nodes:
-- {"id": "1:2", "s": "ELLIPSE", "t": "Behavior e.g. get crystal, grief player, skim enemy blocks", "x": -336.0, "y": -320.0, "w": 176.0, "h": 176.0}
-- {"id": "1:19", "s": "ELLIPSE", "t": "Events e.g. getting crystals, becoming stunned, hitting blocks, enemy volume exceeding X", "x": -336.0, "y": -38.5, "w": 176.0, "h": 271.0}
-- {"id": "1:34", "s": "ELLIPSE", "t": "AIPilot uses events to randomly determine one of four behaviours tied to an element and determined by dynamic weights.", "x": 80.0, "y": -200.0, "w": 176.0, "h": 406.0}
-- {"id": "1:72", "s": "ELLIPSE", "t": "Weights base values are set by guide, and modified based on environment", "x": -336.0, "y": 320.0, "w": 176.0, "h": 203.0}
-- {"id": "1:140", "s": "ELLIPSE", "t": "Guide", "x": -688.0, "y": 334.0, "w": 176.0, "h": 176.0}
-- {"id": "1:169", "s": "ELLIPSE", "t": "Class", "x": -1088.0, "y": -112.0, "w": 176.0, "h": 176.0}
+- {"id": "1:2", "s": "ELLIPSE", "t": "Behavior e.g. get crystal, grief player, skim enemy blocks", "x": -336.0, "y": -320.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "1:19", "s": "ELLIPSE", "t": "Events e.g. getting crystals, becoming stunned, hitting blocks, enemy volume exceeding X", "x": -336.0, "y": -38.5, "w": 176.0, "h": 271.0, "fill": "light-violet"}
+- {"id": "1:34", "s": "ELLIPSE", "t": "AIPilot uses events to randomly determine one of four behaviours tied to an element and determined by dynamic weights.", "x": 80.0, "y": -200.0, "w": 176.0, "h": 406.0, "fill": "light-violet"}
+- {"id": "1:72", "s": "ELLIPSE", "t": "Weights base values are set by guide, and modified based on environment", "x": -336.0, "y": 320.0, "w": 176.0, "h": 203.0, "fill": "light-violet"}
+- {"id": "1:140", "s": "ELLIPSE", "t": "Guide", "x": -688.0, "y": 334.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "1:169", "s": "ELLIPSE", "t": "Class", "x": -1088.0, "y": -112.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
 edges:
 - {"id": "1:44", "a": "1:19", "b": "1:34"}
 - {"id": "1:58", "a": "1:2", "b": "1:34"}

@@ -136,7 +136,7 @@ view when that view knows the reverse name (`views.schema.json` `$defs.reverse`)
 
 | Relation | Reverse | Meaning |
 | --- | --- | --- |
-| `code` | `loops` | the code that implements a thing (Code Atlas meaning) |
+| `code` | `loops` | the code that implements a thing (Code Atlas meaning). Only code that names a loop lands in the loop's `code`: any other record's `loops` lands under `@<its view>` ("In Players"), or the name its view sets (`View.loops_back`: games `games`, decisions `decidedBy`; players none) |
 | `docs` | `about` | documents about it |
 | `owner` | `owns` | the person or area that owns it |
 | `by` | `did` | the people who made it (commits, sign-offs, decisions) |
@@ -176,8 +176,8 @@ without a line in its generator:
 - **Worked on** (`Tools/Build/froglet_atlas/workedon.py`): the People view's `effort-hours` lens (hours per file, split
   by person) mapped to things: a file a record names; a file whose path names a game mode (`MinigamePerchRun.unity`)
   or a vessel (`SquirrelBoost.cs`); a file in a vessel's `kit:`; else a folder a record names. Writes `builtGames`,
-  `builtVessels`, `builtOther` on each person and `builtBy` on each thing. Needs the history (a full clone or
-  `history-out/`); a shallow clone builds none.
+  `builtVessels`, `builtOther` on each person and `builtBy` on each thing. Needs the history: `history-out/`, a full
+  clone, or the committed snapshot `views-in/history/` (`froglet_atlas fetch-history`), which a shallow clone uses.
 - **Insights** (`Tools/Build/froglet_atlas/insights.py`, after `near`): detectors cross every view and write the
   Insights view (§9); every record an insight `flags` gets `insights` back, and the lenses `insights` and
   `insight-severity` count them.
@@ -229,6 +229,8 @@ Every view is drawn in one grammar, and the page's key is generated from the vie
   vessel) makes its own groups (`bucket:` ids) and the page keeps them. While a circle's things are too small to read,
   a line under its name names its biggest ones; its card's **Inside** lists its groups as bars (tap one to fly there)
   and how its things split by kind, status and layer.
+  A container of 4 to 26 **dated** things with no form of its own (case study events, a board's months) becomes a
+  **timeline** (form `timeline`): its things in date order along one axis, month or year marks under it.
 - **Form** (a record's `form`, or its kind's `form`, else by kind): `orbit` puts the children that are steps (loops,
   places, verbs, abilities) on a ring with the flow drawn round it, and packs the rest in the middle. Loops, hubs,
   places and vessels are orbits by default. A vessel's orbit draws each combo (its `Chain` fact, `Element: step → ...`)
@@ -440,6 +442,34 @@ driver filter, and three panes over the map: **Timescales** (every loop on one c
 parent step), **Drivers** (loops per driver per tier; pick one to light its loops on the map) and **Holes** (every
 open hole by tier with its proposed fill). The classic Board's work lives in the Ideas and Tasks views.
 
+**Journeys** (2026-12-11, the classic journeys page brought in): the root's `loop.jn` holds the six personas of
+`personas/journeys.json`, each layer's steps compact (`[loop index into loop.jl, day, minute, seconds, how it moved
+(index into loop.jv), note, hole]`) and its fate. The bar's Journeys pane draws each persona's days as bars (red: a
+hole was hit; a cross: the day they leave) for today and with the proposals; **Walk** plays one path on the map: the
+map follows the player loop to loop (framing the loop's parent, so the loops around stay in view), a token names
+them and the day, the loops they never reach are dimmed, and a strip gives the step's day, loop, note and hole, then
+the fate. Each loop a persona reaches lists them under **Player journeys** (`journeys`) with a fact that sums their
+steps. A loop's **Code** (`code`) is its Code Atlas links (`code/links.yaml` plus the repo paths it cites), so the
+list opens the Code view at that file or folder.
+
+**Faces** (2026-12-11): a loop with no loops inside (every verb and combo, and leaf loops such as The changers) is
+drawn as a face, not as boxes of docs: its term (and a verb's element), its name, what it is, and, when large, its key
+facts (a verb's trigger and scales; a loop's Current and Proposed). Its sources and links sit in a small card at the
+top. A combo's chain goes round its rim as its steps, each diamond in the colour of the element it spends
+(`loop.pe`). A combo that is an AI gene (`loop.gene`: genome `g`, `cue`, `done`, `dials`) carries a GENE badge in its
+genome's colour, and its face lists what wakes it, when it is done and the dials the gene search tunes.
+A loop drawn under 70 px across names itself (term and name) instead of drawing its loops as unreadable circles;
+zoom in and its steps and loops appear.
+A vessel under 90 px shows its picture and name; on the Loops view a vessel and the fleet carry no relation boxes (a
+vessel is its kit; its sources are in the panel). The Journeys pane ends with **What they run into today**: each hole
+a walk hits, by how many of the six hit it, where, and whether the walks with the proposals still hit it.
+
+**Edit in place**: Edit on any loop card (`L:`, not vessels, verbs, combos or kit slots) opens the Loop workbench
+(`model/workbenches.yaml` `loop`): its Current, Planned and Proposed text and its steps, filled in as they stand
+(`from: fact:<name>`, `from: card-steps`), with the layer you are changing. Propose sends it like every workbench;
+planning and enacting it hands a session the edit to `model/loops/*.yaml` (and, for Current, the game). A workbench's
+`for.not` names ids it never matches (the lore workbench skips loop places).
+
 ## 6. A view
 
 `views-out/<view>/view.json`:
@@ -526,8 +556,8 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Players | `players` | Personas > their journeys through the loops (now vs proposed), the economy sim | `players.py` | built |
 | Tools | `tools` | Most used (the top ten skills and build tools by PRs naming them) and Skills by how often they are used (one box per rhythm: used every day, every week, this month, in the last 3 months, no use recorded) first; then one group per subject (`subjects.py`) > its skills (busiest first; uses in 30 and 90 days, last use, who asked, when created on each card), build tools, CI workflows, artifacts; lenses: uses (PRs, 90 days, the default size; 30 days), last used, lines | `tools.py` + `views-in/skills/` (`fetch_skill_usage.py`) | built |
 | Risks | `risks` | Open problems: verification gaps, trunk incidents, drift, holes, proposals waiting | `risks.py` | built |
-| People | `people` | Contributors > where their hours went (kinds, lanes, loops, folders), year by year, PRs, reviews given | `people.py` (from `history_atlas.py`, `HISTORY.md`) | built |
-| Time | `time` | Years > months > weeks > days > commits; effort by kind, lane, loop and area through the years | `time.py` (from `history_atlas.py`, `HISTORY.md`) | built |
+| People | `people` | Contributors > where their hours went (kinds, lanes, loops, folders), year by year, PRs, reviews given | `people.py` (from `history_atlas.py`, `HISTORY.md`; without the history, the snapshot `views-in/history/`) | built |
+| Time | `time` | Years > months > weeks > days > commits; effort by kind, lane, loop and area through the years | `time.py` (from `history_atlas.py`, `HISTORY.md`; without the history, the snapshot `views-in/history/`, commit cards for its last 14 days) | built |
 | Assets | `assets` | Materials by shader (a preview, colours as swatches, numbers, textures), shaders, models (a 3D viewer), prefabs, and what uses what; material-swap and asset-request workbenches start here | `assets.py` | built |
 | Notion | `notion` | The Notion workspace by breadcrumb > pages and trackers, each linked (`same`) to the loops, vessels and modes it is about; lenses: pages about a thing, latest edit, page age, tracker rows per person and month | `notion.py` + `views-in/notion/` (`fetch_notion.py`) | built |
 | Drive | `drive` | Froglet's Google Drive: shared drives grouped by what they hold (games and projects, media and builds, the studio, Garrett's Froglet files) > folders > documents, design sources and builds; pictures, sound, video and binaries tallied per folder; files named after a loop, vessel or mode relate (`same`); Administration and personal or legal documents show totals or no title; lenses: files, days since a change | `drive.py` + `views-in/drive/` (`fetch_drive.py`) | built |
@@ -543,4 +573,4 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Studio | `studio` | Open PRs by person (CI halos, the code they change; tokens on every view) and the atlas's own measures | `studio.py` + `views-in/studio/` (`fetch_studio.py`) | built |
 | Instrumentation | `data` | Event families > events (sent, or proposed by a loop's `measure`), KPIs, blind spots (Current loops nothing measures); `measures` links to loops; live lenses by mode, vessel and loop | `data.py` + `instrumentation.yaml` + `views-in/analytics/` (`fetch_analytics.py`) | built; live numbers wait on a key |
 | Canon | `canon` | The laws every part of the game answers to (by theme; each `abstracts` its ledger rules, `cites` dated sources in every medium, `governs` what it applies to), Findings on the Proposed layer (by kind; each `breaks` a law and is pinned with `riskTo`/`questionOf` to its cards), the Checks with what they found, the element grammar (a verdict per ability slot) and the 2025 board's faction work; lens `canon-tension` | `canon.py` + `Docs/Canon/` (`froglet_atlas canon`) | built (15 laws, 21 findings) |
-| Insights | `insights` | Findings no single source could give, computed on every build by crossing the views (`insights.py`, run after `near`): grouped by the action they ask for (promised to players but untested, played but not measured, the canon and the game disagree, uneven across the fleet and roster, designed but never built, docs out of date with the code (files, C# types and members the code no longer has, from `git grep` and `git log -M`), LOCKED rules the code has moved on from (commits after the rule's date to the files it names, by people other than its owner), skills that send Claude to dead ends, ideas everyone forgot, work outside the repo with no home in the canon, probably the same thing never linked (close neighbours that also share a name word), dangling links, and lessons to teach: a kind of finding seen in many places, with the skill to amend, the rule to add and the check that would catch the next one), strongest first; each is one sentence, `flags` the nodes it is about (their cards list it under "Insights") and says what to do. Its card offers the **Act on this insight** workbench (workbenches.yaml `insight`): a proposal prefilled from the finding (`from: card-fact:Do this`, area from the card's `Area` fact), written to `requests` only. A merged PR or commit no view holds (`pr:`, `commit:`) is not counted as dangling: the page opens it on GitHub. Lenses `insights` (open findings per node) and `insight-severity`. `froglet_atlas insights` prints the top of the list for the daily steward | `insights.py` (not a view generator: it reads every other view) | built |
+| Insights | `insights` | Findings no single source could give, computed on every build by crossing the views (`insights.py`, run after `near`): grouped by the action they ask for (promised to players but untested, played but not measured, the canon and the game disagree, uneven across the fleet and roster, designed but never built, docs out of date with the code (files, C# types and members the code no longer has, from `git grep` and `git log -M`), LOCKED rules the code has moved on from (commits after the rule's date to the files it names, by people other than its owner), skills that send Claude to dead ends, ideas everyone forgot, work outside the repo with no home in the canon, probably the same thing never linked (close neighbours that also share a name word), dangling links, and lessons to teach: a kind of finding seen in many places, with the skill to amend, the rule to add and the check that would catch the next one), strongest first; each is one sentence, `flags` the nodes it is about (their cards list it under "Insights") and says what to do. Its card offers the **Act on this insight** workbench (workbenches.yaml `insight`): a proposal prefilled from the finding (`from: fact:Do this`, area from the card's `Area` fact), written to `requests` only. A merged PR or commit no view holds (`pr:`, `commit:`) is not counted as dangling: the page opens it on GitHub. Lenses `insights` (open findings per node) and `insight-severity`. `froglet_atlas insights` prints the top of the list for the daily steward | `insights.py` (not a view generator: it reads every other view) | built |

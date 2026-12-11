@@ -1027,8 +1027,11 @@ applies to new abilities, new resources on the meter list, and anything that add
     0 -> 10 on a 1.2-petal bite moves it by about one petal and there is nothing in between to tune. Three hulls were
     re-cut on `cece/cool-dijkstra-4puf92` and they are the pattern: the take goes flat (its priced value), and the
     element moves something continuous the pilot plays with - the Manta's shared FUSE length at each reset
-    (`MantaStingConfigSO.fuseScale`), the Squirrel's minimum JOUST SPEED (`JoustSpeedConfigSO`, vessel and lifeform
+    (`MantaStingConfigSO.fuseScale`; moved to TIME 2026-12-11, a duration being Time's verb, and the Manta's Charge
+    now sizes every bloom, `blastScale`), the Squirrel's minimum JOUST SPEED (`JoustSpeedConfigSO`, vessel and lifeform
     jousts), the Scarab's shove COOLDOWN (`ScarabCavitationBlast.cooldownScale`, snapshotted when it fires). Read it
+    (`MantaStingConfigSO.fuseScale`), the Squirrel's minimum JOUST SPEED (`JoustSpeedConfigSO`, vessel and lifeform
+    jousts), the Scarab's shove COOLDOWN (`ScarabCavitationBlast.cooldownScale`, snapshotted when it fires; moved to TIME on 2026-12-11 as a tempo leak, Charge now widens the plate, `plateRadiusScale`). Read it
     at the REPLICATED level wherever more than one machine decides the outcome (a joust, a blast every peer fires)
     and at the live level where only one does (the Manta's fuse runs on the bomb's simulating machine only). Still
     coupled when this was written, and each the owner's call: the Swordfish's sword steal, the Thresher's ball hit,

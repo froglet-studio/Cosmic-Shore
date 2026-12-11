@@ -301,8 +301,9 @@ namespace CosmicShore.Gameplay
         /// settings. Read through <c>EvaluateReplicated</c>, not <c>EvaluateLive</c>: every peer
         /// simulates this ball, and element levels themselves do not replicate, so a remote copy
         /// reading its own (empty) ResourceSystem would fly a different ball. TIME (the spin-up rate and
-        /// cap) and CHARGE (the smash and white-hot speeds) live in the chain's settings; Mass and Space
-        /// are read where they are spent (<see cref="LayTrailPrism"/>, <see cref="EnergyCap"/>).</summary>
+        /// cap), CHARGE (the smash and white-hot speeds) and SPACE (how far the chain lets out) live in the
+        /// chain's settings; Mass and Charge's explosion cap are read where they are spent
+        /// (<see cref="LayTrailPrism"/>, <see cref="EnergyCap"/>).</summary>
         void ApplyElementScaling()
         {
             _settings = _baseSettings;
@@ -314,10 +315,13 @@ namespace CosmicShore.Gameplay
             float smash = Mathf.Max(0.05f, config.SmashSpeedScale.EvaluateReplicated(_status));
             _settings.SmashSpeed *= smash;
             _settings.WhiteHotSpeed *= smash;
+            // SPACE: the Winch's reach - the slack chain lets the ball out further (never under the rest length).
+            float reach = Mathf.Max(1f, config.ChainReachScale.EvaluateReplicated(_status));
+            _settings.MaxLength = Mathf.Max(_settings.RestLength, _settings.MaxLength * reach);
             _solver.Settings = _settings;
         }
 
-        /// <summary>SPACE: the largest explosion-diameter multiplier the bank can buy.</summary>
+        /// <summary>CHARGE (Space until 2026-12-11): the largest explosion-diameter multiplier the bank can buy.</summary>
         float EnergyCap()
             => config && _status != null ? Mathf.Max(1f, config.EnergyMaxDiameterScale.EvaluateReplicated(_status)) : 4f;
 

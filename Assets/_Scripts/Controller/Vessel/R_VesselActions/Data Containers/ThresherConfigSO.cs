@@ -11,10 +11,11 @@ namespace CosmicShore.Gameplay
     /// scalings, the smash explosion, the chain cut, the impact feel, and the look. One asset per
     /// hull; read by <see cref="ThresherExecutor"/>. See <c>THRESHER.md</c>.
     ///
-    /// Element map (re-cut 2026-10-13, round 3): CHARGE = petals the ball and chain take from an
-    /// enemy vessel per hit (L5 "Magnet": the free ball is drawn to enemy vessels), MASS = the size of
+    /// Element map (re-cut 2026-10-13, round 3; Charge and Space re-cut 2026-12-11 to the canon's element grammar,
+    /// finding:strike-in-space): CHARGE = the smash speed and the largest explosion the chain's banked energy can buy
+    /// (L5 "Magnet": the free ball is drawn to enemy vessels), MASS = the size of
     /// the prisms the ball lays in Mass Mode (L5 "Armoured Trail": they are laid shielded), SPACE =
-    /// the largest explosion the chain's banked energy can buy (L5 "Breaker": a red ball's direct hit
+    /// how far the slack chain lets the ball out (L5 "Breaker": a red ball's direct hit
     /// destroys super-shielded prisms), TIME = how fast the planted spin winds up to launch speed (L5
     /// open since 2026-10-13: "Perfect Release" retired when EVERY aimed launch took the boost). Every
     /// scaling is an
@@ -40,10 +41,16 @@ namespace CosmicShore.Gameplay
                  "0.45 -> 0.9 since the 2026-11-19 Brood Rush knee (was 1 -> 2: the ball trail was ~80% of the Thresher's " +
                  "net control, index 2.95 against the tuned field; 1.00 at 0.45 -> 0.9).")]
         [SerializeField] ElementalFloat massTrailScale = ElementalFloat.Multiplier(0.45f, 0.9f, Element.Mass, 0.25f);
-        [Tooltip("SPACE: the largest explosion-diameter multiplier the chain's banked energy can buy - the cap " +
-                 "of 1 + energyDiameterPerUnit x energy. 4 at rest -> 8 at full Space. The Space card's gauge " +
-                 "shows how much of it is banked.")]
-        [SerializeField] ElementalFloat energyMaxDiameterScale = ElementalFloat.Multiplier(4f, 8f, Element.Space, 2f);
+        [Tooltip("CHARGE (since 2026-12-11; it was Space): the largest explosion-diameter multiplier the chain's banked " +
+                 "energy can buy - the cap of 1 + energyDiameterPerUnit x energy. 4 at rest -> 8 at Charge 10 (same " +
+                 "numbers; a bigger blast is Charge's strike, canon finding:strike-in-space). The Space card's gauge " +
+                 "still shows how much of it the chain has banked.")]
+        [SerializeField] ElementalFloat energyMaxDiameterScale = ElementalFloat.Multiplier(4f, 8f, Element.Charge, 2f);
+        [Tooltip("SPACE (2026-12-11, canon finding:strike-in-space): multiplier on how far the chain lets out " +
+                 "(ThresherDials maxLen, the slack bungee's hard limit) - the Winch's reach. x1 at rest -> x1.4 at Space " +
+                 "10, never under x1 (the rest length and the crack are untouched; x1.4 keeps a full let-out inside " +
+                 "the chase camera's 450 u cap). Read at the replicated level every frame (ApplyElementScaling).")]
+        [SerializeField] ElementalFloat chainReachScale = ElementalFloat.Multiplier(1f, 1.4f, Element.Space, 1f);
         [Tooltip("TIME: multiplier on the planted orbit's spin-up rate AND its cap (lockSpin, lockMax) - how fast " +
                  "the spin winds up to launch speed.")]
         [SerializeField] ElementalFloat spinMultiplier = ElementalFloat.Multiplier(1f, 1.75f, Element.Time, 0.5f);
@@ -64,10 +71,10 @@ namespace CosmicShore.Gameplay
         [SerializeField, Min(0f)] float energyPerSlice = 1f;
         [Tooltip("Energy each prism the ball STEALS in Mass Mode adds - Mass Mode never releases energy, it banks it.")]
         [SerializeField, Min(0f)] float energyPerSteal = 0.5f;
-        [Tooltip("The most energy the ball can bank. Enough to reach the full-Space explosion cap (70 x 0.1 + 1 = 8).")]
+        [Tooltip("The most energy the ball can bank. Enough to reach the Charge 10 explosion cap (70 x 0.1 + 1 = 8).")]
         [SerializeField, Min(0f)] float energyMax = 70f;
         [Tooltip("Each unit of banked energy adds this much to the explosion's diameter multiplier (1 + this x energy), " +
-                 "up to the Space-scaled energyMaxDiameterScale.")]
+                 "up to the Charge-scaled energyMaxDiameterScale.")]
         [SerializeField, Min(0f)] float energyDiameterPerUnit = 0.1f;
         [Tooltip("How far the ball's rim burns toward white at a FULL bank, in place of its own hue (0 = no cue, " +
                  "1 = pure white). The ball's explosiveness; the HUD's Space gauge carries the exact amount.")]
@@ -329,6 +336,7 @@ namespace CosmicShore.Gameplay
         public ElementalFloat SmashSpeedScale => smashSpeedScale;
         public ElementalFloat MassTrailScale => massTrailScale;
         public ElementalFloat EnergyMaxDiameterScale => energyMaxDiameterScale;
+        public ElementalFloat ChainReachScale => chainReachScale;
         public ElementalFloat SpinMultiplier => spinMultiplier;
         public AOEExplosion[] SmashExplosions => smashExplosions;
         public float ExplosionDiameter => explosionDiameter;

@@ -10,7 +10,8 @@ namespace CosmicShore.Gameplay
 {
     /// <summary>
     /// Grizzly Dig In: translation-restricted turret stance that BRACES the hull: energy regenerates and the charged
-    /// cannon winds up faster by the Charge dial (<see cref="GrizzlyDigInActionSO.FillFor"/>), read live every frame.
+    /// cannon winds up faster by the Time dial (<see cref="GrizzlyDigInActionSO.FillFor"/>), read live every frame. Charge
+    /// widens the blast of a trigger bomb fired while dug in (<see cref="GrizzlyTriggerBombConfigSO.DugInBlastFor"/>).
     ///
     /// Every stuck-state from the restoration branch is closed here:
     ///  - un-plant ALWAYS routes through VesselController.SetTranslationRestricted so the
@@ -52,7 +53,7 @@ namespace CosmicShore.Gameplay
         public event System.Action<bool> OnDugInChanged;
         public bool IsDugIn { get; private set; }
 
-        /// <summary>How much faster the charged cannon winds up right now: the Charge dial while dug in, else 1.</summary>
+        /// <summary>How much faster the charged cannon winds up right now: the Time dial while dug in, else 1.</summary>
         public float CannonChargeMultiplier =>
             IsDugIn && _activeConfig != null && _status != null ? _activeConfig.FillFor(_status) : 1f;
 
@@ -81,7 +82,7 @@ namespace CosmicShore.Gameplay
 
         void Update()
         {
-            // The brace follows the live Charge level (a crystal, a debuff) while planted, and notices an external
+            // The brace follows the live Time level (a crystal, a debuff) while planted, and notices an external
             // un-plant (a self-launch) the frame it happens.
             if (IsDugIn) ReapplyRegen();
 
@@ -182,7 +183,7 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// Recomputes the boosted rate from base values — safe to call repeatedly and
-        /// used by the HUD/elemental layer when Charge levels shift while dug in.
+        /// used by the HUD/elemental layer when Time levels shift while dug in.
         /// Also reconciles external un-plants (self-launch blasts a dug-in Grizzly out
         /// of stance without going through Toggle).
         /// </summary>

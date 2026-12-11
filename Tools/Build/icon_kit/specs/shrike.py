@@ -3,19 +3,23 @@
 The roster pass (2026-11-07): every card draws the Shrike from `Shrike.fbx` from above (nose right), the way it reads at a
 glance - swept fins, hooked prow, long boom. Picks made by the session on Garrett's go-ahead to choose:
 
-  Charge  Targeting Array  the Shrike (domain) painting a rival prism (danger) inside a reticle (white; a ring with four
-                           ticks - never the rhombus, which the Time petal owns); painted and locked, the reticle goes
-                           solid and two missiles (white) come in. The missile COUNT stays generated under the card.
+  Charge  Void Lance       the Shrike's beam (white) breaking the prisms in its line (danger, split); Void Pierce
+                           (Charge 5): a super-shielded block on the line, whole at rest and cut by the beam while it fires.
   Mass    Nest             the Shrike docked in a cup of super-shielded blocks (white squares with a negative-space X),
                            its way out open; a nest flora carrying its missile stands on the cup once one is built.
-  Space   Void Lance       the Shrike's beam (white) breaking the prisms in its line (danger, split); Void Pierce
-                           (Space 5): a super-shielded block on the line, whole at rest and cut by the beam while it fires.
+  Space   Targeting Array  the Shrike (domain) painting a rival prism (danger) inside a reticle (white; a ring with four
+                           ticks - never the rhombus, which the Time petal owns); painted and locked, the reticle goes
+                           solid and two missiles (white) come in. The missile COUNT stays generated under the card.
   Time    Void Sling       the tether (white) from the Shrike to its anchor block; slinging, it lays its thick blocks
                            (domain) behind it.
   Omni    the plain omni crystal (a crystal resets the sling and feeds the nests; one white sprite).
 
 The selected mode's gauge no longer turns the CTA lime: it turns the pilot's domain (the lime is never an "on" colour).
 Before: Shrike_TargetingArray / _Nest / _VoidLance / _VoidSling (author_shrike_icons.py), kept as the slot sprites' files.
+
+2026-12-11 (canon finding finding:shrike-crossed): the Void Lance moved under the Charge mark and the Targeting Array under
+the Space mark (the marks their scalings read as), so the lance's parts now live in the Charge slot and the array's in
+the Space slot; the art is unchanged.
 """
 import importlib
 import math
@@ -82,7 +86,7 @@ def a_missiles():
 
 
 def a_salvo():
-    """Charge 5 Salvo: a second pair of missiles behind the first (every flora launches twice as often)."""
+    """Space 5 Salvo: a second pair of missiles behind the first (every flora launches twice as often)."""
     return (dart(28, 30, 0, 18, 9) | dart(112, 104, -90, 18, 9)) & ~grown(a_reticle() | a_missiles(), 3.0)
 
 
@@ -202,7 +206,7 @@ ARRAY_PARTS = [("ArrayShrike", "Shrike_ArrayShrike", "arrayShrikeIcon", a_shrike
                ("ArrayMissiles", "Shrike_ArrayMissiles", "arrayMissilesIcon", a_missiles,
                 "the flora's missiles coming in (white; painted with a missile ready)"),
                ("ArraySalvo", "Shrike_ArraySalvo", "arraySalvoIcon", a_salvo,
-                "Salvo: a second pair of missiles (white; Charge 5, painted)")]
+                "Salvo: a second pair of missiles (white; Space 5, painted)")]
 NEST_PARTS = [("NestShrike", "Shrike_NestShrike", "nestShrikeIcon", n_shrike, "the Shrike docked (domain)"),
               ("NestCup", "Shrike_NestCup", "nestCupIcon", n_cup, "the nest's super-shielded cup (white; faint undocked)"),
               ("NestFlora", "Shrike_NestFlora", "nestFloraIcon", n_flora, "a nest flora with its missile (white)"),
@@ -213,9 +217,9 @@ LANCE_PARTS = [("LanceShrike", "Shrike_LanceShrike", "lanceShrikeIcon", l_shrike
                ("LancePrisms", "Shrike_LancePrisms", "lancePrismsIcon", l_prisms, "the prisms in its line (danger)"),
                ("LanceSplit", "Shrike_LanceSplit", "lanceSplitIcon", l_split, "those prisms broken (danger; firing)"),
                ("LancePierce", "Shrike_LancePierce", "lancePierceIcon", l_pierce_whole,
-                "Void Pierce: a super-shielded block on the line (white; Space 5)"),
+                "Void Pierce: a super-shielded block on the line (white; Charge 5)"),
                ("LancePierceCut", "Shrike_LancePierceCut", "lancePierceCutIcon", l_pierce_cut,
-                "Void Pierce: the block cut by the beam (white; Space 5, firing)")]
+                "Void Pierce: the block cut by the beam (white; Charge 5, firing)")]
 SLING_PARTS = [("SlingShrike", "Shrike_SlingShrike", "slingShrikeIcon", s_shrike, "the Shrike (domain)"),
                ("SlingAnchor", "Shrike_SlingAnchor", "slingAnchorIcon", s_anchor, "the anchor block (white)"),
                ("SlingTether", "Shrike_SlingTether", "slingTetherIcon", s_tether, "the tether (white; faint until shot)"),
@@ -224,7 +228,7 @@ SLING_PARTS = [("SlingShrike", "Shrike_SlingShrike", "slingShrikeIcon", s_shrike
                 "Whipcrack: speed marks along the tether (white; Time 5)")]
 
 ICONS = []
-for element, parts in (("Charge", ARRAY_PARTS), ("Mass", NEST_PARTS), ("Space", LANCE_PARTS), ("Time", SLING_PARTS)):
+for element, parts in (("Charge", LANCE_PARTS), ("Mass", NEST_PARTS), ("Space", ARRAY_PARTS), ("Time", SLING_PARTS)):
     ICONS += [dict(name=i, element=element, act=act, draw=draw, subdir="Parts", family=False, exempt=PART_EXEMPT)
               for _n, i, _f, draw, act in parts]
 ICONS += [dict(name="Shrike_OmniCrystal", element="Omni", subdir="Core", family=False, draw=omni_crystal_card,
@@ -239,14 +243,14 @@ FIRING = [("LanceShrike", "domain"), ("LanceBeam", "white"), ("LanceSplit", "dan
 SLINGING = [("SlingShrike", "domain"), ("SlingAnchor", "white"), ("SlingTether", "white"), ("SlingBlocks", "domain")]
 
 CARDS = [
-    dict(name="array", element="Charge", before=ICON_DIR + "Shrike_TargetingArray.png", before_gauge=True,
+    dict(name="array", element="Space", before=ICON_DIR + "Shrike_TargetingArray.png", before_gauge=True,
          gauge={"idle": (0.0, None), "painting, missiles ready": (1.0, None)},
-         title="Targeting Array (Charge): the Shrike (domain) paints a rival prism (danger); locked, the reticle goes solid "
+         title="Targeting Array (Space): the Shrike (domain) paints a rival prism (danger); locked, the reticle goes solid "
                "and the flora's missiles come in; the count stays under the card",
          parts=_parts(ARRAY_PARTS),
          states=[("idle", [("ArrayShrike", "domain"), ("ArrayReticle", "white", 0.35), ("ArrayTarget", "danger")]),
                  ("painting, missiles ready", PAINTED),
-                 ("Charge 5: Salvo", PAINTED + [("ArraySalvo", "white")])],
+                 ("Space 5: Salvo", PAINTED + [("ArraySalvo", "white")])],
          lockup_state=1),
     dict(name="nest", element="Mass", before=ICON_DIR + "Shrike_Nest.png", before_gauge=True,
          gauge={"flying": (1.0, None), "docked": (1.0, None), "a nest built": (0.2, None)},
@@ -258,14 +262,14 @@ CARDS = [
                  ("a nest built", DOCKED + [("NestFlora", "white")]),
                  ("Mass 5: Armed Nests", DOCKED + [("NestFlora", "white"), ("NestArmed", "white")])],
          lockup_state=1),
-    dict(name="lance", element="Space", before=ICON_DIR + "Shrike_VoidLance.png", before_gauge=True,
-         gauge={"ready": (1.0, None), "firing": (0.3, None), "Space 5: Void Pierce": (0.3, None)},
-         title="Void Lance (Space): the beam (white) breaks the prisms in its line (danger); Void Pierce cuts a "
+    dict(name="lance", element="Charge", before=ICON_DIR + "Shrike_VoidLance.png", before_gauge=True,
+         gauge={"ready": (1.0, None), "firing": (0.3, None), "Charge 5: Void Pierce": (0.3, None)},
+         title="Void Lance (Charge): the beam (white) breaks the prisms in its line (danger); Void Pierce cuts a "
                "super-shielded block too; the plate is the cooldown",
          parts=_parts(LANCE_PARTS),
          states=[("ready", [("LanceShrike", "domain"), ("LancePrisms", "danger")]),
                  ("firing", FIRING),
-                 ("Space 5: Void Pierce", FIRING + [("LancePierceCut", "white")])],
+                 ("Charge 5: Void Pierce", FIRING + [("LancePierceCut", "white")])],
          lockup_state=1),
     dict(name="sling", element="Time", before=ICON_DIR + "Shrike_VoidSling.png", before_gauge=True,
          gauge={"ready": (1.0, None), "slinging": (0.2, None)},
@@ -280,9 +284,9 @@ CARDS = [
          parts=dict(i=omni_crystal_card), states=[("an omni crystal collected", [("i", "white")])]),
 ]
 LOCKUP = dict(
-    Charge=dict(parts=_parts(ARRAY_PARTS), state=PAINTED, gauge=1.0),
+    Charge=dict(parts=_parts(LANCE_PARTS), state=FIRING, gauge=0.3),
     Mass=dict(parts=_parts(NEST_PARTS), state=DOCKED, gauge=1.0),
-    Space=dict(parts=_parts(LANCE_PARTS), state=FIRING, gauge=0.3),
+    Space=dict(parts=_parts(ARRAY_PARTS), state=PAINTED, gauge=1.0),
     Time=dict(parts=_parts(SLING_PARTS), state=SLINGING, gauge=0.2),
     Omni=dict(parts=dict(i=omni_crystal_card), state=[("i", "white")]),
 )
@@ -295,5 +299,5 @@ REBIND = [
     dict(file=VARIANT, pair=dict(container=SLOT[el], view=VIEW, after="colorBlendRate",
                                  children=[(n, i, f) for n, i, f, _d, _a in parts],
                                  **({"fields": {"omniAbilitySprite": ("icon", "Shrike_OmniCrystal")}} if el == "Time" else {})))
-    for el, parts in (("Charge", ARRAY_PARTS), ("Mass", NEST_PARTS), ("Space", LANCE_PARTS), ("Time", SLING_PARTS))
+    for el, parts in (("Charge", LANCE_PARTS), ("Mass", NEST_PARTS), ("Space", ARRAY_PARTS), ("Time", SLING_PARTS))
 ]

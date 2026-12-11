@@ -176,6 +176,8 @@ header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(
 #vpop{position:absolute;z-index:9;left:12px;top:60px;width:min(1080px,calc(100vw - 24px));max-height:calc(100dvh - 76px);display:flex;flex-direction:column;background:var(--deep);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 60px #000b}
 #vpop[hidden]{display:none}
 #loopbar[hidden],#looppane[hidden]{display:none}
+/* element names in a card read in ink; the element's colour is the dot beside the word (small coloured text fails on Shore) */
+.mxel{white-space:nowrap}.mxel i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
 .vphead{display:flex;gap:14px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 #vpq{flex:1 1 260px;background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-height:38px}
 .vpctx{font-size:12.5px;color:var(--soft)}.vpctx i.has{display:inline-block;margin-right:6px}
@@ -228,6 +230,8 @@ table.mx td:first-child{font-weight:700;white-space:nowrap}
 #legend .row{display:flex;justify-content:space-between;color:var(--soft);gap:8px}
 #legend .k{display:inline-flex;align-items:center;gap:5px;margin-right:9px;white-space:nowrap}
 #legend .lg{margin-top:3px;font-size:11px;color:var(--soft)}
+#legend .blurb{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;pointer-events:auto;cursor:pointer}
+#legend .blurb.full{display:block}
 #legend summary{cursor:pointer;pointer-events:auto;font-size:11px;color:var(--soft);margin-top:4px}
 #legend .k i{width:9px;height:9px;border-radius:50%;display:inline-block}
 #status{position:absolute;right:10px;top:10px;font-size:12px;color:var(--soft);background:color-mix(in srgb,var(--deep) 80%,transparent);padding:3px 8px;border-radius:6px;pointer-events:none}
@@ -309,7 +313,22 @@ ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2p
 #loopbar .kv{flex:none;display:flex;align-items:center;gap:3px;color:var(--soft);text-transform:uppercase;font-size:10px;letter-spacing:.06em}
 #loopbar .kv select{background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font:600 12px "Chakra Petch",sans-serif;text-transform:none;letter-spacing:0}
 #stage.loops:not(.keyon) #legend{display:none}
-@media (max-width:760px){#loopbar{overflow-x:auto;gap:6px;padding:4px 6px;scrollbar-width:none}#loopbar>*{flex:none}#loopbar .clock{display:none}#loopbar button{padding:3px 7px}#stage.loops #crumbs{bottom:44px}#stage.loops #hint{display:none}#looppane{bottom:38px;padding:10px}#looppane .lrow{grid-template-columns:minmax(90px,130px) 1fr 40px;gap:6px}#looppane .hrow{grid-template-columns:1fr}}#loopbar .kb[aria-pressed=true]{background:var(--surf2)}
+#jwalk{position:absolute;left:10px;bottom:100px;z-index:3;max-width:min(560px,calc(100% - 20px));background:color-mix(in srgb,var(--deep) 94%,transparent);border:1px solid var(--line);border-left:4px solid var(--c-ruby);border-radius:8px;padding:8px 10px;font:500 13px/1.35 "Chakra Petch",sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+#jwalk .jh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}#jwalk .jh b{font-weight:700}#jwalk .jh .soft{color:var(--soft);font-size:12px}
+#jwalk .jl{margin:4px 0 6px;font-weight:600}#jwalk .jn{color:var(--soft);margin:0 0 6px}#jwalk .jn.hole{color:var(--bad)}
+#jwalk .jc{display:flex;align-items:center;gap:4px}#jwalk .jc input{flex:1;min-width:80px;accent-color:var(--sel)}
+#jwalk button{border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:6px;padding:2px 8px;cursor:pointer;font:600 12px "Chakra Petch",sans-serif}
+#jwalk .fate{margin:6px 0 0;padding:6px 8px;border-radius:6px;background:var(--surf)}#jwalk .fate.gone{border-left:3px solid var(--bad)}#jwalk .fate.stay{border-left:3px solid var(--good)}
+#stage.walking #hint{display:none}
+#looppane .jrow{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:6px 14px;padding:8px;border-bottom:1px solid var(--line)}
+#looppane .jrow .who{font-size:12px;color:var(--soft)}
+#looppane .lane{display:grid;grid-template-columns:118px 1fr 150px;gap:8px;align-items:center;margin:2px 0}
+#looppane .lane .lw{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+#looppane .days{position:relative;height:16px;border-bottom:1px solid var(--line)}
+#looppane .days i{position:absolute;bottom:0;width:max(2px,calc(100% / var(--n) - 1px));background:var(--sel);opacity:.75}
+#looppane .days i.h{background:var(--bad);opacity:1}#looppane .days b{position:absolute;top:-2px;font:700 12px sans-serif;color:var(--bad);transform:translateX(-50%)}
+#looppane .lane .end{font-size:12px}#looppane .lane .end.gone{color:var(--bad)}#looppane .lane .end.stay{color:var(--good)}
+@media (max-width:760px){#loopbar{overflow-x:auto;gap:6px;padding:4px 6px;scrollbar-width:none}#loopbar>*{flex:none}#loopbar .clock{display:none}#loopbar button{padding:3px 7px}#stage.loops #crumbs{bottom:44px}#stage.loops #hint{display:none}#looppane{bottom:38px;padding:10px}#looppane .lrow{grid-template-columns:minmax(90px,130px) 1fr 40px;gap:6px}#looppane .hrow{grid-template-columns:1fr}#looppane .jrow{grid-template-columns:1fr}#looppane .lane{grid-template-columns:80px 1fr}#looppane .lane .end{grid-column:2}#jwalk{bottom:44px;left:4px;right:4px;max-width:none;padding:6px 8px;font-size:12px}#jwalk .jn{display:none}#jwalk .jc button[data-jo]{display:none}}#loopbar .kb[aria-pressed=true]{background:var(--surf2)}
 #stage.loops #crumbs{bottom:68px}#stage.loops #hint{bottom:100px}#stage.loops #toast{bottom:100px}
 #looppane{position:absolute;left:0;right:0;top:0;bottom:58px;z-index:2;overflow:auto;background:var(--bg);padding:14px 18px 24px}
 #looppane .lede{color:var(--soft);max-width:72ch;margin:0 0 10px}
@@ -340,8 +359,15 @@ ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2p
 #classic button{position:absolute;right:12px;top:12px;z-index:2;background:var(--cta);color:var(--on-cta);border:0;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
 #about{font-size:13px;color:var(--soft)}
 .muted{color:var(--soft);font-size:13px}
+#ctlmore{display:none}
 @media (max-width:820px){
-  main{grid-template-columns:1fr;grid-template-rows:1fr 42vh}
+  /* a phone gives the map the room: the controls past Find fold behind More, and the panel takes a third */
+  #ctlmore{display:inline-flex;flex:none}
+  .ctl{flex-wrap:nowrap}.ctl #find{flex:1;min-width:0}
+  header:not(.more) .ctl>:not(#find):not(#ctlmore){display:none}
+  header.more .ctl{flex-wrap:wrap}
+  header{gap:6px;padding:6px 8px}
+  main{grid-template-columns:1fr;grid-template-rows:1fr 34vh}
   aside{border-left:0;border-top:1px solid var(--line)}
   #hint{display:none}
   #recent{display:none}
@@ -365,6 +391,7 @@ ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2p
   </div>
   <div class="ctl">
     <input id="find" type="search" placeholder="Find anything: a loop, file, vessel, person…" autocomplete="off" aria-label="Find">
+    <button id="ctlmore" type="button" class="act" aria-expanded="false" aria-controls="find" title="Colour, layer, time and your views">More</button>
     <label>Colour <select id="lens" aria-label="Colour by"></select></label>
     <label><input id="sizeby" type="checkbox"> size</label>
     <label title="Drag back to see the map as it was: things dated after the chosen day fade">When <input id="when" type="range" min="0" max="1000" value="1000" aria-label="Time scrubber" style="width:110px"><span id="whenlbl" class="muted">now</span></label>
@@ -389,6 +416,7 @@ ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2p
     <div id="hint">scroll or pinch to dive · drag to pan · click a circle · arrows walk the tree · Esc goes up · V picks a view</div>
     <div id="crumbs"></div>
     <div id="looppane" hidden></div>
+    <div id="jwalk" role="region" aria-label="A player walking the loops" hidden></div>
     <div id="loopbar" hidden></div>
     <div id="dock" aria-live="polite"></div>
     <div id="classic"><button type="button" id="classicClose">Back to the atlas</button><iframe title="Classic loop map" loading="lazy"></iframe></div>
@@ -507,7 +535,7 @@ function personFamily(id) {
   const i = CORE_PEOPLE.indexOf(id); if (i >= 0) return (PC[id] = FAMS[i]);
   let h = 0; for (const c of id || '') h = (h * 31 + c.charCodeAt(0)) >>> 0; return (PC[id] = FAMS[4 + h % 5]);
 }
-function relLabel(vid, name) { const V = A.views[vid]; return (V && V.man && V.man.rels && V.man.rels[name]) || ({code: 'Code', task: 'Builds', prs: 'Pull requests building it', checkedBy: 'Suites that test its code', checks: 'Checks these PRs', loops: 'Loops', docs: 'Docs', about: 'About', owner: 'Owner', owns: 'Owns', by: 'By', did: 'Did', in: 'In', holds: 'Holds', uses: 'Uses', usedBy: 'Used by', feeds: 'Feeds', fedBy: 'Fed by', measures: 'Measured by', measuredBy: 'Measures', decides: 'Decides', decidedBy: 'Decided by', risks: 'Risks', riskTo: 'Risk to', same: 'Same as', games: 'Games', vessels: 'Vessels', tests: 'Tests', testedBy: 'Tested by', sparkedFrom: 'Sparked from', sparked: 'Ideas sparked here', branches: 'Branches', branchOf: 'Branch of', questions: 'Open questions', questionOf: 'About', home: 'Home', homeOf: 'Home of', governs: 'Governs', governedBy: 'Canon', abstracts: 'Abstracts', abstractedBy: 'Abstracted into', cites: 'Sources', citedBy: 'Cited by', breaks: 'Departs from', brokenBy: 'Departures found', near: 'Closest across sources', worksOn: 'About', work: 'Tasks', read: 'Read about it', shapes: 'This doc shapes', builtGames: 'Games worked on', builtVessels: 'Vessels and abilities worked on', builtOther: 'Also worked on', builtBy: 'Who worked on it', flags: 'About', insights: 'Insights', visits: 'Loop', visitedBy: 'Journeys through it', labFor: 'Decides for', labs: 'Labs'}[name] || name); }
+function relLabel(vid, name) { const V = A.views[vid]; if (name[0] === '@') return 'In ' + viewName(name.slice(1)); return (V && V.man && V.man.rels && V.man.rels[name]) || ({journeys: 'Player journeys', code: 'Code', task: 'Builds', prs: 'Pull requests building it', checkedBy: 'Suites that test its code', checks: 'Checks these PRs', loops: 'Loops', docs: 'Docs', about: 'About', owner: 'Owner', owns: 'Owns', by: 'By', did: 'Did', in: 'In', holds: 'Holds', uses: 'Uses', usedBy: 'Used by', feeds: 'Feeds', fedBy: 'Fed by', measures: 'Measured by', measuredBy: 'Measures', decides: 'Decides', decidedBy: 'Decided by', risks: 'Risks', riskTo: 'Risk to', same: 'Same as', games: 'Games', vessels: 'Vessels', tests: 'Tests', testedBy: 'Tested by', sparkedFrom: 'Sparked from', sparked: 'Ideas sparked here', branches: 'Branches', branchOf: 'Branch of', questions: 'Open questions', questionOf: 'About', home: 'Home', homeOf: 'Home of', governs: 'Governs', governedBy: 'Canon', abstracts: 'Abstracts', abstractedBy: 'Abstracted into', cites: 'Sources', citedBy: 'Cited by', breaks: 'Departs from', brokenBy: 'Departures found', near: 'Closest across sources', worksOn: 'About', work: 'Tasks', read: 'Read about it', shapes: 'This doc shapes', builtGames: 'Games worked on', builtVessels: 'Vessels and abilities worked on', builtOther: 'Also worked on', builtBy: 'Who worked on it', flags: 'About', insights: 'Insights', visits: 'Loop', visitedBy: 'Journeys through it', labFor: 'Decides for', labs: 'Labs'}[name] || name); }
 
 // ------------------------------------------------------------------------------------------------ lenses
 const S = {view: null, lens: '', layer: 'all', sizeBy: false, sel: null, anchor: null, ax: 0, ay: 0, ar: 100, W: 0, H: 0, dpr: 1, anim: null, drawn: []};
@@ -691,12 +719,13 @@ function facetsOf(vid, named) {
     const r = x.r || {};
     for (const [name, ts] of Object.entries(r.r || {})) {
       if (/^(feeds|fedBy|risks|questions|near|same|when|during)$/.test(name) || !Array.isArray(ts)) continue;
-      for (const t of ts.slice(0, 6)) put('rel:' + name, x.id, [t, labelOf(homeOf(t, vid) || vid, t) || tailOf(t)]);
+      // a doc section ('1. Quick wins - S (117)') or a sentence makes a poor group name: relate by short names only
+      for (const t of ts.slice(0, 6)) { const l = labelOf(homeOf(t, vid) || vid, t) || tailOf(t); if (String(l).length <= 40 && !/^\d+(\.\d+)*[.\s]/.test(l)) put('rel:' + name, x.id, [t, l]); }
     }
     for (const row of r.f || []) {
       if (!Array.isArray(row) || row.length < 2) continue;
       const lab = String(row[0]), val = String(row[1]);
-      if (/^(file|path|id|kind|size|lines)$/i.test(lab) || !val || val.length > 40 || /^[-\d.,%\s]+$/.test(val)) continue;
+      if (/^(file|path|id|kind|size|lines)$/i.test(lab) || !val || val.length > 40 || /^[-\d.,%\s]+$/.test(val) || /^\d/.test(val)) continue;  // counts and dates make no group
       put('fact:' + lab, x.id, [val, val]);  // the card's Inside says 'by <fact>'
     }
     if (r.who && r.who.length) put('who', x.id, [r.who[0], labelOf(homeOf(r.who[0], vid) || vid, r.who[0])]);
@@ -737,7 +766,13 @@ function flowGroups(vid, named) {
   const groups = cs.map(c => { const inC = new Set(c.map(x => x.id)); const head = c.find(x => !((x.r && x.r.r && x.r.r.fedBy) || []).some(t => inC.has(t))) || c[0];
     // a one-word head is usually a sticky's author or a label: name the chain by the first step it feeds instead
     let h = String(head.n); if (!/\s/.test(h.trim())) { const nx = c.find(x => ((head.r && head.r.r && head.r.r.feeds) || []).includes(x.id)); if (nx) h = String(nx.n); }
-    return ['From “' + (h.length > 30 ? h.slice(0, 29) + '…' : h) + '”', c]; });
+    const end = c.slice().reverse().find(x => !((x.r && x.r.r && x.r.r.feeds) || []).some(t => inC.has(t)));
+    return ['From “' + (h.length > 30 ? h.slice(0, 29) + '…' : h) + '”', c, end]; });
+  // two chains can start at stickies with the same words: then say where each one ends, too
+  const seen = {}; for (const g of groups) seen[g[0]] = (seen[g[0]] || 0) + 1;
+  for (const g of groups) { if (seen[g[0]] > 1 && g[2]) { const e = String(g[2].n); g[0] += ' to “' + (e.length > 24 ? e.slice(0, 23) + '…' : e) + '”'; } g.length = 2; }
+  // a board can hold the same chain twice (an older copy left beside the new one): say so rather than repeat a name
+  const again = {}; for (const g of groups) { again[g[0]] = (again[g[0]] || 0) + 1; if (again[g[0]] > 1) g[0] = g[0].replace(/ to “[^”]*”$/, '') + ', copy ' + again[g[0]]; }
   const used = new Set(cs.flat().map(x => x.id));
   return [groups, named.filter(x => !used.has(x.id))];
 }
@@ -815,7 +850,8 @@ function kidsOf(p) {
     }
     const c = (r.c || []).filter(x => !x.startsWith('v:') || A.code), mkKid = id => mkPlace(p, {kind: 'node', id, vid: p.vid, w: weightOf(p.vid, id), own: ownSize(p.vid, id)});
     out = r.form === 'ladder' ? c.map(mkKid) : chunk(p, p.vid, c, mkKid);
-    const rel = r.r || {};
+    // a vessel on the Loops view is its kit (verbs round combos, as in a round's kit slot); its sources stay in the panel
+    const rel = p.vid === 'loops' && (r.k === 'vessel' || r.k === 'fleet') ? {} : r.r || {};
     for (const name of Object.keys(rel)) {
       if (name === 'risks') continue;  // pinned to the rim instead (rimRisks)
       const items = rel[name].filter(x => x !== p.id); if (!items.length) continue;
@@ -824,12 +860,13 @@ function kidsOf(p) {
   } else {
     out = chunk(p, p.vid, p.items, node);
   }
-  if (stepped(p) && (/^(loop|place|hub|role)$/.test((rec(p.vid, p.id) || {}).k || '') || out.some(k => loopOf(k)))) { p.kids = layoutSteps(p, out); return p.kids; }
+  if (stepped(p) && (/^(loop|place|hub|role|verb|combo)$/.test((rec(p.vid, p.id) || {}).k || '') || out.some(k => loopOf(k)))) { p.kids = layoutSteps(p, out); return p.kids; }
   if (!out.length) { p.kids = []; return p.kids; }
   out.forEach((k, i) => { k.i = i; });
   sizeSiblings(out);
   p.form = formOf(p);
   if (out.index && layoutIndex(out)) p.form = 'index';
+  else if (wantsTimeline(p, out) && layoutTimeline(p, out)) p.form = 'timeline';
   else if (!(p.form === 'orbit' && layoutOrbit(p, out))) { const web = p.form === 'web', tree = p.form === 'tree', track = p.form === 'track', ladder = p.form === 'ladder'; p.form = 'pack'; layoutKids(out); if (web && layoutWeb(out)) p.form = 'web'; else if (tree && layoutTree(out)) p.form = 'tree'; else if (track && layoutTrack(p, out)) p.form = 'track'; else if (ladder && layoutLadder(out)) p.form = 'ladder'; }
   p.kids = out; return out;
 }
@@ -913,6 +950,7 @@ function dimmed(p) {
   if (p.vid === 'loops') {
     const l = loopOf(p);
     if (S.drv && l && l.dv && l.tier != null && l.tier > 1 && !l.dv.includes(S.drv)) return true;
+    if (JW.on && JW.seen && l && l.tier != null && l.tier > 1 && !l.alias && !JW.seen.has(p.id)) { const r0 = rec(p.vid, p.id); if (r0 && r0.k !== 'role') return true; }
     // inside a role, the kit's lead verbs are the ones this game spends; the others are drawn faint
     const pl = loopOf(p.par); if (pl && pl.alias && pl.lead && pl.lead.length) { const r = rec(p.vid, p.id); if (r && r.k === 'verb' && !pl.lead.includes(elOfId(p.vid, p.id))) return true; }
   }
@@ -1575,7 +1613,8 @@ function layoutSteps(p, out) {
   else if (core) { core.x = 0; core.y = 0; core.r = 0.36; orbit(ring, LIM, 0.36, true); }
   else if (ring.length > 11) { const k1 = Math.ceil(ring.length * 0.61), o1 = orbit(ring.slice(0, k1), LIM, 0, true); orbit(ring.slice(k1), o1.rho - o1.r - 0.03, 0, false); }
   else if (ring.length) orbit(ring, LIM, 0, true);
-  else { card.x = 0; card.y = 0; card.r = 0.7; }
+  // a loop with no loops inside (a verb, a combo, a leaf loop) reads as a face: what it is, in words, in the middle
+  else { card.x = 0; card.y = -0.66; card.r = 0.17; p.leaf = true; }
   const kids = [card].concat(core ? [core] : [], ring);
   kids.forEach((k, i) => { k.i = i; });
   p.form = 'steps'; p.card = card; p.stepRing = ring; p.core = core;
@@ -1614,11 +1653,11 @@ function drawSteps(p, X, Y, R) {
   g.font = '600 ' + fs + 'px "Chakra Petch", sans-serif'; g.textBaseline = 'middle';
   for (let i = 0; i < m; i++) {
     const a = ang(i), x = X + Math.cos(a) * R, y = Y + Math.sin(a) * R;
-    g.globalAlpha = dim; g.fillStyle = col; g.beginPath(); g.moveTo(x, y - ds); g.lineTo(x + ds, y); g.lineTo(x, y + ds); g.lineTo(x - ds, y); g.closePath(); g.fill();
+    g.globalAlpha = dim; g.fillStyle = (l.pe && l.pe[i] && EL_COLOR_MAP[l.pe[i]]) || col; g.beginPath(); g.moveTo(x, y - ds); g.lineTo(x + ds, y); g.lineTo(x, y + ds); g.lineTo(x - ds, y); g.closePath(); g.fill();
     if (!labels) continue;
     const c = Math.cos(a), s = Math.sin(a), off = ds + 7, lx = x + c * off, ly = y + s * off;
     g.textAlign = Math.abs(c) < 0.25 ? 'center' : c > 0 ? 'left' : 'right';
-    const txt = (i + 1) + '  ' + (ph[i].length > 34 ? ph[i].slice(0, 33) + '…' : ph[i]);
+    const txt = (i + 1) + '  ' + (l.pe && l.pe[i] ? l.pe[i] + ': ' : '') + (ph[i].length > 34 ? ph[i].slice(0, 33) + '…' : ph[i]);
     const w = g.measureText(txt).width, bx = g.textAlign === 'center' ? lx - w / 2 : g.textAlign === 'left' ? lx : lx - w, by = ly + (Math.abs(c) < 0.25 ? (s < 0 ? -fs * 0.4 : fs * 0.4) : 0);
     g.globalAlpha = 0.82 * dim; g.fillStyle = CSS.bg; g.fillRect(bx - 3, by - fs * 0.62, w + 6, fs * 1.24);
     g.globalAlpha = dim; g.fillStyle = CSS.ink; g.fillText(txt, lx, by);
@@ -1634,11 +1673,55 @@ function drawSteps(p, X, Y, R) {
 }
 // the pass count on a loop's circle (×4: passes of this loop per step of the loop it sits in)
 function drawReps(p, X, Y, R) {
-  const l = loopOf(p); if (!l || !l.reps || R < 22) return;
+  const l = loopOf(p); if (!l || R < 22) return;
+  if (l.gene && R >= 26) { // the AI gene badge: this combo is a gene the AI searches, in its genome's colour
+    const a = Math.PI * 0.75, x = X + Math.cos(a) * R, y = Y + Math.sin(a) * R, fs = Math.max(9, Math.min(12, R / 9));
+    g.save(); g.font = '700 ' + fs + 'px "Chakra Petch", sans-serif'; const t = 'GENE', w = g.measureText(t).width + 10, h = fs + 5;
+    g.globalAlpha = dimmed(p) ? 0.3 : 1; g.fillStyle = EL_COLOR_MAP[l.gene.g] || CSS.special || CSS.sel; g.fillRect(x - w + 2, y - h / 2, w, h);
+    g.fillStyle = CSS.bg; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(t, x - 3, y + 0.5); g.restore();
+  }
+  if (!l.reps) return;
   const t = '×' + l.reps, fs = Math.max(9, Math.min(12, R / 9)), a = Math.PI / 4, x = X + Math.cos(a) * R, y = Y + Math.sin(a) * R;
   g.save(); g.font = '600 ' + fs + 'px "Chakra Petch", sans-serif'; const w = g.measureText(t).width + 8, h = fs + 5;
   g.globalAlpha = dimmed(p) ? 0.3 : 1; g.fillStyle = CSS.bg; g.strokeStyle = CSS.soft; g.lineWidth = 1; g.fillRect(x - 2, y - h / 2, w, h); g.strokeRect(x - 2, y - h / 2, w, h);
   g.fillStyle = CSS.ink; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(t, x + 2, y + 0.5); g.restore();
+}
+// a leaf loop's face (a verb, a combo, a loop with no loops inside): what it is and its key facts, in words, so the
+// circle says something at every size; the card above it holds its sources and links
+function wrapLines(t, w, max) { const out = []; let line = ''; for (const wd of String(t || '').split(/\s+/)) { const tr = line ? line + ' ' + wd : wd; if (g.measureText(tr).width > w && line) { out.push(line); line = wd; if (out.length >= max) break; } else line = tr; } if (line && out.length < max) out.push(line); else if (line && out.length) out[out.length - 1] = out[out.length - 1].replace(/\s*\S*$/, ' …'); return out; }
+function drawLeafFace(p, X, Y, R) {
+  const r = rec(p.vid, p.id); if (!r) return; const l = loopOf(p) || {}, F = Object.fromEntries((r.f || []).map(f => [f[0], f[1]]));
+  // three sizes: a small circle names itself, a middle one adds what it is, a large one its facts and gene
+  const dim = dimmed(p) ? 0.3 : 1, w = R * 1.3, fs = R < 80 ? Math.max(9, R / 6.5) : Math.max(11, Math.min(18, R / 17)), lh = fs * 1.32;
+  const rows = []; // [text, style]
+  const el = F.Element || (l.gene && l.gene.g) || '';
+  rows.push([(l.term || '').toUpperCase() + (r.k === 'verb' && el ? ' · ' + el.toUpperCase() : ''), 'term']);
+  if (R < 80) { g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = dim; g.font = '700 ' + fs * 0.7 + 'px "Chakra Petch", sans-serif'; g.fillStyle = EL_COLOR_MAP[el] || CSS.soft; g.fillText(rows[0][0], X, Y - fs * 1.1);
+    g.font = '700 ' + fs + 'px "Chakra Petch", sans-serif'; g.fillStyle = CSS.ink; wrapLines(r.n, R * 1.6, 2).forEach((t, i) => g.fillText(t, X, Y + fs * 0.15 + i * fs * 1.1)); g.restore(); return; }
+  rows.push([r.n, 'name']);
+  if (r.d) rows.push([r.d, 'body', R < 160 ? 2 : 4]);
+  if (R < 160) rows.length = Math.min(rows.length, 3);
+  const kv = r.k === 'verb' ? [['Trigger', F.Trigger], ['Scales', F.Scales]] : r.k === 'combo' ? [['Feel', F.Feel]] : [['Current', F.Current], ['Proposed', F.Proposed]];
+  if (R >= 160) for (const [k, x] of kv) if (x && x !== '—') rows.push([k + ': ' + x, 'fact', 2]);
+  if (l.gene && R >= 160) {
+    rows.push(['AI gene · ' + (l.gene.g || '') + ' genome', 'gene']);
+    if (l.gene.cue && l.gene.cue.length) rows.push(['Wakes on ' + l.gene.cue.join(', ').replace(/_/g, ' '), 'fact', 2]);
+    if (l.gene.done) rows.push(['Done when ' + l.gene.done.replace(/^./, c => c.toLowerCase()), 'fact', 2]);
+    for (const d of (l.gene.dials || []).slice(0, 3)) rows.push(['Dial ' + d[0] + ': ' + d[1] + ' (' + d[2] + '–' + d[3] + ' ' + d[4] + ')', 'dial', 1]);
+  }
+  g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
+  const font = st => st === 'name' ? '700 ' + (fs * 1.45) + 'px "Chakra Petch", sans-serif' : st === 'term' || st === 'gene' ? '700 ' + (fs * 0.78) + 'px "Chakra Petch", sans-serif' : '500 ' + (st === 'body' ? fs : fs * 0.86) + 'px "Chakra Petch", sans-serif';
+  const laid = []; let hgt = 0;
+  for (const [t, st, max] of rows) { g.font = font(st); const ls = st === 'name' || st === 'term' || st === 'gene' ? [t] : wrapLines(t, w, max || 2); const h = (st === 'name' ? fs * 1.8 : lh) * ls.length + (st === 'body' || st === 'gene' ? fs * 0.5 : 0); laid.push([ls, st, h]); hgt += h; }
+  let y = Y + 0.12 * R - hgt / 2;
+  for (const [ls, st, h] of laid) {
+    g.font = font(st); g.globalAlpha = dim * (st === 'fact' || st === 'dial' ? 0.85 : 1);
+    g.fillStyle = st === 'term' ? (EL_COLOR_MAP[el] || CSS.soft) : st === 'gene' ? (EL_COLOR_MAP[el] || CSS.special || CSS.sel) : st === 'fact' || st === 'dial' ? CSS.soft : CSS.ink;
+    const step = (h - (st === 'body' || st === 'gene' ? fs * 0.5 : 0)) / ls.length;
+    ls.forEach((t, i) => g.fillText(t, X, y + step * (i + 0.5) + (st === 'gene' ? fs * 0.5 : 0)));
+    y += h;
+  }
+  g.restore();
 }
 // the card: the loop's tier, name and time for one pass, the place its name is written; zoom in to read what it holds
 function fmtSec(s) { s = +s; for (const [u, n] of [['mo', 2592000], ['wk', 604800], ['d', 86400], ['h', 3600], ['min', 60]]) if (s >= n) return Math.round(s / n * 10) / 10 + ' ' + u; return Math.round(s * 10) / 10 + ' s'; }
@@ -1646,8 +1729,12 @@ function spanText(t) { return t && t.length === 2 ? fmtSec(t[0]) + ' to ' + fmtS
 function drawCardFace(p, X, Y, R, open) {
   const host = p.par, r = rec(host.vid, host.id), l = loopOf(host) || {}, m = (r && r.m) || {};
   g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (host.leaf && R < 22) { g.restore(); return; }
   if (!open && R < 22) { g.restore(); return; }
-  if (open) { g.globalAlpha = 1; g.fillStyle = CSS.soft; g.font = '600 ' + Math.min(18, Math.max(11, R / 9)) + 'px "Chakra Petch", sans-serif'; g.fillText('Inside ' + (r ? r.n : ''), X, Y - R * 0.86); g.restore(); return; }
+  if (open && !host.leaf) { g.globalAlpha = 1; g.fillStyle = CSS.soft; g.font = '600 ' + Math.min(18, Math.max(11, R / 9)) + 'px "Chakra Petch", sans-serif'; g.fillText('Inside ' + (r ? r.n : ''), X, Y - R * 0.86); g.restore(); return; }
+  if (host.leaf) { // a leaf's face already says what it is: its card is where its sources and links are
+    const n = (p.parts || []).length; g.globalAlpha = dimmed(host) ? 0.35 : 0.9; g.fillStyle = CSS.soft; g.font = '600 ' + Math.max(8, Math.min(13, R / 4.5)) + 'px "Chakra Petch", sans-serif';
+    g.fillText(n ? 'Sources and links' : 'No sources yet', X, Y - (R > 40 ? R * 0.12 : 0)); if (R > 40 && n) g.fillText(n + (n === 1 ? ' box' : ' boxes') + ' · zoom in', X, Y + R * 0.22); g.restore(); return; }
   // stacked top to bottom: the tier word, the name (one or two lines), the time for one pass; small cards keep the name
   const f1 = Math.max(8, Math.min(13, R / 6)), f2 = Math.max(9, Math.min(22, R / 3.8)), f3 = Math.max(8, Math.min(13, R / 6.5));
   g.globalAlpha = dimmed(host) ? 0.35 : 1;
@@ -1694,11 +1781,13 @@ function setKitVessel(v) { S.kitV = v; try { localStorage.setItem('fa.kitV', v);
 const LOG0 = -0.5, LOG1 = Math.log10(6 * 2592000) + 0.15;
 const lbX = s => (Math.log10(Math.max(0.3, s)) - LOG0) / (LOG1 - LOG0) * 100;
 const LB_TICKS = [[1, '1 s'], [10, '10 s'], [60, '1 min'], [600, '10 min'], [3600, '1 h'], [86400, '1 day'], [604800, '1 wk'], [2592000, '1 mo'], [15552000, '6 mo']];
-function loopRecs() { const V = A.views.loops; return V && V.recs ? Object.entries(V.recs).filter(([, r]) => r.loop && r.loop.tier != null && !r.loop.alias && r.k !== 'verb') : []; }
+// every loop for the panes; verbs and combos only of the vessel picked in the bar, as the kits on the map show it
+// a role is one job however many rounds hold it, so it is listed once
+function loopRecs() { const V = A.views.loops, kv = kitVessel(), roles = new Set(); return V && V.recs ? Object.entries(V.recs).filter(([id, r]) => r.loop && r.loop.tier != null && !r.loop.alias && (r.k !== 'verb' && r.k !== 'combo' || id.startsWith('L:verb/' + kv + '/') || id.startsWith('L:combo/' + kv + '/')) && !(r.k === 'role' && (roles.has(r.n) || !roles.add(r.n)))) : []; }
 function loopChrome() {
   const bar = $('#loopbar'), stage = $('#stage'); if (!bar) return;
   const on = S.view === 'loops' && !!loopRoot();
-  bar.hidden = !on; stage.classList.toggle('loops', on); if (!on) { $('#looppane').hidden = true; return; }
+  bar.hidden = !on; stage.classList.toggle('loops', on); if (!on) { $('#looppane').hidden = true; if (JW.on) walkStop(); return; }
   const sel = S.sel && S.sel.kind === 'node' && S.sel.vid === 'loops' ? rec('loops', S.sel.id) : null, sl = sel && sel.loop, sm = (sel && sel.m) || {};
   stage.classList.toggle('keyon', !!LB.keyOn);
   const key = [LB.pane, S.drv || '', kitVessel(), S.sel && S.sel.id, LB.keyOn].join('|'); if (key === LB.key) return; LB.key = key;
@@ -1707,7 +1796,7 @@ function loopChrome() {
   const bars = tiers.map((t, i) => `<button class="tb${t.i === lit ? ' on' : ''}" data-tier="${t.i}" title="${esc(t.term + ': ' + t.is)}" style="left:${lbX(t.t[0])}%;width:${Math.max(2, lbX(t.t[1]) - lbX(t.t[0]))}%;top:${(i % 2) * 15}px"><span>${esc(t.term)}</span></button>`).join('');
   const me = sm.tmin != null ? `<i class="me" style="left:${lbX(sm.tmin)}%;width:${Math.max(0.8, lbX(sm.tmax) - lbX(sm.tmin))}%"></i>` : '';
   const ticks = LB_TICKS.map(([s, l]) => `<span style="left:${lbX(s)}%">${l}</span>`).join('');
-  const tabs = [['map', 'Map'], ['clock', 'Timescales'], ['drivers', 'Drivers'], ['holes', 'Holes'], ['board', 'Board']].map(([id, l]) => `<button data-pane="${id}" aria-pressed="${LB.pane === id}">${l}</button>`).join('');
+  const tabs = [['map', 'Map'], ['clock', 'Timescales'], ['drivers', 'Drivers'], ['journeys', 'Journeys'], ['holes', 'Holes'], ['board', 'Board']].map(([id, l]) => `<button data-pane="${id}" aria-pressed="${LB.pane === id}">${l}</button>`).join('');
   const vs = lr.vessels || [], kv = kitVessel();
   const drv = S.drv ? `<button class="drv" data-drv="" title="Show every loop again">${esc(((lr.drivers || []).find(d => d.id === S.drv) || {}).name || S.drv)} ✕</button>` : '';
   bar.innerHTML = `<div class="seg">${tabs}</div><button class="kb" aria-pressed="${!!LB.keyOn}" title="What the shapes and marks mean">Key</button>${drv}<div class="clock" title="The loop's time for one pass, on the tiers' clock">${bars}${me}<div class="ticks">${ticks}</div></div>
@@ -1719,6 +1808,66 @@ function loopChrome() {
   bar.querySelector('select').onchange = e => setKitVessel(e.target.value);
   bar.querySelectorAll('[data-kv]').forEach(b => b.onclick = () => { const i = vs.findIndex(x => x[0] === kv), j = (i + +b.dataset.kv + vs.length) % vs.length; setKitVessel(vs[j][0]); });
   paneRender();
+}
+// a journey walk: one persona's path through the loops plays on the map. The map flies to the loop each step is in,
+// a token marks where they are, and loops they never reach are dimmed; the strip says the day, the loop and why.
+const JW = {on: false, pi: 0, lay: 'now', i: 0, play: false, timer: 0, place: null, seen: null, busy: 0};
+function walkData() { const lr = loopRoot(); const p = lr && lr.jn && lr.jn[JW.pi]; return p ? {lr, p, l: p.L[JW.lay]} : null; }
+function walkStart(pi, lay) {
+  Object.assign(JW, {on: true, pi, lay, i: 0, play: true});
+  const w = walkData(); if (!w) return;
+  JW.seen = new Set(w.l.s.map(x => w.lr.jl[x[0]]));
+  LB.pane = 'map'; LB.key = ''; loopChrome(); $('#stage').classList.add('walking');
+  walkGo(0);
+}
+function walkStop() { clearTimeout(JW.timer); Object.assign(JW, {on: false, play: false, place: null, seen: null}); $('#jwalk').hidden = true; $('#stage').classList.remove('walking'); dirty = true; }
+async function walkGo(i) {
+  const w = walkData(); if (!w) return walkStop();
+  clearTimeout(JW.timer); JW.i = Math.max(0, Math.min(w.l.s.length, i));
+  walkStrip();
+  if (JW.i >= w.l.s.length) { JW.play = false; walkStrip(); return; }
+  const lid = w.lr.jl[w.l.s[JW.i][0]], prev = JW.i > 0 ? w.lr.jl[w.l.s[JW.i - 1][0]] : null, moved = lid !== prev || !JW.place;
+  if (moved) {
+    const tok = ++JW.busy;
+    if (S.view !== 'loops') await showView('loops');
+    let top = S.anchor; while (top && top.par) top = top.par;
+    const chain = await pathTo('loops', lid); if (tok !== JW.busy || !JW.on) return;
+    const target = chain && top ? await descend(top, chain) : null; if (tok !== JW.busy || !JW.on) return;
+    // frame the loop's parent, so the loops around it stay in view and the token is seen moving between them
+    if (target) { JW.place = target; const fr = target.par && target.par.par ? target.par : target; flyTo(fr, false); setSel(target); }
+  }
+  dirty = true;
+  if (JW.play) JW.timer = setTimeout(() => walkGo(JW.i + 1), moved ? 2100 : 1100);
+}
+function walkStrip() {
+  const el = $('#jwalk'), w = walkData(); if (!w || !JW.on) { el.hidden = true; return; }
+  el.hidden = false;
+  const n = w.l.s.length, x = w.l.s[Math.min(JW.i, n - 1)], end = JW.i >= n, lid = x ? w.lr.jl[x[0]] : null, r = lid ? rec('loops', lid) : null;
+  const via = x && x[4] >= 0 ? (w.lr.jv || [])[x[4]] : '', hm = x ? String(Math.floor(x[2] / 60) % 24).padStart(2, '0') + ':' + String(x[2] % 60).padStart(2, '0') : '';
+  const VIA = {pull: 'pulled in', done: 'finished it', 'new': 'something new', tired: 'tired of it', spend: 'to spend'};
+  const gone = w.l.fate[0] != null;
+  el.innerHTML = `<div class="jh"><b>${esc(w.p.n)}</b><span class="soft">${JW.lay === 'now' ? 'today' : 'with the proposals'} · step ${Math.min(JW.i + 1, n)} of ${n}</span><button data-jx title="Stop the walk" style="margin-left:auto">✕</button></div>
+    ${end ? `<p class="fate ${gone ? 'gone' : 'stay'}"><b>${gone ? 'Leaves on day ' + w.l.fate[0] : 'Still playing at the end'}.</b> ${esc(w.l.fate[1] || '')}</p>` :
+      `<div class="jl">Day ${x[1]}, ${hm} · ${esc(r ? r.n : lid)}${x[3] ? ' · ' + esc(fmtSec(x[3])) : ''}${via ? ` <span class="soft">(${esc(VIA[via] || via)})</span>` : ''}</div>${x[5] ? `<p class="jn">${esc(x[5])}</p>` : ''}${x[6] ? `<p class="jn hole">Hole: ${esc(x[6])}</p>` : ''}`}
+    <div class="jc"><button data-j="-1" aria-label="Previous step">◀</button><button data-jp aria-label="${JW.play ? 'Pause' : 'Play'}">${JW.play ? '❚❚' : '▶'}</button><button data-j="1" aria-label="Next step">▶|</button><input type="range" min="0" max="${n}" value="${JW.i}" aria-label="Step"><button data-jo title="Walk the other layer">${JW.lay === 'now' ? 'With proposals' : 'Today'}</button></div>`;
+  el.querySelector('[data-jx]').onclick = walkStop;
+  el.querySelector('[data-jp]').onclick = () => { JW.play = !JW.play; if (JW.play && JW.i >= n) JW.i = 0; walkGo(JW.i); };
+  el.querySelectorAll('[data-j]').forEach(b => b.onclick = () => { JW.play = false; walkGo(JW.i + +b.dataset.j); });
+  el.querySelector('input').oninput = e => { JW.play = false; walkGo(+e.target.value); };
+  el.querySelector('[data-jo]').onclick = () => { const o = JW.lay === 'now' ? 'prop' : 'now'; if (w.p.L[o]) walkStart(JW.pi, o); };
+}
+function drawWalk() {
+  if (!JW.on || !JW.place || S.view !== 'loops') return;
+  const c = circleOf(JW.place); if (!c) return; const w = walkData(); if (!w) return;
+  const [X, Y, R] = c, x = w.l.s[Math.min(JW.i, w.l.s.length - 1)];
+  const t = w.p.n.split(',')[0] + (x ? ' · day ' + x[1] : ''), fs = 13;
+  g.save(); g.font = '700 ' + fs + 'px "Chakra Petch", sans-serif';
+  const a = -Math.PI * 0.72, px = X + Math.cos(a) * R, py = Y + Math.sin(a) * R, tw = g.measureText(t).width + 16;
+  g.strokeStyle = CSS['c-ruby']; g.lineWidth = 3; g.globalAlpha = 0.9; g.beginPath(); g.arc(X, Y, R + 3, 0, Math.PI * 2); g.stroke();
+  g.globalAlpha = 1; g.fillStyle = CSS['c-ruby']; g.beginPath(); g.arc(px, py, 7, 0, Math.PI * 2); g.fill();
+  const bx = Math.max(4, Math.min(S.W - tw - 4, px - tw / 2)), by = Math.max(4, py - 34);
+  g.beginPath(); g.roundRect ? g.roundRect(bx, by, tw, 22, 11) : g.rect(bx, by, tw, 22); g.fill();
+  g.fillStyle = CSS.bg; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(t, bx + 8, by + 11.5); g.restore();
 }
 function goLoop(id) { LB.pane = 'map'; LB.key = ''; loopChrome(); openIn('loops', id); }
 function paneRender() {
@@ -1749,6 +1898,25 @@ function paneRender() {
       h += `<h3>${esc(d.name || S.drv)}</h3><p class="lede">${esc(d.is || '')}</p>`;
       for (const t of tiers) { const rows = byTier(t).filter(([, r]) => (r.loop.dv || []).includes(S.drv)); if (rows.length) h += `<div class="th"><b>${esc(t.term)}</b></div><div class="chips">${rows.map(([id, r]) => name(id, r)).join('')}</div>`; }
     }
+  } else if (LB.pane === 'journeys') {
+    const jn = lr.jn || [], hz = Math.max(1, ...jn.flatMap(p => Object.values(p.L).flatMap(l => l.s.map(x => x[1]))), ...jn.flatMap(p => Object.values(p.L).map(l => l.fate[0] || 0)));
+    const lane = (pi, lay, l) => {
+      const days = {}; for (const x of l.s) { const d = days[x[1]] || (days[x[1]] = [0, 0]); d[0]++; if (x[6]) d[1]++; }
+      const max = Math.max(1, ...Object.values(days).map(d => d[0]));
+      const bars = Object.entries(days).map(([d, c]) => `<i class="${c[1] ? 'h' : ''}" style="left:${(d - 1) / hz * 100}%;height:${30 + 70 * c[0] / max}%" title="Day ${d}: ${c[0]} steps${c[1] ? ', ' + c[1] + ' hit a hole' : ''}"></i>`).join('');
+      const gone = l.fate[0] != null;
+      return `<div class="lane"><span class="lw">${lay === 'now' ? 'Today' : lay === 'prop' ? 'With the proposals' : 'Planned'}</span><div class="days" style="--n:${hz}">${bars}${gone ? `<b style="left:${(l.fate[0] - 0.5) / hz * 100}%" title="Leaves">✕</b>` : ''}</div>
+        <span class="end ${gone ? 'gone' : 'stay'}">${gone ? 'Leaves on day ' + l.fate[0] : 'Still playing'} <button class="ln" data-walk="${pi}|${lay}" title="Play this walk on the map">Walk ▶</button></span></div>`;
+    };
+    h = `<p class="lede">Six players walked through the loops for ${Math.ceil(hz / 7)} weeks, as the game is today and with the proposals. Each bar is a day they played; red days hit a hole. Press Walk to play one path on the map: the map follows them loop to loop and dims the loops they never reach.</p>` +
+      jn.map((p, pi) => `<div class="jrow"><div><b>${esc(p.n)}</b><div class="who">${esc(p.dev)}${p.dv && p.dv.length ? ' · drivers: ' + esc(p.dv.join(', ')) : ''}</div></div><div>${Object.entries(p.L).map(([lay, l]) => lane(pi, lay, l)).join('')}</div></div>`).join('');
+    // what they run into: every hole a walk hits today, by how many players hit it, where, and whether the proposals clear it
+    const hit = {};
+    jn.forEach(p => { for (const [lay, l] of Object.entries(p.L)) for (const x of l.s) if (x[6]) { const e = hit[x[6]] || (hit[x[6]] = {now: new Set(), prop: new Set(), loops: new Set(), n: 0}); (lay === 'now' ? e.now : e.prop).add(p.n.split(',')[0]); if (lay === 'now') { e.loops.add(lr.jl[x[0]]); e.n++; } } });
+    const rows = Object.entries(hit).filter(([, e]) => e.now.size).sort((a, b) => b[1].now.size - a[1].now.size || b[1].n - a[1].n);
+    if (rows.length) h += `<div class="th"><b>What they run into today</b> <span>${rows.length}</span> <em>each hole a walk hits, by how many of the six hit it; the last line says whether the proposals clear it</em></div>` +
+      rows.map(([t, e]) => `<div class="hrow"><div>${[...e.loops].filter(id => rec('loops', id)).map(id => name(id, rec('loops', id))).join('')}</div><div><p><b>${esc(t)}</b> ${esc([...e.now].join(', '))}${e.n > e.now.size ? ` <span class="muted">(${e.n} times)</span>` : ''}</p><p class="${e.prop.size ? 'fill' : 'muted'}">${e.prop.size ? 'Still hit with the proposals by ' + esc([...e.prop].join(', ')) : 'Cleared by the proposals ✓'}</p></div></div>`).join('');
+    if (A.views.players) h += `<p class="muted">Every step, with what moved them, is in the <button class="ln" data-pl="1">Players view ↗</button>.</p>`;
   } else if (LB.pane === 'holes') {
     const V = A.views.loops, holes = Object.entries(V.recs).filter(([, r]) => r.k === 'hole');
     const up = id => { let p = V.recs[id] && V.recs[id].p; while (p && V.recs[p] && !(V.recs[p].loop && V.recs[p].loop.tier != null && !V.recs[p].loop.alias)) p = V.recs[p].p; return p; };
@@ -1782,6 +1950,8 @@ function paneRender() {
   }
   el.innerHTML = h + `<p class="muted foot">Kits in these panes and on the map show the ${esc(kvName)}.</p>`;
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goLoop(b.dataset.go));
+  el.querySelectorAll('[data-walk]').forEach(b => b.onclick = () => { const [pi, lay] = b.dataset.walk.split('|'); walkStart(+pi, lay); });
+  el.querySelectorAll('[data-pl]').forEach(b => b.onclick = () => { LB.pane = 'map'; LB.key = ''; loopChrome(); showView('players'); });
   el.querySelectorAll('[data-idea]').forEach(b => b.onclick = () => { LB.pane = 'map'; LB.key = ''; loopChrome(); openIn('ideas', b.dataset.idea); });
   el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { S.drv = S.drv === b.dataset.d && !b.dataset.t ? null : b.dataset.d; dirty = true; LB.key = ''; loopChrome(); });
 }
@@ -1849,6 +2019,40 @@ function layoutTrack(p, out) {
     }
   }
   return false;
+}
+// a timeline: dated things in date order along an axis, alternating above and below it, so "what happened when" reads
+// left to right; anything undated in the same circle (a relation box) sits in a row along the top
+function datedOf(k) { if (k.kind !== 'node') return null; const r = rec(k.vid, k.id); return r && r.t && r.t[0] ? String(r.t[0]) : null; }
+function wantsTimeline(p, out) {
+  if (p.form !== 'pack' || out.index) return false;
+  const r = p.kind === 'node' ? rec(p.vid, p.id) : null; if (r && r.form) return false;
+  // most of its things must carry a date, or the axis says little and the undated pile up beside it
+  const dated = out.filter(datedOf); if (dated.length < 4 || dated.length > MAXK || dated.length < out.length * 0.75) return false;
+  if (out.some(k => k.kind === 'bucket')) return false;
+  const ds = dated.map(datedOf).sort(); return ds[0].slice(0, 10) !== ds[ds.length - 1].slice(0, 10);
+}
+function layoutTimeline(p, out) {
+  const dated = out.filter(datedOf).sort((a, b) => datedOf(a).localeCompare(datedOf(b))), rest = out.filter(k => !datedOf(k));
+  const n = dated.length, W = 0.7, ax = 0.1, step = n > 1 ? 2 * W / (n - 1) : 0, r = Math.min(0.13, Math.max(0.02, step * 0.95));
+  dated.forEach((k, i) => { k.x = n > 1 ? -W + i * step : 0; k.y = ax + (i % 2 ? 1 : -1) * (r + 0.07); k.r = r; });
+  const rr = Math.min(0.09, 1.2 / Math.max(1, rest.length) / 2); rest.forEach((k, i) => { k.x = (i - (rest.length - 1) / 2) * rr * 2.2; k.y = -0.56; k.r = rr; });
+  p.timeline = {ax, x0: dated[0].x, x1: dated[n - 1].x, items: dated};
+  return true;
+}
+function drawTimeline(p, X, Y, R) {
+  const T = p.timeline; if (!T) return;
+  g.save(); g.strokeStyle = CSS.soft; g.globalAlpha = 0.7; g.lineWidth = Math.max(1, Math.min(3, R / 220));
+  g.beginPath(); g.moveTo(X + (T.x0 - 0.05) * R, Y + T.ax * R); g.lineTo(X + (T.x1 + 0.05) * R, Y + T.ax * R); g.stroke();
+  const fs = Math.max(9, Math.min(14, R / 40)); g.font = '500 ' + fs + 'px "Chakra Petch", sans-serif'; g.fillStyle = CSS.soft; g.textAlign = 'center'; g.textBaseline = 'middle';
+  let last = '';
+  T.items.forEach((k, i) => {
+    const x = X + k.x * R, y = Y + k.y * R, above = k.y < T.ax;
+    g.beginPath(); g.moveTo(x, Y + T.ax * R); g.lineTo(x, y + (above ? k.r : -k.r) * R); g.stroke();
+    g.beginPath(); g.arc(x, Y + T.ax * R, Math.max(1.5, R / 260), 0, 6.2832); g.fill();
+    if (R > 180) { const d = datedOf(k), lab = d.slice(0, 7) === last.slice(0, 7) ? '' : (d.slice(0, 4) === last.slice(0, 4) ? fmtDay(d).split(' ')[0] : fmtDay(d).split(' ')[0] + ' ' + d.slice(0, 4)); last = d;
+      if (lab) g.fillText(lab, x, Y + T.ax * R + (above ? 1 : -1) * fs * 0.9); }
+  });
+  g.restore();
 }
 function drawTrack(p, X, Y, R) {
   const pts = p.trackPts; if (!pts || pts.length < 2) return;
@@ -2340,7 +2544,9 @@ function drawPlace(p, X, Y, R, depth) {
   }
   S.drawn.push([p, X, Y, R]);
   // an Onboarding concept stays a named circle on the ladder; zoom in to see what it needs and unlocks
-  const ks = R > (p.kind === 'card' ? 150 : p.vid === 'onboarding' && p.kind === 'node' && p.id !== 'onboarding' ? 110 : 14) ? kidsOf(p) : null;
+  // a loop too small to show its loops legibly names itself (term and name) instead of a cluster of unreadable circles
+  const smallLoop = p.vid === 'loops' && p.kind === 'node' && !p.leaf && (R <= 70 && stepped(p) || R <= 90 && r && r.k === 'vessel');
+  const ks = !smallLoop && R > (p.kind === 'card' ? 150 : p.vid === 'onboarding' && p.kind === 'node' && p.id !== 'onboarding' ? 110 : 14) ? kidsOf(p) : null;
   const dep = r && r.vs && p.kind === 'node' ? depictOf(p.vid, r.k) : null;
   const pic = dep ? paintDepict(r, dep, X, Y, R, !!(ks && ks.length), dim) : null;
   if (pic) { /* the depiction drew what this depth calls for */ }
@@ -2348,26 +2554,31 @@ function drawPlace(p, X, Y, R, depth) {
   else if (R > 26) { const ims = images(p); if (ims) paintImages(ims, X, Y, R * 0.98, Math.min(0.42, (R - 26) / 140) * (R > 220 ? Math.max(0.1, 1 - (R - 220) / 420) : 1) * (dim ? 0.3 : 1)); }
   g.globalAlpha = dim ? 0.35 : 1;
   // label
-  const name = placeName(p);
+  // on a timeline the axis already says when, so a leading date in a name is dropped
+  const name = p.par && p.par.form === 'timeline' ? placeName(p).replace(/^(\d{4}-\d{2}(-\d{2})?|[A-Z][a-z]+ \d{4})\s*[·:\-–]\s*/, '') : placeName(p);
   if (p.kind === 'card') drawCardFace(p, X, Y, R, !!(ks && ks.length));
-  else if (R > (p.cw ? 5 : 9) && !(p.form === 'steps' && p.card && p.card.r * R > 22)) {
+  else if (R > (p.cw ? 5 : 9) && !(p.form === 'steps' && p.card && p.card.r * R > 22) && !((p.leaf || smallLoop && stepped(p)) && R > 34)) {
     const hasKids = ks && ks.length;
     const fs = Math.min(hasKids ? 18 : 22, Math.max(9, R / (hasKids ? 7 : 4.2)));
     g.font = (p.kind === 'node' ? '600 ' : '500 ') + fs + 'px ' + (p.kind === 'node' ? 'Aldrich, sans-serif' : '"Chakra Petch", sans-serif');
     g.fillStyle = p.kind === 'box' ? CSS.soft : CSS.ink; g.textAlign = 'center'; g.textBaseline = 'middle';
     if (hasKids && R > 40) {
-      const lines = wrap(name, R * 1.3, 1); g.fillText(lines[0] || '', X, Y - R * 0.86 + fs * 0.2);
+      // a long name takes a second line once the circle is big enough, rather than ending in "…" after a word or two
+      const lines = wrap(name, R * 1.3, R > 44 ? 2 : 1); lines.forEach((l, i) => g.fillText(l, X, Y - R * 0.86 + fs * 0.2 + i * fs * 1.05));
+      const nameH = (lines.length - 1) * fs * 1.05;
       // its things are too small to read yet: say what is inside under the name, the biggest first, so a cluster is never unlabeled
       const kidR = Math.max(...ks.map(k => k.r)) * R;
       if (kidR < 22 && R < 900) {
         const f2 = Math.max(9, Math.min(13, fs * 0.62)); g.font = '500 ' + f2 + 'px "Chakra Petch", sans-serif'; g.fillStyle = CSS.soft;
-        wrap(summaryOf(p, ks), R * 1.25, R > 140 ? 3 : R > 55 ? 2 : 1).forEach((l, i) => g.fillText(l, X, Y - R * 0.86 + fs * 0.2 + fs * 0.85 + i * f2 * 1.2));
+        wrap(summaryOf(p, ks), R * 1.25, R > 140 ? 3 : R > 55 ? 2 : 1).forEach((l, i) => g.fillText(l, X, Y - R * 0.86 + fs * 0.2 + nameH + fs * 0.85 + i * f2 * 1.2));
         g.fillStyle = CSS.ink;
       }
     } else if (!hasKids && pic && pic.centre) {
       // the picture holds the middle: the name sits under it, one or two lines
       const f1 = Math.min(18, Math.max(8, R / 5.2)); g.font = '600 ' + f1 + 'px Aldrich, sans-serif';
       const lines = wrap(name, R * 1.5, R > 70 ? 2 : 1), y1 = Y + R * (pic.below ? 0.6 : 0.56);
+      // a halo in the page colour keeps the name readable where it crosses a dark picture
+      g.save(); g.lineJoin = 'round'; g.lineWidth = Math.max(2.5, f1 / 3.2); g.strokeStyle = CSS.bg; lines.forEach((l, i) => g.strokeText(l, X, y1 + i * f1 * 1.1)); g.restore();
       lines.forEach((l, i) => g.fillText(l, X, y1 + i * f1 * 1.1));
     } else if (!hasKids && p.cw) {
       // a cell of an index: the name under the mark, as wide as the cell
@@ -2390,11 +2601,13 @@ function drawPlace(p, X, Y, R, depth) {
   if (ks && ks.length && p.form === 'ladder') drawLadder(p, X, Y, R);
   if (ks && ks.length && R > 40 && p.form === 'tree') drawTree(p, X, Y, R);
   if (ks && ks.length && R > 40 && p.form === 'track') drawTrack(p, X, Y, R);
+  if (ks && ks.length && R > 40 && p.form === 'timeline') drawTimeline(p, X, Y, R);
   if (ks && ks.length && R > 70 && depth < 60) drawEdges(ks, X, Y, R);
   if (ks && ks.length && depth < 60) { for (const k of ks) { const c = childCircle(X, Y, R, k); drawPlace(k, c[0], c[1], c[2], depth + 1); }  if (R > 50 && p.form === 'orbit' && !p.flow) { g.globalAlpha = 1; drawOrbit(p, X, Y, R); } }
   else if (R > 14 && p.kind === 'node' && !r) { g.fillStyle = CSS.off; g.font = '12px "Chakra Petch"'; g.fillText('loading…', X, Y + R * 0.4); }
   if (R > 30 && stepped(p)) { if (!p.kids) kidsOf(p); drawSteps(p, X, Y, R); }
   if (p.kind === 'node') drawReps(p, X, Y, R);
+  if ((p.leaf || (p.vid === 'loops' && p.kind === 'node' && R <= 70 && stepped(p))) && R > 34) drawLeafFace(p, X, Y, R);
 }
 function draw() {
   if (!S.anchor) return;
@@ -2403,6 +2616,7 @@ function draw() {
   S.drawn = []; S.stepHits = []; budget = 5000;
   drawPlace(S.anchor, S.ax, S.ay, S.ar, 0);
   g.globalAlpha = 1;
+  drawWalk();
 }
 let lastPulse = 0;
 function frame(now) { if (S.anim) S.anim(now); if (pulseOn && !document.hidden && now - lastPulse > 50) { lastPulse = now; dirty = true; } if (dirty) { dirty = false; pulseOn = false; draw(); crumbs(); dock(); loopChrome(); } requestAnimationFrame(frame); }
@@ -2482,6 +2696,8 @@ function renderPanel() {
     const by = L.by && (L.by[p.id] || (r.x || []).map(x => L.by[x]).find(Boolean));
     if (by) { const tot = Object.values(by).reduce((a, b) => a + b, 0) || 1; const ent = Object.entries(by).sort((a, b) => b[1] - a[1]);
       h += `<div class="split">${ent.map(([k, x], i) => `<i style="width:${(100 * x / tot).toFixed(1)}%;background:${PAL[i % PAL.length]}" title="${esc(k)}"></i>`).join('')}</div><div>${ent.slice(0, 8).map(([k, x], i) => `<span class="chip st"><i class="dot" style="background:${PAL[i % PAL.length]}"></i>${esc(k.replace(/^P:/, ''))} ${esc(fmtVal(x, L))}</span>`).join('')}</div>`; } }
+  // a loop's tier and time for one pass are already its facts (Tier, One pass); they are not measures
+  if (r.loop) { delete m.tier; delete m.tmin; delete m.tmax; }
   const mk = Object.keys(m).filter(k => typeof m[k] === 'number');
   if (mk.length) h += `<h2>Measures</h2><div class="stats">${mk.slice(0, 9).map(k => `<div><b>${esc(fmtVal(m[k], {}))}</b><span>${esc(k)}</span></div>`).join('')}</div>`;
   if (r.who && r.who.length) h += `<h2>People</h2><div>${r.who.map(id => chipFor(id, 'team')).join('')}</div>`;
@@ -2762,9 +2978,11 @@ function legend() {
   // the long key starts folded so it does not cover the map; it stays as you leave it
   let open = false; try { open = localStorage.getItem('fa.key') === '1'; } catch (x) {}
   const loopKey = S.view === 'loops' ? `<div class="lg"><span class="k">◆ 1, 2, 3: the steps of one pass, round the rim</span><span class="k">×4: passes per step of the loop around it</span><span class="k"><i style="background:var(--bad);border-radius:1px;transform:rotate(45deg)"></i>open holes</span><span class="k">the card on top: the loop's code, links and holes</span></div>` : '';
-  el.innerHTML = `<b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span>` + loopKey +
+  // the view's blurb shows two lines (tap for the rest) so the key covers as little of the map as it can
+  el.innerHTML = `<div class="blurb" title="${esc(V && V.meta.blurb || '')}"><b>${esc(V ? V.meta.name : '')}</b> <span class="muted">${esc(V && V.meta.blurb || '')}</span></div>` + loopKey +
     `<div style="margin-top:4px">${kk}</div><details id="keymore"${open ? ' open' : ''}><summary>Key: shapes, layers, edges</summary><div class="lg">${lay}${halo ? ' · ' + halo : ''}</div><div class="lg">${marks}</div>` +
     (ed ? `<div class="lg">${ed}</div>` : '') + `<div class="lg">${forms}<span class="k">dashed = proposed · +N = links leaving the circle</span></div></details>`;
+  const bl = el.querySelector('.blurb'); if (bl) bl.onclick = () => bl.classList.toggle('full');
   const km = $('#keymore'); if (km) km.ontoggle = () => { try { localStorage.setItem('fa.key', km.open ? '1' : '0'); } catch (x) {} };
 }
 // the measure key's numbers: the range among the rings on screen (the anchor's children)
@@ -2881,6 +3099,7 @@ function connectDb() {
 }
 function wbMatches(w, p, r) {
   const f = w.for || {};
+  if (f.not) { try { if (new RegExp(f.not).test(p.id)) return false; } catch (e) {} }
   if (f.kinds && r && f.kinds.includes(r.k)) return true;
   if (f.ids) { try { return new RegExp(f.ids).test(p.id); } catch (e) { return false; } }
   return false;
@@ -2970,12 +3189,14 @@ function wbFormHTML(w, p, r) {
   const field = f => {
     let v = '', list = '';
     if (f.from === 'card-name') v = ctx.name;
-    if (/^card-fact:/.test(f.from || '')) v = cardFact(r, f.from.slice(10));  // prefilled from the card (an insight's Do this)
+    // a loop edited in place: its layers' text and its steps, as they stand, ready to change
+    if (f.from && f.from.startsWith('fact:') && r) v = ((r.f || []).find(x => x[0] === f.from.slice(5)) || [])[1] || '';
+    if (f.from === 'card-steps' && r && r.loop && r.loop.ph) v = r.loop.ph.join('\n');
     if (f.from === 'card-prefab') { if (r && r.k === 'prefab') v = r.n; else list = optList(prefabs, p.vid); }
     if (f.from === 'card-material') { if (r && r.k === 'material') v = r.n; else list = optList(mats, p.vid); }
     if (f.pick === 'material') list = allMats.slice(0, 400).map(([, x]) => `<option value="${esc(x.n)}">${esc(((x.f || [])[0] || [])[1] || '')}</option>`).join('');
     const dl = list ? `wbl-${w.id}-${f.id}` : '';
-    const inp = f.long ? `<textarea data-f="${esc(f.id)}" rows="3">${esc(v)}</textarea>`
+    const inp = f.long ? `<textarea data-f="${esc(f.id)}" rows="${Math.min(8, Math.max(3, Math.ceil(v.length / 46) + (v.match(/\n/g) || []).length))}">${esc(v)}</textarea>`
       : f.choices ? `<select data-f="${esc(f.id)}">${f.choices.map(c => `<option>${esc(c)}</option>`).join('')}</select>`
       : `<input data-f="${esc(f.id)}" value="${esc(v)}"${dl ? ` list="${dl}"` : ''}>${dl ? `<datalist id="${dl}">${list}</datalist>` : ''}`;
     return `<label>${esc(f.label)}${inp}</label>`;
@@ -3131,7 +3352,7 @@ function benchHTML(p) {
     const gamesOf = r => { const f = (r.f || []).find(x => x[0] === 'Its games'); return f && f[1] ? String(f[1]).split(/,\s*/) : []; };
     const gid = n => { const hit = Object.entries((A.views.games && A.views.games.recs) || {}).find(([id, r]) => id.startsWith('G:') && r.n.replace(/[^a-z0-9]/gi, '').toLowerCase() === n.replace(/[^a-z0-9]/gi, '').toLowerCase()); return hit ? hit[0].slice(2) : n.replace(/[^A-Za-z0-9]/g, ''); };
     return `<h2>Workbench</h2><p><button class="chip go wb" data-wb="${esc(b.v)}" style="background:var(--cta);color:var(--on-cta);border-color:var(--cta);font-weight:700">✎ Edit the ${esc(nameOfV(b.v))}'s ability matrix ↗</button></p>` +
-      (kids.length ? `<table class="mx">${kids.map(([el, r]) => `<tr><td style="color:${EL_COLOR_MAP[el] || 'inherit'}">${esc(el)}</td><td><b>${esc(r.n)}</b> <span class="muted">${esc(r.d || '')}</span><div>${gamesOf(r).map(n => `<button class="chip go" data-wb="game/${esc(gid(n))}">▶ ${esc(n)}</button>`).join('')}</div></td></tr>`).join('')}</table>` : '') +
+      (kids.length ? `<table class="mx">${kids.map(([el, r]) => `<tr><td class="mxel"><i style="background:${EL_COLOR_MAP[el] || 'var(--c-grey)'}"></i>${esc(el)}</td><td><b>${esc(r.n)}</b> <span class="muted">${esc(r.d || '')}</span><div>${gamesOf(r).map(n => `<button class="chip go" data-wb="game/${esc(gid(n))}">▶ ${esc(n)}</button>`).join('')}</div></td></tr>`).join('')}</table>` : '') +
       `<p class="muted">Propose, plan or enact a change; enacting sends the prompts that rebuild the vessel. Open a game for its rules and what sets it apart.</p>`;
   }
   if (b.k === 'game') return `<h2>Workbench</h2><p><button class="chip go wb" data-wb="game/${esc(b.g)}" style="background:var(--cta);color:var(--on-cta);border-color:var(--cta);font-weight:700">▶ ${esc(nameOfG(b.g))}: the ability it teaches and what sets it apart ↗</button></p>`;
@@ -3172,6 +3393,7 @@ async function find(q) {
 }
 function pick(i) { const h = hits[i]; if (!h) return; $('#results').style.display = 'none'; $('#find').blur(); if (h[4] === 'view') switchView(h[2]); else openIn(h[2], h[1]); }
 $('#find').addEventListener('input', e => find(e.target.value));
+$('#ctlmore').onclick = e => { const h = document.querySelector('header'), on = h.classList.toggle('more'); e.currentTarget.setAttribute('aria-expanded', on); e.currentTarget.textContent = on ? 'Less' : 'More'; resize(); };
 $('#find').addEventListener('keydown', e => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { hi = Math.max(0, Math.min(hits.length - 1, hi + (e.key === 'ArrowDown' ? 1 : -1))); document.querySelectorAll('#results button').forEach((b, i) => b.classList.toggle('on', i === hi)); e.preventDefault(); }
   if (e.key === 'Enter') pick(hi);
@@ -3182,7 +3404,7 @@ document.addEventListener('click', e => { if (!e.target.closest('#results') && e
 // ------------------------------------------------------------------------------------------------ input
 function hitAt(x, y) { let best = null; for (const d of S.drawn) { const [p, X, Y, R] = d; if (Math.hypot(x - X, y - Y) <= R && (!best || R < best[3])) best = d; } return best; }
 const ptrs = new Map(); let dragged = false, pinch0 = 0;
-cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.offsetX, e.offsetY]); dragged = false; S.anim = null; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); } cv.classList.add('drag'); });
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.offsetX, e.offsetY]); dragged = false; S.anim = null; if (JW.play) { JW.play = false; clearTimeout(JW.timer); walkStrip(); } if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); } cv.classList.add('drag'); });
 cv.addEventListener('pointermove', e => {
   if (!ptrs.has(e.pointerId)) return; const prev = ptrs.get(e.pointerId); const cur = [e.offsetX, e.offsetY]; ptrs.set(e.pointerId, cur);
   if (ptrs.size === 1) { const dx = cur[0] - prev[0], dy = cur[1] - prev[1]; if (Math.abs(dx) + Math.abs(dy) > 0.5) { if (Math.abs(dx) + Math.abs(dy) > 2) dragged = true; S.ax += dx; S.ay += dy; reanchor(); dirty = true; } }
@@ -3191,7 +3413,7 @@ cv.addEventListener('pointermove', e => {
 const up = e => { ptrs.delete(e.pointerId); if (!ptrs.size) cv.classList.remove('drag'); pinch0 = 0; };
 cv.addEventListener('pointerup', e => { const was = dragged; up(e); if (!was && e.button === 0) { if (stepAt(e.offsetX, e.offsetY)) return; const h = hitAt(e.offsetX, e.offsetY); if (h) flyTo(h[0]); } });
 cv.addEventListener('pointercancel', up);
-cv.addEventListener('wheel', e => { e.preventDefault(); S.anim = null; zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016))); }, {passive: false});
+cv.addEventListener('wheel', e => { e.preventDefault(); S.anim = null; if (JW.play) { JW.play = false; clearTimeout(JW.timer); walkStrip(); } zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016))); }, {passive: false});
 cv.addEventListener('dblclick', e => { zoomAt(e.offsetX, e.offsetY, 2.4); });
 cv.tabIndex = 0;
 document.addEventListener('keydown', e => {

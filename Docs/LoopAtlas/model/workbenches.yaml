@@ -92,7 +92,7 @@ workbenches:
       reference still holds; show a before and after still; run the gates the skill names.
   - id: lore
     name: Lore workbench
-    for: {kinds: [concept, faction, faction-type, place, pilot, domain, idea, question]}
+    for: {kinds: [concept, faction, faction-type, place, pilot, domain, idea, question], not: '^L:'}
     does: "Propose new canon, revise this entry, fix a contradiction, or write speculation that stays Proposed."
     area: lore
     fields:
@@ -109,6 +109,30 @@ workbenches:
       pilot's name, home, faction or story lives in people.json, which the game shows: change it there with
       {skills} and run `python3 Tools/Build/author_pilot_scene_assets.py --check`. Finish with
       `python3 Tools/Build/lore.py check` and `python3 Tools/Build/lore.py questions`.
+  - id: loop
+    name: Loop workbench
+    # every loop, place, sitting and role on the Loops view; vessels, verbs and combos edit in the vessel workbench
+    for: {ids: '^L:(?!vessel/|verb/|combo/|fleet$)(?!.*/kit$)'}
+    does: "Edit this loop in place: its Current, Planned and Proposed layers and the steps of one pass. Proposing puts the edit on the Proposed layer; planning and enacting it changes the model (and, for Current, the game)."
+    area: game
+    fields:
+      - {id: layer, label: "The layer you are changing", choices: ["Proposed: an idea for it (brainstorming)", "Planned: agreed, not built yet (planning)", "Current: how it is built (a development change)"]}
+      - {id: now, label: "Current", long: true, from: "fact:Current"}
+      - {id: plan, label: "Planned", long: true, from: "fact:Planned"}
+      - {id: prop, label: "Proposed", long: true, from: "fact:Proposed"}
+      - {id: steps, label: "The steps of one pass, one per line", long: true, from: card-steps}
+      - {id: why, label: "Why", long: true}
+    title: "Loop {name}: {layer}"
+    note: "{layer} edit of the loop {name} ({id}). Current: {now} | Planned: {plan} | Proposed: {prop} | Steps: {steps} | Why: {why}"
+    prompt: |
+      In froglet-studio/Cosmic-Shore, edit the loop {name} ({id}) on the Loop Atlas. The change is to its layer
+      "{layer}". As it should read: Current: {now}. Planned: {plan}. Proposed: {prop}. Steps of one pass: {steps}.
+      Why: {why}. The loop lives in Docs/LoopAtlas/model/loops/*.yaml (its id without the L:): `now`, `plan` and
+      `prop` each hold `s` (a status word) and `note`; `phases` holds the steps (`n`, optional `d`). Change only what
+      differs from what is there. A Current change means the game itself changes: find its code first (the loop's
+      Code list on the atlas, Docs/LoopAtlas/code/links.yaml, `python3 Tools/Build/who_works_where.py query <paths>`),
+      build it, and follow the verify rule in CLAUDE.md. Finish with `python3 Tools/Build/loop_atlas.py build`,
+      `python3 Tools/Build/loop_atlas.py --check` and `python3 Tools/Build/froglet_atlas check`.
   - id: insight
     name: Act on this insight
     for: {kinds: [insight]}
@@ -116,7 +140,7 @@ workbenches:
     area: tooling
     area_from: Area  # the card fact that names the area: an insight about the game lands in game, docs in tooling
     fields:
-      - {id: what, label: "What to do (prefilled from the finding; edit it)", from: "card-fact:Do this", long: true}
+      - {id: what, label: "What to do (prefilled from the finding; edit it)", from: "fact:Do this", long: true}
       - {id: why, label: "Why (the finding)", from: card-name, long: true}
     title: "{what}"
     note: "From the Froglet Atlas insight {id}: {why}. Do this: {what}"

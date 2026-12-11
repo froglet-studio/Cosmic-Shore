@@ -16,7 +16,7 @@ MonoBehaviour:
   entries:
   - Element: 1
     AbilityLabel: Erase / Lock-on
-    AbilityDescription: 'LT, held: a narrow beam from the nose unpaints prisms (an already-ordered one leaves every order). Each time the beam comes onto a rival vessel - another one, or the same one again - it LOCKS, and the lock SPENDS one creature: it leaves your school (your count drops by one) and chases that vessel until it dies, each bite a scored contact Strike that takes petals. Charge sets how often a hunter bites: once a second at Charge 0, every 0.4 s at Charge 10 (AnglerConfigSO.biteRate). R_VesselActions/ANGLER.md.'
+    AbilityDescription: 'LT, held: a narrow beam from the nose unpaints prisms (an already-ordered one leaves every order). Each time the beam comes onto a rival vessel - another one, or the same one again - it LOCKS, and the lock SPENDS one creature: it leaves your school (your count drops by one) and chases that vessel until it dies, each bite a scored contact Strike that takes petals. Charge sets how hard your hunters strike: they bite, and take petals, 2.5 times as often at Charge 10 as at Charge 0 (AnglerConfigSO.biteRate). R_VesselActions/ANGLER.md.'
     Input: 2
     UnlockLevel: 5
     RelockBelowLevel: 4
@@ -25,7 +25,7 @@ MonoBehaviour:
     UpgradeDescription: 'A hunter''s bite no longer knocks the petals loose: they land on you. Gated on IsUpgradeActive(Charge).'
   - Element: 2
     AbilityLabel: Lure, Tame & Grow
-    AbilityDescription: 'A (Space on a keyboard), held: the esca lights and the hull stops. Wild herbivores in its reach turn to it, and one held in the light for the taming time joins your school (the count on this card). Plants in the light grow three times as fast. Let go, and any seed an omni crystal left is planted at the esca, in your domain. Mass sets the light''s size: its reach and hold grow x1 at Mass 0 to x2 at Mass 10 (AnglerConfigSO.lureScale).'
+    AbilityDescription: 'A (Space on a keyboard), held: the esca lights and the hull stops. Wild herbivores in its reach turn to it, and one held in the light for the taming time joins your school (the count on this card). Plants in the light grow three times as fast. Let go, and any seed an omni crystal left is planted at the esca, in your domain. Mass grows your school: you can lead 24 creatures at Mass 0 and 48 at Mass 10 (AnglerConfigSO.schoolScale), and the light''s reach and hold grow with it, x1 to x2 (AnglerConfigSO.lureScale).'
     Input: 6
     UnlockLevel: 5
     RelockBelowLevel: 4

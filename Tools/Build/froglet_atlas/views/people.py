@@ -46,7 +46,7 @@ def build(ctx):
                 rels={"lanes": "Swim lanes", "did": "Loops built", "worked": "Folders", "when": "When",
                       "by": "By", "reviewed": "Reviewed", "reviewedBy": "Reviewed by", "prs": "Pull requests"},
                 lens="effort-hours", color="#4fc1c6",
-                src=["Tools/Build/history_atlas.py", "Docs/LoopAtlas/history-out/", "Docs/TEAM.json"])
+                src=["Tools/Build/history_atlas.py", "Docs/LoopAtlas/history-out/", "Docs/LoopAtlas/views-in/history/", "Docs/TEAM.json"])
     v.get("people")["url"] = H.EXPLORER
     data = H.load(ctx)
     if not data:
@@ -61,8 +61,12 @@ def build(ctx):
                  f"{H.hours_str(s['agentHours'])} (estimates; Docs/LoopAtlas/HISTORY.md).")
     root["f"] = [["Commits by mode", ", ".join(f"{n:,} {MODE_WORDS.get(m, m)}" for m, n in s["byMode"].items())],
                  ["Attended hours", H.hours_str(s["attendedHours"])], ["Agent hours", H.hours_str(s["agentHours"])],
-                 ["Review hours", H.hours_str(s["reviewHours"])], ["Lines changed", f"+{s['adds']:,} −{s['dels']:,}"],
-                 ["Built from", f"{h['ref']} @ {h['head'][:10]}"]]
+                 ["Review hours", H.hours_str(s["reviewHours"])]]
+    if s["adds"] or s["dels"]:
+        root["f"].append(["Lines changed", f"+{s['adds']:,} −{s['dels']:,}"])
+    root["f"].append(["Built from", f"{h['ref']} @ {h['head'][:10]}"])
+    if H.snapshot_fact(data):
+        root["f"].append(H.snapshot_fact(data))
     root["m"] = {"attended": s["attendedHours"], "agent": s["agentHours"], "commits": s["commits"], "prs": s["prs"]}
     root["t"] = [s["from"][:10], s["to"][:10]]
     root["src"] = "Docs/LoopAtlas/HISTORY.md"
@@ -106,9 +110,10 @@ def build(ctx):
                  ["Agent hours", H.hours_str(ag)],
                  ["Commits", ", ".join(f"{n:,} {MODE_WORDS.get(m, m)}" for m, n in c.items())],
                  ["Pull requests", f"{p['prsAuthored']} opened, {p['prsMerged']} merged, {p['reviews']} reviews"],
-                 ["Lines", f"+{p['adds']:,} −{p['dels']:,}"],
                  ["Active", f"{(p['first'] or '')[:10]} to {(p['last'] or '')[:10]}"],
                  ["Sittings", f"{p['sittings']:,} sittings, {p['agentSessions']:,} Claude sessions"]]
+        if p["adds"] or p["dels"]:  # line counts only when the build read them (history_atlas.py without --no-churn)
+            facts.insert(4, ["Lines", f"+{p['adds']:,} −{p['dels']:,}"])
         if p.get("how"):
             facts.append(["How credited", ", ".join(f"{k} {n}" for k, n in sorted(p["how"].items(), key=lambda x: -x[1]))])
         rec = v.add(pid, "person", name, f"bucket:people/{grp}",
@@ -241,6 +246,16 @@ def build(ctx):
                kind="category", rollup="none", src="history_atlas.py: the person with the most effort on the path")
     v.lens_add("last-touched-by", "Last touched by", {k: "P:" + x for k, x in lz.get("lastwho", {}).items() if x},
                kind="category", rollup="none", src="history_atlas.py: the person behind the newest commit")
+    # a reviewer or author with no commits (a bot, a guest) has no record: the PR card's facts still name them
+    for rec in v.records.values():
+        for name in ("by", "reviewedBy"):
+            lst = (rec.get("r") or {}).get(name)
+            if lst and any(x not in v.records for x in lst):
+                kept = [x for x in lst if x in v.records]
+                if kept:
+                    rec["r"][name] = kept
+                else:
+                    del rec["r"][name]
     return v
 
 
