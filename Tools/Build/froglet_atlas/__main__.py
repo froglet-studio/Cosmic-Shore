@@ -745,6 +745,17 @@ def self_test() -> int:
     got = (dv.records["u"].get("vs") or {}).get("own") == "icons/own.png" and not (dv.records["s0"].get("vs") or {}).get("own")
     print(("  ok   " if got else "  FAIL ") + "depictions: a distinct layer keeps a record's own picture and drops one five records share")
     ok &= got
+    dv = fa.View("t", "T", "root")  # distinct: 1 drops a picture two records share, but not from the one it is named after
+    dv.add("Urchin", "x", "Urchin", "root", img="icons/Urchin Trail.png")
+    dv.add("Grizzly", "x", "Grizzly", "root", img="icons/Urchin Trail.png")
+    depict.apply([dv], {"sources": {"own": "."}, "depict": [{"kind": "x", "layers": [{"show": "own", "distinct": 1}]}]})
+    got = (dv.records["Urchin"].get("vs") or {}).get("own") and not (dv.records["Grizzly"].get("vs") or {}).get("own")
+    print(("  ok   " if got else "  FAIL ") + "depictions: a shared picture stays only on the record it is named after")
+    ok &= got
+    got = bool(depict._named_keys("lane:astroleague", {"n": "AstroLeague"})) and \
+        depict._named_vessel("lane:guide", {"n": "Guide"}) is None and depict._named_vessel("x:y", {"n": "Arcade"}) is None
+    print(("  ok   " if got else "  FAIL ") + "depictions: a container takes a vessel's picture only by its exact name")
+    ok &= got
     v = fa.View("t", "T", "root")
     v.add("a", "x", "A", "root")
     v.records["a"]["zz"] = 1

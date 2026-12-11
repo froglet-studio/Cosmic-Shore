@@ -353,7 +353,16 @@ sources into `vs`; the card lists them under "Pictures by zoom depth" with the d
 A source is a resolver in `depict.py` (vessel class fields, HUD icons, petals, the model of a vessel's prefab, ...)
 or, with no code, a path pattern in the YAML (`{pattern: "Assets/_Graphics/Icons/Artifacts/artifact_{lower}.png"}`).
 `distinct: true` drops a picture more than three records of the kind share (87 game cards still point at one legacy
-icon: it says nothing about any of them).
+icon: it says nothing about any of them). `distinct: <n>` sets the limit, and the record the file is named after keeps it (seven
+vessels reuse the legacy "Astrofoil Trail" card, `distinct: 1`, so only a vessel's own trail is drawn). `optional: true`
+marks a layer that draws only where it matches. A **container named exactly after one vessel or one game** (its swim
+lane, its test group, the ideas on it, its round loop, its docs folder) wears that thing's card art as its crest
+(`named_vessel`, `named_game`), so a cluster of 92 lanes reads as 92 games at a glance with no new pictures.
+`considered` in the YAML lists Sprite fields looked at and passed over, with why; `generic_words` lists names that never
+earn a picture. The gap finder also lists the **art to make** (each missing L5 icon by its upgrade's name and the file
+it would be, each vessel with no trail card of its own, each game on the shared legacy icon) and ability icons drawn
+from the hull's folder that the HUD does not wire. Model and pilot pictures come from `previews-out` (git-ignored):
+build it first (`asset_previews.py build --only models`, `lore.py pictures`), or the finder says so.
 
 **The process for any part of the atlas** (`python3 Tools/Build/froglet_atlas visuals`, `--json`): it prints what each
 layer resolved and for which records it found nothing; pictures a depiction shows from a `{LEGACY}` or placeholder
