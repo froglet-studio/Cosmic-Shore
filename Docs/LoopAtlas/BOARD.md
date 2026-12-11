@@ -10,7 +10,7 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 | era.tide | Era | building | 2026-11-20 | claude/build-era.tide | This and the quest chain should take over the two little windows under the profile on the home screen. |
 | P14 | proposal | building |  | claude/retain-makers | A puzzle-first door |
 | rw-stoat-xjdn21 | Stoat rework | queued | 2026-12-09 |  | Change the name to reflect the new ability direction (work order reworks/rw-stoat-xjdn21.md) |
-| rw-urchin-1xe8jv | Urchin rework | queued | 2026-12-11 |  | Urchin complete rework (work order reworks/rw-urchin-1xe8jv.md) |
+| rw-urchin-1xe8jv | Urchin rework | building | 2026-12-11 | claude/rework-urchin-1xe8jv | Urchin complete rework (work order reworks/rw-urchin-1xe8jv.md) |
 
 ## Planning: decided, not yet building (2)
 
@@ -149,6 +149,7 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 
 | Date | Step | Loop or item | By | What |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 | start | rw-urchin-1xe8jv | Claude | Urchin complete rework |
 | 2026-12-11 | develop | rw-urchin-1xe8jv | Garrett | Urchin complete rework |
 | 2026-12-11 | propose | rw-urchin-1xe8jv | Garrett | Urchin rework: Urchin complete rework |
 | 2026-12-10 | idea | a-dbrutus-for-each-user-i-should-be-able-t-gha7 | Garrett | dbrutus: for each user I should be able to see and inspect what game, vessel or : On dbrutus (P:dbrutus): for each user I should be able to see and inspect what game, vessel or minigame they worked on, the portal into arcade etc. should not take me to the arcade it should take me to the game he worked on in the arcade.. Why: then we can see what people did instead of just what areas they touched. |
@@ -173,4 +174,3 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 | 2026-11-20 | start | era.tide | Claude |  |
 | 2026-11-21 | start | arc.social | Garrett |  |
 | 2026-11-21 | develop | arc.social | Garrett | A party match pays every member by the party's best placing. Losing still pays nothing in solo play, as decided. |
-| 2026-11-21 | plan | arc.social | Garrett | A party match pays every member by the party's best placing. Losing still pays nothing in solo play, as decided. |

@@ -538,6 +538,20 @@ ride does the same thing on contact, growing your own trail under you and steali
 you pass. So SPACE and CHARGE are the two axes of the cascade (how far it reaches, how deep it
 runs), MASS is what a ridden prism gains, and TIME is the escape.
 
+**The 2026-12-11 rework (rw-urchin-1xe8jv, Garrett; design `URCHIN_REWORK.md`).** The table below this
+one is history. The Urchin now flies the one-thumb sphere (RT/LT throttle, left stick, face buttons) and its
+kit is:
+
+| Element | Ability (Input) | Quantitative (LIVE) | L5 upgrade (LIVE) |
+|---|---|---|---|
+| Charge | **Burst** (`Button4Action` 14, Y) | spike counts: the burst and every chain volley (`UrchinSpikeActionSO.ChargedSpikeCount`, `ResolveChainVolley`, by the replicated Charge level) and chain depth | **Lime Sense** - the local pilot's screen edge glows lime while a rival vessel or creature is in shot range (`UrchinSnipeActionExecutor.TickLimeSense`, `PostProcessingManager.SetSenseVignette`) |
+| Mass | **Make Trail** (`Button2Action` 7, B) | profile growth of your own prisms as you ride (`GunVesselTransformer.growthAmount` with `growProfile`) | **Mend** - pressed while riding with a gap ahead, it restores the gap instead of laying a track; the gap shows as ghosts first (`GunVesselTransformer.MendGapAhead`, `Prism.SetGhostPreview`) |
+| Space | **Snipe** (`Button3Action` 8, X, riding only) | reach of every spike, Snipe and Burst (`UrchinSpikeActionSO.chargeRangeMultiplier`, element Space) | **Turncoat** - an omni crystal a spike touches is the shooter's team crystal for 10 s (`UrchinTurncoatByProjectileCrystalEffectSO`, `OmniCrystalImpactor.TurnCoat`) |
+| Time | **Roll** (`Button1Action` 6, A; latch by contact) | ghost duration and ride speed | **Slipstream** - unchanged |
+
+Omni crystal: fires the energy volley that steals and hits stored (`UrchinEnergyVolleyByCrystalEffectSO`).
+Reinforced Wake (Mass 5 shields) and Long Haul (Space 5) are retired.
+
 **The 2026-08-18 re-cut.** The two spike abilities were MERGED onto one trigger (a tap is the
 aimed shotgun, a hold-and-release is the omni burst, sized by the hold), which freed the left
 trigger for a new ability — the **Track Projector**, a straight stretch of rideable trail laid in

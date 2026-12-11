@@ -10800,6 +10800,190 @@
       "done": "A projected rail is ridden and rival trail is stolen along it.",
       "sight": "ENSIGN"
      }
+    },
+    {
+     "in": "x",
+     "name": "Mend and run",
+     "t": [
+      8,
+      25
+     ],
+     "src": "Proposed 2026-12-11 for rework rw-urchin-1xe8jv: the four genes re-cued on the new kit",
+     "is": "Ride your own trail, press Make Trail to mend the gap ahead, and keep the run going.",
+     "chain": [
+      [
+       "Time",
+       "Latch onto your own trail"
+      ],
+      [
+       "Mass",
+       "Make Trail at level 5: the ghosted gap ahead comes back"
+      ],
+      [
+       "Charge",
+       "Burst at the far end"
+      ]
+     ],
+     "drivers": [
+      "make",
+      "mastery"
+     ],
+     "feel": "A road that heals under you.",
+     "gene": {
+      "genome": "Mass",
+      "cue": [
+       "own_mass_gap",
+       "verb_ready"
+      ],
+      "dials": [
+       [
+        "mendLead",
+        "distance to the gap when Make Trail is pressed",
+        20,
+        300,
+        "u"
+       ]
+      ],
+      "done": "A gap ahead is mended and ridden through without a stop.",
+      "sight": "ENSIGN"
+     }
+    },
+    {
+     "in": "x",
+     "name": "Roll the arc",
+     "t": [
+      3,
+      12
+     ],
+     "src": "Proposed 2026-12-11 for rework rw-urchin-1xe8jv: the four genes re-cued on the new kit",
+     "is": "Latch, roll round the rail to face the gate, and launch off the end at grind speed.",
+     "chain": [
+      [
+       "Time",
+       "Latch, roll round the rail, point along it"
+      ],
+      [
+       "Mass",
+       "Make Trail toward the gate if the rail runs out"
+      ]
+     ],
+     "drivers": [
+      "joy",
+      "mastery"
+     ],
+     "feel": "Swinging round a rail like a gymnast.",
+     "gene": {
+      "genome": "Time",
+      "cue": [
+       "gate_next",
+       "straight_ahead"
+      ],
+      "dials": [
+       [
+        "rollLead",
+        "degrees rolled before the launch",
+        0,
+        180,
+        "deg"
+       ]
+      ],
+      "done": "A gate is threaded within a second of leaving a rail.",
+      "sight": "NEEDLE"
+     }
+    },
+    {
+     "in": "x",
+     "name": "Snipe from the rail",
+     "t": [
+      4,
+      15
+     ],
+     "src": "Proposed 2026-12-11 for rework rw-urchin-1xe8jv: the four genes re-cued on the new kit",
+     "is": "Ride, aim with the arc, and snipe the rival mass or vessel the scope lights.",
+     "chain": [
+      [
+       "Time",
+       "Ride a trail"
+      ],
+      [
+       "Space",
+       "Snipe the lit prism, charged so it chains"
+      ],
+      [
+       "Charge",
+       "Burst when they close in"
+      ]
+     ],
+     "drivers": [
+      "rival",
+      "mastery"
+     ],
+     "feel": "A rail is a firing line.",
+     "gene": {
+      "genome": "Space",
+      "cue": [
+       "rival_mass_ahead",
+       "verb_ready"
+      ],
+      "dials": [
+       [
+        "snipeCharge",
+        "seconds the shot is held before release",
+        0,
+        2.5,
+        "s"
+       ]
+      ],
+      "done": "A charged Snipe steals rival prisms where it lands.",
+      "sight": "BANDIT"
+     }
+    },
+    {
+     "in": "x",
+     "name": "Burst then volley",
+     "t": [
+      10,
+      30
+     ],
+     "src": "Proposed 2026-12-11 for rework rw-urchin-1xe8jv: the four genes re-cued on the new kit",
+     "is": "Burst into rival mass to fill energy, then take an omni crystal for the long volley.",
+     "chain": [
+      [
+       "Charge",
+       "Burst into rival mass and vessels"
+      ],
+      [
+       "Time",
+       "Ride to the omni crystal"
+      ],
+      [
+       "Omni",
+       "Impact it: the energy volley fires"
+      ]
+     ],
+     "drivers": [
+      "rival",
+      "break"
+     ],
+     "feel": "Saving it all for one big release.",
+     "gene": {
+      "genome": "Charge",
+      "cue": [
+       "omni_near",
+       "rival_near"
+      ],
+      "dials": [
+       [
+        "volleyEnergy",
+        "energy held before taking the crystal",
+        0,
+        100,
+        "energy"
+       ]
+      ],
+      "done": "The volley fires with at least half energy.",
+      "sight": "OPAL"
+     }
     }
    ],
    "doc": "Assets/Resources/ElementalAbilityMaps/Urchin.asset",
@@ -10843,9 +11027,10 @@
      },
      "ref": "8qe1zoinm0ui8q1xe8jv",
      "build": {
-      "s": "queued",
+      "s": "building",
       "by": "Garrett",
-      "at": "2026-12-11"
+      "at": "2026-12-11",
+      "branch": "claude/rework-urchin-1xe8jv"
      }
     }
    ]
