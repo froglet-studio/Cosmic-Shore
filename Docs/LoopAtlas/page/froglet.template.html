@@ -218,6 +218,10 @@ table.mx td:first-child{font-weight:700;white-space:nowrap}
 #crumbs{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:4px;pointer-events:none}
 #crumbs button{pointer-events:auto;background:color-mix(in srgb,var(--deep) 82%,transparent);border:1px solid var(--line);color:var(--soft);border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #crumbs button:last-child{color:var(--ink);border-color:var(--sel)}
+.inrow{display:grid;grid-template-columns:minmax(0,1fr) 38% 3.2em;gap:8px;align-items:center;font-size:12.5px;padding:2px 0}
+.inrow[data-fly]{cursor:pointer}.inrow[data-fly]:hover .inl{color:var(--sel)}
+.inl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.inb{height:7px;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:4px;overflow:hidden}
+.inb i{display:block;height:100%;background:var(--soft);opacity:.75;border-radius:4px}.inn{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
 #legend{position:absolute;left:10px;top:10px;background:color-mix(in srgb,var(--deep) 85%,transparent);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;max-width:min(320px,70%);pointer-events:none}
 #legend .bar{height:8px;border-radius:4px;margin:5px 0 2px}
 #legend .row{display:flex;justify-content:space-between;color:var(--soft);gap:8px}
@@ -303,7 +307,8 @@ ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2p
 #loopbar .ticks span{position:absolute;transform:translateX(-50%);font-size:9px;font-weight:500;color:var(--soft);white-space:nowrap}
 #loopbar .kv{flex:none;display:flex;align-items:center;gap:3px;color:var(--soft);text-transform:uppercase;font-size:10px;letter-spacing:.06em}
 #loopbar .kv select{background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font:600 12px "Chakra Petch",sans-serif;text-transform:none;letter-spacing:0}
-#stage.loops:not(.keyon) #legend{display:none}#loopbar .kb[aria-pressed=true]{background:var(--surf2)}
+#stage.loops:not(.keyon) #legend{display:none}
+@media (max-width:760px){#loopbar{overflow-x:auto;gap:6px;padding:4px 6px;scrollbar-width:none}#loopbar>*{flex:none}#loopbar .clock{display:none}#loopbar button{padding:3px 7px}#stage.loops #crumbs{bottom:44px}#stage.loops #hint{display:none}#looppane{bottom:38px;padding:10px}#looppane .lrow{grid-template-columns:minmax(90px,130px) 1fr 40px;gap:6px}#looppane .hrow{grid-template-columns:1fr}}#loopbar .kb[aria-pressed=true]{background:var(--surf2)}
 #stage.loops #crumbs{bottom:68px}#stage.loops #hint{bottom:100px}#stage.loops #toast{bottom:100px}
 #looppane{position:absolute;left:0;right:0;top:0;bottom:58px;z-index:2;overflow:auto;background:var(--bg);padding:14px 18px 24px}
 #looppane .lede{color:var(--soft);max-width:72ch;margin:0 0 10px}
@@ -691,7 +696,7 @@ function facetsOf(vid, named) {
       if (!Array.isArray(row) || row.length < 2) continue;
       const lab = String(row[0]), val = String(row[1]);
       if (/^(file|path|id|kind|size|lines)$/i.test(lab) || !val || val.length > 40 || /^[-\d.,%\s]+$/.test(val)) continue;
-      put('fact:' + lab, x.id, [val, lab + ': ' + val]);
+      put('fact:' + lab, x.id, [val, val]);  // the card's Inside says 'by <fact>'
     }
     if (r.who && r.who.length) put('who', x.id, [r.who[0], labelOf(homeOf(r.who[0], vid) || vid, r.who[0])]);
     for (const t of r.tg || []) if (t !== r.n) put('tag', x.id, [t, t]);
@@ -729,7 +734,9 @@ function flowGroups(vid, named) {
   const cs = [...comp.values()].filter(c => c.length >= 3).sort((a, b) => b.length - a.length).slice(0, MAXK - 1);
   if (!cs.length) return null;
   const groups = cs.map(c => { const inC = new Set(c.map(x => x.id)); const head = c.find(x => !((x.r && x.r.r && x.r.r.fedBy) || []).some(t => inC.has(t))) || c[0];
-    const h = String(head.n); return ['From “' + (h.length > 30 ? h.slice(0, 29) + '…' : h) + '”', c]; });
+    // a one-word head is usually a sticky's author or a label: name the chain by the first step it feeds instead
+    let h = String(head.n); if (!/\s/.test(h.trim())) { const nx = c.find(x => ((head.r && head.r.r && head.r.r.feeds) || []).includes(x.id)); if (nx) h = String(nx.n); }
+    return ['From “' + (h.length > 30 ? h.slice(0, 29) + '…' : h) + '”', c]; });
   const used = new Set(cs.flat().map(x => x.id));
   return [groups, named.filter(x => !used.has(x.id))];
 }
@@ -2156,6 +2163,34 @@ function taskHTML(p, r) {
       <div class="muted">Tests: ${suites.length ? suites.slice(0, 6).map(s => esc(s.slice(5))).join(', ') + (suites.length > 6 ? ` +${suites.length - 6}` : '') : 'no suite names its code'}</div>
       <div class="muted">Measure: ${meas ? esc(meas) : 'none yet: a task with no measure cannot show it helped'}</div></div>`; }).join('');
 }
+// what a container holds, as rows you can read and tap: its groups (or its things) by size, then how its things split
+// by kind, status and layer. The same summary the circle shows, in words, so a cluster can be consumed without zooming
+function insideHTML(p) {
+  const ks = (kidsOf(p) || []).filter(k => k.kind !== 'box'); if (ks.length < 2) return '';
+  const cnt = k => k.kind === 'bucket' ? k.items.length : 1, total = ks.reduce((t, k) => t + cnt(k), 0); if (total < 6) return '';
+  const bar = (label, n, max, attr) => `<div class="inrow"${attr || ''}><span class="inl">${esc(label)}</span><span class="inb"><i style="width:${Math.max(3, Math.round(100 * n / max))}%"></i></span><span class="inn">${n}</span></div>`;
+  let h = '';
+  if (ks.some(k => k.kind === 'bucket')) {
+    const rows = ks.map((k, i) => [k, i]).sort((a, b) => cnt(b[0]) - cnt(a[0])), max = cnt(rows[0][0]);
+    const by = (ks.find(k => k.kind === 'bucket').used || []).slice(-1)[0] || '';
+    const how = ({kind: 'kind', what: 'what they are', status: 'status', layer: 'layer', type: 'file type', flow: 'the flow chains they form', folder: 'folder', who: 'who', tag: 'tag', word: 'a word their names share', subject: 'studio subject', date: 'when', order: 'order', index: ''})[by] || (by.startsWith('fact:') ? by.slice(5) : by.startsWith('rel:') ? relLabel(p.vid, by.slice(4)) : by);
+    h += `<h2>Inside · ${total}${how ? ` <span class="muted">by ${esc(how)}</span>` : ''}</h2>` + rows.slice(0, 14).map(([k, i]) => bar(placeName(k).replace(/ · \d+$/, ''), cnt(k), max, ` data-fly="${i}"`)).join('') + (rows.length > 14 ? `<p class="muted">+${rows.length - 14} more groups</p>` : '');
+  }
+  // how the things themselves split, on the facets every record carries
+  const ids = ks.flatMap(k => k.kind === 'bucket' ? k.items : [k.id]).slice(0, 4000), vid = p.vid;
+  const facets = [['Kinds', id => { const r = rec(vid, id); return r && r.k ? plural(kindInfo(vid, r.k).label || r.k) : null; }],
+    ['Status', id => { const r = rec(vid, id); return r && r.st ? r.st : null; }],
+    ['Layer', id => { const r = rec(vid, id); return r ? LAYER_NAMES[r.ly || 'now'] || r.ly : null; }]];
+  const grouped = ((ks.find(k => k.kind === 'bucket') || {}).used || []).slice(-1)[0];
+  for (const [name, key] of facets) {
+    if ({Kinds: 'kind', Status: 'status', Layer: 'layer'}[name] === grouped) continue;
+    const m = new Map(); for (const id of ids) { const k = key(id); if (k) m.set(k, (m.get(k) || 0) + 1); }
+    if (m.size < 2 || m.size > 12) continue;
+    const rows = [...m.entries()].sort((a, b) => b[1] - a[1]);
+    h += `<h2>${esc(name)}</h2>` + rows.map(([k, n]) => bar(k, n, rows[0][1])).join('');
+  }
+  return h;
+}
 // station 9: every view (container) has a keeper; its root card says what the view was built from and copies the
 // keeper's prompt (Tools/Build/atlas_keeper.py prompt <view> prints the same)
 function keeperHTML(p) {
@@ -2409,8 +2444,8 @@ function renderPanel() {
   if (p.kind !== 'node') {
     const items = p.items || [];
     el.innerHTML = `<div class="kind">${esc(p.kind === 'box' ? 'Relation' : 'Group')} · ${esc(viewName(p.vid))}</div><h1>${esc(placeName(p))}</h1>
-      <p class="muted">${items.length} things. Zoom in, or tap one.</p>${benchHTML(p)}<div>${items.slice(0, 120).map(id => chipFor(id, p.vid)).join('')}${items.length > 120 ? `<span class="muted">+${items.length - 120} more</span>` : ''}</div>`;
-    wire(el); return;
+      <p class="muted">${items.length} things. Zoom in, or tap one.</p>${insideHTML(p)}${benchHTML(p)}<h2>All of them</h2><div>${items.slice(0, 120).map(id => chipFor(id, p.vid)).join('')}${items.length > 120 ? `<span class="muted">+${items.length - 120} more</span>` : ''}</div>`;
+    wire(el); wireInside(el, p); return;
   }
   const r = rec(p.vid, p.id);
   if (!r) { el.innerHTML = `<p class="muted">Loading ${esc(p.id)}…</p>`; setTimeout(() => { if (S.sel === p) renderPanel(); }, 400); return; }
@@ -2429,6 +2464,7 @@ function renderPanel() {
   h += depictHTML(p, r);
   h += stepsHTML(p, r);
   h += actionsHTML(p, r);
+  if (r.c && r.c.length > 5) h += insideHTML(p);
   h += decideHTML(p, r);
   h += scenesHTML(p, r);
   h += benchHTML(p);
@@ -2469,7 +2505,7 @@ function renderPanel() {
   if (r.body) h += `<details ${r.body.length < 600 ? 'open' : ''}><summary>Read</summary><div class="body">${esc(r.body)}</div></details>`;
   if (r.src) h += `<p class="muted">Source: ${esc(r.src)}</p>`;
   h += `<p class="muted" style="margin-top:14px"><code>${esc(p.id)}</code></p>`;
-  el.innerHTML = h; wire(el); wireActs(el, p, r); wireScenes(el, p, r); wirePins(el, p); if (p.vid === 'onboarding') wireLearn(el, p, r); const kc = el.querySelector('#keepcopy'); if (kc) kc.onclick = () => copyText(keeperPrompt(A.views[p.vid].man)); el.querySelectorAll('canvas[data-mesh]').forEach(meshViewer);
+  el.innerHTML = h; wire(el); wireInside(el, p); wireActs(el, p, r); wireScenes(el, p, r); wirePins(el, p); if (p.vid === 'onboarding') wireLearn(el, p, r); const kc = el.querySelector('#keepcopy'); if (kc) kc.onclick = () => copyText(keeperPrompt(A.views[p.vid].man)); el.querySelectorAll('canvas[data-mesh]').forEach(meshViewer);
 }
 function alsoIn(p) {
   const r = rec(p.vid, p.id) || {}; const out = [], seen = new Set([p.vid]);
@@ -2480,6 +2516,7 @@ function alsoIn(p) {
   if (r.path && !seen.has('code') && A.views.code) out.push(['code', (/\.[a-z0-9]+$/i.test(r.path) ? 'f:' : 'd:') + r.path]);
   return out;
 }
+function wireInside(el, p) { el.querySelectorAll('[data-fly]').forEach(b => b.onclick = () => { const k = (p.kids || [])[+b.dataset.fly]; if (k) flyTo(k); }); }
 function wire(el) {
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goRelated(b.dataset.go, b.dataset.v));
   el.querySelectorAll('[data-view]').forEach(b => b.onclick = () => openIn(b.dataset.view, b.dataset.id));
@@ -2560,7 +2597,7 @@ function switchView(vid) { const eq = S.sel ? equivalents(S.sel) : []; showView(
 // `shelves`), with the atlas's other pages beside them. Type to narrow it; a green dot marks the views that also hold
 // what you have selected, and opening one lands on it there. DEFAULT_SHELVES is that file's copy, for a map built
 // before it (`froglet_atlas check` keeps the two the same).
-const DEFAULT_SHELVES = {"shelves":[{"id":"game","name":"The game","is":"What players meet, and the world it lives in.","views":["loops","fleet","games","players","lore","canon","tumult"],"pages":[{"id":"vessels","name":"Vessel workbench","open":"workbench","is":"Zoom into a vessel and edit its ability matrix; propose, plan or enact a rework."},{"id":"classic","name":"Loop map (classic)","open":"classic","is":"The original Loop Atlas map, with its notes and board."}]},{"id":"make","name":"How it is made","is":"The code, the systems and assets it runs on, and how we test and measure it.","views":["code","systems","assets","tests","labs","data","tools"]},{"id":"plan","name":"What happens next","is":"Work in flight, the plan, the ideas and decisions behind it, and what could go wrong.","views":["insights","studio","tasks","planning","ideas","decisions","risks","launch"],"pages":[{"id":"tasks-page","name":"Tasks page","open":"tasks.html","is":"The team's tasks: board, people, jogs and the calls inbox."},{"id":"flows","name":"Flow charts","open":"flows.html","is":"The FigJam boards, recreated as flows you can edit."}]},{"id":"team","name":"Who and when","is":"The people, who owns what, the whole history, and how to learn your way in.","views":["team","people","time","onboarding","terms"]},{"id":"sources","name":"Where it is written","is":"Every place Froglet keeps knowledge, and topics followed across all of them.","views":["docs","notion","drive","figma","cases"]}]}; // end DEFAULT_SHELVES
+const DEFAULT_SHELVES = {"shelves":[{"id":"game","name":"The game","is":"What players meet, and the world it lives in.","views":["loops","fleet","games","players","lore","canon","tumult"],"pages":[{"id":"vessels","name":"Vessel workbench","open":"workbench","is":"Zoom into a vessel and edit its ability matrix; propose, plan or enact a rework."},{"id":"classic","name":"Loop map (classic)","open":"classic","is":"The original Loop Atlas map. Everything it showed (steps, kits, clock, timescales, drivers, holes, board) is now in the Loops view."}]},{"id":"make","name":"How it is made","is":"The code, the systems and assets it runs on, and how we test and measure it.","views":["code","systems","assets","tests","labs","data","tools"]},{"id":"plan","name":"What happens next","is":"Work in flight, the plan, the ideas and decisions behind it, and what could go wrong.","views":["insights","studio","tasks","planning","ideas","decisions","risks","launch"],"pages":[{"id":"tasks-page","name":"Tasks page","open":"tasks.html","is":"The team's tasks: board, people, jogs and the calls inbox."},{"id":"flows","name":"Flow charts","open":"flows.html","is":"The FigJam boards, recreated as flows you can edit."}]},{"id":"team","name":"Who and when","is":"The people, who owns what, the whole history, and how to learn your way in.","views":["team","people","time","onboarding","terms"]},{"id":"sources","name":"Where it is written","is":"Every place Froglet keeps knowledge, and topics followed across all of them.","views":["docs","notion","drive","figma","cases"]}]}; // end DEFAULT_SHELVES
 const VP = {open: false, items: [], at: -1, has: new Set(), pages: {}};
 const fmtN = n => n >= 1000 ? Math.round(n / 1000) + 'k' : String(n || '');
 function shelvesNow() {

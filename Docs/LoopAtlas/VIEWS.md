@@ -223,7 +223,9 @@ Every view is drawn in one grammar, and the page's key is generated from the vie
   names share; else runs of dates. When nothing groups them they become an
   **index** (form `index`): every one in one grid, its name written under it, biggest first or by name. Never letter
   ranges, never a chain of "the other N" circles. A generator that knows a better grouping (a subject, a game, a
-  vessel) makes its own groups (`bucket:` ids) and the page keeps them.
+  vessel) makes its own groups (`bucket:` ids) and the page keeps them. While a circle's things are too small to read,
+  a line under its name names its biggest ones; its card's **Inside** lists its groups as bars (tap one to fly there)
+  and how its things split by kind, status and layer.
 - **Form** (a record's `form`, or its kind's `form`, else by kind): `orbit` puts the children that are steps (loops,
   places, verbs, abilities) on a ring with the flow drawn round it, and packs the rest in the middle. Loops, hubs,
   places and vessels are orbits by default. A vessel's orbit draws each combo (its `Chain` fact, `Element: step → ...`)
@@ -519,7 +521,7 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Decisions | `decisions` | LOCKED rules and dated decisions by person and area; the atlas ledger | `decisions.py` | built |
 | Launch | `launch` | Stages, gates, platforms, blockers | `launch.py` | built |
 | Players | `players` | Personas > their journeys through the loops (now vs proposed), the economy sim | `players.py` | built |
-| Tools | `tools` | Skills, build tools, CI workflows, artifacts the studio runs on | `tools.py` | built |
+| Tools | `tools` | Most used (the top ten skills and build tools by PRs naming them) and Skills by how often they are used (one box per rhythm: used every day, every week, this month, in the last 3 months, no use recorded) first; then one group per subject (`subjects.py`) > its skills (busiest first; uses in 30 and 90 days, last use, who asked, when created on each card), build tools, CI workflows, artifacts; lenses: uses (PRs, 90 days, the default size; 30 days), last used, lines | `tools.py` + `views-in/skills/` (`fetch_skill_usage.py`) | built |
 | Risks | `risks` | Open problems: verification gaps, trunk incidents, drift, holes, proposals waiting | `risks.py` | built |
 | People | `people` | Contributors > where their hours went (kinds, lanes, loops, folders), year by year, PRs, reviews given | `people.py` (from `history_atlas.py`, `HISTORY.md`) | built |
 | Time | `time` | Years > months > weeks > days > commits; effort by kind, lane, loop and area through the years | `time.py` (from `history_atlas.py`, `HISTORY.md`) | built |

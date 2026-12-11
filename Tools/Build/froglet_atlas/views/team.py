@@ -67,9 +67,21 @@ def build(ctx):
         if lane_owner.get(name.lower()) and f"P:{lane_owner[name.lower()]}" in v.records:
             v.rel(lid, "owner", f"P:{lane_owner[name.lower()]}")
     gg = v.bucket("team/lanes", "games", "Games")
+    # a game lane sits under the element its game teaches (the game's own ModeGenre.cs, as the Games view reads it)
+    try:
+        import sys
+        sys.path.insert(0, str(ctx.repo / "Tools/Analytics/server"))
+        import mode_elements
+        modes = mode_elements.build().get("modes", {})
+    except Exception:  # the reader is optional here: without it the lanes stay in one Games circle
+        modes = {}
     for p in ctx.files("Assets/_SO_Assets/Games", "ArcadeGame*.asset"):
         key = p.stem.replace("ArcadeGame", "")
-        v.add(f"lane:{key.lower()}", "lane", key, gg, x=[f"G:{key}"])
+        el = (modes.get(key) or [None])[0]
+        parent = v.bucket(gg, f"games/{(el or 'party').lower()}", f"{el} games" if el else "Party games (no element)") \
+            if modes else gg
+        v.add(f"lane:{key.lower()}", "lane", key, parent, x=[f"G:{key}"],
+              f=[["Element", el or "none (Party)"], ["Owner", lane_owner.get(key.lower()) or "—"]])
     # hand-offs
     v.add("team/handoffs", "group", "Hand-offs", "team", d="Heads-ups with a brief, never assignments "
           "(Docs/Handoffs/, /handoff-to-<person>).")
