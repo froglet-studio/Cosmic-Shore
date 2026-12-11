@@ -119,6 +119,14 @@ Elemental crystals scattered through the Boneyard (a 420 u shell, a fixed seed, 
 back 10 s after they are taken. Laid and regrown by the mode on every peer (`DustupController.Bank.cs`, Tapestry's
 recipe); the Boneyard's cell configs are not edited, because Dog Fight and Salvo share them.
 
+**Held as a standard (2026-12-11, Loop Atlas hole sys.petals 1).** `Tools/Build/charge_wildlife.json`'s
+`petal_sources` names this bank, and `author_charge_wildlife.py --check` (a ship gate) finds every Charge card that
+scores on petals a rival holds by itself - an asset whose script implements `IPacedContactPetalTake`, or a rule on
+`ScoringMetric.PetalsTaken` - and fails one with no bank row, or a bank that is empty at I1, never grows back or no
+longer matches `DustupSettings.asset`. On 2026-12-11 Dustup is the only such card: every other Charge card scores a
+hit whether or not the victim holds petals (`CombatHitDrain.TryAdmit`). Creatures are petals too (every one drops
+its elemental crystal), but only after a kill, so they are not counted as the source.
+
 A crystal is a petal you carry, and a petal you carry is what a rival's dust is after. So banking is a decision:
 it makes your own dust stronger (a Charge crystal is shred rate, a Space crystal is reach) and makes you worth
 dusting. A stolen petal goes to the thief, so the pilot who has been winning carries the most and is the best target.
