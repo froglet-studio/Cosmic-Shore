@@ -379,7 +379,9 @@
         "games": "vessels",
         "lanes": "laneOf",
         "needs": "neededBy",
-        "neededBy": "needs"
+        "neededBy": "needs",
+        "worksOn": "work",
+        "work": "worksOn"
       }
     }
   }

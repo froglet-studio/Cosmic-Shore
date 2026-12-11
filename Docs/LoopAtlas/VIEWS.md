@@ -78,6 +78,7 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `kit:` | everything one vessel is made of, in the assets view (`x` = its `V:`) | `kit:Squirrel` | assets view |
 | `bucket:` | a group: a container the page or a generator made to keep a crowded container readable; never cross-linked | `bucket:fleet/Time` | any view, local |
 | `learn:` | a concept or fact of the Onboarding tree (`Docs/Onboarding/concepts.yaml` id) | `learn:petals`, `learn:fact-pvp` | onboarding view |
+| `pm:` `jog:` `call:` | a task of the team's project management (`pm:JOG-<Notion ID>` imported, `pm:T-<id>` added on the Tasks page), a jog (sprint), a team call whose notes were triaged (`call:<date>`) | `pm:JOG-1415`, `call:2026-12-02` | tasks view (`views-in/tasks/`, `TASKS.md`) |
 | `term:` | a word of the atlas's glossary (`glossary.yaml`) or of the loop ladder (`term:tiers/<n>`, `term:drivers/<id>`) | `term:workbench` | terms view |
 
 A generator that needs a new kind of thing adds a prefix here in the same PR. A view may hold ids it does not own
@@ -137,6 +138,7 @@ view when that view knows the reverse name (`views.schema.json` `$defs.reverse`)
 | `risks` | `riskTo` | an open problem it carries |
 | `when` | `during` | the time spans it happened in |
 | `needs` | `neededBy` | a prerequisite: what must be understood first (Onboarding view; drawn as an arrow down to it) |
+| `worksOn` | `work` | a task of the team's project management and the vessels, modes and loops it is about (tasks view; on a vessel's card: its open and finished tasks) |
 | `same` | `same` | weaker than `x`: closely matching things in another source (a Notion page about a loop) |
 
 ## 5. How the page puts it together
@@ -390,5 +392,6 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Lore | `lore` | The world's ideas (a web), the three domains > faction types > factions > pilots (story, scene, home), places, proposed lore, open questions | `lore.py` + `Docs/Lore/` | built |
 | Ideas | `ideas` | Sparks (a tree per origin > ideas > their branches) and Experiments (by vessel or game > compute searches, sims, lab rigs, with what they test and where results are written up) | `ideas.py` | built |
 | Tests | `tests` | The test queue (track: card requests, then the QA backlog by block), playtests by build, edit-mode suites by system with the code they cover, CI's last runs | `tests.py` + `views-in/ci/` (`fetch_ci.py`) | built |
+| Tasks | `tasks` | The team's project management (moved from Notion, `TASKS.md`): Open work by jog (the current jog first) > status > each task (`owner` the people, `worksOn` the vessels, modes and loops it names, `in` the call it came from); Finished; Team calls. Lens `open-tasks`. Edited live on the Tasks page (`tasks.html`) | `tasks.py` + `views-in/tasks/` (`fetch_tasks.py`) | built |
 | Studio | `studio` | Open PRs by person (CI halos, the code they change; tokens on every view) and the atlas's own measures | `studio.py` + `views-in/studio/` (`fetch_studio.py`) | built |
 | Instrumentation | `data` | Event families > events (sent, or proposed by a loop's `measure`), KPIs, blind spots (Current loops nothing measures); `measures` links to loops; live lenses by mode, vessel and loop | `data.py` + `instrumentation.yaml` + `views-in/analytics/` (`fetch_analytics.py`) | built; live numbers wait on a key |

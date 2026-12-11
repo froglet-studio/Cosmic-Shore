@@ -42,7 +42,7 @@ REVERSE = {
     "sparkedFrom": "sparked", "sparked": "sparkedFrom",
     "covers": "coveredBy", "coveredBy": "covers", "verdicts": "verdictOf", "verdictOf": "verdicts",
     "task": "prs", "prs": "task", "checkedBy": "checks", "checks": "checkedBy",
-    "needs": "neededBy", "neededBy": "needs",
+    "needs": "neededBy", "neededBy": "needs", "worksOn": "work", "work": "worksOn",
 }
 
 ID_RE = re.compile(r"^\S(.*\S)?$")

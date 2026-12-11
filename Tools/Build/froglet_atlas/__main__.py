@@ -437,6 +437,11 @@ def write_html(out: Path, html_dir: Path):
         else:
             shutil.rmtree(dst)
     shutil.copytree(out, dst)
+    # the Tasks page (project management, moved from Notion; Docs/LoopAtlas/TASKS.md) and the snapshot it starts from
+    shutil.copy(fa.ATLAS / "page" / "tasks.html", html_dir / "tasks.html")
+    snap = fa.ATLAS / "views-in" / "tasks" / "tasks.json"
+    if snap.exists():
+        shutil.copyfile(snap, dst / "tasks-data.json")
     for old in ("previews", "meshes", "full", "portraits", "scenes"):  # bundled below; a stale folder must not be published by mistake
         shutil.rmtree(html_dir / old, ignore_errors=True)
     n = copy_record_images(out, html_dir)
@@ -461,7 +466,7 @@ def write_html(out: Path, html_dir: Path):
         print(f"vessels.html not written: {e}")
     if code.exists() and not (html_dir / "code").exists():
         (html_dir / "code").symlink_to(code)
-    print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, views/**, and code/** if it changed;"
+    print(f"page: {html_dir / 'index.html'}  (publish index.html, vessels.html, tasks.html, views/**, and code/** if it changed;"
           f" loops.html is `loop_atlas.py build --html`)")
 
 
