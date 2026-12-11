@@ -202,9 +202,10 @@ def check(quiet: bool = False) -> list[str]:
         if any(ord(ch) > 126 for ch in text.encode().decode("unicode_escape", "ignore") if ch not in "\n"):
             errs.append(f"{i}: text is not printable ASCII")
     for e in entries:
-        for r in e.get("refs", []) or []:
-            if r not in ids:
-                errs.append(f"{e['id']}: refs unknown lore id {r}")
+        for key in ("refs", "feeds"):
+            for r in e.get(key, []) or []:
+                if r not in ids:
+                    errs.append(f"{e['id']}: {key} unknown lore id {r}")
     # drift against the game
     cat, ppl = catalog(), people()
     if ids:
