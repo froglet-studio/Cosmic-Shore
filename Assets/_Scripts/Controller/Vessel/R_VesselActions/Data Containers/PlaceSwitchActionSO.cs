@@ -45,9 +45,11 @@ namespace CosmicShore.Gameplay
     /// a switch nobody threaded earned nothing.</para>
     ///
     /// Element scaling (SCARAB.md §7):
-    /// - MASS → structure size (`switchScale` ElementalFloat, ×1 → ×2.5 on the ring radius; the
-    ///   map's generic Mass multiplier stays pinned to 1 so the two can't double-dip). Read live
-    ///   at use time, never cached (per-use snapshot). MASS 5's "Armored Switch" upgrade
+    /// - MASS → the DAIS the switch pays out (`switchScale` ElementalFloat, ×1 → ×2.5 on the
+    ///   radius the rosette is built on, so every wing and sun grows with it: more matter). Read live
+    ///   at use time, never cached (per-use snapshot). Until 2026-12-11 it also widened the ring's
+    ///   MOUTH; a wider mouth is reach, Space's verb (canon finding:scarab-swapped), so the mouth is
+    ///   now the flat <see cref="RingRadius"/> and Mass owns only the matter. MASS 5's "Armored Switch" upgrade
     ///   (shielded switch-body prisms) has no fill left to apply to since the interior fill was
     ///   retired — see <see cref="ScarabSwitch"/>.
     /// - SPACE does NOT scale placement distance. It owns the forged BALL's size instead
@@ -55,7 +57,7 @@ namespace CosmicShore.Gameplay
     ///   is a flat authored number. One parameter per element is the contract; leaving both live
     ///   would put two unrelated meanings on one flower.
     /// - The RECHARGE is deliberately NOT element-scaled. Mass already owns this ability's one
-    ///   parameter (aperture) and Charge already owns a cooldown (the cavitation blast), so
+    ///   parameter (the dais size) and Charge already owns a cooldown (the cavitation blast), so
     ///   scaling the cadence here would either double-dip Mass or put two meanings on one flower.
     /// </summary>
     [CreateAssetMenu(fileName = "PlaceSwitchAction", menuName = "ScriptableObjects/Vessel Actions/Place Switch")]
@@ -110,12 +112,14 @@ namespace CosmicShore.Gameplay
         [SerializeField] ElementalFloat placementDistance = new(150f);
         public ElementalFloat PlacementDistance => placementDistance;
 
-        [Tooltip("Ring radius at scale 1 (world units). 2026-08-24: raised 20% (20 -> 24) and " +
-                 "the interior Vogel-spiral fill was removed — the ring now blooms in empty, " +
-                 "the payout dais is the switch's only prism mass.")]
+        [Tooltip("Ring (mouth) radius in world units, FLAT at every level since 2026-12-11 (Mass grows the dais, " +
+                 "not the mouth). 2026-08-24: raised 20% (20 -> 24) and the interior Vogel-spiral fill was removed - " +
+                 "the ring now blooms in empty, the payout dais is the switch's only prism mass. The dais is built on " +
+                 "this radius x switchScale.")]
         [SerializeField, Min(1f)] float ringRadius = 24f;
 
-        [Tooltip("Structure size multiplier. MASS element: enable with Min 1 / Max 2.5.")]
+        [Tooltip("MASS -> the payout dais's size: the rosette is built on ringRadius x this (x1 at rest, x2.5 at " +
+                 "Mass 10), so more Mass raises more matter. The ring's mouth does not scale.")]
         [SerializeField] ElementalFloat switchScale = new(1f);
         public ElementalFloat SwitchScale => switchScale;
 
@@ -138,7 +142,7 @@ namespace CosmicShore.Gameplay
 
         [Header("Payout — the scarab-wing dais")]
         [Tooltip("Shape of the rosette a threaded switch raises. Every distance is a multiple of " +
-                 "the RING RADIUS, so Mass grows the dais with the switch and there is still one " +
+                 "the RING RADIUS x switchScale, so Mass grows the dais and there is still one " +
                  "size dial. Retuning it moves a SOLVED solution — ScarabWingDaisTests is the gate " +
                  "and will fail rather than let a clipping rosette ship. See ScarabWingDais for " +
                  "the motif and the fitting rules.")]

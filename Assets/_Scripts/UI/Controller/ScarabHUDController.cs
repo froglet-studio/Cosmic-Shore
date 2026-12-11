@@ -68,10 +68,6 @@ namespace CosmicShore.UI
                  "the depleting veil below carries the whole answer to \"can I plant one\".")]
         [SerializeField, Min(1)] int switchChargesPerFullMeter = 1;
 
-        [Tooltip("The Scarab's place-switch action (PlaceSwitchAction.asset): its switchScale is the live Mass " +
-                 "ring scale the Switch card's ball shrinks by. Unwired, the ball stays at its Mass 1 size.")]
-        [SerializeField] PlaceSwitchActionSO placeSwitch;
-
         [Inject] GameDataSO _gameData;
 
         ScarabVesselTransformer _transformer;
@@ -117,7 +113,6 @@ namespace CosmicShore.UI
                 _resources.OnResourceChanged += HandleResourceChanged;
                 _resources.OnElementLevelChange += HandleElementLevelChange;
                 SeedFromResources();
-                PushSwitchScale();
                 PushSeedScale();
             }
 
@@ -170,8 +165,9 @@ namespace CosmicShore.UI
 
         void HandleElementLevelChange(Element element, int level)
         {
-            if (element == Element.Mass) PushSwitchScale();
-            else if (element == Element.Space) PushSeedScale();
+            // No Mass branch: since 2026-12-11 Mass grows the switch's payout dais, not its ring, so the Switch card's
+            // ball no longer shrinks inside a growing mouth (canon finding:scarab-swapped). It stays at its rest size.
+            if (element == Element.Space) PushSeedScale();
         }
 
         /// <summary>The Nucleus Seeding card's ball grows with Space - the size the seeder mints at
@@ -180,14 +176,6 @@ namespace CosmicShore.UI
         {
             if (!view || _status == null) return;
             view.SetSeedScale(ScarabBallForge.SizeScaleFor(_status));
-        }
-
-        /// <summary>The Switch card's ball shrinks as Mass grows the ring (switchScale, read live at the
-        /// level change - the same value the executor sizes the ring with).</summary>
-        void PushSwitchScale()
-        {
-            if (!view || !placeSwitch || _status == null) return;
-            view.SetSwitchScale(placeSwitch.SwitchScale.EvaluateLive(_status));
         }
 
         /// <summary>The Throttle card follows continuous state (trigger depth, speed, the Snap Dash cooldown), so it is

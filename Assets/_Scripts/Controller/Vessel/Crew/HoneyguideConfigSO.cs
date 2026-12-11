@@ -5,6 +5,7 @@ using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
 using FMODUnity;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace CosmicShore.Gameplay
 {
@@ -494,10 +495,12 @@ namespace CosmicShore.Gameplay
         [Header("The Mass hive (lab round 8: Mass is a passive; fly to the hive to open hive mode)")]
         [Tooltip("Mass plants a hive to fly to.")]
         [SerializeField] bool massHive = true;
-        [Tooltip("lab massHiveSeconds: a hive is planted this often (s) at Mass level 0...")]
+        [Tooltip("lab massHiveSeconds: a hive is planted this often (s) at Time level 0...")]
         [SerializeField, Min(5f)] float massHiveSeconds = 45f;
-        [Tooltip("...and each Mass level shortens it this much (fraction a level, the timer runs 1 + this x level times as fast).")]
-        [SerializeField, Min(0f)] float massHiveLevelGain = 0.1f;
+        [Tooltip("...and each TIME level shortens it this much (fraction a level, the timer runs 1 + this x level times as " +
+                 "fast). Moved from Mass to Time 2026-12-11 (canon finding:tempo-leaks: sooner is Time's verb), number unchanged.")]
+        [FormerlySerializedAs("massHiveLevelGain")]
+        [SerializeField, Min(0f)] float hiveTimeLevelGain = 0.1f;
         [Tooltip("lab: a hive is planted at least this far from the hull (u), inside the cell.")]
         [SerializeField, Min(0f)] float hiveMinDistance = 150f;
         [Tooltip("lab hiveReach: pass within this of the hive to open hive mode (u).")]
@@ -509,6 +512,10 @@ namespace CosmicShore.Gameplay
         [SerializeField] ElementalFloat flitStrikeScale = ElementalFloat.Multiplier(1f, 2f, Element.Charge, 0.5f);
         [Tooltip("MASS: the hive's size (vessel contract: Mass = size). Multiplies hiveReach: x1 at Mass 0 to x2 at Mass 10.")]
         [SerializeField] ElementalFloat hiveReachScale = ElementalFloat.Multiplier(1f, 2f, Element.Mass, 0.5f);
+        [Tooltip("MASS: the comb's substance (Mass = more and bigger matter; canon finding:tempo-leaks, 2026-12-11). Multiplies " +
+                 "the size of every prism the hive lays in the world and hiveCellSpacing with it, so the comb keeps its shape: " +
+                 "x1 at Mass 0 to x1.5 at Mass 10. Read when the comb is laid.")]
+        [SerializeField] ElementalFloat combSizeScale = ElementalFloat.Multiplier(1f, 1.5f, Element.Mass, 0.5f);
         [Tooltip("SPACE: Peck's burst (vessel contract: Space = how much opposing prism volume RT reaches). Multiplies peckBurst: " +
                  "x1 at Space 0 to x2 at Space 10 (3 -> 6 shots).")]
         [SerializeField] ElementalFloat peckBurstScale = ElementalFloat.Multiplier(1f, 2f, Element.Space, 0.5f);
@@ -781,11 +788,12 @@ namespace CosmicShore.Gameplay
         public int PreviewRingSegments => previewRingSegments;
         public bool MassHive => massHive;
         public float MassHiveSeconds => massHiveSeconds;
-        public float MassHiveLevelGain => massHiveLevelGain;
+        public float HiveTimeLevelGain => hiveTimeLevelGain;
         public float HiveMinDistance => hiveMinDistance;
         public float HiveReach => hiveReach;
         public ElementalFloat FlitStrikeScale => flitStrikeScale;
         public ElementalFloat HiveReachScale => hiveReachScale;
+        public ElementalFloat CombSizeScale => combSizeScale;
         public ElementalFloat PeckBurstScale => peckBurstScale;
         public ElementalFloat SlipSpeedScale => slipSpeedScale;
         public float SlipstreamExitScale => slipstreamExitScale;
@@ -796,6 +804,8 @@ namespace CosmicShore.Gameplay
         public float FlitStrikeRadiusFor(IVesselStatus status) => flitStrikeRadius * Live(flitStrikeScale, status);
         /// <summary>The hive's reach for <paramref name="status"/> (hiveReach x Mass).</summary>
         public float HiveReachFor(IVesselStatus status) => hiveReach * Live(hiveReachScale, status);
+        /// <summary>The comb's size multiplier for <paramref name="status"/> (prism size and cell spacing x Mass).</summary>
+        public float CombSizeFor(IVesselStatus status) => Live(combSizeScale, status);
         /// <summary>Shots in one Peck for <paramref name="status"/> (peckBurst x Space, at least one).</summary>
         public int PeckBurstFor(IVesselStatus status) => Mathf.Max(1, Mathf.RoundToInt(peckBurst * Live(peckBurstScale, status)));
         /// <summary>The Slip's top speed for <paramref name="status"/> (zipSpeed x Time).</summary>

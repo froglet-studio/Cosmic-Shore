@@ -20,6 +20,29 @@ KIND_COLORS = {"design": "#a259ff", "figjam": "#ffc700", "page": "#9aa7b8", "eve
 EVENT_LABEL = {"comment": "Comment", "version": "Version", "email": "Notification", "notion": "Linked from Notion"}
 
 
+PLURAL = {"comment": "comments", "version": "versions", "email": "notifications", "notion": "Notion links"}
+
+
+def _month_name(m: str, evs: list) -> str:
+    """'July 2025: 20 comments, 11 versions' - what a month held, not '2025-07 (31)'."""
+    try:
+        head = _dt.date.fromisoformat(m + "-01").strftime("%B %Y")
+    except ValueError:
+        head = m
+    n = collections.Counter(e["kind"] for e in evs)
+    parts = [f"{c} {PLURAL.get(k, k) if c > 1 else EVENT_LABEL.get(k, k).lower()}" for k, c in n.most_common(2)]
+    return f"{head}: {', '.join(parts)}"
+
+
+def _month_about(evs: list) -> str:
+    who = collections.Counter(e.get("who") for e in evs if e.get("who") and e.get("who") != "others")
+    head = "One dated event" if len(evs) == 1 else f"{len(evs)} dated events"
+    if not who:
+        return head + "."
+    names = [w for w, _ in who.most_common(3)]
+    return f"{head}, {'by' if len(evs) == 1 or len(who) == 1 else 'mostly by'} {' and '.join(names) if len(names) < 3 else ', '.join(names[:2]) + ' and ' + names[2]}."
+
+
 def _date(t: str):
     try:
         return _dt.date.fromisoformat((t or "")[:10])
@@ -105,7 +128,8 @@ def build(ctx):
                 months[e["t"][:7]].append(e)
             for m in sorted(months, reverse=True):
                 mid = f"{hid}/{m}"
-                v.add(mid, "month", f"{m} ({len(months[m])})", hid, t=[f"{m}-01", f"{m}-28"])
+                v.add(mid, "month", _month_name(m, months[m]), hid, t=[f"{m}-01", f"{m}-28"],
+                      d=_month_about(months[m]))
                 v.rel(mid, "when", f"month:{m}", reverse=False)
                 for i, e in enumerate(months[m]):
                     label = EVENT_LABEL.get(e["kind"], e["kind"])
