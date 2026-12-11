@@ -232,6 +232,7 @@ aside .kind{font-size:12px;color:var(--soft);display:flex;gap:6px;flex-wrap:wrap
 aside h1{font:24px/1.15 Aldrich,sans-serif;margin:6px 0 8px;text-wrap:balance;overflow-wrap:anywhere}
 aside h2{font-size:13px;color:var(--soft);font-weight:600;margin:16px 0 6px}
 aside p{margin:0 0 8px}
+.rnrow{display:flex;align-items:center;gap:6px;min-width:0}.rnrow .chip{flex:0 1 auto;max-width:64%;margin-bottom:3px}.rnrow .muted{flex:1 1 0;min-width:0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;background:var(--surf);cursor:pointer;margin:0 4px 4px 0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip:hover{border-color:var(--sel)}
 .chip.st{cursor:default}
@@ -500,7 +501,7 @@ function personFamily(id) {
   const i = CORE_PEOPLE.indexOf(id); if (i >= 0) return (PC[id] = FAMS[i]);
   let h = 0; for (const c of id || '') h = (h * 31 + c.charCodeAt(0)) >>> 0; return (PC[id] = FAMS[4 + h % 5]);
 }
-function relLabel(vid, name) { const V = A.views[vid]; return (V && V.man && V.man.rels && V.man.rels[name]) || ({code: 'Code', task: 'Builds', prs: 'Pull requests building it', checkedBy: 'Suites that test its code', checks: 'Checks these PRs', loops: 'Loops', docs: 'Docs', about: 'About', owner: 'Owner', owns: 'Owns', by: 'By', did: 'Did', in: 'In', holds: 'Holds', uses: 'Uses', usedBy: 'Used by', feeds: 'Feeds', fedBy: 'Fed by', measures: 'Measured by', measuredBy: 'Measures', decides: 'Decides', decidedBy: 'Decided by', risks: 'Risks', riskTo: 'Risk to', same: 'Same as', games: 'Games', vessels: 'Vessels', tests: 'Tests', testedBy: 'Tested by', sparkedFrom: 'Sparked from', sparked: 'Ideas sparked here', branches: 'Branches', branchOf: 'Branch of', questions: 'Open questions', questionOf: 'About', home: 'Home', homeOf: 'Home of', governs: 'Governs', governedBy: 'Canon', abstracts: 'Abstracts', abstractedBy: 'Abstracted into', cites: 'Sources', citedBy: 'Cited by', breaks: 'Departs from', brokenBy: 'Departures found', near: 'Closest across sources', worksOn: 'About', work: 'Tasks'}[name] || name); }
+function relLabel(vid, name) { const V = A.views[vid]; return (V && V.man && V.man.rels && V.man.rels[name]) || ({code: 'Code', task: 'Builds', prs: 'Pull requests building it', checkedBy: 'Suites that test its code', checks: 'Checks these PRs', loops: 'Loops', docs: 'Docs', about: 'About', owner: 'Owner', owns: 'Owns', by: 'By', did: 'Did', in: 'In', holds: 'Holds', uses: 'Uses', usedBy: 'Used by', feeds: 'Feeds', fedBy: 'Fed by', measures: 'Measured by', measuredBy: 'Measures', decides: 'Decides', decidedBy: 'Decided by', risks: 'Risks', riskTo: 'Risk to', same: 'Same as', games: 'Games', vessels: 'Vessels', tests: 'Tests', testedBy: 'Tested by', sparkedFrom: 'Sparked from', sparked: 'Ideas sparked here', branches: 'Branches', branchOf: 'Branch of', questions: 'Open questions', questionOf: 'About', home: 'Home', homeOf: 'Home of', governs: 'Governs', governedBy: 'Canon', abstracts: 'Abstracts', abstractedBy: 'Abstracted into', cites: 'Sources', citedBy: 'Cited by', breaks: 'Departs from', brokenBy: 'Departures found', near: 'Closest across sources', worksOn: 'About', work: 'Tasks', read: 'Read about it', shapes: 'This doc shapes', builtGames: 'Games worked on', builtVessels: 'Vessels and abilities worked on', builtOther: 'Also worked on', builtBy: 'Who worked on it'}[name] || name); }
 
 // ------------------------------------------------------------------------------------------------ lenses
 const S = {view: null, lens: '', layer: 'all', sizeBy: false, sel: null, anchor: null, ax: 0, ay: 0, ar: 100, W: 0, H: 0, dpr: 1, anim: null, drawn: []};
@@ -2386,6 +2387,22 @@ function chipFor(id, vidHint, label) {
   const col = r ? kindColor(hv, r.k) : CSS.off;
   return `<button class="chip" data-go="${esc(id)}" data-v="${esc(hv || '')}" title="${esc(id)}"><i class="dot" style="background:${col}"></i>${esc(name)}</button>`;
 }
+// a relation item with its reason (`rn`, VIEWS.md 3): Read about it, This doc shapes, what a person built
+function relWhy(note, r) {
+  if (!note) return '';
+  const [c, term, n] = note.split(':'); const t = term || (r && r.n) || 'it';
+  return ({l: 'linked by hand', t: `names ${t} in its title`, h: `names ${t} in a heading`, c: `governs ${t} code`,
+    m: `mentions ${t} ${n || ''}×`}[c] || note);
+}
+function docLabel(id) {  // a doc section reads "Doc title › Section"
+  if (!/^s:/.test(id)) return null; const hv = homeOf(id, 'docs'); const r = hv ? rec(hv, id) : null; if (!r) return null;
+  let up = r.p, guard = 0; while (up && guard++ < 8) { const u = rec(hv, up); if (!u) break; if (/^f:/.test(up)) return `${u.n} › ${r.n}`; up = u.p; }
+  return null;
+}
+function relNoteRow(id, p, r, note) {
+  const why = /^[ltchm](:|$)/.test(note || '') ? relWhy(note, /^s:|^f:/.test(id) ? r : (rec(homeOf(id, p.vid), id) || r)) : note;
+  return `<div class="rnrow">${chipFor(id, p.vid, docLabel(id) || undefined)}<span class="muted">${esc(why || '')}</span></div>`;
+}
 function renderPanel() {
   const p = S.sel, el = $('#panel'); sharePresence();
   if (!p) { el.innerHTML = aboutHTML(); return; }
@@ -2447,7 +2464,8 @@ function renderPanel() {
   if (also.length) h += `<h2>Also in</h2><div>${also.map(([vid, id]) => `<button class="chip go" data-view="${esc(vid)}" data-id="${esc(id)}">${esc(viewName(vid))} ↗</button>`).join('')}</div>`;
   const rel = r.r || {};
   for (const name of Object.keys(rel)) { const items = rel[name]; if (!items.length) continue;
-    h += `<h2>${esc(relLabel(p.vid, name))} · ${items.length}</h2><div>${items.slice(0, 40).map(id => chipFor(id, p.vid)).join('')}${items.length > 40 ? `<span class="muted">+${items.length - 40} more (zoom into the box)</span>` : ''}</div>`; }
+    const notes = (r.rn || {})[name];
+    h += `<h2>${esc(relLabel(p.vid, name))} · ${items.length}</h2><div${notes ? ' class="rnlist"' : ''}>${items.slice(0, 40).map((id, i) => notes ? relNoteRow(id, p, r, notes[i]) : chipFor(id, p.vid)).join('')}${items.length > 40 ? `<span class="muted">+${items.length - 40} more (zoom into the box)</span>` : ''}</div>`; }
   if (r.body) h += `<details ${r.body.length < 600 ? 'open' : ''}><summary>Read</summary><div class="body">${esc(r.body)}</div></details>`;
   if (r.src) h += `<p class="muted">Source: ${esc(r.src)}</p>`;
   h += `<p class="muted" style="margin-top:14px"><code>${esc(p.id)}</code></p>`;
