@@ -95,6 +95,10 @@ namespace CosmicShore.Gameplay
                 Mint(prefab, set, origin + direction * (radius * HullSurfaceFraction),
                      direction * speed);
             }
+
+            // The first time this machine's pilot watches their own petal leave as a crystal, the
+            // Mentor says it is theirs to take back (once per account; MentorPetalTip).
+            MentorPetalTip.NotifyEjected(victim, petals);
         }
 
         /// <summary>
