@@ -31063,3 +31063,15 @@ EditMode tests, any render, the profiler.
 - [ ] `foldDrops` off on `QuasicrystalStarShieldConfig`: drops shed one debris piece again.
 - [ ] Browser Toybox or any build without Entities Graphics: star-shield drops shed debris (the fold is entity-path only) and nothing is drawn wrong.
 - [ ] Profiler, Quasicrystal Lab with the field on: compare a frame that drops shields with `foldDrops` on and off (frame time, GC Alloc, entity count). Expected: no debris entity on a fold, and no closure allocated by a colour transition that has no callback; note what a drop and an engage still allocate. If the cost allows, raise `maxChangesPerSecond` above 12 and note the value that holds frame time.
+
+## Shrike: the Void Lance under Charge, the Targeting Array under Space (finding:shrike-crossed, 2026-12-11)
+
+Branch `claude/canon-shrike-marks`. The map's Element for the two abilities swapped (each kept its button, label and
+L5 upgrade), the HUD's lance parts moved into the Charge slot and the array's parts (and missile count) into the Space
+slot, Salvo now gates on Space and Void Pierce on Charge, the executor's modes are named Lance / Paint / Sling. Not run
+in Unity: refcompile, `author_shrike_assets.py --check` and the icon kit's drift check only.
+- [ ] Freestyle, Shrike: the lower-right row reads, left to right, the Void Lance (beam card) · Nest · the Targeting Array (reticle card, with the missile count under it) · Void Sling; the chip on the first card is X and on the third Y. No `ValidateAbilityIconRow` warning in the console.
+- [ ] Press X: the FIRST (Charge) card turns the domain colour and its gauge is the lance cooldown; hold RT, the beam parts light. Press Y: the THIRD (Space) card turns the domain colour; collect a crystal, its count rises and its gauge fills.
+- [ ] Zoom (LT) in each mode: lance mode shows the Charge gem window, paint mode the Space kite with the lock-cone ring, sling mode the Time diamond.
+- [ ] Charge to level 10 (Fleet Codex/dev cheats): the beam is visibly wider; Charge 5 unlocks Void Pierce (the lance breaks super-shielded mass; the card's pierce part shows). Space to level 10: the lock-cone ring is wider; Space 5 unlocks Salvo (missiles twice as often; the second volley part shows while painting).
+- [ ] Tap the first and third cards on a phone: they select the lance and paint modes.
