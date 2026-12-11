@@ -287,7 +287,10 @@ adding an entry.
 person, insight, task, law, anything else). The viewer's own Claude (the page's `sample` capability, declared when the
 map is published; one request per press) answers in at most about 120 words from the card alone: its facts, its
 relations by name and kind (about 70 at most), the excerpts of its first six Read about it docs (the Docs view's section
-text, near 400 characters each) and its first five Insights, with nothing else fetched. Claude cites `[[id]]`; the page
+text, near 400 characters each) and its first five Insights, with nothing else fetched. One hop: when the question names a
+node the card relates to (a relation, a node it holds or the one holding it; matched on names, near spellings count),
+that node's description, facts, first relations and first Read about it excerpt follow the card, and the answer says
+"Also read" with its chip. The prompt stays under about 8 KB (fewer relations first). Claude cites `[[id]]`; the page
 shows each as a chip and drops an id the card did not hold. **Turn into idea** opens Spark filled with the question
 and answer (a `requests` row only). Where sampling does not exist (the froglet.games port, a runtime without it) the
 box still shows the questions and **Copy as prompt**.

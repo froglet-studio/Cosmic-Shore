@@ -3669,7 +3669,7 @@ function askPrep(p, r) {
 }
 const clip = (t, n) => { t = String(t == null ? '' : t).replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
 // the card as compact text, and the ids Claude may cite
-function askContext(p, r) {
+function askContext(p, r, relBudget = 70) {
   const ids = new Set([p.id]), lines = [];
   const nameOf = id => { const hv = homeOf(id, p.vid); const x = hv ? rec(hv, id) : null; return {x, hv, n: x ? x.n : id.replace(/^[a-z]+:/i, '').split(/[/#|]/).pop()}; };
   lines.push(`CARD [[${p.id}]] ${clip(r.n, 120)} (a ${r.k || 'thing'} in the ${viewName(p.vid)} view${r.path ? ', file ' + r.path : ''})`);
@@ -3678,7 +3678,7 @@ function askContext(p, r) {
   if (facts.length) lines.push('Facts: ' + facts.map(f => `${f[0]}: ${clip(f[1], 140)}`).join('; '));
   if (r.p && r.p !== p.vid) { ids.add(r.p); lines.push(`Inside: [[${r.p}]] ${clip(nameOf(r.p).n, 80)}`); }
   const rel = r.r || {}, skip = new Set(['read', 'insights']);
-  let budget = 70;
+  let budget = relBudget;
   for (const [k, list] of Object.entries(rel)) {
     if (skip.has(k) || !Array.isArray(list) || !list.length || budget <= 0) continue;
     const take = list.slice(0, Math.min(8, budget)); budget -= take.length;
@@ -3699,8 +3699,66 @@ function askContext(p, r) {
   }
   return {text: lines.join('\n'), ids};
 }
+// One hop: when the question names a node the card relates to (its relations, what it holds, what holds it), that node's
+// facts and its first Read about it excerpt join the prompt, so "how does it play in Brood Rush?" asked on a vessel
+// reads the Brood Rush card too. Names come from the node's own record or Find's index; a near spelling counts.
+function askNames() {
+  if (ASK.names || !FX.rows) return ASK.names || new Map();
+  const m = new Map(); for (const r of FX.rows) { m.set(r.id, r.n); for (const t of r.tw) if (!m.has(t[0])) m.set(t[0], r.n); }
+  return (ASK.names = m);
+}
+function askHopPick(q, p, r) {
+  const rel = r.r || {}, cands = new Set();
+  for (const [k, list] of Object.entries(rel)) if (k !== 'insights' && Array.isArray(list)) list.slice(0, 300).forEach(id => cands.add(id));
+  (r.c || []).slice(0, 300).forEach(id => cands.add(id)); if (r.p) cands.add(r.p); cands.delete(p.id);
+  const qn = fnorm(q), qw = q.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 4), names = askNames(), own = fnorm(r.n);
+  let best = null;
+  for (const id of cands) {
+    const hv = homeOf(id, p.vid), x = hv ? rec(hv, id) : null;
+    const n = (x && x.k !== 'missing' && x.n) || names.get(id) || id.replace(/^[a-z]+:/i, '').split(/[/#|]/).pop();
+    const nn = fnorm(n); if (nn.length < 3 || nn === own) continue;
+    let score = 0;
+    if (qn.includes(nn)) score = 100 + nn.length;
+    else {
+      const nw = n.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 4);
+      const hit = nw.filter(w => qw.some(t => t === w || (w.length >= 5 && editWithin(t, w, 1)))).length;
+      if (nw.length && hit === nw.length) score = 50 + hit * 5; else if (nw.length > 1 && hit / nw.length >= 0.5) score = 20 + hit;
+    }
+    if (score > (best ? best.score : 0)) best = {id, hv, n, score};
+  }
+  return best;
+}
+async function askHopLoad(h) {  // the hop node's view and the Docs text, a few seconds at most
+  const need = [h.hv, 'docs'].filter(v => v && A.views[v] && !A.views[v].code && !A.views[v].recs).map(v => loadView(v).catch(() => null));
+  if (need.length) await Promise.race([Promise.all(need), new Promise(res => setTimeout(res, 6000))]);
+}
+function askHopText(h, ids) {
+  const x = rec(h.hv, h.id), lines = [`RELATED NODE the question names: [[${h.id}]] ${clip(h.n, 100)} (${x && x.k ? 'a ' + x.k + ' ' : ''}in the ${viewName(h.hv)} view)`];
+  ids.add(h.id);
+  if (!x) return lines.join('\n');
+  if (x.d || x.sum) lines.push('About: ' + clip(x.d || x.sum, 400));
+  const facts = (x.f || []).filter(f => f[1] != null && f[1] !== '' && f[1] !== '—').slice(0, 12);
+  if (facts.length) lines.push('Facts: ' + facts.map(f => `${f[0]}: ${clip(f[1], 120)}`).join('; '));
+  const rel = x.r || {}; let n = 0;
+  for (const [k, list] of Object.entries(rel)) {
+    if (k === 'read' || k === 'insights' || !Array.isArray(list) || !list.length || n++ >= 4) continue;
+    lines.push(`${relLabel(h.hv, k)}: ` + list.slice(0, 5).map(id => { ids.add(id); const hv = homeOf(id, h.hv), y = hv ? rec(hv, id) : null; return `[[${id}]] ${clip((y && y.n) || id, 50)}`; }).join(', ') + (list.length > 5 ? ` (+${list.length - 5} more)` : ''));
+  }
+  const D = A.views.docs && A.views.docs.recs, doc = (rel.read || [])[0], dx = doc && D && D[doc];
+  if (doc) { ids.add(doc); lines.push(`Its first doc: [[${doc}]] ${clip(dx ? dx.n : doc, 80)}${dx && dx.d ? ': ' + clip(dx.d, 420) : ''}`); }
+  return lines.join('\n');
+}
+const ASK_MAX = 7300;  // characters of card text in one prompt (under 8 KB with the instructions)
+function askBuild(p, r, q) {  // the card's context and, when the question names a related node, that node: under ASK_MAX
+  const hop = ASK.hop && ASK.hop.p === p && ASK.hop.q === q ? ASK.hop.h : null;
+  let ctx;
+  for (const b of [70, 30, 12]) { ctx = askContext(p, r, b); if (ctx.text.length + (hop ? 1500 : 0) <= ASK_MAX) break; }
+  if (hop) { const ht = askHopText(hop, ctx.ids), room = Math.max(800, ASK_MAX - ctx.text.length - 2); ctx.text += '\n\n' + (ht.length > room ? ht.slice(0, room - 1) + '…' : ht); }
+  if (ctx.text.length > ASK_MAX) ctx.text = ctx.text.slice(0, ASK_MAX - 1) + '…';
+  return ctx;
+}
 function askPrompt(q, ctx) {
-  return `You answer questions about one card of the Froglet Atlas, the map of the game studio Froglet's game Cosmic Shore (vessels, games, loops, docs, people, insights). Use ONLY the card below; do not invent facts. Answer in plain words, at most 120 words, in short sentences or a few bullet lines starting with "- ". After each claim put the id it came from in double brackets, exactly as given, like [[V:Angler]]. Cite only ids that appear in the card. If the card does not hold the answer, say so in one line and name the doc or relation (by id) most likely to have it.\n\n${ctx.text}\n\nQUESTION: ${clip(q, 400)}`;
+  return `You answer questions about one card of the Froglet Atlas, the map of the game studio Froglet's game Cosmic Shore (vessels, games, loops, docs, people, insights). Use ONLY the card below (and the related node after it, when one is given); do not invent facts. Answer in plain words, at most 120 words, in short sentences or a few bullet lines starting with "- ". After each claim put the id it came from in double brackets, exactly as given, like [[V:Angler]]. Cite only ids that appear in the text below. If the card does not hold the answer, say so in one line and name the doc or relation (by id) most likely to have it.\n\n${ctx.text}\n\nQUESTION: ${clip(q, 400)}`;
 }
 // the answer as HTML: escaped text, **bold**, bullet lines, and [[id]] as chips (unknown ids dropped)
 function askAnswerHTML(text, ids, vid) {
@@ -3724,13 +3782,13 @@ function askCopyText(p, r, q) {
 function askHTML(p, r) {
   const st = ASK.by[p.id] || (ASK.by[p.id] = {q: '', a: '', busy: false, err: ''});
   const s = askSampler(), live = s && s !== 'waiting';
-  const note = s === 'waiting' ? 'Checking whether Claude can answer here…' : live ? 'Your own Claude answers from this card only: its facts, relations, Read about it docs and Insights. Each claim links to the node it came from.' : 'Asking Claude is not available on this page here (it works on the atlas on claude.ai). Copy as prompt hands the question to a Claude session.';
+  const note = s === 'waiting' ? 'Checking whether Claude can answer here…' : live ? 'Your own Claude answers from this card only: its facts, relations, Read about it docs and Insights, and a related node your question names. Each claim links to the node it came from.' : 'Asking Claude is not available on this page here (it works on the atlas on claude.ai). Copy as prompt hands the question to a Claude session.';
   return `<div class="wbform askform"><b>Ask about ${esc(r.n)}</b>
     <div class="sugg">${askSuggest(p, r).map((q, i) => `<button class="chip go" data-askq="${i}">${esc(q)}</button>`).join('')}</div>
     <input data-askin placeholder="Ask a question about this card" value="${esc(st.q)}" maxlength="400">
     <div class="row"><button class="act" data-askgo${live && !st.busy ? '' : ' disabled'}>${st.busy ? 'Claude is reading the card…' : 'Ask'}</button><button class="act" data-askcopy>Copy as prompt</button><button class="act" data-askclose>Close</button></div>
     ${st.err ? `<p class="note warn" style="font-size:12px">${esc(st.err)}</p>` : ''}
-    ${st.a ? `<div class="ans">${askAnswerHTML(st.a, st.ids || new Set(), p.vid)}</div><div class="row"><button class="act" data-askidea${wbFor(p, r).find(x => x.action === 'spark') ? '' : ' disabled'} title="Open Spark with this question and answer filled in: it proposes an idea grown from this card">Turn into idea</button></div>` : ''}
+    ${st.a ? `<div class="ans">${askAnswerHTML(st.a, st.ids || new Set(), p.vid)}</div>${st.hop ? `<p class="muted" style="font-size:11px">Also read, as your question names it: ${chipFor(st.hop.id, p.vid)}</p>` : ''}<div class="row"><button class="act" data-askidea${wbFor(p, r).find(x => x.action === 'spark') ? '' : ' disabled'} title="Open Spark with this question and answer filled in: it proposes an idea grown from this card">Turn into idea</button></div>` : ''}
     <p class="muted" style="font-size:11px">${esc(note)}</p></div>`;
 }
 function wireAsk(el, p, r) {
@@ -3739,11 +3797,14 @@ function wireAsk(el, p, r) {
   inp.oninput = () => { st.q = inp.value; };
   const go = async () => {
     const s = ASK.sample; st.q = inp.value.trim(); if (!st.q || !s || s === 'waiting' || st.busy) return;
-    st.busy = true; st.err = ''; st.a = ''; renderPanel();
+    st.busy = true; st.err = ''; st.a = ''; st.hop = null; renderPanel();
     // the Docs and Insights text, if it is still loading (a few seconds at most; names alone otherwise)
     const wait = ['docs', 'insights'].filter(v => A.views[v] && !A.views[v].recs && A.views[v].loading).map(v => A.views[v].loading.catch(() => null));
     if (wait.length) await Promise.race([Promise.all(wait), new Promise(res => setTimeout(res, 6000))]);
-    const ctx = askContext(p, r); st.ids = ctx.ids;
+    if (!FX.rows) await Promise.race([loadFind(), new Promise(res => setTimeout(res, 3000))]).catch(() => null);
+    const h = askHopPick(st.q, p, r); ASK.hop = h ? {p, q: st.q, h} : null; st.hop = h;
+    if (h) await askHopLoad(h);
+    const ctx = askBuild(p, r, st.q); st.ids = ctx.ids;
     try {
       const out = await s(askPrompt(st.q, ctx), {modelTier: 'default', onText: o => { st.a = o.text; const box = document.querySelector('.askform .ans'); if (box && S.sel === p) box.innerHTML = askAnswerHTML(st.a, st.ids, p.vid); else if (S.sel === p) renderPanel(); }});
       st.a = (out && out.text) || st.a || '';
