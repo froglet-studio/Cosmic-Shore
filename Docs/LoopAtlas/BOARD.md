@@ -138,6 +138,12 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 
 | Date | Step | Loop or item | By | What |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 | done | era.meta | Garrett | Since 2026-12-11 (PR 2847): WhatsNew.asset's newest entry 'Update 0.4 - Vessels retuned' names the eleven vessels whose elements were re-gridded that night and opens once by itself after the update (WhatsNewRules.ShouldOpenByItself). The turn's schedule (one per Tide) is not set, and no arena environment was new. Not opened in Unity. |
+| 2026-12-11 | done | round.party | Garrett | Maelstrom is always unlocked and runs as a shuffle: placement points across games, first to the target. Since 2026-11-26 the tournament seats the lobby the host built (humans plus placed AI, fixed for the whole tournament), not always four (390cee00c). Since 2026-11-28 the host picks the game set it deals: All, Time, Mass-Space, Charge or a curated squad; intensity 1-3 deal 6, 8 or 9 of it and intensity 4 all of it, synced to every guest (#2431, #2435, Docs/MaelstromSystem/ARCHITECTURE.md 1.0). Since 2026-12-11 (PR 2808): the hub names the pilots not yet ready ('Waiting on: ...') once anyone has readied. Since 2026-12-11 (PR 2846): after 60 s (MaelstromDataSO StartWithoutThemSeconds, 0 = off) only the host sees 'Start without them'; it starts the game and an AI flies each unready pilot's ship on their own machine for that one game; they stay in the party. Not flown. |
+| 2026-12-11 | start | era.meta | Claude |  |
+| 2026-12-11 | develop | era.meta | Garrett | Announce the turn in the What's new window: its entry names which vessels changed and opens once by itself. |
+| 2026-12-11 | start | round.party | Claude |  |
+| 2026-12-11 | develop | round.party | Garrett | After a long wait the host can start without pilots who never ready, an AI flying their seat for that game. |
 | 2026-12-11 | done | sys.petals | Garrett | Since 2026-12-11 (PR 2811): the first time a hit knocks one of your own petals loose as a crystal, a one-time message says it is your petal and you can take it back, even silenced (MentorPetalTip, once per account). Not flown. Since 2026-12-11 (PR 2831): author_charge_wildlife.py --check fails a petal-taking Charge card with no petal source at I1; Dustup (its bank) is the only such card, since every other Charge hit scores whether or not the victim holds petals. |
 | 2026-12-11 | start | sys.petals | Claude |  |
 | 2026-12-11 | develop | sys.petals | Garrett | Make a petal source part of every Charge card: the card lays elemental crystals that grow back, like Dustup's petal bank (18 / 12 / 8 / 6 by rung, back 10 s after taken, DustupController.Bank.cs), and its generator checks that one is there. Source: commit 9c76d7744, Assets/_Scripts/Controller/Arcade/DUSTUP.md. |
@@ -157,9 +163,3 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 | 2026-12-11 | done | P8 | Garrett | Built 2026-12-11 (PR 2837): a win at I3+ in a hull's Time, Charge or Mass-Space game lights that petal (HANGAR_DATA Petals), the scoreboard says so once, and the Hangar tile draws the three petals. No per-card 'lights the X petal' tag or play-next order yet. Not flown. |
 | 2026-12-11 | start | P8 | Claude | The vessel's flower |
 | 2026-12-11 | develop | P8 | Garrett | The vessel's flower |
-| 2026-12-11 | plan | P8 | Garrett | The vessel's flower |
-| 2026-12-11 | done | toy.changers | Garrett | Every new vessel is done when it can be flown from the Vessel Changer. Since 2026-12-11 (PR 2821): after 120 s in a hull picked in the Vessel Changer, leaving flight offers that hull's Time game at I1, once per hull per run; the not-owned condition is not built. Not flown. |
-| 2026-12-11 | start | toy.changers | Claude |  |
-| 2026-12-11 | develop | toy.changers | Garrett | After a few minutes in a hull you do not own, offer its Time game at I1. |
-| 2026-12-11 | done | arc.social | Garrett | A party match pays every member by the party's best placing. Losing still pays nothing in solo play, as decided. Since 2026-12-11 (PR 2814): the Orca, Wrasse, Goby and Honeyguide list their seats (Grouper+Wrasse, Goby+Pistol, Honeyguide+Ratel) and their rider seats are networked (Docs/CREW_STATIONS.md); every empty seat a friend could take shows Invite, which opens the party panel's friends list. Counting a friend's seat pick as party-up is not built. Not flown. |
-| 2026-12-11 | start | arc.social | Claude |  |

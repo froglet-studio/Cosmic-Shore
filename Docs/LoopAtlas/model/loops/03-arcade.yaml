@@ -313,7 +313,9 @@
       not always four (390cee00c). Since 2026-11-28 the host picks the game set it deals: All, Time, Mass-Space, Charge
       or a curated squad; intensity 1-3 deal 6, 8 or 9 of it and intensity 4 all of it, synced to every guest (#2431, #2435,
       Docs/MaelstromSystem/ARCHITECTURE.md 1.0). Since 2026-12-11 (PR 2808): the hub names the pilots not yet ready (''Waiting
-      on: ...'') once anyone has readied; letting the host start without them is not built. Not flown.'
+      on: ...'') once anyone has readied. Since 2026-12-11 (PR 2846): after 60 s (MaelstromDataSO StartWithoutThemSeconds,
+      0 = off) only the host sees ''Start without them''; it starts the game and an AI flies each unready pilot''s ship
+      on their own machine for that one game; they stay in the party. Not flown.'
   holes:
   - 'on': npx
     q: A Maelstrom dealt from the Time, Charge or Mass-Space set is a run of one element's games across several hulls, so
