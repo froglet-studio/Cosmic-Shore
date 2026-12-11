@@ -214,7 +214,12 @@ without a line in its generator:
   node with a `path` or a `code` relation, so an effort lens made from git reaches loops, vessels and docs.
 - **Layers**: Current / Planned / Proposed filters dim records whose `ly` is not on the chosen layer.
 - **Time**: the When slider fades every record whose `t` starts after the chosen day (§5.7).
-- **Find**: one box over every loaded view's names, tags and ids.
+- **Find**: one box over every view's names, tags and ids, from a small index the build writes (`views/find.json.txt`,
+  `froglet_atlas/findindex.py`: names, other names, ids, kind, home view, one picture; never bodies), fetched when the box
+  is first focused. One thing in many views (same id, an `x` twin of the same name, or a same-named vessel, game, person,
+  skill...) is one result that says "also in" its other views. Ranked exact name, then prefix, a word, other names, ids,
+  the one-line text of laws, terms and insights, then near spellings; the game's own things before passing mentions.
+  Results come grouped by view with counts ("All N in Docs" narrows to one view); arrows, Enter, Esc; `/` or Ctrl+K focuses it.
 
 ### 5.1 The visual key (shape, fill, halo, edges, form)
 

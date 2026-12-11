@@ -292,12 +292,26 @@ details summary{cursor:pointer;color:var(--soft);font-size:13px}
 .body{white-space:pre-wrap;font-size:13px;color:var(--ink);background:var(--surf);border-radius:8px;padding:8px 10px;max-height:340px;overflow:auto}
 code{font-size:12px;background:var(--surf2);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
 a{color:var(--sel)}
-#results{position:absolute;z-index:5;top:54px;right:12px;width:min(440px,94vw);max-height:60vh;overflow:auto;background:var(--deep);border:1px solid var(--line);border-radius:10px;display:none;box-shadow:0 12px 40px #0008}
+#results{position:absolute;z-index:5;top:54px;right:12px;width:min(480px,94vw);max-height:70vh;overflow:auto;background:var(--deep);border:1px solid var(--line);border-radius:10px;display:none;box-shadow:0 12px 40px #0008}
 #results button{display:flex;width:100%;text-align:left;gap:8px;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 10px;cursor:pointer;align-items:baseline}
 #results button:hover,#results button.on{background:var(--surf)}
 #results .v{font-size:11px;color:var(--soft);flex:none;width:76px}
 #results .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #results .id{font-size:11px;color:var(--off);flex:none;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#results [role=option]{display:flex;gap:9px;align-items:center;padding:6px 10px;cursor:pointer;border-bottom:1px solid var(--line)}
+#results [role=option].on,#results [role=option]:hover{background:var(--surf)}
+#results h4{margin:0;padding:7px 10px 3px;font-size:11px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0;background:var(--deep);z-index:1}
+#results .t{display:flex;flex-direction:column;min-width:0;white-space:normal}
+#results .fn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+#results .fm,#results .fa{font-size:11px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#results .fl{font-size:11px;color:var(--off);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#results .fa a{color:var(--cta);cursor:pointer;text-decoration:underline dotted}
+#results mark{background:none;color:var(--cta);font-weight:700}
+#results .fp,#results .fk{flex:none;width:28px;height:28px;border-radius:7px;object-fit:contain;background:var(--plate)}
+#results .fk{display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--soft);border:1px solid var(--line);background:none}
+#results .fx.more,#results .fx.back{font-size:12px;color:var(--cta);padding-left:47px}
+#results .fx.back{padding-left:10px}
+#results p.rest{margin:0;padding:8px 10px;font-size:12px;color:var(--soft)}#results p.rest a{color:var(--cta);cursor:pointer;display:inline;padding:0;border:0}
 ol.steps{margin:4px 0 10px;padding-left:22px}ol.steps li{margin:3px 0;padding:2px 4px;border-radius:6px}ol.steps li.on{background:var(--surf2)}ol.steps .chip{margin-top:3px}
 #loopbar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:10px;padding:6px 10px;background:color-mix(in srgb,var(--deep) 92%,transparent);border-top:1px solid var(--line);font:600 12px "Chakra Petch",sans-serif}
 #loopbar .seg{display:flex;gap:2px;flex:none}
@@ -3607,37 +3621,166 @@ function aboutHTML() {
 }
 
 // ------------------------------------------------------------------------------------------------ find
-let hits = [], hi = 0;
-async function ensureNames() {
-  if (A.names) return A.names; A.names = [];
-  for (const v of A.order) { const V = A.views[v.id]; if (V.code) continue; try { await loadView(v.id); } catch (e) { continue; }
-    for (const [id, r] of Object.entries(V.recs || {})) if (!id.startsWith('bucket:')) A.names.push([r.n.toLowerCase() + ' ' + ((r.tg || []).join(' ')).toLowerCase(), id, v.id, r.n]); }
-  if (A.code) try { const nm = await getJSON('code/names.json'); for (const [id, n] of nm) A.names.push([n.toLowerCase(), id, 'code', n]); } catch (e) {}
-  return A.names;
+// Find searches every view at once from a small index the build writes (views/find.json.txt, froglet_atlas/findindex.py):
+// names, other names, ids, kinds, a picture, the views a thing lives in. One thing in many views is one result that
+// says where else it lives. Ranked: the exact name, then names that start with it, then a word, then other names and
+// ids, then the one-line text of laws, terms and insights, then near spellings; the game's own things (vessels,
+// games, loops, people, skills) before passing mentions. Grouped by view with counts. / or Ctrl+K focuses it.
+const FX = {p: null, rows: null, q: '', only: null, items: [], hi: 0, pics: false};
+const KIND_WORD = {md: 'doc', sec: 'doc section', pr: 'pull request', wf: 'workflow', qa: 'QA test', jog: 'task', dec: 'decision', asm: 'assembly', sim: 'simulation', fy: 'for you'};
+const fnorm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+function findRow(n, id, k, t, v, tags, tw, pic, line) {
+  const ln = String(n).toLowerCase();
+  return {n: String(n), id, k, t, v, tags: tags || '', tw: tw || [], pic: pic || '', line: line || '', ln, hay: ln + ' | ' + String(tags || '').toLowerCase() + ' | ' + String(id).toLowerCase(), ll: String(line || '').toLowerCase(), tok: null};
 }
-async function find(q) {
-  const box = $('#results'); q = q.trim().toLowerCase();
-  if (q.length < 2) { box.style.display = 'none'; return; }
-  const names = await ensureNames(); const words = q.split(/\s+/);
+async function legacyRows() {  // an older build without the index: read every view (slow, but it still finds)
   const out = [];
-  for (const row of names) { if (words.every(w => row[0].includes(w))) { out.push(row); if (out.length > 400) break; } }
-  out.sort((a, b) => (a[3].toLowerCase().startsWith(q) ? 0 : 1) - (b[3].toLowerCase().startsWith(q) ? 0 : 1) || (a[2] === S.view ? 0 : 1) - (b[2] === S.view ? 0 : 1) || a[3].length - b[3].length);
-  // a view whose name matches comes first: Find also jumps between views
-  const vhits = A.order.filter(v => words.every(w => (v.name + ' ' + v.id).toLowerCase().includes(w))).map(v => [null, null, v.id, v.name, 'view']);
-  hits = vhits.concat(out).slice(0, 60); hi = 0;
-  box.innerHTML = hits.length ? hits.map((h, i) => h[4] === 'view'
-    ? `<button role="option" data-i="${i}" class="${i === 0 ? 'on' : ''}"><span class="v">View</span><span class="t"><b>${esc(h[3])}</b></span><span class="id">open the view</span></button>`
-    : `<button role="option" data-i="${i}" class="${i === 0 ? 'on' : ''}"><span class="v">${esc(viewName(h[2]))}</span><span class="t">${esc(h[3])}</span><span class="id">${esc(h[1])}</span></button>`).join('') : '<p class="muted" style="padding:10px">Nothing found.</p>';
-  box.style.display = 'block';
-  box.querySelectorAll('button').forEach(b => b.onclick = () => pick(+b.dataset.i));
+  for (const v of A.order) { const V = A.views[v.id]; if (V.code) continue; try { await loadView(v.id); } catch (e) { continue; }
+    for (const [id, r] of Object.entries(V.recs || {})) if (!id.startsWith('bucket:')) out.push(findRow(r.n, id, r.k, 1, v.id, (r.tg || []).join(' | '))); }
+  return out;
 }
-function pick(i) { const h = hits[i]; if (!h) return; $('#results').style.display = 'none'; $('#find').blur(); if (h[4] === 'view') switchView(h[2]); else openIn(h[2], h[1]); }
+function loadFind() {
+  if (FX.p) return FX.p;
+  const f = A.index && A.index.find;
+  FX.p = (async () => {
+    let rows;
+    try {
+      if (!f) throw new Error('no index');
+      const r = await fetch(f); if (!r.ok) throw new Error(f + ' ' + r.status);
+      const ix = JSON.parse(await inflateText(await r.arrayBuffer())); let prev = '';
+      rows = ix.rows.map(x => { prev = prev.slice(0, x[2]) + x[3]; const kt = ix.kinds[x[1]] || ['', 1];
+        return findRow(x[0], prev, kt[0], kt[1], ix.views[x[4]], x[5], (x[6] || []).map(([id, vi]) => [id, ix.views[vi]]), x[7], x[8]); });
+    } catch (e) { rows = await legacyRows(); }
+    rows = rows.filter(r => A.views[r.v]);
+    if (A.code) try { const nm = await getJSON('code/names.json'); for (const [id, n] of nm) rows.push(findRow(n, id, id.slice(0, id.indexOf(':')) === 'f' ? 'file' : 'code', 1, 'code')); } catch (e) {}
+    return (FX.rows = rows);
+  })();
+  return FX.p;
+}
+function editWithin(a, b, d) {  // is the edit distance of a and b at most d (adjacent swaps count one)
+  if (Math.abs(a.length - b.length) > d) return false;
+  let pp = null, p = Array.from({length: b.length + 1}, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) { const c = [i]; let lo = i;
+    for (let j = 1; j <= b.length; j++) { let v = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (pp && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, pp[j - 2] + 1);
+      c.push(v); if (v < lo) lo = v; }
+    if (lo > d) return false; pp = p; p = c; }
+  return p[b.length] <= d;
+}
+const wordStart = (s, w) => s.startsWith(w) || new RegExp('[^a-z0-9]' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(s);
+function findRank(rows, q) {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean), qn = fnorm(q), out = [];
+  if (!words.length) return out;
+  const Q = [0, 5, 10, 16, 22, 30, 38, 46, 42], T = [0, 9, 18, 24];  // 8: only the id matches
+  const add = (r, qual) => out.push([Q[qual] + T[r.t] - (r.tw.length ? 2 : 0) - (r.v === S.view ? 1 : 0) + (qual < 3 ? Math.min(r.n.length, 80) / 40 : Math.min(r.n.length, 120) / 15), r, qual]);
+  for (const r of rows) {
+    if (!words.every(w => r.hay.includes(w) || r.ll.includes(w))) continue;
+    const nn = fnorm(r.n);
+    const ql = q.toLowerCase(), named = s => words.every(w => s.includes(w));
+    let qual = nn === qn ? 0 : r.t === 0 && r.tags && r.tags.split(' | ').some(t => fnorm(t) === qn) ? 1
+      : r.ln.startsWith(ql) ? 2 : words.every(w => wordStart(r.ln, w)) ? 3 : named(r.ln) ? 4
+      : named(r.ln + ' | ' + r.tags.toLowerCase()) ? 5 : named(r.ll + ' | ' + r.ln + ' | ' + r.tags.toLowerCase()) && r.ll ? 6 : 8;
+    add(r, qual);
+  }
+  const long = words.filter(w => w.length >= 4);
+  if (out.length < 8 && long.length) {  // near spellings: "regata" finds Regatta
+    const seen = new Set(out.map(x => x[1]));
+    for (const r of rows) {
+      if (seen.has(r)) continue;
+      if (!r.tok) r.tok = Array.from(new Set(r.ln.split(/[^a-z0-9]+/).filter(t => t.length >= 4)));  // the name's own words only
+      if (words.every(w => r.ln.includes(w) || (w.length >= 4 && r.tok.some(t => (w.length >= 6 || t[0] === w[0]) && editWithin(w, t, w.length >= 7 ? 2 : 1))))) add(r, 7);
+      if (out.length > 400) break;
+    }
+  }
+  out.sort((a, b) => a[0] - b[0]);
+  return out;
+}
+function kindWord(r) { return KIND_WORD[r.k] || String(r.k || '').replace(/-/g, ' '); }
+function where(r) {  // a doc section says which doc it is in
+  const m = /^s:(.*?)#/.exec(r.id); if (m) return 'in ' + m[1].split('/').pop();
+  const f = /^f:(.*)\//.exec(r.id); return f ? 'in ' + f[1].split('/').slice(-2).join('/') : '';
+}
+function markWords(s, words) {
+  let h = esc(s);
+  for (const w of words) { if (w.length < 2) continue; const re = new RegExp('(' + esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'i'); h = h.replace(re, '<mark>$1</mark>'); }
+  return h;
+}
+function findPic(r) {
+  if (!r.pic) return `<span class="fk">${esc((kindWord(r)[0] || '?').toUpperCase())}</span>`;
+  const u = picURL(r.pic);
+  if (!u) { if (!FX.pics && typeof picSetLoad !== 'undefined' && picSetLoad) { FX.pics = true; picSetLoad.then(() => { if ($('#results').style.display === 'block') findRender(); }); }
+    iconsReady.then(() => { if (!FX.iconsSeen) { FX.iconsSeen = true; if ($('#results').style.display === 'block') findRender(); } });
+    return `<span class="fk">${esc((kindWord(r)[0] || '?').toUpperCase())}</span>`; }
+  return `<img class="fp" alt="" src="${esc(u)}">`;
+}
+function rowHTML(x, words) {
+  const r = x[1], i = FX.items.length; FX.items.push({kind: 'row', r});
+  const also = r.tw.filter(t => t[1] !== r.v);
+  const alsoV = [...new Map(also.map(t => [t[1], t])).values()];
+  const tag = (x[2] === 1 || x[2] === 5) && r.tags ? r.tags.split(' | ').find(t => words.some(w => t.toLowerCase().includes(w))) : '';
+  const meta = [esc(kindWord(r)), esc(viewName(r.v)), esc(where(r)), tag ? markWords(tag.slice(0, 60), words) : ''].filter(Boolean).join(' · ');
+  const line = (x[2] === 6 || x[2] === 8) && r.line ? `<span class="fl">${markWords(r.line.slice(0, 160), words)}</span>` : '';
+  return `<div role="option" class="fr" data-i="${i}">${findPic(r)}<span class="t"><span class="fn">${markWords(r.n, words)}</span><span class="fm">${meta}${x[2] === 7 ? ' · near spelling' : ''}</span>${line}`
+    + (alsoV.length ? `<span class="fa">also in ${alsoV.map(t => `<a data-tw="${esc(t[1])}" data-id="${esc(t[0])}" title="Open it in ${esc(viewName(t[1]))}">${esc(viewName(t[1]))}</a>`).join(', ')}</span>` : '') + `</span></div>`;
+}
+function findRender() {
+  const box = $('#results'), q = FX.q, words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = findRank(FX.rows || [], q);
+  FX.items = []; let h = '';
+  if (FX.only) {
+    const mine = hits.filter(x => x[1].v === FX.only);
+    FX.items.push({kind: 'back'}); h += `<div role="option" class="fx back" data-i="0">← every view · ${hits.length} found</div><h4>${esc(viewName(FX.only))} · ${mine.length}</h4>`;
+    h += mine.slice(0, 200).map(x => rowHTML(x, words)).join('');
+  } else {
+    const vhits = A.order.filter(v => words.every(w => (v.name + ' ' + v.id).toLowerCase().includes(w)));
+    for (const v of vhits) { h += `<div role="option" class="fx view" data-i="${FX.items.length}"><span class="fk">◎</span><span class="t"><span class="fn">${esc(v.name)}</span><span class="fm">open the view</span></span></div>`; FX.items.push({kind: 'view', v: v.id}); }
+    const best = hits.slice(0, 7), shown = new Set(best.map(x => x[1]));
+    if (best.length) h += `<h4>Best matches${hits.length > best.length ? ` · ${hits.length >= 400 ? '400+' : hits.length} found` : ''}</h4>` + best.map(x => rowHTML(x, words)).join('');
+    const by = new Map(); for (const x of hits) { if (!by.has(x[1].v)) by.set(x[1].v, []); by.get(x[1].v).push(x); }
+    const groups = [...by.entries()].filter(([, xs]) => xs.some(x => !shown.has(x[1])));
+    groups.slice(0, 8).forEach(([v, xs]) => {
+      const rest = xs.filter(x => !shown.has(x[1])).slice(0, 3);
+      h += `<h4>${esc(viewName(v))} · ${xs.length}</h4>` + rest.map(x => rowHTML(x, words)).join('');
+      if (xs.length > rest.length + xs.filter(x => shown.has(x[1])).length) { h += `<div role="option" class="fx more" data-i="${FX.items.length}">All ${xs.length} in ${esc(viewName(v))} →</div>`; FX.items.push({kind: 'only', v}); }
+    });
+    if (groups.length > 8) h += `<p class="fx rest">${groups.slice(8).map(([v, xs]) => { const i = FX.items.length; FX.items.push({kind: 'only', v}); return `<a role="option" class="fx" data-i="${i}">${esc(viewName(v))} ${xs.length}</a>`; }).join(' · ')}</p>`;
+  }
+  box.innerHTML = h || `<p class="muted" style="padding:10px">Nothing found for “${esc(q)}”. Find searches the names, other names and ids in every view; try fewer letters.</p>`;
+  box.style.display = 'block';
+  FX.hi = Math.min(FX.hi, Math.max(0, FX.items.length - 1)); findHi(false);
+  box.querySelectorAll('[data-i]').forEach(b => b.onclick = e => { const t = e.target.closest('[data-tw]'); if (t) { findClose(); openIn(t.dataset.tw, t.dataset.id); return; } findPick(+b.dataset.i); });
+}
+function findHi(scroll) {
+  document.querySelectorAll('#results [data-i]').forEach(b => { const on = +b.dataset.i === FX.hi; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); if (on && scroll) b.scrollIntoView({block: 'nearest'}); });
+}
+function findClose() { $('#results').style.display = 'none'; $('#find').blur(); }
+function findPick(i) {
+  const it = FX.items[i]; if (!it) return;
+  if (it.kind === 'only') { FX.only = it.v; FX.hi = 1; findRender(); $('#results').scrollTop = 0; $('#find').focus(); return; }
+  if (it.kind === 'back') { FX.only = null; FX.hi = 0; findRender(); $('#find').focus(); return; }
+  findClose();
+  if (it.kind === 'view') switchView(it.v); else openIn(it.r.v, it.r.id);
+}
+let findTimer = 0;
+async function find(q) {
+  const box = $('#results'); q = q.trim();
+  FX.q = q; FX.only = null; FX.hi = 0;
+  if (q.length < 2) { box.style.display = 'none'; return; }
+  if (!FX.rows) { box.innerHTML = '<p class="muted" style="padding:10px">Reading the names in every view…</p>'; box.style.display = 'block'; await loadFind(); if (FX.q !== q) return; }
+  clearTimeout(findTimer); findTimer = setTimeout(() => { if (FX.q === q) findRender(); }, FX.rows.length > 20000 ? 60 : 0);
+}
 $('#find').addEventListener('input', e => find(e.target.value));
+$('#find').addEventListener('focus', e => { loadFind(); if (FX.q.length >= 2 && FX.rows && e.target.value.trim() === FX.q) findRender(); });
 $('#ctlmore').onclick = e => { const h = document.querySelector('header'), on = h.classList.toggle('more'); e.currentTarget.setAttribute('aria-expanded', on); e.currentTarget.textContent = on ? 'Less' : 'More'; resize(); };
 $('#find').addEventListener('keydown', e => {
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { hi = Math.max(0, Math.min(hits.length - 1, hi + (e.key === 'ArrowDown' ? 1 : -1))); document.querySelectorAll('#results button').forEach((b, i) => b.classList.toggle('on', i === hi)); e.preventDefault(); }
-  if (e.key === 'Enter') pick(hi);
-  if (e.key === 'Escape') { $('#results').style.display = 'none'; e.target.blur(); }
+  const open = $('#results').style.display === 'block';
+  if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && open) { FX.hi = Math.max(0, Math.min(FX.items.length - 1, FX.hi + (e.key === 'ArrowDown' ? 1 : -1))); findHi(true); e.preventDefault(); }
+  if (e.key === 'Enter' && open) { findPick(FX.hi); e.preventDefault(); }
+  if (e.key === 'Escape') { if (FX.only) { FX.only = null; findRender(); } else if (open) $('#results').style.display = 'none'; else e.target.blur(); e.preventDefault(); }
+});
+document.addEventListener('keydown', e => {  // Ctrl+K (or Cmd+K) finds from anywhere; / does too when you are not typing
+  if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey) && !e.altKey) { $('#find').focus(); $('#find').select(); e.preventDefault(); return; }
+  if (e.key === '/' && !e.target.matches('input,select,textarea') && !VP.open) { $('#find').focus(); $('#find').select(); e.preventDefault(); }
 });
 document.addEventListener('click', e => { if (!e.target.closest('#results') && e.target.id !== 'find') $('#results').style.display = 'none'; });
 
@@ -3672,7 +3815,6 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' || e.key === 'ArrowUp') { if (p.par) flyTo(p.par); e.preventDefault(); }
   else if (e.key === 'ArrowDown' || e.key === 'Enter') { const ks = kidsOf(p); if (ks && ks.length) flyTo(ks[0]); e.preventDefault(); }
   else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && p.par) { const ks = kidsOf(p.par); const i = ks.indexOf(p); const n = ks[(i + (e.key === 'ArrowRight' ? 1 : ks.length - 1)) % ks.length]; if (n) flyTo(n); e.preventDefault(); }
-  else if (e.key === '/') { $('#find').focus(); e.preventDefault(); }
 });
 $('#lens').onchange = e => { S.lens = e.target.value; A.roll = {}; A.dom = {}; loadLens(S.lens).then(() => { legend(); renderPanel(); if (S.sizeBy) relayout(); }); legend(); dirty = true; try { localStorage.setItem('fa.lens', S.lens); } catch (x) {} };
 $('#sizeby').onchange = e => { S.sizeBy = e.target.checked; relayout(); };
@@ -3689,7 +3831,8 @@ new MutationObserver(() => { readCSS(); dirty = true; }).observe(document.docume
 
 // test hooks for a headless check: window.__fa.state(), .open(view, id)
 window.__fa = {state: () => ({view: S.view, sel: S.sel && (S.sel.id || S.sel.label), anchor: S.anchor && (S.anchor.id || S.anchor.label), drawn: S.drawn.length}), open: openIn, views: () => Object.keys(A.views),
-  quiz: (id, n = 5) => QZ.draw(obRec(id), n), profile: openProfile, test: openQuiz, passed: () => Object.assign({}, OB.mine), answers: () => OB.q ? OB.q.qs.map(x => x.answer) : []};
+  quiz: (id, n = 5) => QZ.draw(obRec(id), n), profile: openProfile, test: openQuiz, passed: () => Object.assign({}, OB.mine), answers: () => OB.q ? OB.q.qs.map(x => x.answer) : [],
+  find: () => ({q: FX.q, only: FX.only, hi: FX.hi, items: FX.items.map(x => x.kind), rows: FX.rows ? FX.rows.length : 0})};
 
 (async () => {
   readCSS(); resize(); requestAnimationFrame(frame);
