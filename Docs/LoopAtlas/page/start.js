@@ -31,6 +31,10 @@
   const MAP = 'https://claude.ai/artifact/8XkvFKuTFeEpRoLfp8QQpw';
   const CCR = 'Claude Code Remote';
   const NAME = 'Froglet Atlas: start from the atlas';
+  // The fast path: a task made inside the atlas's Claude project, which starts a project thread with the repository and
+  // the atlas's tools. Such a task cannot take a message with its run, so the press queues the item in the database
+  // (`requests` step `run`) and fires it bare; the session claims the oldest queued run (LIVE_RUNS.md).
+  const NAME_LIVE = 'Froglet Atlas: live run';
   const NEEDS = ['list_environments', 'list_triggers', 'create_trigger', 'fire_trigger'];
   const BRIEF = [
     'You were started from the Froglet Atlas (the Cosmic Shore studio hub, ' + MAP + ') by a press of one of its buttons.',
@@ -80,6 +84,13 @@
       if (S.upd && promptOfTask(t) && promptOfTask(t) !== BRIEF) return call('update_trigger', {trigger_id: id, prompt: BRIEF}).then(() => id, () => id);
       return id;
     });
+  }
+  function liveTask() {
+    if (S.live !== undefined) return Promise.resolve(S.live);
+    return call('list_triggers', {limit: 100, enabled: true}).then(p => {
+      const t = listOf(p, 'triggers', 'data').find(x => x && x.name === NAME_LIVE && x.enabled !== false);
+      S.live = t ? (t.id || t.trigger_id) : null; return S.live;
+    }, () => { S.live = null; return null; });
   }
   function task() {
     if (S.trig) return Promise.resolve(S.trig);
@@ -157,12 +168,17 @@
     const text = (liveHeader(rid, m) + '\n' + String(prompt)).slice(0, 60000);
     let fired = false;
     const fire = id => { fired = true; return call('fire_trigger', {trigger_id: id, text}); };
-    return task().then(id => fire(id).catch(e => {
+    const queue = () => S.db ? S.db.collection('requests').add({step: 'run', run: rid, target: m.item || '', name: m.title,
+      note: '', by: (S.me && S.me.id) || null, at: new Date().toISOString()}) : Promise.reject({message: 'The atlas database is not connected here.'});
+    const viaLive = () => liveTask().then(id => id && m.item && S.db
+      ? queue().then(() => { fired = true; return call('fire_trigger', {trigger_id: id}); }).then(() => ({live: true}))
+      : null);
+    return viaLive().then(r => r ? r : task().then(id => fire(id).catch(e => {
       // a task deleted since we found it: make a new one once, then fire that
       if (e && e.code === 'tool_error' && /not.?found/i.test(e.message || '')) { S.trig = null; fired = false; return task().then(fire); }
       throw e;
-    })).then(sessionOf).then(sid => {
-      const link = sid ? 'https://claude.ai/code/' + sid : 'https://claude.ai/code';
+    })).then(sessionOf).then(sid => ({sid}))).then(({sid, live}) => {
+      const link = sid ? 'https://claude.ai/code/' + sid : live ? null : 'https://claude.ai/code';
       remember({id: rid, title: m.title, item: m.item, at: new Date().toISOString(), session: link, stage: 'pressed'});
       return {sid, link, rid};
     })

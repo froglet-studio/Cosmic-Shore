@@ -10,9 +10,15 @@ starts the work, and the map shows it moving until a person can judge it.
 ## The loop
 
 1. **Press.** On the Froglet Atlas, **Enact and start** on a card (or **Start in Claude**), or **Enact: start the
-   rework** on the Vessel workbench. The page records the enact in `decisions` as before, then fires the presser's own
-   scheduled task "Froglet Atlas: start from the atlas" (`page/start.js`; made on the first press, one per person).
-   The task starts a fresh Claude Code session in the presser's account with a live-run header and the item's prompt.
+   rework** on the Vessel workbench. The page records the enact in `decisions` as before, then starts a session:
+   - **Fast path** (Garrett's account today): the scheduled task **"Froglet Atlas: live run"**, made inside the atlas's
+     Claude project, starts a project thread that has the repository and the atlas's tools. A project task cannot carry
+     a message with its run, so the page queues the item as a `requests` row `{step: run, run: <id>, target: <item>,
+     name}` and fires the task bare; the session claims the oldest queued run by writing `runs/<id>`. Nothing in the row
+     is an instruction: the work is the item's own build order in the model.
+   - **Fallback**: the presser's own task "Froglet Atlas: start from the atlas" (made by the page on the first press),
+     fired with a live-run header and the item's prompt. It can push only where that task has the repository (it has
+     no `add_repo`; a page-made task gets no repository), so give each initiator a fast-path task (below).
 2. **Watch.** **Builds** (bottom left on every atlas page) shows the run at once and fills in as the session reports:
    Session started, In the model, Built, Pull request, Checks, Ready for you, with the session and PR links and one
    line on what is happening now. Everyone who can open the map sees the same runs.
@@ -60,7 +66,15 @@ decided by the atlas's record, which only editors write (`decisions`), and check
 `access.yaml` (step 2). The page enforces nothing. `runs` is editors-only too: a session reports live when its presser
 is an Editor of the map; for others the page still shows the press and the session link.
 
+## Setting up the fast path for another initiator
+
+From a Claude Code session in that person's own Claude project for the atlas, `create_trigger` with name
+`Froglet Atlas: live run`, `create_new_session_on_fire: true`, no schedule, and the prompt of Garrett's task
+(`trig_01Y6v1DZ8Pj2gei5xqmjRn9L`; read it with `get_trigger`). The page finds it by name.
+
 ## Traps
+
+- Measured 2026-12-11: fire to `runs/<id>` claimed in about 45 seconds on the fast path.
 
 - The first press (2026-12-11, the Urchin rework) built a design pass in seven minutes and could not push: the task had
   no repository and the session did not attach one. The brief now makes `add_repo` the first step, and `start.js`
