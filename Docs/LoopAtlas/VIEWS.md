@@ -84,6 +84,7 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `pm:` `jog:` `call:` | a task of the team's project management (`pm:JOG-<Notion ID>` imported, `pm:T-<id>` added on the Tasks page), a jog (sprint), a team call whose notes were triaged (`call:<date>`) | `pm:JOG-1415`, `call:2026-12-02` | tasks view (`views-in/tasks/`, `TASKS.md`) |
 | `term:` | a word of the atlas's glossary (`glossary.yaml`) or of the loop ladder (`term:tiers/<n>`, `term:drivers/<id>`) | `term:workbench` | terms view |
 | `law:` `finding:` `canon:` | a law of the canon (`Docs/Canon/laws.yaml`), a finding (where the game departs from one), and the Canon view's own records (`canon:check/<id>`, `canon:grammar/<Vessel>/<Element>`, `canon:faction/<type>`) | `law:element-grammar`, `finding:two-arks` | canon view |
+| `insight:` | an insight: a finding computed by crossing views (`insight:<detector>/<slug>`), regenerated on every build | `insight:docs/docs-team-md`, `insight:blind/l-round-time` | insights view (`insights.py`) |
 
 A generator that needs a new kind of thing adds a prefix here in the same PR. A view may hold ids it does not own
 (the fleet view places `f:` files under a vessel); it then writes only `p`/`c` for them, never their card, and the page
@@ -152,6 +153,8 @@ view when that view knows the reverse name (`views.schema.json` `$defs.reverse`)
 | `cites` | `citedBy` | a dated source, in any medium, that a law or finding rests on |
 | `breaks` | `brokenBy` | the law a finding departs from |
 | `near` | (none) | closest across sources: written by the build (Adamic-Adar over every relation, hubs skipped), at most 3 cards in other views |
+| `flags` | `insights` | an insight and the nodes it is about (a card lists its insights under "Insights") |
+| `visits` | `visitedBy` | a persona's journey step and the loop it passes through (Players view; "Journeys through it" on the loop) |
 | `read` | `shapes` | "Read about it": the doc sections and docs about a record, best first, at most 8 (two per doc), each with its reason in `rn` (§4.1). On a doc or section, `shapes` ("This doc shapes"): what it names in its title or headings, the code it governs, and what links to it by hand, game parts first |
 | `builtGames` `builtVessels` `builtOther` | `builtBy` | on a person: the games (`G:`), vessels and abilities (`V:` `A:`) and loops, systems, lore, skills, tools and experiments they changed, by attended + agent hours, with the hours in `rn`; on the thing: "Who worked on it" (§4.1) |
 
@@ -172,6 +175,9 @@ without a line in its generator:
   or a vessel (`SquirrelBoost.cs`); a file in a vessel's `kit:`; else a folder a record names. Writes `builtGames`,
   `builtVessels`, `builtOther` on each person and `builtBy` on each thing. Needs the history (a full clone or
   `history-out/`); a shallow clone builds none.
+- **Insights** (`Tools/Build/froglet_atlas/insights.py`, after `near`): detectors cross every view and write the
+  Insights view (§9); every record an insight `flags` gets `insights` back, and the lenses `insights` and
+  `insight-severity` count them.
 
 ## 5. How the page puts it together
 
@@ -533,3 +539,4 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Studio | `studio` | Open PRs by person (CI halos, the code they change; tokens on every view) and the atlas's own measures | `studio.py` + `views-in/studio/` (`fetch_studio.py`) | built |
 | Instrumentation | `data` | Event families > events (sent, or proposed by a loop's `measure`), KPIs, blind spots (Current loops nothing measures); `measures` links to loops; live lenses by mode, vessel and loop | `data.py` + `instrumentation.yaml` + `views-in/analytics/` (`fetch_analytics.py`) | built; live numbers wait on a key |
 | Canon | `canon` | The laws every part of the game answers to (by theme; each `abstracts` its ledger rules, `cites` dated sources in every medium, `governs` what it applies to), Findings on the Proposed layer (by kind; each `breaks` a law and is pinned with `riskTo`/`questionOf` to its cards), the Checks with what they found, the element grammar (a verdict per ability slot) and the 2025 board's faction work; lens `canon-tension` | `canon.py` + `Docs/Canon/` (`froglet_atlas canon`) | built (15 laws, 21 findings) |
+| Insights | `insights` | Findings no single source could give, computed on every build by crossing the views (`insights.py`, run after `near`): grouped by the action they ask for (promised to players but untested, played but not measured, the canon and the game disagree, uneven across the fleet and roster, designed but never built, docs out of date with the code, ideas everyone forgot, work outside the repo with no home in the canon, probably the same thing never linked, dangling links), strongest first; each is one sentence, `flags` the nodes it is about (their cards list it under "Insights") and says what to do. Lenses `insights` (open findings per node) and `insight-severity`. `froglet_atlas insights` prints the top of the list for the daily steward | `insights.py` (not a view generator: it reads every other view) | built |

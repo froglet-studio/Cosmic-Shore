@@ -27,7 +27,7 @@ def build(ctx):
                 kinds={"persona": {"label": "Persona", "color": "#e478c0"}, "journey": {"label": "Journey"},
                        "step": {"label": "Step"}, "fate": {"label": "Fate", "color": "#e8452c"}},
                 status={"churn": "#e8452c", "stay": "#5bd38a"},
-                rels={"loops": "Loop", "risks": "Hole hit"},
+                rels={"visits": "Loop", "risks": "Hole hit"},
                 src=["Docs/LoopAtlas/personas/journeys.json"], color="#e478c0")
     churn_day, visits = {}, {}
     for p in J.get("personas", []):
@@ -81,7 +81,7 @@ def build(ctx):
                                               ["Hole hit", s.get("hole") or "—"]],
                           st="churn" if s.get("hole") else None)
                     if loop:
-                        v.rel(sid, "loops", f"L:{loop}", reverse=False)
+                        v.rel(sid, "visits", f"L:{loop}", reverse=False)
                         visits[f"L:{loop}"] = visits.get(f"L:{loop}", 0) + 1
             if gone:
                 v.add(f"{jid}/fate", "fate", f"Leaves, day {fate['day']}", jid, d=fate.get("why"), ly=ly, st="churn")
