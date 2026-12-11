@@ -36,20 +36,16 @@
       who lost them.
     first: 4
     expect: A new pilot loses a petal and wins one back in their first Charge game.
-  holes:
-  - 'on': x
-    q: At I1 every hull starts with no petals, and only what a pilot holds above level 0 can leave, so a Charge card whose
-      verb takes held petals scores nothing until someone collects. Dustup scored zero for this reason until 2026-12-01.
-    fill: 'Make a petal source part of every Charge card: the card lays elemental crystals that grow back, like Dustup''s
-      petal bank (18 / 12 / 8 / 6 by rung, back 10 s after taken, DustupController.Bank.cs), and its generator checks that
-      one is there. Source: commit 9c76d7744, Assets/_Scripts/Controller/Arcade/DUSTUP.md.'
   src:
   - Docs/ElementalAbilitySystem/SILENCE.md section 1
   - Docs/ELEMENTAL_ECONOMY.md section 2
   now:
     s: built
     note: 'Since 2026-12-11 (PR 2811): the first time a hit knocks one of your own petals loose as a crystal, a one-time
-      message says it is your petal and you can take it back, even silenced (MentorPetalTip, once per account). Not flown.'
+      message says it is your petal and you can take it back, even silenced (MentorPetalTip, once per account). Not flown.
+      Since 2026-12-11 (PR 2831): author_charge_wildlife.py --check fails a petal-taking Charge card with no petal source
+      at I1; Dustup (its bank) is the only such card, since every other Charge hit scores whether or not the victim holds
+      petals.'
 - id: sys.element
   in: x
   parent: arcade
