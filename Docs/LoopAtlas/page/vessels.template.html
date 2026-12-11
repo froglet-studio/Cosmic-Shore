@@ -496,7 +496,7 @@ async function send(step) {
     // Enact starts the build now (start.js): a Claude Code session applies this rework and builds it while Builds shows it live
     const go = step === 'develop' && mayDo(step) && window.FrogletStart && window.FrogletStart.available() ? prompts(S.v, Object.assign(draftRework(), {id, title, stage: 'building'})).all : null;
     S.draft = {}; S.title = ''; S.why = ''; S.edit = false; S.gedit = false; save();
-    if (go) window.FrogletStart.run(go, {item: id, title});
+    if (go) window.FrogletStart.run(go, {item: id, title, on: 'V:' + S.v, enacted: true});
     else toast(step === 'develop' ? 'Enacted. The steward opens the build order and a draft PR; copy the prompts to start now.' : step === 'plan' ? 'Planned.' : 'Proposed.');
   } catch (e) { toast('The atlas database refused it: ' + (e && e.message || e)); }
 }
@@ -504,7 +504,7 @@ async function decide(step, r) {
   if (!N.db || !r) return;
   const st = step === 'drop' && r.stage === 'building' ? 'drop-build' : step;
   if (!mayDo(st)) { toast(`Your role is ${roleName(myRole())}; ${step === 'develop' ? 'enact' : step} needs ${roleName(needsRole(st))}.`); return; }
-  try { await recordMove(step, r.id, {name: r.title}); if (step === 'develop' && window.FrogletStart && window.FrogletStart.available()) window.FrogletStart.run(prompts(S.v, Object.assign({}, r, {stage: 'building'})).all, {item: r.id, title: r.title}); else toast(step === 'develop' ? 'Enacted. Copy the prompts to start it now.' : step === 'drop' ? 'Dropped.' : 'Planned.'); }
+  try { await recordMove(step, r.id, {name: r.title}); if (step === 'develop' && window.FrogletStart && window.FrogletStart.available()) window.FrogletStart.run(prompts(S.v, Object.assign({}, r, {stage: 'building'})).all, {item: r.id, title: r.title, on: 'V:' + S.v, enacted: true}); else toast(step === 'develop' ? 'Enacted. Copy the prompts to start it now.' : step === 'drop' ? 'Dropped.' : 'Planned.'); }
   catch (e) { toast('The atlas database refused it: ' + (e && e.message || e)); }
 }
 async function ask(step, r) {
