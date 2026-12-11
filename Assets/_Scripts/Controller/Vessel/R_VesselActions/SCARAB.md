@@ -2304,6 +2304,30 @@ scale to double-dip against.
 Map asset: `Assets/Resources/ElementalAbilityMaps/Scarab.asset` (exact folder + name, 4 entries,
 `UnlockLevel 5 / RelockBelowLevel 4 / LatchPolicy Relock`).
 
+> **CANON RE-CUT (2026-12-11, Garrett's overnight build; canon findings `finding:tempo-leaks` and
+> `finding:scarab-swapped`) — the shipped scalings.** Abilities and upgrades are unchanged; two scalings moved so each
+> element reads as its verb (Docs/Canon/grammar.yaml: Time = tempo, Charge = strike, Mass = substance, Space = reach).
+>
+> | Element | Ability | Scales now | Was |
+> |---|---|---|---|
+> | **Charge** | Shove | the plate's **width**, ×1 → **×1.5** at Charge 10 (`ScarabCavitationBlast.plateRadiusScale`, replicated level at fire; the length follows the radius) | the shove's cooldown |
+> | **Mass** | Switch | the payout **dais** — every wing and sun of the rosette, ×1 → ×2.5 (`switchScale` now sizes the radius the dais is built on); the ring's **mouth is flat** at `ringRadius` 24 | the ring's mouth (and the dais with it) |
+> | **Space** | Nucleus Seeding | seeded ball size ×1 → ×4 — **unchanged**, see below | — |
+> | **Time** | Throttle | top speed + acceleration as before, **plus the shove's recharge**, 4.25 s → 2.125 s at Time 10 (`cooldownScale`, element Time; same numbers) | — |
+>
+> *Why the switch keeps its own ability and Mass moved to the dais, not the ring to Space.* The ring radius and the seeded
+> ball size each live in their own ability's code path (`PlaceSwitchActionExecutor` sizes the ring, `ScarabNucleusSeeder`
+> mints the balls via `ScarabBallForge.SizeScaleFor`), so swapping the two `element` fields would make Mass grow
+> Nucleus Seeding and Space grow the Switch: each element scaling the ability under the OTHER mark, which breaks
+> `law:hud-promise`. The dais is the switch's only prism mass and already carries Mass 5 (Sun Cores), so Mass sizing the
+> dais is substance under its own mark. **Space is left as it was**: Nucleus Seeding owns no reach parameter (it seeds a
+> random point on the nearest nucleus, with only an interval, a cap and a sink depth), and Garrett set the ball size on
+> Space twice (2026-08-15, 2026-10-29); a reach reading for it needs a design call, not a re-wire. (Space already has
+> reach on this hull through the skimmer, `Skimmer.Scale` 30 → 60.) The Time row now also scales a Charge-marked
+> ability (the shove's recharge) by the house rule for tempo leaks; the HUD's Charge card still sweeps that recharge.
+> The Switch card's ball no longer shrinks with Mass (the mouth no longer grows); a Mass state for the dais is an icon
+> follow-up.
+
 > **RECUT (2026-10-29) — the shipped map.** Garrett: Charge controls the blast's debuff, the name
 > "cavitation" goes, Charge 5 makes the blast push AND pull, Mass 5 adds the super-shielded prisms,
 > Space is the balls seeded on the membrane, the ball forge moves to the omni crystal, drift shows

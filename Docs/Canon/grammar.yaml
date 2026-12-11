@@ -304,27 +304,25 @@ cells:
   ability: Throttle
   verdict: ok
   reads: tempo
-  seen: More Time raises the throttle's top speed.
+  seen: 'More Time raises the throttle''s top speed and recharges the shove faster: 4.25 s at rest, 2.125 s at Time 10.'
 - vessel: Scarab
   element: Charge
   ability: Shove
-  verdict: 'off'
-  reads: tempo
-  note: 'Recharging faster is a rate: Time''s verb on the Charge slot.'
-  seen: 'More Charge recharges the shove faster: 4.25 s at rest, 2.125 s at Charge 10.'
+  verdict: ok
+  reads: strike
+  seen: More Charge widens the shove's plate, half again as wide at Charge 10.
 - vessel: Scarab
   element: Mass
   ability: Switch
-  verdict: 'off'
-  reads: reach
-  note: 'A wider ring, "an easier mouth", is reach: Space''s verb on the Mass slot.'
-  seen: More Mass widens the switch's ring, an easier mouth for a ball to thread.
+  verdict: ok
+  reads: substance
+  seen: More Mass raises a bigger dais when a ball threads your switch; the ring's mouth keeps its size.
 - vessel: Scarab
   element: Space
   ability: Nucleus Seeding
   verdict: 'off'
   reads: substance
-  note: 'Bigger balls are size of matter: Mass''s verb on the Space slot. With Scarab Mass, the two read swapped.'
+  note: 'Bigger balls are size of matter: Mass''s verb on the Space slot. Nucleus Seeding owns no reach parameter yet (2026-12-11), so this needs a design call.'
   seen: More Space seeds bigger balls; each keeps the size it was born with.
 - vessel: Serpent
   element: Time
