@@ -145,11 +145,20 @@ terms:
   term: group
   group: hub
   is: A container the page or a generator makes only to keep a crowded container readable (by family, by element,
-    by letter). Its id starts `bucket:` and it is never linked from another view. Name a group by what is in it,
-    never by an alphabetical range.
+    by the flow chain, folder, fact or relation its things share). Its id starts `bucket:` and it is never linked from
+    another view. Name a group by what is in it, never by an alphabetical range or by size ("the other N"); when
+    nothing groups the things, show them as an index instead.
   code: View.bucket(), `bucket:` ids
   aka: [bucket]
   see: [container]
+- id: index
+  term: index
+  group: hub
+  is: The form a crowded container takes when nothing its things share groups them well - every thing in one grid
+    of equal cells, its name written under it, biggest first when they are sized, else by name. Never a chain of
+    "the other N" circles.
+  code: layoutIndex() in froglet.template.html, form `index`
+  see: [group, container]
 - id: lens
   term: lens
   group: hub
