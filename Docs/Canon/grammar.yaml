@@ -73,8 +73,8 @@ cells:
   ability: Drift Charge
   verdict: ok
   reads: tempo
-  seen: More Time fills the boost meter faster while you drift, up to 2.5 times as fast at Time 10; it does not raise boost
-    speed.
+  seen: More Time fills the boost meter faster while you drift, up to 2.5 times as fast at Time 10, and seeds crystals
+    more often; it does not raise boost speed.
 - vessel: Dolphin
   element: Charge
   ability: Echo Sight
@@ -84,10 +84,10 @@ cells:
 - vessel: Dolphin
   element: Mass
   ability: Crystal Seeding
-  verdict: 'off'
-  reads: tempo
-  note: '"More often" is a rate: Time''s verb on the Mass slot.'
-  seen: More Mass seeds crystals more often.
+  verdict: ok
+  reads: substance
+  note: 'Fixed 2026-12-11 (finding:tempo-leaks): the recharge moved to Time; Mass sets crystals per seeding.'
+  seen: More Mass plants more crystals with each seeding, two at Mass 10 instead of one.
 - vessel: Dolphin
   element: Space
   ability: Echo Obliteration

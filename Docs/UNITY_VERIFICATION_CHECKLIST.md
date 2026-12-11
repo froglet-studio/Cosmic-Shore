@@ -31064,6 +31064,14 @@ EditMode tests, any render, the profiler.
 - [ ] Browser Toybox or any build without Entities Graphics: star-shield drops shed debris (the fold is entity-path only) and nothing is drawn wrong.
 - [ ] Profiler, Quasicrystal Lab with the field on: compare a frame that drops shields with `foldDrops` on and off (frame time, GC Alloc, entity count). Expected: no debris entity on a fold, and no closure allocated by a colour transition that has no callback; note what a drop and an engage still allocate. If the cost allows, raise `maxChangesPerSecond` above 12 and note the value that holds frame time.
 
+## Dolphin: Crystal Seeding's rate is Time's, its yield is Mass's (2026-12-11, canon finding:tempo-leaks)
+
+`DeployTeamCrystalActionSO.cooldownMultiplierAtFullTime` (was `...AtFullMass`, `[FormerlySerializedAs]`) now reads Time;
+new `crystalsPerSeedAtFullMass` (2) makes Mass plant more crystals per seeding. Not run in Unity; refcompile only.
+- [ ] Inspector, `DeployTeamCrystalAction.asset`: Time cooldown multiplier 0.5, crystals per seed at full Mass 2 (the rename carried the value).
+- [ ] Toy Box, Dolphin, all elements 0: one crystal every 15 s, as before.
+- [ ] Element Charger, Mass 10, Time 0: still every 15 s, but each seeding plants TWO crystals (the HUD seed beat fires once per cycle). Mass 5: three crystals every two cycles.
+- [ ] Time 10, Mass 0: one crystal every 7.5 s. With 7 crystals standing and Mass 10, the next cycle plants only one (the 8 cap holds).
 ## Serpent: the sniper's recovery moves to Time, Charge is its strike (2026-12-11, claude/canon-serpent-charge)
 
 Canon `finding:tempo-leaks`. `SniperShotAction.asset` `cooldownMultiplierAtFullCharge` renamed `cooldownMultiplierAtFullTime`

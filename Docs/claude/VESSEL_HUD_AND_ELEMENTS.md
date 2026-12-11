@@ -424,9 +424,9 @@ scale bump** with a one-shot unlock punch.
   while a trigger is held, is the ordinary tool. Both halves share ONE predicate
   (`BlastVolume.Contains`, the CPU transcription of `AOEConicSweepQueryJob`), so a highlighted
   vessel and the prisms around it light up together.
-  **Mass took crystal seeding** off Charge (recharge multiplier renamed
-  `cooldownMultiplierAtFullMass`), **Twin Seed is retired** — one crystal per cycle at every
-  level — and Mass 5 ("Claimed Seed") changes the seed's TIER instead of its count: below it the
+  **Mass took crystal seeding** off Charge, **Twin Seed is retired**, and (2026-12-11, canon
+  `finding:tempo-leaks`) the recharge multiplier moved on to **Time** (`cooldownMultiplierAtFullTime`,
+  ×0.5 at Time 10) while Mass scales crystals per seeding (`crystalsPerSeedAtFullMass`, 1 → 2) — and Mass 5 ("Claimed Seed") changes the seed's TIER instead of its count: below it the
   seed is a free-for-all OMNI crystal wearing the lime CTA, so your own ammunition stands in open
   space for whoever reaches it first; at Mass 5 it lands TEAM-locked. Both halves of that gate
   move together — the prefab swap (`OmniCrystalImpactor` → `TeamCrystalImpactor`) AND the
