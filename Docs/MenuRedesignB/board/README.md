@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-08 from canvas version `1796766068-5954` of **Frogma v2**: Rev 51 to Rev 172, 351 boards on 19 tabs. The canvas opens on the tab `friends`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-09 from the canvas of **Frogma v2**: Rev 51 to Rev 180, 397 boards on 23 tabs. The canvas opens on the tab `voyages`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -298,6 +298,20 @@ Copied on 2026-12-08 from canvas version `1796766068-5954` of **Frogma v2**: Rev
 
 ### Tab: Voyages  (`voyages`)
 
+#### Rev 180 - The Lamplighter at Lastlight: one broken merchant Ark, Mend her (Salvage) or Strip her (Piracy), four ways, in game and at the dock
+
+- [`R180Compare.dc.html`](R180Compare.dc.html) - Rev 180 - the choice itself, four ways, Strip her picked
+- [`R180A.dc.html`](R180A.dc.html) - Rev 180 A - The fork in the briefing: the built Voyage page, two buttons under the lore, crew and mood follow the pick (recommended) - interactive
+- [`R180B.dc.html`](R180B.dc.html) - Rev 180 B - Two offers: Karenth's contract and Jorin's whisper side by side - interactive
+- [`R180C.dc.html`](R180C.dc.html) - Rev 180 C - Ask the crew: a balance of pay against heart, eight pilots answer - interactive
+- [`R180D.dc.html`](R180D.dc.html) - Rev 180 D - The wreck decides: LB and RB on either side of the wreck - interactive
+- [`R180HudAMend.dc.html`](R180HudAMend.dc.html) - Rev 180 HudAMend - HUD A, Mend her: the wreck's hold keeps the tally in the world
+- [`R180HudAStrip.dc.html`](R180HudAStrip.dc.html) - Rev 180 HudAStrip - HUD A, Strip her: her prism count over her, the Lamp marked
+- [`R180HudBMend.dc.html`](R180HudBMend.dc.html) - Rev 180 HudBMend - HUD B, Mend her: one strip on top
+- [`R180HudBStrip.dc.html`](R180HudBStrip.dc.html) - Rev 180 HudBStrip - HUD B, Strip her: one strip on top
+- [`R180Dock.dc.html`](R180Dock.dc.html) - Rev 180 Dock - The dock, both ways: pay, the artifact or standing, every pilot's morale - interactive
+- [`R180Notes.dc.html`](R180Notes.dc.html) - Rev 180 - notes: what each option shows, the numbers proposed, what stays open
+
 #### Rev 152 - Voyages: The Voyage briefing - the real place you sail through, three ways
 
 - [`R152A.dc.html`](R152A.dc.html) - Rev 152 A - Into the cells: the map zooms from the HyperSea down to the cells the route crosses (recommended) - interactive
@@ -566,6 +580,22 @@ Copied on 2026-12-08 from canvas version `1796766068-5954` of **Frogma v2**: Rev
 
 ### Tab: Rewards  (`rewards`)
 
+#### Rev 179 - The legendary reward: the same title ten matches in a row pays 5 omni crystals, four ways
+
+- `R179A.dc.html` (not copied yet) - Rev 179 A - Ten pips: the streak fills on the scoreboard, then the reward cards (recommended)
+- `R179B.dc.html` (not copied yet) - Rev 179 B - The plate ascends: the title's own plate turns Legendary, then the cards
+- `R179C.dc.html` (not copied yet) - Rev 179 C - Streak header: the reward cards with a streak header, the frame every reward uses
+- `R179D.dc.html` (not copied yet) - Rev 179 D - On the profile: the streak shown on your card, paid when you next open it
+- `R179Notes.dc.html` (not copied yet) - Rev 179 - notes: what each option changes, what is shared, what differs from the build
+
+#### Rev 173 - Reward cards, C picked: omni crystals, pilots and artifacts at Common, Rare, Epic and Legendary, each with its own reveal
+
+- `R173Omni.dc.html` (not copied yet) - Rev 173 Omni - Omni crystals: four cards, each with its own reveal (after a game) - interactive
+- `R173Pilot.dc.html` (not copied yet) - Rev 173 Pilot - Pilots: four cards, each with its own reveal (after sign-in) - interactive
+- `R173Artifact.dc.html` (not copied yet) - Rev 173 Artifact - Artifacts: four cards, each with its own reveal (after a quest) - interactive
+- `R173Notes.dc.html` (not copied yet) - Rev 173 Notes - notes: the rarity ladder, the four reveals, what is a placeholder
+- `R173Sheet.dc.html` (not copied yet) - Rev 173 Sheet - Sheet: every card face up, three kinds by four rarities
+
 #### Rev 169 - The reward popup: anywhere in the app shell, after a game, sign-in, a quest or an action, four ways
 
 - `R169Compare.dc.html` (not copied yet) - Rev 169 - one Epic reward in each option, and the four headers
@@ -579,14 +609,22 @@ Copied on 2026-12-08 from canvas version `1796766068-5954` of **Frogma v2**: Rev
 
 #### Rev 170 - Crew seats: four of you in one Orca, picked in the lobby, four ways
 
-- `R170Compare.dc.html` (not copied yet) - Rev 170 - the four crew pickers side by side, one shared state
-- `R170A.dc.html` (not copied yet) - Rev 170 A - Crew row on the card (recommended) - interactive
-- `R170B.dc.html` (not copied yet) - Rev 170 B - On the hull - interactive
-- `R170C.dc.html` (not copied yet) - Rev 170 C - Crew rows - interactive
-- `R170D.dc.html` (not copied yet) - Rev 170 D - Join a crew - interactive
-- `R170Notes.dc.html` (not copied yet) - Rev 170 - notes: what was asked, the four, the game-side work
+- [`R170Compare.dc.html`](R170Compare.dc.html) - Rev 170 - the four crew pickers side by side, one shared state
+- [`R170A.dc.html`](R170A.dc.html) - Rev 170 A - Crew row on the card (recommended) - interactive
+- [`R170B.dc.html`](R170B.dc.html) - Rev 170 B - On the hull - interactive
+- [`R170C.dc.html`](R170C.dc.html) - Rev 170 C - Crew rows - interactive
+- [`R170D.dc.html`](R170D.dc.html) - Rev 170 D - Join a crew - interactive
+- [`R170Notes.dc.html`](R170Notes.dc.html) - Rev 170 - notes: what was asked, the four, the game-side work
 
 ### Tab: Scoreboards  (`scoreboards`)
+
+#### Rev 177 - Scoreboards with match titles: every pilot leaves with a title, four ways
+
+- `R177A.dc.html` (not copied yet) - Rev 177 A - Podium with titles: Rev 171 A's stage, a title plate under every pilot (recommended)
+- `R177B.dc.html` (not copied yet) - Rev 177 B - Title reveal: every card turns over to show its title, the score beneath
+- `R177C.dc.html` (not copied yet) - Rev 177 C - Ranked rows: the MVP featured, a title plate on every row
+- `R177D.dc.html` (not copied yet) - Rev 177 D - Awards: the titles called one by one like awards, the scores in a strip below
+- `R177Notes.dc.html` (not copied yet) - Rev 177 - notes: what each option changes, what is shared, what differs from the build
 
 #### Rev 171 - Scoreboards: the end of a game as a showcase, vessels and pilots on stage, four ways
 
@@ -610,5 +648,45 @@ Copied on 2026-12-08 from canvas version `1796766068-5954` of **Frogma v2**: Rev
 - [`R172C.dc.html`](R172C.dc.html) - Rev 172 C - Orbit: a wider window, the party on the halo's ring and online pilots on an outer orbit, the profile in a fixed side panel - interactive
 - [`R172D.dc.html`](R172D.dc.html) - Rev 172 D - Edge fan: the halo stays on the drawer's edge where the orb lives, the party fans out from it, a list beside, the profile grows out of the avatar - interactive
 - [`R172Notes.dc.html`](R172Notes.dc.html) - Rev 172 - notes: what changes, the Join and Invite rule, the multiplayer bugs found in the code
+
+### Tab: Titles  (`titles`)
+
+#### Rev 174 - The Title Codex: every match title, every lifetime title, how each is earned and how it looks
+
+- `R174Match.dc.html` (not copied yet) - Rev 174 Match - Match titles: one for every pilot in every match, the stat that earns it and where that stat lives today
+- `R174Life.dc.html` (not copied yet) - Rev 174 Life - Lifetime titles: earned on the server from what you have done over every match, Common to Legendary
+- `R174Looks.dc.html` (not copied yet) - Rev 174 Looks - The look: icon, background, text style, rarity frame and the profile card theme each title brings
+- `R174Flow.dc.html` (not copied yet) - Rev 174 Flow - How a title is earned: the end of a match, the pick, the server, the 10 in a row reward, the profile
+
+### Tab: Profile Cards  (`profile-cards`)
+
+#### Rev 175 - Profile card themes and a new Customize tab under Profile, four ways
+
+- `R175A.dc.html` (not copied yet) - Rev 175 A - Dressing room: the card large on the left, five slots on the right, your titles below (recommended)
+- `R175B.dc.html` (not copied yet) - Rev 175 B - Theme rail: the card in the middle, every theme on a rail below it, titles in a column
+- `R175C.dc.html` (not copied yet) - Rev 175 C - Locker: every title as a plate grouped by family, locked ones say how to earn them, the card pinned right
+- `R175D.dc.html` (not copied yet) - Rev 175 D - Front and back: the card as others see it and its back with your record, edited from a drawer
+- `R175Notes.dc.html` (not copied yet) - Rev 175 - notes: what each option changes, what is shared, what differs from the build
+
+### Tab: Match Intro  (`match-intro`)
+
+#### Rev 176 - The pre-game card intro: every pilot's card with their favourite vessel and titles before the match, four ways
+
+- `R176A.dc.html` (not copied yet) - Rev 176 A - Line-up: six banner cards stand side by side, team by team (recommended)
+- `R176B.dc.html` (not copied yet) - Rev 176 B - Face-off: Jade on the left, Ruby on the right, the cards angled in to the middle
+- `R176C.dc.html` (not copied yet) - Rev 176 C - One by one: each pilot's card takes the stage in turn, the rest wait on a rail
+- `R176D.dc.html` (not copied yet) - Rev 176 D - Hangar row: the hulls on a floor, each pilot's nameplate under their hull, titles above
+- `R176Notes.dc.html` (not copied yet) - Rev 176 - notes: what each option changes, what is shared, what differs from the build
+
+### Tab: Profile  (`profile`)
+
+#### Rev 178 - Your profile and how others see you: the card, your titles and record, in Friends and your faction, four ways
+
+- `R178A.dc.html` (not copied yet) - Rev 178 A - Banner: the card on the left, the record on the right, your last ten titles as a strip (recommended)
+- `R178B.dc.html` (not copied yet) - Rev 178 B - Trophy wall: the titles you have earned are the page
+- `R178C.dc.html` (not copied yet) - Rev 178 C - Dossier: the card and a column per vessel
+- `R178D.dc.html` (not copied yet) - Rev 178 D - Centre stage: the card in the middle, your numbers around it
+- `R178Seen.dc.html` (not copied yet) - Rev 178 Seen - Seen by others: each option's card in the Friends drawer and in your faction's list
+- `R178Notes.dc.html` (not copied yet) - Rev 178 - notes: what each option changes, what is shared, what differs from the build
 
 <!-- frogma.py readme: end -->

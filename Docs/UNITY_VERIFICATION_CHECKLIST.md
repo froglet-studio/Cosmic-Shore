@@ -30544,6 +30544,46 @@ in untouched code).
 - [ ] While the window is up, Y does not leave and X does nothing. While the preview is being flown, X does not open it.
 - [ ] A change made there (e.g. volume) holds after the next round loads.
 - [ ] The hub countdown launching the round while the window is open: the round loads cleanly, with no stuck window or navigation.
+## Ark Race for three squads, step 1 (2026-12-08, claude/project-thread-39pj0b-build)
+
+Not run in Unity, and not on two or three machines. Reference compile (`Tools/Build/unity_refcompile`): no error in the
+changed files. Needs a party of at least two machines; three for every squad.
+
+- [ ] Solo race: nothing changed but the end cards (podium: winner in the middle, highest) and your Ark may start on a
+  different lane (the Arks now stand Jade, Ruby, Gold on every machine).
+- [ ] Party, Your Ark page of the race: the row reads JOIN AN ARK with Jade, Ruby, Gold and a count each. Host and friend
+  each press a different Ark: both screens show the counts, and your seats show only the people of your Ark.
+- [ ] Set sail: each person's vessel and their own Ark wear their squad's colour; a friend's three Arks jump to where the
+  host's are once and then sail with them (no rubber-banding between lanes).
+- [ ] Ready: the race waits for every person; the friend's panel says the race starts when every squad is ready; the
+  countdown starts on every machine together. Host alone pressing: the race starts after 45 s anyway.
+- [ ] A friend on another Ark banks crystals at their own Ark: their Ark's hold rises on every machine; the host's
+  "Rivals" feed says "<Ark> banked N".
+- [ ] That Ark's AI crew is one vessel short per person who races for her.
+- [ ] HUD: the Rivals feed on the right (banked, passed, out, in); each standings row says "<route> - N aboard".
+- [ ] End board: podium cards; people named on their rows (you, friends, people of other squads); "N aboard" per card.
+- [ ] Other voyages in a party: still one Ark domain for everyone (the host's pick), votes still work.
+
+
+## The Lamplighter at Lastlight (2026-12-08, claude/project-thread-8nt104)
+
+Not run in Unity. Reference compile (`Tools/Build/unity_refcompile`): no error in the changed files. The new EditMode
+tests `VoyageLamplighterTests` were not run (the reference compile does not build tests).
+
+- [ ] EditMode `VoyageLamplighterTests`, `CrewMoraleTests`, `VoyageArchetypesTests`: all pass.
+- [ ] Voyages quay: ONE card "The Lamplighter at Lastlight" (not two). Open it: under the map, "What will you do?" and two
+  paths, Mend her (lit) and Strip her. Press Strip her: the giver (Cass Morrow), kind (Piracy), pay and difficulty (5)
+  change; press Mend her: back to Merrin Tal, Salvage, difficulty 3. The crew's mood list under the rewards shows who
+  each path moves.
+- [ ] With PR #2657 (archive) merged too: the card still shows beside the Gullbone Cup.
+- [ ] Mend her: at Lastlight she lies dark with about 60% of her hull gone, and her hold's crystals float around her.
+  Collect some, fly to her: they bank, her plates grow back, and each element that fills is called. All four full: she
+  relights and sails off; the end board says "The Lamplighter relit", with pay and the crew's mood line.
+- [ ] Strip her: break her plates; at her break line her hold bursts and her Lamp floats out. Take it to your Ark: "LAMP
+  BANKED", the end board has the Lamp tile, and the Lamp (artifact.aegis) is in the hold when you dock.
+- [ ] Let her clock run out on either path: "THE DARK TOOK HER", she sinks, the board says lost, nobody's mood moves by it.
+- [ ] After a won Strip, a merchant pilot loses about 4 morale (more if seated and reluctant) and a pirate gains; a pilot
+  it brings to 0 leaves at the dock (never the captain).
 
 ## Serpent seed wall: constant batches, skimmer wake, slow crystal ripple, queued Lockdown (2026-12-08, cece/youthful-albattani-x0m2t2)
 
@@ -31191,3 +31231,13 @@ Branch `claude/atlas-coop-rung`. `ScoreboardCoopRung` copies the scoreboard's mo
 Branch `claude/atlas-vessel-flower`. Code only: the scoreboard's petal line and the Hangar card's three-petal flower are built in code (no prefab edit). Not run in Unity: refcompile only.
 - [ ] Win a hull's Time game at Intensity 3 (e.g. Squirrel, Skim Race I3). The scoreboard shows "Squirrel's Time petal is lit" centred under the header rule, clear of the pilot list; Play it again and win: the line does not return. Win at I2: no line.
 - [ ] Menu > Hangar: that hull's card shows a small three-petal flower in its lower-right corner, one petal lit (TextLight), two dim (InactiveLight); it does not overlap the name / status lines at phone 390x844 and PC 16:9. Other hulls show three dim petals. Restart the app: the petal stays lit (HANGAR_DATA `Petals`).
+
+## What's new: Update 0.4, vessels retuned (Loop Atlas era.meta, 2026-12-11)
+
+Branch `claude/atlas-whats-new-vessels`. A new top entry in `Assets/Resources/WhatsNew.asset` (id 0.4) and the window's "Also" list flowing into two columns past four lines (code only). Not run in Unity: refcompile only.
+- [ ] Menu at rest after the update: What's new opens by itself once on "Vessels retuned"; the twelve Also lines stand in two columns of six, none cut short with "...", the last row clear of Close at PC 16:9 and phone 390x844. Close, restart the app: it does not open again. Settings > What's new still opens it; Update 0.3 (Voyages) still shows its three Also lines in one column and its Set sail button only when it is newest (it is not now).
+## Maelstrom hub: "Start without them" (round.party hole, 2026-12-11)
+
+Branch `claude/atlas-maelstrom-host-start`. Code only: the button is a copy of Ready made at runtime (no scene edit); place a real `startWithoutButton` in the Maelstrom scene if the copy sits badly.
+- [ ] Maelstrom with 2+ pilots (MPPM), finish a round or start fresh. One pilot readies, the other never does. After 60 s the HOST (only) sees "Start without them" by the Ready button; the guest never does. Pressing it launches the round at once.
+- [ ] In that round the unready pilot's hull flies itself (their sticks do nothing) for the whole game, scores for their team, and they are still in the party. Back in the hub the flag is gone: if they ready, the next round is theirs to fly.

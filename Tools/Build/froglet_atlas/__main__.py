@@ -451,7 +451,7 @@ def shelf_problems(views: list, data: dict | None = None) -> list[str]:
     return out
 
 
-def write(views: list[fa.View], out: Path, xref: dict):
+def write(views: list[fa.View], out: Path, xref: dict, guest: bool = False):
     if out.exists():
         shutil.rmtree(out)
     (out / "lenses").mkdir(parents=True)
@@ -502,6 +502,9 @@ def write(views: list[fa.View], out: Path, xref: dict):
     except (ValueError, OSError, ImportError) as e:
         print(f"depictions not written: {e}", file=sys.stderr)
     index["shelves"] = shelves()["shelves"]  # how the view picker groups the views (model/shelves.yaml)
+    from froglet_atlas import guest as guest_build  # noqa: PLC0415  the map outside guests open (guest.py)
+    if guest:
+        index["shelves"] = guest_build.shelves(index["shelves"])
     from froglet_atlas.subjects import SUBJECTS  # the page groups a crowded circle by studio subject (froglet_atlas/subjects.py)
     index["subjects"] = [[slug, title, words] for slug, title, _, words in SUBJECTS]
     from froglet_atlas import findindex  # noqa: PLC0415  Find's index over every view (findindex.py, VIEWS.md 4.3)
@@ -509,11 +512,12 @@ def write(views: list[fa.View], out: Path, xref: dict):
     (out / findindex.FILE).write_text(findindex.encode(fx))
     index["find"] = f"views/{findindex.FILE}"
     from froglet_atlas import tour  # noqa: PLC0415  the first-run tour and the ? keys panel (model/tour.yaml)
-    index["tour"] = tour.page_json()
+    index["tour"] = guest_build.tour(tour.page_json(), {v.id for v in views})
     (out / "atlas.json").write_text(json.dumps(index, separators=(",", ":"), ensure_ascii=False))
     (out / "workbenches.json").write_text(json.dumps(workbenches(), separators=(",", ":"), ensure_ascii=False))
     from froglet_atlas import access  # noqa: PLC0415  who may do what (model/access.yaml, ACCESS.md)
-    (out / "access.json").write_text(json.dumps(access.page_json(access.load()), separators=(",", ":"), ensure_ascii=False))
+    if not guest:  # the roster with Claude user ids stays off the guest map (guest.py)
+        (out / "access.json").write_text(json.dumps(access.page_json(access.load()), separators=(",", ":"), ensure_ascii=False))
     # Amoebius test scenes for the cards' Test scenes section (the tests view's generator owns the catalogue)
     tests = sys.modules.get("froglet_atlas.views.tests")
     if tests is None:
@@ -887,15 +891,38 @@ def self_test() -> int:
            and list(cr["rn"]) == ["builtBy", "read"] and not validate(cv))
     print(("  ok   " if got else "  FAIL ") + "card order: who worked on it and the docs first, weak links last and never a repeat")
     ok &= got
+    tv = fa.View("tests", "Tests", "tests")
+    tv.add("scene:A/I1", "scene", "A, I1", "tests", m={"signoffs": 1})
+    tv.add("scene:A/I2", "scene", "A, I2", "tests")
+    tv.add("qa:a", "qa", "QA a", "tests")
+    gv2 = fa.View("games", "Games", "games")
+    gv2.add("G:A", "game", "A", "games", r={"testedBy": ["scene:A/I1", "scene:A/I2", "qa:a"]})
+    cards.apply([tv, gv2])
+    line = dict(gv2.records["G:A"].get("f") or []).get("Tested by")
+    got = line == "3 checks: 2 scenes, 1 QA item; 1 of 2 scenes flown"
+    print(("  ok   " if got else "  FAIL ") + f"card order: a Tested by box gets a one-line summary ({line})")
+    ok &= got
     pv, gm = fa.View("people", "People", "people"), fa.View("games", "Games", "games")
     pv.add("P:X", "person", "X", "people")
     pv.lens_add("effort-hours", "E", {"f:Assets/_Scenes/MinigameSharkHunt.unity": 3.0},
                 by={"f:Assets/_Scenes/MinigameSharkHunt.unity": {"P:X": 3.0}})
     gm.add("G:SharkHunt", "game", "Shark Hunt", "games")
-    workedon.apply([pv, gm])
+    workedon.apply([pv, gm], team={"x": "X", "xhandle": "X"})
     got = (pv.records["P:X"].get("r", {}).get("builtGames") == ["G:SharkHunt"]
            and gm.records["G:SharkHunt"].get("r", {}).get("builtBy") == ["P:X"] and not validate(pv))
     print(("  ok   " if got else "  FAIL ") + "worked on: a person's changed scene leads to the game card, and back")
+    ok &= got
+    pv, gm = fa.View("people", "People", "people"), fa.View("games", "Games", "games")
+    pv.add("P:X", "person", "X", "people")
+    f = "f:Assets/_Scenes/MinigameSharkHunt.unity"
+    pv.lens_add("effort-hours", "E", {f: 9.0},
+                by={f: {"P:X": 2.0, "P:xhandle": 2.0, "P:unattributed": 3.0, "P:someone": 1.0, "P:octo": 1.0}})
+    gm.add("G:SharkHunt", "game", "Shark Hunt", "games")
+    workedon.apply([pv, gm], team={"x": "X", "xhandle": "X"})
+    g = gm.records["G:SharkHunt"]
+    got = (g["r"]["builtBy"] == ["P:X"] and g["rn"]["builtBy"] == ["4.0 h"]
+           and ["Others who worked on it", "other contributors (2), 2.0 h"] in g.get("f", []))
+    print(("  ok   " if got else "  FAIL ") + "worked on: a GitHub login maps to its person, unattributed is dropped, the rest are other contributors")
     ok &= got
     from froglet_atlas import history_snapshot as hsnap  # noqa: PLC0415
     lz = {"effort": {"d:A/B": 2.0, "lane:x": 1.0}, "top": {"d:A": "Yash"}}
@@ -1053,6 +1080,39 @@ def self_test() -> int:
     print(("  ok   " if got else "  FAIL ") + "for you: a person's card holds the insights on what they own (and not "
           "the others), what they own, and the view opens first")
     ok &= bool(got)
+    from froglet_atlas import guest as guest_build, tour  # noqa: PLC0415  the guest build (guest.py)
+    import tempfile  # noqa: PLC0415
+    gt = fa.View("team", "T", "team")
+    gt.add("P:Garrett", "person", "Garrett", "team", m={"queue": 1})
+    gt.add("team/approvals", "group", "Approvals", "team")
+    gt.add("approval:a1", "approval", "A change", "team/approvals")
+    gt.add("team/handoffs", "group", "Hand-offs", "team")
+    gt.add("handoff:h1", "handoff", "Toy: Caleb to Garrett", "team/handoffs")
+    gt.rel("P:Garrett", "handoffs", "handoff:h1", reverse=False)
+    gt.rel("P:Garrett", "queue", "approval:a1", reverse=False)
+    gt.lens_add("approval-queue", "Approval entries", {"P:Garrett": 1})
+    gt.lens = "approval-queue"
+    gv = [gt]
+    gx, _ = link_views(gv)
+    foryou.apply(gv, gx)
+    had_fy = any(v.id == "foryou" for v in gv)
+    guest_build.strip(gv, gx)
+    with tempfile.TemporaryDirectory() as td:
+        write(gv, Path(td) / "views", gx, guest=True)
+        leaked = guest_build.leaks(td)
+        (Path(td) / "views" / "access.json").write_text("{}")
+        caught = guest_build.leaks(td)
+    gtour = guest_build.tour(tour.page_json(), {v.id for v in gv})
+    got = (had_fy and not leaked and any("access.json" in e for e in caught)
+           and not any(i.startswith(("fy:", "approval:", "handoff:")) for v in gv for i in v.records)
+           and not any(i.startswith("fy:") for i in gx) and "queue" not in (gt.records["P:Garrett"].get("m") or {})
+           and not gt.records["P:Garrett"].get("r") and not gt.lenses
+           and not any(s.get("needs") == "foryou" for s in gtour["steps"]) and any(s.get("unless") for s in gtour["steps"])
+           and not any("foryou" in sh["views"] for sh in guest_build.shelves(shelves()["shelves"])))
+    print(("  ok   " if got else "  FAIL ") + "guest build: no For you view, fy: id, approval queue, hand-off or "
+          "views/access.json, the tour's For you step is swapped for the views step, and the leak check sees access.json"
+          + ("" if got else f": {leaked}"))
+    ok &= bool(got)
     from froglet_atlas import findindex  # noqa: PLC0415
     bad = findindex.self_test()
     print(("  ok   " if not bad else "  FAIL ") + "find index: twins are one row homed where their kind lives, ids round-trip, no bodies"
@@ -1092,9 +1152,13 @@ def main(argv=None) -> int:
     ap.add_argument("--top", type=int, default=25, help="insights: how many findings to print (0 = all)")
     ap.add_argument("--group", help="insights: only one kind of action (e.g. docs, promised, blind)")
     ap.add_argument("--no-github", action="store_true", help="fetch-history: reuse the PR cache, fetch no PRs")
+    ap.add_argument("--guest", action="store_true", help="build: the map outside guests open (the claude.ai map): no For "
+                    "you view, no views/access.json, no approval queues or hand-offs (froglet_atlas/guest.py). --web is always full")
     ap.add_argument("--keep-going", action="store_true", help="skip a generator that fails")
     ap.add_argument("--out", default=str(fa.OUT))
     a = ap.parse_args(argv)
+    if a.guest and a.web:
+        ap.error("--guest is for the claude.ai map (--html); the site for our own servers (--web) is always the full build")
     if a.cmd == "self-test":
         return self_test()
     if a.cmd == "labs":  # where every lab page lives (Docs/LoopAtlas/labs/labs.yaml) and which still need a home
@@ -1229,24 +1293,35 @@ def main(argv=None) -> int:
           f"({time.time() - t2:.1f}s)")
     wo = workedon.apply(views)
     print(f"worked on: {wo.get('people', 0)} people, {wo.get('things', 0)} things with who worked on them")
-    from froglet_atlas import foryou  # noqa: PLC0415  the For you view, read from every other view (foryou.py)
-    fy = foryou.apply(views, xref)
-    ferr = validate(fy)
-    for e in ferr[:20]:
-        print("  ERROR " + e, file=sys.stderr)
-    if ferr:
-        return 1
-    print(f"for you: {sum(1 for i in fy.records if i.startswith('fy:person/'))} people's days, "
-          f"{sum(1 for r in fy.records.values() if r['k'] == 'change')} things changed")
+    if a.guest:  # the map outside guests open: no For you, no approval queues or hand-offs (guest.py)
+        from froglet_atlas import guest as guest_build  # noqa: PLC0415
+        g = guest_build.strip(views, xref)
+        print(f"guest build: left out {g['views']} view, {g['records']} records, {g['links']} links, views/access.json")
+    else:
+        from froglet_atlas import foryou  # noqa: PLC0415  the For you view, read from every other view (foryou.py)
+        fy = foryou.apply(views, xref)
+        ferr = validate(fy)
+        for e in ferr[:20]:
+            print("  ERROR " + e, file=sys.stderr)
+        if ferr:
+            return 1
+        print(f"for you: {sum(1 for i in fy.records if i.startswith('fy:person/'))} people's days, "
+              f"{sum(1 for r in fy.records.values() if r['k'] == 'change')} things changed")
     from froglet_atlas import cards  # noqa: PLC0415  last: every card best first (VIEWS.md 4.1)
     co = cards.apply(views)
     print(f"card order: {co['reordered']} cards reordered, {co['sorted']} task lists live first, "
-          f"{co['dropped']} repeated weak links dropped")
+          f"{co['dropped']} repeated weak links dropped, {co['summed']} Tested by boxes summed up")
     out = Path(a.out)
-    write(views, out, xref)
+    write(views, out, xref, guest=a.guest)
     print(f"wrote {out}")
     if a.html:
         write_html(out, Path(a.html))
+        if a.guest:
+            bad = guest_build.leaks(Path(a.html))
+            for e in bad[:20]:
+                print("  ERROR guest build: " + e, file=sys.stderr)
+            if bad:
+                return 1
     if getattr(a, "web", None):
         write_html(out, Path(a.web), web=True)
     return 0

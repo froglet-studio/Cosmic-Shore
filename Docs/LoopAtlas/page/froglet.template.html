@@ -238,6 +238,8 @@ table.mx td:first-child{font-weight:700;white-space:nowrap}
 #legend .cats{display:flex;flex-wrap:wrap;gap:3px 4px;margin:5px 0 3px;pointer-events:auto}
 #legend .cat{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;padding:2px 8px;font:inherit;font-size:11px;cursor:pointer}
 #legend .cat:hover,#legend .cat.on{border-color:var(--sel)}#legend .cat.off{opacity:.45}
+#legend .cathead{all:unset;display:inline-flex;align-items:center;gap:5px;pointer-events:auto;cursor:default}#legend .cathead .fold{display:none}
+@media (max-width:640px){#legend .cathead{cursor:pointer;min-height:24px}#legend .cathead .fold{display:inline;color:var(--soft)}#legend.catfold{border-radius:999px;padding:2px 10px}#legend.catfold .cats,#legend.catfold .catnote{display:none}}
 #status{position:absolute;right:10px;top:10px;font-size:12px;color:var(--soft);background:color-mix(in srgb,var(--deep) 80%,transparent);padding:3px 8px;border-radius:6px;pointer-events:none}
 #hint{position:absolute;right:10px;bottom:44px;font-size:12px;color:var(--off);pointer-events:none;text-align:right}
 aside{border-left:1px solid var(--line);background:var(--deep);overflow:auto;padding:14px 16px 40px;min-height:0}
@@ -2910,7 +2912,16 @@ let lastPulse = 0;
 function frame(now) { if (S.anim) S.anim(now); if (pulseOn && !document.hidden && now - lastPulse > 50) { lastPulse = now; dirty = true; } if (dirty) { dirty = false; pulseOn = false; draw(); crumbs(); dock(); loopChrome(); } requestAnimationFrame(frame); }
 
 // ------------------------------------------------------------------------------------------------ selection, panel, crumbs
-function setSel(p) { S.sel = p && p.kind === 'card' ? p.par : p; renderPanel(); dirty = true; }
+function setSel(p) { S.sel = p && p.kind === 'card' ? p.par : p; renderPanel(); dirty = true; selHash(); }
+// Opening a card writes #<view>/<id>, so Back returns to the card you had open; hovering and zooming never do.
+// Inside showView's own flight (a link into another view) the entry it pushed is replaced; Back itself writes nothing.
+let histMute = false, histInShow = false;
+function selHash() {
+  if (histMute || !S.sel || !S.view) return;
+  const V = A.views[S.view], id = S.sel.id, h = '#' + S.view + (id && V && id !== V.man.root ? '/' + id : '');
+  try { if (decodeURIComponent(location.hash) === decodeURIComponent(h)) return;
+    if (histPush && !histInShow) history.pushState(null, '', h); else history.replaceState(null, '', h); } catch (e) {}
+}
 function chainOf(p) { const a = []; for (let q = p; q; q = q.par) a.unshift(q); return a; }
 let lastCrumb = '';
 function crumbs() {
@@ -3069,6 +3080,8 @@ function relBoxes(p, r, shown) {
     if (!items.length) continue;
     items.forEach(id => shown.add(id));
     h += `<h2>${esc(relLabel(p.vid, name))} · ${items.length}</h2>`;
+    const sum = name === 'testedBy' && (r.f || []).find(f => f && f[0] === 'Tested by');  // its one-line summary (cards.py)
+    if (sum && sum[1]) h += `<p class="muted" style="margin:0 0 6px">${esc(sum[1])}</p>`;
     if (notes) { const row = i => relNoteRow(items[i], p, r, notes[i]); const all = items.map((_, i) => row(i)).join('');
       h += `<div class="rnlist">${items.length <= CARD_CAP + 2 ? all : items.slice(0, CARD_CAP).map((_, i) => row(i)).join('') + moreBtn(all, items.length)}</div>`; continue; }
     const groups = items.length > 14 ? kindGroups(items, p) : [];
@@ -3146,6 +3159,7 @@ async function descend(root, chain) {
   return p;
 }
 function rootPlace(vid) { const V = A.views[vid]; return mkPlace(null, {kind: 'node', id: V.man.root, vid, w: 1}); }
+let histPush = false;  // after the boot, moving from one view to another adds a history entry, so Back returns to it (a #view/id or #go/ link is replaced, never pushed past)
 async function showView(vid, focusIds) {
   if (!A.views[vid]) vid = A.order[0].id;
   S.view = vid; markTab(); fillLens();
@@ -3155,22 +3169,25 @@ async function showView(vid, focusIds) {
   const root = rootPlace(vid);
   S.anchor = root; S.ax = S.W / 2; S.ay = fitY(); S.ar = fitR(); S.sel = root;
   $('#status').textContent = viewName(vid) + ' · ' + (A.views[vid].meta.count || '') + ' things';
-  try { if (location.hash.slice(1) !== vid) history.replaceState(null, '', '#' + vid); } catch (e) {}
+  try { const was = decodeURIComponent(location.hash.slice(1)); if (was !== vid && !histMute) { if (histPush && A.views[was.split('/')[0]]) history.pushState(null, '', '#' + vid); else history.replaceState(null, '', '#' + vid); } } catch (e) {}
   try { localStorage.setItem('fa.view', vid); } catch (e) {}
   renderPanel(); legend(); dirty = true;
-  for (const id of focusIds || []) {
-    const holds = A.views[vid].code ? (isCodeId(id) || id.startsWith('L:')) : !!(A.views[vid].recs && A.views[vid].recs[id]);
-    if (!holds) continue;
-    const chain = await pathTo(vid, id); if (!chain || chain[0] !== A.views[vid].man.root) continue;
-    const target = await descend(root, chain); flyTo(target); return true;
-  }
+  histInShow = true;
+  try {
+    for (const id of focusIds || []) {
+      const holds = A.views[vid].code ? (isCodeId(id) || id.startsWith('L:')) : !!(A.views[vid].recs && A.views[vid].recs[id]);
+      if (!holds) continue;
+      const chain = await pathTo(vid, id); if (!chain || chain[0] !== A.views[vid].man.root) continue;
+      const target = await descend(root, chain); flyTo(target); return true;
+    }
+  } finally { histInShow = false; }
   return false;
 }
 function equivalents(p) {
   const out = []; for (let q = p; q; q = q.par) { if (q.kind !== 'node') continue; out.push(q.id); const r = rec(q.vid, q.id); if (r && r.x) out.push(...r.x); if (r && r.path) out.push('f:' + r.path, 'd:' + r.path); }
   return out;
 }
-function openIn(vid, id) { showView(vid, [id]); }
+function openIn(vid, id) { return showView(vid, [id]); }
 function switchView(vid) { const eq = S.sel ? equivalents(S.sel) : []; showView(vid, eq); }
 // ------------------------------------------------------------------------------------------------ view picker
 // The bar holds the view you are in and the ones you used last. The picker (click the view's name, or press V) lays
@@ -3337,13 +3354,19 @@ function catCardHTML(p, L) {
 function catLegend(el, L) {
   const n = catCounts(L), ord = catOrder(L, n), top = ord.length > 12 ? ord.slice(0, 12) : ord, more = ord.length - top.length;
   if (S.catPick != null && !n[S.catPick]) S.catPick = null;
-  el.innerHTML = `<b>${esc(L.name)}</b><div class="cats">${top.map(c => `<button type="button" class="cat${S.catPick === c ? ' on' : ''}${S.catPick != null && S.catPick !== c ? ' off' : ''}" data-cat="${esc(c)}" title="${esc(((L.categories || []).find(d => d.name === c) || {}).d || 'Light these and dim the rest')}"><i class="sw" style="background:${catColor(L, c)}"></i>${esc(catLabel(L, c))} <span class="muted">${n[c]}</span></button>`).join('')}${more ? `<span class="muted">+${more} more</span>` : ''}</div>` +
-    `<div class="muted" style="font-size:11px">${S.catPick != null ? 'showing ' + esc(catLabel(L, S.catPick)) + ' · click it again for all · ' : 'click a category to light it · '}<i class="sw" style="background:var(--ramp-none)"></i> no value${L.rollup !== 'none' ? ' · a container wears its largest share, its rim ring shows them all' : ''}</div>`;
+  // on a phone the key folds to a one-line chip (the lens and the category lit) so it does not cover the map; tap to open
+  let fold = true; try { fold = localStorage.getItem('fa.catkey') !== '1'; } catch (x) {}
+  el.classList.toggle('catfold', fold);
+  const pick = S.catPick != null ? ` <span class="muted">· ${esc(catLabel(L, S.catPick))}</span>` : '';
+  el.innerHTML = `<button type="button" class="cathead" aria-expanded="${!fold}"><b>${esc(L.name)}</b>${pick}<span class="fold" aria-hidden="true">${fold ? '▸' : '▾'}</span></button><div class="cats">${top.map(c => `<button type="button" class="cat${S.catPick === c ? ' on' : ''}${S.catPick != null && S.catPick !== c ? ' off' : ''}" data-cat="${esc(c)}" title="${esc(((L.categories || []).find(d => d.name === c) || {}).d || 'Light these and dim the rest')}"><i class="sw" style="background:${catColor(L, c)}"></i>${esc(catLabel(L, c))} <span class="muted">${n[c]}</span></button>`).join('')}${more ? `<span class="muted">+${more} more</span>` : ''}</div>` +
+    `<div class="muted catnote" style="font-size:11px">${S.catPick != null ? 'showing ' + esc(catLabel(L, S.catPick)) + ' · click it again for all · ' : 'click a category to light it · '}<i class="sw" style="background:var(--ramp-none)"></i> no value${L.rollup !== 'none' ? ' · a container wears its largest share, its rim ring shows them all' : ''}</div>`;
   el.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { S.catPick = S.catPick === b.dataset.cat ? null : b.dataset.cat; catLegend(el, L); dirty = true; });
+  el.querySelector('.cathead').onclick = () => { if (!matchMedia('(max-width:640px)').matches) return; try { localStorage.setItem('fa.catkey', fold ? '1' : '0'); } catch (x) {} catLegend(el, L); };
 }
 function legend() {
   const el = $('#legend'), L = lensData();
   $('#stage').classList.toggle('lenson', !!L);  // a lens's key shows even where the view's own key is folded away (Loops)
+  el.classList.remove('catfold');
   if (isCat(L)) { catLegend(el, L); return; }
   if (L) { const d = legendDomain(L); el.innerHTML = `<b>${esc(L.name)}</b><div class="bar" style="background:linear-gradient(90deg,${RAMP.join(',')})"></div><div class="row"><span>${esc(fmtVal(d.lo, L))}</span><span>${esc(fmtVal(d.hi, L))}</span></div><div class="muted" style="font-size:11px">each ring against its neighbours: the brightest holds the most there · <i class="sw" style="background:var(--ramp-none)"></i> no value${L.rollup && L.rollup !== 'none' ? ' · parents ' + esc(L.rollup) + ' their children' : ''}</div>`; return; }
   if (S.lens && S.lens[0] === '@') { el.innerHTML = paintLegend(); return; }
@@ -4117,19 +4140,21 @@ function findRender() {
   box.innerHTML = h || `<p class="muted" style="padding:10px">Nothing found for “${esc(FX.q)}”. Find searches the names, other names and ids in every view; try fewer letters${f.vs || f.ks ? ' or drop the in: or kind: filter' : ''}.</p>`;
   box.style.display = 'block';
   FX.hi = Math.min(FX.hi, Math.max(0, FX.items.length - 1)); findHi(false);
-  box.querySelectorAll('[data-i]').forEach(b => b.onclick = e => { const t = e.target.closest('[data-tw]'); if (t) { findClose(); openIn(t.dataset.tw, t.dataset.id); return; } findPick(+b.dataset.i); });
+  box.querySelectorAll('[data-i]').forEach(b => b.onclick = e => { const t = e.target.closest('[data-tw]'); if (t) { findClose(); findDone(); openIn(t.dataset.tw, t.dataset.id); return; } findPick(+b.dataset.i); });
 }
 function findHi(scroll) {
   document.querySelectorAll('#results [data-i]').forEach(b => { const on = +b.dataset.i === FX.hi; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); if (on && scroll) b.scrollIntoView({block: 'nearest'}); });
 }
 function findClose() { $('#results').style.display = 'none'; $('#find').blur(); }
+// After a pick the box empties (the card you opened is the answer); ArrowUp in the empty box brings the query back.
+function findDone() { const el = $('#find'); if (FX.q) FX.last = FX.q; el.value = ''; FX.q = ''; FX.only = null; }
 function findPick(i) {
   const it = FX.items[i]; if (!it) return;
   if (it.kind === 'only') { FX.only = it.v; FX.hi = 1; findRender(); $('#results').scrollTop = 0; $('#find').focus(); return; }
   if (it.kind === 'back') { FX.only = null; FX.hi = 0; findRender(); $('#find').focus(); return; }
   if (it.kind === 'complete') { const el = $('#find'), v = el.value, at = v.lastIndexOf(it.tok);
     el.value = (at >= 0 ? v.slice(0, at) : v + ' ') + it.text + ' '; el.focus(); find(el.value); return; }
-  findClose();
+  findClose(); findDone();
   if (it.kind === 'view') switchView(it.v); else openIn(it.r.v, it.r.id);
 }
 let findTimer = 0;
@@ -4145,6 +4170,7 @@ $('#find').addEventListener('focus', e => { loadFind(); if (FX.q.length >= 2 && 
 $('#ctlmore').onclick = e => { const h = document.querySelector('header'), on = h.classList.toggle('more'); e.currentTarget.setAttribute('aria-expanded', on); e.currentTarget.textContent = on ? 'Less' : 'More'; resize(); };
 $('#find').addEventListener('keydown', e => {
   const open = $('#results').style.display === 'block';
+  if (e.key === 'ArrowUp' && !open && !e.target.value && FX.last) { e.target.value = FX.last; find(FX.last); e.preventDefault(); return; }
   if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && open) { FX.hi = Math.max(0, Math.min(FX.items.length - 1, FX.hi + (e.key === 'ArrowDown' ? 1 : -1))); findHi(true); e.preventDefault(); }
   if (e.key === 'Enter' && open) { findPick(FX.hi); e.preventDefault(); }
   if (e.key === 'Escape') { if (FX.only) { FX.only = null; findRender(); } else if (open) $('#results').style.display = 'none'; else e.target.blur(); e.preventDefault(); }
@@ -4195,7 +4221,7 @@ const WHEN0 = Date.UTC(2022, 0, 1);
 $('#when').oninput = e => { const v = +e.target.value; if (v >= 1000) { S.when = null; $('#whenlbl').textContent = 'now'; } else { const d = new Date(WHEN0 + (Date.now() - WHEN0) * v / 1000).toISOString().slice(0, 10); S.when = d; $('#whenlbl').textContent = d; } dirty = true; };
 function relayout() { const eq = S.sel ? [S.sel.id].concat(equivalents(S.sel)) : []; showView(S.view, eq.filter(Boolean)); }
 window.addEventListener('resize', () => { resize(); if (S.anchor) reanchor(); });
-window.addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)), c = h.indexOf('/'); if (h.startsWith('go/')) { goId(h.slice(3)); return; } if (c > 0 && A.views[h.slice(0, c)]) { openIn(h.slice(0, c), h.slice(c + 1)); return; } if (h && A.views[h] && h !== S.view) switchView(h); });
+window.addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)), c = h.indexOf('/'); if (h.startsWith('go/')) { goId(h.slice(3)); return; } if (c > 0 && A.views[h.slice(0, c)]) { if (S.view === h.slice(0, c) && S.sel && S.sel.id === h.slice(c + 1)) return; histMute = true; openIn(h.slice(0, c), h.slice(c + 1)).finally(() => { histMute = false; }); return; } if (h && A.views[h] && h !== S.view) { histMute = true; showView(h, []).finally(() => { histMute = false; }); } else if (h && h === S.view && S.sel && S.sel.id !== A.views[h].man.root) { histMute = true; showView(h, []).finally(() => { histMute = false; }); } });
 // the scheme picker (or Claude's light and dark) changed the worn colours: repaint the map, its key and the card
 window.addEventListener('atlas-scheme', () => { readCSS(); A.roll = {}; A.dom = {}; if (A.index) { legend(); renderPanel(); } dirty = true; });
 new MutationObserver(() => { readCSS(); dirty = true; }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
@@ -4210,7 +4236,10 @@ window.__fa = {state: () => ({view: S.view, sel: S.sel && (S.sel.id || S.sel.lab
 // opens that card and only offers the tour in a toast; anything the person does first (click, key, scroll) puts it off
 // to the next visit. Esc skips, ? reopens it and lists every key.
 const TOUR = {on: false, i: 0, root: null, last: null, help: null};
-function tourDoc() { return (A.index && A.index.tour) || null; }
+function tourDoc() {  // a step that `needs` a view this map lacks (the guest map has no For you) is skipped; `unless` stands in
+  const d = A.index && A.index.tour; if (!d) return null;
+  return Object.assign({}, d, {steps: (d.steps || []).filter(s => (!s.needs || A.views[s.needs]) && !(s.unless && A.views[s.unless]))});
+}
 function tourSeen() { try { return localStorage.getItem('fa.tour') === '1'; } catch (e) { return true; } }  // no storage: never nag
 function tourMark() { try { localStorage.setItem('fa.tour', '1'); } catch (e) {} }
 function tourText(t) { return esc(String(t || '').replace(/\{views\}/g, String(A.order.length))); }
@@ -4287,6 +4316,8 @@ function tourKey(e) {
   if (!TOUR.on) return;
   if (e.key === 'Tab') { const f = [...TOUR.root.querySelectorAll('button')], k = f.indexOf(document.activeElement);  // focus stays in the bubble
     f[(k + (e.shiftKey ? f.length - 1 : 1) + f.length) % f.length].focus(); e.preventDefault(); e.stopPropagation(); return; }
+  // a key the tour itself names (V, / and Ctrl+K) ends it and reaches the page, so pressing it does what the step says
+  if (!e.altKey && ((!e.ctrlKey && !e.metaKey && /^[vV/]$/.test(e.key)) || ((e.ctrlKey || e.metaKey) && /^[kK]$/.test(e.key)))) { tourEnd(); return; }
   e.stopPropagation();  // the atlas under the tour hears no key while it is open
   if (e.key === 'Escape') { tourEnd(); e.preventDefault(); }
   else if (e.key === 'ArrowRight') { tourGo(TOUR.i + 1); e.preventDefault(); }
@@ -4338,8 +4369,9 @@ window.__fa.tour = {start: tourStart, end: tourEnd, help: tourHelp, state: () =>
   if (S.lens) { $('#lens').value = S.lens; legend(); }
   if (deep) openIn(start, deep);
   else if (h0.startsWith('go/')) goId(h0.slice(3));
-  else if (!h0) await landForYou(start).catch(() => {});
+  else if (!h0 || h0 === 'foryou') await landForYou(start).catch(() => {});  // a reload keeps #foryou: land on your card again
   tourBoot(!!deep || h0.startsWith('go/'));
+  histPush = true;
 })();
 // For you (views/foryou: foryou.py): with no link naming a view, open on the signed-in person's card, or the name
 // picked here last time. A guest, or someone the roster does not name, stays where they were.
