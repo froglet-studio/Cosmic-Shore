@@ -2625,7 +2625,11 @@ function drawPlace(p, X, Y, R, depth) {
   const fill = fillOf(p);
   const r = p.kind === 'node' ? rec(p.vid, p.id) : null;
   g.globalAlpha = dim ? 0.25 : 1;
-  const sh = r ? shapeOf(p.vid, r.k, p.id) : 'circle', ly = lyOf(r);
+  const sh0 = r ? shapeOf(p.vid, r.k, p.id) : 'circle', ly = lyOf(r);
+  // an open container is always a circle, so what it holds stays inside its outline; its own shape (a page, a tool, a
+  // person) rides as a small badge on the upper-left rim
+  const badge = p.kind === 'node' && r && r.c && r.c.length && R > 40 && !/^(circle|risk|question)$/.test(sh0) && p.vid !== 'loops' ? sh0 : null;
+  const sh = badge ? 'circle' : sh0;
   if (p.kind === 'box') { g.beginPath(); g.arc(X, Y, R, 0, 6.2832); g.setLineDash([Math.max(2, R / 30), Math.max(3, R / 20)]); g.strokeStyle = CSS.soft; g.lineWidth = 1; g.stroke(); g.setLineDash([]); }
   else if (p.kind === 'card') { g.beginPath(); g.arc(X, Y, R, 0, 6.2832); g.fillStyle = CSS.surf; g.globalAlpha = dimmed(p.par) ? 0.3 : 0.92; g.fill(); g.globalAlpha = 0.9; g.strokeStyle = CSS.line; g.lineWidth = 1; g.stroke(); }
   else {
@@ -2640,6 +2644,7 @@ function drawPlace(p, X, Y, R, depth) {
     const st = r && statusColor(p.vid, r.st);
     if (st && R > 5 && p.kind === 'node') { g.globalAlpha = dim ? 0.3 : 0.85; g.lineWidth = Math.max(1, Math.min(2.5, R / 40)); shapePath(sh, X, Y, Rs + Math.max(2, Math.min(6, R * 0.05))); g.strokeStyle = st; g.stroke(); }
     if (p.kind === 'node') { g.globalAlpha = dim ? 0.3 : 0.9; g.strokeStyle = tone || CSS.line; shapeMark(sh, X, Y, Rs); }
+    if (badge) { const bx = X - R * 0.7071, by = Y - R * 0.7071, br = Math.max(5, Math.min(13, R * 0.08)); shapePath(badge, bx, by, br); g.globalAlpha = dim ? 0.3 : 1; g.fillStyle = CSS.bg; g.fill(); g.fillStyle = tone || CSS.surf; g.globalAlpha = dim ? 0.2 : 0.5; g.fill(); g.globalAlpha = dim ? 0.3 : 0.95; g.lineWidth = 1; g.strokeStyle = tone || CSS.line; g.stroke(); shapeMark(badge, bx, by, br); }
     const rk = r && r.r && r.r.risks; if (rk && rk.length && R > 6) rimRisks(X, Y, Rs, rk.length);
     const qk = r && r.r && r.r.questions; if (qk && qk.length && R > 6) rimQuestions(X, Y, Rs, qk.length);
   }
