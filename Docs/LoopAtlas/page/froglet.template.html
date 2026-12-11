@@ -536,7 +536,11 @@ function sheet(i) {
   return im.complete && im.naturalWidth ? im : null;
 }
 const OWN = {};
-let ICONS = null; const iconsReady = fetch('icons.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { ICONS = j; ping(); if (typeof S !== 'undefined' && S.sel) renderPanel(); });
+function getBundle(name) {  // a picture bundle; past 80 pictures it is {__parts: [...]} and the parts are merged
+  const get = f => fetch(f).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  return get(name).then(j => j && Array.isArray(j.__parts) ? Promise.all(j.__parts.map(get)).then(ps => Object.assign({}, ...ps)) : (j || {}));
+}
+let ICONS = null; const iconsReady = getBundle('icons.json').then(j => { ICONS = j; ping(); if (typeof S !== 'undefined' && S.sel) renderPanel(); });
 // asset previews and meshes ride in two bundles (the artifact holds at most 512 files), each fetched when first needed
 // previews/ (asset stills), portraits/ (pilot avatars, on the map) and scenes/ (pilot scenes, on the card) each ride in
 // their own bundle, fetched the first time one of its pictures is needed: detail rises as you zoom in.
@@ -553,7 +557,7 @@ function picURL(src) {
   if (m) {
     const b = m[1];
     if (PICS[b]) return PICS[b][src] || '';
-    if (!picLoad[b]) picLoad[b] = fetch(b + '.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { PICS[b] = j; ping(); if (typeof S !== 'undefined' && S.sel && document.querySelector('#panel img[src=""], .plate img[src=""]')) renderPanel(); });
+    if (!picLoad[b]) picLoad[b] = getBundle(b + '.json').then(j => { PICS[b] = j; ping(); if (typeof S !== 'undefined' && S.sel && document.querySelector('#panel img[src=""], .plate img[src=""]')) renderPanel(); });
     return '';
   }
   return (ICONS && ICONS[src]) || (ICONS ? src : '');

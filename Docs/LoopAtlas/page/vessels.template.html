@@ -362,7 +362,11 @@ function render() {
 // the workbench's own: where they disagree, the cell says so. An icon opens its asset card on the atlas, where it is
 // inspected where it is used and changed (propose, plan, enact).
 const ASSET_URL = id => 'index.html#assets/' + encodeURIComponent(id);
-let ICONS = null; fetch('icons.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { ICONS = j; if (S.v && !S.edit) render(); });
+function getBundle(name) {  // a picture bundle; past 80 pictures it is {__parts: [...]} and the parts are merged
+  const get = f => fetch(f).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  return get(name).then(j => j && Array.isArray(j.__parts) ? Promise.all(j.__parts.map(get)).then(ps => Object.assign({}, ...ps)) : (j || {}));
+}
+let ICONS = null; getBundle('icons.json').then(j => { ICONS = j; if (S.v && !S.edit) render(); });
 function iconImg(path, size) { const k = 'icons/' + String(path || '').replace(/^Assets\//, ''); return path ? `<img class="ic" src="${esc((ICONS && ICONS[k]) || (ICONS ? k : ''))}" width="${size}" height="${size}" alt="" title="${esc(path)}">` : ''; }
 function iconCell(row) {
   const ic = row && row.icon; if (!ic) return '<span class="locked">LOCKED: no icon</span>';

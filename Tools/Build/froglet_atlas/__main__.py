@@ -442,6 +442,7 @@ def bundle_previews(html_dir: Path) -> None:
     """previews/*.png -> previews.json (data URLs) and meshes/*.json -> meshes.json, keyed by their served path: the
     map artifact holds at most 512 files, so the ~550 asset previews ship as two files the page fetches when needed."""
     import base64
+    import vessel_rework  # write_bundle: picture bundles past 80 split into parts
     pic = lambda f: ("data:image/jpeg;base64," if f.suffix == ".jpg" else "data:image/png;base64,") + \
         base64.b64encode(f.read_bytes()).decode()  # noqa: E731
     for folder, bundle, read in (("previews", "previews.json", pic), ("portraits", "portraits.json", pic),
@@ -450,9 +451,13 @@ def bundle_previews(html_dir: Path) -> None:
         if not root.exists():
             continue
         out = {f"{folder}/{f.name}": read(f) for f in sorted(root.iterdir()) if f.is_file()}
-        (html_dir / bundle).write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+        if folder == "meshes":  # mesh data, not pictures: one file
+            (html_dir / bundle).write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+            files = [bundle]
+        else:
+            files = vessel_rework.write_bundle(html_dir, bundle, out)
         shutil.rmtree(root)
-        print(f"bundled {len(out)} files into {bundle}")
+        print(f"bundled {len(out)} files into {bundle}" + (f" ({len(files)} parts)" if len(files) > 1 else ""))
 
 
 PICS_PER_BUNDLE = 80
