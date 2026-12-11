@@ -441,7 +441,23 @@ function tryGroups(vid, named, key) {
   const other = gs.find(g => g[0] == null); if (other && other[1].length > named.length * 0.35) return null;
   return gs;
 }
-const NAME_STOP = new Set('the a an of and or to for in on with by from at is it its as be this that into per vs via new old not no all any each one two three use uses used file files data view views asset assets prefab prefabs mat shader py cs json md yaml yml png variant copy page linked'.split(' '));
+const NAME_STOP = new Set(('the a an of and or to for in on with by from at is it its as be this that into per vs via new old not no all any each ' +
+  'one two three four five use uses used file files data view views asset assets prefab prefabs mat shader py cs json md yaml yml png variant ' +
+  'copy page linked are was were has have had can could should would will must may might what when where which who why how than then there ' +
+  'their they them our we you your his her she him also only just more most less very much many some such same other others own out off over ' +
+  'under up down after before again once now still yet like asked picked said says made make makes making get gets got set sets put take ' +
+  'takes give gives see seen show shows shown real first last next each every both about above below between through while because but ' +
+  'so too if else upon done doing does did let lets want wants need needs keep keeps rev feat fix tune went these those').split(' '));
+// studio subjects (froglet_atlas/subjects.py, in atlas.json): a crowded circle of mixed things can be sorted by what part of the game each serves
+let SUBJECT_RX = null;
+function subjectOf(x) {
+  if (!SUBJECT_RX) SUBJECT_RX = ((A.index && A.index.subjects) || []).map(([slug, title, words]) => { try { return [title, new RegExp('\\b(?:' + words + ')\\b', 'i')]; } catch (e) { return null; } }).filter(Boolean);
+  const split = t => String(t || '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[_\-/.]+/g, ' ');
+  const n = split(x.n); for (const [t, rx] of SUBJECT_RX) if (rx.test(n)) return t;
+  const d = split(((x.r && (x.r.d || x.r.body)) || '').slice(0, 300)); let best = null, bc = 0;
+  for (const [t, rx] of SUBJECT_RX) { const c = (d.match(new RegExp(rx.source, 'gi')) || []).length; if (c > bc) { best = t; bc = c; } }
+  return best;
+}
 // the words of a name: camelCase, snake_case and spaces split, short and common words dropped; each with how it was written
 function nameWords(n) {
   const s = String(n).replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2'), out = [], seen = new Set();
@@ -473,6 +489,7 @@ function facetsOf(vid, named) {
     if (r.who && r.who.length) put('who', x.id, [r.who[0], labelOf(homeOf(r.who[0], vid) || vid, r.who[0])]);
     for (const t of r.tg || []) if (t !== r.n) put('tag', x.id, [t, t]);
     for (const [l, shown] of nameWords(x.n)) put('word', x.id, [l, shown]);
+    const sj = subjectOf(x); if (sj) put('subject', x.id, [sj, sj]);
   }
   return F;
 }
@@ -509,7 +526,7 @@ function flowGroups(vid, named) {
   const used = new Set(cs.flat().map(x => x.id));
   return [groups, named.filter(x => !used.has(x.id))];
 }
-const FACET_WEIGHT = {folder: 1.05, who: 1, tag: 0.7, word: 0.8};
+const FACET_WEIGHT = {folder: 1.05, who: 1, tag: 0.7, word: 0.8, subject: 1.12};
 function bestFacet(vid, named, used) {
   const n = named.length; let best = null;
   const consider = (by, gr, w) => { if (!gr) return; const sc = scoreGroups(n, gr[0], gr[1]) * w; if (sc > 0 && (!best || sc > best[0])) best = [sc, by, gr]; };

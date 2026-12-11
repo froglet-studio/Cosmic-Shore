@@ -190,7 +190,9 @@ Every view is drawn in one grammar, and the page's key is generated from the vie
   tried in this order: their kind, status, layer or file type (when these split them); else the one facet that covers
   them best with even groups (scored by coverage and balance): the flow chains they form through `feeds` (named "From
   'first step'"), their sub-folder, a fact they share (`Shader: X`), what they relate to (a concept, a doc, a vessel),
-  who made them, a tag, a word their names share; else runs of dates. When nothing groups them they become an
+  the studio subject their name or description names (Vessels, Ecology, Games and modes, UI ...: the table in
+  `Tools/Build/froglet_atlas/subjects.py`, written to `atlas.json` as `subjects`), who made them, a tag, a word their
+  names share; else runs of dates. When nothing groups them they become an
   **index** (form `index`): every one in one grid, its name written under it, biggest first or by name. Never letter
   ranges, never a chain of "the other N" circles. A generator that knows a better grouping (a subject, a game, a
   vessel) makes its own groups (`bucket:` ids) and the page keeps them.

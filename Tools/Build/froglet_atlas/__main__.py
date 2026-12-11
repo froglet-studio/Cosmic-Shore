@@ -471,6 +471,8 @@ def write(views: list[fa.View], out: Path, xref: dict):
     except (ValueError, OSError, ImportError) as e:
         print(f"depictions not written: {e}", file=sys.stderr)
     index["shelves"] = shelves()["shelves"]  # how the view picker groups the views (model/shelves.yaml)
+    from froglet_atlas.subjects import SUBJECTS  # the page groups a crowded circle by studio subject (froglet_atlas/subjects.py)
+    index["subjects"] = [[slug, title, words] for slug, title, _, words in SUBJECTS]
     (out / "atlas.json").write_text(json.dumps(index, separators=(",", ":"), ensure_ascii=False))
     (out / "workbenches.json").write_text(json.dumps(workbenches(), separators=(",", ":"), ensure_ascii=False))
     from froglet_atlas import access  # noqa: PLC0415  who may do what (model/access.yaml, ACCESS.md)
