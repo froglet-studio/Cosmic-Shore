@@ -196,14 +196,17 @@ def sim_job(job_path, project, outdir):
             os.remove(res_path)
         log(f"  sim step {i} {step.get('label')}")
         for attempt in range(2):  # one retry: a launch that never entered Play leaves no result
+            proc = subprocess.Popen([unity_exe(project), "-projectPath", project, "-buildTarget", "Android",
+                                     "-executeMethod", "CosmicShore.Editor.PhoneBenchSimLauncher.Run",
+                                     "-phoneBenchJob", tmp, "-logFile", os.path.join(outdir, f"sim_step{i}_try{attempt}.log")])
             try:
-                subprocess.run([unity_exe(project), "-projectPath", project, "-buildTarget", "Android",
-                                "-executeMethod", "CosmicShore.Editor.PhoneBenchSimLauncher.Run",
-                                "-phoneBenchJob", tmp, "-logFile", os.path.join(outdir, f"sim_step{i}_try{attempt}.log")],
-                               timeout=job.get("timeoutSeconds", 1500) + 900)
+                proc.wait(timeout=job.get("timeoutSeconds", 1500) + 900)
             except subprocess.TimeoutExpired:
                 log(f"  sim step {i} try {attempt}: editor timed out")
-                subprocess.run(["taskkill", "/F", "/IM", "Unity.exe"], capture_output=True)
+                # Only the editor this run started (and its import workers): never /IM Unity.exe, which also kills
+                # a person's own editor open on another checkout of the same machine.
+                subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+                proc.wait()
             if os.path.exists(res_path):
                 break
         res = load(res_path) or {"step": i, "label": step.get("label"), "ok": False, "fault": "no result from the editor run (see sim log)"}
