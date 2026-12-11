@@ -237,6 +237,8 @@ Every view is drawn in one grammar, and the page's key is generated from the vie
   A plain container (form `pack` or `rows`, not in the Loops view) **opens only once it is 40 px across**: smaller, it
   is one named circle with how many things wait inside (or its headline `hl`), never a blob of unreadable dots. A
   group of one is never made: the thing stands by itself.
+  An **open** container is always drawn as a circle, so what it holds stays inside its outline; its own shape (a page,
+  a tool, a person) rides as a small badge on its upper-left rim. Closed, it keeps its shape.
 - **Form** (a record's `form`, or its kind's `form`, else by kind): `orbit` puts the children that are steps (loops,
   places, verbs, abilities) on a ring with the flow drawn round it, and packs the rest in the middle. Loops, hubs,
   places and vessels are orbits by default. A vessel's orbit draws each combo (its `Chain` fact, `Element: step → ...`)
