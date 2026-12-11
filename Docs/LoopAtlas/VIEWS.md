@@ -191,7 +191,9 @@ without a line in its generator:
   `worksOn`, its `owner`, a Notion, Drive or Figma page's `same`); then Who worked on it, Read about it, Tested by, Labs, Insights,
   Tasks; then the view's own relations in the generator's order; last the weak or huge ones (`same` as a weak match,
   `near`, `did`, `worked`, `prs`, `when`). Task lists (`work`, `owns`) go open first, newest first; `same` and
-  `near` drop what another box of the card already shows. Read about it ranks ties by mention count and gives a task
+  `near` drop what another box of the card already shows. A Tested by box of two or more gets a one-line summary as
+  its first line (the fact `Tested by`: "30 checks: 16 compute searches, 13 sims, 1 scene; no scene flown yet", a scene
+  counting as flown once it has a sign-off). Read about it ranks ties by mention count and gives a task
   the docs of the things it is about. The card shows 10 chips per box (best first, "Show all" for the rest), splits a
   long box holding several kinds into one row per kind, never repeats a doc another box shows, and drops a fact row
   that a box with the same name already shows.

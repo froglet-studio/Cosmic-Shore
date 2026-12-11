@@ -876,6 +876,17 @@ def self_test() -> int:
            and list(cr["rn"]) == ["builtBy", "read"] and not validate(cv))
     print(("  ok   " if got else "  FAIL ") + "card order: who worked on it and the docs first, weak links last and never a repeat")
     ok &= got
+    tv = fa.View("tests", "Tests", "tests")
+    tv.add("scene:A/I1", "scene", "A, I1", "tests", m={"signoffs": 1})
+    tv.add("scene:A/I2", "scene", "A, I2", "tests")
+    tv.add("qa:a", "qa", "QA a", "tests")
+    gv2 = fa.View("games", "Games", "games")
+    gv2.add("G:A", "game", "A", "games", r={"testedBy": ["scene:A/I1", "scene:A/I2", "qa:a"]})
+    cards.apply([tv, gv2])
+    line = dict(gv2.records["G:A"].get("f") or []).get("Tested by")
+    got = line == "3 checks: 2 scenes, 1 QA item; 1 of 2 scenes flown"
+    print(("  ok   " if got else "  FAIL ") + f"card order: a Tested by box gets a one-line summary ({line})")
+    ok &= got
     pv, gm = fa.View("people", "People", "people"), fa.View("games", "Games", "games")
     pv.add("P:X", "person", "X", "people")
     pv.lens_add("effort-hours", "E", {"f:Assets/_Scenes/MinigameSharkHunt.unity": 3.0},
@@ -1230,7 +1241,7 @@ def main(argv=None) -> int:
     from froglet_atlas import cards  # noqa: PLC0415  last: every card best first (VIEWS.md 4.1)
     co = cards.apply(views)
     print(f"card order: {co['reordered']} cards reordered, {co['sorted']} task lists live first, "
-          f"{co['dropped']} repeated weak links dropped")
+          f"{co['dropped']} repeated weak links dropped, {co['summed']} Tested by boxes summed up")
     out = Path(a.out)
     write(views, out, xref)
     print(f"wrote {out}")
