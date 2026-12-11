@@ -127,3 +127,48 @@ items:
       Array under Space; eight tempo scalings moved to Time with numbers kept, each slot given its own reading; Thresher
       and Orca blasts on Charge; Angler leads a bigger school; Grizzly''s Space throws the bombs. Open: Scarab Space, Urchin
       (rework), Grizzly Space 5. Not flown: playtest 2026-12-12.'
+- id: a-skills-there-should-be-other-views-into--31mt
+  name: 'Skills: there should be other views into skills like their usage'
+  area: tooling
+  is: 'On Skills (tools/skills): there should be other views into skills like their usage. Why: we use ship all the time
+    but it is buried. the skills in frequent usage should have a view that shows that.'
+  in: x
+  prop:
+    s: add
+    note: 'On Skills (tools/skills): there should be other views into skills like their usage. Why: we use ship all the
+      time but it is buried. the skills in frequent usage should have a view that shows that.'
+  src:
+  - map idea, Garrett, 2026-12-11
+  'on': tools/skills
+- id: jewel-wasp-kit
+  name: Put the Jewel Wasp's kit in the atlas and the Fleet Codex
+  area: game
+  is: 'The Jewel Wasp ships with an ability map (Assets/Resources/ElementalAbilityMaps/JewelWasp.asset: Leave / Attack,
+    Root, Sting / Suction, Swim / Burst) and three element games (Burrow Run, Marionette, Gorge), yet model/fleet/JewelWasp.yaml
+    has no verbs and no combos, and Docs/FleetCodex/abilities.json has no entry. froglet_atlas insights (2026-12-11) ranks
+    it the fleet''s one high ''uneven'' finding: no vessel doc, no combos, no pilots who fly it, no AI experiment. Fill
+    the kit from the ability map''s own prose, then one combo per genome so its AI has genes.'
+  in: x
+  prop:
+    s: add
+    note: 'The Jewel Wasp ships with an ability map (Assets/Resources/ElementalAbilityMaps/JewelWasp.asset: Leave / Attack,
+      Root, Sting / Suction, Swim / Burst) and three element games (Burrow Run, Marionette, Gorge), yet model/fleet/JewelWasp.yaml
+      has no verbs and no combos, and Docs/FleetCodex/abilities.json has no entry. froglet_atlas insights (2026-12-11) ranks
+      it the fleet''s one high ''uneven'' finding: no vessel doc, no combos, no pilots who fly it, no AI experiment. Fill
+      the kit from the ability map''s own prose, then one combo per genome so its AI has genes.'
+  src: ['Claude, 2026-12-11']
+- id: stale-proposal-review
+  name: Steward asks keep, park or drop for proposals that wait 30 days
+  area: tooling
+  is: 'froglet_atlas insights (2026-12-11) finds 24 ''ideas everyone forgot'': proposals and ideas with no task and no decision
+    for over 30 days (P13, P15 among them). The steward run could list each one on the Board as a keep / park / drop question
+    for its area owner (a request row, never a decision), so nothing waits silently. The Insights view already names them;
+    this closes the loop to a person.'
+  in: x
+  prop:
+    s: add
+    note: 'froglet_atlas insights (2026-12-11) finds 24 ''ideas everyone forgot'': proposals and ideas with no task and
+      no decision for over 30 days (P13, P15 among them). The steward run could list each one on the Board as a keep / park
+      / drop question for its area owner (a request row, never a decision), so nothing waits silently. The Insights view
+      already names them; this closes the loop to a person.'
+  src: ['Claude, 2026-12-11']

@@ -139,4 +139,28 @@ combos:
       - s
     done: Carried prisms break rival prisms.
     sight: MANGER
+- in: x
+  name: The cruising gore
+  t: [4, 15]
+  src: 'Proposed 2026-12-11 by the steward run: the 2026-12-11 kit sync (54932d24d) made Gore a real Charge verb with
+    a Charge game (Bullrush), and the drift report says no combo carries a Charge gene yet'
+  is: Hold speed above the gore threshold and line up a slower rival, so the ram takes its petals.
+  chain:
+  - [Time, Keep the spool up through the turn's oversteer]
+  - - Charge
+    - Ram a slower rival above the gore speed; its petals come loose
+  - - Mass
+    - 'Hold a trigger: the plough throws the wreck toward your side'
+  drivers: [rival, break]
+  feel: A freight train that picks its target.
+  gene:
+    genome: Charge
+    cue: [rival_on_line, rival_near]
+    dials:
+    - - goreMargin
+      - share of the gore speed held above the rival's speed before committing to the ram
+      - 1.0
+      - 1.6
+      - ratio
+    done: A gore lands on a rival (a scored strike).
 doc: Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_RAMP_BOOST.md

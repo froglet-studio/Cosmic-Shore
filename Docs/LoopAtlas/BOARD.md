@@ -19,7 +19,7 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 | voy.meet | Round | V2 and V3. One squad hosts, one joins, in a managed peer-to-peer instance. |
 | era.meta | Era | Garrett, 2026-11-12: it will disrupt the meta on an optimized schedule before it gets stale. Each loop needs fewer people. |
 
-## Brainstorm: proposed (39)
+## Brainstorm: proposed (42)
 
 | Loop or item | Tier or area | The proposal |
 | --- | --- | --- |
@@ -62,6 +62,9 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 | a-blind-spots-these-should-all-be-instrume-8zs6 | App | Blind spots: These should all be instrumented: On Blind spots (bucket:data/gaps): These should all be instrumented. Why: then we can measure when people pass through these loops |
 | a-docs-5-2-h-this-should-allow-people-to-i-hguf | Game | Docs · 5.2 h: This should allow people to interrogate the audio docs: On Docs · 5.2 h (bucket:people/unattributed/kind/docs): This should allow people to interrogate the audio docs. Why: then we can see what docs influence the audio of the game. this idea should be generalized and applied throughout so people con continue zooming into the relevant informantion of interest for every location that we zoom into |
 | a-dbrutus-for-each-user-i-should-be-able-t-gha7 | Game | dbrutus: for each user I should be able to see and inspect what game, vessel or : On dbrutus (P:dbrutus): for each user I should be able to see and inspect what game, vessel or minigame they worked on, the portal into arcade etc. should not take me to the arcade it should take me to the game he worked on in the arcade.. Why: then we can see what people did instead of just what areas they touched. |
+| a-skills-there-should-be-other-views-into--31mt | Tooling | Skills: there should be other views into skills like their usage: On Skills (tools/skills): there should be other views into skills like their usage. Why: we use ship all the time but it is buried. the skills in frequent usage should have a view that shows that. |
+| jewel-wasp-kit | Game | Put the Jewel Wasp's kit in the atlas and the Fleet Codex: The Jewel Wasp ships with an ability map (Assets/Resources/ElementalAbilityMaps/JewelWasp.asset: Leave / Attack, Root, Sting / Suction, Swim / Burst) and three element games (Burrow Run, Marionette, Gorge), yet model/fleet/JewelWasp.yaml has no verbs and no combos, and Docs/FleetCodex/abilities.json has no entry. froglet_atlas insights (2026-12-11) ranks it the fleet's one high 'uneven' finding: no vessel doc, no combos, no pilots who fly it, no AI experiment. Fill the kit from the ability map's own prose, then one combo per genome so its AI has genes. |
+| stale-proposal-review | Tooling | Steward asks keep, park or drop for proposals that wait 30 days: froglet_atlas insights (2026-12-11) finds 24 'ideas everyone forgot': proposals and ideas with no task and no decision for over 30 days (P13, P15 among them). The steward run could list each one on the Board as a keep / park / drop question for its area owner (a request row, never a decision), so nothing waits silently. The Insights view already names them; this closes the loop to a person. |
 
 ## Holes: undecided (66)
 
@@ -138,6 +141,10 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 
 | Date | Step | Loop or item | By | What |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 | propose | Rhino | Claude | Combo The cruising gore (Charge gene): Gore became a real Charge verb with a Charge game (Bullrush) in the 2026-12-11 kit sync, and the drift report found no combo carrying a Charge gene. |
+| 2026-12-11 | idea | stale-proposal-review | Claude | Steward asks keep, park or drop for proposals that wait 30 days: froglet_atlas insights (2026-12-11) finds 24 'ideas everyone forgot': proposals and ideas with no task and no decision for over 30 days (P13, P15 among them). The steward run could list each one on the Board as a keep / park / drop question for its area owner (a request row, never a decision), so nothing waits silently. The Insights view already names them; this closes the loop to a person. |
+| 2026-12-11 | idea | jewel-wasp-kit | Claude | Put the Jewel Wasp's kit in the atlas and the Fleet Codex: The Jewel Wasp ships with an ability map (Assets/Resources/ElementalAbilityMaps/JewelWasp.asset: Leave / Attack, Root, Sting / Suction, Swim / Burst) and three element games (Burrow Run, Marionette, Gorge), yet model/fleet/JewelWasp.yaml has no verbs and no combos, and Docs/FleetCodex/abilities.json has no entry. froglet_atlas insights (2026-12-11) ranks it the fleet's one high 'uneven' finding: no vessel doc, no combos, no pilots who fly it, no AI experiment. Fill the kit from the ability map's own prose, then one combo per genome so its AI has genes. |
+| 2026-12-11 | idea | a-skills-there-should-be-other-views-into--31mt | Garrett | Skills: there should be other views into skills like their usage: On Skills (tools/skills): there should be other views into skills like their usage. Why: we use ship all the time but it is buried. the skills in frequent usage should have a view that shows that. |
 | 2026-12-11 | done | sys.petals | Garrett | Since 2026-12-11 (PR 2811): the first time a hit knocks one of your own petals loose as a crystal, a one-time message says it is your petal and you can take it back, even silenced (MentorPetalTip, once per account). Not flown. Since 2026-12-11 (PR 2831): author_charge_wildlife.py --check fails a petal-taking Charge card with no petal source at I1; Dustup (its bank) is the only such card, since every other Charge hit scores whether or not the victim holds petals. |
 | 2026-12-11 | start | sys.petals | Claude |  |
 | 2026-12-11 | develop | sys.petals | Garrett | Make a petal source part of every Charge card: the card lays elemental crystals that grow back, like Dustup's petal bank (18 / 12 / 8 / 6 by rung, back 10 s after taken, DustupController.Bank.cs), and its generator checks that one is there. Source: commit 9c76d7744, Assets/_Scripts/Controller/Arcade/DUSTUP.md. |
@@ -159,7 +166,3 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 | 2026-12-11 | develop | P8 | Garrett | The vessel's flower |
 | 2026-12-11 | plan | P8 | Garrett | The vessel's flower |
 | 2026-12-11 | done | toy.changers | Garrett | Every new vessel is done when it can be flown from the Vessel Changer. Since 2026-12-11 (PR 2821): after 120 s in a hull picked in the Vessel Changer, leaving flight offers that hull's Time game at I1, once per hull per run; the not-owned condition is not built. Not flown. |
-| 2026-12-11 | start | toy.changers | Claude |  |
-| 2026-12-11 | develop | toy.changers | Garrett | After a few minutes in a hull you do not own, offer its Time game at I1. |
-| 2026-12-11 | done | arc.social | Garrett | A party match pays every member by the party's best placing. Losing still pays nothing in solo play, as decided. Since 2026-12-11 (PR 2814): the Orca, Wrasse, Goby and Honeyguide list their seats (Grouper+Wrasse, Goby+Pistol, Honeyguide+Ratel) and their rider seats are networked (Docs/CREW_STATIONS.md); every empty seat a friend could take shows Invite, which opens the party panel's friends list. Counting a friend's seat pick as party-up is not built. Not flown. |
-| 2026-12-11 | start | arc.social | Claude |  |
