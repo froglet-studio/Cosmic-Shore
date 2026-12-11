@@ -2,6 +2,37 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* File packs (artifact build only): the map artifact holds at most 512 files, so many small files ship inside a few
+   pack files, listed in packs.json. fetch() and <img src> of a packed path are answered from its pack; anything else,
+   or a site without packs.json (the build for our own servers), goes to the network as usual.
+   Source: Tools/Build/froglet_atlas/packs.py. */
+(function () {
+  if (window.__atlasPacks) return;
+  var base = new URL('.', document.baseURI).href, nf = window.fetch.bind(window), map = null, packs = {};
+  var ready = nf('packs.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    .then(function (j) { map = {}; if (j && j.packs) for (var p in j.packs) j.packs[p].forEach(function (f) { map[f] = p; }); return map; });
+  function rel(u) { try { var h = new URL(u, document.baseURI).href; return h.indexOf(base) === 0 ? decodeURI(h.slice(base.length).split(/[?#]/)[0]) : null; } catch (e) { return null; } }
+  function pack(p) { return packs[p] || (packs[p] = nf(p).then(function (r) { if (!r.ok) throw r.status; return r.json(); })); }
+  function bytes(e) { if (e.t != null) return new TextEncoder().encode(e.t); var s = atob(e.b), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+  function entry(path) { return ready.then(function (m) { return m[path] ? pack(m[path]).then(function (j) { return j[path] || null; }) : null; }); }
+  window.__atlasPacks = { ready: ready, entry: entry };
+  window.fetch = function (input, init) {
+    var path = typeof input === 'string' || input instanceof URL ? rel(String(input)) : null;
+    if (!path || (init && init.method && init.method !== 'GET')) return nf(input, init);
+    return entry(path).then(function (e) {
+      if (!e) return nf(input, init);
+      var body = e.z != null ? new Blob([bytes({ b: e.z })]).stream().pipeThrough(new DecompressionStream('gzip')) : bytes(e);
+      return new Response(body, { status: 200, headers: { 'Content-Type': e.m || 'application/octet-stream' } });
+    });
+  };
+  var d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+  if (d && d.set) Object.defineProperty(HTMLImageElement.prototype, 'src', { configurable: true, enumerable: d.enumerable, get: d.get, set: function (v) {
+    var img = this, path = rel(String(v));
+    if (!path || /^(data|blob):/.test(String(v)) || (map && !map[path])) return d.set.call(img, v);
+    entry(path).then(function (e) { if (e && e.z != null) return d.set.call(img, v); d.set.call(img, e ? URL.createObjectURL(new Blob([bytes(e)], { type: e.m || 'image/webp' })) : v); }, function () { d.set.call(img, v); });
+  } });
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Froglet Atlas</title>
 <meta name="claude:search" content="A zoomable studio map of a game project: loops, systems, code, assets, lore, tests and people as nested circles you dive into, with a card for each thing. Cards carry actions to propose, test, build and sign off changes. Like a mind map crossed with an IDE.">
