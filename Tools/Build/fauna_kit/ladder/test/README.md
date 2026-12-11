@@ -16,6 +16,7 @@ sh Tools/Build/fauna_kit/ladder/test/run.sh     # rebuild everything and run eve
 | `extras.js` | rungs marked new from the data, the watch toggle, a click on a prism kills that prism |
 | `nca_band.js [page] [reduce]` | the learned-ladder band: every rung selectable, kill and feed move the goal, a cut regrows, the table shows `nca.json`'s own numbers |
 | `reduce.js` | the page under prefers-reduced-motion: a body at rest holds still, a change lands on the right body and keeps its prisms, the walks finish |
+| `cont.js [page]` | a MEASUREMENT, not a bar: the largest move of any drawn vertex between two moments 1/250 of a change apart, on eight steps. The nine-moment tests cannot see a pop between their moments; this can. On 2026-12-11 the page's worst was 5.7 to 11.8 u; a staggered-clock attempt that passed every nine-moment bar jumped 72 u and was dropped |
 | `fps.js` | frame rate and script time a frame (in a software renderer here: says nothing about a real GPU) |
 | `sheets.js`, `sheets_compose.py`, `strips.js`, `looks.js`, `mids.js`, `last.js`, `full_shot.js`, `colony_shots.js`, `colony_peek.js`, `realtime.js` | pictures for a person to look at (every rung, nine frames of a step, element forms, colonies, changes of kind, one held swarm frame) and the real-time button walk. They assert little: LOOK at what they write |
 

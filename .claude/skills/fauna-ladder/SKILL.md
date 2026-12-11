@@ -87,10 +87,14 @@ not name), filled in; the briefs are in the repo beside this skill (`.claude/ski
    CALLED it. Of sixteen new bodies their makers could all name, fresh readers named six. After the reworks, five of
    eight misses were named. What worked: draw the animal's PROFILE and let the symmetry double it (the Seahorse was a
    three-tailed "scroll ornament"; two seahorses crown to crown were named by both readers); undo any trick done for
-   the outline number (the Rhamphorhynchus's Z wings, the Tripos's halo); turn the face to a view (the Mola). What
-   did not (our reading): a defining noun that shows in ONE view or is one thin limb (the Hammerhead's hammer is
-   edge-on from the side: "tuna"; the Narwhal's tusk: "plesiosaur"), a mouth that N = 2 mirrors into two equal jaws
-   (the Anglerfish), and small feathery detail, which reads as a crustacean's limbs (the Axolotl: "copepod").
+   the outline number (the Rhamphorhynchus's Z wings, the Tripos's halo); turn the face to a view (the Mola); put
+   the WHOLE icon in one plane (the Hammerhead's hammer lay in one plane and its tail in the other: "tuna", "flying
+   fish"; with hammer, fins and tail in one plane both readers said hammerhead); draw ONE closed body and cut the
+   mouth into it (the Anglerfish as two mirrored lobes was "moth"; as one disc with a wedge mouth, thick fangs and
+   a ring eye both readers said anglerfish). What did not: a defining noun that is one thin limb (the Narwhal's tusk
+   read "plesiosaur" until the body was a long whale with flukes), small feathery detail, which reads as a
+   crustacean's limbs (the Axolotl: "copepod"), and a thing whose true shape IS another thing's (a double maple key
+   is two wings: "moth" to four readers of four). Every body readers named shows its whole icon in a single view.
 4. **The outline number is a guard against twins, not a target. Report it; do not chase it.**
    - **Is your bar the game's bar?** The bar is computed from the shipped bodies, vessel hulls included. A sparse
      checkout without `Assets/_Models/Vessel Models/*.fbx` silently computes it from seven shipped fauna and prints
@@ -153,6 +157,16 @@ min(nA, nB) limbs pair wherever the hierarchy allows, and only the surplus RETRA
 - One of the game's own MESH bodies (Shark, Clawfish, Tadpole) has no limbs: the page cuts it into its parts and
   pairs them like limbs (bar MESH-LIVE: body drawn >= 0.5 x the smaller body's at every moment of such a step).
 - Run the bars on the flagship chain AND with every alternate picked: the alternates find the rare failures.
+- **A limb's WAVE counts toward its length.** The ARC bar failed on 4 of 14,418 limb-frames although the pair's line
+  was held to the blended length: the wire on that line also waves, and mid-change the two bodies' beats run into
+  one phase. `pairScale()` in `page.html` holds the drawn wire, wave and all, to the blend and fades out at both ends.
+- **Nine moments cannot see a pop.** `test/cont.js` steps a change in 250 moments and prints the largest move of any
+  drawn vertex in one step (the page: 5.7 to 11.8 u). Run it on any change to `settle()` or the clocks.
+- **Still open: the crossing at the crystal.** Pairs whose parents are not a pair all walk to the crystal, cross and
+  walk out in the same window, so very different neighbours (Seahorse to Eurypterid) are a starburst mid-change.
+  Giving each pair its own delayed clock passed every nine-moment bar and jumped 72 u between frames: an early limb
+  reaches the new body's road while limbs further up it are still in the old place. A stagger needs an ORDER along
+  each road (tips first going in, trunk first coming out, about 0.17 of the change apart), not only delays.
 - When choosing a rung's leader, prefer the body that shares limbs with its two neighbours.
 
 ## 6. Colonies: Big, Giant, Kaiju

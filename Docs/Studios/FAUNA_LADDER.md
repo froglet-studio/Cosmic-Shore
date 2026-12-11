@@ -554,6 +554,19 @@ t 0.4 to 0.6. Every pair whose parents are not a pair walks its root to the crys
 all in the same window. Untangling it means staggering limbs in time, which `settle()` does not do today (it splits
 the change into a first and a second half for the whole body at once).
 
+**Tried and dropped (15:00 to 15:24 UTC): a clock for each pair.** Each crossing pair got its own delayed, quicker
+clock, ordered front to back, so the body would change limb by limb. It passed every flagship bar at the tests' nine
+moments, and Rhamphorhynchus to Seahorse was clearly easier to read mid-change. But a finer scan (`test/cont.js`: the
+largest move of any drawn vertex between two moments 1/250 of a change apart) showed limbs jumping: Seahorse to
+Eurypterid 71.9 u in one step against 11.8 u before, Crab to Turtle 23.1 against 6.3. The cause is structural: when
+an early limb crosses to the new body's road, the limbs further up that road are still drawn in the old body's
+place, so the road's end is not at the crystal and the root jumps. A stagger that works needs an ORDER along each
+road (tips first going in, trunk first coming out, consecutive pairs about 0.17 of the change apart, or sharing a
+clock), not only delays. The attempt was reverted (sources byte-identical to the commit before it; the whole suite
+run again on the reverted tree, every stage exit 0). `cont.js` is kept as a measurement, not a bar: whether the
+page should be held to a continuity bar is the owner's call. The page's own worst single-step move on the eight
+steps scanned is 5.7 to 11.8 u.
+
 ## 4. The colonies (Big, Giant, Kaiju)
 
 `python3 Tools/Build/fauna_kit/ladder/colony.py --all` (all bars pass for all seven; numbers re-measured at
