@@ -67,6 +67,8 @@ sh     Tools/Build/fauna_kit/ladder/test/run.sh               # rebuild the page
 | `ladder/outline.py` | the after-the-batch outline table, with the vessel hulls (section 3, step 4) |
 | `ladder/test/` | the page's headless tests; its README says what they need (three.js r128 at `$THREE_JS`, scratch in `$LADDER_WORK`) |
 
+The page is the artifact "Fauna ladder" (the link is in `FAUNA_LADDER.md`). Republish to the SAME artifact, never a new one.
+
 ## 3. Add or improve a RUNG body (one crystal, exactly N prisms)
 
 It is a normal creature: follow **/fauna-maker** steps 1 to 5 and 6.5 exactly, with these additions. To hand one to
@@ -112,11 +114,13 @@ not name), filled in; the briefs are in the repo beside this skill (`.claude/ski
      failure."
    - After a batch, ALWAYS run `ladder/outline.py`: it compares every body with every body at once, and with the kept
      (not shelved) bodies alone. A maker's own number was taken while the field was changing. Two NEW bodies can be
-     each other's twin (Eurypterid and Axolotl, 0.337), and a new body can pull one of the game's own under the bar
-     (the reworked Rhamphorhynchus put the Ray at 0.350): only this table shows either.
+     each other's twin (Eurypterid and Axolotl, 0.337; after round 6 the Hammerhead and the Narwhal, 0.330), and a new
+     body can pull one of the game's own under the bar (the reworked Rhamphorhynchus put the Ray at 0.350): only this
+     table shows either.
    - An animal whose true outline cannot clear the bar is kept as itself and reported: accepting it under the bar is
      the owner's (`silhouette.ACCEPTED`). The number can reward the wrong thing: the Tripos cleared it (0.542) only by
-     a wide halo of flagellum that made readers say "stingray"; without the halo it is an anchor at 0.415.
+     a wide halo of flagellum that made readers say "stingray"; without the halo it is an anchor at 0.415. And a
+     rework that gets a body NAMED can lower its number (the Anglerfish 0.384 to 0.361, the Hammerhead 0.388 to 0.330).
 5. **Leave the Mass form room:** a base body over about 3,700 kit vertices leaves the Mass form at the 5,072 bar with
    rings spaced x1.5 or more. Use `step=2.0` on long straight limbs and fewer barbs before you cut structure.
 6. **Rules that cost time:** the sting rides a limb NOTHING grows from and nothing reaches further back than it (so
@@ -233,7 +237,10 @@ def motion(c, sts): ... # optional per-station numbers for the one motion formul
 1. `blind.py --new --lists 2` draws each body as ONE unlabelled four-view picture under a random id in
    `/tmp/ladder/blind/`, writes shuffled `list_<k>.txt`, and puts the key in the SIBLING folder `/tmp/ladder/blindkey/`
    (`--new`: the ladder's new bodies and rung leaders; no flag: all the lab; `--only a,b`). Every run makes new ids
-   and moves the last run's answers aside, so one round cannot leak into the next.
+   and moves the last run's answers aside, so one round cannot leak into the next. `--lists N` SPLITS the pictures
+   into N lists (one judge a picture). For two judges a picture, also give a second judge every picture
+   (`cat list_*.txt | shuf > list_all.txt`) and have it write `second_judge.json`. Move an old `second_judge.json`
+   aside first: a new set does not clear it.
 2. A judge is a fresh agent (or person) who has never seen the kit. Its whole brief: "Look at each picture in this
    list. For each, give your honest first guess and second guess of what animal or thing it is, and how sure you are
    (1 to 3). Do not be kind. Write `answers_<k>.json` beside the pictures: {"<id>": {"first": ..., "second": ...,
@@ -246,7 +253,9 @@ def motion(c, sts): ... # optional per-station numbers for the one motion formul
    the second does, or the first names its family or nearest everyday thing; MISS otherwise; bodies with no
    real-world referent are left out. Write a body's word list BEFORE reading its answers and never edit it after.
    Say in the report that the rule is yours, not the judges'.
-4. Rework every MISS (`references/brief_refine.md`) and test again with fresh judges.
+4. Rework every MISS (`references/brief_refine.md`) and test again with fresh judges. A rework takes one maker about
+   five minutes and a test about one: do not stop at the makers' own reading, which was wrong for two of three
+   bodies in round 5. When testing a rework, show it among ten unchanged bodies.
 Baseline, 2026-12-11: the lab's bodies 13% named outright (79 pictures, one judge); the ladder's first sixteen 38%;
 after two rounds of reworks the nineteen new bodies 58% and 68% (two judges), ten named by both, four missed by both;
 after round 5, 63% and 68%, twelve named by both, three missed by both (samara, anglerfish, hammerhead); round 6 reworked
@@ -306,6 +315,9 @@ The Agent tool blocks the turn until every agent returns, so work goes in WAVES 
 - Before a wave is briefed on a number, check it is what the full repo would print (section 3, step 4).
 - After a wave: look at every picture yourself, rerun the bars yourself (`outline.py`, `colony.py --all`, the page
   tests), run the blind test, then brief the next wave on what was weak. Report failures plainly.
+- **Late changes need a safe point.** Commit and publish what passes, save copies of the files a late worker may
+  touch, and tell it: keep the change only if every bar still passes and the pictures are clearly better, otherwise
+  put the saved files back and confirm with `cmp`. A dropped attempt is written up with why it failed.
 
 ## 10. Into the Fauna Lab and into Unity
 
