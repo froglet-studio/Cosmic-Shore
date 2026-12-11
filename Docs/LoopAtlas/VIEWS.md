@@ -64,6 +64,8 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `ev:` | an analytics event name | `ev:combo_completed` | instrumentation thread (the loops' `measure.event` too) |
 | `metric:` | a measured KPI or dashboard number | `metric:d1_retention` | instrumentation thread |
 | `notion:` | a Notion page or database row (`notion:<uuid without dashes>`) | `notion:1f2e…` | Notion thread |
+| `drive:` | a Google Drive shared drive, folder or file (`drive:<Drive id>`; `drive:mydrive` and `drive:shared` for Garrett's My Drive and shared-with-him files) | `drive:0ABGbt4CZxSY3Uk9PVA` | drive view (`views-in/drive/`) |
+| `case:` | a cross-platform case study (`case:<file stem>`) and its events (`case:<study>/<nn>`) | `case:manta-remake` | case studies view |
 | `day:` `week:` `month:` | a span of time (`week:2026-W48`, ISO dates) | `month:2026-11` | time view (time thread) |
 | `commit:` `pr:` | a commit (short sha) or a pull request number | `pr:2272` | people / time views |
 | `lore:` | a lore entry in `Docs/Lore/*.yaml` (`lore:<id>`), a domain (`lore:domain/<Ruby|Gold|Jade>`), a pilot's story (`lore:pilot/<CALLSIGN>`, `x` = its `pilot:`) | `lore:hypersea`, `lore:pilot/ENSIGN` | lore view (`lore.py`) |
@@ -381,6 +383,8 @@ the card and as the "colour by person" mode. A lens value on an id with `x` equi
 | Time | `time` | Years > months > weeks > days > commits; effort by kind, lane, loop and area through the years | `time.py` (from `history_atlas.py`, `HISTORY.md`) | built |
 | Assets | `assets` | Materials by shader (a preview, colours as swatches, numbers, textures), shaders, models (a 3D viewer), prefabs, and what uses what; material-swap and asset-request workbenches start here | `assets.py` | built |
 | Notion | `notion` | The Notion workspace by breadcrumb > pages and trackers, each linked (`same`) to the loops, vessels and modes it is about; lenses: pages about a thing, latest edit, page age, tracker rows per person and month | `notion.py` + `views-in/notion/` (`fetch_notion.py`) | built |
+| Drive | `drive` | Froglet's Google Drive: shared drives grouped by what they hold (games and projects, media and builds, the studio, Garrett's Froglet files) > folders > documents, design sources and builds; pictures, sound, video and binaries tallied per folder; files named after a loop, vessel or mode relate (`same`); Administration and personal or legal documents show totals or no title; lenses: files, days since a change | `drive.py` + `views-in/drive/` (`fetch_drive.py`) | built |
+| Case studies | `cases` | One topic traced across Drive, Notion, Figma, the repo and its history: each study > its dated events, each related (`same`) to the node it happened in; question, summary, findings and gaps on the card | `cases.py` + `Docs/LoopAtlas/case-studies/*.yaml` | built (3 studies) |
 | Lore | `lore` | The world's ideas (a web), the three domains > faction types > factions > pilots (story, scene, home), places, proposed lore, open questions | `lore.py` + `Docs/Lore/` | built |
 | Ideas | `ideas` | Sparks (a tree per origin > ideas > their branches) and Experiments (by vessel or game > compute searches, sims, lab rigs, with what they test and where results are written up) | `ideas.py` | built |
 | Tests | `tests` | The test queue (track: card requests, then the QA backlog by block), playtests by build, edit-mode suites by system with the code they cover, CI's last runs | `tests.py` + `views-in/ci/` (`fetch_ci.py`) | built |

@@ -81,7 +81,8 @@ Data from outside the repo (Notion, analytics, a dashboard, another service) nev
 ## Add a workbench
 
 A **workbench** is a page of the atlas where you change one kind of thing (a vessel's ability matrix today) and send
-the change through the layers: **Propose** (anyone signed in), **Plan** and **Enact** (an editor), with the prompts
+the change through the layers: **Propose**, **Plan** and **Enact**, each shown only to the roles that may take it
+(`ACCESS.md`), with the prompts
 that build it. The Vessel workbench (`vessels.html`, `PROCESS.md` "Vessel reworks") is the one to copy.
 
 A workbench must:
@@ -89,9 +90,10 @@ A workbench must:
 1. **Edit the model, not the game.** What it changes is a field set in the YAML (for vessels, `model/rework.yaml`
    lists the fields; reworks live in `fleet/<Vessel>.yaml`). Add a field list for your thing the same way.
 2. **Write only to the atlas database, in the existing shapes.** Propose = a `requests` row with a `step` naming your
-   thing (vessels use `step: rework`). Plan and Enact = the same request plus a `decisions` row
-   `{step: plan|develop, target: <your id>}`. No new collections and no new database rules: the atlas's capability
-   rules in `PROCESS.md` stay as they are.
+   thing (vessels use `step: rework`). Plan and Enact = the same request plus `{step: plan|develop, target: <your
+   id>}`, written with the page's `recordMove` (a `decisions` row for an editor, the author's signed `moves/<id>` for
+   anyone else). Ask `mayDo(<step>)` before showing a button; a step `access.yaml` does not list needs Initiate. No
+   new collections and no new database rules: the atlas's capability rules in `PROCESS.md` stay as they are.
 3. **Give every change a stable id** both the page and the steward compute the same way (vessels:
    `rw-<vessel>-<last six letters of the request id>`).
 4. **Teach the steward.** `loop_atlas.py gather` turns your request rows into steps and `apply` writes them into the

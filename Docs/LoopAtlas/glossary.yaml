@@ -235,14 +235,15 @@ terms:
 - id: planned
   term: Planned
   group: work
-  is: The layer of what the team decided and has not built. Changing it is planning, done by the model's owner or the
-    area owner it was handed to.
+  is: The layer of what the team decided and has not built. Changing it is planning, done by people with the Plan or
+    Initiate role, and by the area's owner where the area has one.
   code: data key `plan`
   see: [layer, plan]
 - id: proposed
   term: Proposed
   group: work
-  is: The layer of suggestions, insights and fills for holes. Changing it is brainstorming; anyone may, Claude included.
+  is: The layer of suggestions, insights and fills for holes. Changing it is brainstorming; anyone with the Propose
+    role or more may, Claude included.
   code: "data key `prop`, `in: x`"
   see: [layer, propose, hole]
 - id: graduate
@@ -323,18 +324,43 @@ terms:
 - id: request
   term: request
   group: work
-  is: A row anyone signed in writes to ask for a step (propose a rework, ask to plan or enact). Moves nothing alone.
+  is: A row someone with the Propose role or more writes to add an idea or ask for a step (propose a rework, ask to
+    plan or enact). An ask moves nothing alone.
   code: database `requests`
 - id: decision
   term: decision
   group: work
-  is: A row only an editor writes that takes a step (plan, enact, drop).
-  code: database `decisions`
+  is: A row that takes a step (plan, enact, drop), written by an editor in `decisions` or by anyone whose role allows
+    it in their own signed move. The steward applies it only if the author's role allows the step.
+  code: "database `decisions`, `moves/<author id>`"
+- id: role
+  term: role
+  group: work
+  is: What a person may do on the atlas, one of four, each with the steps before it. View reads; Propose adds to the
+    Proposed layer and asks; Plan graduates to Planned; Initiate enacts and runs builds (the core team). Someone not on
+    the roster gets no access by default.
+  code: model/access.yaml, ACCESS.md, `froglet_atlas access`, views/access.json
+  see: [roster, signed-move, steward]
+- id: roster
+  term: roster
+  group: work
+  is: The list in model/access.yaml of each person, their role and their ids on claude.ai, the website and GitHub.
+    Changing a role is a PR to it.
+  code: access.yaml `people`
+  see: [role]
+- id: signed-move
+  term: signed move
+  group: work
+  is: A plan, enact or drop kept in the author's own database document, which only they can write, so its author is
+    its path. How someone with Plan or Initiate who is not an editor of the artifact takes a step.
+  code: "database `moves/<author id>`, a list of steps"
+  see: [decision, role]
 - id: editor
   term: editor
   group: work
-  is: A person who may edit the atlas artifact, and so write decisions. Today the model's owner, Garrett.
-  see: [owner]
+  is: A person who may edit the atlas artifact, and so write decisions directly. Today the model's owner, Garrett.
+    Being an editor is claude.ai's sharing level, not a role; the steward still checks the editor's role.
+  see: [owner, role]
 - id: owner
   term: owner
   group: work
