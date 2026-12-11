@@ -3072,6 +3072,7 @@ function connectDb() {
 }
 function wbMatches(w, p, r) {
   const f = w.for || {};
+  if (f.not) { try { if (new RegExp(f.not).test(p.id)) return false; } catch (e) {} }
   if (f.kinds && r && f.kinds.includes(r.k)) return true;
   if (f.ids) { try { return new RegExp(f.ids).test(p.id); } catch (e) { return false; } }
   return false;
@@ -3161,11 +3162,14 @@ function wbFormHTML(w, p, r) {
   const field = f => {
     let v = '', list = '';
     if (f.from === 'card-name') v = ctx.name;
+    // a loop edited in place: its layers' text and its steps, as they stand, ready to change
+    if (f.from && f.from.startsWith('fact:') && r) v = ((r.f || []).find(x => x[0] === f.from.slice(5)) || [])[1] || '';
+    if (f.from === 'card-steps' && r && r.loop && r.loop.ph) v = r.loop.ph.join('\n');
     if (f.from === 'card-prefab') { if (r && r.k === 'prefab') v = r.n; else list = optList(prefabs, p.vid); }
     if (f.from === 'card-material') { if (r && r.k === 'material') v = r.n; else list = optList(mats, p.vid); }
     if (f.pick === 'material') list = allMats.slice(0, 400).map(([, x]) => `<option value="${esc(x.n)}">${esc(((x.f || [])[0] || [])[1] || '')}</option>`).join('');
     const dl = list ? `wbl-${w.id}-${f.id}` : '';
-    const inp = f.long ? `<textarea data-f="${esc(f.id)}" rows="3">${esc(v)}</textarea>`
+    const inp = f.long ? `<textarea data-f="${esc(f.id)}" rows="${Math.min(8, Math.max(3, Math.ceil(v.length / 46) + (v.match(/\n/g) || []).length))}">${esc(v)}</textarea>`
       : f.choices ? `<select data-f="${esc(f.id)}">${f.choices.map(c => `<option>${esc(c)}</option>`).join('')}</select>`
       : `<input data-f="${esc(f.id)}" value="${esc(v)}"${dl ? ` list="${dl}"` : ''}>${dl ? `<datalist id="${dl}">${list}</datalist>` : ''}`;
     return `<label>${esc(f.label)}${inp}</label>`;
