@@ -125,6 +125,17 @@ add(f"{EFFECTS}/Projectile Prism Effects/ProjectileChainFirePrismEffect.asset",
     "ProjectileChainFirePrismEffect", "ProjectileChainFirePrismEffectSO",
     "  requireDomainChange: 1\n")
 
+# --- the energy meter (rework rw-urchin-1xe8jv): steals and hits fill it, an omni crystal
+# spends it on the volley (UrchinSnipeActionExecutor holds the meter and fires it).
+add(f"{EFFECTS}/Projectile Prism Effects/UrchinEnergyByStealPrismEffect.asset",
+    "UrchinEnergyByStealPrismEffect", "UrchinEnergyByStealPrismEffectSO", "")
+
+add(f"{EFFECTS}/Vessel Projectile Effects/UrchinEnergyByVesselHitEffect.asset",
+    "UrchinEnergyByVesselHitEffect", "UrchinEnergyByVesselHitEffectSO", "")
+
+add(f"{EFFECTS}/Vessel Crystal Effects/UrchinEnergyVolleyByCrystalEffect.asset",
+    "UrchinEnergyVolleyByCrystalEffect", "UrchinEnergyVolleyByCrystalEffectSO", "")
+
 # --- the spike's own impact container ----------------------------------------
 # projectileEndEffects is NOT optional: MoveProjectileAsync deliberately does not call
 # ReturnToFactory, so a spike that expires without hitting anything would leak its pool
@@ -140,9 +151,11 @@ add(f"{EFFECTS}/Effect Containers/Projectile Containers/UrchinSpikeProjectileImp
     "UrchinSpikeProjectileImpactContainer", "ProjectileImpactorDataContainerSO",
     "  projectileShipEffects:\n"
     f"  - {aref('VesselCombatHitBySpike')}\n"
+    f"  - {nref('UrchinEnergyByVesselHitEffect')}\n"
     "  projectilePrismEffects:\n"
     f"  - {nref('ProjectileEmbedPrismEffect')}\n"
     f"  - {nref('ProjectileStealPrismEffect')}\n"
+    f"  - {nref('UrchinEnergyByStealPrismEffect')}\n"   # after the steal: it reads the new owner
     f"  - {nref('ProjectileChainFirePrismEffect')}\n"
     "  projectileMineEffects: []\n"
     "  projectileEndEffects:\n"
@@ -161,8 +174,9 @@ add(f"{EFFECTS}/Effect Containers/VesselContainers/UrchinImpactorDataContainer.a
     f"  - {aref('VesselElementalDebuffByDangerPrismEffect')}\n"
     "  vesselCrystalEffects:\n"
     f"  - {aref('VesselHapticsByCrystalEffect')}\n"
-    # the omnicrystal ability, "reloads its spikes" (2026-11-17, #2194): ammo slot 0 set to full
-    f"  - {aref('UrchinVesselChangeResourceByCrystalEffect')}\n")
+    # the omnicrystal ability since rework rw-urchin-1xe8jv: the energy volley (it was
+    # "reloads its spikes", #2194, retired with the Urchin's ammo)
+    f"  - {nref('UrchinEnergyVolleyByCrystalEffect')}\n")
 
 # --- the three ability assets -------------------------------------------------
 # CHARGE: the one spike weapon, both shots. TAP = the aimed shotgun (ConcentricRings, ammo);

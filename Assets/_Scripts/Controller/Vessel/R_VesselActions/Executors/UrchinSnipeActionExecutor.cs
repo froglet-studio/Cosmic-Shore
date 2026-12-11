@@ -25,9 +25,41 @@ namespace CosmicShore.Gameplay
                  "before the first press, so it reads its probe numbers from here.")]
         [SerializeField] UrchinSnipeActionSO scopeConfig;
 
+        [Header("Energy volley (omni crystal)")]
+        [Tooltip("Energy a rival prism stolen by one of this Urchin's spikes is worth.")]
+        [SerializeField, Min(0f)] float energyPerSteal = 1f;
+
+        [Tooltip("Energy a rival vessel hit by one of this Urchin's spikes is worth.")]
+        [SerializeField, Min(0f)] float energyPerVesselHit = 10f;
+
+        [Tooltip("Energy that makes a FULL volley. Less still fires, scaled down to the floor below.")]
+        [SerializeField, Min(1f)] float energyForFullVolley = 100f;
+
+        [Tooltip("Spikes in the smallest volley (any energy above zero).")]
+        [SerializeField, Range(2, 64)] int volleyMinSpikes = 6;
+
         [Header("Audio")]
         [Tooltip("FMOD event for a shot. Leave empty for silence.")]
         [SerializeField] EventReference shotEvent;
+
+        [Tooltip("FMOD event for the energy volley. Leave empty for silence.")]
+        [SerializeField] EventReference volleyEvent;
+
+        // Energy accrues from steals and hits that every peer re-executes (the cascade is
+        // deterministic and runs on every machine), so each peer holds the same meter and fires
+        // the same volley when the crystal impact runs there. Keyed by the vessel so a projectile
+        // effect can find its shooter's meter without a component search per contact.
+        static readonly Dictionary<IVesselStatus, UrchinSnipeActionExecutor> s_byVessel = new();
+        float _energy;
+
+        /// <summary>The meter of the Urchin that owns <paramref name="status"/>, or null.</summary>
+        public static UrchinSnipeActionExecutor For(IVesselStatus status)
+            => status != null && s_byVessel.TryGetValue(status, out var e) && e ? e : null;
+
+        /// <summary>Stored energy, 0..<see cref="EnergyForFullVolley"/> (the omni card's fill).</summary>
+        public float Energy => _energy;
+        public float EnergyForFullVolley => energyForFullVolley;
+        public float Energy01 => Mathf.Clamp01(_energy / energyForFullVolley);
 
         IVesselStatus _status;
         UrchinSnipeActionSO _charging;
@@ -48,7 +80,10 @@ namespace CosmicShore.Gameplay
 
         public override void Initialize(IVesselStatus shipStatus)
         {
+            if (_status != null && s_byVessel.TryGetValue(_status, out var mine) && mine == this) s_byVessel.Remove(_status);
             _status = shipStatus;
+            if (_status != null) s_byVessel[_status] = this;
+            _energy = 0f;
             if (gun) gun.Initialize(shipStatus);
             if (!muzzle) muzzle = transform;
             _charging = null;
@@ -149,10 +184,51 @@ namespace CosmicShore.Gameplay
             _lit = null;
         }
 
+        /// <summary>A spike of this Urchin stole a rival prism.</summary>
+        public void CreditSteal() => _energy = Mathf.Min(energyForFullVolley, _energy + energyPerSteal);
+
+        /// <summary>A spike of this Urchin hit a rival vessel.</summary>
+        public void CreditVesselHit() => _energy = Mathf.Min(energyForFullVolley, _energy + energyPerVesselHit);
+
+        /// <summary>
+        /// The omni crystal's ability (Garrett 2026-12-11: it fires "on impact with the omnicrystal"):
+        /// spend the stored energy on a burst in every direction whose spikes are Snipe shots - Snipe's
+        /// speed and flight time, Space's reach, Charge's counts and depth. Full energy throws the
+        /// level's full burst count; less scales down to <see cref="volleyMinSpikes"/>; none does nothing.
+        /// </summary>
+        public bool FireEnergyVolley()
+        {
+            if (_energy <= 0f || !gun || !gun.isActiveAndEnabled || !_scopeConfig) return false;
+            var curves = _scopeConfig.SpikeCurves;
+            if (!curves) return false;
+
+            int full = curves.ChargedSpikeCount(1f, _status);
+            int spikes = Mathf.Clamp(Mathf.RoundToInt(Mathf.Lerp(volleyMinSpikes, full, Energy01)),
+                                     Mathf.Min(volleyMinSpikes, full), 64);
+            float rangeScale = _scopeConfig.ResolveRangeScale(_status);
+
+            gun.ChainRangeScale = rangeScale;
+            gun.ChainRangeFalloff = curves.ResolveRangeFalloff(_status);
+            gun.ChainVolleySize = curves.ResolveChainVolley(_status);
+            gun.FireGun(muzzle, _scopeConfig.ProjectileSpeed * rangeScale, _status.Course * _status.Speed,
+                        _scopeConfig.ProjectileScale, true, _scopeConfig.ProjectileTime, 0,
+                        FiringPatterns.Spherical, curves.ResolveGenerations(_status), sphericalPoints: spikes);
+            gun.ChainVolleySize = 0;
+
+            _energy = 0f;
+            if (!volleyEvent.IsNull && AudioSystem.Instance) AudioSystem.Instance.PlaySFXEvent(volleyEvent, muzzle.position);
+            return true;
+        }
+
         void OnDisable()
         {
             _charging = null;
             ClearScope();
+        }
+
+        void OnDestroy()
+        {
+            if (_status != null && s_byVessel.TryGetValue(_status, out var mine) && mine == this) s_byVessel.Remove(_status);
         }
     }
 }
