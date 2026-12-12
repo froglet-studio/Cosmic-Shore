@@ -1519,9 +1519,31 @@ namespace CosmicShore.Gameplay
         void ToggleInputIdle(bool toggle) =>
             InputController?.SetIdle(toggle);
         
+        /// <summary>
+        /// SERVER: a human moved off the domain they pressed Start on (<see cref="GameDataSO.LaunchDomains"/>) is the
+        /// defect of a pilot reaching a match on a domain the panel never showed them on (Yash, 2026-12-13, Slingshot:
+        /// shown on Ruby, flew Gold). The server runs this inside the write, so the stack names the writer. Once per
+        /// pilot per launch, and only from Start until the turn runs; the spawn seats them back where they launched
+        /// either way.
+        /// </summary>
+        void ReportMoveOffLaunchDomain(Domains newValue)
+        {
+            // A human is a client's PLAYER OBJECT. A bot shares the host's client id and is written its domain before
+            // its NetIsAI flag, so only the player-object test keeps a bot's first domain from reading as the host's move.
+            // Only before the turn runs: once the match is under way a domain change is the mode's own (a toy that
+            // recolours its pilot), not the launch losing the pick.
+            if (!IsServer || !NetworkObject || !NetworkObject.IsPlayerObject || IsInitializedAsAI || NetIsAI.Value ||
+                gameData == null || gameData.IsTurnRunning) return;
+            var launch = gameData.LaunchDomains;
+            if (!launch.Disagrees(OwnerClientId, newValue, out var held) || !launch.ShouldReport(OwnerClientId)) return;
+            CSDebug.LogError($"[ArcadeLaunch] {NetName.Value} pressed Start on {held} and was moved to {newValue} by:\n" +
+                             System.Environment.StackTrace);
+        }
+
         void OnNetDomainChanged(Domains previousValue, Domains newValue)
         {
             Domain = newValue;
+            ReportMoveOffLaunchDomain(newValue);
 
             // RoundStats.Domain is a LOCAL mirror derived from Player.NetDomain - the single
             // authoritative networked domain source (RoundStats.n_Domain is retired). Update it on

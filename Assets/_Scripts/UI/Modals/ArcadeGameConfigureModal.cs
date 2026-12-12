@@ -3247,6 +3247,10 @@ namespace CosmicShore.UI
             // moves here is one the player never saw, and SyncLaunchRosterAsShown says so.
             SyncLaunchRosterAsShown();
 
+            // And where every human stands - the domain the panel shows them on is the one they fly
+            // (GameDataSO.LaunchDomains; the match's spawn seats them there).
+            HoldLaunchDomains();
+
             // Domain count - controls how many domains AI can be assigned to
             gameData.RequestedDomainCount = config.DomainCount;
 
