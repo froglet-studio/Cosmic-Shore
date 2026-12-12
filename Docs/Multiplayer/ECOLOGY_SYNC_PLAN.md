@@ -123,4 +123,96 @@ multiplayer rule).
 
 ## 5. Hand-off notes (one per slice, newest last)
 
-*(none yet)*
+### S2, the fauna stream (`claude/ecosync-s2-fauna-stream`, 2026-12-12)
+
+**What landed** (commits in order: catalog, stream, seam, migration, scene fileID fix, opt-ins, config-swap entry
+points; design in `Docs/ECOSYSTEM_NETWORK_SYNC.md` §3, §5, §7):
+- **`EcologySpeciesCatalog`** (`Assets/_SO_Assets/Lifeforms/EcologySpeciesCatalog.asset`): 310 fauna and 320 flora
+  configs at stable indices. `Tools/Build/author_ecology_species_catalog.py` generates it append-only. Its
+  `--check` is a ship gate (missing config, hand edit, a slot changed against the committed catalog) and its
+  `--self-test` plants each of those.
+- **`FaunaPopulationSync`**, one NetworkBehaviour per Cell, on the Cell of all 89 scenes with `CellNetworkSync`
+  (one constant component fileID, `186846094014784190`, so the scene generators' clones match).
+  - Three named messages: births, deaths, removals, prism losses and extra state are reliable; 12-byte quantized
+    poses go at 4 Hz, unreliable, batched 91 to a message.
+  - A client interpolates 0.35 s behind. A late joiner subscribes when its cell is post-initialized and gets
+    Reset plus a full snapshot.
+  - The wire is `FaunaStreamWire.cs`.
+- **The rig is retired, ONE path.**
+  - `FaunaNetworkSync` is a static seam: the authority rule, `ServerSpawn` (routed onto the stream),
+    `ComputeShouldStream` / `ComputeClientSkipsSeeding` (mirrors, held by a test), `StreamFlies` and the
+    leash-mark packing.
+  - The Shark, Tadpole and Bee prefabs lost NetworkObject, NetworkTransform and FaunaNetworkSync, and left
+    `DefaultNetworkPrefabs`. No creature prefab carries a NetworkObject.
+  - Fauna's replication code moved to `Fauna.Replication.cs` (partial; Fauna.cs is back under its size baseline).
+  - Husks are removed by each peer after its own wither, with no despawn grace.
+- **Opted in:** every `LightFauna` and `Boid` config, 248 in all (76 LightFauna, 128 GrownFauna, 40 Boid,
+  4 BeeFauna). The WL, Dogfight and Bee generators now author the opt-in. The audit (Audit Stray Network Objects)
+  errors on a dead opt-in: a config missing from the catalog, or a class `StreamFlies` rejects.
+- **Protocol 50**, history entry in `Docs/claude/MULTIPLAYER_AND_SOCIAL.md`. S1 holds 49. On the merge keep 50 and
+  both entries.
+- **Bandwidth** (measured from the wire structs at the shipped 4 Hz): about **51 B per creature per second**. At
+  **Wildlife Liberation's cap of 1,198** that is **61 KB/s per guest**, and the host uploads ~183 KB/s for three
+  guests. The levers, if E6 shows it is too much, are in `ECOSYSTEM_NETWORK_SYNC.md` §3.1; never fewer creatures.
+
+**The per-creature extra-state API (what S4 and S5 build on)** (`ECOSYSTEM_NETWORK_SYNC.md` §3.7):
+- Publish on the simulating peer, after applying the state locally:
+  `protected internal bool Fauna.PublishExtraState(FaunaExtraChannel channel, ReadOnlySpan<byte> payload)`.
+  - Up to 255 bytes per creature per channel.
+  - It returns false when the creature is not streamed or this peer is not its authority, so no network check is
+    needed at the call site.
+  - The server keeps the latest payload per channel, and a late joiner gets it right after the birth.
+- Receive on a puppet: override
+  `protected virtual void Fauna.OnReplicatedExtraState(FaunaExtraChannel channel, ReadOnlySpan<byte> payload)`.
+  Handle your channel and call `base`; the base handles LeashMark (1), StolenDomain (2) and ShieldBody (3).
+- Channels are claimed numbers, never reused: **16 `ShapeshifterForm` (S4), 17 `ColonyTopology` (S4/S5),
+  18 `VirtualBody` (S5)**. A colony needing more than 255 bytes splits across channels.
+- **Teach the stream a class in the same commit as its opt-ins:** widen `FaunaNetworkSync.StreamFlies`
+  (it excludes `ShapeshifterFauna` today) and flip `NetworkSynced` on its configs.
+
+**S4, before anything else:**
+- `Tools/Build/author_shapeshifter_cell.py --check` is RED on this branch. It clones the shapeshifter configs from
+  "QuadFish Fauna <element>", which this slice opted in, so its output now carries `NetworkSynced: 1`.
+- The fix is in your file: force `NetworkSynced: 0` in `free_config` / `kaiju_config` until the form rides
+  channel 16, then 1.
+- A form change rebuilds the body prisms, so a `PrismLoss` index names a prism of the CURRENT form. Carry the
+  form's prism count in the form payload, and drop a loss whose index is past it.
+
+**S1, what Menu_Main's Cell needs, and the seam this stream uses:**
+- Add `FaunaPopulationSync` as a fourth `m_AddedComponents` entry on the Cell instance:
+  - the stripped GameObject stub is `&1490282485947835047`, the Cell stub `&3397805542362590645`;
+  - fields `cell` (the Cell stub), `catalog` = `{fileID: 11400000, guid: d2b31f49d7077d251814f7542ed8dae9, type: 2}`,
+    `poseRateHz: 4`, `keepAliveSeconds: 1`, `interpolationDelaySeconds: 0.35`, `poseExtent: 4096`,
+    `maxMessageBytes: 1100`;
+  - the component fileID `186846094014784190`, after checking it is absent from Menu_Main.
+- In `FaunaPopulationSync.OnNetworkSpawn` / `OnNetworkDespawn`, subscribe and unsubscribe:
+  - `cell.ConfigChosen += c => { if (c.IsSwap) NotifyConfigSwapStarted(); };`
+  - `cell.PopulationReady += _ => NotifyPopulationReady();`
+- Optionally, in `ClientBirth`, return when `!cell.CanPlaceReplicatedLife` (the stream already drops births
+  between those two calls).
+- Until then the guest's lava lamp keeps its own local fauna: the client gate only stands a client down in a cell
+  that has a stream.
+
+**Owners to tell (not changed here; approvals queued where the change is ours):**
+- The client gates in `AnglerCommandExecutor`, `JewelWaspExecutor`, `JacksExecutor` and
+  `VesselSpawnFaunaByCrystalEffectSO` read `cfg.NetworkSynced && !IsSimAuthority` without asking whether the cell
+  streams. Every LightFauna and Boid species is now networked, so on a GUEST in a cell with no stream (Menu_Main
+  before S1) they refuse for all of them.
+- Their owners should use `FaunaNetworkSync.ComputeClientSkipsSeeding(cfg.NetworkSynced, IsSimAuthority,
+  cell.IsSatellite, FaunaPopulationSync.Streams(cell))`, the mirror the spawner uses.
+
+**Untested.** There is no editor here, so nothing was compiled in Unity, the EditMode suites were not run, and
+nothing was played or MPPM'd.
+- Not run: `FaunaStreamWireTests` 15, `FaunaStreamAuthorityTests` 7, `EcologySpeciesCatalogTests` 3.
+- Proven headless: `unity_refcompile` in the player and editor configs (0 errors in project code), the catalog
+  and seam gates with their self-tests, every scene and asset generator's `--check` that this branch touches
+  (except the S4 one above), and `check_agent_first`, `check_console_logging` and `check_using_directives` on the
+  changed files.
+- Ship gates failing on this branch and on its base alike (not ours): doc_summaries (StoatSlingExecutor),
+  card_short_lines (Fulmen), colour_trace (SwarmFauna), colour_grade, and the pilot portrait drift.
+- The MPPM steps (F1-F10 retargeted, E6, E7) are the S2 entry in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+- Watch first:
+  - the pose cube: anything swimming past ±4096 is clamped, and a verbose log says so once;
+  - the interpolation delay against a real link's jitter;
+  - a late joiner's first frames;
+  - whether `Cell.IsPostInitialized` is true on a guest in every minigame (the subscribe waits on it).
