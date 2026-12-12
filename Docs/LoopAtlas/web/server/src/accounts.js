@@ -10,6 +10,9 @@
      signIn(store, { username, password })                its username and password
      signInCosmicShore(store, env, { username, password }) its Cosmic Shore account (Unity Player Authentication,
                                                           UGS_PROJECT_ID / UGS_ENVIRONMENT), the same one the game uses
+     googleStart(env, redirect, state) / signInGoogle(store, env, { code, redirect })
+                                                          its Google account (OAuth code flow; GOOGLE_CLIENT_ID and
+                                                          GOOGLE_CLIENT_SECRET are Worker secrets, web/PORT.md)
      newSession / sessionUser / endSession                 the cookie's token; only its SHA-256 is kept
      setRole(store, frog, id, role)                        a Frog gives a role (atlas-rules.js ROLES), or takes it away
 
@@ -28,6 +31,7 @@ const enc = (s) => new TextEncoder().encode(String(s));
 const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const b64url = (buf) => b64(buf).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64url = (s) => unb64(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4));
 const randomId = (prefix, n = 12) => prefix + b64url(crypto.getRandomValues(new Uint8Array(n)));
 const cleanName = (s) => String(s || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
 const no = (status, error, message) => ({ status, error, message });
@@ -54,7 +58,7 @@ export async function checkPassword(password, kept) {
 }
 
 /** What others may see of an account. */
-export const publicAccount = (a) => a && { id: a.id, name: a.name, username: a.username || '', role: ROLE_IDS.includes(a.role) ? a.role : null, cs: !!a.cs, seen: a.seen_at || null };
+export const publicAccount = (a) => a && { id: a.id, name: a.name, username: a.username || '', role: ROLE_IDS.includes(a.role) ? a.role : null, cs: !!a.cs, google: !!a.google, seen: a.seen_at || null };
 
 /* ───────────── the two stores ───────────── */
 
@@ -65,9 +69,10 @@ export function d1Accounts(db) {
     get: (id) => one('SELECT * FROM accounts WHERE id = ?', id),
     byUsername: (u) => one('SELECT * FROM accounts WHERE username = ?', u),
     byCs: (cs) => one('SELECT * FROM accounts WHERE cs = ?', cs),
+    byGoogle: (g) => one('SELECT * FROM accounts WHERE google = ?', g),
     async insert(a) {
-      await run('INSERT INTO accounts (id, username, name, pass, cs, role, created_at, seen_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-        a.id, a.username || null, a.name, a.pass || null, a.cs || null, a.role || null, a.created_at, a.seen_at || null);
+      await run('INSERT INTO accounts (id, username, name, pass, cs, google, role, created_at, seen_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        a.id, a.username || null, a.name, a.pass || null, a.cs || null, a.google || null, a.role || null, a.created_at, a.seen_at || null);
     },
     async update(id, f) {
       const keys = Object.keys(f).filter((k) => ['name', 'role', 'role_by', 'role_at', 'seen_at', 'pass'].includes(k));
@@ -96,6 +101,7 @@ export function memoryAccounts() {
     get: async (id) => accounts.get(id) || null,
     byUsername: async (u) => find((a) => a.username === u),
     byCs: async (cs) => find((a) => a.cs === cs),
+    byGoogle: async (g) => find((a) => a.google === g),
     async insert(a) {
       if (a.username && find((x) => x.username === a.username)) throw new Error('UNIQUE constraint failed: accounts.username');
       accounts.set(a.id, { ...a });
@@ -183,6 +189,52 @@ export async function signInCosmicShore(store, env, { username, password } = {},
   const a = { id: randomId('a_'), username: free ? u : null, name: u, pass: null, cs: found[0], role: null, created_at: now, seen_at: now };
   await store.insert(a);
   return { account: a };
+}
+
+/* ───────────── Google ───────────── */
+
+export const googleOn = (env) => !!(env && String(env.GOOGLE_CLIENT_ID || '').trim() && String(env.GOOGLE_CLIENT_SECRET || '').trim());
+
+/** Where to send the browser: Google's consent page, coming back to `redirect` with `state`. */
+export function googleStart(env, redirect, state) {
+  const q = new URLSearchParams({ client_id: String(env.GOOGLE_CLIENT_ID).trim(), redirect_uri: redirect, response_type: 'code', scope: 'openid profile', state, prompt: 'select_account' });
+  return 'https://accounts.google.com/o/oauth2/v2/auth?' + q;
+}
+
+/** The code Google sent back, traded for an ID token at Google's token endpoint (so the token needs no signature
+ *  check: it came straight from Google over TLS, OpenID Connect Core 3.1.3.7). One atlas account per Google account. */
+export async function signInGoogle(store, env, { code, redirect } = {}, fetcher = fetch) {
+  if (!googleOn(env)) return no(404, 'not_offered', 'Google sign-in is not set up here yet.');
+  if (!code || String(code).length > 2000) return no(400, 'bad_code', 'Google did not send a sign-in back. Try again.');
+  const id = String(env.GOOGLE_CLIENT_ID).trim();
+  let res;
+  try {
+    res = await fetcher('https://oauth2.googleapis.com/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ code, client_id: id, client_secret: String(env.GOOGLE_CLIENT_SECRET).trim(), redirect_uri: redirect, grant_type: 'authorization_code' }),
+    });
+  } catch (e) {
+    return no(502, 'google_unreachable', 'Google could not be reached. Try again.');
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.id_token) return no(401, 'google_refused', 'Google did not sign you in. Try again.');
+  let claims;
+  try {
+    claims = JSON.parse(new TextDecoder().decode(unb64url(String(data.id_token).split('.')[1])));
+  } catch (e) {
+    return no(401, 'google_refused', 'Google did not sign you in. Try again.');
+  }
+  const okIss = claims.iss === 'https://accounts.google.com' || claims.iss === 'accounts.google.com';
+  const okAud = claims.aud === id || (Array.isArray(claims.aud) && claims.aud.includes(id));
+  if (!okIss || !okAud || !claims.sub || !(claims.exp * 1000 > Date.now())) return no(401, 'google_refused', 'Google did not sign you in. Try again.');
+  const g = String(claims.sub);
+  const a = await store.byGoogle(g);
+  if (a) return { account: a };
+  const now = Date.now();
+  const made = { id: randomId('a_'), username: null, name: cleanName(claims.name || claims.given_name) || 'Google user', pass: null, cs: null, google: g, role: null, created_at: now, seen_at: now };
+  await store.insert(made);
+  return { account: made };
 }
 
 export async function newSession(store, accountId) {

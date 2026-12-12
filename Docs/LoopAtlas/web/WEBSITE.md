@@ -72,13 +72,14 @@ glass over the map; Escape or "Back to the map" closes it, and picking any map d
 
 - **Our games**: a 2x2 of where each game sits, Galactic or Planetary by Tabletop or Action RPG (Shombith's
   placements: Cosmic Shore and Before the Sky are galactic action RPGs, Slipstream and Windrift planetary tabletop;
-  Tumult is galactic tabletop and Tumult Landfall planetary action RPG). Play opens the game inside the page (Tumult
-  from froglet.games/tumult/play, Cosmic Shore's web Toybox from froglet.games/play) and pauses the atlas music; a
-  game with no build yet says Coming. The placements are the `GAMES` list in `studio.js`.
+  Windrift is today's Tumult game under its coming name). Play opens the game inside the page (Windrift from
+  froglet.games/tumult/play, Cosmic Shore's web Toybox from froglet.games/play) and pauses the atlas music; a game
+  with no build yet says Coming, a square with none says Open. The placements are the `GAMES` list in `studio.js`.
 - **Chat**: rooms `general`, `ideas` and `builds` with who is online beside them, for Tadpoles and up. A room with
   something new gets a dot, never a count.
-- **People**: who is online, everyone and their role, and what each role can do. A Frog gives roles from a menu on
-  each row; the first Frogs claim the role with the steward's secret.
+- **People**: who is online, and everyone with their role. A Frog gives roles from a menu on each row; the first
+  Frogs claim the role with the steward's secret. What each role can do is in `PORT.md` "Roles", not on the site
+  (Shombith: "Dont need this info on the site").
 - **Sticky notes**: every card has "Suggest a change", where a Tadpole and up puts up a sticky note (a `pins`
   document on that record) and takes down their own.
 
@@ -87,7 +88,7 @@ With no server (the claude.ai preview) these pages show pilots from the game as 
 ## Files and build
 
 `app/index.html` (structure and styles), `app/js/*.js` (no build step), `app/d3-hierarchy.min.js` (d3-hierarchy 3.1.2,
-ISC: circle packing) and `app/assets/` (the five HyperSea plates in `sea/`, four pilot scenes in `games/` for Our games (from `Docs/Pilots/art/scenes/`), the welcome `scene.webp`, eleven game scenes in `scenes/` for the
+ISC: circle packing) and `app/assets/` (the five HyperSea plates in `sea/`, two pilot scenes in `games/` for Our games (from `Docs/Pilots/art/scenes/`), the welcome `scene.webp`, eleven game scenes in `scenes/` for the
 shelf banners and track covers, and the Froglet logo, from the froglet.games repo `Cosmic-Shore-landing-page`; `python3 Docs/LoopAtlas/web/tools/sea_art.py <that
 checkout>` remakes the plates and scenes). `froglet_atlas build --web DIR` copies `app/` to `DIR/app/`, points it at `../views/` and
 writes `DIR/app/music/`. `froglet_atlas music DIR` writes the music alone.

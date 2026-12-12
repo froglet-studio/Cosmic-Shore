@@ -5,6 +5,7 @@
    live runs the server starts itself.
 
      /signin, /auth/signin, /auth/signup, /auth/out   the atlas's own Froglet accounts (accounts.js, auth.js, pages.js):
+     /auth/google, /auth/google/callback              sign in with Google, when GOOGLE_CLIENT_ID and _SECRET are set:
                                                       a username and password, or the Cosmic Shore account
      /auth/guest                                      the guest door: read only, when ATLAS_GUEST opens it (auth.js)
      /api/me                                          who I am, my role (Guest, Tadpole, Froglet, Frog) and its steps
@@ -26,7 +27,7 @@
 import { atlasRules } from '../../atlas-rules.js';
 import ACCESS from '../access.json' with { type: 'json' };
 import { authenticate, cookieOf, guestMode, guestPass, same, sessionCookie, clearCookie, guestCookie, clearGuestCookie } from './auth.js';
-import { d1Accounts, memoryAccounts, signUp, signIn, signInCosmicShore, newSession, endSession, publicAccount, setRole } from './accounts.js';
+import { d1Accounts, memoryAccounts, signUp, signIn, signInCosmicShore, googleOn, googleStart, signInGoogle, newSession, endSession, publicAccount, setRole } from './accounts.js';
 import { d1Docs, memoryDocs, getDoc, setDoc, deleteDoc, listDocs, importDocs, refuse, Refusal } from './store.js';
 import { startRun } from './run.js';
 import { knowRoute } from './know.js';
@@ -129,6 +130,29 @@ export async function route(request, env, ctx, deps = {}) {
 
   /* ───── sign-in ───── */
   if (path === '/signin') return html(signinPage(env, safeBack(url.searchParams.get('back')), guestMode(env)));
+  /* ───── Google (Shombith, 2026-12-12: "Let google login be there"); the state rides in a short cookie ───── */
+  if (path === '/auth/google' && m === 'GET') {
+    if (!googleOn(env)) return new Response(null, { status: 302, headers: { Location: '/signin' } });
+    const state = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
+    const back = safeBack(url.searchParams.get('back'));
+    const headers = new Headers({ Location: googleStart(env, url.origin + '/auth/google/callback', state), 'Cache-Control': 'no-store' });
+    headers.append('Set-Cookie', `fa_oauth=${state}.${encodeURIComponent(back)}; Path=/auth/google; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
+    return new Response(null, { status: 302, headers });
+  }
+  if (path === '/auth/google/callback' && m === 'GET') {
+    const kept = /(?:^|;\s*)fa_oauth=([0-9a-f]{32})\.([^;]*)/.exec(request.headers.get('Cookie') || '');
+    const back = kept ? safeBack(decodeURIComponent(kept[2])) : '/';
+    const fail = (msg) => html(signinPage(env, back, guestMode(env), msg), 401);
+    if (!kept || !same(String(url.searchParams.get('state') || ''), kept[1])) return fail('That Google sign-in timed out. Try again.');
+    if (url.searchParams.get('error')) return fail('Google sign-in was cancelled.');
+    const r = await signInGoogle(store, env, { code: url.searchParams.get('code'), redirect: url.origin + '/auth/google/callback' }, deps.fetch || fetch);
+    if (!r.account) return fail(r.message);
+    const headers = new Headers({ Location: back, 'Cache-Control': 'no-store' });
+    headers.append('Set-Cookie', sessionCookie(await newSession(store, r.account.id)));
+    headers.append('Set-Cookie', 'fa_oauth=; Path=/auth/google; HttpOnly; Secure; SameSite=Lax; Max-Age=0');
+    headers.append('Set-Cookie', clearGuestCookie());
+    return new Response(null, { status: 302, headers });
+  }
   if (path === '/auth/signup' && m === 'POST') {
     const r = await signUp(store, await bodyOf(request));
     if (!r.account) return json({ error: r.error, message: r.message }, r.status);

@@ -16,7 +16,7 @@ One Cloudflare Worker, `froglet-atlas` ([`server/`](server/)), the same shape as
 | Piece | What it does |
 | --- | --- |
 | Static assets (`ASSETS`, `run_worker_first`) | The whole atlas build as plain files. Every request goes through the Worker: signed out goes to `/signin`. A Guest reads the guest-safe copy under `_guest/` (below); a Tadpole and up reads the full build. |
-| The atlas's own accounts ([`server/src/accounts.js`](server/src/accounts.js), D1 tables from `migrations/0002_accounts.sql`) | Shombith, 2026-12-12: the atlas is "a universal thing" and gets its own server, not tumult-api. A Froglet account is a username and password (PBKDF2-SHA256, 100k rounds; eight wrong passwords lock the name for ten minutes). A Cosmic Shore account signs in with the game's own username and password, checked by Unity Player Authentication (`UGS_PROJECT_ID`, `UGS_ENVIRONMENT` in `wrangler.toml`), and keeps one atlas account per player. The session is a random token in an HttpOnly cookie, kept in D1 only as its hash. Nothing goes to tumult-api. |
+| The atlas's own accounts ([`server/src/accounts.js`](server/src/accounts.js), D1 tables from `migrations/0002_accounts.sql`) | Shombith, 2026-12-12: the atlas is "a universal thing" and gets its own server, not tumult-api. A Froglet account is a username and password (PBKDF2-SHA256, 100k rounds; eight wrong passwords lock the name for ten minutes). A Cosmic Shore account signs in with the game's own username and password, checked by Unity Player Authentication (`UGS_PROJECT_ID`, `UGS_ENVIRONMENT` in `wrangler.toml`), and keeps one atlas account per player. A Google account signs in through Google (`/auth/google`, the OAuth code flow; only the Google id is kept, no email) once its two keys are set (below). The session is a random token in an HttpOnly cookie, kept in D1 only as its hash. Nothing goes to tumult-api. |
 | Roles ([`model/access.yaml`](../model/access.yaml)) | Guest, Tadpole, Froglet, Frog (below). A Frog gives roles on the website's People page (`/api/people/<id>/role`); the first Frogs claim the role once with the steward's secret (`/api/claim-frog`). |
 | The guest door, `/auth/guest` | Read only, for anyone with the link (Shombith, 2026-12-12), and open (`ATLAS_GUEST = "open"`). A guest reads the guest-safe copy and writes nothing: no notes, passes, saved views, moments, presence or chat. The GitHub variable `ATLAS_GUEST` (`open` or `off`) overrides it, and the secret `ATLAS_GUEST_CODE` makes it ask for a code (a new code turns old guests away). |
 | The chat and who is online | Rooms `general`, `ideas` and `builds` in the hub (the last 300 messages each), and the list of who has the atlas open, for Tadpoles and up (website: Chat and People). |
@@ -72,6 +72,15 @@ secrets from the GitHub environment. Nothing is pasted into the repo. The addres
 3. Open **People** in the left rail, then "Are you one of the Frogs?", and enter `ATLAS_STEWARD_SECRET` (the GitHub
    environment `atlas` secret you made). You are a Frog.
 4. The other Frogs do the same, or you give them Frog on the People page. Then give everyone else their role there.
+
+**Google sign-in** (Shombith, 2026-12-12: "Let google login be there"), once:
+
+1. Google Cloud console > APIs & Services > Credentials > Create credentials > OAuth client ID > Web application
+   (Tumult's client can be reused). Authorized redirect URI: `https://froglet-atlas.<your subdomain>.workers.dev/auth/google/callback`.
+   The consent screen needs only the `openid` and `profile` scopes.
+2. GitHub, Cosmic-Shore > Settings > Environments > `atlas`: add the secrets `ATLAS_GOOGLE_CLIENT_ID` and
+   `ATLAS_GOOGLE_CLIENT_SECRET`.
+3. Actions > Atlas site > Run workflow. The sign-in page then shows "Continue with Google".
 
 The first time (done 2026-12-12): a Cloudflare token with Workers and D1 Edit, and the GitHub environment `atlas` with
 `CLOUDFLARE_ATLAS_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ATLAS_STEWARD_SECRET` and `ATLAS_READER_TOKEN` (two long random
