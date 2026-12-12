@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="deep">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="atlas-base" content="">
+<title>Froglet Atlas</title>
+<meta name="claude:search" content="A studio knowledge map drawn as a glowing planet: every view of the game and the team is a world whose circles are wired to its core by circuit traces, and you dive into a circle to land on it as the next planet. A floating card explains whatever you touch, a command bar searches everything, and a first-run guide picks a starting path. Like a space map crossed with a wiki, in four colour themes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* THE FROGLET ATLAS, WEBSITE FRONT END (Docs/LoopAtlas/web/app, WEBSITE.md).
+   One full-bleed sky; the node you are on is a planet whose children are cells wired to its core; you dive into a
+   cell and it becomes the next planet, its ancestors kept as shells around it (the layers). Chrome floats: a command
+   bar, a dock of views, one glass card. Skins set every colour, here and on the canvas (SKINS in the script). */
+:root{--bg:#00041F;--deep:#00010A;--ink:#E6E9FF;--soft:#8a91c4;--acc:#00D4FF;--acc2:#99FF80;--glass:rgba(4,8,34,.74);--line:rgba(120,140,255,.22);--chip:rgba(255,255,255,.06);color-scheme:dark}
+[data-skin=nocturne]{--bg:#06030f;--deep:#020107;--ink:#EEE8FF;--soft:#9a8fc0;--acc:#21C0BD;--acc2:#FF8F11;--glass:rgba(12,6,26,.76);--line:rgba(189,27,200,.28)}
+[data-skin=frog]{--bg:#01070d;--deep:#000306;--ink:#F3FFF4;--soft:#8fb0b8;--acc:#2D8CFF;--acc2:#FFE11A;--glass:rgba(2,12,22,.76);--line:rgba(45,140,255,.3)}
+[data-skin=photic]{--bg:#E9F2FF;--deep:#D7E6FF;--ink:#00041F;--soft:#434C89;--acc:#0068B8;--acc2:#1F7A00;--glass:rgba(255,255,255,.8);--line:rgba(0,40,120,.18);--chip:rgba(0,20,80,.06);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--ink);font:15px/1.45 "Chakra Petch",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+/* top bar */
+#top{position:fixed;left:0;right:0;top:0;display:flex;gap:10px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 0;pointer-events:none;z-index:5}
+#top>*{pointer-events:auto}
+#brand{display:flex;align-items:center;gap:9px;font:400 19px/1 Aldrich,sans-serif;padding:8px 12px;white-space:nowrap;background:none;border:0}
+#trail{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;flex:1;padding:4px}
+#trail button{flex:none;border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:5px 12px;min-height:34px;color:var(--soft);font-weight:600;font-size:13px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#trail button:last-child{color:var(--ink);border-color:var(--acc)}
+#trail i{color:var(--soft);font-style:normal;opacity:.6}
+#findwrap{position:relative;width:min(420px,40vw)}
+#q{width:100%;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);padding:0 14px 0 38px;font-size:16px}
+#q::placeholder{color:var(--soft)}
+#findwrap svg{position:absolute;left:12px;top:13px;color:var(--soft)}
+#results{position:absolute;top:48px;left:0;right:0;max-height:60vh;overflow:auto;padding:6px;display:none}
+#results.on{display:block}
+#results button{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:8px 10px;min-height:44px}
+#results button:hover,#results button.hi{background:var(--chip)}
+#results b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#results small{color:var(--soft);font-size:12px;white-space:nowrap}
+#results i{width:10px;height:10px;border-radius:50%}
+#results .none{padding:12px;color:var(--soft)}
+#tools{display:flex;gap:6px;align-items:center}
+#skins{display:flex;gap:4px;padding:5px}
+#skins button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;padding:0}
+#skins button[aria-pressed=true]{border-color:var(--ink)}
+.pill{min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);font-weight:600}
+.pill:hover{border-color:var(--acc)}
+/* the dock of views */
+#dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(1100px,calc(100% - 24px));padding:6px;z-index:4;display:grid;gap:4px}
+#shelves{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 4px}
+#shelves button{flex:none;border:0;background:none;color:var(--soft);font:400 12px Aldrich,sans-serif;letter-spacing:.04em;padding:5px 10px;border-radius:8px;min-height:30px}
+#shelves button[aria-pressed=true]{color:var(--ink);background:var(--chip)}
+#views{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding:2px 4px 4px}
+#views button{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--chip);border-radius:12px;padding:6px 12px 6px 8px;min-height:44px;font-weight:600}
+#views button span{font-size:11px;color:var(--soft);font-weight:500}
+#views button .orb{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor}
+#views button[aria-current=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,transparent)}
+/* the card */
+#card{position:fixed;right:14px;top:72px;width:min(380px,calc(100% - 28px));max-height:calc(100% - 210px);overflow:auto;padding:16px 16px 14px;z-index:4;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+#card.off{transform:translateX(30px);opacity:0;pointer-events:none}
+#card .kind{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--soft);font-weight:600;text-transform:capitalize}
+#card .kind i{width:9px;height:9px;border-radius:50%}
+#card h2{font:400 25px/1.1 Aldrich,sans-serif;margin:6px 0 8px}
+#card p{margin:0 0 10px;font-size:14.5px}
+#card code{font-size:12.5px;background:var(--chip);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+#card dl{display:grid;grid-template-columns:minmax(80px,auto) 1fr;gap:4px 12px;margin:0 0 12px;font-size:13.5px}
+#card dt{color:var(--soft)}#card dd{margin:0;overflow-wrap:anywhere}
+#card h3{font:600 12px "Chakra Petch";color:var(--soft);margin:10px 0 6px;text-transform:capitalize}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:4px 10px;min-height:32px;font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips button:hover{border-color:var(--acc)}
+#card .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.go{min-height:42px;padding:0 16px;border-radius:11px;border:0;background:var(--acc2);color:#00041F;font-weight:700}
+[data-skin=photic] .go{color:#fff}
+.ghost{min-height:42px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:none;font-weight:600}
+#cardx{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:10px;border:0;background:none;color:var(--soft);font-size:20px}
+/* first run */
+#intro{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:20px;background:radial-gradient(60% 60% at 50% 50%,transparent 0,color-mix(in srgb,var(--deep) 70%,transparent) 70%)}
+#intro[hidden]{display:none}
+.step{max-width:780px;text-align:center;padding:clamp(22px,4vw,40px);border-radius:24px;background:color-mix(in srgb,var(--deep) 72%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line)}
+.step h1{font:400 clamp(34px,6vw,58px)/1.02 Aldrich,sans-serif;margin:0 0 12px;text-shadow:0 0 30px color-mix(in srgb,var(--acc) 55%,transparent)}
+.step p{font-size:17px;color:var(--soft);margin:0 auto 22px;max-width:52ch}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;text-align:left}
+.paths button{display:grid;gap:4px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);min-height:96px}
+.paths button:hover{border-color:var(--acc2);transform:translateY(-2px)}
+.paths b{font:400 17px Aldrich,sans-serif}.paths span{font-size:13.5px;color:var(--soft)}
+.skip{margin-top:14px;background:none;border:0;color:var(--soft);text-decoration:underline;min-height:40px}
+#coach{position:fixed;z-index:8;width:min(300px,calc(100% - 24px));padding:14px 14px 12px}
+#coach[hidden]{display:none}
+#coach b{font:400 16px Aldrich,sans-serif;display:block;margin-bottom:4px}
+#coach p{margin:0 0 10px;font-size:14px;color:var(--soft)}
+#coach .row{display:flex;justify-content:space-between;align-items:center}
+#coach small{color:var(--soft)}
+#hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(122px + env(safe-area-inset-bottom));font-size:13px;color:var(--soft);z-index:3;pointer-events:none;text-align:center;padding:0 12px;transition:opacity .4s}
+#load{position:fixed;left:50%;top:50%;transform:translate(-50%,90px);color:var(--soft);font-size:13px;z-index:3;pointer-events:none}
+@media (max-width:760px){
+ #findwrap{position:fixed;left:12px;right:12px;top:calc(58px + env(safe-area-inset-top));width:auto}
+ #trail{display:none}#brand span{display:none}
+ #card{left:8px;right:8px;width:auto;top:auto;bottom:calc(112px + env(safe-area-inset-bottom));max-height:30%}
+ #card h2{font-size:20px}
+ #hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-label="The atlas. The planet is where you are; its circles are what it holds. Arrow keys move between them, Enter dives in, Escape goes up."></canvas>
+<header id="top">
+  <button id="brand" type="button" title="Back to the start of this view"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/><circle cx="14" cy="14" r="7" fill="none" stroke="var(--acc)" stroke-width="2"/><circle cx="14" cy="14" r="3" fill="var(--acc2)"/></svg><span>Froglet Atlas</span></button>
+  <nav id="trail" aria-label="Where you are"></nav>
+  <div id="findwrap"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <input id="q" type="search" autocomplete="off" placeholder="Search everything  ( / )" aria-label="Search every view" aria-controls="results">
+    <div id="results" class="glass" role="listbox"></div></div>
+  <div id="tools"><div id="skins" class="glass" role="group" aria-label="Theme"></div><button id="guide" class="pill" type="button">Guide</button></div>
+</header>
+<aside id="card" class="glass off" aria-live="polite"><button id="cardx" type="button" aria-label="Close the card">×</button><div id="cardbody"></div></aside>
+<nav id="dock" class="glass" aria-label="Views"><div id="shelves" role="tablist"></div><div id="views"></div></nav>
+<div id="hint">Tap a circle to read it · double-tap or scroll to dive in · Esc goes up a layer</div>
+<div id="load">Loading the atlas…</div>
+<div id="intro" hidden></div>
+<div id="coach" class="glass" role="dialog" aria-live="polite" hidden></div>
+<script src="d3-hierarchy.min.js"></script><!-- d3-hierarchy 3.1.2, ISC, Mike Bostock: circle packing -->
+<script>
+{
+const BASE = document.querySelector('meta[name=atlas-base]').content || '';
+const TAU = Math.PI * 2, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\n+/g, '<br>');
+const store = { get(k, d) { try { const v = localStorage.getItem('fa.' + k); return v === null ? d : JSON.parse(v); } catch (_) { return d; } }, set(k, v) { try { localStorage.setItem('fa.' + k, JSON.stringify(v)); } catch (_) {} } };
+
+/* ---------------------------------------------------------------- skins: page and canvas share one palette */
+const SKINS = {
+  deep: { name: 'Deep Sea', bg: '#00041F', deep: '#00010A', ink: '#E6E9FF', soft: '#8a91c4', acc: '#00D4FF', acc2: '#99FF80', third: '#A600FF', planet: ['#0d3a8a', '#031033'], light: false },
+  nocturne: { name: 'Nocturne', bg: '#06030f', deep: '#020107', ink: '#EEE8FF', soft: '#9a8fc0', acc: '#21C0BD', acc2: '#FF8F11', third: '#BD1BC8', planet: ['#3b1257', '#0b0416'], light: false },
+  frog: { name: 'Dart Frog', bg: '#01070d', deep: '#000306', ink: '#F3FFF4', soft: '#8fb0b8', acc: '#2D8CFF', acc2: '#FFE11A', third: '#00C46A', planet: ['#0b4aa8', '#02122e'], light: false },
+  photic: { name: 'Photic', bg: '#E9F2FF', deep: '#D7E6FF', ink: '#00041F', soft: '#434C89', acc: '#0068B8', acc2: '#1F7A00', third: '#8A00B8', planet: ['#9fdcff', '#2a6fd0'], light: true },
+};
+let skin = SKINS[store.get('skin', 'deep')] ? store.get('skin', 'deep') : 'deep';
+const P = () => SKINS[skin];
+function setSkin(k) {
+  skin = k; document.documentElement.dataset.skin = k; store.set('skin', k);
+  $('#skins').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === k));
+}
+$('#skins').innerHTML = Object.entries(SKINS).map(([k, s]) => `<button type="button" data-k="${k}" title="${s.name}" aria-label="${s.name} theme" style="background:radial-gradient(circle at 35% 35%,${s.acc2},${s.acc} 45%,${s.bg} 80%)"></button>`).join('');
+$('#skins').onclick = (e) => { const b = e.target.closest('button'); if (b) setSkin(b.dataset.k); };
+const rgba = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${Math.max(0, Math.min(1, a))})`; };
+const ease = (x) => 1 - (1 - Math.min(1, Math.max(0, x))) ** 3;
+const inout = (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
+
+/* ---------------------------------------------------------------- data: the same files the atlas page reads */
+const A = { atlas: null, views: [], byId: {}, recs: {}, loading: {}, find: null };
+async function getJSON(p) { const r = await fetch(BASE + p); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); }
+async function loadView(vid) {
+  if (A.recs[vid]) return A.recs[vid];
+  if (!A.loading[vid]) A.loading[vid] = (async () => {
+    const v = A.byId[vid];
+    const recs = await getJSON(typeof v.vj.records === 'string' ? v.vj.records : `views/${vid}/records.json`);
+    for (const [id, r] of Object.entries(recs)) if (r && r.p && recs[r.p]) { const par = recs[r.p]; (par._k ||= []).push(id); }
+    A.recs[vid] = recs; return recs;
+  })();
+  return A.loading[vid];
+}
+const kidsOf = (vid, id) => { const r = A.recs[vid][id]; if (!r) return []; const set = new Set([...(r.c || []), ...(r._k || [])]); return [...set].filter((k) => A.recs[vid][k]); };
+function weight(vid, id) { const r = A.recs[vid][id]; if (!r) return 1; const n = (r.c || []).length + (r._k || []).length; return 1 + Math.sqrt(n) * 1.6; }
+function colourOf(vid, rec) {
+  const v = A.byId[vid]; const k = v && v.vj.kinds && v.vj.kinds[rec.k];
+  return (k && k.color) || (v && v.vj.color) || P().acc;
+}
+async function loadFind() {
+  if (A.find) return A.find;
+  try {
+    const txt = await (await fetch(BASE + 'views/find.json.txt')).text();
+    const bin = Uint8Array.from(atob(txt.trim()), (c) => c.charCodeAt(0));
+    const j = JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+    let prev = ''; A.find = j.rows.map((r) => { prev = prev.slice(0, r[2]) + r[3]; return { n: r[0], low: r[0].toLowerCase(), k: j.kinds[r[1]][0], tier: j.kinds[r[1]][1], id: prev, v: j.views[r[4]], tags: String(r[5] || '').toLowerCase(), line: r[8] || '' }; });
+  } catch (e) { A.find = []; }
+  return A.find;
+}
+
+/* ---------------------------------------------------------------- where you are */
+const S = { vid: null, path: [], sel: null, hover: null, layout: [], born: performance.now(), cam: null, W: 0, H: 0, dpr: 1, R: 100, cx: 0, cy: 0, focus: -1 };
+const cur = () => S.path[S.path.length - 1];
+const MAXK = 42;
+function layout() {
+  const vid = S.vid, id = cur();
+  let ks = kidsOf(vid, id).map((k) => ({ id: k, w: weight(vid, k) }));
+  ks.sort((a, b) => b.w - a.w);
+  const more = Math.max(0, ks.length - MAXK); ks = ks.slice(0, MAXK);
+  const circ = ks.map((k) => ({ ...k, r: Math.sqrt(k.w) }));
+  if (more) circ.push({ id: null, more, r: Math.sqrt(2.2) });
+  if (circ.length) {
+    window.d3.packSiblings(circ);
+    const enc = window.d3.packEnclose(circ), k = 0.8 / enc.r;
+    for (const c of circ) { c.x = (c.x - enc.x) * k; c.y = (c.y - enc.y) * k; c.r *= k * 0.9; }
+    // keep the core clear: push cells out of the centre ring
+    for (const c of circ) { const d = Math.hypot(c.x, c.y), min = 0.2 + c.r; if (d < min) { const a = d ? Math.atan2(c.y, c.x) : Math.random() * TAU; c.x = Math.cos(a) * min; c.y = Math.sin(a) * min; } }
+  }
+  // a circuit trace from the core to each cell: out radially, one jog, then into the cell's rim
+  for (const c of circ) {
+    const a = Math.atan2(c.y, c.x), d = Math.hypot(c.x, c.y), j = (c.id ? (hash(c.id) % 2 ? 1 : -1) : 1) * 0.045;
+    const mid = 0.13 + (d - c.r - 0.13) * 0.5, ca = Math.cos(a), sa = Math.sin(a);
+    c.trace = [[ca * 0.12, sa * 0.12], [ca * mid, sa * mid], [ca * mid - sa * j, sa * mid + ca * j], [ca * (d - c.r) - sa * j * 0.3, sa * (d - c.r) + ca * j * 0.3]];
+    c.len = c.trace.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - c.trace[i][0], p[1] - c.trace[i][1]), 0);
+    c.ph = (hash(c.id || 'more') % 1000) / 1000;
+  }
+  S.layout = circ; S.born = performance.now();
+}
+function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+/* ---------------------------------------------------------------- the sky */
+const cv = $('#sky'), g = cv.getContext('2d');
+const STARS = Array.from({ length: 260 }, (_, i) => ({ x: (hash('x' + i) % 10000) / 10000, y: (hash('y' + i) % 10000) / 10000, s: 0.4 + (hash('s' + i) % 100) / 70, p: (hash('p' + i) % 628) / 100 }));
+function resize() { S.dpr = Math.min(2, devicePixelRatio || 1); S.W = innerWidth; S.H = innerHeight; cv.width = S.W * S.dpr; cv.height = S.H * S.dpr; place(); }
+function place() {
+  const narrow = S.W < 760, cardOn = !$('#card').classList.contains('off') && !narrow;
+  const freeW = S.W - (cardOn ? 400 : 0);
+  if (narrow) { // a phone: the planet sits between the search bar and the card above the dock
+    const top = 112, bottom = S.H - 112 - (!$('#card').classList.contains('off') ? S.H * 0.3 : 0) - 8;
+    S.cx = S.W / 2; S.cy = (top + bottom) / 2; S.R = Math.max(70, Math.min(S.W * 0.4, ((bottom - top) / 2) * 0.82)); return;
+  }
+  S.cx = freeW / 2; S.cy = S.H / 2 - 18;
+  S.R = Math.max(90, Math.min(freeW * 0.3, (S.H - 250) * 0.42, 380));
+}
+function glow(x, y, r, col, a) { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, rgba(col, a)); gr.addColorStop(0.4, rgba(col, a * 0.4)); gr.addColorStop(1, rgba(col, 0)); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+function wrapText(text, x, y, maxW, lh, maxLines) {
+  const words = String(text).split(/\s+/); let line = '', n = 0;
+  for (let i = 0; i < words.length; i++) {
+    const test = line ? line + ' ' + words[i] : words[i];
+    if (g.measureText(test).width > maxW && line) { if (++n >= maxLines) { g.fillText(line + '…', x, y); return; } g.fillText(line, x, y); y += lh; line = words[i]; } else line = test;
+  }
+  g.fillText(line, x, y);
+}
+
+function drawPlanet(t, e, vcol) {
+  const p = P(), R = S.R, L = p.light;
+  // the layers: every ancestor is a shell around this planet, named on its rim
+  const anc = S.path.slice(0, -1).reverse();
+  anc.slice(0, 5).forEach((aid, i) => {
+    const r = R * (1.2 + i * 0.13), rec = A.recs[S.vid][aid];
+    g.strokeStyle = rgba(vcol, (0.32 - i * 0.05) * e); g.lineWidth = 1; g.setLineDash([2, 6]);
+    g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke(); g.setLineDash([]);
+    const a = -Math.PI / 2 - 0.55 - i * 0.12 + Math.sin(t * 0.1 + i) * 0.02;
+    g.fillStyle = rgba(p.ink, (0.55 - i * 0.08) * e); g.font = `600 ${Math.max(11, 13 - i)}px "Chakra Petch"`; g.textAlign = 'center';
+    g.save(); g.translate(Math.cos(a) * r, Math.sin(a) * r); g.rotate(a + Math.PI / 2); g.fillText(rec ? rec.n : '', 0, -4); g.restore();
+  });
+  // atmosphere
+  g.globalCompositeOperation = L ? 'source-over' : 'lighter';
+  glow(0, 0, R * 1.32, vcol, (L ? 0.18 : 0.28) * e);
+  // the plate ring (core 8): trapezoids turning slowly round the rim
+  for (let i = 0; i < 36; i++) {
+    const a = (i / 36) * TAU + t * 0.03, on = 0.12 + 0.3 * (Math.sin(t * 1.7 + i * 0.9) * 0.5 + 0.5);
+    g.save(); g.rotate(a); g.fillStyle = rgba(p.acc, on * e * (L ? 0.8 : 1));
+    g.beginPath(); g.moveTo(R * 1.035, -R * 0.06); g.lineTo(R * 1.1, -R * 0.072); g.lineTo(R * 1.1, R * 0.072); g.lineTo(R * 1.035, R * 0.06); g.closePath(); g.fill(); g.restore();
+  }
+  g.globalCompositeOperation = 'source-over';
+  // body: lit from the upper left, the night side to the lower right
+  const body = g.createRadialGradient(-R * 0.35, -R * 0.4, R * 0.05, 0, 0, R);
+  body.addColorStop(0, rgba(p.planet[0], 1)); body.addColorStop(0.55, rgba(mix(p.planet[0], p.planet[1], 0.6), 1)); body.addColorStop(1, rgba(p.planet[1], 1));
+  g.fillStyle = body; g.globalAlpha = Math.min(1, e * 1.3); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill(); g.globalAlpha = 1;
+  g.save(); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.clip();
+  // latitude bands that turn, so it reads as a globe
+  g.strokeStyle = rgba(L ? '#ffffff' : vcol, 0.1 * e); g.lineWidth = 1;
+  for (let i = -3; i <= 3; i++) { const y = (i / 4) * R; g.beginPath(); g.ellipse(0, y, Math.sqrt(Math.max(0, R * R - y * y)), R * 0.06, 0, 0, TAU); g.stroke(); }
+  for (let i = 0; i < 6; i++) { const ph = ((t * 0.05 + i / 6) % 1) * Math.PI; const rx = Math.abs(Math.cos(ph)) * R; g.beginPath(); g.ellipse(0, 0, rx, R, 0, 0, TAU); g.stroke(); }
+  const rim = g.createRadialGradient(R * 0.3, R * 0.35, R * 0.2, 0, 0, R * 1.05); rim.addColorStop(0, 'rgba(0,0,0,0)'); rim.addColorStop(1, L ? 'rgba(0,20,80,.25)' : 'rgba(0,0,10,.55)');
+  g.fillStyle = rim; g.fillRect(-R, -R, R * 2, R * 2);
+  g.restore();
+  g.strokeStyle = rgba(vcol, 0.85 * e); g.lineWidth = 2; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.stroke();
+}
+function mix(a, b, k) { const A1 = parseInt(a.slice(1), 16), B1 = parseInt(b.slice(1), 16); const c = (s) => Math.round(((A1 >> s) & 255) * (1 - k) + ((B1 >> s) & 255) * k); return '#' + ((c(16) << 16) | (c(8) << 8) | c(0)).toString(16).padStart(6, '0'); }
+
+function drawCells(t, e) {
+  const p = P(), R = S.R, L = p.light, recs = A.recs[S.vid];
+  const grow = ease((performance.now() - S.born) / 900);
+  // traces under the cells, packets running from the core out to each thing
+  for (const c of S.layout) {
+    const hot = S.hover === c || (S.sel && S.sel === c.id), col = c.id ? colourOf(S.vid, recs[c.id]) : p.soft;
+    const k = grow * e;
+    g.strokeStyle = rgba(hot ? p.acc2 : p.acc, (hot ? 0.9 : 0.38) * k); g.lineWidth = hot ? 2 : 1.2;
+    g.beginPath(); c.trace.forEach(([x, y], i) => (i ? g.lineTo(x * R, y * R) : g.moveTo(x * R, y * R))); g.stroke();
+    g.fillStyle = rgba(p.acc, 0.7 * k); const j = c.trace[1]; g.beginPath(); g.arc(j[0] * R, j[1] * R, 2.2, 0, TAU); g.fill();
+    if (!RM) {
+      let d = (((t * (hot ? 0.9 : 0.32)) + c.ph) % 1) * c.len, i = 0;
+      while (i < c.trace.length - 2 && d > Math.hypot(c.trace[i + 1][0] - c.trace[i][0], c.trace[i + 1][1] - c.trace[i][1])) { d -= Math.hypot(c.trace[i + 1][0] - c.trace[i][0], c.trace[i + 1][1] - c.trace[i][1]); i++; }
+      const a = c.trace[i], b = c.trace[i + 1], seg = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, f = Math.min(1, d / seg);
+      g.globalCompositeOperation = L ? 'source-over' : 'lighter';
+      glow((a[0] + (b[0] - a[0]) * f) * R, (a[1] + (b[1] - a[1]) * f) * R, hot ? 11 : 7, hot ? p.acc2 : col, 0.9 * k);
+      g.globalCompositeOperation = 'source-over';
+    }
+  }
+  // cells: each thing this planet holds, socketed into the surface
+  for (const c of S.layout) {
+    const rec = c.id && recs[c.id], col = rec ? colourOf(S.vid, rec) : p.soft, hot = S.hover === c, sel = S.sel && S.sel === c.id;
+    const r = c.r * R * (0.6 + 0.4 * grow) * (hot ? 1.06 : 1), x = c.x * R, y = c.y * R;
+    g.globalAlpha = grow * e;
+    const f = g.createRadialGradient(x - r * 0.3, y - r * 0.35, r * 0.1, x, y, r);
+    f.addColorStop(0, rgba(L ? '#ffffff' : mix(col, '#000000', 0.55), L ? 0.95 : 0.95)); f.addColorStop(1, rgba(L ? mix(col, '#ffffff', 0.7) : mix(col, '#000000', 0.82), 0.95));
+    g.fillStyle = f; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+    g.strokeStyle = rgba(col, hot || sel ? 1 : 0.75); g.lineWidth = sel ? 3 : hot ? 2.2 : 1.4; g.stroke();
+    if (sel) { g.strokeStyle = rgba(p.acc2, 0.5 + 0.4 * Math.sin(t * 4)); g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, r + 5, 0, TAU); g.stroke(); }
+    // a small sub-planet inside: how much it holds
+    const n = rec ? kidsOf(S.vid, c.id).length : 0;
+    if (n && r > 16) for (let i = 0; i < Math.min(n, 9); i++) { const a = (i / Math.min(n, 9)) * TAU + t * 0.2; g.fillStyle = rgba(col, 0.55); g.beginPath(); g.arc(x + Math.cos(a) * r * 0.62, y + Math.sin(a) * r * 0.62, Math.max(1.2, r * 0.06), 0, TAU); g.fill(); }
+    g.fillStyle = rgba(p.ink, 0.95); g.textAlign = 'center'; g.textBaseline = 'middle';
+    const name = rec ? rec.n : `+${c.more} more`;
+    if (r > 20) { g.font = `600 ${Math.max(11, Math.min(15, r / 4))}px "Chakra Petch"`; wrapText(name, x, y - (n ? 6 : 0), r * 1.6, Math.min(16, r / 3.6), r > 44 ? 3 : 2); if (n && r > 30) { g.fillStyle = rgba(p.soft, 1); g.font = '500 11px "Chakra Petch"'; g.fillText(n + ' inside', x, y + Math.min(26, r * 0.45)); } }
+    else if (hot) { g.font = '600 13px "Chakra Petch"'; g.fillText(name, x, y - r - 10); }
+    g.globalAlpha = 1;
+  }
+}
+function drawCore(t, e) {
+  const p = P(), R = S.R, L = p.light;
+  g.globalCompositeOperation = L ? 'source-over' : 'lighter';
+  glow(0, 0, R * 0.28, p.acc, 0.6 * e); glow(0, 0, R * 0.1, '#ffffff', (L ? 0.7 : 0.95) * e);
+  g.strokeStyle = rgba(p.acc, 0.9 * e); g.lineWidth = 2.5; g.beginPath(); g.arc(0, 0, R * 0.12, 0, TAU); g.stroke();
+  g.save(); g.rotate(-t * 0.6); g.setLineDash([R * 0.03, R * 0.02]); g.strokeStyle = rgba(p.acc2, 0.6 * e); g.lineWidth = 1.5; g.beginPath(); g.arc(0, 0, R * 0.155, 0, TAU); g.stroke(); g.restore(); g.setLineDash([]);
+  g.globalCompositeOperation = 'source-over';
+  g.fillStyle = rgba('#ffffff', 0.95 * e); g.beginPath(); g.arc(0, 0, R * 0.045 * (1 + 0.08 * Math.sin(t * 5)), 0, TAU); g.fill();
+}
+function drawLeaf(t, e) { // a thing with nothing inside: its own words on the planet, its links as moons
+  const p = P(), R = S.R, rec = A.recs[S.vid][cur()]; if (!rec) return;
+  g.fillStyle = rgba(p.ink, e); g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `400 ${Math.min(30, R / 8)}px Aldrich`; wrapText(rec.n, 0, -R * 0.42, R * 1.4, Math.min(32, R / 7.5), 2);
+  g.fillStyle = rgba(p.ink, 0.82 * e); g.font = `500 ${Math.min(16, R / 15)}px "Chakra Petch"`;
+  wrapText(String(rec.d || rec.hl || 'Open the card to read it.').replace(/\*\*|`/g, ''), 0, R * 0.25, R * 1.45, Math.min(21, R / 11), 4);
+}
+let links = [];
+function drawLinks(t, e) { // relations as moons on an orbit outside the planet
+  const p = P(), R = S.R, rec = A.recs[S.vid][cur()]; links = [];
+  if (!rec || !rec.r || S.W < 760) return;
+  const ids = [].concat(...Object.entries(rec.r).map(([k, v]) => (Array.isArray(v) ? v.slice(0, 4).map((id) => [k, id]) : []))).slice(0, 12);
+  const room = Math.min(S.cx - 20, S.W - S.cx - 20, S.cy - 70, S.H - S.cy - 130);
+  const ro = Math.min(room, R * (S.path.length > 1 ? 1.2 + Math.min(5, S.path.length - 1) * 0.13 + 0.12 : 1.34));
+  if (ro < R * 1.18) return;
+  ids.forEach(([rel, id], i) => {
+    const a = (i / ids.length) * TAU + t * 0.04 + 0.3, x = Math.cos(a) * ro, y = Math.sin(a) * ro, hot = S.hover && S.hover.link === id;
+    const name = nameOf(id);
+    g.strokeStyle = rgba(p.acc, 0.16 * e); g.beginPath(); g.moveTo(Math.cos(a) * R * 1.11, Math.sin(a) * R * 1.11); g.lineTo(x, y); g.stroke();
+    g.globalCompositeOperation = p.light ? 'source-over' : 'lighter'; glow(x, y, hot ? 22 : 14, p.acc2, 0.5 * e); g.globalCompositeOperation = 'source-over';
+    g.fillStyle = rgba(p.ink, (hot ? 1 : 0.75) * e); g.font = '600 12px "Chakra Petch"'; g.textAlign = 'center';
+    g.fillText(name.length > 26 ? name.slice(0, 25) + '…' : name, x, y + 20); g.fillStyle = rgba(p.soft, 0.9 * e); g.font = '500 10.5px "Chakra Petch"'; g.fillText(rel, x, y - 16);
+    links.push({ link: id, x: x / R, y: y / R, r: 18 / R });
+  });
+}
+function nameOf(id) { for (const v of Object.values(A.recs)) if (v[id]) return v[id].n; const f = A.find && A.find.find((r) => r.id === id); return f ? f.n : id.replace(/^[a-z]+:/i, '').replace(/#.*$/, '').split('/').pop(); }
+
+function frame(now) {
+  const t = now / 1000, p = P();
+  g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  g.fillStyle = p.deep; g.fillRect(0, 0, S.W, S.H);
+  const neb = g.createRadialGradient(S.W * 0.7, S.H * 0.2, 0, S.W * 0.7, S.H * 0.2, Math.max(S.W, S.H) * 0.8); neb.addColorStop(0, rgba(p.third, p.light ? 0.12 : 0.16)); neb.addColorStop(1, rgba(p.bg, 0)); g.fillStyle = neb; g.fillRect(0, 0, S.W, S.H);
+  const neb2 = g.createRadialGradient(S.W * 0.15, S.H * 0.9, 0, S.W * 0.15, S.H * 0.9, Math.max(S.W, S.H) * 0.6); neb2.addColorStop(0, rgba(p.acc, p.light ? 0.1 : 0.12)); neb2.addColorStop(1, rgba(p.bg, 0)); g.fillStyle = neb2; g.fillRect(0, 0, S.W, S.H);
+  for (const s of STARS) { g.fillStyle = rgba(p.light ? '#2a3a80' : '#ffffff', (0.25 + 0.35 * Math.sin(t * 1.3 + s.p)) * (p.light ? 0.5 : 1)); g.fillRect(s.x * S.W, s.y * S.H, s.s, s.s); }
+  if (S.vid && A.recs[S.vid]) {
+    const e = ease((now - S.ignite) / 1500), v = A.byId[S.vid], vcol = (v && v.vj.color) || p.acc;
+    g.translate(S.cx, S.cy);
+    if (S.cam) { // the dive: fly into the cell (or out of the planet) and land
+      const k = inout(Math.min(1, (now - S.cam.t0) / S.cam.dur)), a = S.cam;
+      const s = a.out ? a.s + (1 - a.s) * k : 1 + (a.s - 1) * k, x = a.out ? a.x * (1 - k) : a.x * k, y = a.out ? a.y * (1 - k) : a.y * k;
+      g.scale(s, s); g.translate(-x * S.R, -y * S.R); g.globalAlpha = a.out ? Math.min(1, 0.3 + k) : 1 - k * 0.85;
+      if (k >= 1) { const done = a.done; S.cam = null; g.globalAlpha = 1; if (done) done(); }
+    }
+    drawPlanet(t, e, vcol);
+    if (S.layout.length) { drawCells(t, e); drawCore(t, e); } else { drawCore(t, e * 0.5); drawLeaf(t, e); }
+    drawLinks(t, e);
+    g.globalAlpha = 1;
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------------------------------------------------------------- moving around */
+async function openView(vid, path) {
+  const v = A.byId[vid]; if (!v) return;
+  $('#load').textContent = `Loading ${v.name}…`; $('#load').hidden = false;
+  try { await loadView(vid); } catch (e) { $('#load').textContent = 'Could not load ' + v.name; return; }
+  $('#load').hidden = true;
+  const ok = path && path.length && path.every((id) => A.recs[vid][id]); S.vid = vid; S.path = ok ? path : [v.vj.root]; S.sel = null; S.hover = null; S.ignite = performance.now();
+  layout(); renderTrail(); renderDock(); showCard(cur()); store.set('last', { vid, path: S.path });
+}
+function dive(id) {
+  if (S.cam || !kidsOf(S.vid, id).length) { showCard(id); return; }
+  const c = S.layout.find((x) => x.id === id); if (!c) return;
+  S.cam = { t0: performance.now(), dur: RM ? 1 : 650, x: c.x, y: c.y, s: 1 / c.r, done: () => { S.path = [...S.path, id]; S.sel = null; layout(); renderTrail(); showCard(id); store.set('last', { vid: S.vid, path: S.path }); S.cam = { t0: performance.now(), dur: RM ? 1 : 450, x: 0, y: 0, s: 0.55, out: true }; } };
+}
+function up(to) {
+  if (S.cam || S.path.length < 2) return;
+  const n = to === undefined ? S.path.length - 1 : to + 1, from = S.path[n];
+  S.path = S.path.slice(0, n); layout(); renderTrail(); showCard(cur());
+  const c = S.layout.find((x) => x.id === from);
+  S.cam = c ? { t0: performance.now(), dur: RM ? 1 : 600, x: c.x, y: c.y, s: 1 / c.r, out: true } : null;
+  store.set('last', { vid: S.vid, path: S.path });
+}
+async function goTo(id, vidHint) {
+  const views = (A.atlas.xref && A.atlas.xref[id]) || (vidHint ? [vidHint] : []);
+  const vid = views.find((v) => A.byId[v]) || vidHint; if (!vid || !A.byId[vid]) return toast('Not on the map yet: ' + id);
+  const recs = await loadView(vid); if (!recs[id]) return toast('Not on the map yet');
+  const chain = []; let q = id, guard = 0; while (q && recs[q] && guard++ < 40) { chain.unshift(q); q = recs[q].p; }
+  const root = A.byId[vid].vj.root; if (chain[0] !== root) chain.unshift(root);
+  const leafy = !kidsOf(vid, id).length && chain.length > 1;
+  await openView(vid, leafy ? chain.slice(0, -1) : chain);
+  if (leafy) { S.sel = id; showCard(id); }
+}
+function toast(msg) { $('#load').hidden = false; $('#load').textContent = msg; setTimeout(() => ($('#load').hidden = true), 2200); }
+
+/* ---------------------------------------------------------------- pointer */
+function hit(px, py) {
+  const x = (px - S.cx) / S.R, y = (py - S.cy) / S.R;
+  for (const l of links) if (Math.hypot(x - l.x, y - l.y) < l.r * 1.6) return l;
+  for (const c of S.layout) if (Math.hypot(x - c.x, y - c.y) < c.r) return c;
+  return Math.hypot(x, y) < 1 ? { planet: true } : null;
+}
+let lastTap = 0;
+cv.addEventListener('pointermove', (ev) => { const h = hit(ev.clientX, ev.clientY); S.hover = h && !h.planet ? h : null; cv.style.cursor = S.hover ? 'pointer' : 'default'; });
+cv.addEventListener('click', (ev) => {
+  const h = hit(ev.clientX, ev.clientY), now = performance.now(), dbl = now - lastTap < 320; lastTap = now;
+  if (!h) { if (S.path.length > 1 && Math.hypot(ev.clientX - S.cx, ev.clientY - S.cy) > S.R * 1.15) up(); return; }
+  if (h.link) return goTo(h.link);
+  if (h.planet) { S.sel = null; showCard(cur()); return; }
+  if (!h.id) return showCard(cur(), true);
+  if (dbl || S.sel === h.id) dive(h.id); else { S.sel = h.id; showCard(h.id); }
+  coachDone('tap');
+});
+cv.addEventListener('wheel', (ev) => { ev.preventDefault(); if (S.cam) return; if (ev.deltaY < -12) { const h = hit(ev.clientX, ev.clientY); if (h && h.id) { dive(h.id); coachDone('dive'); } } else if (ev.deltaY > 12) up(); }, { passive: false });
+let pinch = null;
+cv.addEventListener('touchstart', (e) => { if (e.touches.length === 2) pinch = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); }, { passive: true });
+cv.addEventListener('touchmove', (e) => { if (pinch && e.touches.length === 2) { const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); if (d / pinch > 1.4 && S.sel) { dive(S.sel); pinch = null; } else if (d / pinch < 0.7) { up(); pinch = null; } } }, { passive: true });
+addEventListener('keydown', (ev) => {
+  if (ev.target.closest('input')) { if (ev.key === 'Escape') { $('#q').blur(); results(false); } return; }
+  if (ev.key === '/') { ev.preventDefault(); $('#q').focus(); return; }
+  if (!$('#intro').hidden) return;
+  const ks = S.layout.filter((c) => c.id);
+  if (ev.key === 'Escape' || ev.key === 'Backspace') { ev.preventDefault(); up(); }
+  else if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown' || ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') { if (!ks.length) return; ev.preventDefault(); const d = ev.key === 'ArrowRight' || ev.key === 'ArrowDown' ? 1 : -1; const i = Math.max(-1, ks.findIndex((c) => c.id === S.sel)); const n = ks[(i + d + ks.length) % ks.length]; S.sel = n.id; S.hover = n; showCard(n.id); }
+  else if (ev.key === 'Enter' && S.sel) dive(S.sel);
+});
+
+/* ---------------------------------------------------------------- the card */
+function showCard(id, more) {
+  const recs = A.recs[S.vid], rec = recs && recs[id], card = $('#card');
+  if (!rec) return;
+  const col = colourOf(S.vid, rec), kids = kidsOf(S.vid, id), v = A.byId[S.vid];
+  const kindLabel = (v.vj.kinds && v.vj.kinds[rec.k] && v.vj.kinds[rec.k].label) || rec.k || 'thing';
+  const fields = (rec.f || []).filter((f) => f[1] !== null && f[1] !== '' && f[1] !== '—').slice(0, 8);
+  const rels = Object.entries(rec.r || {}).filter(([, ids]) => Array.isArray(ids) && ids.length);
+  const isHere = id === cur();
+  let h = `<span class="kind"><i style="background:${esc(col)}"></i>${esc(kindLabel)} · ${esc(v.name)}</span><h2>${esc(rec.n)}</h2>`;
+  if (rec.hl) h += `<p><b>${esc(rec.hl)}</b></p>`;
+  if (rec.d) h += `<p>${md(String(rec.d).slice(0, 700))}</p>`;
+  if (rec.body && !rec.d) h += `<p>${md(String(rec.body).slice(0, 700))}</p>`;
+  if (fields.length) h += `<dl>${fields.map(([k, val]) => `<dt>${esc(k)}</dt><dd>${esc(Array.isArray(val) ? val.join(', ') : val)}</dd>`).join('')}</dl>`;
+  if (rec.path) h += `<p><code>${esc(rec.path)}</code></p>`;
+  if (more || (isHere && kids.length > MAXK)) h += `<h3>Everything inside (${kids.length})</h3><div class="chips">${kids.slice(0, 160).map((k) => `<button type="button" data-go="${esc(k)}">${esc(recs[k].n)}</button>`).join('')}</div>`;
+  for (const [rel, ids] of rels.slice(0, 6)) h += `<h3>${esc(rel.replace(/([A-Z])/g, ' $1').toLowerCase())}</h3><div class="chips">${ids.slice(0, 10).map((x) => `<button type="button" data-jump="${esc(x)}">${esc(nameOf(x))}</button>`).join('')}</div>`;
+  h += `<div class="acts">${!isHere && kids.length ? `<button class="go" type="button" data-dive="${esc(id)}">Dive in · ${kids.length}</button>` : ''}${rec.url ? `<a class="ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(rec.url)}" target="_blank" rel="noopener">Open source</a>` : ''}<button class="ghost" type="button" data-copy="${esc(id)}">Copy id</button></div>`;
+  $('#cardbody').innerHTML = h; card.classList.remove('off'); place();
+}
+$('#card').addEventListener('click', async (ev) => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.id === 'cardx') { $('#card').classList.add('off'); place(); return; }
+  if (b.dataset.dive) dive(b.dataset.dive);
+  if (b.dataset.go) { const id = b.dataset.go; kidsOf(S.vid, id).length ? (S.path = [...S.path, id], layout(), renderTrail(), showCard(id)) : (S.sel = id, showCard(id)); }
+  if (b.dataset.jump) goTo(b.dataset.jump);
+  if (b.dataset.copy) { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch (_) { b.textContent = b.dataset.copy; } }
+});
+function renderTrail() {
+  const recs = A.recs[S.vid];
+  $('#trail').innerHTML = S.path.map((id, i) => `${i ? '<i>›</i>' : ''}<button type="button" data-up="${i}">${esc(recs[id] ? recs[id].n : id)}</button>`).join('');
+  $('#trail').scrollLeft = 1e6;
+}
+$('#trail').onclick = (e) => { const b = e.target.closest('button'); if (b) { const i = +b.dataset.up; if (i < S.path.length - 1) up(i); } };
+$('#brand').onclick = () => { if (S.path.length > 1) up(0); };
+
+/* ---------------------------------------------------------------- the dock */
+let shelf = null;
+function renderDock() {
+  const shelves = (A.atlas.shelves || []).filter((s) => s.views.some((v) => A.byId[v]));
+  if (!shelf) shelf = (shelves.find((s) => s.views.includes(S.vid)) || shelves[0] || {}).id;
+  $('#shelves').innerHTML = shelves.map((s) => `<button type="button" role="tab" data-s="${esc(s.id)}" aria-pressed="${s.id === shelf}" title="${esc(s.is)}">${esc(s.name)}</button>`).join('');
+  const sh = shelves.find((s) => s.id === shelf); const vids = sh ? sh.views.filter((v) => A.byId[v]) : A.views.map((v) => v.id);
+  $('#views').innerHTML = vids.map((vid) => { const v = A.byId[vid]; return `<button type="button" data-v="${esc(vid)}" aria-current="${vid === S.vid}" title="${esc(v.blurb || '')}"><span class="orb" style="color:${esc(v.color || P().acc)};background:radial-gradient(circle at 35% 30%,#fff,${esc(v.color || P().acc)} 45%,#000 120%)"></span>${esc(v.name)}<span>${v.count || ''}</span></button>`; }).join('');
+}
+$('#shelves').onclick = (e) => { const b = e.target.closest('button'); if (b) { shelf = b.dataset.s; renderDock(); } };
+$('#views').onclick = (e) => { const b = e.target.closest('button'); if (b) openView(b.dataset.v); };
+
+/* ---------------------------------------------------------------- search */
+let hits = [], hi = 0;
+function results(on) { $('#results').classList.toggle('on', on); }
+$('#q').addEventListener('focus', loadFind);
+$('#q').addEventListener('input', async () => {
+  const q = $('#q').value.trim().toLowerCase(); const rows = await loadFind();
+  if (!q) { results(false); return; }
+  const ws = q.split(/\s+/);
+  hits = rows.map((r) => { const hay = r.low + ' ' + r.tags + ' ' + r.line.toLowerCase(); if (!ws.every((w) => hay.includes(w))) return null; let s = 10 - r.tier * 3; if (r.low === q) s += 50; else if (r.low.startsWith(q)) s += 25; else if (r.low.includes(q)) s += 10; return [s - r.n.length / 40, r]; }).filter(Boolean).sort((a, b) => b[0] - a[0]).slice(0, 12).map((x) => x[1]);
+  hi = 0;
+  $('#results').innerHTML = hits.length ? hits.map((r, i) => { const v = A.byId[r.v]; return `<button type="button" role="option" data-i="${i}" class="${i ? '' : 'hi'}"><i style="background:${esc((v && v.color) || '#888')}"></i><b>${esc(r.n)}</b><small>${esc(r.k)} · ${esc(v ? v.name : r.v)}</small></button>`; }).join('') : '<div class="none">Nothing by that name yet.</div>';
+  results(true); coachDone('find');
+});
+$('#q').addEventListener('keydown', (e) => {
+  if (!hits.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); hi = (hi + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; $('#results').querySelectorAll('button').forEach((b, i) => b.classList.toggle('hi', i === hi)); }
+  if (e.key === 'Enter') { e.preventDefault(); pick(hits[hi]); }
+});
+$('#results').onclick = (e) => { const b = e.target.closest('button'); if (b) pick(hits[+b.dataset.i]); };
+function pick(r) { results(false); $('#q').value = ''; $('#q').blur(); goTo(r.id, r.v); }
+document.addEventListener('click', (e) => { if (!e.target.closest('#findwrap')) results(false); });
+
+/* ---------------------------------------------------------------- first run: welcome, pick a path, three tips */
+const PATHS = [
+  { b: "I'm new here", s: 'Learn the game and the studio from the ground up, one idea at a time.', v: 'onboarding' },
+  { b: 'I design the game', s: 'Gameplay loops from one input to months of play.', v: 'loops' },
+  { b: 'I fly and tune vessels', s: 'Every vessel, its abilities, elements and games.', v: 'fleet' },
+  { b: 'I write code', s: 'The systems the game runs on, and the tools around them.', v: 'systems' },
+  { b: 'I test and play', s: 'What has been tested, what has not, and the games to try.', v: 'tests' },
+  { b: 'Show me what is new', s: 'What needs people today and what changed since yesterday.', v: 'foryou' },
+];
+function intro() {
+  const box = $('#intro'); box.hidden = false; S.ignite = performance.now();
+  box.innerHTML = `<div class="step"><h1>The whole studio,<br>one world.</h1><p>Every loop, vessel, system, doc and decision of Cosmic Shore lives on this map. Each circle is a thing; dive into it and it becomes the next world.</p><button class="go" type="button" id="i1" style="min-height:50px;padding:0 28px;font-size:16px">Start exploring</button><br><button class="skip" type="button" data-skip>Skip the guide</button></div>`;
+  $('#i1').focus();
+  $('#i1').onclick = () => {
+    box.innerHTML = `<div class="step"><h1 style="font-size:clamp(28px,4.5vw,42px)">What brings you here?</h1><p>Pick one to land somewhere useful. You can switch views any time from the dock at the bottom.</p><div class="paths">${PATHS.filter((p) => A.byId[p.v]).map((p) => `<button type="button" data-v="${p.v}"><b>${esc(p.b)}</b><span>${esc(p.s)}</span></button>`).join('')}</div><button class="skip" type="button" data-skip>Skip the guide</button></div>`;
+    box.querySelector('.paths button').focus();
+  };
+  box.onclick = async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.skip !== undefined) { box.hidden = true; store.set('seen', 1); return; }
+    if (b.dataset.v) { box.hidden = true; store.set('seen', 1); shelf = null; await openView(b.dataset.v); coach(0); }
+  };
+}
+const TIPS = [
+  { k: 'tap', b: 'Tap a circle', p: 'Its card opens: what it is, where it lives, who worked on it and what it links to.', at: () => ({ x: S.cx - S.R - 160, y: S.cy + S.R * 0.2 }) },
+  { k: 'dive', b: 'Dive in', p: 'Tap it again, scroll up, or press Dive in. It becomes the next world, and where you came from stays as a ring around it. Esc goes back up.', at: () => ({ x: S.cx + S.R * 0.6, y: S.cy - S.R * 0.6 }) },
+  { k: 'find', b: 'Search anything', p: 'Press / and type any name. It searches every view at once.', at: () => { const r = $('#findwrap').getBoundingClientRect(); return { x: r.left, y: r.bottom + 10 }; } },
+];
+let tip = -1;
+function coach(i) {
+  tip = i; const c = $('#coach'); if (i >= TIPS.length) { c.hidden = true; tip = -1; return; }
+  const t = TIPS[i], at = t.at();
+  c.innerHTML = `<b>${esc(t.b)}</b><p>${esc(t.p)}</p><div class="row"><small>${i + 1} of ${TIPS.length}</small><button class="go" type="button" style="min-height:36px">${i + 1 < TIPS.length ? 'Next' : 'Done'}</button></div>`;
+  c.hidden = false; c.style.left = Math.max(12, Math.min(S.W - 312, at.x)) + 'px'; c.style.top = Math.max(70, Math.min(S.H - 200, at.y)) + 'px';
+  c.querySelector('button').onclick = () => coach(i + 1);
+}
+function coachDone(k) { if (tip >= 0 && TIPS[tip].k === k) setTimeout(() => coach(tip + 1), 500); }
+$('#guide').onclick = () => intro();
+
+/* ---------------------------------------------------------------- start */
+addEventListener('resize', resize);
+(async function start() {
+  setSkin(skin); resize(); requestAnimationFrame(frame);
+  try { A.atlas = await getJSON('views/atlas.json'); } catch (e) { $('#load').textContent = 'The atlas data is not here (views/atlas.json).'; return; }
+  const list = A.atlas.views.filter((v) => v.id !== 'code').sort((a, b) => (a.order || 99) - (b.order || 99));
+  await Promise.all(list.map(async (v) => { try { v.vj = await getJSON(v.file || `views/${v.id}/view.json`); if (v.vj.records && typeof v.vj.records !== 'string') return; A.views.push(v); A.byId[v.id] = v; } catch (_) {} }));
+  A.views.sort((a, b) => (a.order || 99) - (b.order || 99));
+  const last = store.get('last', null), seen = store.get('seen', 0);
+  const first = last && A.byId[last.vid] ? last.vid : A.byId.onboarding ? 'onboarding' : A.views[0].id;
+  await openView(first, last && last.vid === first ? last.path : null);
+  if (!seen) intro();
+  setTimeout(() => ($('#hint').style.opacity = 0), 9000);
+})();
+}
+</script>
+</body>
+</html>

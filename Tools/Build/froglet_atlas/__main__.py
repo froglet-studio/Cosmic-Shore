@@ -688,6 +688,13 @@ def write_web_extras(html_dir: Path, code: Path, model) -> None:
         idx["web"] = True
         idx.pop("pics", None)
         aj.write_text(json.dumps(idx, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    app = fa.ATLAS / "web" / "app"  # the website front end (web/WEBSITE.md): /app/, reading the same views/ files
+    if app.exists():
+        shutil.rmtree(html_dir / "app", ignore_errors=True)
+        shutil.copytree(app, html_dir / "app")
+        idx = html_dir / "app" / "index.html"
+        idx.write_text(idx.read_text(encoding="utf-8").replace('<meta name="atlas-base" content="">',
+                                                               '<meta name="atlas-base" content="../">', 1), encoding="utf-8")
     try:  # the dictionary: every record by id, the search index and the glossary for /api/find, /api/node, /mcp
         from froglet_atlas import know  # noqa: PLC0415
         know.write(html_dir)
