@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-11-adds-17-new-one-crystal-lab-species-pris-5efbe6",
+  "to": "Andrew",
+  "by": "Garrett",
+  "date": "2026-12-11T14:10:44+00:00",
+  "area": "the Ecology lane (fauna)",
+  "summary": "Adds 17 new one-crystal lab species (prism counts 2 to 20), two larvae and seven colony species up to three kaiju, with a ladder page of morphs between them. New files only, plus a 2-line fix to dossier.py so the sheet draws grown limbs. Nothing is in Unity, the Fauna Lab or any cell.",
+  "why": "Garrett's fauna size ladder (2026-12-11): a body for every prism count, colonies above 20 prisms.",
+  "branch": "claude/fauna-members-motion-1796966753",
+  "lane": "ecology",
+  "commit": "7596baabf",
+  "paths": [
+    "Docs/Studios/FAUNA_LADDER.md",
+    "Tools/Build/fauna_kit/ladder",
+    "Tools/Build/fauna_kit/specs"
+  ]
+}

@@ -345,7 +345,8 @@ def sheet(bodies, out_path, title, size=560):
             d.text((vi * size + 8, y0 + 2), f"{label}: {vname}", fill=(150, 160, 180))
             for w in body["wires"]:
                 vs = w["verts"]
-                for a, b in _edges(w["tris"]):
+                # a grown limb is wire: it has edges and no triangles, so draw its edges (a mesh part has only triangles)
+                for a, b in (w.get("edges") or _edges(w["tris"])):
                     d.line([P(vs[a]), P(vs[b])], fill=(90, 120, 170), width=1)
             for p in body["prisms"]:
                 m = fm.trs(p["at"], p["q"], [s / 2 for s in p["size"]])

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shapeshifters</title>
+<meta name="claude:search" content="Cosmic Shore shapeshifters: a class of fauna with no fixed form. One liquid-skinned creature changes body as its prisms are killed or fed, a swarm of tadpoles grows a whale's outline and fuses into a giant whale, and a galaxy map shows them common at the rim and rare at the centre. Dark 3D viewers with buttons to kill, feed, hold and convert a shapeshifter into a normal species; also the fauna ladder and mesh genomes combined.">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a field plate from the HyperSea's rim: calm, exact
+   IDEA one body model: a crystal, its prisms, and a skin with no fixed form that a player can fix into a species
+   PICTURE a liquid body in a dark tank that will not hold still; a swarm that draws a whale; the galaxy it thins across
+   COLOUR night palette of the fauna pages (abyss, cyan wire, coral danger, gold for the state you want) plus violet for the unfixed
+   TYPE Literata
+   LAYOUT tank left, what you can do right; rail of prism counts under; then the swarm, the galaxy, restoring a species, the numbers */
+:root{color-scheme:dark;--bg:#060b14;--deep:#0b1424;--ink:#e6eef7;--muted:#93a3b8;--line:#1d2a3d;--cy:#5fe3ff;--co:#ff7a8a;--go:#ffd27a;--vi:#c9a2ff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(4vw,16px)}
+.band+.band{border-top:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 10px;font-weight:600;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}
+p,.lede{max-width:72ch}
+.lede{font-size:17px;margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}
+.tank{position:relative;aspect-ratio:4/3;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 42%,#10213a 0%,#060b14 72%);touch-action:pan-y;cursor:grab;overflow:hidden}
+.tank:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.tank canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.zoom{position:absolute;right:10px;top:10px;display:flex;gap:6px;z-index:2}
+.zoom button{font:inherit;min-width:44px;min-height:44px;padding:4px 9px;font-size:20px;line-height:1;border:1px solid var(--line);background:rgba(6,11,20,.7);color:var(--ink);cursor:pointer}
+.tag{position:absolute;left:12px;top:10px;font-size:14px;color:var(--muted);pointer-events:none;max-width:72%;max-width:calc(100% - 130px)}
+.tag b{color:var(--ink);font-size:22px;display:block;line-height:1.15}
+.stat{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--muted);pointer-events:none;max-width:70%}
+.key{position:absolute;right:12px;bottom:10px;font-size:13px;color:var(--muted);pointer-events:none;text-align:right}
+.key i{display:inline-block;width:10px;height:10px;margin:0 5px 0 12px;vertical-align:-1px}
+.panel{background:var(--deep);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:14px}
+.lab{font-size:14px;color:var(--muted);margin:0 0 4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button:hover,.btn:hover{border-color:#35507a}
+.seg button[aria-pressed=true]{border-color:var(--cy);box-shadow:inset 0 0 0 1px var(--cy);font-weight:600}
+.seg button.gold:not(:disabled){border-color:var(--go);color:var(--go);font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+select,input[type=range]{font:inherit;font-size:15px;min-height:44px;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:6px 8px}
+input[type=range]{padding:0;accent-color:var(--go)}
+.read{font-size:15px;margin:0;color:var(--muted)}
+.big{font-size:26px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
+.sub{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.meter{height:14px;border:1px solid var(--line);background:var(--bg);position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--vi);width:0}
+.meter.ok i{background:var(--go)}
+.meter b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--go);left:90%}
+.rail{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:18px}
+.rung{border:1px solid var(--line);background:var(--deep);padding:7px 8px;min-height:64px;display:flex;flex-direction:column;gap:1px}
+.rung b{font-size:18px;font-variant-numeric:tabular-nums;line-height:1.1}
+.rung span{font-size:12.5px;color:var(--muted);line-height:1.25;overflow-wrap:break-word;hyphens:auto}
+.rung[aria-current=true]{border-color:var(--go);box-shadow:inset 0 0 0 1px var(--go)}
+.rung[aria-current=true] b{color:var(--go)}
+.rung span em{font-style:normal;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:18px}
+.card{border:1px solid var(--line);background:var(--deep);padding:16px}
+.card p{margin:0 0 10px;font-size:15.5px}.card p:last-child{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:400;font-size:14px}
+td.n{white-space:nowrap}
+.pass{color:var(--cy)}.fail{color:var(--co)}
+.note{font-size:14.5px;color:var(--muted);margin:10px 0 0}
+#nca{image-rendering:pixelated;width:100%;aspect-ratio:3/2;border:1px solid var(--line);background:#02050a;display:block}
+#gal{width:100%;aspect-ratio:1/1;display:block;border:1px solid var(--line);background:#02050a}
+ul.plain{margin:0;padding-left:18px}ul.plain li{margin:0 0 6px;max-width:70ch}
+@media (max-width:860px){.top,.two,.three{grid-template-columns:minmax(0,1fr)}.rail{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:480px){.rail{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <h1>Shapeshifters</h1>
+  <p class="lede" id="lede"></p>
+  <div class="top">
+    <div class="tank" id="tank" tabindex="0" aria-label="A shapeshifter. Drag to turn it, click a prism to kill it.">
+      <div class="tag"><b id="hName"></b><span id="hSub"></span></div>
+      <div class="zoom"><button type="button" id="zin" aria-label="Closer">+</button><button type="button" id="zout" aria-label="Further">&minus;</button></div>
+      <div class="stat" id="hStat"></div>
+      <div class="key"><i style="background:#c9a2ff"></i>unfixed skin<i style="background:#5fe3ff"></i>species wire<i style="background:#ff7a8a"></i>sting</div>
+    </div>
+    <div class="panel">
+      <div><p class="lab">Its state</p><div class="big" id="hBig"></div><div class="sub" id="hMatchTxt"></div>
+        <div class="meter" id="hMeter" role="img" aria-label="How closely it matches the nearest species"><i></i><b></b></div></div>
+      <div><p class="lab">Do to it what the sea does</p>
+        <div class="seg"><button type="button" id="kill">Kill a prism</button><button type="button" id="feed">Feed it a prism</button><button type="button" id="hold" aria-pressed="false">Hold it still</button></div></div>
+      <div><p class="lab">Fix it as a species</p>
+        <div class="seg"><button type="button" id="convert" class="gold" disabled>Convert it</button><button type="button" id="release">Release another</button></div></div>
+      <div><p class="lab"><label for="want">Restore a species: steer a shapeshifter into its state</label></p>
+        <select id="want"></select>
+        <div class="seg" style="margin-top:6px"><button type="button" id="steer">Take it there</button><button type="button" id="stop">Stop</button></div></div>
+      <p class="read" id="hLog" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="rail" id="rail"></div>
+  <p class="note" id="railNote"></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>A swarm becomes a giant</h2>
+  <p class="lede" id="swLede"></p>
+  <div class="top">
+    <div class="tank" id="tank2" tabindex="0" aria-label="A swarm of tadpoles. Drag to turn it, click the swarm to bite a piece out of it.">
+      <div class="tag"><b id="sName"></b><span id="sSub"></span></div>
+      <div class="zoom"><button type="button" id="zin2" aria-label="Closer">+</button><button type="button" id="zout2" aria-label="Further">&minus;</button></div>
+      <div class="stat" id="sStat"></div>
+    </div>
+    <div class="panel">
+      <div><p class="lab">The swarm</p><div class="big" id="sBig"></div><div class="sub" id="sSub2"></div></div>
+      <div><p class="lab">Which giant it draws</p><div class="seg" id="goals"></div></div>
+      <div><p class="lab">Do to it what the sea does</p>
+        <div class="seg"><button type="button" id="bite">Bite a piece out</button><button type="button" id="more">Add 20 tadpoles</button><button type="button" id="scatter">Scatter them</button></div></div>
+      <div><p class="lab">Become one body</p>
+        <div class="seg"><button type="button" id="fuse" class="gold" disabled>Fuse into the giant</button><button type="button" id="sConvert" class="gold" disabled>Convert it</button><button type="button" id="unfuse" disabled>Break back into a swarm</button></div></div>
+      <div><p class="lab">The automaton the tadpoles run (one cell, one tadpole)</p><canvas id="nca" width="48" height="32"></canvas></div>
+      <p class="read" id="sLog" aria-live="polite"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Where they live</h2>
+  <p class="lede" id="galLede"></p>
+  <div class="top">
+    <div><canvas id="gal" width="900" height="900" role="img" aria-label="The galaxy from above: shapeshifters common at the rim, rare at the centre"></canvas></div>
+    <div class="panel">
+      <div><p class="lab"><label for="rad">Distance from the galaxy's centre</label></p><input type="range" id="rad" min="0" max="56000" step="500" value="26000">
+        <div class="big" id="gBig"></div><div class="sub" id="gSub"></div></div>
+      <div class="scroll"><table id="galTab"></table></div>
+      <p class="read" id="galNote"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Extinction and restoration</h2>
+  <p class="lede" id="exLede"></p>
+  <div class="three" id="exCards"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>The numbers</h2>
+  <p class="lede" id="numLede"></p>
+  <div class="scroll" style="margin-top:14px"><table id="barTab"></table></div>
+  <p class="note" id="barNote"></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="two">
+    <div><h2>How it works</h2><ul class="plain" id="how"></ul></div>
+    <div><h2>Limits</h2><ul class="plain" id="limits"></ul></div>
+  </div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>/*WIRE_JS*/</script>
+<script>/*SWARM_JS*/</script>
+<script>
+const SS = /*SS_DATA*/null, SW = /*SWARM_DATA*/null, TESTS = /*TEST_DATA*/null;
+/*PAGE_JS*/
+</script>
+</body>
+</html>
