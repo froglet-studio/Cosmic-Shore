@@ -27,6 +27,9 @@
      atlas/calls/<id>       a team call's notes, triaged      read: view   write: propose (triage)
      atlas/triage/<id>      a call line made into a task or   read: view   write: propose (triage)
                             marked handled
+     atlas/runs/<id>        a live run's progress            read: view   write: the steward and the Worker's own
+                                                                          /api/run (web/server, PORT.md)
+     atlas/taskmeta/<id>    the Tasks page's own settings     read: view   write: propose (own; plan+ may change)
    Area owners (an item's area owner decides graduation there) are checked by the steward, which reads the model;
    this file checks roles only. A stranger (not on the roster) and a guest get `default` and `guest` (`none`: no
    access, so not even read).
@@ -153,6 +156,13 @@ export function atlasRules({ access, refuse }) {
     return { date: str(d.date, 10), title: str(d.title, 120), speakers: (Array.isArray(d.speakers) ? d.speakers : []).map((x) => str(x, 40)).slice(0, 12), lines, ...stamp(user) };
   }
 
+  /** Kept as given within the size cap: the Tasks page's settings, and a live run's report (steward only). */
+  const OPEN = ['taskmeta'];
+  const plain = (d, max) => {
+    const out = d && typeof d === 'object' && !Array.isArray(d) ? JSON.parse(JSON.stringify(d)) : {};
+    if (JSON.stringify(out).length > max) refuse(413, 'too-large', `at most ${max} bytes here`);
+    return out;
+  };
   const own = (user, uid) => !!(user && user.userId && user.userId === uid && !user.guest);
   const ownOr = (user, env, step) => (old) => !old || old.by === (user && user.userId) || may(env, user, step);
 
@@ -167,7 +177,7 @@ export function atlasRules({ access, refuse }) {
     const top = p[1];
     if (kind === 'list') {
       if (p.length === 2 && top === 'prefs') refuse(404, 'not-found', 'no such collection');
-      if (p.length === 2 && ['notes', 'pins', 'requests', 'decisions', 'moves', 'verdicts', 'applied', 'passes', 'tasks', 'taskcomments', 'calls', 'triage'].includes(top)) return { read };
+      if (p.length === 2 && ['notes', 'pins', 'requests', 'decisions', 'moves', 'verdicts', 'applied', 'passes', 'tasks', 'taskcomments', 'calls', 'triage', 'runs', ...OPEN].includes(top)) return { read };
       refuse(404, 'not-found', 'no such collection');
     }
     if (p.length !== 3) return { read: false, write: false };
@@ -192,6 +202,8 @@ export function atlasRules({ access, refuse }) {
         return { read, write: own(user, p[2]) && may(env, user, 'pass'), owner: p[2], max: 32 * 1024, validate: validPasses };
       case 'prefs':
         return { read: own(user, p[2]), write: own(user, p[2]) && may(env, user, 'prefs'), owner: p[2], max: 32 * 1024, validate: (d) => ({ views: Array.isArray(d && d.views) ? d.views.slice(0, 50) : [] }) };
+      case 'runs':
+        return { read, write: steward, owner: null, max: 64 * 1024, validate: (d) => plain(d, 64 * 1024) };
       case 'tasks':
         return { read, write: may(env, user, 'task'), owner: null, max: 32 * 1024, deleteIf: () => may(env, user, 'task-delete'), validate: (d, before) => validTask(d || {}, before, user, env) };
       case 'taskcomments':
@@ -201,6 +213,8 @@ export function atlasRules({ access, refuse }) {
       case 'triage':
         return { read, write: may(env, user, 'triage'), owner: null, max: 2048, validate: (d) => ({ line: str(d && d.line, 120), mark: str(d && d.mark, 12), task: str(d && d.task, 40), ...stamp(user) }) };
       default:
+        if (OPEN.includes(top))
+          return { read, write: may(env, user, 'note'), owner: me, max: 64 * 1024, writeIf: ownOr(user, env, 'verdict'), deleteIf: ownOr(user, env, 'verdict'), validate: (d) => ({ ...plain(d, 64 * 1024), by: (d && d.by) || me, at: (d && d.at) || new Date().toISOString(), editedBy: me }) };
         return { read: false, write: false };
     }
   }

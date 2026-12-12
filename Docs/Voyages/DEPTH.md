@@ -293,6 +293,13 @@ The old content's numbers (§0) are the baseline; the new content's are recorded
    was offered. A player with no squad is given a starter squad (`VoyageToyDefinitionSO` starter seats: a Guardian in
    Charge with TALON, a Squirrel in Mass with ANVIL, a Dolphin in Space with CITADEL), saved into their squad book
    (`VoyageRun.ActiveSquad`). `VoyageRules.Board` still takes a crew list; the game passes none.
+   **One job stays within reach** (Loop Atlas voy.port hole 1, Garrett's overnight build 2026-12-11; Shombith's to
+   overturn): the board keeps at least one job recommended at or below the difficulty the crew last succeeded at
+   (`VoyageState.LastFinishedDifficulty`, saved with the voyage), or at the lowest recommendation (2) before any.
+   When none is, one seated pilot's job is re-picked from that pilot's own candidates (last seat first, so the lead
+   pilot's pick stands); when no candidate is that cool, the easiest job is recommended at the bar, its course and pay
+   following as a pick would (`VoyageDifficulty.At`). No job is added. `VoyageRules.EasyBar`, `KeepOneWithinReach`;
+   tests `VoyageEasyJobTests`. In the harness's runs, 26% of boards had no job at 2 before this; none do now.
 9. **A saga's chapter stands at every port** (default), so the crew reads its own story wherever it docks; or only at
    the port nearest the last chapter's place, which the harness showed loses most crews the thread.
 10. **A new galaxy is awake on day 0** (default): the hoard is stocked, the pens and distress calls are heard, the

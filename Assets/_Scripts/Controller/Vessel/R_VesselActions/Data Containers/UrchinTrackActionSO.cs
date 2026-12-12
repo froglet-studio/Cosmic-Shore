@@ -82,6 +82,15 @@ namespace CosmicShore.Gameplay
                  "length it was laid with).")]
         [SerializeField] float upgradeExtraLength = 100f;
 
+        [Header("Mend (Mass level 5)")]
+        [Tooltip("Mass level 5: while riding a trail with a gap ahead, Make Trail restores the gap " +
+                 "instead of laying a new track. How far ahead of the hull (world units) a gap " +
+                 "counts.")]
+        [SerializeField] float mendLookAhead = 300f;
+        [Tooltip("Seconds between the local pilot's gap-preview refreshes (the ghost of what a " +
+                 "press would restore). Render only; never touches the books.")]
+        [SerializeField] float mendPreviewInterval = 0.2f;
+
         public float TrackLength => Mathf.Max(1f, trackLength);
         public float PrismSpacing => Mathf.Max(0.5f, prismSpacing);
         public Vector3 PrismScale => prismScale;
@@ -92,6 +101,8 @@ namespace CosmicShore.Gameplay
         public float LengthMultiplierAtFullSpace => lengthMultiplierAtFullSpace;
         public float MinLengthMultiplier => Mathf.Max(0.01f, minLengthMultiplier);
         public float UpgradeExtraLength => Mathf.Max(0f, upgradeExtraLength);
+        public float MendLookAhead => Mathf.Max(0f, mendLookAhead);
+        public float MendPreviewInterval => Mathf.Max(0.02f, mendPreviewInterval);
 
         /// <summary>
         /// The length this deploy actually lays: the authored stretch scaled by the vessel's

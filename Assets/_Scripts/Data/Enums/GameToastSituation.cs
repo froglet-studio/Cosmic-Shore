@@ -408,6 +408,11 @@ namespace CosmicShore.Data
         // 130 (the controller samples it: a timed mode has no target). Posted to the LOCAL pilot only.
         UndermineHint = 211,            // once, at the start: build with trail and portals, tunnel to raid
 
+        // THE MENTOR'S IN-GAME TIPS. Shared (authored in the shared config), said ONCE PER ACCOUNT
+        // (remembered in the Mentor's seen tips, DrillProgressStore), posted to the LOCAL pilot only.
+        // 500+ so no per-mode block can collide with it. No args.
+        MentorPetalTip = 500,           // the first time a hit knocks one of your petals loose: it is yours, take it back
+
         // END-OF-GAME LOBBY. Shared across every multiplayer mode, so 100+ rather than crowding
         // the per-mode blocks. {0} = player name, {1} = how many have asked so far, {2} = how many
         // humans are in the match.

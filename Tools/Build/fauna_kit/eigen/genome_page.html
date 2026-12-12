@@ -77,6 +77,8 @@ div:has(> table){overflow-x:auto}
       <div class="grp"><div class="lab"><label for="t">Along the straight line</label><output id="tOut"></output></div><input type="range" id="t" min="0" max="100" value="0"></div>
       <div class="grp"><div class="lab">Which strand is which</div><div class="seg" id="corr"></div></div>
       <div class="grp"><div class="lab">Draw</div><div class="seg" id="draw"></div></div>
+      <div class="grp"><div class="lab">Element (its prisms and its crystal)</div><div class="seg" id="el"></div></div>
+      <div class="grp"><div class="lab">Motion</div><div class="seg" id="move"></div></div>
       <div class="grp"><div class="lab">Life of the substance</div><div class="seg" id="life"></div></div>
       <div id="readout"><div class="big" id="rdBig"></div><p class="read" id="rd"></p></div>
     </div>
@@ -84,8 +86,37 @@ div:has(> table){overflow-x:auto}
 </div></section>
 
 <section class="band"><div class="wrap">
+  <h2>Dying down the ladder</h2>
+  <p id="ladLede"></p>
+  <table id="tierTab"></table>
+  <div class="grp" style="margin-top:18px"><div class="lab">One crystal, one body for every prism count</div><div id="ladGrid" style="display:grid;grid-template-columns:repeat(10,1fr);gap:6px"></div></div>
+  <div class="top" style="margin-top:14px;grid-template-columns:1fr">
+    <div class="panel">
+      <div class="grp"><div class="lab">Hurt it (it plays in the viewer above)</div><div class="seg" id="ladAct"></div></div>
+      <div><div class="big" id="ladBig"></div><p class="read" id="ladRead"></p></div>
+    </div>
+  </div>
+  <p class="note" id="ladNote"></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>The worm colony, member by member</h2>
+  <p id="wormLede"></p>
+  <div class="top">
+    <div class="tank" id="wormTank"><div class="tag" id="wormTag"></div><div class="stat" id="wormStat"></div></div>
+    <div class="panel">
+      <div class="grp"><div class="lab">Kill a member</div><div class="seg" id="wormKill"></div></div>
+      <div class="grp"><div class="lab">The colony's life</div><div class="seg" id="wormLife"></div></div>
+      <div class="grp"><div class="lab">Speed</div><div class="seg" id="wormSpeed"></div></div>
+      <div><div class="big" id="wormBig"></div><p class="read" id="wormRead"></p></div>
+    </div>
+  </div>
+  <p class="note" id="wormNote"></p>
+</div></section>
+
+<section class="band"><div class="wrap">
   <h2>A cell of shards</h2>
-  <p>Spindles here are polymers of the cytoplasm's shards, the way microtubules are polymers of tubulin. The heart crystal nucleates the trunk; a limb can start only once its parent has grown past its join; the genome is the template each strand grows along, and it says where the next shard docks, never whether one is free. A growing tip takes a free shard at a rate set by how many are left; at random a strand switches to shrinking (a catastrophe) and back (a rescue). Death is a catastrophe that never rescues: every shard goes back to the field, where the other body can take it. The two bodies below are the From and To lifeforms above, sharing one field.</p>
+  <p>Spindles here are polymers of the cytoplasm's shards, the way microtubules are polymers of tubulin. The heart crystal nucleates the trunk; a limb can start only once its parent has grown past its join; the genome is the template each strand grows along, and it says where the next shard docks, never whether one is free. Free shards diffuse, and a growing tip takes one only when one wanders onto it (search and capture), so growth slows where the field near it runs dry; at random a strand switches to shrinking (a catastrophe) and back (a rescue). Death is a catastrophe that never rescues: every shard goes back to the field, where the other body can take it. The two bodies below are the From and To lifeforms above, sharing one field.</p>
   <div class="top">
     <div class="tank" id="cellTank"><div class="tag" id="cellTag"></div><div class="stat" id="cellStat"></div></div>
     <div class="panel">
@@ -190,7 +221,7 @@ const genomeOf = (G_, i) => G_.subarray(i * DIM, (i + 1) * DIM);
 
 /* ---------- state */
 const idx = (nm) => M.findIndex((m) => m.name === nm);
-const st = { a: Math.max(0, idx('Shark')), b: Math.max(0, idx('Brittlestar')), t: 0, corr: 'matched', draw: 'both', basis: 0, dial: null };
+const st = { a: Math.max(0, idx('Shark')), b: Math.max(0, idx('Brittlestar')), t: 0, corr: 'matched', draw: 'both', basis: 0, dial: null, el: 'Time', move: 'form', furn: true };
 const X = new Float32Array(DIM);
 function current() {
   if (st.dial) return st.dial;
@@ -284,17 +315,18 @@ function frame() {
   const w = tank.clientWidth, h = tank.clientHeight; if (R3.domElement.width !== Math.round(w * R3.getPixelRatio())) { R3.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
   if (view.spin) view.yaw += 0.003;
   const d = 2.1; cam.position.set(d * Math.cos(view.pitch) * Math.sin(view.yaw), d * Math.sin(view.pitch), d * Math.cos(view.pitch) * Math.cos(view.yaw)); cam.lookAt(0, 0, 0);
-  lifeStep(performance.now());
+  if (!lifeStep(performance.now()) && life.phase === 'body') MOVE.step(performance.now() / 1000);
   R3.render(scene, cam); requestAnimationFrame(frame);
 }
 
 /* ---------- drawing */
+function motionLine(i) { const B = (GD.extra || { bodies: {} }).bodies[M[i].name]; if (!B) return ''; const mo = B.motion; if (st.move === 'sym' && mo.kind === 'rowing') return ' Motion: by its symmetry, bonkers on purpose: all five arms curl and breathe as one while the star turns. The shipped mesh shows when Motion is Still.'; return ` Motion: ${st.move === 'sym' ? 'it has no radial symmetry to play, so by its form: ' : ''}${mo.beats ? 'its wing beats, each limb on its parent, as its spec plays them' : MOTION_NAME[mo.kind] || mo.kind}${mo.source ? ' (' + mo.source + ')' : ''}.${st.move !== 'still' && st.draw === 'both' ? ' The shipped mesh shows when Motion is Still.' : ''}`; }
 function draw() {
   if (life.phase === 'decay' && performance.now() - life.t0 > life.dur) { /* stays in the field until asked to grow */ }
-  const x = current(); meshOf(x, pos); geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); geo.computeBoundingSphere();
+  const x = current(); meshOf(x, pos); MOVE.rebase(); FURN.update(); geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); geo.computeBoundingSphere();
   Object.values(REAL).forEach((m) => root.remove(m));
   let real = null;
-  if (!st.dial && st.draw === 'both') { if (st.t < 0.02) real = REAL[M[st.a].name]; else if (st.t > 0.98) real = REAL[M[st.b].name]; }
+  if (!st.dial && st.draw === 'both' && st.move === 'still') { if (st.t < 0.02) real = REAL[M[st.a].name]; else if (st.t > 0.98) real = REAL[M[st.b].name]; }
   if (real) root.add(real);
   const nm = st.dial ? 'Moved along the dials' : st.t < 0.02 ? M[st.a].name : st.t > 0.98 ? M[st.b].name : `${M[st.a].name} → ${M[st.b].name}`;
   $('tag').innerHTML = `<b>${nm}</b>${st.dial ? 'from ' + M[st.a].name : M[st.t > 0.5 ? st.b : st.a].family}`;
@@ -304,16 +336,16 @@ function draw() {
   if (st.dial) { $('rdBig').textContent = 'Dials moved'; $('rd').textContent = 'Every dial is a direction in the genome; the body is the mean plus each dial times its direction. Put them back with the line slider.'; }
   else if (st.t < 0.02 || st.t > 0.98) { const i = st.t < 0.02 ? st.a : st.b, f = e(i);
     $('rdBig').textContent = f ? `${f.body_verts.toFixed(2)}% off` : '';
-    $('rd').textContent = f ? `The genome's vertices sit ${f.vert_to_surface.toFixed(2)}% of its length from the shipped surface, the shipped vertices ${f.body_verts.toFixed(2)}% from the genome's, and its faces turn ${f.normal_deg.toFixed(0)}° from the shipped faces on average.` + (f.negative_space_pct != null ? ` ${f.negative_space_pct.toFixed(1)}% of its skin lies more than 1% off the body, where the body has none.` : '') : ''; }
+    $('rd').textContent = f ? `The genome's vertices sit ${f.vert_to_surface.toFixed(2)}% of its length from the shipped surface, the shipped vertices ${f.body_verts.toFixed(2)}% from the genome's, and its faces turn ${f.normal_deg.toFixed(0)}° from the shipped faces on average.` + (f.negative_space_pct != null ? ` ${f.negative_space_pct.toFixed(1)}% of its skin lies more than 1% off the body, where the body has none.` : '') + (f.in_furniture_pct != null ? ` ${f.in_furniture_pct.toFixed(1)}% lies inside a prism or the crystal.` : '') + motionLine(i) : ''; }
   else { const L = GD.lines[st.corr]; $('rdBig').textContent = `${Math.round(st.t * 100)}% of the way`;
     $('rd').textContent = `Every vertex is on its own straight line between its two partners, so the body stays one mesh of the same ${NV.toLocaleString()} vertices. Across the corpus, a line with this correspondence moves a vertex ${L.travel.toFixed(2)} body-lengths on median, and ${L.apart_pct.toFixed(1)}% of lines leave a strand off on its own.`; }
   $('tOut').textContent = `${Math.round(st.t * 100)}%`;
-  document.querySelectorAll('.seg button').forEach((b) => { const v = { corr: st.corr, draw: st.draw, basisSel: String(st.basis) }[b.parentElement.id]; if (v !== undefined) b.setAttribute('aria-pressed', String(v === b.dataset.k)); });
+  document.querySelectorAll('.seg button').forEach((b) => { const v = { corr: st.corr, draw: st.draw, basisSel: String(st.basis), el: st.el, move: st.move }[b.parentElement.id]; if (v !== undefined) b.setAttribute('aria-pressed', String(v === b.dataset.k)); });
 }
 
 /* ---------- controls */
 function opts(sel, val) {
-  const fams = [...new Set(M.map((m) => m.family))];
+  const rank = (f) => (f.startsWith('Top') ? 0 : f.startsWith('Shelved') ? 2 : 1), fams = [...new Set(M.map((m) => m.family))].sort((a, b) => rank(a) - rank(b));
   sel.innerHTML = fams.map((f) => `<optgroup label="${f}">` + M.map((m, i) => (m.family === f ? `<option value="${i}">${m.name}</option>` : '')).join('') + '</optgroup>').join('');
   sel.value = String(val);
 }
@@ -537,8 +569,325 @@ const CELL = (() => {
   reset(); bodies(); requestAnimationFrame(step);
   return { B, S, cs, count, bodies, reset, tick };
 })();
+/* ---------- each body's furniture (prisms and its crystal) in every element, and its motion by its form */
+const EX = GD.extra || { bodies: {}, crystals: {}, shield: 1.5 };
+for (const B of Object.values(EX.bodies)) for (const k of ['pts', 'S', 'C']) if (typeof B.motion[k] === 'string') B.motion[k] = f16(B.motion[k]);
+const EL_COL = { Time: 0xb48cff, Charge: 0xffd24a, Mass: 0xff7a5c, Space: 0x5fe3ff };
+const CRYS_GEO = {};
+for (const [e, c] of Object.entries(EX.crystals)) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(c.v, 3)); g.setIndex(c.t); g.computeVertexNormals(); CRYS_GEO[e] = g; }
+const BOX_GEO = new THREE.BoxGeometry(2, 2, 2), OCT_GEO = new THREE.OctahedronGeometry(1, 0);
+const PRISM_MAT = { health: new THREE.MeshStandardMaterial({ color: 0xe8f6ff, emissive: 0x3a5a70, emissiveIntensity: 0.5, roughness: 0.3 }),
+  danger: new THREE.MeshStandardMaterial({ color: 0xff5a6a, emissive: 0x801020, emissiveIntensity: 0.7, roughness: 0.3 }) };
+const SHIELD_MAT = new THREE.MeshBasicMaterial({ color: 0xff9a7a, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide });
+const crysMat = (e) => new THREE.MeshStandardMaterial({ color: EL_COL[e], emissive: EL_COL[e], emissiveIntensity: 0.55, roughness: 0.15, metalness: 0.2, flatShading: true });
+/* §65 element armour: Charge makes every body prism danger; Mass shields every plain body prism (the circumscribing
+   octahedron at 1.5x the prism's semi-axes); Space and Time keep the prisms as authored. */
+function furnitureGroup(F, el, scale, withHeart = true) {
+  const grp = new THREE.Group(), parts = [];
+  for (const p of F.prisms) {
+    const kind = el === 'Charge' ? 'danger' : p.k;
+    const m = new THREE.Mesh(BOX_GEO, PRISM_MAT[kind] || PRISM_MAT.health);
+    const R = p.R, mat4 = new THREE.Matrix4().set(R[0] * p.h[0], R[1] * p.h[1], R[2] * p.h[2], p.c[0], R[3] * p.h[0], R[4] * p.h[1], R[5] * p.h[2], p.c[1], R[6] * p.h[0], R[7] * p.h[1], R[8] * p.h[2], p.c[2], 0, 0, 0, 1);
+    m.matrixAutoUpdate = false; m.matrix.copy(mat4); grp.add(m);
+    let sh = null;
+    if (p.sh || (el === 'Mass' && p.k === 'health')) { const S = 2 * EX.shield;   /* semi-axes 1.5x the prism's size = 3x its half-size */ sh = new THREE.Mesh(OCT_GEO, SHIELD_MAT); sh.matrixAutoUpdate = false;
+      sh.matrix.set(R[0] * p.h[0] * S, R[1] * p.h[1] * S, R[2] * p.h[2] * S, p.c[0], R[3] * p.h[0] * S, R[4] * p.h[1] * S, R[5] * p.h[2] * S, p.c[1], R[6] * p.h[0] * S, R[7] * p.h[1] * S, R[8] * p.h[2] * S, p.c[2], 0, 0, 0, 1); grp.add(sh); }
+    parts.push({ p, m, sh, rest: m.matrix.clone(), restSh: sh ? sh.matrix.clone() : null });
+  }
+  let heart = null;
+  if (withHeart && F.heart && CRYS_GEO[el]) { heart = new THREE.Mesh(CRYS_GEO[el], crysMat(el)); heart.position.set(F.heart[0], F.heart[1], F.heart[2]); heart.scale.setScalar(F.crystal / (scale || 1)); grp.add(heart); }
+  return { grp, parts, heart };
+}
+const FURN = (() => {
+  let cur = null, key = '';
+  function shownIndex() { return st.dial ? st.a : st.t > 0.5 ? st.b : st.a; }
+  function update() {
+    const i = shownIndex(), nm = M[i].name, B = EX.bodies[nm], k = nm + '|' + st.el + '|' + st.furn;
+    if (k === key) return; key = k;
+    if (cur) root.remove(cur.grp); cur = null;
+    if (!B || !st.furn) return;
+    cur = furnitureGroup(B.furniture, st.el, (B.scale || {})[st.el] || 1); cur.name = nm; root.add(cur.grp);
+  }
+  return { update, get cur() { return cur; }, shownIndex };
+})();
+/* motion: each body's displacement field on the genome's vertices, blended along the line like the vertices are */
+function hermite(keys, t) { const T = keys[keys.length - 1][0]; t = ((t % T) + T) % T;
+  for (let i = 0; i < keys.length - 1; i++) { const [t0, v0, m0] = keys[i], [t1, v1, m1] = keys[i + 1]; if (t <= t1) { const h = t1 - t0, s = (t - t0) / h, s2 = s * s, s3 = s2 * s;
+    return (2 * s3 - 3 * s2 + 1) * v0 + (s3 - 2 * s2 + s) * h * m0 + (-2 * s3 + 3 * s2) * v1 + (s3 - s2) * h * m1; } } return keys[keys.length - 1][1]; }
+function rotAbout(p, piv, ax, th, out) { const c = Math.cos(th), s = Math.sin(th), x = p[0] - piv[0], y = p[1] - piv[1], z = p[2] - piv[2], d = ax[0] * x + ax[1] * y + ax[2] * z;
+  const cx = ax[1] * z - ax[2] * y, cy = ax[2] * x - ax[0] * z, cz = ax[0] * y - ax[1] * x;
+  out[0] = piv[0] + x * c + cx * s + ax[0] * d * (1 - c); out[1] = piv[1] + y * c + cy * s + ax[1] * d * (1 - c); out[2] = piv[2] + z * c + cz * s + ax[2] * d * (1 - c); return out; }
+function nearestIdx(V, pts) { const n = pts.length / 3, out = new Int32Array(V.length / 3);
+  for (let v = 0; v < out.length; v++) { let best = 1e9, bi = 0; const x = V[v * 3], y = V[v * 3 + 1], z = V[v * 3 + 2];
+    for (let j = 0; j < n; j++) { const dx = pts[j * 3] - x, dy = pts[j * 3 + 1] - y, dz = pts[j * 3 + 2] - z, d = dx * dx + dy * dy + dz * dz; if (d < best) { best = d; bi = j; } } out[v] = bi; } return out; }
+const MOTION_NAME = { grown: 'its own wave, as the game plays it', clip: 'the game’s swim clip', shear: 'the game’s sway shader', carangiform: 'carangiform swimming (published model)', rowing: 'rowing (published model)', still: 'still: the game moves it no other way', colony: 'moved by its colony, below' };
+const MOVE = (() => {
+  const base = new Float32Array(NV * 3), D = new Float32Array(NV * 3), tmp = [0, 0, 0];
+  const cache = {};
+  function prep(i, G_) {        /* a body's field, on its own genome's vertices (any strand order: matched by nearest point) */
+    const k = i + '|' + st.corr; if (cache[k]) return cache[k];
+    const nm = M[i].name, B = EX.bodies[nm], mo = B ? B.motion : { kind: 'still' };
+    const V = meshOf(genomeOf(G_, i)), f = { mo, V };
+    if (mo.pts) f.near = nearestIdx(V, mo.pts);
+    if (mo.kind === 'rowing') { const c = mo.centre; let R = 0; f.az = new Float32Array(NV); f.r = new Float32Array(NV);
+      for (let v = 0; v < NV; v++) { const dx = V[v * 3] - c[0], dy = V[v * 3 + 1] - c[1]; f.az[v] = Math.atan2(dy, dx); f.r[v] = Math.hypot(dx, dy); R = Math.max(R, f.r[v]); } f.R = R;
+      const order = mo.arms.map((a, j) => [a, j]).sort((a, b) => a[0] - b[0]); f.role = {}; /* leading arm 0; its neighbours the front pair; the rest the rear pair */
+      const lead = order.findIndex((o) => o[1] === 0), n = order.length;
+      order.forEach((o, j) => { const dj = ((j - lead) % n + n) % n, side = dj === 0 ? 0 : dj <= n / 2 ? 1 : -1, pair = Math.min(dj, n - dj); f.role[o[1]] = { side, pair }; });
+      /* each spindle follows ONE arm, as the rig's arms carry theirs: a strand that crosses the disk is cut where it passes
+         nearest the centre, and each half goes with the arm its outermost ring lies on (never vertex by vertex, which smeared) */
+      const near = (az) => { let best = 9, arm = 0; mo.arms.forEach((a, j) => { const d = Math.abs(Math.atan2(Math.sin(az - a), Math.cos(az - a))); if (d < best) { best = d; arm = j; } }); return arm; };
+      f.arm = new Int8Array(NV); let v0 = 0;
+      for (let s = 0; s < NS; s++) { const k = SIDES[s], rr = [], aa = [];
+        for (let r = 0; r < RINGS; r++) { let x = 0, y = 0; for (let q = 0; q < k; q++) { const v = v0 + r * k + q; x += V[v * 3] - c[0]; y += V[v * 3 + 1] - c[1]; } rr.push(Math.hypot(x / k, y / k)); aa.push(Math.atan2(y, x)); }
+        let rm = 0; rr.forEach((x, r) => { if (x < rr[rm]) rm = r; });
+        const outer = (lo, hi) => { let b = lo; for (let r = lo; r <= hi; r++) if (rr[r] > rr[b]) b = r; return near(aa[b]); };
+        const armA = outer(0, rm), armB = outer(rm, RINGS - 1);
+        for (let r = 0; r < RINGS; r++) for (let q = 0; q < k; q++) f.arm[v0 + r * k + q] = r < rm ? armA : r > rm ? armB : (rr[0] > rr[RINGS - 1] ? armA : armB);
+        v0 += k * RINGS; } }
+    return (cache[k] = f);
+  }
+  function field(f, t, w, out) {  /* adds w * displacement at time t */
+    const mo = f.mo, V = f.V;
+    if (mo.kind === 'grown') {
+      if (mo.S) { const th = 2 * Math.PI * mo.hz * t, s = Math.sin(th), c = Math.cos(th);
+        for (let v = 0; v < NV; v++) { const j = f.near[v] * 3; for (let d = 0; d < 3; d++) out[v * 3 + d] += w * (mo.S[j + d] * s + mo.C[j + d] * c); } }
+      if (mo.beats) { const th = mo.beats.map((b) => b.beat ? b.beat.deg * Math.PI / 180 * Math.sin(2 * Math.PI * b.beat.hz * t + b.beat.phase) : 0);
+        for (let v = 0; v < NV; v++) { let wi = mo.w[f.near[v]]; if (wi < 0) continue; tmp[0] = V[v * 3]; tmp[1] = V[v * 3 + 1]; tmp[2] = V[v * 3 + 2];
+          let guard = 0; while (wi >= 0 && guard++ < 16) { const b = mo.beats[wi]; if (b.beat && th[wi]) rotAbout(tmp, b.pivot, b.beat.axis, th[wi], tmp); wi = b.parent; }
+          for (let d = 0; d < 3; d++) out[v * 3 + d] += w * (tmp[d] - V[v * 3 + d]); } }
+    } else if (mo.kind === 'clip') { const th = hermite(mo.keys, t) * Math.PI / 180;
+      for (let v = 0; v < NV; v++) { rotAbout([V[v * 3], V[v * 3 + 1], V[v * 3 + 2]], mo.pivot, mo.axis, th, tmp); for (let d = 0; d < 3; d++) out[v * 3 + d] += w * (tmp[d] - V[v * 3 + d]); }
+    } else if (mo.kind === 'shear') { const th = mo.freq * t, a = Math.sin(th), b = Math.sin(th * 0.73 + Math.PI / 2) * 0.45;
+      for (let v = 0; v < NV; v++) { const span = (V[v * 3 + 2] - mo.origin[2]) * mo.amp; out[v * 3] += w * span * a; out[v * 3 + 1] += w * span * b; }
+    } else if (mo.kind === 'carangiform') { const [c0, c1, c2] = mo.coef;
+      for (let v = 0; v < NV; v++) { const s = Math.max(0, Math.min(1, (mo.head - V[v * 3 + 2]) / (mo.head - mo.tail))); out[v * 3] += w * (c0 + c1 * s + c2 * s * s) * Math.sin(2 * Math.PI * (s / mo.lambda - mo.hz * t)); }
+    } else if (mo.kind === 'rowing') { const c = mo.centre, r0 = mo.disk * f.R, T = 2 * Math.PI * mo.hz * t;
+      if (st.move === 'sym') { /* the bonkers gait: all five arms one arm, curling out of the disk in a wave that runs to the tips,
+           while the whole star turns, so the five-fold symmetry is all you see */
+        const spin = 0.35 * t, cs = Math.cos(spin), sn = Math.sin(spin), breath = 1 + 0.12 * Math.sin(T * 0.6);
+        for (let v = 0; v < NV; v++) { let x = V[v * 3], y = V[v * 3 + 1], z = V[v * 3 + 2];
+          if (f.r[v] > r0) { const s = (f.r[v] - r0) / (f.R - r0), a = mo.arms[f.arm[v]], th = 1.4 * s * s * Math.sin(T * 0.6 - 1.2 * s);
+            rotAbout([x, y, z], [c[0] + r0 * Math.cos(a), c[1] + r0 * Math.sin(a), z], [-Math.sin(a), Math.cos(a), 0], th, tmp); x = tmp[0]; y = tmp[1]; z = tmp[2]; }
+          const dx = (x - c[0]) * breath, dy = (y - c[1]) * breath; tmp[0] = c[0] + dx * cs - dy * sn; tmp[1] = c[1] + dx * sn + dy * cs; tmp[2] = z;
+          for (let d = 0; d < 3; d++) out[v * 3 + d] += w * (tmp[d] - V[v * 3 + d]); }
+        return; }
+      for (let v = 0; v < NV; v++) { if (f.r[v] <= r0) continue; const arm = f.arm[v];
+        const ro = f.role[arm]; if (!ro || ro.side === 0) continue;
+        const th = ro.side * mo.deg * Math.PI / 180 * Math.sin(T + (ro.pair === 2 ? Math.PI : 0)) * (f.r[v] - r0) / (f.R - r0);
+        const a = mo.arms[arm], piv = [c[0] + r0 * Math.cos(a), c[1] + r0 * Math.sin(a), V[v * 3 + 2]];
+        rotAbout([V[v * 3], V[v * 3 + 1], V[v * 3 + 2]], piv, [0, 0, 1], th, tmp); for (let d = 0; d < 3; d++) out[v * 3 + d] += w * (tmp[d] - V[v * 3 + d]); } }
+  }
+  function rebase() { base.set(pos); }
+  function step(t) {
+    if (st.move === 'still') { if (moved) { pos.set(base); geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); moved = false; ridePrisms(null, 0); } return; }
+    const G_ = st.corr === 'matched' ? GM : GU; D.fill(0);
+    const ends = st.dial ? [[st.a, 1]] : [[st.a, 1 - st.t], [st.b, st.t]];
+    for (const [i, w] of ends) if (w > 1e-3) field(prep(i, G_), t, w, D);
+    for (let k = 0; k < NV * 3; k++) pos[k] = base[k] + D[k];
+    geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); moved = true;
+    ridePrisms(prep(FURN.shownIndex(), G_), t);
+  }
+  let moved = false;
+  function ridePrisms(f, t) {     /* the prisms and the crystal ride the body: exact where the game says how */
+    const cur = FURN.cur; if (!cur) return;
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), o = new THREE.Vector3();
+    cur.parts.forEach((pt, j) => {
+      pt.m.matrix.copy(pt.rest); if (pt.sh) pt.sh.matrix.copy(pt.restSh);
+      if (!f) return;
+      const mo = f.mo, c = pt.p.c; let dx = 0, dy = 0, dz = 0, rot = null;
+      if (mo.kind === 'grown' && mo.prism_sway && mo.prism_sway[j]) { const s6 = mo.prism_sway[j], th = 2 * Math.PI * mo.hz * t, s = Math.sin(th), co = Math.cos(th); dx = s6[0] * s + s6[3] * co; dy = s6[1] * s + s6[4] * co; dz = s6[2] * s + s6[5] * co; }
+      else if (mo.kind === 'grown' && mo.beats && mo.pw && mo.pw[j] >= 0) { let wi = mo.pw[j], g = 0; const p = [c[0], c[1], c[2]]; const R = new THREE.Matrix4();
+        while (wi >= 0 && g++ < 16) { const b = mo.beats[wi]; if (b.beat) { const th = b.beat.deg * Math.PI / 180 * Math.sin(2 * Math.PI * b.beat.hz * t + b.beat.phase); rotAbout(p, b.pivot, b.beat.axis, th, p); R.premultiply(new THREE.Matrix4().makeRotationAxis(o.set(...b.beat.axis), th)); } wi = b.parent; }
+        dx = p[0] - c[0]; dy = p[1] - c[1]; dz = p[2] - c[2]; rot = R; }
+      else if (mo.kind === 'clip') { const th = hermite(mo.keys, t) * Math.PI / 180, p = rotAbout(c, mo.pivot, mo.axis, th, [0, 0, 0]); dx = p[0] - c[0]; dy = p[1] - c[1]; dz = p[2] - c[2]; rot = new THREE.Matrix4().makeRotationAxis(o.set(...mo.axis), th); }
+      else if (mo.kind === 'shear' && mo.fins) { /* QuadFishSwimDriver: each fin strokes about (local up x forward), pi apart where x*y < 0 */
+        const R = pt.p.R, fwd = [R[2], R[5], R[8]], up = [R[1], R[4], R[7]]; /* the box's local axes in the body */
+        const ax = new THREE.Vector3(...cross([0, 1, 0], [R[6], R[7], R[8]])).normalize();
+        const ph = c[0] * c[1] >= 0 ? 0 : Math.PI, th = mo.fins.deg * Math.PI / 180 * Math.sin(2 * Math.PI * mo.fins.hz * t + ph);
+        const Rw = new THREE.Matrix4().set(R[0], R[1], R[2], 0, R[3], R[4], R[5], 0, R[6], R[7], R[8], 0, 0, 0, 0, 1);
+        rot = new THREE.Matrix4().makeRotationAxis(ax.applyMatrix4(Rw).normalize(), th); }
+      else if (f.V) { let best = 1e9, bv = 0; for (let v = 0; v < NV; v += 3) { const ex = f.V[v * 3] - c[0], ey = f.V[v * 3 + 1] - c[1], ez = f.V[v * 3 + 2] - c[2], d = ex * ex + ey * ey + ez * ez; if (d < best) { best = d; bv = v; } }
+        dx = D[bv * 3]; dy = D[bv * 3 + 1]; dz = D[bv * 3 + 2]; }
+      const apply = (mm) => { if (rot) { const T = new THREE.Matrix4().makeTranslation(-c[0], -c[1], -c[2]); mm.premultiply(T).premultiply(rot).premultiply(new THREE.Matrix4().makeTranslation(c[0], c[1], c[2])); }
+        mm.premultiply(new THREE.Matrix4().makeTranslation(dx, dy, dz)); };
+      apply(pt.m.matrix); if (pt.sh) apply(pt.sh.matrix);
+    });
+    if (cur.heart && f && f.mo.kind === 'clip') { const F = EX.bodies[M[FURN.shownIndex()].name].furniture, th = hermite(f.mo.keys, t) * Math.PI / 180, p = rotAbout(F.heart, f.mo.pivot, f.mo.axis, th, [0, 0, 0]);
+      cur.heart.position.set(p[0], p[1], p[2]); cur.heart.quaternion.setFromAxisAngle(o.set(...f.mo.axis), th); }
+  }
+  return { rebase, step, prep, field };
+})();
+
+/* ---------- the worm colony: a population of members, run by WormFauna's own rules (WormColonyConfig.asset) */
+const WORM = (() => {
+  const C = (GD.extra || {}).worm; const tankW = $('wormTank'); if (!C || !tankW) return null;
+  const NAMES = { head: 'Worm Colony Head', body: 'Worm Colony Segment', tail: 'Worm Colony Tail' };
+  const have = Object.values(NAMES).every((n) => idx(n) >= 0 && EX.bodies[n]); if (!have) { tankW.parentElement.parentElement.parentElement.style.display = 'none'; return null; }
+  const R = new THREE.WebGLRenderer({ antialias: true, alpha: true }); R.setPixelRatio(Math.min(2, devicePixelRatio)); tankW.appendChild(R.domElement);
+  const sc = new THREE.Scene(), cm = new THREE.PerspectiveCamera(40, 4 / 3, 1, 6000);
+  sc.add(new THREE.HemisphereLight(0x9fdcff, 0x0a1020, 0.8)); const l1 = new THREE.DirectionalLight(0xffffff, 0.9); l1.position.set(3, 5, 4); sc.add(l1);
+  const l2 = new THREE.DirectionalLight(0xb48cff, 0.6); l2.position.set(-4, -1, -5); sc.add(l2);
+  /* each member's genome, decoded once, put back into its segment space (x L + centre) */
+  const GEO = {};
+  for (const [role, nm] of Object.entries(NAMES)) { const B = EX.bodies[nm], V = meshOf(genomeOf(GM, idx(nm)));
+    for (let v = 0; v < NV; v++) for (let d = 0; d < 3; d++) V[v * 3 + d] = V[v * 3 + d] * B.L + B.c0[d];
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(V, 3)); g.setIndex(TRI); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
+    const F = B.furniture, Fs = { prisms: F.prisms.map((p) => ({ ...p, c: p.c.map((x, d) => x * B.L + B.c0[d]), h: p.h.map((x) => x * B.L) })), heart: F.heart && F.heart.map((x, d) => x * B.L + B.c0[d]), crystal: 1 };
+    GEO[role] = { g, F: Fs }; }
+  const K = C.KaijuScale, TAPER = C.TaperPerSegment, CRYS_WORLD = 1.02 * 3.55;   /* every heart one world size (§64) */
+  const ws = { speed: 1, el: 'Time', colonies: [], t: 0, fed: true, log: '' };
+  const linkSpacing = (i, prev, next) => { let s = C.SegmentSpacing * K * Math.pow(TAPER, Math.max(0, i - 1)); if (prev === 'head') s *= C.HeadGapMultiplier; if (next === 'tail') s *= C.TailGapMultiplier; return s; };
+  const fwdOf = (q) => new THREE.Vector3(0, 0, 1).applyQuaternion(q);
+  function member(role, p, q) {
+    const o = new THREE.Group(); o.add(new THREE.Mesh(GEO[role].g, mat));
+    const fg = furnitureGroup(GEO[role].F, ws.el, 1, false); o.add(fg.grp);
+    let heart = null; if (GEO[role].F.heart) { heart = new THREE.Mesh(CRYS_GEO[ws.el], crysMat(ws.el)); heart.position.set(...GEO[role].F.heart); o.add(heart); }
+    o.position.copy(p); o.quaternion.copy(q); o.scale.setScalar(0.001); sc.add(o);
+    return { role, o, heart, fg };
+  }
+  function colony(segs, heading) { const c = { segs, base: heading.clone(), goal: new THREE.Vector3(), prod: 0, starve: 0, whip: -1 }; newGoal(c); return c; }
+  function newGoal(c) { const a = Math.random() * 2 * Math.PI, b = (Math.random() - 0.5) * 0.8, r = 900; c.goal.set(r * Math.cos(a) * Math.cos(b), r * Math.sin(b), r * Math.sin(a) * Math.cos(b)); }
+  function spawn() {
+    ws.colonies.forEach((c) => c.segs.forEach((s) => sc.remove(s.o))); ws.colonies = [];
+    const n = C.SpawnSegmentCount, q = new THREE.Quaternion(), segs = []; let p = new THREE.Vector3();
+    const roles = ['head', ...Array(n).fill('body'), 'tail'];
+    roles.forEach((role, i) => { if (i > 0) p = p.clone().addScaledVector(fwdOf(q), -linkSpacing(i, roles[i - 1], role)); const m = member(role, p, q); m.o.scale.setScalar(K * Math.pow(TAPER, i)); segs.push(m); });
+    ws.colonies.push(colony(segs, q)); ws.log = 'A fresh colony: a head, ' + n + ' body segments and a tail, each member its own fauna with its own heart.';
+  }
+  /* one movement pass per colony (WormFauna.Update: steer the leader, slither, follow, glide scales) */
+  function move(c, dt) {
+    const s0 = c.segs[0]; if (!s0) return;
+    const lead = s0.o, toGoal = c.goal.clone().sub(lead.position); if (toGoal.length() < 120) newGoal(c);
+    const sep = new THREE.Vector3();
+    for (const o of ws.colonies) if (o !== c && o.segs[0]) { const d = lead.position.clone().sub(o.segs[0].o.position), l = d.length(); if (l < C.ColonySeparationRadius) sep.addScaledVector(d.normalize(), 1 - l / C.ColonySeparationRadius); }
+    const want = toGoal.normalize().addScaledVector(sep, C.ColonySeparationWeight).normalize();
+    const target = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), want);
+    c.base.rotateTowards(target, C.TurnDegreesPerSecond * Math.PI / 180 * dt);
+    const sway = Math.sin(ws.t * C.UndulationFrequency) * C.UndulationYawDegrees * Math.PI / 180;    /* the slither wave */
+    lead.quaternion.copy(c.base).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), sway));
+    lead.position.addScaledVector(fwdOf(lead.quaternion), C.CruiseSpeed * dt);
+    const fT = 1 - Math.exp(-C.FollowSharpness * dt), rT = 1 - Math.exp(-C.RotationSharpness * dt), whip = ws.t < c.whip, from = c.segs.length - Math.min(C.WhipSegmentCount, c.segs.length - 1);
+    for (let i = 1; i < c.segs.length; i++) { const prev = c.segs[i - 1].o, seg = c.segs[i].o;
+      const fp = prev.position.clone().addScaledVector(fwdOf(prev.quaternion), -linkSpacing(i, c.segs[i - 1].role, c.segs[i].role));
+      if (whip && i >= from) fp.addScaledVector(new THREE.Vector3(1, 0, 0).applyQuaternion(prev.quaternion), Math.sin(ws.t * C.WhipFrequency + i * C.UndulationPhaseStep) * C.WhipLateralAmplitude * K);
+      seg.position.lerp(fp, fT);
+      const to = prev.position.clone().sub(seg.position); if (to.lengthSq() > 1e-6) seg.quaternion.slerp(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), to.normalize()), rT); }
+    const gT = 1 - Math.exp(-(3 / Math.max(0.05, C.SegmentBloomSeconds)) * dt);
+    c.segs.forEach((s, i) => { const k = s.o.scale.x + (K * Math.pow(TAPER, i) - s.o.scale.x) * gT; s.o.scale.setScalar(k); if (s.heart) s.heart.scale.setScalar(CRYS_WORLD / k); });  /* KeepHeartSize */
+  }
+  /* topology: HandleSegmentDeath, TickProduction (head, then tail, then body; fission at the cap), TickStarvation */
+  function kill(c, i) {
+    if (!c || i < 0 || i >= c.segs.length) return; const dead = c.segs.splice(i, 1)[0]; sc.remove(dead.o);
+    if (!c.segs.length) { ws.colonies.splice(ws.colonies.indexOf(c), 1); ws.log = 'The last member died: the colony is gone.'; return; }
+    if (i === 0) { c.base.copy(c.segs[0].o.quaternion); ws.log = 'Beheaded: the first body segment now leads, and the colony cannot feed until its next production cycle grows a head.'; }
+    else if (i < c.segs.length) { const rear = c.segs.splice(i); const n = colony(rear, rear[0].o.quaternion.clone()); n.prod = c.prod; ws.colonies.push(n);
+      ws.log = `Cut through: the head keeps ${c.segs.length} members, the tail side becomes a colony of ${rear.length} that swims apart. Each regrows the end it lost on its own next cycle.`; }
+    else ws.log = 'The tail died: the rear stays soft until the next cycle grows a new stinger.';
+  }
+  function grow(c) {
+    const s = c.segs, n = s.length;
+    if (n >= C.MaxSegmentsPerWorm) { if (!ws.fed) return 'At full length but starving: it holds.'; const mid = Math.floor(n / 2); if (mid < 2 || n - mid < 2 || s[0].role !== 'head' || s[n - 1].role !== 'tail') return '';
+      const rear = s.splice(mid); ws.colonies.push(colony(rear, rear[0].o.quaternion.clone())); return 'Full length and fed: the colony split itself in two (fission).'; }
+    if (s[0].role !== 'head') { const L = s[0].o, p = L.position.clone().addScaledVector(fwdOf(L.quaternion), linkSpacing(1, 'head', s[0].role)); s.unshift(member('head', p, L.quaternion.clone())); c.base.copy(L.quaternion); return 'A head grew at the front: the colony can feed again.'; }
+    if (s[n - 1].role !== 'tail') { const L = s[n - 1].o, p = L.position.clone().addScaledVector(fwdOf(L.quaternion), -linkSpacing(n, s[n - 1].role, 'tail')); s.push(member('tail', p, L.quaternion.clone())); return 'A tail grew: its rear is dangerous again.'; }
+    if (!ws.fed) return 'Starving: it digests itself instead of growing.';
+    const H = s[0].o, p = H.position.clone().addScaledVector(fwdOf(H.quaternion), -linkSpacing(1, 'head', 'body')); s.splice(1, 0, member('body', p, H.quaternion.clone())); return 'Fed: a body segment grew behind the head.';
+  }
+  function tick(dt) {
+    ws.t += dt;
+    for (const c of [...ws.colonies]) { move(c, dt); c.prod += dt; if (c.prod >= C.FallbackProductionPeriodSeconds) { c.prod = 0; const m = grow(c); if (m) ws.log = m; }
+      if (!ws.fed) { c.starve += dt; if (c.starve >= C.StarvationShedIntervalSeconds) { c.starve = 0; kill(c, c.segs.length - 1); ws.log = 'Starving: the tail-most member withered.'; } } }
+  }
+  let last = performance.now();
+  function frame() {
+    const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const steps = ws.speed; for (let k = 0; k < steps; k++) tick(dt);
+    const w = tankW.clientWidth, h = tankW.clientHeight; if (R.domElement.width !== Math.round(w * R.getPixelRatio())) { R.setSize(w, h, false); cm.aspect = w / h; cm.updateProjectionMatrix(); }
+    const all = ws.colonies.flatMap((c) => c.segs.map((s) => s.o.position)); const ctr = new THREE.Vector3(); all.forEach((p) => ctr.add(p)); if (all.length) ctr.divideScalar(all.length);
+    let ext = 300; all.forEach((p) => (ext = Math.max(ext, p.distanceTo(ctr) * 1.4)));
+    cam_.c.lerp(ctr, 0.08); cam_.d += (ext * 2.0 - cam_.d) * 0.05; cam_.yaw += 0.0015;
+    cm.position.set(cam_.c.x + cam_.d * Math.sin(cam_.yaw) * 0.85, cam_.c.y + cam_.d * 0.45, cam_.c.z + cam_.d * Math.cos(cam_.yaw) * 0.85); cm.lookAt(cam_.c);
+    R.render(sc, cm); readout(); requestAnimationFrame(frame);
+  }
+  const cam_ = { c: new THREE.Vector3(), d: 600, yaw: 0.6 };
+  function readout() {
+    const cs = ws.colonies; $('wormBig').textContent = `${cs.length} ${cs.length === 1 ? 'colony' : 'colonies'}, ${cs.reduce((a, c) => a + c.segs.length, 0)} members`;
+    $('wormRead').textContent = ws.log; $('wormStat').textContent = cs.map((c) => c.segs.map((s) => s.role[0].toUpperCase()).join('')).join('   ');
+    $('wormTag').innerHTML = `<b>Worm colony</b>${ws.fed ? 'fed' : 'starving'}, ${ws.el}`;
+  }
+  const btns = (id, items, on) => { $(id).innerHTML = items.map(([k, l]) => `<button type="button" data-k="${k}">${l}</button>`).join(''); $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { on(b.dataset.k); mark(); } }); };
+  function mark() { $('wormSpeed').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.k === ws.speed)));
+    $('wormLife').querySelectorAll('button').forEach((b) => { if (b.dataset.k === 'feed') b.textContent = ws.fed ? 'Starve it' : 'Feed it'; }); }
+  const big = () => ws.colonies.slice().sort((a, b) => b.segs.length - a.segs.length)[0];
+  btns('wormKill', [['head', 'The head'], ['mid', 'A body segment'], ['tail', 'The tail']], (k) => { const c = big(); if (!c) return; const n = c.segs.length; kill(c, k === 'head' ? 0 : k === 'tail' ? n - 1 : Math.floor(n / 2)); });
+  btns('wormLife', [['cycle', 'Next production cycle'], ['feed', ''], ['reset', 'Start over']], (k) => { if (k === 'reset') return spawn(); if (k === 'feed') { ws.fed = !ws.fed; return; } const msgs = ws.colonies.map(grow).filter(Boolean); ws.colonies.forEach((c) => (c.prod = 0)); ws.log = msgs[0] || ws.log; });
+  btns('wormSpeed', [['1', '1×'], ['4', '4×'], ['16', '16×']], (k) => { ws.speed = +k; });
+  function setEl(e) { ws.el = e; ws.colonies.forEach((c) => c.segs.forEach((s) => { s.o.remove(s.fg.grp); s.fg = furnitureGroup(GEO[s.role].F, e, 1, false); s.o.add(s.fg.grp); if (s.heart) { s.heart.geometry = CRYS_GEO[e]; s.heart.material = crysMat(e); } })); }
+  $('wormLede').textContent = 'The colony is a population, not one body (WormFauna, Docs/ECOSYSTEM.md §23): a head, body segments and a tail, each a fauna of its own with its own heart, so each has a genome of its own here. Kill the head and the first segment leads, unable to feed until a head grows back. Cut through the middle and the tail side swims off as a second colony; each half regrows the end it lost, one member per production cycle (head first, then tail, then body). Starve it and it digests itself tail first. Every number is the game’s: WormColonyConfig.asset, and WormFauna’s steering, slither and follow-the-leader.';
+  $('wormNote').textContent = `Leader: turns ${C.TurnDegreesPerSecond}°/s toward its goal, cruises at ${C.CruiseSpeed}, yaws ${C.UndulationYawDegrees}° at ${C.UndulationFrequency} rad/s on top. Each member follows the one ahead at FollowSharpness ${C.FollowSharpness}, RotationSharpness ${C.RotationSharpness}, its rest gap ${C.SegmentSpacing} × KaijuScale ${K} tapered ${TAPER} a member, ×${C.HeadGapMultiplier} behind the head and ×${C.TailGapMultiplier} into the tail; each member is KaijuScale × ${TAPER}^i, and every heart one world size. The production cycle here is the config’s fallback, ${C.FallbackProductionPeriodSeconds} s (in a real cell it is the cell’s fauna cycle); starving sheds a member every ${C.StarvationShedIntervalSeconds} s; at ${C.MaxSegmentsPerWorm} members a fed colony splits itself.`;
+  spawn(); mark(); requestAnimationFrame(frame);
+  return { ws, kill, grow, tick, spawn, setEl, get colonies() { return ws.colonies; } };
+})();
+
+$('el').innerHTML = ['Time', 'Charge', 'Mass', 'Space'].map((e) => `<button type="button" data-k="${e}">${e}</button>`).join('');
+$('el').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st.el = b.dataset.k; if (WORM) WORM.setEl(st.el); draw(); });
+$('move').innerHTML = [['form', 'By its form'], ['sym', 'By its symmetry'], ['still', 'Still']].map(([k, l]) => `<button type="button" data-k="${k}">${l}</button>`).join('');
+$('move').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st.move = b.dataset.k; draw(); });
 buildDials(); draw(); frame();
-window.__gd = { st, draw, meshOf, current, NV, life, NSHARD, CELL };
+
+/* ---------- the death ladder (Garrett 2026-12-11): a fauna's form follows its prism count. At most 20 prisms a crystal,
+   so a body sheds a crystal with every 20 prisms it loses, and an assassin's crystal takes its 20 prisms with it. A body
+   keeps its form until its prisms fall below the form's own count, then becomes the body whose count is the largest it
+   still has, and the prisms that body has no place for are freed. One crystal: 1 to 20 prisms, ending as a tadpole. */
+const LADDER = (() => {
+  const EXB = (GD.extra || { bodies: {} }).bodies, PER = 20;
+  const TIERS = [['Small', 1, 1], ['Big', 3, 10], ['Giant', 20, 30], ['Kaiju', 50, 100]];
+  const tierOf = (c) => TIERS.find((t) => c >= t[1] && c <= t[2]) || (c > 100 ? TIERS[3] : null);
+  const kept = (m) => !m.family.startsWith('Shelved') && !m.name.startsWith('Worm Colony') && m.name !== 'Whale';
+  const prismsOf = (nm) => (EXB[nm] ? EXB[nm].furniture.prisms.length : 0);
+  const byCount = {}; M.forEach((m, i) => { const n = prismsOf(m.name); if (!n || n > PER || !kept(m)) return; (byCount[n] = byCount[n] || []).push(i); });
+  const shelvedFill = {}; M.forEach((m, i) => { const n = prismsOf(m.name); if (!n || n > PER || byCount[n] || !m.family.startsWith('Shelved') || m.name === 'Whale') return; (shelvedFill[n] = shelvedFill[n] || []).push(i); });
+  const forms = (n) => byCount[n] || shelvedFill[n] || [];
+  const dist = (i, j) => { let d = 0; for (let k = 0; k < DIM; k++) { const e = GM[i * DIM + k] - GM[j * DIM + k]; d += e * e; } return d; };
+  const L = { cur: -1, prisms: 0, crystals: 1, freed: 0, swarm: 0, busy: false, log: '' };
+  function nextForm(from, n) { for (let c = n; c >= 1; c--) { const f = forms(c); if (f.length) return f.reduce((a, b) => (dist(from, a) <= dist(from, b) ? a : b)); } return -1; }
+  function morph(to, then) { const from = L.cur; L.busy = true; st.a = from; st.b = to; st.dial = null; $('pa').value = from; $('pb').value = to; const t0 = performance.now(), dur = 1400;
+    (function tick() { const u = Math.min(1, (performance.now() - t0) / dur); st.t = u * u * (3 - 2 * u); $('t').value = Math.round(st.t * 100); draw();
+      if (u < 1) requestAnimationFrame(tick); else { st.a = to; st.t = 0; $('pa').value = to; $('t').value = 0; draw(); L.cur = to; L.busy = false; then && then(); show(); } })(); }
+  function start() { const top = forms(PER)[0] ?? nextForm(st.a, PER); L.cur = top; L.prisms = prismsOf(M[top].name); L.crystals = 1; L.freed = 0; L.swarm = 0; L.log = '';
+    st.a = top; st.t = 0; st.dial = null; $('pa').value = top; $('t').value = 0; draw(); show(); }
+  function kill() { if (L.busy || L.cur < 0 || L.prisms <= 0) return; L.prisms -= 1;
+    if (L.prisms === 0) { L.log = 'Its last prism is gone: it decays into shards.'; L.crystals = 0; $('life').querySelector('[data-k=decay]').click(); show(); return; }
+    const own = prismsOf(M[L.cur].name); if (L.prisms >= own) { show(); return; }
+    const to = nextForm(L.cur, L.prisms), keep = prismsOf(M[to].name); L.freed += L.prisms - keep;
+    L.log = `${M[L.cur].name} had ${own} places for prisms and now holds ${L.prisms}: it becomes ${M[to].name}` + (L.prisms > keep ? `, and ${L.prisms - keep} prism${L.prisms - keep > 1 ? 's' : ''} it has no place for go free.` : '.');
+    L.prisms = keep; morph(to); }
+  function assassin() { if (L.busy || L.cur < 0) return; L.log = 'A squirrel or a stoat takes its crystal: a one-crystal body has no other, so it decays into shards and every prism goes free.';
+    L.freed += L.prisms; L.prisms = 0; L.crystals = 0; $('life').querySelector('[data-k=decay]').click(); show(); }
+  function swarm() { if (L.busy) return; const tad = M.findIndex((m) => m.name === 'Tadpole'), whale = M.findIndex((m) => m.name === 'Whale'); if (tad < 0 || whale < 0) return;
+    if (L.cur !== tad || L.swarm === 0) { L.cur = tad; L.swarm = 1; L.freed = 0; st.a = tad; st.t = 0; $('pa').value = tad; draw(); }
+    L.swarm += 1; L.prisms = L.swarm; L.crystals = L.swarm;
+    if (L.swarm >= TIERS[1][1]) { L.log = `${L.swarm} tadpoles, ${L.swarm} crystals between them: enough crystals for a Big body, so the swarm becomes a whale.`; morph(whale, () => { L.swarm = 0; }); }
+    else { L.log = `${L.swarm} tadpoles swarm in the shape of a whale; at ${TIERS[1][1]} crystals they become one.`; show(); } }
+  function show() { if (L.cur < 0) return; const nm = M[L.cur].name, t = tierOf(L.crystals);
+    $('ladBig').textContent = L.crystals ? `${nm}: ${L.prisms} prism${L.prisms === 1 ? '' : 's'}, ${L.crystals} crystal${L.crystals === 1 ? '' : 's'}${t ? ' (' + t[0] + ')' : ''}` : `${nm}: shards`;
+    $('ladRead').textContent = (L.log ? L.log + ' ' : '') + (L.freed ? `Prisms freed so far: ${L.freed}.` : ''); grid(); }
+  function grid() { let h = ''; for (let n = 1; n <= PER; n++) { const f = forms(n), here = L.cur >= 0 && f.includes(L.cur), sh = !byCount[n] && f.length;
+      h += `<div title="${f.map((i) => M[i].name).join(', ') || 'no body yet'}" style="border:1px solid ${here ? '#7fdcff' : 'rgba(255,255,255,.14)'};border-radius:6px;padding:6px 7px;font-size:12px;line-height:1.3;${f.length ? '' : 'opacity:.55;border-style:dashed'}"><b>${n}</b><br>${f.length ? f.map((i) => M[i].name).slice(0, 3).join(', ') + (f.length > 3 ? ` +${f.length - 3}` : '') + (sh ? ' (shelved)' : '') : 'needed'}</div>`; }
+    $('ladGrid').innerHTML = h; }
+  const missing = []; for (let n = 1; n <= PER; n++) if (!forms(n).length) missing.push(n);
+  $('ladLede').textContent = 'A body is as big as its prisms, and its form follows them. Kill its prisms and it becomes the smaller fauna whose count it now matches, until it is a tadpole; tadpoles swarm and become a whale. A crystal holds at most 20 prisms, so losing 20 prisms loses a crystal, and an assassin such as a squirrel or a stoat takes a crystal directly. Every fauna we have today is Small: one crystal.';
+  $('tierTab').innerHTML = '<tr><th>Size</th><th>Crystals</th><th>Prisms (20 a crystal at most)</th><th>Hurt until it becomes the size below</th></tr>' +
+    TIERS.map((t, k) => `<tr><td>${t[0]}</td><td>${t[1] === t[2] ? t[1] : t[1] + ' to ' + t[2]}</td><td>${t[1] === 1 ? '1 to 20' : t[1] * PER + ' to ' + t[2] * PER}</td><td>${k ? TIERS[k - 1][2] * PER + ' prisms (' + TIERS[k - 1][2] + ' crystal' + (TIERS[k - 1][2] > 1 ? 's' : '') + '): it becomes ' + TIERS[k - 1][0] : 'down to 1 prism: a tadpole'}</td></tr>`).join('');
+  $('ladNote').textContent = `The grid needs a body for every count from 1 to 20. ${missing.length ? 'No body has ' + missing.join(', ') + ' prisms yet; until one does, a body passing through those counts becomes the next smaller one and frees the rest.' : 'Every count has one.'} A body whose count only a shelved look-alike has shows that body. Where several bodies share a count, the one nearest the dying body in the genome is chosen, so it changes as little as it can. The Big, Giant and Kaiju sizes have no bodies yet: a kaiju of 2,000 prisms (100 crystals) is hurt down to 600 (30 crystals) and becomes a Giant, a Giant at 200 becomes Big, a Big at 20 becomes Small.`;
+  $('ladAct').innerHTML = [['start', 'Start at 20 prisms'], ['kill', 'Kill a prism'], ['assassin', 'Assassin takes a crystal'], ['swarm', 'Add a tadpole to the swarm']].map(([k, l]) => `<button type="button" data-k="${k}">${l}</button>`).join('');
+  $('ladAct').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; ({ start, kill, assassin, swarm })[b.dataset.k](); });
+  grid();
+  return { L, forms, nextForm, missing, start, kill, assassin, swarm };
+})();
+
+window.__gd = { LADDER, pos, SIDES, NS, RINGS, st, draw, meshOf, current, NV, life, NSHARD, CELL, MOVE, FURN, WORM, EX };
 </script>
 </body>
 </html>

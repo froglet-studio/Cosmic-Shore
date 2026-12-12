@@ -2,6 +2,11 @@
 
 The Serpent's Time ability, restored to its original design on 2026-09-25.
 
+> **Since 2026-12-11 Time also sets the Sniper Shot's recovery** (12 s at rest → 5.4 s at Time 10,
+> `SniperShotAction.asset` `cooldownMultiplierAtFullTime`), moved from Charge by the canon's element
+> grammar (`finding:tempo-leaks`: a wait between shots is a rate). It is a second Time scaling beside
+> the pellet burn below; the two never touch (`SERPENT_SNIPER_SCOPE.md`, the 2026-12-11 box).
+
 **Press the button and one solid fuel pellet burns** — a fixed amount of fuel (a quarter of the
 tank). Every burn is its own event with its own duration. **Press again while one is still
 burning and a second pellet lights beside it**: the burns overlap, and each adds the same increment

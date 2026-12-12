@@ -103,10 +103,11 @@
   repsOf: wins per vessel (200 a win, 4000 a vessel)
   now:
     s: part
-    note: Five vessels cost 4000 each. Since 2026-11-29 arcade and arena rounds pay no crystals (2d0e07964), and since 2026-12-02
-      the scoreboard's crystal pay is deleted, not switched off (abca67a8e). Crystals now come from voyage docks (VoyageRun,
-      capped per dock), paintings (PaintingPay) and the daily Toy Box activity. Twenty-three hulls exist; most are not priced
-      or in the shipping list.
+    note: 'Five vessels cost 4000 each. Since 2026-11-29 arcade and arena rounds pay no crystals (2d0e07964), and since
+      2026-12-02 the scoreboard''s crystal pay is deleted, not switched off (abca67a8e). Crystals now come from voyage docks
+      (VoyageRun, capped per dock), paintings (PaintingPay) and the daily Toy Box activity. Twenty-three hulls exist; most
+      are not priced or in the shipping list. Since 2026-12-11 (PR 2817): a voyage seat''s dimmed vessel shows its crystal
+      price and your crystals, and its button opens it in the Hangar. Not flown.'
   prop:
     s: change
     note: Crystals get a second sink so the loop does not end with the last vessel.
@@ -135,12 +136,6 @@
       two weeks; in the night crew journey that friend leaves on day 17 and the crew shrinks.
     fill: Pay a team win to every seat on the team, crew seats included, and pay a little for finishing, so a friend's fleet
       grows at the group's pace.
-  - 'on': np
-    q: Since 2026-11-28 a voyage's Vessels page lists every vessel of the archetype a seat asks for, and dims the ones not
-      in the hangar ("Not in your hangar yet.", 0d1e0c988, Shombith's pick). It is the first place the game shows a vessel
-      the player wants for a reason, but the dimmed card says neither its price nor how to get it, so the need leads nowhere.
-    fill: The dimmed card shows its price against the crystals banked and opens its Hangar card, so a voyage seat the player
-      cannot fill becomes the next vessel to buy.
   - 'on': npx
     q: Since 2026-12-02 winning a round pays nothing (the scoreboard's crystal pay is deleted; RetentionPay.PayDomain is
       kept). The loop's first phase, Win rounds, no longer feeds Crystals add up, so a player who only plays Arcade or arena
@@ -170,7 +165,6 @@
 - id: arc.flower
   parent: era
   at: 4
-  in: x
   name: The vessel's flower
   tier: 6
   kind: loop
@@ -189,11 +183,11 @@
   drivers: [mastery, own, goal]
   reps: '3'
   repsOf: petals per vessel
-  prop:
-    s: add
-    note: Proposal P8. It gives every card an order, makes 'arcade trains for arena' visible to the player, and reuses the
-      petal shape the HUD already teaches.
   src: [proposal]
+  now:
+    s: part
+    note: 'Since 2026-12-11 (PR 2837): three petals per hull, lit by a win at I3 or above in its Time, Charge or Mass-Space
+      game, saved per account, shown once on the scoreboard and on the Hangar tile. Not flown.'
 - id: arc.squad
   parent: era
   at: 4
@@ -329,15 +323,14 @@
   reps: null
   repsOf: sittings with a friend
   now:
-    s: built
-    note: A party match pays every member by the party's best placing. Losing still pays nothing in solo play, as decided.
-  prop:
-    s: change
-    note: 'A crew vessel''s empty seat is the invite: ''fly the kite on my Wrasse''. Since 2026-12-08 the Arcade configure
-      window shows the picked hull with a face on each seat and lets a friend pick one, checked by the server (Rev 170 B,
-      e70c69715), but only the Orca lists its seats (SO_Vessel.CrewSeats). Put an Invite on every empty seat face and give
-      the Wrasse, Goby and Honeyguide their seat lists, so the seat card is where a party starts, and count a seat picked
-      by a friend as the party-up measure the hole below asks for.'
+    s: part
+    note: 'A party match pays every member by the party''s best placing. Losing still pays nothing in solo play, as decided.
+      Since 2026-12-11 (PR 2814): the Orca, Wrasse, Goby and Honeyguide list their seats (Grouper+Wrasse, Goby+Pistol, Honeyguide+Ratel)
+      and their rider seats are networked (Docs/CREW_STATIONS.md); every empty seat a friend could take shows Invite, which
+      opens the party panel''s friends list. Counting a friend''s seat pick as party-up is not built. Not flown. Since 2026-12-11
+      (PR 2838): after two people on one team beat a card''s AI together, both scoreboards name the pair''s rung and the
+      next (''You two beat Easy. Next: Medium.''), stored per pair and card on the device. The rematch at the next level
+      is not built.'
   holes:
   - 'on': np
     q: Nothing a party does together lasts past the sitting, so a friend is a reason to play tonight and not a reason to
@@ -352,21 +345,12 @@
       newer build.
     fill: The protocol mismatch toast carries the live flags' per-platform update link for whichever side is older, so a
       split party ends in an update instead of a lost evening.
-  - 'on': n
-    q: The now note says crew vessels are local only, but Docs/CREW_STATIONS.md has the rider seat networked on the Orca,
-      Honeyguide, Wrasse and Goby. One of them is stale.
   - 'on': np
     q: 'A group of four meets three seats everywhere: a squad, a voyage party, a team in Brood Rush. Simulated, one of the
       Night Crew sits out 47% of their team matches. No crew vessel has an arena card, so a crew vessel cannot take the
       fourth.'
     fill: 'P15: every crew vessel seats at least one arena card and a voyage squad, so two people share one seat and four
       friends fit three seats.'
-  - 'on': np
-    q: Since 2026-12-04 analytics counts a coop pair ladder (two people beating a game's AI together, Easy to Legendary,
-      each level only after the one below; 6a9c01c63), but nothing in the game shows the pair where they stand, so the climb
-      the studio measures is one the two players cannot see.
-    fill: 'The breath after a won coop match names the pair''s rung on that card: you two beat Medium, Hard is next, and
-      the rematch offers it. The same two people climbing together is a reason for both to come back.'
   - 'on': n
     q: Party up has no measure. In the 2-5 Dec tests a joiner saw the rest of the party only 17 to 20 s after being seated
       (B57), and a guest bounced when the host left was told the re-hosted party was full (B58); both fixes merged on 2026-12-07

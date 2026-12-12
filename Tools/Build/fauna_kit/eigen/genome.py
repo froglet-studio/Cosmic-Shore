@@ -39,6 +39,8 @@ TRUNK = NR                                  # the first tube is the trunk: it le
 PARENT = [NR + i for i in range(NR)] + [-1] + [TRUNK] * (NT - 1)   # ribbon i hangs on tube i (ribbon 0 on the trunk); tubes on the trunk
 BRIDGE = RINGS // (NC - 3)                  # rings before a rooted strand's second control point: the wire that joins it on
 NEG_W = float(os.environ.get("NEG_W", 3.0))   # weight of the negative-space term (faces must lie on the body)
+FURN_W = float(os.environ.get("FURN_W", 3.0))   # weight of the furniture term (no skin inside a prism or the crystal)
+FURN_TOL = 0.005          # depth (of the body's length) past which a point counts as inside
 WMAX = 0.03               # widest a strand may be, of the body's length (the shipped wires are thin)
 
 
@@ -138,8 +140,37 @@ def bodies(kinds=("fauna",), base_only=True):
             continue
         if base_only and r.get("element") not in (None, "Time") and not r.get("shipped"):
             continue
+        if r["name"] == "Worm Colony":
+            out.update(worm_members(r))                 # a colony is three kinds of member, never one body
+            continue
         out[r["name"]] = r
+    import curation as CU                           # the top of the bestiary and the shelved look-alikes (curation.py)
+    for r in out.values():
+        fam = CU.family_override(r.get("file") or "")
+        if fam:
+            r["family"] = fam
     return out
+
+
+def worm_members(r):
+    """The worm colony's three members (head, body segment, tail) as rows of their own, each in its own segment
+    space with its furniture. Garrett, 2026-12-11: "the worm colony should not have been formed as one"."""
+    import furniture as FU
+    S = FU.specs()
+    out = {}
+    for role, (v, t, fu) in FU.worm_roles(S[r["file"]][1]).items():
+        c0, L = normalize(v)
+        out[FU.WORM_ROLE_NAME[role]] = {**{k: r[k] for k in ("species", "file", "kind", "family", "element", "stage", "in_game", "shipped")},
+                                        "name": FU.WORM_ROLE_NAME[role], "role": role, "mesh": (v, t), "L": L, "furniture": fu}
+    return out
+
+
+def furniture(r):
+    """A row's prisms and crystal (worm members carry theirs)."""
+    if "furniture" in r:
+        return r["furniture"]
+    import furniture as FU
+    return FU.furniture_of_row(r)
 
 
 def surface_samples(v, t, n=6000, seed=0):
@@ -285,15 +316,27 @@ def init_rooted(P, seed):
     return ctrl[TRUNK], u, off
 
 
-def fit(v, t, seed=0, iters=700, n=3000, log=False):
-    """Fit the template to a mesh. Returns (genome dict, errors dict)."""
+def fit(v, t, seed=0, iters=700, n=3000, log=False, furn=None):
+    """Fit the template to a mesh. Returns (genome dict, errors dict). `furn` (furniture.py) is the body's prisms and
+    crystal: skin is kept out of them, as out of open water, and the body's own skin inside them is not a target."""
     import torch
     torch.manual_seed(seed)
     c0, L = normalize(v)
     vn = (np.asarray(v, float) - c0) / L
     P, Nt = surface_samples(vn, t, n, seed)
+    Vs = vn[np.random.default_rng(seed).choice(len(vn), min(len(vn), 3000), replace=False)]
+    FT = None
+    if furn is not None:
+        import furniture as FU
+        FT = FU.torch_furniture(furn, c0, L)
+        keep = FU.depth_np(P, FT) <= FURN_TOL                          # the body's own skin inside a prism or the crystal
+        if keep.mean() > 0.5:                                          # is no target (unless the crystal swallows the body)
+            P, Nt = P[keep], Nt[keep]
+            Vs = Vs[FU.depth_np(Vs, FT) <= FURN_TOL]
+        else:
+            FT = None
     Pt, Ntt = torch.tensor(P, dtype=torch.float32), torch.tensor(Nt, dtype=torch.float32)
-    Vt = torch.tensor(vn[np.random.default_rng(seed).choice(len(vn), min(len(vn), 3000), replace=False)], dtype=torch.float32)
+    Vt = torch.tensor(Vs, dtype=torch.float32)
     tm = Template()
     tr0, u0, off0 = init_rooted(P, seed)
     trunk = torch.tensor(tr0, requires_grad=True)
@@ -324,7 +367,12 @@ def fit(v, t, seed=0, iters=700, n=3000, log=False):
         even = ((seg - seg.mean(1, keepdim=True)) ** 2).mean() * 50
         smooth = ((ctrl[:, 2:] - 2 * ctrl[:, 1:-1] + ctrl[:, :-2]) ** 2).sum(-1).mean() * 2
         wn = 0.05 if it < iters // 2 else 0.3
-        loss = e1 + e2 + 0.5 * e3 + NEG_W * e4 + wn * nrm + even + smooth + 0.02 * (roll[:, 1:] - roll[:, :-1]).pow(2).mean()
+        e5 = 0.0
+        if FT is not None:                                             # FURNITURE: no skin inside a prism or the crystal
+            import furniture as FU
+            dz = FU.depth_torch(Fc, FT)
+            e5 = (dz * Fa).sum() / (Fa.sum() + 1e-9) * 20 + FU.depth_torch(V, FT).mean() * 20
+        loss = e1 + e2 + 0.5 * e3 + NEG_W * e4 + FURN_W * e5 + wn * nrm + even + smooth + 0.02 * (roll[:, 1:] - roll[:, :-1]).pow(2).mean()
         opt.zero_grad()
         if not torch.isfinite(loss):
             continue
@@ -349,6 +397,10 @@ def fit(v, t, seed=0, iters=700, n=3000, log=False):
                "body_verts": float(torch.cdist(Vt, V).min(1).values.mean()) * 100,
                "normal_deg": float(torch.rad2deg(torch.arccos((Fn[ix] * Ntt).sum(-1).abs().clamp(0, 1))).mean()),
                "negative_space_pct": negative_space(Fc, Fa, fw, Pt)}
+        if FT is not None:
+            import furniture as FU
+            a = Fa * (fw > 0.5)
+            err["in_furniture_pct"] = float(100 * (a * (FU.depth_torch(Fc, FT) > FURN_TOL)).sum() / (a.sum() + 1e-12))
     g = {"ctrl": ctrl.detach().numpy(), "width": w.numpy(), "roll": roll.detach().numpy(), "centre": c0, "L": L,
          "trunk": trunk.detach().numpy(), "u": torch.sigmoid(ulog).detach().numpy(), "off": off.detach().numpy()}
     return g, err
@@ -423,7 +475,8 @@ def _fit_job(args):
     v, t = _BODIES[name]["mesh"]
     for attempt in range(3):
         try:
-            g, err = fit(v, t, seed + 100 * attempt, iters=int(os.environ.get("ITERS", 700)), n=int(os.environ.get("NPTS", 3000)))
+            g, err = fit(v, t, seed + 100 * attempt, iters=int(os.environ.get("ITERS", 700)), n=int(os.environ.get("NPTS", 3000)),
+                         furn=furniture(_BODIES[name]))
             if all(np.isfinite(g[k]).all() for k in ("ctrl", "width", "roll")):
                 break
         except Exception as e:                                          # a start that degenerates: start elsewhere
@@ -439,7 +492,7 @@ def _fit_job(args):
 _BODIES = {}
 
 
-def fitall(extra_seeds=("Shark", "Brittlestar", "Worm Colony")):
+def fitall(extra_seeds=("Shark", "Brittlestar", "Worm Colony Segment")):
     """Every fauna species' base form (shipped element forms are the same mesh, so once), seed 0; the three
     examples also with seeds 1 and 2, the degenerate alternatives the search chooses between."""
     from multiprocessing import Pool

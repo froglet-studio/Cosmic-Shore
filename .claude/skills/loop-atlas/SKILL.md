@@ -63,6 +63,8 @@ each names. Copy the prompts on the page start the same text in any session.
 
 ## 5. Inspect
 
+- `froglet_atlas insights [--group blind|promised|designed|docs|...]`: what the atlas learns by crossing its views
+  (the Insights view); fix the cause and the finding disappears on the next build.
 - `loop_atlas.py report`: drift (missing source docs, timescales outside their tier). Report, don't "fix" a loop that
   is under development (Activation, 2026-11-19: Garrett says it will become clearer as it materialises).
 - Answer "what is planned / being built / proposed for X" from `BOARD.md` and the ledger, never from memory.
@@ -75,14 +77,29 @@ classic loop map is served beside it as `loops.html` (the Loops view's "Classic 
 merges:
 
 1. `python3 Tools/Build/loop_atlas.py build --html <scratch>/pub/loops.html` (the classic map).
-2. `python3 Tools/Build/froglet_atlas build --html <scratch>/pub` (writes `index.html` from
+2. `python3 Tools/Build/froglet_atlas build --html <scratch>/pub --guest` (writes `index.html` from
    `Docs/LoopAtlas/page/froglet.template.html` and `views/**`; drop the `code` symlink it adds before publishing).
+   **The claude.ai map is always published with `--guest`**: outside guests can open it, so the guest build leaves out
+   the For you view, `views/access.json` (the roster with Claude user ids) and the Team view's approval queues and
+   hand-offs (`froglet_atlas/guest.py`, VIEWS.md section 1), and fails if any is left. Publishing over a map that had
+   them: also remove `views/access.json` and `views/foryou/**` from the artifact (`publish_files` `remove`). The full
+   version is the froglet.games site (`build --web`, `web/PORT.md`).
 3. Republish to https://claude.ai/artifact/8XkvFKuTFeEpRoLfp8QQpw with `publish_files` (patch mode, files copied under
    the home folder, not /tmp): `index.html`, `loops.html`, `vessels.html` (the vessel workbench, written by step 2),
    `start.js` (the Start in Claude button both pages load) and every file under `views/`. The artifact must declare
    `mcp` for `Claude Code Remote` (tools `list_environments`, `list_triggers`, `create_trigger`, `fire_trigger`) next
    to `db`, `room` and `user`; `read_declaration` shows it. Without it the pages fall back to Copy prompt. Read the artifact first, as it
    may have been edited. Never send `index.html` = the classic map again: that would hide every other view.
+
+**Limits and file packs (2026-12-11).** The map artifact holds at most 512 files and 256 MiB. The artifact build
+(`--html`, not `--web`) therefore copies the Code Atlas into the page folder and ships the files it owns outright in
+packs (`Tools/Build/froglet_atlas/packs.py`): `code/shards/**` in ~27 `packs/code-shards-NN.json`, `full/*.json` and
+`meshes.json` gzipped in `packs/full-NN.json` / `packs/meshes-00.json`, and the history views' records and lenses
+(People, Time) gzipped in `packs/hist-*.json`, all listed in `packs.json`. A small loader at
+the top of `froglet.template.html` and `atlas.template.html` answers `fetch()`/`<img src>` of a packed path from its
+pack. Publish `packs.json` + `packs/**` together, and `remove` the loose files they replace. Never publish a packed
+path as a loose file (the pack wins); never pack a folder another session publishes (views/**). Before a publish, read
+the live `views/atlas.json` and keep the views the build lacks (labs; people and time unless history-out was built).
 
 The page keeps its notes database. Never publish a second map.
 
@@ -124,10 +141,18 @@ This run puts all of it into the model and keeps proposing. Map = https://claude
    Then `python3 Tools/Build/scene_signoffs.py ingest <scratch>/db --names <scratch>/names.json`: Amoebius test-scene
    sign-offs (`requests` with `step: signoff`) go into `Docs/QA/scene_signoffs.jsonl`; they need no `applied` row.
 4. Brainstorm, at most five per run: `git log --since=<last steward run> --name-only origin/bleeding-edge -- Docs`
-   for changed design docs and playtest notes, the drift `report`, and the Code Atlas (a loop with no code, code with
-   no loop). For each real suggestion, insight or hole: `propose <loop> --by Claude`, a hole by hand, or
+   for changed design docs and playtest notes, the drift `report`, the Code Atlas (a loop with no code, code with
+   no loop), and `python3 Tools/Build/froglet_atlas insights` (the top findings crossed from every view: untested
+   cards, unmeasured loops, designed-but-unbuilt concepts, docs naming files that are gone). For each real suggestion, insight or hole: `propose <loop> --by Claude`, a hole by hand, or
    `idea <id> --area <area> --by Claude` for work outside the loops. Cite the source in the note. Skip what is
    already proposed. Nothing found is a fine result.
+4b. Refresh the atlas's committed snapshots, so a shallow clone, CI and the published site keep the People and Time
+   views, every "Worked on" / "Who worked on it" list and the Tools view's skill usage. On a FULL clone (check
+   `git rev-parse --is-shallow-repository` says `false`; never fetch with `--depth`, it cuts the history):
+   `python3 Tools/Build/froglet_atlas fetch-history` (PRs through `gh api`, then the history build in memory; writes
+   `Docs/LoopAtlas/views-in/history/`, under 2 MB) and `python3 Tools/Build/froglet_atlas/fetch_skill_usage.py`
+   (writes `Docs/LoopAtlas/views-in/skills/usage.json`). Commit both with the run. If `gh` is rate limited, keep the
+   old snapshot and say so.
 5. If anything changed: commit (`docs(loop-atlas): steward run <date>`), open one PR against `bleeding-edge`
    (assignee gradies, the PR template's headings), then ArtifactData `batch` a `set` of `applied/<id>`
    `{ok, msg, pr: "PR #<n>", at}` for every applied or failed entry (include declines too, so they settle).
@@ -145,7 +170,8 @@ This run puts all of it into the model and keeps proposing. Map = https://claude
    kept (`code/index.json`, `code/views/`, the shards). Republish with the capabilities in `PROCESS.md`'s table:
    `{db: {rules: [notes, requests, pins: write interact; verdicts, decisions, applied, moves: write admin;
    moves/{self}, passes/{self}: write interact; all read view]},
-   user: {scopes: ["profile"]}}`.
+   user: {scopes: ["profile"]}, sample: {}}` (`sample` is the card's Ask action: the viewer's own Claude answers from the card;
+   declare it before publishing a page that uses it).
 8. Finish with a short summary: what was applied, proposed, started, and the PR links.
 
 ## 8b. Live run (a session started by a press on the atlas)

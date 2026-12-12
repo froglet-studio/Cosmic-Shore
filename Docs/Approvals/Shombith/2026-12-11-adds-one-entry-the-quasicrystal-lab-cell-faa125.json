@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-11-adds-one-entry-the-quasicrystal-lab-cell-faa125",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-11T07:55:14+00:00",
+  "area": "Menu_Main.unity (the Cell Selector's cell list)",
+  "summary": "Adds one entry, the Quasicrystal Lab cell, at the end of the Cell Selector's CellConfigs list (slot 15, size 16). Nothing else in the scene changes.",
+  "why": "A cell that grows the four shipped quasicrystal flora beside four with star shields and phason drift, for side-by-side inspection.",
+  "branch": "cece/upbeat-fermat-ex7sws",
+  "commit": "f5593628e",
+  "paths": [
+    "Assets/_Scenes/Menu_Main.unity"
+  ]
+}

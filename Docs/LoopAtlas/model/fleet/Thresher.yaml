@@ -16,8 +16,9 @@ verbs:
     does: Your chained ball smashes rival prisms and bounces off your own. Swung to smash speed it turns red and blows up
       every prism it hits, yours too. Ball or chain striking a rival steals their petals.
     trigger: Always on
-    scales: More Charge steals more petals with every strike on a rival.
-    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/THRESHER.md
+    scales: More Charge lowers the speed at which the ball turns red (0.6 of the resting smash speed at Charge 10) and raises
+      the biggest explosion your banked energy can buy.
+    source: Assets/_SO_Assets/VesselActions/Thresher/ThresherConfig.asset
     arch: passive
     t: [2, 15]
   Mass:
@@ -34,7 +35,7 @@ verbs:
     does: 'Stiffen the chain: let go and it is a slack bungee, pull and it goes rigid, reeling the ball in and cracking
       it up to speed. The chain slices rival prisms and shields yours, banking energy for the ball''s next explosion.'
     trigger: Hold, pull deeper to tighten
-    scales: More Space raises the biggest explosion your banked energy can buy.
+    scales: More Space lets the slack chain carry the ball further out.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/THRESHER.md
     arch: hold
     t: [2, 12]

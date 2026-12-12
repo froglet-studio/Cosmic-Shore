@@ -10,7 +10,7 @@ proposal, `I:loop/<loop id>` for a loop's proposed change or a new loop.
 
 Experiments: Froglet Compute jobs (Docs/Compute/jobs, status from board.json: `job:<id>`), the sims, sweeps, harnesses
 and lab rigs in Tools/Build (`exp:<name>`), each linked to the vessels and games it names and to the docs that write
-up its results. The Labs view (another session's) holds the browser labs themselves.
+up its results. The Labs view (labs.py, Docs/LoopAtlas/labs/labs.yaml) holds the labs themselves and relates each to its rigs here.
 """
 import json
 import re
@@ -136,6 +136,27 @@ def build(ctx):
     for oid, bid in origins.items():
         if oid.startswith("L:") and oid[2:] in loops:
             v.records[bid]["n"] = loops[oid[2:]]["name"]
+    # an origin that sparked one idea is no group: the idea sits in Sparks itself and still says where it came from
+    for oid, bid in list(origins.items()):
+        kids = v.records[bid].get("c", [])
+        if len(kids) != 1:
+            continue
+        kid, name = kids[0], v.records[bid]["n"]
+        v.place(kid, sparks)
+        if not v.records[kid].get("r", {}).get("sparkedFrom"):
+            v.records[kid].setdefault("f", []).insert(0, ["Sparked from", name])
+        v.records[sparks]["c"].remove(bid)
+        del v.records[bid], origins[oid]
+    # the places that sparked most come first, each with a headline; single ideas follow
+    size = {bid: len(v.records[bid].get("c", [])) for bid in origins.values()}
+    for bid, n in size.items():
+        v.records[bid]["hl"] = f"{n} ideas"
+    sr = v.records[sparks]
+    sr["c"].sort(key=lambda c: (-size.get(c, 0), v.records[c].get("n", "")))
+    total = sum(size.values()) + sum(1 for c in sr["c"] if c not in size)
+    top = max(size, key=size.get) if size else None
+    sr["form"] = "rows"
+    sr["hl"] = f"{total} ideas" + (f", most from {v.records[top]['n']} ({size[top]})" if top else "")
 
     # ------------------------------------------------------------------ experiments
     exps = v.bucket("ideas", "experiments", "Experiments", d="Sims, compute searches, gene searches and lab rigs, "

@@ -159,6 +159,11 @@ namespace CosmicShore.Gameplay
         /// <summary>The live health prisms (body mass) this lifeform holds right now - for a plant, what is left to eat.
         /// Read-only; Tandava's director ranks plants by it.</summary>
         public int HealthBlockCount => healthTracker?.Count ?? 0;
+
+        /// <summary>True when losing one more health prism would kill this lifeform (its count would fall to the
+        /// lethal floor, or to nothing). An AMBIENT process that removes mass - the quasicrystal's phason drift,
+        /// Docs/ECOSYSTEM.md 37.13 - asks first, so that it rearranges a plant and never kills one.</summary>
+        public bool OneLossFromDeath => HealthBlockCount - 1 <= Mathf.Max(0, minHealthBlocks);
         protected SpindleTracker spindleTracker;
 
         // --- Internal state ---
@@ -340,12 +345,17 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            if (spindleTracker.IsEmpty())
+            if (DiesWithoutSpindles && spindleTracker.IsEmpty())
             {
                 dying = true;
                 Die();
             }
         }
+
+        /// <summary>A lifeform with no spindle left is dead: its limbs are what hold it together. False only for a
+        /// species that grows no limbs at all and stands on its health prisms alone (the breathing crystal,
+        /// Docs/ECOSYSTEM.md 37.15), which would otherwise die the moment it was planted.</summary>
+        protected virtual bool DiesWithoutSpindles => true;
 
         /// <summary>
         /// Die exactly once, from a path that did not come through <see cref="CheckIfDead"/> or <see cref="Jousted"/>
@@ -494,6 +504,10 @@ namespace CosmicShore.Gameplay
         /// overrides afterwards.</para>
         /// </summary>
         protected virtual float ResolveShieldPeriod(float authored) => authored;
+
+        /// <summary>True when this lifeform re-armours its own prisms on a cadence (Mass by law, or an authored
+        /// period). Its shields are the law's to keep, so nothing ambient may raise or drop them.</summary>
+        public bool RunsShieldRegen => shieldPeriod > 0;
 
         // Scratch + cached yield for ShieldRegenCoroutine. This runs forever on every SHIELDED
         // lifeform, and Mass floors every Mass plant at a 1 s period (ElementalArmour.ShieldPeriod),

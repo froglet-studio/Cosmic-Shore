@@ -76,7 +76,12 @@ def build(ctx):
         body += [f"- {e.get('at')} · `{e['id']}`: {e.get('says', '')}" for e in ev]
         if f.get("suggest"):
             body += ["", f"**Suggested.** {f['suggest']}"]
-        v.add(f["id"], "finding", f["title"], grp, d=f.get("says"), body="\n".join(body), ly="x", st=f["severity"],
+        res = f.get("resolution") or {}
+        if res:
+            body += ["", f"**{res.get('state', 'met').capitalize()} {res.get('at', '')}.** {res.get('note', '')}"
+                     + (f" PRs: {', '.join('#' + str(n) for n in res.get('prs') or [])}." if res.get("prs") else "")]
+        v.add(f["id"], "finding", f["title"], grp, d=f.get("says"), body="\n".join(body), ly="x",
+              st="met" if res.get("state") == "met" else f["severity"],
               t=_span(e.get("at") for e in ev),
               f=[["Departs from", laws.get(f["law"], {}).get("name", f["law"]), f["law"]], ["Kind", f["kind"]],
                  ["Severity", f["severity"]], ["Evidence", len(ev)], ["Check", f.get("check") or "found by reading"]],
@@ -84,9 +89,10 @@ def build(ctx):
         v.rel(f["id"], "breaks", f["law"])
         v.rel(f["id"], "cites", [e["id"] for e in ev])
         v.rel(f["id"], "questionOf" if f["kind"] == "question" else "riskTo", list(f.get("targets") or []))
+        weight = 0 if res.get("state") == "met" else SEV.get(f["severity"], 1)  # a met finding stops weighing on its cards
         for t in f.get("targets") or []:
-            tension[t] = tension.get(t, 0) + SEV.get(f["severity"], 1)
-        tension[f["id"]] = SEV.get(f["severity"], 1)
+            tension[t] = tension.get(t, 0) + weight
+        tension[f["id"]] = weight
 
     # ---- checks, with what they found
     v.add("canon:checks", "section", "Checks", "canon",

@@ -14,6 +14,7 @@ on:
       - "Tools/Build/loop_timescale_sim.py"
       - "Tools/Build/loop_journeys.py"
       - "Tools/Build/atlas_live.py"
+      - "Tools/Build/froglet_atlas/flows.py"
       - ".github/workflows/loop-atlas-check.yml"
   push:
     branches: [bleeding-edge]
@@ -26,6 +27,7 @@ on:
       - "Tools/Build/loop_timescale_sim.py"
       - "Tools/Build/loop_journeys.py"
       - "Tools/Build/atlas_live.py"
+      - "Tools/Build/froglet_atlas/flows.py"
       - ".github/workflows/loop-atlas-check.yml"
   workflow_dispatch:
 
@@ -52,6 +54,7 @@ jobs:
             Tools/Build/loop_timescale_sim.py
             Tools/Build/loop_journeys.py
             Tools/Build/atlas_live.py
+            Tools/Build/froglet_atlas
             Docs/TEAM.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0

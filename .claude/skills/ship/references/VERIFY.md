@@ -4,6 +4,11 @@
 
 Read when a gate exits non-zero and you are about to report it, when you need to state what `unity_refcompile` proved, or when Amoebius comes up.
 
+- **`ship_gates.py` has no `--help`: an unknown flag RUNS EVERY GATE.** It reads `--list`,
+  `--self-test`, `--changed`, `--jobs N` and `--no-refcompile` and ignores anything else, so
+  `ship_gates.py --help` starts a second full run (reference compile included) beside the one
+  already going (2026-12-11). To see the gates and their commands use `--list`; to A/B one gate
+  on a clean base, run its own script from that list in the base worktree.
 - **These gates do not share a command line, and a wrong flag exits 2 — which reads as a
   FAILURE.** `check_enum_member_references.py`, `check_switch_label_collisions.py`,
   `check_using_directives.py` and `check_elemental_floats.py` take `--check`;

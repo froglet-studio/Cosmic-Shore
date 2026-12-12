@@ -18,6 +18,8 @@
 #   targets   atlas ids that carry it (the build pins it to their cards: a red triangle, or "?" for a question)
 #   suggest   the smallest change that would restore cohesion (a suggestion; the owner decides)
 #   check     the machine check that finds it again, if one does
+#   resolution {state: met|partly, at, note, prs}: what was built for it, once something was. Optional. A met finding
+#             stays as history and stops weighing on its cards (lens canon-tension); partly keeps its weight.
 findings:
   - id: finding:tempo-leaks
     title: Tempo leaked out of Time into eight Charge and Mass slots
@@ -38,6 +40,16 @@ findings:
       Move the tempo half of each of these scalings to the hull's Time slot and give the slot its own element's
       reading (Charge harder harm, Mass more matter). Grammar cells say which reading each needs.
     check: element-grammar
+    resolution:
+      state: met
+      at: '2026-12-11'
+      note: >-
+        All eight slots fixed: each tempo scaling moved to the hull's Time slot with its numbers kept, and the slot
+        got its own reading (Grizzly Charge widens a dug-in bomb's blast, Manta Charge grows every bloom, Orca Charge
+        widens missile and bomb blasts, Scarab Charge widens the shove plate, Serpent Charge strips more petals per
+        round, Dolphin Mass plants more crystals per seeding, Honeyguide Mass lays a bigger comb, Squirrel Mass adds
+        danger prisms to each ring). Not flown; playtest 2026-12-12.
+      prs: [2782, 2783, 2773, 2781, 2790, 2774, 2779, 2789]
 
   - id: finding:strike-in-space
     title: Space buys harder harm on Thresher, and half of it on Orca; Urchin's Charge buys half reach
@@ -56,6 +68,14 @@ findings:
       Move explosion size to Thresher's Charge, blast width to Orca's Charge, and spike range to Urchin's Space, each
       slot keeping the half that is its own.
     check: element-grammar
+    resolution:
+      state: partly
+      at: '2026-12-11'
+      note: >-
+        Thresher: the blast cap moved to Charge, Space now lets the slack chain carry the ball further (a revival of
+        the pre-2026-10-13 reach). Orca: blast width moved to Charge, Space keeps skim reach. Urchin left to its
+        rework (PR 2735).
+      prs: [2795, 2773]
 
   - id: finding:scarab-swapped
     title: Scarab's Mass reads as reach and its Space as substance
@@ -72,6 +92,14 @@ findings:
     suggest: >-
       Swap what Mass and Space scale on Scarab.
     check: element-grammar
+    resolution:
+      state: partly
+      at: '2026-12-11'
+      note: >-
+        Mass half: the switch's ring keeps its mouth and Mass raises a bigger dais (the switch's matter). Space half
+        open: Nucleus Seeding owns no reach parameter and Garrett put ball size on Space twice (2026-08-15,
+        2026-10-29), so a reach reading needs his call.
+      prs: [2781]
 
   - id: finding:shrike-crossed
     title: Shrike's Charge and Space each scale the other's ability
@@ -89,6 +117,14 @@ findings:
     suggest: >-
       Either swap the scalings or swap the bindings; one change, and the four-icon row tells the truth again.
     check: element-grammar
+    resolution:
+      state: met
+      at: '2026-12-11'
+      note: >-
+        The Void Lance moved under the Charge mark and the Targeting Array under the Space mark, each with its own
+        button, upgrade and HUD card, so the row names the button that grows; the designer's quoted scalings are
+        unchanged.
+      prs: [2780]
 
   - id: finding:empty-scalings
     title: Five element slots scale nothing (Angler three, Grizzly two)
@@ -106,6 +142,15 @@ findings:
     suggest: >-
       Give each a scaling in its element's reading, or mark the slot as deliberately empty in the Codex.
     check: element-grammar
+    resolution:
+      state: partly
+      at: '2026-12-11'
+      note: >-
+        Angler: Charge (bite rate) and Space (brush) were already scaled since 2026-11-12 and the Codex was stale;
+        Mass now also grows the school (24 -> 48). Grizzly: Mass already scaled claw energy (stale Codex); Space moved
+        from the dead cannon to the bombs' throw. Grizzly's Space level 5 still sits on the cannon: a new Space 5 is
+        an open design slot.
+      prs: [2788, 2782]
 
   - id: finding:codex-drift
     title: The Fleet Codex still shows Stoat's Ripple and has no Jewel Wasp
@@ -122,6 +167,12 @@ findings:
     suggest: >-
       Regenerate the Codex from the ability maps (/fleet-codex).
     check: element-grammar
+    resolution:
+      state: partly
+      at: '2026-12-11'
+      note: >-
+        abilities.json now says Neck Bite for the Stoat and matches every changed slot. Jewel Wasp still has no Codex
+        entry, and the Fleet Codex artifact was not republished.
 
   - id: finding:faction-trades
     title: Factions do their work alone; the 2025 design had them trade with and prey on each other
@@ -144,6 +195,13 @@ findings:
       Add each type's trades from faction-work.yaml to Docs/Lore/factions.yaml as `trades_with` / `preys_on`,
       and let faction missions (Drive "Faction Missions", 2024) be those trades.
     check: faction-work
+    resolution:
+      state: met
+      at: '2026-12-11'
+      note: >-
+        Docs/Lore/factions.yaml carries each type's trades_with / preys_on from the 2025 board (layer planned: not in
+        the game yet), drawn in the Lore view.
+      prs: [2760]
 
   - id: finding:notoriety-one-type
     title: Notoriety comes only from pirate work; in 2025 it was the standing of every Ruby faction
@@ -202,6 +260,13 @@ findings:
       Decide whether the hostile one is a different word (or a wild Ark the player's Ark is kin to), then write
       it into lore:ark.
     check: null
+    resolution:
+      state: met
+      at: '2026-12-11'
+      note: >-
+        lore:ark is the player's home; the P-vessel-23 kaiju is lore:wild-ark, a feral Ark the player's Ark is kin to
+        (lore's reading, marked inferred). No game code renamed.
+      prs: [2760]
 
   - id: finding:story-missing
     title: The story's spine (Cosmic Shore station, Cornelius Stone, the Cataclysm) is not in lore
@@ -220,6 +285,13 @@ findings:
     suggest: >-
       Add lore entries for the station, its commander and the Cataclysm from these three sources.
     check: null
+    resolution:
+      state: met
+      at: '2026-12-11'
+      note: >-
+        Lore entries (planned) for the Cosmic Shore station, Cornelius Stone, the Cataclysm, the Manta King and Year 1
+        Chapter 1, with inferences marked.
+      prs: [2760]
 
   - id: finding:crystals-from-nothing
     title: Meta crystals are minted from nothing
@@ -312,6 +384,13 @@ findings:
       Add game words to glossary.yaml (crew, squad, domain, colour family) with one meaning each and the others
       as `avoid`.
     check: null
+    resolution:
+      state: met
+      at: '2026-12-11'
+      note: >-
+        glossary.yaml defines crew, crew vessel, squad, domain and colour family, one meaning each, with avoid
+        phrases.
+      prs: [2764]
 
   - id: finding:ledger-duplicates
     title: Eleven rules are said twice in the principles ledger
@@ -330,6 +409,12 @@ findings:
       rule:P-ecology-02, rule:P-ecology-12, rule:P-ai-10, rule:P-ui-10, rule:P-prisms-17]
     suggest: Merge each pair into one entry with both sources.
     check: ledger-duplicates
+    resolution:
+      state: met
+      at: '2026-12-11'
+      note: >-
+        All ten remaining pairs merged with both sources (principles.py superseded_by, merged).
+      prs: [2764]
 
   - id: finding:silence-ledger-stale
     title: The ledger keeps the first, narrower silence rule beside the one that replaced it
@@ -348,6 +433,12 @@ findings:
     targets: [rule:P-vessel-11]
     suggest: Retire P-vessel-11 in favour of P-vessel-14 (principles.py), keeping its quote as history.
     check: ledger-duplicates
+    resolution:
+      state: met
+      at: '2026-12-11'
+      note: >-
+        P-vessel-11 is superseded_by P-vessel-14 (replaced), its quote kept as history.
+      prs: [2764]
 
   - id: finding:board-outdated
     title: Four parts of the 2025 board no longer hold
@@ -367,6 +458,13 @@ findings:
     suggest: >-
       Mark these nodes superseded in the planning flow, each pointing at the rule that replaced it.
     check: null
+    resolution:
+      state: met
+      at: '2026-12-11'
+      note: >-
+        The planning flow's concepts mark artifact-per-class, callsign-as-ability-name, the XP track and the two-
+        element games as changed, each naming the rule that replaced it.
+      prs: [2764]
 
   - id: finding:old-questions
     title: Three questions from the 2025 board; canon answers two
@@ -384,6 +482,13 @@ findings:
     suggest: >-
       Decide whether a discontinued pilot can return; write it into lore:crew.
     check: null
+    resolution:
+      state: partly
+      at: '2026-12-11'
+      note: >-
+        lore:domains and lore:crew answer the two answered questions; whether a discontinued pilot can return stays
+        open in lore:crew.
+      prs: [2760]
 
   - id: finding:team-map-stale
     title: The relationship-capabilities board predates Shombith's lead role
@@ -400,6 +505,12 @@ findings:
     suggest: >-
       Treat Docs/TEAM.json as the source; mark the board as history in the planning flow.
     check: null
+    resolution:
+      state: met
+      at: '2026-12-11'
+      note: >-
+        The relationship-capabilities flow is marked history, superseded by Docs/TEAM.json.
+      prs: [2764]
 
   # --- From the HyperSea sources brought in 2026-12-11 (Docs/Lore/HyperSea/README.md)
   - id: finding:hypersea-k-stale

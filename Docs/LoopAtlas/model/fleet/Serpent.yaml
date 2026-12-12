@@ -7,7 +7,7 @@ verbs:
     does: Each press burns one of four fuel pellets for a burst of speed; press again while one burns and the boosts stack.
       The tank never refills on a clock - your Seed Wall eating your own trail earns pellets back.
     trigger: Tap, tap again to stack
-    scales: More Time makes each pellet burn longer, not faster.
+    scales: More Time makes each pellet burn longer and shortens the sniper's recovery between shots.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/SERPENT_FUEL_PELLETS.md
     arch: tap
     t: [2, 20]
@@ -16,7 +16,7 @@ verbs:
     does: Raise a magnified eyepiece beside your flight view - the ship keeps flying as normal - with the zoom following
       how far you pull. While it is up, your cloak trigger fires the Sniper Shot instead.
     trigger: Hold, pull deeper to zoom
-    scales: More Charge shortens the sniper's recovery between shots.
+    scales: More Charge makes each sniper round knock more petals out of every rival it crosses.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/SERPENT_SNIPER_SCOPE.md
     arch: hold
     t: [2, 12]

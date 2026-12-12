@@ -281,6 +281,9 @@
         "url": {
           "type": "string"
         },
+        "run": {
+          "type": "string"
+        },
         "src": {
           "type": "string"
         },
@@ -292,6 +295,24 @@
           "items": {
             "type": "integer"
           }
+        },
+        "vs": {
+          "type": "object",
+          "description": "a depiction's resolved pictures (VIEWS.md 5.10)"
+        },
+        "rn": {
+          "type": "object",
+          "description": "a short reason or amount per relation item, parallel to r (VIEWS.md 3)",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "loop": {
+          "type": "object",
+          "description": "Loops view: steps (ph, pd), at, core, reps, tier, term, dv; on the root, tiers and drivers"
         }
       }
     },
@@ -331,8 +352,24 @@
             "min",
             "mean",
             "latest",
+            "share",
             "none"
-          ]
+          ],
+          "description": "How a container with no value of its own takes one from its children. share (category lenses): the count of each category among them; the largest colours it"
+        },
+        "categories": {
+          "description": "kind category: the categories in order (best or first-read first), each with an optional label, colour family of the worn set and a line for the card and key",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": {"type": "string"},
+              "label": {"type": "string"},
+              "family": {"enum": ["jade", "gold", "ruby", "blue", "lime", "fire", "amber", "violet", "teal", "grey"]},
+              "d": {"type": "string"}
+            }
+          }
         },
         "scale": {
           "enum": [
@@ -385,7 +422,13 @@
         "cites": "citedBy",
         "breaks": "brokenBy",
         "worksOn": "work",
-        "work": "worksOn"
+        "work": "worksOn",
+        "labFor": "labs",
+        "labs": "labFor",
+        "flags": "insights",
+        "insights": "flags",
+        "visits": "visitedBy",
+        "visitedBy": "visits"
       }
     }
   }

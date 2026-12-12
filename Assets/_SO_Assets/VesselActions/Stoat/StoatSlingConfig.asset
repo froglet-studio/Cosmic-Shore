@@ -23,7 +23,7 @@ MonoBehaviour:
     UseFloor: 1
     Floor: 0.5
   orbitSpeedBonus: 0.15
-  straightPassBonus: 0.3
+  straightPassBonus: 0.56
   launchPower:
     Enabled: 1
     Value: 1
@@ -96,6 +96,12 @@ MonoBehaviour:
   flickTravelRate: 5
   flickEaseSeconds: 0.15
   swingSteerGain: 1.25
+  swingCorrectCut: 1
+  swingCorrectTailCut: 0.6
+  swingCorrectAdd: 0.15
+  swingCorrectEaseSeconds: 0.12
+  swingCorrectDeadZone: 0.1
+  swingCorrectCurve: 0.45
   speedCapShare: 1.6
   warpKickCapCruise: 3
   poleGM: 20000
@@ -116,6 +122,7 @@ MonoBehaviour:
   stoneScalePerPetal: 0.305
   stoneScaleMin: 1
   stoneScaleMax: 5.6
+  superStoneScale: 0.4
   stoneLifetime: 0
   massUpgradeSuperStone: 1
   timeUpgradeChains: 1

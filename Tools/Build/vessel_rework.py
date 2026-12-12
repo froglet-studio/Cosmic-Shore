@@ -398,10 +398,36 @@ def bundle_icons(html_dir: Path) -> int:
     as one file (an artifact publish takes at most 256 files a call)."""
     import base64
     root, out = html_dir / "icons", {}
-    for f in sorted(root.rglob("*.png")) if root.exists() else []:
-        out["icons/" + str(f.relative_to(root)).replace("\\", "/")] = "data:image/png;base64," + base64.b64encode(f.read_bytes()).decode()
-    (html_dir / "icons.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+    for f in sorted(x for x in root.rglob("*") if x.suffix.lower() in (".png", ".jpg", ".jpeg")) if root.exists() else []:
+        mime = "image/jpeg" if f.read_bytes()[:3] == b"\xff\xd8\xff" else "image/png"
+        out["icons/" + str(f.relative_to(root)).replace("\\", "/")] = f"data:{mime};base64," + base64.b64encode(f.read_bytes()).decode()
+    write_bundle(html_dir, "icons.json", out)
     return len(out)
+
+
+PICTURES_PER_FILE = 80
+
+
+def write_bundle(html_dir: Path, name: str, entries: dict, per: int = PICTURES_PER_FILE) -> list[str]:
+    """Write a bundle of embedded pictures beside the page. Up to `per` entries it is one file; past that `name` holds
+    only {"__parts": [...]} and the entries ride in <stem>-<n>.json files of at most `per` each (the pages' bundle
+    loader follows the parts). A file with hundreds of embedded pictures can't be reviewed, and then guests from outside
+    the organisation can't open the map."""
+    stem = name[:-5] if name.endswith(".json") else name
+    for old in html_dir.glob(f"{stem}-*.json"):
+        if old.stem[len(stem) + 1:].isdigit():
+            old.unlink()
+    items = list(entries.items())
+    if len(items) <= per:
+        (html_dir / name).write_text(json.dumps(entries, separators=(",", ":")), encoding="utf-8")
+        return [name]
+    parts = []
+    for i in range(0, len(items), per):
+        part = f"{stem}-{i // per}.json"
+        (html_dir / part).write_text(json.dumps(dict(items[i:i + per]), separators=(",", ":")), encoding="utf-8")
+        parts.append(part)
+    (html_dir / name).write_text(json.dumps({"__parts": parts}, separators=(",", ":")), encoding="utf-8")
+    return parts
 
 
 def page_data(model: dict, repo: Path = REPO) -> dict:

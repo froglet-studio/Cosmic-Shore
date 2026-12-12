@@ -515,6 +515,91 @@ Yash confirmed the artifact and said "all recommended, let's play it", with two 
     - The aim eases over `aimEaseSeconds` (0.12 s): a stick slammed to the side and RT tapped in the same instant lays
       the hole a little short of the rim (92 % of the way out after 0.3 s), so a little under 180. Hold the stick a
       moment, or lower `aimEaseSeconds`.
+15. **The straight slingshot, 20 % faster again** (Yash, 2026-12-12: "the forward slingshot need to be more fast, by
+    20%"). The same number, the same ramp into the hole and the same fade after it.
+
+    | Number (`StoatSlingConfig.asset`) | Was | Now |
+    |---|---|---|
+    | `straightPassBonus` | 0.3 | 0.56 (1.3 x 1.2 = 1.56) |
+
+    | The straight pass | Before decision 14 | Decision 14 | Now |
+    |---|---|---|---|
+    | at the press | 67 u/s | 67 u/s | 67 u/s |
+    | at the hole, and thrown on | 67 u/s | 87 u/s | 105 u/s (x2.5 of cruise) |
+    | time from the press to the hole | 1.26 s | 1.1 s | about 1.0 s |
+
+    - The straight pass now all but matches a turning swing (106 u/s); it is still just under it. Past 0.58 the
+      straight pass would be the fastest thing the Stoat does.
+    - A half tilt gets its share (65 % straight: up to 36 % more on the way in). A hole at full tilt and every AI's
+      hole still get none, so the bent swings, the AI's races and the Regatta model are unchanged.
+16. **The left stick corrects a swing** (Yash, 2026-12-12: "IF we place a black hole in wrong place, and we are
+    slingshoting, then the left thumbstick should be able to recorrect our flight direction ... I dont want snappy,
+    jaggery experience, so do something smooth in control precise and fun").
+
+    **Why the stick could not do it before.** In a swing the hole turns the hull at about 174 degrees a second, and it
+    keeps pulling until IT has pulled its whole angle (up to 180), whatever the hull's heading is by then. The left
+    stick only added its own turn on top: 48 degrees a second x `swingSteerGain` 1.25 = 60 (90 on a fast flick,
+    `flickTurnMax` 1.5). So a full, held counter-push took a third off the turn at most, the hole never let go sooner,
+    and because the stick is eased a half push took off about a tenth. The stick fought the hole; it did not steer it.
+
+    **What it does now.** The stick's push along the swing's turn is read every frame, eased, and changes the angle
+    the hole pulls for:
+
+    | Number (`StoatSlingConfig.asset`, all new) | Value | What it does |
+    |---|---|---|
+    | `swingCorrectCut` | 0.3 | a full push AGAINST the turn takes this share of the hole's turn away: it lets go sooner |
+    | `swingCorrectAdd` | 0.15 | a full push WITH the turn adds this share |
+    | `swingCorrectEaseSeconds` | 0.18 | the correction follows the stick over this long |
+    | `swingCorrectDeadZone` | 0.1 | a push under this corrects nothing |
+    | `swingCorrectCurve` | 0.6 | under 1 gives a half push a fair share (the stick it reads is already eased) |
+
+    | A 180 degree swing, left stick held | Before | Now |
+    |---|---|---|
+    | hands off | 180 | 180 |
+    | full against | about 118 | about 83 (a little over half gone) |
+    | half against | about 162 | about 143 |
+    | full with | 180, a tighter circle | about 207 |
+
+    **Why it is smooth.** (1) The correction eases toward the stick over 0.18 s: one frame of a full jab moves it 9 %,
+    under 6 degrees of a full turn, so nothing happens in a frame. (2) An early end is the swing's ordinary throw: the
+    hull's turn rate dies away over `swingEaseSeconds` (0.2 s) and the swing's speed is kept as momentum, exactly as at
+    the end of any swing. (3) The throw is one-way, so the hull cannot flicker between the hole and free flight.
+    (4) After the throw the stick is already turning the hull the way it was pushed, so the exit carries on toward the
+    stick. Every swing starts uncorrected and eases in, so a stick already held does not jump it.
+
+    - A push up or down out of the swing's plane is not a correction; it steers as before (`swingSteerGain`).
+    - A straight slingshot turns 0 degrees, so there is nothing to correct; bent swings with the stick at rest fly
+      exactly as tuned. The AI's swings are never corrected.
+    - **To nudge:** `swingCorrectCut` (how forgiving: 0.5 leaves a third of the turn), `swingCorrectEaseSeconds` (lower
+      is quicker and sharper, higher is softer), `swingSteerGain` (how hard the stick itself turns you in a swing).
+    - Not flown. Two holes pulling opposite ways are not corrected.
+17. **The correction is stronger** (Yash, the same day, after flying decision 16: "if I setup a full 180 turn, then while
+    swinging the black hole, I can't stop earlier, it still turns me lot more than I want to. We need to increase the
+    strength of the correction").
+
+    **Why it could not stop.** The most a full counter-push took off was 30 % of the hole's turn, so pushing half way
+    round a 180 still left the hole pulling to 126; and after the hole let go, the turn coasted on for another 0.2 s
+    (about 35 degrees). Pushed with the hull 58 degrees round, it ended at about 121.
+
+    | Number (`StoatSlingConfig.asset`) | Was | Now | What it does |
+    |---|---|---|---|
+    | `swingCorrectCut` | 0.3 | 1 | a held full counter-push takes the whole of the hole's remaining turn: it lets go as soon as the eased correction gets there |
+    | `swingCorrectTailCut` (new) | none | 0.6 | after the throw, a full counter-push takes 60 % off the time the turn coasts on (0.2 -> 0.08 s) |
+    | `swingCorrectEaseSeconds` | 0.18 | 0.12 | the correction answers the stick sooner |
+    | `swingCorrectCurve` | 0.6 | 0.45 | a half push now gives half the correction (0.4 before) |
+
+    | A 180 degree swing, full counter-push started with the hull this far round | Decision 16 | Now |
+    |---|---|---|
+    | from the catch | ends about 83 | ends about 11 |
+    | 20 degrees | about 101 | about 44 |
+    | 58 degrees | about 121 | about 84 |
+    | 101 degrees | about 148 | about 125 |
+
+    (Stepped through with the shipped numbers, not measured in play.) What is left after the push, about 25 degrees,
+    is the hull's own turning momentum being eased out; taking that away too would be the snap Yash asked not to have.
+    A half push from 58 degrees ends about 105. It is still eased: one frame of a full jab moves the correction 13 %,
+    and the throw is still one-way. **To nudge:** `swingCorrectEaseSeconds` (lower stops sooner and sharper),
+    `swingCorrectTailCut` (higher stops sooner after the throw), `swingCorrectCurve` (lower gives a light push more).
 
 ---
 

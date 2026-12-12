@@ -1,0 +1,153 @@
+# Depictions: what picture a node shows at each zoom depth, and where that picture comes from.
+#
+# Garrett, 2026-12-11: "recognize the semantic value that the visually presentable content has at each zoom depth in
+# each location ... generalize what we are doing there and find a process that applies it to the whole project."
+#
+# The rule: a picture earns its place at the depth where it carries meaning a reader can take in at that size.
+#   - a glance (a few pixels): a MARK that tells kind or element apart (a silhouette, a petal, an element shape);
+#   - name size: the ICON the game itself shows for the thing (the HUD, the Hangar, the arcade card);
+#   - card size: the ART (card art, the turning model, the element's flower, the L5 icon beside the base one);
+#   - deepest: the DETAIL that only pays off up close (the trail shape, the upgrade ladder, a scene).
+# Pictures come from where the GAME already decided what the thing looks like (a ScriptableObject's Sprite fields,
+# the HUD prefab's ability row, the element petal config), so the atlas and the game cannot disagree.
+#
+# Read by `python3 Tools/Build/froglet_atlas build` (Tools/Build/froglet_atlas/depict.py): every record that matches
+# a `depict` entry gets `vs` (its resolved sources); the page (froglet.template.html, paintDepict) draws each layer
+# while the node's radius on screen is between `from` and `to` (CSS px). `python3 Tools/Build/froglet_atlas visuals`
+# lists what resolved, what is missing, and the pictures in the repo no depiction uses yet (VIEWS.md section 5.10).
+#
+# A layer:  show: <source>   at: centre | rim | beside | below | back   as: pic | mark | petal | flower | mesh |
+#           stack | row | petals   from: <px>   to: <px>   tint: element | ink (mark/petal/flower/petals colour)
+#           optional: true (draws where the source matches; the gap finder does not list the rest as missing)
+#           distinct: true | <n> (drop a picture that more than 3, or n, records of the kind share: it tells them apart
+#           from nothing; the record the file is named after keeps it; `froglet_atlas visuals` lists it as art to make)
+# `centre` on a node whose children are drawn becomes a crest on its rim, so the picture never hides them.
+# A source is either named here and implemented in depict.py (RESOLVERS), or declared here as a path pattern
+# ({pattern: ..., is: ...}; fields name, lower, slug, tail, TAIL, hull, el, el_lower), which needs no code.
+# To add a kind: add an entry (match by `kind`, optionally `views`), name sources depict.py knows (or add a resolver
+# there), run `froglet_atlas visuals`, then look at it zoomed in and out.
+
+sources:  # what each source is, where it is read from (depict.py implements each)
+  silhouette: "The vessel's card silhouette (SO_Class_<V>.asset CardSilohoutteInactive), drawn as a mark."
+  vessel_icon: "The vessel's colour card art the Hangar and the squad cards show (SO_Class_<V>.asset IconActive)."
+  model: "The vessel's model as a still (its prefab's FBX under _Models/Vessel Models, from asset_previews.py)."
+  model_mesh: "The same model's thinned mesh, turning in the node (asset_previews.py meshes)."
+  trail: "The vessel's trail shape card (SO_Class_<V>.asset TrailPreviewImage)."
+  ability_icon: "The icon the HUD's ability row and the Hangar show for that element (hud_icons.py), or its live parts stacked; for a slot the HUD leaves LOCKED, the icon named after the ability in its hull's folder (AbilityIcons/<Hull>/<Hull>_<Ability>.png), which `visuals` lists as unwired."
+  l5_icon: "The icon the HUD swaps in when the element's level-5 upgrade is active (hud_icons.py `upgraded`, or a crew HUD's seatIcons `<seat>Upgraded`). An omni ability has none."
+  petal: "The element's petal (Resources/ElementalBarsConfig.asset), coloured by the element."
+  element_shape: "The element's shape label (_Graphics/ElementShapes)."
+  upgrade_ladder: "The element's six upgrade icons, level 0 to 5 (_Graphics/ElementIcons icon_<el>Upgrade_<n>_active)."
+  game_icon: "The game's icon on its arcade card (SO_ArcadeGame IconActive)."
+  game_card: "The game's card background (SO_ArcadeGame CardBackground, made by /cardart)."
+  chain: "A combo's elements in order (its Chain fact), each drawn as its petal."
+  named_vessel: "For a container named exactly after a vessel (its lane, its ideas, its tests): that vessel's card art (IconActive)."
+  named_game: "For a container named exactly after an arcade game (its lane, its test group, its round loop): the game's card background."
+  etherion: {pattern: "Assets/_Graphics/Codex/ethirion_{el_lower}.png",
+             is: "The element's Etherion crystal as the Codex draws it (found by `froglet_atlas visuals`)."}
+  artifact_icon: {pattern: "Assets/_Graphics/Icons/Artifacts/artifact_{lower}.png",
+                  is: "A pilot artifact's icon (found by `froglet_atlas visuals`)."}
+  callsign_scene: {pattern: "Assets/Resources/Pilots/Scenes/{TAIL}.jpg",
+                   is: "A callsign's scene still, the picture the pilot card shows (found by `froglet_atlas visuals`)."}
+  own: "The record's own picture (`img`): an asset still, an icon, a pilot portrait."
+  own_mesh: "The record's own mesh (`mesh`): a model asset."
+
+depict:
+  - kind: vessel           # Fleet view V:<V>, Loops view L:vessel/<V>
+    layers:
+      - {show: silhouette, at: centre, as: mark, tint: ink, from: 5, to: 34}
+      - {show: vessel_icon, at: centre, from: 34, to: 170}
+      - {show: model_mesh, at: centre, as: mesh, from: 170}
+      - {show: model, at: centre, from: 170}      # until the mesh has loaded, and where there is none
+      - {show: trail, at: below, distinct: 1, from: 320}   # seven vessels reuse the legacy Astrofoil card: not theirs
+  - kind: kit              # Assets view kit:<V>: everything one vessel is made of
+    layers:
+      - {show: silhouette, at: centre, as: mark, tint: ink, from: 5, to: 60}
+      - {show: model_mesh, at: centre, as: mesh, from: 60}
+      - {show: model, at: centre, from: 60}
+  - kind: ability          # Fleet view A:<V>/<El>
+    layers:
+      - {show: petal, at: rim, as: petal, tint: element, from: 6, to: 70}
+      - {show: petal, at: rim, as: flower, tint: element, from: 70}
+      - {show: ability_icon, at: centre, as: stack, from: 12}
+      - {show: l5_icon, at: beside, from: 80}
+  - kind: cell             # Canon view canon:grammar/<V>/<El>: the same ability as a cell of the element grammar
+    views: [canon]
+    layers:
+      - {show: petal, at: rim, as: petal, tint: element, from: 6, to: 70}
+      - {show: petal, at: rim, as: flower, tint: element, from: 70}
+      - {show: ability_icon, at: centre, as: stack, from: 12}
+      - {show: l5_icon, at: beside, from: 80}
+  - kind: verb             # Loops view L:verb/<V>/<El>: the same ability as a step of the vessel's kit
+    layers:
+      - {show: petal, at: rim, as: petal, tint: element, from: 6, to: 70}
+      - {show: petal, at: rim, as: flower, tint: element, from: 70}
+      - {show: ability_icon, at: centre, as: stack, from: 12}
+      - {show: l5_icon, at: beside, from: 80}
+  - kind: element          # Fleet and Games views E:<El>, Canon view bucket:canon/<El>
+    layers:
+      - {show: petal, at: centre, as: petal, tint: element, from: 4, to: 60}
+      - {show: petal, at: centre, as: flower, tint: element, from: 60}
+      - {show: element_shape, at: rim, from: 60}
+      - {show: etherion, at: back, from: 160}
+      - {show: upgrade_ladder, at: below, as: row, from: 240}
+  - kind: game             # Games view G:<Mode>
+    layers:
+      - {show: petal, at: rim, as: petal, tint: element, from: 8, to: 90}
+      - {show: petal, at: rim, as: flower, tint: element, from: 90}
+      - {show: game_icon, at: centre, distinct: true, from: 14, to: 60}
+      - {show: game_card, at: centre, from: 14}
+  - kind: combo            # Loops view L:combo/<V>/<slug>: its chain of elements
+    layers:
+      - {show: chain, at: below, as: petals, tint: element, from: 30}
+  - kind: model            # Assets view: a model's still, then the model itself turning
+    views: [assets]
+    layers:
+      - {show: own, at: centre, from: 8, to: 150}
+      - {show: own_mesh, at: centre, as: mesh, from: 150}
+      - {show: own, at: centre, from: 150}
+  - kind: pilot            # Lore view: the pilot's portrait
+    views: [lore]
+    layers:
+      - {show: own, at: centre, from: 8}
+  - kind: artifact         # Fleet view artifact:<name>: the pilots' artifacts
+    views: [fleet]
+    layers:
+      - {show: artifact_icon, at: centre, from: 8}
+  - kind: pilot            # Fleet view pilot:<CALLSIGN>: the callsign's scene
+    views: [fleet]
+    layers:
+      - {show: callsign_scene, at: centre, from: 10, to: 140}
+      - {show: callsign_scene, at: back, from: 140}
+  # Containers named after one vessel or one game: the lane, the test group, the ideas on it, the round loop, the
+  # docs folder. Their crest is the thing itself, so a cluster of them reads at a glance (no new pictures: the same
+  # files the Fleet and Games views draw). Matched by exact name or id tail only.
+  - kind: lane             # Team view lane:<vessel or game>
+    views: [team]
+    layers: &named
+      - {show: named_vessel, at: centre, optional: true, from: 10}
+      - {show: named_game, at: centre, optional: true, from: 10}
+  - kind: group            # Tests view bucket:tests/g/<game>, Ideas view bucket:ideas/on/v-<vessel>|g-<game>, Assets view bucket:assets/h/<vessel>
+    views: [tests, ideas, assets, team]
+    layers: *named
+  - kind: topic            # Docs view bucket:docs/dir/<Vessel or Game>
+    views: [docs]
+    layers: *named
+  - kind: loop             # Loops view L:round.<game>
+    views: [loops]
+    layers: *named
+  - kind: gap              # Data view bucket:data/gap/round.<game>
+    views: [data]
+    layers: *named
+
+# Picture fields the game fills that were looked at and passed over, and why (the gap finder stops listing them).
+considered:
+  SquadImage: "The vessel's colour card art at 512 px: the same picture as IconActive (vessel_icon), which is drawn."
+  CardSilohoutteActive: "The same picture as IconActive on every vessel but one: nothing new to draw."
+  IconInactive: "The greyed card (vessels) and, on 89 games, the same legacy RAMPAGE icon as IconActive: nothing new."
+  PreviewImage: "The Hangar's preview: the vessel small on the hex backdrop, 960x540. The turning model says more at that depth."
+
+# Words that never earn a record a picture by name, however many files they match (the gap finder skips them).
+generic_words: [arcade, group, container, class, hanger, hangar, settings, profile, fauna, flora, prisms, controller,
+                artifacts, section, button, background, icon, panel, store, crystal, painting, shark, swarm, time,
+                charge, mass, space, omni]

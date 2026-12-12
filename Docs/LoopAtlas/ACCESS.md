@@ -67,6 +67,8 @@ What claude.ai's own database can and cannot hold:
 
 ## Website: what the port needs (Shombith)
 
+**Built (2026-12-11):** a separate `froglet-atlas` Worker that reaches tumult-api's accounts through a service binding does all seven steps below; setup and move day are in [`web/PORT.md`](web/PORT.md).
+
 The port builds on the same account system Tumult uses on www.froglet.games: the `tumult-api` Worker's accounts
 (`users`, `identities`, `sessions`; sign in with Google, Discord or the Cosmic Shore account; TumultTTG
 `docs/reference/ACCOUNTS.md`), and the same kind of path-rule store (`server/src/rules.js` `ruleFor`,
