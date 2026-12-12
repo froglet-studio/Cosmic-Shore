@@ -123,7 +123,51 @@ multiplayer rule).
 
 ## 5. Hand-off notes (one per slice, newest last)
 
-*(none yet)*
+### S1, the lava lamp (`claude/ecosync-s1-lavalamp`, 2026-12-12)
+
+**What landed.**
+- **Menu_Main's Cell is networked.** It is a `Cell.prefab` instance, so the `NetworkObject`, `CellNetworkSync` and
+  `FloraNetworkSync` are SCENE-ADDED components on that instance (`m_AddedComponents`), not on the shared prefab:
+  `Cell.prefab` is also used by Voyage, the tool scenes and `RacingCellVariant`, and a NetworkObject there would be
+  one more un-spawned stray in each (B16). The NetworkObject's `GlobalObjectIdHash` is the scene formula's
+  (2453043716, `check_network_prefab_hashes.py` OK). dbrutus's in-flight Menu_Main edit (`prototype-level`) does not
+  touch the Cell instance; the scene diff here is the instance's added-components list and five new documents.
+- **The config is the host's** (`CellNetworkSync.hostDecidesConfig`, on for Menu_Main only; every other scene's
+  sync carries the variable and ignores it). Wire: `CellNetworkSync.CellConfigChoice` (index into `CellConfigs`,
+  swap epoch, clear-trail flag) and `RequestConfigSwap_ServerRpc`. Protocol 49, history entry written.
+- **Guest boot** waits for the host's config (`Cell.ConfigReplication.cs`, `HoldBootForHostConfig`; falls back to a
+  local choice after `hostConfigWaitSeconds`, 10 s). **Guest join over a world it grew itself, and every host swap**
+  (the reset included, by the epoch): `Cell.ApplyHostConfigSwap` retires the guest's world and whole population
+  through the normal swap (suction, continuity law) and becomes the host's config.
+- **A guest's swap asks the host.** `Cell.RequestCellSwap` routes by `Cell.ComputeSwapRoute`: an authority swaps
+  locally (the body is now `BeginLocalSwap`), a guest of a host-decided cell sends the ServerRpc, and refuses when its
+  sync is not spawned. This covers the Cell Selector and also Wanderway / Arkway's bare-canvas revert on a guest (it
+  becomes the host's world for everyone; whether a guest's wander should do that is an open question for the toy).
+- **Flora** (an additive block in `FloraNetworkSync.cs`, S3's file, kept to its own region plus two lines): the
+  server empties its slot list when a swap starts; a client ignores slot events while the cell cannot hold life
+  (`Cell.CanPlaceReplicatedLife`: no config, life not started, or mid-swap) and replays the whole list on
+  `Cell.PopulationReady`. S3: keep both hooks when you rework the file.
+
+**The seam S2 must call** (`Cell.ConfigReplication.cs`):
+- `cell.ConfigChosen += (CellConfigChange c) => ...` - raised on EVERY peer when the config is decided: the boot
+  choice (`IsSwap` false) and the START of every swap (`IsSwap` true), before the old world retires. On the SERVER,
+  on `IsSwap`, `FaunaPopulationSync` empties its population book (the creatures retire with the old world, and a
+  species index into the old profile means nothing in the new one). Clients do nothing here; their creatures
+  retire with their own swap.
+- `cell.PopulationReady += (Cell cell) => ...` - raised when the cell can hold life for its current config: once
+  when life first starts, and at the END of every swap. On a CLIENT, `FaunaPopulationSync` applies its full snapshot
+  here (idempotently: it may already hold some creatures).
+- `cell.CanPlaceReplicatedLife` - check it before placing a creature from a birth event; if false, drop the event
+  and rely on the `PopulationReady` replay.
+- Subscribe in `OnNetworkSpawn`, unsubscribe in `OnNetworkDespawn`, as `FloraNetworkSync` does. Add the
+  `FaunaPopulationSync` component to Menu_Main's Cell the same way (a fourth `m_AddedComponents` entry; the stripped
+  GameObject stub is `&1490282485947835047`, the stripped Cell stub `&3397805542362590645`).
+
+**Untested.** No editor here: not compiled in Unity, the edit-mode suite not run, nothing played. The MPPM steps
+(E1-E3, E7) are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`. Risks to watch first: the in-scene NetworkObject
+surviving `NetworkSceneObjectGuard.Sweep` on a host restart in place (it is the first of its hash group, so it should
+be kept); the guest's join-time teardown on the rare join where Netcode does not reload Menu_Main; the boot cover
+(`EnvironmentLoadVeil`) on a guest, which now skips the boot-world cover while it waits.
 
 ### S3, all flora (`claude/ecosync-s3-flora`, 2026-12-12)
 
@@ -148,9 +192,14 @@ multiplayer rule).
 The MPPM steps are in `Docs/UNITY_VERIFICATION_CHECKLIST.md` (Rampage's cactus belt, a breathing crystal, a late joiner).
 
 **What the next slices need.**
-- **S1 must merge with S3.** With every flora synced, a party guest plants none of them itself (the client gate), so a
-  networked cell WITHOUT `FloraNetworkSync` leaves a guest's forest bare. Every networked minigame scene has one;
-  Menu_Main's lava lamp gets it in S1. Until S1 is in, a guest's lava lamp has no flora.
+- **S1 is merged into this branch** (2026-12-12, `a24e8bc5b8`): S1's additions to `FloraNetworkSync` (the
+  `CanPlaceReplicatedLife` gate, the swap clear, the population-ready replay) are kept as written, over the packed slot.
+  With every flora synced a party guest plants none of them itself (the client gate), so a networked cell WITHOUT
+  `FloraNetworkSync` would leave a guest's forest bare; every networked minigame scene and now Menu_Main has one.
+  The lava lamp is in the MPPM steps (a late joiner, a Cell Selector swap, the Spawn Matrix).
+- **S6:** on a swap the server empties the whole slot list because profile indices name the OLD world's species. Once
+  slots can carry catalog indices that reason is gone for them, but their plants still retire with the old world, so the
+  clear stays right.
 - **S2 (`CellLifeSpawnerBase`, its file):** the client gate in `SpawnFlora` (line 176) declines every synced species
   on a client, including one the host cell cannot NAME (the Spawn Matrix toy, a vessel's planting outside the profile).
   The server keeps those local, so the guest gets nothing. Ask the precise question instead:
@@ -160,8 +209,8 @@ The MPPM steps are in `Docs/UNITY_VERIFICATION_CHECKLIST.md` (Rampage's cactus b
   `TryCatalogIndex(config, out index)` (the config's catalog index) and `CatalogConfigAt(index)` (the config at it).
   Nothing else changes: `TryNameSpecies` already falls back to the catalog when the profile does not list the species,
   and the slot already carries `SpeciesSource.Catalog` with a `ushort` index. No protocol bump is needed for that
-  switch. Then flora planted outside a profile (the Spawn Matrix, the breathing crystal and quasicrystal colony stations,
-  a swapped lava-lamp world) replicate too.
+  switch. Then flora planted outside a profile (the Spawn Matrix, the breathing crystal and quasicrystal colony
+  stations) replicate too.
 - **S4/S5 and the bee hive:** a hive's bees are hatched on the authority and handed to `FaunaNetworkSync.ServerSpawn`;
   once they fly on the stream, a puppet bee is not bound to its hive (`BeeFauna.BindHive`) and deposits nothing, so a
   client's comb stays at its seed. That is growth (local by the contract), recorded, not fixed.

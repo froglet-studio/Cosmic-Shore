@@ -90,16 +90,54 @@ replicated daughter's budding) was written and ref-compiled (editor configuratio
 3. Rampage I1, P1 plays 2 minutes, then P2 joins. Expect: P2's forest appears where P1's stands, nothing popping in
    (each plant grows in), no `[FloraNetworkSync]` warning in either console.
 4. P1 grazes or jousts a cactus to death. Expect: it withers and drops its crystal on both screens.
-5. **Once S1 has merged** (the lava lamp is a networked cell): the Breathing Crystals world through the Cell Selector, both players in. Expect: every crystal in the same
+5. The lava lamp (Menu_Main, networked since S1, merged into this branch): the Breathing Crystals world through the Cell Selector, both players in. Expect: every crystal in the same
    place and the same orientation on both screens; a bud on P1 appears on P2 beside the same parent.
-6. **Once S1 has merged**: the Swarm world through the Cell Selector, its threat grove (snap traps, sclerotia) for 3 minutes. Expect: a daughter appears on both screens and
+6. The lava lamp: the Swarm world through the Cell Selector, its threat grove (snap traps, sclerotia) for 3 minutes. Expect: a daughter appears on both screens and
    P2's grove does not grow mass P1's lacks (the volume readouts stay within growth noise).
 7. A garden-bed cell (Regatta's lifeform sites): a plant rooted in a bed grows away from the bed on both screens.
 8. Solo and offline: every cell above plays exactly as before.
-9. P2 alone in the lava lamp as a guest **before S1 merges**: the lava lamp forest is bare for the guest (S1 gives
-   Menu_Main's Cell its FloraNetworkSync). Record it; it closes with S1.
+9. **The lava lamp, a late joiner.** P1 sits in Menu_Main for 2 minutes (its world's forest grows), then P2 joins P1's
+   party. Expect: P2's lava lamp swaps to P1's world, then P1's plants grow in on P2's screen in the same places, the
+   same species, domain and element, each Borromean/hive/crystal turned the same way; nothing pops; no
+   `[FloraNetworkSync]` warning.
+10. **The lava lamp, a Cell Selector swap** with both players in (P1 picks, then P2 picks). Expect: the old forest
+   withers on both screens with the old world, and the new world's plants appear in the same places on both; no plant
+   of the old world is re-planted into the new one (the server empties the slot list on a swap).
+11. The lava lamp, the Spawn Matrix toy: P1 plants a species the current world's profile does not list. Expect: it
+   grows on P1 only (not nameable until S2's catalog), and P2's Spawn Matrix plants no synced flora (the client gate,
+   S2's to change). Record both; they close with S2.
 
 ---
+
+### 🔴 The lava lamp is a networked cell: a guest's Menu_Main cell becomes the host's (`claude/ecosync-s1-lavalamp`, 2026-12-12, Yash) — REF-COMPILED (unity_refcompile), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
+
+**What landed** (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S1). Menu_Main's Cell (a `Cell.prefab` instance) gains, as
+scene-added components, an in-scene `NetworkObject`, `CellNetworkSync` with **Host Decides Config** on, and
+`FloraNetworkSync`. The host's config (the boot choice and every Cell Selector swap) replicates as an index into the
+cell's `CellConfigs` plus a swap epoch. A guest's cell holds its boot until the host's config arrives (10 s fallback,
+`Cell.hostConfigWaitSeconds`), and a guest whose world differs (another config, a reset, or a world grown before the
+join) retires its world and population and becomes the host's; the flora slots replay on `Cell.PopulationReady`. A
+guest's Cell Selector pick goes to the host (`RequestConfigSwap_ServerRpc`). Protocol version 49.
+
+**Proven without the editor:** `CellConfigReplicationTests` (wire round trip, Equals over every field, the guest
+rule, both authority branches) written, not run; `check_network_prefab_hashes.py` OK (the new NetworkObject's hash is
+the scene formula's); `check_console_logging.py` OK.
+
+**Not run:** a Unity compile, the edit-mode suite, any play. `Tools/Build/verify_unity.sh` was not available here.
+
+**Needs the editor** (MPPM, two players: P1 hosts, P2 joins; each with its own MPPM tag):
+0. Open Menu_Main once in edit mode and save it: Unity should keep the three added components on the Cell instance
+   and leave `GlobalObjectIdHash` at 2453043716. Expect: no missing-script warnings, the Cell inspector shows
+   NetworkObject, Cell Network Sync (Host Decides Config ticked) and Flora Network Sync.
+1. **E1** P1 in the lava lamp 2 min, picks a world with the Cell Selector, then P2 joins. Expect: P2's lava lamp
+   shows P1's world (the same config); the flora species P1 sees in the same places for species that are network
+   synced; no `[Cell 0] The host's cell config did not arrive` warning in P2's log. Fauna: S2's stream, not yet.
+2. **E2** P1 swaps the world while P2 is in. Expect: both suction the old world and grow the new one; P2 ends on P1's
+   config. Choose the SAME world again on P1 (the reset): P2 resets too.
+3. **E3** P2 picks a world with the Cell Selector. Expect: the swap starts on P1 and P2 together; P2's world never
+   changes on its own (a pick during a swap is ignored on both).
+4. **E7** Solo (a solo session, no guest) and offline (NIC pulled): Cell Selector swaps, the boot world and
+   Wanderway behave as before; no wait at boot.
 
 ### 🔴 The multiplayer debug overlay no longer searches the scene on each refresh (`claude/ecstatic-mccarthy-niktjs`, 2026-12-12, Yash) — COMPILED WITH UNITY'S ROSLYN (player and player-dev), NOT COMPILED IN UNITY, NOT PLAYED
 

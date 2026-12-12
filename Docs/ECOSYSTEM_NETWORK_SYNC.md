@@ -217,7 +217,8 @@ fails on a config turned off without a written reason, or on a flora class this 
 
 **What still stays local** (the documented divergence, each with the slice that closes it):
 - **Flora no profile names**: the Spawn Matrix toy's plantings, a vessel's planting (the Angler's, the Honeyguide's hive
-  where the cell does not list it), a lava-lamp world the Cell Selector swapped in. The server does not register them
+  where the cell does not list it). (A world the Cell Selector swaps into the lava lamp is NOT one of them: since S1 the
+  host decides the config, so its profile names its species on every peer.) The server does not register them
   (no index); the slot is ready to carry a catalog index the day S2's `EcologySpeciesCatalog` merges
   (`FloraNetworkSync.TryCatalogIndex` / `CatalogConfigAt`).
 - **A client's planting gate declines every synced species**, including one the cell cannot name, so a guest's Spawn
@@ -263,8 +264,8 @@ but whose config is off is fully local — a half-wired species degrades to loca
 `MassBrittlestarFauna` and `QuadFish` lost the rig on 2026-11-02 (Yash): no config opted in, and every
 birth paid to strip it. Opting one of them in without the rig is the audit's dead opt-in error.
 
-`FloraNetworkSync` is on the Cell in every networked minigame scene (88 on 2026-12-12; Menu_Main's lava lamp gets
-it in S1). **Every flora species replicates** since S3 (§4.2): `FloraConfigurationSO.NetworkSynced` defaults to ON.
+`FloraNetworkSync` is on the Cell in every networked minigame scene (88 on 2026-12-12) and on Menu_Main's lava lamp
+(S1). **Every flora species replicates** since S3 (§4.2): `FloraConfigurationSO.NetworkSynced` defaults to ON.
 Note Wildlife Liberation authors **no flora at all** (`SupportedFloras: []`), so flora sync is not testable there —
 Rampage's cactus belt is the place to try it.
 
