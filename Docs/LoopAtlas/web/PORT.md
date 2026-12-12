@@ -25,7 +25,7 @@ One Cloudflare Worker, `froglet-atlas` ([`server/`](server/)), the same shape as
 | `/api/find`, `/api/define`, `/api/node`, `/mcp` | The dictionary: search every record, the glossary, one record, and the same as MCP tools for Claude Code and the Amoebius agent ([`KNOW.md`](KNOW.md)). |
 | `/api/run` | Start pressed by someone with Initiate: writes `runs/<id>` and starts the GitHub workflow `atlas-live-run.yml`, which builds on bleeding-edge and reports each stage back to the run. |
 
-The pages are unchanged. [`runtime/atlas-runtime.js`](runtime/atlas-runtime.js) is injected into every page by the
+The website draws every map in the four views ([`FORMS.md`](FORMS.md); Dynamic learns through `atlas/viewvotes/<user>`, step `teach`). The pages are unchanged. [`runtime/atlas-runtime.js`](runtime/atlas-runtime.js) is injected into every page by the
 web build and provides the same `window.claude.use('db' | 'user' | 'room')` the pages already call on claude.ai, plus
 `use('run')`. On claude.ai the runtime does nothing, so one set of templates serves both.
 
