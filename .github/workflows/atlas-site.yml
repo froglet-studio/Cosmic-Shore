@@ -49,6 +49,8 @@ jobs:
           python Tools/Build/asset_previews.py build || echo "::warning::asset previews not built"
           python Tools/Build/lore.py pictures || echo "::warning::pilot pictures not built"
           python Tools/Build/code_atlas.py build || echo "::warning::Code Atlas not built"
+      - name: ffmpeg for the website's soundtrack (optional; without it only the game's MP3s ship, web/WEBSITE.md)
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg) || echo "::warning::ffmpeg not installed"
       - name: Build the site
         run: |
           python Tools/Build/froglet_atlas build --web site
