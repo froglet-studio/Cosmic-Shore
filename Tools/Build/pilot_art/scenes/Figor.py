@@ -1,4 +1,4 @@
-"""Wythave: hedgehog and tardigrade, an explorer of the Far Shoal Society, RAMPART. A Tumult player's own character
+"""Figor: hedgehog and tardigrade, an explorer of the Far Shoal Society, RAMPART. A Tumult player's own character
 (Garrett, 2026-12-12: "upload these and launch them"), painted from words alone. Unbothered in a blizzard."""
 SCENE = dict(
     treatment='Tea in a blizzard on a sea-ice shelf',
