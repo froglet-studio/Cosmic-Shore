@@ -335,6 +335,9 @@ EditMode tests outside Unity. Nothing ran in the editor and no one has flown it.
    round; hands off it flies the swing as before. AI Stoats swing as before.
 11. Stronger correction (decision 17, `claude/stoat-swing-correct-stronger`, same checks ran, not flown): on a full 180
    swing, a full counter-push stops the turn within about 25 degrees of where you pushed, without a snap.
+12. Any turn speed (decision 18, `claude/stoat-swing-correct-any-speed`, same checks ran, not flown): the same
+   counter-push stops the turn in about the same angle (under 20 degrees) in a slow wide swing, an ordinary one, and a
+   fast one with Time petals; it must not feel snappy at speed. Hands off, swings are unchanged.
 
 ### 🔴 Stoat: the reticle rests straight ahead, the bend follows the tilt (`claude/stoat-rest-straight`, 2026-12-10, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN
 

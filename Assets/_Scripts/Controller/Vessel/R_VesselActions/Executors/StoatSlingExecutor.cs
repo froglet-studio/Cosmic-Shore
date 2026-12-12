@@ -149,6 +149,7 @@ namespace CosmicShore.Gameplay
         float _passSeconds;         // ...and its length
         float _pairPush;            // the forward push the pass has earned so far, 0..1 (0 with one hole)
         float _correct;             // the left stick's eased push with (+) or against (-) the swing's turn, -1..1
+        float _correctScale = 1f;   // the correction's time scale for the swing's turn rate (SwingCorrectRateScale); kept for the tail
         Vector3 _turnRate;          // the hull's eased turn, axis × degrees a second (the simulating machine; Turn)
 
         bool AnyHoleUp => _swing[0].Up || _swing[1].Up;
@@ -518,6 +519,7 @@ namespace CosmicShore.Gameplay
                     _swinging = true;
                     _passNet = Vector3.zero;
                     _passPulled = _passSeconds = _pairPush = _correct = 0f;
+                    _correctScale = 1f;
                     // Time 5, Chain: a swing started while the last throw is still fading gets that throw's speed back.
                     _chained = config.ChainsSwings(_status) && StoatSlingMath.ChainKeeps(_momentumAge, config.MomentumSeconds);
                     if (_chained) _momentumAge = 0f;
@@ -573,7 +575,12 @@ namespace CosmicShore.Gameplay
                 // a little more. Eased, so a jab never ends a swing in a frame; the throw is one-way, so it cannot flicker.
                 if (!autopilot)
                 {
-                    _correct = StoatSlingMath.EaseCorrect(_correct, SwingCorrectTarget(hull, left, right), dt, config.SwingCorrectEaseSeconds);
+                    // Its times follow the swing's turn rate, so it answers in the same angle of turn at any speed.
+                    float pullRate = Mathf.Min(config.SwingDegreesPerSecond, Mathf.Max(
+                        left.Pulling ? StoatSlingMath.SwingPullRate(speed, left.Distance) : 0f,
+                        right.Pulling ? StoatSlingMath.SwingPullRate(speed, right.Distance) : 0f));
+                    _correctScale = StoatSlingMath.SwingCorrectRateScale(pullRate, config.SwingCorrectReferenceRate);
+                    _correct = StoatSlingMath.EaseCorrect(_correct, SwingCorrectTarget(hull, left, right), dt, config.SwingCorrectEaseSeconds * _correctScale);
                     left.Want = StoatSlingMath.SwingCorrectWant(left.Want, _correct, config.SwingCorrectCut, config.SwingCorrectAdd);
                     right.Want = StoatSlingMath.SwingCorrectWant(right.Want, _correct, config.SwingCorrectCut, config.SwingCorrectAdd);
                 }
@@ -586,7 +593,9 @@ namespace CosmicShore.Gameplay
             var net = StoatSlingMath.SwingStep(ref left, ref right, speed, config.SwingDegreesPerSecond, config.PairStraighten,
                 config.PairFullBalance, config.PairPresenceReach, dt, out float pulled, out var raw);
             // The hull follows the holes' turn smoothly (Yash, 2026-12-04: "gradual slurping").
-            Turn(transformer, hull, dt > 1e-6f ? net / dt : Vector3.zero, dt);
+            // Against the stick the hull turns at a share of the swing's rate, and answers sooner (0 correction, and every AI: as it was).
+            Turn(transformer, hull, (dt > 1e-6f ? net / dt : Vector3.zero) * StoatSlingMath.SwingCorrectTurnShare(_correct, config.SwingCorrectRateCut), dt,
+                StoatSlingMath.CorrectedTailSeconds(config.SwingEaseSeconds, _correct, config.SwingCorrectTailCut, _correctScale));
             _passNet += raw;       // the push reads the raw pulls: a clean line still earns more
             _passPulled += pulled;
             _passSeconds += dt;
@@ -643,8 +652,8 @@ namespace CosmicShore.Gameplay
             {
                 _correct = StoatSlingMath.EaseCorrect(_correct, StoatSlingMath.SwingCorrectTarget(
                     hull.TransformDirection(_pathfinder.StickTurnAxis()), _turnRate.normalized, config.SwingCorrectDeadZone,
-                    config.SwingCorrectCurve), dt, config.SwingCorrectEaseSeconds);
-                ease = StoatSlingMath.CorrectedTailSeconds(ease, _correct, config.SwingCorrectTailCut);
+                    config.SwingCorrectCurve), dt, config.SwingCorrectEaseSeconds * _correctScale);
+                ease = StoatSlingMath.CorrectedTailSeconds(ease, _correct, config.SwingCorrectTailCut, _correctScale);
             }
             Turn(transformer, hull, Vector3.zero, dt, ease);
             if (_turnRate.sqrMagnitude < 1e-2f) _turnRate = Vector3.zero;

@@ -670,6 +670,40 @@ Yash confirmed the artifact and said "all recommended, let's play it", with two 
       notice. The hook was checked and is wired. The numbers above are the raised ones; each row says what it was.
     - Not flown at the raised numbers. Only the editor can judge whether 110 degrees reads as speed or as a fish-eye on a
       phone screen.
+19. **The correction works the same at any turn speed** (Yash, 2026-12-12, after flying decisions 16 and 17: "still it
+    is hard to recorrect direction during a high speed turn, we need to be able to redirect correctly during any turn
+    speeds").
+
+    **Why it weakened with speed.** Every part of the correction was a TIME: the stick was followed over 0.12 s, and the
+    turn coasted for 0.08 s after the hole let go. Degrees are rate x time, so the faster the swing turned, the further
+    the hull ran on after the same push: about 11 degrees in a swing turning 60 a second, 18 at 100, and 29 to 30 at 174
+    to 180, which is where nearly every Stoat swing turns (the hole's pull is capped at 180). The stick's own steering
+    is a fixed 60 degrees a second too, so it also counted for less the faster the hole turned you.
+
+    | Number (`StoatSlingConfig.asset`, both new) | Value | What it does |
+    |---|---|---|
+    | `swingCorrectReferenceRate` | 100 | the correction's times are for a swing turning this fast; a faster swing gets them shorter and a slower one longer, so they are the same ANGLE of turn at any rate (held between a quarter and twice) |
+    | `swingCorrectRateCut` | 0.5 | a full push against the turn also takes this share of the swing's own turn rate away at once: an effect in degrees a second that grows with the swing |
+
+    | Degrees the hull still turns after a full counter-push (the hole half way through a 180) | Before | Now |
+    |---|---|---|
+    | swing turning 60 a second | 11 | 16 |
+    | 100 a second | 18 | 17 |
+    | 174 a second (an ordinary swing) | 29 | 19 |
+    | 180 a second (the cap, top speed) | 30 | 19 |
+
+    (The executor's steps run in a test, `ACounterPush_StopsTheTurnInTheSameAngle_AtAnyTurnSpeed`, without the stick's
+    separate steering, which takes a few more degrees off; not measured in play.) Pushed earlier or later in the swing
+    it is 17 to 20 degrees.
+
+    - **Still smooth.** Nothing is instant: at 174 a second the stick is followed over 0.07 s and the turn eases out
+      over 0.05 s, about 4 and 3 frames. In degrees of turn the shape is the one decision 17 has at 100 a second.
+      A slow swing is now a little softer than it was (16 against 11), the price of one angle everywhere.
+    - Hands off, and for every AI, the swing is exactly as it was: every new term is x 1 at no correction.
+    - **To nudge:** `swingCorrectReferenceRate` (lower stops every swing in fewer degrees, and sharper: 80 gives about
+      15), `swingCorrectRateCut` (higher slows the turn harder the moment you push), `swingCorrectTailCut`.
+    - Not changed: the stick's own steering in a swing stays a fixed rate (`swingSteerGain`); it also steers out of the
+      swing's plane, so scaling it with the hole's rate would change ordinary steering.
 
 ---
 
