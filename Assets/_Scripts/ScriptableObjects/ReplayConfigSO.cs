@@ -28,9 +28,9 @@ namespace CosmicShore.ScriptableObjects
 
         [Header("Auto record")]
         [Tooltip("The master switch: off, no match records itself, whatever the fields below say, so a match pays " +
-                 "nothing for replays. Off for now, for performance (Yash, 2026-12-02); tick it (or make the code " +
-                 "default true) to bring recording back. Replays already saved can still be watched.")]
-        [SerializeField] bool recordMatches = false;
+                 "nothing for replays. On (Yash, 2026-12-12: \"turn replay recording back on\"; it was off from " +
+                 "2026-12-02 for performance). Untick to stop recording; replays already saved can still be watched.")]
+        [SerializeField] bool recordMatches = true;
 
         [Tooltip("Every match of every mode records itself from Go to the end of the turn, on every peer that " +
                  "plays it (Yash, 2026-10-26: \"any game mode I play, it should be automatically recorded\"). " +
