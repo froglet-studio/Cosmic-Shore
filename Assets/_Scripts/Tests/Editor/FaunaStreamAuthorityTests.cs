@@ -69,6 +69,34 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void TheStreamFliesLightFaunaAndBoidsButNotShapeshiftersOrColonies()
+        {
+            // The audit's dead-opt-in rule (Audit Stray Network Objects): an opt-in on a class the stream does not fly
+            // yet would make guests skip a species their puppets cannot show.
+            var made = new System.Collections.Generic.List<UnityEngine.GameObject>();
+            T Make<T>() where T : Fauna
+            {
+                var go = new UnityEngine.GameObject(typeof(T).Name);
+                made.Add(go);
+                return go.AddComponent<T>();
+            }
+            try
+            {
+                Assert.IsTrue(FaunaNetworkSync.StreamFlies(Make<LightFauna>()));
+                Assert.IsTrue(FaunaNetworkSync.StreamFlies(Make<GrownFauna>()));
+                Assert.IsTrue(FaunaNetworkSync.StreamFlies(Make<Boid>()));
+                Assert.IsTrue(FaunaNetworkSync.StreamFlies(Make<BeeFauna>()));
+                Assert.IsFalse(FaunaNetworkSync.StreamFlies(Make<ShapeshifterFauna>()), "a shapeshifter needs its form on the stream first (S4)");
+                Assert.IsFalse(FaunaNetworkSync.StreamFlies(Make<WormFauna>()), "a colony needs its topology on the stream first");
+                Assert.IsFalse(FaunaNetworkSync.StreamFlies(null));
+            }
+            finally
+            {
+                foreach (var go in made) UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
         public void AnUnsetPaletteResolvesToTheConfigsOwnVariant()
         {
             Assert.AreEqual(-1, FaunaPopulationSync.ResolvePaletteIndex(null, null));
