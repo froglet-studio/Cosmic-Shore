@@ -7416,12 +7416,10 @@ then a two-fold, and the struts follow it:
   place sinks into the lattice node its plant-of-origin would have had as a heart, and one with no
   strut to receive rises out of that node. Struts set off in whole symmetric sets: five on the
   five-fold breath, three on the three-fold, two on the two-fold.
-- **Cages decide the states.** An edge of a complete rhombic triacontahedron (60 edges) and an edge
-  of a complete rhombic icosahedron (40 edges) each wear a state, bare otherwise, and a strut takes
-  its new state when it arrives. Garrett, 2026-12-11: triacontahedra make DANGER and icosahedra
-  make SHIELD (the other way round raised more shields per second);
-  `BreathingCrystalConfigSO.triacontahedraMake` / `icosahedraMake` swap them. All six transitions
-  between the three states occur every lap.
+- **Cages decide the states.** A strut on a complete cage wears a state, bare otherwise, and takes
+  its new state when it arrives. Which cage, and which state, is the element's (37.16, which
+  replaced the first cut's rule of triacontahedra for danger and icosahedra for shield on every
+  crystal).
 - **The loop closes.** After 69.4 s the crystal is strut for strut and state for state what it was.
 
 **The numbers** (`python3 Tools/Build/breathing_crystal_bake.py`):
@@ -7429,18 +7427,17 @@ then a two-fold, and the struts follow it:
 | | |
 |---|---|
 | struts at rest / at the fullest moment | 2,766 / 2,876, on 4,096 places |
-| at rest: bare / shield / danger | 1,136 / 165 / 1,465 |
-| growth | 4,601 entries over 14.9 s of timeline |
-| loop | 69.4 s, 14,776 entries (213 a second): 3,408 glides, 890 rises, 890 sinks, 9,588 state changes |
-| table | 242 KB, one copy for every crystal in the game |
+| growth | 14.9 s of timeline |
+| loop | 69.4 s: 3,408 glides, 890 rises, 890 sinks, and the element's state changes (37.16) |
+| table | one for each element, 208 to 294 KB, one copy for every crystal of that element |
 
 **How it runs.** Nothing is decided at play time.
 
 - `Tools/Build/breathing_crystal_bake.py` computes the whole life once and checks itself: at eight
   checkpoints the struts are exactly the lattice's (none missing, none extra), a per-strut replay
   never contradicts itself, and the loop closes. `author_breathing_crystal_assets.py` packs it as
-  `Resources/BreathingCrystalTable.bytes` (`BreathingCrystalTable`, checksummed; a damaged file is
-  refused and the species simply does not grow).
+  `Resources/BreathingCrystalTable_{Element}.bytes` (`BreathingCrystalTable.For(element)`,
+  checksummed; a damaged file is refused and the species simply does not grow).
 - `BreathingCrystalPlayer` is a cursor on that table: growth once, then the loop for ever. It
   holds one byte a place and allocates nothing.
 - `BreathingCrystalFlora` (a `Flora`) turns the cursor's four orders into prisms: stand up, draw
@@ -7453,14 +7450,15 @@ then a two-fold, and the struts follow it:
   out holds its clock at that moment and carries on next frame, so an overloaded device sees a
   slower breath, never a torn one. A symmetric set of moves is never split; a burst of state
   changes may be. New prisms are rationed (`newStrutsPerSecond`, 300) and crystals grow one after
-  another. The `breathe` console command (`on | off | auto | pace <n> | weight <0..1>`) reports and
-  steers it; `breathe pace 0` holds every crystal still.
+  another. The `breathe` console command (`on | off | auto | pace <n> | weight <0..1> | bud`)
+  reports and steers it; `breathe pace 0` holds every crystal still.
 
 **What it is not.** It grows no spindles and does not sway: it stands on its struts and one
 heart at the founder (`LifeForm.DiesWithoutSpindles`). Its element shapes its struts and sets its
 lattice scale exactly as the quasicrystal's does, but the element's own armour laws are off
 (`Flora.ElementArmsLeaves`): the cages are the only thing that arms or shields a strut. It never
-seeds a daughter. A strut a pilot destroys is regrown out of its node a few at a time
+seeds a daughter onto its own lattice; it buds a whole new crystal beside itself (37.16). A strut a
+pilot destroys is regrown out of its node a few at a time
 (`regrowPerTick`); a strut a pilot carries off is let go. Killing the heart kills the crystal as
 any plant.
 
@@ -7488,8 +7486,68 @@ fold on a real prism, the profiler, a device. The dials ship unprofiled.
 **Known limits.** A glide's collider is at the destination from its first frame. The cell's
 density grids are not re-filed by a glide. A strut gliding across the edge of the view may pop,
 because culling uses where it is going. A shield draws as a long octahedron (PRISM_ANIMATION 4.8),
-so a shielded icosahedron may read as a tangle. Nearly half a crystal is danger prisms. Twelve
-crystals are 34,000 prisms in one cell.
+so a shielded cage may read as a tangle. Twelve crystals are 34,000 prisms in one cell.
+
+### 37.16 One cage for each element, and a crystal that buds new crystals (Dec 2026)
+
+Garrett, 2026-12-12, of the browser model that showed it: *"Mass should shield Rhombohedrons, thin
+only; Charge should make the icosahedrons dangerous; space should make dodecahedrons shielded; time
+should make triacontahedrons dangerous"*, and of the two species: one *"reproduces into a single
+growing crystal the other produces new spherical bushes at new orientations so they remain their
+own spherical bushes. both should keep their spacing"*. Then: *"the budding can reproduce much
+slower."* The breathing crystal is the one that buds bushes.
+
+**The element picks the cage.** The struts of every breathing crystal move the same way (37.15);
+what differs is the one kind of cage a crystal watches and the one state it wears on it. A cage is
+a zonohedron on some of the lattice's six strut directions, and it counts only while every one of
+its edges stands.
+
+| Element | Cage | Directions / edges / orientations | State | Complete at rest | Struts in the state at rest | State changes in a lap | Loop entries a second |
+|---|---|---|---|---|---|---|---|
+| Mass | thin rhombohedron | 3 / 12 / 10 | shield | 190 | 1,640 of 2,766 | 15,574 | 299 |
+| Charge | rhombic icosahedron | 5 / 40 / 6 | danger | 22 | 700 | 9,021 | 205 |
+| Space | rhombic dodecahedron | 4 / 24 / 15 | shield | 100 | 1,691 | 13,232 | 265 |
+| Time | rhombic triacontahedron | 6 / 60 / 1 | danger | 33 | 1,465 | 6,165 | 164 |
+
+- A crystal has two states now, bare and its element's, so two of the six transitions occur on any
+  one crystal. All three states are on screen only where crystals of two kinds stand together.
+- The bake runs once for each element and writes four tables,
+  `Resources/BreathingCrystalTable_{Mass,Charge,Space,Time}.bytes` (table version 2: the header
+  names the cage family). `BreathingCrystalTable.For(element)` loads each on first use; an element
+  with no rule of its own breathes as Time does. A crystal's element is read once, as it is planted.
+- The four states are dials on `BreathingCrystalConfigSO` (`massMakes`, `chargeMakes`, `spaceMakes`,
+  `timeMakes`); the cage each element watches is baked and is changed in
+  `breathing_crystal_bake.py` (`ELEMENT_FAMILY`).
+- Mass and Space raise and drop shields, the dearer change, and at the two highest rates. The frame
+  budget of 37.15 still holds, so the cost of too many is a slower breath. Unprofiled.
+
+**Budding.** A grown crystal asks to bud once every `lapsPerBud` breaths (4, about four and a half
+minutes; 0 never buds). The bud is a whole new crystal of the same species and element:
+
+- it stands one diameter and `budGapEdges` (1.2 edge lengths) from its parent's centre, in a
+  direction drawn at random; up to `budTries` (24) directions are tried, and a place is taken only
+  if the whole crystal is inside the membrane, outside a control-zone nucleus, and clear of every
+  other breathing crystal by the same gap (`BreathingCrystals.IsClear`);
+- it is turned to an orientation drawn at random, so no two bushes line up, and it keeps that turn
+  (`Plant` only turns a crystal that was spawned unturned; another peer's copy of a crystal arrives
+  already turned the same way);
+- it goes through the one flora spawn path (`Flora.TrySpawnOneOffspring`), so the species' live cap
+  and the cell's planting switch apply. A crystal that finds no room waits its breaths again.
+
+`breathe bud` asks every grown crystal to bud now. The Spawn Matrix species may hold three crystals
+an element, so a founder buds twice. The twelve of the Breathing Crystals cell are one crystal a
+species (cap 1) and never bud there.
+
+**Verified outside Unity only.** The bake's self-checks pass for all four elements (eight lattice
+checkpoints, the replay, the loop closing, both state changes occurring). Seven logic tests of
+`BreathingCrystalTests` pass against the shipped sources under stand-ins, among them that the four
+tables agree on every place and differ in the cage family. The flora, driver and cursor together
+under stand-ins, one founder of each element: every crystal breathed whole in its element's state;
+three budded on their own after four breaths (at 289 to 313 s) to the stand-in cap of seven; each
+bud stood exactly the gap clear of its parent, inside the membrane, turned; the cap then refused
+more; after a vandal and a hold, every one of 19,781 struts stood in its place in the right state;
+0 B allocated over 1,200 breathing frames. `unity_refcompile` shows no error in any changed file,
+player and editor. **Not run:** anything in the editor.
 
 ---
 
@@ -13673,3 +13731,91 @@ Which invariants it touches, and how each holds:
 A bite runs on the machine that simulates fauna only (`FaunaNetworkSync.IsSimAuthority`), one walk of the members per
 bite, never per frame. Below Charge 5 the same latch kills one small creature by the same `Predated`; it never
 targets a population's anchor or a creature inside its spawn grace.
+
+---
+
+## 71. The shapeshifters: a fauna whose body is a state, and a cell of nothing else (Garrett, 2026-12-12)
+
+> "the fauna ladder and the mesh genomes ... hybridized into a single robust solution that becomes a special class of
+> shapeshifting fauna", then "lets get it fully fleshed out and into cosmic shore ... a new cell in the cell selector
+> that is 100% shapeshifters including a random kaiju the swims around the cell".
+
+Design and measurements: `Docs/Studios/SHAPESHIFTERS.md` (section 12 is the game). Skills: `/shapeshifter`,
+`/shapeshifter-sync`. **Compiled against Unity's reference assemblies; not opened in the editor** (hand tests in
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`).
+
+### 71.1 What it is, in this system's terms
+
+A `ShapeshifterFauna` is a `LightFauna`: one heart, one to twenty body prisms, the same swimming, senses, diet and
+death as any other. What is its own is that its BODY is built at run time from a library
+(`Assets/_SO_Assets/Shapeshifters/ShapeshifterLibrary.bytes`: every body of the fauna ladder as a mesh genome in one
+correspondence, each prism's seat, and the lines between bodies with the least seconds each may take). At rest it is
+one of those bodies; it drifts to a neighbour of the same prism count, steps down when a prism is destroyed, and steps
+up when it has eaten 16 volume. The size ladder's rule ("as prisms are killed, a fauna morphs into the fauna that
+matches its prism count") is the mechanic.
+
+A KAIJU is a colony, on the worm colony's pattern: a heartless anchor (`ShapeshifterColony`) and 50 to 100 members
+(`ShapeshifterMember`), each a lifeform with its own heart and a body that is one colony part. When a member dies the
+rest close ranks into the layout the library holds for the new count.
+
+### 71.2 The invariants, one by one
+
+- **Continuity of existence.** A change is a continuous walk between two bodies; a grown prism is born at the heart
+  and rides to its seat; a prism the new body has no seat for is left as a skeleton, never destroyed; a change of size
+  eases with the skin. A change is never interrupted. Kaiju members are born a few a frame, head first.
+- **No imposed death.** A shapeshifter dies when its last prism does (the base rule, unchanged) and in no other way:
+  it does not starve (`starvationSeconds 0`, its cell grows no food) and has no lifespan.
+- **No domain asymmetry.** None added: domain comes from the spawner as for every fauna.
+- **Wither-to-crystal and mass conservation.** Every free shapeshifter and every colony member drops its one heart.
+  A step up creates a prism from eaten volume: 16 volume in, one prism out (the body's own prisms are not nominal
+  size, so this is a rate, not an exact exchange; the same is true of every fauna that grows).
+- **Volume is the spine.** The cell's ladder rides the measured standing volume of the free shapeshifters' bodies
+  (71.4). The kaiju swims outside the membrane and is not the cell's mass.
+- **One heart a lifeform; a colony root is heartless.** Held by `ShapeshifterTests` and the heart-collection gate.
+- **Endogenous selection only.** No fitness is scripted. Which body a shapeshifter is follows from what it lost and
+  what it ate. Its drift between same-count bodies is random, and is the one thing here that is not earned.
+- **Conversion mints a heart.** `TryConvert()` gives birth to the real species where the shapeshifter rests and the
+  shapeshifter is devoured into it (`Predated`), which leaves its own heart behind as any predation does. One
+  shapeshifter in, one fauna and one loose heart out. **This is the owner's to accept or change** before any artifact
+  calls it; nothing in the game calls it today.
+
+### 71.3 The one change to shared code
+
+`Fauna.NotifyFed` calls a new `protected virtual void OnFed(float volume)` before `TryReproduce`. It is empty on the
+base class, so no existing fauna changes. It exists so a body that grows on what it eats can hear a meal without
+overriding the feeding path.
+
+### 71.4 The Shapeshifters cell
+
+`Tools/Build/author_shapeshifter_cell.py` (with `--check`) authors it: no flora, no environment, 6 free shapeshifters
+of each element (floor = cap, `FeedsPerOffspring 0`) and 1 kaiju whose element is rolled at birth (`SpreadElements`).
+It is in Menu_Main's `Cell.CellConfigs`, which is the Cell Selector's list.
+
+- **Each form is its species' own size in its element** (the library's element scales: a Mass body grown until its
+  heart's swing clears its shields, a Space body 1.6477 times that; shipped species from their own configs). The
+  configs state no body scale. Sizes run from 1 to 7.5 (Mass) and 1.65 to 12.4 (Space) times the Time-space body.
+- **The ladder.** A shapeshifter's volume is a state, so the generator draws the cell's standing volume 20,000 times
+  as the game draws a newborn: median 6,001, mean 8,946, under 36,362 ninety-nine times in a hundred. The baseline is
+  that last number (rounded to 36,000) plus the freestyle trail deltas: Restless at 47,200 volume, Frenzy at 93,600.
+  The cost of a baseline that high is that at the median a pilot must lay about 41,000 volume before the cell turns
+  Restless, against 11,200 in a cell with a fixed baseline.
+- **Colliders (the hard gate).** 248 always on (two a heart: 24 free and 100 members). Prism colliders are live only
+  within 200 u of a vessel or a shot (`PrismColliderLodManager`); the most kaiju prisms inside one such bubble is 224
+  (the Kraken), and four of the largest free bodies beside one vessel add 80: 552 against 1,200. With the collider LOD
+  switched off the cell would hold about 2,500, so this cell depends on it.
+- **The kaiju's orbit.** Radius = the larger of (membrane radius x 1.15 + the body's half width) and (its length /
+  (2 pi x 0.85)), so its nearest edge clears the membrane and its head never meets its tail: 1,700 to 5,400 u for
+  the three kaiju at 50 to 100 crystals.
+
+### 71.5 Keeping it current
+
+A new or reshaped fauna reaches the shapeshifters through one command,
+`python3 Tools/Build/fauna_kit/shapeshifter/sync.py run`, and `sync.py --check` fails while any ladder body or any
+game fauna species is not a form. 22 of the game's 23 fauna species with element configs are forms; the Whale is in
+the library as a colony.
+
+### 71.6 Not built
+
+No trigger for conversion (extinction and restoration are a proposal); no swarm that fuses into a giant; no galaxy
+rarity rule in any spawn profile; shapeshifters in no other cell; no replication (a shapeshifter is for worlds one
+simulation owns).

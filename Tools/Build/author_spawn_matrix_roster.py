@@ -253,7 +253,7 @@ DESCRIPTIONS = {
     "Quasicrystal": "A colony of 110-strut stars of a lattice that never repeats, budding outward. Space "
                     "struts run long, Mass beams short.",
     "Breathing Crystal": "One whole crystal of about 2,800 struts on a lattice that never repeats. Its struts "
-                         "glide between places in sets of five, three and two; closed cages turn to shield and danger.",
+                         "glide between places in sets of five, three and two; each element arms one kind of closed cage.",
     "Branching": "A tree that grows toward the cell's crystal, forking two or three ways at up to 60 "
                  "degrees, with up to 5,000 leaves.",
     "Cacti": "An upright trunk throwing five to nine right-angle arms per node, slowly crusted with "

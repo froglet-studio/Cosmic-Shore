@@ -8,6 +8,8 @@
   python3 Tools/Build/froglet_atlas self-test        # the checks refuse what they must
   python3 Tools/Build/froglet_atlas terms [--write] [--strict]   # the glossary (Docs/LoopAtlas/glossary.yaml)
   python3 Tools/Build/froglet_atlas schemes [--write]  # colour schemes: the game's colour sets on every page
+  python3 Tools/Build/froglet_atlas know DIR         # the dictionary's lookup files for a built site (web/KNOW.md)
+  python3 Tools/Build/froglet_atlas music DIR        # the game's soundtrack for the website's player, in DIR/music/
 
 Contract: Docs/LoopAtlas/VIEWS.md. Words: Docs/LoopAtlas/GLOSSARY.md. How to add a view, lens, workbench or tool:
 Docs/LoopAtlas/CONTRIBUTING.md.
@@ -528,6 +530,50 @@ def write(views: list[fa.View], out: Path, xref: dict, guest: bool = False):
     return index
 
 
+# What a Guest never gets from the full site's views/ (Garrett 2026-12-11, web/PORT.md "Sensitive content"): the Tasks
+# snapshot, For you and the roster. _guest/ holds only guest.WEB_GUEST_VIEWS, so none of these is ever copied; the
+# names stay for the leak check.
+WEB_GUEST_LEFT_OUT = ("tasks-data.json", "foryou", "access.json")
+
+
+def write_web_guest(views: list, xref: dict, out: Path, html_dir: Path) -> list[str]:
+    """The site's copy for Guests, html_dir/_guest/: only the views in guest.WEB_GUEST_VIEWS (Garrett 2026-12-12:
+    guests see only Onboarding for now; Tadpoles and up see everything), written as the guest map writes them
+    (guest.py), with their cross-references, shelves and tour steps, and know/ (the dictionary) built from it. The
+    Worker serves it below Tadpole for every path that is not the page shell (web/server/src/index.js guestSafe).
+    Strips `views` in place, so it runs last. Returns what leaked, as problems."""
+    import tempfile  # noqa: PLC0415
+    from froglet_atlas import guest as guest_build, know  # noqa: PLC0415
+    g = html_dir / "_guest"
+    if g.exists():
+        shutil.rmtree(g)
+    guest_build.strip(views, xref)
+    guest_build.only(views, xref, guest_build.WEB_GUEST_VIEWS)
+    with tempfile.TemporaryDirectory() as td:
+        write(views, Path(td) / "views", xref, guest=True)
+        aj = Path(td) / "views" / "atlas.json"
+        idx = json.loads(aj.read_text(encoding="utf-8"))
+        idx["shelves"] = guest_build.only_shelves(idx.get("shelves") or [], guest_build.WEB_GUEST_VIEWS)
+        aj.write_text(json.dumps(idx, separators=(",", ":"), ensure_ascii=False))
+        for f in ("workbenches.json", "scenes.json"):  # the workbenches and test scenes are for Tadpoles and up
+            (Path(td) / "views" / f).unlink(missing_ok=True)
+        shutil.copytree(Path(td) / "views", g / "views")
+    try:
+        know.write(g)
+    except Exception as e:  # noqa: BLE001  as for the full site: the lookup API answers 503 without it
+        print(f"_guest/know/ not written: {e}")
+    bad = guest_build.web_guest_leaks(g)
+    bad += [f"_guest/views/{n} is in the guest copy" for n in WEB_GUEST_LEFT_OUT if (g / "views" / n).exists()]
+    for f in (g / "know").rglob("*.json") if (g / "know").is_dir() else []:
+        txt = f.read_text(encoding="utf-8", errors="ignore")
+        if '"fy:' in txt or '"approval:' in txt or '"handoff:' in txt:
+            bad.append(f"{f.relative_to(html_dir)} holds an fy:, approval: or handoff: id")
+    n = sum(1 for f in g.rglob("*") if f.is_file())
+    print(f"guest copy: {n} files in _guest/ ({sum(f.stat().st_size for f in g.rglob('*') if f.is_file()) / 1e6:.1f} MB),"
+          f" views: {sorted(v.id for v in views)}")
+    return bad
+
+
 def copy_record_images(out: Path, html_dir: Path, shrink: int = 200) -> int:
     """Each record's pictures and mesh (`img`, `tx`, `mesh`) are copied beside the page."""
     n = 0
@@ -687,6 +733,23 @@ def write_web_extras(html_dir: Path, code: Path, model) -> None:
         idx["web"] = True
         idx.pop("pics", None)
         aj.write_text(json.dumps(idx, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    app = fa.ATLAS / "web" / "app"  # the website front end (web/WEBSITE.md): /app/, reading the same views/ files
+    if app.exists():
+        shutil.rmtree(html_dir / "app", ignore_errors=True)
+        shutil.copytree(app, html_dir / "app")
+        idx = html_dir / "app" / "index.html"
+        idx.write_text(idx.read_text(encoding="utf-8").replace('<meta name="atlas-base" content="">',
+                                                               '<meta name="atlas-base" content="../">', 1), encoding="utf-8")
+        try:  # the game's soundtrack for the website's player (froglet_atlas/music.py); the site works without it
+            from froglet_atlas import music  # noqa: PLC0415
+            music.write(html_dir / "app")
+        except Exception as e:  # noqa: BLE001
+            print(f"app/music not written: {e}")
+    try:  # the dictionary: every record by id, the search index and the glossary for /api/find, /api/node, /mcp
+        from froglet_atlas import know  # noqa: PLC0415
+        know.write(html_dir)
+    except Exception as e:  # noqa: BLE001  the site works without it; the lookup API answers 503
+        print(f"know/ not written: {e}")
     files = [f for f in html_dir.rglob("*") if f.is_file()]
     big = [f for f in files if f.stat().st_size > 25 * 1024 * 1024]
     print(f"web site: {len(files)} files, {sum(f.stat().st_size for f in files) / 1e6:.0f} MB"
@@ -1028,6 +1091,17 @@ def self_test() -> int:
             (Path(tmp) / "Docs/claude/principles.json").write_text(json.dumps(led))
             if canon.check_ledger_duplicates(c, Path(tmp)):
                 bad.append("ledger-duplicates counted a superseded entry")
+        # canon-ownership: a repo with the notice and clean canon is quiet; an open grant on lore is found
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "Docs/Lore").mkdir(parents=True)
+            (Path(tmp) / "README.md").write_text("Story is Froglet's: Docs/Canon/OWNERSHIP.md")
+            (Path(tmp) / "Docs/Lore/world.yaml").write_text("entries: []\n")
+            if canon.check_canon_ownership(c, Path(tmp)):
+                bad.append("canon-ownership flagged a clean repository")
+            (Path(tmp) / "Docs/Lore/world.yaml").write_text("license: CC-BY-4.0\nentries: []\n")
+            (Path(tmp) / "README.md").write_text("Code is MIT.")
+            if len(canon.check_canon_ownership(c, Path(tmp))) != 2:
+                bad.append("canon-ownership missed an open license on lore or a README without the notice")
     except (OSError, ValueError, KeyError) as e:
         bad.append(str(e))
     print(("  ok   " if not bad else "  FAIL ") + "canon: the committed canon validates, a broken finding is refused, "
@@ -1139,8 +1213,8 @@ def self_test() -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="froglet_atlas", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "fetch-history", "insights", "labs", "list", "schemes", "self-test", "terms", "visuals"])
-    ap.add_argument("who", nargs="?", help="access: one person, by name or id")
+    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "fetch-history", "insights", "labs", "list", "schemes", "self-test", "terms", "visuals", "know", "music"])
+    ap.add_argument("who", nargs="?", help="access: one person, by name or id; know: the built site's folder")
     ap.add_argument("--write", action="store_true", help="terms: rewrite GLOSSARY.md from glossary.yaml; schemes: regenerate page/schemes.html and sync every page")
     ap.add_argument("--strict", action="store_true", help="terms: fail on any phrase to avoid; canon: fail on a departure no finding carries")
     ap.add_argument("--only", help="comma-separated view generators to run")
@@ -1173,6 +1247,12 @@ def main(argv=None) -> int:
     if a.cmd == "terms":
         from froglet_atlas import glossary
         return glossary.run(write=a.write, strict=a.strict)
+    if a.cmd == "know":  # the dictionary's lookup files (know.py, web/KNOW.md) for a site already built
+        from froglet_atlas import know  # noqa: PLC0415
+        return know.main([a.who] if a.who else [])
+    if a.cmd == "music":  # the game's soundtrack for the website's player (music.py, web/WEBSITE.md): DIR/music/
+        from froglet_atlas import music  # noqa: PLC0415
+        return music.main([a.who] if a.who else [])
     if a.cmd == "fetch-history":  # the committed history snapshot (history_snapshot.py): People, Time, Worked on
         from froglet_atlas import history_snapshot  # noqa: PLC0415
         return history_snapshot.run(github=not a.no_github)
@@ -1324,6 +1404,12 @@ def main(argv=None) -> int:
                 return 1
     if getattr(a, "web", None):
         write_html(out, Path(a.web), web=True)
+        if not a.guest:  # a Guest's copy of the views and the dictionary (web/PORT.md "Sensitive content")
+            bad = write_web_guest(views, xref, out, Path(a.web))
+            for e in bad[:20]:
+                print("  ERROR guest copy: " + e, file=sys.stderr)
+            if bad:
+                return 1
     return 0
 
 

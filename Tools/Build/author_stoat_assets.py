@@ -124,6 +124,8 @@ BODY_MATERIAL = "54e78ce17120fe641904833c11bc1210"   # BlueBaseVesselMaterial  (
 ACCENT_MATERIAL = "539a8c65974bf0b48aae77d83884c13b" # GreenAccentVesselMaterial (slot 1, repainted to the domain)
 # Asset guids (from the .asset.meta files).
 SLING_CONFIG = "e79a09360967428cb727002bd123383a"
+# The chase camera's three distances (Docs/Stoat/CONTROLS_PLAN.md decision 18, Yash 2026-12-12): hand-tuned, not generated.
+CHASE_CAMERA_CONFIG = "c459d359dc354a3f8789404d04d20b42"
 SLING_LEFT = "5c382e0def5b45d7b1230d75e8be082b"   # still authored; bound to nothing since the neck latch took LT (2026-12-10)
 # The neck latch (Charge, LT; R_VesselActions/STOAT_LATCH.md, Yash 2026-12-10). It took the ripple executor's slot on
 # the prefab (RIPPLE_EXECUTOR_ID): the ripple is retired from the kit, its files stay until the swing stops naming them.
@@ -245,6 +247,7 @@ def executor_blocks(prism_controller_id: str) -> str:
         "  m_Name: \n"
         "  m_EditorClassIdentifier: \n"
         f"  config: {{fileID: 11400000, guid: {SLING_CONFIG}, type: 2}}\n"
+        f"  chaseCamera: {{fileID: 11400000, guid: {CHASE_CAMERA_CONFIG}, type: 2}}\n"
         f"--- !u!114 &{STOP_EXECUTOR_ID}\n"
         "MonoBehaviour:\n"
         "  m_ObjectHideFlags: 0\n"

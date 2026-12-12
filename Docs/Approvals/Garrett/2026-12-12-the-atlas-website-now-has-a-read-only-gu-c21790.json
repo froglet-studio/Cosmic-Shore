@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-12-the-atlas-website-now-has-a-read-only-gu-c21790",
+  "to": "Garrett",
+  "by": "Shombith",
+  "date": "2026-12-12T14:20:01+00:00",
+  "area": "the atlas website's roles (viewing is roster-only)",
+  "summary": "The atlas website now has a read-only guest door: anyone with the link can press Continue as a guest and read every view as View, writing nothing (no notes, passes, saved views, moments or presence). The roster in model/access.yaml is unchanged; the door is the Worker setting ATLAS_GUEST, which can be set to off or given a code.",
+  "why": "Shombith, 2026-12-12: 'We can have a guest account as well for just read'; asked who the door lets in, he chose anyone with the link.",
+  "branch": "claude/project-thread-mmh0pj",
+  "lane": "loop-atlas",
+  "commit": "c9a80f06a",
+  "paths": [
+    "Docs/LoopAtlas/web/atlas-rules.js",
+    "Docs/LoopAtlas/web/server/src/auth.js",
+    "Docs/LoopAtlas/web/server/wrangler.toml"
+  ]
+}

@@ -525,8 +525,27 @@ namespace CosmicShore.Gameplay
         /// takes <paramref name="cut"/> of <paramref name="seconds"/> away, so the hull stops turning sooner (Yash,
         /// 2026-12-12: "I can't stop earlier, it still turns me lot more than I want to"). No push, or a push with the
         /// turn: <paramref name="seconds"/> unchanged.</summary>
-        public static float CorrectedTailSeconds(float seconds, float correct, float cut) =>
-            Mathf.Max(0f, seconds) * (1f - Mathf.Clamp01(cut) * Mathf.Clamp01(-correct));
+        /// <remarks><paramref name="rateScale"/> (<see cref="SwingCorrectRateScale"/>) shortens the cut time again in a fast
+        /// turn, so the degrees the hull coasts are the same at any turn rate.</remarks>
+        public static float CorrectedTailSeconds(float seconds, float correct, float cut, float rateScale = 1f)
+        {
+            float against = Mathf.Clamp01(-correct);
+            return Mathf.Max(0f, seconds) * Mathf.Lerp(1f, Mathf.Min(1f, (1f - Mathf.Clamp01(cut)) * Mathf.Max(0f, rateScale)), against);
+        }
+
+        /// <summary>
+        /// The correction's times are authored for a swing turning at <paramref name="reference"/> degrees a second; a
+        /// swing turning at <paramref name="rate"/> scales them by this (Yash, 2026-12-12: "still it is hard to recorrect
+        /// direction during a high speed turn, we need to be able to redirect correctly during any turn speeds"). A time
+        /// x this is the same ANGLE of turn at any rate, so a counter-push stops the hull within the same degrees whether
+        /// the swing is slow or fast. Held between 0.25 and 2; 0 <paramref name="reference"/> = off (1).
+        /// </summary>
+        public static float SwingCorrectRateScale(float rate, float reference) =>
+            reference <= 1e-3f ? 1f : Mathf.Clamp(reference / Mathf.Max(1e-3f, rate), 0.25f, 2f);
+
+        /// <summary>The share of the swing's own turn rate the hull turns at under the stick's correction: a full push
+        /// against the turn takes <paramref name="cut"/> of it away at once, whatever the rate is. With the turn: 1.</summary>
+        public static float SwingCorrectTurnShare(float correct, float cut) => 1f - Mathf.Clamp01(cut) * Mathf.Clamp01(-correct);
 
         // A hole's pull after the other trigger's lean takes its share (SwingPull.Dampen).
         static float DampedPullRate(in SwingPull pull, float speed) => SwingPullRate(speed, pull.Distance) * (1f - Mathf.Clamp01(pull.Dampen));
