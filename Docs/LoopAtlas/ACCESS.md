@@ -28,6 +28,10 @@ Who has which today (`python3 Tools/Build/froglet_atlas access` prints it):
 - **Plan**: nobody yet. Add someone with `role: plan`.
 - Jake (call notes into tasks, the Tasks page; `TASKS.md`) has Propose.
 - **Not on the roster** and **guests**: `none` (no access). Set `default` or `guest` to a role to open it up.
+- **The website's guest door** (Shombith, 2026-12-12: "a guest account as well for just read"): anyone with the
+  link may press "Continue as a guest" and read as View, writing nothing. It is a setting of the Worker
+  (`ATLAS_GUEST`, `ATLAS_GUEST_CODE`; [`web/PORT.md`](web/PORT.md)), not of this roster, so Tumult guest accounts
+  and signed-in strangers still get `guest` and `default` above.
 
 Area owners still apply on top of roles: graduation of an item in an area with an owner (`model/items.yaml`
 `areas[].owner`, today ai = Yash and tooling = Shombith) waits for that owner or Garrett, even for an initiator.

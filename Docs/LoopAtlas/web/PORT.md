@@ -15,8 +15,9 @@ One Cloudflare Worker, `froglet-atlas` ([`server/`](server/)), the same shape as
 
 | Piece | What it does |
 | --- | --- |
-| Static assets (`ASSETS`, `run_worker_first`) | The whole atlas build as plain files. Every request goes through the Worker: signed out goes to `/signin`, off the roster gets a 403 page, nothing is public even by URL. |
-| `ACCOUNTS` service binding to `tumult-api` | The same accounts as Tumult and Cosmic Shore (Google, Discord, Cosmic Shore). No new account system. The session lives in an HttpOnly cookie on the atlas origin. |
+| Static assets (`ASSETS`, `run_worker_first`) | The whole atlas build as plain files. Every request goes through the Worker: signed out goes to `/signin`, off the roster gets a 403 page. The guest door (below) is the one way to read without the roster. |
+| `ACCOUNTS` service binding to `tumult-api` | The same accounts as Tumult and Cosmic Shore (Google, Discord, Cosmic Shore). No new account system. The sign-in page calls the Worker, which passes `/auth/start/<google\|discord>` and `/auth/cosmicshore` on to tumult-api, so the browser never needs CORS from it. The session lives in an HttpOnly cookie on the atlas origin. |
+| The guest door, `/auth/guest` | Read only, for anyone with the link (Shombith, 2026-12-12). A guest reads every view as View and writes nothing: no notes, passes, saved views, moments or presence. `ATLAS_GUEST` in `wrangler.toml` is `"open"`; set the GitHub variable `ATLAS_GUEST` to `off` to close it, or the secret `ATLAS_GUEST_CODE` to make it ask for a code (a new code turns old guests away). |
 | D1 `froglet-atlas` | The atlas database (`requests`, `decisions`, `runs`, `tasks`, ...), checked by [`atlas-rules.js`](atlas-rules.js) on every read and write. |
 | Durable Object `AtlasHub` | Live updates, presence and rooms over one WebSocket. |
 | `/api/find`, `/api/define`, `/api/node`, `/mcp` | The dictionary: search every record, the glossary, one record, and the same as MCP tools for Claude Code and the Amoebius agent ([`KNOW.md`](KNOW.md)). |
@@ -52,8 +53,10 @@ classic atlas page stays at `/index.html`.
    `CLOUDFLARE_ACCOUNT_ID`, `ATLAS_STEWARD_SECRET` and `ATLAS_READER_TOKEN` (two long random strings, `openssl rand
    -hex 32`). For the Start button and live runs, also `ATLAS_GITHUB_TOKEN` (fine-grained, Cosmic-Shore only, Actions:
    read and write) and `ANTHROPIC_API_KEY`.
-4. tumult-api (Tumult's repo): add `https://froglet-atlas.<your subdomain>.workers.dev` to its `ALLOWED_ORIGIN`, and
-   let `/auth/start/<provider>` accept that origin's `/auth/done` as its `return`. Redeploy tumult-api.
+4. For Google and Discord only: tumult-api sends people back only to addresses in its `ALLOWED_ORIGIN`, so add
+   `https://froglet-atlas.<your subdomain>.workers.dev` there (Tumult's `server/wrangler.toml`, which deploys from
+   Tumult's `main`; for today, also in Cloudflare: Workers & Pages > tumult-api > Settings > Variables). Cosmic
+   Shore sign-in and the guest door need nothing from tumult-api: the atlas passes them on itself.
 5. Actions > Atlas site > Run workflow on bleeding-edge. The run's summary gives the address and its health.
 6. Let yourself in: open the address, sign in, open `/api/me` and copy your `userId`. Add the environment variable
    `ATLAS_ROLES` = `<your id>:initiate` (comma-separated for more people) and run the workflow again. The lasting
