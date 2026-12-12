@@ -1,14 +1,20 @@
 using System;
+using CosmicShore.Data;
 using UnityEngine;
 
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// The BREATHING CRYSTAL's whole life, read once from the table Tools/Build/breathing_crystal_bake.py bakes
+    /// A BREATHING CRYSTAL's whole life, read once from a table Tools/Build/breathing_crystal_bake.py bakes
     /// (Docs/ECOSYSTEM.md 37.15): where a strut can stand, and a list of timed events that grows the crystal and
     /// then carries it round one breathing loop, which ends exactly where it began.
     ///
-    /// <para>Every crystal in the game plays this one table with a cursor of its own
+    /// <para>There is one table per element (<see cref="For"/>). The struts stand and move the same way in all
+    /// four; what differs is which kind of cage the element answers to, and so which struts are caged when:
+    /// Mass the thin rhombohedron, Charge the rhombic icosahedron, Space the rhombic dodecahedron, Time the
+    /// rhombic triacontahedron.</para>
+    ///
+    /// <para>Every crystal of an element plays that element's table with a cursor of its own
     /// (<see cref="BreathingCrystalPlayer"/>). Nothing here is per crystal, nothing is written after
     /// <see cref="Parse"/>, and no lattice arithmetic happens at run time.</para>
     ///
@@ -17,8 +23,22 @@ namespace CosmicShore.Gameplay
     /// </summary>
     public sealed class BreathingCrystalTable
     {
-        public const string ResourcePath = "BreathingCrystalTable";
-        public const int Version = 1;
+        public const int Version = 2;
+
+        /// <summary>The Resources name of an element's table. An element with no cage of its own plays Time's.</summary>
+        public static string ResourcePathFor(Element element) => element switch
+        {
+            Element.Mass => "BreathingCrystalTable_Mass",
+            Element.Charge => "BreathingCrystalTable_Charge",
+            Element.Space => "BreathingCrystalTable_Space",
+            _ => "BreathingCrystalTable_Time",
+        };
+
+        // ── The kind of cage a table was baked for (the bake's family codes) ──
+        public const byte ThinRhombohedron = 0;
+        public const byte RhombicIcosahedron = 1;
+        public const byte RhombicDodecahedron = 2;
+        public const byte RhombicTriacontahedron = 3;
 
         // ── What an event does (the bake's kind codes) ──
         /// <summary>Growth: a strut forms in place.</summary>
@@ -33,11 +53,10 @@ namespace CosmicShore.Gameplay
         public const byte State = 4;
 
         // ── Cage classes (what a State event carries) ──
+        /// <summary>The strut is an edge of no complete cage of this table's kind.</summary>
         public const byte NoCage = 0;
-        /// <summary>An edge of a complete rhombic icosahedron (40 edges) and of no complete triacontahedron.</summary>
-        public const byte Icosahedron = 1;
-        /// <summary>An edge of a complete rhombic triacontahedron (60 edges).</summary>
-        public const byte Triacontahedron = 2;
+        /// <summary>The strut is an edge of at least one complete cage of this table's kind.</summary>
+        public const byte Caged = 1;
 
         /// <summary>One list of events, in time order; a symmetric set's members share one time exactly.</summary>
         public sealed class Timeline
@@ -49,6 +68,8 @@ namespace CosmicShore.Gameplay
             public int Count => Time.Length;
         }
 
+        /// <summary>The kind of cage this table was baked for (<see cref="ThinRhombohedron"/> ..).</summary>
+        public byte Family { get; private set; }
         public int PlaceCount { get; private set; }
         public int HeartCount { get; private set; }
         /// <summary>Struts the crystal holds at rest: the number it grows to, and returns to every loop.</summary>
@@ -78,34 +99,36 @@ namespace CosmicShore.Gameplay
         public Timeline Growth { get; private set; }
         public Timeline Loop { get; private set; }
 
-        static BreathingCrystalTable _shared;
-        static bool _sharedResolved;
+        // One table per element, read the first time a crystal of that element asks.
+        static readonly BreathingCrystalTable[] s_tables = new BreathingCrystalTable[6];
+        static readonly bool[] s_resolved = new bool[6];
 
-        /// <summary>The shipped table, or null if it is missing or damaged (the reason is logged once).</summary>
-        public static BreathingCrystalTable Shared
+        /// <summary>The table a crystal of an element plays, or null (with an error) if it is missing or damaged.</summary>
+        public static BreathingCrystalTable For(Element element)
         {
-            get
+            // An element with no rule of its own (None, Omni) breathes as Time does, on Time's one table.
+            if (element != Element.Mass && element != Element.Charge && element != Element.Space) element = Element.Time;
+            int slot = (int)element;
+            if (s_resolved[slot]) return s_tables[slot];
+            s_resolved[slot] = true;
+            string path = ResourcePathFor(element);
+            var asset = Resources.Load<TextAsset>(path);
+            if (asset == null)
             {
-                if (_sharedResolved) return _shared;
-                _sharedResolved = true;
-                var asset = Resources.Load<TextAsset>(ResourcePath);
-                if (asset == null)
-                {
-                    Debug.LogError($"BreathingCrystalTable: Resources/{ResourcePath}.bytes is missing - run " +
-                                   "Tools/Build/author_breathing_crystal_assets.py");
-                    return null;
-                }
-                if (!TryParse(asset.bytes, out _shared, out string problem))
-                    Debug.LogError($"BreathingCrystalTable: Resources/{ResourcePath}.bytes {problem}");
-                return _shared;
+                Debug.LogError($"BreathingCrystalTable: Resources/{path}.bytes is missing - run " +
+                               "Tools/Build/author_breathing_crystal_assets.py");
+                return null;
             }
+            if (!TryParse(asset.bytes, out s_tables[slot], out string problem))
+                Debug.LogError($"BreathingCrystalTable: Resources/{path}.bytes {problem}");
+            return s_tables[slot];
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         internal static void ResetStatics()
         {
-            _shared = null;
-            _sharedResolved = false;
+            Array.Clear(s_tables, 0, s_tables.Length);
+            Array.Clear(s_resolved, 0, s_resolved.Length);
         }
 
         /// <summary>Reads a table. Returns false with the reason when the bytes are not one this build can play.</summary>
@@ -122,6 +145,8 @@ namespace CosmicShore.Gameplay
             }
             int version = BitConverter.ToUInt16(bytes, 4);
             if (version != Version) { problem = $"is version {version}; this build reads {Version}"; return false; }
+            int family = BitConverter.ToUInt16(bytes, 6);
+            if (family > RhombicTriacontahedron) { problem = $"names a kind of cage ({family}) this build does not know"; return false; }
 
             uint sum = 0;
             int body = bytes.Length - 4;
@@ -136,6 +161,7 @@ namespace CosmicShore.Gameplay
                 problem = "has a damaged header";
                 return false;
             }
+            t.Family = (byte)family;
             t.PlaceCount = places;
             t.HeartCount = hearts;
             t.Period = r.Single();
@@ -175,7 +201,7 @@ namespace CosmicShore.Gameplay
             {
                 byte kind = line.Kind[i];
                 bool ok = kind <= State && line.A[i] < places && line.Time[i] >= last &&
-                          (kind == Move ? line.B[i] < places : kind != State || line.B[i] <= Triacontahedron);
+                          (kind == Move ? line.B[i] < places : kind != State || line.B[i] <= Caged);
                 if (!ok) { problem = $"has a damaged event at {i}"; return false; }
                 last = line.Time[i];
             }

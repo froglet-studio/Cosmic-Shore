@@ -75,6 +75,30 @@ namespace CosmicShore.Gameplay
             if (crystal && !s_crystals.Contains(crystal)) s_crystals.Add(crystal);
         }
 
+        /// <summary>True when a crystal of this radius centred here would keep the gap from every breathing
+        /// crystal standing now. A bud asks before it is planted.</summary>
+        public static bool IsClear(Vector3 at, float radius, float gap)
+        {
+            for (int i = 0; i < s_crystals.Count; i++)
+            {
+                var other = s_crystals[i];
+                if (!other) continue;
+                float need = radius + other.WorldRadius + gap;
+                if ((other.transform.position - at).sqrMagnitude < need * need - 0.01f) return false;
+            }
+            return true;
+        }
+
+        /// <summary>Every grown crystal tries to bud once, now. Returns how many did. For the console.</summary>
+        public static int BudAll()
+        {
+            int born = 0;
+            // A bud registers itself as it is planted, so only the crystals standing at the start are asked.
+            for (int i = 0, count = s_crystals.Count; i < count; i++)
+                if (s_crystals[i] && s_crystals[i].TryBud()) born++;
+            return born;
+        }
+
         internal static void Unregister(BreathingCrystalFlora crystal)
         {
             int index = s_crystals.IndexOf(crystal);

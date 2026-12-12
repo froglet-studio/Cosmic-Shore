@@ -31381,3 +31381,21 @@ Verified: refcompile editor config, 0 errors in the changed files. Not run in Un
 - [ ] Send to Claude once: the Console says the send went through, its commit message names "N old report(s) retired", and `git ls-tree -r --name-only origin/bugledger/<you> BugLedger/shared/reports` holds no perf/load/net/crash file older than 14 days.
 - [ ] `Documents/CosmicShore Diagnostics` and `Logs/CrashDetector` hold no file older than 14 days after the send (a "[BugLedger] Deleted N play-test report file(s)" line in the Console).
 - [ ] Your flights folder still holds every flight that is not yet on your branch.
+
+## 🔴 Breathing crystal: one cage for each element, and budding (2026-12-12, cece/upbeat-fermat-ex7sws, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-12 (`Docs/ECOSYSTEM.md` 37.16): Mass shields thin rhombohedra, Charge makes icosahedra dangerous, Space shields
+rhombic dodecahedra, Time makes triacontahedra dangerous; and a breathing crystal buds whole new crystals at new orientations, slowly,
+keeping their spacing. Four baked tables in place of one. Not run in Unity. Verified outside it only: the bake's self-checks for all
+four elements; seven logic tests of BreathingCrystalTests; the flora, driver and cursor under stand-ins with one founder of each
+element budding to a cap of seven (spacing exact, 0 B a frame); `unity_refcompile` clean for every changed file. This supersedes the
+"States" line of the 2026-12-11 section above: a crystal now shows two states, not three.
+- [ ] Run BreathingCrystalTests in the Test Runner: all twelve pass.
+- [ ] Breathing Crystals cell: the three Mass crystals show shields on small closed cells (thin rhombohedra) and never danger; Charge shows danger on icosahedra and never a shield; Space shows shields on dodecahedra; Time shows danger on triacontahedra. Roughly 60% of a Mass or Space crystal and 25% (Charge) or 50% (Time) is in its state at any moment.
+- [ ] Mass and Space raise and drop the most shields (up to about 300 loop entries a second each). With all twelve grown, `breathe` after a minute: note frames over budget, and whether Mass and Space breathe visibly slower than Charge and Time. If they do, say so; the cure is the budget dials or fewer shield changes, not decided.
+- [ ] The look of a shielded thin rhombohedron and a shielded dodecahedron on Space's long struts (the shield is a long octahedron on each edge). If it reads as a tangle, say so.
+- [ ] Spawn Matrix, Barren cell, one Breathing Crystal of any element: after four breaths (about four and a half minutes; or type `breathe bud` once it is grown) a second crystal grows beside it, about one diameter away, not touching, turned a different way. A third follows; then no more (three is the species' cap). `breathe bud` past the cap reports 0.
+- [ ] A bud never stands through the membrane or inside a control-zone nucleus. In a small cell with no room, `breathe bud` reports 0 and nothing is planted.
+- [ ] The twelve crystals of the Breathing Crystals cell never bud (one crystal a species).
+- [ ] Multiplayer, if to hand: a bud appears on every peer at the same place and the same turn.
+- [ ] Judge `lapsPerBud` (4) and `budGapEdges` (1.2) in `Resources/BreathingCrystalConfig.asset`.
