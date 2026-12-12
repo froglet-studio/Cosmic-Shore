@@ -98,6 +98,8 @@ MonoBehaviour:
   swingSteerGain: 1.25
   swingCorrectCut: 1
   swingCorrectTailCut: 0.6
+  swingCorrectReferenceRate: 100
+  swingCorrectRateCut: 0.5
   swingCorrectAdd: 0.15
   swingCorrectEaseSeconds: 0.12
   swingCorrectDeadZone: 0.1
