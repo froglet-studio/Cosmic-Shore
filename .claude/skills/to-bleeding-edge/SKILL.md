@@ -2,6 +2,8 @@
 name: to-bleeding-edge
 description: ALIAS of `/ship promote [branch]` - promote an integration branch (Yash's Ys-bleeding-edge, or any branch) into bleeding-edge through a PR: merge bleeding-edge in, resolve conflicts on the branch, run the gates, push, open or refresh the one PR. Kept so the habit still works; the protocol lives in /ship (SKILL.md 1.5 and 5). Use on "/to-bleeding-edge", "/to-bleeding-edge Ys-bleeding-edge", "merge <branch> to bleeding-edge", "promote this branch to bleeding edge".
 ---
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/to-bleeding-edge). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
+
 
 # `/to-bleeding-edge [branch]` = `/ship promote [branch]`
 

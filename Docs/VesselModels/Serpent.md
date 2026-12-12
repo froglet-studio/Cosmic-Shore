@@ -225,7 +225,7 @@ None in code (no `CaptureRestRotations`). The rest pose is the FBX bind pose, re
 
 ---
 
-## 7. IN-FLIGHT WORK (`git fetch origin` + `python3 Tools/Build/who_works_where.py query …`, 2026-10-17)
+## 7. IN-FLIGHT WORK (`git fetch origin` + `python3 .froglet/tools/who_works_where.py query …`, 2026-10-17)
 
 - **In flight:** `cece/vibrant-archimedes-n3xn3x` (2026-10-16, "feat(serpent-charge): a sniper duel - only snipes on rival pilots score", 7 commits incl. "fix(serpent): a cloak hides the whole vessel from observers, tail included", "fix(ai): AI Serpent cloaks replicate"). `git diff origin/bleeding-edge...origin/cece/vibrant-archimedes-n3xn3x --stat -- Assets/_Prefabs/Spacevessels/Serpent.prefab` → **2 insertions**: it adds `ReplicateThroughInput: 0 / 1` to the two `AIPilot.abilities` entries (prefab lines 2069–2077). **No model, rig, material, animator or collider lines** — a model swap does not collide with it textually; merge order is free.
 - **Landed on bleeding-edge:** #1067 `claude/serene-edison-lfv24f` (2026-10-13, Shombith), #1051 `claude/serpent-mass-seed-wall` (2026-10-13, Garrett). `SerpentExport.fbx`, its `.meta`, the controller and the prefab are identical between `HEAD` and `origin/bleeding-edge` (`git diff --stat` empty).

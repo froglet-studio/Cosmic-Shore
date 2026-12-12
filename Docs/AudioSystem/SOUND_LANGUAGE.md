@@ -286,5 +286,5 @@ python3 -c "import wave,glob;[print('%-50s %6.2f s'%(f[20:],wave.open(f).getnfra
 # frames, hop 1024, flux peaks over 3x the median); the script is in the 2026-11-07 session's notes and belongs in
 # Tools/Build/sound_slots.py when that lands
 # who else works here
-python3 Tools/Build/who_works_where.py query Docs/AudioSystem "Cosmic Shore" Assets/_Scripts/System/Audio
+python3 .froglet/tools/who_works_where.py query Docs/AudioSystem "Cosmic Shore" Assets/_Scripts/System/Audio
 ```

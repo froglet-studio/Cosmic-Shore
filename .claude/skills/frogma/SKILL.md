@@ -2,6 +2,8 @@
 name: frogma
 description: Frogma, the team's design board - the ONE claude.ai Design canvas "Frogma v2" (https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq; the first canvas, "Frogma (archive)", https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2, is read-only since it filled up on 2026-11-28), in tabs, sections and groups like a Figma file (Menu Redesign, Compute Console, Menu Redesign C, ...), where every Cosmic Shore UI screen, variation and round of mockups is drawn, compared and picked before anything is built in Unity. Brings the board into the session at once (opens it, reads its live index, says what is new and what waits on a pick), compares a new design against the board's current boards and the built screen, and adds the new design as a new round (a titled section on a tab + boards + notes, laid out and gated offline) with the repo copy and Docs/MENU_REDESIGN_B.md updated; organises the canvas with sections (tinted frames under the boards), groups (dashed outlines), move, auto-arrange and an outline (layers) view. Use on "/frogma", "/design-board" (the old name), "frogma", "open the design board", "show me the board", "add this to the design board", "put the mockups on the board", "give me variations / more mockups of <screen>", "compare these designs", "group these boards", "put these in a section", "tidy / arrange the board", "show the layers / outline", a comment sent to Claude on the board (each goes to its own small agent, §4.5), "what is on the board for <screen>", "new UI for <screen>", a Frogma or Menu Redesign B link, or Docs/MenuRedesignB/**. Never creates a second canvas.
 ---
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/frogma). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
+
 
 # /frogma - Frogma, the one design board, in the session
 
@@ -189,7 +191,7 @@ loads them; the ground is `#00041F` over `#00010A`. Copy the latest round's `<he
    - A design question the round raises (a colour with no token, a state the spec lacks) is a row in the **Design
      feedback queue** of `Docs/UI_REDESIGN_TASKS.md`, never an edit to `Docs/STYLE_FOUNDATION.md`.
    - Commit (`docs(menu): Rev <N> boards - <what> (section <n>)`), push. **Affects:** write who else has boards in flight
-     (`python3 Tools/Build/who_works_where.py query Docs/MenuRedesignB Docs/MENU_REDESIGN_B.md`).
+     (`python3 .froglet/tools/who_works_where.py query Docs/MenuRedesignB Docs/MENU_REDESIGN_B.md`).
 6. **Tell the person**: the link (it opens on the round's tab), one line per option, the recommendation, and that the build
    waits on their pick. Nothing about the mechanism.
 

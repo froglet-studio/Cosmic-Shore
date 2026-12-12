@@ -12,7 +12,7 @@ skip the check in step 5; it tells you exactly what to fix.
 - Work only in `Tools/Build/fauna_kit/specs/<name>.py`. Do not edit `celestial.py`, `organic.py` or any law.
 - If a law seems wrong for your creature, STOP and tell the person. Laws are Garrett's.
 - This makes a LAB creature. Nothing here puts a creature in the Unity game (see "Into Unity" at the end).
-- Before you start: `git fetch origin` and `python3 Tools/Build/who_works_where.py query Tools/Build/fauna_kit`, and
+- Before you start: `git fetch origin` and `python3 .froglet/tools/who_works_where.py query Tools/Build/fauna_kit`, and
   say who else works there in one line (CLAUDE.md, the team rules).
 
 ## Step 1. Translate the animal (write this at the top of the spec)

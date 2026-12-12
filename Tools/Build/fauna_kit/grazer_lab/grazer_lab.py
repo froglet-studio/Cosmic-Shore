@@ -21,7 +21,9 @@ import time
 
 import numpy as np
 
-from pareto_complexity import ParetoSearch, SearchConfig
+import os  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', '.froglet', 'tools'))
+from pareto_complexity import ParetoSearch, SearchConfig  # noqa: E402  (shared from froglet-tools, .froglet/tools)
 
 G = 48
 N_IN, N_OUT = 11, 5   # inputs incl. bias; outputs: turn, speed, eat, dig, deposit

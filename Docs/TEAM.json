@@ -1,5 +1,5 @@
 {
-  "comment": "Who is who in git, for Tools/Build/who_works_where.py and Docs/TEAM.md. Most commits are authored by Claude, so a person is found by their own commits, by the pull requests they merge, by a Claude commit they committed, and by branch prefixes they own. 'confirmed': false marks an identity inferred from history that the person has not confirmed; correct it here (any collaborator may) and run who_works_where.py map. 'owners' declares who owns an area when the owner has said so; who_works_where.py prints it first and it wins over merge counts (a merge credits whoever merged it).",
+  "comment": "Who is who in git, for .froglet/tools/who_works_where.py and Docs/TEAM.md. Most commits are authored by Claude, so a person is found by their own commits, by the pull requests they merge, by a Claude commit they committed, and by branch prefixes they own. 'confirmed': false marks an identity inferred from history that the person has not confirmed; correct it here (any collaborator may) and run who_works_where.py map. 'owners' declares who owns an area when the owner has said so; who_works_where.py prints it first and it wins over merge counts (a merge credits whoever merged it).",
   "core": [
     "Garrett",
     "Caleb",

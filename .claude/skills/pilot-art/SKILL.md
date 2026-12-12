@@ -37,7 +37,7 @@ named, the painting has failed, whatever it looks like at 1024.
 - `references/LESSONS.md` - what each round taught. **Append to it every round.**
 - The pilot: `Assets/_Scripts/Data/Inventory/` (`AnimalSpecies`, `FactionCatalog`, `PilotGenerator`) and
   `Tools/Build/author_callsign_assets.py` (the callsigns); `Docs/Pilots/INVENTORY.md` section 3 for the record.
-- `git fetch origin && python3 Tools/Build/who_works_where.py query Assets/_Graphics/Pilots Tools/Build/pilot_art`.
+- `git fetch origin && python3 .froglet/tools/who_works_where.py query Assets/_Graphics/Pilots Tools/Build/pilot_art`.
 - **Do not touch the 32 painted portraits** (`Portrait_<Name>_Placeholder.png`, `PilotPortrait_*`): they are the
   reference set the envelope is measured from, and their guids are still referenced by the legacy `SO_Captain`
   assets, Menu_Main, a dialogue and the FTUE speaker.

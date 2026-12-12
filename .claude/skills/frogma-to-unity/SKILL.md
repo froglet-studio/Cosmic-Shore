@@ -61,7 +61,7 @@ Input: a board, a round or a tab ("Rev 54 A", "the Toasts board", "SGButtons").
   sections name the generator for every built screen.
 - **Prefab or scene?** Default to the prefab (shared), or a **prefab variant** when a mode needs a different look;
   never a copy. Genuinely per-mode values go in config or code (an SO keyed by `GameModes`), not a scene override.
-- **Who else is there**: `python3 Tools/Build/who_works_where.py query <paths>` and `/swimlanes`; a collision
+- **Who else is there**: `python3 .froglet/tools/who_works_where.py query <paths>` and `/swimlanes`; a collision
   (`approvals.py check`) waits for the person.
 - **Reach**: for each prefab you change, list the scenes that instance it. Every-mode reach (GameCanvas, the kit) is a
   question to the person before the build, with that list.

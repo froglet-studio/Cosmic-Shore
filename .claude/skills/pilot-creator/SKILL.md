@@ -59,7 +59,7 @@ avatar blind.
 - `Docs/Pilots/PORTRAITS.md` sections 7 and 8 (what was painted, measured and decided), `references/BUSTS.md`.
 - The pilot record: `Docs/Pilots/INVENTORY.md` section 3; `Assets/_Scripts/Data/Inventory/` (`AnimalSpecies`,
   `FactionCatalog`, `PilotGenerator`, `SeededRandom`).
-- `git fetch origin && python3 Tools/Build/who_works_where.py query Tools/Build/pilot_art Assets/_Graphics/Profile`.
+- `git fetch origin && python3 .froglet/tools/who_works_where.py query Tools/Build/pilot_art Assets/_Graphics/Profile`.
   Pilots and their art are Garrett's; the profile window and avatar picker are Shombith's UI.
 
 ## 2. Commands

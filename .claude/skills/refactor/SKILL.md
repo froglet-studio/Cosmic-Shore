@@ -2,6 +2,8 @@
 name: refactor
 description: Plan and land a refactor, cleanup, unification, vestige deletion, dead-code removal, type-honesty pass, or "can we collapse these N ways of doing one thing into one" change. Starts by MEASURING the claim the task arrived as - a backlog row, a TODO, "this is sloppy", "why are there three of these" - because such a claim is a hypothesis written at the moment somebody stopped looking, and it is usually wrong about the surface, the blast radius, or which half is dangerous. Then sequences the work the measurement dictates, separates incompleteness (a report) from inconsistency (a fix), proves a behaviour-neutral change without a compiler, and leaves the row closed with what it was WRONG about. Use for "clean this up", "unify these", "is this still used", "delete the dead X", "why are there two ways to do Y", "refactor Z", "retire the old path", or any backlog row labelled cleanup / hygiene / consistency.
 ---
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/refactor). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
+
 
 # Refactor — measure the claim before you plan against it
 

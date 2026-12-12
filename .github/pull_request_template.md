@@ -32,4 +32,4 @@ Try it:
 
 ## Affects
 
-<!-- Whose area this touches (python3 Tools/Build/who_works_where.py query <paths>). -->
+<!-- Whose area this touches (python3 .froglet/tools/who_works_where.py query <paths>). -->

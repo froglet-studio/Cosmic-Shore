@@ -27,7 +27,7 @@ just go, take the top one nobody holds.
 The vessel is a swim lane, and every vessel is its own parallel lane through the loop: `/swimlanes` (or
 `python3 .claude/skills/swimlanes/swimlanes.py`) opens with them, each with its progress and next step. Take one nobody
 holds; if the vessel's lane is occupied by someone else, say who and take the next one. Run
-`python3 Tools/Build/who_works_where.py query <paths>` on the files you will touch and name whoever else works there.
+`python3 .froglet/tools/who_works_where.py query <paths>` on the files you will touch and name whoever else works there.
 
 ## 3. Do the step
 

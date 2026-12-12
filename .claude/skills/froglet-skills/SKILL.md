@@ -2,6 +2,8 @@
 name: froglet-skills
 description: Show every Froglet skill in this repo (.claude/skills/) - its name, when it was created and by whom, the pull request that landed it, and what it is for - read from each SKILL.md and git history by froglet_skills.py, never typed by hand. Use on "/froglet-skills", "what skills do we have", "list the skills", "show me all the froglet skills", "which skill do I use for X", "is there a skill for X", "when was /<skill> made", "what is /<skill> for", "what are the newest skills", or before writing a new skill (to find one to extend instead).
 ---
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/froglet-skills). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
+
 
 # Froglet Skills — every skill, when it was made, what it is for
 
@@ -54,7 +56,7 @@ before reporting dates. Do not report a date as "created" while that warning is 
 - **"When was /X made / what is it for"**: `--skill X`.
 - **Before writing a new skill**: run `--find` on its subject first. Extend a skill that exists rather than adding a
   second one (CLAUDE.md, Team rules: look for what exists before building anything new), and check its owner with
-  `python3 Tools/Build/who_works_where.py query .claude/skills/<name>`.
+  `python3 .froglet/tools/who_works_where.py query .claude/skills/<name>`.
 
 Never edit another skill from here. Its owner is whoever `who_works_where.py` names; tooling skills go through
 Shombith (CLAUDE.md § Team).

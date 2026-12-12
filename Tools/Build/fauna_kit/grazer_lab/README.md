@@ -11,7 +11,7 @@ lab. It decides which grazing/burrowing behaviours are worth a body; the bodies 
   time underground x herd cohesion x ecological signature. `python3 designed_fauna.py <seed> <seconds> <out.json>`.
 - `assemble.py`, `render.py`: merge both into `BESTIARY.md` / `bestiary.json` and render GIFs (run from this folder,
   after the two above have written `out/` and `dout/`).
-- `pareto_complexity.py`: a copy of the lab's search engine (the original is in the nca_ecology_lab Drive folder).
+- The search engine is the shared `pareto_complexity.py` (`.froglet/tools/`, from froglet-tools `shared/tools/`; /pareto-search).
 
 Known limit: flora regrows too fast and fills the map, so the `sustain` and `spread` scores are nearly free. Lower the
 growth in `step_world` before trusting them. Nothing here is in the game.

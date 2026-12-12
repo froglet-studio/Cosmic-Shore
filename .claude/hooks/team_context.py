@@ -133,7 +133,7 @@ def team_context(base):
     return ('COLLABORATION (Docs/TEAM.md): Cosmic Shore is built by the core four: ' + people +
             '. There are other collaborators too. Almost all work goes through Claude sessions, so git rarely says '
             'which person drove a change. The person has just been shown a one-line team notice. Before you change '
-            'files: run `git fetch origin` then `python3 Tools/Build/who_works_where.py query <the paths you will '
+            'files: run `git fetch origin` then `python3 .froglet/tools/who_works_where.py query <the paths you will '
             'change>` (about 10 s). In your FIRST reply, tell the person in a line or two who else works in that '
             'area (in flight or recently landed: who, which branch or PR, what it does), or that nobody does. Then '
             'read their work and BUILD ON IT. Only an occupied swim lane waits (`Tools/Build/approvals.py check` '

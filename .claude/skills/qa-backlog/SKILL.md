@@ -2,6 +2,8 @@
 name: qa-backlog
 description: Produce or refresh the QA test list for untested development on Cosmic Shore. Scans merges/PR bodies for work that was never opened in Unity, applies any submitted QA results (passes leave the list, failures become dev tasks), and rewrites Docs/QA/QA_BACKLOG.md as a prioritised, step-by-step, pass/fail test plan QA can run and share. Trigger on "what needs testing", "QA list", "untested backlog", "update the QA list", "we ran some tests, here are the results", "hand the failures to engineering", or any request to find development flagged as untested/unverified.
 ---
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/qa-backlog). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
+
 
 # QA backlog — build and maintain the untested-development test plan
 

@@ -32,14 +32,14 @@ way by reading and writing the SAME records, in this order, at the start and the
    an id another branch claimed, merged or not (enum 14 was taken twice on 2026-10-13: 110 conflicts).
 2. **This file**: one section per vessel or crew (the design, what the lab measured, Found, Decisions needed, the Unity
    clone). Add yours; update the status line of a vessel you touched. The report for people is built from it:
-   `python3 Tools/Build/team_report.py area concept-fleet --write` (`Docs/Reports/CONCEPT_FLEET.md`).
+   `python3 .froglet/tools/team_report.py area concept-fleet --write` (`Docs/Reports/CONCEPT_FLEET.md`).
 3. **The Vessel Studio artifact** (https://claude.ai/artifact/3igBJJbNvJjsfJoBJnAMPa): one page per vessel, published
    into the ONE artifact from the repo copy (`/vessel-studio` §4); its Decisions tab is where a person records Keep /
    Drop, and `/artifact-to-unity` reads them. Never a second artifact.
 4. **Unity**: a `Tools/Build/author_<vessel>_assets.py` generator that owns the prefab and every registration
    (`--check`, `--self-test`), a design doc beside the code (`R_VesselActions/<VESSEL>.md` or `Crew/<CREW>.md`), the hand
    test in `Docs/UNITY_VERIFICATION_CHECKLIST.md`, `studio_to_unity/clones.json`. Say in the commit who else works there
-   (`Affects:`; `python3 Tools/Build/who_works_where.py query <paths>`), and build on their pattern rather than a new one
+   (`Affects:`; `python3 .froglet/tools/who_works_where.py query <paths>`), and build on their pattern rather than a new one
    (the Flea and the Omega crews are Stoat clones; the crews use the Orca's seat plumbing).
 5. **Hand-offs**: a test, a decision or content for someone else goes on the swim lanes board (`/handoff-open`,
    `/handoff-for-test`; only with the person's approval, never assigned).
@@ -245,7 +245,7 @@ decision on. A round-2 session, in order:
 
 1. **Read first**: this file (the vessel's row in §2 and §4.1, §5, §6), its recipe `vessels/<id>.json`, its kind in
    `studio-kinds.js`, the live decision log (`ArtifactData list decisions`, filtered by `vessel`), and
-   `python3 Tools/Build/who_works_where.py query` on the files it will touch. Say who else works there.
+   `python3 .froglet/tools/who_works_where.py query` on the files it will touch. Say who else works there.
 2. **The studio round(s)**: refine the kind and recipe until the mechanic reads on a phone and a PC: the AI finishes every
    course it is meant to, Hard is fastest (D24), the mechanic beats its own no-mechanic control (L-GEN-15), and the HUD
    says what the triggers do. Every round: `vessel_pages.py` → `check_studio.cjs <id>.html --hook __vesselStudio` →
@@ -960,7 +960,7 @@ Unity. **Waiting on:** Yash and Garrett pick one option per ability, or a choice
 
 ### 13.5 How to bring one back
 
-1. Read its row and its section of this file, then `python3 Tools/Build/who_works_where.py query <its paths>`.
+1. Read its row and its section of this file, then `python3 .froglet/tools/who_works_where.py query <its paths>`.
 2. Open its page in the Vessel Studio and read its Decisions tab (`ArtifactData list`, collection `decisions`).
 3. For Unity, follow §0 (the id ledger first: 30 is the next free id) and `/artifact-to-unity`.
 4. Record what changed here and in `Docs/Reports/CONCEPT_FLEET.md`.

@@ -40,7 +40,7 @@ READINESS sections, PRs, docs and owners belong to it. Read that row first. No p
    (ranked list) and §12 (where each blocker stands, the Environments to create).
 5. **The launch PRs** for this platform (`references/PLATFORMS.md`): their state now
    (`mcp__github__pull_request_read` `get`): open, merged or closed, and whether review was requested.
-6. **Who works there**: `python3 Tools/Build/who_works_where.py query <the platform's paths>`.
+6. **Who works there**: `python3 .froglet/tools/who_works_where.py query <the platform's paths>`.
 
 ## 2. Say where it stands (one screen)
 

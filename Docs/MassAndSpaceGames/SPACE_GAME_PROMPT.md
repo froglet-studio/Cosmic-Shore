@@ -22,7 +22,7 @@ is the moment the destruction peaks, the way Rampage's one crystal fires the Dol
 
 **Before designing anything**
 1. Run `/swimlanes` and `git fetch origin`, then
-   `python3 Tools/Build/who_works_where.py query Assets/_Scripts/Controller/Vessel/R_VesselActions Assets/_SO_Assets/Games`.
+   `python3 .froglet/tools/who_works_where.py query Assets/_Scripts/Controller/Vessel/R_VesselActions Assets/_SO_Assets/Games`.
    If the <VESSEL> lane is occupied, stop and tell me who holds it.
 2. Load `/arcadegame` and follow it from §0. Load `/vessel` for the hull. If the game destroys creatures or plants,
    load `/ecology` (and `/fauna` or `/flora`) first.

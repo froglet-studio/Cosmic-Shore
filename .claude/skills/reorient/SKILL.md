@@ -2,6 +2,8 @@
 name: reorient
 description: Pull the latest bleeding-edge, re-evaluate the project state against it, and issue a verdict — continue as planned, course-correct, or hand off to a fresh session with a written handoff prompt. Use when asked to resync with bleeding-edge, sanity-check the session's direction, or when the session has run long and may be working against stale information. Also logs (never acts on) the refactor/cleanup opportunities the resync surfaces, per the /refactor skill.
 ---
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/reorient). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
+
 
 # Reorient — resync with bleeding-edge and re-evaluate the session
 
@@ -31,10 +33,10 @@ so nothing can be lost in the steps below.
 - Upstream-side changes only: `git diff --stat HEAD...origin/bleeding-edge`
   (three-dot).
 
-Then see who else is working where (`Docs/TEAM.md`): `git fetch origin && python3 Tools/Build/who_works_where.py
+Then see who else is working where (`Docs/TEAM.md`): `git fetch origin && python3 .froglet/tools/who_works_where.py
 query <the paths this session changes>` lists other collaborators' in-flight branches and recent pull requests there.
 Name any overlap in the verdict: build on it or ask its owner. Refresh the team map while you are here:
-`python3 Tools/Build/who_works_where.py map --write` (commit `Docs/TEAM.md` if it changed).
+`python3 .froglet/tools/who_works_where.py map --write` (commit `Docs/TEAM.md` if it changed).
 
 If there are zero new upstream commits, say so, skip to step 4 (§3.5 is fed by the
 upstream diff, so it has nothing to read), and weigh only context health.

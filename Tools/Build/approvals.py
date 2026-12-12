@@ -58,7 +58,7 @@ def load_module(name, path):
 
 def tools(root):
     """who_works_where (people, owners, landed, in flight) and swimlanes (lanes, occupancy): the two readers this builds on."""
-    wwh = load_module('who_works_where', os.path.join(root, 'Tools', 'Build', 'who_works_where.py'))
+    wwh = load_module('who_works_where', os.path.join(root, '.froglet', 'tools', 'who_works_where.py'))
     sw = load_module('swimlanes', os.path.join(root, '.claude', 'skills', 'swimlanes', 'swimlanes.py'))
     return wwh, sw
 

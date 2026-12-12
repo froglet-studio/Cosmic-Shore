@@ -43,13 +43,31 @@ import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 
-REPO = "froglet-studio/Cosmic-Shore"
-WORKFLOW = "bleeding-edge-guard.yml"
-BRANCH = "bleeding-edge"
-ISSUE_LABEL = "ci-bleeding-edge"
 HERE = Path(__file__).resolve().parent
 FIXTURES = HERE / "fixtures"
 ROOT = HERE.parent.parent.parent
+
+
+def _game() -> dict:
+    """The game's .froglet/game.json (shared skill: the same doctor serves every Froglet game)."""
+    p = ROOT / ".froglet" / "game.json"
+    try:
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    except ValueError:
+        return {}
+
+
+def _origin_slug() -> str:
+    r = subprocess.run(["git", "-C", str(ROOT), "remote", "get-url", "origin"], capture_output=True, text=True)
+    m = re.search(r"github\.com[:/]([^/]+/[^/.]+?)(?:\.git)?/?$", r.stdout.strip())
+    return m.group(1) if m else ""
+
+
+_G = _game()
+REPO = _G.get("repo") or _origin_slug() or "froglet-studio/Cosmic-Shore"
+BRANCH = os.environ.get("FROGLET_TRUNK") or _G.get("trunk") or "bleeding-edge"
+WORKFLOW = _G.get("guard_workflow") or "bleeding-edge-guard.yml"
+ISSUE_LABEL = _G.get("ci_issue_label") or "ci-" + BRANCH
 CACHE = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "trunk_doctor"
 
 EXIT_GREEN, EXIT_RED, EXIT_UNKNOWN = 0, 2, 3
@@ -194,7 +212,7 @@ def person(login: str | None) -> str:
     if _TEAM is None:
         _TEAM = {}
         try:
-            team = json.loads((ROOT / "Docs" / "TEAM.json").read_text())
+            team = json.loads((ROOT / (_G.get("team") or "Docs/TEAM.json")).read_text())
             for p in team.get("people", []):
                 for n in p.get("names", []) + [p["name"]]:
                     _TEAM[n.lower()] = p["name"]

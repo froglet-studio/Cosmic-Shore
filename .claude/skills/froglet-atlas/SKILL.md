@@ -2,7 +2,7 @@
 name: froglet-atlas
 description: Add to the Froglet Atlas (the studio's hub page, https://claude.ai/artifact/8XkvFKuTFeEpRoLfp8QQpw) - a new view, a lens, an activity source (Notion, analytics, any service), a workbench that edits a thing and sends the work off, a tool or skill made findable from the atlas, or a new term - using the atlas's glossary words and passing its checks. Use on "/froglet-atlas", "add a view / tab to the atlas", "show <X> in the atlas", "a lens for <measure>", "colour the atlas by <X>", "a workbench for <thing>", "make <thing> editable from the atlas", "put my tool in the atlas", "what does <atlas word> mean", "the atlas glossary / terminology", or before changing froglet-tools' atlas/ (froglet_atlas, VIEWS.md, glossary.yaml, page/, web/). For moving loops and ideas through the layers, the steward run and republishing, use /loop-atlas.
 ---
-<!-- Shared from froglet-studio/froglet-tools (.claude/skills/froglet-atlas). Edit it there: tools/froglet_sync.py overwrites this copy. -->
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/froglet-atlas). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
 
 
 # Froglet Atlas: add a view, lens, workbench, tool or term

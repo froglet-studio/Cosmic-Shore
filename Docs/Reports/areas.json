@@ -1,5 +1,5 @@
 {
-  "comment": "Shared areas Tools/Build/team_report.py can report on (Docs/TEAM.md rule 10). One row per area: its paths, owner, who it is for, branch, artifacts, docs, how to test it, and its hand-written report. Add a row when you start a shared area; keep the report doc's top half current by hand, the generated block by `team_report.py area <key> --write`.",
+  "comment": "Shared areas .froglet/tools/team_report.py can report on (Docs/TEAM.md rule 10). One row per area: its paths, owner, who it is for, branch, artifacts, docs, how to test it, and its hand-written report. Add a row when you start a shared area; keep the report doc's top half current by hand, the generated block by `team_report.py area <key> --write`.",
   "areas": {
     "regatta-ai": {
       "title": "Regatta AI",
@@ -105,8 +105,8 @@
       "paths": [
         ".claude/hooks",
         ".claude/skills/cosmic-shore-deck",
-        "Tools/Build/team_report.py",
-        "Tools/Build/who_works_where.py",
+        ".froglet/tools/team_report.py",
+        ".froglet/tools/who_works_where.py",
         "Docs/TEAM.md",
         "Docs/Reports"
       ],

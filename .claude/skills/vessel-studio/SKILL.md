@@ -25,7 +25,7 @@ The rules below stand, and:
 - **Offer the studio; do not require it.**
 - **Do not grow the Sync / jobs / requests / studio-server machinery unasked.**
 - **Check who else works here first.** Before changing a studio page or its numbers, run
-  `python3 Tools/Build/who_works_where.py query Docs/Studios/VesselStudio <the vessel's Assets paths>`: Unity values
+  `python3 .froglet/tools/who_works_where.py query Docs/Studios/VesselStudio <the vessel's Assets paths>`: Unity values
   someone play-tuned are theirs to change.
 - **Never ask whether the studio helped** (CLAUDE.md, 2026-10-19). Log a row in `Docs/TOOLING_FEEDBACK.md` only when
   someone volunteers it.

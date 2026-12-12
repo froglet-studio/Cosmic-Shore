@@ -15,8 +15,8 @@ Ways through, in order of preference:
   3. a one-off exception agreed with the repo owner: add the exact path to .github/large-files-allowlist.txt.
 
 Usage:
-  python3 Tools/Build/check_large_files.py --base origin/bleeding-edge [--head HEAD] [--limit-mb 10]
-  python3 Tools/Build/check_large_files.py --self-test
+  python3 .froglet/tools/check_large_files.py --base origin/bleeding-edge [--head HEAD] [--limit-mb 10]
+  python3 .froglet/tools/check_large_files.py --self-test
 Exit codes: 0 pass, 1 a large file was added, 2 setup error (bad refs).
 """
 from __future__ import annotations

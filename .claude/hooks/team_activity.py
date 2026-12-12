@@ -142,7 +142,7 @@ def report(rows, mine, first):
             if first else f'Team activity since your last prompt: {len(rows)} new commit(s) pushed')
     tail = [f'- ... and {more} more (git log --all --no-merges).'] if more > 0 else []
     advice = ('Read what overlaps your task before you change those files (git show <sha>; '
-              'python3 Tools/Build/who_works_where.py query <paths>), build on it, and tell the person about any '
+              'python3 .froglet/tools/who_works_where.py query <paths>), build on it, and tell the person about any '
               'HOT commit. Pull or merge the branch you build on if it moved.')
     return '\n'.join([head + ' (fetched from origin by .claude/hooks/team_activity.py):', *lines, *tail, advice])
 

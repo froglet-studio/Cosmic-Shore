@@ -2,6 +2,8 @@
 name: frogma-show
 description: Show Frogma, the team's design board (https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq), right away - one Artifact open call and a one-line answer, no reading, planning or checks. Use on "/frogma-show", "show me frogma", "open frogma", "open the design board", "show the board", "pull up the style guide". For anything more (what is new, adding a round, sections, comments) use /frogma.
 ---
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/frogma-show). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
+
 
 # /frogma-show - open the board, nothing else
 

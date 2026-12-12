@@ -2,6 +2,8 @@
 name: ship
 description: End-of-branch shipping protocol - review everything on the branch, prove any editor tool's ASSET OUTPUT actually landed (§2.5, never skipped), complete the documentation so the work is ready to build from, feed what any LAB on the branch taught back into the /labmaker skill (§3.55), make an honest go/no-go call (pushing back with a concrete iteration list when the branch needs another pass), and only then open the pull request - and on a GO, merge it into bleeding-edge (§5.7; Garrett 2026-11-10: batch-test on bleeding-edge and fix what does not work). Use when a feature branch feels done ("wrap this up", "open the PR", "ship it"), before ANY pull request is created, or at the end of a long working session. Depth variants: /ship-quick (fast), /ship-deep (thorough), /ship-tools (tool output + retirement only). Pairs with /reorient (run it first when the session has run long or bleeding-edge may have moved). Starts with a 1-second triage (Tools/Build/ship_triage.py) that names the sections and traps this branch needs, runs the gates in parallel in the background, and ends by offering to hand the swim lane off (/handoff-to-<person>, /handoff-open, /handoff-for-test; §6.5) and, once nothing is left for the thread to do, suggesting it be archived (§6.6).
 ---
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/ship). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
+
 
 # Ship Protocol — review, document, decide, PR, merge
 
@@ -26,7 +28,7 @@ lessons past ships learned live in `references/`, word for word, and are read on
 ## 0.0 Triage first (one second)
 
 ```bash
-python3 Tools/Build/ship_triage.py
+python3 Tools/Build/ship_triage.py   # Cosmic Shore's; another game runs its .froglet/game.json "ship"."triage", or skips this with one line
 ```
 
 It reads the diff from the merge base and a trial merge of bleeding-edge (`git merge-tree`: no work tree, no index)
@@ -167,8 +169,9 @@ git diff --name-only --diff-filter=U        # the conflicted files
 ```bash
 bash .claude/skills/ship/gates.sh     # run it in the background and review meanwhile; it prints the same lines in order
 ```
-The gate LIST is `Tools/Build/ship_gates.py` (since 2026-11-06; `gates.sh` only calls it, and the Unity Source Control
-window runs the same file on Windows, `Docs/SOURCE_CONTROL.md`): add a gate there, never to `gates.sh`.
+The gate LIST is the game's (`.froglet/game.json` `"ship": {"gates": ...}`; Cosmic Shore: `Tools/Build/ship_gates.py` since
+2026-11-06, which the Unity Source Control window also runs on Windows, `Docs/SOURCE_CONTROL.md`). `gates.sh` only calls
+it (or the game's `checks`, plus the shared checks every game has): add a gate to the game's list, never to `gates.sh`.
 It runs the static checks `bleeding-edge-guard.yml` runs, every `author_*` generator's `--check` (in parallel since
 2026-11-13; `--jobs 1` for one at a time), and the headless reference compile on its own thread only when a .NET SDK is already present (it prints SKIP otherwise - §0.05 stands:
 never stand a compiler up for a ship, and a SKIP is not a failure). Player config must report `RESULT: OK`;
@@ -397,7 +400,7 @@ scene) is still a NO.
 
 ## 5. Open the PR (GO only)
 
-- **Who else works here** (`Docs/TEAM.md`): `git fetch origin && python3 Tools/Build/who_works_where.py query
+- **Who else works here** (`Docs/TEAM.md`): `git fetch origin && python3 .froglet/tools/who_works_where.py query
   $(git diff --name-only origin/bleeding-edge...HEAD | cut -d/ -f1-4 | sort -u)`. For every other collaborator with
   in-flight or recent work in those paths, the PR body gets an **Affects** line ("Affects: Garrett's
   `cece/zen-fermat` Stoat modes - builds on them, changes nothing they decided").

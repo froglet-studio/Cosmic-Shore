@@ -60,7 +60,7 @@ def git(*a, cwd):
 
 def load_team(root):
     """who_works_where.Team: the one place a git identity or a branch prefix becomes a person."""
-    sys.path.insert(0, os.path.join(root, 'Tools', 'Build'))
+    sys.path.insert(0, os.path.join(root, '.froglet', 'tools'))   # shared from froglet-tools
     try:
         import who_works_where as wwh
         return wwh.Team.load(root)

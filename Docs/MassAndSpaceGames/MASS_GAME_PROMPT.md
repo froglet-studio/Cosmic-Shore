@@ -18,7 +18,7 @@ into mass and driven home" (Garrett, 2026-10-27), and scoring in your own net gi
 
 **Before designing anything**
 1. Run `/swimlanes` and `git fetch origin`, then
-   `python3 Tools/Build/who_works_where.py query Assets/_Scripts/Controller/Vessel/R_VesselActions Assets/_SO_Assets/Games`.
+   `python3 .froglet/tools/who_works_where.py query Assets/_Scripts/Controller/Vessel/R_VesselActions Assets/_SO_Assets/Games`.
    If the <VESSEL> lane is occupied, stop and tell me who holds it.
 2. Load `/arcadegame` and follow it from §0. Load `/vessel` for the hull. If the game touches creatures or plants,
    load `/ecology` (and `/fauna` or `/flora`) first. If the <VESSEL> is a crew vessel, load `/duo-vessel`.

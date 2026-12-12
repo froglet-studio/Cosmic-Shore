@@ -13,7 +13,7 @@ decision gates named here.
 ## Read first (all of it, before any code)
 
 1. `CLAUDE.md`, then `Docs/TEAM.md`. Run `git fetch origin` and
-   `python3 Tools/Build/who_works_where.py query Docs/Pilots Assets/_Scripts/Controller/Environment/Ark.cs Assets/_Scripts/Controller/IO`.
+   `python3 .froglet/tools/who_works_where.py query Docs/Pilots Assets/_Scripts/Controller/Environment/Ark.cs Assets/_Scripts/Controller/IO`.
 2. **`Docs/Pilots/CALLSIGNS.md`**, the pilot concept. A pilot grants vision: hold **LB** and one of 17 callsigns lights
    what the pilot sees while everything else is suppressed.
 3. **`Docs/Pilots/ARTIFACTS.md`**, the artifact concept.

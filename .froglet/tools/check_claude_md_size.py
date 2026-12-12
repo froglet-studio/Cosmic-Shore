@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Keep CLAUDE.md short: every Claude session reads it on every turn.
 
-    python3 Tools/Build/check_claude_md_size.py               # exit 1 when CLAUDE.md is over its budget
-    python3 Tools/Build/check_claude_md_size.py --self-test   # proves the gate fires
+    python3 .froglet/tools/check_claude_md_size.py               # exit 1 when CLAUDE.md is over its budget
+    python3 .froglet/tools/check_claude_md_size.py --self-test   # proves the gate fires
 
 WHY. CLAUDE.md is loaded into every session's context and re-read on every turn, so each byte is paid for by every
 collaborator, every turn, and long instruction files are followed less reliably. It had grown to 74 KB by 2026-12-03,

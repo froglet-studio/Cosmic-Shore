@@ -76,13 +76,13 @@ Claude sessions. Full text: `Docs/claude/TEAM_WORKFLOW.md`; rules: `Docs/TEAM.md
 - **Only a swim lane collision waits.** Before committing: `python3 Tools/Build/approvals.py check --me <person>`.
   Exit 2 = collision: stop and tell your person. Otherwise it goes through, and every person whose work it replaces,
   retires, renames or re-tunes gets an entry: `approvals.py add --to <them> ...`, committed with the change.
-- **Look before you touch:** `git fetch origin`, then `python3 Tools/Build/who_works_where.py query <paths>`. Say who
+- **Look before you touch:** `git fetch origin`, then `python3 .froglet/tools/who_works_where.py query <paths>`. Say who
   else works there, read their work and build on it. Look for what exists before building anything new.
 - **Claim shared numbers** (enum values, `GameModes` ids, Netcode hashes, GUIDs) only after checking `bleeding-edge`
   AND the in-flight branches.
 - **Leave a trail:** "Affects: <person>'s <area>" in the commit or PR.
 - **`/ship` merges on a GO** into `bleeding-edge` with a merge commit; "PR only" stops at the PR.
-- **Reports** on an area or person come from `python3 Tools/Build/team_report.py`, never from memory.
+- **Reports** on an area or person come from `python3 .froglet/tools/team_report.py`, never from memory.
 - **Hand-offs** go on the swim lanes board, only once your person says yes, and are never assignments. Editor tests
   your work leaves go in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 - **Owners:** `Docs/TEAM.json`. Shombith heads tooling (Amoebius, editor tools, skills, hooks). Anything POSTED to the
@@ -203,4 +203,4 @@ over 1,500 lines, an asset-bound script whose file names no type, and a new stri
 ## Keep this file short
 
 Every session reads this file on every turn. A new rule goes in its topic file under `Docs/claude/`, with at most one
-line here. `python3 Tools/Build/check_claude_md_size.py` fails when this file grows past its budget (17 KB).
+line here. `python3 .froglet/tools/check_claude_md_size.py` fails when this file grows past its budget (17 KB).
