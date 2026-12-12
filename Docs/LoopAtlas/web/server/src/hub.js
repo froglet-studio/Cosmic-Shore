@@ -14,7 +14,8 @@
      ← { t: 'event', room, topic, data, peer, by }
 
    The Worker authenticates the socket (cookie) and passes the user in x-atlas-user; only roster people with at least
-   View reach here. Writes reach it as POST /changed { path } from the Worker after the store kept them.
+   View reach here. A guest-door visitor (auth.js) watches and is counted in a room, but sends no moments and no
+   presence state. Writes reach it as POST /changed { path } from the Worker after the store kept them.
    Uses the hibernation API, so an idle atlas costs nothing.
    ========================================================================== */
 const parentOf = (path) => path.split('/').slice(0, -1).join('/');
@@ -58,7 +59,7 @@ export class AtlasHub {
     const [client, server] = Object.values(pair);
     this.state.acceptWebSocket(server);
     const peer = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => (b % 36).toString(36)).join('');
-    this.save(server, { user: { id: user.userId, name: user.name || '' }, peer, watches: {}, rooms: { atlas: null } });
+    this.save(server, { user: { id: user.userId, name: user.name || '', visitor: !!user.visitor }, peer, watches: {}, rooms: { atlas: null } });
     this.send(server, { t: 'hello', peer });
     this.peers('atlas');
     return new Response(null, { status: 101, webSocket: client });
@@ -102,13 +103,14 @@ export class AtlasHub {
         this.save(ws, a);
         return this.peers(room);
       case 'presence': {
-        const s = JSON.stringify(m.state === undefined ? null : m.state);
+        const s = a.user.visitor ? 'null' : JSON.stringify(m.state === undefined ? null : m.state); // a guest is seen, never heard
         if (s.length > 4096) return;
         a.rooms[room] = JSON.parse(s);
         this.save(ws, a);
         return this.peers(room);
       }
       case 'emit': {
+        if (a.user.visitor) return;
         const d = JSON.stringify(m.data === undefined ? null : m.data);
         if (d.length > 16384 || typeof m.topic !== 'string') return;
         for (const s of this.state.getWebSockets())

@@ -18,10 +18,30 @@ const shell = (title, body) => `<!DOCTYPE html>
   button { cursor: pointer; font-weight: 600; } button:hover { border-color: #7aa2ff; }
   .sep { text-align: center; color: #6c789e; font-size: 13px; margin: 6px 0 12px; }
   #msg { color: #ffb4a8; min-height: 1.5em; font-size: 14px; }
+  button.ghost { background: transparent; font-weight: 500; color: #a9b4d6; }
 </style></head><body><main>${body}</main></body></html>`;
 
-export function signinPage(env, back) {
-  const api = String(env.ACCOUNTS_URL || '').replace(/\/$/, '');
+/** The guest door (auth.js): a read-only way in, with a code box when the door asks for one. '' when it is closed. */
+function guestDoor(mode, back) {
+  if (!mode) return '';
+  return `<div class="sep">or just look around</div>
+<form id="guest">${mode === 'code' ? '<input name="code" autocomplete="off" placeholder="Guest code">' : ''}
+<button type="submit" class="ghost">Continue as a guest (read only)</button></form>
+<script>
+document.getElementById('guest').onsubmit = async (e) => {
+  e.preventDefault();
+  const code = new FormData(e.target).get('code') || '';
+  try {
+    const r = await fetch('/auth/guest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.message || 'The guest door is closed.');
+    location.replace(${JSON.stringify(back || '/')});
+  } catch (err) { document.getElementById('msg').textContent = err.message; }
+};
+</script>`;
+}
+
+export function signinPage(env, back, mode = '') {
   return shell(
     'Froglet Atlas: sign in',
     `<h1>Froglet Atlas</h1><p>Sign in with your Froglet account (the one you use for Tumult and Cosmic Shore).</p>
@@ -31,15 +51,16 @@ export function signinPage(env, back) {
 <form id="cs"><input name="username" autocomplete="username" placeholder="Username">
 <input name="password" type="password" autocomplete="current-password" placeholder="Password">
 <button type="submit">Sign in</button></form>
+${guestDoor(mode, back)}
 <div id="msg"></div>
 <script>
-const API = ${JSON.stringify(api)}, BACK = ${JSON.stringify(back || '/')};
+const BACK = ${JSON.stringify(back || '/')};
 const done = location.origin + '/auth/done?back=' + encodeURIComponent(BACK);
 const msg = (t) => (document.getElementById('msg').textContent = t);
 for (const b of document.querySelectorAll('button[data-p]')) b.onclick = async () => {
   try {
-    const r = await fetch(API + '/auth/start/' + b.dataset.p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ return: done }) });
-    const j = await r.json();
+    const r = await fetch('/auth/start/' + b.dataset.p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ return: done }) });
+    const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.url) throw new Error(j.message || 'That sign-in is not available.');
     location.href = j.url;
   } catch (e) { msg(e.message); }
@@ -48,8 +69,8 @@ document.getElementById('cs').onsubmit = async (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
   try {
-    const r = await fetch(API + '/auth/cosmicshore', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: f.get('username'), password: f.get('password') }) });
-    const j = await r.json();
+    const r = await fetch('/auth/cosmicshore', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: f.get('username'), password: f.get('password') }) });
+    const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.token) throw new Error(j.message || 'That username or password is not right.');
     await keep(j.token);
   } catch (e2) { msg(e2.message); }
@@ -79,14 +100,16 @@ else fetch('/auth/session', { method: 'POST', headers: { 'Content-Type': 'applic
   );
 }
 
-export function deniedPage(user) {
+export function deniedPage(user, mode = '') {
   return shell(
     'Froglet Atlas',
     `<h1>Not on the atlas roster yet</h1>
 <p>You are signed in as ${esc(user.name || 'a Froglet account')}${user.guest ? ' (a guest account: link Google, Discord or Cosmic Shore first)' : ''}.
 The atlas is open to the studio's roster. Ask one of the core team to add your account id:</p>
 <p><code>${esc(user.userId)}</code></p>
-<form method="post" action="/auth/out"><button>Sign out</button></form>`,
+<form method="post" action="/auth/out"><button>Sign out</button></form>
+${guestDoor(mode, '/')}
+<div id="msg"></div>`,
   );
 }
 

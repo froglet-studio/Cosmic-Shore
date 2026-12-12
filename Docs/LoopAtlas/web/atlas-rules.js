@@ -32,7 +32,8 @@
      atlas/taskmeta/<id>    the Tasks page's own settings     read: view   write: propose (own; plan+ may change)
    Area owners (an item's area owner decides graduation there) are checked by the steward, which reads the model;
    this file checks roles only. A stranger (not on the roster) and a guest get `default` and `guest` (`none`: no
-   access, so not even read).
+   access, so not even read). A visitor through the website's guest door (`user.visitor`, server/src/auth.js) reads
+   as View and writes nothing: `own()` is false for every guest, and no other step is View's.
    ========================================================================== */
 
 export const ROLES = ['view', 'propose', 'plan', 'initiate'];
@@ -50,6 +51,7 @@ export function atlasRules({ access, refuse }) {
 
   /** A person's role: ATLAS_ROLES, else the roster (their website id), else default; a guest gets `guest`. */
   function roleOf(env, user) {
+    if (user && user.visitor) return 'view'; // the website's guest door (server/src/auth.js): reads, never writes
     const id = user && user.userId;
     if (!id) return access.guest || 'none';
     for (const pair of String((env && env.ATLAS_ROLES) || '').split(',')) {
@@ -222,7 +224,8 @@ export function atlasRules({ access, refuse }) {
   /** What /api/me adds for the atlas page: the role and the steps it allows, so the page shows the right buttons. */
   function me(env, user) {
     const role = roleOf(env, user);
-    return { atlasRole: role, atlasSteps: Object.keys(steps).filter((s) => rank(role) >= rank(needs(s))) };
+    const open = Object.keys(steps).filter((s) => rank(role) >= rank(needs(s)));
+    return { atlasRole: role, atlasSteps: user && user.visitor ? open.filter((s) => s === 'read' || s === 'copy-prompt') : open };
   }
 
   return { roleOf, may, mayRead, needs, ruleFor, me };

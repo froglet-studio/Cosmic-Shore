@@ -190,6 +190,9 @@ OWNED_ELSEWHERE = {
     "Snap Trap": ("species", "Tools/Build/author_threat_flora.py"),
     "Physarum": ("species", "Tools/Build/author_threat_flora.py"),
     "Borromean": ("species", "Tools/Build/author_borromean_flora_assets.py"),
+    # The breathing crystal (Docs/ECOSYSTEM.md 37.15): one plant is one whole baked crystal, so it has no
+    # growth quota to cut and never seeds a daughter; its generator authors the caps (3 a species, 1 a cell place).
+    "Breathing Crystal": ("species", "Tools/Build/author_breathing_crystal_assets.py"),
     # The Mandelbulb family: four species on one growth rule, each with a MEASURED
     # per-element budget, so their own generator owns the populations wherever the config
     # lives.  Matched as a SPECIES (never a prefix) for the reason stated above.

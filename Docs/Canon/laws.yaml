@@ -40,7 +40,9 @@ laws:
       - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-07-14', says: 'Prism Conversion and Elemental Conversion turn gathered material into omni crystals; a comment asks for an omni crystal from one of each elemental crystal.'}
       - {id: drive:1fIQTwUCborTkvWJ5k1yDtJvIg-yCDNxs, at: '2024-02-29', says: 'UI folder "Purchase Omni (combine)": omni made by combining crystals.'}
       - {id: L:arc.fleet, at: '2026-12-02', says: 'Since 2026-11-29 rounds pay no crystals; crystals come from voyage docks, paintings and the daily Toy Box activity.'}
-    governs: [L:arc.fleet, L:sys.petals, L:sys.element, L:arc.unlock, lore:petals, lore:prism, f:Docs/ELEMENTAL_ECONOMY.md]
+      - {id: f:Docs/Lore/HyperSea/ETHERION_LAWS.md, at: '2026-11-01', says: 'The Ledger (proposed etherion law): mutons are never made or destroyed; every strain is mirrored on its holder, and steal, eject and burn are the Ledger read in play.'}
+      - {id: f:Docs/Lore/HyperSea/FACT_SHEET.md, at: '2026-11-01', says: 'Expansion changes only how travellers see the sea; nothing happens to the hydrogen.'}
+    governs: [L:arc.fleet, L:sys.petals, L:sys.element, L:arc.unlock, lore:petals, lore:prism, f:Docs/ELEMENTAL_ECONOMY.md, lore:etherion-laws, lore:expansion]
 
   - id: law:one-sea
     name: One sea, one rule set, one word
@@ -82,7 +84,8 @@ laws:
       - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08', says: 'Nodes 156:1950, 156:1941: low performing generals and factions get an automatic power shuffle.'}
       - {id: notion:2b740e33b3f5804582c6ce9bc1710002, at: '2026-07-03', says: 'Main Story Track: Year 1 Chapter 1 opens with the Cataclysm act.'}
       - {id: f:Docs/Voyages/VOYAGES.md, at: '2026-11', says: 'Open question 9: does the galactic war belong in voyages, and is a domain the right side to fight for?'}
-    governs: [L:era.world, L:sys.cellphase, f:Docs/ELEMENTAL_ECONOMY.md, f:Docs/Voyages/VOYAGES.md, lore:domains, lore:cell]
+      - {id: f:Docs/Lore/HyperSea/LORE_BIBLE.md, at: '2026-11-07', says: 'Why nobody conquers the sea: aggression rising with mass makes conquest self-defeating (proposed, decision 21).'}
+    governs: [L:era.world, L:sys.cellphase, f:Docs/ELEMENTAL_ECONOMY.md, f:Docs/Voyages/VOYAGES.md, lore:domains, lore:cell, lore:kaiju]
 
   - id: law:element-grammar
     name: Each element means one thing everywhere
@@ -105,7 +108,8 @@ laws:
       - {id: notion:90a379e2e8414527b0496575da5b093d, at: '2024-06-26', says: 'Lore page: Elemental Crystals [Mass, Space, Charge, Time].'}
       - {id: notion:27040e33b3f580f6a1dbfacfa76b8652, at: '2025-10-09', says: 'Task: update class docs to define links between element values and abilities.'}
       - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08', says: 'At the Ark each element is a verb: Space increases bunk space, Time replays a story mission, Mass converts to prisms, Charge plays the daily challenge.'}
-    governs: [E:Time, E:Charge, E:Mass, E:Space, lore:elements, L:sys.element, f:Docs/ELEMENTAL_ECONOMY.md]
+      - {id: f:Docs/Lore/HyperSea/ETHERION_LAWS.md, at: '2026-11-01', says: 'Mass is how much substance (volume), Charge how strongly it grips (debuff strength), Space how much room (range), Time how fast it runs (more turning per outside second): one meaning per element, in physics and in play.'}
+    governs: [E:Time, E:Charge, E:Mass, E:Space, lore:elements, L:sys.element, f:Docs/ELEMENTAL_ECONOMY.md, lore:etherion-laws]
     check: element-grammar
 
   - id: law:element-is-the-dial
@@ -146,7 +150,8 @@ laws:
       - {id: rule:P-ai-16, at: '2026-11-02', says: 'A pilot card changes only what its AI goes after, never what the vessel does.'}
       - {id: lore:artifact, at: '2026-12-09', says: 'An artifact works on any vessel and transforms the payload.'}
       - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08', says: 'Full Release IA: pilots give a qualitative change, artifacts a quantitative change, chosen per vessel class in the Hangar.'}
-    governs: [L:arc.squad, lore:artifact, lore:callsign, f:Docs/claude/LOCKED_RULES.md]
+      - {id: f:Docs/Lore/HyperSea/ETHERION_LAWS.md, at: '2026-11-01', says: 'The laws are the same everywhere; a mode changes the terrain (gradients, channels, doors), never the vessel.'}
+    governs: [L:arc.squad, lore:artifact, lore:callsign, f:Docs/claude/LOCKED_RULES.md, lore:etherion-laws]
 
   - id: law:hud-promise
     name: The mark tells the truth
@@ -290,7 +295,8 @@ laws:
       - {id: L:era.meta, at: '2026-11-21', says: 'Proposed: tie each meta turn to a Tide and announce it in the What''s new window.'}
       - {id: L:era.world, at: '2026-11', says: 'Every change in the living sea is news that reaches your port.'}
       - {id: figma:64SnbAwYENeVP9SiU92hJ1, at: '2025-07', says: 'Cornelius Stone, commander of the Cosmic Shore, the first and largest station in the HyperSea, summons the pilot to save it.'}
-    governs: [L:era.meta, L:era.tide, L:era.world, L:arc.saga, lore:hypersea]
+      - {id: f:Docs/Lore/HyperSea/LORE_BIBLE.md, at: '2026-11-07', says: 'Light crawls and no signal outruns a ship: news crosses the sea only as cargo, so each port knows only the news that reached it (Garrett, 2026-10-28; the many-minded Terminal is proposed).'}
+    governs: [L:era.meta, L:era.tide, L:era.world, L:arc.saga, lore:hypersea, lore:light-and-news]
 
   - id: law:fundamentals-decide
     name: The fundamentals decide outcomes

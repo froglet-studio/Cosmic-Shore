@@ -230,7 +230,8 @@ Lifeforms set, the generator-owned rows (Borromean, Mandelbulb family), and the 
 `Tools/Build/author_spawn_matrix_roster.py` owns — piranha, the Swarm cell's life forms (swarm,
 the bench-only FIELD / GRID / EVOFATE swarm models and Sort's Time element, pack hunter, locust, lurker, stampede, mobber, leech, leviathan, fortress builders, thief nest,
 wearer builders, Swarm Borromean, physarum, snap trap), the Hesperides gyroid and Schwarz-P topiaries and the Arbor/Coral/Frond/Lantern/Reed/
-Rosette/Spire/Tendril flora sets. Most Swarm-cell species express one element, so their variant
+Rosette/Spire/Tendril flora sets. The Breathing Crystal row (four element stations, `Docs/ECOSYSTEM.md` 37.15) is
+in that list too; its configs come from `Tools/Build/author_breathing_crystal_assets.py`. Most Swarm-cell species express one element, so their variant
 row has one station. Run the generator with `--check` after touching any of those configs. With
 47 species a kingdom's species row wraps into a grid of `speciesPerRow` (6) columns.
 

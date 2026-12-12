@@ -5,12 +5,16 @@
    live runs the server starts itself.
 
      /signin, /auth/done, /auth/session, /auth/out    sign-in with the website's accounts (auth.js, pages.js)
+     /auth/start/<google|discord>, /auth/cosmicshore  passed on to tumult-api, so the page needs no CORS (auth.js)
+     /auth/guest                                      the guest door: read only, when ATLAS_GUEST opens it (auth.js)
      /api/me                                          who I am, my atlas role and the steps it allows
      /api/profiles?ids=a,b                            names and avatars (from tumult-api)
      /api/db/<path>                                   the atlas database (store.js; rules: ../../atlas-rules.js)
      /api/live                                        WebSocket: changes, rooms, presence, moments (hub.js)
      /api/run                                         start a live run (run.js)
      /api/import                                      the steward loads the claude.ai map's database once
+     /api/find, /api/define/<w>, /api/node/<id>       the dictionary: search, glossary, one record (know.js, web/KNOW.md)
+     /mcp                                             the same lookups as MCP tools, for Claude Code and Amoebius (mcp.js)
      /api/health                                      is it up
      everything else                                  the atlas's files, only for roster people with View
 
@@ -18,9 +22,11 @@
    ========================================================================== */
 import { atlasRules } from '../../atlas-rules.js';
 import ACCESS from '../access.json' with { type: 'json' };
-import { authenticate, accounts, accountOf, sessionCookie, clearCookie } from './auth.js';
+import { authenticate, accounts, accountOf, forward, guestMode, guestPass, same, sessionCookie, clearCookie, guestCookie, clearGuestCookie } from './auth.js';
 import { d1Docs, memoryDocs, getDoc, setDoc, deleteDoc, listDocs, importDocs, refuse, Refusal } from './store.js';
 import { startRun } from './run.js';
+import { knowRoute } from './know.js';
+import { mcpRoute } from './mcp.js';
 import { signinPage, donePage, deniedPage, safeBack } from './pages.js';
 export { AtlasHub } from './hub.js';
 
@@ -78,7 +84,7 @@ export async function route(request, env, ctx, deps = {}) {
   if (path === '/api/health') return json({ ok: true, version: VERSION, store: !!env.DB, hub: !!env.HUB, runs: !!env.GITHUB_TOKEN });
 
   /* ───── sign-in ───── */
-  if (path === '/signin') return html(signinPage(env, safeBack(url.searchParams.get('back'))));
+  if (path === '/signin') return html(signinPage(env, safeBack(url.searchParams.get('back')), guestMode(env)));
   if (path === '/auth/done') return html(donePage(safeBack(url.searchParams.get('back'))));
   if (path === '/auth/session' && m === 'POST') {
     const { token } = await bodyOf(request);
@@ -86,9 +92,37 @@ export async function route(request, env, ctx, deps = {}) {
     if (!user) return json({ error: 'unauthenticated' }, 401);
     return json({ ok: true, user: { id: user.userId, name: user.name } }, 200, { 'Set-Cookie': sessionCookie(token) });
   }
-  if (path === '/auth/out') return new Response(null, { status: 303, headers: { Location: '/signin', 'Set-Cookie': clearCookie() } });
+  if (/^\/auth\/start\/(google|discord)$/.test(path) && m === 'POST') return forward(request, env, path);
+  if (path === '/auth/cosmicshore' && m === 'POST') return forward(request, env, path);
+  if (path === '/auth/guest' && m === 'POST') {
+    const mode = guestMode(env);
+    if (!mode) return json({ error: 'not_offered', message: 'The atlas has no guest door.' }, 404);
+    if (mode === 'code' && !same(String((await bodyOf(request)).code || ''), env.ATLAS_GUEST_CODE)) {
+      await new Promise((r) => setTimeout(r, 400)); // a guessed code costs time
+      return json({ error: 'wrong_code', message: "That guest code isn't right." }, 401);
+    }
+    const headers = new Headers({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
+    headers.append('Set-Cookie', guestCookie(await guestPass(env)));
+    headers.append('Set-Cookie', clearCookie()); // a guest leaves any account it was signed in with (it reads first)
+    return new Response(JSON.stringify({ ok: true }), { headers });
+  }
+  if (path === '/auth/out') {
+    const headers = new Headers({ Location: '/signin' });
+    headers.append('Set-Cookie', clearCookie());
+    headers.append('Set-Cookie', clearGuestCookie());
+    return new Response(null, { status: 303, headers });
+  }
 
   const user = await authenticate(request, env);
+
+  /* ───── the dictionary for agents: a read-only token opens the lookups and nothing else ───── */
+  if (user && user.reader && !(path === '/mcp' || /^\/api\/(find|define\/|node\/|know$)/.test(path)))
+    return json({ error: 'permission-denied', message: 'the reader token opens the dictionary only' }, 403);
+  if (path === '/mcp') {
+    if (!user) return json({ jsonrpc: '2.0', id: null, error: { code: -32001, message: 'unauthenticated: send Authorization: Bearer <token>' } }, 401);
+    if (!user.reader && !rules.mayRead(env, user)) return json({ jsonrpc: '2.0', id: null, error: { code: -32003, message: 'not on the atlas roster' } }, 403);
+    return mcpRoute(request, env);
+  }
 
   /* ───── the API ───── */
   if (path.startsWith('/api/')) {
@@ -98,8 +132,10 @@ export async function route(request, env, ctx, deps = {}) {
       return json({ userId: user.userId, name: user.name, guest: !!user.guest, steward: !!user.steward, ...me, canEdit: rules.may(env, user, 'plan') });
     }
     if (!user) return json({ error: 'unauthenticated' }, 401);
-    if (!rules.mayRead(env, user)) return json({ error: 'permission-denied', message: 'not on the atlas roster' }, 403);
+    if (!user.reader && !rules.mayRead(env, user)) return json({ error: 'permission-denied', message: 'not on the atlas roster' }, 403);
 
+    const k = await knowRoute(url, env);
+    if (k) return json(k[1], k[0]);
     if (path === '/api/profiles') {
       const ids = (url.searchParams.get('ids') || '').split(',').filter((x) => /^[A-Za-z0-9_-]{1,64}$/.test(x)).slice(0, 100);
       try {
@@ -157,8 +193,10 @@ export async function route(request, env, ctx, deps = {}) {
 
   /* ───── the atlas's files ───── */
   if (!user) return new Response(null, { status: 302, headers: { Location: '/signin?back=' + encodeURIComponent(path + url.search) } });
-  if (!rules.mayRead(env, user)) return html(deniedPage(user), 403);
+  if (!rules.mayRead(env, user)) return html(deniedPage(user, guestMode(env)), 403);
   if (!env.ASSETS) return json({ error: 'not-found', message: 'no site bound (froglet_atlas build --web)' }, 404);
+  // The front door (Shombith, 2026-12-12): the address opens HOME (the website, /app/); the classic page stays at /index.html.
+  if (path === '/' && /^\/[A-Za-z0-9/_-]*$/.test(String(env.HOME || ''))) return new Response(null, { status: 302, headers: { Location: env.HOME + url.search } });
   const res = await env.ASSETS.fetch(request);
   const out = new Response(res.body, res);
   out.headers.set('Cache-Control', /\.html?$|\/$|atlas\.json$|access\.json$/.test(path) ? 'private, no-cache' : 'private, max-age=3600');
