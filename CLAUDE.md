@@ -1,5 +1,7 @@
 # CLAUDE.md — Cosmic Shore / Froglet Inc.
 
+Froglet's shared rules, from froglet-tools (read them first): @.froglet/RULES.md
+
 ## Froglet's first rule: the canon of the HyperSea is Froglet's (LOCKED, Garrett, 2026-12-12; outranks everything)
 
 Code is open (MIT, publicly readable, only the team writes). Fan works are welcome and fans must never fear trouble.

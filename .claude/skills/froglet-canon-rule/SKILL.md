@@ -2,6 +2,8 @@
 name: "froglet-canon-rule"
 description: "Apply Froglet's first rule (the Hypersea canon is Froglet's; code open, fan works welcome) whenever work touches licenses, lore, story, names, publishing, fan content or player submissions."
 ---
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/froglet-canon-rule). Edit it there: tools/froglet_sync.py overwrites this copy. -->
+
 
 # Froglet's first rule: the canon of the Hypersea is Froglet's
 
@@ -27,4 +29,4 @@ Any work that touches: a license or LICENSE/NOTICE/README copyright section; lor
 6. **Friendly to fans.** Public wording about fan works is welcoming and plain. Never draft a takedown or threat against a fan for making something; enforcement is only for confusion (passed off as official or canon), misuse of marks as a brand, or harm.
 7. **Legal text is a draft for counsel.** Fan content policy, contributor agreement and license changes are drafts until a lawyer reviews them; never publish them publicly before that.
 
-If a change would break any of these, stop and ask Garrett (or Shombith) before going on. In Cosmic Shore, `python3 Tools/Build/froglet_atlas canon` runs the `canon-ownership` check.
+If a change would break any of these, stop and ask Garrett (or Shombith) before going on. In Cosmic Shore, `python3 atlas/froglet_atlas canon` runs the `canon-ownership` check.

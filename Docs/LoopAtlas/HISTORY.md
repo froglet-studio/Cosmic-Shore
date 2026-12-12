@@ -10,8 +10,8 @@ areas. It feeds three things:
 
 | Output | What it is | Where |
 | --- | --- | --- |
-| **People view** | Contributors > where their hours went (kinds, lanes, loops, folders), year by year, their PRs, the reviews they gave | `Tools/Build/froglet_atlas/views/people.py` |
-| **Time view** | Years > months > ISO weeks > days > each commit; and effort by aspect (kind, lane, loop, area) through the years | `Tools/Build/froglet_atlas/views/time.py` |
+| **People view** | Contributors > where their hours went (kinds, lanes, loops, folders), year by year, their PRs, the reviews they gave | `froglet-tools atlas/froglet_atlas/views/people.py` |
+| **Time view** | Years > months > ISO weeks > days > each commit; and effort by aspect (kind, lane, loop, area) through the years | `froglet-tools atlas/froglet_atlas/views/time.py` |
 | **Lenses** | Numbers keyed by Code Atlas ids (`f:`/`d:`) and by `lane:`, `L:`, `area:`, `P:`, so any Froglet Atlas view can be coloured by them (VIEWS.md section 7) | written by the two views |
 | **History explorer** | A page that slices the same tables live: zoom any lens, filter by person, mode and dates, a who-by-where matrix | `Docs/LoopAtlas/page/history.html`, published at https://claude.ai/artifact/1CvE4jSHj3fmPBu3MaJXgK |
 
@@ -24,7 +24,7 @@ python3 Tools/Build/history_atlas.py report            # the studio summary
 python3 Tools/Build/history_atlas.py person Yash       # one person
 python3 Tools/Build/history_atlas.py path Assets/_Scripts/Controller/Vessel
 python3 Tools/Build/history_atlas.py page /tmp/history # the explorer page and its data, ready to publish
-python3 Tools/Build/froglet_atlas build --only people,time
+python3 ../froglet-tools/atlas/froglet_atlas build --only people,time
 ```
 
 A shallow clone (the default here) holds no history: fetch it first, e.g. `git clone --filter=blob:limit=300k
@@ -34,7 +34,7 @@ line counts, so a rebuild takes about a minute) and `history-out/` (`history.jso
 The nightly `history-atlas.yml` workflow builds it and keeps the output as a workflow artifact.
 
 **The committed snapshot.** So the People and Time views, and every "Worked on" and "Who worked on it" list, build on
-a shallow clone, in CI and on the froglet.games port, `python3 Tools/Build/froglet_atlas fetch-history` (on a full
+a shallow clone, in CI and on the froglet.games port, `python3 ../froglet-tools/atlas/froglet_atlas fetch-history` (on a full
 clone; fetches the PRs, then builds in memory) writes a compact summary of the same build to
 `Docs/LoopAtlas/views-in/history/` (under 2 MB, committed; the daily steward refreshes it). It keeps every person,
 pull request, swim lane, loop, area and month / week / day, the folder lenses, per-file effort split by person, and

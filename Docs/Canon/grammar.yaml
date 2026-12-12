@@ -9,7 +9,7 @@
 # `verdict`: ok (reads as its element), off (reads as another element: `reads` says which), mixed (half of each),
 # crossed (the element scales the ability under ANOTHER element's mark), none (no scaling), special (an accepted
 # design of its own: card pickers, motes, crew seats), stale (the Codex text no longer matches the ability map).
-# `seen` is the Codex text the verdict was given for. `python3 Tools/Build/froglet_atlas canon` flags a cell whose
+# `seen` is the Codex text the verdict was given for. `python3 ../froglet-tools/atlas/froglet_atlas canon` flags a cell whose
 # Codex text changed since (judge it again) and any ability the Codex names that the map does not.
 grammar:
   Time: {reads: tempo, is: "faster, sooner, more often, longer-lasting: rates, cooldowns, recharges, durations, speed"}

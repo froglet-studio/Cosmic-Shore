@@ -101,4 +101,4 @@ The board's real sky (`Docs/Voyages/VoyageBoard/voyage-board.html` embeds it; th
   and close or edit the finding that tracked it.
 - Never hand-edit `voyage-board.html`: edit `Docs/Voyages/VoyageBoard/deepzoom/` and run `assemble.py` (VOYAGE_BOARD.md
   section 4).
-- Checks: `python3 Tools/Build/lore.py check`, `python3 Tools/Build/froglet_atlas canon --strict`.
+- Checks: `python3 Tools/Build/lore.py check`, `python3 ../froglet-tools/atlas/froglet_atlas canon --strict`.

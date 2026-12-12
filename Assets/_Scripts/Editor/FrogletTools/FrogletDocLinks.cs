@@ -44,6 +44,9 @@ namespace CosmicShore.Editor.Froglet
         /// origin remote is not a recognisable GitHub URL.</summary>
         public static string TryBuildUrl(string repoRelativePath)
         {
+            // a doc in another repo (the Froglet Atlas lives in froglet-studio/froglet-tools) is a full URL already
+            if (repoRelativePath.StartsWith("https://", System.StringComparison.Ordinal)) return repoRelativePath;
+
             var root = WebRoot();
             if (root == null) return null;
 

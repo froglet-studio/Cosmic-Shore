@@ -16,7 +16,7 @@ systems so you can succinctly spot when we are deviating from the cohesion, the 
 | `grammar.yaml` | What each element means on every hull (Time tempo, Charge strike, Mass substance, Space reach) and a verdict for each of the 92 ability slots |
 | `faction-work.yaml` | Each faction type's work, decisions, trades, key events and words, from the 2025 FigJam board, beside today's lore |
 
-The atlas draws all of it as the **Canon** view (`Tools/Build/froglet_atlas/views/canon.py`). A card a law applies to
+The atlas draws all of it as the **Canon** view (`froglet-tools atlas/froglet_atlas/views/canon.py`). A card a law applies to
 shows that law under "Canon"; a card a finding is about carries it as a red triangle (a "?" for a question).
 
 ## The first law
@@ -76,7 +76,7 @@ Sources are weighed by **who holds them and when they were said**, never by medi
 
 ## Checks
 
-`python3 Tools/Build/froglet_atlas canon` validates these files and runs every check. Each check reports
+`python3 ../froglet-tools/atlas/froglet_atlas canon` validates these files and runs every check. Each check reports
 observations; one a finding already carries is **known**, one no finding carries is **new**. `--strict` fails on new
 observations (CI runs it without, so a gameplay change is never blocked by a write-up). The Froglet Atlas check runs
 it on every PR that touches the canon, the ability maps, the Codex, lore or the ledger.

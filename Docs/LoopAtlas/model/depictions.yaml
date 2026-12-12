@@ -11,9 +11,9 @@
 # Pictures come from where the GAME already decided what the thing looks like (a ScriptableObject's Sprite fields,
 # the HUD prefab's ability row, the element petal config), so the atlas and the game cannot disagree.
 #
-# Read by `python3 Tools/Build/froglet_atlas build` (Tools/Build/froglet_atlas/depict.py): every record that matches
+# Read by `python3 ../froglet-tools/atlas/froglet_atlas build` (froglet-tools atlas/froglet_atlas/depict.py): every record that matches
 # a `depict` entry gets `vs` (its resolved sources); the page (froglet.template.html, paintDepict) draws each layer
-# while the node's radius on screen is between `from` and `to` (CSS px). `python3 Tools/Build/froglet_atlas visuals`
+# while the node's radius on screen is between `from` and `to` (CSS px). `python3 ../froglet-tools/atlas/froglet_atlas visuals`
 # lists what resolved, what is missing, and the pictures in the repo no depiction uses yet (VIEWS.md section 5.10).
 #
 # A layer:  show: <source>   at: centre | rim | beside | below | back   as: pic | mark | petal | flower | mesh |

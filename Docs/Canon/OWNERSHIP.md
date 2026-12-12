@@ -90,5 +90,5 @@ The rule is said once, here. Each of these points to it and must never restate i
 - Slipstream (`froglet-studio/Slipstream`): `CLAUDE.md`, `README.md`
 - Every new Froglet repository: its `CLAUDE.md` and `README.md`, from its first commit
 
-`python3 Tools/Build/froglet_atlas canon` runs the `canon-ownership` check on this repository: the README notice is
+`python3 ../froglet-tools/atlas/froglet_atlas canon` runs the `canon-ownership` check on this repository: the README notice is
 present and no file under `Docs/Lore`, `Docs/Canon` or `Docs/Pilots` grants an open content license.
