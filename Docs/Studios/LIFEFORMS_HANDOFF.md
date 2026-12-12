@@ -1,8 +1,8 @@
 # Lifeforms: handoff (2026-12-12)
 
 For whoever picks up Cosmic Shore lifeform work next, in a new project or a new session. It needs nothing but this
-repository and the links below. Written by a Claude session working for Garrett; the facts are from the branch
-`claude/fauna-members-motion-1796966753` at the commit this file arrives in.
+repository and the links below. Written by a Claude session working for Garrett; the facts are from `bleeding-edge`
+after PR #2853 merged (2026-12-12).
 
 ## 1. Where things stand, in five lines
 
@@ -10,7 +10,7 @@ repository and the links below. Written by a Claude session working for Garrett;
    the **Fauna ladder** (a body for every prism count 1 to 20, colonies up to kaiju longer than 3 cells), and
    **Shapeshifters** (the two joined: one fauna that can be any of 136 forms).
 2. The shapeshifter is now **in the game's code and assets**, with a **Shapeshifters cell** in the Cell Selector: six
-   free shapeshifters of each element and one random kaiju circling the cell. It is in **PR #2853, open, not merged**.
+   free shapeshifters of each element and one random kaiju circling the cell. It **merged into `bleeding-edge` on 2026-12-12** (PR #2853, at Garrett's word).
 3. **Nothing has been opened in Unity.** The game code compiles in the reference compile (0 errors in changed files)
    and passes an 11-bar headless harness; its 12 edit-mode tests have never run.
 4. Two skills keep it going: **`/shapeshifter`** (work on the class) and **`/shapeshifter-sync`** (make the class hold
@@ -24,9 +24,9 @@ repository and the links below. Written by a Claude session working for Garrett;
 | [#2737](https://github.com/froglet-studio/Cosmic-Shore/pull/2737) | merged | eigen, neural and mesh-genome research tools (`fauna_kit/eigen/`) |
 | [#2738](https://github.com/froglet-studio/Cosmic-Shore/pull/2738) | merged | spindles grow from shards and decay into them (Unity code, **never seen in the editor**) |
 | [#2746](https://github.com/froglet-studio/Cosmic-Shore/pull/2746) | merged | worm colony as members, prisms and crystal as negative space, motion by form, curation |
-| [#2853](https://github.com/froglet-studio/Cosmic-Shore/pull/2853) | **open** | the fauna ladder, the shapeshifter lab, the shapeshifter in the game, the cell, the skills, this note |
+| [#2853](https://github.com/froglet-studio/Cosmic-Shore/pull/2853) | merged 2026-12-12 | the fauna ladder, the shapeshifter lab, the shapeshifter in the game, the cell, the skills, this note |
 
-PR #2853 is the only thing unmerged. Merging it is Garrett's call (`/ship`).
+All four are on `bleeding-edge`. Nothing of this work is left on a branch.
 
 ## 3. Pages (claude.ai artifacts, Garrett's account)
 
@@ -102,12 +102,11 @@ Each has what it is, why it is his, and where to go.
 
 | What | Why it is yours | Where |
 |---|---|---|
-| Open the Shapeshifters cell in Unity and run the 11 hand tests | no session can run Unity; whether it is beautiful and plays well is a judgment | [the checklist's top entry](https://github.com/froglet-studio/Cosmic-Shore/blob/claude/fauna-members-motion-1796966753/Docs/UNITY_VERIFICATION_CHECKLIST.md) |
-| Decide whether PR #2853 merges | a merge into `bleeding-edge` needs a person's go | [PR #2853](https://github.com/froglet-studio/Cosmic-Shore/pull/2853) |
-| Confirm or change the seven readings chosen for the game | they are design, and each was a guess at your meaning (the kaiju circles outside the membrane; conversion has no trigger; a conversion leaves a loose heart; Space is sized, not thinned; a kaiju is not sized by element; free shapeshifters neither breed nor starve; skills live in the repository) | [SHAPESHIFTERS.md, section 12](https://github.com/froglet-studio/Cosmic-Shore/blob/claude/fauna-members-motion-1796966753/Docs/Studios/SHAPESHIFTERS.md) |
-| Confirm what a shapeshifter IS, and the galaxy's two numbers | the reading (a crystal, prisms and a genome skin that walks the ladder) was never confirmed; the rarity curve's two constants were chosen, not measured | [SHAPESHIFTERS.md, section 8](https://github.com/froglet-studio/Cosmic-Shore/blob/claude/fauna-members-motion-1796966753/Docs/Studios/SHAPESHIFTERS.md), [the page](https://claude.ai/artifact/PxRMdiMBCvCnuEeByNbL3D) |
-| Design extinction and restoration (vessels, artifacts, missions) | it is a new mechanic and a canon matter | [SHAPESHIFTERS.md, section 6](https://github.com/froglet-studio/Cosmic-Shore/blob/claude/fauna-members-motion-1796966753/Docs/Studios/SHAPESHIFTERS.md) |
-| Rule on the ladder's law questions | the laws are yours: larvae against law L4; 12 new bodies under the outline bar; rung leaders 7, 10 and 17 (bee, shark, manta) that no blind judge named | [FAUNA_LADDER.md](https://github.com/froglet-studio/Cosmic-Shore/blob/claude/fauna-members-motion-1796966753/Docs/Studios/FAUNA_LADDER.md), [the page](https://claude.ai/artifact/5Ddx7LDuXr5fceWhnNvvCF) |
+| Open the Shapeshifters cell in Unity and run the 11 hand tests | no session can run Unity, and it merged untested in the editor; whether it is beautiful and plays well is a judgment | [the checklist's top entry](https://github.com/froglet-studio/Cosmic-Shore/blob/bleeding-edge/Docs/UNITY_VERIFICATION_CHECKLIST.md) |
+| Confirm or change the seven readings chosen for the game | they are design, and each was a guess at your meaning (the kaiju circles outside the membrane; conversion has no trigger; a conversion leaves a loose heart; Space is sized, not thinned; a kaiju is not sized by element; free shapeshifters neither breed nor starve; skills live in the repository) | [SHAPESHIFTERS.md, section 12](https://github.com/froglet-studio/Cosmic-Shore/blob/bleeding-edge/Docs/Studios/SHAPESHIFTERS.md) |
+| Confirm what a shapeshifter IS, and the galaxy's two numbers | the reading (a crystal, prisms and a genome skin that walks the ladder) was never confirmed; the rarity curve's two constants were chosen, not measured | [SHAPESHIFTERS.md, section 8](https://github.com/froglet-studio/Cosmic-Shore/blob/bleeding-edge/Docs/Studios/SHAPESHIFTERS.md), [the page](https://claude.ai/artifact/PxRMdiMBCvCnuEeByNbL3D) |
+| Design extinction and restoration (vessels, artifacts, missions) | it is a new mechanic and a canon matter | [SHAPESHIFTERS.md, section 6](https://github.com/froglet-studio/Cosmic-Shore/blob/bleeding-edge/Docs/Studios/SHAPESHIFTERS.md) |
+| Rule on the ladder's law questions | the laws are yours: larvae against law L4; 12 new bodies under the outline bar; rung leaders 7, 10 and 17 (bee, shark, manta) that no blind judge named | [FAUNA_LADDER.md](https://github.com/froglet-studio/Cosmic-Shore/blob/bleeding-edge/Docs/Studios/FAUNA_LADDER.md), [the page](https://claude.ai/artifact/5Ddx7LDuXr5fceWhnNvvCF) |
 | Say whether the ladder's new bodies become normal fauna in Unity and the Fauna Lab | it adds 19 species to the game's roster | `/fauna-maker`, "Into Unity" |
 | Look at shard spindles in the editor (PR #2738, merged) | it merged without ever being seen running | [PR #2738](https://github.com/froglet-studio/Cosmic-Shore/pull/2738) |
 
