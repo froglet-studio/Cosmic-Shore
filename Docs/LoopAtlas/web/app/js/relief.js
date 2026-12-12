@@ -159,6 +159,7 @@ function labels(g, T, fd) {
     const n = d.n, r = FA.rec(vid, n.id); if (!r) continue;
     const hasK = FA.kids(vid, n.id).length > 0, rim = hasK && d.pr >= 80;
     const [x, y] = rim ? P(n.u, n.v - n.r * 0.84, n.top) : P(n.u, n.v, n.top);
+    if (y < 70) continue; // under the trail and search
     const px = rim ? clamp(d.pr * 0.055, 10.5, 15) : clamp(d.pr * 0.14, 9.5, 14.5);
     g.font = FA.font(px, 600); if (px >= 12) FA.track(px); else FA.untrack();
     const txt = FA.fit(String(r.n).toUpperCase(), rim ? d.pr * 1.2 : d.pr * 1.7), w = g.measureText(txt).width;

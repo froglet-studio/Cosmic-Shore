@@ -124,6 +124,7 @@ function labels(g, T, cx, cy, fd) {
     let under = false; for (let a = n.par; a; a = a.par) if (covered.has(a)) { under = true; break; }
     if (under) continue;
     const x = cx + n.u, y = cy + n.v, R = n.r, hasK = FA.kids(vid, n.id).length > 0, d = n.depth - fd;
+    if (R < 96 && y < 70) continue; // under the trail and search
     const ink = rgba(T.tx, d < 0 ? 0.5 : 0.92), soft = rgba(T.tx2, d < 0 ? 0.45 : 0.85);
     if (hasK && R >= 96) { // the name around the top of the rim, the way a map labels a region
       g.fillStyle = ink; FA.arcText(r.n, x, y, R - Math.max(11, R * 0.045) * 1.05, Math.min(19, Math.max(10.5, R * 0.042)));
