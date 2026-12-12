@@ -3,10 +3,10 @@
 way to flag the risky stuff, and get sign off after the fact I would rather move as fast as we can and master fixing
 things even faster").
 
-    python3 Tools/Build/risky_merge.py check [--files a b ...] [--bypass] [--me Garrett]   # is this merge risky?
-    python3 Tools/Build/risky_merge.py flag --pr N --by Garrett [--bypass] [--files ...]   # queue the sign-off entry
-    python3 Tools/Build/risky_merge.py backfill --since 2026-11-16T20:00 --by Garrett      # merges already in
-    python3 Tools/Build/risky_merge.py --self-test
+    python3 .froglet/tools/risky_merge.py check [--files a b ...] [--bypass] [--me Garrett]   # is this merge risky?
+    python3 .froglet/tools/risky_merge.py flag --pr N --by Garrett [--bypass] [--files ...]   # queue the sign-off entry
+    python3 .froglet/tools/risky_merge.py backfill --since 2026-11-16T20:00 --by Garrett      # merges already in
+    python3 .froglet/tools/risky_merge.py --self-test
 
 What counts as risky lives in ONE place, Docs/Approvals/risky.json (shared AI code, vessel kit numbers, the
 multiplayer protocol version, UGS and the backend, an area another person owns, a swim lane someone else occupies, and
@@ -22,7 +22,9 @@ import argparse, datetime, fnmatch, importlib.util, json, os, re, subprocess, sy
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG = 'Docs/Approvals/risky.json'
-BASE = 'origin/bleeding-edge'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import froglet_game  # noqa: E402  (.froglet/game.json: the trunk and team files of the game this runs in)
+BASE = froglet_game.base(os.path.join(HERE, '..', '..'))  # origin/<trunk>: origin/bleeding-edge in Cosmic Shore
 MERGE_RE = re.compile(r'^Merge pull request #(\d+) from [^/\s]+/(\S+)')
 
 
@@ -139,6 +141,8 @@ def merges_since(root, since, ref):
 
 
 def self_test():
+    global BASE
+    BASE = 'origin/bleeding-edge'  # the fixtures below are built on a bleeding-edge trunk
     cfg = {'categories': [
         {'key': 'ruleset-bypass', 'name': 'bypass', 'action': 'label'},
         {'key': 'shared-ai', 'name': 'ai', 'action': 'queue', 'paths': ['A/AI/*.cs', 'A/AI/Boost/*']},
@@ -167,13 +171,15 @@ def self_test():
            ['protocol'])
     expect('owner and lane', keys(files=[], owners=[('Shombith', 'backend')], collisions=['Grizzly']), ['lane', 'owned-area'])
     expect('queue wins', verdict(classify(cfg, files=['A/AI/AIPilot.cs'], bypass=True)), 3)
-    # The real config parses and names every category the script knows.
-    real = load_config(repo_root())
-    known = {'ruleset-bypass', 'shared-ai', 'vessel-kit', 'protocol', 'backend', 'owned-area', 'lane'}
-    expect('real config categories', sorted({c['key'] for c in real['categories']} - known), [])
-    expect('real: AIPilot is shared', [r['key'] for r in classify(real, ['Assets/_Scripts/Controller/AI/AIPilot.cs'])],
-           ['shared-ai'])
-    expect('real: a hull AI is not', classify(real, ['Assets/_Scripts/Controller/AI/Goby/GobyPilot.cs']), [])
+    # The game's real config parses and names every category the script knows (Cosmic Shore's when it has one).
+    if os.path.exists(os.path.join(repo_root(), CONFIG)):
+        real = load_config(repo_root())
+        known = {'ruleset-bypass', 'shared-ai', 'vessel-kit', 'protocol', 'backend', 'owned-area', 'lane'}
+        expect('real config categories', sorted({c['key'] for c in real['categories']} - known), [])
+        if os.path.isdir(os.path.join(repo_root(), 'Assets')):
+            expect('real: AIPilot is shared', [r['key'] for r in classify(real, ['Assets/_Scripts/Controller/AI/AIPilot.cs'])],
+                   ['shared-ai'])
+            expect('real: a hull AI is not', classify(real, ['Assets/_Scripts/Controller/AI/Goby/GobyPilot.cs']), [])
     for f in fails:
         print('FAIL', f)
     print('risky_merge self-test:', 'FAILED' if fails else 'OK')

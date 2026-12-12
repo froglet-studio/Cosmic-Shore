@@ -293,7 +293,7 @@ and NOT enough to ship: a creature that goes to Unity has its own anatomy for al
 - Add a short round section at the top of `Docs/Studios/FAUNA_LAB.md`: what you made, the check's result, the mesh
   size, the silhouette distance, what a person must judge.
 - Run before committing: `celestial.py --all`, `spindle.py --budget --check`, `elements.py --check`,
-  `recreate.py --check`, `lab_export.py --check` (all under `Tools/Build/fauna_kit/`), then `python3 Tools/Build/approvals.py check --me <person>`.
+  `recreate.py --check`, `lab_export.py --check` (all under `Tools/Build/fauna_kit/`), then `python3 .froglet/tools/approvals.py check --me <person>`.
 - Say plainly: it is a lab proposal, nothing is in Unity, and whether it is beautiful is the person's to judge.
 - **Make it a form the shapeshifters can take: `/shapeshifter-sync`** (`python3 Tools/Build/fauna_kit/shapeshifter/sync.py run`,
   about ten minutes for one body). A body with 1 to 20 prisms that is not synced is silently missing from the game's

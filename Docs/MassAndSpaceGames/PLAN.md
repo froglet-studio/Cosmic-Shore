@@ -148,7 +148,7 @@ Quoted from `Docs/FleetCodex/abilities.json` on 2026-11-10. The session re-reads
 ## 6. Rules every session in this plan keeps
 
 - **Swim lanes.** Run `/swimlanes` first. On 2026-11-10 none of these lanes was occupied; check again. Run
-  `python3 Tools/Build/approvals.py check --me <person>` before committing.
+  `python3 .froglet/tools/approvals.py check --me <person>` before committing.
 - **A mode never changes the vessel (LOCKED, Shombith 2026-10-31).** The game is interesting through its track,
   environment and AI only. If the kit has no mass-making ability, stop and add it to §5.
 - **Shared numbers.** The `GameModes` id (highest is 87 on bleeding-edge at the time of writing) is claimed at commit,

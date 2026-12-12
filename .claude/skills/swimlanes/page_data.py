@@ -25,7 +25,7 @@ def run_json(args):
 def approval_queues():
     """Every person's open approval entries, read once (approvals.py read_queue), ranked as `list --person` ranks them."""
     import contextlib, importlib.util, io
-    spec = importlib.util.spec_from_file_location('approvals', os.path.join(ROOT, 'Tools', 'Build', 'approvals.py'))
+    spec = importlib.util.spec_from_file_location('approvals', os.path.join(ROOT, '.froglet', 'tools', 'approvals.py'))
     ap = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(ap)
     entries = ap.read_queue(ROOT, 60)
@@ -46,7 +46,7 @@ def build(no_github=False):
     queue = approval_queues()
     keep = ('id', 'to', 'by', 'date', 'area', 'summary', 'why', 'branch', 'pr', 'where', 'status', 'loopImpact', 'loopRework', 'lane')
     queue = [{k: e.get(k) for k in keep if e.get(k) not in (None, '', [])} for e in queue]
-    ho = run_json(['Tools/Build/handoff.py', 'list', '--json'])
+    ho = run_json(['.froglet/tools/handoff.py', 'list', '--json'])
     team = json.load(open(os.path.join(ROOT, 'Docs', 'TEAM.json'), encoding='utf-8'))
     cfg = json.load(open(os.path.join(ROOT, 'Docs', 'Handoffs', 'config.json'), encoding='utf-8'))
     people = [p['name'] for p in team['people'] if p.get('confirmed')]

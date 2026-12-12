@@ -55,7 +55,7 @@ full history, no commit, line, area owner or role moved credit from another coll
    For example: "Garrett's `cece/zen-fermat` made the Stoat its own vessel on 10-13; this builds on its modes."
    Read their branch, docs and skill before writing your own.
 3. **Build on it; never override it silently - but only a collision waits** (Garrett, 2026-11-10: "only slow
-   people down when they collide with a swimlane"). Run `python3 Tools/Build/approvals.py check --me <person>`
+   people down when they collide with a swimlane"). Run `python3 .froglet/tools/approvals.py check --me <person>`
    before you commit:
    - **A collision stops you.** The change is about a swim lane (rule 12) someone ELSE occupies right now. Tell the
      person you work with in one line (who, which branch, PR, last push) before going on; they talk to the occupant
@@ -97,7 +97,7 @@ full history, no commit, line, area owner or role moved credit from another coll
    open Unity, sign in to a dashboard or watch a first-timer play, so what its work leaves for a person goes where the
    board reads it: an editor hand test in `Docs/UNITY_VERIFICATION_CHECKLIST.md` (the lane shows it as work waiting),
    and a lane left for someone through `/handoff-to-<person>`, `/handoff-open` or `/handoff-for-test`
-   (`Tools/Build/handoff.py`, `.claude/skills/swimlanes/HANDOFF.md`), only once its person says yes. A hand-off names
+   (`.froglet/tools/handoff.py`, `.claude/skills/swimlanes/HANDOFF.md`), only once its person says yes. A hand-off names
    no assignee (rule 11): it is a heads-up with a brief, and the recipient can hand it straight back to open.
    **History:** from 2026-10-15 to 2026-11-20 hand-offs were Froglet Tasks tickets (GitHub issues labelled
    `team-task`, the `/team-tasks` skill and `Tools/Build/team_tasks.py`, a claude.ai page and a nightly sweep). The
@@ -133,7 +133,7 @@ full history, no commit, line, area owner or role moved credit from another coll
    mechanical system (ecology, netcode), never a task. **Everything that size gets a lane** (Caleb, 2026-11-11: "the
    whole point of tracking them is to help us coordinate our efforts"): every vessel on the roster and every shipped
    game card is one automatically; a shell section or system nobody's lane covers is added to
-   `.claude/skills/swimlanes/lanes.json` in the same commit that starts multi-PR work on it, and archived there once
+   `.froglet/lanes.json` in the same commit that starts multi-PR work on it, and archived there once
    it is truly closed out. Keep the list usable: add a system when work on it can collide, not for every folder. `python3 .claude/skills/swimlanes/swimlanes.py` lists open lanes with obvious work on top,
    occupied lanes under them (unmerged work pushed in the last 7 days, with who and which branch), then lanes that
    need polish, then polished ones. **An occupied lane is the one thing that stops a change** (rule 3); past work is
@@ -143,7 +143,7 @@ full history, no commit, line, area owner or role moved credit from another coll
    its files, or three) collides; one that only brushes it is a heads-up to the occupant.
 13. **Approve after the fact: `/approve`** (Garrett, 2026-11-10). Each person has a queue of changes other sessions
    made to their work: `Docs/Approvals/<Person>/`, one small file per change, committed with the change on its branch
-   (`python3 Tools/Build/approvals.py add --to <them> --by <you> --area "..." --summary "..."`). Queue one for every
+   (`python3 .froglet/tools/approvals.py add --to <them> --by <you> --area "..." --summary "..."`). Queue one for every
    person `check` names whose work your change actually CHANGES (re-tunes, replaces, retires, renames, decides
    otherwise, or edits an area they own); a pure addition beside their work needs none, and when unsure, queue it.
    The person runs `/approve` to retrieve their list (it reads every branch, so an entry shows before its change

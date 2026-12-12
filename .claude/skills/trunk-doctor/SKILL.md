@@ -115,7 +115,7 @@ the incident in TRUNK_HEALTH.md, and tell the person what was wrong with the run
 repeats, the runner or a workflow needs fixing. That is a finding for Shombith, who owns tooling, not a re-run loop.
 
 A finding in another person's area (`who_works_where.py`, `Docs/TEAM.json` owners) goes into their `/approve` queue
-either way (`python3 Tools/Build/approvals.py add --to <them> ...`). A fix forward that touches their code is
+either way (`python3 .froglet/tools/approvals.py add --to <them> ...`). A fix forward that touches their code is
 queued too; a revert names them in the PR.
 
 ## 4. Repair

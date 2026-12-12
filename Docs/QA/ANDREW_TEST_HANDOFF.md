@@ -19,8 +19,8 @@ Swim Lanes.)
 
 ```bash
 python3 .claude/skills/swimlanes/swimlanes.py --me Andrew                           # what is waiting for you
-python3 Tools/Build/handoff.py feedback <id or lane> good --note "what happened"     # it passed
-python3 Tools/Build/handoff.py feedback <id or lane> back --note "what failed"       # sent back, with what failed
+python3 .froglet/tools/handoff.py feedback <id or lane> good --note "what happened"     # it passed
+python3 .froglet/tools/handoff.py feedback <id or lane> back --note "what failed"       # sent back, with what failed
 ```
 
 Or `/handoff-feedback` in a session. A test that FAILS goes back with its note, and the lane opens again with your

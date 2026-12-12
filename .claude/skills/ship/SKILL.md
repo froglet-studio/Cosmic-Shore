@@ -404,7 +404,7 @@ scene) is still a NO.
   $(git diff --name-only origin/bleeding-edge...HEAD | cut -d/ -f1-4 | sort -u)`. For every other collaborator with
   in-flight or recent work in those paths, the PR body gets an **Affects** line ("Affects: Garrett's
   `cece/zen-fermat` Stoat modes - builds on them, changes nothing they decided").
-- **Collide or go** (`Docs/TEAM.md` rules 3 and 13, Garrett 2026-11-10): `python3 Tools/Build/approvals.py check --me
+- **Collide or go** (`Docs/TEAM.md` rules 3 and 13, Garrett 2026-11-10): `python3 .froglet/tools/approvals.py check --me
   <person>`. **Exit 2 is a COLLISION** - the branch is about a swim lane someone else occupies right now - and it is a
   NO-GO until the person you work with has heard who is in it and decided (talk to the occupant, or go ahead). Nothing
   else is a NO-GO for touching another collaborator's work, re-tuning or replacing it included: tell the person whose
@@ -516,12 +516,12 @@ branches at once on `bleeding-edge` instead of checking out each one. Skip this 
    says `mergeable_state: blocked` with its checks green (the merge goes in past a review rule):
 
    ```
-   python3 Tools/Build/risky_merge.py check --me <person> [--bypass]
+   python3 .froglet/tools/risky_merge.py check --me <person> [--bypass]
    ```
 
    Exit 0: merge. Exit 1 (label only) or 3 (sign-off): add the `risky-merge` label to the PR (`mcp__github__issue_write`,
    `method: update`, `labels`: the PR's current labels plus `risky-merge`, since the list replaces them). On exit 3 also
-   run `python3 Tools/Build/risky_merge.py flag --pr <N> --by <person> --title "<PR title>" [--bypass]`, commit the
+   run `python3 .froglet/tools/risky_merge.py flag --pr <N> --by <person> --title "<PR title>" [--bypass]`, commit the
    entry it writes (`Docs/Approvals/Garrett/`) on the branch, push, and merge that head: the entry lands with the
    change and shows in the signer's `/approve` list as RISKY MERGE. A risky merge never waits; it is only flagged.
 3. **Merge with a merge commit**, never squash or rebase, and with the **Try it** line in its message (§5): write
@@ -583,7 +583,7 @@ are done ("that's it", "wrap up", "I'm done with this"); or the branch's last co
 A NO-GO is not finished: say what the next iteration is and offer nothing.
 
 ```bash
-python3 Tools/Build/handoff.py suggest --json      # the lane, ASK or MENTION, the three choices ranked, and why
+python3 .froglet/tools/handoff.py suggest --json      # the lane, ASK or MENTION, the three choices ranked, and why
 ```
 
 It reads the change's lane (or `--lane <key>`), what this branch shows (editor hand tests added, merged, the lane's

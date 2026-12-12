@@ -41,5 +41,8 @@ its `.froglet/game.json` (print them with `python3 .froglet/tools/froglet_game.p
   game's version of the step. In another game do what `.froglet/game.json` names for it (`ship.triage`,
   `ship.gates`, `checks`), or skip the step and say so in one line. Never report a check that did not run.
 - Every game has the shared tools in `.froglet/tools/`: `froglet_game.py`, `who_works_where.py`, `team_report.py`,
-  `check_claude_md_size.py`, `check_large_files.py` and `pareto_complexity.py` (the Pareto search engine).
+  `check_claude_md_size.py`, `check_large_files.py`, `approvals.py`, `handoff.py`, `risky_merge.py` and
+  `pareto_complexity.py` (the Pareto search engine). A game's own data stays in the game: its swim lanes in
+  `.froglet/lanes.json`, its approvals in `Docs/Approvals/`, its handoffs in `Docs/Handoffs/` (and the
+  `/handoff-to-<person>` skills `handoff.py skills` writes from its team file).
 - A lesson a shared skill learns in one game goes into froglet-tools, so every game gets it with the next sync.

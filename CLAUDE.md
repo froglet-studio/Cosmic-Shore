@@ -73,7 +73,7 @@ Built by **Garrett, Caleb, Shombith and Yash** (the core four, equal weight) plu
 Claude sessions. Full text: `Docs/claude/TEAM_WORKFLOW.md`; rules: `Docs/TEAM.md`. **Every session:**
 - **Find your lane: `/swimlanes`.** Anything bigger than a couple of prompts and one PR gets a lane. An OCCUPIED lane
   (someone's unmerged work pushed in the last 7 days) is a heads-up: tell your person.
-- **Only a swim lane collision waits.** Before committing: `python3 Tools/Build/approvals.py check --me <person>`.
+- **Only a swim lane collision waits.** Before committing: `python3 .froglet/tools/approvals.py check --me <person>`.
   Exit 2 = collision: stop and tell your person. Otherwise it goes through, and every person whose work it replaces,
   retires, renames or re-tunes gets an entry: `approvals.py add --to <them> ...`, committed with the change.
 - **Look before you touch:** `git fetch origin`, then `python3 .froglet/tools/who_works_where.py query <paths>`. Say who

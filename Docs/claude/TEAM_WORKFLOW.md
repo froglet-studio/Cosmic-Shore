@@ -16,7 +16,7 @@ the engine renamed twice, retired tools brought back. **Every session:**
   person and take another lane or talk to the occupant. Work that merged earlier is context, not a block. `Docs/TEAM.md` rule 12.
 - **Only a swim lane collision waits; everything else goes through and is approved after the fact** (Garrett,
   2026-11-10: "only slow people down when they collide with a swimlane"). Before committing, run
-  `python3 Tools/Build/approvals.py check --me <person>`. **Exit 2 (COLLISION)**: the change is about a lane someone
+  `python3 .froglet/tools/approvals.py check --me <person>`. **Exit 2 (COLLISION)**: the change is about a lane someone
   else occupies; stop and tell your person, who talks to the occupant or decides to go ahead. **Otherwise it goes
   through**, even when it replaces, retires, renames or re-tunes another collaborator's work: tell your person in a
   line whose toes it is on so they talk, and queue an entry for each one whose work it changed

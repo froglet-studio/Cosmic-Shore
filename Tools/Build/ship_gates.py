@@ -66,10 +66,10 @@ STATIC = [
     ('crew_vessels_self_test', 'Tools/Build/check_crew_vessels.py', ['--self-test']),
     ('ship_gates_self_test', 'Tools/Build/ship_gates.py', ['--self-test']),
     ('push_checks_self_test', 'Tools/Build/push_checks.py', ['--self-test']),
-    ('approvals_self_test', 'Tools/Build/approvals.py', ['--self-test']),
+    ('approvals_self_test', '.froglet/tools/approvals.py', ['--self-test']),
     # Swim lane hand-offs (Shombith, 2026-11-13): the tool, its generated /handoff-* skills, and the /ship triage.
-    ('handoff_self_test', 'Tools/Build/handoff.py', ['--self-test']),
-    ('handoff_skills', 'Tools/Build/handoff.py', ['skills', '--check']),
+    ('handoff_self_test', '.froglet/tools/handoff.py', ['--self-test']),
+    ('handoff_skills', '.froglet/tools/handoff.py', ['skills', '--check']),
     ('ship_triage_self_test', 'Tools/Build/ship_triage.py', ['--self-test']),
     ('editor_themes', 'Tools/Build/author_editor_themes.py', ['--check']),
     ('editor_themes_self_test', 'Tools/Build/author_editor_themes.py', ['--self-test']),

@@ -140,7 +140,7 @@ python3 Tools/Build/colour_trace.py --check
 python3 Tools/Build/verify_fauna_heart_seat.py
 python3 Tools/Build/author_lifeform_heart_collection.py --check
 python3 Tools/Build/check_network_prefab_hashes.py
-python3 Tools/Build/approvals.py check --me <person>
+python3 .froglet/tools/approvals.py check --me <person>
 ```
 
 The reference compile lists errors in files nobody here changed when Unity's package host is unreachable; what counts

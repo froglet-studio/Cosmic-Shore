@@ -1,6 +1,6 @@
 {
  "from": "froglet-studio/froglet-tools",
- "commit": "3224fdb26026",
+ "commit": "04a592f1afa0",
  "skills": [
   "froglet-atlas",
   "froglet-canon-rule",
@@ -22,11 +22,14 @@
   "ab-test",
   "qa-backlog",
   "asset-surgery",
+  "swimlanes",
+  "approve",
   "froglet-skills"
  ],
  "files": [
   ".claude/skills/ab-test/SKILL.md",
   ".claude/skills/ambitious-research-projects/SKILL.md",
+  ".claude/skills/approve/SKILL.md",
   ".claude/skills/asset-surgery/SKILL.md",
   ".claude/skills/asset-surgery/field_parity.py",
   ".claude/skills/asset-surgery/references/ASSET_AUTHORING.md",
@@ -68,6 +71,12 @@
   ".claude/skills/ship/references/REFACTOR_PASS.md",
   ".claude/skills/ship/references/REVIEW_TRAPS.md",
   ".claude/skills/ship/references/VERIFY.md",
+  ".claude/skills/swimlanes/HANDOFF.md",
+  ".claude/skills/swimlanes/PAGE.json",
+  ".claude/skills/swimlanes/SKILL.md",
+  ".claude/skills/swimlanes/page.html",
+  ".claude/skills/swimlanes/page_data.py",
+  ".claude/skills/swimlanes/swimlanes.py",
   ".claude/skills/to-bleeding-edge/SKILL.md",
   ".claude/skills/trunk-doctor/SKILL.md",
   ".claude/skills/trunk-doctor/fixtures/compile_870.log",
@@ -81,10 +90,13 @@
   ".claude/skills/trunk-doctor/fixtures/tests_synthetic.log",
   ".claude/skills/trunk-doctor/trunk_doctor.py",
   ".froglet/RULES.md",
+  ".froglet/tools/approvals.py",
   ".froglet/tools/check_claude_md_size.py",
   ".froglet/tools/check_large_files.py",
   ".froglet/tools/froglet_game.py",
+  ".froglet/tools/handoff.py",
   ".froglet/tools/pareto_complexity.py",
+  ".froglet/tools/risky_merge.py",
   ".froglet/tools/team_report.py",
   ".froglet/tools/who_works_where.py"
  ]

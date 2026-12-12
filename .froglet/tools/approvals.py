@@ -2,13 +2,13 @@
 """Approvals: changes go through; only an occupied swim lane stops them. Whoever's work a change touches hears about it
 afterwards, through their own queue, and approves it or talks to the person who made it.
 
-    python3 Tools/Build/approvals.py check [--me Garrett] [--files a b ...]   # before a commit / PR: collide or go
-    python3 Tools/Build/approvals.py add --to Shombith --by Garrett --area "the /ship skill" \
+    python3 .froglet/tools/approvals.py check [--me Garrett] [--files a b ...]   # before a commit / PR: collide or go
+    python3 .froglet/tools/approvals.py add --to Shombith --by Garrett --area "the /ship skill" \
         --summary "NO-GO now only on a swim lane collision" [--why "..."] [--paths p ...] [--pr N]
-    python3 Tools/Build/approvals.py list --person Shombith      # their queue: waiting and to-talk-about first
-    python3 Tools/Build/approvals.py list --from Garrett         # what Garrett's changes queued, and the answers
-    python3 Tools/Build/approvals.py reply <id> approve|discuss|resolve --by Shombith [--note "..."]
-    python3 Tools/Build/approvals.py --self-test
+    python3 .froglet/tools/approvals.py list --person Shombith      # their queue: waiting and to-talk-about first
+    python3 .froglet/tools/approvals.py list --from Garrett         # what Garrett's changes queued, and the answers
+    python3 .froglet/tools/approvals.py reply <id> approve|discuss|resolve --by Shombith [--note "..."]
+    python3 .froglet/tools/approvals.py --self-test
 
 The process (Garrett, 2026-11-10: "only slow people down when they collide with a swimlane"):
 
@@ -32,7 +32,9 @@ import argparse, datetime, hashlib, importlib.util, json, os, re, subprocess, sy
 HERE = os.path.dirname(os.path.abspath(__file__))
 QUEUE = 'Docs/Approvals'
 CONFIG = QUEUE + '/config.json'
-BASE = 'origin/bleeding-edge'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import froglet_game  # noqa: E402  (.froglet/game.json: the trunk and team files of the game this runs in)
+BASE = froglet_game.base(os.path.join(HERE, '..', '..'))  # origin/<trunk>: origin/bleeding-edge in Cosmic Shore
 STATUSES = {'approve': 'approved', 'discuss': 'discuss', 'resolve': 'resolved'}
 OPEN_STATUSES = ('pending', 'discuss')
 ID_RE = re.compile(r'^\d{4}-\d{2}-\d{2}-[a-z0-9-]+-[0-9a-f]{6}$')
@@ -58,7 +60,7 @@ def load_module(name, path):
 
 def tools(root):
     """who_works_where (people, owners, landed, in flight) and swimlanes (lanes, occupancy): the two readers this builds on."""
-    wwh = load_module('who_works_where', os.path.join(root, '.froglet', 'tools', 'who_works_where.py'))
+    wwh = load_module('who_works_where', os.path.join(HERE, 'who_works_where.py'))
     sw = load_module('swimlanes', os.path.join(root, '.claude', 'skills', 'swimlanes', 'swimlanes.py'))
     return wwh, sw
 
@@ -154,7 +156,7 @@ def check(root, files, me, branch, days, offline, landed_days):
     cfg = load_config(root)
     shared = cfg.get('shared_paths', [])
     files = [f for f in files if not is_shared(f, shared)]
-    catalog = json.load(open(sw.CATALOG, encoding='utf-8'))
+    catalog = sw.load_catalog()
     lanes = sw.load_lanes(root, catalog)
     by_key = {ln.key: ln for ln in lanes}
     have_base = bool(git('rev-parse', '--verify', '-q', BASE, cwd=root).strip())
@@ -250,7 +252,7 @@ def print_check(r, me):
         print('\nQueue an entry for each one whose work this CHANGES (re-tunes, replaces, retires, renames, decides'
               ' otherwise, or edits an area they own); a pure addition beside their work needs none:')
         for who in r['people']:
-            print(f'  python3 Tools/Build/approvals.py add --to {who} --by {by} --area "<their area>" '
+            print(f'  python3 .froglet/tools/approvals.py add --to {who} --by {by} --area "<their area>" '
                   f'--summary "<what changed in it, and why>"')
     elif not r['collisions']:
         print('Nobody else\'s recent work is in these files: no heads-up, no queue entry.')
@@ -546,7 +548,7 @@ def list_queue(entries, person=None, sender=None, show_all=False, as_json=False,
         print_entries(rows, head + ':')
         if rows and not show_all:
             print('\nAnswer each: approve (you agree), discuss (talk to the person who made it; --note says about what),'
-                  ' resolve (settled after talking):\n  python3 Tools/Build/approvals.py reply <id> approve --by '
+                  ' resolve (settled after talking):\n  python3 .froglet/tools/approvals.py reply <id> approve --by '
                   f'{person} [--note "..."]')
     elif sender:
         print_entries(rows, f'What {sender}\'s changes queued for others ({len(rows)}):', show_to=True)
@@ -563,6 +565,8 @@ def list_queue(entries, person=None, sender=None, show_all=False, as_json=False,
 # --- Self-test ----------------------------------------------------------------------------------------------------
 
 def self_test():
+    global BASE
+    BASE = 'origin/bleeding-edge'  # the fixtures below are built on a bleeding-edge trunk
     bad = []
 
     def ok(cond, what):

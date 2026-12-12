@@ -101,7 +101,7 @@ Every `Tools/Build/author_*.py` and `fix_*.py` with a `--check` was run against 
 - **2026-11-13 (W1):** `measure` snapshots the working tree into git tree objects through a private index
   (`GIT_INDEX_FILE`), so it reports what each open changed on top of the last without touching the checkout's index
   or files. It refuses a dirty checkout unless `--allow-dirty`.
-- **Open:** the "editor churn / repo hygiene" lane is not in `.claude/skills/swimlanes/lanes.json` yet. Editing it
+- **Open:** the "editor churn / repo hygiene" lane is not in `.froglet/lanes.json` yet. Editing it
   collides with Shombith's occupied "Claude skills, hooks and editor tools" lane (PR #1916, still open on
   2026-11-13). Add it once #1916 lands.
 - **Open:** `verify_unity.sh` (which `measure` runs) finds the editor at `/opt/unity/<ver>/Editor/Unity` (Linux) and

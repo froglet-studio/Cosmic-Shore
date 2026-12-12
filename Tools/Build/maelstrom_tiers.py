@@ -287,7 +287,7 @@ def game_lanes():
     """lane key -> Lane, the matcher /swimlanes uses for its game lanes."""
     sys.path.insert(0, LANES_DIR)
     import swimlanes  # noqa: E402
-    catalog = json.load(open(os.path.join(LANES_DIR, "lanes.json")))
+    catalog = json.load(open(os.path.join(REPO, ".froglet", "lanes.json")))
     return {ln.key: ln for ln in swimlanes.load_lanes(REPO, catalog) if ln.kind == "game"}
 
 

@@ -139,7 +139,7 @@ def triage():
     mk = pick(trap_index('MERGE_TRAPS.md'), kinds_of(conflicts, {}) | {'always'}, MERGE_TOPICS) if conflicts else []
     lane = None
     try:
-        sys.path.insert(0, os.path.join(ROOT, 'Tools', 'Build'))
+        sys.path.insert(0, os.path.join(ROOT, '.froglet', 'tools'))   # shared from froglet-tools
         import handoff
         _, lanes = handoff.lanes_of(ROOT)
         ln, _ = handoff.branch_lane(ROOT, lanes)
