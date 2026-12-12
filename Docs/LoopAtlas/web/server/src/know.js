@@ -15,7 +15,7 @@
    ========================================================================== */
 
 const MAX_LIMIT = 50;
-let CACHE = null; // { index, terms, byId, shards: Map } for the life of the isolate (a deploy starts new isolates)
+let CACHE = new WeakMap(); // ASSETS → { index, terms, byId, shards: Map } for the life of the isolate (a deploy starts new isolates); the full and the guest-safe dictionary each have their own
 
 export function fnv1a32(s) {
   let h = 0x811c9dc5;
@@ -35,18 +35,20 @@ async function asset(env, path) {
 
 /** The dictionary's files, loaded once. Null when the site was built without them. */
 export async function knowOf(env) {
-  if (CACHE && CACHE.env === env.ASSETS) return CACHE;
+  const hit = env.ASSETS && CACHE.get(env.ASSETS);
+  if (hit) return hit;
   const [index, terms] = await Promise.all([asset(env, 'know/index.json'), asset(env, 'know/terms.json')]);
   if (!index) return null;
   const byId = new Map();
   index.rows.forEach((r, i) => byId.set(r[0], i));
   for (const r of index.rows) r.push(r[1].toLowerCase(), (r[4] + ' ' + r[5]).toLowerCase()); // [6] name, [7] the rest
-  CACHE = { env: env.ASSETS, index, terms: (terms && terms.terms) || [], byId, shards: new Map() };
-  return CACHE;
+  const know = { env: env.ASSETS, index, terms: (terms && terms.terms) || [], byId, shards: new Map() };
+  CACHE.set(env.ASSETS, know);
+  return know;
 }
 
 export const resetKnow = () => {
-  CACHE = null;
+  CACHE = new WeakMap();
 };
 
 const STOP = new Set('a an the of to in on for and or is are was what who whom which where when how why does do did it its this that with by from at as me my we our us i'.split(' '));
