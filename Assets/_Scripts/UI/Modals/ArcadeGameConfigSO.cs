@@ -21,10 +21,10 @@ namespace CosmicShore.UI
             public SO_Vessel     SelectedShip;
             public Domains       SelectedDomain;
 
-            [Tooltip("The AIs the host PLACED, one entry per bot, in placement order - the Add AI " +
-                     "button arms placement and a domain tile tap appends here. PlayerCount " +
-                     "follows humans + this list; a launch below the card's minimum tops the " +
-                     "difference up with domain-balanced AI, so an empty list is always legal.")]
+            [Tooltip("Every AI seat, one entry per bot, entry i is bot i. A seat placed by hand (Add AI, a moved " +
+                     "seat) stays where it was put; any other seat is a default seat re-derived from the humans' " +
+                     "domains (AIPlacedByHand, ArcadeSeatTerms.ResolveDefaultSeats). PlayerCount follows humans + " +
+                     "this list.")]
             public List<Domains> AIDomains = new();
 
             [Tooltip("How well the AI flies, the host's pick on the launch panel. Offered on " +
@@ -51,10 +51,6 @@ namespace CosmicShore.UI
                      "humans - ArcadeSeatTerms.ResolveDefaultSeats re-derives it whenever a human changes domain - so " +
                      "a pilot who moves never ends up sharing a domain with a bot nobody chose to put there.")]
             public List<bool> AIPlacedByHand = new();
-
-            /// <summary>Whether AI seat <paramref name="ordinal"/> was placed by hand (false for a default seat).</summary>
-            public bool AIPlacedByHandAt(int ordinal) =>
-                ordinal >= 0 && ordinal < AIPlacedByHand.Count && AIPlacedByHand[ordinal];
 
             /// <summary>Append one AI seat on <paramref name="domain"/>, by hand or as a default seat.</summary>
             public void AddAISeat(Domains domain, bool byHand)
