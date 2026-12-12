@@ -8,6 +8,11 @@ description: Work on the FAUNA LADDER - one body for every prism count from 1 to
 **Lab work.** Nothing here is in Unity and nothing has been seen in the editor. Code: `Tools/Build/fauna_kit/ladder/`.
 Record: `Docs/Studios/FAUNA_LADDER.md` (the rung table, the bars, what is the owner's to decide).
 
+**The ladder is in the game as the SHAPESHIFTERS** (`/shapeshifter`): every rung body and colony part is a form a
+shapeshifter takes, and the kaiju colonies circle the Shapeshifters cell. After ANY new or reshaped rung body, colony
+or member part, run `/shapeshifter-sync` (`python3 Tools/Build/fauna_kit/shapeshifter/sync.py run`), or the game's
+library is stale and its `--check` fails.
+
 ## 1. The rules (Garrett, 2026-12-11; do not re-derive, do not soften)
 
 > "as prisms are killed fauna could transform into other fauna that match the prism counts. larger fauna could

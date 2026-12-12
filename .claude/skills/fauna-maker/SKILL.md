@@ -295,6 +295,9 @@ and NOT enough to ship: a creature that goes to Unity has its own anatomy for al
 - Run before committing: `celestial.py --all`, `spindle.py --budget --check`, `elements.py --check`,
   `recreate.py --check`, `lab_export.py --check` (all under `Tools/Build/fauna_kit/`), then `python3 Tools/Build/approvals.py check --me <person>`.
 - Say plainly: it is a lab proposal, nothing is in Unity, and whether it is beautiful is the person's to judge.
+- **Make it a form the shapeshifters can take: `/shapeshifter-sync`** (`python3 Tools/Build/fauna_kit/shapeshifter/sync.py run`,
+  about ten minutes for one body). A body with 1 to 20 prisms that is not synced is silently missing from the game's
+  shapeshifters, and `sync.py --check` fails until it is. Run it again whenever you reshape the body.
 
 ## When something goes wrong
 
@@ -370,6 +373,9 @@ python3 Tools/Build/author_lifeform_heart_collection.py --check
 python3 Tools/Build/verify_fauna_heart_seat.py
 python3 Tools/Build/colour_trace.py --check
 ```
+
+**After the port, run `/shapeshifter-sync` again**: once the species has its four configs it joins the table of
+species a shapeshifter can be CONVERTED to, and a game fauna that is not a shapeshifter form fails `sync.py --check`.
 
 **What the tool writes**, so you can say it to a person: ONE PREFAB FOR EACH ELEMENT (the Time form keeps the
 creature's name; the others are `<Species>Charge`, `<Species>Mass`, `<Species>Space`), each with its own meshes and

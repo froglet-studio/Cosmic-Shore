@@ -1,0 +1,177 @@
+---
+name: shapeshifter
+description: Work on the SHAPESHIFTERS in the Unity game - the fauna whose body is, at any moment, one body of the fauna ladder or on its way to another (drift, step down when a prism dies, step up when it eats, convert to a real species), the kaiju colony that circles a cell, and the Shapeshifters cell in the Cell Selector. Loads where every part lives (the library, the three prefabs, the nine classes, the cell generator), the rules a change must keep, the tuning knobs, the gates and the hand tests. Use on "/shapeshifter", "the shapeshifters", "the shapeshifter cell", "the kaiju", "make shapeshifters do X", "why does a shapeshifter look / not change / not grow", "convert a shapeshifter", "restore a species", or before editing Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/**, Tools/Build/author_shapeshifter_cell.py or Tools/Build/shapeshifter_harness/**. When a fauna was ADDED or RESHAPED, use /shapeshifter-sync instead. For the system rules load /ecology and /fauna first.
+---
+
+# Shapeshifters in the game
+
+Garrett, 2026-12-12: the fauna ladder and the mesh genomes "hybridized into a single robust solution that becomes a
+special class of shapeshifting fauna", then "lets get it fully fleshed out and into cosmic shore ... a new cell in the
+cell selector that is 100% shapeshifters including a random kaiju the swims around the cell".
+
+Record: `Docs/Studios/SHAPESHIFTERS.md` (the design, what was measured, what is the owner's to decide; section 12 is
+the game). Lab page: https://claude.ai/artifact/PxRMdiMBCvCnuEeByNbL3D. **Run `/ecology` and `/fauna` first**: their
+invariants are locked and this skill assumes them.
+
+**Nothing here has been seen in the Unity editor until `Docs/UNITY_VERIFICATION_CHECKLIST.md` says so.** Say that in
+every hand-back, and add what your change needs a person to look at.
+
+## 1. What a shapeshifter is, in the game's terms
+
+One crystal (a heart), one to twenty prisms, and a SKIN: a mesh of 16 ribbons and 16 three-sided tubes (2,880
+vertices) decoded from a GENOME of 1,567 numbers. Every body of the fauna ladder is one genome in the same
+correspondence, so a straight walk between two genomes (the turning line) is a body the whole way.
+
+| move | what triggers it | where |
+|---|---|---|
+| drift | it rested 6 to 14 s: it changes to a neighbour with the same prism count | `ShapeshifterFauna.LateUpdate` |
+| step down | a prism of its body was destroyed: it becomes the body with that many prisms | `OnBodyPrismExploded`, then `LateUpdate` |
+| step up | it ate 16 volume of trail: it grows a prism at its heart and becomes the body one rung up | `OnFed`, `Grow` |
+| convert | `TryConvert()`: at rest on a form that is a real species, match at least 0.9: the species is born there and the shapeshifter is devoured into it | no trigger in the game yet (artifacts are future work) |
+
+A change is never interrupted. What happens during one waits until the body next rests.
+
+A KAIJU is a colony: a heartless anchor (`ShapeshifterColony`) and 50 to 100 members (`ShapeshifterMember`), each a
+lifeform with its own heart and a body that is one colony PART. It circles the cell outside the membrane. When a
+member dies the rest close ranks into the layout for the new count, and below its bracket it becomes the smaller
+colony the library names.
+
+## 2. Where everything is
+
+| what | where | made by |
+|---|---|---|
+| every form's genome | `Tools/Build/fauna_kit/shapeshifter/corpus/*.npz` | `corpus.py` (the lab's fits) |
+| the game's library | `Assets/_SO_Assets/Shapeshifters/ShapeshifterLibrary.bytes` | `unity_export.py` |
+| the shared asset (library + prism + species table) | `Assets/_SO_Assets/Shapeshifters/Shapeshifter Shapes.asset` | `author_shapeshifter_cell.py` |
+| prefabs | `Assets/_Prefabs/FloraAndFauna/Shapeshifter.prefab`, `ShapeshifterMember.prefab`, `ShapeshifterColony.prefab` | `author_shapeshifter_cell.py` (from the QuadFish donor) |
+| configs | `Assets/_SO_Assets/Lifeforms/Shapeshifter Fauna <Element>.asset`, `Shapeshifter Kaiju Fauna.asset` | same |
+| the cell | `Assets/_SO_Assets/Cell Configs/Shapeshifter Cell/` and Menu_Main's `Cell.CellConfigs` | same |
+| code | `Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/` | by hand |
+| the lab-against-game proof | `Tools/Build/shapeshifter_harness/` | `run.sh` |
+| edit-mode tests | `Assets/_Scripts/Tests/Editor/ShapeshifterTests.cs` | by hand |
+
+**Every asset is generated. Never edit one by hand**: change the generator and run it, or `--check` fails on the next
+session. The library's binary layout is in `unity_export.py`'s header; `ShapeshifterLibrary.cs` is its only reader.
+
+The nine classes, and which may use Unity:
+
+| class | Unity? | job |
+|---|---|---|
+| `ShapeshifterLibrary` | no | reads the library; `BodyOfCount`, `Distance`, `ColonyAt`, `Form.ElementScale` |
+| `ShapeshifterGenome` | no | `Decode` (genome to skin), `Shift` (the turning line), `PaceSeconds` |
+| `ShapeshifterColonyPose` | no | a member's place in its colony at a time; a colony's extent |
+| `ShapeshifterOrbit` | no | bends a colony round a circle; `RadiusFor` keeps it outside the membrane |
+| `ShapeshifterLibraryAsset` | yes | the ScriptableObject: parse once, shared meshes per form, a decode budget a frame, the species table |
+| `ShapeshifterBody` | yes | one body: its prisms, `Begin` / `Tick` / `Finish` of a change, seats |
+| `ShapeshifterFauna` | yes | the free shapeshifter (a `LightFauna`) |
+| `ShapeshifterMember` | yes | one colony member (a `Fauna` with its own heart) |
+| `ShapeshifterColony` | yes | the anchor: births, the orbit, closing ranks |
+
+The four pure classes are compiled as they ship by the harness and held to the lab's Python. **Keep them free of any
+Unity type**, or the proof is lost.
+
+## 3. Rules a change must keep
+
+1. **A body matches its prism count.** At rest, a body whose form has a different count from its live prisms changes
+   to `BodyOfCount`. Do not add a state that holds a mismatched body.
+2. **It dies when its whole body is lost**, as every fauna does (`base.OnBodyPrismExploded`). Nothing survives on
+   its skin alone.
+3. **Nothing pops.** A new prism is born at the heart and rides to its seat; a surplus prism is left as a skeleton
+   (`LeaveAsSkeleton`), never destroyed; a size change eases with the skin. A change's duration is the largest of the
+   floor, the library's pace for that line, and the size pace (`ShapeshifterFauna.ChangeSeconds`).
+4. **The root is scaled uniformly, and the heart is re-sized after every scale step** (`ApplyElementScale` then
+   `ApplyHeartSize`). The heart is one world size (3.55) whatever the body does.
+5. **Each form is its species' own size in its element** (`Form.ElementScale`: the kit's `K.elements`, or a shipped
+   species' `BaseBodyScale`). The shapeshifter configs state NO body scale. Do not add one: it would fight the form's.
+6. **Prisms are direct children of the body's Spindle** (they sway with it), and nothing is parented under a prism.
+7. **A sting seat's prism is dangerous, not shielded**: `Size()` drops a Mass shield before `MakeDangerous`.
+8. **A colony root is heartless; every member carries its own heart** and drops it when it dies.
+9. **Free shapeshifters do not breed and do not starve** (`FeedsPerOffspring 0`, `starvationSeconds 0`): their cell
+   grows no food. They grow by eating trail. If you put shapeshifters in a cell WITH flora, decide both again with
+   `/ecology`, and say so.
+10. **Not replicated.** No peer owns a shapeshifter's state; they are for worlds one simulation owns (the Cell
+    Selector's freestyle cells). Putting them in a networked mode needs `/multiplayer` and a design.
+11. **The kaiju is not the cell's mass.** It swims outside the membrane, so `Cell.LiveVolume` does not count it. If
+    you bring it inside, the ladder must be authored again (a kaiju is millions of volume).
+
+## 4. The knobs (all serialized; all written by the generator)
+
+| knob | where | shipped |
+|---|---|---|
+| how many of each element | `FREE_EACH` in `author_shapeshifter_cell.py` | 6 |
+| newborn prism count | `Shapeshifter.prefab` `bornWithPrisms` | 1 to 20 |
+| rest between drifts | `restSeconds` | 6 to 14 s |
+| floor under any change | `leastChangeSeconds` | 0.8 s (member 1.5 s) |
+| food for one prism | `growthVolume` | 16 |
+| kaiju crystals at birth | `ShapeshifterColony.prefab` `bornWithCrystals` (`KAIJU_CRYSTALS`) | 50 to 100 |
+| how far outside the membrane | `orbitClearance` (`ORBIT_CLEARANCE`) | 1.15 |
+| kaiju speed, tilt | `swimSpeed`, `orbitTiltDegrees` | 90 u/s, 10 to 35 degrees |
+| closing ranks | `closeRanksSeconds` | 6 s |
+| decodes a frame, all shapeshifters together | `Shapeshifter Shapes.asset` `decodesAFrame` | 8 |
+
+To change one: edit the constant or the field list in `author_shapeshifter_cell.py`, run it, run `--check`.
+A new serialized field must be added to the generator's prefab fields, or `--check` reports it as not authored.
+
+**The cell's ladder is derived, not typed.** A shapeshifter's volume is a state, so the generator draws the cell's
+standing volume 20,000 times as the game would and sets the baseline at the level it stays under 99 times in 100,
+plus the freestyle trail deltas. Changing `FREE_EACH`, a form's size or the newborn range moves it: read the table
+the generator prints, and report the collider line with it.
+
+## 5. Colliders (the hard gate)
+
+Hearts are always on: two colliders each, 248 at 24 free shapeshifters and a 100-crystal kaiju. Prism colliders are
+live only within 200 u of a vessel or a shot (`PrismColliderLodManager`), so the kaiju's 1,500 or so prisms are not
+all colliders: the generator prints the most prisms of each kaiju inside one such bubble and fails over 1,200. With
+the LOD switched off the cell would hold about 2,500. Any change that adds members, prisms or free shapeshifters must
+re-run the generator and quote that line.
+
+## 6. Before you commit
+
+```bash
+python3 Tools/Build/fauna_kit/shapeshifter/sync.py --check       # corpus, library, prefabs and cell are current
+bash Tools/Build/shapeshifter_harness/run.sh                     # the C# decoder against the lab: RESULT: PASS, 11 bars
+bash Tools/Build/unity_refcompile/run.sh                         # 0 errors in changed files
+bash Tools/Build/unity_refcompile/run.sh --config editor         # the same for ShapeshifterTests.cs
+python3 Tools/Build/check_agent_first.py
+python3 Tools/Build/check_console_logging.py
+python3 Tools/Build/check_conditional_compilation.py
+python3 Tools/Build/check_perf_design.py
+python3 Tools/Build/colour_trace.py --check
+python3 Tools/Build/verify_fauna_heart_seat.py
+python3 Tools/Build/author_lifeform_heart_collection.py --check
+python3 Tools/Build/check_network_prefab_hashes.py
+python3 Tools/Build/approvals.py check --me <person>
+```
+
+The reference compile lists errors in files nobody here changed when Unity's package host is unreachable; what counts
+is "0 in files changed". To prove it read a new file, plant one error in it, see it reported, and take it out.
+
+Then state in the hand-back: which invariants the change touched, the collider line, and what only the editor can
+show. After any prefab change, ask for `FrogletTools > Ecology > Validate Lifeform Crystals`.
+
+## 7. Traps that cost time
+
+- **`SeatAuthoredSize` uses the prism PREFAB's size** (HealthBlock is one size). A run-time seat must stamp
+  `AdmitTargetScale` and `TargetScale` itself, after `Initialize`, or every prism is 4 x 4 x 1.
+- **`LightFauna` has a private `Update`.** A subclass ticks in `LateUpdate`.
+- **`HealthPrism.Initialize` needs its PARENT to carry the Spindle.** Make prisms under the spindle's own object.
+- **The element is rolled after `Initialize`** (`AssignLineage`). Anything that depends on the element is applied
+  per frame or after it, never in `Initialize`.
+- **The donor is `QuadFish.prefab`.** When it changes the generator stops with "the donor moved": read what changed
+  and follow it in the generator; never patch a generated prefab.
+- **A guid is `md5("cosmicshore/shapeshifter/<name>")`.** Before adding a name, the generator checks it against
+  every tracked `.meta`; keep that check.
+- **Sizes vary a lot between forms**: a Mass Tadpole is 7.5 times the next rung's body. A change that ignores the
+  size pace looks like a pop.
+- **The Space form is not thinned.** The game's Space erosion rewrites prefab meshes, and this skin is made at run
+  time, so the prefabs say `spindleAuthoredEroded` and a Space shapeshifter is the Space SIZE only. Thinning it means
+  eroding in `ShapeshifterGenome.Decode`: ask Garrett first (it changes the look).
+
+## 8. What is not built (say so; do not quietly build it)
+
+- **A trigger for conversion.** `TryConvert()` and `ConvertibleTo` exist; no vessel, artifact or mission calls them.
+  Extinction and restoration are a written proposal (`SHAPESHIFTERS.md` section 6), Garrett's to decide.
+- **Swarms that fuse into a giant** (the lab's tadpole-to-whale automaton) are on the page only.
+- **Galaxy rarity** (common at the rim, rare toward the centre) is `galaxy.py` in the lab; no cell reads it.
+- **Shapeshifters in any other cell.** Add the four configs to a cell's spawn profile only with `/ecology`: it changes
+  that cell's collider budget and ladder.
