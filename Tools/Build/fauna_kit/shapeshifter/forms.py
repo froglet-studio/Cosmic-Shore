@@ -114,9 +114,17 @@ def _job(i):
 _FORMS = []
 
 
-def fit_missing(procs=4, kinds=("small", "part")):
+def fit_missing(procs=4, kinds=("small", "part"), only=None):
+    """Fit a genome to every form that has no fit file; with `only`, to those names alone (corpus.py fit: the forms
+    the corpus lacks, so a fresh scratch folder does not mean fitting all of them again)."""
     from multiprocessing import get_context
-    _FORMS[:] = [f for f in all_forms() if f["kind"] in kinds and not os.path.exists(fit_path(f["name"]))]
+    os.makedirs(os.environ["GENOME_OUT"], exist_ok=True)
+    _FORMS[:] = [f for f in all_forms() if f["kind"] in kinds and not os.path.exists(fit_path(f["name"]))
+                 and (only is None or f["name"] in only)]
+    if not _FORMS:
+        print("0 forms to fit", flush=True)
+        return
+    procs = max(1, min(procs, len(_FORMS)))
     print(len(_FORMS), "forms to fit:", [f["name"] for f in _FORMS], flush=True)
     with get_context("fork").Pool(procs) as pool:
         for _ in pool.imap_unordered(_job, range(len(_FORMS))):

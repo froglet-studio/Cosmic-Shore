@@ -72,8 +72,12 @@ def match():
 
 def corpus():
     """[form + {"g": matched genome, "x": its vector}] for every form that has a fit, one-crystal bodies first."""
+    import corpus as CORPUS
     p = os.path.join(WORK, "matched.npy")
-    gs = np.load(p, allow_pickle=True).item() if os.path.exists(p) else match()
+    if "SS_WORK" not in os.environ and os.path.isdir(CORPUS.DIR):
+        gs = CORPUS.load()                      # the record: every form's matched genome, in the repository
+    else:
+        gs = np.load(p, allow_pickle=True).item() if os.path.exists(p) else match()
     out, missing = [], []
     for f in FO.all_forms():
         g = gs.get(f["name"])
@@ -163,7 +167,8 @@ def graph(forms):
     """For every one-crystal form: its lines one prism down, one up and sideways, nearest first, each with its
     viability. Cached on the forms' names (a line's viability depends only on its two genomes)."""
     small = [f for f in forms if f["kind"] == "small"]
-    cache_p = os.path.join(WORK, "lines.json")
+    import corpus as CORPUS
+    cache_p = CORPUS.LINES if "SS_WORK" not in os.environ and os.path.isdir(CORPUS.DIR) else os.path.join(WORK, "lines.json")
     cache = json.load(open(cache_p)) if os.path.exists(cache_p) else {}
     stamp = {f["name"]: float(np.abs(f["x"]).sum()) for f in small}
 
@@ -187,7 +192,7 @@ def graph(forms):
             cand = sorted((o for o in by.get(n, []) if o is not f), key=lambda o: dist(f, o))
             row[way] = [dict(to=o["name"], d=dist(f, o), **{k: line(f, o)[k] for k in ("shrink", "apart", "extent", "straight_shrink", "straight_extent", "straight_apart")}) for o in cand]
         net[f["name"]] = row
-    json.dump(cache, open(cache_p, "w"))
+    json.dump(cache, open(cache_p, "w"), sort_keys=True, separators=(",", ":"))
     return net
 
 

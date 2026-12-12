@@ -1,7 +1,8 @@
 # Shapeshifters: the fauna ladder and the mesh genome as one body model
 
-Design, bars and what was measured: `Docs/Studios/SHAPESHIFTERS.md`. Lab work only: nothing here is in Unity or the
-Fauna Lab. Everything runs on one machine's CPU (no Froglet Compute job).
+Design, bars and what was measured: `Docs/Studios/SHAPESHIFTERS.md`. The lab model is here; since 2026-12-12 the
+game reads it (section 12 there, `/shapeshifter`): `corpus.py`, `unity_export.py` and `sync.py` are the game's side.
+After any new or reshaped body: `python3 Tools/Build/fauna_kit/shapeshifter/sync.py run`. Everything runs on one machine's CPU (no Froglet Compute job).
 
 A shapeshifter is a crystal, its prisms and a skin (the mesh genome's 2,880 vertices) that walks the fauna ladder.
 The designed kit bodies are the normal fauna it converts into.
@@ -15,6 +16,9 @@ The designed kit bodies are the normal fauna it converts into.
 | `swarm_nca.py` | the swarm's automaton (the ladder's Growing NCA, told which giant to draw): train, eval, export, parity |
 | `swarm_runtime.js` | the same automaton for the page and for node |
 | `ss_export.py` | everything the page needs, as one JSON |
+| `corpus.py`, `corpus/` | every form's matched genome, kept in the repository; `add` brings a new fit in without moving any other |
+| `unity_export.py` | the GAME's library (`Assets/_SO_Assets/Shapeshifters/ShapeshifterLibrary.bytes`) and the harness's reference |
+| `sync.py` | one command from "a fauna was added or reshaped" to "the game's shapeshifter can be it" (`/shapeshifter-sync`) |
 | `page.html`, `page_*.js`, `build.js` | the page (one self-contained file; three.js from cdnjs) |
 | `test/page_test.js` | the page's own bars, headless |
 

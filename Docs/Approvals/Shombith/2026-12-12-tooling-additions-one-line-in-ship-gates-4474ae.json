@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-12-tooling-additions-one-line-in-ship-gates-4474ae",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-12T18:02:54+00:00",
+  "area": "tooling: ship gates and skills",
+  "summary": "Tooling additions: one line in ship_gates.py (GENERATOR_EXTRA gains author_shapeshifter_cell.py --check), two new repo skills (/shapeshifter, /shapeshifter-sync) and pointers to them in /fauna, /fauna-maker and /fauna-ladder.",
+  "why": "Garrett asked for the skills that keep the shapeshifter holding every fauna form as new fauna are introduced; the gate keeps the generated cell assets from drifting.",
+  "branch": "claude/fauna-members-motion-1796966753",
+  "pr": 2853,
+  "commit": "7b5e867db",
+  "paths": [
+    ".claude/skills/fauna-ladder/SKILL.md",
+    ".claude/skills/fauna-maker/SKILL.md",
+    ".claude/skills/fauna/SKILL.md",
+    ".claude/skills/shapeshifter",
+    ".claude/skills/shapeshifter-sync",
+    "Tools/Build/author_shapeshifter_cell.py",
+    "Tools/Build/ship_gates.py"
+  ]
+}
