@@ -1571,6 +1571,10 @@ namespace CosmicShore.Gameplay
         // Every Player spawned on this machine, for the namesake check. GameDataSO.Players is not used: it is
         // cleared on scene transitions and refilled one player at a time, so it can miss a namesake.
         static readonly List<Player> s_spawnedPlayers = new();
+
+        /// <summary>Every Player spawned on this machine (may hold a destroyed entry until the next prune: check it).
+        /// Read this instead of searching the scene for players.</summary>
+        public static IReadOnlyList<Player> Spawned => s_spawnedPlayers;
         static readonly List<(ulong networkObjectId, string displayName)> s_namesakeScratch = new();
 
         /// <summary>

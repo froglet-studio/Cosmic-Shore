@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-12-multiplayerdebugoverlay-reads-the-player-2837cf",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-12T22:11:30+00:00",
+  "area": "the multiplayer debug overlay (Ctrl+Shift+M)",
+  "summary": "MultiplayerDebugOverlay reads the players from the new Player.Spawned list and the friends from the one FriendsDataSO asset (found once) instead of FindObjectsByType<Player> and FindAnyObjectByType<FriendsInitializer> on every refresh; the text it shows is the same.",
+  "why": "Each refresh cost 50-85 ms in Yash's S2-4min capture at ce530747aa (8.5 ms a frame on average while shown); the test-purpose picker opens it automatically, so it slowed play tests and perf captures (perf hunt 2026-12-12).",
+  "branch": "claude/ecstatic-mccarthy-niktjs",
+  "lane": "performance",
+  "commit": "ef21b4190",
+  "paths": [
+    "Assets/_Scripts/Controller/Player/Player.cs",
+    "Assets/_Scripts/Utility/Diagnostics/MultiplayerDebugOverlay.cs"
+  ]
+}

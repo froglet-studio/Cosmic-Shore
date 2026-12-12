@@ -13,6 +13,11 @@
 //   - the replicated arcade LobbySnapshot (generation, seats, humans, placed AI);
 //   - network: this machine's RTT to the host and every spawned Player's host-sampled RTT.
 // "Copy" puts the whole text on the clipboard so it can be pasted into a bug report.
+//
+// No scene searches (perf hunt 2026-12-12): the friends list comes from the one
+// FriendsDataSO asset, found once, and the players from Player.Spawned. A
+// FindObjectsByType<Player> and a FindAnyObjectByType<FriendsInitializer> on every
+// refresh cost 50-85 ms each time (S2-4min, Yash, ce530747aa).
 // ─────────────────────────────────────────────────────────────────────────────
 using System.Text;
 using CosmicShore.Gameplay;
@@ -36,7 +41,7 @@ namespace CosmicShore.Utility
         float   _nextRefresh;
         string  _text = "";
         Vector2 _scroll;
-        FriendsInitializer _friends;
+        static FriendsDataSO s_friendsData;
         GUIStyle _style;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -80,8 +85,7 @@ namespace CosmicShore.Utility
             sb.Append(hcs ? hcs.BuildPresenceDiagnostics() : "HostConnectionService: not present\n");
 
             sb.AppendLine("── Friends (UGS presence) ──");
-            if (!_friends) _friends = FindAnyObjectByType<FriendsInitializer>();
-            var fd = _friends ? _friends.FriendsData : null;
+            var fd = Loaded(ref s_friendsData);
             if (fd == null || fd.Friends == null) sb.AppendLine("  (no FriendsDataSO)");
             else if (fd.Friends.Count == 0) sb.AppendLine("  (no friends)");
             else
@@ -103,9 +107,11 @@ namespace CosmicShore.Utility
                     sb.Append("  me -> host: ").AppendLine(ConnectionQuality.Label(
                         (int)nm.NetworkConfig.NetworkTransport.GetCurrentRtt(NetworkManager.ServerClientId)));
                 sb.Append("  time resync: ").AppendLine(nm.NetworkConfig.EnableTimeResync ? "on" : "off");
-                foreach (var p in FindObjectsByType<Player>(FindObjectsSortMode.None))
+                var players = Player.Spawned;
+                for (int i = 0; i < players.Count; i++)
                 {
-                    if (!p.IsSpawned) continue;
+                    var p = players[i];
+                    if (!p || !p.IsSpawned) continue;
                     sb.Append("  ").Append(p.NetName.Value.ToString()).Append(p.NetIsAI.Value ? " [AI]" : "")
                       .Append(" client ").Append(p.OwnerClientId).Append("  ")
                       .AppendLine(p.NetIsAI.Value ? "-" : ConnectionQuality.Label(p.NetRttMs.Value));
@@ -113,6 +119,14 @@ namespace CosmicShore.Utility
             }
 
             return sb.ToString();
+        }
+
+        // The loaded asset of a type, found once (assets only: a type-indexed lookup, not a scene search).
+        static T Loaded<T>(ref T cached) where T : ScriptableObject
+        {
+            if (cached) return cached;
+            var found = Resources.FindObjectsOfTypeAll<T>();
+            return cached = found.Length > 0 ? found[0] : null;
         }
 
         void OnGUI()

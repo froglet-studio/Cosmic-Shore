@@ -65,6 +65,44 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 The multiplayer debug overlay no longer searches the scene on each refresh (`claude/ecstatic-mccarthy-niktjs`, 2026-12-12, Yash) — COMPILED WITH UNITY'S ROSLYN (player and player-dev), NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** `MultiplayerDebugOverlay` (Ctrl+Shift+M; the test-purpose picker opens it) ran
+`FindObjectsByType<Player>` and, while no `FriendsInitializer` existed, `FindAnyObjectByType<FriendsInitializer>` on
+every 0.5 s refresh: 50-85 ms each (8.5 ms a frame on average in Yash's S2-4min at `ce530747aa`). It now reads
+`Player.Spawned` (new read-only view of the list `Player` already kept for the namesake check) and the one
+`FriendsDataSO` asset, found once.
+
+**Verify in editor.**
+1. Play Menu_Main with the overlay shown (Ctrl+Shift+M); in the Profiler, `MultiplayerDebugOverlay.Update` stays under
+   1 ms on its refresh frames, and no `FindObjectsOfType` sits under it.
+2. The overlay's text is unchanged: Friends lists every friend with presence, and Network (RTT) lists every spawned
+   Player (AI marked [AI]) with its RTT, host and a joined guest both.
+3. A guest leaves: its row disappears on the next refresh.
+
+---
+
+### 🔴 TrailDiagnostics no longer costs 24-68 ms: the local vessel comes from GameDataSO, rows only while the HUD shows them (`claude/ecstatic-mccarthy-niktjs`, 2026-12-12, Yash) — COMPILED WITH UNITY'S ROSLYN (player and player-dev), NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** The 2026-12-12 perf hunt found `TrailDiagnostics.Update` (the F7 HUD's Trail section, editor and dev
+builds only) as the top cost of S2 and Menu_Main captures on three machines: its `FindObjectsByType<VesselStatus>`
+local-vessel search cost 48-68 ms each time it ran (the worst frame of every S2 capture, once a second), and with no
+local pilot (autopilot, menu) it ran every frame (24-53 ms a frame; Yash's S2-4min fell to 12 fps at `ce530747aa`).
+It now reads `GameDataSO.LocalPlayer`, rescans once a second whether or not one was found, and builds its rows only
+while `DiagnosticsHUD.StatsShown` (new: up, not hidden, not minimized), every `DiagnosticsHUD.StatsRefreshSeconds`
+(0.25 s, the HUD's own refresh). The lay and own-hit records still count every prism.
+
+**Verify in editor.**
+1. Code Optimization = Release; play Menu_Main through S2-4min and let it auto-capture. In the capture (or the Profiler),
+   `TrailDiagnostics.Update` is under 0.1 ms a frame and is not the spike frame; S2-4min CPU busy is back near the
+   10-12 ms of 2026-12-11 on the same machine.
+2. Fly any vessel yourself with F7 up: the Trail section shows your vessel, input, drift, lay, last gap, nearest own prism
+   and own prisms hit, updating smoothly; on autopilot it reads "none (no local pilot)".
+3. Fly into your own trail: "own prisms hit" counts the hit and the "laid ..." line names how the prism was laid.
+4. F7 to hide or minimize the HUD, fly, open it again: the section returns and the hit count kept counting.
+
+---
+
 ### 🔴 The shapeshifters, a kaiju that circles the cell, and the Shapeshifters cell (`claude/fauna-members-motion-1796966753`, 2026-12-12, Garrett) — REF-COMPILED (player and editor configurations, 0 errors in changed files), DECODER HELD TO THE LAB BY A HARNESS (11 OF 11 BARS), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
 
 **What landed.** A new fauna class whose body is built at run time from a library of every fauna-ladder body
