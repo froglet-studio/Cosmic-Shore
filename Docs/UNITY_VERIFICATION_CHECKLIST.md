@@ -31288,5 +31288,5 @@ changed file. Three shared hooks changed: `LifeForm.DiesWithoutSpindles`, `Flora
 `AnimalSpecies` gained `Raccoon = 90` (after `LastRollable`, so painted only; never rolled). The cloud session that
 made it worked in a sparse clone and could run neither `unity_refcompile` nor `gates.sh`.
 - [ ] The project compiles with `Raccoon = 90` in `Assets/_Scripts/Data/Inventory/AnimalSpecies.cs`; no switch over `AnimalSpecies` warns or throws on it.
-- [ ] Ark > Pilots: a crew holding Wythave (RAMPART, hedgehog and tardigrade) or Fenane (BANDIT, raccoon and raven) shows their avatar and opens their profile page with the full scene. Fenane's species line reads "Raccoon" and "Raven".
+- [ ] Ark > Pilots: a crew holding Figor (RAMPART, hedgehog and tardigrade) or O'daddy (BANDIT, raccoon and raven) shows their avatar and opens their profile page with the full scene. O'daddy's species line reads "Raccoon" and "Raven".
 - [ ] Daro is gone: no crew, picker or catalog entry asks for `Avatar_Daro` or `Scenes/Daro`, and nothing logs a missing sprite.
