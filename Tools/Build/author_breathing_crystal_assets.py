@@ -5,7 +5,7 @@ Author the BREATHING CRYSTAL flora and its cell (Docs/ECOSYSTEM.md 37.15).
 WHAT IT WRITES
 --------------
 The species
-    Assets/Resources/BreathingCrystalTable.bytes      the baked timeline every crystal plays
+    Assets/Resources/BreathingCrystalTable_{Element}.bytes   the baked timeline a crystal of that element plays
                                                       (breathing_crystal_bake.py is the bake)
     Assets/Resources/BreathingCrystalConfig.asset     the dials (BreathingCrystalConfigSO)
     Assets/_Prefabs/FloraAndFauna/BreathingCrystalFlora.prefab
@@ -65,7 +65,8 @@ LIFEFORMS = os.path.join(SO, "Lifeforms")
 SCRIPTS = A("_Scripts")
 SCENES = [A("_Scenes", "Menu_Main.unity")]
 
-TABLE = A("Resources", "BreathingCrystalTable.bytes")
+TABLE_NAME = "BreathingCrystalTable_{element}.bytes"     # one per element: the struts move alike, the cages differ
+OLD_TABLE = A("Resources", "BreathingCrystalTable.bytes")   # the one table of version 1, removed on write
 CONFIG = A("Resources", "BreathingCrystalConfig.asset")
 PREFAB = A("_Prefabs", "FloraAndFauna", "BreathingCrystalFlora.prefab")
 DONOR = A("_Prefabs", "FloraAndFauna", "QuasicrystalFlora.prefab")
@@ -137,19 +138,24 @@ def guid_for(name):
 
 # ── The bake ─────────────────────────────────────────────────────────────────
 
-_BAKED = None
+_BAKED = {}
 
 
-def baked():
-    global _BAKED
-    if _BAKED is None:
-        data = bake.bake()
+def baked(element="Time"):
+    """The bake for an element's kind of cage. The crystal's shape, places and moves are the same for
+    every element, so anything that only asks about those takes the default."""
+    if element not in _BAKED:
+        data = bake.bake(dict(family=bake.ELEMENT_FAMILY[element]))
         problems, _ = bake.replay(data)
         if problems:
-            raise SystemExit("the bake does not verify: " + "; ".join(problems[:5]))
+            raise SystemExit(f"the {element} bake does not verify: " + "; ".join(problems[:5]))
         fullest = max(struts for _, struts, _, _ in data["checks"])
-        _BAKED = dict(data=data, bytes=bake.pack(data), fullest=fullest)
-    return _BAKED
+        _BAKED[element] = dict(data=data, bytes=bake.pack(data), fullest=fullest)
+    return _BAKED[element]
+
+
+def table_path(element):
+    return A("Resources", TABLE_NAME.format(element=element))
 
 
 # ── The element's identity, off the shipped quasicrystal species asset ───────
@@ -411,8 +417,13 @@ CONFIG_FIELDS = [
     ("newStrutsPerSecond", "300"),
     ("regrowPerTick", "4"),
     ("settlePerFrame", "32"),
-    ("triacontahedraMake", "2"),    # Danger
-    ("icosahedraMake", "1"),        # Shield
+    ("massMakes", "1"),             # Shield: the edges of complete thin rhombohedra
+    ("chargeMakes", "2"),           # Danger: the edges of complete rhombic icosahedra
+    ("spaceMakes", "1"),            # Shield: the edges of complete rhombic dodecahedra
+    ("timeMakes", "2"),             # Danger: the edges of complete rhombic triacontahedra
+    ("lapsPerBud", "4"),            # a grown crystal buds once every four loops (about five minutes)
+    ("budGapEdges", "1.2"),
+    ("budTries", "24"),
 ]
 
 
@@ -491,7 +502,8 @@ def flora_config(name, element, cap, pen=None):
     body += "  NewPlantPeriod: 9999999\n"
     body += "  PopulationSize: 1\n"                 # extinction recovery only
     body += f"  MaxLivePopulation: {cap}\n"
-    # A crystal never reports growth, so it never seeds: these are sane and inert.
+    # A crystal buds on its own clock (BreathingCrystalConfigSO.lapsPerBud), not on growth: the quota below
+    # only answers a creature that nourishes it.
     body += f"  GrowthPerOffspring: {baked()['data']['struts']}\n"
     body += "  OffspringPerBirth: 1\n"
     body += "  ReproductionCooldownSeconds: 60\n"
@@ -618,8 +630,10 @@ def plan():
     for script, rel in SCRIPT_FILES.items():
         files[os.path.join(SCRIPTS, rel) + ".meta"] = SCRIPT_META.format(guid=guid_for(script + ".cs"))
 
-    files[TABLE] = baked()["bytes"]
-    files[TABLE + ".meta"] = BYTES_META.format(guid=guid_for("BreathingCrystalTable.bytes"))
+    for element in ELEMENTS:
+        name = TABLE_NAME.format(element=element)
+        files[table_path(element)] = baked(element)["bytes"]
+        files[table_path(element) + ".meta"] = BYTES_META.format(guid=guid_for(name))
     files[CONFIG] = config_asset()
     files[CONFIG + ".meta"] = ASSET_META.format(guid=guid_for("BreathingCrystalConfig.asset"))
     files[PREFAB] = build_prefab()
@@ -685,8 +699,12 @@ def main():
     s = bake.summary(data)
 
     print(f"the bake: {s['struts']} struts at rest on {s['places']} places, {baked()['fullest']} at the fullest; "
-          f"loop {s['period']:.1f} s, {s['loop_events']} events ({s['per_second']:.0f} a second); "
-          f"table {len(baked()['bytes']):,} bytes")
+          f"loop {s['period']:.1f} s")
+    for element in ELEMENTS:
+        e = bake.summary(baked(element)["data"])
+        print(f"  {element:<7}{bake.FAMILY_NAMES[bake.ELEMENT_FAMILY[element]]:<17}{e['cages_at_rest']:>4} complete at rest, "
+              f"{e['rest_states'][1]:>5} struts caged; loop {e['loop_events']:>6} events ({e['per_second']:.0f} a second); "
+              f"table {len(baked(element)['bytes']):,} bytes")
     print()
     print(f"{'crystal':<12}{'founder at (x, y, z)':>26}{'edge':>7}{'radius':>8}{'struts':>8}{'fullest':>9}{'volume':>12}")
     for r in rows:
@@ -705,6 +723,13 @@ def main():
         return 1
 
     drift = []
+    # The single table of version 1 is gone: every element has its own.
+    for stale in (OLD_TABLE, OLD_TABLE + ".meta"):
+        if os.path.exists(stale):
+            if check:
+                drift.append(os.path.relpath(stale, REPO) + " (stale: remove it)")
+            else:
+                os.remove(stale)
     for target, content in files.items():
         binary = isinstance(content, bytes)
         existing = None
@@ -729,7 +754,7 @@ def main():
             return 1
         print(f"OK - {len(files)} files match the model and Menu_Main lists the cell.")
     else:
-        print(f"Wrote {len(files)} files: the table, the config, the prefab, {len(ELEMENTS)} species configs, "
+        print(f"Wrote {len(files)} files: {len(ELEMENTS)} tables, the config, the prefab, {len(ELEMENTS)} species configs, "
               f"the {CELL_NAME} cell ({len(rows)} crystals) and its entry in "
               f"{', '.join(os.path.basename(s) for s in SCENES)}")
     return 0
