@@ -141,7 +141,13 @@ namespace CosmicShore.Gameplay
                 : ResolveDispersalPoint(legacyRadius: 200f);
 
             // A crystal spawned already turned keeps that turn: a bud's new orientation, or the pose another
-            // peer's copy of this crystal stands in. Only those two spawn a plant with a rotation.
+            // peer's copy of this crystal stands in. Only those two spawn a plant with a rotation. The replicated
+            // pose is read explicitly too, so a server crystal that happened to stand at identity stays there.
+            if (TryGetPlantRotationOverride(out var replicated))
+            {
+                transform.rotation = replicated;
+                return;
+            }
             if (transform.rotation != Quaternion.identity) return;
 
             // The five-fold axis it breathes along first points away from the cell's centre (or along a spawn
