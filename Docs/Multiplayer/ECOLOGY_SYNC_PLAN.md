@@ -84,7 +84,7 @@ make the change itself.
 | S5 | **The virtual-body fauna and toy-released life.** `SwarmFauna`, `SwarmTadpoleFauna`, `BuilderColonyFauna`, `SubstrateFauna`, `NcaCreatureFauna`; the Spawn Matrix and the conveyor through the catalog | 2 (after S2) | `claude/ecosync-s5-virtual-fauna` | those classes, the toy spawn sites | 53 |
 | S6 | **Integration.** Merge the slices; one consistent protocol version; the gates; the MPPM checklist; `ECOSYSTEM_NETWORK_SYNC.md` brought up to date; START_HERE §4/§6 | 3 | this branch | the docs | final |
 
-**Protocol numbers are pre-claimed** (49-53, checked on every origin branch 2026-12-12). A slice that does not change
+**Protocol numbers are pre-claimed** (49-53; re-dealt 2026-12-12 after S3 took 51: S2 52, S4 53, S5 54; checked on every origin branch 2026-12-12). A slice that does not change
 the wire leaves its number unused. On a merge conflict, keep the higher number and both history entries (the
 multiplayer rule).
 
