@@ -1,0 +1,12 @@
+menu
+hud off
+colorset photic
+sky _CellOverlayStrength 0.04
+vessel Manta
+spawn vessel all 3
+autopilot on
+sec 10
+rail local 10 18 6
+slowmo 2
+record lib-flow-rail 720
+menu
