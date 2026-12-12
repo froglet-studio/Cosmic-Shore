@@ -112,6 +112,7 @@ namespace CosmicShore.Editor
             public string IndexPath;     // throwaway index under Library/
             public string TempDir;       // blobs are staged from here
             public List<BugHuntReports.Report> ReportCandidates;
+            public List<BugHuntReports.Report> ExpiredLocal;   // this machine's report files past the window
             public bool StatusOnly;      // a silent fix-progress update: issues and trail, no report files
         }
 
@@ -145,7 +146,8 @@ namespace CosmicShore.Editor
                     IndexPath = Path.Combine(library, "BugLedgerSend.index"),
                     TempDir = Path.Combine(library, "BugLedgerSend"),
                 };
-                ctx.ReportCandidates = BugHuntReports.Candidates(ctx.ReportsDir, user);
+                ctx.ExpiredLocal = new List<BugHuntReports.Report>();
+                ctx.ReportCandidates = BugHuntReports.Candidates(ctx.ReportsDir, user, ctx.ExpiredLocal);
                 return true;
             }
             catch (Exception e)
@@ -198,7 +200,17 @@ namespace CosmicShore.Editor
             var reports = new List<BugHuntReports.Report>();
             foreach (var r in ctx.ReportCandidates)
                 if (!remote.ReportPaths.Contains(r.RepoPath)) reports.Add(r);
+
+            // Old diagnostics leave the branch (BugHuntReportRetention): over the window, or past the newest two of
+            // their series. Judged over the branch AND what is about to go, so a file the rule drops is never sent.
+            var allPaths = new List<string>(remote.ReportPaths);
+            foreach (var r in reports) allPaths.Add(r.RepoPath);
+            var prune = BugHuntReportRetention.ToPrune(allPaths, DateTime.UtcNow);
+            reports.RemoveAll(r => prune.Contains(r.RepoPath));
             reports = BugHuntReports.Cap(reports);
+            var pruneOnBranch = new List<string>();
+            foreach (var path in remote.ReportPaths)
+                if (prune.Contains(path)) pruneOnBranch.Add(path);
 
             var env = new[] { new KeyValuePair<string, string>("GIT_INDEX_FILE", ctx.IndexPath) };
             TryDelete(ctx.IndexPath);
@@ -225,6 +237,13 @@ namespace CosmicShore.Editor
             }
             foreach (var r in reports)
                 if (!Stage(env, r.Source, r.RepoPath, out var why)) return why;
+            for (int i = 0; i < pruneOnBranch.Count; i += 100)   // batched: a command line has a length limit
+            {
+                var args = new List<string> { "rm", "--cached", "-f", "-q", "--ignore-unmatch", "--" };
+                args.AddRange(pruneOnBranch.GetRange(i, Math.Min(100, pruneOnBranch.Count - i)));
+                var drop = FrogletGit.RunWithEnv(env, args.ToArray());
+                if (!drop.Ok) return "rm --cached (old reports): " + drop.Text.Trim();
+            }
             // The validation trail is one file, replaced on every send: it says why a fix is (not) closing.
             var trail = Path.Combine(ctx.TempDir, "validation.log");
             if (BugLedger.CopyTrail(trail) &&
@@ -240,6 +259,7 @@ namespace CosmicShore.Editor
                 var parentTree = FrogletGit.Run("rev-parse", remote.Parent + "^{tree}");
                 if (parentTree.Ok && parentTree.StdOut.Trim() == treeSha)
                 {
+                    PruneLocal(ctx, remote);
                     if (!ctx.StatusOnly) SetOutcome(SendOutcome.NothingNew, "Claude already has everything from this machine.");
                     Debug.Log("[BugLedger] Nothing new to send — Claude already has every error from this machine.");
                     return null;
@@ -247,7 +267,8 @@ namespace CosmicShore.Editor
             }
 
             var message = $"bugledger: {open} open error(s) from {ctx.User}'s play tests" +
-                          (reports.Count > 0 ? $", {reports.Count} report file(s)" : "");
+                          (reports.Count > 0 ? $", {reports.Count} report file(s)" : "") +
+                          (pruneOnBranch.Count > 0 ? $", {pruneOnBranch.Count} old report(s) retired" : "");
             var commit = remote.Parent != null
                 ? FrogletGit.Run("commit-tree", treeSha, "-p", remote.Parent, "-m", message)
                 : FrogletGit.Run("commit-tree", treeSha, "-m", message);
@@ -256,6 +277,9 @@ namespace CosmicShore.Editor
             var push = FrogletGit.Run("push", "origin", commit.StdOut.Trim() + ":refs/heads/" + ctx.Branch);
             if (!push.Ok)
                 return attempt == 0 ? "push rejected, retrying" : "push: " + push.Text.Trim();
+
+            foreach (var r in reports) remote.ReportPaths.Add(r.RepoPath);   // on the branch now
+            PruneLocal(ctx, remote);
 
             if (ctx.StatusOnly)
             {
@@ -317,6 +341,28 @@ namespace CosmicShore.Editor
             foreach (var published in remote.Issues.Values)
                 BugLedger.AdoptPublishedFix(published,
                     sha => FrogletGit.Run("merge-base", "--is-ancestor", sha, "HEAD").Ok);
+        }
+
+        /// <summary>
+        /// Delete this machine's report files past the window, once the send went through. A diagnostic is never sent
+        /// again past the window, so it goes; a flight or a fun card goes only when the branch already holds it (it is
+        /// the AI's learning corpus and the loop's sign-offs, kept on the branch). A load report's .txt twin goes with it.
+        /// </summary>
+        static void PruneLocal(Context ctx, RemoteBranch remote)
+        {
+            if (ctx.ExpiredLocal == null) return;
+            int deleted = 0;
+            foreach (var r in ctx.ExpiredLocal)
+            {
+                if (!BugHuntReportRetention.IsPrunableKind(r.Kind) && !remote.ReportPaths.Contains(r.RepoPath)) continue;
+                if (!File.Exists(r.Source)) continue;
+                TryDelete(r.Source);
+                if (r.Kind == "load") TryDelete(Path.ChangeExtension(r.Source, ".txt"));
+                deleted++;
+            }
+            if (deleted > 0)
+                Debug.Log($"[BugLedger] Deleted {deleted} play-test report file(s) older than " +
+                          $"{BugHuntReportRetention.MaxAgeDays} days from this machine.");
         }
 
         static void TryDelete(string path)
