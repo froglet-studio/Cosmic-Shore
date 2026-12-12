@@ -29,11 +29,11 @@ namespace CosmicShore.Tests
         {
             var c = Config();
             Assert.AreEqual(1f, TurnScale(c, 0f), 1e-6f, "flying straight: the default chase");
-            Assert.AreEqual(1f, TurnScale(c, 15f), 1e-6f, "a correction inside the dead zone moves nothing");
-            Assert.Less(TurnScale(c, 30f), 1.02f, "a 30 degree turn barely moves it");
-            Assert.AreEqual(1.141f, TurnScale(c, 90f), 0.005f, "a 90 degree swing: about 14% back");
-            Assert.AreEqual(1.45f, TurnScale(c, 180f), 1e-5f, "a 180 degree swing opens all the way");
-            Assert.AreEqual(1.45f, TurnScale(c, 270f), 1e-5f, "and no further");
+            Assert.AreEqual(1f, TurnScale(c, 5f), 1e-6f, "a correction inside the dead zone moves nothing");
+            Assert.AreEqual(1.139f, TurnScale(c, 30f), 0.005f, "a 30 degree turn: about 14% back");
+            Assert.AreEqual(1.520f, TurnScale(c, 90f), 0.005f, "a 90 degree swing: about half again as far back");
+            Assert.AreEqual(1.9f, TurnScale(c, 150f), 1e-5f, "a 150 degree swing opens all the way");
+            Assert.AreEqual(1.9f, TurnScale(c, 270f), 1e-5f, "and no further");
             float last = 0f;
             for (float d = 0f; d <= 180f; d += 5f)
             {
@@ -57,11 +57,11 @@ namespace CosmicShore.Tests
         public void TheStraightSlingshot_WidensTheView_WithASmallPullIn()
         {
             var c = Config();
-            Assert.AreEqual(12f, StoatChaseCamera.FieldOfViewAdd(1f, c), 1e-6f);
-            Assert.AreEqual(6f, StoatChaseCamera.FieldOfViewAdd(0.5f, c), 1e-6f);
+            Assert.AreEqual(20f, StoatChaseCamera.FieldOfViewAdd(1f, c), 1e-6f);
+            Assert.AreEqual(10f, StoatChaseCamera.FieldOfViewAdd(0.5f, c), 1e-6f);
             Assert.AreEqual(0f, StoatChaseCamera.FieldOfViewAdd(0f, c), 1e-6f);
-            Assert.AreEqual(0.92f, StoatChaseCamera.DistanceScale(0f, 1f, c), 1e-6f, "the pull-in is small: 8%");
-            Assert.AreEqual(1.45f * 0.92f, StoatChaseCamera.DistanceScale(1f, 1f, c), 1e-5f, "a half-straight swing has both");
+            Assert.AreEqual(0.82f, StoatChaseCamera.DistanceScale(0f, 1f, c), 1e-6f, "the pull-in: 18%");
+            Assert.AreEqual(1.9f * 0.82f, StoatChaseCamera.DistanceScale(1f, 1f, c), 1e-5f, "a half-straight swing has both");
         }
 
         [Test]
@@ -74,7 +74,7 @@ namespace CosmicShore.Tests
             for (float t = 0f; t < c.OpenSeconds - 1e-4f; t += dt) settle = StoatChaseCamera.Ease(settle, 0f, dt, c.OpenSeconds, c.SettleSeconds);
             Assert.AreEqual(0.95f, open, 0.01f, "95% of the way out in openSeconds");
             Assert.Greater(settle, 0.2f, "coming back is slower: still well short of the default after openSeconds");
-            Assert.Less(StoatChaseCamera.Ease(0f, 1f, dt, c.OpenSeconds, c.SettleSeconds), 0.15f, "one frame never snaps");
+            Assert.Less(StoatChaseCamera.Ease(0f, 1f, dt, c.OpenSeconds, c.SettleSeconds), 0.2f, "one frame never snaps: under a fifth of the way");
             // Frame-rate independent: 30 fps and 120 fps land in the same place.
             float a = 0f, b = 0f;
             for (int i = 0; i < 12; i++) a = StoatChaseCamera.Ease(a, 1f, 1f / 30f, c.OpenSeconds, c.SettleSeconds);

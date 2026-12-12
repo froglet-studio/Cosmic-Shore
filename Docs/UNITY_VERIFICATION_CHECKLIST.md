@@ -31290,12 +31290,12 @@ changed file. Three shared hooks changed: `LifeForm.DiesWithoutSpindles`, `Flora
 
 Branch `claude/stoat-chase-camera`. `Docs/Stoat/CONTROLS_PLAN.md` decision 18. Not run in Unity: Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor against B:'s `.rsp` (Unity's own references and defines), and a dotnet reflection runner ran `StoatAimTests.TheStraightSlingshot...` and the `StoatChaseCameraTests` that need no AssetDatabase (the others' numbers re-checked from the asset by hand). In the editor, with a gamepad, flying the Stoat:
 - [ ] EditMode: `StoatChaseCameraTests` (6) and `StoatAimTests` green.
-- [ ] Fly straight: the default chase, unchanged. Small left-stick corrections: the camera does not visibly move or pump.
-- [ ] Full-tilt RT tap (a 180 degree swing): the camera eases back (about x1.45) as the swing starts, never snaps, and eases back in over about a second after the throw. A swing cut short by a left-stick counter-push closes it sooner.
-- [ ] A hole on the nose line (straight slingshot): the view widens toward the hole (+12 degrees), the hull a little bigger; the speed at the hole reads about 116 u/s, faster than a turning swing.
+- [ ] Fly straight: the default chase, unchanged. Small left-stick corrections: the camera moves only a little (a 60 degree a second stick turn is about x1.14) and does not pump.
+- [ ] Full-tilt RT tap (a 180 degree swing): the camera eases back (about x1.9; x1.52 for a 90 degree swing; raised 2026-12-12 from x1.45, which Yash could not see) as the swing starts, never snaps, and eases back in over about a second after the throw. A swing cut short by a left-stick counter-push closes it sooner.
+- [ ] A hole on the nose line (straight slingshot): the view widens toward the hole (+20 degrees), the hull about 22% bigger; the speed at the hole reads about 116 u/s, faster than a turning swing.
 - [ ] The swing reticle reads at every distance. Pick an omni crystal: the Lookout's pull-back still wins and its reticle sizes right; close it: the chase comes back with no jump in the field of view.
 - [ ] Settings > field of view changed mid-flight: the new value sticks after a straight slingshot (no drift). Other vessels (e.g. Squirrel, Swordfish) fly with their camera unchanged.
-- [ ] Judge `turnDistanceScale` (1.45), `straightFieldOfViewAdd` (12) and `settleSeconds` (0.9) in `StoatChaseCameraConfig.asset`.
+- [ ] Judge `turnDistanceScale` (1.9), `straightFieldOfViewAdd` (20) and `straightDistanceScale` (0.82) in `StoatChaseCameraConfig.asset`.
 
 ## 🔴 Two Tumult players' pilots and a Raccoon species (2026-12-12, claude/tumult-friends-pilots, NOT COMPILED, NOT RUN IN EDITOR)
 
