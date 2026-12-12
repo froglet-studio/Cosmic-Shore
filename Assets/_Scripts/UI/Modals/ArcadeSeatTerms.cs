@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using CosmicShore.Data;
+using CosmicShore.Gameplay;
 using CosmicShore.Utility;
 
 namespace CosmicShore.UI
@@ -58,6 +59,53 @@ namespace CosmicShore.UI
             // could see never reaches a match.
             gameData.RequestedAIDifficulty = offersDifficulty ? config.AIDifficulty : AIDifficultyRules.Default;
             gameData.SetRequestedAIDifficulties(offersDifficulty ? config.AIDifficulties : null);
+        }
+
+        /// <summary>
+        /// Re-derive every DEFAULT AI seat (one not placed by hand) from the humans' domains, in seat order: each takes
+        /// the balanced domain (<see cref="ServerPlayerVesselInitializerWithAI.GetBalancedDomain"/>) against the humans
+        /// on the match's active domains and the default seats before it. Seats placed by hand are never moved and are
+        /// not counted, so building a roster by hand never makes a default seat jump. Returns whether any seat moved.
+        ///
+        /// <para>Why (Yash, 2026-12-12, Slingshot): the default seats used to be placed ONCE, against wherever the
+        /// humans stood at that moment, and then kept - also across launches, through the remembered roster. A pilot
+        /// whose own domain landed afterwards (their remembered pick, their squad's, a tile tap) could end up sharing it
+        /// with a bot nobody had chosen: "me and an AI on Gold, one on Jade". A default seat now always answers the
+        /// humans as they stand, so what the card opens with is the default for THIS party, and what the host or a pilot
+        /// sets by hand is what plays.</para>
+        /// </summary>
+        /// <param name="aiDomains">The AI seats, entry i is bot i; default seats are rewritten in place.</param>
+        /// <param name="placedByHand">Parallel to <paramref name="aiDomains"/>; a missing entry is a default seat.</param>
+        /// <param name="humanDomains">Every human's domain (any order). Domains outside the active set are not counted.</param>
+        /// <param name="domainCount">The match's domain count: the active set is its prefix of the playable domains.</param>
+        public static bool ResolveDefaultSeats(IList<Domains> aiDomains, IReadOnlyList<bool> placedByHand,
+                                               IEnumerable<Domains> humanDomains, int domainCount)
+        {
+            if (aiDomains == null || aiDomains.Count == 0) return false;
+
+            var active = ServerPlayerVesselInitializerWithAI.BuildActiveDomains(System.Math.Max(1, domainCount));
+            if (active == null || active.Count == 0) return false;
+
+            var humanCounts = new Dictionary<Domains, int>();
+            foreach (var d in active) humanCounts[d] = 0;
+            if (humanDomains != null)
+                foreach (var d in humanDomains)
+                    if (humanCounts.ContainsKey(d)) humanCounts[d]++;
+            var totalCounts = new Dictionary<Domains, int>(humanCounts);
+
+            bool changed = false;
+            for (int i = 0; i < aiDomains.Count; i++)
+            {
+                bool byHand = placedByHand != null && i < placedByHand.Count && placedByHand[i];
+                if (byHand) continue;
+
+                var domain = ServerPlayerVesselInitializerWithAI.GetBalancedDomain(totalCounts, humanCounts);
+                totalCounts[domain] = totalCounts.TryGetValue(domain, out var t) ? t + 1 : 1;
+                if (aiDomains[i] == domain) continue;
+                aiDomains[i] = domain;
+                changed = true;
+            }
+            return changed;
         }
 
         /// <summary>

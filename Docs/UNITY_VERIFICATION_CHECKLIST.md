@@ -31257,3 +31257,19 @@ Branch `claude/atlas-whats-new-vessels`. A new top entry in `Assets/Resources/Wh
 Branch `claude/atlas-maelstrom-host-start`. Code only: the button is a copy of Ready made at runtime (no scene edit); place a real `startWithoutButton` in the Maelstrom scene if the copy sits badly.
 - [ ] Maelstrom with 2+ pilots (MPPM), finish a round or start fresh. One pilot readies, the other never does. After 60 s the HOST (only) sees "Start without them" by the Ready button; the guest never does. Pressing it launches the round at once.
 - [ ] In that round the unready pilot's hull flies itself (their sticks do nothing) for the whole game, scores for their team, and they are still in the party. Back in the hub the flag is gone: if they ready, the next round is theirs to fly.
+
+## Arcade configure: default AI seats follow the humans (2026-12-12, claude/modest-hawking-7n6ic8)
+
+Yash, Slingshot: the pilot and one AI launched on Gold, the other AI on Jade. The default AI seats (the card's minimum
+filling itself) were placed once, against wherever the pilot stood at that moment, and the remembered roster replayed
+them on the next open. The pilot's own domain (a remembered pick, the squad's, a tap) landed afterwards, onto a domain a
+default bot already held. Now every AI seat is either placed by hand (Add AI, a moved seat: it never moves) or a default
+seat that is re-derived from the humans' domains on every roster redraw (`ArcadeSeatTerms.ResolveDefaultSeats`). The
+remembered roster keeps the by-hand flags, and a record saved before this restores all its bots as default seats.
+Verified: refcompile player and editor (0 project errors), the gates (the four that fail also fail on bleeding-edge
+without this change). Not run: the EditMode tests (`DefaultSeatsFollowHumansTests`) or anything in Unity.
+- [ ] Slingshot solo, 3 seats, untouched: you on Jade, the two AI on Ruby and Gold. Tap Gold: one AI moves off Gold right away (on the panel), Start: three domains, one pilot each.
+- [ ] Re-open Slingshot after that launch (you remembered on Gold): the panel opens with you on Gold and the AI on Jade and Ruby, and that is what plays.
+- [ ] Add AI on Gold while you are on Gold (an ally on purpose), then tap Ruby yourself: the hand-placed AI stays on Gold; only default seats move.
+- [ ] Build a 3v3 by hand on a two-team card: no AI hops teams as you add them.
+- [ ] Party host with one guest: the guest changes domain; the host's default AI seats move on both screens.

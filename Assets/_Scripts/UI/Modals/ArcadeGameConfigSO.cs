@@ -45,6 +45,26 @@ namespace CosmicShore.UI
                      "with no AI selected sets every AI and clears these.")]
             public List<AIDifficulty> AIDifficulties = new();
 
+            [System.NonSerialized]
+            [Tooltip("Whether each AI seat was placed BY HAND (Add AI, a moved seat), parallel to AIDomains. A seat " +
+                     "that was not is a DEFAULT seat: the card's minimum filling itself. A default seat follows the " +
+                     "humans - ArcadeSeatTerms.ResolveDefaultSeats re-derives it whenever a human changes domain - so " +
+                     "a pilot who moves never ends up sharing a domain with a bot nobody chose to put there.")]
+            public List<bool> AIPlacedByHand = new();
+
+            /// <summary>Whether AI seat <paramref name="ordinal"/> was placed by hand (false for a default seat).</summary>
+            public bool AIPlacedByHandAt(int ordinal) =>
+                ordinal >= 0 && ordinal < AIPlacedByHand.Count && AIPlacedByHand[ordinal];
+
+            /// <summary>Append one AI seat on <paramref name="domain"/>, by hand or as a default seat.</summary>
+            public void AddAISeat(Domains domain, bool byHand)
+            {
+                SyncAIVesselSlots();
+                AIDomains.Add(domain);
+                AIPlacedByHand.Add(byHand);
+                SyncAIVesselSlots();
+            }
+
             /// <summary>The difficulty AI seat <paramref name="ordinal"/> flies: its own, else the card's.</summary>
             public AIDifficulty AIDifficultyAt(int ordinal) => AIDifficultyRules.ForSeat(
                 ordinal >= 0 && ordinal < AIDifficulties.Count ? AIDifficulties[ordinal] : 0, AIDifficulty);
@@ -70,6 +90,8 @@ namespace CosmicShore.UI
                 while (AIVessels.Count < AIDomains.Count) AIVessels.Add(VesselClassType.Random);
                 while (AIDifficulties.Count > AIDomains.Count) AIDifficulties.RemoveAt(AIDifficulties.Count - 1);
                 while (AIDifficulties.Count < AIDomains.Count) AIDifficulties.Add(0);
+                while (AIPlacedByHand.Count > AIDomains.Count) AIPlacedByHand.RemoveAt(AIPlacedByHand.Count - 1);
+                while (AIPlacedByHand.Count < AIDomains.Count) AIPlacedByHand.Add(false);
             }
 
             /// <summary>Drop bot <paramref name="ordinal"/>'s seat picks (a kick): the bots after it keep theirs.</summary>
@@ -80,6 +102,7 @@ namespace CosmicShore.UI
                 AIDomains.RemoveAt(ordinal);
                 AIVessels.RemoveAt(ordinal);
                 AIDifficulties.RemoveAt(ordinal);
+                AIPlacedByHand.RemoveAt(ordinal);
             }
 
             public void ResetState()
@@ -94,6 +117,7 @@ namespace CosmicShore.UI
                 AIDifficulty   = AIDifficultyRules.Default;
                 AIVessels.Clear();
                 AIDifficulties.Clear();
+                AIPlacedByHand.Clear();
             }
         }
 }

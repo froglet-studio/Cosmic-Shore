@@ -66,10 +66,12 @@ namespace CosmicShore.Core
         /// </summary>
         public static void SaveHostTerms(GameModes mode, int intensity, int domainCount,
                                          IList<Domains> aiDomains, AIDifficulty aiDifficulty,
-                                         Domains domain, VesselClassType vessel)
+                                         Domains domain, VesselClassType vessel,
+                                         IList<bool> aiPlacedByHand = null)
         {
             TryGet(mode, out var current);
-            Put(current.WithHostTerms(intensity, domainCount, aiDomains, aiDifficulty, domain, vessel));
+            Put(current.WithHostTerms(intensity, domainCount, aiDomains, aiDifficulty, domain, vessel,
+                                      aiPlacedByHand));
         }
 
         /// <summary>

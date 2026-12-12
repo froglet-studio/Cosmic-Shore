@@ -148,14 +148,17 @@ namespace CosmicShore.UI
 
         /// <summary>
         /// Host only. Move a placed AI to <paramref name="domain"/> - the placement list is the roster, so the
-        /// seat simply changes team where it stands; nothing else re-balances.
+        /// seat simply changes team where it stands; nothing else re-balances. A moved seat is placed by hand from
+        /// then on (<see cref="ArcadeGameConfigSO.AIPlacedByHand"/>).
         /// </summary>
         void MoveAiToDomain(int ordinal, Domains domain)
         {
             if (IsClientMode || config == null || _selectedGame == null || _weeklyChallengeLocked) return;
             if (ordinal < 0 || ordinal >= config.AIDomains.Count) return;
 
+            config.SyncAIVesselSlots();
             config.AIDomains[ordinal] = domain;
+            config.AIPlacedByHand[ordinal] = true;   // the host chose this seat's team: it no longer follows the humans
             // As Add AI does: a placement declares the domain in the match.
             config.DomainCount = Mathf.Max(config.DomainCount, DomainPrefixCount(config.AIDomains));
             HandlePlayerCountSelected(BaseSeats + config.AIDomains.Count);
