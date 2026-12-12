@@ -36,21 +36,32 @@ web build and provides the same `window.claude.use('db' | 'user' | 'room')` the 
 | The steward session reads the artifact database | Anything with the steward secret reads and writes the same database over HTTPS. |
 | Republishing by hand, merging live files | Every push to bleeding-edge that touches the atlas rebuilds and deploys (`atlas-site.yml`). |
 
-## One-time setup (Froglet Cloudflare account)
+## Going live (Shombith, 2026-12-12: "auto deploy when pushed in or twice every day")
 
-1. `cd Docs/LoopAtlas/web/server && npm install`
-2. `npx wrangler d1 create froglet-atlas`, then paste the printed id into `wrangler.toml` (`database_id`).
-3. In `wrangler.toml`, set `ACCOUNTS_URL` to tumult-api's public address. Add the atlas Worker's address
-   (`https://froglet-atlas.<account>.workers.dev`, since froglet.games DNS is not on Cloudflare) to tumult-api's
-   `ALLOWED_ORIGIN`. tumult-api's `/auth/start/<provider>` must accept the atlas's `/auth/done` as its `return`.
-4. Secrets: `npx wrangler secret put STEWARD_SECRET` (any long random string), `GITHUB_TOKEN` (fine-grained,
-   Cosmic-Shore only, Actions: read and write) and `READER_TOKEN` (another long random string: agents use it to call
-   the dictionary and `/mcp`, and it opens nothing else; [`KNOW.md`](KNOW.md)).
-5. GitHub, environment `atlas` on Cosmic-Shore. Secrets: `CLOUDFLARE_ATLAS_TOKEN` (Workers and D1 edit),
-   `CLOUDFLARE_ACCOUNT_ID`, `ATLAS_STEWARD_SECRET` (the same string as step 4), `ANTHROPIC_API_KEY`. Variable:
-   `ATLAS_URL` (the Worker's address).
-6. Run the workflow "Atlas site" by hand once. It builds, applies the D1 migration and deploys. Until step 5 is
-   done it builds and tests, then skips the deploy and says so.
+`atlas-site.yml` builds and deploys on every push to bleeding-edge that touches the atlas, twice a day (05:20 and
+17:20 UTC) and by hand. The deploy sets itself up: it finds or makes the D1 database `froglet-atlas` and puts its id in
+that run's `wrangler.toml`, finds tumult-api's address (`tumult-api.<your subdomain>.workers.dev`, or the
+`ATLAS_ACCOUNTS_URL` variable), applies the migrations, deploys, then pushes the Worker's secrets from the GitHub
+environment. Nothing is pasted into the repo. The address opens the website (`HOME = "/app/"`, web/WEBSITE.md); the
+classic atlas page stays at `/index.html`.
+
+1. Merge PR 2861 into bleeding-edge (a schedule only runs from the default branch).
+2. Cloudflare, the account tumult-api lives on: My Profile > API Tokens > Create Token > "Edit Cloudflare Workers",
+   and add Account > D1 > Edit. Keep the token and the Account ID (Workers & Pages overview).
+3. GitHub, Cosmic-Shore > Settings > Environments > New environment `atlas`. Secrets: `CLOUDFLARE_ATLAS_TOKEN`,
+   `CLOUDFLARE_ACCOUNT_ID`, `ATLAS_STEWARD_SECRET` and `ATLAS_READER_TOKEN` (two long random strings, `openssl rand
+   -hex 32`). For the Start button and live runs, also `ATLAS_GITHUB_TOKEN` (fine-grained, Cosmic-Shore only, Actions:
+   read and write) and `ANTHROPIC_API_KEY`.
+4. tumult-api (Tumult's repo): add `https://froglet-atlas.<your subdomain>.workers.dev` to its `ALLOWED_ORIGIN`, and
+   let `/auth/start/<provider>` accept that origin's `/auth/done` as its `return`. Redeploy tumult-api.
+5. Actions > Atlas site > Run workflow on bleeding-edge. The run's summary gives the address and its health.
+6. Let yourself in: open the address, sign in, open `/api/me` and copy your `userId`. Add the environment variable
+   `ATLAS_ROLES` = `<your id>:initiate` (comma-separated for more people) and run the workflow again. The lasting
+   roster is each person's `froglet:` id in `model/access.yaml`.
+7. Add the environment variable `ATLAS_URL` (the address) for live runs.
+
+To try it on your own machine first: `python3 Tools/Build/froglet_atlas build --web site`, then `npx wrangler dev` in
+`server/`.
 
 ## Move day
 
@@ -90,4 +101,6 @@ Data view > Blind spots, and the `measurable` lens). Nine more loops need no cod
   rules, queries, steward import, live runs, the hub, and the page runtime against the claude.ai contract. Also run
   by the Froglet Atlas check workflow.
 - `python3 Tools/Build/froglet_atlas build --web site`, then `npx wrangler dev` in `server/` to click through it.
-- Not yet run: a real deploy, real sign-in through tumult-api, and a real workflow dispatch. Those need step 5.
+- `npx wrangler@4 deploy --dry-run` validates the config and bundles the Worker (run 2026-12-12). The deploy step's
+  set-up logic was run against stubbed `curl` and `wrangler`.
+- Not yet run: a real deploy, real sign-in through tumult-api, and a real workflow dispatch. Those need steps 2 to 5.

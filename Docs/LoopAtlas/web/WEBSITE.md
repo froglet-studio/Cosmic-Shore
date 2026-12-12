@@ -12,7 +12,8 @@ there should not be a bland background". Then: "remove the other views except de
 "just a bland bg".
 
 `app/` is that front end, served at `/app/` by the same Worker (`PORT.md`), reading the same `views/` files the atlas
-page reads. The classic page stays at `/` until the team picks.
+page reads. The site's address opens it (Shombith picked, 2026-12-12; the Worker's `HOME`); the classic page stays at
+`/index.html`, linked from the bottom of the rail on the site.
 
 ## Calm by rule (Shombith, 2026-12-12)
 

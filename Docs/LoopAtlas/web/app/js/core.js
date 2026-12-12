@@ -643,6 +643,7 @@ FA.start = async function start() {
   await Promise.all(list.map(async (v) => { try { v.vj = await getJSON(v.file || `views/${v.id}/view.json`); if (v.vj.records && typeof v.vj.records !== 'string') return; A.views.push(v); A.byId[v.id] = v; } catch (_) {} }));
   A.views.sort((a, b) => (a.order || 99) - (b.order || 99));
   renderRail(); setTheme(theme);
+  if (BASE) { const c = $('#classic'); c.href = BASE + 'index.html'; c.hidden = false; } // on the site, Garrett's classic page stays one click away
   const h = readHash(), last = store.get('last', null), seen = store.get('seen', 0);
   setMode(FA.modes[h.m] ? h.m : FA.modes[store.get('mode', 'depth')] ? store.get('mode', 'depth') : 'depth', true);
   const vid = h.v && A.byId[h.v] ? h.v : last && A.byId[last.vid] ? last.vid : A.byId.onboarding ? 'onboarding' : A.views[0].id;

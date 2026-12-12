@@ -18,6 +18,8 @@ not_found_handling = "none"
 # tumult-api's public address: the sign-in page's buttons call it from the browser. Add this Worker's own address
 # to tumult-api's ALLOWED_ORIGIN, or the sign-in is refused.
 ACCOUNTS_URL = "https://tumult-api.REPLACE-WITH-ACCOUNT.workers.dev"
+# What the address opens: the website (web/WEBSITE.md). The classic atlas page stays at /index.html. Empty: the classic page.
+HOME = "/app/"
 GITHUB_REPO = "froglet-studio/Cosmic-Shore"
 RUN_WORKFLOW = "atlas-live-run.yml"
 RUN_REF = "bleeding-edge"

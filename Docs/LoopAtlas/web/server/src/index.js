@@ -174,6 +174,8 @@ export async function route(request, env, ctx, deps = {}) {
   if (!user) return new Response(null, { status: 302, headers: { Location: '/signin?back=' + encodeURIComponent(path + url.search) } });
   if (!rules.mayRead(env, user)) return html(deniedPage(user), 403);
   if (!env.ASSETS) return json({ error: 'not-found', message: 'no site bound (froglet_atlas build --web)' }, 404);
+  // The front door (Shombith, 2026-12-12): the address opens HOME (the website, /app/); the classic page stays at /index.html.
+  if (path === '/' && /^\/[A-Za-z0-9/_-]*$/.test(String(env.HOME || ''))) return new Response(null, { status: 302, headers: { Location: env.HOME + url.search } });
   const res = await env.ASSETS.fetch(request);
   const out = new Response(res.body, res);
   out.headers.set('Cache-Control', /\.html?$|\/$|atlas\.json$|access\.json$/.test(path) ? 'private, no-cache' : 'private, max-age=3600');
