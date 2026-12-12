@@ -96,11 +96,12 @@ MonoBehaviour:
   flickTravelRate: 5
   flickEaseSeconds: 0.15
   swingSteerGain: 1.25
-  swingCorrectCut: 0.3
+  swingCorrectCut: 1
+  swingCorrectTailCut: 0.6
   swingCorrectAdd: 0.15
-  swingCorrectEaseSeconds: 0.18
+  swingCorrectEaseSeconds: 0.12
   swingCorrectDeadZone: 0.1
-  swingCorrectCurve: 0.6
+  swingCorrectCurve: 0.45
   speedCapShare: 1.6
   warpKickCapCruise: 3
   poleGM: 20000

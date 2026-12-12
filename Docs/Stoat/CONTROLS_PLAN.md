@@ -573,6 +573,33 @@ Yash confirmed the artifact and said "all recommended, let's play it", with two 
     - **To nudge:** `swingCorrectCut` (how forgiving: 0.5 leaves a third of the turn), `swingCorrectEaseSeconds` (lower
       is quicker and sharper, higher is softer), `swingSteerGain` (how hard the stick itself turns you in a swing).
     - Not flown. Two holes pulling opposite ways are not corrected.
+17. **The correction is stronger** (Yash, the same day, after flying decision 16: "if I setup a full 180 turn, then while
+    swinging the black hole, I can't stop earlier, it still turns me lot more than I want to. We need to increase the
+    strength of the correction").
+
+    **Why it could not stop.** The most a full counter-push took off was 30 % of the hole's turn, so pushing half way
+    round a 180 still left the hole pulling to 126; and after the hole let go, the turn coasted on for another 0.2 s
+    (about 35 degrees). Pushed with the hull 58 degrees round, it ended at about 121.
+
+    | Number (`StoatSlingConfig.asset`) | Was | Now | What it does |
+    |---|---|---|---|
+    | `swingCorrectCut` | 0.3 | 1 | a held full counter-push takes the whole of the hole's remaining turn: it lets go as soon as the eased correction gets there |
+    | `swingCorrectTailCut` (new) | none | 0.6 | after the throw, a full counter-push takes 60 % off the time the turn coasts on (0.2 -> 0.08 s) |
+    | `swingCorrectEaseSeconds` | 0.18 | 0.12 | the correction answers the stick sooner |
+    | `swingCorrectCurve` | 0.6 | 0.45 | a half push now gives half the correction (0.4 before) |
+
+    | A 180 degree swing, full counter-push started with the hull this far round | Decision 16 | Now |
+    |---|---|---|
+    | from the catch | ends about 83 | ends about 11 |
+    | 20 degrees | about 101 | about 44 |
+    | 58 degrees | about 121 | about 84 |
+    | 101 degrees | about 148 | about 125 |
+
+    (Stepped through with the shipped numbers, not measured in play.) What is left after the push, about 25 degrees,
+    is the hull's own turning momentum being eased out; taking that away too would be the snap Yash asked not to have.
+    A half push from 58 degrees ends about 105. It is still eased: one frame of a full jab moves the correction 13 %,
+    and the throw is still one-way. **To nudge:** `swingCorrectEaseSeconds` (lower stops sooner and sharper),
+    `swingCorrectTailCut` (higher stops sooner after the throw), `swingCorrectCurve` (lower gives a light push more).
 
 ---
 

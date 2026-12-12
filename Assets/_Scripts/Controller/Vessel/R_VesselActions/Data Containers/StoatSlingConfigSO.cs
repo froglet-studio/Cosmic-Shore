@@ -312,7 +312,10 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("A full push of the left stick AGAINST the swing's turn takes this share of the hole's turn away: the hole lets " +
                  "go that much sooner (\"if we are rotating leftwards using a blackhole, and we feel we will rotate too much, we " +
                  "can push our left-thumbstick towards right side\"). The stick's own turn (swingSteerGain) is on top. 0 = off.")]
-        [SerializeField, Range(0f, 0.9f)] float swingCorrectCut = 0f;
+        [SerializeField, Range(0f, 1f)] float swingCorrectCut = 0f;
+        [Tooltip("After the hole lets go the turn dies away over swingEaseSeconds; a full push against it takes this share of " +
+                 "that time away, so the hull stops turning sooner (Yash, 2026-12-12: \"I can't stop earlier\"). 0 = off.")]
+        [SerializeField, Range(0f, 0.9f)] float swingCorrectTailCut = 0f;
         [Tooltip("A full push WITH the swing's turn adds this share to the hole's turn.")]
         [SerializeField, Range(0f, 0.5f)] float swingCorrectAdd = 0f;
         [Tooltip("The correction follows the stick over this many seconds, so a jab of the thumb never ends a swing in one " +
@@ -450,7 +453,8 @@ namespace CosmicShore.ScriptableObjects
         public float FlickTravelRate => Mathf.Clamp(flickTravelRate, 0.5f, 20f);
         public float FlickEaseSeconds => Mathf.Clamp(flickEaseSeconds, 0.02f, 1f);
         public float SwingSteerGain => Mathf.Clamp(swingSteerGain, 1f, 4f);
-        public float SwingCorrectCut => Mathf.Clamp(swingCorrectCut, 0f, 0.9f);
+        public float SwingCorrectCut => Mathf.Clamp01(swingCorrectCut);
+        public float SwingCorrectTailCut => Mathf.Clamp(swingCorrectTailCut, 0f, 0.9f);
         public float SwingCorrectAdd => Mathf.Clamp(swingCorrectAdd, 0f, 0.5f);
         public float SwingCorrectEaseSeconds => Mathf.Clamp01(swingCorrectEaseSeconds);
         public float SwingCorrectDeadZone => Mathf.Clamp(swingCorrectDeadZone, 0f, 0.9f);
