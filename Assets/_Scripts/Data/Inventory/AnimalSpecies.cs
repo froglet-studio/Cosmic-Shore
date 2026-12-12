@@ -109,6 +109,8 @@ namespace CosmicShore.Data
         Cordyceps = 87,
         VenusFlytrap = 88,
         Ratel = 89,
+        // Tumult players' characters (Garrett, 2026-12-12): painted only.
+        Raccoon = 90,
     }
 
     /// <summary>Names and combos for <see cref="AnimalSpecies"/>.</summary>
