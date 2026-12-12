@@ -65,6 +65,23 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 The multiplayer debug overlay no longer searches the scene on each refresh (`claude/ecstatic-mccarthy-niktjs`, 2026-12-12, Yash) — COMPILED WITH UNITY'S ROSLYN (player and player-dev), NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** `MultiplayerDebugOverlay` (Ctrl+Shift+M; the test-purpose picker opens it) ran
+`FindObjectsByType<Player>` and, while no `FriendsInitializer` existed, `FindAnyObjectByType<FriendsInitializer>` on
+every 0.5 s refresh: 50-85 ms each (8.5 ms a frame on average in Yash's S2-4min at `ce530747aa`). It now reads
+`Player.Spawned` (new read-only view of the list `Player` already kept for the namesake check) and the one
+`FriendsDataSO` asset, found once.
+
+**Verify in editor.**
+1. Play Menu_Main with the overlay shown (Ctrl+Shift+M); in the Profiler, `MultiplayerDebugOverlay.Update` stays under
+   1 ms on its refresh frames, and no `FindObjectsOfType` sits under it.
+2. The overlay's text is unchanged: Friends lists every friend with presence, and Network (RTT) lists every spawned
+   Player (AI marked [AI]) with its RTT, host and a joined guest both.
+3. A guest leaves: its row disappears on the next refresh.
+
+---
+
 ### 🔴 TrailDiagnostics no longer costs 24-68 ms: the local vessel comes from GameDataSO, rows only while the HUD shows them (`claude/ecstatic-mccarthy-niktjs`, 2026-12-12, Yash) — COMPILED WITH UNITY'S ROSLYN (player and player-dev), NOT COMPILED IN UNITY, NOT PLAYED
 
 **What landed.** The 2026-12-12 perf hunt found `TrailDiagnostics.Update` (the F7 HUD's Trail section, editor and dev
