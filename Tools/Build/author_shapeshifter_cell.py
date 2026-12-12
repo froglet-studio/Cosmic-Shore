@@ -611,7 +611,8 @@ def verify(out, forms, colonies, st):
     for g, ps in owners.items():
         if len(ps) > 1:
             problems.append(f"guid {g} is given to {len(ps)} files: {', '.join(ps)}")
-    known = set(owners) | {meta_guid(LIBRARY)}       # the library is unity_export.py's, written beside these
+    owners.setdefault(meta_guid(LIBRARY), [LIBRARY + ".meta"])   # the library is unity_export.py's, written beside these
+    known = set(owners)
     # every .meta the repository tracks (the index, so a sparse checkout sees them all), read once
     tracked = {}
     for line in os.popen(f"cd '{REPO}' && git grep --cached -h -o -E '^guid: [0-9a-f]{{32}}' -- '*.meta' 2>/dev/null"):
