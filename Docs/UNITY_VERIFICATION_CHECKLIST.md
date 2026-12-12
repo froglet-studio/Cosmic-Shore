@@ -31301,3 +31301,33 @@ made it worked in a sparse clone and could run neither `unity_refcompile` nor `g
 - [ ] The project compiles with `Raccoon = 90` in `Assets/_Scripts/Data/Inventory/AnimalSpecies.cs`; no switch over `AnimalSpecies` warns or throws on it.
 - [ ] Ark > Pilots: a crew holding Figor (RAMPART, hedgehog and tardigrade) or O'daddy (BANDIT, raccoon and raven) shows their avatar and opens their profile page with the full scene. O'daddy's species line reads "Raccoon" and "Raven".
 - [ ] Daro is gone: no crew, picker or catalog entry asks for `Avatar_Daro` or `Scenes/Daro`, and nothing logs a missing sprite.
+
+## Arcade configure: default AI seats follow the humans (2026-12-12, claude/modest-hawking-7n6ic8)
+
+Yash, Slingshot: the pilot and one AI launched on Gold, the other AI on Jade. The default AI seats (the card's minimum
+filling itself) were placed once, against wherever the pilot stood at that moment, and the remembered roster replayed
+them on the next open. The pilot's own domain (a remembered pick, the squad's, a tap) landed afterwards, onto a domain a
+default bot already held. Now every AI seat is either placed by hand (Add AI, a moved seat: it never moves) or a default
+seat that is re-derived from the humans' domains on every roster redraw (`ArcadeSeatTerms.ResolveDefaultSeats`). The
+remembered roster keeps the by-hand flags, and a record saved before this restores all its bots as default seats.
+Verified: refcompile player and editor (0 project errors), the gates (the four that fail also fail on bleeding-edge
+without this change). Not run: the EditMode tests (`DefaultSeatsFollowHumansTests`) or anything in Unity.
+- [ ] Slingshot solo, 3 seats, untouched: you on Jade, the two AI on Ruby and Gold. Tap Gold: one AI moves off Gold right away (on the panel), Start: three domains, one pilot each.
+- [ ] Re-open Slingshot after that launch (you remembered on Gold): the panel opens with you on Gold and the AI on Jade and Ruby, and that is what plays.
+- [ ] Add AI on Gold while you are on Gold (an ally on purpose), then tap Ruby yourself: the hand-placed AI stays on Gold; only default seats move.
+- [ ] Build a 3v3 by hand on a two-team card: no AI hops teams as you add them.
+- [ ] Party host with one guest: the guest changes domain; the host's default AI seats move on both screens.
+
+## Bug Ledger: old play-test reports are retired (2026-12-12, claude/modest-hawking-7n6ic8)
+
+Yash: "keep deleting old test reports, once we secure improved results". Each "Send to Claude" now drops old
+DIAGNOSTICS (perf, load, net, crash, red-console logs) from the sender's `bugledger/<user>` branch: anything older than
+14 days, and in each series (the same report of the same scene) all but the newest two. Their results are secured
+elsewhere (perf baselines in `Docs/perf/baselines.json`, errors as ledger issues). After the send, this machine's
+report files older than 14 days are deleted. Flights and fun cards stay on the branch, because the AI learns from every
+flight and fun cards are sign-offs. Locally they go only once the branch holds them. A dry run on yskha's branch
+retires 1,456 of 1,942 files (115 MB of 329 MB). Rule: `BugHuntReportRetention`; tests: `BugHuntReportRetentionTests`.
+Verified: refcompile editor config, 0 errors in the changed files. Not run in Unity.
+- [ ] Send to Claude once: the Console says the send went through, its commit message names "N old report(s) retired", and `git ls-tree -r --name-only origin/bugledger/<you> BugLedger/shared/reports` holds no perf/load/net/crash file older than 14 days.
+- [ ] `Documents/CosmicShore Diagnostics` and `Logs/CrashDetector` hold no file older than 14 days after the send (a "[BugLedger] Deleted N play-test report file(s)" line in the Console).
+- [ ] Your flights folder still holds every flight that is not yet on your branch.
