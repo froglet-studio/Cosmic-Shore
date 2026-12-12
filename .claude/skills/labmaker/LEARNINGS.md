@@ -2125,3 +2125,10 @@ Entries are grouped by family; within a family, the newest goes at the bottom.
 - Evidence: `FAUNA_LAB.md` round 14; the closest pair went 0.25 -> 0.40 after five reshapes.
 - Promoted: `/fauna-maker` step 5
 
+
+### L-STU-204 — Port the shipped control code line for line before proposing schemes: the defects fell out of the port, not the play
+- Lab: Urchin Controls Lab (`Docs/Studios/UrchinControlsLab.html`) · Branch: `claude/urchin-controls-lab` · By: Claude session for Garrett · Date: 2026-12-12
+- What happened: the designer reported the reworked Urchin's rail controls "did not work well" on bleeding-edge but not why. Porting `GunVesselTransformer.RailAim` exactly (with Unity's left-handed `Cross` and `AngleAxis` translated: a Unity `Cross(a, b)` meaning "right" is `cross(b, a)` in a right-handed lab) predicted four concrete defects before any play: centre stick = nose side-on (look-ahead 0 %), a 63.5 deg latch swing, an 80.6 deg sideways launch, and roll mirrored whenever the rail is ridden against its index order (`RailAim` rolls about `RibbonAxis()`, not the facing). Each became a scorecard column, and a planted "Hold aim rolling about the index axis" row proves the mirror column can say YES.
+- Do instead: for a "the controls feel wrong" report, port the per-frame entry point first, write each suspicion as a column a scripted input-only pilot measures, plant the suspected defect into a good scheme as a negative control, and only then add proposal schemes beside it. A pilot that inverts the stick curve hides the curve (the skilled column read the same for eased and linear sticks); the rookie column (0.2 s reaction, 0.15 wobble) is the one that shows absolute-vs-rate aim.
+- Evidence: `UrchinControlsLab.html` `testsFor`, `VARIANTS`; round 1 table in `Docs/Studios/URCHIN_CONTROLS_LAB.md`. A too-soft P gain (25 deg for full stick) first made "Same as flying" read 6.7 % ahead-held on the bend; 8 deg read 100 %: the yardstick was wrong before the scheme was (§2.3).
+- Promoted: no
