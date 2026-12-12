@@ -34,6 +34,20 @@ def _month_name(m: str, evs: list) -> str:
     return f"{head}: {', '.join(parts)}"
 
 
+DAY_SPLIT = 40
+
+
+def _day_name(d: str, evs: list) -> str:
+    """'Tue 14 Jul 2025: 34 versions, 10 comments'."""
+    try:
+        head = _dt.date.fromisoformat(d).strftime("%a %d %b %Y").replace(" 0", " ")
+    except ValueError:
+        head = d
+    n = collections.Counter(e["kind"] for e in evs)
+    parts = [f"{c} {PLURAL.get(k, k) if c > 1 else EVENT_LABEL.get(k, k).lower()}" for k, c in n.most_common(2)]
+    return f"{head}: {', '.join(parts)}"
+
+
 def _month_about(evs: list) -> str:
     who = collections.Counter(e.get("who") for e in evs if e.get("who") and e.get("who") != "others")
     head = "One dated event" if len(evs) == 1 else f"{len(evs)} dated events"
@@ -64,7 +78,7 @@ def build(ctx):
                        "design": {"label": "Design file", "color": KIND_COLORS["design"]},
                        "figjam": {"label": "FigJam board", "color": KIND_COLORS["figjam"]},
                        "page": {"label": "Page", "color": KIND_COLORS["page"]},
-                       "history": {"label": "History"}, "month": {"label": "Month"},
+                       "history": {"label": "History"}, "month": {"label": "Month"}, "day": {"label": "Day"},
                        "event": {"label": "Event", "color": KIND_COLORS["event"]},
                        "named": {"label": "Known by name", "color": KIND_COLORS["named"]}},
                 status={"fresh": "#5bd38a", "aging": "#f7c948", "stale": "#e8452c", "denied": "#6b7685"},
@@ -131,11 +145,20 @@ def build(ctx):
                 v.add(mid, "month", _month_name(m, months[m]), hid, t=[f"{m}-01", f"{m}-28"],
                       d=_month_about(months[m]))
                 v.rel(mid, "when", f"month:{m}", reverse=False)
+                # a busy month (a design sprint can save hundreds of versions) splits into its days, so no month is
+                # a wall of identical dots; event ids stay <month>/<n> either way
+                days = collections.defaultdict(list)
+                for e in months[m]:
+                    days[e["t"][:10]].append(e)
+                busy = len(months[m]) > DAY_SPLIT and len(days) > 1
+                for d in sorted(days, reverse=True) if busy else ():
+                    v.add(f"{mid}/{d}", "day", _day_name(d, days[d]), mid, t=[d, d], d=_month_about(days[d]))
                 for i, e in enumerate(months[m]):
+                    parent = f"{mid}/{e['t'][:10]}" if busy else mid
                     label = EVENT_LABEL.get(e["kind"], e["kind"])
                     text = e.get("text") or e.get("title") or e.get("label") or e.get("what") or ""
                     eid = f"{mid}/{i}"
-                    v.add(eid, "event", f"{label}: {text[:60]}" if text else label, mid, d=text or None,
+                    v.add(eid, "event", f"{label}: {text[:60]}" if text else label, parent, d=text or None,
                           f=[["When", e["t"]], ["Who", e.get("who") or "-"]] +
                             ([["Resolved", "yes"]] if e.get("resolved") else []),
                           t=[e["t"][:10], e["t"][:10]], tg=[e["kind"]])
