@@ -42,7 +42,7 @@ largest shape: if the act is gone, it is a scene, not a symbol.
 - The ability itself: `Assets/Resources/ElementalAbilityMaps/<Hull>.asset` (labels, descriptions,
   level-5 upgrades), the class doc under `Assets/_Scripts/Controller/Vessel/R_VesselActions/`, and
   `/element-ability-table` when the mapping is in doubt.
-- `git fetch origin && python3 Tools/Build/who_works_where.py query Assets/_Graphics/Icons/AbilityIcons/<Hull>`.
+- `git fetch origin && python3 .froglet/tools/who_works_where.py query Assets/_Graphics/Icons/AbilityIcons/<Hull>`.
 
 ## 2. The pipeline (one command per hull)
 

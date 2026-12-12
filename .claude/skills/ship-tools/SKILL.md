@@ -2,6 +2,8 @@
 name: ship-tools
 description: Land an editor tool's ASSET OUTPUT and then retire the tool. Use whenever this session (or this branch) wrote a Unity editor tool, wirer, setup script, migration, or FrogletTools menu item that the human then RAN - the tool gets committed, its scene/prefab/SO output sits forgotten in the working tree, the PR merges, and the change is broken everywhere. Prompts the human to confirm they ran it and saved, verifies the output really is on the branch, commits it as its own commit, deletes the one-off tool, and pushes. Triggers - "did the tool changes get pushed", "commit the tool output", "clean up the tool", "validate and push", "ship the tool changes". Modes - check (report only), auto (no prompts), keep (do not retire).
 ---
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/ship-tools). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
+
 
 # Ship Tools — the output is the deliverable, the tool is scaffolding
 

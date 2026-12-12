@@ -2,6 +2,8 @@
 name: trunk-doctor
 description: When bleeding-edge is red, find out exactly why and who broke it, get it green again with the smallest safe change (a fix forward or a revert PR), confirm the Bleeding-edge guard's next run is green, record the incident in Docs/Reports/TRUNK_HEALTH.md, and stop more pushes piling onto a red trunk (`trunk_doctor.py --gate`, called from /ship before every push and merge). Reads the guard's runs and the "bleeding-edge is broken" issues; classifies the failing log as static validation, generator drift or crash, compile, tests or infrastructure; names the PR that introduced each finding. Use on "/trunk-doctor", "is bleeding-edge green", "bleeding-edge is broken / red", "why is the guard red", "who broke the trunk", "fix the trunk", "the bleeding-edge is broken issue", "can I push", or when /ship's trunk gate stops.
 ---
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/trunk-doctor). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
+
 
 # Trunk doctor - get bleeding-edge green, find who broke it, stop the pile-on
 
@@ -88,7 +90,7 @@ python3 .claude/skills/trunk-doctor/trunk_doctor.py bisect --good <sha> --bad <s
 `bisect` walks the first-parent pushes of `bleeding-edge` in a throwaway worktree under the cache directory (never
 your working tree) and removes it afterwards.
 
-Then run `python3 Tools/Build/who_works_where.py query <the files>` and say who owns them. The person who MERGED is
+Then run `python3 .froglet/tools/who_works_where.py query <the files>` and say who owns them. The person who MERGED is
 not necessarily who wrote the change: name both.
 
 ## 3. Decide: fix forward or revert
@@ -113,7 +115,7 @@ the incident in TRUNK_HEALTH.md, and tell the person what was wrong with the run
 repeats, the runner or a workflow needs fixing. That is a finding for Shombith, who owns tooling, not a re-run loop.
 
 A finding in another person's area (`who_works_where.py`, `Docs/TEAM.json` owners) goes into their `/approve` queue
-either way (`python3 Tools/Build/approvals.py add --to <them> ...`). A fix forward that touches their code is
+either way (`python3 .froglet/tools/approvals.py add --to <them> ...`). A fix forward that touches their code is
 queued too; a revert names them in the PR.
 
 ## 4. Repair

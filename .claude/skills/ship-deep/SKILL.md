@@ -2,6 +2,8 @@
 name: ship-deep
 description: The thorough lane of the ship protocol - for a large branch, a LOCKED system (ecology, party/presence, threading, scoring, prism animation, elemental abilities), hand-authored asset YAML/JSON, or the end of a long session. Runs everything /ship does, then adds an adversarial re-read of the diff, a blast-radius sweep over every changed public surface, a semantic-merge duplicate scan, an asset-integrity pass, a doc-drift sweep, and a mechanical refactor-opportunity sweep. Use for "ship it properly", "full review before the PR", "deep check", or any branch you would be uncomfortable defending line by line.
 ---
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/ship-deep). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
+
 
 # Ship Deep — assume the diff is wrong until each part survives a check
 

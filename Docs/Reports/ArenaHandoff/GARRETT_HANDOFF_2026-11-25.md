@@ -58,7 +58,7 @@ These are rules Garrett set during this work, with dates. They decide most of th
   Everything is a gene (rings, prisms, cell, nucleus, flora, fauna). The only constraint is that each ring is visible
   from the previous one. Garrett picks courses by fun.
 - **Move fast, flag the risky stuff.** Risky merges get the `risky-merge` label and a sign-off entry
-  (`Tools/Build/risky_merge.py`, `Docs/Approvals/risky.json`). Lane collisions (`approvals.py check` exit 2) still need
+  (`.froglet/tools/risky_merge.py`, `Docs/Approvals/risky.json`). Lane collisions (`approvals.py check` exit 2) still need
   the occupant's yes.
 - Stoat is out of Regatta for now; the Butterfly isn't on the roster (it's the TigerMoth); the Serpent's redesign
   happens in Garrett's other project, so here it's measured only.
@@ -182,7 +182,7 @@ Two things to check:
 
 Eleven calls are waiting, all posted to Garrett and none answered. Garrett didn't hand his calls to you, so treat these
 as yours to raise with him, or decide where he tells you to. Several also sit in another person's lane, and those need
-that person's yes whoever decides (`python3 Tools/Build/approvals.py check --me Caleb` exits 2 on a collision).
+that person's yes whoever decides (`python3 .froglet/tools/approvals.py check --me Caleb` exits 2 on a collision).
 
 ### Brood Rush
 

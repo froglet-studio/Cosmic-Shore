@@ -92,7 +92,7 @@ python3 Tools/Compute/compute.py promote <job> [--out <dir>]
 
 It prints the team's best (and bakes bioform elites with `--out`) and the job's `promote` line: what the answer
 changes, with which tool, and who must agree. Then follow README section 8: a yes from any of the core four (Garrett, Caleb,
-Shombith, Yash) in their own session, the area owner told (`python3 Tools/Build/who_works_where.py query <paths>`),
+Shombith, Yash) in their own session, the area owner told (`python3 .froglet/tools/who_works_where.py query <paths>`),
 the area's own writer (never a hand edit), its gates, an
 `Affects: <owner>'s <area>` line, an editor check in `Docs/UNITY_VERIFICATION_CHECKLIST.md`, and the job's `status`
 set to `promoted` (unblocking whatever waits `after` it).

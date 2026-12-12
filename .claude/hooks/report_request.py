@@ -50,11 +50,11 @@ def context(prompt, base):
     for k in hit_areas:
         a = areas[k]
         doc = f" and read {a['report']} (the hand-written report)" if a.get('report') else ''
-        lines.append(f"- Area '{a['title']}': run `python3 Tools/Build/team_report.py area {k} --write`{doc}.")
+        lines.append(f"- Area '{a['title']}': run `python3 .froglet/tools/team_report.py area {k} --write`{doc}.")
     for n in hit_people:
-        lines.append(f"- Person {n}: run `python3 Tools/Build/team_report.py person {n}` for their areas, branches and merges.")
+        lines.append(f"- Person {n}: run `python3 .froglet/tools/team_report.py person {n}` for their areas, branches and merges.")
     if not hit_areas:
-        lines.append('- No registered area named: `python3 Tools/Build/team_report.py areas` lists them; for anything else '
+        lines.append('- No registered area named: `python3 .froglet/tools/team_report.py areas` lists them; for anything else '
                      '`team_report.py paths <paths>` reports on any paths (find them with who_works_where.py).')
     lines.append('Answer in plain words for the person who asked: what was built and why, where it is (branch, '
                  'bleeding-edge or not), how to try it (artifact links, Unity steps), what is untested, open tasks and '

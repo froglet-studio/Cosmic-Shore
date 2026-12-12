@@ -1,0 +1,16 @@
+{
+  "name": "Cosmic Shore",
+  "repo": "froglet-studio/Cosmic-Shore",
+  "trunk": "bleeding-edge",
+  "engine": "unity",
+  "team": "Docs/TEAM.json",
+  "team_map": "Docs/TEAM.md",
+  "reports": "Docs/Reports/areas.json",
+  "lanes": ".froglet/lanes.json",
+  "guard_workflow": "bleeding-edge-guard.yml",
+  "ci_issue_label": "ci-bleeding-edge",
+  "ship": {
+    "triage": "python3 Tools/Build/ship_triage.py",
+    "gates": "python3 Tools/Build/ship_gates.py"
+  }
+}

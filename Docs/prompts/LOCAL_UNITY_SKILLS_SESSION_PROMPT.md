@@ -16,7 +16,7 @@ I ask.
 2. Check your skill list for `unity-perf:unity-performance`, `unity:unity-cli` and the repo's `/ship`. Tell me in one
    line if any is missing. On 2026-11-02 all three were available.
 3. Run `unity --help`. The installed version is the authority on commands and flags (it was `1.0.0-beta.13`).
-4. Run `python3 Tools/Build/who_works_where.py query <paths>` before changing anything.
+4. Run `python3 .froglet/tools/who_works_where.py query <paths>` before changing anything.
 
 ## 1. The Editor is shared
 

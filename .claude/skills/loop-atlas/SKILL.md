@@ -20,7 +20,7 @@ one line in `Docs/LoopAtlas/ledger.jsonl`, and rebuilds `model.json` and `BOARD.
 
 1. `python3 Tools/Build/loop_atlas.py --check` and read `Docs/LoopAtlas/BOARD.md` (build orders, plans, proposals,
    holes, recent moves).
-2. `python3 Tools/Build/approvals.py check --me <person>` before committing, as every session does; the atlas lane is
+2. `python3 .froglet/tools/approvals.py check --me <person>` before committing, as every session does; the atlas lane is
    `loop-atlas` (owner Garrett).
 
 ## 2. Brainstorm (Claude does this on its own)

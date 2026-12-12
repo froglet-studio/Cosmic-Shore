@@ -23,7 +23,7 @@ ask; never touch the live UGS project (anything on UGS or the backend goes throu
 3. Get the Unity CLI working against the open Editor (`unity --help` for the installed version is the authority; never
    assume flags). Prove it once: a compile, entering and leaving Play mode, reading the console. If it cannot connect,
    fix the setup per `Docs/unity-cli-setup.md`; tell me only if you are truly blocked.
-4. `python3 Tools/Build/who_works_where.py query <paths>` before changing anything; name who else works there.
+4. `python3 .froglet/tools/who_works_where.py query <paths>` before changing anything; name who else works there.
 
 ## 1. How you verify (replaces what the cloud session could not do)
 

@@ -229,7 +229,7 @@ Plan step: `time-arcade` (judge-verified in ai_plan.json), named in the commit. 
 
 0. **Before starting:**
    - `git fetch origin`.
-   - `py -3 Tools/Build/who_works_where.py query Assets/_Scripts/Controller/Arcade/GrizzlyTime Tools/Build/author_grizzly_time_assets.py "Assets/_Scenes/Multiplayer Scenes/MinigameGrizzlyTime.unity"`.
+   - `py -3 .froglet/tools/who_works_where.py query Assets/_Scripts/Controller/Arcade/GrizzlyTime Tools/Build/author_grizzly_time_assets.py "Assets/_Scenes/Multiplayer Scenes/MinigameGrizzlyTime.unity"`.
    - Branch from **origin/bleeding-edge**, never the local checkout (22+ commits behind).
    - Read `git diff origin/bleeding-edge...origin/grizzly-v3 -- Assets/_Scripts/Controller/Arcade/GrizzlyTime Assets/_Scripts/Tests/Editor/GrizzlyTimeCourseTests.cs`.
    - Re-scan the toast ids.

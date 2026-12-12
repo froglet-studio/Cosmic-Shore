@@ -1,7 +1,9 @@
 ---
 name: approve
-description: Your approval queue - the changes other people's sessions made to YOUR work (an area you own, built, tuned or decided), which went through without waiting for you and now ask you to approve them after the fact or talk to the person who made them. Retrieves your list from every branch (Docs/Approvals/<You>/, Tools/Build/approvals.py), walks you through each entry, records "approved" or "discuss" (and later "resolved"), drafts the message to the person when you want to talk, and commits your answers. Also shows what YOUR changes queued for others and how they answered. Use on "/approve", "my approvals", "what changed in my work", "who touched my stuff", "my queue", "approve <id>", "what did my changes queue", "did <person> answer", or when a session's check said it queued an entry for you.
+description: Your approval queue - the changes other people's sessions made to YOUR work (an area you own, built, tuned or decided), which went through without waiting for you and now ask you to approve them after the fact or talk to the person who made them. Retrieves your list from every branch (Docs/Approvals/<You>/, .froglet/tools/approvals.py), walks you through each entry, records "approved" or "discuss" (and later "resolved"), drafts the message to the person when you want to talk, and commits your answers. Also shows what YOUR changes queued for others and how they answered. Use on "/approve", "my approvals", "what changed in my work", "who touched my stuff", "my queue", "approve <id>", "what did my changes queue", "did <person> answer", or when a session's check said it queued an entry for you.
 ---
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/approve). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
+
 
 # /approve - your queue of changes to approve after the fact
 
@@ -24,7 +26,7 @@ git fetch --prune origin
 ```
 
 ```bash
-python3 Tools/Build/approvals.py list --person <You>
+python3 .froglet/tools/approvals.py list --person <You>
 ```
 
 It reads `Docs/Approvals/<You>/` on `bleeding-edge`, on every branch pushed in the last 60 days, and in the working
@@ -42,7 +44,7 @@ the look (HUD, colour, icons, art), tools or docs carry no loop impact. `--all` 
 page (`loopImpact`, `loopRework`).
 
 **RISKY MERGE** entries come next: merges that went into `bleeding-edge` without waiting, flagged by
-`Tools/Build/risky_merge.py` from the one definition in `Docs/Approvals/risky.json` (shared AI code, vessel kit numbers,
+`.froglet/tools/risky_merge.py` from the one definition in `Docs/Approvals/risky.json` (shared AI code, vessel kit numbers,
 `ProtocolVersion`, UGS or the backend, another person's area or occupied lane, a review-rule bypass). Each lists its
 `risky:` reasons; the PR carries the `risky-merge` label. Approve means the merge stands; discuss means it gets
 looked at or fixed forward on a new branch (Garrett, 2026-11-17: move fast, master fixing things even faster).
@@ -66,11 +68,11 @@ Never answer for the person, and never pick for them because the change looks fi
 ## 4. Record the answers
 
 ```bash
-python3 Tools/Build/approvals.py reply <id> approve --by <You> [--note "..."]
+python3 .froglet/tools/approvals.py reply <id> approve --by <You> [--note "..."]
 ```
 
 ```bash
-python3 Tools/Build/approvals.py reply <id> discuss --by <You> --note "<what they want to talk about>"
+python3 .froglet/tools/approvals.py reply <id> discuss --by <You> --note "<what they want to talk about>"
 ```
 
 Only the entry's own person can answer it (`--by` must be them). An id prefix is enough when it is unique. Each answer
@@ -99,7 +101,7 @@ else's branch). The queue reads every branch, so the answer counts as soon as it
 ## 6. What your own changes queued
 
 ```bash
-python3 Tools/Build/approvals.py list --from <You>
+python3 .froglet/tools/approvals.py list --from <You>
 ```
 
 Shows the entries your sessions filed for others and their answers (`--all` for the approved ones too). A `discuss`
@@ -111,7 +113,7 @@ entries wait for each person.
 This is the other half, run by any session that changes someone else's work (`/ship` §5 runs it too):
 
 ```bash
-python3 Tools/Build/approvals.py check --me <You>
+python3 .froglet/tools/approvals.py check --me <You>
 ```
 
 - **Exit 2, COLLISION**: the change is about a swim lane someone else occupies. Stop and tell the person in one line
@@ -123,7 +125,7 @@ python3 Tools/Build/approvals.py check --me <You>
   needs no entry; that is a judgement, and when unsure, queue it.
 
 ```bash
-python3 Tools/Build/approvals.py add --to <Them> --by <You> --area "<their area, in their words>" \
+python3 .froglet/tools/approvals.py add --to <Them> --by <You> --area "<their area, in their words>" \
   --summary "<what changed in it, one sentence>" --why "<why>" --paths <the files of theirs it changed>
 ```
 

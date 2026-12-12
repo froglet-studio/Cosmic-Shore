@@ -239,7 +239,7 @@ All six: `widthScale 1.5` (ribbon 0.3 × 1.5 = 0.45 u; the vessel's `VesselTail`
 ---
 
 ## 7. IN-FLIGHT WORK
-`git fetch origin; python3 Tools/Build/who_works_where.py query Assets/_Prefabs/Spacevessels/Sparrow.prefab "Assets/_Models/Vessel Models/SparrowModel1.fbx" Assets/_Animations/SparrowAnimatorController.controller Assets/_Scripts/Controller/Animation/SparrowAnimationController.cs` (2026-10-17):
+`git fetch origin; python3 .froglet/tools/who_works_where.py query Assets/_Prefabs/Spacevessels/Sparrow.prefab "Assets/_Models/Vessel Models/SparrowModel1.fbx" Assets/_Animations/SparrowAnimatorController.controller Assets/_Scripts/Controller/Animation/SparrowAnimationController.cs` (2026-10-17):
 - **IN FLIGHT: none.**
 - LANDED on bleeding-edge: 2026-10-14 #1078 `Ys-bleeding-edge` (merged by Yash; commits by Yash, Grok Bot, aradia1 — "Bug Hunt BH-2.4-5.7, party hardening, Skim Race AI …"); 2026-10-13 #1067 `claude/serene-edison-lfv24f` (merged by Shombith; Claude sessions). TALK TO: Yash, Grok Bot, aradia1, Shombith.
 - Last commits on the prefab: `312f2a736` (merge), `3fe9bc569` (ipad cameras), `b63274b66`. Local == `origin/bleeding-edge` on every file named here.

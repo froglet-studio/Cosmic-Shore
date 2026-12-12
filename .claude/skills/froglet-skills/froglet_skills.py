@@ -39,7 +39,19 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILLS_REL = '.claude/skills'
-BASE = 'origin/bleeding-edge'
+def _trunk():
+    """The game's trunk from .froglet/game.json (bleeding-edge in Cosmic Shore, main elsewhere)."""
+    root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+    for d in (os.path.join(root, '.froglet', 'tools'), os.path.join(root, 'shared', 'tools')):
+        if os.path.exists(os.path.join(d, 'froglet_game.py')):
+            sys.path.insert(0, d)
+            import froglet_game  # noqa: PLC0415
+            return froglet_game.trunk(root)
+    return 'bleeding-edge'
+
+
+TRUNK = _trunk()
+BASE = 'origin/' + TRUNK
 REPO = 'froglet-studio/Cosmic-Shore'
 PR_RE = re.compile(r'^Merge pull request #(\d+) from [^/\s]+/(\S+)')
 
@@ -100,7 +112,7 @@ def summary(desc, limit=180):
 # ---------------------------------------------------------------- git history
 
 def load_team(root):
-    sys.path.insert(0, os.path.join(root, 'Tools', 'Build'))
+    sys.path.insert(0, os.path.join(root, '.froglet', 'tools'))
     try:
         from who_works_where import Team  # type: ignore
         return Team.load(root)
@@ -135,7 +147,7 @@ def history(root, rel_dir, team, base):
                     if not who and team:
                         who = team.branch_owner(m.group(2))
         else:
-            info['pr'] = 'not on bleeding-edge yet'
+            info['pr'] = f'not on {TRUNK} yet'
     info['by'] = who if isinstance(who, str) or who is None else getattr(who, 'name', str(who))
     return info
 
@@ -146,7 +158,7 @@ def is_shallow(root):
 
 def deepen(root):
     print('Fetching the full commit history (commits and trees only, no file contents)…', file=sys.stderr)
-    r = subprocess.run(['git', 'fetch', '--unshallow', '--filter=blob:none', 'origin', 'bleeding-edge'], cwd=root)
+    r = subprocess.run(['git', 'fetch', '--unshallow', '--filter=blob:none', 'origin', TRUNK], cwd=root)
     if r.returncode != 0:
         print('froglet_skills: --deepen failed; dates older than the shallow cut-off will be wrong.', file=sys.stderr)
 

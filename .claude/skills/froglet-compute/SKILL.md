@@ -200,7 +200,7 @@ failed round. End with what stands out, such as "I4 is 40 s slower than I3" or "
 the one next thing worth doing. Do not lead with a list of questions.
 
 If a result belongs in a doc (a mode's `.md` timing table, or `Docs/UNITY_VERIFICATION_CHECKLIST.md`), offer to add it.
-Write it only on a yes. The doc's owner (`python3 Tools/Build/who_works_where.py query <path>`) hears of it through
+Write it only on a yes. The doc's owner (`python3 .froglet/tools/who_works_where.py query <path>`) hears of it through
 `approvals.py add`.
 
 ## 6. When the game lacks something

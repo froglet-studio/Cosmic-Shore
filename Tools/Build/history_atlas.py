@@ -37,7 +37,7 @@ binary 1), so a folder's hours are the share of sittings spent on it. A review's
 
 WHERE. Every file is placed on: its folder tree (Code Atlas ids f:/d:), a kind (game code, tests, tools, docs,
 scenes, prefabs, data assets, art, audio, shaders, engine, skills, CI), the swim lanes (vessels, games, shell
-sections, systems; .claude/skills/swimlanes/lanes.json), the owned areas (Docs/TEAM.json `owners`), the shared areas
+sections, systems; .froglet/lanes.json), the owned areas (Docs/TEAM.json `owners`), the shared areas
 (Docs/Reports/areas.json) and the Loop Atlas loops (the Code Atlas build's `code` links when code-out/ exists).
 
 Writes Docs/LoopAtlas/history-out/ (ignored): history.json (people, lenses, sessions, PRs, summary) and facts.json
@@ -413,7 +413,7 @@ class Places:
         self.lanes, self.areas, self.shared = [], [], []
         try:
             sl = load_module(repo / ".claude/skills/swimlanes/swimlanes.py", "swimlanes_for_history")
-            catalog = json.loads((repo / ".claude/skills/swimlanes/lanes.json").read_text())
+            catalog = json.loads((repo / ".froglet/lanes.json").read_text())
             self.lanes = sl.load_lanes(str(repo), catalog)
         except Exception as e:  # noqa: BLE001
             say(f"  lanes unavailable: {e}")

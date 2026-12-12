@@ -8,7 +8,7 @@ These rules keep it from growing back.
 ## Large files
 
 - **Nothing over 10 MB goes into git outside LFS.** The `Large files` check (`.github/workflows/large-files.yml`,
-  `Tools/Build/check_large_files.py`) fails a pull request that adds one. Renames and edits of files already in the
+  `.froglet/tools/check_large_files.py`) fails a pull request that adds one. Renames and edits of files already in the
   repo are not checked.
 - In order of preference, a large file is:
   1. **kept out of git**: build output, captures, caches and tool results go in `.gitignore`;

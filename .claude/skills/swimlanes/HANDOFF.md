@@ -2,7 +2,7 @@
 
 Shombith, 2026-11-13: when a task in a lane is done for now, its person hands the lane on, and the hand-off shows on the
 swim lanes board (`swimlanes.py`, and the Swim Lanes page, `PAGE.json`) for everyone. The tool is
-`Tools/Build/handoff.py`; this file is the procedure every `/handoff-*` skill follows. The skills themselves are generated
+`.froglet/tools/handoff.py`; this file is the procedure every `/handoff-*` skill follows. The skills themselves are generated
 (`handoff.py skills`, one `/handoff-to-<person>` per confirmed person in `Docs/TEAM.json`; the `handoff_skills` gate in
 `ship_gates.py` fails when they drift).
 

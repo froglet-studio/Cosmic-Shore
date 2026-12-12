@@ -12,7 +12,7 @@
 A lane is anything that someone can hold in their head and that takes more than a couple of prompts and one pull
 request to finish: a vessel, a game (a mode with its own card), a section of the app shell (the Voyages map, the
 Hangar, ...) or a mechanical system (ecology, prisms, netcode, ...). It is never a task. Every vessel on the roster and
-every shipped game card is a lane by itself; shell sections and systems are listed in lanes.json beside this file, and
+every shipped game card is a lane by itself; shell sections and systems are listed in the game's lanes file (.froglet/lanes.json), and
 one that is truly closed out is archived there (`archived`), not deleted silently.
 
   OCCUPIED   an unmerged branch has pushed work focused on the lane in the last `window_days` (default 7). The lane
@@ -33,13 +33,31 @@ one that is truly closed out is archived there (`archived`), not deleted silentl
 
 Read from origin/* (run `git fetch --prune origin` first), the open pull requests through `gh` (skipped
 with --no-github or when gh is not signed in), and the repo's own files. A READER: it writes nothing except, with
-`set`, the verdict in lanes.json.
+`set`, the verdict in the game's lanes file (.froglet/lanes.json).
 """
 import argparse, collections, datetime, fnmatch, importlib.util, json, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CATALOG = os.path.join(HERE, 'lanes.json')
-BASE = 'origin/bleeding-edge'
+_GAME = os.path.abspath(os.path.join(HERE, '..', '..', '..'))   # the game repo this shared skill was synced into
+
+
+def _game_settings():
+    p = os.path.join(_GAME, '.froglet', 'game.json')
+    try:
+        return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+    except ValueError:
+        return {}
+
+
+# The game's own lanes: its .froglet/game.json "lanes" (default .froglet/lanes.json). The game owns and edits it;
+# the sync never writes it. A game without one has only the lanes its roster gives (Cosmic Shore: vessels, games).
+CATALOG = os.path.join(_GAME, _game_settings().get('lanes') or os.path.join('.froglet', 'lanes.json'))
+BASE = 'origin/' + (os.environ.get('FROGLET_TRUNK') or _game_settings().get('trunk') or 'bleeding-edge')
+
+
+def load_catalog():
+    """The game's lanes file, or an empty catalog when the game has none yet."""
+    return json.load(open(CATALOG, encoding='utf-8')) if os.path.exists(CATALOG) else {}
 TIP_COMMITS = 60
 MAX_FILES = 400                     # a whole-repo snapshot says nothing about a lane
 CHECKLIST_RE = re.compile(r'^###\s+🔴\s+(.*?NOT EDITOR-VERIFIED.*)$', re.M)
@@ -60,7 +78,7 @@ def git(*a, cwd):
 
 def load_team(root):
     """who_works_where.Team: the one place a git identity or a branch prefix becomes a person."""
-    sys.path.insert(0, os.path.join(root, 'Tools', 'Build'))
+    sys.path.insert(0, os.path.join(root, '.froglet', 'tools'))   # shared from froglet-tools
     try:
         import who_works_where as wwh
         return wwh.Team.load(root)
@@ -271,15 +289,15 @@ def occupancy(root, lanes, team, cfg, days, base, prs, merged_heads):
 
 
 def read_handoffs(root, notes=None):
-    """lane key -> its latest handoff (Tools/Build/handoff.py: to a person, open, for test, a claim), with its status."""
+    """lane key -> its latest handoff (.froglet/tools/handoff.py: to a person, open, for test, a claim), with its status."""
     try:
-        spec = importlib.util.spec_from_file_location('handoff', os.path.join(root, 'Tools', 'Build', 'handoff.py'))
+        spec = importlib.util.spec_from_file_location('handoff', os.path.join(root, '.froglet', 'tools', 'handoff.py'))
         ho = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(ho)
         return ho.current(ho.read_all(root)), ho.holder
     except Exception as exc:                          # a reader, never a gate: say so and carry on
         if notes is not None:
-            notes.append(f'handoffs could not be read ({type(exc).__name__}: {exc}); run `python3 Tools/Build/handoff.py list`.')
+            notes.append(f'handoffs could not be read ({type(exc).__name__}: {exc}); run `python3 .froglet/tools/handoff.py list`.')
         return {}, lambda h: None
 
 
@@ -526,7 +544,7 @@ def loop_lanes(root, notes):
 
 
 def build(root, args):
-    catalog = json.load(open(CATALOG, encoding='utf-8'))
+    catalog = load_catalog()
     days = args.days or catalog.get('window_days', 7)
     team = load_team(root)
     lanes = load_lanes(root, catalog)
@@ -681,6 +699,8 @@ def print_board(data, full=False, md=False, limit=3, kind=None):
             out.append(f'  ... {len(gone) - 5} more went quiet (the Swim Lanes page lists them all)')
     for tier in data['order']:
         rows = [b for b in data['lanes'] if b['tier'] == tier and (not kind or b['kind'] == kind)]
+        if tier == 'loop' and not rows and not os.path.exists(os.path.join(_GAME, 'Tools', 'Build', 'elemental_loop.py')):
+            continue                      # a game without Cosmic Shore's elemental vessel loop has no loop lanes
         h(HEADS[tier] + f'  [{len(rows)}]')
         if not rows:
             out.append('  none')
@@ -772,7 +792,7 @@ def print_lane(data, key):
 
 
 def set_verdict(key, polish, by, note):
-    catalog = json.load(open(CATALOG, encoding='utf-8'))
+    catalog = load_catalog()
     v = catalog.setdefault('verdicts', {})
     if polish == 'clear':
         v.pop(key, None)
@@ -785,7 +805,7 @@ def set_verdict(key, polish, by, note):
 
 
 def set_owner(key, person, by):
-    catalog = json.load(open(CATALOG, encoding='utf-8'))
+    catalog = load_catalog()
     o = catalog.setdefault('owners', {})
     if person == 'clear':
         o.pop(key, None)
@@ -807,6 +827,8 @@ def parse_iso(s):
 # --- Self-test ----------------------------------------------------------------------------------------------------
 
 def self_test():
+    global BASE
+    BASE = 'origin/bleeding-edge'  # the fixtures below are built on a bleeding-edge trunk
     bad = []
     ratel, jacks, thresher = Lane('h', 'Honeyguide', 'vessel', ['Honeyguide', 'Ratel']), \
         Lane('j', 'Jacks', 'vessel', ['Jacks', 'JACKS']), Lane('t', 'Thresher', 'vessel', ['Thresher'])
@@ -976,7 +998,7 @@ def main():
     if not a.me:
         try:
             team = load_team(root)
-            ap_mod = importlib.util.spec_from_file_location('approvals', os.path.join(root, 'Tools', 'Build', 'approvals.py'))
+            ap_mod = importlib.util.spec_from_file_location('approvals', os.path.join(root, '.froglet', 'tools', 'approvals.py'))
             apm = importlib.util.module_from_spec(ap_mod)
             ap_mod.loader.exec_module(apm)
             a.me = apm.me_of(team, root, None)

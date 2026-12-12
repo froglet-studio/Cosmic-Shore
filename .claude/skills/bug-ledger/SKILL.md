@@ -74,7 +74,7 @@ Worst first (open, then regressions, then times seen). One issue on several bran
    the doc it cites. Note the issue's `scope`: an `EditMode` error captured right after a play run
    often fired DURING teardown (the Regatta "no course" error was a despawned controller's last frame).
 2. **Root-cause it**: is the DATA, the CODE, or the CHECK wrong? Measure before you conclude.
-3. **Look for an existing fix first**: `python3 Tools/Build/who_works_where.py query <files>` and
+3. **Look for an existing fix first**: `python3 .froglet/tools/who_works_where.py query <files>` and
    `git log --all -S '<phrase>'` — the stale-`LocalPlayer` storm had a finished, unmerged fix on
    another branch for three weeks. Also check the area's task lists (e.g. FMOD content issues are
    already on `Docs/AudioSystem/CHARLES_TASKS.md`).

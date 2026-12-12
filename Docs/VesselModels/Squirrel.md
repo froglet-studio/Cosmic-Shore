@@ -225,7 +225,7 @@ Authoring rules (all measured as load-bearing): exact names `Time`, `Mass`, `Spa
 
 ---
 
-## 7. IN-FLIGHT WORK (`git fetch origin`; `python3 Tools/Build/who_works_where.py query <prefab> <fbx>`, 2026-10-17)
+## 7. IN-FLIGHT WORK (`git fetch origin`; `python3 .froglet/tools/who_works_where.py query <prefab> <fbx>`, 2026-10-17)
 
 In flight (unmerged, touching `Assets/_Prefabs/Spacevessels`):
 - `claude/admiring-euler-86o7hv` (2026-10-06, 1 commit "fix(ai): resolve AIPilot's commit drift against the active input device"): `git diff origin/bleeding-edge...origin/claude/admiring-euler-86o7hv --stat -- Squirrel.prefab` → **+3 −1**: adds `touchNoseResponse: 9`, flips `drift: 0 → 1`, adds `holdDriftTrigger: 1` (AI/transformer fields on the root). Also Butterfly/Dolphin +1 each. **No model, meta or controller change.**

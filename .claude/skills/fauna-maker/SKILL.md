@@ -12,7 +12,7 @@ skip the check in step 5; it tells you exactly what to fix.
 - Work only in `Tools/Build/fauna_kit/specs/<name>.py`. Do not edit `celestial.py`, `organic.py` or any law.
 - If a law seems wrong for your creature, STOP and tell the person. Laws are Garrett's.
 - This makes a LAB creature. Nothing here puts a creature in the Unity game (see "Into Unity" at the end).
-- Before you start: `git fetch origin` and `python3 Tools/Build/who_works_where.py query Tools/Build/fauna_kit`, and
+- Before you start: `git fetch origin` and `python3 .froglet/tools/who_works_where.py query Tools/Build/fauna_kit`, and
   say who else works there in one line (CLAUDE.md, the team rules).
 
 ## Step 1. Translate the animal (write this at the top of the spec)
@@ -293,7 +293,7 @@ and NOT enough to ship: a creature that goes to Unity has its own anatomy for al
 - Add a short round section at the top of `Docs/Studios/FAUNA_LAB.md`: what you made, the check's result, the mesh
   size, the silhouette distance, what a person must judge.
 - Run before committing: `celestial.py --all`, `spindle.py --budget --check`, `elements.py --check`,
-  `recreate.py --check`, `lab_export.py --check` (all under `Tools/Build/fauna_kit/`), then `python3 Tools/Build/approvals.py check --me <person>`.
+  `recreate.py --check`, `lab_export.py --check` (all under `Tools/Build/fauna_kit/`), then `python3 .froglet/tools/approvals.py check --me <person>`.
 - Say plainly: it is a lab proposal, nothing is in Unity, and whether it is beautiful is the person's to judge.
 - **Make it a form the shapeshifters can take: `/shapeshifter-sync`** (`python3 Tools/Build/fauna_kit/shapeshifter/sync.py run`,
   about ten minutes for one body). A body with 1 to 20 prisms that is not synced is silently missing from the game's

@@ -29,5 +29,5 @@ jobs:
         env:
           BASE_REF: ${{ github.event.pull_request.base.ref }}
         run: |
-          python3 Tools/Build/check_large_files.py --self-test
-          python3 Tools/Build/check_large_files.py --base "origin/$BASE_REF" --head HEAD
+          python3 .froglet/tools/check_large_files.py --self-test
+          python3 .froglet/tools/check_large_files.py --base "origin/$BASE_REF" --head HEAD

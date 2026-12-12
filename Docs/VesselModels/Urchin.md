@@ -234,7 +234,7 @@ Keep every morph OFF the window discs and off the 13 collider-defining AABBs' in
 
 ---
 
-## 7. IN-FLIGHT WORK (`git fetch origin`; `python3 Tools/Build/who_works_where.py query …`, 2026-10-17)
+## 7. IN-FLIGHT WORK (`git fetch origin`; `python3 .froglet/tools/who_works_where.py query …`, 2026-10-17)
 
 - `query Assets/_Prefabs/Spacevessels/Urchin.prefab "Assets/_Models/Vessel Models/Urchan_Test.fbx" Assets/_Scripts/Controller/Animation/UrchinAnimation.cs` → **IN FLIGHT: none. LANDED on bleeding-edge (30 days): none.**
 - `query Assets/_SO_Assets/Camera/UrchinCameraSettingsSO.asset "…/urchan_shapekey_with_animations.fbx" Assets/_Models/Animations/MantaAnimatorController.controller Assets/_Scripts/Controller/Vessel/GunVesselTransformer.cs` → **none / none.**

@@ -2,7 +2,7 @@
 name: "froglet-canon-rule"
 description: "Apply Froglet's first rule (the Hypersea canon is Froglet's; code open, fan works welcome) whenever work touches licenses, lore, story, names, publishing, fan content or player submissions."
 ---
-<!-- Shared from froglet-studio/froglet-tools (.claude/skills/froglet-canon-rule). Edit it there: tools/froglet_sync.py overwrites this copy. -->
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/froglet-canon-rule). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
 
 
 # Froglet's first rule: the canon of the Hypersea is Froglet's

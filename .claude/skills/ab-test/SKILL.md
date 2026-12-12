@@ -2,6 +2,8 @@
 name: ab-test
 description: Make a shareable A/B test artifact for one Cosmic Shore design decision - the option the team landed on beside a runner-up - as a tiny playable page anyone can open, fly A, fly B, and answer "which did you like better, and why?". Votes land in the artifact's shared store, blind (letters randomised per viewer), with the names revealed after the vote. Use on "A/B test", "make a shareable test of X vs Y", "get feedback on <mechanic>", "did we drop <thing> too fast", "put this in front of players", or when a studio decision needs an outside audience. Not a studio - the Vessel Studio artifact stays the one place the team tunes (/vessel-studio §0).
 ---
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/ab-test). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
+
 
 # A/B test artifacts
 

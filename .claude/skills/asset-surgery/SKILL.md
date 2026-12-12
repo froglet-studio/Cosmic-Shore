@@ -2,6 +2,8 @@
 name: asset-surgery
 description: Do "editor-only" Unity work programmatically, not as an in-editor checklist for the human - ShaderGraph node wiring via JSON synthesis, prefab/scene YAML component surgery, SO asset re-authoring, binary FBX read AND write (edit a model in place, keeping its guid and fileID, validated with assimp - see 4.8/4.8c), and REAL compilation of the C#/HLSL you are about to commit (dotnet-sdk/Roslyn + clang are installable here - see 4 and 4.5c; do not settle for inspection). Use whenever the plan drifts toward "I'll prepare instructions and you do it in the editor", whenever a task touches .shadergraph/.prefab/.unity/.asset/.fbx files directly, or when the human says "you can do this" / "write a tool for it". Editor time is for PLAY TESTING and what genuinely needs the running editor - not mechanical asset edits you can machine-validate.
 ---
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/asset-surgery). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
+
 
 # Asset Surgery — do it programmatically, prove it before writing
 

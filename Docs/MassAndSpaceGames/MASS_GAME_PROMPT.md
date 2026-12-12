@@ -18,7 +18,7 @@ into mass and driven home" (Garrett, 2026-10-27), and scoring in your own net gi
 
 **Before designing anything**
 1. Run `/swimlanes` and `git fetch origin`, then
-   `python3 Tools/Build/who_works_where.py query Assets/_Scripts/Controller/Vessel/R_VesselActions Assets/_SO_Assets/Games`.
+   `python3 .froglet/tools/who_works_where.py query Assets/_Scripts/Controller/Vessel/R_VesselActions Assets/_SO_Assets/Games`.
    If the <VESSEL> lane is occupied, stop and tell me who holds it.
 2. Load `/arcadegame` and follow it from §0. Load `/vessel` for the hull. If the game touches creatures or plants,
    load `/ecology` (and `/fauna` or `/flora`) first. If the <VESSEL> is a crew vessel, load `/duo-vessel`.
@@ -62,7 +62,7 @@ into mass and driven home" (Garrett, 2026-10-27), and scoring in your own net gi
   editor can judge.
 - Write the mode doc (`Assets/_Scripts/Controller/Arcade/<MODE>.md`), update the <VESSEL> row in
   `Docs/MassAndSpaceGames/PLAN.md` §7, and add the mode to `Docs/claude/GAME_MODES_AND_CONTROLLERS.md`.
-- Run `python3 Tools/Build/approvals.py check --me <me>` before committing. Queue an `/approve` entry for anyone whose
+- Run `python3 .froglet/tools/approvals.py check --me <me>` before committing. Queue an `/approve` entry for anyone whose
   work you changed. Commit with conventional commits and push to your branch. Put the editor playtest in
   `Docs/UNITY_VERIFICATION_CHECKLIST.md` (and `/handoff-for-test`, once I approve).
 

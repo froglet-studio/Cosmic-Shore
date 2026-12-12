@@ -91,7 +91,7 @@ python3 Tools/Build/perf_capture_report.py <capture.json> # one capture, judged 
    its go/no-go measurement) and **§3.5** (measured DEAD: never redo those). A new finding not on the table gets a row
    there before it gets code.
 3. Pick the top item whose go/no-go is met. One item per commit. State the number you expect to move and by how much.
-4. Team rule: `python3 Tools/Build/who_works_where.py query <files>` first; a fix in another collaborator's area that
+4. Team rule: `python3 .froglet/tools/who_works_where.py query <files>` first; a fix in another collaborator's area that
    is more than local (one function, a data repair) is a hand-off on that lane (`/handoff-open`, with your person's yes) with the measurement attached,
    not a commit. Write `Affects: <person>'s <area>` in the commit otherwise.
 

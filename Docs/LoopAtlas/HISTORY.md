@@ -98,7 +98,7 @@ YAML, so their lines are real but say little about effort: filter by kind.
 | --- | --- |
 | Folder tree | the path (Code Atlas ids `f:<path>`, `d:<folder>`; lens values only for files alive at the build's head, folders include deleted files) |
 | Kind of work | the path and extension: game code, tests, editor tools, build tools, docs, atlas, scenes, prefabs, data assets, materials, shaders, art, models, audio, UI layouts, engine (`Port/`), Claude skills, CI, settings, third-party |
-| Swim lanes | `.claude/skills/swimlanes/lanes.json` through `swimlanes.py load_lanes` (vessels, games, app shell, systems); a file in several lanes splits its hours |
+| Swim lanes | `.froglet/lanes.json` through `swimlanes.py load_lanes` (vessels, games, app shell, systems); a file in several lanes splits its hours |
 | Loops | the Code Atlas build's `code` links (`code_atlas.py build`, run first; without it only vessel names map to `L:vessel/<V>`); the root `L:era` is dropped when a more specific loop holds the file |
 | Owned areas | `Docs/TEAM.json` `owners` paths (`area:<slug>`) and `Docs/Reports/areas.json` (`report:<key>`) |
 | Time | `month:`, `week:` (a week belongs to the month of its Thursday), `day:` |

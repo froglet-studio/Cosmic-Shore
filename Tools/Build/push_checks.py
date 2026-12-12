@@ -531,7 +531,7 @@ def run_checks(cwd=ROOT, paths=None, base=BASE, in_flight=None):
 
 def default_in_flight(cwd, paths):
     try:
-        sys.path.insert(0, os.path.join(cwd, 'Tools', 'Build'))
+        sys.path.insert(0, os.path.join(cwd, '.froglet', 'tools'))   # shared from froglet-tools
         import who_works_where as w
         mine = current_branch(cwd)
         return [r for r in w.in_flight(w.Team.load(cwd), 30, paths, cwd) if r.get('branch') != mine]

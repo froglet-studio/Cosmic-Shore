@@ -8,7 +8,7 @@ description: The one skill for ANY Cosmic Shore multiplayer work - the party (in
 Multiplayer's owner is **Yash**. The UGS layer and the backend (Cloud Code, the live project, its environments) are
 **Shombith's**: tell him and queue code changes there for his `/approve` (`Docs/TEAM.md` rule 13; Yash does the Cloud
 Code work for now); anything POSTED to the live backend still goes through Shombith first. Never assign a task to anyone (`Docs/TEAM.md`). Before the first edit:
-`python3 Tools/Build/who_works_where.py query <paths>`. On 2026-11-07 it names `claude/mp-plan-p0` (2026-11-02: B47
+`python3 .froglet/tools/who_works_where.py query <paths>`. On 2026-11-07 it names `claude/mp-plan-p0` (2026-11-02: B47
 round 2, B48/B49, `mp_auto.py`; its `verify_unity.sh` has since landed on `bleeding-edge`) in flight on these docs;
 build on it, never beside it.
 
@@ -63,7 +63,7 @@ learner, a report or a test command (root `CLAUDE.md` § "AI learning is automat
 | `Docs/MultiplayerArchitecture/REVIEW_INVITE_AND_RESILIENCE.md` | Before ANY UGS call: why fixes never stuck (polling at the rate limit, ownerless retries, inverted timeouts), the one request policy. Its timings are superseded; `ROADMAP.md` and `HARDENING_PLAN_STEAM_LAUNCH.md` hold the invariants and the blocks |
 | `Docs/NetworkDiagnostics/ARCHITECTURE.md` | Classifying and logging a catch: NetDiag decides what to LOG, `UgsRequestPolicy` decides what to DO |
 | `Docs/DIAGNOSTICS.md` § "Multiplayer test logs"; `/bug-ledger` § the `net` report kind | How a test's logs reach a `bugledger/<user>` branch and how `net_logs.py` lines them up (§5) |
-| `Docs/Reports/MULTIPLAYER.md` | The report shape (2026-10-24). A report on request is built with `python3 Tools/Build/team_report.py area multiplayer`, never from memory |
+| `Docs/Reports/MULTIPLAYER.md` | The report shape (2026-10-24). A report on request is built with `python3 .froglet/tools/team_report.py area multiplayer`, never from memory |
 | `Docs/claude/ANTI_PATTERNS.md` | The seven multiplayer / threading / backend bullets (§6) and the two trap bullets (§7) |
 | `Port/CLAUDE.md`, `Port/docs/MULTIPLAYER.md`, `Port/docs/LAUNCHER.md` § START ONLINE | Amoebius: licensing, the UDP transport, the relay, UGS sign-in and the one-step relay check (§6.8), UGS Lobby (§6.10), `NetStack`, the simulator and the faults (§6.3) |
 | As the task needs | `Docs/OFFLINE_MODE.md`, `Docs/CREW_STATIONS.md`, `Docs/THREADING.md`, `Docs/AntiCheat/README.md`, `Tools/UGS/README.md` (Cloud Code deploy: Shombith's) |

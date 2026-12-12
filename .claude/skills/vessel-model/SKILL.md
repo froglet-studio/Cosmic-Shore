@@ -123,7 +123,7 @@ they floated (LESSONS 12, 49).
 | Per-vessel dossiers (what each artist file contained, measured; the constraints a replacement meets) | `Docs/VesselModels/<Vessel>.md` (README lists them) |
 
 Then run, before any change (Docs/TEAM.md): `git fetch origin` and
-`python3 Tools/Build/who_works_where.py query "Assets/_Models/Vessel Models" Assets/_Prefabs/Spacevessels/<Vessel>.prefab`
+`python3 .froglet/tools/who_works_where.py query "Assets/_Models/Vessel Models" Assets/_Prefabs/Spacevessels/<Vessel>.prefab`
 and say who else works there. Thirteen branches touched `Spacevessels` in the week this skill
 was written; a model swap is one file and must not collide with their prefab edits.
 

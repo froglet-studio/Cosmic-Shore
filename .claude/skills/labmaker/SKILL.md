@@ -2,6 +2,8 @@
 name: labmaker
 description: Use to BUILD, extend or graduate a LAB - a prototype rig that lets a designer decide a mechanic by LOOKING and PLAYING before it is built in Unity - a single-file browser studio (the Stoat Flight Studio, the Vessel Studio hub), a headless research rig with a generated viewer (the NCA / swarm labs, the ecology bestiary), a calibrated headless model (Tools/ecosim), or an in-editor lab window (PrismOcclusionDitherLab). Loads the lab contract (a reader of the shipped numbers, a test surface with a manual clock and a headless scorecard, seeded runs, a decision log Claude can read back, an honest not-modelled list), the round protocol, the verifier (verify_lab.cjs) and the trap list every earlier lab paid for - and its LEARNINGS.md is where every contributor adds what their lab taught. Trigger on "make a lab / studio / sandbox / prototype page / playground / viewer / sim", on Docs/Studios/**, Tools/NCA/**, Tools/Ecology/**, Tools/ecosim/**, a *Lab.cs editor window, a DISCOVERIES.md / PROGRAM.md / briefs/ folder, or any HTML page meant to tune a mechanic. /ship §3.55 sends every branch that touched a lab back here.
 ---
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/labmaker). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
+
 
 # Labmaker — build the page that lets a human DECIDE
 

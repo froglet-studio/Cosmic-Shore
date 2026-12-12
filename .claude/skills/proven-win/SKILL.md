@@ -99,7 +99,7 @@ rejected. Bit-identical wins may ship before the answer; "within-one-level" wins
 - Real compile and tests: `Unity.exe -batchmode -projectPath <wt> -buildTarget Android -runTests -testPlatform EditMode
   -testFilter <area> -testResults <xml>`; compare the failures with the same run on A. Only failures that are new with
   B count. `bash Tools/Build/unity_refcompile/run.sh` does not run on Windows (`fcntl`): say so.
-- `python Tools/Build/approvals.py check --me <person>`. Exit 2 (COLLISION): STOP and tell the person who occupies
+- `python .froglet/tools/approvals.py check --me <person>`. Exit 2 (COLLISION): STOP and tell the person who occupies
   the lane; continue only on their "go". For each owner it names whose work changed: `approvals.py add`.
 - Add the WINS.md row (`verdict.md` is its draft), and commit the change, the candidate folder and WINS.md together.
 

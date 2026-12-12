@@ -16,13 +16,13 @@ the engine renamed twice, retired tools brought back. **Every session:**
   person and take another lane or talk to the occupant. Work that merged earlier is context, not a block. `Docs/TEAM.md` rule 12.
 - **Only a swim lane collision waits; everything else goes through and is approved after the fact** (Garrett,
   2026-11-10: "only slow people down when they collide with a swimlane"). Before committing, run
-  `python3 Tools/Build/approvals.py check --me <person>`. **Exit 2 (COLLISION)**: the change is about a lane someone
+  `python3 .froglet/tools/approvals.py check --me <person>`. **Exit 2 (COLLISION)**: the change is about a lane someone
   else occupies; stop and tell your person, who talks to the occupant or decides to go ahead. **Otherwise it goes
   through**, even when it replaces, retires, renames or re-tunes another collaborator's work: tell your person in a
   line whose toes it is on so they talk, and queue an entry for each one whose work it changed
   (`approvals.py add --to <them> ...`, committed with the change). Each person answers their queue with **`/approve`**
   (approve, or discuss with whoever made it). `Docs/TEAM.md` rules 3 and 13, `Docs/Approvals/README.md`.
-- **Look before you touch.** Run `git fetch origin`, then `python3 Tools/Build/who_works_where.py query <the paths you
+- **Look before you touch.** Run `git fetch origin`, then `python3 .froglet/tools/who_works_where.py query <the paths you
   will change>` (about 10 s). It shows who has unmerged work in flight there and who landed what.
 - **Say who else works there**, in a line or two. Read their branch, docs and skill, and build on them.
 - **Never replace, retire, rename or re-tune another collaborator's work silently**: name them to your person and
@@ -34,7 +34,7 @@ the engine renamed twice, retired tools brought back. **Every session:**
 - **`/ship` merges on a GO** (Garrett, 2026-11-10): the PR goes into `bleeding-edge` with a merge commit, where the
   team batch-tests shipped branches together and fixes what fails on a new branch (`/ship` §5.7). Say "PR only" to stop at the PR.
 - **Report on request**: when anyone asks for a report on a shared area or another person's work, build it with
-  `python3 Tools/Build/team_report.py area <key>` (or `person <name>` / `paths <paths>`) plus the area's report in
+  `python3 .froglet/tools/team_report.py area <key>` (or `person <name>` / `paths <paths>`) plus the area's report in
   `Docs/Reports/`, never from memory (`Docs/TEAM.md` rule 10; the `report_request.py` hook reminds you).
 - **Hand-offs go on the swim lanes board** (Shombith, 2026-11-20: Froglet Tasks, the `team-task` GitHub issues and
   the `/team-tasks` skill, were retired for Swim Lanes). An editor test your work leaves goes in

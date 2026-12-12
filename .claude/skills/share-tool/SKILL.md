@@ -2,7 +2,7 @@
 name: share-tool
 description: Move a skill, tool or rule that more than one Froglet game needs into froglet-studio/froglet-tools, so every game repo gets the same one through the sync, instead of copying it. Use on "/share-tool", "make this skill shared", "use this in Tumult / Slipstream / Before the Sky too", "move this tool to the tools repo", or when you are about to copy a skill or script from one game repo into another.
 ---
-<!-- Shared from froglet-studio/froglet-tools (.claude/skills/share-tool). Edit it there: tools/froglet_sync.py overwrites this copy. -->
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/share-tool). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
 
 
 # Share a skill, tool or rule across the Froglet games

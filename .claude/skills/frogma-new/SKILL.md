@@ -2,6 +2,8 @@
 name: frogma-new
 description: Open a NEW TAB (page) on Frogma, the team's design board - the one claude.ai Design canvas Frogma v2 (https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq; the first canvas is the read-only archive) - for a new UI area or a new redesign pass. Asks the person for the tab's name when none was given, adds the tab, opens the board on it, and records it in the repo copy and Docs/MENU_REDESIGN_B.md; the rounds that follow go on it through /frogma. Use on "/frogma-new", "/frogma-new <name>", "/design-board-new" (the old name), "new page on the design board", "new tab on the design board", "start a fresh board page for <area>", "a new redesign tab". Never creates a second canvas.
 ---
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/frogma-new). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
+
 
 # /frogma-new - a new tab on Frogma
 

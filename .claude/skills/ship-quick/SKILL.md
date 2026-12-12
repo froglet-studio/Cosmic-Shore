@@ -2,6 +2,8 @@
 name: ship-quick
 description: The fast lane of the ship protocol - for a small, low-risk branch that was already reviewed as it was written. Trims the review and documentation passes to their load-bearing minimum, but still runs the tool-output gate in full and still makes a real go/no-go call. Use for "just ship it", "quick PR", "this is tiny, push it up". If the branch is large, touches a LOCKED system (ecology, party, threading, scoring, prism animation), or the session has run long, use /ship or /ship-deep instead.
 ---
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/ship-quick). Edit it there: tools/froglet_sync.py overwrites this copy. In a game other than Cosmic Shore, read .froglet/RULES.md section 3 first: this game's trunk, checks and team come from .froglet/game.json. -->
+
 
 # Ship Quick — the fast lane, with the gate intact
 
