@@ -333,6 +333,8 @@ EditMode tests outside Unity. Nothing ran in the editor and no one has flown it.
    turn, and once it swings you push the left stick against the turn: the Stoat leaves the hole early, about half way
    round, with no snap and its speed kept; a short jab barely changes it; pushing with the turn goes a little further
    round; hands off it flies the swing as before. AI Stoats swing as before.
+11. Stronger correction (decision 17, `claude/stoat-swing-correct-stronger`, same checks ran, not flown): on a full 180
+   swing, a full counter-push stops the turn within about 25 degrees of where you pushed, without a snap.
 
 ### 🔴 Stoat: the reticle rests straight ahead, the bend follows the tilt (`claude/stoat-rest-straight`, 2026-12-10, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN
 

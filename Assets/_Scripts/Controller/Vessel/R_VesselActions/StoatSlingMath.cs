@@ -521,6 +521,13 @@ namespace CosmicShore.Gameplay
             return want * (c < 0f ? 1f + Mathf.Clamp01(cut) * c : 1f + Mathf.Max(0f, add) * c);
         }
 
+        /// <summary>How long the turn takes to die away after the throw while the stick pushes against it: a full push
+        /// takes <paramref name="cut"/> of <paramref name="seconds"/> away, so the hull stops turning sooner (Yash,
+        /// 2026-12-12: "I can't stop earlier, it still turns me lot more than I want to"). No push, or a push with the
+        /// turn: <paramref name="seconds"/> unchanged.</summary>
+        public static float CorrectedTailSeconds(float seconds, float correct, float cut) =>
+            Mathf.Max(0f, seconds) * (1f - Mathf.Clamp01(cut) * Mathf.Clamp01(-correct));
+
         // A hole's pull after the other trigger's lean takes its share (SwingPull.Dampen).
         static float DampedPullRate(in SwingPull pull, float speed) => SwingPullRate(speed, pull.Distance) * (1f - Mathf.Clamp01(pull.Dampen));
 

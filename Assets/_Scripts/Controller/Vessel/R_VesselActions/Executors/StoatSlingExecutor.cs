@@ -593,9 +593,9 @@ namespace CosmicShore.Gameplay
         /// a second; <see cref="StoatSlingMath.EaseTurn"/>) and the hull turns by it, its course with it. Zero target: the turn
         /// dies away after a throw, so the hull settles onto its heading instead of stopping dead.
         /// </summary>
-        void Turn(VesselTransformer transformer, Transform hull, Vector3 target, float dt)
+        void Turn(VesselTransformer transformer, Transform hull, Vector3 target, float dt, float easeSeconds = -1f)
         {
-            _turnRate = StoatSlingMath.EaseTurn(_turnRate, target, dt, config.SwingEaseSeconds);
+            _turnRate = StoatSlingMath.EaseTurn(_turnRate, target, dt, easeSeconds >= 0f ? easeSeconds : config.SwingEaseSeconds);
             float degrees = _turnRate.magnitude * dt;
             var heading = hull.forward;
             if (degrees > 1e-4f)
@@ -618,7 +618,16 @@ namespace CosmicShore.Gameplay
                 _turnRate = Vector3.zero;
                 return;
             }
-            Turn(transformer, hull, Vector3.zero, dt);
+            // A person still pushing against the turn stops it sooner (the correction goes on reading the stick after the throw).
+            float ease = config.SwingEaseSeconds;
+            if (!_status.AutoPilotEnabled && _pathfinder && config.SwingCorrectTailCut > 0f)
+            {
+                _correct = StoatSlingMath.EaseCorrect(_correct, StoatSlingMath.SwingCorrectTarget(
+                    hull.TransformDirection(_pathfinder.StickTurnAxis()), _turnRate.normalized, config.SwingCorrectDeadZone,
+                    config.SwingCorrectCurve), dt, config.SwingCorrectEaseSeconds);
+                ease = StoatSlingMath.CorrectedTailSeconds(ease, _correct, config.SwingCorrectTailCut);
+            }
+            Turn(transformer, hull, Vector3.zero, dt, ease);
             if (_turnRate.sqrMagnitude < 1e-2f) _turnRate = Vector3.zero;
         }
 
