@@ -22,7 +22,7 @@ Every multiplayer topic has **one canonical home**. Other docs link to it rather
 | Arcade config sync (host `LobbySnapshot`, guest roster drift) and match length | [`MULTIPLAYER_ARCHITECTURE.md`](MULTIPLAYER_ARCHITECTURE.md) §1, [`../ARCADE_MATCH_LENGTH.md`](../ARCADE_MATCH_LENGTH.md) |
 | Mid-match rejoin (AI takeover → seat reclaim) | [`MULTIPLAYER_ARCHITECTURE.md`](MULTIPLAYER_ARCHITECTURE.md) §2.11 |
 | Offline mode | [`../OFFLINE_MODE.md`](../OFFLINE_MODE.md) |
-| Ecosystem sync between peers | [`../ECOSYSTEM_NETWORK_SYNC.md`](../ECOSYSTEM_NETWORK_SYNC.md) |
+| Ecosystem sync between peers | [`../ECOSYSTEM_NETWORK_SYNC.md`](../ECOSYSTEM_NETWORK_SYNC.md); the plan to network every species and the lava lamp: [`ECOLOGY_SYNC_PLAN.md`](ECOLOGY_SYNC_PLAN.md) |
 | NetDiag overlay, NetworkMonitor | [`../NetworkDiagnostics/ARCHITECTURE.md`](../NetworkDiagnostics/ARCHITECTURE.md) |
 | Debug overlay (Ctrl+Shift+M), RTT badge | [`TEST_CHECKLIST.md`](TEST_CHECKLIST.md), [`MULTIPLAYER_ARCHITECTURE.md`](MULTIPLAYER_ARCHITECTURE.md) §1 |
 | Anti-cheat (threats, `HitReportGuard`, server gates) | [`../AntiCheat/README.md`](../AntiCheat/README.md); Cloud Code deploy in [`../../Tools/UGS/README.md`](../../Tools/UGS/README.md) |

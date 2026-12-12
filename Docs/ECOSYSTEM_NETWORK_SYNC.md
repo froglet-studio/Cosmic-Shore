@@ -256,6 +256,8 @@ place to try it.
 
 ## 8. Known gaps (open, not hidden)
 
+The plan that closes every gap below, the lava lamp included: [`Multiplayer/ECOLOGY_SYNC_PLAN.md`](Multiplayer/ECOLOGY_SYNC_PLAN.md) (2026-12-12).
+
 - **The worm colony is not replicated** (§5) — colony topology is its own slice.
 - **Flora sync is wired but no species opts in.** Nothing has been measured; Rampage is the
   place to try it.
