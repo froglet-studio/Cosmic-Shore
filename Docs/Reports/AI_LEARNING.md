@@ -1,12 +1,12 @@
 # AI learning: what the last races taught
 
-Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-11 22:24 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
+Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-12 22:20 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
 
-**3 new flight(s)** since the last learn.
+**21 new flight(s)** since the last learn.
 
-## Corona
+## Breakwater
 
-New flights: Manta 1.
+New flights: Sparrow 1.
 
 - `learn_drives_from_flights --write`: OK. nothing.
 - `learn_drives_from_flights --check`: OK. check: OK
@@ -15,17 +15,21 @@ The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Manta | I1 | 2 | 0 | - | 2 of 2 | 2026-12-10 23:53 |
+| Sparrow | I1 | 9 | 5 | 73 s | 1 of 3 | 2026-12-03 02:35 |
+| Sparrow | I2 | 2 | 0 | - | 1 of 1 | 2026-12-12 05:05 |
+| Sparrow | I3 | 4 | 3 | 128 s | 3 of 4 | 2026-11-20 16:00 |
+| Sparrow | I4 | 7 | 4 | 89 s | 2 of 5 | 2026-11-25 02:20 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
 ```
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
+sparrow       40     22    9.5   102       8%     7%    7/40   0: 36, 1: 22, 5: 17, 10: 14
 ```
 
 ## SkimRace
 
-New flights: Squirrel 2.
+New flights: Squirrel 1.
 
 - `learn_from_flights --mode SkimRace --write`: OK. wrote Docs/AI_SYSTEM/LEARNED_FROM_FLIGHTS_SkimRace.md
 
@@ -33,7 +37,7 @@ The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Squirrel | I1 | 25 | 3 | 58 s | 3 of 12 | 2026-12-11 00:14 |
+| Squirrel | I1 | 26 | 3 | 58 s | 3 of 13 | 2026-12-13 01:37 |
 | Squirrel | I2 | 15 | 0 | - | 0 of 7 | 2026-11-17 02:02 |
 | Squirrel | I3 | 1 | 0 | - | 0 of 1 | 2026-10-26 06:31 |
 | Squirrel | I4 | 1 | 0 | - | - | 2026-10-31 17:16 |
@@ -42,34 +46,58 @@ The AI rivals in those races (`regatta_rival_report.py`; judge only races flown 
 
 ```
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-squirrel      78      0    0.0   176       1%     2%    0/78   0: 76
+squirrel      80      0    0.0   179       1%     2%    0/80   0: 78
+```
+
+## Slingshot
+
+New flights: Stoat 19.
+
+- **Stoat: measured, not written** - its ability is still being made (Yash, 2026-11-10: "The stoat is not ready, ignore its AI, I'm trying to make the Stoat ability better"): reported, never written, until Yash says the kit is ready.
+
+The person, every recorded race in this mode:
+
+| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
+|---|---|---:|---:|---:|---:|---|
+| Stoat | I1 | 47 | 16 | 48 s | 18 of 47 | 2026-12-13 01:41 |
+| Stoat | I2 | 15 | 1 | 75 s | 1 of 15 | 2026-11-03 04:33 |
+| Stoat | I3 | 22 | 1 | 90 s | 1 of 20 | 2026-11-21 05:03 |
+| Stoat | I4 | 57 | 0 | - | 1 of 51 | 2026-12-12 22:48 |
+
+The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
+
+```
+hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
+stoat        280     15   14.8   143       0%     1%  123/280  0: 89, 1: 39, 5: 28, 7: 22
 ```
 
 ## Files the learners changed
 
-- `Docs/AI_SYSTEM/LEARNED_DRIVES_Corona.md`
+- `Docs/AI_SYSTEM/LEARNED_DRIVES_Breakwater.md`
 - `Docs/AI_SYSTEM/LEARNED_FROM_FLIGHTS_SkimRace.md`
 
-## What the sweep judged (2026-12-11)
+## What the sweep judged (2026-12-12)
 
-3 new flights by ashle (flown on `bleeding-edge` 5243667c66, an editor-local merge not on origin; flown 2026-12-10/11,
-well after the last Manta AI change e6ac45cd9d of 2026-11-24 and the last AI-layer change e0d9ac465a of 2026-12-01
-reached `bleeding-edge`, so they measure the current AI). No asset under `Assets/Resources/AIBoostPolicies` changed;
-only `LEARNED_DRIVES_Corona.md` and `LEARNED_FROM_FLIGHTS_SkimRace.md` moved. `promote_trained_drives.py --check`: OK.
+21 new flights by yskha, all on `bleeding-edge` builds that hold the last Sparrow and Skim Race AI change (abe264f9f,
+2026-11-26): Breakwater on ce530747aa, Skim Race on 67526790a6, so both measure the current AI. No asset under
+`Assets/Resources/AIBoostPolicies` changed; only `LEARNED_DRIVES_Breakwater.md` and `LEARNED_FROM_FLIGHTS_SkimRace.md`
+moved. `promote_trained_drives.py --check`: OK.
 
-- **Corona (Manta, I1)**: the person won in 139 s while the AI seat had **13 blooms left**. This is the second match
-  where Corona's Manta AI does not finish (2026-11-21: 9 left at 472 s). Numbers cannot fix it: the learner has 2 of the
-  3 finished races it needs, and the Soar band it would write is the one the AI cannot fly (the Manta item below).
-  Corona leaves no rival rows either, so it joins the recorder item. Whoever owns the Manta AI (Garrett's last change).
-- **Skim Race (Squirrel, I1)**: the person finished both, 24/24, in 152 s and 135 s, and won; report only (each intensity
-  is simulation-tuned). The results table lists only the person, and rival ring progress still reads 0 of 78: the
-  Skim Race recorder item stands, so the AI cannot be judged from these races.
-- The person tables count Corona's races as 0 finished while the learner counts 2 of 2: the same "finished" mismatch as
-  Friction (2026-12-10), so it goes on the same recorder fix.
+- **Breakwater (Sparrow, I2)**: the person's team (Ruby) won in 80 s with the Ruby AI teammate on the same time; the two
+  Jade AI seats had 4 and 13 stations left. The learner wrote nothing (I2 has 0 finished races by a person, so no I2
+  drive yet). Rivals overall: 7 of 40 finished, stalls mostly at index 0-1: unchanged, numbers alone, no new finding.
+- **Skim Race (Squirrel, I1)**: **the AI won**: Mark (Jade) finished in 47.7 s while the person had 10 crystals left.
+  That is the first race on record where the Skim Race AI beats the person at I1, so the I1 policy wins its track.
+  Report only. But the learner counts this race as the person's "finished" 47.7 s race and learned from it
+  (`done_of` treats a Skim Race that ended "race over" as finished, even when the AI ended it): see Waiting on.
+- **Slingshot (Stoat, 19 races)**: report only (the Stoat's kit is still being made); not judged.
 
 ## Waiting on
 
-
+- **The Skim Race learner learns from races the AI won** (2026-12-12): `learn_from_flights.py` `done_of` counts a Skim
+  Race as finished when it ended "race over", so the race the AI won in 47.7 s (person 10 crystals left) is now one of
+  the "fastest 3 finished" it measures. It is report only, so no policy moved; the fix is to require the person's own
+  result row to have finished (Yash's learner). Same family as the "finished" mismatch item below.
 - **Brood Rush and Broadside are arena games the learner writes into** (2026-11-23, Yash's call on `ai_learn.py`,
   Garrett's on the plan): add them to `HOLD` beside Regatta, or say the committed `DolphinAIBoostPolicy_BroodRush`
   variant stays. Until then the sweep keeps no new Brood Rush or Broadside numbers (2026-11-25: a full relearn proposed Dolphin
@@ -123,3 +151,4 @@ only `LEARNED_DRIVES_Corona.md` and `LEARNED_FROM_FLIGHTS_SkimRace.md` moved. `p
   there counts 0 finished while the learner counts 9 of 10: check both in the same recorder fix.
 - **2026-12-11:** Corona's Manta AI left 13 blooms when the person won in 139 s (second match that the AI does not
   finish); Corona joins the no-rival-rows item and the "finished" mismatch item with Friction.
+- **2026-12-12:** Breakwater's Sparrow I2 still has no race a person finished (2 races), so its I2 drive waits on one; Skim Race's rival ring progress still reads 0 of 80, though the result table now shows an AI winning.
