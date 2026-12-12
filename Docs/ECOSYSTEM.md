@@ -13673,3 +13673,91 @@ Which invariants it touches, and how each holds:
 A bite runs on the machine that simulates fauna only (`FaunaNetworkSync.IsSimAuthority`), one walk of the members per
 bite, never per frame. Below Charge 5 the same latch kills one small creature by the same `Predated`; it never
 targets a population's anchor or a creature inside its spawn grace.
+
+---
+
+## 71. The shapeshifters: a fauna whose body is a state, and a cell of nothing else (Garrett, 2026-12-12)
+
+> "the fauna ladder and the mesh genomes ... hybridized into a single robust solution that becomes a special class of
+> shapeshifting fauna", then "lets get it fully fleshed out and into cosmic shore ... a new cell in the cell selector
+> that is 100% shapeshifters including a random kaiju the swims around the cell".
+
+Design and measurements: `Docs/Studios/SHAPESHIFTERS.md` (section 12 is the game). Skills: `/shapeshifter`,
+`/shapeshifter-sync`. **Compiled against Unity's reference assemblies; not opened in the editor** (hand tests in
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`).
+
+### 71.1 What it is, in this system's terms
+
+A `ShapeshifterFauna` is a `LightFauna`: one heart, one to twenty body prisms, the same swimming, senses, diet and
+death as any other. What is its own is that its BODY is built at run time from a library
+(`Assets/_SO_Assets/Shapeshifters/ShapeshifterLibrary.bytes`: every body of the fauna ladder as a mesh genome in one
+correspondence, each prism's seat, and the lines between bodies with the least seconds each may take). At rest it is
+one of those bodies; it drifts to a neighbour of the same prism count, steps down when a prism is destroyed, and steps
+up when it has eaten 16 volume. The size ladder's rule ("as prisms are killed, a fauna morphs into the fauna that
+matches its prism count") is the mechanic.
+
+A KAIJU is a colony, on the worm colony's pattern: a heartless anchor (`ShapeshifterColony`) and 50 to 100 members
+(`ShapeshifterMember`), each a lifeform with its own heart and a body that is one colony part. When a member dies the
+rest close ranks into the layout the library holds for the new count.
+
+### 71.2 The invariants, one by one
+
+- **Continuity of existence.** A change is a continuous walk between two bodies; a grown prism is born at the heart
+  and rides to its seat; a prism the new body has no seat for is left as a skeleton, never destroyed; a change of size
+  eases with the skin. A change is never interrupted. Kaiju members are born a few a frame, head first.
+- **No imposed death.** A shapeshifter dies when its last prism does (the base rule, unchanged) and in no other way:
+  it does not starve (`starvationSeconds 0`, its cell grows no food) and has no lifespan.
+- **No domain asymmetry.** None added: domain comes from the spawner as for every fauna.
+- **Wither-to-crystal and mass conservation.** Every free shapeshifter and every colony member drops its one heart.
+  A step up creates a prism from eaten volume: 16 volume in, one prism out (the body's own prisms are not nominal
+  size, so this is a rate, not an exact exchange; the same is true of every fauna that grows).
+- **Volume is the spine.** The cell's ladder rides the measured standing volume of the free shapeshifters' bodies
+  (71.4). The kaiju swims outside the membrane and is not the cell's mass.
+- **One heart a lifeform; a colony root is heartless.** Held by `ShapeshifterTests` and the heart-collection gate.
+- **Endogenous selection only.** No fitness is scripted. Which body a shapeshifter is follows from what it lost and
+  what it ate. Its drift between same-count bodies is random, and is the one thing here that is not earned.
+- **Conversion mints a heart.** `TryConvert()` gives birth to the real species where the shapeshifter rests and the
+  shapeshifter is devoured into it (`Predated`), which leaves its own heart behind as any predation does. One
+  shapeshifter in, one fauna and one loose heart out. **This is the owner's to accept or change** before any artifact
+  calls it; nothing in the game calls it today.
+
+### 71.3 The one change to shared code
+
+`Fauna.NotifyFed` calls a new `protected virtual void OnFed(float volume)` before `TryReproduce`. It is empty on the
+base class, so no existing fauna changes. It exists so a body that grows on what it eats can hear a meal without
+overriding the feeding path.
+
+### 71.4 The Shapeshifters cell
+
+`Tools/Build/author_shapeshifter_cell.py` (with `--check`) authors it: no flora, no environment, 6 free shapeshifters
+of each element (floor = cap, `FeedsPerOffspring 0`) and 1 kaiju whose element is rolled at birth (`SpreadElements`).
+It is in Menu_Main's `Cell.CellConfigs`, which is the Cell Selector's list.
+
+- **Each form is its species' own size in its element** (the library's element scales: a Mass body grown until its
+  heart's swing clears its shields, a Space body 1.6477 times that; shipped species from their own configs). The
+  configs state no body scale. Sizes run from 1 to 7.5 (Mass) and 1.65 to 12.4 (Space) times the Time-space body.
+- **The ladder.** A shapeshifter's volume is a state, so the generator draws the cell's standing volume 20,000 times
+  as the game draws a newborn: median 6,001, mean 8,946, under 36,362 ninety-nine times in a hundred. The baseline is
+  that last number (rounded to 36,000) plus the freestyle trail deltas: Restless at 47,200 volume, Frenzy at 93,600.
+  The cost of a baseline that high is that at the median a pilot must lay about 41,000 volume before the cell turns
+  Restless, against 11,200 in a cell with a fixed baseline.
+- **Colliders (the hard gate).** 248 always on (two a heart: 24 free and 100 members). Prism colliders are live only
+  within 200 u of a vessel or a shot (`PrismColliderLodManager`); the most kaiju prisms inside one such bubble is 224
+  (the Kraken), and four of the largest free bodies beside one vessel add 80: 552 against 1,200. With the collider LOD
+  switched off the cell would hold about 2,500, so this cell depends on it.
+- **The kaiju's orbit.** Radius = the larger of (membrane radius x 1.15 + the body's half width) and (its length /
+  (2 pi x 0.85)), so its nearest edge clears the membrane and its head never meets its tail: 1,700 to 5,400 u for
+  the three kaiju at 50 to 100 crystals.
+
+### 71.5 Keeping it current
+
+A new or reshaped fauna reaches the shapeshifters through one command,
+`python3 Tools/Build/fauna_kit/shapeshifter/sync.py run`, and `sync.py --check` fails while any ladder body or any
+game fauna species is not a form. 22 of the game's 23 fauna species with element configs are forms; the Whale is in
+the library as a colony.
+
+### 71.6 Not built
+
+No trigger for conversion (extinction and restoration are a proposal); no swarm that fuses into a giant; no galaxy
+rarity rule in any spawn profile; shapeshifters in no other cell; no replication (a shapeshifter is for worlds one
+simulation owns).

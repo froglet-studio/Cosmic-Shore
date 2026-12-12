@@ -22,6 +22,8 @@
      atlas/applied/<id>     what the steward applied         read: view   write: the steward only
      atlas/passes/<user>    concept tests passed             read: view   write: only that person (view)
      atlas/prefs/<user>     saved views                      read: that person only
+     atlas/viewvotes/<user> how a person's use and teaching   read: view   write: only that person (teach: propose)
+                            vote for each form (Dynamic learns; FORMS.md)
      atlas/tasks/<id>       a task (the Tasks page; TASKS.md) read: MEMB    write: propose (task); changing its jog or
                                                                           setting Critical needs plan (jog); delete
                                                                           needs plan (task-delete)
@@ -190,7 +192,7 @@ export function atlasRules({ access, refuse }) {
     const read = mayRead(env, user) && (!SENSITIVE.includes(top) || isMember(env, user));
     if (kind === 'list') {
       if (p.length === 2 && top === 'prefs') refuse(404, 'not-found', 'no such collection');
-      if (p.length === 2 && ['notes', 'pins', 'requests', 'decisions', 'moves', 'verdicts', 'applied', 'passes', 'tasks', 'taskcomments', 'calls', 'triage', 'runs', ...OPEN].includes(top)) return { read };
+      if (p.length === 2 && ['notes', 'pins', 'requests', 'decisions', 'moves', 'verdicts', 'applied', 'passes', 'viewvotes', 'tasks', 'taskcomments', 'calls', 'triage', 'runs', ...OPEN].includes(top)) return { read };
       refuse(404, 'not-found', 'no such collection');
     }
     if (p.length !== 3) return { read: false, write: false };
@@ -213,6 +215,8 @@ export function atlasRules({ access, refuse }) {
         return { read, write: steward, owner: null, max: 2048, validate: (d) => ({ ok: !(d && d.ok === false), msg: str(d && d.msg, 300), pr: str(d && d.pr, 200), at: new Date().toISOString() }) };
       case 'passes':
         return { read, write: own(user, p[2]) && may(env, user, 'pass'), owner: p[2], max: 32 * 1024, validate: validPasses };
+      case 'viewvotes': // Dynamic's votes (web/FORMS.md section 4): your own only; guests learn in their browser
+        return { read, write: own(user, p[2]) && may(env, user, 'teach'), owner: p[2], max: 48 * 1024, validate: validVotes };
       case 'prefs':
         return { read: own(user, p[2]), write: own(user, p[2]) && may(env, user, 'prefs'), owner: p[2], max: 32 * 1024, validate: (d) => ({ views: Array.isArray(d && d.views) ? d.views.slice(0, 50) : [] }) };
       case 'runs':
@@ -230,6 +234,19 @@ export function atlasRules({ access, refuse }) {
           return { read, write: may(env, user, 'note'), owner: me, max: 64 * 1024, writeIf: ownOr(user, env, 'verdict'), deleteIf: ownOr(user, env, 'verdict'), validate: (d) => ({ ...plain(d, 64 * 1024), by: (d && d.by) || me, at: (d && d.at) || new Date().toISOString(), editedBy: me }) };
         return { read: false, write: false };
     }
+  }
+
+  /** Dynamic's votes: { v: { <situation>: { <form>: [weight, day] } } }, at most 400 situations, known forms only. */
+  const FORMS = ['circles', 'grid', 'branch', 'timeline', 'spiral', 'orbit', 'ladder', 'rows'];
+  function validVotes(d) {
+    const v = {}, src = (d && typeof d.v === 'object' && d.v) || {};
+    for (const [sit, forms] of Object.entries(src).slice(0, 400)) {
+      if (typeof sit !== 'string' || sit.length > 160 || !forms || typeof forms !== 'object') continue;
+      const o = {};
+      for (const [f, wd] of Object.entries(forms)) if (FORMS.includes(f) && Array.isArray(wd) && isFinite(wd[0]) && isFinite(wd[1])) o[f] = [Math.max(0, Math.min(1000, +wd[0])), Math.floor(+wd[1])];
+      if (Object.keys(o).length) v[sit] = o;
+    }
+    return { v, at: new Date().toISOString() };
   }
 
   /** What /api/me adds for the atlas page: the role and the steps it allows, so the page shows the right buttons. */

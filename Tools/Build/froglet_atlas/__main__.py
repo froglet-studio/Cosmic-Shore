@@ -1089,6 +1089,17 @@ def self_test() -> int:
             (Path(tmp) / "Docs/claude/principles.json").write_text(json.dumps(led))
             if canon.check_ledger_duplicates(c, Path(tmp)):
                 bad.append("ledger-duplicates counted a superseded entry")
+        # canon-ownership: a repo with the notice and clean canon is quiet; an open grant on lore is found
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "Docs/Lore").mkdir(parents=True)
+            (Path(tmp) / "README.md").write_text("Story is Froglet's: Docs/Canon/OWNERSHIP.md")
+            (Path(tmp) / "Docs/Lore/world.yaml").write_text("entries: []\n")
+            if canon.check_canon_ownership(c, Path(tmp)):
+                bad.append("canon-ownership flagged a clean repository")
+            (Path(tmp) / "Docs/Lore/world.yaml").write_text("license: CC-BY-4.0\nentries: []\n")
+            (Path(tmp) / "README.md").write_text("Code is MIT.")
+            if len(canon.check_canon_ownership(c, Path(tmp))) != 2:
+                bad.append("canon-ownership missed an open license on lore or a README without the notice")
     except (OSError, ValueError, KeyError) as e:
         bad.append(str(e))
     print(("  ok   " if not bad else "  FAIL ") + "canon: the committed canon validates, a broken finding is refused, "

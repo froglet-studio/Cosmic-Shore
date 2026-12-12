@@ -1,0 +1,337 @@
+#if UNITY_EDITOR
+using System.Collections.Generic;
+using System.IO;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+using CosmicShore.Data;
+using CosmicShore.Gameplay;
+using CosmicShore.Utility;
+
+namespace CosmicShore.Tests
+{
+    /// <summary>
+    /// The shapeshifters (Docs/Studios/SHAPESHIFTERS.md): a fauna whose body is, at any moment, one body of the fauna
+    /// ladder or on its way to another, and the cell that holds nothing else. What can break without anybody seeing
+    /// is held here from the shipped library, prefabs and configs alone: a prism count with no body, a line that
+    /// leads to the wrong count, a skin that is not a number, a kaiju that swims through the cell it should circle, a
+    /// prefab that lost its body, a cell that is not all shapeshifters, a cell the selector never lists.
+    /// <para>The lab holds the same library to its own Python (Tools/Build/shapeshifter_harness, eleven bars); these
+    /// are the checks only Unity can make, because they read assets.</para>
+    /// </summary>
+    public class ShapeshifterTests
+    {
+        const string ShapesPath = "Assets/_SO_Assets/Shapeshifters/Shapeshifter Shapes.asset";
+        const string FreePrefabPath = "Assets/_Prefabs/FloraAndFauna/Shapeshifter.prefab";
+        const string MemberPrefabPath = "Assets/_Prefabs/FloraAndFauna/ShapeshifterMember.prefab";
+        const string ColonyPrefabPath = "Assets/_Prefabs/FloraAndFauna/ShapeshifterColony.prefab";
+        const string CellConfigPath = "Assets/_SO_Assets/Cell Configs/Shapeshifter Cell/Shapeshifter Cell Config.asset";
+        const string MenuScenePath = "Assets/_Scenes/Menu_Main.unity";
+        const int MostPrisms = 20;
+
+        static ShapeshifterLibraryAsset Shapes()
+        {
+            var shapes = AssetDatabase.LoadAssetAtPath<ShapeshifterLibraryAsset>(ShapesPath);
+            Assert.IsNotNull(shapes, $"{ShapesPath} is missing (run Tools/Build/author_shapeshifter_cell.py).");
+            return shapes;
+        }
+
+        static ShapeshifterLibrary Library()
+        {
+            var lib = Shapes().Library;
+            Assert.IsNotNull(lib, "the shapeshifter library did not parse (run Tools/Build/fauna_kit/shapeshifter/unity_export.py).");
+            return lib;
+        }
+
+        static T OnPrefab<T>(string path) where T : Component
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            Assert.IsNotNull(prefab, $"{path} is missing.");
+            Assert.IsTrue(prefab.TryGetComponent<T>(out var found), $"{path} has no {typeof(T).Name}.");
+            return found;
+        }
+
+        // ── The library ─────────────────────────────────────────────────────
+
+        [Test]
+        public void EveryPrismCountHasABody()
+        {
+            var lib = Library();
+            var counts = new HashSet<int>();
+            foreach (var f in lib.Forms)
+                if (!f.IsPart) counts.Add(f.PrismCount);
+            for (int n = 1; n <= MostPrisms; n++)
+                Assert.IsTrue(counts.Contains(n), $"no body has {n} prisms: a shapeshifter hurt down to {n} would have nothing to become.");
+        }
+
+        [Test]
+        public void ALineLeadsToTheCountItSays()
+        {
+            var lib = Library();
+            for (int i = 0; i < lib.Forms.Length; i++)
+            {
+                var f = lib.Forms[i];
+                if (f.IsPart) continue;
+                if (f.Down >= 0) Assert.AreEqual(f.PrismCount - 1, lib.Forms[f.Down].PrismCount, $"{f.Name}: its line down");
+                if (f.Up >= 0) Assert.AreEqual(f.PrismCount + 1, lib.Forms[f.Up].PrismCount, $"{f.Name}: its line up");
+                for (int k = 0; k < f.Side.Length; k++)
+                {
+                    Assert.AreEqual(f.PrismCount, lib.Forms[f.Side[k]].PrismCount, $"{f.Name}: a drift changes no prism count");
+                    Assert.IsFalse(lib.Forms[f.Side[k]].IsPart, $"{f.Name}: a free body never drifts into a colony part");
+                    Assert.Greater(f.SideSeconds[k], 0f, $"{f.Name}: a drift with no pace");
+                }
+            }
+        }
+
+        [Test]
+        public void EveryBodyCanBecomeEveryCount()
+        {
+            // the size ladder: a body dies down rung by rung to one prism and grows back up to twenty
+            var lib = Library();
+            for (int i = 0; i < lib.Forms.Length; i++)
+            {
+                if (lib.Forms[i].IsPart) continue;
+                int at = i;
+                for (int n = lib.Forms[i].PrismCount - 1; n >= 1; n--)
+                {
+                    at = lib.BodyOfCount(at, n);
+                    Assert.GreaterOrEqual(at, 0, $"{lib.Forms[i].Name}: nothing to become at {n} prisms");
+                    Assert.AreEqual(n, lib.Forms[at].PrismCount);
+                    Assert.IsFalse(lib.Forms[at].IsPart);
+                }
+                at = i;
+                for (int n = lib.Forms[i].PrismCount + 1; n <= MostPrisms; n++)
+                {
+                    at = lib.BodyOfCount(at, n);
+                    Assert.GreaterOrEqual(at, 0, $"{lib.Forms[i].Name}: nothing to become at {n} prisms");
+                    Assert.AreEqual(n, lib.Forms[at].PrismCount);
+                }
+            }
+        }
+
+        [Test]
+        public void EverySkinIsFiniteAndAChangeEndsOnItsForms()
+        {
+            var lib = Library();
+            var genome = Shapes().Genome;
+            var a = new float[genome.VertexCount * 3];
+            var b = new float[genome.VertexCount * 3];
+            var mid = new float[lib.Dim];
+            for (int i = 0; i < lib.Forms.Length; i++)
+            {
+                var f = lib.Forms[i];
+                genome.Decode(lib.Genomes, i * lib.Dim, f.Cx, f.Cy, f.Cz, f.Scale, a);
+                for (int k = 0; k < a.Length; k++)
+                    if (float.IsNaN(a[k]) || float.IsInfinity(a[k])) Assert.Fail($"{f.Name}: its skin has a vertex that is not a number");
+                foreach (var seat in f.Prisms)
+                    Assert.Less(seat.Vertex, genome.VertexCount, $"{f.Name}: a prism rides a vertex the skin does not have");
+
+                int to = f.Down >= 0 ? f.Down : f.Side.Length > 0 ? f.Side[0] : -1;
+                if (to < 0) continue;
+                // t = 1 along the turning line is the other form, to the last bit the decoder keeps
+                genome.Shift(lib.Genomes, i * lib.Dim, lib.Genomes, to * lib.Dim, 1f, mid);
+                var g = lib.Forms[to];
+                genome.Decode(mid, 0, g.Cx, g.Cy, g.Cz, g.Scale, a);
+                genome.Decode(lib.Genomes, to * lib.Dim, g.Cx, g.Cy, g.Cz, g.Scale, b);
+                float worst = 0f;
+                for (int k = 0; k < a.Length; k++) worst = Mathf.Max(worst, Mathf.Abs(a[k] - b[k]));
+                Assert.Less(worst, 1e-3f * Mathf.Max(1f, g.Scale), $"{f.Name} -> {g.Name}: the change does not end on the form it goes to");
+            }
+        }
+
+        [Test]
+        public void ElementSizesFollowTheElementLaw()
+        {
+            var lib = Library();
+            foreach (var f in lib.Forms)
+            {
+                for (int e = 1; e <= 4; e++)
+                    Assert.Greater(f.ElementScale(e), 0f, $"{f.Name}: element {e} has no size");
+                Assert.AreEqual(1f, f.ElementScale((int)Element.None), $"{f.Name}: a body with no element yet is its own size");
+                if (f.IsPart)
+                    Assert.AreEqual(1f, f.MassScale, $"{f.Name}: a colony part is the size its station gives it");
+                else
+                    Assert.GreaterOrEqual(f.SpaceScale, f.MassScale, $"{f.Name}: a Space body is never smaller than the Mass one");
+            }
+        }
+
+        // ── The kaiju ───────────────────────────────────────────────────────
+
+        [Test]
+        public void AKaijuCirclesOutsideTheCell()
+        {
+            var lib = Library();
+            var colony = OnPrefab<ShapeshifterColony>(ColonyPrefabPath);
+            var so = new SerializedObject(colony);
+            float clearance = so.FindProperty("orbitClearance").floatValue;
+            float membrane = so.FindProperty("fallbackMembraneRadius").floatValue;
+            Assert.Greater(clearance, 1f, "the kaiju's clearance puts it inside the membrane");
+
+            int kaiju = 0;
+            foreach (var c in lib.Colonies)
+            {
+                if (c.Tier != (int)ShapeshifterColonyTier.Kaiju) continue;
+                kaiju++;
+                for (int n = c.Lo; n <= c.Hi; n += Mathf.Max(1, (c.Hi - c.Lo) / 4))
+                {
+                    ShapeshifterColonyPose.Extent(lib, c, n, out float length, out float halfWidth, out _);
+                    float radius = ShapeshifterOrbit.RadiusFor(membrane, clearance, halfWidth, length);
+                    Assert.LessOrEqual(length, 2f * Mathf.PI * radius * ShapeshifterOrbit.MostOfCircle + 1f, $"{c.Name} at {n}: its head meets its tail");
+                    var orbit = ShapeshifterOrbit.Around(0f, 0f, 0f, radius, 0.4f, 1.1f);
+                    foreach (int r in c.Layout(n))
+                    {
+                        ref readonly var s = ref c.Records[r];
+                        for (int k = 0; k < 4; k++)
+                        {
+                            ShapeshifterColonyPose.Posed(c, s, k * 0.37f, out float x, out float y, out float z, out _, out _, out _, out _);
+                            orbit.Place(0.9f, x, y, z, out float px, out float py, out float pz, out _, out _, out _, out _);
+                            float from = Mathf.Sqrt(px * px + py * py + pz * pz);
+                            Assert.Greater(from, membrane, $"{c.Name} at {n} crystals: a member swims inside the membrane ({from:0} u from the centre)");
+                        }
+                    }
+                }
+            }
+            Assert.GreaterOrEqual(kaiju, 2, "'a random kaiju' needs more than one to choose from");
+        }
+
+        [Test]
+        public void AColonyHasALayoutForEveryCrystalItCanLose()
+        {
+            var lib = Library();
+            for (int i = 0; i < lib.Colonies.Length; i++)
+            {
+                var c = lib.Colonies[i];
+                for (int n = c.HurtTo; n <= c.Hi; n++)
+                {
+                    var layout = c.Layout(n);
+                    Assert.AreEqual(n, layout.Length, $"{c.Name} at {n} crystals has {layout.Length} stations");
+                    foreach (int r in layout)
+                        Assert.IsTrue(lib.Forms[c.Records[r].Form].IsPart, $"{c.Name}: a station holds a body that is not a colony part");
+                }
+                // losing crystals ends somewhere: the chain of smaller colonies has no loop
+                int at = i;
+                for (int guard = 0; guard <= lib.Colonies.Length && at >= 0; guard++)
+                {
+                    Assert.Less(guard, lib.Colonies.Length, $"{c.Name}: what it becomes loops back on itself");
+                    at = lib.Colonies[at].Becomes;
+                }
+            }
+        }
+
+        // ── The prefabs ─────────────────────────────────────────────────────
+
+        [Test]
+        public void TheFreeShapeshifterIsABodyWaitingToBeBuilt()
+        {
+            var fauna = OnPrefab<ShapeshifterFauna>(FreePrefabPath);
+            var so = new SerializedObject(fauna);
+            Assert.IsNotNull(so.FindProperty("shapes").objectReferenceValue, "no library");
+            var spindle = so.FindProperty("body").objectReferenceValue as Spindle;
+            var skin = so.FindProperty("skin").objectReferenceValue as MeshFilter;
+            Assert.IsNotNull(spindle, "no body spindle");
+            Assert.IsNotNull(skin, "no skin");
+            Assert.AreSame(spindle.gameObject, skin.gameObject, "the skin must be the spindle's own mesh, or the prisms made under the spindle do not sway with it");
+            Assert.IsNull(skin.sharedMesh, "the skin is made at run time; a mesh authored here would show for a frame");
+            Assert.IsEmpty(fauna.GetComponentsInChildren<HealthPrism>(true), "the body's prisms are made at run time from the library");
+            Assert.IsNotNull(fauna.GetComponentInChildren<Crystal>(true), "a shapeshifter is a lifeform: it carries a heart");
+            Assert.AreEqual(Vector3.one, fauna.transform.localScale, "the root is sized by its form and element at run time");
+            Assert.AreEqual(0f, so.FindProperty("starvationSeconds").floatValue, "its cell grows no food, so it must not starve");
+        }
+
+        [Test]
+        public void TheKaijuIsAHeartlessAnchorOfMembersThatEachCarryAHeart()
+        {
+            var colony = OnPrefab<ShapeshifterColony>(ColonyPrefabPath);
+            var so = new SerializedObject(colony);
+            Assert.IsNull(colony.GetComponentInChildren<Crystal>(true), "a colony root is a population, not a lifeform: only its members carry hearts");
+            Assert.AreEqual((int)ShapeshifterColonyTier.Kaiju, so.FindProperty("tier").intValue);
+            var born = so.FindProperty("bornWithCrystals").vector2IntValue;
+            Assert.GreaterOrEqual(born.x, 50, "a kaiju has 50 to 100 crystals (the size ladder)");
+            Assert.LessOrEqual(born.y, 100);
+            var member = so.FindProperty("memberPrefab").objectReferenceValue as ShapeshifterMember;
+            Assert.IsNotNull(member, "no member prefab");
+            Assert.IsNotNull(member.GetComponentInChildren<Crystal>(true), "every colony member carries its own heart");
+            Assert.IsEmpty(member.GetComponentsInChildren<HealthPrism>(true), "a member's prisms are made at run time from its part");
+        }
+
+        [Test]
+        public void EverySpeciesAShapeshifterCanBecomeIsARealOne()
+        {
+            var shapes = Shapes();
+            var lib = shapes.Library;
+            var so = new SerializedObject(shapes);
+            var species = so.FindProperty("species");
+            Assert.Greater(species.arraySize, 0, "no species to restore");
+            for (int i = 0; i < species.arraySize; i++)
+            {
+                var row = species.GetArrayElementAtIndex(i);
+                string form = row.FindPropertyRelative("Form").stringValue;
+                int at = lib.FindForm(form);
+                Assert.GreaterOrEqual(at, 0, $"species row '{form}' names no form of the library");
+                Assert.IsFalse(lib.Forms[at].IsPart, $"'{form}' is a colony part");
+                int configs = 0;
+                foreach (var e in new[] { Element.Charge, Element.Mass, Element.Space, Element.Time })
+                {
+                    var config = shapes.SpeciesFor(at, e);
+                    if (!config) continue;
+                    configs++;
+                    Assert.IsNotNull(config.FaunaPrefab, $"{config.name} has no prefab");
+                    Assert.IsFalse(config.FaunaPrefab is ShapeshifterFauna or ShapeshifterColony, $"{config.name}: a shapeshifter is converted to a fauna, not to another shapeshifter");
+                }
+                Assert.Greater(configs, 0, $"species row '{form}' has no config");
+            }
+        }
+
+        // ── The cell ────────────────────────────────────────────────────────
+
+        [Test]
+        public void TheCellIsAllShapeshiftersWithOneKaiju()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<CellConfigDataSO>(CellConfigPath);
+            Assert.IsNotNull(config, $"{CellConfigPath} is missing.");
+            Assert.IsFalse(string.IsNullOrEmpty(config.CellName), "the selector shows the cell's name");
+            Assert.IsNotNull(config.SpawnProfile);
+            Assert.IsEmpty(config.SpawnProfile.SupportedFloras, "100% shapeshifters: no flora");
+            Assert.IsNotEmpty(config.SpawnProfile.SupportedFaunas);
+
+            int kaiju = 0, free = 0;
+            var elements = new HashSet<Element>();
+            foreach (var fauna in config.SpawnProfile.SupportedFaunas)
+            {
+                Assert.IsNotNull(fauna);
+                Assert.IsNotNull(fauna.FaunaPrefab, $"{fauna.name} has no prefab");
+                if (fauna.FaunaPrefab is ShapeshifterColony)
+                {
+                    kaiju += fauna.PopulationSize;
+                    Assert.IsTrue(fauna.SpreadElements, "the kaiju's element is rolled at each birth");
+                }
+                else
+                {
+                    Assert.IsInstanceOf<ShapeshifterFauna>(fauna.FaunaPrefab, $"{fauna.name} is not a shapeshifter");
+                    free += fauna.PopulationSize;
+                    elements.Add(fauna.Element);
+                    Assert.AreEqual(fauna.PopulationSize, fauna.MaxLivePopulation, $"{fauna.name}: the floor is the cap (nothing is culled, nothing overshoots)");
+                }
+                Assert.AreEqual(0, fauna.FeedsPerOffspring, $"{fauna.name}: a shapeshifter grows, it does not breed");
+            }
+            Assert.AreEqual(1, kaiju, "one kaiju circles the cell");
+            Assert.Greater(free, 0);
+            Assert.AreEqual(4, elements.Count, "free shapeshifters of all four elements");
+
+            var t = config.PhaseThresholds;
+            Assert.Less(t.RestlessExitVolume, t.RestlessEnterVolume);
+            Assert.Less(t.RestlessEnterVolume, t.FrenzyExitVolume);
+            Assert.Less(t.FrenzyExitVolume, t.FrenzyEnterVolume);
+        }
+
+        [Test]
+        public void TheCellSelectorListsTheCell()
+        {
+            string guid = AssetDatabase.AssetPathToGUID(CellConfigPath);
+            Assert.IsFalse(string.IsNullOrEmpty(guid));
+            StringAssert.Contains($"guid: {guid}", File.ReadAllText(MenuScenePath),
+                "Menu_Main's Cell.CellConfigs does not list the Shapeshifters cell, so the Cell Selector never offers it.");
+        }
+    }
+}
+#endif

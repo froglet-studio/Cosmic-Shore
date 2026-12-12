@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* THE FROGLET ATLAS WEBSITE (Docs/LoopAtlas/web/app, WEBSITE.md). One view, Depth (js/depth.js on the shared world
-   in js/core.js), over the HyperSea; a left rail of maps and the player (js/audio.js); the froglet.games look (HyperSea tokens, Chakra Petch over Inter, cut corners). Motion is kept for
+/* THE FROGLET ATLAS WEBSITE (Docs/LoopAtlas/web/app, WEBSITE.md). Four views, Dynamic, Circles, Grid and Branches
+   (js/forms.js, FORMS.md; Depth, js/depth.js, stays reachable by #m=depth) on the shared world in js/core.js, over the HyperSea; a left rail of maps and the player (js/audio.js); the froglet.games look (HyperSea tokens, Chakra Petch over Inter, cut corners). Motion is kept for
    meaning: a camera move, a hover, a change of place. Nothing loops for show. */
 html{--bg:#00041F;--bg2:#00010A;--sf:rgba(34,38,69,.58);--sf2:rgba(67,76,137,.32);--ln:rgba(116,123,173,.38);--tx:#E6E9FF;--tx2:#A2A8D4;--cta:#99FF80;--on:#00041F;--a1:#00D4FF;--a2:#C04BFF;--a3:#FFAE00;color-scheme:dark}
 html.th-nocturne{--bg:#070A1C;--bg2:#02030B;--sf:rgba(8,31,92,.42);--sf2:rgba(63,32,95,.35);--ln:rgba(115,154,251,.28);--tx:#ECEFFF;--tx2:#A9B1DA;--cta:#B4E232;--on:#0A0F02;--a1:#4BD5D4;--a2:#DF5CE4;--a3:#ECBD44}
@@ -136,7 +136,7 @@ html.th-nacre #bg img{mix-blend-mode:multiply;filter:invert(1) hue-rotate(180deg
 #depthbar{display:flex;gap:3px;margin-top:6px}
 #depthbar i{width:14px;height:3px;background:var(--ln)}
 #depthbar i.on{background:var(--a1)}
-#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:3;color:var(--tx2);font-size:12px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:64px;z-index:3;color:var(--tx2);font-size:12px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
 #toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;padding:10px 16px;background:var(--sf);border:1px solid var(--ln);clip-path:var(--cut);color:var(--tx2);font-size:13px;pointer-events:none}
 #toast[hidden]{display:none}
 /* the card */
@@ -342,6 +342,17 @@ select option{background:var(--bg2);color:var(--tx)}
 .note textarea:focus{outline:none;border-color:var(--a1)}
 #card .note .btn{height:34px;justify-self:start;font-size:10.5px}
 #scrim{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.4);display:none}
+/* ---------- the four views (js/forms.js, web/FORMS.md): one small bar, bottom centre; nothing else on the map */
+#forms{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:4;display:flex;gap:10px;align-items:center;padding:5px;background:var(--sf);border:1px solid var(--ln);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);clip-path:var(--cut)}
+#forms .seg{display:flex;gap:2px}
+#forms button{font:600 12px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);padding:9px 12px;min-height:34px}
+#forms button:hover{color:var(--tx)}
+#forms button[aria-pressed=true]{color:var(--on);background:var(--a1)}
+#forms .sizeby{display:flex;align-items:center;gap:6px;padding-right:6px}
+#forms select{font:500 12px var(--body);color:var(--tx);background:transparent;border:1px solid var(--ln);padding:6px 4px;max-width:150px}
+#forms select option{background:var(--bg2);color:var(--tx)}
+body.panel-on #forms{visibility:hidden}
+@media (max-width:760px){#forms{bottom:10px;max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center}#forms button{padding:8px 8px;font-size:11px}#forms .sizeby .cap{display:none}}
 @media (max-width:1100px){:root{--rail:232px}}
 @media (max-width:760px){
  body{display:block}
@@ -418,6 +429,7 @@ select option{background:var(--bg2);color:var(--tx)}
     <div id="me"></div>
   </header>
   <div id="hud"><div><span class="cap">Layer</span><b id="lay">1</b><div id="depthbar"></div></div></div>
+  <nav id="forms" aria-label="How the map is drawn"></nav>
   <div id="hint"></div>
   <div id="toast" hidden></div>
   <aside id="card" class="off" aria-live="polite"><button id="cardx" type="button" aria-label="Close">×</button><div id="cardbody"></div></aside>
@@ -429,6 +441,7 @@ select option{background:var(--bg2);color:var(--tx)}
 <script src="js/core.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/depth.js"></script>
+<script src="js/forms.js"></script><!-- the four views: Dynamic, Circles, Grid, Branches (web/FORMS.md) -->
 <script src="js/studio.js"></script>
 <script>FA.start();</script>
 </body>

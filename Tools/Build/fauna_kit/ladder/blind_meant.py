@@ -1,0 +1,74 @@
+"""What each Small body is meant to be, and the words that count when a blind judge names it (blind.py score).
+
+THE RULE, applied by us and not by the judges (they only saw unlabelled pictures):
+  HIT  = the judge's FIRST guess contains one of the body's `hit` words (the animal or its everyday name);
+  NEAR = the SECOND guess contains a `hit` word, or the FIRST contains a `near` word (the right family or the
+         nearest everyday thing: "bird" for an osprey, "shark" for a hammerhead, "jellyfish" for a feather star is NOT
+         near: a different animal is a MISS);
+  MISS = neither;  NONE = the body has no real-world referent (a made-up game creature), left out of every count.
+Words are matched as lower-case substrings. Add a body here when it is added to the ladder; never edit a word list
+after reading that body's answers (that would be fitting the bar to its number).
+"""
+N = None   # no referent
+MEANT = {   # key: (what it is meant to be, hit words, near words)
+    # ---- the ladder's new bodies (2026-12-11)
+    "phage": ("a T4 bacteriophage", ["phage", "virus"], ["lunar lander"]),
+    "tripos": ("the dinoflagellate Tripos: an anchor", ["anchor", "dinoflagellate", "ceratium", "tripos"], ["plankton"]),
+    "vorticella": ("a Vorticella: a bell on a coiled stalk", ["vorticella", "bell animalcule", "stentor"], ["trumpet", "bell", "tulip", "ciliate"]),
+    "samara": ("a maple key (samara)", ["maple", "samara", "sycamore", "winged seed"], ["seed", "propeller"]),
+    "seahorse": ("a seahorse", ["seahorse", "sea horse"], ["sea dragon", "pipefish"]),
+    "tardigrade": ("a tardigrade (water bear)", ["tardigrade", "water bear"], ["woodlouse", "isopod", "caterpillar", "grub"]),
+    "rhamphorhynchus": ("a long-tailed pterosaur", ["pterosaur", "pterodactyl", "rhamphorhynchus", "pteranodon"], ["dragon", "flying reptile"]),
+    "anglerfish": ("a deep-sea anglerfish", ["angler"], ["lanternfish", "deep-sea fish", "deep sea fish", "viperfish"]),
+    "mola": ("an ocean sunfish (Mola mola)", ["sunfish", "mola"], ["fish"]),
+    "squid": ("a squid", ["squid"], ["cuttlefish", "cephalopod"]),
+    "axolotl": ("an axolotl", ["axolotl"], ["newt", "salamander", "tadpole"]),
+    "radiolarian": ("a radiolarian", ["radiolarian"], ["snowflake", "diatom", "plankton"]),
+    "octopus": ("an octopus", ["octopus"], ["cephalopod"]),
+    "turtle": ("a sea turtle", ["turtle"], ["tortoise"]),
+    "crab": ("a crab", ["crab"], ["lobster"]),
+    "dandelion": ("a dandelion seed", ["dandelion"], ["seed", "pappus"]),
+    "hammerhead": ("a hammerhead shark", ["hammerhead"], ["shark"]),
+    "narwhal": ("a narwhal", ["narwhal"], ["whale", "swordfish", "dolphin"]),
+    "eurypterid": ("a sea scorpion (eurypterid)", ["scorpion", "eurypterid"], ["lobster", "crayfish"]),
+    # ---- the game's own bodies and the lab's
+    "tadpole": ("a tadpole", ["tadpole"], ["larva"]), "clawfish": N, "quadfish": N,
+    "shark": ("a shark", ["shark"], ["fish"]), "brittlestar": ("a brittle star", ["brittle star", "brittlestar"], ["starfish", "sea star"]),
+    "albatross": ("an albatross", ["albatross"], ["seabird", "gull", "bird"]), "ammon": ("an ammonite", ["ammonite", "nautilus"], ["snail", "ram's horn"]),
+    "arrow": ("an arrow worm", ["arrow worm", "arrow"], ["worm"]), "basker": ("a basking shark", ["basking", "shark"], ["fish"]),
+    "bat": ("a bat", ["bat"], []), "bee": ("a bee", ["bee"], ["wasp", "hornet", "insect"]), "beetle": ("a beetle", ["beetle"], ["insect", "clam"]),
+    "butterfly": ("a butterfly", ["butterfly"], ["moth"]), "cicada": ("a cicada", ["cicada"], ["insect", "fly"]),
+    "cinder": ("a soaring hawk", ["hawk", "buzzard", "eagle"], ["bird", "raptor"]), "comet": ("a stooping falcon", ["falcon", "peregrine", "shrike"], ["bird", "swallow", "swift"]),
+    "copepod": ("a copepod", ["copepod"], ["plankton", "water flea"]), "crane": ("a crane in flight", ["crane", "stork", "heron"], ["bird", "albatross"]),
+    "daphne": ("a water flea (Daphnia)", ["daphnia", "water flea"], ["copepod", "plankton"]), "dart": ("a reef damselfish", ["damselfish", "chromis"], ["fish"]),
+    "dragonfly": ("a dragonfly", ["dragonfly"], ["damselfly"]), "duskbat": ("a bat", ["bat"], []), "eel": ("an eel", ["eel"], ["snake", "ribbon"]),
+    "egret": ("an egret", ["egret", "heron"], ["bird"]), "ember": N, "firefly": ("a firefly", ["firefly"], ["beetle", "insect"]),
+    "flyingfish": ("a flying fish", ["flying fish", "flyingfish"], ["fish"]), "gazelle": ("a gazelle", ["gazelle", "antelope", "deer"], []),
+    "glasscud": ("an armadillo or pill bug", ["armadillo", "pill bug", "woodlouse"], ["isopod"]), "gull": ("a gull", ["gull", "tern"], ["seabird", "albatross", "bird"]),
+    "harrier": ("a harrier (hawk)", ["harrier", "hawk"], ["bird", "raptor"]), "heron": ("a heron", ["heron", "egret"], ["bird"]),
+    "hobby": ("a falcon", ["falcon", "kestrel", "hobby"], ["bird", "raptor"]), "hopper": ("a jerboa", ["jerboa", "kangaroo"], ["rodent"]),
+    "hornet": ("a hornet", ["hornet", "wasp"], ["bee", "insect"]), "hummingbird": ("a hummingbird", ["hummingbird"], ["bird", "swallow"]),
+    "hydra": ("a Hydra polyp", ["hydra", "polyp"], ["anemone"]), "kestrel": ("a kestrel", ["kestrel", "falcon"], ["bird", "swallow"]),
+    "krill": ("krill", ["krill", "shrimp"], ["prawn", "crustacean"]), "lacewing": ("a lacewing", ["lacewing"], ["insect", "fly"]),
+    "lantern": ("a comb jelly", ["comb jelly", "ctenophore"], ["jellyfish"]), "lark": ("a skylark", ["lark"], ["bird"]),
+    "locust": ("a locust", ["locust", "grasshopper"], ["insect"]), "lurker": ("an antlion or trapdoor spider", ["antlion", "spider"], []),
+    "manta": ("a manta ray", ["manta", "ray"], ["kite"]), "mantis": ("a mantis shrimp", ["mantis"], ["shrimp", "lobster"]),
+    "marlin": ("a marlin", ["marlin", "swordfish", "sailfish"], ["fish"]), "mayfly": ("a mayfly", ["mayfly"], ["insect", "moth"]),
+    "medusa": ("a jellyfish", ["jellyfish", "medusa"], []), "midge": ("a midge", ["midge", "gnat", "mosquito"], ["insect", "fly"]),
+    "minnow": ("a minnow", ["minnow", "fish"], []), "mote": ("a herring", ["herring", "sardine", "anchovy"], ["fish"]),
+    "moth": ("a moth", ["moth"], ["butterfly"]), "murmur": ("a starling", ["starling"], ["bird", "swallow"]),
+    "nautilus": ("a nautilus", ["nautilus"], ["ammonite", "snail"]), "nettle": ("a jellyfish (sea nettle)", ["jellyfish", "nettle"], []),
+    "osprey": ("an osprey", ["osprey"], ["bird", "hawk", "eagle"]), "owl": ("an owl", ["owl"], ["bird"]),
+    "pike": ("a pike", ["pike"], ["fish"]), "plowsnout": ("a tapir or boar", ["tapir", "boar", "pig"], []),
+    "plume": ("a feather star", ["feather star", "crinoid"], ["sea lily"]), "pterosaur": ("a pterosaur", ["pterosaur", "pterodactyl", "pteranodon"], ["dragon"]),
+    "puffin": ("a puffin", ["puffin"], ["bird"]), "quill": ("a sparrow", ["sparrow"], ["bird"]), "ray": ("a manta ray", ["manta", "ray"], []),
+    "rootvole": ("a mole or vole", ["mole", "vole"], ["rodent"]), "salp": ("a salp", ["salp"], ["tunicate", "jelly"]),
+    "silkmoth": ("a silk moth", ["moth"], ["butterfly"]), "siphon": ("a siphonophore", ["siphonophore", "man o"], ["jellyfish"]),
+    "siskin": ("a siskin (finch)", ["siskin", "finch"], ["bird"]), "skua": ("a skua", ["skua"], ["bird", "gull", "seabird"]),
+    "spore": ("a puffball or seed head", ["puffball", "dandelion", "seed head"], ["spore", "seed"]), "starling": ("a starling", ["starling"], ["bird"]),
+    "stooper": ("a peregrine falcon", ["falcon", "peregrine"], ["bird"]), "swallow": ("a swallow", ["swallow"], ["swift", "bird"]),
+    "swift": ("a swift", ["swift"], ["swallow", "bird"]), "teredo": ("a shipworm", ["shipworm", "teredo"], ["worm"]),
+    "tern": ("a tern", ["tern"], ["gull", "seabird", "bird"]), "wasp": ("a wasp", ["wasp", "hornet"], ["bee", "insect", "mosquito"]),
+    "waxwing": ("a waxwing", ["waxwing"], ["bird"]), "weaver": ("an orb-weaver spider", ["spider"], ["spider web", "web"]),
+    "wisp": N, "wolf": ("a wolf", ["wolf", "dog"], []),
+}

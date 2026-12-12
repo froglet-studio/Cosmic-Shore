@@ -24,6 +24,12 @@ rest (fields, the path, relations) is folded under "More about it". Keyboard key
 
 ## What it is
 
+**The four views (Garrett, 2026-12-12; [`FORMS.md`](FORMS.md)).** The bar at the bottom of the map picks how every
+map is drawn: **Dynamic** (the default: each node takes the form that reads best, and learns from the team), **Circles**
+(meaning and pictures, sized by **Size by**), **Grid** (a rigid table of text cards) and **Branches** (children over the
+top, other parents round the bottom, loops that unravel). They are `js/forms.js` on the same data and tree as Depth.
+Depth, below, is unchanged and still opens with `#m=depth`.
+
 One view, **Depth** (`js/depth.js`). Relief, Orbit and Strata were tried in round 2 and taken out on 2026-12-12 at
 Shombith's ask (they are in git history, commit c5cdcbc8d, if ever wanted back).
 

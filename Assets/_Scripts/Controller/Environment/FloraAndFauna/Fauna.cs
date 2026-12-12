@@ -417,8 +417,13 @@ namespace CosmicShore.Gameplay
                 PayToSoil(_stomach.Feed(volume, Time.time));
             else
                 _stomach.Fill(Time.time);   // the shipped rule: any feed is a full refill, as the clock reset did
+            OnFed(volume);
             TryReproduce();
         }
+
+        /// <summary>This creature just ate <paramref name="volume"/> of prism mass. For a species whose BODY answers a
+        /// meal (a shapeshifter grows a prism and steps up its ladder). Default: nothing.</summary>
+        protected virtual void OnFed(float volume) { }
 
         /// <summary>
         /// True when this creature's cell opts into the conserved stomach (<see cref="CellConfigDataSO.ConservedFaunaStomach"/>,

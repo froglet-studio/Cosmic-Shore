@@ -25,7 +25,7 @@ One Cloudflare Worker, `froglet-atlas` ([`server/`](server/)), the same shape as
 | `/api/find`, `/api/define`, `/api/node`, `/mcp` | The dictionary: search every record, the glossary, one record, and the same as MCP tools for Claude Code and the Amoebius agent ([`KNOW.md`](KNOW.md)). |
 | `/api/run` | Start pressed by someone with Initiate: writes `runs/<id>` and starts the GitHub workflow `atlas-live-run.yml`, which builds on bleeding-edge and reports each stage back to the run. |
 
-The pages are unchanged. [`runtime/atlas-runtime.js`](runtime/atlas-runtime.js) is injected into every page by the
+The website draws every map in the four views ([`FORMS.md`](FORMS.md); Dynamic learns through `atlas/viewvotes/<user>`, step `teach`). The pages are unchanged. [`runtime/atlas-runtime.js`](runtime/atlas-runtime.js) is injected into every page by the
 web build and provides the same `window.claude.use('db' | 'user' | 'room')` the pages already call on claude.ai, plus
 `use('run')`. On claude.ai the runtime does nothing, so one set of templates serves both.
 
@@ -132,6 +132,39 @@ passwords", and a Guest reads the onboarding only. So:
 - **On claude.ai** the map is reachable only through Garrett's limited pool of invites and is published from
   `froglet_atlas build --guest`. The Tasks snapshot and call notes are on that map because Garrett chose so
   (2026-12-11).
+
+## Guests see only Onboarding (Garrett, 2026-12-12; hand-off to Shombith)
+
+Garrett, 2026-12-12: "the guests are only going to see onboarding for now and we will increase what they can inspect
+over time. right now tadpoles or higher permission level should get access." Then: "hand this off for SHombith to take
+of. just make sure he has everything he need." Tadpole is the `propose` role, Guest is `view` (`model/access.yaml`).
+
+**The gap to close on the website.** `write_web_guest` (`Tools/Build/froglet_atlas/__main__.py`) writes `_guest/` as
+the guest map: every view except For you, the roster and the per-person queues. Under Garrett's rule `_guest/` must hold
+the Onboarding view only, so a Guest (the guest door, or an account below Tadpole) reads Onboarding and nothing else:
+
+1. Build `_guest/views/` from the Onboarding view alone. A working recipe (tried 2026-12-12, 1.2 MB, clean in the
+   artifact viewer): `froglet_atlas build --only onboarding --guest --html DIR --out SCRATCH`, then keep only
+   `index.html`, `start.js`, `icons*.json`, `views/onboarding/**` and a `views/atlas.json` pruned to the onboarding view:
+   `views` and `lenses` filtered to it, `xref` filtered to it, `shelves` cut to the shelf that holds it with no
+   `pages`, `find` removed (the Find index lists every view), and the tour steps `views` and `insights` removed. Write
+   `packs.json` as `{"v":1,"packs":{}}`. Leave out `views/scenes.json` (test-scene checks), `views/workbenches.json`,
+   `code/**`, `flows.html`, `vessels.html`, `tasks.html`, `labs/**` and the dictionary (`know/`) built from anything
+   but Onboarding. The page asks for `views/workbenches.json`, `views/access.json` and `code/index.json` and copes
+   with a 404 on each. A copy of that page is in the project files: `atlas-guest/onboarding-only/`.
+2. Make `guest.leaks` fail the build if `_guest/` holds any view but Onboarding, and add a test in
+   `server/test/server.test.mjs` that a Guest gets 403 or the guest copy (never the full file) for another view's
+   `records.json`, for `views/figma/**`, and for every sensitive file above.
+3. The Onboarding view's tests write `passes/{self}`; a Guest's pass may stay in their own browser, as it does now.
+4. Widen `_guest/` view by view later, as Garrett decides ("we will increase what they can inspect over time").
+
+**The Figma history is Tadpole and up.** PR 2883 (`claude/atlas-figma-api-crawl`) brings the full Figma history into
+the Figma view: 17 files, 2,643 events and 1,088 internal design comment texts (3,039 records). It is never in
+`_guest/` and never on a guest-open page.
+
+**claude.ai until the move.** Garrett chose to wait for the website rather than split the claude.ai map. The map
+stays as it is (`--guest` build, last published 2026-12-12 as 1797043973-fa65) and gets nothing new that is Tadpole
+only: PR 2883's Figma history is held off it.
 
 ## The analytics hook-up that goes with the move
 
