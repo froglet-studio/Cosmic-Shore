@@ -104,6 +104,7 @@ namespace CosmicShore.Gameplay
         readonly List<ushort> _scratchIds = new();
         readonly List<Fauna> _scratchFauna = new();
         bool _subscribed;
+        bool _awaitingPopulation;
         bool _warnedUnknownSpecies;
 
         string _eventChannel, _poseChannel, _requestChannel;
@@ -154,6 +155,7 @@ namespace CosmicShore.Gameplay
                 messaging.RegisterNamedMessageHandler(_eventChannel, OnEvents);
                 messaging.RegisterNamedMessageHandler(_poseChannel, OnPoses);
                 _subscribed = false;
+                _awaitingPopulation = false;
             }
         }
 
@@ -204,7 +206,7 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            if (!_subscribed && cell && cell.IsPostInitialized) ClientSubscribe();
+            if (!_subscribed && !_awaitingPopulation && cell && cell.IsPostInitialized) ClientSubscribe();
             ClientApplyPoses();
         }
 
@@ -537,7 +539,46 @@ namespace CosmicShore.Gameplay
         {
             if (!IsSpawned || IsServer) return;
             DropAllPuppets(destroy: true);
+            _awaitingPopulation = false;
             _subscribed = false;   // Update re-subscribes once the cell is post-initialized
+        }
+
+        // ═════════════════════════════════════════════════════════════════════════════════════════════════════════
+        //  The cell's config seam (S1's lava lamp: Cell.ConfigChosen / Cell.PopulationReady, ECOLOGY_SYNC_PLAN §5)
+        // ═════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+        /// <summary>
+        /// The cell's config is about to change under its population (a swap starts; wire to
+        /// <c>Cell.ConfigChosen</c> when <c>IsSwap</c>). The SERVER empties its book without a word: the creatures
+        /// retire with the old world on every peer through the swap's own continuity path, so no Remove is sent. A
+        /// CLIENT lets go of its puppets the same way (they retire with its own swap) and takes no birth until
+        /// <see cref="NotifyPopulationReady"/>.
+        /// </summary>
+        public void NotifyConfigSwapStarted()
+        {
+            if (!IsSpawned) return;
+            if (IsServer)
+            {
+                UnbindAllRecords();
+                return;
+            }
+            foreach (var puppet in _puppets.Values)
+                if (puppet.Fauna) puppet.Fauna.UnbindStream(this);
+            _puppets.Clear();
+            _awaitingPopulation = true;
+        }
+
+        /// <summary>
+        /// The cell can hold life for its current config (wire to <c>Cell.PopulationReady</c>). A CLIENT that let its
+        /// puppets go at a swap, or never subscribed, asks for a full snapshot now. Idempotent: a client already
+        /// subscribed and not mid-swap keeps what it has. The server does nothing.
+        /// </summary>
+        public void NotifyPopulationReady()
+        {
+            if (!IsSpawned || IsServer) return;
+            if (!_awaitingPopulation && _subscribed) return;
+            _awaitingPopulation = false;
+            _subscribed = false;   // Update subscribes on its next tick; the snapshot is the new world's
         }
 
         void ClientSubscribe()
@@ -585,8 +626,12 @@ namespace CosmicShore.Gameplay
                 switch ((FaunaStreamEvent)kind)
                 {
                     case FaunaStreamEvent.Birth:
-                        ClientBirth(FaunaBirth.Read(reader));
+                    {
+                        var birth = FaunaBirth.Read(reader);
+                        // Mid-swap the cell cannot hold life; the snapshot after NotifyPopulationReady re-delivers it.
+                        if (!_awaitingPopulation) ClientBirth(birth);
                         break;
+                    }
                     case FaunaStreamEvent.Death:
                     {
                         var death = FaunaDeath.Read(reader);
