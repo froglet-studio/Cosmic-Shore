@@ -394,6 +394,71 @@ namespace CosmicShore.Tests
             Assert.AreEqual(new Vector3(0f, 0f, Ahead), StoatSlingMath.AimOffset(Vector2.zero, camRight, camUp, Ahead, SideMax, 1f));
         }
 
+        /// <summary>A rotation of <paramref name="degrees"/> about a unit axis, in managed code (runs outside the editor too).</summary>
+        static Quaternion Rot(Vector3 axis, float degrees)
+        {
+            float half = degrees * Mathf.Deg2Rad * 0.5f, s = Mathf.Sin(half);
+            return new Quaternion(axis.x * s, axis.y * s, axis.z * s, Mathf.Cos(half));
+        }
+
+        static (string name, Quaternion rot)[] HullPoses() => new[]
+        {
+            ("heading 0", Rot(Vector3.up, 0f)),
+            ("heading 90", Rot(Vector3.up, 90f)),
+            ("heading 180", Rot(Vector3.up, 180f)),
+            ("half a pitch loop", Rot(Vector3.right, 180f)),
+            ("nose straight up", Rot(Vector3.right, -90f)),
+            ("just past vertical", Rot(Vector3.right, -91f)),
+            ("a full pitch loop", Rot(Vector3.right, 360f)),
+            ("rolled 90", Rot(Vector3.forward, 90f)),
+            ("rolled 180", Rot(Vector3.forward, 180f)),
+            ("a swing's exit", Rot(Vector3.up, 200f) * Rot(Vector3.right, 37f) * Rot(Vector3.forward, 115f)),
+        };
+
+        [Test]
+        public void TheSameStick_IsTheSamePlaceInTheVesselsFrame_AtAnyHeadingPitchOrRoll()
+        {
+            // Yash, 2026-12-13: "if we rotate 180 degree ... the input of up points the reticle downward". The view here
+            // never moves (it faces world +z, as at heading 0): the worst case for a frame that is not the hull's.
+            var view = Rot(Vector3.up, 0f);
+            var hullPos = new Vector3(40f, -15f, 220f);
+            foreach (var stick in new[] { Vector2.up, Vector2.right, Vector2.down, new Vector2(-0.6f, 0.3f) })
+            {
+                var first = Offset(stick);
+                foreach (var (name, rot) in HullPoses())
+                {
+                    StoatSlingMath.AimPlaneAxes(StoatSlingMath.AimFrame.Hull, rot, true, view, out var right, out var up);
+                    var p = StoatSlingMath.AimOffset(stick, right, up, Ahead, SideMax, 1f);
+                    Assert.That(Vector3.Distance(first, p), Is.LessThan(1e-4f), $"{name}, stick {stick}: the same offset in the vessel's frame");
+                    // In the world: out along the vessel's own up and right from the point on its nose line.
+                    var world = hullPos + rot * p - (hullPos + rot * new Vector3(0f, 0f, Ahead));
+                    Assert.AreEqual(stick.y * SideMax, Vector3.Dot(world, rot * Vector3.up), 1e-3f, $"{name}, stick {stick}: stick up is the vessel's up");
+                    Assert.AreEqual(stick.x * SideMax, Vector3.Dot(world, rot * Vector3.right), 1e-3f, $"{name}, stick {stick}: stick right is the vessel's right");
+                    Assert.AreEqual(0f, Vector3.Dot(world, rot * Vector3.forward), 1e-3f, $"{name}: on the plane across the nose");
+                }
+            }
+        }
+
+        [Test]
+        public void TheCamerasFrame_IsWhatFlipped_AndTheShippedSettingIsTheHulls()
+        {
+            // The bug, kept as a record: a view that still faces the old heading, read from a hull turned round.
+            var view = Rot(Vector3.up, 0f);
+            StoatSlingMath.AimPlaneAxes(StoatSlingMath.AimFrame.Camera, Rot(Vector3.up, 180f), true, view, out var r, out var u);
+            Assert.Less(StoatSlingMath.AimOffset(Vector2.right, r, u, Ahead, SideMax, 1f).x, 0f, "heading 180: stick right went left");
+            StoatSlingMath.AimPlaneAxes(StoatSlingMath.AimFrame.Camera, Rot(Vector3.right, 180f), true, view, out r, out u);
+            Assert.Less(StoatSlingMath.AimOffset(Vector2.up, r, u, Ahead, SideMax, 1f).y, 0f, "half a loop: stick up went down");
+            // With no view the Camera setting falls back to the hull's frame.
+            StoatSlingMath.AimPlaneAxes(StoatSlingMath.AimFrame.Camera, Rot(Vector3.up, 180f), false, view, out r, out u);
+            Assert.AreEqual(Vector3.right, r);
+            Assert.AreEqual(Vector3.up, u);
+
+            StringAssert.Contains("aimFrame: 1\n", Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset"), "the Stoat ships the hull's frame");
+            string exec = Read(Exec);
+            StringAssert.Contains("StoatSlingMath.AimPlaneAxes(config.AimFrame, hull.rotation,", exec, "the executor asks the frame each frame, from the hull's rotation now");
+            StringAssert.DoesNotContain("view.transform.right", exec, "no camera axis is read outside AimPlaneAxes");
+        }
+
         [Test]
         public void AimOffset_SpaceScalesEveryDistance()
         {

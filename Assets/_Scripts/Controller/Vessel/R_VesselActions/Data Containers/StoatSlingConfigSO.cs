@@ -153,8 +153,9 @@ namespace CosmicShore.ScriptableObjects
                  "A person's holes only: an autopilot's keep their trained turn.")]
         [SerializeField, Range(0f, 1f)] float tiltTurnShare = 1f;
 
-        [Tooltip("Camera: up on the stick is up on the screen, even while the hull banks. Hull: the hull's own right and up.")]
-        [SerializeField] StoatSlingMath.AimFrame aimFrame = StoatSlingMath.AimFrame.Camera;
+        [Tooltip("Hull: stick up is the hull's up and stick right its right, around the nose, at any heading. " +
+                 "Camera: the camera's right and up, which mirror whenever the camera is not behind the hull.")]
+        [SerializeField] StoatSlingMath.AimFrame aimFrame = StoatSlingMath.AimFrame.Hull;
 
         [Tooltip("The squeeze a hole turns you by once the trigger is let go before it catches (a TAP places it): 0.5 = half " +
                  "way between swingMinDegrees and swingMaxDegrees, or the tilt's own share (tiltTurnShare) if that is more. " +

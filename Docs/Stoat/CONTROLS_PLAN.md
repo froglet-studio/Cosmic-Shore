@@ -252,7 +252,7 @@ No fifth icon for "aim": the reticle is the aim's display, and the right-stick h
 | `aimEaseSeconds` / `aimReturnSeconds` | 0.12 s (0.08 before decision 11) / 0.15 s | the reticle's ease while aimed, and back to rest when the stick is let go |
 | `aimDeadZone` | 0.2 (0.15 before decision 11) | below this the stick is at rest |
 | `aimCurve` | 1.5 (new, decision 11) | the right stick's response curve: the tilt past the dead zone raised to this power (1 = in proportion) |
-| `aimFrame` | Camera | Camera (up on the stick is up on the screen) or Hull (the hull's own right / up) |
+| `aimFrame` | Hull (Camera before decision 20) | Hull (stick up is the hull's up, around its nose, at any heading) or Camera (the camera's right / up; mirrors when the camera is not behind the hull) |
 
 And in `StoatSwingReticleConfigSO` (look only): `aimAlpha` 0.55, `aimFailAlpha` 0.25, `aimHorizonScale` 3,
 `aimForecastSqueeze` 0.5 (the turn the forecast assumes before RT is touched: half way, 97.5°).
@@ -704,6 +704,28 @@ Yash confirmed the artifact and said "all recommended, let's play it", with two 
       15), `swingCorrectRateCut` (higher slows the turn harder the moment you push), `swingCorrectTailCut`.
     - Not changed: the stick's own steering in a swing stays a fixed rate (`swingSteerGain`); it also steers out of the
       swing's plane, so scaling it with the hole's rate would change ordinary steering.
+
+20. **The reticle is read in the vessel's own frame** (Yash, 2026-12-13: "if we rotate 180 degree from the previous
+    direction ... the input of up points the reticle downward, entire input directions get flipped in right thumb
+    stick. We need to make it calculate based on vessel's forward").
+    - **Cause.** `aimFrame` was Camera: the reticle's right and up were `Camera.main`'s, carried into the hull's
+      frame. That is right only while that camera sits behind the hull with the hull's up. Whenever it does not (it
+      trails a swing, or `Camera.main` is not the rig that follows this hull) the stick's directions lean, and with
+      the camera facing back along the nose they mirror.
+    - **Fix.** `aimFrame` is Hull, in the asset and as the field's default: stick up is the hull's up and stick right
+      its right, on the plane across its nose (`StoatSlingMath.AimPlaneAxes`, asked every frame from the hull's
+      rotation now). The same stick gives the same offset at any heading, pitch or roll, so nothing changes as the
+      hull passes vertical. The chase camera follows the hull's rotation, so once it has settled behind the hull
+      stick up is up on the screen too; while it still trails a sharp swing the reticle stays true to the hull, not
+      to the screen.
+    - **What already used the hull's frame, unchanged:** the rest place (on the nose line), the placed hole, the
+      straight share and the reticle's drawing all read the one hull-frame offset; a remote peer reads the owner's.
+      The AI's aim was never the stick's.
+    - **Not changed: the Lookout's omni hunt reticle.** It shares no code with this. It picks on the screen, in the
+      look-around camera's own frame, which is the view the stick is turning there.
+    - Tests: `TheSameStick_IsTheSamePlaceInTheVesselsFrame_AtAnyHeadingPitchOrRoll` (headings 0, 90, 180, half and
+      full pitch loops, either side of vertical, rolls of 90 and 180, a mixed pose) and
+      `TheCamerasFrame_IsWhatFlipped_AndTheShippedSettingIsTheHulls`. Not flown.
 
 ---
 

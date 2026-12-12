@@ -475,10 +475,28 @@ namespace CosmicShore.Gameplay
         /// <summary>The frame the right stick's aim is read in (<c>StoatSlingConfigSO.aimFrame</c>).</summary>
         public enum AimFrame
         {
-            /// <summary>The camera's right and up: up on the stick is up on the screen, even while the hull banks.</summary>
+            /// <summary>The camera's right and up. Retired as the shipped setting (Yash, 2026-12-13): whenever the camera is
+            /// not behind the hull the stick's directions come out wrong, mirrored when it faces the other way.</summary>
             Camera = 0,
-            /// <summary>The hull's own right and up.</summary>
+            /// <summary>The hull's own right and up, around its nose: the same stick, the same place, at any heading.</summary>
             Hull = 1,
+        }
+
+        /// <summary>
+        /// The reticle plane's right and up in the HULL's frame (Yash, 2026-12-13: "if we rotate 180 degree ... the input
+        /// of up points the reticle downward ... we need to make it calculate based on vessel's forward").
+        /// <see cref="AimFrame.Hull"/>, or no view: the hull's own right and up, whatever the hull's rotation and wherever
+        /// the camera is, so nothing can flip. <see cref="AimFrame.Camera"/>: <paramref name="view"/>'s right and up
+        /// carried into the hull's frame, which mirror once the view faces back along the nose.
+        /// </summary>
+        public static void AimPlaneAxes(AimFrame frame, Quaternion hull, bool hasView, Quaternion view, out Vector3 right, out Vector3 up)
+        {
+            right = Vector3.right;
+            up = Vector3.up;
+            if (frame != AimFrame.Camera || !hasView) return;
+            var toHull = new Quaternion(-hull.x, -hull.y, -hull.z, hull.w); // a rotation's inverse
+            right = toHull * (view * Vector3.right);
+            up = toHull * (view * Vector3.up);
         }
 
         /// <summary>The angle each hole pulls for this frame (<see cref="SwingPull.Want"/>), from how evenly the two pull now.</summary>

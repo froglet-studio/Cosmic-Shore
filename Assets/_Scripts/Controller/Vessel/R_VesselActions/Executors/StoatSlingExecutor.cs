@@ -944,7 +944,7 @@ namespace CosmicShore.Gameplay
         float AimStraight() => StoatSlingMath.AimStraight(_aimLocal, config.AimSideMax, config.AimReach(_status), config.AimBendFullTilt);
 
         /// <summary>
-        /// One frame of the aim. The right stick's POSITION is the reticle's place, in the camera's frame, for the person
+        /// One frame of the aim. The right stick's POSITION is the reticle's place, in the hull's own frame, for the person
         /// flying this hull here; let go and it eases back to rest, on the nose line
         /// (<see cref="StoatSlingMath.AimTarget"/>, <see cref="StoatSlingMath.AimEase"/>, <see cref="StoatSlingMath.AimOffset"/>); an autopilot aims in
         /// <see cref="AutopilotSwing"/>. The owner publishes the result (and whether a touch hold places on its lift) on
@@ -972,14 +972,11 @@ namespace CosmicShore.Gameplay
                 // the stick, and the hole belongs where the thumb was.
                 if (!(atRest && _hold.Holding && _hold.OnLift))
                     _aim = StoatSlingMath.AimEase(_aim, target, Time.deltaTime, atRest ? config.AimReturnSeconds : config.AimEaseSeconds);
-                Vector3 right = Vector3.right, up = Vector3.up;
+                // The hull's own right and up (aimFrame Hull, Yash 2026-12-13): the same stick is the same place at any
+                // heading. The Camera setting reads the view instead, and mirrors when the view is not behind the hull.
                 var view = config.AimFrame == StoatSlingMath.AimFrame.Camera ? Camera.main : null;
-                if (view)
-                {
-                    var toHull = Quaternion.Inverse(hull.rotation);
-                    right = toHull * view.transform.right;
-                    up = toHull * view.transform.up;
-                }
+                StoatSlingMath.AimPlaneAxes(config.AimFrame, hull.rotation, view, view ? view.transform.rotation : Quaternion.identity,
+                    out var right, out var up);
                 _aimLocal = StoatSlingMath.AimOffset(_aim, right, up, config.AimAhead, config.AimSideMax, config.AimReach(_status));
                 _placesOnLift = config.TouchPlacesOnLift && input.ActiveInputDevice == InputDeviceType.Touch;
             }
