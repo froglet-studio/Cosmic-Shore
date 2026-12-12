@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-11-new-top-entry-update-0-4-vessels-retuned-3ad62b",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-11T12:38:44+00:00",
+  "area": "What's new window",
+  "summary": "New top entry Update 0.4 (Vessels retuned: eleven vessels' element changes, the vessel's flower, seat invites, Maelstrom waiting-on, voyage prices); the Also list now flows into two columns past four lines so the entry fits above the foot.",
+  "why": "Loop Atlas era.meta Proposed: announce the meta turn in the What's new window; Garrett 2026-12-11 overnight build",
+  "branch": "claude/atlas-whats-new-vessels",
+  "commit": "70fe18e82",
+  "paths": [
+    "Assets/Resources/WhatsNew.asset",
+    "Assets/_Scripts/UI/Modals/WhatsNewModal.cs"
+  ]
+}

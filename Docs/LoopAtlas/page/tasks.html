@@ -766,7 +766,7 @@ async function boot() {
   fromHash(); render();
   if (!window.claude || !window.claude.use) return;
   S.connected = true;
-  const [db, user, sample] = await Promise.all([window.claude.use('db'), window.claude.use('user'), window.claude.use('sample').catch(() => null)]);
+  const [db, user, sample] = await Promise.all([window.claude.use('db').catch(() => null), window.claude.use('user').catch(() => null), window.claude.use('sample').catch(() => null)]);  // a refused one is null, never an unhandled error
   S.sample = sample || null; S.db = db || null; S.user = user || null;
   if (user) { try { S.me = await user.me(); } catch (e) {} }
   render();

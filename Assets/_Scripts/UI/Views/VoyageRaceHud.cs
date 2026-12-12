@@ -106,6 +106,7 @@ namespace CosmicShore.UI
             BuildPrompt();
             BuildBank();
             BuildFeel();
+            BuildCalls();
         }
 
         void BuildStrip()
@@ -296,6 +297,7 @@ namespace CosmicShore.UI
             DrawPrompt();
             DrawBank();
             DrawFeel();
+            DrawCalls();
         }
 
         void Slide(int i, float dt)
@@ -426,12 +428,16 @@ namespace CosmicShore.UI
             _key.Clear();
             foreach (var a in arks)
                 _key.Append(a.Name).Append('|').Append(a.Hold).Append('|').Append(Mathf.RoundToInt(a.Hull * 100f)).Append('|')
-                    .Append(a.Route).Append('|').Append(a.Out).Append(';');
+                    .Append(a.Route).Append('|').Append(a.Out).Append('|').Append(a.People).Append(';');
             string key = _key.ToString();
             if (key == _rowsKey) return;
             _rowsKey = key;
             Clear(_rows);
             float outLine = _def ? _def.ArkRace.OutLine : 0.25f;
+            // Squads racing their own Arks (HUD C): each row says how many people race for her.
+            int people = 0;
+            foreach (var a in arks) people += a.People;
+            bool squads = people > 1;
             float y = 0f;
             for (int k = 0; k < arks.Length; k++)
             {
@@ -451,7 +457,9 @@ namespace CosmicShore.UI
                 name.text = a.Name ?? string.Empty;
                 if (a.You) name.fontStyle = FontStyles.Bold;
                 Place(_kit.Text(row, 14, a.Out ? ink : VoyageHudColors.Second, TextAlignmentOptions.Left), 46f, 28f, 180f, 18f).text =
-                    a.Route ?? string.Empty;
+                    squads && a.People > 0
+                        ? TemplateText.Fill(_lines.RaceBoardRoutePeople, "route", a.Route ?? string.Empty, "count", a.People.ToString())
+                        : a.Route ?? string.Empty;
 
                 // The hull, the out line marked on it.
                 float hull = Mathf.Clamp01(a.Hull);

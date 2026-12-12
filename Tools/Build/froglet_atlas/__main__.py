@@ -8,6 +8,8 @@
   python3 Tools/Build/froglet_atlas self-test        # the checks refuse what they must
   python3 Tools/Build/froglet_atlas terms [--write] [--strict]   # the glossary (Docs/LoopAtlas/glossary.yaml)
   python3 Tools/Build/froglet_atlas schemes [--write]  # colour schemes: the game's colour sets on every page
+  python3 Tools/Build/froglet_atlas know DIR         # the dictionary's lookup files for a built site (web/KNOW.md)
+  python3 Tools/Build/froglet_atlas music DIR        # the game's soundtrack for the website's player, in DIR/music/
 
 Contract: Docs/LoopAtlas/VIEWS.md. Words: Docs/LoopAtlas/GLOSSARY.md. How to add a view, lens, workbench or tool:
 Docs/LoopAtlas/CONTRIBUTING.md.
@@ -687,6 +689,23 @@ def write_web_extras(html_dir: Path, code: Path, model) -> None:
         idx["web"] = True
         idx.pop("pics", None)
         aj.write_text(json.dumps(idx, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    app = fa.ATLAS / "web" / "app"  # the website front end (web/WEBSITE.md): /app/, reading the same views/ files
+    if app.exists():
+        shutil.rmtree(html_dir / "app", ignore_errors=True)
+        shutil.copytree(app, html_dir / "app")
+        idx = html_dir / "app" / "index.html"
+        idx.write_text(idx.read_text(encoding="utf-8").replace('<meta name="atlas-base" content="">',
+                                                               '<meta name="atlas-base" content="../">', 1), encoding="utf-8")
+        try:  # the game's soundtrack for the website's player (froglet_atlas/music.py); the site works without it
+            from froglet_atlas import music  # noqa: PLC0415
+            music.write(html_dir / "app")
+        except Exception as e:  # noqa: BLE001
+            print(f"app/music not written: {e}")
+    try:  # the dictionary: every record by id, the search index and the glossary for /api/find, /api/node, /mcp
+        from froglet_atlas import know  # noqa: PLC0415
+        know.write(html_dir)
+    except Exception as e:  # noqa: BLE001  the site works without it; the lookup API answers 503
+        print(f"know/ not written: {e}")
     files = [f for f in html_dir.rglob("*") if f.is_file()]
     big = [f for f in files if f.stat().st_size > 25 * 1024 * 1024]
     print(f"web site: {len(files)} files, {sum(f.stat().st_size for f in files) / 1e6:.0f} MB"
@@ -907,10 +926,22 @@ def self_test() -> int:
     pv.lens_add("effort-hours", "E", {"f:Assets/_Scenes/MinigameSharkHunt.unity": 3.0},
                 by={"f:Assets/_Scenes/MinigameSharkHunt.unity": {"P:X": 3.0}})
     gm.add("G:SharkHunt", "game", "Shark Hunt", "games")
-    workedon.apply([pv, gm])
+    workedon.apply([pv, gm], team={"x": "X", "xhandle": "X"})
     got = (pv.records["P:X"].get("r", {}).get("builtGames") == ["G:SharkHunt"]
            and gm.records["G:SharkHunt"].get("r", {}).get("builtBy") == ["P:X"] and not validate(pv))
     print(("  ok   " if got else "  FAIL ") + "worked on: a person's changed scene leads to the game card, and back")
+    ok &= got
+    pv, gm = fa.View("people", "People", "people"), fa.View("games", "Games", "games")
+    pv.add("P:X", "person", "X", "people")
+    f = "f:Assets/_Scenes/MinigameSharkHunt.unity"
+    pv.lens_add("effort-hours", "E", {f: 9.0},
+                by={f: {"P:X": 2.0, "P:xhandle": 2.0, "P:unattributed": 3.0, "P:someone": 1.0, "P:octo": 1.0}})
+    gm.add("G:SharkHunt", "game", "Shark Hunt", "games")
+    workedon.apply([pv, gm], team={"x": "X", "xhandle": "X"})
+    g = gm.records["G:SharkHunt"]
+    got = (g["r"]["builtBy"] == ["P:X"] and g["rn"]["builtBy"] == ["4.0 h"]
+           and ["Others who worked on it", "other contributors (2), 2.0 h"] in g.get("f", []))
+    print(("  ok   " if got else "  FAIL ") + "worked on: a GitHub login maps to its person, unattributed is dropped, the rest are other contributors")
     ok &= got
     from froglet_atlas import history_snapshot as hsnap  # noqa: PLC0415
     lz = {"effort": {"d:A/B": 2.0, "lane:x": 1.0}, "top": {"d:A": "Yash"}}
@@ -1127,8 +1158,8 @@ def self_test() -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="froglet_atlas", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "fetch-history", "insights", "labs", "list", "schemes", "self-test", "terms", "visuals"])
-    ap.add_argument("who", nargs="?", help="access: one person, by name or id")
+    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "fetch-history", "insights", "labs", "list", "schemes", "self-test", "terms", "visuals", "know", "music"])
+    ap.add_argument("who", nargs="?", help="access: one person, by name or id; know: the built site's folder")
     ap.add_argument("--write", action="store_true", help="terms: rewrite GLOSSARY.md from glossary.yaml; schemes: regenerate page/schemes.html and sync every page")
     ap.add_argument("--strict", action="store_true", help="terms: fail on any phrase to avoid; canon: fail on a departure no finding carries")
     ap.add_argument("--only", help="comma-separated view generators to run")
@@ -1161,6 +1192,12 @@ def main(argv=None) -> int:
     if a.cmd == "terms":
         from froglet_atlas import glossary
         return glossary.run(write=a.write, strict=a.strict)
+    if a.cmd == "know":  # the dictionary's lookup files (know.py, web/KNOW.md) for a site already built
+        from froglet_atlas import know  # noqa: PLC0415
+        return know.main([a.who] if a.who else [])
+    if a.cmd == "music":  # the game's soundtrack for the website's player (music.py, web/WEBSITE.md): DIR/music/
+        from froglet_atlas import music  # noqa: PLC0415
+        return music.main([a.who] if a.who else [])
     if a.cmd == "fetch-history":  # the committed history snapshot (history_snapshot.py): People, Time, Worked on
         from froglet_atlas import history_snapshot  # noqa: PLC0415
         return history_snapshot.run(github=not a.no_github)

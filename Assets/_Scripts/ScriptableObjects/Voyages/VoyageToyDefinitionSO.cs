@@ -125,6 +125,22 @@ namespace CosmicShore.ScriptableObjects
                                  "as the Ark Race.")]
         string[] groundedVoyages = { };
 
+        [SerializeField, Tooltip("Voyage types archived: kept whole (templates, rules, tests, saved records) but shown nowhere " +
+                                 "- not on the quay, not as a HyperSea pin, not in the crew's locked voyages - and refused at " +
+                                 "launch. Shombith, 2026-12-08: \"archive all the other voyages except the ark racing and stop " +
+                                 "showing them in the UI\". Take a type out of the list to bring it back. Sail home (job.return) " +
+                                 "is never archived: it is the way back, not a voyage.")]
+        string[] archivedVoyageTypes =
+        {
+            SalvageJobId, NamedVoyage.EscortType, BountyJobId, HoldJobId, HeistJobId, LeviathanJobId, CrystalRunJobId,
+        };
+
+        /// <summary>The Bounty voyages' type (Milestone 2: a rival crew to run down).</summary>
+        public const string BountyJobId = "job.bounty.crew";
+
+        /// <summary>The Hold the Core voyages' type (Milestone 2).</summary>
+        public const string HoldJobId = "job.defence.aid";
+
         /// <summary>The Tollmoor Crossing: a named escort until 2026-11-29 (grounded), the Ark Race since 2026-11-30
         /// (Shombith: "Build this and replace it with Tollmoor crossing").</summary>
         public const string TollmoorCrossingId = "voyage.race.tollmoor";
@@ -504,6 +520,27 @@ namespace CosmicShore.ScriptableObjects
                                                   "(0 = she stays at anchor; her escorts hunt either way).")]
         float heistChaseSpeed = 40f;
 
+        [Header("Voyage - The Lamplighter at Lastlight (Docs/Voyages/LAMPLIGHTER.md; Shombith 2026-12-08)")]
+        [SerializeField, Tooltip("What the Lamplighter asks at each difficulty, 1 first: crystals of each element a mend " +
+                                 "banks in her, loose crystals her burst hold spilled across the cell, the share of her hull " +
+                                 "already gone, the hull share a strip breaks her at, what her hold bursts with then, and the " +
+                                 "seconds before the Dark takes her.")]
+        VoyageLamplighterPlan[] lamplighter = VoyageLamplighterPlan.Defaults();
+
+        [SerializeField, Range(20f, 400f), Tooltip("Mend: how close a seat flies to her centre to bank what it carries in " +
+                                                   "her hold, u.")]
+        float lampBankRadius = 180f;
+
+        [SerializeField, Range(10f, 200f), Tooltip("Strip: how close a seat flies to her loose Lamp to take it, u.")]
+        float lampGrabRadius = 45f;
+
+        [SerializeField, Range(0.5f, 1.2f), Tooltip("Her hull length against the squad's Ark (a merchant Ark, full size).")]
+        float lampArkScale = 1f;
+
+        [SerializeField, Tooltip("Strip: the artifact her Lamp is in the squad's hold once banked (an artifact id, " +
+                                 "Assets/_SO_Assets/Pilots/Artifacts). Empty: the Lamp is no artifact.")]
+        string lampArtifact = "artifact.aegis";
+
         [Header("Voyage - Ark Race (Docs/Voyages/ARK_RACE.md; Shombith 2026-11-30)")]
         [SerializeField, Tooltip("The Ark Race's numbers (one difficulty, the recommended one): the count, the Gullfold stop, " +
                                  "the Gullbone bank window from the first arrival, the out line, the pace from the hull, and " +
@@ -816,6 +853,23 @@ namespace CosmicShore.ScriptableObjects
             return false;
         }
 
+        /// <summary>True when the voyage type <paramref name="type"/> (a job template id, or
+        /// <see cref="NamedVoyage.EscortType"/>) is archived (<see cref="archivedVoyageTypes"/>). Sail home never is.</summary>
+        public bool IsArchived(string type)
+        {
+            if (string.IsNullOrEmpty(type) || type == VoyageRules.ReturnJobId || archivedVoyageTypes == null) return false;
+            foreach (var id in archivedVoyageTypes)
+                if (id == type) return true;
+            return false;
+        }
+
+        /// <summary><see cref="IsArchived"/> on the shipped settings; with no settings asset nothing is archived.</summary>
+        public static bool Archived(string type)
+        {
+            var settings = Load();
+            return settings && settings.IsArchived(type);
+        }
+
         /// <summary><see cref="IsGrounded"/> on the shipped settings; with no settings asset nothing is grounded.</summary>
         public static bool Grounded(string voyageId)
         {
@@ -843,11 +897,12 @@ namespace CosmicShore.ScriptableObjects
             return !settings || settings.OffersFillFromSquad;
         }
 
-        /// <summary><see cref="IsJobOpen"/> on the shipped settings; with no settings asset every job is open.</summary>
+        /// <summary><see cref="IsJobOpen"/> on the shipped settings, and its type not archived; with no settings asset every
+        /// job is open.</summary>
         public static bool JobSails(VoyageJob job)
         {
             var settings = Load();
-            return job != null && (!settings || settings.IsJobOpen(job));
+            return job != null && (!settings || !settings.IsArchived(job.TemplateId) && settings.IsJobOpen(job));
         }
 
         public float WingmateLeash => wingmateLeash;
@@ -948,6 +1003,12 @@ namespace CosmicShore.ScriptableObjects
         public float HeistBankRadius => heistBankRadius;
         public float HeistArkScale => heistArkScale;
         public float HeistChaseSpeed => heistChaseSpeed;
+        /// <summary>What the Lamplighter asks at <paramref name="difficulty"/> (1-9).</summary>
+        public VoyageLamplighterPlan Lamplighter(int difficulty) => VoyageLamplighterPlan.At(lamplighter, difficulty);
+        public float LampBankRadius => lampBankRadius;
+        public float LampGrabRadius => lampGrabRadius;
+        public float LampArkScale => lampArkScale;
+        public string LampArtifact => lampArtifact;
         /// <summary>The Ark Race's plan (one difficulty).</summary>
         public VoyageArkRacePlan ArkRace => arkRace.Clamped();
         public float RaceLaneSpread => raceLaneSpread;
