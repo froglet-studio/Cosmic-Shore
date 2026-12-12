@@ -24,7 +24,8 @@ AUTHORITY = {"locked", "decided", "stated", "derived"}
 SEVERITY = {"high", "medium", "low"}
 CHECKS = {"element-grammar": "Every element slot reads as its element, and the Codex matches the ability maps",
           "faction-work": "Every founding faction does its type's work; every type has its designed work",
-          "ledger-duplicates": "No rule is said twice in the principles ledger"}
+          "ledger-duplicates": "No rule is said twice in the principles ledger",
+          "canon-ownership": "The README says canon is Froglet's; no lore, canon or pilot file grants an open license"}
 DUP_JACCARD = 0.4
 
 
@@ -227,8 +228,37 @@ def check_ledger_duplicates(c: dict, repo: Path = fa.REPO) -> list[dict]:
     return obs
 
 
+# law:canon-is-froglets (OWNERSHIP.md): the README says which layer is open, and no canon file grants a license.
+OWNERSHIP_DIRS = ("Docs/Lore", "Docs/Canon", "Docs/Pilots")
+OPEN_GRANT = re.compile(r"creativecommons\.org/(licenses|publicdomain)|SPDX-License-Identifier:\s*\S"
+                        r"|^\s*\"?licen[cs]e\"?\s*:\s*\"?(CC|MIT|Apache|GPL|BSD|Unlicense|public)", re.I | re.M)
+
+
+def check_canon_ownership(c: dict, repo: Path = fa.REPO) -> list[dict]:
+    obs = []
+    readme = repo / "README.md"
+    if "Docs/Canon/OWNERSHIP.md" not in (readme.read_text(encoding="utf-8") if readme.exists() else ""):
+        obs.append({"check": "canon-ownership", "target": "f:README.md",
+                    "text": "the README does not say that the HyperSea's canon is Froglet's (link Docs/Canon/OWNERSHIP.md)"})
+    for d in OWNERSHIP_DIRS:
+        for p in sorted((repo / d).rglob("*")) if (repo / d).exists() else []:
+            if not p.is_file():
+                continue
+            rel = p.relative_to(repo).as_posix()
+            if p.name.upper().startswith(("LICENSE", "LICENCE", "COPYING")):
+                obs.append({"check": "canon-ownership", "target": f"f:{rel}", "text": "a license file inside canon"})
+                continue
+            if p.suffix.lower() not in {".md", ".yaml", ".yml", ".json", ".txt", ".html"}:
+                continue
+            m = OPEN_GRANT.search(p.read_text(encoding="utf-8", errors="ignore"))
+            if m:
+                obs.append({"check": "canon-ownership", "target": f"f:{rel}",
+                            "text": f"grants or names an open license on canon: {m.group(0).strip()[:60]!r}"})
+    return obs
+
+
 RUNNERS = {"element-grammar": check_element_grammar, "faction-work": check_faction_work,
-           "ledger-duplicates": check_ledger_duplicates}
+           "ledger-duplicates": check_ledger_duplicates, "canon-ownership": check_canon_ownership}
 
 
 def run_checks(c: dict, repo: Path = fa.REPO) -> dict[str, list[dict]]:
