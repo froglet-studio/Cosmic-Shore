@@ -7399,6 +7399,98 @@ carried both; `auto` after `on` kept both with the window; `off` then `auto` lef
 standing and set the new one drifting again; 0 B allocated in 6,000 frames of both sweeps. Not
 run: the cell itself, in the editor.
 
+### 37.15 The breathing crystal — struts glide in symmetric sets and cages decide the states (Dec 2026)
+
+Garrett, 2026-12-11, of the browser model: *"these are exactly what I want. the look is perfect"*,
+then *"now port the breathing crystal into the game so [it] can be spawned in the matrix and
+appears with 3 of each element in their own cell in the cell selector."* Earlier in the same
+thread: *"we will want to keep the original and also have these"* — so this is a NEW species beside
+the quasicrystal flora, whose lattice, offset constant and behaviour are untouched.
+
+**What it is.** One plant is one whole crystal of the same lattice (37.1), cut with its window
+centred on the founder. The window slides out and back along a five-fold ray, then a three-fold,
+then a two-fold, and the struts follow it:
+
+- **Struts move, and only then change state.** A strut whose place closes glides to a place of the
+  same axis that has just opened, within 2.6 edge lengths; it never turns. A strut with no such
+  place sinks into the lattice node its plant-of-origin would have had as a heart, and one with no
+  strut to receive rises out of that node. Struts set off in whole symmetric sets: five on the
+  five-fold breath, three on the three-fold, two on the two-fold.
+- **Cages decide the states.** An edge of a complete rhombic triacontahedron (60 edges) and an edge
+  of a complete rhombic icosahedron (40 edges) each wear a state, bare otherwise, and a strut takes
+  its new state when it arrives. Garrett, 2026-12-11: triacontahedra make DANGER and icosahedra
+  make SHIELD (the other way round raised more shields per second);
+  `BreathingCrystalConfigSO.triacontahedraMake` / `icosahedraMake` swap them. All six transitions
+  between the three states occur every lap.
+- **The loop closes.** After 69.4 s the crystal is strut for strut and state for state what it was.
+
+**The numbers** (`python3 Tools/Build/breathing_crystal_bake.py`):
+
+| | |
+|---|---|
+| struts at rest / at the fullest moment | 2,766 / 2,876, on 4,096 places |
+| at rest: bare / shield / danger | 1,136 / 165 / 1,465 |
+| growth | 4,601 entries over 14.9 s of timeline |
+| loop | 69.4 s, 14,776 entries (213 a second): 3,408 glides, 890 rises, 890 sinks, 9,588 state changes |
+| table | 242 KB, one copy for every crystal in the game |
+
+**How it runs.** Nothing is decided at play time.
+
+- `Tools/Build/breathing_crystal_bake.py` computes the whole life once and checks itself: at eight
+  checkpoints the struts are exactly the lattice's (none missing, none extra), a per-strut replay
+  never contradicts itself, and the loop closes. `author_breathing_crystal_assets.py` packs it as
+  `Resources/BreathingCrystalTable.bytes` (`BreathingCrystalTable`, checksummed; a damaged file is
+  refused and the species simply does not grow).
+- `BreathingCrystalPlayer` is a cursor on that table: growth once, then the loop for ever. It
+  holds one byte a place and allocates nothing.
+- `BreathingCrystalFlora` (a `Flora`) turns the cursor's four orders into prisms: stand up, draw
+  in, glide, wear. A glide moves the transform, collider and spatial index at once and stamps the
+  existing flight stamp so only the picture travels; a sink is the existing suction stamp into the
+  node, then the pool; a state is `PrismStateManager.SetAmbientShield` / the new
+  `SetAmbientDanger`, silent, with the shield folding and not shattering (PRISM_ANIMATION 4.8.3).
+- `BreathingCrystals` is the one driver. Each frame it gives every crystal the same slice of
+  timeline inside a time budget (`frameBudgetMs`, 1 ms) and an order budget; a crystal that runs
+  out holds its clock at that moment and carries on next frame, so an overloaded device sees a
+  slower breath, never a torn one. A symmetric set of moves is never split; a burst of state
+  changes may be. New prisms are rationed (`newStrutsPerSecond`, 300) and crystals grow one after
+  another. The `breathe` console command (`on | off | auto | pace <n> | weight <0..1>`) reports and
+  steers it; `breathe pace 0` holds every crystal still.
+
+**What it is not.** It grows no spindles and does not sway: it stands on its struts and one
+heart at the founder (`LifeForm.DiesWithoutSpindles`). Its element shapes its struts and sets its
+lattice scale exactly as the quasicrystal's does, but the element's own armour laws are off
+(`Flora.ElementArmsLeaves`): the cages are the only thing that arms or shields a strut. It never
+seeds a daughter. A strut a pilot destroys is regrown out of its node a few at a time
+(`regrowPerTick`); a strut a pilot carries off is let go. Killing the heart kills the crystal as
+any plant.
+
+**Where it is.**
+
+- **Spawn Matrix:** a `Breathing Crystal` row with the four element stations
+  (`Lifeforms/Breathing Crystal Flora {Element}.asset`, three alive at most per element).
+- **Cell Selector:** `Breathing Crystals`, twelve crystals and no fauna, three of each element. The
+  twelve stand on the vertices of an icosahedron at 0.62 of the membrane radius; each element takes
+  the three corners of one face (Charge, Mass, Space, Time on four faces that share no vertex).
+  Space and Mass are about 270 u in radius, Charge and Time about 140 u.
+
+**Verified outside Unity only.** The bake's own checks pass. Against the shipped sources under
+stand-ins: the C# table and cursor reproduce the Python reference after growth and after each of
+three laps; the five logic tests of `BreathingCrystalTests` pass; and the flora, the driver and the
+cursor together, with twelve crystals (34,000 struts), a creation delay like the game's and a
+vandal destroying a prism every few frames for thirty seconds, end with every place the timeline
+fills holding one prism in the state its cage asks, none anywhere else, 0 B allocated over 1,200
+breathing frames, twelve crystals grown 2.4 minutes after the first is planted (one alone: 11.5 s).
+That run found and fixed one real fault: a strut destroyed while sinking could be handed out again
+by the pool and then released from under its new owner. `unity_refcompile` shows no error in any
+changed file, player and editor. **Not run:** anything in the editor — the look, a glide or a
+fold on a real prism, the profiler, a device. The dials ship unprofiled.
+
+**Known limits.** A glide's collider is at the destination from its first frame. The cell's
+density grids are not re-filed by a glide. A strut gliding across the edge of the view may pop,
+because culling uses where it is going. A shield draws as a long octahedron (PRISM_ANIMATION 4.8),
+so a shielded icosahedron may read as a tangle. Nearly half a crystal is danger prisms. Twelve
+crystals are 34,000 prisms in one cell.
+
 ---
 
 ## 38. TIME breeds faster — the second elemental law (Aug 2026)

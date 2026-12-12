@@ -345,12 +345,17 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            if (spindleTracker.IsEmpty())
+            if (DiesWithoutSpindles && spindleTracker.IsEmpty())
             {
                 dying = true;
                 Die();
             }
         }
+
+        /// <summary>A lifeform with no spindle left is dead: its limbs are what hold it together. False only for a
+        /// species that grows no limbs at all and stands on its health prisms alone (the breathing crystal,
+        /// Docs/ECOSYSTEM.md 37.15), which would otherwise die the moment it was planted.</summary>
+        protected virtual bool DiesWithoutSpindles => true;
 
         /// <summary>
         /// Die exactly once, from a path that did not come through <see cref="CheckIfDead"/> or <see cref="Jousted"/>

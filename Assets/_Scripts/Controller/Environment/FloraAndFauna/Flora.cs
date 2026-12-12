@@ -509,6 +509,11 @@ namespace CosmicShore.Gameplay
             ArmLeaf(healthPrism);
         }
 
+        /// <summary>Does this plant's ELEMENT arm its leaves (Charge: every prism danger)? False only for a species
+        /// whose prism states are decided by something else entirely and would be overwritten by it: the breathing
+        /// crystal's are its cages' (Docs/ECOSYSTEM.md 37.15).</summary>
+        protected virtual bool ElementArmsLeaves => true;
+
         /// <summary>
         /// THE CHARGE LAW (<see cref="ElementalArmour.ArmsEveryPrism"/>, Docs/ECOSYSTEM.md §65): every prism a CHARGE
         /// plant lays is a danger prism - not only the few its species authors (a gyroid's octagon ring). Every family
@@ -518,6 +523,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         protected void ArmLeaf(HealthPrism healthPrism)
         {
+            if (!ElementArmsLeaves) return;
             if (!healthPrism || !ElementalArmour.ArmsEveryPrism(Element)) return;
             if (healthPrism.prismProperties is null || healthPrism.prismProperties.IsDangerous) return;
             healthPrism.prismProperties.IsDangerous = true;
