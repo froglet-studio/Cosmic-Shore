@@ -17,6 +17,8 @@ drafted for us.**
 | **Terms of Sale (virtual items)** | **Only if we sell tokens** | Draft written → counsel reviews | Public URL, linked from store page | Draft written, **on hold pending DLC-vs-tokens** |
 | **Refund policy** | Steam's applies to the app | Us, for the spent-token case | Same page as terms of sale | Covered in the terms draft |
 | **Support contact** | Yes (Steam requires one) | Garrett/Caleb | Steam store page | Checklist F2 |
+| **Fan content policy** | Yes, before inviting fan work at scale (`Docs/Canon/OWNERSHIP.md`) | Draft written → counsel reviews | Public URL on froglet.games once approved | Draft held privately, not in this public repo (2026-12-12) |
+| **Canon contributor agreement** | Yes, before any player or contributor text can become canon (`Docs/Canon/STAGE_GATES.md`) | Outline written → counsel drafts | Shown once before a first canon submission | Outline held privately (2026-12-12) |
 
 **The privacy policy is required whether or not we ever sell anything** — the game already collects
 analytics, crash reports, and Cloud Save data. It is checklist item F1 and it blocks launch.

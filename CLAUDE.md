@@ -1,5 +1,13 @@
 # CLAUDE.md — Cosmic Shore / Froglet Inc.
 
+## Froglet's first rule: the canon of the HyperSea is Froglet's (LOCKED, Garrett, 2026-12-12; outranks everything)
+
+Code is open (MIT, publicly readable, only the team writes). Fan works are welcome and fans must never fear trouble.
+The one thing Froglet owns and controls is the canon: the HyperSea's story, world, characters, names and marks. Never
+put canon under an open license (no Creative Commons, no CC0, no MIT on lore); nothing becomes canon except through the
+final gate (`Docs/Canon/STAGE_GATES.md`); unreleased canon stays out of public repos. Full text:
+[`Docs/Canon/OWNERSHIP.md`](Docs/Canon/OWNERSHIP.md). When a change would break it, stop and ask Garrett.
+
 ## Prime Directive
 
 You are expected to work autonomously and persistently. Complete the entire task before stopping. Do not pause to ask for confirmation, approval, or clarification unless you are genuinely blocked on ambiguous requirements. If you encounter an error, debug and fix it yourself — attempt at least 3 different approaches before reporting the issue. Do not checkpoint, summarize progress, or ask "should I continue?" mid-task. Continue until all steps are done or you hit a hard wall.

@@ -662,3 +662,45 @@ findings:
     suggest: >-
       Answer the Lore Bible's list by number (it covers most of the others); move each yes to canon in world.yaml.
     check: null
+
+  - id: finding:lore-under-code-license
+    title: Lore sits in public repositories whose only license is MIT
+    kind: question
+    law: law:canon-is-froglets
+    severity: high
+    says: >-
+      The MIT license covers "the Software and associated documentation files". Until 2026-12-12 the READMEs said only
+      that the code is MIT, and the repositories also hold lore (the Lore Bible, the Etherion Laws, world.yaml, pilot
+      and callsign pages; Tumult's public canon file). A reader could take MIT to cover that lore too. The READMEs now
+      say the story, world, characters, names and marks are Froglet's, all rights reserved, but what the earlier
+      wording granted, and whether the LICENSE file itself should name its scope, is a question for counsel.
+    evidence:
+      - {id: f:LICENSE, at: '2023', says: 'MIT, "Froglet Games, Inc.", covering the Software and associated documentation files.'}
+      - {id: f:Docs/Lore/HyperSea/README.md, at: '2026-12-11', says: 'The Lore Bible, Fact Sheet, Etherion Laws and Tumult World Model are kept as repo copies.'}
+      - {id: f:Docs/Canon/OWNERSHIP.md, at: '2026-12-12', says: 'Canon is never under an open license; READMEs state the split.'}
+    targets: [f:LICENSE, f:README.md, f:Docs/Lore/HyperSea/README.md]
+    suggest: >-
+      Ask counsel: (1) does a scope line in LICENSE (code only) or a separate NOTICE do more than the README notice;
+      (2) whether lore already published needs any further step; (3) which legal name to use (LICENSE says
+      "Froglet Games, Inc.", README and Docs/Legal say "Froglet Inc."). Keep unreleased story out of public repos.
+    check: null
+
+  - id: finding:canon-contributions-without-terms
+    title: Players and contributors can send canon before any contributor terms exist
+    kind: gap
+    law: law:canon-is-froglets
+    severity: high
+    says: >-
+      Tumult's web game turns player notes into proposed canon records, and its CONTRIBUTING invites event text,
+      briefings and flavour by pull request into an MIT repository. Neither asks the contributor to agree that what
+      they send may become Froglet's canon. Without such terms a canon line built from a contribution has more than
+      one owner, which is exactly what the stage gates exist to prevent.
+    evidence:
+      - {id: f:Docs/Canon/STAGE_GATES.md, at: '2026-12-12', says: 'Gate 0 needs the contributor terms; Tumult runs gates 0 and 4 without them.'}
+      - {id: lore:tumult-world, at: '2026-11-13', says: 'Tumult canon from play (TumultTTG docs/reference/CANON.md): every answer becomes a canon record for the lore lead to approve.'}
+    targets: [f:Docs/Canon/STAGE_GATES.md, lore:tumult-world]
+    suggest: >-
+      Have counsel finish the canon contributor agreement; show its plain-words summary once before a player's first
+      note is sent, and in CONTRIBUTING for story text. Until then, approved notes inspire Froglet's own canon text
+      but are not copied in word for word.
+    check: null
