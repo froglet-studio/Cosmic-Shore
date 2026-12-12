@@ -71,6 +71,26 @@ namespace CosmicShore.Titles
         public string Short = "";
     }
 
+    /// <summary>
+    /// A gift title: given once, by the game, at a fixed rarity, never counted by the server (Shombith, 2026-12-12: "one
+    /// reward that welcome to the game ... Welcome title"; Frogma Rev 190, Docs/MENU_REDESIGN_B.md 268.15). The player
+    /// holds it in <c>PLAYER_PROFILE.Identity.GiftTitles</c>.
+    /// </summary>
+    [Serializable]
+    public class GiftTitleDef
+    {
+        [Tooltip("The key the profile stores (\"welcome\"). Never rename one: players already hold it.")]
+        public string Key = "";
+        public TitleFamily Family;
+        [Tooltip("The rarity it always shows at.")]
+        public TitleRarity Rarity;
+
+        [Header("Words")]
+        public string Name = "";
+        [Tooltip("How it is given, one sentence (the Customize list's line).")]
+        public string How = "";
+    }
+
     /// <summary>A title's words at one rarity, as <see cref="TitleCatalogSO.Describe"/> answers.</summary>
     public readonly struct TitleWords
     {
@@ -83,10 +103,13 @@ namespace CosmicShore.Titles
         public readonly string How;
         public readonly string RarityName;
         public readonly string FamilyName;
+        /// <summary>A gift title (<see cref="GiftTitleDef"/>): given, not earned in matches.</summary>
+        public readonly bool IsGift;
 
         public TitleWords(string key, string name, TitleFamily family, TitleRarity rarity, bool isLadder, bool isUnbroken,
-            string how, string rarityName, string familyName)
+            string how, string rarityName, string familyName, bool isGift = false)
         {
+            IsGift = isGift;
             Key = key;
             Name = name;
             Family = family;

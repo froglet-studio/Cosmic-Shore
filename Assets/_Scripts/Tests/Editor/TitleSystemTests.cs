@@ -228,6 +228,32 @@ namespace CosmicShore.Tests
                 for (int i = 1; i < l.Steps.Length; i++) Assert.Greater(l.Steps[i].At, l.Steps[i - 1].At, l.Key);
             }
             Assert.AreEqual("Unbroken MVP", shipped.Describe(new TitleRef("mvp", TitleRarity.Legendary)).Name);
+            Assert.IsTrue(shipped.TryGetGift("welcome", out var welcome), "the Welcome reward's gift title (Rev 190)");
+            Assert.AreEqual(TitleRarity.Common, welcome.Rarity);
+            Assert.IsFalse(string.IsNullOrEmpty(welcome.Name));
+            Assert.IsFalse(keys.Contains("welcome"), "a gift key is not a match key");
+        }
+
+        [Test]
+        public void GiftTitles_AreHeldFromTheProfile_AtTheirOwnRarity()
+        {
+            _catalog.SetForTests(new List<TitleFamilyWords>(), new List<MatchTitleDef>(), new List<LadderDef>(),
+                new[] { "Common", "Rare", "Epic", "Legendary" }, "Unbroken {title}",
+                new List<GiftTitleDef> { new() { Key = "welcome", Family = TitleFamily.Spirit, Name = "Welcome Aboard" } });
+            var profile = new PlayerProfileData();
+            Assert.IsEmpty(TitleProgress.Earned(_catalog, null, null, profile), "not given yet");
+
+            profile.Identity.GiftTitles.Add("welcome");
+            profile.Identity.GiftTitles.Add("unknown");
+            var earned = TitleProgress.Earned(_catalog, null, null, profile);
+            CollectionAssert.AreEqual(new[] { new TitleRef("welcome", TitleRarity.Common) }, earned, "unknown keys are dropped");
+
+            var words = _catalog.Describe(earned[0]);
+            Assert.AreEqual("Welcome Aboard", words.Name);
+            Assert.IsTrue(words.IsGift);
+            Assert.IsFalse(words.IsLadder);
+            Assert.IsTrue(_catalog.Has("welcome"));
+            Assert.AreEqual(1, _catalog.Count);
         }
 
         // ----- The card's data -----

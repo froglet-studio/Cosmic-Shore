@@ -30766,3 +30766,25 @@ compile (player and editor: no errors in this change's code; the failures are pa
 8. STATS shows the old page unchanged (pilot strip, Favourites, fly time by vessel, Audio Studio); CHANGE AVATAR and
    RENAME work there. On Customize, the Pilot slot's CHANGE opens the picker on STATS.
 9. Phone (390 x 844 class) and iPad: the drawer card and the Profile's card fit; gamepad focus rings on every control.
+
+## 🔴 First-time Welcome: one reward, the Welcome Aboard title, the Customize guide (2026-12-12, Frogma Rev 190, ui-checks-before-bleeding-edge)
+
+Shombith, 2026-12-12: one Welcome reward (not three), a Welcome title, then Customize shows how to pick; no placeholder
+reward anywhere. Not run in Unity. Checked offline only: `unity_refcompile` reports no error in a changed file (its 316
+are the packages this cloud cannot fetch); the Editor assembly (tests, the look sheet) was not compiled; the new
+EditMode tests (`GenericRewardsTests`, `TitleSystemTests`) were written, not run.
+0. **FrogletTools > Build > Look Sheet > Title screens** (out of Play Mode): boots to the menu, holds the sample titles
+   and writes Home, Profile Record, Profile Customize (with the guide) and the Welcome reward to `Logs/LookSheet`. Send
+   those PNGs back: they go beside the Final Picks and Rev 190 boards.
+- [ ] Clear PlayerPrefs (or a new account), finish the guided path, menu at rest: ONE popup, "Welcome reward" over
+      "Welcome to Cosmic Shore" and its line, one card that is your own title card wearing Welcome Aboard (dealt face
+      up), "Common · Gift title" and the name under it, Later and Wear it under that. No count line, no "Placeholder".
+- [ ] Wear it: the popup closes and the Profile opens on CUSTOMIZE, the banner reads Welcome Aboard, the list shows it
+      as "Common · Gift", and the three guide boxes (1 Your banner, 2 Earn more, 3 Save) sit over the page. Pick a
+      title, Save or leave: the guide goes and does not come back.
+- [ ] Later: the popup closes; Home's chip and Profile > Record show Welcome Aboard on the card.
+- [ ] A second Play Mode does not show the Welcome again; a profile that already holds Welcome Aboard (another device)
+      never shows it. A device that saw the old three-card Welcome gets the new one once.
+- [ ] Win an arcade match, then finish 5 in a session: no popup (First win and On a roll give nothing until their
+      rewards are named), and they still pay once rewards are given to them.
+- [ ] Gamepad: A is Wear it, B is Later, left and right move between them.

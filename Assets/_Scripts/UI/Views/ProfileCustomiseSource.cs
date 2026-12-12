@@ -32,6 +32,13 @@ namespace CosmicShore.UI
             return catalog ? catalog.Count : 0;
         }
 
+        /// <summary>True for a gift title (Frogma Rev 190: "Welcome Aboard"), given rather than earned in matches.</summary>
+        public static bool IsGift(TitleRef title)
+        {
+            var catalog = TitleCatalogSO.Load();
+            return catalog && catalog.TryDescribe(title, out var words) && words.IsGift;
+        }
+
         /// <summary>True for a lifetime ladder title, false for a match title (the row's kind word).</summary>
         public static bool IsLifetime(TitleRef title)
         {

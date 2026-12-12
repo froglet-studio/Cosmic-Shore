@@ -38,6 +38,10 @@ namespace CosmicShore.ScriptableObjects
 
         [Tooltip("The rarity: the card's frame, its height and its reveal.")]
         public RewardTier Tier = RewardTier.Common;
+
+        [Tooltip("A title from the title catalog (\"welcome\"): the card is the player's own title card wearing it, and " +
+                 "its name and rarity come from the catalog (Frogma Rev 190). Empty: an ordinary reward card.")]
+        public string TitleKey;
     }
 
     /// <summary>

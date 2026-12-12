@@ -159,6 +159,7 @@ namespace CosmicShore.UI
         Page _page = Page.Record;
         int _picked = -1;      // the catalog index of the set shown
         bool _openOnVisionSets;
+        bool _openOnCustomise;
         bool _short;
         float _veilAlpha = -1f;
         GameObject _lastSelected;
@@ -201,7 +202,8 @@ namespace CosmicShore.UI
 
         void OnRecordOpened()
         {
-            if (_openOnVisionSets) ShowColourSets();
+            if (_openOnCustomise) { _openOnCustomise = false; ShowCustomise(); }
+            else if (_openOnVisionSets) ShowColourSets();
             else SetPage(false);
         }
 
@@ -213,6 +215,16 @@ namespace CosmicShore.UI
         {
             _openOnVisionSets = true;
             if (record && record.IsOpen) ShowColourSets();
+        }
+
+        /// <summary>
+        /// The Welcome reward's Wear it (Frogma Rev 190): the next time the Profile opens, it opens on Customize; if the
+        /// Profile is open, at once.
+        /// </summary>
+        public void ShowCustomiseWhenOpen()
+        {
+            _openOnCustomise = true;
+            if (record && record.IsOpen) { _openOnCustomise = false; ShowCustomise(); }
         }
 
         // Leaving the Profile without applying puts the equipped set back.

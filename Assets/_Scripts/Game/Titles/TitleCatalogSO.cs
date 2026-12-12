@@ -27,6 +27,9 @@ namespace CosmicShore.Titles
         [Header("Lifetime ladders")]
         [SerializeField] List<LadderDef> ladders = new();
 
+        [Header("Gift titles (given once by the game, never counted by the server)")]
+        [SerializeField] List<GiftTitleDef> giftTitles = new();
+
         [Header("Rarity (the server owns these counts; shown here for the words)")]
         [Tooltip("Times a match title is earned to show Rare.")]
         [SerializeField] int rareAt = 10;
@@ -42,17 +45,21 @@ namespace CosmicShore.Titles
         [SerializeField] string[] rarityNames = new string[4];
         [Tooltip("An Unbroken title's name, filled with {title} (\"Unbroken {title}\").")]
         [SerializeField] string unbrokenName = "";
+        [Tooltip("The word beside a gift title's rarity (\"Gift\": \"Common · Gift\").")]
+        [SerializeField] string giftName = "";
 
         public IReadOnlyList<TitleFamilyWords> Families => families;
         public IReadOnlyList<MatchTitleDef> MatchTitles => matchTitles;
         public IReadOnlyList<LadderDef> Ladders => ladders;
+        public IReadOnlyList<GiftTitleDef> GiftTitles => giftTitles;
+        public string GiftName => giftName ?? string.Empty;
         public int RareAt => rareAt;
         public int EpicAt => epicAt;
         public int StreakLength => streakLength;
         public int StreakOmni => streakOmni;
 
-        /// <summary>How many titles there are to earn (match titles and ladders; a per-vessel ladder counts once).</summary>
-        public int Count => matchTitles.Count + ladders.Count;
+        /// <summary>How many titles there are to hold (match titles, ladders and gifts; a per-vessel ladder counts once).</summary>
+        public int Count => matchTitles.Count + ladders.Count + (giftTitles?.Count ?? 0);
 
         static TitleCatalogSO s_loaded;
 
@@ -86,6 +93,15 @@ namespace CosmicShore.Titles
             return false;
         }
 
+        public bool TryGetGift(string key, out GiftTitleDef def)
+        {
+            if (giftTitles != null && !string.IsNullOrEmpty(key))
+                foreach (var g in giftTitles)
+                    if (g != null && g.Key == key) { def = g; return true; }
+            def = null;
+            return false;
+        }
+
         /// <summary>
         /// The ladder a key names: "ladder.joust", or "ladder.hull.Manta" for a per-vessel ladder (vessel "Manta").
         /// </summary>
@@ -113,7 +129,8 @@ namespace CosmicShore.Titles
             ladder == null ? string.Empty
             : ladder.PerVessel ? $"{LadderPrefix}{ladder.Key}.{vessel}" : LadderPrefix + ladder.Key;
 
-        public bool Has(string key) => TryGetMatchTitle(key, out _) || TryGetLadder(key, out _, out _);
+        public bool Has(string key) =>
+            TryGetMatchTitle(key, out _) || TryGetLadder(key, out _, out _) || TryGetGift(key, out _);
 
         /// <summary>
         /// The words for a title at a rarity. A match title keeps its name at every rarity except Legendary, which is
@@ -130,6 +147,13 @@ namespace CosmicShore.Titles
                 string name = unbroken ? TemplateText.Fill(unbrokenName, "title", m.Name) : m.Name;
                 words = new TitleWords(m.Key, name, m.Family, title.Rarity, false, unbroken, m.How,
                     RarityName(title.Rarity), FamilyName(m.Family));
+                return true;
+            }
+
+            if (TryGetGift(title.Key, out var g))
+            {
+                words = new TitleWords(g.Key, g.Name, g.Family, g.Rarity, false, false, g.How, RarityName(g.Rarity),
+                    FamilyName(g.Family), isGift: true);
                 return true;
             }
 
@@ -160,14 +184,16 @@ namespace CosmicShore.Titles
         {
             if (TryGetMatchTitle(key, out var m)) { family = m.Family; return true; }
             if (TryGetLadder(key, out var l, out _)) { family = l.Family; return true; }
+            if (TryGetGift(key, out var g)) { family = g.Family; return true; }
             family = TitleFamily.Spirit;
             return false;
         }
 
         /// <summary>For edit-mode tests: a catalog built in memory.</summary>
         internal void SetForTests(List<TitleFamilyWords> f, List<MatchTitleDef> m, List<LadderDef> l, string[] rarity,
-            string unbroken)
+            string unbroken, List<GiftTitleDef> gifts = null)
         {
+            giftTitles = gifts ?? new List<GiftTitleDef>();
             families = f;
             matchTitles = m;
             ladders = l;

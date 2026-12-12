@@ -90,6 +90,14 @@ namespace CosmicShore.UI
         [SerializeField] private string rarityLineTemplate = "{rarity}  ·  {kind}";
         [Tooltip("On a row while its title is on the card in the open slot.")]
         [SerializeField] private string onCardNote = "On the card";
+        [Tooltip("A gift title's kind on its row (\"Common · Gift\").")]
+        [SerializeField] private string giftWord = "Gift";
+
+        [Header("First-time guide (Frogma Rev 190): three steps, shown the first time the page opens")]
+        [Tooltip("The guide's group. It takes no presses; it hides once the player picks, saves or leaves.")]
+        [SerializeField] private CanvasGroup guide;
+        [Tooltip("The PlayerPrefs key that remembers the guide was shown on this device.")]
+        [SerializeField] private string guideSeenKey = "cs.titles.customise.guide";
 
         /// <summary>The pilot slot was pressed: the Profile shows the Record tab's favourite-pilot picker.</summary>
         public event Action PilotRequested;
@@ -141,6 +149,7 @@ namespace CosmicShore.UI
             _filter = 0;
             BuildList();
             SetShown(true);
+            ShowGuide(!string.IsNullOrEmpty(guideSeenKey) && PlayerPrefs.GetInt(guideSeenKey, 0) == 0);
             Refresh();
             if (EventSystem.current && slots.Length > 0 && slots[0]) EventSystem.current.SetSelectedGameObject(slots[0].gameObject);
         }
@@ -150,6 +159,24 @@ namespace CosmicShore.UI
         {
             if (Showing) _draft.Reset();
             SetShown(false);
+            DismissGuide();
+        }
+
+        void ShowGuide(bool shown)
+        {
+            if (!guide) return;
+            guide.alpha = shown ? 1f : 0f;
+            guide.interactable = guide.blocksRaycasts = false;
+        }
+
+        // Once read (a pick, a save, or leaving the page), the guide is not shown again on this device.
+        void DismissGuide()
+        {
+            if (!guide || guide.alpha <= 0f) return;
+            ShowGuide(false);
+            if (string.IsNullOrEmpty(guideSeenKey)) return;
+            PlayerPrefs.SetInt(guideSeenKey, 1);
+            PlayerPrefs.Save();
         }
 
         void SetShown(bool shown)
@@ -189,6 +216,7 @@ namespace CosmicShore.UI
 
         void Pick(string key)
         {
+            DismissGuide();
             if (_draft.Pick(_slot, PickValue(key))) Refresh();
         }
 
@@ -200,6 +228,7 @@ namespace CosmicShore.UI
 
         void Save()
         {
+            DismissGuide();
             if (!_draft.IsDirty) return;
             if (ProfileCustomiseSource.Save(_draft)) _draft.MarkSaved();
             Refresh();
@@ -231,7 +260,8 @@ namespace CosmicShore.UI
 
         string RarityLine(TitleRef title) => TemplateText.Fill(rarityLineTemplate,
             "rarity", Word(rarityNames, (int)title.Rarity),
-            "kind", ProfileCustomiseSource.IsLifetime(title) ? lifetimeWord : matchWord);
+            "kind", ProfileCustomiseSource.IsGift(title) ? giftWord
+                : ProfileCustomiseSource.IsLifetime(title) ? lifetimeWord : matchWord);
 
         void Refresh()
         {

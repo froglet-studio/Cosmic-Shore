@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using CosmicShore.ScriptableObjects;
+using CosmicShore.Titles;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -27,6 +28,9 @@ namespace CosmicShore.UI
         static readonly float[] ArtBox = { 140f, 156f, 172f, 188f };
         static readonly float[] GroundTint = { 0.12f, 0.24f, 0.42f, 0.62f };
         static readonly float[] GlowAlpha = { 0f, 0.16f, 0.24f, 0.32f };
+        // A title reward is the player's own title card (Frogma Rev 190: 350 x 535 on the board, the card's 0.654 shape),
+        // its rarity line and name under it.
+        const float TitleCardH = 459f, TitleWordsGap = 12f;
 
         VoyageKit _kit;
         RewardCardsSO _words;
@@ -47,6 +51,9 @@ namespace CosmicShore.UI
         public event Action Turned;
 
         public RewardTier Tier => _card != null ? _card.Tier : RewardTier.Common;
+
+        /// <summary>True when the card is a title (<see cref="RewardCard.TitleKey"/>): the player's own title card.</summary>
+        public bool IsTitle => !string.IsNullOrEmpty(_card?.TitleKey);
         public bool IsUp => _startedAt >= 0f;
         public Button Button => _button;
 
@@ -96,7 +103,7 @@ namespace CosmicShore.UI
             _words = words;
             _card = card ?? new RewardCard();
             int r = (int)Tier;
-            _h = RewardReveal.CardHeight(Tier);
+            _h = IsTitle ? TitleCardH : RewardReveal.CardHeight(Tier);
             root.sizeDelta = new Vector2(RewardReveal.CardWidth, _h);
             VoyageKit.Le(root).preferredWidth = RewardReveal.CardWidth;
             VoyageKit.Le(root).preferredHeight = _h;
@@ -272,6 +279,11 @@ namespace CosmicShore.UI
 
         void BuildFace(RectTransform front, int r)
         {
+            if (IsTitle)
+            {
+                BuildTitleFace(front, r);
+                return;
+            }
             var plate = Shell(front, r, GroundTint[r]);
             float a = _h - InfoH;
 
@@ -367,6 +379,57 @@ namespace CosmicShore.UI
             Pips(tierRow, r, 9f, 6f, null);
             var word = _kit.Label(tierRow, 12, r > 0 ? _kit.Light : _kit.Sub);
             VoyageKit.Set(word, _words ? _words.RarityName(Tier) : null);
+        }
+
+        // The title reward (Frogma Rev 190): the player's own title card wearing the title, which frames itself; under it
+        // the rarity's pips and line ("Common · Gift title") and the title's name, from the title catalog.
+        void BuildTitleFace(RectTransform front, int r)
+        {
+            TryTitle(_card.TitleKey, out var title);
+            var mount = VoyageKit.Node("TitleCard", front);
+            VoyageKit.Stretch(mount);
+            var view = mount.gameObject.AddComponent<TitleCardView>();
+            var profile = PlayerDataService.Instance ? PlayerDataService.Instance.CurrentProfile : null;
+            var picks = profile?.Identity?.Display?.Clone() ?? new ProfileDisplay();
+            picks.Banner = _card.TitleKey;
+            var data = TitleCardData.ForLocalPlayer(picks);
+            view.Show(in data);
+
+            var catalog = TitleCatalogSO.Load();
+            var words = catalog ? catalog.Describe(title) : default;
+            var under = VoyageKit.Node("Words", front);
+            under.anchorMin = new Vector2(0f, 0f);
+            under.anchorMax = new Vector2(1f, 0f);
+            under.pivot = new Vector2(0.5f, 1f);
+            under.sizeDelta = new Vector2(120f, 70f);
+            under.anchoredPosition = new Vector2(0f, -TitleWordsGap);
+            var col = VoyageKit.Column(under, 6f, TextAnchor.UpperCenter);
+            col.childForceExpandHeight = false;
+            var tierRow = VoyageKit.Node("Rarity", under);
+            VoyageKit.Row(tierRow, 12f, TextAnchor.MiddleCenter);
+            Pips(tierRow, (int)title.Rarity, 9f, 6f, null);
+            var kind = _kit.Label(tierRow, 14, _kit.Sub);
+            string join = _words ? _words.KindJoin : null;
+            string rarity = !string.IsNullOrEmpty(words.RarityName) ? words.RarityName : _words ? _words.RarityName(Tier) : null;
+            VoyageKit.Set(kind, string.IsNullOrEmpty(_card.Kind) ? rarity
+                : string.IsNullOrEmpty(rarity) ? _card.Kind : rarity + join + _card.Kind);
+            var name = _kit.Text(under, NameSize[3], _kit.Light, TextAlignmentOptions.Center);
+            VoyageKit.Set(name, !string.IsNullOrEmpty(_card.Name) ? _card.Name : words.Name);
+        }
+
+        /// <summary>The title a title reward shows: as held, or a gift title at its fixed rarity before it is held.</summary>
+        static bool TryTitle(string key, out TitleRef title)
+        {
+            title = TitleDataService.Held(key);
+            if (!title.IsEmpty) return true;
+            var catalog = TitleCatalogSO.Load();
+            if (catalog && catalog.TryGetGift(key, out var gift))
+            {
+                title = new TitleRef(gift.Key, gift.Rarity);
+                return true;
+            }
+            title = new TitleRef(key, TitleRarity.Common);
+            return false;
         }
 
         // Four small diamonds, the first r + 1 filled (the rarity's pips).

@@ -12086,3 +12086,13 @@ card, the player's own card wearing the new title **Welcome Aboard** (Common, Sp
 earned title on the card and the titles still to earn, each with how it is earned; **R190Flow** - guided path ends,
 the reward, Customize, Home. Training complete, First win and On a roll stay off until he names what they give, so no
 placeholder shows. Words to confirm: Welcome Aboard, Wear it, Later.
+
+**Built** (2026-12-12, on `ui-checks-before-bleeding-edge`, not run in Unity): the gift title `welcome` in
+`titles.json` and the catalog (`GiftTitleDef`, `TitleCatalogSO.TryGetGift`, words kept in the asset), held in
+`PLAYER_PROFILE.Identity.GiftTitles` and given by `PlayerDataService.GrantGiftTitle` (onto the banner when it is empty);
+`GenericRewards.asset` Welcome deals one card (`RewardCard.TitleKey`, drawn by `RewardCardView` as the player's own
+`TitleCardView`) with the deal's headline, line and its own buttons (`RewardDeal.GoTo`; Wear it calls
+`ScreenSwitcher.GoFromReward`, which opens Profile on Customize). Every other kind deals no card, so nothing shows a
+placeholder; a kind with no cards is not recorded as paid. Customize draws the three-step guide from
+`author_menu_profile.py` (`CU_GUIDE`, the Tooltip token) and shows it once per device. Real frames:
+FrogletTools > Build > Look Sheet > Title screens. Not yet drawn in Unity: the board's "To earn" list of locked titles.

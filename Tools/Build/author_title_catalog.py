@@ -100,11 +100,13 @@ def build(data):
                             PerVessel=1 if example else 0, Steps=steps, Counts=l["counts"],
                             Short=SHORT[l["id"]]))
     families = [dict(Family=i, Name=fams[k]["name"], Theme=fams[k]["theme"]) for i, k in enumerate(FAMILIES)]
-    return families, match, ladders
+    gifts = [dict(Key=g["id"], Family=FAMILIES.index(g["family"]), Rarity=RARITY[g["rarity"]], Name=g["name"],
+                  How=g["how"]) for g in data.get("gift_titles", [])]
+    return families, match, ladders, gifts
 
 
 WORD_FIELDS = {"families": ["Name", "Theme"], "matchTitles": ["Name", "How", "FloorWords", "Reason"],
-               "ladders": ["Counts", "Short"]}
+               "ladders": ["Counts", "Short"], "giftTitles": ["Name", "How"]}
 
 
 def read_existing_words():
@@ -118,8 +120,8 @@ def read_existing_words():
             section, key = m.group(1), None
             if section in ("rarityNames",):
                 words["rarityNames"] = []
-            if section == "unbrokenName":
-                words["unbrokenName"] = json.loads(line.split(":", 1)[1].strip() or '""')
+            if section in ("unbrokenName", "giftName"):
+                words[section] = json.loads(line.split(":", 1)[1].strip() or '""')
             continue
         if section == "rarityNames":
             m = re.match(r"^  - (.*)$", line)
@@ -140,7 +142,7 @@ def read_existing_words():
     return words
 
 
-def render(families, match, ladders, script_guid, kept):
+def render(families, match, ladders, gifts, gift_word, script_guid, kept):
     def word(section, key, field, value):
         if kept is None:
             return value
@@ -171,12 +173,18 @@ def render(families, match, ladders, script_guid, kept):
             out += ["    - Name: %s" % q(name), "      At: %d" % s["At"], "      Rarity: %d" % s["Rarity"]]
         out.append("    Counts: %s" % q(word("ladders", l["Key"], "Counts", l["Counts"])))
         out.append("    Short: %s" % q(word("ladders", l["Key"], "Short", l["Short"])))
+    out.append("  giftTitles:" + ("" if gifts else " []"))
+    for g in gifts:
+        out += ["  - Key: %s" % g["Key"], "    Family: %d" % g["Family"], "    Rarity: %d" % g["Rarity"]]
+        for fld in WORD_FIELDS["giftTitles"]:
+            out.append("    %s: %s" % (fld, q(word("giftTitles", g["Key"], fld, g[fld]))))
     rarity = (kept or {}).get("rarityNames") or RARITY_WORDS
     unbroken = (kept or {}).get("unbrokenName", UNBROKEN) if kept else UNBROKEN
     out += ["  rareAt: %d" % RARE_AT, "  epicAt: %d" % EPIC_AT, "  streakLength: %d" % STREAK,
             "  streakOmni: %d" % STREAK_OMNI, "  rarityNames:"]
     out += ["  - %s" % q(r) for r in rarity]
     out.append("  unbrokenName: %s" % q(unbroken))
+    out.append("  giftName: %s" % q((kept or {}).get("giftName", gift_word) if kept else gift_word))
     return "\n".join(out) + "\n"
 
 
@@ -205,9 +213,9 @@ def server_problems(match):
 def main():
     check = "--check" in sys.argv
     data = json.load(open(JSON))
-    families, match, ladders = build(data)
+    families, match, ladders, gifts = build(data)
     kept = read_existing_words()
-    text = render(families, match, ladders, script_guid(), kept)
+    text = render(families, match, ladders, gifts, data.get("gift_word", ""), script_guid(), kept)
     problems = server_problems(match)
     if check:
         if not os.path.exists(ASSET) or open(ASSET).read() != text:
@@ -228,7 +236,8 @@ def main():
         with open(folder_meta, "w", newline="\n") as fh:
             fh.write("fileFormatVersion: 2\nguid: %s\nfolderAsset: yes\nDefaultImporter:\n  externalObjects: {}\n"
                      "  userData: \n  assetBundleName: \n  assetBundleVariant: \n" % uuid.uuid4().hex)
-    print("wrote", os.path.relpath(ASSET, ROOT), "-", len(match), "match titles,", len(ladders), "ladders")
+    print("wrote", os.path.relpath(ASSET, ROOT), "-", len(match), "match titles,", len(ladders), "ladders,",
+          len(gifts), "gift titles")
     for p in problems:
         print("WARN", p)
     return 0

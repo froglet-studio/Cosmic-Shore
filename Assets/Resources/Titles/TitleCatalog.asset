@@ -385,6 +385,12 @@ MonoBehaviour:
       Rarity: 3
     Counts: "Hours flown, menu flight included"
     Short: "Hours"
+  giftTitles:
+  - Key: welcome
+    Family: 5
+    Rarity: 0
+    Name: "Welcome Aboard"
+    How: "Given on your first time in Cosmic Shore"
   rareAt: 10
   epicAt: 50
   streakLength: 10
@@ -395,3 +401,4 @@ MonoBehaviour:
   - "Epic"
   - "Legendary"
   unbrokenName: "Unbroken {title}"
+  giftName: "Gift"

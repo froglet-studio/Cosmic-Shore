@@ -51,6 +51,8 @@ namespace CosmicShore.Editor
                         out var rarity) && catalog.Has(count.key))
                     earned.Add(new TitleRef(count.key, rarity));
 
+            if (catalog.TryGetGift("welcome", out var welcome)) earned.Add(new TitleRef(welcome.Key, welcome.Rarity));
+
             TitleDataService.SetForTests(data, earned);
         }
 

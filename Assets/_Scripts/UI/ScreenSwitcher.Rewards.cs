@@ -45,6 +45,18 @@ namespace CosmicShore.UI
         }
 
         /// <summary>
+        /// Where a reward's own button goes (Frogma Rev 190: the Welcome reward's Wear it opens Profile > Customize). The
+        /// reward popup calls it as it closes.
+        /// </summary>
+        public void GoFromReward(RewardDealGoTo goTo)
+        {
+            if (goTo != RewardDealGoTo.ProfileCustomize) return;
+            var profile = FindAnyObjectByType<ProfileColorSetsPanel>(FindObjectsInactive.Include);
+            if (profile) profile.ShowCustomiseWhenOpen();
+            OnClickProfileNav();
+        }
+
+        /// <summary>
         /// Builds the reward popup and starts showing waiting deals whenever the menu is at rest (the reward popup,
         /// Docs/MENU_REDESIGN_B.md section 264, Frogma Rev 169 C and Rev 173; Shombith, 2026-12-08). Kept here so
         /// ScreenSwitcher.cs grows by one call.

@@ -1270,6 +1270,11 @@ def write_json(path):
         "match_titles": [dict(id=m[0], name=m[1], family=m[2], how=m[3], stat=m[4], counted=m[5]) for m in MATCH],
         "lifetime_ladders": [dict(id=l[0], family=l[1], icon=l[2], counts=l[3], kept_in=l[4], counted=l[5],
                                   steps=[dict(name=n, at=th, rarity=RAR[r]) for r, (n, th) in enumerate(l[6])]) for l in LIFE],
+        # Shombith, 2026-12-12: "one reward that welcome to the game ... Welcome title" (Frogma Rev 190, section 268.15).
+        # Given once by the game at a fixed rarity; never counted by the server.
+        "gift_titles": [dict(id="welcome", name="Welcome Aboard", family="spirit", rarity="Common",
+                             how="Given on your first time in Cosmic Shore")],
+        "gift_word": "Gift",
         "streak": {"rule": "the same match title in ten finished matches running", "reward": "5 omni crystals", "title": "Unbroken <title>", "rarity": "Legendary",
                    "pays": "once per title", "paid_by": "Cloud Code (server), never the game"},
     }

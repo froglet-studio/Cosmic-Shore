@@ -77,7 +77,8 @@ namespace CosmicShore.Titles
 
         /// <summary>
         /// Every title the player holds, once each at its best rarity: match titles from <paramref name="titles"/>,
-        /// ladders from the saved numbers (a per-vessel ladder once per vessel that reached a step).
+        /// ladders from the saved numbers (a per-vessel ladder once per vessel that reached a step), and the gift titles
+        /// the profile holds, at their fixed rarity.
         /// </summary>
         public static List<TitleRef> Earned(TitleCatalogSO catalog, TitleData titles, HangarCloudData hangar,
             PlayerProfileData profile)
@@ -107,6 +108,12 @@ namespace CosmicShore.Titles
                     if (TryLadderRarity(l, LadderValue(l, name, hangar, profile, titles), out var r))
                         earned.Add(new TitleRef(TitleCatalogSO.LadderKey(l, name), r));
             }
+
+            var gifts = profile?.Identity?.GiftTitles;
+            if (gifts != null)
+                foreach (var key in gifts)
+                    if (catalog.TryGetGift(key, out var g) && Held(earned, key).IsEmpty)
+                        earned.Add(new TitleRef(g.Key, g.Rarity));
             return earned;
         }
 

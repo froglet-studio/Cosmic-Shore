@@ -469,6 +469,31 @@ namespace CosmicShore.UI
             ScheduleSave();
         }
 
+        /// <summary>True when the profile holds the gift title <paramref name="key"/>.</summary>
+        public bool HasGiftTitle(string key) =>
+            !string.IsNullOrEmpty(key) && CurrentProfile?.Identity?.GiftTitles is { } gifts && gifts.Contains(key);
+
+        /// <summary>
+        /// Gives the gift title <paramref name="key"/> (Frogma Rev 190: the Welcome reward's "Welcome Aboard") and saves.
+        /// It goes on the card's banner when the banner is empty, so a new player's card wears their first title.
+        /// False when no profile is loaded or the title is already held.
+        /// </summary>
+        public bool GrantGiftTitle(string key)
+        {
+            var identity = CurrentProfile?.Identity;
+            if (identity == null || string.IsNullOrEmpty(key) || HasGiftTitle(key))
+                return false;
+
+            identity.GiftTitles ??= new List<string>();
+            identity.GiftTitles.Add(key);
+            identity.Display ??= new ProfileDisplay();
+            if (string.IsNullOrEmpty(identity.Display.Banner))
+                identity.Display.Banner = key;
+            OnProfileChanged?.Invoke(CurrentProfile);
+            ScheduleSave();
+            return true;
+        }
+
         /// <summary>A bought Hangar level (<c>HangarUpgradeStore</c>), 0 when none. Vessel and element are the enums' values.</summary>
         public int GetHangarUpgradeLevel(int vessel, int element)
         {

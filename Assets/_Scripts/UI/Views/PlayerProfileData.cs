@@ -61,6 +61,12 @@ namespace CosmicShore.UI
         /// the best rarity the player holds. Written by <see cref="PlayerDataService.SetTitleDisplay"/>.
         /// </summary>
         public ProfileDisplay Display = new();
+
+        /// <summary>
+        /// The gift titles the player holds (title catalog keys of its gift titles, "welcome"): given once by the game,
+        /// never counted by the server. Written by <see cref="PlayerDataService.GrantGiftTitle"/>.
+        /// </summary>
+        public List<string> GiftTitles = new();
     }
 
     /// <summary>The player's picks for their title card. Every entry is a title catalog key ("mvp", "ladder.joust").</summary>

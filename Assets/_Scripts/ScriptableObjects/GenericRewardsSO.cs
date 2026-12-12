@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CosmicShore.UI;
 using UnityEngine;
 
 namespace CosmicShore.ScriptableObjects
@@ -37,8 +38,29 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("The header's second part (\"Welcome to Cosmic Shore\", \"Unbroken\"). {title} is filled for title rewards.")]
         public string Result;
 
-        [Tooltip("The cards dealt, in order. Placeholders until Shombith names the real rewards (2026-12-09).")]
+        [Tooltip("The big line in place of the popup's title (\"Welcome to Cosmic Shore\"). Empty keeps the title.")]
+        public string Headline;
+
+        [Tooltip("One line under the headline. Empty shows nothing.")]
+        public string Subline;
+
+        [Tooltip("The cards dealt, in order. A kind with no cards pays nothing and shows nothing (Shombith, 2026-12-12: " +
+                 "no placeholder rewards).")]
         public List<RewardCard> Cards = new();
+
+        [Header("A gift title (Frogma Rev 190)")]
+        [Tooltip("A gift title from the title catalog (\"welcome\") given with this reward and put on the card's banner " +
+                 "when it is empty. Empty: no title.")]
+        public string GiftTitle;
+
+        [Header("The reward's own button (Frogma Rev 190: Later, Wear it)")]
+        [Tooltip("Where its button goes. None: Continue closes the popup.")]
+        public RewardDealGoTo GoTo;
+        public string GoLabel;
+        public string GoKey;
+        [Tooltip("The button that closes without going.")]
+        public string LaterLabel;
+        public string LaterKey;
     }
 
     /// <summary>

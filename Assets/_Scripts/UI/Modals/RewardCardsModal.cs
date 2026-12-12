@@ -26,14 +26,18 @@ namespace CosmicShore.UI
         static readonly Vector2 Design = new(1920f, 1080f);
         const float HeadTop = 118f, CardsTop = 250f, CardsH = 530f, CardGap = 48f, CountTop = 820f;
         const float Pad = 64f, FootY = 40f, ButtonH = 56f;
+        // A deal with its own button (Rev 190): Later and the deal's button, centred under the card.
+        const float GoFootY = 94f, LaterW = 220f, GoW = 300f, GoGap = 20f, TitleSize = 40f, HeadlineSize = 60f;
 
         VoyageKit _kit;
         RewardCardsSO _words;
         bool _built;
 
         RectTransform _frame, _cards;
-        TMP_Text _kicker, _title, _count;
-        Button _turn, _turnAll, _continue;
+        TMP_Text _kicker, _title, _sub, _count;
+        Button _turn, _turnAll, _continue, _go, _later;
+        RectTransform _goFoot;
+        RewardDeal _deal;
         readonly List<RewardCardView> _views = new();
         RewardCardView _legendary;
 
@@ -65,7 +69,7 @@ namespace CosmicShore.UI
             VoyageKit.Fit(_frame, Design);
             Deal(deal);
             ModalWindowIn();
-            Select(_turn);
+            Select(Shown() < _views.Count ? _turn : HasGo ? _go : _continue);
         }
 
         // ── Building ───────────────────────────────────────────────────────
@@ -88,10 +92,11 @@ namespace CosmicShore.UI
             VoyageKit.Fit(_frame, Design);
 
             var head = VoyageKit.Node("Header", _frame);
-            VoyageKit.At(head, 0f, HeadTop, Design.x, 90f);
+            VoyageKit.At(head, 0f, HeadTop, Design.x, 150f);
             VoyageKit.Column(head, 8f, TextAnchor.UpperCenter);
             _kicker = _kit.Label(head, 14, _kit.Sub, TextAlignmentOptions.Center);
-            _title = _kit.Text(head, 40, _kit.Light, TextAlignmentOptions.Center);
+            _title = _kit.Text(head, TitleSize, _kit.Light, TextAlignmentOptions.Center);
+            _sub = _kit.Text(head, 18, _kit.Sub, TextAlignmentOptions.Center);
 
             _cards = VoyageKit.Node("Cards", _frame);
             VoyageKit.At(_cards, 0f, CardsTop, Design.x, CardsH);
@@ -112,6 +117,29 @@ namespace CosmicShore.UI
             (_continue, _) = _kit.Cta(Slot(foot, "Continue", 1f, 260f), _words.ContinueKey, _words.ContinueLabel, ModalWindowOut);
         }
 
+        // The deal's own buttons (Frogma Rev 190: Later, Wear it), built per deal because their words are the deal's.
+        void BuildGoFoot(RewardDeal deal)
+        {
+            if (_goFoot) Destroy(_goFoot.gameObject);
+            _goFoot = null;
+            _go = _later = null;
+            if (deal.GoTo == RewardDealGoTo.None) return;
+
+            _goFoot = VoyageKit.Node("GoButtons", _frame);
+            _goFoot.anchorMin = _goFoot.anchorMax = _goFoot.pivot = new Vector2(0.5f, 0f);
+            _goFoot.sizeDelta = new Vector2(LaterW + GoGap + GoW, ButtonH);
+            _goFoot.anchoredPosition = new Vector2(0f, GoFootY);
+            _later = _kit.Quiet(Slot(_goFoot, "Later", 0f, LaterW), deal.LaterKey, deal.LaterLabel, ModalWindowOut);
+            var goTo = deal.GoTo;
+            (_go, _) = _kit.Cta(Slot(_goFoot, "Go", 1f, GoW), deal.GoKey, deal.GoLabel, () =>
+            {
+                ModalWindowOut();
+                if (Switcher) Switcher.GoFromReward(goTo);
+            });
+        }
+
+        bool HasGo => _go && _deal != null && _deal.GoTo != RewardDealGoTo.None;
+
         static RectTransform Slot(RectTransform foot, string name, float side, float width)
         {
             var rt = VoyageKit.Node(name, foot);
@@ -127,9 +155,14 @@ namespace CosmicShore.UI
                 if (v) Destroy(v.gameObject);
             _views.Clear();
             _legendary = null;
+            _deal = deal;
 
             VoyageKit.Set(_kicker, Header(deal));
-            VoyageKit.Set(_title, _words.Title);
+            bool headline = !string.IsNullOrEmpty(deal.Headline);
+            _title.fontSize = headline ? HeadlineSize : TitleSize;
+            VoyageKit.Set(_title, headline ? deal.Headline : _words.Title);
+            VoyageKit.Set(_sub, deal.Subline);
+            BuildGoFoot(deal);
 
             int n = Mathf.Min(deal.Cards.Count, RewardCardsQueue.MaxCards);
             for (int i = 0; i < n; i++)
@@ -139,6 +172,9 @@ namespace CosmicShore.UI
                 _views.Add(view);
                 if (view.Tier == RewardTier.Legendary && !_legendary) _legendary = view;
             }
+            // A title reward is dealt face up: the player's card is the reward (Rev 190).
+            foreach (var v in _views)
+                if (v.IsTitle) v.Turn();
             LayoutRebuilder.ForceRebuildLayoutImmediate(_cards);
             Redraw();
         }
@@ -190,22 +226,26 @@ namespace CosmicShore.UI
         {
             if (!_built) return;
             int shown = Shown(), total = _views.Count;
-            VoyageKit.Set(_count, TemplateText.Fill(_words.CountLine, "shown", shown.ToString(), "total", total.ToString()));
+            // One card needs no count ("1 of 1 turned" says nothing).
+            VoyageKit.Set(_count, total > 1
+                ? TemplateText.Fill(_words.CountLine, "shown", shown.ToString(), "total", total.ToString()) : null);
             bool more = shown < total;
             bool wasOnTurn = EventSystem.current && (EventSystem.current.currentSelectedGameObject == _turn.gameObject
                                                      || EventSystem.current.currentSelectedGameObject == _turnAll.gameObject);
             _turn.gameObject.SetActive(more);
             _turnAll.gameObject.SetActive(more);
-            _continue.gameObject.SetActive(!more);
+            _continue.gameObject.SetActive(!more && !HasGo);
+            if (_goFoot) _goFoot.gameObject.SetActive(!more);
             Navigate();
-            if (!more && wasOnTurn) Select(_continue);
+            if (!more && (wasOnTurn || HasGo)) Select(HasGo ? _go : _continue);
         }
 
         // The pad: left and right along the cards, down from a card to the buttons, up from the buttons to the first
         // card still face down (or the first card).
         void Navigate()
         {
-            Selectable firstButton = _continue.gameObject.activeSelf ? _continue : _turnAll;
+            Selectable firstButton = HasGo && _goFoot.gameObject.activeSelf ? _go
+                : _continue.gameObject.activeSelf ? _continue : _turnAll;
             RewardCardView up = null;
             foreach (var v in _views)
                 if (!v.IsUp) { up = v; break; }
@@ -222,6 +262,11 @@ namespace CosmicShore.UI
             _turnAll.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnRight = _turn, selectOnUp = upTarget };
             _turn.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = _turnAll, selectOnUp = upTarget };
             _continue.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = upTarget };
+            if (HasGo)
+            {
+                _go.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = _later, selectOnUp = upTarget };
+                _later.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnRight = _go, selectOnUp = upTarget };
+            }
         }
 
         static void Select(Selectable s)

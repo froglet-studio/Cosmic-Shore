@@ -835,7 +835,17 @@ CU_TRACKER_W, CU_TRACKER_GAP = 112, 8   # three chips end before CHANGE (asserte
 CU_DOT = '\\u00B7'
 CU_WORDS = (("pilotTemplate", f'"{{pilot}}  {CU_DOT}  {{vessel}}"'), ("subTemplate", f'"{{earned}} of {{total}} earned  {CU_DOT}  {{hint}}"'),
             ("filterTemplate", "'{name} {count}'"), ("lifetimeWord", "Lifetime"), ("matchWord", "Match title"),
-            ("rarityLineTemplate", f'"{{rarity}}  {CU_DOT}  {{kind}}"'), ("onCardNote", "On the card"))
+            ("rarityLineTemplate", f'"{{rarity}}  {CU_DOT}  {{kind}}"'), ("onCardNote", "On the card"),
+            ("giftWord", "Gift"))
+# Rev 190 Customize (Frogma v2, Profile Cards tab; section 268.15): the first time the page opens, a three-step guide
+# says how titles are picked. Board boxes, page-local (the board's x less 32, y less 84): 1 under the list, 2 and 3 under
+# the slots. Shown once (ProfileCustomisePanel.guideSeenKey); it takes no presses.
+CU_GUIDE = (("1", "Your banner", "The big title on your card. Press any title you have earned to wear it.",
+             (CU_LIST_X, 820 - 84, CU_LIST_W, 112)),
+            ("2", "Earn more", "Every match gives every pilot a title. The list says how to earn each one.",
+             (CU_SLOT_X, 700 - 84, CU_SLOT_W, 92)),
+            ("3", "Save", "Friends, your faction and the match intro see your card.",
+             (CU_SLOT_X, 836 - 84, CU_SLOT_W, 92)))
 CU_HINTS = ("press one to set it as the banner", "press one to add or take off a badge", "press one to wear its theme", "",
             "press one to add or take off a tracker")
 CU_RARITIES = ("Common", "Rare", "Epic", "Legendary")
@@ -863,7 +873,26 @@ def build_customise(root):
     pg.children.append(kit_button("CustomiseReset", "ResetButton", "Default", "RESET", TL(CU_SLOT_X, by, rw, rh), opaque=False))
     pg.children.append(kit_button("CustomiseSave", "SaveButton", "Cta", "SAVE", TL(CU_SLOT_X + rw + 16, by, sw, rh)))
     build_titles(pg)
+    build_guide(pg)
     pg.add("customise", 114, lambda ctx, go: mono(go, S["customise"], customise_body(ctx)))
+
+
+def build_guide(pg):
+    """The Rev 190 guide: three numbered boxes over the page, in the guide's colour (the Tooltip token), hidden until the
+    panel shows it once. Drawn after the list so it sits over the list's foot, as the board does."""
+    k = "Customise/Guide"
+    g = pg.child(N(k, "Guide", R((0, 0), (1, 1), (0, 0), (0, 0))))
+    g.add("cg", 225, canvas_group(False))
+    for num, head, body, (x, y, w, h) in CU_GUIDE:
+        sk = f"{k}/Step{num}"
+        s = g.child(N(sk, f"Step{num}", TL(x, y, w, h)))
+        frame(s, f"{sk}/Frame", 10, "SurfaceBlack", "Tooltip", fill_alpha=0.94)
+        chip = s.child(N(f"{sk}/Number", "Number", TL(20, 16, 30, 30)))
+        frame(chip, f"{sk}/Number/Frame", 10, "Tooltip", "Tooltip")
+        label(chip.child(N(f"{sk}/Number/Label", "Label", TL(0, 4, 30, 22))), num, "Body", "SurfaceBlack", align="center")
+        label(s.child(N(f"{sk}/Head", "Head", TL(62, 16, w - 82, 30))), head, "Body", "TextLight")
+        label(s.child(N(f"{sk}/Body", "Body", TL(20, 56, w - 40, h - 64))), body, "BodySmall", "NeutralLightest",
+              valign="top", wrap=True)
 
 
 def build_slot(pg, k, key, caption, r):
@@ -983,7 +1012,9 @@ def customise_body(ctx):
             f"  content: {ref(ctx.rt(ck))}\n"
             f"  rowTemplate: {ref(ctx.c(f'{ck}/Row', 'row'))}\n"
             + words("rarityNames", CU_RARITIES)
-            + "".join(f"  {name}: {v}\n" for name, v in CU_WORDS))
+            + "".join(f"  {name}: {v}\n" for name, v in CU_WORDS)
+            + f"  guide: {ref(ctx.c(f'{k0}/Guide', 'cg'))}\n"
+            "  guideSeenKey: cs.titles.customise.guide\n")
 
 
 # --------------------------------------------------------------------------------------------

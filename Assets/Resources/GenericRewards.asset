@@ -18,102 +18,81 @@ MonoBehaviour:
   rewards:
   - Kind: 0
     Kicker: Welcome reward
-    Result: Welcome to Cosmic Shore
+    Result: 
+    Headline: Welcome to Cosmic Shore
+    Subline: Your first title. It goes on your card, and every pilot you fly with sees it.
     Cards:
-    - Kind: Omni crystal
-      Name: Omni crystals
-      Line: Placeholder
-      Amount: x 3
-      Art: {fileID: 21300000, guid: b592d632483050e40a6cf3d3240f2a92, type: 3}
-      Fit: 0
-      Tier: 0
-    - Kind: Pilot
-      Name: A pilot
-      Line: Placeholder
-      Amount: ''
-      Art: {fileID: 21300000, guid: 0566f35f5349973c38ab12bb4389a542, type: 3}
-      Fit: 1
-      Tier: 1
-    - Kind: Title
-      Name: A title
-      Line: Placeholder
-      Amount: ''
+    - Kind: Gift title
+      Name: 
+      Line: 
+      Amount: 
       Art: {fileID: 0}
       Fit: 0
       Tier: 0
+      TitleKey: welcome
+    GiftTitle: welcome
+    GoTo: 1
+    GoLabel: Wear it
+    GoKey: A
+    LaterLabel: Later
+    LaterKey: B
   - Kind: 1
     Kicker: FTUE reward
     Result: Training complete
-    Cards:
-    - Kind: Omni crystal
-      Name: Omni crystals
-      Line: Placeholder
-      Amount: x 3
-      Art: {fileID: 21300000, guid: b592d632483050e40a6cf3d3240f2a92, type: 3}
-      Fit: 0
-      Tier: 1
-    - Kind: Artifact
-      Name: An artifact
-      Line: Placeholder
-      Amount: ''
-      Art: {fileID: 21300000, guid: 7f00b36bb4bdd8ff255a687ed3660d70, type: 3}
-      Fit: 0
-      Tier: 0
+    Headline: 
+    Subline: 
+    Cards: []
+    GiftTitle: 
+    GoTo: 0
+    GoLabel: 
+    GoKey: 
+    LaterLabel: 
+    LaterKey: 
   - Kind: 2
     Kicker: Milestone
     Result: First win
-    Cards:
-    - Kind: Omni crystal
-      Name: Omni crystals
-      Line: Placeholder
-      Amount: x 3
-      Art: {fileID: 21300000, guid: b592d632483050e40a6cf3d3240f2a92, type: 3}
-      Fit: 0
-      Tier: 1
+    Headline: 
+    Subline: 
+    Cards: []
+    GiftTitle: 
+    GoTo: 0
+    GoLabel: 
+    GoKey: 
+    LaterLabel: 
+    LaterKey: 
   - Kind: 3
     Kicker: Session reward
     Result: On a roll
-    Cards:
-    - Kind: Omni crystal
-      Name: Omni crystals
-      Line: Placeholder
-      Amount: x 3
-      Art: {fileID: 21300000, guid: b592d632483050e40a6cf3d3240f2a92, type: 3}
-      Fit: 0
-      Tier: 0
-    - Kind: Artifact
-      Name: An artifact
-      Line: Placeholder
-      Amount: ''
-      Art: {fileID: 21300000, guid: 7f00b36bb4bdd8ff255a687ed3660d70, type: 3}
-      Fit: 0
-      Tier: 0
+    Headline: 
+    Subline: 
+    Cards: []
+    GiftTitle: 
+    GoTo: 0
+    GoLabel: 
+    GoKey: 
+    LaterLabel: 
+    LaterKey: 
   - Kind: 4
     Kicker: Title reward
     Result: New ladder step
-    Cards:
-    - Kind: Title
-      Name: A title
-      Line: Placeholder
-      Amount: ''
-      Art: {fileID: 0}
-      Fit: 0
-      Tier: 2
+    Headline: 
+    Subline: 
+    Cards: []
+    GiftTitle: 
+    GoTo: 0
+    GoLabel: 
+    GoKey: 
+    LaterLabel: 
+    LaterKey: 
   - Kind: 5
     Kicker: Ten in a row
     Result: Unbroken
-    Cards:
-    - Kind: Title
-      Name: A title
-      Line: Placeholder
-      Amount: ''
-      Art: {fileID: 0}
-      Fit: 0
-      Tier: 3
-    - Kind: Omni crystal
-      Name: Omni crystals
-      Line: Placeholder
-      Amount: x 5
-      Art: {fileID: 21300000, guid: b592d632483050e40a6cf3d3240f2a92, type: 3}
-      Fit: 0
-      Tier: 3
+    Headline: 
+    Subline: 
+    Cards: []
+    GiftTitle: 
+    GoTo: 0
+    GoLabel: 
+    GoKey: 
+    LaterLabel: 
+    LaterKey: 

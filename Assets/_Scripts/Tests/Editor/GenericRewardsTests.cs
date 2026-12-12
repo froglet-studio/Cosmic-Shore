@@ -8,8 +8,8 @@ using NUnit.Framework;
 namespace CosmicShore.Tests
 {
     /// <summary>The generic rewards (Frogma Rev 186, Docs/UI/specs/rev186-generic-rewards.md): what pays once ever, once
-    /// a session or once per title, that each keeps its own header in the reward popup, and that the shipped asset
-    /// authors every kind and ships switched off while its cards are placeholders.</summary>
+    /// a session or once per title, that each keeps its own header in the reward popup, and that the shipped asset deals
+    /// one Welcome card, the gift title, and no placeholder anywhere (Frogma Rev 190, Shombith 2026-12-12).</summary>
     [TestFixture]
     public class GenericRewardsTests
     {
@@ -90,20 +90,66 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void ShippedAsset_AuthorsEveryKind_AndShipsOff()
+        public void ShippedAsset_DealsOneWelcomeTitle_AndNoPlaceholder()
         {
             var words = GenericRewardsSO.Load();
             Assert.IsNotNull(words, $"Resources/{GenericRewardsSO.ResourcePath}");
-            Assert.IsFalse(words.Live, "off while the cards are placeholders (Shombith, 2026-12-09)");
+            Assert.IsTrue(words.Live, "the Welcome reward is real (Rev 190)");
             Assert.AreEqual("MainQuest", words.TrainingQuestId);
             Assert.AreEqual(5, words.OnARollMatches);
+
+            var welcome = words.Find(GenericRewardKind.Welcome);
+            Assert.IsNotNull(welcome);
+            Assert.AreEqual(1, welcome.Cards.Count, "one reward, not three (Shombith, 2026-12-12)");
+            Assert.AreEqual("welcome", welcome.Cards[0].TitleKey);
+            Assert.AreEqual("welcome", welcome.GiftTitle);
+            Assert.AreEqual(RewardDealGoTo.ProfileCustomize, welcome.GoTo, "Wear it opens Customize");
+            Assert.IsNotEmpty(welcome.GoLabel);
+            Assert.IsNotEmpty(welcome.LaterLabel);
+            var catalog = Titles.TitleCatalogSO.Load();
+            Assert.IsTrue(catalog && catalog.TryGetGift(welcome.GiftTitle, out _), "the gift is in the title catalog");
+
             foreach (GenericRewardKind kind in Enum.GetValues(typeof(GenericRewardKind)))
             {
                 var entry = words.Find(kind);
                 Assert.IsNotNull(entry, kind.ToString());
-                Assert.IsNotEmpty(entry.Result, kind.ToString());
-                Assert.IsNotEmpty(entry.Cards, kind.ToString());
+                Assert.IsNotEmpty(entry.Kicker, kind.ToString());
+                foreach (var card in entry.Cards)
+                    foreach (var w in new[] { card.Kind, card.Name, card.Line, card.Amount })
+                        StringAssert.DoesNotContain("placeholder", (w ?? string.Empty).ToLowerInvariant(), kind.ToString());
+                if (kind != GenericRewardKind.Welcome)
+                    Assert.IsEmpty(entry.Cards, kind + " gives nothing until its reward is named, so it shows nothing");
             }
+        }
+
+        [Test]
+        public void AKindThatGivesNothing_IsNotRecorded_SoItStillPaysLater()
+        {
+            var ledger = new MemoryLedger();
+            var rules = new GenericRewardRules(ledger);
+            var earned = new List<GenericRewardKind>();
+            rules.NoteMatchFinished(true, 1, earned, _ => false);
+            CollectionAssert.IsEmpty(earned);
+            Assert.IsFalse(ledger.Has(GenericRewardRules.KeyOf(GenericRewardKind.FirstWin, null)), "first win not spent");
+            rules.NoteMatchFinished(true, 1, earned, _ => true);
+            CollectionAssert.AreEqual(new[] { GenericRewardKind.FirstWin, GenericRewardKind.OnARoll }, earned);
+        }
+
+        [Test]
+        public void AGiftKey_MakesANewLedgerKey_AndDealsKeepTheirButtons()
+        {
+            Assert.AreEqual("0", GenericRewardRules.KeyOf(GenericRewardKind.Welcome, null));
+            Assert.AreEqual("0.welcome", GenericRewardRules.KeyOf(GenericRewardKind.Welcome, "welcome"),
+                "the old three-card welcome does not spend the new one");
+
+            var deal = new RewardDeal("Welcome reward", null, new[] { new RewardCard { TitleKey = "welcome" } })
+            {
+                Headline = "Welcome", GoTo = RewardDealGoTo.ProfileCustomize, GoLabel = "Wear it", LaterLabel = "Later",
+            };
+            var waiting = new List<RewardDeal>();
+            RewardCardsQueue.Merge(waiting, deal, 4, ownHeader: true);
+            Assert.AreEqual(("Welcome", RewardDealGoTo.ProfileCustomize, "Wear it", "Later"),
+                (waiting[0].Headline, waiting[0].GoTo, waiting[0].GoLabel, waiting[0].LaterLabel));
         }
     }
 }

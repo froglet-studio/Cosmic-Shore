@@ -76,6 +76,10 @@ namespace CosmicShore.Editor
             public float turnStartedAt = -1f;
             public double lastPoke;
             public string notes = "";
+            /// <summary>Hold the sample titles (<see cref="TitleSamplePreviewTool"/>) before the screens, so the title
+            /// screens show filled, as their boards are drawn.</summary>
+            public bool sampleTitles;
+            public bool titlesHeld;
         }
 
         static Plan _plan;
@@ -98,6 +102,7 @@ namespace CosmicShore.Editor
             {
                 outDir = Arg("-lookOut", Path.Combine("Logs", "LookSheet")),
                 screens = Split(Arg("-lookScreens", "")),
+                sampleTitles = HasArg("-lookTitles"),
                 mode = Arg("-lookMode", "").Trim().ToLowerInvariant(),
                 intensity = ParseInt(Arg("-lookIntensity", "1"), 1),
                 times = ParseTimes(Arg("-lookTimes", "5,15,30")),
@@ -120,6 +125,16 @@ namespace CosmicShore.Editor
         static void MenuScreensMenu() => StartFromMenu(new Plan
         {
             screens = new[] { "HOME", "HANGAR", "PORT", "PROFILE", "CODEX" },
+        });
+
+        [MenuItem("FrogletTools/Build/Look Sheet/Title screens", priority = 313)]
+        [FrogletTool(FrogletToolCategory.Build, Importance = 3,
+            Description = "The look sheet of the title screens (Frogma Final Picks, Rev 190): holds the sample titles, then captures Home's title chip, Profile Record, Profile Customize with its first-time guide and the Welcome reward into Logs/LookSheet, to set beside their boards.",
+            DocPath = "Docs/MENU_REDESIGN_B.md")]
+        static void TitleScreensMenu() => StartFromMenu(new Plan
+        {
+            screens = new[] { "HOME", "PROFILE:RECORD", "PROFILE:CUSTOMIZE", "WELCOME" },
+            sampleTitles = true,
         });
 
         [MenuItem("FrogletTools/Build/Look Sheet/Switchback, the Dolphin's AI", priority = 311)]
@@ -312,6 +327,12 @@ namespace CosmicShore.Editor
             // First visit: ask the switcher for the screen, then give it settle seconds before the capture.
             if (_plan.stageStarted < 0)
             {
+                if (_plan.sampleTitles && !_plan.titlesHeld)
+                {
+                    TitleSamplePreviewTool.Preview();
+                    _plan.titlesHeld = true;
+                    Note("held the sample titles");
+                }
                 var switcher = UnityEngine.Object.FindAnyObjectByType<ScreenSwitcher>();
                 if (switcher == null)
                 {
@@ -322,7 +343,7 @@ namespace CosmicShore.Editor
                 }
                 if (!ShowScreen(switcher, screen))
                 {
-                    Note($"unknown screen '{screen}' (HOME, HANGAR, PORT, STORE, CODEX, ARK, ARK:CONVERTER, ARK:SQUADS, ARK:ARTIFACTS, PROFILE, ARCADE, TOYBOX, ARENA)");
+                    Note($"unknown screen '{screen}' (HOME, HANGAR, PORT, STORE, CODEX, ARK, ARK:CONVERTER, ARK:SQUADS, ARK:ARTIFACTS, PROFILE, PROFILE:RECORD, PROFILE:CUSTOMIZE, WELCOME, ARCADE, TOYBOX, ARENA)");
                     _plan.failed++;
                     NextScreen(now);
                     return;
@@ -346,6 +367,23 @@ namespace CosmicShore.Editor
 
         static bool ShowScreen(ScreenSwitcher switcher, string screen)
         {
+            // A reward popup left open by the WELCOME shot would cover the next screen.
+            var rewards = UnityEngine.Object.FindAnyObjectByType<RewardCardsModal>(FindObjectsInactive.Include);
+            if (rewards && rewards.IsOpen) rewards.ModalWindowOut();
+            switch (screen.ToUpperInvariant())
+            {
+                // The title screens (Frogma Final Picks; Rev 190). Customize shows its first-time guide every capture.
+                case "PROFILE:RECORD":
+                    switcher.OnClickProfileNav();
+                    return true;
+                case "PROFILE:CUSTOMIZE":
+                    PlayerPrefs.DeleteKey(CustomiseGuideKey);
+                    switcher.GoFromReward(RewardDealGoTo.ProfileCustomize);
+                    return true;
+                case "WELCOME":
+                    switcher.OnClickHomeNav();
+                    return ShowWelcome(rewards);
+            }
             // ARK:<TAB> opens the Ark on one of its tabs, picked by what the tab holds (each tab has its own room inside
             // the Ark, Docs/MENU_REDESIGN_B.md section 188).
             var parts = screen.ToUpperInvariant().Split(':');
@@ -368,6 +406,19 @@ namespace CosmicShore.Editor
                 case "ARENA": switcher.OnClickArenaNav(); return true;
                 default: return false;
             }
+        }
+
+        const string CustomiseGuideKey = "cs.titles.customise.guide";
+
+        // The Welcome reward as the game deals it (Resources/GenericRewards), straight into the popup: nothing is granted
+        // and nothing is recorded as paid.
+        static bool ShowWelcome(RewardCardsModal rewards)
+        {
+            var words = ScriptableObjects.GenericRewardsSO.Load();
+            var entry = words ? words.Find(ScriptableObjects.GenericRewardKind.Welcome) : null;
+            if (!rewards || entry is not { Cards: { Count: > 0 } }) return false;
+            rewards.Show(GenericRewards.DealOf(entry, null));
+            return true;
         }
 
         static bool ShowArkTab(string tab)
@@ -463,6 +514,8 @@ namespace CosmicShore.Editor
         // ── Finish ───────────────────────────────────────────
         static void Finish(bool ok)
         {
+            // The capture showed Customize's first-time guide; the player still sees it on their own first visit.
+            if (_plan is { sampleTitles: true }) PlayerPrefs.DeleteKey(CustomiseGuideKey);
             if (_plan == null) return;
             _plan.notes = (_plan.notes + (ok ? "" : " [FAILED]")).Trim();
             Time.timeScale = 1f;
