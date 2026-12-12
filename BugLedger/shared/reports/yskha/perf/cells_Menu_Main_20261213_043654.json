@@ -1,9 +1,9 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-13 03:08:48",
+    "timestamp": "2026-12-13 04:36:54",
     "label": "",
-    "secondsSinceSceneLoad": 269.4322509765625,
-    "floraObjectsInScene": 21,
+    "secondsSinceSceneLoad": 497.1499938964844,
+    "floraObjectsInScene": 15,
     "faunaObjectsInScene": 14,
     "cells": [
         {
@@ -18,9 +18,9 @@
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
             "phase": "Frenzy",
-            "liveVolume": 1700535.25,
-            "liveEnvironmentVolume": 1660772.125,
-            "livePrismCount": 11712,
+            "liveVolume": 1075697.375,
+            "liveEnvironmentVolume": 1041801.625,
+            "livePrismCount": 14159,
             "floraPlantingEnabled": false,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
@@ -37,7 +37,7 @@
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
-            "floraLiveTotal": 21,
+            "floraLiveTotal": 15,
             "faunaLiveTotal": 14,
             "flora": [
                 {
@@ -53,21 +53,21 @@
                 {
                     "config": "Garland Tendril Flora Config Data",
                     "prefab": "TendrilFlora",
-                    "live": 6,
+                    "live": 4,
                     "initialBatch": 4,
                     "seedFloor": 4,
                     "cap": 6,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 },
                 {
                     "config": "Garland Lantern Flora Config Data",
                     "prefab": "LanternFlora",
-                    "live": 7,
+                    "live": 3,
                     "initialBatch": 4,
                     "seedFloor": 4,
                     "cap": 7,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 },
                 {
