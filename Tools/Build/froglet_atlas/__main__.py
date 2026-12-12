@@ -9,6 +9,7 @@
   python3 Tools/Build/froglet_atlas terms [--write] [--strict]   # the glossary (Docs/LoopAtlas/glossary.yaml)
   python3 Tools/Build/froglet_atlas schemes [--write]  # colour schemes: the game's colour sets on every page
   python3 Tools/Build/froglet_atlas know DIR         # the dictionary's lookup files for a built site (web/KNOW.md)
+  python3 Tools/Build/froglet_atlas music DIR        # the game's soundtrack for the website's player, in DIR/music/
 
 Contract: Docs/LoopAtlas/VIEWS.md. Words: Docs/LoopAtlas/GLOSSARY.md. How to add a view, lens, workbench or tool:
 Docs/LoopAtlas/CONTRIBUTING.md.
@@ -695,6 +696,11 @@ def write_web_extras(html_dir: Path, code: Path, model) -> None:
         idx = html_dir / "app" / "index.html"
         idx.write_text(idx.read_text(encoding="utf-8").replace('<meta name="atlas-base" content="">',
                                                                '<meta name="atlas-base" content="../">', 1), encoding="utf-8")
+        try:  # the game's soundtrack for the website's player (froglet_atlas/music.py); the site works without it
+            from froglet_atlas import music  # noqa: PLC0415
+            music.write(html_dir / "app")
+        except Exception as e:  # noqa: BLE001
+            print(f"app/music not written: {e}")
     try:  # the dictionary: every record by id, the search index and the glossary for /api/find, /api/node, /mcp
         from froglet_atlas import know  # noqa: PLC0415
         know.write(html_dir)
@@ -1152,7 +1158,7 @@ def self_test() -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="froglet_atlas", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "fetch-history", "insights", "labs", "list", "schemes", "self-test", "terms", "visuals", "know"])
+    ap.add_argument("cmd", choices=["access", "build", "canon", "check", "fetch-history", "insights", "labs", "list", "schemes", "self-test", "terms", "visuals", "know", "music"])
     ap.add_argument("who", nargs="?", help="access: one person, by name or id; know: the built site's folder")
     ap.add_argument("--write", action="store_true", help="terms: rewrite GLOSSARY.md from glossary.yaml; schemes: regenerate page/schemes.html and sync every page")
     ap.add_argument("--strict", action="store_true", help="terms: fail on any phrase to avoid; canon: fail on a departure no finding carries")
@@ -1189,6 +1195,9 @@ def main(argv=None) -> int:
     if a.cmd == "know":  # the dictionary's lookup files (know.py, web/KNOW.md) for a site already built
         from froglet_atlas import know  # noqa: PLC0415
         return know.main([a.who] if a.who else [])
+    if a.cmd == "music":  # the game's soundtrack for the website's player (music.py, web/WEBSITE.md): DIR/music/
+        from froglet_atlas import music  # noqa: PLC0415
+        return music.main([a.who] if a.who else [])
     if a.cmd == "fetch-history":  # the committed history snapshot (history_snapshot.py): People, Time, Worked on
         from froglet_atlas import history_snapshot  # noqa: PLC0415
         return history_snapshot.run(github=not a.no_github)
