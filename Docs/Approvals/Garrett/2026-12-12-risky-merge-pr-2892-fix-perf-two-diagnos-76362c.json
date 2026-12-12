@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-12-risky-merge-pr-2892-fix-perf-two-diagnos-76362c",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-12T22:37:48+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2892 (fix(perf): two diagnostics stop searching the scene (S2 back from 12 fps)) went in without waiting for you.",
+  "why": "a swim lane someone else occupies (approvals.py check exit 2): Performance",
+  "branch": "claude/ecstatic-mccarthy-niktjs",
+  "pr": 2892,
+  "commit": "2bcb8d6b1",
+  "paths": [
+    "Assets/_Scripts/Controller/Player/Player.cs",
+    "Assets/_Scripts/Controller/Vessel/TrailDiagnostics.cs",
+    "Assets/_Scripts/Utility/Diagnostics/MultiplayerDebugOverlay.cs",
+    "Assets/_Scripts/Utility/PerformanceBenchmark/DiagnosticsHUD.cs",
+    "Docs/Approvals/Caleb/2026-12-12-traildiagnostics-finds-the-local-vessel-0fd89b.json",
+    "Docs/Approvals/Shombith/2026-12-12-multiplayerdebugoverlay-reads-the-player-2837cf.json",
+    "Docs/UNITY_VERIFICATION_CHECKLIST.md",
+    "Docs/perf/baselines.json",
+    "Docs/perf/status.json"
+  ],
+  "risky": [
+    {
+      "key": "lane",
+      "name": "a swim lane someone else occupies (approvals.py check exit 2)",
+      "detail": "Performance"
+    }
+  ]
+}
