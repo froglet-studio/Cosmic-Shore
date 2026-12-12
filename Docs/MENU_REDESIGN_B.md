@@ -12069,6 +12069,11 @@ icon and the vessel's menu icon, not the full-body pilot and the hull render); h
 screen showed an empty state no board drew; the screen threads made about 15 changes from the boards on their own;
 Unity has Chakra Petch Regular and SemiBold only (the boards use Bold). Amoebius is not in this path.
 
+**Moved (Shombith, 2026-12-12):** "Dont wnat the picks in a section of profile cards create a new board called final
+picks and my picks there". The 15 pick boards and the section now sit on a new tab, **Final Picks** (`final-picks`),
+which the canvas opens on; the section is titled "Final picks". Profile Cards moved back up by 8,320 px, so it opens on
+Rev 190 again. No board file changed.
+
 ### 268.15 Rev 190, tab Profile Cards: the first time in the game - one Welcome reward, a Welcome title, then Customize (2026-12-12, awaiting approval)
 
 **Asked** (Shombith, 2026-12-12, by voice): "It shouldn't be three rewards. It should be just one reward that welcome to
