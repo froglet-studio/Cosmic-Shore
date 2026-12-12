@@ -26,8 +26,9 @@ RUN_REF = "bleeding-edge"
 # "<account id>:<role>,..." for a role change that cannot wait for a redeploy (then put it in model/access.yaml).
 ATLAS_ROLES = ""
 # The guest door, read only (Shombith, 2026-12-12: anyone with the link). "open": anyone; "off": closed. A secret
-# ATLAS_GUEST_CODE, when set, makes the door ask for that code instead (auth.js).
-ATLAS_GUEST = "open"
+# ATLAS_GUEST_CODE, when set, makes the door ask for that code instead (auth.js). Off until guests are kept out of
+# the sensitive material (PORT.md, Garrett 2026-12-11); then "open".
+ATLAS_GUEST = "off"
 # Secrets (npx wrangler secret put NAME): STEWARD_SECRET (the daily steward and the live-run workflow),
 # GITHUB_TOKEN (fine-grained, Cosmic-Shore only, Actions: read and write; lets /api/run start builds), READER_TOKEN
 # (agents: the dictionary and /mcp only, web/KNOW.md).
