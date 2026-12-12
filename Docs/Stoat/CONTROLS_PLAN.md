@@ -532,6 +532,47 @@ Yash confirmed the artifact and said "all recommended, let's play it", with two 
       straight pass would be the fastest thing the Stoat does.
     - A half tilt gets its share (65 % straight: up to 36 % more on the way in). A hole at full tilt and every AI's
       hole still get none, so the bent swings, the AI's races and the Regatta model are unchanged.
+16. **The left stick corrects a swing** (Yash, 2026-12-12: "IF we place a black hole in wrong place, and we are
+    slingshoting, then the left thumbstick should be able to recorrect our flight direction ... I dont want snappy,
+    jaggery experience, so do something smooth in control precise and fun").
+
+    **Why the stick could not do it before.** In a swing the hole turns the hull at about 174 degrees a second, and it
+    keeps pulling until IT has pulled its whole angle (up to 180), whatever the hull's heading is by then. The left
+    stick only added its own turn on top: 48 degrees a second x `swingSteerGain` 1.25 = 60 (90 on a fast flick,
+    `flickTurnMax` 1.5). So a full, held counter-push took a third off the turn at most, the hole never let go sooner,
+    and because the stick is eased a half push took off about a tenth. The stick fought the hole; it did not steer it.
+
+    **What it does now.** The stick's push along the swing's turn is read every frame, eased, and changes the angle
+    the hole pulls for:
+
+    | Number (`StoatSlingConfig.asset`, all new) | Value | What it does |
+    |---|---|---|
+    | `swingCorrectCut` | 0.3 | a full push AGAINST the turn takes this share of the hole's turn away: it lets go sooner |
+    | `swingCorrectAdd` | 0.15 | a full push WITH the turn adds this share |
+    | `swingCorrectEaseSeconds` | 0.18 | the correction follows the stick over this long |
+    | `swingCorrectDeadZone` | 0.1 | a push under this corrects nothing |
+    | `swingCorrectCurve` | 0.6 | under 1 gives a half push a fair share (the stick it reads is already eased) |
+
+    | A 180 degree swing, left stick held | Before | Now |
+    |---|---|---|
+    | hands off | 180 | 180 |
+    | full against | about 118 | about 83 (a little over half gone) |
+    | half against | about 162 | about 143 |
+    | full with | 180, a tighter circle | about 207 |
+
+    **Why it is smooth.** (1) The correction eases toward the stick over 0.18 s: one frame of a full jab moves it 9 %,
+    under 6 degrees of a full turn, so nothing happens in a frame. (2) An early end is the swing's ordinary throw: the
+    hull's turn rate dies away over `swingEaseSeconds` (0.2 s) and the swing's speed is kept as momentum, exactly as at
+    the end of any swing. (3) The throw is one-way, so the hull cannot flicker between the hole and free flight.
+    (4) After the throw the stick is already turning the hull the way it was pushed, so the exit carries on toward the
+    stick. Every swing starts uncorrected and eases in, so a stick already held does not jump it.
+
+    - A push up or down out of the swing's plane is not a correction; it steers as before (`swingSteerGain`).
+    - A straight slingshot turns 0 degrees, so there is nothing to correct; bent swings with the stick at rest fly
+      exactly as tuned. The AI's swings are never corrected.
+    - **To nudge:** `swingCorrectCut` (how forgiving: 0.5 leaves a third of the turn), `swingCorrectEaseSeconds` (lower
+      is quicker and sharper, higher is softer), `swingSteerGain` (how hard the stick itself turns you in a swing).
+    - Not flown. Two holes pulling opposite ways are not corrected.
 
 ---
 

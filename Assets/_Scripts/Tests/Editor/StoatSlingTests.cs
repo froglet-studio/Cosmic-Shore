@@ -637,7 +637,8 @@ namespace CosmicShore.Tests
             Assert.AreEqual(180f, StoatSlingMath.SwingTriggerDegrees(1f, 15f, 180f), 1e-4f, "all the way: the full turn");
             Assert.AreEqual(180f, StoatSlingMath.SwingTriggerDegrees(3f, 15f, 180f), 1e-4f, "past full is full");
             // The stick no longer picks it: the executor reads the one trigger's squeeze for both holes (a hole not held
-            // turns placedSqueeze), nothing of the stick.
+            // turns placedSqueeze), nothing of the stick. (Since 2026-12-12 the LEFT stick corrects a swing in flight,
+            // CONTROLS_PLAN decision 16; the angle a hole is laid with is still the trigger's alone.)
             string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
             StringAssert.Contains("StoatSlingMath.SwingTriggers(ref _swing[0].Pull, ref _swing[1].Pull, squeeze, squeeze,", exec);
             StringAssert.Contains("  placedSqueeze: 0.3\n", Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset"));

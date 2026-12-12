@@ -143,6 +143,7 @@ namespace CosmicShore.Gameplay
         float _passPulled;          // ...the degrees the holes spent on it
         float _passSeconds;         // ...and its length
         float _pairPush;            // the forward push the pass has earned so far, 0..1 (0 with one hole)
+        float _correct;             // the left stick's eased push with (+) or against (-) the swing's turn, -1..1
         Vector3 _turnRate;          // the hull's eased turn, axis × degrees a second (the simulating machine; Turn)
 
         bool AnyHoleUp => _swing[0].Up || _swing[1].Up;
@@ -497,7 +498,7 @@ namespace CosmicShore.Gameplay
                     if (_swinging) continue;
                     _swinging = true;
                     _passNet = Vector3.zero;
-                    _passPulled = _passSeconds = _pairPush = 0f;
+                    _passPulled = _passSeconds = _pairPush = _correct = 0f;
                     // Time 5, Chain: a swing started while the last throw is still fading gets that throw's speed back.
                     _chained = config.ChainsSwings(_status) && StoatSlingMath.ChainKeeps(_momentumAge, config.MomentumSeconds);
                     if (_chained) _momentumAge = 0f;
@@ -547,7 +548,18 @@ namespace CosmicShore.Gameplay
                 done = StoatSlingMath.SwingAiLetsGo(only.Turned, off, config.SwingMinDegrees, only.Want,
                     AIConfig.AiSwingFaceDegrees, StoatSlingMath.OnSwingSide(hull.forward, toTarget, only.Axis));
             }
-            else done = StoatSlingMath.PassEnds(left, right);
+            else
+            {
+                // A person's left stick corrects the swing: against the turn the holes pull for less and let go sooner, with it
+                // a little more. Eased, so a jab never ends a swing in a frame; the throw is one-way, so it cannot flicker.
+                if (!autopilot)
+                {
+                    _correct = StoatSlingMath.EaseCorrect(_correct, SwingCorrectTarget(hull, left, right), dt, config.SwingCorrectEaseSeconds);
+                    left.Want = StoatSlingMath.SwingCorrectWant(left.Want, _correct, config.SwingCorrectCut, config.SwingCorrectAdd);
+                    right.Want = StoatSlingMath.SwingCorrectWant(right.Want, _correct, config.SwingCorrectCut, config.SwingCorrectAdd);
+                }
+                done = StoatSlingMath.PassEnds(left, right);
+            }
             // Swung far out past a hole's reach (a slow turn on a wide pass): let go where it points.
             bool far = (left.Pulling && left.Distance > 2f * _swing[0].Reach) || (right.Pulling && right.Distance > 2f * _swing[1].Reach);
             if (done || far) { Fling(transformer, hull); return true; }
@@ -562,6 +574,18 @@ namespace CosmicShore.Gameplay
             _pairPush = StoatSlingMath.PairPush01(StoatSlingMath.PairCancel01(_passNet.magnitude, _passPulled),
                 StoatSlingMath.PairClose01(_passPulled, _passSeconds, config.SwingDegreesPerSecond));
             return false;
+        }
+
+        /// <summary>The left stick's push with (+) or against (-) the swing's turn now, before the ease
+        /// (<see cref="StoatSlingMath.SwingCorrectTarget"/>): the turn the stick asks of the hull
+        /// (<see cref="StoatPathfinderExecutor.StickTurnAxis"/>) against the pulling holes' turn axis.</summary>
+        float SwingCorrectTarget(Transform hull, in StoatSlingMath.SwingPull left, in StoatSlingMath.SwingPull right)
+        {
+            if (!_pathfinder || config.SwingCorrectCut <= 0f && config.SwingCorrectAdd <= 0f) return 0f;
+            var swing = (left.Pulling ? left.Axis : Vector3.zero) + (right.Pulling ? right.Axis : Vector3.zero);
+            if (swing.sqrMagnitude < 1e-4f) return 0f;   // two holes pulling opposite ways: nothing to correct
+            return StoatSlingMath.SwingCorrectTarget(hull.TransformDirection(_pathfinder.StickTurnAxis()), swing.normalized,
+                config.SwingCorrectDeadZone, config.SwingCorrectCurve);
         }
 
         /// <summary>

@@ -163,6 +163,63 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void TheLeftStick_CorrectsASwing_Smoothly()
+        {
+            // Yash, 2026-12-12: "if we are rotating leftwards using a blackhole, and we feel we will rotate too much, we can
+            // push our left-thumbstick towards right side ... I dont want snappy, jaggery experience".
+            const float dead = 0.1f, curve = 0.6f, cut = 0.3f, add = 0.15f, ease = 0.18f;
+            // A hole on the right turns the hull about +up. The stick's yaw is about the same axis: right is with, left against.
+            var swing = Vector3.up;
+            Assert.AreEqual(1f, StoatSlingMath.SwingCorrectTarget(Vector3.up, swing, dead, curve), 1e-5f, "full stick into the turn");
+            Assert.AreEqual(-1f, StoatSlingMath.SwingCorrectTarget(Vector3.down, swing, dead, curve), 1e-5f, "full stick against it");
+            Assert.AreEqual(0f, StoatSlingMath.SwingCorrectTarget(Vector3.right, swing, dead, curve), 1e-5f, "up or down out of the swing's plane is plain steering");
+            Assert.AreEqual(0f, StoatSlingMath.SwingCorrectTarget(Vector3.down * 0.08f, swing, dead, curve), 1e-5f, "a resting thumb corrects nothing");
+            // A half push reads 0.29 on the eased stick; the curve gives it a fair share.
+            float half = StoatSlingMath.SwingCorrectTarget(Vector3.down * 0.29f, swing, dead, curve);
+            Assert.That(half, Is.InRange(-0.45f, -0.35f));
+            float last = 0f;
+            for (float push = 0f; push <= 1f; push += 0.05f)
+            {
+                float here = -StoatSlingMath.SwingCorrectTarget(Vector3.down * push, swing, dead, curve);
+                Assert.GreaterOrEqual(here, last, "a harder push never corrects less");
+                last = here;
+            }
+
+            // Smooth: a full jab moves the correction a little each frame, most of the way in the ease time, and never past it.
+            float one = StoatSlingMath.EaseCorrect(0f, -1f, 1f / 60f, ease);
+            Assert.That(one, Is.InRange(-0.1f, -0.05f), "one frame of a full jab");
+            Assert.Less(180f - StoatSlingMath.SwingCorrectWant(180f, one, cut, add), 5.5f, "so one frame takes under 6 degrees off a full turn");
+            float c = 0f;
+            for (int f = 0; f < 11; f++) c = StoatSlingMath.EaseCorrect(c, -1f, 1f / 60f, ease);
+            Assert.That(c, Is.InRange(-0.68f, -0.58f), "about two thirds after the ease time");
+            for (int f = 0; f < 120; f++) c = StoatSlingMath.EaseCorrect(c, -1f, 1f / 60f, ease);
+            Assert.AreEqual(-1f, c, 1e-3f);
+            Assert.GreaterOrEqual(c, -1f);
+            Assert.AreEqual(-1f, StoatSlingMath.EaseCorrect(0f, -1f, 1f / 60f, 0f), 1e-6f, "0 seconds: no ease");
+
+            // What it does to the hole's turn.
+            Assert.AreEqual(180f, StoatSlingMath.SwingCorrectWant(180f, 0f, cut, add), 1e-4f, "hands off: the swing as it was");
+            Assert.AreEqual(126f, StoatSlingMath.SwingCorrectWant(180f, -1f, cut, add), 1e-3f, "full against: the hole lets go 30% sooner");
+            Assert.AreEqual(207f, StoatSlingMath.SwingCorrectWant(180f, 1f, cut, add), 1e-3f, "full with: a little more");
+            Assert.AreEqual(0f, StoatSlingMath.SwingCorrectWant(0f, -1f, cut, add), 1e-6f, "a straight slingshot stays straight");
+            // With the stick's own turn against the pull (48 x swingSteerGain 1.25 = 60 of the pull's 174 degrees a second),
+            // a full counter-push leaves about 46% of the turn; before, with the stick's turn alone, 65%.
+            const float pull = 42f * 2.53f / 35f * Mathf.Rad2Deg, stick = 48f * 1.25f;
+            Assert.That((1f - cut) * (pull - stick) / pull, Is.InRange(0.43f, 0.49f));
+            Assert.That((pull - stick) / pull, Is.InRange(0.63f, 0.68f));
+
+            string asset = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
+            foreach (var row in new[] { "  swingCorrectCut: 0.3\n", "  swingCorrectAdd: 0.15\n", "  swingCorrectEaseSeconds: 0.18\n",
+                         "  swingCorrectDeadZone: 0.1\n", "  swingCorrectCurve: 0.6\n" })
+                StringAssert.Contains(row, asset);
+            string exec = Read(Exec);
+            StringAssert.Contains("if (!autopilot)", exec, "an AI's swing is never corrected");
+            StringAssert.Contains("_correct = StoatSlingMath.EaseCorrect(_correct, SwingCorrectTarget(hull, left, right), dt, config.SwingCorrectEaseSeconds);", exec);
+            StringAssert.Contains("hull.TransformDirection(_pathfinder.StickTurnAxis())", exec, "the stick's turn is read where the hull's steering reads it");
+            StringAssert.Contains("_passPulled = _passSeconds = _pairPush = _correct = 0f;", exec, "every swing starts uncorrected and eases in");
+        }
+
+        [Test]
         public void AFullTurn_IsATighterCircle_AndFinishesInsideTheHolesLife()
         {
             // Yash, 2026-12-10, after flying the feel pass: "make the turn radius and black hole distance little bit less,
