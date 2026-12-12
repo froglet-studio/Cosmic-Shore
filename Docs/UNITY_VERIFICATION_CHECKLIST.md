@@ -65,6 +65,36 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 The lava lamp is a networked cell: a guest's Menu_Main cell becomes the host's (`claude/ecosync-s1-lavalamp`, 2026-12-12, Yash) — REF-COMPILED (unity_refcompile), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
+
+**What landed** (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S1). Menu_Main's Cell (a `Cell.prefab` instance) gains, as
+scene-added components, an in-scene `NetworkObject`, `CellNetworkSync` with **Host Decides Config** on, and
+`FloraNetworkSync`. The host's config (the boot choice and every Cell Selector swap) replicates as an index into the
+cell's `CellConfigs` plus a swap epoch. A guest's cell holds its boot until the host's config arrives (10 s fallback,
+`Cell.hostConfigWaitSeconds`), and a guest whose world differs (another config, a reset, or a world grown before the
+join) retires its world and population and becomes the host's; the flora slots replay on `Cell.PopulationReady`. A
+guest's Cell Selector pick goes to the host (`RequestConfigSwap_ServerRpc`). Protocol version 49.
+
+**Proven without the editor:** `CellConfigReplicationTests` (wire round trip, Equals over every field, the guest
+rule, both authority branches) written, not run; `check_network_prefab_hashes.py` OK (the new NetworkObject's hash is
+the scene formula's); `check_console_logging.py` OK.
+
+**Not run:** a Unity compile, the edit-mode suite, any play. `Tools/Build/verify_unity.sh` was not available here.
+
+**Needs the editor** (MPPM, two players: P1 hosts, P2 joins; each with its own MPPM tag):
+0. Open Menu_Main once in edit mode and save it: Unity should keep the three added components on the Cell instance
+   and leave `GlobalObjectIdHash` at 2453043716. Expect: no missing-script warnings, the Cell inspector shows
+   NetworkObject, Cell Network Sync (Host Decides Config ticked) and Flora Network Sync.
+1. **E1** P1 in the lava lamp 2 min, picks a world with the Cell Selector, then P2 joins. Expect: P2's lava lamp
+   shows P1's world (the same config); the flora species P1 sees in the same places for species that are network
+   synced; no `[Cell 0] The host's cell config did not arrive` warning in P2's log. Fauna: S2's stream, not yet.
+2. **E2** P1 swaps the world while P2 is in. Expect: both suction the old world and grow the new one; P2 ends on P1's
+   config. Choose the SAME world again on P1 (the reset): P2 resets too.
+3. **E3** P2 picks a world with the Cell Selector. Expect: the swap starts on P1 and P2 together; P2's world never
+   changes on its own (a pick during a swap is ignored on both).
+4. **E7** Solo (a solo session, no guest) and offline (NIC pulled): Cell Selector swaps, the boot world and
+   Wanderway behave as before; no wait at boot.
+
 ### 🔴 The multiplayer debug overlay no longer searches the scene on each refresh (`claude/ecstatic-mccarthy-niktjs`, 2026-12-12, Yash) — COMPILED WITH UNITY'S ROSLYN (player and player-dev), NOT COMPILED IN UNITY, NOT PLAYED
 
 **What landed.** `MultiplayerDebugOverlay` (Ctrl+Shift+M; the test-purpose picker opens it) ran
