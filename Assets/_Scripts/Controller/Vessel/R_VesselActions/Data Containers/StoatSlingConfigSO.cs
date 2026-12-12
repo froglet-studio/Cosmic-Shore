@@ -272,7 +272,8 @@ namespace CosmicShore.ScriptableObjects
                  "by 30 percent\"): flying at a hole placed with the right stick at rest, the hull speeds up to this much more " +
                  "than a laid hole's warp by the time it reaches the hole (0.3 = 30% more), and keeps that as it is thrown " +
                  "straight on, fading over momentumSeconds. Scaled by how straight the hole was aimed, so a hole at full " +
-                 "tilt gets none and the bent swings fly as before. 0 = off.")]
+                 "tilt gets none and the bent swings fly as before. 0 = off. 0.72 since 2026-12-12 (Yash: 10% faster again than " +
+                 "0.56), about 116 u/s at the hole: faster than a turning swing.")]
         [SerializeField, Range(0f, 1f)] float straightPassBonus = 0f;
 
         [Tooltip("While the swing turns the hull, it flies this much faster than the swing's warp alone (0.15 = 15% more).")]

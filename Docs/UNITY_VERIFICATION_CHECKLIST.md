@@ -31282,3 +31282,14 @@ changed file. Three shared hooks changed: `LifeForm.DiesWithoutSpindles`, `Flora
 - [ ] Leave the cell mid-breath and enter another, then come back: no prism re-issued from the pool is drawn mid-flight, shielded or dangerous when it should not be.
 - [ ] Profiler, Breathing Crystals cell, all twelve grown: the `BreathingCrystals.Play` marker's time a frame (the budget is 1 ms), GC Alloc (expected 0 B from the driver), total frame time against the Barren cell, and `breathe`'s frames over budget after a minute. Then one crystal alone in Barren. On a phone or Switch 2 class device, the same. If twelve are too many, lower `newStrutsPerSecond`, `frameBudgetMs` or the pace in `Resources/BreathingCrystalConfig` and note what held.
 - [ ] Any cell with Mass or Charge flora of another species: their own armour and danger behave exactly as before (`ElementArmsLeaves` defaults on), and any plant with spindles still dies when it loses them all.
+
+## Stoat: the chase camera's three distances, and the straight slingshot 10% faster (2026-12-12)
+
+Branch `claude/stoat-chase-camera`. `Docs/Stoat/CONTROLS_PLAN.md` decision 18. Not run in Unity: Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor against B:'s `.rsp` (Unity's own references and defines), and a dotnet reflection runner ran `StoatAimTests.TheStraightSlingshot...` and the `StoatChaseCameraTests` that need no AssetDatabase (the others' numbers re-checked from the asset by hand). In the editor, with a gamepad, flying the Stoat:
+- [ ] EditMode: `StoatChaseCameraTests` (6) and `StoatAimTests` green.
+- [ ] Fly straight: the default chase, unchanged. Small left-stick corrections: the camera does not visibly move or pump.
+- [ ] Full-tilt RT tap (a 180 degree swing): the camera eases back (about x1.45) as the swing starts, never snaps, and eases back in over about a second after the throw. A swing cut short by a left-stick counter-push closes it sooner.
+- [ ] A hole on the nose line (straight slingshot): the view widens toward the hole (+12 degrees), the hull a little bigger; the speed at the hole reads about 116 u/s, faster than a turning swing.
+- [ ] The swing reticle reads at every distance. Pick an omni crystal: the Lookout's pull-back still wins and its reticle sizes right; close it: the chase comes back with no jump in the field of view.
+- [ ] Settings > field of view changed mid-flight: the new value sticks after a straight slingshot (no drift). Other vessels (e.g. Squirrel, Swordfish) fly with their camera unchanged.
+- [ ] Judge `turnDistanceScale` (1.45), `straightFieldOfViewAdd` (12) and `settleSeconds` (0.9) in `StoatChaseCameraConfig.asset`.
