@@ -14,7 +14,7 @@ const access = {
   default: 'none', guest: 'none',
   steps: { read: 'view', pass: 'view', prefs: 'view', idea: 'propose', note: 'propose', pin: 'propose', rework: 'propose', ask: 'propose',
     test: 'propose', signoff: 'propose', plan: 'plan', verdict: 'plan', decline: 'plan', drop: 'plan', develop: 'initiate', start: 'initiate',
-    done: 'initiate', build: 'initiate', task: 'propose', 'task-delete': 'plan', jog: 'plan', triage: 'propose' },
+    done: 'initiate', build: 'initiate', task: 'propose', 'task-delete': 'plan', jog: 'plan', triage: 'propose', teach: 'propose' },
   people: [
     { name: 'Core', role: 'initiate', ids: { froglet: 'u_core' } },
     { name: 'Pat', role: 'plan', ids: { froglet: 'u_plan' } },
@@ -384,6 +384,21 @@ test('the database follows the roles: propose notes, plan decisions, only initia
   assert.equal(r.status, 403);
   const list = await (await w.call('GET', '/api/db/notes', { token: 'tview' })).json();
   assert.deepEqual(list.docs.map((d) => d.id), ['n1']);
+});
+
+test('Dynamic learns from the team: Tadpoles and up keep their own votes, everyone they let read sums them (FORMS.md)', async () => {
+  const w = world();
+  const v = { 'fleet|vessel|few|linked|pictures': { branch: [2.25, 20434], bogus: [5, 1] }, ['x'.repeat(200)]: { grid: [1, 1] } };
+  let r = await w.call('PUT', '/api/db/viewvotes/u_prop', { token: 'tprop', body: { data: { v } } });
+  assert.equal(r.status, 200);
+  const kept = (await r.json()).data.v;
+  assert.deepEqual(kept, { 'fleet|vessel|few|linked|pictures': { branch: [2.25, 20434] } }, 'known forms only, situations bounded');
+  r = await w.call('PUT', '/api/db/viewvotes/u_core', { token: 'tprop', body: { data: { v } } });
+  assert.equal(r.status, 403, 'only your own votes');
+  r = await w.call('PUT', '/api/db/viewvotes/u_view', { token: 'tview', body: { data: { v } } });
+  assert.equal(r.status, 403, 'a Guest learns in the browser only');
+  const list = await (await w.call('GET', '/api/db/viewvotes', { token: 'tview' })).json();
+  assert.deepEqual(list.docs.map((d) => d.id), ['u_prop']);
 });
 
 test('update merges into an existing document and refuses a missing one; delete follows deleteIf', async () => {

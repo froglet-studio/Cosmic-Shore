@@ -1,7 +1,8 @@
 /* THE FROGLET ATLAS WEBSITE: the shared world (web/WEBSITE.md).
    Data (the same views/ files the atlas page reads), the tree each map's records make, one circle layout every view
    draws from, the camera the Depth and Relief views share, and the shell: rail, trail, search, card, themes, first
-   run. A view registers with FA.mode({ id, name, icon, hint, enter, frame, wheel, drag, click, hover, go, key }). */
+   run. A view registers with FA.mode({ id, name, icon, hint, enter, frame, wheel, drag, click, hover, go, key }).
+   The views people pick are the four in forms.js (Dynamic, Circles, Grid, Branches; web/FORMS.md). */
 (() => {
 'use strict';
 const FA = (window.FA = {});
@@ -358,7 +359,7 @@ FA.mode = (def) => { FA.modes[def.id] = def; ORDER.push(def.id); };
 function setMode(id, quiet) {
   if (!FA.modes[id] || S.mode === id) return;
   const prev = FA.modes[S.mode]; if (prev && prev.leave) prev.leave();
-  S.mode = id; store.set('mode', id);
+  S.mode = id; store.set('view', id);
   const m = FA.modes[id]; if (S.vid && A.recs[S.vid] && m.enter) m.enter(S.focus);
   $('#hint').textContent = m.hint || ''; $('#hint').style.opacity = 1; clearTimeout(S.hintT); S.hintT = setTimeout(() => ($('#hint').style.opacity = 0), 7000);
   if (!quiet) FA.audio && FA.audio.sfx('mode');
@@ -512,6 +513,7 @@ function showCard() {
   if (more) h += `<details class="more"><summary class="cap">More about it</summary>${more}</details>`;
   $('#cardbody').innerHTML = h; $('#card').classList.remove('off'); $('#card').scrollTop = 0;
   FA.onCard && FA.onCard(vid, id, r); // sticky notes (studio.js)
+  FA.onCardForms && FA.onCardForms(vid, id, r); // why Dynamic chose this node's form, and teach it (forms.js)
 }
 $('#card').addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b) return;
@@ -588,7 +590,7 @@ function pick(r) { results(false); $('#q').value = ''; $('#q').blur(); FA.audio 
 document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#findwrap')) results(false); });
 
 /* ------------------------------------------------------------------ the address: #v=<map>&n=<node> */
-function writeHash() { if (!S.vid) return; const id = S.focus[S.focus.length - 1]; history.replaceState(null, '', `#v=${encodeURIComponent(S.vid)}${id && !isGroup(id) && S.focus.length > 1 ? '&n=' + encodeURIComponent(id) : ''}`); }
+function writeHash() { if (!S.vid) return; const id = S.focus[S.focus.length - 1]; history.replaceState(null, '', `#v=${encodeURIComponent(S.vid)}${id && !isGroup(id) && S.focus.length > 1 ? '&n=' + encodeURIComponent(id) : ''}${S.mode && S.mode !== 'dynamic' ? '&m=' + S.mode : ''}`); }
 function readHash() { const h = new URLSearchParams(location.hash.slice(1)); return { v: h.get('v'), n: h.get('n'), m: h.get('m') }; }
 
 /* ------------------------------------------------------------------ first run: a welcome, a starting point, four tips */
@@ -647,7 +649,8 @@ FA.start = async function start() {
   renderRail(); setTheme(theme);
   if (BASE) { const c = $('#classic'); c.href = BASE + 'index.html'; c.hidden = false; } // on the site, Garrett's classic page stays one click away
   const h = readHash(), last = store.get('last', null), seen = store.get('seen', 0);
-  setMode(FA.modes[h.m] ? h.m : FA.modes[store.get('mode', 'depth')] ? store.get('mode', 'depth') : 'depth', true);
+  // the four views are how everything is seen (forms.js, web/FORMS.md); Dynamic first. Depth stays reachable by #m=depth.
+  setMode(FA.modes[h.m] ? h.m : FA.modes[store.get('view', 'dynamic')] ? store.get('view', 'dynamic') : 'dynamic', true);
   const vid = h.v && A.byId[h.v] ? h.v : last && A.byId[last.vid] ? last.vid : A.byId.onboarding ? 'onboarding' : A.views[0].id;
   await openView(vid, h.v ? h.n : last && last.vid === vid ? last.id : null);
   if (seen < 2 && !h.v) intro();
