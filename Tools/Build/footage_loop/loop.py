@@ -326,6 +326,26 @@ def new_iter(root, st):
     return it
 
 
+def learn_shot_scores(root, pool):
+    """Every judged iteration, kept or rejected, scored the shots it cut; the latest one-second score per pool shot
+    wins, and so do the elements it saw. Before 2026-12-12 only the best iteration fed the pool, so a shot the critic marked weak in two rejected cuts
+    (three specks on a void) kept its old 2 and was cast again, and sank the next experiment."""
+    st = state(root)
+    by = {s["id"]: s for s in pool["shots"]}
+    for it in st.get("iterations", []):
+        d = it_dir(root, it)
+        j, sj = jload(os.path.join(d, "judgments.json")), jload(os.path.join(d, "shots.json"))
+        if not j or not sj:
+            continue
+        ids = [s.get("pool_id") for s in sj["shots"]]
+        for k, els in j.get("elements", {}).items():          # what the critic saw, not what the shot was meant to be
+            if int(k) < len(ids) and ids[int(k)] in by:
+                by[ids[int(k)]]["elements"] = els
+        for k, v in j.get("per_shot", {}).get("j_one_second", {}).items():
+            if v is not None and int(k) < len(ids) and ids[int(k)] in by:
+                by[ids[int(k)]].setdefault("judged", {})["j_one_second"] = v
+
+
 def sync_judged(root):
     """Copy the critic's per-shot scores from the best iteration onto the pool shots they came from, so cut levers
     can pick shots by what the critic saw, not only by what the measurement saw."""
@@ -340,7 +360,8 @@ def sync_judged(root):
     pool = jload(os.path.join(root, "pool.json"))
     rejected = {e["id"] for e in ledger(root) if e.get("verdict") in ("rejected", "void")}
     for s in pool["shots"]:
-        s["use"] = s.get("from_exp") not in rejected       # footage from a rejected re-shoot stays out of later cuts
+        s["use"] = s.get("use", True) and s.get("from_exp") not in rejected   # rejected re-shoots stay out, also
+        # those a base loop rejected: experiment ids are per loop, so a copied pool keeps its own verdicts
     by = {s["id"]: s for s in pool["shots"]}
     for key in ("elements", "tags"):
         for k, els in j.get(key, {}).items():
@@ -350,6 +371,7 @@ def sync_judged(root):
         for k, v in per.items():
             if v is not None and int(k) < len(ids) and ids[int(k)] in by:
                 by[ids[int(k)]].setdefault("judged", {})[cid] = v
+    learn_shot_scores(root, pool)
     jsave(os.path.join(root, "pool.json"), pool)
 
 
@@ -445,6 +467,7 @@ def cmd_add_footage(root, clip, exp=None):
 
 def cmd_recut(root, exp):
     """Render the best recipe over a pool that now holds an experiment's new footage; then critique and decide."""
+    sync_judged(root)                    # the cast must see rejected footage and the critic's latest shot scores
     st = state(root)
     lg = ledger(root)
     e = next(x for x in lg if x["id"] == exp)
@@ -644,6 +667,9 @@ def cmd_brief(root, tag_id, base=None):
         raise SystemExit("a new tagline loop needs --from BASE_ROOT (a loop with a footage pool)")
     bst = state(base)
     pool = jload(os.path.join(base, "pool.json"))
+    sync_judged(base)                          # the base's own verdicts decide which of its re-shoots are usable
+    pool = jload(os.path.join(base, "pool.json"))
+    pool["shots"] = [x for x in pool["shots"] if x.get("use", True)]   # a new loop never inherits rejected footage
     jsave(os.path.join(root, "pool.json"), pool)
     recipe = copy.deepcopy(jload(os.path.join(it_dir(base, bst["best"]), "recipe.json")))
     recipe["cut"].update(order="beats", card_text=b["line"])

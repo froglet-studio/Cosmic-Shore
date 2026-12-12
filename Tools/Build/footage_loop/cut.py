@@ -135,13 +135,16 @@ def fit(shot, want):
     return len(have & set(want))
 
 
-def cast_score(shot, want, med):
+def cast_score(shot, want, med, beat=None):
     """How well a shot plays a beat: tag fit counts up to two matches, then the critic's one-second score decides,
     so a weak shot with the right tags never beats a strong shot with one fewer (tonight's lesson: casting by tags
-    first put a drifting hull in the hook ahead of a breakthrough)."""
+    first put a drifting hull in the hook ahead of a breakthrough). A shot the critic tagged with the beat's own name
+    (a staged teach or hook shot) gets a bonus: 2026-12-12 the one shot of a trail stopping someone lost the teach
+    beat to a prettier pack shot and landed in the payoff, so the promise was never taught."""
     j = shot.get("judged", {}).get("j_one_second")
     q = (j / 3.0) if j is not None else 0.5 * min(1.0, quality(shot, med))
-    return min(fit(shot, want), 2) + 2.0 * q - (1.5 if j is not None and j < 2 else 0.0)
+    own = 1.5 if beat and beat in shot.get("tags", []) else 0.0
+    return min(fit(shot, want), 2) + own + 2.0 * q - (1.5 if j is not None and j < 2 else 0.0)
 
 
 def plan_beats(pool, recipe, music):
@@ -162,7 +165,7 @@ def plan_beats(pool, recipe, music):
             cands = [x for x in game if x["id"] not in used and x["end"] - x["start"] >= s_lo]
             if not cands:
                 break
-            pick = max(cands, key=lambda x: cast_score(x, bt["want"], med))
+            pick = max(cands, key=lambda x: cast_score(x, bt["want"], med, bt.get("name")))
             length = min(s_hi, budget, pick["end"] - pick["start"])
             length = max(beat, np.floor(length / beat + 1e-6) * beat)
             used.add(pick["id"])
@@ -336,7 +339,7 @@ def render(pool, recipe, out_dir):
          "-shortest", out])
     json.dump({"shots": shots, "recipe_cut": cut, "music_phase_s": phase}, open(os.path.join(out_dir, "shots.json"), "w"),
               indent=1)
-    shutil.rmtree(tmp)
+    shutil.rmtree(tmp, ignore_errors=True)        # the project mount can refuse rmdir; a leftover temp dir is harmless
     return out
 
 
