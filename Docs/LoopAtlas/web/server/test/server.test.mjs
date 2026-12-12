@@ -176,6 +176,64 @@ test('Cosmic Shore sign-in asks Unity Player Authentication in each environment 
   assert.equal(r.status, 404);
 });
 
+test('Google sign-in: off until its keys are set; the state is checked; one atlas account per Google account, no email kept', async () => {
+  // off: no button, and /auth/google goes back to the sign-in page
+  let w = world();
+  assert.doesNotMatch(await (await w.call('GET', '/signin')).text(), /Continue with Google/);
+  assert.equal((await w.call('GET', '/auth/google')).headers.get('Location'), '/signin');
+  // on
+  const b64u = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const asked = [];
+  let claims = { iss: 'https://accounts.google.com', aud: 'cid.apps.googleusercontent.com', sub: 'g-42', name: 'Shom B', email: 'someone@example.com', exp: Math.floor(Date.now() / 1000) + 600 };
+  const env = { GOOGLE_CLIENT_ID: 'cid.apps.googleusercontent.com', GOOGLE_CLIENT_SECRET: 'google-secret' };
+  w = world(env);
+  const fetcher = async (url, opt) => {
+    asked.push({ url, body: Object.fromEntries(new URLSearchParams(String(opt.body))) });
+    return Response.json({ id_token: 'h.' + b64u(claims) + '.sig', access_token: 'x' });
+  };
+  const go = async (back = '/app/') => {
+    const r = await w.call('GET', '/auth/google?back=' + encodeURIComponent(back));
+    assert.equal(r.status, 302);
+    const to = new URL(r.headers.get('Location'));
+    assert.equal(to.origin + to.pathname, 'https://accounts.google.com/o/oauth2/v2/auth');
+    assert.equal(to.searchParams.get('redirect_uri'), 'https://atlas.test/auth/google/callback');
+    assert.equal(to.searchParams.get('scope'), 'openid profile');
+    const cookie = /fa_oauth=[^;]+/.exec(r.headers.get('Set-Cookie'))[0];
+    assert.match(r.headers.get('Set-Cookie'), /HttpOnly; Secure; SameSite=Lax; Max-Age=600/);
+    return { state: to.searchParams.get('state'), cookie };
+  };
+  const back = (q, cookie) => route(new Request('https://atlas.test/auth/google/callback?' + new URLSearchParams(q), { headers: cookie ? { Cookie: cookie } : {} }), w.env, null, { docs: w.docs, rules: w.rules, accounts: w.accounts, fetch: fetcher });
+  assert.match(await (await w.call('GET', '/signin')).text(), /Continue with Google/);
+  let { state, cookie } = await go();
+  // a wrong or missing state signs nobody in
+  assert.equal((await back({ code: 'c1', state: 'f'.repeat(32) }, cookie)).status, 401);
+  assert.equal((await back({ code: 'c1', state })).status, 401);
+  let r = await back({ code: 'c1', state }, cookie);
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get('Location'), '/app/');
+  assert.equal(asked.at(-1).url, 'https://oauth2.googleapis.com/token');
+  assert.deepEqual(asked.at(-1).body, { code: 'c1', client_id: env.GOOGLE_CLIENT_ID, client_secret: 'google-secret', redirect_uri: 'https://atlas.test/auth/google/callback', grant_type: 'authorization_code' });
+  const token = /fa_session=([A-Za-z0-9_-]+);/.exec(r.headers.get('Set-Cookie'))[1];
+  const me = await (await w.call('GET', '/api/me', { token })).json();
+  assert.equal(me.name, 'Shom B');
+  assert.equal(me.roleName, 'Guest');
+  assert.ok(!JSON.stringify([...w.accounts.accounts.values()]).includes('example.com'), 'no email is kept');
+  // the same Google account comes back to the same atlas account
+  ({ state, cookie } = await go());
+  r = await back({ code: 'c2', state }, cookie);
+  assert.equal((await (await w.call('GET', '/api/me', { token: /fa_session=([A-Za-z0-9_-]+);/.exec(r.headers.get('Set-Cookie'))[1] })).json()).userId, me.userId);
+  // a token for another app, or an old one, is refused
+  claims = { ...claims, aud: 'someone-else' };
+  ({ state, cookie } = await go());
+  assert.equal((await back({ code: 'c3', state }, cookie)).status, 401);
+  claims = { ...claims, aud: env.GOOGLE_CLIENT_ID, exp: 1 };
+  ({ state, cookie } = await go());
+  assert.equal((await back({ code: 'c4', state }, cookie)).status, 401);
+  // back never leaves the atlas
+  ({ cookie } = await go('https://evil.example/'));
+  assert.match(cookie, /\.%2F$/);
+});
+
 test('roles: a Frog gives them, the steward\'s secret makes the first Frog, and the last Frog stays one', async () => {
   const w = world({ ATLAS_GUEST: 'open' });
   const signup = async (username) => sessionOf(await w.call('POST', '/auth/signup', { body: { username, password: 'longer-than-8' } }));

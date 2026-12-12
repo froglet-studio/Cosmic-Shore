@@ -56,6 +56,10 @@ const shell = (title, body) => `<!DOCTYPE html>
   .ghost { width: 100%; padding: 13px 0; font: 600 13px/1 var(--disp); letter-spacing: .14em; text-transform: uppercase; color: var(--tx);
            background: transparent; border: 1px solid var(--a1); clip-path: var(--cut); cursor: pointer; }
   .ghost:hover { background: rgba(0,212,255,.1); }
+  .google { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 13px 0; margin: 0 0 4px;
+            background: #fff; color: #1f1f1f; font: 600 14px/1 var(--body, Inter, system-ui, sans-serif); text-decoration: none; clip-path: var(--cut); }
+  .google:hover { background: #eef3ff; }
+  .google svg { width: 18px; height: 18px; }
   #msg { color: #FFB4A8; min-height: 1.4em; font-size: 14px; margin-top: 12px; }
   code { font-size: 13px; background: rgba(4,8,36,.7); padding: 6px 8px; display: inline-block; border: 1px solid var(--ln); }
   @media (max-width: 820px) {
@@ -98,12 +102,16 @@ document.getElementById('guest').onsubmit = async (e) => {
 </script>`;
 }
 
-export function signinPage(env, back, mode = '') {
+const GOOGLE_G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.2 5.6c4.2-3.9 7.1-9.6 7.1-17.1z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-2.9-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.2-5.6c-2 1.4-4.7 2.3-8.7 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
+
+export function signinPage(env, back, mode = '', message = '') {
   const cs = /^[0-9a-f-]{36}$/i.test(String((env && env.UGS_PROJECT_ID) || '').trim());
+  const google = !!(env && String(env.GOOGLE_CLIENT_ID || '').trim() && String(env.GOOGLE_CLIENT_SECRET || '').trim());
   return shell(
     'Froglet Atlas: sign in',
     `${hero}
 <aside><main>
+${google ? `<a class="google" href="/auth/google?back=${encodeURIComponent(back || '/')}">${GOOGLE_G}Continue with Google</a><div class="sep">or</div>` : ''}
 <div class="tabs" role="tablist"><button type="button" role="tab" id="t-in" aria-selected="true">Sign in</button><button type="button" role="tab" id="t-up" aria-selected="false">Create account</button></div>
 <form id="in">
   ${cs ? '<div class="kind" role="group" aria-label="Which account"><button type="button" data-k="froglet" aria-pressed="true">Froglet account</button><button type="button" data-k="cs" aria-pressed="false">Cosmic Shore account</button></div>' : ''}
@@ -120,7 +128,7 @@ export function signinPage(env, back, mode = '') {
   <p class="hint">You start as a Guest. A Frog gives you your role.</p>
 </form>
 ${guestDoor(mode, back)}
-<div id="msg" role="alert"></div>
+<div id="msg" role="alert">${esc(message)}</div>
 </main></aside>
 <script>
 const BACK = ${JSON.stringify(back || '/')};
