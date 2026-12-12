@@ -1,10 +1,10 @@
 {
     "scene": "MinigameSlingshot",
-    "timestamp": "2026-12-12 23:33:44",
+    "timestamp": "2026-12-13 01:39:41",
     "label": "",
-    "secondsSinceSceneLoad": 9.872599601745606,
+    "secondsSinceSceneLoad": 112.85459899902344,
     "floraObjectsInScene": 0,
-    "faunaObjectsInScene": 16,
+    "faunaObjectsInScene": 53,
     "cells": [
         {
             "id": 0,
@@ -17,11 +17,11 @@
             "postInitialized": true,
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
-            "phase": "Calm",
-            "liveVolume": 18538.2890625,
-            "liveEnvironmentVolume": 18357.1640625,
-            "livePrismCount": 265,
-            "floraPlantingEnabled": true,
+            "phase": "Frenzy",
+            "liveVolume": 19250.40625,
+            "liveEnvironmentVolume": 18001.103515625,
+            "livePrismCount": 2071,
+            "floraPlantingEnabled": false,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
             "restlessEnterVolume": 128000.0,
@@ -33,28 +33,28 @@
             "expectedNucleusRadius": 391.9114685058594,
             "nucleusIsControlZone": true,
             "faunaReleaseTier": 2147483647,
-            "controllingDomain": "Jade",
+            "controllingDomain": "Gold",
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
             "floraLiveTotal": 0,
-            "faunaLiveTotal": 16,
+            "faunaLiveTotal": 53,
             "flora": [],
             "fauna": [
                 {
                     "config": "Skim Race Tadpole Fauna Config Data",
                     "prefab": "TadPoleFauna",
-                    "live": 12,
+                    "live": 40,
                     "initialBatch": 12,
                     "cap": 40,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0,
                     "releaseTier": 0
                 },
                 {
                     "config": "Skim Race Brittlestar Fauna Config Data",
                     "prefab": "MassBrittlestarFauna",
-                    "live": 4,
+                    "live": 13,
                     "initialBatch": 4,
                     "cap": 16,
                     "atCap": false,
@@ -64,5 +64,7 @@
             ]
         }
     ],
-    "notes": []
+    "notes": [
+        "Cell 0: planting is OFF because the phase is Frenzy."
+    ]
 }
