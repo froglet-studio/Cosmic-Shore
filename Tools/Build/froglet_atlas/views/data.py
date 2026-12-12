@@ -51,14 +51,16 @@ def build(ctx):
     M = ctx.model
     loops = {n["id"]: n for n in M["nodes"]}
     v = fa.View("data", "Instrumentation", "data", order=85, root_name="Instrumentation", root_kind="root",
-                blurb="Every analytics event and KPI, the loops each one measures, and the live numbers behind them.",
+                blurb="Every analytics event and KPI, the loops each one measures, and the live numbers behind them. Blind "
+                      "spots is the plan to measure every loop; colour any view by Measurement to see which loops wait.",
                 kinds={"group": {"label": "Group"}, "event": {"label": "Event", "color": "#58b4f0"},
                        "metric": {"label": "KPI", "color": "#5bd38a"}, "mode": {"label": "Game mode"},
                        "gap": {"label": "Blind spot", "color": "#e8452c"}},
                 status={"sent": "#5bd38a", "proposed": "#f7c948", "blind": "#e8452c", "quiet": "#9aa7b8"},
-                rels={"measures": "Measures"}, lens="instrumented",
+                rels={"measures": "Measures", "wouldMeasure": "Would measure (proposed)", "code": "Fires in (code)",
+                      "about": "The loop"}, lens="instrumented",
                 src=["Docs/Analytics/EVENT_SCHEMA.json", "Docs/LoopAtlas/instrumentation.yaml",
-                     "Docs/LoopAtlas/views-in/analytics/live.json"], color="#58b4f0")
+                     "Docs/LoopAtlas/instrumentation-plan.yaml", "Docs/LoopAtlas/views-in/analytics/live.json"], color="#58b4f0")
     ev_root = v.bucket("data", "events", "Events", d="What the game sends to Froglet Analytics and UGS, by family.")
     gid = {g: v.bucket(ev_root, f"events/{g}", name, d=d) for g, name, d in GROUPS}
     # event rows from the snapshot (admin key): event -> total rows, and per week
@@ -141,19 +143,17 @@ def build(ctx):
             kpi_values[rid] = val
         if targets:
             v.rel(rid, "measures", targets, reverse=False)
-    # blind spots: loops nothing measures, on the Current layer
-    gaps = v.bucket("data", "gaps", "Blind spots", k="group",
-                    d="Loops on the Current layer that no event measures: the map cannot tell how often they happen.")
-    for lid, n in loops.items():
-        if f"L:{lid}" not in measured_by and not n.get("in") and n.get("kind") != "fleet":
-            v.add(f"bucket:data/gap/{lid}", "gap", n["name"], gaps, st="blind",
-                  d=f"No event counts a pass of {n['name']}.", f=[["Loop", n["name"], f"L:{lid}"]])
+    plan_summary = _plan(v, ctx, loops, measured_by, schema, v.records)
     # game modes -> round loops (instrumentation.yaml modes)
     mm = imap.get("modes") or {}
+
+    party = set(ctx.json("Tools/Analytics/server/mode_elements.json", {}).get("party") or [])
 
     def loop_of_mode(mode):
         if mode in (mm.get("arena") or {}):
             return mm["arena"][mode]
+        if mode in party:  # a party card has an element for its genre, but it is a Party game (round.party)
+            return mm.get("none")
         el = (modes.get(mode) or [None])[0]
         return (mm.get("element") or {}).get(el, mm.get("none"))
 
@@ -189,6 +189,193 @@ def build(ctx):
     v.lens_add("instrumented", "Events measuring it", {k: len(x) for k, x in measured_by.items()} |
                {f"L:{lid}": 0 for lid in loops if f"L:{lid}" not in measured_by}, unit="events",
                src="Docs/LoopAtlas/instrumentation.yaml + loop measures")
+    # a category per Current loop: measured, countable by splitting a sent event, planned (code moment found or not), no plan
+    v.lens_add("measurable", "Measurement", plan_summary["lens"], kind="category", rollup="share",
+               categories=[{"name": MEASURABLE_LABEL[k], "family": MEASURABLE_FAMILY[k], "d": MEASURABLE[k].split(": ", 1)[-1]}
+                           for k in MEASURABLE],
+               src="Docs/LoopAtlas/instrumentation.yaml + instrumentation-plan.yaml + loop measures")
     v.records["data"]["f"] = [["Events in the schema", len(schema)], ["Loops measured", len(measured_by)],
+                              ["Events proposed to cover the blind spots", plan_summary["events"]],
                               ["Snapshot", (snap.get("fetched") or "none yet")[:10]]]
     return v
+
+
+MEASURABLE = {  # what closes each Current loop's blind spot, best first; the `measurable` lens names each loop's one
+    "sent": "Measured: the game sends an event",
+    "covered": "Countable today: split a sent event",
+    "found": "Planned: event and code moment found",
+    "named": "Planned: event named, code moment to find",
+    "blind": "Blind: no plan yet",
+}
+# the `measurable` lens's category names (best first) and their colour families in the worn set
+MEASURABLE_LABEL = {"sent": "Measured", "covered": "Countable by a split", "found": "Event planned, code found",
+                    "named": "Event named, code to find", "blind": "No plan"}
+MEASURABLE_FAMILY = {"sent": "jade", "covered": "lime", "found": "gold", "named": "amber", "blind": "ruby"}
+
+
+def _code_found(ctx, at: str, file_id: str) -> bool:
+    """Whether the member `at` (m:<namespace>.<Type>.<Member>) is still declared in `file_id` (f:<path>)."""
+    import re
+    parts = at[2:].split(".")
+    if len(parts) < 2 or not file_id.startswith("f:"):
+        return False
+    path = ctx.repo / file_id[2:]
+    if not path.exists():
+        return False
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    return bool(re.search(rf"\b(class|struct)\s+{re.escape(parts[-2])}\b", text)) and \
+        bool(re.search(rf"\b{re.escape(parts[-1])}\s*\(", text))
+
+
+def _short(at: str) -> str:
+    return ".".join(at[2:].split(".")[-2:])
+
+
+def _plan(v, ctx, loops, measured_by, schema, records) -> dict:
+    """The Blind spots group as a readable plan (Docs/LoopAtlas/instrumentation-plan.yaml): each Current loop no sent
+    event counts, what closes it (a split of an event the game already sends, or a proposed event with the code moment
+    it fires on), the proposed events in order of value, and the `measurable` lens across every view."""
+    plan = ctx.yaml("Docs/LoopAtlas/instrumentation-plan.yaml", {}) or {}
+    covered = {k: c for k, c in (plan.get("covered") or {}).items() if k in loops}
+    events = dict(sorted((plan.get("events") or {}).items(), key=lambda kv: (kv[1].get("rank", 99), kv[0])))
+    current = [lid for lid, n in loops.items() if not n.get("in") and n.get("kind") != "fleet"]
+    # a covered loop is related to the sent event that counts it (and its pair: game_started for game_completed)
+    for lid, c in covered.items():
+        for e in [c.get("by")] + (["game_started"] if c.get("by") == "game_completed" else []):
+            rid = f"ev:{e}"
+            if e and rid in records:
+                v.rel(rid, "measures", f"L:{lid}", reverse=False)
+                if rid not in measured_by[f"L:{lid}"]:
+                    measured_by[f"L:{lid}"].append(rid)
+    sent_before = {lid for lid in current if lid not in covered and any(
+        e[3:] in schema for e in measured_by.get(f"L:{lid}", []))}
+    # which proposed event would count each loop, and whether its code moment is found
+    plan_of, found = {}, {}
+    for e, spec in events.items():
+        code = spec.get("code") or []
+        found[e] = sum(1 for c in code if _code_found(ctx, c.get("at", ""), c.get("file", "")))
+        for lid in spec.get("loops") or []:
+            if lid in loops:
+                plan_of.setdefault(lid, []).append(e)
+    cat = {}
+    for lid in current:
+        if lid in sent_before:
+            cat[lid] = "sent"
+        elif lid in covered:
+            cat[lid] = "covered"
+        elif lid in plan_of:
+            cat[lid] = "found" if any(found[e] for e in plan_of[lid]) else "named"
+        elif measured_by.get(f"L:{lid}"):
+            cat[lid] = "named"   # its own `measure` names an event the game does not send yet
+        else:
+            cat[lid] = "blind"
+    gaps_all = [lid for lid in current if cat[lid] != "sent"]
+    open_loops = [lid for lid in gaps_all if cat[lid] != "covered"]
+    planned_events = [e for e in events if any(l in loops for l in events[e].get("loops") or [])]
+    needed = [e for e in planned_events if any(l in open_loops for l in events[e].get("loops") or [])]
+    n_found = sum(1 for lid in open_loops if cat[lid] == "found")
+    head = (f"{len(gaps_all)} Current loops had no sent event. {len(covered)} are countable today by splitting an event "
+            f"the game already sends; {len(needed)} proposed events would cover the other {len(open_loops)}, "
+            f"and the code moment is found for {n_found} of them" +
+            (f" (plus {len(planned_events) - len(needed)} that {'measures' if len(planned_events) - len(needed) == 1 else 'measure'} deeper inside loops already countable)." if len(planned_events) > len(needed) else "."))
+    gaps = v.bucket("data", "gaps", "Blind spots: the plan to measure every loop", k="group", st="blind",
+                    hl=f"{len(open_loops)} loops to instrument · {len(needed)} events cover them · {len(covered)} countable today",
+                    d=head + " Garrett, 2026-12-09: \"These should all be instrumented. Why: then we can measure when "
+                      "people pass through these loops.\" Every event here is on the Proposed layer: nothing is sent "
+                      "until someone builds it (Docs/Analytics/ANALYTICS_HANDOFF.md section 10 is the hand-off).",
+                    f=[["Loops with no sent event", len(gaps_all)], ["Countable today by a split", len(covered)],
+                       ["Loops waiting on an event", len(open_loops)], ["Events that would cover them", len(needed)],
+                       ["Events proposed in all", len(planned_events)],
+                       ["Loops whose code moment is found", n_found]],
+                    src="Docs/LoopAtlas/instrumentation-plan.yaml")
+    # 1. the events to add, in order of value
+    ev_box = v.bucket(gaps, "gaps/events", "Events to add, in order of value", k="group",
+                      hl=" · ".join(f"{i}. {e}" for i, e in enumerate(planned_events[:4], 1)),
+                      d="Each one: when it fires, its parameters, the code moment (opens in the Code view) and the "
+                        "loop measure it unlocks. Build them top first.")
+    for i, e in enumerate(planned_events, 1):
+        spec = events[e]
+        rid = f"ev:{e}"
+        code = spec.get("code") or []
+        params = spec.get("params") or {}
+        lids = [l for l in spec.get("loops") or [] if l in loops]
+        f = [["Rank", f"{i} of {len(planned_events)}"], ["Fires when", spec.get("fires", "")],
+             ["Parameters", ", ".join(f"{k} ({t})" for k, t in params.items())]]
+        for c in code:
+            ok = _code_found(ctx, c.get("at", ""), c.get("file", ""))
+            f.append(["Fires in" if ok else "Fires in (moved: look again)", _short(c.get("at", "")), c.get("at", "")])
+            f.append(["File", c.get("file", "")[2:].rsplit("/", 1)[-1], c.get("file", "")])
+            if c.get("note"):
+                f.append(["Where exactly", c["note"]])
+        for lid in lids:
+            phase = (spec.get("marks") or {}).get(lid)
+            f.append(["Counts a pass of", loops[lid]["name"] + (f" (step: {phase})" if phase else ""), f"L:{lid}"])
+        f += [["Unlocks", spec.get("unlocks", "")], ["Confidence", spec.get("confidence", "")]]
+        if spec.get("pair"):
+            f.append(["Paired with", spec["pair"], f"ev:{spec['pair']}"])
+        if rid in records:  # a name the schema or a loop measure already holds: keep its card, add the plan
+            records[rid].setdefault("f", []).extend(f)
+            continue
+        v.add(rid, "event", e, ev_box, ly="x", st="proposed", d=spec.get("fires", ""), f=f,
+              hl=f"#{i} · {len(lids)} loop{'s' if len(lids) != 1 else ''} · {spec.get('confidence', '')}",
+              tg=["proposed", "plan", spec.get("confidence", "")] + list(params)[:6], m={"rank": i},
+              src="Docs/LoopAtlas/instrumentation-plan.yaml")
+        targets = [c.get("at") for c in code if c.get("at")] + [c.get("file") for c in code if c.get("file")]
+        v.rel(rid, "code", list(dict.fromkeys(targets)), reverse=False)
+        v.rel(rid, "wouldMeasure", [f"L:{l}" for l in lids], reverse=False)
+    # 2. the loops, one card each, grouped by what closes them
+    boxes = {
+        "covered": ("gaps/covered", "Countable today: split an event the game already sends",
+                    "No new code: the event already carries the field that tells these loops apart."),
+        "found": ("gaps/found", "Waiting on an event: code moment found",
+                  "The event is specified and the method it fires in is found."),
+        "named": ("gaps/named", "Waiting on an event: code moment to find",
+                  "The loop names its event (its own measure or the plan), but no one has found where it fires."),
+        "blind": ("gaps/blind", "No plan yet", "Nothing names an event for these loops."),
+    }
+    for key, (bkey, name, d) in boxes.items():
+        members = [lid for lid in gaps_all if cat[lid] == key]
+        if not members:
+            continue
+        box = v.bucket(gaps, bkey, name, k="group", d=d, st="blind" if key == "blind" else None,
+                       hl=f"{len(members)} loops: " + ", ".join(loops[l]["name"] for l in members[:4]) +
+                          (", …" if len(members) > 4 else ""))
+        for lid in members:
+            n = loops[lid]
+            f = [["Loop", n["name"], f"L:{lid}"]]
+            if key == "covered":
+                c = covered[lid]
+                d2 = f"Count `{c['by']}` split by {c.get('split', '')}. {c.get('note', '')}".strip()
+                f.append(["Counted by", f"{c['by']} split by {c.get('split', '')}", f"ev:{c['by']}"])
+                st = "sent"
+            elif lid in plan_of:
+                es = sorted(plan_of[lid], key=lambda e: lid not in (events[e].get("marks") or {}))
+                spec = events[es[0]]
+                code = next((c for c in spec.get("code") or [] if lid in (c.get("for") or [lid])), {})
+                fires = spec.get("fires", "").rstrip(".")
+                d2 = f"Proposed: `{es[0]}` fires when {fires[:1].lower() + fires[1:]}."
+                for e in es:
+                    f.append(["Proposed event", f"{e} (#{planned_events.index(e) + 1})", f"ev:{e}"])
+                if code.get("at"):
+                    f.append(["Fires in", _short(code["at"]), code["at"]])
+                    f.append(["File", code.get("file", "")[2:].rsplit("/", 1)[-1], code.get("file", "")])
+                phase = (spec.get("marks") or {}).get(lid)
+                if phase:
+                    f.append(["Marks the step", phase])
+                f += [["Unlocks", spec.get("unlocks", "")], ["Confidence", spec.get("confidence", "")]]
+                st = "proposed"
+            elif key == "named":
+                es = [e[3:] for e in measured_by.get(f"L:{lid}", [])]
+                d2 = f"Its measure names `{', '.join(es)}`, which the game does not send yet; find the method it fires in."
+                for e in es:
+                    f.append(["Named event", e, f"ev:{e}"])
+                st = "proposed"
+            else:
+                d2 = f"No event counts a pass of {n['name']}, and none is proposed yet."
+                st = "blind"
+            v.add(f"bucket:data/gap/{lid}", "gap", n["name"], box, st=st, d=d2, f=f, ly=None,
+                  hl=MEASURABLE[key].split(":")[0])
+            v.rel(f"bucket:data/gap/{lid}", "about", f"L:{lid}", reverse=False)
+    return {"lens": {f"L:{lid}": MEASURABLE_LABEL[c] for lid, c in cat.items()} |
+                    {f"bucket:data/gap/{lid}": MEASURABLE_LABEL[cat[lid]] for lid in gaps_all},
+            "events": len(planned_events)}

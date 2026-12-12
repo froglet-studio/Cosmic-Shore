@@ -12,10 +12,10 @@ The map is `Assets/Resources/ElementalAbilityMaps/Manta.asset` — **the asset i
 
 | Element | Ability | Quantitative (authoring home) | L5 upgrade |
 |---|---|---|---|
-| Charge | **Sting** (passive) | how long the shared fuse runs when a plant resets it: 20 s at rest → 30 s at Charge 10 (`fuseSeconds` × `fuseScale` 1 → 1.5, on `MantaStingConfig.asset`; §0a) | **Contagion** — anything caught in a bloom is itself bombed, free |
+| Charge | **Sting** (passive) | how big every bloom of a bomb is: ×1 at rest → ×1.5 at Charge 10 (`blastScale` on `MantaStingConfig.asset`, snapshotted per bomb at plant; §0b) | **Contagion** — anything caught in a bloom is itself bombed, free |
 | Mass | **Decoy** (passive) | how long a decoy stands (`decoyLifetimeAtFullMass` 2×) | **Omni Decoy** — the omni crystal leaves a decoy too |
 | Space | **Skim** (passive) | the skimmer's size (Manta.prefab `Skimmer.Scale`, 20 → 40) | **Shield Breaker** — skimming a shielded rival prism pops its shield and makes it explosive |
-| Time | **Yawstery** (Input 12, the turn pair) | the Manta's speed: cruise (`VesselTransformer.ThrottleScalerMultiplier` 1.5× at Time 10) and soaring (`BoostSpeedMultiplier` 1.3×); the trail is a plain Squirrel-style trail, unscaled and unflared | **Soar** — the boost stays dark until Time 5 |
+| Time | **Yawstery** (Input 12, the turn pair) | the Manta's speed: cruise (`VesselTransformer.ThrottleScalerMultiplier` 1.5× at Time 10) and soaring (`BoostSpeedMultiplier` 1.3×); the turn rate (`turnRateMultiplier` 1.5×); how long the shared fuse runs when a plant resets it, 20 s at rest → 30 s at Time 10 (`fuseSeconds` × `fuseScale` 1 → 1.5, on `MantaStingConfig.asset`; §0a, §0b); the trail is a plain Squirrel-style trail, unscaled and unflared | **Soar** — the boost stays dark until Time 5 |
 
 ## 0. The 2026-11-07 overhaul (Garrett) — the rules as they stand
 
@@ -27,8 +27,8 @@ disagrees with this section, this section wins.
   every planted bomb and loses all the energy** (`MantaDetonateByPrismEffectSO` in
   `vesselPrismEffects` → `MantaStingActionExecutor.OnPrismImpact`).
 - **One fuse (Charge card).** Every bomb shares the bay's fuse (`FuseDeadline`); each new plant
-  resets it, so all bombs always go off together. Charge sets how long the fuse runs when a plant
-  resets it (§0a); the petals a bloom knocks out of a rival are flat. A bomb moved to a new carrier (a fauna heart
+  resets it, so all bombs always go off together. Time sets how long the fuse runs when a plant
+  resets it (§0a, moved from Charge in §0b) and Charge sets how big each bomb blooms (§0b); the petals a bloom knocks out of a rival are flat. A bomb moved to a new carrier (a fauna heart
   crystal, a vessel that picked it up) keeps the running fuse. A fuse or prism-impact board blooms
   every bomb at once at `fuseBlastScale`, growing over `bloomGrowSeconds` (slow on purpose: many
   blooms at once read well and cost less per frame).
@@ -88,6 +88,24 @@ parameter should be the length of time on the fuse when it resets."*
   changes the vessel postdates the ladder).
 - **Tune it** on `MantaStingConfig.asset` through `Tools/Build/author_manta_kit_assets.py` (it writes the whole file;
   `--check` is the drift gate and now also fails on a file that does not parse). Tests: `MantaFuseChargeTests`.
+
+## 0b. The fuse moves to Time; Charge sizes the bloom (Canon, 2026-12-11)
+
+The canon's element grammar (`Docs/Canon/grammar.yaml`, `finding:tempo-leaks`) reads a longer fuse as a DURATION,
+Time's verb, so on the Charge slot it made Charge and Time the same dial. Fixed by the house rule (keep the numbers,
+move the scaling, give the slot its own reading):
+
+- **The fuse is Time's.** `fuseScale` is unchanged (×1 → ×1.5, floor ×0.5, read live at each reset by
+  `FuseSecondsFor`) except that its `element` is now Time. 20 s at rest, 30 s at Time 10; Bloomrush's ladder still
+  sets the resting length, so an intensity-1 Time 10 Manta runs a 45 s fuse. The Yawstery card's description says so.
+- **Charge is the strike: a bigger bloom.** `blastScale` (an `ElementalFloat` on Charge, ×1 → ×1.5, floor ×0.5)
+  multiplies the MaxScale of every bloom a bomb makes, fuse, prism impact and omni cash-out alike: 70 → 105 for a
+  fuse bloom, 140 → 210 per bomb before the omni multiplier. It is read ONCE at plant
+  (`MantaStingConfigSO.BlastMultiplierFor` → `MantaBombSnapshot.BlastMultiplier`, the per-use snapshot rule that
+  Contagion already follows) and applied in `MantaBomb.Detonate`, so the relayed bloom and the Contagion catch
+  (radius = scale / 2 × `contagionRadiusFraction`) grow with it. Contagion bombs inherit the source bomb's snapshot.
+- **Petals stay flat** (§0a): a bigger bloom catches more of a pack, it does not bite one rival harder. PvP stays
+  petals only.
 
 ## 3a. Explosive prisms
 
@@ -173,7 +191,7 @@ rival Manta tagging a creature first locks you out of it); the closing-speed mar
 spends one bomb and stamps a `MantaBombSnapshot` (§4) onto the target. **The target gets no
 indication** — no HUD ping, no VFX on the victim's machine. That is the spec, not an oversight.
 
-**The fuse.** `fuseSeconds` (20 s at rest, × Charge's `fuseScale` since 2026-11-10, §0a; Bloomrush overrides the
+**The fuse.** `fuseSeconds` (20 s at rest, × `fuseScale`: Charge's 2026-11-10 → 2026-12-11, §0a, Time's since, §0b; Bloomrush overrides the
 resting length per intensity through the static `MantaBombRules.FuseSecondsOverride`, reset on domain reload). A fuse expiry detonates at
 `fuseBlastScale` — smaller than a crystal-cashed bloom by construction, which is what makes
 "beat the fuse" score a fraction without any scoring special case.
@@ -440,7 +458,8 @@ GameObject, which `OnDestroy` already handles.
 | `baseCapacity` / `capacityPerChargeLevel` / `maxCapacity` | 3 / 0.2 / 5 | bay = 3 + 0.2×Charge, so 5 at Charge 15 (spec) |
 | `chargePerSkim` / `perPrismChargeCooldown` | 0.34 / 1.5 | ~3 distinct prisms arm one bomb |
 | `chargeRateAtFullCharge` / `minChargeRateMultiplier` | 2 / 0.25 | Charge scales arming speed |
-| `fuseSeconds` / `fuseScale` | 20 / ×1 → ×1.5 (floor ×0.5) | the fuse a plant resets: 20 s at rest, 30 s at Charge 10 (§0a); the resting length is mode-overridable via `MantaBombRules.FuseSecondsOverride` |
+| `blastScale` | ×1 → ×1.5 on Charge (floor ×0.5) | every bloom's size, snapshotted per bomb at plant (§0b) |
+| `fuseSeconds` / `fuseScale` | 20 / ×1 → ×1.5 on Time (floor ×0.5) | the fuse a plant resets: 20 s at rest, 30 s at Time 10 (§0a, §0b); the resting length is mode-overridable via `MantaBombRules.FuseSecondsOverride` |
 | `plantSpeedMargin` | 0 | closing speed required to plant; 0 = any graze |
 | `knockOffGraceSeconds` / `ownFreshTrailGraceSeconds` | 1 / 6 | scrape-off exemptions |
 | `kabloomBlastScale` / `fuseBlastScale` / `blastScaleAtFullSpace` | (asset) | cashed vs fizzle vs Space growth — keep cashed > fizzle or "beat the fuse" stops meaning anything |

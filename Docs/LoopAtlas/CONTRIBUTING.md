@@ -58,11 +58,14 @@ CI runs the first two (`.github/workflows/froglet-atlas-check.yml`). A change to
 
 ## Add a lens
 
-A lens is a number per node that colours (and with "size" ticked, sizes) every circle. Two ways:
+A lens is a number (or a category name) per node that colours (and with "size" ticked, sizes) every circle. Two ways:
 
 - Put the number on the record as a measure: `v.add(..., m={"commits": 12})`. Any `m` key is a lens with no more work.
 - Or write a lens file from the generator: `v.lens_add(id, name, values={node id: number}, unit=, kind="number"|"date"|
-  "category", rollup="sum"|"max"|"mean"|"latest"|"none", scale="linear"|"sqrt"|"log", by={node id: {"P:<name>": n}})`.
+  "category", rollup="sum"|"max"|"mean"|"latest"|"share"|"none", scale="linear"|"sqrt"|"log", by={node id: {"P:<name>": n}},
+  categories=[{"name": ..., "family": "jade", "d": ...}])`. A category lens gives each node a name instead of a number
+  (copy `measurable` in `views/data.py`): name its categories in order with a colour family each, and use
+  `rollup="share"` so containers show the share of each.
   Key values by canonical ids (a path-keyed lens, `f:`/`d:`, also reaches every node with that `path` or a `code`
   relation). `VIEWS.md` section 7 has the file.
 
@@ -138,6 +141,11 @@ for that part of the game. A tool's subject comes from its name first, then its 
   `python3 Tools/Build/froglet_atlas/fetch_skill_usage.py` (needs `gh`; it fetches about 1,500 PR descriptions and
   4,000 commits of history without file contents). Nothing logs a skill being run, so a use is a PR or commit that
   names `/<skill>`, a path in its folder or one of its scripts (`gates.sh` for `/ship`).
+- History: the People and Time views and every "Worked on" / "Who worked on it" list read the git history. A clone
+  without it (shallow, CI, the froglet.games port) builds them from the committed snapshot `views-in/history/`;
+  refresh it on a full clone with `python3 Tools/Build/froglet_atlas fetch-history` (needs `gh`; about 7 minutes the
+  first time, then only the PRs that changed). A `pr:<n>` some view links that the history does not hold yet gets a
+  small card under People > Newer pull requests, so its link always opens.
 
 ## Add a depiction
 

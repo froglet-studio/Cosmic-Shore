@@ -222,7 +222,7 @@ vessel silhouette."
     follows for a live card.
 40. **The kit draws more than ability rows: the Toy Box portraits (2026-10-26).** Garrett: "update the images on the
     toybox so they are production ready. they should communicate their utility and adhere to the larger design
-    principles." The seven toy cards showed the codex baker's `ToyEmblem` disc (a ring round spheres in the toy's
+    principles." The seven toy cards showed the codex baker's `ToyEmblem` disc (since deleted) (a ring round spheres in the toy's
     accent), seven near-identical rings that named nothing. `Tools/Build/icon_kit/toy_portraits.py` now draws one
     glyph per toy in this language and writes it into the file the codex page points at (guid kept; a page with no
     image gets one through the "filled only when empty" tier), with its own card-mock sheet

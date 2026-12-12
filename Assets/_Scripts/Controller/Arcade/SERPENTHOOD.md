@@ -12,8 +12,11 @@ Pilots spawn far apart on a 2,200 u sphere in a 3,600 u cell. A heart of 24 elem
 Round it, on a sphere, stand the **perches**: Serpentine's ring shapes (`SerpentineGate`, the shapes at Serpent Time's
 rings) bent into **hoods**, every mouth turned to the heart. A sniper sits in a hood's **cup** and fires out through its
 exits. A **snipe** (a Sniper Shot that strips a rival pilot) is one point; the first **domain** to the target wins,
-golf-timed. On the Serpent, **Charge is the rifle's recovery** (12 s at rest, 5.4 s at Charge 10), so the heart is where
-a sniper reloads faster: in the open, in every hood's sights.
+golf-timed. On the Serpent, **Time is the rifle's recovery** (12 s at rest, 5.4 s at Time 10) and **Charge is its strike**
+(one petal of every element per hit at rest, two at Charge 10), so the heart is where a sniper reloads faster and hits
+harder: in the open, in every hood's sights. (Until 2026-12-11 Charge carried the recovery; the canon's element grammar
+moved it to Time, `finding:tempo-leaks`. A snipe still scores one point however many petals it takes, so in this mode
+Charge pays through the rival: a rival stripped of Time reloads slower.)
 
 The nests, barred cell blocks and rubble of Serpent Gulag are gone, with `SpawnableSerpentGulag`, its three prefabs and
 their bakes. The id, the scene, the card, the settings and every guid are the same assets renamed (the generator keeps
@@ -46,8 +49,9 @@ each guid's Serpent Gulag seed), so no roster, preview, build-list or scene refe
 3. **Flush them out.** Every hood has a plain **core** at the centre of its mouth. Break a core block (a round, a ram)
    and the whole hood falls apart, core outward, 48 prisms a frame. It grows back 25 s later, once no hull is inside its
    reach (`SerpentHoodSettings.hood*`). Serpent Time's shape rule, at the perches.
-4. **Reload in the open.** Charge crystals shorten the next recovery. The heart is mixed elements (Space = the cloak
-   wall's reach, Mass = walls, Time = pellets), so every pass through it buys something.
+4. **Reload in the open.** Time crystals shorten the next recovery (and burn the pellets longer); Charge crystals make
+   the next hit strip more. The heart is mixed elements (Space = the cloak wall's reach, Mass = walls), so every pass
+   through it buys something.
 5. **Cloak** (RT unscoped) to vanish after a shot, as the shipped kit does everywhere.
 
 ## The intensity ladder (`SerpentHoodLayout.RungFor`)

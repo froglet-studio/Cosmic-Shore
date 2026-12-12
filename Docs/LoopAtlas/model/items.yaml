@@ -114,3 +114,81 @@ items:
       in the arcade.. Why: then we can see what people did instead of just what areas they touched.'
   src:
   - map idea, Garrett, 2026-12-10
+- id: canon-grammar-pass
+  name: Every element reads as itself on every hull
+  area: game
+  is: 'Canon findings tempo-leaks, strike-in-space, scarab-swapped, shrike-crossed, empty-scalings: move each misplaced
+    scaling to the element it reads as and give each slot its own reading, so the four-icon row tells the truth.'
+  src: ['Claude, 2026-12-11']
+  now:
+    s: built
+    note: 'Built and merged 2026-12-11 on Garrett 2026-12-11 08:35 UTC (''do it all. ship it all. merge it all.''). PRs
+      2773, 2774, 2779, 2780, 2781, 2782, 2783, 2788, 2789, 2790, 2795. Shrike''s Void Lance is under Charge and the Targeting
+      Array under Space; eight tempo scalings moved to Time with numbers kept, each slot given its own reading; Thresher
+      and Orca blasts on Charge; Angler leads a bigger school; Grizzly''s Space throws the bombs. Open: Scarab Space, Urchin
+      (rework), Grizzly Space 5. Not flown: playtest 2026-12-12.'
+- id: a-understand-cosmic-shore-don-t-use-the-ct-zbjy
+  name: 'Understand Cosmic Shore: don''t use the CTA color for learned content.'
+  area: game
+  is: 'On Understand Cosmic Shore (onboarding): don''t use the CTA color for learned content.. Why: the next thing to learn
+    should be the call to action. Something learned doesn''t make sense as a call to action'
+  in: x
+  prop:
+    s: add
+    note: 'On Understand Cosmic Shore (onboarding): don''t use the CTA color for learned content.. Why: the next thing to
+      learn should be the call to action. Something learned doesn''t make sense as a call to action'
+  src:
+  - map idea, Garrett, 2026-12-11
+  'on': onboarding
+  build:
+    s: building
+    what: 'On Understand Cosmic Shore (onboarding): don''t use the CTA color for learned content.. Why: the next thing to
+      learn should be the call to action. Something learned doesn''t make sense as a call to action'
+    by: Garrett
+    at: '2026-12-11'
+    branch: claude/live-onboarding-cta-zbjy
+- id: a-skills-there-should-be-other-views-into--31mt
+  name: 'Skills: there should be other views into skills like their usage'
+  area: tooling
+  is: 'On Skills (tools/skills): there should be other views into skills like their usage. Why: we use ship all the time
+    but it is buried. the skills in frequent usage should have a view that shows that.'
+  in: x
+  prop:
+    s: add
+    note: 'On Skills (tools/skills): there should be other views into skills like their usage. Why: we use ship all the
+      time but it is buried. the skills in frequent usage should have a view that shows that.'
+  src:
+  - map idea, Garrett, 2026-12-11
+  'on': tools/skills
+- id: jewel-wasp-kit
+  name: Put the Jewel Wasp's kit in the atlas and the Fleet Codex
+  area: game
+  is: 'The Jewel Wasp ships with an ability map (Assets/Resources/ElementalAbilityMaps/JewelWasp.asset: Leave / Attack,
+    Root, Sting / Suction, Swim / Burst) and three element games (Burrow Run, Marionette, Gorge), yet model/fleet/JewelWasp.yaml
+    has no verbs and no combos, and Docs/FleetCodex/abilities.json has no entry. froglet_atlas insights (2026-12-11) ranks
+    it the fleet''s one high ''uneven'' finding: no vessel doc, no combos, no pilots who fly it, no AI experiment. Fill
+    the kit from the ability map''s own prose, then one combo per genome so its AI has genes.'
+  in: x
+  prop:
+    s: add
+    note: 'The Jewel Wasp ships with an ability map (Assets/Resources/ElementalAbilityMaps/JewelWasp.asset: Leave / Attack,
+      Root, Sting / Suction, Swim / Burst) and three element games (Burrow Run, Marionette, Gorge), yet model/fleet/JewelWasp.yaml
+      has no verbs and no combos, and Docs/FleetCodex/abilities.json has no entry. froglet_atlas insights (2026-12-11) ranks
+      it the fleet''s one high ''uneven'' finding: no vessel doc, no combos, no pilots who fly it, no AI experiment. Fill
+      the kit from the ability map''s own prose, then one combo per genome so its AI has genes.'
+  src: ['Claude, 2026-12-11']
+- id: stale-proposal-review
+  name: Steward asks keep, park or drop for proposals that wait 30 days
+  area: tooling
+  is: 'froglet_atlas insights (2026-12-11) finds 24 ''ideas everyone forgot'': proposals and ideas with no task and no decision
+    for over 30 days (P13, P15 among them). The steward run could list each one on the Board as a keep / park / drop question
+    for its area owner (a request row, never a decision), so nothing waits silently. The Insights view already names them;
+    this closes the loop to a person.'
+  in: x
+  prop:
+    s: add
+    note: 'froglet_atlas insights (2026-12-11) finds 24 ''ideas everyone forgot'': proposals and ideas with no task and
+      no decision for over 30 days (P13, P15 among them). The steward run could list each one on the Board as a keep / park
+      / drop question for its area owner (a request row, never a decision), so nothing waits silently. The Insights view
+      already names them; this closes the loop to a person.'
+  src: ['Claude, 2026-12-11']

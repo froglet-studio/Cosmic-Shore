@@ -26,9 +26,9 @@ namespace CosmicShore.Gameplay
         [Min(0.1f)] public float progressSampleSeconds = 0.5f;
 
         [Header("Crystal field (the middle of the arena, every intensity)")]
-        [Tooltip("Elemental crystals in the field. Mixed elements; Charge shortens the Sniper Shot's " +
-                 "recovery (12 s at rest to 5.4 s at Charge 10), so the field is where a sniper reloads " +
-                 "faster - in the open, in everyone's sights. 0 = no field.")]
+        [Tooltip("Elemental crystals in the field. Mixed elements; Time shortens the Sniper Shot's " +
+                 "recovery (12 s at rest to 5.4 s at Time 10) and Charge makes each hit strip more, so the field " +
+                 "is where a sniper reloads faster - in the open, in everyone's sights. 0 = no field.")]
         [Min(0)] public int fieldCrystalCount = 24;
 
         [Tooltip("Radius (u) of the sphere around the arena centre the field fills.")]
@@ -70,7 +70,7 @@ namespace CosmicShore.Gameplay
         public float[] aiHuntRange = { 1500f, 2000f, 2500f, 3000f };
 
         [Tooltip("The AI flies to the crystal field while its rifle has at least this many seconds of " +
-                 "recovery left (it reloads faster on Charge) - only when it is not dug in and no rival is inside " +
+                 "recovery left (it reloads faster on Time) - only when it is not dug in and no rival is inside " +
                  "its keep-away distance of the crystal. A large number = never.")]
         public float[] aiForageMinCooldownSeconds = { 999f, 7f, 5f, 3.5f };
 

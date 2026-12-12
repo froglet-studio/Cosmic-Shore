@@ -51,7 +51,7 @@ SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,59}")
 NODE_KEYS = {"id", "s", "t", "x", "y", "w", "h", "fill", "in", "by", "hidden"}
 SEC_KEYS = {"id", "name", "x", "y", "w", "h", "fill", "in", "group"}
 EDGE_KEYS = {"id", "a", "b", "cap", "t"}
-TOP_KEYS = ("schema", "id", "name", "section", "origin", "status", "legend", "stages")
+TOP_KEYS = ("schema", "id", "name", "section", "origin", "status", "legend", "stages", "parts")
 MAX_TEXT = 4000
 MAX_OPS = 2000
 
@@ -188,6 +188,11 @@ def check(flow: dict, slug: str = "") -> list[str]:
             cur = parent.get(cur)
         if cur:
             bad.append(f"{where}: section {sid} sits inside itself")
+    for p in flow.get("parts") or []:
+        at = p.get("at") if isinstance(p, dict) else None
+        if not (isinstance(at, list) and len(at) == 2 and all(_num(v) for v in at)) or \
+                not str(p.get("name", "")).strip() or set(p) - {"at", "name", "note"}:
+            bad.append(f"{where}: a part needs at [x, y] and a name (and may have a note): {p!r}")
     for st in flow.get("stages") or []:
         for s in st.get("sections") or []:
             if s not in secs:
@@ -292,6 +297,171 @@ def standing(flow: dict, con: dict) -> dict:
     for row in out.values():
         row["score"] = round(sum(WEIGHT[s] * k for s, k in row["n"].items()) / row["meant"], 2) if row["meant"] else None
     return out
+
+
+# ------------------------------------------------------------------------------------------------------- summaries
+# A board drawn without sections still has parts: a clump of shapes joined by arrows or packed together is one idea on
+# the board. Left as is, a newcomer sees unlabeled clusters at overview zoom. A **region** is such a clump, found at
+# build time (never stored), named from its own heading or its most-connected shape, and summarised by the concepts
+# its shapes carry, so the chart reads as labelled parts and the left panel can list them.
+def _top_section(n: dict, secs: dict[str, dict]) -> str | None:
+    """The outermost drawn (non-group) section a shape sits in, or None when it is loose on the canvas."""
+    cur, top, seen = n.get("in"), None, set()
+    while cur and cur in secs and cur not in seen:
+        seen.add(cur)
+        if not secs[cur].get("group"):
+            top = cur
+        cur = secs[cur].get("in")
+    return top
+
+
+def _heading(rows: list[dict], degree: dict[str, int]) -> tuple[str, str | None]:
+    """A region's name and the shape it comes from: a big text line if one stands out, else its hub shape."""
+    def first_line(t: str) -> str:
+        line = next((ln.strip() for ln in str(t).splitlines() if ln.strip()), "")
+        line = re.sub(r"\s+", " ", line)
+        return line if len(line) <= 48 else line[:46].rstrip(" ,.;:-") + "..."
+    texts = [n for n in rows if n.get("s") == "TEXT" and _clean(n.get("t", ""))]
+    if texts:
+        size = lambda n: n["h"] / max(1, len(str(n.get("t", "")).splitlines()))
+        big = max(texts, key=size)
+        others = [size(n) for n in rows if n is not big and n.get("t")] or [0]
+        if size(big) >= 1.4 * (sorted(others)[len(others) // 2]) and len(_clean(big["t"])) <= 80:
+            return first_line(big["t"]), big["id"]
+    named = [n for n in rows if _clean(n.get("t", "")) and n.get("s") != "STICKY"] or \
+        [n for n in rows if _clean(n.get("t", ""))]
+    if not named:
+        return "", None
+    hub = max(named, key=lambda n: (degree.get(n["id"], 0), n["w"] * n["h"], -n["y"], -n["x"]))
+    return first_line(hub["t"]), hub["id"]
+
+
+WORD = {"ELLIPSE": "circles", "SQUARE": "boxes", "ROUNDED_RECTANGLE": "boxes", "CHEVRON": "chevrons",
+        "DIAMOND": "diamonds", "STICKY": "stickies", "TRIANGLE_UP": "triangles", "TRIANGLE_DOWN": "triangles",
+        "STAR": "stars", "HEXAGON": "hexagons"}
+
+
+def _drawn(rows: list[dict]) -> str:
+    """A textless part described by what is drawn, short enough to label it: "Sketch: violet circles, chevrons"
+    (the strongest colour of the commonest kind, pale fills only when nothing stronger is drawn)."""
+    from collections import Counter
+    kinds = [w for w, _ in Counter(WORD.get(n.get("s"), "shapes") for n in rows).most_common(2)]
+    fills = Counter(n.get("fill") or "white" for n in rows if WORD.get(n.get("s"), "shapes") == kinds[0])
+    strong = [f for f, _ in fills.most_common() if not f.startswith(("light", "white", "section"))]
+    colour = strong[0] if strong else fills.most_common(1)[0][0]
+    return f"Sketch: {colour} {kinds[0]}" + (f", {kinds[1]}" if len(kinds) > 1 else "")
+
+
+def regions(flow: dict, con: dict, min_shapes: int = 4) -> list[dict]:
+    """The unlabeled clumps of a chart: loose shapes (outside every drawn section) joined when an arrow links them or
+    their boxes come within a gap of each other. Each region: id, name, the shape it is named from, its box, shape
+    count, and per standing the shapes whose best concept stands there, plus its top concepts."""
+    secs = {s["id"]: s for s in flow["sections"]}
+    loose = [n for n in flow["nodes"] if not n.get("hidden") and _top_section(n, secs) is None]
+    if len(loose) < min_shapes:
+        return []
+    idx = {n["id"]: i for i, n in enumerate(loose)}
+    par = list(range(len(loose)))
+
+    def find(i: int) -> int:
+        while par[i] != i:
+            par[i] = par[par[i]]
+            i = par[i]
+        return i
+
+    def join(i: int, j: int) -> None:
+        a, b = find(i), find(j)
+        if a != b:
+            par[b] = a
+    degree: dict[str, int] = {}
+    for e in flow["edges"]:
+        degree[e["a"]] = degree.get(e["a"], 0) + 1
+        degree[e["b"]] = degree.get(e["b"], 0) + 1
+        if e["a"] in idx and e["b"] in idx:
+            join(idx[e["a"]], idx[e["b"]])
+    sizes = sorted(min(n["w"], n["h"]) for n in loose)
+    gap = max(24.0, 0.75 * sizes[len(sizes) // 2])
+    order = sorted(range(len(loose)), key=lambda i: loose[i]["x"])
+    for a_pos, i in enumerate(order):  # sweep by x: only shapes whose x ranges come within the gap can touch
+        a = loose[i]
+        for j in order[a_pos + 1:]:
+            b = loose[j]
+            if b["x"] > a["x"] + a["w"] + gap:
+                break
+            if b["y"] <= a["y"] + a["h"] + gap and a["y"] <= b["y"] + b["h"] + gap:
+                join(i, j)
+    groups: dict[int, list[dict]] = {}
+    for i, n in enumerate(loose):
+        groups.setdefault(find(i), []).append(n)
+    by = {c["id"]: c for c in con.get("concepts") or []}
+    rank = {s: k for k, s in enumerate(STANDING)}
+    out = []
+    for rows in groups.values():
+        if len(rows) < min_shapes:
+            continue
+        name, src = _heading(rows, degree)
+        counts = {s: 0 for s in STANDING}
+        cons: dict[str, int] = {}
+        for n in rows:
+            cs = [by[c] for c in concepts_of(con, flow["id"], n)]
+            if cs:
+                counts[min((c["now"] for c in cs), key=lambda s: rank[s])] += 1
+            for c in cs:
+                cons[c["id"]] = cons.get(c["id"], 0) + 1
+        top = sorted(cons, key=lambda c: -cons[c])[:4]
+        if not name and top:
+            name = by[top[0]]["name"]
+        x0 = min(n["x"] for n in rows)
+        y0 = min(n["y"] for n in rows)
+        x1 = max(n["x"] + n["w"] for n in rows)
+        y1 = max(n["y"] + n["h"] for n in rows)
+        out.append({"_drawn": _drawn(rows), "name": name or f"{len(rows)} unnamed shapes", "from": src, "shapes": len(rows),
+                    "box": [round(x0, 1), round(y0, 1), round(x1 - x0, 1), round(y1 - y0, 1)],
+                    "n": {s: k for s, k in counts.items() if k}, "concepts": top})
+    if len(out) < 2 and len(loose) < 30:
+        return []  # one small drawing: the chart itself is the region
+    out.sort(key=lambda r: (round(r["box"][1] / 400), r["box"][0]))
+    for p in flow.get("parts") or []:  # a person's name for a part wins: it names the smallest part holding its point
+        px, py = p["at"]
+        holds = [r for r in out if r["box"][0] <= px <= r["box"][0] + r["box"][2]
+                 and r["box"][1] <= py <= r["box"][1] + r["box"][3] and not r.get("named")]
+        if holds:
+            r = min(holds, key=lambda r: r["box"][2] * r["box"][3])
+            r["name"], r["from"], r["named"] = p["name"], None, True
+            if p.get("note"):
+                r["note"] = p["note"]
+    for k, r in enumerate(out):
+        r["id"] = f"r{k + 1}"
+        if r["name"].endswith("unnamed shapes"):
+            r["name"] = r.pop("_drawn")
+        r.pop("_drawn", None)
+    seen: dict[str, int] = {}
+    for r in out:  # the same heading twice (a copied block): number the copies so the list tells them apart
+        seen[r["name"]] = seen.get(r["name"], 0) + 1
+        if seen[r["name"]] > 1:
+            r["name"] = f"{r['name']} ({seen[r['name']]})"
+    return out
+
+
+def board_summary(flow: dict, con: dict) -> dict:
+    """What a board plans and where the game stands on it, for a newcomer: its concepts by how many shapes carry them
+    (with each concept's standing), and the whole chart's count per standing (a shape counts its best concept)."""
+    by = {c["id"]: c for c in con.get("concepts") or []}
+    rank = {s: k for k, s in enumerate(STANDING)}
+    counts = {s: 0 for s in STANDING}
+    cons: dict[str, int] = {}
+    meant = 0
+    for n in flow["nodes"]:
+        cs = [by[c] for c in concepts_of(con, flow["id"], n)]
+        if not cs:
+            continue
+        meant += 1
+        counts[min((c["now"] for c in cs), key=lambda s: rank[s])] += 1
+        for c in cs:
+            cons[c["id"]] = cons.get(c["id"], 0) + 1
+    score = round(sum(WEIGHT[s] * k for s, k in counts.items()) / meant, 2) if meant else None
+    return {"meant": meant, "n": {s: k for s, k in counts.items() if k}, "score": score,
+            "plans": [[c, cons[c]] for c in sorted(cons, key=lambda c: (-cons[c], c))]}
 
 
 # ---------------------------------------------------------------------------------------------------------------- edits
@@ -559,13 +729,14 @@ def page_data(root: Path = FLOWS, model: dict | None = None) -> dict[str, dict]:
             if cs:
                 meaning[n["id"]] = cs
         st = standing(fl, con)
-        out["index"]["flows"].append({"id": slug, "name": fl["name"], "origin": fl.get("origin", {}),
+        parts = regions(fl, con)
+        out["index"]["flows"].append({"summary": board_summary(fl, con), "parts": len(parts), "id": slug, "name": fl["name"], "origin": fl.get("origin", {}),
                                       "status": fl.get("status", {}), "shapes": len(fl["nodes"]),
                                       "arrows": len(fl["edges"]), "sections": len(fl["sections"]),
                                       "stages": [{**{k: s.get(k) for k in ("id", "name", "when", "order", "note")},
                                                   **st.get(s["id"], {})} for s in fl.get("stages") or []]})
         out[slug] = {**{k: fl[k] for k in TOP_KEYS if k in fl}, "sections": fl["sections"], "nodes": fl["nodes"],
-                     "edges": fl["edges"], "meaning": meaning}
+                     "edges": fl["edges"], "meaning": meaning, "regions": parts}
     return out
 
 
@@ -683,6 +854,19 @@ def self_test() -> int:
         for wp, text in writes:
             wp.write_text(text, encoding="utf-8")
         expect(load(path_of("brand-new", root))["name"] == "A new chart", "a planned new chart becomes a file")
+    sq = lambda i, x, y, t="", **k: {"id": i, "s": "ELLIPSE", "t": t, "x": x, "y": y, "w": 50, "h": 50, **k}
+    rf = {"id": "rg", "sections": [], "edges": [{"id": "e1", "a": "a1", "b": "a2"}],
+          "nodes": [sq("a1", 0, 0, "Hub daily"), sq("a2", 400, 0, "leaf"), sq("a3", 60, 0), sq("a4", 0, 60),
+                    sq("b1", 5000, 0, fill="violet"), sq("b2", 5060, 0, fill="violet"), sq("b3", 5000, 60),
+                    sq("b4", 5060, 60, fill="violet")] + [sq(f"c{i}", 9000 + 60 * i, 0) for i in range(30)],
+          "parts": [{"at": [9100, 10], "name": "Named by hand"}]}
+    rs = regions(rf, {"concepts": [{"id": "daily", "name": "D", "match": "daily", "is": "x", "now": "part"}]})
+    expect([r["shapes"] for r in rs] == [4, 4, 30], "regions join shapes by arrows and by nearness, apart from far ones")
+    expect(rs[0]["name"] == "Hub daily" and rs[0]["n"] == {"part": 1}, "a region is named by its hub and counts standings")
+    expect(rs[1]["name"] == "Sketch: violet circles", "a textless region is described by what is drawn")
+    expect(rs[2]["name"] == "Named by hand" and rs[2].get("named"), "a part in the chart file names its region")
+    expect(not check({**rf, "schema": 1, "id": "rg", "name": "R", "section": "planning", "parts": [{"at": [1]}]}, "rg")
+           == [], "a part without a point and a name is refused")
     return 0 if ok else 1
 
 

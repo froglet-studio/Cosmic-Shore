@@ -160,6 +160,18 @@ namespace CosmicShore.Gameplay
             return new Vector3(input.YSum * (fromSpeed + transformer.PitchScaler), input.XSum * (fromSpeed + transformer.YawScaler), roll) * k;
         }
 
+        /// <summary>The turn the stick asks for now, in the hull's frame, as an axis x its push 0..1 (x pitch, y yaw): the
+        /// same reading as <see cref="StickSteerRate"/> without the rates. The swing reads it to let the left stick correct a
+        /// turn (<see cref="StoatSlingMath.SwingCorrectTarget"/>).</summary>
+        public Vector3 StickTurnAxis()
+        {
+            var input = _status?.InputStatus;
+            if (input == null) return Vector3.zero;
+            Vector2 stick = input.EasedLeftJoystickPosition;
+            var axis = _status.IsSingleStickControls ? new Vector3(-stick.y, stick.x, 0f) : new Vector3(input.YSum, input.XSum, 0f);
+            return Vector3.ClampMagnitude(axis, 1f);
+        }
+
         Vector2 _prevLeft;
         bool _hasSticks;
         float _flick;

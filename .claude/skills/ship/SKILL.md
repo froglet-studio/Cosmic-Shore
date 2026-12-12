@@ -63,7 +63,7 @@ exists to prevent.
 
 ## 0.05 The verify rule — what gates a C# commit (and what not to spend the branch's time on)
 
-**The verify rule (Shombith's decision, 2026-10-29): every C# commit passes `Tools/Build/unity_refcompile` (`bash Tools/Build/unity_refcompile/run.sh`) plus whatever `/ship` already gates on (`bash .claude/skills/ship/gates.sh`). When a Unity editor is open, also run the `unity` CLI. If neither ran, say so in the commit/PR and add an entry to `Docs/UNITY_VERIFICATION_CHECKLIST.md`.** Never claim a verification that didn't run. `/verify-unity` is not required until that skill merges.
+**The verify rule (Shombith's decision, 2026-10-29): every C# commit passes `Tools/Build/unity_refcompile` (`bash Tools/Build/unity_refcompile/run.sh`) plus whatever `/ship` already gates on (`bash .claude/skills/ship/gates.sh`). When a Unity editor is open, also run the `unity` CLI. If neither ran, say so in the commit/PR and add an entry to `Docs/UNITY_VERIFICATION_CHECKLIST.md`.** Never claim a verification that didn't run. The headless real-editor check, `bash Tools/Build/verify_unity.sh --project <worktree>`, counts as the editor run when it can run.
 
 This is the same rule, in the same words, as `CLAUDE.md` § "Unity CLI verification"; if the two
 ever differ, fix both. It holds in every mode (`/ship`, `/ship-quick`, `/ship-deep`, `/ship-tools`).

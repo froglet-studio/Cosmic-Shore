@@ -77,8 +77,13 @@ classic loop map is served beside it as `loops.html` (the Loops view's "Classic 
 merges:
 
 1. `python3 Tools/Build/loop_atlas.py build --html <scratch>/pub/loops.html` (the classic map).
-2. `python3 Tools/Build/froglet_atlas build --html <scratch>/pub` (writes `index.html` from
+2. `python3 Tools/Build/froglet_atlas build --html <scratch>/pub --guest` (writes `index.html` from
    `Docs/LoopAtlas/page/froglet.template.html` and `views/**`; drop the `code` symlink it adds before publishing).
+   **The claude.ai map is always published with `--guest`**: outside guests can open it, so the guest build leaves out
+   the For you view, `views/access.json` (the roster with Claude user ids) and the Team view's approval queues and
+   hand-offs (`froglet_atlas/guest.py`, VIEWS.md section 1), and fails if any is left. Publishing over a map that had
+   them: also remove `views/access.json` and `views/foryou/**` from the artifact (`publish_files` `remove`). The full
+   version is the froglet.games site (`build --web`, `web/PORT.md`).
 3. Republish to https://claude.ai/artifact/8XkvFKuTFeEpRoLfp8QQpw with `publish_files` (patch mode, files copied under
    the home folder, not /tmp): `index.html`, `loops.html`, `vessels.html` (the vessel workbench, written by step 2),
    `start.js` (the Start in Claude button both pages load) and every file under `views/`. The artifact must declare
@@ -141,6 +146,13 @@ This run puts all of it into the model and keeps proposing. Map = https://claude
    cards, unmeasured loops, designed-but-unbuilt concepts, docs naming files that are gone). For each real suggestion, insight or hole: `propose <loop> --by Claude`, a hole by hand, or
    `idea <id> --area <area> --by Claude` for work outside the loops. Cite the source in the note. Skip what is
    already proposed. Nothing found is a fine result.
+4b. Refresh the atlas's committed snapshots, so a shallow clone, CI and the published site keep the People and Time
+   views, every "Worked on" / "Who worked on it" list and the Tools view's skill usage. On a FULL clone (check
+   `git rev-parse --is-shallow-repository` says `false`; never fetch with `--depth`, it cuts the history):
+   `python3 Tools/Build/froglet_atlas fetch-history` (PRs through `gh api`, then the history build in memory; writes
+   `Docs/LoopAtlas/views-in/history/`, under 2 MB) and `python3 Tools/Build/froglet_atlas/fetch_skill_usage.py`
+   (writes `Docs/LoopAtlas/views-in/skills/usage.json`). Commit both with the run. If `gh` is rate limited, keep the
+   old snapshot and say so.
 5. If anything changed: commit (`docs(loop-atlas): steward run <date>`), open one PR against `bleeding-edge`
    (assignee gradies, the PR template's headings), then ArtifactData `batch` a `set` of `applied/<id>`
    `{ok, msg, pr: "PR #<n>", at}` for every applied or failed entry (include declines too, so they settle).
@@ -158,7 +170,8 @@ This run puts all of it into the model and keeps proposing. Map = https://claude
    kept (`code/index.json`, `code/views/`, the shards). Republish with the capabilities in `PROCESS.md`'s table:
    `{db: {rules: [notes, requests, pins: write interact; verdicts, decisions, applied, moves: write admin;
    moves/{self}, passes/{self}: write interact; all read view]},
-   user: {scopes: ["profile"]}}`.
+   user: {scopes: ["profile"]}, sample: {}}` (`sample` is the card's Ask action: the viewer's own Claude answers from the card;
+   declare it before publishing a page that uses it).
 8. Finish with a short summary: what was applied, proposed, started, and the PR links.
 
 ## 8b. Live run (a session started by a press on the atlas)

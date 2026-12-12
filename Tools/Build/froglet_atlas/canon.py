@@ -83,6 +83,9 @@ def validate(c: dict) -> list[str]:
         for e in f.get("evidence") or []:
             if not e.get("id") or not e.get("at"):
                 errs.append(f"{fid}: evidence needs id and at (its date): {e}")
+        res = f.get("resolution")
+        if res is not None and (res.get("state") not in {"met", "partly"} or not res.get("at") or not res.get("note")):
+            errs.append(f"{fid}: resolution needs state (met|partly), at and note: {res}")
     g = c["grammar"]
     for el in ELEMENTS.values():
         if el not in (g.get("grammar") or {}):
@@ -195,7 +198,10 @@ def check_faction_work(c: dict, repo: Path = fa.REPO) -> list[dict]:
     traded = [t for t in types.values() if t.get("trades")]
     for t in traded:
         lt = lore_types.get(t["now"])
-        if lt and not any(o in (lt.get("summary") or "") for o in types if o != t["now"]):
+        # a type's trades are in lore when it lists them (`trades_with` / `preys_on`, finding:faction-trades) or its
+        # summary names another type
+        listed = (lt or {}).get("trades_with") or (lt or {}).get("preys_on")
+        if lt and not listed and not any(o in (lt.get("summary") or "") for o in types if o != t["now"]):
             obs.append({"check": "faction-work", "target": "lore:factions",
                         "text": f"{t['now']}: lore names none of its designed trades ({'; '.join(t['trades'])})"})
     return obs
@@ -207,7 +213,8 @@ def _toks(s: str) -> set:
 
 def check_ledger_duplicates(c: dict, repo: Path = fa.REPO) -> list[dict]:
     entries = json.loads((repo / "Docs/claude/principles.json").read_text(encoding="utf-8")).get("entries") or []
-    live = [p for p in entries if not p.get("retired")]
+    # live = not superseded (principles.py); `retired` names what a rule retired, not that the entry is retired
+    live = [p for p in entries if not p.get("superseded_by")]
     toks = {p["id"]: _toks(p.get("rule", "") + " " + p.get("words", "")) for p in live}
     ids = list(toks)
     obs = []

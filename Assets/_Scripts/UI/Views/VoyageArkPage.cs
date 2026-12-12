@@ -501,7 +501,9 @@ namespace CosmicShore.UI
 
         void PickDomain(Domains domain)
         {
-            if (Guest) VoyageLobbyLink.Vote(domain);
+            // The Ark Race (Frogma Rev 181 Lobby A, picked 2026-12-08): every person joins the Ark they race for.
+            if (RaceSquadsHere) VoyageLobbyLink.PickSquad(domain);
+            else if (Guest) VoyageLobbyLink.Vote(domain);
             else VoyageLobbyLink.SetArkDomain(domain);
             _domainSig = DomainSignature();
             DrawDomain();
@@ -514,7 +516,25 @@ namespace CosmicShore.UI
         {
             int sig = (int)VoyageLobbyLink.ArkDomain * 7 + (int)VoyageLobbyLink.MyVote;
             foreach (var d in ArkDomains) sig = sig * 31 + DomainVotes(d);
+            if (RaceSquadsHere)
+            {
+                sig = sig * 31 + (int)VoyageLobbyLink.MySquad;
+                foreach (var d in ArkDomains) sig = sig * 31 + VoyageLobbyLink.PeopleIn(d);
+            }
             return sig;
+        }
+
+        /// <summary>The open voyage is the Ark Race: the domain row picks the Ark you race for, and shows who races for
+        /// each (Shombith, 2026-12-08: "3 squads controlling separate arks").</summary>
+        bool RaceSquadsHere
+        {
+            get
+            {
+                if (!IsArkRace) return false;
+                // The host's (or a solo pilot's) open window says so; a friend reads it from the host's lobby.
+                if (!Guest) VoyageLobbyLink.RaceSquads = true;
+                return VoyageLobbyLink.RaceSquads;
+            }
         }
 
         // The votes for a domain: the host counts them; a friend reads the host's count.
@@ -533,6 +553,11 @@ namespace CosmicShore.UI
         void DrawDomain()
         {
             bool guest = Guest;
+            if (RaceSquadsHere)
+            {
+                DrawRaceSquads();
+                return;
+            }
             VoyageKit.Set(_domainHead, guest ? _lines?.ArkDomainHeadGuest : _lines?.ArkDomainHead);
             var ark = VoyageLobbyLink.ArkDomain;
             var gameData = VoyageLaunch.ResolveGameData();
@@ -550,6 +575,31 @@ namespace CosmicShore.UI
                 // The Ark's domain is the picked one (the selection's cyan line, as your seat's); a friend's own vote in
                 // Light; the others idle.
                 chip.Edge.color = on ? _kit.Cyan : myVote ? _kit.Light : VoyageKit.Fade(_kit.Outline, 0.9f);
+                chip.Words.color = on ? _kit.Light : _kit.Sub;
+                var color = ToyFactory.DomainAccentColor(theme, chip.Domain);
+                chip.Dot.Set(color, on ? color : VoyageKit.Fade(color, 0f));
+            }
+        }
+
+        /// <summary>
+        /// The Ark Race's row (Frogma Rev 181 Lobby A): JOIN AN ARK, then Jade, Ruby and Gold with how many people race for
+        /// each; the Ark you race for is selected, and a press joins another. Your squad's seats below are the people of
+        /// your Ark (<see cref="ReadParty"/>); the AI flies the seats nobody holds.
+        /// </summary>
+        void DrawRaceSquads()
+        {
+            VoyageKit.Set(_domainHead, _lines?.RaceSquadHead);
+            var mine = VoyageLobbyLink.MySquad;
+            var gameData = VoyageLaunch.ResolveGameData();
+            var theme = gameData ? gameData.ThemeManagerData : null;
+            foreach (var chip in _domainChips)
+            {
+                bool on = chip.Domain == mine;
+                int people = VoyageLobbyLink.PeopleIn(chip.Domain);
+                if (on && people < 1) people = 1;
+                VoyageKit.Set(chip.Words, TemplateText.Fill(_lines?.RaceSquadChip, "ark", DomainName(chip.Domain),
+                    "count", people.ToString(CultureInfo.InvariantCulture)));
+                chip.Edge.color = on ? _kit.Cyan : VoyageKit.Fade(_kit.Outline, 0.9f);
                 chip.Words.color = on ? _kit.Light : _kit.Sub;
                 var color = ToyFactory.DomainAccentColor(theme, chip.Domain);
                 chip.Dot.Set(color, on ? color : VoyageKit.Fade(color, 0f));
@@ -580,6 +630,10 @@ namespace CosmicShore.UI
             {
                 var m = members[i];
                 if (string.IsNullOrEmpty(m.PlayerId) || m.PlayerId == _party.LocalPlayerId) continue;
+                // The Ark Race's squads: a friend who joined another Ark is not in your squad's seats.
+                if (IsArkRace && VoyageLobbyLink.RaceSquads && FriendPlayer(m.PlayerId, m.DisplayName) is { } p
+                    && VoyageLobbyLink.SquadOf(p.OwnerClientId) != VoyageLobbyLink.MySquad)
+                    continue;
                 _friends.Add(m.DisplayName);
                 _friendIds.Add(m.PlayerId);
             }

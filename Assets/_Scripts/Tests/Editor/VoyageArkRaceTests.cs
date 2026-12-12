@@ -266,6 +266,43 @@ namespace CosmicShore.Tests
             Assert.AreEqual(VoyageArkRace.Phase.Done, r.State);
             Assert.AreEqual(-1, r.Winner());
         }
+        // ── Three squads racing their own Arks (Shombith, 2026-12-08) ──
+
+        [Test]
+        public void EveryMachineOrdersTheArksJadeRubyGold()
+        {
+            CollectionAssert.AreEqual(Three, ArkRaceRoutes.Order);
+            for (int i = 0; i < Three.Length; i++) Assert.AreEqual(i, ArkRaceRoutes.IndexOf(Three[i]));
+        }
+
+        [Test]
+        public void SquadsOnDifferentMachinesAgreeOnEveryLane([Range(0, 20)] int seed)
+        {
+            // Each machine races as its own Ark's index, from the same order and seed: the lanes must match.
+            var jade = new VoyageArkRace(Plan(), ArkRaceRoutes.Order, 0, seed);
+            var gold = new VoyageArkRace(Plan(), ArkRaceRoutes.Order, 2, seed);
+            for (int ark = 0; ark < ArkRaceRoutes.Arks; ark++)
+                for (int leg = 0; leg < ArkRaceRoutes.Legs; leg++)
+                {
+                    Assert.AreEqual(jade.RouteOf(ark, leg), gold.RouteOf(ark, leg));
+                    Assert.AreEqual(jade.SideOf(ark, leg), gold.SideOf(ark, leg));
+                }
+            Assert.IsTrue(gold.Arks[2].You);
+            Assert.IsFalse(gold.Arks[0].You);
+        }
+
+        [Test]
+        public void TheHostsStartStartsAFriendStillHolding()
+        {
+            var r = new VoyageArkRace(Plan(), Three, 1, 3);
+            r.NeedReady(int.MaxValue);
+            Assert.IsTrue(r.Ready("friend"));
+            Assert.IsTrue(r.IsReady("friend"));
+            Assert.AreEqual(VoyageArkRace.Phase.Held, r.State, "a friend's own Ready never starts the race");
+            Assert.IsTrue(r.StartNow());
+            Assert.AreEqual(VoyageArkRace.Phase.Countdown, r.State);
+            Assert.IsFalse(r.StartNow(), "only a holding race starts");
+        }
     }
 }
 #endif

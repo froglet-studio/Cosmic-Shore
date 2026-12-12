@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-11-the-stoat-s-super-shielded-stones-mass-5-4b7737",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-11T23:56:53+00:00",
+  "area": "Brood Rush balance (the Stoat's super-shielded stones)",
+  "summary": "The Stoat's super-shielded stones (Mass 5, and the omni crystal's prism) are 40% of the size they were: 1.21 x a trail prism at Mass 5 (was 3.03), 1.82 x at Mass 10 (was 4.55). Shielded stones (Mass 0-4) are unchanged.",
+  "why": "Yash after flying: those super shielded prisms are so big, they need to be reduced by 60%",
+  "branch": "claude/stoat-super-stone-smaller",
+  "commit": "efe7c4d2a",
+  "loop": {
+    "vessels": [
+      "Stoat"
+    ],
+    "elements": [
+      "Mass"
+    ]
+  }
+}

@@ -1993,6 +1993,23 @@ Selector still works, it just is not the only place the load is paid.
 - `IsLocalUser` ensures only your own vessel trips your toys; the freestyle gate ensures the
   autopilot lava-lamp vessel never does.
 
+## The Vessel Changer's crossing (a toy's exit offers its scored cousin, 2026-12-11)
+
+Loop Atlas proposal `toy.changers` and hole `toybox 0` ("a toy's exit is a crossing"): a hull picked in the Vessel
+Changer and flown in freestyle for `ToyCrossingConfig.secondsInHull` (120 s, summed over the sitting's flights in that
+hull) is offered its **Time arcade game at Intensity 1** when the flight ends, once per hull per sitting.
+
+- Rule: `Data/Retention/ToyCrossingRules.cs` (pure, `ToyCrossingRulesTests`). Only a hull picked in the Vessel Changer
+  counts (`VesselChangerToy.SelectVessel` calls `NotePicked`): the toy's verb.
+- Words, threshold, intensity, how long the card stays, and the hull-to-Time-game table (the game kit's Time column,
+  `elemental_loop.py`): `Assets/Resources/ToyCrossingConfig.asset` (`ToyCrossingConfigSO`). A new Time game is one row.
+- Scene half: `UI/ToyCrossingOffer.cs`, added by `ToyboxController.Start`. It counts flight while freestyle is on and
+  shows the card on `OnMenuStateTransitionEnd`: never in flight (the menu canvas takes no press there and the pad
+  flies the ship), never for a party guest, during a guided path, with a window open, or on a return-to-card. The card
+  is a runtime copy of the party invite popup (`PartyInviteNotificationPanel`), the way the scoreboard's breath copies
+  Play again. Accept opens the card's launch panel through `ScreenSwitcher.OpenGame` with a one-shot
+  `ArcadeGameConfigureModal.OpenNextCardAt(1)`. Start there launches, so party, seats and ready-up stay the one launch pipeline.
+
 ## Status & follow-up
 
 The framework + **the toys** are in (Vessel Changer, Domain Changer, Element Charger, Painting,

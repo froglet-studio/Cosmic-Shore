@@ -31,6 +31,8 @@ RECORD_KEYS = {"img", "form", "mesh", "tx", "big", "vs",
     "rn",
     # Loops view: a loop's steps, the step it hangs off, its pass count, tier and drivers (VIEWS.md section 3)
     "loop",
+    # a container's headline at far zoom ('18 open, 10 critical, with Caleb'), drawn under its name (VIEWS.md 5.1)
+    "hl",
 }
 LAYERS = {"now", "plan", "prop", "x"}
 
@@ -51,6 +53,7 @@ REVERSE = {
     "worksOn": "work", "work": "worksOn",
     "governs": "governedBy", "governedBy": "governs", "abstracts": "abstractedBy", "abstractedBy": "abstracts",
     "cites": "citedBy", "citedBy": "cites", "breaks": "brokenBy", "brokenBy": "breaks",
+    "supersededBy": "supersedes", "supersedes": "supersededBy",
     "labFor": "labs", "labs": "labFor",
     "flags": "insights", "insights": "flags", "visits": "visitedBy", "visitedBy": "visits",
 }
@@ -150,12 +153,16 @@ class View:
         return bid
 
     def lens_add(self, id: str, name: str, values: dict, unit: str = "", kind: str = "number", rollup: str = "sum",
-                 scale: str = "linear", by: dict | None = None, src: str = ""):
+                 scale: str = "linear", by: dict | None = None, src: str = "", categories: list | None = None):
+        """A lens over ids. kind "category": values are names; `categories` (optional) orders them and may give each a
+        `label`, a colour `family` of the worn set (jade, gold, ruby, ...) and a line `d` for the card and key."""
         lens = {"schema": SCHEMA, "id": id, "name": name, "unit": unit, "kind": kind, "rollup": rollup,
                 "scale": scale, "values": values, "src": src or f"Tools/Build/froglet_atlas/views/{self.id}.py",
                 "built": now_iso()}
         if by:
             lens["by"] = by
+        if categories:
+            lens["categories"] = categories
         self.lenses.append(lens)
 
     def manifest(self) -> dict:
