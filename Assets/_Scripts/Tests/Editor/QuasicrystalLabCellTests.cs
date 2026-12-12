@@ -57,9 +57,13 @@ namespace CosmicShore.Tests
             {
                 Assert.IsNotNull(flora);
                 Assert.IsTrue(flora.Variant.Enabled, $"{flora.name}: the element identity is not applied.");
-                Assert.AreEqual(flora.Variant.QuasicrystalStarShields, flora.Variant.QuasicrystalPhasonDrift,
-                    $"{flora.name}: a specimen is the new lattice whole or the old one whole.");
-                var book = flora.Variant.QuasicrystalPhasonDrift ? animated : shipped;
+                Assert.AreEqual(flora.Variant.QuasicrystalCageBreath, flora.Variant.QuasicrystalPackedBirths,
+                    $"{flora.name}: a specimen is the breathing colony whole or the shipped one whole.");
+                // The upper ring wore the star shields and the phason drift until 2026-12-12; the cage breath
+                // replaced them here, and a colony cannot wear both (the cages own its struts' states).
+                Assert.IsFalse(flora.Variant.QuasicrystalStarShields, $"{flora.name} switches the star shields on.");
+                Assert.IsFalse(flora.Variant.QuasicrystalPhasonDrift, $"{flora.name} switches the phason drift on.");
+                var book = flora.Variant.QuasicrystalCageBreath ? animated : shipped;
                 Assert.IsFalse(book.ContainsKey(flora.Element), $"{flora.name}: a second colony of one kind and element.");
                 book[flora.Element] = flora;
             }
@@ -80,7 +84,8 @@ namespace CosmicShore.Tests
                 Assert.AreEqual(animated[element].FloraPrefab, shipped[element].FloraPrefab);
                 Assert.AreEqual(animated[element].Variant.LeafSize, shipped[element].Variant.LeafSize);
                 Assert.AreEqual(animated[element].Variant.LatticeScale, shipped[element].Variant.LatticeScale);
-                Assert.AreEqual(animated[element].MaxLivePopulation, shipped[element].MaxLivePopulation);
+                // A breathing Charge or Time colony is larger: its cage cannot close in a specimen-sized crystal.
+                Assert.GreaterOrEqual(animated[element].MaxLivePopulation, shipped[element].MaxLivePopulation);
             }
         }
 
@@ -109,6 +114,8 @@ namespace CosmicShore.Tests
                 if (!flora) continue;
                 Assert.IsFalse(flora.Variant.QuasicrystalStarShields, $"{path} switches the star shields on.");
                 Assert.IsFalse(flora.Variant.QuasicrystalPhasonDrift, $"{path} switches the phason drift on.");
+                Assert.IsFalse(flora.Variant.QuasicrystalCageBreath, $"{path} switches the cage breath on.");
+                Assert.IsFalse(flora.Variant.QuasicrystalPackedBirths, $"{path} switches packed births on.");
             }
         }
     }

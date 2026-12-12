@@ -349,7 +349,7 @@ namespace CosmicShore.Gameplay
             }
         }
 
-        static void StampGlide(Prism prism, Vector3 travelled, float duration)
+        internal static void StampGlide(Prism prism, Vector3 travelled, float duration)
         {
             if (duration <= 1e-3f || travelled.sqrMagnitude < 1e-4f) return;
             // The flight stamp eases out on a quarter sine: this is the velocity that covers `travelled` in `duration`.
@@ -370,7 +370,7 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>Sets the state a strut wears. False when it cannot be set yet and must be looked at again.</summary>
-        static bool TryShow(Prism prism, PrismStateManager manager, BreathingCrystalStrutState want)
+        internal static bool TryShow(Prism prism, PrismStateManager manager, BreathingCrystalStrutState want)
         {
             var props = prism.prismProperties;
             if (props == null || !manager) return true;
