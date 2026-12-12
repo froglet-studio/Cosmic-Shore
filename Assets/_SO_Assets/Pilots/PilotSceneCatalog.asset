@@ -4069,18 +4069,6 @@ MonoBehaviour:
       width: 0.36458334
       height: 0.6481481
     side: 0
-  - key: Daro
-    callsign: 15
-    painted: Daro Hollowreach
-    resource: Pilots/Scenes/Daro
-    closeUp: {fileID: 21300000, guid: 8134d172a9585cc5019a2835d8910037, type: 3}
-    face:
-      serializedVersion: 2
-      x: 0.052083332
-      y: 0.2361111
-      width: 0.33854166
-      height: 0.6018519
-    side: 0
   - key: Deldek
     callsign: 16
     painted: Deldek Farweaver
@@ -4116,4 +4104,28 @@ MonoBehaviour:
       y: 0.4212963
       width: 0.26041666
       height: 0.46296296
+    side: 2
+  - key: Wythave
+    callsign: 8
+    painted: Wythave Wakesail
+    resource: Pilots/Scenes/Wythave
+    closeUp: {fileID: 21300000, guid: 2daea23a7557390b3dff9e09d2bf8e61, type: 3}
+    face:
+      serializedVersion: 2
+      x: 0.1171875
+      y: 0.44444445
+      width: 0.24739583
+      height: 0.4398148
+    side: 0
+  - key: Fenane
+    callsign: 15
+    painted: Fenane Lanternspark
+    resource: Pilots/Scenes/Fenane
+    closeUp: {fileID: 21300000, guid: c11dbed6d5732cd14e53d837dc818a67, type: 3}
+    face:
+      serializedVersion: 2
+      x: 0.5859375
+      y: 0.44444445
+      width: 0.234375
+      height: 0.41666666
     side: 2

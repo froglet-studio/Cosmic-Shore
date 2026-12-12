@@ -31282,3 +31282,11 @@ changed file. Three shared hooks changed: `LifeForm.DiesWithoutSpindles`, `Flora
 - [ ] Leave the cell mid-breath and enter another, then come back: no prism re-issued from the pool is drawn mid-flight, shielded or dangerous when it should not be.
 - [ ] Profiler, Breathing Crystals cell, all twelve grown: the `BreathingCrystals.Play` marker's time a frame (the budget is 1 ms), GC Alloc (expected 0 B from the driver), total frame time against the Barren cell, and `breathe`'s frames over budget after a minute. Then one crystal alone in Barren. On a phone or Switch 2 class device, the same. If twelve are too many, lower `newStrutsPerSecond`, `frameBudgetMs` or the pace in `Resources/BreathingCrystalConfig` and note what held.
 - [ ] Any cell with Mass or Charge flora of another species: their own armour and danger behave exactly as before (`ElementArmsLeaves` defaults on), and any plant with spindles still dies when it loses them all.
+
+## 🔴 Two Tumult players' pilots and a Raccoon species (2026-12-12, claude/tumult-friends-pilots, NOT COMPILED, NOT RUN IN EDITOR)
+
+`AnimalSpecies` gained `Raccoon = 90` (after `LastRollable`, so painted only; never rolled). The cloud session that
+made it worked in a sparse clone and could run neither `unity_refcompile` nor `gates.sh`.
+- [ ] The project compiles with `Raccoon = 90` in `Assets/_Scripts/Data/Inventory/AnimalSpecies.cs`; no switch over `AnimalSpecies` warns or throws on it.
+- [ ] Ark > Pilots: a crew holding Wythave (RAMPART, hedgehog and tardigrade) or Fenane (BANDIT, raccoon and raven) shows their avatar and opens their profile page with the full scene. Fenane's species line reads "Raccoon" and "Raven".
+- [ ] Daro is gone: no crew, picker or catalog entry asks for `Avatar_Daro` or `Scenes/Daro`, and nothing logs a missing sprite.

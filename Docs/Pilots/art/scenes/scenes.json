@@ -5417,22 +5417,6 @@
     "9:16": [157, 0, 643, 864]
    }
   },
-  "Daro": {
-   "name": "Daro Hollowreach",
-   "file": "Docs/Pilots/art/scenes/Daro.jpg",
-   "size": [1536, 864],
-   "close": [80, 140, 600, 660],
-   "side": "left",
-   "treatment": "Writing in the hold of a rusted barge, one porthole of light",
-   "source": "hobby: \"writes letters to a sibling who never writes back\" (the game's Quirks)",
-   "crops": {
-    "16:9": [0, 0, 1536, 864],
-    "4:3": [0, 0, 1152, 864],
-    "1:1": [0, 0, 864, 864],
-    "4:5": [0, 0, 691, 864],
-    "9:16": [97, 0, 583, 864]
-   }
-  },
   "Deldek": {
    "name": "Deldek Farweaver",
    "file": "Docs/Pilots/art/scenes/Deldek.jpg",
@@ -5479,6 +5463,38 @@
     "1:1": [668, 0, 1532, 864],
     "4:5": [754, 0, 1445, 864],
     "9:16": [857, 0, 1343, 864]
+   }
+  },
+  "Wythave": {
+   "name": "Wythave Wakesail",
+   "file": "Docs/Pilots/art/scenes/Wythave.jpg",
+   "size": [1536, 864],
+   "close": [180, 100, 560, 480],
+   "side": "left",
+   "treatment": "Tea in a blizzard on a sea-ice shelf",
+   "source": "profession: an explorer of the far shoals, stranded and entirely unbothered",
+   "crops": {
+    "16:9": [0, 0, 1536, 864],
+    "4:3": [0, 0, 1152, 864],
+    "1:1": [0, 0, 864, 864],
+    "4:5": [24, 0, 715, 864],
+    "9:16": [127, 0, 613, 864]
+   }
+  },
+  "Fenane": {
+   "name": "Fenane Lanternspark",
+   "file": "Docs/Pilots/art/scenes/Fenane.jpg",
+   "size": [1536, 864],
+   "close": [900, 120, 1260, 480],
+   "side": "right",
+   "treatment": "A stolen key held up on a wet rooftop at night",
+   "source": "profession: a thief who trades in what other ports would rather keep",
+   "crops": {
+    "16:9": [0, 0, 1536, 864],
+    "4:3": [384, 0, 1536, 864],
+    "1:1": [648, 0, 1512, 864],
+    "4:5": [734, 0, 1425, 864],
+    "9:16": [837, 0, 1323, 864]
    }
   }
  }
