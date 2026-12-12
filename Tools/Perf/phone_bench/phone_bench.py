@@ -40,7 +40,35 @@ USER = os.environ.get("PHONE_BENCH_USER", "gradi")
 
 
 def log(msg):
-    print(time.strftime("%H:%M:%S"), msg, flush=True)
+    line = f"{time.strftime('%Y-%m-%d %H:%M:%S')} {msg}"
+    print(line, flush=True)
+    try:  # the wrapper keeps only the tail of stdout; this file keeps the whole night
+        os.makedirs(LOGS, exist_ok=True)
+        with open(os.path.join(LOGS, "bench.log"), "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except OSError:
+        pass
+
+
+def tonight():
+    """The bench night a stamp belongs to (the 2-8 AM window falls on one calendar date)."""
+    return time.strftime("%Y%m%d")
+
+
+def install(serial, apk, s, st):
+    """Installs over the phone's copy; a refusal (a copy signed with another key) waits for a person's yes to
+    uninstall, and is not retried the same night."""
+    try:
+        adb(serial, "install", "-r", apk, check=True, timeout=900)
+        return True
+    except RuntimeError as e:
+        why = str(e)
+        s.update(status="install refused" + (" (the phone's copy is signed with another key: uninstall needs a person's yes)"
+                                             if "SIGNATURE" in why.upper() or "UPDATE_INCOMPATIBLE" in why.upper() else f": {why}"),
+                 failedAt=time.strftime("%Y%m%d_%H%M%S"))
+        save(STATE, st)
+        log(f"  {s['status']}")
+        return False
 
 
 def load(path, default=None):
@@ -312,9 +340,29 @@ def find_apk(item):
     return apks[-1] if apks else None
 
 
+def clear_stale_git_lock(wt):
+    """A build stopped mid-stash leaves index.lock behind and every later checkout fails (night 2, 2026-12-12).
+    Moves it aside only when no git process is running."""
+    try:
+        gitdir = subprocess.run(["git", "-C", wt, "rev-parse", "--git-dir"], capture_output=True, text=True).stdout.strip()
+    except OSError:
+        return
+    lock = os.path.join(wt, gitdir, "index.lock") if gitdir and not os.path.isabs(gitdir) else os.path.join(gitdir or "", "index.lock")
+    if not os.path.exists(lock):
+        return
+    running = subprocess.run(["tasklist", "/FI", "IMAGENAME eq git.exe"], capture_output=True, text=True).stdout
+    if "git.exe" in running.lower():
+        log(f"  {lock} exists and git is running: leaving it")
+        return
+    moved = lock + time.strftime(".stale_%Y%m%d_%H%M%S")
+    os.replace(lock, moved)
+    log(f"  moved a stale git lock aside: {moved}")
+
+
 def build(item):
     ps = os.path.join(REPO, ".claude", "skills", "androidbuild", "androidbuild.ps1")
     log(f"build {item['id']}: {item['branch']}")
+    clear_stale_git_lock(BUILD_WT)
     with turn(TURN_OWNER, 90, f"APK build {item['branch']}"):  # ~45-50 min on Gbox
         r = subprocess.run(["powershell", "-ExecutionPolicy", "Bypass", "-File", ps, "-Branch", item["branch"]],
                            capture_output=True, text=True, timeout=3 * 3600)
@@ -329,8 +377,8 @@ def run_item(item, serial, force=False):
     stamp = time.strftime("%Y%m%d_%H%M%S")
     if item["kind"] == "build":
         apk = item.get("apk") or find_apk(item) or build(item)
-        if not apk:
-            s["status"] = "build failed"; save(STATE, st); return
+        if not apk:  # a failed build waits for the next night instead of retrying every 30 s
+            s.update(status="build failed", failedAt=stamp); save(STATE, st); return
         job = os.path.join(REPO, item["job"])
         budget = load(job).get("budget", {})
         if not s.get("simPass") or force:
@@ -344,7 +392,8 @@ def run_item(item, serial, force=False):
                 write_report(item["id"], sim_dir, None, budget); save(STATE, st); return
         if not serial:
             s["status"] = "simulation passed: waiting for the phone"; save(STATE, st); return
-        adb(serial, "install", "-r", apk, check=True, timeout=900)
+        if not install(serial, apk, s, st):
+            return
         dev_dir = os.path.join(LOGS, item["id"], f"device_{stamp}")
         device_job(serial, PKG_DEFAULT, job, dev_dir)
         path, _, dev = write_report(item["id"], s["simDir"], dev_dir, budget)
@@ -362,9 +411,10 @@ def run_item(item, serial, force=False):
                                 "-abSpec", specs, "-apk", apk, "-logFile", os.path.join(LOGS, item["id"], "device_build.log")],
                                timeout=3 * 3600)
             if not os.path.exists(apk):
-                s["status"] = "device bench build failed"; save(STATE, st); return
+                s.update(status="device bench build failed", failedAt=stamp); save(STATE, st); return
             s["apk"] = apk
-        adb(serial, "install", "-r", apk, check=True, timeout=900)
+        if not install(serial, apk, s, st):
+            return
         pkg = item.get("package") or PKG_DEFAULT
         rep = device_bench(serial, pkg, os.path.join(LOGS, item["id"], f"device_{stamp}"))
         s.update(status="hardware ran" if rep else "no report from the phone", deviceAt=stamp)
@@ -374,8 +424,10 @@ def run_item(item, serial, force=False):
 
 
 def pending(st):
+    """Queued items not yet run on the phone, minus any that failed a build or an install tonight (next night)."""
     return [i for i in queue_items() if i.get("status") == "queued" and not item_state(st, i["id"]).get("deviceDir")
-            and not item_state(st, i["id"]).get("deviceAt")]
+            and not item_state(st, i["id"]).get("deviceAt")
+            and item_state(st, i["id"]).get("failedAt", "")[:8] != tonight()]
 
 
 def cmd_watch(args):
@@ -388,7 +440,7 @@ def cmd_watch(args):
 
 def _sim_due(s):
     """A sim that never ran, or one that failed on an earlier night (a flaky launch gets a fresh try each night)."""
-    return not s.get("simPass") and (not s.get("simAt") or s["simAt"][:8] != time.strftime("%Y%m%d"))
+    return not s.get("simPass") and (not s.get("simAt") or s["simAt"][:8] != tonight())
 
 
 def _watch(args):
