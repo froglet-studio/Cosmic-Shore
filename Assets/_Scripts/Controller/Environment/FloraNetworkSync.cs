@@ -196,6 +196,7 @@ namespace CosmicShore.Gameplay
         public override void OnNetworkSpawn()
         {
             if (_slots != null) _slots.OnListChanged += OnSlotsChanged;
+            SubscribeToCellSeams();
 
             // Late join: OnListChanged does NOT fire for entries that existed before this client
             // subscribed, so read the standing population out of the list by hand. This is what
@@ -206,6 +207,7 @@ namespace CosmicShore.Gameplay
         public override void OnNetworkDespawn()
         {
             if (_slots != null) _slots.OnListChanged -= OnSlotsChanged;
+            UnsubscribeFromCellSeams();
         }
 
         void SyncExistingSlots()
@@ -232,6 +234,10 @@ namespace CosmicShore.Gameplay
 
         void ApplySlot(int index, FloraSlotData slot)
         {
+            // Mid-swap or before life starts, a slot would resolve against the config that is leaving (or
+            // none) and plant into the world that is retiring. The whole list is replayed on
+            // Cell.PopulationReady instead (S1, below).
+            if (!cell || !cell.CanPlaceReplicatedLife) return;
             if (slot.State == (byte)SlotState.Alive)
             {
                 if (_clientFlora.TryGetValue(index, out var live) && live) return; // already standing
@@ -313,6 +319,50 @@ namespace CosmicShore.Gameplay
             var palette = config.ElementPalette;
             if (palette == null || paletteIndex >= palette.Count) return null;
             return palette[paletteIndex];
+        }
+    
+        // ------------------------------------------------------------------
+        //  The cell's config seams (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S1)
+        // ------------------------------------------------------------------
+
+        bool _seamsSubscribed;
+
+        void SubscribeToCellSeams()
+        {
+            if (_seamsSubscribed || !cell) return;
+            cell.ConfigChosen += OnCellConfigChosen;
+            cell.PopulationReady += OnCellPopulationReady;
+            _seamsSubscribed = true;
+        }
+
+        void UnsubscribeFromCellSeams()
+        {
+            if (!_seamsSubscribed) return;
+            if (cell)
+            {
+                cell.ConfigChosen -= OnCellConfigChosen;
+                cell.PopulationReady -= OnCellPopulationReady;
+            }
+            _seamsSubscribed = false;
+        }
+
+        /// <summary>
+        /// Server: a swap retires the whole forest with the old world, and every slot's species index points
+        /// into the OLD config's profile - so the book is emptied here, and the new world's plantings fill it
+        /// again. Clients see the list's Clear and drop their mapping; their own copies retire with their own swap.
+        /// </summary>
+        void OnCellConfigChosen(CellConfigChange change)
+        {
+            if (!change.IsSwap || !IsServer || !IsSpawned || _slots == null) return;
+            _serverFlora.Clear();
+            _slots.Clear();
+        }
+
+        /// <summary>Client: the cell can hold life for the host's config - plant every standing slot (idempotent).</summary>
+        void OnCellPopulationReady(Cell _)
+        {
+            if (IsServer || !IsSpawned) return;
+            SyncExistingSlots();
         }
     }
 }
