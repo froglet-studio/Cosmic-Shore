@@ -2,6 +2,7 @@
 
 **Status: lab work, 2026-12-11 (rounds 1 to 6 written up).** Nothing here is in Unity, and nothing has been seen in the Unity editor.
 Code: `Tools/Build/fauna_kit/ladder/`. How to work on it: `/fauna-ladder` (`.claude/skills/fauna-ladder/SKILL.md`).
+Built on this, 2026-12-12: shapeshifters, the ladder and the mesh genome as one body model (`Docs/Studios/SHAPESHIFTERS.md`).
 
 **Decisions for the owner** (each is spelled out in section 6; nothing below was decided for you):
 

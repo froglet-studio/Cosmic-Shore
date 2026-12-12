@@ -1,0 +1,297 @@
+# Shapeshifters: the fauna ladder and the mesh genome as one class of fauna
+
+**Status: lab work and a design proposal, 2026-12-12.** Nothing here is in Unity or the Fauna Lab, and nothing has
+been seen in the Unity editor. Code: `Tools/Build/fauna_kit/shapeshifter/` (its `README.md` has the commands).
+Page: the "Shapeshifters" artifact (link in section 9). It builds on `Docs/Studios/FAUNA_LADDER.md` and the mesh
+genome tools in `Tools/Build/fauna_kit/eigen/`.
+
+**Decisions for the owner** (section 8 spells each out; nothing below was decided for you):
+
+1. **The reading.** What a shapeshifter does (drift, step, steer, convert) and what "just the right state" means
+   (the species' prism count and 90% of its genome) are my reading of the brief. Confirm or correct.
+2. **The galaxy's two chosen numbers.** 1 fauna in 100 is a shapeshifter at Sol's distance, and the share goes as
+   heavy elements to the power of minus 3.4. Both are yours to tune; the slope of heavy elements is measured.
+3. **Extinction.** Its scope (a cell, a sea, the galaxy), how many converted fauna restore a species, and what an
+   artifact is tied to. Section 6 proposes; none of it is built.
+4. **Giants above the Whale.** Only the Whale and the Volvox have swarm outlines. Say which Giant or Kaiju is next.
+5. **A better skin for woven bodies.** The genome's ribbons and tubes fit limbs well and barrels of membrane badly
+   (section 7). Accept it, or ask for a sheet strand in the genome template.
+6. **Unity and the Fauna Lab.** Nothing is there. Section 10 says what a port needs.
+
+## 1. The brief (Garrett, 2026-12-12)
+
+> "the fauna ladder and the mesh genomes are both amazing. this need to be hybridized into a single robust solution
+> that becomes a special class of shapeshifting fauna that populate the outer reaches of the galaxy and become
+> increasingly rare toward the center. the tadpoles swarm and the swarms form into giants e.g. going from a NCA whale
+> swarm to a giant whale fauna. eventually we will have mechanics where fauna can go extinct but players can go on
+> missions with special vessels and artifacts to find a shapeshifter in just the right state and convert it to a
+> normal fauna and restore the species."
+
+How this work reads it:
+
+| the brief | the reading | built or proposed |
+|---|---|---|
+| hybridized into a single robust solution | one body model: the ladder says WHICH body a prism count has, the genome says HOW the skin gets there | built, measured |
+| a special class of shapeshifting fauna | a crystal, its prisms and a skin with no fixed form; the designed kit bodies are the normal fauna | built |
+| populate the outer reaches, rarer toward the center | a share of fauna by distance from the centre, from the Milky Way's measured heavy-element slope | built as a rule and a table; not in the game's spawner |
+| tadpoles swarm and the swarms form into giants | tadpoles are the cells of a learned automaton that draws the giant's outline; they fuse one tadpole a prism | built for the Whale and the Volvox; the Volvox is slow (section 7) |
+| a shapeshifter in just the right state | the species' prism count, and a genome that matches the species by 90% or more; no state reads 90% for two species | built, measured |
+| convert it to a normal fauna | the skin sets and the species' own designed body takes its place, prisms already in their designed places | built on the page |
+| fauna can go extinct ... missions with special vessels and artifacts | section 6 | proposed only |
+
+## 2. What a shapeshifter is
+
+A shapeshifter is three things: a **crystal**, its **prisms** (1 to 20 a crystal, the ladder's rule), and a **skin**.
+The skin is one mesh genome: 16 ribbons and 16 three-sided tubes, 2,880 vertices, 1,567 numbers. Every body on the
+ladder, from the Tadpole to a whale's rib, has been fitted with that same genome, so every body is a point in one
+space and a change of body is a path between two points. The same 2,880 vertices are there through every change:
+nothing pops in or out.
+
+Its state is its prism count, its genome, and where its crystal is. It does four things.
+
+| move | what happens | who causes it |
+|---|---|---|
+| **drift** | left alone it turns toward one of the three nearest bodies of its own prism count whose line passes the bar, rests, and turns again | nobody |
+| **step** | a prism dies and it turns toward the nearest passing body with one prism fewer; it takes a prism and turns toward the nearest with one more. At 1 prism it is a Tadpole; losing that prism ends it. At 20 it takes no more: more prisms need more crystals, which is the swarm | the sea, a vessel |
+| **steer** | it is walked along passing lines to a chosen species, one change at a time | an artifact |
+| **convert** | in the right state its skin sets and it becomes that species: a normal fauna with one fixed form, which from then on lives and dies as the ladder says | an artifact |
+
+A prism's seat is the skin vertex nearest its designed place. Through a change each prism rides the skin from its
+old seat to the nearest free seat of the new body (an assignment that minimises total travel), so prisms are carried,
+never teleported. Held at a body, every prism is at its designed place exactly.
+
+### The turning line (why not the genome's own blend)
+
+The mesh genome page blends two bodies by moving every number straight from one value to the other. Measured on every
+line the ladder needs, that blend never lets a strand leave the body, but it crumples limbs: a limb that points one
+way in body A and another way in body B is shortest half way. Only 28% of the lines pass the bar below.
+
+A shapeshifter therefore changes along a **turning line** (`shapeshifter.shift`). Each strand is taken as its
+segments. Each segment's length changes evenly and its direction turns the short way round (two opposite directions
+make a half turn about a fixed axis). Widths, rolls and where a limb joins the trunk change evenly, and size changes
+evenly in its logarithm. Both ends are exact, and no segment is ever shorter than at its shorter end. 95% of the
+lines pass.
+
+A change takes as long as its longest stride needs: the page measures each line before it starts and gives it enough
+time that no skin vertex crosses more than 6% of the body's length in a thirtieth of a second.
+
+### Which lines may be used
+
+A line is **viable** when, at a quarter, half and three quarters of the way: no strand has left the body, no strand
+is under half the length it has at its shorter end, and the body's reach is at least 0.8 of the smaller end's (the
+ladder's starburst-at-the-crystal fault, as a number). Only viable lines are used, with one stated exception: if a
+body had no viable line down or up, the nearest would be used and the page would say so. No body needs it.
+
+### The right state
+
+`match = 1 - distance / D`, where distance is between the shapeshifter's genome and a species' genome and D is the
+median distance from a body to its nearest body of the same count. A shapeshifter is in the right state for species
+S when it has S's prism count and matches S by 90% or more. Every pair of same-count species is far enough apart
+that no state can read 90% for two of them (the closest pair, Albatross and Gull, stands 0.58 D apart; 0.2 D would
+be the limit).
+
+## 3. Sizes: tadpole, one crystal, swarm, giant
+
+| size | what it is | how it changes |
+|---|---|---|
+| Tadpole | one prism, one crystal: the smallest shapeshifter | takes a prism and becomes the 2-prism body |
+| one crystal | 1 to 20 prisms, 102 bodies to be | drift, step, steer, convert |
+| swarm | many tadpoles, each still its own prism and crystal, drawing a giant's outline | grows from one tadpole, heals, re-forms into another giant's outline |
+| giant shapeshifter | the swarm fused: each member of the colony is a skin, each prism was a tadpole, crystals merged twenty to one | breaks back into the same tadpoles, or converts |
+| normal giant | the ladder's colony (the Whale: 10 members, 200 prisms, 10 crystals) | the ladder's rules |
+
+## 4. The swarm that becomes a giant
+
+The swarm runs one Growing Neural Cellular Automaton (Mordvintsev and others, 2020; the model class the ladder
+calibrated on the textbook lizard). The grid is 32 by 48 cells and **a living cell is a tadpole**: the outline of a
+200-prism Whale is 200 cells. The automaton is told which giant to draw. Its targets are made from the colony's own
+stations and member wire seen from above, at the scale where the outline covers one cell a prism, so a change to the
+colony changes its swarm.
+
+- **Grows** from one tadpole, a cell at a time. A cell that comes alive calls the nearest loose tadpole.
+- **Heals.** A bite kills the tadpoles in it; their neighbours regrow the cells and loose tadpoles fill them.
+- **Re-forms.** Told to be the other giant, the same tadpoles redraw.
+- **Fuses.** When the swarm has the colony's prism count and holds 90% of the outline, each prism of each member
+  takes the nearest tadpole (one tadpole, one prism: nothing is made or lost), the members' skins grow from tadpole
+  skins along turning lines, and crystals merge twenty to one. Tadpoles beyond the count stay alongside.
+- **Breaks back** into exactly the tadpoles it was made of, or **converts** into the normal colony.
+- The cells' colours say which member each tadpole will become, head warm to tail cool.
+
+Two things were found and are stated on the page. The automaton has no sense of place: an earlier training of it
+crept about one cell in 3,000 steps. The final one holds still, and the page moves a body back one cell if it has
+crept most of one. And the Volvox's daughter cannot be drawn floating in the hollow by a swarm that grows from one
+cell, so the swarm carries it as a bud on the rear wall, where a real Volvox's daughters begin, and lets it go
+inward on fusing. The Volvox's wall is three cells thick for the same reason: signals travel only through living
+cells.
+
+The automaton was trained for 8,604 steps on one processor core (under two hours).
+
+## 5. Where they live
+
+Shapeshifters fill the outer reaches and thin out toward the centre.
+
+```
+heavy(R) = 10 ^ ( -0.071 * (R_kpc - Sol_kpc) )        heavy elements against Sol's       measured
+share(R) = min( 1, 0.01 * heavy(R) ^ -3.4 )            shapeshifters among fauna          chosen
+```
+
+The first line is the Milky Way's own: iron falls by 0.071 dex per kiloparsec (plus or minus 0.003), measured from
+Cepheid stars between 5 and 20 kpc (Trentin and others 2024, C-MetaLL VI, arXiv 2404.17299); nearer the centre the
+line is extended. The second line is the game's: heavy elements are what fix a form, so where they are scarce life
+stays unfixed. Sol's radius (26,000 ly) and the rim where the disc thins (45,000 ly) are the game's own
+(`HyperSea.cs`).
+
+| place | from the centre | heavy elements, Sol = 1 | shapeshifters among fauna |
+|---|---|---|---|
+| the centre | 0 ly | 3.68 | 1 in 8,401 |
+| Tumult | 2,300 ly | 3.28 | 1 in 5,677 |
+| | 10,000 ly | 2.23 | 1 in 1,528 |
+| Sol | 26,000 ly | 1.00 | 1 in 100 |
+| | 35,000 ly | 0.64 | 1 in 22 |
+| the rim | 45,000 ly | 0.39 | 1 in 3.9 (22% to 29% with the slope's own error) |
+| | 50,000 ly | 0.30 | 1 in 1.7 |
+| | 53,500 ly and beyond | | every fauna |
+
+`galaxy.py` holds the rule and checks it (it only rises outward, Sol reads 1 in 100, the rim is over 1,000 times
+the centre). It is a rule and a table: the game's spawner does not read it.
+
+## 6. Extinction and restoration (a proposal, not built)
+
+**The premise.** A species with one fixed form can die out. A shapeshifter cannot, because it is every species in
+turn. So the rim is the galaxy's seed bank: a lost species is still a state that shapeshifters pass through, and the
+page measures that every one of the 102 one-crystal species can be reached.
+
+**Going extinct.** When the last normal fauna of a species dies, cells stop spawning it. What ate it and what it ate
+feel the gap, by the ecology's own rules.
+
+**The mission**, in the order a player meets it:
+
+1. **Travel.** Shapeshifters are 1 in 100 at Sol and 1 in 4 at the rim. The nearer the centre the lost species
+   lived, the longer the trip there and back.
+2. **Find and read.** The vessel's instrument is the page's meter: the nearest species, the match, the prism count.
+3. **Bring it to the right state.** Two dials. The prism count: kill prisms, or let it feed. The form: wait for its
+   drift, or steer it. A species 19 changes from where the shapeshifter is (the longest way on the ladder) is a
+   long job; a neighbour is one change.
+4. **Fix it.** At 90% or more the artifact converts it. Before that it does nothing.
+5. **Bring it home** and release it. A species returns when enough have been released (the number is open).
+
+**Artifacts.** Three verbs, each a button on the page today: **hold** (still the skin where it is), **steer** (walk
+it toward one species), **fix** (convert). One artifact with three uses or three artifacts is open. A natural tie:
+steering needs something of the lost species to steer toward, so the mission for a species starts with finding its
+relic.
+
+**Vessels.** A vessel that can carry a living one-crystal fauna home. A giant is not carried: its swarm is found,
+fed until it has the colony's count, guarded while it holds the outline (a bite sets it back), fused and fixed,
+then escorted.
+
+**What can go wrong**, all already true on the page: killing its last prism ends the shapeshifter; a bite to a swarm
+kills tadpoles; a held shapeshifter still answers to prisms; let go, it drifts out of the state.
+
+**What the page gives a designer today:** a drifting shapeshifter spent 53% of its time in some species' state and
+met 20 species in four and a half minutes from three starts, so waiting works for common neighbours and steering is
+for the rest. The five species the test steers to and converts took 3 to 18 seconds of changes from a Shark.
+
+## 7. What was measured
+
+Every bar was written in its file before the run, except two that were added after the first run and are marked:
+the half-hour hold and the second giant's fusing. The page shows the same table, built from the same files.
+
+| what is measured | the bar | measured | |
+|---|---|---|---|
+| Every form has a skin | all 136; the median body vertex within 1% of the body's length of its skin | all 136; median 0.98%, worst Nettle at 4.8% | Pass |
+| The fit, by kind of body | reported: a skin of ribbons and tubes fits limbs better than woven barrels | 102 one-crystal bodies: median 0.91%, 2 over 3%, skin standing off the body 2.2%; 34 colony members: median 1.29%, 3 over 3%, skin standing off the body 6.2% | Reported |
+| One prism down, one prism up | every one-crystal body has a line that passes to a body one prism fewer and one more | all 102 | Pass |
+| The nearest body is the one it turns into | for 90% of steps the nearest body's line passes (stretch) | 98% | Pass |
+| Lines that pass, turning | no strand leaves the body, none under half its length, the body never draws in under 0.8 of its reach | 95% of 1,247 lines; worst strand keeps 62%, worst reach 66% | Reported |
+| The same lines, straight (the mesh genome's own blend) | the same bar | 28% pass; the worst strand keeps a median 51% of its length | Reported |
+| Every species can be reached | from the Tadpole, on passing lines only, all 102 | 102 of 102 | Pass |
+| The right state names one species | no state reads 90% for two species: every pair of one count is over 0.2 apart | closest pair Albatross and Gull, 0.58 apart | Pass |
+| Prisms have seats on the skin | the median prism within 2.5 u of its seat | median 0.83 u over 1,476 prisms; 95% within 5.9 u; worst Weaver at 22.5 u | Pass |
+| Swarm automaton, whale | grown in 96 steps 0.85, held to 480 steps 0.85, regrown in 96 steps after 32% is cut 0.8, re-formed from the other giant in 144 steps 0.8; cells within 10% | grown 0.99 (0.99 given 192 steps), held 0.99, regrown 0.99, re-formed 0.92; cells at 96 steps 198, 198, 198 of 200 | Pass |
+| Swarm automaton, volvox | grown in 96 steps 0.85, held to 480 steps 0.85, regrown in 96 steps after 36% is cut 0.8, re-formed from the other giant in 144 steps 0.8; cells within 10% | grown 0.72 (0.78 given 192 steps), held 0.92, regrown 0.63, re-formed 0.69; cells at 96 steps 157, 161, 166 of 200 | Fail |
+| The page turns a body as Python does | skin vertices within 0.002 body lengths on three lines | largest difference 2.3e-4 over 3 lines | Pass |
+| Held at a body, it is that body | skin exact, every prism within 0.001 u of its designed place | 942 prisms over every one-crystal body: worst 4.4e-16 u; skin difference 0.0e+0 | Pass |
+| Prisms are kept through every change | from 20 prisms down to 1 and back to 20: the count is the body's at every arrival, no NaN | 38 changes, down to 1 and up to 20; 0 wrong counts, 0 NaN | Pass |
+| Nothing jumps | at 30 frames a second no skin vertex moves over 10% of the body's length in a frame, no prism over 15% | largest skin move 7.0% (Turtle to Crab); largest prism move 7.8% | Pass |
+| Every species can be steered to | the page's own lines join every one-crystal body to the Tadpole | 102 of 102; the longest way is 19 changes | Pass |
+| A shapeshifter can be made into a chosen species | steered to five species it arrives in each one's state, converts, and shows the species' wire | Seahorse yes (3 s), Squid yes (10 s), Hammerhead yes (18 s), Plume yes (18 s), Clawfish yes (8 s) | Pass |
+| The right state is one species | drifting for 90 seconds from three starts, no moment reads 90% or more for two species | 8,100 frames: 4,273 in some species' state (20 species met), 0 in two at once | Pass |
+| A swarm draws the whale | in 25 seconds: cells within 10% of the outline's, 90% of them held by a tadpole | 198 cells of 200, 198 held; overlap with the outline 0.97 | Pass |
+| A bitten swarm heals | a bite is regrown to 90% of the outline in 20 seconds | the bite killed 22 tadpoles and left 176 cells; 20 seconds later 198 cells, 198 held, overlap 0.97 | Pass |
+| A swarm becomes one giant and back | fusing uses one tadpole a prism and leaves the colony's crystals; breaking back returns every tadpole | 200 tadpoles became 200 prisms in 10 crystals, 48 tadpoles left over; broken back: 248 tadpoles of 248; converted: normal | Pass |
+| A swarm holds its giant for half an hour | after 20,000 more steps (33 minutes at the page's pace) its cells still match the outline by 0.85 and number within 10% | overlap 0.97 (it was 0.97), 198 cells of 200, 198 held; moved back a cell 0 times | Pass |
+| A swarm re-forms into the other giant | told to be the other giant, its cells match that outline by 0.80 within 30 seconds, and back | whale 0.97, then volvox 0.84, then whale again 0.97 | Pass |
+| The other giant fuses too | the Volvox swarm, grown from one tadpole, fuses one tadpole a prism into the colony's crystals, breaks back whole, and converts | 194 tadpoles became 194 prisms in 10 crystals; broken back: 270 tadpoles of 270; converted: normal | Pass |
+| Reduced motion | with reduced motion asked for, changes complete at once and nothing shimmers | a kill arrived within a second; convert completed | Pass |
+| Phone width | at 390 px wide the page does not scroll sideways | page 390 px wide in a 390 px window | Pass |
+| Speed in this headless browser | frames a second with the top tank drawing (reported: software drawing is not a phone or a laptop) | 60 frames a second | Reported |
+| No errors | no page error and no console error through every check | none | Pass |
+
+**Read this honestly:**
+
+- **The Volvox's automaton fails its own speed bars.** A ring takes about 250 steps to close, where a body fills in
+  under 96. Its bars at 96 and 144 steps fail (grown 0.72, regrown 0.63, re-formed 0.69) and its long hold passes
+  (0.92). On the page, where it has 30 seconds, it re-forms to 0.84 and fuses. The bars were not moved.
+- **Two bars were added after the first run** and say so: the half-hour hold and the second giant's fusing.
+- **Three fixes came from the first runs, none by lowering a bar.** The genome's straight blend failed the line bar
+  (28%), which is why the turning line exists. The first training of the automaton never grew the Volvox, for
+  three reasons found one at a time: its target was in pieces, the trainer always restarted the harder giant's
+  bodies before they grew old, and a ring wall two cells thick was too thin a path for the automaton's signals (it
+  is three now). And the first Whale crept a cell in 3,000 steps; the final training holds still for 24,000 steps,
+  and the page would move a body back a cell if it crept.
+- **The fit is worst on woven bodies.** Colony members: median 1.29% against 0.91% for one-crystal bodies, with
+  6.2% of the skin standing off the body against 2.2%. Worst of all: Nettle 4.8%, Tardigrade 4.3%, the Kraken's
+  mantle 3.3%, the Whale's brow and rib 3.1%. The Whale's rib skin stands off its barrel by 37%.
+- **Worst cases over every line:** a strand at 62% of its length; a body at 66% of its reach, on a line that fails
+  the bar and is not used. The worst prism seat is 22.5 u from its skin (Weaver); the median is 0.83 u.
+- **Not measured:** how a shapeshifter looks to a person (nobody has judged it), strands passing through each other,
+  anything in Unity, any play.
+
+## 8. Decisions for the owner, spelled out
+
+1. **The reading** (section 1's table). The parts most likely to differ from what you meant: that an unheld
+   shapeshifter drifts by itself; that a step goes to the NEAREST body of the new count, where the ladder page let
+   the rung's leader win; that the right state needs the prism count as well as the form.
+2. **The galaxy.** `AT_SOL` 0.01 and `FIXING` 3.4 in `galaxy.py`. With them Tumult's neighbourhood has almost none
+   (1 in 5,677). If shapeshifters should be seen near Tumult at all, raise `AT_SOL` or lower `FIXING`.
+3. **Extinction.** Scope, the number released to restore, one artifact or three, whether an artifact is tied to a
+   species or an element, which vessels carry.
+4. **The next giant.** A Giant or Kaiju outline is 400 to 2,000 cells, which needs a larger grid and a longer
+   training than this one's two hours on one core. Say which, or say swarms stop at Big and larger colonies are
+   reached by the ladder's growth.
+5. **Woven bodies.** See the fit rows above.
+6. **Unity and the Fauna Lab.** Section 10.
+
+## 9. Where things are
+
+- Page: https://claude.ai/artifact/PxRMdiMBCvCnuEeByNbL3D (the "Shapeshifters" artifact; rebuild with `build.js` and publish to the same artifact)
+- Code: `Tools/Build/fauna_kit/shapeshifter/` (README there). No law file and no tracked kit file was changed.
+- Saved outside the repo, under the project's files `shapeshifters/`: the new genome fits (`fits/`; with
+  `mesh-genomes/fits_v4/` they are the full set for `GENOME_OUT`), the automaton's checkpoints (`swarm/`), the
+  page and its data.
+- Everything ran on one four-core machine's CPU. No Froglet Compute job was queued.
+
+## 10. What a port would need (nothing is built)
+
+- **The skin** is decoded from its genome every frame (32 strands, 10 control points each, 2,880 vertices). The page
+  does this on the CPU in JavaScript at 60 frames a second in software drawing. Baked keyframes are not enough:
+  with 16 keys a line still misses the turning line by 2.8% of the body's length half way between keys.
+- **Prisms** need a seat (a skin vertex) and an offset; they are colliders, so they move on the CPU as in
+  `GrownLimbDriver`.
+- **Convert** is a swap to the species' own prefab at the moment the skin equals the species' genome; prisms are
+  already at their designed places.
+- **The swarm** is a 32 by 48 automaton, about a millisecond a step in JavaScript, ten steps a second.
+- A colony has no Unity path yet (`FAUNA_LADDER.md`), so a fused giant has none either.
+- Where shapeshifters spawn would read `galaxy.py`'s rule from a cell's distance; that changes spawn profiles and
+  is `/ecology`'s.
+
+## 11. Limits
+
+- Half way along a line the body is a tangle, not a creature. Strands are paired by nearness, not by symmetry, so
+  left and right are not kept alike through a turn.
+- The bar does not measure strands passing through each other or through the crystal during a turn.
+- Older genomes were fitted to a species' Time form where it has one, the newest to the body as its spec grows it.
+  A converted body shows the form its genome was fitted to.
+- The swarm's outline is flat with a thickness. Only the Whale and the Volvox have one.
+- The galaxy rule, extinction and restoration are design. The numbers in section 6 come from the page, not from
+  play.
