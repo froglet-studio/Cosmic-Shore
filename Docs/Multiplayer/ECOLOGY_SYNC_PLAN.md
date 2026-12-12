@@ -124,3 +124,45 @@ multiplayer rule).
 ## 5. Hand-off notes (one per slice, newest last)
 
 *(none yet)*
+
+### S3, all flora (`claude/ecosync-s3-flora`, 2026-12-12)
+
+**What landed.**
+- **Every flora species replicates its placement.** `FloraConfigurationSO.NetworkSynced` defaults to ON, so all 320
+  flora configs are opted in without touching a generator-owned asset (a missing key reads as the C# default). The four
+  Garland configs that said `0` with no reason now say `1`, at their generator too (`author_garland_cell.py`). A config
+  turned off needs a reason in `Tools/Build/author_flora_sync_assets.py`'s `OPT_OUT`, which is empty: no class failed.
+- **The audit** (every family, five questions) is the table in `Docs/ECOSYSTEM_NETWORK_SYNC.md` §4.2. Fixes: a
+  replicated copy stands in the server's ATTITUDE (`Flora.ApplyReplicatedPlanting`; the Borromean, the hive, the nested
+  gyroid and the snap trap turned themselves at random per peer, a breathing crystal at identity was re-aimed); a
+  replicated snap-trap or sclerotium DAUGHTER is paid from her colony (`IsOffspring` replicates; she minted a body on
+  every client); a plant rooted in a planting site grows along the replicated site UP.
+- **The slot is packed, protocol 51**: 21 bytes instead of 33. The biggest authored forest (the Lattice cell, 1,080
+  slots at its caps) is 22.7 KB on a late join, was 35.6 KB; Rampage I1 is 10.5 KB. No plant was cut.
+- **The species field is ready for the catalog**: `ushort Species` plus a source bit (`SpeciesSource.Profile` /
+  `Catalog`).
+- Gate: `author_flora_sync_assets.py --check` (in the ship gates' `author_*_assets.py` glob). Tests:
+  `FloraSlotDataTests` (12).
+
+**Untested.** The edit-mode tests were compiled, not run; nothing was compiled in Unity or played (no editor here).
+The MPPM steps are in `Docs/UNITY_VERIFICATION_CHECKLIST.md` (Rampage's cactus belt, a breathing crystal, a late joiner).
+
+**What the next slices need.**
+- **S1 must merge with S3.** With every flora synced, a party guest plants none of them itself (the client gate), so a
+  networked cell WITHOUT `FloraNetworkSync` leaves a guest's forest bare. Every networked minigame scene has one;
+  Menu_Main's lava lamp gets it in S1. Until S1 is in, a guest's lava lamp has no flora.
+- **S2 (`CellLifeSpawnerBase`, its file):** the client gate in `SpawnFlora` (line 176) declines every synced species
+  on a client, including one the host cell cannot NAME (the Spawn Matrix toy, a vessel's planting outside the profile).
+  The server keeps those local, so the guest gets nothing. Ask the precise question instead:
+  `config && FloraNetworkSync.CanReplicate(host, config) && !fromReplication && !FloraNetworkSync.IsSimAuthority && !host.IsSatellite`.
+  The same applies to `AnglerCommandExecutor` line 564.
+- **Switching to S2's `EcologySpeciesCatalog` once it merges:** fill the two bodies in `FloraNetworkSync`,
+  `TryCatalogIndex(config, out index)` (the config's catalog index) and `CatalogConfigAt(index)` (the config at it).
+  Nothing else changes: `TryNameSpecies` already falls back to the catalog when the profile does not list the species,
+  and the slot already carries `SpeciesSource.Catalog` with a `ushort` index. No protocol bump is needed for that
+  switch. Then flora planted outside a profile (the Spawn Matrix, the breathing crystal and quasicrystal colony stations,
+  a swapped lava-lamp world) replicate too.
+- **S4/S5 and the bee hive:** a hive's bees are hatched on the authority and handed to `FaunaNetworkSync.ServerSpawn`;
+  once they fly on the stream, a puppet bee is not bound to its hive (`BeeFauna.BindHive`) and deposits nothing, so a
+  client's comb stays at its seed. That is growth (local by the contract), recorded, not fixed.
+- **Protocol:** S3 took 51. When the slices merge, keep the highest number and every history entry.

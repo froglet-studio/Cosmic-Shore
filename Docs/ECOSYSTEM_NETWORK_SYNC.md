@@ -178,6 +178,52 @@ replicating a growth rule's output would cost continuously for a fidelity nobody
 pins a domain**, and an offspring IS a new decision that must replicate. Keying the seam off
 `domainOverride` would have silently excluded every offspring from the wire.
 
+### 4.1 The slot on the wire (protocol 51, 2026-12-12)
+
+`FloraSlotData` is packed: the root position as three 21-bit fixed-point offsets from the cell centre (1/32 unit,
+±32,768 units; a root past that is warned once and stays local to the host), the attitude as smallest-three at 15 bits
+a component (under 0.01°), the planting site's UP as an 8+8 bit octahedral normal (a plant rooted in a garden bed grows
+away from the bed on every peer), whether the plant was BORN of a parent, the domain, the element, the state, the
+palette sibling and the species. **21 bytes a slot, against 33** for the raw floats it replaced
+(`FloraSlotDataTests` measures it through `NetworkSerialize`). The species is a `ushort` with a source bit: an index into
+the host cell's profile today, or into the global species catalog once S2's `EcologySpeciesCatalog` merges.
+
+**The late-join payload is priced at the slot list's peak**, the sum of the profile's per-species caps
+(`python3 Tools/Build/author_flora_sync_assets.py --measure`). The biggest authored forest is the Lattice cell's: 1,080
+slots, **22.7 KB** (35.6 KB before the pack). Rampage I1 is 500 slots, 10.5 KB. Every forest replicates whole: the
+pack made it cheaper, and no plant was cut to make it smaller (performance never changes the design, LOCKED).
+
+### 4.2 Every flora family against the seam (the S3 audit, 2026-12-12)
+
+The questions, per class: does it plant through the Cell's seam (`CellLifeSpawnerBase.SpawnFlora`) with
+`fromReplication` honoured; does a birth register a new slot; does its death flip the slot to Withered; does it plant
+anything outside the seam; is it safe on a puppet client. **Every family passes**, so every flora config replicates:
+`FloraConfigurationSO.NetworkSynced` defaults to ON, and `Tools/Build/author_flora_sync_assets.py --check` (a ship gate)
+fails on a config turned off without a written reason, or on a flora class this table does not list.
+
+| Class | Seam, `fromReplication` | Birth registers | Death withers the slot | Plants outside the seam | Puppet client | Fixed in S3 |
+|---|---|---|---|---|---|---|
+| `Flora` (base) | `SpawnOffspring` → `SpawnFlora`; a reconstruction passes `fromReplication` and is not re-published | yes, and is now marked a birth (`IsOffspring`) | `Die` → `ServerOnDied`; a client withers through `KillReplicated` | no | its own births are refused by the client gate; a LOCAL death (grazed bare by this peer's grazers) withers its copy and publishes nothing | `IsOffspring`, `ApplyReplicatedPlanting` (the attitude pin and the birth), `TryGetPlantUpOverride` |
+| `BranchingFlora` (Branching, Cacti, Pine, Nerve, SecondaryNerve) | yes | yes (per-plant quota) | yes | **the secondary lifeform**: one `Instantiate` of `SecondarySpawn` (the plant itself, or SecondaryNerve) parented under the plant, with no lineage. It is growth: it never registers, never reproduces and leaves with its parent, so each peer grows its own | yes | none needed |
+| `PhyllotacticFlora` (Arbor, Coral, Frond, Lantern, Reed, Rosette, Spire, Tendril) | yes | yes | yes | no | yes | grows along the replicated site UP (was the radial on a peer that was not told the bed's normal) |
+| `MandelbulbFlora` (Mandelbulb, Coral Bloom, Watershed, Apollonia) | yes | yes | yes | no | yes | as phyllotactic: the site UP |
+| `AssembledFlora` (gyroid, Schwarz P, quasicrystal) | yes | yes: every colony cycle (octagon, tile, star) births through `TrySpawnOneOffspring` | yes | no | yes: a client's colony cycle is refused by the client gate and releases its claims (wasted work each period, no state left behind). **A replicated daughter rebuilds as a FOUNDER**: her parent's seed growth, adopted octagon centre, tile or heart are set by `ConfigureOffspring` on the server and not carried, so a client colony's seams differ from the host's. That is shape, which is local by the contract; carrying the seed would be the first step of a growth mirror and is not done | none |
+| `BorromeanFlora` | yes | yes | yes | no | yes | **stands in the replicated face**: `Plant` drew `Random.rotationUniform` on every peer, so each showed a different face of the same plant |
+| `NestedGyroidFlora` | yes | yes (the colony's open tiles) | yes | no | yes: a replicated plant is pinned, so it founds its own frame where the server's tile stood | **founds the frame at the replicated attitude** (was random per peer); the tile's octagon stays local (shape) |
+| `BreathingCrystalFlora` | yes; `TryBud` → `TrySpawnOneOffspring` | yes | yes | no; the `BreathingCrystals` driver plays each peer's own crystals | yes | the replicated pose is read explicitly, so a server crystal standing at identity is not re-aimed along the site's up |
+| `BeeHiveFlora` | yes, `SeedAt` included (the Ratel's raid, the Honeyguide's hive) | yes | yes | **its bees**: `TryHatch` instantiates them, gated to the sim authority, and hands them to `FaunaNetworkSync.ServerSpawn` (the fauna stream, S2) | yes. The comb past the seed is built from what the bees carry home, which happens on the authority only, so a client's hive keeps its seed comb; an adopted comb (the raid) is the server's | **stands in the replicated attitude** (was random per peer) |
+| `SnapTrapFlora` | yes; `TryBud` → `TrySpawnOneOffspring` | yes | yes | no; the `ThreatGrove` core lays the slots per peer | yes | **a replicated daughter is paid from the rhizome** (`_budded`; she minted a body of her own on every client), and stands on the replicated axis (a seeded trap's site picks its own) |
+| `PhysarumSclerotium` | yes | yes | yes | no; the network's tubes are each peer's own | yes; the heart's climb up the trail gradient is local, the planting pose is what replicates | **a replicated daughter is paid from the network's reserve** (`_budded`) |
+
+**What still stays local** (the documented divergence, each with the slice that closes it):
+- **Flora no profile names**: the Spawn Matrix toy's plantings, a vessel's planting (the Angler's, the Honeyguide's hive
+  where the cell does not list it), a lava-lamp world the Cell Selector swapped in. The server does not register them
+  (no index); the slot is ready to carry a catalog index the day S2's `EcologySpeciesCatalog` merges
+  (`FloraNetworkSync.TryCatalogIndex` / `CatalogConfigAt`).
+- **A client's planting gate declines every synced species**, including one the cell cannot name, so a guest's Spawn
+  Matrix plants no synced flora at all until the catalog lands. `FloraNetworkSync.CanReplicate(host, config)` is the
+  precise question; the gate in `CellLifeSpawnerBase` (S2's file) should ask it (the S3 hand-off).
+
 ---
 
 ## 5. Rollout — one species at a time, and the reason the gate is DATA
@@ -217,10 +263,10 @@ but whose config is off is fully local — a half-wired species degrades to loca
 `MassBrittlestarFauna` and `QuadFish` lost the rig on 2026-11-02 (Yash): no config opted in, and every
 birth paid to strip it. Opting one of them in without the rig is the audit's dead opt-in error.
 
-`FloraNetworkSync` is on the Cell in all 8 networked scenes and is **inert until a flora config
-opts in** (none does today). Note Wildlife Liberation authors **no flora at all**
-(`SupportedFloras: []`), so flora sync is not testable there — Rampage's cactus belt is the
-place to try it.
+`FloraNetworkSync` is on the Cell in every networked minigame scene (88 on 2026-12-12; Menu_Main's lava lamp gets
+it in S1). **Every flora species replicates** since S3 (§4.2): `FloraConfigurationSO.NetworkSynced` defaults to ON.
+Note Wildlife Liberation authors **no flora at all** (`SupportedFloras: []`), so flora sync is not testable there —
+Rampage's cactus belt is the place to try it.
 
 ---
 
@@ -259,8 +305,8 @@ place to try it.
 The plan that closes every gap below, the lava lamp included: [`Multiplayer/ECOLOGY_SYNC_PLAN.md`](Multiplayer/ECOLOGY_SYNC_PLAN.md) (2026-12-12).
 
 - **The worm colony is not replicated** (§5) — colony topology is its own slice.
-- **Flora sync is wired but no species opts in.** Nothing has been measured; Rampage is the
-  place to try it.
+- **Flora replicate placement, not shape** (§4.2): lattice colonies' seams, a hive's comb past its seed and a
+  sclerotium's climb are each peer's own. Flora that no profile names stay local until S2's species catalog merges.
 - **Fauna spawned outside a cell's spawn profile stay peer-local** — the freestyle conveyor and
   the Spawn Matrix toy release creatures that no profile lists, so there is no species index
   to name them by.

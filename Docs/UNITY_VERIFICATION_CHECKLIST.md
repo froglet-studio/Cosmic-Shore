@@ -65,6 +65,42 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Every flora species replicates its planting; the slot is packed (protocol 51) (`claude/ecosync-s3-flora`, 2026-12-12, Yash) — REF-COMPILED (player and editor configurations, 0 errors in project code, the new test file included), EDIT-MODE TESTS NOT RUN, NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed** (`Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md` S3; the audit is `Docs/ECOSYSTEM_NETWORK_SYNC.md` §4.2).
+`FloraConfigurationSO.NetworkSynced` defaults to ON, so all 320 flora configs replicate their placement (12 did).
+`FloraNetworkSync.FloraSlotData` is packed: 21 bytes a slot instead of 33, and it now carries the planting site's up,
+whether the plant was born, and a species source ready for S2's catalog. A replicated copy stands in the server's
+attitude (the Borromean's face, the hive, the nested gyroid's frame, the snap trap's axis, a breathing crystal at
+identity), and a replicated snap-trap or sclerotium daughter is paid from her colony instead of minting a body.
+Protocol 48 → 51.
+
+**Proven without the editor.** `author_flora_sync_assets.py --check` (every config resolves to an audited class, none
+off without a reason; the C# slot size matches the priced one); `--measure`: the Lattice cell's 1,080-slot forest is
+22.7 KB on a late join (35.6 KB before). `FloraSlotDataTests` (12 tests: pack round trip, 2,000 attitudes, 2,000 ups,
+the range, the wither, Equals by reflection, the wire size through `NetworkSerialize`, the per-class attitude pin, the
+replicated daughter's budding) was written and ref-compiled (editor configuration), **not run**.
+
+**Not run.** The edit-mode tests; a Unity compile; any play. There is no editor in a cloud session.
+
+**Needs the editor** (MPPM, P1 hosts, P2 joins; each virtual player its own tag):
+1. Run `FloraSlotDataTests` in the Test Runner. Expect 12 green.
+2. Rampage I1, both players in from the start. Expect: the cactus belt and the Borromean plants stand in the same
+   places on both screens, each Borromean showing the SAME face on both (their shapes may differ: growth is local).
+3. Rampage I1, P1 plays 2 minutes, then P2 joins. Expect: P2's forest appears where P1's stands, nothing popping in
+   (each plant grows in), no `[FloraNetworkSync]` warning in either console.
+4. P1 grazes or jousts a cactus to death. Expect: it withers and drops its crystal on both screens.
+5. **Once S1 has merged** (the lava lamp is a networked cell): the Breathing Crystals world through the Cell Selector, both players in. Expect: every crystal in the same
+   place and the same orientation on both screens; a bud on P1 appears on P2 beside the same parent.
+6. **Once S1 has merged**: the Swarm world through the Cell Selector, its threat grove (snap traps, sclerotia) for 3 minutes. Expect: a daughter appears on both screens and
+   P2's grove does not grow mass P1's lacks (the volume readouts stay within growth noise).
+7. A garden-bed cell (Regatta's lifeform sites): a plant rooted in a bed grows away from the bed on both screens.
+8. Solo and offline: every cell above plays exactly as before.
+9. P2 alone in the lava lamp as a guest **before S1 merges**: the lava lamp forest is bare for the guest (S1 gives
+   Menu_Main's Cell its FloraNetworkSync). Record it; it closes with S1.
+
+---
+
 ### 🔴 The multiplayer debug overlay no longer searches the scene on each refresh (`claude/ecstatic-mccarthy-niktjs`, 2026-12-12, Yash) — COMPILED WITH UNITY'S ROSLYN (player and player-dev), NOT COMPILED IN UNITY, NOT PLAYED
 
 **What landed.** `MultiplayerDebugOverlay` (Ctrl+Shift+M; the test-purpose picker opens it) ran
