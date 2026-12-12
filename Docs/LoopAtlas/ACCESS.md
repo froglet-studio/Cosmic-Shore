@@ -16,7 +16,7 @@ Each role can do everything the roles above it can. Shombith named them on 2026-
 
 | Role | Adds these steps | Layer it works on |
 | --- | --- | --- |
-| **View** (Guest) | Read every view, card and layer; copy prompts; take concept tests for your own profile; save views | none (reads) |
+| **View** (Guest) | Read every view, card and layer (on the website: Onboarding only, for now); copy prompts; take concept tests for your own profile; save views | none (reads) |
 | **Propose** (Tadpole) | New ideas and Spark, notes and suggestions on cards, pinned comments, vessel rework proposals, asking for a step, queueing a test, signing off a test scene | Proposed |
 | **Plan** (Froglet) | Plan (graduate to Planned), accept or decline a suggestion, decline an ask, drop a proposal | Planned |
 | (Tasks page) | Propose: add, edit, assign and comment on tasks, and the calls inbox. Plan: plan a jog, set Critical, remove a task (`TASKS.md`) | none (project management) |
@@ -30,8 +30,8 @@ Who has which today (`python3 Tools/Build/froglet_atlas access` prints it):
 - **Plan**: nobody yet. Add someone with `role: plan`.
 - Jake (call notes into tasks, the Tasks page; `TASKS.md`) has Propose.
 - **Not on the roster** and **guests**: View (`default: view`, `guest: view`, Shombith 2026-12-12: "Guest (read only
-  onboarding)"). On the website View reads only the guest-safe copy (no For you, roster, approval queues, tasks or call
-  notes); Propose and up are members and read everything.
+  onboarding)"). On the website View reads only Onboarding (Garrett 2026-12-12: "the guests are only going to see
+  onboarding for now"; `guest.WEB_GUEST_VIEWS`, `web/PORT.md`); Propose and up are members and read everything.
 - **The website's guest door** (Shombith, 2026-12-12: "a guest account as well for just read"): anyone with the
   link may press "Look around as a guest" and read as a Guest, writing nothing. It is a setting of the Worker
   (`ATLAS_GUEST`, `ATLAS_GUEST_CODE`; [`web/PORT.md`](web/PORT.md)).

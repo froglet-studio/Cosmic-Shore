@@ -15,10 +15,10 @@ One Cloudflare Worker, `froglet-atlas` ([`server/`](server/)), the same shape as
 
 | Piece | What it does |
 | --- | --- |
-| Static assets (`ASSETS`, `run_worker_first`) | The whole atlas build as plain files. Every request goes through the Worker: signed out goes to `/signin`. A Guest reads the guest-safe copy under `_guest/` (below); a Tadpole and up reads the full build. |
+| Static assets (`ASSETS`, `run_worker_first`) | The whole atlas build as plain files. Every request goes through the Worker: signed out goes to `/signin`. Below Tadpole only the page shell (`/`, `index.html`, `start.js`, `atlas-runtime.js`, `icons*.json`, `app/**`) comes from the full build; every other file comes from `_guest/`, which holds only Onboarding (below). A Tadpole and up reads the full build. |
 | The atlas's own accounts ([`server/src/accounts.js`](server/src/accounts.js), D1 tables from `migrations/0002_accounts.sql`) | Shombith, 2026-12-12: the atlas is "a universal thing" and gets its own server, not tumult-api. A Froglet account is a username and password (PBKDF2-SHA256, 100k rounds; eight wrong passwords lock the name for ten minutes). A Cosmic Shore account signs in with the game's own username and password, checked by Unity Player Authentication (`UGS_PROJECT_ID`, `UGS_ENVIRONMENT` in `wrangler.toml`), and keeps one atlas account per player. A Google account signs in through Google (`/auth/google`, the OAuth code flow; only the Google id is kept, no email) once its two keys are set (below). The session is a random token in an HttpOnly cookie, kept in D1 only as its hash. Nothing goes to tumult-api. |
 | Roles ([`model/access.yaml`](../model/access.yaml)) | Guest, Tadpole, Froglet, Frog (below). A Frog gives roles on the website's People page (`/api/people/<id>/role`); the first Frogs claim the role once with the steward's secret (`/api/claim-frog`). |
-| The guest door, `/auth/guest` | Read only, for anyone with the link (Shombith, 2026-12-12), and open (`ATLAS_GUEST = "open"`). A guest reads the guest-safe copy and writes nothing: no notes, passes, saved views, moments, presence or chat. The GitHub variable `ATLAS_GUEST` (`open` or `off`) overrides it, and the secret `ATLAS_GUEST_CODE` makes it ask for a code (a new code turns old guests away). |
+| The guest door, `/auth/guest` | Read only, for anyone with the link (Shombith, 2026-12-12), and open (`ATLAS_GUEST = "open"`). A guest reads Onboarding only (`_guest/`) and writes nothing: no notes, passes, saved views, moments, presence or chat. The GitHub variable `ATLAS_GUEST` (`open` or `off`) overrides it, and the secret `ATLAS_GUEST_CODE` makes it ask for a code (a new code turns old guests away). |
 | The chat and who is online | Rooms `general`, `ideas` and `builds` in the hub (the last 300 messages each), and the list of who has the atlas open, for Tadpoles and up (website: Chat and People). |
 | D1 `froglet-atlas` | The atlas database (`requests`, `decisions`, `runs`, `tasks`, ...), checked by [`atlas-rules.js`](atlas-rules.js) on every read and write. |
 | Durable Object `AtlasHub` | Live updates, presence, rooms, the chat and who is online, over one WebSocket (only from the atlas's own pages). |
@@ -49,7 +49,7 @@ unity for batch tests automated or manual. There are only 4 frogs as of now and 
 
 | Role (id) | Reads | Writes |
 | --- | --- | --- |
-| Guest (`view`) | The guest-safe copy: the onboarding maps, no For you, roster, approval queues, tasks or call notes | Nothing |
+| Guest (`view`) | Onboarding only (`_guest/`, Garrett 2026-12-12), and the dictionary built from it | Nothing |
 | Tadpole (`propose`) | Everything (the atlas holds no credentials, keys or passwords; secrets live only in GitHub and Cloudflare) | Suggestions anywhere: sticky notes on any card (`pins`), notes, ideas, the chat |
 | Froglet (`plan`) | Everything | A Tadpole's, plus planning: a decided feature that will be built |
 | Frog (`initiate`) | Everything | Everything, enacting included (plan as an artifact, then Amoebius, then Unity batch tests), and gives roles |
@@ -124,11 +124,12 @@ named person owes today), the Team view's per-person approval queues and hand-of
 Shombith (2026-12-12) set the line at Tadpole: a Tadpole "reads everything excluding credentials and API keys or
 passwords", and a Guest reads the onboarding only. So:
 
-- **On the website** a Guest (the guest door, or an account with no role) reads `_guest/`, the copy `froglet_atlas
-  build --web` writes beside the full build with `guest.py`'s strip (no For you, no roster, no per-person queues, no
-  Tasks snapshot), and the dictionary built from it; the build fails if any of it leaks. The sensitive collections
-  are read by Tadpoles and up (`SENSITIVE` in `atlas-rules.js`). Tested in `server/test/server.test.mjs`. Garrett has
-  an approval entry for the move from the top role to Tadpole.
+- **On the website** a Guest (the guest door, or an account with no role) reads `_guest/`: only the views in
+  `guest.WEB_GUEST_VIEWS` (Onboarding today, below), the dictionary built from them, and the page shell. `froglet_atlas
+  build --web` writes it with `write_web_guest`, and the build fails if `_guest/` holds any other view, lens, shelf
+  page, For you, roster or Tasks snapshot (`guest.web_guest_leaks`). The sensitive collections are read by Tadpoles and
+  up (`SENSITIVE` in `atlas-rules.js`). Tested in `server/test/server.test.mjs`. Garrett has an approval entry for the
+  move from the top role to Tadpole.
 - **On claude.ai** the map is reachable only through Garrett's limited pool of invites and is published from
   `froglet_atlas build --guest`. The Tasks snapshot and call notes are on that map because Garrett chose so
   (2026-12-11).
@@ -139,28 +140,29 @@ Garrett, 2026-12-12: "the guests are only going to see onboarding for now and we
 over time. right now tadpoles or higher permission level should get access." Then: "hand this off for SHombith to take
 of. just make sure he has everything he need." Tadpole is the `propose` role, Guest is `view` (`model/access.yaml`).
 
-**The gap to close on the website.** `write_web_guest` (`Tools/Build/froglet_atlas/__main__.py`) writes `_guest/` as
-the guest map: every view except For you, the roster and the per-person queues. Under Garrett's rule `_guest/` must hold
-the Onboarding view only, so a Guest (the guest door, or an account below Tadpole) reads Onboarding and nothing else:
+**Built (2026-12-12, integrator thread).** `_guest/` holds the Onboarding view only, and the Worker serves every file
+below Tadpole from `_guest/` except the page shell:
 
-1. Build `_guest/views/` from the Onboarding view alone. A working recipe (tried 2026-12-12, 1.2 MB, clean in the
-   artifact viewer): `froglet_atlas build --only onboarding --guest --html DIR --out SCRATCH`, then keep only
-   `index.html`, `start.js`, `icons*.json`, `views/onboarding/**` and a `views/atlas.json` pruned to the onboarding view:
-   `views` and `lenses` filtered to it, `xref` filtered to it, `shelves` cut to the shelf that holds it with no
-   `pages`, `find` removed (the Find index lists every view), and the tour steps `views` and `insights` removed. Write
-   `packs.json` as `{"v":1,"packs":{}}`. Leave out `views/scenes.json` (test-scene checks), `views/workbenches.json`,
-   `code/**`, `flows.html`, `vessels.html`, `tasks.html`, `labs/**` and the dictionary (`know/`) built from anything
-   but Onboarding. The page asks for `views/workbenches.json`, `views/access.json` and `code/index.json` and copes
-   with a 404 on each. A copy of that page is in the project files: `atlas-guest/onboarding-only/`.
-2. Make `guest.leaks` fail the build if `_guest/` holds any view but Onboarding, and add a test in
-   `server/test/server.test.mjs` that a Guest gets 403 or the guest copy (never the full file) for another view's
-   `records.json`, for `views/figma/**`, and for every sensitive file above.
-3. The Onboarding view's tests write `passes/{self}`; a Guest's pass may stay in their own browser, as it does now.
-4. Widen `_guest/` view by view later, as Garrett decides ("we will increase what they can inspect over time").
+- `Tools/Build/froglet_atlas/guest.py`: `WEB_GUEST_VIEWS = {"onboarding"}`; `only()` keeps those views and their
+  cross-references, `only_shelves()` keeps the shelves that hold them with no page links, `web_guest_leaks()` fails the
+  build on any other view, lens or shelf page.
+- `write_web_guest` (`__main__.py`) builds `_guest/views/` from those views alone (no `scenes.json` or
+  `workbenches.json`; the page copes with a 404 on each, and on `views/access.json` and `code/index.json`) and
+  `_guest/know/` from them. A build of 2026-12-12: 40 files, 0.3 MB.
+- `server/src/index.js` `GUEST_SHELL`: below Tadpole only `/`, `index.html`, `start.js`, `atlas-runtime.js`,
+  `icons*.json` and `app/**` come from the full build; `code/**`, `labs/**`, `flows.html`, `loops.html`,
+  `vessels.html`, `tasks.html`, `history/**` and the pictures come from `_guest/`, so they answer 404.
+- `server/test/server.test.mjs` checks that a Guest and an account with no role get Onboarding, and 404 for another
+  view's records, the flows, the code atlas and every sensitive file; a Tadpole and up gets the full build.
+
+What is left for Shombith: the Onboarding view's tests write `passes/{self}` (a Guest's pass stays in their own
+browser, as now), and widening `WEB_GUEST_VIEWS` view by view as Garrett decides ("we will increase what they can
+inspect over time"). A claude.ai copy of the Onboarding-only page is in the project files:
+`atlas-guest/onboarding-only/`.
 
 **The Figma history is Tadpole and up.** PR 2883 (`claude/atlas-figma-api-crawl`) brings the full Figma history into
 the Figma view: 17 files, 2,643 events and 1,088 internal design comment texts (3,039 records). It is never in
-`_guest/` and never on a guest-open page.
+`_guest/` (not in `WEB_GUEST_VIEWS`) and never on a guest-open page.
 
 **claude.ai until the move.** Garrett chose to wait for the website rather than split the claude.ai map. The map
 stays as it is (`--guest` build, last published 2026-12-12 as 1797043973-fa65) and gets nothing new that is Tadpole

@@ -20,7 +20,7 @@
      /api/find, /api/define/<w>, /api/node/<id>       the dictionary: search, glossary, one record (know.js, web/KNOW.md)
      /mcp                                             the same lookups as MCP tools, for Claude Code and Amoebius (mcp.js)
      /api/health                                      is it up
-     everything else                                  the atlas's files; a Guest gets the onboarding-safe build (_guest/)
+     everything else                                  the atlas's files; below Tadpole only the page shell and _guest/ (Onboarding)
 
    Files go through this Worker first (run_worker_first), so nothing of the studio's is public, even by URL.
    ========================================================================== */
@@ -92,6 +92,10 @@ function guestSafe(env) {
   }
   return { ...env, ASSETS: a };
 }
+// Below Tadpole only the page shell comes from the full site; every other file (views, dictionary, code atlas, labs,
+// pictures, the other pages) comes from _guest/, which holds only Onboarding (Garrett 2026-12-12: "the guests are only
+// going to see onboarding for now ... tadpoles or higher permission level should get access"; guest.py WEB_GUEST_VIEWS).
+const GUEST_SHELL = /^\/(|index\.html|start\.js|atlas-runtime\.js|icons(-\d+)?\.json|app\/.*)$/;
 const fullFor = (env, user, rules) => !!(user && (user.steward || user.reader || rules.isMember(env, user)));
 const isFrog = (env, user, rules) => !!(user && !user.guest && !user.steward && !user.reader && rules.roleOf(env, user) === 'initiate');
 // What the sign-in page shows before anyone is signed in: art only, never data.
@@ -313,7 +317,7 @@ export async function route(request, env, ctx, deps = {}) {
   // The front door (Shombith, 2026-12-12): the address opens HOME (the website, /app/); the classic page stays at /index.html.
   if (path === '/' && /^\/[A-Za-z0-9/_-]*$/.test(String(env.HOME || ''))) return new Response(null, { status: 302, headers: { Location: env.HOME + url.search } });
   const full = fullFor(env, user, rules);
-  const res = await (full || !/^\/(views|know)\//.test(path) ? env.ASSETS : guestSafe(env).ASSETS).fetch(request);
+  const res = await (full || GUEST_SHELL.test(path) ? env.ASSETS : guestSafe(env).ASSETS).fetch(request);
   const out = new Response(res.body, res);
   out.headers.append('Vary', 'Cookie'); // the same address answers differently by role
   out.headers.set('Cache-Control', /\.html?$|\/$|atlas\.json$|access\.json$/.test(path) ? 'private, no-cache' : 'private, max-age=3600');
