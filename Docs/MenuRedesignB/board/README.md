@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-12 from canvas version `1797074557-063f` of **Frogma v2**: Rev 51 to Rev 189, 450 boards on 23 tabs. The canvas opens on the tab `profile-cards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-12 from canvas version `1797074706-890f` of **Frogma v2**: Rev 51 to Rev 190, 453 boards on 23 tabs. The canvas opens on the tab `profile-cards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -663,6 +663,12 @@ Copied on 2026-12-12 from canvas version `1797074557-063f` of **Frogma v2**: Rev
 - [`R172Notes.dc.html`](R172Notes.dc.html) - Rev 172 - notes: what changes, the Join and Invite rule, the multiplayer bugs found in the code
 
 ### Tab: Profile Cards  (`profile-cards`)
+
+#### Rev 190 - First time in the game: one Welcome reward, the Welcome Aboard title, then Customize shows how to pick
+
+- [`R190Reward.dc.html`](R190Reward.dc.html) - Rev 190 Reward - 1 One welcome reward: the Welcome Aboard title, on your own card
+- [`R190Customize.dc.html`](R190Customize.dc.html) - Rev 190 Customize - 2 Customize opens on the banner, with a three-step guide
+- [`R190Flow.dc.html`](R190Flow.dc.html) - Rev 190 Flow - the first time in the game, step by step
 
 #### Rev 189 - Your picks: the card, the title screens and the rewards, in one place
 
