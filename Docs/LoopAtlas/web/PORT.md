@@ -168,6 +168,13 @@ the Figma view: 17 files, 2,643 events and 1,088 internal design comment texts (
 stays as it is (`--guest` build, last published 2026-12-12 as 1797043973-fa65) and gets nothing new that is Tadpole
 only: PR 2883's Figma history is held off it.
 
+**Refreshing the Figma history.** `python3 Tools/Build/froglet_atlas/fetch_figma.py --api --team 1020769194444025341`
+needs a read-only Figma token in `FIGMA_TOKEN` or `FigmaToken` (the project environment uses `FigmaToken`) and
+api.figma.com reachable. The current token has no `projects:read`, so it finds the team's library files plus every
+file already in `files.json`; a token with `projects:read` lists every team file. The account is a viewer seat, so
+Figma allows only a few whole-file reads a month: the script skips them when a page list is known and keeps earlier
+data when Figma refuses. Never put the token in a file, log or page.
+
 ## The analytics hook-up that goes with the move
 
 Garrett asked (2026-12-09) for every loop to be measurable. 16 Current loops wait on an event the game does not send;
