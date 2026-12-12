@@ -644,6 +644,10 @@ FA.start = async function start() {
   A.views.sort((a, b) => (a.order || 99) - (b.order || 99));
   renderRail(); setTheme(theme);
   if (BASE) { const c = $('#classic'); c.href = BASE + 'index.html'; c.hidden = false; } // on the site, Garrett's classic page stays one click away
+  if (BASE) fetch(BASE + 'api/me', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).then((m) => { // a guest (server/src/auth.js) can still sign in
+    if (!m || m.userId !== 'guest') return;
+    const g = $('#guest'); g.href = BASE + 'signin?back=' + encodeURIComponent(location.pathname); g.hidden = false;
+  }).catch(() => {});
   const h = readHash(), last = store.get('last', null), seen = store.get('seen', 0);
   setMode(FA.modes[h.m] ? h.m : FA.modes[store.get('mode', 'depth')] ? store.get('mode', 'depth') : 'depth', true);
   const vid = h.v && A.byId[h.v] ? h.v : last && A.byId[last.vid] ? last.vid : A.byId.onboarding ? 'onboarding' : A.views[0].id;
