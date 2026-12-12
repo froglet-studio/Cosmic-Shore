@@ -12047,3 +12047,37 @@ chevron for the pencil (no pencil glyph in the chrome set), no family icon (titl
 `Docs/Look/home_title_chip_2026-12-09.jpg` (simulated from the scene's rects). Hand test:
 `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Home pilot chip on the title card".
 
+
+### 268.14 Rev 189, tab Profile Cards: your picks gathered on one page (2026-12-12)
+
+**Asked** (Shombith, 2026-12-12, by voice): "clean up Frogma first and put all the things that I selected inside
+Frogma in a page ... the last page that I was using ... I'm gonna go over them again and you can propose what you're
+missing." He tested `ui-checks-before-bleeding-edge` and did not like it; the builds do not match the boards.
+
+**On the canvas:** the Profile Cards tab opens on a new section at its top, "Rev 189 - Your picks", three to a row: the
+card (R182A Standard, R183D Fracture band, R184A Nocturne, R185B Depth), the screens (R186 Custom, Intro, Score,
+Profile, Seen; R187A Home chip), the rewards (R186 Rewards and RewardTypes, R169C Cards, R173Sheet), and
+**R189Missing** (`rounds/r189_picks.py`): what no board draws yet (one Welcome reward granting a Welcome title, then
+Customize showing how to pick; a beginner's card and a no-title card; the line-up on the loading screen; the arena
+scoreboard; the ten-in-a-row and ladder step rewards; locked titles with how to earn them; phone and gamepad).
+R169C and R173Sheet moved from the Rewards tab, R187A from Home Profile Card. Every other board on Profile Cards moved
+down, unchanged, below the section.
+
+**Why the builds did not match** (told to Shombith 2026-12-12): no real Unity frame was ever compared (every proof was
+a drawing from the code's numbers); the card was re-made as a hand-written shader and drew different art (profile
+icon and the vessel's menu icon, not the full-body pilot and the hull render); his account holds no titles, so every
+screen showed an empty state no board drew; the screen threads made about 15 changes from the boards on their own;
+Unity has Chakra Petch Regular and SemiBold only (the boards use Bold). Amoebius is not in this path.
+
+### 268.15 Rev 190, tab Profile Cards: the first time in the game - one Welcome reward, a Welcome title, then Customize (2026-12-12, awaiting approval)
+
+**Asked** (Shombith, 2026-12-12, by voice): "It shouldn't be three rewards. It should be just one reward that welcome to
+the game ... Welcome title. Yeah, we should get a title. And then we go to the title screen and we can see how we
+select titles." On the build: "It was a placeholder. Even the UI says it's a placeholder."
+
+**On the canvas** (`rounds/r190_welcome.py`, right under the Rev 189 picks): **R190Reward** - the Welcome reward with one
+card, the player's own card wearing the new title **Welcome Aboard** (Common, Spirit, a gift), Wear it / Later;
+**R190Customize** - Customize opening on the banner with a three-step guide (your banner, earn more, save), the one
+earned title on the card and the titles still to earn, each with how it is earned; **R190Flow** - guided path ends,
+the reward, Customize, Home. Training complete, First win and On a roll stay off until he names what they give, so no
+placeholder shows. Words to confirm: Welcome Aboard, Wear it, Later.
