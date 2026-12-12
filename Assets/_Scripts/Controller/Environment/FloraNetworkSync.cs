@@ -544,8 +544,8 @@ namespace CosmicShore.Gameplay
         }
 
         // The global species catalog (S2's EcologySpeciesCatalog, Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md decision 2)
-        // names the flora no profile lists: the Spawn Matrix toy's, a vessel's planting, a lava-lamp world swapped
-        // in by the Cell Selector. It is built on S2's branch and is not on this one, so these two answer "not
+        // names the flora no profile lists: the Spawn Matrix toy's, a vessel's planting outside its cell's profile.
+        // It is built on S2's branch and is not on this one, so these two answer "not
         // named" and such a planting stays local to the host - the divergence the plan records. The slot already
         // carries a catalog index (SpeciesSource.Catalog, a ushort), so switching is these two bodies alone; the S3
         // hand-off in ECOLOGY_SYNC_PLAN.md §5 says what to write here once S2 merges.

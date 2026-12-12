@@ -168,7 +168,6 @@ multiplayer rule).
 surviving `NetworkSceneObjectGuard.Sweep` on a host restart in place (it is the first of its hash group, so it should
 be kept); the guest's join-time teardown on the rare join where Netcode does not reload Menu_Main; the boot cover
 (`EnvironmentLoadVeil`) on a guest, which now skips the boot-world cover while it waits.
-*(none yet)*
 
 ### S3, all flora (`claude/ecosync-s3-flora`, 2026-12-12)
 
@@ -193,9 +192,14 @@ be kept); the guest's join-time teardown on the rare join where Netcode does not
 The MPPM steps are in `Docs/UNITY_VERIFICATION_CHECKLIST.md` (Rampage's cactus belt, a breathing crystal, a late joiner).
 
 **What the next slices need.**
-- **S1 must merge with S3.** With every flora synced, a party guest plants none of them itself (the client gate), so a
-  networked cell WITHOUT `FloraNetworkSync` leaves a guest's forest bare. Every networked minigame scene has one;
-  Menu_Main's lava lamp gets it in S1. Until S1 is in, a guest's lava lamp has no flora.
+- **S1 is merged into this branch** (2026-12-12, `a24e8bc5b8`): S1's additions to `FloraNetworkSync` (the
+  `CanPlaceReplicatedLife` gate, the swap clear, the population-ready replay) are kept as written, over the packed slot.
+  With every flora synced a party guest plants none of them itself (the client gate), so a networked cell WITHOUT
+  `FloraNetworkSync` would leave a guest's forest bare; every networked minigame scene and now Menu_Main has one.
+  The lava lamp is in the MPPM steps (a late joiner, a Cell Selector swap, the Spawn Matrix).
+- **S6:** on a swap the server empties the whole slot list because profile indices name the OLD world's species. Once
+  slots can carry catalog indices that reason is gone for them, but their plants still retire with the old world, so the
+  clear stays right.
 - **S2 (`CellLifeSpawnerBase`, its file):** the client gate in `SpawnFlora` (line 176) declines every synced species
   on a client, including one the host cell cannot NAME (the Spawn Matrix toy, a vessel's planting outside the profile).
   The server keeps those local, so the guest gets nothing. Ask the precise question instead:
@@ -205,8 +209,8 @@ The MPPM steps are in `Docs/UNITY_VERIFICATION_CHECKLIST.md` (Rampage's cactus b
   `TryCatalogIndex(config, out index)` (the config's catalog index) and `CatalogConfigAt(index)` (the config at it).
   Nothing else changes: `TryNameSpecies` already falls back to the catalog when the profile does not list the species,
   and the slot already carries `SpeciesSource.Catalog` with a `ushort` index. No protocol bump is needed for that
-  switch. Then flora planted outside a profile (the Spawn Matrix, the breathing crystal and quasicrystal colony stations,
-  a swapped lava-lamp world) replicate too.
+  switch. Then flora planted outside a profile (the Spawn Matrix, the breathing crystal and quasicrystal colony
+  stations) replicate too.
 - **S4/S5 and the bee hive:** a hive's bees are hatched on the authority and handed to `FaunaNetworkSync.ServerSpawn`;
   once they fly on the stream, a puppet bee is not bound to its hive (`BeeFauna.BindHive`) and deposits nothing, so a
   client's comb stays at its seed. That is growth (local by the contract), recorded, not fixed.
