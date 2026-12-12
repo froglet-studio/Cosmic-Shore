@@ -49,6 +49,11 @@ namespace CosmicShore.Gameplay
         [Tooltip("Every number of the swing: the hole, the turn, the warp, the autopilot, the audio slots.")]
         [SerializeField] StoatSlingConfigSO config;
 
+        [Tooltip("The Stoat's chase camera: pulled back through a turn by how far it goes, pushed in (a wider view) on the " +
+                 "straight slingshot. Moves only the local player's own camera. Empty = the default chase always.")]
+        [SerializeField] StoatChaseCameraConfigSO chaseCamera;
+        readonly StoatChaseCamera _chaseCamera = new();
+
         // The autopilot's numbers: the mode's own copy when it has one (AIModeTuning, e.g. StoatSlingConfig_Slingshot trained
         // in the real game), resolved once the pilot's mode is known; this config otherwise. Only the AI's reads go through
         // it - the mechanic itself, and a person flying this hull, read `config`.
@@ -208,6 +213,20 @@ namespace CosmicShore.Gameplay
         /// <summary>The straight slingshot's speed-up now, as a share of a laid hole's warp (the pathfinder multiplies it in):
         /// it grows as the hull closes on a hole that was aimed straight and is still ahead
         /// (<see cref="StoatSlingMath.StraightPassBonus"/>), the larger of the two holes'. 0 with none, and for an autopilot.</summary>
+        /// <summary>The turn the swing plans now, degrees (the chase camera pulls back by it, <see cref="StoatChaseCamera"/>): the
+        /// pulling hole's angle for this pass, the left stick's correction included. 0 with no swing, and while two holes pull
+        /// against each other (the pair flies straight).</summary>
+        public float PlannedTurnDegrees
+        {
+            get
+            {
+                if (!_swinging) return 0f;
+                bool left = _swing[0].Pull.Pulling, right = _swing[1].Pull.Pulling;
+                if (left == right) return 0f;
+                return left ? _swing[0].Pull.Want : _swing[1].Pull.Want;
+            }
+        }
+
         public float StraightPassBonus
         {
             get
@@ -843,6 +862,8 @@ namespace CosmicShore.Gameplay
             if (config == null || _status == null) return;
             StepAim(_status.InputStatus, _status.AutoPilotEnabled);
             TickReticle();
+            float bonus = config.StraightPassBonus;
+            _chaseCamera.Tick(_status, chaseCamera, PlannedTurnDegrees, bonus > 0f ? StraightPassBonus / bonus : 0f, Time.deltaTime);
         }
 
         /// <summary>
@@ -1058,6 +1079,7 @@ namespace CosmicShore.Gameplay
         void OnDisable()
         {
             _reticle?.Hide();
+            _chaseCamera.Release();
             DropHoles();
             _hold = default;
             _boundInput = null;
