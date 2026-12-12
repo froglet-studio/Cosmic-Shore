@@ -489,6 +489,38 @@ namespace CosmicShore.Gameplay
             b.Want = PairPullDegrees(b.AloneDegrees, minDegrees, maxDegrees, balance);
         }
 
+        // ------------------------------------------------------------------ the left stick corrects a swing (Yash, 2026-12-12)
+
+        /// <summary>
+        /// How hard the left stick pushes WITH (+) or AGAINST (-) the swing's turn, -1..1 (Yash, 2026-12-12: "if we are
+        /// rotating leftwards using a blackhole, and we feel we will rotate too much, we can push our left-thumbstick
+        /// towards right side"). <paramref name="stickAxis"/> is the turn the stick asks for as a world axis x its push
+        /// (0..1); <paramref name="swingAxis"/> is the swing's unit turn axis. The part along it, past
+        /// <paramref name="deadZone"/>, shaped by <paramref name="curve"/> (under 1: a small push counts for more).
+        /// A push across the swing's plane (up or down out of it) is 0: that is plain steering.
+        /// </summary>
+        public static float SwingCorrectTarget(Vector3 stickAxis, Vector3 swingAxis, float deadZone, float curve)
+        {
+            float along = Mathf.Clamp(Vector3.Dot(stickAxis, swingAxis), -1f, 1f);
+            float push = Mathf.Abs(along), dead = Mathf.Clamp(deadZone, 0f, 0.95f);
+            if (push <= dead) return 0f;
+            return Mathf.Sign(along) * Mathf.Pow((push - dead) / (1f - dead), Mathf.Max(0.1f, curve));
+        }
+
+        /// <summary>The correction follows the stick over <paramref name="seconds"/> (the same ease as
+        /// <see cref="EaseTurn"/>), so a jab of the thumb cannot end a swing in one frame.</summary>
+        public static float EaseCorrect(float now, float target, float dt, float seconds) =>
+            seconds <= 1e-4f ? target : Mathf.Lerp(now, target, 1f - Mathf.Exp(-Mathf.Max(0f, dt) / seconds));
+
+        /// <summary>The angle a hole pulls for under the stick's correction: a full push against the turn takes
+        /// <paramref name="cut"/> of it away (the hole lets go that much sooner), a full push with it adds
+        /// <paramref name="add"/>. 0 correction: <paramref name="want"/> unchanged.</summary>
+        public static float SwingCorrectWant(float want, float correct, float cut, float add)
+        {
+            float c = Mathf.Clamp(correct, -1f, 1f);
+            return want * (c < 0f ? 1f + Mathf.Clamp01(cut) * c : 1f + Mathf.Max(0f, add) * c);
+        }
+
         // A hole's pull after the other trigger's lean takes its share (SwingPull.Dampen).
         static float DampedPullRate(in SwingPull pull, float speed) => SwingPullRate(speed, pull.Distance) * (1f - Mathf.Clamp01(pull.Dampen));
 

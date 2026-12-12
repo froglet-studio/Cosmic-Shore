@@ -308,6 +308,22 @@ namespace CosmicShore.ScriptableObjects
                  "turns you, up to 180 degrees. 1 = off.")]
         [SerializeField, Range(1f, 4f)] float swingSteerGain = 2f;
 
+        [Header("The left stick corrects a swing (Yash, 2026-12-12)")]
+        [Tooltip("A full push of the left stick AGAINST the swing's turn takes this share of the hole's turn away: the hole lets " +
+                 "go that much sooner (\"if we are rotating leftwards using a blackhole, and we feel we will rotate too much, we " +
+                 "can push our left-thumbstick towards right side\"). The stick's own turn (swingSteerGain) is on top. 0 = off.")]
+        [SerializeField, Range(0f, 0.9f)] float swingCorrectCut = 0f;
+        [Tooltip("A full push WITH the swing's turn adds this share to the hole's turn.")]
+        [SerializeField, Range(0f, 0.5f)] float swingCorrectAdd = 0f;
+        [Tooltip("The correction follows the stick over this many seconds, so a jab of the thumb never ends a swing in one " +
+                 "frame. Longer is softer and slower to answer.")]
+        [SerializeField, Range(0f, 1f)] float swingCorrectEaseSeconds = 0.18f;
+        [Tooltip("The stick's push along the swing's turn under this does not correct it.")]
+        [SerializeField, Range(0f, 0.9f)] float swingCorrectDeadZone = 0.1f;
+        [Tooltip("The shape of the correction past the dead zone. The stick it reads is already eased (a half push reads 0.29), " +
+                 "so under 1 gives a half push a fair share; 1 = as the stick reads; over 1 = only a hard push corrects.")]
+        [SerializeField, Range(0.3f, 3f)] float swingCorrectCurve = 1f;
+
         [Header("Autopilot swing")]
         [Tooltip("An autopilot presses when its target is at least this many degrees off the nose, to the side it wants to " +
                  "turn. 0 disables the AI swing.")]
@@ -434,6 +450,11 @@ namespace CosmicShore.ScriptableObjects
         public float FlickTravelRate => Mathf.Clamp(flickTravelRate, 0.5f, 20f);
         public float FlickEaseSeconds => Mathf.Clamp(flickEaseSeconds, 0.02f, 1f);
         public float SwingSteerGain => Mathf.Clamp(swingSteerGain, 1f, 4f);
+        public float SwingCorrectCut => Mathf.Clamp(swingCorrectCut, 0f, 0.9f);
+        public float SwingCorrectAdd => Mathf.Clamp(swingCorrectAdd, 0f, 0.5f);
+        public float SwingCorrectEaseSeconds => Mathf.Clamp01(swingCorrectEaseSeconds);
+        public float SwingCorrectDeadZone => Mathf.Clamp(swingCorrectDeadZone, 0f, 0.9f);
+        public float SwingCorrectCurve => Mathf.Clamp(swingCorrectCurve, 0.3f, 3f);
         public float AiSlingMinTurnDegrees => Mathf.Clamp(aiSlingMinTurnDegrees, 0f, 180f);
         public float AiSlingIntervalSeconds => Mathf.Clamp(aiSlingIntervalSeconds, 0.5f, 20f);
         public float AiSlingMinDistance => Mathf.Max(0f, aiSlingMinDistance);
