@@ -530,45 +530,47 @@ def write(views: list[fa.View], out: Path, xref: dict, guest: bool = False):
     return index
 
 
-# What a Guest never gets from the full site's views/, besides what write() makes for the guest map (guest.py):
-# the Tasks snapshot (Garrett 2026-12-11, web/PORT.md "Sensitive content"), For you and the roster.
+# What a Guest never gets from the full site's views/ (Garrett 2026-12-11, web/PORT.md "Sensitive content"): the Tasks
+# snapshot, For you and the roster. _guest/ holds only guest.WEB_GUEST_VIEWS, so none of these is ever copied; the
+# names stay for the leak check.
 WEB_GUEST_LEFT_OUT = ("tasks-data.json", "foryou", "access.json")
 
 
 def write_web_guest(views: list, xref: dict, out: Path, html_dir: Path) -> list[str]:
-    """The site's copy for Guests, html_dir/_guest/ (Shombith 2026-12-12: "Guest (read only onboarding)"): views/ as
-    the guest map writes it (guest.py: no For you, roster, approval queues or hand-offs) plus every other file of the
-    full views/ that is not the views' own data and not WEB_GUEST_LEFT_OUT, and know/ (the dictionary) built from it.
-    The Worker serves it below Tadpole (web/server/src/index.js guestSafe). Strips `views` in place, so it runs last.
-    Returns what leaked, as problems (guest.leaks plus the dictionary)."""
+    """The site's copy for Guests, html_dir/_guest/: only the views in guest.WEB_GUEST_VIEWS (Garrett 2026-12-12:
+    guests see only Onboarding for now; Tadpoles and up see everything), written as the guest map writes them
+    (guest.py), with their cross-references, shelves and tour steps, and know/ (the dictionary) built from it. The
+    Worker serves it below Tadpole for every path that is not the page shell (web/server/src/index.js guestSafe).
+    Strips `views` in place, so it runs last. Returns what leaked, as problems."""
     import tempfile  # noqa: PLC0415
     from froglet_atlas import guest as guest_build, know  # noqa: PLC0415
     g = html_dir / "_guest"
     if g.exists():
         shutil.rmtree(g)
     guest_build.strip(views, xref)
+    guest_build.only(views, xref, guest_build.WEB_GUEST_VIEWS)
     with tempfile.TemporaryDirectory() as td:
         write(views, Path(td) / "views", xref, guest=True)
+        aj = Path(td) / "views" / "atlas.json"
+        idx = json.loads(aj.read_text(encoding="utf-8"))
+        idx["shelves"] = guest_build.only_shelves(idx.get("shelves") or [], guest_build.WEB_GUEST_VIEWS)
+        aj.write_text(json.dumps(idx, separators=(",", ":"), ensure_ascii=False))
+        for f in ("workbenches.json", "scenes.json"):  # the workbenches and test scenes are for Tadpoles and up
+            (Path(td) / "views" / f).unlink(missing_ok=True)
         shutil.copytree(Path(td) / "views", g / "views")
-    full = html_dir / "views"
-    for f in full.rglob("*"):
-        r = f.relative_to(full)
-        if not f.is_file() or (out / r).exists() or r.parts[0] in WEB_GUEST_LEFT_OUT or (g / "views" / r).exists():
-            continue
-        (g / "views" / r).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(f, g / "views" / r)
     try:
         know.write(g)
     except Exception as e:  # noqa: BLE001  as for the full site: the lookup API answers 503 without it
         print(f"_guest/know/ not written: {e}")
-    bad = guest_build.leaks(g)
+    bad = guest_build.web_guest_leaks(g)
     bad += [f"_guest/views/{n} is in the guest copy" for n in WEB_GUEST_LEFT_OUT if (g / "views" / n).exists()]
     for f in (g / "know").rglob("*.json") if (g / "know").is_dir() else []:
         txt = f.read_text(encoding="utf-8", errors="ignore")
         if '"fy:' in txt or '"approval:' in txt or '"handoff:' in txt:
             bad.append(f"{f.relative_to(html_dir)} holds an fy:, approval: or handoff: id")
     n = sum(1 for f in g.rglob("*") if f.is_file())
-    print(f"guest copy: {n} files in _guest/ ({sum(f.stat().st_size for f in g.rglob('*') if f.is_file()) / 1e6:.0f} MB)")
+    print(f"guest copy: {n} files in _guest/ ({sum(f.stat().st_size for f in g.rglob('*') if f.is_file()) / 1e6:.1f} MB),"
+          f" views: {sorted(v.id for v in views)}")
     return bad
 
 

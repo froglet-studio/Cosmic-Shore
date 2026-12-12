@@ -1,18 +1,18 @@
 {
-  "id": "H-20261212-loop-atlas-5475b2",
-  "kind": "to",
-  "lane": "loop-atlas",
-  "laneName": "Loop Atlas: the gameplay loop model and map",
+ "id": "H-20261212-loop-atlas-5475b2",
+ "kind": "to",
+ "lane": "loop-atlas",
+ "laneName": "Loop Atlas: the gameplay loop model and map",
+ "laneKind": "system",
+ "by": "Garrett",
+ "to": "Shombith",
+ "on": "2026-12-12T19:41:13+00:00",
+ "branch": "claude/atlas-guest-onboarding-handoff",
+ "note": "Website atlas: guests see only Onboarding (Garrett 2026-12-12), Tadpole and up see the rest. Built and tested 2026-12-12 (integrator thread, the follow-up to this hand-off): _guest/ holds only guest.WEB_GUEST_VIEWS = {onboarding}, the build fails on any other view, and the Worker serves everything below Tadpole from _guest/ except the page shell (GUEST_SHELL). Read Docs/LoopAtlas/web/PORT.md 'Guests see only Onboarding'. Left for you: click through it as a guest on froglet.games after the deploy, and widen WEB_GUEST_VIEWS as Garrett decides. The Figma history (PR 2883) is Tadpole and up.",
+ "signals": {
   "laneKind": "system",
-  "by": "Garrett",
-  "to": "Shombith",
-  "on": "2026-12-12T19:41:13+00:00",
-  "branch": "claude/atlas-guest-onboarding-handoff",
-  "note": "Website atlas: guests see only Onboarding (Garrett 2026-12-12), Tadpole and up see the rest. Everything you need is in Docs/LoopAtlas/web/PORT.md 'Guests see only Onboarding': the gap in write_web_guest, a working onboarding-only recipe (copy in project files atlas-guest/onboarding-only/), the leak check and Worker test to add, and the Figma history (PR 2883) as Tadpole and up. Untested on the website: no deploy yet.",
-  "signals": {
-    "laneKind": "system",
-    "handTests": false,
-    "merged": true
-  },
-  "source": "cli"
+  "handTests": false,
+  "merged": true
+ },
+ "source": "cli"
 }

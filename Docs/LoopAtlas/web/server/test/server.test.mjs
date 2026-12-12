@@ -31,10 +31,12 @@ const SITE = {
   '/views/lenses/approval-queue.json': { values: {} },
   '/views/tasks-data.json': { tasks: [] },
   '/views/flows/f.json': { flow: 1 },
+  '/views/onboarding/records.json': { 'learn:prisms': { n: 'Prisms' } },
   '/know/index.json': { rows: [['fy:person/Garrett']] },
-  '/_guest/views/atlas.json': { views: [{ id: 'team' }] },
-  '/_guest/views/team/records.json': { 'P:Garrett': { n: 'Garrett' } },
-  '/_guest/views/flows/f.json': { flow: 1 },
+  '/code/index.json': { files: 1 },
+  '/app/js/core.js': { shell: 1 },
+  '/_guest/views/atlas.json': { views: [{ id: 'onboarding' }] },
+  '/_guest/views/onboarding/records.json': { 'learn:prisms': { n: 'Prisms' } },
   '/_guest/know/index.json': { rows: [] },
 };
 const TOKENS = { tcore: 'u_core', tplan: 'u_plan', tprop: 'u_prop', tview: 'u_view', tnew: 'u_new' };
@@ -326,24 +328,25 @@ test('the guest door: open lets anyone read and write nothing; a code asks for i
   assert.equal((await c.call('GET', '/index.html', old)).status, 302);
 });
 
-test('sensitive content is for members, Tadpole and up (Shombith, 2026-12-12): Guests get the guest-safe views, no tasks or calls', async () => {
+test('sensitive content is for members, Tadpole and up (Shombith, 2026-12-12): Guests get only Onboarding, no tasks or calls', async () => {
   const w = world({ ATLAS_GUEST: 'open' });
   const g = 'fa_guest=' + /fa_guest=([0-9a-f]+)/.exec((await w.call('POST', '/auth/guest', { body: {} })).headers.get('Set-Cookie'))[1];
   const below = [{ token: 'tview' }, { cookie: g }];
   const json = async (path, who) => { const r = await w.call('GET', path, who); return [r.status, r.status === 200 ? await r.json() : null]; };
   for (const who of below) {
     const label = JSON.stringify(who);
-    assert.deepEqual((await json('/views/atlas.json', who))[1].views.map((v) => v.id), ['team'], label);
-    assert.deepEqual(Object.keys((await json('/views/team/records.json', who))[1]), ['P:Garrett'], label);
-    for (const f of ['/views/foryou/records.json', '/views/access.json', '/views/lenses/approval-queue.json', '/views/tasks-data.json'])
+    // Garrett 2026-12-12: guests see only Onboarding for now; Tadpoles and up see everything
+    assert.deepEqual((await json('/views/atlas.json', who))[1].views.map((v) => v.id), ['onboarding'], label);
+    assert.deepEqual(Object.keys((await json('/views/onboarding/records.json', who))[1]), ['learn:prisms'], label);
+    for (const f of ['/views/team/records.json', '/views/flows/f.json', '/code/index.json', '/views/foryou/records.json', '/views/access.json', '/views/lenses/approval-queue.json', '/views/tasks-data.json'])
       assert.equal((await json(f, who))[0], 404, label + ' ' + f);
     assert.deepEqual((await json('/know/index.json', who))[1].rows, [], label);
-    assert.equal((await json('/views/flows/f.json', who))[0], 200, label);
+    assert.equal((await json('/app/js/core.js', who))[0], 200, label); // the page shell
   }
   // a Tadpole and up reads the full build
   for (const t of ['tprop', 'tplan', 'tcore']) {
     assert.deepEqual((await json('/views/atlas.json', { token: t }))[1].views.map((v) => v.id), ['foryou', 'team'], t);
-    for (const f of ['/views/foryou/records.json', '/views/access.json', '/views/tasks-data.json', '/views/team/records.json'])
+    for (const f of ['/views/foryou/records.json', '/views/access.json', '/views/tasks-data.json', '/views/team/records.json', '/views/flows/f.json', '/code/index.json'])
       assert.equal((await json(f, { token: t }))[0], 200, t + ' ' + f);
   }
   assert.match((await w.call('GET', '/views/atlas.json', { token: 'tcore' })).headers.get('Vary'), /Cookie/);
