@@ -31406,6 +31406,23 @@ without this change). Not run: the EditMode tests (`DefaultSeatsFollowHumansTest
 - [ ] Build a 3v3 by hand on a two-team card: no AI hops teams as you add them.
 - [ ] Party host with one guest: the guest changes domain; the host's default AI seats move on both screens.
 
+## Arcade launch: a pilot flies the domain they pressed Start on (2026-12-13, claude/modest-hawking-7n6ic8)
+
+Yash, Slingshot (on bleeding-edge 67526790a6, after the default-seat fix): the panel showed the pilot on Ruby and the AI
+on Jade and Gold; the AI launched as shown, and the pilot reached the race on Gold (flight
+`flight_Slingshot_Stoat_20261213_014109`: domain Gold from the start; the race before it was SkimRace). The writer was
+not found by reading the code. Now the launch holds every human's domain as the panel shows it
+(`GameDataSO.LaunchDomains`, `LaunchDomainLock`), the match's spawn (`ServerPlayerVesselInitializerWithAI`) seats them
+there before anything reads where they stand and again as their own vessel spawns, and any server write that moves a
+held human logs one red `[ArcadeLaunch] <name> pressed Start on <held> and was moved to <new> by:` with the stack, so the
+next Bug Ledger send names the writer. Cleared when the next card commits and when the menu takes the pilots back.
+Verified: refcompile player and editor (0 errors in the changed files). Not run: `LaunchDomainLockTests` or anything in Unity.
+- [ ] SkimRace solo (you on Ruby), back to the menu, open Slingshot: you on Ruby, AI on Jade and Gold. Start: you fly Ruby; the end screen is the three-way ladder, not the two-team board.
+- [ ] Same run, the console: if a red `[ArcadeLaunch] ... was moved to ... by:` appears, send it - its stack is the bug.
+- [ ] Play Again from the end screen: you stay on the domain you launched on.
+- [ ] Party host with one guest on Gold: both fly what their chips showed; no red `[ArcadeLaunch]` line.
+- [ ] Voyage, and the Toybox domain toy in a match: no red `[ArcadeLaunch]` line (the menu clears the hold; a change once the turn runs is not reported).
+
 ## Bug Ledger: old play-test reports are retired (2026-12-12, claude/modest-hawking-7n6ic8)
 
 Yash: "keep deleting old test reports, once we secure improved results". Each "Send to Claude" now drops old
