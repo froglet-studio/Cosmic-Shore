@@ -75,6 +75,7 @@ function load(k) {
   el.src = t.src === 'game' ? t.file : (objUrl = URL.createObjectURL(t.blob));
   cur = { src: t.src, i: t.i }; store.set('track', cur);
   $('#trk').innerHTML = `<b title="${esc(t.title)}">${esc(t.title)}</b><small>${t.src === 'game' ? 'Cosmic Shore soundtrack' : 'Your music'}</small>`;
+  const ci = $('#coverimg'); if (ci) ci.src = `assets/scenes/${(t.src === 'game' ? t.i : 5) % 11}.webp`; // each game track wears a scene from the game
   if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.src === 'game' ? 'Cosmic Shore' : '', album: 'Froglet Atlas' });
   list(); return t;
 }

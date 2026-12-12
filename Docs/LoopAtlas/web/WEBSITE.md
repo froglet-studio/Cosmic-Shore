@@ -8,23 +8,25 @@ load up custom soundtracks", "add the music files from Cosmic Shore the game int
 serious proper atlas, not a toy ... not too much animations that ruin it". Round 3: Depth is the view ("I like depth
 A and all the sound effects but can you make the circle cooler"); "I don't want anyone to get intimidated with all the
 information overload"; "for an onboarding user, this whole thing should be an experience and a way to love Froglet, so
-there should not be a bland background".
+there should not be a bland background". Then: "remove the other views except depth", and the left side still looked
+"just a bland bg".
 
 `app/` is that front end, served at `/app/` by the same Worker (`PORT.md`), reading the same `views/` files the atlas
 page reads. The classic page stays at `/` until the team picks.
 
 ## Calm by rule (Shombith, 2026-12-12)
 
-Nobody should feel buried. No big numbers or counts anywhere (not in the rail, the HUD, Orbit or Strata). Only the
+Nobody should feel buried. No big numbers or counts anywhere (not in the rail or the HUD). Only the
 circle you are in and what it holds are named; deeper names appear as you zoom to them, and a small circle you point at
 names itself in a quiet tag. The card is short: kind, title, where it sits, a sentence or two, Go in and Source; the
 rest (fields, the path, relations) is folded under "More about it". Keyboard keys show only on hover.
 
 ## What it is
 
-Depth is the chosen view; the other three stay one click away. One map, four ways to see it, switched from the rail (or keys 1 to 4). Every view keeps where you are.
+One view, **Depth** (`js/depth.js`). Relief, Orbit and Strata were tried in round 2 and taken out on 2026-12-12 at
+Shombith's ask (they are in git history, commit c5cdcbc8d, if ever wanted back).
 
-- **Depth** (`js/depth.js`): circles inside circles with an endless zoom, Garrett's depth view done as a camera that
+- **Depth**: circles inside circles with an endless zoom, Garrett's depth view done as a camera that
   re-anchors on the circle you are in (`core.js`, `CAM`): zoom far enough into a circle and it becomes the frame, zoom
   out and its parent does, with no floor. Clicks fly there on a van Wijk zoom path. A circle that holds things is glass
   (clear in the middle, coloured toward a lit rim, a specular arc at the top left); a thing with nothing inside is a
@@ -33,22 +35,19 @@ Depth is the chosen view; the other three stay one click away. One map, four way
   You feel the depth: stars stream past only while you zoom, a gauge down the left scrolls with the zoom (one mark per
   layer, named on hover, click to rise there), and each new layer plays a note a step lower. A leaf drawn large shows
   its words; a region's name runs around its rim the way a map labels a region.
-- **Relief** (`js/relief.js`): the same camera and map laid on a tilted table in perspective, every circle a lit plate
-  standing on its parent, so the layers read as terraces, with shadows, a ground grid and distance fog.
-- **Orbit** (`js/orbit.js`): the place you are is a planet with a turning graticule; what it holds are moons on tilted
-  orbits. Drag turns it, scroll in lands on a moon, scroll out rises; the parent is the horizon along the bottom.
-- **Strata** (`js/strata.js`): Depth's circles pulled apart into floors, an exploded drawing. Scroll spreads the floors.
 
-The shell (`core.js`): a left rail with the four views, every map on its shelf, the music player and the themes; a
+The shell (`core.js`): a left rail of frosted glass over the HyperSea, with every map on its shelf (each shelf under
+a banner cut from a scene of the game, each map a small lit orb in its colour, the current one on a skewed
+froglet.games highlight), the music player (each game track wears a scene from the game as its cover) and the themes; a
 trail and search (`/`, every map at once) along the top; one short card for whatever you click (above); a first run (welcome, pick a starting map, four tips; Guide replays
 it); the address keeps the map, the node and the view (`#v=loops&n=L:fleet&m=relief`). Themes are the froglet.games
 HyperSea set (Photic, Nocturne, Octopus, Nacre), with its fonts (Chakra Petch over Inter), cut corners and backdrop.
-Motion is only a camera move, a hover or a change of place; Orbit's slow drift and every transition stop under
-`prefers-reduced-motion`.
+Motion is only a camera move, a hover or a change of place; every transition stops under `prefers-reduced-motion`.
 
 ## The HyperSea behind the map
 
-Going a layer deeper in the atlas dives a level deeper in the HyperSea, on the froglet.games Voyages map's own scales:
+The sea runs under the whole page, the rail included, centred on the map. Going a layer deeper in the atlas dives a
+level deeper in the HyperSea, on the froglet.games Voyages map's own scales:
 galaxy (layer 1), arm, sector, neighbourhood of cells, and one living cell with its nucleus (layer 5 and below). Within a
 layer the plate leans in as you zoom; a new layer cross-fades in. It moves only when you do (still under reduced
 motion). Nacre shows the same plates inverted, like mother-of-pearl. The welcome screen sits over a Cosmic Shore game
@@ -67,9 +66,9 @@ scene. The plates are the site's art with its labels, markers and info boxes pai
 ## Files and build
 
 `app/index.html` (structure and styles), `app/js/*.js` (no build step), `app/d3-hierarchy.min.js` (d3-hierarchy 3.1.2,
-ISC: circle packing) and `app/assets/` (the five HyperSea plates in `sea/`, the welcome `scene.webp` and the Froglet
-logo, from the froglet.games repo `Cosmic-Shore-landing-page`; `python3 Docs/LoopAtlas/web/tools/sea_art.py <that
-checkout>` remakes the plates). `froglet_atlas build --web DIR` copies `app/` to `DIR/app/`, points it at `../views/` and
+ISC: circle packing) and `app/assets/` (the five HyperSea plates in `sea/`, the welcome `scene.webp`, eleven game scenes in `scenes/` for the
+shelf banners and track covers, and the Froglet logo, from the froglet.games repo `Cosmic-Shore-landing-page`; `python3 Docs/LoopAtlas/web/tools/sea_art.py <that
+checkout>` remakes the plates and scenes). `froglet_atlas build --web DIR` copies `app/` to `DIR/app/`, points it at `../views/` and
 writes `DIR/app/music/`. `froglet_atlas music DIR` writes the music alone.
 
 ## Not yet

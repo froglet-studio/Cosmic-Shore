@@ -359,10 +359,9 @@ function setMode(id, quiet) {
   if (!FA.modes[id] || S.mode === id) return;
   const prev = FA.modes[S.mode]; if (prev && prev.leave) prev.leave();
   S.mode = id; store.set('mode', id);
-  document.querySelectorAll('#modes button,#mbar button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === id));
   const m = FA.modes[id]; if (S.vid && A.recs[S.vid] && m.enter) m.enter(S.focus);
   $('#hint').textContent = m.hint || ''; $('#hint').style.opacity = 1; clearTimeout(S.hintT); S.hintT = setTimeout(() => ($('#hint').style.opacity = 0), 7000);
-  if (!quiet) { const n = $('#modename'); n.textContent = m.name; n.classList.add('on'); clearTimeout(S.mnT); S.mnT = setTimeout(() => n.classList.remove('on'), 1100); FA.audio && FA.audio.sfx('mode'); }
+  if (!quiet) FA.audio && FA.audio.sfx('mode');
   writeHash(); S.forceFrames = 2; wake();
 }
 FA.setMode = setMode;
@@ -464,7 +463,6 @@ addEventListener('keydown', (e) => {
   if (inField || !$('#intro').hidden) return;
   const m = FA.modes[S.mode];
   if (m && m.key && m.key(e)) { e.preventDefault(); return; }
-  if (/^[1-4]$/.test(e.key) && !e.metaKey && !e.ctrlKey) { setMode(ORDER[+e.key - 1]); return; }
   if (e.key === 'Escape') { if (!$('#card').classList.contains('off') && S.sel && S.sel !== S.focus[S.focus.length - 1]) closeCard(); else FA.up(); return; }
   if (e.key === 'Enter' && S.selPath) { FA.go(S.selPath); return; }
   if (e.key === 'Backspace') { FA.up(); }
@@ -521,7 +519,7 @@ $('#card').addEventListener('click', async (e) => {
   if (b.dataset.act === 'in') FA.go(S.selPath || pathTo(S.vid, S.sel));
   if (b.dataset.in) { const p = [...(S.selPath || pathTo(S.vid, S.sel)), b.dataset.in]; select(b.dataset.in, p); FA.go(p); }
   if (b.dataset.jump) goTo(b.dataset.jump);
-  if (b.dataset.act === 'link') { const u = location.href.split('#')[0] + `#v=${encodeURIComponent(S.vid)}&n=${encodeURIComponent(S.sel)}&m=${S.mode}`; try { await navigator.clipboard.writeText(u); b.textContent = 'Copied'; } catch (_) { b.textContent = 'Copy failed'; } }
+  if (b.dataset.act === 'link') { const u = location.href.split('#')[0] + `#v=${encodeURIComponent(S.vid)}&n=${encodeURIComponent(S.sel)}`; try { await navigator.clipboard.writeText(u); b.textContent = 'Copied'; } catch (_) { b.textContent = 'Copy failed'; } }
 });
 
 /* ------------------------------------------------------------------ the trail */
@@ -535,23 +533,13 @@ function renderTrail() {
 $('#trail').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const p = S.focus.slice(0, +b.dataset.i + 1); FA.audio && FA.audio.sfx('click'); select(p[p.length - 1], p); FA.go(p); };
 $('#brand').onclick = () => { const root = [A.byId[S.vid].vj.root]; FA.go(root); };
 
-/* ------------------------------------------------------------------ the rail: views and maps */
-const ICONS = {
-  depth: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="10" r="8.2"/><circle cx="11.5" cy="11" r="4.6"/><circle cx="12.6" cy="11.8" r="1.8"/></svg>',
-  relief: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="10" cy="14" rx="8.2" ry="3.2"/><ellipse cx="10" cy="10.4" rx="5.6" ry="2.2"/><ellipse cx="10" cy="7.2" rx="2.8" ry="1.2"/><path d="M1.8 14v1.4M18.2 14v1.4"/></svg>',
-  orbit: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="10" r="3.6"/><ellipse cx="10" cy="10" rx="8.6" ry="3.4" transform="rotate(-18 10 10)"/><circle cx="17.4" cy="7.4" r="1.3" fill="currentColor"/></svg>',
-  strata: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 2.5l7.5 3-7.5 3-7.5-3z"/><path d="M2.5 10l7.5 3 7.5-3"/><path d="M2.5 14.4l7.5 3 7.5-3"/></svg>',
-};
-FA.ICONS = ICONS;
+/* ------------------------------------------------------------------ the rail: the maps, shelf by shelf */
 function renderRail() {
-  $('#modes').innerHTML = ORDER.map((id, i) => `<button type="button" data-m="${id}" aria-pressed="false" title="${esc(FA.modes[id].blurb || '')}">${ICONS[id] || ''}<span>${esc(FA.modes[id].name)}</span><kbd>${i + 1}</kbd></button>`).join('');
-  $('#mbar').innerHTML = ORDER.map((id) => `<button type="button" data-m="${id}" aria-pressed="false">${ICONS[id] || ''}${esc(FA.modes[id].name)}</button>`).join('');
-  const onMode = (e) => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); };
-  $('#modes').onclick = onMode; $('#mbar').onclick = onMode;
   const shelves = (A.atlas.shelves || []).map((s) => ({ ...s, views: s.views.filter((v) => A.byId[v]) })).filter((s) => s.views.length);
   const inShelf = new Set(shelves.flatMap((s) => s.views)), rest = A.views.filter((v) => !inShelf.has(v.id)).map((v) => v.id);
   if (rest.length) shelves.push({ id: 'more', name: 'More', views: rest });
-  $('#maps').innerHTML = shelves.map((s) => `<h4 class="cap">${esc(s.name)}</h4>${s.views.map((vid) => { const v = A.byId[vid]; return `<button type="button" data-v="${esc(vid)}" title="${esc(v.blurb || '')}"><i style="background:${esc(v.color || '#888')}"></i><span>${esc(v.name)}</span></button>`; }).join('')}`).join('');
+  // each shelf under a banner cut from a scene of the game, each map a small lit orb in its colour
+  $('#maps').innerHTML = shelves.map((s, k) => `<section class="shelf"><div class="ban"><img src="assets/scenes/${k % 11}.webp" alt="" loading="lazy"><span class="sh"></span><h4><i></i>${esc(s.name)}</h4></div>${s.views.map((vid) => { const v = A.byId[vid]; return `<button type="button" data-v="${esc(vid)}" title="${esc(v.blurb || '')}"><i style="--c:${esc(v.color || '#888')}"></i><span>${esc(v.name)}</span></button>`; }).join('')}</section>`).join('');
   $('#maps').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; FA.audio && FA.audio.sfx('click'); document.body.classList.remove('rail-on'); closeCard(); openView(b.dataset.v); };
   $('#themes').insertAdjacentHTML('beforeend', Object.entries(THEMES).map(([k, t]) => `<button type="button" data-k="${k}" title="${t.name}" aria-label="${t.name} theme" style="background:linear-gradient(135deg,${t.bg} 0 50%,${t.a1} 50% 75%,${t.cta} 75%)"></button>`).join(''));
   $('#themes').onclick = (e) => { const b = e.target.closest('button'); if (b) { setTheme(b.dataset.k); FA.audio && FA.audio.sfx('click'); } };
@@ -598,8 +586,8 @@ $('#results').onclick = (e) => { const b = e.target.closest('button'); if (b) pi
 function pick(r) { results(false); $('#q').value = ''; $('#q').blur(); FA.audio && FA.audio.sfx('click'); goTo(r.id, r.v); }
 document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#findwrap')) results(false); });
 
-/* ------------------------------------------------------------------ the address: #v=<view>&n=<node>&m=<view mode> */
-function writeHash() { if (!S.vid) return; const id = S.focus[S.focus.length - 1]; history.replaceState(null, '', `#v=${encodeURIComponent(S.vid)}${id && !isGroup(id) && S.focus.length > 1 ? '&n=' + encodeURIComponent(id) : ''}&m=${S.mode}`); }
+/* ------------------------------------------------------------------ the address: #v=<map>&n=<node> */
+function writeHash() { if (!S.vid) return; const id = S.focus[S.focus.length - 1]; history.replaceState(null, '', `#v=${encodeURIComponent(S.vid)}${id && !isGroup(id) && S.focus.length > 1 ? '&n=' + encodeURIComponent(id) : ''}`); }
 function readHash() { const h = new URLSearchParams(location.hash.slice(1)); return { v: h.get('v'), n: h.get('n'), m: h.get('m') }; }
 
 /* ------------------------------------------------------------------ first run: a welcome, a starting point, four tips */
@@ -629,8 +617,8 @@ function intro() {
   };
 }
 const TIPS = [
-  { b: 'Four ways to see one map', p: 'Depth zooms through circles inside circles, Relief lays them out as lit terraces, Orbit shows a planet and its moons, Strata pulls the layers apart. Keys 1 to 4.', at: () => { const r = $('#modes').getBoundingClientRect(); return r.width ? { x: r.right + 12, y: r.top } : { x: 12, y: S.H - 260 }; } },
-  { b: 'Zoom without end', p: 'Scroll or pinch to zoom. Every circle opens into the next layer, as deep as the studio goes. Click a circle to read it; Escape goes up a layer.', at: () => { const r = $('#stage').getBoundingClientRect(); return { x: r.left + r.width / 2 - 150, y: r.top + r.height * 0.62 }; } },
+  { b: 'Every map, on the left', p: 'The studio is mapped shelf by shelf: the game, how it is made, what happens next, who and when. Pick one and dive in.', at: () => { const r = $('#maps').getBoundingClientRect(); return r.width ? { x: r.right + 12, y: r.top + 20 } : { x: 12, y: 80 }; } },
+  { b: 'Zoom without end', p: 'Scroll or pinch to zoom. Every circle opens into the next layer, as deep as the studio goes, and the HyperSea dives with you. Click a circle to read it; Escape goes up a layer.', at: () => { const r = $('#stage').getBoundingClientRect(); return { x: r.left + r.width / 2 - 150, y: r.top + r.height * 0.62 }; } },
   { b: 'Search everything', p: 'Press / and type any name: a vessel, a system, a person, a decision. It searches every map at once.', at: () => { const r = $('#findwrap').getBoundingClientRect(); return { x: r.left, y: r.bottom + 10 }; } },
   { b: 'The soundtrack', p: "The game's own music plays here. Add your own tracks with Add music; they stay in this browser.", at: () => { const r = $('#player').getBoundingClientRect(); return r.width ? { x: r.right + 12, y: r.top } : { x: 12, y: 80 }; } },
 ];

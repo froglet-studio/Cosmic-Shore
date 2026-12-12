@@ -1,4 +1,5 @@
-"""Make the website's HyperSea backdrop plates (app/assets/sea/0-4.webp) and its welcome scene (app/assets/scene.webp)
+"""Make the website's HyperSea backdrop plates (app/assets/sea/0-4.webp), its welcome scene (app/assets/scene.webp) and
+the rail's game scenes (app/assets/scenes/0-10.webp)
 from the froglet.games art, with the map's labels, markers and info boxes painted out (WEBSITE.md, "The HyperSea").
 
     python3 Docs/LoopAtlas/web/tools/sea_art.py <path to a Cosmic-Shore-landing-page checkout>
@@ -87,6 +88,10 @@ def main(site):
     save(clean(Image.open(mp / 'neighbourhood.webp').convert('RGB')), 3, 1.2)
     save(clean(Image.open(mp / 'cell.webp').convert('RGB').crop((700, 0, 1800, 806)), grey=(0.26, 0.58), dark=0, hmin=12, vmin=6, grow=12), 4, 1.4)
     Image.open(hs / 'scenes' / '025_0000.webp').convert('RGB').resize((1600, 900), Image.LANCZOS).save(OUT / 'scene.webp', 'WEBP', quality=76)
+    # the rail's shelf banners and the player's track covers: eleven scenes of the game, in this order
+    (OUT / 'scenes').mkdir(exist_ok=True)
+    for i, n in enumerate(['020_0002', '027_0000', '016_0005', '029_0001', '021_0012', '025_0000', '018_0003', '019_0002', '019_0004', '023_0000', '030_0008']):
+        Image.open(hs / 'scenes' / f'{n}.webp').convert('RGB').resize((480, 270), Image.LANCZOS).save(OUT / 'scenes' / f'{i}.webp', 'WEBP', quality=72)
 
 
 if __name__ == '__main__':
