@@ -1,4 +1,4 @@
-"""Fenane: raccoon and raven, a thief of The Pickled Hand, BANDIT. A Tumult player's own character
+"""O'daddy: raccoon and raven, a thief of The Pickled Hand, BANDIT. A Tumult player's own character
 (Garrett, 2026-12-12: "upload these and launch them"), painted from words alone. A rooftop cache at night."""
 SCENE = dict(
     treatment='A stolen key held up on a wet rooftop at night',
