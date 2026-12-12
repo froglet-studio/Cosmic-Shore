@@ -32,10 +32,6 @@ const shell = (title, body) => `<!DOCTYPE html>
              text-shadow: 0 2px 30px rgba(0,0,0,.5); }
   .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--a1), var(--a2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero p { color: var(--tx2); max-width: 30em; margin: 0; font-size: 16px; }
-  .ladder { display: flex; gap: 6px; margin-top: 26px; flex-wrap: wrap; }
-  .ladder span { font: 600 11px/1 var(--disp); letter-spacing: .14em; text-transform: uppercase; padding: 8px 12px;
-                 background: rgba(10,14,48,.55); border: 1px solid var(--ln); clip-path: var(--cut); color: var(--tx2); }
-  .ladder span b { color: var(--tx); font-weight: 700; }
   aside { position: relative; z-index: 1; display: flex; align-items: center; padding: 28px; background: rgba(0,2,16,.55);
           backdrop-filter: blur(22px) saturate(1.2); -webkit-backdrop-filter: blur(22px) saturate(1.2); border-left: 1px solid var(--ln); }
   main { width: 100%; }
@@ -65,7 +61,7 @@ const shell = (title, body) => `<!DOCTYPE html>
   @media (max-width: 820px) {
     body { grid-template-columns: 1fr; }
     .hero { min-height: auto; padding: 96px 24px 24px; }
-    .hero p { font-size: 15px; } .ladder { margin-top: 16px; }
+    .hero p { font-size: 15px; }
     aside { border-left: 0; border-top: 1px solid var(--ln); padding: 24px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -78,8 +74,7 @@ const hero = `<section class="hero">
   <div class="brand"><img src="/app/assets/froglet-logo.svg" alt="Froglet"><b>ATLAS</b></div>
   <p class="eyebrow">Froglet Games · the studio atlas</p>
   <h1>Everything we make, <em>one map</em> deep.</h1>
-  <p>Cosmic Shore, Tumult and the studio behind them: every loop, vessel, idea and decision, from the galaxy down to one living cell.</p>
-  <div class="ladder" aria-label="The roles"><span><b>Guest</b> looks around</span><span><b>Tadpole</b> suggests</span><span><b>Froglet</b> plans</span><span><b>Frog</b> builds</span></div>
+  <p>Our games and the studio behind them: every loop, vessel, idea and decision, from the galaxy down to one living cell.</p>
 </section>`;
 
 /** The guest door (auth.js): a read-only way in, with a code box when the door asks for one. '' when it is closed. */

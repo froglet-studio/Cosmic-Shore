@@ -16,29 +16,23 @@ const { $, esc, BASE, store } = FA;
 const PREVIEW = !BASE;
 const sfx = (n) => FA.audio && FA.audio.sfx(n);
 
-/* the roles, in Shombith's words (model/access.yaml keeps the same four) */
-const LADDER = [
-  { id: 'view', name: 'Guest', can: 'Looks around: the onboarding maps, read only.' },
-  { id: 'propose', name: 'Tadpole', can: 'Reads everything except credentials, keys and passwords, and suggests anywhere with sticky notes.' },
-  { id: 'plan', name: 'Froglet', can: 'Everything a Tadpole does, and plans: features that are decided and will be built.' },
-  { id: 'initiate', name: 'Frog', can: 'Everything, enacting included: a plan as an artifact, built in Amoebius, then in Unity for batch tests. Frogs give roles.' },
-];
+/* the roles (model/access.yaml keeps the same four; what each can do is in web/PORT.md "Roles", not on the site:
+   Shombith, 2026-12-12, "Dont need this info on the site") */
+const LADDER = [{ id: 'view', name: 'Guest' }, { id: 'propose', name: 'Tadpole' }, { id: 'plan', name: 'Froglet' }, { id: 'initiate', name: 'Frog' }];
 const ROLE_NAME = Object.fromEntries(LADDER.map((r) => [r.id, r.name]));
 const roleClass = (name) => 'r-' + String(name || 'Guest').toLowerCase();
 
 /* our games: one 2x2, galactic or planetary by tabletop or action RPG. Where a game sits is data, so moving one is a
-   line here. Shombith placed Cosmic Shore and Before the Sky (galactic, action RPG) and Slipstream and Windrift
-   (planetary, tabletop) on 2026-12-12; Tumult (galactic, tabletop) and Tumult Landfall (planetary, action RPG) fill
-   the other two squares. A game with no line or link yet says so ("Coming"); nothing about it is made up here. */
+   line here. Shombith, 2026-12-12: Cosmic Shore and Before the Sky are galactic action RPGs, Slipstream and Windrift
+   planetary tabletop; today's Tumult game is to be named Windrift, and there is no "Tumult Landfall" (that is Before
+   the Sky). A square with no game says Open; a game with no link yet says Coming; nothing about one is made up here. */
 const COLS = [{ id: 'tabletop', name: 'Tabletop' }, { id: 'action', name: 'Action RPG' }];
 const ROWS = [{ id: 'galactic', name: 'Galactic' }, { id: 'planetary', name: 'Planetary' }];
 const GAMES = [
-  { id: 'tumult', name: 'Tumult', col: 'tabletop', row: 'galactic', line: 'A tabletop RPG crossed with a board game, played in the browser.', art: 'assets/games/tumult.webp', play: 'https://www.froglet.games/tumult/play/' },
   { id: 'cosmicshore', name: 'Cosmic Shore', col: 'action', row: 'galactic', line: 'The party game for pilots: fly a vessel through the HyperSea.', art: 'assets/scenes/2.webp', play: 'https://www.froglet.games/play' },
   { id: 'beforethesky', name: 'Before the Sky', col: 'action', row: 'galactic', line: '', art: 'assets/scenes/7.webp', play: null },
   { id: 'slipstream', name: 'Slipstream', col: 'tabletop', row: 'planetary', line: '', art: 'assets/games/slipstream.webp', play: null },
-  { id: 'windrift', name: 'Windrift', col: 'tabletop', row: 'planetary', line: '', art: 'assets/games/windrift.webp', play: null },
-  { id: 'landfall', name: 'Tumult Landfall', col: 'action', row: 'planetary', line: '', art: 'assets/games/landfall.webp', play: null },
+  { id: 'windrift', name: 'Windrift', col: 'tabletop', row: 'planetary', line: 'A tabletop RPG crossed with a board game, played in the browser.', art: 'assets/games/windrift.webp', play: 'https://www.froglet.games/tumult/play/' },
 ];
 
 /* ------------------------------------------------------------------ who you are */
@@ -160,7 +154,7 @@ async function loadRoom(room) {
 function locked(what) {
   const m = ME.m || {};
   const ask = m.guest ? `<a class="cta" href="${esc(BASE + 'signin?back=' + encodeURIComponent(location.pathname))}">Sign in or make an account</a>` : '<p>Ask one of the Frogs for a role. If you are a Frog, claim it on the People page.</p>';
-  return `<div class="locked"><span class="cap">For Tadpoles and up</span><b>${esc(what)}</b><p>${m.guest ? 'Guests look around the onboarding maps.' : 'You are a Guest for now.'} ${esc(LADDER[1].can)}</p>${ask}</div>`;
+  return `<div class="locked"><span class="cap">For Tadpoles and up</span><b>${esc(what)}</b><p>${m.guest ? 'Guests look around the onboarding maps.' : 'You are a Guest for now.'}</p>${ask}</div>`;
 }
 
 async function chat() {
@@ -225,11 +219,10 @@ function drawOnline() {
 
 /* ------------------------------------------------------------------ people and roles */
 async function people() {
-  head('Studio', 'People', 'Who is here, and what each role can do.');
+  head('Studio', 'People', '');
   const m = ME.m || {};
-  const ladder = `<details class="ladder"${m.member ? '' : ' open'}><summary class="cap">What each role can do</summary><ol>${LADDER.map((r) => `<li>${tag(r.name)}<span>${esc(r.can)}</span></li>`).join('')}</ol></details>`;
   const claim = m.guest || m.frog || m.preview ? '' : `<details class="claim"><summary class="cap">Are you one of the Frogs?</summary><form id="claim"><p>The first Frogs claim the role once with the steward's secret (the atlas's <code>ATLAS_STEWARD_SECRET</code>). After that, Frogs give roles here.</p><input type="password" id="secret" autocomplete="off" placeholder="Steward's secret" aria-label="Steward's secret"><button class="btn" type="submit">Claim</button></form></details>`;
-  if (!m.member) { $('#pb').innerHTML = `<div class="people">${locked('People and roles')}${ladder}${claim}</div>`; bindClaim(); return; }
+  if (!m.member) { $('#pb').innerHTML = `<div class="people">${locked('People and roles')}${claim}</div>`; bindClaim(); return; }
   $('#pb').innerHTML = `<div class="people"><p class="quiet">Loading…</p></div>`;
   let j;
   if (PREVIEW) j = { people: SAMPLE.people, canAssign: true };
@@ -241,7 +234,7 @@ async function people() {
   $('#pb').innerHTML = `<div class="people">
     <section><span class="cap">Online now</span><div class="onrow">${on.length ? on.map((p) => `<span class="chip">${face(p)}${esc(p.name)}</span>`).join('') : '<p class="quiet">Only you.</p>'}</div></section>
     <section><span class="cap">Everyone${j.canAssign ? ' · you give roles as a Frog' : ''}</span><div class="plist">${list.map(row).join('')}</div></section>
-    ${ladder}${claim}</div>`;
+    ${claim}</div>`;
   $('#pb .plist').onchange = async (e) => {
     const s = e.target.closest('select'); if (!s) return;
     const id = s.closest('.prow').dataset.id, p = list.find((x) => x.id === id), was = p.role || 'view';
