@@ -38,7 +38,7 @@ function tone(f0, f1, dur, type, vol, delay = 0) {
   gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.012, dur / 4)); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(gn); gn.connect(sfxGain); o.start(t); o.stop(t + dur + 0.02);
 }
-AU.sfx = (name) => {
+AU.sfx = (name, n) => {
   if (!sfxOn || !ctx || ctx.state !== 'running') return;
   const now = performance.now(); if (now - (last[name] || 0) < (name === 'tick' ? 60 : 90)) return; last[name] = now;
   if (name === 'tick') tone(2400, 2400, 0.02, 'sine', 0.012);
@@ -46,6 +46,7 @@ AU.sfx = (name) => {
   else if (name === 'select') { tone(660, 660, 0.09, 'sine', 0.03); tone(990, 990, 0.12, 'sine', 0.024, 0.055); }
   else if (name === 'in') { tone(180, 360, 0.32, 'sine', 0.035); tone(720, 720, 0.18, 'sine', 0.01, 0.2); }
   else if (name === 'out') { tone(360, 180, 0.3, 'sine', 0.03); }
+  else if (name === 'layer') { const f = 620 * Math.pow(0.94, Math.min(12, n || 1)); tone(f, f, 0.16, 'sine', 0.018); tone(f * 1.5, f * 1.5, 0.2, 'sine', 0.008, 0.03); }
   else if (name === 'mode') { tone(330, 330, 0.16, 'sine', 0.025); tone(495, 495, 0.2, 'sine', 0.02, 0.04); }
 };
 AU.setSfx = (on) => { sfxOn = !!on; store.set('sfx', sfxOn); $('#sfx').setAttribute('aria-pressed', sfxOn); if (on) unlock(); };

@@ -260,6 +260,9 @@ function camPan(dx, dy) {
   if (CAM.path.length === 1) { const lim = 1.1; CAM.x = clamp(CAM.x, -lim, lim); CAM.y = clamp(CAM.y, -lim, lim); CAM.tx = clamp(CAM.tx, -lim, lim); CAM.ty = clamp(CAM.ty, -lim, lim); }
   wake();
 }
+/* How far down you are, continuously: the log of the scale in the map's root frame. */
+FA.depthLog = () => { let v = Math.log(CAM.s); for (let i = 1; i < CAM.path.length; i++) { const t = itemOf(CAM.path[i - 1], CAM.path[i]); if (t) v -= Math.log(t.r); } return v; };
+FA.layerLog = (path) => { let v = Math.log(fitR()); const out = [v]; for (let i = 1; i < path.length; i++) { const t = itemOf(path[i - 1], path[i]); if (!t) break; v -= Math.log(t.r); out.push(v); } return out; };
 Object.assign(FA, { camFlyTo, camJump, camStep, camZoom, camPan, camSettle });
 
 /* The circles on screen, for the camera views. Each instance: { id, par, depth, u, v, r } with u, v the centre in
@@ -323,17 +326,29 @@ FA.arcText = (text, cx, cy, r, px) => { // along the top of a circle, read left 
   if (total / r > maxA) { while (chars.length > 2 && (total = widths.slice(0, chars.length).reduce((a, b) => a + b, 0)) / r > maxA) chars = chars.slice(0, -1); chars.push('…'); widths[chars.length - 1] = g.measureText('…').width; total = widths.slice(0, chars.length).reduce((a, b) => a + b, 0); }
   let a = -Math.PI / 2 - total / r / 2; g.textAlign = 'center'; g.textBaseline = 'middle';
   for (let i = 0; i < chars.length; i++) { const w = widths[i], am = a + w / 2 / r; g.save(); g.translate(cx + Math.cos(am) * r, cy + Math.sin(am) * r); g.rotate(am + Math.PI / 2); g.fillText(chars[i], 0, 0); g.restore(); a += w / r; }
+  return total / r; // the angle the words take
 };
 
 /* ------------------------------------------------------------------ the loop */
 let raf = 0, last = performance.now();
+/* The HyperSea behind the map (Shombith, 2026-12-12: onboarding should be an experience, never a bland background).
+   Going a layer deeper in the atlas dives a level deeper in the HyperSea: galaxy, arm, sector, neighbourhood, one
+   living cell. Within a layer the plate leans in as you zoom; a new layer cross-fades in. It moves only when you do. */
+const SEA = { t: -1, z: 0, imgs: null };
+function sea() {
+  const imgs = SEA.imgs || (SEA.imgs = [...document.querySelectorAll('#bg img')]); if (!imgs.length || !S.focus.length) return;
+  const d = S.focus.length - 1, t = Math.min(imgs.length - 1, d), marks = FA.layerLog(S.focus);
+  const within = clamp((FA.depthLog() - marks[marks.length - 1]) * 0.16, 0, 0.32), z = 1 + within + Math.max(0, d - t) * 0.06;
+  if (t !== SEA.t) { imgs.forEach((im, i) => im.classList.toggle('on', i === t)); if (SEA.t >= 0 && !RM) imgs[t].style.transform = `scale(${t > SEA.t ? 0.94 : 1.3})`; SEA.t = t; SEA.z = 0; }
+  if (Math.abs(z - SEA.z) > 0.004) { SEA.z = z; const im = imgs[t]; requestAnimationFrame(() => (im.style.transform = `scale(${RM ? 1 : z.toFixed(3)})`)); }
+}
 function wake() { if (!raf) raf = requestAnimationFrame(frame); }
 FA.wake = wake;
 function frame(now) {
   raf = 0; const dt = Math.min(0.05, (now - last) / 1000); last = now;
   g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); g.clearRect(0, 0, S.W, S.H);
   const m = FA.modes[S.mode]; let more = false;
-  if (m && S.vid && A.recs[S.vid]) more = !!m.frame(g, now / 1000, dt);
+  if (m && S.vid && A.recs[S.vid]) { more = !!m.frame(g, now / 1000, dt); sea(); }
   if (more || S.forceFrames > 0) { S.forceFrames = Math.max(0, (S.forceFrames || 0) - 1); wake(); }
 }
 
@@ -355,13 +370,13 @@ FA.setMode = setMode;
 /* Where you are: the views tell the shell when the place in the middle changes. */
 FA.setFocus = (path) => {
   const key = path.join('\u0002'); if (key === S.focus.join('\u0002')) return;
+  if (S.focus.length && path.length !== S.focus.length && !CAM.fly && FA.audio) FA.audio.sfx('layer', path.length);
   S.focus = path.slice(); renderTrail(); writeHash(); hud();
   store.set('last', { vid: S.vid, id: path[path.length - 1] });
 };
 function hud() {
   const d = S.focus.length; $('#lay').textContent = d;
   $('#depthbar').innerHTML = Array.from({ length: Math.min(8, Math.max(d, 3)) }, (_, i) => `<i class="${i < d ? 'on' : ''}"></i>`).join('');
-  $('#cnt').textContent = (weight(S.vid, S.focus[d - 1]) - 1).toLocaleString();
 }
 /* The one way every view goes somewhere: Depth and Relief fly, Orbit and Strata change their planet. */
 FA.go = (path) => { if (!path) return; const m = FA.modes[S.mode]; if (m.go) m.go(path); else camFlyTo(path); };
@@ -413,6 +428,7 @@ cv.addEventListener('pointermove', (e) => {
     if (m.wheel) m.wheel(-Math.log(d / P.pinch) / 0.0016, (a.x + b.x) / 2, (a.y + b.y) / 2);
     P.pinch = d; wake(); return;
   }
+  S.ptr = P.down ? null : [x, y]; // where the pointer rests, so a view can re-aim its hover as the map moves under it
   if (P.down) {
     const dx = x - P.down.lx, dy = y - P.down.ly;
     if (!P.down.moved && Math.hypot(x - P.down.x, y - P.down.y) > 5) { P.down.moved = true; cv.classList.add('drag'); }
@@ -435,10 +451,10 @@ const endPtr = (e) => {
 };
 cv.addEventListener('pointerup', endPtr);
 cv.addEventListener('pointercancel', (e) => { P.pts.delete(e.pointerId); P.down = null; cv.classList.remove('drag'); });
-cv.addEventListener('pointerleave', () => { if (!P.down && S.hover) { S.hover = null; cv.classList.remove('pt'); wake(); } });
+cv.addEventListener('pointerleave', () => { S.ptr = null; if (!P.down && S.hover) { S.hover = null; cv.classList.remove('pt'); wake(); } });
 cv.addEventListener('wheel', (e) => {
   e.preventDefault(); const m = FA.modes[S.mode]; if (!m || !m.wheel) return;
-  const [x, y] = local(e); let dy = e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? 300 : 1);
+  const [x, y] = local(e); S.ptr = [x, y]; let dy = e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? 300 : 1);
   if (e.ctrlKey) dy *= 3; // a trackpad pinch
   m.wheel(clamp(dy, -240, 240), x, y); wake();
 }, { passive: false });
@@ -461,6 +477,12 @@ function select(id, path) {
 }
 FA.select = select;
 function closeCard() { $('#card').classList.add('off'); S.sel = null; S.selPath = null; wake(); }
+function shortText(t, n) { // the first sentence or two, cut where a sentence ends
+  t = String(t || '').trim(); if (t.length <= n) return t;
+  const cut = t.slice(0, n), end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  if (end > n * 0.45) return cut.slice(0, end + 1);
+  return cut.slice(0, Math.max(cut.lastIndexOf(' '), n * 0.6)).replace(/[,;:\s]+$/, '') + '…';
+}
 const ghUrl = (p) => 'https://github.com/froglet-studio/cosmic-shore/blob/bleeding-edge/' + String(p).split('/').map(encodeURIComponent).join('/');
 function showCard() {
   const vid = S.vid, id = S.sel, r = rec(vid, id), v = A.byId[vid]; if (!r) return;
@@ -469,22 +491,27 @@ function showCard() {
   const kl = r.k === 'group' ? 'Group' : kindLabel(vid, r.k);
   let h = `<div class="kind"><i style="background:${esc(col)};box-shadow:0 0 8px ${esc(col)}"></i><span class="cap">${esc(kl)} · ${esc(v.name)}</span></div><h2>${esc(r.n)}</h2>`;
   if (where) h += `<div class="where" title="${esc(where)}">${esc(where)}</div>`;
-  if (r.hl) h += `<p><b>${esc(r.hl)}</b></p>`;
-  const text = r.d || r.body || ''; if (text) h += `<p>${md(String(text).slice(0, 520))}${String(text).length > 520 ? '…' : ''}</p>`;
+  // Short by default (Shombith, 2026-12-12: nobody should feel buried): a line or two, then the rest folded away.
+  const text = String(r.d || r.body || ''), lead = r.hl ? String(r.hl) : shortText(text, 220);
+  if (lead) h += `<p class="lead">${md(lead)}</p>`;
+  let more = '';
+  if (!r.hl && lead.length < text.length) more += `<p>${md(text.slice(0, 1400))}${text.length > 1400 ? '…' : ''}</p>`;
+  else if (r.hl && text) more += `<p>${md(text.slice(0, 1400))}${text.length > 1400 ? '…' : ''}</p>`;
   const fields = (r.f || []).filter((f) => Array.isArray(f) && f[1] !== null && f[1] !== '' && f[1] !== '—').slice(0, 6);
   const clip = (x) => { const t = String(Array.isArray(x) ? x.join(', ') : x); return t.length > 150 ? t.slice(0, 148) + '…' : t; };
-  if (fields.length) h += `<dl>${fields.map(([k, val]) => `<dt>${esc(k)}</dt><dd>${esc(clip(val))}</dd>`).join('')}</dl>`;
-  if (r.path) h += `<p><code>${esc(r.path)}</code></p>`;
-  if (r.k === 'group') h += `<h3 class="cap">Inside</h3><div class="chips">${ks.slice(0, 30).map((k) => `<button type="button" data-in="${esc(k)}">${esc(nameOf(vid, k))}</button>`).join('')}</div>`;
+  if (fields.length) more += `<dl>${fields.map(([k, val]) => `<dt>${esc(k)}</dt><dd>${esc(clip(val))}</dd>`).join('')}</dl>`;
+  if (r.path) more += `<p><code>${esc(r.path)}</code></p>`;
+  if (r.k === 'group') more += `<h3 class="cap">Inside</h3><div class="chips">${ks.slice(0, 30).map((k) => `<button type="button" data-in="${esc(k)}">${esc(nameOf(vid, k))}</button>`).join('')}</div>`;
   const rels = Object.entries(r.r || {}).filter(([, ids]) => Array.isArray(ids) && ids.length).slice(0, 4);
-  for (const [rel, ids] of rels) h += `<h3 class="cap">${esc((v.vj.rels && v.vj.rels[rel]) || rel.replace(/([A-Z])/g, ' $1'))}</h3><div class="chips">${ids.slice(0, 8).map((x) => `<button type="button" data-jump="${esc(x)}">${esc(nameOf(vid, x))}</button>`).join('')}</div>`;
+  for (const [rel, ids] of rels) more += `<h3 class="cap">${esc((v.vj.rels && v.vj.rels[rel]) || rel.replace(/([A-Z])/g, ' $1'))}</h3><div class="chips">${ids.slice(0, 8).map((x) => `<button type="button" data-jump="${esc(x)}">${esc(nameOf(vid, x))}</button>`).join('')}</div>`;
   const acts = [];
-  if (!here && ks.length) acts.push(`<button class="cta" type="button" data-act="in">Go in · ${ks.length}</button>`);
+  if (!here && ks.length) acts.push(`<button class="cta" type="button" data-act="in">Go in</button>`);
   else if (!here) acts.push(`<button class="cta" type="button" data-act="in">Go to</button>`);
   if (r.url) acts.push(`<a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">Open</a>`);
   else if (r.path) acts.push(`<a class="btn" href="${esc(ghUrl(r.path))}" target="_blank" rel="noopener">Source</a>`);
   acts.push(`<button class="btn" type="button" data-act="link">Copy link</button>`);
   h += `<div class="acts">${acts.join('')}</div>`;
+  if (more) h += `<details class="more"><summary class="cap">More about it</summary>${more}</details>`;
   $('#cardbody').innerHTML = h; $('#card').classList.remove('off'); $('#card').scrollTop = 0;
 }
 $('#card').addEventListener('click', async (e) => {
@@ -524,8 +551,7 @@ function renderRail() {
   const shelves = (A.atlas.shelves || []).map((s) => ({ ...s, views: s.views.filter((v) => A.byId[v]) })).filter((s) => s.views.length);
   const inShelf = new Set(shelves.flatMap((s) => s.views)), rest = A.views.filter((v) => !inShelf.has(v.id)).map((v) => v.id);
   if (rest.length) shelves.push({ id: 'more', name: 'More', views: rest });
-  $('#maps').innerHTML = shelves.map((s) => `<h4 class="cap">${esc(s.name)}</h4>${s.views.map((vid) => { const v = A.byId[vid]; return `<button type="button" data-v="${esc(vid)}" title="${esc(v.blurb || '')}"><i style="background:${esc(v.color || '#888')}"></i><span>${esc(v.name)}</span><small>${(v.count || '').toLocaleString()}</small></button>`; }).join('')}`).join('');
-  $('#mapcount').textContent = A.views.length;
+  $('#maps').innerHTML = shelves.map((s) => `<h4 class="cap">${esc(s.name)}</h4>${s.views.map((vid) => { const v = A.byId[vid]; return `<button type="button" data-v="${esc(vid)}" title="${esc(v.blurb || '')}"><i style="background:${esc(v.color || '#888')}"></i><span>${esc(v.name)}</span></button>`; }).join('')}`).join('');
   $('#maps').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; FA.audio && FA.audio.sfx('click'); document.body.classList.remove('rail-on'); closeCard(); openView(b.dataset.v); };
   $('#themes').insertAdjacentHTML('beforeend', Object.entries(THEMES).map(([k, t]) => `<button type="button" data-k="${k}" title="${t.name}" aria-label="${t.name} theme" style="background:linear-gradient(135deg,${t.bg} 0 50%,${t.a1} 50% 75%,${t.cta} 75%)"></button>`).join(''));
   $('#themes').onclick = (e) => { const b = e.target.closest('button'); if (b) { setTheme(b.dataset.k); FA.audio && FA.audio.sfx('click'); } };
@@ -588,7 +614,7 @@ const PATHS = [
 function intro() {
   const box = $('#intro'); box.hidden = false;
   const snd = store.get('sfx', null) !== false;
-  box.innerHTML = `<div class="panel"><span class="cap">Froglet Studio · Cosmic Shore</span><h1>Froglet <em>Atlas</em></h1><p>The studio's map of Cosmic Shore. Every loop, system, vessel, person and decision sits inside the one above it, so you can zoom from the whole game down to a single line of a document.</p><div class="row"><button class="cta" type="button" id="i1">Start the tour</button><button class="btn" type="button" data-skip>Explore on my own</button><label class="sw"><input type="checkbox" id="isnd" ${snd ? 'checked' : ''}> Sound</label></div></div>`;
+  box.innerHTML = `<div class="panel"><span class="cap">Froglet Studio · Cosmic Shore</span><h1>Froglet <em>Atlas</em></h1><p>The studio's map of Cosmic Shore. Every loop, system, vessel, person and decision sits inside the one above it. Zoom from the whole game down to a single document, and dive the HyperSea with it, from the galaxy to one living cell.</p><div class="row"><button class="cta" type="button" id="i1">Start the tour</button><button class="btn" type="button" data-skip>Explore on my own</button><label class="sw"><input type="checkbox" id="isnd" ${snd ? 'checked' : ''}> Sound</label></div></div>`;
   $('#i1').focus();
   const setSnd = () => FA.audio && FA.audio.setSfx($('#isnd').checked);
   $('#i1').onclick = () => {

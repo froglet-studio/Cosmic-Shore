@@ -67,7 +67,7 @@ FA.mode({
       if (k) {
         g.fillStyle = rgba(T.a1, T.light ? 0.04 : 0.035); g.fill();
         g.font = FA.font(10.5, 600); FA.track(10.5); g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillStyle = rgba(T.tx2, 0.9);
-        g.fillText(`FLOOR ${k + 1}  ·  ${floors[k].length}`, fx - R0 * 1.1, fy); FA.untrack();
+        g.fillText(`FLOOR ${k + 1}`, fx - R0 * 1.1, fy); FA.untrack();
       }
       // the threads from the floor above to this one
       if (k > 0) {

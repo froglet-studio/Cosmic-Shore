@@ -36,13 +36,14 @@ body{display:grid;grid-template-columns:var(--rail) 1fr;grid-template-rows:100%;
 #modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 14px 8px}
 #modes button{position:relative;display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:8px;padding:9px 10px;min-height:42px;background:var(--sf);border:1px solid var(--ln);clip-path:var(--cut);font:600 12.5px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);transition:color .2s,background .2s,border-color .2s}
 #modes button svg{width:20px;height:20px}
-#modes button kbd{font:500 10px/1 var(--disp);color:var(--tx2);opacity:.7}
+#modes button kbd{font:500 10px/1 var(--disp);color:var(--tx2);opacity:0;transition:opacity .2s}
+#modes button:hover kbd,#modes button:focus-visible kbd{opacity:.7}
 #modes button:hover{color:var(--tx);border-color:color-mix(in srgb,var(--a1) 45%,var(--ln))}
 #modes button[aria-pressed=true]{color:var(--tx);background:color-mix(in srgb,var(--a1) 14%,var(--sf));border-color:color-mix(in srgb,var(--a1) 60%,transparent)}
 #modes button[aria-pressed=true]::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;background:var(--a1);transform:skewX(-30deg);box-shadow:0 0 10px var(--a1)}
 #maps{flex:1;min-height:0;overflow:auto;padding:0 8px 10px;scrollbar-width:thin;scrollbar-color:var(--ln) transparent}
 #maps h4{margin:12px 10px 4px}
-#maps button{display:grid;grid-template-columns:8px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:7px 10px;border-radius:2px;font-weight:500;color:var(--tx2);border-left:2px solid transparent;transition:background .15s,color .15s}
+#maps button{display:grid;grid-template-columns:8px 1fr;gap:10px;align-items:center;width:100%;text-align:left;padding:7px 10px;border-radius:2px;font-weight:500;color:var(--tx2);border-left:2px solid transparent;transition:background .15s,color .15s}
 #maps button i{width:8px;height:8px;border-radius:50%}
 #maps button small{font-size:11px;color:var(--tx2);opacity:.7;font-variant-numeric:tabular-nums}
 #maps button:hover{background:var(--sf2);color:var(--tx)}
@@ -83,11 +84,14 @@ body{display:grid;grid-template-columns:var(--rail) 1fr;grid-template-rows:100%;
 
 /* ---------- the stage */
 #stage{position:relative;overflow:hidden;height:100%;min-height:0;isolation:isolate}
-#bg{position:absolute;inset:-4%;z-index:-1;background:radial-gradient(120% 90% at 50% 45%,var(--bg) 0%,var(--bg2) 75%);transition:transform 1.2s var(--e)}
-#bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.13;mix-blend-mode:screen}
-#bg img.gal{opacity:.22}
-html.th-nacre #bg img{mix-blend-mode:multiply;opacity:.08}
-#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(75% 70% at 50% 50%,transparent 55%,color-mix(in srgb,var(--bg2) 80%,transparent) 100%)}
+#bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,var(--bg) 0%,var(--bg2) 75%)}
+/* the HyperSea behind the map: one plate per layer, galaxy to living cell, from froglet.games (WEBSITE.md) */
+#bg img{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;opacity:0;mix-blend-mode:screen;transform-origin:50% 50%;transition:opacity 1.6s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+#bg img.on{opacity:var(--seaop,.8)}
+html.th-photic{--seaop:.82}html.th-nocturne{--seaop:.76}html.th-octopus{--seaop:.66}
+html.th-nacre{--seaop:.42}
+html.th-nacre #bg img{mix-blend-mode:multiply;filter:invert(1) hue-rotate(180deg) saturate(.55) brightness(1.08)}
+#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 75% at 50% 50%,color-mix(in srgb,var(--bg2) 22%,transparent) 0%,transparent 50%,color-mix(in srgb,var(--bg2) 55%,transparent) 100%)}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #cv.drag{cursor:grabbing}#cv.pt{cursor:pointer}
 #top{position:absolute;left:0;right:0;top:0;z-index:4;display:flex;align-items:center;gap:12px;padding:14px 18px 26px;pointer-events:none;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg2) 78%,transparent),transparent)}
@@ -146,10 +150,19 @@ html.th-nacre #bg img{mix-blend-mode:multiply;opacity:.08}
 #card .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 #card .acts .cta{height:36px;padding:0 14px;font-size:11px}
 #card .acts .btn{height:36px;font-size:10.5px}
+#card .lead{font-size:13.5px;line-height:1.5}
+#card details.more{margin-top:12px;border-top:1px solid var(--ln);padding-top:8px}
+#card details.more summary{cursor:pointer;list-style:none;color:var(--tx2);display:flex;align-items:center;gap:8px;padding:4px 0}
+#card details.more summary::-webkit-details-marker{display:none}
+#card details.more summary::before{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+#card details.more[open] summary::before{transform:rotate(45deg)}
+#card details.more summary:hover{color:var(--tx)}
+#card details.more>p:first-of-type{margin-top:8px}
 #cardx{position:absolute;right:8px;top:8px;width:32px;height:32px;font-size:18px;color:var(--tx2)}
 #cardx:hover{color:var(--tx)}
 /* first run */
-#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:color-mix(in srgb,var(--bg2) 72%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:radial-gradient(90% 80% at 50% 50%,color-mix(in srgb,var(--bg2) 40%,transparent),color-mix(in srgb,var(--bg2) 88%,transparent)),url(assets/scene.webp) center/cover var(--bg2)}
+html.th-nacre #intro{background:radial-gradient(90% 80% at 50% 50%,color-mix(in srgb,var(--bg2) 30%,transparent),color-mix(in srgb,var(--bg2) 80%,transparent)),url(assets/scene.webp) center/cover var(--bg2)}
 #intro[hidden]{display:none}
 .panel{width:min(760px,100%);padding:clamp(24px,4vw,40px);background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--ln);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .panel h1{font:700 clamp(30px,5vw,46px)/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;margin:10px 0 14px}
@@ -201,7 +214,7 @@ html.th-nacre #bg img{mix-blend-mode:multiply;opacity:.08}
   <button id="brand" type="button" title="Back to the top of this map"><img src="assets/froglet-logo.svg" alt="Froglet"><div><b>ATLAS</b><span>Cosmic Shore</span></div></button>
   <div class="sec"><span class="cap">View</span></div>
   <div id="modes" role="group" aria-label="How to see the map"></div>
-  <div class="sec"><span class="cap">Maps</span><span class="cap" id="mapcount"></span></div>
+  <div class="sec"><span class="cap">Maps</span></div>
   <nav id="maps" aria-label="Maps"></nav>
   <section id="player" aria-label="Music">
     <div id="np"><canvas id="viz" width="76" height="76" aria-hidden="true"></canvas><div id="trk"><b>Cosmic Shore</b><small>The game's soundtrack</small></div></div>
@@ -224,7 +237,7 @@ html.th-nacre #bg img{mix-blend-mode:multiply;opacity:.08}
 </aside>
 <div id="scrim"></div>
 <main id="stage">
-  <div id="bg" aria-hidden="true"><img src="assets/sky.webp" alt=""><img class="gal" src="assets/galaxy.webp" alt=""></div>
+  <div id="bg" aria-hidden="true"><img class="on" src="assets/sea/0.webp" alt=""><img src="assets/sea/1.webp" alt="" loading="lazy"><img src="assets/sea/2.webp" alt="" loading="lazy"><img src="assets/sea/3.webp" alt="" loading="lazy"><img src="assets/sea/4.webp" alt="" loading="lazy"></div>
   <canvas id="cv" tabindex="0" aria-label="The map. Scroll to zoom, drag to move, click a circle to read it, Enter goes in, Escape goes up."></canvas>
   <header id="top">
     <button id="railbtn" type="button" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="1.6"/></svg></button>
@@ -235,7 +248,7 @@ html.th-nacre #bg img{mix-blend-mode:multiply;opacity:.08}
     <button id="guide" class="btn" type="button">Guide</button>
   </header>
   <div id="modename"></div>
-  <div id="hud"><div><span class="cap">Layer</span><b id="lay">1</b><div id="depthbar"></div></div><div><span class="cap">Inside</span><b id="cnt">0</b></div></div>
+  <div id="hud"><div><span class="cap">Layer</span><b id="lay">1</b><div id="depthbar"></div></div></div>
   <div id="hint"></div>
   <div id="toast" hidden></div>
   <aside id="card" class="off" aria-live="polite"><button id="cardx" type="button" aria-label="Close">×</button><div id="cardbody"></div></aside>

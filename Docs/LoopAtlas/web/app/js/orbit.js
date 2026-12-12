@@ -80,7 +80,7 @@ function drawSystem(g, sys, T, W, H, alpha, xf) {
   g.fillText(FA.fit(String(r.n).toUpperCase(), Math.min(560, W * 0.55)), 26, 96);
   g.font = FA.font(11, 600); FA.track(11); g.fillStyle = rgba(T.tx2, alpha);
   const kn = FA.kids(vid, sys.id).length;
-  g.fillText(`${r.k === 'group' ? 'GROUP' : FA.kindLabel(vid, r.k).toUpperCase()}  ·  ${kn} MOON${kn === 1 ? '' : 'S'}${sys.more ? `  ·  ${sys.more} MORE IN DEPTH` : ''}`, 26, 118);
+  g.fillText(r.k === 'group' ? 'GROUP' : FA.kindLabel(vid, r.k).toUpperCase(), 26, 118); // no counts (calm rule, WEBSITE.md)
   g.restore(); g.save(); if (xf) { g.translate(xf.x, xf.y); g.scale(xf.s, xf.s); g.translate(-xf.x, -xf.y); }
   g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = rgba(T.light ? '#ffffff' : T.bg2, 0.8 * alpha);
   const boxes = [];
