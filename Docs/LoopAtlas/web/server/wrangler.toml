@@ -15,9 +15,10 @@ run_worker_first = true
 not_found_handling = "none"
 
 [vars]
-# tumult-api's public address. The sign-in page calls this Worker, which passes sign-ins on to tumult-api (auth.js);
-# Google and Discord also need this Worker's own address in tumult-api's ALLOWED_ORIGIN to come back here.
-ACCOUNTS_URL = "https://tumult-api.REPLACE-WITH-ACCOUNT.workers.dev"
+# Cosmic Shore sign-in (src/accounts.js): the game's Unity project (ProjectSettings cloudProjectId) and the
+# environments tried, each with its own players, so the editor's and the released game's accounts both work.
+UGS_PROJECT_ID = "3030fd69-28ab-433f-b4bd-22b9b93c5118"
+UGS_ENVIRONMENT = "production,development"
 # What the address opens: the website (web/WEBSITE.md). The classic atlas page stays at /index.html. Empty: the classic page.
 HOME = "/app/"
 GITHUB_REPO = "froglet-studio/Cosmic-Shore"
@@ -26,17 +27,14 @@ RUN_REF = "bleeding-edge"
 # "<account id>:<role>,..." for a role change that cannot wait for a redeploy (then put it in model/access.yaml).
 ATLAS_ROLES = ""
 # The guest door, read only (Shombith, 2026-12-12: anyone with the link). "open": anyone; "off": closed. A secret
-# ATLAS_GUEST_CODE, when set, makes the door ask for that code instead (auth.js). Off until guests are kept out of
-# the sensitive material (PORT.md, Garrett 2026-12-11); then "open".
-ATLAS_GUEST = "off"
+# ATLAS_GUEST_CODE, when set, makes the door ask for that code instead (auth.js). A guest reads the guest-safe build
+# (_guest/, PORT.md "Sensitive content").
+ATLAS_GUEST = "open"
 # Secrets (npx wrangler secret put NAME): STEWARD_SECRET (the daily steward and the live-run workflow),
 # GITHUB_TOKEN (fine-grained, Cosmic-Shore only, Actions: read and write; lets /api/run start builds), READER_TOKEN
 # (agents: the dictionary and /mcp only, web/KNOW.md).
 
-# The same accounts as Tumult and Cosmic Shore: tumult-api, called inside Cloudflare (no public hop).
-[[services]]
-binding = "ACCOUNTS"
-service = "tumult-api"
+# Accounts are the atlas's own (src/accounts.js, in this database; Shombith, 2026-12-12), not tumult-api's.
 
 # The atlas database. `npx wrangler d1 create froglet-atlas` prints the id to paste here.
 [[d1_databases]]

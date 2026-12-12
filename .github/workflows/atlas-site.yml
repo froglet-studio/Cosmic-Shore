@@ -3,7 +3,7 @@
 # Runs on every push to bleeding-edge that touches the atlas, twice a day (so git activity, PRs and the team's work
 # show up without a push to the atlas itself), and by hand. Until the CLOUDFLARE_ATLAS_TOKEN secret exists in the
 # `atlas` environment it builds, checks, and skips the deploy (and passes). The deploy sets itself up: it finds or
-# makes the D1 database, finds tumult-api's address and pushes the Worker's secrets (PORT.md, "Going live").
+# makes the D1 database and pushes the Worker's secrets (PORT.md, "Going live").
 name: Atlas site
 
 on:
@@ -63,13 +63,14 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_ATLAS_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          ACCOUNTS_URL: ${{ vars.ATLAS_ACCOUNTS_URL }}
           ATLAS_ROLES: ${{ vars.ATLAS_ROLES }}
           STEWARD_SECRET: ${{ secrets.ATLAS_STEWARD_SECRET }}
           READER_TOKEN: ${{ secrets.ATLAS_READER_TOKEN }}
           RUN_TOKEN: ${{ secrets.ATLAS_GITHUB_TOKEN }}
           ATLAS_GUEST: ${{ vars.ATLAS_GUEST }}
           GUEST_CODE: ${{ secrets.ATLAS_GUEST_CODE }}
+          GOOGLE_ID: ${{ secrets.ATLAS_GOOGLE_CLIENT_ID }}
+          GOOGLE_SECRET: ${{ secrets.ATLAS_GOOGLE_CLIENT_SECRET }}
         working-directory: Docs/LoopAtlas/web/server
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "No CLOUDFLARE_ATLAS_TOKEN yet: built and checked, not deployed."; exit 0; fi
@@ -81,20 +82,15 @@ jobs:
           if [ -z "$id" ]; then id=$(curl -sf -X POST -H "$AUTH" -H "Content-Type: application/json" -d '{"name":"froglet-atlas"}' "$CF/d1/database" | jq -r '.result.uuid // empty'); fi
           [ -n "$id" ] || { echo "::error::could not find or create the D1 database froglet-atlas"; exit 1; }
           sed -i "s/REPLACE-WITH-D1-ID/$id/" wrangler.toml
-          # tumult-api's public address: the ATLAS_ACCOUNTS_URL variable if set, else tumult-api on this account's workers.dev.
-          if [ -z "$ACCOUNTS_URL" ]; then
-            sub=$(curl -sf -H "$AUTH" "$CF/workers/subdomain" | jq -r '.result.subdomain // empty')
-            [ -n "$sub" ] && ACCOUNTS_URL="https://tumult-api.$sub.workers.dev"
-          fi
-          if [ -n "$ACCOUNTS_URL" ]; then sed -i "s#https://tumult-api.REPLACE-WITH-ACCOUNT.workers.dev#$ACCOUNTS_URL#" wrangler.toml; else echo "::warning::tumult-api's address is unknown: set the ATLAS_ACCOUNTS_URL variable, or sign-in will not work"; fi
           $W d1 migrations apply froglet-atlas --remote
           # ATLAS_ROLES lets the first people in before their ids are in model/access.yaml ("u_...:initiate,...").
           # ATLAS_GUEST ("open" or "off") overrides wrangler.toml's guest door; ATLAS_GUEST_CODE makes it ask for a code.
           $W deploy ${ATLAS_ROLES:+--var "ATLAS_ROLES:$ATLAS_ROLES"} ${ATLAS_GUEST:+--var "ATLAS_GUEST:$ATLAS_GUEST"} | tee deploy.log
           # The Worker's secrets, from this environment's secrets, each only when it is set.
-          jq -n --arg s "$STEWARD_SECRET" --arg r "$READER_TOKEN" --arg g "$RUN_TOKEN" --arg c "$GUEST_CODE" \
-            '{STEWARD_SECRET: $s, READER_TOKEN: $r, GITHUB_TOKEN: $g, ATLAS_GUEST_CODE: $c} | with_entries(select(.value != ""))' > secrets.json
+          # Google sign-in shows once both ATLAS_GOOGLE_CLIENT_ID and ATLAS_GOOGLE_CLIENT_SECRET are set (web/PORT.md).
+          jq -n --arg s "$STEWARD_SECRET" --arg r "$READER_TOKEN" --arg g "$RUN_TOKEN" --arg c "$GUEST_CODE" --arg gi "$GOOGLE_ID" --arg gs "$GOOGLE_SECRET" \
+            '{STEWARD_SECRET: $s, READER_TOKEN: $r, GITHUB_TOKEN: $g, ATLAS_GUEST_CODE: $c, GOOGLE_CLIENT_ID: $gi, GOOGLE_CLIENT_SECRET: $gs} | with_entries(select(.value != ""))' > secrets.json
           if [ "$(jq length secrets.json)" -gt 0 ]; then $W secret bulk secrets.json; fi
           rm -f secrets.json
           url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)
-          { echo "Deployed to $url (tumult-api: ${ACCOUNTS_URL:-unknown})."; echo; echo "Health: $(curl -s "$url/api/health")"; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "Deployed to $url."; echo; echo "Health: $(curl -s "$url/api/health")"; } >> "$GITHUB_STEP_SUMMARY"

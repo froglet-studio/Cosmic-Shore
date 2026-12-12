@@ -49,6 +49,7 @@ AU.sfx = (name, n) => {
   else if (name === 'layer') { const f = 620 * Math.pow(0.94, Math.min(12, n || 1)); tone(f, f, 0.16, 'sine', 0.018); tone(f * 1.5, f * 1.5, 0.2, 'sine', 0.008, 0.03); }
   else if (name === 'mode') { tone(330, 330, 0.16, 'sine', 0.025); tone(495, 495, 0.2, 'sine', 0.02, 0.04); }
 };
+AU.pause = () => el.pause(); // a game opened over the map has its own sound (studio.js)
 AU.setSfx = (on) => { sfxOn = !!on; store.set('sfx', sfxOn); $('#sfx').setAttribute('aria-pressed', sfxOn); if (on) unlock(); };
 
 /* ------------------------------------------------------------------ your own tracks: IndexedDB */
