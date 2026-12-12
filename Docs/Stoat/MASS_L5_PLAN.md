@@ -21,7 +21,8 @@ is proportional to the hole's mass petal count.
 
 **So Mass 5 changes one thing: the stone's tier goes from shielded to super-shielded.** The size scaling Yash asked
 for is the base plan's formula, unchanged. One consequence: Mass 5 is only active at Mass 5 or more, so every
-super-shielded stone is at least `1.5 + 0.305 × 5 = 3.03×` a trail prism, and up to `4.55×` at Mass 10 (4× and 6.5×
+super-shielded stone is at least `(1.5 + 0.305 × 5) × 0.4 = 1.21×` a trail prism, and up to `1.82×` at Mass 10 (`superStoneScale` 0.4
+since 2026-12-12, the last section; 3.03× and 4.55× before it, and 4× and 6.5×
 before 2026-12-10, when Yash cut the largest stone to 70%: `MASS_PLAN.md`, last section).
 
 ---
@@ -143,7 +144,7 @@ adds no network field. Two things to check in the build:
   the next hole. At base Mass a shielded stone can be (§9 Q3).
 - **The Charge ripple** thrown from the same point (`StoatRippleExecutor.Detonate`) is anti-vessel and anti-creature;
   `StoatRipple.cs` touches no prism, so the stone is untouched by its own ripple at either kind.
-- **Arena balance.** Brood Rush is balanced on net control of space. A permanent, unstealable stone (3× to 4.55× a trail prism; 4× to 6.5× before 2026-12-10) per feeding swing
+- **Arena balance.** Brood Rush is balanced on net control of space. A permanent, unstealable stone (1.2× to 1.8× a trail prism since 2026-12-12; 3× to 4.55× before it, 4× to 6.5× before 2026-12-10) per feeding swing
   in the owner's domain is a direct gain in held volume. Queue the change for Garrett (`approvals.py add --to Garrett`)
   with the arena note, as #2587 did.
 - **AI.** Rival AIs skip super-shielded prisms as targets and treat them as obstacles; the Stoat's own autopilot swing
@@ -196,3 +197,28 @@ serves the loop's step 1 (fun) for the Stoat's Mass element, not the Beta six.
 4. **Lifetime:** the same as the base stone (lives as a trail prism does).
 5. **Name:** Neutron Star.
 6. **Stones already laid stay super** when Mass falls below 4: a prism's tier is set when it is laid.
+
+## The super-shielded stone is 40% of the size it was (Yash, 2026-12-12)
+
+"man those super shielded prisms are so big, they need to be reduced by 60%"
+
+The shielded and the super-shielded stone share one size rule, so the super stone gets a number of its own:
+`superStoneScale` 0.4 in `StoatSlingConfig.asset` (new; it multiplies the rule's size when the stone is laid
+super-shielded). The plain shielded stone (Mass 0 to 4) is untouched.
+
+| Stone, × a trail prism | Was | Now |
+|---|---|---|
+| Mass 4 (shielded, the largest) | 2.72 | 2.72 |
+| Mass 5 (super-shielded, the smallest) | 3.03 | 1.21 |
+| Mass 10 | 4.55 | 1.82 |
+| the most (Mass 14 or more) | 5.6 | 2.24 |
+| the omni crystal's super prism at Mass 0 | 1.5 | 0.6 |
+
+- **The step down at Mass 5.** A Mass 5 stone (1.21) is now smaller than the Mass 4 shielded stone (2.72), and smaller
+  than the Mass 0 one (1.5): reaching the level-5 upgrade makes the stone less than half the size it was a petal
+  earlier. No super stone, at any Mass, is as large as a Mass 3 shielded one (2.42). Whether that reads as wrong is
+  Yash's call after flying it; `superStoneScale` 0.9 is the least that keeps Mass 5 at or above Mass 4.
+- **The omni crystal's super prism** is super-shielded at every Mass level, so it takes the same 0.4: under Mass 4 it is
+  now SMALLER than a trail prism (0.6 at Mass 0, 0.97 at Mass 3). The multiplier is applied after the clamp, so
+  `stoneScaleMin` (1) does not hold it up.
+- The size is one transform scale on the prism, so the collider and the look shrink together. Not seen in the editor.

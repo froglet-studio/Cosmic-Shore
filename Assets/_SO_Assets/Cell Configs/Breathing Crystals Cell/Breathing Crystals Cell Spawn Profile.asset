@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Breathing Crystals Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 1
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 51713e20ca495fa867670e8232a3cfcc, type: 2}
+  - {fileID: 11400000, guid: 1ea53802a2caab9aca6071367ff4a7b6, type: 2}
+  - {fileID: 11400000, guid: 20e3f445078decc3204226cfd2eb7cf5, type: 2}
+  - {fileID: 11400000, guid: 2216e069bd4a6d65647b058c47b9c75d, type: 2}
+  - {fileID: 11400000, guid: 36a48e9a46783da6ea37632617b075c0, type: 2}
+  - {fileID: 11400000, guid: 39b32667b2da9a65594bd98ae169dd8d, type: 2}
+  - {fileID: 11400000, guid: 44da92f3afc6e7d49c532c79c664c008, type: 2}
+  - {fileID: 11400000, guid: 95a889c8325a7f90fae17e9a11f3e201, type: 2}
+  - {fileID: 11400000, guid: e2ecb9b915e0a517f90e492b408b5234, type: 2}
+  - {fileID: 11400000, guid: 8dedb237901e21ac448d1cfe20ce79e7, type: 2}
+  - {fileID: 11400000, guid: c8512855429667e65baf17de5dea9a09, type: 2}
+  - {fileID: 11400000, guid: bd2d58c557ca241c3e26140df46e78c4, type: 2}
+  FaunaExcludeLocalDomain: 1
+  InitialFaunaSpawnWaitTime: 20
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 5
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 5
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 3
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 900
+  SupportedFaunas: []

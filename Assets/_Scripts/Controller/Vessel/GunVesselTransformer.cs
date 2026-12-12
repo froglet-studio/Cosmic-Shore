@@ -558,19 +558,6 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// The ribbon's axis at the rider, in INDEX ORDER, preferring the CONTINUOUS spline
-        /// tangent over the block-to-block central difference.
-        ///
-        /// <see cref="TrailFollower.IndexOrderHeading"/> is a step function - it only changes
-        /// when the block index changes - so transporting the orbit frame against it kicked
-        /// the grind once per block, a tick at exactly the trail's periodicity. The follower's
-        /// <see cref="TrailFollower.TravelHeading"/> is the Catmull-Rom tangent and IS
-        /// continuous through crossings; multiplying by the travel direction re-expresses it
-        /// in index order, making it a drop-in with the same sign convention. The dot guard
-        /// keeps a stale or reflected tangent from inverting the frame, and the discrete axis
-        /// remains the fallback (parked before the first walk, degenerate geometry).
-        /// </summary>
-        /// <summary>
         /// One-thumb rail facing: while a trigger is held, which way is forward along the rail is
         /// LOCKED, so rolling and pointing never flip the run. On letting go of both triggers it is
         /// worked out again from where the nose points (the stick's sign says which half of the arc
@@ -624,6 +611,19 @@ namespace CosmicShore.Gameplay
                 : target;
         }
 
+        /// <summary>
+        /// The ribbon's axis at the rider, in INDEX ORDER, preferring the CONTINUOUS spline
+        /// tangent over the block-to-block central difference.
+        ///
+        /// <see cref="TrailFollower.IndexOrderHeading"/> is a step function - it only changes
+        /// when the block index changes - so transporting the orbit frame against it kicked
+        /// the grind once per block, a tick at exactly the trail's periodicity. The follower's
+        /// <see cref="TrailFollower.TravelHeading"/> is the Catmull-Rom tangent and IS
+        /// continuous through crossings; multiplying by the travel direction re-expresses it
+        /// in index order, making it a drop-in with the same sign convention. The dot guard
+        /// keeps a stale or reflected tangent from inverting the frame, and the discrete axis
+        /// remains the fallback (parked before the first walk, degenerate geometry).
+        /// </summary>
         Vector3 RibbonAxis()
         {
             Vector3 discrete = trailFollower.IndexOrderHeading;

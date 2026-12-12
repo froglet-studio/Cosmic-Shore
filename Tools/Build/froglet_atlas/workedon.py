@@ -16,6 +16,7 @@ most hours on it. Without the People view's history (a shallow clone) the pass d
 """
 from __future__ import annotations
 
+import json
 import re
 from collections import defaultdict
 
@@ -24,6 +25,24 @@ import froglet_atlas as fa
 TOP_GAMES, TOP_VESSELS, TOP_OTHER, TOP_PEOPLE = 10, 10, 10, 6
 OTHER = ("L:", "sys:", "lore:", "skill:", "tool:", "exp:", "job:")
 MIN_HOURS = 0.5
+
+
+def team_people() -> dict:
+    """Spellings (name, git names, GitHub logins) of each TEAM.json person -> their name; bots left out."""
+    try:
+        team = json.loads((fa.REPO / "Docs" / "TEAM.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for p in team.get("people", []):
+        if not isinstance(p, dict) or not p.get("name") or p.get("bot"):
+            continue
+        spell = [p["name"], *(p.get("names") or [])]
+        spell += [e.split("@")[0].split("+")[-1] for e in p.get("emails") or [] if "noreply.github" in e]
+        for s in spell:
+            if isinstance(s, str) and "@" not in s:
+                out[s.lower()] = p["name"]
+    return out
 
 
 def _hours(h: float) -> str:
@@ -40,7 +59,7 @@ def _cls(id: str) -> str | None:
     return None
 
 
-def apply(views: list[fa.View]) -> dict:
+def apply(views: list[fa.View], team: dict | None = None) -> dict:
     byid = {v.id: v for v in views}
     pv = byid.get("people")
     lens = next((l for l in (pv.lenses if pv else []) if l["id"] == "effort-hours"), None)
@@ -103,6 +122,20 @@ def apply(views: list[fa.View]) -> dict:
             share = h / len(things)  # a file shared by several things splits its hours
             for t in things:
                 person_thing[person][t] += share
+    # "Who worked on it" names people: a git name or GitHub login TEAM.json knows becomes that person, the
+    # "unattributed" bucket is dropped, and anyone else is counted as "other contributors (N)" on the card
+    team = team_people() if team is None else team
+    if team:
+        merged: dict[str, dict] = defaultdict(lambda: defaultdict(float))
+        for person, things in person_thing.items():
+            name = person[2:] if person.startswith("P:") else person
+            if name == "unattributed":
+                continue
+            known = team.get(name.lower())
+            key = "P:" + known if known else "?" + name
+            for t, h in things.items():
+                merged[key][t] += h
+        person_thing = merged
     thing_people: dict[str, dict] = defaultdict(dict)
     npeople = 0
     tops = {"builtGames": TOP_GAMES, "builtVessels": TOP_VESSELS, "builtOther": TOP_OTHER}
@@ -115,7 +148,7 @@ def apply(views: list[fa.View]) -> dict:
             thing_people[t][person] = h
             if len(lists[c]) < tops[c]:
                 lists[c].append((t, h))
-        if not lists:
+        if not lists or person.startswith("?"):
             continue
         for v in views:
             rec = v.records.get(person)
@@ -136,8 +169,14 @@ def apply(views: list[fa.View]) -> dict:
             ppl = thing_people.get(id)
             if not ppl:
                 continue
-            top = sorted(ppl.items(), key=lambda x: (-x[1], x[0]))[:TOP_PEOPLE]
-            rec.setdefault("r", {})["builtBy"] = [p for p, _ in top]
-            rec.setdefault("rn", {})["builtBy"] = [_hours(h) for _, h in top]
+            named = {p: h for p, h in ppl.items() if not p.startswith("?")}
+            others = {p: h for p, h in ppl.items() if p.startswith("?")}
+            top = sorted(named.items(), key=lambda x: (-x[1], x[0]))[:TOP_PEOPLE]
+            if top:
+                rec.setdefault("r", {})["builtBy"] = [p for p, _ in top]
+                rec.setdefault("rn", {})["builtBy"] = [_hours(h) for _, h in top]
+            if others:
+                rec.setdefault("f", []).append(
+                    ["Others who worked on it", f"other contributors ({len(others)}), {_hours(sum(others.values()))}"])
             nthings += 1
     return {"people": npeople, "things": nthings}

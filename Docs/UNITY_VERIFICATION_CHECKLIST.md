@@ -320,11 +320,21 @@ EditMode tests outside Unity. Nothing ran in the editor and no one has flown it.
    with Time petals collected it gets clearly faster. Check it is still steerable at Time 5 and at Time 10 (Regatta
    starts it at Time 10).
 7. Decision 14 (`claude/stoat-straight-sling`, same checks ran, not flown): RT with the right stick at rest, fly at the
-   hole: the Stoat keeps speeding up all the way in (67 -> 87 u/s) and comes out fast, easing back over about 6 s.
+   hole: the Stoat keeps speeding up all the way in (67 -> 105 u/s since decision 15, `claude/stoat-straight-sling-faster`, not flown; 87 before) and comes out fast, easing back over about 6 s.
    A full-tilt swing feels as it did before.
 8. Smaller stones (`claude/stoat-smaller-stones`, same checks ran, not seen): feed a hole 3 or more prisms at Mass 10:
    the stone it leaves is about 4.5 x a trail prism (6.5 before), its collider the same size as its look; at Mass 0 it
    is 1.5 x as before. The omni crystal's super prism is the same size.
+9. Smaller super stones (`claude/stoat-super-stone-smaller`, same checks ran, not seen): at Mass 5 or more the stone is
+   super-shielded and small (about 1.2 x a trail prism at Mass 5, 1.8 x at Mass 10), collider the same size as its look;
+   a Mass 4 shielded stone is larger (2.7 x). Judge whether that step down looks wrong. The omni crystal's super prism
+   at low Mass is smaller than a trail prism (0.6 x at Mass 0).
+10. The left stick corrects a swing (`claude/stoat-swing-correct`, same checks ran, not flown): lay a hole for a full
+   turn, and once it swings you push the left stick against the turn: the Stoat leaves the hole early, about half way
+   round, with no snap and its speed kept; a short jab barely changes it; pushing with the turn goes a little further
+   round; hands off it flies the swing as before. AI Stoats swing as before.
+11. Stronger correction (decision 17, `claude/stoat-swing-correct-stronger`, same checks ran, not flown): on a full 180
+   swing, a full counter-push stops the turn within about 25 degrees of where you pushed, without a snap.
 
 ### 🔴 Stoat: the reticle rests straight ahead, the bend follows the tilt (`claude/stoat-rest-straight`, 2026-12-10, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN
 
@@ -30602,6 +30612,46 @@ in untouched code).
 - [ ] While the window is up, Y does not leave and X does nothing. While the preview is being flown, X does not open it.
 - [ ] A change made there (e.g. volume) holds after the next round loads.
 - [ ] The hub countdown launching the round while the window is open: the round loads cleanly, with no stuck window or navigation.
+## Ark Race for three squads, step 1 (2026-12-08, claude/project-thread-39pj0b-build)
+
+Not run in Unity, and not on two or three machines. Reference compile (`Tools/Build/unity_refcompile`): no error in the
+changed files. Needs a party of at least two machines; three for every squad.
+
+- [ ] Solo race: nothing changed but the end cards (podium: winner in the middle, highest) and your Ark may start on a
+  different lane (the Arks now stand Jade, Ruby, Gold on every machine).
+- [ ] Party, Your Ark page of the race: the row reads JOIN AN ARK with Jade, Ruby, Gold and a count each. Host and friend
+  each press a different Ark: both screens show the counts, and your seats show only the people of your Ark.
+- [ ] Set sail: each person's vessel and their own Ark wear their squad's colour; a friend's three Arks jump to where the
+  host's are once and then sail with them (no rubber-banding between lanes).
+- [ ] Ready: the race waits for every person; the friend's panel says the race starts when every squad is ready; the
+  countdown starts on every machine together. Host alone pressing: the race starts after 45 s anyway.
+- [ ] A friend on another Ark banks crystals at their own Ark: their Ark's hold rises on every machine; the host's
+  "Rivals" feed says "<Ark> banked N".
+- [ ] That Ark's AI crew is one vessel short per person who races for her.
+- [ ] HUD: the Rivals feed on the right (banked, passed, out, in); each standings row says "<route> - N aboard".
+- [ ] End board: podium cards; people named on their rows (you, friends, people of other squads); "N aboard" per card.
+- [ ] Other voyages in a party: still one Ark domain for everyone (the host's pick), votes still work.
+
+
+## The Lamplighter at Lastlight (2026-12-08, claude/project-thread-8nt104)
+
+Not run in Unity. Reference compile (`Tools/Build/unity_refcompile`): no error in the changed files. The new EditMode
+tests `VoyageLamplighterTests` were not run (the reference compile does not build tests).
+
+- [ ] EditMode `VoyageLamplighterTests`, `CrewMoraleTests`, `VoyageArchetypesTests`: all pass.
+- [ ] Voyages quay: ONE card "The Lamplighter at Lastlight" (not two). Open it: under the map, "What will you do?" and two
+  paths, Mend her (lit) and Strip her. Press Strip her: the giver (Cass Morrow), kind (Piracy), pay and difficulty (5)
+  change; press Mend her: back to Merrin Tal, Salvage, difficulty 3. The crew's mood list under the rewards shows who
+  each path moves.
+- [ ] With PR #2657 (archive) merged too: the card still shows beside the Gullbone Cup.
+- [ ] Mend her: at Lastlight she lies dark with about 60% of her hull gone, and her hold's crystals float around her.
+  Collect some, fly to her: they bank, her plates grow back, and each element that fills is called. All four full: she
+  relights and sails off; the end board says "The Lamplighter relit", with pay and the crew's mood line.
+- [ ] Strip her: break her plates; at her break line her hold bursts and her Lamp floats out. Take it to your Ark: "LAMP
+  BANKED", the end board has the Lamp tile, and the Lamp (artifact.aegis) is in the hold when you dock.
+- [ ] Let her clock run out on either path: "THE DARK TOOK HER", she sinks, the board says lost, nobody's mood moves by it.
+- [ ] After a won Strip, a merchant pilot loses about 4 morale (more if seated and reluctant) and a pirate gains; a pilot
+  it brings to 0 leaves at the dock (never the captain).
 
 ## Serpent seed wall: constant batches, skimmer wake, slow crystal ripple, queued Lockdown (2026-12-08, cece/youthful-albattani-x0m2t2)
 
@@ -31240,6 +31290,12 @@ Branch `claude/atlas-petal-tip`. `MentorPetalTip` posts toast situation 500 (aut
 
 Branch `claude/atlas-maelstrom-ready`. Code only (MaelstromSceneView.hubWaitingOn fills the existing caption); no scene edit.
 - [ ] Maelstrom with 2+ pilots (MPPM virtual player is fine), finish a round. On the hub, one pilot presses READY: both screens' caption under READY reads "Waiting on: <the other pilot>". It returns to "The round starts as soon as every pilot is ready. No timer." if that pilot un-readies, and the round launches at once when the last pilot readies (no timer). Solo: the caption never changes.
+
+## Voyages: the port board keeps one job within reach (Loop Atlas voy.port hole 1, 2026-12-11)
+
+Branch `claude/atlas-port-easy-job`. Rules only (`VoyageRules.Board`); the headless voyage harness passes, not run in Unity.
+- [ ] Fresh profile (or delete the voyage save) > Voyages > the port board: at least one job card shows difficulty 2.
+- [ ] Sail a job at difficulty N (pick N on the voyage page) and succeed; back on the board, at least one job shows N or less. Fail one at a higher pick: the bar stays at N.
 ## The coop pair's rung on the scoreboard (Loop Atlas arc.social hole 4, 2026-12-11)
 
 Branch `claude/atlas-coop-rung`. `ScoreboardCoopRung` copies the scoreboard's mode line in code (110 px under it, below the banner's rule) and fills it from `BreathConfig.asset`'s coop lines; the ladder is kept in PlayerPrefs `coop.pair.ladder.v1`. Not run in Unity: refcompile only.
@@ -31259,3 +31315,47 @@ Branch `claude/atlas-whats-new-vessels`. A new top entry in `Assets/Resources/Wh
 Branch `claude/atlas-maelstrom-host-start`. Code only: the button is a copy of Ready made at runtime (no scene edit); place a real `startWithoutButton` in the Maelstrom scene if the copy sits badly.
 - [ ] Maelstrom with 2+ pilots (MPPM), finish a round or start fresh. One pilot readies, the other never does. After 60 s the HOST (only) sees "Start without them" by the Ready button; the guest never does. Pressing it launches the round at once.
 - [ ] In that round the unready pilot's hull flies itself (their sticks do nothing) for the whole game, scores for their team, and they are still in the party. Back in the hub the flag is gone: if they ready, the next round is theirs to fly.
+
+## 🔴 Breathing crystal: struts glide in symmetric sets and cages decide the states (2026-12-11, cece/upbeat-fermat-ex7sws, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-11: port the browser model's breathing crystal into the game, spawnable from the Spawn Matrix and with three of
+each element in its own cell (`Docs/ECOSYSTEM.md` 37.15). A new flora species played from one baked table; the quasicrystal flora is
+untouched. Not run in Unity. Verified outside it only: the bake's self-checks; the C# table and cursor against the Python reference;
+the flora, driver and cursor together under stand-ins (twelve crystals, a vandal, 0 B a frame); `unity_refcompile` clean for every
+changed file. Three shared hooks changed: `LifeForm.DiesWithoutSpindles`, `Flora.ElementArmsLeaves`, `PrismStateManager.SetAmbientDanger`
+(and an ambient danger now folds a shield it covers instead of shattering it).
+- [ ] Run BreathingCrystalTests in the Test Runner: all ten pass. Run QuasicrystalLabCellTests, QuasicrystalStarFieldTests and QuasicrystalPhasonTests: still all pass.
+- [ ] Menu_Main, Cell Selector: "Breathing Crystals" is offered, and Menu_Main still boots into the world it booted into before.
+- [ ] Open Breathing Crystals: twelve crystals grow one after another, about ten seconds each, three each of Charge, Mass, Space and Time, each element's three round one face of an icosahedron about the nucleus. None touches another, the nucleus or the membrane. No fauna appears. Note how long the twelfth takes and the frame rate while they grow.
+- [ ] The cell does not reach Frenzy (which would stop a destroyed strut regrowing): watch the phase in the HUD with all twelve grown.
+- [ ] One grown crystal, watched from outside along its five-fold axis (the line from the nucleus through its heart): struts set off five at a time and glide to their new places without turning; then three at a time; then two. No strut snaps, and none is left hanging off the lattice.
+- [ ] A glide close up: the strut leaves smoothly, eases into its place and stops there (the flight stamp). If it overshoots, stops short or jumps at the end, note which and by how much.
+- [ ] A rise and a sink close up: a strut comes out of a lattice node and one draws into a node and is gone, with no debris and no sound.
+- [ ] States: cages turn to shield and to danger only once their struts have arrived. A shield that drops folds back into its strut (no shards); a strut going from shield to danger folds too. All three states are on screen at once and each changes into both others over a lap (69 s).
+- [ ] The look of a shielded icosahedron: forty long octahedra meeting at its corners. If it reads as a tangle, say so; the cure is a shorter shield shape for this species, not built.
+- [ ] `breathe` in the HUD console reports the crystals, laps, struts and frames over budget. `breathe pace 0` holds every crystal still and everything settles; `breathe pace 4` is quick and still whole; `breathe off` stops the breathing and `breathe auto` gives it back to the config.
+- [ ] Spawn Matrix in the Barren cell: the Flora kingdom has a "Breathing Crystal" row with four element stations, each with an icon that looks like the crystal. Each station plants one crystal that grows and breathes; a fourth press on one element founds a new population.
+- [ ] Shoot struts out of a breathing crystal: they are destroyed as any flora prism, and regrow out of their nodes a few at a time. Kill its heart: the crystal dies as any plant and the driver forgets it (`breathe` counts one fewer).
+- [ ] Ride it with the Urchin: a strut that glides away under the Urchin lets it go as a destroyed one would; nothing throws an error.
+- [ ] Leave the cell mid-breath and enter another, then come back: no prism re-issued from the pool is drawn mid-flight, shielded or dangerous when it should not be.
+- [ ] Profiler, Breathing Crystals cell, all twelve grown: the `BreathingCrystals.Play` marker's time a frame (the budget is 1 ms), GC Alloc (expected 0 B from the driver), total frame time against the Barren cell, and `breathe`'s frames over budget after a minute. Then one crystal alone in Barren. On a phone or Switch 2 class device, the same. If twelve are too many, lower `newStrutsPerSecond`, `frameBudgetMs` or the pace in `Resources/BreathingCrystalConfig` and note what held.
+- [ ] Any cell with Mass or Charge flora of another species: their own armour and danger behave exactly as before (`ElementArmsLeaves` defaults on), and any plant with spindles still dies when it loses them all.
+
+## Stoat: the chase camera's three distances, and the straight slingshot 10% faster (2026-12-12)
+
+Branch `claude/stoat-chase-camera`. `Docs/Stoat/CONTROLS_PLAN.md` decision 18. Not run in Unity: Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor against B:'s `.rsp` (Unity's own references and defines), and a dotnet reflection runner ran `StoatAimTests.TheStraightSlingshot...` and the `StoatChaseCameraTests` that need no AssetDatabase (the others' numbers re-checked from the asset by hand). In the editor, with a gamepad, flying the Stoat:
+- [ ] EditMode: `StoatChaseCameraTests` (6) and `StoatAimTests` green.
+- [ ] Fly straight: the default chase, unchanged. Small left-stick corrections: the camera does not visibly move or pump.
+- [ ] Full-tilt RT tap (a 180 degree swing): the camera eases back (about x1.45) as the swing starts, never snaps, and eases back in over about a second after the throw. A swing cut short by a left-stick counter-push closes it sooner.
+- [ ] A hole on the nose line (straight slingshot): the view widens toward the hole (+12 degrees), the hull a little bigger; the speed at the hole reads about 116 u/s, faster than a turning swing.
+- [ ] The swing reticle reads at every distance. Pick an omni crystal: the Lookout's pull-back still wins and its reticle sizes right; close it: the chase comes back with no jump in the field of view.
+- [ ] Settings > field of view changed mid-flight: the new value sticks after a straight slingshot (no drift). Other vessels (e.g. Squirrel, Swordfish) fly with their camera unchanged.
+- [ ] Judge `turnDistanceScale` (1.45), `straightFieldOfViewAdd` (12) and `settleSeconds` (0.9) in `StoatChaseCameraConfig.asset`.
+
+## 🔴 Two Tumult players' pilots and a Raccoon species (2026-12-12, claude/tumult-friends-pilots, NOT COMPILED, NOT RUN IN EDITOR)
+
+`AnimalSpecies` gained `Raccoon = 90` (after `LastRollable`, so painted only; never rolled). The cloud session that
+made it worked in a sparse clone and could run neither `unity_refcompile` nor `gates.sh`.
+- [ ] The project compiles with `Raccoon = 90` in `Assets/_Scripts/Data/Inventory/AnimalSpecies.cs`; no switch over `AnimalSpecies` warns or throws on it.
+- [ ] Ark > Pilots: a crew holding Wythave (RAMPART, hedgehog and tardigrade) or Fenane (BANDIT, raccoon and raven) shows their avatar and opens their profile page with the full scene. Fenane's species line reads "Raccoon" and "Raven".
+- [ ] Daro is gone: no crew, picker or catalog entry asks for `Avatar_Daro` or `Scenes/Daro`, and nothing logs a missing sprite.

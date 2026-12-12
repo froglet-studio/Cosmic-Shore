@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-12-the-site-s-address-now-opens-the-new-atl-854b1b",
+  "to": "Garrett",
+  "by": "Shombith",
+  "date": "2026-12-12T13:37:26+00:00",
+  "area": "the atlas on our own servers (web/PORT.md, atlas-site.yml)",
+  "summary": "The site's address now opens the new atlas website (/app/); your classic page stays at /index.html, linked from the website's rail. atlas-site.yml also deploys twice a day and sets itself up (finds or makes the D1 database, finds tumult-api, pushes the Worker's secrets), and PORT.md's one-time setup became a 7-step Going live list.",
+  "why": "Shombith picked the new website as the front door and asked for auto-deploys on push and twice a day, like Tumult.",
+  "branch": "claude/project-thread-mmh0pj",
+  "pr": 2861,
+  "commit": "9616a1399",
+  "paths": [
+    ".github/workflows/atlas-site.yml",
+    "Docs/LoopAtlas/web/PORT.md",
+    "Docs/LoopAtlas/web/server/src/index.js",
+    "Docs/LoopAtlas/web/server/wrangler.toml"
+  ]
+}

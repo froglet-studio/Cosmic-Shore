@@ -33,7 +33,7 @@ Genes per vessel and genome. A dash is a genome the vessel has a verb for and no
 | Manta | 1 | 1 | 1 | 1 |
 | Meerkat | 1 | 1 | 1 | 1 |
 | Orca | 1 | 2 | 1 | 1 |
-| Rhino | 1 | - | 1 | 1 |
+| Rhino | 1 | 1 | 1 | 1 |
 | Scarab | 1 | 1 | 1 | 1 |
 | Serpent | 1 | 1 | 1 | 1 |
 | Shrike | 2 | 1 | 1 | 1 |
@@ -146,6 +146,7 @@ Genes per vessel and genome. A dash is a genome the vessel has a verb for and no
 | The windrow | Mass | mass_ahead, straight_ahead | `spoolBeforeField` share of top speed reached before the field (0.3 to 1 fraction); `throwHold` seconds a trigger is held to throw the field to one side (0.3 to 4 s) | The thrown prisms settle in a line inside the claim. |  | Proposed |
 | Straight spool | Time | straight_ahead, mass_ahead | `turnBudget` heading error accepted before turning (1 to 30 deg) | A gate is threaded at better than three quarters of top speed. | NEEDLE | Proposed |
 | The landslide | Space | rival_mass_ahead, straight_ahead | `fieldDensity` prisms in a field worth ploughing (5 to 200 count); `aimHold` seconds the trigger is held to aim the carry (0.3 to 4 s) | Carried prisms break rival prisms. | MANGER | Proposed |
+| The cruising gore | Charge | rival_on_line, rival_near | `goreMargin` share of the gore speed held above the rival's speed before committing to the ram (1 to 1.6 ratio) | A gore lands on a rival (a scored strike). |  | Proposed |
 
 ### Scarab
 

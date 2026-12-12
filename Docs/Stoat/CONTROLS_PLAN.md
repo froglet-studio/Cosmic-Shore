@@ -515,6 +515,157 @@ Yash confirmed the artifact and said "all recommended, let's play it", with two 
     - The aim eases over `aimEaseSeconds` (0.12 s): a stick slammed to the side and RT tapped in the same instant lays
       the hole a little short of the rim (92 % of the way out after 0.3 s), so a little under 180. Hold the stick a
       moment, or lower `aimEaseSeconds`.
+15. **The straight slingshot, 20 % faster again** (Yash, 2026-12-12: "the forward slingshot need to be more fast, by
+    20%"). The same number, the same ramp into the hole and the same fade after it.
+
+    | Number (`StoatSlingConfig.asset`) | Was | Now |
+    |---|---|---|
+    | `straightPassBonus` | 0.3 | 0.56 (1.3 x 1.2 = 1.56) |
+
+    | The straight pass | Before decision 14 | Decision 14 | Now |
+    |---|---|---|---|
+    | at the press | 67 u/s | 67 u/s | 67 u/s |
+    | at the hole, and thrown on | 67 u/s | 87 u/s | 105 u/s (x2.5 of cruise) |
+    | time from the press to the hole | 1.26 s | 1.1 s | about 1.0 s |
+
+    - The straight pass now all but matches a turning swing (106 u/s); it is still just under it. Past 0.58 the
+      straight pass would be the fastest thing the Stoat does.
+    - A half tilt gets its share (65 % straight: up to 36 % more on the way in). A hole at full tilt and every AI's
+      hole still get none, so the bent swings, the AI's races and the Regatta model are unchanged.
+16. **The left stick corrects a swing** (Yash, 2026-12-12: "IF we place a black hole in wrong place, and we are
+    slingshoting, then the left thumbstick should be able to recorrect our flight direction ... I dont want snappy,
+    jaggery experience, so do something smooth in control precise and fun").
+
+    **Why the stick could not do it before.** In a swing the hole turns the hull at about 174 degrees a second, and it
+    keeps pulling until IT has pulled its whole angle (up to 180), whatever the hull's heading is by then. The left
+    stick only added its own turn on top: 48 degrees a second x `swingSteerGain` 1.25 = 60 (90 on a fast flick,
+    `flickTurnMax` 1.5). So a full, held counter-push took a third off the turn at most, the hole never let go sooner,
+    and because the stick is eased a half push took off about a tenth. The stick fought the hole; it did not steer it.
+
+    **What it does now.** The stick's push along the swing's turn is read every frame, eased, and changes the angle
+    the hole pulls for:
+
+    | Number (`StoatSlingConfig.asset`, all new) | Value | What it does |
+    |---|---|---|
+    | `swingCorrectCut` | 0.3 | a full push AGAINST the turn takes this share of the hole's turn away: it lets go sooner |
+    | `swingCorrectAdd` | 0.15 | a full push WITH the turn adds this share |
+    | `swingCorrectEaseSeconds` | 0.18 | the correction follows the stick over this long |
+    | `swingCorrectDeadZone` | 0.1 | a push under this corrects nothing |
+    | `swingCorrectCurve` | 0.6 | under 1 gives a half push a fair share (the stick it reads is already eased) |
+
+    | A 180 degree swing, left stick held | Before | Now |
+    |---|---|---|
+    | hands off | 180 | 180 |
+    | full against | about 118 | about 83 (a little over half gone) |
+    | half against | about 162 | about 143 |
+    | full with | 180, a tighter circle | about 207 |
+
+    **Why it is smooth.** (1) The correction eases toward the stick over 0.18 s: one frame of a full jab moves it 9 %,
+    under 6 degrees of a full turn, so nothing happens in a frame. (2) An early end is the swing's ordinary throw: the
+    hull's turn rate dies away over `swingEaseSeconds` (0.2 s) and the swing's speed is kept as momentum, exactly as at
+    the end of any swing. (3) The throw is one-way, so the hull cannot flicker between the hole and free flight.
+    (4) After the throw the stick is already turning the hull the way it was pushed, so the exit carries on toward the
+    stick. Every swing starts uncorrected and eases in, so a stick already held does not jump it.
+
+    - A push up or down out of the swing's plane is not a correction; it steers as before (`swingSteerGain`).
+    - A straight slingshot turns 0 degrees, so there is nothing to correct; bent swings with the stick at rest fly
+      exactly as tuned. The AI's swings are never corrected.
+    - **To nudge:** `swingCorrectCut` (how forgiving: 0.5 leaves a third of the turn), `swingCorrectEaseSeconds` (lower
+      is quicker and sharper, higher is softer), `swingSteerGain` (how hard the stick itself turns you in a swing).
+    - Not flown. Two holes pulling opposite ways are not corrected.
+17. **The correction is stronger** (Yash, the same day, after flying decision 16: "if I setup a full 180 turn, then while
+    swinging the black hole, I can't stop earlier, it still turns me lot more than I want to. We need to increase the
+    strength of the correction").
+
+    **Why it could not stop.** The most a full counter-push took off was 30 % of the hole's turn, so pushing half way
+    round a 180 still left the hole pulling to 126; and after the hole let go, the turn coasted on for another 0.2 s
+    (about 35 degrees). Pushed with the hull 58 degrees round, it ended at about 121.
+
+    | Number (`StoatSlingConfig.asset`) | Was | Now | What it does |
+    |---|---|---|---|
+    | `swingCorrectCut` | 0.3 | 1 | a held full counter-push takes the whole of the hole's remaining turn: it lets go as soon as the eased correction gets there |
+    | `swingCorrectTailCut` (new) | none | 0.6 | after the throw, a full counter-push takes 60 % off the time the turn coasts on (0.2 -> 0.08 s) |
+    | `swingCorrectEaseSeconds` | 0.18 | 0.12 | the correction answers the stick sooner |
+    | `swingCorrectCurve` | 0.6 | 0.45 | a half push now gives half the correction (0.4 before) |
+
+    | A 180 degree swing, full counter-push started with the hull this far round | Decision 16 | Now |
+    |---|---|---|
+    | from the catch | ends about 83 | ends about 11 |
+    | 20 degrees | about 101 | about 44 |
+    | 58 degrees | about 121 | about 84 |
+    | 101 degrees | about 148 | about 125 |
+
+    (Stepped through with the shipped numbers, not measured in play.) What is left after the push, about 25 degrees,
+    is the hull's own turning momentum being eased out; taking that away too would be the snap Yash asked not to have.
+    A half push from 58 degrees ends about 105. It is still eased: one frame of a full jab moves the correction 13 %,
+    and the throw is still one-way. **To nudge:** `swingCorrectEaseSeconds` (lower stops sooner and sharper),
+    `swingCorrectTailCut` (higher stops sooner after the throw), `swingCorrectCurve` (lower gives a light push more).
+
+18. **The chase camera has three distances, and the straight slingshot is 10 % faster again** (Yash, 2026-12-12).
+    The default chase (`StoatCameraSettingsSO`) is unchanged. The camera pulls back while the Stoat turns, by how far
+    the turn goes, and pushes in on the straight slingshot. Most of the push-in comes from a wider view, so at the
+    fastest moment the player still sees ahead.
+
+    **What drives it.** In a swing the camera reads the swing's PLANNED turn: the hole's angle for the pass, with the
+    left stick's correction already in it (`StoatSlingExecutor.PlannedTurnDegrees`). So the camera starts opening when
+    the swing starts, not once the hull is already round, and a swing cut short by the stick closes it again. Any other
+    turn (the stick, the swing's coast after the throw) counts as its turn rate x `turnRateLookSeconds`. Two holes
+    pulling against each other fly straight, so they do not open it. The straight channel is the straight slingshot's
+    own ramp (`StraightPassBonus / straightPassBonus`, 0 at the press, 1 at the hole). Both channels ease toward their
+    target: 95 % of the way in `openSeconds` moving away from the default, in `settleSeconds` coming back. Only the
+    local player's own Stoat moves a camera (`CameraManager.ActiveRigFollowing`). No other vessel or mode changes.
+
+    | Number (`StoatChaseCameraConfig.asset`, all new) | Value | What it does |
+    |---|---|---|
+    | `turnDistanceScale` | 1.45 | the camera's distance at a full turn, x the default chase distance |
+    | `turnFullDegrees` | 180 | the turn that pulls it all the way back |
+    | `turnDeadZoneDegrees` | 20 | a turn under this moves nothing |
+    | `turnCurve` | 1.4 | above 1, a half turn pulls back less than half |
+    | `turnRateLookSeconds` | 0.5 | a turn that is not a planned swing counts as its rate x this |
+    | `straightFieldOfViewAdd` | 12 degrees | the view's widening at the hole of a fully straight slingshot |
+    | `straightDistanceScale` | 0.92 | the extra pull-in on top of the widening's own |
+    | `openSeconds` | 0.4 | easing away from the default chase |
+    | `settleSeconds` | 0.9 | easing back to it (slower, so quick corrections do not pump the camera) |
+
+    | The camera, at the default 90 degree view | Distance behind the hull | View | Hull on screen |
+    |---|---|---|---|
+    | default chase | about 14.8 u | 90 degrees | as framed |
+    | stick correction (60 degrees a second) | about 14.9 u (+0.9 %) | 90 | as framed |
+    | 90 degree swing | about 16.9 u (x1.14) | 90 | about 12 % smaller |
+    | 180 degree swing | about 21.5 u (x1.45) | 90 | about 31 % smaller |
+    | at the hole of a straight slingshot | about 11.0 u (x0.75) | 102 degrees | 8 % bigger, with more of the world round it |
+
+    The Stoat's chase keeps its hull the same size as the view widens (`framingFieldOfView` 68 moves the camera nearer
+    as the view widens). So the 12 degrees on its own bring the camera from 14.8 to 12.0 u, and the 0.92 pull-in makes
+    the hull itself 8 % bigger. Forecast from the shipped numbers, not measured in play.
+
+    | Number (`StoatSlingConfig.asset`) | Was | Now |
+    |---|---|---|
+    | `straightPassBonus` | 0.56 | 0.72 (1.56 x 1.1 = 1.716) |
+
+    | The straight pass | Decision 15 | Now |
+    |---|---|---|
+    | at the press | 67 u/s | 67 u/s |
+    | at the hole, and thrown on | 105 u/s | 116 u/s (x2.75 of cruise) |
+    | time from the press to the hole (85 u) | about 1.0 s | about 0.96 s |
+
+    - **The straight slingshot is now faster than a turning swing** (106 u/s), which Yash accepted in the brief. AI
+      holes are laid with Straight 0 and get none, so the AI's races and the Regatta model are unchanged
+      (`regatta_balance.py` re-run, below).
+    - **The Lookout still wins.** Its view is a spectate pose that replaces the chase pose while it is up, and the
+      camera fades the widening out as that pose blends in (`CustomCameraController.VesselFieldOfView`). Its reticle
+      reads the camera's live field of view, so it sizes itself correctly either way.
+    - **The swing reticle stays readable.** It hangs about 85-100 u ahead of the hull, so pulling the camera back by up
+      to 7 u at a 180 degree swing makes it about 6 % smaller on screen. A wider view makes it smaller still on the
+      straight slingshot, but it is nearer by then.
+    - **The hook** is one value on `CustomCameraController`, `VesselFieldOfViewAdd`, beside the existing
+      `VesselDistanceScale`. Both apply at the point of use and reset with the follow target. Whatever else sets the
+      field of view (the graphics setting, the third eye) keeps its own value underneath. No camera prefab or
+      `CameraSettingsSO` changed.
+    - **To nudge:** `turnDistanceScale` (how wide a 180 opens), `straightFieldOfViewAdd` (how much the straight
+      slingshot widens: at the default 90 degree view, 12 already reaches 102), `settleSeconds` (how long the camera
+      takes to come back; lower is tighter, higher is calmer through chained swings).
+    - Not flown. Only the editor can judge whether 102 degrees reads as speed or as a fish-eye on a phone screen.
 
 ---
 

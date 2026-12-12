@@ -1,7 +1,7 @@
 {
 "schema":1,
 "imported":"2026-12-11",
-"updated":"2026-12-11T02:44Z",
+"updated":"2026-12-11T13:26Z",
 "source":{
 "notion":{
 "tasks":"https://www.notion.so/2e640e33b3f5814798c3c2c1995c367b",
@@ -206,7 +206,7 @@
 "color":"#e8452c"
 }
 ],
-"next":1416,
+"next":1417,
 "people":[
 {
 "name":"Garrett",
@@ -218,7 +218,7 @@
 },
 {
 "name":"Shombith",
-"tasks":244
+"tasks":245
 },
 {
 "name":"Yash",
@@ -20207,6 +20207,31 @@
 ],
 "src":"https://app.notion.com/p/43140e33b3f58038a871ff9582b9f575",
 "from":"notion"
+},
+{
+"id":"T-mj1hdrweb5",
+"from":"atlas",
+"title":"Deploy the HDR-in-the-browser fix to www.froglet.games/play and check the bloom",
+"status":"Open",
+"priority":"1 - High",
+"cat":"website",
+"note":"HDR colours were not blooming in the browser Toybox: the Web profile starts on the Low preset, and Low cut HDR. The fix (PlatformProfileSO.keepHdr, on only for PlatformProfile_Web) is merged into bleeding-edge: PR #2748, merge 7075d855b0. The site still runs 0.3.0-web4 (commit ffe9dea06, hand-uploaded 2026-12-03).\n\nSteps:\n1. Check out bleeding-edge (7075d855b0 or later). In Unity: Build Profiles > Web > Switch Platform, then FrogletTools > Build > WebGL Toybox.\n2. With the R2 keys set: python3 Tools/Build/publish_toybox.py upload --root production --build-dir Builds/WebGLToybox --version 0.3.0-web5 --commit <sha>. Or try the toybox-publish.yml stage -> promote pipeline (it has never run).\n3. python3 Tools/Build/publish_toybox.py check --root https://pub-9f94c53ca4e4416fa39c5622426f1ccc.r2.dev/toybox must end 'All good'.\n4. On the site: crystal cores and glowing highlights bloom and keep their colour, as on PC High.\n5. Run the checklist entry 'The website keeps HDR...' in Docs/UNITY_VERIFICATION_CHECKLIST.md: two EditMode tests, the HDR camera target, fps on a weak laptop.\n6. If anything is wrong: publish_toybox.py rollback (back to 0.3.0-web4).\n\nNot compiled in Unity, never run in a browser. Full brief: the Home hub and Toybox hand-off on /swimlanes (Docs/Handoffs/H-20261211-home-toybox-fb58a0.json).",
+"who":[
+"Shombith"
+],
+"x":[
+"L:toybox"
+],
+"by":"u_iVUqhJucFKPI3xu1pL3R5g",
+"at":"2026-12-11T07:23:39Z",
+"n":1416,
+"log":[
+{
+"at":"2026-12-11T07:23:39Z",
+"by":"u_iVUqhJucFKPI3xu1pL3R5g",
+"did":"added"
+}
+]
 }
 ],
 "calls":[

@@ -58,6 +58,7 @@
     <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageArkRaceTests.cs" />
     <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageNeighboursTests.cs" />
     <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageScreensTests.cs" />
+    <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageEasyJobTests.cs" />
     <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageDepthTests.cs" Condition="Exists('../../../Assets/_Scripts/Tests/Editor/VoyageDepthTests.cs')" />
     <Compile Include="../../../Assets/_Scripts/Tests/Editor/VoyageDepthHarness.cs" Condition="Exists('../../../Assets/_Scripts/Tests/Editor/VoyageDepthHarness.cs')" />
   </ItemGroup>

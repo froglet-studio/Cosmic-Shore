@@ -437,6 +437,12 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ca61b1567dfb3899106d8164297aeb8b, type: 2}
     - {fileID: 11400000, guid: 2f647b4bda148d084ee766b8b37c7afb, type: 2}
     - {fileID: 11400000, guid: 7aaf85614e582a734b03e175255f98d2, type: 2}
+  - Name: Breathing Crystal
+    ElementConfigs:
+    - {fileID: 11400000, guid: 08f7d643ade02b9345bfc265cb3fd084, type: 2}
+    - {fileID: 11400000, guid: daff5cb08745bec18ebd623ff6196246, type: 2}
+    - {fileID: 11400000, guid: 3693b19bb72e2c8e5e2001fa91ca484d, type: 2}
+    - {fileID: 11400000, guid: 203c3c4ad5f76b5b817650722302ac15, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -606,6 +612,8 @@ MonoBehaviour:
     Description: "An untested alpine plant: A wavy leathery disc on a stub: a stub of three segments carrying one wide disc of seven broad jittered blades held almost flat. Each element is its own plant."
   - Species: GlacierMouse
     Description: "An untested alpine plant: A free-rolling moss ball: fourteen tips thrown out on every side of its axis, wandering and wearing small whorls, so the plant is a fuzzy puff. Each element is its own plant."
+  - Species: Breathing Crystal
+    Description: "One whole crystal of about 2,800 struts on a lattice that never repeats. Its struts glide between places in sets of five, three and two; closed cages turn to shield and danger."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
