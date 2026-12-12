@@ -47,6 +47,8 @@ STATIC = [
     ('economy_catalog', 'Tools/Build/author_economy_catalog.py', ['--check']),
     ('economy_catalog_self_test', 'Tools/Build/author_economy_catalog.py', ['--self-test']),
     ('colour_set_catalog', 'Tools/Build/author_colour_set_catalog.py', ['--check']),
+    ('ecology_species_catalog', 'Tools/Build/author_ecology_species_catalog.py', ['--check']),
+    ('ecology_species_catalog_self_test', 'Tools/Build/author_ecology_species_catalog.py', ['--self-test']),
     ('colour_set_catalog_self_test', 'Tools/Build/author_colour_set_catalog.py', ['--self-test']),
     ('gamelist_scenes', 'Tools/Build/check_gamelist_scenes.py', []),
     # Every arcade card is playable in exactly one Maelstrom intensity tier (Garrett, 2026-11-16;
