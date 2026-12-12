@@ -118,6 +118,7 @@ namespace CosmicShore.Gameplay
             ReleaseTierTrailHolds();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD.ClearStats(TrailDiagSection);
+            CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD.ClearStats(CellDiagSection);
 #endif
         }
 
@@ -392,6 +393,7 @@ namespace CosmicShore.Gameplay
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         const string TrailDiagSection = "Trail";
+        const string CellDiagSection = "Cell";
 #endif
 
         /// <summary>The <c>diag</c> overlay's Trail rows (development players and the editor only): the
@@ -408,6 +410,7 @@ namespace CosmicShore.Gameplay
                 // Say why instead of hiding the section: a missing row reads as "not built", not "no vessel".
                 CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD.SetStat(TrailDiagSection, "Cell prisms", "n/a (no local vessel)");
                 CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD.SetStat(TrailDiagSection, "Trail held", "n/a");
+                CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD.ClearStats(CellDiagSection);
                 return;
             }
 
@@ -421,6 +424,10 @@ namespace CosmicShore.Gameplay
             CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD.SetStat(TrailDiagSection, "Cell prisms", count + limit);
             CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD.SetStat(TrailDiagSection, "Trail held",
                 _tierHeld.Contains(controller) ? "YES (paused by the tier trail policy)" : "no");
+
+            // The cell's census (phase, volume against its ladder, prisms by source, fauna): where each biome settles.
+            if (cell) cell.PublishCensus(CellDiagSection);
+            else CosmicShore.Utility.PerformanceBenchmark.DiagnosticsHUD.ClearStats(CellDiagSection);
 #endif
         }
 
