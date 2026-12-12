@@ -617,27 +617,27 @@ Yash confirmed the artifact and said "all recommended, let's play it", with two 
 
     | Number (`StoatChaseCameraConfig.asset`, all new) | Value | What it does |
     |---|---|---|
-    | `turnDistanceScale` | 1.45 | the camera's distance at a full turn, x the default chase distance |
-    | `turnFullDegrees` | 180 | the turn that pulls it all the way back |
-    | `turnDeadZoneDegrees` | 20 | a turn under this moves nothing |
-    | `turnCurve` | 1.4 | above 1, a half turn pulls back less than half |
+    | `turnDistanceScale` | 1.9 (was 1.45) | the camera's distance at a full turn, x the default chase distance |
+    | `turnFullDegrees` | 150 (was 180) | the turn that pulls it all the way back |
+    | `turnDeadZoneDegrees` | 8 (was 20) | a turn under this moves nothing |
+    | `turnCurve` | 1 (was 1.4) | 1 = straight line; above 1, a half turn pulls back less than half |
     | `turnRateLookSeconds` | 0.5 | a turn that is not a planned swing counts as its rate x this |
-    | `straightFieldOfViewAdd` | 12 degrees | the view's widening at the hole of a fully straight slingshot |
-    | `straightDistanceScale` | 0.92 | the extra pull-in on top of the widening's own |
-    | `openSeconds` | 0.4 | easing away from the default chase |
+    | `straightFieldOfViewAdd` | 20 degrees (was 12) | the view's widening at the hole of a fully straight slingshot |
+    | `straightDistanceScale` | 0.82 (was 0.92) | the extra pull-in on top of the widening's own |
+    | `openSeconds` | 0.3 (was 0.4) | easing away from the default chase |
     | `settleSeconds` | 0.9 | easing back to it (slower, so quick corrections do not pump the camera) |
 
     | The camera, at the default 90 degree view | Distance behind the hull | View | Hull on screen |
     |---|---|---|---|
     | default chase | about 14.8 u | 90 degrees | as framed |
-    | stick correction (60 degrees a second) | about 14.9 u (+0.9 %) | 90 | as framed |
-    | 90 degree swing | about 16.9 u (x1.14) | 90 | about 12 % smaller |
-    | 180 degree swing | about 21.5 u (x1.45) | 90 | about 31 % smaller |
-    | at the hole of a straight slingshot | about 11.0 u (x0.75) | 102 degrees | 8 % bigger, with more of the world round it |
+    | stick turn (60 degrees a second) | about 16.9 u (x1.14) | 90 | about 12 % smaller |
+    | 90 degree swing | about 22.5 u (x1.52) | 90 | about 34 % smaller |
+    | 150 degree swing or more | about 28.1 u (x1.9) | 90 | about 47 % smaller |
+    | at the hole of a straight slingshot | about 8.5 u (x0.57) | 110 degrees | 22 % bigger, with more of the world round it |
 
     The Stoat's chase keeps its hull the same size as the view widens (`framingFieldOfView` 68 moves the camera nearer
-    as the view widens). So the 12 degrees on its own bring the camera from 14.8 to 12.0 u, and the 0.92 pull-in makes
-    the hull itself 8 % bigger. Forecast from the shipped numbers, not measured in play.
+    as the view widens). So the 20 degrees on their own bring the camera from 14.8 to 10.4 u, and the 0.82 pull-in makes
+    the hull itself 22 % bigger. Forecast from the shipped numbers, not measured in play.
 
     | Number (`StoatSlingConfig.asset`) | Was | Now |
     |---|---|---|
@@ -656,16 +656,20 @@ Yash confirmed the artifact and said "all recommended, let's play it", with two 
       camera fades the widening out as that pose blends in (`CustomCameraController.VesselFieldOfView`). Its reticle
       reads the camera's live field of view, so it sizes itself correctly either way.
     - **The swing reticle stays readable.** It hangs about 85-100 u ahead of the hull, so pulling the camera back by up
-      to 7 u at a 180 degree swing makes it about 6 % smaller on screen. A wider view makes it smaller still on the
+      to 13 u at a 150 degree swing makes it about 12 % smaller on screen. A wider view makes it smaller still on the
       straight slingshot, but it is nearer by then.
     - **The hook** is one value on `CustomCameraController`, `VesselFieldOfViewAdd`, beside the existing
       `VesselDistanceScale`. Both apply at the point of use and reset with the follow target. Whatever else sets the
       field of view (the graphics setting, the third eye) keeps its own value underneath. No camera prefab or
       `CameraSettingsSO` changed.
     - **To nudge:** `turnDistanceScale` (how wide a 180 opens), `straightFieldOfViewAdd` (how much the straight
-      slingshot widens: at the default 90 degree view, 12 already reaches 102), `settleSeconds` (how long the camera
+      slingshot widens: at the default 90 degree view, 20 reaches 110), `settleSeconds` (how long the camera
       takes to come back; lower is tighter, higher is calmer through chained swings).
-    - Not flown. Only the editor can judge whether 102 degrees reads as speed or as a fish-eye on a phone screen.
+    - **Raised the same day (Yash, 2026-12-12, after flying it):** "I don't see it working... increase it a little
+      more." The first numbers (x1.14 at a 90 degree swing, +12 degrees and x0.92 on the straight) were too small to
+      notice. The hook was checked and is wired. The numbers above are the raised ones; each row says what it was.
+    - Not flown at the raised numbers. Only the editor can judge whether 110 degrees reads as speed or as a fish-eye on a
+      phone screen.
 
 ---
 
