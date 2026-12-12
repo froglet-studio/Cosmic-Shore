@@ -73,6 +73,20 @@ test('files are only for roster people with View: strangers see the roster page,
   assert.equal(r.headers.get('X-Robots-Tag'), 'noindex');
 });
 
+test('the address opens the website (HOME) for roster people; the classic page stays at /index.html', async () => {
+  const w = world({ HOME: '/app/' });
+  let r = await w.call('GET', '/');
+  assert.equal(r.status, 302);
+  assert.match(r.headers.get('Location'), /^\/signin\?back=/);
+  r = await w.call('GET', '/', { token: 'tview' });
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get('Location'), '/app/');
+  r = await w.call('GET', '/index.html', { token: 'tview' });
+  assert.equal(r.status, 200);
+  r = await world().call('GET', '/', { token: 'tview' });
+  assert.equal(r.status, 200);
+});
+
 test('sign-in keeps a checked token in an HttpOnly cookie and refuses one tumult-api does not know', async () => {
   const w = world();
   let r = await w.call('POST', '/auth/session', { body: { token: 'nope' } });
