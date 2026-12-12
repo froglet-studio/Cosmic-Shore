@@ -11931,3 +11931,24 @@ an offline simulation the screen's thread drew from its generator's numbers (no 
 
 **Merge order once approved:** #2655, then #2699, #2701, #2703, #2704; #2705 after #2699; #2649 then #2700. Nothing
 merges without Shombith's go.
+
+### 268.14 Rev 189, tab Profile Cards: your picks gathered on one page (2026-12-12)
+
+**Asked** (Shombith, 2026-12-12, by voice): "clean up Frogma first and put all the things that I selected inside
+Frogma in a page ... the last page that I was using ... I'm gonna go over them again and you can propose what you're
+missing." He tested `ui-checks-before-bleeding-edge` and did not like it; the builds do not match the boards.
+
+**On the canvas:** the Profile Cards tab opens on a new section at its top, "Rev 189 - Your picks", three to a row: the
+card (R182A Standard, R183D Fracture band, R184A Nocturne, R185B Depth), the screens (R186 Custom, Intro, Score,
+Profile, Seen; R187A Home chip), the rewards (R186 Rewards and RewardTypes, R169C Cards, R173Sheet), and
+**R189Missing** (`rounds/r189_picks.py`): what no board draws yet (one Welcome reward granting a Welcome title, then
+Customize showing how to pick; a beginner's card and a no-title card; the line-up on the loading screen; the arena
+scoreboard; the ten-in-a-row and ladder step rewards; locked titles with how to earn them; phone and gamepad).
+R169C and R173Sheet moved from the Rewards tab, R187A from Home Profile Card. Every other board on Profile Cards moved
+down, unchanged, below the section.
+
+**Why the builds did not match** (told to Shombith 2026-12-12): no real Unity frame was ever compared (every proof was
+a drawing from the code's numbers); the card was re-made as a hand-written shader and drew different art (profile
+icon and the vessel's menu icon, not the full-body pilot and the hull render); his account holds no titles, so every
+screen showed an empty state no board drew; the screen threads made about 15 changes from the boards on their own;
+Unity has Chakra Petch Regular and SemiBold only (the boards use Bold). Amoebius is not in this path.

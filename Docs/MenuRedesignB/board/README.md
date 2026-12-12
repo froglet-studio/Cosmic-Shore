@@ -2,7 +2,7 @@
 
 <!-- frogma.py readme: generated below, edit the text above -->
 
-Copied on 2026-12-09 from canvas version `1796842361-3f56` of **Frogma v2**: Rev 51 to Rev 188, 449 boards on 23 tabs. The canvas opens on the tab `profile-cards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
+Copied on 2026-12-12 from canvas version `1797074557-063f` of **Frogma v2**: Rev 51 to Rev 189, 450 boards on 23 tabs. The canvas opens on the tab `profile-cards`. Refresh with `python3 .claude/skills/frogma/frogma.py pull --src <dir the Artifact read saved> --version <v>`.
 
 ## Tabs, rounds and boards (newest first)
 
@@ -609,14 +609,12 @@ Copied on 2026-12-09 from canvas version `1796842361-3f56` of **Frogma v2**: Rev
 - `R173Pilot.dc.html` (not copied yet) - Rev 173 Pilot - Pilots: four cards, each with its own reveal (after sign-in) - interactive
 - `R173Artifact.dc.html` (not copied yet) - Rev 173 Artifact - Artifacts: four cards, each with its own reveal (after a quest) - interactive
 - `R173Notes.dc.html` (not copied yet) - Rev 173 Notes - notes: the rarity ladder, the four reveals, what is a placeholder
-- `R173Sheet.dc.html` (not copied yet) - Rev 173 Sheet - Sheet: every card face up, three kinds by four rarities
 
 #### Rev 169 - The reward popup: anywhere in the app shell, after a game, sign-in, a quest or an action, four ways
 
 - `R169Compare.dc.html` (not copied yet) - Rev 169 - one Epic reward in each option, and the four headers
 - `R169A.dc.html` (not copied yet) - Rev 169 A - Halo: one reward at a time on a stage of light rings (recommended) - interactive
 - `R169B.dc.html` (not copied yet) - Rev 169 B - Drawer: every reward in a side drawer, rows slide open - interactive
-- `R169C.dc.html` (not copied yet) - Rev 169 C - Cards: dealt face down, rarity on the back, turned one by one - interactive
 - `R169D.dc.html` (not copied yet) - Rev 169 D - Band: a toast that waits, then a band across the screen - interactive
 - `R169Notes.dc.html` (not copied yet) - Rev 169 - notes: what each option does, how rarity reads, when it opens
 
@@ -666,6 +664,10 @@ Copied on 2026-12-09 from canvas version `1796842361-3f56` of **Frogma v2**: Rev
 
 ### Tab: Profile Cards  (`profile-cards`)
 
+#### Rev 189 - Your picks: the card, the title screens and the rewards, in one place
+
+- [`R189Missing.dc.html`](R189Missing.dc.html) - Rev 189 Missing - what the picks don't cover yet
+
 #### Rev 188 - Built: the title screens beside their boards, for approval or edits
 
 - [`R188Compare.dc.html`](R188Compare.dc.html) - Rev 188 - Overview: all seven builds, their PRs and the merge order
@@ -676,6 +678,10 @@ Copied on 2026-12-09 from canvas version `1796842361-3f56` of **Frogma v2**: Rev
 - [`R188Profile.dc.html`](R188Profile.dc.html) - Rev 188 Profile - Profile Record tab: your card and record
 - [`R188Home.dc.html`](R188Home.dc.html) - Rev 188 Home - Home chip: your title on the main menu
 - [`R188Rewards.dc.html`](R188Rewards.dc.html) - Rev 188 Rewards - Rewards: welcome, training, first win, on a roll, title rewards
+
+#### Rev 187 - The Home pilot chip shows your title card, four ways
+
+- `R187A.dc.html` (not copied yet) - Rev 187 A - Title plate: the chip becomes a wide plate on the card's own face and border (recommended)
 
 #### Rev 186 - The five title screens with the finished card (A Standard, Nocturne rarity, Depth ground)
 
@@ -690,16 +696,16 @@ Copied on 2026-12-09 from canvas version `1796842361-3f56` of **Frogma v2**: Rev
 
 #### Rev 185 - Better Common and Rare, and an upgraded ground under every tier
 
+- [`R185B.dc.html`](R185B.dc.html) - Rev 185 B - Depth: caustic light moving through the face
 - [`R185Compare.dc.html`](R185Compare.dc.html) - Rev 185 - Common and Rare before and after, three ways
 - [`R185A.dc.html`](R185A.dc.html) - Rev 185 A - Lantern: light from the top, vignette, grain (recommended)
-- [`R185B.dc.html`](R185B.dc.html) - Rev 185 B - Depth: caustic light moving through the face
 - [`R185C.dc.html`](R185C.dc.html) - Rev 185 C - Etched: a pattern per tier
 - [`R185Notes.dc.html`](R185Notes.dc.html) - Rev 185 - notes: Common and Rare, and the ground under every tier
 
 #### Rev 184 - Rarity as a colour set: the rarity inside the card, the theme outside, on D's band
 
-- [`R184Compare.dc.html`](R184Compare.dc.html) - Rev 184 - one card in four colour sets
 - [`R184A.dc.html`](R184A.dc.html) - Rev 184 A - Nocturne: the default set (recommended)
+- [`R184Compare.dc.html`](R184Compare.dc.html) - Rev 184 - one card in four colour sets
 - [`R184B.dc.html`](R184B.dc.html) - Rev 184 B - Neon Noir
 - [`R184C.dc.html`](R184C.dc.html) - Rev 184 C - Ukiyo-e
 - [`R184D.dc.html`](R184D.dc.html) - Rev 184 D - Nacre
@@ -707,17 +713,17 @@ Copied on 2026-12-09 from canvas version `1796842361-3f56` of **Frogma v2**: Rev
 
 #### Rev 183 - Rarity borders with effects: cold to fire, four ways
 
+- [`R183D.dc.html`](R183D.dc.html) - Rev 183 D - Fracture: a band of steel, ice, then lava with live cracks
 - [`R183Compare.dc.html`](R183Compare.dc.html) - Rev 183 - Epic and Legendary borders side by side
 - [`R183A.dc.html`](R183A.dc.html) - Rev 183 A - Living edge: the effect runs the whole way round (recommended)
 - [`R183B.dc.html`](R183B.dc.html) - Rev 183 B - Corners: the effect gathers at the corners
 - [`R183C.dc.html`](R183C.dc.html) - Rev 183 C - Aura: mist and snow, heat and rising flame, over the card
-- [`R183D.dc.html`](R183D.dc.html) - Rev 183 D - Fracture: a band of steel, ice, then lava with live cracks
 - [`R183Notes.dc.html`](R183Notes.dc.html) - Rev 183 - notes: the effects, the colours, what to pick
 
 #### Rev 182 - The banner card, redrawn: four new card designs to confirm before the screens
 
-- [`R182Compare.dc.html`](R182Compare.dc.html) - Rev 182 - the four cards side by side, big and small
 - [`R182A.dc.html`](R182A.dc.html) - Rev 182 A - Standard: a tall Apex-style banner, the pilot on a horizon, the title in its own type, three trackers (recommended)
+- [`R182Compare.dc.html`](R182Compare.dc.html) - Rev 182 - the four cards side by side, big and small
 - [`R182B.dc.html`](R182B.dc.html) - Rev 182 B - Cover: the title in giant type behind the pilot, like a magazine cover
 - [`R182C.dc.html`](R182C.dc.html) - Rev 182 C - ID plate: a landscape card, pilot window on the left, the title large on the right
 - [`R182D.dc.html`](R182D.dc.html) - Rev 182 D - Vessel first: the favourite hull fills the card, the pilot in a medallion
@@ -730,6 +736,14 @@ Copied on 2026-12-09 from canvas version `1796842361-3f56` of **Frogma v2**: Rev
 - [`R175C.dc.html`](R175C.dc.html) - Rev 175 C - Locker: every title as a plate grouped by family, locked ones say how to earn them, the card pinned right
 - [`R175D.dc.html`](R175D.dc.html) - Rev 175 D - Front and back: the card as others see it and its back with your record, edited from a drawer
 - [`R175Notes.dc.html`](R175Notes.dc.html) - Rev 175 - notes: what each option changes, what is shared, what differs from the build
+
+#### Rev 173 - Reward cards, C picked: omni crystals, pilots and artifacts at Common, Rare, Epic and Legendary, each with its own reveal
+
+- `R173Sheet.dc.html` (not copied yet) - Rev 173 Sheet - Sheet: every card face up, three kinds by four rarities
+
+#### Rev 169 - The reward popup: anywhere in the app shell, after a game, sign-in, a quest or an action, four ways
+
+- `R169C.dc.html` (not copied yet) - Rev 169 C - Cards: dealt face down, rarity on the back, turned one by one - interactive
 
 ### Tab: Match Intro  (`match-intro`)
 
@@ -757,7 +771,6 @@ Copied on 2026-12-09 from canvas version `1796842361-3f56` of **Frogma v2**: Rev
 #### Rev 187 - The Home pilot chip shows your title card, four ways
 
 - `R187Compare.dc.html` (not copied yet) - Rev 187 - Today's chip, A at the four rarities, C at rest and unfolded, and notes
-- `R187A.dc.html` (not copied yet) - Rev 187 A - Title plate: the chip becomes a wide plate on the card's own face and border (recommended)
 - `R187B.dc.html` (not copied yet) - Rev 187 B - Mini card: the whole card, small and upright, in the corner
 - `R187C.dc.html` (not copied yet) - Rev 187 C - Ribbon: today's chip kept, the card's title band under it, tap unfolds the card
 - `R187D.dc.html` (not copied yet) - Rev 187 D - Showcase: the card large, turned a little in 3D like a card on a stand
