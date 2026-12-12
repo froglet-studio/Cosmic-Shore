@@ -189,6 +189,7 @@
     volumeAbove: 55,         // PrismscapeTopology.VolumeAbove
     scapeOwned: 0,           // lab: 0 = flora are another domain's (HostileTerrainSpeed), 1 = they are yours
     contactDist: 1.5,        // lab: hull surface to prism box distance that counts as contact (the game uses colliders)
+    floraElement: 0,         // lab: which element's flora are grown (0 Time / Charge, 1 Mass, 2 Space): their sizes differ
   };
   // Round 2 opens on Garrett's pick ("Same as flying", decision log) with the proposed assists switched on.
   const ROUND2 = { scheme: 4, curveCarry: 1, edgeMode: 1, cornerRound: 1 };
@@ -240,6 +241,7 @@
     ['Proposals', 'twinYawArc', 45, 180, 5, 'Twin-stick side arc (deg)', 'Scheme Twin-stick: how far off the rail full right stick sideways looks.'],
     ['Proposals', 'twinPitchArc', 15, 90, 5, 'Twin-stick lift arc (deg)', 'Scheme Twin-stick: how far away from the rail full right stick up looks.'],
     ['Proposals', 'latchRadius', 2, 10, 0.5, 'Latch distance (lab, u)', 'Hull centre to rail axis at which you latch on. The game uses the colliders.'],
+    ['Surface', 'floraElement', 0, 2, 1, 'Flora element: 0 Time/Charge, 1 Mass, 2 Space', 'Grows every flora at that element\'s sizes (LeafSize, LatticeScale, the fitted Borromean plates). The census reads density, so the same species can read 2D at Time and 0D at Mass.'],
     ['Surface', 'scapeOwned', 0, 1, 1, 'Flora are yours (lab)', '0: flora belong to another domain, so you roll them at HostileTerrainSpeed (20 u/s). 1: your own domain, FriendlyTerrainSpeed (300).'],
     ['Surface', 'surfFriendly', 20, 400, 10, 'Own-surface speed (u/s)', 'Prefab BlockscapeFollower.FriendlyTerrainSpeed.'],
     ['Surface', 'surfHostile', 5, 300, 5, 'Rival-surface speed (u/s)', 'Prefab BlockscapeFollower.HostileTerrainSpeed. Flora and other domains\' walls roll at this.'],
@@ -507,6 +509,7 @@
 
   function layWake(w, h) {
     if (w.drill === 'test' || w.t < 2) return;                                   // prefab TrailSpawner startDelay 2
+    if (Math.abs(h.speed) < 1) return;                                           // a parked hull lays nothing
     if (h.lastLay && len(sub(h.p, h.lastLay)) < STEP) return;
     const gapped = !h.lastLay || len(sub(h.p, h.lastLay)) > 4 * STEP || !h.layRail || h.layRail.pts.length >= 140;
     if (gapped) {
@@ -718,16 +721,29 @@
     return null;
   }
 
-  // ---- The flora's sizes, read from bleeding-edge (see each src). Sizes are world units; scale is the prism's full
-  // x, y, z with z the plate normal. PLACEHOLDER_FLORA
-  const FLORA = {
-    gyroid: { period: 60, spacing: 6, radius: 42, scale: [5, 5, 1.2], src: 'GyroidFlora' },
-    schwarzP: { period: 60, spacing: 6, radius: 42, scale: [5, 5, 1.2], src: 'SchwarzPFlora' },
-    borromean: { radius: 40, spacing: 6, scale: [5, 5, 1.2], src: 'BorromeanFlora' },
-    quasicrystal: { radius: 30, edge: 7, scale: [3, 3, 3], src: 'QuasicrystalFlora' },
-    nested: { period: 60, spacing: 6, radius: 34, levels: [-0.9, -0.45, 0, 0.45, 0.9], strutShare: 0.25, scale: [5, 5, 1.2], src: 'NestedGyroidFlora' },
-    spawnGyroid: { period: 80, spacing: 7, radius: 46, scale: [6, 6, 1.5], src: 'SpawnableGyroid' },
-  };
+  // ---- The flora's sizes, read from bleeding-edge, per element (Charge = Time everywhere). World units; scale is the
+  // prism's full x, y, z = its LeafSize (the plant root sits at scale 1), z the plate normal. `nn` is the measured
+  // nearest-neighbour spacing of the game's own tables; the lab's copies are sampled to that spacing.
+  //  gyroid:   Assets/_SO_Assets/Lifeforms/Gyroid Flora <El>.asset LeafSize + LatticeScale; period 120 x LS
+  //            (NestedGyroidTemplate.cs:13); bond = |GyroidBondMate DeltaPosition| x separationDistance 3, NN 7.79 x LS.
+  //  schwarzP: SchwarzP Flora <El>.asset; prefab periodScale 60 -> period 60 x LS; ResolveLevel level 2, NN 5.45 x LS.
+  //  borromean: the fitted plates and spacings in BorromeanSurfaceData.cs:3070-3097 (they override LeafSize).
+  //  quasicrystal: QuasicrystalAssembler.cs:126 edge = 24 x LS; one prism per EDGE, +X along it, centre at the midpoint.
+  //  nested:   NestedGyroidConfig.asset CellSize 240 x LS, SheetCount 7, TMax 1.2; leaf = gyroid leaf x 240/120.
+  const ELEMENTS = ['Time / Charge', 'Mass', 'Space'];
+  const FLORA_BY_EL = [
+    { gyroid: { period: 120, nn: 7.79, scale: [9, 3.4, 1.5] }, schwarzP: { period: 60, nn: 5.45, scale: [4.72, 2.92, 1] },
+      borromean: { nn: 6.14, plantR: 55.6, scale: [4.66849, 2.76242, 0.70626] }, quasicrystal: { edge: 24, scale: [22, 1, 1] },
+      nested: { period: 240, nn: 15.58, scale: [18, 6.8, 3] } },
+    { gyroid: { period: 251.9, nn: 16.35, scale: [5.759, 2.175, 0.959] }, schwarzP: { period: 162.1, nn: 14.7, scale: [3.02, 1.868, 0.639] },
+      borromean: { nn: 11.82, plantR: 107.1, scale: [2.99601, 1.77279, 0.45324] }, quasicrystal: { edge: 46.46, scale: [14.08, 0.64, 0.64] },
+      nested: { period: 503.8, nn: 32.7, scale: [11.5, 4.35, 1.92] } },
+    { gyroid: { period: 382.8, nn: 24.85, scale: [40, 1, 1] }, schwarzP: { period: 300, nn: 27.3, scale: [30, 0.5, 0.5] },
+      borromean: { nn: 13.68, plantR: 110.9, scale: [12.97785, 1.52681, 0.45967] }, quasicrystal: { edge: 48, scale: [44, 0.7, 0.7] },
+      nested: { period: 765.6, nn: 49.7, scale: [80, 2, 2] } },
+  ];
+  const NESTED_LEVELS = [-1.2, -0.8, -0.4, 0, 0.4, 0.8, 1.2];   // NestedGyroidLattice.cs:552, SheetCount 7, TMax 1.2
+
   // =====================================================================================
   // (3b) PRISMSCAPES: every prism you can touch belongs to a SCAPE (its container or its plant).
   // DimensionOf, both ride kernels and every rule check below read only this data, never the view.
@@ -776,108 +792,143 @@
     }
     return out;
   }
-  // Icosahedral quasilattice by cut-and-project from Z^6 (window: a ball, radius 1 in edge units).
+  // Icosahedral quasilattice by cut-and-project from Z^6: vertices whose perpendicular image falls in the window, and
+  // the EDGES between vertices one basis step apart. Unit edge; cached (every element scales the same lattice).
+  let QL_CACHE = null;
   function quasilattice(radiusEdges) {
+    if (QL_CACHE && QL_CACHE.r >= radiusEdges) return QL_CACHE;
     const n3 = (v) => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
     const raw = (q) => [[1, q, 0], [-1, q, 0], [0, 1, q], [0, -1, q], [q, 0, 1], [-q, 0, 1]];
-    const E = raw(PHI).map(n3), Ep = raw(-1 / PHI).map(n3), K = Math.ceil(radiusEdges) + 1, out = [], n = [0, 0, 0, 0, 0, 0];
-    const rec = (i) => {
-      if (i === 6) {
-        const a = [0, 0, 0], b = [0, 0, 0];
-        for (let j = 0; j < 6; j++) if (n[j]) for (let d = 0; d < 3; d++) { a[d] += n[j] * E[j][d]; b[d] += n[j] * Ep[j][d]; }
-        if (len(b) < 1 && len(a) < radiusEdges) out.push(a);
-        return;
+    const E = raw(PHI).map(n3), Ep = raw(-1 / PHI).map(n3), K = Math.ceil(radiusEdges) + 1, W = 1.4, pts = [], keys = new Map(), n = [0, 0, 0, 0, 0, 0];
+    const rec = (i, a, b) => {
+      if (i === 6) { if (len(b) < W && len(a) < radiusEdges) { keys.set(n.join(','), pts.length); pts.push(a); } return; }
+      for (let v = -K; v <= K; v++) {
+        n[i] = v; const a2 = add(a, mul(E[i], v)), b2 = add(b, mul(Ep[i], v));
+        if (len(b2) > W + (6 - i - 1) * K * 0.6 + 2) continue;          // loose prune: the rest cannot bring perp back
+        rec(i + 1, a2, b2);
       }
-      for (let v = -K; v <= K; v++) { n[i] = v; rec(i + 1); }
     };
-    rec(0);
-    return out;
+    rec(0, [0, 0, 0], [0, 0, 0]);
+    const edges = [];
+    for (const [k, i] of keys) { const nn = k.split(',').map(Number); for (let j = 0; j < 6; j++) { nn[j]++; const o = keys.get(nn.join(',')); nn[j]--; if (o != null) edges.push([i, o]); } }
+    QL_CACHE = { r: radiusEdges, pts, edges };
+    return QL_CACHE;
   }
 
   // ---- The scapes. `expect` is what the design says (Garrett, 2026-12-12: gyroid, Borromean and Schwarz-P are
   // 2D; quasicrystal and nested gyroid are 3D). `declare` is how the game knows: a Trail container's authored
-  // Dimension, an ILayeredPrismscape owner, or nothing (the census decides). FLORA holds the sizes read from the game.
-  function scapeSpecs() {
-    const F = FLORA, out = [];
-    const tpmsPlant = (S, f, rnd) => sampleLevel(S, 0, f.period, f.spacing, f.radius, (q) => len(q) < f.radius, rnd);
-    out.push({ id: 'gyroid', name: 'Gyroid flora', expect: 2, declare: 'census', dom: 'flora', centre: [-900, 40, -900],
-      src: F.gyroid.src, build: (rnd) => tpmsPlant(TPMS.gyroid, F.gyroid, rnd).map((o) => mkPrism(o.p, o.n, [0, 1, 0], F.gyroid.scale, { trueN: o.n })) });
-    out.push({ id: 'schwarzP', name: 'Schwarz-P flora', expect: 2, declare: 'census', dom: 'flora', centre: [-600, 40, -900],
-      src: F.schwarzP.src, build: (rnd) => tpmsPlant(TPMS.schwarzP, F.schwarzP, rnd).map((o) => mkPrism(o.p, o.n, [0, 1, 0], F.schwarzP.scale, { trueN: o.n })) });
-    out.push({ id: 'borromean', name: 'Borromean flora', expect: 2, declare: 'census', dom: 'flora', centre: [-300, 40, -900],
-      src: F.borromean.src, build: (rnd) => borromeanPlant(F.borromean, rnd) });
-    out.push({ id: 'quasicrystal', name: 'Quasicrystal flora', expect: 3, declare: 'census', dom: 'flora', centre: [0, 40, -900],
-      src: F.quasicrystal.src, build: () => quasilattice(F.quasicrystal.radius / F.quasicrystal.edge).map((a) => { const p = mul(a, F.quasicrystal.edge), n = len(p) > 1e-6 ? norm(p) : [0, 1, 0]; return mkPrism(p, n, [0, 1, 0], F.quasicrystal.scale, { trueN: null }); }) });
-    out.push({ id: 'nested', name: 'Nested gyroid flora', expect: 3, declare: 'layered', dom: 'flora', centre: [300, 40, -900],
-      src: F.nested.src, build: (rnd) => nestedPlant(F.nested, rnd) });
+  // Dimension, an ILayeredPrismscape owner, or nothing (the census decides). FLORA_BY_EL holds the sizes read from the game.
+  function scapeSpecs(el) {
+    const F = FLORA_BY_EL[el == null ? (P.floraElement | 0) : el], T0 = FLORA_BY_EL[0], out = [];
+    // A COLONY patch (the census sees neighbouring plants too): 9 spacings in radius, a few hundred prisms.
+    const tpms = (S, f, rnd, flip) => sampleLevel(S, 0, f.period, f.nn, f.nn * 9, (q) => len(q) < f.nn * 9, rnd).map((o) => {
+      const z = flip ? norm(cross(o.n, [rnd() - 0.5, rnd() - 0.5, rnd() - 0.5])) : o.n;
+      return mkPrism(o.p, z, [0, 1, 0], f.scale, { trueN: o.n });
+    });
+    const elName = ELEMENTS[el == null ? (P.floraElement | 0) : el];
+    out.push({ id: 'gyroid', row: 1, name: 'Gyroid flora', expect: 2, declare: 'census', dom: 'flora', src: 'GyroidFlora, ' + elName, build: (rnd) => tpms(TPMS.gyroid, F.gyroid, rnd) });
+    out.push({ id: 'schwarzP', row: 1, name: 'Schwarz-P flora', expect: 2, declare: 'census', dom: 'flora', src: 'SchwarzPFlora, ' + elName, build: (rnd) => tpms(TPMS.schwarzP, F.schwarzP, rnd) });
+    out.push({ id: 'borromean', row: 1, name: 'Borromean flora', expect: 2, declare: 'census', dom: 'flora', src: 'BorromeanFlora, ' + elName + ' (three-disc stand-in)', build: (rnd) => borromeanPlant(F.borromean, rnd) });
+    out.push({ id: 'quasicrystal', row: 1, name: 'Quasicrystal flora', expect: 3, declare: 'census', dom: 'flora', src: 'QuasicrystalFlora, ' + elName,
+      rideUncertain: true, note: 'A volume of thin struts: the marble\'s floor is each strut\'s +Z, and the game poses the strut by its bond (+X) only. The lab turns +Z outward; how the game rolls it about the bond was not read, so the Ride column here is a question, not a verdict.', build: () => quasiStruts(F.quasicrystal, 4) });
+    out.push({ id: 'nested', row: 1, name: 'Nested gyroid flora', expect: 3, declare: 'layered', dom: 'flora', src: 'NestedGyroidFlora, ' + elName, build: (rnd) => nestedPlant(F.nested, rnd) });
     // Containers that DECLARE their dimension (the spawnables and cell environments do this on bleeding-edge).
-    out.push({ id: 'spawnGyroid', name: 'Spawnable gyroid (Trail: Surface)', expect: 2, declare: 2, dom: 'mine', centre: [600, 40, -900],
-      src: 'SpawnableGyroid.cs:77 new Trail { Dimension = Surface }', build: (rnd) => tpmsPlant(TPMS.gyroid, F.spawnGyroid, rnd).map((o) => mkPrism(o.p, o.n, [0, 1, 0], F.spawnGyroid.scale, { trueN: o.n })) });
-    out.push({ id: 'cellBlock', name: 'Cell environment block (Trail: Volume)', expect: 3, declare: 3, dom: 'flora', centre: [900, 40, -900],
+    out.push({ id: 'spawnGyroid', row: 2, name: 'Spawnable gyroid (Trail: Surface)', expect: 2, declare: 2, dom: 'mine',
+      src: 'SpawnableGyroid.cs:77 new Trail { Dimension = Surface } (sizes: the Time gyroid flora\'s)', build: (rnd) => tpms(TPMS.gyroid, T0.gyroid, rnd) });
+    out.push({ id: 'cellBlock', row: 2, name: 'Cell environment block (Trail: Volume)', expect: 3, declare: 3, dom: 'flora',
       src: 'CellEnvironmentSpawnableBase.cs:209 new Trail { Dimension = Volume }', build: () => gridBlock([5, 5, 5], 7, [3, 3, 3]) });
-    out.push({ id: 'ruins', name: 'Ruins (a Trail of one each)', expect: 0, declare: 'each', dom: 'flora', centre: [-900, 40, -1250],
+    out.push({ id: 'ruins', row: 2, name: 'Ruins (a Trail of one each)', expect: 0, declare: 'each', dom: 'flora',
       src: 'SkeinController.Ruins.cs: each ruin prism laid into a trail of its own', build: (rnd) => { const o = []; for (let i = 0; i < 14; i++) { const p = [(rnd() - 0.5) * 120, (rnd() - 0.5) * 50, (rnd() - 0.5) * 120]; o.push(mkPrism(p, [rnd() - 0.5, rnd() - 0.5, rnd() - 0.5], [0, 1, 0], [4, 4, 8])); } return o; } });
-    out.push({ id: 'wall', name: 'Flat wall (Trail: Surface)', expect: 2, declare: 2, dom: 'mine', centre: [-500, 40, -1250],
+    out.push({ id: 'wall', row: 2, name: 'Flat wall (Trail: Surface)', expect: 2, declare: 2, dom: 'mine',
       src: 'a breach / breakwater wall, declared Surface', build: () => wallGrid(12, 8, 6, [5, 5, 1.5]) });
     // PLANTED defects: each must read FAIL, or the checks are blind.
-    out.push({ id: 'plantTrail', name: 'Planted: wall in a default Trail', expect: 2, declare: 1, dom: 'mine', centre: [-100, 40, -1250], planted: 'kernel',
+    out.push({ id: 'plantTrail', row: 2, name: 'Planted: wall in a default Trail', expect: 2, declare: 1, dom: 'mine', planted: 'kernel',
       src: 'new Trail() with no Dimension: Trail.Dimension defaults to 1D (Trail.cs:26)', build: () => wallGrid(12, 8, 6, [5, 5, 1.5]) });
-    out.push({ id: 'plantNormals', name: 'Planted: gyroid with Z along the surface', expect: 2, declare: 'census', dom: 'flora', centre: [300, 40, -1250], planted: 'normals',
-      src: 'a shell whose prisms were posed on their bonds, not on the normal', build: (rnd) => tpmsPlant(TPMS.gyroid, F.gyroid, rnd).map((o) => { const t = norm(cross(o.n, [rnd() - 0.5, rnd() - 0.5, rnd() - 0.5])); return mkPrism(o.p, t, [0, 1, 0], F.gyroid.scale, { trueN: o.n }); }) });
+    out.push({ id: 'plantNormals', row: 2, name: 'Planted: gyroid with Z along the surface', expect: 2, declare: 'census', dom: 'flora', planted: 'normals',
+      src: 'a shell whose prisms were posed on their bonds, not on the normal', build: (rnd) => tpms(TPMS.gyroid, T0.gyroid, rnd, true) });
     return out;
   }
   function wallGrid(nx, ny, gap, s) { const o = []; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) o.push(mkPrism([(i - (nx - 1) / 2) * gap, (j - (ny - 1) / 2) * gap, 0], [0, 0, 1], [0, 1, 0], s, { trueN: [0, 0, 1] })); return o; }
   function gridBlock(n, gap, s) { const o = []; for (let k = 0; k < n[2]; k++) for (let j = 0; j < n[1]; j++) for (let i = 0; i < n[0]; i++) { const p = [(i - (n[0] - 1) / 2) * gap, (j - (n[1] - 1) / 2) * gap, (k - (n[2] - 1) / 2) * gap]; o.push(mkPrism(p, len(p) > 1e-6 ? norm(p) : [0, 0, 1], [0, 1, 0], s, { trueN: null })); } return o; }
   // Borromean stand-in: three mutually perpendicular golden ellipses (the canonical rings), each spanned by its own
-  // disc and the discs merged at the plate spacing. The game's membrane is ONE genus-1 surface fitted offline
-  // (BorromeanSurfaceData); this keeps its size, its spacing and its being a shell, not its exact shape.
+  // disc, merged at the fitted plate spacing. The game's membrane is ONE genus-1 surface fitted offline
+  // (BorromeanSurfaceData, 360 sites at Time and Mass); the discs are sized to hold the same number of plates at the same
+  // spacing, so its density (what the census reads) is the game's, its exact shape is not.
   function borromeanPlant(f, rnd) {
-    const a = f.radius, b = f.radius / PHI, axes = [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[0, 1, 0], [0, 0, 1], [1, 0, 0]], [[0, 0, 1], [1, 0, 0], [0, 1, 0]]];
+    const a = f.nn * 7.33, b = a / PHI, axes = [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[0, 1, 0], [0, 0, 1], [1, 0, 0]], [[0, 0, 1], [1, 0, 0], [0, 1, 0]]];
     const pts = [];
     for (const [u, v, n] of axes) {
-      for (let x = -a; x <= a; x += f.spacing * 0.5) for (let y = -b; y <= b; y += f.spacing * 0.5) {
-        const jx = x + (rnd() - 0.5) * f.spacing * 0.4, jy = y + (rnd() - 0.5) * f.spacing * 0.4;
+      for (let x = -a; x <= a; x += f.nn * 0.5) for (let y = -b; y <= b; y += f.nn * 0.5) {
+        const jx = x + (rnd() - 0.5) * f.nn * 0.4, jy = y + (rnd() - 0.5) * f.nn * 0.4;
         if ((jx / a) ** 2 + (jy / b) ** 2 > 1) continue;
         const p = add(mul(u, jx), mul(v, jy));
-        if (pts.some((q) => len(sub(q.p, p)) < f.spacing * 0.92)) continue;
+        if (pts.some((q) => len(sub(q.p, p)) < f.nn * 0.92)) continue;
         pts.push({ p, n });
       }
     }
     return pts.map((o) => mkPrism(o.p, o.n, [0, 1, 0], f.scale, { trueN: o.n }));
   }
+  // Quasicrystal: the icosahedral quasilattice's EDGES, one strut prism each (+X along the edge, centre at its
+  // midpoint), out to `radiusEdges`. A ball window of radius 1.4 (unit basis) matches the game's numbers: nearest strut
+  // midpoints 0.526 edges apart, census at Mass 12 (game 12), at Time and Space ~336 (game ~390).
+  function quasiStruts(f, radiusEdges) {
+    const V = quasilattice(radiusEdges + 1, true), out = [];
+    for (const e of V.edges) {
+      const mid = mul(lerp3(V.pts[e[0]], V.pts[e[1]], 0.5), f.edge);
+      if (len(mid) > radiusEdges * f.edge) continue;
+      const along = norm(sub(V.pts[e[1]], V.pts[e[0]])), out0 = len(mid) > 1e-6 ? norm(mid) : [0, 1, 0];
+      let z = perpTo(out0, along); if (len(z) < 1e-3) z = perpTo([0, 1, 0], along);
+      out.push(mkPrism(mid, norm(z), along, [f.scale[1], f.scale[0], f.scale[2]], { trueN: null }));   // the bond is the box's long axis (local Y here, the game's X)
+    }
+    return out;
+  }
   // Nested gyroid: sheets G = t_i (stack coordinate 2i), each sheet's +Z pointing UP the stack (toward larger t),
   // stitched by struts along the gradient (stack 2i + 1). ILayeredPrismscape.TryGetStackCoordinate reads exactly this.
   function nestedPlant(f, rnd) {
-    const out = [], k = 2 * Math.PI / f.period, S = TPMS.gyroid;
-    f.levels.forEach((t, i) => {
-      const sheet = sampleLevel(S, t, f.period, f.spacing, f.radius, (q) => len(q) < f.radius, rnd);
+    // One plant is one octagon tile through the stack (radius ~53 u at Time); the patch is a little more than that.
+    const out = [], k = 2 * Math.PI / f.period, S = TPMS.gyroid, R = 0.3 * f.period, thick = 1.6 * f.period / 240, levels = NESTED_LEVELS;
+    levels.forEach((t, i) => {
+      const sheet = sampleLevel(S, t, f.period, f.nn, R, (q) => len(q) < R, rnd);
       for (const o of sheet) {
         out.push(mkPrism(o.p, o.n, [0, 1, 0], f.scale, { trueN: o.n, stack: 2 * i }));
-        if (i + 1 < f.levels.length && rnd() < f.strutShare) {           // a strut up the gradient line to the next sheet
+        if (i + 1 < levels.length && rnd() < 0.1) {                      // a fibre strut up the gradient line to the next sheet
           let q = o.p;
-          for (let it = 0; it < 8; it++) { const u = mul(q, k), v = S.f(u[0], u[1], u[2]) - f.levels[i + 1], g = mul(S.g(u[0], u[1], u[2]), k), g2 = dot(g, g); if (g2 < 1e-9) break; q = sub(q, mul(g, v / g2)); }
+          for (let it = 0; it < 8; it++) { const u = mul(q, k), v = S.f(u[0], u[1], u[2]) - levels[i + 1], g = mul(S.g(u[0], u[1], u[2]), k), g2 = dot(g, g); if (g2 < 1e-9) break; q = sub(q, mul(g, v / g2)); }
           const d = sub(q, o.p), L = len(d);
-          if (L > 0.5 && L < f.spacing * 2.5 && dot(d, o.n) > 0) out.push(mkPrism(lerp3(o.p, q, 0.5), d, [0, 1, 0], [f.scale[0] * 0.5, f.scale[1] * 0.5, L * 0.8], { trueN: null, stack: 2 * i + 1 }));
+          if (L > 0.5 && L < f.nn * 2.5 && dot(d, o.n) > 0) out.push(mkPrism(lerp3(o.p, q, 0.5), d, [0, 1, 0], [thick, thick, L * 0.8], { trueN: null, stack: 2 * i + 1 }));
         }
       }
     });
     return out;
   }
 
-  let SCAPE_CACHE = null;
-  function buildScapes() {
-    if (SCAPE_CACHE) return SCAPE_CACHE;
-    const prisms = [], scapes = [];
-    for (const spec of scapeSpecs()) {
-      const rnd = mulberry32(spec.id.length * 7919 + 17), local = spec.build(rnd), sc = Object.assign({}, spec, { idx: scapes.length, list: [] });
-      for (const pr of local) { pr.p = add(pr.p, spec.centre); pr.sc = sc.idx; pr.i = prisms.length; sc.list.push(pr.i); prisms.push(pr); }
-      let r = 0; for (const i of sc.list) r = Math.max(r, len(sub(prisms[i].p, spec.centre)));
-      sc.radius = r; scapes.push(sc);
+  const SCAPE_CACHE = {};
+  // Build every scape for the current flora element, lay them out in two rows north of the rails (flora, then the
+  // declared containers and the planted defects), and index them. Cached per element.
+  function buildScapes(el) {
+    el = el == null ? (P.floraElement | 0) : el;
+    if (SCAPE_CACHE[el]) return SCAPE_CACHE[el];
+    const prisms = [], scapes = [], built = [];
+    for (const spec of scapeSpecs(el)) {
+      const rnd = mulberry32(spec.id.length * 7919 + 17 + el), local = spec.build(rnd);
+      let r = 0; for (const pr of local) r = Math.max(r, len(pr.p) + pr.ext / 2);
+      built.push({ spec, local, r });
     }
-    const grid = { cell: 16, m: new Map() };
+    for (const row of [1, 2]) {
+      const items = built.filter((b) => b.spec.row === row), gap = 90, width = items.reduce((a, b) => a + 2 * b.r, 0) + gap * (items.length - 1);
+      const zRow = row === 1 ? -950 - Math.max(...items.map((b) => b.r)) : -950 - 2 * Math.max(...built.filter((b) => b.spec.row === 1).map((b) => b.r)) - 160 - Math.max(...items.map((b) => b.r));
+      let x = -width / 2;
+      for (const b of items) { b.centre = [x + b.r, 40 + b.r * 0.3, zRow]; x += 2 * b.r + gap; }
+    }
+    for (const b of built) {
+      const sc = Object.assign({}, b.spec, { idx: scapes.length, list: [], centre: b.centre, radius: b.r, el });
+      for (const pr of b.local) { pr.p = add(pr.p, b.centre); pr.sc = sc.idx; pr.i = prisms.length; sc.list.push(pr.i); prisms.push(pr); }
+      scapes.push(sc);
+    }
+    const maxExt = Math.max(...prisms.map((pr) => pr.ext)), grid = { cell: Math.max(16, maxExt * 1.5), m: new Map() };
     for (const pr of prisms) { const k = gkey(grid, pr.p); if (!grid.m.has(k)) grid.m.set(k, []); grid.m.get(k).push(pr.i); }
-    SCAPE_CACHE = { prisms, scapes, grid, dims: null, dimKey: '' };
-    return SCAPE_CACHE;
+    SCAPE_CACHE[el] = { el, prisms, scapes, grid, dims: null, dimKey: '' };
+    return SCAPE_CACHE[el];
   }
   function gkey(g, p) { return Math.floor(p[0] / g.cell) + ',' + Math.floor(p[1] / g.cell) + ',' + Math.floor(p[2] / g.cell); }
   // PrismSpatialIndex.QuerySphere: every prism whose centre lies within r of p (the prism itself included).
@@ -1061,7 +1112,8 @@
       out.stackUp = 100 * up / sheets.length; out.stackNext = 100 * nextOK / sheets.length; out.stackOK = out.stackUp >= 95 && out.stackNext >= 95;
     } else out.stackOK = true;
     out.ride = rideTest(SC, sc);
-    out.rideOK = out.ride.ok;
+    out.rideOK = sc.rideUncertain ? true : out.ride.ok;
+    if (sc.rideUncertain) out.ride.uncertain = true;
     out.pass = out.readsOK && out.kernelOK && out.normalsOK && out.reachOK && out.stackOK && out.rideOK;
     return out;
   }
@@ -1079,7 +1131,7 @@
       const t = norm(perpTo(pr.y, n));
       w.h = newHull(add(pr.p, mul(n, pr.s[2] / 2 + HULL_R + 0.5)), add(t, mul(n, -0.2))); w.h.speed = 10;
       simStep(w, DT, {});
-      if (!w.h.surf && !w.h.ride) { res.mode = 'did not latch'; return; }
+      if (!w.h.surf && !w.h.ride) { res.mode = D[c] === 0 ? 'refused: the prism reads 0D' : 'did not latch'; return; }
       res.mode = w.h.surf ? 'marble' : 'rail';
       let stack0 = w.h.surf ? w.h.surf.stack : null, prevStack = stack0;
       run(w, 6, (ww) => {
@@ -1404,7 +1456,7 @@
     const spikeMesh = new THREE.InstancedMesh(new THREE.ConeGeometry(0.4, 4, 4), new THREE.MeshBasicMaterial({ color: 0xfff1a8 }), 400); spikeMesh.count = 0; scene.add(spikeMesh);
     let camPos = null, camUp = new THREE.Vector3(0, 1, 0);
     // Prismscapes: one instanced mesh per scape, coloured by measured dimension or by owner.
-    const unitBox = new THREE.BoxGeometry(1, 1, 1), scapeMeshes = []; let scapeKey = '';
+    const unitBox = new THREE.BoxGeometry(1, 1, 1), scapeMeshes = []; let scapeKey = '', builtFor = null;
     const DIM_COL = [0x8a969c, 0x2fa9c9, 0x6fe0a0, 0xb48cff], m4 = new THREE.Matrix4(), col = new THREE.Color();
     const groundBox = new THREE.LineSegments(new THREE.EdgesGeometry(unitBox), new THREE.LineBasicMaterial({ color: 0xffd36e })); groundBox.matrixAutoUpdate = false; scene.add(groundBox);
     const normalArrow = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(), 9, 0xffd36e, 2.2, 1.4); scene.add(normalArrow);
@@ -1415,6 +1467,10 @@
       for (const m of scapeMeshes) m.visible = !!SC;
       labels.forEach((l) => { l.hidden = !SC; });
       if (!SC) return;
+      if (builtFor !== SC) {
+        for (const m of scapeMeshes) { scene.remove(m); m.material.dispose(); m.dispose && m.dispose(); }
+        scapeMeshes.length = 0; for (const l of labels) l.remove(); labels.length = 0; scapeKey = ''; builtFor = SC;
+      }
       if (!scapeMeshes.length) {
         for (const sc of SC.scapes) {
           const mesh = new THREE.InstancedMesh(unitBox, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0.1 }), sc.list.length);
@@ -1568,7 +1624,8 @@
     for (const [, key, , , step] of SPEC) { const o = outputs[key]; if (!o || !o.out.isConnected) continue; o.out.textContent = fmt(P[key], step); o.out.classList.toggle('changed', Math.abs(P[key] - SHIPPED[key]) > 1e-9); o.out.title = 'shipped ' + SHIPPED[key] + ' · yours ' + P[key]; }
     $('meta').textContent = 'round ' + LAB.round + ' · ' + SCHEMES[P.scheme | 0].short + (SCHEMES[P.scheme | 0].chosen ? ' (Garrett\'s pick' + (ASSISTS.some((k) => P[k] !== SHIPPED[k]) ? ' + assists)' : ')') : P.scheme ? ' (proposal)' : ' (as built)');
   }
-  function setParam(key, v) { P[key] = v; lsSet(LS_KEY, P); refreshDiff(); if (key === 'scheme') { $('schemeSel').value = String(v); $('touch').querySelector('#padR').hidden = !(PLATFORM.device === 'phone' && SCHEMES[v].aim === 'twin'); if (dockShown === 'Controls') showDock('Controls'); } }
+  function setParam(key, v) { P[key] = v; lsSet(LS_KEY, P); refreshDiff();
+    if (key === 'floraElement' && W.SC) { if (W.h.surf) leaveSurface(W, false); W.SC = buildScapes(); lastChecks = null; if (bottomShown === 'Prismscapes') showBottom('Prismscapes'); } if (key === 'scheme') { $('schemeSel').value = String(v); $('touch').querySelector('#padR').hidden = !(PLATFORM.device === 'phone' && SCHEMES[v].aim === 'twin'); if (dockShown === 'Controls') showDock('Controls'); } }
 
   for (const s of SCHEMES) { const o = document.createElement('option'); o.value = s.id; o.textContent = s.name; $('schemeSel').appendChild(o); }
   $('schemeSel').value = String(P.scheme); $('schemeSel').onchange = () => { setParam('scheme', +$('schemeSel').value); $('schemeSel').blur(); };
@@ -1639,6 +1696,9 @@
     ['Every bend is steered by hand.', 'The rail moves you along its curve, but Same as flying never turns your nose with it, so the nose drifts off a 200 u bend and the thumb holds 0.81 of full stick to keep up. Curve carry turns the hull with the rail\'s own turn each frame: 0.01 stick, and hands-off the nose stays ahead.', 'Thumb load, Bend hands-off %'],
     ['Going over a box edge bumps you 0.6 u.', 'The game rides the exact box support: 1.5 u out on a face, 2.12 u over a corner, with a kink in the middle of each face. Rounding the corners (proposal) makes the trip round the rail a circle.', 'Edge bump u'],
     ['Carve costs a little aim; lean costs time to the underside.', 'Carve rolls you while you look across the rail, so aiming 40 deg off it while grinding drifts you round: skilled aim 1.3 s (0.9 without). Carve stops past 45 deg, so wide aims are untouched. Lean leaves aim alone (1.0 s) but only works while you look along the rail, so you drift out of it: 3.2 s to the underside against carve\'s 1.6 s.', 'Aim s, To underside s'],
+    ['Mass flora are mostly unrideable; the census reads density, and Mass plates are small for their spacing.', 'Flora carry no Trail (Prism.Initialize sets it null), so all but the nested gyroid are classified by the census: neighbours within 3 x the prism\'s largest LeafSize. At Mass sizes that radius is SHORTER than the spacing for Schwarz-P (9.1 u radius, 14.7 u spacing) and Borromean (9.0 u, 11.8 u): every prism reads 0D and the Urchin is refused. The Mass gyroid reads 0D on about two prisms in three. Time / Charge reads as designed for all five.', 'Prismscapes: element matrix'],
+    ['Two species read the wrong dimension at some elements.', 'Quasicrystal at Mass reads 2D, not 3D: its 14 u struts give a 42 u census radius on a 46 u lattice (about 12 neighbours). A Space gyroid colony reads 3D on 44% of its prisms: its 40 u plates give a 120 u census radius on a 25 u spacing. Both still roll the same marble, so the ride is unchanged; anything else that reads the dimension (AI, scoring, labels) sees the wrong one.', 'Prismscapes: Reads as'],
+    ['The Mass nested gyroid has gaps the marble cannot reach across.', 'Its plates are 11.5 u across but its sheets sit ~33 u apart on the sheet and ~24 u apart through the stack, while the marble looks for ground within 2.5 x 11.5 + 2 = 31 u. In the lab copy 94 prisms have no neighbour in reach and the sheet breaks into 52 islands. Uncertain: the game fits plate clearance and may shrink plates further.', 'Prismscapes: Reach (Surface > Flora element = 1)'],
     ['The marble flies off your OWN surfaces.', 'BlockscapeFollower turns its floor round a sheet\'s rim at normalTrackingRate 5/s. At the flora\'s speed (HostileTerrainSpeed 20 u/s) that holds the sheet; at 60 u/s the rider is out of reach of its ground prism 21% of the time on a flat wall, and at your own surfaces\' 300 u/s 93%. Surface tab: normal and hover tracking at 40/s hold a sheet even at 300.', 'Prismscapes: Ride (try Surface > Own-surface speed)'],
   ];
   // What reading the shipped code says is wrong. Each claim is checked by a scorecard column.
@@ -1688,7 +1748,13 @@
     return box;
   }
   let lastChecks = null;
-  function checkAllScapes() { const SC = buildScapes(); return SC.scapes.map((sc) => ({ sc, r: checkScape(SC, sc) })); }
+  function checkAllScapes(el) { const SC = buildScapes(el); return SC.scapes.map((sc) => ({ sc, r: checkScape(SC, sc) })); }
+  let lastMatrix = null;
+  function elementMatrix() {        // the five flora at each element's sizes: what the census reads and whether it rides
+    const rows = {};
+    for (let el = 0; el < 3; el++) for (const { sc, r } of checkAllScapes(el)) if (sc.row === 1) (rows[sc.id] = rows[sc.id] || { name: sc.name, expect: sc.expect, cells: [] }).cells[el] = r;
+    return Object.values(rows);
+  }
   function scapesPanel() {
     const box = el('div');
     const intro = el('p', 'hint', 'Every prism you can touch belongs to a prismscape, and its DIMENSION decides what touching it does: 0D is refused, 1D is a rail, 2D and 3D are rolled like a marble (a 3D volume is ridden on its skin, which is locally a 2D surface; a layered one, the nested gyroid, lets you climb through its sheets). Go to any of them from the header. Colour the prisms by: ');
@@ -1698,6 +1764,25 @@
     const p = el('p'); const b = el('button', 'btn primary', 'Check every prismscape');
     p.append(b, el('span', 'hint', '  the game\'s own rules on the lab\'s copies of them; your Surface numbers apply. Planted rows must FAIL.'));
     box.appendChild(p);
+    // The element matrix first: the same five species at Time, Mass and Space sizes.
+    const mh = el('h3', null, 'The flora at every element\'s sizes'); box.appendChild(mh);
+    const mp = el('p'); const mb = el('button', 'btn', 'Check all three elements'); mp.append(mb, el('span', 'hint', '  same rules, each element\'s LeafSize and spacing (Charge = Time). Each cell: what the prisms read as, then PASS or FAIL on every column below.')); box.appendChild(mp);
+    const mw = el('div', 'scroll'), mt = el('table'); mw.appendChild(mt); box.appendChild(mw);
+    const mfill = (rows) => {
+      mt.replaceChildren(); const hr = el('tr'); for (const h of ['Flora', 'Design'].concat(ELEMENTS)) hr.appendChild(el('th', null, h)); mt.appendChild(hr);
+      for (const row of rows) {
+        const tr = el('tr'); tr.appendChild(el('td', null, row.name)); tr.appendChild(el('td', null, DIM_SHORT[row.expect]));
+        row.cells.forEach((r) => {
+          const hist = r.hist.map((v, i) => v ? DIM_SHORT[i] + ' ' + Math.round(100 * v / r.n) + '%' : '').filter(Boolean).join(' · ');
+          const why = [!r.readsOK && 'reads', !r.kernelOK && 'kernel', !r.reachOK && 'reach', !r.stackOK && 'stack', !r.rideOK && 'ride'].filter(Boolean).join(', ');
+          const td = el('td', r.pass ? 'status-ok' : 'worst', hist + ' · ' + (r.pass ? 'PASS' : 'FAIL (' + why + ')')); tr.appendChild(td);
+        });
+        mt.appendChild(tr);
+      }
+    };
+    mb.onclick = () => { mb.disabled = true; mb.textContent = 'Checking...'; setTimeout(() => { const t0 = performance.now(); lastMatrix = elementMatrix(); mfill(lastMatrix); mb.disabled = false; mb.textContent = 'Check all three elements (' + ((performance.now() - t0) / 1000).toFixed(1) + ' s)'; }, 30); };
+    if (lastMatrix) mfill(lastMatrix);
+    box.appendChild(el('h3', null, 'Every prismscape in the world now (flora at ' + ELEMENTS[P.floraElement | 0] + '; change it in Surface)'));
     const wrap = el('div', 'scroll'), t = el('table'); wrap.appendChild(t); box.appendChild(wrap);
     const fill = (rows) => {
       t.replaceChildren();
@@ -1706,7 +1791,7 @@
         const tr = el('tr'), ok = (b) => b ? 'status-ok' : 'worst';
         const histTxt = r.hist.map((v, i) => v ? DIM_SHORT[i] + ' ' + Math.round(100 * v / r.n) + '%' : '').filter(Boolean).join(' · ');
         const how = sc.declare === 'census' ? 'census (no declaration)' : sc.declare === 'layered' ? 'layered plant (ILayeredPrismscape)' : sc.declare === 'each' ? 'a Trail of one per prism' : 'Trail declares ' + DIM_SHORT[sc.declare];
-        const ride = r.ride.note || (r.ride.mode === 'marble' ? 'crossed ' + r.ride.crossed + ', lost ' + r.ride.lostPct.toFixed(0) + '%, hover err ' + r.ride.hoverErr.toFixed(2) + (sc.declare === 'layered' ? ', climbs ' + r.ride.climbs : '') : r.ride.mode === 'rail' ? 'slid as a RAIL' + (r.ride.railHop ? ', hops up to ' + r.ride.railHop.toFixed(0) + ' u' : '') : r.ride.mode);
+        const ride = (r.ride.uncertain ? '? ' : '') + (r.ride.note || (r.ride.mode === 'marble' ? 'crossed ' + r.ride.crossed + ', lost ' + r.ride.lostPct.toFixed(0) + '%, hover err ' + r.ride.hoverErr.toFixed(2) + (sc.declare === 'layered' ? ', climbs ' + r.ride.climbs : '') : r.ride.mode === 'rail' ? 'slid as a RAIL' + (r.ride.railHop ? ', hops up to ' + r.ride.railHop.toFixed(0) + ' u' : '') : r.ride.mode)) + (r.ride.uncertain ? ' (not counted: see note)' : '');
         const cells = [
           [sc.name + ' (' + r.n + ')', ''], [DIM_SHORT[sc.expect] + ' ' + DIM[sc.expect], ''], [how, 'hint'],
           [histTxt, ok(r.readsOK)], [r.kernels, ok(r.kernelOK)],
@@ -1716,6 +1801,7 @@
           [ride, ok(r.rideOK)],
         ];
         for (const [v, c] of cells) tr.appendChild(el('td', c, v));
+        tr.title = sc.src + (sc.note ? '. ' + sc.note : '');
         const vd = sc.planted ? (r.pass ? 'PASS: the checks are blind' : 'FAIL, as planted') : r.pass ? 'PASS' : 'FAIL';
         tr.appendChild(el('td', (sc.planted ? !r.pass : r.pass) ? 'verdict-ok' : 'verdict-bad', vd));
         const go = el('button', 'btn', 'Go'); go.onclick = () => goTo(sc.id); const td = el('td'); td.appendChild(go); tr.appendChild(td);
@@ -1725,6 +1811,7 @@
     const runIt = () => { b.disabled = true; b.textContent = 'Checking...'; setTimeout(() => { const t0 = performance.now(); lastChecks = checkAllScapes(); fill(lastChecks); b.disabled = false; b.textContent = 'Check every prismscape (' + ((performance.now() - t0) / 1000).toFixed(1) + ' s)'; }, 30); };
     b.onclick = runIt;
     if (lastChecks) fill(lastChecks); else runIt();
+    for (const sp of scapeSpecs()) box.appendChild(el('p', 'hint', sp.name + ': ' + sp.src + (sp.note ? '. ' + sp.note : '')));
     const dl = el('dl', 'rules'); dl.appendChild(el('dt', null, 'The rules each column checks (from PrismscapeTopology, GunVesselTransformer.TryBeginRide and BlockscapeFollower)'));
     for (const [k, v] of RULES) { dl.appendChild(el('dt', null, k)); dl.appendChild(el('dd', null, v)); }
     box.appendChild(dl);
@@ -1819,7 +1906,8 @@
     set manualClock(v) { manualClock = !!v; }, get manualClock() { return manualClock; },
     tick(dt, n, raw) { dt = dt || DT; n = n || 1; for (let i = 0; i < n; i++) simStep(W, dt, raw || {}); render(); },
     reset, runBatch, setParam, record, testsFor, goTo,
-    checkScapes: () => checkAllScapes().map(({ sc, r }) => ({ scape: sc.name, planted: !!sc.planted, expect: DIM_SHORT[sc.expect], reads: r.hist.map((v, i) => v ? DIM_SHORT[i] + ':' + v : '').filter(Boolean).join(' '), kernel: r.kernels, kernelOK: r.kernelOK, normals: r.normals == null ? null : +r.normals.toFixed(0), islands: r.islands, lone: r.lone, stack: r.stackUp == null ? null : [+r.stackUp.toFixed(0), +r.stackNext.toFixed(0)], ride: r.ride, pass: r.pass })),
+    elementMatrix: () => elementMatrix().map((row) => ({ flora: row.name, expect: DIM_SHORT[row.expect], cells: row.cells.map((r) => r.hist.map((v, i) => v ? DIM_SHORT[i] + ':' + v : '').filter(Boolean).join(' ') + (r.pass ? ' PASS' : ' FAIL')) })),
+    checkScapes: (el) => checkAllScapes(el).map(({ sc, r }) => ({ scape: sc.name, planted: !!sc.planted, expect: DIM_SHORT[sc.expect], reads: r.hist.map((v, i) => v ? DIM_SHORT[i] + ':' + v : '').filter(Boolean).join(' '), kernel: r.kernels, kernelOK: r.kernelOK, normals: r.normals == null ? null : +r.normals.toFixed(0), islands: r.islands, lone: r.lone, stack: r.stackUp == null ? null : [+r.stackUp.toFixed(0), +r.stackNext.toFixed(0)], ride: r.ride, pass: r.pass })),
     score: () => ({ drill: W.drill, score: drillScore(W), t: +W.t.toFixed(2), latches: W.latches, railMeters: Math.round(W.railMeters) }),
     state: () => ({ t: W.t, seed, drill: W.drill, riding: !!W.h.ride, surface: W.h.surf ? { g: W.h.surf.g, stack: W.h.surf.stack, crossed: W.h.surf.crossed } : null, p: W.h.p.slice(), speed: W.h.speed, events: W.events.slice(-10) }),
   };
