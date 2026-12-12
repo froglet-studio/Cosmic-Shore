@@ -4,8 +4,9 @@ Author the QUASICRYSTAL LAB cell - a freestyle Cell-Selector world that holds ei
 quasicrystal colonies and nothing else, so the animated lattice can be looked at beside the
 one that shipped before it, with nothing to configure:
 
-    UPPER ring   four colonies, one per element, that wear the STAR SHIELDS
-                 (Docs/ECOSYSTEM.md 37.12) and re-tile under the PHASON DRIFT (37.13)
+    UPPER ring   four colonies, one per element, that BREATHE (Docs/ECOSYSTEM.md 37.17): the
+                 complete cage of the element's kind decides which struts are shielded or
+                 dangerous, and each plant hops four struts across a cage and back
     LOWER ring   the same four elements as they shipped: a static lattice that only grows
 
 Each element's two colonies sit one above the other, so a pair is compared by looking up and
@@ -13,12 +14,13 @@ down. Round the rings, seen from above: Charge on +X, Mass on +Z, Space on -X, T
 
 HOW A COLONY IS SWITCHED ON
 ---------------------------
-Both systems are global and ship OFF (Resources/QuasicrystalStarShieldConfig,
-Resources/QuasicrystalPhasonDriftConfig). The four upper configs set
-Variant.QuasicrystalStarShields and Variant.QuasicrystalPhasonDrift instead: the founder
-stamps the choice on its colony's lattice frame, every daughter shares the frame, and the two
-sweeps treat a colony by its own flag. Nothing else in the game is switched on by this cell,
-and the console commands still override it (`quasistars off`, `quasiphason on`, ...).
+The four upper configs set Variant.QuasicrystalCageBreath and Variant.QuasicrystalPackedBirths:
+the founder stamps the choice on its colony's lattice frame, every daughter shares the frame,
+and the cage breath treats a colony by its own flag. Packed births take the nearest open heart
+first, so the crystal fills in and the larger cages can close. Nothing else in the game is
+switched on by this cell. The console still overrides it (`quasicages off`), and the earlier
+star shields and phason drift (37.12, 37.13), which this ring wore until 2026-12-12, are still
+switched on for the lower ring by `quasistars on` and `quasiphason on`.
 
 WHY A SCRIPT
 ------------
@@ -86,6 +88,15 @@ CELL_TARGET = "{fileID: 3197094124088707225, guid: cb702179ff5b42f41a3521ccd59e6
 INITIAL_SPAWN = 1
 FLOOR = 1             # extinction recovery only: replants a colony a pilot has wiped out
 CAP = 24              # plants per colony - a specimen, not a superstructure
+# A breathing Charge or Time colony needs more plants before its cage can close at all: an icosahedron
+# first completes at about 28 plants and a triacontahedron at about 36 (simulated on the shipped lattice
+# with packed births, 2026-12-12; Docs/ECOSYSTEM.md 37.17). Mass and Space close theirs within one plant.
+CAP_BREATHING_LARGE = 45
+LARGE_CAGE_ELEMENTS = ("Charge", "Time")
+
+
+def cap(kind, element):
+    return CAP_BREATHING_LARGE if kind == "Drifting" and element in LARGE_CAGE_ELEMENTS else CAP
 
 QUOTA = 22            # GrowthPerOffspring (inert for a colony birth, but must be sane)
 COOLDOWN = 5
@@ -127,7 +138,8 @@ FRENZY_EXIT_RATIO = 1.10
 RESTLESS_ENTER_RATIO = 0.22
 RESTLESS_EXIT_RATIO = 0.16
 
-# (kind, element): "Drifting" wears the stars and re-tiles, "Static" is the lattice as shipped.
+# (kind, element): "Drifting" is the breathing colony (the name is kept from when it wore the stars and
+# re-tiled, so the assets keep their names and GUIDs), "Static" is the lattice as shipped.
 KINDS = ("Drifting", "Static")
 SPECIMENS = [(kind, element) for kind in KINDS for element in ("Charge", "Mass", "Space", "Time")]
 
@@ -162,12 +174,19 @@ def variant_block(kind, element):
              if not ln.strip().startswith(("PlantRadiusCellFraction:",
                                            "PlantRadiusCellFractionMin:",
                                            "QuasicrystalStarShields:",
-                                           "QuasicrystalPhasonDrift:"))]
+                                           "QuasicrystalPhasonDrift:",
+                                           "QuasicrystalCageBreath:",
+                                           "QuasicrystalPackedBirths:"))]
     lines.append(f"    PlantRadiusCellFraction: {SHELL}")
     lines.append(f"    PlantRadiusCellFractionMin: {SHELL}")
+    # The upper ring breathes (37.17): cages decide its states and its plants hop struts. The star shields
+    # and the phason drift (37.12, 37.13) are off in this cell; `quasistars on` / `quasiphason on` still
+    # switch them on for the lower ring.
     on = 1 if kind == "Drifting" else 0
-    lines.append(f"    QuasicrystalStarShields: {on}")
-    lines.append(f"    QuasicrystalPhasonDrift: {on}")
+    lines.append("    QuasicrystalStarShields: 0")
+    lines.append("    QuasicrystalPhasonDrift: 0")
+    lines.append(f"    QuasicrystalCageBreath: {on}")
+    lines.append(f"    QuasicrystalPackedBirths: {on}")
     return "\n".join(lines) + "\n"
 
 
@@ -192,12 +211,12 @@ def pen_axis(kind, element):
     return tuple(0.0 if abs(v) < 5e-6 else round(v, 5) for v in (x, y, z))
 
 
-def colony_radius(element):
-    """World radius of a colony at CAP plants: a ball of CAP hearts on this element's lattice."""
+def colony_radius(kind, element):
+    """World radius of a colony at its cap: a ball of that many hearts on this element's lattice."""
     scale = source_field(element, "LatticeScale", 1.0)
     if scale <= 0:
         scale = 1.0
-    edges = (CAP / HEARTS_PER_CUBIC_EDGE) ** (1.0 / 3.0)
+    edges = (cap(kind, element) / HEARTS_PER_CUBIC_EDGE) ** (1.0 / 3.0)
     return edges * PREFAB_EDGE_LENGTH * scale
 
 
@@ -211,10 +230,11 @@ def budget():
         rows.append(dict(
             kind=kind, element=element, leaf_volume=vol, axis=axis,
             at=tuple(MEMBRANE_RADIUS * SHELL * c for c in axis),
-            radius=colony_radius(element),
-            prisms_settled=CAP * PATCH,
-            prisms_ceiling=CAP * BUDGET,
-            volume_ceiling=CAP * BUDGET * vol,
+            radius=colony_radius(kind, element),
+            plants=cap(kind, element),
+            prisms_settled=cap(kind, element) * PATCH,
+            prisms_ceiling=cap(kind, element) * BUDGET,
+            volume_ceiling=cap(kind, element) * BUDGET * vol,
         ))
     return rows
 
@@ -224,7 +244,7 @@ def totals(rows):
         settled=sum(r["prisms_settled"] for r in rows),
         ceiling=sum(r["prisms_ceiling"] for r in rows),
         volume=sum(r["volume_ceiling"] for r in rows),
-        plants=CAP * len(rows),
+        plants=sum(r["plants"] for r in rows),
     )
 
 
@@ -339,7 +359,7 @@ def flora_asset(kind, element):
     body += "  OverrideDefaultPlantPeriod: 0\n"
     body += "  NewPlantPeriod: 9999999\n"
     body += f"  PopulationSize: {FLOOR}\n"
-    body += f"  MaxLivePopulation: {CAP}\n"
+    body += f"  MaxLivePopulation: {cap(kind, element)}\n"
     body += f"  GrowthPerOffspring: {QUOTA}\n"
     body += "  OffspringPerBirth: 1\n"
     body += f"  ReproductionCooldownSeconds: {COOLDOWN}\n"
@@ -391,8 +411,8 @@ def cell_asset(profile_name, L):
     name = f"{CELL_NAME} Cell Config"
     body = HEADER.format(script=SCRIPT["cell"], name=name)
     body += f"""  CellName: {CELL_NAME}
-  Description: Eight quasicrystal colonies. Upper ring - star shields and phason drift,
-    one per element. Lower ring - the same four as they shipped, static and growing
+  Description: Eight quasicrystal colonies. Upper ring - breathing, one per element. Cages
+    decide shield and danger and plants hop struts. Lower ring - the same four as shipped
   Icon: {{fileID: 21300000, guid: {ICON}, type: 3}}
   Difficulty: 1
   CellEndGameScore: 0
@@ -506,13 +526,15 @@ def main():
           f"{'ceiling':>9}{'volume':>12}")
     for r in rows:
         at = "(" + ", ".join(f"{c:.0f}" for c in r["at"]) + ")"
-        print(f"{r['kind'] + ' ' + r['element']:<18}{at:>26}{r['radius']:>8.0f}{CAP:>8}"
+        print(f"{r['kind'] + ' ' + r['element']:<18}{at:>26}{r['radius']:>8.0f}{r['plants']:>8}"
               f"{r['prisms_settled']:>9}{r['prisms_ceiling']:>9}{r['volume_ceiling']:>12,.0f}")
     print(f"{'TOTAL':<18}{'':>26}{'':>8}{t['plants']:>8}{t['settled']:>9}{t['ceiling']:>9}"
           f"{t['volume']:>12,.0f}")
     print()
     print(f"  build time: ({CAP} - 1) x {HEARTBEAT:g}s heartbeat "
-          f"= ~{(CAP - 1) * HEARTBEAT / 60:.0f} min per colony (all {len(rows)} in parallel)")
+          f"= ~{(CAP - 1) * HEARTBEAT / 60:.0f} min per colony, "
+          f"~{(CAP_BREATHING_LARGE - 1) * HEARTBEAT / 60:.0f} min for the breathing "
+          f"{' and '.join(LARGE_CAGE_ELEMENTS)} (all {len(rows)} in parallel)")
     print("  ladder: " + "  ".join(f"{k}={v:g}" for k, v in L.items()))
     print()
 

@@ -351,6 +351,19 @@ namespace CosmicShore.Utility
                  "is on. Stamped on the colony's lattice by the founder. Off = follow the global switch.")]
         public bool QuasicrystalPhasonDrift = false;
 
+        [Tooltip("QUASICRYSTAL only: a colony founded from this config BREATHES BY ITS CAGES (Docs/ECOSYSTEM.md 37.17). " +
+                 "Its plants hop struts across dodecahedra and back, and a strut wears the element's state while a cage " +
+                 "it is on is complete (Mass: thin rhombohedra, shield; Charge: icosahedra, danger; Space: dodecahedra, " +
+                 "shield; Time: triacontahedra, danger). The element's own armour laws are off for such a colony, and it " +
+                 "takes no part in the star shields or the phason drift. Stamped on the colony's lattice by the founder.")]
+        public bool QuasicrystalCageBreath = false;
+
+        [Tooltip("QUASICRYSTAL only: a colony founded from this config buds its NEAREST open heart first, so it fills in " +
+                 "from its founder as one solid crystal (Docs/ECOSYSTEM.md 37.17). Same hearts, same spacing; off is the " +
+                 "shipped order, a draw among every open heart, which leaves the large cages of Charge and Time open " +
+                 "for a long while.")]
+        public bool QuasicrystalPackedBirths = false;
+
         [Tooltip("PHYLLOTACTIC species only: scales the WHOLE plant uniformly - every segment, every whorl " +
                  "and every prism's cross-section - so its shape and prism count are identical and its volume is " +
                  "x PlantScale^3. It is how a cell grows more food without more plants or colliders (Docs/ECOSYSTEM.md " +

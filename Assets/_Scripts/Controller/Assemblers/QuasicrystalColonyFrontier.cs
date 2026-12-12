@@ -131,6 +131,33 @@ namespace CosmicShore.Gameplay
             return true;
         }
 
+        /// <summary>
+        /// Takes the open heart nearest its own lattice's founder (the lattice origin), for a colony that asked
+        /// to fill in from the middle (FloraVariantTuning.QuasicrystalPackedBirths, Docs/ECOSYSTEM.md 37.17).
+        /// The hearts and their spacing are the same as <see cref="TryPopRandom"/>'s; only the order differs.
+        /// A scan of the book, once a birth cycle.
+        /// </summary>
+        public static bool TryPopNearest(Cell cell, FloraConfigurationSO species, out Entry entry)
+        {
+            entry = null;
+            if (!cell || !species || !books.TryGetValue((cell, species), out var book) ||
+                book.Entries.Count == 0)
+                return false;
+
+            int best = 0;
+            float bestDistance = float.MaxValue;
+            for (int i = 0; i < book.Entries.Count; i++)
+            {
+                float d = QuasicrystalLatticeData.ParUnit(book.Entries[i].Heart).sqrMagnitude;
+                if (d < bestDistance) { bestDistance = d; best = i; }
+            }
+            entry = book.Entries[best];
+            book.Entries[best] = book.Entries[^1];
+            book.Entries.RemoveAt(book.Entries.Count - 1);
+            book.Offered.Remove((entry.Frame, entry.Heart));
+            return true;
+        }
+
         static Book GetBook(Cell cell, FloraConfigurationSO species)
         {
             if (!books.TryGetValue((cell, species), out var book))

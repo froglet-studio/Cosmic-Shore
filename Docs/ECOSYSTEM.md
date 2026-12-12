@@ -7356,7 +7356,7 @@ fauna:
 | | Charge | Mass | Space | Time |
 |---|---|---|---|---|
 | direction from the cell centre, seen from above | +X | +Z | −X | −Z |
-| **upper ring** (28° above the equator) | star shields + phason drift | ← | ← | ← |
+| **upper ring** (28° above the equator) | breathing by its cages (37.17) since 2026-12-12; star shields + phason drift before | ← | ← | ← |
 | **lower ring** (28° below) | as shipped: static, growing | ← | ← | ← |
 
 Each element's two colonies sit one directly above the other on a shell at 0.62 of the membrane
@@ -7550,6 +7550,109 @@ more; after a vandal and a hold, every one of 19,781 struts stood in its place i
 player and editor. **Not run:** anything in the editor.
 
 ---
+
+### 37.17 The shipped colony breathes too: cage states and hops, opt-in (Dec 2026)
+
+Garrett, 2026-12-12, of the browser model: *"show me what happens if the shipped crystal gets random
+moves on each lifeform in the colony and obeys the same color rules as the breathing. so they both
+breath. they differ in that one reproduces into a single growing crystal the other produces new
+spherical bushes at new orientations"*. Then, of the result: *"this is good."* The breathing crystal
+(37.15, 37.16) is the one that buds bushes. This section is the other one: the quasicrystal flora as
+shipped, one growing crystal of many plants on one lattice, which now breathes when its config asks.
+
+**Opt-in, and the original stays.** `FloraVariantTuning.QuasicrystalCageBreath`. The founder stamps
+it on the colony's `QuasicrystalLatticeFrame` (`CageBreath`, `CageElement`), every daughter shares
+the frame, and no shipped config outside the Quasicrystal Lab sets it (`QuasicrystalLabCellTests`).
+A colony that did not ask grows and stands exactly as before.
+
+**The cage decides the state.** The same rule as 37.16, read live instead of from a baked table:
+
+| Element | Cage (a zonohedron on some of the six strut directions) | Edges | Orientations | State on its edges |
+|---|---|---|---|---|
+| Mass | thin rhombohedron (3 directions) | 12 | 10 | shield |
+| Charge | rhombic icosahedron (5) | 40 | 6 | danger |
+| Space | rhombic dodecahedron (4) | 24 | 15 | shield |
+| Time | rhombic triacontahedron (6) | 60 | 1 | danger |
+
+A cage counts only while every one of its edges is a standing strut. `QuasicrystalCages` holds the
+shapes as lattice offsets; `QuasicrystalCageBook` keeps, for each colony, a count of standing edges
+for every cage position a strut could belong to, so a strut arriving or leaving costs one pass over
+the cages through that edge (12 to 60 of them) and reports exactly the struts whose state changed.
+The elemental armour laws (65) are off for such a colony: the cages own its struts' states. Star
+shields and the phason drift (37.12, 37.13) are off for it too.
+
+**The hop.** A rhombic dodecahedron in the lattice holds one vertex inside it, where four struts
+meet, and that vertex has two possible seats, mirror images through the cage's middle. Each plant,
+on its own clock (`secondsPerHop`, 1.6 s, give or take a third), tries to move one such foursome to
+the other seat and brings it back 3 to 9 seconds later. The four glide without turning (one
+point-to-point stamp each, the breathing crystal's). A hop is allowed only when:
+
+- the crystal holds the whole cage (every hull edge is a lattice edge, standing or not yet grown,
+  and none is in flight);
+- the four struts are at home on the lattice, formed, and not carried, sealed or super-shielded;
+- the other seat is empty, and no strut touches a heart at either seat (a strut at a heart is
+  shortened to clear the crystal; hearts never move).
+
+While the four are away their places are **held**: `QuasicrystalLatticeFrame.Hold` makes growth see
+the place as taken, so a plant does not fill the gap its own strut will come back to. A strut
+destroyed while away has nothing to bring home; its place is released when the hop comes home and
+the plant regrows it. A hop that cannot come home whole for 20 s (a pilot is holding one of its
+struts) brings home what can move and gives up the rest.
+
+**Move first, then change state.** A strut that moved is busy for the glide (0.55 s); the struts
+whose cages it broke or closed change state when it lands. States go through the quiet shield path
+(`SetAmbientShield` with the fold, `SetAmbientDanger`). Budgets, for all breathing colonies together:
+2 hops and 24 state changes a frame, and a sweep of 96 struts a frame that notices destroyed ones.
+
+**Packed births.** `FloraVariantTuning.QuasicrystalPackedBirths`: a colony's next plant takes the
+open heart nearest its founder (`QuasicrystalColonyFrontier.TryPopNearest`) where the shipped order
+picks one at random. The shipped order scatters plants too widely for the larger cages to close.
+Simulated on the shipped lattice with packed births:
+
+| Plants | Struts | Mass (thin rhombohedra) | Charge (icosahedra) | Space (dodecahedra) | Time (triacontahedra) |
+|---|---|---|---|---|---|
+| 13 | 821 | 36 cages, 39% of struts | 0 | 15 cages, 33% | 0 |
+| 28 | 1,690 | | 2 cages, 4% | | 0 |
+| 36 | 2,140 | | 9 cages, 13% | | 2 cages, 5% |
+| 45 | 2,591 | 159 cages, 50% | 9 cages, 11% | 65 cages, 40% | 9 cages, 17% |
+
+Those are the grown crystal at rest. Hopping breaks large cages more than it makes them: over five
+minutes at 45 plants the share of struts on a cage averaged 53% (Mass), 10% (Charge), 37% (Space)
+and 9% (Time), with about 11 hops a second and 55 to 200 state changes a second for the colony.
+
+**The Quasicrystal Lab's upper ring now breathes** (37.14). It wore the star shields and the phason
+drift until this change; those are still in the game and `quasistars on` / `quasiphason on` still
+switch them on for the lower ring. The breathing Charge and Time colonies cap at 45 plants (the
+others at 24) so their cages can close.
+
+**Console.** `quasicages` reports colonies, plants, struts, complete cages, hops out and state
+changes; `quasicages off` stops new hops and lets those out come home; `on` forces them; `auto`
+returns to the config. Dials: `Resources/QuasicrystalCageBreathConfig.asset`.
+
+**What it does not do.**
+
+- **Only the prism moves.** A strut's spindle limb stays at its home edge while the prism is away,
+  because a spindle is parented to its parent strut's spindle and carries the sway and LOD state.
+- **Collision moves first.** As in 37.15, the collider and the spatial index are at the destination
+  from the first frame of a glide; only the picture travels.
+- **A strut stranded by a given-up hop** stays off the lattice until it is destroyed, and never
+  hops again.
+- **Not synchronised.** Hops are drawn from `UnityEngine.Random` on each client, like the colony's
+  growth, so two players see different hops on the same crystal.
+- **A destroyed strut regrows** only once its object is gone, as for every quasicrystal colony. A
+  recycled strut component now gives up its old place in a breathing colony when it is reused.
+
+**Checked outside Unity** (2026-12-12): the real assembler, lattice, cage book and driver under
+stand-ins, one colony of each element at 13 and at 45 plants, grown by the real growth rule, then
+five minutes of hopping with a vandal destroying a strut every four seconds and a pool recycling a
+fifth of them. At every sample the book matched a brute-force cage count; no strut ever grew on a
+held place; after hops were switched off every strut was back on a lattice edge at its exact
+position, in the right state, with no place still held and the same cages as before; 0 B allocated
+over 1,200 breathing frames. The simulation found two faults that are fixed: a strut that was
+already away could be taken by a second hop and left off the lattice; a recycled strut's old place
+stayed taken. Seven edit-mode tests cover the cage
+shapes, the hops, the book and the hold (`QuasicrystalCageBreathTests`). **Nothing here has run in
+the editor**; the hand tests are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 
 ## 38. TIME breeds faster — the second elemental law (Aug 2026)
 

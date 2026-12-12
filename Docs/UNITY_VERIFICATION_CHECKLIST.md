@@ -31399,3 +31399,27 @@ element budding to a cap of seven (spacing exact, 0 B a frame); `unity_refcompil
 - [ ] The twelve crystals of the Breathing Crystals cell never bud (one crystal a species).
 - [ ] Multiplayer, if to hand: a bud appears on every peer at the same place and the same turn.
 - [ ] Judge `lapsPerBud` (4) and `budGapEdges` (1.2) in `Resources/BreathingCrystalConfig.asset`.
+
+## 🔴 Breathing colony: the shipped quasicrystal flora with cage states and hops (2026-12-12, cece/upbeat-fermat-ex7sws, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-12 (`Docs/ECOSYSTEM.md` 37.17): the shipped quasicrystal colony, opted in by `Variant.QuasicrystalCageBreath`, takes its
+shield and danger states from complete cages (Mass thin rhombohedra shield, Charge icosahedra danger, Space dodecahedra shield, Time
+triacontahedra danger) and each plant hops four struts across a rhombic dodecahedron and back. The Quasicrystal Lab's upper ring now does
+this in place of the star shields and the phason drift. Not run in Unity. Verified outside it only: the real assembler, lattice, cage
+book and driver under stand-ins (13 and 45 plants of each element, five minutes of hops with a vandal and a recycling pool: book equals
+a brute-force count, no growth on a held place, everything home and in the right state afterwards, 0 B a frame); seven logic tests of
+QuasicrystalCageBreathTests; `unity_refcompile` clean for every changed file.
+- [ ] Run QuasicrystalCageBreathTests (seven) and QuasicrystalLabCellTests in the Test Runner: all pass.
+- [ ] Quasicrystal Lab, upper ring. Mass: shields on small closed cells, never danger. Space: shields on dodecahedra. Charge and Time: danger only once the colony is large (Charge from about 28 plants, Time from about 36; both cap at 45, about four minutes). A breathing Charge colony is NOT all danger and a breathing Mass colony does NOT armour itself on a clock.
+- [ ] Lower ring unchanged: no hops, no cage states, the element laws as shipped (Charge all danger, Mass armoured).
+- [ ] A hop: four struts that meet at one point glide together to the mirror point inside their cage in about half a second, without turning, and come back 3 to 9 seconds later. States change after the struts land, never during the glide.
+- [ ] THE SPINDLE: only the prism moves. While a strut is away its spindle limb stays at the home edge. Say whether an empty limb is visible and whether it reads as wrong; if it does, the fix is to hide or carry the limb.
+- [ ] No gap is filled behind a hop: growth never lays a strut on a place whose strut is away (watch a young colony that is still growing).
+- [ ] Shoot a strut that is away: its hop still comes home with three, and the plant regrows the fourth at home once the dead strut's limb has faded.
+- [ ] Ride a hop with the Urchin: the collider is at the destination from the first frame of the glide (as for the breathing crystal). Note what the ride feels like when the strut under you leaves.
+- [ ] `quasicages`: plausible counts. `quasicages off`: within about ten seconds no hops are out and every strut is on the lattice; cage states stay. `quasicages on` / `auto` resume.
+- [ ] Profiler, all four upper colonies grown: QuasicrystalCageBreath.Tick, and the cost of the shield and danger changes it causes (simulated at 55 to 200 state changes a second for one 45-plant colony, 11 hops a second). GC alloc 0 B a frame once grown. If it is too much, `secondsPerHop`, `maxHopsPerFrame` and `maxStateChangesPerFrame` in `Resources/QuasicrystalCageBreathConfig.asset` are the dials.
+- [ ] Packed births: the upper colonies fill in from the founder as one solid crystal; the lower ones scatter as before.
+- [ ] Leave the cell and come back, and swap cells: no hop survives, no error, `quasicages` reports 0 colonies in a cell without one.
+- [ ] Multiplayer, if to hand: hops are local to each client (like growth). Say whether two players seeing different hops matters.
+- [ ] `quasistars on` and `quasiphason on` still light and re-tile the LOWER ring and leave the upper ring alone.
