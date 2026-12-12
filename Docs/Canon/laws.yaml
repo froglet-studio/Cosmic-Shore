@@ -20,6 +20,31 @@
 #   governs     the atlas ids it applies to (the build writes "Canon" onto each of their cards)
 #   check       the machine check that tests it, if any (froglet_atlas canon)
 laws:
+  - id: law:canon-is-froglets
+    name: The canon is Froglet's; everything else is open
+    theme: Ownership
+    layer: canon
+    authority: locked
+    law: >-
+      Only Froglet decides what is true in the HyperSea: its story, history, places, peoples, creatures, characters,
+      names and marks are Froglet's alone and are never put under an open license, and nothing becomes canon except
+      through Froglet's final gate; everything else Froglet makes (its code, tools and game rules) is open to read,
+      learn from and build on, and fans may make anything from either without fear of trouble.
+    why: >-
+      The canon of the HyperSea is the true property of Froglet: every game only has to break even to support it, and
+      the stories in every future medium grow from people who care about its secrets. Open code and welcome fan works
+      bring those people in; a canon anyone could rewrite would leave them nothing to discover. This law outranks
+      every other law, rule and plan (OWNERSHIP.md).
+    abstracts: []
+    sources:
+      - {id: f:Docs/Canon/OWNERSHIP.md, at: '2026-12-12', says: 'Garrett: the single thing Froglet should own is the canon of the HyperSea; fan art and fiction are welcome; builders should never worry about getting in trouble; players may crowd-source through stage gates, and only the final gate creates canon. LOCKED, highest rule.'}
+      - {id: f:Docs/Canon/STAGE_GATES.md, at: '2026-12-12', says: 'Proposed: five gates (spark, fit, weight, draft, canon); only gate 4, the canon keeper''s recorded decision, writes canon; contributor terms at gate 0.'}
+      - {id: f:README.md, at: '2026-12-12', says: 'Code under MIT; the HyperSea''s story, world, characters, names and marks are Froglet''s, all rights reserved.'}
+      - {id: f:Docs/Canon/README.md, at: '2026-12-11', says: 'Private, legal, financial and pitch material never enters the canon or the map.'}
+      - {id: f:Docs/Lore/HyperSea/README.md, at: '2026-12-11', says: 'Third-party data keeps its own license (HYG star catalogue CC BY-SA); Gaia data is not used because its terms forbid paid use.'}
+    governs: [f:Docs/Canon/OWNERSHIP.md, f:Docs/Canon/STAGE_GATES.md, f:README.md, f:Docs/Legal/README.md, lore:hypersea, lore:tumult-world]
+    check: canon-ownership
+
   - id: law:continuity
     name: Nothing pops, nothing is free
     theme: World and matter

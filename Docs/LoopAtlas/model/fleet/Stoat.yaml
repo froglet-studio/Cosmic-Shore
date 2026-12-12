@@ -31,8 +31,8 @@ verbs:
       swallowed 3 or more leaves a stone when it dies: one shielded prism of your colour where the hole was. Level 5,
       Neutron Star: the stone is super-shielded. It never pulls a vessel and never changes your swing (2026-12-10).'
     trigger: Passive - while your hole is up, and when it dies
-    scales: 'More Mass makes the hole pull prisms harder (x1 to x3 at level 10) and the stone bigger (x1.5 to x6.5 a trail
-      prism).'
+    scales: 'More Mass makes the hole pull prisms harder (x1 to x3 at level 10) and the stone bigger (x1.5 to x2.7 a trail
+      prism up to Mass 4; from level 5 the super-shielded stone is 0.4 of the rule, x1.2 to x1.8, since 2026-12-12).'
     source: Docs/Stoat/MASS_PLAN.md; Docs/Stoat/MASS_L5_PLAN.md
     arch: passive
     t: [2, 15]

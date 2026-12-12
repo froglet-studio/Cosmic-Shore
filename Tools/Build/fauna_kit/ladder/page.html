@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fauna ladder</title>
+<meta name="claude:search" content="The Cosmic Shore fauna ladder: one glowing wire creature for every prism count from 1 to 20, then colonies up to a kaiju. Click a prism to kill it and watch the creature turn into the smaller one a rung down, or feed it to climb. A dark 3D viewer with a rail of rungs; also called the prism ladder or the morphing fauna page.">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a field plate from the HyperSea: calm, exact
+   IDEA a body is as big as its prisms; kill one and it becomes the body a rung down
+   PICTURE the living wire body in a dark tank, its prisms and its crystal; the ladder as a rail under it
+   COLOUR night palette (one world, dark by choice): abyss, cyan wire, coral for danger, gold for the rung you are on
+   TYPE Literata
+   LAYOUT laptop: tank left, what you can do right; the rail of rungs under both; then how it works and the numbers */
+:root{color-scheme:dark;--bg:#060b14;--deep:#0b1424;--ink:#e6eef7;--muted:#93a3b8;--line:#1d2a3d;--cy:#5fe3ff;--co:#ff7a8a;--go:#ffd27a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(4vw,16px)}
+.band+.band{border-top:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 10px;font-weight:600;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}
+p,.lede{max-width:72ch}
+.lede{font-size:17px;margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}
+.tank{position:relative;aspect-ratio:4/3;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 42%,#10213a 0%,#060b14 72%);touch-action:pan-y;cursor:grab;overflow:hidden}
+.tank:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.zoom{position:absolute;right:10px;top:10px;display:flex;gap:6px;z-index:2}.zoom button{font:inherit;min-width:44px;min-height:44px;padding:4px 9px;font-size:20px;line-height:1;border:1px solid var(--line);background:rgba(6,11,20,.7);color:var(--ink);cursor:pointer}.zoom button:hover{border-color:#35507a}
+.tank canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.tag{position:absolute;left:12px;top:10px;font-size:14px;color:var(--muted);pointer-events:none;max-width:80%}
+.tag b{color:var(--ink);font-size:22px;display:block;line-height:1.15}
+.stat{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--cy);pointer-events:none}
+.key{position:absolute;right:12px;bottom:10px;font-size:13px;color:var(--muted);pointer-events:none;text-align:right}
+.key i{display:inline-block;width:10px;height:10px;margin:0 5px 0 12px;vertical-align:-1px}
+.panel{background:var(--deep);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:14px}
+.lab{font-size:14px;color:var(--muted);margin:0 0 4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button:hover,.btn:hover,.rung:hover{border-color:#35507a}
+.seg button[aria-pressed=true],.tier button[aria-current=true]{border-color:var(--cy);box-shadow:inset 0 0 0 1px var(--cy);font-weight:600}
+.seg button.hot{border-color:var(--co)}
+button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.read{font-size:15px;margin:6px 0 0;color:var(--muted)}
+.big{font-size:28px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.sub{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rail{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:18px}
+.rung{font:inherit;text-align:left;border:1px solid var(--line);background:var(--deep);color:var(--ink);padding:7px 8px;min-height:58px;cursor:pointer;display:flex;flex-direction:column;gap:1px}
+.rung b{font-size:18px;font-variant-numeric:tabular-nums;line-height:1.1}
+.rung span{font-size:12.5px;color:var(--muted);line-height:1.2;overflow-wrap:anywhere}
+.rung[aria-current=true]{border-color:var(--go);box-shadow:inset 0 0 0 1px var(--go)}
+.rung[aria-current=true] b{color:var(--go)}
+.rung.none{border-style:dashed;cursor:default}
+.rungBox{display:flex;flex-direction:column;gap:3px}.rungBox .rung{flex:1}
+.alt{font:inherit;font-size:12.5px;color:var(--muted);background:var(--bg);border:1px solid var(--line);min-height:30px;padding:2px 4px;width:100%}.alt.one{border-style:dashed;display:flex;align-items:center;opacity:.6}select.alt{color:var(--ink);cursor:pointer}select.alt:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.rung.new span::after{content:" · new";color:var(--cy)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.tier{border:1px solid var(--line);background:var(--deep);padding:10px 12px;font-size:14px;color:var(--muted)}
+.tier b{display:block;color:var(--ink);font-size:17px}
+.tier.none{border-style:dashed}
+.tier .seg{margin-top:8px}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:400;color:var(--muted);font-size:14px}
+.tw{overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.pass{color:var(--cy)}.fail{color:var(--co)}
+.dim{color:var(--muted)}.fresh{color:var(--cy)}
+.todo{margin:0;padding-left:20px;max-width:60ch}.todo li{margin:0 0 10px}
+details{margin:0 0 14px}summary{cursor:pointer;color:var(--cy)}details ul{margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--muted)}details li{margin:0 0 6px}
+@media (max-width:860px){.top,.two{grid-template-columns:1fr}.rail{grid-template-columns:repeat(5,minmax(0,1fr))}.tiers{grid-template-columns:1fr}}
+@media (max-width:420px){.rail{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.ncaPick{margin:14px 0 0}.ncaPick .rung span.pass{color:var(--cy)}.ncaPick .rung span.fail{color:var(--co)}.ncaPick .rung[aria-pressed=true]{border-color:var(--cy);box-shadow:inset 0 0 0 1px var(--cy)}.ncaNow{flex:1 1 240px;min-width:220px}.ncaNow h3{margin:0 0 8px;font-size:16px}.ncaNow table{font-size:14px;border-collapse:collapse}.ncaNow td{padding:3px 14px 3px 0;vertical-align:top}#ncaBars tr.on td{background:var(--deep)}#ncaVerdict{max-width:75ch}
+.ncaRow{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;margin:14px 0}.ncaRow figure{margin:0}.ncaRow canvas,.ncaRow img{display:block;image-rendering:pixelated;border:1px solid var(--line);background:#000;max-width:100%;height:auto}.ncaRow figcaption{color:var(--muted);font-size:13px;margin-top:6px}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <h1>Fauna ladder</h1>
+  <p class="lede">A HyperSea creature is a body of glowing wire grown round a crystal, and its prisms are its mass. Here every prism count from 1 to 20 has its own creature. Kill a prism and the creature becomes the one a rung down; feed it and it climbs. Above 20 prisms a body needs more crystals, so the big ones are colonies.</p>
+  <div class="top">
+    <div class="tank" id="tank" tabindex="0" aria-label="The creature. Drag to turn it, or use the arrow keys; plus and minus move the eye; K kills a prism, F feeds."><div class="tag" id="tag"></div><div class="zoom"><button type="button" id="zin" aria-label="Move closer" title="Move closer">+</button><button type="button" id="zout" aria-label="Move back" title="Move back">−</button></div><div class="stat" id="stat"></div>
+      <div class="key"><i style="background:var(--cy)"></i>wire<i style="background:var(--go)"></i>health prism<i style="background:var(--co)"></i>sting</div></div>
+    <div class="panel">
+      <div><div class="big" id="big"></div><div class="sub" id="sub"></div><p class="read" id="read"></p></div>
+      <div><div class="lab" id="hurtLab">Hurt it or feed it (you can also click a prism)</div>
+        <div class="seg"><button type="button" id="kill" class="hot">Kill a prism</button><button type="button" id="feed">Feed it</button><button type="button" id="assassin">Assassin takes the crystal</button></div></div>
+      <div><div class="lab">Run the whole ladder</div>
+        <div class="seg"><button type="button" id="down">All the way down</button><button type="button" id="up">All the way up</button><button type="button" id="stop">Stop</button><button type="button" id="watch" aria-pressed="false" title="Each change takes three times as long, so you can follow a limb">Watch slowly</button></div></div>
+      <div><div class="lab" id="elLab">Element (it changes the prisms, the size and the crystal)</div><div class="seg" id="el"></div></div>
+      <p class="read" id="say"></p>
+    </div>
+  </div>
+  <div class="rail" id="rail" role="list" aria-label="The twenty rungs, one body a prism count"></div>
+  <div class="tiers" id="tiers"></div>
+  <p class="note" id="railNote"></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="two">
+    <div><h2>How a body becomes the next</h2><div id="how"></div></div>
+    <div><h2>The numbers</h2><div class="tw"><table id="bars"></table></div><p class="note" id="barsNote"></p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="two">
+    <div><h2>Every rung, and the step below it</h2><div class="tw"><table id="steps"></table></div><p class="note" id="stepsNote"></p></div>
+    <div><h2>What is not done</h2><ul class="todo" id="todo"></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="ncaBand" hidden><div class="wrap">
+  <h2>The learned ladder</h2>
+  <p id="ncaLede"></p>
+  <div id="ncaHost"></div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>/*WIRE_JS*/</script>
+<script>/*NCA_JS*/</script>
+<script>
+const LD = /*LADDER_DATA*/null, CD = /*COLONY_DATA*/null, ND = /*NCA_DATA*/null;
+</script>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const clamp01 = (x) => Math.max(0, Math.min(1, x)), ease = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
+const PER = LD.per_crystal, BODIES = LD.bodies, RUNGS = LD.rungs;
+/* which bodies are new comes with the data: export.py marks the keys listed in ladder.py's NEW */
+const ELEMENTS = ['Base', 'Time', 'Charge', 'Mass', 'Space'];      /* Base: the body as the kit grows it, before an element makes its own form of it */
+/* the game's element law, as the kit states it */
+const ELLAW = { Base: 'Element: none yet. This is the body as the kit grows it; each element makes its own form of it', Time: 'Element: Time is the base body, 1.4 times faster, and it may only add what streams', Charge: 'Element: Charge makes every prism danger, opens the braid and adds sparks', Mass: 'Element: Mass shields every plain prism, thickens the wire and slows the beat', Space: 'Element: Space is 1.6477 times the Mass body, thinned, its prisms needles' };
+const TINT = { wire: 0x7fe6ff, health: 0xffd27a, sting: 0xff5f7a, shard: 0xbfefff };
+const WIRETINT = { Time: 0x7fe6ff, Charge: 0xff8fd0, Mass: 0xffc27a, Space: 0xb49cff };      /* the wire takes its element's light */
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- three */
+const tank = $('tank'), R3 = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+R3.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); tank.appendChild(R3.domElement);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, 4 / 3, 0.5, 60000), root = new THREE.Group(), colonyRoot = new THREE.Group();
+scene.add(root); scene.add(colonyRoot);
+const view = { yaw: 0.9, pitch: 0.28, dist: 120, want: 120, at: [0, 0, 0], to: [0, 0, 0], spin: !reduce, drag: null, moved: 0 };
+const FIT = 1.16 / Math.sin(18 * Math.PI / 180);
+function aim(L, sc) { view.want = L.fit * sc * FIT; view.to = [L.centre[0] * sc, L.centre[1] * sc, L.centre[2] * sc]; }
+const RES = new THREE.Vector2(1, 1);
+
+function b64bytes(s) { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; }
+
+/* A wire is drawn as a thin ribbon that always faces the eye: four corners an edge, pushed apart on screen. The same
+   material draws one body (positions rewritten each frame on the CPU) and a colony (one geometry a part, instanced
+   once a member, the sway computed here from each vertex's sine and cosine parts). */
+/* halo: the same wire drawn again, wide and faint, sharing the first material's clocks: the glow round a wire */
+function lineMaterial(inst, haloOf) {
+  const h = haloOf ? haloOf.uniforms : null;
+  return new THREE.ShaderMaterial({
+    defines: Object.assign(inst ? { INST: 1 } : {}, h ? { HALO: 1 } : {}),
+    uniforms: { uT: h ? h.uT : { value: 0 }, uSway: { value: inst ? 1 : 0 }, uColor: h ? h.uColor : { value: new THREE.Color(TINT.wire) }, uRes: { value: RES }, uWidth: { value: h ? 4.4 : 1 }, uWorld: h ? h.uWorld : { value: 0.34 }, uMinPx: h ? h.uMinPx : { value: 1.5 }, uMaxPx: h ? h.uMaxPx : { value: 5.5 }, uGlowT: h ? h.uGlowT : { value: 0 }, uFade: h ? h.uFade : { value: 1 }, uSoft: { value: h ? 1 : 0 }, uCov: h ? h.uCov : { value: 1 } },
+    vertexShader: `attribute vec3 aOther; attribute vec3 aS; attribute vec3 aC; attribute vec2 aGlow; attribute float aSide; attribute float aAlpha;
+#ifdef INST
+attribute vec3 iPos; attribute vec4 iQuat; attribute vec3 iSP;
+vec3 qrot(vec4 q, vec3 v) { return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
+#endif
+uniform float uT, uSway, uWidth, uGlowT, uWorld, uMinPx, uMaxPx, uCov; uniform vec2 uRes; varying float vA; varying float vSide; varying float vB; varying float vC;
+void main() {
+  float ph = uT, sc = 1.0;
+#ifdef INST
+  ph += iSP.y; sc = iSP.x;
+#endif
+  vec3 sw = uSway * (aS * sin(ph) + aC * cos(ph)); vec3 p = position + sw, o = aOther + sw;
+#ifdef INST
+  vec3 sq = vec3(iSP.z, iSP.z, 1.0) * iSP.x; p = qrot(iQuat, p * sq) + iPos; o = qrot(iQuat, o * sq) + iPos;
+#endif
+  vec4 cp = projectionMatrix * modelViewMatrix * vec4(p, 1.0), co = projectionMatrix * modelViewMatrix * vec4(o, 1.0);
+  vec2 d = (co.xy / max(co.w, 1e-4) - cp.xy / max(cp.w, 1e-4)) * uRes; float l = length(d); d = l > 1e-5 ? d / l : vec2(1.0, 0.0);
+  /* a wire has a width in the world (so a close body is bold), never under a floor on screen (so a kaiju three cells off still shows) */
+  float raw = uWorld * sc * length(modelMatrix[0].xyz) * projectionMatrix[1][1] * uRes.y * 0.5 / max(cp.w, 1e-4), px = clamp(raw, uMinPx, uMaxPx) * uWidth;
+  /* a wire held at the floor is drawn wider than it is: it gives that much less light (down to uCov), so a hundred members far off add up to a colour and not to white */
+  vC = clamp(raw / max(uMinPx, 1e-4), uCov, 1.0);
+  cp.xy += vec2(-d.y, d.x) * aSide * px / uRes * cp.w; gl_Position = cp;
+  vA = aAlpha; vSide = aSide; vB = aGlow.x * (0.74 + 0.26 * sin(aGlow.y - uGlowT));
+}`,
+    fragmentShader: `uniform vec3 uColor; uniform float uFade, uSoft; varying float vA; varying float vSide; varying float vB; varying float vC;
+void main() { float q = 1.0 - vSide * vSide; float core = q * (0.55 + 0.45 * q); vec3 c = mix(uColor, vec3(1.0), 0.35 * q * q * (1.0 - uSoft) * vC * vC);
+  float e = mix(core, q * q * 0.2, uSoft); float a = vA * e * uFade * vC;
+#ifdef HALO
+  gl_FragColor = vec4(c * vB * a, a);
+#else
+  gl_FragColor = vec4(c * vB, a);
+#endif
+}`,
+    /* the glow round a wire takes the brightest of what is there and itself (it does not add): where a wing is seen edge-on, or a body is woven close, a hundred glows on one spot stay a glow and do not burn to white */
+    transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide, ...(h ? { blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor } : { blending: THREE.AdditiveBlending }) });
+}
+/* a membrane's surface: a faint lit film between its two limbs, under the wire that edges it */
+function skinMaterial(inst, of) {
+  const h = of.uniforms;
+  return new THREE.ShaderMaterial({
+    defines: inst ? { INST: 1 } : {},
+    uniforms: { uT: h.uT, uColor: h.uColor, uGlowT: h.uGlowT, uFade: h.uFade, uCov: h.uCov, uOp: { value: 0.2 } },
+    vertexShader: `attribute vec2 aGlow; attribute float aAlpha;
+#ifdef INST
+attribute vec3 aS; attribute vec3 aC; attribute vec3 iPos; attribute vec4 iQuat; attribute vec3 iSP;
+vec3 qrot(vec4 q, vec3 v) { return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
+#endif
+uniform float uT, uGlowT; varying float vA; varying float vB; varying vec3 vV;
+void main() { vec3 p = position;
+#ifdef INST
+  float ph = uT + iSP.y; p += aS * sin(ph) + aC * cos(ph); p = qrot(iQuat, p * vec3(iSP.z, iSP.z, 1.0) * iSP.x) + iPos;
+#endif
+  vec4 mv = modelViewMatrix * vec4(p, 1.0); vV = mv.xyz; gl_Position = projectionMatrix * mv; vA = aAlpha; vB = aGlow.x * (0.8 + 0.2 * sin(aGlow.y - uGlowT)); }`,
+    fragmentShader: `uniform vec3 uColor; uniform float uFade, uOp, uCov; varying float vA; varying float vB; varying vec3 vV;
+void main() { vec3 n = normalize(cross(dFdx(vV), dFdy(vV))); float f = abs(dot(n, normalize(vV))); /* edge-on a film is brighter: light runs along it */
+  gl_FragColor = vec4(uColor * vB * (0.55 + 0.9 * (1.0 - f) * (1.0 - f) * uCov), vA * uOp * uFade * (0.25 + 0.75 * uCov)); }`,      /* uCov < 1 only for a colony seen from far: its films stack, so each gives less */
+    extensions: { derivatives: true }, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+}
+/* a prism: a lit solid block with a bright edge (one shader for a single prism and for a colony's instanced prisms) */
+function prismMaterial(col) {
+  return new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: new THREE.Color(col) }, uOp: { value: 1 } },
+    vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec2 vDim;
+void main() { mat4 m = modelMatrix;
+#ifdef USE_INSTANCING
+  m = modelMatrix * instanceMatrix;
+#endif
+  vec3 sc = vec3(length(m[0].xyz), length(m[1].xyz), length(m[2].xyz)), an = abs(normal);
+  vDim = an.x > 0.5 ? vec2(sc.z, sc.y) : an.y > 0.5 ? vec2(sc.x, sc.z) : vec2(sc.x, sc.y);
+  vN = normalize(mat3(viewMatrix) * (mat3(m) * normal)); vUv = uv; gl_Position = projectionMatrix * viewMatrix * m * vec4(position, 1.0); }`,
+    fragmentShader: `uniform vec3 uColor; uniform float uOp; varying vec2 vUv; varying vec3 vN; varying vec2 vDim;
+void main() { vec2 d = min(vUv, 1.0 - vUv) * vDim; float ew = 0.11 * min(vDim.x, vDim.y) + 0.012 * max(vDim.x, vDim.y);
+  float edge = 1.0 - smoothstep(ew * 0.55, ew, min(d.x, d.y)); float shade = 0.2 + 0.5 * abs(vN.z) + 0.3 * max(vN.y, 0.0);
+  vec3 c = uColor * shade * 0.62 + mix(uColor, vec3(1.0), 0.45) * edge * 0.95; gl_FragColor = vec4(c, uOp * (0.82 + 0.18 * edge)); }`,
+    transparent: true, depthWrite: true, depthTest: true });
+}
+
+/* ---------- a body as a layer of wire: every vertex knows its unit (a limb or a static part) and how far down it it is */
+const sampleCurve = (cv, s, out) => { const x = clamp01(s) * (cv.length - 1), i = Math.min(cv.length - 2, Math.floor(x)), f = x - i, a = cv[i], b = cv[i + 1]; out[0] = a[0] + (b[0] - a[0]) * f; out[1] = a[1] + (b[1] - a[1]) * f; out[2] = a[2] + (b[2] - a[2]) * f; return out; };
+const LAYERS = {};
+/* A shipped mesh has far more edges across its span than a grown limb; drawn as bright it burns to white. Dim it by how
+   many times its wire crosses its own span, so a mesh and a grown limb read as the same material. */
+function meshGlow(V, E, n) { let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], sum = 0; for (let k = 0; k < n; k++) for (let c = 0; c < 3; c++) { const x = V[k * 3 + c]; if (x < lo[c]) lo[c] = x; if (x > hi[c]) hi[c] = x; }
+  for (let k = 0; k < E.length; k += 2) sum += Math.hypot(V[E[k] * 3] - V[E[k + 1] * 3], V[E[k] * 3 + 1] - V[E[k + 1] * 3 + 1], V[E[k] * 3 + 2] - V[E[k + 1] * 3 + 2]);
+  const span = Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) || 1; return Math.max(0.16, Math.min(0.8, 0.8 * Math.sqrt(12 / (sum / span)))); }
+/* the point of a 33-point curve nearest p: its share s of the way along, and the distance */
+function closestOnCurve(cv, p) { let bs = 0, bd = 1e18; const n = cv.length - 1;
+  for (let i = 0; i < n; i++) { const a = cv[i], b = cv[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], L2 = dx * dx + dy * dy + dz * dz;
+    const t = L2 > 1e-12 ? clamp01(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy + (p[2] - a[2]) * dz) / L2) : 0, x = a[0] + dx * t - p[0], y = a[1] + dy * t - p[1], z = a[2] + dz * t - p[2], d = x * x + y * y + z * z;
+    if (d < bd) { bd = d; bs = (i + t) / n; } }
+  return [bs, Math.sqrt(bd)]; }
+const curveLen = (cv) => { let s = 0; for (let i = 1; i < cv.length; i++) s += Math.hypot(cv[i][0] - cv[i - 1][0], cv[i][1] - cv[i - 1][1], cv[i][2] - cv[i - 1][2]); return s; };
+/* the body a key and an element name: the kit's own element form where the export carries one, the base body otherwise */
+function bodyFor(key, el) { const b = BODIES[key], f = b && b.forms && el && b.forms[el]; if (!f) return [b, key];
+  return [Object.assign({}, b, { limbs: f.limbs, membranes: f.membranes, sway_hz: f.sway_hz || b.sway_hz, form: el, feeling: f.feeling, sizes: f.sizes || null }), key + '@' + el]; }
+function makeLayer(key, el) {
+  const [body, id] = bodyFor(key, el === undefined ? st.el : el);
+  if (LAYERS[id]) return LAYERS[id];
+  const rest = [], S = [], C = [], G = [], sv = [], uo = [], edges = [], units = [], mems = [], tris = [];
+  let nv = 0;
+  if (body.limbs.length) {
+    const built = WIRE.build(body), at = {};
+    built.limbs.forEach((t, i) => { const l = t.limb, v0 = nv; at[l.name] = units.length;
+      for (let k = 0; k < t.verts.length; k++) { const v = t.verts[k], s6 = t.sway[k]; rest.push(v[0], v[1], v[2]); S.push(s6[0], s6[1], s6[2]); C.push(s6[3], s6[4], s6[5]); G.push(t.glow[k][0], t.glow[k][1]); sv.push(t.ring[k] / (t.n - 1)); uo.push(units.length); }
+      for (const e of t.edges) edges.push(v0 + e[0], v0 + e[1]); nv += t.verts.length;
+      /* the limb's wave along its line, read between its rings (not stepped at them: a partner's finer wire drawn with a stepped wave kinks at every step) */ const rs = []; for (let k = 0; k < 33; k++) { const x = k / 32 * (t.n - 1), i0 = Math.min(t.n - 1, Math.floor(x)), i1 = Math.min(t.n - 1, i0 + 1), f = x - i0, a = t.sway[i0 * t.strands], b = t.sway[i1 * t.strands]; rs.push(a.map((v, c) => v + (b[c] - v) * f)); }
+      units.push({ id: 'L' + i, name: l.name, par: -1, pn: l.parent, v0, vn: t.verts.length, strands: t.strands, rings: t.n, curve: WIRE.smooth(l.path, 33), rs }); });
+    /* a limb may be listed before the limb it grows from */
+    units.forEach((u) => { if (u.pn !== undefined && u.pn !== null && u.pn in at) u.par = at[u.pn]; });
+    built.membranes.forEach((m) => { const v0 = nv, ua = units.findIndex((u) => u.name === m.a), ub = units.findIndex((u) => u.name === m.b);
+      for (let k = 0; k < m.verts.length; k++) { const v = m.verts[k], s6 = m.sway[k]; rest.push(v[0], v[1], v[2]); S.push(s6[0], s6[1], s6[2]); C.push(s6[3], s6[4], s6[5]); G.push(m.glow[k][0], m.glow[k][1]); sv.push(m.ring[k] / (m.n - 1)); uo.push(-1 - mems.length); }
+      for (const e of m.edges) edges.push(v0 + e[0], v0 + e[1]); for (const t of m.tris) tris.push(v0 + t[0], v0 + t[1], v0 + t[2]); nv += m.verts.length; mems.push({ v0, vn: m.verts.length, ua, ub, frac: m.frac }); });
+  }
+  const byName = {}, shipped = body.kind === 'shipped';
+  (body.meshes || []).forEach((m, i) => { const V = new Float32Array(b64bytes(m.v)), E = new Uint32Array(b64bytes(m.e)), v0 = nv, mb = meshGlow(V, E, m.n) * 0.5, a = m.axis[0], b = m.axis[1], d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L2 = d[0] * d[0] + d[1] * d[1] + d[2] * d[2] || 1;
+    for (let k = 0; k < m.n; k++) { const x = V[k * 3], y = V[k * 3 + 1], z = V[k * 3 + 2], s = clamp01(((x - a[0]) * d[0] + (y - a[1]) * d[1] + (z - a[2]) * d[2]) / L2); rest.push(x, y, z); S.push(0, 0, 0); C.push(0, 0, 0); G.push(mb, 5.0 * s); sv.push(s); uo.push(units.length); }
+    for (let k = 0; k < E.length; k++) edges.push(v0 + E[k]); nv += m.n;
+    const curve = []; for (let k = 0; k < 33; k++) curve.push([a[0] + d[0] * k / 32, a[1] + d[1] * k / 32, a[2] + d[2] * k / 32]);
+    const u = { id: 'M' + i, name: m.limb || m.name, par: -1, v0, vn: m.n, curve, rs: null, mesh: true, whole: shipped, pivot: m.pivot, beat: m.beat, parentName: m.parent }; byName[u.name] = units.length; units.push(u); });
+  /* the limb tree: who each unit grows from, where on it, and how far its root sits off that limb's centreline */
+  units.forEach((u) => { if (u.mesh) { u.parentIdx = u.parentName in byName ? byName[u.parentName] : -1; u.par = u.parentIdx; } });
+  units.forEach((u, i) => { let d = 0, p = u.par, g = 0; while (p >= 0 && g++ < 32) { d++; p = units[p].par; } u.depth = d; u.len = curveLen(u.curve); u.kids = [];
+    if (u.par >= 0) { const P = units[u.par], c = closestOnCurve(P.curve, u.curve[0]), q = sampleCurve(P.curve, c[0], [0, 0, 0]); u.sAtt = c[0]; u.res = [u.curve[0][0] - q[0], u.curve[0][1] - q[1], u.curve[0][2] - q[2]]; u.rootGap = c[1]; } else { u.sAtt = 0; u.res = [0, 0, 0]; u.rootGap = 0; } });
+  units.forEach((u, i) => { if (u.par >= 0) units[u.par].kids.push(i); });
+  /* how far a unit's wire stands off its centreline, along it: a prism in transit rides on that skin, not inside the limb */
+  units.forEach((u) => { const sum = new Float32Array(33), cnt = new Float32Array(33), n = u.rings ? u.rings * u.strands : u.vn, q = [0, 0, 0]; for (let v = u.v0; v < u.v0 + n; v++) { const k = Math.round(clamp01(sv[v]) * 32); sampleCurve(u.curve, sv[v], q); sum[k] += Math.hypot(rest[v * 3] - q[0], rest[v * 3 + 1] - q[1], rest[v * 3 + 2] - q[2]); cnt[k]++; }
+    let last = 0; u.rad = Array.from(sum, (x, k) => (cnt[k] ? (last = x / cnt[k]) : last)); });
+  const order = units.map((_, i) => i).sort((a, b) => units[a].depth - units[b].depth || a - b);
+  const E = edges.length / 2, geo = new THREE.BufferGeometry(), pos = new Float32Array(E * 12), oth = new Float32Array(E * 12), gl = new Float32Array(E * 8), side = new Float32Array(E * 4), alp = new Float32Array(E * 4), idx = new Uint32Array(E * 6);
+  for (let e = 0; e < E; e++) { const a = edges[e * 2], b = edges[e * 2 + 1], o = e * 4;
+    gl.set([G[a * 2], G[a * 2 + 1], G[a * 2], G[a * 2 + 1], G[b * 2], G[b * 2 + 1], G[b * 2], G[b * 2 + 1]], e * 8); side.set([1, -1, -1, 1], o); idx.set([o, o + 1, o + 3, o, o + 3, o + 2], e * 6); }
+  const zero = new Float32Array(E * 12);
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage)); geo.setAttribute('aOther', new THREE.BufferAttribute(oth, 3).setUsage(THREE.DynamicDrawUsage));
+  geo.setAttribute('aS', new THREE.BufferAttribute(zero, 3)); geo.setAttribute('aC', new THREE.BufferAttribute(zero, 3));
+  geo.setAttribute('aGlow', new THREE.BufferAttribute(gl, 2)); geo.setAttribute('aSide', new THREE.BufferAttribute(side, 1)); geo.setAttribute('aAlpha', new THREE.BufferAttribute(alp, 1).setUsage(THREE.DynamicDrawUsage));
+  geo.setIndex(new THREE.BufferAttribute(idx, 1));
+  const mesh = new THREE.Mesh(geo, lineMaterial(false)); mesh.frustumCulled = false; const halo = new THREE.Mesh(geo, lineMaterial(false, mesh.material)); halo.frustumCulled = false; halo.renderOrder = -1; mesh.add(halo);
+  const P = new Float32Array(nv * 3), A = new Float32Array(nv);
+  let skinGeo = null;
+  if (tris.length) { skinGeo = new THREE.BufferGeometry(); skinGeo.setAttribute('position', new THREE.BufferAttribute(P, 3).setUsage(THREE.DynamicDrawUsage)); skinGeo.setAttribute('aAlpha', new THREE.BufferAttribute(A, 1).setUsage(THREE.DynamicDrawUsage)); skinGeo.setAttribute('aGlow', new THREE.BufferAttribute(new Float32Array(G), 2)); skinGeo.setIndex(new THREE.BufferAttribute(new Uint32Array(tris), 1));
+    const skin = new THREE.Mesh(skinGeo, skinMaterial(false, mesh.material)); skin.frustumCulled = false; skin.renderOrder = -1; mesh.add(skin); }
+  let radius = 1; for (let i = 0; i < rest.length; i += 3) radius = Math.max(radius, Math.hypot(rest[i], rest[i + 1], rest[i + 2]));
+  body.prisms.forEach((p) => (radius = Math.max(radius, Math.hypot(p.at[0], p.at[1], p.at[2]) + p.size[2] / 2)));
+  const ha = body.heart_at || [0, 0, 0], lo = [ha[0] - LD.heart, ha[1] - LD.heart, ha[2] - LD.heart], hi = [ha[0] + LD.heart, ha[1] + LD.heart, ha[2] + LD.heart]; const grow = (x, y, z) => { if (x < lo[0]) lo[0] = x; if (y < lo[1]) lo[1] = y; if (z < lo[2]) lo[2] = z; if (x > hi[0]) hi[0] = x; if (y > hi[1]) hi[1] = y; if (z > hi[2]) hi[2] = z; };
+  for (let i = 0; i < rest.length; i += 3) grow(rest[i], rest[i + 1], rest[i + 2]); body.prisms.forEach((p) => grow(p.at[0], p.at[1], p.at[2]));
+  const centre = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2]; let fit = LD.heart * 1.4; for (let i = 0; i < rest.length; i += 3) fit = Math.max(fit, Math.hypot(rest[i] - centre[0], rest[i + 1] - centre[1], rest[i + 2] - centre[2]));
+  body.prisms.forEach((p) => (fit = Math.max(fit, Math.hypot(p.at[0] - centre[0], p.at[1] - centre[1], p.at[2] - centre[2]) + p.size[2] / 2)));
+  const ids = {}; units.forEach((u, i) => (ids[u.id] = i));
+  const L = { key, id, el: body.form || null, body, nv, E, rest: new Float32Array(rest), S: new Float32Array(S), C: new Float32Array(C), G: new Float32Array(G), tris: new Uint32Array(tris), sv: new Float32Array(sv), uo: new Int32Array(uo), edges: new Uint32Array(edges), units, order, mems, ids, geo, skinGeo, mesh,
+    P, A, shift: [0, 0, 0], radius, centre, fit, hd: Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2, heart: ha, hz: body.sway_hz || 0.5, prisms: makePrisms(body), maxDepth: units.reduce((m, u) => Math.max(m, u.depth), 0) };
+  /* each prism's seat on its limb: which unit, how far along it, and how far off its centreline */
+  L.prisms.forEach((pr) => { let ui = units.findIndex((u) => u.name === pr.p.limb), best = null;
+    if (ui < 0) { let bd = 1e18; units.forEach((u, k) => { const c = closestOnCurve(u.curve, pr.p.at); if (c[1] < bd) { bd = c[1]; ui = k; } }); }
+    if (ui >= 0) { best = closestOnCurve(units[ui].curve, pr.p.at); const q = sampleCurve(units[ui].curve, best[0], [0, 0, 0]); pr.ui = ui; pr.s = best[0]; pr.res = [pr.p.at[0] - q[0], pr.p.at[1] - q[1], pr.p.at[2] - q[2]]; } else { pr.ui = -1; pr.s = 0; pr.res = [0, 0, 0]; }
+    let d = 1e18; for (let v = 0; v < nv; v++) { const x = rest[v * 3] - pr.p.at[0], y = rest[v * 3 + 1] - pr.p.at[1], z = rest[v * 3 + 2] - pr.p.at[2], q = x * x + y * y + z * z; if (q < d) d = q; } pr.restGap = Math.sqrt(d); });
+  return (LAYERS[id] = L);
+}
+
+/* ---------- the game's own motion for bodies that are static meshes (the same sources the Mesh genomes page uses) */
+function hermite(keys, t) { const T = keys[keys.length - 1][0]; t = ((t % T) + T) % T; for (let i = 0; i < keys.length - 1; i++) { const a = keys[i], b = keys[i + 1]; if (t <= b[0]) { const h = b[0] - a[0], u = (t - a[0]) / h, u2 = u * u, u3 = u2 * u; return (2 * u3 - 3 * u2 + 1) * a[1] + (u3 - 2 * u2 + u) * h * a[2] + (-2 * u3 + 3 * u2) * b[1] + (u3 - u2) * h * b[2]; } } return 0; }
+function rotAbout(p, piv, ax, th) { const c = Math.cos(th), s = Math.sin(th), x = p[0] - piv[0], y = p[1] - piv[1], z = p[2] - piv[2], d = ax[0] * x + ax[1] * y + ax[2] * z, cx = ax[1] * z - ax[2] * y, cy = ax[2] * x - ax[0] * z, cz = ax[0] * y - ax[1] * x;
+  p[0] = piv[0] + x * c + cx * s + ax[0] * d * (1 - c); p[1] = piv[1] + y * c + cy * s + ax[1] * d * (1 - c); p[2] = piv[2] + z * c + cz * s + ax[2] * d * (1 - c); }
+const tmp = [0, 0, 0];
+function moveMeshPoint(L, ui, p, time, amp) {       /* p in place: a point that rides unit ui (or the whole body when ui < 0) */
+  const mo = L.body.motion;
+  if (mo && mo.kind === 'clip') rotAbout(p, mo.pivot, mo.axis, hermite(mo.keys, time) * Math.PI / 180 * amp);
+  else if (mo && mo.kind === 'shear') { const th = mo.freq * time, span = (p[2] - mo.origin[2]) * mo.amp * amp; p[0] += span * Math.sin(th); p[1] += span * Math.sin(th * 0.73 + Math.PI / 2) * 0.45; }
+  else if (mo && mo.kind === 'carangiform') { const s = clamp01((mo.head - p[2]) / (mo.head - mo.tail)); p[0] += amp * (mo.coef[0] + mo.coef[1] * s + mo.coef[2] * s * s) * Math.sin(2 * Math.PI * (s / mo.lambda - mo.hz * time)); }
+  let u = ui, g = 0; while (u >= 0 && g++ < 32) { const U = L.units[u]; if (!U.mesh) break; if (U.beat) rotAbout(p, U.pivot, U.beat.axis, U.beat.deg * Math.PI / 180 * Math.sin(2 * Math.PI * U.beat.hz * time + U.beat.phase) * amp); u = U.parentIdx; }
+}
+
+/* ---------- posing a layer: at rest, bending into another body's units, retracting, growing */
+/* where a body is in its wave. Two bodies in a change share one clock, which runs from the old body's to the new body's, so a limb drawn in both wires waves as one. */
+const phaseOf = (L, time) => (L.th !== undefined ? L.th : 2 * Math.PI * L.hz * time);
+const c1 = [0, 0, 0], c2 = [0, 0, 0];
+function swayAt(rs, s, out) { if (!rs) { out.fill(0); return out; } const x = clamp01(s) * 32, i = Math.min(31, Math.floor(x)), f = x - i, a = rs[i], b = rs[i + 1]; for (let c = 0; c < 6; c++) out[c] = a[c] + (b[c] - a[c]) * f; return out; }
+const s6a = new Float32Array(6), s6b = new Float32Array(6), s6c = new Float32Array(6), s6d = new Float32Array(6);
+/* role of unit i: null = whole; {o: the other layer's unit, k: share of the way to it} = bending; {gone: g} = drawn only
+   up to share g of its length; {infl: g} = a shipped part drawn at share g of its size about the crystal. Any role may
+   carry off: [x, y, z], what the limb it grows from has moved by where they join, so every limb stays on its parent. */
+function pose(L, time, roles, alphaOf, amp) {
+  const th = phaseOf(L, time), sn = Math.sin(th), cs = Math.cos(th), P = L.P, A = L.A, R = L.rest, S = L.S, C = L.C, H = L.heart;
+  for (let ui = 0; ui < L.units.length; ui++) { const U = L.units[ui], role = roles ? roles[ui] : null, al = alphaOf ? alphaOf[ui] : 1, off = role && role.off ? role.off : null, sw = role && role.sw ? role.sw : null, infl = role && role.infl !== undefined ? role.infl : -1;
+    for (let v = U.v0; v < U.v0 + U.vn; v++) { const s = L.sv[v]; let x = R[v * 3], y = R[v * 3 + 1], z = R[v * 3 + 2], sx = S[v * 3], sy = S[v * 3 + 1], sz = S[v * 3 + 2], cx = C[v * 3], cy = C[v * 3 + 1], cz = C[v * 3 + 2], a = al;
+      if (role && role.gone !== undefined) { if (s > role.gone) { sampleCurve(U.curve, role.gone, c1); x = c1[0]; y = c1[1]; z = c1[2]; swayAt(U.rs, role.gone, s6a); sx = s6a[0]; sy = s6a[1]; sz = s6a[2]; cx = s6a[3]; cy = s6a[4]; cz = s6a[5]; a = 0; } }
+      else if (role && role.o && role.k !== 0) { const k = role.k, Rm = role.Rm, Ro = role.Ro; sampleCurve(U.curve, s, c1); sampleFlat(role.M, s, c2);
+        let ox = x - c1[0], oy = y - c1[1], oz = z - c1[2];
+        if (role.ws !== undefined && U.mid) { const o4 = Math.round(s * (U.rings - 1)) * 4, md = U.mid, mx = md[o4 + 1], my = md[o4 + 2], mz = md[o4 + 3], g = role.ws, t = role.rk; ox = mx * g + (ox - mx) * t; oy = my * g + (oy - my) * t; oz = mz * g + (oz - mz) * t; }
+        x = c2[0] + Rm[0] * ox + Rm[1] * oy + Rm[2] * oz; y = c2[1] + Rm[3] * ox + Rm[4] * oy + Rm[5] * oz; z = c2[2] + Rm[6] * ox + Rm[7] * oy + Rm[8] * oz;
+        swayAt(role.o.rs, s, s6b);
+        let ax = sx * (1 - k), ay = sy * (1 - k), az = sz * (1 - k); sx = Rm[0] * ax + Rm[1] * ay + Rm[2] * az + k * (Ro[0] * s6b[0] + Ro[1] * s6b[1] + Ro[2] * s6b[2]); sy = Rm[3] * ax + Rm[4] * ay + Rm[5] * az + k * (Ro[3] * s6b[0] + Ro[4] * s6b[1] + Ro[5] * s6b[2]); sz = Rm[6] * ax + Rm[7] * ay + Rm[8] * az + k * (Ro[6] * s6b[0] + Ro[7] * s6b[1] + Ro[8] * s6b[2]);
+        ax = cx * (1 - k); ay = cy * (1 - k); az = cz * (1 - k); cx = Rm[0] * ax + Rm[1] * ay + Rm[2] * az + k * (Ro[0] * s6b[3] + Ro[1] * s6b[4] + Ro[2] * s6b[5]); cy = Rm[3] * ax + Rm[4] * ay + Rm[5] * az + k * (Ro[3] * s6b[3] + Ro[4] * s6b[4] + Ro[5] * s6b[5]); cz = Rm[6] * ax + Rm[7] * ay + Rm[8] * az + k * (Ro[6] * s6b[3] + Ro[7] * s6b[4] + Ro[8] * s6b[5]); }
+      if (U.mesh && amp > 0 && !(role && role.gone !== undefined && s > role.gone)) { tmp[0] = R[v * 3]; tmp[1] = R[v * 3 + 1]; tmp[2] = R[v * 3 + 2]; moveMeshPoint(L, ui, tmp, time, amp); x += tmp[0] - R[v * 3]; y += tmp[1] - R[v * 3 + 1]; z += tmp[2] - R[v * 3 + 2]; }
+      if (infl >= 0 && infl < 1) { x = H[0] + (x - H[0]) * infl; y = H[1] + (y - H[1]) * infl; z = H[2] + (z - H[2]) * infl; }
+      if (off) { x += off[0]; y += off[1]; z += off[2]; }
+      if (sw) { sx += sw[0]; sy += sw[1]; sz += sw[2]; cx += sw[3]; cy += sw[4]; cz += sw[5]; }
+      P[v * 3] = x + sx * sn + cx * cs; P[v * 3 + 1] = y + sy * sn + cy * cs; P[v * 3 + 2] = z + sz * sn + cz * cs; A[v] = a; } }
+  for (const m of L.mems) { const ra = roles ? roles[m.ua] : null, rb = roles ? roles[m.ub] : null, Ua = L.units[m.ua], Ub = L.units[m.ub];
+    const gone = (ra && ra.gone !== undefined) || (rb && rb.gone !== undefined), ma = ra && (ra.off || (ra.o && ra.k !== 0)), mb = rb && (rb.off || (rb.o && rb.k !== 0));
+    const al = alphaOf ? (gone ? Math.min(alphaOf[m.ua], alphaOf[m.ub]) * Math.min(ra && ra.gone !== undefined ? ease(ra.gone * 2 - 1) : 1, rb && rb.gone !== undefined ? ease(rb.gone * 2 - 1) : 1) : Math.min(alphaOf[m.ua], alphaOf[m.ub])) : 1;
+    for (let j = 0; j < m.vn; j++) { const v = m.v0 + j, s = L.sv[v], f = m.frac[j]; let x = R[v * 3], y = R[v * 3 + 1], z = R[v * 3 + 2];
+      if (ma || mb) { limbShift(ra, Ua, s, m1); limbShift(rb, Ub, s, m2); x += m1[0] + (m2[0] - m1[0]) * f; y += m1[1] + (m2[1] - m1[1]) * f; z += m1[2] + (m2[2] - m1[2]) * f; }
+      P[v * 3] = x + S[v * 3] * sn + C[v * 3] * cs; P[v * 3 + 1] = y + S[v * 3 + 1] * sn + C[v * 3 + 1] * cs; P[v * 3 + 2] = z + S[v * 3 + 2] * sn + C[v * 3 + 2] * cs; A[v] = al; } }
+  const pos = L.geo.attributes.position.array, oth = L.geo.attributes.aOther.array, alp = L.geo.attributes.aAlpha.array, Ed = L.edges;
+  for (let e = 0; e < L.E; e++) { const a = Ed[e * 2] * 3, b = Ed[e * 2 + 1] * 3, o = e * 12, ax = P[a], ay = P[a + 1], az = P[a + 2], bx = P[b], by = P[b + 1], bz = P[b + 2];
+    pos[o] = ax; pos[o + 1] = ay; pos[o + 2] = az; pos[o + 3] = ax; pos[o + 4] = ay; pos[o + 5] = az; pos[o + 6] = bx; pos[o + 7] = by; pos[o + 8] = bz; pos[o + 9] = bx; pos[o + 10] = by; pos[o + 11] = bz;
+    oth[o] = bx; oth[o + 1] = by; oth[o + 2] = bz; oth[o + 3] = bx; oth[o + 4] = by; oth[o + 5] = bz; oth[o + 6] = ax; oth[o + 7] = ay; oth[o + 8] = az; oth[o + 9] = ax; oth[o + 10] = ay; oth[o + 11] = az;
+    const al = Math.min(A[Ed[e * 2]], A[Ed[e * 2 + 1]]), q = e * 4; alp[q] = al; alp[q + 1] = al; alp[q + 2] = al; alp[q + 3] = al; }
+  L.geo.attributes.position.needsUpdate = true; L.geo.attributes.aOther.needsUpdate = true; L.geo.attributes.aAlpha.needsUpdate = true;
+  if (L.skinGeo) { L.skinGeo.attributes.position.needsUpdate = true; L.skinGeo.attributes.aAlpha.needsUpdate = true; }
+}
+const ZERO3 = [0, 0, 0], m1 = [0, 0, 0], m2 = [0, 0, 0], m3 = [0, 0, 0];
+/* how far a limb's centreline has moved at share s: a paired limb is on its moving centreline, any other rides where it joins its parent */
+function limbShift(r, U, s, out) { if (r && r.o && r.k !== 0) { sampleFlat(r.M, s, out); sampleCurve(U.curve, s, m3); out[0] -= m3[0]; out[1] -= m3[1]; out[2] -= m3[2]; } else if (r && r.off) { out[0] = r.off[0]; out[1] = r.off[1]; out[2] = r.off[2]; } else { out[0] = out[1] = out[2] = 0; } return out; }
+function sampleFlat(M, s, out) { const x = clamp01(s) * 32, i = Math.min(31, Math.floor(x)), f = x - i, o = i * 3; out[0] = M[o] + (M[o + 3] - M[o]) * f; out[1] = M[o + 1] + (M[o + 4] - M[o + 1]) * f; out[2] = M[o + 2] + (M[o + 5] - M[o + 2]) * f; return out; }
+
+/* ---------- prisms and the crystal */
+const boxGeo = new THREE.BoxGeometry(1, 1, 1), boxEdges = new THREE.EdgesGeometry(boxGeo), octGeo = new THREE.OctahedronGeometry(1, 0), octEdges = new THREE.EdgesGeometry(octGeo);
+function makePrisms(body) {
+  return body.prisms.map((p, i) => { const g = new THREE.Group(), fill = new THREE.Mesh(boxGeo, prismMaterial(TINT.health)),
+    shield = new THREE.LineSegments(octEdges, new THREE.LineBasicMaterial({ color: 0x9fc4ff, transparent: true, opacity: 0.5, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+    fill.renderOrder = 2; g.add(fill); g.add(shield); fill.userData.prism = i;
+    return { p, i, g, fill, shield, at: new THREE.Vector3(...p.at), q: new THREE.Quaternion(p.q[0], p.q[1], p.q[2], p.q[3]), size: new THREE.Vector3(p.size[0], p.size[1], p.size[2]), needle: body.sizes && body.sizes[i] ? new THREE.Vector3(...body.sizes[i]) : null, alive: true, sting: p.role === 'stinger' || p.kind === 'danger' }; });
+}
+const v3 = new THREE.Vector3();
+function prismSeat(L, pr, time, out) {       /* where a prism sits now: its seat plus what its limb is doing */
+  const p = pr.p; out.copy(pr.at);
+  if (p.sway) { const th = phaseOf(L, time), sn = Math.sin(th), cs = Math.cos(th); out.x += p.sway[0] * sn + p.sway[3] * cs; out.y += p.sway[1] * sn + p.sway[4] * cs; out.z += p.sway[2] * sn + p.sway[5] * cs; }
+  else if ((L.body.meshes || []).length) { tmp[0] = out.x; tmp[1] = out.y; tmp[2] = out.z; let ui = -1; for (let k = 0; k < L.units.length; k++) if (L.units[k].name === p.limb) { ui = k; break; } moveMeshPoint(L, ui, tmp, time, 1); out.set(tmp[0], tmp[1], tmp[2]); }
+  return out;
+}
+function stylePrism(pr, el) { const danger = pr.sting || el === 'Charge'; pr.fill.material.uniforms.uColor.value.setHex(danger ? TINT.sting : TINT.health); pr.shield.visible = el === 'Mass' && !pr.sting; }
+/* Space: the law's needle. The kit's own needle where the export carries the body's Space form; the law's shape otherwise */
+function sizeFor(pr, el, out) { out.copy(pr.size); if (el === 'Space') { if (pr.needle) out.copy(pr.needle); else { out.x *= 0.4; out.y *= 0.4; out.z *= 1.25; } } return out; }
+let crystal = null;
+const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.22, 'rgba(225,200,255,0.55)'); g.addColorStop(0.55, 'rgba(150,120,255,0.14)'); g.addColorStop(1, 'rgba(120,100,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+const ELTINT = { Time: 0xb9f3ff, Charge: 0xffb3d0, Mass: 0xffe2a8, Space: 0xd6c2ff };
+function setCrystal(el) { if (crystal) scene.remove(crystal); const c = LD.crystals[el] || LD.crystals.Time, half = LD.heart * 1.02; let geo;
+  if (c) { geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(c.v), 3)); geo.setIndex(c.t); geo.computeVertexNormals(); } else geo = new THREE.OctahedronGeometry(1, 0);
+  crystal = new THREE.Group(); const col = new THREE.Color(ELTINT[el] || 0xe8d4ff);
+  /* a faceted core: every face lit by how squarely it meets the eye, so the facets flash as it turns */
+  const facet = new THREE.Mesh(geo, new THREE.ShaderMaterial({ uniforms: { uColor: { value: col }, uDim: { value: 1 } }, vertexShader: 'varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = mv.xyz; gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform vec3 uColor; uniform float uDim; varying vec3 vV; void main(){ vec3 n = normalize(cross(dFdx(vV), dFdy(vV))); float f = abs(dot(n, normalize(vV))); float g = pow(f, 3.0); gl_FragColor = vec4(uColor * (0.07 + 0.5 * g) + vec3(1.0) * pow(f, 24.0) * 0.25, 0.5 * uDim); }',
+    extensions: { derivatives: true }, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })),
+    wire = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 12), new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.95, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending })),
+    glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: col, transparent: true, opacity: 0.3, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+  glow.scale.setScalar(3.0); facet.renderOrder = 1; wire.renderOrder = 1; crystal.add(glow); crystal.add(facet); crystal.add(wire); crystal.scale.setScalar(half); scene.add(crystal);
+  /* a body smaller than its crystal (the Tadpole) would be hidden inside it: the crystal goes faint so the body shows */
+  crystal.userData.dim = 1; crystal.userData.setDim = (d) => { crystal.userData.dim = d; facet.material.uniforms.uDim.value = d; wire.material.opacity = 0.95 * (0.35 + 0.65 * d); glow.material.opacity = 0.3 * d; }; }
+function crystalDim(L) { return L && L.radius < LD.heart * 1.02 * 1.6 ? 0.16 : 1; }
+
+/* ---------- shards: what a retracting limb gives back and a growing limb takes in */
+const NSH = 700, shGeo = new THREE.BufferGeometry(), shPos = new Float32Array(NSH * 3), shA = new Float32Array(NSH), shards = [];
+shGeo.setAttribute('position', new THREE.BufferAttribute(shPos, 3).setUsage(THREE.DynamicDrawUsage)); shGeo.setAttribute('aA', new THREE.BufferAttribute(shA, 1).setUsage(THREE.DynamicDrawUsage));
+const shMat = new THREE.ShaderMaterial({ uniforms: { uColor: { value: new THREE.Color(TINT.shard) }, uSize: { value: 3.2 } }, vertexShader: 'attribute float aA; varying float vA; uniform float uSize; void main(){ vA = aA; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_PointSize = uSize * (0.6 + aA); }',
+  fragmentShader: 'uniform vec3 uColor; varying float vA; void main(){ vec2 d = gl_PointCoord - 0.5; float r = dot(d, d) * 4.0; if (r > 1.0) discard; gl_FragColor = vec4(uColor, vA * (1.0 - r)); }', transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending });
+const shPoints = new THREE.Points(shGeo, shMat); shPoints.frustumCulled = false; root.add(shPoints);
+let shNext = 0, shScale = 1;
+function emitShard(from, to, dur, now, col) { const s = shards[shNext] || (shards[shNext] = {}); shNext = (shNext + 1) % NSH; s.a = [from[0], from[1], from[2]]; s.b = [to[0], to[1], to[2]]; s.t0 = now; s.dur = dur; s.seed = Math.random() * 6.283; s.r = (0.6 + Math.random() * 2.2) * shScale; }
+function stepShards(now) { let n = 0; for (let i = 0; i < NSH; i++) { const s = shards[i]; let a = 0; if (s) { const u = (now - s.t0) / s.dur; if (u >= 0 && u < 1) { const e = ease(u), sw = Math.sin(Math.PI * u) * s.r, ang = s.seed + u * 5.0; shPos[i * 3] = s.a[0] + (s.b[0] - s.a[0]) * e + Math.cos(ang) * sw; shPos[i * 3 + 1] = s.a[1] + (s.b[1] - s.a[1]) * e + Math.sin(ang) * sw; shPos[i * 3 + 2] = s.a[2] + (s.b[2] - s.a[2]) * e + Math.sin(ang * 0.7) * sw; a = Math.sin(Math.PI * u); n++; } } shA[i] = a; }
+  shGeo.attributes.position.needsUpdate = true; shGeo.attributes.aA.needsUpdate = true; return n; }
+
+/* ---------- state */
+const st = { key: null, el: 'Base', alive: 0, trans: null, dead: false, auto: null, freed: 0, log: '', pick: {} };
+const rungOf = (key) => BODIES[key].count;
+const leadOf = (n) => (st.pick[n] && BODIES[st.pick[n]] ? st.pick[n] : (RUNGS[String(n)] || [])[0]);       /* the body of a rung: the one picked on its card, else the flagship */
+function below(n) { for (let c = n - 1; c >= 1; c--) if (leadOf(c)) return c; return 0; }
+function above(n) { for (let c = n + 1; c <= PER; c++) if (leadOf(c)) return c; return 0; }
+let cur = null;                               /* the layer on show */
+function attach(L) { root.add(L.mesh); L.prisms.forEach((pr) => { root.add(pr.g); pr.g.visible = pr.alive; stylePrism(pr, st.el); }); }
+function detach(L) { root.remove(L.mesh); L.prisms.forEach((pr) => root.remove(pr.g)); }
+function elementScale(L, el) { const e = L.body.elements && L.body.elements[el || st.el]; return e && e.body_scale ? e.body_scale : 1; }
+function showBody(key, keep) {
+  if (!BODIES[key]) return false; if (st.trans) finishTransition(); leaveColony();
+  if (cur) detach(cur); cur = makeLayer(key); cur.prisms.forEach((pr) => (pr.alive = true)); attach(cur); cur.mesh.material.uniforms.uFade.value = 1;
+  st.key = key; st.alive = cur.body.count; st.dead = false; st.dying = null; if (!keep) { st.freed = 0; st.log = ''; }
+  aim(cur, elementScale(cur)); colonyRoot.visible = false; root.visible = true; paint(); return true;
+}
+
+/* ---------- the plan: which limb becomes which. The kit's rule (ladder/morph.py), run here so that ANY two bodies can
+   change into each other: an alternate picked for a rung, or one body's element forms. Every limb that can have a
+   partner has one. First down the tree (root limbs with root limbs where the pairing moves least, then the children of
+   each pair with each other): those ride their own parent all the way. Then the limbs left over, with each other:
+   such a limb's root walks down the old body to the crystal and out along the new one. Only the surplus draws back or grows. */
+const PLANS = {};
+function assign(cost) { const n = cost.length, m = n ? cost[0].length : 0; if (!n || !m) return [];
+  if (n > m) { const t = cost[0].map((_, j) => cost.map((r) => r[j])); return assign(t).map((x) => [x[1], x[0]]); }
+  const u = new Float64Array(n + 1), v = new Float64Array(m + 1), p = new Int32Array(m + 1), way = new Int32Array(m + 1);
+  for (let i = 1; i <= n; i++) { p[0] = i; let j0 = 0; const minv = new Float64Array(m + 1).fill(Infinity), used = new Uint8Array(m + 1);
+    do { used[j0] = 1; const i0 = p[j0]; let delta = Infinity, j1 = 0;
+      for (let j = 1; j <= m; j++) if (!used[j]) { const c = cost[i0 - 1][j - 1] - u[i0] - v[j]; if (c < minv[j]) { minv[j] = c; way[j] = j0; } if (minv[j] < delta) { delta = minv[j]; j1 = j; } }
+      for (let j = 0; j <= m; j++) if (used[j]) { u[p[j]] += delta; v[j] -= delta; } else minv[j] -= delta;
+      j0 = j1; } while (p[j0] !== 0);
+    do { const j1 = way[j0]; p[j0] = p[j1]; j0 = j1; } while (j0); }
+  const out = []; for (let j = 1; j <= m; j++) if (p[j]) out.push([p[j] - 1, j - 1]); return out; }
+const c17 = (U) => U.c17 || (U.c17 = U.curve.filter((_, k) => k % 2 === 0));
+function reachOf(L) { if (L.reach) return L.reach; const d = []; for (const U of L.units) for (const p of c17(U)) d.push(Math.hypot(p[0], p[1], p[2])); d.sort((a, b) => a - b); return (L.reach = d.length ? Math.max(1e-6, d[Math.floor(d.length * 0.85)]) : 1); }
+function foldOf(ca, cb) { let worst = 1; const la = curveLen(ca), lb = curveLen(cb); for (const u of [0.25, 0.5, 0.75]) { const mid = ca.map((a, k) => [a[0] + (cb[k][0] - a[0]) * u, a[1] + (cb[k][1] - a[1]) * u, a[2] + (cb[k][2] - a[2]) * u]); worst = Math.min(worst, curveLen(mid) / Math.max(la + (lb - la) * u, 1e-9)); } return worst; }
+function planJS(A, B) {
+  const id = A.id + '>' + B.id; if (PLANS[id]) return PLANS[id];
+  const pairs = [], loose = []; let cost = 0;
+  if (A.key === B.key) { const at = {}; B.units.forEach((U, j) => (at[U.name] = j)); A.units.forEach((U, i) => { const j = at[U.name]; if (j !== undefined && (U.par < 0 ? B.units[j].par < 0 : B.units[j].par >= 0 && B.units[B.units[j].par].name === A.units[U.par].name)) pairs.push([i, j]); }); }
+  else { const R = 0.5 * (reachOf(A) + reachOf(B)), usedA = new Uint8Array(A.units.length), usedB = new Uint8Array(B.units.length);
+    const costOf = (i, j) => { const a = c17(A.units[i]), b = c17(B.units[j]); let s = 0; for (let k = 0; k < 17; k++) s += Math.hypot(a[k][0] - b[k][0], a[k][1] - b[k][1], a[k][2] - b[k][2]); return s / 17 / R; };
+    const group = (ia, ib, down) => { if (!ia.length || !ib.length) return; const costM = ia.map((i) => ib.map((j) => costOf(i, j)));
+      /* two matchings that cost the same (a body with two like sides): keep the limbs in the order they are listed, here and in the kit */
+      const nn = Math.max(ia.length, ib.length), tied = costM.map((row, x) => row.map((c, y) => c + 1e-4 * Math.abs(x - y) / nn));
+      for (const [x, y] of assign(tied)) { const i = ia[x], j = ib[y]; (down ? pairs : loose).push([i, j]); usedA[i] = usedB[j] = 1; cost += costM[x][y]; if (down) group(A.units[i].kids, B.units[j].kids, true); } };
+    const free = (L) => L.units.map((_, i) => i);       /* the parts of a shipped mesh body pair too: a limb bends onto a part's own line as the part fades in */
+    group(free(A).filter((i) => A.units[i].par < 0), free(B).filter((i) => B.units[i].par < 0), true);
+    group(free(A).filter((i) => !usedA[i]), free(B).filter((i) => !usedB[i]), false); }
+  const all = pairs.concat(loose);
+  return (PLANS[id] = { pairs: all, down: pairs.length, ids: all.map((p) => [A.units[p[0]].id, B.units[p[1]].id]), cost, bars: { pairs: all.length, down: pairs.length, across: loose.length, retract: A.units.length - all.length, grow: B.units.length - all.length, least: Math.min(A.units.length, B.units.length) } });
+}
+function planFor(a, b) { const T = LD.transitions || {}; if (T[a + '>' + b]) return { p: T[a + '>' + b], flip: false }; if (T[b + '>' + a]) return { p: T[b + '>' + a], flip: true }; return null; }       /* the kit's own plan, for the test that holds planJS to it */
+
+/* ---------- the order things happen in. A limb with no partner draws back to its root (and a limb the new body adds
+   grows from its root), children before the limb they hang from, so nothing is ever left in open water. */
+function invEase(y) { let lo = 0, hi = 1; for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2; if (m * m * (3 - 2 * m) < y) lo = m; else hi = m; } return (lo + hi) / 2; }
+function schedule(L, paired) { const n = L.units.length, start = new Float32Array(n), dur = new Float32Array(n); let maxLen = 1e-6, end = 0; L.units.forEach((U, i) => { if (!paired[i]) maxLen = Math.max(maxLen, U.len); });
+  for (const i of L.order) { const U = L.units[i]; if (paired[i]) { dur[i] = 1; continue; } dur[i] = 0.45 + 0.55 * U.len / maxLen; /* a limb is gone before its parent's drawing front reaches the ring of wire beyond its root (and grows only once that ring is drawn), so its root is always on wire that is fully shown */ const P = U.par >= 0 ? L.units[U.par] : null; start[i] = P && !paired[U.par] ? start[U.par] + dur[U.par] * invEase(Math.min(1, U.sAtt + (P.rings > 1 ? 1 / (P.rings - 1) : 0))) : 0; end = Math.max(end, start[i] + dur[i]); }
+  if (end > 0) for (let i = 0; i < n; i++) { start[i] /= end; dur[i] /= end; }
+  return { start, dur, any: end > 0 }; }
+const c3 = [0, 0, 0], c4 = [0, 0, 0];
+/* where the drawn centreline of unit ui is at share s (with its sway when sn, cs are given) */
+function drawnCentre(L, roles, ui, s, sn, cs, out) { const U = L.units[ui], r = roles ? roles[ui] : null;
+  if (r && r.o && r.k !== 0) { const k = r.k, Rm = r.Rm, Ro = r.Ro; sampleFlat(r.M, s, out); swayAt(U.rs, s, s6a); swayAt(r.o.rs, s, s6b);
+    for (let h = 0; h < 6; h += 3) { const ax = s6a[h], ay = s6a[h + 1], az = s6a[h + 2], bx = s6b[h], by = s6b[h + 1], bz = s6b[h + 2]; for (let c = 0; c < 3; c++) s6a[h + c] = (1 - k) * (Rm[c * 3] * ax + Rm[c * 3 + 1] * ay + Rm[c * 3 + 2] * az) + k * (Ro[c * 3] * bx + Ro[c * 3 + 1] * by + Ro[c * 3 + 2] * bz); } }
+  else { sampleCurve(U.curve, s, out); swayAt(U.rs, s, s6a); }
+  if (r && r.infl !== undefined && r.infl < 1) { const H = L.heart; out[0] = H[0] + (out[0] - H[0]) * r.infl; out[1] = H[1] + (out[1] - H[1]) * r.infl; out[2] = H[2] + (out[2] - H[2]) * r.infl; }
+  if (r && r.off) { out[0] += r.off[0]; out[1] += r.off[1]; out[2] += r.off[2]; }
+  if (r && r.sw) for (let c = 0; c < 6; c++) s6a[c] += r.sw[c];
+  if (sn !== undefined) { out[0] += s6a[0] * sn + s6a[3] * cs; out[1] += s6a[1] * sn + s6a[4] * cs; out[2] += s6a[2] * sn + s6a[5] * cs; } return out; }
+/* ---------- a paired limb moves as a limb: its root slides, its direction turns, its length and its shape change */
+function dirOf(cv) { const n = cv.length - 1, len = curveLen(cv); let d = [cv[n][0] - cv[0][0], cv[n][1] - cv[0][1], cv[n][2] - cv[0][2]], l = Math.hypot(d[0], d[1], d[2]);
+  if (l < 0.25 * len) { d = [0, 0, 0]; for (const p of cv) { d[0] += p[0] - cv[0][0]; d[1] += p[1] - cv[0][1]; d[2] += p[2] - cv[0][2]; } l = Math.hypot(d[0], d[1], d[2]); if (l < 0.05 * len * cv.length) { d = [cv[1][0] - cv[0][0], cv[1][1] - cv[0][1], cv[1][2] - cv[0][2]]; l = Math.hypot(d[0], d[1], d[2]); } }
+  return l > 1e-9 ? [d[0] / l, d[1] / l, d[2] / l] : [0, 0, -1]; }
+function pairGeom(U, O) { const a = U.dir || (U.dir = dirOf(U.curve)), b = O.dir || (O.dir = dirOf(O.curve)); let n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; const sn = Math.hypot(n[0], n[1], n[2]), cs = a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; let th = Math.atan2(sn, cs);
+  if (sn < 1e-6) { if (cs > 0) { n = [1, 0, 0]; th = 0; } else { n = Math.abs(a[2]) < 0.9 ? [a[1], -a[0], 0] : [0, a[2], -a[1]]; const l = Math.hypot(n[0], n[1], n[2]); n = [n[0] / l, n[1] / l, n[2] / l]; th = Math.PI; } } else n = [n[0] / sn, n[1] / sn, n[2] / sn];
+  return { n, th }; }
+function rotM(n, a, m) { const c = Math.cos(a), s = Math.sin(a), t = 1 - c, x = n[0], y = n[1], z = n[2]; m[0] = c + x * x * t; m[1] = x * y * t - z * s; m[2] = x * z * t + y * s; m[3] = y * x * t + z * s; m[4] = c + y * y * t; m[5] = y * z * t - x * s; m[6] = z * x * t - y * s; m[7] = z * y * t + x * s; m[8] = c + z * z * t; }
+/* the one centreline both wires of a pair are drawn on: each end's shape, turned part of the way to the other's direction,
+   blended, and held to the length that lies between the two lengths; r.root is where it starts */
+function moving(r, U) { const O = r.o, k = r.k, g = r.g, M = r.M, Rm = r.Rm, Ro = r.Ro, a0 = U.curve[0], b0 = O.curve[0]; rotM(g.n, g.th * k, Rm); rotM(g.n, -g.th * (1 - k), Ro);
+  let Lm = 0, px = 0, py = 0, pz = 0;
+  for (let i = 0; i < 33; i++) { const a = U.curve[i], b = O.curve[i], ax = a[0] - a0[0], ay = a[1] - a0[1], az = a[2] - a0[2], bx = b[0] - b0[0], by = b[1] - b0[1], bz = b[2] - b0[2];
+    const x = (1 - k) * (Rm[0] * ax + Rm[1] * ay + Rm[2] * az) + k * (Ro[0] * bx + Ro[1] * by + Ro[2] * bz), y = (1 - k) * (Rm[3] * ax + Rm[4] * ay + Rm[5] * az) + k * (Ro[3] * bx + Ro[4] * by + Ro[5] * bz), z = (1 - k) * (Rm[6] * ax + Rm[7] * ay + Rm[8] * az) + k * (Ro[6] * bx + Ro[7] * by + Ro[8] * bz);
+    if (i) Lm += Math.hypot(x - px, y - py, z - pz); px = x; py = y; pz = z; M[i * 3] = x; M[i * 3 + 1] = y; M[i * 3 + 2] = z; }
+  const Lt = (1 - k) * U.len + k * O.len, f = Lm > 1e-6 ? Math.min(1.6, Math.max(0.6, Lt / Lm)) : 1; r.f = f; r.Lt = Lt;
+  const fe = f * (r.e !== undefined ? r.e : 1);
+  for (let i = 0; i < 33; i++) { M[i * 3] = r.root[0] + fe * M[i * 3]; M[i * 3 + 1] = r.root[1] + fe * M[i * 3 + 1]; M[i * 3 + 2] = r.root[2] + fe * M[i * 3 + 2]; } }
+/* where the middle of a limb's wire stands off its centreline at s (a ribbon that winds round its line), as it is drawn now:
+   a root that walks a limb walks the wire, not the line inside it */
+function midOf(L, U) { const n = U.rings, k = U.strands, R = L.rest, md = U.mid = new Float32Array(n * 4);
+  for (let r = 0; r < n; r++) { let x = 0, y = 0, z = 0; for (let j = 0; j < k; j++) { const v = U.v0 + r * k + j; x += R[v * 3]; y += R[v * 3 + 1]; z += R[v * 3 + 2]; } const sr = L.sv[U.v0 + r * k]; sampleCurve(U.curve, sr, c4); md[r * 4] = sr; md[r * 4 + 1] = x / k - c4[0]; md[r * 4 + 2] = y / k - c4[1]; md[r * 4 + 3] = z / k - c4[2]; }
+  let m = 0; if (U.rad) { for (let i = 0; i < U.rad.length; i++) m += U.rad[i]; m /= U.rad.length; } U.mr = m; return md; }
+function midOff(L, roles, ui, s, out) { const U = L.units[ui]; out[0] = out[1] = out[2] = 0; if (!U.rings || U.mesh) return out;
+  const md = U.mid || midOf(L, U), n = U.rings; let a = 0; while (a + 2 < n && md[(a + 1) * 4] < s) a++; const b = Math.min(n - 1, a + 1), s0 = md[a * 4], s1 = md[b * 4], f = s1 > s0 ? clamp01((s - s0) / (s1 - s0)) : 0;
+  const x = md[a * 4 + 1] + (md[b * 4 + 1] - md[a * 4 + 1]) * f, y = md[a * 4 + 2] + (md[b * 4 + 2] - md[a * 4 + 2]) * f, z = md[a * 4 + 3] + (md[b * 4 + 3] - md[a * 4 + 3]) * f, r = roles ? roles[ui] : null;
+  if (r && r.o && r.k !== 0) { const Rm = r.Rm, g = r.ws !== undefined ? r.ws : 1; out[0] = g * (Rm[0] * x + Rm[1] * y + Rm[2] * z); out[1] = g * (Rm[3] * x + Rm[4] * y + Rm[5] * z); out[2] = g * (Rm[6] * x + Rm[7] * y + Rm[8] * z); return out; }
+  out[0] = x; out[1] = y; out[2] = z; return out; }
+/* a wire's wander about its line shrinks or grows with the limb's length, and its thickness goes to its partner's, so both wires of a pair are one limb */
+function thick(L, LO, r, U, O, k) { if (!U.rings || U.mesh) { r.ws = undefined; return; } if (!U.mid) midOf(L, U); if (O.mr === undefined) { let m = 0; if (O.rad) { for (let i = 0; i < O.rad.length; i++) m += O.rad[i]; m /= O.rad.length; } O.mr = m; }
+  r.ws = Math.min(2, Math.max(0.05, r.Lt !== undefined && U.len > 1e-6 ? ((1 - k) * U.len + k * O.len) / U.len : 1)); r.rk = U.mr > 1e-6 && O.mr > 1e-6 ? Math.min(4, Math.max(0.25, 1 + k * (O.mr / U.mr - 1))) : 1; }
+function unpairedOff(L, roles, i) { const U = L.units[i], r = roles[i], off = r.off || (r.off = [0, 0, 0]); if (U.par < 0) { off[0] = off[1] = off[2] = 0; return; }
+  const P = L.units[U.par], rp = roles[U.par]; drawnCentre(L, roles, U.par, U.sAtt, undefined, undefined, c3); sampleCurve(P.curve, U.sAtt, c4); off[0] = c3[0] - c4[0]; off[1] = c3[1] - c4[1]; off[2] = c3[2] - c4[2];
+  /* its wave was written riding its parent's wave where they join; the parent now waves part-way to its partner's, so carry the difference */
+  if ((rp.o && rp.k !== 0) || rp.sw) { const sw = r.sw || (r.sw = new Float32Array(6)); swayAt(P.rs, U.sAtt, s6b); for (let c = 0; c < 6; c++) sw[c] = s6a[c] - s6b[c]; } else if (r.sw) r.sw.fill(0); }
+/* every limb settled for this moment, parents before children, in the body this half of the change belongs to: a pair
+   whose parents are a pair slides along that moving parent; any other pair's root walks the old body's wire down to the
+   crystal (first half), crosses at the crystal, and walks out along the new body's wire (second half) */
+/* the wave a paired limb's root is drawn with, before any correction: its own and its partner's, each turned and weighed as the limb is */
+function rootSway(r, U, O, k, out) { const Rm = r.Rm, Ro = r.Ro; rotM(r.g.n, r.g.th * k, Rm); rotM(r.g.n, -r.g.th * (1 - k), Ro); swayAt(U.rs, 0, s6a); swayAt(O.rs, 0, s6b);
+  for (let h = 0; h < 6; h += 3) for (let c = 0; c < 3; c++) out[h + c] = (1 - k) * (Rm[c * 3] * s6a[h] + Rm[c * 3 + 1] * s6a[h + 1] + Rm[c * 3 + 2] * s6a[h + 2]) + k * (Ro[c * 3] * s6b[h] + Ro[c * 3 + 1] * s6b[h + 1] + Ro[c * 3 + 2] * s6b[h + 2]); return out; }
+/* ---------- a pair's WIRE, held to the length that lies between its two wires.
+   moving() holds the LINE a pair is drawn on to the blend of the two lines' lengths. The wire on that line also waves, and
+   a wave is not a length: half of each of two waves makes a shorter wire than half of each wire's length (length grows as
+   the square of a wave), and while the two bodies' beats run into one phase the wave drawn is not the wave either body has
+   at that moment (a ring that breathes is a tenth shorter or longer with the beat). So the line takes one more scale, r.e:
+   the old body's wire, as it is drawn now, stays within a tenth of the blend of that wire as its own body waves it now and
+   that wire laid on its partner's line, as long as the partner's wire is against its line now. The scale is the nearest to
+   1 that does it, it fades to nothing at both ends of the change (each end is its body at rest, exactly), and both wires
+   and everything that rides them are on the one scaled line. */
+function ringWave(L, U) { const n = U.rings, k = U.strands, a = U.rw = new Float32Array(n * 9), R = L.rest, S = L.S, C = L.C;
+  for (let r = 0; r < n; r++) { const o = r * 9; for (let j = 0; j < k; j++) { const v = (U.v0 + r * k + j) * 3; for (let c = 0; c < 3; c++) { a[o + c] += R[v + c] / k; a[o + 3 + c] += S[v + c] / k; a[o + 6 + c] += C[v + c] / k; } } } return a; }
+function wireLen(U, th) { const a = U.rw, sn = Math.sin(th), cs = Math.cos(th); let s = 0, px = 0, py = 0, pz = 0;
+  for (let r = 0; r < U.rings; r++) { const o = r * 9, x = a[o] + a[o + 3] * sn + a[o + 6] * cs, y = a[o + 1] + a[o + 4] * sn + a[o + 7] * cs, z = a[o + 2] + a[o + 5] * sn + a[o + 8] * cs; if (r) s += Math.hypot(x - px, y - py, z - pz); px = x; py = y; pz = z; } return s; }
+let gB = new Float64Array(192), gD = new Float64Array(192);
+function scaledLen(n, e) { let s = 0; for (let r = 0; r + 1 < n; r++) { const o = r * 3; s += Math.hypot(e * (gB[o + 3] - gB[o]) + gD[o + 3] - gD[o], e * (gB[o + 4] - gB[o + 1]) + gD[o + 4] - gD[o + 1], e * (gB[o + 5] - gB[o + 2]) + gD[o + 5] - gD[o + 2]); } return s; }
+const WIRE_BAND = 0.1, WIRE_LO = 0.7, WIRE_HI = 1.45;
+/* rA: the old body's role of the pair, set for this moment with the line at scale 1 (moving, thick); returns the scale */
+function pairScale(T, LA, LB, rA, UA, UB) { const k = rA.k, n = UA.rings; if (!n || n < 2 || UA.mesh || UB.mesh || !k || rA.ws === undefined || T.pa === undefined) return 1;
+  const ends = clamp01(Math.min(k, 1 - k) * 16); if (ends <= 0) return 1;
+  if (!UA.rw) ringWave(LA, UA); if (UB.rings && !UB.rw) ringWave(LB, UB); const md = UA.mid || midOf(LA, UA), Rm = rA.Rm, Ro = rA.Ro, ws = rA.ws, th = phaseOf(LA, 0), sn = Math.sin(th), cs = Math.cos(th), rw = UA.rw, root = rA.root;
+  if (n * 3 > gB.length) { gB = new Float64Array(n * 3); gD = new Float64Array(n * 3); }
+  if (rA.onL === undefined) { let q = 0; for (let r = 0; r < n; r++) { sampleCurve(UB.curve, md[r * 4], c4); if (r) q += Math.hypot(c4[0] - c3[0], c4[1] - c3[1], c4[2] - c3[2]); c3[0] = c4[0]; c3[1] = c4[1]; c3[2] = c4[2]; } rA.onL = q; }
+  for (let r = 0; r < n; r++) { const s = md[r * 4], mx = md[r * 4 + 1] * ws, my = md[r * 4 + 2] * ws, mz = md[r * 4 + 3] * ws, o = r * 3, w9 = r * 9; sampleFlat(rA.M, s, c4); swayAt(UB.rs, s, s6b);
+    const ax = (rw[w9 + 3] * sn + rw[w9 + 6] * cs) * (1 - k) + mx, ay = (rw[w9 + 4] * sn + rw[w9 + 7] * cs) * (1 - k) + my, az = (rw[w9 + 5] * sn + rw[w9 + 8] * cs) * (1 - k) + mz, bx = (s6b[0] * sn + s6b[3] * cs) * k, by = (s6b[1] * sn + s6b[4] * cs) * k, bz = (s6b[2] * sn + s6b[5] * cs) * k;
+    for (let c = 0; c < 3; c++) { gB[o + c] = c4[c] - root[c]; gD[o + c] = Rm[c * 3] * ax + Rm[c * 3 + 1] * ay + Rm[c * 3 + 2] * az + Ro[c * 3] * bx + Ro[c * 3 + 1] * by + Ro[c * 3 + 2] * bz; } }
+  const want = (1 - k) * wireLen(UA, T.pa) + k * rA.onL * (UB.rings ? wireLen(UB, T.pb) : UB.len) / Math.max(UB.len, 1e-9), got = scaledLen(n, 1), lo = want * (1 - WIRE_BAND), hi = want * (1 + WIRE_BAND);
+  if (!(want > 1e-6) || (got >= lo && got <= hi)) return 1;
+  /* a longer line is a longer wire: bisect between 1 and the bound for the edge of the band */
+  const aim = got < lo ? lo : hi; let a = 1, b = aim > got ? WIRE_HI : WIRE_LO; if ((scaledLen(n, b) - aim) * (got - aim) > 0) return 1 + (b - 1) * ends;
+  for (let j = 0; j < 14; j++) { const m = 0.5 * (a + b); if ((scaledLen(n, m) - aim) * (got - aim) > 0) a = m; else b = m; }
+  return 1 + (0.5 * (a + b) - 1) * ends; }
+function settle(T, w) { const firstA = w <= 0.5, F = firstA ? T.A : T.B, S = firstA ? T.B : T.A, rF = firstA ? T.rolesA : T.rolesB, rS = firstA ? T.rolesB : T.rolesA, v = firstA ? w : 1 - w;
+  for (const i of F.order) { const U = F.units[i], r = rF[i]; if (!r.o) { unpairedOff(F, rF, i); continue; }
+    if (r.fold) { foldSettle(F, S, rF, r, U); continue; }
+    const O = r.o, k = r.k, root = r.root, a0 = U.curve[0], b0 = O.curve[0];
+    { const r2 = rS[r.oi]; r.e = r2.e = 1; moving(r, U); r2.Rm.set(r.Ro); r2.Ro.set(r.Rm); r2.f = r.f; thick(F, S, r, U, O, k); thick(S, F, r2, O, U, 1 - k); r.e = r2.e = firstA ? pairScale(T, F, S, r, U, O) : pairScale(T, S, F, r2, O, U); }
+    if (r.cons) { if (U.par < 0) { const kr = U.mesh || O.mesh ? clamp01(k) : k;      /* a mesh part's line can start far from the crystal: the swing's wind-up and overshoot turn the limb, they do not throw its root past either end */
+        for (let c = 0; c < 3; c++) root[c] = a0[c] + kr * (b0[c] - a0[c]); } else { drawnCentre(F, rF, U.par, U.sAtt + k * (O.sAtt - U.sAtt), undefined, undefined, c3); for (let c = 0; c < 3; c++) root[c] = c3[c] + U.res[c] + k * (O.res[c] - U.res[c]);
+        /* where it rides its parent now is not where either end joined it: it takes the wave of the wire under its root */
+        const sw = r.sw || (r.sw = new Float32Array(6)), g = clamp01(Math.min(k, 1 - k) * 8); s6c.set(s6a); rootSway(r, U, O, k, s6d); for (let c = 0; c < 6; c++) sw[c] = g * (s6c[c] - s6d[c]); } }
+    else { const ch = r.ch, q = ease(v / 0.4), bm = ease((v - 0.42) / 0.16), tb = ease((v - 0.28) / 0.16);
+      /* its wave was written for where it joined; while its root walks, the whole limb takes the wave of the wire under its root instead, and none at the crystal */
+      let on = q; s6c.fill(0);
+      if (ch.total > 1e-9) { const d = ch.total * q, wk = walk(rF, ch, d), wui = wk.ui, ws = wk.s; on = clamp01(d / 3); drawnCentre(F, rF, wui, ws, undefined, undefined, c3); midOff(F, rF, wui, ws, m3); for (let c = 0; c < 3; c++) c3[c] += U.res[c] * (1 - on) + m3[c] * on;
+        const g = on * (1 - tb); for (let c = 0; c < 6; c++) s6c[c] = s6a[c] * g; }
+      else { c3[0] = a0[0]; c3[1] = a0[1]; c3[2] = a0[2]; }
+      { const sw = r.sw || (r.sw = new Float32Array(6)); rootSway(r, U, O, k, s6d); for (let c = 0; c < 6; c++) sw[c] = s6c[c] - on * s6d[c]; }
+      for (let c = 0; c < 3; c++) { const base = r.base[c] + bm * (r.obase[c] - r.base[c]); root[c] = c3[c] + tb * (base - c3[c]); } }
+    moving(r, U); const r2 = rS[r.oi]; r2.Rm.set(r.Ro); r2.Ro.set(r.Rm); r2.f = r.f; if (r.sw) r2.sw = r.sw; thick(F, S, r, U, O, k); thick(S, F, r2, O, U, 1 - k); }
+  for (const i of S.order) { if (!rS[i].o) unpairedOff(S, rS, i); else if (rS[i].fold) foldSettle(S, F, rS, rS[i], S.units[i]); } }
+/* a folding limb: one that leaves the crystal slides its root to the part's root; one that grows from a limb stays where it joins that limb, wherever that limb is now */
+function foldSettle(L, LO, roles, r, U) { const O = r.o, k = r.k, a0 = U.curve[0], b0 = O.curve[0];
+  if (U.par < 0) { const kr = clamp01(k); for (let c = 0; c < 3; c++) r.root[c] = a0[c] + kr * (b0[c] - a0[c]); }
+  else { drawnCentre(L, roles, U.par, U.sAtt, undefined, undefined, c3); for (let c = 0; c < 3; c++) r.root[c] = c3[c] + U.res[c]; }
+  moving(r, U); thick(L, LO, r, U, O, k); }
+
+/* ---------- a prism's road: from its seat down its limb, and each limb that one grows from, to the crystal */
+function chainOf(L, roles, pr) { const segs = []; let ui = pr.ui, s = pr.s, g = 0, total = 0; if (ui < 0 || (L.units[ui].whole && !roles[ui].o)) return { segs, total: 0, whole: true };
+  while (ui >= 0 && g++ < 40) { const U = L.units[ui], len = s * U.len; segs.push({ ui, s, len }); total += len; s = U.sAtt; ui = U.par; } return { segs, total }; }
+/* the point d along that road from the seat, held back to wire that is drawn: never past the front of a limb that is
+   drawing back or growing. Returns the unit, the share along it, and how much road is left to the crystal. */
+const walkOut = { ui: 0, s: 0, rem: 0 };
+function walk(roles, ch, d) { const segs = ch.segs, n = segs.length; let rem = Math.max(0, ch.total - d), acc = 0;
+  for (let j = n - 1; j >= 0; j--) { const sg = segs[j], r = roles[sg.ui], open = r && r.gone !== undefined ? r.gone : 1;
+    if (open <= 0.001) { walkOut.ui = j + 1 < n ? segs[j + 1].ui : sg.ui; walkOut.s = j + 1 < n ? segs[j + 1].s : 0; walkOut.rem = acc; return walkOut; }
+    const want = rem - acc, top = Math.min(open, sg.s);
+    if (want <= sg.len + 1e-9 || open < sg.s || j === 0) { const s = Math.min(top, sg.len > 1e-9 ? sg.s * clamp01(want / sg.len) : 0); walkOut.ui = sg.ui; walkOut.s = s; walkOut.rem = acc + (sg.s > 1e-9 ? sg.len * s / sg.s : 0); return walkOut; }
+    acc += sg.len; }
+  walkOut.ui = n ? segs[n - 1].ui : 0; walkOut.s = 0; walkOut.rem = 0; return walkOut; }
+const COCOON = 5.0, ZONE = 6.5, GOLD = 2.399963, FOLD = 0.84;      /* FOLD: how far a folding limb goes to the part's line (1 would lay every one of them on the same line) */
+function cocoonSeat(k, n, time, H, out) { const y = n > 1 ? 1 - 2 * (k + 0.5) / n : 0, r = Math.sqrt(Math.max(0, 1 - y * y)), a = k * GOLD + time * 1.1; out.set(H[0] + Math.cos(a) * r * COCOON, H[1] + Math.sin(a) * r * COCOON, H[2] + y * COCOON * 0.8); return out; }
+
+/* ---------- a transition: A becomes B */
+function startTransition(toKey, killed, why, opt) {
+  opt = opt || {}; const A = cur, B = opt.layer || makeLayer(toKey), pl = planJS(A, B), now = performance.now() / 1000;
+  const rolesA = A.units.map((U) => (U.whole ? { infl: 1, out: true } : { gone: 1, out: true })), rolesB = B.units.map((U) => (U.whole ? { infl: 0, out: true } : { gone: 0, out: true }));
+  const pA = new Uint8Array(A.units.length), pB = new Uint8Array(B.units.length);
+  for (const [ia, ib] of pl.pairs) { const g = pairGeom(A.units[ia], B.units[ib]), M = new Float64Array(99), root = [0, 0, 0];
+    rolesA[ia] = { o: B.units[ib], oi: ib, k: 0, g, M, root, Rm: new Float64Array(9), Ro: new Float64Array(9), f: 1 }; rolesB[ib] = { o: A.units[ia], oi: ia, k: 1, g: { n: [-g.n[0], -g.n[1], -g.n[2]], th: g.th }, M, root, Rm: new Float64Array(9), Ro: new Float64Array(9), f: 1 }; pA[ia] = 1; pB[ib] = 1; }
+  for (const [ia, ib] of pl.pairs) { const UA = A.units[ia], UB = B.units[ib], ra = rolesA[ia], rb = rolesB[ib], cons = (UA.par < 0 && UB.par < 0) || (UA.par >= 0 && UB.par >= 0 && rolesA[UA.par].oi === UB.par); ra.cons = rb.cons = cons;
+    if (!cons) { ra.ch = chainOf(A, rolesA, { ui: UA.par, s: UA.sAtt }); rb.ch = chainOf(B, rolesB, { ui: UB.par, s: UB.sAtt }); const top = (L, ch, U) => (ch.segs.length ? L.units[ch.segs[ch.segs.length - 1].ui].curve[0] : U.curve[0]); ra.base = rb.obase = top(A, ra.ch, UA); rb.base = ra.obase = top(B, rb.ch, UB); } }
+  /* into or out of a shipped mesh body, a limb that leaves the crystal and has no partner folds onto the line of the nearest mesh part (and unfolds from it,
+     the other way): it bends there as a paired limb does and fades as the part comes up, so the old body closes into the new one's shape and not into its crystal */
+  { const wA = A.units.some((U) => U.whole), wB = B.units.some((U) => U.whole), G = wA && !wB ? B : wB && !wA ? A : null;
+    if (G && why !== 'element') { const W = G === A ? B : A, rG = G === A ? rolesA : rolesB, pG = G === A ? pA : pB;
+      for (const i of G.order) { const U = G.units[i]; if (pG[i] || !U.rings || U.mesh || (U.par >= 0 && !rG[U.par].o)) continue; let best = -1, bd = 1e18;      /* a limb that grows from a limb folds too when that limb bends or folds: it stays on it and lies down along the part */
+        W.units.forEach((O, j) => { let d = 0; for (let q = 0; q < 33; q += 4) d += Math.hypot(U.curve[q][0] - O.curve[q][0], U.curve[q][1] - O.curve[q][1], U.curve[q][2] - O.curve[q][2]); if (d < bd) { bd = d; best = j; } });
+        if (best < 0) continue;
+        /* it lies along the part at its own length: the part's line from the part's root, cut or carried on to as long as this limb is */
+        const O = W.units[best], sc = U.len / Math.max(O.len, 1e-6), o0 = O.curve[0], VO = Object.assign({}, O, { curve: O.curve.map((q) => [o0[0] + (q[0] - o0[0]) * sc, o0[1] + (q[1] - o0[1]) * sc, o0[2] + (q[2] - o0[2]) * sc]), len: U.len });
+        rG[i] = { o: VO, oi: best, k: G === A ? 0 : 1, g: pairGeom(U, VO), M: new Float64Array(99), root: [0, 0, 0], Rm: new Float64Array(9), Ro: new Float64Array(9), f: 1, cons: true, fold: true, dim: 1 }; pG[i] = 1; }
+      /* several limbs laid on one part would add up to a white bar: each gives less light the more of them share the part, and none lies quite flat on it */
+      { const n = {}; rG.forEach((r) => { if (r.fold) n[r.oi] = (n[r.oi] || 0) + 1; }); rG.forEach((r) => { if (r.fold) r.dim = 1 / Math.sqrt(n[r.oi]); }); } } }
+  const sA = schedule(A, pA), sB = schedule(B, pB);
+  /* prisms: a sting stays a sting where it can; a prism on a limb that bends stays on that limb; the rest take the nearest free seat */
+  B.prisms.forEach((pr) => (pr.alive = true));
+  const from = A.prisms.filter((pr) => pr.alive && pr !== killed), to = B.prisms.slice(), map = [];
+  const link = (a, b) => { map.push([a, b]); from.splice(from.indexOf(a), 1); to.splice(to.indexOf(b), 1); };
+  if (opt.same) A.prisms.forEach((a, i) => { if (from.includes(a) && to.includes(B.prisms[i])) link(a, B.prisms[i]); });
+  const take = (pred) => { for (const a of from.slice()) { let best = null, bd = 1e18; for (const b of to) { if (!pred(a, b)) continue; const d = a.at.distanceToSquared(b.at); if (d < bd) { bd = d; best = b; } } if (best) link(a, best); } };
+  take((a, b) => a.sting && b.sting && a.ui >= 0 && rolesA[a.ui].oi === b.ui); take((a, b) => !a.sting && !b.sting && a.ui >= 0 && rolesA[a.ui].oi === b.ui); take((a, b) => a.sting && b.sting); take(() => true);
+  /* a step into or out of a shipped mesh body: a prism rides straight from its old seat to its new one on whatever is drawn; one in four still calls at the cocoon */
+  const meshStep = A.units.some((U) => U.whole) || B.units.some((U) => U.whole); let rides = 0;
+  let seats = 0; const plans = map.map(([a, b]) => { const same = a.ui >= 0 && b.ui >= 0 && rolesA[a.ui].oi === b.ui, ride = !same && meshStep && a.ui >= 0 && b.ui >= 0 && rides++ % 4 !== 3; return { a, b, same, ride, inC: same ? null : chainOf(A, rolesA, a), outC: same ? null : chainOf(B, rolesB, b), seat: same || ride ? -1 : seats++ }; });
+  for (const b of to) plans.push({ a: null, b, same: false, inC: null, outC: chainOf(B, rolesB, b), seat: seats++ });
+  plans.forEach((p, i) => (p.ph = 0.06 * ((i * 0.618) % 1)));
+  const quick = why === 'element', R0 = 0, G1 = 1, R1 = sB.any ? 0.52 : 0.9, G0 = sA.any ? 0.48 : 0.1;
+  st.trans = { A, B, rolesA, rolesB, sA, sB, R0, R1, G0, G1, wide: meshStep && why !== 'element',      /* wide: limbs fold at their full length beside a small mesh body, so the eye may stand further back than either body alone asks */
+    t0: now, dur: reduce ? 0.05 : (opt.dur || 2.6) * (st.slow ? 3 : 1), map, plans, seats, freed: from, born: to, killed, why, elA: opt.elA || st.el, elB: st.el, plan: pl };
+  B.mesh.material.uniforms.uFade.value = 1; root.add(B.mesh); B.prisms.forEach((pr) => { root.add(pr.g); pr.g.visible = false; stylePrism(pr, st.el); });
+  for (const pr of from.concat(killed ? [killed] : [])) burst(pr, now, pr === killed);
+  st.freed += from.length; paint();
+}
+function burst(pr, now, hot) { prismSeat(st.trans ? st.trans.A : cur, pr, now, v3); const p = [v3.x, v3.y, v3.z]; for (let k = 0; k < (hot ? 56 : 22); k++) { const d = [Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5], n = Math.hypot(d[0], d[1], d[2]) || 1, r = (hot ? 7 : 4) + Math.random() * (hot ? 16 : 9); emitShard(p, [p[0] + d[0] / n * r, p[1] + d[1] / n * r, p[2] + d[2] / n * r - (hot ? 6 : 0)], (hot ? 1.1 : 0.7) + Math.random() * 0.7, now); } pr.g.visible = false; pr.alive = false; }
+const alA = [], alB = [], pA3 = new THREE.Vector3(), pB3 = new THREE.Vector3(), seat3 = new THREE.Vector3(), sz1 = new THREE.Vector3(), sz2 = new THREE.Vector3(), d3 = [0, 0, 0], Hc = [0, 0, 0];
+/* a prism on its road through layer L: on the wire, sliding onto the centreline as it leaves its seat; out.w is how far into the cocoon it is */
+function roadPoint(L, roles, pr, ch, d, time, out) {
+  const th = phaseOf(L, time), sn = Math.sin(th), cs = Math.cos(th); prismSeat(L, pr, time, out);
+  if (ch.whole) { const r = pr.ui >= 0 ? roles[pr.ui] : roles[0], g = r && r.infl !== undefined ? r.infl : 1, H = L.heart; out.set(H[0] + (out.x - H[0]) * g, H[1] + (out.y - H[1]) * g, H[2] + (out.z - H[2]) * g); return 1 - clamp01((Math.hypot(out.x - H[0], out.y - H[1], out.z - H[2]) - 5) / 1.4); }
+  /* what the seat is off the swaying centreline at rest: carried along, and let go as the prism leaves */
+  sampleCurve(L.units[pr.ui].curve, pr.s, d3); swayAt(L.units[pr.ui].rs, pr.s, s6a); const ox = out.x - (d3[0] + s6a[0] * sn + s6a[3] * cs), oy = out.y - (d3[1] + s6a[1] * sn + s6a[4] * cs), oz = out.z - (d3[2] + s6a[2] * sn + s6a[5] * cs);
+  const wk = walk(roles, ch, d), ui = wk.ui, s = wk.s, rem = wk.rem, gone = ch.total - rem, on = Math.hypot(ox, oy, oz), rd = L.units[ui].rad, skin = rd[Math.round(clamp01(s) * 32)] * (roles[ui].gone !== undefined && s >= roles[ui].gone - 0.02 ? 0 : 1), keep = on > 1e-6 ? (on + (Math.min(on, skin) - on) * ease(gone / 4)) / on : 0; drawnCentre(L, roles, ui, s, sn, cs, d3); out.set(d3[0] + ox * keep, d3[1] + oy * keep, d3[2] + oz * keep);
+  return 1 - clamp01(rem / 3); }
+/* a prism never leaves the wire: if its road has taken it further from every drawn vertex than its own seat ever is, draw it back in */
+function leash(T, p, pos) { const far = Math.max(2.4, p.a ? p.a.restGap : 0, p.b.restGap); let bd = 1e18, bx = 0, by = 0, bz = 0;
+  for (const X of [T.A, T.B]) { const P = X.P, Al = X.A, sx = X.shift[0], sy = X.shift[1], sz = X.shift[2]; for (let v = 0; v < X.nv; v++) { if (Al[v] <= 0) continue; const x = P[v * 3] + sx - pos.x, y = P[v * 3 + 1] + sy - pos.y, z = P[v * 3 + 2] + sz - pos.z, d = x * x + y * y + z * z; if (d < bd) { bd = d; bx = x; by = y; bz = z; } } }
+  if (bd > far * far && bd < 1e17) { const d = Math.sqrt(bd), k = (d - far) / d; pos.x += bx * k; pos.y += by * k; pos.z += bz * k; } }
+/* how far a pair has faded from its old wire to its new one. A stiff part (a shipped strut, which cannot bend) hands over early,
+   or takes over late, so the wire that can bend carries the middle of the change */
+function fadeOf(Ua, Ub, w) { const a = !!Ua.mesh, b = !!Ub.mesh; return a === b ? w : a ? ease(clamp01(w / 0.45)) : ease(clamp01((w - 0.55) / 0.45)); }
+/* the same pair seen from the mesh's side: a mesh part is already a third there when the wire starts to go (0.55), and is still a third
+   there when the wire has arrived (0.45), so no moment shows a bare line where a body should be */
+function meshIn(w) { return ease(clamp01((w - 0.3) / 0.6)); }
+function meshOut(w) { return 1 - ease(clamp01((w - 0.1) / 0.6)); }
+function stepTransition(time, uf) {
+  const T = st.trans, u = uf !== undefined ? uf : clamp01((time - T.t0) / T.dur), w = ease(u), A = T.A, B = T.B;
+  const tR = 1 - clamp01((u - T.R0) / (T.R1 - T.R0)), tG = clamp01((u - T.G0) / (T.G1 - T.G0));
+  alA.length = A.units.length; alB.length = B.units.length;
+  /* the swing: a small wind-up away from where it is going, then past it, then home (the fade between the two wires stays plain) */
+  const kw = u <= 0 ? 0 : u >= 1 ? 1 : w - 0.07 * Math.sin(2 * Math.PI * u);
+  A.units.forEach((U, i) => { const r = T.rolesA[i]; if (r.fold) { r.k = kw * FOLD; alA[i] = (1 - fadeOf(U, r.o, w)) * (1 + (r.dim - 1) * clamp01(kw)); } else if (r.o) { r.k = kw; alA[i] = U.mesh && !r.o.mesh ? meshOut(w) : 1 - fadeOf(U, r.o, w); } else { const g = ease((tR - T.sA.start[i]) / T.sA.dur[i] + 1e-5); if (U.whole) r.infl = g; else r.gone = g; alA[i] = g > 0.001 ? 1 : 0; } });
+  B.units.forEach((U, i) => { const r = T.rolesB[i]; if (r.fold) { r.k = (1 - kw) * FOLD; alB[i] = fadeOf(r.o, U, w) * (1 + (r.dim - 1) * clamp01(1 - kw)); } else if (r.o) { r.k = 1 - kw; alB[i] = U.mesh && !r.o.mesh ? meshIn(w) : fadeOf(r.o, U, w); } else { const g = ease((tG - T.sB.start[i]) / T.sB.dur[i] + 1e-5); if (U.whole) r.infl = g; else r.gone = g; alB[i] = g > 0.001 ? 1 : 0; } });
+  /* both bodies ride the one crystal as it moves from where the old body holds it to where the new one does */
+  for (let c = 0; c < 3; c++) { Hc[c] = A.heart[c] * (1 - w) + B.heart[c] * w; A.shift[c] = Hc[c] - A.heart[c]; B.shift[c] = Hc[c] - B.heart[c]; } A.mesh.position.set(A.shift[0], A.shift[1], A.shift[2]); B.mesh.position.set(B.shift[0], B.shift[1], B.shift[2]);
+  { const a = 2 * Math.PI * A.hz * time, b = 2 * Math.PI * B.hz * time; T.pa = a; T.pb = b; if (T.turn === undefined) T.turn = Math.round((b - a) / (2 * Math.PI)); const th = w <= 0 ? a : w >= 1 ? b : (1 - w) * a + w * (b - 2 * Math.PI * T.turn); A.th = w <= 0 ? a : th; B.th = w >= 1 ? b : th; }
+  settle(T, w);
+  pose(A, time, T.rolesA, alA, 1 - w); pose(B, time, T.rolesB, alB, w);
+  /* a few shards leave the fronts drawing back for the fronts growing */
+  if (!reduce && uf === undefined && u > 0.03 && u < 0.9) { const ret = [], gro = []; A.units.forEach((U, i) => { const r = T.rolesA[i]; if (r.out && r.gone > 0.02 && r.gone < 0.99) ret.push(drawnCentre(A, T.rolesA, i, r.gone, undefined, undefined, [0, 0, 0])); }); B.units.forEach((U, i) => { const r = T.rolesB[i]; if (r.out && r.gone > 0.02 && r.gone < 0.98) gro.push(drawnCentre(B, T.rolesB, i, r.gone, undefined, undefined, [0, 0, 0])); });
+    const n = Math.min(3, ret.length + gro.length); for (let k = 0; k < n; k++) { const a = ret.length ? ret[(Math.random() * ret.length) | 0] : Hc, b = gro.length ? gro[(Math.random() * gro.length) | 0] : Hc; emitShard(a, b, 0.8 + Math.random() * 0.5, time); } }
+  /* prisms: along their limb where it bends; otherwise in along the wire to the cocoon round the crystal, and out again */
+  const sA3 = v3.set(A.shift[0], A.shift[1], A.shift[2]).clone(), sB3 = v3.set(B.shift[0], B.shift[1], B.shift[2]).clone();
+  for (const p of T.plans) { const a = p.a, b = p.b, g = (a || b).g; let wc = 0;
+    if (p.same) { const sk = a.s + w * (b.s - a.s), tha = phaseOf(A, time), thb = phaseOf(B, time);
+      /* its seat rides the one moving centreline both wires are drawn on; what it sits off that line at rest goes with it */
+      prismSeat(A, a, time, pA3); sampleCurve(A.units[a.ui].curve, a.s, d3); swayAt(A.units[a.ui].rs, a.s, s6a); let sn = Math.sin(tha), cs = Math.cos(tha); pA3.x -= d3[0] + s6a[0] * sn + s6a[3] * cs; pA3.y -= d3[1] + s6a[1] * sn + s6a[4] * cs; pA3.z -= d3[2] + s6a[2] * sn + s6a[5] * cs;
+      drawnCentre(A, T.rolesA, a.ui, sk, sn, cs, d3); pA3.x += d3[0]; pA3.y += d3[1]; pA3.z += d3[2];
+      prismSeat(B, b, time, pB3); sampleCurve(B.units[b.ui].curve, b.s, d3); swayAt(B.units[b.ui].rs, b.s, s6a); sn = Math.sin(thb); cs = Math.cos(thb); pB3.x -= d3[0] + s6a[0] * sn + s6a[3] * cs; pB3.y -= d3[1] + s6a[1] * sn + s6a[4] * cs; pB3.z -= d3[2] + s6a[2] * sn + s6a[5] * cs;
+      drawnCentre(B, T.rolesB, b.ui, sk, sn, cs, d3); pB3.x += d3[0]; pB3.y += d3[1]; pB3.z += d3[2];
+      g.position.lerpVectors(pA3.add(sA3), pB3.add(sB3), w); leash(T, p, g.position); }
+    else if (p.ride) { const e = ease((u - 0.1 - p.ph * 3) / 0.62); roadPoint(A, T.rolesA, a, p.inC, 0, time, pA3); pA3.add(sA3); roadPoint(B, T.rolesB, b, p.outC, 0, time, pB3); pB3.add(sB3); g.position.lerpVectors(pA3, pB3, e); leash(T, p, g.position); }
+    else { cocoonSeat(p.seat, T.seats, time, Hc, seat3);
+      if (u < 0.5) { if (a) { const e = ease((u - 0.02 - p.ph) / 0.38); wc = roadPoint(A, T.rolesA, a, p.inC, p.inC.total * e, time, pA3); pA3.add(sA3); if (wc < 1) leash(T, p, pA3); g.position.lerpVectors(pA3, seat3, ease(wc)); } else { wc = 1; g.position.copy(seat3); } }
+      else { const e = ease((u - 0.54 - p.ph) / 0.38); wc = roadPoint(B, T.rolesB, b, p.outC, p.outC.total * (1 - e), time, pB3); pB3.add(sB3); if (wc < 1) leash(T, p, pB3); g.position.lerpVectors(pB3, seat3, ease(wc)); } }
+    g.visible = true;
+    if (a) { g.quaternion.copy(a.q).slerp(b.q, w); sizeFor(a, T.elA, sz1); sizeFor(b, T.elB, sz2); g.scale.lerpVectors(sz1, sz2, w); if (a.sting !== b.sting && st.el !== 'Charge') { const late = w > 0.5 ? b.sting : a.sting; a.fill.material.uniforms.uColor.value.setHex(late ? TINT.sting : TINT.health); a.shield.visible = st.el === 'Mass' && !late; } }
+    else { g.quaternion.copy(b.q); sizeFor(b, T.elB, g.scale).multiplyScalar(ease((u - 0.2) / 0.22)); if (!reduce && uf === undefined && u > 0.12 && u < 0.4 && Math.random() < 0.5) { const d = [Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5], n = Math.hypot(d[0], d[1], d[2]) || 1, R = 14 + Math.random() * 12; emitShard([seat3.x + d[0] / n * R, seat3.y + d[1] / n * R, seat3.z + d[2] / n * R], [seat3.x, seat3.y, seat3.z], 0.6 + Math.random() * 0.3, time); } }
+    if (wc > 0) { const big = Math.max(g.scale.x, g.scale.y, g.scale.z), sh = 1 + (Math.min(1, 1.7 / Math.max(big, 1e-6)) - 1) * ease(wc); g.scale.multiplyScalar(sh); }
+    (a || b).shield.scale.setScalar(1.5); p.wc = wc; }
+  /* what is drawn now, for the eye: it moves in on the cocoon when the body has drawn back to its crystal, and out again as the new one grows */
+  { const lo = [Hc[0] - LD.heart, Hc[1] - LD.heart, Hc[2] - LD.heart], hi = [Hc[0] + LD.heart, Hc[1] + LD.heart, Hc[2] + LD.heart];
+    for (const X of [A, B]) { const P = X.P, Al = X.A, sh = X.shift; for (let v = 0; v < X.nv; v++) { if (Al[v] <= 0) continue; const wg = Math.min(1, Al[v] / 0.35);      /* wire that is only just showing counts for little: the eye stays on what can be seen */
+        for (let c = 0; c < 3; c++) { const x = Hc[c] + (P[v * 3 + c] + sh[c] - Hc[c]) * wg; if (x < lo[c]) lo[c] = x; if (x > hi[c]) hi[c] = x; } } }
+    for (const p of T.plans) { const q = (p.a || p.b).g.position; if (q.x < lo[0]) lo[0] = q.x; if (q.y < lo[1]) lo[1] = q.y; if (q.z < lo[2]) lo[2] = q.z; if (q.x > hi[0]) hi[0] = q.x; if (q.y > hi[1]) hi[1] = q.y; if (q.z > hi[2]) hi[2] = q.z; }
+    T.box = { c: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2], k: Math.max(0.16, Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2 / Math.max(1e-6, A.hd * (1 - w) + B.hd * w)) }; }
+  if (u >= 1 && uf === undefined) finishTransition();
+}
+function finishTransition() { const T = st.trans; if (!T) return; st.trans = null; T.A.th = T.B.th = undefined; for (const X of [T.A, T.B]) { X.shift[0] = X.shift[1] = X.shift[2] = 0; X.mesh.position.set(0, 0, 0); } detach(T.A); T.A.prisms.forEach((pr) => { pr.alive = true; stylePrism(pr, st.el); }); cur = T.B; attach(cur); cur.prisms.forEach((pr) => { pr.alive = true; pr.g.visible = true; }); st.key = cur.key; st.alive = cur.body.count; aim(cur, elementScale(cur)); paint(); if (st.auto && T.why !== 'element') setTimeout(stepAuto, reduce ? 50 : 650); }
+
+function killPrism(which) {
+  if (st.trans || st.dead || !cur) return false; const live = cur.prisms.filter((pr) => pr.alive); if (!live.length) return false;
+  const pr = which !== undefined && cur.prisms[which] && cur.prisms[which].alive ? cur.prisms[which] : live.reduce((a, b) => (a.p.rank <= b.p.rank ? a : b));
+  const n = st.alive - 1, from = cur.body.name;
+  if (n <= 0) { st.log = `${from} lost its last prism: it decays into shards.`; return die(); }
+  const c = leadOf(n) ? n : below(n + 1); if (!c) { st.log = `${from} lost its last prism: it decays into shards.`; return die(); }
+  const to = leadOf(c), drop = n - c; st.log = `${from} held ${st.alive} prisms and lost one: it becomes ${BODIES[to].name}, the body of ${c}.` + (drop > 0 ? ` No body has ${n}${drop > 1 ? ' down to ' + (c + 1) : ''} prisms yet, so ${drop} more go free.` : '');
+  startTransition(to, pr, 'kill'); return true;
+}
+function feed() {
+  if (st.trans || !cur) return false; if (st.dead) { showBody(leadOf(1) || st.key); st.log = 'A new body grows from the shards.'; paint(); return true; }
+  const c = above(st.alive); if (!c) { const up = kindFromSmall(); if (up) { const auto = st.auto, was = cur.body.name; smallIntoColony(up, `${was} holds ${PER} prisms, all one crystal can hold. A 21st needs a second crystal, and a body of two crystals is a colony: ${up.name}, each member one crystal.`); st.auto = auto; paint(); return true; }
+    st.log = `${cur.body.name} holds ${PER} prisms: all one crystal can hold. A bigger body needs more crystals.`; paint(); return false; }
+  const to = leadOf(c); st.log = `${cur.body.name} fed and grew to ${c} prisms: it becomes ${BODIES[to].name}.`; startTransition(to, null, 'feed'); return true;
+}
+function die() { st.dead = true; const now = performance.now() / 1000, L = cur; cur.prisms.forEach((pr) => { if (pr.alive) burst(pr, now, false); });
+  st.trans = null; st.dying = { t0: now, dur: reduce ? 0.05 : 1.8, roles: L.units.map((U) => (U.whole ? { infl: 1, out: true } : { gone: 1, out: true })), sch: schedule(L, new Uint8Array(L.units.length)) }; st.alive = 0; paint(); return true; }
+function assassin() { if (st.trans || st.dead || !cur) return false; st.freed += st.alive; st.log = `A squirrel or a stoat takes the crystal. A Small body has only one, so ${cur.body.name} decays into shards and its ${st.alive} prism${st.alive === 1 ? '' : 's'} go free.`; return die(); }
+function stepAuto() { if (!st.auto || colony.on) return; const ok = st.auto === 'down' ? killPrism() : feed(); if (!ok || st.dead) { st.auto = null; paint(); } }
+function play(dir) { st.auto = dir; if (colony.on) { colony.next = 0; paint(); return; } if (dir === 'down' && (st.dead || st.alive <= 1)) showBody(leadOf(PER) || st.key); if (dir === 'up' && (st.dead || st.alive >= PER)) showBody(leadOf(1) || st.key); stepAuto(); paint(); }
+
+/*COLONY_JS*/
+
+/* ---------- the page round the tank */
+function paint() {
+  if (colony.on) return paintColony();
+  if (!cur) return; $('assassin').textContent = 'Assassin takes the crystal'; $('hurtLab').textContent = 'Hurt it or feed it (you can also click a prism)'; $('elLab').textContent = ELLAW[st.el] || 'Element'; document.querySelectorAll('#tiers button').forEach((b) => b.setAttribute('aria-current', 'false')); const b = cur.body, n = st.alive, T = st.trans;
+  $('tag').innerHTML = T && T.why === 'element' ? `<b>${T.B.body.name}</b>taking its ${st.el} form` : T ? `<b>${T.A.body.name} → ${T.B.body.name}</b>becoming the body of ${T.B.body.count}` : `<b>${b.name}</b>${st.dead ? 'shards' : b.kind === 'shipped' ? 'in the game today' : (BODIES[b.key] || b).new ? 'new on this ladder' : 'a lab body'}`;
+  $('big').textContent = st.dead ? 'Shards' : `${T ? T.B.body.count : n} prism${(T ? T.B.body.count : n) === 1 ? '' : 's'}`;
+  $('sub').textContent = st.dead ? 'no crystal, no body' : `1 crystal · Small · rung ${T ? T.B.body.count : n} of ${PER}`;
+  $('read').textContent = st.dead ? '' : ((T ? T.B.body : b).premise || '') + ((T ? T.B.body : b).feeling && st.el !== 'Base' ? ' ' + st.el + ': ' + (T ? T.B.body : b).feeling : '');
+  $('say').textContent = (st.log || 'Click a prism, or use the buttons. Drag to turn it; + and − move the eye.') + (st.freed ? ` Prisms gone free so far: ${st.freed}.` : '');
+  $('kill').disabled = !!T || st.dead; $('assassin').disabled = !!T || st.dead; $('feed').disabled = !!T; $('stop').disabled = !st.auto;
+  const on = T ? T.B.body.count : n; document.querySelectorAll('.rung').forEach((r) => r.setAttribute('aria-current', String(!st.dead && +r.dataset.n === on && colonyRoot.visible === false)));
+  document.querySelectorAll('#el button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.k === st.el)));
+  const units = cur.units.length; $('stat').textContent = T ? '' : `${cur.nv.toLocaleString()} vertices in ${units} limb${units === 1 ? '' : 's'}${cur.mems.length ? ' and ' + cur.mems.length + ' membrane' + (cur.mems.length === 1 ? '' : 's') : ''}`;
+}
+function setElement(el) { const was = st.el; if (st.trans) finishTransition(); st.el = el; setCrystal(el); if (colony.on) { crystal.visible = false; colonyCrystals(); paint(); return; }
+  if (cur && !st.dead && !st.dying) { const B = makeLayer(cur.key, el);
+    if (B !== cur && !reduce) { const auto = st.auto; startTransition(cur.key, null, 'element', { layer: B, same: true, elA: was, dur: 1.5 }); st.auto = auto; return; }
+    if (B !== cur) { detach(cur); cur = B; cur.prisms.forEach((pr) => (pr.alive = true)); attach(cur); }
+    cur.prisms.forEach((pr) => stylePrism(pr, el)); aim(cur, elementScale(cur)); }
+  paint(); }
+
+$('el').innerHTML = ELEMENTS.map((e) => `<button type="button" data-k="${e}">${e === 'Base' ? 'None' : e}</button>`).join('');
+$('el').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setElement(b.dataset.k); });
+function drawRail() { $('rail').innerHTML = Array.from({ length: PER }, (_, i) => { const n = i + 1, k = leadOf(n), all = RUNGS[String(n)] || [];
+    if (!k) return `<div class="rung none" role="listitem" data-n="${n}"><b>${n}</b><span>no body yet</span></div>`;
+    return `<div class="rungBox" role="listitem"><button type="button" class="rung${BODIES[k].new ? ' new' : ''}" data-n="${n}" data-k="${k}"><b>${n}</b><span>${BODIES[k].name}</span></button>` + (all.length > 1 ? `<select class="alt" data-n="${n}" aria-label="Which body holds rung ${n}">${all.map((x) => `<option value="${x}"${x === k ? ' selected' : ''}>${BODIES[x].name}</option>`).join('')}</select>` : '<span class="alt one">only body</span>') + '</div>'; }).join(''); }
+drawRail();
+$('rail').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st.auto = null; showBody(b.dataset.k); });
+/* picking another body for a rung makes it that rung's body: the walk down and up then goes through it */
+$('rail').addEventListener('change', (e) => { const sel = e.target.closest('select'); if (!sel) return; st.auto = null; st.pick[+sel.dataset.n] = sel.value; drawRail(); showBody(sel.value); drawSteps(); });
+$('kill').addEventListener('click', () => { st.auto = null; colony.on ? colonyKill() : killPrism(); }); $('feed').addEventListener('click', () => { st.auto = null; colony.on ? colonyFeed() : feed(); }); $('assassin').addEventListener('click', () => { st.auto = null; colony.on ? colonyAssassin() : assassin(); });
+$('down').addEventListener('click', () => play('down')); $('up').addEventListener('click', () => play('up')); $('stop').addEventListener('click', () => { st.auto = null; paint(); });
+/* watch: every change takes three times as long (a change already under way keeps its place and slows or quickens from there) */
+$('watch').addEventListener('click', () => { st.slow = !st.slow; const b = $('watch'); b.setAttribute('aria-pressed', st.slow ? 'true' : 'false'); b.classList.toggle('on', st.slow); const T = st.trans; if (T && !reduce) { const now = performance.now() / 1000, u = clamp01((now - T.t0) / T.dur), d = T.dur * (st.slow ? 3 : 1 / 3); T.t0 = now - u * d; T.dur = d; } });
+(function tiers() { const T = LD.tiers.filter((t) => t.name !== 'Small'), chain = CD && CD.species ? CD.species : {};
+  $('tiers').innerHTML = T.map((t) => { const sp = Object.keys(chain).filter((k) => chain[k].tier === t.name);
+    return `<div class="tier${sp.length ? '' : ' none'}"><b>${t.name}</b>${t.crystals[0]} to ${t.crystals[1]} crystals · ${t.crystals[0] * PER} to ${t.crystals[1] * PER} prisms${sp.length ? `<div class="seg">${sp.map((k) => `<button type="button" data-sp="${k}" data-c="${chain[k].crystals[1]}">${chain[k].name}</button>`).join('')}</div>` : '<br>its colonies are being grown'}</div>`; }).join('');
+  $('tiers').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st.auto = null; drawColony(b.dataset.sp, +b.dataset.c); });
+  const missing = []; for (let n = 1; n <= PER; n++) if (!leadOf(n)) missing.push(n);
+  $('railNote').textContent = (missing.length ? `No body has ${missing.join(', ')} prisms yet; a body passing those counts becomes the next one down and the prisms between go free. ` : 'Every count from 1 to 20 has a body. ') + 'A crystal holds 20 prisms at most, so a body with more is a colony of one-crystal members: Big has 3 to 10 crystals, Giant 20 to 30, Kaiju 50 to 100. A hurt colony keeps its kind until it is down to the top of the size below.';
+})();
+
+/* how it works, and the numbers (every figure is read from the data this page was built with) */
+/* every step of the walk through the bodies now on the rungs: how many limbs bend, draw back and grow (planned here, by the kit's rule) */
+function statusOf(b) { return (b.new ? 'new this round' : b.kind === 'shipped' ? 'in the game today, as a mesh' : 'in the kit before this round') + (b.larva ? ', a larva' : ''); }
+function drawSteps() { const rows = [], O = LD.outline, sc = {}; if (O && O.rows) O.rows.forEach((r) => (sc[r.key] = r));
+  for (let n = PER; n >= 1; n--) { const a = leadOf(n); if (!a) continue; const m = below(n), b = m && leadOf(m), p = b ? planJS(makeLayer(a), makeLayer(b)).bars : null, alts = (RUNGS[String(n)] || []).length - 1, o = sc[a];
+    rows.push(`<tr><td>${n}</td><td>${BODIES[a].name}${alts > 0 ? ` <span class="dim">+${alts}</span>` : ''}</td><td class="${BODIES[a].new ? 'fresh' : 'dim'}">${statusOf(BODIES[a])}</td>` + (O ? `<td class="${o ? (o.result === 'PASS' ? 'pass' : 'fail') : 'dim'}">${o && o.all !== undefined && o.all !== null ? (+o.all).toFixed(2) : ''}</td>` : '') + `<td>${p ? p.pairs : ''}</td><td>${p ? p.retract : ''}</td><td>${p ? p.grow : ''}</td></tr>`); }
+  $('steps').innerHTML = `<tr><th>Prisms</th><th>Body</th><th>Status</th>${O ? '<th>Outline</th>' : ''}<th>Limbs paired</th><th>Draw back</th><th>Grow</th></tr>` + rows.join('');
+  $('stepsNote').textContent = 'The last three columns are the step down from that rung: limbs that bend into a limb of the body below, limbs that draw back, limbs that grow. A number after a name is how many alternates the rung has.' + (O ? ` Outline is how far the body\'s silhouette stands from its nearest look-alike among ${O.bodies || 'all the'} bodies and vessel hulls; the bar is ${O.bar}, and under it is too alike.` : ''); }
+(function words() {
+  const B = LD.transition_bars || {}, T = LD.transitions || {}, keys = Object.keys(T);
+  $('how').innerHTML = `<p>Each body here is the real one: the page rebuilds every limb from the same numbers the game's kit grows it from (its path, its girth, how many strands and how they wind, its barbs, its wave), and plays the wave the limb was written with. Bodies that ship today as meshes (the Tadpole, the Clawfish, the Shark) are drawn from those meshes and move as the game moves them.</p>
+<p>When a prism dies, every limb of the old body that can have a partner in the new one gets one, wherever the pairing moves the limbs least. A paired limb moves as a limb: its root slides, it swings round to its new direction, and its length and shape change on the way, with a small wind-up before and a small overshoot after. Both bodies' wires are drawn on that one moving limb, the old wire fading as the new one brightens, so the first and last frames are exactly the two bodies and every frame between is one whole creature.</p>
+<p>Limbs are paired down the tree first (the limbs that leave the crystal, then the limbs that grow from each pair): those ride their own parent the whole way. A limb paired with one that grows somewhere else walks its root down the old body's wire to the crystal and out along the new body's wire, and while it walks it takes the wave of the wire under its root. A wire's thickness goes to its partner's as its length does. A stiff strut that cannot bend hands over early to the wire that can (or takes over late), so the bending wire carries the middle of the change. Only the surplus, the difference between the two limb counts, draws back to its root or grows from it. A body that ships as a mesh is paired the same way, part by part: a limb bends onto the line of a mesh part and fades as the part comes up on that same moving line, so the crystal is never left bare. A mesh body has few parts, so the rest of its neighbour's limbs fold: each lays itself back along the nearest part at its own length, as a wing folds, and fades as the mesh comes up (or unfolds from it, going the other way). Only a limb that grows from a limb that is drawing back still draws back with it.</p>
+<p>The outermost prism is the one that dies: it shatters and its shards drift off. A prism on a paired limb rides that limb to its new seat. Any other prism rides its limb in to the crystal, waits in a small cocoon turning round it, and rides a limb out again; into or out of a mesh body, three in four of them skip the cocoon and ride straight to their new seat, held to whatever wire is drawn. Fed, the new prism condenses out of shards in the cocoon.</p>
+<p>The four elements are the kit's own forms of each body. Time is the base body going faster and may only add what streams; Charge opens the braid, adds sparks and makes every prism danger; Mass adds a strand, thickens the wire and shields the plain prisms; Space is 1.6477 times the Mass body, thinned, its prisms needles. Changing element bends each limb into its other form by the same rule.</p>` + (CD && CD.species ? `<p>A body of more than one crystal is a colony, as the game's worm already is: every member is one crystal with its own wire and at most ${PER} prisms, and the kind is a plan that says where each member sits at every crystal count. Hurt, the newest member loses its prisms, then dies, and the rest close up into the plan one count down; they are the same members, so nothing jumps. Each kind of member is one piece of wire drawn once for all its copies, which is how a hundred crystals fit on a page. The big bodies move by the rule their plan names.</p><details><summary>Where each big body's motion comes from</summary><ul>${speciesList().map((sp) => '<li>' + sp.name + (sp.motion && sp.motion.source ? ': ' + sp.motion.source : '') + '</li>').join('')}</ul></details>` : '');
+  const row = (a, b, c, ok) => `<tr><td>${a}</td><td>${b}</td><td class="${ok === undefined ? '' : ok ? 'pass' : 'fail'}">${c}</td></tr>`;
+  const have = Object.keys(RUNGS).filter((n) => RUNGS[n].length).length;
+  $('bars').innerHTML = '<tr><th>What</th><th>Bar</th><th>Measured</th></tr>' + row('Counts from 1 to 20 with a body', '20 of 20', `${have} of 20`, have === 20) +
+    row('This page\'s wire builder against the kit\'s own vertices', 'within 0.001 u', LD.parity ? `${LD.parity.worst} u over ${LD.parity.bodies} bodies` : 'see the test', LD.parity ? LD.parity.worst <= 1e-3 : undefined) +
+    row('Steps planned down the ladder', '', `${B.steps || keys.length}`, undefined) + row('Limbs that have a partner, over those steps', `at least ${B.share_bar || 0.9} of the smaller body's limbs, every step`, `${B.limbs_paired || 0}` + (B.short && B.short.length ? ` (short: ${B.short.join(', ')})` : ''), B.pass);
+  if (LD.choreo) { const c = LD.choreo, n = (x) => x.toLocaleString(); let h = row('Prisms on wire or in the cocoon, at nine moments of every step, down and up', 'every one', `${n(c.float.ok)} of ${n(c.float.n)}` + (c.float.n - c.float.ok ? ` (worst ${c.float.worst} u off)` : ''), c.float.ok === c.float.n) + row('Limbs rooted on live wire of their own line, or at the crystal, at the same moments', 'every one', `${n(c.rooted.ok)} of ${n(c.rooted.n)}` + (c.rooted.n - c.rooted.ok ? ` (worst ${c.rooted.worst} u off)` : ''), c.rooted.ok === c.rooted.n);
+    if (c.live) h += row('Wire drawn at every moment, against the smaller of the two bodies', 'at least 0.6 of it', `least ${(+c.live.worst).toFixed(2)} over ${n(c.live.n)} moments` + (c.live.skipped ? ` (${c.live.skipped} steps with a mesh body have their own bar, below)` : ''), c.live.ok === c.live.n);
+    if (c.arc) h += row('A paired limb\'s drawn length against the blend of its two lengths', 'between 0.8 and 1.2', `${(+c.arc.lo).toFixed(2)} to ${(+c.arc.hi).toFixed(2)} over ${n(c.arc.n)} limb-moments`, c.arc.ok === c.arc.n);
+    if (c.meshlive && c.meshlive.n) h += row('Body drawn at every moment of a step into or out of a mesh body (Shark, Clawfish, Tadpole), against the smaller of the two', 'at least 0.5 of it', `least ${(+c.meshlive.worst).toFixed(2)} over ${n(c.meshlive.n)} moments of ${c.meshlive.steps} steps`, c.meshlive.ok === c.meshlive.n);
+    if (c.plan) h += row('This page\'s matching of limbs against the kit\'s own', 'the same pairs', `${c.plan.same} of ${c.plan.n} steps`, c.plan.same === c.plan.n);
+    if (c.alt) h += row('The same bars with every alternate picked for its rung', 'every one', `prisms ${n(c.alt.float.ok)} of ${n(c.alt.float.n)}; limbs rooted ${n(c.alt.rooted.ok)} of ${n(c.alt.rooted.n)}; wire least ${(+c.alt.live.worst).toFixed(2)}; length ${(+c.alt.arc.lo).toFixed(2)} to ${(+c.alt.arc.hi).toFixed(2)}; ${c.alt.steps} steps`, c.alt.float.ok === c.alt.float.n && c.alt.rooted.ok === c.alt.rooted.n && c.alt.live.ok === c.alt.live.n && c.alt.arc.ok === c.alt.arc.n);
+    $('bars').innerHTML += h; }
+  if (CD && CD.species) $('bars').innerHTML += speciesList().map((sp) => { const top = sp.layouts[String(sp.crystals[1])] || [], pr = top.reduce((n, m) => n + (sp.parts[m.part] ? sp.parts[m.part].prisms.length : 0), 0), kaiju = sp.tier === 'Kaiju';
+    return row(`${sp.name} (${sp.tier}) at its ${sp.crystals[1]} crystals`, kaiju ? 'over 3 cells long, 1,000 to 2,000 prisms' : `a body at every count from 1 to ${sp.crystals[1]}`, `${top.length} members, ${pr.toLocaleString()} prisms, ${sp.span ? sp.span.length_u.toLocaleString() + ' u, ' + sp.span.cells + ' cells' : ''}`, kaiju ? (sp.span && sp.span.cells > 3 && pr >= 1000 && pr <= 2000) : Object.keys(sp.layouts).length >= sp.crystals[1]); }).join('');
+  /* the learned ladder's bars, as its own evaluation holds them (nca.py eval: three fresh seeds a rung); a file that carries its own bars wins */
+  window.NCA_BAR = Object.assign({ grown: 0.85, held: 0.8, morph_down: 0.8, morph_up: 0.8, regrow: 0.8, blobs_ok: 0.5 }, (ND && ND.bar_values) || {});
+  window.ncaShapeOK = (r) => !!r && ['grown', 'held', 'morph_down', 'morph_up', 'regrow'].every((c) => r[c] === null || r[c] === undefined || r[c] >= NCA_BAR[c]);
+  window.ncaCountOK = (r) => !!r && r.blobs_ok !== null && r.blobs_ok !== undefined && r.blobs_ok > NCA_BAR.blobs_ok;
+  { const O = LD.outline, mine = O && O.rows ? O.rows.filter((r) => BODIES[r.key]) : null, under = mine ? mine.filter((r) => r.result !== 'PASS') : null, larvae = Object.keys(BODIES).filter((k) => BODIES[k].larva).map((k) => BODIES[k].name), todo = [];
+    todo.push('Nothing here is in Unity. The new bodies, the colonies and every change between them exist in the kit and on this page only.');
+    if (larvae.length) todo.push(`${larvae.join(' and ')} ${larvae.length > 1 ? 'are larvae' : 'is a larva'}: the kit's law L4 wants three health prisms on a body, and a body of one, two or three prisms cannot have them. They fail that law on purpose, and whether a larva is allowed is a person's call.`);
+    todo.push(under ? (under.length ? `Outline: ${under.length} of the ${mine.length} bodies on this ladder (alternates included) look too much like another body or a vessel hull, under the bar of ${O.bar}: ${under.map((r) => BODIES[r.key].name).join(', ')}.` : `Outline: all ${mine.length} bodies on this ladder clear the bar of ${O.bar}.`) : 'Outline: how unlike each other the bodies look is measured apart from this page, and its numbers are not in this build.');
+    todo.push('Into or out of a mesh body, limbs fold along the nearest mesh part and fade; the mesh itself only fades in and out. A mesh part does not yet grow out of the limb that becomes it.');
+    { const al = LD.choreo && LD.choreo.alt; if (al) { const miss = (al.float.n - al.float.ok) + (al.rooted.n - al.rooted.ok) + (al.live.n - al.live.ok) + (al.arc.n - al.arc.ok); if (miss) todo.push(`With every alternate picked for its rung, ${miss} of the measured moments miss a bar (the last row of the choreography figures above); the flagship ladder misses none.`); } }
+    if (BODIES.tadpole && BODIES.tadpole.kind === 'shipped') todo.push('The Tadpole is drawn at the size it has in the game, which is smaller than a crystal. On that rung the crystal is drawn faint so the body shows inside it.');
+    if (ND && Array.isArray(ND.bars)) todo.push(`The learned ladder holds its shape on ${ND.bars.filter(ncaShapeOK).length} of its ${ND.bars.length} rungs and draws the right number of prisms on ${ND.bars.filter(ncaCountOK).length}. Its own table, below, has every score.`);
+    todo.push('Where two bodies point different ways (Seahorse and Eurypterid, Rhamphorhynchus and Seahorse) the middle third of the change is a knot of turning limbs round the crystal: every limb stays joined, but it does not read as either animal.');
+    todo.push('No frame rate here was measured on a real graphics card.');
+    $('todo').innerHTML = todo.map((t) => '<li>' + t + '</li>').join(''); }
+  $('barsNote').textContent = 'Each figure is measured on this page by a headless test that reads the drawn vertices, not the plan. A mesh body has no wire to measure, so the steps into and out of one are left out of the wire figure and have a bar of their own.';
+  setTimeout(drawSteps, 700);
+})();
+if (ND && window.makeLadderNCA) (function () {
+  /* the learned ladder: one small automaton, told only a prism count. Every figure shown is read from its own export (nca.json). */
+  $('ncaBand').hidden = false; const S = ND.size, goals = ND.goals || [], host = $('ncaHost'), B = Array.isArray(ND.bars) ? ND.bars : [], rowOf = {}; B.forEach((r) => (rowOf[r.count] = r));
+  const BAR = NCA_BAR;
+  const COLS = [['grown', 'Grown from one cell'], ['held', 'Held twice as long'], ['morph_down', 'Hurt down into it'], ['morph_up', 'Fed up into it'], ['regrow', 'Regrown after a cut']].filter((c) => B.some((r) => has(r[c[0]])));
+  function has(v) { return v !== null && v !== undefined; }
+  const keyOf = (g) => { const t = ND.targets && ND.targets[String(g)]; return t ? t.key : null; }, nameOf = (g) => { const k = keyOf(g); return k ? (BODIES[k] ? BODIES[k].name : k.charAt(0).toUpperCase() + k.slice(1)) : 'no picture'; };
+  const shapeOK = ncaShapeOK, countOK = ncaCountOK, list = (a) => (a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join(''));
+  const okShape = B.filter(shapeOK), okCount = B.filter(countOK), notShape = B.filter((r) => !shapeOK(r));
+  $('ncaLede').textContent = `A second way to make the ladder, learned and not written. One small cellular automaton (${S} by ${S} cells, every cell running the same rule and seeing only its neighbours) is told a prism count and nothing else. From a single cell it grows a picture of that rung's body. Change the count and the living picture has to turn into the next body. Cut it and it has to grow back. Pick any rung, kill or feed a prism, or cut a hole.`;
+  host.innerHTML = `<div class="rail ncaPick" id="ncaPick" role="group" aria-label="The prism count the automaton is told">${goals.map((g) => `<button type="button" class="rung" data-g="${g}" aria-pressed="false"><b>${g}</b><span>${nameOf(g)}</span><span class="${shapeOK(rowOf[g]) ? 'pass' : 'fail'}">${rowOf[g] ? (shapeOK(rowOf[g]) ? 'holds its shape' : 'not yet') : 'not measured'}</span></button>`).join('')}</div>
+    <div class="ncaRow"><figure><canvas id="ncaCv" width="384" height="384" role="img" aria-label="The automaton's living picture. Click it to cut a hole."></canvas><figcaption id="ncaSay"></figcaption></figure><figure><img id="ncaTg" alt="" width="192" height="192"><figcaption id="ncaTgSay"></figcaption></figure><div class="ncaNow" id="ncaNow"></div></div>
+    <div class="seg"><button type="button" id="ncaKill">Kill a prism</button><button type="button" id="ncaFeed">Feed a prism</button><button type="button" id="ncaCut">Cut a hole</button><button type="button" id="ncaAgain">Grow again from one cell</button><button type="button" id="ncaFollow" aria-pressed="true">Follow the tank above</button></div>
+    <p id="ncaVerdict"></p><div class="tw"><table id="ncaBars"></table></div><p class="note" id="ncaNote"></p>`;
+  let nca; try { nca = window.makeLadderNCA(ND, $('ncaCv')); } catch (e) { $('ncaLede').textContent += ' (It did not start here: ' + e.message + ')'; return; }
+  const near = (n) => goals.reduce((a, g) => (Math.abs(g - n) < Math.abs(a - n) ? g : a), goals[0]), lo = Math.min(...goals), hi = Math.max(...goals);
+  let goal = null, seen = true, follow = true, picked = goals[0], since = 0, why = 'one cell', owed = true, said = '', died = 0;
+  const tankCount = () => (colony.on ? PER : (st.dead ? 0 : st.trans ? st.trans.B.body.count : st.alive) || goals[0]);
+  function showNow(g) { const r = rowOf[g]; $('ncaTg').src = (ND.targets && ND.targets[String(g)] && ND.targets[String(g)].png) || ''; $('ncaTgSay').textContent = `the picture it was taught for ${g} prism${g === 1 ? '' : 's'}: the ${nameOf(g)}`;
+    $('ncaNow').innerHTML = r ? `<h3>Measured at ${g}</h3><table>${COLS.map((c) => (has(r[c[0]]) ? `<tr><td>${c[1]}</td><td class="${r[c[0]] >= BAR[c[0]] ? 'pass' : 'fail'}">${(+r[c[0]]).toFixed(3)} ${r[c[0]] >= BAR[c[0]] ? 'pass' : 'fail'} (bar ${BAR[c[0]]})</td></tr>` : '')).join('')}${has(r.blobs) ? `<tr><td>Prisms it drew</td><td class="${countOK(r) ? 'pass' : 'fail'}">${(+r.blobs).toFixed(1)} for ${g} ${countOK(r) ? 'pass' : 'fail'}</td></tr>` : ''}</table>` : `<h3>Measured at ${g}</h3><p class="dim">The file has no scores for this count.</p>`;
+    $('ncaPick').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.g === g))); $('ncaBars').querySelectorAll('tr[data-g]').forEach((tr) => tr.classList.toggle('on', +tr.dataset.g === g));
+    $('ncaKill').disabled = g <= lo; $('ncaFeed').disabled = g >= hi; $('ncaFollow').setAttribute('aria-pressed', String(follow)); }
+  function sync() { const g = follow ? near(tankCount()) : picked; if (g !== goal) { if (goal !== null) { why = g === goal - 1 ? 'a prism was killed' : g === goal + 1 ? 'a prism was fed' : `the count went from ${goal} to ${g}`; since = 0; } goal = picked = g; nca.setGoal(g); owed = true; showNow(g); }
+    const t = `told ${g} prism${g === 1 ? '' : 's'}: the ${nameOf(g)} · ${nca.aliveCount()} living cells · ${since} steps since ${why}`; if (t !== said) $('ncaSay').textContent = said = t; }
+  const pick = (g) => { follow = false; picked = Math.max(lo, Math.min(hi, g)); sync(); showNow(goal); tick(true); };
+  const cutAt = (x, y) => { nca.cutDisc(x, y, S * 0.17); why = 'the cut'; since = 0; owed = true; nca.draw(); sync(); tick(true); };
+  $('ncaPick').addEventListener('click', (e) => { const b = e.target.closest('button[data-g]'); if (b) pick(+b.dataset.g); });
+  $('ncaKill').addEventListener('click', () => pick(goal - 1)); $('ncaFeed').addEventListener('click', () => pick(goal + 1));
+  $('ncaFollow').addEventListener('click', () => { follow = !follow; sync(); showNow(goal); tick(true); });
+  $('ncaCv').addEventListener('click', (e) => { const r = e.target.getBoundingClientRect(); cutAt((e.clientX - r.left) / r.width * S, (e.clientY - r.top) / r.height * S); });
+  /* the button's cut: a third of the way from the middle of the living cells to the living cell furthest from it, so a limb goes and the crystal stays */
+  $('ncaCut').addEventListener('click', () => { const x = nca.state, N = S * S, thr = ND.alive_threshold || 0.1; let n = 0, mx = 0, my = 0; for (let p = 0; p < N; p++) if (x[3 * N + p] > thr) { n++; mx += p % S; my += Math.floor(p / S); } if (!n) return; mx /= n; my /= n; let fx = mx, fy = my, fd = -1; for (let p = 0; p < N; p++) if (x[3 * N + p] > thr) { const d = (p % S - mx) ** 2 + (Math.floor(p / S) - my) ** 2; if (d > fd) { fd = d; fx = p % S; fy = Math.floor(p / S); } } cutAt(mx + (fx - mx) * 0.6, my + (fy - my) * 0.6); });
+  $('ncaAgain').addEventListener('click', () => { nca.reset(); why = 'one cell'; since = 0; owed = true; nca.draw(); sync(); tick(true); });
+  if (window.IntersectionObserver) new IntersectionObserver((es) => (seen = es[0].isIntersecting)).observe($('ncaCv'));
+  /* with reduced motion the picture does not run: after each change it is taken straight to its settled state (the horizon it was trained to) and held */
+  function tick(now) { if (!now && (!seen || document.hidden)) return; sync(); if (reduce) { if (!owed) return; const n = ND.horizon || 96; nca.step(n); since += n; owed = false; } else { nca.step(2); since += 2; }
+    /* a picture with no living cell left cannot come back (every cell is empty, and the rule only grows from life): say so and start it again from one cell */
+    if (!nca.aliveCount()) { died++; nca.reset(); why = `it died out and was started again from one cell (${died} time${died === 1 ? '' : 's'} so far)`; since = 0; owed = true; if (reduce) { const n = ND.horizon || 96; nca.step(n); since += n; owed = false; } }
+    nca.draw(); sync(); }
+  setInterval(tick, 50);
+  const cell = (v, bar) => (!has(v) ? '<td class="dim">none</td>' : `<td class="${v >= bar ? 'pass' : 'fail'}">${(+v).toFixed(3)}</td>`), share = (c) => { const m = B.filter((r) => has(r[c])); return `${m.filter((r) => r[c] >= BAR[c]).length} of ${m.length}`; };
+  if (B.length) { $('ncaBars').innerHTML = '<tr><th>Prisms</th><th>Taught body</th>' + COLS.map((c) => `<th>${c[1]} (bar ${BAR[c[0]]})</th>`).join('') + '<th>Prisms it drew (bar: the right number on most tries)</th><th>Every shape bar</th></tr>'
+      + B.map((r) => `<tr data-g="${r.count}"><td>${r.count}</td><td>${nameOf(r.count)}</td>${COLS.map((c) => cell(r[c[0]], BAR[c[0]])).join('')}<td class="${countOK(r) ? 'pass' : 'fail'}">${has(r.blobs) ? (+r.blobs).toFixed(1) + ', right on ' + Math.round((r.blobs_ok || 0) * 100) + '% of tries' : 'not measured'}</td><td class="${shapeOK(r) ? 'pass' : 'fail'}">${shapeOK(r) ? 'pass' : 'fail'}</td></tr>`).join('')
+      + `<tr><th colspan="2">Rungs over the bar</th>${COLS.map((c) => `<th>${share(c[0])}</th>`).join('')}<th class="${okCount.length === B.length ? 'pass' : 'fail'}">${okCount.length} of ${B.length}</th><th>${okShape.length} of ${B.length}</th></tr>`;
+    $('ncaVerdict').innerHTML = `<b>What it can do today:</b> grow from one cell, hold, grow back after a cut and change into its neighbours for ${okShape.length} of ${B.length} rungs (every shape score over its bar). <b>What it cannot do yet:</b> draw prisms as separate blocks that can be counted (the right number on ${okCount.length} of ${B.length} rungs, so the prism count bar fails)` + (notShape.length ? `, or hold the shape of the ${list(notShape.map((r) => nameOf(r.count)))}.` : '.');
+    const moved = goals.filter((g) => keyOf(g) && leadOf(g) && keyOf(g) !== leadOf(g)).map((g) => `at ${g} it draws the ${nameOf(g)}, where the tank now leads with the ${BODIES[leadOf(g)].name}`);
+    $('ncaNote').textContent = `Each shape score is how much of the grown picture and the taught picture overlap, out of 1, the mean of three fresh tries. ` + (ND.trained_iters ? `This is the checkpoint from step ${(+ND.trained_iters).toLocaleString()} of its last training run, on this machine's processor (no graphics card). ` : '') + (goals.length < PER ? `It was taught ${goals.length} of the ${PER} counts: ${goals.join(', ')}. ` : '') + (moved.length ? `Its pictures were made before the last change of rung leaders: ${list(moved)}.` : ''); }
+  window.__nca = nca; window.__ncaBand = { pick, get goal() { return goal; }, get follow() { return follow; }, get since() { return since; }, get died() { return died; } }; sync(); showNow(goal); nca.draw();
+})();
+
+/* ---------- pointer: drag to turn, click a prism to kill it */
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+tank.addEventListener('pointerdown', (e) => { tank.focus({ preventScroll: true }); view.drag = { x: e.clientX, y: e.clientY }; view.moved = 0; tank.setPointerCapture(e.pointerId); tank.style.cursor = 'grabbing'; });
+tank.addEventListener('pointercancel', () => { view.drag = null; tank.style.cursor = 'grab'; });
+tank.addEventListener('pointermove', (e) => { if (!view.drag) return; const dx = e.clientX - view.drag.x, dy = e.clientY - view.drag.y; view.moved += Math.abs(dx) + Math.abs(dy); view.yaw -= dx * 0.008; view.pitch = Math.max(-1.4, Math.min(1.4, view.pitch + dy * 0.006)); view.drag = { x: e.clientX, y: e.clientY }; view.spin = false; });
+tank.addEventListener('pointerup', (e) => { tank.style.cursor = 'grab'; const was = view.drag; view.drag = null; if (!was || view.moved > 6 || !cur || st.trans || st.dead || !root.visible) return;
+  const r = tank.getBoundingClientRect(); ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, cam);
+  const hit = ray.intersectObjects(cur.prisms.filter((pr) => pr.alive).map((pr) => pr.fill), false)[0]; if (hit) { st.auto = null; killPrism(hit.object.userData.prism); } });
+/* the wheel moves the eye only once the tank has been picked (clicked or dragged); otherwise it scrolls the page as usual */
+tank.addEventListener('wheel', (e) => { if (document.activeElement !== tank) return; e.preventDefault(); view.want *= Math.exp(e.deltaY * 0.001); }, { passive: false });
+$('zin').addEventListener('click', (e) => { e.stopPropagation(); view.want *= 0.7; }); $('zout').addEventListener('click', (e) => { e.stopPropagation(); view.want *= 1.4; });
+/* the tank from the keyboard: the arrows turn it, + and - move the eye, K kills a prism, F feeds */
+$('tank').addEventListener('keydown', (e) => { if (e.target !== $('tank') || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key; let used = true;
+  if (k === 'ArrowLeft') { view.spin = false; view.yaw -= 0.12; } else if (k === 'ArrowRight') { view.spin = false; view.yaw += 0.12; } else if (k === 'ArrowUp') { view.spin = false; view.pitch = Math.min(1.4, view.pitch + 0.08); } else if (k === 'ArrowDown') { view.spin = false; view.pitch = Math.max(-1.4, view.pitch - 0.08); }
+  else if (k === '+' || k === '=') view.want *= 0.8; else if (k === '-' || k === '_') view.want *= 1.25; else if (k === 'k' || k === 'K') $('kill').click(); else if (k === 'f' || k === 'F') $('feed').click(); else used = false;
+  if (used) e.preventDefault(); });
+for (const id of ['zin', 'zout']) for (const ev of ['pointerdown', 'pointerup']) $(id).addEventListener(ev, (e) => e.stopPropagation());
+
+/* ---------- the frame */
+const fps = { n: 0, t: performance.now(), v: 0, ms: 0 };
+const hAt = [0, 0, 0];
+function frame() {
+  const t0 = performance.now(), time = t0 / 1000, w = tank.clientWidth, h = tank.clientHeight, pr = R3.getPixelRatio();
+  if (R3.domElement.width !== Math.round(w * pr) || R3.domElement.height !== Math.round(h * pr)) { R3.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  RES.set(w * pr, h * pr);
+  const dt = Math.min(0.1, Math.max(0.001, time - (view.last || time))), kE = 1 - Math.exp(-dt * 3.4); view.last = time;
+  if (view.spin) view.yaw += 0.13 * dt; view.dist += (view.want - view.dist) * kE;
+  cam.position.set(view.dist * Math.cos(view.pitch) * Math.sin(view.yaw), view.dist * Math.sin(view.pitch), view.dist * Math.cos(view.pitch) * Math.cos(view.yaw)); for (let c = 0; c < 3; c++) view.at[c] += (view.to[c] - view.at[c]) * kE;
+  cam.position.x += view.at[0]; cam.position.y += view.at[1]; cam.position.z += view.at[2]; cam.lookAt(view.at[0], view.at[1], view.at[2]);
+  if (st.hold) { R3.render(scene, cam); requestAnimationFrame(frame); return; }
+  if (root.visible && cur) {
+    let sc = elementScale(cur); if (st.trans) { const T = st.trans, w = ease(st.freezeU !== undefined ? st.freezeU : clamp01((time - T.t0) / T.dur)), sa = elementScale(T.A, T.elA), sb = elementScale(T.B, T.elB); sc = sa * (1 - w) + sb * w; for (let c = 0; c < 3; c++) hAt[c] = (T.A.heart[c] * (1 - w) + T.B.heart[c] * w) * sc;
+      /* the eye eases from the one body's frame to the other's through the whole change: it never snaps */
+      const bx = T.box; view.want = (T.A.fit * sa * (1 - w) + T.B.fit * sb * w) * FIT * (bx ? Math.min(T.wide ? 3.2 : 1.15, bx.k) : 1); for (let c = 0; c < 3; c++) view.to[c] = bx ? bx.c[c] * sc : T.A.centre[c] * sa * (1 - w) + T.B.centre[c] * sb * w; } else for (let c = 0; c < 3; c++) hAt[c] = cur.heart[c] * sc;
+    root.scale.setScalar(sc); if (crystal) { crystal.position.set(hAt[0], hAt[1], hAt[2]); crystal.visible = !st.dead; if (!reduce) crystal.rotation.y = time * 0.25;
+      const dT = st.trans ? crystalDim(st.trans.A) + (crystalDim(st.trans.B) - crystalDim(st.trans.A)) * ease(st.freezeU !== undefined ? st.freezeU : clamp01((time - st.trans.t0) / st.trans.dur)) : crystalDim(cur), d0 = crystal.userData.dim; if (Math.abs(dT - d0) > 1e-3) crystal.userData.setDim(reduce ? dT : d0 + (dT - d0) * Math.min(1, kE * 2)); }
+    if (st.trans) stepTransition(time, st.freezeU);
+    else if (st.dying) { const D = st.dying, u = clamp01((time - D.t0) / D.dur); cur.units.forEach((U, i) => { const g = ease((1 - u - D.sch.start[i]) / D.sch.dur[i] + 1e-5); if (U.whole) D.roles[i].infl = g; else D.roles[i].gone = g; alA[i] = g > 0.001 ? 1 : 0; });
+      pose(cur, time, D.roles, alA, 1 - u); if (!reduce && u < 0.9) for (let k = 0; k < 6; k++) { const U = cur.units[(Math.random() * cur.units.length) | 0], g = D.roles[cur.units.indexOf(U)].gone; if (g !== undefined && g > 0.02) { const a = sampleCurve(U.curve, g, [0, 0, 0]), d = [Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5]; emitShard(a, [a[0] + d[0] * cur.radius, a[1] + d[1] * cur.radius, a[2] + d[2] * cur.radius], 1.2 + Math.random(), time); } }
+      if (u >= 1) { st.dying = null; cur.mesh.material.uniforms.uFade.value = 0; if (st.auto) { st.auto = null; paint(); } } }
+    else if (!st.dead) { const tp = reduce ? 0 : time;       /* reduced motion: a body at rest holds one pose */ pose(cur, tp, null, null, 1); for (const p of cur.prisms) { if (!p.alive) continue; prismSeat(cur, p, tp, p.g.position); p.g.quaternion.copy(p.q); sizeFor(p, st.el, p.g.scale); p.shield.scale.setScalar(1.5); } }
+    for (const L of st.trans ? [st.trans.A, st.trans.B] : [cur]) { const U = L.mesh.material.uniforms; U.uGlowT.value = reduce ? 0 : time * 2.2; U.uColor.value.setHex(WIRETINT[st.el] || TINT.wire); }
+    stepShards(time);
+  } else if (colony.on) stepColony(time);
+  R3.render(scene, cam);
+  fps.ms += performance.now() - t0; fps.n++; if (t0 - fps.t > 1000) { fps.v = fps.n * 1000 / (t0 - fps.t); fps.cpu = fps.ms / fps.n; fps.n = 0; fps.ms = 0; fps.t = t0; }
+  requestAnimationFrame(frame);
+}
+/* the tank opens on a body worth a first look, already swimming: the Squid, or the Seahorse, or the top of the ladder */
+setCrystal(st.el); showBody(['squid', 'seahorse'].find((k) => BODIES[k] && leadOf(BODIES[k].count) === k) || leadOf(PER) || Object.keys(BODIES)[0]); requestAnimationFrame(frame);
+window.__ladder = { LD, CD, st, view, fps, colony, LAYERS, makeLayer, pose, planJS, schedule, drawnCentre, sampleCurve, closestOnCurve, prismSeat, drawRail, drawSteps, below, COCOON, ZONE, BODIES, RUNGS, root, scene, cam, showBody, killPrism, feed, assassin, play, setElement, drawColony, drawMembers, demoColony, enterColony, stepColony, colonyKill, colonyAssassin, colonyFeed, prismsLeft, finishTransition, stepTransition, planFor, R3, get cur() { return cur; }, leadOf };
+</script>
+</body>
+</html>

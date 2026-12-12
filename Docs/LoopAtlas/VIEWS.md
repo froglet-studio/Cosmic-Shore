@@ -543,6 +543,15 @@ Keys while either plays: space, `[` `]`, Esc.
 planning and enacting it hands a session the edit to `model/loops/*.yaml` (and, for Current, the game). A workbench's
 `for.not` names ids it never matches (the lore workbench skips loop places).
 
+### 5.12 The four views on the website
+
+On the website (`web/app`) every map is drawn by one of four views, picked in a bar: Dynamic, Circles, Grid and
+Branches (Garrett, 2026-12-12). They read the same records as the page; what sizes a circle (Size by: content inside,
+things, words, pictures, connections, recent, equal, and any `m` key), how pictures and words are weighed per view, how
+other parents come from `r`, and how Dynamic picks and learns (votes in `atlas/viewvotes/<user>`) are in
+[`web/FORMS.md`](web/FORMS.md). A generator helps them most by giving records pictures (`img`, depictions), headlines
+(`hl`), measures (`m`), dates (`t`) and the relations that say what a thing is part of (`in`, `owner`, `game`).
+
 ## 6. A view
 
 `views-out/<view>/view.json`:

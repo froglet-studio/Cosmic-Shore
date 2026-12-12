@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using CosmicShore.Data;
 using CosmicShore.ECS;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
@@ -11,8 +12,10 @@ namespace CosmicShore.Gameplay
     /// The BREATHING CRYSTAL (Docs/ECOSYSTEM.md 37.15): one quasicrystal, grown about its heart with full
     /// icosahedral symmetry, that then rearranges itself for good. Its struts change place in fives about a
     /// five-fold axis, then in threes about a three-fold, then in twos about a two-fold, and wear a state for the
-    /// polyhedral cage they complete: an edge of a complete rhombic triacontahedron is one state, an edge of a
-    /// complete rhombic icosahedron another, the rest bare. As struts move, cages break and others complete.
+    /// polyhedral cage they complete. Each element answers to one kind of cage (Garrett, 2026-12-12): Mass
+    /// shields the edges of complete thin rhombohedra, Charge makes the edges of complete rhombic icosahedra
+    /// dangerous, Space shields complete rhombic dodecahedra, Time makes complete rhombic triacontahedra
+    /// dangerous; the rest are bare. As struts move, cages break and others complete.
     ///
     /// <para><b>How it is cheap.</b> The crystal's whole life is baked once, offline, as a list of timed events
     /// (<see cref="BreathingCrystalTable"/>) that every crystal shares. A crystal is a cursor into that list
@@ -24,10 +27,14 @@ namespace CosmicShore.Gameplay
     ///
     /// <para><b>What it is not.</b> It is a separate species from the quasicrystal flora
     /// (<see cref="AssembledFlora"/> with a QuasicrystalAssembler), which is untouched. It is one lifeform with
-    /// one heart, at the founder; it grows no limbs, so its struts do not sway; and it never seeds daughters.
-    /// The element chooses the strut's size and the lattice's scale and nothing else: the cages decide which
-    /// struts are armoured and which are danger, so Charge does not arm every strut and Mass does not armour
-    /// itself.</para>
+    /// one heart, at the founder, and it grows no limbs, so its struts do not sway. The element chooses the
+    /// strut's size, the lattice's scale and the kind of cage; the cages decide which struts wear the element's
+    /// state, so Charge does not arm every strut and Mass does not armour itself.</para>
+    ///
+    /// <para><b>How it reproduces.</b> A grown crystal BUDS: every few loops (BreathingCrystalConfigSO.lapsPerBud)
+    /// it plants one new crystal of its species beside it, turned to a new orientation and kept a clear gap from
+    /// every other breathing crystal, so each stays its own ball and no two share a lattice. The quasicrystal
+    /// flora is the other way about: its plants bud on one lattice into a single growing crystal.</para>
     /// </summary>
     public class BreathingCrystalFlora : Flora, IBreathingCrystalBody
     {
@@ -44,6 +51,8 @@ namespace CosmicShore.Gameplay
 
         BreathingCrystalTable _table;
         BreathingCrystalPlayer _player;
+        Element _element;
+        int _lapsAtLastBud;
 
         // Per place: the prism that stands there now (the timeline may say a strut does while a pilot has
         // destroyed the prism), and its state manager, looked up once.
@@ -85,6 +94,8 @@ namespace CosmicShore.Gameplay
         public int UnsettledCount => _unsettledCount;
         /// <summary>World length of one lattice edge of this crystal.</summary>
         public float EdgeLength => edgeLength * latticeScale;
+        /// <summary>World distance from the founder that no strut reaches past.</summary>
+        public float WorldRadius => (_table != null ? _table.Reach : 0f) * EdgeLength;
         /// <summary>The timeline's view of this crystal, for tests and the console.</summary>
         public BreathingCrystalPlayer Player => _player;
 
@@ -99,7 +110,9 @@ namespace CosmicShore.Gameplay
         {
             if (_player == null)
             {
-                _table = BreathingCrystalTable.Shared;
+                // The element is on the heart by now (the spawn path applies the variant before Initialize).
+                _element = Element;
+                _table = BreathingCrystalTable.For(_element);
                 if (_table != null)
                 {
                     int places = _table.PlaceCount;
@@ -127,6 +140,10 @@ namespace CosmicShore.Gameplay
                 ? pinned
                 : ResolveDispersalPoint(legacyRadius: 200f);
 
+            // A crystal spawned already turned keeps that turn: a bud's new orientation, or the pose another
+            // peer's copy of this crystal stands in. Only those two spawn a plant with a rotation.
+            if (transform.rotation != Quaternion.identity) return;
+
             // The five-fold axis it breathes along first points away from the cell's centre (or along a spawn
             // station's up), so a pilot flying out from the nucleus looks straight down it.
             Vector3 ray = _table != null ? _table.Rays[0] : Vector3.forward;
@@ -150,7 +167,51 @@ namespace CosmicShore.Gameplay
             float pace = _player.Grown ? loopPace : growthPace;
             if (pace <= 0f || seconds <= 0f) return 0;
             _glideSeconds = Mathf.Clamp(_table.MoveTime / pace, 0.1f, 4f);
-            return _player.Advance(seconds * pace, this, maxEvents, outOfTime);
+            int played = _player.Advance(seconds * pace, this, maxEvents, outOfTime);
+
+            int every = config.LapsPerBud;
+            if (every > 0 && _player.Laps - _lapsAtLastBud >= every)
+            {
+                // Whether or not there was room, it waits its loops again: a crowded crystal asks rarely.
+                _lapsAtLastBud = _player.Laps;
+                TryBud();
+            }
+            return played;
+        }
+
+        // ── Budding ───────────────────────────────────────────────────────────
+
+        /// <summary>Plants one new crystal of this species beside this one, if the species is under its cap and
+        /// there is room. True when a bud was planted. The console's <c>breathe bud</c> calls it too.</summary>
+        public bool TryBud() => _player != null && _player.Grown && !IsDying && TrySpawnOneOffspring();
+
+        /// <summary>A bud stands one diameter and a gap from its parent in a direction drawn at random, turned to
+        /// an orientation drawn at random, clear of every other breathing crystal and inside the cell.</summary>
+        protected override bool TryResolveOffspringPlacement(out Vector3 position, out Quaternion rotation, out Vector3? up)
+        {
+            position = transform.position;
+            rotation = UnityEngine.Random.rotationUniform;
+            up = null;
+
+            var config = BreathingCrystals.Config;
+            float radius = WorldRadius, gap = config.BudGapEdges * EdgeLength;
+            if (radius <= 0f) return false;
+            for (int n = config.BudTries; n > 0; n--)
+            {
+                Vector3 at = transform.position + UnityEngine.Random.onUnitSphere * (2f * radius + gap);
+                if (!InsideCell(at, radius) || !BreathingCrystals.IsClear(at, radius, gap)) continue;
+                position = at;
+                return true;
+            }
+            return false;
+        }
+
+        bool InsideCell(Vector3 at, float radius)
+        {
+            if (!cell || cell.MembraneRadius <= 0f) return true;
+            float d = Vector3.Distance(at, cell.transform.position);
+            float floor = cell.NucleusIsControlZone ? cell.ExpectedNucleusWorldRadius : 0f;
+            return d + radius <= cell.MembraneRadius && d - radius >= floor;
         }
 
         // ── What the timeline asks (IBreathingCrystalBody) ────────────────────
@@ -304,7 +365,7 @@ namespace CosmicShore.Gameplay
         {
             var prism = _strut[place];
             if (!prism || prism.destroyed) return;
-            var want = BreathingCrystals.Config.StateFor(_player.ClassOf(place));
+            var want = BreathingCrystals.Config.StateFor(_element, _player.ClassOf(place));
             if (!TryShow(prism, _stateOf[place], want)) Unsettle(place, false);
         }
 
@@ -371,7 +432,7 @@ namespace CosmicShore.Gameplay
                 }
 
                 if (rising) StampGlide(prism, prism.transform.position - HeartWorld(place), _glideSeconds);
-                var want = BreathingCrystals.Config.StateFor(_player.ClassOf(place));
+                var want = BreathingCrystals.Config.StateFor(_element, _player.ClassOf(place));
                 if (!TryShow(prism, _stateOf[place], want))
                 {
                     Unsettle(place, false);
@@ -434,7 +495,7 @@ namespace CosmicShore.Gameplay
         /// <summary>The crystal at rest, innermost struts first: the timeline's resting places, no simulation.</summary>
         public override bool TryPreviewGrowth(int budget, int seed, List<SpawnPoint> into)
         {
-            var table = _table ?? BreathingCrystalTable.Shared;
+            var table = _table ?? BreathingCrystalTable.For(Element);
             if (table == null || into == null || budget <= 0) return false;
             float edge = EdgeLength;
             int count = Mathf.Min(budget, table.Home.Length);

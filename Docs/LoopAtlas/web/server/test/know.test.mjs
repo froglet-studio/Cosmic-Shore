@@ -6,9 +6,10 @@ import assert from 'node:assert/strict';
 import { route, rulesOf } from '../src/index.js';
 import { memoryDocs, Refusal } from '../src/store.js';
 import { fnv1a32, shardOf, resetKnow } from '../src/know.js';
+import { memoryAccounts, sha256 } from '../src/accounts.js';
 
-const access = { default: 'none', guest: 'none', steps: { read: 'view' }, people: [{ name: 'Vic', role: 'view', ids: { froglet: 'u_view' } }] };
-const TOKENS = { tview: 'u_view', tnew: 'u_new' };
+const access = { default: 'none', guest: 'none', steps: { read: 'view' }, people: [{ name: 'Vic', role: 'view', ids: { froglet: 'u_view' } }, { name: 'Core', role: 'initiate', ids: { froglet: 'u_core' } }] };
+const TOKENS = { tview: 'u_view', tnew: 'u_new', tcore: 'u_core' };
 
 const RECS = {
   'V:Angler': { k: 'vessel', n: 'Angler', d: 'A **fishing** vessel that tames fauna.', p: 'fleet', tg: ['Angler'], r: { games: ['G:LanternRun'], by: ['P:Garrett'] }, c: ['A:Angler/Time'], views: ['fleet'] },
@@ -23,23 +24,32 @@ const files = {
   'know/terms.json': { v: 1, terms: [{ id: 'lens', term: 'Lens', group: 'Finding your way', is: 'Numbers that colour and size any view.', aka: ['colouring'], see: [], node: 'term:lens' }] },
 };
 for (const [id, r] of Object.entries(RECS)) ((files[`know/r/${shardOf(id)}.json`] ||= {})[id] = r);
+// the guest-safe build's dictionary (_guest/know/, what readers below the top role get): the same minus a For you card
+for (const [f, body] of Object.entries(files)) files['_guest/' + f] = JSON.parse(JSON.stringify(body));
+files['know/index.json'].rows.push(['fy:person/Garrett', 'For you: Garrett', 'person', 'foryou', 'What Garrett owes today.', '']);
+const READ = [];
 
 function world() {
   resetKnow();
   const env = {
     STEWARD_SECRET: 'steward-secret-long-enough',
     READER_TOKEN: 'reader-token-long-enough',
-    ACCOUNTS: { async fetch(req) {
-      const t = (req.headers.get('Authorization') || '').slice(7);
-      return TOKENS[t] ? Response.json({ user: { id: TOKENS[t], name: 'x' } }) : Response.json({}, { status: 401 });
-    } },
     ASSETS: { async fetch(req) {
       const p = new URL(req.url).pathname.slice(1);
+      READ.push(p);
       return files[p] ? Response.json(files[p]) : new Response('nf', { status: 404 });
     } },
   };
-  const deps = { docs: memoryDocs(), rules: rulesOf(access) };
+  const accounts = memoryAccounts();
+  const seeded = (async () => {
+    for (const [t, id] of Object.entries(TOKENS)) {
+      await accounts.insert({ id, username: id.slice(2), name: id.slice(2), pass: null, cs: null, role: null, created_at: 0, seen_at: Date.now() });
+      await accounts.sessionPut(await sha256(t), id, Date.now() + 864e5);
+    }
+  })();
+  const deps = { docs: memoryDocs(), rules: rulesOf(access), accounts };
   return async (method, path, { token, bearer, body } = {}) => {
+    await seeded;
     const headers = {};
     if (token) headers.Cookie = 'fa_session=' + token;
     if (bearer) headers.Authorization = 'Bearer ' + bearer;
@@ -102,6 +112,16 @@ test('the dictionary is roster-only; the reader token opens it and nothing else'
   assert.equal((await call('GET', '/api/db/requests', { bearer: 'reader-token-long-enough' })).status, 403);
   assert.equal((await call('GET', '/index.html', { bearer: 'reader-token-long-enough' })).status, 403);
   assert.equal((await call('GET', '/api/find?q=angler', { bearer: 'steward-secret-long-enough' })).status, 200);
+});
+
+test('below the top role the dictionary is the guest-safe one; Initiate and the reader token get the full one', async () => {
+  const call = world();
+  const ids = async (opts) => ((await (await call('GET', '/api/find?q=garrett', opts)).json()).results || []).map((r) => r.id);
+  READ.length = 0;
+  assert.ok(!(await ids({ token: 'tview' })).includes('fy:person/Garrett'));
+  assert.ok(READ.every((p) => p.startsWith('_guest/')), READ.join(' '));
+  assert.ok((await ids({ token: 'tcore' })).includes('fy:person/Garrett'));
+  assert.ok((await ids({ bearer: 'reader-token-long-enough' })).includes('fy:person/Garrett'));
 });
 
 test('MCP: initialize, list, call; notifications get 202', async () => {

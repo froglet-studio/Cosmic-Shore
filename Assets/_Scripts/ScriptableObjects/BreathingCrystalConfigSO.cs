@@ -1,3 +1,4 @@
+using CosmicShore.Data;
 using UnityEngine;
 
 namespace CosmicShore.ScriptableObjects
@@ -12,8 +13,8 @@ namespace CosmicShore.ScriptableObjects
 
     /// <summary>
     /// Dials for the BREATHING CRYSTAL flora (Docs/ECOSYSTEM.md 37.15): how fast every crystal plays its baked
-    /// timeline, how much of a frame all of them together may spend doing it, and which state each kind of cage
-    /// gives its edges. Parameters only: what a crystal is doing lives on the crystal
+    /// timeline, how much of a frame all of them together may spend doing it, which state each element's cage
+    /// gives its edges, and how a grown crystal buds. Parameters only: what a crystal is doing lives on the crystal
     /// (<c>BreathingCrystalFlora</c>), and the session's switches on <c>BreathingCrystals</c>.
     ///
     /// <para>One asset, loaded from Resources by name. The crystal's shape and its timeline are not here: they are
@@ -75,14 +76,37 @@ namespace CosmicShore.ScriptableObjects
         [Min(1)]
         [SerializeField] int settlePerFrame = 32;
 
-        [Header("Cages")]
-        [Tooltip("The state an edge of a complete rhombic TRIACONTAHEDRON wears (60 edges, the most symmetric " +
-                 "cage). About 46% of a crystal's struts on average.")]
-        [SerializeField] BreathingCrystalStrutState triacontahedraMake = BreathingCrystalStrutState.Danger;
+        [Header("Cages (one kind per element)")]
+        [Tooltip("MASS answers to the thin rhombohedron (12 edges, the flat one of the lattice's two tiles): the " +
+                 "state an edge of a complete one wears. About 61% of a crystal's struts on average.")]
+        [SerializeField] BreathingCrystalStrutState massMakes = BreathingCrystalStrutState.Shield;
 
-        [Tooltip("The state an edge of a complete rhombic ICOSAHEDRON wears (40 edges), where no complete " +
-                 "triacontahedron claims it. About 9% of a crystal's struts on average.")]
-        [SerializeField] BreathingCrystalStrutState icosahedraMake = BreathingCrystalStrutState.Shield;
+        [Tooltip("CHARGE answers to the rhombic icosahedron (40 edges). About 29% of a crystal's struts on average.")]
+        [SerializeField] BreathingCrystalStrutState chargeMakes = BreathingCrystalStrutState.Danger;
+
+        [Tooltip("SPACE answers to the rhombic dodecahedron (24 edges). About 63% of a crystal's struts on average.")]
+        [SerializeField] BreathingCrystalStrutState spaceMakes = BreathingCrystalStrutState.Shield;
+
+        [Tooltip("TIME answers to the rhombic triacontahedron (60 edges, the most symmetric cage). About 46% of a " +
+                 "crystal's struts on average.")]
+        [SerializeField] BreathingCrystalStrutState timeMakes = BreathingCrystalStrutState.Danger;
+
+        [Header("Budding")]
+        [Tooltip("A grown crystal buds one new crystal beside it each time it has breathed this many whole loops, " +
+                 "while its species is under its cap. A loop is about 70 seconds at pace 1, so 4 is a bud every " +
+                 "five minutes or so. 0 = it never buds on its own.")]
+        [Min(0)]
+        [SerializeField] int lapsPerBud = 4;
+
+        [Tooltip("Clear space kept between a bud and every other breathing crystal, in the bud's lattice edges. " +
+                 "A bud is turned to a new orientation, so two crystals never share a lattice: the gap is what " +
+                 "keeps each its own ball.")]
+        [Range(0f, 8f)]
+        [SerializeField] float budGapEdges = 1.2f;
+
+        [Tooltip("Directions a crystal tries for a bud before it gives up until its next loop.")]
+        [Range(1, 64)]
+        [SerializeField] int budTries = 24;
 
         public bool Breathing => breathing;
         public float Pace => Mathf.Clamp(pace, 0.05f, 4f);
@@ -94,12 +118,22 @@ namespace CosmicShore.ScriptableObjects
         public int RegrowPerTick => Mathf.Max(0, regrowPerTick);
         public int SettlePerFrame => Mathf.Max(1, settlePerFrame);
 
-        /// <summary>The state a strut of a cage class wears (BreathingCrystalTable.NoCage, Icosahedron, Triacontahedron).</summary>
-        public BreathingCrystalStrutState StateFor(int cageClass) => cageClass switch
+        public int LapsPerBud => Mathf.Max(0, lapsPerBud);
+        public float BudGapEdges => Mathf.Clamp(budGapEdges, 0f, 8f);
+        public int BudTries => Mathf.Clamp(budTries, 1, 64);
+
+        /// <summary>The state a strut of an element's crystal wears for its cage class
+        /// (BreathingCrystalTable.NoCage or Caged). An element with no cage of its own follows Time.</summary>
+        public BreathingCrystalStrutState StateFor(Element element, int cageClass)
         {
-            2 => triacontahedraMake,
-            1 => icosahedraMake,
-            _ => BreathingCrystalStrutState.Bare,
-        };
+            if (cageClass <= 0) return BreathingCrystalStrutState.Bare;
+            return element switch
+            {
+                Element.Mass => massMakes,
+                Element.Charge => chargeMakes,
+                Element.Space => spaceMakes,
+                _ => timeMakes,
+            };
+        }
     }
 }
