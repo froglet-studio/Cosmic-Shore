@@ -7,7 +7,7 @@
   "title": "Frogma v2",
   "launch": {
     "view": "canvas",
-    "page": "profile-cards"
+    "page": "final-picks"
   },
   "pages": [
     {
@@ -101,6 +101,10 @@
     {
       "id": "home-profile-card",
       "name": "Home Profile Card"
+    },
+    {
+      "id": "final-picks",
+      "name": "Final Picks"
     }
   ],
   "boards": {
@@ -2815,7 +2819,7 @@
       "y": 5600,
       "w": 1920,
       "h": 1080,
-      "page": "profile-cards",
+      "page": "final-picks",
       "title": "Rev 169 C - Cards: dealt face down, rarity on the back, turned one by one - interactive",
       "is_interactive": true
     },
@@ -3054,12 +3058,12 @@
       "y": 5600,
       "w": 1920,
       "h": 2160,
-      "page": "profile-cards",
+      "page": "final-picks",
       "title": "Rev 173 Sheet - Sheet: every card face up, three kinds by four rarities"
     },
     "R175A.dc.html": {
       "x": 0,
-      "y": 10920,
+      "y": 2600,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3067,7 +3071,7 @@
     },
     "R175B.dc.html": {
       "x": 2100,
-      "y": 10920,
+      "y": 2600,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3075,7 +3079,7 @@
     },
     "R175C.dc.html": {
       "x": 4200,
-      "y": 10920,
+      "y": 2600,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3083,7 +3087,7 @@
     },
     "R175D.dc.html": {
       "x": 0,
-      "y": 12180,
+      "y": 3860,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3091,7 +3095,7 @@
     },
     "R175Notes.dc.html": {
       "x": 0,
-      "y": 13440,
+      "y": 5120,
       "w": 1920,
       "h": 900,
       "page": "profile-cards",
@@ -3457,7 +3461,7 @@
     },
     "R182Compare.dc.html": {
       "x": 0,
-      "y": 15800,
+      "y": 7480,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3468,12 +3472,12 @@
       "y": 560,
       "w": 1920,
       "h": 1080,
-      "page": "profile-cards",
+      "page": "final-picks",
       "title": "Rev 182 A - Standard: a tall Apex-style banner, the pilot on a horizon, the title in its own type, three trackers (recommended)"
     },
     "R182B.dc.html": {
       "x": 4200,
-      "y": 15800,
+      "y": 7480,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3481,7 +3485,7 @@
     },
     "R182C.dc.html": {
       "x": 0,
-      "y": 17060,
+      "y": 8740,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3489,7 +3493,7 @@
     },
     "R182D.dc.html": {
       "x": 2100,
-      "y": 17060,
+      "y": 8740,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3497,7 +3501,7 @@
     },
     "R182Notes.dc.html": {
       "x": 0,
-      "y": 18320,
+      "y": 10000,
       "w": 1920,
       "h": 900,
       "page": "profile-cards",
@@ -3505,7 +3509,7 @@
     },
     "R183Compare.dc.html": {
       "x": 0,
-      "y": 20680,
+      "y": 12360,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3513,7 +3517,7 @@
     },
     "R183A.dc.html": {
       "x": 2100,
-      "y": 20680,
+      "y": 12360,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3521,7 +3525,7 @@
     },
     "R183B.dc.html": {
       "x": 4200,
-      "y": 20680,
+      "y": 12360,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3529,7 +3533,7 @@
     },
     "R183C.dc.html": {
       "x": 0,
-      "y": 21940,
+      "y": 13620,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3540,12 +3544,12 @@
       "y": 560,
       "w": 1920,
       "h": 1080,
-      "page": "profile-cards",
+      "page": "final-picks",
       "title": "Rev 183 D - Fracture: a band of steel, ice, then lava with live cracks"
     },
     "R183Notes.dc.html": {
       "x": 0,
-      "y": 23200,
+      "y": 14880,
       "w": 1920,
       "h": 900,
       "page": "profile-cards",
@@ -3553,7 +3557,7 @@
     },
     "R184Compare.dc.html": {
       "x": 0,
-      "y": 25560,
+      "y": 17240,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3564,12 +3568,12 @@
       "y": 560,
       "w": 1920,
       "h": 1080,
-      "page": "profile-cards",
+      "page": "final-picks",
       "title": "Rev 184 A - Nocturne: the default set (recommended)"
     },
     "R184B.dc.html": {
       "x": 4200,
-      "y": 25560,
+      "y": 17240,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3577,7 +3581,7 @@
     },
     "R184C.dc.html": {
       "x": 0,
-      "y": 26820,
+      "y": 18500,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3585,7 +3589,7 @@
     },
     "R184D.dc.html": {
       "x": 2100,
-      "y": 26820,
+      "y": 18500,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3593,7 +3597,7 @@
     },
     "R184Notes.dc.html": {
       "x": 0,
-      "y": 28080,
+      "y": 19760,
       "w": 1920,
       "h": 900,
       "page": "profile-cards",
@@ -3601,7 +3605,7 @@
     },
     "R185Compare.dc.html": {
       "x": 0,
-      "y": 30440,
+      "y": 22120,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3609,7 +3613,7 @@
     },
     "R185A.dc.html": {
       "x": 2100,
-      "y": 30440,
+      "y": 22120,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3620,12 +3624,12 @@
       "y": 1820,
       "w": 1920,
       "h": 1080,
-      "page": "profile-cards",
+      "page": "final-picks",
       "title": "Rev 185 B - Depth: caustic light moving through the face"
     },
     "R185C.dc.html": {
       "x": 0,
-      "y": 31700,
+      "y": 23380,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3633,7 +3637,7 @@
     },
     "R185Notes.dc.html": {
       "x": 0,
-      "y": 32960,
+      "y": 24640,
       "w": 1920,
       "h": 900,
       "page": "profile-cards",
@@ -3644,7 +3648,7 @@
       "y": 1820,
       "w": 1920,
       "h": 1080,
-      "page": "profile-cards",
+      "page": "final-picks",
       "title": "Rev 186 Custom - 1 Profile, Customize: the card, its slots and your titles"
     },
     "R186Intro.dc.html": {
@@ -3652,7 +3656,7 @@
       "y": 1820,
       "w": 1920,
       "h": 1080,
-      "page": "profile-cards",
+      "page": "final-picks",
       "title": "Rev 186 Intro - 2 Match intro: every pilot's card, Regatta 3 v 3"
     },
     "R186Score.dc.html": {
@@ -3660,7 +3664,7 @@
       "y": 3080,
       "w": 1920,
       "h": 1080,
-      "page": "profile-cards",
+      "page": "final-picks",
       "title": "Rev 186 Score - 3 Scoreboard: each pilot's card turns to their match title"
     },
     "R186Profile.dc.html": {
@@ -3668,7 +3672,7 @@
       "y": 3080,
       "w": 1920,
       "h": 1080,
-      "page": "profile-cards",
+      "page": "final-picks",
       "title": "Rev 186 Profile - 4a Your profile: the card, your record, streak and ladders"
     },
     "R186Seen.dc.html": {
@@ -3676,7 +3680,7 @@
       "y": 3080,
       "w": 1920,
       "h": 1080,
-      "page": "profile-cards",
+      "page": "final-picks",
       "title": "Rev 186 Seen - 4b Seen by others: Friends and your faction"
     },
     "R186Rewards.dc.html": {
@@ -3684,7 +3688,7 @@
       "y": 4340,
       "w": 1920,
       "h": 1080,
-      "page": "profile-cards",
+      "page": "final-picks",
       "title": "Rev 186 Rewards - 5a Rewards: the welcome reward in the app shell"
     },
     "R186RewardTypes.dc.html": {
@@ -3692,12 +3696,12 @@
       "y": 4340,
       "w": 1920,
       "h": 1080,
-      "page": "profile-cards",
+      "page": "final-picks",
       "title": "Rev 186 RewardTypes - 5b The generic rewards and when they open"
     },
     "R186Notes.dc.html": {
       "x": 0,
-      "y": 39100,
+      "y": 30780,
       "w": 1920,
       "h": 900,
       "page": "profile-cards",
@@ -3716,7 +3720,7 @@
       "y": 4340,
       "w": 1920,
       "h": 1080,
-      "page": "profile-cards",
+      "page": "final-picks",
       "title": "Rev 187 A - Title plate: the chip becomes a wide plate on the card's own face and border (recommended)"
     },
     "R187B.dc.html": {
@@ -3745,7 +3749,7 @@
     },
     "R188Compare.dc.html": {
       "x": 0,
-      "y": 41460,
+      "y": 33140,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3753,7 +3757,7 @@
     },
     "R188Custom.dc.html": {
       "x": 2100,
-      "y": 41460,
+      "y": 33140,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3761,7 +3765,7 @@
     },
     "R188Intro.dc.html": {
       "x": 4200,
-      "y": 41460,
+      "y": 33140,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3769,7 +3773,7 @@
     },
     "R188Score.dc.html": {
       "x": 0,
-      "y": 42720,
+      "y": 34400,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3777,7 +3781,7 @@
     },
     "R188Seen.dc.html": {
       "x": 2100,
-      "y": 42720,
+      "y": 34400,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3785,7 +3789,7 @@
     },
     "R188Profile.dc.html": {
       "x": 4200,
-      "y": 42720,
+      "y": 34400,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3793,7 +3797,7 @@
     },
     "R188Home.dc.html": {
       "x": 0,
-      "y": 43980,
+      "y": 35660,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3801,7 +3805,7 @@
     },
     "R188Rewards.dc.html": {
       "x": 2100,
-      "y": 43980,
+      "y": 35660,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3809,7 +3813,7 @@
     },
     "R189Missing.dc.html": {
       "h": 1080,
-      "page": "profile-cards",
+      "page": "final-picks",
       "title": "Rev 189 Missing - what the picks don't cover yet",
       "w": 1920,
       "x": 2100,
@@ -3817,7 +3821,7 @@
     },
     "R190Reward.dc.html": {
       "x": 0,
-      "y": 8880,
+      "y": 560,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3825,7 +3829,7 @@
     },
     "R190Customize.dc.html": {
       "x": 2100,
-      "y": 8880,
+      "y": 560,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -3833,7 +3837,7 @@
     },
     "R190Flow.dc.html": {
       "x": 4200,
-      "y": 8880,
+      "y": 560,
       "w": 1920,
       "h": 1080,
       "page": "profile-cards",
@@ -6310,7 +6314,7 @@
       "kind": "title1",
       "text": "Rev 175 - Profile card themes and a new Customize tab under Profile, four ways",
       "x": 0,
-      "y": 10520,
+      "y": 2200,
       "w": 240,
       "maxW": 6120,
       "page": "profile-cards"
@@ -6318,7 +6322,7 @@
     "sec-rev175": {
       "kind": "rect",
       "x": -160,
-      "y": 10360,
+      "y": 2040,
       "w": 6440,
       "h": 4140,
       "css": {
@@ -6478,7 +6482,7 @@
       "kind": "title1",
       "text": "Rev 182 - The banner card, redrawn: four new card designs to confirm before the screens",
       "x": 0,
-      "y": 15400,
+      "y": 7080,
       "w": 240,
       "maxW": 6120,
       "page": "profile-cards"
@@ -6486,7 +6490,7 @@
     "sec-rev182": {
       "kind": "rect",
       "x": -160,
-      "y": 15240,
+      "y": 6920,
       "w": 6440,
       "h": 4140,
       "css": {
@@ -6502,7 +6506,7 @@
       "kind": "title1",
       "text": "Rev 183 - Rarity borders with effects: cold to fire, four ways",
       "x": 0,
-      "y": 20280,
+      "y": 11960,
       "w": 240,
       "maxW": 6120,
       "page": "profile-cards"
@@ -6510,7 +6514,7 @@
     "sec-rev183": {
       "kind": "rect",
       "x": -160,
-      "y": 20120,
+      "y": 11800,
       "w": 6440,
       "h": 4140,
       "css": {
@@ -6526,7 +6530,7 @@
       "kind": "title1",
       "text": "Rev 184 - Rarity as a colour set: the rarity inside the card, the theme outside, on D's band",
       "x": 0,
-      "y": 25160,
+      "y": 16840,
       "w": 240,
       "maxW": 6120,
       "page": "profile-cards"
@@ -6534,7 +6538,7 @@
     "sec-rev184": {
       "kind": "rect",
       "x": -160,
-      "y": 25000,
+      "y": 16680,
       "w": 6440,
       "h": 4140,
       "css": {
@@ -6550,7 +6554,7 @@
       "kind": "title1",
       "text": "Rev 185 - Better Common and Rare, and an upgraded ground under every tier",
       "x": 0,
-      "y": 30040,
+      "y": 21720,
       "w": 240,
       "maxW": 6120,
       "page": "profile-cards"
@@ -6558,7 +6562,7 @@
     "sec-rev185": {
       "kind": "rect",
       "x": -160,
-      "y": 29880,
+      "y": 21560,
       "w": 6440,
       "h": 4140,
       "css": {
@@ -6574,7 +6578,7 @@
       "kind": "title1",
       "text": "Rev 186 - The five title screens with the finished card (A Standard, Nocturne rarity, Depth ground)",
       "x": 0,
-      "y": 34920,
+      "y": 26600,
       "w": 240,
       "maxW": 6120,
       "page": "profile-cards"
@@ -6582,7 +6586,7 @@
     "sec-rev186": {
       "kind": "rect",
       "x": -160,
-      "y": 34760,
+      "y": 26440,
       "w": 6440,
       "h": 5400,
       "css": {
@@ -6622,7 +6626,7 @@
       "kind": "title1",
       "text": "Rev 188 - Built: the title screens beside their boards, for approval or edits",
       "x": 0,
-      "y": 41060,
+      "y": 32740,
       "w": 240,
       "maxW": 6120,
       "page": "profile-cards"
@@ -6630,7 +6634,7 @@
     "sec-rev188": {
       "kind": "rect",
       "x": -160,
-      "y": 40900,
+      "y": 32580,
       "w": 6440,
       "h": 4320,
       "css": {
@@ -6655,22 +6659,22 @@
         "border-width": "3px 3px 3px 3px",
         "border-radius": "40px 40px 40px 40px"
       },
-      "page": "profile-cards"
+      "page": "final-picks"
     },
     "rev189": {
       "kind": "title1",
-      "text": "Rev 189 - Your picks: the card, the title screens and the rewards, in one place",
+      "text": "Final picks - your card, the title screens and the rewards, in one place (Rev 189)",
       "x": 0,
       "y": 160,
       "w": 240,
       "maxW": 6120,
-      "page": "profile-cards"
+      "page": "final-picks"
     },
     "rev190": {
       "kind": "title1",
       "text": "Rev 190 - First time in the game: one Welcome reward, the Welcome Aboard title, then Customize shows how to pick",
       "x": 0,
-      "y": 8480,
+      "y": 160,
       "w": 240,
       "maxW": 6120,
       "page": "profile-cards"
@@ -6678,7 +6682,7 @@
     "sec-rev190": {
       "kind": "rect",
       "x": -160,
-      "y": 8320,
+      "y": 0,
       "w": 6440,
       "h": 1800,
       "css": {
