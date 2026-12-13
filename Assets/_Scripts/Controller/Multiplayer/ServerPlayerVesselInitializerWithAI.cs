@@ -285,8 +285,7 @@ namespace CosmicShore.Gameplay
                 if (seat != null)
                 {
                     aiName = seat.Name;
-                    aiDomain = seat.Domain;
-                    if (totalCounts.ContainsKey(aiDomain)) totalCounts[aiDomain]++;
+                    aiDomain = DealtDomain(seat, totalCounts);
                 }
                 else
                 {
@@ -341,6 +340,17 @@ namespace CosmicShore.Gameplay
                 aiPlayer.NetAIDifficulty.Value = (int)AIDifficultyRules.Resolve(difficulty);
                 ConfigureAIPilot(aiVesselNO, difficulty);
             }
+        }
+
+        /// <summary>
+        /// The domain of an AI seat a Maelstrom already dealt (replayed every round), counted into
+        /// <paramref name="totalCounts"/> so a seat not yet dealt is balanced against it. Static, shared with the
+        /// launch fidelity matrix (<c>ArcadeLaunchTerms.Seated</c>).
+        /// </summary>
+        internal static Domains DealtDomain(MaelstromAISeat seat, Dictionary<Domains, int> totalCounts)
+        {
+            if (totalCounts.ContainsKey(seat.Domain)) totalCounts[seat.Domain]++;
+            return seat.Domain;
         }
 
         /// <summary>
@@ -528,6 +538,30 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// The hulls a draw for AI seat <paramref name="seat"/> must leave alone: the hulls already flown, and on an
+        /// arena card the hulls PICKED for the AI seats still to come. The seats are seated in order, and a seat
+        /// nobody picked for used to draw among every free hull - the one picked for a later seat included, which
+        /// then found its pick "already flown" and flew another than its pedestal showed (found by
+        /// ArcadeLaunchFidelityMatrixTests, Broadside seed 1302414222: shown Meerkat, flown Angler).
+        /// </summary>
+        static ICollection<VesselClassType> HullsADrawMustLeave(GameDataSO gameData, int seat,
+                                                                HashSet<VesselClassType> hullsInUse)
+        {
+            if (!gameData.IsArenaMatch) return hullsInUse;
+
+            HashSet<VesselClassType> taken = null;
+            int seats = Mathf.Min(gameData.RequestedAIVessels.Count, gameData.RequestedAIBackfillCount);
+            for (int later = seat + 1; later < seats; later++)
+            {
+                var pick = gameData.RequestedAIVessels[later];
+                if (!AIHullSeating.IsConcrete(pick) || hullsInUse.Contains(pick)) continue;
+                taken ??= new HashSet<VesselClassType>(hullsInUse);
+                taken.Add(pick);
+            }
+            return taken ?? hullsInUse;
+        }
+
+        /// <summary>
         /// <see cref="ResolveAIVesselType"/>'s decision with the scene's parts passed in, so the launch fidelity
         /// matrix seats an AI's hull with the code the match uses (<c>ArcadeLaunchTerms.Seated</c>).
         /// </summary>
@@ -564,10 +598,11 @@ namespace CosmicShore.Gameplay
 
             var aiVesselType = templateHull;
             // ARENA: a hull is flown by ONE pilot, so an authored template that names a hull
-            // somebody already has is re-drawn like an unset one.
+            // somebody already has (or that is picked for a seat still to come) is re-drawn like an unset one.
+            var taken = HullsADrawMustLeave(gameData, seat, hullsInUse);
             if (!AIHullSeating.IsConcrete(aiVesselType) ||
-                (gameData.IsArenaMatch && hullsInUse.Contains(aiVesselType)))
-                aiVesselType = draw(hullsInUse);
+                (gameData.IsArenaMatch && taken.Contains(aiVesselType)))
+                aiVesselType = draw(taken);
 
             // A restricted-vessel mode restricts the AI too. The AI's class comes from the
             // scene's aiInitializeDatas (or the captain roll), neither of which knows the

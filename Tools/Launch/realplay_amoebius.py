@@ -1,0 +1,357 @@
+#!/usr/bin/env python3
+"""realplay_amoebius.py - the real-play fidelity run, played on Amoebius (no Unity needed).
+
+For every chosen card and every setup it starts the Amoebius player headless (offline, silent), waits for nothing
+itself, and sends ONE line to the player's control port:
+
+    do console fidelity <Mode> <default|seed> <out.json> [rematch] ...
+
+That is the game's own `fidelity` console command (Assets/_Scripts/System/RealPlayFidelity/RealPlayConsoleCommand.cs).
+The game then plays the setup by itself, from the menu's real launch panel to the end screen, with the same
+RealPlayRun the Unity mode smoke test ticks (Docs/LAUNCH/SMOKE_TEST.md, "The fidelity run"). This script only starts
+players, collects the JSON each one writes and lays the run out as the Unity run does (summary.json + modes/*.json),
+so `python3 Tools/Launch/smoke_report.py fidelity <dir>` reads either.
+
+    python3 Tools/Launch/realplay_amoebius.py --set quick --out Logs/ModeFidelityAmoebius
+    python3 Tools/Launch/realplay_amoebius.py --set full  --out Logs/ModeFidelityAmoebius --jobs 3
+    python3 Tools/Launch/realplay_amoebius.py --modes SkimRace,Joust --randoms 4
+
+Needs the player built first (.NET 10; Port/CLAUDE.md):
+    dotnet build Port/src/CosmicShore.Player
+
+One card's setups run in order in ONE fresh profile (default, the randoms, then "remembered": the card opened once
+more and started untouched), so the remembered setup really is what the earlier launches left. Cards run in parallel
+(--jobs), each with a profile and a port of its own. It never starts an online game (COSMIC_SHORE_NET=off).
+
+What Amoebius is and is not: the same Assets/_Scripts compiled against Froglet's own engine. A mismatch it shows is in
+the game's code path and is worth a look; a pass is not a Unity pass (the scene and prefab loading, uGUI and Netcode
+are the engine's re-implementations). The Unity run stays the one that counts.
+
+READER: writes only under --out and the throwaway profiles it deletes afterwards. Exit 0 = every setup passed the
+fidelity check, 1 = a mismatch, a fault or a setup that never finished, 2 = the run could not start.
+"""
+import argparse
+import concurrent.futures
+import datetime
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CONFIG = os.path.join(ROOT, "Assets", "_SO_Assets", "Launch", "ModeSmokeConfig.asset")
+PLAYER = os.path.join(ROOT, "Port", "src", "CosmicShore.Player", "bin", "Debug", "net10.0", "CosmicShore")
+ENUM = os.path.join(ROOT, "Assets", "_Scripts", "Data", "Enums", "GameModes.cs")
+
+
+# ── the rosters, read from the assets (no Unity) ─────────────────────────────
+def _asset_of(guid):
+    out = subprocess.run(["git", "-C", ROOT, "grep", "-l", "guid: " + guid, "--", "Assets/*.asset.meta"],
+                         capture_output=True, text=True).stdout.split()
+    return os.path.join(ROOT, out[0][:-5]) if out else None
+
+
+def _scalar(text, key, default=""):
+    m = re.search(r"^\s*" + re.escape(key) + r":[ \t]*(.*)$", text, re.M)
+    return m.group(1).strip() if m else default
+
+
+def read_config():
+    with open(CONFIG, encoding="utf-8") as fh:
+        text = fh.read()
+    with open(ENUM, encoding="utf-8") as fh:
+        names = {int(v): k for k, v in re.findall(r"(\w+)\s*=\s*(\d+)", fh.read())}
+
+    def int_list(key):
+        m = re.search(r"^  " + key + r":\n((?:  - .*\n)*)", text, re.M)
+        return [int(x) for x in re.findall(r"- (\d+)", m.group(1))] if m else []
+
+    rosters = re.findall(r"guid: ([0-9a-f]{32})", text.split("rosters:")[1].split("excluded:")[0])
+    cards, seen = [], set()
+    for guid in rosters:
+        path = _asset_of(guid)
+        if not path:
+            continue
+        with open(path, encoding="utf-8") as fh:
+            body = fh.read()
+        for card_guid in re.findall(r"guid: ([0-9a-f]{32})", body.split("Games:")[1] if "Games:" in body else ""):
+            card_path = _asset_of(card_guid)
+            if not card_path:
+                continue
+            with open(card_path, encoding="utf-8") as fh:
+                card = fh.read()
+            mode_id = int(_scalar(card, "Mode", "0"))
+            if mode_id in seen or mode_id not in names:
+                continue
+            seen.add(mode_id)
+            cards.append({"mode": names[mode_id], "modeId": mode_id, "scene": _scalar(card, "SceneName")})
+    excluded = {int(m): r.strip() for m, r in re.findall(r"- Mode: (\d+)\n\s+Reason: (.*)", text)}
+    return {
+        "cards": cards,
+        "excluded": excluded,
+        "quick": [names[i] for i in int_list("fidelityQuickModes") if i in names],
+        "randoms": int(_scalar(text, "fidelityRandomSetups", "2")),
+        "baseSeed": int(_scalar(text, "fidelityBaseSeed", "20261213")),
+        "presses": int(_scalar(text, "fidelityPresses", "6")),
+        "remembered": _scalar(text, "fidelityRememberedSetup", "1") == "1",
+        "rematch": _scalar(text, "fidelityRematch", "1") == "1",
+        "timeScale": float(_scalar(text, "timeScale", "4")),
+        "budget": float(_scalar(text, "matchBudgetSeconds", "600")),
+    }
+
+
+def setups_for(cfg, card, which, randoms):
+    """The same list, in the same order, as ModeSmokeLauncher.SetupsFor."""
+    setups = [("default", "default", 0, cfg["rematch"])]
+    count = min(1, randoms) if which == "quick" else randoms
+    for i in range(1, count + 1):
+        setups.append(("random", "r%d" % i, cfg["baseSeed"] + card["modeId"] * 1000 + i, False))
+    if which == "full" and cfg["remembered"]:
+        setups.append(("remembered", "remembered", 0, False))
+    return setups
+
+
+# ── one player per setup ─────────────────────────────────────────────────────
+def dotnet_root():
+    """Where the .NET 10 runtime is, when DOTNET_ROOT does not say: beside `dotnet` on PATH, or the usual installs."""
+    on_path = shutil.which("dotnet")
+    candidates = [os.path.dirname(os.path.realpath(on_path))] if on_path else []
+    candidates += [os.path.expanduser("~/.dotnet10"), "/opt/dotnet", os.path.expanduser("~/.dotnet")]
+    for path in candidates:
+        if os.path.isdir(os.path.join(path, "shared", "Microsoft.NETCore.App")):
+            return path
+    return ""
+
+
+def _control(port, cmd, arg="", timeout=20):
+    data = json.dumps({"cmd": cmd, "arg": arg}).encode()
+    with urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:%d/" % port, data=data), timeout=timeout) as r:
+        return json.loads(r.read().decode() or "{}")
+
+
+def play_setup(card, setup, label, seed, rematch, cfg, out_dir, port, profile, timeout):
+    """Returns (file dict or None, fault, wall seconds)."""
+    out = os.path.join(out_dir, "raw", "%s.%s.json" % (card["mode"], label))
+    log = os.path.join(out_dir, "logs", "%s.%s.log" % (card["mode"], label))
+    for path in (out, log):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+    if os.path.exists(out):
+        os.remove(out)
+    env = dict(os.environ, COSMIC_SHORE_NET="off", COSMIC_SHORE_AUDIO="off", COSMIC_SHORE_PROFILE=profile)
+    if "DOTNET_ROOT" not in env and dotnet_root():
+        env["DOTNET_ROOT"] = dotnet_root()   # the apphost exits 131 ("You must install .NET") without it
+    started = time.time()
+    with open(log, "w") as log_file:
+        player = subprocess.Popen([PLAYER, "--headless", "--control-port", str(port)], env=env,
+                                  stdout=log_file, stderr=subprocess.STDOUT, cwd=ROOT)
+    fault = None
+    try:
+        line = "console fidelity %s %s %s steps=%d scale=%g budget=%g%s" % (
+            card["mode"], "default" if setup != "random" else str(seed), out, cfg["presses"], cfg["timeScale"],
+            cfg["budget"], " rematch" if rematch else "")
+        sent = False
+        while time.time() - started < 60 and not sent:
+            if player.poll() is not None:
+                fault = "the player exited before the control port answered (exit %s)" % player.returncode
+                break
+            try:
+                answer = _control(port, "do", line).get("output", "")
+                sent = True
+                if "running" not in answer:
+                    fault = "the fidelity command was refused: " + answer.strip()[:200]
+            except OSError:
+                time.sleep(0.5)
+        if not sent and fault is None:
+            fault = "the control port did not answer within 60 s"
+        while fault is None and not os.path.exists(out):
+            if player.poll() is not None:
+                fault = "the player exited before the setup finished (exit %s)" % player.returncode
+            elif time.time() - started > timeout:
+                phase = ""
+                try:
+                    phase = _control(port, "do", "console fidelity").get("output", "").strip()[-160:]
+                except OSError:
+                    pass
+                fault = "the setup did not finish within %d s (%s)" % (timeout, phase)
+                # Ask the game to end the run: it writes the stages it had already read.
+                try:
+                    _control(port, "do", "console fidelity stop")
+                    for _ in range(40):
+                        if os.path.exists(out):
+                            break
+                        time.sleep(0.5)
+                except OSError:
+                    pass
+            else:
+                time.sleep(1.0)
+    finally:
+        try:
+            _control(port, "quit", timeout=5)
+        except OSError:
+            pass
+        try:
+            player.wait(timeout=15)
+        except subprocess.TimeoutExpired:
+            player.kill()
+    data = None
+    if os.path.exists(out):
+        time.sleep(0.2)
+        with open(out, encoding="utf-8") as fh:
+            data = json.load(fh)
+    return data, fault, time.time() - started
+
+
+def entry_for(card, setup, label, seed, rematch, cfg, data, fault, wall):
+    """A summary entry with ModeSmokeResult's keys, so smoke_report.py judges it like a Unity entry."""
+    result = (data or {}).get("result") or {}
+    result["setup"] = setup
+    entry = {
+        "mode": card["mode"], "modeId": card["modeId"], "scene": card["scene"], "vessel": "",
+        "intensity": 0, "players": 0, "status": "failed", "skipReason": "", "failure": "",
+        "inBuild": True,
+        "reachedMenu": bool(result.get("reachedMenu")), "sceneLoaded": bool(result.get("sceneLoaded")),
+        "turnStarted": bool(result.get("turnStarted")), "seats": int(result.get("seats", 0)),
+        "aiSeats": int(result.get("aiSeats", 0)), "movingSeats": int(result.get("movingSeats", 0)),
+        "gameEnded": bool(result.get("gameEnded")),
+        "errors": int((data or {}).get("errors", 0)), "exceptions": int((data or {}).get("exceptions", 0)),
+        "harnessFault": fault or (result.get("fault", "") if not result.get("turnStarted") else ""),
+        "gameSeconds": float(result.get("gameSeconds", 0)), "wallSeconds": round(wall, 1),
+        "matchBudgetSeconds": cfg["budget"], "phaseReached": result.get("phaseReached", ""),
+        "notes": "; ".join(result.get("notes", []) + ([result["fault"]] if result.get("fault") and result.get("turnStarted") else [])),
+        "firstErrors": (data or {}).get("firstErrors", []),
+        "setup": setup, "setupLabel": label, "seed": seed, "rematch": rematch,
+        "fidelity": result if data else {"ran": False},
+    }
+    return entry
+
+
+def run_card(card, which, randoms, cfg, out_dir, port, timeout, stamp):
+    profile = "fidelity-%s-%s" % (card["mode"], stamp)
+    entries = []
+    try:
+        for setup, label, seed, rematch in setups_for(cfg, card, which, randoms):
+            data, fault, wall = play_setup(card, setup, label, seed, rematch, cfg, out_dir, port, profile, timeout)
+            entries.append(entry_for(card, setup, label, seed, rematch, cfg, data, fault, wall))
+    finally:
+        for base in (os.path.expanduser("~/.local/share"), os.path.expanduser("~/.config")):
+            shutil.rmtree(os.path.join(base, "CosmicShore-" + profile), ignore_errors=True)
+    return entries
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--set", choices=["quick", "full"], default="quick")
+    ap.add_argument("--modes", default="", help="mode names, comma separated (default: the set's cards)")
+    ap.add_argument("--randoms", type=int, default=-1, help="random setups per card (default: the config's)")
+    ap.add_argument("--out", default=os.path.join("Logs", "ModeFidelityAmoebius"))
+    ap.add_argument("--jobs", type=int, default=2, help="cards played at once")
+    ap.add_argument("--port", type=int, default=47810, help="first control port")
+    ap.add_argument("--timeout", type=int, default=420, help="real seconds one setup may take")
+    ap.add_argument("--collect", action="store_true",
+                    help="play nothing: rebuild summary.json from the raw results already under --out (a run that "
+                         "was stopped); a setup with no result is listed as not_run")
+    args = ap.parse_args()
+
+    if not args.collect and not os.path.exists(PLAYER):
+        print("no Amoebius player at %s - build it: dotnet build Port/src/CosmicShore.Player" % PLAYER, file=sys.stderr)
+        return 2
+    cfg = read_config()
+    by_name = {c["mode"].lower(): c for c in cfg["cards"]}
+    if args.modes:
+        names = [n.strip() for n in args.modes.split(",") if n.strip()]
+    elif args.set == "quick":
+        names = cfg["quick"]
+    else:
+        names = [c["mode"] for c in cfg["cards"]]
+    unknown = [n for n in names if n.lower() not in by_name]
+    if unknown or not names:
+        print("not on the config's rosters: %s" % ", ".join(unknown or ["(no cards)"]), file=sys.stderr)
+        return 2
+    randoms = cfg["randoms"] if args.randoms < 0 else args.randoms
+    out_dir = os.path.abspath(args.out)
+    os.makedirs(os.path.join(out_dir, "modes"), exist_ok=True)
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%H%M%S")
+    commit = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    summary = {
+        "schema": 1, "startedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "finishedAt": "",
+        "commit": commit, "unityVersion": "", "engine": "amoebius", "fidelity": args.set,
+        "timeScale": cfg["timeScale"], "aiDifficulty": "", "batchMode": True, "endConditionsMatchBuild": True,
+        "modes": [], "uncoveredBuildScenes": [],
+    }
+
+    playable, skipped = [], []
+    for name in names:
+        card = by_name[name.lower()]
+        (skipped if card["modeId"] in cfg["excluded"] else playable).append(card)
+    for card in skipped:
+        for setup, label, seed, rematch in setups_for(cfg, card, args.set, randoms):
+            summary["modes"].append({"mode": card["mode"], "modeId": card["modeId"], "scene": card["scene"],
+                                     "status": "skipped", "skipReason": cfg["excluded"][card["modeId"]],
+                                     "setup": setup, "setupLabel": label, "seed": seed, "fidelity": {"ran": False}})
+
+    def write_summary(done):
+        """The run so far, rewritten after every card (a stopped run leaves what finished)."""
+        played = [e for card in playable for e in done.get(card["mode"], [])]
+        pending = [{"mode": card["mode"], "modeId": card["modeId"], "scene": card["scene"], "status": "not_run",
+                    "setup": setup, "setupLabel": label, "seed": seed, "fidelity": {"ran": False}}
+                   for card in playable if card["mode"] not in done
+                   for setup, label, seed, _ in setups_for(cfg, card, args.set, randoms)]
+        out = dict(summary, modes=summary["modes"] + played + pending,
+                   finishedAt=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   wallSeconds=round(time.time() - started, 1))
+        for e in played:
+            with open(os.path.join(out_dir, "modes", "%s.%s.json" % (e["mode"], e["setupLabel"])), "w", encoding="utf-8") as fh:
+                json.dump(e, fh, indent=2)
+        with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
+            json.dump(out, fh, indent=2)
+        return out
+
+    started = time.time()
+    done = {}
+    if args.collect:
+        for card in playable:
+            entries = []
+            for setup, label, seed, rematch in setups_for(cfg, card, args.set, randoms):
+                raw = os.path.join(out_dir, "raw", "%s.%s.json" % (card["mode"], label))
+                if not os.path.exists(raw):
+                    continue
+                with open(raw, encoding="utf-8") as fh:
+                    data = json.load(fh)
+                wall = float((data.get("result") or {}).get("wallSeconds", 0))
+                entries.append(entry_for(card, setup, label, seed, rematch, cfg, data, None, wall))
+            if len(entries) == len(setups_for(cfg, card, args.set, randoms)):
+                done[card["mode"]] = entries
+        out = write_summary(done)
+        print("[realplay] collected %d setup(s) of %d card(s); %d card(s) not finished -> %s" % (
+            sum(len(v) for v in done.values()), len(done), len(playable) - len(done), out_dir))
+        return 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+        futures = {pool.submit(run_card, card, args.set, randoms, cfg, out_dir, args.port + i, args.timeout, stamp): card
+                   for i, card in enumerate(playable)}
+        for future in concurrent.futures.as_completed(futures):
+            card = futures[future]
+            entries = future.result()
+            done[card["mode"]] = entries
+            write_summary(done)
+            for e in entries:
+                f = e["fidelity"]
+                print("[realplay] %-22s %-10s %5.0fs  %s" % (
+                    e["mode"], e["setupLabel"], e["wallSeconds"],
+                    e["harnessFault"] or ("%d mismatch(es)" % len(f.get("mismatches", [])) if f.get("ran") else "not recorded")),
+                    flush=True)
+    summary = write_summary(done)
+
+    bad = [e for e in summary["modes"] if e.get("status") != "skipped" and
+           (e["harnessFault"] or not e["fidelity"].get("ran") or e["fidelity"].get("mismatches"))]
+    print("[realplay] %d setup(s) of %d card(s) in %.0f s; %d with a mismatch or a fault -> %s" % (
+        sum(1 for e in summary["modes"] if e.get("status") != "skipped"), len(playable), time.time() - started,
+        len(bad), out_dir))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

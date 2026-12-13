@@ -4,7 +4,7 @@
   "by": "Yash",
   "date": "2026-12-13T12:24:17+00:00",
   "area": "the /arcadegame skill's gate list (skills and tooling)",
-  "summary": "One line added to the /arcadegame skill's section 4 gates: python3 Tools/Build/arcade_fidelity.py --card <Mode>, a new runner that checks a card's architecture (check_arcade_contract.py) and that its match flies what its configure panel showed (the no-Unity launch matrix). Nothing existing was changed or removed.",
+  "summary": "The /arcadegame skill's section 4 gates gain one line, python3 Tools/Build/arcade_fidelity.py --card <Mode> --realplay, and one paragraph under the gate list that says what it is: a new runner that checks a card's architecture (check_arcade_contract.py), that its match flies what its configure panel showed (the no-Unity launch matrix), and that plays the card from its real panel to the end screen headless on Amoebius (Tools/Launch/realplay_amoebius.py). Nothing existing was changed or removed.",
   "why": "Yash asked (2026-12-13) for fast headless results for every arcade game, now and for the next hundred; a session that builds a mode should run the check as one of its gates.",
   "branch": "claude/gifted-lovelace-i8i86f",
   "commit": "eddae78c5",

@@ -6,6 +6,7 @@ using System.IO;
 using System.Text.RegularExpressions;
 using CosmicShore.Data;
 using CosmicShore.Gameplay;
+using CosmicShore.Core;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.UI;
 using NUnit.Framework;
@@ -29,7 +30,7 @@ namespace CosmicShore.Tests
     /// bash Tools/Build/prisma_edit_mode_tests/run.sh Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityMatrixTests.cs
     /// Assets/_Scripts/Tests/Editor/ArcadeLaunchRig.cs. Report: Docs/Reports/ARCADE_LAUNCH_FIDELITY.md.</para>
     /// </summary>
-    public class ArcadeLaunchFidelityMatrixTests
+    public partial class ArcadeLaunchFidelityMatrixTests
     {
         /// <summary>Seeded random setups run per card, beside the default and the named sequences.</summary>
         const int RandomSetupsPerCard = 12;
@@ -263,6 +264,55 @@ namespace CosmicShore.Tests
         }
 
         /// <summary>
+        /// An arena card: the second AI was put in a hull, the first was left to the draw. The spawn seats them in
+        /// order and the first one's draw could take the hull picked for the second (Broadside, seed 1302414222:
+        /// shown Meerkat, flown Angler). A draw now leaves the hulls picked for the seats still to come.
+        /// </summary>
+        [Test]
+        public void Broadside_AHullPickedForALaterAi_IsNotDrawnByAnEarlierOne()
+        {
+            var card = Card(_rig.ArenaGames, GameModes.Broadside);
+            _rig.Open(card);
+            while (_rig.AiSeatCount < 2) Assert.IsTrue(_rig.TapAddAiOnLineup(), "a second AI can be added");
+            var mine = _rig.Shown().humans[0].hull;
+
+            // The hull the rig's draw gives the first unpicked AI: the card's first hull the pilot does not fly.
+            var firstDrawn = VesselClassType.Random;
+            foreach (var vessel in card.Vessels)
+                if (vessel && vessel.Class != mine) { firstDrawn = vessel.Class; break; }
+
+            _rig.TapAiSeat(1);
+            for (int i = 0; i < card.Vessels.Count && _rig.Config.AIVesselAt(1) != firstDrawn; i++) _rig.PressVesselArrow(1);
+            Assert.AreEqual(firstDrawn, _rig.Config.AIVesselAt(1), "the second AI is put in that hull");
+            Assert.AreEqual(VesselClassType.Random, _rig.Config.AIVesselAt(0), "the first AI is left to the draw");
+
+            Assert.IsNull(StartAndCheck(card), "the second AI flies the hull its pedestal shows");
+        }
+
+        /// <summary>
+        /// An arena card, two pilots: the guest pressed SELECT VESSEL after the host had, and the host's lineup kept
+        /// showing the guest in the hull they walked in with (every arena card: shown Squirrel, flown Meerkat).
+        /// Nothing redrew the lineup when another pilot's claim landed; it is redrawn when a pilot's hull changes.
+        /// </summary>
+        [Test]
+        public void Regatta_AGuestWhoClaimsAfterTheHost_StandsInTheirHullOnTheHostsLineup()
+        {
+            var card = Card(_rig.ArenaGames, GameModes.Regatta);
+            _rig.SetHumanCount(2);
+            _rig.ReturnToMenu();
+            _rig.Open(card);
+            _rig.PressSelectVessel();
+            var walkedInWith = _rig.Shown().humans[1].hull;
+
+            _rig.GuestsCommitTheirHulls();
+            var claimed = _rig.Humans[1].ArenaHullClaim;
+            Assert.AreNotEqual(VesselClassType.Random, claimed, "the guest holds a hull");
+            Assert.AreNotEqual(walkedInWith, claimed, "and not the one the lineup drew them in (else this proves nothing)");
+            Assert.AreEqual(claimed, _rig.Shown().humans[1].hull, "the host's lineup shows the hull the guest holds");
+            Assert.IsNull(StartAndCheck(card));
+        }
+
+        /// <summary>
         /// A guest joined after the host opened the card: the lineup seated both, and the launch kept the seat count
         /// the card opened with (Skim Race, seed 2098106058: two pilots shown, a match sized for one).
         /// </summary>
@@ -287,6 +337,63 @@ namespace CosmicShore.Tests
             _rig.SetHumanCount(2);
             var broken = StartAndCheck(card, null, () => _rig.GameData.SelectedPlayerCount.Value = 1);
             StringAssert.Contains("SEATED seatCount: the match is sized for 1, 2 pilots are seated", broken);
+        }
+
+        /// <summary>
+        /// A solo pilot launched on Gold and the card re-opened showing them on Jade (Skim Race, seed 2098106073):
+        /// the remembered pick was resolved against the launch's domain COUNT (1 for a solo launch) and fell back.
+        /// It is resolved against the teams the card seats (<c>LaunchPreferenceRules.ResolvePilotDomain</c>).
+        /// </summary>
+        [Test]
+        public void SkimRace_APilotWhoLaunchedOnGold_ReopensOnGold()
+        {
+            var card = Card(_rig.ArcadeGames, GameModes.SkimRace);
+            _rig.ForgetLaunches();
+            _rig.Open(card);
+            Assert.IsTrue(_rig.TapDomainTile(Domains.Gold));
+            Assert.AreEqual(1, _rig.Shown().domainCount, "a solo launch: the domain count the launch remembers is 1");
+            Assert.IsNull(StartAndCheck(card));
+
+            _rig.Open(card);
+            Assert.AreEqual(Domains.Gold, _rig.Humans[0].NetDomain.Value, "the server holds the pilot on the remembered team");
+            Assert.AreEqual(Domains.Gold, _rig.Shown().humans[0].domain, "and the panel shows them there");
+            Assert.IsNull(StartAndCheck(card), "started untouched, they fly it");
+
+            // Negative control: the old rule (the remembered count, 1) sends the same pick back to Jade, and a
+            // team the card does not seat still falls back.
+            Assert.AreEqual(Domains.Jade, LaunchPreferenceRules.ResolvePilotDomain(Domains.Gold, 1));
+            Assert.AreEqual(Domains.Gold, LaunchPreferenceRules.ResolvePilotDomain(Domains.Gold, card.MaxDomainsAllowed));
+            var twoTeams = Card(_rig.ArenaGames, GameModes.AstroLeague);
+            Assert.AreEqual(Domains.Jade, LaunchPreferenceRules.ResolvePilotDomain(Domains.Gold, twoTeams.MaxDomainsAllowed));
+        }
+
+        /// <summary>Play Again seats from the launch data again; a launch value that moved in between is caught.</summary>
+        [Test]
+        public void Control_ARematchSeatedDifferently_IsCaught()
+        {
+            var card = Card(_rig.ArcadeGames, GameModes.Slingshot);
+            LogAssert.ignoreFailingMessages = true;
+            _rig.ForgetLaunches();
+
+            _rig.Open(card);
+            _rig.TapDomainTile(Domains.Ruby);
+            StringAssert.Contains("SEATED -> PLAY AGAIN 1 humans[0].domain: Ruby -> Jade", StartAndCheck(card, null, null, () =>
+            {
+                _rig.GameData.LaunchDomains.Clear();
+                _rig.Humans[0].NetDomain.Value = Domains.Jade;
+            }));
+            Recover();
+
+            _rig.Open(card);
+            _rig.TapAddAiOnTile(Domains.Gold);
+            StringAssert.Contains("SEATED -> PLAY AGAIN 1 ai[1].domain: Gold -> Ruby", StartAndCheck(card, null, null,
+                () => _rig.GameData.RequestedAIDomains[1] = Domains.Ruby));
+            Recover();
+
+            _rig.Open(card);
+            _rig.PressIntensity(4);
+            StringAssert.Contains("SEATED -> PLAY AGAIN 1 intensity: 4 -> 1", StartAndCheck(card, null, null,
+                () => _rig.GameData.SelectedIntensity.Value = 1));
         }
 
         /// <summary>A mode that cannot end with one team holds Start, and a held Start writes nothing.</summary>
@@ -384,16 +491,21 @@ namespace CosmicShore.Tests
         {
             var card = Card(_rig.ArcadeGames, GameModes.Scurry);   // a card with several hulls
             Assert.Greater(card.Vessels.Count, 1);
-            void FlyAnotherHull()
+            VesselClassType Another()
             {
                 var shown = _rig.Humans[0].NetDefaultVesselType.Value;
                 foreach (var vessel in card.Vessels)
-                    if (vessel.Class != shown) { _rig.Humans[0].NetDefaultVesselType.Value = vessel.Class; break; }
+                    if (vessel.Class != shown) return vessel.Class;
+                return shown;
             }
 
-            // Before Start it heals: Start commits the hull the panel shows onto the pilot.
-            Assert.IsNull(Broken(card, null, FlyAnotherHull, null), "Start re-asserts the shown hull");
-            StringAssert.Contains("LAUNCHED -> SEATED humans[0].hull", Broken(card, null, null, FlyAnotherHull));
+            // On the pilot alone it heals twice: Start commits the hull the panel shows onto the pilot, and the
+            // scene re-reads the owner's hull from the shared selection (Player.PrepareForNewScene).
+            Assert.IsNull(Broken(card, null, () => _rig.Humans[0].NetDefaultVesselType.Value = Another(), null));
+            Assert.IsNull(Broken(card, null, null, () => _rig.Humans[0].NetDefaultVesselType.Value = Another()));
+            // The shared selection moving after Start is what puts the pilot in another hull.
+            StringAssert.Contains("LAUNCHED -> SEATED humans[0].hull",
+                                  Broken(card, null, null, () => _rig.GameData.selectedVesselClass.Value = Another()));
         }
 
         [Test]
@@ -638,7 +750,7 @@ namespace CosmicShore.Tests
             var card = _rig.OpenCard;
             for (int i = 0; i < count && card; i++)
             {
-                switch (random.Next(13))
+                switch (random.Next(14))
                 {
                     case 0: _rig.PressIntensity(random.Next(card.MinIntensity, card.MaxIntensity + 1)); break;
                     case 1: _rig.TapDomainTile(Teams[random.Next(Teams.Length)]); break;
@@ -661,6 +773,7 @@ namespace CosmicShore.Tests
                     case 10: _rig.PressVesselArrow(random.Next(2) == 0 ? -1 : 1); break;
                     case 11: _rig.SetHumanCount(Math.Min(_rig.Humans.Count + 1, Math.Min(3, card.MaxSeats))); break;
                     case 12: _rig.SetHumanCount(_rig.Humans.Count - 1); break;
+                    case 13: _rig.StepVesselSelection(random.Next(2) == 0 ? -1 : 1); break;
                 }
             }
         }
@@ -673,17 +786,31 @@ namespace CosmicShore.Tests
         /// </summary>
         string StartAndCheck(SO_ArcadeGame card) => StartAndCheck(card, null, null);
 
+        string StartAndCheck(SO_ArcadeGame card, Action beforeStart, Action afterLaunch) =>
+            StartAndCheck(card, beforeStart, afterLaunch, null);
+
+        /// <summary>Rematches seated after every launch.</summary>
+        const int Rematches = 2;
+
         /// <param name="beforeStart">Runs after the panel was read and before Start (a negative control changes
         /// something behind the panel's back here).</param>
         /// <param name="afterLaunch">Runs between Start and the match's spawn (a negative control breaks the chain here).</param>
-        string StartAndCheck(SO_ArcadeGame card, Action beforeStart, Action afterLaunch)
+        /// <param name="beforeRematch">Runs before each Play Again (a negative control changes the launch data here).</param>
+        string StartAndCheck(SO_ArcadeGame card, Action beforeStart, Action afterLaunch, Action beforeRematch) =>
+            StartAndCheck(card, beforeStart, afterLaunch, beforeRematch, null);
+
+        /// <param name="afterMatch">Runs on the seated match after its rematches, before the way back to the menu:
+        /// what the end screen can launch from here. Returns a mismatch or null.</param>
+        string StartAndCheck(SO_ArcadeGame card, Action beforeStart, Action afterLaunch, Action beforeRematch,
+                             Func<ArcadeLaunchTerms, string> afterMatch)
         {
             if (_rig.OpenCard != card) return $"the panel holds {(_rig.OpenCard ? _rig.OpenCard.name : "no card")}";
 
             // The guests' own panels commit their hulls; an arena card holds Start until the pilot has claimed the
             // hull on show.
-            _rig.GuestsCommitTheirHulls();
+            if (!_rig.SettleVesselSelection()) return $"the {_rig.VesselSelection} vessel selection never let Start go";
             _rig.PressSelectVessel();
+            _rig.GuestsCommitTheirHulls();   // after the host's own: nothing the host presses redraws their seats
             _rig.Frame();
 
             var shown = _rig.Shown();
@@ -735,6 +862,8 @@ namespace CosmicShore.Tests
             if (_rig.GameData.SelectedPlayerCount.Value != seated.seatCount)
                 return $"SEATED seatCount: the match is sized for {_rig.GameData.SelectedPlayerCount.Value}, " +
                        $"{seated.seatCount} pilots are seated";
+            var unique = UniqueHullMismatch(card, seated);
+            if (unique != null) return "SEATED " + unique;
             foreach (var ai in seated.ai)
                 if (!OnCard(card, ai.hull)) return $"SEATED ai[{ai.ordinal}].hull: {ai.hull} is not a hull of this card";
             foreach (var human in seated.humans)
@@ -744,6 +873,23 @@ namespace CosmicShore.Tests
             var reported = Reported(seated);
             difference = ArcadeLaunchTerms.FirstDifference(seated, reported);
             if (difference != null) return $"SEATED -> REPORTED {difference}\n  seated   {seated}\n  reported {reported}";
+
+            // Play Again: the scene reloads and the spawn seats from the same launch data, after the first seating
+            // already moved pilots and widened the domain count. Every rematch seats exactly as the first match did.
+            for (int rematch = 1; rematch <= Rematches; rematch++)
+            {
+                beforeRematch?.Invoke();
+                _rig.PlayAgain();
+                var again = _rig.Seated();
+                difference = ArcadeLaunchTerms.FirstDifference(seated, again) ?? ArcadeLaunchTerms.FirstDifference(again, seated);
+                if (difference == null && _rig.GameData.SelectedPlayerCount.Value != again.seatCount)
+                    difference = $"seatCount: the match is sized for {_rig.GameData.SelectedPlayerCount.Value}";
+                if (difference != null)
+                    return $"SEATED -> PLAY AGAIN {rematch} {difference}\n  seated     {seated}\n  play again {again}";
+            }
+
+            var crossing = afterMatch?.Invoke(seated);
+            if (crossing != null) return crossing;
 
             _rig.ReturnToMenu();
             return null;
@@ -768,6 +914,18 @@ namespace CosmicShore.Tests
             intensity = terms.intensity, seatCount = terms.seatCount, domainCount = domainCount,
             humans = terms.humans, ai = terms.ai,
         };
+
+        /// <summary>An arena card: every hull is flown by one pilot, while the card has a hull for every seat.</summary>
+        static string UniqueHullMismatch(SO_ArcadeGame card, ArcadeLaunchTerms seated)
+        {
+            if (!card.ArenaRules || seated.seatCount > card.DistinctHullCount) return null;
+            var flown = new HashSet<VesselClassType>();
+            foreach (var human in seated.humans)
+                if (!flown.Add(human.hull)) return $"humans[{human.clientId}].hull: {human.hull} is flown twice on an arena card";
+            foreach (var ai in seated.ai)
+                if (!flown.Add(ai.hull)) return $"ai[{ai.ordinal}].hull: {ai.hull} is flown twice on an arena card";
+            return null;
+        }
 
         static bool OnCard(SO_ArcadeGame card, VesselClassType hull)
         {

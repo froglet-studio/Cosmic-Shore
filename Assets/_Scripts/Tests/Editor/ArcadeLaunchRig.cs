@@ -229,6 +229,20 @@ namespace CosmicShore.Tests
             RestorePlayers();
         }
 
+        /// <summary>
+        /// Play Again on the scoreboard, the way the host's controller does it when the mode reloads its scene
+        /// (<c>MultiplayerMiniGameControllerBase.ExecuteSceneReloadReplay</c>): the AI pilots and every vessel go, the
+        /// runtime data is reset, and the same scene loads again - its spawn then seats everyone from the SAME launch
+        /// data. Nothing of the launch is written again.
+        /// </summary>
+        public void PlayAgain()
+        {
+            GameData.IsReplayReload = true;
+            foreach (var human in Humans) human.NetVesselId.Value = 0;
+            LoadGameScene();
+            GameData.IsReplayReload = false;
+        }
+
         // The Players are persistent network objects: they outlive a scene load and stand in the roster again.
         void RestorePlayers()
         {
@@ -292,6 +306,85 @@ namespace CosmicShore.Tests
             }
             return false;
         }
+
+        // ── The other ways into a match ─────────────────────────────────────
+
+        const string MaelstromPath = "Assets/_SO_Assets/Maelstrom/MaelstromData.asset";
+        MaelstromDataSO _maelstrom;
+
+        /// <summary>The shipped Maelstrom tournament asset.</summary>
+        public MaelstromDataSO Maelstrom => _maelstrom ? _maelstrom : _maelstrom = Load<MaelstromDataSO>(MaelstromPath);
+
+        /// <summary>Open <paramref name="card"/> as this week's challenge (the Daily Job / challenge card's press).</summary>
+        public void OpenWeeklyChallenge(SO_ArcadeGame card, int intensity, Domains domain)
+        {
+            Modal.OpenForWeeklyChallenge(card, new WeeklyChallenge
+            {
+                PeriodKey = "rig", GameMode = card.Mode, Intensity = intensity, Domain = domain, TargetValue = 1,
+            });
+            Frame();
+        }
+
+        /// <summary>The Vessels row's arrows on an arena card: Pick, Random, Draft, Squad.</summary>
+        public VesselSelectionMode StepVesselSelection(int direction)
+        {
+            Call(Modal, "HandleVesselSelectionStepRequested", direction);
+            Frame();
+            return VesselSelection;
+        }
+
+        public VesselSelectionMode VesselSelection => (VesselSelectionMode)Property(Modal, "SelectionMode");
+
+        /// <summary>
+        /// Let a dealt or drafted selection run to its end: frames pass (the host deals the AI and runs the draft's
+        /// clock, the local pilot's panel asks for and confirms its own deal), and each guest's machine does what
+        /// its own panel would - ask for its deal in a dealt mode. A draft seat nobody picks for is picked for by the
+        /// host when its turn runs out. Returns whether Start is no longer held by the selection.
+        /// </summary>
+        public bool SettleVesselSelection(float seconds = 240f)
+        {
+            if (!IsArenaPanel || VesselSelection == VesselSelectionMode.Pick) return true;
+            var card = OpenCard;
+            var hulls = new List<VesselClassType>();
+            foreach (var vessel in card.Vessels) if (vessel) hulls.Add(vessel.Class);
+            for (float t = 0f; t < seconds; t += 0.5f)
+            {
+                if (VesselSelectionRules.HumanIsDealt(VesselSelection))
+                    for (int i = 1; i < Humans.Count; i++)
+                        if (Humans[i].ArenaHullClaim == VesselClassType.Random)
+                            Humans[i].RequestArenaDealtClaim(null, hulls.ToArray());
+                AdvanceServerClock(0.5);
+                s_tick?.Invoke(0.5f);
+                object[] reason = { null };
+                bool held = (bool)typeof(ArcadeGameConfigureModal).GetMethod("SelectionHoldsStart", Members).Invoke(Modal, reason);
+                if (!held && (bool)Get(Modal, "_vesselConfirmed") && AllGuestsClaimed()) return true;
+            }
+            return false;
+        }
+
+        // The engine's server clock stands still unless its harness moves it (a draft turn runs out on it).
+        double _serverClock;
+
+        void AdvanceServerClock(double seconds)
+        {
+            _serverClock += seconds;
+            var clock = typeof(NetworkManager).GetProperty("ServerTime");
+            if (clock == null || !clock.CanWrite) return;
+            clock.SetValue(_network, Activator.CreateInstance(clock.PropertyType, _serverClock));
+        }
+
+        bool AllGuestsClaimed()
+        {
+            for (int i = 1; i < Humans.Count; i++)
+                if (Humans[i].ArenaHullClaim == VesselClassType.Random) return false;
+            return true;
+        }
+
+        /// <summary>The scoreboard's breath button launching <paramref name="card"/> at <paramref name="intensity"/>
+        /// (<c>ScoreboardBreath.Launch</c>, the code behind its next-rung and crossing lines).</summary>
+        public void BreathLaunch(SO_ArcadeGame card, int intensity) =>
+            typeof(ScoreboardBreath).GetMethod("Launch", BindingFlags.Static | BindingFlags.NonPublic)
+                .Invoke(null, new object[] { GameData, card, intensity });
 
         /// <summary>The level the intensity row lights now, 0 when no button is lit.</summary>
         public int LitIntensity()
@@ -385,16 +478,20 @@ namespace CosmicShore.Tests
             {
                 var guest = Humans[i];
                 var hull = guest.NetDefaultVesselType.Value;
-                if (card.ArenaRules)
+                if (card.ArenaRules && guest.ArenaHullClaim != VesselClassType.Random)
+                    hull = guest.ArenaHullClaim;
+                else if (card.ArenaRules)
                 {
-                    if (guest.ArenaHullClaim != VesselClassType.Random) continue;
+                    // Their SELECT VESSEL: the server grants it or not (the Vessels row's mode gates it), and
+                    // only a hull they hold is committed.
                     foreach (var vessel in card.Vessels)
                     {
                         if (!vessel || IsClaimed(vessel.Class)) continue;
-                        hull = vessel.Class;
-                        guest.RequestArenaHullClaim(hull);
+                        guest.RequestArenaHullClaim(vessel.Class);
                         break;
                     }
+                    if (guest.ArenaHullClaim == VesselClassType.Random) continue;
+                    hull = guest.ArenaHullClaim;
                 }
                 else if (card.Vessels.Count > 0 && card.Vessels[0] && !card.Vessels.Exists(v => v && v.Class == hull))
                     hull = card.Vessels[0].Class;
@@ -443,7 +540,8 @@ namespace CosmicShore.Tests
 
         /// <summary>The match's spawn, from the launch data. The AI hull draw takes the first free built hull on the
         /// card (a match draws at random among the same hulls).</summary>
-        public ArcadeLaunchTerms Seated() => ArcadeLaunchTerms.Seated(GameData, Humans, IsBuilt, Draw);
+        public ArcadeLaunchTerms Seated() => ArcadeLaunchTerms.Seated(
+            GameData, Humans, IsBuilt, Draw, GameData.IsMaelstromMode && Maelstrom ? Maelstrom.MaelstromAISeats : null);
 
         bool IsBuilt(VesselClassType hull) => _hulls.TryGetShipPrefab(hull, out _, reportMissing: false);
 

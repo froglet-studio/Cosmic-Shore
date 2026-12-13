@@ -179,15 +179,19 @@ namespace CosmicShore.Core
 
         /// <summary>
         /// The pilot's own domain to restore, or <see cref="Domains.Jade"/> - the value the commit
-        /// already put every human on - when the saved pick is unwritten or outside the match's
-        /// active prefix. A pick outside the prefix is not restored silently: the tile it would
-        /// light is dimmed, and a highlighted dimmed tile is a promise the spawn would break.
+        /// already put every human on - when the saved pick is unwritten or is a team the card
+        /// does not seat (<paramref name="teamsOnCard"/>: its first teams in Jade, Ruby, Gold order;
+        /// Astro League seats two).
+        /// <para>Never the match's domain COUNT. It was, from when a tile outside the count was dimmed; every
+        /// tile the card seats is pickable now and a pick widens the match at the spawn, so a solo pilot who
+        /// launched on Gold (a count of 1) came back to a card showing them on Jade (Yash, 2026-12-13: what
+        /// was set is what comes back; Skim Race, seed 2098106073).</para>
         /// </summary>
-        public static Domains ResolvePilotDomain(Domains saved, int domainCount)
+        public static Domains ResolvePilotDomain(Domains saved, int teamsOnCard)
         {
             if (saved == Domains.Blue) return Domains.Jade;
             int index = Array.IndexOf(GameDataSOActiveDomains, saved);
-            if (index < 0 || index >= domainCount) return Domains.Jade;
+            if (index < 0 || index >= teamsOnCard) return Domains.Jade;
             return saved;
         }
 

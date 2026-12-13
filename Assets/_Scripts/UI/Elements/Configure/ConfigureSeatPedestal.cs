@@ -87,7 +87,57 @@ namespace CosmicShore.UI
 
         bool _open;
         bool _pickable;
+        bool _shown;
         int _aiOrdinal = -1;
+
+        // ── What the seat draws now ───────────────────────────────────────────
+        // Read back by the arcade fidelity run (ArcadeFidelityProbe: what the panel SHOWS at Start is compared with
+        // what the match seats). Read-only; nothing here changes the seat.
+
+        /// <summary>Whether the seat is drawn with a pilot on it (not open, not hidden).</summary>
+        public bool IsTaken => _shown && !_open;
+
+        /// <summary>Whether the seat is drawn open.</summary>
+        public bool IsOpenSeat => _shown && _open;
+
+        /// <summary>The AI's placement ordinal the seat was drawn for, or -1.</summary>
+        public int AiOrdinal => _aiOrdinal;
+
+        /// <summary>The name on the seat.</summary>
+        public string ShownName => nameText ? nameText.text : string.Empty;
+
+        /// <summary>The line under the name ("Hard AI", "Host").</summary>
+        public string ShownStatus => statusText ? statusText.text : string.Empty;
+
+        /// <summary>The hull icon under the pilot, or null while none is drawn.</summary>
+        public Sprite ShownHull => hullImage && hullImage.enabled ? hullImage.sprite : null;
+
+        /// <summary>The team this seat is tinted for, read off the pool of light and matched against the palette it
+        /// was tinted from. False when the seat has no pool or two teams share the colour.</summary>
+        public bool TryReadShownDomain(out Domains domain)
+        {
+            domain = Domains.Blue;
+            var tinted = pool ? pool : poolRim;
+            var palette = CosmicShore.Gameplay.ThemeManager.LiveOr(colorSet);
+            if (!tinted || !palette) return false;
+            int matches = 0;
+            foreach (var candidate in PaletteDomains)
+            {
+                var c = palette.GetDomainSignalColor(candidate);
+                if (Mathf.Abs(c.r - tinted.color.r) > 0.004f || Mathf.Abs(c.g - tinted.color.g) > 0.004f ||
+                    Mathf.Abs(c.b - tinted.color.b) > 0.004f) continue;
+                domain = candidate;
+                matches++;
+            }
+            return matches == 1;
+        }
+
+        static readonly Domains[] PaletteDomains = { Domains.Jade, Domains.Ruby, Domains.Gold, Domains.Blue };
+
+        /// <summary>The seat's buttons, for a scripted press that goes through the same onClick a pointer does.</summary>
+        public Button PickButton => pickButton;
+        public Button KickButton => kickButton;
+        public Button SeatButton => seatButton;
 
         void Awake()
         {
@@ -100,6 +150,7 @@ namespace CosmicShore.UI
                               bool canKick, int aiOrdinal)
         {
             _open = false;
+            _shown = true;
             IsAi = isAi;
             _aiOrdinal = isAi ? aiOrdinal : -1;
             KitVisibility.SetShown(seatGroup, true);
@@ -132,6 +183,7 @@ namespace CosmicShore.UI
         public void ShowOpen(string openName, string line, bool canAddAi)
         {
             _open = true;
+            _shown = true;
             IsAi = false;
             _aiOrdinal = -1;
             KitVisibility.SetShown(seatGroup, true);
@@ -148,6 +200,7 @@ namespace CosmicShore.UI
         public void Hide()
         {
             _open = false;
+            _shown = false;
             IsAi = false;
             _aiOrdinal = -1;
             KitVisibility.SetShown(seatGroup, false);
