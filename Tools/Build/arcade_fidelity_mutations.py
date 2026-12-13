@@ -531,7 +531,7 @@ def print_table(records: list[dict]) -> None:
             if r["other_tests"]:
                 tail += f", {len(r['other_tests'])} other test(s)"
         mark = {"ok": " ", "known hole": "~"}.get(r["verdict"], "!")
-        if r["verdict"] == "ok" and r.get("cards", 0) <= THIN:
+        if r["result"] in (CAUGHT, CAUGHT_REOPEN) and r.get("cards", 0) <= THIN:
             tail += "   THIN"
         print(f" {mark} {r['id'].ljust(width)}  {r['result']:22}  {tail}")
         if r.get("first"):
