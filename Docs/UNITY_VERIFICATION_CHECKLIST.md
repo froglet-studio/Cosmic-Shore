@@ -31680,7 +31680,7 @@ Urchin. Never run in the editor or on a device.
 - [ ] Set `railControl` Arc, `railCornerRound` 0, `surfaceRide` Marble, `volumeRide` Marble and `routeByPlant` off on the Urchin: the shipped rides return unchanged.
 - [ ] Profiler, half-pipe on a full gyroid and guided flight in a grown quasicrystal: GunVesselTransformer.Update cost, and 0 B GC a frame after the first second (guided flight caches each blob's bonds once).
 
-## 🔴 Arcade contract: the static audit of every listed card (2026-12-13, claude/arcade-fidelity-s1-contract, NOT RUN IN EDITOR)
+## 🔴 Arcade contract: the static audit of every listed card (2026-12-13, claude/gifted-lovelace-i8i86f, NOT RUN IN EDITOR)
 
 Yash, 2026-12-13: "Go through every single arcade game and make sure they all are using the good architecture."
 `Tools/Build/check_arcade_contract.py` reads all 91 cards on the Arcade and Arena rosters offline
@@ -31694,7 +31694,7 @@ its self-test (47 negative controls) and `/ship`'s gates. What only the editor c
 - [ ] Any mode other than Skim Race, Joust and Scurry (Rampage is one): play a match and read the mode's saved record. Read from the code, not run: only those three scenes carry a component that calls `UGSStatsManager.ReportModeResult`, so the other 87 listed scenes should save no games played, games won or best score. `UGSStatsManager.LowerIsBetter` names only those three, which is right while that holds (open item 6).
 - [ ] The Maelstrom: play one tournament through. Its hub scene is outside what the static checker can judge.
 
-## 🔴 Arcade launch fidelity: the panel shows what flies (2026-12-13, claude/arcade-fidelity-s2-matrix, NOT RUN IN EDITOR)
+## 🔴 Arcade launch fidelity: the panel shows what flies (2026-12-13, claude/gifted-lovelace-i8i86f, NOT RUN IN EDITOR)
 
 Yash, 2026-12-13: "Whatever is there in the config panel should come in the game." A no-Unity test matrix
 (`ArcadeLaunchFidelityMatrixTests`, report `Docs/Reports/ARCADE_LAUNCH_FIDELITY.md`) now opens every Arcade and Arena
@@ -31722,7 +31722,7 @@ Test Runner (it needs Play mode Netcode); it runs with `Tools/Build/prisma_edit_
 - [ ] As a guest, play a host's match in a mode you have not unlocked, then return to the menu alone: if the card re-opens, its lowest level is lit (never no button), and Start flies it.
 - [ ] Maelstrom from its panel with one AI placed on Gold and Hard picked: in rounds one, two and three the AI flies Gold at Hard and every round's intensity is the one the hub named, never above the panel's.
 
-## 🔴 Arcade real-play fidelity: every card launched from its real launch panel (2026-12-13, claude/arcade-fidelity-s3-realplay, NOT RUN IN UNITY)
+## 🔴 Arcade real-play fidelity: every card launched from its real launch panel (2026-12-13, claude/gifted-lovelace-i8i86f, NOT RUN IN UNITY)
 
 **What landed:** the mode smoke test's fidelity run (`Docs/LAUNCH/SMOKE_TEST.md`, "The fidelity run"):
 `Assets/_Scripts/System/RealPlayFidelity/` (`RealPlayRun`, `RealPlayProbe`, `RealPlayPanelDriver`, `RealPlayRecord`,

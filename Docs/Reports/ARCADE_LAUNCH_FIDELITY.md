@@ -1,8 +1,8 @@
 # Arcade launch fidelity: what the panel shows is what flies (report for Yash)
 
 **From:** a Claude Code session for Yash, 2026-12-13 (two rounds; the second added Play Again, the other launch routes
-and fixes 5 to 9). **Branch:** `claude/arcade-fidelity-s2-matrix`, not merged, no
-pull request. **Status:** built and run on the no-Unity runner only. The fixes in the configure modal and the
+and fixes 5 to 9). **Branch:** `claude/gifted-lovelace-i8i86f` (written on `claude/arcade-fidelity-s2-matrix`, merged
+there), not on `bleeding-edge`, no pull request. **Status:** built and run on the no-Unity runner only. The fixes in the configure modal and the
 spawner's refactor have **never run in the Unity editor or on a device**; the checks only Unity can make are in
 `Docs/UNITY_VERIFICATION_CHECKLIST.md` ("Arcade launch fidelity").
 
@@ -12,8 +12,9 @@ intensity, it defaulted to 4, I saw it in the UI, but when I'm playing it's inte
 100 arcade mini games, we should be able to get fast testing results, headless."
 
 This is the fast layer of that ask: a test matrix that needs no Unity and runs in about a quarter of a second per game.
-Two sibling pieces sit beside it: a static audit of every game scene (S1) and the Unity smoke runner playing each game
-from the real panel (S3, `claude/arcade-fidelity-s3-realplay`).
+Two sibling pieces sit beside it: a static audit of every game scene (`ARCADE_CONTRACT.md`) and real play, each game
+played from its real panel to the end screen (`ARCADE_REALPLAY_FIDELITY.md`). What the matrix is proven to catch is in
+`ARCADE_FIDELITY_MUTATIONS.md`. One command runs all three layers: `python3 Tools/Build/arcade_fidelity.py`.
 
 ## 1. In one minute
 
