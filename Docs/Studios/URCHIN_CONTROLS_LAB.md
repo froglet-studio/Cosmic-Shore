@@ -8,6 +8,81 @@
 it reached bleeding-edge) should aim and orbit on a rail. Garrett flew bleeding-edge on 2026-12-11/12 and reported the
 controls "did not work well". The lab ports the shipped rail model line for line and sets four alternatives beside it.
 
+## Round 4 (2026-12-13, branch `claude/urchin-controls-lab`)
+
+**Garrett, after round 3:** "use the in game camera settings and feel. i should not see the trail i am producing. the
+cemara should not be so close. this movement is differnt speeds on a trail which is the reward for trail riding"
+
+**What changed**
+
+- **The game's camera, in every mode.** `UrchinCameraSettingsSO` is mode 0, a *fixed* camera: `CustomCameraController`
+  hard-attaches it at `followOffset` (0, 0.83, -6.67), looking at the hull, up = the hull's up, no smoothing (the 0.2 s /
+  5/s smoothing values apply only to a dynamic camera). GVT's "pull the camera in while riding" calls
+  `CameraManager.SetNormalizedCloseCameraDistance`, whose body is commented out, so rides use the same 6.67. Lab rounds
+  1–3 had this wrong: they pulled in to 5 on a ride, and round 3 put the flying camera at the hull. Round 4 ports the
+  camera (×2.4 for the lab hull) plus `CameraFeel.Step`'s G: a 1.3 Hz spring (damping 0.7) that lags a push by up to 6%
+  of the distance, and a neck tilt of up to 1.5° pitch / 3.5° roll (`CameraFeelConfig`). Flight tab: distance, height,
+  field of view, feel strength.
+- **You never see the trail you are producing.** The Urchin lays at the hull centre (`VesselPrismController` offset 0),
+  but `waitTillOutsideSkimmer` keeps each new prism invisible for (skimmer 15 + prism 6) / speed, at most 2 s, and then
+  `PrismScaleAnimator` grows it in at 5% a frame. By then it is 21 u behind you, well past the camera. The lab drew every
+  prism full-size at once, which is what put the wake in your view. Flight tab: *Wake hides until clear*, *Skimmer length*.
+- **Speed is the reward** (Rules → *Speed is the reward*, round 4 = on). Every ride takes the game's terrain speeds:
+  - Rail: unchanged, `TrailFollower` friendly 300 × 0.75 = 225 on your own trail.
+  - Surface (half-pipe): top = `BlockscapeFollower` friendly 300 × *Own-surface speed* 0.6 = 180 on your own surfaces.
+    Pull, push and grip scale with (top / 90)², so you swing the same arcs, faster. The ride-height spring speeds up by
+    √ of that.
+  - Volume (guided flight): your speed rises from flight (65) toward 225 × *Own-volume speed* 0.5 = 112 as a line
+    carries you. The pull's turn rate and lane pull scale with speed, so the path keeps its shape.
+  - Anything not yours (another domain's, or flora with Rules → *Flora count as yours* off) drags you toward
+    `HostileTerrainSpeed` 20.
+
+**Feel (headless, Feel tab; your own scapes unless noted)**
+
+| | Round 3 | Round 4 |
+|---|---|---|
+| Camera distance (lab u) | 0 flying, 12 rail, 16.8 surface | 16.1 everywhere (the game's 6.67 × 2.4) |
+| Fresh wake on screen, five flight tapes | 86% (lab drew it at once) | **0%** straight / turn / loop / slalom; 54% only braking back over it (the game too) |
+| Rail grind speed | 225 (3.5× flight) | 225 |
+| Own gyroid surface, top speed | 93 | **217** (wobble 4.5 deg/s vs 1.9: about the same per metre) |
+| Pump the 45 u test pipe, top speed | 60 | 89 (the pipe's size limits a pump) |
+| Rock, let go in the pipe | 4 swings, settles 9.3 s | 9 swings, still going at 12 s |
+| Own Time quasicrystal, speed mean (top) | 82 (97) | **84 (107)**; guided 68%, bend 12°, back on LT 1.0 u |
+| Own nested gyroid, speed mean (top) | 83 (97) | 86 (106); guided 88%, bend 25°, back 1.4 u |
+| Rival quasicrystal, speed mean | 82 | **47** (toward HostileTerrainSpeed 20) |
+
+**Findings**
+
+1. The game's Urchin camera is one fixed chase camera, and riding never pulls it in (see above). The lab's per-mode
+   cameras are gone.
+2. You never see your own fresh wake: the game hides each prism until you are clear of it. 0% of frames on four of
+   five tapes. Braking into reverse flies you back over the trail you just laid, so it shows then, as in the game.
+   No trail is laid while riding.
+3. Speed is the reward: rail 225 > own surface up to 180 (217 downhill) > own volume up to 112 > flight 65 > anything
+   not yours, 20.
+4. Flora are another domain's, so riding them is a slog: the quasicrystal as found in the world averages 47 u/s, slower
+   than flying. *Flora count as yours* runs them at your own speeds.
+5. The faster half-pipe is as smooth per metre, but it is livelier: it rocks 9 times and is still swinging after 12 s.
+   Your own spawnable gyroid only just holds its ride height at 180 (error 0.97 against a limit of 1; it failed at 1.45
+   until the ride-height spring sped up with you). Making the whole floor follow faster made it worse (wobble 8.4, and
+   the pump flew off the pipe), so it was not kept.
+6. The Space volumes now pass the ride check, but only because flora slow you to 20. As your own they are as fast as
+   Time's, so round 3's finding stands: one set of volume numbers does not fit every element.
+
+**Checks:** `verify_lab.cjs` PASS (desktop + phone). The scorecard is unchanged (the rails are untouched). Prismscape
+rules: Time all pass except the two planted defects, which fail as they should; Mass gyroid / Schwarz-P / Borromean are
+still refused (0D) and the Mass quasicrystal still reads 2D, as in round 2.
+
+**Not modelled:** the camera's hull-size G scaling, shake, kicks, impacts, drift rumble and breath; the player's
+field-of-view setting (the lab uses 60°); the trail's speed-shaped spacing, boost gap and turn flare.
+
+**Decisions needed (Garrett)**
+
+1. Does the game's camera feel right now, and is the G lag welcome or noise? (Flight → *Camera feel*, 0 = rigid.)
+2. Speed as the reward: are 225 / 180 / 112 the right ladder? (*Own-surface speed*, *Own-volume speed*.)
+3. Should flora count as yours (fast), or stay another domain's (20 u/s)?
+4. The half-pipe at speed rocks for longer. More rolling drag, or keep it lively?
+
 ## Round 3 (2026-12-13, branch `claude/urchin-controls-lab`)
 
 **Garrett's request:** "there should be no z offset on the camera while flying. 1d, 2d and 3d prismscapes should each

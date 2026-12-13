@@ -133,7 +133,7 @@
   // Prefab = Assets/_Prefabs/Spacevessels/Urchin.prefab. GVT = GunVesselTransformer.
   // Keys with no game field are marked "lab" and are proposals or lab-only conveniences.
   // =====================================================================================
-  const LAB = { name: 'Urchin Controls Lab', branch: 'claude/urchin-controls-lab', round: 3, doc: 'Docs/Studios/URCHIN_CONTROLS_LAB.md', built: 'bleeding-edge 958b436' };
+  const LAB = { name: 'Urchin Controls Lab', branch: 'claude/urchin-controls-lab', round: 4, doc: 'Docs/Studios/URCHIN_CONTROLS_LAB.md', built: 'bleeding-edge 958b436' };
   const SHIPPED = {
     scheme: 0,               // lab: which rail scheme (0 = the shipped one-thumb sphere, GVT.RailAim)
     railRollRate: 120,       // prefab GVT.railRollRate (deg/s round the rail at full stick)
@@ -191,16 +191,14 @@
     contactDist: 1.5,        // lab: hull surface to prism box distance that counts as contact (the game uses colliders)
     floraElement: 0,         // lab: which element's flora are grown (0 Time / Charge, 1 Mass, 2 Space): their sizes differ
     // ---- round 3 (Garrett 2026-12-13): rails, surfaces and volumes are three experiences, each tuned on its own.
-    // SHIPPED is the game today; ROUND3 below is the proposal. Camera numbers are the game's units (the lab hull is x2.4).
-    flyCamBack: 6.67,        // UrchinCameraSettingsSO followOffset.z (u behind). Garrett r3: NO z offset while flying
-    flyCamUp: 0.83,          // UrchinCameraSettingsSO followOffset.y
-    railCamBack: 5,          // riding: GVT SetNormalizedCloseCameraDistance(1) = dynamicMinDistance 5
-    railCamUp: 0.83,
-    surfCamBack: 5,          // the game rides every scape on the same close camera
-    surfCamUp: 0.83,
-    surfCamGravity: 0,       // lab: 0 = the camera's up is the floor's normal, 1 = the half-pipe's "up" (away from its gravity)
-    volCamBack: 5,
-    volCamUp: 0.83,
+    // SHIPPED is the game today; ROUND4 below is the proposal. Camera numbers are the game's units (the lab hull is x2.4).
+    // ---- round 4 (Garrett 2026-12-13): "use the in game camera settings and feel". One camera, the game's, in every mode.
+    camBack: 6.67,           // UrchinCameraSettingsSO followOffset.z (mode 0 = fixed camera: hard-attached, no smoothing)
+    camUp: 0.83,             // UrchinCameraSettingsSO followOffset.y. Riding does NOT pull it in: CameraManager.SetNormalizedCloseCameraDistance is a no-op
+    camFov: 60,              // vertical field of view (deg)
+    camFeel: 1,              // CameraFeelConfig strength: the G lag and neck tilt (CameraFeel.Step); 0 = off
+    wakeHide: 1,             // Urchin.prefab VesselPrismController.waitTillOutsideSkimmer: a fresh prism stays invisible until you are clear of it
+    skimmerZ: 15,            // Skimmer.prefab localScale.z: the clearance is (skimmer + prism length) / speed, at most 2 s (MaxClearanceWaitSeconds)
     dimOfScape: 0,           // 0 = the game: each prism is routed by its OWN census; 1 = a scape is ridden as its majority dimension
     surfModel: 0,            // 0 = the game's marble (BlockscapeFollower), 1 = the half-pipe marble (round 3)
     hpGravity: 60,           // half-pipe: pull (u/s^2) toward the floor you landed on; slopes turn it into downhill
@@ -208,6 +206,9 @@
     hpThrust: 70,            // half-pipe: RT push (u/s^2) along your heading
     hpTopOwn: 90,            // half-pipe: push fades to nothing at this speed on your own surfaces (gravity can go past it)
     hpTopRival: 70,          // half-pipe: the same on flora and rival surfaces
+    terrainSpeed: 0,         // round 4: 1 = every ride's speed comes from the game's terrain speeds (the reward for riding), 0 = round 3's caps
+    hpOwnShare: 0.6,         // round 4: half-pipe top on your own surfaces = BlockscapeFollower.FriendlyTerrainSpeed x this (300 x 0.6 = 180)
+    hpRef: 90,               // round 4: the speed the half-pipe was tuned at; faster tops scale pull, push and grip by (top / this)^2 so the swing keeps its shape
     hpRoll: 0.12,            // half-pipe: rolling drag (1/s); low = it keeps swinging
     hpGrip: 300,             // half-pipe: how hard the floor holds you (u/s^2) over a crest or upside down before you fly off it
     hpCarve: 0.85,           // half-pipe: share of a turn the roll follows at once (1 = rails, 0 = ice)
@@ -219,6 +220,7 @@
     hpSmooth: 20,            // half-pipe: 1/s the floor's normal follows the blended prisms (kills plate-to-plate jitter)
     volModel: 0,             // 0 = the game's marble on a volume's skin, 1 = guided flight (round 3)
     volSpeedMul: 1.15,       // volume: top speed x the flight top speed
+    volOwnShare: 0.5,        // round 4: a line in your own volume carries you toward TrailFollower friendly x ride x this (300 x 0.75 x 0.5 = 112)
     volBoost: 0.35,          // volume: up to this much faster while a strut carries you
     volCone: 30,             // volume: the network takes you only when you point within this many degrees of one of its lines
     volGuideRate: 70,        // volume: the fastest it turns your nose onto that line (deg/s, at full pull)
@@ -232,8 +234,10 @@
   const ROUND2 = { scheme: 4, curveCarry: 1, edgeMode: 1, cornerRound: 1 };
   const ASSISTS = ['curveCarry', 'edgeMode', 'edgeRollRate', 'cornerRound'];
   // Round 3 proposal (Garrett 2026-12-13): no z offset on the flying camera; each dimension its own experience.
-  const ROUND3 = Object.assign({}, ROUND2, { flyCamBack: 0, volCamBack: 0, surfCamBack: 7, surfCamUp: 3.2, surfCamGravity: 0.5, dimOfScape: 1, surfModel: 1, volModel: 1 });
-  const R3KEYS = ['flyCamBack', 'flyCamUp', 'railCamBack', 'railCamUp', 'surfCamBack', 'surfCamUp', 'surfCamGravity', 'volCamBack', 'volCamUp', 'dimOfScape', 'surfModel', 'volModel'];
+  const ROUND3 = Object.assign({}, ROUND2, { dimOfScape: 1, surfModel: 1, volModel: 1 });
+  // Round 4 (Garrett 2026-12-13): the game's camera (no longer a proposal), the wake hidden until you are clear of it (the game's rule), and speed as the reward.
+  const ROUND4 = Object.assign({}, ROUND3, { terrainSpeed: 1 });
+  const R3KEYS = ['dimOfScape', 'surfModel', 'volModel', 'terrainSpeed'];
   const CAM_K = 2.4;          // the lab hull is 2.4x the game's ball, so every camera distance is scaled by this
 
   const SCHEMES = [
@@ -302,16 +306,21 @@
     ['Abilities', 'makeTrailLength', 40, 400, 10, 'Make Trail length (lab, u)', 'B lays a straight rail of your own this long ahead.'],
     ['Abilities', 'makeTrailCooldown', 0, 30, 1, 'Make Trail cooldown (s)', 'URCHIN_REWORK.md: 20 s.'],
     ['Abilities', 'snipeSpeed', 40, 300, 10, 'Snipe spike speed (u/s)', 'URCHIN_REWORK.md: 120 u/s for 3 s (360 u).'],
-    ['Flight', 'flyCamBack', 0, 10, 0.1, 'Flying camera distance (u)', 'UrchinCameraSettingsSO followOffset.z: the game sits 6.67 behind. Garrett, round 3: no z offset while flying, so the proposal is 0: the camera rides at the hull and looks down your own nose (the hull is hidden).'],
-    ['Flight', 'flyCamUp', 0, 3, 0.05, 'Flying camera height (u)', 'UrchinCameraSettingsSO followOffset.y: 0.83 above the hull centre.'],
-    ['Rail 1D', 'railCamBack', 0, 10, 0.1, 'Rail camera distance (u)', 'While riding, GVT pulls the camera to the close distance, dynamicMinDistance 5.'],
-    ['Rail 1D', 'railCamUp', 0, 3, 0.05, 'Rail camera height (u)', 'followOffset.y while riding a rail.'],
+    ['Flight', 'camBack', 2, 12, 0.01, 'Camera distance (u)', 'UrchinCameraSettingsSO followOffset.z: 6.67 behind, in every mode. The game\'s Urchin camera is a fixed camera (mode 0): hard-attached to the hull, no smoothing. Riding does not pull it in (CameraManager.SetNormalizedCloseCameraDistance is switched off in the game).'],
+    ['Flight', 'camUp', 0, 3, 0.01, 'Camera height (u)', 'UrchinCameraSettingsSO followOffset.y: 0.83 above the hull centre. The camera looks at the hull.'],
+    ['Flight', 'camFov', 40, 90, 1, 'Field of view (deg)', 'Vertical field of view.'],
+    ['Flight', 'camFeel', 0, 2, 0.05, 'Camera feel (G)', 'CameraFeelConfig strength 1: the camera lags a little behind a push (up to 6% of its distance, a 1.3 Hz spring) and the view tilts with the G, up to 1.5 deg of pitch and 3.5 deg of roll. 0 = rigid.'],
+    ['Flight', 'wakeHide', 0, 1, 1, 'Wake hides until clear: 0 off, 1 game', 'VesselPrismController.waitTillOutsideSkimmer (on for the Urchin). Your trail is laid at the hull centre (offset 0), but each prism stays invisible until you have flown (skimmer 15 + prism 6) past it, at most 2 s, then grows in at 5% a frame. By then it is well behind the camera (6.67), so you never see the trail you are producing. Rounds 1 to 3 of the lab drew it full-size the instant it was laid: 0 shows that.'],
+    ['Flight', 'skimmerZ', 0, 40, 1, 'Skimmer length (u)', 'Skimmer.prefab localScale.z 15. The wake shows once you are this + the prism length past it (x 2.4 for the lab hull).'],
     ['Surface 2D', 'surfModel', 0, 1, 1, 'Surface ride: 0 game marble, 1 half-pipe', '0 = the game today (BlockscapeFollower: no gravity, the trigger sets your speed, let go and you stop). 1 = the half-pipe marble (round 3): you land and the floor you landed on becomes "down"; your speed is yours to keep, slopes trade it for height and give it back, so you rock, carve and pump.'],
     ['Surface 2D', 'hpGravity', 0, 120, 1, 'Half-pipe pull (u/s2)', 'Pull toward the floor you landed on. On a curved sheet the curve turns it into downhill, which is what rocks you back. 0 = no half-pipe (pure grip).'],
     ['Surface 2D', 'hpBowlForget', 0, 3, 0.05, 'Bowl memory (1/s)', 'How fast "down" swings round to the floor under you. 0 = the bowl stays where you landed; 3 = it follows you (no slopes, pure grip).'],
     ['Surface 2D', 'hpThrust', 10, 200, 5, 'Push (u/s2)', 'RT pushes you along your heading this hard (LT backs you up).'],
     ['Surface 2D', 'hpTopOwn', 40, 300, 5, 'Push top, own (u/s)', 'Your push fades to nothing at this speed on your own surfaces. Gravity can still take you past it.'],
     ['Surface 2D', 'hpTopRival', 20, 300, 5, 'Push top, flora / rival (u/s)', 'The same on flora and on another domain\'s surfaces (the game uses HostileTerrainSpeed 20 here).'],
+    ['Rules', 'terrainSpeed', 0, 1, 1, 'Speed is the reward: 0 off, 1 on', 'Round 4. 1 = every ride takes its speed from the game\'s terrain speeds: your own prisms are fast, a rival\'s or flora are slow (HostileTerrainSpeed 20). Rail 225, own surface 180, own volume up to 112, flight 65. 0 = round 3: the half-pipe and the volume use their own caps (Push top, Top speed).'],
+    ['Surface 2D', 'hpOwnShare', 0.2, 1, 0.05, 'Own-surface speed (x 300)', 'With Speed is the reward on: your top speed on your own surfaces is BlockscapeFollower.FriendlyTerrainSpeed 300 x this. 0.6 = 180, below the rail\'s 225. A rival\'s surface or flora: HostileTerrainSpeed 20.'],
+    ['Surface 2D', 'hpRef', 40, 200, 5, 'Half-pipe tuned at (u/s)', 'The pull, push and grip above were tuned at this speed. A faster top scales all three by (top / this)^2, so you swing the same arcs, just faster.'],
     ['Surface 2D', 'hpRoll', 0, 1, 0.01, 'Rolling drag (1/s)', 'Low = you keep rocking; high = you settle at the bottom.'],
     ['Surface 2D', 'hpGrip', 10, 300, 5, 'Grip (u/s2)', 'How hard the floor holds you. Over a crest faster than this allows, or hanging under an overhang, you get air.'],
     ['Surface 2D', 'hpCarve', 0, 1, 0.05, 'Carve (share)', 'When you turn, this share of your roll turns with you at once. 1 = on rails, 0 = on ice (you turn, you keep sliding).'],
@@ -321,11 +330,9 @@
     ['Surface 2D', 'hpKernel', 0.5, 3, 0.05, 'Floor smoothing (x spacing)', 'The floor is a weighted blend of every prism within this x the scape\'s spacing, so it is one smooth surface, not a staircase of plates.'],
     ['Surface 2D', 'hpAirMax', 0.5, 6, 0.1, 'Air before flying (s)', 'Off the floor this long and you are flying again (a half-pipe air comes back down long before).'],
     ['Surface 2D', 'hpSmooth', 2, 60, 1, 'Floor steadiness (1/s)', 'How fast the floor\'s tilt follows the prisms under you. Lower = steadier, but it lags a tight curve.'],
-    ['Surface 2D', 'surfCamBack', 0, 12, 0.1, 'Surface camera distance (u)', 'Behind you along your heading.'],
-    ['Surface 2D', 'surfCamUp', 0, 6, 0.05, 'Surface camera height (u)', 'Lifted off the floor so you see it curve away ahead.'],
-    ['Surface 2D', 'surfCamGravity', 0, 1, 0.05, 'Camera up: floor .. half-pipe', '0 = the camera\'s up is the floor under you (the world spins as you climb a wall). 1 = the half-pipe\'s up (the horizon stays put and you see yourself go up the wall).'],
     ['Volume 3D', 'volModel', 0, 1, 1, 'Volume ride: 0 game marble, 1 guided flight', '0 = the game today: touch a volume and you roll the marble on its skin. 1 = guided flight (round 3): you keep flying with the same controls, and the network takes you along a line whenever you point near one.'],
-    ['Volume 3D', 'volSpeedMul', 0.5, 3, 0.05, 'Top speed (x flight)', 'Inside a volume your top speed is this x the flight top speed.'],
+    ['Volume 3D', 'volSpeedMul', 0.5, 3, 0.05, 'Top speed (x flight)', 'Speed is the reward off (round 3): inside a volume your top speed is this x the flight top speed.'],
+    ['Volume 3D', 'volOwnShare', 0.2, 1, 0.05, 'Own-volume speed (x 225)', 'With Speed is the reward on: while a line in your own volume carries you, your speed rises from flight (65) toward the rail speed 225 x this (0.5 = 112), by how strongly it carries you. A rival\'s volume or flora drags you toward HostileTerrainSpeed 20. The pull turns you harder the faster you go, so the path keeps its shape.'],
     ['Volume 3D', 'volBoost', 0, 1.5, 0.05, 'Current boost (x)', 'Up to this much faster while a line carries you.'],
     ['Volume 3D', 'volCone', 5, 60, 1, 'Pull cone (deg)', 'Point within this many degrees of one of the network\'s lines and it takes you along it. Point anywhere else and you fly free.'],
     ['Volume 3D', 'volGuideRate', 0, 240, 5, 'Pull turn (deg/s)', 'The fastest the network turns your nose onto its line, at full pull.'],
@@ -334,18 +341,16 @@
     ['Volume 3D', 'volLaneRate', 0, 5, 0.05, 'Lane pull (1/s)', 'How fast you drift into the lane. 0 = the network only steers.'],
     ['Volume 3D', 'volReach', 0.5, 3, 0.05, 'Network reach (x spacing)', 'Prisms within this x the scape\'s spacing are felt. Out of every prism\'s reach for 0.35 s and you are flying again.'],
     ['Volume 3D', 'volSmooth', 0.5, 30, 0.5, 'Pull smoothing (1/s)', 'How fast the felt line changes as struts slide in and out of reach.'],
-    ['Volume 3D', 'volCamBack', 0, 10, 0.1, 'Volume camera distance (u)', 'Closer to flying: the proposal is the flying camera (0).'],
-    ['Volume 3D', 'volCamUp', 0, 3, 0.05, 'Volume camera height (u)', ''],
     ['Rules', 'dimOfScape', 0, 1, 1, 'Route by: 0 each prism, 1 the scape', '0 = the game: each prism is routed by its own census, so a volume\'s outer struts (fewer neighbours) read 2D and touching one rolls the surface ride. 1 = proposal: every prism of a scape starts the ride of the scape\'s majority dimension.'],
   ];
   // Tabs appear in this order; each experience is tuned on its own tab.
   const GROUP_ORDER = ['Flight', 'Rail 1D', 'Surface 2D', 'Volume 3D', 'Rules', 'Proposals', 'Abilities'];
   SPEC.sort((a, b) => GROUP_ORDER.indexOf(a[0]) - GROUP_ORDER.indexOf(b[0]));
 
-  const LS_KEY = 'lab:' + LAB.name + ':P3';     // round 3 stores every number under a new key, so it opens on the round 3 proposal
+  const LS_KEY = 'lab:' + LAB.name + ':P4';     // round 4 stores every number under a new key, so it opens on the round 4 proposal
   const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private window */ } };
-  const P = Object.assign({}, SHIPPED, ROUND3, lsGet(LS_KEY, {}));
+  const P = Object.assign({}, SHIPPED, ROUND4, lsGet(LS_KEY, {}));
   for (const k of Object.keys(P)) if (!(k in SHIPPED)) delete P[k];
   P.plantIndexRoll = 0;
 
@@ -591,18 +596,24 @@
     h.p = add(h.p, mul(F, h.speed * dt));
   }
 
+  // VesselPrismController (Urchin: offset 0, waitTillOutsideSkimmer): the prism is laid at the hull centre and its creation
+  // waits (skimmer + prism length) / speed, at most 2 s, then grows in (PrismScaleAnimator: 5% a frame from nothing).
+  function wakeShowsAt(h, t) { return P.wakeHide >= 0.5 ? t + Math.min((P.skimmerZ * CAM_K + 6) / Math.max(Math.abs(h.speed), 1), 2) : t; }
+  function wakeGrow(rail, i, now) { if (!rail.vis) return 1; const a = now - rail.vis[Math.min(i, rail.vis.length - 1)]; return P.wakeHide >= 0.5 ? (a <= 0 ? 0 : 1 - Math.exp(-3.08 * a)) : 1; }
   function layWake(w, h) {
     if (w.drill === 'test' || w.t < 2) return;                                   // prefab TrailSpawner startDelay 2
     if (Math.abs(h.speed) < 1) return;                                           // a parked hull lays nothing
-    if (h.lastLay && len(sub(h.p, h.lastLay)) < STEP) return;
-    const gapped = !h.lastLay || len(sub(h.p, h.lastLay)) > 4 * STEP || !h.layRail || h.layRail.pts.length >= 140;
+    const tp = h.p;
+    if (h.lastLay && len(sub(tp, h.lastLay)) < STEP) return;
+    const gapped = !h.lastLay || len(sub(tp, h.lastLay)) > 4 * STEP || !h.layRail || h.layRail.pts.length >= 140;
     if (gapped) {
       const wakes = w.rails.filter((r) => r.kind === 'wake');
       if (wakes.length >= 5) { const old = wakes.find((r) => !(h.ride && h.ride.rail === r)); if (old) w.rails.splice(w.rails.indexOf(old), 1); }
-      h.layRail = makeRail([h.p], { kind: 'wake', own: true, dom: 'mine', born: [w.t], name: 'Your wake' });
+      h.layRail = makeRail([tp], { kind: 'wake', own: true, dom: 'mine', born: [w.t], name: 'Your wake' });
+      h.layRail.vis = [wakeShowsAt(h, w.t)];
       w.rails.push(h.layRail);
-    } else addRailPoint(h.layRail, h.p, w.t);
-    h.lastLay = h.p;
+    } else { addRailPoint(h.layRail, tp, w.t); h.layRail.vis.push(wakeShowsAt(h, w.t)); }
+    h.lastLay = tp;
   }
 
   function tryLatch(w, inp) {
@@ -1241,10 +1252,17 @@
     h.carry = 0; w.latches++;
     w.events.push({ t: w.t, e: 'surface', scape: sc.name, dim: DIM[routeDim(SC, i)], kernel: 'half-pipe' });
   }
+  function hpTop(owned) {
+    if (P.terrainSpeed < 0.5) return owned ? P.hpTopOwn : P.hpTopRival;
+    return owned ? P.surfFriendly * P.hpOwnShare : P.surfHostile;                // BlockscapeFollower terrain speeds
+  }
+  function volTerrain(owned) { return owned ? P.friendlySpeed * P.rideSpeedMul * P.volOwnShare : P.hostileSpeed; }
   function hpStep(w, dt, inp) {
     const h = w.h, S = h.surf, SC = w.SC, sc = SC.scapes[S.sc];
     let thr = throttleOf(inp); if (Math.abs(thr) <= P.throttleDeadband) thr = 0;
-    const owned = sc.dom === 'mine' || (sc.dom === 'flora' && P.scapeOwned >= 0.5), top = owned ? P.hpTopOwn : P.hpTopRival;
+    const owned = sc.dom === 'mine' || (sc.dom === 'flora' && P.scapeOwned >= 0.5), top = hpTop(owned);
+    // Speed is the reward (round 4): a faster top scales pull, push and grip by (top / hpRef)^2, the same arcs swung faster.
+    const gs = P.terrainSpeed >= 0.5 ? Math.max(1, top / P.hpRef) ** 2 : 1, G = P.hpGravity * gs;
     // Steer like flying: stick sideways turns your heading about the floor (and carves the roll with it); stick up/down
     // pitches the nose (your aim), never the roll.
     const yaw = -inp.lx * P.yawScaler * dt * D2R;
@@ -1253,7 +1271,7 @@
     S.look = clamp(S.look + inp.ly * P.pitchScaler * dt, -60, 60);
     if (S.air) {
       S.airT += dt;
-      S.v = add(S.v, mul(S.grav, P.hpGravity * dt));
+      S.v = add(S.v, mul(S.grav, G * dt));
       h.p = add(h.p, mul(S.v, dt));
       const f = hpField(SC, S.sc, h.p, S.n);
       if (f && f.h <= P.hpHover + 0.75 && dot(S.v, f.n) <= 0.5) {
@@ -1276,11 +1294,11 @@
         // "down" re-centres only on gentle ground: on a wall it holds, so the wall gives your speed back and air comes back in
         const lv = clamp(dot(S.n, mul(S.grav, -1)), 0, 1);
         S.grav = norm(lerp3(S.grav, mul(S.n, -1), 1 - Math.exp(-P.hpBowlForget * lv * lv * dt)));
-        let a = mul(S.grav, P.hpGravity);
+        let a = mul(S.grav, G);
         // the push is a pump, not a rocket: full on the floor, nothing on a wall (dot of the floor with "up"), so walls give your speed back
-        if (thr) { const along = dot(S.v, S.head) * Math.sign(thr), level = clamp(dot(S.n, mul(S.grav, -1)), 0, 1); a = add(a, mul(S.head, thr * P.hpThrust * level * clamp(1 - along / top, 0, 1))); }
+        if (thr) { const along = dot(S.v, S.head) * Math.sign(thr), level = clamp(dot(S.n, mul(S.grav, -1)), 0, 1); a = add(a, mul(S.head, thr * P.hpThrust * gs * level * clamp(1 - along / top, 0, 1))); }
         const pull = dot(a, S.n), need = (convex ? len(S.v) * turn / dt : 0) + Math.max(0, pull);
-        if (need > P.hpGrip && len(S.v) > 2) { S.air = true; S.airT = 0; S.airWhy = pull > 0 ? 'fell' : 'crest'; w.events.push({ t: w.t, e: 'air', scape: sc.name, why: pull > 0 ? 'fell' : 'crest' }); }
+        if (need > P.hpGrip * gs && len(S.v) > 2) { S.air = true; S.airT = 0; S.airWhy = pull > 0 ? 'fell' : 'crest'; w.events.push({ t: w.t, e: 'air', scape: sc.name, why: pull > 0 ? 'fell' : 'crest' }); }
         S.v = add(S.v, mul(perpTo(a, S.n), dt));
         S.v = perpTo(mul(S.v, Math.exp(-P.hpRoll * dt)), S.n);
         const sp = len(S.v);
@@ -1288,7 +1306,7 @@
         S.head = norm(perpTo(S.head, S.n));
         h.p = add(h.p, mul(S.v, dt));
         const f2 = hpField(SC, S.sc, h.p, S.n);
-        if (f2) { S.height = f2.h; h.p = add(h.p, mul(S.n, (P.hpHover - f2.h) * (1 - Math.exp(-P.hpHoverRate * dt)))); }
+        if (f2) { S.height = f2.h; h.p = add(h.p, mul(S.n, (P.hpHover - f2.h) * (1 - Math.exp(-P.hpHoverRate * Math.sqrt(gs) * dt))   /* the ride height keeps up at speed */)); }
         const side = Math.sign(dot(S.v, S.swingAxis));
         if (sp > 3 && side) { if (S.lastSide && side !== S.lastSide) S.swings++; S.lastSide = side; }
       }
@@ -1347,17 +1365,22 @@
   }
   function volStep(w, dt, inp) {
     const h = w.h, V = h.vol, SC = w.SC;
-    flyCore(w, dt, inp, P.volSpeedMul * (1 + P.volBoost * V.s));
+    const sc = SC.scapes[V.sc], owned = sc.dom === 'mine' || (sc.dom === 'flora' && P.scapeOwned >= 0.5);
+    // Speed is the reward (round 4): the more a line carries you, the nearer your speed comes to the terrain's.
+    const vm = P.terrainSpeed >= 0.5 ? 1 + (volTerrain(owned) / P.throttleScaler - 1) * V.s : P.volSpeedMul * (1 + P.volBoost * V.s);
+    flyCore(w, dt, inp, vm);
+    // faster = the pull turns harder, so the path it draws keeps its shape
+    const ks = P.terrainSpeed >= 0.5 ? Math.max(1, Math.abs(h.speed) / P.throttleScaler) : 1;
     const m = mul(fwdOf(h.q), h.speed < 0 ? -1 : 1), f = volField(SC, V.sc, h.p, m), k = 1 - Math.exp(-P.volSmooth * dt);
     V.near = f.near; V.s += (f.s - V.s) * k;
     if (f.T) V.T = V.T && dot(V.T, f.T) > 0 ? norm(lerp3(V.T, f.T, k)) : f.T;
     V.turn = 0;
     if (Math.abs(h.speed) > 1 && V.T && V.s > 1e-3) {
       const stick = Math.max(Math.abs(inp.lx), Math.abs(inp.ly)), give = 1 - P.volYield * stick, ang = angle(m, V.T);
-      const step = Math.min(ang, P.volGuideRate * V.s * give * dt);
+      const step = Math.min(ang, P.volGuideRate * ks * V.s * give * dt);
       if (ang > 1e-3 && step > 0) { h.q = qNorm(qMul(qSlerp(QI, qFromTo(m, V.T), step / ang), h.q)); V.turn = step / dt; }
       const L = len(f.lane), lc = L > 6 ? mul(f.lane, 6 / L) : f.lane;
-      h.p = add(h.p, mul(lc, 1 - Math.exp(-P.volLaneRate * V.s * dt)));
+      h.p = add(h.p, mul(lc, 1 - Math.exp(-P.volLaneRate * ks * V.s * dt)));
     }
     layWake(w, h);
     if (f.near <= 0) { V.out += dt; if (V.out > 0.35) leaveVolume(w); } else V.out = 0;
@@ -1487,13 +1510,13 @@
   // line out and back on LT (the way out includes the coast while LT slows you). Pass: the network carries you a fair share of the time (30%), bends where you pointed
   // by 30 deg or less on average (it guides, it does not take over), and brings you back within 5 u of the line you went out on.
   function volRideTest(SC, sc) {
-    const res = { mode: 'current', frames: 0, guided: 0, bend: 0, bendMax: 0, turnMax: 0, rev: null, left: 0 };
-    const N = 14, sp = P.throttleScaler * P.volSpeedMul;
+    const res = { mode: 'current', frames: 0, guided: 0, bend: 0, bendMax: 0, turnMax: 0, rev: null, left: 0, spd: 0, spdMax: 0 };
+    const N = 14, sp = P.throttleScaler;
     for (let k = 0; k < N; k++) {
       const y = 1 - 2 * (k + 0.5) / N, rr = Math.sqrt(1 - y * y), a = k * 2.39996, d = [Math.cos(a) * rr, y, Math.sin(a) * rr];
       const w = emptyWorld(3); w.SC = SC; w.drill = 'test';
       w.h = newHull(sub(sc.centre, mul(d, sc.radius * 0.5)), d); w.h.speed = sp; enterVolume(w, sc.idx);
-      run(w, clamp(sc.radius / sp, 1, 4), (ww) => { const V = ww.h.vol; if (V) { res.frames++; if (V.s > 0.2) res.guided++; res.turnMax = Math.max(res.turnMax, V.turn); } return { rt: 1 }; });
+      run(w, clamp(sc.radius / sp, 1, 4), (ww) => { const V = ww.h.vol; if (V) { res.frames++; if (V.s > 0.2) res.guided++; res.turnMax = Math.max(res.turnMax, V.turn); res.spd += Math.abs(ww.h.speed); res.spdMax = Math.max(res.spdMax, Math.abs(ww.h.speed)); } return { rt: 1 }; });
       const b = angle(fwdOf(w.h.q), d); res.bend += b / N; res.bendMax = Math.max(res.bendMax, b);
     }
     { // out and back on the line through the prism nearest the centre
@@ -1508,6 +1531,7 @@
       res.rev = bn ? back / bn : 99;
     }
     res.guidedPct = res.frames ? 100 * res.guided / res.frames : 0;
+    res.spd = res.frames ? res.spd / res.frames : 0;
     res.ok = sc.expect === 3 && res.guidedPct >= 30 && res.bend <= 30 && res.rev <= 5;
     return res;
   }
@@ -1716,10 +1740,10 @@
     const bottom = add(sc.centre, sc.land), up = [0, 1, 0];
     w.h = newHull(add(bottom, mul(up, P.hpHover + 0.2)), add(heading, [0, -0.1, 0])); w.h.speed = 60;
     simStep(w, DT, {});
-    const R = -sc.land[1], res = { on: !!w.h.surf, peak: 0, swings: 0, settle: null, air: 0, landed: 0, flewOff: 0, frames: 0, stay: 0 };
+    const R = -sc.land[1], res = { on: !!w.h.surf, peak: 0, swings: 0, settle: null, air: 0, landed: 0, flewOff: 0, frames: 0, stay: 0, vmax: 0 };
     let below = 0;
     run(w, secs, (ww) => {
-      const fr = (ww.h.p[1] - bottom[1]) / R; res.peak = Math.max(res.peak, fr); res.frames++; if (ww.h.surf) res.stay++;
+      const fr = (ww.h.p[1] - bottom[1]) / R; res.peak = Math.max(res.peak, fr); res.frames++; if (ww.h.surf) res.stay++; res.vmax = Math.max(res.vmax, Math.abs(ww.h.speed));
       if (Math.abs(ww.h.speed) < 5) { below += DT; if (res.settle == null && below > 0.5) res.settle = +(ww.t - 0.5).toFixed(1); } else below = 0;
       return pilot(ww);
     });
@@ -1744,16 +1768,90 @@
   }
   function feelVolume() {
     const SC = buildScapes(0), out = {};
-    for (const id of ['quasicrystal', 'nested']) { const sc = SC.scapes.find((x) => x.id === id); out[id] = rideTest(SC, sc); }
+    // as your own (scapeOwned 1): the speed reward shows; then the quasicrystal as another domain's, the slog
+    withP({ scapeOwned: 1 }, () => { for (const id of ['quasicrystal', 'nested']) { const sc = SC.scapes.find((x) => x.id === id); out[id] = rideTest(SC, sc); } });
+    withP({ scapeOwned: 0 }, () => { out.rival = rideTest(SC, SC.scapes.find((x) => x.id === 'quasicrystal')); });
     return out;
   }
   function gameToday() { const o = { scheme: 4 }; for (const k of ASSISTS.concat(R3KEYS)) o[k] = SHIPPED[k]; return o; }
+  // ---- Round 4: the game's camera (CustomCameraController with UrchinCameraSettingsSO, mode 0 = fixed camera) ----
+  // Hard-attached: position = hull + rotation * followOffset, looking at the hull, up = the hull's up, no smoothing.
+  // Riding keeps the same offset: GVT asks CameraManager.SetNormalizedCloseCameraDistance(1), whose body is commented out.
+  function camPose(h) {
+    const F = fwdOf(h.q), U = upOf(h.q);
+    const pos = add(h.p, add(mul(F, -P.camBack * CAM_K), mul(U, P.camUp * CAM_K)));
+    const look = norm(sub(h.p, pos)), right = norm(cross(look, U)), up = cross(right, look);
+    return { pos, look, right, up };
+  }
+  // CameraFeel.Step's G part (CameraFeelConfig: 1.3 Hz spring, damping 0.7, full lag at 15 x distance / s^2, lag 6%, G cap 14%,
+  // 70% of it along the view, neck 1.5 deg pitch / 3.5 deg roll at the cap). Shake, kicks, impacts and the breath are not modelled.
+  function makeCamFeel() {
+    let last = null, vel = null, lag = [0, 0, 0], lagV = [0, 0, 0], out = { off: [0, 0, 0], pitch: 0, roll: 0 };
+    return {
+      reset() { last = vel = null; lag = [0, 0, 0]; lagV = [0, 0, 0]; out = { off: [0, 0, 0], pitch: 0, roll: 0 }; },
+      step(dt, point, pose) {
+        if (!(dt > 0) || !(P.camFeel > 0)) { if (!(P.camFeel > 0)) out = { off: [0, 0, 0], pitch: 0, roll: 0 }; return out; }
+        dt = Math.min(dt, 0.05);
+        const dGame = Math.max(1, Math.hypot(P.camBack, P.camUp));
+        let acc = [0, 0, 0];
+        if (!last) last = point;
+        else {
+          if (len(sub(point, last)) > 50) { this.reset(); last = point; return out; }   // teleport guard: a jump is not motion
+          const v = mul(sub(point, last), 1 / dt); last = point;
+          if (!vel) vel = v; else { const pv = vel; vel = lerp3(vel, v, 1 - Math.exp(-40 * dt)); acc = mul(sub(vel, pv), 1 / dt); }
+        }
+        let drive = mul(acc, 1 / (dGame * 15)); const dl = len(drive); if (dl > 3) drive = mul(drive, 3 / dl);
+        const rest = mul(drive, -0.06), w0 = 2 * Math.PI * 1.3, z = 0.7, n = Math.max(1, Math.ceil(dt / (1 / 240))), h = dt / n;
+        for (let i = 0; i < n; i++) { const e = sub(lag, rest); lagV = add(lagV, mul(add(mul(e, -w0 * w0), mul(lagV, -2 * z * w0)), h)); lag = add(lag, mul(lagV, h)); }
+        let g = [dot(lag, pose.right), dot(lag, pose.up), dot(lag, pose.look) * 0.7]; const gm = len(g);
+        if (gm > 1e-9) g = mul(g, 0.14 * Math.tanh(gm / 0.14) / gm);
+        const k = dGame * CAM_K * P.camFeel;
+        out = { off: add(add(mul(pose.right, g[0] * k), mul(pose.up, g[1] * k)), mul(pose.look, g[2] * k)),
+          pitch: 1.5 * g[2] / 0.14 * P.camFeel, roll: -3.5 * g[0] / 0.14 * P.camFeel };   // Unity euler: +x = nose down, +z = up leans left
+        return out;
+      },
+    };
+  }
+  // Is a point (with a radius) inside the game camera's view? Used to prove you never see the wake you are laying.
+  function inView(pose, q, r, aspect) {
+    const rel = sub(q, pose.pos), zf = dot(rel, pose.look); if (zf < 0.3 - r) return false;
+    const ty = Math.tan(P.camFov * 0.5 * D2R), tx = ty * aspect, cy = Math.cos(Math.atan(ty)), cx = Math.cos(Math.atan(tx));
+    return Math.abs(dot(rel, pose.up)) - zf * ty <= r / cy && Math.abs(dot(rel, pose.right)) - zf * tx <= r / cx;
+  }
+  function feelCamera() {
+    // Fly a set of tapes; count frames where any wake prism laid in the last 1.5 s is showing on screen (16:9, the prism's
+    // 3 x 3 x 6 box as a 3.4 u sphere at its grown size). No wake is laid while riding (the game: not while attached).
+    const tapes = {
+      straight: () => ({ rt: 1 }),
+      turn: () => ({ rt: 1, lx: 1 }),
+      loop: () => ({ rt: 1, ly: 1 }),
+      slalom: (w) => ({ rt: 1, lx: Math.sin(w.t * 3), ly: 0.6 * Math.cos(w.t * 2) }),
+      brake: (w) => ({ rt: w.t < 4 ? 1 : 0, lt: w.t >= 4 ? 1 : 0, lx: 0.5 }),
+    };
+    const res = { tapes: {}, seen: 0, frames: 0, dist: Math.hypot(P.camBack, P.camUp) * CAM_K };
+    for (const [name, tape] of Object.entries(tapes)) {
+      const w = emptyWorld(9); w.drill = 'free'; w.h = newHull([0, 0, 0], [0, 0, -1]);
+      let seen = 0, fr = 0;
+      run(w, 8, (ww) => {
+        if (ww.t > 2.5) {
+          fr++; const pose = camPose(ww.h);
+          const hit = ww.rails.some((r) => r.kind === 'wake' && r.pts.some((p, i) => { const g = wakeGrow(r, i, ww.t); return g > 0.02 && ww.t - r.born[Math.min(i, r.born.length - 1)] < 1.5 && inView(pose, p, 3.4 * g, 16 / 9); }));
+          if (hit) seen++;
+        }
+        return tape(ww);
+      });
+      res.tapes[name] = 100 * seen / Math.max(1, fr); res.seen += seen; res.frames += fr;
+    }
+    res.seenPct = 100 * res.seen / Math.max(1, res.frames);
+    return res;
+  }
   function feelBatch() {
     const g = gameToday();
     return {
       rail: { game: withP(g, feelRail), yours: feelRail() },
       surf: { game: withP(g, feelSurface), yours: feelSurface() },
       vol: { game: withP(g, feelVolume), yours: feelVolume() },
+      cam: { game: withP(Object.assign({}, g, { wakeHide: 0 }), feelCamera), yours: feelCamera() },
     };
   }
 
@@ -1840,7 +1938,7 @@
     try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true }); } catch (e) { $('noGL').hidden = false; return null; }
     renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
     const scene = new THREE.Scene(); scene.background = new THREE.Color(0x030b0e); scene.fog = new THREE.Fog(0x030b0e, 300, 1500);
-    const cam = new THREE.PerspectiveCamera(70, 1, 0.3, 4000);
+    const cam = new THREE.PerspectiveCamera(P.camFov, 1, 0.3, 4000);
     scene.add(new THREE.HemisphereLight(0x9fe8ff, 0x10202a, 0.9));
     const sun = new THREE.DirectionalLight(0xffffff, 0.8); sun.position.set(200, 400, 100); scene.add(sun);
     // Fixed frames of reference: a floor grid far below and a seeded dust field.
@@ -1864,7 +1962,7 @@
     const gateG = new THREE.TorusGeometry(1, 0.06, 8, 40), gates = [];
     const tgG = new THREE.OctahedronGeometry(4), tgM = new THREE.MeshStandardMaterial({ color: 0xc8f7ff, emissive: 0x1a4a55 }), tgLit = new THREE.MeshStandardMaterial({ color: 0xc6ff5a, emissive: 0x4a7a00 }), targets = [];
     const spikeMesh = new THREE.InstancedMesh(new THREE.ConeGeometry(0.4, 4, 4), new THREE.MeshBasicMaterial({ color: 0xfff1a8 }), 400); spikeMesh.count = 0; scene.add(spikeMesh);
-    let camOff = null; const camUp = new THREE.Vector3(0, 1, 0), camFwd = new THREE.Vector3(0, 0, -1);
+    const camFeel = makeCamFeel(); let lastDrawT = null;
     // Prismscapes: one instanced mesh per scape, coloured by measured dimension or by owner.
     const unitBox = new THREE.BoxGeometry(1, 1, 1), scapeMeshes = []; let scapeKey = '', builtFor = null;
     const DIM_COL = [0x8a969c, 0x2fa9c9, 0x6fe0a0, 0xb48cff], m4 = new THREE.Matrix4(), col = new THREE.Color();
@@ -1913,14 +2011,15 @@
       for (const [id, m] of railMeshes) if (!live.has(id)) { scene.remove(m.mesh); m.mesh.dispose && m.mesh.dispose(); railMeshes.delete(id); }
       for (const rail of W.rails) {
         let m = railMeshes.get(rail.id); const count = rail.loop ? rail.pts.length - 1 : rail.pts.length;
-        if (m && m.ver === rail.ver) continue;
+        if (m && m.ver === rail.ver && !rail.vis) continue;
         if (!m || m.cap < count) {
           if (m) scene.remove(m.mesh);
           const cap = rail.kind === 'wake' ? 160 : count;
           m = { mesh: new THREE.InstancedMesh(boxG, rail.own ? mats.own : mats[rail.dom], cap), cap, ver: -1 };
           scene.add(m.mesh); railMeshes.set(rail.id, m);
         }
-        for (let i = 0; i < count; i++) { const p = rail.pts[i], t = rail.tan[i]; dummy.position.set(p[0], p[1], p[2]); dummy.lookAt(p[0] + t[0], p[1] + t[1], p[2] + t[2]); dummy.updateMatrix(); m.mesh.setMatrixAt(i, dummy.matrix); }
+        for (let i = 0; i < count; i++) { const p = rail.pts[i], t = rail.tan[i], g = Math.max(1e-3, wakeGrow(rail, i, W.t)); dummy.position.set(p[0], p[1], p[2]); dummy.lookAt(p[0] + t[0], p[1] + t[1], p[2] + t[2]); dummy.scale.setScalar(g); dummy.updateMatrix(); m.mesh.setMatrixAt(i, dummy.matrix); }
+        dummy.scale.setScalar(1);
         m.mesh.count = count; m.mesh.instanceMatrix.needsUpdate = true; m.ver = rail.ver;
       }
     }
@@ -1934,20 +2033,17 @@
       hull.position.set(h.p[0], h.p[1], h.p[2]); hull.quaternion.set(h.q[0], h.q[1], h.q[2], h.q[3]);
       scope.visible = !!h.ride && (SCHEMES[P.scheme | 0].aim !== 'scope' || h.xDown >= 0);
       if (h.surf && h.surf.hp && h.spin) { qa.set(h.spin[0], h.spin[1], h.spin[2], h.spin[3]); ball.quaternion.copy(hull.quaternion).invert().multiply(qa); } else ball.quaternion.identity();
-      // Camera per experience (round 3): UrchinCameraSettingsSO followOffset (0, up, -back), x2.4 for the lab hull. The
-      // OFFSET is smoothed in the hull's frame, never the position, so speed never opens a gap: a distance of 0 is truly 0.
-      const mode = h.surf ? 'surf' : h.ride ? 'rail' : h.vol ? 'vol' : 'fly', back = P[mode + 'CamBack'] * CAM_K, lift = P[mode + 'CamUp'] * CAM_K;
-      let Fc = F, Uc = U;
-      if (h.surf && h.surf.hp) { Fc = h.surf.head; const gu = norm(lerp3(h.surf.n, mul(h.surf.grav, -1), P.surfCamGravity)); Uc = len(gu) > 0.5 ? gu : h.surf.n; }
-      const wantOff = new THREE.Vector3(...add(mul(Fc, -back), mul(Uc, lift)));
-      if (!camOff) { camOff = wantOff.clone(); camFwd.set(F[0], F[1], F[2]); camUp.set(Uc[0], Uc[1], Uc[2]); }
-      camOff.lerp(wantOff, 1 - Math.exp(-6 / 60));
-      camFwd.lerp(new THREE.Vector3(...F), 1 - Math.exp(-(back < 1 ? 30 : 12) / 60)).normalize();
-      camUp.lerp(new THREE.Vector3(...Uc), 0.2).normalize();
-      cam.position.set(h.p[0] + camOff.x, h.p[1] + camOff.y, h.p[2] + camOff.z); cam.up.copy(camUp);
-      const LA = mode === 'surf' ? 12 : 30;   // on a surface, look just ahead so the hull and the curve both stay in frame
-      cam.lookAt(h.p[0] + camFwd.x * LA, h.p[1] + camFwd.y * LA, h.p[2] + camFwd.z * LA);
-      hull.visible = camOff.length() > 4.5;
+      // Camera (round 4): the game's, in every mode. UrchinCameraSettingsSO mode 0 is a fixed camera: hull + rotation x
+      // followOffset (0, 0.83, -6.67) x 2.4 for the lab hull, looking at the hull, up = the hull's up, no smoothing; then
+      // CameraFeel's G lag and neck tilt on top. Riding keeps the same distance (the game's close-in call is a no-op).
+      const pose = camPose(h), dtv = lastDrawT == null ? 0 : clamp(W.t - lastDrawT, 0, 0.05); lastDrawT = W.t;
+      const fe = camFeel.step(dtv, h.p, pose);
+      if (cam.fov !== P.camFov) { cam.fov = P.camFov; cam.updateProjectionMatrix(); }
+      cam.position.set(pose.pos[0] + fe.off[0], pose.pos[1] + fe.off[1], pose.pos[2] + fe.off[2]);
+      cam.up.set(pose.up[0], pose.up[1], pose.up[2]);
+      cam.lookAt(h.p[0] + fe.off[0], h.p[1] + fe.off[1], h.p[2] + fe.off[2]);
+      cam.rotateX(-fe.pitch * D2R); cam.rotateZ(fe.roll * D2R);
+      hull.visible = true;
       while (gates.length < W.gates.length) { const g = new THREE.Mesh(gateG, new THREE.MeshBasicMaterial({ color: 0xffd36e })); scene.add(g); gates.push(g); }
       gates.forEach((g, i) => { const gt = W.gates[i]; g.visible = !!gt; if (!gt) return; g.position.set(...gt.c); g.scale.setScalar(gt.r); g.lookAt(cam.position); g.material.color.setHex(i < W.gi ? 0x2a4a40 : i === W.gi ? 0xffd36e : 0x8a7440); });
       while (targets.length < W.targets.length) { const t = new THREE.Mesh(tgG, tgM); scene.add(t); targets.push(t); }
@@ -1958,8 +2054,8 @@
       renderer.render(scene, cam);
       placeLabels();
     }
-    function clearRails() { for (const [, m] of railMeshes) scene.remove(m.mesh); railMeshes.clear(); for (const g of gates) scene.remove(g); gates.length = 0; for (const t of targets) scene.remove(t); targets.length = 0; camOff = null; }
-    return { draw, clearRails, snapCam: () => { camOff = null; } };
+    function clearRails() { for (const [, m] of railMeshes) scene.remove(m.mesh); railMeshes.clear(); for (const g of gates) scene.remove(g); gates.length = 0; for (const t of targets) scene.remove(t); targets.length = 0; camFeel.reset(); lastDrawT = null; }
+    return { draw, clearRails, snapCam: () => { camFeel.reset(); lastDrawT = null; } };
   }
   let colourBy = lsGet('lab:' + LAB.name + ':colourBy', 'dim');
   R3 = initThree();
@@ -2094,10 +2190,10 @@
 
   function controlsPanel() {
     const box = el('div');
-    box.appendChild(el('p', 'hint', 'Round 3: the same controls everywhere (Same as flying), three experiences tuned on their own tabs. RAIL 1D is fast (round 2 assists on: it turns you round its bends, steer across it to roll over the edge). SURFACE 2D is a half-pipe marble: the floor you land on becomes down, your speed is yours, walls trade it for height and give it back. VOLUME 3D is flying: point near one of the network\'s lines and it gently carries you along it, LT rides it back. The flying camera has no z offset: it sits at the hull and looks down your nose.'));
-    const pr2 = el('p'); const bR2 = el('button', 'btn', 'Round 3 proposal'), bGame = el('button', 'btn', 'Game today');
+    box.appendChild(el('p', 'hint', 'Round 4: the game\'s camera in every mode (6.67 back, 0.83 up, hard-attached, with its G feel), your trail stays hidden until you are clear of it and then grows in behind the camera (the game\'s rule), so you never see the wake you are producing, and speed is the reward for riding: your own rail 225, your own surface up to 180, your own volume up to 112, flight 65; anything not yours slows you to 20. The three experiences from round 3 stand: RAIL 1D is fast (it turns you round its bends, steer across it to roll over the edge). SURFACE 2D is a half-pipe marble: the floor you land on becomes down, walls trade speed for height and give it back. VOLUME 3D is flying: point near one of the network\'s lines and it carries you along it, LT rides it back.'));
+    const pr2 = el('p'); const bR2 = el('button', 'btn', 'Round 4 proposal'), bGame = el('button', 'btn', 'Game today');
     const syncSliders = () => { for (const k in outputs) if (outputs[k].inp.isConnected) outputs[k].inp.value = P[k]; };
-    bR2.onclick = () => { for (const k of Object.keys(ROUND3)) setParam(k, ROUND3[k]); syncSliders(); };
+    bR2.onclick = () => { for (const k of Object.keys(ROUND4)) setParam(k, ROUND4[k]); syncSliders(); };
     bGame.onclick = () => { const g = gameToday(); for (const k of Object.keys(g)) setParam(k, g[k]); syncSliders(); };
     pr2.append(bR2, document.createTextNode(' '), bGame); box.appendChild(pr2);
     for (const S of [...SCHEMES].sort((a, b) => (b.chosen ? 1 : 0) - (a.chosen ? 1 : 0))) {
@@ -2129,12 +2225,20 @@
   }
 
   // Round 3: three experiences, each measured on its own terms (Feel tab; Prismscapes for every scape and element).
+  const FINDINGS4 = [
+    ['The game\'s Urchin camera is one fixed chase camera, and riding never pulls it in.', 'UrchinCameraSettingsSO is mode 0, a fixed camera: hard-attached 6.67 behind and 0.83 above the hull, looking at the hull, with no smoothing (its 0.2 s and 5/s smoothing only apply to a dynamic camera). GunVesselTransformer asks to pull the camera in while riding, but CameraManager.SetNormalizedCloseCameraDistance has its body commented out, so rails and scapes ride at the same 6.67. Lab rounds 1 to 3 got this wrong (they pulled in to 5 on a ride, and round 3 put the flying camera at the hull). Round 4 ports the game\'s camera in every mode, plus CameraFeel\'s G: the view lags a push by up to 6% of its distance (a 1.3 Hz spring) and tilts up to 1.5 deg of pitch and 3.5 deg of roll.', 'Feel: Camera; Flight tab (Camera distance, height, field of view, Camera feel)'],
+    ['You never see the trail you are producing: the game hides each prism until you are clear of it.', 'The Urchin lays its trail at the hull centre (VesselPrismController offset 0), but waitTillOutsideSkimmer keeps each new prism invisible for (skimmer 15 + prism 6) / speed, at most 2 s, and then it grows in at 5% a frame. By then it is 21 u behind you, and the camera is at 6.67. The lab drew every prism full-size the instant it was laid, which put your own wake in front of the camera on 86% of frames across five flight tapes. With the game\'s rule it is 0% flying straight, turning, looping and slaloming. Braking into reverse flies you back over the trail you just laid, so it shows then (54% of that tape), in the game too. No trail is laid while riding (the game lays nothing while attached).', 'Feel: Camera (Fresh wake on screen); Flight tab (Wake hides until clear)'],
+    ['Speed is the reward: all three rides now take the game\'s terrain speeds.', 'Your own rail is still 225 (3.5x flight). On your own surface the half-pipe tops out at BlockscapeFollower\'s friendly 300 x 0.6 = 180, and its pull, push and grip scale with (top / 90)^2 so you swing the same arcs, faster: your own gyroid ride reaches 217 u/s (round 3: 93), and pumping the 45 u test pipe reaches 89 (round 3: 60; a pipe that size limits a pump). In your own volume your speed rises from flight (65) toward 112 as a line carries you, and the pull turns harder in step so the path keeps its shape: Time quasicrystal mean 84 (top 107), nested gyroid 86. Anything not yours drags you toward HostileTerrainSpeed 20: the same quasicrystal as a rival averages 47. Guidance, bend and the ride back on LT are unchanged (68% / 12 deg / 1.0 u).', 'Feel: Surface, Volume; Rules (Speed is the reward); Surface 2D (Own-surface speed); Volume 3D (Own-volume speed)'],
+    ['Flora are another domain\'s, so riding them is a slog.', 'With flora counted as another domain\'s (the game\'s rule as the lab reads it), every flora rides at HostileTerrainSpeed 20, whether a rail, a surface or a volume: the quasicrystal as you find it averages 47 u/s, slower than flying. If flora should reward riding too, Rules > Flora count as yours runs them at your own speeds. That is your call.', 'Feel: Volume (Rival quasicrystal); Rules (Flora count as yours)'],
+    ['The faster half-pipe is as smooth per metre as round 3, but it rocks for longer.', 'Floor wobble on your own gyroid is 4.5 deg/s at 217 u/s against 1.9 at 93: about the same per metre travelled. Making the floor follow the prisms faster to match made it worse (8.4, and the pump flew off the pipe), so only the ride-height spring speeds up with you. Your own spawnable gyroid only just holds its ride height at 180 (error 0.97 against a limit of 1; it fails at 0.6 x 300 without the faster spring, passes at 0.4). The stronger pull also swings you faster: let go in the test half-pipe and it rocks 9 times and is still going after 12 s (round 3: 4, settled at 9.3 s). Rolling drag (Surface 2D) is the knob if that is too lively.', 'Feel: Surface (Rock, Gyroid); Prismscapes (Spawnable gyroid)'],
+    ['The Space volumes now pass, but only because flora slow you down.', 'Round 3\'s Space quasicrystal and nested gyroid drifted 7.5 to 10 u off the way back on LT. As another domain\'s flora they now drag you toward 20 u/s, and slow enough they pass (0.5 and 4.2 u). Count flora as yours and they are as fast as Time\'s, so the round 3 problem (one set of volume numbers does not fit every element) still stands.', 'Prismscapes (Space); Rules (Flora count as yours)'],
+  ];
   const FINDINGS3 = [
-    ['The flying camera now has no z offset, and it never trails.', 'UrchinCameraSettingsSO sits 6.67 behind (followOffset.z). Round 3 puts the flying camera AT the hull (0 behind, 0.83 up): you look down your own nose and the hull is hidden. The offset is smoothed in the hull\'s own frame, not as a world position, so speed never opens a gap behind you: 0 really is 0. Rails, surfaces and volumes each keep their own camera (Rail 1D, Surface 2D, Volume 3D tabs).', 'Felt only (Flight > Flying camera distance)'],
+    ['Round 3 put the flying camera at the hull (replaced in round 4 by the game\'s camera).', 'UrchinCameraSettingsSO sits 6.67 behind (followOffset.z). Round 3 puts the flying camera AT the hull (0 behind, 0.83 up): you look down your own nose and the hull is hidden. The offset is smoothed in the hull\'s own frame, not as a world position, so speed never opens a gap behind you: 0 really is 0. Rails, surfaces and volumes each keep their own camera (Rail 1D, Surface 2D, Volume 3D tabs).', 'Felt only (Flight > Flying camera distance)'],
     ['The game rides a surface and a volume as the same marble, and the marble is no half-pipe.', 'BlockscapeFollower has no gravity: the trigger sets your speed and letting go stops you dead (0 swings, at rest in 0.6 s across the test half-pipe). Pump at the lip and it wraps you round onto the BACK of the pipe (1.9 radii up, never leaving the floor). On your own gyroid at 300 u/s it is out of reach of its ground prism 64% of the time.', 'Feel: Surface, Game today'],
     ['The half-pipe marble rocks, pumps and carves.', 'The floor you land on becomes "down"; the floor itself is a smooth blend of every prism near you, and momentum is carried round its curve. Let go across the test half-pipe and it rocks you 4 times (0.67 of the way up the wall) before you settle. Pump with RT and you get air off the lip and land back in (1.24 radii). Carve with the stick held over and you circle up the walls and back, 100% on. RT pushes only on the floor, not up a wall, so walls always give your speed back. On the Time gyroid flora the floor is steady (wobble 1.9 deg/s, ride height within 0.2 u).', 'Feel: Surface, Your numbers'],
     ['Guided flight goes where you point and rides a line back on LT.', 'Inside a volume you keep flying with the same controls. Point within 30 deg of one of the network\'s lines (a strut\'s long axis, a sheet\'s plane, a block\'s bonds) and it turns you onto it at up to 70 deg/s, slower than you can turn yourself (90), and eases you into a lane 3 u off it; push the stick and it lets go. Through the Time quasicrystal: carried 68% of the time, 12 deg average from where you pointed, and LT brings you back within 0.9 u of the way you came. The nested gyroid carries you more (87%) and bends you more (23 deg): you follow its curving sheets.', 'Feel: Volume'],
-    ['Rails stay what they were: the fast one.', 'The grind on your own trail is 3.5x flight speed. With the round 2 assists the rail takes you round a bend hands-off (100%) and you roll over the edge in 0.9 s, to the underside in 1.6 s. Rails have their own camera now (the game\'s close distance, 5).', 'Feel: Rail'],
+    ['Rails stay what they were: the fast one.', 'The grind on your own trail is 3.5x flight speed. With the round 2 assists the rail takes you round a bend hands-off (100%) and you roll over the edge in 0.9 s, to the underside in 1.6 s.', 'Feel: Rail'],
     ['At Space and Mass sizes the volumes need their own numbers.', 'Space quasicrystal and nested gyroid, and the Mass nested gyroid: the reverse ride drifts 7.5-10 u off the way you came (Time: under 2), and the Space nested gyroid carries you only 50% of the time. Their prisms are twice as far apart, so one set of numbers does not fit every element. The Mass flora still read 0D (refused) or the wrong dimension, as in round 2.', 'Prismscapes: element matrix'],
     ['One Space gyroid plant would give two different rides.', 'The census reads 44% of a Space gyroid colony as 3D. Under the game\'s rule (each prism routed by its own census) touching those prisms would start guided flight and the rest the half-pipe, inside one plant. Rules > Route by the scape (proposal) gives the whole plant its majority ride. At Time every scape reads one dimension, so it changes nothing there.', 'Prismscapes: Kernel (Rules > Route by, 0 vs 1)'],
   ];
@@ -2161,7 +2265,9 @@
   ];
   function findingsPanel() {
     const box = el('div');
-    box.appendChild(el('h3', null, 'Round 3: three experiences, each tuned on its own'));
+    box.appendChild(el('h3', null, 'Round 4: the game\'s camera, your trail out of sight, speed as the reward'));
+    for (const [t, why, col] of FINDINGS4) { const f = el('div', 'find'); f.appendChild(el('b', null, t)); f.appendChild(el('p', null, why)); f.appendChild(el('p', null, 'Measured by: ' + col)); box.appendChild(f); }
+    box.appendChild(el('h3', null, 'Round 3: three experiences, each tuned on its own (its camera is replaced by the game\'s in round 4)'));
     for (const [t, why, col] of FINDINGS3) { const f = el('div', 'find'); f.appendChild(el('b', null, t)); f.appendChild(el('p', null, why)); f.appendChild(el('p', null, 'Measured by: ' + col)); box.appendChild(f); }
     box.appendChild(el('h3', null, 'Round 2: Same as flying, and the prismscapes'));
     for (const [t, why, col] of FINDINGS2) { const f = el('div', 'find'); f.appendChild(el('b', null, t)); f.appendChild(el('p', null, why)); f.appendChild(el('p', null, 'Measured by: ' + col)); box.appendChild(f); }
@@ -2200,6 +2306,12 @@
   // FEEL: the three experiences, each on its own terms, the game today against your numbers.
   let lastFeel = null;
   const FEEL_ROWS = {
+    cam: { title: 'Camera: the game\'s, and you never see your own wake', go: null, cols: ['Lab rounds 1-3 (wake drawn at once)', 'Round 4 = the game (hides until clear)'], rows: [
+      ['Camera distance u', (f) => f.dist.toFixed(1), 'The game\'s followOffset (0, 0.83, -6.67) x 2.4 for the lab hull. The same flying, grinding, rolling and in a volume.'],
+      ['Fresh wake on screen %', (f) => f.seenPct.toFixed(1), 'Five tapes (straight, hard turn, loop, slalom, brake to reverse): % of frames where a wake prism laid in the last 1.5 s is showing on screen. 0 = you never see the trail you are producing.'],
+      ['  hard turn / loop %', (f) => f.tapes.turn.toFixed(0) + ' / ' + f.tapes.loop.toFixed(0), ''],
+      ['  brake to reverse %', (f) => f.tapes.brake.toFixed(0), 'LT backs you up: you fly back over the trail you just laid, so it can come into view ahead of you (in the game too).'],
+    ] },
     rail: { title: 'Rail 1D: fast, a grind that feels good', go: null, rows: [
       ['Grind speed (x flight)', (f) => f.speedX.toFixed(1) + 'x', 'Your own trail at Time 0 over full-RT flight. Rails are the fast way.'],
       ['Bend hands-off %', (f) => f.handsOff.toFixed(0), 'A 200 u bend with the stick at rest: % of frames the nose stays on the rail. 100 = the rail takes you round.'],
@@ -2210,6 +2322,7 @@
       ['Exit error deg', (f) => f.exit.toFixed(0), 'Riding off the end hands off: angle between where you then fly and the rail\'s exit line.'],
     ] },
     surf: { title: 'Surface 2D: fun, a marble in a half-pipe', go: 'halfpipe', rows: [
+      ['Pump: top speed u/s', (f) => f.pump.vmax.toFixed(0), 'Fastest you go pumping your own test half-pipe. Speed is the reward: own surfaces run toward 180 (rail 225, flight 65).'],
       ['Rock: swings', (f) => String(f.rock.swings), 'Roll across the test half-pipe at 60 u/s and let go of everything: how many times it rocks you back before you settle. The game marble stops dead.'],
       ['Rock: height (x radius)', (f) => f.rock.peak.toFixed(2), 'How far up the wall that roll takes you (1 = the lip).'],
       ['Rock: settles after s', (f) => f.rock.settle == null ? 'never' : f.rock.settle.toFixed(1), 'When the rocking dies out at the bottom.'],
@@ -2220,6 +2333,8 @@
       ['Gyroid: ride height error u', (f) => f.ride.hoverErr.toFixed(2), 'Mean distance from the ride height while on the floor.'],
     ] },
     vol: { title: 'Volume 3D: closer to flying, the network helps you along', go: 'quasicrystal', rows: [
+      ['Quasicrystal: speed u/s (top)', (f) => f.quasicrystal.mode === 'current' ? f.quasicrystal.spd.toFixed(0) + ' (' + f.quasicrystal.spdMax.toFixed(0) + ')' : 'n/a', 'Mean speed through it, RT held (and the fastest). Your own volume carries you toward 112; flight is 65.'],
+      ['Rival quasicrystal: speed u/s', (f) => f.rival.mode === 'current' ? f.rival.spd.toFixed(0) : 'n/a', 'The same flora as another domain\'s: it drags you toward HostileTerrainSpeed 20. The reward is riding your own.'],
       ['Quasicrystal: guided %', (f) => f.quasicrystal.mode === 'current' ? f.quasicrystal.guidedPct.toFixed(0) : 'n/a: ' + f.quasicrystal.mode, '14 straight runs through it, RT held, hands off: % of the time a line is carrying you.'],
       ['Quasicrystal: bend deg (max)', (f) => f.quasicrystal.mode === 'current' ? f.quasicrystal.bend.toFixed(0) + ' (' + f.quasicrystal.bendMax.toFixed(0) + ')' : 'n/a', 'How far it took you from where you pointed, on average (and the worst run). Small = you go where you point.'],
       ['Quasicrystal: back on LT u', (f) => f.quasicrystal.mode === 'current' ? f.quasicrystal.rev.toFixed(1) : 'n/a', 'Ride a line out, pull LT: how far from the way you came you ride back.'],
@@ -2231,16 +2346,16 @@
   };
   function feelPanel() {
     const box = el('div');
-    box.appendChild(el('p', 'hint', 'Garrett, round 3: rails are fast, surfaces are fun, volumes are closer to flying with the network gently guiding you. Each is its own ride with its own tab of numbers (Rail 1D, Surface 2D, Volume 3D). This measures each on its own terms, the game today beside your numbers. Fly them: Go to the test half-pipe, the bowl, the gyroid, the quasicrystal and the nested gyroid from the header.'));
+    box.appendChild(el('p', 'hint', 'Garrett, round 4: the game\'s camera, you never see the trail you are producing, and speed is the reward for riding (rail 225, your own surface 180, your own volume up to 112, flight 65; anything not yours slows you to 20). Round 3: rails are fast, surfaces are fun, volumes are closer to flying with the network gently guiding you. This measures each on its own terms, the game today beside your numbers (as your own scapes). Fly them: Go to the test half-pipe, the bowl, the gyroid, the quasicrystal and the nested gyroid from the header.'));
     const p = el('p'), b = el('button', 'btn primary', 'Measure the three experiences'); p.append(b, el('span', 'hint', '  headless, about a second')); box.appendChild(p);
     const host = el('div'); box.appendChild(host);
     const fill = (F) => {
       host.replaceChildren();
-      for (const k of ['rail', 'surf', 'vol']) {
+      for (const k of ['cam', 'rail', 'surf', 'vol']) {
         const spec = FEEL_ROWS[k], h = el('h3', null, spec.title); host.appendChild(h);
         if (spec.go) { const g = el('button', 'btn', 'Go fly it'); g.onclick = () => goTo(spec.go); h.appendChild(document.createTextNode('  ')); h.appendChild(g); }
         const wrap = el('div', 'scroll'), t = el('table'); wrap.appendChild(t); host.appendChild(wrap);
-        const hr = el('tr'); for (const x of ['', 'Game today', 'Your numbers']) hr.appendChild(el('th', null, x)); t.appendChild(hr);
+        const hr = el('tr'); for (const x of [''].concat(spec.cols || ['Game today', 'Your numbers'])) hr.appendChild(el('th', null, x)); t.appendChild(hr);
         for (const [lbl, fn, tip] of spec.rows) {
           const tr = el('tr'), td0 = el('td', null, lbl); td0.title = tip; tr.appendChild(td0);
           for (const side of ['game', 'yours']) { let v; try { v = fn(F[k][side]); } catch (e) { v = '-'; } tr.appendChild(el('td', null, v)); }
@@ -2370,16 +2485,18 @@
   function aboutPanel() {
     const box = el('div');
     box.appendChild(el('p', null, LAB.name + ' · round ' + LAB.round + ' · ' + LAB.branch + ' · write-up ' + LAB.doc + ' · numbers read from ' + LAB.built + '.'));
+    box.appendChild(el('p', null, 'Round 4 (Garrett): use the game\'s camera settings and feel, never show the trail you are producing, and keep the camera back; speed on a trail is the reward for riding, so every ride takes its speed from the game\'s terrain speeds (your own fast, anything else slow).'));
     box.appendChild(el('p', null, 'Round 3 (Garrett): no z offset on the flying camera, and rails, surfaces and volumes become three experiences tuned on their own: rails fast, surfaces a half-pipe marble, volumes flight the network gently guides. Each has its own tab of numbers and its own camera, and the Feel tab measures each on its own terms.'));
     box.appendChild(el('p', null, 'Round 1 decided the rail scheme: Same as flying (Garrett). Round 2 decides two assists for it on a 1D rail (curve carry; carve or lean over the edge) and checks that the game\'s 2D and 3D prismscapes respect the dimension rules the Urchin rides by. Drills follow the element rule: Time is a race, Space destruction (Snipe crystals), Mass creation (ride the trail you laid). Charge (a dogfight) is NOT built: Burst has no aim to test.'));
     const ul = el('ul', 'hint');
     for (const t of [
-      'What this does NOT model: the game\'s colliders (latching is a distance test to the prism box), TrailFollower\'s Catmull-Rom spline and hole bridging (the lab interpolates vertex tangents), prism growth, stealing, Mend, Lime Sense, Turncoat and the energy volley.',
+      'What this does NOT model: the game\'s colliders (latching is a distance test to the prism box), TrailFollower\'s Catmull-Rom spline and hole bridging (the lab interpolates vertex tangents), prism growth on a scape, stealing, Mend, Lime Sense, Turncoat and the energy volley.',
       'Prismscapes are the lab\'s COPIES, built from the flora\'s numbers: the gyroid, Schwarz-P and nested sheets are blue-noise samples of the true level sets at the game\'s spacing, not the game\'s octagon tilings; the Borromean membrane is stood in for by three discs spanning the golden ellipses; the quasicrystal is an icosahedral cut-and-project lattice. Sizes and spacings are the game\'s; exact prism positions are not.',
       'The spatial index holds only prismscape prisms: rail prisms are not in it, so a marble never hops from a surface onto a rail here (in the game QuerySphere returns every prism).',
       'Riding a surface does not grow, restore or steal prisms (the payoff), and no prism withers or moves.',
       'Free-flight speed uses a lab exponential chase, not StepTowardTarget; boost, drift and impacts are absent.',
-      'The camera is a lab camera from UrchinCameraSettingsSO\'s offset, one per experience; CameraManager\'s smoothing and close-distance zoom are approximated. Its offset is smoothed in the hull\'s frame, so it never trails at speed.',
+      'The camera is the game\'s fixed camera (UrchinCameraSettingsSO mode 0) with CameraFeel\'s G lag and neck tilt; the hull-size G scaling, shake, kicks, impacts, drift rumble and the breath are not modelled, and the field of view is the lab\'s 60 deg (the player\'s setting in the game).',
+      'Trail prisms grow in (the game\'s waitTillOutsideSkimmer clearance, then 5% a frame), but the speed-shaped lay spacing, the boost gap and the turn flare are not modelled.',
       'The half-pipe marble and guided flight are LAB PROPOSALS: nothing like them is in the game yet. The game today rolls 2D and 3D as one marble (BlockscapeFollower, the "Game today" button). Guided flight reads each prism\'s shape from its scale; the game\'s colliders and the exact plate poses may differ.',
       'The test half-pipe and bowl are lab pieces for tuning the surface ride, not game content.',
       'The scripted pilots know each scheme perfectly (skilled) or with a 0.2 s reaction and wobble (rookie). They are not the game\'s AIPilot.',
@@ -2413,7 +2530,7 @@
     LAB, SHIPPED, SPEC, P, PLATFORM, VARIANTS, SCHEMES, COLS,
     set manualClock(v) { manualClock = !!v; }, get manualClock() { return manualClock; },
     tick(dt, n, raw) { dt = dt || DT; n = n || 1; for (let i = 0; i < n; i++) simStep(W, dt, raw || {}); render(); },
-    reset, runBatch, setParam, record, testsFor, goTo, ROUND3,
+    reset, runBatch, setParam, record, testsFor, goTo, ROUND3, ROUND4, camera: () => feelCamera(),
     feel: () => feelBatch(),
     elementMatrix: () => elementMatrix().map((row) => ({ flora: row.name, expect: DIM_SHORT[row.expect], cells: row.cells.map((r) => r.hist.map((v, i) => v ? DIM_SHORT[i] + ':' + v : '').filter(Boolean).join(' ') + (r.pass ? ' PASS' : ' FAIL')) })),
     checkScapes: (el) => checkAllScapes(el).map(({ sc, r }) => ({ scape: sc.name, planted: !!sc.planted, expect: DIM_SHORT[sc.expect], reads: r.hist.map((v, i) => v ? DIM_SHORT[i] + ':' + v : '').filter(Boolean).join(' '), kernel: r.kernels, kernelOK: r.kernelOK, normals: r.normals == null ? null : +r.normals.toFixed(0), islands: r.islands, lone: r.lone, stack: r.stackUp == null ? null : [+r.stackUp.toFixed(0), +r.stackNext.toFixed(0)], ride: r.ride, pass: r.pass })),
