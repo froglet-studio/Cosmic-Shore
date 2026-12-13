@@ -13,6 +13,7 @@
 'use strict';
 const { $, esc, BASE } = FA;
 const PREVIEW = !BASE;
+const PV_READ = PREVIEW && ['plan', 'initiate'].includes(FA.previewRole || 'initiate'); // the preview's Froglets and Frogs
 const ST = {
   current: { col: '#5bd38a', word: 'Newest build', long: 'Sent by the newest build', open: false },
   recent: { col: '#f7c948', word: 'Older builds', long: 'Seen this month, but not from the newest build', open: true },
@@ -32,7 +33,7 @@ async function get(p) {
 }
 async function state() {
   if (S.state) return S.state;
-  if (PREVIEW) return (S.state = { on: true, mayRead: true, sample: true });
+  if (PREVIEW) return (S.state = { on: true, mayRead: PV_READ, sample: true });
   try { S.state = await get('api/analytics'); } catch (_) { S.state = { on: false, mayRead: false }; }
   return S.state;
 }
@@ -66,7 +67,7 @@ function status(vid, id) {
     return last && Date.now() - last.ms < 120e3 ? { key: 'an-live', col: ST.current.col, word: 'Live now', open: false } : null;
   }
   if (vid !== 'data' || !id.startsWith('ev:')) return null;
-  if (PREVIEW && !S.ins && FA.A.recs.data) { S.state = S.state || { on: true, mayRead: true, sample: true }; S.ins = sampleIns(); }
+  if (PV_READ && !S.ins && FA.A.recs.data) { S.state = S.state || { on: true, mayRead: true, sample: true }; S.ins = sampleIns(); }
   const e = S.ins && S.ins.events && S.ins.events[id.slice(3)]; if (!e || !ST[e.status]) return null;
   return { key: 'an-' + e.status, ...ST[e.status] };
 }
@@ -105,7 +106,7 @@ async function card(vid, id) {
   if (!isEv && !isLive && !isTop) return;
   const st = await state(); if (FA.S.sel !== id) return;
   const box = document.createElement('section'); box.className = 'fa-an'; box.dataset.on = id;
-  const head = `<h3 class="cap">${isLive ? 'Live' : 'Froglet Analytics'}${st.sample ? ' <span class="fa-sample">Sample data</span>' : ''}</h3>`;
+  const head = `<h3 class="cap">${isLive ? 'Live' : 'Froglet Analytics'}${st.sample && st.mayRead ? ' <span class="fa-sample">Sample data</span>' : ''}</h3>`;
   if (!st.on) box.innerHTML = head + `<p class="fa-quiet">Froglet Analytics isn't connected to the atlas yet.</p>`;
   else if (!st.mayRead) { if (!isLive) return; box.innerHTML = head + `<p class="fa-quiet">Live data isn't open to your account.</p>`; }
   else if (isLive) { box.innerHTML = head + liveShell(st); }

@@ -41,7 +41,14 @@ function setTheme(k) {
 /* ------------------------------------------------------------------ data */
 const A = { atlas: null, views: [], byId: {}, recs: {}, loading: {}, find: null, kc: {}, w: {}, lay: {}, groups: {} };
 FA.A = A;
-async function getJSON(p) { const r = await fetch(BASE + p); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); }
+/* The claude.ai preview has no server, so who you are is picked there ("See it as", studio.js; Shombith, 2026-12-13:
+   "I wanna see how it looks with different roles"). A Guest then reads the guest-safe copy (_guest/), exactly what the
+   website's server hands a Guest. On the website this is always null and the server decides. */
+const PV_ROLE = BASE ? null : (new URLSearchParams(location.hash.slice(1)).get('as') || store.get('pvRole', 'initiate'));
+FA.previewRole = PV_ROLE;
+const VROOT = PV_ROLE === 'guest' ? '_guest/' : '';
+const vpath = (p) => (p.startsWith('views/') ? VROOT : '') + p;
+async function getJSON(p) { const r = await fetch(BASE + vpath(p)); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); }
 async function loadView(vid) {
   if (A.recs[vid]) return A.recs[vid];
   if (!A.loading[vid]) A.loading[vid] = (async () => {
@@ -605,7 +612,7 @@ $('#scrim').onclick = () => document.body.classList.remove('rail-on');
 async function loadFind() {
   if (A.find) return A.find;
   try {
-    const txt = await (await fetch(BASE + 'views/find.json.txt')).text();
+    const txt = await (await fetch(BASE + vpath('views/find.json.txt'))).text();
     const bin = Uint8Array.from(atob(txt.trim()), (c) => c.charCodeAt(0));
     const j = JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
     let prev = '';
@@ -642,7 +649,7 @@ document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#findwr
 
 /* ------------------------------------------------------------------ the address: #v=<map>&n=<node> */
 function writeHash() { if (!S.vid) { const w = S.world[S.world.length - 1]; history.replaceState(null, '', w && w !== 'froglet' ? `#w=${encodeURIComponent(w.replace(/^shelf:/, ''))}${S.mode && S.mode !== 'dynamic' ? '&m=' + S.mode : ''}` : S.mode && S.mode !== 'dynamic' ? `#m=${S.mode}` : '#'); return; } const id = S.focus[S.focus.length - 1]; history.replaceState(null, '', `#v=${encodeURIComponent(S.vid)}${id && !isGroup(id) && S.focus.length > 1 ? '&n=' + encodeURIComponent(id) : ''}${S.mode && S.mode !== 'dynamic' ? '&m=' + S.mode : ''}`); }
-function readHash() { const h = new URLSearchParams(location.hash.slice(1)); return { v: h.get('v'), n: h.get('n'), m: h.get('m'), w: h.get('w') }; }
+function readHash() { const h = new URLSearchParams(location.hash.slice(1)); return { v: h.get('v'), n: h.get('n'), m: h.get('m'), w: h.get('w'), welcome: h.has('welcome') }; }
 
 /* ------------------------------------------------------------------ first run: a welcome, a starting point, four tips */
 const PATHS = [
@@ -671,7 +678,7 @@ function intro() {
   };
 }
 const TIPS = [
-  { b: 'Tabs on the left', p: 'Everything is one world inside Froglet. Each tab flies you to a part of it: the game, how it is made, what happens next, who and when. Pick a map beside it to fly there. Press the open tab again to fold the list away.', at: () => { const r = $('#shelves').getBoundingClientRect(); return r.width ? { x: r.right + 12, y: r.top + 10 } : { x: 12, y: 80 }; } },
+  { b: 'Tabs on the left', p: 'Everything is one world inside Froglet. Each tab flies you to a part of it: the game, how it is made, what happens next, who and when. Pick a map beside it to fly there. Press the open tab again to fold the list away.', at: () => { const r = $('#rail').getBoundingClientRect(); return r.width && r.right > 0 ? { x: r.right + 12, y: r.top + 90 } : { x: 12, y: 80 }; } },
   { b: 'The studio', p: 'Our games, the chat and the people are in these tabs. The chat and the people are for Tadpoles and up.', at: () => { const r = $('#studio').getBoundingClientRect(); return r.width ? { x: r.right + 12, y: r.top } : { x: 12, y: 80 }; } },
   { b: 'Zoom without end', p: 'Scroll or pinch to zoom. Every circle opens into the next layer, out to all of Froglet and in to a single line. A dashed circle is a door to the same thing somewhere else, in any map; follow it and keep going. Click to read; Escape goes up.', at: () => { const r = $('#stage').getBoundingClientRect(); return { x: r.left + r.width / 2 - 150, y: r.top + r.height * 0.62 }; } },
   { b: 'Search everything', p: 'Press / and type any name: a vessel, a system, a person, a decision. It searches every map at once.', at: () => { const r = $('#findwrap').getBoundingClientRect(); return { x: r.left, y: r.bottom + 10 }; } },
@@ -679,6 +686,7 @@ const TIPS = [
 ];
 function coach(i) {
   const c = $('#coach'); if (i >= TIPS.length) { c.hidden = true; return; }
+  if (c.parentNode !== document.body) document.body.appendChild(c); // over the rail and the map alike (a tip sat under the drawer)
   const t = TIPS[i], at = t.at(), sr = $('#stage').getBoundingClientRect();
   c.innerHTML = `<span class="cap">Tip ${i + 1} of ${TIPS.length}</span><b>${esc(t.b)}</b><p>${esc(t.p)}</p><div class="row"><button class="linkish" type="button" data-end>End tour</button><button class="cta" type="button" style="height:36px">${i + 1 < TIPS.length ? 'Next' : 'Done'}</button></div>`;
   c.hidden = false;
@@ -708,7 +716,7 @@ FA.start = async function start() {
     const vid = h.v && A.byId[h.v] ? h.v : last && A.byId[last.vid] ? last.vid : A.byId.onboarding ? 'onboarding' : A.views[0].id;
     await openView(vid, h.v ? h.n : last && last.vid === vid ? last.id : null);
   }
-  if (seen < 2 && !h.v) intro();
+  if ((seen < 2 || h.welcome) && !h.v) intro();
   FA.audio && FA.audio.init();
 };
 })();

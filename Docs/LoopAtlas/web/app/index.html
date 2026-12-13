@@ -243,6 +243,18 @@ html.th-nacre #intro{background:radial-gradient(90% 80% at 50% 50%,color-mix(in 
 #me .who .role{margin-top:2px;padding:2px 5px 1px;font-size:8.5px}
 #me .menu{position:absolute;right:0;top:46px;min-width:210px;padding:6px;display:grid;gap:2px;background:color-mix(in srgb,var(--bg2) 94%,transparent);border:1px solid var(--ln);backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
 #me .menu[hidden]{display:none}
+/* the preview's "See it as" (studio.js pvSwitch; never on the website) */
+#me .pvas{position:relative;order:-1}
+#me .pvas>.btn{height:40px;font-size:10.5px;border-color:color-mix(in srgb,var(--a3) 55%,var(--ln))}
+#me .pvas>.btn b{color:var(--a3);margin-left:6px}
+@media (max-width:760px){#me .pvas>.btn{padding:0 9px}#me .pvas>.btn span{display:none}#me .pvas>.btn b{margin:0}}
+#me .pvmenu{position:absolute;right:0;top:46px;z-index:6;min-width:200px;padding:6px;display:grid;gap:2px;background:color-mix(in srgb,var(--bg2) 94%,transparent);border:1px solid var(--ln);backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#me .pvmenu[hidden]{display:none}
+#me .pvmenu .cap{padding:8px 8px 6px;font-size:10px}
+#me .pvmenu button{display:block;padding:9px 8px;text-align:left;color:var(--tx);font-size:13px}
+#me .pvmenu button:hover{background:var(--sf2)}
+#me .pvmenu button[aria-current=true]{color:var(--a3)}
+#me .pvmenu button[data-r=welcome]{border-top:1px solid var(--ln);margin-top:4px;color:var(--tx2)}
 #me .menu .cap{padding:8px 8px 6px;font-size:10px;text-transform:none;letter-spacing:.04em}
 #me .menu a,#me .menu button{display:block;padding:9px 8px;text-align:left;color:var(--tx);text-decoration:none;font-size:13px;border-radius:2px}
 #me .menu a:hover,#me .menu button:hover{background:var(--sf2)}
