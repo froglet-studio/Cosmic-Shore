@@ -40,7 +40,7 @@ namespace CosmicShore.Gameplay
     /// </summary>
     [DefaultExecutionOrder(-100)]   // puppets take their pose before their own Update files the body prisms
     [RequireComponent(typeof(Cell))]
-    public class FaunaPopulationSync : NetworkBehaviour
+    public partial class FaunaPopulationSync : NetworkBehaviour
     {
         [SerializeField] Cell cell;
 
@@ -452,6 +452,9 @@ namespace CosmicShore.Gameplay
                         record.Fauna.ApplyReplicatedBodyPrismLoss(loss.PrismIndex, killer);
                     break;
                 }
+                default:
+                    ServerOnS5Request(sender, (FaunaStreamRequest)kind, reader);   // FaunaPopulationSync.S5.cs
+                    break;
             }
         }
 

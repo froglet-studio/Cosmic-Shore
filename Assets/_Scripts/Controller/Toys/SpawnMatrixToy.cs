@@ -27,7 +27,7 @@ namespace CosmicShore.Gameplay
     /// replicates to the whole party. It is despawned with every other AI on the way out of the
     /// menu (SceneLoader.ClearPlayerVesselReferences).
     /// </summary>
-    public sealed class SpawnMatrixToy : Toy, IToyShellSurface
+    public sealed class SpawnMatrixToy : Toy, IToyShellSurface, IEcologyPopulationRelease
     {
         /// <summary>The three things this toy can release. Order is the kingdom row, left to right.</summary>
         enum Kingdom { Fauna = 0, Flora = 1, Vessels = 2 }
@@ -39,7 +39,23 @@ namespace CosmicShore.Gameplay
         // The hangar's offer, resolved from the definition (or the shared curated default).
         readonly List<VesselClassType> _offeredVessels = new();
 
-        public void Configure(SpawnMatrixToyDefinitionSO definition) => _def = definition;
+        public void Configure(SpawnMatrixToyDefinitionSO definition)
+        {
+            _def = definition;
+            // In a party, a guest's press is released here on the host (EcologyToyRelay, S5).
+            EcologyToyRelay.RegisterPopulationHost(this);
+        }
+
+        // ── A guest's press, released on the host (S5, Docs/ECOSYSTEM_NETWORK_SYNC.md §3.9) ──
+
+        Cell IEcologyPopulationRelease.ReleaseCell => Cell.FindCellContaining(transform.position);
+
+        bool IEcologyPopulationRelease.ReleasePopulationOnHost(ScriptableObject authored, Domains domain) => authored switch
+        {
+            FaunaConfigurationSO fauna => SpawnFaunaVariant(fauna, domain) != null,
+            FloraConfigurationSO flora => SpawnFloraVariant(flora, hostRelease: true) != null,
+            _ => false,
+        };
 
         static readonly Element[] Elements = { Element.Charge, Element.Mass, Element.Space, Element.Time };
 
@@ -343,6 +359,7 @@ namespace CosmicShore.Gameplay
         protected override void OnDestroy() // teardown with the toybox
         {
             base.OnDestroy();
+            EcologyToyRelay.UnregisterPopulationHost(this);
 
             foreach (var mesh in _iconMeshes)
                 if (mesh) Destroy(mesh);
@@ -398,13 +415,24 @@ namespace CosmicShore.Gameplay
         /// and the old fallback - the crystal / the cell centre - is where every release piled
         /// up, so it hatches at a fresh random point in the cell's open water instead.</para>
         /// </summary>
-        Transform SpawnFaunaVariant(FaunaConfigurationSO config)
+        Transform SpawnFaunaVariant(FaunaConfigurationSO config, Domains? hostReleaseDomain = null)
         {
             // Resolve the cell from the toy's anchor (always inside the membrane).
             var cell = Cell.FindCellContaining(transform.position);
             if (!cell)
             {
                 CSDebug.LogWarning("[SpawnMatrix] No cell contains the toy - cannot spawn fauna.");
+                return null;
+            }
+
+            // A party GUEST never originates a streamed species: it asks the host, which runs this same release with the
+            // guest's colour, and the population reaches every peer on the cell's stream (S5).
+            Domains domain = hostReleaseDomain
+                             ?? Context?.GameData?.LocalPlayer?.Vessel?.VesselStatus?.Domain ?? cell.ControllingDomain;
+            if (!hostReleaseDomain.HasValue && EcologyToyRelay.TryAskHost(cell, config, domain, null, population: true))
+            {
+                if (CSDebug.IsVerbose(CSLogChannel.ToyBox))
+                    CSDebug.LogVerbose(CSLogChannel.ToyBox, $"[SpawnMatrix] Asked the host to release {config.name} ({domain}).");
                 return null;
             }
 
@@ -425,7 +453,6 @@ namespace CosmicShore.Gameplay
                 : TryPointAheadOfPilot(cell, out var ahead) ? ahead
                 : CellLifeSpawnerBase.RandomPointInCytoplasm(cell);
 
-            Domains domain = Context?.GameData?.LocalPlayer?.Vessel?.VesselStatus?.Domain ?? cell.ControllingDomain;
             int spawned = 0;
             Transform first = null;
             for (int i = 0; i < count; i++)
@@ -457,12 +484,20 @@ namespace CosmicShore.Gameplay
         /// clumped every plant at the toy and, for the threat flora, put them outside the
         /// grove their whole behaviour is built around.
         /// </summary>
-        Transform SpawnFloraVariant(FloraConfigurationSO config)
+        Transform SpawnFloraVariant(FloraConfigurationSO config, bool hostRelease = false)
         {
             var cell = Cell.FindCellContaining(transform.position);
             if (!cell)
             {
                 CSDebug.LogWarning("[SpawnMatrix] No cell contains the toy - cannot spawn flora.");
+                return null;
+            }
+
+            // A party guest asks the host (S5): the plants arrive as the host's replicated slots.
+            if (!hostRelease && EcologyToyRelay.TryAskHost(cell, config, cell.ControllingDomain, null, population: true))
+            {
+                if (CSDebug.IsVerbose(CSLogChannel.ToyBox))
+                    CSDebug.LogVerbose(CSLogChannel.ToyBox, $"[SpawnMatrix] Asked the host to plant {config.name}.");
                 return null;
             }
 
@@ -531,6 +566,8 @@ namespace CosmicShore.Gameplay
 
             var clone = Instantiate(authored);
             clone.name = authored.name;
+            // On the wire the clone IS the authored species (the stream and the slot list name it by the catalog).
+            EcologySpeciesCatalog.RegisterLineageClone(clone, authored);
             // The matrix is the tuning BENCH: a station spawns the EXACT variant it shows, so
             // the cell's element spread must not re-roll it here.
             switch (clone)

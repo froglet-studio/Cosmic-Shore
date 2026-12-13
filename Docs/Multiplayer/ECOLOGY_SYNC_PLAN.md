@@ -33,18 +33,19 @@ Classes in play. Fauna: `LightFauna` (+ `GrownFauna`, `ShapeshifterFauna`), `Boi
 `BreathingCrystalFlora`, `MandelbulbFlora`, `NestedGyroidFlora`, `PhyllotacticFlora`, `PhysarumSclerotium`,
 `SnapTrapFlora`.
 
-## 0.1 Where it stands at integration (2026-12-13, `claude/gracious-johnson-apjdmy` `e58daf48a6`, protocol 53)
+## 0.1 Where it stands at integration (2026-12-13, `claude/gracious-johnson-apjdmy`, S1-S5 merged, protocol 54)
 
 | Part | State |
 |---|---|
 | **The lava lamp** | Menu_Main's Cell is a networked cell (S1): NetworkObject, `CellNetworkSync` (host decides the config, `hostDecidesConfig`), `FloraNetworkSync`, `FaunaPopulationSync`. A guest waits for the host's config at boot (10 s fallback) and rebuilds its cell's life from the host's on join and on every swap; a guest's Cell Selector asks the host |
 | Fauna transport | ONE batched stream per cell (S2, `FaunaPopulationSync`): reliable births/deaths/losses/extra state, 12-byte poses at 4 Hz, a full snapshot for a late joiner. No creature prefab carries a NetworkObject |
 | Species naming | `EcologySpeciesCatalog` (310 fauna, 320 flora at stable indices), generated append-only and gated |
-| Fauna opted in | **265 of 310** configs: every `LightFauna`, `GrownFauna`, `Boid`, `BeeFauna` species (S2), the shapeshifters' cell configs and the worm colony (S4) |
+| Fauna opted in | **282 of 310** configs: every `LightFauna`, `GrownFauna`, `Boid`, `BeeFauna` species (S2), the shapeshifters' cell configs and the worm colony (S4), the swarm and NCA configs (S5) |
 | Flora opted in | **All 320** (S3: `NetworkSynced` defaults on). Placement, domain and element replicate; growth stays each peer's own |
 | Shapeshifters | Form on channel 16, decided by the host, applied by puppets through the same code (S4) |
 | Colonies | The kaiju's and the worm colony's topology on channel 17 (S4) |
-| Virtual-body fauna, toy-released life | **S5, on `claude/ecosync-s5-virtual-fauna`, HELD**: it edits Shombith's Home hub and Toybox lane (`SpawnMatrixToy.cs`, `Microscene.cs`, new `EcologyToyRelay.cs`), so `approvals.py check` exits 2. Yash decides |
+| Virtual-body fauna | The swarm (its anchor streamed, its census on channel 18) and the NCA creature (its pose, wounds and age) fly on the stream (S5, merged 2026-12-13 on Yash's go). Kept local, with the reason in `ECOSYSTEM_NETWORK_SYNC.md` §3.8: builder colonies, substrate populations, the two managers, Tandava's directed swarms |
+| Toy-released life | A guest's Spawn Matrix press and the conveyor's releases ask the host (`EcologyToyRelay`); a lineage clone is named through the catalog (S5). Edits Shombith's Home hub and Toybox lane: approval queued |
 | Bandwidth | About 51 B per creature per second; ~61 KB/s per guest at Wildlife Liberation's cap of 1,198 (computed from the wire structs, not measured) |
 | Verified | `unity_refcompile` 0 errors in project code; catalog, shapeshifter, generated-asset and scene generator checks; the shapeshifter harness. **Not run: a Unity compile, the EditMode suites, any MPPM test** (`Docs/UNITY_VERIFICATION_CHECKLIST.md`, the S1-S4 entries) |
 | **Rechecked 2026-12-13** (`claude/ecosync-recheck`) | Two blockers and eleven smaller seam bugs found and fixed; the replication code now runs headless (`Tools/Build/ecology_sync_harness`, 99 of 99, a ship gate). Still not compiled in Unity or played. Report: [`ECOLOGY_SYNC_RECHECK.md`](ECOLOGY_SYNC_RECHECK.md). The one editor run: the first entry of `Docs/UNITY_VERIFICATION_CHECKLIST.md` |
@@ -400,6 +401,57 @@ nothing was played or MPPM'd.
 - **S6:** keep 53 (or higher) and every history entry. The shapeshifter skill's rule 10 now describes the networked
   contract. `Docs/Studios/SHAPESHIFTERS.md` still says the shapeshifters are not replicated; it is Garrett's record,
   so ask him before editing it.
+### S5, the virtual-body fauna and toy-released life (`claude/ecosync-s5-virtual-fauna`, 2026-12-13)
+
+**What landed** (design: `Docs/ECOSYSTEM_NETWORK_SYNC.md` §3.8 virtual bodies, §3.9 toys; protocol **54**, history
+entry written):
+- **The swarm and the NCA creature ride the stream** (`FaunaNetworkSync.StreamFlies`, widened in its own
+  `StreamFliesVirtualBody` helper so S4's line is untouched). Opted in, generators included: the Swarm cell's three
+  swarms, the 13 Spawn Matrix bench swarms (cloned from them by `author_spawn_matrix_roster.py`), the NCA lizard.
+  - A swarm's ANCHOR is a stream creature; its census (`VirtualBodyCensus`, 13 B) rides channel 18 on change, at most
+    2 Hz. A puppet seeds the host's count, swims to the streamed anchor, grazes without banking, sheds through the
+    ordinary victim path while it holds more and is funded to lay while it holds fewer. Members are each peer's own
+    motion (the flora rule applied to a population); no member is dropped (LOCKED rule).
+  - An NCA creature's pose is streamed; its open wounds (`NcaScarSet`, 4 + 7 B a wound) and the network's age ride
+    channel 18. A puppet holds exactly the host's wounds; a late joiner pre-grows to the host's age.
+  - A guest's kill (swarm) or bite (NCA) is reported to the host: `FaunaStreamRequest.VirtualLoss` (3). The swarm
+    host sheds its nearest member of that element without credit (the guest's own kill credited once); the NCA host
+    takes the bite with the killer's name.
+  - `SwarmTadpoleFauna` is the swarm's body (proxies, never streamed). Channel 17 is not used by S5.
+- **Kept local, written down with what it would take** (§3.8): `BuilderColonyFauna` (its body is each peer's own
+  stolen prisms, which have no network identity), `SubstrateFauna` + `SubstrateAgentFauna` (one cell-wide core that
+  decides in-core predation; needs a "follow" mode), `BoidManager` / `LightFaunaManager` (no multiplayer consumer,
+  members have no config), Tandava's two directed swarms (a per-peer director).
+- **Toy-released life through the host**: `FaunaStreamRequest.ToyRelease` (4), `EcologyToyRelay`. A guest's Spawn
+  Matrix press runs the host's Spawn Matrix population release (`IEcologyPopulationRelease`) in the guest's colour; a
+  guest's conveyor scene asks for each creature (at its point) and plant. The Spawn Matrix lineage clone is named on
+  the wire by its authored config (`EcologySpeciesCatalog.RegisterLineageClone`). The guest-asks rule mirrors the
+  spawner's client gate (a test holds it).
+- **Flora outside a profile**: dropped from S5 on the parent's word; S2 filled `FloraNetworkSync.TryCatalogIndex` /
+  `CatalogConfigAt` through the cell's `FaunaPopulationSync.Catalog`, with no scene wiring. S5 adds only the catalog
+  alias that names a Spawn Matrix lineage clone, so the toy's plants replicate too.
+- **The four client gates S2 named** now use `ComputeClientSkipsSeeding(..., FaunaPopulationSync.Streams(cell))`
+  (fauna) and `FloraNetworkSync.CanReplicate` (the Angler's flora seeds). Approvals queued for Garrett.
+- Files touched outside S5's own: `FaunaStreamWire.cs` (two enum members, a doc line), `FaunaPopulationSync.cs`
+  (`partial`, one `default:` case; S5's code is in `FaunaPopulationSync.S5.cs`), `EcologySpeciesCatalog.cs` (the
+  clone alias), `NcaVoxelCore.cs` (`ReplaceScars`), `FaunaNetworkSync.cs` (StreamFlies).
+
+**Untested.** No editor here: not compiled in Unity, `VirtualBodyWireTests` (16) compiled but not run, nothing played.
+Proven headless: `unity_refcompile` player and editor (0 errors in project code), the catalog, NCA, roster and flora
+sync generator checks, `check_console_logging`, `check_using_directives`, `check_network_prefab_hashes`;
+`check_agent_first` reports exactly the base's findings. `author_swarm_fauna.py --check` fails on four
+`Swarm*FaunaConfig.asset` files on the base too (not the flipped configs). `ship/gates.sh` fails on the five base gates (doc_summaries, card_short_lines, colour_trace SwarmFauna, colour_grade, pilot portrait drift) plus two not S5's: `author_shapeshifter_cell.py --check` (S4's, S2's hand-off) and `generated_assets` (the Skim Race shark config no profile lists). MPPM steps: the S5 entry in
+`Docs/UNITY_VERIFICATION_CHECKLIST.md` (a swarm cell with a guest, the Spawn Matrix by host and by guest, the
+conveyor on a guest, a late joiner).
+
+**What the next slices need.**
+- **S4**: `StreamFlies` now ends in `|| StreamFliesVirtualBody(prefab)`; widen it for the shapeshifter on the
+  `prefab is not ShapeshifterFauna` clause. Channel 17 is all yours. On the protocol merge keep the higher number
+  (54) and both history entries.
+- **S6**: a swarm whose host goes extinct removes its anchor after `ExtinctLingerSeconds`; a guest that still holds
+  members then loses them without a wither (the census normally drains them first). If MPPM shows it, delay the
+  Remove of a virtual-body anchor until its census is empty on every guest.
+- **Builders / substrate** (whoever takes them): §3.8's "what it would take" is the brief.
 
 ### Recheck (`claude/ecosync-recheck`, 2026-12-13)
 
