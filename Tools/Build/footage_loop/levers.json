@@ -697,6 +697,9 @@
     {
      "card_logo": true,
      "card_s": 3.0
+    },
+    {
+     "card_logo": true
     }
    ],
    "hypothesis": "End on the game's logo with the line under it, not plain text on black (TG 1.4: title plus one line).",
@@ -712,6 +715,10 @@
     "climax_hole"
    ],
    "variants": [
+    {
+     "climax_freeze": 0.4,
+     "hole_s": 0.5
+    },
     {
      "climax_freeze": 0.5,
      "hole_s": 0.6
