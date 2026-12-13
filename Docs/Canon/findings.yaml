@@ -739,11 +739,13 @@ findings:
     evidence:
       - {id: f:Docs/BeforeTheSky/README.md, at: '2026-12-13', says: 'Space will subtract material from the environment.'}
       - {id: f:Docs/Lore/HyperSea/ETHERION_LAWS.md, at: '2026-11-01', says: 'Space is how much room; compression shows less of the property.'}
+      - {id: f:Docs/BeforeTheSky/README.md, at: '2026-12-13', says: 'Garrett: in Cosmic Shore Space is also tied to the player''s ability to reduce enemy mass.'}
     targets: [law:element-grammar, lore:before-the-sky, E:Space]
     suggest: >-
       Widen the grammar's Space from "reach" to "room": in the sea it reaches further, on land it makes room by taking
       matter away. Garrett decides.
     check: null
+    resolution: {state: met, at: '2026-12-13', note: 'Garrett: in Cosmic Shore Space is also tied to the player''s ability to reduce enemy mass, so subtracting material on land is the same meaning. No departure; before-the-sky docs/VISION.md section 9.2 updated.', prs: []}
 
   - id: finding:etherion-two-models
     title: Two etherion physics are on file, and a contraption game has to build on one

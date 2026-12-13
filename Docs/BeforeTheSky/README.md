@@ -19,7 +19,7 @@ Everything here is design (rules and mechanics), not canon; `Docs/Canon/OWNERSHI
   supersedes the 12 December handoff's "don't lean on the HyperSea games" for structure (`finding:bts-alone-vs-shared`).
 - **Vessels** are many, each with its own kit, built by the Terminal, and use Cosmic Shore's visual cues. A kit has four
   abilities: **Mass** adds material to the land (a ramp, a liquid, terrain deformed into a ramp), **Time** enhances the
-  vessel's maneuvering, **Space** subtracts material (`finding:space-subtracts-on-land`), **Charge** attacks vehicles
+  vessel's maneuvering, **Space** subtracts material (as in Cosmic Shore, where Space is also tied to reducing an enemy's mass; Garrett, 2026-12-13; `finding:space-subtracts-on-land`, answered), **Charge** attacks vehicles
   and lifeforms.
 - **Every flora, fauna and person on Tumult is a triple hybrid**; people are one third human. **Pets** are triple
   hybrids with no human, follow the player and have physical and ethereal abilities by the same system.
