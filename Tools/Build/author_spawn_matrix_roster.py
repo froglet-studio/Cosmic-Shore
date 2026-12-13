@@ -164,6 +164,11 @@ FAUNA = [
     ("Heron", [f"Lifeforms/Heron Fauna {e}.asset" for e in ELEMENTS]),
     ("Copepod", [f"Lifeforms/Copepod Fauna {e}.asset" for e in ELEMENTS]),
     ("Tern", [f"Lifeforms/Tern Fauna {e}.asset" for e in ELEMENTS]),
+    # the murmuration bodies and flocks (Tools/Build/author_murmuration_cell.py, 2026-12-13): approved lab flock rules
+    ("Swift", [f"Lifeforms/Swift Fauna {e}.asset" for e in ELEMENTS]),
+    ("Dragonfly", [f"Lifeforms/Dragonfly Fauna {e}.asset" for e in ELEMENTS]),
+    *[(flock, [f"Cell Configs/Murmurations Cell/Murmuration {flock} Fauna {e} Config Data.asset" for e in ELEMENTS])
+      for flock in ("Spindle Swifts", "Kite Tail", "Hourglass Swarm", "Flashburst")],
 ]
 
 FLORA = [
@@ -173,6 +178,9 @@ FLORA = [
     *[(n, lifeform_set(n)) for n in
       ("MossCampion", "Saxifrage", "Llareta", "Haircap", "StarMoss", "PixieCup", "MapLichen", "BeardLichen",
        "ReindeerLichen", "RockJasmine", "RockTripe", "GlacierMouse")],
+    # the lab flora Garrett approved from the triage page (Tools/Build/author_lab_flora_assets.py, 2026-12-13):
+    # untested, also in the Untested Lifeforms cell
+    *[(n, lifeform_set(n)) for n in ("GiantKelp", "VeilLantern")],
     # the Swarm cell grows no Mass forest since the element law armoured Mass (Docs/ECOSYSTEM.md 65.7: its whale band
     # grazes Time), so the cell's row is its Space and Time forks; the canonical Borromean row still offers Mass
     ("Swarm Borromean", [
@@ -314,6 +322,12 @@ DESCRIPTIONS = {
     "Heron": "A wading hunter with a spear bill straight ahead and three tall stilt spars thrown wide. It waits, then stabs. Untested: each element is its own body.",
     "Copepod": "A teardrop drifter held between two enormous sideways feelers; it hangs still, then jumps. Untested: each element is its own body.",
     "Tern": "A long-reach grazer that is all wing and fine lattice: four long swept wings and a forked tail. Untested: each element is its own body.",
+    "Swift": "The sprinter of a murmuration: a short cigar of light with three crescent blades and a forked tail. Untested.",
+    "Dragonfly": "A tandem-winged darter: four glassy vanes across a bright hub and a long straight tail. It hangs, then dashes. Untested.",
+    "Spindle Swifts": "A flock of swifts in twin whirlpools spinning against each other, trading birds through the waist. Release several.",
+    "Kite Tail": "A flock of dragonflies: a dense head chasing a lure and a long tail that replays the head's path. Release several.",
+    "Hourglass Swarm": "A flock of terns that parts round a vessel like an hourglass, then pours back into one. Release several.",
+    "Flashburst": "A school of QuadFish: a tight silver ball that bursts outward from a vessel, then snaps back. Release several.",
     "MossCampion": "An untested alpine plant: A tight hemispherical dome dotted with flowers: many short tips fanned wide, a small whorl at every node and a flower crown on each tip. Each element is its own plant.",
     "Saxifrage": "An untested alpine plant: A mound of small rosettes: five short stalks fanned out, each opening a cupped rosette of seven leaves at every node. Each element is its own plant.",
     "Llareta": "An untested alpine plant: A lumpy noise-displaced dome mat: dense low forking with stubby jittered prisms and no whorls, wandering in every direction. Each element is its own plant.",
@@ -326,6 +340,8 @@ DESCRIPTIONS = {
     "RockJasmine": "An untested alpine plant: A phyllotaxis dome of florets: nine short shoots fanned into a dome, a small whorl at every node turned by a near golden twist and a floret crown on every shoot. Each element is its own plant.",
     "RockTripe": "An untested alpine plant: A wavy leathery disc on a stub: a stub of three segments carrying one wide disc of seven broad jittered blades held almost flat. Each element is its own plant.",
     "GlacierMouse": "An untested alpine plant: A free-rolling moss ball: fourteen tips thrown out on every side of its axis, wandering and wearing small whorls, so the plant is a fuzzy puff. Each element is its own plant.",
+    "GiantKelp": "An untested reef plant from the NCA lab: A tall swaying stipe with alternating golden blades: one thin stalk ten nodes high, one broad flat blade at every node, each turned almost half a turn from the last. Each element is its own plant.",
+    "VeilLantern": "An untested glowing fungus from the NCA lab: A small cap with a lace skirt hanging below it: three rings of ten thin strands pitched steeply down, widening as they go. Each element is its own plant.",
     "Bee": "A pollinator. It eats no plants: it makes the plants it visits, of every colour, grow faster. Released "
            "on its own it pollinates wherever it is; predators hunt it.",
     "Gyroid Topiary": "A clipped gyroid specimen for garden beds: 30-prism tiles with smaller leaves in "
