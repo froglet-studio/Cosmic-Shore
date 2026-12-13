@@ -6,8 +6,8 @@ Built on this, 2026-12-12: shapeshifters, the ladder and the mesh genome as one 
 
 **Decisions for the owner** (each is spelled out in section 6; nothing below was decided for you):
 
-1. **Larvae and law L4.** The 2- and 3-prism bodies (Phage, Tripos) cannot hold three health prisms. Give L4 a larva
-   allowance and move them into `specs/`, or keep the two smallest rungs outside the game's laws.
+1. **Larvae and law L4. DECIDED (Garrett, 2026-12-13):** "all prisms on a lifeform should be healthprisms, regardless
+   of shield or danger state", with no count required. The Phage and the Tripos now pass every law and live in `specs/`.
 2. **Outline.** 12 of the 19 new bodies are under the game's outline bar (0.406), nearest first: Tardigrade 0.277,
    Narwhal 0.330, Hammerhead 0.330, Eurypterid 0.337, Axolotl 0.337 ... For each: accept it, let the rung's other body lead, or ask for
    a new plan. Look first at the Rhamphorhynchus and the game's Ray (0.350 apart) and at the Eurypterid and the
@@ -78,8 +78,8 @@ Measured 14:32 UTC, 2026-12-11, after round 6: 127 bodies compared, 28 vessel hu
 | prisms | body | leads the rung | check | vertices | outline vs every body (nearest) | vs kept bodies | result |
 |---|---|---|---|---|---|---|---|
 | 1 | Tadpole | yes | the game's own body |  | 0.390 (Angler (vessel)) | 0.390 (Angler (vessel)) | UNDER |
-| 2 | Phage | yes | FAILS law L4 only (a larva) | 3,610 | 0.502 (Ark (vessel)) | 0.502 (Ark (vessel)) | PASS |
-| 3 | Tripos | yes | FAILS law L4 only (a larva) | 3,632 | 0.384 (Axolotl) | 0.384 (Axolotl) | UNDER |
+| 2 | Phage | yes | PASS (FAILED L4 only before 2026-12-13) | 3,610 | 0.502 (Ark (vessel)) | 0.502 (Ark (vessel)) | PASS |
+| 3 | Tripos | yes | PASS (FAILED L4 only before 2026-12-13) | 3,632 | 0.384 (Axolotl) | 0.384 (Axolotl) | UNDER |
 | 4 | Clawfish | yes | the game's own body |  | 0.364 (Pistol (vessel)) | 0.364 (Pistol (vessel)) | UNDER |
 | 4 | Puffin |  | PASS | 1,476 | 0.404 (Wolf) | 0.430 (Skua) | under (PASS vs kept) |
 | 4 | QuadFish |  | the game's own body |  | 0.417 (Eurypterid) | 0.417 (Eurypterid) | PASS |
@@ -177,10 +177,10 @@ size, colour and motion in the game. That is why the call is a person's.
 ### The bodies made on 2026-12-11 (each has its own four element forms; premise, motion and source are in its spec)
 
 Round 1 (the seven counts that had no body):
-- **2 Phage** (T4 bacteriophage; `ladder/larvae/`): an icosahedral cage round the crystal, a sheath, six kinked tail
-  fibres. Fails law L4 only (section 6).
-- **3 Tripos** (dinoflagellate; `ladder/larvae/`): an anchor: one apical horn, two horns curved back, a girdle
-  flagellum. Fails law L4 only.
+- **2 Phage** (T4 bacteriophage; `specs/`): an icosahedral cage round the crystal, a sheath, six kinked tail
+  fibres. Passes every law since L4 was decided (section 6).
+- **3 Tripos** (dinoflagellate; `specs/`): an anchor: one apical horn, two horns curved back, a girdle
+  flagellum. Passes every law since L4 was decided.
 - **12 Samara** (maple key): two veined wings on a seed pair, autorotating (bonkers on purpose). Weak outline.
 - **14 Mola** (ocean sunfish): a disc with two tall fins that scull. Weak outline; its nearest body is the lab's
   5-prism Pterosaur.
@@ -729,10 +729,10 @@ stood when the 20-rung runs began (6 Tern, 11 Hornet, 12 Samara, 13 Osprey), not
 
 ## 6. The owner's to decide
 
-1. **Larvae and law L4.** A 2- or 3-prism body cannot hold three health prisms, so the Phage and the Tripos fail
-   `fauna.py check` on L4 and on nothing else. They live in `ladder/larvae/`, outside `specs/`, so the kit's gates
-   stay green. Either L4 gets a larva allowance (a body of fewer than four prisms needs one health prism per prism
-   that is not a sting) and the two files move into `specs/`, or the 2 and 3 rungs stay outside the game's laws.
+1. **Larvae and law L4. DECIDED (Garrett, 2026-12-13).** L4 now reads: every prism on a lifeform is a health prism,
+   whatever its shield or danger state (a sting is a health prism in its danger state), and no count is required.
+   Trail prisms are not a lifeform's prisms. The Phage and the Tripos pass `fauna.py check` in full and moved from
+   `ladder/larvae/` into `specs/`.
 2. **Bodies under the outline bar (0.406; the list is under section 2's table):** twelve of the nineteen new bodies
    (14:32 UTC, after round 6) and three older rung leaders that are not already accepted (Ray, Clawfish, Tadpole).
    For each: accept it (`silhouette.ACCEPTED`), let the rung's other body lead, or ask for a new plan. The two that
@@ -829,7 +829,7 @@ NOT run from the repo copy).
 
 | gate | exit | note |
 |---|---|---|
-| `celestial.py --all` | 0 | every spec in `specs/` passes the laws (the two larvae are outside `specs/` on purpose) |
+| `celestial.py --all` | 0 | every spec in `specs/` passes the laws (the two larvae included, since 2026-12-13) |
 | `spindle.py --budget --check` | 0 | |
 | `elements.py --check` | 0 | every new body has its four forms at or under 5,072 vertices (most with rings spaced out to fit) |
 | `silhouette.py` | 0 | exit code only: in the sparse checkout it has no vessel hulls, so its table is not the game's (section 2) |
