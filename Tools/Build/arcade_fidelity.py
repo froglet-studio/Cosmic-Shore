@@ -22,8 +22,10 @@ WHAT IT ANSWERS (Yash, 2026-12-13: "Whatever is there in the config panel should
   2. matrix     DOES THE MATCH FLY WHAT THE PANEL SHOWED? `ArcadeLaunchFidelityMatrixTests` opens every card on the
                 real configure modal and panel, presses what a player presses (or nothing at all), presses Start, and
                 holds four readings equal: SHOWN (the panel) = LAUNCHED (GameDataSO) = SEATED (the spawn) = REPORTED
-                (the scoreboard row). It runs on the engine port through `prisma_edit_mode_tests/run.sh`, so it needs the
-                .NET 10 SDK; about 0.3 s a card after a build of about 90 s. Report: Docs/Reports/ARCADE_LAUNCH_FIDELITY.md.
+                (the scoreboard row); Play Again must seat the same match, and the card, opened again, must show
+                what was last launched. It runs on the engine port through `prisma_edit_mode_tests/run.sh`, so it
+                needs the .NET 10 SDK; about 0.3 s a card after a build of about 90 s.
+                Report: Docs/Reports/ARCADE_LAUNCH_FIDELITY.md.
 
   3. real play  DOES IT HOLD WHEN THE GAME REALLY RUNS? Only with --realplay. The game is started headless on Amoebius
                 (the engine port under Port/), one player a setup, and plays itself from the real menu and launch
@@ -173,8 +175,10 @@ def run_matrix(args, roster: list[str]) -> dict:
     for name, value in (("ARCADE_FIDELITY_SETUPS", args.setups), ("ARCADE_FIDELITY_SEED", args.seed)):
         if value is not None:
             env[name] = str(value)
-    if args.reopen:
-        env["ARCADE_FIDELITY_REOPEN"] = "1"
+    # A re-opened card is held to what it was last launched with by default (the suite's own default); --no-reopen
+    # turns that check off, for a run that looks at the launch alone.
+    if args.no_reopen:
+        env["ARCADE_FIDELITY_REOPEN"] = "0"
     # The suite's own filter reads part of the card ASSET's name. A name a player reads ("Skim Race") is turned into
     # the one card it picks; a name that picks several cards must already be part of each asset's name.
     if args.card:
@@ -420,7 +424,7 @@ def report(args, contract: dict | None, matrix: dict | None, realplay: dict | No
 
     if args.json:
         Path(args.json).write_text(json.dumps({
-            "card_filter": args.card, "setups": args.setups, "seed": args.seed, "reopen": args.reopen,
+            "card_filter": args.card, "setups": args.setups, "seed": args.seed, "reopen": not args.no_reopen,
             "exit": code, "contract": contract, "matrix": matrix, "realplay": realplay}, indent=1) + "\n")
     return code
 
@@ -430,8 +434,11 @@ def main() -> int:
     ap.add_argument("--card", help="part of a card's asset name or of the name a player reads (Slingshot, 'Skim Race')")
     ap.add_argument("--setups", type=int, help="random setups a card in the matrix (default 12)")
     ap.add_argument("--seed", type=int, help="the base seed of the matrix's random setups (default 20261213)")
+    ap.add_argument("--no-reopen", action="store_true",
+                    help="do not hold a re-opened card to what it was last launched with (ARCADE_FIDELITY_REOPEN=0); "
+                         "that check is on by default")
     ap.add_argument("--reopen", action="store_true",
-                    help="also hold a re-opened card to what it was last launched with (ARCADE_FIDELITY_REOPEN)")
+                    help="accepted and ignored: the re-open check is on by default since 2026-12-13")
     ap.add_argument("--only", choices=("contract", "matrix", "realplay"), help="run one layer")
     ap.add_argument("--realplay", nargs="?", const="quick", choices=("quick", "full"),
                     help="also PLAY the cards on Amoebius: quick = default + one random setup (without --card: the "
