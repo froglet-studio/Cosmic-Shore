@@ -65,6 +65,30 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Fauna motion: moods, stroke-locked jets, Jewel Wasp boost and attack on any host, the eight-arm Octopus (`claude/fauna-motion-skills`, 2026-12-13, Garrett) — REF-COMPILED (player and editor, 0 errors in changed files), ARITHMETIC HELD TO THE LAB BY gait.py --check (golden.json), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
+
+**What landed.** Every grown fauna (`GrownFauna` + `GrownLimbDriver`) swims in moods of its own temperament (cruise,
+glide, dart, hover: `FaunaMood`), its stroke quickening and slowing with them; its long-run speed is unchanged. A pulse
+swimmer (Octopus, Umbrel, Nettle, Ammon...) surges on its power stroke, read off the wave the shader draws, wild and
+ridden. The shader's wave changes pace without skipping (`FaunaGait.Retime`) and phase-locks home before the skins get
+the authored numbers back. The Jewel Wasp's LT burst now plays a BOOST on the host (limbs fold and stroke fast; a
+shapeshifter stretches and pulses; a grown wave beats x1.8) and RT's attack winds up, strikes at 0.35 and recoils.
+The Octopus spec has eight true arms (the old body is the Umbrel); both refitted for the shapeshifters.
+`.claude/skills/fauna-motion` is the skill; `Tools/Build/fauna_kit/motion/animate.py` renders the motion.
+
+**Verify in editor.**
+1. Edit-mode tests: `FaunaGaitTests` (all pass).
+2. Untested Lifeforms / any cell with grown fauna: watch one for a minute. It spurts, coasts and idles; two of a kind
+   do not move in step. No limb or prism ever jumps when its pace changes. Prisms stay on their limbs.
+3. A Nettle or Ammon (pulse swimmers): the body surges as the bell/arms close, coasts as they open.
+4. Jewel Wasp: possess a grown fauna, hold LT: the host streamlines and strokes faster for the burst, then relaxes.
+   RT at a vessel: it draws back, strikes, recoils. Repeat on a shapeshifter (the whole body lunges/stretches as one,
+   the prisms with it) and on the Brittlestar (arms whip; in a boost they fold back).
+5. Profiler: `Fauna.Light.Update` and `GrownLimbDriver` show no GC alloc per frame; renderers of a creature cruising at
+   rest are SRP-batched again within a few seconds of its last turn or mood change.
+
+**Not built.** A networked client's copy of a host shows no attack/boost (the relay sends no host); kaiju colonies under
+a rider; moods on shapeshifters (`.claude/skills/fauna-motion` section 7).
 ### 🔴 The dragon kaiju swims along its own S (`claude/dragon-serpent-path`, 2026-12-13, Garrett) — REF-COMPILED (player and editor, 0 errors in changed files; a planted error in the new class was reported), PATH HELD TO THE LAB BY HARNESS BARS B16-B17 (15 OF 15), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
 
 **What landed.** Garrett played the dragon kaiju: "it was not flying in the elegant way one would expect that form to
