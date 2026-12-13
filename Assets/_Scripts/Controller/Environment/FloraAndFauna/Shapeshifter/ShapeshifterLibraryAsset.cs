@@ -145,7 +145,6 @@ namespace CosmicShore.Gameplay
             return true;
         }
 
-        /// <summary>The decoder, shared: it holds scratch, so it is for the main thread only.</summary>
         /// <summary>What every colony member is made of, and which colony a swarm can become; null (logged once) when
         /// the table is missing or does not fit the library.</summary>
         public ShapeshifterRecipes Recipes
@@ -188,6 +187,7 @@ namespace CosmicShore.Gameplay
             return freeConfigs != null && i >= 0 && i < freeConfigs.Length ? freeConfigs[i] : null;
         }
 
+        /// <summary>The decoder, shared: it holds scratch, so it is for the main thread only.</summary>
         public ShapeshifterGenome Genome => Library != null ? _genome : null;
 
         void OnDisable()

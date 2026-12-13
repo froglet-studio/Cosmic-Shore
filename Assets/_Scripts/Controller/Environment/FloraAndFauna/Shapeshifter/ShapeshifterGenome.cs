@@ -222,6 +222,10 @@ namespace CosmicShore.Gameplay
         {
             var lib = _lib;
             int dim = lib.Dim, ou = lib.OffU, oo = lib.OffOffsets, ow = lib.OffWidth;
+            // the ends are the forms bit for bit: rebuilt from turned segments they differ by rounding, and a straight thin
+            // strand (the Luna moth's antenna) frames that rounding into a visible step when the change starts (bar B4)
+            if (t <= 0f) { Array.Copy(a, oa, result, 0, dim); return; }
+            if (t >= 1f) { Array.Copy(b, ob, result, 0, dim); return; }
             float s = 1f - t;
             for (int i = ou; i < oo; i++) result[i] = s * a[oa + i] + t * b[ob + i];
             for (int i = ow; i < dim; i++) result[i] = s * a[oa + i] + t * b[ob + i];
