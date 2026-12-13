@@ -608,7 +608,7 @@
    ],
    "prop": {
     "s": "change",
-    "note": "Since 2026-11-22 the matrix spawns five grown creatures (Ray, Plume, Lantern, Ammon, Nettle), each in four element forms with a body of its own (PR #2327, Tools/Build/author_spawn_matrix_roster.py). Let 'play in what you made' include riding one: offer the Jewel Wasp beside a spawned creature, so the matrix becomes the free version of the Wasp's possession kit and the four forms are something a player feels, not only sees."
+    "note": "Since 2026-11-22 the matrix spawns five grown creatures (Ray, Plume, Lantern, Ammon, Nettle), each in four element forms (PR #2327). Since 2026-12-13 a Jewel Wasp that stings a dragon or kraken member takes the whole kaiju colony, and a ridden kaiju attacks and boosts for its rider (PR #2906, fauna motion round 2), while Large, Giant and Kaiju colonies now form from shapeshifter swarms by recipe (PR #2908, SHAPESHIFTERS.md section 13). Let 'play in what you made' include riding the biggest thing you made: the matrix offers a shapeshifter cell and the Jewel Wasp together, so a player can watch a swarm converge into a kaiju and then ride it, the free version of the Wasp's possession kit."
    }
   },
   {
@@ -2883,11 +2883,17 @@
      "on": "x",
      "q": "The labs grew fast on 2026-12-06: the Fauna Lab gained about seventy bodies (24 murmuration flyers, 3 burrowing grazers, 40 predator and prey creatures with four forms each; FAUNA_LAB.md rounds 12 to 14) and the NCA flora labs 43 species (desert succulents, glowing fungi, reef). None is in a cell, so what a pilot can hunt for a heart is still the shipped creatures; the five grown ones sit on the Spawn Matrix in no cell. Which reach a cell, and by what rule?",
      "fill": "One hunter and prey pair per element in each Mass-Space cell, taken from the pairs that survive Garrett's pick on the lab page. The prey carries the heart and the hunter is after it too, so the step \"Wither or kill it\" becomes a race against the hunter."
+    },
+    {
+     "on": "x",
+     "q": "Since 2026-12-13 (PR #2908, SHAPESHIFTERS.md section 13) the largest fauna carry the largest hearts: a Giant colony a sealed omni crystal, a Kaiju a little cell round one, both freed only when the colony dies, and a merge drops the spare heart as an active lime crystal. This loop still says a heart is worth one petal, and a Kaiju spirals out of the cell with every crystal it holds, so the biggest heart in the game can leave unhunted. What does an omni heart pay whoever takes it, and does a pilot see the Kaiju leaving in time to hunt it?",
+     "fill": "An omni heart pays what an omni crystal already pays (the taker's vessel's own omni effect), and the Kaiju's departure is a clock a pilot can read (its circle widening on the cell's phase ring), so bringing a Kaiju down before it leaves is the cell's shared hunt."
     }
    ],
    "src": [
     "Docs/ECOSYSTEM.md",
     "Assets/_Scripts/Controller/Environment/FloraAndFauna/LifeFormCrystal.cs",
+    "Docs/Studios/SHAPESHIFTERS.md section 13",
     "Docs/Studios/FAUNA_LAB.md rounds 12 to 14"
    ]
   },
@@ -11607,6 +11613,20 @@
    },
    "src": [
     "atlas requests 2026-12-11 (4 signoff rows on zbjy); BOARD.md build orders"
+   ]
+  },
+  {
+   "id": "restore-a-species",
+   "name": "Restore a species with the fixing artifact",
+   "area": "game",
+   "is": "Make the shapeshifter conversion a loop a pilot can finish. Since 2026-12-13 (PR #2898, ShapeshifterFixer) one fixing artifact waits in each shapeshifter cell: any vessel takes it with RB, carries it within 60 u of a resting shapeshifter for 2.5 s, and it converts. That is step 4 of the extinction and restoration mission in SHAPESHIFTERS.md section 6, which is still design only: travel to the rim, read the nearest species, bring it to the right prism count and form, fix it, bring it home. Give the fix a reason and an end: a port job 'Restore a species' that names one lost species, counts as done when the converted fauna is released at home, and pays like a Crystal Run. Hold and steer (section 6, Garrett's item 16C: vessel abilities) stay open; the job works with fix alone by waiting for the drift, which the tour now guarantees visits every body of a count.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Make the shapeshifter conversion a loop a pilot can finish. Since 2026-12-13 (PR #2898, ShapeshifterFixer) one fixing artifact waits in each shapeshifter cell: any vessel takes it with RB, carries it within 60 u of a resting shapeshifter for 2.5 s, and it converts. That is step 4 of the extinction and restoration mission in SHAPESHIFTERS.md section 6, which is still design only: travel to the rim, read the nearest species, bring it to the right prism count and form, fix it, bring it home. Give the fix a reason and an end: a port job 'Restore a species' that names one lost species, counts as done when the converted fauna is released at home, and pays like a Crystal Run. Hold and steer (section 6, Garrett's item 16C: vessel abilities) stay open; the job works with fix alone by waiting for the drift, which the tour now guarantees visits every body of a count."
+   },
+   "src": [
+    "Docs/Studios/SHAPESHIFTERS.md sections 6 and 12 (PR #2898, 2026-12-13)"
    ]
   }
  ],

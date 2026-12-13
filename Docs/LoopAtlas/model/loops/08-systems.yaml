@@ -131,9 +131,19 @@
     fill: One hunter and prey pair per element in each Mass-Space cell, taken from the pairs that survive Garrett's pick
       on the lab page. The prey carries the heart and the hunter is after it too, so the step "Wither or kill it" becomes
       a race against the hunter.
+  - 'on': x
+    q: 'Since 2026-12-13 (PR #2908, SHAPESHIFTERS.md section 13) the largest fauna carry the largest hearts: a Giant colony a
+      sealed omni crystal, a Kaiju a little cell round one, both freed only when the colony dies, and a merge drops the
+      spare heart as an active lime crystal. This loop still says a heart is worth one petal, and a Kaiju spirals out of
+      the cell with every crystal it holds, so the biggest heart in the game can leave unhunted. What does an omni heart
+      pay whoever takes it, and does a pilot see the Kaiju leaving in time to hunt it?'
+    fill: An omni heart pays what an omni crystal already pays (the taker's vessel's own omni effect), and the Kaiju's
+      departure is a clock a pilot can read (its circle widening on the cell's phase ring), so bringing a Kaiju down before
+      it leaves is the cell's shared hunt.
   src:
   - Docs/ECOSYSTEM.md
   - Assets/_Scripts/Controller/Environment/FloraAndFauna/LifeFormCrystal.cs
+  - Docs/Studios/SHAPESHIFTERS.md section 13
   - Docs/Studios/FAUNA_LAB.md rounds 12 to 14
 - id: sys.cellphase
   in: x
