@@ -87,7 +87,7 @@ nucleus, omni) - freed when it dies. Free shapeshifters are born in all four dom
    No crystal pops out for a heart the colony used; spare hearts drop as lime crystals.
 4. Shoot members of a Big or Giant colony: the body closes ranks, and members it has no room for swim off as free
    shapeshifters (none appear while the free configs are at their cap: their hearts drop instead).
-5. Kill a Giant entirely: its omni crystal drops and can be collected. Kill the kaiju: its little cell's omni drops.
+5. A living Giant's omni heart is blue (inactive). Kill the Giant entirely: it turns collectible and can be taken. Kill the kaiju: its little cell's omni drops.
 6. A Volvox at 10 crystals: after 90 s it becomes two Volvox, each swimming its own circle; neither drops a crystal.
 7. Profile a merge (many Predated calls in one frame) and a Giant's omni position update; report the collider line.
 

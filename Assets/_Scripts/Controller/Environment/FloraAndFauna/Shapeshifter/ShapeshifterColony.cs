@@ -667,10 +667,10 @@ namespace CosmicShore.Gameplay
         // ── The heart of a Giant and a Kaiju (Garrett, 2026-12-13) ──────────────────────────────────────────────────
         // "Giant fauna should have an omni crystal as their heart, where a small fauna would have a crystal. the ark is
         // mimicking giant fauna. kaiju should have a little cell with its own omnicrystal in place of their heartcrystal."
-        // Like the Ark's, the omni rides sealed at the
-        // core while the body lives (no collider: it cannot be taken out of a living body); when the colony dies, or
-        // falls out of its tier, it is freed into the cell as a collectible omni crystal and the little cell's membrane
-        // goes. A Kaiju that leaves its cell takes its little cell with it.
+        // "it should be inactive (blue) and activate upon death consistent with other fauna". It is a living heart (blue)
+        // that rides sealed at the core like the Ark's (no collider: it cannot be taken out of a living body); when the
+        // colony dies, or falls out of its tier, it activates into the cell as a collectible omni crystal and the little
+        // cell's membrane goes. A Kaiju that leaves its cell takes its little cell with it.
 
         void KeepHeart(ShapeshifterLibrary.Colony colony)
         {
@@ -707,7 +707,10 @@ namespace CosmicShore.Gameplay
             _omni = Instantiate(omni, _heart);
             _omni.transform.localPosition = Vector3.zero;
             _omni.gameObject.SetActive(true);
-            if (_omni.TryGetComponent<SphereCollider>(out var col)) col.enabled = false;      // sealed while the body lives
+            // a living heart, as every fauna's is: inactive (blue) until the body dies (Garrett, 2026-12-13); sealed at
+            // the core (no collider), as the Ark's is
+            _omni.SetEmbeddedIn(this);
+            if (_omni.TryGetComponent<SphereCollider>(out var col)) col.enabled = false;
         }
 
         /// <summary>Free the omni crystal into the cell as a collectible and let the little cell's membrane go.</summary>

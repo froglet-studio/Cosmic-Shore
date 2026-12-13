@@ -462,7 +462,8 @@ floor and top, seeded random swarms, a one-domain swarm), and the merged colony'
   one-domain cell can never hold a many-domain recipe; it departs from "fauna spawn in one colour" for this cell only.
 - A minted crystal takes the shapeshifter's own element and the domain of what it ate.
 - A minted crystal the merge has no room for is lost (it was never an object); a spare heart drops as a lime crystal.
-- A Giant's omni heart costs no crystals.
+- A Giant's omni heart costs no crystals. Garrett (2026-12-13): "it should be inactive (blue) and activate upon death
+  consistent with other fauna": it is a living heart (blue, sealed) and activates when the colony dies.
 - The shipped random kaiju also uses its recipe: hurt, it sheds free shapeshifters outside the membrane, which swim
   home.
 
