@@ -31,6 +31,10 @@ caught on one or two cards only is marked THIN: one seed away from a hole.
 `reopen` mutations (a wrong value SAVED for the next time the card opens) are run again with the matrix's opt-in
 --reopen check when the default run misses them, and say so.
 
+TWO OTHER WAYS TO BE CAUGHT. A mutation may name the one test of the run that is meant to catch what no card can
+(`test=`: the check that runs every scoring rule), and a card to PLAY on Amoebius with the break in place
+(`realplay=`: `arcade_fidelity.py --only realplay --card`, about 5 minutes with its baseline; --no-realplay skips it).
+
 KNOWN HOLES are listed on the mutation (`hole=`) with what would close them. Exit code: 0 every mutation is caught,
 or is a known hole; 1 a mutation is unexpectedly not caught, or a known hole is now caught (delete its `hole=`);
 2 a stale mutation, a mutation that does not build, or a run that could not start. Report:
@@ -51,6 +55,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from pathlib import Path
 
@@ -73,19 +78,23 @@ SKIM_RULE = "Assets/_Scripts/Controller/Arcade/Scoring/SkimRaceScoringRuleSO.cs"
 
 CAUGHT, CAUGHT_REOPEN, NOT_CAUGHT = "CAUGHT", "CAUGHT (--reopen only)", "NOT CAUGHT"
 PIN_ONLY = "NO CARD (a pin fails)"
+CAUGHT_TEST, CAUGHT_REALPLAY = "CAUGHT (by its own test)", "CAUGHT (by real play only)"
+CAUGHT_ANY = (CAUGHT, CAUGHT_REOPEN, CAUGHT_TEST, CAUGHT_REALPLAY)
 THIN = 2            # caught on this many cards or fewer: thin
 STALE, NO_BUILD = "STALE", "DID NOT RUN"
 
 OTHER_TEAM = "{0} == Domains.Jade ? Domains.Ruby : Domains.Jade"
 
 
-def m(id, where, file, old, new, player, expect, reopen=False, hole=None):
+def m(id, where, file, old, new, player, expect, reopen=False, hole=None, test=None, realplay=None):
     return {"id": id, "where": where, "file": file, "old": old, "new": new, "player": player, "expect": expect,
-            "reopen": reopen, "hole": hole}
+            "reopen": reopen, "hole": hole, "test": test, "realplay": realplay}
 
 
 # One entry a break. `old` must occur exactly once in `file`. `expect` is the stage and field the matrix should name.
-# `hole` marks a mutation the matrix is KNOWN not to catch, with what would close it.
+# `hole` marks a mutation the matrix is KNOWN not to catch, with what would close it. `test` names the one test of
+# the run that is MEANT to catch a break no card can (it runs every scoring rule, say): that is CAUGHT, by the test.
+# `realplay` names a card: the mutation is also played on Amoebius (`arcade_fidelity.py --only realplay --card`).
 MUTATIONS = [
     # ---- at the launch: Start writes the panel's terms into GameDataSO ------------------------------------------
     m("launch.card-not-synced", "launch", MODAL,
@@ -149,8 +158,7 @@ MUTATIONS = [
       "",
       "Nothing pins the pilots to the team their chip showed at Start: a late write between Start and the spawn "
       "(the 2026-12 Slingshot bug) moves a pilot and the match keeps it.",
-      "LAUNCHED -> SEATED humans[n].domain",
-      hole="LAUNCHED reads an unheld pilot from where they stand, and no setup writes a pilot's domain between Start and the spawn, so a launch that holds nobody reads the same. Closes with a reading (after Start every pilot is HELD on the domain shown) or a setup with a late domain write. Today only LaunchDomainLockTests' source-text pin fails."),
+      "LAUNCHED -> SEATED humans[n].domain"),
     m("launch.human-held-on-jade", "launch", MODAL_SYNC,
       "                    gameData.LaunchDomains.Hold(p.OwnerClientId, p.NetDomain.Value);\n",
       "                    gameData.LaunchDomains.Hold(p.OwnerClientId, Domains.Jade);\n",
@@ -171,8 +179,7 @@ MUTATIONS = [
       "",
       "On a card with no SELECT VESSEL step, a hull written before the pilot's Player existed is never written "
       "again: the pilot flies the hull of their last match.",
-      "SHOWN -> LAUNCHED humans[n].hull",
-      hole="The provisional hull write at card open always lands in the rig (the pilot's Player exists before any card opens) and nothing overwrites the pilot's hull while the card is open, so Start's commit has nothing to repair. Closes with a setup that changes the pilot's NetDefaultVesselType between Open and Start. Today only a Control_* case's own precondition fails."),
+      "SHOWN -> LAUNCHED humans[n].hull"),
     m("launch.hull-always-dolphin", "launch", MODAL_SYNC,
       "            localPlayer.NetDefaultVesselType.Value = ship ? ship.Class : VesselClassType.Dolphin;\n",
       "            localPlayer.NetDefaultVesselType.Value = VesselClassType.Dolphin;\n",
@@ -210,8 +217,7 @@ MUTATIONS = [
       "            if (launch == null || launch.IsArmed) return;\n            foreach (var h in humans)\n",
       "A pilot moved between Start and the spawn stays where the late write put them (the launch lock is never "
       "applied).",
-      "LAUNCHED -> SEATED humans[n].domain",
-      hole="No setup moves a pilot between Start and the spawn, so re-seating has nothing to do. Closes with the same late-domain-write setup as launch.domains-not-held (SHOWN -> SEATED must still hold)."),
+      "LAUNCHED -> SEATED humans[n].domain"),
     m("spawn.pick-does-not-widen", "spawn", SPAWNER,
       "                if (idx + 1 > gameData.RequestedDomainCount && idx + 1 <= cap)\n",
       "                if (idx + 1 > gameData.RequestedDomainCount && idx + 1 <= 0)\n",
@@ -235,13 +241,12 @@ MUTATIONS = [
       "            Resolve(cardDifficulty);\n",
       "The one rule for 'a seat's own level, else the card's' returns the card's for every seat, on the panel "
       "and in the match alike: picking a level with an AI selected changes nothing anywhere.",
-      "SHOWN -> LAUNCHED ai[n].level",
-      hole="The panel and the match read the same rule, so SHOWN, LAUNCHED and SEATED agree on the wrong level: comparing stages cannot see a break both sides share. Closes with a PRESSED -> SHOWN reading (a level pressed with AI k picked is the level AI k's seat shows). Today one pin on one card (ConfigureShownDefaultsTests) fails."),
+      "SHOWN -> LAUNCHED ai[n].level"),
     m("loop.ai-level-from-the-match", "spawn (instance loop)", SPAWNER,
       "                var difficulty = gameData.RequestedAIDifficultyAt(i);\n",
       "                var difficulty = gameData.RequestedAIDifficulty;\n",
       "Inside the spawner's own loop every AI pilot is configured with the match's level, not its seat's.",
-      "(none: the matrix does not run the spawner's loop)",
+      "(none: the matrix does not run the spawner's loop)", realplay="SkimRace",
       hole="The line is inside the spawner's instance loop (SpawnAIs), which needs a loaded scene and spawned network objects; SEATED runs the decision statics only. The real-play run's to catch (its seated record must read each AI pilot's own level)."),
 
     # ---- on the panel: the launch is right and the PICTURE is wrong -----------------------------------------------
@@ -285,20 +290,17 @@ MUTATIONS = [
       + OTHER_TEAM.format("s.Domain") + ", SeatStatus(s), ai,\n",
       "Every pedestal is drawn in another team's colour than its seat: 'I chose one Gold, one Jade, one Ruby' "
       "looks like another roster on the panel itself.",
-      "SHOWN (drawn) pedestal domain",
-      hole="SHOWN is read from the modal's seat MODEL (_lineupSeats), not from what ConfigureSeatLineup draws. Closes with a DRAWN reading: each pedestal's team colour against its seat's domain."),
+      "SHOWN (drawn) pedestal domain"),
     m("view.ai-level-label-is-the-cards", "panel (drawn)", LINEUP_VIEW,
       "            var d = AIDifficultyRules.ForSeat(seatDifficulty, card);\n",
       "            var d = AIDifficultyRules.Resolve(card);\n",
       "Every AI pedestal's label names the match's level, also the AI that was set to its own.",
-      "SHOWN (drawn) pedestal level",
-      hole="SHOWN is read from the modal's seat model, not from the pedestal's label. Closes with a DRAWN reading: each AI pedestal's status text against the level its seat flies."),
+      "SHOWN (drawn) pedestal level"),
     m("view.hull-icon-of-seat-0", "panel (drawn)", LINEUP_VIEW,
       "                    p.SetVessel(s.Hull, s.CanPickVessel, s.EditingVessel);\n",
       "                    p.SetVessel(seats[0].Hull, s.CanPickVessel, s.EditingVessel);\n",
       "Every pedestal draws the first seat's hull icon.",
-      "SHOWN (drawn) pedestal hull",
-      hole="SHOWN is read from the modal's seat model, not from the pedestal's icon. Closes with a DRAWN reading: each pedestal's hull sprite against its seat's hull."),
+      "SHOWN (drawn) pedestal hull"),
 
     # ---- at the end screen ----------------------------------------------------------------------------------------
     m("end.result-under-the-first-rows-team", "end screen", RESULTS,
@@ -317,8 +319,8 @@ MUTATIONS = [
       "                s.Name,\n                s.Domain,\n                s.Score,\n",
       "                s.Name,\n                gameData.RoundStatsList[0].Domain,\n                s.Score,\n",
       "Skim Race's own scoring rule builds every pilot's row under the first pilot's team.",
-      "(none: the matrix builds its own rows)",
-      hole="REPORTED builds its scoreboard rows from the seated terms itself; no mode's ScoringRuleSO runs. Closes with REPORTED built by the card's own scoring rule over round stats made from the seated pilots, or in the real-play run."),
+      "EveryScoringRule_BuildsEachPilotsRowUnderTheirOwnTeam",
+      test="EveryScoringRule_BuildsEachPilotsRowUnderTheirOwnTeam", realplay="SkimRace"),
 
     # ---- the remembered setup: what the card opens on next time ---------------------------------------------------
     m("remembered.intensity-one-lower", "remembered", MODAL_REMEMBERED,
@@ -431,9 +433,13 @@ def audit_one(mutation: dict, root: Path, work: Path, args, baselines: dict) -> 
             verdict = judge(run_matrix(root, work, args, reopen=True), baselines[True])
             if verdict["result"] == CAUGHT:
                 verdict["result"] = CAUGHT_REOPEN
+        if verdict["result"] == PIN_ONLY and mutation["test"] in verdict["other_tests"]:
+            verdict["result"] = CAUGHT_TEST
+        if mutation["realplay"] and not args.no_realplay:
+            verdict.update(real_play(mutation, root, work, verdict["result"] in CAUGHT_ANY))
     record.update(verdict)
     record["seconds"] = round(time.time() - started, 1)
-    caught = record["result"] in (CAUGHT, CAUGHT_REOPEN)
+    caught = record["result"] in CAUGHT_ANY
     record["named_as_expected"] = caught and stage_of(mutation["expect"]) in record.get("first", "")
     record["verdict"] = ("could not run" if record["result"] == NO_BUILD
                          else "stale known hole: now caught" if caught and mutation["hole"]
@@ -441,6 +447,50 @@ def audit_one(mutation: dict, root: Path, work: Path, args, baselines: dict) -> 
                          else "known hole" if mutation["hole"]
                          else "UNEXPECTED: not caught")
     return record
+
+
+REALPLAY_LOCK = threading.Lock()      # a player needs 3 to 4 GB: one at a time, whatever --jobs says
+REALPLAY_BASELINE: dict[str, list] = {}
+
+
+def play(root: Path, work: Path, card: str) -> dict | None:
+    """The real-play layer on one card of `root` as it stands: arcade_fidelity.py's `realplay` record, or None."""
+    out = work / "realplay.json"
+    out.unlink(missing_ok=True)
+    subprocess.run([sys.executable, FIDELITY, "--only", "realplay", "--card", card, "--json", str(out)],
+                   cwd=root, capture_output=True, text=True)
+    return json.loads(out.read_text()).get("realplay") if out.exists() else None
+
+
+def problems(played: dict) -> list[str]:
+    return [str(p) for r in played.get("cards", {}).values() for p in r.get("problems", [])]
+
+
+def real_play(mutation: dict, root: Path, work: Path, caught_already: bool) -> dict:
+    """Play the mutated tree (the caller has applied the mutation). The baseline is the same card played once on
+    the unmutated file: HEAD's, which is what the working file was before the mutation (a modified file is refused)."""
+    card = mutation["realplay"]
+    with REALPLAY_LOCK:
+        if card not in REALPLAY_BASELINE:
+            path = root / mutation["file"]
+            mutated = path.read_bytes()
+            path.write_bytes(subprocess.run(["git", "show", "HEAD:" + mutation["file"]], cwd=root,
+                                            capture_output=True, check=True).stdout)
+            try:
+                base = play(root, work, card)
+            finally:
+                path.write_bytes(mutated)
+            REALPLAY_BASELINE[card] = None if base is None or base["status"] == "NOT RUN" else problems(base)
+        baseline = REALPLAY_BASELINE[card]
+        played = play(root, work, card) if baseline is not None else None
+    if played is None or played["status"] == "NOT RUN":
+        return {"realplay": "DID NOT RUN", "realplay_first": (played or {}).get("why", "the unmutated play did not run")[-300:]}
+    new = [p for p in problems(played) if p not in baseline]
+    found = {"realplay": f"{'CAUGHT' if new else 'NOT CAUGHT'} on {card} ({played.get('setups', '?')} setups)",
+             "realplay_first": new[0][:300] if new else ""}
+    if new and not caught_already:
+        found["result"] = CAUGHT_REALPLAY
+    return found
 
 
 def stage_of(expect: str) -> str:
@@ -451,17 +501,24 @@ def stage_of(expect: str) -> str:
 # ---- the report --------------------------------------------------------------------------------------------------
 
 def markdown(records: list[dict]) -> str:
-    lines = ["| Mutation | Where | What a player would see | Result | Cards red | First mismatch |",
-             "|---|---|---|---|---|---|"]
+    lines = ["| Mutation | Where | What a player would see | Result | Caught by | Cards red | First mismatch |",
+             "|---|---|---|---|---|---|---|"]
     for r in records:
         thin = r["result"] in (CAUGHT, CAUGHT_REOPEN) and r.get("cards", 0) <= THIN
+        layer = ("matrix cards" if r["result"] in (CAUGHT, CAUGHT_REOPEN) else "a test of the matrix run" if r["result"] == CAUGHT_TEST
+                 else "a side test only" if r["result"] == PIN_ONLY else "")
+        if r.get("realplay", "").startswith("CAUGHT"):
+            layer = (layer + " and " if layer else "") + "real play"
         result = r["result"] + (", THIN" if thin else "") + (" (known hole)" if r["verdict"] == "known hole" else
                                 " **UNEXPECTED**" if r["verdict"].startswith(("UNEXPECTED", "stale")) else "")
         cards = f"{r['cards']} of {r['cards_run']}" if "cards" in r else ""
         if r.get("other_tests") and not r.get("cards"):
             cards = "0 (" + ", ".join(r["other_tests"])[:60] + ")"
         first = (r.get("first") or r.get("why") or "").replace("|", "\\|").replace("\n", " ")
-        lines.append(f"| `{r['id']}` | {r['where']} | {r['player']} | {result} | {cards} | {('`' + first[:170] + '`') if first else ''} |")
+        if r.get("realplay"):
+            first += f" [real play: {r['realplay']}" + (f": {r['realplay_first'][:120]}" if r.get("realplay_first") else "") + "]"
+        first = first.replace("`", "'")
+        lines.append(f"| `{r['id']}` | {r['where']} | {r['player']} | {result} | {layer or 'nothing'} | {cards} | {('`' + first[:300] + '`') if first else ''} |")
     return "\n".join(lines)
 
 
@@ -481,6 +538,8 @@ def print_table(records: list[dict]) -> None:
             print(f"     {''.ljust(width)}{r['first'][:200]}")
         if r["result"] == NO_BUILD:
             print(f"     {''.ljust(width)}{r.get('why', '')[-400:]}")
+        if r.get("realplay"):
+            print(f"     {''.ljust(width)}real play: {r['realplay']}  {r.get('realplay_first', '')[:200]}")
         if r["verdict"] == "known hole":
             print(f"     {''.ljust(width)}known hole: {r['hole']}")
 
@@ -493,6 +552,8 @@ def main() -> int:
     ap.add_argument("--markdown", action="store_true", help="print the table as Markdown")
     ap.add_argument("--jobs", type=int, default=1,
                     help="mutations at a time, each in its own temporary git worktree of HEAD (default 1: in place)")
+    ap.add_argument("--no-realplay", action="store_true",
+                    help="skip the real-play run of the mutations that name a card for it (about 5 minutes each)")
     ap.add_argument("--card", help="passed to arcade_fidelity.py: one card only (a quick try; cannot prove a hole)")
     ap.add_argument("--setups", type=int, help="passed to arcade_fidelity.py: random setups a card")
     ap.add_argument("--seed", type=int, help="passed to arcade_fidelity.py: the base seed")
@@ -597,7 +658,7 @@ def main() -> int:
                   + " ".join(files), file=sys.stderr)
             sys.exit(2)
 
-    caught = sum(1 for r in records if r["result"] in (CAUGHT, CAUGHT_REOPEN))
+    caught = sum(1 for r in records if r["result"] in CAUGHT_ANY)
     holes = [r for r in records if r["verdict"] == "known hole"]
     unexpected = [r for r in records if r["verdict"].startswith(("UNEXPECTED", "stale"))]
     broken = [r for r in records if r["result"] == NO_BUILD]
