@@ -83,6 +83,12 @@ namespace CosmicShore.Gameplay
         [Tooltip("How near a merge partner must be, a multiple of the two bodies' reaches added.")]
         [SerializeField, Min(1f)] float mergeReach = 2f;
 
+        [Header("Moods (FaunaMood, one a school)")]
+        [Tooltip("Swim in the school's moods (cruise, glide, dart, hover; FaunaMood): the school changes pace together, and the long-run mean speed is kept.")]
+        [SerializeField] bool moods = true;
+        [Tooltip("How much less a body of the largest size changes pace with its school's mood than the smallest (0 = as much, 1 = not at all).")]
+        [SerializeField, Range(0f, 1f)] float largeMoodDamping = 0.5f;
+
         ShapeshifterBody _body;
         ShapeshifterLibrary _lib;
 
@@ -93,6 +99,12 @@ namespace CosmicShore.Gameplay
         static int s_snapshotFrame = -1, s_count;
         static ShapeshifterLibrary s_sizedFor;
         static float s_small, s_large;
+
+        // A school's MOOD (FaunaMood: cruise, glide, dart, hover): one a school, ticked once a frame, so a school darts and
+        // glides together and stays a school; each body keeps a small pace of its own and a large one changes pace less.
+        static readonly Dictionary<int, FaunaMood> s_moods = new();
+        static readonly List<int> s_moodsTicked = new();
+        float _pace = 1f;
         int _seat = -1;
         Vector3 _swim;
         bool _schooling;
@@ -187,6 +199,7 @@ namespace CosmicShore.Gameplay
             if (_schooling) return;
             s_school.Add(this);
             _schooling = true;
+            _pace = FaunaGait.HashRange((uint)GetInstanceID() * 2654435761u, 7u, 0.94f, 1.06f);
             _swim = transform.forward * Mathf.Max(0f, base.CurrentSpeed);
             if (s_sizedFor != _lib)
             {
@@ -201,6 +214,7 @@ namespace CosmicShore.Gameplay
             s_school.Remove(this);
             _schooling = false;
             s_snapshotFrame = -1;
+            if (s_school.Count == 0) s_moods.Clear();   // a school's mood ends with its last swimmer
         }
 
         /// <summary>Every schooling shapeshifter's place, velocity and reach, read once a frame (the first to swim reads
@@ -224,6 +238,31 @@ namespace CosmicShore.Gameplay
                 };
                 f._seat = i;
             }
+            TickMoods(Time.deltaTime);
+        }
+
+        /// <summary>Every school's mood steps once a frame (the frame's first swimmer steps them). A school's mood starts
+        /// from its school's id, so the same cell's school always starts the same way.</summary>
+        static void TickMoods(float dt)
+        {
+            s_moodsTicked.Clear();
+            for (int i = 0; i < s_count; i++)
+            {
+                int school = s_swimmers[i].School;
+                if (s_moodsTicked.Contains(school)) continue;
+                s_moodsTicked.Add(school);
+                if (!s_moods.TryGetValue(school, out var mood)) mood.Start((uint)school * 2654435761u + 0x5bd1e995u);
+                mood.Tick(dt, false);
+                s_moods[school] = mood;
+            }
+        }
+
+        /// <summary>This body's share of its school's mood: the school's pace, damped for a large body, times its own.</summary>
+        float MoodSpeed(int school)
+        {
+            if (!moods || !s_moods.TryGetValue(school, out var mood)) return 1f;
+            float share = ShapeshifterSchool.SizeShare(Reach, s_small, s_large);
+            return (1f + (mood.Speed - 1f) * (1f - largeMoodDamping * share)) * _pace;
         }
 
         protected override bool SwimThisFrame(Vector3 intent, float dt, out Vector3 velocity)
@@ -232,6 +271,8 @@ namespace CosmicShore.Gameplay
             if (!_schooling || _leaving || _body == null || !IsSimAuthority) return false;
             Snapshot();
             if (_seat < 0 || _seat >= s_count || s_school[_seat] != this) return false;
+            // the school's mood sets the pace; feeding keeps the meal's own pace (its brake is a hover already)
+            if (!FeedingEngaged) intent *= MoodSpeed(s_swimmers[_seat].School);
             // the flock's speeds; an intent slower than the least is a brake (it hovers to eat), and a hover is not stalling
             float top = Mathf.Max(LeashTopSpeed, intent.magnitude), least = LeashMinSpeed;
             if (intent.magnitude < 0.99f * least) least = 0f;

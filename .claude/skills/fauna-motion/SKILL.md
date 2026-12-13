@@ -65,7 +65,7 @@ Read `/fauna` §3-4 first (the four motion tiers, and what silently denies sway)
 |---|---|---|---|---|
 | **medusoid / jet** | Octopus, Umbrel, Nettle, Ammon, Squid | `radial`, one phase, `pow` 1.6-1.7 so tips lag (the curl travels out) | `possession.motion.kind: pulse` -> stroke-locked thrust, glide 0.5-0.6, sharpness 2 | boost folds arms into a dart (squid-shaped) |
 | **flapping** | Ray, Manta, Albatross, Bat | wings `dir` up/down, phase lag from leading to trailing edge | moods only (no pulse); the turn's stroke asymmetry rows it round | boost tucks wings back (a stoop) |
-| **serpent** | the dragon kaiju, eels, worms | NONE on the spine (rule 3) | path-follow; S and swell in the path | a colony: members, not joints (see gaps) |
+| **serpent** | the dragon kaiju, eels, worms | NONE on the spine (rule 3) | path-follow; S and swell in the path | a colony: members, not joints; a rider's triggers ripple head to tail on the members' own bodies |
 | **carangiform fish** | Clawfish, QuadFish | `SpindleSway` shear, wavelength one body | Strouhal 0.3: f = 0.3 U / (2 A_tail) (`eigen/motion.py`) | lunge |
 | **rowing** | Brittlestar | rig (`DampedTransform`) | leading arm, pairs in mirror half a cycle apart (Astley 2012) | all arms whip |
 
@@ -111,15 +111,16 @@ run `gait.py --golden`, and paste the numbers into `Assets/_Scripts/Tests/Editor
 
 ## 7. Known gaps (the next work, in order)
 
-1. **Mirrors don't see host animations.** A networked client's copy of a possessed creature gets its transform, not
-   its attack or boost: the relay carries the burst bit and the attack cooldown but not the host. Send the host's id
-   (or play from the relay's bits on the mirror's own copy of the host).
-2. **Kaiju colonies under a rider.** `ShapeshifterColony`'s members are not children of the colony, so the default
-   attack/boost has nothing to move: give the colony its own override (members whip along the path, the path's S
-   tightens in a boost) - in step with the serpent's owner while PR #2902 is open.
-3. **Shapeshifters take no moods.** They swim in schools (`ShapeshifterSchool`); a mood per member would need its
-   speed kept inside the school's.
-4. **Moods are motion, not behaviour.** The flock still decides where to go; variance in WHAT a creature does
+Closed in round 2 (2026-12-13): a client's copy of the host plays the attack and boost (`JewelWaspExecutor.
+ShowHostTriggers`: the host is the creature at the relay's nest, the triggers are read from the recharge jump and the
+burst bit, nothing new is sent); a ridden kaiju colony attacks and boosts (`ShapeshifterColony` overrides: strikers and a
+head-to-tail ripple on the members' own bodies, never the stations or the path); shapeshifters swim in ONE mood a school
+(`ShapeshifterFauna.TickMoods`: a per-body mood would break the school, so the school changes pace together, a large
+body less). The pattern for any group swimmer: mood per group, damped by size, a small pace of each body's own.
+
+1. **Moods are motion, not behaviour.** The flock still decides where to go; variance in WHAT a creature does
    (curiosity, flight distance, how long it feeds) belongs in the ecology's tick, under `/ecology`'s locks.
-5. **Per-species gait numbers.** Every grown creature shares `FaunaMood`'s table; a spec block (`motion.moods`) written
+2. **Per-species gait numbers.** Every grown creature shares `FaunaMood`'s table; a spec block (`motion.moods`) written
    by `unity_port.py` would let a jellyfish hover more and a marlin dart more.
+3. **A shapeshifter's body has no beat.** Its skin is a morph, not a grown wave, so a school's mood changes its speed
+   only; a stroke for the morph body (a breathing scale on the skin, locked to speed) would let a dart look like one.
