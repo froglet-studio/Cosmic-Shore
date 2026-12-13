@@ -152,6 +152,7 @@ namespace CosmicShore.Gameplay
         void LateUpdate()
         {
             if (_body == null || _dead) return;
+            _body.StrandWidth = shapes.StrandWidth(heartElement);      // a Space member is thinned (decision 4B)
             if (_body.Changing)
             {
                 _body.Tick(Time.deltaTime);

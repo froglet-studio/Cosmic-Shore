@@ -73,7 +73,7 @@ BODY_TR, BODY_MF, BODY_SPINDLE = 9092437090346515695, 1812955174408973593, 79473
 
 CLASSES = ("ShapeshifterLibrary", "ShapeshifterGenome", "ShapeshifterColonyPose", "ShapeshifterOrbit",
            "ShapeshifterLibraryAsset", "ShapeshifterBody", "ShapeshifterFauna", "ShapeshifterMember", "ShapeshifterColony",
-           "ShapeshifterFixer", "ShapeshifterKin", "ShapeshifterSerpent")
+           "ShapeshifterFixer", "ShapeshifterKin", "ShapeshifterSerpent", "ShapeshifterTour")
 ELEMENTS = ("Charge", "Mass", "Space", "Time")
 ELEMENT_ID = {"Charge": 1, "Mass": 2, "Space": 3, "Time": 4}
 
@@ -91,10 +91,11 @@ STANDING_DRAWS = 20000        # draws of the cell's standing volume (the ladder'
 KAIJU = 1                     # one colony; the seeder brings another when the last member of this one has died
 KAIJU_CRYSTALS = (50, 100)    # the Kaiju bracket of the size ladder
 HEARTBEAT = 30.0
+SPACE_STRAND_WIDTH = 0.6      # a Space body's strands, a share of the genome's own (Garrett, 2026-12-13, decision 4B)
 # the FIX (ShapeshifterFixer): the conversion trigger on a free shapeshifter (Docs/Studios/SHAPESHIFTERS.md section 6,
 # step 4, with the vessel standing in for the artifact): a player's vessel this near, for this long, while it holds a
 # real species' form, converts it
-FIX_FIELDS = (("fixReach", "60"), ("fixSeconds", "2.5"), ("playersOnly", "1"), ("artifactId", "shapeshifter-fix"),
+FIX_FIELDS = (("fixReach", "60"), ("fixSeconds", "2.5"), ("playersOnly", "0"), ("artifactId", "shapeshifter-fix"),
               ("senseInterval", "0.2"))
 FIXER_ID = 5810342876402137711    # the fixer component's fileID in Shapeshifter.prefab
 ORBIT_CLEARANCE = 1.15        # the kaiju's nearest edge, as a multiple of the membrane's radius
@@ -301,7 +302,7 @@ def body_fields():
 
 def free_prefab():
     # spindleAuthoredEroded: the skin is made at run time, so the game's Space erosion (which rewrites prefab meshes)
-    # has nothing to read; a Space shapeshifter is the Space SIZE, not thinned (Docs/Studios/SHAPESHIFTERS.md)
+    # has nothing to read; a Space shapeshifter is thinned in the decoder instead (SPACE_STRAND_WIDTH, decision 4B)
     t = from_donor("Shapeshifter", "ShapeshifterFauna", body_fields() + [
         ("bornWithPrisms", "{x: 1, y: 20}"), ("restSeconds", "{x: 20, y: 47}"), ("leastChangeSeconds", "0.8"),
         ("growthVolume", "16"), ("starveSeconds", "45"), ("mintVolume", "64"), ("kinSeconds", "4"),
@@ -434,6 +435,7 @@ def shapes_asset(forms):
         f"  library: {{fileID: 4900000, guid: {meta_guid(LIBRARY)}, type: 3}}\n"
         f"  prism: {{fileID: {health_prism_id()}, guid: {meta_guid(HEALTH_BLOCK)}, type: 3}}\n"
         "  decodesAFrame: 8\n"
+        f"  spaceStrandWidth: {SPACE_STRAND_WIDTH}\n"
         "  species:" + ("\n" + rows if rows else " []\n"))
 
 

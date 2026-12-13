@@ -11,7 +11,8 @@ namespace CosmicShore.Gameplay
     /// eats as every <see cref="LightFauna"/> does; what is its own is that its BODY is a state:
     /// <list type="bullet">
     /// <item><b>Drift.</b> Left alone it rests at a form for a while (20 to 47 s: Garrett, 2026-12-13, "shift about 30%
-    /// as often"), then changes to a neighbour with the same number of prisms.</item>
+    /// as often"), then changes toward the body of its prism count it has been longest away from, so a shapeshifter held
+    /// at a count visits every fauna of that count in turn (<see cref="ShapeshifterTour"/>, item 21).</item>
     /// <item><b>Step down.</b> When a prism of its body is destroyed it becomes the body that has that many prisms
     /// (the size ladder: "as prisms are killed, a fauna morphs into the fauna that matches its prism count"). It dies
     /// when its last prism does, as every fauna does: nothing here survives the loss of its whole body.</item>
@@ -106,6 +107,17 @@ namespace CosmicShore.Gameplay
         int _minted;
         bool _settle;
         List<HealthPrism> _adopt;
+
+        // the tour: when it last rested at each form (never: -infinity), and the search's scratch (shared, main thread)
+        float[] _seen;
+        static int[] s_tourQueue, s_tourFrom;
+
+        float[] NewSeen()
+        {
+            var seen = new float[_lib.Forms.Length];
+            for (int i = 0; i < seen.Length; i++) seen[i] = float.NegativeInfinity;
+            return seen;
+        }
 
         /// <summary>Crystals it has minted by eating and not yet spent on a split.</summary>
         public int Minted => _minted;
@@ -356,6 +368,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         void ApplyElementScale()
         {
+            _body.StrandWidth = shapes.StrandWidth(Element);     // a Space body is thinned (decision 4B)
             int element = (int)Element;
             float s = _lib.Forms[_body.Form].ElementScale(element);
             if (_body.Changing)
@@ -418,16 +431,15 @@ namespace CosmicShore.Gameplay
                 if (Kin(live)) return;
             }
 
-            // Drift to a neighbour of the same count.
+            // Drift: the tour of every body of its count, longest-unseen first (Garrett, 2026-12-13, item 21).
             if (Time.time >= _restUntil)
             {
-                var f = _lib.Forms[form];
-                if (f.Side.Length > 0)
-                {
-                    int k = Random.Range(0, f.Side.Length);
-                    Change(f.Side[k], f.SideSeconds[k]);
-                }
-                else
+                _seen ??= NewSeen();
+                _seen[form] = Time.time;
+                s_tourQueue ??= new int[_lib.Forms.Length];
+                s_tourFrom ??= new int[_lib.Forms.Length];
+                int to = ShapeshifterTour.Next(_lib, form, _seen, s_tourQueue, s_tourFrom, out float seconds);
+                if (to < 0 || !Change(to, seconds))
                     _restUntil = Time.time + Random.Range(restSeconds.x, restSeconds.y);
             }
         }
@@ -516,7 +528,8 @@ namespace CosmicShore.Gameplay
                 var o = s_swimmers[j];
                 var other = s_school[j];
                 if (o.School != me.School || !other || other._leaving || other._body == null || other._body.Changing) continue;
-                if (other.IsPredationImmune || live + other.PrismCount > 20) continue;
+                // only into a form the library holds (Garrett, 2026-12-13: "merger require the larger form")
+                if (other.IsPredationImmune || live + other.PrismCount > 20 || _lib.BodyOfCount(_body.Form, live + other.PrismCount) < 0) continue;
                 if (ShapeshifterSchool.Likeness(me.Reach, o.Reach) < ShapeshifterKin.LikeEnough) continue;
                 float dx = o.X - me.X, dy = o.Y - me.Y, dz = o.Z - me.Z, sq = dx * dx + dy * dy + dz * dz;
                 float r = mergeReach * (me.Reach + o.Reach);
@@ -546,6 +559,8 @@ namespace CosmicShore.Gameplay
             if (!config || !host || host.IsFaunaAtCap(config) || config.FaunaPrefab is not ShapeshifterFauna prefab) return false;
 
             int k = live / 2;
+            // "splits only form into what they can": both halves must be bodies the library holds
+            if (_lib.BodyOfCount(_body.Form, live - k) < 0 || _lib.BodyOfCount(_body.Form, k) < 0) return false;
             var given = new List<HealthPrism>(k);
             for (int i = 0; i < k; i++)
             {
@@ -613,7 +628,10 @@ namespace CosmicShore.Gameplay
             born.AssignLineage(host, species);
             host.RegisterSpawnedObject(born.gameObject);
             FaunaNetworkSync.ServerSpawn(born);
-            // the shapeshifter's mass goes into the species it became; its heart is left for whoever restored it
+            // the shapeshifter's mass goes into the species it became, and so does its heart (Garrett, 2026-12-13,
+            // decision 3B): the species' heart IS it, so this one is put out before the devour and no loose heart drops
+            // (Fauna.ReleaseHeart frees only a heart that is still active)
+            if (crystal) crystal.gameObject.SetActive(false);
             return Predated(born.name, born.transform);
         }
 
