@@ -80,6 +80,7 @@ namespace CosmicShore.Gameplay
             public readonly SortedDictionary<byte, byte[]> Extra = new();
             public FaunaQuantizedPose LastSent;
             public float LastSentAt = float.NegativeInfinity;
+            public bool SentAtRest;
         }
 
         readonly Dictionary<ushort, Record> _records = new();
@@ -117,8 +118,15 @@ namespace CosmicShore.Gameplay
         /// True when <paramref name="host"/>'s networked species reach a client through this stream - so a CLIENT must
         /// not seed them itself (<see cref="CellLifeSpawnerBase.SpawnFaunaBanded"/>'s gate). A cell with no stream (a
         /// tool scene; the lava lamp until S1 adds one) keeps seeding locally on every peer, as before.
+        /// <para>The stream must be SPAWNED, as the flora gate asks of its list (<see cref="FloraNetworkSync.CanReplicate"/>):
+        /// a guest whose cell's NetworkObject never reaches it waits out the host-config fallback and then grows its
+        /// own world, and a component that is merely enabled would stand its fauna down for a stream that never comes.</para>
         /// </summary>
-        public static bool Streams(Cell host) => ForCell(host) != null;
+        public static bool Streams(Cell host)
+        {
+            var sync = ForCell(host);
+            return sync && sync.IsSpawned;
+        }
 
         /// <summary>The species catalog this stream names species by (also the flora sync's, FloraNetworkSync).</summary>
         public EcologySpeciesCatalog Catalog => catalog;
@@ -159,6 +167,7 @@ namespace CosmicShore.Gameplay
                 NetworkManager.OnClientDisconnectCallback += OnClientDisconnected;
                 _events = new FastBufferWriter(maxMessageBytes, Allocator.Persistent, MaxWriterBytes);
                 _eventsAllocated = true;
+                ServerAdoptStanding();
             }
             else
             {
@@ -250,7 +259,42 @@ namespace CosmicShore.Gameplay
             fauna.BindStream(this, id);
 
             if (_subscribers.Count > 0) WriteBirth(ref _events, _subscribers, record);
+            // AFTER the birth is written: whatever the creature publishes from here reaches a puppet that exists.
+            fauna.OnStreamBound();
         }
+
+        /// <summary>
+        /// Server, when the stream spawns: take the cell's STANDING population onto it. The stream only hears of a
+        /// creature at its birth (<see cref="FaunaNetworkSync.ServerSpawn"/>), and a host's cell is alive before its
+        /// stream is: the boot loads Menu_Main and grows the lava lamp BEFORE the Relay host starts (B36), and the
+        /// leave-party and bounce paths use the same order. Without this, a guest who joins a lava lamp that has run
+        /// for minutes is sent only the creatures born after the host's session started, and skips seeding the rest
+        /// itself (the client gate): most of the host's fauna would be missing on the guest for good. The same rule as
+        /// a birth decides who is taken: a networked species, alive, simulated here, in a cell that is not a satellite.
+        /// </summary>
+        void ServerAdoptStanding()
+        {
+            if (!cell || !catalog || cell.IsSatellite) return;
+            var live = cell.LiveFauna;
+            int adopted = 0;
+            for (int i = 0; i < live.Count; i++)
+            {
+                var fauna = live[i];
+                if (!ShouldAdopt(fauna ? fauna.SourceConfig : null, fauna && fauna.IsSimAuthority, fauna && fauna.IsDying,
+                        fauna && _recordOf.ContainsKey(fauna)))
+                    continue;
+                ServerRegister(fauna);
+                adopted++;
+            }
+            if (adopted > 0)
+                CSDebug.LogVerbose(CSLogChannel.Ecology,
+                    $"[FaunaPopulationSync] took {adopted} standing creature(s) onto the stream (born before it spawned).");
+        }
+
+        /// <summary>The pure adoption rule (held by the ecology sync harness): a standing creature is taken onto the
+        /// stream exactly when a birth of it would have been.</summary>
+        public static bool ShouldAdopt(FaunaConfigurationSO config, bool simulatedHere, bool dying, bool alreadyOnStream) =>
+            config && config.NetworkSynced && simulatedHere && !dying && !alreadyOnStream;
 
         ushort AllocateId()
         {
@@ -400,12 +444,24 @@ namespace CosmicShore.Gameplay
                     // to every subscriber (ServerPrismLost) and, if it was the last prism, runs the sealed death - whose
                     // kill attribution (Fauna.ReportKill) is authority-gated, so the shooter is credited once.
                     var loss = FaunaPrismLoss.Read(reader);
+                    // The name is the client's word and the server sends it on to every subscriber: one long enough to
+                    // push that event past a message would throw in every flush from then on. The shot still counts;
+                    // a name no player can have credits nobody.
+                    string killer = SanitizeKillerName(loss.Killer);
                     if (_records.TryGetValue(loss.NetId, out var record) && record.Fauna)
-                        record.Fauna.ApplyReplicatedBodyPrismLoss(loss.PrismIndex, loss.Killer);
+                        record.Fauna.ApplyReplicatedBodyPrismLoss(loss.PrismIndex, killer);
                     break;
                 }
             }
         }
+
+        /// <summary>The longest killer name a client's shot report may carry (characters). Past it the shot is applied
+        /// and credited to nobody.</summary>
+        public const int MaxKillerNameChars = 64;
+
+        /// <summary>The pure rule for a reported killer name (held by the ecology sync harness).</summary>
+        public static string SanitizeKillerName(string reported) =>
+            reported == null || reported.Length > MaxKillerNameChars ? string.Empty : reported;
 
         void ServerSubscribe(ulong clientId)
         {
@@ -484,9 +540,17 @@ namespace CosmicShore.Gameplay
 
         void Send(ref FastBufferWriter writer, List<ulong> to, string channel, NetworkDelivery delivery)
         {
-            if (writer.Length > 0 && to.Count > 0 && NetworkManager && NetworkManager.IsListening)
-                NetworkManager.CustomMessagingManager.SendNamedMessage(channel, to, writer, delivery);
-            writer.Truncate(0);
+            // Emptied whatever the send does: a message Netcode refuses must not stay in the buffer and be refused again
+            // on every flush after it (that would end the stream for the rest of the session).
+            try
+            {
+                if (writer.Length > 0 && to.Count > 0 && NetworkManager && NetworkManager.IsListening)
+                    NetworkManager.CustomMessagingManager.SendNamedMessage(channel, to, writer, delivery);
+            }
+            finally
+            {
+                writer.Truncate(0);
+            }
         }
 
         void ServerSendPoses()
@@ -502,7 +566,12 @@ namespace CosmicShore.Gameplay
                 if (!fauna) continue;
                 var t = fauna.transform;
                 var q = Quantize(t.position, t.rotation);
-                if (q.Equals(record.LastSent) && now - record.LastSentAt < keepAliveSeconds) continue;
+                // A creature that just STOPPED is sent once more at rest before the keep-alive takes over. Without that
+                // second, equal sample a puppet's newest segment still holds the old velocity, so it swims on past the
+                // stop (FaunaPoseBuffer extrapolates) and snaps back when the keep-alive arrives.
+                bool unchanged = q.Equals(record.LastSent);
+                if (!NeedsPose(unchanged, record.SentAtRest, now - record.LastSentAt, keepAliveSeconds)) continue;
+                record.SentAtRest = unchanged;
                 record.LastSent = q;
                 record.LastSentAt = now;
                 _poseScratch[n++] = new FaunaPoseRecord { NetId = record.Id, Pose = q };
@@ -526,6 +595,11 @@ namespace CosmicShore.Gameplay
                 writer.Dispose();
             }
         }
+
+        /// <summary>The pure pose-send rule (held by the ecology sync harness): a pose that changed is sent; one that did
+        /// not is sent ONCE (the creature came to rest) and then only every <paramref name="keepAlive"/> seconds.</summary>
+        public static bool NeedsPose(bool unchanged, bool sentAtRest, float sinceLastSent, float keepAlive) =>
+            !unchanged || !sentAtRest || sinceLastSent >= keepAlive;
 
         FaunaQuantizedPose Quantize(Vector3 world, Quaternion rotation)
         {
