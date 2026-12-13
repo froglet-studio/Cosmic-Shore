@@ -533,6 +533,9 @@ python3 Tools/Build/check_conditional_compilation.py
 python3 Tools/Build/check_self_referential_locals.py
 python3 Tools/Build/check_using_directives.py
 python3 Tools/Build/check_gamelist_scenes.py
+python3 Tools/Build/arcade_fidelity.py --card <Mode>      # the card has the standard arcade architecture (contract) AND its match flies
+                                                          # and reports what its configure panel showed (launch matrix; needs the
+                                                          # .NET 10 SDK - without one, --only contract). No per-game code: a listed card is covered
 python3 Tools/Build/author_preview_spawns.py --check
 python3 Tools/Build/render_card_backgrounds.py --check    # the card's background is its CURRENT arena
 python3 Tools/Build/bake_prism_layouts.py --check       # a CellEnvironmentSpawnableBase arena loads from its bake (ECOSYSTEM §62.2b)
