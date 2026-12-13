@@ -416,16 +416,20 @@ def sub1(text, pat, rep, what):
     return out
 
 
-def network_synced(t, name):
+def network_synced(t, name, synced=True):
     """The stream opt-in (Docs/ECOSYSTEM_NETWORK_SYNC.md §5) is OURS to state, never the donor's: QuadFish is opted in
     since the fauna stream (ECOLOGY_SYNC_PLAN S2), and a shapeshifter may fly on the stream only once its form rides
-    channel 16 and FaunaNetworkSync.StreamFlies admits its class (S4). Set, or inserted after SpawnProbability."""
+    channel 16 and FaunaNetworkSync.StreamFlies admits its class (S4). Set, or inserted after SpawnProbability.
+    synced=False is for the canonical Lifeforms configs: no spawn profile lists them (the cell spawns its own copies), so
+    they carry no opt-in line at all, as they did before the stream (the generated-asset audit's never-spawns rule)."""
+    if not synced:
+        return re.sub(r"(?m)^  NetworkSynced: .*\n", "", t)
     if re.search(r"(?m)^  NetworkSynced: ", t):
         return sub1(t, r"^  NetworkSynced: .*$", f"  NetworkSynced: {NETWORK_SYNCED}", name)
     return sub1(t, r"^(  SpawnProbability: .*)$", rf"\g<1>\n  NetworkSynced: {NETWORK_SYNCED}", name)
 
 
-def free_config(e, name, population):
+def free_config(e, name, population, synced=True):
     t = read(DONOR_CFG.format(e=e))
     t = re.sub(r"m_Name: .*", f"m_Name: {name}", t, count=1)
     t = sub1(t, r"(FaunaPrefab: \{fileID: )\d+(, guid: )\w+", rf"\g<1>{FAUNA_MB}\g<2>{guid('prefab:Shapeshifter')}", name)
@@ -438,10 +442,10 @@ def free_config(e, name, population):
     t = re.sub(r"(?m)^    (BaseBodyScale|HeartWorldScale): .*\n", "", t)
     if not re.search(r"(?m)^  Variant:\n    \w", t):
         t = sub1(t, r"^  Variant:\n", "  Variant:\n    Enabled: 0\n", name)
-    return network_synced(t, name)
+    return network_synced(t, name, synced)
 
 
-def kaiju_config(name):
+def kaiju_config(name, synced=True):
     # one config, every element: SpreadElements with an empty palette rolls the element at each birth and applies
     # this config's own block to it, so the kaiju is a random colony AND a random element
     t = read(DONOR_CFG.format(e="Time"))
@@ -453,7 +457,7 @@ def kaiju_config(name):
         t = sub1(t, r"^  SpreadElements: .*$", "  SpreadElements: 1", name)
     else:
         t = sub1(t, r"^(  Element: .*)$", r"\g<1>\n  SpreadElements: 1", name)
-    return network_synced(t, name)
+    return network_synced(t, name, synced)
 
 
 def cell_name(e=None):
@@ -585,13 +589,13 @@ def emit(forms, st):
         out[f"{PREFABS}{name}.prefab.meta"] = PREFAB_META % guid("prefab:" + name)
     for e in ELEMENTS:
         n = f"Shapeshifter Fauna {e}"
-        out[f"{LIFEFORMS}{n}.asset"] = free_config(e, n, FREE_EACH)
+        out[f"{LIFEFORMS}{n}.asset"] = free_config(e, n, FREE_EACH, synced=False)
         out[f"{LIFEFORMS}{n}.asset.meta"] = arboretum.META % guid("config:" + e)
         n = cell_name(e)
         out[f"{CELL_DIR}/{n}.asset"] = free_config(e, n, FREE_EACH)
         out[f"{CELL_DIR}/{n}.asset.meta"] = arboretum.META % guid("cell:" + n)
     n = "Shapeshifter Kaiju Fauna"
-    out[f"{LIFEFORMS}{n}.asset"] = kaiju_config(n)
+    out[f"{LIFEFORMS}{n}.asset"] = kaiju_config(n, synced=False)
     out[f"{LIFEFORMS}{n}.asset.meta"] = arboretum.META % guid("config:kaiju")
     n = cell_name()
     out[f"{CELL_DIR}/{n}.asset"] = kaiju_config(n)

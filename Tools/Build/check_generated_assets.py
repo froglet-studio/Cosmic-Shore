@@ -609,6 +609,8 @@ SWARM_PROFILE = "Assets/_SO_Assets/Cell Configs/Swarm Cell/Swarm Cell Spawn Prof
 SPAWN_MATRIX_TOY = "Assets/_SO_Assets/Toys/Toy_SpawnMatrix.asset"
 # The wildlife standards (WildlifeStandardSO: ChargeWildlifeSO, MassSpaceWildlifeSO; Garrett 2026-12-09) are the
 # third spawn path: Cell.ChargeWildlifeRoster swaps an arcade game's arena species for the standard's Species list.
+# A vessel's crystal effect releases one exact fauna config when the vessel collects a crystal (Jacks' omni worm).
+SPAWN_FAUNA_EFFECT_SCRIPT = "1652fc4c50694c5c9ed22cc8ad7014cf"   # VesselSpawnFaunaByCrystalEffectSO
 WILDLIFE_STANDARDS = ("Assets/Resources/ChargeWildlife.asset", "Assets/Resources/MassSpaceWildlife.asset")
 CELL_SELECTOR_SCENE = "Assets/_Scenes/Menu_Main.unity"
 
@@ -687,6 +689,15 @@ def check_swarm(audit, changed):
         if tree.exists(std) and "Species:" in tree.read(std):
             block = re.match(r"(?:\n  [- ] .*)*", tree.read(std).split("Species:", 1)[1])
             listed.update(re.findall(r"guid: ([0-9a-f]{32})", block.group(0)))
+    # ...and a vessel crystal effect (VesselSpawnFaunaByCrystalEffectSO) releases its `fauna` config in play.
+    for dirpath, _, names in os.walk(os.path.join(ROOT, "Assets", "_SO_Assets")):
+        for name in names:
+            rel = os.path.relpath(os.path.join(dirpath, name), ROOT)
+            if not name.endswith(".asset") or not tree.exists(rel):
+                continue
+            text = tree.read(rel)
+            if SPAWN_FAUNA_EFFECT_SCRIPT in text:
+                listed.update(re.findall(r"(?m)^  fauna: \{fileID: 11400000, guid: ([0-9a-f]{32}), type: 2\}$", text))
     for rel in changed:
         if not rel.endswith(".asset") or not tree.exists(rel):
             continue
