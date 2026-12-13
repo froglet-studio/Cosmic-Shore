@@ -403,6 +403,12 @@ crystals becoming active lime crystals."
   never makes a crystal; a merge always frees one. Only free shapeshifters; kaiju colonies neither merge nor split yet.
 - **Population**: the seeder only restores a species from nothing (floor 1); the cap is 12 of each element.
 
+- **The dragon swims along its own S** (Garrett, 2026-12-13: "a 3d hierarchical sinusoidal pattern ... the dragon
+  traces through its own path"). A serpent colony's S is its path's, not its stations': circle, a slow 3D swell, the
+  body's own S, and the limbs' and whiskers' small waves on top (`ShapeshifterSerpent`,
+  `fauna_kit/shapeshifter/serpent.py`). Every member is where the head was. Other colonies still bend their stations
+  round the circle.
+
 ### Limits of the port
 
 - Not replicated: for worlds one simulation owns.

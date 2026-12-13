@@ -73,7 +73,7 @@ BODY_TR, BODY_MF, BODY_SPINDLE = 9092437090346515695, 1812955174408973593, 79473
 
 CLASSES = ("ShapeshifterLibrary", "ShapeshifterGenome", "ShapeshifterColonyPose", "ShapeshifterOrbit",
            "ShapeshifterLibraryAsset", "ShapeshifterBody", "ShapeshifterFauna", "ShapeshifterMember", "ShapeshifterColony",
-           "ShapeshifterFixer", "ShapeshifterKin", "ShapeshifterTour")
+           "ShapeshifterFixer", "ShapeshifterKin", "ShapeshifterSerpent", "ShapeshifterTour")
 ELEMENTS = ("Charge", "Mass", "Space", "Time")
 ELEMENT_ID = {"Charge": 1, "Mass": 2, "Space": 3, "Time": 4}
 
@@ -219,7 +219,12 @@ def library():
             n = take("B")
             layouts[c] = list(struct.unpack_from(f"<{n}H", b, at[0]))
             at[0] += 2 * n
-        colonies.append(dict(key=key, name=name, tier=tier, lo=lo, hi=hi, hurt_to=hurt_to, records=records, layouts=layouts))
+        weave = {}
+        if take("B"):                       # a serpent: its swell, then its S at every count (it swims along its own S)
+            take("3f")
+            for c in range(hurt_to, hi + 1):
+                weave[c] = take("5f")[1]       # the S's sway toward the cell: the orbit leaves room for it
+        colonies.append(dict(key=key, name=name, tier=tier, lo=lo, hi=hi, hurt_to=hurt_to, records=records, layouts=layouts, weave=weave))
     if at[0] != len(b):
         raise SystemExit(f"{LIBRARY}: {len(b) - at[0]} bytes left over; this reader and unity_export.py disagree")
     return forms, colonies
@@ -523,7 +528,7 @@ def kaiju_table(forms, colonies):
         for n in (max(c["lo"], KAIJU_CRYSTALS[0]), min(c["hi"], KAIJU_CRYSTALS[1])):
             recs = [c["records"][i] for i in c["layouts"][n]]
             prisms = sum(len(forms[r["form"]]["prisms"]) for r in recs)
-            half = max(abs(r["p"][0]) for r in recs)
+            half = max(abs(r["p"][0]) for r in recs) + c["weave"].get(n, 0.0)   # a serpent's S is in its path, not its stations
             length = max(-r["p"][2] for r in recs)
             # the most prisms of this body inside one LOD bubble: members whose station is within the radius of a point
             # on the body (a vessel beside it), at the densest such point

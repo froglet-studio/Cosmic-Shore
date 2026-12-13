@@ -26,6 +26,8 @@ THE FILE (little-endian; ShapeshifterLibrary.cs is its only reader, and the harn
       f32 frequency_hz, squeeze_share, roll_hz;
       u16 records; each: u16 id, i16 form, f32 p[3], q[4], s, a[3], lag, tilt, hinge[3]
       for c in hurt_to..hi: u8 n, u16 record[n]
+      u8 serpent (1: the body swims along its own S, serpent.py); if 1: f32 swell wave, swell rise, swell out, then
+      for c in hurt_to..hi: f32 wave, ax, ay, phase_x, phase_y (the body's S at that count)
 A str is u8 length + UTF-8.
 """
 import hashlib
@@ -49,8 +51,9 @@ import shapeshifter as S   # noqa: E402
 import genome as G         # noqa: E402
 import basis as B          # noqa: E402
 import colony as CO        # noqa: E402
+import serpent as SP       # noqa: E402
 
-VERSION = 2
+VERSION = 3
 OUT_DIR = os.path.join(REPO, "Assets", "_SO_Assets", "Shapeshifters")
 LIBRARY = os.path.join(OUT_DIR, "ShapeshifterLibrary.bytes")
 REFERENCE = os.path.join(REPO, "Tools", "Build", "shapeshifter_harness", "reference.json")
@@ -166,10 +169,14 @@ def model():
     for key in keys:
         col = CO.load_colony(key).COLONY
         lo, hi = col["crystals"]
-        recs, rec_of, ids, layouts = [], {}, {}, []
+        recs, rec_of, ids, layouts, shapes = [], {}, {}, [], []
+        path = col["motion"].get("path")
         for c in range(col["hurt_to"], hi + 1):
             sts = CO.stations(key, c)
             mo = CO.station_motion(key, c, sts)
+            if path:                                    # a serpent: the S is the path's, the body is drawn straight
+                shapes.append(SP.fit_shape(sts))
+                sts, mo = SP.straighten(sts, mo)
             row = []
             for s in sts:
                 m = mo[s["id"]]
@@ -189,8 +196,36 @@ def model():
         colonies.append(dict(key=key, name=col.get("name", key.title()), tier=TIER[col["tier"]], lo=lo, hi=hi, hurt_to=col["hurt_to"],
                              becomes=keys.index(col["becomes"]) if col["becomes"] in keys else -1,
                              frequency=float(mot.get("frequency_hz", 0.5)), squeeze=float(mot.get("squeeze_share", 0.33)), roll=float(mot.get("roll_hz", 0.0)),
-                             records=recs, layouts=layouts))
+                             records=recs, layouts=layouts, serpent=serpent_of(path, shapes)))
     return forms, rows, colonies
+
+
+def serpent_of(path, shapes):
+    """A serpent colony's path numbers: the swell (from the top count's S and the colony's chosen shares) and the
+    body's S at every count; None for a colony that is not a serpent."""
+    if not path:
+        return None
+    top = shapes[-1]
+    swell = (round(top[0] * path["swell_wave_of_s"], 3), round(top[2] * path["swell_rise_of_s"], 3), round(top[2] * path["swell_out_of_s"], 3))
+    return dict(swell=swell, shapes=shapes)
+
+
+def straight_posed(key, c, t, f, roll):
+    """A serpent's straightened layout at c, under the colony motion formula at time t (colony.posed on the
+    straightened stations): what ShapeshifterColonyPose must reproduce for it."""
+    sts = CO.stations(key, c)
+    sts, mo = SP.straighten(sts, CO.station_motion(key, c, sts))
+    out = []
+    for st in sts:
+        m = mo[st["id"]]
+        x = f * t - m["lag"]
+        w = math.sin(2 * math.pi * x)
+        st = dict(st, p=[st["p"][i] + m["a"][i] * w for i in range(3)])
+        if m["tilt"]:
+            st["q"] = CO._qmul(CO._axis_quat(m["hinge"], m["tilt"] * math.cos(2 * math.pi * x)), st["q"])
+        out.append(st)
+    assert not roll, "a rolling serpent is not modelled"
+    return out
 
 
 # ------------------------------------------------------------------ the file
@@ -243,13 +278,19 @@ def pack(forms, rows, colonies):
         for row in c["layouts"]:
             w("B", len(row))
             w(f"{len(row)}H", *row)
+        sp = c["serpent"]
+        w("B", 1 if sp else 0)
+        if sp:
+            w("3f", *sp["swell"])
+            for shape in sp["shapes"]:
+                w("5f", *shape)
     return bytes(o)
 
 
 def reference(forms, rows, colonies):
     """What the C# must reproduce: skins on three turning lines, a form's prisms, a posed colony, three paces."""
     idx = {f["name"]: i for i, f in enumerate(forms)}
-    out = {"lines": [], "pace": [], "colony": []}
+    out = {"lines": [], "pace": [], "colony": [], "serpent": []}
     for an, bn, t in (("Shark", "Ray", 0.37), ("Tadpole", "Phage", 0.5), ("Clawfish", "Tripos", 0.81), ("Manta", "Manta", 0.0)):
         if an in idx and bn in idx:
             a, b = forms[idx[an]], forms[idx[bn]]
@@ -261,8 +302,23 @@ def reference(forms, rows, colonies):
     for ci, c in enumerate(colonies):
         if c["key"] in ("dragon", "volvox"):
             n, t = c["hi"], 3.7
-            sts = CO.posed(c["key"], n, t)
+            sts = straight_posed(c["key"], n, t, c["frequency"], c["roll"]) if c["serpent"] else CO.posed(c["key"], n, t)
             out["colony"].append(dict(colony=ci, count=n, t=t, p=[[round(float(v), 3) for v in s["p"]] for s in sts], q=[[round(float(v), 5) for v in s["q"]] for s in sts]))
+        if c["serpent"]:                              # the path: a few members of the top count placed on it
+            sp, n = c["serpent"], c["hi"]
+            shape = sp["shapes"][n - c["hurt_to"]]
+            R, head, step = 2400.0, 1234.5, 8.0
+            C, U, N = np.array([10.0, -20.0, 30.0]), np.array([math.cos(1.1), 0.0, math.sin(1.1)]), None
+            st_, ct_ = math.sin(0.4), math.cos(0.4)
+            N = np.array([-U[2] * st_, ct_, U[0] * st_])
+            V = np.cross(N, U)
+            sts = straight_posed(c["key"], n, 0.0, c["frequency"], 0.0)
+            pts = []
+            for s in sts[::9]:
+                p, F = SP.place((C, U, V, N, R), shape, sp["swell"], head, *s["p"], step=step)
+                pts.append(dict(at=[round(float(v), 3) for v in s["p"]], p=[round(float(v), 3) for v in p],
+                                z=[round(float(v), 5) for v in F[:, 2]]))
+            out["serpent"].append(dict(colony=ci, count=n, radius=R, head=head, step=step, points=pts))
     return out
 
 

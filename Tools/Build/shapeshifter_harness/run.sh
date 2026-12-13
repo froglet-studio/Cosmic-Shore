@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Compile the SHIPPED shapeshifter cores (ShapeshifterLibrary.cs, ShapeshifterGenome.cs, ShapeshifterColonyPose.cs,
-# ShapeshifterOrbit.cs, ShapeshifterSchool.cs, ShapeshifterKin.cs, ShapeshifterTour.cs: pure
+# ShapeshifterOrbit.cs, ShapeshifterSchool.cs, ShapeshifterKin.cs, ShapeshifterSerpent.cs, ShapeshifterTour.cs: pure
 # C#, no Unity) with Program.cs and hold them to the lab's Python (reference.json, written by
 # Tools/Build/fauna_kit/shapeshifter/unity_export.py). Exit code is non-zero on any failed bar.
 #
@@ -20,7 +20,7 @@ OUT="${TMPDIR:-/tmp}/shapeshifter_harness"
 mkdir -p "$OUT"
 ls "$REFDIR"/*.dll | sed 's/^/-r:/' > "$OUT/refs.rsp"
 SS="$ROOT/Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter"
-CORES=("$SS/ShapeshifterLibrary.cs" "$SS/ShapeshifterGenome.cs" "$SS/ShapeshifterColonyPose.cs" "$SS/ShapeshifterOrbit.cs" "$SS/ShapeshifterSchool.cs" "$SS/ShapeshifterKin.cs" "$SS/ShapeshifterTour.cs")
+CORES=("$SS/ShapeshifterLibrary.cs" "$SS/ShapeshifterGenome.cs" "$SS/ShapeshifterColonyPose.cs" "$SS/ShapeshifterOrbit.cs" "$SS/ShapeshifterSchool.cs" "$SS/ShapeshifterKin.cs" "$SS/ShapeshifterSerpent.cs" "$SS/ShapeshifterTour.cs")
 # Unity compiles these against netstandard2.1, which is narrower than net8.0: fail the way Unity would, first.
 "$DOTNET" "$CSC" -nologo -langversion:9.0 -nostdlib -noconfig "-r:$NSREF" -target:library -out:"$OUT/unityprofile.dll" \
   "${CORES[@]}" || { echo "FAIL: the shapeshifter cores do not compile against netstandard2.1 (Unity's API profile)" >&2; exit 1; }
