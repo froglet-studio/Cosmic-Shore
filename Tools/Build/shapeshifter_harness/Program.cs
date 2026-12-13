@@ -1,4 +1,4 @@
-// Holds the game's shapeshifter cores (ShapeshifterLibrary, ShapeshifterGenome, ShapeshifterColonyPose: pure C#, compiled
+// Holds the game's shapeshifter cores (ShapeshifterLibrary, ShapeshifterGenome, ShapeshifterColonyPose, ShapeshifterSerpent: pure C#, compiled
 // here exactly as they ship) to the lab's Python. reference.json is written by
 // Tools/Build/fauna_kit/shapeshifter/unity_export.py from the same corpus as the library, so a decoder that drifts from
 // the lab fails here and not in a cell.
@@ -233,6 +233,7 @@ public static class Program
 
         School(lib);
         Kin(lib);
+        Serpent(lib, root);
 
         Console.WriteLine(_fail == 0 ? "RESULT: PASS" : $"RESULT: FAIL ({_fail})");
         return _fail == 0 ? 0 : 1;
@@ -385,5 +386,106 @@ public static class Program
                                    && evenV == ShapeshifterKin.Verdict.Stay && mixedV == ShapeshifterKin.Verdict.Stay,
             $"a crowd of {crowd.Length} small bodies (company {wantSmall}): {crowdV}; a large body alone: {aloneV}; " +
             $"a large body with its {wantLarge}: {evenV}; the same among 20 small ones: {mixedV}");
+    }
+
+    // B16-B17. The serpent (ShapeshifterSerpent, as it ships): its path is the lab's (serpent.py), and its body traces
+    // its own path: a member d u behind the head is where the head was when it was d u back, the S's phase at the head
+    // holds when the body's shape changes, and a lap never brings the body inside the membrane's clearance.
+    static void Serpent(ShapeshifterLibrary lib, JsonElement root)
+    {
+        float placeWorst = 0f, wayWorst = 0f; int seen = 0;
+        foreach (var r in root.GetProperty("serpent").EnumerateArray())
+        {
+            var col = lib.Colonies[r.GetProperty("colony").GetInt32()];
+            int n = r.GetProperty("count").GetInt32();
+            var path = new ShapeshifterSerpent { Orbit = ShapeshifterOrbit.Around(10f, -20f, 30f, r.GetProperty("radius").GetSingle(), 0.4f, 1.1f), Step = r.GetProperty("step").GetSingle() };
+            path.Set(col.ShapeAt(n), col.SwellWave, col.SwellRise, col.SwellOut);
+            float head = r.GetProperty("head").GetSingle();
+            path.Trace(head, 2000f, 20000f);
+            foreach (var pt in r.GetProperty("points").EnumerateArray())
+            {
+                var at = pt.GetProperty("at"); var want = pt.GetProperty("p"); var wz = pt.GetProperty("z");
+                path.Place(at[0].GetSingle(), at[1].GetSingle(), at[2].GetSingle(), out float px, out float py, out float pz, out float qx, out float qy, out float qz, out float qw);
+                float dx = px - want[0].GetSingle(), dy = py - want[1].GetSingle(), dz = pz - want[2].GetSingle();
+                placeWorst = MathF.Max(placeWorst, MathF.Sqrt(dx * dx + dy * dy + dz * dz));
+                // the frame's z (travel) from the quaternion
+                float zx = 2f * (qx * qz + qy * qw), zy = 2f * (qy * qz - qx * qw), zz = 1f - 2f * (qx * qx + qy * qy);
+                wayWorst = MathF.Max(wayWorst, 1f - (zx * wz[0].GetSingle() + zy * wz[1].GetSingle() + zz * wz[2].GetSingle()));
+                seen++;
+            }
+        }
+        Bar("B16 the serpent's path is the lab's", seen > 0 && placeWorst < 0.5f && wayWorst < 1e-4f, $"{seen} points; worst place {placeWorst:0.000} u, worst travel 1 - dot = {wayWorst:0.000000}");
+
+        float trailWorst = 0f, headJump = 0f, kinkWorst = 0f, nearest = float.MaxValue; int serpents = 0, inside = 0;
+        const float membrane = 1200f, clearance = 1.15f, Ahead = 1200f;
+        foreach (var col in lib.Colonies)
+        {
+            if (!col.IsSerpent) continue;
+            serpents++;
+            int n = col.Hi;
+            var shape = col.ShapeAt(n);
+            ShapeshifterColonyPose.Extent(lib, col, n, out float len, out float hw, out _);
+            float R = ShapeshifterOrbit.RadiusFor(membrane, clearance, hw + shape.Ax, len);
+            var path = new ShapeshifterSerpent { Orbit = ShapeshifterOrbit.Around(0f, 0f, 0f, R, 0.3f, 0.2f) };
+            path.Set(shape, col.SwellWave, col.SwellRise, col.SwellOut);
+            var layout = col.Layout(n);
+
+            // follow the leader: move the head 400 u of path on, and every spine member is where the one 400 u ahead was
+            float head = 777f;
+            path.Trace(head, Ahead, len + 600f);
+            var was = new float[layout.Length * 3];
+            for (int i = 0; i < layout.Length; i++)
+            {
+                var st = col.Records[layout[i]];
+                path.Place(0f, 0f, st.Pz, out was[i * 3], out was[i * 3 + 1], out was[i * 3 + 2], out _, out _, out _, out _);
+            }
+            float on = path.CarrierAt(-400f);
+            path.Trace(on, Ahead, len + 600f);
+            for (int i = 0; i < layout.Length; i++)
+            {
+                var st = col.Records[layout[i]];
+                if (MathF.Abs(st.Px) > 1e-3f || MathF.Abs(st.Py) > 1e-3f) continue;      // the spine: on the path itself
+                path.Place(0f, 0f, st.Pz - 400f, out float px, out float py, out float pz, out _, out _, out _, out _);
+                float dx = px - was[i * 3], dy = py - was[i * 3 + 1], dz = pz - was[i * 3 + 2];
+                trailWorst = MathF.Max(trailWorst, MathF.Sqrt(dx * dx + dy * dy + dz * dz));
+            }
+
+            // a lap: every member stays outside the membrane's clearance
+            for (float s = 0f; s < 2f * MathF.PI * R; s += 97f)
+            {
+                path.Trace(s, Ahead, len + 600f);
+                foreach (int ri in layout)
+                {
+                    var st = col.Records[ri];
+                    path.Place(st.Px, st.Py, st.Pz, out float px, out float py, out float pz, out _, out _, out _, out _);
+                    float d = MathF.Sqrt(px * px + py * py + pz * pz);
+                    nearest = MathF.Min(nearest, d);
+                    if (d < membrane * clearance - 0.5f) inside++;
+                }
+            }
+
+            // a shorter body, then the plain circle: the head starts a new stretch, and nothing at or behind it moves
+            var before = new float[30];
+            for (int k = 0; k < 10; k++) path.Point(head - 300f * k, out before[k * 3], out before[k * 3 + 1], out before[k * 3 + 2], out _, out _, out _);
+            path.Retarget(col.ShapeAt(col.HurtTo), col.SwellRise, col.SwellOut, head);
+            path.Retarget(default, 0f, 0f, head + 900f);
+            for (int k = 0; k < 10; k++)
+            {
+                path.Point(head - 300f * k, out float x, out float y, out float z, out _, out _, out _);
+                headJump = MathF.Max(headJump, MathF.Sqrt((x - before[k * 3]) * (x - before[k * 3]) + (y - before[k * 3 + 1]) * (y - before[k * 3 + 1]) + (z - before[k * 3 + 2]) * (z - before[k * 3 + 2])));
+            }
+            // the blend is smooth: the travel turns no more than a few degrees between two samples a step apart (the S of a
+            // 31-crystal dragon turns 2.9 degrees a step on its own; this drops it from 100 crystals to that and to the circle at once)
+            for (float s = head - 50f; s < head + 4000f; s += path.Step)
+            {
+                path.Point(s, out _, out _, out _, out float ax, out float ay, out float az);
+                path.Point(s + path.Step, out _, out _, out _, out float bx, out float by, out float bz);
+                float c = (ax * bx + ay * by + az * bz) / MathF.Sqrt((ax * ax + ay * ay + az * az) * (bx * bx + by * by + bz * bz));
+                kinkWorst = MathF.Max(kinkWorst, MathF.Acos(MathF.Min(1f, c)) * 180f / MathF.PI);
+            }
+            Console.WriteLine($"        {col.Name}: S of {shape.Wave:0} u, rising {shape.Ay:0} u and weaving {shape.Ax:0} u, on a swell of {col.SwellWave:0} u; orbit radius {R:0} u");
+        }
+        Bar("B17 the serpent traces its own path", serpents > 0 && trailWorst < 1f && headJump < 0.01f && kinkWorst < 6f && inside == 0,
+            $"{serpents} serpents; a member off the head's trail by {trailWorst:0.000} u; the path at and behind the head moved {headJump:0.000} u when the S changed, turning at most {kinkWorst:0.00} degrees a {12} u step; {inside} placements inside the clearance (nearest {nearest:0} u, clearance {membrane * clearance:0} u)");
     }
 }
