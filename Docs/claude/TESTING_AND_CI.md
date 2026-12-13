@@ -16,12 +16,13 @@
 `python3 Tools/Build/arcade_fidelity.py` (or `bash Tools/Build/arcade_fidelity_harness/run.sh`) checks every card on
 the Arcade and Arena rosters with no Unity and no per-game code, so a new card is covered the moment it is listed:
 
-- **contract** (2 s): the card has the standard architecture, launch panel, spawner, scoreboard, results, domains
+- **contract** (about 5 s): the card has the standard architecture, launch panel, spawner, scoreboard, results, domains
   (`check_arcade_contract.py`, `Docs/Reports/ARCADE_CONTRACT.md`).
-- **matrix** (about 90 s for 91 cards): the card is opened on the real configure modal on the engine port, a player's
-  presses (or none) are made, Start is pressed, and what the panel SHOWED = what was LAUNCHED = what was SEATED = what
-  the scoreboard REPORTS; Play Again must seat the same match, and the card opened again must show what was last
-  launched (`ArcadeLaunchFidelityMatrixTests`, `Docs/Reports/ARCADE_LAUNCH_FIDELITY.md`).
+- **matrix** (about 110 s for 91 cards, most of it the build): the card is opened on the real configure modal on
+  the engine port, a player's presses (or none) are made, Start is pressed, and what was PRESSED = what the panel
+  SHOWED = what its pedestals DREW = what was LAUNCHED = what was SEATED = what the scoreboard REPORTS; Play Again
+  must seat the same match, and the card opened again must show what was last launched
+  (`ArcadeLaunchFidelityMatrixTests`, `Docs/Reports/ARCADE_LAUNCH_FIDELITY.md`).
 - **real play** (`--realplay`, minutes): the game is started headless on Amoebius and plays the card from the menu to
   the end screen, reading the panel's widgets, the vessels in the scene and the scoreboard's text
   (`Tools/Launch/realplay_amoebius.py`, `Docs/LAUNCH/SMOKE_TEST.md` "The fidelity run",
@@ -34,6 +35,13 @@ the Arcade and Arena rosters with no Unity and no per-game code, so a new card i
   machines. The same run in Unity:
   `FrogletTools > Build > Mode Smoke Test > Run Fidelity Quick Set`, and `--only realplay --played <its -smokeOut
   folder>` judges that run with the same rules.
+
+**Does the matrix notice a broken game?** `python3 Tools/Build/arcade_fidelity_mutations.py --jobs 2` (about 48
+minutes; not part of the one command) breaks the game's launch chain one line at a time, 43 breaks, runs the
+matrix on each and fails when a break leaves every card green (`Docs/Reports/ARCADE_FIDELITY_MUTATIONS.md`). Run it
+after a change to the matrix, the rig or the launch chain, and add a mutation with every new line that carries a
+launch term (a new setting on the panel). `--list` says whether each mutation still applies to the code;
+`--only <id>` runs one, in about two minutes.
 
 `--card <Mode>` checks one card and lists what each played setup's panel showed at Start (`[r1, seed 20349214] I1,
 4 seats: Jade (you, AI Medium, AI Medium); Ruby (AI Medium)`); a mismatch prints the card, the setup, its seed and

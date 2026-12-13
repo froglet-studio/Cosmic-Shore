@@ -674,6 +674,7 @@ namespace CosmicShore.Tests
             yield return new Setup { Name = "card A then card B", Run = () => CardAThenB(card, list) };
             yield return new Setup { Name = "launch, menu, launch untouched", Run = () => LaunchMenuLaunch(card) };
             yield return new Setup { Name = "the menu's seed lands before Start", Run = () => MenuSeedBeforeStart(card) };
+            foreach (var setup in HoleSetups(card)) yield return setup;   // ArcadeLaunchFidelityHolesTests.cs
 
             for (int n = 0; n < Setups; n++)
             {
@@ -950,6 +951,8 @@ namespace CosmicShore.Tests
             if (_pressFailure != null) return _pressFailure;
             var lock_ = IntensityLockMismatch(card, shown);
             if (lock_ != null) return lock_;
+            var drawn = DrawnMismatch(card, shown);   // the pedestals against the seat model (ArcadeLaunchFidelityHolesTests.cs)
+            if (drawn != null) return drawn;
             beforeStart?.Invoke();
 
 
