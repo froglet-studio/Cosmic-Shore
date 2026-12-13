@@ -16,7 +16,7 @@ Everything here is design (rules and mechanics), not canon; `Docs/Canon/OWNERSHI
 - **Shared structure with Cosmic Shore.** The same places to play (Toybox, Arcade, Arena, Voyages and an app shell),
   doing very different things; the same four elements; the same domains with very similar if not the same factions,
   with a planetside presence. Cosmic Shore moves far faster than light; Before the Sky is a more realistic world. This
-  supersedes the 12 December handoff's "don't lean on the HyperSea games" for structure (`finding:bts-alone-vs-shared`).
+  supersedes the 12 December handoff's "don't lean on the HyperSea games" for structure (`finding:bts-alone-vs-shared`, answered: own identity, shared structure).
 - **Vessels** are many, each with its own kit, built by the Terminal, and use Cosmic Shore's visual cues. A kit has four
   abilities: **Mass** adds material to the land (a ramp, a liquid, terrain deformed into a ramp), **Time** enhances the
   vessel's maneuvering, **Space** subtracts material (as in Cosmic Shore, where Space is also tied to reducing an enemy's mass; Garrett, 2026-12-13; `finding:space-subtracts-on-land`, answered), **Charge** attacks vehicles
@@ -27,10 +27,10 @@ Everything here is design (rules and mechanics), not canon; `Docs/Canon/OWNERSHI
   available; abilities are drafted, with basics for everyone, by Windrift's rules, and **characters move between the
   two games**.
 - **Contraptions are the core system**: mechanics like Zelda's, supplemented by etherion physics
-  (`finding:etherion-two-models`). Near-zero inventory, no grind, no mining or crafting monotony.
+  (provisionally the five etherion laws, refined in use; `finding:etherion-two-models`). Near-zero inventory, no grind, no mining or crafting monotony.
 - **Terminal gadgets are magic items**: they do not follow the contraption physics and take in etherion crystals;
   vessels are one. Raw etherion works on the contraption physics; a player carrying a crystal can do basic things of
-  its element (`finding:gadgets-outside-the-laws`).
+  its element. Gadgets break the contraption rules but always pay in crystals (`finding:gadgets-outside-the-laws`, answered).
 
 ## Where it sits on Garrett's bimodal rule
 
