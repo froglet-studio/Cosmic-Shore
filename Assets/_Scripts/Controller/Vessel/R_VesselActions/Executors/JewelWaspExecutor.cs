@@ -670,7 +670,12 @@ namespace CosmicShore.Gameplay
             if (Time.time < _burstReadyAt && !TimeUpgraded) return;
             _burstUntil = Time.time + config.BurstSeconds;
             _burstReadyAt = Time.time + config.BurstSeconds + config.BurstCooldown;
-            if (_host) PlayCue(config.BurstEvent, _host.PossessionNestPoint);
+            if (_host)
+            {
+                PlayCue(config.BurstEvent, _host.PossessionNestPoint);
+                // the host streamlines for the burst (FaunaAttackDriver.PlayBoost): presentation, the speed is SpeedScale's
+                _host.PlayPossessionBoost(config.BurstSeconds);
+            }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             _record.Burst();
 #endif
