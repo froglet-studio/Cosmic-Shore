@@ -46,7 +46,7 @@ FA.A = A;
    website's server hands a Guest. On the website this is always null and the server decides. */
 const PV_ROLE = BASE ? null : (new URLSearchParams(location.hash.slice(1)).get('as') || store.get('pvRole', 'initiate'));
 FA.previewRole = PV_ROLE;
-const VROOT = PV_ROLE === 'guest' ? '_guest/' : '';
+const VROOT = PV_ROLE === 'guest' ? 'guest/' : ''; // the build's _guest/ copy, carried as guest/ (claude.ai keeps _ names for itself)
 const vpath = (p) => (p.startsWith('views/') ? VROOT : '') + p;
 async function getJSON(p) { const r = await fetch(BASE + vpath(p)); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); }
 async function loadView(vid) {
