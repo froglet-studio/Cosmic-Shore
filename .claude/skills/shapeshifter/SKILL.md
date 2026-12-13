@@ -27,7 +27,10 @@ correspondence, so a straight walk between two genomes (the turning line) is a b
 | drift | it rested 20 to 47 s (Garrett, 2026-12-13: "shift about 30% as often"; was 6 to 14): it changes to a neighbour with the same prism count | `ShapeshifterFauna.LateUpdate` |
 | step down | a prism of its body was destroyed: it becomes the body with that many prisms | `OnBodyPrismExploded`, then `LateUpdate` |
 | step up | it ate 16 volume of trail: it grows a prism at its heart and becomes the body one rung up | `OnFed`, `Grow` |
-| convert | `TryConvert()`: at rest on a form that is a real species, match at least 0.9: the species is born there and the shapeshifter is devoured into it | no trigger in the game yet (artifacts are future work) |
+| convert | a player's vessel carrying the `shapeshifter-fix` artifact stays within 60 u for 2.5 s while it rests on a real species' form (match 0.9+): `TryConvert()` | `ShapeshifterFixer` |
+| starve | 45 s without a meal sheds one prism as a skeleton (never the last); it steps down | `ShapeshifterFauna.Starve` |
+| mint | every 64 volume eaten mints a crystal (merged mass mints nothing) | `OnFed` |
+| merge / split | like-sized school company over 1.5 x its size's company: devour a like-sized neighbour (heart drops lime); under 0.5 x with a minted crystal: half its prisms become a new shapeshifter | `ShapeshifterKin`, `TryMerge`, `TrySplit` |
 
 A change is never interrupted. What happens during one waits until the body next rests.
 
@@ -183,8 +186,9 @@ show. After any prefab change, ask for `FrogletTools > Ecology > Validate Lifefo
 
 ## 8. What is not built (say so; do not quietly build it)
 
-- **A trigger for conversion.** `TryConvert()` and `ConvertibleTo` exist; no vessel, artifact or mission calls them.
-  Extinction and restoration are a written proposal (`SHAPESHIFTERS.md` section 6), Garrett's to decide.
+- **Missions, hold and steer.** The fixing artifact (`ShapeshifterFixer`) converts; extinction, restoration and the
+  artifact's other two verbs are a written proposal (`SHAPESHIFTERS.md` section 6), Garrett's to decide.
+- **Kaiju lifecycle.** Colonies neither merge nor split; free shapeshifters do not merge into a kaiju.
 - **Swarms that fuse into a giant** (the lab's tadpole-to-whale automaton) are on the page only.
 - **Galaxy rarity** (common at the rim, rare toward the centre) is `galaxy.py` in the lab; no cell reads it.
 - **Shapeshifters in any other cell.** Add the four configs to a cell's spawn profile only with `/ecology`: it changes

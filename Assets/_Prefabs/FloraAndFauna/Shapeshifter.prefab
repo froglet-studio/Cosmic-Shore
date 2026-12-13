@@ -67,6 +67,12 @@ MonoBehaviour:
   restSeconds: {x: 20, y: 47}
   leastChangeSeconds: 0.8
   growthVolume: 16
+  starveSeconds: 45
+  mintVolume: 64
+  kinSeconds: 4
+  crowdedAt: 1.5
+  sparseAt: 0.5
+  mergeReach: 2
   spindleAuthoredEroded: 1
   Phase: 0
 --- !u!1 &6730920616416142416
@@ -347,4 +353,5 @@ MonoBehaviour:
   fixReach: 60
   fixSeconds: 2.5
   playersOnly: 1
+  artifactId: shapeshifter-fix
   senseInterval: 0.2

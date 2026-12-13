@@ -5,17 +5,19 @@ using UnityEngine;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// The FIX of a shapeshifter: the first thing in the game that calls <see cref="ShapeshifterFauna.TryConvert"/>.
-    /// A vessel that stays within <see cref="fixReach"/> of a shapeshifter while it holds the form of a real species
+    /// The FIX of a shapeshifter: the thing in the game that calls <see cref="ShapeshifterFauna.TryConvert"/>
+    /// (Garrett, 2026-12-13: "make a conversion in game artifact now so that conversion is not a stub").
+    /// A vessel that carries the FIXING ARTIFACT (<see cref="artifactId"/>, a loose <see cref="ArtifactPickup"/> taken
+    /// with RB) and stays within <see cref="fixReach"/> of a shapeshifter while it holds the form of a real species
     /// (<see cref="ShapeshifterFauna.ConvertibleTo"/>: at rest, match at least the library's bar) for
     /// <see cref="fixSeconds"/> makes it that species. If the shapeshifter starts a change, or the vessel leaves, the
     /// fix starts again from nothing.
     ///
-    /// <para>This is the smallest reading of step 4 of the restoration proposal (Docs/Studios/SHAPESHIFTERS.md
-    /// section 6: "At 90% or more the artifact converts it. Before that it does nothing."), with the vessel's presence
-    /// standing in for the artifact, which is not designed yet. It is its own component so the trigger can be swapped
-    /// (an artifact, a mission step) without touching the shapeshifter: remove it from the prefab's generator and call
-    /// <see cref="ShapeshifterFauna.TryConvert"/> from the new trigger instead.</para>
+    /// <para>Step 4 of the restoration proposal (Docs/Studios/SHAPESHIFTERS.md section 6: "At 90% or more the
+    /// artifact converts it. Before that it does nothing."). The artifact is the payload system's own loose artifact,
+    /// so taking, carrying, dropping (RB away from an Ark) and losing it with a dead vessel are that system's rules.
+    /// While none of this id is loose or carried, the first shapeshifter to look spills one where it swims, so every
+    /// cell with shapeshifters has exactly one. An empty <see cref="artifactId"/> fixes on presence alone.</para>
     ///
     /// <para>Runs only where the simulation is owned (as the shapeshifter does). Its progress and the conversion are
     /// raised as events for a meter, an effect or a sound to listen to; this component draws and plays nothing.</para>
@@ -32,6 +34,10 @@ namespace CosmicShore.Gameplay
 
         [Tooltip("Only a vessel a local player flies (not an AI, not on autopilot) can fix. Off: any vessel can, AIs included.")]
         [SerializeField] bool playersOnly = true;
+
+        [Tooltip("The loose artifact a vessel must carry to fix (an ArtifactPickup id; one is spilled where the " +
+                 "shapeshifters swim when none exists). Empty: any vessel within reach fixes, no artifact needed.")]
+        [SerializeField] string artifactId = "shapeshifter-fix";
 
         [Tooltip("Seconds between looks for a vessel within reach.")]
         [SerializeField, Min(0.02f)] float senseInterval = 0.2f;
@@ -74,6 +80,7 @@ namespace CosmicShore.Gameplay
             if (Time.time >= _nextSense)
             {
                 _nextSense = Time.time + senseInterval;
+                EnsureArtifact();
                 _vesselNear = VesselWithinReach();
             }
             if (!_vesselNear)
@@ -110,9 +117,29 @@ namespace CosmicShore.Gameplay
             {
                 var c = s_Sense[i];
                 if (!c || !c.TryGetComponent(out IVesselStatus vessel)) continue;
-                if (!playersOnly || IsPlayerFlown(vessel)) return true;
+                if (playersOnly && !IsPlayerFlown(vessel)) continue;
+                if (NeedsArtifact && !CarriesArtifact(c)) continue;
+                return true;
             }
             return false;
+        }
+
+        bool NeedsArtifact => !string.IsNullOrEmpty(artifactId);
+
+        bool CarriesArtifact(Collider c)
+        {
+            var carrier = c.GetComponentInParent<PayloadCarrier>();
+            return carrier && carrier.Artifact && carrier.Artifact.ArtifactId == artifactId;
+        }
+
+        /// <summary>Spill the fixing artifact where this shapeshifter swims when none of its id stands, loose or carried.</summary>
+        void EnsureArtifact()
+        {
+            if (!NeedsArtifact) return;
+            var standing = ArtifactPickup.Loose;
+            for (int i = 0; i < standing.Count; i++)
+                if (standing[i] && standing[i].ArtifactId == artifactId) return;
+            ArtifactPickup.Spill(artifactId, transform.position);
         }
 
         static bool IsPlayerFlown(IVesselStatus vessel)

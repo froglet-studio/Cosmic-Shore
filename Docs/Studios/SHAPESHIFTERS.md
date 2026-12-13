@@ -364,7 +364,7 @@ then removed; see the PR). `ShapeshifterTests` (12 edit-mode tests) compile and 
 1. **"Swims around the cell" = circles it outside the membrane**, at 1.15 times its radius. Inside, a kaiju (3 cells
    long) cannot fit without crossing the nucleus, and it would add millions of volume to the cell's ladder.
    `orbitClearance` is exposed; under 1 it swims inside and the ladder must be authored again.
-2. **Conversion is code with no trigger.** Artifacts and missions are yours to design (section 6).
+2. **Conversion is the fixing artifact** (2026-12-13, below). Missions, hold and steer are yours to design (section 6).
 3. **A conversion leaves a loose heart** (the shapeshifter is devoured into the species, as a predation).
 4. **A Space shapeshifter is the Space size but not thinned.** The game's Space erosion rewrites prefab meshes; this
    skin is made at run time. Thinning would be done in the decoder and changes the look.
@@ -372,6 +372,30 @@ then removed; see the PR). `ShapeshifterTests` (12 edit-mode tests) compile and 
    hearts and its armour. A Mass kaiju's shields may crowd its hearts: for the editor to show.
 6. **Free shapeshifters neither breed nor starve.** They grow on trail and shrink when shot. Six of each element.
 7. **The skills are in the repository** (`.claude/skills/`), so every collaborator's session has them.
+
+### The fix and the lifecycle (2026-12-13)
+
+Garrett: "make a conversion in game artifact now so that conversion is not a stub. when shapeshifters starve they should
+only loos one prism at a time while starving, and grow prisms while consuming. both of these triggering a shift to a new
+form. shape shifter grow instead of breeding. they can split and merge as well. when their count is too high they merge,
+too low and they split. this is why the big and giant fauna are useful. new crystals are only minted after consuming
+prisms. otherwise mergers and splits should result in the same or fewer crystals on the new form which results in excess
+crystals becoming active lime crystals."
+
+- **The fixing artifact** (`ShapeshifterFixer`): one loose `ArtifactPickup` with id `shapeshifter-fix` per cell, spilled
+  where the shapeshifters swim when none stands. A player's vessel takes it with RB (the payload system's own rules: RB
+  again lets it go, a dying vessel drops it). Carried within 60 u of a shapeshifter at rest on a real species' form for
+  2.5 s, it converts it. Section 6's "hold" and "steer" verbs are not built; its look is the payload's placeholder.
+- **Starve**: 45 s without a meal sheds one prism as a skeleton (its mass stays in the cell) and the body steps down; it
+  never sheds its last. **Grow**: unchanged, 16 volume eaten is a prism and a step up.
+- **Mint**: every 64 volume EATEN mints a crystal (at most 4 held). Mass gained by a merge mints nothing.
+- **Merge and split** (`ShapeshifterKin`): "count" is read as the school's: like-sized companions within sight, against
+  the company its size keeps (ten small, two large). Over 1.5 x: it devours the nearest like-sized companion at rest
+  (prisms together at most 20); the companion's heart drops as an active lime crystal, its prisms are banked and regrow
+  here one rung at a time, its unspent minted crystals come along. Under 0.5 x, holding a minted crystal and 2+ prisms:
+  half its prisms leave and are the body of a new shapeshifter beside it, whose heart is the minted crystal. A split
+  never makes a crystal; a merge always frees one. Only free shapeshifters; kaiju colonies neither merge nor split yet.
+- **Population**: the seeder only restores a species from nothing (floor 1); the cap is 12 of each element.
 
 ### Limits of the port
 
