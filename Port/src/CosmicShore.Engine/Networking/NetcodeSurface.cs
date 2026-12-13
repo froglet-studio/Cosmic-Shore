@@ -215,6 +215,14 @@ namespace CosmicShore.Engine.Networking
                 handler(local, new FastBufferReader(writer.ToArray()));
         }
 
+        /// <summary>The same payload to each listed client (Netcode's IReadOnlyList overload).</summary>
+        public void SendNamedMessage(string name, IReadOnlyList<ulong> clientIds, FastBufferWriter writer,
+            NetworkDelivery delivery = NetworkDelivery.ReliableSequenced)
+        {
+            if (clientIds == null) throw new ArgumentNullException(nameof(clientIds));
+            for (int i = 0; i < clientIds.Count; i++) SendNamedMessage(name, clientIds[i], writer, delivery);
+        }
+
         public void SendNamedMessageToAll(string name, FastBufferWriter writer,
             NetworkDelivery delivery = NetworkDelivery.ReliableSequenced)
         {
@@ -233,56 +241,166 @@ namespace CosmicShore.Engine.Networking
 
     public enum NetworkDelivery { Unreliable, UnreliableSequenced, Reliable, ReliableSequenced, ReliableFragmentedSequenced }
 
-    /// <summary>Minimal byte writer (original: FastBufferWriter). Offline payloads never leave the process.</summary>
+    /// <summary>
+    /// Byte writer with Netcode's FastBufferWriter contract, as far as the game uses it: a COPY of the struct writes
+    /// into the same buffer (the game passes writers by value), a fixed-size writer refuses to grow past its
+    /// <c>maxSize</c> (an <see cref="OverflowException"/>, which the game's budgeting relies on), every unmanaged
+    /// value is written at its own width, and a string is a 4-byte length plus one or two bytes per char.
+    /// </summary>
     public struct FastBufferWriter : IDisposable
     {
-        List<byte> _bytes;
-        public FastBufferWriter(int size, CosmicShore.Engine.Collections.Allocator allocator, int maxSize = -1) { _bytes = new List<byte>(Math.Max(0, size)); }
-        public int Length => _bytes?.Count ?? 0;
-        public void WriteValueSafe(in byte value) => (_bytes ??= new()).Add(value);
-        public void WriteValueSafe(in int value) => (_bytes ??= new()).AddRange(BitConverter.GetBytes(value));
-        public void WriteValueSafe(in ulong value) => (_bytes ??= new()).AddRange(BitConverter.GetBytes(value));
-        public void WriteValueSafe(in float value) => (_bytes ??= new()).AddRange(BitConverter.GetBytes(value));
-        public void WriteValueSafe(in bool value) => (_bytes ??= new()).Add(value ? (byte)1 : (byte)0);
-        public void WriteValueSafe(in double value) => (_bytes ??= new()).AddRange(BitConverter.GetBytes(value));
+        sealed class State { public List<byte> Bytes; public int Max; }
+        State _s;
+
+        public FastBufferWriter(int size, CosmicShore.Engine.Collections.Allocator allocator, int maxSize = -1)
+        {
+            _s = new State { Bytes = new List<byte>(Math.Max(0, size)), Max = maxSize < 0 ? Math.Max(0, size) : Math.Max(size, maxSize) };
+        }
+
+        // A default(FastBufferWriter) has no capacity limit: nothing in the game builds one, and the engine's own
+        // callers that did (before this type had a limit) keep working.
+        State S => _s ??= new State { Bytes = new List<byte>(), Max = int.MaxValue };
+
+        public int Length => _s?.Bytes.Count ?? 0;
+        public int Position => Length;
+        public int Capacity => _s?.Bytes.Capacity ?? 0;
+        public int MaxCapacity => _s?.Max ?? int.MaxValue;
+        public bool IsInitialized => _s != null;
+
+        void Reserve(int bytes)
+        {
+            var s = S;
+            if (s.Bytes.Count + bytes > s.Max) throw new OverflowException("Writing past the end of the buffer");
+        }
+
+        /// <summary>True when <paramref name="bytes"/> more bytes fit; never throws.</summary>
+        public bool TryBeginWrite(int bytes) { var s = S; return s.Bytes.Count + bytes <= s.Max; }
+
+        /// <summary>Drop everything from <paramref name="where"/> on (default: empty the buffer).</summary>
+        public void Truncate(int where = -1)
+        {
+            if (_s == null) return;
+            int keep = where < 0 ? 0 : Math.Min(where, _s.Bytes.Count);
+            _s.Bytes.RemoveRange(keep, _s.Bytes.Count - keep);
+        }
+
+        public void WriteByteSafe(byte value) { Reserve(1); _s.Bytes.Add(value); }
+
+        public void WriteBytesSafe(byte[] value, int size = -1, int offset = 0)
+        {
+            int n = size < 0 ? value.Length : size;
+            Reserve(n);
+            for (int i = 0; i < n; i++) _s.Bytes.Add(value[offset + i]);
+        }
+
+        /// <summary>Any unmanaged value (a primitive, an enum, a blittable struct) at its own width, little-endian.</summary>
+        public void WriteValueSafe<T>(in T value) where T : unmanaged
+        {
+            int n = System.Runtime.CompilerServices.Unsafe.SizeOf<T>();
+            Reserve(n);
+            Span<byte> tmp = stackalloc byte[n];
+            System.Runtime.InteropServices.MemoryMarshal.Write(tmp, in value);
+            for (int i = 0; i < n; i++) _s.Bytes.Add(tmp[i]);
+        }
+
+        public void WriteValueSafe(in bool value) => WriteByteSafe(value ? (byte)1 : (byte)0);
         public void WriteValueSafe(in Vector3 value) { WriteValueSafe(value.x); WriteValueSafe(value.y); WriteValueSafe(value.z); }
         public void WriteValueSafe(in Quaternion value) { WriteValueSafe(value.x); WriteValueSafe(value.y); WriteValueSafe(value.z); WriteValueSafe(value.w); }
+
         public void WriteValueSafe(string value, bool oneByteChars = false)
         {
-            var b = System.Text.Encoding.UTF8.GetBytes(value ?? string.Empty);
-            WriteValueSafe(b.Length);
-            (_bytes ??= new()).AddRange(b);
+            value ??= string.Empty;
+            Reserve(GetWriteSize(value, oneByteChars));
+            WriteValueSafe((uint)value.Length);
+            foreach (char c in value)
+            {
+                if (oneByteChars) _s.Bytes.Add((byte)c);
+                else { _s.Bytes.Add((byte)c); _s.Bytes.Add((byte)(c >> 8)); }
+            }
         }
-        public byte[] ToArray() => _bytes?.ToArray() ?? Array.Empty<byte>();
+
+        /// <summary>The bytes <see cref="WriteValueSafe(string, bool)"/> writes for <paramref name="s"/>.</summary>
+        public static int GetWriteSize(string s, bool oneByteChars = false) => sizeof(uint) + (s?.Length ?? 0) * (oneByteChars ? 1 : 2);
+        public static int GetWriteSize<T>(in T value) where T : unmanaged => System.Runtime.CompilerServices.Unsafe.SizeOf<T>();
+        public static int GetWriteSize<T>() where T : unmanaged => System.Runtime.CompilerServices.Unsafe.SizeOf<T>();
+
+        public byte[] ToArray() => _s?.Bytes.ToArray() ?? Array.Empty<byte>();
         public void Dispose() { }
     }
 
-    /// <summary>Minimal byte reader matching <see cref="FastBufferWriter"/>.</summary>
+    /// <summary>
+    /// Byte reader matching <see cref="FastBufferWriter"/>. Like Netcode's, a COPY of the struct reads from the same
+    /// position (the game passes readers by value and expects the caller's reader to have advanced), and a read past
+    /// the end is an <see cref="OverflowException"/>.
+    /// </summary>
     public struct FastBufferReader : IDisposable
     {
-        readonly byte[] _bytes;
-        int _pos;
-        public FastBufferReader(byte[] bytes) { _bytes = bytes ?? Array.Empty<byte>(); _pos = 0; }
-        public int Length => _bytes?.Length ?? 0;
-        public int Position => _pos;
-        public void ReadValueSafe(out byte value) { value = _bytes[_pos]; _pos += 1; }
-        public void ReadValueSafe(out int value) { value = BitConverter.ToInt32(_bytes, _pos); _pos += 4; }
-        public void ReadValueSafe(out ulong value) { value = BitConverter.ToUInt64(_bytes, _pos); _pos += 8; }
-        public void ReadValueSafe(out float value) { value = BitConverter.ToSingle(_bytes, _pos); _pos += 4; }
-        public void ReadValueSafe(out bool value) { value = _bytes[_pos] != 0; _pos += 1; }
-        public void ReadValueSafe(out double value) { value = BitConverter.ToDouble(_bytes, _pos); _pos += 8; }
+        sealed class State { public byte[] Bytes; public int Pos; }
+        State _s;
+
+        public FastBufferReader(byte[] bytes) { _s = new State { Bytes = bytes ?? Array.Empty<byte>(), Pos = 0 }; }
+        public FastBufferReader(byte[] bytes, CosmicShore.Engine.Collections.Allocator allocator, int length = -1, int offset = 0)
+        {
+            bytes ??= Array.Empty<byte>();
+            int n = length < 0 ? bytes.Length - offset : length;
+            var copy = new byte[n];
+            Array.Copy(bytes, offset, copy, 0, n);
+            _s = new State { Bytes = copy, Pos = 0 };
+        }
+        public FastBufferReader(FastBufferWriter writer, CosmicShore.Engine.Collections.Allocator allocator, int length = -1, int offset = 0)
+            : this(writer.ToArray(), allocator, length, offset) { }
+
+        State S => _s ??= new State { Bytes = Array.Empty<byte>(), Pos = 0 };
+
+        public int Length => _s?.Bytes.Length ?? 0;
+        public int Position => _s?.Pos ?? 0;
+        public bool IsInitialized => _s != null;
+
+        public void Seek(int where) { var s = S; s.Pos = Math.Clamp(where, 0, s.Bytes.Length); }
+        public bool TryBeginRead(int bytes) { var s = S; return s.Pos + bytes <= s.Bytes.Length; }
+
+        int Take(int bytes)
+        {
+            var s = S;
+            if (bytes < 0 || s.Pos + bytes > s.Bytes.Length) throw new OverflowException("Reading past the end of the buffer");
+            int at = s.Pos;
+            s.Pos += bytes;
+            return at;
+        }
+
+        public void ReadByteSafe(out byte value) { int at = Take(1); value = _s.Bytes[at]; }
+
+        public void ReadBytesSafe(ref byte[] value, int size, int offset = 0)
+        {
+            int at = Take(size);
+            Array.Copy(_s.Bytes, at, value, offset, size);
+        }
+
+        public void ReadValueSafe<T>(out T value) where T : unmanaged
+        {
+            int n = System.Runtime.CompilerServices.Unsafe.SizeOf<T>();
+            int at = Take(n);
+            value = System.Runtime.InteropServices.MemoryMarshal.Read<T>(new ReadOnlySpan<byte>(_s.Bytes, at, n));
+        }
+
+        public void ReadValueSafe(out bool value) { ReadByteSafe(out byte b); value = b != 0; }
         public void ReadValueSafe(out Vector3 value) { ReadValueSafe(out float x); ReadValueSafe(out float y); ReadValueSafe(out float z); value = new Vector3(x, y, z); }
         public void ReadValueSafe(out Quaternion value)
         {
             ReadValueSafe(out float x); ReadValueSafe(out float y); ReadValueSafe(out float z); ReadValueSafe(out float w);
             value = new Quaternion(x, y, z, w);
         }
+
         public void ReadValueSafe(out string value, bool oneByteChars = false)
         {
-            ReadValueSafe(out int len);
-            value = System.Text.Encoding.UTF8.GetString(_bytes, _pos, len);
-            _pos += len;
+            ReadValueSafe(out uint len);
+            int at = Take(checked((int)len * (oneByteChars ? 1 : 2)));
+            var chars = new char[len];
+            for (int i = 0; i < len; i++)
+                chars[i] = oneByteChars ? (char)_s.Bytes[at + i] : (char)(_s.Bytes[at + 2 * i] | (_s.Bytes[at + 2 * i + 1] << 8));
+            value = new string(chars);
         }
+
         public void Dispose() { }
     }
 
