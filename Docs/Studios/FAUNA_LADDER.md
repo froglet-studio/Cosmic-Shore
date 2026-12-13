@@ -314,6 +314,36 @@ Anglerfish was "moth / butterfly / bat" to both and the Hammerhead "flying fish"
   first to one. Every new rung leader was named by both judges in test 3 except the Vorticella ("trumpet flower on a
   twisted stalk", NEAR from both).
 
+### Round 7 (2026-12-13): exaggerate the signature parts (Garrett, item 20 B)
+
+Garrett's answer to section 6, item 2: "B, but take the opportunity to exaggerate some forms. These are celestial
+beings. We are not looking for accurate. We are looking for alien and fun. So the inaccuracy should not look sloppy.
+It should look exaggerated in just the right places like a hammerhead's hammer head or an axolotl's gills. Make the
+awesome parts that distinguish a silhouette more awesome." The weaker body of each close pair was reworked that way:
+- **16 Axolotl**: gills, limbs and tail fin now share ONE plane (the round-3 fin stood at right angles, so no view
+  showed the animal). A broader head (26 u), three fat gill fronds a side fanning out and back to about 24 u from the
+  head, limbs splayed at 50 degrees so they show in both views, a broad leaf fin from the hips to the tip.
+- **20 Hammerhead**: the hammer is about 75 u across on an 88 u body (was 49), its tips swelling into deep eye bulbs,
+  the eye knobs standing 5 u out of the plane.
+- **13 Rhamphorhynchus**: longer, narrower scythe wings (the trailing edge joined at the hip), a longer stiff tail, a
+  diamond vane 42 u across lying in the WING plane (the kite every child draws), a longer beak (lead 25, the most law
+  L1 allows) with teeth raking forward and outward so the top view is a toothy spear, and a tall swept crest.
+- **Blind test 6** (13 pictures: the three reworks among ten unchanged bodies, two fresh judges): "axolotl" (sure 3)
+  and "hammerhead shark" (sure 3) first from both; the Rhamphorhynchus "pterosaur" from one and "swift" from the
+  other. Every unchanged body in the set was named by both. After the beak change, **blind test 7** (ten winged and
+  finned bodies, two fresh judges): "pterosaur (Rhamphorhynchus)" first from both. The Axolotl is named for the
+  first time in five tests.
+- **Outline, with the hulls** (`outline.py`, bar 0.406): Hammerhead 0.330 to 0.394 (nearest the Dragonfly; the
+  Narwhal twin is gone, the Narwhal's nearest is now the Marlin hull at 0.334); Eurypterid 0.337 to 0.365 (the Axolotl
+  twin is gone); Ray to Rhamphorhynchus 0.350 to 0.364, the Ray's nearest still. NEW: the Axolotl and the Anglerfish
+  are 0.334 apart (each a big disc in the side plane); both are named by every judge of tests 4 to 6.
+- **Accepted** in `silhouette.ACCEPTED` on Garrett's item 20 B ("accept the ones blind judges named"): Tripos,
+  Narwhal, Eurypterid, Seahorse, Rhamphorhynchus, Mola, Anglerfish, Axolotl, Turtle, Crab and Hammerhead. The
+  Tardigrade ("woodlouse" to every judge) is not.
+- Not reworked: the Flyingfish (8's leader; "swallow" to both judges of test 7, "dragonfly" and "swallow" in test 2)
+  is a Fauna Lab body, and changing it changes the lab page; it is the next body to exaggerate (huge fin-wings, a
+  long lower tail lobe). The Tardigrade needs a new idea, not more of the same.
+
 ### The blind naming test (the independent check on "a stranger names it")
 
 `ladder/blind.py` draws every Small body as one unlabelled four-view picture under a random id; the key is written
@@ -735,10 +765,11 @@ stood when the 20-rung runs began (6 Tern, 11 Hornet, 12 Samara, 13 Osprey), not
    `ladder/larvae/` into `specs/`.
 2. **Bodies under the outline bar (0.406; the list is under section 2's table):** twelve of the nineteen new bodies
    (14:32 UTC, after round 6) and three older rung leaders that are not already accepted (Ray, Clawfish, Tadpole).
-   For each: accept it (`silhouette.ACCEPTED`), let the rung's other body lead, or ask for a new plan. The two that
-   most need a look: the new Rhamphorhynchus has pulled the game's own Ray under the bar (0.350 apart), and the
-   Eurypterid and the Axolotl are 0.337 from each other; after round 6 the Hammerhead and the Narwhal are 0.330
-   from each other. Several lab bodies made before this work are under too.
+   For each: accept it (`silhouette.ACCEPTED`), let the rung's other body lead, or ask for a new plan.
+   **Decided 2026-12-13 (B, with exaggeration):** the eleven bodies blind judges named are accepted, and the weaker of
+   each close pair (Rhamphorhynchus, Axolotl, Hammerhead) was reworked in round 7 (section 2). Still open: the
+   Tardigrade (0.277 from the Scarab hull, named by no judge) and the Ray, which stays under the bar (0.364 from the
+   Rhamphorhynchus).
 3. **Who leads each rung** where there are alternates (`FLAGSHIP` in `ladder/ladder.py`). Changed on our own
    judgment, from the blind tests: the Vorticella leads 6, the Eurypterid 11, the Seahorse 12, the Rhamphorhynchus
    13. **Not changed, and yours to decide: 7, 10 and 17.** The Bee, the Shark and the Manta are the game's own or the
@@ -799,7 +830,7 @@ stood when the 20-rung runs began (6 Tern, 11 Hornet, 12 Samara, 13 Osprey), not
   fades in where a wire limb draws itself in, and the Tadpole is smaller than its crystal.
 - With every alternate picked (134 steps) two transition bars fail by four limb-frames each (section 3, round 4).
 - Round 5's three reworks (Anglerfish, Narwhal, Hammerhead) were not shown to a blind judge.
-- The Axolotl was missed in both blind tests and was not reworked after the second.
+- The Axolotl was missed in blind tests 1 to 3; round 7 reworked it and both judges of test 6 named it.
 - The learned ladder cannot count: no rung grows the right number of separate prism blocks (section 5).
 - The blind naming test's scoring rule and word lists are ours; test 1 had one judge a picture and test 2 two.
 - The outline bar every maker was held to (0.522) was the sparse checkout's, not the game's (0.406, section 2).

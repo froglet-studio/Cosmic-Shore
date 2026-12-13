@@ -101,6 +101,11 @@ not name), filled in; the briefs are in the repo beside this skill (`.claude/ski
    read "plesiosaur" until the body was a long whale with flukes), small feathery detail, which reads as a
    crustacean's limbs (the Axolotl: "copepod"), and a thing whose true shape IS another thing's (a double maple key
    is two wings: "moth" to four readers of four). Every body readers named shows its whole icon in a single view.
+   **Exaggerate the signature part (Garrett, 2026-12-13): "celestial beings ... alien and fun ... exaggerated in just
+   the right places like a hammerhead's hammer head or an axolotl's gills."** Round 7: a hammer 75 u wide on an 88 u
+   body, axolotl gill fronds fanning to twice the head's width WITH the fin in their plane, a pterosaur's kite vane
+   laid in the wing plane and a toothy beak seen from above. All three were named by both judges, sure 2 to 3. Grow
+   the noun a child draws; never the thin detail around it (a bigger crown of thin barbs read "feather star").
 4. **The outline number is a guard against twins, not a target. Report it; do not chase it.**
    - **Is your bar the game's bar?** The bar is computed from the shipped bodies, vessel hulls included. A sparse
      checkout without `Assets/_Models/Vessel Models/*.fbx` silently computes it from seven shipped fauna and prints
