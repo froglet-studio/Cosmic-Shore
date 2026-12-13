@@ -204,19 +204,28 @@ def run_matrix(args, roster: list[str]) -> dict:
         message = (result.findtext(".//t:Message", default="", namespaces=TRX_NS) or "").strip()
         case = CARD_CASE.match(name)
         if not case:
-            if outcome == "Failed":
-                others.append({"test": name, "message": message})
+            # A test of the rig itself (a negative control, the shown-defaults suite): anything but a pass is a
+            # failure, a test that did not run included.
+            if outcome != "Passed":
+                others.append({"test": name, "message": message or f"outcome {outcome}"})
             continue
-        if outcome not in ("Passed", "Failed"):      # left out by --card
+        if outcome == "NotExecuted":                 # left out by --card (the case ignores itself and says so)
             continue
+        if outcome != "Passed":
+            outcome = "Failed"                       # a timeout or an aborted case is a failed card, never a skip
         line = next((CARD_LINE.match(l) for l in stdout.splitlines() if CARD_LINE.match(l)), None)
         lines, count = mismatches_of(message) if outcome == "Failed" else ([], 0)
         cards[case.group(2)] = {"outcome": outcome, "setups": int(line.group(2)) if line else 0,
                                 "launches": int(line.group(3)) if line else 0,
                                 "held": int(line.group(4)) if line else 0, "mismatches": lines, "mismatch_count": count}
 
+    # The verdict is read from the results, never from the runner's exit code: prisma_edit_mode_tests/summarize.py
+    # counts the cases --card leaves out as failing, so a clean single-card run exits 1 there.
     failed = [c for c, r in cards.items() if r["outcome"] == "Failed"]
-    status = FAILED if failed or others or proc.returncode != 0 else OK
+    status = FAILED if failed or others else OK
+    if not cards:
+        return {"status": NOT_RUN, "cards": {}, "seconds": seconds, "log": str(log),
+                "why": f"the matrix ran no card case (exit {proc.returncode}); see {log}"}
     never_ran = [c for c in roster if c not in cards]
     if status == OK and never_ran:
         status = FAILED

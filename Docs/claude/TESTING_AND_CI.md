@@ -11,6 +11,25 @@
 - **SOAP tests**: `Assets/_Scripts/Tests/Editor/SoapCoreTests.cs` (behaviour) and `SoapFormatTests.cs` (the asset format our SOAP shares with the Obvious plugin it replaced on 2026-11-06; `Docs/claude/ARCHITECTURE_CORE.md` § SOAP)
 - **Test scenes**: `Assets/_Scenes/TestInput/`, `Assets/_Scenes/Game_TestDesign/`
 
+### Arcade and arena cards: one headless command (2026-12-13)
+
+`python3 Tools/Build/arcade_fidelity.py` (or `bash Tools/Build/arcade_fidelity_harness/run.sh`) checks every card on
+the Arcade and Arena rosters with no Unity and no per-game code, so a new card is covered the moment it is listed:
+
+- **contract** (2 s): the card has the standard architecture, launch panel, spawner, scoreboard, results, domains
+  (`check_arcade_contract.py`, `Docs/Reports/ARCADE_CONTRACT.md`).
+- **matrix** (about 90 s for 91 cards): the card is opened on the real configure modal on the engine port, a player's
+  presses (or none) are made, Start is pressed, and what the panel SHOWED = what was LAUNCHED = what was SEATED = what
+  the scoreboard REPORTS (`ArcadeLaunchFidelityMatrixTests`, `Docs/Reports/ARCADE_LAUNCH_FIDELITY.md`).
+- **real play** (`--realplay`, minutes): the game is started headless on Amoebius and plays the card from the menu to
+  the end screen, reading the panel's widgets, the vessels in the scene and the scoreboard's text
+  (`Tools/Launch/realplay_amoebius.py`, `Docs/LAUNCH/SMOKE_TEST.md` "The fidelity run"). The same run in Unity:
+  `FrogletTools > Build > Mode Smoke Test > Run Fidelity Quick Set`.
+
+`--card <Mode>` checks one card; a mismatch prints the card, the setup, its seed and the field, and the same arguments
+reproduce it. Exit 0 clean, 1 a finding or mismatch, 2 a layer could not run. A pass on the engine port is not a Unity
+pass.
+
 ### Build & CI
 
 Workflows in `.github/workflows/` (2026-10-29):
