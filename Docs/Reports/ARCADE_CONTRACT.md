@@ -1,16 +1,17 @@
 # Arcade contract: does every card have the standard arcade architecture? (report for Yash)
 
-**From:** a Claude session for Yash, 2026-12-13. **Branch:** `claude/arcade-fidelity-s1-contract` (not on
-`bleeding-edge`; no pull request opened). **Status:** a static checker, run on all 91 listed cards in about 2 seconds
-with no Unity. **Nothing here was run in the Unity editor**: the checker reads the shipped YAML and C#, it does not
-load a scene or play a match.
+**From:** a Claude session for Yash, 2026-12-13. **Branch:** `claude/gifted-lovelace-i8i86f` (not on
+`bleeding-edge`; no pull request opened; written on `claude/arcade-fidelity-s1-contract`, merged there).
+**Status:** a static checker, run on all 91 listed cards in a few seconds with no Unity. **Nothing here was run in
+the Unity editor**: the checker reads the shipped YAML and C#, it does not load a scene or play a match.
 
 Yash asked (2026-12-13): "Go through every single arcade game and make sure they all are using the good architecture
 of having the game config panels, the scoreboards, the results, the domain selections, all these basic things ... in
 future, whenever we make another 100 arcade mini games, we should be able to get fast testing results, headless."
-This is the static third of that work. Two sibling sessions do the rest: S2 an edit-mode test matrix (what the
-configure panel shows is what reaches the launch data and the spawn), S3 the Unity smoke runner playing each game from
-the real configure panel.
+This is the static third of that work. The other two: the launch matrix (what the configure panel shows is what
+reaches the launch data, the spawn and the scoreboard; `ARCADE_LAUNCH_FIDELITY.md`) and real play (each game played
+from its real configure panel to the end screen; `ARCADE_REALPLAY_FIDELITY.md`). One command runs all three:
+`python3 Tools/Build/arcade_fidelity.py` (`Docs/claude/TESTING_AND_CI.md`).
 
 ## 1. In one minute
 
@@ -25,7 +26,7 @@ the real configure panel.
 - **17 accepted exceptions**, all the Maelstrom card (a tournament hub, not a game scene).
 - **11 known open findings in 5 baseline lines:** four older scenes without the cell and flora network syncs, and one
   platform-wide switch that names 3 lower-is-better modes where 66 cards score that way. Section 5 says what each needs.
-- The checker and its self-test (47 negative controls, at least one a rule) are in `/ship`'s gates.
+- The checker and its self-test (48 negative controls, at least one a rule) are in `/ship`'s gates.
 
 ## 2. The contract, in plain words
 
@@ -41,7 +42,7 @@ Each line is one column of the table. "The scene" is the scene the card's `Scene
 | spawn | `ServerPlayerVesselInitializerWithAI` and `ClientPlayerVesselInitializer`, wired to each other, to the vessel prefab container, the AI player prefab and the AI profile list, with AI spawning on. |
 | canvas | One instance of the shared `CORE/GameCanvas.prefab` (or a prefab variant of it, never a copy). Nothing removed from it in the scene, no override on it beyond root placement, and no second HUD, scoreboard or pause menu outside it. |
 | hud, board, result, pause | The canvas carries the HUD, the scoreboard, the end-game sequencer and the pause menu, and the scene does not switch any of them off. |
-| turns | One `TurnMonitorController` whose list names every turn monitor in the scene, with at least one. A monitor that is in the scene and not in the list never runs. |
+| turns | One `TurnMonitorController` whose list names every turn monitor in the scene, with at least one. A monitor that is in the scene and not in the list never runs. A controller that ends the match only once its own objective is reached (a race: its `OnTurnEndedCustom` returns unless `IsObjectiveReached`) is named in `RealPlayRun.EndsOnlyOnItsObjective`, so the real-play run never ends it with a raised turn end, which would restart the race (24 cards today: 23 gate races and Skim Race). |
 | score | The controller points at a `ScoringRuleSO`, or the scene has a score tracker. The card, the rule and the controller agree on whether lower is better. The rule is not another mode's (a cloned scene still scoring by its donor's rule). |
 | platf | The scene has every platform component nine in ten listed scenes have: crystal manager, cell, the cell and flora network syncs, the volume HUD controller, the session-end listener. A component the controller's own family installs at spawn (`ElementalComebackSystem.EnsureExists`) counts as present. |
 | wiring | No platform reference left empty that nine in ten scenes wire, and no reference to an object the scene no longer contains. |
@@ -230,7 +231,7 @@ python3 Tools/Build/check_arcade_contract.py --findings   # findings only
 python3 Tools/Build/check_arcade_contract.py --json       # everything, with the facts read per card
 python3 Tools/Build/check_arcade_contract.py --markdown   # the table in section 3
 python3 Tools/Build/check_arcade_contract.py --no-baseline  # every finding, accepted or not
-python3 Tools/Build/check_arcade_contract.py --self-test  # 47 negative controls: each rule is watched firing
+python3 Tools/Build/check_arcade_contract.py --self-test  # 48 negative controls: each rule is watched firing
 bash .claude/skills/ship/gates.sh                          # runs it (and its self-test) with every other gate
 ```
 
