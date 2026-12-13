@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-13-fastbufferwriter-reader-brought-to-netco-127854",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-13T10:36:35+00:00",
+  "area": "Amoebius netcode surface (Port/src/CosmicShore.Engine/Networking/NetcodeSurface.cs)",
+  "summary": "FastBufferWriter/Reader brought to Netcode's contract (generic unmanaged values, Truncate, GetWriteSize, Write/ReadBytesSafe, maxSize overflow, a copied struct shares the buffer and position; strings are now a 4-byte length + 1 or 2 bytes per char, not UTF-8) and SendNamedMessage(IReadOnlyList<ulong>) added",
+  "why": "the game stopped compiling on Amoebius when the ecology fauna stream (FaunaStreamWire, FaunaPopulationSync) used these members; 20 errors, the only block to running EditMode tests headless",
+  "branch": "claude/headless-bug-hunt",
+  "commit": "16c3fd2bd",
+  "paths": [
+    "Port/src/CosmicShore.Engine/Networking/NetcodeSurface.cs"
+  ]
+}
