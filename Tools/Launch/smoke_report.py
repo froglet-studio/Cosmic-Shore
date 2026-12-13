@@ -191,6 +191,67 @@ def stage_diff(shown: dict, actual: dict, stage: str, ai_by_ordinal: bool) -> li
     return out
 
 
+DEALT = "(dealt)"
+
+
+def rematch_diff(shown: dict, seated: dict, rematch: dict) -> tuple[list[dict], list[str]]:
+    """(the mismatches of the rematch against the first match, the hulls that were DEALT AGAIN).
+
+    After Play Again the seats must be the first match's. One value is not held: the hull of an AI seat the panel
+    showed NO hull for (an arena seat nobody picked a hull for). The match deals that seat a hull at random
+    (ServerPlayerVesselInitializerWithAI.PickAIVesselType) and the rematch's scene reload deals again, so another
+    hull there contradicts nothing the panel showed. Its team and level are still held, and so is every hull the
+    panel did show. A hull that was dealt again is listed (the second value), never failed: whether a rematch
+    should keep the first deal is a design decision (Docs/Reports/ARCADE_REALPLAY_FIDELITY.md, 3.2).
+    The rules of RealPlayCompare.DiffRematch, written again."""
+    strict = stage_diff(seated, rematch, "rematch", False)
+    if not strict or not _bool(shown, "read"):
+        return strict, []
+    picked = [a for a in _seats(shown, "ai") if _text(a, "hull")]
+    if len(picked) == len(_seats(shown, "ai")):
+        return strict, []                       # the panel showed every hull: the rematch is held to all of them
+
+    def dealt_seats(stage: dict) -> list[dict] | None:
+        """The stage's AI seats the panel showed no hull for: what is left when each shown hull's seat is taken
+        out. None when a shown hull is not seated there (the strict comparison then stands)."""
+        rest = list(_seats(stage, "ai"))
+        for a in picked:
+            hit = next((x for x in rest if _text(x, "domain") == _text(a, "domain") and _text(x, "hull") == _text(a, "hull")
+                        and (not _text(a, "level") or not _text(x, "level") or _text(x, "level") == _text(a, "level"))), None)
+            if hit is None:
+                return None
+            rest.remove(hit)
+        return rest
+
+    first, second = dealt_seats(seated), dealt_seats(rematch)
+    if first is None or second is None:
+        return strict, []
+
+    def held(stage: dict, dealt: list[dict]) -> dict:
+        ids = {id(x) for x in dealt}
+        return dict(stage, ai=[dict(x, hull=DEALT) if id(x) in ids else x for x in _seats(stage, "ai")])
+
+    out = stage_diff(held(seated, first), held(rematch, second), "rematch", False)
+    again: list[str] = []
+    if not out:
+        groups: dict[tuple[str, str], tuple[list[str], list[str]]] = {}
+        for x in first:
+            groups.setdefault((_text(x, "domain"), _text(x, "level")), ([], []))[0].append(_text(x, "hull") or "?")
+        for x in second:
+            groups.setdefault((_text(x, "domain"), _text(x, "level")), ([], []))[1].append(_text(x, "hull") or "?")
+        for (domain, level), (a, b) in groups.items():
+            if sorted(a) != sorted(b):
+                again.append(f"{domain} AI {level}: {', '.join(sorted(a))} then {', '.join(sorted(b))}")
+    return out, again
+
+
+def dealt_again(f: dict) -> list[str]:
+    """The AI hulls Play Again dealt again in this setup ('Ruby AI Medium: Thresher then Serpent'); see rematch_diff."""
+    if not (_bool(f, "rematchAsked") and _bool(_stage(f, "rematch"), "read")):
+        return []
+    return rematch_diff(_stage(f, "shown"), _stage(f, "seated"), _stage(f, "rematch"))[1]
+
+
 def fidelity_mismatches(f: dict) -> list[dict]:
     """The mismatches of one setup, recomputed from its stages."""
     shown = _stage(f, "shown")
@@ -198,7 +259,7 @@ def fidelity_mismatches(f: dict) -> list[dict]:
     out += stage_diff(shown, _stage(f, "seated"), "seated", False)
     out += stage_diff(shown, _stage(f, "reported"), "reported", False)
     if _bool(f, "rematchAsked") and _bool(_stage(f, "rematch"), "read"):
-        out += stage_diff(_stage(f, "seated"), _stage(f, "rematch"), "rematch", False)
+        out += rematch_diff(shown, _stage(f, "seated"), _stage(f, "rematch"))[0]
     if isinstance(f.get("_lastShown"), dict):
         out += remembered_diff(f["_lastShown"], shown)
     return out
@@ -267,14 +328,23 @@ def fidelity_failure(m: dict) -> str:
         if not _bool(_stage(f, name), "read"):
             return f"the {name} stage was not read"
     found = fidelity_mismatches(f)
-    listed = f.get("mismatches") if isinstance(f.get("mismatches"), list) else []
-    if not found and listed:
-        found = [x for x in listed if isinstance(x, dict)]   # the engine saw one this tool's rules do not: still a failure
+    if not found:
+        found = engine_only_mismatches(f)                    # the engine saw one this tool's rules do not: still a failure
     if not found:
         return (REMEMBERED_NOT_JUDGED if f.get("_lastUnknown") else "")
     x = found[0]
     return (f"{len(found)} fidelity mismatch(es); first: {x.get('stage')} {x.get('field')} is '{x.get('actual')}', "
             f"shown '{x.get('shown')}' (setup {m.get('setupLabel', '?')}, seed {_int(m, 'seed')})")
+
+
+def engine_only_mismatches(f: dict) -> list[dict]:
+    """The mismatches the ENGINE listed for a setup this tool's own rules find nothing in: still a failure, because
+    the engine may compare a field these rules do not know. One entry is not carried over: the rematch's AI hulls
+    when this tool finds they were only dealt again (rematch_diff) - a player built before that rule lists it."""
+    listed = [x for x in f.get("mismatches") if isinstance(x, dict)] if isinstance(f.get("mismatches"), list) else []
+    if dealt_again(f):
+        listed = [x for x in listed if not (x.get("stage") == "rematch" and str(x.get("field", "")).startswith("ai{"))]
+    return listed
 
 
 def ended_by_the_run(m: dict) -> bool:
@@ -295,6 +365,7 @@ def fidelity_report(summary: dict, markdown: bool = False) -> tuple[str, int]:
         raise ValueError("the summary holds no fidelity setups (was it a plain smoke run?)")
     rows, details, bad_setups, total, never = [], [], 0, 0, 0
     ended_by_run: list[str] = []
+    redealt: list[str] = []
     for mode, setups in cards.items():
         played = [m for m in setups if m.get("status") not in (SKIPPED, NOT_RUN)]
         waiting = sum(1 for m in setups if m.get("status") == NOT_RUN)
@@ -312,6 +383,9 @@ def fidelity_report(summary: dict, markdown: bool = False) -> tuple[str, int]:
                 ended_by_run.append(f"{mode} {m.get('setupLabel', '?')}")
             f = m.get("fidelity") if isinstance(m.get("fidelity"), dict) else {}
             found = fidelity_mismatches(f)
+            again = dealt_again(f)
+            if again:
+                redealt.append(f"{mode} {m.get('setupLabel', '?')} ({'; '.join(again)})")
             for x in found:
                 field = re.sub(r"\[[^\]]*\]", "[]", f"{x['stage']}.{x['field']}")
                 by_field[field] = by_field.get(field, 0) + 1
@@ -347,6 +421,10 @@ def fidelity_report(summary: dict, markdown: bool = False) -> tuple[str, int]:
         # match the run ended (the game's own turn-end event, raised at the match budget).
         lines.append(f"{len(ended_by_run)} match(es) had not ended by themselves within the budget and were ended by "
                      "the run (the game's own turn-end event): " + ", ".join(ended_by_run))
+    if redealt:
+        # Not a failure either: the panel showed no hull for that seat, so nothing it showed is contradicted.
+        lines.append(f"{len(redealt)} setup(s) where Play Again dealt an AI nobody picked a hull for another hull "
+                     "(its team and level were kept; a design decision, not a mismatch): " + ", ".join(redealt))
     # A setup that never ran is not a pass: the exit code says so, the table says which.
     return "\n".join(lines), bad_setups + never
 
@@ -395,6 +473,8 @@ def setups_table(summary: dict, markdown: bool = False) -> str:
             return ("DIFFERS: " + ", ".join(fields)) if fields else "agrees"
 
         again = stage_word("rematch") if _bool(f, "rematchAsked") else "-"
+        if again == "agrees" and dealt_again(f):
+            again = "agrees; dealt again: " + "; ".join(dealt_again(f))
         reopened = [str(x["field"]) for x in found if x["stage"] == "remembered"]
         if m.get("setup") == "remembered":
             # What a re-opened card is held to (remembered_diff): intensity, seat count, the pilot's own team.
@@ -758,6 +838,38 @@ def _self_test_fidelity(good_mode: dict, summary: dict) -> list[str]:
         problems.append("fidelity: the report does not name the matches the run ended")
     if "had not ended by themselves" in fidelity_report(dict(summary, fidelity="full", modes=[setup()]))[0]:
         problems.append("fidelity: a match that ended by itself was listed as ended by the run")
+    # Play Again and a hull the panel never showed (an arena AI nobody picked a hull for): the match deals it at
+    # random, and the rematch deals again. Its team and level are held; its hull is listed, not failed. A hull the
+    # panel DID show is held, and so is a re-deal's team.
+    def arena(shown_hulls, first_hulls, second_hulls, second_teams=("Gold", "Ruby")):
+        mk = lambda hulls, teams=("Gold", "Ruby"): stage(ai=tuple(zip(teams, ("Hard", "Easy"), hulls)), human=("Jade", "Dolphin"))
+        m = setup(shown=mk(shown_hulls), launched=mk(shown_hulls), seated=mk(first_hulls),
+                  reported=stage(ai=tuple(zip(("Gold", "Ruby"), ("", ""), first_hulls)), human=("Jade", "Dolphin"),
+                                 ordinals=False, levels=False),
+                  rematchAsked=True, rematch=mk(second_hulls, second_teams))
+        m["setupLabel"] = "default"
+        return m
+
+    redeal = arena(("Orca", ""), ("Orca", "Thresher"), ("Orca", "Serpent"))
+    if verdict(redeal)[0] != PASSED:
+        problems.append("fidelity: a hull the panel never showed, dealt again by Play Again, failed: " + verdict(redeal)[1])
+    if dealt_again(redeal["fidelity"]) != ["Ruby AI Easy: Thresher then Serpent"]:
+        problems.append(f"fidelity: the hull dealt again reads {dealt_again(redeal['fidelity'])}")
+    dtext, dbad = fidelity_report(dict(summary, fidelity="full", modes=[redeal]))
+    if dbad or "dealt an AI nobody picked a hull for another hull" not in dtext or "Thresher then Serpent" not in dtext:
+        problems.append("fidelity: the report does not list the hull Play Again dealt again")
+    old_player = arena(("Orca", ""), ("Orca", "Thresher"), ("Orca", "Serpent"))
+    old_player["fidelity"]["mismatches"] = [{"stage": "rematch", "field": "ai{domain,level,hull}", "shown": "a", "actual": "b"}]
+    if verdict(old_player)[0] != PASSED:
+        problems.append("fidelity: the engine's own entry brought a dealt-again hull back as a failure")
+    for name, spoiled in {
+        "a hull the panel showed changed after Play Again": arena(("Orca", ""), ("Orca", "Thresher"), ("Dolphin", "Thresher")),
+        "the dealt seat changed team after Play Again": arena(("Orca", ""), ("Orca", "Thresher"), ("Orca", "Serpent"), ("Gold", "Jade")),
+        "every hull was shown and one changed after Play Again": arena(("Orca", "Thresher"), ("Orca", "Thresher"), ("Orca", "Serpent")),
+    }.items():
+        result, why = verdict(spoiled)
+        if result != FAILED or "rematch" not in why:
+            problems.append(f"fidelity: {name}: {result} ({why})")
     # The setups table says what the panel showed, in words, and which stage differs.
     said = roster_words(stage())
     if said != "I4, 3 seats: Jade (you); Gold (AI Hard); Ruby (AI Easy)":

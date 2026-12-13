@@ -331,7 +331,7 @@ def judge_realplay(args, summary: Path, by_mode: dict, started: float, out: str,
             continue
         setups += 1
         row = cards.setdefault(name, {"setups": 0, "seconds": 0.0, "mismatches": [], "unfinished": [], "logged": [],
-                                      "ended": [], "shown": []})
+                                      "ended": [], "shown": [], "redealt": []})
         row["setups"] += 1
         row["seconds"] = round(row["seconds"] + float(entry.get("wallSeconds") or 0), 1)
         fidelity = entry.get("fidelity") or {}
@@ -340,7 +340,7 @@ def judge_realplay(args, summary: Path, by_mode: dict, started: float, out: str,
         row["shown"].append(f"[{label}] {judge.roster_words(fidelity.get('shown') or {})}")
 
         # 1. Mismatches: the report tool's own comparison of the stages; the engine's list when it saw one more.
-        found = judge.fidelity_mismatches(fidelity) or [m for m in fidelity.get("mismatches") or [] if isinstance(m, dict)]
+        found = judge.fidelity_mismatches(fidelity) or judge.engine_only_mismatches(fidelity)
         for m in found:
             stage = str(m.get("stage", ""))
             row["mismatches"].append(f"[{label}] {PLAY_STAGES.get(stage, 'SHOWN -> ' + stage.upper())} {m.get('field')}: "
@@ -386,13 +386,18 @@ def judge_realplay(args, summary: Path, by_mode: dict, started: float, out: str,
             row["ended"].append(f"[{label}] the match had not ended by itself after "
                                 f"{float(entry.get('matchBudgetSeconds') or 0):g} game seconds")
 
+        # 5. Dealt again: Play Again gave an AI nobody picked a hull for another hull. The panel showed no hull for
+        #    that seat, so nothing it showed is contradicted; the seat's team and level are held. Said, not failed.
+        for line in judge.dealt_again(fidelity):
+            row["redealt"].append(f"[{label}] {line}")
+
     for row in cards.values():
         row["problems"] = row["mismatches"] + row["unfinished"]
-    count = {k: sum(len(r[k]) for r in cards.values()) for k in ("mismatches", "unfinished", "logged", "ended")}
+    count = {k: sum(len(r[k]) for r in cards.values()) for k in ("mismatches", "unfinished", "logged", "ended", "redealt")}
     return {"status": FAILED if count["mismatches"] else INCOMPLETE if count["unfinished"] else OK,
             "seconds": round(time.time() - started, 1), "cards": cards, "setups": setups, "skipped": skipped,
             "mismatches": count["mismatches"], "unfinished": count["unfinished"], "logged": count["logged"],
-            "ended": count["ended"], "match_seconds": data.get("matchBudgetSeconds"),
+            "ended": count["ended"], "redealt": count["redealt"], "match_seconds": data.get("matchBudgetSeconds"),
             "problems": count["mismatches"] + count["unfinished"], "set": data.get("fidelity") or args.realplay,
             "engine": data.get("engine") or "unity", "commit": data.get("commit") or "",
             "uncommitted": bool(data.get("uncommittedChanges")),
@@ -482,6 +487,8 @@ def report(args, contract: dict | None, matrix: dict | None, realplay: dict | No
             marks.append(f"{len(p['unfinished'])} setup(s) unfinished")
         if p and p["logged"]:
             marks.append(f"{len(p['logged'])} setup(s) logged errors")
+        if p and p.get("redealt"):
+            marks.append("Play Again dealt an unpicked AI another hull (a decision, not a mismatch)")
         if marks or args.table or args.card:       # a card that was asked for by name gets its row, clean or not
             ran = f"{m['setups']} setups, {m['launches']} launches" if m else ""
             if p:
@@ -505,6 +512,8 @@ def report(args, contract: dict | None, matrix: dict | None, realplay: dict | No
                     print(f"      played  {line}")
                 for line in (p or {}).get("ended", []):
                     print(f"      ended by the run  {line}")
+            for line in (p or {}).get("redealt", []):
+                print(f"      Play Again dealt another hull  {line}")
             for finding in (c or {}).get("new", []):
                 print(f"      NEW   {finding}")
             if args.table or args.card:
@@ -535,6 +544,12 @@ def report(args, contract: dict | None, matrix: dict | None, realplay: dict | No
         print(f"\n  {realplay['ended']} match(es) the run ended: the match had not ended by itself within its budget, so the\n"
               f"  game's own turn-end event was raised and the end screen that followed was read and judged like any\n"
               f"  other. Not a failure (--table names them; --match-seconds sets the budget).")
+
+    if realplay and realplay.get("redealt"):
+        print(f"\n  Play Again dealt another hull in {realplay['redealt']} setup(s): an arena AI nobody picked a hull for is\n"
+              f"  dealt one at random by the match, and the rematch deals again. The panel showed no hull for that seat\n"
+              f"  and its team and level were kept, so it is not a mismatch; whether a rematch should keep the first\n"
+              f"  deal is a design decision (Docs/Reports/ARCADE_REALPLAY_FIDELITY.md, 3.2).")
 
     ran = [layer for layer in (contract, matrix, realplay) if layer]
     code = (2 if any(l["status"] in (NOT_RUN, INCOMPLETE) for l in ran)
