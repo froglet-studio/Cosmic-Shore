@@ -147,7 +147,7 @@ def converge(have, keys=None, tiers=TIER_ORDER):
                 break
         if c_ok is None:
             continue
-        score = (c_ok, -distance(recipe(key, c_ok), have), key)
+        score = (c_ok, -round(distance(recipe(key, c_ok), have), 9), key)   # rounded: the C# twin sums in another order
         if best is None or score[:2] > best[0][:2] or (score[:2] == best[0][:2] and key < best[1]):
             best = (score, key, c_ok)
     return (best[1], best[2]) if best else None
