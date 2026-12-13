@@ -413,6 +413,13 @@ def sub1(text, pat, rep, what):
     return out
 
 
+def local_only(t):
+    """A shapeshifter stays OFF the fauna stream until its FORM rides it (extra-state channel 16, ECOLOGY_SYNC_PLAN S4;
+    FaunaNetworkSync.StreamFlies excludes it): the donor QuadFish config is opted in since S2, and a clone that kept
+    that would be a dead opt-in (guests skip a species their puppets cannot show)."""
+    return re.sub(r"(?m)^  NetworkSynced: \d\n", "", t)   # absent = the C# default, off (the shipped bytes)
+
+
 def free_config(e, name, population):
     t = read(DONOR_CFG.format(e=e))
     t = re.sub(r"m_Name: .*", f"m_Name: {name}", t, count=1)
@@ -426,6 +433,7 @@ def free_config(e, name, population):
     t = re.sub(r"(?m)^    (BaseBodyScale|HeartWorldScale): .*\n", "", t)
     if not re.search(r"(?m)^  Variant:\n    \w", t):
         t = sub1(t, r"^  Variant:\n", "  Variant:\n    Enabled: 0\n", name)
+    t = local_only(t)
     return t
 
 
@@ -441,6 +449,7 @@ def kaiju_config(name):
         t = sub1(t, r"^  SpreadElements: .*$", "  SpreadElements: 1", name)
     else:
         t = sub1(t, r"^(  Element: .*)$", r"\g<1>\n  SpreadElements: 1", name)
+    t = local_only(t)
     return t
 
 
@@ -603,6 +612,9 @@ def serialized_fields(cls):
 
 def verify(out, forms, colonies, st):
     problems = []
+    for path, text in out.items():
+        if path.endswith(".asset") and "  NetworkSynced: 1\n" in text and "Shapeshifter" in path:
+            problems.append(f"{path}: opted in to the fauna stream before the shapeshifter form rides it (S4)")
     # 1. every guid a generated file names has exactly one owner
     owners = {}
     for path, text in out.items():

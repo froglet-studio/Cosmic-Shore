@@ -273,10 +273,12 @@ points; design in `Docs/ECOSYSTEM_NETWORK_SYNC.md` §3, §5, §7):
   (it excludes `ShapeshifterFauna` today) and flip `NetworkSynced` on its configs.
 
 **S4, before anything else:**
-- `Tools/Build/author_shapeshifter_cell.py --check` is RED on this branch. It clones the shapeshifter configs from
-  "QuadFish Fauna <element>", which this slice opted in, so its output now carries `NetworkSynced: 1`.
-- The fix is in your file: force `NetworkSynced: 0` in `free_config` / `kaiju_config` until the form rides
-  channel 16, then 1.
+- `Tools/Build/author_shapeshifter_cell.py --check` passes again (fixed here at Yash's request, 2026-12-13). It clones
+  the shapeshifter configs from "QuadFish Fauna <element>", which this slice opted in, so `local_only()` now strips
+  `NetworkSynced` from the clones (absent = off, the shipped bytes), and `verify` fails a shapeshifter asset that is
+  opted in.
+- When the form rides channel 16, remove `local_only()` and opt the shapeshifters in, in the same commit that widens
+  `FaunaNetworkSync.StreamFlies`.
 - A form change rebuilds the body prisms, so a `PrismLoss` index names a prism of the CURRENT form. Carry the
   form's prism count in the form payload, and drop a loss whose index is past it.
 
