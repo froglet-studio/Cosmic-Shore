@@ -12,6 +12,8 @@
     python3 Tools/Build/arcade_fidelity.py --realplay         # ...and play the six quick cards (about 10 minutes)
     python3 Tools/Build/arcade_fidelity.py --realplay full    # ...and play every card, four setups each (hours)
     python3 Tools/Build/arcade_fidelity.py --realplay full --match-seconds 90   # the same sweep, fast (see 3 below)
+    python3 Tools/Build/arcade_fidelity.py --only realplay --realplay full --match-seconds 90 --share 2/3
+                                                              # one of three machines' shares of that sweep
     python3 Tools/Build/arcade_fidelity.py --only realplay --played Logs/ModeFidelity   # judge a run already played
     python3 Tools/Build/arcade_fidelity.py --table            # a row for every card, not only the ones with a finding
     python3 Tools/Build/arcade_fidelity.py --json out.json    # the per-card result, for a report or another tool
@@ -303,6 +305,8 @@ def run_realplay(args, contract: dict) -> dict:
         command += ["--modes", ",".join(by_mode)]
     if args.match_seconds:
         command += ["--budget", str(args.match_seconds)]
+    if args.share:
+        command += ["--share", args.share]
     with open(log, "a") as fh:
         played = subprocess.run(command, cwd=REPO, env=env, stdout=fh, stderr=subprocess.STDOUT)
     summary = work / "out" / "summary.json"
@@ -399,7 +403,7 @@ def judge_realplay(args, summary: Path, by_mode: dict, started: float, out: str,
             "mismatches": count["mismatches"], "unfinished": count["unfinished"], "logged": count["logged"],
             "ended": count["ended"], "redealt": count["redealt"], "match_seconds": data.get("matchBudgetSeconds"),
             "problems": count["mismatches"] + count["unfinished"], "set": data.get("fidelity") or args.realplay,
-            "engine": data.get("engine") or "unity", "commit": data.get("commit") or "",
+            "engine": data.get("engine") or "unity", "commit": data.get("commit") or "", "share": data.get("share") or "",
             "uncommitted": bool(data.get("uncommittedChanges")),
             "played_before": bool(args.played), "out": out, "log": log}
 
@@ -458,7 +462,8 @@ def report(args, contract: dict | None, matrix: dict | None, realplay: dict | No
             took = (f"a run played earlier, commit {realplay['commit'][:10] or 'not recorded'}"
                     + (" plus uncommitted changes" if realplay.get("uncommitted") else "")
                     if realplay["played_before"] else f"{realplay['seconds']} s")
-            print(f"  3 real play {realplay['status']:10}  {len(realplay['cards'])} card(s) played on {where}, "
+            share = f" (share {realplay['share']} of the cards)" if realplay.get("share") else ""
+            print(f"  3 real play {realplay['status']:10}  {len(realplay['cards'])} card(s) played on {where}{share}, "
                   f"{realplay['setups']} setups: {realplay['mismatches']} mismatch(es), {realplay['unfinished']} "
                   f"unfinished, {realplay['logged']} that logged errors, {realplay['ended']} match(es) the run ended   "
                   f"[{took}; results in {realplay['out']}]")
@@ -586,6 +591,9 @@ def main() -> int:
                          "game's own turn-end event (default: the smoke config's 600). What is shown, launched, "
                          "seated and reported does not depend on how the match ended, so a small number (90) makes "
                          "a sweep of every card fast")
+    ap.add_argument("--share", metavar="K/N", default="",
+                    help="--realplay on several machines: play the K-th of N equal shares of the cards; machines "
+                         "given 1/N .. N/N play every card once between them")
     ap.add_argument("--jobs", type=int, help="players at once in --realplay (default: what the free memory holds, 3 at most)")
     ap.add_argument("--table", action="store_true", help="print a row for every card")
     ap.add_argument("--json", metavar="PATH", help="write the per-card result as JSON")

@@ -16,6 +16,7 @@ so `python3 Tools/Launch/smoke_report.py fidelity <dir>` reads either.
     python3 Tools/Launch/realplay_amoebius.py --set full  --out Logs/ModeFidelityAmoebius --jobs 3
     python3 Tools/Launch/realplay_amoebius.py --modes SkimRace,Joust --randoms 4
     python3 Tools/Launch/realplay_amoebius.py --set full --budget 90     the fast sweep (see below)
+    python3 Tools/Launch/realplay_amoebius.py --set full --budget 90 --share 2/3   the second of three machines' shares
 
 A MATCH THAT DOES NOT END BY ITSELF. A match gets --budget game seconds (default: the smoke config's
 matchBudgetSeconds) to end by itself. After that the game's own turn-end event is raised - what a turn monitor raises
@@ -304,11 +305,35 @@ def self_test():
         problems.append("a match the run ended: written as %s with turnEndsRaised %s" % (ended["status"], ended["turnEndsRaised"]))
     if setup_timeout(cfg) <= cfg["budget"] / cfg["timeScale"]:
         problems.append("the default time limit of a setup is shorter than its match budget")
+    # --share: N machines given 1/N .. N/N play every card exactly once between them.
+    names = ["card%d" % i for i in range(91)]
+    for n in (1, 2, 3, 7):
+        played = [name for k in range(1, n + 1) for name in share_of(names, "%d/%d" % (k, n))]
+        if sorted(played) != sorted(names):
+            problems.append("--share: %d shares do not cover every card exactly once" % n)
+    for bad in ("0/3", "4/3", "2", "a/b", "1/0", ""):
+        try:
+            share_of(names, bad)
+            problems.append("--share %r was accepted" % bad)
+        except ValueError:
+            pass
     if problems:
         print("SELF-TEST FAILED:\n  " + "\n  ".join(problems))
         return 1
     print("self-test OK: a clean Amoebius entry -> passed, %d spoiled entries and a setup with no result -> failed" % len(spoilers))
     return 0
+
+
+def share_of(names, spec):
+    """--share K/N: the K-th of N equal shares of the cards (every N-th card, starting at the K-th), so N machines
+    given 1/N .. N/N play every card exactly once between them. Raises ValueError on anything else."""
+    parts = spec.split("/")
+    if len(parts) != 2 or not all(p.strip().isdigit() for p in parts):
+        raise ValueError("--share is K/N, for example 2/3")
+    k, n = int(parts[0]), int(parts[1])
+    if not 1 <= k <= n:
+        raise ValueError("--share is K/N with K from 1 to N, for example 2/3")
+    return names[k - 1::n]
 
 
 def setup_timeout(cfg):
@@ -337,6 +362,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--set", choices=["quick", "full"], default="quick")
     ap.add_argument("--modes", default="", help="mode names, comma separated (default: the set's cards)")
+    ap.add_argument("--share", default="",
+                    help="K/N: play the K-th of N equal shares of the chosen cards, so N machines given 1/N .. N/N "
+                         "play every card once between them (a sweep of the whole roster in a third of the time)")
     ap.add_argument("--randoms", type=int, default=-1, help="random setups per card (default: the config's)")
     ap.add_argument("--out", default=os.path.join("Logs", "ModeFidelityAmoebius"))
     ap.add_argument("--jobs", type=int, default=2, help="cards played at once")
@@ -373,6 +401,15 @@ def main():
     if unknown or not names:
         print("not on the config's rosters: %s" % ", ".join(unknown or ["(no cards)"]), file=sys.stderr)
         return 2
+    if args.share:
+        try:
+            names = share_of(names, args.share)
+        except ValueError as error:
+            print(error, file=sys.stderr)
+            return 2
+        if not names:
+            print("--share %s holds none of the chosen cards" % args.share, file=sys.stderr)
+            return 2
     randoms = cfg["randoms"] if args.randoms < 0 else args.randoms
     out_dir = os.path.abspath(args.out)
     os.makedirs(os.path.join(out_dir, "modes"), exist_ok=True)
@@ -384,6 +421,7 @@ def main():
     summary = {
         "schema": 1, "startedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "finishedAt": "",
         "commit": commit, "uncommittedChanges": dirty, "unityVersion": "", "engine": "amoebius", "fidelity": args.set,
+        "share": args.share,
         "timeScale": cfg["timeScale"], "matchBudgetSeconds": cfg["budget"], "endsMatchAtBudget": cfg["endAtBudget"],
         "aiDifficulty": "", "batchMode": True, "endConditionsMatchBuild": True,
         "modes": [], "uncoveredBuildScenes": [],

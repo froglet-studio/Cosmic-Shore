@@ -210,6 +210,7 @@ dotnet build Port/src/CosmicShore.Player
 python3 Tools/Launch/realplay_amoebius.py --set quick --out Logs/ModeFidelityAmoebius --jobs 3
 python3 Tools/Launch/realplay_amoebius.py --set full  --out Logs/ModeFidelityAmoebius --jobs 3
 python3 Tools/Launch/realplay_amoebius.py --set full  --out Logs/ModeFidelityAmoebius --jobs 3 --budget 90   # the fast sweep
+python3 Tools/Launch/realplay_amoebius.py --set full  --out Logs/ModeFidelityAmoebius --jobs 3 --budget 90 --share 2/3   # one machine's share of it
 python3 Tools/Launch/smoke_report.py fidelity Logs/ModeFidelityAmoebius
 ```
 
@@ -218,7 +219,9 @@ Or all of it in one command, built, played and judged (`Docs/claude/TESTING_AND_
 
 One fresh headless player per setup, one throwaway profile per card, offline. A player uses 3.3 to 4 GB, so three at
 once on a 16 GB machine (four ran out of memory). `--modes A,B,C` plays named cards; `summary.json` is rewritten after
-every card, and `--collect` rebuilds it from a stopped run's raw results. A setup that passes the runner's time limit
+every card, and `--collect` rebuilds it from a stopped run's raw results. `--share K/N` plays the K-th of N equal
+shares of the cards (every N-th card), so N machines given `1/N` to `N/N` play every card once between them; each
+machine judges its own folder (`arcade_fidelity.py` takes the same flag). A setup that passes the runner's time limit
 is ended with `fidelity stop`, so the stages it had read are still recorded. A mismatch Amoebius shows is in the game's own code path (the same `Assets/_Scripts`) and is
 worth a look; a pass there is not a Unity pass (scene loading, uGUI and Netcode are the engine's own).
 
