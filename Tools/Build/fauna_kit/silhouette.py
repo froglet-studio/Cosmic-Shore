@@ -47,7 +47,18 @@ HULLS = {"Angler": "Angler.fbx", "Ark": "ArkReverse.fbx", "Brittle Star": "Britt
 # hull and the bar moves with the fleet. ALIKE is only the self-test's line between its two planted shapes.
 # Outlines a person has looked at and accepted under the bar. The gate still prints them; they no longer fail it.
 ACCEPTED = {"Plume": "Garrett, 2026-11-17: \"accept them\" (0.36, nearest the Urchin hull)",
-            "Nettle": "Garrett, 2026-11-17: \"accept them\" (0.40, nearest the Rhino hull)"}
+            "Nettle": "Garrett, 2026-11-17: \"accept them\" (0.40, nearest the Rhino hull)",
+            "Tripos": "Garrett, 2026-12-13, ladder item 20 B: \"accept the ones blind judges named\"",
+            "Narwhal": "Garrett, 2026-12-13, ladder item 20 B: \"accept the ones blind judges named\"",
+            "Eurypterid": "Garrett, 2026-12-13, ladder item 20 B: \"accept the ones blind judges named\"",
+            "Seahorse": "Garrett, 2026-12-13, ladder item 20 B: \"accept the ones blind judges named\"",
+            "Rhamphorhynchus": "Garrett, 2026-12-13, ladder item 20 B: \"accept the ones blind judges named\"",
+            "Mola": "Garrett, 2026-12-13, ladder item 20 B: \"accept the ones blind judges named\"",
+            "Anglerfish": "Garrett, 2026-12-13, ladder item 20 B: \"accept the ones blind judges named\"",
+            "Axolotl": "Garrett, 2026-12-13, ladder item 20 B: \"accept the ones blind judges named\"",
+            "Turtle": "Garrett, 2026-12-13, ladder item 20 B: \"accept the ones blind judges named\"",
+            "Crab": "Garrett, 2026-12-13, ladder item 20 B: \"accept the ones blind judges named\"",
+            "Hammerhead": "Garrett, 2026-12-13, ladder item 20 B: \"accept the ones blind judges named\""}
 ALIKE = 0.30
 MIN_DISTANCE = ALIKE
 
