@@ -104,6 +104,52 @@ replaces it (live births only; a late joiner gets both in one message). Prism in
 change: a prism the host destroyed but has not recycled yet can shift them, so the prism that flies off on a guest may
 be a different one of the same body (the count matches after the next form event). A client's joust of a puppet member
 or segment does not kill it (S2's puppet rule: `Predated` is the host's).
+### 🔴 Virtual-body fauna on the stream (the swarm, the NCA creature), toy-released life through the host, flora named by the catalog (protocol 54) (`claude/ecosync-s5-virtual-fauna`, 2026-12-13, Yash; ECOLOGY_SYNC_PLAN S5) — REF-COMPILED (player and editor configurations), EDIT-MODE TESTS NOT RUN, NOT COMPILED IN UNITY, NOT PLAYED, NO MPPM RUN
+
+**What landed** (design: `Docs/ECOSYSTEM_NETWORK_SYNC.md` §3.8, §3.9):
+- `SwarmFauna` and `NcaCreatureFauna` ride the cell's fauna stream (`FaunaNetworkSync.StreamFlies`), opted in on 17
+  configs (the Swarm cell's three swarms, 13 Spawn Matrix bench swarms, the NCA lizard). A swarm's anchor is a stream
+  creature and its census rides channel 18; an NCA creature's pose rides the stream and its open wounds ride channel 18.
+- A guest's kill of a swarm member / bite of an NCA creature goes to the host (`FaunaStreamRequest.VirtualLoss`).
+- The Spawn Matrix and the freestyle conveyor on a guest ask the host (`FaunaStreamRequest.ToyRelease`,
+  `EcologyToyRelay`); the Spawn Matrix's lineage clone is named by the config it was cloned from.
+- A Spawn Matrix lineage clone is named by its authored config in `EcologySpeciesCatalog` (fauna on the stream, flora
+  through S2's catalog-named slots).
+- The client gates of `AnglerCommandExecutor`, `JewelWaspExecutor`, `JacksExecutor` and
+  `VesselSpawnFaunaByCrystalEffectSO` ask whether the cell streams the species (`ComputeClientSkipsSeeding`).
+- Kept local, written down in §3.8: builder colonies, substrate populations, the managers, Tandava's directed swarms.
+
+**Proven without the editor:** `unity_refcompile` (player and editor, 0 errors in project code); `VirtualBodyWireTests`
+(16, compiled, not run); `author_ecology_species_catalog.py --check`, `author_nca_creatures.py --check`,
+`author_spawn_matrix_roster.py --check`, `author_flora_sync_assets.py --check` OK; `author_swarm_fauna.py --check`
+fails on four `Swarm*FaunaConfig.asset` files on this branch and on its base alike (not the configs flipped here).
+
+**Not run:** the Unity compile, the EditMode suite, any play or MPPM session.
+
+**Needs the editor** (MPPM, P1 hosts, P2 joins; Menu_Main is the lava lamp):
+1. **A swarm cell with a guest.** P1 swaps the lava lamp to the Swarm cell (Cell Selector); P2 is in. Expect: the
+   same three swarms in the same bands on both screens, the same body plan (whale / pufferfish / jellyfish), about the
+   same member count (the census: within a few members, closing in a second or two). No swarm on P2 that P1 lacks.
+2. **P2 shoots swarm members.** Expect: each member dies on P2 at once (crystal, skeleton) and P2 is credited once;
+   on P1 a member of the same element near that point withers within a moment; the counts stay together.
+3. **P1 shoots members / a swarm starves.** Expect: P2's swarm sheds as many (withering, starvation style).
+4. **The NCA lizard** (the Swarm cell's middle band). P2 shoots it: the hole shows on P2 at once and on P1 a moment
+   later; it stays open on both until P1's lizard has eaten its volume, then regrows on both. Its death shows on both.
+5. **The Spawn Matrix pressed by the HOST** (a swarm, a tadpole, a plant). Expect: the release on both screens
+   (fauna on the stream, flora as slots).
+6. **The Spawn Matrix pressed by the GUEST.** Expect: the same release, decided by P1, in P2's colour for fauna,
+   visible on both screens; nothing that exists on P2 alone. Press the same station twice: the second joins the
+   first population (one lineage).
+7. **The freestyle conveyor on the guest** (P2 rides into a cell). Expect: the scenes' creatures and plants appear on
+   both screens (P1 releases them at P2's scenes).
+8. **A late joiner** (P1 in the Swarm cell for 2 min, then P2 joins). Expect: P2 sees P1's swarms at their current
+   count and plan, and the NCA lizard grown (not a seed growing in), with its open wounds.
+9. **Solo / offline**: swarms, the NCA creature, the Spawn Matrix and the conveyor behave exactly as before.
+
+Watch first: the puppet swarm's count lagging during a fast birth burst (it lays only what it is funded for); a swarm
+whose host extinction removes the anchor while the guest still holds members (they would pop); the NCA pre-grow's
+one-frame cost on a late join (`GrowSteps` steps on the main thread).
+
 ### 🔴 The fauna stream: every LightFauna and Boid species networked through ONE batched stream per cell (`claude/ecosync-s2-fauna-stream`, 2026-12-12, Yash; ECOLOGY_SYNC_PLAN S2) — REF-COMPILED (player and editor configurations, 0 errors in project code), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED, NO MPPM RUN
 
 **What landed** (`Docs/ECOSYSTEM_NETWORK_SYNC.md` §3, §5):
