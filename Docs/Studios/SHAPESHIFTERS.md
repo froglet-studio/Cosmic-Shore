@@ -365,9 +365,10 @@ then removed; see the PR). `ShapeshifterTests` (12 edit-mode tests) compile and 
    long) cannot fit without crossing the nucleus, and it would add millions of volume to the cell's ladder.
    `orbitClearance` is exposed; under 1 it swims inside and the ladder must be authored again.
 2. **Conversion is the fixing artifact** (2026-12-13, below). Missions, hold and steer are yours to design (section 6).
-3. **A conversion leaves a loose heart** (the shapeshifter is devoured into the species, as a predation).
-4. **A Space shapeshifter is the Space size but not thinned.** The game's Space erosion rewrites prefab meshes; this
-   skin is made at run time. Thinning would be done in the decoder and changes the look.
+3. **A conversion passes its heart into the species** (Garrett, 2026-12-13, decision 3B; it used to leave a loose heart).
+4. **A Space shapeshifter is thinned in the decoder** (Garrett, 2026-12-13, decision 4B): its strands are 0.6 as wide
+   (`Shapeshifter Shapes.asset` `spaceStrandWidth`; harness bar B14). The game's prefab-mesh Space erosion still has
+   nothing to read, so the prefabs keep `spindleAuthoredEroded`.
 5. **A kaiju is not sized by element** (its members are the size their stations give them); its element shows in its
    hearts and its armour. A Mass kaiju's shields may crowd its hearts: for the editor to show.
 6. **Free shapeshifters neither breed nor starve.** They grow on trail and shrink when shot. Six of each element.
@@ -383,9 +384,14 @@ prisms. otherwise mergers and splits should result in the same or fewer crystals
 crystals becoming active lime crystals."
 
 - **The fixing artifact** (`ShapeshifterFixer`): one loose `ArtifactPickup` with id `shapeshifter-fix` per cell, spilled
-  where the shapeshifters swim when none stands. A player's vessel takes it with RB (the payload system's own rules: RB
+  where the shapeshifters swim when none stands. Any vessel can use it on any shapeshifter (Garrett, 2026-12-13, item 17; it only converts, hold and steer will be vessel abilities, item 16C). A player takes it with RB (the payload system's own rules: RB
   again lets it go, a dying vessel drops it). Carried within 60 u of a shapeshifter at rest on a real species' form for
   2.5 s, it converts it. Section 6's "hold" and "steer" verbs are not built; its look is the payload's placeholder.
+- **The tour** (`ShapeshifterTour`, item 21: "trim down the fauna into just the right number of prisms and know that it
+  will morph and spend some time with each of the different fauna with the same prism count"): a drift goes toward the
+  body of its count it has been longest away from, by the fewest changes along same-count lines walked either way (a
+  turning line is the same body read backwards). Held at a count, it visits every body of it, every round (bar B15:
+  99 starts, none missed a body; at most 55 drifts between two visits to one body, the largest count has 27 bodies).
 - **Starve**: 45 s without a meal sheds one prism as a skeleton (its mass stays in the cell) and the body steps down; it
   never sheds its last. **Grow**: unchanged, 16 volume eaten is a prism and a step up.
 - **Mint**: every 64 volume EATEN mints a crystal (at most 4 held). Mass gained by a merge mints nothing.

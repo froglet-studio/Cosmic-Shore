@@ -32,8 +32,9 @@ namespace CosmicShore.Gameplay
         [Tooltip("Seconds a vessel must stay within reach, while the shapeshifter holds a species' form, to convert it.")]
         [SerializeField, Min(0.1f)] float fixSeconds = 2.5f;
 
-        [Tooltip("Only a vessel a local player flies (not an AI, not on autopilot) can fix. Off: any vessel can, AIs included.")]
-        [SerializeField] bool playersOnly = true;
+        [Tooltip("Only a vessel a local player flies (not an AI, not on autopilot) can fix. Off (shipped; Garrett, 2026-12-13: " +
+                 "\"any vessel can use the artifact on any shapeshifter\"): any vessel carrying the artifact fixes.")]
+        [SerializeField] bool playersOnly;
 
         [Tooltip("The loose artifact a vessel must carry to fix (an ArtifactPickup id; one is spilled where the " +
                  "shapeshifters swim when none exists). Empty: any vessel within reach fixes, no artifact needed.")]

@@ -85,9 +85,12 @@ namespace CosmicShore.Gameplay
         /// <summary>
         /// The skin of <paramref name="genome"/> (starting at <paramref name="offset"/>) in root space: vertex =
         /// centre + scale * (unit vertex). Writes <see cref="VertexCount"/> x 3 positions, and the same of normals when
-        /// <paramref name="normals"/> is given (a ribbon's face normal, a tube's outward one).
+        /// <paramref name="normals"/> is given (a ribbon's face normal, a tube's outward one). <paramref name="strandWidth"/>
+        /// narrows every strand (a ribbon's width, a tube's girth) about its own line: 1 is the genome's own body, and a
+        /// Space body is thinned below it (Garrett, 2026-12-13, decision 4B).
         /// </summary>
-        public void Decode(float[] genome, int offset, float cx, float cy, float cz, float scale, float[] positions, float[] normals = null)
+        public void Decode(float[] genome, int offset, float cx, float cy, float cz, float scale, float[] positions, float[] normals = null,
+                           float strandWidth = 1f)
         {
             BuildControl(genome, offset);
             var lib = _lib;
@@ -111,7 +114,7 @@ namespace CosmicShore.Gameplay
                         a += b * genome[rollAt + s * _nc + c] * invR;
                     }
                     _p[r * 3] = px; _p[r * 3 + 1] = py; _p[r * 3 + 2] = pz;
-                    _w[r] = w; _a[r] = a;
+                    _w[r] = w * strandWidth; _a[r] = a;
                 }
                 for (int r = 0; r < _rings; r++)
                 {
