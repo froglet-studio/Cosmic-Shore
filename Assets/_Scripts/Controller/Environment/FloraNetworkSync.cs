@@ -501,6 +501,11 @@ namespace CosmicShore.Gameplay
         {
             if (_slots == null) return;
             for (int i = 0; i < _slots.Count; i++) ApplySlot(i, _slots[i]);
+            // One line a replay (a join, a swap's end): the number a two-player test reads against the host's forest.
+            if (_slots.Count > 0)
+                CSDebug.LogVerbose(CSLogChannel.Ecology,
+                    $"[FloraNetworkSync] {name}: replayed {_slots.Count} slot(s); {_clientFlora.Count} plant(s) stand from the host's list" +
+                    (cell && cell.CanPlaceReplicatedLife ? "." : " (the cell cannot hold replicated life yet)."));
         }
 
         void OnSlotsChanged(NetworkListEvent<FloraSlotData> e)

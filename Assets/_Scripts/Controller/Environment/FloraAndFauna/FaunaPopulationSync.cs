@@ -493,6 +493,9 @@ namespace CosmicShore.Gameplay
             }
 
             _subscribers.Add(clientId);
+            // One line a subscribe (a join, a swap's end): the number a two-player test reads against the guest's screen.
+            CSDebug.LogVerbose(CSLogChannel.Ecology,
+                $"[FaunaPopulationSync] client {clientId} subscribed: snapshot of {_records.Count} creature(s).");
         }
 
         void OnClientDisconnected(ulong clientId) => _subscribers.Remove(clientId);

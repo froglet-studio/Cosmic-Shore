@@ -321,6 +321,10 @@ namespace CosmicShore.Gameplay
             var action = DecideGuestConfigAction(host, cell.ConfigIndexOf(cell.Config), cell.ConfigCameFromHost,
                 cell.IsSwappingConfig, _appliedEpoch);
 
+            if (action != GuestConfigAction.None)
+                CSDebug.LogVerbose(CSLogChannel.Ecology,
+                    $"[CellNetworkSync] guest: {action} the host's config {host.Index} (epoch {host.Epoch}).");
+
             switch (action)
             {
                 case GuestConfigAction.Pin:
