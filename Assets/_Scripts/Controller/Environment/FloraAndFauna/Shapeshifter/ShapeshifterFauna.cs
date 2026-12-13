@@ -356,6 +356,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         void ApplyElementScale()
         {
+            _body.StrandWidth = shapes.StrandWidth(Element);     // a Space body is thinned (decision 4B)
             int element = (int)Element;
             float s = _lib.Forms[_body.Form].ElementScale(element);
             if (_body.Changing)
@@ -516,7 +517,8 @@ namespace CosmicShore.Gameplay
                 var o = s_swimmers[j];
                 var other = s_school[j];
                 if (o.School != me.School || !other || other._leaving || other._body == null || other._body.Changing) continue;
-                if (other.IsPredationImmune || live + other.PrismCount > 20) continue;
+                // only into a form the library holds (Garrett, 2026-12-13: "merger require the larger form")
+                if (other.IsPredationImmune || live + other.PrismCount > 20 || _lib.BodyOfCount(_body.Form, live + other.PrismCount) < 0) continue;
                 if (ShapeshifterSchool.Likeness(me.Reach, o.Reach) < ShapeshifterKin.LikeEnough) continue;
                 float dx = o.X - me.X, dy = o.Y - me.Y, dz = o.Z - me.Z, sq = dx * dx + dy * dy + dz * dz;
                 float r = mergeReach * (me.Reach + o.Reach);
@@ -546,6 +548,8 @@ namespace CosmicShore.Gameplay
             if (!config || !host || host.IsFaunaAtCap(config) || config.FaunaPrefab is not ShapeshifterFauna prefab) return false;
 
             int k = live / 2;
+            // "splits only form into what they can": both halves must be bodies the library holds
+            if (_lib.BodyOfCount(_body.Form, live - k) < 0 || _lib.BodyOfCount(_body.Form, k) < 0) return false;
             var given = new List<HealthPrism>(k);
             for (int i = 0; i < k; i++)
             {
@@ -613,7 +617,10 @@ namespace CosmicShore.Gameplay
             born.AssignLineage(host, species);
             host.RegisterSpawnedObject(born.gameObject);
             FaunaNetworkSync.ServerSpawn(born);
-            // the shapeshifter's mass goes into the species it became; its heart is left for whoever restored it
+            // the shapeshifter's mass goes into the species it became, and so does its heart (Garrett, 2026-12-13,
+            // decision 3B): the species' heart IS it, so this one is put out before the devour and no loose heart drops
+            // (Fauna.ReleaseHeart frees only a heart that is still active)
+            if (crystal) crystal.gameObject.SetActive(false);
             return Predated(born.name, born.transform);
         }
 

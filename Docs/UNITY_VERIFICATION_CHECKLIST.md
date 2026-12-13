@@ -65,6 +65,19 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Shapeshifters: a conversion passes its heart on; Space bodies are thinned (`claude/shapeshifter-decisions-3-4-5`, 2026-12-13, Garrett) — REF-COMPILED (player, 0 errors in changed files), THINNING HELD BY HARNESS BAR B14 (14 OF 14), NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** Garrett's decisions 3B and 4B. A conversion puts the shapeshifter's heart out before the devour, so the
+new species' heart is the only one (no loose lime crystal). A Space shapeshifter (and a Space kaiju member) decodes its
+skin with strands 0.6 as wide (`ShapeshifterGenome.Decode` `strandWidth`; `spaceStrandWidth` on the Shapes asset). Merges
+and splits also check the library holds a body for each result.
+
+**Verify in editor.**
+1. Convert one with the fixing artifact: the species appears, and no lime crystal is left where the shapeshifter was.
+2. Shapeshifters cell: the Space ones read as thinner, wispier versions of the same bodies; other elements unchanged.
+   A Space body that changes form stays thin through the change (no flash to full width).
+3. A Space kaiju's members are thin too.
+
 ### 🔴 Shapeshifters: the fixing artifact converts them; they starve, grow, merge and split (`claude/shapeshifter-conversion-artifact`, 2026-12-13, Garrett) — REF-COMPILED (player, 0 errors in changed files; a planted error in the new class was reported), MERGE/SPLIT RULE HELD BY HARNESS BAR B13 (13 OF 13), NOT COMPILED IN UNITY, NOT PLAYED
 
 **What landed.** Garrett, 2026-12-13: "make a conversion in game artifact now so that conversion is not a stub", and

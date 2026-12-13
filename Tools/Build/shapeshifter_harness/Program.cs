@@ -233,6 +233,7 @@ public static class Program
 
         School(lib);
         Kin(lib);
+        Thin(lib, genome);
 
         Console.WriteLine(_fail == 0 ? "RESULT: PASS" : $"RESULT: FAIL ({_fail})");
         return _fail == 0 ? 0 : 1;
@@ -385,5 +386,31 @@ public static class Program
                                    && evenV == ShapeshifterKin.Verdict.Stay && mixedV == ShapeshifterKin.Verdict.Stay,
             $"a crowd of {crowd.Length} small bodies (company {wantSmall}): {crowdV}; a large body alone: {aloneV}; " +
             $"a large body with its {wantLarge}: {evenV}; the same among 20 small ones: {mixedV}");
+    }
+
+    // B14. A Space body is thinned (Garrett, 2026-12-13, decision 4B): decoded at a strand width of 0.6, every vertex is
+    // 0.6 as far from its strand's own line as at 1 (the line is the decode at width ~0), so the body keeps its shape and
+    // only its strands narrow.
+    static void Thin(ShapeshifterLibrary lib, ShapeshifterGenome genome)
+    {
+        int n = lib.VertexCount * 3;
+        float worst = 0f;
+        for (int form = 0; form < lib.Forms.Length; form += 7)
+        {
+            var f = lib.Forms[form];
+            float[] line = new float[n], full = new float[n], thin = new float[n];
+            genome.Decode(lib.Genomes, form * lib.Dim, f.Cx, f.Cy, f.Cz, f.Scale, line, null, 1e-6f);
+            genome.Decode(lib.Genomes, form * lib.Dim, f.Cx, f.Cy, f.Cz, f.Scale, full, null, 1f);
+            genome.Decode(lib.Genomes, form * lib.Dim, f.Cx, f.Cy, f.Cz, f.Scale, thin, null, 0.6f);
+            double a = 0, b = 0;
+            for (int i = 0; i < n; i += 3)
+            {
+                a += Math.Sqrt(Sq(full[i] - line[i]) + Sq(full[i + 1] - line[i + 1]) + Sq(full[i + 2] - line[i + 2]));
+                b += Math.Sqrt(Sq(thin[i] - line[i]) + Sq(thin[i + 1] - line[i + 1]) + Sq(thin[i + 2] - line[i + 2]));
+            }
+            if (a > 0) worst = Math.Max(worst, (float)Math.Abs(b / a - 0.6));
+        }
+        Bar("B14 Space thins its strands", worst < 0.01f, $"at width 0.6 every strand is 0.6 as wide, worst off by {worst:0.0000}");
+        static double Sq(double x) => x * x;
     }
 }

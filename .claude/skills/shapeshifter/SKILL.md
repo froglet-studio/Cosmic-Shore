@@ -27,7 +27,7 @@ correspondence, so a straight walk between two genomes (the turning line) is a b
 | drift | it rested 20 to 47 s (Garrett, 2026-12-13: "shift about 30% as often"; was 6 to 14): it changes to a neighbour with the same prism count | `ShapeshifterFauna.LateUpdate` |
 | step down | a prism of its body was destroyed: it becomes the body with that many prisms | `OnBodyPrismExploded`, then `LateUpdate` |
 | step up | it ate 16 volume of trail: it grows a prism at its heart and becomes the body one rung up | `OnFed`, `Grow` |
-| convert | a player's vessel carrying the `shapeshifter-fix` artifact stays within 60 u for 2.5 s while it rests on a real species' form (match 0.9+): `TryConvert()` | `ShapeshifterFixer` |
+| convert | a player's vessel carrying the `shapeshifter-fix` artifact stays within 60 u for 2.5 s while it rests on a real species' form (match 0.9+): `TryConvert()`; the heart passes into the species, none drops (3B) | `ShapeshifterFixer` |
 | starve | 45 s without a meal sheds one prism as a skeleton (never the last); it steps down | `ShapeshifterFauna.Starve` |
 | mint | every 64 volume eaten mints a crystal (merged mass mints nothing) | `OnFed` |
 | merge / split | like-sized school company over 1.5 x its size's company: devour a like-sized neighbour (heart drops lime); under 0.5 x with a minted crystal: half its prisms become a new shapeshifter | `ShapeshifterKin`, `TryMerge`, `TrySplit` |
@@ -180,9 +180,10 @@ show. After any prefab change, ask for `FrogletTools > Ecology > Validate Lifefo
   every tracked `.meta`; keep that check.
 - **Sizes vary a lot between forms**: a Mass Tadpole is 7.5 times the next rung's body. A change that ignores the
   size pace looks like a pop.
-- **The Space form is not thinned.** The game's Space erosion rewrites prefab meshes, and this skin is made at run
-  time, so the prefabs say `spindleAuthoredEroded` and a Space shapeshifter is the Space SIZE only. Thinning it means
-  eroding in `ShapeshifterGenome.Decode`: ask Garrett first (it changes the look).
+- **The Space form is thinned in the decoder**, not by the game's Space erosion (which rewrites prefab meshes this skin
+  does not have; the prefabs say `spindleAuthoredEroded`): `ShapeshifterGenome.Decode`'s `strandWidth`, 0.6 for Space
+  (`spaceStrandWidth` on the Shapes asset, decision 4B). A body takes it per frame (`ShapeshifterBody.StrandWidth`),
+  because the element is rolled after birth.
 
 ## 8. What is not built (say so; do not quietly build it)
 

@@ -365,9 +365,10 @@ then removed; see the PR). `ShapeshifterTests` (12 edit-mode tests) compile and 
    long) cannot fit without crossing the nucleus, and it would add millions of volume to the cell's ladder.
    `orbitClearance` is exposed; under 1 it swims inside and the ladder must be authored again.
 2. **Conversion is the fixing artifact** (2026-12-13, below). Missions, hold and steer are yours to design (section 6).
-3. **A conversion leaves a loose heart** (the shapeshifter is devoured into the species, as a predation).
-4. **A Space shapeshifter is the Space size but not thinned.** The game's Space erosion rewrites prefab meshes; this
-   skin is made at run time. Thinning would be done in the decoder and changes the look.
+3. **A conversion passes its heart into the species** (Garrett, 2026-12-13, decision 3B; it used to leave a loose heart).
+4. **A Space shapeshifter is thinned in the decoder** (Garrett, 2026-12-13, decision 4B): its strands are 0.6 as wide
+   (`Shapeshifter Shapes.asset` `spaceStrandWidth`; harness bar B14). The game's prefab-mesh Space erosion still has
+   nothing to read, so the prefabs keep `spindleAuthoredEroded`.
 5. **A kaiju is not sized by element** (its members are the size their stations give them); its element shows in its
    hearts and its armour. A Mass kaiju's shields may crowd its hearts: for the editor to show.
 6. **Free shapeshifters neither breed nor starve.** They grow on trail and shrink when shot. Six of each element.

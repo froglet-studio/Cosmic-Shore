@@ -51,13 +51,21 @@ namespace CosmicShore.Gameplay
                  "granted a decode waits: its change takes longer, it never skips.")]
         [SerializeField, Min(1)] int decodesAFrame = 8;
 
+        [Header("Elements")]
+        [Tooltip("How wide a Space body's strands are, a share of the genome's own (Garrett, 2026-12-13, decision 4B: " +
+                 "Space forms are thinned in the decoder). Every other element is 1.")]
+        [SerializeField, Range(0.2f, 1f)] float spaceStrandWidth = 0.6f;
+
         [Header("Conversion (generated: author_shapeshifter_cell.py)")]
         [Tooltip("The fauna a shapeshifter can become: one row for each form of the library that is a fauna of the game.")]
         [SerializeField] List<Species> species = new();
 
         ShapeshifterLibrary _library;
         ShapeshifterGenome _genome;
-        Mesh[] _formMeshes;
+        Mesh[] _formMeshes, _thinMeshes;
+
+        /// <summary>The strand width a body of <paramref name="element"/> decodes at (1 but for Space).</summary>
+        public float StrandWidth(Element element) => element == Element.Space ? spaceStrandWidth : 1f;
         int[] _triangles;
         Vector2[] _uvs;
         Vector4[] _tangents;
@@ -89,6 +97,7 @@ namespace CosmicShore.Gameplay
                 }
                 _genome = new ShapeshifterGenome(_library);
                 _formMeshes = new Mesh[_library.Forms.Length];
+                _thinMeshes = new Mesh[_library.Forms.Length];
                 int nv = _library.VertexCount;
                 _positions = new float[nv * 3];
                 _normals = new float[nv * 3];
@@ -120,12 +129,14 @@ namespace CosmicShore.Gameplay
         void OnDisable()
         {
             // meshes built at run time do not outlive the asset's session (domain reload off keeps statics and SO state)
-            if (_formMeshes != null)
-                for (int i = 0; i < _formMeshes.Length; i++)
-                    if (_formMeshes[i]) DestroyMesh(_formMeshes[i]);
+            foreach (var meshes in new[] { _formMeshes, _thinMeshes })
+                if (meshes != null)
+                    for (int i = 0; i < meshes.Length; i++)
+                        if (meshes[i]) DestroyMesh(meshes[i]);
             _library = null;
             _genome = null;
             _formMeshes = null;
+            _thinMeshes = null;
             _speciesOfForm = null;
         }
 
@@ -135,18 +146,21 @@ namespace CosmicShore.Gameplay
             else DestroyImmediate(mesh);
         }
 
-        /// <summary>The skin of <paramref name="form"/> at rest, in the body's own space. Shared: never write to it.</summary>
-        public Mesh FormMesh(int form)
+        /// <summary>The skin of <paramref name="form"/> at rest, in the body's own space, at a strand width of 1 or the
+        /// Space width (<see cref="StrandWidth"/>). Shared: never write to it.</summary>
+        public Mesh FormMesh(int form, float strandWidth = 1f)
         {
             var lib = Library;
             if (lib == null || form < 0 || form >= lib.Forms.Length) return null;
-            if (_formMeshes[form]) return _formMeshes[form];
+            bool thin = strandWidth < 0.999f;
+            var cache = thin ? _thinMeshes : _formMeshes;
+            if (cache[form]) return cache[form];
             var f = lib.Forms[form];
             var mesh = NewSkin(f.Name);
-            _genome.Decode(lib.Genomes, form * lib.Dim, f.Cx, f.Cy, f.Cz, f.Scale, _positions, _normals);
+            _genome.Decode(lib.Genomes, form * lib.Dim, f.Cx, f.Cy, f.Cz, f.Scale, _positions, _normals, thin ? spaceStrandWidth : 1f);
             Upload(mesh, f.Cx, f.Cy, f.Cz, f.Scale);
             mesh.UploadMeshData(false);
-            return _formMeshes[form] = mesh;
+            return cache[form] = mesh;
         }
 
         /// <summary>A skin mesh of a body's own, for a change (same topology as every form's, marked dynamic).</summary>
@@ -183,9 +197,9 @@ namespace CosmicShore.Gameplay
         /// Decode the state a share <paramref name="t"/> along the turning line between two genomes into
         /// <paramref name="mesh"/> (a body's own, from <see cref="NewChangingSkin"/>), placed at a centre and scale.
         /// </summary>
-        public void DecodeInto(Mesh mesh, float[] genome, float cx, float cy, float cz, float scale)
+        public void DecodeInto(Mesh mesh, float[] genome, float cx, float cy, float cz, float scale, float strandWidth = 1f)
         {
-            _genome.Decode(genome, 0, cx, cy, cz, scale, _positions, _normals);
+            _genome.Decode(genome, 0, cx, cy, cz, scale, _positions, _normals, strandWidth);
             Upload(mesh, cx, cy, cz, scale);
         }
 

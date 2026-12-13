@@ -84,7 +84,23 @@ namespace CosmicShore.Gameplay
         {
             _form = form;
             _to = -1;
-            _filter.sharedMesh = _asset.FormMesh(form);
+            _filter.sharedMesh = _asset.FormMesh(form, _width);
+        }
+
+        float _width = 1f;
+
+        /// <summary>How wide its strands are (<see cref="ShapeshifterLibraryAsset.StrandWidth"/>: thinner in Space). Set
+        /// every frame by the owner, because the element is rolled after birth; a body at rest takes it at once, a
+        /// changing one from its next decode.</summary>
+        public float StrandWidth
+        {
+            get => _width;
+            set
+            {
+                if (Mathf.Abs(value - _width) < 1e-4f) return;
+                _width = value;
+                if (_to < 0 && _form >= 0) _filter.sharedMesh = _asset.FormMesh(_form, _width);
+            }
         }
 
         /// <summary>
@@ -187,7 +203,7 @@ namespace CosmicShore.Gameplay
             // the offsets a prism keeps from the skin it rides, at both ends of the line
             _own ??= _asset.NewChangingSkin();
             System.Array.Copy(_lib.Genomes, _form * _lib.Dim, _state, 0, _lib.Dim);
-            _asset.DecodeInto(_own, _state, from.Cx, from.Cy, from.Cz, from.Scale);
+            _asset.DecodeInto(_own, _state, from.Cx, from.Cy, from.Cz, from.Scale, _width);
             for (int i = 0; i < _prisms.Count; i++)
             {
                 var tr = _prisms[i].transform;
@@ -201,13 +217,13 @@ namespace CosmicShore.Gameplay
             Assign(next, freed);
 
             System.Array.Copy(_lib.Genomes, to * _lib.Dim, _state, 0, _lib.Dim);
-            _asset.DecodeInto(_own, _state, next.Cx, next.Cy, next.Cz, next.Scale);
+            _asset.DecodeInto(_own, _state, next.Cx, next.Cy, next.Cz, next.Scale, _width);
             for (int i = 0; i < _prisms.Count; i++)
                 _toOffset[i] = At(next.Prisms[_seat[i]]) - _asset.LastVertex(next.Prisms[_seat[i]].Vertex);
 
             // back to the start of the line: the body's own mesh shows the form it is leaving, exactly
             System.Array.Copy(_lib.Genomes, _form * _lib.Dim, _state, 0, _lib.Dim);
-            _asset.DecodeInto(_own, _state, from.Cx, from.Cy, from.Cz, from.Scale);
+            _asset.DecodeInto(_own, _state, from.Cx, from.Cy, from.Cz, from.Scale, _width);
             _filter.sharedMesh = _own;
             _to = to;
             _t = 0f;
@@ -279,7 +295,7 @@ namespace CosmicShore.Gameplay
             float e = _t * _t * (3f - 2f * _t);
             _asset.Genome.Shift(_lib.Genomes, _form * _lib.Dim, _lib.Genomes, _to * _lib.Dim, e, _state);
             float scale = Mathf.Exp(Mathf.Lerp(Mathf.Log(from.Scale), Mathf.Log(next.Scale), e));
-            _asset.DecodeInto(_own, _state, Mathf.Lerp(from.Cx, next.Cx, e), Mathf.Lerp(from.Cy, next.Cy, e), Mathf.Lerp(from.Cz, next.Cz, e), scale);
+            _asset.DecodeInto(_own, _state, Mathf.Lerp(from.Cx, next.Cx, e), Mathf.Lerp(from.Cy, next.Cy, e), Mathf.Lerp(from.Cz, next.Cz, e), scale, _width);
 
             for (int i = 0; i < _prisms.Count; i++)
             {
@@ -299,7 +315,7 @@ namespace CosmicShore.Gameplay
             var next = _lib.Forms[_to];
             _form = _to;
             _to = -1;
-            _filter.sharedMesh = _asset.FormMesh(_form);
+            _filter.sharedMesh = _asset.FormMesh(_form, _width);
             for (int i = 0; i < _prisms.Count; i++)
             {
                 var hp = _prisms[i];
