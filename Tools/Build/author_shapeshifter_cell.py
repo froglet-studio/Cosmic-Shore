@@ -286,7 +286,7 @@ def free_prefab():
     # spindleAuthoredEroded: the skin is made at run time, so the game's Space erosion (which rewrites prefab meshes)
     # has nothing to read; a Space shapeshifter is the Space SIZE, not thinned (Docs/Studios/SHAPESHIFTERS.md)
     return from_donor("Shapeshifter", "ShapeshifterFauna", body_fields() + [
-        ("bornWithPrisms", "{x: 1, y: 20}"), ("restSeconds", "{x: 6, y: 14}"), ("leastChangeSeconds", "0.8"),
+        ("bornWithPrisms", "{x: 1, y: 20}"), ("restSeconds", "{x: 20, y: 47}"), ("leastChangeSeconds", "0.8"),
         ("growthVolume", "16"), ("spindleAuthoredEroded", "1")], keep_data=True)
 
 

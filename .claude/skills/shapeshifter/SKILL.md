@@ -24,7 +24,7 @@ correspondence, so a straight walk between two genomes (the turning line) is a b
 
 | move | what triggers it | where |
 |---|---|---|
-| drift | it rested 6 to 14 s: it changes to a neighbour with the same prism count | `ShapeshifterFauna.LateUpdate` |
+| drift | it rested 20 to 47 s (Garrett, 2026-12-13: "shift about 30% as often"; was 6 to 14): it changes to a neighbour with the same prism count | `ShapeshifterFauna.LateUpdate` |
 | step down | a prism of its body was destroyed: it becomes the body with that many prisms | `OnBodyPrismExploded`, then `LateUpdate` |
 | step up | it ate 16 volume of trail: it grows a prism at its heart and becomes the body one rung up | `OnFed`, `Grow` |
 | convert | `TryConvert()`: at rest on a form that is a real species, match at least 0.9: the species is born there and the shapeshifter is devoured into it | no trigger in the game yet (artifacts are future work) |
@@ -61,13 +61,14 @@ The nine classes, and which may use Unity:
 | `ShapeshifterGenome` | no | `Decode` (genome to skin), `Shift` (the turning line), `PaceSeconds` |
 | `ShapeshifterColonyPose` | no | a member's place in its colony at a time; a colony's extent |
 | `ShapeshifterOrbit` | no | bends a colony round a circle; `RadiusFor` keeps it outside the membrane |
+| `ShapeshifterSchool` | no | how free shapeshifters swim together by size: room, company, speed and agility (`Steer`, `MannerOf`) |
 | `ShapeshifterLibraryAsset` | yes | the ScriptableObject: parse once, shared meshes per form, a decode budget a frame, the species table |
 | `ShapeshifterBody` | yes | one body: its prisms, `Begin` / `Tick` / `Finish` of a change, seats |
 | `ShapeshifterFauna` | yes | the free shapeshifter (a `LightFauna`) |
 | `ShapeshifterMember` | yes | one colony member (a `Fauna` with its own heart) |
 | `ShapeshifterColony` | yes | the anchor: births, the orbit, closing ranks |
 
-The four pure classes are compiled as they ship by the harness and held to the lab's Python. **Keep them free of any
+The five pure classes are compiled as they ship by the harness and held to the lab's Python. **Keep them free of any
 Unity type**, or the proof is lost.
 
 ## 3. Rules a change must keep
@@ -100,7 +101,8 @@ Unity type**, or the proof is lost.
 |---|---|---|
 | how many of each element | `FREE_EACH` in `author_shapeshifter_cell.py` | 6 |
 | newborn prism count | `Shapeshifter.prefab` `bornWithPrisms` | 1 to 20 |
-| rest between drifts | `restSeconds` | 6 to 14 s |
+| rest between drifts | `restSeconds` | 20 to 47 s |
+| how each size schools | `ShapeshifterSchool.Small` / `Large` (code, not serialized) | school 1.4x reach apart, company 10, speed x1.2; pod 2.2x, company 2, speed x0.7 |
 | floor under any change | `leastChangeSeconds` | 0.8 s (member 1.5 s) |
 | food for one prism | `growthVolume` | 16 |
 | kaiju crystals at birth | `ShapeshifterColony.prefab` `bornWithCrystals` (`KAIJU_CRYSTALS`) | 50 to 100 |
@@ -116,6 +118,18 @@ A new serialized field must be added to the generator's prefab fields, or `--che
 standing volume 20,000 times as the game would and sets the baseline at the level it stays under 99 times in 100,
 plus the freestyle trail deltas. Changing `FREE_EACH`, a form's size or the newborn range moves it: read the table
 the generator prints, and report the collider line with it.
+
+## 4.5 The school (Garrett, 2026-12-13)
+
+"Have groups of them have their own swarm dynamics so they know their size and follow appropriate swarm dynamics. I
+was seeing big ones shove into each other too much." The flock tick (`LightFauna.UpdateBehavior`) runs every 2 s and
+its prism separation does not know a body's size, so 24 bodies seeking one crystal piled up (harness B12: big bodies
+touching 84% of the time). Now every frame `LightFauna.SwimThisFrame` lets `ShapeshifterFauna` bend the tick's velocity
+(its intent) with `ShapeshifterSchool.Steer`: each body reads its own reach (`Form.Reach` x element size, eased through
+a change), keeps the larger body's room from every other (surface to surface, more from a body unlike its size; the
+smaller gives way), schools with its nearest like-sized company, and swims and turns at its size's speed and agility.
+A hover to eat is never forced to swim; possession, the leash and the wither bypass the school. Bar B12 swims the
+cell's 24 with and without it. Tune `Small` / `Large` and run the harness; B12 must stay green.
 
 ## 5. Colliders (the hard gate)
 

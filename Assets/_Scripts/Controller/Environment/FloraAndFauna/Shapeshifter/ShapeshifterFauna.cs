@@ -10,8 +10,8 @@ namespace CosmicShore.Gameplay
     /// ladder or on its way to another (Garrett, 2026-12-12; Docs/Studios/SHAPESHIFTERS.md). It swims, senses and
     /// eats as every <see cref="LightFauna"/> does; what is its own is that its BODY is a state:
     /// <list type="bullet">
-    /// <item><b>Drift.</b> Left alone it rests at a form for a while, then changes to a neighbour with the same
-    /// number of prisms.</item>
+    /// <item><b>Drift.</b> Left alone it rests at a form for a while (20 to 47 s: Garrett, 2026-12-13, "shift about 30%
+    /// as often"), then changes to a neighbour with the same number of prisms.</item>
     /// <item><b>Step down.</b> When a prism of its body is destroyed it becomes the body that has that many prisms
     /// (the size ladder: "as prisms are killed, a fauna morphs into the fauna that matches its prism count"). It dies
     /// when its last prism does, as every fauna does: nothing here survives the loss of its whole body.</item>
@@ -19,6 +19,10 @@ namespace CosmicShore.Gameplay
     /// the body one rung up.</item>
     /// <item><b>Convert.</b> Held at a form that is a fauna of the game, it can be made that fauna
     /// (<see cref="TryConvert"/>): the species is born where it is and the shapeshifter is devoured into it.</item>
+    /// <item><b>School.</b> Free shapeshifters swim together by their size, read every frame (Garrett, 2026-12-13: "know
+    /// their size and follow appropriate swarm dynamics"): small bodies school tight and quick, large ones pod loose and
+    /// slow, each keeps company with bodies near its size, and every pair keeps the larger one's room, so big bodies no
+    /// longer shove into each other (<see cref="ShapeshifterSchool"/>).</item>
     /// </list>
     ///
     /// <para>The body is built at run time from the library (<see cref="ShapeshifterLibraryAsset"/>): the prefab holds
@@ -45,7 +49,7 @@ namespace CosmicShore.Gameplay
         [SerializeField] Vector2Int bornWithPrisms = new(1, 20);
 
         [Tooltip("Seconds it rests at a form before drifting to a neighbour of the same prism count (a range, rolled each rest).")]
-        [SerializeField] Vector2 restSeconds = new(6f, 14f);
+        [SerializeField] Vector2 restSeconds = new(20f, 47f);
 
         [Tooltip("The least seconds any change takes. The library gives each change its own least time (no vertex " +
                  "crosses more than 6% of the body in a thirtieth of a second); this is the floor under it.")]
@@ -56,6 +60,17 @@ namespace CosmicShore.Gameplay
 
         ShapeshifterBody _body;
         ShapeshifterLibrary _lib;
+
+        // The school: every free shapeshifter alive, the swimmers' snapshot one frame shares, and the school's size range
+        // (from the library: every free body in every element).
+        static readonly List<ShapeshifterFauna> s_school = new();
+        static ShapeshifterSchool.Swimmer[] s_swimmers = new ShapeshifterSchool.Swimmer[32];
+        static int s_snapshotFrame = -1, s_count;
+        static ShapeshifterLibrary s_sizedFor;
+        static float s_small, s_large;
+        int _seat = -1;
+        Vector3 _swim;
+        bool _schooling;
         readonly List<HealthPrism> _freed = new();
         float _restUntil, _bank;
         bool _leaving, _built;
@@ -90,7 +105,91 @@ namespace CosmicShore.Gameplay
             // The base seated each prism at its PREFAB's size (HealthBlock is one size); a seat has its own.
             for (int i = 0; i < _body.PrismCount; i++) Size(i);
             _restUntil = Time.time + Random.Range(restSeconds.x, restSeconds.y);
+            JoinSchool();
         }
+
+        /// <summary>How far its body reaches from its heart right now, in world units: the form's reach at its
+        /// element's size, eased with the skin during a change (<see cref="ShapeshifterLibrary.Form.Reach"/>).</summary>
+        public float Reach
+        {
+            get
+            {
+                if (_body == null) return 0f;
+                float r = _lib.Forms[_body.Form].Reach * _lib.Forms[_body.Form].ElementScale((int)Element);
+                if (_body.Changing)
+                {
+                    float p = _body.Progress, e = p * p * (3f - 2f * p);
+                    float to = _lib.Forms[_body.Target].Reach * _lib.Forms[_body.Target].ElementScale((int)Element);
+                    if (r > 0f && to > 0f) r *= Mathf.Pow(to / r, e);
+                }
+                return r;
+            }
+        }
+
+        public override float CurrentSpeed => _schooling ? _swim.magnitude : base.CurrentSpeed;
+
+        void JoinSchool()
+        {
+            if (_schooling) return;
+            s_school.Add(this);
+            _schooling = true;
+            _swim = transform.forward * Mathf.Max(0f, base.CurrentSpeed);
+            if (s_sizedFor != _lib)
+            {
+                ShapeshifterSchool.SizeRange(_lib, out s_small, out s_large);
+                s_sizedFor = _lib;
+            }
+        }
+
+        void LeaveSchool()
+        {
+            if (!_schooling) return;
+            s_school.Remove(this);
+            _schooling = false;
+            s_snapshotFrame = -1;
+        }
+
+        /// <summary>Every schooling shapeshifter's place, velocity and reach, read once a frame (the first to swim reads
+        /// it), so each one steers against the same picture.</summary>
+        static void Snapshot()
+        {
+            if (s_snapshotFrame == Time.frameCount) return;
+            s_snapshotFrame = Time.frameCount;
+            s_count = s_school.Count;
+            if (s_swimmers.Length < s_count) s_swimmers = new ShapeshifterSchool.Swimmer[Mathf.NextPowerOfTwo(s_count)];
+            for (int i = 0; i < s_count; i++)
+            {
+                var f = s_school[i];
+                var p = f.transform.position;
+                var v = f._swim;
+                var host = f.HostCell;
+                s_swimmers[i] = new ShapeshifterSchool.Swimmer
+                {
+                    X = p.x, Y = p.y, Z = p.z, Vx = v.x, Vy = v.y, Vz = v.z, Reach = f.Reach,
+                    School = host ? host.GetInstanceID() : 0,
+                };
+                f._seat = i;
+            }
+        }
+
+        protected override bool SwimThisFrame(Vector3 intent, float dt, out Vector3 velocity)
+        {
+            velocity = intent;
+            if (!_schooling || _leaving || _body == null || !IsSimAuthority) return false;
+            Snapshot();
+            if (_seat < 0 || _seat >= s_count || s_school[_seat] != this) return false;
+            // the flock's speeds; an intent slower than the least is a brake (it hovers to eat), and a hover is not stalling
+            float top = Mathf.Max(LeashTopSpeed, intent.magnitude), least = LeashMinSpeed;
+            if (intent.magnitude < 0.99f * least) least = 0f;
+            ShapeshifterSchool.Steer(s_swimmers, s_count, _seat, s_small, s_large, intent.x, intent.y, intent.z,
+                top, least, dt, out float vx, out float vy, out float vz);
+            _swim = new Vector3(vx, vy, vz);
+            if (!IsFinite(_swim)) _swim = intent;
+            velocity = _swim;
+            return true;
+        }
+
+        static bool IsFinite(Vector3 v) => float.IsFinite(v.x) && float.IsFinite(v.y) && float.IsFinite(v.z);
 
         bool Build()
         {
@@ -316,11 +415,13 @@ namespace CosmicShore.Gameplay
         protected override void OnDeath(string killerName = "")
         {
             _leaving = true;
+            LeaveSchool();
             base.OnDeath(killerName);
         }
 
         protected override void OnDestroy()
         {
+            LeaveSchool();
             _body?.Dispose();
             base.OnDestroy();
         }

@@ -13888,6 +13888,13 @@ rest close ranks into the layout the library holds for the new count.
 base class, so no existing fauna changes. It exists so a body that grows on what it eats can hear a meal without
 overriding the feeding path.
 
+2026-12-13 (Garrett: groups should "know their size", "big ones shove into each other too much"): `LightFauna.Update`
+calls a new `protected virtual bool SwimThisFrame(Vector3 intent, float dt, out Vector3 velocity)` before it moves the
+body. The default returns false and the tick's velocity, so no existing fauna changes; it is skipped while possessed,
+leashed or withering. `ShapeshifterFauna` overrides it with `ShapeshifterSchool.Steer`: the free shapeshifters school
+by size every frame (room by the larger body's reach, company by like size, speed and agility by size). The tick still
+decides goal, meal and starvation; the school only bends how the body swims there.
+
 ### 71.4 The Shapeshifters cell
 
 `Tools/Build/author_shapeshifter_cell.py` (with `--check`) authors it: no flora, no environment, 6 free shapeshifters
