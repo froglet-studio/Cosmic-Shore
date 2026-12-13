@@ -95,7 +95,7 @@ SPACE_STRAND_WIDTH = 0.6      # a Space body's strands, a share of the genome's 
 # the FIX (ShapeshifterFixer): the conversion trigger on a free shapeshifter (Docs/Studios/SHAPESHIFTERS.md section 6,
 # step 4, with the vessel standing in for the artifact): a player's vessel this near, for this long, while it holds a
 # real species' form, converts it
-FIX_FIELDS = (("fixReach", "60"), ("fixSeconds", "2.5"), ("playersOnly", "1"), ("artifactId", "shapeshifter-fix"),
+FIX_FIELDS = (("fixReach", "60"), ("fixSeconds", "2.5"), ("playersOnly", "0"), ("artifactId", "shapeshifter-fix"),
               ("senseInterval", "0.2"))
 FIXER_ID = 5810342876402137711    # the fixer component's fileID in Shapeshifter.prefab
 ORBIT_CLEARANCE = 1.15        # the kaiju's nearest edge, as a multiple of the membrane's radius

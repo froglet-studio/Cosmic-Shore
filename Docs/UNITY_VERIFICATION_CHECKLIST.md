@@ -70,7 +70,7 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 **What landed.** Garrett's decisions 3B and 4B. A conversion puts the shapeshifter's heart out before the devour, so the
 new species' heart is the only one (no loose lime crystal). A Space shapeshifter (and a Space kaiju member) decodes its
 skin with strands 0.6 as wide (`ShapeshifterGenome.Decode` `strandWidth`; `spaceStrandWidth` on the Shapes asset). Merges
-and splits also check the library holds a body for each result.
+and splits also check the library holds a body for each result. Any vessel carrying the artifact converts (item 17: `playersOnly` now off).
 
 **Verify in editor.**
 1. Convert one with the fixing artifact: the species appears, and no lime crystal is left where the shapeshifter was.

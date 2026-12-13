@@ -384,7 +384,7 @@ prisms. otherwise mergers and splits should result in the same or fewer crystals
 crystals becoming active lime crystals."
 
 - **The fixing artifact** (`ShapeshifterFixer`): one loose `ArtifactPickup` with id `shapeshifter-fix` per cell, spilled
-  where the shapeshifters swim when none stands. A player's vessel takes it with RB (the payload system's own rules: RB
+  where the shapeshifters swim when none stands. Any vessel can use it on any shapeshifter (Garrett, 2026-12-13, item 17; it only converts, hold and steer will be vessel abilities, item 16C). A player takes it with RB (the payload system's own rules: RB
   again lets it go, a dying vessel drops it). Carried within 60 u of a shapeshifter at rest on a real species' form for
   2.5 s, it converts it. Section 6's "hold" and "steer" verbs are not built; its look is the payload's placeholder.
 - **Starve**: 45 s without a meal sheds one prism as a skeleton (its mass stays in the cell) and the body steps down; it
