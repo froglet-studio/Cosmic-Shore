@@ -52,6 +52,11 @@ namespace CosmicShore.UI
         void SyncLaunchTermsFromRow()
         {
             SyncGameDataIntensity();
+            // The hull too, for the same reason: the menu's seed writes the shared hull as it writes the intensity,
+            // and the scene re-reads the owner's hull from it (Player.PrepareForNewScene). A pilot who had claimed a
+            // Dolphin flew the menu's Squirrel when the seed landed between the claim and Start (found by
+            // ArcadeLaunchFidelityMatrixTests, "the menu's seed lands before Start", every arena card).
+            if (config != null && config.SelectedShip) SyncGameDataShip(config.SelectedShip);
             SyncSwitchbackSeedMode();
         }
 
