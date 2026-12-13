@@ -13,10 +13,13 @@ Subcommands:
     records SUMMARY            print the records as JSON (validated; exit 1 if any record is invalid)
     check SUMMARY              print a table; exit 1 if any mode failed or never ran (the CI gate)
     publish SUMMARY [--dry-run] publish every record to the launch-status branch (dry run: print, no push)
-    fidelity SUMMARY [--markdown]  the fidelity run (a summary whose entries are SETUPS of a card, each launched
+    fidelity SUMMARY [--markdown] [--setups]
+                               the fidelity run (a summary whose entries are SETUPS of a card, each launched
                                from the real launch panel): per card, the setups run and the mismatches by field,
                                then every mismatch with its card, setup, seed, stage, field and both values; exit 1
-                               if any setup is unfaithful, stopped early or left a stage unread
+                               if any setup is unfaithful, stopped early or left a stage unread. --setups adds one
+                               row per setup: what its panel showed at Start, in words ("I4, 3 seats: Jade (you);
+                               Gold (AI Hard); Ruby (AI Easy)"), and whether each later stage agrees with it
     self-test                  prove the verdict, including the negative control (an exception -> a failure)
 
 The fidelity run (Docs/LAUNCH/SMOKE_TEST.md): each setup records four stages with the same fields - `shown` (the
@@ -346,6 +349,73 @@ def fidelity_report(summary: dict, markdown: bool = False) -> tuple[str, int]:
                      "the run (the game's own turn-end event): " + ", ".join(ended_by_run))
     # A setup that never ran is not a pass: the exit code says so, the table says which.
     return "\n".join(lines), bad_setups + never
+
+
+def roster_words(stage: dict) -> str:
+    """One stage's roster in words: 'I2, 4 seats: Jade (you, AI Medium); Ruby (AI Medium); Gold (AI Medium)'.
+
+    Teams stand in the order the stage lists their first seat (the pilot's first). A hull is named only when the
+    seats do not all fly the same one (an arena card); a seat the stage states no hull for says so."""
+    if not _bool(stage, "read"):
+        return "not read"
+    humans, ai = _seats(stage, "humans"), _seats(stage, "ai")
+    hulls = {_text(x, "hull") for x in humans + ai}
+    name_hulls = len(hulls) > 1
+
+    def hull(x: dict) -> str:
+        return (" " + (_text(x, "hull") or "(no hull shown)")) if name_hulls else ""
+
+    teams: dict[str, list[str]] = {}
+    for i, h in enumerate(humans):
+        teams.setdefault(_text(h, "domain") or "?", []).append(("you" if i == 0 else "human") + hull(h))
+    for a in ai:
+        teams.setdefault(_text(a, "domain") or "?", []).append(("AI " + (_text(a, "level") or "?")) + hull(a))
+    seats = _int(stage, "seatCount")
+    return (f"I{_int(stage, 'intensity')}, {seats} seat{'s' if seats != 1 else ''}: "
+            + "; ".join(f"{team} ({', '.join(who)})" for team, who in teams.items()))
+
+
+def setups_table(summary: dict, markdown: bool = False) -> str:
+    """Every setup played, one row each: what its panel showed when Start was pressed, and whether the launch data,
+    the seats in the game scene, the end screen and the re-seated pilots after Play Again agree with it. The readable
+    record of a run: what a person would have seen on the panel, and what became of it. A 'remembered' setup says
+    instead whether the re-opened card kept the last launch's intensity, seat count and own team."""
+    link_remembered(summary)
+    rows = []
+    for m in summary.get("modes") or []:
+        if not isinstance(m, dict) or not str(m.get("setup") or "") or m.get("status") in (SKIPPED, NOT_RUN):
+            continue
+        f = m.get("fidelity") if isinstance(m.get("fidelity"), dict) else {}
+        found = fidelity_mismatches(f) if _bool(f, "ran") else []
+
+        def stage_word(name: str) -> str:
+            if not _bool(_stage(f, name), "read"):
+                return "not read"
+            fields = [str(x["field"]) for x in found if x["stage"] == name]
+            return ("DIFFERS: " + ", ".join(fields)) if fields else "agrees"
+
+        again = stage_word("rematch") if _bool(f, "rematchAsked") else "-"
+        reopened = [str(x["field"]) for x in found if x["stage"] == "remembered"]
+        if m.get("setup") == "remembered":
+            # What a re-opened card is held to (remembered_diff): intensity, seat count, the pilot's own team.
+            again = ("re-opened DIFFERS: " + ", ".join(reopened)) if reopened else (
+                "re-opened: not judged" if f.get("_lastUnknown") or not isinstance(f.get("_lastShown"), dict)
+                else "re-opened: kept")
+        ended = ("by the run" if ended_by_the_run(m) else "by itself") if _bool(m, "gameEnded") else "no"
+        # The presses on the panel BEFORE Start: what a person changed (none on the default and remembered setups).
+        actions = [str(a) for a in f.get("actions")] if isinstance(f.get("actions"), list) else []
+        start = next((i for i, a in enumerate(actions) if a.startswith("Start (")), len(actions))
+        rows.append((str(m.get("mode")), str(m.get("setupLabel", "?")), str(_int(m, "seed") or "-"), str(start),
+                     _safe(roster_words(_stage(f, "shown")), 200), stage_word("launched"), stage_word("seated"),
+                     stage_word("reported"), again, ended))
+    head = ("Card", "Setup", "Seed", "Presses", "The panel showed at Start", "Launched", "Seated", "End screen",
+            "Play Again / re-opened", "Match ended")
+    head = head[:3] + ("Presses before Start",) + head[4:]
+    if markdown:
+        return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+                         + ["| " + " | ".join(r) + " |" for r in rows])
+    return "\n".join(f"{r[0]} {r[1]} (seed {r[2]}, {r[3]} presses before Start): {r[4]} -> launched {r[5]}, "
+                     f"seated {r[6]}, end screen {r[7]}, again {r[8]}, match ended {r[9]}" for r in rows)
 
 
 def _card_record(mode: str, setups: list[dict], summary: dict) -> dict:
@@ -688,6 +758,18 @@ def _self_test_fidelity(good_mode: dict, summary: dict) -> list[str]:
         problems.append("fidelity: the report does not name the matches the run ended")
     if "had not ended by themselves" in fidelity_report(dict(summary, fidelity="full", modes=[setup()]))[0]:
         problems.append("fidelity: a match that ended by itself was listed as ended by the run")
+    # The setups table says what the panel showed, in words, and which stage differs.
+    said = roster_words(stage())
+    if said != "I4, 3 seats: Jade (you); Gold (AI Hard); Ruby (AI Easy)":
+        problems.append(f"fidelity: the roster in words reads '{said}'")
+    arena = roster_words(stage(ai=(("Jade", "Medium", "Orca"), ("Ruby", "Hard", "")), human=("Jade", "Dolphin")))
+    if arena != "I4, 3 seats: Jade (you Dolphin, AI Medium Orca); Ruby (AI Hard (no hull shown))":
+        problems.append(f"fidelity: an arena roster in words reads '{arena}'")
+    listed = setups_table(dict(summary, fidelity="full", modes=[setup(), forced, setup(seated=stage(intensity=1))]))
+    lines = listed.splitlines()
+    if (len(lines) != 3 or "seated agrees, end screen agrees" not in lines[0] or "match ended by the run" not in lines[1]
+            or "seated DIFFERS: intensity" not in lines[2]):
+        problems.append("fidelity: the setups table does not say what each stage did: " + listed)
     return problems
 
 
@@ -705,6 +787,8 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("fidelity")
     p.add_argument("summary", help="a fidelity run's summary.json, or the directory holding it")
     p.add_argument("--markdown", action="store_true", help="print the two tables as Markdown")
+    p.add_argument("--setups", action="store_true",
+                   help="also list every setup played: what its panel showed at Start and whether each later stage agrees")
     sub.add_parser("self-test")
     args = ap.parse_args(argv)
 
@@ -719,6 +803,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"refusing the summary: {e}", file=sys.stderr)
             return 1
         print(text)
+        if args.setups:
+            print()
+            print(setups_table(summary, args.markdown))
         return 1 if bad else 0
     try:
         recs = records(summary)

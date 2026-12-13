@@ -7,7 +7,8 @@
     python3 Tools/Build/arcade_fidelity.py --seed 7           # another base seed (a failure prints the seed it ran)
     python3 Tools/Build/arcade_fidelity.py --only contract    # the static layer alone: seconds, Python only
     python3 Tools/Build/arcade_fidelity.py --only matrix      # the launch matrix alone
-    python3 Tools/Build/arcade_fidelity.py --card Slingshot --realplay   # ...and PLAY that card (about 5 minutes)
+    python3 Tools/Build/arcade_fidelity.py --card Slingshot --realplay   # ...and PLAY that card (about 5 minutes); it
+                                                                         # lists what each setup's panel showed at Start
     python3 Tools/Build/arcade_fidelity.py --realplay         # ...and play the six quick cards (about 10 minutes)
     python3 Tools/Build/arcade_fidelity.py --realplay full    # ...and play every card, four setups each (hours)
     python3 Tools/Build/arcade_fidelity.py --realplay full --match-seconds 90   # the same sweep, fast (see 3 below)
@@ -330,11 +331,13 @@ def judge_realplay(args, summary: Path, by_mode: dict, started: float, out: str,
             continue
         setups += 1
         row = cards.setdefault(name, {"setups": 0, "seconds": 0.0, "mismatches": [], "unfinished": [], "logged": [],
-                                      "ended": []})
+                                      "ended": [], "shown": []})
         row["setups"] += 1
         row["seconds"] = round(row["seconds"] + float(entry.get("wallSeconds") or 0), 1)
         fidelity = entry.get("fidelity") or {}
         label = f"{entry.get('setupLabel')}" + (f", seed {entry['seed']}" if entry.get("seed") else "")
+        # What the panel showed when Start was pressed, in words: the readable record of what was played.
+        row["shown"].append(f"[{label}] {judge.roster_words(fidelity.get('shown') or {})}")
 
         # 1. Mismatches: the report tool's own comparison of the stages; the engine's list when it saw one more.
         found = judge.fidelity_mismatches(fidelity) or [m for m in fidelity.get("mismatches") or [] if isinstance(m, dict)]
@@ -479,7 +482,7 @@ def report(args, contract: dict | None, matrix: dict | None, realplay: dict | No
             marks.append(f"{len(p['unfinished'])} setup(s) unfinished")
         if p and p["logged"]:
             marks.append(f"{len(p['logged'])} setup(s) logged errors")
-        if marks or args.table:
+        if marks or args.table or args.card:       # a card that was asked for by name gets its row, clean or not
             ran = f"{m['setups']} setups, {m['launches']} launches" if m else ""
             if p:
                 ran = (ran + "; " if ran else "") + f"played {p['setups']}"
@@ -498,6 +501,8 @@ def report(args, contract: dict | None, matrix: dict | None, realplay: dict | No
             for line in (p or {}).get("logged", []):
                 print(f"      logged  {line}")
             if args.table or args.card:
+                for line in (p or {}).get("shown", []):
+                    print(f"      played  {line}")
                 for line in (p or {}).get("ended", []):
                     print(f"      ended by the run  {line}")
             for finding in (c or {}).get("new", []):

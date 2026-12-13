@@ -177,6 +177,9 @@ Then:
 ```
 python3 Tools/Launch/smoke_report.py fidelity Logs/ModeFidelity            # per card: setups, clean, mismatches by field; exit 1 on any
 python3 Tools/Launch/smoke_report.py fidelity Logs/ModeFidelity --markdown # the same two tables for a report
+python3 Tools/Launch/smoke_report.py fidelity Logs/ModeFidelity --setups   # plus one row per setup: what its panel showed at Start
+                                                                           # ("I4, 3 seats: Jade (you); Gold (AI Hard); Ruby (AI Easy)")
+                                                                           # and whether launched, seated, end screen and Play Again agree
 python3 Tools/Launch/smoke_report.py check    Logs/ModeFidelity            # one row per card (fidelity-<mode>), the seven checks included
 ```
 

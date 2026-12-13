@@ -32,9 +32,10 @@ the Arcade and Arena rosters with no Unity and no per-game code, so a new card i
   sweep of every card fast on that basis. The same run in Unity: `FrogletTools > Build > Mode Smoke Test > Run
   Fidelity Quick Set`, and `--only realplay --played <its -smokeOut folder>` judges that run with the same rules.
 
-`--card <Mode>` checks one card; a mismatch prints the card, the setup, its seed and the field, and the same arguments
-reproduce it. Exit 0 clean, 1 a finding or mismatch, 2 a layer could not run or a played setup did not finish. A pass
-on the engine port is not a Unity pass.
+`--card <Mode>` checks one card and lists what each played setup's panel showed at Start (`[r1, seed 20349214] I1,
+4 seats: Jade (you, AI Medium, AI Medium); Ruby (AI Medium)`); a mismatch prints the card, the setup, its seed and
+the field, and the same arguments reproduce it. Exit 0 clean, 1 a finding or mismatch, 2 a layer could not run or a
+played setup did not finish. A pass on the engine port is not a Unity pass.
 
 ### Build & CI
 
