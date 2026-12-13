@@ -31679,3 +31679,16 @@ Urchin. Never run in the editor or on a device.
 - [ ] Space gyroid (crowded): the whole plant rides as a half-pipe, never guided flight on some prisms.
 - [ ] Set `railControl` Arc, `railCornerRound` 0, `surfaceRide` Marble, `volumeRide` Marble and `routeByPlant` off on the Urchin: the shipped rides return unchanged.
 - [ ] Profiler, half-pipe on a full gyroid and guided flight in a grown quasicrystal: GunVesselTransformer.Update cost, and 0 B GC a frame after the first second (guided flight caches each blob's bonds once).
+
+## 🔴 Arcade contract: the static audit of every listed card (2026-12-13, claude/arcade-fidelity-s1-contract, NOT RUN IN EDITOR)
+
+Yash, 2026-12-13: "Go through every single arcade game and make sure they all are using the good architecture."
+`Tools/Build/check_arcade_contract.py` reads all 91 cards on the Arcade and Arena rosters offline
+(`Docs/Reports/ARCADE_CONTRACT.md`). One asset changed: `ArcadeGameJoust.asset` `GolfScoring` 0 to 1, to agree with
+`JoustScoringRule.asset` and `JoustController.UseGolfRules`. No C# changed. Verified outside Unity only: the checker,
+its self-test (32 negative controls) and `/ship`'s gates. What only the editor can confirm:
+- [ ] Leaderboards screen, Joust: scores read positive and best (fewest) first after the `GolfScoring` change.
+- [ ] Skim Race, Joust, Crystal Capture (Scurry) and Astro League, host plus one client: does the client's cell show the host's colour and flora? These four scenes have no `CellNetworkSync` / `FloraNetworkSync` (report section 5, open items 1 and 3-5). If they differ, add both components (and a `NetworkObject`) to the scene's cell and re-run the checker.
+- [ ] Skim Race: is the domain volume bar meant to show? The scene has no `NetworkVolumeUIController` (open item 2).
+- [ ] Any golf mode other than Skim Race, Joust and Scurry (Rampage is one): play two matches with different results and read the mode's saved best score. `UGSStatsManager.LowerIsBetter` names only those three (open item 6).
+- [ ] The Maelstrom: play one tournament through. Its hub scene is outside what the static checker can judge.

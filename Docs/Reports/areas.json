@@ -897,6 +897,41 @@
         "Set sail on the Lantern Keeper's first chapter and follow it to the relic (Docs/UNITY_VERIFICATION_CHECKLIST.md, 2026-11-07, steps 4-6).",
         "Sail to a place a rival crew is bound for and meet them; let a laden Ark fall to a pirate crew (steps 10-12)."
       ]
+    },
+    "arcade-contract": {
+      "title": "Arcade contract",
+      "aliases": [
+        "arcade contract",
+        "arcade architecture",
+        "arcade game config validation",
+        "arcade fidelity",
+        "check arcade games"
+      ],
+      "owner": "Yash",
+      "people": [],
+      "audience": [
+        "Yash",
+        "the core four"
+      ],
+      "branch": "claude/arcade-fidelity-s1-contract",
+      "branchNote": "not on bleeding-edge; no pull request opened",
+      "summary": "A static checker that reads every card on the Arcade and Arena rosters (91) and says, in about 2 seconds with no Unity, whether its scene has the standard arcade architecture (controller, AI spawner, the shared canvas with HUD, scoreboard, results and pause, turn monitors, scoring) and whether the card's intensity, domain, seat, AI and hull numbers agree with the scene. 86 cards are clean, 1 defect fixed (Joust's lower-is-better flag), the Maelstrom hub accepted, 6 open items listed. Never run in the Unity editor.",
+      "paths": [
+        "Tools/Build/check_arcade_contract.py",
+        "Tools/Build/arcade_contract_baseline.txt",
+        "Docs/Reports/ARCADE_CONTRACT.md"
+      ],
+      "docs": [
+        "Docs/Reports/ARCADE_CONTRACT.md",
+        ".claude/skills/arcadegame/SKILL.md",
+        "Docs/GAMECANVAS.md"
+      ],
+      "artifacts": [],
+      "report": "Docs/Reports/ARCADE_CONTRACT.md",
+      "test": [
+        "python3 Tools/Build/check_arcade_contract.py",
+        "python3 Tools/Build/check_arcade_contract.py --self-test"
+      ]
     }
   }
 }
