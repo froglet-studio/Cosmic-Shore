@@ -65,20 +65,21 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
-### 🔴 Ecology sync: the first editor session, ONE ordered run for S1-S4 and the recheck's fixes (`claude/ecosync-recheck`, 2026-12-13, Yash) — REF-COMPILED (player and editor), HARNESS 99 OF 99 (`Tools/Build/ecology_sync_harness`: the shipped replication code against stand-ins), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN IN UNITY, NOT PLAYED, NO MPPM RUN
+### 🔴 Ecology sync: the first editor session, ONE ordered run for S1-S5 and the recheck's fixes (`claude/ecosync-recheck`, 2026-12-13, Yash; protocol 54) — REF-COMPILED (player and editor), HARNESS 117 OF 117 (`Tools/Build/ecology_sync_harness`: the shipped replication code against stand-ins), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN IN UNITY, NOT PLAYED, NO MPPM RUN
 
 **What landed.** Every flora and fauna networked, the lava lamp included (`Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md`
-S1-S4), then a recheck that found and fixed two blockers and eleven smaller seam bugs
-(`Docs/Multiplayer/ECOLOGY_SYNC_RECHECK.md` §1). This run replaces the MPPM steps of the four entries below.
+S1-S5), then a recheck that found and fixed two blockers and thirteen smaller seam bugs
+(`Docs/Multiplayer/ECOLOGY_SYNC_RECHECK.md` §1). This run replaces the MPPM steps of the five entries below.
 
-**Proven without the editor.** `unity_refcompile` player and editor, 0 errors in project code. The harness: 99 cases
-ran and passed (55 from the slices' own EditMode files run unmodified, 16 wire, 8 fuzz, 20 two-peer scenarios), and its
+**Proven without the editor.** `unity_refcompile` player and editor, 0 errors in project code. The harness: 117 cases
+ran and passed (70 from the slices' own EditMode files run unmodified, 16 wire, 8 fuzz, 23 two-peer scenarios), and its
 self-test catches 6 of 6 planted defects. Each fix was reverted alone and its case turned red. The catalog, scene,
 prefab-hash and generator checks are green.
 
 **Not run.** A Unity compile. The EditMode suites in Unity (7 cases could not run headless: 4 of `FloraSlotDataTests`
 that plant real flora, 3 of `EcologySpeciesCatalogTests`, plus `ShapeshifterTests.TheShapeshiftersFlyOnTheStream`).
-Any play. Any MPPM run. The kaiju's and the worm's topology being applied on a guest (wire-tested only).
+Any play. Any MPPM run. The kaiju's and the worm's topology being applied on a guest (wire-tested only). The real
+`SwarmFauna` and `NcaCreatureFauna` as puppets (the harness runs models of them over the real census and scar wire).
 
 **Before you start.** MPPM with ONE virtual player, tagged P2 (its own tag, or both sign in as one account). In both
 editors: FrogletTools > Toolbox, the log channels: turn **Ecology** and **ToyBox** on (every mark below is on one of them). P1 is the main
@@ -88,7 +89,7 @@ Send); the step number says where to look.
 | # | Do | Expect | The mark that proves it |
 |---|---|---|---|
 | 1 | Open the project | It compiles. No missing-script warning. Menu_Main's Cell shows NetworkObject, Cell Network Sync (Host Decides Config ticked), Flora Network Sync, Fauna Population Sync (catalog assigned) | A clean console. If this fails nothing else can run |
-| 2 | Test Runner, EditMode: `FaunaStreamWireTests`, `FaunaStreamAuthorityTests`, `EcologyNetworkAuthorityTests`, `CellConfigReplicationTests`, `FloraSlotDataTests`, `EcologySpeciesCatalogTests`, `ShapeshifterTests` | All green: 15, 10, 4, 17, 13, 3, and ShapeshifterTests whole | The Test Runner. The 8 cases that never ran anywhere are in the last three files |
+| 2 | Test Runner, EditMode: `FaunaStreamWireTests`, `FaunaStreamAuthorityTests`, `EcologyNetworkAuthorityTests`, `CellConfigReplicationTests`, `FloraSlotDataTests`, `EcologySpeciesCatalogTests`, `VirtualBodyWireTests`, `ShapeshifterTests` | All green: 15, 10, 4, 17, 13, 3, 15, and ShapeshifterTests whole | The Test Runner. The 8 cases that never ran anywhere are in the last three files |
 | 3 | FrogletTools: Audit Stray Network Objects | 0 stray NetworkObjects, 0 dead opt-ins | Its console summary line |
 | 4 | **Solo.** Play from the boot scene on P1 alone. Wait in the lava lamp 60 s. Pick a world with the Cell Selector, then pick the same one again | The lava lamp is exactly as before: creatures swim, eat, breed, wither; both swaps run; no wait at boot | P1's log, once the session is up: `[FaunaPopulationSync] took N standing creature(s) onto the stream` and `[FloraNetworkSync] ... took N standing plant(s) onto the slot list`, N about what you see. No `The host's cell config did not arrive` |
 | 5 | **The headline (E1).** P1 stays in the lava lamp 2 minutes. P2 joins P1's party | P2's lava lamp is P1's: the same world, the same plants in the same places, the same creatures swimming where P1 sees them, gliding (no 4 Hz stepping). Nothing P2 shows is missing on P1 | P2: `[CellNetworkSync] guest: Pin the host's config K (epoch E).` P1, within about 5 s of the join: `[FaunaPopulationSync] client 1 subscribed: snapshot of M creature(s).` with M about P1's creature count. P2: `[FloraNetworkSync] ... replayed S slot(s); S plant(s) stand from the host's list.` |
@@ -102,7 +103,11 @@ Send); the step number says where to look.
 | 13 | **A minigame.** Launch Wildlife Liberation as a party. After a minute P2 kills a worm's middle segment | The same sharks, brittlestars and quadfish on both screens. The worm splits into the same two worms on both. Launching from the menu mid-spawn leaves no leak and no `[Invalid Destroy]` | P1 in the minigame: `client 1 subscribed`. No error on either console |
 | 14 | Return to the menu from the scoreboard, as a party | Both are back in P1's lava lamp, as in step 5 | The step 5 marks again |
 | 15 | **Offline.** NIC off (or Offline in the menu). Repeat step 4 | As step 4. No wait at boot | No `Config choice held for the host's config` |
-| 16 | **Bandwidth (E6).** Wildlife Liberation at its cap (1,198), P2 in | Every species matches. Record NetDiag's per-guest download: about 58 KB/s at cap while everything swims (48 B per creature per second, measured in the harness) | The NetDiag number, written into this entry |
+| 16 | **The swarm and the NCA lizard (S5).** P1 picks the Swarm world with P2 in. Watch 30 s. P2 shoots a few swarm members, then the lizard | The same three swarms in the same bands and body plans on both, member counts within a few and closing in a second or two. Each member P2 shoots dies on P2 at once and P1's swarm sheds one of that element a moment later. The lizard's hole shows on P2 at once, on P1 a moment later | By eye. Models only ran headless: if the counts drift apart for good it is `SwarmFauna.FollowCensus` |
+| 17 | **A late joiner in the Swarm world.** P2 leaves and joins again after 2 minutes | P2 sees P1's swarms at their current count and plan, and the lizard grown (not a seed growing in), with its wounds | P1: `client N subscribed: snapshot of M`. This is the recheck's S5 fix: a swarm or lizard that stood before the session, or through a second one, sent nothing |
+| 18 | **The Spawn Matrix (S5).** P1 opens the Spawn Matrix and presses a creature, then a plant. Then P2 presses the same stations | P1's release shows on both screens. P2's release is decided by P1, in P2's colour for a creature, on both screens; nothing exists on P2 alone | P2: `[SpawnMatrix] Asked the host to release X`. If P1 has NOT opened its own Spawn Matrix, P2's press does nothing (open decision 7): press with P1's open |
+| 19 | **A guest's abilities.** In a party minigame P2 flies an Angler, a Jacks or a Jewel Wasp and uses the ability that spawns a creature; P2 pops a crystal that hatches one | Record what happens. The gate declines it on a guest and nothing asks the host, so today the ability spawns nothing for P2 (open decision 8) | P2's log names the decline for a crystal: `is replicated and born on the ecology's peer` |
+| 20 | **Bandwidth (E6).** Wildlife Liberation at its cap (1,198), P2 in | Every species matches. Record NetDiag's per-guest download: about 58 KB/s at cap while everything swims (48 B per creature per second, measured in the harness) | The NetDiag number, written into this entry |
 
 **If a step fails, look here first** (`ECOLOGY_SYNC_RECHECK.md` §5, ranked): step 5 with NO `client 1 subscribed` line
 on P1 means P2's cell never started life (the first-crystal event did not fire on the guest; `Cell.CanPlaceReplicatedLife`
@@ -112,8 +117,8 @@ or P1 published no config. Step 1 failing is Netcode's code generation on `CellC
 
 **Known, not to report** (open decisions, `ECOLOGY_SYNC_RECHECK.md` §4): a creature wounded before P2 joined shows
 whole on P2. A guest's Arkway or Wanderway reverts everyone's world. On a lossy link a puppet can overshoot a stop and
-pop back within a second. S5 (the swarm, the NCA creature, the Spawn Matrix and the conveyor for a guest) is not merged:
-a guest's Spawn Matrix plants nothing networked, and swarm cells differ per peer.
+pop back within a second. A guest's Spawn Matrix press needs the host's Spawn Matrix open; a guest's creature-spawning
+ability spawns nothing; a swarm member's kill is credited on the shooter's peer.
 
 ---
 
@@ -165,25 +170,7 @@ fails on four `Swarm*FaunaConfig.asset` files on this branch and on its base ali
 
 **Not run:** the Unity compile, the EditMode suite, any play or MPPM session.
 
-**Needs the editor** (MPPM, P1 hosts, P2 joins; Menu_Main is the lava lamp):
-1. **A swarm cell with a guest.** P1 swaps the lava lamp to the Swarm cell (Cell Selector); P2 is in. Expect: the
-   same three swarms in the same bands on both screens, the same body plan (whale / pufferfish / jellyfish), about the
-   same member count (the census: within a few members, closing in a second or two). No swarm on P2 that P1 lacks.
-2. **P2 shoots swarm members.** Expect: each member dies on P2 at once (crystal, skeleton) and P2 is credited once;
-   on P1 a member of the same element near that point withers within a moment; the counts stay together.
-3. **P1 shoots members / a swarm starves.** Expect: P2's swarm sheds as many (withering, starvation style).
-4. **The NCA lizard** (the Swarm cell's middle band). P2 shoots it: the hole shows on P2 at once and on P1 a moment
-   later; it stays open on both until P1's lizard has eaten its volume, then regrows on both. Its death shows on both.
-5. **The Spawn Matrix pressed by the HOST** (a swarm, a tadpole, a plant). Expect: the release on both screens
-   (fauna on the stream, flora as slots).
-6. **The Spawn Matrix pressed by the GUEST.** Expect: the same release, decided by P1, in P2's colour for fauna,
-   visible on both screens; nothing that exists on P2 alone. Press the same station twice: the second joins the
-   first population (one lineage).
-7. **The freestyle conveyor on the guest** (P2 rides into a cell). Expect: the scenes' creatures and plants appear on
-   both screens (P1 releases them at P2's scenes).
-8. **A late joiner** (P1 in the Swarm cell for 2 min, then P2 joins). Expect: P2 sees P1's swarms at their current
-   count and plan, and the NCA lizard grown (not a seed growing in), with its open wounds.
-9. **Solo / offline**: swarms, the NCA creature, the Spawn Matrix and the conveyor behave exactly as before.
+**Needs the editor.** One ordered run covers this entry and the other four ecology sync entries: the first entry of this file, "Ecology sync: the first editor session". The steps that were listed here are folded into it (old steps 1-9: run steps 4, 15, 16, 17, 18).
 
 Watch first: the puppet swarm's count lagging during a fast birth burst (it lays only what it is funded for); a swarm
 whose host extinction removes the anchor while the guest still holds members (they would pop); the NCA pre-grow's

@@ -48,7 +48,7 @@ Classes in play. Fauna: `LightFauna` (+ `GrownFauna`, `ShapeshifterFauna`), `Boi
 | Toy-released life | A guest's Spawn Matrix press and the conveyor's releases ask the host (`EcologyToyRelay`); a lineage clone is named through the catalog (S5). Edits Shombith's Home hub and Toybox lane: approval queued |
 | Bandwidth | About 51 B per creature per second; ~61 KB/s per guest at Wildlife Liberation's cap of 1,198 (computed from the wire structs, not measured) |
 | Verified | `unity_refcompile` 0 errors in project code; catalog, shapeshifter, generated-asset and scene generator checks; the shapeshifter harness. **Not run: a Unity compile, the EditMode suites, any MPPM test** (`Docs/UNITY_VERIFICATION_CHECKLIST.md`, the S1-S4 entries) |
-| **Rechecked 2026-12-13** (`claude/ecosync-recheck`) | Two blockers and eleven smaller seam bugs found and fixed; the replication code now runs headless (`Tools/Build/ecology_sync_harness`, 99 of 99, a ship gate). Still not compiled in Unity or played. Report: [`ECOLOGY_SYNC_RECHECK.md`](ECOLOGY_SYNC_RECHECK.md). The one editor run: the first entry of `Docs/UNITY_VERIFICATION_CHECKLIST.md` |
+| **Rechecked 2026-12-13** (`claude/ecosync-recheck`) | Two blockers and thirteen smaller seam bugs found and fixed, S5 included; the replication code now runs headless (`Tools/Build/ecology_sync_harness`, 117 of 117, a ship gate). Still not compiled in Unity or played. Report: [`ECOLOGY_SYNC_RECHECK.md`](ECOLOGY_SYNC_RECHECK.md). The one editor run: the first entry of `Docs/UNITY_VERIFICATION_CHECKLIST.md` |
 
 ## 1. The decisions this plan takes (and their tradeoffs)
 
@@ -475,7 +475,7 @@ stays 53: no wire struct, variable or RPC changed.
 - Three log marks on the Ecology channel, one line a subscribe, a slot replay and a guest's config action: they are
   what the editor run reads.
 
-**What ran.** The harness: 99 cases ran and passed, 7 could not run (they need real flora classes or
+**What ran** (first pass, before S5 merged; the second pass is below). The harness: 99 cases ran and passed, 7 could not run (they need real flora classes or
 `AssetDatabase`), 3 open findings measured. On the unfixed branch the same cases: 12 failed. `unity_refcompile` player
 and editor: 0 errors in project code. `prisma_edit_mode_tests`: does not build (40 errors in the engine's Netcode
 surface). `verify_unity.sh`: no editor. Nothing was compiled in Unity or played.
@@ -491,5 +491,13 @@ stream that despawns without a scene reload leaves frozen puppets; two smaller o
   dropped when the host has no Spawn Matrix registered for the cell. The rest is `ECOLOGY_SYNC_RECHECK.md` §3.
 - **Any slice that teaches the stream a class:** add its stand-in to `ecology_sync_harness/Stubs/GameStubs.cs` and a
   scenario; publish "once" state through `OnStreamBound`, never a private latch.
-- **The first editor session:** the first entry of `Docs/UNITY_VERIFICATION_CHECKLIST.md`, sixteen steps, cheapest
+- **The first editor session:** the first entry of `Docs/UNITY_VERIFICATION_CHECKLIST.md`, twenty steps, cheapest
   first. Step 5 is the headline; its log marks say which seam failed.
+
+**Recheck, second pass (S5 merged, 2026-12-13).** The branch merged the integration branch again at `6c4ab50b0c`
+(protocol 54) and rechecked S5 with the rest. Two more fixes: `SwarmFauna` and `NcaCreatureFauna` clear their published
+state in `OnStreamBound`, and a guest's NCA bite takes the killer-name rule. The S4/S5 seam (`StreamFlies`) passes
+both slices' tests. The harness compiles S5's wire, relay and stream partial too: 117 cases ran and passed, 7 could
+not run, 4 open findings. Two more decisions for Yash: a guest's Spawn Matrix press needs the host's Spawn Matrix
+open, and a guest's creature-spawning abilities spawn nothing (the executor gates decline and nothing asks the host).
+The editor run is twenty steps; steps 16-19 are S5's.

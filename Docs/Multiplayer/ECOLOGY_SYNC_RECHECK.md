@@ -3,14 +3,15 @@
 Yash, 2026-12-13: "run a recheck session which gonna test our task and solution once more, and catch the issues
 beforehand I try it in unity editor".
 
-Branch `claude/ecosync-recheck`, on top of the integration branch `claude/gracious-johnson-apjdmy` at `16c3fd2bd3`
-(protocol 53, unchanged: no wire struct, variable or RPC changed here). The plan is
+Branch `claude/ecosync-recheck`. It started on the integration branch `claude/gracious-johnson-apjdmy` at `16c3fd2bd3`
+(S1-S4, protocol 53) and, once Yash said go on S5, merged that branch again at `6c4ab50b0c` (S5 merged, protocol 54).
+S5 is rechecked here as part of the whole. No wire struct, variable or RPC was changed by the recheck. The plan is
 [`ECOLOGY_SYNC_PLAN.md`](ECOLOGY_SYNC_PLAN.md); the design is [`../ECOSYSTEM_NETWORK_SYNC.md`](../ECOSYSTEM_NETWORK_SYNC.md).
 
-**The short version.** The merged work had two blockers and eleven smaller seam bugs. All thirteen are fixed here, each
-with a headless case that fails without the fix. Six things are left open because they are design decisions (§4).
+**The short version.** The merged work had two blockers and thirteen smaller seam bugs. All fifteen are fixed here, each
+with a headless case that fails without the fix. Eight things are left open because they are design decisions (§4).
 Nothing was compiled in Unity, run as an EditMode test in Unity, or played: there is no editor in a cloud session. What
-did run is in §2, with exact counts. The one ordered editor run that replaces the S1-S4 hand tests is in
+did run is in §2, with exact counts. The one ordered editor run that replaces the S1-S5 hand tests is in
 [`../UNITY_VERIFICATION_CHECKLIST.md`](../UNITY_VERIFICATION_CHECKLIST.md) (the first entry), and the risks only the
 editor can close are ranked in §5.
 
@@ -34,6 +35,8 @@ wrong world on a normal path; **medium** = wrong on a less common path, or visib
 | 11 | Medium | S4, `WormFauna.Replication` | A segment's member key is the low 7 bits of an id that comes from one counter for every worm. An old segment and a regrowth 128 ids later shared a key, and a prism loss on either was dropped on every peer, in both directions | Fixed `ba57d52f`: an id is chosen whose key is free in its own chain. No wire change |
 | 12 | Low | S3, `TryNameSpecies` | A plant that buds during a swap's suction was named by its index in the profile that was leaving; every peer resolved it against the new one (a cactus on the host, a gyroid on the guest) | Fixed `5e476de8`: named by the catalog while the cell is swapping |
 | 13 | Medium, older than this work | S3, `ServerRegister` | A plant destroyed without dying (a replay's `Cell.ResetCell`) kept its slot Alive: the list grew by a forest a round, and a guest joining in round 3 planted 32 plants for the host's 8. It matters now that all 320 species replicate | Fixed `5e476de8`: such a slot is released on the next planting |
+| 14 | Medium | S5, `SwarmFauna`, `NcaCreatureFauna` | The same latches as #10. A swarm publishes its census only when it changes, an NCA creature its wounds and age only while it grows or is hurt. One that stood before the host's session, or through a second session, sent nothing: the guest's swarm hatched its authored 40 members against the host's 55 and followed no census; the guest's lizard stayed a newborn body | Fixed in the S5 commit: both clear their published state in `OnStreamBound`. Proven on the harness's models of the two classes (the real ones are Unity-bound) |
+| 15 | Low | S5, `ServerOnS5Request` | A guest's bite on an NCA creature is credited to the name the guest sends; the rule of #9 was not applied to this request | Fixed in the S5 commit: the same 64-character rule |
 
 Each fix was reverted alone and the harness run again; the case named in its commit message turned red each time.
 
@@ -51,8 +54,8 @@ Unity object), no `await`, no null guard on a SOAP event and no un-spawned Netwo
 
 | Route | Result |
 |---|---|
-| `Tools/Build/ecology_sync_harness` (new) | **99 cases ran, 99 passed, 0 failed; 7 could not run; 3 open findings measured.** `--self-test`: 6 of 6 planted defects caught |
-| The same harness on the unfixed integration branch (`--base`) | 78 of 90 passed, **12 failed** (every join scenario: findings 1 and 2) |
+| `Tools/Build/ecology_sync_harness` (new) | **117 cases ran, 117 passed, 0 failed; 7 could not run; 4 open findings measured.** `--self-test`: 6 of 6 planted defects caught |
+| The same harness on the unfixed integration branch (`--base`, before S5 and before the later cases were added) | 78 of 90 passed, **12 failed** (every join scenario: findings 1 and 2) |
 | `unity_refcompile`, player and editor | 0 errors in project code (not a Unity compile) |
 | `prisma_edit_mode_tests` (Amoebius) | **Does not build**: 40 compile errors, all in the engine's Netcode surface, none in game logic (§6). 0 tests ran |
 | `verify_unity.sh` | No editor here ("no Unity editor for 6000.3.17f1"). 0 tests ran. It exits 0 when it finds no editor |
@@ -67,13 +70,14 @@ Unity object), no `await`, no null guard on a SOAP event and no un-spawned Netwo
 | `EcologyNetworkAuthorityTests` | 4 | 4 | 0 |
 | `CellConfigReplicationTests` | 17 | 17 | 0 |
 | `FloraSlotDataTests` (12, plus 1 added here) | 9 | 9 | 4: they run `Plant` on the real `BorromeanFlora`, `BeeHiveFlora`, `BreathingCrystalFlora`, and read `SnapTrapFlora` / `PhysarumSclerotium` |
+| `VirtualBodyWireTests` (S5) | 15 | 15 | 0. Its `StreamFlies` case runs against stand-in classes, as above |
 | `EcologySpeciesCatalogTests` | 0 | 0 | 3: they load assets through `AssetDatabase`. `author_ecology_species_catalog.py --check` holds the same facts and is green |
 | `ShapeshifterTests`, the 7 S4 cases | 6, ported | 6 | The file needs `UnityEditor`, so the pure cases were copied into the harness: the form, kaiju and worm round trips, member-prism packing, the puppet rule, the prism-loss bound. The kaiju case reads the shipped library. `TheShapeshiftersFlyOnTheStream` and the worm case's config scan need assets and did not run |
 
 **The harness's own cases.** 16 wire cases (the truth tables over every input, quantization clamps, a NaN pose, the
 catalog's None, an oversized extra payload, worm segment keys). 8 fuzz cases (20,000 random round trips each of the
 stream's structs, the flora slot, the form, kaiju and worm payloads; every truncation of a topology refused; 15,000
-random and truncated messages into the real `OnEvents`, `OnPoses` and `OnRequest`). 20 two-peer scenarios over an
+random and truncated messages into the real `OnEvents`, `OnPoses` and `OnRequest`, S5's two requests included). 23 two-peer scenarios over an
 in-memory network with delay, 15 to 30% loss on the pose lane and reordering:
 
 - **a**: a late join over a host whose world predates its session; the guest's three boot orders; the 10 s fallback and
@@ -87,6 +91,9 @@ in-memory network with delay, 15 to 30% loss on the pose lane and reordering:
 - **f**: a guest's shot, two guests landing the last two prisms in one frame, the wither and the crystal on each peer,
   a late joiner during the wither, a teardown that is not a death, a replay that destroys the forest.
 - **g**: a killer name the size of a message.
+- **s5**: a swarm and an NCA creature that stood before the session, then a second session and a late joiner; a
+  guest's kill of a swarm member and bite of an NCA creature (the host decides, once); a guest's toy asking the host
+  for a creature at a point and for a plant, the cap, an unnameable species, solo and offline.
 - **poses**: a moving creature and its stop on a clean lane and under 30% loss; 1,198 creatures (Wildlife
   Liberation's cap) joining and streaming.
 
@@ -94,29 +101,40 @@ in-memory network with delay, 15 to 30% loss on the pose lane and reordering:
 swimming (the plan states about 51), 12.1 at rest, a late-join snapshot of 69.7 KB, the largest stream message 1,100
 bytes.
 
-**What the harness is not.** It compiles the shipped `FaunaStreamWire`, `FaunaPopulationSync`, `FaunaNetworkSync`,
+**The S4/S5 seam, `FaunaNetworkSync.StreamFlies`** (resolved by hand at the merge). It admits `LightFauna` (so
+`GrownFauna` and `ShapeshifterFauna`), `Boid` (so `BeeFauna`), `ShapeshifterColony`, `WormFauna`, `SwarmFauna` and
+`NcaCreatureFauna`, and refuses the members, the segments, the swarm's tadpoles, the builders and the substrates. Both
+slices' cases pass on it: `FaunaStreamAuthorityTests` (10 of 10) and `VirtualBodyWireTests` (15 of 15), against
+stand-in classes whose inheritance the harness checks against the shipped declarations. `ShapeshifterTests.
+TheShapeshiftersFlyOnTheStream` reads prefabs and did not run.
+
+**What the harness is not.** It compiles the shipped `FaunaStreamWire`, `VirtualBodyWire`, `FaunaPopulationSync` (both
+parts), `EcologyToyRelay`, `FaunaNetworkSync`,
 `Fauna.Replication`, `Cell.ConfigReplication`, `CellNetworkSync`, `FloraNetworkSync`, `ShapeshifterWire`,
 `ShapeshifterNetClock`, `EcologySpeciesCatalog` and the shapeshifter library. `Cell.cs`'s boot and swap, `Fauna.cs`'s
-death and damage, the shapeshifter's body and every flora class are **models** (`Stubs/GameStubs.cs` names the lines
+death and damage, the shapeshifter's body, the swarm, the NCA creature and every flora class are **models** (`Stubs/GameStubs.cs` names the lines
 each one mirrors). `UnityEngine` and `Unity.Netcode` are stand-ins. The kaiju's and the worm's topology are proven on
 the wire only: applying one (`ShapeshifterColony.ApplyTopology`, `WormFauna.ApplyTopology`) is Unity-bound and never ran.
 
-## 3. S5 (`origin/claude/ecosync-s5-virtual-fauna`), read only, not merged
+## 3. S5, now merged and part of the recheck
 
-Reviewed by reading its diff against the integration branch. Nothing was pushed to it.
+First read as a side branch, then merged (`6c4ab50b0c`) and rechecked with the rest.
 
-| # | Severity | What |
-|---|---|---|
-| S5-1 | High | **It no longer merges cleanly, and one conflict is a trap.** A trial merge conflicts in `NetworkManager.prefab` (protocol), `FaunaNetworkSync.cs` and the docs. S5's `StreamFlies` was written before S4 and still reads `prefab is not ShapeshifterFauna`; taking S5's side would take the shapeshifters, the kaiju and the worm off the stream. Keep S4's line and add `SwarmFauna` and `NcaCreatureFauna` |
-| S5-2 | High | **A guest's Spawn Matrix press does nothing unless the host has a Spawn Matrix of its own.** `EcologyToyRelay.ServerRelease` hands a population release to a toy registered on the host for that cell (`RegisterPopulationHost`, called from `SpawnMatrixToy.Configure`). With no such toy on the host the request is dropped without a word |
-| S5-3 | Medium | **The same latches as finding 10.** `SwarmFauna._censusEverPublished` and `NcaCreatureFauna._publishedSteps` / `_publishedScars` publish "once". After this recheck the stream adopts standing creatures, so both classes need `OnStreamBound` overrides that clear them, or a swarm standing before the host's session starts never sends its census |
-| S5-4 | Medium, a decision | **Kill credit for a swarm member runs on the guest.** S2's rule is that attribution is the host's; S5 credits the shooter on the guest and has the host shed its member without credit. It counts once, but on a different peer than every other kill. Is the score the host's or the shooter's? |
-| S5-5 | Low | A guest can ask the host to release any catalog species at any point, as often as it likes, up to the species' cap. No cooldown (the code-style rule puts anti-spam values in the SO config) |
-| S5-6 | Low | `EcologySpeciesCatalog.s_lineageSource` keeps every Spawn Matrix clone for the life of the session |
-| S5-7 | Low | `FaunaVirtualLoss.Killer` is the same unbounded client string as finding 9. It is not sent on today |
+| What I flagged on the side branch | Now |
+|---|---|
+| The `StreamFlies` conflict would take the shapeshifters off the stream if resolved S5's way | Resolved correctly at the merge; checked above |
+| The swarm's and the NCA creature's "published once" latches | Finding 14, fixed |
+| `FaunaVirtualLoss.Killer` is an unbounded client string | Finding 15, fixed |
+| A guest's Spawn Matrix press is dropped when the host has no Spawn Matrix registered | Open decision 7; the harness measures it |
+| Kill credit for a swarm member runs on the guest | Open decision 8 |
+| A guest can ask for any catalog species, at any point, as often as it likes, up to the cap; `s_lineageSource` keeps every Spawn Matrix clone for the session | Low; not changed |
 
-It still edits Shombith's Home hub and Toybox lane (`SpawnMatrixToy.cs`, `Microscene.cs`, `EcologyToyRelay.cs`), which
-is why it is held.
+Traced and found sound: a guest's toy asks the host only where the spawner would stand that species down, and
+releases locally offline, solo, for an un-networked species and for one the catalog cannot name; the host re-checks
+the cap; a single release lands at the guest's point in the guest's colour and reaches every peer on the stream; a
+guest's swarm kill makes the host shed exactly one member of that element; an unknown request kind is ignored. The four
+executor gates (`AnglerCommandExecutor`, `JacksExecutor`, `JewelWaspExecutor`, `VesselSpawnFaunaByCrystalEffectSO`)
+use the same mirror rule as the spawner, and after finding 7 they too stand a guest down only for a SPAWNED stream.
 
 ## 4. Open: decisions for Yash (the code is left alone)
 
@@ -143,6 +161,16 @@ is why it is held.
    creature whose `Initialize` throws inside `ClientBirth` drops the rest of that message's births (Netcode logs the
    exception); a `try` around each birth would keep the others.
 
+7. **A guest's Spawn Matrix press does nothing unless the host has its own Spawn Matrix open** (S5).
+   `EcologyToyRelay.ServerRelease` hands a population release to a toy the host registered for that cell; with none it
+   is dropped and the guest is told nothing. Should the host release it without the toy, or should the guest be told?
+   It touches Shombith's toy lane.
+8. **A guest's creature-spawning abilities spawn nothing, and a swarm member's kill is credited on the guest.** The
+   four executor gates decline on a guest ("born on the ecology's peer") and nothing asks the host, so a guest's
+   Angler, Jacks or Jewel Wasp ability, and a crystal that hatches a creature, do nothing in a streamed cell. Toys got
+   a request path in S5 (`ToyRelease`); abilities did not. Separately, S5 credits a swarm member's kill on the
+   shooter's peer and has the host shed without credit, where every other kill is credited on the host.
+
 Also not fixed: a creature shielded by the Jacks' net BEFORE the host's session started shows unshielded on guests
 (the shield has no stored flag to re-publish; the leash mark does and is re-sent).
 
@@ -158,7 +186,8 @@ Also not fixed: a creature shielded by the Jacks' net BEFORE the host's session 
    earlier sibling's `OnNetworkSpawn`; in-scene objects spawn before `Cell.Start`; a named message of 1,100 bytes plus
    headers never fragments; a 22 KB `NetworkList` rides the scene sync. The fixes do not depend on the first two any
    more, but nothing here ran on the real package.
-4. **Real creatures as puppets.** `EnterPuppetMode` before `Initialize`, on every class the stream flies. The harness's
+4. **Real creatures as puppets.** `EnterPuppetMode` before `Initialize`, on every class the stream flies, the swarm and
+   the NCA creature included (a puppet swarm following a census never ran outside a model). The harness's
    creatures are models; a class that starts a coroutine or registers with a manager in `Awake` is invisible to it.
 5. **The kaiju's and the worm's topology on a guest** (wire-tested only): closing ranks, a split, a regrown head.
 6. **The swap at its real length**, with the load veil on a guest and a world that takes seconds to lay.
