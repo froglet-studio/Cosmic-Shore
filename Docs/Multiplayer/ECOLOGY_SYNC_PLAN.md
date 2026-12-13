@@ -239,7 +239,7 @@ points; design in `Docs/ECOSYSTEM_NETWORK_SYNC.md` §3, §5, §7):
     `DefaultNetworkPrefabs`. No creature prefab carries a NetworkObject.
   - Fauna's replication code moved to `Fauna.Replication.cs` (partial; Fauna.cs is back under its size baseline).
   - Husks are removed by each peer after its own wither, with no despawn grace.
-- **Opted in:** every `LightFauna` and `Boid` config, 248 in all (76 LightFauna, 128 GrownFauna, 40 Boid,
+- **Opted in:** every `LightFauna` and `Boid` config, 247 in all (75 LightFauna; the orphan Skim Race shark config, which nothing spawns, left off, 128 GrownFauna, 40 Boid,
   4 BeeFauna). The WL, Dogfight and Bee generators now author the opt-in. The audit (Audit Stray Network Objects)
   errors on a dead opt-in: a config missing from the catalog, or a class `StreamFlies` rejects.
 - **Protocol 52** (pre-claimed 50; raised to 52 on merging the integration branch, which holds S1's 49 and S3's 51;

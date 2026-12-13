@@ -323,8 +323,8 @@ fails on a config turned off without a written reason, or on a flora class this 
 The gate is still `FaunaConfigurationSO.NetworkSynced` / `FloraConfigurationSO.NetworkSynced`, authored per
 species. A config that is off means every peer simulates that species for itself, as before.
 
-**2026-12-12 (S2): every `LightFauna` and `Boid` species is ON.** That is 248 configs:
-- 76 `LightFauna` (the 8 Wildlife Liberation shark configs, on since step 1, among them);
+**2026-12-12 (S2): every `LightFauna` and `Boid` species is ON.** That is 247 configs (every one a cell or a toy can spawn; the orphan Skim Race shark config, which nothing lists, is left off):
+- 75 `LightFauna` (the 8 Wildlife Liberation shark configs, on since step 1, among them);
 - 128 `GrownFauna`;
 - 40 `Boid`;
 - 4 `BeeFauna`.

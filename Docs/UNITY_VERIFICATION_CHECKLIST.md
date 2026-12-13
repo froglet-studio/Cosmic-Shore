@@ -74,7 +74,7 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 - `EcologySpeciesCatalog` names each species by a stable index.
 - The per-creature rig is retired. Shark, Tadpole and Bee lost NetworkObject, NetworkTransform and
   FaunaNetworkSync, and left `DefaultNetworkPrefabs`. `FaunaNetworkSync` is now a static seam.
-- 248 configs are opted in: 76 LightFauna, 128 GrownFauna, 40 Boid, 4 BeeFauna.
+- 247 configs are opted in (the orphan Skim Race shark config left off): 75 LightFauna, 128 GrownFauna, 40 Boid, 4 BeeFauna.
 - Protocol version 52 (after merging S1's 49 and S3's 51).
 - Merged with S1 and S3: the stream is wired to the cell's config seam and on Menu_Main's Cell. Flora no profile names
   replicate through the species catalog.
