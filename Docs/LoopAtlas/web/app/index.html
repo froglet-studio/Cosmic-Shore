@@ -10,13 +10,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* THE FROGLET ATLAS WEBSITE (Docs/LoopAtlas/web/app, WEBSITE.md). Four views, Dynamic, Circles, Grid and Branches
-   (js/forms.js, FORMS.md; Depth, js/depth.js, stays reachable by #m=depth) on the shared world in js/core.js, over the HyperSea; a left rail of maps and the player (js/audio.js); the froglet.games look (HyperSea tokens, Chakra Petch over Inter, cut corners). Motion is kept for
+   (js/forms.js, FORMS.md), with icons on the tree (js/icons.js, js/marks.js), on the shared world in js/core.js, over the HyperSea; tabs on the left for the shelves and the studio, a drawer of maps and the player (js/audio.js); the froglet.games look (HyperSea tokens, Chakra Petch over Inter, cut corners). Motion is kept for
    meaning: a camera move, a hover, a change of place. Nothing loops for show. */
 html{--bg:#00041F;--bg2:#00010A;--sf:rgba(34,38,69,.58);--sf2:rgba(67,76,137,.32);--ln:rgba(116,123,173,.38);--tx:#E6E9FF;--tx2:#A2A8D4;--cta:#99FF80;--on:#00041F;--a1:#00D4FF;--a2:#C04BFF;--a3:#FFAE00;color-scheme:dark}
 html.th-nocturne{--bg:#070A1C;--bg2:#02030B;--sf:rgba(8,31,92,.42);--sf2:rgba(63,32,95,.35);--ln:rgba(115,154,251,.28);--tx:#ECEFFF;--tx2:#A9B1DA;--cta:#B4E232;--on:#0A0F02;--a1:#4BD5D4;--a2:#DF5CE4;--a3:#ECBD44}
 html.th-octopus{--bg:#030E14;--bg2:#010608;--sf:rgba(3,25,35,.72);--sf2:rgba(27,71,156,.28);--ln:rgba(73,144,249,.34);--tx:#FBF1DA;--tx2:#D3C29A;--cta:#9FD648;--on:#0B1400;--a1:#4990F9;--a2:#B049E5;--a3:#F9D373}
 html.th-nacre{--bg:#F6F1F4;--bg2:#ECE3EC;--sf:rgba(255,255,255,.78);--sf2:rgba(181,201,255,.30);--ln:rgba(122,149,178,.42);--tx:#241B33;--tx2:#5A4E6E;--cta:#3E7A1C;--on:#FFFFFF;--a1:#127A74;--a2:#9333C2;--a3:#8A6516;color-scheme:light}
-:root{--disp:"Chakra Petch","Inter",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--e:cubic-bezier(.22,1,.36,1);--cut:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);--rail:264px;--off:var(--rail)}
+:root{--disp:"Chakra Petch","Inter",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--e:cubic-bezier(.22,1,.36,1);--cut:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);--tabs:62px;--rail:282px;--off:var(--rail)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg2);color:var(--tx);font:14px/1.5 var(--body)}
 button,input{font:inherit;color:inherit}
@@ -26,9 +26,26 @@ button{cursor:pointer;background:none;border:0;padding:0}
 body{display:grid;grid-template-columns:var(--rail) 1fr;grid-template-rows:100%;height:100vh;height:100dvh}
 
 /* ---------- the rail: frosted glass over the HyperSea, froglet.games shapes (skewed highlights, art banners) */
-#rail{position:relative;z-index:6;display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden;background:radial-gradient(130% 34% at 0% 0%,color-mix(in srgb,var(--a1) 13%,transparent),transparent 72%),radial-gradient(130% 30% at 100% 100%,color-mix(in srgb,var(--a2) 14%,transparent),transparent 72%),linear-gradient(180deg,color-mix(in srgb,var(--bg2) 56%,transparent),color-mix(in srgb,var(--bg2) 72%,transparent));backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35)}
+#rail{position:relative;z-index:6;display:grid;grid-template-columns:var(--tabs) 1fr;height:100%;min-height:0;overflow:hidden;background:radial-gradient(130% 34% at 0% 0%,color-mix(in srgb,var(--a1) 13%,transparent),transparent 72%),radial-gradient(130% 30% at 100% 100%,color-mix(in srgb,var(--a2) 14%,transparent),transparent 72%),linear-gradient(180deg,color-mix(in srgb,var(--bg2) 56%,transparent),color-mix(in srgb,var(--bg2) 72%,transparent));backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35)}
 #rail::after{content:"";position:absolute;top:0;bottom:0;right:0;width:1px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--a1) 70%,transparent) 18%,color-mix(in srgb,var(--a2) 55%,transparent) 70%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--a1) 40%,transparent);pointer-events:none}
 html.th-nacre #rail{background:radial-gradient(130% 34% at 0% 0%,color-mix(in srgb,var(--a1) 10%,transparent),transparent 72%),radial-gradient(130% 30% at 100% 100%,color-mix(in srgb,var(--a2) 9%,transparent),transparent 72%),linear-gradient(180deg,color-mix(in srgb,var(--bg) 70%,transparent),color-mix(in srgb,var(--bg) 84%,transparent))}
+/* the tabs: one per shelf, then the studio's pages; the drawer beside them holds the open shelf's maps */
+#tabs{display:flex;flex-direction:column;gap:2px;padding:14px 6px 12px;min-height:0;overflow:auto;scrollbar-width:none;border-right:1px solid var(--ln);background:color-mix(in srgb,var(--bg2) 42%,transparent)}
+#shelves,#studio{display:flex;flex-direction:column;gap:2px}
+#tabs .sep{display:block;height:1px;margin:8px 8px;background:var(--ln)}
+.tab{position:relative;display:grid;justify-items:center;gap:5px;padding:9px 0 8px;font:600 8.5px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--tx2);transition:color .15s,background .2s}
+.tab .ic{width:20px;height:20px}
+.tab:hover{color:var(--tx);background:color-mix(in srgb,var(--tx) 6%,transparent)}
+.tab[aria-current=true]{color:var(--tx);background:linear-gradient(90deg,color-mix(in srgb,var(--a1) 24%,transparent),color-mix(in srgb,var(--a1) 4%,transparent))}
+.tab[aria-current=true]::before{content:"";position:absolute;left:-6px;top:6px;bottom:6px;width:3px;background:var(--a1);box-shadow:0 0 10px var(--a1)}
+.tab.new::after{content:"";position:absolute;top:6px;right:12px;width:6px;height:6px;border-radius:50%;background:var(--cta);box-shadow:0 0 6px var(--cta)}
+#fold{margin-top:auto}
+#fold .ic{transition:transform .3s var(--e)}
+body.drawer-off #fold .ic{transform:scaleX(-1)}
+#drawer{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+body.drawer-off{--rail:var(--tabs)}
+body.drawer-off #drawer{display:none}
+.ic{flex:none}
 #brand{display:flex;align-items:center;gap:10px;padding:18px 18px 12px;text-align:left}
 #brand img{height:30px;width:auto;padding-right:12px;border-right:1px solid var(--ln)}
 #brand b{font:700 17px/1 var(--disp);letter-spacing:.2em}
@@ -39,16 +56,17 @@ html.th-nacre #rail{background:radial-gradient(130% 34% at 0% 0%,color-mix(in sr
 .ban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e)}
 .ban .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,3,20,.86) 0%,rgba(0,3,20,.58) 55%,rgba(0,3,20,.2) 100%)}
 .ban h4{position:relative;margin:0;display:flex;align-items:center;gap:10px;font:italic 700 13px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.ban h4 i{width:22px;height:2px;background:var(--a1);box-shadow:0 0 8px var(--a1)}
+.ban h4 .ic{width:18px;height:18px;color:var(--a1);filter:drop-shadow(0 0 6px var(--a1))}
 .shelf:hover .ban img{transform:scale(1.06)}
-#maps button{position:relative;display:grid;grid-template-columns:14px 1fr;gap:12px;align-items:center;width:100%;text-align:left;padding:8px 12px 8px 14px;font-weight:500;color:color-mix(in srgb,var(--tx) 78%,var(--tx2));isolation:isolate;transition:color .15s}
+#maps button{position:relative;display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:center;width:100%;text-align:left;padding:8px 12px 8px 14px;font-weight:500;color:color-mix(in srgb,var(--tx) 78%,var(--tx2));isolation:isolate;transition:color .15s}
 #maps button::before{content:"";position:absolute;inset:1px 4px;z-index:-1;transform:skewX(-14deg);background:transparent;transition:background .2s,box-shadow .2s}
 #maps button:hover{color:var(--tx)}
 #maps button:hover::before{background:color-mix(in srgb,var(--tx) 7%,transparent)}
-#maps button i{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--c) 35%,#fff) 0,var(--c) 46%,color-mix(in srgb,var(--c) 45%,#000) 100%);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent),0 0 9px color-mix(in srgb,var(--c) 38%,transparent);transition:box-shadow .2s,transform .2s}
+#maps button i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:color-mix(in srgb,var(--c) 70%,var(--tx));background:radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--c) 30%,transparent),color-mix(in srgb,var(--c) 8%,transparent) 70%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent);transition:box-shadow .2s,transform .2s}
+#maps button i .ic{width:15px;height:15px}
 #maps button[aria-current=true]{color:var(--tx);font-weight:600}
 #maps button[aria-current=true]::before{background:linear-gradient(90deg,color-mix(in srgb,var(--a1) 26%,transparent),color-mix(in srgb,var(--a1) 4%,transparent));box-shadow:inset 3px 0 0 var(--a1)}
-#maps button[aria-current=true] i{transform:scale(1.15);box-shadow:0 0 0 2px color-mix(in srgb,var(--bg2) 70%,transparent),0 0 0 3px color-mix(in srgb,var(--c) 80%,transparent),0 0 14px var(--c)}
+#maps button[aria-current=true] i{color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--c),0 0 12px color-mix(in srgb,var(--c) 60%,transparent)}
 /* the player: the track's cover is a scene from the game */
 #player{position:relative;padding:12px 14px 10px;display:grid;gap:8px}
 #player::before{content:"";position:absolute;left:14px;right:14px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--ln),transparent)}
@@ -143,7 +161,9 @@ html.th-nacre #bg img{mix-blend-mode:multiply;filter:invert(1) hue-rotate(180deg
 #card{position:absolute;right:18px;bottom:16px;z-index:4;width:min(360px,calc(100% - 36px));max-height:min(58%,560px);overflow:auto;padding:16px 18px 14px;background:color-mix(in srgb,var(--bg2) 88%,transparent);border:1px solid var(--ln);clip-path:var(--cut);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.35);transition:opacity .25s,transform .3s var(--e);scrollbar-width:thin}
 #card.off{opacity:0;transform:translateY(12px);pointer-events:none}
 #card .kind{display:flex;align-items:center;gap:8px}
-#card .kind i{width:8px;height:8px;border-radius:50%}
+#card .kind i{display:grid;place-items:center}
+#card .kind .ic{width:18px;height:18px}
+#card .kind .st{margin-left:auto;margin-right:26px;font:700 9px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);padding:4px 6px 3px}
 #card h2{font:600 21px/1.15 var(--disp);letter-spacing:.02em;margin:8px 0 4px;padding-right:24px}
 #card .where{font-size:11.5px;color:var(--tx2);margin-bottom:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #card p{margin:0 0 10px;color:color-mix(in srgb,var(--tx) 88%,var(--tx2))}
@@ -193,12 +213,6 @@ html.th-nacre #intro{background:radial-gradient(90% 80% at 50% 50%,color-mix(in 
 #coach p{margin:0 0 12px;font-size:13px;color:var(--tx2)}
 #coach .row{display:flex;justify-content:space-between;align-items:center}
 /* ---------- the studio (js/studio.js): the rail's tabs, the account, the page over the map */
-#studio{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:2px 12px 6px;padding:3px;background:color-mix(in srgb,var(--bg2) 40%,transparent);border:1px solid var(--ln);clip-path:var(--cut)}
-#studio button{position:relative;display:grid;justify-items:center;gap:5px;padding:8px 2px 7px;font:600 9.5px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--tx2);transition:color .15s,background .2s}
-#studio button:hover{color:var(--tx);background:color-mix(in srgb,var(--tx) 6%,transparent)}
-#studio button[aria-current=true]{color:var(--tx);background:linear-gradient(180deg,color-mix(in srgb,var(--a1) 22%,transparent),color-mix(in srgb,var(--a1) 5%,transparent));box-shadow:inset 0 -2px 0 var(--a1)}
-#studio svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-#studio button.new::after{content:"";position:absolute;top:6px;right:calc(50% - 15px);width:6px;height:6px;border-radius:50%;background:var(--cta);box-shadow:0 0 6px var(--cta)}
 #me{position:relative;flex:none;display:flex;align-items:center;gap:8px}
 #me:empty{display:none}
 #me .who{display:flex;align-items:center;gap:9px;height:40px;padding:0 12px 0 6px;background:var(--sf);border:1px solid var(--ln);clip-path:var(--cut);text-align:left;backdrop-filter:blur(12px)}
@@ -345,30 +359,33 @@ select option{background:var(--bg2);color:var(--tx)}
 /* ---------- the four views (js/forms.js, web/FORMS.md): one small bar, bottom centre; nothing else on the map */
 #forms{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:4;display:flex;gap:10px;align-items:center;padding:5px;background:var(--sf);border:1px solid var(--ln);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);clip-path:var(--cut)}
 #forms .seg{display:flex;gap:2px}
-#forms button{font:600 12px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);padding:9px 12px;min-height:34px}
+#forms button{display:inline-flex;align-items:center;gap:7px;font:600 12px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);padding:8px 12px;min-height:34px}
+#forms button .ic{width:16px;height:16px}
 #forms button:hover{color:var(--tx)}
 #forms button[aria-pressed=true]{color:var(--on);background:var(--a1)}
 #forms .sizeby{display:flex;align-items:center;gap:6px;padding-right:6px}
 #forms select{font:500 12px var(--body);color:var(--tx);background:transparent;border:1px solid var(--ln);padding:6px 4px;max-width:150px}
 #forms select option{background:var(--bg2);color:var(--tx)}
 body.panel-on #forms{visibility:hidden}
-@media (max-width:760px){#forms{bottom:10px;max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center}#forms button{padding:8px 8px;font-size:11px}#forms .sizeby .cap{display:none}}
-@media (max-width:1100px){:root{--rail:232px}}
+@media (max-width:760px){#forms{bottom:10px;max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center}#forms button{padding:8px 8px;font-size:11px}#forms button span{display:none}#forms .sizeby .cap{display:none}}
+@media (max-width:1100px){:root{--rail:258px}}
 @media (max-width:760px){
  body{display:block}
  :root{--off:0px}
- #rail{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);transform:translateX(-102%);transition:transform .3s var(--e)}
+ body.drawer-off{--rail:0px}
+ body.drawer-off #drawer{display:flex}
+ #rail{position:fixed;left:0;top:0;bottom:0;width:min(320px,92vw);transform:translateX(-102%);transition:transform .3s var(--e)}
  body.rail-on #rail{transform:none}
  body.rail-on #scrim{display:block}
  #stage{height:100%}
  #railbtn{display:grid}
+ #fold{display:none}
  #trail{display:none}
  #findwrap{flex:1;width:auto}
  #findwrap kbd{display:none}
  #guide{display:none}
  #card{left:10px;right:10px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom));max-height:42%}
  #hud{display:none}#hint{display:none}
- #studio{margin:2px 10px 6px}
  #panel{inset:64px 8px 8px}
  #pb{padding:16px}
  #phd{padding:16px}
@@ -393,8 +410,14 @@ body.panel-on #forms{visibility:hidden}
 <body>
 <div id="bg" aria-hidden="true"><img class="on" src="assets/sea/0.webp" alt=""><img src="assets/sea/1.webp" alt="" loading="lazy"><img src="assets/sea/2.webp" alt="" loading="lazy"><img src="assets/sea/3.webp" alt="" loading="lazy"><img src="assets/sea/4.webp" alt="" loading="lazy"></div>
 <aside id="rail" aria-label="Atlas">
+  <nav id="tabs" aria-label="Shelves and pages">
+    <div id="shelves" role="group" aria-label="Shelves"></div>
+    <i class="sep" aria-hidden="true"></i>
+    <div id="studio" role="group" aria-label="Studio"><button class="tab" type="button" data-p="games" title="Our games"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 8h9.6a4 4 0 0 1 3.9 4.9l-.6 2.6a2.3 2.3 0 0 1-3.9 1.1L14.4 15H9.6l-1.8 1.6a2.3 2.3 0 0 1-3.9-1.1l-.6-2.6A4 4 0 0 1 7.2 8z M8.2 10.5v3 M6.7 12h3 M15.6 11.2v.1 M17.4 13v.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Games</span></button><button class="tab" type="button" data-p="chat" title="The studio chat"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5h17v11H11l-4.5 4v-4h-3z M7.5 8.5h9 M7.5 11.5h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Chat</span></button><button class="tab" type="button" data-p="people" title="The people and their roles"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8.2m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M2.8 19.5c.4-3.3 2.8-5.1 6.2-5.1s5.8 1.8 6.2 5.1 M16.5 5.6a2.6 2.6 0 1 1 0 5.2 M17.8 13.8c2.2.4 3.4 2.1 3.7 4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>People</span></button></div>
+    <button id="fold" class="tab" type="button" title="Fold the list away, or bring it back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6 M19 4.5v15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fold</span></button>
+  </nav>
+  <div id="drawer">
   <button id="brand" type="button" title="Back to the top of this map"><img src="assets/froglet-logo.svg" alt="Froglet"><div><b>ATLAS</b><span>Cosmic Shore</span></div></button>
-  <nav id="studio" aria-label="Studio"><button type="button" data-p="atlas" aria-current="true"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="8" r="3"/><circle cx="9.2" cy="7" r="1"/></svg>Atlas</button><button type="button" data-p="games"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5h7a3.5 3.5 0 0 1 3.4 4.3l-.5 2.2a2 2 0 0 1-3.4.9L9.8 10.5H6.2L5 11.9a2 2 0 0 1-3.4-.9l-.5-2.2a3.5 3.5 0 0 1 3.4-4.3z"/><path d="M5 7v2M4 8h2"/><circle cx="11" cy="7.4" r=".5"/><circle cx="12" cy="8.8" r=".5"/></svg>Games</button><button type="button" data-p="chat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8.5H7.5L4.5 14v-2.5H2z"/><path d="M5 6.5h6M5 8.8h4"/></svg>Chat</button><button type="button" data-p="people"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.6" r="2.4"/><path d="M1.6 13.6c.2-2.5 2-3.9 4.4-3.9s4.2 1.4 4.4 3.9"/><circle cx="11.6" cy="5.2" r="1.9"/><path d="M11.4 8.9c1.9 0 3.2 1.1 3.4 3.4"/></svg>People</button></nav>
   <nav id="maps" aria-label="Maps"></nav>
   <section id="player" aria-label="Music">
     <div id="cover"><img id="coverimg" src="assets/scenes/0.webp" alt=""><div id="trk"><b>Cosmic Shore</b><small>The game's soundtrack</small></div><canvas id="viz" width="76" height="76" aria-hidden="true"></canvas></div>
@@ -415,6 +438,7 @@ body.panel-on #forms{visibility:hidden}
   </section>
   <div id="themes" role="group" aria-label="Theme"><span class="cap">Theme</span></div>
   <a id="classic" class="cap" href="#" hidden>The classic atlas page</a>
+  </div>
 </aside>
 <div id="scrim"></div>
 <main id="stage">
@@ -439,8 +463,9 @@ body.panel-on #forms{visibility:hidden}
 <div id="intro" hidden></div>
 <script src="d3-hierarchy.min.js"></script><!-- d3-hierarchy 3.1.2, ISC, Mike Bostock: circle packing -->
 <script src="js/core.js"></script>
+<script src="js/icons.js"></script><!-- the glyphs: tree, tabs, card -->
+<script src="js/marks.js"></script><!-- what a node says on the tree itself -->
 <script src="js/audio.js"></script>
-<script src="js/depth.js"></script>
 <script src="js/forms.js"></script><!-- the four views: Dynamic, Circles, Grid, Branches (web/FORMS.md) -->
 <script src="js/studio.js"></script>
 <script>FA.start();</script>

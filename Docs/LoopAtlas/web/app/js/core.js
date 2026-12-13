@@ -16,6 +16,7 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const ease = (x) => 1 - (1 - clamp(x, 0, 1)) ** 3;
 const inout = (x) => { x = clamp(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2; };
 Object.assign(FA, { BASE, TAU, RM, $, esc, md, store, clamp, ease, inout });
+FA.picURL = (p) => BASE + p; // where a record's picture is fetched from (the claude.ai preview packs them)
 
 /* ------------------------------------------------------------------ themes: the froglet.games HyperSea set */
 const THEMES = {
@@ -389,7 +390,7 @@ async function openView(vid, id, how) {
   const fresh = S.vid !== vid; S.vid = vid;
   const root = A.byId[vid].vj.root;
   const path = (id && pathTo(vid, id)) || [root];
-  document.querySelectorAll('#maps button').forEach((b) => b.setAttribute('aria-current', b.dataset.v === vid));
+  FA.shelfFor(vid);
   const m = FA.modes[S.mode];
   if (fresh) { S.focus = []; camJump([root]); CAM.s = CAM.ts = fitR() * 0.6; m.enter && m.enter([root]); FA.setFocus([root]); if (path.length > 1) setTimeout(() => FA.go(path), RM ? 0 : 280); else if (CAM.fly === null && !RM) { CAM.ts = fitR(); } }
   else FA.go(path);
@@ -488,7 +489,8 @@ function showCard() {
   const col = colour(vid, id), ks = kids(vid, id), here = id === S.focus[S.focus.length - 1];
   const path = S.selPath || S.focus, where = path.slice(0, -1).map((x) => nameOf(vid, x)).join('  /  ');
   const kl = r.k === 'group' ? 'Group' : kindLabel(vid, r.k);
-  let h = `<div class="kind"><i style="background:${esc(col)};box-shadow:0 0 8px ${esc(col)}"></i><span class="cap">${esc(kl)} · ${esc(v.name)}</span></div><h2>${esc(r.n)}</h2>`;
+  const mk = FA.marks ? FA.marks.info(vid, id) : null, stw = mk && FA.marks.stWord(mk);
+  let h = `<div class="kind"><i style="color:${esc(col)}">${FA.icon.svg(FA.icon.of(vid, r))}</i><span class="cap">${esc(kl)} · ${esc(v.name)}</span>${stw ? `<b class="st" style="--c:${esc(mk.stCol || 'currentColor')}">${esc(stw)}</b>` : ''}</div><h2>${esc(r.n)}</h2>`;
   if (where) h += `<div class="where" title="${esc(where)}">${esc(where)}</div>`;
   // Short by default (Shombith, 2026-12-12: nobody should feel buried): a line or two, then the rest folded away.
   const text = String(r.d || r.body || ''), lead = r.hl ? String(r.hl) : shortText(text, 220);
@@ -536,17 +538,41 @@ function renderTrail() {
 $('#trail').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const p = S.focus.slice(0, +b.dataset.i + 1); FA.audio && FA.audio.sfx('click'); select(p[p.length - 1], p); FA.go(p); };
 $('#brand').onclick = () => { const root = [A.byId[S.vid].vj.root]; FA.go(root); };
 
-/* ------------------------------------------------------------------ the rail: the maps, shelf by shelf */
+/* ------------------------------------------------------------------ the rail: tabs on the left, the maps of one shelf beside them
+   Shombith, 2026-12-13: "we can have tabs on the left for easier navigation". One tab per shelf (the game, how it is
+   made, what happens next, who and when, where it is written), then the studio's pages (studio.js); the drawer beside
+   them holds the open shelf's maps, each with its glyph (js/icons.js). Pressing the open shelf again folds the drawer
+   away and gives the map the room. */
+const SHORT = { game: 'Game', make: 'Made', plan: 'Next', team: 'Team', sources: 'Sources', more: 'More' };
+let SHELVES = [], shelf = store.get('shelf', null);
+const shelfOf = (vid) => (SHELVES.find((s) => s.views.includes(vid)) || {}).id;
+function renderShelf() {
+  const s = SHELVES.find((x) => x.id === shelf) || SHELVES[0]; if (!s) return; shelf = s.id;
+  const k = Math.max(0, SHELVES.indexOf(s));
+  $('#maps').innerHTML = `<section class="shelf"><div class="ban"><img src="assets/scenes/${k % 11}.webp" alt="" loading="lazy"><span class="sh"></span><h4>${FA.icon.svg(FA.icon.shelf(s.id))}${esc(s.name)}</h4></div>${s.views.map((vid) => { const v = A.byId[vid]; return `<button type="button" data-v="${esc(vid)}" title="${esc(v.blurb || '')}" aria-current="${vid === S.vid}"><i style="--c:${esc(v.color || '#888')}">${FA.icon.svg(FA.icon.map(vid))}</i><span>${esc(v.name)}</span></button>`; }).join('')}</section>`;
+  document.querySelectorAll('#shelves button').forEach((b) => b.setAttribute('aria-current', b.dataset.s === shelf));
+}
+function setShelf(id) { shelf = id; store.set('shelf', id); renderShelf(); }
+FA.shelfFor = (vid) => { const s = shelfOf(vid); if (s && s !== shelf) setShelf(s); else document.querySelectorAll('#maps button').forEach((b) => b.setAttribute('aria-current', b.dataset.v === vid)); };
 function renderRail() {
-  const shelves = (A.atlas.shelves || []).map((s) => ({ ...s, views: s.views.filter((v) => A.byId[v]) })).filter((s) => s.views.length);
-  const inShelf = new Set(shelves.flatMap((s) => s.views)), rest = A.views.filter((v) => !inShelf.has(v.id)).map((v) => v.id);
-  if (rest.length) shelves.push({ id: 'more', name: 'More', views: rest });
-  // each shelf under a banner cut from a scene of the game, each map a small lit orb in its colour
-  $('#maps').innerHTML = shelves.map((s, k) => `<section class="shelf"><div class="ban"><img src="assets/scenes/${k % 11}.webp" alt="" loading="lazy"><span class="sh"></span><h4><i></i>${esc(s.name)}</h4></div>${s.views.map((vid) => { const v = A.byId[vid]; return `<button type="button" data-v="${esc(vid)}" title="${esc(v.blurb || '')}"><i style="--c:${esc(v.color || '#888')}"></i><span>${esc(v.name)}</span></button>`; }).join('')}</section>`).join('');
+  SHELVES = (A.atlas.shelves || []).map((s) => ({ ...s, views: s.views.filter((v) => A.byId[v]) })).filter((s) => s.views.length);
+  const inShelf = new Set(SHELVES.flatMap((s) => s.views)), rest = A.views.filter((v) => !inShelf.has(v.id)).map((v) => v.id);
+  if (rest.length) SHELVES.push({ id: 'more', name: 'More', views: rest });
+  $('#shelves').innerHTML = SHELVES.map((s) => `<button class="tab" type="button" data-s="${esc(s.id)}" title="${esc(s.name)}">${FA.icon.svg(FA.icon.shelf(s.id))}<span>${esc(SHORT[s.id] || s.name.split(' ')[0])}</span></button>`).join('');
+  $('#shelves').onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return; FA.audio && FA.audio.sfx('click');
+    FA.studio && FA.studio.close && FA.studio.close();
+    if (b.dataset.s === shelf && !document.body.classList.contains('drawer-off')) { document.body.classList.add('drawer-off'); store.set('drawer', 0); return; }
+    document.body.classList.remove('drawer-off'); store.set('drawer', 1); setShelf(b.dataset.s);
+  };
+  if (!SHELVES.some((s) => s.id === shelf)) shelf = SHELVES[0] && SHELVES[0].id;
+  renderShelf();
+  if (store.get('drawer', 1) === 0 && innerWidth > 760) document.body.classList.add('drawer-off');
   $('#maps').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; FA.audio && FA.audio.sfx('click'); document.body.classList.remove('rail-on'); closeCard(); openView(b.dataset.v); };
   $('#themes').insertAdjacentHTML('beforeend', Object.entries(THEMES).map(([k, t]) => `<button type="button" data-k="${k}" title="${t.name}" aria-label="${t.name} theme" style="background:linear-gradient(135deg,${t.bg} 0 50%,${t.a1} 50% 75%,${t.cta} 75%)"></button>`).join(''));
   $('#themes').onclick = (e) => { const b = e.target.closest('button'); if (b) { setTheme(b.dataset.k); FA.audio && FA.audio.sfx('click'); } };
 }
+$('#fold').onclick = () => { const off = document.body.classList.toggle('drawer-off'); store.set('drawer', off ? 0 : 1); FA.audio && FA.audio.sfx('click'); };
 $('#railbtn').onclick = () => document.body.classList.toggle('rail-on');
 $('#scrim').onclick = () => document.body.classList.remove('rail-on');
 
@@ -610,7 +636,7 @@ function intro() {
   const setSnd = () => FA.audio && FA.audio.setSfx($('#isnd').checked);
   $('#i1').onclick = () => {
     setSnd(); FA.audio && FA.audio.unlock();
-    box.innerHTML = `<div class="panel"><span class="cap">Step 1 of 2</span><h1 style="font-size:clamp(24px,3.6vw,34px)">Where do you want to start?</h1><p>Pick a map. Every map is in the rail on the left, and you can switch any time.</p><div class="paths">${PATHS.filter((p) => A.byId[p.v]).map((p) => `<button type="button" data-v="${p.v}"><i style="background:${esc(A.byId[p.v].color || '#888')}"></i><b>${esc(p.b)}</b><span>${esc(p.s)}</span></button>`).join('')}</div><button class="linkish" type="button" data-skip>Skip</button></div>`;
+    box.innerHTML = `<div class="panel"><span class="cap">Step 1 of 2</span><h1 style="font-size:clamp(24px,3.6vw,34px)">Where do you want to start?</h1><p>Pick a map. Every map is in the tabs on the left, and you can switch any time.</p><div class="paths">${PATHS.filter((p) => A.byId[p.v]).map((p) => `<button type="button" data-v="${p.v}"><i style="background:${esc(A.byId[p.v].color || '#888')}"></i><b>${esc(p.b)}</b><span>${esc(p.s)}</span></button>`).join('')}</div><button class="linkish" type="button" data-skip>Skip</button></div>`;
     box.querySelector('.paths button').focus();
   };
   box.onclick = async (e) => {
@@ -620,9 +646,9 @@ function intro() {
   };
 }
 const TIPS = [
-  { b: 'Every map, on the left', p: 'The studio is mapped shelf by shelf: the game, how it is made, what happens next, who and when. Pick one and dive in.', at: () => { const r = $('#maps').getBoundingClientRect(); return r.width ? { x: r.right + 12, y: r.top + 20 } : { x: 12, y: 80 }; } },
+  { b: 'Tabs on the left', p: 'Each tab is a shelf of maps: the game, how it is made, what happens next, who and when. Pick a map beside it and dive in. Press the open tab again to fold the list away.', at: () => { const r = $('#shelves').getBoundingClientRect(); return r.width ? { x: r.right + 12, y: r.top + 10 } : { x: 12, y: 80 }; } },
   { b: 'The studio', p: 'Our games, the chat and the people are in these tabs. The chat and the people are for Tadpoles and up.', at: () => { const r = $('#studio').getBoundingClientRect(); return r.width ? { x: r.right + 12, y: r.top } : { x: 12, y: 80 }; } },
-  { b: 'Zoom without end', p: 'Scroll or pinch to zoom. Every circle opens into the next layer, as deep as the studio goes, and the HyperSea dives with you. Click a circle to read it; Escape goes up a layer.', at: () => { const r = $('#stage').getBoundingClientRect(); return { x: r.left + r.width / 2 - 150, y: r.top + r.height * 0.62 }; } },
+  { b: 'Zoom without end', p: 'Scroll or pinch to zoom. Every circle opens into the next layer, and a loop shows its steps round its ring. The icon says what a thing is, the rim its state, the small number its step. Click to read it; Escape goes up.', at: () => { const r = $('#stage').getBoundingClientRect(); return { x: r.left + r.width / 2 - 150, y: r.top + r.height * 0.62 }; } },
   { b: 'Search everything', p: 'Press / and type any name: a vessel, a system, a person, a decision. It searches every map at once.', at: () => { const r = $('#findwrap').getBoundingClientRect(); return { x: r.left, y: r.bottom + 10 }; } },
   { b: 'The soundtrack', p: "The game's own music plays here. Add your own tracks with Add music; they stay in this browser.", at: () => { const r = $('#player').getBoundingClientRect(); return r.width ? { x: r.right + 12, y: r.top } : { x: 12, y: 80 }; } },
 ];
@@ -649,7 +675,7 @@ FA.start = async function start() {
   renderRail(); setTheme(theme);
   if (BASE) { const c = $('#classic'); c.href = BASE + 'index.html'; c.hidden = false; } // on the site, Garrett's classic page stays one click away
   const h = readHash(), last = store.get('last', null), seen = store.get('seen', 0);
-  // the four views are how everything is seen (forms.js, web/FORMS.md); Dynamic first. Depth stays reachable by #m=depth.
+  // the four views are how everything is seen (forms.js, web/FORMS.md); Dynamic first.
   setMode(FA.modes[h.m] ? h.m : FA.modes[store.get('view', 'dynamic')] ? store.get('view', 'dynamic') : 'dynamic', true);
   const vid = h.v && A.byId[h.v] ? h.v : last && A.byId[last.vid] ? last.vid : A.byId.onboarding ? 'onboarding' : A.views[0].id;
   await openView(vid, h.v ? h.n : last && last.vid === vid ? last.id : null);

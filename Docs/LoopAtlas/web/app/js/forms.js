@@ -93,7 +93,8 @@ const PIC = /\.(png|jpe?g|webp|gif|svg)$/i;
 function ownPics(r) {
   if (!r) return [];
   const out = []; if (r.img) out.push(r.img);
-  for (const v of Object.values(r.vs || {})) for (const p of Array.isArray(v) ? v : [v]) if (typeof p === 'string' && PIC.test(p) && !out.includes(p)) out.push(p);
+  // its own icon first (the vessel's, the ability's, the pilot), the scene's art last (marks.js)
+  for (const k of FA.marks.order(r.vs)) { const v = r.vs[k]; for (const p of Array.isArray(v) ? v : [v]) if (typeof p === 'string' && PIC.test(p) && !out.includes(p)) out.push(p); }
   return out;
 }
 const textOf = (r) => (r ? [r.hl, r.d, r.body].filter(Boolean).join(' ') : '');
@@ -292,6 +293,9 @@ function toolkit(id, f, items) {
     const l = (R(id) || {}).loop, isStep = (k) => { const q = R(k.id) || {}; return !!(q.loop || /^(loop|place|hub|verb|ability|step)$/.test(q.k || '')); };
     let ring = items.filter(isStep), rest = items.filter((k) => !ring.includes(k));
     if (ring.length < 2 || ring.length > 18) { ring = items.slice(0, 18); rest = items.slice(18); }
+    // round the ring in the order of the loop's steps (`loop.at`), so each sits under its step on the track (marks.js)
+    const atOf = (k) => { const q = (R(k.id) || {}).loop; return q && typeof q.at === 'number' ? q.at : 99; };
+    ring = ring.map((k, i) => [k, i]).sort((a, b) => atOf(a[0]) - atOf(b[0]) || a[1] - b[1]).map((q) => q[0]);
     const m = ring.length, s = Math.sin(Math.PI / m), rr = Math.min((0.9 * s * 0.84) / (1 + 0.9 * s), 0.3), rho = 0.84 - rr, th0 = -Math.PI / 2 + Math.PI / m;
     ring.forEach((k, i) => { const th = th0 + (TAU * i) / m; out.push([k, ...unit(Math.cos(th) * rho, Math.sin(th) * rho, rr * 0.96)]); });
     if (rest.length) { const inner = Math.max(0.12, rho - rr - 0.04); pack(rest, 'circles').forEach(([k, x, y, r]) => out.push([k, ...unit((x - 0.5) * 2 * inner / 0.75, (y - 0.5) * 2 * inner / 0.75, r * 2 * inner / 0.75)])); }
@@ -416,7 +420,7 @@ function refit(id) { const c = cache(); c.lay.clear(); c.gs.clear(); c.form.clea
 const IMG = new Map();
 function pic(path) {
   let im = IMG.get(path); if (im) return im.complete && im.naturalWidth ? im : null;
-  im = new Image(); im.decoding = 'async'; im.onload = () => FA.wake(); im.src = FA.BASE + path; IMG.set(path, im); return null;
+  im = new Image(); im.decoding = 'async'; im.onload = () => FA.wake(); im.src = FA.picURL(path); IMG.set(path, im); return null;
 }
 const g = FA.g;
 function words(text, x, y, w, h, fs, col, align) {
@@ -450,57 +454,100 @@ function mosaic(id, cx, cy, r) { // up to four of the best pictures inside, as a
 const label = (id) => FA.nameOf(S.vid, id);
 function content(id, f, b, open, nm, k0, T) {
   const r = R(id), leaf = !kidsOf(id).length, { sx, sy, sw, sh, cx, cy, br } = b, size = Math.min(sw, sh), col = FA.colour(S.vid, id), light = T.light;
+  // what the node says about itself on the tree: its glyph, kicker, status, step, holes, drivers, elements (marks.js)
+  const M = FA.marks, o = M.info(S.vid, id), I = FA.icon;
   const rimC = k0.portal ? T.a2 : rgba(col, 0.7);
   const rim = () => { g.strokeStyle = rimC; g.lineWidth = k0.portal ? 2 : 1; g.setLineDash(k0.portal ? [5, 4] : []); g.stroke(); g.setLineDash([]); };
   const text = textOf(r), own = ownPics(r), ink = T.tx, soft = T.tx2;
-  if (f === 'grid') { // words first: a frosted card, its colours as a strip, its name, then as much of its text as fits
+  if (f === 'grid') { // words first: a frosted card, its colours as a strip, what it is, its name, then as much of its text as fits
     g.fillStyle = rgba(light ? '#ffffff' : T.bg2, leaf ? 0.82 : 0.55); g.beginPath(); g.roundRect(sx, sy, sw, sh, Math.min(8, size / 10)); g.fill();
     if (!open) { g.fillStyle = rgba(col, light ? 0.16 : 0.2); g.fill(); } if (size > 4) rim();
     if (open) {
-      stripe(sx + 6, sy + 3, sw - 12, Math.max(1.5, sw * 0.008), id); const hd = sw * G_HEAD, fs = Math.min(18, hd * 0.5);
-      name(nm, sx + 10, sy + hd / 2 + 2, sw - 20, fs, ink, 'left');
+      stripe(sx + 6, sy + 3, sw - 12, Math.max(1.5, sw * 0.008), id); const hd = sw * G_HEAD, fs = Math.min(18, hd * 0.5), gz = fs >= 9 ? fs * 1.2 : 0;
+      if (gz) I.draw(g, o.glyph, sx + 12 + gz / 2, sy + hd / 2 + 2, gz, ink);
+      let right = 0;
+      if (fs >= 11 && (o.kicker || o.st)) { // what it is and its state, at the right of the header
+        const t = [String(o.kicker || '').toUpperCase(), M.stWord(o)].filter(Boolean).join('  ·  ');
+        g.save(); g.font = FA.font(fs * 0.62, 600); if (g.letterSpacing !== undefined) g.letterSpacing = (fs * 0.08).toFixed(1) + 'px';
+        right = Math.min(sw * 0.4, g.measureText(t).width + 16); g.fillStyle = o.stCol ? rgba(o.stCol, 0.95) : soft; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(FA.fit(t, sw * 0.4), sx + sw - 12, sy + hd / 2 + 2); g.restore();
+      }
+      name(nm, sx + 12 + (gz ? gz + 8 : 0), sy + hd / 2 + 2, sw - 24 - (gz ? gz + 8 : 0) - right, fs, ink, 'left');
       const gs = gridShape(id);
       if (gs.py != null) { const by = sy + gs.py * sw; g.fillStyle = rgba(T.bg, 0.5); g.beginPath(); g.roundRect(sx + 4, by, sw - 8, sy + sh - by - 4, 6); g.fill();
-        const lf = Math.min(13, sw * G_LAB * 0.55); if (lf >= 8.5) { g.font = FA.font(lf, 600, true); g.fillStyle = soft; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('Also in', sx + 10, by + (sw * G_LAB) / 2 + 1); } }
+        const lf = Math.min(13, sw * G_LAB * 0.55); if (lf >= 8.5) { I.draw(g, 'portal', sx + 10 + lf / 2, by + (sw * G_LAB) / 2 + 1, lf, soft); g.font = FA.font(lf, 600, true); g.fillStyle = soft; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('Also in', sx + 16 + lf, by + (sw * G_LAB) / 2 + 1); } }
       return;
     }
     g.save(); g.beginPath(); g.roundRect(sx, sy, sw, sh, Math.min(8, size / 10)); g.clip(); stripe(sx, sy, Math.max(2, Math.min(10, sw * 0.035)), sh, id, true); g.restore();
+    if (o.stCol && size > 10) { g.strokeStyle = rgba(o.stCol, 0.9); g.lineWidth = 1.4; g.setLineDash(o.open ? [4, 3] : []); g.beginPath(); g.roundRect(sx + 0.5, sy + 0.5, sw - 1, sh - 1, Math.min(8, size / 10)); g.stroke(); g.setLineDash([]); }
     if (sw < 26) return;
-    const st = Math.max(2, Math.min(10, sw * 0.035)), thumb = own[0] && sh > 34 ? Math.min(sh - 8, sw * 0.28) : 0;
+    const st = Math.max(2, Math.min(10, sw * 0.035)), pic0 = o.crest || own[0], thumb = pic0 && sh > 34 ? Math.min(sh - 8, sw * 0.28) : 0;
     const fs = Math.min(18, sh / 4.2, (sw - thumb) / Math.max(5, nm.length * 0.62));
-    if (thumb) rectPic(own[0], sx + sw - thumb - 4, sy + 4, thumb, sh - 8);
-    name(nm, sx + st + 6, sy + fs * 0.95, sw - st - 12 - thumb, fs, ink, 'left');
-    words(r && r.hl && !leaf ? r.hl : text, sx + st + 6, sy + fs * 1.8, sw - st - 12 - thumb, sh - fs * 2.2, Math.min(14, Math.max(8.5, fs * 0.62)), soft);
+    if (thumb) rectPic(pic0, sx + sw - thumb - 4, sy + 4, thumb, sh - 8);
+    const x0 = sx + st + 6, w0 = sw - st - 12 - thumb, kick = fs >= 9 && sh > fs * 3.4;
+    let y = sy + fs * 0.95, xn = x0;
+    if (kick) { // a line over the name: its glyph, what it is, its state
+      const kf = Math.max(8.5, fs * 0.6); I.draw(g, o.glyph, x0 + kf * 0.6, y - fs * 0.12, kf * 1.25, soft);
+      const t = String(o.kicker || '').toUpperCase(); g.save(); g.font = FA.font(kf, 600); if (g.letterSpacing !== undefined) g.letterSpacing = (kf * 0.14).toFixed(1) + 'px';
+      g.fillStyle = soft; g.textAlign = 'left'; g.textBaseline = 'middle'; const tw = t ? g.measureText(t).width : 0; if (t) g.fillText(FA.fit(t, w0 * 0.6), x0 + kf * 1.6, y - fs * 0.1);
+      const sw2 = M.stWord(o); if (sw2 && o.stCol) { const sx2 = x0 + kf * 1.6 + Math.min(tw, w0 * 0.6) + kf * 0.9; g.fillStyle = o.stCol; g.beginPath(); g.arc(sx2, y - fs * 0.1, kf * 0.28, 0, TAU); g.fill(); g.fillText(FA.fit(sw2.toUpperCase(), Math.max(0, x0 + w0 - sx2 - kf)), sx2 + kf * 0.6, y - fs * 0.1); }
+      g.restore(); y += fs * 1.15;
+    } else if (fs >= 9) { I.draw(g, o.glyph, x0 + fs * 0.55, y, fs * 1.05, soft); xn = x0 + fs * 1.4; }
+    name(nm, xn, y, x0 + w0 - xn, fs, ink, 'left');
+    const foot = (o.chain.length || o.dv.length) && sh > fs * 5 ? Math.max(10, fs * 0.8) : 0;
+    // the words, then, on a card with room, the record's facts (what the classic page's right bar held)
+    const wfs = Math.min(14, Math.max(8.5, fs * 0.62)), body = sh - (y - sy) - fs * 1.25 - (foot ? foot * 1.6 : 0), hasF = r && r.f && r.f.length && body > wfs * 8 && w0 > 200;
+    const used = words(r && r.hl && !leaf ? r.hl : text, x0, y + fs * 0.85, w0, hasF ? Math.max(wfs * 4, body * 0.35) : body, wfs, soft);
+    if (hasF) M.facts(r, x0, y + fs * 0.85 + used + wfs * 0.9, w0, body - used - wfs * 0.9, wfs, T);
+    if (foot) { const list = o.chain.length ? o.chain : o.dv, n = list.length, wrow = n * foot + (n - 1) * foot * 0.5; M.row(list, x0 + wrow / 2, sy + sh - foot, foot, T, !!o.chain.length); }
     return;
   }
   if (f !== 'branch') { // circles and the toolkit: the picture first; words only when big and nothing deeper is drawn
     if (open) {
       g.fillStyle = rgba(col, light ? 0.08 : 0.1); g.beginPath(); g.arc(cx, cy, br, 0, TAU); g.fill();
       pie(cx, cy, br, id, br * (1 - Math.max(0.012, 3 / br))); g.beginPath(); g.arc(cx, cy, br, 0, TAU); if (size > 4) rim();
-      if (own[0] && br > 90) { const cr = Math.min(br * 0.12, 46); g.fillStyle = rgba(T.bg2, 0.8); g.beginPath(); g.arc(cx - br * 0.7, cy - br * 0.7, cr + 3, 0, TAU); g.fill(); discPic(own[0], cx - br * 0.7, cy - br * 0.7, cr); }
-      if (size > 100) name(nm.toUpperCase(), cx, sy + size * 0.075, size * 0.56, clamp(size * 0.045, 10, 22), ink);
+      M.rim(cx, cy, br, o, k0.portal, T);
+      const ph = r && r.loop && Array.isArray(r.loop.ph) ? r.loop.ph : null;
+      if (ph) M.track(ph, cx, cy, br, T, col);
+      if (br > 90) { // its crest on the upper left, inside the rim: its own art, or its glyph
+        const cr = Math.min(br * 0.075, 30), qx = cx - br * (ph ? 0.56 : 0.66), qy = cy - br * (ph ? 0.56 : 0.66);
+        g.fillStyle = rgba(T.bg2, 0.55); g.beginPath(); g.arc(qx, qy, cr + 3, 0, TAU); g.fill(); g.strokeStyle = rgba(col, 0.7); g.lineWidth = 1; g.stroke();
+        if (!(o.crest && discPic(o.crest, qx, qy, cr))) I.draw(g, o.glyph, qx, qy, cr * 1.15, ink);
+      }
+      if (size > 100) { const fs = clamp(size * 0.045, 10, 22), ny = ph ? cy - br * 0.79 : sy + size * 0.075; name(nm.toUpperCase(), cx, ny, ph ? br * 0.62 : size * 0.56, fs, ink); M.header(o, cx, ny + fs * 1.05, Math.max(8.5, fs * 0.48), ph ? br * 0.9 : br * 1.2, T); if (o.dv.length && br > 200) M.row(o.dv, cx, ny + fs * 2.05, Math.min(16, fs * 0.75), T); }
+      else M.badges(o, cx, cy, br, T);
       return;
     }
-    g.fillStyle = light ? mix(col, '#ffffff', 0.45) : mix(col, T.bg, leaf ? 0.35 : 0.55); g.beginPath(); g.arc(cx, cy, br, 0, TAU); g.fill();
-    const hasPic = leaf ? (own[0] ? discPic(own[0], cx, cy - (br > 70 ? br * 0.28 : 0), br * (br > 70 ? 0.5 : 0.86)) : false) : mosaic(id, cx, cy, br);
-    if (!hasPic && !leaf) { g.save(); g.globalAlpha *= 0.85; pie(cx, cy, br, id); g.restore(); }
+    M.orb(cx, cy, br, col, T, leaf);
+    const big = br > 70, hasPic = leaf ? (own[0] ? discPic(own[0], cx, cy - (big ? br * 0.28 : 0), br * (big ? 0.5 : 0.86)) : false) : mosaic(id, cx, cy, br);
+    if (!hasPic && !leaf) { g.save(); g.globalAlpha *= 0.55; pie(cx, cy, br, id); g.restore(); M.orb(cx, cy, br * 0.72, col, T, true); }
+    // no art of its own: its glyph says what it is
+    if (!hasPic && br > 7) I.draw(g, o.glyph, cx, cy - (big ? br * 0.3 : br > 24 && size > 30 ? br * 0.22 : 0), big ? br * 0.42 : br > 24 ? br * 0.62 : br * 1.1, rgba(ink, 0.92));
     g.beginPath(); g.arc(cx, cy, br, 0, TAU); if (size > 4) rim();
-    if (size > 30) pill(nm, cx, leaf && br > 70 ? cy + br * (hasPic ? 0.32 : 0) : cy + (hasPic && !leaf ? br * 0.62 : 0), Math.min(20, size / 6), size * 0.86, T);
-    if (!leaf && br > 55 && (r && r.hl || roll(id).n > 1)) { const hl = (r && r.hl) || `${kidsOf(id).length} inside`; g.font = FA.font(Math.min(13, br * 0.11), 500, true); g.fillStyle = soft; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(FA.fit(hl, br * 1.5), cx, cy + (hasPic ? br * 0.62 : 0) + Math.min(20, size / 6) * 1.25); }
-    if (leaf && br > 70) words(r && r.hl ? r.hl : text, cx - br * 0.62, cy + br * (hasPic ? 0.46 : 0.18), br * 1.24, br * (hasPic ? 0.36 : 0.56), Math.min(13, br * 0.085), ink, 'center');
+    M.rim(cx, cy, br, o, k0.portal, T);
+    const pf = Math.min(20, size / 6), py = leaf && big ? cy + br * (hasPic ? 0.32 : 0.1) : cy + (hasPic && !leaf ? br * 0.62 : br > 24 ? br * 0.3 : 0);
+    if (size > 30) { pill(nm, cx, py, pf, size * 0.86, T); if (br > 46 && !(leaf && hasPic)) kicker(o, cx, py - pf * 1.25, Math.max(8.5, pf * 0.5), br * 1.2, T); }
+    if (!leaf && br > 55 && (r && r.hl || roll(id).n > 1)) { const hl = (r && r.hl) || `${kidsOf(id).length} inside`; g.font = FA.font(Math.min(13, br * 0.11), 500, true); g.fillStyle = soft; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(FA.fit(hl, br * 1.5), cx, py + pf * 1.25); }
+    if (leaf && big) words(r && r.hl ? r.hl : text, cx - br * 0.62, cy + br * (hasPic ? 0.46 : 0.28), br * 1.24, br * (hasPic ? 0.3 : 0.4), Math.min(13, br * 0.085), ink, 'center');
+    if (br > 40) { const list = o.chain.length ? o.chain : o.dv, sz = clamp(br * 0.13, 9, 16); if (list.length) M.row(list, cx, cy + br * 0.8 - sz * 0.5, sz, T, !!o.chain.length); }
+    M.badges(o, cx, cy, br, T);
     return;
   }
   // branch: the body mixes both in proportion to what the node holds: pictures and colours on a ring, words inside
   const ps = picShare(id), ring = br * (0.1 + 0.35 * ps);
-  g.fillStyle = light ? mix(col, '#ffffff', 0.6) : mix(col, T.bg, 0.6); g.beginPath(); g.arc(cx, cy, br, 0, TAU); g.fill();
+  M.orb(cx, cy, br, col, T, leaf);
   if (!leaf) { g.save(); g.globalAlpha *= 0.7; pie(cx, cy, br, id, br - ring); g.restore(); g.fillStyle = light ? mix(col, '#ffffff', 0.82) : mix(col, T.bg2, 0.7); g.beginPath(); g.arc(cx, cy, br - ring, 0, TAU); g.fill(); }
   g.beginPath(); g.arc(cx, cy, br, 0, TAU); if (br > 2) rim();
+  M.rim(cx, cy, br, o, k0.portal, T);
   const inner = leaf ? br * 0.86 : br - ring; if (inner < 9) return;
   const bp = own[0] || (!leaf && roll(id).best[0]);
-  if (bp && inner > 22) discPic(bp, cx, cy - (inner > 50 ? inner * 0.45 : 0), inner * (inner > 50 ? 0.3 : 0.6), inner > 50 ? 1 : 0.55);
-  const fs = Math.min(26, inner * (inner > 50 ? 0.2 : 0.4)); name(nm, cx, cy - (inner > 50 ? inner * 0.06 : 0), inner * 1.8, fs, ink);
-  if (inner > 50) { const w = inner * 1.35; words(r && r.hl && !leaf ? r.hl : text, cx - w / 2, cy + inner * 0.1, w, inner * 0.58, Math.min(14, Math.max(9, inner * 0.08)), soft, 'center'); }
+  const drew = bp && inner > 22 && discPic(bp, cx, cy - (inner > 50 ? inner * 0.45 : 0), inner * (inner > 50 ? 0.3 : 0.6), inner > 50 ? 1 : 0.55);
+  if (!drew && inner > 14) I.draw(g, o.glyph, cx, cy - (inner > 50 ? inner * 0.45 : inner * 0.3), inner > 50 ? inner * 0.42 : inner * 0.5, rgba(ink, 0.85));
+  const fs = Math.min(26, inner * (inner > 50 ? 0.2 : 0.4)); name(nm, cx, cy - (inner > 50 ? inner * 0.06 : inner * -0.25), inner * 1.8, fs, ink);
+  if (inner > 50) { kicker(o, cx, cy - inner * 0.06 - fs * 0.95, Math.max(8.5, fs * 0.45), inner * 1.2, T); const w = inner * 1.35; words(r && r.hl && !leaf ? r.hl : text, cx - w / 2, cy + inner * 0.1, w, inner * 0.5, Math.min(14, Math.max(9, inner * 0.08)), soft, 'center'); }
+  if (inner > 60) { const list = o.chain.length ? o.chain : o.dv; if (list.length) M.row(list, cx, cy + inner * 0.72, clamp(inner * 0.1, 9, 15), T, !!o.chain.length); }
+  M.badges(o, cx, cy, br, T);
 }
+const kicker = (o, x, y, px, maxW, T) => FA.marks.kicker(o, x, y, px, maxW, T);
 function decorate(d, fr, toS, T) { // the toolkit's own marks: an axis, a winding path, a ring
   if (!d) return; const [x, y, w] = toS(fr); g.save(); g.strokeStyle = rgba(T.tx2, 0.45); g.lineWidth = Math.max(1, Math.min(3, w / 400));
   if (d.kind === 'timeline') { g.beginPath(); g.moveTo(x + d.x0 * w, y + d.y * w); g.lineTo(x + d.x1 * w, y + d.y * w); g.stroke(); }
@@ -609,7 +656,7 @@ const VIEWS = [['dynamic', 'Dynamic'], ['circles', 'Circles'], ['grid', 'Grid'],
 function renderBar() {
   const bar = document.querySelector('#forms'); if (!bar) return;
   const ms = S.vid && A.recs[S.vid] ? metricsHere() : BASE_METRICS, mk = S.vid && A.recs[S.vid] ? metricKey() : P.metric;
-  bar.innerHTML = `<div class="seg" role="group" aria-label="View">${VIEWS.map(([v, l]) => `<button type="button" data-f="${v}" aria-pressed="${S.mode === v}" title="${FA.esc(HINT[v])}">${l}</button>`).join('')}</div>`
+  bar.innerHTML = `<div class="seg" role="group" aria-label="View">${VIEWS.map(([v, l]) => `<button type="button" data-f="${v}" aria-pressed="${S.mode === v}" title="${FA.esc(HINT[v])}">${FA.icon.svg(v === 'branch' ? 'branches' : v)}<span>${l}</span></button>`).join('')}</div>`
     + `<label class="sizeby"><span class="cap">Size by</span><select id="sizeby" aria-label="Size by">${ms.map(([v, l, d]) => `<option value="${FA.esc(v)}" title="${FA.esc(d)}" ${v === mk ? 'selected' : ''}>${FA.esc(l)}</option>`).join('')}</select></label>`;
 }
 document.addEventListener('click', (e) => {

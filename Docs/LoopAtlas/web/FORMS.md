@@ -201,9 +201,8 @@ Shombith is porting the atlas to froglet.games; this is the website's view layer
 
 1. **It deploys on merge.** Nothing to set up: `atlas-site.yml` builds and deploys on the push to bleeding-edge. The
    votes need no migration (they are documents in the existing `docs` table under `atlas/viewvotes/`).
-2. **Depth.** Your Depth view is untouched and still opens with `#m=depth`, but the bar shows the four views and
-   Dynamic is the default. Whether Depth's glass look becomes Circles' look, or Depth goes in the bar as a fifth, is
-   for you and Garrett; the engine draws through `content()` in `forms.js`, so a new look is one function.
+2. **Depth.** Retired (Shombith, 2026-12-13: follow Garrett's design, with our look). The four views now draw with
+   icons on the tree (`js/icons.js`, `js/marks.js`; WEBSITE.md "Icons on the tree"), through `content()` as planned.
 3. **Calm by rule still holds.** No counts or big numbers were added. The only new text on the map is the names,
    headlines and words that the semantic zoom already chose; the bar is one small strip.
 4. **Open items**, in order of value:
