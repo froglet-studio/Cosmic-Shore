@@ -58,6 +58,30 @@ namespace CosmicShore.Gameplay
         [Tooltip("The prism volume it must eat to grow one prism and step up a rung (16 is one nominal prism).")]
         [SerializeField, Min(1f)] float growthVolume = 16f;
 
+        [Header("Lifecycle (Garrett, 2026-12-13: grow, starve, merge and split instead of breeding)")]
+        [Tooltip("Seconds without a meal before it sheds one prism, and again after each such span while it goes " +
+                 "hungry; each shed is a step down. It never sheds its last prism: a one-prism shapeshifter waits to " +
+                 "eat. 0: it never starves.")]
+        [SerializeField, Min(0f)] float starveSeconds = 45f;
+
+        [Tooltip("Prism volume it must EAT to mint one new crystal (16 is one nominal prism). Mass it gains by a merge " +
+                 "mints nothing. A split spends one minted crystal: the child's heart.")]
+        [SerializeField, Min(1f)] float mintVolume = 64f;
+
+        [Tooltip("Seconds between looks at its school for a merge or a split (ShapeshifterKin).")]
+        [SerializeField, Min(0.5f)] float kinSeconds = 4f;
+
+        [Tooltip("It merges with a like-sized companion when its like-sized company is more than this times the " +
+                 "company its size keeps (ten small ones, two large).")]
+        [SerializeField, Min(1f)] float crowdedAt = 1.5f;
+
+        [Tooltip("It splits in two (spending a minted crystal; two prisms or more) when its like-sized company is less " +
+                 "than this times the company its size keeps.")]
+        [SerializeField, Range(0f, 1f)] float sparseAt = 0.5f;
+
+        [Tooltip("How near a merge partner must be, a multiple of the two bodies' reaches added.")]
+        [SerializeField, Min(1f)] float mergeReach = 2f;
+
         ShapeshifterBody _body;
         ShapeshifterLibrary _lib;
 
@@ -74,6 +98,20 @@ namespace CosmicShore.Gameplay
         readonly List<HealthPrism> _freed = new();
         float _restUntil, _bank;
         bool _leaving, _built;
+
+        // the lifecycle: when it last ate, what it has eaten toward its next crystal, the crystals it has minted and not
+        // spent, its next look at its school, and (a split's child only) the parent's prisms it is born with
+        const int MostMinted = 4;
+        float _lastFed, _towardMint, _nextKin;
+        int _minted;
+        bool _settle;
+        List<HealthPrism> _adopt;
+
+        /// <summary>Crystals it has minted by eating and not yet spent on a split.</summary>
+        public int Minted => _minted;
+
+        /// <summary>Its live body prisms.</summary>
+        public int PrismCount => _body?.PrismCount ?? 0;
 
         /// <summary>The form it rests at or is leaving (an index into the library), -1 before it is built.</summary>
         public int Form => _body != null ? _body.Form : -1;
@@ -105,7 +143,11 @@ namespace CosmicShore.Gameplay
             // The base seated each prism at its PREFAB's size (HealthBlock is one size); a seat has its own.
             for (int i = 0; i < _body.PrismCount; i++) Size(i);
             _restUntil = Time.time + Random.Range(restSeconds.x, restSeconds.y);
+            _lastFed = Time.time;
+            _nextKin = Time.time + kinSeconds * (1f + Random.value);
             JoinSchool();
+            // a split's child seats the prisms it was given once its element is rolled (after Initialize)
+            _settle = _body.PrismCount > 0 && _body.SeatSize(0) == Vector3.zero;
         }
 
         /// <summary>How far its body reaches from its heart right now, in world units: the form's reach at its
@@ -202,7 +244,8 @@ namespace CosmicShore.Gameplay
 
             int lo = Mathf.Clamp(Mathf.Min(bornWithPrisms.x, bornWithPrisms.y), 1, 20);
             int hi = Mathf.Clamp(Mathf.Max(bornWithPrisms.x, bornWithPrisms.y), lo, 20);
-            int form = RandomBody(Random.Range(lo, hi + 1));
+            bool adopting = _adopt is { Count: > 0 };
+            int form = RandomBody(adopting ? Mathf.Clamp(_adopt.Count, 1, 20) : Random.Range(lo, hi + 1));
             if (form < 0)
             {
                 CSDebug.LogError($"{nameof(ShapeshifterFauna)} on {name}: the library has no body of {lo} to {hi} prisms.");
@@ -211,10 +254,20 @@ namespace CosmicShore.Gameplay
 
             _body = new ShapeshifterBody(shapes, skin, body);
             _body.Rest(form);
-            var seats = _lib.Forms[form].Prisms;
-            for (int i = 0; i < seats.Length; i++)
-                _body.AddPrism(_body.SeatAt(form, i));
-            _body.SeatAtRest();
+            if (adopting)
+            {
+                // a split's child: the parent's prisms, where they are; SettleAdopted rides them to their seats
+                for (int i = 0; i < _adopt.Count; i++)
+                    if (_adopt[i] && !_adopt[i].destroyed) _body.Adopt(_adopt[i]);
+            }
+            else
+            {
+                var seats = _lib.Forms[form].Prisms;
+                for (int i = 0; i < seats.Length; i++)
+                    _body.AddPrism(_body.SeatAt(form, i));
+                _body.SeatAtRest();
+            }
+            _adopt = null;
             _built = true;
             return true;
         }
@@ -326,6 +379,12 @@ namespace CosmicShore.Gameplay
                 return;
             }
             if (!IsSimAuthority) return;
+            if (_settle)
+            {
+                _settle = false;
+                SettleAdopted();
+                return;
+            }
 
             // At rest. What happened during the last change comes first: the body must match its prism count.
             int live = _body.PrismCount;
@@ -347,6 +406,16 @@ namespace CosmicShore.Gameplay
                     Grow(up);
                     return;
                 }
+            }
+
+            // Starve: a long hunger sheds one prism, and the body steps down when it next rests.
+            if (Starve(live)) return;
+
+            // Merge or split, by how crowded its school is.
+            if (Time.time >= _nextKin)
+            {
+                _nextKin = Time.time + kinSeconds;
+                if (Kin(live)) return;
             }
 
             // Drift to a neighbour of the same count.
@@ -377,8 +446,144 @@ namespace CosmicShore.Gameplay
         protected override void OnFed(float volume)
         {
             if (_leaving) return;
+            volume = Mathf.Max(0f, volume);
+            _lastFed = Time.time;
             // no more than a full ladder's worth is ever banked
-            _bank = Mathf.Min(_bank + Mathf.Max(0f, volume), growthVolume * 20f);
+            _bank = Mathf.Min(_bank + volume, growthVolume * 20f);
+            // a crystal is minted only from what it eats (Garrett, 2026-12-13)
+            _towardMint += volume;
+            while (_towardMint >= mintVolume && _minted < MostMinted)
+            {
+                _towardMint -= mintVolume;
+                _minted++;
+            }
+            if (_minted >= MostMinted) _towardMint = Mathf.Min(_towardMint, mintVolume);
+        }
+
+        // ── The lifecycle (Garrett, 2026-12-13) ──────────────────────────────────────────────────────────────────
+        // "when shapeshifters starve they should only loose one prism at a time while starving, and grow prisms while
+        // consuming. both of these triggering a shift to a new form. shape shifter grow instead of breeding. they can
+        // split and merge as well. when their count is too high they merge, too low and they split ... new crystals are
+        // only minted after consuming prisms. otherwise mergers and splits should result in the same or fewer crystals
+        // on the new form which results in excess crystals becoming active lime crystals."
+
+        /// <summary>A hunger of <see cref="starveSeconds"/> sheds one prism (left where it is, as a skeleton: its mass
+        /// stays in the cell). True when it shed one.</summary>
+        bool Starve(int live)
+        {
+            if (starveSeconds <= 0f || Time.time - _lastFed < starveSeconds) return false;
+            _lastFed = Time.time;           // the next prism goes one more hunger from now
+            if (live <= 1) return false;    // never the last: a one-prism shapeshifter waits to eat
+            var hp = _body.PrismAt(live - 1);
+            _body.Remove(hp);
+            if (hp && !hp.destroyed) hp.LeaveAsSkeleton(cell ? cell.transform : null, recycleWhenDestroyed: true);
+            CacheBodyPrisms();
+            return true;
+        }
+
+        /// <summary>Merge or split, by how many like-sized companions its school holds (<see cref="ShapeshifterKin"/>).</summary>
+        bool Kin(int live)
+        {
+            if (!_schooling) return false;
+            Snapshot();
+            if (_seat < 0 || _seat >= s_count || s_school[_seat] != this) return false;
+            float reach = s_swimmers[_seat].Reach;
+            int company = ShapeshifterKin.Company(s_swimmers, s_count, _seat, s_small, s_large);
+            int wanted = ShapeshifterKin.Wanted(reach, s_small, s_large);
+            return ShapeshifterKin.Judge(company, wanted, crowdedAt, sparseAt) switch
+            {
+                ShapeshifterKin.Verdict.Merge => TryMerge(live),
+                ShapeshifterKin.Verdict.Split => TrySplit(live),
+                _ => false,
+            };
+        }
+
+        /// <summary>
+        /// Fuse with the nearest like-sized companion at rest whose prisms and this one's are twenty or fewer: the
+        /// companion is devoured into this body (its prisms implode into this heart and are banked, so this body grows
+        /// them back one rung at a time) and its heart, the crystal the new body has no use for, is freed as an active
+        /// lime crystal. Its unspent minted crystals come with it. Mass gained this way mints nothing.
+        /// </summary>
+        bool TryMerge(int live)
+        {
+            if (live >= 20 || IsPredationImmune) return false;
+            var me = s_swimmers[_seat];
+            ShapeshifterFauna best = null;
+            float bestSq = float.MaxValue;
+            for (int j = 0; j < s_count; j++)
+            {
+                if (j == _seat) continue;
+                var o = s_swimmers[j];
+                var other = s_school[j];
+                if (o.School != me.School || !other || other._leaving || other._body == null || other._body.Changing) continue;
+                if (other.IsPredationImmune || live + other.PrismCount > 20) continue;
+                if (ShapeshifterSchool.Likeness(me.Reach, o.Reach) < ShapeshifterKin.LikeEnough) continue;
+                float dx = o.X - me.X, dy = o.Y - me.Y, dz = o.Z - me.Z, sq = dx * dx + dy * dy + dz * dz;
+                float r = mergeReach * (me.Reach + o.Reach);
+                if (sq <= r * r && sq < bestSq) { bestSq = sq; best = other; }
+            }
+            if (!best) return false;
+
+            int got = best.PrismCount;
+            int minted = best._minted;
+            // Predated drops its heart first (Fauna.Die: every lifeform drops its crystal), and its body implodes here
+            if (!best.Predated(name, transform)) return false;
+            _bank = Mathf.Min(_bank + got * growthVolume, growthVolume * 20f);
+            _minted = Mathf.Min(MostMinted, _minted + minted);
+            return true;
+        }
+
+        /// <summary>
+        /// Split in two: half its prisms (rounded down) leave this body and are the body of a new shapeshifter born
+        /// beside it, whose heart is one crystal this one minted by eating. Without a minted crystal it cannot split
+        /// (a split never makes a crystal), and not past its species' cap in this cell.
+        /// </summary>
+        bool TrySplit(int live)
+        {
+            if (_minted <= 0 || live < 2 || !IsSimAuthority) return false;
+            var config = SourceConfig;
+            var host = HostCell;
+            if (!config || !host || host.IsFaunaAtCap(config) || config.FaunaPrefab is not ShapeshifterFauna prefab) return false;
+
+            int k = live / 2;
+            var given = new List<HealthPrism>(k);
+            for (int i = 0; i < k; i++)
+            {
+                var hp = _body.PrismAt(_body.PrismCount - 1);
+                _body.Remove(hp);
+                if (!hp || hp.destroyed) continue;
+                // it stops being this body's tissue (spindle, lifeform and owner links dropped) before the child takes it
+                hp.LeaveAsSkeleton(host.transform);
+                given.Add(hp);
+            }
+            CacheBodyPrisms();
+            if (given.Count == 0) return false;
+
+            var born = Instantiate(prefab, transform.position, transform.rotation);
+            born._adopt = given;
+            born.domain = domain;
+            born.Goal = Goal;
+            if (born is ISpeciesDataOverride worldData) worldData.BindSpeciesData(config);
+            born.Initialize(host);
+            born.AssignLineage(host, config);
+            host.RegisterSpawnedObject(born.gameObject);
+            FaunaNetworkSync.ServerSpawn(born);
+            _minted--;
+            return true;
+        }
+
+        /// <summary>A split's child rides the prisms it was given to the seats of its form: a change to a neighbour of
+        /// the same count (nothing pops), or, with none, straight onto the seats.</summary>
+        void SettleAdopted()
+        {
+            if (_body == null || _body.Changing) return;
+            bool seated = true;
+            for (int i = 0; i < _body.PrismCount && seated; i++) seated = _body.SeatSize(i) != Vector3.zero;
+            if (seated) return;
+            var f = _lib.Forms[_body.Form];
+            if (f.Side.Length > 0) Change(f.Side[0], f.SideSeconds[0]);
+            else _body.SeatAtRest();
+            for (int i = 0; i < _body.PrismCount; i++) Size(i);
         }
 
         public override void OnBodyPrismExploded(HealthPrism prism, string killerName)

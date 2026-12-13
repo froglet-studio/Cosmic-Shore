@@ -106,6 +106,23 @@ namespace CosmicShore.Gameplay
             return hp;
         }
 
+        /// <summary>
+        /// A prism that was another body's joins this one where it is (a split: the parent's prisms are the child's), on
+        /// no seat until the next change seats it. The owner initialises it as it does every body prism.
+        /// </summary>
+        public void Adopt(HealthPrism hp)
+        {
+            var tr = hp.transform;
+            tr.SetParent(_parent, true);
+            _prisms.Add(hp);
+            _seat.Add(-1);
+            _fromAt.Add(tr.localPosition);
+            _fromFacing.Add(tr.localRotation);
+            _fromOffset.Add(Vector3.zero);
+            _fromVertex.Add(-1);
+            _toOffset.Add(Vector3.zero);
+        }
+
         /// <summary>A prism has left the body (destroyed, or freed): it rides no seat from now on.</summary>
         public void Remove(HealthPrism hp)
         {

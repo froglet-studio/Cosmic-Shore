@@ -65,6 +65,33 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Shapeshifters: the fixing artifact converts them; they starve, grow, merge and split (`claude/shapeshifter-conversion-artifact`, 2026-12-13, Garrett) — REF-COMPILED (player, 0 errors in changed files; a planted error in the new class was reported), MERGE/SPLIT RULE HELD BY HARNESS BAR B13 (13 OF 13), NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** Garrett, 2026-12-13: "make a conversion in game artifact now so that conversion is not a stub", and
+the lifecycle (starve one prism at a time, grow while eating, grow instead of breeding, merge when crowded, split when
+sparse, crystals minted only from eaten prisms, a merge frees the extra crystal as a lime crystal). `ShapeshifterFixer`
+(on `Shapeshifter.prefab`) spills one loose artifact `shapeshifter-fix` (the payload system's `ArtifactPickup`, placeholder
+octahedron) where the shapeshifters swim; a player's vessel takes it with RB, and while it carries it within 60 u of a
+shapeshifter that rests at a real species' form (match 0.9+), 2.5 s converts it (`TryConvert`). `ShapeshifterFauna`: 45 s
+without a meal sheds one prism as a skeleton (never the last); every 64 volume eaten mints a crystal; every 4 s it counts
+its like-sized school (`ShapeshifterKin`): over 1.5 x its size's company it devours a like-sized neighbour (prisms <= 20;
+the neighbour's heart drops as a lime crystal, its prisms regrow here a rung at a time); under 0.5 x, with a minted crystal
+and 2+ prisms, half its prisms leave and become a new shapeshifter's body. Configs: seed floor 1, cap 12 per element.
+
+**Verify in editor.**
+1. Cell Selector > **Shapeshifters**: a small faceted artifact floats near the shapeshifters. Fly to it, RB: it rides
+   your hull. RB again: it is let go where you are (no Ark here).
+2. Carrying it, stay beside a shapeshifter at rest (FrogletTools fauna inspector or `FormName`: a species name such as
+   Shark): within about 2.5 s a real Shark is born there and the shapeshifter is devoured into it, its heart left lime.
+   Without the artifact, nothing converts. An AI vessel never converts.
+3. Do not lay trail for a minute: shapeshifters shed one prism every 45 s and step down a rung each time; none dies of
+   hunger. Lay trail: they eat it and step up.
+4. Merge: a crowd of small ones (spawn more with the seeder or wait for splits) fuses pairwise; each merge leaves one lime
+   crystal and the survivor grows rung by rung. Split: a well-fed one alone divides; the child's prisms ride from the
+   parent to their seats (nothing pops), and the parent steps down.
+5. A split child's prisms take hits, count for its death and are its element's colour (they were the parent's).
+6. Profiler: no new spike; a merge/split look is one 24 x 24 pass every 4 s per shapeshifter.
+
 ### 🔴 Shapeshifters shift a third as often and school by size; big ones stop shoving (`claude/shapeshifter-schools`, 2026-12-13, Garrett) — REF-COMPILED (player, 0 errors in changed files; a planted error in each changed file was reported), SCHOOL HELD BY A HARNESS SIM (12 OF 12 BARS, B12 NEW), NOT COMPILED IN UNITY, NOT PLAYED
 
 **What landed.** Garrett played the Shapeshifters cell (2026-12-13): "shift about 30% as often", groups should "know

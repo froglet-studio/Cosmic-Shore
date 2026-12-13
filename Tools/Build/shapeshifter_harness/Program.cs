@@ -232,6 +232,7 @@ public static class Program
         Bar("B11 element sizes", badScale == 0 && lib.Forms[0].ElementScale(0) == 1f, $"{badScale} bad sizes; the largest change of size along one line is x{mostRatio:0.00}");
 
         School(lib);
+        Kin(lib);
 
         Console.WriteLine(_fail == 0 ? "RESULT: PASS" : $"RESULT: FAIL ({_fail})");
         return _fail == 0 ? 0 : 1;
@@ -354,5 +355,35 @@ public static class Program
                                       && after.sorting < randomPair && after.smallSpeed > after.bigSpeed,
             $"big bodies touch {100f * after.bigOverlap:0.0}% of the time (was {100f * before.bigOverlap:0.0}%), deepest {100f * after.worstPierce:0}%; " +
             $"nearest neighbour's size off by x{Math.Exp(after.sorting):0.00} (any two x{Math.Exp(randomPair):0.00}); small bodies swim {after.smallSpeed:0.0} u/s, large {after.bigSpeed:0.0} u/s");
+    }
+
+    // B13. Merge and split (ShapeshifterKin, as it ships; Garrett, 2026-12-13): a body counts its like-sized company and
+    // fuses when crowded, splits when alone. A tight school of the smallest bodies, more than half again their company,
+    // must merge; one large body alone must split; a body among exactly the company its size keeps must stay; and a
+    // body of very different size is not company.
+    static void Kin(ShapeshifterLibrary lib)
+    {
+        ShapeshifterSchool.SizeRange(lib, out float small, out float large);
+        ShapeshifterKin.Verdict Of(ShapeshifterSchool.Swimmer[] s, int n) =>
+            ShapeshifterKin.Judge(ShapeshifterKin.Company(s, n, 0, small, large), ShapeshifterKin.Wanted(s[0].Reach, small, large), 1.5f, 0.5f);
+        ShapeshifterSchool.Swimmer At(float x, float reach) => new() { X = x, Reach = reach };
+
+        int wantSmall = ShapeshifterKin.Wanted(small, small, large), wantLarge = ShapeshifterKin.Wanted(large, small, large);
+        var crowd = new ShapeshifterSchool.Swimmer[wantSmall * 2 + 1];
+        for (int i = 0; i < crowd.Length; i++) crowd[i] = At(i * small, small);
+        var alone = new[] { At(0f, large), At(1e6f, large) };
+        var even = new ShapeshifterSchool.Swimmer[wantLarge + 1];
+        for (int i = 0; i < even.Length; i++) even[i] = At(i * 2f * large, large);
+        var mixed = new ShapeshifterSchool.Swimmer[wantLarge + 1 + 20];
+        for (int i = 0; i < wantLarge + 1; i++) mixed[i] = At(i * 2f * large, large);
+        for (int i = wantLarge + 1; i < mixed.Length; i++) mixed[i] = At(i * small, small);
+        var crowdV = Of(crowd, crowd.Length);
+        var aloneV = Of(alone, alone.Length);
+        var evenV = Of(even, even.Length);
+        var mixedV = Of(mixed, mixed.Length);
+        Bar("B13 merge and split", crowdV == ShapeshifterKin.Verdict.Merge && aloneV == ShapeshifterKin.Verdict.Split
+                                   && evenV == ShapeshifterKin.Verdict.Stay && mixedV == ShapeshifterKin.Verdict.Stay,
+            $"a crowd of {crowd.Length} small bodies (company {wantSmall}): {crowdV}; a large body alone: {aloneV}; " +
+            $"a large body with its {wantLarge}: {evenV}; the same among 20 small ones: {mixedV}");
     }
 }
