@@ -69,7 +69,7 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void TheStreamFliesLightFaunaBoidsAndShapeshiftersButNotTheVirtualBodies()
+        public void TheStreamFliesLightFaunaBoidsShapeshiftersAndColoniesButNotTheirMembers()
         {
             // The audit's dead-opt-in rule (Audit Stray Network Objects): an opt-in on a class the stream does not fly
             // yet would make guests skip a species their puppets cannot show.
@@ -89,7 +89,8 @@ namespace CosmicShore.Tests
                 Assert.IsTrue(FaunaNetworkSync.StreamFlies(Make<ShapeshifterFauna>()), "the form rides channel 16 (S4)");
                 Assert.IsTrue(FaunaNetworkSync.StreamFlies(Make<ShapeshifterColony>()), "the kaiju's topology rides channel 17 (S4)");
                 Assert.IsFalse(FaunaNetworkSync.StreamFlies(Make<ShapeshifterMember>()), "a member rides its colony's topology, never on its own");
-                Assert.IsFalse(FaunaNetworkSync.StreamFlies(Make<WormFauna>()), "a colony needs its topology on the stream first");
+                Assert.IsTrue(FaunaNetworkSync.StreamFlies(Make<WormFauna>()), "the worm's topology rides channel 17 (S4)");
+                Assert.IsFalse(FaunaNetworkSync.StreamFlies(Make<WormSegmentFauna>()), "a segment rides its colony's topology");
                 Assert.IsFalse(FaunaNetworkSync.StreamFlies(null));
             }
             finally
