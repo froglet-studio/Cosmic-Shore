@@ -33,6 +33,21 @@ Classes in play. Fauna: `LightFauna` (+ `GrownFauna`, `ShapeshifterFauna`), `Boi
 `BreathingCrystalFlora`, `MandelbulbFlora`, `NestedGyroidFlora`, `PhyllotacticFlora`, `PhysarumSclerotium`,
 `SnapTrapFlora`.
 
+## 0.1 Where it stands at integration (2026-12-13, `claude/gracious-johnson-apjdmy` `e58daf48a6`, protocol 53)
+
+| Part | State |
+|---|---|
+| **The lava lamp** | Menu_Main's Cell is a networked cell (S1): NetworkObject, `CellNetworkSync` (host decides the config, `hostDecidesConfig`), `FloraNetworkSync`, `FaunaPopulationSync`. A guest waits for the host's config at boot (10 s fallback) and rebuilds its cell's life from the host's on join and on every swap; a guest's Cell Selector asks the host |
+| Fauna transport | ONE batched stream per cell (S2, `FaunaPopulationSync`): reliable births/deaths/losses/extra state, 12-byte poses at 4 Hz, a full snapshot for a late joiner. No creature prefab carries a NetworkObject |
+| Species naming | `EcologySpeciesCatalog` (310 fauna, 320 flora at stable indices), generated append-only and gated |
+| Fauna opted in | **265 of 310** configs: every `LightFauna`, `GrownFauna`, `Boid`, `BeeFauna` species (S2), the shapeshifters' cell configs and the worm colony (S4) |
+| Flora opted in | **All 320** (S3: `NetworkSynced` defaults on). Placement, domain and element replicate; growth stays each peer's own |
+| Shapeshifters | Form on channel 16, decided by the host, applied by puppets through the same code (S4) |
+| Colonies | The kaiju's and the worm colony's topology on channel 17 (S4) |
+| Virtual-body fauna, toy-released life | **S5, on `claude/ecosync-s5-virtual-fauna`, HELD**: it edits Shombith's Home hub and Toybox lane (`SpawnMatrixToy.cs`, `Microscene.cs`, new `EcologyToyRelay.cs`), so `approvals.py check` exits 2. Yash decides |
+| Bandwidth | About 51 B per creature per second; ~61 KB/s per guest at Wildlife Liberation's cap of 1,198 (computed from the wire structs, not measured) |
+| Verified | `unity_refcompile` 0 errors in project code; catalog, shapeshifter, generated-asset and scene generator checks; the shapeshifter harness. **Not run: a Unity compile, the EditMode suites, any MPPM test** (`Docs/UNITY_VERIFICATION_CHECKLIST.md`, the S1-S4 entries) |
+
 ## 1. The decisions this plan takes (and their tradeoffs)
 
 1. **Fauna move to ONE batched stream per cell, not one NetworkObject each.** Wildlife Liberation alone seeds 519
