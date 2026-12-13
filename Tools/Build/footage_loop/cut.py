@@ -110,11 +110,33 @@ def music_of(recipe):
 FONT = os.path.join(HERE, "..", "..", "..", "Assets", "_Graphics", "Fonts", "ChakraPetch", "ChakraPetch-SemiBold.ttf")
 
 
-def card_image(text, path, w=1920, h=1080):
-    """The end card a brief asks for: its line in the game's own face, letter-spaced, white on black."""
+LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "Assets", "_Graphics", "UI", "Splash",
+                    "poster_logo_cosmic_shore.png")
+
+
+def card_image(text, path, w=1920, h=1080, logo=False):
+    """The end card a brief asks for: its line in the game's own face, letter-spaced, white on black. With logo, the
+    game's own poster logo leads and the line sits under it (a title card, TG 1.4: title plus one line)."""
     from PIL import Image, ImageDraw, ImageFont
     img = Image.new("RGB", (w, h), (0, 0, 0))
     d = ImageDraw.Draw(img)
+    if logo and os.path.exists(LOGO):
+        lg = Image.open(LOGO).convert("RGBA")
+        lw = int(w * 0.42)
+        lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
+        img.paste(lg, ((w - lw) // 2, int(h * 0.26)), lg)
+        size = 54
+        while size > 24:
+            font = ImageFont.truetype(FONT, size)
+            spaced = " ".join(text) if len(text) <= 14 else text
+            box = d.textbbox((0, 0), spaced, font=font)
+            if box[2] - box[0] <= w * 0.6:
+                break
+            size -= 4
+        x = (w - (box[2] - box[0])) / 2 - box[0]
+        d.text((x, int(h * 0.26) + lg.height + int(h * 0.07)), spaced, font=font, fill=(225, 225, 245))
+        img.save(path)
+        return path
     size = 120
     while size > 30:
         font = ImageFont.truetype(FONT, size)
@@ -133,6 +155,75 @@ def card_image(text, path, w=1920, h=1080):
 def fit(shot, want):
     have = set(shot.get("elements", [])) | set(shot.get("tags", []))
     return len(have & set(want))
+
+
+def peak_time(seg, length, lo=0.3):
+    """The frame where the picture changes most (an impact, a break), by luma difference, after the first lo s."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", seg, "-vf", "signalstats,metadata=print:key=lavfi.signalstats.YDIF:file=-",
+                        "-f", "null", "-"], capture_output=True, text=True).stdout
+    best, t, bt = -1.0, None, None
+    for line in r.splitlines():
+        if line.startswith("frame:"):
+            t = float(line.split("pts_time:")[1]) if "pts_time:" in line else None
+        elif "YDIF=" in line and t is not None and lo <= t <= length - 0.3:
+            v = float(line.split("=")[1])
+            if v > best:
+                best, bt = v, t
+    return bt
+
+
+def hitstop(seg, length, hold, path):
+    """Hit-stop on the impact (Lethal League Blaze, TG 1.6): the impact frame holds for `hold` s with a flash and a
+    small zoom kick, then play resumes; the segment keeps its length so the cut stays on the beat."""
+    tp = peak_time(seg, length)
+    if tp is None:
+        return seg
+    f1 = 1.0 / OUT_FPS
+    fc = (f"[0:v]split=3[a][f][b];[a]trim=0:{tp:.4f},setpts=PTS-STARTPTS,setsar=1[a1];"
+          f"[f]trim={tp:.4f}:{tp + f1:.4f},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={hold:.3f},"
+          f"scale=iw*1.07:-2,crop={OUT_W}:{OUT_H},setsar=1,eq=brightness=0.18:contrast=1.15[f1];"
+          f"[b]trim=start={tp + hold:.4f},setpts=PTS-STARTPTS,setsar=1[b1];[a1][f1][b1]concat=n=3:v=1:a=0,format=yuv420p[v]")
+    run(["ffmpeg", "-v", "error", "-y", "-i", seg, "-filter_complex", fc, "-map", "[v]", "-t", f"{length:.3f}",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", path])
+    return path
+
+
+def climax_freeze(seg, length, hold, path):
+    """The climax STOPS (TG 1.3): the last gameplay shot ends on a held frame with a white flash, so the title lands on
+    silence (pair with hole_s). The held frame replaces the shot's tail, keeping the length."""
+    end = max(0.2, length - hold)
+    fc = (f"[0:v]split=2[a][f];[a]trim=0:{end:.4f},setpts=PTS-STARTPTS[a1];"
+          f"[f]trim={end - 1.0 / OUT_FPS:.4f}:{end:.4f},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={hold:.3f},"
+          f"fade=t=in:st=0:d=0.12:color=white,eq=saturation=0.6[f1];[a1][f1]concat=n=2:v=1:a=0,format=yuv420p[v]")
+    run(["ffmpeg", "-v", "error", "-y", "-i", seg, "-filter_complex", fc, "-map", "[v]", "-t", f"{length:.3f}",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", path])
+    return path
+
+
+def has_audio(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0",
+                        path], capture_output=True, text=True)
+    return bool(r.stdout.strip())
+
+
+def sfx_segment(shot, a, b, length, src_len, path):
+    """The take's own game audio for one cut segment (slowed with the picture), or silence when the take has none.
+    Returns (path, had_audio, length)."""
+    if has_audio(shot["src"]):
+        slow = length / max(0.001, src_len)
+        tempo = []
+        r = 1.0 / slow
+        while r < 0.5:
+            tempo.append("atempo=0.5")
+            r /= 0.5
+        tempo.append(f"atempo={r:.4f}")
+        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", shot["src"], "-vn",
+             "-af", ",".join(tempo + ["aresample=48000", f"apad=whole_dur={length:.3f}"]), "-t", f"{length:.3f}",
+             "-ac", "2", "-c:a", "pcm_s16le", path])
+        return (path, True, length)
+    run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-t", f"{length:.3f}", "-i", "anullsrc=r=48000:cl=stereo",
+         "-c:a", "pcm_s16le", path])
+    return (path, False, length)
 
 
 def cast_score(shot, want, med, beat=None):
@@ -158,17 +249,21 @@ def plan_beats(pool, recipe, music):
     card_s = cut.get("card_s", 2.5)
     total = min((lo + hi) / 2, music["duration_s"]) - card_s
     s_lo, s_hi = br.get("pace", {}).get("shot_s", [2.0, 4.0])
-    used, items = set(), []
+    used, items, used_src = set(), [], set()
     for bt in br["beats"]:
         budget = bt["share"] * total
         while budget > s_lo * 0.75:
             cands = [x for x in game if x["id"] not in used and x["end"] - x["start"] >= s_lo]
+            if cut.get("one_per_source"):                  # TG 1.4: never the same thing twice; one shot per take
+                fresh = [x for x in cands if x["src"] not in used_src]
+                cands = fresh or cands
             if not cands:
                 break
             pick = max(cands, key=lambda x: cast_score(x, bt["want"], med, bt.get("name")))
             length = min(s_hi, budget, pick["end"] - pick["start"])
             length = max(beat, np.floor(length / beat + 1e-6) * beat)
             used.add(pick["id"])
+            used_src.add(pick["src"])
             items.append({"shot": pick, "length": float(length), "beat": bt["name"],
                           "mode": "peak" if (not items or "blast" in bt["want"] or "destruction" in bt["want"]) else "center"})
             budget -= length
@@ -279,7 +374,7 @@ def render(pool, recipe, out_dir):
             if i["shot"]["motion"] >= cutoff:
                 i["shot"] = dict(i["shot"], _slowmo=cut.get("factor", 2))
     tmp = tempfile.mkdtemp(prefix="fl_cut_", dir=out_dir)
-    segs, shots, t = [], [], 0.0
+    segs, shots, t, sfx_segs = [], [], 0.0, []
     for k, it in enumerate(items):
         s = it["shot"]
         src_len = it["length"] / s.get("_slowmo", 1)
@@ -288,12 +383,18 @@ def render(pool, recipe, out_dir):
         run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", s["src"],
              "-vf", seg_filter(s, cut, it["length"], src_len), "-t", f"{it['length']:.3f}", "-an",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", seg])
+        if cut.get("hitstop") and set(s.get("elements", [])) & {"destruction", "pvp"}:
+            seg = hitstop(seg, it["length"], cut["hitstop"], os.path.join(tmp, f"seg{k:02d}h.mp4"))
+        if cut.get("climax_freeze") and k == len(items) - 1:
+            seg = climax_freeze(seg, it["length"], cut["climax_freeze"], os.path.join(tmp, f"seg{k:02d}c.mp4"))
         segs.append(seg)
+        if cut.get("sfx"):
+            sfx_segs.append(sfx_segment(s, a, b, it["length"], src_len, os.path.join(tmp, f"sfx{k:02d}.wav")))
         shots.append({"start": round(t, 3), "end": round(t + it["length"], 3), "kind": "gameplay", "beat": it.get("beat"),
                       "pool_id": s["id"], "src_in": round(a, 3), "src_out": round(b, 3)})
         t += it["length"]
     if cut.get("card_text") and card_s > 0:
-        png = card_image(cut["card_text"], os.path.join(tmp, "card.png"))
+        png = card_image(cut["card_text"], os.path.join(tmp, "card.png"), logo=bool(cut.get("card_logo")))
         seg = os.path.join(tmp, "card.mp4")
         run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", "60", "-t", f"{card_s:.3f}", "-i", png,
              "-vf", f"fade=t=in:st=0:d=0.25,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", seg])
@@ -334,9 +435,27 @@ def render(pool, recipe, out_dir):
                   f"offset={js['target_offset']}:linear=true")
         af.append("aresample=48000")
     out = os.path.join(out_dir, "cut.mp4")
-    run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-ss", f"{phase:.3f}", "-t", f"{t:.3f}", "-i", music_src,
-         "-map", "0:v", "-map", "1:a", "-af", ",".join(af), "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
-         "-shortest", out])
+    if sfx_segs and any(x[1] for x in sfx_segs):
+        # game sound under the music: the music ducks when the game hits (sidechain), then the mix is mastered.
+        # An SFX layer is only as real as the takes: a take with no audio stream contributes silence.
+        card_sil = os.path.join(tmp, "sfx_card.wav")
+        run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-t", f"{max(0.01, t - sum(x[2] for x in sfx_segs)):.3f}",
+             "-i", "anullsrc=r=48000:cl=stereo", card_sil])
+        sl = os.path.join(tmp, "sfx_list.txt")
+        open(sl, "w").write("".join(f"file '{x[0]}'\n" for x in sfx_segs) + f"file '{card_sil}'\n")
+        sfx = os.path.join(tmp, "sfx.wav")
+        run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", sl, "-c", "pcm_s16le", sfx])
+        gain = cut.get("sfx_gain", 1.0)
+        fc = (f"[1:a]aresample=48000,asplit=2[m][m2];[2:a]volume={gain},asplit=2[s][sk];"
+              f"[m][sk]sidechaincompress=threshold=0.05:ratio=4:attack=5:release=250[md];"
+              f"[md][s]amix=inputs=2:normalize=0,{','.join(af)}[a]")
+        run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-ss", f"{phase:.3f}", "-t", f"{t:.3f}", "-i", music_src,
+             "-i", sfx, "-filter_complex", fc.replace("asplit=2[m][m2]", "anull[m]"), "-map", "0:v", "-map", "[a]",
+             "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", out])
+    else:
+        run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-ss", f"{phase:.3f}", "-t", f"{t:.3f}", "-i", music_src,
+             "-map", "0:v", "-map", "1:a", "-af", ",".join(af), "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
+             "-shortest", out])
     json.dump({"shots": shots, "recipe_cut": cut, "music_phase_s": phase}, open(os.path.join(out_dir, "shots.json"), "w"),
               indent=1)
     shutil.rmtree(tmp, ignore_errors=True)        # the project mount can refuse rmdir; a leftover temp dir is harmless

@@ -504,15 +504,17 @@
    "cost": 1,
    "prior": 0.5,
    "targets": [
+    "sfx_mix",
+    "j_impact",
     "j_premium",
     "climax_hole"
    ],
    "variants": [
     {
-     "director": "one real-time take with game audio for every PvP, destruction and boost shot (SFX layer)"
+     "director": "capture game audio with every take (Unity Recorder audio track / FMOD master), so the cut can lay real impacts, breaks and boosts under the music"
     }
    ],
-   "hypothesis": "Real impacts under the music make the action physical."
+   "hypothesis": "Real impacts under the music make the action physical; a music bed alone reads as a slideshow (TG 1.5)."
   },
   {
    "id": "s_hud_off",
@@ -658,6 +660,107 @@
    ],
    "learned_from": "E010 (2026-12-09): the reel's own 45 s audio bed caps every cut at 45 s, so new footage was cut off",
    "hypothesis": "Cutting to the full song lifts the 45 s cap so the cut can reach the 60-90 s Steam slot."
+  },
+  {
+   "id": "c_sfx_layer",
+   "layer": "cut",
+   "cost": 1,
+   "prior": 0.6,
+   "targets": [
+    "sfx_mix",
+    "j_impact"
+   ],
+   "variants": [
+    {
+     "sfx": true,
+     "sfx_gain": 1.0
+    },
+    {
+     "sfx": true,
+     "sfx_gain": 0.6
+    }
+   ],
+   "hypothesis": "Lay each take's own game audio under the music, with the music ducking on hits.",
+   "needs_footage": "takes with an audio stream (s_audio_take)",
+   "learned_from": "Garrett 2026-12-13: far from shipped quality; the cut had music only"
+  },
+  {
+   "id": "c_title_card",
+   "layer": "cut",
+   "cost": 1,
+   "prior": 0.6,
+   "targets": [
+    "j_text",
+    "j_arc"
+   ],
+   "variants": [
+    {
+     "card_logo": true,
+     "card_s": 3.0
+    }
+   ],
+   "hypothesis": "End on the game's logo with the line under it, not plain text on black (TG 1.4: title plus one line).",
+   "learned_from": "Garrett 2026-12-13: far from the quality we need; ship-bar critic"
+  },
+  {
+   "id": "c_climax_stop",
+   "layer": "cut",
+   "cost": 1,
+   "prior": 0.5,
+   "targets": [
+    "j_arc",
+    "climax_hole"
+   ],
+   "variants": [
+    {
+     "climax_freeze": 0.5,
+     "hole_s": 0.6
+    },
+    {
+     "climax_freeze": 0.8,
+     "hole_s": 0.9
+    }
+   ],
+   "hypothesis": "The climax stops: the last shot freezes on a flash and the music drops out, so the title lands (TG 1.3).",
+   "learned_from": "Garrett 2026-12-13: far from the quality we need; ship-bar critic"
+  },
+  {
+   "id": "c_hitstop",
+   "layer": "cut",
+   "cost": 1,
+   "prior": 0.5,
+   "targets": [
+    "j_impact",
+    "j_destruction",
+    "j_pvp"
+   ],
+   "variants": [
+    {
+     "hitstop": 0.12
+    },
+    {
+     "hitstop": 0.2
+    }
+   ],
+   "hypothesis": "Hold the impact frame with a flash and a zoom kick so hits land (Lethal League Blaze).",
+   "learned_from": "Garrett 2026-12-13: far from the quality we need; ship-bar critic"
+  },
+  {
+   "id": "c_variety",
+   "layer": "cut",
+   "cost": 1,
+   "prior": 0.55,
+   "targets": [
+    "j_variety",
+    "j_premium"
+   ],
+   "variants": [
+    {
+     "one_per_source": true
+    }
+   ],
+   "hypothesis": "One shot per take, so nothing is shown twice (TG 1.4).",
+   "learned_from": "Garrett 2026-12-13: far from the quality we need; ship-bar critic"
   }
  ]
 }

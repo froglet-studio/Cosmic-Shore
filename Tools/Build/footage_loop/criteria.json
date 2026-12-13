@@ -1,5 +1,5 @@
 {
- "about": "The bar a Cosmic Shore video must pass. Each criterion comes from the trailer taste guide (TG) or the footage critique's ten tests (FC). 'measured' ones are computed from the file by measure.py; 'judged' ones are answered by a critic (a Claude session) looking at the judging packet judge.py builds, on a 0-3 scale with written anchors. A 'gate' must pass before anyone outside sees the video; 'guard' criteria catch a change that makes things look cheaper and veto it even when the targeted criterion improved.",
+ "about": "The bar a Cosmic Shore video must pass. Each criterion comes from the trailer taste guide (TG) or the footage critique's ten tests (FC). 'measured' ones are computed from the file by measure.py; 'judged' ones are answered by a critic (a Claude session) looking at the judging packet judge.py builds, on a 0-3 scale with written anchors. A 'gate' must pass before anyone outside sees the video; 'guard' criteria catch a change that makes things look cheaper and veto it even when the targeted criterion improved. 2026-12-13: judged credit is steep (2 earns 0.35, only 3 earns full credit) and the bar is every judged test at 3 and every gate passing; a reel is reported by its gaps to that bar, never by its win over our own last reel.",
  "slot": {
   "name": "steam-gameplay",
   "duration_s": [
@@ -411,13 +411,78 @@
    "kind": "judged",
    "gate": true,
    "weight": 3,
-   "source": "Garrett: 'higher quality or cheaper looking'",
+   "source": "Garrett 2026-12-13: 'far from the quality we need'; anchors tied to shipped trailers (taste guide 1.6)",
    "question": "Frame for frame, would this pass for a shipped indie trailer, or does it look cheap?",
    "anchors": [
-    "0 amateur",
-    "1 hobby project",
-    "2 close, with visible cheap tells",
-    "3 store-ready"
+    "0 amateur: a stranger would guess a student project",
+    "1 hobby: clearly unfinished (pale unlit hulls, clutter, overlay patterns, flat effects)",
+    "2 close: one or two cheap tells a viewer would notice",
+    "3 store-ready: any frame could sit in the Lethal League Blaze, Tetris Effect or Rocket League announce trailer without standing out"
+   ]
+  },
+  {
+   "id": "sfx_mix",
+   "kind": "recipe",
+   "gate": true,
+   "weight": 3,
+   "source": "TG 1.5: game SFX make the action physical; every impact is a sound (Thumper)",
+   "key": "sfx",
+   "explain": "The cut carries game sound effects (hits, breaks, boosts) mixed with the music, not a music bed alone."
+  },
+  {
+   "id": "j_arc",
+   "kind": "judged",
+   "gate": true,
+   "weight": 3,
+   "source": "TG 1.3 five-beat shape; Cauller: no arc reads flat",
+   "question": "Does it follow cold open, introduce one mechanic, escalate (faster cuts, bigger stakes), a climax that STOPS (freeze, silence, hard cut), then title and one call to action?",
+   "anchors": [
+    "0 a montage of clips in any order",
+    "1 one or two beats present",
+    "2 the shape is there but the climax does not stop or there is no call to action",
+    "3 every beat lands; the climax stops and the title lands on it"
+   ]
+  },
+  {
+   "id": "j_impact",
+   "kind": "judged",
+   "gate": true,
+   "weight": 3,
+   "source": "TG 1.6 Lethal League Blaze: hit-stop, freeze frames, music-locked cuts",
+   "question": "When something hits or breaks, does it LAND: hit-stop or freeze, camera kick, flash, debris that reads as heavy?",
+   "anchors": [
+    "0 hits pass by unnoticed",
+    "1 things break but nothing lands",
+    "2 one moment lands",
+    "3 every key hit lands with stop, kick or flash"
+   ]
+  },
+  {
+   "id": "j_variety",
+   "kind": "judged",
+   "gate": true,
+   "weight": 2,
+   "source": "TG 1.4: never show the same thing more than three times; Loot River: each shot a different nuance",
+   "question": "Does every shot show something new (a different vessel, place, mechanic or scale), with nothing shown more than three times?",
+   "anchors": [
+    "0 the same kind of shot over and over",
+    "1 a few kinds, repeated",
+    "2 mostly new, one repeat",
+    "3 every shot adds something"
+   ]
+  },
+  {
+   "id": "j_reference",
+   "kind": "judged",
+   "gate": true,
+   "weight": 4,
+   "source": "Garrett 2026-12-13: judge against the bar a customer trailer must clear, not against our own last reel",
+   "question": "Picture the best 5 seconds of this reel cut into the Lethal League Blaze, Tetris Effect or Rocket League announce trailer. Would a viewer notice the join?",
+   "anchors": [
+    "0 it would look like a different, amateur game",
+    "1 obviously weaker: flat light, clutter, no sound punch",
+    "2 close, a careful viewer would notice",
+    "3 seamless"
    ]
   }
  ]

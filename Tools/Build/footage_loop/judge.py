@@ -124,6 +124,16 @@ def packet(it_dir):
              "Read every sheet in this folder (open.jpg is the first 3 s; shotsN.jpg has three frames per shot:",
              "start, middle, end, at phone size). Use the footage critique's ten tests. Answer each question on its",
              "0-3 anchors and name the shot and time that decides it. Do not look up what changed or why.", "",
+             "## Calibration (read before scoring)", "",
+             "- Score against a shipped trailer, never against our earlier reels. 3 means the frame or beat could sit in",
+             "  the Lethal League Blaze, Tetris Effect or Rocket League announce trailer without standing out.",
+             "- Be the store reviewer who rejects nine trailers in ten. When torn between two scores, take the lower.",
+             "- Any cheap tell visible in a shot caps that shot's per-shot score at 1: pale or unlit hulls, transparent",
+             "  shield bubbles hiding the subject, the hex overlay or lattice clutter behind the subject, flat 2D shards,",
+             "  a subject under a tenth of the frame, the same shot seen before.",
+             "- j_premium is never higher than the weakest third of the shots.",
+             "- Known verdicts to anchor on: story-night-2026-11-15 is 'still amateurish' (j_premium 0-1); EVERY TRAIL",
+             "  TELLS A TALE 011 (2026-12-12) is 'far from the quality we need' (j_premium 1). Both are Garrett's words.", "",
              "## Shots (from the cut list, with what the measurement saw)", "",
              "| shot | time | kind | empty share | subject area | motion |", "|---|---|---|---|---|---|"]
     for s in shots:

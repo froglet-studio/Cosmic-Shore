@@ -49,6 +49,11 @@ import cut as cutter  # noqa: E402
 
 # ---------------------------------------------------------------- files
 
+
+# Judged credit is steep: "close, with visible cheap tells" (2) is far from shipped (3). Linear credit let a reel full
+# of 2s score 80+ while Garrett called it "far from the quality we need" (2026-12-13).
+STEEP = {0: 0.0, 1: 0.1, 2: 0.35, 3: 1.0}
+
 def jload(p, default=None):
     return json.load(open(p)) if os.path.exists(p) else default
 
@@ -105,7 +110,11 @@ def score(root, it):
     for c in cr["criteria"]:
         row = {"id": c["id"], "kind": c["kind"], "gate": c.get("gate", False), "guard": c.get("guard", False),
                "weight": c["weight"]}
-        if c["kind"] == "measured":
+        if c["kind"] == "recipe":                       # a fact of the cut itself, e.g. does it carry game SFX
+            rc = jload(os.path.join(d, "recipe.json")) or {}
+            v = 1.0 if rc.get("cut", {}).get(c["key"]) else 0.0
+            row.update(value=v, gap=1.0 - v, credit=v, **{"pass": v >= 1.0})
+        elif c["kind"] == "measured":
             v = m["metrics"].get(c["metric"])
             row["value"] = v
             if c.get("guard"):
@@ -126,13 +135,16 @@ def score(root, it):
                 low = [k for k, x in j.get("per_shot", {}).get(c["id"], {}).items() if x is not None and x < 2]
                 row["failing_shots"] = low
                 ok = v is not None and v >= 2 and (min(vals) >= 1)
+                cr_v = sum(STEEP[int(round(x))] for x in vals) / len(vals) if vals else None
             else:
                 v = j.get("scores", {}).get(c["id"])
                 ok = v is not None and v >= 2
+                cr_v = None if v is None else STEEP[int(round(v))]
             row["value"] = None if v is None else round(v, 2)
             row["pass"] = ok
             row["gap"] = None if v is None else round(max(0.0, (2 - v) / 2), 3) if not ok else 0.0
-            row["credit"] = 0.0 if v is None else v / 3
+            row["credit"] = 0.0 if v is None else cr_v
+            row["at_bar"] = v is not None and v >= 3 and (not c.get("per_shot") or min(vals) >= 3)
             row["evidence"] = j.get("evidence", {}).get(c["id"], "")
         if row.get("credit") is not None and c["weight"]:
             num += c["weight"] * row["credit"]
@@ -145,6 +157,14 @@ def score(root, it):
          "ready": (not measured_only) and all(r["pass"] for r in gates) and len(gates) == sum(1 for r in rows if r["gate"]),
          "criteria": rows, "tells": (j or {}).get("tells", [])}
     s["ready"] = s["ready"] and (s["score"] or 0) >= cr["pass_score"]
+    # The ship bar: every judged test at 3 and every gate passing. Reported first, before any score, so a reel is
+    # read by how far it is from a shipped trailer, not by how much it beat our own last reel (Garrett 2026-12-13).
+    gaps = [r for r in rows if not r.get("guard") and r.get("pass") is not None
+            and ((r["kind"] == "judged" and not r.get("at_bar")) or (r["gate"] and not r["pass"]))]
+    gaps.sort(key=lambda r: (-r["weight"], r.get("value") if r.get("value") is not None else 0))
+    s["bar_gaps"] = [{"id": r["id"], "value": r.get("value"), "weight": r["weight"]} for r in gaps]
+    s["at_bar"] = (not measured_only) and not gaps
+    s["ready"] = s["ready"] and s["at_bar"]
     jsave(os.path.join(d, "score.json"), s)
     return s
 
