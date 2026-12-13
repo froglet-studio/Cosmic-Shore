@@ -88,7 +88,7 @@ namespace CosmicShore.UI
         ///
         /// <para>A squad going in wins over that memory (Docs/MENU_REDESIGN_B.md section 96): the squad the player took in
         /// from the Ark (<see cref="SquadLaunchIntent"/>), or, for a guest, their active squad when the party holds one of
-        /// its mates. A squad domain the card's domain count does not reach falls back to Jade, as a remembered one does.
+        /// its mates. A squad domain the card does not seat (TeamsOnCard) falls back to Jade, as a remembered one does.
         /// The player can still press another tile.</para>
         /// </summary>
         void RestoreRememberedDomain()
@@ -96,14 +96,14 @@ namespace CosmicShore.UI
             if (_weeklyChallengeLocked || config == null || _selectedGame == null) return;
             if (TryGetSquadDomain(out var squadDomain))
             {
-                var squad = LaunchPreferenceRules.ResolvePilotDomain(squadDomain, config.DomainCount);
+                var squad = LaunchPreferenceRules.ResolvePilotDomain(squadDomain, TeamsOnCard);
                 if (squad != Domains.Jade) HandleDomainSelected(squad);
                 return;
             }
             if (!LaunchPreferenceStore.TryGet(_selectedGame.Mode, out var remembered)) return;
             if (!remembered.HasPilotChoice) return;
 
-            var domain = LaunchPreferenceRules.ResolvePilotDomain(remembered.Domain, config.DomainCount);
+            var domain = LaunchPreferenceRules.ResolvePilotDomain(remembered.Domain, TeamsOnCard);
             if (domain == Domains.Jade) return;
 
             HandleDomainSelected(domain);

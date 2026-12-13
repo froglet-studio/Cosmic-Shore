@@ -520,6 +520,7 @@ namespace CosmicShore.UI
             // every human to Jade, spawns the chips and opens the same panel on the clients.
             // Deferring it would leave the domain tiles inert on a panel already showing them.
             CommitConfiguration();
+            RequestChallengeDomain();   // after the commit, which puts every human back on Jade
 
             // AFTER the commit, deliberately: the commit publishes the lobby (so the placements
             // can be broadcast at all - NotifyRosterChanged refuses a closed lobby) and resets
@@ -1836,7 +1837,7 @@ namespace CosmicShore.UI
         void TickArenaHullClaim()
         {
             if (!ArenaHullsExclusive || !_activePanel || _availableShips.Count == 0) return;
-            ReleaseAiHullsPilotsClaimed();
+            KeepShownHullsTrue();
             var self = LocalOwnedPlayerQuiet();
 
             if (ArenaHullClaimPending)
@@ -1957,20 +1958,6 @@ namespace CosmicShore.UI
 
             if (config != null)
                 config.SelectedDomain = domain;
-
-            // A pinned domain other than Jade has to be REQUESTED, not just shown selected: the
-            // tiles reflect Player.NetDomain, and highlighting one without the server round trip
-            // is exactly the "UI claims a domain the server never got" case HandleDomainSelected
-            // refuses to create.
-            if (_weeklyChallengeLocked && domain != Domains.Jade)
-            {
-                var player = ResolveLocalOwnedPlayer();
-                if (player != null) player.RequestSetDomain_ServerRpc(domain);
-                else
-                    CSDebug.LogError($"[ArcadeConfigModal] Weekly challenge domain '{domain}' DROPPED " +
-                                   "- no owned local Player resolved. The run would be flown on " +
-                                   "whatever domain the player already had.");
-            }
 
             RefreshTileVisibility();
         }

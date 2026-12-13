@@ -91,9 +91,12 @@ namespace CosmicShore.Gameplay
         /// </summary>
         /// <param name="isBuilt">Whether a hull has a prefab (the scene's <c>VesselPrefabContainer</c>).</param>
         /// <param name="draw">The card's draw for an AI hull nobody decided; random in a match.</param>
+        /// <param name="dealt">A Maelstrom's dealt AI seats (<c>MaelstromDataSO.MaelstromAISeats</c>): seat i replays
+        /// its dealt domain, as the spawn does in a tournament round. Null outside a Maelstrom.</param>
         public static ArcadeLaunchTerms Seated(GameDataSO gameData, List<Player> humans,
                                                Func<VesselClassType, bool> isBuilt,
-                                               Func<ICollection<VesselClassType>, VesselClassType> draw)
+                                               Func<ICollection<VesselClassType>, VesselClassType> draw,
+                                               IReadOnlyList<MaelstromAISeat> dealt = null)
         {
             ServerPlayerVesselInitializerWithAI.SeatHumansForMatch(humans, gameData, out var totalCounts, out var humanCounts);
 
@@ -104,14 +107,20 @@ namespace CosmicShore.Gameplay
             var terms = new ArcadeLaunchTerms();
             for (int i = 0; i < gameData.RequestedAIBackfillCount; i++)
             {
-                var domain = ServerPlayerVesselInitializerWithAI.PlacedOrBalancedDomain(
-                    i, gameData.RequestedAIDomains, totalCounts, humanCounts);
+                var domain = dealt != null && i < dealt.Count
+                    ? ServerPlayerVesselInitializerWithAI.DealtDomain(dealt[i], totalCounts)
+                    : ServerPlayerVesselInitializerWithAI.PlacedOrBalancedDomain(
+                        i, gameData.RequestedAIDomains, totalCounts, humanCounts);
                 var hull = ServerPlayerVesselInitializerWithAI.SeatAIHull(
                     gameData, i, VesselClassType.Random, domain, humanDomains, hullsInUse, isBuilt, draw);
                 terms.ai.Add(new Ai { ordinal = i, domain = domain, level = gameData.RequestedAIDifficultyAt(i), hull = hull });
             }
 
-            // Each human once more, as their own vessel spawns (OnPlayerReadyToSpawnAsync).
+            // Then each human's own spawn: the persistent Player is re-initialized for the scene (the owner's hull is
+            // re-read from the shared selection there), seated where they launched once more
+            // (OnPlayerReadyToSpawnAsync), and flies the hull the mode allows.
+            foreach (var h in humans)
+                if (h && !h.NetIsAI.Value) h.PrepareForNewScene();
             ServerPlayerVesselInitializerWithAI.SeatHumansWhereLaunched(humans, gameData.LaunchDomains);
             foreach (var h in humans)
             {

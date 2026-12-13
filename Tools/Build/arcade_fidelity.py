@@ -59,7 +59,9 @@ RUNNER = "Tools/Build/prisma_edit_mode_tests/run.sh"
 # The launch matrix and the suites that pin the rules it leans on. The matrix's rig compiles with it.
 MATRIX_SUITES = [
     "Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityMatrixTests.cs",
+    "Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityRoutesTests.cs",   # the same class: the routes into a match
     "Assets/_Scripts/Tests/Editor/ArcadeLaunchRig.cs",
+    "Assets/_Scripts/Tests/Editor/HomeHubPreferenceTests.cs",            # what a re-opened card restores
     "Assets/_Scripts/Tests/Editor/ConfigureShownDefaultsTests.cs",
     "Assets/_Scripts/Tests/Editor/LaunchDomainLockTests.cs",
     "Assets/_Scripts/Tests/Editor/PlacedAIDomainTests.cs",

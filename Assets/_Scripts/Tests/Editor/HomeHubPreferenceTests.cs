@@ -99,16 +99,16 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void PilotDomain_InsideThePrefix_IsRestored()
+        public void PilotDomain_ATeamTheCardSeats_IsRestored()
         {
             Assert.AreEqual(Domains.Gold, LaunchPreferenceRules.ResolvePilotDomain(Domains.Gold, 3));
             Assert.AreEqual(Domains.Ruby, LaunchPreferenceRules.ResolvePilotDomain(Domains.Ruby, 2));
         }
 
         [Test]
-        public void PilotDomain_OutsideThePrefix_FallsBackToJade()
+        public void PilotDomain_ATeamTheCardDoesNotSeat_FallsBackToJade()
         {
-            // A Gold pick on a two-domain lobby would light a dimmed tile.
+            // Gold on a card that seats two teams (Astro League): its tile is not offered.
             Assert.AreEqual(Domains.Jade, LaunchPreferenceRules.ResolvePilotDomain(Domains.Gold, 2));
         }
 
