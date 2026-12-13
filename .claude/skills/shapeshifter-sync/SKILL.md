@@ -36,7 +36,6 @@ corpus (`fauna_kit/shapeshifter/corpus/`) is the record and is committed.
 | the fauna | is a form when | you do |
 |---|---|---|
 | a kit species (`fauna_kit/specs/<name>.py`) with 1 to 20 prisms | always: `ladder.keys()` lists every spec | nothing but `sync.py run` |
-| a larva (2 or 3 prisms, under law L4) | it is in `ladder/larvae/` and `ladder.LARVAE` | add the key there |
 | a shipped body that is not a kit species | it has `specs/shipped/<key>.py` and is in `ladder.SHIPPED` and `forms.SHIPPED_NAME` | add both, with the name its configs use |
 | a body over 20 prisms | never as one body: it is a COLONY of one-crystal members (`/fauna-ladder`, colonies) | write the colony and its member parts; each part is a form |
 | a population drawn as data (a swarm, a builder colony, the worm colony) | never: it has no one body | nothing; say so |

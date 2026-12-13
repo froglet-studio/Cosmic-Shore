@@ -180,6 +180,8 @@ def model():
             row = []
             for s in sts:
                 m = mo[s["id"]]
+                if m["tilt"] and m.get("tilt_lag", m["lag"]) != m["lag"]:   # the library carries one phase a station (ShapeshifterColonyPose)
+                    raise SystemExit(f"colony {key}: station {s['id']} tilts on its own phase (tilt_lag), which the game cannot play yet")
                 form = idx.get("part " + s["part"])
                 if form is None:
                     raise SystemExit(f"colony {key}: member part {s['part']} has no genome (corpus.py status)")

@@ -62,8 +62,7 @@ sh     Tools/Build/fauna_kit/ladder/test/run.sh               # rebuild the page
 
 | file | what it is |
 |---|---|
-| `ladder/ladder.py` | tiers, rules, `FLAGSHIP` (who leads each rung), `load(key)` (specs, shipped bodies, larvae) |
-| `ladder/larvae/*.py` | the 2- and 3-prism bodies. They live OUTSIDE `specs/` on purpose (section 4) |
+| `ladder/ladder.py` | tiers, rules, `FLAGSHIP` (who leads each rung), `load(key)` (specs and shipped bodies) |
 | `ladder/morph.py` | which limb becomes which between two bodies (section 5) |
 | `ladder/wire.js` | the kit's limb builder in JavaScript; held to the kit within 1e-3 u on every grown body |
 | `ladder/colony.py`, `parts/`, `colonies/` | colonies of one-crystal members: `layout(c)` for EVERY crystal count |
@@ -102,6 +101,11 @@ not name), filled in; the briefs are in the repo beside this skill (`.claude/ski
    read "plesiosaur" until the body was a long whale with flukes), small feathery detail, which reads as a
    crustacean's limbs (the Axolotl: "copepod"), and a thing whose true shape IS another thing's (a double maple key
    is two wings: "moth" to four readers of four). Every body readers named shows its whole icon in a single view.
+   **Exaggerate the signature part (Garrett, 2026-12-13): "celestial beings ... alien and fun ... exaggerated in just
+   the right places like a hammerhead's hammer head or an axolotl's gills."** Round 7: a hammer 75 u wide on an 88 u
+   body, axolotl gill fronds fanning to twice the head's width WITH the fin in their plane, a pterosaur's kite vane
+   laid in the wing plane and a toothy beak seen from above. All three were named by both judges, sure 2 to 3. Grow
+   the noun a child draws; never the thin detail around it (a bigger crown of thin barbs read "feather star").
 4. **The outline number is a guard against twins, not a target. Report it; do not chase it.**
    - **Is your bar the game's bar?** The bar is computed from the shipped bodies, vessel hulls included. A sparse
      checkout without `Assets/_Models/Vessel Models/*.fbx` silently computes it from seven shipped fauna and prints
@@ -138,11 +142,10 @@ not name), filled in; the briefs are in the repo beside this skill (`.claude/ski
 
 ## 4. Larvae: the 2- and 3-prism rungs and law L4
 
-Law L4 wants three health prisms. A 2-prism body has one and a 3-prism body two, so no such body can pass
-`fauna.py check`. **Do not edit the law** (laws are Garrett's; an attempt was refused on 2026-12-11). The two larvae
-(`phage`, `tripos`) carry `"larva": N` in SPEC, fail on L4 ONLY, and live in `ladder/larvae/`, not `specs/`, so that
-`celestial.py --all` and the lab gates stay green. `ladder.load()` and `view.py` find them. Whether L4 gets a larva
-allowance (and the two files move into `specs/`) is the owner's decision; it is listed in `FAUNA_LADDER.md`.
+Law L4 (Garrett, 2026-12-13): **every prism on a lifeform is a health prism**, whatever its shield or danger state,
+and no count is required. A sting is a health prism in its danger state. So the two larvae (`phage`, `tripos`, each
+with `"larva": N` in SPEC) pass every law and live in `specs/` like any species; `ladder.LARVAE` only names them.
+Trail prisms (what vessels lay) are not a lifeform's prisms and never appear in a spec.
 A colony MEMBER is different: `colony.py check-part` allows a member no sting and fewer than three health prisms,
 and prints each allowance it used.
 
