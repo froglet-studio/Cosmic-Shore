@@ -1028,6 +1028,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7817456538282590180, guid: cb702179ff5b42f41a3521ccd59e6934, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3928958114565674350}
+    - targetCorrespondingSourceObject: {fileID: 7817456538282590180, guid: cb702179ff5b42f41a3521ccd59e6934, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 186846094014784190}
   m_SourcePrefab: {fileID: 100100000, guid: cb702179ff5b42f41a3521ccd59e6934, type: 3}
 --- !u!1 &1490282485947835047 stripped
 GameObject:
@@ -1102,6 +1105,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ShowTopMostFoldoutHeaderGroup: 1
   cell: {fileID: 3397805542362590645}
+--- !u!114 &186846094014784190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1490282485947835047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b8c5fc0f50e48bafa12c3ff44237967, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShowTopMostFoldoutHeaderGroup: 1
+  cell: {fileID: 3397805542362590645}
+  catalog: {fileID: 11400000, guid: d2b31f49d7077d251814f7542ed8dae9, type: 2}
+  poseRateHz: 4
+  keepAliveSeconds: 1
+  interpolationDelaySeconds: 0.35
+  poseExtent: 4096
+  maxMessageBytes: 1100
 --- !u!1 &200217508
 GameObject:
   m_ObjectHideFlags: 0

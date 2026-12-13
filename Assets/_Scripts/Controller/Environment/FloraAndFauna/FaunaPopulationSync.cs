@@ -120,6 +120,9 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public static bool Streams(Cell host) => ForCell(host) != null;
 
+        /// <summary>The species catalog this stream names species by (also the flora sync's, FloraNetworkSync).</summary>
+        public EcologySpeciesCatalog Catalog => catalog;
+
         /// <summary>Live records on the server, live puppets on a client: the diagnostics' read.</summary>
         public int StreamedCount => IsServer ? _records.Count : _puppets.Count;
 
@@ -143,6 +146,13 @@ namespace CosmicShore.Gameplay
             _requestChannel = ChannelPrefix + id + ".req";
 
             var messaging = NetworkManager.CustomMessagingManager;
+            // The cell's config seam (S1, Cell.ConfigReplication.cs): a swap retires the population on every peer, and
+            // a client re-subscribes once its cell can hold life for the new config.
+            if (cell)
+            {
+                cell.ConfigChosen += OnCellConfigChosen;
+                cell.PopulationReady += OnCellPopulationReady;
+            }
             if (IsServer)
             {
                 messaging.RegisterNamedMessageHandler(_requestChannel, OnRequest);
@@ -163,6 +173,11 @@ namespace CosmicShore.Gameplay
         {
             var nm = NetworkManager;
             var messaging = nm ? nm.CustomMessagingManager : null;
+            if (cell)
+            {
+                cell.ConfigChosen -= OnCellConfigChosen;
+                cell.PopulationReady -= OnCellPopulationReady;
+            }
             if (IsServer)
             {
                 messaging?.UnregisterNamedMessageHandler(_requestChannel);
@@ -206,7 +221,7 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            if (!_subscribed && !_awaitingPopulation && cell && cell.IsPostInitialized) ClientSubscribe();
+            if (!_subscribed && !_awaitingPopulation && cell && cell.CanPlaceReplicatedLife) ClientSubscribe();
             ClientApplyPoses();
         }
 
@@ -581,6 +596,13 @@ namespace CosmicShore.Gameplay
             _subscribed = false;   // Update subscribes on its next tick; the snapshot is the new world's
         }
 
+        void OnCellConfigChosen(CellConfigChange change)
+        {
+            if (change.IsSwap) NotifyConfigSwapStarted();
+        }
+
+        void OnCellPopulationReady(Cell _) => NotifyPopulationReady();
+
         void ClientSubscribe()
         {
             _subscribed = true;
@@ -629,7 +651,7 @@ namespace CosmicShore.Gameplay
                     {
                         var birth = FaunaBirth.Read(reader);
                         // Mid-swap the cell cannot hold life; the snapshot after NotifyPopulationReady re-delivers it.
-                        if (!_awaitingPopulation) ClientBirth(birth);
+                        if (!_awaitingPopulation && (!cell || cell.CanPlaceReplicatedLife)) ClientBirth(birth);
                         break;
                     }
                     case FaunaStreamEvent.Death:

@@ -545,17 +545,24 @@ namespace CosmicShore.Gameplay
 
         // The global species catalog (S2's EcologySpeciesCatalog, Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md decision 2)
         // names the flora no profile lists: the Spawn Matrix toy's, a vessel's planting outside its cell's profile.
-        // It is built on S2's branch and is not on this one, so these two answer "not
-        // named" and such a planting stays local to the host - the divergence the plan records. The slot already
-        // carries a catalog index (SpeciesSource.Catalog, a ushort), so switching is these two bodies alone; the S3
-        // hand-off in ECOLOGY_SYNC_PLAN.md §5 says what to write here once S2 merges.
-        static bool TryCatalogIndex(FloraConfigurationSO config, out int index)
+        // The catalog is the one the cell's fauna stream carries (FaunaPopulationSync.Catalog: every networked
+        // Cell has both), so no second reference is authored. A cell without one names nothing here, and such a
+        // planting stays local to the host, as before S2 merged.
+        EcologySpeciesCatalog Catalog => cell && cell.TryGetComponent(out FaunaPopulationSync fauna) ? fauna.Catalog : null;
+
+        bool TryCatalogIndex(FloraConfigurationSO config, out int index)
         {
-            index = -1;
-            return false;
+            var catalog = Catalog;
+            ushort i = catalog ? catalog.IndexOf(config) : EcologySpeciesCatalog.None;
+            index = i == EcologySpeciesCatalog.None ? -1 : i;
+            return index >= 0;
         }
 
-        static FloraConfigurationSO CatalogConfigAt(int index) => null;
+        FloraConfigurationSO CatalogConfigAt(int index)
+        {
+            var catalog = Catalog;
+            return catalog && index >= 0 && index < EcologySpeciesCatalog.None ? catalog.FloraAt((ushort)index) : null;
+        }
 
         static int ResolvePaletteIndex(FloraConfigurationSO config, FloraVariantTuning tuning)
         {
