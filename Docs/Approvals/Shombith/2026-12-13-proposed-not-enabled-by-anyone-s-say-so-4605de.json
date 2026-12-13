@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-13-proposed-not-enabled-by-anyone-s-say-so-4605de",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-13T12:18:33+00:00",
+  "area": "CI workflows and the headless tool chain (.github/workflows, Tools/Build)",
+  "summary": "PROPOSED, not enabled by anyone's say-so: .github/workflows/headless-check.yml (harnesses + tool self-tests, and the EditMode tests on Amoebius against the merge base, on pull requests to bleeding-edge; no secret, no licence, posts nothing). New tools beside yours, none replacing one: Tools/Build/headless_check.py (+ .sh, + headless_check.harnesses.json), Tools/Build/editmode_headless/, Tools/Build/ensure_dotnet.sh",
+  "why": "Yash asked for one headless command before a merge; Docs/Testing/HEADLESS.md is the measured inventory. The workflow file is yours to accept, change or delete",
+  "branch": "claude/headless-bug-hunt",
+  "commit": "ba92271bd",
+  "paths": [
+    ".github/workflows/headless-check.yml",
+    "Tools/Build/editmode_headless",
+    "Tools/Build/ensure_dotnet.sh",
+    "Tools/Build/headless_check.py"
+  ]
+}

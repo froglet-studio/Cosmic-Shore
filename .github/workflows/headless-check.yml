@@ -1,0 +1,77 @@
+# Headless check: what a pull request can be proven to do with NO Unity editor and NO Unity licence.
+#
+# PROPOSED by the headless bug hunt (Yash, 2026-12-13) and NOT YET AGREED: workflow files are Shombith's. It is on
+# the branch so it can be read and tried from the Actions tab; nobody should rely on it before he says yes.
+# Docs/Testing/HEADLESS.md is the measured inventory behind it.
+#
+# Two jobs, both `python3 Tools/Build/headless_check.py` (the one entry point; add a layer THERE, never here):
+#
+#   harnesses   every Tools/Build/*_harness that is recorded green (headless_check.harnesses.json) plus the headless
+#               tools' self-tests. The static gates and the reference compile are NOT repeated here: the Bleeding-edge
+#               guard's validate job already runs them on every pull request.
+#   editmode    the shipped EditMode tests, run on Amoebius, judged against the pull request's merge base with the
+#               same engine: a test that passes on the base and fails on the branch fails the job. About 25 minutes
+#               on 4 cores (measured 2026-12-13: the branch side and the base side each build and run).
+#
+# What it does NOT do: it posts nothing to a live backend, signs in nowhere, uses no secret and no Unity licence,
+# and writes nothing to the repository. A pass is not a Unity compile and not a Unity test run.
+name: Headless check
+
+on:
+  pull_request:
+    branches: [bleeding-edge]
+    paths:
+      - 'Assets/_Scripts/**'
+      - 'Assets/FTUE/**'
+      - 'Assets/Resolvers/**'
+      - 'Port/**'
+      - 'Tools/Build/**'
+      - '.github/workflows/headless-check.yml'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Run the full tier (every harness, known-red ones included)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: headless-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  harnesses:
+    name: Harnesses and tool self-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: .NET (the compiler root and the 8.0 SDK, cached per-user)
+        run: bash Tools/Build/ensure_dotnet.sh
+      - name: Harnesses (discovered) and self-tests
+        run: |
+          python3 Tools/Build/headless_check.py --only selftests --only harness ${{ inputs.full && '--full' || '' }}
+
+  editmode:
+    name: EditMode tests on Amoebius, against the base
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # the merge base with bleeding-edge
+      - name: .NET 10 SDK
+        run: bash Tools/Build/ensure_dotnet.sh --sdk
+      - name: Run every EditMode test file that compiles on Amoebius
+        run: |
+          git fetch --no-tags origin bleeding-edge
+          python3 Tools/Build/editmode_headless/run.py --base origin/bleeding-edge --json "$RUNNER_TEMP/editmode.json"
+      - name: Keep the per-test result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editmode-headless
+          path: ${{ runner.temp }}/editmode.json
+          if-no-files-found: ignore
