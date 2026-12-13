@@ -10,6 +10,13 @@ and back at three angles, each about as long as the head is wide. A soft tubular
 short splayed limbs kinked at the elbow with little fingers, and a long tail with a fin from mid-back to the tip in
 the plane across the limbs, so the mirror gives the fin above and below; the tail ends in a spike that carries the
 sting.
+ROUND 7 (Garrett, 2026-12-13, ladder item 20: "exaggerate ... like an axolotl's gills"; celestial, alien and fun,
+never sloppy): blind judges called the round-3 body "copepod" and "water flea" because its gills stood in one plane
+and its tail fin at right angles, so no single view showed an axolotl. Now gills, limbs and fin share ONE plane: the
+head is broader (26 u), the three gill fronds a side are fatter and longer (to about 24 u out from the head, 18 barbs
+each) and fan out and back in the head's plane, the limbs splay at 50 degrees so they show in both views, and the
+fin is a broad leaf from behind the hips to the tip. Blind test 6: "axolotl" first from both judges, sure 3.
+Outline 0.334 from the Anglerfish (each is a big disc in the side plane); the Eurypterid twin is gone (0.365 apart).
 Motion (science, from natural-history accounts of the living animal; no paper checked here): the axolotl keeps its
 larval external gills and every few seconds flicks the rami back together to refresh the water over them, so the
 six plumes beat back in one phase, slowly. It swims by a lateral travelling wave down the tail (the tail and fin
@@ -27,9 +34,9 @@ N = 2
 deg = math.pi / 180.0
 # Proportions (the animal first, round 3): the head is the biggest shape, about as wide as a third of the body's
 # length; each gill plume is about as long as the head is wide; the tail is half the body, its fin tall.
-HW, HH = 11.0, 5.6          # the head's half-width (in the gill plane) and half-height (across it): broad and flat
+HW, HH = 13.0, 6.0          # the head's half-width (in the gill plane) and half-height (across it): broad and flat
 TL = 66.0                   # the tail's end
-FA = 90.0                   # the fin plane, measured from the gill plane
+FA = 0.0                    # the fin plane, measured from the gill plane: the SAME plane (round 7, the whole icon in one view)
 WAVE = {"dir": [0, 1, 0], "amp": 4.0, "waves": 1.1, "pow": 1.5}           # the tail's lateral travelling wave
 
 
@@ -76,7 +83,7 @@ for k, a in enumerate(K.angles(N)):
 
 # THE GILLS: three feathered plumes a side, from behind the cheeks, sweeping up, out and back like a headdress; each
 # about as long as the head is wide, its barbs laid flat in the plume's own plane so they read as feathers.
-GILLS = ((36.0, -0.6, (12.5, -3.0), (19.5, -7.5)), (0.0, -2.0, (11.0, -7.5), (17.0, -14.5)), (-36.0, -3.4, (7.5, -10.5), (11.0, -19.5)))
+GILLS = ((10.0, -0.4, (14.0, 0.5), (24.0, -5.5)), (0.0, -2.2, (14.0, -6.5), (22.0, -14.0)), (-10.0, -4.0, (10.0, -12.0), (14.5, -22.5)))
 for k, a in enumerate(K.angles(N)):
     for g, (d, zb, mid, tip) in enumerate(GILLS):
         aa = a + d * deg
@@ -86,8 +93,8 @@ for k, a in enumerate(K.angles(N)):
         r0, z0 = K.rz(base)
         plume = K.grown(f"Gill{k}{g}", f"Skull{k}0", [base, P(r0 + 3.0, z0 - 1.0), P(r0 + mid[0] - 3.0, z0 + mid[1] + 2.0),
                                                        P(r0 + mid[0], z0 + mid[1]), P(r0 + tip[0], z0 + tip[1])],
-                        girth=(0.5, 0.15), design="rachis", section=2, step=3.4, strands=2,
-                        barbs={"count": 14, "length": [5.4, 2.0], "angle": 58.0, "sides": 2, "dir": [0, 0, 1], "flutter": 0.4, "from": 0.18},
+                        girth=(1.3, 0.35), design="rachis", section=2, step=3.4, strands=2,
+                        barbs={"count": 18, "length": [5.8, 2.2], "angle": 60.0, "sides": 2, "dir": [0, 0, 1], "flutter": 0.4, "from": 0.12},
                         sway={"dir": [0, 0, -1], "amp": 2.2, "waves": 0.5, "pow": 1.6})
         limbs.append(plume)
         tt = next((t for t in (0.72, 0.78, 0.66, 0.84, 0.6, 0.9, 0.95) if K.along(plume, t)[0][2] < -3.6), 0.95)
@@ -107,11 +114,11 @@ for k in range(N):
 
 # THE LIMBS: a front and a hind pair, short and splayed, kinked at the elbow, each ending in a little hand of fingers.
 FINGERS = {"count": 2, "length": [1.6, 1.6], "angle": 50.0, "sides": 2, "dir": [0, 0, 1], "flutter": 0.2, "from": 0.86, "to": 1.0}
-LA = 12.0
+LA = 50.0
 for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a + LA * deg: K.polar(r, a, z)
     for n, (z, ph) in enumerate(((-16.0, 0.0), (-27.0, math.pi))):
-        arm = K.grown(f"Paddle{k}{n}", "Core", [P(0.8, z), P(4.5, z - 0.8), P(7.0, z - 2.6), P(8.6, z - 1.0), P(9.6, z + 1.4)],
+        arm = K.grown(f"Paddle{k}{n}", "Core", [P(0.8, z), P(5.0, z - 0.8), P(8.0, z - 2.8), P(9.8, z - 1.0), P(11.0, z + 1.6)],
                       girth=(1.0, 0.5), design="spar", section=2, step=2.4, barbs=FINGERS,
                       sway={"dir": [0, 0, 1], "amp": 2.2, "waves": 0.5, "pow": 1.2, "phase": ph + math.pi * k})
         limbs.append(arm)
@@ -123,10 +130,10 @@ for k, a in enumerate(K.angles(N)):
 # mirror gives the fin above and below.
 for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a + FA * deg: K.polar(r, a, z)
-    root = K.grown(f"Finroot{k}", "Core", [P(0.0001, -12.0), P(3.6, -15.0), P(4.0, -20.0), P(3.0, -28.0), P(1.6, -40.0), P(0.8, -53.0), P(0.3, -TL)],
+    root = K.grown(f"Finroot{k}", "Core", [P(0.0001, -20.0), P(4.6, -24.0), P(4.8, -30.0), P(3.6, -38.0), P(1.8, -50.0), P(0.8, -60.0), P(0.3, -TL)],
                    girth=(0.3, 0.15), design="vein", step=3.4, sway=dict(WAVE, phase=0.2))
-    fin = K.grown(f"Finedge{k}", f"Finroot{k}", [P(3.6, -15.0), P(4.4, -21.0), P(5.8, -32.0), P(6.4, -44.0), P(5.4, -55.0), P(2.8, -62.5), P(0.4, -TL - 1.0)],
-                  girth=(0.3, 0.1), design="vein", step=3.0, sway=dict(WAVE, phase=0.3))
+    fin = K.grown(f"Finedge{k}", f"Finroot{k}", [P(4.6, -24.0), P(6.4, -29.0), P(7.6, -37.0), P(7.6, -46.0), P(6.0, -55.0), P(3.2, -62.0), P(0.4, -TL - 1.0)],
+                  girth=(0.35, 0.12), design="vein", step=3.0, sway=dict(WAVE, phase=0.3))
     limbs += [root, fin]
     membranes.append({"name": f"Fin{k}", "a": f"Finroot{k}", "b": f"Finedge{k}", "across": 3})
 
