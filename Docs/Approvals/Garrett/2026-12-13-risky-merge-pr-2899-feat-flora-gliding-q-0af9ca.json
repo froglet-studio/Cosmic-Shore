@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-13-risky-merge-pr-2899-feat-flora-gliding-q-0af9ca",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-13T03:24:33+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2899 (feat(flora): gliding quasicrystal struts hit vessels where drawn, projectiles and fauna at destination) went in without waiting for you.",
+  "why": "merged past a review rule (no approving review): no approving review; a swim lane someone else occupies (approvals.py check exit 2): Ecology: cells, flora and fauna",
+  "branch": "claude/quasicrystal-glide-collision",
+  "pr": 2899,
+  "commit": "78cfb5e7d",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/BreathingCrystalFlora.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/QuasicrystalCageBreath.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/QuasicrystalCageBreathConsoleCommand.cs",
+    "Assets/_Scripts/Controller/Managers/PrismSpatialIndex.cs",
+    "Assets/_Scripts/Controller/Prisms/PrismContactGlide.cs",
+    "Assets/_Scripts/Controller/Prisms/PrismContactGlide.cs.meta",
+    "Assets/_Scripts/Controller/Vessel/Prism.ContactGlide.cs",
+    "Assets/_Scripts/Controller/Vessel/Prism.ContactGlide.cs.meta",
+    "Assets/_Scripts/Controller/Vessel/Prism.cs",
+    "Assets/_Scripts/Controller/Vessel/PrismOctahedronShield.cs",
+    "Assets/_Scripts/Controller/Vessel/PrismStellatedOctahedronShield.cs",
+    "Assets/_Scripts/Tests/Editor/PrismContactGlideTests.cs",
+    "Assets/_Scripts/Tests/Editor/PrismContactGlideTests.cs.meta",
+    "Docs/ECOSYSTEM.md",
+    "Docs/UNITY_VERIFICATION_CHECKLIST.md"
+  ],
+  "risky": [
+    {
+      "key": "ruleset-bypass",
+      "name": "merged past a review rule (no approving review)",
+      "detail": "no approving review"
+    },
+    {
+      "key": "lane",
+      "name": "a swim lane someone else occupies (approvals.py check exit 2)",
+      "detail": "Ecology: cells, flora and fauna"
+    }
+  ]
+}
