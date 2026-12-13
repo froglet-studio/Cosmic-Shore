@@ -31685,3 +31685,34 @@ Urchin. Never run in the editor or on a device.
 - [ ] Space gyroid (crowded): the whole plant rides as a half-pipe, never guided flight on some prisms.
 - [ ] Set `railControl` Arc, `railCornerRound` 0, `surfaceRide` Marble, `volumeRide` Marble and `routeByPlant` off on the Urchin: the shipped rides return unchanged.
 - [ ] Profiler, half-pipe on a full gyroid and guided flight in a grown quasicrystal: GunVesselTransformer.Update cost, and 0 B GC a frame after the first second (guided flight caches each blob's bonds once).
+
+## 🔴 Stoat black hole: the lens lite look and the camera warp (2026-12-13, branch `claude/stoat-hole-lensing`, Docs/BLACK_HOLE.md §5.5) — COMPILED WITH UNITY'S ROSLYN OUTSIDE THE EDITOR, SHADER COMPILED WITH DXC (D3D11) AGAINST THE REAL URP LIBRARY, NOT OPENED IN UNITY
+
+What changed: `BlackHoleConfig.look` is now `LensLite` (2). Horizon holes draw with `BlackHoleLensLite.shader` (a black
+shadow, a thin photon ring, the scene behind bent into an Einstein ring); flying through a hole's reach bends the whole
+view. The fixed golden ring and halo of the Mobile glow no longer draw for horizon holes (smooth wells keep them).
+
+Run the EditMode tests first: `BlackHoleLensLiteTests` (6) and `BlackHoleGlowTests` (the config test now accepts
+LensLite). The shader test compiles the real shader; the others ran outside Unity on dotnet 8 (the maths ones) or need
+the AssetDatabase (the config, material and shader ones: not run).
+
+Then fly the Stoat in its Slingshot game (or lava-lamp freestyle) and place holes with the right trigger:
+1. **The look at the swing's reach (~100 u):** a pure black disc with a thin warm ring hugging it, and the prisms and sky
+   around the hole visibly pulled toward it (a prism straight behind the hole smears into an arc / ring). No golden halo.
+   No magenta, no grey or black square round the hole (a black square = the camera's opaque copy is missing: report it).
+2. **Right way up:** a prism ABOVE the hole must be bent DOWN toward it, one to the LEFT bent RIGHT. If the image inside the
+   lens is upside down or bends away from the hole, `DirectionToScreen`'s y convention is wrong on this API (it uses URP's
+   ComputeScreenPos convention, `_ProjectionParams.x`).
+3. **No seam:** the lens's outer edge must be invisible (the bend fades out to the reach; a bend under a pixel blends back
+   to the crisp scene). A visible circle or square edge is a fault.
+4. **Foreground stays sharp:** your own vessel and prisms between the camera and the hole are drawn over the lens, unbent.
+   Stated limit: a ray bent onto your vessel shows a smear of the vessel near the ring (the copy cannot see behind it).
+5. **The camera warp:** fly straight through a hole (the straight slingshot) and close past one. The view should swirl
+   and stretch toward the hole as you pass, strongest at closest approach, and the black shadow must fade out before it
+   fills the screen (never a black frame). Pass between twin holes: both bend, no flicker where their lenses overlap.
+6. **Frame time, before and after** (the reason this is red): with the editor NOT in another session's Play, measure
+   the Slingshot game at I4 with two holes on screen, `look` 0 (Mobile) vs 2 (LensLite), with the FrameTimingManager
+   recipe (`windows-verify-tools` memory: toggle, read `GetLatestTimings` ~2 s after, repeat the pairs) or the Profiler's
+   GPU module, and once while flying through a hole (the full-screen moment). Record both numbers here. Expected: one
+   half-resolution opaque copy per camera while a hole is on screen, plus the lens's own pixels (~200 ALU per lensed
+   pixel for one hole). If LensLite is measurably slower, the owner decides (performance never changes the design).

@@ -599,6 +599,71 @@ recipe, the waves' reach and bloom bound, and the studio parameters still in the
 (as a sphere would be). Nothing bends behind a hole in the Mobile look — that is the point. Switch `look` to
 `StudioLens` to see the old look.
 
+## 5.5 The LensLite look — the studio's lens at close to the Mobile price (`BlackHoleLensLite` + `BlackHoleLensLite.shader`, 2026-12-13)
+
+Yash, 2026-12-13: the hole read as *"just a black billboard with a golden disk around it"*. He asked for a real black
+hole (a dark event horizon, a photon ring, the background bent round it the way light bends), the view itself bending
+when the camera flies through or near a hole, a look close to the Stoat's ORIGINAL hole, and the same performance,
+reached with tricks. `BlackHoleConfig.look` ships **`LensLite` (2)**; `Mobile` and `StudioLens` are still there for A/B.
+
+**The reference.** The Stoat's first hole (`a19fcfb7dad`, 2026-10-07) was a camera-facing billboard per hole at the
+hole's centre depth that bent URP's opaque copy: a shadow at 2.6 r_s and the scene behind lensed round it. The Vessel
+Studio's lens (§5.1, `Docs/Studios/StoatFlightStudio.html` `lensMat`) is the same look in closed form. LensLite draws
+the studio's look (the shadow at `shadowSize`, the bend θ_E² / max(θ, shadow) fading from `lensFadeStart` × the reach
+to the reach, the photon ring `photonRingGlow` · exp(−((θ − 1.03 shadow) / (`photonRingWidth` · shadow))²), a white
+hole's core) on the original's plumbing. Every number is the config's existing studio row; nothing was retuned. A mock
+of the look, with today's look beside it and a fly-through loop: `Docs/Stoat/hole_lens_mock.html`.
+
+**The tricks.**
+
+| Trick | What it saves |
+|---|---|
+| One quad per hole, sized in the vertex stage to the lens's angular reach on screen; Unity culls it with the reach sphere's bounds | the studio's full-screen pass on every pixel |
+| URP's own opaque copy (half resolution, bilinear), switched on per camera only while a hole's reach is in that camera's view (`BlackHoleLensLite.ColorSupport`, owner-restores) | the studio's extra full-resolution copy after transparents |
+| The quad at the hole's centre depth with `ZTest LEqual`: the foreground is kept unbent by the depth buffer | the depth texture (a depth copy or prepass, expensive on tile GPUs) |
+| Closed forms (shadow, bend, ring), Core's `FastACos` / `FastASin` | any ray march (the first hole ray-traced Schwarzschild geodesics) |
+| A bend under a pixel blends back to what the camera drew | a seam from the half-resolution copy |
+| Inside a hole's reach (camera distance < `lensRadiusMultiplier` × r_s) ONE full-screen quad, which sums every hole | two full-screen quads while passing between twin holes |
+| The bank is world space (nearest 4 to the view camera), set once a frame | per-camera uniforms; every camera works its own angles out |
+
+**The camera warp.** The bend is computed in view-ray space: each pixel's ray is turned toward the hole by the bend
+angle, exactly on the sphere, so it stays right with the hole beside or behind the camera. The angular reach is
+2·atan(½·reach / D): the studio's reach / D far away, π at the centre, so flying through a hole bends the whole view,
+strongest at closest approach. The bend peaks at the shadow's edge, about 2 / `shadowSize` rad far away and under a
+radian with the camera inside the hole, so the view swirls but never folds. The shadow, ring and white core fade out
+as the camera nears (`liteNearFade`, camera distance ÷ shadow radius: gone at 1.2, whole at 3), so a pass never draws a
+black frame. Physics is untouched; `SpaceWarp` stays false (no prism or hull stretch, no Studio passes).
+
+**What else draws.** Smooth wells (the Thresher's, the Angler's) and the waves keep the Mobile glow (§5.4). The registry
+calls `BlackHoleLensLite.DrawHoles` first; if the lens cannot draw (material missing, shader unsupported) every hole
+falls back to the glow. The Stoat's prism-fed accretion disk is a separate change (another session): the fixed golden
+ring of the glow no longer draws for horizon holes in this look.
+
+**Cost** (DXC D3D11 DXIL static instructions, `Tools/Shaders`-style count; a size, not a timing):
+
+| | Per pixel | Texture reads | Pixels it runs on | Extra per frame |
+|---|---|---|---|---|
+| Studio `BlackHoleLensFrag` | 451 (≤ 8 wells, ≤ 4 waves) | 2 | every pixel of the screen while a hole lives | a full-resolution copy, the depth texture |
+| **LensLite `BlackHoleLensLiteFrag`** | **382 for one hole (≈ 200 ALU, the rest constant loads), 432 for the bank of 4** | **1** | the lens's reach disc (30 horizons; ≈ 7% of a 1080p screen per hole at the swing's 100 u), full screen only while the camera is inside a reach | URP's half-resolution opaque copy, only while a hole is in view |
+| Mobile `BlackHoleGlowFrag` | 184 | 0 | the shadow's disc and halo (≈ 1.8 shadow radii) | none |
+
+LensLite is cheaper than the Studio lens on every count, and dearer than the Mobile glow: the bending reaches 30
+horizons, so it covers far more pixels than the glow's disc, and it needs the opaque copy. The real frame time has not
+been measured in Unity yet (no editor was free for this checkout); the measurement is the open item in
+`Docs/UNITY_VERIFICATION_CHECKLIST.md` ("Stoat black hole: the lens lite look and the camera warp"). If it is
+measurably slower, the owner decides; the reach and every other number are design (performance never changes the design).
+
+**Stated limits.** A ray bent onto something in front of the hole shows that thing (the copy cannot see behind it):
+near the ring your own vessel can smear in. Transparents are not bent (the copy is taken before them) and draw over the
+lens. A ray bent off the screen shows the screen mirrored at its edge, as in the studio. The Scene view draws no lens.
+At most 4 holes per frame, the nearest to the view camera. Vulkan and Metal compiles were not run here (the Windows
+SDK's DXC has no SPIR-V back end); D3D11 was.
+
+**Proof.** `BlackHoleLensLiteTests` (EditMode): the shipped look, the material and shader together and compiling, one
+forward pass on the opaque copy with no depth read and the bank size agreed with the C#, the bend (the weak-field
+Einstein bend far away, never a fold at any distance, nothing past the reach), the reach (π at the centre) and the
+near fade.
+
 ## 6. Tools, keys, console and the test scene — retired (2026-10-10)
 
 The DiagnosticsHUD console verbs (`blackhole …`, `bh`, `wormhole …`), the **Black Hole tool** panel

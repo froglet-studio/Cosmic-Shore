@@ -9,6 +9,12 @@ namespace CosmicShore.ScriptableObjects
         Mobile = 0,
         /// <summary>The Vessel Studio's full-screen lens, spaghettification and waves (BlackHoleLens.shader).</summary>
         StudioLens = 1,
+        /// <summary>
+        /// The studio's lens look at close to the Mobile price (BlackHoleLensLite.shader, Docs/BLACK_HOLE.md §5.5): one quad per
+        /// horizon hole bending URP's half-resolution opaque copy, the view bending while the camera passes through a
+        /// hole's reach. No depth texture, no prism or hull stretch. Smooth wells and waves keep the Mobile glow.
+        /// </summary>
+        LensLite = 2,
     }
 
     /// <summary>
@@ -137,6 +143,11 @@ namespace CosmicShore.ScriptableObjects
                  "bright soft core for a white hole, faint local rings for the waves. StudioLens: the Vessel Studio's " +
                  "full-screen lens + spaghettification + waves as before (2-4 full-screen passes per frame).")]
         [SerializeField] HoleLook look = HoleLook.Mobile;
+
+        [Tooltip("LensLite look: the near fade, in camera distance ÷ the shadow's (white core's) radius. The shadow, the " +
+                 "photon ring and the white core are whole beyond y and gone inside x, so flying through a hole bends the " +
+                 "view without blacking the screen out. The bend itself does not fade: it is the space-time warp.")]
+        [SerializeField] Vector2 liteNearFade = new(1.2f, 3f);
 
         [Tooltip("Mobile look: a faint glow just outside a black hole's shadow, × the ring colour (0 = none).")]
         [Range(0f, 0.5f)]
@@ -471,6 +482,8 @@ namespace CosmicShore.ScriptableObjects
         public HoleLook Look => look;
         /// <summary>True only in the Studio lens look: the full-screen lens, the prism / hull stretch, the view stretch and the wash.</summary>
         public bool SpaceWarp => look == HoleLook.StudioLens;
+        /// <summary>The LensLite near fade (camera distance ÷ shadow radius): x gone, y whole; y always above x.</summary>
+        public Vector2 LiteNearFade => new(Mathf.Clamp(liteNearFade.x, 0f, 20f), Mathf.Max(Mathf.Clamp(liteNearFade.x, 0f, 20f) + 0.05f, liteNearFade.y));
         public float MobileHaloGlow => Mathf.Clamp(mobileHaloGlow, 0f, 0.5f);
         public float MobileWaveReach => Mathf.Max(20f, mobileWaveReach);
         public float MobileWaveGlow => Mathf.Clamp01(mobileWaveGlow);
