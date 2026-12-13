@@ -35,7 +35,7 @@ LARVAE = ("phage", "tripos")   # the 2- and 3-prism rungs; in specs/ since L4 co
 SKIP = ("whale", "worm")       # the Whale is Big (a colony); the worm colony is members, never one body
 # bodies made for the ladder (not in the game yet): the page marks their rungs "new". Add a key here when a new body lands.
 NEW = ("phage", "tripos", "samara", "mola", "squid", "turtle", "dandelion", "vorticella", "seahorse", "rhamphorhynchus", "tardigrade",
-       "anglerfish", "axolotl", "radiolarian", "octopus", "crab", "hammerhead", "narwhal", "eurypterid")
+       "anglerfish", "axolotl", "radiolarian", "octopus", "crab", "hammerhead", "narwhal", "eurypterid", "umbrel")
 
 
 def crystals(prisms):

@@ -25,6 +25,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "axolotl": ("an axolotl", ["axolotl"], ["newt", "salamander", "tadpole"]),
     "radiolarian": ("a radiolarian", ["radiolarian"], ["snowflake", "diatom", "plankton"]),
     "octopus": ("an octopus", ["octopus"], ["cephalopod"]),
+    "umbrel": N,   # the first Octopus body, renamed 2026-12-13: a made-up umbrella swimmer with no real referent
     "turtle": ("a sea turtle", ["turtle"], ["tortoise"]),
     "crab": ("a crab", ["crab"], ["lobster"]),
     "dandelion": ("a dandelion seed", ["dandelion"], ["seed", "pappus"]),

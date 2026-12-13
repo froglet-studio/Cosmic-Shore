@@ -17,6 +17,11 @@ slits on the flanks, tapering to a narrow tail stalk. At right angles to the ico
 Motion: the hammer swings side to side (its two halves half a beat apart: a yaw), the trunk carries a travelling wave
 that the hull, fins and tail ride, the pectorals trim, the first fins flex with the stroke, the crescent lashes.
 Outline (elements.py --silhouette), reported not chased: 0.376 (nearest the Worm Colony; bar 0.522), round 6.
+ROUND 7 (Garrett, 2026-12-13, ladder item 20: "exaggerated in just the right places like a hammerhead's hammer
+head"): the hammer is now about 75 u across on an 88 u body (was 49), its tips swelling into deep eye bulbs (front to
+back about 8 u at the tip against 5 at the root) with the eye knobs standing 5 u out of the plane. Blind test 6:
+"hammerhead shark" first from both judges, sure 3. Outline 0.394 (nearest the Dragonfly); the Narwhal twin (0.330)
+is gone.
 """
 import os
 import sys
@@ -27,11 +32,11 @@ import _kit as K  # noqa: E402
 N = 2
 deg = 3.14159265 / 180.0
 TAIL = 0.0      # the tail lies in the hammer's plane (round 6); the fins' plane is at 90
-HW = 22.0       # the hammer's half-span: about 49 u across with the eye knobs, the widest thing on the body
+HW = 34.0       # the hammer's half-span (round 7, exaggerated): about 75 u across with the eye knobs, near the body's length
 HR = 8.5        # the hull's widest radius, just behind the head
 FD = 0.62       # the first fins' height, x
 FT = 0.52       # the crescent's span, x
-LH = 3.0        # how far each eye bump at the foil's tips stands out of its plane (a small rounded knob, as on the real animal)
+LH = 5.0        # how far each eye knob at the foil's tips stands out of its plane (round 7: a bold bulb)
 
 
 def deep(a, side):
@@ -62,10 +67,10 @@ for k, a in enumerate(K.angles(N, phase=0.0)):
     V = lambda r, z, a=a + 90.0 * deg: K.polar(r * FD if r > 2 else r, a, z)                  # the fins' plane, at right angles
     T = lambda r, z, a=a + TAIL * deg: K.polar(r * FT, a, z)                  # the tail's plane
     sweep = {"dir": [0, 0, 1], "amp": 2.4, "waves": 0.4, "pow": 1.2, "phase": 3.1416 * k}
-    hlead = K.grown(f"Foil{k}", None, [P(0.6, -1.4), P(1.0, 1.8), P(2.4, 2.8), P(HW * 0.25, 3.0), P(HW * 0.45, 2.8), P(HW * 0.65, 2.3), P(HW * 0.8, 1.6), P(HW * 0.88, 1.0), P(HW * 0.93, 1.7), P(HW * 1.02, 2.1), P(HW * 1.1, 0.8), P(HW * 1.11, -0.9), P(HW * 1.05, -2.2), P(HW * 0.96, -2.0)],
-                    girth=(0.7, 0.25), design="frond", step=1.8, sway=sweep)
-    htrail = K.grown(f"FoilTrail{k}", "Trunk", [P(1.2, -3.0), P(HW * 0.2, -2.6), P(HW * 0.45, -2.7), P(HW * 0.7, -2.9), P(HW * 0.84, -2.6), P(HW * 0.96, -2.0)],
-                     girth=(0.5, 0.2), design="vein", step=1.6, sway=dict(sweep, phase=3.1416 * k + 0.4))
+    hlead = K.grown(f"Foil{k}", None, [P(0.6, -1.4), P(1.0, 1.8), P(2.4, 2.8), P(HW * 0.25, 3.0), P(HW * 0.45, 2.8), P(HW * 0.65, 2.3), P(HW * 0.8, 1.6), P(HW * 0.88, 1.0), P(HW * 0.93, 2.4), P(HW * 1.02, 3.4), P(HW * 1.1, 2.2), P(HW * 1.13, -1.5), P(HW * 1.07, -4.6), P(HW * 0.96, -4.4)],
+                    girth=(0.7, 0.25), design="frond", step=2.1, sway=sweep)
+    htrail = K.grown(f"FoilTrail{k}", "Trunk", [P(1.2, -3.0), P(HW * 0.2, -2.6), P(HW * 0.45, -2.7), P(HW * 0.7, -2.9), P(HW * 0.84, -3.2), P(HW * 0.96, -4.4)],
+                     girth=(0.5, 0.2), design="vein", step=1.9, sway=dict(sweep, phase=3.1416 * k + 0.4))
     for j, side in enumerate((1.0, -1.0)):           # the eye bumps at the foil's tips, where the real animal's eyes sit: a small rounded knob each side of the plane
         Q = deep(a, side)
         limbs.append(K.grown(f"Lamp{k}{j}", f"Foil{k}", [Q(HW * 1.0, 0.0, 1.8), Q(HW * 1.05, LH * 0.8, 1.0), Q(HW * 1.05, LH, -0.8), Q(HW * 1.0, LH * 0.6, -2.2)],
@@ -155,7 +160,7 @@ def anvil():
     for k, a in enumerate(K.angles(N, phase=0.0)):
         for j, side in enumerate((1.0, -1.0)):
             Q = deep(a, side)
-            add.append(K.grown(f"Cheek{k}{j}", f"FoilTrail{k}", [Q(HW * 0.98, 0.0, -2.4), Q(HW * 1.0, LH * 0.5, -10.0), Q(HW * 0.98, LH * 1.0, -16.0), Q(HW * 0.93, LH * 1.35, -21.0)],
+            add.append(K.grown(f"Cheek{k}{j}", f"FoilTrail{k}", [Q(HW * 0.96, 0.0, -4.4), Q(HW * 1.0, LH * 0.5, -11.0), Q(HW * 0.98, LH * 1.0, -17.0), Q(HW * 0.93, LH * 1.35, -22.0)],
                                girth=(0.5, 0.3), design="rib", step=2.0))
             webs.append({"name": f"Anvil{k}{j}", "a": f"Lamp{k}{j}", "b": f"Cheek{k}{j}", "across": 2})
     for k, a in enumerate(K.angles(N, phase=0.0)):
@@ -167,9 +172,9 @@ def anvil():
         add.append(strut)
     change = {n: {"step": 3.4, "barbs": {"count": 3, "length": [2.6, 2.0], "angle": 90.0, "sides": 1, "dir": "tangent", "flutter": 0.1,
                                          "from": 0.1, "to": 0.22}} for k in range(N) for n in (f"Hull{k}0",)}
-    change.update({f"Hull{k}{j}": {"step": 3.6} for k in range(N) for j in (1, 2, 3)})
-    change.update({n: {"step": 2.6} for k in range(N) for n in (f"Fin{k}", f"Lobe{k}", f"Pectoral{k}", f"Foil{k}")})
-    change["Trunk"] = {"step": 6.0}
+    change.update({f"Hull{k}{j}": {"step": 4.0} for k in range(N) for j in (1, 2, 3)})
+    change.update({n: {"step": 2.6} for k in range(N) for n in (f"Fin{k}", f"Lobe{k}", f"Pectoral{k}", f"Foil{k}", f"FoilTrail{k}")})
+    change["Trunk"] = {"step": 7.0}
     return {"feeling": "the anvil: heavy, calm, old. Its hammer grown into blocks.", "add": add, "membranes": webs, "change": change}
 
 

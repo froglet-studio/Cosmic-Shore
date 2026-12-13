@@ -57,7 +57,7 @@ function colonyCrystals() { if (colony.pC) { colonyRoot.remove(colony.pC); colon
 function setLayout(c, animate) {
   const sp = colony.sp, lay = sp.layouts[String(c)], prev = {}, counts = {}, now = performance.now() / 1000; colony.rows.forEach((r) => (prev[r.id] = r));
   colony.rows = lay.map((m) => { const part = sp.parts[m.part], full = part ? part.prisms.length : 0, old = prev[m.id], k = counts[m.part] || 0, q = m.q || [0, 0, 0, 1]; counts[m.part] = k + 1;
-    return { id: m.id, part: m.part, body: part, p: m.p, Q: new THREE.Quaternion(q[0], q[1], q[2], q[3]), s: m.s || 1, chain: m.chain || 'spine', u: m.u || 0, wither: m.wither || 0, mo: m.a ? { a: m.a, lag: m.lag || 0, tilt: m.tilt || 0, hinge: new THREE.Vector3(...(m.hinge || [1, 0, 0])), sq: m.sq || [1, 1] } : null, full, left: old ? old.left : full, k,
+    return { id: m.id, part: m.part, body: part, p: m.p, Q: new THREE.Quaternion(q[0], q[1], q[2], q[3]), s: m.s || 1, chain: m.chain || 'spine', u: m.u || 0, wither: m.wither || 0, mo: m.a ? { a: m.a, lag: m.lag || 0, tilt: m.tilt || 0, tl: m.tilt_lag === undefined ? (m.lag || 0) : m.tilt_lag, hinge: new THREE.Vector3(...(m.hinge || [1, 0, 0])), sq: m.sq || [1, 1] } : null, full, left: old ? old.left : full, k,
       from: animate && old ? { p: old.P.slice(), s: old.S, Q: old.Qn.clone() } : null, born: animate && !old, P: m.p.slice(), S: m.s || 1, X: 1, Qn: new THREE.Quaternion(q[0], q[1], q[2], q[3]) }; });
   for (const part in colony.g) { const G = colony.g[part]; G.g.instanceCount = counts[part] || 0; if (G.skin) G.skin.instanceCount = counts[part] || 0; G.mesh.visible = !!counts[part]; }
   const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], ch = {}; let arms = 0;
@@ -89,7 +89,7 @@ function stepColony(time) {
     let across = 1; const ch = colony.chains[r.chain];
     if (M && !reduce && r.mo) {      /* the colony's own motion, station by station: the kit's one formula (colony.py, MOTION_FORMULA) */
       const mo = r.mo, ph = (M.frequency_hz || 0.5) * time - mo.lag, sw = Math.sin(2 * Math.PI * ph), share = M.squeeze_share || 0.33, xf = frac(ph), pk = xf < share ? xf / share : 1 - (xf - share) / (1 - share);
-      x += mo.a[0] * sw; y += mo.a[1] * sw; z += mo.a[2] * sw; if (mo.tilt) { cQ.setFromAxisAngle(mo.hinge, mo.tilt * Math.cos(2 * Math.PI * ph)); r.Qn.premultiply(cQ); }
+      x += mo.a[0] * sw; y += mo.a[1] * sw; z += mo.a[2] * sw; if (mo.tilt) { cQ.setFromAxisAngle(mo.hinge, mo.tilt * Math.cos(2 * Math.PI * ((M.frequency_hz || 0.5) * time - mo.tl))); r.Qn.premultiply(cQ); }
       across = mo.sq[0] - (mo.sq[0] - mo.sq[1]) * pk * pk * (3 - 2 * pk); }
     else if (M && !reduce) {
       if (M.kind === 'wave') y += (M.amplitude_tail || 0.1) * colony.len * Math.pow(r.u, M.amplitude_pow || 2) * Math.sin(2 * Math.PI * (r.u / (M.wavelength || 1) - (M.frequency_hz || 0.5) * time));

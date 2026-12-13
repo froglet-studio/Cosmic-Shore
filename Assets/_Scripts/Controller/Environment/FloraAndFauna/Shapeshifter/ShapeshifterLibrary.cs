@@ -22,7 +22,7 @@ namespace CosmicShore.Gameplay
     /// </summary>
     public sealed class ShapeshifterLibrary
     {
-        public const int Version = 2;
+        public const int Version = 3;
 
         /// <summary>Where one prism of a form sits, in the form's root space.</summary>
         public struct PrismSeat
@@ -104,6 +104,13 @@ namespace CosmicShore.Gameplay
             public float Tilt, Hx, Hy, Hz;
         }
 
+        /// <summary>A serpent's S at one crystal count: x(z) = Ax sin(2 pi z / Wave + PhaseX) toward the orbit's centre and
+        /// y(z) = Ay sin(2 pi z / Wave + PhaseY) along its axis, z along the path (<see cref="ShapeshifterSerpent"/>).</summary>
+        public struct SerpentShape
+        {
+            public float Wave, Ax, Ay, PhaseX, PhaseY;
+        }
+
         public sealed class Colony
         {
             public string Key, Name;
@@ -117,6 +124,14 @@ namespace CosmicShore.Gameplay
             public Station[] Records;
             /// <summary>Layouts[c - HurtTo] = the records of the body at c crystals.</summary>
             public int[][] Layouts;
+            /// <summary>A serpent swims along its own S (its stations are drawn straight and the S is its path's): the
+            /// dragon. The swell is the slower wave the S rides, in u: its wavelength, rise and outward sway.</summary>
+            public bool IsSerpent;
+            public float SwellWave, SwellRise, SwellOut;
+            /// <summary>Shapes[c - HurtTo] = the body's S at c crystals (a serpent only).</summary>
+            public SerpentShape[] Shapes;
+
+            public SerpentShape ShapeAt(int crystals) => Shapes[Math.Min(Math.Max(crystals, HurtTo), Hi) - HurtTo];
 
             public bool Has(int crystals) => crystals >= HurtTo && crystals <= Hi;
             public int[] Layout(int crystals) => Layouts[Math.Min(Math.Max(crystals, HurtTo), Hi) - HurtTo];
@@ -300,6 +315,14 @@ namespace CosmicShore.Gameplay
                     var row = new int[U8()];
                     for (int k = 0; k < row.Length; k++) row[k] = U16();
                     c.Layouts[n] = row;
+                }
+                c.IsSerpent = U8() != 0;
+                if (c.IsSerpent)
+                {
+                    c.SwellWave = F32(); c.SwellRise = F32(); c.SwellOut = F32();
+                    c.Shapes = new SerpentShape[c.Layouts.Length];
+                    for (int n = 0; n < c.Shapes.Length; n++)
+                        c.Shapes[n] = new SerpentShape { Wave = F32(), Ax = F32(), Ay = F32(), PhaseX = F32(), PhaseY = F32() };
                 }
                 lib.Colonies[i] = c;
             }
