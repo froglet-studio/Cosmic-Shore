@@ -31627,3 +31627,27 @@ QuasicrystalCageBreathTests; `unity_refcompile` clean for every changed file.
 - [ ] Leave the cell and come back, and swap cells: no hop survives, no error, `quasicages` reports 0 colonies in a cell without one.
 - [ ] Multiplayer, if to hand: hops are local to each client (like growth). Say whether two players seeing different hops matters.
 - [ ] `quasistars on` and `quasiphason on` still light and re-tile the LOWER ring and leave the upper ring alone.
+
+## 🔴 Urchin rides: rail same as flying, half-pipe surfaces, guided volumes (2026-12-13, claude/urchin-ride-feel, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-13, after four rounds of the Urchin Controls Lab (`Docs/Studios/UrchinControlsLab.html` on
+`claude/urchin-controls-lab`): "rails are fast, surfaces are fun, and volumes are closer to flying but with a feeling
+like the quasicrystal or other network is helping guide you subtly" - "i guess we need to take this into the game and
+feel it there." `GunVesselTransformer` gains three switches, all defaulting to the lab's picks: `railControl`
+(SameAsFlying, with `railCurveCarry` 1, `railCarveRate` 120, `railCornerRound` 1; Arc = the shipped rework),
+`surfaceRide` (HalfPipe = `PrismscapeHalfPipe`; Marble = `BlockscapeFollower`), `volumeRide` (GuidedFlight =
+`PrismscapeCurrent`; Marble = the shipped surface ride), and `routeByPlant` (a flora plant rides as the majority of its
+prisms). Verified outside Unity only: `unity_refcompile` (player and editor configs) clean for every changed file; eleven
+edit-mode tests (`PrismscapeRideMathTests`). No prefab or asset changed: the new fields take their code defaults on the
+Urchin. Never run in the editor or on a device.
+- [ ] Run PrismscapeRideMathTests in the Test Runner: all pass.
+- [ ] Urchin, gamepad. Latch a rail and hold RT: stick up/down pitches and left/right yaws exactly as in flight; nothing orbits on the stick alone.
+- [ ] On a curving rail and a helix, hands off the stick with RT held: the nose and up swing round with the bends (curve carry), no camera whip at latch.
+- [ ] Steer about 20 degrees across the rail while grinding: you roll round it over the prism's edge onto the next face, smoothly, with no bump at the corner; aiming 50+ degrees off (to look or shoot) does not roll you.
+- [ ] Pull LT to reverse on a rail and push RT again: the run swings through a stop and reverses without flipping the camera.
+- [ ] Land on a gyroid, Schwarz or Borromean plant: it rides as the half-pipe. Push RT on the floor, let go on a wall: you rise, slow, and roll back down; pumping builds speed; carving with the stick turns the roll; over a crest at speed you fly a short arc and land again. Flying off the rim returns you to free flight at your speed, and the same plant does not catch you again for 0.6 s.
+- [ ] On your own surface the half-pipe tops out near 180 u/s (rival ~20); a stolen prism becomes yours as you roll over it.
+- [ ] Fly into a quasicrystal and a nested gyroid with RT held, hands off: the network turns you onto its struts and sheets subtly and speeds you up; push the stick and you fly out; reverse (LT) through it works the same. Leaving it for 0.35 s ends the guidance and the speed returns to flight's.
+- [ ] Space gyroid (crowded): the whole plant rides as a half-pipe, never guided flight on some prisms.
+- [ ] Set `railControl` Arc, `railCornerRound` 0, `surfaceRide` Marble, `volumeRide` Marble and `routeByPlant` off on the Urchin: the shipped rides return unchanged.
+- [ ] Profiler, half-pipe on a full gyroid and guided flight in a grown quasicrystal: GunVesselTransformer.Update cost, and 0 B GC a frame after the first second (guided flight caches each blob's bonds once).

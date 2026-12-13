@@ -41,6 +41,20 @@ evidence: the verification line may say "compiled against Unity reference assemb
 (`unity_refcompile`), not opened in the editor" instead of "not compiled". How to run it, and its
 false positives: `/asset-surgery` §4.
 
+**A SPARSE checkout (a cloud session that checked out only `Assets/**/*.cs` and docs) fails dozens of asset gates
+with `FileNotFoundError`, `is missing` or `DRIFT`, none of them the branch's** (2026-12-13, claude/urchin-ride-feel:
+148 FAIL lines, every one a missing prefab, asset or .meta). Do not widen the checkout to chase them (a `blob:none`
+clone fetches every blob). A/B instead: `git worktree add --no-checkout --detach <tmp> origin/bleeding-edge`, copy the
+branch worktree's `info/sparse-checkout` into `git sparse-checkout set --no-cone`, check out, run
+`ship_gates.py --no-refcompile` in both, and diff the sorted `ok/FAIL/SKIP <label>` lines: identical sets mean the
+reds are the checkout's. For `unity_refcompile` itself the sparse set needs `/Packages/`, `/ProjectSettings/`,
+`/Assets/**/*.asmdef`, `*.asmref`, `*.rsp`, `*.dll` AND their `.meta` files: without `*.dll.meta` it reports ~49,000
+errors ("Vector3 exists in both Microsoft.Unity.Analyzers and UnityEngine.CoreModule"), because the plugin import
+settings live in the metas. A pure-math file's edit-mode tests run outside Unity on the shared stubs:
+`Tools/Build/brittlestar_harness/{Stubs,NUnitShim}.cs` + `Tools/Build/angler_command_parity/Runner.cs` + the math file
++ its test, compiled with the SDK's `csc.dll` (copy `angler_command_parity/run.sh`); the stubs lack `Mathf.Pow` and the
+`Vector3` indexer, so write `r * r` and a component helper.
+
 **Amoebius is not part of a ship.** A ship never builds, tests or patches Amoebius (Shombith, 2026-10-31). The
 engine is brought up to date with the game every three weeks by the scheduled **Amoebius update** task (a fresh cloud
 session: `dotnet build Port/src/CosmicShore.Player`, `dotnet test Port/tests/CosmicShore.Tests`, stand-ins fixed to
