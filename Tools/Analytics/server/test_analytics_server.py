@@ -2412,5 +2412,79 @@ class DeviceHttp(unittest.TestCase):
         self.assertEqual(A.DEFAULTS["ingest_origins"], ["https://play.froglet.games", "https://www.froglet.games", "https://froglet.games"])
 
 
+class AtlasInstrumentation(unittest.TestCase):
+    """Froglet Atlas's two read pages (Shombith, 2026-12-13): each event's last sighting by build, version and
+    device, and the live feed for a play test. Neither may carry a player id or a free-text value."""
+    tearDown = Http.tearDown
+    call = Http.call
+
+    def setUp(self):
+        Http.setUp(self)
+        now = S.now_ms()
+        self.call("POST", "/batch/", {"api_key": "in-key", "batch": [
+            started("p1", "m1", T0, app_version="0.2.1", party_id="party-secret", player_ids="p1"),
+            completed("p1", "m1", T0 + 60_000, app_version="0.2.1"),
+            started("p2", "m2", now - 60_000, app_version="0.2.2", game_mode="Joust", session_class="ai-test"),
+            ev("menu_ready", "p3", now - 30_000, platform="WindowsEditor", app_version="0.2.2"),
+        ]})
+        self.app.store.ingest([ev("match_abandoned", "h1", now - 40 * DAY, app_version="0.1.0")], trusted=True,
+                              max_age_days=365)
+        self.app.rebuild()
+
+    def test_every_event_says_when_and_where_it_was_last_seen(self):
+        self.assertEqual(self.call("GET", "/v1/instrumentation")[0], 401)       # negative control: a key is needed
+        status, page, _ = self.call("GET", "/v1/instrumentation", key="read-key")
+        self.assertEqual(status, 200)
+        events = page["events"]
+        self.assertEqual(page["current"]["release"]["version"], "0.2.2")
+        self.assertEqual(page["current"]["editor"]["version"], "0.2.2")
+        self.assertEqual(events["game_started"]["status"], "current")
+        self.assertEqual(events["game_started"]["on_current"], ["release"])
+        self.assertEqual(events["game_started"]["builds"]["release"]["versions"], ["0.2.2", "0.2.1"])
+        self.assertIn("windows", events["game_started"]["devices"])
+        self.assertEqual(events["game_completed"]["status"], "recent")        # the newest release never sent it
+        self.assertEqual(events["menu_ready"]["on_current"], ["editor"])
+        self.assertEqual(events["match_abandoned"]["status"], "earlier")      # only in the PostHog history
+        self.assertTrue(events["match_abandoned"]["history_only"])
+        self.assertEqual(events["ftue_completed"]["status"], "never")
+        self.assertNotIn("$identify", events)
+        self.assertEqual(sum(page["counts"].values()), len(events))
+        text = json.dumps(page)
+        for secret in ("p1", "p2", "p3", "h1", "party-secret"):
+            self.assertNotIn('"' + secret + '"', text, secret)
+
+    def test_the_live_feed_tags_players_and_shows_only_safe_values(self):
+        status, page, _ = self.call("GET", "/v1/live?minutes=10", key="read-key")
+        self.assertEqual(status, 200)
+        self.assertEqual([e["event"] for e in page["events"]], ["menu_ready", "game_started", "game_completed",
+                                                                "game_started"])   # newest first
+        first = page["events"][-1]                                          # p1's game_started
+        self.assertEqual(first["params"]["game_mode"], "SkimRace")           # a category: shown
+        self.assertEqual(first["params"]["intensity"], 2)                    # a number: shown
+        self.assertIs(first["params"]["party_id"], True)                     # an id: only that it arrived
+        self.assertIs(first["params"]["player_ids"], True)
+        self.assertIn("element", first["missing"])
+        self.assertNotIn("player_won", page["events"][2]["missing"])          # optional parameters are never missing
+        ai = [e for e in page["events"] if e["params"].get("game_mode") == "Joust"][0]
+        self.assertTrue(ai["ai_test"])
+        text = json.dumps(page)
+        for secret in ("p1", "p2", "p3", "party-secret", "m1"):
+            self.assertNotIn('"' + secret + '"', text, secret)
+        tags = {p["who"] for p in page["players"]}
+        self.assertEqual(len(tags), 3)
+        mine = first["who"]
+        self.assertEqual(mine, page["events"][2]["who"])                    # one player, one tag
+        only = self.call("GET", "/v1/live?minutes=10&who=" + mine, key="read-key")[1]
+        self.assertEqual({e["who"] for e in only["events"]}, {mine})
+        self.assertEqual(len(only["players"]), 3)                           # the list of players stays whole
+        editor = self.call("GET", "/v1/live?build=editor", key="read-key")[1]
+        self.assertEqual([e["event"] for e in editor["events"]], ["menu_ready"])
+        version = self.call("GET", "/v1/live?version=0.2.1", key="read-key")[1]
+        self.assertEqual({e["app_version"] for e in version["events"]}, {"0.2.1"})
+        self.assertEqual(self.call("GET", "/v1/live?device=windows", key="read-key")[0], 200)
+        for bad in ("minutes=0", "minutes=999", "limit=0", "build=mobile", "device=fridge", "who=p1", "who=ZZZZZZZZ"):
+            self.assertEqual(self.call("GET", "/v1/live?" + bad, key="read-key")[0], 400, bad)
+
+
 if __name__ == "__main__":
     unittest.main()
