@@ -83,6 +83,7 @@ PREFIX = "Shapeshifter"
 FREE_EACH = 6                 # free shapeshifters of each element: floor = cap = initial (no reproduction, no cull)
 STANDING_DRAWS = 20000        # draws of the cell's standing volume (the ladder's baseline is their 99th percentile)
 KAIJU = 1                     # one colony; the seeder brings another when the last member of this one has died
+NETWORK_SYNCED = 0            # 1 once the form rides the stream (S4, channel 16) and StreamFlies admits the classes
 KAIJU_CRYSTALS = (50, 100)    # the Kaiju bracket of the size ladder
 HEARTBEAT = 30.0
 ORBIT_CLEARANCE = 1.15        # the kaiju's nearest edge, as a multiple of the membrane's radius
@@ -413,6 +414,15 @@ def sub1(text, pat, rep, what):
     return out
 
 
+def network_synced(t, name):
+    """The stream opt-in (Docs/ECOSYSTEM_NETWORK_SYNC.md §5) is OURS to state, never the donor's: QuadFish is opted in
+    since the fauna stream (ECOLOGY_SYNC_PLAN S2), and a shapeshifter may fly on the stream only once its form rides
+    channel 16 and FaunaNetworkSync.StreamFlies admits its class (S4). Set, or inserted after SpawnProbability."""
+    if re.search(r"(?m)^  NetworkSynced: ", t):
+        return sub1(t, r"^  NetworkSynced: .*$", f"  NetworkSynced: {NETWORK_SYNCED}", name)
+    return sub1(t, r"^(  SpawnProbability: .*)$", rf"\g<1>\n  NetworkSynced: {NETWORK_SYNCED}", name)
+
+
 def free_config(e, name, population):
     t = read(DONOR_CFG.format(e=e))
     t = re.sub(r"m_Name: .*", f"m_Name: {name}", t, count=1)
@@ -426,7 +436,7 @@ def free_config(e, name, population):
     t = re.sub(r"(?m)^    (BaseBodyScale|HeartWorldScale): .*\n", "", t)
     if not re.search(r"(?m)^  Variant:\n    \w", t):
         t = sub1(t, r"^  Variant:\n", "  Variant:\n    Enabled: 0\n", name)
-    return t
+    return network_synced(t, name)
 
 
 def kaiju_config(name):
@@ -441,7 +451,7 @@ def kaiju_config(name):
         t = sub1(t, r"^  SpreadElements: .*$", "  SpreadElements: 1", name)
     else:
         t = sub1(t, r"^(  Element: .*)$", r"\g<1>\n  SpreadElements: 1", name)
-    return t
+    return network_synced(t, name)
 
 
 def cell_name(e=None):
