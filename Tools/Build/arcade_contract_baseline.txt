@@ -32,4 +32,4 @@ ArcadeGameScurry       platform  OPEN no CellNetworkSync / FloraNetworkSync on t
 ArcadeGameAstroLeague  platform  OPEN no CellNetworkSync / FloraNetworkSync on the scene's cell: Docs/Reports/ARCADE_CONTRACT.md "Open"
 
 # --- Platform-wide ---------------------------------------------------------------------------------------------
-(platform)  score  OPEN UGSStatsManager.LowerIsBetter names 3 modes while 66 cards score lower-is-better; the fix its own comment names (publish SO_Game.GolfScoring onto GameDataSO) changes saved per-mode stats, so it goes through the stats owner: Docs/Reports/ARCADE_CONTRACT.md "Open"
+(platform)  score  OPEN UGSStatsManager.LowerIsBetter names 3 modes while 66 cards score lower-is-better (only those 3 scenes report a result today, so no best is kept the wrong way yet; 87 scenes save no per-mode record); the fix its own comment names (publish SO_Game.GolfScoring onto GameDataSO) changes saved per-mode stats, so it goes through the stats owner: Docs/Reports/ARCADE_CONTRACT.md "Open"
