@@ -31686,7 +31686,8 @@ Yash, 2026-12-13: "Go through every single arcade game and make sure they all ar
 `Tools/Build/check_arcade_contract.py` reads all 91 cards on the Arcade and Arena rosters offline
 (`Docs/Reports/ARCADE_CONTRACT.md`). One asset changed: `ArcadeGameJoust.asset` `GolfScoring` 0 to 1, to agree with
 `JoustScoringRule.asset` and `JoustController.UseGolfRules`. No C# changed. Verified outside Unity only: the checker,
-its self-test (32 negative controls) and `/ship`'s gates. What only the editor can confirm:
+its self-test (47 negative controls) and `/ship`'s gates. What only the editor can confirm:
+- [ ] Menu: open one Arcade card, one Arena card and the Maelstrom. Each opens its own configure panel with four intensity buttons left to right as 1-4, three team tiles, the AI difficulty row and Start. The checker read the wiring (report section 5, "The menu side"); it cannot see the panel drawn.
 - [ ] Leaderboards screen, Joust: scores read positive and best (fewest) first after the `GolfScoring` change.
 - [ ] Skim Race, Joust, Crystal Capture (Scurry) and Astro League, host plus one client: does the client's cell show the host's colour and flora? These four scenes have no `CellNetworkSync` / `FloraNetworkSync` (report section 5, open items 1 and 3-5). If they differ, add both components (and a `NetworkObject`) to the scene's cell and re-run the checker.
 - [ ] Skim Race: is the domain volume bar meant to show? The scene has no `NetworkVolumeUIController` (open item 2).

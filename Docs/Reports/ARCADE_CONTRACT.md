@@ -15,7 +15,8 @@ the real configure panel.
 ## 1. In one minute
 
 - `python3 Tools/Build/check_arcade_contract.py` checks **91 cards** (87 on the Arcade roster, 4 on the Arena roster)
-  against 20 contract items and prints one row a card. A new card is covered the day it is listed: there is no per-game
+  against 20 contract items of its own, plus which configure panel it opens on, and checks the menu's
+  three configure panels once (the `(menu)` row) and prints one row a card. A new card is covered the day it is listed: there is no per-game
   code. Every rule is derived from the card, its scene, the shared prefabs and the C# class hierarchy.
 - **86 cards have no finding at all.** The 90 game scenes are the same shape: one controller, the AI spawner, one
   instance of the shared `CORE/GameCanvas.prefab` carrying only Unity's ten default root overrides, a turn monitor
@@ -24,7 +25,7 @@ the real configure panel.
 - **17 accepted exceptions**, all the Maelstrom card (a tournament hub, not a game scene).
 - **11 known open findings in 5 baseline lines:** four older scenes without the cell and flora network syncs, and one
   platform-wide switch that names 3 lower-is-better modes where 66 cards score that way. Section 5 says what each needs.
-- The checker and its self-test (32 negative controls, at least one a rule) are in `/ship`'s gates.
+- The checker and its self-test (47 negative controls, at least one a rule) are in `/ship`'s gates.
 
 ## 2. The contract, in plain words
 
@@ -32,6 +33,8 @@ Each line is one column of the table. "The scene" is the scene the card's `Scene
 
 | Column | What every card must have |
 |---|---|
+| panel | The card opens on a configure panel, and on the right one: the Maelstrom card on the Maelstrom panel, every `ArenaRules` card and every card on the arena panel's roster on the arena panel, every other card on the arcade panel. `ArenaRules` and the arena roster agree. |
+| menu | Checked once, on the `(menu)` row, from `Menu_Main.unity` with the scene's overrides applied. Exactly one configure modal authors the launch panel list. The list has no empty slot, one panel of each class, and a panel class before its base class (the first panel that handles a card wins, so the arena panel must come before the arcade panel). Each panel has its name, briefing, Start button, waiting label, seat lineup, seat card and AI difficulty row wired; a different intensity button in each of its first four slots (slot n is intensity n+1) and none past slot four; three different domain tiles; a seat card with one wired team tile for Jade, Ruby and Gold; a difficulty row offering Easy, Medium, Hard and Legendary in that order; and at least as many lineup pedestals as its fullest card seats. A panel in its own window (arena, Maelstrom) names that window; the arcade panel, a child of the modal, names none. No scene override nulls a reference a panel wires in its prefab. |
 | scene | The scene exists once and is enabled in the build settings. No other listed card launches the same scene. |
 | card | A declared game mode nobody else on the rosters uses, a name, at least one hull, and ordered player, domain (1 to 3) and intensity (1 to 4) ranges. The seats the launch screen opens with fit the seats the card can hold. An arena card offers intensity 2 only. |
 | ctrl | Exactly one `MiniGameControllerBase` subclass in the scene. The HUD, the scoreboard and the spawner each look up exactly one. |
@@ -60,100 +63,101 @@ Runner, which no CI runs; the `doms` column holds the same rule offline.
 `ok` passes. `b` is an accepted exception. **`o`** is a known open defect. **`X`** would be a new finding (none today).
 Regenerate with `python3 Tools/Build/check_arcade_contract.py --markdown`.
 
-| Game | Scene | scene | card | ctrl | spawn | canvas | hud | board | result | pause | turns | score | platf | wiring | null | events | inten | doms | seats | ai | hulls |
-|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Skim Race | MinigameSkimRace | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | **o** | ok | ok | ok | ok | ok | ok | ok | ok |
-| Joust | MinigameJoust_Gameplay | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | **o** | ok | ok | ok | ok | ok | ok | ok | ok |
-| Scurry | MinigameScurryMultiplayer_Gameplay | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | **o** | ok | ok | ok | ok | ok | ok | ok | ok |
-| Maelstrom | Maelstrom | ok | ok | b | b | b | b | b | b | b | b | b | b | ok | ok | ok | b | ok | ok | b | ok |
-| Rampage | MinigameRampage | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Cleave | MinigameCleave | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Wildlife Liberation | MinigameWildlifeLiberation | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Dog Fight | MinigameDogFight | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| The Bends | MinigameBends | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Scarab Scramble | MinigameScarabScramble | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Salvo | MinigameSalvo | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Switchback | MinigameSwitchback | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Hijack | MinigameHijack | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Tollway | MinigameTollway | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Headlong | MinigameHeadlong | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Breakwater | MinigameBreakwater | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Skein | MinigameSkein | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Bloomrush | MinigameBloomrush | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Redline | MinigameRedline | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Wrecking Ball | MinigameWreckingBall | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Undertow | MinigameUndertow | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Waystation | MinigameWaystation | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Dustup | MinigameDustup | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Tapestry | MinigameTapestry | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Sirocco | MinigameSirocco | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Grizzly Charge | MinigameGrizzlyCharge | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Grizzly Time | MinigameGrizzlyTime | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Slingshot | MinigameSlingshot | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Warpline | MinigameWarpline | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Thresher Time | MinigameThresherTime | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Wrasse Run | MinigameWrasseRun | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Burrow Run | MinigameBurrowRun | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Scarab Rally | MinigameScarabRally | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Serpentine | MinigameSerpentTime | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Brittle Star Time | MinigameBrittleStarTime | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Hood | MinigameSerpentHood | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Lantern Run | MinigameLanternRun | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Thornline | MinigameThornline | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Decoy Run | MinigameDecoyRun | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Perch Run | MinigamePerchRun | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Slip Line | MinigameSlipLine | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Breach | MinigameBreach | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Jackstraw | MinigameJackstraw | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Flatline | MinigameFlatline | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Kelpwood | MinigameKelpwood | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Corona | MinigameCorona | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Harvest | MinigameHarvest | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Shatterplane | MinigameShatterplane | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Glasshouse | MinigameGlasshouse | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Chum | MinigameChum | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Starweave | MinigameStarweave | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Haul | MinigameHaul | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Hedgerow | MinigameHedgerow | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Longshot | MinigameLongshot | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Spearline | MinigameSpearline | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Riposte | MinigameRiposte | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Palisade | MinigamePalisade | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Larder | MinigameLarder | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Thornbush | MinigameThornbush | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Lancefall | MinigameLancefall | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Shockfront | MinigameShockfront | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Flitstrike | MinigameFlitstrike | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Honeycomb | MinigameHoneycomb | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Woodpecker | MinigameWoodpecker | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Stingherd | MinigameStingherd | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Trawl | MinigameTrawl | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Depth Charge | MinigameDepthCharge | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Ice Shelf | MinigameIceShelf | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Pod Hunt | MinigamePodHunt | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Railrush | MinigameRailrush | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Bullrush | MinigameBullrush | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Windrow | MinigameWindrow | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Landslide | MinigameLandslide | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Sentry | MinigameSentry | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Warren | MinigameWarren | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Cave-in | MinigameCaveIn | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Standoff | MinigameStandoff | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Cleaner Ram | MinigameCleanerRam | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Reefbuild | MinigameReefbuild | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Blastline | MinigameBlastline | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Snap | MinigameSnap | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Den Builder | MinigameDenBuilder | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Riptide | MinigameRiptide | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Marionette | MinigameMarionette | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Gorge | MinigameGorge | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Treeline | MinigameTreeline | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Undermine | MinigameUndermine | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Astro League | MinigameAstroLeague | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | **o** | ok | ok | ok | ok | ok | ok | ok | ok |
-| Brood Rush | MinigameBroodRush | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Regatta | MinigameRegatta | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| Broadside | MinigameBroadside | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| (every card) | (none) | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | **o** | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Game | Scene | panel | menu | scene | card | ctrl | spawn | canvas | hud | board | result | pause | turns | score | platf | wiring | null | events | inten | doms | seats | ai | hulls |
+|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Skim Race | MinigameSkimRace | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | **o** | ok | ok | ok | ok | ok | ok | ok | ok |
+| Joust | MinigameJoust_Gameplay | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | **o** | ok | ok | ok | ok | ok | ok | ok | ok |
+| Scurry | MinigameScurryMultiplayer_Gameplay | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | **o** | ok | ok | ok | ok | ok | ok | ok | ok |
+| Maelstrom | Maelstrom | ok | - | ok | ok | b | b | b | b | b | b | b | b | b | b | ok | ok | ok | b | ok | ok | b | ok |
+| Rampage | MinigameRampage | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Cleave | MinigameCleave | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Wildlife Liberation | MinigameWildlifeLiberation | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Dog Fight | MinigameDogFight | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| The Bends | MinigameBends | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Scarab Scramble | MinigameScarabScramble | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Salvo | MinigameSalvo | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Switchback | MinigameSwitchback | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Hijack | MinigameHijack | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Tollway | MinigameTollway | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Headlong | MinigameHeadlong | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Breakwater | MinigameBreakwater | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Skein | MinigameSkein | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Bloomrush | MinigameBloomrush | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Redline | MinigameRedline | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Wrecking Ball | MinigameWreckingBall | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Undertow | MinigameUndertow | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Waystation | MinigameWaystation | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Dustup | MinigameDustup | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Tapestry | MinigameTapestry | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Sirocco | MinigameSirocco | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Grizzly Charge | MinigameGrizzlyCharge | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Grizzly Time | MinigameGrizzlyTime | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Slingshot | MinigameSlingshot | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Warpline | MinigameWarpline | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Thresher Time | MinigameThresherTime | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Wrasse Run | MinigameWrasseRun | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Burrow Run | MinigameBurrowRun | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Scarab Rally | MinigameScarabRally | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Serpentine | MinigameSerpentTime | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Brittle Star Time | MinigameBrittleStarTime | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Hood | MinigameSerpentHood | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Lantern Run | MinigameLanternRun | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Thornline | MinigameThornline | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Decoy Run | MinigameDecoyRun | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Perch Run | MinigamePerchRun | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Slip Line | MinigameSlipLine | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Breach | MinigameBreach | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Jackstraw | MinigameJackstraw | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Flatline | MinigameFlatline | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Kelpwood | MinigameKelpwood | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Corona | MinigameCorona | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Harvest | MinigameHarvest | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Shatterplane | MinigameShatterplane | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Glasshouse | MinigameGlasshouse | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Chum | MinigameChum | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Starweave | MinigameStarweave | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Haul | MinigameHaul | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Hedgerow | MinigameHedgerow | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Longshot | MinigameLongshot | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Spearline | MinigameSpearline | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Riposte | MinigameRiposte | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Palisade | MinigamePalisade | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Larder | MinigameLarder | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Thornbush | MinigameThornbush | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Lancefall | MinigameLancefall | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Shockfront | MinigameShockfront | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Flitstrike | MinigameFlitstrike | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Honeycomb | MinigameHoneycomb | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Woodpecker | MinigameWoodpecker | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Stingherd | MinigameStingherd | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Trawl | MinigameTrawl | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Depth Charge | MinigameDepthCharge | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Ice Shelf | MinigameIceShelf | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Pod Hunt | MinigamePodHunt | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Railrush | MinigameRailrush | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Bullrush | MinigameBullrush | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Windrow | MinigameWindrow | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Landslide | MinigameLandslide | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Sentry | MinigameSentry | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Warren | MinigameWarren | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Cave-in | MinigameCaveIn | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Standoff | MinigameStandoff | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Cleaner Ram | MinigameCleanerRam | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Reefbuild | MinigameReefbuild | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Blastline | MinigameBlastline | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Snap | MinigameSnap | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Den Builder | MinigameDenBuilder | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Riptide | MinigameRiptide | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Marionette | MinigameMarionette | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Gorge | MinigameGorge | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Treeline | MinigameTreeline | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Undermine | MinigameUndermine | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Astro League | MinigameAstroLeague | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | **o** | ok | ok | ok | ok | ok | ok | ok | ok |
+| Brood Rush | MinigameBroodRush | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Regatta | MinigameRegatta | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| Broadside | MinigameBroadside | ok | - | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| (every card) | (none) | - | - | - | - | - | - | - | - | - | - | - | - | **o** | - | - | - | - | - | - | - | - | - |
+| (the configure panels) | (none) | - | ok | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 
 ## 4. What was fixed
 
@@ -192,6 +196,32 @@ Seen in passing, not part of this audit: `/ship`'s `card_short_lines` gate fails
 `ArcadeGameFulmen` is in `card_short_lines.json` and on no roster. A card that is on no roster is not checked here:
 the contract covers what a player can launch.
 
+### The menu side (added 2026-12-13, second pass)
+
+The parent session asked for the menu half of the contract: that every listed card reaches a configure panel and that
+the panel carries the controls. Result: **clean, nothing to fix and nothing baselined.** 86 cards open on the arcade
+panel (`MinigameLaunchPanel`, `ConfigureView.prefab` nested in `ArcadeGameConfigureModal.prefab`), the 4 arena cards
+on the arena panel (`ConfigureArenaView.prefab`) and the Maelstrom on its own (`ConfigureMaelstromView.prefab`). All
+four cards on `ArenaGames.asset` have `ArenaRules` and no other listed card does. The two scene overrides that put the
+arena and Maelstrom panels into slots 0 and 2 of the modal's list are present; losing either fails the gate now
+(before, `SelectLaunchPanel` only logged a warning at runtime).
+
+Three things worth knowing:
+
+- **A checker fault found on the way.** Unity quotes a property path that ends in an index
+  (`'launchPanels.Array.data[0]'`), and the first pass did not strip the quotes, so an override on a list element was
+  not read. Fixed; no game scene gained a finding from it.
+- **The three trailing empty slots in every panel's `intensityButtons`** (seven entries, four wired) are written on
+  purpose by the generator (`Tools/Build/author_menu_configure.py`, `panel_body`: the four pips `+ [0, 0, 0]`). The
+  code skips an empty slot everywhere it walks the list, so they do nothing. The generator does not say why it writes
+  them; they are not a finding. A button wired past slot four would be one (it would be intensity 5 or more).
+- **"Ascending order" is the list order itself.** A button holds no intensity of its own: the modal sets it from the
+  slot (`level = i + 1`). So the rule is four different buttons in the first four slots, which is what was checked.
+  Whether the four buttons sit left to right on screen in that order is not readable offline.
+
+The only per-class knowledge the menu rules carry is how each of the three panel classes answers `Handles(card)` (three
+lines, `PANEL_HANDLES`). A fourth panel class fails the gate until its line is added.
+
 ## 6. How to run it
 
 ```
@@ -200,7 +230,7 @@ python3 Tools/Build/check_arcade_contract.py --findings   # findings only
 python3 Tools/Build/check_arcade_contract.py --json       # everything, with the facts read per card
 python3 Tools/Build/check_arcade_contract.py --markdown   # the table in section 3
 python3 Tools/Build/check_arcade_contract.py --no-baseline  # every finding, accepted or not
-python3 Tools/Build/check_arcade_contract.py --self-test  # 32 negative controls: each rule is watched firing
+python3 Tools/Build/check_arcade_contract.py --self-test  # 47 negative controls: each rule is watched firing
 bash .claude/skills/ship/gates.sh                          # runs it (and its self-test) with every other gate
 ```
 
@@ -212,6 +242,7 @@ quickest way to see how a mode is built.
 
 ## 7. What a static read cannot tell (the limits)
 
+- Whether the configure panel draws, a tile answers a tap or Start launches. The menu rules read wiring only.
 - Whether a scene loads, a match starts, the scoreboard draws or the results screen appears. That is S3's runner.
 - Whether the number the panel shows is the number the match runs at. That is S2's test matrix.
 - "Reads intensity" means a list by intensity, an intensity-wise cell or the word in the controller's or its

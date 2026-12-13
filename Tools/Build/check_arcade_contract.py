@@ -14,6 +14,12 @@ the day it is listed, because every rule is derived from the card, its scene and
 
 THE CONTRACT (one column each; `Docs/Reports/ARCADE_CONTRACT.md` says each in plain words):
 
+  panel          the card opens on a configure panel in the menu, and on the right one (Maelstrom, arena, arcade)
+  menu           once, on the `(menu)` row, from Menu_Main.unity with its overrides applied: one modal authors the
+                 launch panel list; no empty slot, one panel a class, a subclass before its base; every panel's
+                 controls wired (name, briefing, Start, four intensity buttons in slots 1-4, three domain tiles, seat
+                 lineup, seat card with a tile a playable domain, the AI difficulty row with every level); a host
+                 window exactly where the panel lives in its own; no nulling override
   scene          the card's scene exists once and is enabled in the build settings (check_gamelist_scenes' own index)
   card           the card's own numbers are sane: mode declared, a name, hulls, ordered player / domain / intensity
                  ranges inside the engine's limits, an arena card pinned to the arena intensity
@@ -76,7 +82,24 @@ STATS_CS = "Assets/_Scripts/UI/UGSStatsManager.cs"
 PLATFORM_ROW = "(platform)"
 AI_DIFFICULTY_CS = "Assets/_Scripts/Data/Enums/AIDifficulty.cs"
 
-RULES = ["scene", "card", "controller", "spawn", "canvas", "hud", "scoreboard", "results", "pause", "turns",
+MENU_SCENE = "Assets/_Scenes/Menu_Main.unity"
+MENU_ROW = "(menu)"
+DOMAINS_CS = "Assets/_Scripts/Data/Enums/Domains.cs"
+PANEL_BASE = "ArcadeLaunchPanel"
+MODAL = "ArcadeGameConfigureModal"
+# How each launch panel class answers `Handles(card)`; the modal opens the FIRST panel in its list that says yes.
+# One line per panel class (three exist), read off the three `Handles` bodies: this is the only per-class knowledge
+# the menu rules carry, and a panel class missing here is itself a finding.
+PANEL_HANDLES = {
+    "MaelstromLaunchPanel": lambda card, mode, on_roster: mode == "Maelstrom",
+    "ArenaLaunchPanel": lambda card, mode, on_roster: card["arena"] or on_roster,
+    "MinigameLaunchPanel": lambda card, mode, on_roster: mode != "Maelstrom",
+}
+# The controls every panel must have wired for the configure panel to offer what Yash named.
+PANEL_REFS = ["gameNameText", "briefing", "startButton", "seatLineup", "seatCard", "aiDifficultyPicker",
+              "waitingForOthersLabel"]
+
+RULES = ["panel", "menu", "scene", "card", "controller", "spawn", "canvas", "hud", "scoreboard", "results", "pause", "turns",
          "score", "platform", "wiring", "null-override", "events", "intensity", "domains", "players", "ai",
          "vessels"]
 
@@ -106,6 +129,12 @@ MOD_RE = re.compile(
     r"- target: \{fileID: (-?\d+), guid: ([0-9a-f]{32}), type: \d+\}\n\s+propertyPath: (.*)\n\s+value: ?(.*)\n"
     r"\s+objectReference: \{fileID: (-?\d+)(?:, guid: ([0-9a-f]{32}), type: \d+)?\}")
 CLASS_RE = re.compile(r"\b(?:class|interface|struct)\s+(\w+)\s*(?:<[^>{]*>)?\s*(?::\s*([^{]+?))?\s*(?:where\b[^{]*)?\{")
+
+
+def find_mods(body: str) -> "list[tuple]":
+    """A prefab instance's overrides: (target fileID, target guid, propertyPath, value, reference fileID, reference guid).
+    Unity quotes a property path that ends in an index (`'monitors.Array.data[0]'`); the quotes are dropped here."""
+    return [(t, g, gl.unquote(prop), value, r, rg) for t, g, prop, value, r, rg in MOD_RE.findall(body)]
 
 
 def unwrap(text: str) -> str:
@@ -150,13 +179,35 @@ class Doc:
         return [x for x in re.split(r"\n  - ", "\n" + raw.split("\n", 1)[1])[1:]] if "\n" in raw else []
 
 
+LOCAL_REF_RE = re.compile(r"\{fileID: (-?\d+)\}")
+
+
+class ShiftedDoc(Doc):
+    """An object inside a nested prefab, as the OUTER file addresses it: its own id and every local reference it
+    holds are `(nested instance fileID ^ id) & 0x7FF...`, the same arithmetic Unity uses for a stripped object."""
+
+    def __init__(self, source: Doc, key):
+        super().__init__(source.cls, (key ^ source.fid) & ID_MASK, False, source.body)
+        self.source, self.key = source, key
+
+    @property
+    def fields(self):
+        if self._fields is None:
+            shift = lambda m: "{fileID: %d}" % ((self.key ^ int(m.group(1))) & ID_MASK if int(m.group(1)) else 0)  # noqa: E731
+            self._fields = {k: LOCAL_REF_RE.sub(shift, v) for k, v in self.source.fields.items()}
+        return self._fields
+
+
 class InstanceDoc(Doc):
     """A component that lives inside a prefab instance, as the scene sees it: the prefab's object with the scene's
     overrides applied (scalars, references, and `list.Array.size` / `list.Array.data[i]`)."""
 
-    def __init__(self, source: Doc, fid, mods):
-        super().__init__(source.cls, fid, False, source.body)
-        fields = dict(source.fields)
+    def __init__(self, source: Doc, instance, mods):
+        shifted = ShiftedDoc(source, instance)
+        super().__init__(source.cls, shifted.fid, False, source.body)
+        self.instance = instance
+        fields = dict(shifted.fields)
+        source = shifted
         lists = {}
         for _t, _g, prop, value, ref_fid, ref_guid in mods:
             ref = "{fileID: %s%s}" % (ref_fid, ", guid: %s, type: 2" % ref_guid if ref_guid else "")
@@ -281,14 +332,14 @@ class Prefab:
                 inner = Prefab(repo, index, path, _seen + (rel,))
                 self.base_guids |= inner.base_guids
                 for fid, obj in inner.objects.items():
-                    self.objects[(doc.fid ^ fid) & ID_MASK] = obj
+                    self.objects[(doc.fid ^ fid) & ID_MASK] = ShiftedDoc(obj, doc.fid)
                 for (fid, path_), wired in inner.refs.items():
                     self.refs[((doc.fid ^ fid) & ID_MASK, path_)] = wired
                 removed = re.search(r"m_RemovedComponents:(.*?)\n    m_Removed", doc.body, re.S)
                 gone = {(doc.fid ^ int(f)) & ID_MASK for f, _ in REF_RE.findall(removed.group(1))} if removed else set()
                 for fid in gone:
                     self.objects.pop(fid, None)
-                for fid, _guid, prop, value, ref_fid, _ in MOD_RE.findall(doc.body):
+                for fid, _guid, prop, value, ref_fid, _ in find_mods(doc.body):
                     if not value.strip():
                         self.refs[((doc.fid ^ int(fid)) & ID_MASK, prop)] = int(ref_fid) != 0
             elif not doc.stripped:
@@ -385,6 +436,217 @@ class Checker:
             "arena": num("ArenaRules", 0) == 1, "golf": num("GolfScoring", 0) == 1,
         }
 
+    def card_seats(self, card) -> int:
+        """`SO_ArcadeGame.MaxSeats`: three a team, and on an arena card one pilot a hull."""
+        seats = min(card["max_players"], MAX_PER_TEAM * max(1, card["max_domains"]))
+        classes = {self.vessel_class(g)[0] for g in card["vessels"] if g} - {None}
+        return min(seats, len(classes)) if card["arena"] and classes else seats
+
+    # ---- the menu -------------------------------------------------------------------------------------------
+
+    def menu(self) -> dict:
+        """The configure modal as Menu_Main stands it up: the one modal that authors a launch panel list, that list
+        with the scene's overrides applied, and every launch panel in the scene by fileID."""
+        if "menu" in self.enum_cache:
+            return self.enum_cache["menu"]
+        ix = self.index
+        out = {"modals": [], "owner": None, "list": [], "panels": {}, "comps": {}, "facts": None}
+        if self.repo.exists(MENU_SCENE):
+            facts = self.scene_facts(MENU_SCENE)
+            out["facts"] = facts
+            for cls, doc in facts["comps"]:
+                out["comps"][doc.fid] = (cls, doc)
+                if ix.derives(cls, PANEL_BASE):
+                    out["panels"][doc.fid] = (cls, doc)
+                if ix.derives(cls, MODAL):
+                    out["modals"].append(doc)
+            owners = [d for d in out["modals"] if d.items("launchPanels")]
+            out["owners"] = owners
+            if len(owners) == 1:
+                out["owner"] = owners[0]
+                for raw in owners[0].items("launchPanels"):
+                    m = REF_RE.match(raw.strip())
+                    out["list"].append(int(m.group(1)) if m else 0)
+        roster = set()
+        for fid in out["list"]:
+            cls, doc = out["panels"].get(fid, (None, None))
+            ref = doc.ref("roster") if doc is not None else None
+            path = ix.guid_path.get(ref[1]) if ref and ref[1] else None
+            if path and self.repo.exists(path):
+                out["arena_roster"] = path
+                roster |= {ix.guid_path.get(g or "") for g in gl.parse_entries(self.repo.read(path))}
+        out["roster_cards"] = roster
+        self.enum_cache["menu"] = out
+        return out
+
+    def handles(self, cls):
+        """The `Handles` reading for a panel class: its own, or its nearest known base's."""
+        todo, seen = [cls], set()
+        while todo:
+            c = todo.pop(0)
+            if c in PANEL_HANDLES:
+                return c
+            if c and c not in seen:
+                seen.add(c)
+                todo += sorted(self.index.bases.get(c, ()))
+        return None
+
+    def landing(self, card, mode):
+        """(the panel class this card opens on, the class it should open on)."""
+        menu = self.menu()
+        on_roster = card["path"] in menu["roster_cards"]
+        want = "MaelstromLaunchPanel" if mode == "Maelstrom" else \
+            "ArenaLaunchPanel" if card["arena"] or on_roster else "MinigameLaunchPanel"
+        for fid in menu["list"]:
+            cls, _doc = menu["panels"].get(fid, (None, None))
+            key = self.handles(cls) if cls else None
+            if key and PANEL_HANDLES[key](card, mode, on_roster):
+                return cls, want
+        return None, want
+
+    def check_menu(self, cards) -> dict:
+        """The menu side of the contract: the launch panel list, and every panel's controls as the menu stands them."""
+        ix = self.index
+        menu = self.menu()
+        found = []
+        add = found.append
+        if menu["facts"] is None:
+            add(f"{MENU_SCENE} does not exist")
+            return self._menu_result(found)
+        owners = menu.get("owners", [])
+        if len(owners) != 1:
+            add(f"{len(owners)} {MODAL} in {os.path.basename(MENU_SCENE)} author a launch panel list (of "
+                f"{len(menu['modals'])} in the scene); the Arcade, Arena and Maelstrom screens share exactly one")
+            return self._menu_result(found)
+        classes = []
+        for i, fid in enumerate(menu["list"]):
+            cls, _doc = menu["panels"].get(fid, (None, None))
+            if fid == 0:
+                add(f"launchPanels[{i}] is empty: the panel a scene override wires there is lost, and its cards open "
+                    "on whichever panel answers next, or on none")
+            elif cls is None:
+                add(f"launchPanels[{i}] points at fileID {fid}, which is not a launch panel in the scene")
+            else:
+                if cls in classes:
+                    add(f"launchPanels holds two {cls}: the second can never open")
+                if self.handles(cls) is None:
+                    add(f"launchPanels[{i}] is a {cls}, a panel class this checker has no `Handles` reading for: "
+                        "add it to PANEL_HANDLES")
+                for j, earlier in enumerate(classes):
+                    if earlier and earlier != cls and ix.derives(cls, earlier):
+                        add(f"launchPanels[{i}] {cls} comes after launchPanels[{j}] {earlier}, its base class: the first "
+                            f"panel that handles a card wins, so the {earlier} takes every {cls} card")
+            classes.append(cls)
+        for need in PANEL_HANDLES:
+            if not any(c == need for c in classes):
+                add(f"launchPanels holds no {need}")
+        if menu.get("arena_roster") and menu["arena_roster"] != ROSTERS[1]:
+            add(f"the arena panel's roster is {menu['arena_roster']}, not {ROSTERS[1]}")
+        elif not menu.get("arena_roster") and "ArenaLaunchPanel" in classes:
+            add("the arena panel's roster is empty: only ArenaRules cards reach it")
+
+        domains = self.enum_values(DOMAINS_CS, "Domains")
+        playable = sorted(v for k, v in domains.items() if k != "Blue")     # Blue is the "no team" sentinel
+        difficulties = sorted(self.enum_values(AI_DIFFICULTY_CS, "AIDifficulty").values())
+        by_panel = collections.defaultdict(list)
+        for card in cards:
+            mode = self.game_modes().get(card["mode"])
+            by_panel[self.landing(card, mode)[0]].append(card)
+        comps = menu["comps"]
+        hosts = {}
+        for fid in menu["list"]:
+            cls, doc = menu["panels"].get(fid, (None, None))
+            if doc is None:
+                continue
+
+            def target(field, base):
+                ref = doc.ref(field)
+                hit = comps.get(ref[0]) if ref and ref[0] else None
+                return hit[1] if hit and ix.derives(hit[0], base) else None
+            for field in PANEL_REFS:
+                ref = doc.ref(field)
+                if not ref or ref[0] == 0:
+                    add(f"{cls}.{field} is empty")
+            mine = by_panel.get(cls, [])
+            top = max([c["max_intensity"] for c in mine] or [MAX_INTENSITY])
+            buttons = [REF_RE.match(x.strip()) for x in doc.items("intensityButtons")]
+            ids = [int(b.group(1)) if b else 0 for b in buttons]
+            # A button's intensity is its INDEX + 1 (ArcadeGameConfigureModal sets it from the list position).
+            if len(ids) < top or any(i == 0 for i in ids[:top]) or len(set(ids[:top])) < top:
+                add(f"{cls}.intensityButtons does not hold {top} different buttons in its first {top} slots "
+                    f"(slot n is intensity n+1): the cards it opens offer up to intensity {top}")
+            if any(ids[MAX_INTENSITY:]):
+                add(f"{cls}.intensityButtons wires a button past slot {MAX_INTENSITY}: it would be intensity "
+                    f"{MAX_INTENSITY + 1} or higher, which no card has")
+            tiles = [REF_RE.match(x.strip()) for x in doc.items("domainTiles")]
+            tile_ids = [int(t.group(1)) for t in tiles if t and int(t.group(1))]
+            if len(tiles) != len(playable) or len(set(tile_ids)) != len(playable):
+                add(f"{cls}.domainTiles does not hold {len(playable)} different tiles (one per playable domain)")
+            # Own window or the modal's: read from where the panel lives, not from its class.
+            own_window = getattr(doc, "instance", None) != getattr(menu["owner"], "instance", None)
+            host = doc.ref("hostModal")
+            if own_window:
+                hit = comps.get(host[0]) if host and host[0] else None
+                if not hit or not ix.derives(hit[0], "ModalWindowManager"):
+                    add(f"{cls} lives in its own window but its hostModal is empty or not a modal window: the window "
+                        "never opens with the panel")
+                elif hit[1].fid == menu["owner"].fid or hit[1].fid in hosts.values():
+                    add(f"{cls}.hostModal is the arcade modal or another panel's window")
+                else:
+                    hosts[fid] = hit[1].fid
+            elif host and host[0]:
+                add(f"{cls} is a child of the arcade modal but sets hostModal: the modal would close itself from inside "
+                    "its own close (ArcadeLaunchPanel.cs)")
+            seat_card = target("seatCard", "ConfigureSeatCard")
+            if seat_card is not None:
+                rows = seat_card.items("tiles")
+                got = sorted(int(m.group(1)) for m in (re.match(r"Domain: (-?\d+)", r.strip()) for r in rows) if m)
+                if got != playable or any("Button: {fileID: 0}" in r for r in rows):
+                    add(f"{cls}'s seat card does not have one wired team tile per playable domain "
+                        f"(wants Domain {playable}, has {got})")
+            picker = target("aiDifficultyPicker", "AIDifficultyPicker")
+            if picker is not None:
+                rows = picker.items("options")
+                got = [int(m.group(1)) for m in (re.match(r"Difficulty: (-?\d+)", r.strip()) for r in rows) if m]
+                if got != difficulties or any(re.search(r"(Button|Label): \{fileID: 0\}", r) for r in rows):
+                    add(f"{cls}'s AI difficulty row does not offer every AIDifficulty once, easiest first, each with "
+                        f"a button and a label (wants {difficulties}, has {got})")
+            lineup = target("seatLineup", "ConfigureSeatLineup")
+            if lineup is not None and mine:
+                pedestals = [REF_RE.match(x.strip()) for x in lineup.items("pedestals")]
+                n = sum(1 for x in pedestals if x and int(x.group(1)))
+                most = max(self.card_seats(c) for c in mine)
+                if n < most:
+                    worst = max(mine, key=self.card_seats)["name"]
+                    add(f"{cls}'s seat lineup has {n} pedestals but {worst} seats {most} pilots")
+        # No scene override nulls a reference a panel (or the modal) wires in its prefab.
+        holders = {getattr(d, "instance", None) for _c, d in list(menu["panels"].values())} | \
+                  {getattr(menu["owner"], "instance", None)}
+        for inst in menu["facts"]["instances"]:
+            if inst["fid"] not in holders or not inst["path"]:
+                continue
+            prefab = self.prefab(inst["path"])
+            for tfid, _g, prop, value, ref_fid, _ in inst["mods"]:
+                if not value.strip() and int(ref_fid) == 0 and prefab.wired(int(tfid), prop):
+                    obj = prefab.objects.get(int(tfid))
+                    add(f"{os.path.basename(MENU_SCENE)} nulls {ix.class_of(obj.script) if obj else tfid}.{prop} on its "
+                        f"{os.path.basename(inst['path'])} instance (the prefab wires it)")
+        return self._menu_result(found)
+
+    @staticmethod
+    def _menu_result(found) -> dict:
+        return {"card": MENU_ROW, "display": "(the configure panels)", "roster": "-", "path": MENU_SCENE, "scene": None,
+                "mode": None, "facts": {},
+                "rules": {r: ("finding" if r == "menu" and found else "ok" if r == "menu" else "skipped") for r in RULES},
+                "findings": [{"rule": "menu", "message": m} for m in found]}
+
+    def enum_values(self, rel, name) -> "dict[str, int]":
+        key = ("enum", rel, name)
+        if key not in self.enum_cache:
+            m = re.search(r"\benum %s\b[^{]*\{(.*?)\}" % name, re.sub(r"//[^\n]*", "", self.repo.read(rel)), re.S)
+            self.enum_cache[key] = {k: int(v) for k, v in re.findall(r"\b(\w+)\s*=\s*(-?\d+)", m.group(1))} if m else {}
+        return self.enum_cache[key]
+
     def vessel_class(self, guid):
         path = self.index.guid_path.get(guid or "")
         if not path or not self.repo.exists(path):
@@ -435,7 +697,7 @@ class Checker:
             added = re.search(r"m_AddedComponents:(.*?)\n  m_SourcePrefab", d.body, re.S)
             added_ids = [int(x) for x in re.findall(r"addedObject: \{fileID: (-?\d+)\}", added.group(1))] if added else []
             instances.append({"fid": d.fid, "guid": src.group(1) if src else None, "path": path,
-                              "mods": MOD_RE.findall(d.body), "removed": removed, "added": added_ids})
+                              "mods": find_mods(d.body), "removed": removed, "added": added_ids})
         canvas_guid = self.canvas_guid()
         for inst in instances:
             if not inst["path"] or inst["guid"] == canvas_guid or canvas_guid in self.prefab(inst["path"]).base_guids:
@@ -443,8 +705,8 @@ class Checker:
             for fid, obj in self.prefab(inst["path"]).objects.items():
                 cls = ix.class_of(obj.script)
                 if cls:
-                    comps.append((cls, InstanceDoc(obj, (inst["fid"] ^ fid) & ID_MASK,
-                                                   [m for m in inst["mods"] if int(m[0]) == fid])))
+                    comps.append((cls, InstanceDoc(obj, inst["fid"], [m for m in inst["mods"] if int(m[0]) == fid])))
+                    comps[-1][1].target = fid       # the id a scene override addresses this object by
         facts = {"path": rel, "docs": by_id, "comps": comps, "instances": instances, "text": self.repo.read(rel)}
         self._scenes[rel] = facts
         return facts
@@ -589,8 +851,21 @@ class Checker:
         if plo > seats:
             add("card", f"the launch screen opens with {plo} seats but the card can seat only {seats} (MaxSeats)")
 
+        # panel: which configure panel this card opens on
+        landed, want = self.landing(card, mode)
+        note["panel"] = landed
+        if landed is None:
+            add("panel", "no launch panel in the menu's configure modal handles this card: its configure screen opens blank")
+        elif landed != want:
+            add("panel", f"the card opens on the {landed}, not the {want}")
+        on_roster = card["path"] in self.menu()["roster_cards"]
+        if card["arena"] != on_roster and self.menu()["list"]:
+            add("panel", "ArenaRules and the arena panel's roster disagree: the card "
+                         + ("has ArenaRules but is not on the roster the arena panel draws"
+                            if card["arena"] else "is on the arena panel's roster without ArenaRules"))
+
         if scene_rel is None:
-            for rule in RULES[2:]:
+            for rule in RULES[4:]:
                 note.setdefault("skipped", []).append(rule)
             return self._result(roster, card, found, note)
 
@@ -678,7 +953,7 @@ class Checker:
                 for tfid, _g, prop, value, _r, _ in canvases[0]["mods"]:
                     if int(tfid) == fid and prop == "m_Enabled" and value.strip() == "0":
                         add(rule, f"the scene switches the canvas's {base} off (m_Enabled 0)")
-                    if go and int(tfid) == (go[0] ^ (fid ^ obj.fid)) & ID_MASK and prop == "m_IsActive" \
+                    if go and int(tfid) == go[0] and prop == "m_IsActive" \
                             and value.strip() == "0" and base != "PauseMenu":
                         add(rule, f"the scene deactivates the object that carries the canvas's {base}")
 
@@ -937,7 +1212,8 @@ class Checker:
         skipped = set(note.pop("skipped", []))
         return {"card": card["name"], "display": card["display"], "roster": roster, "path": card["path"],
                 "scene": note.get("scene"), "mode": note.get("mode"), "facts": note,
-                "rules": {r: ("skipped" if r in skipped else "finding" if found.get(r) else "ok") for r in RULES},
+                "rules": {r: ("skipped" if r in skipped or r == "menu" else "finding" if found.get(r) else "ok")
+                          for r in RULES},
                 "findings": [{"rule": r, "message": m} for r in RULES for m in found.get(r, [])]}
 
 
@@ -981,11 +1257,12 @@ def run(index: Index, repo: Repo = None, baseline=None) -> dict:
     golf = sorted(r["mode"] for r in results if r["facts"].get("golf") and r["mode"] and r["mode"] not in stats)
     if stats and golf:
         results.append({"card": PLATFORM_ROW, "display": "(every card)", "roster": "-", "path": STATS_CS, "scene": None,
-                        "mode": None, "facts": {}, "rules": {r: "ok" for r in RULES},
+                        "mode": None, "facts": {}, "rules": {r: ("ok" if r == "score" else "skipped") for r in RULES},
                         "findings": [{"rule": "score", "message":
                                       f"{len(golf)} lower-is-better card(s) are missing from UGSStatsManager.LowerIsBetter, "
                                       "which keeps a mode's best score: any of them that reports a score through "
                                       f"ReportModeResult has its HIGHEST (worst) result kept as its best: {', '.join(golf)}"}]})
+    results.append(checker.check_menu([checker.card_facts(rel) for _roster, rel in cards]))
     baseline = baseline or {}
     used = set()
     for res in results:
@@ -1005,11 +1282,11 @@ def run(index: Index, repo: Repo = None, baseline=None) -> dict:
     stale = sorted(k for k in baseline if k not in used)
     open_ = [(r["card"], f) for r in results for f in r["findings"] if not f["baselined"]]
     return {"cards": results, "consensus": checker.consensus, "stale_baseline": [list(k) for k in stale],
-            "summary": {"cards": sum(1 for r in results if r["card"] != PLATFORM_ROW), "open": len(open_),
+            "summary": {"cards": sum(1 for r in results if r["card"] not in (PLATFORM_ROW, MENU_ROW)), "open": len(open_),
                         "baselined": sum(1 for r in results for f in r["findings"]
                                          if f["baselined"] and not f["known_open"]),
                         "known_open": sum(1 for r in results for f in r["findings"] if f["known_open"]),
-                        "clean_cards": sum(1 for r in results if not r["findings"] and r["card"] != PLATFORM_ROW)},
+                        "clean_cards": sum(1 for r in results if not r["findings"] and r["card"] not in (PLATFORM_ROW, MENU_ROW))},
             "checker": checker}
 
 
@@ -1262,6 +1539,88 @@ def self_test(index: Index) -> int:
                 "NeedsTwoTeams")
     else:
         control("domains", None, {})
+
+    # ---- the menu: the launch panel list, the routing, each panel's controls ----
+    menu = checker.menu()
+    clean_menu = {f["message"] for r in base["cards"] if r["card"] == MENU_ROW for f in r["findings"]}
+    all_cards = [checker.card_facts(rel) for _roster, rel in checker.cards()]
+    inst_guid = {i["fid"]: i["guid"] for i in menu["facts"]["instances"]} if menu["facts"] else {}
+
+    def menu_mod(doc, prop, value="", ref="{fileID: 0}"):
+        """Add one scene override on a component that lives in a prefab instance of the menu scene."""
+        entry = (f"    - target: {{fileID: {doc.target}, guid: {inst_guid[doc.instance]}, type: 3}}\n"
+                 f"      propertyPath: {prop}\n      value: {value}\n      objectReference: {ref}\n")
+
+        def fn(text):
+            m = re.search(r"^--- !u!1001 &%d\b.*?m_Modifications:\n" % doc.instance, text, re.M | re.S)
+            return text[:m.end()] + entry + text[m.end():]
+        return fn
+
+    def menu_control(label, edits, expect, card=None):
+        """The mutated menu must raise a `menu` finding (or, with `card`, a `panel` finding on that card)."""
+        nonlocal ran
+        ran += 1
+        controlled.add("panel" if card else "menu")
+        overlay = {}
+        for path, fn in edits.items():
+            before = Repo().read(path)
+            overlay[path] = fn(before)
+            if overlay[path] == before:
+                failures.append(f"menu ({label}): the mutation did not change {path}")
+                return
+        mutated = Checker(index, Repo(overlay), consensus=cons)
+        mutated.shared = base["checker"].shared
+        if card:
+            got = [f["message"] for f in mutated.check_card(card["roster"], card["path"])["findings"] if f["rule"] == "panel"]
+        else:
+            got = [f["message"] for f in mutated.check_menu(all_cards)["findings"] if f["message"] not in clean_menu]
+        if not any(expect in m for m in got):
+            failures.append(f"menu ({label}): not raised (wanted '{expect}', got {got})")
+
+    by_class = {cls: doc for cls, doc in menu["panels"].values()} if menu["owner"] is not None else {}
+    arena, arcade, mael = (by_class.get(k) for k in ("ArenaLaunchPanel", "MinigameLaunchPanel", "MaelstromLaunchPanel"))
+    arena_card = pick(lambda r: r["facts"].get("panel") == "ArenaLaunchPanel")
+    arcade_card = pick(lambda r: r["facts"].get("panel") == "MinigameLaunchPanel")
+    if not (arena and arcade and mael and arena_card and arcade_card):
+        failures.append("menu: the shipped menu does not have the three panels the controls mutate")
+    else:
+        lost = lambda t: t.replace("objectReference: {fileID: %d}" % arena.fid, "objectReference: {fileID: 0}", 1)  # noqa: E731
+        menu_control("a lost panel override", {MENU_SCENE: lost}, "is empty")
+        menu_control("a lost panel override, per card", {MENU_SCENE: lost}, "not the ArenaLaunchPanel", card=arena_card)
+        swap = lambda t: t.replace("{fileID: %d}" % arena.fid, "{fileID: SWAP}").replace(  # noqa: E731
+            "objectReference: {fileID: %d}" % mael.fid, "objectReference: {fileID: %d}" % arena.fid, 1).replace(
+            "objectReference: {fileID: SWAP}", "objectReference: {fileID: %d}" % mael.fid, 1).replace(
+            "{fileID: SWAP}", "{fileID: %d}" % arena.fid)
+        menu_control("the arena panel after the arcade panel", {MENU_SCENE: swap}, "its base class")
+        menu_control("a second list", {MENU_SCENE: sub(r"^  launchPanels: \[\]", "  launchPanels:\n  - {fileID: %d}" % mael.fid)},
+                     "author a launch panel list")
+        menu_control("an arcade card with ArenaRules", {arcade_card["path"]: lambda t: re.sub(
+            r"^  ArenaRules: \d\n", "", t, flags=re.M).rstrip("\n") + "\n  ArenaRules: 1\n"}, "disagree", card=arcade_card)
+        menu_control("no Start button", {MENU_SCENE: menu_mod(arena, "startButton")}, "startButton is empty")
+        menu_control("a nulled reference", {MENU_SCENE: menu_mod(arena, "startButton")}, "nulls ArenaLaunchPanel.startButton")
+        menu_control("no window", {MENU_SCENE: sub(
+            r"(propertyPath: hostModal\n\s+value: ?\n\s+objectReference: )\{fileID: %d\}" % arena.ref("hostModal")[0],
+            r"\1{fileID: 0}")}, "own window")
+        menu_control("a host modal on the arcade panel", {MENU_SCENE: menu_mod(
+            arcade, "hostModal", ref="{fileID: %d}" % menu["owner"].fid)}, "child of the arcade modal")
+        menu_control("a missing intensity button", {MENU_SCENE: menu_mod(mael, "'intensityButtons.Array.data[1]'")},
+                     "intensityButtons")
+        menu_control("an intensity button past slot 4", {MENU_SCENE: menu_mod(
+            arcade, "'intensityButtons.Array.data[5]'", ref="{fileID: %d}" % arcade.fid)}, "past slot")
+        menu_control("two domain tiles", {MENU_SCENE: menu_mod(arena, "domainTiles.Array.size", "2")}, "domainTiles")
+        parts = {}
+        for field, basecls in (("seatCard", "ConfigureSeatCard"), ("aiDifficultyPicker", "AIDifficultyPicker"),
+                               ("seatLineup", "ConfigureSeatLineup")):
+            hit = menu["comps"].get(arcade.ref(field)[0])
+            parts[field] = hit[1] if hit else None
+        if all(parts.values()):
+            menu_control("two team tiles", {MENU_SCENE: menu_mod(parts["seatCard"], "tiles.Array.size", "2")}, "team tile")
+            menu_control("three difficulties", {MENU_SCENE: menu_mod(parts["aiDifficultyPicker"], "options.Array.size", "3")},
+                         "AI difficulty row")
+            menu_control("two pedestals", {MENU_SCENE: menu_mod(parts["seatLineup"], "pedestals.Array.size", "2")},
+                         "pedestals")
+        else:
+            failures.append("menu: the arcade panel's seat card, difficulty row or lineup is not in the scene")
 
     # the baseline: a line that matches nothing is itself a failure
     ran += 1

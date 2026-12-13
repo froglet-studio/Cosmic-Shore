@@ -915,7 +915,7 @@
       ],
       "branch": "claude/arcade-fidelity-s1-contract",
       "branchNote": "not on bleeding-edge; no pull request opened",
-      "summary": "A static checker that reads every card on the Arcade and Arena rosters (91) and says, in about 2 seconds with no Unity, whether its scene has the standard arcade architecture (controller, AI spawner, the shared canvas with HUD, scoreboard, results and pause, turn monitors, scoring) and whether the card's intensity, domain, seat, AI and hull numbers agree with the scene. 86 cards are clean, 1 defect fixed (Joust's lower-is-better flag), the Maelstrom hub accepted, 6 open items listed. Never run in the Unity editor.",
+      "summary": "A static checker that reads every card on the Arcade and Arena rosters (91) and says, in about 2 seconds with no Unity, whether its scene has the standard arcade architecture (controller, AI spawner, the shared canvas with HUD, scoreboard, results and pause, turn monitors, scoring) and whether the card's intensity, domain, seat, AI and hull numbers agree with the scene. It also checks the menu side: that every card opens on the right configure panel and that the three panels have their controls wired. 86 cards are clean, 1 defect fixed (Joust's lower-is-better flag), the Maelstrom hub accepted, 6 open items listed. Never run in the Unity editor.",
       "paths": [
         "Tools/Build/check_arcade_contract.py",
         "Tools/Build/arcade_contract_baseline.txt",
