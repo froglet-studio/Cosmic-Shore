@@ -196,7 +196,7 @@ namespace CosmicShore.UI
             return TemplateText.Fill(aiDifficultyLine, "difficulty", name);
         }
 
-        // ── What the lineup draws now (read back by ArcadeFidelityProbe; read-only) ──
+        // ── What the lineup draws now (read back by RealPlayProbe; read-only) ──
 
         /// <summary>How many pedestals the lineup has.</summary>
         public int PedestalCount => pedestals.Length;

@@ -91,7 +91,7 @@ namespace CosmicShore.UI
         int _aiOrdinal = -1;
 
         // ── What the seat draws now ───────────────────────────────────────────
-        // Read back by the arcade fidelity run (ArcadeFidelityProbe: what the panel SHOWS at Start is compared with
+        // Read back by the arcade fidelity run (RealPlayProbe: what the panel SHOWS at Start is compared with
         // what the match seats). Read-only; nothing here changes the seat.
 
         /// <summary>Whether the seat is drawn with a pilot on it (not open, not hidden).</summary>

@@ -27,6 +27,8 @@ What Amoebius is and is not: the same Assets/_Scripts compiled against Froglet's
 the game's code path and is worth a look; a pass is not a Unity pass (the scene and prefab loading, uGUI and Netcode
 are the engine's re-implementations). The Unity run stays the one that counts.
 
+`python3 Tools/Launch/realplay_amoebius.py self-test` checks the status each entry is written with (no player needed).
+
 READER: writes only under --out and the throwaway profiles it deletes afterwards. Exit 0 = every setup passed the
 fidelity check, 1 = a mismatch, a fault or a setup that never finished, 2 = the run could not start.
 """
@@ -226,7 +228,69 @@ def entry_for(card, setup, label, seed, rematch, cfg, data, fault, wall):
         "setup": setup, "setupLabel": label, "seed": seed, "rematch": rematch,
         "fidelity": result if data else {"ran": False},
     }
+    entry["status"], entry["failure"] = entry_verdict(entry)
     return entry
+
+
+def entry_verdict(entry):
+    """(status, first failed check): the checks ModeSmokeResult.Evaluate makes in the Unity run - the seven smoke
+    checks, then the fidelity check - on the engine's own facts. smoke_report.py judges the same facts again."""
+    f = entry.get("fidelity") or {}
+    checks = [
+        (not entry["harnessFault"], "the run stopped: " + str(entry["harnessFault"])),
+        (entry["reachedMenu"], "the boot never reached the menu with a local pilot"),
+        (entry["sceneLoaded"], "the scene never loaded"),
+        (entry["seats"] > 0, "no seat had a vessel"),
+        (entry["turnStarted"], "the first turn never started (Ready was pressed)"),
+        (entry["aiSeats"] >= entry["seats"], "%d of %d seats were not flown by the AI" % (entry["seats"] - entry["aiSeats"], entry["seats"])),
+        (entry["movingSeats"] >= 1, "no AI vessel moved"),
+        (entry["gameEnded"], "the game-over event never fired within %g game seconds" % entry["matchBudgetSeconds"]),
+        (bool(f.get("ran")), "the fidelity run did not record this setup"),
+    ]
+    checks += [(bool((f.get(k) or {}).get("read")), "the %s stage was not read" % k)
+               for k in ("shown", "launched", "seated", "reported")]
+    checks += [
+        (not f.get("mismatches"), "%d fidelity mismatch(es)" % len(f.get("mismatches") or [])),
+        (entry["exceptions"] == 0, "%d exception(s) logged" % entry["exceptions"]),
+        (entry["errors"] == 0, "%d error(s) logged" % entry["errors"]),
+    ]
+    for ok, why in checks:
+        if not ok:
+            return "failed", why
+    return "passed", ""
+
+
+def self_test():
+    """A clean Amoebius entry is written as passed; each spoiled fact as failed."""
+    card = {"mode": "SkimRace", "modeId": 33, "scene": "MinigameSkimRace"}
+    cfg = {"budget": 600.0}
+    stage = {"read": True}
+    data = {"errors": 0, "exceptions": 0, "firstErrors": [], "result": {
+        "ran": True, "reachedMenu": True, "sceneLoaded": True, "turnStarted": True, "gameEnded": True, "seats": 2,
+        "aiSeats": 2, "movingSeats": 2, "gameSeconds": 60.0, "fault": "", "notes": [], "mismatches": [],
+        "shown": stage, "launched": stage, "seated": stage, "reported": stage}}
+    problems = []
+    clean = entry_for(card, "default", "default", 0, False, cfg, json.loads(json.dumps(data)), None, 50.0)
+    if clean["status"] != "passed" or clean["failure"]:
+        problems.append("a clean entry was written as %s (%s)" % (clean["status"], clean["failure"]))
+    spoilers = {
+        "a mismatch": lambda d: d["result"].update(mismatches=[{"stage": "seated", "field": "intensity"}]),
+        "an error": lambda d: d.update(errors=1),
+        "no game over": lambda d: d["result"].update(gameEnded=False),
+        "an unread end screen": lambda d: d["result"].update(reported={"read": False}),
+    }
+    for name, spoil in spoilers.items():
+        d = json.loads(json.dumps(data))
+        spoil(d)
+        if entry_for(card, "default", "default", 0, False, cfg, d, None, 50.0)["status"] != "failed":
+            problems.append(name + ": written as passed")
+    if entry_for(card, "default", "default", 0, False, cfg, None, "the player exited", 1.0)["status"] != "failed":
+        problems.append("a setup with no result: written as passed")
+    if problems:
+        print("SELF-TEST FAILED:\n  " + "\n  ".join(problems))
+        return 1
+    print("self-test OK: a clean Amoebius entry -> passed, %d spoiled entries and a setup with no result -> failed" % len(spoilers))
+    return 0
 
 
 def run_card(card, which, randoms, cfg, out_dir, port, timeout, stamp):
@@ -243,6 +307,8 @@ def run_card(card, which, randoms, cfg, out_dir, port, timeout, stamp):
 
 
 def main():
+    if sys.argv[1:] == ["self-test"]:
+        return self_test()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--set", choices=["quick", "full"], default="quick")
     ap.add_argument("--modes", default="", help="mode names, comma separated (default: the set's cards)")

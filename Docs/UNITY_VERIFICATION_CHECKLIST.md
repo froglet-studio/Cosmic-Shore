@@ -31738,15 +31738,17 @@ engine's own.
 1. Open the project. **Pass:** it compiles; `Assets/_SO_Assets/Launch/ModeSmokeConfig.asset` shows the new "Fidelity
    run" block (six quick cards: Skim Race, Joust, Switchback, Bloomrush, Riposte, Regatta; 2 random setups; base seed
    20261213; 6 presses; remembered and rematch on).
-2. Test Runner, EditMode: `RealPlayCompareTests` and `ModeSmokeReportTests`. **Pass:** all green.
+2. Test Runner, EditMode: `RealPlayCompareTests` (9; these already pass on the no-Unity runner,
+   `Tools/Build/prisma_edit_mode_tests/run.sh`, 2026-12-13), `RealPlaySmokeEntryTests` (3; never run anywhere: they
+   need `CosmicShore.Editor`) and `ModeSmokeReportTests`. **Pass:** all green.
 3. The quick set, headless (close the editor first), from a terminal in the checkout:
    `Unity -batchmode -projectPath . -executeMethod CosmicShore.Editor.ModeSmokeLauncher.Run -smokeFidelity quick -smokeOut Logs/ModeFidelity -smokeQuit -logFile -`
    (or, in the editor, `FrogletTools > Build > Mode Smoke Test > Run Fidelity Quick Set`, hands off). Then
    `python3 Tools/Launch/smoke_report.py fidelity Logs/ModeFidelity`. **Pass:** 12 setups (6 cards x default + r1);
    each opens the card's launch panel, presses, starts, plays to the end screen; the table shows every setup clean, or
-   names card, setup, seed, stage, field and both values for each mismatch. Expected from the Amoebius run: the four
-   arena cards' default setup reports `rematch ai{...}` (Play Again deals the unpicked AI another hull); say whether
-   Unity does the same.
+   names card, setup, seed, stage, field and both values for each mismatch. Expected from the Amoebius run: Regatta's
+   default setup reports `rematch ai{...}` (Play Again deals the unpicked AI another hull; Brood Rush did the same in
+   the wide set); say whether Unity does the same.
 4. What only Unity can say, per setup, in `Logs/ModeFidelity/modes/<Mode>.<setup>.json`: `fidelity.shown.unread` is
    empty or names only what the panel really does not draw (an unpicked arena AI's hull; "AI level" on a card with no
    difficulty). If it says "the pedestal's tint matches no single team colour" or "the icon is no vessel's", the
