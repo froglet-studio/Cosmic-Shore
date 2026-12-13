@@ -34,8 +34,15 @@ namespace CosmicShore.RealPlay
         /// When the match has not ended by itself within <see cref="matchBudgetSeconds"/>, raise the game's own turn-end
         /// event (the one a turn monitor raises when its end condition is met) so the end screen is still read. Off: the
         /// run stops there, with no end screen. The result counts the raises (<see cref="RealPlayResult.turnEndsRaised"/>).
+        /// Never done in a race (<see cref="RealPlayRun.EndsOnlyOnItsObjective"/>): there a turn end restarts the race.
         /// </summary>
         public bool endMatchAtBudget = true;
+        /// <summary>
+        /// Game seconds a race gets (<see cref="RealPlayRun.EndsOnlyOnItsObjective"/>: the run cannot end it): the
+        /// longer of this and <see cref="matchBudgetSeconds"/>, so a short budget for a fast sweep does not cut a race
+        /// off before a racer finishes. 0: the match budget.
+        /// </summary>
+        public float raceBudgetSeconds;
         public float endScreenTimeoutSeconds = 60f;
         public float movingDistance = 10f;
     }
@@ -49,7 +56,8 @@ namespace CosmicShore.RealPlay
     /// <para>Ticked from outside (the Unity editor's smoke driver, or <see cref="RealPlayHost"/> in a running game), so
     /// it has no Unity editor dependency. It never writes a vessel, a score, an end condition, the panel's config or
     /// the launch data. A match that has not ended by itself within its budget is ended through the game's own
-    /// turn-end event (<see cref="RealPlayOptions.endMatchAtBudget"/>), and the result says so.</para>
+    /// turn-end event (<see cref="RealPlayOptions.endMatchAtBudget"/>), and the result says so; a race is never ended
+    /// that way (<see cref="EndsOnlyOnItsObjective"/>).</para>
     /// </summary>
     public sealed class RealPlayRun
     {
@@ -85,6 +93,18 @@ namespace CosmicShore.RealPlay
         public RealPlayResult Result => _result;
         public Phase Current => _phase;
         public bool IsMatchPhase => _phase is Phase.StartTurn or Phase.Match;
+
+        /// <summary>
+        /// True for a mode whose turn end ends the match only once its own objective is reached: the races
+        /// (<see cref="GateRaceController"/> and <see cref="SkimRaceController"/>, whose OnTurnEndedCustom returns
+        /// unless the scoring rule's IsObjectiveReached says a racer finished). A turn that ends there with nobody
+        /// finished sets up a new round (MiniGameControllerBase.EndRound), so raising the turn-end event does not end
+        /// a race, it restarts it. Such a match is left to end by itself.
+        /// <para>A new controller that gates its end the same way is named here; check_arcade_contract.py fails a
+        /// card whose controller does and is not.</para>
+        /// </summary>
+        public static bool EndsOnlyOnItsObjective(MiniGameControllerBase controller) =>
+            controller is GateRaceController or SkimRaceController;
 
         public RealPlayRun(GameModes mode, RealPlayOptions options, double now)
         {
@@ -318,6 +338,7 @@ namespace CosmicShore.RealPlay
             if (_gameData.IsTurnRunning)
             {
                 _result.turnStarted = true;
+                _result.endsOnItsObjective = EndsOnlyOnItsObjective(UnityEngine.Object.FindAnyObjectByType<MiniGameControllerBase>());
                 OnTurnBegan();
                 _matchRealStart = now;
                 _matchGameStart = Time.time;
@@ -351,6 +372,9 @@ namespace CosmicShore.RealPlay
             Time.timeScale = _options.timeScale;
             _turnGameStart = Time.time;
             _lastPos.Clear();
+            // Where each seat starts: with the sample taken when the match ends, a match shorter than a sampling
+            // interval (Grizzly Charge with six seats ends within a real second) still shows who moved.
+            SampleOrNote();
         }
 
         void TickMatch(double now)
@@ -369,6 +393,7 @@ namespace CosmicShore.RealPlay
 
             if (_result.gameEnded)
             {
+                SampleOrNote();   // the stretch since the last sample: a match can end between two of them
                 _result.gameSeconds = Time.time - _matchGameStart;
                 Time.timeScale = 1f;
                 Enter(Phase.EndScreen, now);
@@ -377,11 +402,17 @@ namespace CosmicShore.RealPlay
             if (!running) PressReadyIfDue(now);
 
             float gameSeconds = Time.time - _matchGameStart;
-            float realCap = _options.matchBudgetSeconds / Mathf.Max(1f, _options.timeScale) * 1.5f + 60f;
-            bool overGame = gameSeconds > _options.matchBudgetSeconds;
+            float budget = _result.endsOnItsObjective
+                ? Mathf.Max(_options.matchBudgetSeconds, _options.raceBudgetSeconds)
+                : _options.matchBudgetSeconds;
+            float realCap = budget / Mathf.Max(1f, _options.timeScale) * 1.5f + 60f;
+            bool overGame = gameSeconds > budget;
             if (!overGame && now - _matchRealStart <= realCap) return;
             string ran = overGame ? $"{gameSeconds:0} game seconds" : $"{now - _matchRealStart:0} real seconds";
-            if (_options.endMatchAtBudget) EndMatchAtBudget(now, running, ran);
+            if (_result.endsOnItsObjective)
+                Finish(now, $"the race ran {ran} and no racer finished it (a race ends only when a racer reaches its " +
+                            "objective: a turn end would restart it, so the run does not raise one)");
+            else if (_options.endMatchAtBudget) EndMatchAtBudget(now, running, ran);
             else Finish(now, $"the match ran {ran} without the game-over event");
         }
 
@@ -390,14 +421,16 @@ namespace CosmicShore.RealPlay
         // only on seats created as AI), and what the end screen reports does not depend on how the match ended. So at
         // the budget the run raises the game's own turn-end event - what TurnMonitorController raises when a monitor's
         // end condition is met - and the game's own chain (turn, round, winner, scoreboard) runs from there. Nothing
-        // else of the match is written, and the result counts the raises.
+        // else of the match is written, and the result counts the raises. Not for a race (EndsOnlyOnItsObjective):
+        // its controller answers a turn end nobody finished with a new round.
         void EndMatchAtBudget(double now, bool running, string ran)
         {
             if (_overBudgetSince < 0.0) _overBudgetSince = now;
             if (now - _overBudgetSince > RaisedEndRealSeconds)
             {
                 Finish(now, $"the match ran {ran} without the game-over event, and raising its turn-end event " +
-                            $"{_result.turnEndsRaised} time(s) did not bring it");
+                            $"{_result.turnEndsRaised} time(s) did not bring it (a mode that ends only on its own " +
+                            "objective is named in RealPlayRun.EndsOnlyOnItsObjective)");
                 return;
             }
             // Between turns Ready is pressed above; a turn that has just begun gets a moment before it is ended too.
@@ -414,6 +447,14 @@ namespace CosmicShore.RealPlay
                 Debug.LogException(e);
                 Note($"a turn-end subscriber threw when the run raised the turn-end event: {e.GetType().Name}");
             }
+        }
+
+        // A sample outside the regular ones (a turn's first moment, the moment the match ended or the run stopped):
+        // a seat may be half made or half gone there, and that must not end the run.
+        void SampleOrNote()
+        {
+            try { Sample(); }
+            catch (Exception e) { Note($"a sample of the seats was skipped: {e.GetType().Name}"); }
         }
 
         void Sample()
@@ -511,8 +552,7 @@ namespace CosmicShore.RealPlay
             if (!string.IsNullOrEmpty(fault)) _result.fault = fault;
             if (_phase == Phase.Match && _gameData != null)
             {
-                try { Sample(); }
-                catch (Exception e) { Note($"last sample skipped: {e.GetType().Name}"); }
+                SampleOrNote();
                 _result.gameSeconds = Time.time - _matchGameStart;
             }
             int moving = 0;

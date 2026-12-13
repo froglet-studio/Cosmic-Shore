@@ -103,6 +103,14 @@ RULES = ["panel", "menu", "scene", "card", "controller", "spawn", "canvas", "hud
          "score", "platform", "wiring", "null-override", "events", "intensity", "domains", "players", "ai",
          "vessels"]
 
+# Real play (Tools/Build/arcade_fidelity.py --realplay) ends a match that has not ended by itself by raising the
+# game's turn-end event. A controller whose turn end ends the match only once its own objective is reached answers
+# that with a new round, so real play has to know it: RealPlayRun.EndsOnlyOnItsObjective names those controllers.
+REAL_PLAY_RUN_CS = "Assets/_Scripts/System/RealPlayFidelity/RealPlayRun.cs"
+TURN_END_RE = re.compile(r"\boverride\s+void\s+OnTurnEndedCustom\s*\(\s*\)")
+OBJECTIVE_GATE_RE = re.compile(r"\bif\s*\(\s*!\s*[\w.]+\.IsObjectiveReached\s*\([^;{}]*\)\s*\)\s*\{?\s*return\b")
+REAL_PLAY_RACES_RE = re.compile(r"\bbool\s+EndsOnlyOnItsObjective\s*\([^)]*\)\s*=>\s*([^;]+);")
+
 CONTROLLER_BASE = "MiniGameControllerBase"
 DOMAIN_CONTROLLER = "MultiplayerDomainGamesController"
 # The shared bases every controller sits on: their code is the platform's, so it is not evidence that a MODE
@@ -725,6 +733,37 @@ class Checker:
             todo += sorted(self.index.bases.get(c, ()))
         return None
 
+    def objective_gated(self, cls):
+        """The first class up the controller's own line of bases whose OnTurnEndedCustom returns unless the mode's
+        objective is reached (`if (!rule.IsObjectiveReached(...)) return;`), or None: there a turn end nobody
+        finished sets up a new round instead of ending the match."""
+        todo, seen = [cls], set()
+        while todo:
+            c = todo.pop(0)
+            if not c or c in seen:
+                continue
+            seen.add(c)
+            src = re.sub(r"//[^\n]*", "", self.index.source(c))
+            for m in TURN_END_RE.finditer(src):
+                start = src.find("{", m.end())
+                depth, end = 0, start
+                while start != -1 and end < len(src):
+                    depth += {"{": 1, "}": -1}.get(src[end], 0)
+                    if depth == 0:
+                        break
+                    end += 1
+                if start != -1 and OBJECTIVE_GATE_RE.search(src[start:end]):
+                    return c
+            todo += sorted(self.index.bases.get(c, ()))
+        return None
+
+    def real_play_races(self) -> "set[str]":
+        """The controllers real play never raises a turn end in (RealPlayRun.EndsOnlyOnItsObjective)."""
+        if not self.repo.exists(REAL_PLAY_RUN_CS):
+            return set()
+        m = REAL_PLAY_RACES_RE.search(self.repo.read(REAL_PLAY_RUN_CS))
+        return set(re.findall(r"\b[A-Z]\w*", m.group(1))) if m else set()
+
     def scoring_rule_of(self, scene_rel):
         """(rule asset path, controller class) for a scene, for the shared-rule check."""
         ix = self.index
@@ -975,6 +1014,13 @@ class Checker:
                 if d2.fid not in listed:
                     add("turns", f"{c2} is in the scene but not in the TurnMonitorController's list, so it never runs")
         note["monitors"] = sorted({c for c, _ in monitors})
+        gated = self.objective_gated(controller_cls)
+        note["ends_on_objective"] = gated
+        if gated and not chain & self.real_play_races():
+            add("turns", f"{gated} ends the match only once its objective is reached (its OnTurnEndedCustom returns "
+                         "unless IsObjectiveReached), and real play does not know it: its raised turn end would "
+                         "restart this match instead of ending it. Name the controller in "
+                         "RealPlayRun.EndsOnlyOnItsObjective")
 
         # score
         how, rule_golf, rule_path = [], None, None
@@ -1413,6 +1459,10 @@ def self_test(index: Index) -> int:
         control("turns", c, {scene_of(c): in_doc(tmc, r"  monitors:\n(  - [^\n]*\n)+", "  monitors: []\n")}, "lists no monitor")
     else:
         control("controller", None, {})
+    # turns: a race real play does not know (its raised turn end would restart the race instead of ending the match)
+    race = pick(lambda r: r["facts"].get("ends_on_objective") == "GateRaceController")
+    control("turns", race, {REAL_PLAY_RUN_CS: lambda t: t.replace("controller is GateRaceController or ", "controller is ")},
+            "RealPlayRun.EndsOnlyOnItsObjective")
 
     # spawn / ai / players / vessels
     s = pick(lambda r: comp_doc(r, "ServerPlayerVesselInitializerWithAI") is not None)

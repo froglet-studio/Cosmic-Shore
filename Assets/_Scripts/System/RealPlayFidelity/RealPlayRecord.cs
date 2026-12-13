@@ -107,6 +107,11 @@ namespace CosmicShore.RealPlay
         /// its own turn-end chain; only the moment was the run's.
         /// </summary>
         public int turnEndsRaised;
+        /// <summary>
+        /// The match is a race: it ends only when a racer reaches its objective, so the run never raises a turn end
+        /// in it (<see cref="RealPlayRun.EndsOnlyOnItsObjective"/>) and gives it the race budget to finish by itself.
+        /// </summary>
+        public bool endsOnItsObjective;
         public int seats;
         public int aiSeats;
         public int movingSeats;

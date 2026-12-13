@@ -28,8 +28,10 @@ the Arcade and Arena rosters with no Unity and no per-game code, so a new card i
   `Docs/Reports/ARCADE_REALPLAY_FIDELITY.md`). A played setup is a MISMATCH, UNFINISHED (a stage was never read, most
   often because the player stopped: not a pass) or clean; errors a match logged are listed and do not change the
   verdict. A match that has not ended by itself within its budget is ended through the game's own turn-end event, so
-  its end screen is still read and judged; those matches are counted, not failed. `--match-seconds 90` makes a sweep
-  of every card fast on that basis, and `--share K/N` splits that sweep over N machines. The same run in Unity:
+  its end screen is still read and judged; those matches are counted, not failed. A race (a gate race, Skim Race) is
+  never ended that way, because a turn end nobody finished restarts it: it keeps the full budget to finish by itself.
+  `--match-seconds 90` makes a sweep of every card fast on that basis, and `--share K/N` splits that sweep over N
+  machines. The same run in Unity:
   `FrogletTools > Build > Mode Smoke Test > Run Fidelity Quick Set`, and `--only realplay --played <its -smokeOut
   folder>` judges that run with the same rules.
 

@@ -132,11 +132,23 @@ draws is read and judged like any other. Nothing else of the match is written: n
   `numberOfTurnsPerRound: 1`), so one raise ends the match. A card with several turns would get a short turn each, up
   to four raises; a match that still shows no game-over 90 real seconds after the budget stops as before, with no end
   screen, and fails the setup ("... and raising its turn-end event N time(s) did not bring it").
+- **A race is never ended by the run.** A gate race (23 cards) and Skim Race end only when a racer reaches the
+  objective: `GateRaceController.OnTurnEndedCustom` and `SkimRaceController.OnTurnEndedCustom` return unless the
+  scoring rule's `IsObjectiveReached` says so, and a turn that ends with nobody finished sets up a new round
+  (`MiniGameControllerBase.EndRound`). A raised turn end there does not end the race, it restarts it (found on
+  2026-12-13: under `--budget 90` Warpline never finished in 4 of 4 setups after four raises, and eight other races
+  finished only in a later round). So the run raises nothing in a race: `RealPlayRun.EndsOnlyOnItsObjective` names
+  those controllers, the result says `endsOnItsObjective`, and the race gets its own budget to finish by itself
+  (`raceBudgetSeconds`: `racebudget=` on the console command, `--race-budget` on the Amoebius runner, by default the
+  config's `matchBudgetSeconds` whatever `--budget` says). A race nobody finishes in that time fails the setup ("the
+  race ran ... and no racer finished it"). `check_arcade_contract.py` fails a card whose controller gates its end on
+  `IsObjectiveReached` and is not named there (rule `turns`), so a new race family cannot be missed.
 - `fidelityEndsMatchAtBudget` on the config (default on), `end=0` on the console command and `--no-end` on the
   Amoebius runner turn it off: the setup then stops at the budget and its `reported` stage is not read.
 - Because the four readings do not depend on how the match ended, **a small budget makes the whole sweep fast**:
-  `--budget 90` (or `arcade_fidelity.py --realplay full --match-seconds 90`) ends every match after at most 90 game
-  seconds, about 23 real seconds at time scale 4.
+  `--budget 90` (or `arcade_fidelity.py --realplay full --match-seconds 90`) ends every match that is not a race
+  after at most 90 game seconds, about 23 real seconds at time scale 4. A race takes what it takes (50 to 240 game
+  seconds on 2026-12-13).
 
 ### What it does not check
 

@@ -25,6 +25,12 @@ the raises (turnEndsRaised) and its notes say so. What the panel showed, what wa
 the end screen reports do not depend on how the match ended, so a small --budget makes a sweep of the whole catalogue
 fast; --no-end stops such a setup at the budget instead (its end screen is then not read).
 
+A RACE IS NEVER ENDED BY THE RUN. A race (a gate race, Skim Race) ends only when a racer reaches its objective; its
+controller answers a turn end nobody finished with a new round, so a raised turn end would restart the race. A race
+therefore gets --race-budget game seconds (default: the smoke config's matchBudgetSeconds, whatever --budget says) to
+finish by itself, and a race nobody finishes in that time is a setup that did not finish. The result says which
+matches are races (endsOnItsObjective; RealPlayRun.EndsOnlyOnItsObjective names the controllers).
+
 Needs the player built first (.NET 10; Port/CLAUDE.md):
     dotnet build Port/src/CosmicShore.Player
 
@@ -112,6 +118,8 @@ def read_config():
         "rematch": _scalar(text, "fidelityRematch", "1") == "1",
         "timeScale": float(_scalar(text, "timeScale", "4")),
         "budget": float(_scalar(text, "matchBudgetSeconds", "600")),
+        # What a race gets: the config's own budget, even when --budget shortens every other match.
+        "raceBudget": float(_scalar(text, "matchBudgetSeconds", "600")),
         "endAtBudget": _scalar(text, "fidelityEndsMatchAtBudget", "1") == "1",
     }
 
@@ -162,9 +170,9 @@ def play_setup(card, setup, label, seed, rematch, cfg, out_dir, port, profile, t
                                   stdout=log_file, stderr=subprocess.STDOUT, cwd=ROOT)
     fault = None
     try:
-        line = "console fidelity %s %s %s steps=%d scale=%g budget=%g end=%d%s" % (
+        line = "console fidelity %s %s %s steps=%d scale=%g budget=%g racebudget=%g end=%d%s" % (
             card["mode"], "default" if setup != "random" else str(seed), out, cfg["presses"], cfg["timeScale"],
-            cfg["budget"], 1 if cfg.get("endAtBudget", True) else 0, " rematch" if rematch else "")
+            cfg["budget"], race_budget(cfg), 1 if cfg.get("endAtBudget", True) else 0, " rematch" if rematch else "")
         sent = False
         while time.time() - started < 60 and not sent:
             if player.poll() is not None:
@@ -233,7 +241,10 @@ def entry_for(card, setup, label, seed, rematch, cfg, data, fault, wall):
         "errors": int((data or {}).get("errors", 0)), "exceptions": int((data or {}).get("exceptions", 0)),
         "harnessFault": fault or (result.get("fault", "") if not result.get("turnStarted") else ""),
         "gameSeconds": float(result.get("gameSeconds", 0)), "wallSeconds": round(wall, 1),
-        "matchBudgetSeconds": cfg["budget"], "phaseReached": result.get("phaseReached", ""),
+        # A race is given the race budget (the run cannot end it); every other match the match budget.
+        "endsOnItsObjective": bool(result.get("endsOnItsObjective")),
+        "matchBudgetSeconds": race_budget(cfg) if result.get("endsOnItsObjective") else cfg["budget"],
+        "phaseReached": result.get("phaseReached", ""),
         "notes": "; ".join(result.get("notes", []) + ([result["fault"]] if result.get("fault") and result.get("turnStarted") else [])),
         "firstErrors": (data or {}).get("firstErrors", []),
         "setup": setup, "setupLabel": label, "seed": seed, "rematch": rematch,
@@ -305,6 +316,23 @@ def self_test():
         problems.append("a match the run ended: written as %s with turnEndsRaised %s" % (ended["status"], ended["turnEndsRaised"]))
     if setup_timeout(cfg) <= cfg["budget"] / cfg["timeScale"]:
         problems.append("the default time limit of a setup is shorter than its match budget")
+    # A race is never ended by the run: it keeps the race budget under a short --budget, the time limit of a setup
+    # covers it, and a race nobody finished is reported against the race budget.
+    fast = {"budget": 90.0, "raceBudget": 600.0, "timeScale": 4.0}
+    if race_budget(fast) != 600.0 or race_budget({"budget": 900.0, "raceBudget": 600.0}) != 900.0 or race_budget(cfg) != 600.0:
+        problems.append("the race budget is not the longer of the race budget and the match budget")
+    if setup_timeout(fast) != setup_timeout({"budget": 600.0, "timeScale": 4.0}):
+        problems.append("under a short --budget the time limit of a setup does not cover a race's own budget")
+    d = json.loads(json.dumps(data))
+    d["result"].update(gameEnded=False, endsOnItsObjective=True, reported={"read": False})
+    race = entry_for(card, "default", "default", 0, False, fast, d, None, 50.0)
+    if race["status"] != "failed" or "600 game seconds" not in race["failure"] or not race["endsOnItsObjective"]:
+        problems.append("a race nobody finished: written as %s (%s)" % (race["status"], race["failure"]))
+    d = json.loads(json.dumps(data))
+    d["result"].update(gameEnded=False, reported={"read": False})
+    other = entry_for(card, "default", "default", 0, False, fast, d, None, 50.0)
+    if "90 game seconds" not in other["failure"]:
+        problems.append("a match that is not a race: reported against %s" % other["failure"])
     # --share: N machines given 1/N .. N/N play every card exactly once between them.
     names = ["card%d" % i for i in range(91)]
     for n in (1, 2, 3, 7):
@@ -336,10 +364,16 @@ def share_of(names, spec):
     return names[k - 1::n]
 
 
+def race_budget(cfg):
+    """Game seconds a race gets: never less than the match budget (RealPlayRun.TickMatch takes the longer)."""
+    return max(cfg["budget"], cfg.get("raceBudget", 0.0))
+
+
 def setup_timeout(cfg):
     """Real seconds one setup may take when --timeout is not given: the boot and the scene, the match up to the
-    run's own real-time cap (RealPlayRun.TickMatch), the end the run raises, the end screen and the rematch."""
-    match_cap = cfg["budget"] / max(1.0, cfg["timeScale"]) * 1.5 + 60
+    run's own real-time cap (RealPlayRun.TickMatch), the end the run raises, the end screen and the rematch. The
+    match is given the race budget, the longest any card gets: the runner does not know which cards are races."""
+    match_cap = race_budget(cfg) / max(1.0, cfg["timeScale"]) * 1.5 + 60
     return int(120 + match_cap + 90 + 60 + 90)
 
 
@@ -372,6 +406,9 @@ def main():
     ap.add_argument("--budget", type=float, default=0,
                     help="game seconds a match may take to end by itself before the run ends it "
                          "(default: the smoke config's matchBudgetSeconds); a small number makes a sweep fast")
+    ap.add_argument("--race-budget", type=float, default=0,
+                    help="game seconds a race gets to finish by itself; the run never ends a race, because a turn "
+                         "end nobody finished restarts it (default: the smoke config's matchBudgetSeconds)")
     ap.add_argument("--no-end", action="store_true",
                     help="do not end a match at the budget: the setup stops there and its end screen is not read")
     ap.add_argument("--timeout", type=int, default=0,
@@ -387,6 +424,8 @@ def main():
     cfg = read_config()
     if args.budget > 0:
         cfg["budget"] = args.budget
+    if args.race_budget > 0:
+        cfg["raceBudget"] = args.race_budget
     if args.no_end:
         cfg["endAtBudget"] = False
     timeout = args.timeout if args.timeout > 0 else setup_timeout(cfg)
@@ -422,7 +461,8 @@ def main():
         "schema": 1, "startedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "finishedAt": "",
         "commit": commit, "uncommittedChanges": dirty, "unityVersion": "", "engine": "amoebius", "fidelity": args.set,
         "share": args.share,
-        "timeScale": cfg["timeScale"], "matchBudgetSeconds": cfg["budget"], "endsMatchAtBudget": cfg["endAtBudget"],
+        "timeScale": cfg["timeScale"], "matchBudgetSeconds": cfg["budget"], "raceBudgetSeconds": race_budget(cfg),
+        "endsMatchAtBudget": cfg["endAtBudget"],
         "aiDifficulty": "", "batchMode": True, "endConditionsMatchBuild": True,
         "modes": [], "uncoveredBuildScenes": [],
     }

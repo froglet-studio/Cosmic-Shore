@@ -31776,3 +31776,11 @@ engine's own.
    pilot's seat handed to the AI, Jackstraw, Harvest and Shatterplane launched alone never did), and whether the end
    screen drawn after the raised turn end is the mode's ordinary one (winner: the leading team). The config asset
    shows the new toggle "Fidelity Ends Match At Budget" (on). `RealPlaySmokeEntryTests` is now 4 cases.
+9. A race is never ended by the run (added 2026-12-13, same branch; `RealPlayRun.EndsOnlyOnItsObjective`, played on
+   Amoebius only). A gate race or Skim Race answers a turn end nobody finished with a new round, so the run raises
+   none there and waits for a racer to finish. In Unity:
+   `Unity -batchmode -projectPath . -executeMethod CosmicShore.Editor.ModeSmokeLauncher.Run -smokeFidelity quick -smokeModes Warpline,Redline,SkimRace -smokeOut Logs/ModeFidelity -smokeQuit -logFile -`
+   **Pass:** each entry's `fidelity` block has `endsOnItsObjective: true` and `turnEndsRaised: 0`, and the race ends
+   by itself (the result's `gameEnded: true`, `reported.read: true`). A race nobody finishes within the budget fails
+   with "the race ran ... and no racer finished it", never with a raised turn end. **Also say:** how many game
+   seconds each race took in Unity (on Amoebius: 50 to 240).

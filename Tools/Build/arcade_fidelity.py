@@ -46,7 +46,9 @@ WHAT IT ANSWERS (Yash, 2026-12-13: "Whatever is there in the config panel should
                 that the run raises the game's own turn-end event - what a turn monitor raises when its end
                 condition is met - and reads the end screen the game then draws. Such a match is counted ("the run
                 ended") and judged like any other: the four readings do not depend on how the match ended. So a
-                small --match-seconds makes a sweep of every card fast without reading less.
+                small --match-seconds makes a sweep of every card fast without reading less. A race (a gate race,
+                Skim Race) is never ended by the run - a turn end nobody finished restarts it - so it keeps the
+                config's full budget to finish by itself, whatever --match-seconds says.
                 A pass on Amoebius is not a Unity pass: the same run in Unity is in that document.
 
 A card is covered by every layer the day it is added to `ArcadeGames.asset` or `ArenaGames.asset`: no layer holds
@@ -590,7 +592,7 @@ def main() -> int:
                     help="game seconds a played match may take to end by itself before the run ends it through the "
                          "game's own turn-end event (default: the smoke config's 600). What is shown, launched, "
                          "seated and reported does not depend on how the match ended, so a small number (90) makes "
-                         "a sweep of every card fast")
+                         "a sweep of every card fast. A race is never ended by the run and keeps the full budget")
     ap.add_argument("--share", metavar="K/N", default="",
                     help="--realplay on several machines: play the K-th of N equal shares of the cards; machines "
                          "given 1/N .. N/N play every card once between them")
