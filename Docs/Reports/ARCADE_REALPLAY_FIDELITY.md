@@ -39,7 +39,9 @@ Branch `claude/arcade-fidelity-s3-realplay` (not merged, no pull request). How t
 | Whole roster (91 cards x 4 setups) | not run | about six hours at the measured rate on that machine; stopped twice early while the probe was being corrected | - |
 | Unity editor / batchmode | not run | no Unity in the session | reference compile only (player, player-dev, editor: no errors in project code) |
 | `smoke_report.py self-test` | local | a faithful setup passes; 10 unfaithful ones fail and name their field; a setup never read or never run fails | pass |
-| `RealPlayCompareTests` (EditMode) | not run | needs the Unity Test Runner | compiled only |
+| `RealPlayCompareTests` (9 tests: the verdict, with the reported cases as negative controls) | no-Unity runner (`Tools/Build/prisma_edit_mode_tests/run.sh`, Amoebius's engine) | `DOTNET10_ROOT=$HOME/.dotnet10 bash Tools/Build/prisma_edit_mode_tests/run.sh Assets/_Scripts/Tests/Editor/RealPlayCompareTests.cs` | 9 passed, 0 failed. Not yet run in the Unity Test Runner |
+| `RealPlaySmokeEntryTests` (3 tests: the eighth check on `ModeSmokeResult`) | not run | needs `CosmicShore.Editor`, so the Unity Test Runner | compiled only |
+| `realplay_amoebius.py self-test` | local | a clean Amoebius entry is written `passed`, spoiled ones `failed` | pass |
 
 The quick set ran on the commit before the remembered-roster fix; the wide set on the fix (the binary differs from
 the pushed head only by a verbatim move of four methods into `ArcadeGameConfigureModal.RememberedSetup.cs`, which was
@@ -169,6 +171,29 @@ way is a design call (the launch panel's owner).
   owner's change.
 - A full house does not disable a domain tile's + AI button: the press is accepted and nothing is added (the
   refusal is logged on the ArcadeLaunch channel only).
+
+### 3.6 Each finding, classified
+
+| Finding | What it is | What a player sees | Reproduces from its seed? |
+|---|---|---|---|
+| 3.1 remembered roster lost a seat | A defect in the game's launch chain: `ArcadeGameConfigureModal.RestoreRememberedRoster` (now in `ArcadeGameConfigureModal.RememberedSetup.cs`). FIXED | Launch a solo card with AI on three teams (four seats); open it again: one AI is gone | Yes: Skim Race seed 20294215, twice before the fix (three seats); twice after it (four seats) |
+| 3.2 rematch deals another hull | The game's own behaviour, not an Amoebius artefact (the hull is drawn in `ServerPlayerVesselInitializerWithAI.PickAIVesselType`, game code, on the replay's scene reload). A design decision, not a launch-chain defect | After Play Again on an arena card, an AI whose hull nobody picked flies a different hull | Yes: Regatta default in all three runs (a different pair of hulls each time: the draw is random); Brood Rush default once (played once) |
+| 3.3 five AI on one team | The game's panel rule (`AddAiToDomain`, `MoveAiToDomain`): faithful, so not a mismatch. A rule decision | The host can stack a team past three; the match seats it | Yes: Regatta seed 20317215 built the same roster (five AI on Ruby) in the wide set and again on the pushed head; seed 20317214 put four on Ruby both times |
+| 3.4 own team not remembered past the domain count | The game's restore rule (`LaunchPreferenceRules.ResolvePilotDomain` against a domain count `HandleDomainSelected` does not raise). A design decision | Pick Gold on a two-team card, play, open the card again: you are on Jade | Seen once, Scarab Scramble seed 20304215; not replayed (its matches run to the time limit on Amoebius) |
+| Section 4: matches that did not finish | Not known yet: either the mode with these seats (one AI-flown pilot, or Medium AI) cannot end, or an Amoebius artefact. Needs the Unity run | - | Rampage, Hijack, Bends, Scarab Scramble: every setup played. Scarab Scramble again on the head |
+| Section 4: "Projectile already released!" | Logged by game code; whether Unity logs it too is not known | Nothing visible in the run | Dog Fight and Salvo in two or three setups each |
+
+No finding is a harness limit. The harness's own limits are the values a stage does not state (section 5 and
+`unread` in each record): the end screen prints no AI level, and an unpicked arena AI draws no hull.
+
+## 3b. The other 60 cards (played by two other sessions; their rows go here)
+
+The wide set above covers 20 of the 91 rostered cards (Maelstrom is excluded). Two other sessions play the rest with
+the quick setups (default + one random) on the merged parent branch. Their per-card table (the output of
+`python3 Tools/Launch/smoke_report.py fidelity <dir> --markdown`) goes under this heading, and their totals join the
+"Wide set" row of the table in section 2 as a row of their own.
+
+<!-- OTHER-60-CARDS: paste the two sessions' tables below this line -->
 
 ## 4. The plain smoke's findings in the same runs (matches, not fidelity)
 

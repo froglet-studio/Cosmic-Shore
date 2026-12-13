@@ -135,8 +135,10 @@ reads its options from the editor's command line, so it is the batchmode entry o
 `Logs/ModeFidelity/summary.json` is rewritten after every setup, read that.
 
 `bash Tools/Build/verify_unity.sh --project <full worktree> --filter RealPlayCompareTests` compiles with the real
-editor and runs the verdict's EditMode tests (add `ModeSmokeReportTests` with a second run); it does not play
-matches.
+editor and runs the verdict's EditMode tests (`RealPlaySmokeEntryTests` and `ModeSmokeReportTests` with further
+runs); it does not play matches. `RealPlayCompareTests` needs only `CosmicShore.RealPlay`, so it also runs with no
+Unity: `DOTNET10_ROOT=$HOME/.dotnet10 bash Tools/Build/prisma_edit_mode_tests/run.sh
+Assets/_Scripts/Tests/Editor/RealPlayCompareTests.cs`.
 
 Then:
 

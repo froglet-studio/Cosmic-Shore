@@ -31696,7 +31696,9 @@ engine's own.
 1. Open the project. **Pass:** it compiles; `Assets/_SO_Assets/Launch/ModeSmokeConfig.asset` shows the new "Fidelity
    run" block (six quick cards: Skim Race, Joust, Switchback, Bloomrush, Riposte, Regatta; 2 random setups; base seed
    20261213; 6 presses; remembered and rematch on).
-2. Test Runner, EditMode: `RealPlayCompareTests` and `ModeSmokeReportTests`. **Pass:** all green.
+2. Test Runner, EditMode: `RealPlayCompareTests` (9; these already pass on the no-Unity runner,
+   `Tools/Build/prisma_edit_mode_tests/run.sh`, 2026-12-13), `RealPlaySmokeEntryTests` (3; never run anywhere: they
+   need `CosmicShore.Editor`) and `ModeSmokeReportTests`. **Pass:** all green.
 3. The quick set, headless (close the editor first), from a terminal in the checkout:
    `Unity -batchmode -projectPath . -executeMethod CosmicShore.Editor.ModeSmokeLauncher.Run -smokeFidelity quick -smokeOut Logs/ModeFidelity -smokeQuit -logFile -`
    (or, in the editor, `FrogletTools > Build > Mode Smoke Test > Run Fidelity Quick Set`, hands off). Then

@@ -1,6 +1,5 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
-using CosmicShore.Editor;
 using CosmicShore.RealPlay;
 using NUnit.Framework;
 
@@ -9,7 +8,9 @@ namespace CosmicShore.Tests
     /// <summary>
     /// The fidelity run's verdict (<see cref="RealPlayCompare"/>, Docs/LAUNCH/SMOKE_TEST.md "The fidelity run"): what
     /// the launch panel showed against what was launched, seated and reported. The run itself needs Play mode; these
-    /// hold the part that decides, with the cases Yash reported as their negative controls.
+    /// hold the part that decides, with the cases Yash reported as their negative controls. They need only
+    /// CosmicShore.RealPlay, so they also run with no Unity (Tools/Build/prisma_edit_mode_tests/run.sh); the cases that
+    /// need the smoke test's own result type are in <c>RealPlaySmokeEntryTests</c>, which waits for the Unity Test Runner.
     /// </summary>
     public class RealPlayCompareTests
     {
@@ -123,55 +124,6 @@ namespace CosmicShore.Tests
             Assert.IsTrue(found.Exists(m => m.stage == "remembered" && m.field == "intensity"));
             Assert.IsTrue(found.Exists(m => m.stage == "remembered" && m.field == "seatCount"), "a seat was lost");
             Assert.IsTrue(found.Exists(m => m.stage == "remembered" && m.field == "humans[0].domain"));
-        }
-
-        [Test]
-        public void ASmokeEntryWithAMismatch_Fails_AndNamesCardSetupAndSeed()
-        {
-            var entry = new ModeSmokeResult
-            {
-                mode = "SkimRace", modeId = 33, scene = "MinigameSkimRace", setup = "random", setupLabel = "r1", seed = 33001,
-                reachedMenu = true, sceneLoaded = true, turnStarted = true, seats = 3, aiSeats = 3, movingSeats = 3,
-                gameEnded = true, matchBudgetSeconds = 600f, fidelity = Faithful(),
-            };
-            RealPlayCompare.Judge(entry.fidelity);
-            entry.Evaluate();
-            Assert.AreEqual(ModeSmokeResult.Passed, entry.status, entry.failure);
-
-            entry.fidelity.seated = Stage(1, "Jade", "Gold/Hard", "Ruby/Easy");
-            RealPlayCompare.Judge(entry.fidelity);
-            entry.Evaluate();
-            Assert.AreEqual(ModeSmokeResult.Failed, entry.status);
-            StringAssert.Contains("seated intensity", entry.failure);
-            StringAssert.Contains("SkimRace", entry.failure);
-            StringAssert.Contains("r1", entry.failure);
-            StringAssert.Contains("33001", entry.failure);
-        }
-
-        [Test]
-        public void ASetupEntryWhoseEndScreenWasNotRead_Fails()
-        {
-            var entry = new ModeSmokeResult
-            {
-                mode = "SkimRace", setup = "default", setupLabel = "default",
-                reachedMenu = true, sceneLoaded = true, turnStarted = true, seats = 1, aiSeats = 1, movingSeats = 1,
-                gameEnded = true, fidelity = Faithful(),
-            };
-            entry.fidelity.reported = new RealPlayStage();
-            entry.Evaluate();
-            Assert.AreEqual(ModeSmokeResult.Failed, entry.status);
-        }
-
-        [Test]
-        public void APlainSmokeEntry_IsNotAskedForFidelity()
-        {
-            var entry = new ModeSmokeResult
-            {
-                mode = "SkimRace", reachedMenu = true, sceneLoaded = true, turnStarted = true, seats = 3, aiSeats = 3,
-                movingSeats = 3, gameEnded = true,
-            };
-            entry.Evaluate();
-            Assert.AreEqual(ModeSmokeResult.Passed, entry.status, entry.failure);
         }
     }
 }
