@@ -57,6 +57,8 @@ VERSION = 3
 OUT_DIR = os.path.join(REPO, "Assets", "_SO_Assets", "Shapeshifters")
 LIBRARY = os.path.join(OUT_DIR, "ShapeshifterLibrary.bytes")
 REFERENCE = os.path.join(REPO, "Tools", "Build", "shapeshifter_harness", "reference.json")
+RECIPES = os.path.join(OUT_DIR, "ShapeshifterRecipes.bytes")
+RECIPE_REFERENCE = os.path.join(REPO, "Tools", "Build", "shapeshifter_harness", "recipe_reference.json")
 STRIDE = 0.06            # the pace rule: the most of the body's length a vertex may cross in a thirtieth of a second
 PACE_STEPS = 8
 TIER = {"Big": 1, "Giant": 2, "Kaiju": 3}
@@ -193,7 +195,7 @@ def model():
                 row.append(rec_of[rec])
             layouts.append(row)
         mot = col["motion"]
-        colonies.append(dict(key=key, name=col.get("name", key.title()), tier=TIER[col["tier"]], lo=lo, hi=hi, hurt_to=col["hurt_to"],
+        colonies.append(dict(key=key, ids=ids, name=col.get("name", key.title()), tier=TIER[col["tier"]], lo=lo, hi=hi, hurt_to=col["hurt_to"],
                              becomes=keys.index(col["becomes"]) if col["becomes"] in keys else -1,
                              frequency=float(mot.get("frequency_hz", 0.5)), squeeze=float(mot.get("squeeze_share", 0.33)), roll=float(mot.get("roll_hz", 0.0)),
                              records=recs, layouts=layouts, serpent=serpent_of(path, shapes)))
@@ -287,6 +289,69 @@ def pack(forms, rows, colonies):
     return bytes(o)
 
 
+# ------------------------------------------------------------------ the recipes (ladder/recipes.py; ShapeshifterRecipes.cs)
+
+def recipes_text(colonies):
+    """ShapeshifterRecipes.bytes: what each colony member is made of (Garrett, 2026-12-13, item 5). A text table kept
+    beside the library so the library's binary format does not change:
+      SSR1
+      <colony key> <n>  then n tokens "ED" in station-id order (the library's Station.Id): E the game's Element 1..4
+      (Charge, Mass, Space, Time), D the game's Domains 1..4 (Jade, Ruby, Blue, Gold)
+      @buds <colony key>  a colony that reproduces by budding daughters (the Volvox)."""
+    import recipes as RC
+    lines = ["SSR1"]
+    table = RC.export()
+    for c in colonies:
+        toks = table.get(c["key"])
+        if toks is None:
+            raise SystemExit(f"colony {c['key']}: no RECIPE (ladder/recipes.py check)")
+        row = [None] * len(c["ids"])
+        for sid, i in c["ids"].items():
+            e, d = toks[sid]
+            row[i] = f"{e + 1}{d}"
+        lines.append(f"{c['key']} {len(row)} " + " ".join(row))
+    # a colony that reproduces by budding daughters (Garrett, 2026-12-13: "the real volvox should reproduce like a real
+    # volvox"): COLONY["buds"] in its colony file
+    for c in colonies:
+        if CO.load_colony(c["key"]).COLONY.get("buds"):
+            lines.append(f"@buds {c['key']}")
+    return "\n".join(lines) + "\n"
+
+
+def recipe_reference(colonies):
+    """Cases the game's solver must answer as recipes.py does: every colony's floor and top recipe, swarms drawn at
+    random (seeded) and a one-domain swarm (which makes nothing)."""
+    import random
+    import recipes as RC
+    keys = [c["key"] for c in colonies]
+    cases = []
+
+    def vec(counter):
+        v = [0] * 16
+        for (e, d), k in counter.items():
+            v[RC.ELEMENTS.index(e) * 4 + RC.DOMAINS.index(d)] += k
+        return v
+
+    def case(have):
+        got = RC.converge(have, keys)
+        made, left = RC.split(have, keys)
+        cases.append({"have": vec(have), "converge": [keys.index(got[0]), got[1]] if got else [-1, 0],
+                      "split": [[keys.index(k), n] for k, n in made], "left": vec(left)})
+    for c in colonies:
+        tier, lo, hi, _ = RC.bracket(c["key"])
+        case(RC.recipe(c["key"], lo))
+        case(RC.recipe(c["key"], hi))
+    rng = random.Random(20261213)
+    toks = [(e, d) for e in RC.ELEMENTS for d in RC.DOMAINS]
+    for n in (3, 6, 10, 15, 24, 40, 60, 90, 120, 150):
+        for _ in range(3):
+            w = [rng.random() ** 3 for _ in toks]
+            have = RC.collections.Counter(rng.choices(toks, weights=w, k=n))
+            case(have)
+    case(RC.collections.Counter({("Mass", "Jade"): 60, ("Time", "Jade"): 60, ("Space", "Jade"): 60, ("Charge", "Jade"): 60}))
+    return json.dumps({"colonies": keys, "cases": cases}, separators=(",", ":"))
+
+
 def reference(forms, rows, colonies):
     """What the C# must reproduce: skins on three turning lines, a form's prisms, a posed colony, three paces."""
     idx = {f["name"]: i for i, f in enumerate(forms)}
@@ -363,7 +428,8 @@ def main(argv):
         table(rows, colonies)
         return 0
     targets = [(LIBRARY, data, "wb"), (LIBRARY + ".meta", META % guid("library"), "w"), (OUT_DIR + ".meta", FOLDER_META % guid("folder"), "w"),
-               (REFERENCE, ref, "w")]
+               (REFERENCE, ref, "w"), (RECIPES, recipes_text(colonies), "w"), (RECIPES + ".meta", META % guid("recipes"), "w"),
+               (RECIPE_REFERENCE, recipe_reference(colonies), "w")]
     if "--check" in argv:
         bad = []
         for path, want, mode in targets:

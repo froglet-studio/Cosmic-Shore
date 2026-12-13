@@ -236,6 +236,8 @@ public static class Program
         Serpent(lib, root);
         Thin(lib, genome);
         Tour(lib);
+        Recipes(lib, args.Length > 2 ? args[2] : Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterRecipes.bytes"),
+                args.Length > 3 ? args[3] : Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "recipe_reference.json"));
 
         Console.WriteLine(_fail == 0 ? "RESULT: PASS" : $"RESULT: FAIL ({_fail})");
         return _fail == 0 ? 0 : 1;
@@ -574,5 +576,69 @@ public static class Program
         Bar("B15 a held count tours every body", missed == 0,
             $"{starts} starts, {missed} missed a body in two rounds; {direct} of {drifts} drifts were direct changes ({islands} extra islands of same-count lines across the 20 counts); " +
             $"most drifts between visits to one body {worstGap} (the largest count has {maxBodies} bodies)");
+    }
+
+    // B18. The recipes (ShapeshifterRecipes, as it ships; Garrett, 2026-12-13, items 5 and 12): every station of every
+    // colony is one crystal of one element and one domain; a swarm converges to the largest colony whose recipe it
+    // holds as a subset, and a colony splits only into what its members can make. Every case recipe_reference.json
+    // holds (written by unity_export.py from ladder/recipes.py) must come out the same: the colony, its count, the
+    // forms a split makes and what goes free.
+    static void Recipes(ShapeshifterLibrary lib, string tablePath, string referencePath)
+    {
+        var table = ShapeshifterRecipes.Parse(File.ReadAllBytes(tablePath), lib);
+        using var doc = JsonDocument.Parse(File.ReadAllText(referencePath));
+        var keys = doc.RootElement.GetProperty("colonies");
+        int keyBad = 0;
+        for (int i = 0; i < keys.GetArrayLength(); i++)
+            if (i >= lib.Colonies.Length || lib.Colonies[i].Key != keys[i].GetString()) keyBad++;
+        int cases = 0, bad = 0, made = 0;
+        string first = "";
+        var split = new System.Collections.Generic.List<(int colony, int crystals)>();
+        foreach (var c in doc.RootElement.GetProperty("cases").EnumerateArray())
+        {
+            cases++;
+            var have = new int[ShapeshifterRecipes.Tokens];
+            for (int t = 0; t < have.Length; t++) have[t] = c.GetProperty("have")[t].GetInt32();
+            table.Converge(have, out int ci, out int n);
+            var want = c.GetProperty("converge");
+            bool ok = ci == want[0].GetInt32() && (ci < 0 || n == want[1].GetInt32());
+            var members = (int[])have.Clone();
+            table.Split(members, split);
+            var ws = c.GetProperty("split");
+            ok &= split.Count == ws.GetArrayLength();
+            for (int k = 0; ok && k < split.Count; k++)
+                ok &= split[k].colony == ws[k][0].GetInt32() && split[k].crystals == ws[k][1].GetInt32();
+            for (int t = 0; ok && t < members.Length; t++) ok &= members[t] == c.GetProperty("left")[t].GetInt32();
+            made += split.Count;
+            if (!ok) { bad++; if (first.Length == 0) first = $"; first miss: case {cases}, game {(ci < 0 ? "-" : lib.Colonies[ci].Key)} {n}"; }
+        }
+        // every colony's own recipe at its top makes it (a form the roster names can be reached)
+        int unreachable = 0;
+        for (int ci = 0; ci < lib.Colonies.Length; ci++)
+        {
+            var col = lib.Colonies[ci];
+            table.Converge((int[])table.Recipe(ci, col.Hi).Clone(), out int got, out int n);
+            if (got != ci || n != col.Hi) unreachable++;
+        }
+        Bar("B18 recipes: converge, merge by subset, split", keyBad == 0 && bad == 0 && unreachable == 0 && cases > 0,
+            $"{cases} swarms, {made} forms made, {bad} answered unlike the lab{first}; {unreachable} of {lib.Colonies.Length} colonies not reached from their own recipe");
+
+        // B19. A colony a swarm merged into is born where the swarm met: its circle round the cell passes through there
+        // (angle 0), its frame is orthonormal and its plane is as level as the point allows.
+        float throughWorst = 0f, frameWorst = 0f;
+        var rng = new Random(20261213);
+        for (int k = 0; k < 200; k++)
+        {
+            float px = (float)(rng.NextDouble() * 2 - 1) * 900f, py = (float)(rng.NextDouble() * 2 - 1) * 900f, pz = (float)(rng.NextDouble() * 2 - 1) * 900f;
+            if (k == 0) { px = 0f; pz = 0f; py = 500f; }            // straight above the centre
+            var o = ShapeshifterOrbit.Through(10f, -20f, 30f, 10f + px, -20f + py, 30f + pz);
+            o.Place(0f, 0f, 0f, 0f, out float wx, out float wy, out float wz, out _, out _, out _, out _);
+            throughWorst = Math.Max(throughWorst, Math.Abs(wx - 10f - px) + Math.Abs(wy + 20f - py) + Math.Abs(wz - 30f - pz));
+            float uu = o.Ux * o.Ux + o.Uy * o.Uy + o.Uz * o.Uz, nn = o.Nx * o.Nx + o.Ny * o.Ny + o.Nz * o.Nz, vv = o.Vx * o.Vx + o.Vy * o.Vy + o.Vz * o.Vz;
+            float un = o.Ux * o.Nx + o.Uy * o.Ny + o.Uz * o.Nz, uv = o.Ux * o.Vx + o.Uy * o.Vy + o.Uz * o.Vz;
+            frameWorst = Math.Max(frameWorst, Math.Abs(uu - 1f) + Math.Abs(nn - 1f) + Math.Abs(vv - 1f) + Math.Abs(un) + Math.Abs(uv));
+        }
+        Bar("B19 a merged colony circles through where its swarm met", throughWorst < 0.05f && frameWorst < 1e-4f,
+            $"200 meeting points; the circle passes within {throughWorst:0.000} u of each, frames off by {frameWorst:0.000000}");
     }
 }

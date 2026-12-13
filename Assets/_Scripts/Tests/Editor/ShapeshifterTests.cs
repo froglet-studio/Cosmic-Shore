@@ -346,6 +346,86 @@ namespace CosmicShore.Tests
             StringAssert.Contains($"guid: {guid}", File.ReadAllText(MenuScenePath),
                 "Menu_Main's Cell.CellConfigs does not list the Shapeshifters cell, so the Cell Selector never offers it.");
         }
+
+        // ── Large, Giant and Kaiju (Garrett, 2026-12-13, items 5 and 12) ─────────────────────────────────────────────
+
+        [Test]
+        public void EveryColonyHasARecipeThatMakesIt()
+        {
+            var shapes = Shapes();
+            var recipes = shapes.Recipes;
+            Assert.IsNotNull(recipes, "Shapeshifter Shapes.asset has no recipe table that fits its library (run sync.py).");
+            var lib = shapes.Library;
+            for (int ci = 0; ci < lib.Colonies.Length; ci++)
+            {
+                var col = lib.Colonies[ci];
+                var top = (int[])recipes.Recipe(ci, col.Hi).Clone();
+                int n = 0;
+                foreach (int k in top) n += k;
+                Assert.AreEqual(col.Hi, n, $"{col.Key}: its recipe at {col.Hi} is not one crystal a member");
+                Assert.IsTrue(recipes.Converge(top, out int got, out int c), $"{col.Key}: its own recipe makes nothing");
+                Assert.AreEqual((ci, col.Hi), (got, c), $"{col.Key}: its own recipe converges to {lib.Colonies[got].Key} at {c}");
+            }
+        }
+
+        [Test]
+        public void AMergeNeedsTheWholeRecipe()
+        {
+            var shapes = Shapes();
+            var recipes = shapes.Recipes;
+            var lib = shapes.Library;
+            for (int ci = 0; ci < lib.Colonies.Length; ci++)
+            {
+                var col = lib.Colonies[ci];
+                var have = (int[])recipes.Recipe(ci, col.Lo).Clone();
+                // one crystal short of its smallest body: it cannot be this colony
+                for (int t = 0; t < have.Length; t++)
+                    if (have[t] > 0) { have[t]--; break; }
+                if (recipes.Converge(have, out int got, out _))
+                    Assert.AreNotEqual(ci, got, $"{col.Key}: a swarm one crystal short of its recipe still merged into it");
+            }
+        }
+
+        [Test]
+        public void ASplitMakesNoCrystal()
+        {
+            var shapes = Shapes();
+            var recipes = shapes.Recipes;
+            var rng = new System.Random(20261213);
+            var made = new List<(int colony, int crystals)>();
+            for (int k = 0; k < 50; k++)
+            {
+                var have = new int[ShapeshifterRecipes.Tokens];
+                int n = 0;
+                for (int t = 0; t < have.Length; t++) { have[t] = rng.Next(0, 8); n += have[t]; }
+                var left = (int[])have.Clone();
+                recipes.Split(left, made);
+                int after = 0;
+                foreach (var m in made) after += m.crystals;
+                foreach (int v in left) { Assert.GreaterOrEqual(v, 0); after += v; }
+                Assert.AreEqual(n, after, "a split made or lost crystals");
+            }
+        }
+
+        [Test]
+        public void TheVolvoxBuds()
+        {
+            var shapes = Shapes();
+            int volvox = shapes.Library.FindColony("volvox");
+            Assert.GreaterOrEqual(volvox, 0);
+            Assert.IsTrue(shapes.Recipes.BudsDaughters(volvox), "the recipe table does not mark the Volvox as budding");
+        }
+
+        [Test]
+        public void TheLargestCarryOmniHearts()
+        {
+            var shapes = Shapes();
+            Assert.IsNotNull(shapes.OmniCrystal, "no omni crystal for the Giant and Kaiju hearts");
+            Assert.IsNotNull(shapes.SeedMembrane, "no membrane for the Kaiju's little cell");
+            Assert.IsNotNull(shapes.ColonyConfig, "no config for a colony a swarm merges into");
+            foreach (Element e in new[] { Element.Charge, Element.Mass, Element.Space, Element.Time })
+                Assert.IsNotNull(shapes.FreeConfig(e), $"no free shapeshifter config for {e}");
+        }
     }
 }
 #endif

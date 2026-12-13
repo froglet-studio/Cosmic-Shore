@@ -50,6 +50,30 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// A circle round (cx, cy, cz) through the point (px, py, pz), at angle 0 there: the circle's plane holds the
+        /// point and is as near level (normal as near +y) as that allows. A colony that a swarm merged into inside a
+        /// cell is born where the swarm met and swims this circle (Garrett, 2026-12-13, items 5 and 12). When the point
+        /// is straight above or below the centre the plane is the one round the x axis. The radius is the point's
+        /// distance (at least 1).
+        /// </summary>
+        public static ShapeshifterOrbit Through(float cx, float cy, float cz, float px, float py, float pz)
+        {
+            float dx = px - cx, dy = py - cy, dz = pz - cz, r = MathF.Sqrt(dx * dx + dy * dy + dz * dz);
+            if (r < 1e-3f) { dx = 1f; dy = 0f; dz = 0f; r = 1f; }
+            float ux = dx / r, uy = dy / r, uz = dz / r;
+            // the up axis with its share along u taken out (or z, when u is the up axis itself)
+            float nx = -uy * ux, ny = 1f - uy * uy, nz = -uy * uz;
+            float nl = MathF.Sqrt(nx * nx + ny * ny + nz * nz);
+            if (nl < 1e-4f) { nx = -uz * ux; ny = -uz * uy; nz = 1f - uz * uz; nl = MathF.Sqrt(nx * nx + ny * ny + nz * nz); }
+            nx /= nl; ny /= nl; nz /= nl;
+            var o = new ShapeshifterOrbit { Cx = cx, Cy = cy, Cz = cz, Radius = MathF.Max(1f, r), Ux = ux, Uy = uy, Uz = uz, Nx = nx, Ny = ny, Nz = nz };
+            o.Vx = o.Ny * o.Uz - o.Nz * o.Uy;
+            o.Vy = o.Nz * o.Ux - o.Nx * o.Uz;
+            o.Vz = o.Nx * o.Uy - o.Ny * o.Ux;
+            return o;
+        }
+
+        /// <summary>
         /// Where the station (x, y, z) of a body whose head is at <paramref name="theta"/> is in the world, and the
         /// frame it faces by there (a quaternion x, y, z, w to apply before the station's own facing).
         /// </summary>

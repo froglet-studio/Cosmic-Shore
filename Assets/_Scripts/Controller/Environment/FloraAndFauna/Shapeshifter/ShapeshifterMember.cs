@@ -149,6 +149,44 @@ namespace CosmicShore.Gameplay
         /// <summary>The colony moved this member: its prisms' places in the spatial index follow.</summary>
         public void SyncBodyPrismsToIndex() => NotifyBodyPrismsMoved();
 
+        /// <summary>Its live prisms leave its body (as a split's do: no longer its tissue) into <paramref name="into"/>,
+        /// at most twenty, for a free shapeshifter to be born from; how many.</summary>
+        public int GiveUpPrisms(Transform parent, List<HealthPrism> into)
+        {
+            if (_body == null || _dead) return 0;
+            int n = 0;
+            for (int i = _body.PrismCount - 1; i >= 0 && n < 20; i--)
+            {
+                var hp = _body.PrismAt(i);
+                _body.Remove(hp);
+                if (!hp || hp.destroyed) continue;
+                hp.LeaveAsSkeleton(parent);
+                into.Add(hp);
+                n++;
+            }
+            CacheBodyPrisms();
+            return n;
+        }
+
+        /// <summary>It leaves with its heart (into the free shapeshifter it became, or out of the cell with its
+        /// Kaiju): nothing drops. Its colony has already let it go.</summary>
+        public void Depart()
+        {
+            if (_dead) return;
+            _dead = true;
+            Colony = null;
+            if (crystal) crystal.gameObject.SetActive(false);
+            Destroy(gameObject);
+        }
+
+        /// <summary>It dies its own way (its heart freed, its body withering), with no colony to close ranks round it.</summary>
+        public void Disband()
+        {
+            if (_dead) return;
+            Colony = null;
+            Die();
+        }
+
         void LateUpdate()
         {
             if (_body == null || _dead) return;

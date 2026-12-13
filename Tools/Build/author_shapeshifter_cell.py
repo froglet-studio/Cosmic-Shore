@@ -55,6 +55,12 @@ SS_DIR = SCRIPTS + "Shapeshifter"
 TESTS = "Assets/_Scripts/Tests/Editor/ShapeshifterTests.cs"
 SO_DIR = "Assets/_SO_Assets/Shapeshifters"
 LIBRARY = SO_DIR + "/ShapeshifterLibrary.bytes"
+RECIPES = SO_DIR + "/ShapeshifterRecipes.bytes"
+# the hearts of the largest (Garrett, 2026-12-13): a Giant's is an omni crystal, a Kaiju's a little cell round one
+OMNI_CRYSTAL = "{fileID: 5535990081244205891, guid: 54802b89e00a0ed4281025fa5e770811, type: 3}"     # Crystal.prefab's Crystal
+SEED_MEMBRANE = "{fileID: 4706187880104436496, guid: 14ec7ac4b3edad84fbda809cbd91f3a5, type: 3}"    # MembraneBase.prefab
+SEED_NUCLEUS = "{fileID: 7555898194514117247, guid: a5417c1d3b5798f2864e48d67a393d44, type: 3}"     # Nucleus300.prefab
+SEED_CELL_RADIUS = 120     # unity_export.py's too: every colony station's element and domain
 SHAPES = SO_DIR + "/Shapeshifter Shapes.asset"
 PREFABS = "Assets/_Prefabs/FloraAndFauna/"
 LIFEFORMS = "Assets/_SO_Assets/Lifeforms/"
@@ -73,7 +79,7 @@ BODY_TR, BODY_MF, BODY_SPINDLE = 9092437090346515695, 1812955174408973593, 79473
 
 CLASSES = ("ShapeshifterLibrary", "ShapeshifterGenome", "ShapeshifterColonyPose", "ShapeshifterOrbit",
            "ShapeshifterLibraryAsset", "ShapeshifterBody", "ShapeshifterFauna", "ShapeshifterMember", "ShapeshifterColony",
-           "ShapeshifterFixer", "ShapeshifterKin", "ShapeshifterSerpent", "ShapeshifterTour")
+           "ShapeshifterFixer", "ShapeshifterKin", "ShapeshifterSerpent", "ShapeshifterTour", "ShapeshifterRecipes")
 ELEMENTS = ("Charge", "Mass", "Space", "Time")
 ELEMENT_ID = {"Charge": 1, "Mass": 2, "Space": 3, "Time": 4}
 
@@ -307,6 +313,9 @@ def free_prefab():
         ("bornWithPrisms", "{x: 1, y: 20}"), ("restSeconds", "{x: 20, y: 47}"), ("leastChangeSeconds", "0.8"),
         ("growthVolume", "16"), ("starveSeconds", "45"), ("mintVolume", "64"), ("kinSeconds", "4"),
         ("crowdedAt", "1.5"), ("sparseAt", "0.5"), ("mergeReach", "2"), ("moods", "1"), ("largeMoodDamping", "0.5"),
+        # Garrett, 2026-12-13, items 5 and 12: a swarm merges into a colony whose recipe it holds, so the cell's free
+        # shapeshifters are born in all four domains (the colonies are many-domain); see SHAPESHIFTERS.md
+        ("bornInAnyDomain", "1"), ("gatherReach", "600"), ("convergeSeconds", "6"), ("colonyTiers", "7"),
         ("spindleAuthoredEroded", "1")], keep_data=True)
     return with_fixer(t)
 
@@ -412,6 +421,13 @@ MonoBehaviour:
   orbitRadiusRate: 40
   triggerRippleShare: 0.35
   attackStrikers: 6
+  insideShare: 0.8
+  kaijuLingerSeconds: 20
+  leaveRadiusRate: 150
+  leftAtMembranes: 5
+  absorbSeconds: 4
+  absorbReach: 300
+  ripenSeconds: 90
 """
 
 
@@ -439,6 +455,11 @@ def shapes_asset(forms):
         f"  prism: {{fileID: {health_prism_id()}, guid: {meta_guid(HEALTH_BLOCK)}, type: 3}}\n"
         "  decodesAFrame: 8\n"
         f"  spaceStrandWidth: {SPACE_STRAND_WIDTH}\n"
+        f"  recipes: {{fileID: 4900000, guid: {meta_guid(RECIPES)}, type: 3}}\n"
+        f"  colonyConfig: {{fileID: 11400000, guid: {guid('config:kaiju')}, type: 2}}\n"
+        "  freeConfigs:\n" + "".join(f"  - {{fileID: 11400000, guid: {guid('config:' + e)}, type: 2}}\n" for e in ELEMENTS) +
+        f"  omniCrystal: {OMNI_CRYSTAL}\n  seedMembrane: {SEED_MEMBRANE}\n  seedNucleus: {SEED_NUCLEUS}\n"
+        f"  seedCellRadius: {SEED_CELL_RADIUS}\n" +
         "  species:" + ("\n" + rows if rows else " []\n"))
 
 
@@ -659,6 +680,7 @@ def verify(out, forms, colonies, st):
         if len(ps) > 1:
             problems.append(f"guid {g} is given to {len(ps)} files: {', '.join(ps)}")
     owners.setdefault(meta_guid(LIBRARY), [LIBRARY + ".meta"])   # the library is unity_export.py's, written beside these
+    owners.setdefault(meta_guid(RECIPES), [RECIPES + ".meta"])   # and so is the recipe table
     known = set(owners)
     # every .meta the repository tracks (the index, so a sparse checkout sees them all), read once
     tracked = {}

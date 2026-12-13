@@ -56,7 +56,7 @@ MOTION = {"kind": "roll", "frequency_hz": 0.25, "squeeze_share": 0.5, "roll_hz":
                      "lag = phi / 2 pi + pole_lag_cycles * (1 - z / R) / 2: the sway runs round the ball (the roll) and from the front pole back (the metachronal wave)",
           "source": "Drescher et al. 2009, Dancing Volvox, Phys. Rev. Lett. 102:168101; Brumley et al. 2012, Hydrodynamic synchronization and metachronal waves on the surface of the colonial alga Volvox carteri, Phys. Rev. Lett. 109:268102; Brumley et al. 2015, Metachronal waves in the flagellar beating of Volvox and their hydrodynamic origin, J. R. Soc. Interface 12:20141358"}
 
-COLONY = {"name": "Volvox", "tier": "Big", "crystals": (3, 10), "hurt_to": 1, "symmetry": 2, "becomes": "small fauna (one flagellate cell)",
+COLONY = {"name": "Volvox", "tier": "Big", "crystals": (3, 10), "hurt_to": 1, "buds": True, "symmetry": 2, "becomes": "small fauna (one flagellate cell)",
           "premise": "The fierce roller: a hollow ball of cells netted together by strands, flagella out, daughter balls growing inside it.",
           "science": "A hollow sphere of biflagellate cells joined by cytoplasmic bridges, juvenile spheres inside (Kirk 1998); it rolls about its anterior-posterior axis as it swims, the flagellar beat running in metachronal waves from the front pole back (Drescher et al. 2009; Brumley et al. 2012).",
           "motion": MOTION}
@@ -194,3 +194,13 @@ def motion(c, sts):
         else:   # a daughter turns slowly inside her mother: a small sway round the axis, half a cycle behind the wall
             out[st["id"]] = {"a": (0.0, 0.0, 0.0), "lag": 0.5, "tilt": 0.25, "hinge": (0.0, 0.0, 1.0)}
     return out
+
+
+# What each crystal is made of (Garrett, 2026-12-13, item 5: one multi-element, multi-domain form; ladder/recipes.py).
+# First match wins; a selector names a part, a role, a chain prefix or an id (regular expression).
+EXPRESSES = ("Space", "Jade")      # its largest element share and its largest domain share
+RECIPE = [
+    ({"part": "volvox_daughter"}, "Mass", "Gold"),   # the daughter colonies inside: dense, heavy, the next generation
+    ({"id": "c[37]"}, "Space", "Gold"),              # two cells of the wall wear the daughters' colour, so the sphere rolls a gold stripe
+    ({"part": "volvox_cell"}, "Space", "Jade"),      # the hollow sphere of cells: Space, the ghost
+]

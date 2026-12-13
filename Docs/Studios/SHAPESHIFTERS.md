@@ -417,3 +417,60 @@ crystals becoming active lime crystals."
 - A body with no viable line at its new count changes by the nearest body, which the lab's bar did not pass.
 - The swarm that fuses into a giant and the galaxy rule are still lab only.
 
+## 13. Large, Giant and Kaiju: one form each, made of many crystals (2026-12-13)
+
+Garrett, decision sheet item 5: "only one form for large, giant, and Kaiju fauna. Lets have them be multidomain and
+multielement. Lets try to balance the domains and elements across all of them, but each one is an expression of its
+domains and elements. lets have merger require the larger form as a subset of the swarm. and splits only form into
+what they can as well. if flora are consumed then they can grow toward large, giant, or kaiju. kaiju leaving a cell is
+how a cell can deal with too many shifters. we will need many more forms." Item 12: "we can have swarms converge
+before merging ... so the form they converge to has a connection to the form they merge to." Later the same day:
+"Giant fauna should have an omni crystal as their heart, where a small fauna would have a crystal. the ark is
+mimicking giant fauna. kaiju should have a little cell with its own omnicrystal in place of their heartcrystal", and
+"the real volvox should reproduce like a real volvox".
+
+### The model
+
+- **A crystal is a token**: one element (Charge, Mass, Space, Time) and one domain (Jade, Ruby, Blue, Gold), 16 in
+  all. Every colony member is one crystal, so every station of every colony carries one token: its RECIPE (in the
+  colony file, `ladder/recipes.py` checks it). A colony's lead element and domain (`EXPRESSES`) are the ones it shows.
+- **The roster** is 24 colonies, 8 per tier; in each tier every element and every domain leads exactly two
+  (`recipes.py check`, `table --md`; renders `recipes.py sheet`).
+- **Converge**: a swarm holding tokens `have` becomes the colony and count whose recipe is a subset of `have`, the
+  largest count first, then the recipe whose element and domain shares are nearest the swarm's. Recipes nest
+  (`layout(c - 1)` is `layout(c)` less one station), so the largest count that fits is found from the top.
+- **Split**: converge repeatedly on what is left; what fits nothing goes free. No crystal is ever made.
+
+### In the game
+
+| rule | how | where |
+|---|---|---|
+| a crystal minted by eating | the shapeshifter's element, the domain of the prism it ate | `ShapeshifterFauna.OnFed`, `Fauna.LastBiteDomain` |
+| converge, then merge | a crowded shapeshifter counts the crystals within 600 u; if they converge to a colony, the nearest who hold its recipe swim together 6 s, then merge; used hearts pass in (3B), spare hearts drop | `TryConverge`, `MergeIntoColony` |
+| where a merged colony lives | Big and Giant: a circle round the cell's centre through where the swarm met, inside the membrane; Kaiju: the same, then it spirals out and leaves with every crystal | `ShapeshifterColony.Prepare`, `ShapeshifterOrbit.Through`, `Depart` |
+| grow | a colony takes in the free shapeshifter whose crystal its next count asks for | `ShapeshifterColony.TryAbsorb` |
+| hurt, split | a member's death: the largest count of its own colony its members hold, else the largest colony they make; members with no station go free as shapeshifters | `CloseRanks`, `GoFree` |
+| bud (the Volvox) | at its full count it ripens 90 s, then becomes two of its kind | `Bud`, the table's `@buds` line |
+| hearts of the largest | a Giant carries a sealed omni crystal, a Kaiju a little cell round one; freed when it dies | `KeepHeart`, `FreeColonyHeart` |
+
+The solver (`ShapeshifterRecipes`, pure C#) is held to `recipes.py` case by case by harness bar B18 (every colony's
+floor and top, seeded random swarms, a one-domain swarm), and the merged colony's circle by B19.
+
+### Readings taken (Garrett's to change)
+
+- Free shapeshifters are born in any of the four domains (`bornInAnyDomain`, set by the generator). Without it a
+  one-domain cell can never hold a many-domain recipe; it departs from "fauna spawn in one colour" for this cell only.
+- A minted crystal takes the shapeshifter's own element and the domain of what it ate.
+- A minted crystal the merge has no room for is lost (it was never an object); a spare heart drops as a lime crystal.
+- A Giant's omni heart costs no crystals. Garrett (2026-12-13): "it should be inactive (blue) and activate upon death
+  consistent with other fauna": it is a living heart (blue, sealed) and activates when the colony dies.
+- The shipped random kaiju also uses its recipe: hurt, it sheds free shapeshifters outside the membrane, which swim
+  home.
+
+### Not built
+
+- A real fauna for each new form (item 17): the colonies have no species configs, so none converts.
+- Two colonies merging with each other, and a colony absorbing a minted crystal (only hearts are taken in).
+- A split's second-largest form as a colony of its own (only budding makes two colonies; other splits keep the
+  largest and free the rest).
+
