@@ -21,12 +21,11 @@ const OPEN = new Set(['open', 'dark', 'missing', 'redo', 'nogame', 'queued', 'pl
 const FALLBACK = { built: '#4fc1c6', done: '#4fc1c6', signed: '#5bd38a', part: '#f7c948', doing: '#58b4f0', building: '#58b4f0', queued: '#f7c948', open: '#e8452c', dark: '#e8452c', missing: '#e8452c', redo: '#f7c948' };
 const ST_WORD = { built: 'Built', done: 'Done', signed: 'Signed off', part: 'In part', doing: 'In progress', building: 'Being built', queued: 'Queued', open: 'Open', dark: 'Not built', missing: 'Missing', redo: 'Redo', nogame: 'No game' };
 
-let memo = new Map(), memoVid = null;
+const memo = new Map(); // one world (forms.js): every map's nodes are drawn together, so one memo, keyed by map and id
 const picsOf = (v) => (Array.isArray(v) ? v : [v]).filter((p) => typeof p === 'string' && /\.(png|jpe?g|webp|gif|svg)$/i.test(p));
 /* Everything a node shows about itself, worked out once per node. */
 function info(vid, id) {
-  if (memoVid !== vid) { memo = new Map(); memoVid = vid; }
-  if (memo.has(id)) return memo.get(id);
+  const key = vid + '\u0003' + id; if (memo.has(key)) return memo.get(key);
   const r = FA.rec(vid, id), v = A.byId[vid], o = { glyph: I.of(vid, r), kicker: '', st: null, stCol: null, open: false, at: null, reps: 0, holes: 0, dv: [], els: [], chain: [], crest: null, scene: null };
   if (r) {
     const l = r.loop || {};
@@ -46,8 +45,10 @@ function info(vid, id) {
     const R = A.recs[vid];
     if (R && r.k !== 'group') for (const k of [...(r.c || []), ...(r._k || [])]) { const q = R[k]; if (q && q.k === 'hole' && q.st !== 'built') o.holes++; }
   }
-  memo.set(id, o); return o;
+  memo.set(key, o); return o;
 }
+// a map that has just loaded is worked out again (its records were not there before)
+function forget(vid) { const pre = vid + '\u0003'; for (const k of [...memo.keys()]) if (k.startsWith(pre)) memo.delete(k); }
 /* The order a node's pictures are tried in: its own icon first, the scene's art last (forms.js ownPics). */
 function order(vs) {
   const keys = Object.keys(vs || {}), rank = (k) => { const i = CREST.indexOf(k); if (i >= 0) return i; const j = SCENE.indexOf(k); return j >= 0 ? 50 + j : 20; };
@@ -191,5 +192,5 @@ function facts(r, x, y, w, h, fs, T) {
 }
 /* A status word for the grid's text cards. */
 const stWord = (o) => (o.st ? ST_WORD[o.st] || o.st : '');
-FA.marks = { info, order, orb, rim, glyph, kicker, header, badges, row, track, facts, stWord, arcText };
+FA.marks = { info, forget, order, orb, rim, glyph, kicker, header, badges, row, track, facts, stWord, arcText };
 })();

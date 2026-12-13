@@ -33,6 +33,7 @@ const K = {
   cols: 4,             // Grid: columns, the same at every level (rigid)
   gridMax: 1.5,        // Grid: tallest card, height / width; taller content shrinks its cells, never its columns
   maxLinks: 8,         // other parents drawn for one node
+  load: 260,           // px across: a map's records load when one of its places is drawn this big (one world)
   dwell: 5000,         // ms on a node in one form = a small vote for that form (Dynamic learns)
   halfLife: 45,        // days: older votes count half
   learn: 0.8,          // a form's learned bonus = learn x log2(1 + votes): first votes count most
@@ -50,40 +51,118 @@ const FORM_NAME = Object.fromEntries([...FORMS, ...TOOLKIT]);
 const P = Object.assign({ metric: 'content' }, store.get('forms', {}));
 const saveP = () => store.set('forms', P);
 
-/* ------------------------------------------------------------------ the graph: core.js's tree, plus other parents */
-const ROOT = () => A.byId[S.vid].vj.root;
-const R = (id) => FA.rec(S.vid, id);
-const kidsOf = (id) => FA.kids(S.vid, id);
-let C = null; // caches for the open map and view; dropped when either changes
-function fresh() { C = { vid: S.vid, view: S.mode, hp: new Map(), lk: new Map(), roll: new Map(), lay: new Map(), form: new Map(), gs: new Map(), met: new Map(), metrics: null }; }
-const cache = () => { if (!C || C.vid !== S.vid || C.view !== S.mode) fresh(); return C; };
-function homeParent(id) {
-  const c = cache(); if (c.hp.has(id)) return c.hp.get(id);
-  let out = null;
-  if (id !== ROOT()) {
-    if (FA.isGroup(id)) out = (A.groups[S.vid].get(id) || {}).p || null;
-    else { const r = R(id), p = r && r.p; if (p && R(p)) { const ks = kidsOf(p); out = ks.includes(id) ? p : ks.find((k) => FA.isGroup(k) && kidsOf(k).includes(id)) || p; } }
+/* ------------------------------------------------------------------ ONE WORLD: every map is a place inside Froglet
+   Shombith, 2026-12-13: "Need it to be exactly like garretts endless zoom every place should be connected the left tab
+   is only for ease but everything should stay at one place its froglet atlas not cosmic shore atlas". So the engine's
+   world is no longer one map. Its root is Froglet; the shelves (the game, how it is made, what happens next, who and
+   when, where it is written) sit inside it; each map's root sits inside its shelf, and the map's own tree goes on down
+   from there, exactly as Garrett's engine draws it. A node is addressed as `<map>\u0003<id>` (`world\u0003<id>` for
+   Froglet and the shelves), so any record can be followed into any map.
+   - A map's records load when you come close to it (K.load) or fly to it; until then it is a closed orb. Its size and
+     shape in its shelf never depend on whether it has loaded (its record count sets the size, and a map's root and the
+     world's nodes keep their frame in every view), so nothing jumps when it arrives.
+   - Links into other maps are portals like any other: a relation's target that lives in another map, and the same
+     thing's other appearances (atlas.json xref). Every place connects, and Garrett's loops (↺) unravel across maps.
+   - The tabs on the left only fly the camera through this one world; nothing is swapped out. */
+const SEP = '\u0003', WV = 'world';
+const gk = (vid, id) => vid + SEP + id;
+const SPL = new Map();
+const sp = (g) => { let q = SPL.get(g); if (!q) { const i = g.indexOf(SEP); q = i < 0 ? [WV, g] : [g.slice(0, i), g.slice(i + 1)]; SPL.set(g, q); } return q; };
+const vidOf = (g) => sp(g)[0], idOf = (g) => sp(g)[1];
+const WORLD = { recs: null, home: new Map(), mapKey: new Map(), size: new Map() };
+const ROOT = () => gk(WV, 'froglet');
+const isWorld = (g) => vidOf(g) === WV;
+const isMapRoot = (g) => WORLD.home.has(g);
+const fixed = (g) => isWorld(g) || isMapRoot(g); // sized and shaped by the world, never by what has loaded
+const isGroupG = (g) => FA.isGroup(idOf(g));
+function buildWorld() {
+  const shelves = FA.shelves ? FA.shelves() : [], W = {};
+  W.froglet = { n: 'Froglet', k: 'world', d: 'Everything Froglet makes and knows: our games, how they are made, what happens next, the people who make them, and where it is all written.', c: [] };
+  shelves.forEach((s, i) => {
+    const sid = 'shelf:' + s.id, maps = s.views.filter((v) => A.byId[v]); let tot = 0;
+    W[sid] = { n: s.name, k: 'shelf', d: s.is || '', img: `assets/scenes/${i % 11}.webp`, shelf: s.id, c: [] };
+    for (const v of maps) {
+      const mk = gk(v, A.byId[v].vj.root), sz = 6 + Math.sqrt(A.byId[v].count || 1);
+      W[sid].c.push(mk); WORLD.home.set(mk, gk(WV, sid)); WORLD.mapKey.set(v, mk); WORLD.size.set(mk, sz); tot += sz;
+    }
+    WORLD.size.set(gk(WV, sid), tot); W.froglet.c.push(gk(WV, sid));
+  });
+  WORLD.recs = W;
+}
+const R = (g) => { const [vid, id] = sp(g); return vid === WV ? WORLD.recs && WORLD.recs[id] : FA.rec(vid, id); };
+const loaded = (vid) => vid === WV || !!A.recs[vid];
+const KC = new Map(), NONE = []; // what each node holds, as world keys; a map's entries go when it loads (it had none)
+function kidsOf(g) {
+  let out = KC.get(g); if (out) return out;
+  const [vid, id] = sp(g);
+  if (vid === WV) out = (WORLD.recs && WORLD.recs[id] && WORLD.recs[id].c) || NONE;
+  else if (A.recs[vid]) out = FA.kids(vid, id).map((k) => gk(vid, k));
+  else return NONE;
+  KC.set(g, out); return out;
+}
+let C = null; // caches for the open view (Dynamic, Circles, Grid or Branches); dropped when it changes
+function fresh() { C = { view: S.mode, hp: new Map(), lk: new Map(), roll: new Map(), lay: new Map(), form: new Map(), gs: new Map(), met: new Map() }; }
+const cache = () => { if (!C || C.view !== S.mode) fresh(); return C; };
+// A map comes in when you come close to it (or fly to it). What was worked out while it was closed is dropped; frames
+// outside it stay exactly as they were.
+const WANT = new Set();
+function want(vid) {
+  if (!vid || vid === WV || A.recs[vid] || WANT.has(vid) || !A.byId[vid]) return;
+  WANT.add(vid);
+  FA.loadView(vid).catch(() => WANT.delete(vid));
+}
+// core.js's loadView tells us when any map arrives, however it was asked for (a tab, search, a link, coming close)
+FA.onLoaded = (vid) => arrived(vid);
+function arrived(vid) {
+  const pre = vid + SEP, wpre = WV + SEP, drop = (m, f) => { for (const k of [...m.keys()]) if (f(k)) m.delete(k); };
+  drop(KC, (k) => k.startsWith(pre));
+  if (C) {
+    for (const m of [C.hp, C.lk, C.lay, C.form, C.gs]) drop(m, (k) => k.startsWith(pre));
+    drop(C.roll, (k) => k.startsWith(pre) || k.startsWith(wpre));
+    drop(C.met, (k) => k.includes('|' + pre) || k.includes('|' + wpre));
   }
-  c.hp.set(id, out); return out;
+  METRICS.delete(vid); FA.marks.forget(vid); FA.wake();
+}
+function homeParent(g) {
+  const c = cache(); if (c.hp.has(g)) return c.hp.get(g);
+  const [vid, id] = sp(g); let out = null;
+  if (vid === WV) out = id === 'froglet' ? null : ROOT();
+  else if (WORLD.home.has(g)) out = WORLD.home.get(g);
+  else if (!A.recs[vid]) return WORLD.mapKey.get(vid) || null; // not loaded yet: its map, for now (not kept)
+  else {
+    let p = null;
+    if (FA.isGroup(id)) p = ((A.groups[vid] && A.groups[vid].get(id)) || {}).p || null;
+    else { const r = FA.rec(vid, id), q = r && r.p; if (q && FA.rec(vid, q)) { const ks = FA.kids(vid, q); p = ks.includes(id) ? q : ks.find((k) => FA.isGroup(k) && FA.kids(vid, k).includes(id)) || q; } }
+    out = p ? gk(vid, p) : WORLD.mapKey.get(vid) || null; // a record outside its map's tree still lives in that map
+  }
+  c.hp.set(g, out); return out;
 }
 const homeChain = (id) => { const out = []; for (let q = id, n = 0; q && n < 80; q = homeParent(q), n++) out.unshift(q); return out; };
-// Other parents: what else this node belongs to or meets, in this map. The relations a reader follows first come first;
-// the ones that only say "similar" or "read about" never make a parent. Each is a portal to that node's home.
+// how deep a node sits inside its own map (its map's root is 0), for the size of a portal to it
+const mapDepth = (g) => Math.max(0, homeChain(g).length - 3);
+// Other parents: what else this node belongs to or meets. The relations a reader follows first come first; the ones
+// that only say "similar" or "read about" never make a parent. Each is a portal to that node's home. A target in
+// another map is a portal into that map, and the same thing's other appearances come first (one world).
 const REL_FIRST = ['in', 'home', 'laneOf', 'game', 'owner', 'worksOn', 'visits', 'feeds', 'fedBy', 'uses', 'usedBy', 'decides', 'decidedBy', 'governedBy', 'needs', 'neededBy', 'flags', 'about', 'docs', 'by', 'did'];
 const REL_NEVER = new Set(['near', 'read', 'shapes', 'same', 'when', 'during']);
-function links(id) {
-  const c = cache(); if (c.lk.has(id)) return c.lk.get(id);
-  const r = R(id), out = [];
-  if (r && r.r && !FA.isGroup(id)) {
-    const hp = homeParent(id), ks = new Set(kidsOf(id)), seen = new Set();
-    const rels = Object.keys(r.r).filter((k) => !REL_NEVER.has(k)).sort((a, b) => (REL_FIRST.indexOf(a) + 1 || 99) - (REL_FIRST.indexOf(b) + 1 || 99));
-    for (const rel of rels) for (const t of r.r[rel] || []) {
-      if (out.length >= K.maxLinks) break;
-      if (t === id || t === hp || ks.has(t) || seen.has(t) || !A.recs[S.vid][t]) continue;
-      seen.add(t); out.push(t);
+const XREF = () => (A.atlas && A.atlas.xref) || {};
+const homeVid = (t, pref) => { if (A.recs[pref] && A.recs[pref][t]) return pref; for (const v of XREF()[t] || []) if (A.byId[v]) return v; return null; };
+// Dynamic scores a node by its links inside its own map, as Garrett tuned it: doors into other maps are drawn, but they
+// never change the form a node takes (the Loops map keeps its orbit, the fleet its circles)
+const near = (g) => links(g).filter((t) => vidOf(t) === vidOf(g)).length;
+function links(g) {
+  const c = cache(); if (c.lk.has(g)) return c.lk.get(g);
+  const [vid, id] = sp(g), r = R(g), out = [];
+  if (vid !== WV && r && !FA.isGroup(id)) {
+    const hp = homeParent(g), ks = new Set(kidsOf(g)), seen = new Set([g]);
+    const add = (t) => { if (out.length >= K.maxLinks || t === hp || ks.has(t) || seen.has(t)) return; seen.add(t); out.push(t); };
+    for (const v of XREF()[id] || []) if (v !== vid && A.byId[v]) add(gk(v, id));
+    if (r.r) {
+      const rels = Object.keys(r.r).filter((k) => !REL_NEVER.has(k)).sort((a, b) => (REL_FIRST.indexOf(a) + 1 || 99) - (REL_FIRST.indexOf(b) + 1 || 99));
+      for (const rel of rels) for (const t of r.r[rel] || []) { if (out.length >= K.maxLinks) break; if (t === id) continue; const v = homeVid(t, vid); if (v) add(gk(v, t)); }
     }
   }
-  c.lk.set(id, out); return out;
+  c.lk.set(g, out); return out;
 }
 const parentsOf = (id) => links(id).map((t) => ({ id: t, portal: true }));
 const kidsList = (id) => kidsOf(id).map((k) => ({ id: k, portal: false }));
@@ -97,6 +176,13 @@ function ownPics(r) {
   for (const k of FA.marks.order(r.vs)) { const v = r.vs[k]; for (const p of Array.isArray(v) ? v : [v]) if (typeof p === 'string' && PIC.test(p) && !out.includes(p)) out.push(p); }
   return out;
 }
+// a node's colour: its kind's in its map; a shelf takes its first map's, Froglet the theme's
+function colourOf(g) {
+  const [vid, id] = sp(g);
+  if (vid !== WV) return FA.colour(vid, id);
+  const w = WORLD.recs && WORLD.recs[id], first = w && w.c && w.c[0];
+  return first && id !== 'froglet' ? colourOf(first) : FA.T().a1;
+}
 const textOf = (r) => (r ? [r.hl, r.d, r.body].filter(Boolean).join(' ') : '');
 const dayMs = 86400000, NOW = Date.now();
 // One walk per node, memoised: things inside, words, pictures, relations, every measure (sum), the latest date, the
@@ -109,7 +195,7 @@ function roll(id, stack) {
   if (r && r.r) for (const [k, v] of Object.entries(r.r)) if (!REL_NEVER.has(k) && Array.isArray(v)) o.rel += v.length;
   if (r && r.m) for (const [k, v] of Object.entries(r.m)) if (typeof v === 'number' && isFinite(v)) o.m[k] = v;
   if (r && r.t && r.t[1]) { const d = Date.parse(r.t[1]); if (d) o.last = d; }
-  if (o.leaf) o.col.set(FA.colour(S.vid, id), 1);
+  if (o.leaf) o.col.set(colourOf(id), 1);
   if (!stack.has(id) && stack.size < 40) {
     stack.add(id);
     const ks = kidsOf(id).map((k) => [k, roll(k, stack)]).sort((a, b) => b[1].n - a[1].n);
@@ -137,15 +223,21 @@ const BASE_METRICS = [
   ['recent', 'Recent', 'How recently anything inside happened or changed'],
   ['equal', 'Equal', 'Every thing the same size'],
 ];
-function metricsHere() { // the fixed ones, then every measure this map's records carry (the `m` keys), most common first
-  const c = cache(); if (c.metrics) return c.metrics;
-  const n = new Map(); for (const r of Object.values(A.recs[S.vid] || {})) for (const k of Object.keys(r.m || {})) n.set(k, (n.get(k) || 0) + 1);
+const METRICS = new Map();
+function metricsFor(vid) { // the fixed ones, then every measure this map's records carry (the `m` keys), most common first
+  if (!vid || !A.recs[vid]) return BASE_METRICS;
+  let out = METRICS.get(vid); if (out) return out;
+  const n = new Map(); for (const r of Object.values(A.recs[vid])) for (const k of Object.keys(r.m || {})) n.set(k, (n.get(k) || 0) + 1);
   const ms = [...n.entries()].filter(([, v]) => v >= 3).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k]) => ['m:' + k, k[0].toUpperCase() + k.slice(1), `The measure "${k}" summed over what it holds`]);
-  return (c.metrics = [...BASE_METRICS, ...ms]);
+  out = [...BASE_METRICS, ...ms]; METRICS.set(vid, out); return out;
 }
-const metricKey = () => (metricsHere().some((m) => m[0] === P.metric) ? P.metric : 'content');
+const metricsHere = () => metricsFor(S.vid);
+// Size by is per map: a measure one map carries and another does not falls back to Content inside there only
+const metricKey = (vid) => (metricsFor(vid === undefined ? S.vid : vid).some((m) => m[0] === P.metric) ? P.metric : 'content');
 function metricOf(id, form) {
-  const c = cache(), mk = metricKey(), key = mk + '|' + (form || '') + '|' + id; if (c.met.has(key)) return c.met.get(key);
+  const c = cache(), mk = metricKey(vidOf(id)), key = mk + '|' + (form || '') + '|' + id; if (c.met.has(key)) return c.met.get(key);
+  // the world's own places (Froglet, the shelves, each map's root) are sized by the world, so a map arriving never moves them
+  if (fixed(id)) { const v = mk === 'equal' ? 1 : WORLD.size.get(id) || 1; c.met.set(key, v); return v; }
   const q = roll(id), b = K.bias[form] || K.bias.branch; let v;
   switch (mk) {
     case 'content': v = q.n + b.text * (q.text / 300) + b.pic * q.pics; break;
@@ -165,17 +257,17 @@ const byMetric = (list, form) => list.map((k, i) => [k, i, metricOf(k.id, form)]
 /* ------------------------------------------------------------------ Dynamic: scores, toolkit, learning (FORMS.md section 4) */
 // A node's situation, which is what Dynamic learns about: the map, the kind, and the shape of what it holds.
 function situation(id) {
-  const r = R(id), ks = kidsOf(id), kind = FA.isGroup(id) ? 'group' : (r && r.k) || 'thing';
-  const lk = links(id).length > 0 || ks.some((k) => links(k).length > 1), ps = picShare(id);
+  const r = R(id), ks = kidsOf(id), kind = isGroupG(id) ? 'group' : (r && r.k) || 'thing';
+  const lk = near(id) > 0 || ks.some((k) => near(k) > 1), ps = picShare(id);
   const size = ks.length === 0 ? 'leaf' : ks.length <= 6 ? 'few' : ks.length <= 26 ? 'some' : 'many';
-  return `${S.vid}|${kind}|${size}|${lk ? 'linked' : 'plain'}|${ps > 0.5 ? 'pictures' : 'words'}`;
+  return `${vidOf(id)}|${kind}|${size}|${lk ? 'linked' : 'plain'}|${ps > 0.5 ? 'pictures' : 'words'}`;
 }
 const dated = (id) => { const r = R(id); return !!(r && r.t && r.t[0]); };
 function scores(id) {
-  const r = R(id), ks = kidsOf(id), n = ks.length, leaves = ks.filter((k) => !kidsOf(k).length).length, lk = links(id).length;
+  const r = R(id), ks = kidsOf(id), n = ks.length, leaves = ks.filter((k) => !kidsOf(k).length).length, lk = near(id);
   const ms = ks.map((k) => metricOf(k, 'circles')), mean = ms.reduce((a, x) => a + x, 0) / (n || 1);
   const sd = Math.sqrt(ms.reduce((a, x) => a + (x - mean) ** 2, 0) / (n || 1)), ps = picShare(id), ts = 1 - ps;
-  const kidLinks = n ? ks.filter((k) => links(k).length).length / n : 0;
+  const kidLinks = n ? ks.filter((k) => near(k)).length / n : 0;
   const base = {
     branch: (lk ? 0.9 + 0.15 * Math.min(lk, 6) : 0.05) + 0.6 * kidLinks,                    // crossroads and loops
     grid: (n ? (0.75 + 0.4 * ts) * leaves / n + (n > 5 ? 0.35 : 0) : 0.55 + 0.4 * ts) - 0.2 * ps, // rows of text boxes
@@ -195,7 +287,11 @@ function scores(id) {
 function formOf(id) {
   if (S.mode !== 'dynamic') return S.mode;
   const c = cache(); if (c.form.has(id)) return c.form.get(id);
-  const sc = scores(id), f = Object.keys(sc).sort((a, b) => sc[b].total - sc[a].total)[0] || 'circles';
+  let f;
+  // one world: Froglet and the shelves are Circles, and a map's root is always a disc (closed, a circle), so its frame
+  // in its shelf is the same before and after it loads
+  if (isWorld(id) || !loaded(vidOf(id))) f = 'circles';
+  else { const sc = scores(id); f = Object.keys(sc).filter((k) => !isMapRoot(id) || k !== 'grid').sort((a, b) => sc[b].total - sc[a].total)[0] || 'circles'; }
   c.form.set(id, f); return f;
 }
 // Votes. Kept in this browser at once; for Tadpoles and up also in the atlas database (atlas/viewvotes/<you>), and
@@ -228,7 +324,7 @@ async function push() {
   if (!LEARN.dirty || !LEARN.me) return; LEARN.dirty = false;
   try { await api('api/db/viewvotes/' + encodeURIComponent(LEARN.me), { method: 'PUT', body: JSON.stringify({ data: { v: LEARN.mine } }) }); } catch (_) {}
 }
-FA.forms = { scores, situation, learned, vote, K, metricsHere, metricOf, roll, links, homeChain, formOf, LEARN, picShare };
+FA.forms = { scores, situation, learned, vote, K, metricsHere, metricOf, roll, links, homeChain, formOf, LEARN, picShare, gk, sp, WORLD, kidsOf, want };
 
 /* ------------------------------------------------------------------ layouts: a node's slots in its own unit frame */
 const isDisc = (id) => formOf(id) !== 'grid';
@@ -238,7 +334,7 @@ function gridShape(id) {
   const ks = kidsOf(id), ls = links(id), Cn = K.cols, cw0 = (1 - 2 * G_PAD - (Cn - 1) * G_GAP) / Cn;
   if (formOf(id) !== 'grid') { const o = { a: 0.62, cw: cw0, rows: [], ls: [] }; c.gs.set(id, o); return o; }
   c.gs.set(id, { a: 0.62, cw: cw0, rows: [], ls: [] }); // a loop through grid cards stops here
-  let rows = [], body, sc = 1;
+  let rows = [], body, sc = 1; const fx = fixed(id), gmax = fx ? 1 : K.gridMax; // the world's places keep one shape
   if (ks.length) {
     for (let i = 0; i < ks.length; i += Cn) { const r = ks.slice(i, i + Cn), h = Math.max(...r.map((k) => cw0 * aspectOf(k))); rows.push({ ks: r, h }); }
     body = G_HEAD + rows.reduce((q, r) => q + r.h, 0) + (rows.length - 1) * G_GAP;
@@ -246,8 +342,8 @@ function gridShape(id) {
   const per = Math.max(1, Math.floor((1 - 2 * G_PAD + G_GAP) / (G_PH / 0.62 + G_GAP))), prow = ls.length ? Math.ceil(ls.length / per) : 0;
   const band = prow ? G_GAP + G_LAB + prow * G_PH + (prow - 1) * G_GAP : 0;
   // rigid columns, bounded height: content taller than K.gridMax shrinks its cells (centred), never its column count
-  if (body + band + G_PAD > K.gridMax && rows.length) { sc = (K.gridMax - band - G_PAD - G_HEAD) / (body - G_HEAD); body = G_HEAD + (body - G_HEAD) * sc; }
-  const o = { a: body + band + G_PAD, cw: cw0 * sc, x0: G_PAD + (1 - 2 * G_PAD) * (1 - sc) / 2, sc, rows: rows.map((r) => ({ ks: r.ks, h: r.h * sc })), ls, py: prow ? body + G_GAP : null, pw: G_PH / 0.62, per };
+  if (body + band + G_PAD > gmax && rows.length) { sc = (gmax - band - G_PAD - G_HEAD) / (body - G_HEAD); body = G_HEAD + (body - G_HEAD) * sc; }
+  const o = { a: fx ? 1 : body + band + G_PAD, cw: cw0 * sc, x0: G_PAD + (1 - 2 * G_PAD) * (1 - sc) / 2, sc, rows: rows.map((r) => ({ ks: r.ks, h: r.h * sc })), ls, py: prow ? body + G_GAP : null, pw: G_PH / 0.62, per };
   c.gs.set(id, o); return o;
 }
 const aspectOf = (id) => (formOf(id) === 'grid' ? gridShape(id).a : 1);
@@ -342,7 +438,7 @@ function layout(id) {
     if (tk) { for (const [k, x, y, t] of tk.slots) add(k, 'kid', inDisc(k.id, x, y, t)); deco = tk.deco; }
     else for (const [k, x, y, t] of pack(items, 'circles')) add(k, 'kid', inDisc(k.id, x, y, t));
     // other parents: small circles along the inside bottom, sized by their zoom depth (shallower is bigger), not content
-    const ls = parentsOf(id).sort((a, b) => homeChain(a.id).length - homeChain(b.id).length), ds = ls.map((k) => [0.07, 0.06, 0.052, 0.045, 0.04][homeChain(k.id).length - 1] || 0.04);
+    const ls = parentsOf(id).sort((a, b) => mapDepth(a.id) - mapDepth(b.id)), ds = ls.map((k) => [0.07, 0.06, 0.052, 0.045, 0.04][mapDepth(k.id)] || 0.04);
     const rho = ds.map((d) => 0.5 - 0.03 - d / 2), tot = ds.reduce((q, d, i) => q + (d + 0.012) / rho[i], 0); let a = Math.PI / 2 + tot / 2;
     ls.forEach((k, i) => { const da = (ds[i] + 0.012) / rho[i]; a -= da / 2; add(k, 'parent', inDisc(k.id, 0.5 + rho[i] * Math.cos(a), 0.5 + rho[i] * Math.sin(a), ds[i] / 2)); a -= da / 2; });
   }
@@ -377,8 +473,10 @@ function normalize() {
     if (s) { E.cam = camDown(E.cam, s.fr); if (E.anim) { E.anim.from = camDown(E.anim.from, s.fr); E.anim.to = camDown(E.anim.to, s.fr); } E.anchor = s.id; continue; }
     break;
   }
-  if (E.anchor === ROOT() && !E.anim) { const fk = fitK([0, 0, 1, aspectOf(E.anchor)]) * 0.75; if (E.cam.k < fk) { const cx = E.cam.x + Rg[2] / 2 / E.cam.k, cy = E.cam.y + Rg[3] / 2 / E.cam.k; E.cam = { x: cx - Rg[2] / 2 / fk, y: cy - Rg[3] / 2 / fk, k: fk }; } }
+  // the top of the world: Froglet never drifts off screen; zoomed out until it fits, it stays in the middle
+  if (E.anchor === ROOT() && !E.anim) { const fr = [0, 0, 1, aspectOf(E.anchor)], fk = fitK(fr); if (E.cam.k <= fk) { const k = Math.max(E.cam.k, fk * 0.75); E.cam = { x: fr[2] / 2 - S.W / 2 / k, y: fr[3] / 2 - (S.H + topInset() * 0.6) / 2 / k, k }; } }
 }
+FA.seaWithin = () => (E.cam ? Math.max(0, Math.log(E.cam.k / fitK([0, 0, 1, aspectOf(E.anchor)]))) : 0);
 const topInset = () => (S.W < 760 ? 120 : 70);
 const fitK = (fr) => Math.min(S.W / fr[2], (S.H - topInset()) / fr[3]) * 0.9;
 const camFit = (fr) => { const k = fitK(fr); return { x: fr[0] + fr[2] / 2 - S.W / 2 / k, y: fr[1] + fr[3] / 2 - (S.H + topInset() * 0.6) / 2 / k, k }; };
@@ -415,12 +513,13 @@ function outOne() {
   const f = E.focusIt; fly(camCover(f.id, f.fr0), () => { normalize(); fly(camFit(homeFrame(hp))); });
 }
 function refit(id) { const c = cache(); c.lay.clear(); c.gs.clear(); c.form.clear(); c.met.clear(); E.anim = null; E.anchor = ROOT(); E.cam = camFit(absFrame(id || ROOT())); }
+function begin() { if (!WORLD.recs) buildWorld(); if (!E.cam) { refit(ROOT()); renderBar(); FA.forms.preload(); } }
 
 /* ------------------------------------------------------------------ drawing */
 const IMG = new Map();
 function pic(path) {
   let im = IMG.get(path); if (im) return im.complete && im.naturalWidth ? im : null;
-  im = new Image(); im.decoding = 'async'; im.onload = () => FA.wake(); im.src = FA.picURL(path); IMG.set(path, im); return null;
+  im = new Image(); im.decoding = 'async'; im.onload = () => FA.wake(); im.src = /^assets\//.test(path) ? path : FA.picURL(path); IMG.set(path, im); return null;
 }
 const g = FA.g;
 function words(text, x, y, w, h, fs, col, align) {
@@ -451,11 +550,18 @@ function mosaic(id, cx, cy, r) { // up to four of the best pictures inside, as a
   for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (TAU * i) / n + (n === 2 ? Math.PI / 2 : n === 4 ? Math.PI / 4 : 0); any = discPic(b[i], cx + Math.cos(a) * d, cy + Math.sin(a) * d, rr) || any; }
   return any;
 }
-const label = (id) => FA.nameOf(S.vid, id);
+// a map's root is named as the map (Loops, Fleet, Docs), the world's places by their own names
+function label(g) { const [vid, id] = sp(g); if (vid === WV) return (WORLD.recs[id] || {}).n || id; if (isMapRoot(g)) return A.byId[vid].name; return FA.nameOf(vid, id); }
+// what a node says about itself (marks.js); a map's root shows its map's glyph, Froglet and a shelf their own
+function infoOf(g) {
+  const [vid, id] = sp(g);
+  if (vid === WV) { const w = WORLD.recs[id] || {}; return { ...FA.marks.info(null, null), glyph: id === 'froglet' ? 'compass' : FA.icon.shelf(w.shelf) }; }
+  const o = FA.marks.info(vid, id); return isMapRoot(g) ? { ...o, glyph: FA.icon.map(vid), kicker: '' } : o;
+}
 function content(id, f, b, open, nm, k0, T) {
-  const r = R(id), leaf = !kidsOf(id).length, { sx, sy, sw, sh, cx, cy, br } = b, size = Math.min(sw, sh), col = FA.colour(S.vid, id), light = T.light;
+  const r = R(id), leaf = !kidsOf(id).length, { sx, sy, sw, sh, cx, cy, br } = b, size = Math.min(sw, sh), col = colourOf(id), light = T.light;
   // what the node says about itself on the tree: its glyph, kicker, status, step, holes, drivers, elements (marks.js)
-  const M = FA.marks, o = M.info(S.vid, id), I = FA.icon;
+  const M = FA.marks, o = infoOf(id), I = FA.icon;
   const rimC = k0.portal ? T.a2 : rgba(col, 0.7);
   const rim = () => { g.strokeStyle = rimC; g.lineWidth = k0.portal ? 2 : 1; g.setLineDash(k0.portal ? [5, 4] : []); g.stroke(); g.setLineDash([]); };
   const text = textOf(r), own = ownPics(r), ink = T.tx, soft = T.tx2;
@@ -562,6 +668,7 @@ function render(T) {
     const id = k0.id, [sx, sy, sw, sh] = toS(fr), size = Math.min(sw, sh);
     if (size < 1.2 || sx > S.W || sy > S.H || sx + sw < 0 || sy + sh < 0 || count > 5000) return;
     count++;
+    if (size >= K.load && !loaded(vidOf(id))) want(vidOf(id)); // come close to a map and it loads
     const f = formOf(id), disc = f !== 'grid', loop = k0.portal && (pth.includes(id) || above.has(id)), L = layout(id);
     const cx = sx + sw / 2, cy = sy + sh / 2, br = f === 'branch' && L.slots.length ? ((sw / 2) * K.body) / 100 : sw / 2;
     // a branch node paints its own ground and the rim of its world, so what shows behind it never depends on where it is
@@ -602,39 +709,61 @@ function pickFocus() {
     E.dwell = { id: nf, t: now, form: S.mode };
   }
   E.focusIt = best; E.focus = nf;
-  if (!E.anim) FA.setFocus(homeChain(nf));
+  if (!E.anim) tellPlace(nf);
+}
+// Where you are, told to the shell (core.js): the world's places above you, the map you are in and your path inside it.
+let placeVid;
+function tellPlace(g) {
+  const ch = homeChain(g), i = ch.findIndex((q) => !isWorld(q)), vid = i < 0 ? null : vidOf(ch[i]);
+  const world = (i < 0 ? ch : ch.slice(0, i)).map(idOf), path = i < 0 ? [] : ch.slice(i).filter((q) => vidOf(q) === vid).map(idOf);
+  FA.setPlace({ world, vid, path });
+  if (vid !== placeVid) { placeVid = vid; renderBar(); }
+  if (isWorld(g) && g !== ROOT()) for (const k of kidsOf(g)) want(vidOf(k)); // in a shelf, all its maps come in
+}
+// the card for a node anywhere in the world
+function selectKey(g) {
+  const [vid, id] = sp(g);
+  if (vid === WV) return FA.selectWorld(id);
+  const go = () => FA.select(id, homeChain(g).filter((q) => vidOf(q) === vid).map(idOf), vid);
+  if (A.recs[vid]) go(); else { want(vid); FA.loadView(vid).then(go, () => {}); }
 }
 function hitAt(px, py) { for (let i = E.drawn.length - 1; i >= 0; i--) { const d = E.drawn[i]; if (d.sw < 6) continue; if (d.kind === 'disc' ? Math.hypot(px - d.cx, py - d.cy) <= Math.max(6, d.br) : px >= d.sx && py >= d.sy && px <= d.sx + d.sw && py <= d.sy + d.sh) return d; } return null; }
 
 /* ------------------------------------------------------------------ the four modes */
 function frame(gg, t, dt) {
   const T = FA.T(), moving = step();
-  if (!E.cam || E.vid !== S.vid) { E.vid = S.vid; refit(S.focus[S.focus.length - 1] || ROOT()); renderBar(); }
+  if (!E.cam) begin();
   normalize(); E.drawn = []; render(T); pickFocus();
   const h = E.hover && E.drawn.find((q) => q.id === E.hover.id && Math.abs(q.cx - E.hover.cx) < 2 && Math.abs(q.cy - E.hover.cy) < 2);
   if (h && h.sw < Math.max(S.W, S.H)) { gg.strokeStyle = T.a1; gg.lineWidth = 2.5; gg.beginPath(); if (h.kind === 'disc') gg.arc(h.cx, h.cy, h.br + 3, 0, TAU); else gg.roundRect(h.sx - 2, h.sy - 2, h.sw + 4, h.sh + 4, 8); gg.stroke(); }
-  const sel = S.sel && E.drawn.find((q) => q.id === S.sel && q.sw < Math.max(S.W, S.H) * 0.9);
+  const selG = S.sel && S.selVid ? gk(S.selVid, S.sel) : S.selWorld ? gk(WV, S.selWorld) : null;
+  const sel = selG && E.drawn.find((q) => q.id === selG && q.sw < Math.max(S.W, S.H) * 0.9);
   if (sel) { gg.strokeStyle = T.cta; gg.lineWidth = 2; gg.setLineDash([6, 4]); gg.beginPath(); if (sel.kind === 'disc') gg.arc(sel.cx, sel.cy, sel.br + 6, 0, TAU); else gg.roundRect(sel.sx - 5, sel.sy - 5, sel.sw + 10, sel.sh + 10, 10); gg.stroke(); gg.setLineDash([]); }
   return moving;
 }
 const MODE = {
-  enter(path) { fresh(); E.vid = S.vid; refit(path[path.length - 1]); renderBar(); },
+  enter() { fresh(); if (!E.cam) return; refit(E.focus || ROOT()); renderBar(); },
   leave() { const d = E.dwell; if (d.id && d.form && d.form !== 'dynamic' && performance.now() - d.t > K.dwell) vote(d.id, d.form, K.use); E.dwell = { id: null, t: 0, form: null }; },
-  go(path) { const id = path[path.length - 1]; if (!E.cam || E.vid !== S.vid) { E.vid = S.vid; refit(path[0]); } goId(id); },
+  // the shell's one way to go somewhere: a path inside a map (core.js openView, the card, the trail), flown to through
+  // the one world from wherever you are
+  go(path, vid) { vid = vid || S.vid; if (!vid || !path || !path.length) return; begin(); goId(gk(vid, path[path.length - 1])); },
+  goWorld(id) { begin(); goId(gk(WV, id)); },
+  up() { begin(); outOne(); },
   frame,
   wheel(dy, x, y) { if (!E.cam) return; E.anim = null; const f = Math.exp(-dy * 0.0018), wx = E.cam.x + x / E.cam.k, wy = E.cam.y + y / E.cam.k; E.cam.k *= f; E.cam.x = wx - x / E.cam.k; E.cam.y = wy - y / E.cam.k; },
   drag(dx, dy) { if (!E.cam) return; E.anim = null; E.cam.x -= dx / E.cam.k; E.cam.y -= dy / E.cam.k; },
   hover(x, y) { const h = hitAt(x, y); E.hover = h; return h ? { id: h.id, key: h.id + '@' + Math.round(h.cx) + ',' + Math.round(h.cy) } : null; },
   click(x, y) {
     const h = hitAt(x, y); if (!h) return;
-    const path = homeChain(h.id); FA.select(h.id, path);
+    selectKey(h.id);
     fly(camFit(h.fr0)); // a portal too: zoom into this appearance (a loop unravels); Esc then goes to its home
   },
   key(e) {
-    if (e.key === 'Escape' && !(S.sel && S.sel !== E.focus && !document.querySelector('#card').classList.contains('off'))) { outOne(); return true; }
+    const selG = S.sel && S.selVid ? gk(S.selVid, S.sel) : S.selWorld ? gk(WV, S.selWorld) : null;
+    if (e.key === 'Escape' && !(selG && selG !== E.focus && !document.querySelector('#card').classList.contains('off'))) { outOne(); return true; }
     if (e.key === '+' || e.key === '=') { MODE.wheel(-180, S.W / 2, S.H / 2); FA.wake(); return true; }
     if (e.key === '-') { MODE.wheel(180, S.W / 2, S.H / 2); FA.wake(); return true; }
-    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && homeParent(E.focus)) { const s = kidsOf(homeParent(E.focus)), i = s.indexOf(E.focus), j = (i + (e.key === 'ArrowLeft' ? -1 : 1) + s.length) % s.length; goId(s[j]); FA.select(s[j], homeChain(s[j])); return true; }
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && homeParent(E.focus)) { const s = kidsOf(homeParent(E.focus)), i = s.indexOf(E.focus), j = (i + (e.key === 'ArrowLeft' ? -1 : 1) + s.length) % s.length; goId(s[j]); selectKey(s[j]); return true; }
     if (e.key === 'ArrowUp' && kidsOf(E.focus).length) { const k = kidsOf(E.focus)[0]; goId(k); return true; }
     if (e.key === 'ArrowDown') { outOne(); return true; }
     return false;
@@ -655,7 +784,7 @@ FA.mode({ id: 'branch', name: 'Branches', blurb: 'Big graphs with many links and
 const VIEWS = [['dynamic', 'Dynamic'], ['circles', 'Circles'], ['grid', 'Grid'], ['branch', 'Branches']];
 function renderBar() {
   const bar = document.querySelector('#forms'); if (!bar) return;
-  const ms = S.vid && A.recs[S.vid] ? metricsHere() : BASE_METRICS, mk = S.vid && A.recs[S.vid] ? metricKey() : P.metric;
+  const ms = metricsFor(S.vid), mk = S.vid && A.recs[S.vid] ? metricKey(S.vid) : P.metric;
   bar.innerHTML = `<div class="seg" role="group" aria-label="View">${VIEWS.map(([v, l]) => `<button type="button" data-f="${v}" aria-pressed="${S.mode === v}" title="${FA.esc(HINT[v])}">${FA.icon.svg(v === 'branch' ? 'branches' : v)}<span>${l}</span></button>`).join('')}</div>`
     + `<label class="sizeby"><span class="cap">Size by</span><select id="sizeby" aria-label="Size by">${ms.map(([v, l, d]) => `<option value="${FA.esc(v)}" title="${FA.esc(d)}" ${v === mk ? 'selected' : ''}>${FA.esc(l)}</option>`).join('')}</select></label>`;
 }
@@ -669,18 +798,28 @@ document.addEventListener('change', (e) => {
 });
 
 /* ------------------------------------------------------------------ the card: why Dynamic chose this form, and teach it */
-FA.onCardForms = (vid, id) => {
+FA.onCardForms = (vid, lid) => {
+  const id = gk(vid, lid);
   const box = document.querySelector('#cardbody'); if (!box || !A.recs[vid]) return;
   const old = box.querySelector('.formsbox'); if (old) old.remove();
-  if (S.mode !== 'dynamic' || FA.isGroup(id) && !kidsOf(id).length) return;
+  if (S.mode !== 'dynamic' || isGroupG(id) && !kidsOf(id).length) return;
   const sc = scores(id), f = formOf(id), rows = Object.entries(sc).sort((a, b) => b[1].total - a[1].total);
   const el = document.createElement('details'); el.className = 'more formsbox';
   el.innerHTML = `<summary class="cap">Shown as ${FA.esc(FORM_NAME[f] || f)}</summary><p>Dynamic picks the form that reads best for a node like this (${FA.esc(situation(id).split('|').slice(1).join(', '))}), and learns from how the team uses the atlas.</p>`
     + `<dl>${rows.map(([k, v]) => `<dt>${FA.esc(FORM_NAME[k] || k)}</dt><dd>${v.base.toFixed(2)}${v.learned ? ` + ${v.learned.toFixed(2)} learned` : ''}</dd>`).join('')}</dl>`
     + `<p class="cap">Reads best as</p><div class="chips">${[...FORMS, ...TOOLKIT.filter(([k]) => sc[k])].map(([k, l]) => `<button type="button" data-teach="${k}" aria-pressed="${k === f}">${l}</button>`).join('')}</div>`;
-  el.addEventListener('click', (e) => { const b = e.target.closest('[data-teach]'); if (!b) return; vote(id, b.dataset.teach, K.teach); FA.toast('Thanks. Dynamic will show nodes like this as ' + (FORM_NAME[b.dataset.teach] || b.dataset.teach) + ' more often.'); refit(E.focus); FA.wake(); FA.onCardForms(vid, id); });
+  el.addEventListener('click', (e) => { const b = e.target.closest('[data-teach]'); if (!b) return; vote(id, b.dataset.teach, K.teach); FA.toast('Thanks. Dynamic will show nodes like this as ' + (FORM_NAME[b.dataset.teach] || b.dataset.teach) + ' more often.'); refit(E.focus); FA.wake(); FA.onCardForms(vid, lid); });
   box.appendChild(el);
 };
+// Once you have landed, the smaller maps come in quietly one at a time, so the world around you fills in; the big ones
+// (Docs, People, Time, Figma ...) load when you come close to them.
+let preT = 0;
+function preload() {
+  clearTimeout(preT);
+  const next = A.views.filter((v) => !A.recs[v.id] && !WANT.has(v.id) && (v.count || 0) <= 1700).sort((a, b) => (a.count || 0) - (b.count || 0))[0];
+  if (next) { want(next.id); preT = setTimeout(preload, 700); }
+}
+FA.forms.preload = () => { clearTimeout(preT); preT = setTimeout(preload, 2500); };
 addEventListener('pagehide', () => { MODE.leave(); push(); });
 pull();
 })();

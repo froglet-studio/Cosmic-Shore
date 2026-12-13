@@ -48,7 +48,7 @@ async function loadView(vid) {
     const v = A.byId[vid];
     const recs = await getJSON(typeof v.vj.records === 'string' ? v.vj.records : `views/${vid}/records.json`);
     for (const [id, r] of Object.entries(recs)) if (r && r.p && recs[r.p] && r.p !== id) (recs[r.p]._k ||= []).push(id);
-    A.recs[vid] = recs; return recs;
+    A.recs[vid] = recs; FA.onLoaded && FA.onLoaded(vid); return recs; // the one world takes it in (forms.js)
   })();
   return A.loading[vid];
 }
@@ -338,9 +338,9 @@ let raf = 0, last = performance.now();
    living cell. Within a layer the plate leans in as you zoom; a new layer cross-fades in. It moves only when you do. */
 const SEA = { t: -1, z: 0, imgs: null };
 function sea() {
-  const imgs = SEA.imgs || (SEA.imgs = [...document.querySelectorAll('#bg img')]); if (!imgs.length || !S.focus.length) return;
-  const d = S.focus.length - 1, t = Math.min(imgs.length - 1, d), marks = FA.layerLog(S.focus);
-  const within = clamp((FA.depthLog() - marks[marks.length - 1]) * 0.16, 0, 0.32), z = 1 + within + Math.max(0, d - t) * 0.06;
+  const imgs = SEA.imgs || (SEA.imgs = [...document.querySelectorAll('#bg img')]); if (!imgs.length) return;
+  const d = S.depth || 0, t = Math.min(imgs.length - 1, d);
+  const within = clamp((FA.seaWithin ? FA.seaWithin() : 0) * 0.16, 0, 0.32), z = 1 + within + Math.max(0, d - t) * 0.06;
   if (t !== SEA.t) { imgs.forEach((im, i) => im.classList.toggle('on', i === t)); if (SEA.t >= 0 && !RM) imgs[t].style.transform = `scale(${t > SEA.t ? 0.94 : 1.3})`; SEA.t = t; SEA.z = 0; }
   if (Math.abs(z - SEA.z) > 0.004) { SEA.z = z; const im = imgs[t]; requestAnimationFrame(() => (im.style.transform = `scale(${RM ? 1 : z.toFixed(3)})`)); }
 }
@@ -350,7 +350,7 @@ function frame(now) {
   raf = 0; const dt = Math.min(0.05, (now - last) / 1000); last = now;
   g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); g.clearRect(0, 0, S.W, S.H);
   const m = FA.modes[S.mode]; let more = false;
-  if (m && S.vid && A.recs[S.vid]) { more = !!m.frame(g, now / 1000, dt); sea(); }
+  if (m && A.views.length) { more = !!m.frame(g, now / 1000, dt); sea(); }
   if (more || S.forceFrames > 0) { S.forceFrames = Math.max(0, (S.forceFrames || 0) - 1); wake(); }
 }
 
@@ -361,40 +361,43 @@ function setMode(id, quiet) {
   if (!FA.modes[id] || S.mode === id) return;
   const prev = FA.modes[S.mode]; if (prev && prev.leave) prev.leave();
   S.mode = id; store.set('view', id);
-  const m = FA.modes[id]; if (S.vid && A.recs[S.vid] && m.enter) m.enter(S.focus);
+  const m = FA.modes[id]; if (A.views.length && m.enter) m.enter(S.focus);
   $('#hint').textContent = m.hint || ''; $('#hint').style.opacity = 1; clearTimeout(S.hintT); S.hintT = setTimeout(() => ($('#hint').style.opacity = 0), 7000);
   if (!quiet) FA.audio && FA.audio.sfx('mode');
   writeHash(); S.forceFrames = 2; wake();
 }
 FA.setMode = setMode;
 
-/* Where you are: the views tell the shell when the place in the middle changes. */
-FA.setFocus = (path) => {
-  const key = path.join('\u0002'); if (key === S.focus.join('\u0002')) return;
-  if (S.focus.length && path.length !== S.focus.length && !CAM.fly && FA.audio) FA.audio.sfx('layer', path.length);
-  S.focus = path.slice(); renderTrail(); writeHash(); hud();
-  store.set('last', { vid: S.vid, id: path[path.length - 1] });
+/* Where you are, in the one world (forms.js): Froglet and the shelf above you (S.world), the map you are in (S.vid,
+   null above the maps) and your path inside it (S.focus). The view tells the shell whenever the place in the middle
+   changes. */
+S.world = []; S.depth = 0;
+FA.setPlace = ({ world, vid, path }) => {
+  const key = world.join('\u0002') + '|' + (vid || '') + '|' + path.join('\u0002'); if (key === S.placeKey) return;
+  const depth = world.length + path.length - 1;
+  if (S.placeKey && depth !== S.depth && FA.audio) FA.audio.sfx('layer', depth + 1);
+  S.placeKey = key; S.world = world.slice(); S.depth = depth; S.vid = vid || null; S.focus = vid ? path.slice() : [];
+  store.set('last', vid ? { vid, id: path[path.length - 1] } : { w: world[world.length - 1] || 'froglet' });
+  FA.shelfFor(vid, world[1]); renderTrail(); writeHash(); hud();
 };
 function hud() {
-  const d = S.focus.length; $('#lay').textContent = d;
+  const d = (S.depth || 0) + 1; $('#lay').textContent = d;
   $('#depthbar').innerHTML = Array.from({ length: Math.min(8, Math.max(d, 3)) }, (_, i) => `<i class="${i < d ? 'on' : ''}"></i>`).join('');
 }
-/* The one way every view goes somewhere: Depth and Relief fly, Orbit and Strata change their planet. */
-FA.go = (path) => { if (!path) return; const m = FA.modes[S.mode]; if (m.go) m.go(path); else camFlyTo(path); };
-FA.up = () => { if (S.focus.length > 1) FA.go(S.focus.slice(0, -1)); };
+/* The one way to go somewhere: the view flies there through the one world, from wherever you are. */
+FA.go = (path, vid) => { if (!path) return; const m = FA.modes[S.mode]; if (m && m.go) m.go(path, vid || S.vid); };
+FA.goWorld = (id) => { const m = FA.modes[S.mode]; if (m && m.goWorld) m.goWorld(id || 'froglet'); };
+FA.up = () => { const m = FA.modes[S.mode]; if (m && m.up) m.up(); };
 
+/* Open a map, or a place in it: one flight through the one world from wherever you are (Shombith, 2026-12-13: "the
+   left tab is only for ease but everything should stay at one place"). Nothing is swapped out. */
 async function openView(vid, id, how) {
   if (!A.byId[vid]) return;
-  if (S.vid !== vid) toast('Loading ' + A.byId[vid].name + '…', 0);
+  if (!A.recs[vid]) toast('Loading ' + A.byId[vid].name + '…', 0);
   await loadView(vid); toast(null);
-  const fresh = S.vid !== vid; S.vid = vid;
-  const root = A.byId[vid].vj.root;
-  const path = (id && pathTo(vid, id)) || [root];
-  FA.shelfFor(vid);
-  const m = FA.modes[S.mode];
-  if (fresh) { S.focus = []; camJump([root]); CAM.s = CAM.ts = fitR() * 0.6; m.enter && m.enter([root]); FA.setFocus([root]); if (path.length > 1) setTimeout(() => FA.go(path), RM ? 0 : 280); else if (CAM.fly === null && !RM) { CAM.ts = fitR(); } }
-  else FA.go(path);
-  if (how === 'select' || path.length > 1) select(path[path.length - 1], path);
+  const root = A.byId[vid].vj.root, path = (id && pathTo(vid, id)) || [root];
+  FA.go(path, vid);
+  if (how === 'select' || path.length > 1) select(path[path.length - 1], path, vid);
   wake();
 }
 FA.openView = openView;
@@ -465,18 +468,30 @@ addEventListener('keydown', (e) => {
   if (inField || !$('#intro').hidden || document.body.classList.contains('panel-on')) return; // a page is over the map (studio.js)
   const m = FA.modes[S.mode];
   if (m && m.key && m.key(e)) { e.preventDefault(); return; }
-  if (e.key === 'Escape') { if (!$('#card').classList.contains('off') && S.sel && S.sel !== S.focus[S.focus.length - 1]) closeCard(); else FA.up(); return; }
-  if (e.key === 'Enter' && S.selPath) { FA.go(S.selPath); return; }
+  if (e.key === 'Escape') { if (!$('#card').classList.contains('off') && (S.sel || S.selWorld)) closeCard(); else FA.up(); return; }
+  if (e.key === 'Enter' && S.selPath) { FA.go(S.selPath, S.selVid); return; }
   if (e.key === 'Backspace') { FA.up(); }
 });
 
 /* ------------------------------------------------------------------ the card */
-function select(id, path) {
-  S.sel = id; S.selPath = path || null; showCard(); wake();
+function select(id, path, vid) {
+  S.sel = id; S.selPath = path || null; S.selVid = vid || S.vid; S.selWorld = null; showCard(); wake();
   FA.audio && FA.audio.sfx('select');
 }
 FA.select = select;
-function closeCard() { $('#card').classList.add('off'); S.sel = null; S.selPath = null; wake(); }
+function closeCard() { $('#card').classList.add('off'); S.sel = null; S.selPath = null; S.selWorld = null; wake(); }
+// Froglet and the shelves: what each part of the studio is, and the places inside it
+const SHELF_IS = { froglet: 'Everything Froglet makes and knows: our games, how they are made, what happens next, the people who make them, and where it is all written.' };
+function selectWorld(w) {
+  const sh = w.startsWith('shelf:') ? SHELVES.find((x) => 'shelf:' + x.id === w) : null; if (w !== 'froglet' && !sh) return;
+  S.sel = null; S.selPath = null; S.selVid = null; S.selWorld = w;
+  const chips = sh ? sh.views.map((vid) => `<button type="button" data-v="${esc(vid)}">${esc(A.byId[vid].name)}</button>`).join('')
+    : SHELVES.map((x) => `<button type="button" data-w="shelf:${esc(x.id)}">${esc(x.name)}</button>`).join('');
+  $('#cardbody').innerHTML = `<div class="kind"><i>${FA.icon.svg(sh ? FA.icon.shelf(sh.id) : 'compass')}</i><span class="cap">${sh ? 'Part of the studio' : 'The studio'}</span></div><h2>${esc(sh ? sh.name : 'Froglet')}</h2>`
+    + `<p class="lead">${esc(sh ? sh.is || '' : SHELF_IS.froglet)}</p><h3 class="cap">Inside</h3><div class="chips">${chips}</div>`;
+  $('#card').classList.remove('off'); $('#card').scrollTop = 0; wake(); FA.audio && FA.audio.sfx('select');
+}
+FA.selectWorld = selectWorld;
 function shortText(t, n) { // the first sentence or two, cut where a sentence ends
   t = String(t || '').trim(); if (t.length <= n) return t;
   const cut = t.slice(0, n), end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
@@ -485,9 +500,9 @@ function shortText(t, n) { // the first sentence or two, cut where a sentence en
 }
 const ghUrl = (p) => 'https://github.com/froglet-studio/cosmic-shore/blob/bleeding-edge/' + String(p).split('/').map(encodeURIComponent).join('/');
 function showCard() {
-  const vid = S.vid, id = S.sel, r = rec(vid, id), v = A.byId[vid]; if (!r) return;
-  const col = colour(vid, id), ks = kids(vid, id), here = id === S.focus[S.focus.length - 1];
-  const path = S.selPath || S.focus, where = path.slice(0, -1).map((x) => nameOf(vid, x)).join('  /  ');
+  const vid = S.selVid || S.vid, id = S.sel, r = rec(vid, id), v = A.byId[vid]; if (!r) return;
+  const col = colour(vid, id), ks = kids(vid, id), here = vid === S.vid && id === S.focus[S.focus.length - 1];
+  const path = S.selPath || (vid === S.vid ? S.focus : pathTo(vid, id) || [id]), where = path.slice(0, -1).map((x) => nameOf(vid, x)).join('  /  ');
   const kl = r.k === 'group' ? 'Group' : kindLabel(vid, r.k);
   const mk = FA.marks ? FA.marks.info(vid, id) : null, stw = mk && FA.marks.stWord(mk);
   let h = `<div class="kind"><i style="color:${esc(col)}">${FA.icon.svg(FA.icon.of(vid, r))}</i><span class="cap">${esc(kl)} · ${esc(v.name)}</span>${stw ? `<b class="st" style="--c:${esc(mk.stCol || 'currentColor')}">${esc(stw)}</b>` : ''}</div><h2>${esc(r.n)}</h2>`;
@@ -521,22 +536,29 @@ $('#card').addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b) return;
   FA.audio && FA.audio.sfx('click');
   if (b.id === 'cardx') return closeCard();
-  if (b.dataset.act === 'in') FA.go(S.selPath || pathTo(S.vid, S.sel));
-  if (b.dataset.in) { const p = [...(S.selPath || pathTo(S.vid, S.sel)), b.dataset.in]; select(b.dataset.in, p); FA.go(p); }
-  if (b.dataset.jump) goTo(b.dataset.jump);
-  if (b.dataset.act === 'link') { const u = location.href.split('#')[0] + `#v=${encodeURIComponent(S.vid)}&n=${encodeURIComponent(S.sel)}`; try { await navigator.clipboard.writeText(u); b.textContent = 'Copied'; } catch (_) { b.textContent = 'Copy failed'; } }
+  const sv = S.selVid || S.vid;
+  if (b.dataset.act === 'in') FA.go(S.selPath || pathTo(sv, S.sel), sv);
+  if (b.dataset.in) { const p = [...(S.selPath || pathTo(sv, S.sel)), b.dataset.in]; select(b.dataset.in, p, sv); FA.go(p, sv); }
+  if (b.dataset.jump) goTo(b.dataset.jump, sv);
+  if (b.dataset.v) { closeCard(); openView(b.dataset.v); }
+  if (b.dataset.w) { selectWorld(b.dataset.w); FA.goWorld(b.dataset.w); }
+  if (b.dataset.act === 'link') { const u = location.href.split('#')[0] + `#v=${encodeURIComponent(sv)}&n=${encodeURIComponent(S.sel)}`; try { await navigator.clipboard.writeText(u); b.textContent = 'Copied'; } catch (_) { b.textContent = 'Copy failed'; } }
 });
 
 /* ------------------------------------------------------------------ the trail */
 function renderTrail() {
-  const vid = S.vid, v = A.byId[vid];
-  const parts = [`<button type="button" data-i="0">${esc(v.name)}</button>`];
-  S.focus.slice(1).forEach((id, i) => parts.push(`<i>/</i><button type="button" data-i="${i + 1}">${esc(nameOf(vid, id))}</button>`));
+  const vid = S.vid, v = A.byId[vid], wn = (w) => (w === 'froglet' ? 'Froglet' : (SHELVES.find((x) => 'shelf:' + x.id === w) || {}).name || w);
+  const parts = (S.world.length ? S.world : ['froglet']).map((w, i) => `${i ? '<i>/</i>' : ''}<button type="button" data-w="${esc(w)}">${esc(wn(w))}</button>`);
+  if (v) { parts.push(`<i>/</i><button type="button" data-i="0">${esc(v.name)}</button>`); S.focus.slice(1).forEach((id, i) => parts.push(`<i>/</i><button type="button" data-i="${i + 1}">${esc(nameOf(vid, id))}</button>`)); }
   $('#trail').innerHTML = parts.join('');
   $('#trail').scrollLeft = 1e6;
 }
-$('#trail').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const p = S.focus.slice(0, +b.dataset.i + 1); FA.audio && FA.audio.sfx('click'); select(p[p.length - 1], p); FA.go(p); };
-$('#brand').onclick = () => { const root = [A.byId[S.vid].vj.root]; FA.go(root); };
+$('#trail').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return; FA.audio && FA.audio.sfx('click');
+  if (b.dataset.w) { selectWorld(b.dataset.w); FA.goWorld(b.dataset.w); return; }
+  const p = S.focus.slice(0, +b.dataset.i + 1); select(p[p.length - 1], p, S.vid); FA.go(p, S.vid);
+};
+$('#brand').onclick = () => { FA.audio && FA.audio.sfx('click'); FA.goWorld('froglet'); }; // the top of the one world
 
 /* ------------------------------------------------------------------ the rail: tabs on the left, the maps of one shelf beside them
    Shombith, 2026-12-13: "we can have tabs on the left for easier navigation". One tab per shelf (the game, how it is
@@ -553,7 +575,8 @@ function renderShelf() {
   document.querySelectorAll('#shelves button').forEach((b) => b.setAttribute('aria-current', b.dataset.s === shelf));
 }
 function setShelf(id) { shelf = id; store.set('shelf', id); renderShelf(); }
-FA.shelfFor = (vid) => { const s = shelfOf(vid); if (s && s !== shelf) setShelf(s); else document.querySelectorAll('#maps button').forEach((b) => b.setAttribute('aria-current', b.dataset.v === vid)); };
+FA.shelfFor = (vid, w) => { const s = vid ? shelfOf(vid) : w && w.startsWith('shelf:') ? w.slice(6) : null; if (s && s !== shelf) setShelf(s); else document.querySelectorAll('#maps button').forEach((b) => b.setAttribute('aria-current', b.dataset.v === vid)); };
+FA.shelves = () => SHELVES; // the one world is built from them (forms.js)
 function renderRail() {
   SHELVES = (A.atlas.shelves || []).map((s) => ({ ...s, views: s.views.filter((v) => A.byId[v]) })).filter((s) => s.views.length);
   const inShelf = new Set(SHELVES.flatMap((s) => s.views)), rest = A.views.filter((v) => !inShelf.has(v.id)).map((v) => v.id);
@@ -564,6 +587,7 @@ function renderRail() {
     FA.studio && FA.studio.close && FA.studio.close();
     if (b.dataset.s === shelf && !document.body.classList.contains('drawer-off')) { document.body.classList.add('drawer-off'); store.set('drawer', 0); return; }
     document.body.classList.remove('drawer-off'); store.set('drawer', 1); setShelf(b.dataset.s);
+    closeCard(); FA.goWorld('shelf:' + b.dataset.s); // a tab only flies you there: the shelf is a place in the one world
   };
   if (!SHELVES.some((s) => s.id === shelf)) shelf = SHELVES[0] && SHELVES[0].id;
   renderShelf();
@@ -616,8 +640,8 @@ function pick(r) { results(false); $('#q').value = ''; $('#q').blur(); FA.audio 
 document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#findwrap')) results(false); });
 
 /* ------------------------------------------------------------------ the address: #v=<map>&n=<node> */
-function writeHash() { if (!S.vid) return; const id = S.focus[S.focus.length - 1]; history.replaceState(null, '', `#v=${encodeURIComponent(S.vid)}${id && !isGroup(id) && S.focus.length > 1 ? '&n=' + encodeURIComponent(id) : ''}${S.mode && S.mode !== 'dynamic' ? '&m=' + S.mode : ''}`); }
-function readHash() { const h = new URLSearchParams(location.hash.slice(1)); return { v: h.get('v'), n: h.get('n'), m: h.get('m') }; }
+function writeHash() { if (!S.vid) { const w = S.world[S.world.length - 1]; history.replaceState(null, '', w && w !== 'froglet' ? `#w=${encodeURIComponent(w.replace(/^shelf:/, ''))}${S.mode && S.mode !== 'dynamic' ? '&m=' + S.mode : ''}` : S.mode && S.mode !== 'dynamic' ? `#m=${S.mode}` : '#'); return; } const id = S.focus[S.focus.length - 1]; history.replaceState(null, '', `#v=${encodeURIComponent(S.vid)}${id && !isGroup(id) && S.focus.length > 1 ? '&n=' + encodeURIComponent(id) : ''}${S.mode && S.mode !== 'dynamic' ? '&m=' + S.mode : ''}`); }
+function readHash() { const h = new URLSearchParams(location.hash.slice(1)); return { v: h.get('v'), n: h.get('n'), m: h.get('m'), w: h.get('w') }; }
 
 /* ------------------------------------------------------------------ first run: a welcome, a starting point, four tips */
 const PATHS = [
@@ -631,12 +655,12 @@ const PATHS = [
 function intro() {
   const box = $('#intro'); box.hidden = false;
   const snd = store.get('sfx', null) !== false;
-  box.innerHTML = `<div class="panel"><span class="cap">Froglet Studio · Cosmic Shore</span><h1>Froglet <em>Atlas</em></h1><p>The studio's map of Cosmic Shore. Every loop, system, vessel, person and decision sits inside the one above it. Zoom from the whole game down to a single document, and dive the HyperSea with it, from the galaxy to one living cell.</p><div class="row"><button class="cta" type="button" id="i1">Start the tour</button><button class="btn" type="button" data-skip>Explore on my own</button><label class="sw"><input type="checkbox" id="isnd" ${snd ? 'checked' : ''}> Sound</label></div></div>`;
+  box.innerHTML = `<div class="panel"><span class="cap">Froglet Studio</span><h1>Froglet <em>Atlas</em></h1><p>Everything Froglet makes and knows, in one place: our games, how they are made, what happens next, and the people who make them. It is one world. Every loop, system, vessel, person and decision sits inside the one above it, and the links between them are doors. Zoom from the whole studio down to a single document, and dive the HyperSea with it.</p><div class="row"><button class="cta" type="button" id="i1">Start the tour</button><button class="btn" type="button" data-skip>Explore on my own</button><label class="sw"><input type="checkbox" id="isnd" ${snd ? 'checked' : ''}> Sound</label></div></div>`;
   $('#i1').focus();
   const setSnd = () => FA.audio && FA.audio.setSfx($('#isnd').checked);
   $('#i1').onclick = () => {
     setSnd(); FA.audio && FA.audio.unlock();
-    box.innerHTML = `<div class="panel"><span class="cap">Step 1 of 2</span><h1 style="font-size:clamp(24px,3.6vw,34px)">Where do you want to start?</h1><p>Pick a map. Every map is in the tabs on the left, and you can switch any time.</p><div class="paths">${PATHS.filter((p) => A.byId[p.v]).map((p) => `<button type="button" data-v="${p.v}"><i style="background:${esc(A.byId[p.v].color || '#888')}"></i><b>${esc(p.b)}</b><span>${esc(p.s)}</span></button>`).join('')}</div><button class="linkish" type="button" data-skip>Skip</button></div>`;
+    box.innerHTML = `<div class="panel"><span class="cap">Step 1 of 2</span><h1 style="font-size:clamp(24px,3.6vw,34px)">Where do you want to start?</h1><p>Pick where to land. It is all one world, so you can zoom out from anywhere and fly anywhere else; the tabs on the left take you there.</p><div class="paths">${PATHS.filter((p) => A.byId[p.v]).map((p) => `<button type="button" data-v="${p.v}"><i style="background:${esc(A.byId[p.v].color || '#888')}"></i><b>${esc(p.b)}</b><span>${esc(p.s)}</span></button>`).join('')}</div><button class="linkish" type="button" data-skip>Skip</button></div>`;
     box.querySelector('.paths button').focus();
   };
   box.onclick = async (e) => {
@@ -646,9 +670,9 @@ function intro() {
   };
 }
 const TIPS = [
-  { b: 'Tabs on the left', p: 'Each tab is a shelf of maps: the game, how it is made, what happens next, who and when. Pick a map beside it and dive in. Press the open tab again to fold the list away.', at: () => { const r = $('#shelves').getBoundingClientRect(); return r.width ? { x: r.right + 12, y: r.top + 10 } : { x: 12, y: 80 }; } },
+  { b: 'Tabs on the left', p: 'Everything is one world inside Froglet. Each tab flies you to a part of it: the game, how it is made, what happens next, who and when. Pick a map beside it to fly there. Press the open tab again to fold the list away.', at: () => { const r = $('#shelves').getBoundingClientRect(); return r.width ? { x: r.right + 12, y: r.top + 10 } : { x: 12, y: 80 }; } },
   { b: 'The studio', p: 'Our games, the chat and the people are in these tabs. The chat and the people are for Tadpoles and up.', at: () => { const r = $('#studio').getBoundingClientRect(); return r.width ? { x: r.right + 12, y: r.top } : { x: 12, y: 80 }; } },
-  { b: 'Zoom without end', p: 'Scroll or pinch to zoom. Every circle opens into the next layer, and a loop shows its steps round its ring. The icon says what a thing is, the rim its state, the small number its step. Click to read it; Escape goes up.', at: () => { const r = $('#stage').getBoundingClientRect(); return { x: r.left + r.width / 2 - 150, y: r.top + r.height * 0.62 }; } },
+  { b: 'Zoom without end', p: 'Scroll or pinch to zoom. Every circle opens into the next layer, out to all of Froglet and in to a single line. A dashed circle is a door to the same thing somewhere else, in any map; follow it and keep going. Click to read; Escape goes up.', at: () => { const r = $('#stage').getBoundingClientRect(); return { x: r.left + r.width / 2 - 150, y: r.top + r.height * 0.62 }; } },
   { b: 'Search everything', p: 'Press / and type any name: a vessel, a system, a person, a decision. It searches every map at once.', at: () => { const r = $('#findwrap').getBoundingClientRect(); return { x: r.left, y: r.bottom + 10 }; } },
   { b: 'The soundtrack', p: "The game's own music plays here. Add your own tracks with Add music; they stay in this browser.", at: () => { const r = $('#player').getBoundingClientRect(); return r.width ? { x: r.right + 12, y: r.top } : { x: 12, y: 80 }; } },
 ];
@@ -677,8 +701,12 @@ FA.start = async function start() {
   const h = readHash(), last = store.get('last', null), seen = store.get('seen', 0);
   // the four views are how everything is seen (forms.js, web/FORMS.md); Dynamic first.
   setMode(FA.modes[h.m] ? h.m : FA.modes[store.get('view', 'dynamic')] ? store.get('view', 'dynamic') : 'dynamic', true);
-  const vid = h.v && A.byId[h.v] ? h.v : last && A.byId[last.vid] ? last.vid : A.byId.onboarding ? 'onboarding' : A.views[0].id;
-  await openView(vid, h.v ? h.n : last && last.vid === vid ? last.id : null);
+  const w = !h.v && (h.w ? 'shelf:' + h.w : last && last.w);
+  if (w) FA.goWorld(w);
+  else {
+    const vid = h.v && A.byId[h.v] ? h.v : last && A.byId[last.vid] ? last.vid : A.byId.onboarding ? 'onboarding' : A.views[0].id;
+    await openView(vid, h.v ? h.n : last && last.vid === vid ? last.id : null);
+  }
   if (seen < 2 && !h.v) intro();
   FA.audio && FA.audio.init();
 };

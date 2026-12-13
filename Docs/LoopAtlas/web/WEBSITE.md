@@ -38,6 +38,30 @@ information is already written up by Garrett, we only work on the aesthetics, UX
 views are the map, and **Depth (`js/depth.js`) is retired** (in git history if ever wanted back); its glass look lives
 on in the four views' orbs.
 
+### One world (Shombith, 2026-12-13)
+
+"See the endless zoom design is not done here ... Need it to be exactly like Garrett's endless zoom: every place should
+be connected. The left tab is only for ease but everything should stay at one place. It's Froglet Atlas, not Cosmic
+Shore atlas." So the map is **one world** (`js/forms.js`, "ONE WORLD"): its root is **Froglet**, the shelves sit
+inside it (The game, How it is made, What happens next, Who and when, Where it is written), each map's root sits inside
+its shelf, and Garrett's engine goes on down from there. You can zoom out of any map to all of Froglet and into any
+other, with no floor and no swap.
+
+- **Nodes are addressed `<map>\u0003<id>`** (`world\u0003froglet`, `world\u0003shelf:game` for the world's own places).
+  A map's root is named as the map (Loops, Fleet, Docs) and shows its map's glyph.
+- **Maps load as you come close** (a place of theirs drawn 260 px across, `K.load`), when you fly to one, or when you
+  land in their shelf; the smaller maps (up to 1,700 records) then come in quietly one at a time. A map's size in its
+  shelf is set by its record count (6 + √count) and its root stays a disc (a square card in Grid), so nothing moves
+  when it arrives. `core.js` `loadView` tells the world through `FA.onLoaded`.
+- **Doors between maps.** A relation whose target lives in another map, and the same thing's other appearances
+  (`atlas.json` `xref`), are portals like Garrett's: a dashed circle you zoom into, and its loops (↺) unravel across maps
+  too. Dynamic still scores a node by its links inside its own map, as Garrett tuned it, so the Loops map keeps its
+  orbit. (FORMS.md section 6, item 4: done.)
+- **The tabs only fly.** A shelf tab flies to that shelf, a map in the drawer flies to that map, search and links fly
+  to the node, the trail reads `Froglet / The game / Loops / ...`, and the logo goes back to Froglet. The address is
+  `#v=<map>&n=<id>` inside a map, `#w=<shelf>` on a shelf, empty at the top.
+- Froglet and a shelf have a short card: what that part of the studio is and the places inside it.
+
 ### Icons on the tree (`js/icons.js`, `js/marks.js`)
 
 What the classic page kept in its right bar is drawn on the nodes themselves, all of it read from the records the build
@@ -63,7 +87,7 @@ The rail is a column of tabs and a drawer. One tab per shelf (Game, Made, Next, 
 `shelves`), then the studio's pages (Games, Chat, People, `studio.js`); the drawer holds the open shelf's maps, each with
 its glyph, then the player and the themes. Pressing the open shelf again, or **Fold**, folds the drawer away and gives
 the map the room (kept per browser, `fa2.drawer`). Searching or following a link to another shelf's map opens that
-shelf.
+shelf. A tab never swaps the map: it flies the camera through the one world (above).
 
 The shell (`core.js`): a left rail of frosted glass over the HyperSea, tabs and a drawer (above; the open shelf under a
 banner cut from a scene of the game, each map its glyph in its colour, the current one on a skewed froglet.games

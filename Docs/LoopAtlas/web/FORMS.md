@@ -206,8 +206,9 @@ Shombith is porting the atlas to froglet.games; this is the website's view layer
 3. **Calm by rule still holds.** No counts or big numbers were added. The only new text on the map is the names,
    headlines and words that the semantic zoom already chose; the bar is one small strip.
 4. **Open items**, in order of value:
-   - Cross-map portals: a node's `x` equivalents and `atlas.json` `xref` as portals that open the other map at that
-     node (the lab's "each appearance is a portal to the others").
+   - ~~Cross-map portals~~: done 2026-12-13 with the one world (WEBSITE.md "One world"): every map is a place inside
+     Froglet, and a relation into another map or the same thing's other appearance (`xref`) is a portal. Dynamic's
+     scores count only a node's links inside its own map, so its picks are unchanged.
    - The steward summary `viewmodel/<map>` (section 4.2) once there are many members.
    - Guest door: a Guest sees only Onboarding (Garrett, 2026-12-12), so for guests the four views are the Onboarding
      map's four views; nothing more is needed here.
