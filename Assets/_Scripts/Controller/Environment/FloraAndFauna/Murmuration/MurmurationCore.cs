@@ -79,7 +79,7 @@ namespace CosmicShore.Gameplay
             {
                 case MurmurationRule.SpindleSwifts:
                     // species/spindle-swifts PARAMS (search best 1.964)
-                    p.K = 8; p.WAlign = 0.5f; p.WCoh = 0.2f; p.WSep = 1.5f; p.SepR = 1f; p.V0 = 2f; p.Noise = 0.3f;
+                    p.K = 8; p.WAlign = 0.1f; p.WCoh = 0f; p.WSep = 1.5f; p.SepR = 2f; p.V0 = 2f; p.Noise = 0.3f;
                     p.WRoost = 0f; p.MaxAcc = 4f;
                     break;
                 case MurmurationRule.KiteTail:

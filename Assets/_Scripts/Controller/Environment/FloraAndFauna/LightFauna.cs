@@ -1277,7 +1277,7 @@ namespace CosmicShore.Gameplay
             // its flock's rule instead; feeding, a rider, a leash and the wither keep the motion as it was, and a hungry
             // member leaves the flock to forage on the tick's steering, then rejoins fed.
             if (data is MurmurationDataSO flockData && !_withering && !IsPossessed && Leash == null && !IsFeedingEngaged &&
-                StomachShare > flockData.ForageBelow &&
+                FlockStomachShare > flockData.ForageBelow &&
                 MurmurationFlock.TrySwim(this, flockData, cell ? cell.transform.position : Vector3.zero, currentVelocity,
                                          Time.deltaTime, out swim))
             {
@@ -1319,6 +1319,12 @@ namespace CosmicShore.Gameplay
 
             transform.rotation = Quaternion.Lerp(transform.rotation, desiredRotation, t);
         }
+
+        /// <summary>How full the stomach is, 0..1 (1 for a creature that never starves): a murmuration member emptier
+        /// than its flock's <see cref="MurmurationDataSO.ForageBelow"/> leaves the flock to forage.</summary>
+        float FlockStomachShare => starvationSeconds > 0f
+            ? Mathf.Clamp01(StomachVolume / (stomachCapacity > 0f ? stomachCapacity : CellPhaseThresholds.NominalPrismVolume))
+            : 1f;
 
         /// <summary>
         /// A species' own swimming between flock ticks: given the tick's velocity (its <paramref name="intent"/>: goal,
