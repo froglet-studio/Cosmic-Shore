@@ -91,13 +91,25 @@ def vessel_points(file):
     return np.array(pts, dtype=float)
 
 
+MISSING_HULLS = []   # the hulls roster() could not find in this checkout (filled by roster())
+
+
 def roster():
     """[(name, kind, points)]: kind is 'vessel', 'fauna' (shipped), 'new' or 'archive' (a superseded proposal)."""
     import lab_export
     out = []
+    missing = []
     for name, file in HULLS.items():
         if os.path.exists(os.path.join(D.REPO, VESSELS, file)):
             out.append((name + " (vessel)", "vessel", vessel_points(file)))
+        else:
+            missing.append(name)
+    MISSING_HULLS[:] = missing
+    if missing:   # a partial (sparse) checkout: the bar would be measured on part of the fleet and read ~0.52, not ~0.41
+        print(f"WARNING: {len(missing)} of {len(HULLS)} vessel hulls are not in this checkout ({', '.join(missing[:4])}"
+              f"{', ...' if len(missing) > 4 else ''}). The bar measured here is NOT the game's: check out "
+              f"'{VESSELS}' (git sparse-checkout add, or a full checkout) or use ladder/outline.py --hulls <repo>.",
+              file=sys.stderr)
     for key in D.ROSTER:
         spec = R.load_spec(key)
         pts = worm_points(spec) if "segments" in spec else body_points(BODY.from_spec(spec))
@@ -246,6 +258,9 @@ def main(argv):
     print("closest pairs:", "; ".join(f"{a} / {b} {v:.2f}" for v, a, b in pairs[:8]))
     if "--sheet" in argv:
         print("sheet:", sheet(items, vs, argv[argv.index("--sheet") + 1]))
+    if "--check" in argv and MISSING_HULLS:
+        print(f"cannot check: {len(MISSING_HULLS)} vessel hulls are missing from this checkout, so the bar is not the game's")
+        return 2
     if "--check" in argv and bad:
         print(f"{bad} new species stand closer than {bar:.2f} to something the game already has")
         return 1
