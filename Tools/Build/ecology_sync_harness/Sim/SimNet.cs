@@ -192,7 +192,7 @@ namespace EcologySyncHarness
         public readonly List<FloraConfigurationSO> FloraSpecies = new();
         public readonly List<CellConfigDataSO> CellConfigs = new();
         public EcologySpeciesCatalog Catalog;
-        public FaunaConfigurationSO Fish, Shark, Local, Shifter;
+        public FaunaConfigurationSO Fish, Shark, Local, Shifter, Swarm, Nca;
         public FloraConfigurationSO Cactus, Gyroid, Toy;
         public const float Dt = 1f / 60f;
         ulong _nextClient = 1;
@@ -239,6 +239,8 @@ namespace EcologySyncHarness
             Shark = F<GrownFauna>("Shark", true, 5);
             Local = F<LightFauna>("LocalOnly", false, 2);
             Shifter = F<ShapeshifterFauna>("Shapeshifter", true, 20);
+            Swarm = F<SwarmFauna>("Swarm", true, 0);
+            Nca = F<NcaCreatureFauna>("NcaCreature", true, 0);
             Cactus = P("Cactus"); Gyroid = P("Gyroid"); Toy = P("ToyPlant");
 
             Catalog = new EcologySpeciesCatalog { name = "catalog" };

@@ -123,6 +123,12 @@ namespace EcologySyncHarness
                 if (comparePrisms)
                     Check(puppet.LiveBodyPrisms == real.LiveBodyPrisms, $"{when}: puppet {puppet.StreamId} has {puppet.LiveBodyPrisms} body prisms, the host's has {real.LiveBodyPrisms}");
                 Check(puppet.LeashMarkSeen == real.LeashMarkSeen, $"{when}: puppet {puppet.StreamId} wears leash mark {puppet.LeashMarkSeen:X}, the host's wears {real.LeashMarkSeen:X}");
+                if (real is SwarmFauna hw && puppet is SwarmFauna gw)
+                    Check(gw.HasHostCensus && gw.Live == hw.Live && gw.Members.SequenceEqual(hw.Members) && gw.Form == hw.Form,
+                        $"{when}: the puppet swarm holds {gw.Live} members [{string.Join(",", gw.Members)}]{(gw.HasHostCensus ? "" : " and never took a census")}, the host's {hw.Live} [{string.Join(",", hw.Members)}]");
+                if (real is NcaCreatureFauna hn && puppet is NcaCreatureFauna gn)
+                    Check(gn.Scars.Count == hn.Scars.Count && gn.Steps >= hn.Steps - 30,
+                        $"{when}: the puppet NCA creature has {gn.Scars.Count} wounds at age {gn.Steps}, the host's {hn.Scars.Count} at {hn.Steps}");
                 if (real is ShapeshifterFauna hs && puppet is ShapeshifterFauna gs)
                     Check(gs.Form == hs.Form && gs.Changing == hs.Changing && (!hs.Changing || gs.Target == hs.Target),
                         $"{when}: the puppet shapeshifter is form {gs.Form}{(gs.Changing ? "->" + gs.Target : "")}, the host's is {hs.Form}{(hs.Changing ? "->" + hs.Target : "")}");
@@ -613,6 +619,104 @@ namespace EcologySyncHarness
                 world.Run(3f);
                 Settle(world, host);
                 AssertConverged(world, host, guest, "after the oversized name");
+            });
+
+            Case(G, "s5: a swarm and an NCA creature that stood before the session, a second session, a late joiner", () =>
+            {
+                var world = new World(92);
+                var host = NewHost(world);
+                host.Enter();
+                var swarm = (SwarmFauna)Spawn(host.Cell, world.Swarm, new Vector3(0, -80, 0), Domains.Jade, Element.Mass);
+                var nca = (NcaCreatureFauna)Spawn(host.Cell, world.Nca, new Vector3(0, 80, 0), Domains.Ruby, Element.Time);
+                swarm.Members[2] = 25; swarm.Form = 3;
+                world.Run(2f);                                    // the NCA creature grows; nothing is listening
+                host.Enter(); nca.Bite(4, "P1");
+                world.StartHost(host);
+                var guest = JoinFresh(world);
+                world.Run(3f);
+                var puppetSwarm = (SwarmFauna)guest.FaunaHere().First(f => f is SwarmFauna);
+                Check(puppetSwarm.HasHostCensus, "a swarm that stood before the session never sent its census");
+                Settle(world, host);
+                AssertConverged(world, host, guest, "the first session");
+
+                // The session ends and another starts over the same swarm, whose census has not changed since.
+                world.Unload(guest);
+                world.StopHost(host);
+                world.Run(1f);
+                world.StartHost(host);
+                world.Run(2f);
+                guest = JoinFresh(world, "guest of the second session");
+                world.Run(3f);
+                Settle(world, host);
+                AssertConverged(world, host, guest, "the second session (nothing about the swarm or the creature changed in between)");
+            });
+
+            Case(G, "s5: a guest kills a swarm member and bites an NCA creature: the host decides, once", () =>
+            {
+                var world = new World(93);
+                var host = NewHost(world);
+                world.StartHost(host);
+                host.Enter();
+                var swarm = (SwarmFauna)Spawn(host.Cell, world.Swarm, new Vector3(0, -80, 0), Domains.Jade, Element.Mass);
+                var nca = (NcaCreatureFauna)Spawn(host.Cell, world.Nca, new Vector3(0, 80, 0), Domains.Ruby, Element.Time);
+                var guest = JoinFresh(world);
+                world.Run(3f);
+                var mine = (SwarmFauna)guest.FaunaHere().First(f => f is SwarmFauna);
+                var myNca = (NcaCreatureFauna)guest.FaunaHere().First(f => f is NcaCreatureFauna);
+                guest.Enter();
+                mine.KillMember(1, mine.transform.position);
+                Check(mine.Live == 39 && swarm.Live == 40, "the guest's kill did not read at once, or reached the host with no wire");
+                myNca.Bite(2, "P2");
+                myNca.Bite(3, new string('x', 400));
+                world.Run(3f);
+                Check(swarm.Live == 39 && swarm.HostSheds == 1 && swarm.Members[1] == 9, $"the host shed {swarm.HostSheds} member(s) for the guest's one kill (live {swarm.Live})");
+                Check(nca.Bites == 2 && nca.Scars.Count == 2, $"the host took {nca.Bites} bites for the guest's two");
+                Check(nca.LastBiter == "", $"a bite reported under a name no player can have was credited to '{nca.LastBiter.Substring(0, Math.Min(8, nca.LastBiter.Length))}...'");
+                Settle(world, host);
+                AssertConverged(world, host, guest, "after the guest's losses");
+            });
+
+            Case(G, "s5: a guest's toy asks the host; solo, offline and an un-networked species release locally", () =>
+            {
+                var world = new World(94);
+                var host = NewHost(world);
+                world.StartHost(host);
+                var guest = JoinFresh(world);
+                world.Run(3f);
+                int before = host.FaunaHere().Count(f => f.SourceConfig == world.Shark);
+                guest.Enter();
+                Check(EcologyToyRelay.TryAskHost(guest.Cell, world.Shark, Domains.Gold, guest.Cell.transform.position + new Vector3(40, 40, 40), population: false),
+                    "a guest's toy did not ask the host for a networked creature");
+                Check(!EcologyToyRelay.TryAskHost(guest.Cell, world.Local, Domains.Gold, null, false), "a guest's toy asked the host for a species nobody replicates");
+                Check(EcologyToyRelay.TryAskHost(guest.Cell, world.Toy, Domains.Gold, null, population: false), "a guest's toy did not ask the host for a replicated plant");
+                host.Enter();
+                Check(!EcologyToyRelay.TryAskHost(host.Cell, world.Shark, Domains.Gold, null, false), "the host asked itself");
+                world.Run(1f);
+                var born = host.FaunaHere().Where(f => f.SourceConfig == world.Shark).ToList();
+                Check(born.Count == before + 1, $"the host released {born.Count - before} creatures for the guest's one ask");
+                Check(born.Any(f => f.Domain == Domains.Gold && (f.transform.position - host.Cell.transform.position - new Vector3(40, 40, 40)).magnitude < 0.5f),
+                    "the host's release is not at the guest's point in the guest's colour");
+                Check(host.FloraHere().Count(f => f.SourceConfig == world.Toy) == 2, "the host planted nothing for the guest's ask");
+
+                // At the cap the host refuses (its count is the true one); a species the catalog cannot name is never asked for.
+                host.Cell.FaunaCap = born.Count;
+                guest.Enter();
+                EcologyToyRelay.TryAskHost(guest.Cell, world.Shark, Domains.Gold, null, false);
+                Check(!EcologyToyRelay.TryAskHost(guest.Cell, new FaunaConfigurationSO { name = "stray", NetworkSynced = true }, Domains.Gold, null, false),
+                    "a guest asked the host for a species the catalog cannot name");
+                world.Run(1f);
+                Check(host.FaunaHere().Count(f => f.SourceConfig == world.Shark) == born.Count, "the host released past the species' cap");
+                Settle(world, host);
+                AssertConverged(world, host, guest, "after the toy releases");
+
+                // Offline and solo: the toy releases locally (TryAskHost says no).
+                var alone = new World(95);
+                var solo = NewHost(alone, listenBeforeBoot: true);
+                Check(!EcologyToyRelay.TryAskHost(solo.Cell, alone.Shark, Domains.Gold, null, false) && !EcologyToyRelay.TryAskHost(solo.Cell, alone.Toy, Domains.Gold, null, true),
+                    "a solo host's toy asked a host");
+                var off = new World(96);
+                var offline = NewHost(off);
+                Check(!EcologyToyRelay.TryAskHost(offline.Cell, off.Shark, Domains.Gold, null, false), "an offline toy asked a host");
             });
 
             Case(G, "poses: puppets follow the host through loss and reordering, and stop where it stops", () =>

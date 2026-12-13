@@ -296,7 +296,8 @@ namespace EcologySyncHarness
                 {
                     ["LightFauna"] = "Fauna", ["GrownFauna"] = "LightFauna", ["ShapeshifterFauna"] = "LightFauna", ["Boid"] = "Fauna",
                     ["BeeFauna"] = "Boid", ["ShapeshifterColony"] = "Fauna", ["ShapeshifterMember"] = "Fauna", ["WormFauna"] = "Fauna",
-                    ["WormSegmentFauna"] = "Fauna",
+                    ["WormSegmentFauna"] = "Fauna", ["SwarmFauna"] = "Fauna", ["NcaCreatureFauna"] = "Fauna", ["SwarmTadpoleFauna"] = "Fauna",
+                    ["BuilderColonyFauna"] = "Fauna", ["SubstrateFauna"] = "Fauna", ["SubstrateAgentFauna"] = "Fauna",
                 };
                 foreach (var pair in want)
                 {

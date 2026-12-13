@@ -39,7 +39,7 @@ SS="$FF/Shapeshifter"
 T="$S/Tests/Editor"
 # The shipped sources, compiled as they are.
 REAL=(
-  "$FF/FaunaStreamWire.cs" "$FF/FaunaPopulationSync.cs" "$FF/FaunaNetworkSync.cs" "$FF/Fauna.Replication.cs"
+  "$FF/FaunaStreamWire.cs" "$FF/VirtualBodyWire.cs" "$FF/FaunaPopulationSync.cs" "$FF/FaunaPopulationSync.S5.cs" "$S/Controller/Toys/EcologyToyRelay.cs" "$FF/FaunaNetworkSync.cs" "$FF/Fauna.Replication.cs"
   "$ENV/Cell.ConfigReplication.cs" "$ENV/CellNetworkSync.cs" "$ENV/FloraNetworkSync.cs"
   "$SS/ShapeshifterWire.cs" "$SS/ShapeshifterNetClock.cs"
   "$SS/ShapeshifterLibrary.cs" "$SS/ShapeshifterGenome.cs" "$SS/ShapeshifterColonyPose.cs" "$SS/ShapeshifterOrbit.cs"
@@ -48,7 +48,7 @@ REAL=(
 )
 # The slices' EditMode test files, compiled as they are and run through Stubs/NUnitStubs.cs.
 TESTS=(
-  "$T/FaunaStreamWireTests.cs" "$T/FaunaStreamAuthorityTests.cs" "$T/EcologyNetworkAuthorityTests.cs"
+  "$T/FaunaStreamWireTests.cs" "$T/VirtualBodyWireTests.cs" "$T/FaunaStreamAuthorityTests.cs" "$T/EcologyNetworkAuthorityTests.cs"
   "$T/CellConfigReplicationTests.cs" "$T/FloraSlotDataTests.cs" "$T/EcologySpeciesCatalogTests.cs"
 )
 "$DOTNET" "$CSC" -nologo -langversion:10.0 -nostdlib -noconfig -nowarn:CS0675,CS0649,CS0414,CS0169,CS0067,CS0659,CS0661,CS1591,CS8632,CS0108,CS0114 \

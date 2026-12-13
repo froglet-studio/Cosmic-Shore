@@ -127,6 +127,22 @@ namespace EcologySyncHarness
                     return worst > 1f;
                 });
 
+            Open("s5: a guest's Spawn Matrix press is dropped when the host has no Spawn Matrix registered for the cell",
+                "EcologyToyRelay.ServerRelease hands a POPULATION release to a toy registered on the host (RegisterPopulationHost, from SpawnMatrixToy.Configure). With none, the guest's request is dropped and the guest is told nothing.",
+                () =>
+                {
+                    var world = new World(97);
+                    var host = NewHost(world);
+                    world.StartHost(host);
+                    var guest = JoinFresh(world);
+                    world.Run(2f);
+                    int before = host.FaunaHere().Count;
+                    guest.Enter();
+                    bool asked = EcologyToyRelay.TryAskHost(guest.Cell, world.Shark, CosmicShore.Data.Domains.Gold, null, population: true);
+                    world.Run(1f);
+                    return asked && host.FaunaHere().Count == before;
+                });
+
             Open("a puppet shapeshifter takes a prism loss against the NEW form's count while its body is still the old form",
                 "ShapeshifterFormReplica.Receive records the event before the queued change is applied, so AcceptsPrismLoss bounds an index by the next form's prisms while the body still holds the previous form's. The count is reconciled by the next form event (S4's own watch item).",
                 () =>

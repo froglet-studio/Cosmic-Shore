@@ -212,7 +212,7 @@ namespace EcologySyncHarness
                         var junk = new byte[rng.Next(0, 64)];
                         rng.NextBytes(junk);
                         if (junk.Length > 0 && kind == "evt") junk[0] = (byte)rng.Next(0, 8);        // mostly known event kinds
-                        if (junk.Length > 0 && kind == "req") junk[0] = (byte)rng.Next(0, 4);
+                        if (junk.Length > 0 && kind == "req") junk[0] = (byte)rng.Next(0, 6);        // Subscribe, PrismLoss, VirtualLoss, ToyRelease, unknown
                         try { handler(kind == "req" ? guest.ClientId : 0, new FastBufferReader(junk, Allocator.Temp)); taken++; }
                         catch (OverflowException) { refused++; }      // the buffer's own bounds check: Netcode logs it and carries on
                     }

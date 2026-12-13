@@ -255,6 +255,150 @@ namespace CosmicShore.Gameplay
     public class ShapeshifterMember : Fauna { }
     public class WormFauna : Fauna { }
     public class WormSegmentFauna : Fauna { }
+    public class SwarmTadpoleFauna : Fauna { }
+    public class BuilderColonyFauna : Fauna { }
+    public class SubstrateFauna : Fauna { }
+    public class SubstrateAgentFauna : Fauna { }
+
+    /// <summary>
+    /// The swarm's networked half, modelled on SwarmFauna.Replication.cs (ReplicationTick / PublishCensus / FollowCensus
+    /// / OnStreamBound / OnReplicatedExtraState / ReportMemberLoss / ApplyReplicatedVirtualLoss) over the REAL
+    /// VirtualBodyCensus and VirtualCensusRules. The body is four member counts, one an element.
+    /// </summary>
+    public class SwarmFauna : Fauna, IReplicatedVirtualBody
+    {
+        const float CensusPublishInterval = 0.5f;
+        static readonly byte[] s_censusBytes = new byte[VirtualBodyCensus.Size];
+        VirtualBodyCensus _publishedCensus, _hostCensus;
+        float _censusPublishedAt = float.NegativeInfinity;
+        bool _censusEverPublished, _hasHostCensus;
+        public readonly int[] Members = { 10, 10, 10, 10 };
+        public int Form, HostSheds, Publishes;
+        public int Live => Members[0] + Members[1] + Members[2] + Members[3];
+        public bool HasHostCensus => _hasHostCensus;
+
+        public override void Initialize(Cell host) { cell = host; BuildBody(0); }
+
+        VirtualBodyCensus TakeCensus()
+        {
+            var census = new VirtualBodyCensus { Live = (ushort)Live, Form = (byte)Form };
+            for (int e = 0; e < 4; e++) census.Set(e, Members[e]);
+            return census;
+        }
+        void PublishCensus()
+        {
+            if (!Stream) return;
+            var census = TakeCensus();
+            bool changed = !_censusEverPublished || !census.Equals(_publishedCensus);
+            if (!VirtualCensusRules.ShouldPublish(changed, Time.unscaledTime, _censusPublishedAt, CensusPublishInterval)) return;
+            int n = census.Write(s_censusBytes);
+            if (n == 0 || !PublishExtraState(FaunaExtraChannel.VirtualBody, new ReadOnlySpan<byte>(s_censusBytes, 0, n))) return;
+            _publishedCensus = census; _censusPublishedAt = Time.unscaledTime; _censusEverPublished = true; Publishes++;
+        }
+        void FollowCensus()
+        {
+            if (VirtualCensusRules.Excess(Live, _hostCensus.Live) > 0)
+            {
+                for (int e = 0; e < 4; e++) if (Members[e] > _hostCensus[e]) { Members[e]--; return; }   // one a tick
+                for (int e = 0; e < 4; e++) if (Members[e] > 0) { Members[e]--; return; }
+            }
+            if (Live < _hostCensus.Live)
+                for (int e = 0; e < 4; e++)
+                    if (VirtualCensusRules.Funding(_hostCensus[e], Members[e], 1f, 0f) > 0f) { Members[e]++; return; }
+            Form = _hostCensus.Form;
+        }
+#if !ECOSYNC_BASE
+        protected internal override void OnStreamBound()
+        {
+            _censusEverPublished = false; _censusPublishedAt = float.NegativeInfinity;
+            base.OnStreamBound();
+        }
+#endif
+        protected override void OnReplicatedExtraState(FaunaExtraChannel channel, ReadOnlySpan<byte> payload)
+        {
+            if (channel == FaunaExtraChannel.VirtualBody && VirtualBodyCensus.TryRead(payload, out var census)) { _hostCensus = census; _hasHostCensus = true; return; }
+            base.OnReplicatedExtraState(channel, payload);
+        }
+        /// <summary>A member dies HERE (a guest's weapon kills its own proxy at once and tells the host).</summary>
+        public void KillMember(int element, Vector3 at)
+        {
+            if (Members[element] <= 0) return;
+            Members[element]--;
+            if (IsSimAuthority || !Stream) return;
+            Stream.ClientReportVirtualLoss(this, (byte)element, at, string.Empty);
+        }
+        void IReplicatedVirtualBody.ApplyReplicatedVirtualLoss(byte part, Vector3 world, string killer)
+        {
+            if (!IsSimAuthority) return;
+            int e = part < 4 && Members[part] > 0 ? part : Array.FindIndex(Members, m => m > 0);
+            if (e < 0) return;
+            Members[e]--; HostSheds++;
+        }
+        public override void Tick(float dt)
+        {
+            base.Tick(dt);
+            if (IsDying) return;
+            if (IsSimAuthority) PublishCensus(); else if (_hasHostCensus) FollowCensus();
+        }
+    }
+
+    /// <summary>The NCA creature's networked half, modelled on NcaCreatureFauna.Replication.cs over the REAL NcaScarSet
+    /// and NcaScarWire: its age in steps and its open wounds, published on change.</summary>
+    public class NcaCreatureFauna : Fauna, IReplicatedVirtualBody
+    {
+        const int GrowSteps = 64;
+        static readonly byte[] s_scarBytes = new byte[FaunaExtraState.MaxPayload];
+        readonly List<NcaScarWire> _publishedScars = new();
+        int _publishedSteps = -1;
+        float _scarsPublishedAt = float.NegativeInfinity;
+        readonly NcaScarWire[] _hostScars = new NcaScarWire[NcaScarSet.MaxScars];
+        public readonly List<NcaScarWire> Scars = new();
+        public int Steps, Bites;
+        public string LastBiter = "";
+
+        public override void Initialize(Cell host) { cell = host; BuildBody(0); }
+#if !ECOSYNC_BASE
+        protected internal override void OnStreamBound()
+        {
+            _publishedScars.Clear(); _publishedSteps = -1; _scarsPublishedAt = float.NegativeInfinity;
+            base.OnStreamBound();
+        }
+#endif
+        void ReplicationTick()
+        {
+            if (!IsSimAuthority || !Stream) return;
+            int n = Mathf.Min(Scars.Count, NcaScarSet.MaxScars);
+            bool changed = n != _publishedScars.Count;
+            for (int k = 0; !changed && k < n; k++) changed = !Scars[k].Equals(_publishedScars[k]);
+            if (!changed && _publishedSteps < GrowSteps && Steps != _publishedSteps) changed = true;
+            if (!VirtualCensusRules.ShouldPublish(changed, Time.unscaledTime, _scarsPublishedAt, 0.25f)) return;
+            int bytes = NcaScarSet.Write(Scars.GetRange(0, n).ToArray(), Steps, s_scarBytes);
+            if (bytes == 0 || !PublishExtraState(FaunaExtraChannel.VirtualBody, new ReadOnlySpan<byte>(s_scarBytes, 0, bytes))) return;
+            _publishedScars.Clear(); _publishedScars.AddRange(Scars.GetRange(0, n));
+            _publishedSteps = Steps; _scarsPublishedAt = Time.unscaledTime;
+        }
+        protected override void OnReplicatedExtraState(FaunaExtraChannel channel, ReadOnlySpan<byte> payload)
+        {
+            if (channel == FaunaExtraChannel.VirtualBody)
+            {
+                int n = NcaScarSet.Read(payload, _hostScars, out int steps);
+                if (n >= 0) { Scars.Clear(); for (int k = 0; k < n; k++) Scars.Add(_hostScars[k]); Steps = Mathf.Max(Steps, steps); return; }
+            }
+            base.OnReplicatedExtraState(channel, payload);
+        }
+        public void Bite(int segment, string killer)
+        {
+            if (!IsSimAuthority) { if (Stream) Stream.ClientReportVirtualLoss(this, (byte)segment, transform.position, killer); return; }
+            Scars.Add(NcaScarWire.From(segment, 1, 2, 3f)); Bites++; LastBiter = killer;
+        }
+        void IReplicatedVirtualBody.ApplyReplicatedVirtualLoss(byte part, Vector3 world, string killer) { if (IsSimAuthority) Bite(part, killer); }
+        public override void Tick(float dt)
+        {
+            base.Tick(dt);
+            if (IsDying) return;
+            if (IsSimAuthority) { if (Steps < GrowSteps) Steps++; ReplicationTick(); }
+        }
+    }
 
     /// <summary>
     /// The shapeshifter's networked half, modelled on ShapeshifterFauna.cs (Change / ApplyChange / Publish /
@@ -422,6 +566,21 @@ namespace CosmicShore.Gameplay
             return flora;
         }
 
+        // CellLifeSpawnerBase.SpawnFaunaWithDomain (322-370): the instantiate, the lineage bind, then the replication seam.
+        // No client gate of its own: each caller asks (the executors, the crystal effect, EcologyToyRelay's host side).
+        public static Fauna SpawnFaunaWithDomain(Cell host, Fauna faunaPrefab, Vector3 goal, Domains domain,
+                                                 Vector3? spawnPosition = null, FaunaConfigurationSO cfg = null)
+        {
+            if (!host || !faunaPrefab) return null;
+            var pop = UnityEngine.Object.Instantiate(faunaPrefab, spawnPosition ?? goal, Quaternion.identity);
+            pop.SetTeam(domain);
+            pop.Initialize(host);
+            host.RegisterSpawnedObject(pop.gameObject);
+            if (cfg) pop.AssignLineage(host, cfg);
+            FaunaNetworkSync.ServerSpawn(pop);
+            return pop;
+        }
+
         // CellLifeSpawnerBase.SpawnFaunaBanded's gate (523) and seam (363-365).
         public static Fauna SpawnFauna(Cell host, FaunaConfigurationSO cfg, Vector3 position, Domains domain, Element element)
         {
@@ -477,6 +636,10 @@ namespace CosmicShore.Gameplay
         static readonly List<Fauna> NoFauna = new();
         public IReadOnlyList<GameObject> SpawnedLifeForms => HideStandingForSelfTest ? NoObjects : spawnedLifeForms;
         public IReadOnlyList<Fauna> LiveFauna => HideStandingForSelfTest ? NoFauna : liveFauna;
+        public int FaunaCap = 1000, FloraCap = 1000;
+        public bool IsFaunaAtCap(FaunaConfigurationSO cfg) { int n = 0; foreach (var f in liveFauna) if (f && f.SourceConfig == cfg) n++; return n >= FaunaCap; }
+        public bool IsFloraAtCap(FloraConfigurationSO cfg) { int n = 0; foreach (var go in spawnedLifeForms) if (go && go.TryGetComponent(out Flora fl) && fl.SourceConfig == cfg) n++; return n >= FloraCap; }
+        public Domains ControllingDomain = Domains.Jade;
         public void RegisterSpawnedObject(GameObject obj) { if (obj) spawnedLifeForms.Add(obj); }
         public void UnregisterSpawnedObject(GameObject obj) => spawnedLifeForms.Remove(obj);
         public void RegisterLiveFauna(Fauna f) { if (f && f.SourceConfig) liveFauna.Add(f); }

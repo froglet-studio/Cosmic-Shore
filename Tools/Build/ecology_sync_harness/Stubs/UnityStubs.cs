@@ -14,6 +14,8 @@ namespace UnityEngine
     public class MinAttribute : Attribute { public MinAttribute(float a) { } }
     public class DefaultExecutionOrder : Attribute { public DefaultExecutionOrder(int o) { } }
     public class RequireComponent : Attribute { public RequireComponent(Type t) { } }
+    public enum RuntimeInitializeLoadType { SubsystemRegistration }
+    public class RuntimeInitializeOnLoadMethodAttribute : Attribute { public RuntimeInitializeOnLoadMethodAttribute(RuntimeInitializeLoadType t) { } }
     public class CreateAssetMenuAttribute : Attribute { public string fileName, menuName; }
 
     public static class Time
@@ -178,6 +180,15 @@ namespace UnityEngine
             else o._destroyed = true;
         }
         public static void DestroyImmediate(Object o) => Destroy(o);
+
+        public static T Instantiate<T>(T original) where T : ScriptableObject
+        {
+            var copy = (T)Activator.CreateInstance(original.GetType());
+            foreach (var f in original.GetType().GetFields(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic))
+                f.SetValue(copy, f.GetValue(original));
+            copy._destroyed = false;
+            return copy;
+        }
 
         public static T Instantiate<T>(T prefab, Vector3 position, Quaternion rotation) where T : Component
         {
