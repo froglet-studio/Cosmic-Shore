@@ -44,7 +44,7 @@ namespace CosmicShore.Tests
 
         static int Setups => EnvInt("ARCADE_FIDELITY_SETUPS", RandomSetupsPerCard);
         static int Seed => EnvInt("ARCADE_FIDELITY_SEED", BaseSeed);
-        static bool CheckReopen => EnvInt("ARCADE_FIDELITY_REOPEN", 0) != 0;
+        static bool CheckReopen => EnvInt("ARCADE_FIDELITY_REOPEN", 1) != 0;
         static string CardFilter => Environment.GetEnvironmentVariable("ARCADE_FIDELITY_CARD");
 
         ArcadeLaunchRig _rig;
@@ -832,11 +832,9 @@ namespace CosmicShore.Tests
         }
 
         /// <summary>
-        /// Opt-in (ARCADE_FIDELITY_REOPEN=1): a solo host's card re-opens on the roster it was last launched with -
-        /// the intensity, the seat and domain counts, the pilot's domain and every AI's domain. Off by default
-        /// because two known cases still differ (Docs/Reports/ARCADE_LAUNCH_FIDELITY.md, "Open"): a remembered
-        /// pilot domain the remembered domain count does not reach comes back as Jade, and a remembered roster
-        /// larger than three seats on a card that opens on one domain loses its last bots.
+        /// A solo host's card re-opens on the roster it was last launched with: the intensity (at most what is
+        /// unlocked now), the seat and domain counts, the pilot's domain and every AI's domain. On by default;
+        /// ARCADE_FIDELITY_REOPEN=0 turns it off.
         /// </summary>
         string ReopenedDifference()
         {
