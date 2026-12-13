@@ -58,6 +58,13 @@ namespace CosmicShore.Gameplay
                 _published = true;
         }
 
+        /// <summary>Taken onto a stream (again): the topology is published again on the next tick.</summary>
+        protected internal override void OnStreamBound()
+        {
+            _published = false;
+            base.OnStreamBound();
+        }
+
         protected override void OnReplicatedExtraState(FaunaExtraChannel channel, System.ReadOnlySpan<byte> payload)
         {
             if (channel != FaunaExtraChannel.ColonyTopology)
@@ -153,7 +160,7 @@ namespace CosmicShore.Gameplay
 
         // ── A segment's prism, on the colony's stream id (ColonyMemberPrism) ──────────────────────────────────
 
-        static int SegmentKey(WormSegmentFauna segment) => segment.NetSegmentId & ColonyMemberPrism.MostMember;
+        static int SegmentKey(WormSegmentFauna segment) => ColonyMemberPrism.SegmentKey(segment.NetSegmentId);
 
         /// <summary>The host lost a segment's prism (its own shot, or a guest's report it applied): every guest drops it.</summary>
         internal void SegmentPrismLost(WormSegmentFauna segment, int prism, string killerName)
