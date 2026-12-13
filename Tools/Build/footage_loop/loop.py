@@ -52,6 +52,7 @@ import cut as cutter  # noqa: E402
 
 # Judged credit is steep: "close, with visible cheap tells" (2) is far from shipped (3). Linear credit let a reel full
 # of 2s score 80+ while Garrett called it "far from the quality we need" (2026-12-13).
+FINISH_KEYS = {"sfx", "sfx_gain", "climax_freeze", "hole_s", "hitstop", "card_logo", "loudnorm", "deband", "grain"}
 STEEP = {0: 0.0, 1: 0.1, 2: 0.35, 3: 1.0}
 
 def jload(p, default=None):
@@ -414,6 +415,12 @@ def cmd_try(root, lever_id, variant=None):
         sync_judged(root)
         it = new_iter(root, st)
         d = it_dir(root, it)
+        if set(l["variants"][variant]) <= FINISH_KEYS:
+            # a finishing lever (sound, freeze, hit-stop, card look) keeps the best cut's shots exactly, so the
+            # comparison tests the lever and not a recast (2026-12-13: a logo card was rejected for a recast middle)
+            sj = jload(os.path.join(it_dir(root, st["best"]), "shots.json"))
+            if sj:
+                rcp["pinned"] = [x for x in sj["shots"] if x["kind"] != "card"]
         jsave(os.path.join(d, "recipe.json"), rcp)
         video = cutter.render(jload(os.path.join(root, "pool.json")), rcp, d)
         m = measure.measure(video, os.path.join(d, "shots.json"), os.path.join(d, "stills"))

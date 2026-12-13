@@ -190,11 +190,12 @@ def hitstop(seg, length, hold, path):
 
 def climax_freeze(seg, length, hold, path):
     """The climax STOPS (TG 1.3): the last gameplay shot ends on a held frame with a white flash, so the title lands on
-    silence (pair with hole_s). The held frame replaces the shot's tail, keeping the length."""
+    silence (pair with hole_s). The held frame replaces the shot's tail, keeping the length. 2026-12-13: a desaturated,
+    long white fade read as washed out (E008 rejected); the held frame now punches in and gains colour instead."""
     end = max(0.2, length - hold)
-    fc = (f"[0:v]split=2[a][f];[a]trim=0:{end:.4f},setpts=PTS-STARTPTS[a1];"
+    fc = (f"[0:v]split=2[a][f];[a]trim=0:{end:.4f},setpts=PTS-STARTPTS,setsar=1[a1];"
           f"[f]trim={end - 1.0 / OUT_FPS:.4f}:{end:.4f},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={hold:.3f},"
-          f"fade=t=in:st=0:d=0.12:color=white,eq=saturation=0.6[f1];[a1][f1]concat=n=2:v=1:a=0,format=yuv420p[v]")
+          f"fade=t=in:st=0:d=0.06:color=white,scale=iw*1.04:-2,crop={OUT_W}:{OUT_H},setsar=1,eq=saturation=1.15:contrast=1.08[f1];[a1][f1]concat=n=2:v=1:a=0,format=yuv420p[v]")
     run(["ffmpeg", "-v", "error", "-y", "-i", seg, "-filter_complex", fc, "-map", "[v]", "-t", f"{length:.3f}",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", path])
     return path
@@ -367,6 +368,10 @@ def render(pool, recipe, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     cut = recipe.get("cut", {})
     items, card, card_s, phase, total = plan(pool, recipe)
+    if recipe.get("pinned"):                  # replay an earlier cut's exact shots and windows (finishing levers)
+        by = {x["id"]: x for x in pool["shots"]}
+        items = [{"shot": by[p["pool_id"]], "length": p["end"] - p["start"], "beat": p.get("beat"),
+                  "mode": "pinned", "src_in": p["src_in"]} for p in recipe["pinned"] if p["pool_id"] in by]
     if cut.get("slowmo_shots") == "high_motion":
         motions = sorted((i["shot"]["motion"] for i in items), reverse=True)
         cutoff = motions[max(0, len(motions) // 3 - 1)]
@@ -378,7 +383,7 @@ def render(pool, recipe, out_dir):
     for k, it in enumerate(items):
         s = it["shot"]
         src_len = it["length"] / s.get("_slowmo", 1)
-        a, b = best_window(s, src_len, it["mode"])
+        a, b = (it["src_in"], it["src_in"] + src_len) if it["mode"] == "pinned" else best_window(s, src_len, it["mode"])
         seg = os.path.join(tmp, f"seg{k:02d}.mp4")
         run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", s["src"],
              "-vf", seg_filter(s, cut, it["length"], src_len), "-t", f"{it['length']:.3f}", "-an",
