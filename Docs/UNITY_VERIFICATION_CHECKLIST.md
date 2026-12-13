@@ -74,8 +74,8 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 - A guest's kill of a swarm member / bite of an NCA creature goes to the host (`FaunaStreamRequest.VirtualLoss`).
 - The Spawn Matrix and the freestyle conveyor on a guest ask the host (`FaunaStreamRequest.ToyRelease`,
   `EcologyToyRelay`); the Spawn Matrix's lineage clone is named by the config it was cloned from.
-- `FloraNetworkSync` names a plant its cell's profile does not list through `EcologySpeciesCatalog` (a `catalog` field
-  wired on the 90 cells that carry the component: 89 scenes and Menu_Main).
+- A Spawn Matrix lineage clone is named by its authored config in `EcologySpeciesCatalog` (fauna on the stream, flora
+  through S2's catalog-named slots).
 - The client gates of `AnglerCommandExecutor`, `JewelWaspExecutor`, `JacksExecutor` and
   `VesselSpawnFaunaByCrystalEffectSO` ask whether the cell streams the species (`ComputeClientSkipsSeeding`).
 - Kept local, written down in §3.8: builder colonies, substrate populations, the managers, Tandava's directed swarms.

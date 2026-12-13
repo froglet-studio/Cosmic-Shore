@@ -345,9 +345,9 @@ entry written):
   guest's conveyor scene asks for each creature (at its point) and plant. The Spawn Matrix lineage clone is named on
   the wire by its authored config (`EcologySpeciesCatalog.RegisterLineageClone`). The guest-asks rule mirrors the
   spawner's client gate (a test holds it).
-- **Flora outside a profile**: `FloraNetworkSync.TryCatalogIndex` / `CatalogConfigAt` filled; a serialized `catalog`
-  field wired on all 90 cells that carry the component (89 scenes + Menu_Main), falling back to the cell stream's
-  catalog. Generators adopt committed scenes, so no generator change was needed. No slot change.
+- **Flora outside a profile**: dropped from S5 on the parent's word; S2 filled `FloraNetworkSync.TryCatalogIndex` /
+  `CatalogConfigAt` through the cell's `FaunaPopulationSync.Catalog`, with no scene wiring. S5 adds only the catalog
+  alias that names a Spawn Matrix lineage clone, so the toy's plants replicate too.
 - **The four client gates S2 named** now use `ComputeClientSkipsSeeding(..., FaunaPopulationSync.Streams(cell))`
   (fauna) and `FloraNetworkSync.CanReplicate` (the Angler's flora seeds). Approvals queued for Garrett.
 - Files touched outside S5's own: `FaunaStreamWire.cs` (two enum members, a doc line), `FaunaPopulationSync.cs`

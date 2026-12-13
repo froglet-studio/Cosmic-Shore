@@ -305,8 +305,8 @@ same toy code and the same spawn seam; the stream (fauna) and the slot list (flo
 - The rule (`EcologyToyRelay.ComputeGuestAsksHost`) is the mirror of the spawner's client gate (held by a test):
   solo, offline, a host, a satellite cell and a cell with no stream release locally, exactly as before.
 - **Flora outside a profile**: `FloraNetworkSync` names a plant its cell's profile does not list by the catalog
-  (`TryCatalogIndex` / `CatalogConfigAt`, a serialized `catalog` on all 90 cells that carry it, falling back to the
-  cell's stream's). No slot change.
+  (`TryCatalogIndex` / `CatalogConfigAt`, S2: read through the cell's `FaunaPopulationSync.Catalog`), so the Spawn
+  Matrix's plants (its lineage clone named by the catalog alias) and the conveyor's replicate. No slot change.
 
 ---
 
