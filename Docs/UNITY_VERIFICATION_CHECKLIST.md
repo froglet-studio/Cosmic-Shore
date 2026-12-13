@@ -31721,3 +31721,42 @@ Test Runner (it needs Play mode Netcode); it runs with `Tools/Build/prisma_edit_
 - [ ] A fresh profile (levels 1-3 unlocked): an arcade card shows level 4 locked, pressing it changes nothing, and Start flies the lit level. After unlocking 4 and launching at 4, a profile reset to 3 re-opens the card on 3.
 - [ ] As a guest, play a host's match in a mode you have not unlocked, then return to the menu alone: if the card re-opens, its lowest level is lit (never no button), and Start flies it.
 - [ ] Maelstrom from its panel with one AI placed on Gold and Hard picked: in rounds one, two and three the AI flies Gold at Hard and every round's intensity is the one the hub named, never above the panel's.
+
+## 🔴 Arcade real-play fidelity: every card launched from its real launch panel (2026-12-13, claude/arcade-fidelity-s3-realplay, NOT RUN IN UNITY)
+
+**What landed:** the mode smoke test's fidelity run (`Docs/LAUNCH/SMOKE_TEST.md`, "The fidelity run"):
+`Assets/_Scripts/System/RealPlayFidelity/` (`RealPlayRun`, `RealPlayProbe`, `RealPlayPanelDriver`, `RealPlayRecord`,
+`RealPlayHost`, `RealPlayConsoleCommand`; editor and development builds only), the fidelity branch of
+`ModeSmokeDriver` / `ModeSmokeLauncher` / `ModeSmokeReport`, the fidelity fields of `ModeSmokeConfigSO` and its asset,
+read-back accessors on the launch panel's widgets, the scoreboard and `Cell`, `Tools/Launch/smoke_report.py fidelity`,
+`Tools/Launch/realplay_amoebius.py`, and one game fix (`RestoreRememberedRoster` raises the domain count before the
+seat count). **Verified without Unity:** the reference compile (player, player-dev and editor configs),
+`smoke_report.py self-test`, and real runs on Amoebius (`Docs/Reports/ARCADE_REALPLAY_FIDELITY.md`). **Nothing of it
+has run in the Unity editor.** A pass on Amoebius is not a Unity pass: the scenes, uGUI and Netcode there are the
+engine's own.
+
+1. Open the project. **Pass:** it compiles; `Assets/_SO_Assets/Launch/ModeSmokeConfig.asset` shows the new "Fidelity
+   run" block (six quick cards: Skim Race, Joust, Switchback, Bloomrush, Riposte, Regatta; 2 random setups; base seed
+   20261213; 6 presses; remembered and rematch on).
+2. Test Runner, EditMode: `RealPlayCompareTests` and `ModeSmokeReportTests`. **Pass:** all green.
+3. The quick set, headless (close the editor first), from a terminal in the checkout:
+   `Unity -batchmode -projectPath . -executeMethod CosmicShore.Editor.ModeSmokeLauncher.Run -smokeFidelity quick -smokeOut Logs/ModeFidelity -smokeQuit -logFile -`
+   (or, in the editor, `FrogletTools > Build > Mode Smoke Test > Run Fidelity Quick Set`, hands off). Then
+   `python3 Tools/Launch/smoke_report.py fidelity Logs/ModeFidelity`. **Pass:** 12 setups (6 cards x default + r1);
+   each opens the card's launch panel, presses, starts, plays to the end screen; the table shows every setup clean, or
+   names card, setup, seed, stage, field and both values for each mismatch. Expected from the Amoebius run: the four
+   arena cards' default setup reports `rematch ai{...}` (Play Again deals the unpicked AI another hull); say whether
+   Unity does the same.
+4. What only Unity can say, per setup, in `Logs/ModeFidelity/modes/<Mode>.<setup>.json`: `fidelity.shown.unread` is
+   empty or names only what the panel really does not draw (an unpicked arena AI's hull; "AI level" on a card with no
+   difficulty). If it says "the pedestal's tint matches no single team colour" or "the icon is no vessel's", the
+   read-back needs a look in Unity (the palette or the icon sprites differ there), not the game.
+5. Negative control: in a scratch copy of the checkout only, make `RealPlayProbe.ReadSeated` report
+   `stage.intensity = 1` always, and run `-smokeFidelity quick -smokeModes SkimRace`. **Pass:** the `r1` setup that
+   picks another intensity fails with "seated intensity is '1', the panel showed ...". Discard the copy.
+6. The full set (every rostered card x default, 2 random, remembered), overnight:
+   `Unity -batchmode -projectPath . -executeMethod CosmicShore.Editor.ModeSmokeLauncher.Run -smokeFidelity full -smokeOut Logs/ModeFidelity -smokeQuit -logFile -`.
+   Record the wall time in `Docs/LAUNCH/SMOKE_TEST.md` ("How long"), and the mismatches in
+   `Docs/Reports/ARCADE_REALPLAY_FIDELITY.md`.
+7. The fix, by hand: Skim Race, add AI on Ruby, Jade and Gold (four seats), Start, leave the match, open Skim Race
+   again. **Pass:** the panel re-opens with four seats (it re-opened with three before the fix).

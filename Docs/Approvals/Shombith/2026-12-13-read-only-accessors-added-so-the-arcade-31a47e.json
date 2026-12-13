@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-13-read-only-accessors-added-so-the-arcade-31a47e",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-13T11:20:56+00:00",
+  "area": "the launch panel's widgets (seat lineup, pedestal, seat card, AI difficulty row, arena carousel) and the sign-in scene",
+  "summary": "Read-only accessors added so the arcade fidelity run can read what the panel draws and press its own buttons (ConfigureSeatPedestal / Lineup / Card, AIDifficultyPicker, ArcadeLaunchPanel, ArenaLaunchPanel, a LaunchDataSynced event on the configure modal); AuthenticationSceneController gains SkipUsernameStepUnattended (the private NavigateToMainMenu the soak runners reached by reflection); RestoreRememberedRoster now raises the domain count before the seat count, so a remembered 4-seat roster on three teams re-opens with all four seats",
+  "why": "Yash asked for a headless check that what the config panel shows is what the match seats and the end screen reports (Docs/LAUNCH/SMOKE_TEST.md, the fidelity run)",
+  "branch": "claude/arcade-fidelity-s3-realplay",
+  "lane": "arcade-screen",
+  "commit": "e37dab50c",
+  "paths": [
+    "Assets/_Scripts/System/AuthenticationSceneController.cs",
+    "Assets/_Scripts/UI/Elements/AIDifficultyPicker.cs",
+    "Assets/_Scripts/UI/Elements/Configure",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.cs",
+    "Assets/_Scripts/UI/View/ArcadeLaunch"
+  ]
+}
