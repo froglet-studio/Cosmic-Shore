@@ -73,7 +73,7 @@ BODY_TR, BODY_MF, BODY_SPINDLE = 9092437090346515695, 1812955174408973593, 79473
 
 CLASSES = ("ShapeshifterLibrary", "ShapeshifterGenome", "ShapeshifterColonyPose", "ShapeshifterOrbit",
            "ShapeshifterLibraryAsset", "ShapeshifterBody", "ShapeshifterFauna", "ShapeshifterMember", "ShapeshifterColony",
-           "ShapeshifterFixer", "ShapeshifterKin")
+           "ShapeshifterFixer", "ShapeshifterKin", "ShapeshifterTour")
 ELEMENTS = ("Charge", "Mass", "Space", "Time")
 ELEMENT_ID = {"Charge": 1, "Mass": 2, "Space": 3, "Time": 4}
 

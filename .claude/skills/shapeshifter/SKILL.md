@@ -24,7 +24,7 @@ correspondence, so a straight walk between two genomes (the turning line) is a b
 
 | move | what triggers it | where |
 |---|---|---|
-| drift | it rested 20 to 47 s (Garrett, 2026-12-13: "shift about 30% as often"; was 6 to 14): it changes to a neighbour with the same prism count | `ShapeshifterFauna.LateUpdate` |
+| drift | after its rest it changes toward the body of its count it has been longest away from (a tour of every body of the count) | `ShapeshifterTour`, `LateUpdate` |
 | step down | a prism of its body was destroyed: it becomes the body with that many prisms | `OnBodyPrismExploded`, then `LateUpdate` |
 | step up | it ate 16 volume of trail: it grows a prism at its heart and becomes the body one rung up | `OnFed`, `Grow` |
 | convert | a player's vessel carrying the `shapeshifter-fix` artifact stays within 60 u for 2.5 s while it rests on a real species' form (match 0.9+): `TryConvert()`; the heart passes into the species, none drops (3B) | `ShapeshifterFixer` |

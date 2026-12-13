@@ -234,6 +234,7 @@ public static class Program
         School(lib);
         Kin(lib);
         Thin(lib, genome);
+        Tour(lib);
 
         Console.WriteLine(_fail == 0 ? "RESULT: PASS" : $"RESULT: FAIL ({_fail})");
         return _fail == 0 ? 0 : 1;
@@ -412,5 +413,64 @@ public static class Program
         }
         Bar("B14 Space thins its strands", worst < 0.01f, $"at width 0.6 every strand is 0.6 as wide, worst off by {worst:0.0000}");
         static double Sq(double x) => x * x;
+    }
+
+    // B15. The tour (ShapeshifterTour, as it ships; Garrett, 2026-12-13, item 21): a shapeshifter held at a prism count
+    // drifts through EVERY body of that count, from every start, and keeps coming back to each. For each count and each
+    // start: two full rounds of drifts; every body must be visited in each round. Also reported: how many bodies only a
+    // direct change reaches (no same-count line), and the most drifts between two visits to one body.
+    static void Tour(ShapeshifterLibrary lib)
+    {
+        int n = lib.Forms.Length, missed = 0, direct = 0, worstGap = 0, starts = 0, drifts = 0, islands = 0, maxBodies = 0;
+        var seen = new float[n];
+        var queue = new int[n];
+        var from = new int[n];
+        for (int count = 1; count <= 20; count++)
+        {
+            var bodies = new System.Collections.Generic.List<int>();
+            for (int i = 0; i < n; i++) if (!lib.Forms[i].IsPart && lib.Forms[i].PrismCount == count) bodies.Add(i);
+            if (bodies.Count < 2) continue;
+            maxBodies = Math.Max(maxBodies, bodies.Count);
+            // islands: bodies of the count no same-count line joins (components of the line graph, both ways)
+            var comp = new System.Collections.Generic.Dictionary<int, int>();
+            foreach (int b in bodies) comp[b] = b;
+            int Root(int x) { while (comp[x] != x) x = comp[x] = comp[comp[x]]; return x; }
+            foreach (int b in bodies)
+                foreach (int v in lib.Forms[b].Side)
+                    if (comp.ContainsKey(v)) comp[Root(v)] = Root(b);
+            var roots = new System.Collections.Generic.HashSet<int>();
+            foreach (int b in bodies) roots.Add(Root(b));
+            islands += roots.Count - 1;
+            foreach (int start in bodies)
+            {
+                starts++;
+                for (int i = 0; i < n; i++) seen[i] = float.NegativeInfinity;
+                int at = start;
+                float t = 0f;
+                seen[at] = t;
+                var last = new System.Collections.Generic.Dictionary<int, int> { [at] = 0 };
+                var visited = new System.Collections.Generic.HashSet<int> { at };
+                int steps = 0, rounds = 0;
+                for (; steps < 8 * bodies.Count * bodies.Count && rounds < 2; steps++)
+                {
+                    int next = ShapeshifterTour.Next(lib, at, seen, queue, from, out _);
+                    if (next < 0) break;
+                    bool linked = System.Array.IndexOf(lib.Forms[at].Side, next) >= 0 || System.Array.IndexOf(lib.Forms[next].Side, at) >= 0;
+                    if (!linked) direct++;
+                    drifts++;
+                    at = next;
+                    t += 1f;
+                    seen[at] = t;
+                    if (last.TryGetValue(at, out int prev)) worstGap = Math.Max(worstGap, steps + 1 - prev);
+                    last[at] = steps + 1;
+                    visited.Add(at);
+                    if (visited.Count == bodies.Count) { rounds++; visited.Clear(); visited.Add(at); }
+                }
+                if (rounds < 2) missed++;
+            }
+        }
+        Bar("B15 a held count tours every body", missed == 0,
+            $"{starts} starts, {missed} missed a body in two rounds; {direct} of {drifts} drifts were direct changes ({islands} extra islands of same-count lines across the 20 counts); " +
+            $"most drifts between visits to one body {worstGap} (the largest count has {maxBodies} bodies)");
     }
 }

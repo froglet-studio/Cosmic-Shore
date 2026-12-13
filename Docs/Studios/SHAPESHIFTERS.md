@@ -387,6 +387,11 @@ crystals becoming active lime crystals."
   where the shapeshifters swim when none stands. Any vessel can use it on any shapeshifter (Garrett, 2026-12-13, item 17; it only converts, hold and steer will be vessel abilities, item 16C). A player takes it with RB (the payload system's own rules: RB
   again lets it go, a dying vessel drops it). Carried within 60 u of a shapeshifter at rest on a real species' form for
   2.5 s, it converts it. Section 6's "hold" and "steer" verbs are not built; its look is the payload's placeholder.
+- **The tour** (`ShapeshifterTour`, item 21: "trim down the fauna into just the right number of prisms and know that it
+  will morph and spend some time with each of the different fauna with the same prism count"): a drift goes toward the
+  body of its count it has been longest away from, by the fewest changes along same-count lines walked either way (a
+  turning line is the same body read backwards). Held at a count, it visits every body of it, every round (bar B15:
+  99 starts, none missed a body; at most 55 drifts between two visits to one body, the largest count has 27 bodies).
 - **Starve**: 45 s without a meal sheds one prism as a skeleton (its mass stays in the cell) and the body steps down; it
   never sheds its last. **Grow**: unchanged, 16 volume eaten is a prism and a step up.
 - **Mint**: every 64 volume EATEN mints a crystal (at most 4 held). Mass gained by a merge mints nothing.
