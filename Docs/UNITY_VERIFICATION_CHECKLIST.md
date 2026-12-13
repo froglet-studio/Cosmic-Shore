@@ -75,7 +75,9 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 - The per-creature rig is retired. Shark, Tadpole and Bee lost NetworkObject, NetworkTransform and
   FaunaNetworkSync, and left `DefaultNetworkPrefabs`. `FaunaNetworkSync` is now a static seam.
 - 248 configs are opted in: 76 LightFauna, 128 GrownFauna, 40 Boid, 4 BeeFauna.
-- Protocol version 50.
+- Protocol version 52 (after merging S1's 49 and S3's 51).
+- Merged with S1 and S3: the stream is wired to the cell's config seam and on Menu_Main's Cell. Flora no profile names
+  replicate through the species catalog.
 
 **Proven without the editor:**
 - `unity_refcompile` passes in the player and editor configs (0 errors in project code).
@@ -114,14 +116,90 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
    Expect the same event on P2 within ~0.5 s, with no pop-in or pop-out.
 7. **F8 Launch a game from the menu mid-spawn, as a party.** Expect no fauna leak and no
    `[Invalid Destroy]`. There is no fauna NetworkObject left to race.
-8. **F9 Tool scenes and Menu_Main before S1.** Expect no errors. The guest's lava lamp still has
-   creatures (they stay local there until S1 adds the stream).
+8. **F9 Tool scenes.** Expect no errors and fully local behaviour.
+   **F11 Menu_Main (E1-E3).** P2 joins P1's lava lamp: P2 shows P1's creatures where P1 sees them. P1 swaps with the
+   Cell Selector: the old creatures retire on both screens, and the new world's creatures swim in on both. P2 swaps:
+   the same, decided by P1. A Spawn Matrix plant that no profile lists shows on both screens.
 9. **F10 / E6 Bandwidth.** WL at cap (1,198), the full roster. Every species matches on both screens.
    Record NetDiag's per-guest download: about 61 KB/s expected (§3.1). If the host's upload is the
    limit, the levers are in §3.1: the pose rate first. Never fewer creatures.
 10. **Bees.** In Hesperides, a hive hatches a bee on P1. Expect it to appear and fly on P2.
 
 ---
+
+### 🔴 Every flora species replicates its planting; the slot is packed (protocol 51) (`claude/ecosync-s3-flora`, 2026-12-12, Yash) — REF-COMPILED (player and editor configurations, 0 errors in project code, the new test file included), EDIT-MODE TESTS NOT RUN, NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed** (`Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md` S3; the audit is `Docs/ECOSYSTEM_NETWORK_SYNC.md` §4.2).
+`FloraConfigurationSO.NetworkSynced` defaults to ON, so all 320 flora configs replicate their placement (12 did).
+`FloraNetworkSync.FloraSlotData` is packed: 21 bytes a slot instead of 33, and it now carries the planting site's up,
+whether the plant was born, and a species source ready for S2's catalog. A replicated copy stands in the server's
+attitude (the Borromean's face, the hive, the nested gyroid's frame, the snap trap's axis, a breathing crystal at
+identity), and a replicated snap-trap or sclerotium daughter is paid from her colony instead of minting a body.
+Protocol 48 → 51.
+
+**Proven without the editor.** `author_flora_sync_assets.py --check` (every config resolves to an audited class, none
+off without a reason; the C# slot size matches the priced one); `--measure`: the Lattice cell's 1,080-slot forest is
+22.7 KB on a late join (35.6 KB before). `FloraSlotDataTests` (12 tests: pack round trip, 2,000 attitudes, 2,000 ups,
+the range, the wither, Equals by reflection, the wire size through `NetworkSerialize`, the per-class attitude pin, the
+replicated daughter's budding) was written and ref-compiled (editor configuration), **not run**.
+
+**Not run.** The edit-mode tests; a Unity compile; any play. There is no editor in a cloud session.
+
+**Needs the editor** (MPPM, P1 hosts, P2 joins; each virtual player its own tag):
+1. Run `FloraSlotDataTests` in the Test Runner. Expect 12 green.
+2. Rampage I1, both players in from the start. Expect: the cactus belt and the Borromean plants stand in the same
+   places on both screens, each Borromean showing the SAME face on both (their shapes may differ: growth is local).
+3. Rampage I1, P1 plays 2 minutes, then P2 joins. Expect: P2's forest appears where P1's stands, nothing popping in
+   (each plant grows in), no `[FloraNetworkSync]` warning in either console.
+4. P1 grazes or jousts a cactus to death. Expect: it withers and drops its crystal on both screens.
+5. The lava lamp (Menu_Main, networked since S1, merged into this branch): the Breathing Crystals world through the Cell Selector, both players in. Expect: every crystal in the same
+   place and the same orientation on both screens; a bud on P1 appears on P2 beside the same parent.
+6. The lava lamp: the Swarm world through the Cell Selector, its threat grove (snap traps, sclerotia) for 3 minutes. Expect: a daughter appears on both screens and
+   P2's grove does not grow mass P1's lacks (the volume readouts stay within growth noise).
+7. A garden-bed cell (Regatta's lifeform sites): a plant rooted in a bed grows away from the bed on both screens.
+8. Solo and offline: every cell above plays exactly as before.
+9. **The lava lamp, a late joiner.** P1 sits in Menu_Main for 2 minutes (its world's forest grows), then P2 joins P1's
+   party. Expect: P2's lava lamp swaps to P1's world, then P1's plants grow in on P2's screen in the same places, the
+   same species, domain and element, each Borromean/hive/crystal turned the same way; nothing pops; no
+   `[FloraNetworkSync]` warning.
+10. **The lava lamp, a Cell Selector swap** with both players in (P1 picks, then P2 picks). Expect: the old forest
+   withers on both screens with the old world, and the new world's plants appear in the same places on both; no plant
+   of the old world is re-planted into the new one (the server empties the slot list on a swap).
+11. The lava lamp, the Spawn Matrix toy: P1 plants a species the current world's profile does not list. Expect: it
+   grows on P1 only (not nameable until S2's catalog), and P2's Spawn Matrix plants no synced flora (the client gate,
+   S2's to change). Record both; they close with S2.
+
+---
+
+### 🔴 The lava lamp is a networked cell: a guest's Menu_Main cell becomes the host's (`claude/ecosync-s1-lavalamp`, 2026-12-12, Yash) — REF-COMPILED (unity_refcompile), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
+
+**What landed** (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S1). Menu_Main's Cell (a `Cell.prefab` instance) gains, as
+scene-added components, an in-scene `NetworkObject`, `CellNetworkSync` with **Host Decides Config** on, and
+`FloraNetworkSync`. The host's config (the boot choice and every Cell Selector swap) replicates as an index into the
+cell's `CellConfigs` plus a swap epoch. A guest's cell holds its boot until the host's config arrives (10 s fallback,
+`Cell.hostConfigWaitSeconds`), and a guest whose world differs (another config, a reset, or a world grown before the
+join) retires its world and population and becomes the host's; the flora slots replay on `Cell.PopulationReady`. A
+guest's Cell Selector pick goes to the host (`RequestConfigSwap_ServerRpc`). Protocol version 49.
+
+**Proven without the editor:** `CellConfigReplicationTests` (wire round trip, Equals over every field, the guest
+rule, both authority branches) written, not run; `check_network_prefab_hashes.py` OK (the new NetworkObject's hash is
+the scene formula's); `check_console_logging.py` OK.
+
+**Not run:** a Unity compile, the edit-mode suite, any play. `Tools/Build/verify_unity.sh` was not available here.
+
+**Needs the editor** (MPPM, two players: P1 hosts, P2 joins; each with its own MPPM tag):
+0. Open Menu_Main once in edit mode and save it: Unity should keep the three added components on the Cell instance
+   and leave `GlobalObjectIdHash` at 2453043716. Expect: no missing-script warnings, the Cell inspector shows
+   NetworkObject, Cell Network Sync (Host Decides Config ticked) and Flora Network Sync.
+1. **E1** P1 in the lava lamp 2 min, picks a world with the Cell Selector, then P2 joins. Expect: P2's lava lamp
+   shows P1's world (the same config); the flora species P1 sees in the same places for species that are network
+   synced; no `[Cell 0] The host's cell config did not arrive` warning in P2's log. Fauna: S2's stream, not yet.
+2. **E2** P1 swaps the world while P2 is in. Expect: both suction the old world and grow the new one; P2 ends on P1's
+   config. Choose the SAME world again on P1 (the reset): P2 resets too.
+3. **E3** P2 picks a world with the Cell Selector. Expect: the swap starts on P1 and P2 together; P2's world never
+   changes on its own (a pick during a swap is ignored on both).
+4. **E7** Solo (a solo session, no guest) and offline (NIC pulled): Cell Selector swaps, the boot world and
+   Wanderway behave as before; no wait at boot.
 
 ### 🔴 The multiplayer debug overlay no longer searches the scene on each refresh (`claude/ecstatic-mccarthy-niktjs`, 2026-12-12, Yash) — COMPILED WITH UNITY'S ROSLYN (player and player-dev), NOT COMPILED IN UNITY, NOT PLAYED
 

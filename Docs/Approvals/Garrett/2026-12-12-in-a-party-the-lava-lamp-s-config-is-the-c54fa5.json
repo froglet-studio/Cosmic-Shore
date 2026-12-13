@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-12-in-a-party-the-lava-lamp-s-config-is-the-c54fa5",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-12T23:25:59+00:00",
+  "area": "Cell config choice and the Cell Selector (Menu_Main's lava lamp)",
+  "summary": "In a party the lava lamp's config is the host's: a guest's cell waits for the host's config (10 s fallback), rebuilds its world and population when the host swaps or on join, and its Cell Selector asks the host instead of swapping locally (RequestCellSwap now routes; the swap body moved to BeginLocalSwap). Solo, offline and every other scene unchanged. Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S1, branch claude/ecosync-s1-lavalamp.",
+  "branch": "claude/ecosync-s1-lavalamp",
+  "commit": "aae0d814e"
+}
