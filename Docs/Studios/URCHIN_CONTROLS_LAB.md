@@ -8,6 +8,122 @@
 it reached bleeding-edge) should aim and orbit on a rail. Garrett flew bleeding-edge on 2026-12-11/12 and reported the
 controls "did not work well". The lab ports the shipped rail model line for line and sets four alternatives beside it.
 
+## Round 3 (2026-12-13, branch `claude/urchin-controls-lab`)
+
+**Garrett's request:** "there should be no z offset on the camera while flying. 1d, 2d and 3d prismscapes should each
+control separately. the same controls as flying is good, but they should be 3 experiences that are tuned separately so
+they each feel right. surfaces should be fun to move around like a marble in a half pipe. rails should be fun to grind
+(they are feeling pretty good). 3d prismscapes should be as smooth of a navigation in any direction you point as we can
+take you across the prism scape forward and reverse. so rails are fast, surfaces are fun, and volumes are closer to
+flying but with a feeling like the quasicrystal or other network is helping guide you subtly."
+
+The lab opens on the **Round 3 proposal**. The **Game today** button (Controls tab) switches every round 2 and round 3
+key back to the shipped behaviour, so each experience can be compared with what bleeding-edge does.
+
+### What was built
+
+- **Camera, one per experience** (`flyCamBack/Up`, `railCamBack/Up`, `surfCamBack/Up/Gravity`, `volCamBack/Up`, game
+  units, x2.4 for the lab hull).
+  - Flying: **0 behind** (was `UrchinCameraSettingsSO.followOffset.z` 6.67), 0.83 up. The camera sits at the hull and
+    looks down your nose; the hull is hidden.
+  - The offset is smoothed in the hull's frame, not as a world position, so speed never opens a gap: 0 is really 0.
+  - Rail: the game's close distance (5). Surface: 7 behind and 3.2 up, with the up halfway between the floor and the
+    half-pipe's "up". Volume: the flying camera (0).
+- **Each dimension its own ride and its own tab**: Rail 1D, Surface 2D, Volume 3D (plus Flight, Rules, Proposals,
+  Abilities). The controls are the same everywhere (Same as flying).
+- **Rail 1D**: unchanged from round 2 ("feeling pretty good"), with its own camera.
+- **Surface 2D: the half-pipe marble** (`surfModel` 1; 0 = the game's `BlockscapeFollower`).
+  - The floor is ONE smooth surface: a weighted blend of every prism of the scape within `hpKernel` x its spacing
+    (normal = blended +Z, height = blended distance above their planes). Plates crossing it square and sheets above or
+    far below fade out softly. The normal is low-passed (`hpSmooth` 20/s).
+  - The floor you land on becomes "down" (`hpGravity` 60). It re-centres onto the floor under you at `hpBowlForget`
+    0.4/s, and only on gentle ground, so a wall holds the old "down" and gives your speed back.
+  - Momentum is carried round the curve (velocity and heading turn with the floor). Over a crest faster than `hpGrip`
+    (300 u/s²) allows, or hanging under an overhang, you get air. You land back when you come down within reach.
+  - RT pushes along your heading (`hpThrust` 70, fading to nothing at 90 u/s on your own surfaces and 70 on flora),
+    full on the floor and nothing up a wall: a pump, not a rocket. LT backs you up.
+  - Stick sideways turns the heading about the floor, and the roll turns 85% with it (`hpCarve`). The heading eases
+    onto the line you roll along, forward or fakie (`hpFace`). Stick up/down pitches the nose (your aim) only.
+  - The hull visibly rolls like a marble.
+- **Volume 3D: guided flight** (`volModel` 1; 0 = the game marble on the skin).
+  - You keep flying (the same `flyCore` as open space) at 1.15x flight speed, up to 35% faster while a line carries you.
+  - Each prism offers a LINE (a strut: one axis 3x the next), a PLANE (a thin plate), or, for a block, the bonds to its
+    nearest neighbours. This is read from the prism's scale, not its +Z.
+  - When your course (forward, or backward on LT) is within `volCone` 30 deg of a line, the network turns you onto it
+    at up to `volGuideRate` 70 deg/s (you turn at 90). It lets go 80% while you push the stick (`volYield`) and eases
+    you into a lane 3 u off the strut (`volLane`, `volLaneRate`).
+  - The felt line is low-passed (`volSmooth` 6/s) so struts sliding in and out of reach never jerk the nose.
+  - Out of every prism's reach for 0.35 s and you are flying again; A leaves.
+- **Rules** (`dimOfScape`, proposal 1): route a touch by the scape's majority dimension instead of each prism's own
+  census.
+- **Test pieces** in the garden: a half-pipe (radius 45, 320 long) and a bowl (radius 50), both declared Surface.
+  Prisms are checker-shaded so a surface reads as it slides by.
+- **Feel tab**: each experience measured on its own terms, the game today beside your numbers.
+- The Prismscapes checks now run the ride each scape starts. Hooks added: `feel()`, `ROUND3`; `state()` reports the
+  surface and volume.
+
+### Feel (headless; Feel tab; game today vs round 3)
+
+| Experience | Measure | Game today | Round 3 |
+|---|---|---|---|
+| Rail 1D | grind speed (x flight) | 3.5x | 3.5x |
+| | bend hands-off % / thumb load | 0 / 0.81 | 100 / 0.04 |
+| | over the edge / to the underside (s) | cannot / cannot | 0.9 / 1.6 |
+| Surface 2D (test half-pipe) | rock: swings, height (x radius), settles | 0, 0.10, 0.6 s | 4, 0.67, 9.3 s |
+| | pump (RT 8 s): height, air, landed back in | 1.92 (wraps onto the back of the pipe), 0, 0 | 1.24, 1, 1 |
+| | carve (RT half, stick over 6 s): on % | 100 | 100 (3 swings up the walls) |
+| | Time gyroid as your own: floor | out of reach 64%, hover error 18 u | wobble 1.9 deg/s, hover error 0.19 u |
+| Volume 3D, Time quasicrystal | guided %, bend (max), back on LT | marble on the skin (hover error 3.2) | 68%, 12 deg (25), 0.9 u |
+| Volume 3D, Time nested gyroid | guided %, bend (max), back on LT | marble, climbs the stack | 87%, 23 deg (44), 1.6 u |
+| | fastest pull turn | | 68 deg/s |
+
+### Findings
+
+1. **The flying camera has no z offset and never trails.** The offset is smoothed in the hull's frame, so speed never
+   opens a gap.
+2. **The game rides surfaces and volumes as one marble, and it is not a half-pipe.**
+   - There is no gravity: let go and you stop dead.
+   - Pumping at the lip wraps you onto the back of the pipe.
+   - On your own gyroid at 300 u/s it loses its ground prism 64% of the time.
+3. **The half-pipe marble rocks, pumps and carves**, and holds the gyroid flora steadily. Walls always give your speed
+   back because RT only pushes on the floor.
+4. **Guided flight goes where you point.**
+   - At Time it carries you 68-87% of the time, bends you 12-23 deg on average, and rides you back on LT within 2 u.
+   - It never turns you faster than you can turn yourself.
+   - The nested gyroid bends you more because you follow its curving sheets.
+5. **Rails stay the fast one** (3.5x flight).
+6. **At Space and Mass sizes the volumes need their own numbers.**
+   - The reverse ride drifts 7.5-10 u off the way you came (Space quasicrystal and nested gyroid, Mass nested gyroid).
+   - The Space nested gyroid carries you only 50% of the time.
+   - The Mass flora still read 0D or the wrong dimension (round 2).
+7. **One Space gyroid plant would give two rides.**
+   - 44% of a Space gyroid colony reads 3D. Under the game's per-prism routing, touching those prisms starts guided
+     flight and the rest the half-pipe.
+   - Routing by the scape's majority (proposal) gives the plant one ride. At Time every scape reads one dimension.
+
+**Element matrix, round 3 kernels**: Time passes on all five flora and every declared container; the planted scapes
+fail as designed. Mass and Space fail where listed above.
+
+### Checks
+
+- `verify_lab.cjs`: PASS (desktop and phone; deterministic batch; no console errors).
+- Screenshots read: first-person flight, the half-pipe mid-wall, guided flight through the quasicrystal and the nested
+  gyroid, the Feel tab, the phone layout.
+
+### Not modelled (added in round 3)
+
+- The half-pipe marble and guided flight are **lab proposals**: nothing like them is in the game yet.
+- Guided flight reads each prism's shape from its scale; the game's colliders and exact plate poses may differ.
+- The test half-pipe and bowl are lab pieces, not game content.
+
+### Decisions needed
+
+1. Is the flying camera right at 0 (first-person), or should a little distance come back?
+2. Surface: does the half-pipe feel right? Tune pull, push, grip and bowl memory, and say which to build.
+3. Volume: is the guide subtle enough (cone 30 deg, turn 70 deg/s, lane 3 u)?
+4. Should volumes be tuned per element (Space and Mass spacing is 2x Time)?
+5. Route a touch by the scape (one ride per plant) or by each prism (the game today)?
+
 ## Round 2 (2026-12-12, branch `claude/urchin-controls-lab`)
 
 **Garrett's decisions applied** (decision log, round 1): rail scheme = **Same as flying**. Round 2 opens on it. The

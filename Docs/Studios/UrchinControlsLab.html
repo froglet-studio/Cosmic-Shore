@@ -133,7 +133,7 @@
   // Prefab = Assets/_Prefabs/Spacevessels/Urchin.prefab. GVT = GunVesselTransformer.
   // Keys with no game field are marked "lab" and are proposals or lab-only conveniences.
   // =====================================================================================
-  const LAB = { name: 'Urchin Controls Lab', branch: 'claude/urchin-controls-lab', round: 2, doc: 'Docs/Studios/URCHIN_CONTROLS_LAB.md', built: 'bleeding-edge 958b436' };
+  const LAB = { name: 'Urchin Controls Lab', branch: 'claude/urchin-controls-lab', round: 3, doc: 'Docs/Studios/URCHIN_CONTROLS_LAB.md', built: 'bleeding-edge 958b436' };
   const SHIPPED = {
     scheme: 0,               // lab: which rail scheme (0 = the shipped one-thumb sphere, GVT.RailAim)
     railRollRate: 120,       // prefab GVT.railRollRate (deg/s round the rail at full stick)
@@ -190,10 +190,51 @@
     scapeOwned: 0,           // lab: 0 = flora are another domain's (HostileTerrainSpeed), 1 = they are yours
     contactDist: 1.5,        // lab: hull surface to prism box distance that counts as contact (the game uses colliders)
     floraElement: 0,         // lab: which element's flora are grown (0 Time / Charge, 1 Mass, 2 Space): their sizes differ
+    // ---- round 3 (Garrett 2026-12-13): rails, surfaces and volumes are three experiences, each tuned on its own.
+    // SHIPPED is the game today; ROUND3 below is the proposal. Camera numbers are the game's units (the lab hull is x2.4).
+    flyCamBack: 6.67,        // UrchinCameraSettingsSO followOffset.z (u behind). Garrett r3: NO z offset while flying
+    flyCamUp: 0.83,          // UrchinCameraSettingsSO followOffset.y
+    railCamBack: 5,          // riding: GVT SetNormalizedCloseCameraDistance(1) = dynamicMinDistance 5
+    railCamUp: 0.83,
+    surfCamBack: 5,          // the game rides every scape on the same close camera
+    surfCamUp: 0.83,
+    surfCamGravity: 0,       // lab: 0 = the camera's up is the floor's normal, 1 = the half-pipe's "up" (away from its gravity)
+    volCamBack: 5,
+    volCamUp: 0.83,
+    dimOfScape: 0,           // 0 = the game: each prism is routed by its OWN census; 1 = a scape is ridden as its majority dimension
+    surfModel: 0,            // 0 = the game's marble (BlockscapeFollower), 1 = the half-pipe marble (round 3)
+    hpGravity: 60,           // half-pipe: pull (u/s^2) toward the floor you landed on; slopes turn it into downhill
+    hpBowlForget: 0.4,       // half-pipe: 1/s the pull swings round to the floor under you (0 = a fixed bowl, high = no slopes)
+    hpThrust: 70,            // half-pipe: RT push (u/s^2) along your heading
+    hpTopOwn: 90,            // half-pipe: push fades to nothing at this speed on your own surfaces (gravity can go past it)
+    hpTopRival: 70,          // half-pipe: the same on flora and rival surfaces
+    hpRoll: 0.12,            // half-pipe: rolling drag (1/s); low = it keeps swinging
+    hpGrip: 300,             // half-pipe: how hard the floor holds you (u/s^2) over a crest or upside down before you fly off it
+    hpCarve: 0.85,           // half-pipe: share of a turn the roll follows at once (1 = rails, 0 = ice)
+    hpFace: 1.5,             // half-pipe: 1/s the heading eases onto the line you roll along (forward or fakie)
+    hpHover: 3,              // half-pipe: hull centre above the floor's prisms (hull 2 + 1)
+    hpHoverRate: 12,         // half-pipe: hover spring (1/s)
+    hpKernel: 1.2,           // half-pipe: floor smoothing radius, x the scape's prism spacing (the floor is a weighted blend of every prism in it)
+    hpAirMax: 3,             // half-pipe: seconds of air before you are flying again
+    hpSmooth: 20,            // half-pipe: 1/s the floor's normal follows the blended prisms (kills plate-to-plate jitter)
+    volModel: 0,             // 0 = the game's marble on a volume's skin, 1 = guided flight (round 3)
+    volSpeedMul: 1.15,       // volume: top speed x the flight top speed
+    volBoost: 0.35,          // volume: up to this much faster while a strut carries you
+    volCone: 30,             // volume: the network takes you only when you point within this many degrees of one of its lines
+    volGuideRate: 70,        // volume: the fastest it turns your nose onto that line (deg/s, at full pull)
+    volYield: 0.8,           // volume: share of the pull that lets go while you push the stick (you can always leave a line)
+    volLane: 3,              // volume: the lane sits this far off a strut's axis (u)
+    volLaneRate: 0.8,        // volume: 1/s you drift into the lane
+    volReach: 1.4,           // volume: the network is felt within this x the scape's prism spacing
+    volSmooth: 6,            // volume: 1/s the felt line changes (smooths struts sliding in and out of reach)
   };
   // Round 2 opens on Garrett's pick ("Same as flying", decision log) with the proposed assists switched on.
   const ROUND2 = { scheme: 4, curveCarry: 1, edgeMode: 1, cornerRound: 1 };
   const ASSISTS = ['curveCarry', 'edgeMode', 'edgeRollRate', 'cornerRound'];
+  // Round 3 proposal (Garrett 2026-12-13): no z offset on the flying camera; each dimension its own experience.
+  const ROUND3 = Object.assign({}, ROUND2, { flyCamBack: 0, volCamBack: 0, surfCamBack: 7, surfCamUp: 3.2, surfCamGravity: 0.5, dimOfScape: 1, surfModel: 1, volModel: 1 });
+  const R3KEYS = ['flyCamBack', 'flyCamUp', 'railCamBack', 'railCamUp', 'surfCamBack', 'surfCamUp', 'surfCamGravity', 'volCamBack', 'volCamUp', 'dimOfScape', 'surfModel', 'volModel'];
+  const CAM_K = 2.4;          // the lab hull is 2.4x the game's ball, so every camera distance is scaled by this
 
   const SCHEMES = [
     { id: 0, name: 'Shipped (as built)', short: 'Shipped', aim: 'abs', roll: 'index', face: 'release',
@@ -214,20 +255,20 @@
   ];
 
   const SPEC = [
-    ['Rail', 'railRollRate', 20, 360, 5, 'Roll round the rail (deg/s)', 'GVT.railRollRate. Full stick left/right orbits you round the rail this fast. Raise it if orbiting feels sluggish.'],
-    ['Rail', 'railRelatchBlend', 0, 1.5, 0.05, 'Re-face ease (s)', 'GVT.railRelatchBlend. How long the nose and camera take to settle on a new rail pose: on latching, and on re-picking forward.'],
-    ['Rail', 'trailInertiaRate', 1, 20, 0.5, 'Grind weight (1/s)', 'GVT.trailInertiaRate. How fast the grind chases the triggers. Lower = heavier, longer coast.'],
-    ['Rail', 'rideSpeedMul', 0.5, 1.2, 0.05, 'Ride speed x (Time)', 'TrailFollower.rideSpeedMultiplier. 0.75 at Time 0, 0.9 at Time 10.'],
-    ['Rail', 'friendlySpeed', 50, 400, 10, 'Own-trail speed (u/s)', 'TrailFollower.FriendlyTerrainSpeed. Ride speed on your team\'s prisms before the Time multiplier.'],
-    ['Rail', 'hostileSpeed', 5, 120, 5, 'Rival-trail speed (u/s)', 'TrailFollower.HostileTerrainSpeed. Ride speed on a rival\'s prisms.'],
-    ['Rail', 'endLaunchSpeedKick', 1, 2, 0.05, 'End launch kick (x)', 'GVT.endLaunchSpeedKick. Running off the end of a rail multiplies the grind speed by this.'],
-    ['Rail', 'detachSpeedDecayRate', 5, 120, 1, 'Launch bleed (u/s)', 'GVT.detachSpeedDecayRate. How fast the carried launch speed bleeds back to cruise.'],
-    ['Rail', 'facingFlipThreshold', 0.05, 0.9, 0.05, 'Facing hysteresis', 'GVT.facingFlipThreshold. Scheme "Same as flying" only: how far past broadside you must look before forward flips.'],
-    ['Rail', 'curveCarry', 0, 1, 0.05, 'Curve carry (proposal)', 'Same as flying: how much of the rail\'s own turn is carried into your nose and up each frame. 0 = the game (you steer every bend yourself), 1 = the rail swings you round its bends and twists; your stick only adds to it.'],
-    ['Rail', 'edgeMode', 0, 2, 1, 'Edge roll: 0 off, 1 carve, 2 lean', 'Same as flying: how you roll over the prism\'s edge to another face. 0 = the game (no roll on one thumb, so you cannot). 1 = CARVE: steer across the rail while moving and you roll round it toward where you point, like the marble on a surface (strongest 22 deg off the rail, none when looking along it and none past 45 deg, so aiming wide never carves). 2 = LEAN: while you look along the rail (within 35 deg), stick sideways rolls you round it and turns the nose only a quarter as much.'],
-    ['Rail', 'edgeRollRate', 30, 360, 10, 'Edge roll rate (deg/s)', 'Carve or lean: degrees round the rail per second at full effect. 120 = the rework\'s railRollRate.'],
-    ['Rail', 'cornerRound', 0, 1, 0.05, 'Round the corners (proposal)', 'How far round the prism\'s corners you ride. 0 = the game (GVT.RideSurfaceOffset: the exact box, so going over an edge lifts you 0.6 u and drops you again). 1 = a pipe of the prism\'s half-width, no bump.'],
-    ['Rail', 'rideSurfaceClearance', 0.5, 4, 0.1, 'Ride clearance (u)', 'GVT.rideSurfaceClearance: hull centre above the prism surface.'],
+    ['Rail 1D', 'railRollRate', 20, 360, 5, 'Roll round the rail (deg/s)', 'GVT.railRollRate. Full stick left/right orbits you round the rail this fast. Raise it if orbiting feels sluggish.'],
+    ['Rail 1D', 'railRelatchBlend', 0, 1.5, 0.05, 'Re-face ease (s)', 'GVT.railRelatchBlend. How long the nose and camera take to settle on a new rail pose: on latching, and on re-picking forward.'],
+    ['Rail 1D', 'trailInertiaRate', 1, 20, 0.5, 'Grind weight (1/s)', 'GVT.trailInertiaRate. How fast the grind chases the triggers. Lower = heavier, longer coast.'],
+    ['Rail 1D', 'rideSpeedMul', 0.5, 1.2, 0.05, 'Ride speed x (Time)', 'TrailFollower.rideSpeedMultiplier. 0.75 at Time 0, 0.9 at Time 10.'],
+    ['Rail 1D', 'friendlySpeed', 50, 400, 10, 'Own-trail speed (u/s)', 'TrailFollower.FriendlyTerrainSpeed. Ride speed on your team\'s prisms before the Time multiplier.'],
+    ['Rail 1D', 'hostileSpeed', 5, 120, 5, 'Rival-trail speed (u/s)', 'TrailFollower.HostileTerrainSpeed. Ride speed on a rival\'s prisms.'],
+    ['Rail 1D', 'endLaunchSpeedKick', 1, 2, 0.05, 'End launch kick (x)', 'GVT.endLaunchSpeedKick. Running off the end of a rail multiplies the grind speed by this.'],
+    ['Rail 1D', 'detachSpeedDecayRate', 5, 120, 1, 'Launch bleed (u/s)', 'GVT.detachSpeedDecayRate. How fast the carried launch speed bleeds back to cruise.'],
+    ['Rail 1D', 'facingFlipThreshold', 0.05, 0.9, 0.05, 'Facing hysteresis', 'GVT.facingFlipThreshold. Scheme "Same as flying" only: how far past broadside you must look before forward flips.'],
+    ['Rail 1D', 'curveCarry', 0, 1, 0.05, 'Curve carry (proposal)', 'Same as flying: how much of the rail\'s own turn is carried into your nose and up each frame. 0 = the game (you steer every bend yourself), 1 = the rail swings you round its bends and twists; your stick only adds to it.'],
+    ['Rail 1D', 'edgeMode', 0, 2, 1, 'Edge roll: 0 off, 1 carve, 2 lean', 'Same as flying: how you roll over the prism\'s edge to another face. 0 = the game (no roll on one thumb, so you cannot). 1 = CARVE: steer across the rail while moving and you roll round it toward where you point, like the marble on a surface (strongest 22 deg off the rail, none when looking along it and none past 45 deg, so aiming wide never carves). 2 = LEAN: while you look along the rail (within 35 deg), stick sideways rolls you round it and turns the nose only a quarter as much.'],
+    ['Rail 1D', 'edgeRollRate', 30, 360, 10, 'Edge roll rate (deg/s)', 'Carve or lean: degrees round the rail per second at full effect. 120 = the rework\'s railRollRate.'],
+    ['Rail 1D', 'cornerRound', 0, 1, 0.05, 'Round the corners (proposal)', 'How far round the prism\'s corners you ride. 0 = the game (GVT.RideSurfaceOffset: the exact box, so going over an edge lifts you 0.6 u and drops you again). 1 = a pipe of the prism\'s half-width, no bump.'],
+    ['Rail 1D', 'rideSurfaceClearance', 0.5, 4, 0.1, 'Ride clearance (u)', 'GVT.rideSurfaceClearance: hull centre above the prism surface.'],
     ['Flight', 'throttleScaler', 20, 150, 5, 'Top speed (u/s)', 'Prefab DefaultThrottleScaler. Full RT in open space.'],
     ['Flight', 'pitchScaler', 30, 240, 5, 'Pitch rate (deg/s)', 'Prefab PitchScaler. One-thumb pitch at full stick.'],
     ['Flight', 'yawScaler', 30, 240, 5, 'Yaw rate (deg/s)', 'Prefab YawScaler. One-thumb yaw at full stick.'],
@@ -241,32 +282,70 @@
     ['Proposals', 'twinYawArc', 45, 180, 5, 'Twin-stick side arc (deg)', 'Scheme Twin-stick: how far off the rail full right stick sideways looks.'],
     ['Proposals', 'twinPitchArc', 15, 90, 5, 'Twin-stick lift arc (deg)', 'Scheme Twin-stick: how far away from the rail full right stick up looks.'],
     ['Proposals', 'latchRadius', 2, 10, 0.5, 'Latch distance (lab, u)', 'Hull centre to rail axis at which you latch on. The game uses the colliders.'],
-    ['Surface', 'floraElement', 0, 2, 1, 'Flora element: 0 Time/Charge, 1 Mass, 2 Space', 'Grows every flora at that element\'s sizes (LeafSize, LatticeScale, the fitted Borromean plates). The census reads density, so the same species can read 2D at Time and 0D at Mass.'],
-    ['Surface', 'scapeOwned', 0, 1, 1, 'Flora are yours (lab)', '0: flora belong to another domain, so you roll them at HostileTerrainSpeed (20 u/s). 1: your own domain, FriendlyTerrainSpeed (300).'],
-    ['Surface', 'surfFriendly', 20, 400, 10, 'Own-surface speed (u/s)', 'Prefab BlockscapeFollower.FriendlyTerrainSpeed.'],
-    ['Surface', 'surfHostile', 5, 300, 5, 'Rival-surface speed (u/s)', 'Prefab BlockscapeFollower.HostileTerrainSpeed. Flora and other domains\' walls roll at this.'],
-    ['Surface', 'hoverHeight', 0.5, 6, 0.1, 'Hover height (u)', 'BlockscapeFollower.hoverHeight: the spring holds you this far above the ground prism along the smoothed normal.'],
-    ['Surface', 'normalTrackingRate', 0.5, 20, 0.5, 'Normal tracking (1/s)', 'BlockscapeFollower.normalTrackingRate: how fast the ridden plane turns to a new prism\'s authored normal.'],
-    ['Surface', 'hoverTrackingRate', 0.5, 20, 0.5, 'Hover spring (1/s)', 'BlockscapeFollower.hoverTrackingRate.'],
-    ['Surface', 'surfaceInertiaRate', 0.5, 20, 0.5, 'Marble grip (1/s)', 'BlockscapeFollower.surfaceInertiaRate: how fast your velocity chases where you point. Lower = more glide.'],
-    ['Surface', 'groundSearchRadiusScale', 1, 6, 0.1, 'Ground reach (x extent)', 'BlockscapeFollower.groundSearchRadiusScale: the next ground prism is looked for within this x the prism\'s largest extent, plus hover height. A gap wider than this is coasted across on the last plane.'],
-    ['Surface', 'rimWrapMargin', 0.2, 3, 0.1, 'Rim wrap margin (x rim)', 'BlockscapeFollower.rimWrapMargin: past a sheet\'s rim the floor swings round the edge over this distance.'],
-    ['Surface', 'layerClimbDeadzone', 0.05, 0.9, 0.05, 'Climb dead zone', 'BlockscapeFollower.layerClimbDeadzone: in a stack (nested gyroid), pitch the nose this far out of the sheet with a trigger held to move to the next sheet.'],
-    ['Surface', 'layerClimbFraction', 0.1, 1.5, 0.05, 'Climb speed (x)', 'BlockscapeFollower.layerClimbFraction.'],
-    ['Surface', 'censusRadiusScale', 1, 6, 0.25, 'Census radius (x extent)', 'PrismscapeTopology.CensusRadiusScale: a prism with no declared dimension counts its neighbours within this x its largest extent.'],
-    ['Surface', 'singletonBelow', 1, 10, 1, 'Singleton below', 'PrismscapeTopology.SingletonBelow: fewer neighbours than this = a lone prism, not rideable.'],
-    ['Surface', 'volumeAbove', 20, 150, 1, 'Volume above', 'PrismscapeTopology.VolumeAbove: more neighbours than this = a filled volume.'],
-    ['Surface', 'contactDist', 0.5, 5, 0.25, 'Contact distance (lab, u)', 'Hull body (radius 2) to prism box at which you latch. The game uses the colliders.'],
+    ['Rules', 'floraElement', 0, 2, 1, 'Flora element: 0 Time/Charge, 1 Mass, 2 Space', 'Grows every flora at that element\'s sizes (LeafSize, LatticeScale, the fitted Borromean plates). The census reads density, so the same species can read 2D at Time and 0D at Mass.'],
+    ['Rules', 'scapeOwned', 0, 1, 1, 'Flora are yours (lab)', '0: flora belong to another domain, so you roll them at HostileTerrainSpeed (20 u/s). 1: your own domain, FriendlyTerrainSpeed (300).'],
+    ['Surface 2D', 'surfFriendly', 20, 400, 10, 'Game marble: Own-surface speed (u/s)', 'Prefab BlockscapeFollower.FriendlyTerrainSpeed.'],
+    ['Surface 2D', 'surfHostile', 5, 300, 5, 'Game marble: Rival-surface speed (u/s)', 'Prefab BlockscapeFollower.HostileTerrainSpeed. Flora and other domains\' walls roll at this.'],
+    ['Surface 2D', 'hoverHeight', 0.5, 6, 0.1, 'Game marble: Hover height (u)', 'BlockscapeFollower.hoverHeight: the spring holds you this far above the ground prism along the smoothed normal.'],
+    ['Surface 2D', 'normalTrackingRate', 0.5, 20, 0.5, 'Game marble: Normal tracking (1/s)', 'BlockscapeFollower.normalTrackingRate: how fast the ridden plane turns to a new prism\'s authored normal.'],
+    ['Surface 2D', 'hoverTrackingRate', 0.5, 20, 0.5, 'Game marble: Hover spring (1/s)', 'BlockscapeFollower.hoverTrackingRate.'],
+    ['Surface 2D', 'surfaceInertiaRate', 0.5, 20, 0.5, 'Game marble: Marble grip (1/s)', 'BlockscapeFollower.surfaceInertiaRate: how fast your velocity chases where you point. Lower = more glide.'],
+    ['Surface 2D', 'groundSearchRadiusScale', 1, 6, 0.1, 'Game marble: Ground reach (x extent)', 'BlockscapeFollower.groundSearchRadiusScale: the next ground prism is looked for within this x the prism\'s largest extent, plus hover height. A gap wider than this is coasted across on the last plane.'],
+    ['Surface 2D', 'rimWrapMargin', 0.2, 3, 0.1, 'Game marble: Rim wrap margin (x rim)', 'BlockscapeFollower.rimWrapMargin: past a sheet\'s rim the floor swings round the edge over this distance.'],
+    ['Surface 2D', 'layerClimbDeadzone', 0.05, 0.9, 0.05, 'Game marble: Climb dead zone', 'BlockscapeFollower.layerClimbDeadzone: in a stack (nested gyroid), pitch the nose this far out of the sheet with a trigger held to move to the next sheet.'],
+    ['Surface 2D', 'layerClimbFraction', 0.1, 1.5, 0.05, 'Game marble: Climb speed (x)', 'BlockscapeFollower.layerClimbFraction.'],
+    ['Rules', 'censusRadiusScale', 1, 6, 0.25, 'Census radius (x extent)', 'PrismscapeTopology.CensusRadiusScale: a prism with no declared dimension counts its neighbours within this x its largest extent.'],
+    ['Rules', 'singletonBelow', 1, 10, 1, 'Singleton below', 'PrismscapeTopology.SingletonBelow: fewer neighbours than this = a lone prism, not rideable.'],
+    ['Rules', 'volumeAbove', 20, 150, 1, 'Volume above', 'PrismscapeTopology.VolumeAbove: more neighbours than this = a filled volume.'],
+    ['Rules', 'contactDist', 0.5, 5, 0.25, 'Contact distance (lab, u)', 'Hull body (radius 2) to prism box at which you latch. The game uses the colliders.'],
     ['Abilities', 'slipPhase', 0.2, 2, 0.1, 'Roll (A) phase (s)', 'URCHIN_REWORK.md: A on a rail lets go and phases out this long (0.6 at Time 0).'],
     ['Abilities', 'makeTrailLength', 40, 400, 10, 'Make Trail length (lab, u)', 'B lays a straight rail of your own this long ahead.'],
     ['Abilities', 'makeTrailCooldown', 0, 30, 1, 'Make Trail cooldown (s)', 'URCHIN_REWORK.md: 20 s.'],
     ['Abilities', 'snipeSpeed', 40, 300, 10, 'Snipe spike speed (u/s)', 'URCHIN_REWORK.md: 120 u/s for 3 s (360 u).'],
+    ['Flight', 'flyCamBack', 0, 10, 0.1, 'Flying camera distance (u)', 'UrchinCameraSettingsSO followOffset.z: the game sits 6.67 behind. Garrett, round 3: no z offset while flying, so the proposal is 0: the camera rides at the hull and looks down your own nose (the hull is hidden).'],
+    ['Flight', 'flyCamUp', 0, 3, 0.05, 'Flying camera height (u)', 'UrchinCameraSettingsSO followOffset.y: 0.83 above the hull centre.'],
+    ['Rail 1D', 'railCamBack', 0, 10, 0.1, 'Rail camera distance (u)', 'While riding, GVT pulls the camera to the close distance, dynamicMinDistance 5.'],
+    ['Rail 1D', 'railCamUp', 0, 3, 0.05, 'Rail camera height (u)', 'followOffset.y while riding a rail.'],
+    ['Surface 2D', 'surfModel', 0, 1, 1, 'Surface ride: 0 game marble, 1 half-pipe', '0 = the game today (BlockscapeFollower: no gravity, the trigger sets your speed, let go and you stop). 1 = the half-pipe marble (round 3): you land and the floor you landed on becomes "down"; your speed is yours to keep, slopes trade it for height and give it back, so you rock, carve and pump.'],
+    ['Surface 2D', 'hpGravity', 0, 120, 1, 'Half-pipe pull (u/s2)', 'Pull toward the floor you landed on. On a curved sheet the curve turns it into downhill, which is what rocks you back. 0 = no half-pipe (pure grip).'],
+    ['Surface 2D', 'hpBowlForget', 0, 3, 0.05, 'Bowl memory (1/s)', 'How fast "down" swings round to the floor under you. 0 = the bowl stays where you landed; 3 = it follows you (no slopes, pure grip).'],
+    ['Surface 2D', 'hpThrust', 10, 200, 5, 'Push (u/s2)', 'RT pushes you along your heading this hard (LT backs you up).'],
+    ['Surface 2D', 'hpTopOwn', 40, 300, 5, 'Push top, own (u/s)', 'Your push fades to nothing at this speed on your own surfaces. Gravity can still take you past it.'],
+    ['Surface 2D', 'hpTopRival', 20, 300, 5, 'Push top, flora / rival (u/s)', 'The same on flora and on another domain\'s surfaces (the game uses HostileTerrainSpeed 20 here).'],
+    ['Surface 2D', 'hpRoll', 0, 1, 0.01, 'Rolling drag (1/s)', 'Low = you keep rocking; high = you settle at the bottom.'],
+    ['Surface 2D', 'hpGrip', 10, 300, 5, 'Grip (u/s2)', 'How hard the floor holds you. Over a crest faster than this allows, or hanging under an overhang, you get air.'],
+    ['Surface 2D', 'hpCarve', 0, 1, 0.05, 'Carve (share)', 'When you turn, this share of your roll turns with you at once. 1 = on rails, 0 = on ice (you turn, you keep sliding).'],
+    ['Surface 2D', 'hpFace', 0, 6, 0.1, 'Face the roll (1/s)', 'Your heading eases onto the line you are rolling along, forward or backward (fakie never flips you round).'],
+    ['Surface 2D', 'hpHover', 1, 6, 0.1, 'Ride height (u)', 'Hull centre above the floor. Hull radius 2.'],
+    ['Surface 2D', 'hpHoverRate', 1, 40, 1, 'Ride spring (1/s)', ''],
+    ['Surface 2D', 'hpKernel', 0.5, 3, 0.05, 'Floor smoothing (x spacing)', 'The floor is a weighted blend of every prism within this x the scape\'s spacing, so it is one smooth surface, not a staircase of plates.'],
+    ['Surface 2D', 'hpAirMax', 0.5, 6, 0.1, 'Air before flying (s)', 'Off the floor this long and you are flying again (a half-pipe air comes back down long before).'],
+    ['Surface 2D', 'hpSmooth', 2, 60, 1, 'Floor steadiness (1/s)', 'How fast the floor\'s tilt follows the prisms under you. Lower = steadier, but it lags a tight curve.'],
+    ['Surface 2D', 'surfCamBack', 0, 12, 0.1, 'Surface camera distance (u)', 'Behind you along your heading.'],
+    ['Surface 2D', 'surfCamUp', 0, 6, 0.05, 'Surface camera height (u)', 'Lifted off the floor so you see it curve away ahead.'],
+    ['Surface 2D', 'surfCamGravity', 0, 1, 0.05, 'Camera up: floor .. half-pipe', '0 = the camera\'s up is the floor under you (the world spins as you climb a wall). 1 = the half-pipe\'s up (the horizon stays put and you see yourself go up the wall).'],
+    ['Volume 3D', 'volModel', 0, 1, 1, 'Volume ride: 0 game marble, 1 guided flight', '0 = the game today: touch a volume and you roll the marble on its skin. 1 = guided flight (round 3): you keep flying with the same controls, and the network takes you along a line whenever you point near one.'],
+    ['Volume 3D', 'volSpeedMul', 0.5, 3, 0.05, 'Top speed (x flight)', 'Inside a volume your top speed is this x the flight top speed.'],
+    ['Volume 3D', 'volBoost', 0, 1.5, 0.05, 'Current boost (x)', 'Up to this much faster while a line carries you.'],
+    ['Volume 3D', 'volCone', 5, 60, 1, 'Pull cone (deg)', 'Point within this many degrees of one of the network\'s lines and it takes you along it. Point anywhere else and you fly free.'],
+    ['Volume 3D', 'volGuideRate', 0, 240, 5, 'Pull turn (deg/s)', 'The fastest the network turns your nose onto its line, at full pull.'],
+    ['Volume 3D', 'volYield', 0, 1, 0.05, 'Pull yields to the stick', 'Share of the pull that lets go while you push the stick, so you can always leave a line.'],
+    ['Volume 3D', 'volLane', 0, 10, 0.25, 'Lane offset (u)', 'You ride this far off a strut\'s axis (or a sheet\'s plane).'],
+    ['Volume 3D', 'volLaneRate', 0, 5, 0.05, 'Lane pull (1/s)', 'How fast you drift into the lane. 0 = the network only steers.'],
+    ['Volume 3D', 'volReach', 0.5, 3, 0.05, 'Network reach (x spacing)', 'Prisms within this x the scape\'s spacing are felt. Out of every prism\'s reach for 0.35 s and you are flying again.'],
+    ['Volume 3D', 'volSmooth', 0.5, 30, 0.5, 'Pull smoothing (1/s)', 'How fast the felt line changes as struts slide in and out of reach.'],
+    ['Volume 3D', 'volCamBack', 0, 10, 0.1, 'Volume camera distance (u)', 'Closer to flying: the proposal is the flying camera (0).'],
+    ['Volume 3D', 'volCamUp', 0, 3, 0.05, 'Volume camera height (u)', ''],
+    ['Rules', 'dimOfScape', 0, 1, 1, 'Route by: 0 each prism, 1 the scape', '0 = the game: each prism is routed by its own census, so a volume\'s outer struts (fewer neighbours) read 2D and touching one rolls the surface ride. 1 = proposal: every prism of a scape starts the ride of the scape\'s majority dimension.'],
   ];
+  // Tabs appear in this order; each experience is tuned on its own tab.
+  const GROUP_ORDER = ['Flight', 'Rail 1D', 'Surface 2D', 'Volume 3D', 'Rules', 'Proposals', 'Abilities'];
+  SPEC.sort((a, b) => GROUP_ORDER.indexOf(a[0]) - GROUP_ORDER.indexOf(b[0]));
 
-  const LS_KEY = 'lab:' + LAB.name + ':P2';     // round 2 stores every number (round 1 stored the diff from shipped)
+  const LS_KEY = 'lab:' + LAB.name + ':P3';     // round 3 stores every number under a new key, so it opens on the round 3 proposal
   const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private window */ } };
-  const P = Object.assign({}, SHIPPED, ROUND2, lsGet(LS_KEY, {}));
+  const P = Object.assign({}, SHIPPED, ROUND3, lsGet(LS_KEY, {}));
   for (const k of Object.keys(P)) if (!(k in SHIPPED)) delete P[k];
   P.plantIndexRoll = 0;
 
@@ -473,7 +552,7 @@
     w.lastInp = inp;
     w.t += dt;
     if (w.clock != null && !w.done) { w.clock -= dt; if (w.clock <= 0) { w.clock = 0; w.done = true; } }
-    if (h.surf) surfStep(w, dt, inp); else if (h.ride) rideStep(w, dt, inp); else flyStep(w, dt, inp);
+    if (h.surf) (h.surf.hp ? hpStep : surfStep)(w, dt, inp); else if (h.ride) rideStep(w, dt, inp); else if (h.vol) volStep(w, dt, inp); else flyStep(w, dt, inp);
     abilities(w, dt, inp);
     stepSpikes(w, dt);
     if (w.drill === 'race' && w.gi < w.gates.length) {
@@ -490,6 +569,13 @@
   // ---- free flight: the one-thumb sphere (GVT.Pitch / Yaw / Roll with triggerThrottle on) ----
   function flyStep(w, dt, inp) {
     const h = w.h;
+    flyCore(w, dt, inp, 1);
+    layWake(w, h);
+    if (w.t >= h.phaseUntil) { tryLatch(w, inp); if (!h.ride) tryScapeLatch(w); }
+  }
+  // The one-thumb sphere's attitude and speed, shared by free flight and the guided flight inside a volume.
+  function flyCore(w, dt, inp, speedMul) {
+    const h = w.h;
     let F = fwdOf(h.q), U = upOf(h.q), R = cross(F, U);
     h.q = qNorm(qMul(qAxis(R, inp.ly * P.pitchScaler * dt * D2R), h.q));       // stick up = nose up
     U = upOf(h.q);
@@ -497,14 +583,12 @@
     F = fwdOf(h.q);
     let thr = throttleOf(inp);
     if (Math.abs(thr) < 0.02) thr = P.idleThrottle;
-    let target = thr * P.throttleScaler;
+    let target = thr * P.throttleScaler * speedMul;
     h.carry = Math.max(0, h.carry - P.detachSpeedDecayRate * dt);
     if (target < 0) h.carry = 0; else target = Math.max(target, h.carry);       // GVT.ComputeThrottleTarget: carry is a forward floor
     h.speed += (target - h.speed) * (1 - Math.exp(-P.speedRate * dt));
     if (h.carry > 0 && target === h.carry) h.speed = Math.max(h.speed, h.carry);
     h.p = add(h.p, mul(F, h.speed * dt));
-    layWake(w, h);
-    if (w.t >= h.phaseUntil) { tryLatch(w, inp); if (!h.ride) tryScapeLatch(w); }
   }
 
   function layWake(w, h) {
@@ -683,6 +767,7 @@
     const h = w.h, F = fwdOf(h.q);
     if (inp.Adown && h.ride) leaveRide(w, false, true);
     else if (inp.Adown && h.surf) leaveSurface(w, true);
+    else if (inp.Adown && h.vol) { leaveVolume(w, 'let go'); h.phaseUntil = w.t + P.slipPhase; }
     if (inp.Bdown && w.t - h.cdB >= P.makeTrailCooldown) {
       h.cdB = w.t;
       const a = add(h.p, mul(F, 14)), b = add(h.p, mul(F, 14 + P.makeTrailLength));
@@ -693,7 +778,7 @@
     if (inp.Xdown) h.xDown = w.t;
     if (inp.Xup && h.xDown >= 0) {
       const held = w.t - h.xDown; h.xDown = -1;
-      if ((h.ride || h.surf) && w.t - h.cdX >= 0.5) { h.cdX = w.t; w.spikes.push({ p: add(h.p, mul(F, 3)), v: mul(F, P.snipeSpeed), life: 3, snipe: true, charged: held >= 0.35 }); }
+      if ((h.ride || h.surf || h.vol) && w.t - h.cdX >= 0.5) { h.cdX = w.t; w.spikes.push({ p: add(h.p, mul(F, 3)), v: mul(F, P.snipeSpeed), life: 3, snipe: true, charged: held >= 0.35 }); }
     }
     if (inp.Ydown) h.yDown = w.t;
     if (inp.Yup && h.yDown >= 0) {
@@ -752,7 +837,8 @@
   // =====================================================================================
   const DIM = ['Singleton', 'Trail', 'Surface', 'Volume'];
   const DIM_SHORT = ['0D', '1D', '2D', '3D'];
-  const KERNEL = ['refused', 'rail', 'marble', 'marble'];          // GVT.TryBeginRide: 0D refused, 1D TrailFollower, 2D/3D BlockscapeFollower
+  // GVT.TryBeginRide: 0D refused, 1D TrailFollower, 2D/3D BlockscapeFollower (the game). Round 3: 2D the half-pipe, 3D guided flight.
+  const kernelOf = (dim) => ['refused', 'rail', P.surfModel >= 0.5 ? 'half-pipe' : 'marble', P.volModel >= 0.5 ? 'current' : 'marble'][dim];
   const PHI = (1 + Math.sqrt(5)) / 2;
 
   // Triply periodic minimal surfaces, in period units (u = 2 pi x / period). f = level, g = gradient.
@@ -841,12 +927,30 @@
       src: 'SkeinController.Ruins.cs: each ruin prism laid into a trail of its own', build: (rnd) => { const o = []; for (let i = 0; i < 14; i++) { const p = [(rnd() - 0.5) * 120, (rnd() - 0.5) * 50, (rnd() - 0.5) * 120]; o.push(mkPrism(p, [rnd() - 0.5, rnd() - 0.5, rnd() - 0.5], [0, 1, 0], [4, 4, 8])); } return o; } });
     out.push({ id: 'wall', row: 2, name: 'Flat wall (Trail: Surface)', expect: 2, declare: 2, dom: 'mine',
       src: 'a breach / breakwater wall, declared Surface', build: () => wallGrid(12, 8, 6, [5, 5, 1.5]) });
+    // Lab TEST PIECES (round 3): designed shapes to tune the surface ride on. Not in the game.
+    out.push({ id: 'halfpipe', row: 2, name: 'Test half-pipe (Trail: Surface)', expect: 2, declare: 2, dom: 'mine', test: true, land: [0, -45, 0],
+      src: 'lab test piece: a half-pipe, radius 45 u, 320 u long, 5 u plates with +Z into the pipe', build: () => halfPipe(45, 320, 5) });
+    out.push({ id: 'bowl', row: 2, name: 'Test bowl (Trail: Surface)', expect: 2, declare: 2, dom: 'mine', test: true, land: [0, -50, 0],
+      src: 'lab test piece: a hemisphere, radius 50 u, 5 u plates with +Z into the bowl', build: () => bowlPiece(50, 5) });
     // PLANTED defects: each must read FAIL, or the checks are blind.
     out.push({ id: 'plantTrail', row: 2, name: 'Planted: wall in a default Trail', expect: 2, declare: 1, dom: 'mine', planted: 'kernel',
       src: 'new Trail() with no Dimension: Trail.Dimension defaults to 1D (Trail.cs:26)', build: () => wallGrid(12, 8, 6, [5, 5, 1.5]) });
     out.push({ id: 'plantNormals', row: 2, name: 'Planted: gyroid with Z along the surface', expect: 2, declare: 'census', dom: 'flora', planted: 'normals',
       src: 'a shell whose prisms were posed on their bonds, not on the normal', build: (rnd) => tpms(TPMS.gyroid, T0.gyroid, rnd, true) });
     return out;
+  }
+  function halfPipe(R, L, step) {
+    const o = [], na = Math.round(Math.PI * R / step);
+    for (let x = -L / 2; x <= L / 2 + 1e-6; x += step) for (let k = 0; k <= na; k++) {
+      const th = -Math.PI / 2 + Math.PI * k / na, p = [x, -R * Math.cos(th), R * Math.sin(th)], n = norm([0, Math.cos(th), -Math.sin(th)]);
+      o.push(mkPrism(p, n, [1, 0, 0], [step, step, 1.2], { trueN: n }));
+    }
+    return o;
+  }
+  function bowlPiece(R, step) {
+    const o = [], N = Math.round(4 * Math.PI * R * R / (step * step));
+    for (let i = 0; i < N; i++) { const y = 1 - 2 * (i + 0.5) / N; if (y > 0.02) continue; const rr = Math.sqrt(1 - y * y), a = i * 2.39996, d = [Math.cos(a) * rr, y, Math.sin(a) * rr]; o.push(mkPrism(mul(d, R), mul(d, -1), [0, 1, 0], [step, step, 1.2], { trueN: mul(d, -1) })); }
+    return o;
   }
   function wallGrid(nx, ny, gap, s) { const o = []; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) o.push(mkPrism([(i - (nx - 1) / 2) * gap, (j - (ny - 1) / 2) * gap, 0], [0, 0, 1], [0, 1, 0], s, { trueN: [0, 0, 1] })); return o; }
   function gridBlock(n, gap, s) { const o = []; for (let k = 0; k < n[2]; k++) for (let j = 0; j < n[1]; j++) for (let i = 0; i < n[0]; i++) { const p = [(i - (n[0] - 1) / 2) * gap, (j - (n[1] - 1) / 2) * gap, (k - (n[2] - 1) / 2) * gap]; o.push(mkPrism(p, len(p) > 1e-6 ? norm(p) : [0, 0, 1], [0, 1, 0], s, { trueN: null })); } return o; }
@@ -927,8 +1031,21 @@
     }
     const maxExt = Math.max(...prisms.map((pr) => pr.ext)), grid = { cell: Math.max(16, maxExt * 1.5), m: new Map() };
     for (const pr of prisms) { const k = gkey(grid, pr.p); if (!grid.m.has(k)) grid.m.set(k, []); grid.m.get(k).push(pr.i); }
-    SCAPE_CACHE[el] = { el, prisms, scapes, grid, dims: null, dimKey: '' };
-    return SCAPE_CACHE[el];
+    const SC = { el, prisms, scapes, grid, dims: null, dimKey: '' };
+    // Each scape's scale for the round 3 rides: median prism extent and median nearest-neighbour spacing (a sample).
+    const med = (a) => { a.sort((x, y) => x - y); return a.length ? a[a.length >> 1] : 1; };
+    for (const sc of scapes) {
+      sc.medExt = med(sc.list.map((i) => prisms[i].ext));
+      const nnS = [], stride = Math.max(1, Math.floor(sc.list.length / 120));
+      for (let k = 0; k < sc.list.length; k += stride) {
+        const pr = prisms[sc.list[k]]; let bd = 1e9;
+        for (const j of querySphere(SC, pr.p, Math.max(sc.medExt * 3, 30), [])) if (j !== pr.i && prisms[j].sc === sc.idx) bd = Math.min(bd, len(sub(prisms[j].p, pr.p)));
+        if (bd < 1e9) nnS.push(bd);
+      }
+      sc.nn = med(nnS);
+    }
+    SCAPE_CACHE[el] = SC;
+    return SC;
   }
   function gkey(g, p) { return Math.floor(p[0] / g.cell) + ',' + Math.floor(p[1] / g.cell) + ',' + Math.floor(p[2] / g.cell); }
   // PrismSpatialIndex.QuerySphere: every prism whose centre lies within r of p (the prism itself included).
@@ -972,7 +1089,8 @@
     let best = -1, bd = 1e9;
     for (const i of cand) { const d = boxDist(SC.prisms[i], h.p); if (d < bd) { bd = d; best = i; } }
     if (best < 0 || bd > HULL_R + P.contactDist) return false;
-    const dim = D[best], sc = SC.scapes[SC.prisms[best].sc];
+    const dim = routeDim(SC, best), sc = SC.scapes[SC.prisms[best].sc];
+    if (h.surfGuard && h.surfGuard.sc === sc.idx && w.t < h.surfGuard.until) return false;
     if (dim === 0) { if (w.lastRefused !== best) { w.lastRefused = best; w.events.push({ t: w.t, e: 'refused', scape: sc.name }); } return false; }
     if (dim === 1 && sc.rail && h.reattach && h.reattach.rail === sc.rail && w.t < h.reattach.until) return false;
     if (dim === 1) {                                     // a 1D container rides as a rail along its prisms' LAID order
@@ -980,7 +1098,17 @@
       sc.rail.scape = sc;
       const n = nearestOnRail(sc.rail, h.p, w.t); attach(w, sc.rail, n.s, w.lastInp || {}); return true;
     }
+    if (dim === 3 && P.volModel >= 0.5) { if (h.vol && h.vol.sc === sc.idx) return false; enterVolume(w, sc.idx); return true; }
+    if (dim === 2 && P.surfModel >= 0.5) { if (h.vol) leaveVolume(w, 'onto a surface'); attachHalfPipe(w, best); return true; }
+    if (h.vol) leaveVolume(w, 'onto a surface');
     attachSurface(w, best); return true;
+  }
+  // Which ride a touch starts: the prism's own dimension (the game), or the scape's majority (round 3 proposal).
+  function routeDim(SC, i) { return P.dimOfScape >= 0.5 ? scapeDim(SC, SC.prisms[i].sc) : dims(SC)[i]; }
+  function scapeDim(SC, s) {
+    const D = dims(SC);
+    if (!SC.major || SC.majorKey !== SC.dimKey) { SC.majorKey = SC.dimKey; SC.major = SC.scapes.map((sc) => { const h = [0, 0, 0, 0]; for (const i of sc.list) h[D[i]]++; return h.indexOf(Math.max(...h)); }); }
+    return SC.major[s];
   }
   const orientNormal = (pr, ref) => dot(pr.z, ref) < 0 ? mul(pr.z, -1) : pr.z;   // BlockscapeFollower.OrientNormal
   function attachSurface(w, i) {
@@ -989,10 +1117,12 @@
     h.carry = 0; w.latches++;
     w.events.push({ t: w.t, e: 'surface', scape: sc.name, dim: DIM[dims(SC)[i]] });
   }
-  function leaveSurface(w, phase) {
+  function leaveSurface(w, phase, why) {
     const h = w.h, S = h.surf; if (!S) return;
-    h.speed = len(S.v); h.carry = h.speed; if (phase) h.phaseUntil = w.t + P.slipPhase;
-    w.events.push({ t: w.t, e: 'let go', scape: w.SC.scapes[w.SC.prisms[S.g].sc].name });
+    if (S.hp) { h.speed = dot(S.v, fwdOf(h.q)); h.carry = Math.max(0, h.speed); h.surfGuard = { sc: S.sc, until: w.t + 0.6 }; }
+    else { h.speed = len(S.v); h.carry = h.speed; }
+    if (phase) h.phaseUntil = w.t + P.slipPhase;
+    w.events.push({ t: w.t, e: why || 'let go', scape: w.SC.scapes[w.SC.prisms[S.g].sc].name });
     h.surf = null; h.lastLay = null;
   }
   // BlockscapeFollower.RideTheTrail under GVT.Slide's surface branch: attitude is the pilot's (the one-thumb
@@ -1070,24 +1200,191 @@
   }
 
   // =====================================================================================
+  // ROUND 3: three experiences, each its own kernel and its own numbers (Garrett 2026-12-13: "rails are fast,
+  // surfaces are fun, and volumes are closer to flying but with a feeling like the network is helping guide you").
+  // =====================================================================================
+  // Each scape's own scale: the median prism extent and the median nearest-neighbour spacing (set in buildScapes).
+  const hpRadius = (sc) => P.hpKernel * Math.max(sc.medExt, 2 * sc.nn);
+  const volRadius = (sc) => P.volReach * Math.max(sc.medExt, 2 * sc.nn);
+  const QI = [0, 0, 0, 1];
+  const smooth01 = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+  // ---- 2D: the half-pipe marble ----
+  // The floor is ONE smooth surface: a weighted blend of every prism of the scape near you (normal = blended +Z,
+  // height = blended distance above their planes). Plates crossing it square (the Borromean discs) and sheets above
+  // or far below you are not this floor.
+  const HTMP = [];
+  function hpField(SC, scIdx, p, nRef) {
+    const R = hpRadius(SC.scapes[scIdx]);
+    let N = [0, 0, 0], H = 0, Wt = 0, best = -1, bd = 1e9;
+    for (const i of querySphere(SC, p, R, HTMP)) {
+      const pr = SC.prisms[i]; if (pr.sc !== scIdx) continue;
+      const dz = dot(pr.z, nRef), z = dz < 0 ? mul(pr.z, -1) : pr.z, off = sub(p, pr.p), hh = dot(off, z);
+      const d = len(off), q = 1 - (d / R) * (d / R); if (q <= 0) continue;
+      // soft gates, so a prism fades in and out of the floor instead of popping: square-on plates and sheets above or far below count for nothing
+      const gate = smooth01(0.3, 0.6, Math.abs(dz)) * smooth01(-3, -1, hh) * (1 - smooth01(P.hpHover + R * 0.4, P.hpHover + R * 0.7, hh));
+      const wt = q * q * gate; if (wt <= 0) continue;
+      N = add(N, mul(z, wt)); H += wt * hh; Wt += wt;
+      if (d < bd) { bd = d; best = i; }
+    }
+    if (Wt < 0.02) return null;
+    return { n: norm(N), h: H / Wt, w: Wt, g: best };
+  }
+  function nearScape(SC, scIdx, p, r) { for (const i of querySphere(SC, p, r, HTMP)) if (SC.prisms[i].sc === scIdx) return true; return false; }
+  function attachHalfPipe(w, i) {
+    const h = w.h, SC = w.SC, pr = SC.prisms[i], sc = SC.scapes[pr.sc], n0 = orientNormal(pr, sub(h.p, pr.p));
+    const f = hpField(SC, pr.sc, h.p, n0), n = f ? f.n : n0, F = fwdOf(h.q);
+    let head = perpTo(F, n); head = len(head) > 1e-3 ? norm(head) : norm(perpTo(upOf(h.q), n));
+    const v = perpTo(mul(F, h.speed), n);
+    h.surf = { hp: true, sc: pr.sc, g: f ? f.g : i, n, v, head, look: 0, grav: mul(n, -1), air: false, airT: 0, t0: w.t, crossed: 0, wrap: 0,
+      height: f ? f.h : P.hpHover, swings: 0, lastSide: 0, swingAxis: len(v) > 1 ? norm(v) : head, spin: h.spin || QI, turnRate: 0 };
+    h.carry = 0; w.latches++;
+    w.events.push({ t: w.t, e: 'surface', scape: sc.name, dim: DIM[routeDim(SC, i)], kernel: 'half-pipe' });
+  }
+  function hpStep(w, dt, inp) {
+    const h = w.h, S = h.surf, SC = w.SC, sc = SC.scapes[S.sc];
+    let thr = throttleOf(inp); if (Math.abs(thr) <= P.throttleDeadband) thr = 0;
+    const owned = sc.dom === 'mine' || (sc.dom === 'flora' && P.scapeOwned >= 0.5), top = owned ? P.hpTopOwn : P.hpTopRival;
+    // Steer like flying: stick sideways turns your heading about the floor (and carves the roll with it); stick up/down
+    // pitches the nose (your aim), never the roll.
+    const yaw = -inp.lx * P.yawScaler * dt * D2R;
+    S.head = norm(qRot(qAxis(S.n, yaw), S.head));
+    S.v = qRot(qAxis(S.n, yaw * P.hpCarve), S.v);
+    S.look = clamp(S.look + inp.ly * P.pitchScaler * dt, -60, 60);
+    if (S.air) {
+      S.airT += dt;
+      S.v = add(S.v, mul(S.grav, P.hpGravity * dt));
+      h.p = add(h.p, mul(S.v, dt));
+      const f = hpField(SC, S.sc, h.p, S.n);
+      if (f && f.h <= P.hpHover + 0.75 && dot(S.v, f.n) <= 0.5) {
+        S.air = false; S.n = f.n; S.g = f.g; S.v = perpTo(S.v, f.n);
+        const hd = perpTo(S.head, f.n); S.head = len(hd) > 1e-3 ? norm(hd) : norm(perpTo(fwdOf(h.q), f.n));
+        w.events.push({ t: w.t, e: 'landed', scape: sc.name, air: +S.airT.toFixed(2) });
+      } else if (S.airT > P.hpAirMax || (!f && S.airT > 0.3 && !nearScape(SC, S.sc, h.p, 3 * hpRadius(sc)))) {
+        const vd = len(S.v) > 1 ? norm(S.v) : fwdOf(h.q);
+        h.q = qLook(vd, S.n); leaveSurface(w, false, 'flew off'); return;
+      }
+    } else {
+      const f = hpField(SC, S.sc, h.p, S.n);
+      if (!f) { S.air = true; S.airT = 0; S.airWhy = 'rim'; w.events.push({ t: w.t, e: 'air', scape: sc.name, why: 'rim' }); }
+      else {
+        // Carry the roll round the curve: velocity and heading turn with the floor (speed kept, the half-pipe's whole trick).
+        const nT = norm(qRot(qSlerp(QI, qFromTo(S.n, f.n), 1 - Math.exp(-P.hpSmooth * dt)), S.n));
+        const turn = angle(S.n, nT) * D2R, convex = dot(sub(nT, S.n), S.v) > 0, qn = qFromTo(S.n, nT);
+        S.v = qRot(qn, S.v); S.head = qRot(qn, S.head); S.n = nT; S.turnRate = turn * R2D / dt;
+        if (f.g !== S.g) { S.g = f.g; S.crossed++; }
+        // "down" re-centres only on gentle ground: on a wall it holds, so the wall gives your speed back and air comes back in
+        const lv = clamp(dot(S.n, mul(S.grav, -1)), 0, 1);
+        S.grav = norm(lerp3(S.grav, mul(S.n, -1), 1 - Math.exp(-P.hpBowlForget * lv * lv * dt)));
+        let a = mul(S.grav, P.hpGravity);
+        // the push is a pump, not a rocket: full on the floor, nothing on a wall (dot of the floor with "up"), so walls give your speed back
+        if (thr) { const along = dot(S.v, S.head) * Math.sign(thr), level = clamp(dot(S.n, mul(S.grav, -1)), 0, 1); a = add(a, mul(S.head, thr * P.hpThrust * level * clamp(1 - along / top, 0, 1))); }
+        const pull = dot(a, S.n), need = (convex ? len(S.v) * turn / dt : 0) + Math.max(0, pull);
+        if (need > P.hpGrip && len(S.v) > 2) { S.air = true; S.airT = 0; S.airWhy = pull > 0 ? 'fell' : 'crest'; w.events.push({ t: w.t, e: 'air', scape: sc.name, why: pull > 0 ? 'fell' : 'crest' }); }
+        S.v = add(S.v, mul(perpTo(a, S.n), dt));
+        S.v = perpTo(mul(S.v, Math.exp(-P.hpRoll * dt)), S.n);
+        const sp = len(S.v);
+        if (sp > 4 && P.hpFace > 0) { const vd = mul(S.v, 1 / sp), tg = dot(vd, S.head) >= 0 ? vd : mul(vd, -1); S.head = norm(qRot(qSlerp(QI, qFromTo(S.head, tg), 1 - Math.exp(-P.hpFace * dt)), S.head)); }
+        S.head = norm(perpTo(S.head, S.n));
+        h.p = add(h.p, mul(S.v, dt));
+        const f2 = hpField(SC, S.sc, h.p, S.n);
+        if (f2) { S.height = f2.h; h.p = add(h.p, mul(S.n, (P.hpHover - f2.h) * (1 - Math.exp(-P.hpHoverRate * dt)))); }
+        const side = Math.sign(dot(S.v, S.swingAxis));
+        if (sp > 3 && side) { if (S.lastSide && side !== S.lastSide) S.swings++; S.lastSide = side; }
+      }
+    }
+    const right = cross(S.head, S.n), nose = qRot(qAxis(right, S.look * D2R), S.head);
+    h.q = qLook(nose, S.n);
+    h.speed = len(S.v);
+    const sp = len(S.v); if (sp > 0.5) S.spin = qNorm(qMul(qAxis(cross(S.n, S.v), sp * dt / HULL_R), S.spin));
+    h.spin = S.spin;
+  }
+
+  // ---- 3D: guided flight ----
+  // Each prism offers the network a LINE (a strut: one axis 3x its next), a PLANE (a plate: thin), or, for a blob,
+  // the bonds to its nearest neighbours. You keep flying; when your course is within volCone of a line the network
+  // turns you onto it (smoothly, yielding to the stick) and eases you into a lane beside it.
+  function guideOf(SC, pr) {
+    if (pr.guide) return pr.guide;
+    const ax = [pr.x, pr.y, pr.z], o = [0, 1, 2].sort((a, b) => pr.s[b] - pr.s[a]), smax = pr.s[o[0]], smid = pr.s[o[1]], smin = pr.s[o[2]];
+    if (smax > 3 * smid) pr.guide = { kind: 'line', a: [ax[o[0]]] };
+    else if (smin < 0.7 * smid) pr.guide = { kind: 'plane', a: ax[o[2]] };
+    else {
+      const sc = SC.scapes[pr.sc], bonds = [];
+      for (const j of querySphere(SC, pr.p, sc.nn * 1.5, [])) { if (j === pr.i || SC.prisms[j].sc !== pr.sc) continue; const d = norm(sub(SC.prisms[j].p, pr.p)); if (!bonds.some((b) => Math.abs(dot(b, d)) > 0.95)) bonds.push(d); }
+      pr.guide = { kind: 'line', a: bonds };
+    }
+    return pr.guide;
+  }
+  const VTMP = [];
+  function volField(SC, scIdx, p, m) {
+    const R = volRadius(SC.scapes[scIdx]), cosC = Math.cos(P.volCone * D2R);
+    let T = [0, 0, 0], lane = [0, 0, 0], sw = 0, near = 0;
+    for (const i of querySphere(SC, p, R, VTMP)) {
+      const pr = SC.prisms[i]; if (pr.sc !== scIdx) continue;
+      const off = sub(p, pr.p), d = len(off), q = 1 - (d / R) * (d / R); if (q <= 0) continue;
+      const wd = q * q; near += wd;
+      const g = guideOf(SC, pr);
+      const take = (t, al, e) => {
+        const W = wd * smooth01(cosC, 1, al); if (W <= 0) return;
+        T = add(T, mul(t, W)); sw += W;
+        const de = len(e); if (de > 1e-4) lane = add(lane, mul(e, W * (P.volLane - de) / de));
+      };
+      if (g.kind === 'line') for (const a of g.a) { const c = dot(a, m); take(c >= 0 ? a : mul(a, -1), Math.abs(c), perpTo(off, a)); }
+      else { let t = perpTo(m, g.a); const al = len(t); if (al > 1e-6) take(mul(t, 1 / al), al, mul(g.a, dot(off, g.a))); }
+    }
+    const coh = sw > 0 ? len(T) / sw : 0;
+    return { T: sw > 0 && len(T) > 1e-6 ? norm(T) : null, s: coh * (1 - Math.exp(-sw / 0.5)), lane: sw > 0 ? mul(lane, 1 / sw) : [0, 0, 0], near };
+  }
+  function enterVolume(w, scIdx) {
+    const h = w.h; h.vol = { sc: scIdx, T: null, s: 0, out: 0, t0: w.t, turn: 0, near: 1 };
+    w.latches++; w.events.push({ t: w.t, e: 'volume', scape: w.SC.scapes[scIdx].name, kernel: 'current' });
+  }
+  function leaveVolume(w, why) {
+    const h = w.h; if (!h.vol) return;
+    w.events.push({ t: w.t, e: why || 'left volume', scape: w.SC.scapes[h.vol.sc].name });
+    h.surfGuard = { sc: h.vol.sc, until: w.t + 0.6 }; h.vol = null;
+  }
+  function volStep(w, dt, inp) {
+    const h = w.h, V = h.vol, SC = w.SC;
+    flyCore(w, dt, inp, P.volSpeedMul * (1 + P.volBoost * V.s));
+    const m = mul(fwdOf(h.q), h.speed < 0 ? -1 : 1), f = volField(SC, V.sc, h.p, m), k = 1 - Math.exp(-P.volSmooth * dt);
+    V.near = f.near; V.s += (f.s - V.s) * k;
+    if (f.T) V.T = V.T && dot(V.T, f.T) > 0 ? norm(lerp3(V.T, f.T, k)) : f.T;
+    V.turn = 0;
+    if (Math.abs(h.speed) > 1 && V.T && V.s > 1e-3) {
+      const stick = Math.max(Math.abs(inp.lx), Math.abs(inp.ly)), give = 1 - P.volYield * stick, ang = angle(m, V.T);
+      const step = Math.min(ang, P.volGuideRate * V.s * give * dt);
+      if (ang > 1e-3 && step > 0) { h.q = qNorm(qMul(qSlerp(QI, qFromTo(m, V.T), step / ang), h.q)); V.turn = step / dt; }
+      const L = len(f.lane), lc = L > 6 ? mul(f.lane, 6 / L) : f.lane;
+      h.p = add(h.p, mul(lc, 1 - Math.exp(-P.volLaneRate * V.s * dt)));
+    }
+    layWake(w, h);
+    if (f.near <= 0) { V.out += dt; if (V.out > 0.35) leaveVolume(w); } else V.out = 0;
+    if (w.t >= h.phaseUntil) { tryLatch(w, inp); if (!h.ride) tryScapeLatch(w); }
+  }
+
+  // =====================================================================================
   // The RULES, checked on every scape. Each row of the Prismscapes tab is one scape; each check names its rule.
   // =====================================================================================
   const RULES = [
     ['Reads as', 'DimensionOf on every prism must give the dimension the design says. A Trail container is read off its declared Dimension (a trail of one is 0D), a layered plant is 3D, anything else is counted: neighbours within 3 x the prism\'s largest extent, under 3 = 0D, over 55 = 3D, else 2D. Pass: at least 90% of prisms read as expected (a volume\'s outer skin may read 2D; both ride the same marble).'],
-    ['Kernel', 'Touching a prism starts the ride its dimension calls for: 0D is refused (you fly on), 1D slides along the trail in the order it was laid, 2D and 3D roll the marble. Pass: every prism of the scape starts the ride its design calls for.'],
-    ['Normals', 'The marble\'s floor is each prism\'s local +Z (BlockscapeFollower.OrientNormal), so a surface prism must be authored with +Z along the surface normal; a trail prism with +Z along the trail. Pass: 95% within 25 deg. Volumes have no surface to check (n/a).'],
-    ['Reach', 'The marble looks for the next ground prism within 2.5 x the prism\'s largest extent + hover height; a wider gap is coasted on the last plane. Pass: every prism has a neighbour of its own scape in reach, and the scape is one piece (islands = 1).'],
-    ['Stack', 'Layered (nested gyroid) only: each sheet prism\'s +Z points UP the stack (the climb direction is read off it), and the next sheet is within reach so pitching with a trigger climbs. Pass: 95% of sheet prisms each way.'],
-    ['Ride', 'A scripted ride: land on a central prism, hold RT, sweep the stick slowly for 6 s. Pass: never out of reach of the ground prism, hover within 1.5 u of the spring height on average over the sheet. Layered scapes also pitch into the stack: pass needs at least one climb.'],
+    ['Kernel', 'Touching a prism starts the ride its dimension calls for: 0D is refused (you fly on), 1D slides along the trail in the order it was laid. The game rolls 2D AND 3D as the same marble (BlockscapeFollower). Round 3 (Volume / Surface tabs): 2D is the half-pipe marble and 3D is guided flight. Which dimension counts is the prism\'s own (the game) or its scape\'s majority (Rules tab, proposal). Pass: every prism of the scape starts the ride its design calls for.'],
+    ['Normals', 'Both marbles take their floor from each prism\'s local +Z (BlockscapeFollower.OrientNormal; the half-pipe blends them), so a surface prism must be authored with +Z along the surface normal; a trail prism with +Z along the trail. Pass: 95% within 25 deg. Volumes: guided flight reads the prism\'s SHAPE (a strut\'s long axis, a plate\'s thin one), not its +Z (n/a).'],
+    ['Reach', 'Each ride looks for prisms within a radius: the game marble 2.5 x the prism\'s largest extent + hover height, the half-pipe its floor smoothing radius, guided flight its network reach (both x the scape\'s spacing). Pass: every prism has a neighbour of its own scape in reach, and the scape is one piece (islands = 1).'],
+    ['Stack', 'Game marble on a layered plant (nested gyroid) only: each sheet prism\'s +Z points UP the stack (the climb direction is read off it), and the next sheet is within reach so pitching with a trigger climbs. Pass: 95% of sheet prisms each way. Guided flight crosses the sheets by flying (n/a).'],
+    ['Ride', 'A scripted ride with the ride the scape starts. Game marble: hold RT and sweep the stick for 6 s; pass = never out of reach, hover within 1.5 u (layered: climbs at least once). Half-pipe: push 1.2 s, coast 6 s sweeping the stick; pass = hover within 1 u and you leave only past 0.75 of the scape\'s radius (its rim). Guided flight: 14 straight runs through it with RT held and hands off, and a ride out and back on one line; pass = guided 30% of the time or more, mean bend 30 deg or less, back within 5 u of the line.'],
   ];
+  // How far a ride looks for the next prism: the game marble's ground search, or the round 3 floor / network radius.
+  function reachOf(sc, pr) { const K = kernelOf(sc.expect); return K === 'half-pipe' ? hpRadius(sc) : K === 'current' ? volRadius(sc) : Math.max(1, pr.ext) * P.groundSearchRadiusScale + P.hoverHeight; }
   function checkScape(SC, sc) {
     const D = dims(SC), list = sc.list, n = list.length, hist = [0, 0, 0, 0];
     for (const i of list) hist[D[i]]++;
-    const expectK = KERNEL[sc.expect], out = { hist, n };
+    const expectK = kernelOf(sc.expect), out = { hist, n }, RD = list.map((i) => routeDim(SC, i));
     out.reads = 100 * hist[sc.expect] / n;
     out.readsOK = out.reads >= 90;
-    out.kernelOK = list.every((i) => KERNEL[D[i]] === expectK);
-    out.kernels = [...new Set(list.map((i) => KERNEL[D[i]]))].join(' + ');
+    out.kernelOK = RD.every((d) => kernelOf(d) === expectK);
+    out.kernels = [...new Set(RD.map(kernelOf))].join(' + ');
     // normals
     const withN = list.filter((i) => SC.prisms[i].trueN);
     if (withN.length) { const ok = withN.filter((i) => Math.abs(dot(SC.prisms[i].z, SC.prisms[i].trueN)) > Math.cos(25 * D2R)).length; out.normals = 100 * ok / withN.length; out.normalsOK = out.normals >= 95; }
@@ -1097,7 +1394,7 @@
     const parent = new Map(list.map((i) => [i, i])), find = (a) => { while (parent.get(a) !== a) { parent.set(a, parent.get(parent.get(a))); a = parent.get(a); } return a; };
     let lone = 0;
     for (const i of list) {
-      const pr = SC.prisms[i], r = Math.max(1, pr.ext) * P.groundSearchRadiusScale + P.hoverHeight; let has = false;
+      const pr = SC.prisms[i], r = reachOf(sc, pr); let has = false;
       for (const j of querySphere(SC, pr.p, r, [])) { if (j === i || SC.prisms[j].sc !== sc.idx) continue; has = true; parent.set(find(i), find(j)); }
       if (!has) lone++;
     }
@@ -1105,25 +1402,29 @@
     out.reachOK = sc.expect === 0 ? true : lone === 0 && out.islands === 1;
     if (sc.expect === 0) out.reachNote = 'n/a (0D)';
     // stack
-    if (sc.declare === 'layered') {
+    if (sc.declare === 'layered' && kernelOf(sc.expect) === 'marble') {
       const sheets = list.filter((i) => SC.prisms[i].stack % 2 === 0), top = Math.max(...sheets.map((i) => SC.prisms[i].stack));
       const up = sheets.filter((i) => dot(SC.prisms[i].z, SC.prisms[i].trueN) > 0).length;
       const nextOK = sheets.filter((i) => { const pr = SC.prisms[i]; if (pr.stack === top) return true; const r = Math.max(1, pr.ext) * P.groundSearchRadiusScale + P.hoverHeight; return querySphere(SC, pr.p, r, []).some((j) => SC.prisms[j].sc === sc.idx && SC.prisms[j].stack > pr.stack && SC.prisms[j].stack - pr.stack <= 2); }).length;
       out.stackUp = 100 * up / sheets.length; out.stackNext = 100 * nextOK / sheets.length; out.stackOK = out.stackUp >= 95 && out.stackNext >= 95;
     } else out.stackOK = true;
     out.ride = rideTest(SC, sc);
-    out.rideOK = sc.rideUncertain ? true : out.ride.ok;
-    if (sc.rideUncertain) out.ride.uncertain = true;
+    const unsure = sc.rideUncertain && out.ride.mode === 'marble';    // only the game marble reads a strut's +Z
+    out.rideOK = unsure ? true : out.ride.ok;
+    if (unsure) out.ride.uncertain = true;
     out.pass = out.readsOK && out.kernelOK && out.normalsOK && out.reachOK && out.stackOK && out.rideOK;
     return out;
   }
   // The scripted ride: a world holding only the scapes, the hull dropped onto the prism nearest the scape's centre.
   function rideTest(SC, sc) {
     const D = dims(SC);
-    if (KERNEL[D[sc.list[0]]] === 'refused' && sc.expect === 0) return { ok: true, note: 'refused, as designed' };
+    if (kernelOf(routeDim(SC, sc.list[0])) === 'refused' && sc.expect === 0) return { ok: true, note: 'refused, as designed' };
     // Land where a pilot would: a shell near its middle, a volume on its top skin.
-    const aim = sc.expect === 3 && sc.declare !== 'layered' ? add(sc.centre, [0, sc.radius, 0]) : sc.centre;
+    const aim = sc.land ? add(sc.centre, sc.land) : sc.expect === 3 && sc.declare !== 'layered' ? add(sc.centre, [0, sc.radius, 0]) : sc.centre;
     let c = sc.list[0], bd = 1e9; for (const i of sc.list) { const d = len(sub(SC.prisms[i].p, aim)); if (d < bd) { bd = d; c = i; } }
+    const K = kernelOf(routeDim(SC, c));
+    if (K === 'half-pipe') return hpRideTest(SC, sc, c);
+    if (K === 'current') return volRideTest(SC, sc);
     const res = { crossed: 0, lost: 0, hover: 0, hn: 0, n: 0, climbs: 0, mode: '', maxOut: 0 };
     const one = (pitchIn) => {
       const w = emptyWorld(3); w.SC = SC; w.drill = 'test';
@@ -1153,6 +1454,61 @@
     res.lostPct = res.n ? 100 * res.lost / res.n : 0;
     res.hoverErr = res.hn ? res.hover / res.hn : 0;
     res.ok = res.mode === 'marble' ? res.lostPct < 2 && res.hoverErr < 1.5 && (sc.declare !== 'layered' || res.climbs >= 1) : res.mode === 'rail' && sc.expect === 1;
+    return res;
+  }
+
+  // Round 3 surface ride check: land, push for 1.2 s, then coast with the stick sweeping. Pass: the floor holds you
+  // (hover error under 1 u) and you only leave it near the scape's rim.
+  function hpRideTest(SC, sc, c) {
+    const pr = SC.prisms[c], up = pr.trueN || pr.z, n = dot(up, pr.z) < 0 ? mul(pr.z, -1) : pr.z, t = norm(perpTo(pr.y, n));
+    const w = emptyWorld(3); w.SC = SC; w.drill = 'test';
+    w.h = newHull(add(pr.p, mul(n, P.hpHover + 0.3)), add(t, mul(n, -0.15))); w.h.speed = 20;
+    simStep(w, DT, {});
+    const res = { mode: '', n: 0, hover: 0, hn: 0, wob: 0, wn: 0, air: 0, swings: 0, left: null, crossed: 0, maxSpeed: 0 };
+    if (!w.h.surf) { res.mode = routeDim(SC, c) === 0 ? 'refused: the prism reads 0D' : w.h.vol ? 'guided flight (reads 3D)' : 'did not latch'; res.ok = false; return res; }
+    res.mode = w.h.surf.hp ? 'half-pipe' : 'marble';
+    let lastRate = null;
+    run(w, 7, (ww) => {
+      const S = ww.h.surf;
+      if (!S) { if (res.left == null) res.left = { t: ww.t, r: len(sub(ww.h.p, sc.centre)) / sc.radius }; return {}; }
+      res.n++;
+      if (S.air && S.airWhy !== 'rim') res.air++;
+      else if (ww.t > 0.5) { res.hover += Math.abs(S.height - P.hpHover); res.hn++; if (lastRate != null) { res.wob += Math.abs(S.turnRate - lastRate); res.wn++; } lastRate = S.turnRate; }
+      res.maxSpeed = Math.max(res.maxSpeed, ww.h.speed);
+      return ww.t < 1.2 ? { rt: 0.6, lx: 0.3 * Math.sin(ww.t * 2) } : { lx: 0.35 * Math.sin(ww.t * 0.9) };
+    });
+    if (w.h.surf) { res.swings = w.h.surf.swings; res.crossed = w.h.surf.crossed; }
+    res.hoverErr = res.hn ? res.hover / res.hn : 0; res.wobble = res.wn ? res.wob / res.wn : 0; res.airPct = res.n ? 100 * res.air / res.n : 0;
+    res.leftEarly = !!(res.left && res.left.r < 0.75);
+    res.ok = res.mode === 'half-pipe' && sc.expect === 2 && res.hoverErr < 1 && !res.leftEarly;
+    return res;
+  }
+  // Round 3 volume ride check: fly straight through from 14 directions with RT held and the stick at rest, then ride a
+  // line out and back on LT (the way out includes the coast while LT slows you). Pass: the network carries you a fair share of the time (30%), bends where you pointed
+  // by 30 deg or less on average (it guides, it does not take over), and brings you back within 5 u of the line you went out on.
+  function volRideTest(SC, sc) {
+    const res = { mode: 'current', frames: 0, guided: 0, bend: 0, bendMax: 0, turnMax: 0, rev: null, left: 0 };
+    const N = 14, sp = P.throttleScaler * P.volSpeedMul;
+    for (let k = 0; k < N; k++) {
+      const y = 1 - 2 * (k + 0.5) / N, rr = Math.sqrt(1 - y * y), a = k * 2.39996, d = [Math.cos(a) * rr, y, Math.sin(a) * rr];
+      const w = emptyWorld(3); w.SC = SC; w.drill = 'test';
+      w.h = newHull(sub(sc.centre, mul(d, sc.radius * 0.5)), d); w.h.speed = sp; enterVolume(w, sc.idx);
+      run(w, clamp(sc.radius / sp, 1, 4), (ww) => { const V = ww.h.vol; if (V) { res.frames++; if (V.s > 0.2) res.guided++; res.turnMax = Math.max(res.turnMax, V.turn); } return { rt: 1 }; });
+      const b = angle(fwdOf(w.h.q), d); res.bend += b / N; res.bendMax = Math.max(res.bendMax, b);
+    }
+    { // out and back on the line through the prism nearest the centre
+      let c = sc.list[0], bd = 1e9; for (const i of sc.list) { const dd = len(sub(SC.prisms[i].p, sc.centre)); if (dd < bd) { bd = dd; c = i; } }
+      const pr = SC.prisms[c], g = guideOf(SC, pr), dir = g.kind === 'line' && g.a.length ? g.a[0] : norm(perpTo([0.3, 1, 0.2], g.a));
+      const e = mul(norm(perpTo([0.41, 0.2, 0.89], dir)), P.volLane);
+      const w = emptyWorld(3); w.SC = SC; w.drill = 'test';
+      w.h = newHull(sub(add(pr.p, e), mul(dir, sc.radius * 0.3)), dir); w.h.speed = sp; enterVolume(w, sc.idx);
+      const out = []; run(w, 1.6, (ww) => { out.push(ww.h.p); return { rt: 1 }; });
+      let back = 0, bn = 0;
+      run(w, 3, (ww) => { if (ww.h.speed > 0) out.push(ww.h.p); else if (ww.h.speed < -5) { let m = 1e9; for (let i = 0; i < out.length; i++) m = Math.min(m, len(sub(ww.h.p, out[i]))); back += m; bn++; } return { lt: 1 }; });
+      res.rev = bn ? back / bn : 99;
+    }
+    res.guidedPct = res.frames ? 100 * res.guided / res.frames : 0;
+    res.ok = sc.expect === 3 && res.guidedPct >= 30 && res.bend <= 30 && res.rev <= 5;
     return res;
   }
 
@@ -1348,6 +1704,60 @@
   }
 
   // =====================================================================================
+  // FEEL (round 3): each experience measured on its own terms, the game today against your numbers.
+  //   Rail 1D "fast": grind speed over flight speed, and the round 2 columns.
+  //   Surface 2D "fun, a marble in a half-pipe": on the test half-pipe, rock (coast across it), pump (RT across it),
+  //     carve (RT along it, stick held fully over: you circle up the walls and back); on the gyroid flora, how steady the floor is.
+  //   Volume 3D "closer to flying, gently guided": the volume ride check on the quasicrystal and the nested gyroid.
+  // =====================================================================================
+  function withP(over, fn) { const saved = Object.assign({}, P); Object.assign(P, over); try { return fn(); } finally { Object.assign(P, saved); } }
+  function pipeRun(sc, SC, heading, secs, pilot) {
+    const w = emptyWorld(5); w.SC = SC; w.drill = 'test';
+    const bottom = add(sc.centre, sc.land), up = [0, 1, 0];
+    w.h = newHull(add(bottom, mul(up, P.hpHover + 0.2)), add(heading, [0, -0.1, 0])); w.h.speed = 60;
+    simStep(w, DT, {});
+    const R = -sc.land[1], res = { on: !!w.h.surf, peak: 0, swings: 0, settle: null, air: 0, landed: 0, flewOff: 0, frames: 0, stay: 0 };
+    let below = 0;
+    run(w, secs, (ww) => {
+      const fr = (ww.h.p[1] - bottom[1]) / R; res.peak = Math.max(res.peak, fr); res.frames++; if (ww.h.surf) res.stay++;
+      if (Math.abs(ww.h.speed) < 5) { below += DT; if (res.settle == null && below > 0.5) res.settle = +(ww.t - 0.5).toFixed(1); } else below = 0;
+      return pilot(ww);
+    });
+    for (const e of w.events) { if (e.e === 'air') res.air++; if (e.e === 'landed') res.landed++; if (e.e === 'flew off' || e.e === 'let go') res.flewOff++; }
+    res.swings = w.h.surf ? w.h.surf.swings || 0 : 0;
+    res.stayPct = 100 * res.stay / Math.max(1, res.frames);
+    return res;
+  }
+  function feelSurface() {
+    const SC = buildScapes(0), pipe = SC.scapes.find((x) => x.id === 'halfpipe'), gy = SC.scapes.find((x) => x.id === 'gyroid');
+    const rock = pipeRun(pipe, SC, [0, 0, -1], 12, () => ({}));
+    const pump = pipeRun(pipe, SC, [0, 0, -1], 8, () => ({ rt: 1 }));
+    const carve = pipeRun(pipe, SC, [1, 0, 0], 6, () => ({ rt: 0.5, lx: 1 }));
+    const ride = withP({ scapeOwned: 1 }, () => rideTest(SC, gy));
+    return { rock, pump, carve, ride };
+  }
+  function feelRail() {
+    const acc = {}, seeds = [1, 2, 3];
+    for (const sd of seeds) { const o = testsFor(sd); for (const k of ['ahead', 'load', 'handsOff', 'edge90', 'edge180', 'bob', 'exit']) acc[k] = (acc[k] || 0) + o[k] / seeds.length; }
+    acc.speedX = P.friendlySpeed * P.rideSpeedMul / P.throttleScaler;
+    return acc;
+  }
+  function feelVolume() {
+    const SC = buildScapes(0), out = {};
+    for (const id of ['quasicrystal', 'nested']) { const sc = SC.scapes.find((x) => x.id === id); out[id] = rideTest(SC, sc); }
+    return out;
+  }
+  function gameToday() { const o = { scheme: 4 }; for (const k of ASSISTS.concat(R3KEYS)) o[k] = SHIPPED[k]; return o; }
+  function feelBatch() {
+    const g = gameToday();
+    return {
+      rail: { game: withP(g, feelRail), yours: feelRail() },
+      surf: { game: withP(g, feelSurface), yours: feelSurface() },
+      vol: { game: withP(g, feelVolume), yours: feelVolume() },
+    };
+  }
+
+  // =====================================================================================
   // Live world, input devices, rendering
   // =====================================================================================
   let seed = 7, drill = lsGet('lab:' + LAB.name + ':drill', 'free'), W = makeWorld(seed, drill), best = lsGet('lab:' + LAB.name + ':best', {});
@@ -1440,10 +1850,10 @@
     const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dust, 3));
     scene.add(new THREE.Points(dg, new THREE.PointsMaterial({ color: 0x7fb8c4, size: 1.6, sizeAttenuation: true })));
     // The Urchin: a sphere of spikes with a bright nose spike so its facing reads.
-    const hull = new THREE.Group();
-    hull.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.6, 1), new THREE.MeshStandardMaterial({ color: 0x24333c, roughness: 0.4, metalness: 0.3 })));
+    const hull = new THREE.Group(), ball = new THREE.Group(), qa = new THREE.Quaternion(); hull.add(ball);
+    ball.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.6, 1), new THREE.MeshStandardMaterial({ color: 0x24333c, roughness: 0.4, metalness: 0.3 })));
     const spikeG = new THREE.ConeGeometry(0.22, 1.6, 5), spikeM = new THREE.MeshStandardMaterial({ color: 0x9fe8d8, emissive: 0x0d3a33 });
-    for (let i = 0; i < 34; i++) { const y = 1 - 2 * (i + 0.5) / 34, rr = Math.sqrt(1 - y * y), a = i * 2.39996, d = new THREE.Vector3(Math.cos(a) * rr, y, Math.sin(a) * rr); const m = new THREE.Mesh(spikeG, spikeM); m.position.copy(d.clone().multiplyScalar(2)); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); hull.add(m); }
+    for (let i = 0; i < 34; i++) { const y = 1 - 2 * (i + 0.5) / 34, rr = Math.sqrt(1 - y * y), a = i * 2.39996, d = new THREE.Vector3(Math.cos(a) * rr, y, Math.sin(a) * rr); const m = new THREE.Mesh(spikeG, spikeM); m.position.copy(d.clone().multiplyScalar(2)); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); ball.add(m); }
     const nose = new THREE.Mesh(new THREE.ConeGeometry(0.45, 3, 6), new THREE.MeshBasicMaterial({ color: 0xff5d8f })); nose.position.set(0, 0, -2.6); nose.rotation.x = -Math.PI / 2; hull.add(nose);
     scene.add(hull);
     const scope = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -360)]), new THREE.LineBasicMaterial({ color: 0x6fe0a0, transparent: true, opacity: 0.55 }));
@@ -1454,7 +1864,7 @@
     const gateG = new THREE.TorusGeometry(1, 0.06, 8, 40), gates = [];
     const tgG = new THREE.OctahedronGeometry(4), tgM = new THREE.MeshStandardMaterial({ color: 0xc8f7ff, emissive: 0x1a4a55 }), tgLit = new THREE.MeshStandardMaterial({ color: 0xc6ff5a, emissive: 0x4a7a00 }), targets = [];
     const spikeMesh = new THREE.InstancedMesh(new THREE.ConeGeometry(0.4, 4, 4), new THREE.MeshBasicMaterial({ color: 0xfff1a8 }), 400); spikeMesh.count = 0; scene.add(spikeMesh);
-    let camPos = null, camUp = new THREE.Vector3(0, 1, 0);
+    let camOff = null; const camUp = new THREE.Vector3(0, 1, 0), camFwd = new THREE.Vector3(0, 0, -1);
     // Prismscapes: one instanced mesh per scape, coloured by measured dimension or by owner.
     const unitBox = new THREE.BoxGeometry(1, 1, 1), scapeMeshes = []; let scapeKey = '', builtFor = null;
     const DIM_COL = [0x8a969c, 0x2fa9c9, 0x6fe0a0, 0xb48cff], m4 = new THREE.Matrix4(), col = new THREE.Color();
@@ -1482,7 +1892,7 @@
       const D = dims(SC), key = colourBy + SC.dimKey;
       if (key !== scapeKey) {
         scapeKey = key;
-        SC.scapes.forEach((sc, s) => { sc.list.forEach((i, k) => { col.setHex(colourBy === 'dim' ? DIM_COL[D[i]] : sc.planted ? 0xff5d8f : sc.dom === 'mine' ? 0x2fa9c9 : 0xd9a441); scapeMeshes[s].setColorAt(k, col); }); scapeMeshes[s].instanceColor.needsUpdate = true; });
+        SC.scapes.forEach((sc, s) => { sc.list.forEach((i, k) => { col.setHex(colourBy === 'dim' ? DIM_COL[D[i]] : sc.planted ? 0xff5d8f : sc.dom === 'mine' ? 0x2fa9c9 : 0xd9a441); if (k % 2) col.multiplyScalar(0.78); scapeMeshes[s].setColorAt(k, col); }); /* a checker, so you see a surface slide by */ scapeMeshes[s].instanceColor.needsUpdate = true; });
       }
     }
     const proj = new THREE.Vector3();
@@ -1523,11 +1933,21 @@
       if (h.surf) { const g = W.SC.prisms[h.surf.g]; groundBox.matrix.copy(prismMatrix(g, 1.12)); normalArrow.position.set(...h.p); normalArrow.setDirection(new THREE.Vector3(...h.surf.n)); }
       hull.position.set(h.p[0], h.p[1], h.p[2]); hull.quaternion.set(h.q[0], h.q[1], h.q[2], h.q[3]);
       scope.visible = !!h.ride && (SCHEMES[P.scheme | 0].aim !== 'scope' || h.xDown >= 0);
-      // Chase camera, UrchinCameraSettingsSO followOffset (0, 0.83, -6.67) scaled x2.4 for the lab hull; closer while riding.
-      const k = h.ride || h.surf ? 1.6 : 2.4, want = new THREE.Vector3(...add(add(h.p, mul(F, -6.67 * k)), mul(U, 0.83 * k + 2)));
-      if (!camPos) camPos = want.clone();
-      camPos.lerp(want, 1 - Math.exp(-12 / 60)); camUp.lerp(new THREE.Vector3(...U), 0.2).normalize();
-      cam.position.copy(camPos); cam.up.copy(camUp); cam.lookAt(...add(h.p, mul(F, 30)));
+      if (h.surf && h.surf.hp && h.spin) { qa.set(h.spin[0], h.spin[1], h.spin[2], h.spin[3]); ball.quaternion.copy(hull.quaternion).invert().multiply(qa); } else ball.quaternion.identity();
+      // Camera per experience (round 3): UrchinCameraSettingsSO followOffset (0, up, -back), x2.4 for the lab hull. The
+      // OFFSET is smoothed in the hull's frame, never the position, so speed never opens a gap: a distance of 0 is truly 0.
+      const mode = h.surf ? 'surf' : h.ride ? 'rail' : h.vol ? 'vol' : 'fly', back = P[mode + 'CamBack'] * CAM_K, lift = P[mode + 'CamUp'] * CAM_K;
+      let Fc = F, Uc = U;
+      if (h.surf && h.surf.hp) { Fc = h.surf.head; const gu = norm(lerp3(h.surf.n, mul(h.surf.grav, -1), P.surfCamGravity)); Uc = len(gu) > 0.5 ? gu : h.surf.n; }
+      const wantOff = new THREE.Vector3(...add(mul(Fc, -back), mul(Uc, lift)));
+      if (!camOff) { camOff = wantOff.clone(); camFwd.set(F[0], F[1], F[2]); camUp.set(Uc[0], Uc[1], Uc[2]); }
+      camOff.lerp(wantOff, 1 - Math.exp(-6 / 60));
+      camFwd.lerp(new THREE.Vector3(...F), 1 - Math.exp(-(back < 1 ? 30 : 12) / 60)).normalize();
+      camUp.lerp(new THREE.Vector3(...Uc), 0.2).normalize();
+      cam.position.set(h.p[0] + camOff.x, h.p[1] + camOff.y, h.p[2] + camOff.z); cam.up.copy(camUp);
+      const LA = mode === 'surf' ? 12 : 30;   // on a surface, look just ahead so the hull and the curve both stay in frame
+      cam.lookAt(h.p[0] + camFwd.x * LA, h.p[1] + camFwd.y * LA, h.p[2] + camFwd.z * LA);
+      hull.visible = camOff.length() > 4.5;
       while (gates.length < W.gates.length) { const g = new THREE.Mesh(gateG, new THREE.MeshBasicMaterial({ color: 0xffd36e })); scene.add(g); gates.push(g); }
       gates.forEach((g, i) => { const gt = W.gates[i]; g.visible = !!gt; if (!gt) return; g.position.set(...gt.c); g.scale.setScalar(gt.r); g.lookAt(cam.position); g.material.color.setHex(i < W.gi ? 0x2a4a40 : i === W.gi ? 0xffd36e : 0x8a7440); });
       while (targets.length < W.targets.length) { const t = new THREE.Mesh(tgG, tgM); scene.add(t); targets.push(t); }
@@ -1538,8 +1958,8 @@
       renderer.render(scene, cam);
       placeLabels();
     }
-    function clearRails() { for (const [, m] of railMeshes) scene.remove(m.mesh); railMeshes.clear(); for (const g of gates) scene.remove(g); gates.length = 0; for (const t of targets) scene.remove(t); targets.length = 0; camPos = null; }
-    return { draw, clearRails, snapCam: () => { camPos = null; } };
+    function clearRails() { for (const [, m] of railMeshes) scene.remove(m.mesh); railMeshes.clear(); for (const g of gates) scene.remove(g); gates.length = 0; for (const t of targets) scene.remove(t); targets.length = 0; camOff = null; }
+    return { draw, clearRails, snapCam: () => { camOff = null; } };
   }
   let colourBy = lsGet('lab:' + LAB.name + ':colourBy', 'dim');
   R3 = initThree();
@@ -1552,6 +1972,22 @@
     const tr = R ? mul(sampleRail(R.rail, R.s).t, R.dir) : null;
     const lines = [];
     const Su = h.surf;
+    if (Su && Su.hp) {
+      const SC = W.SC, sc = SC.scapes[Su.sc];
+      lines.push('ROLLING ' + sc.name + '   ' + h.speed.toFixed(0) + ' u/s   (half-pipe, ' + DIM[routeDim(SC, Su.g)] + ')');
+      lines.push((Su.air ? 'AIR ' + Su.airT.toFixed(1) + ' s' : 'floor ' + Su.height.toFixed(1) + ' u') + '   swings ' + Su.swings + '   slope ' + angle(Su.grav, mul(Su.n, -1)).toFixed(0) + ' deg');
+      lines.push('stick turns · RT push · LT back · A hops off · ride the walls');
+      if (padName) lines.push('pad: ' + padName.slice(0, 40));
+      return lines.join('\n');
+    }
+    if (h.vol) {
+      const sc = W.SC.scapes[h.vol.sc];
+      lines.push('IN ' + sc.name + '   ' + Math.abs(h.speed).toFixed(0) + ' u/s' + (h.speed < -1 ? ' reverse' : '') + '   (guided flight)');
+      lines.push('network pull ' + Math.round(h.vol.s * 100) + '%   turning you ' + h.vol.turn.toFixed(0) + ' deg/s');
+      lines.push('fly as always · point near a line and it carries you · LT rides it back · A leaves');
+      if (padName) lines.push('pad: ' + padName.slice(0, 40));
+      return lines.join('\n');
+    }
     if (Su) {
       const SC = W.SC, g = SC.prisms[Su.g], sc = SC.scapes[g.sc], D = dims(SC);
       lines.push('ROLLING ' + sc.name + '   ' + h.speed.toFixed(0) + ' u/s   (' + DIM[D[Su.g]] + (sc.declare === 'census' ? ', census ' + SC.census[Su.g] : sc.declare === 'layered' ? ', layered plant' : ', declared') + ')');
@@ -1593,7 +2029,7 @@
       scope: 'Rail: nose ahead · stick &#8596; roll · hold X + stick &#8597; aim · flick down = turn round',
       twin: 'Rail: left &#8596; roll · flick down = turn round · right stick looks',
       free: 'Rail: stick pitches and yaws like flying; the rail carries you' + (P.curveCarry > 0 ? ' and turns you round its bends' : '') + ((P.edgeMode | 0) === 1 ? ' · steer across it to roll over the edge' : (P.edgeMode | 0) === 2 ? ' · looking along it, stick sideways rolls you over the edge' : ''),
-    }[S.aim] + '<br>Surfaces: fly into one and roll it; aim stays yours<br>RT forward · LT reverse · A let go · B Make Trail · X Snipe · Y Burst';
+    }[S.aim] + '<br>' + (P.surfModel >= 0.5 ? 'Surfaces: a half-pipe, push with RT, turn with the stick, ride the walls' : 'Surfaces: the game marble') + '<br>' + (P.volModel >= 0.5 ? 'Volumes: fly as always; point near a line and it carries you' : 'Volumes: the game marble on the skin') + '<br>RT forward · LT reverse · A let go · B Make Trail · X Snipe · Y Burst';
   }
   function render() {
     if (R3) R3.draw();
@@ -1625,6 +2061,7 @@
     $('meta').textContent = 'round ' + LAB.round + ' · ' + SCHEMES[P.scheme | 0].short + (SCHEMES[P.scheme | 0].chosen ? ' (Garrett\'s pick' + (ASSISTS.some((k) => P[k] !== SHIPPED[k]) ? ' + assists)' : ')') : P.scheme ? ' (proposal)' : ' (as built)');
   }
   function setParam(key, v) { P[key] = v; lsSet(LS_KEY, P); refreshDiff();
+    if (key === 'surfModel' && W.h.surf) leaveSurface(W, false); if (key === 'volModel' && W.h.vol) leaveVolume(W); if (key === 'surfModel' || key === 'volModel' || key === 'dimOfScape') lastChecks = null;
     if (key === 'floraElement' && W.SC) { if (W.h.surf) leaveSurface(W, false); W.SC = buildScapes(); lastChecks = null; if (bottomShown === 'Prismscapes') showBottom('Prismscapes'); } if (key === 'scheme') { $('schemeSel').value = String(v); $('touch').querySelector('#padR').hidden = !(PLATFORM.device === 'phone' && SCHEMES[v].aim === 'twin'); if (dockShown === 'Controls') showDock('Controls'); } }
 
   for (const s of SCHEMES) { const o = document.createElement('option'); o.value = s.id; o.textContent = s.name; $('schemeSel').appendChild(o); }
@@ -1636,7 +2073,7 @@
   function goTo(id) {
     if (!W.SC) { drill = 'garden'; $('drillSel').value = drill; lsSet('lab:' + LAB.name + ':drill', drill); reset(); }
     const sc = W.SC.scapes.find((x) => x.id === id); if (!sc) return;
-    W.h = newHull(add(sc.centre, [0, 10, sc.radius + 45]), [0, -0.1, -1]); W.h.phaseUntil = W.t + 0.3; W.h.lastLay = null; W.h.layRail = null;
+    W.h = sc.land ? newHull(add(sc.centre, [0, 6, 0]), norm([0, -0.8, -1])) : newHull(add(sc.centre, [0, 10, sc.radius + 45]), [0, -0.1, -1]); W.h.phaseUntil = W.t + 0.3;   // test pieces: start over the pipe, nosing down into it W.h.lastLay = null; W.h.layRail = null;
     if (R3) R3.snapCam();
   }
   { const o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'a prismscape...'; $('goSel').appendChild(o0);
@@ -1645,7 +2082,7 @@
 
   let dockShown = '', bottomShown = '';
   const dockTabs = [{ name: 'Controls', build: controlsPanel }, ...[...new Set(SPEC.map((r) => r[0]))].map((g) => ({ name: g, build: () => sliderGroup(g) }))];
-  const bottomTabs = [{ name: 'Findings', build: findingsPanel }, { name: 'Prismscapes', build: scapesPanel }, { name: 'Scorecard', build: scorecardPanel }, { name: 'Runs', build: runsPanel }, { name: 'Decisions', build: logPanel }, { name: 'About', build: aboutPanel }];
+  const bottomTabs = [{ name: 'Findings', build: findingsPanel }, { name: 'Feel', build: feelPanel }, { name: 'Prismscapes', build: scapesPanel }, { name: 'Scorecard', build: scorecardPanel }, { name: 'Runs', build: runsPanel }, { name: 'Decisions', build: logPanel }, { name: 'About', build: aboutPanel }];
   function tabs(barId, bodyId, list, key, onShow) {
     const bar = $(barId), body = $(bodyId);
     function show(name) { for (const b of bar.children) b.setAttribute('aria-selected', String(b.dataset.name === name)); body.replaceChildren(list.find((t) => t.name === name).build()); lsSet(key, name); onShow(name); }
@@ -1657,10 +2094,11 @@
 
   function controlsPanel() {
     const box = el('div');
-    box.appendChild(el('p', 'hint', 'Round 2 opens on Garrett\'s pick, Same as flying, with the proposed assists on: the rail turns you round its bends, and steering across it rolls you over the edge. Try them on the Sweeper arc and the Helix; switch them in the Rail tab. Off a rail every scheme flies the shipped one-thumb sphere: left stick pitch and yaw, no roll, RT forward, LT reverse.'));
-    const pr2 = el('p'); const bR2 = el('button', 'btn', 'Round 2 proposal'), bGame = el('button', 'btn', 'Same as flying, game today');
-    bR2.onclick = () => { for (const k of Object.keys(ROUND2)) setParam(k, ROUND2[k]); for (const k in outputs) if (outputs[k].inp.isConnected) outputs[k].inp.value = P[k]; };
-    bGame.onclick = () => { setParam('scheme', 4); for (const k of ASSISTS) setParam(k, SHIPPED[k]); };
+    box.appendChild(el('p', 'hint', 'Round 3: the same controls everywhere (Same as flying), three experiences tuned on their own tabs. RAIL 1D is fast (round 2 assists on: it turns you round its bends, steer across it to roll over the edge). SURFACE 2D is a half-pipe marble: the floor you land on becomes down, your speed is yours, walls trade it for height and give it back. VOLUME 3D is flying: point near one of the network\'s lines and it gently carries you along it, LT rides it back. The flying camera has no z offset: it sits at the hull and looks down your nose.'));
+    const pr2 = el('p'); const bR2 = el('button', 'btn', 'Round 3 proposal'), bGame = el('button', 'btn', 'Game today');
+    const syncSliders = () => { for (const k in outputs) if (outputs[k].inp.isConnected) outputs[k].inp.value = P[k]; };
+    bR2.onclick = () => { for (const k of Object.keys(ROUND3)) setParam(k, ROUND3[k]); syncSliders(); };
+    bGame.onclick = () => { const g = gameToday(); for (const k of Object.keys(g)) setParam(k, g[k]); syncSliders(); };
     pr2.append(bR2, document.createTextNode(' '), bGame); box.appendChild(pr2);
     for (const S of [...SCHEMES].sort((a, b) => (b.chosen ? 1 : 0) - (a.chosen ? 1 : 0))) {
       const c = el('div', 'scheme'); c.setAttribute('role', 'radio'); c.setAttribute('aria-checked', String((P.scheme | 0) === S.id)); c.tabIndex = 0;
@@ -1690,6 +2128,16 @@
     return box;
   }
 
+  // Round 3: three experiences, each measured on its own terms (Feel tab; Prismscapes for every scape and element).
+  const FINDINGS3 = [
+    ['The flying camera now has no z offset, and it never trails.', 'UrchinCameraSettingsSO sits 6.67 behind (followOffset.z). Round 3 puts the flying camera AT the hull (0 behind, 0.83 up): you look down your own nose and the hull is hidden. The offset is smoothed in the hull\'s own frame, not as a world position, so speed never opens a gap behind you: 0 really is 0. Rails, surfaces and volumes each keep their own camera (Rail 1D, Surface 2D, Volume 3D tabs).', 'Felt only (Flight > Flying camera distance)'],
+    ['The game rides a surface and a volume as the same marble, and the marble is no half-pipe.', 'BlockscapeFollower has no gravity: the trigger sets your speed and letting go stops you dead (0 swings, at rest in 0.6 s across the test half-pipe). Pump at the lip and it wraps you round onto the BACK of the pipe (1.9 radii up, never leaving the floor). On your own gyroid at 300 u/s it is out of reach of its ground prism 64% of the time.', 'Feel: Surface, Game today'],
+    ['The half-pipe marble rocks, pumps and carves.', 'The floor you land on becomes "down"; the floor itself is a smooth blend of every prism near you, and momentum is carried round its curve. Let go across the test half-pipe and it rocks you 4 times (0.67 of the way up the wall) before you settle. Pump with RT and you get air off the lip and land back in (1.24 radii). Carve with the stick held over and you circle up the walls and back, 100% on. RT pushes only on the floor, not up a wall, so walls always give your speed back. On the Time gyroid flora the floor is steady (wobble 1.9 deg/s, ride height within 0.2 u).', 'Feel: Surface, Your numbers'],
+    ['Guided flight goes where you point and rides a line back on LT.', 'Inside a volume you keep flying with the same controls. Point within 30 deg of one of the network\'s lines (a strut\'s long axis, a sheet\'s plane, a block\'s bonds) and it turns you onto it at up to 70 deg/s, slower than you can turn yourself (90), and eases you into a lane 3 u off it; push the stick and it lets go. Through the Time quasicrystal: carried 68% of the time, 12 deg average from where you pointed, and LT brings you back within 0.9 u of the way you came. The nested gyroid carries you more (87%) and bends you more (23 deg): you follow its curving sheets.', 'Feel: Volume'],
+    ['Rails stay what they were: the fast one.', 'The grind on your own trail is 3.5x flight speed. With the round 2 assists the rail takes you round a bend hands-off (100%) and you roll over the edge in 0.9 s, to the underside in 1.6 s. Rails have their own camera now (the game\'s close distance, 5).', 'Feel: Rail'],
+    ['At Space and Mass sizes the volumes need their own numbers.', 'Space quasicrystal and nested gyroid, and the Mass nested gyroid: the reverse ride drifts 7.5-10 u off the way you came (Time: under 2), and the Space nested gyroid carries you only 50% of the time. Their prisms are twice as far apart, so one set of numbers does not fit every element. The Mass flora still read 0D (refused) or the wrong dimension, as in round 2.', 'Prismscapes: element matrix'],
+    ['One Space gyroid plant would give two different rides.', 'The census reads 44% of a Space gyroid colony as 3D. Under the game\'s rule (each prism routed by its own census) touching those prisms would start guided flight and the rest the half-pipe, inside one plant. Rules > Route by the scape (proposal) gives the whole plant its majority ride. At Time every scape reads one dimension, so it changes nothing there.', 'Prismscapes: Kernel (Rules > Route by, 0 vs 1)'],
+  ];
   // Round 2: what the lab measured on Garrett's pick and on the prismscapes.
   const FINDINGS2 = [
     ['On one thumb, Same as flying cannot get over the edge at all.', 'GVT.RideSurfaceOffset puts you on the face your UP points at, and the two-stick path changes that face with ROLL. The one-thumb sphere has no roll (stick = pitch and yaw), so on a rail you stay on the face you landed on. The pilot can only get round by turning broadside and pitching. Carve (steer up to 45 deg across the rail) and lean (stick sideways while looking along it) both fix it.', 'Over edge s, To underside s'],
@@ -1698,8 +2146,8 @@
     ['Carve costs a little aim; lean costs time to the underside.', 'Carve rolls you while you look across the rail, so aiming 40 deg off it while grinding drifts you round: skilled aim 1.3 s (0.9 without). Carve stops past 45 deg, so wide aims are untouched. Lean leaves aim alone (1.0 s) but only works while you look along the rail, so you drift out of it: 3.2 s to the underside against carve\'s 1.6 s.', 'Aim s, To underside s'],
     ['Mass flora are mostly unrideable; the census reads density, and Mass plates are small for their spacing.', 'Flora carry no Trail (Prism.Initialize sets it null), so all but the nested gyroid are classified by the census: neighbours within 3 x the prism\'s largest LeafSize. At Mass sizes that radius is SHORTER than the spacing for Schwarz-P (9.1 u radius, 14.7 u spacing) and Borromean (9.0 u, 11.8 u): every prism reads 0D and the Urchin is refused. The Mass gyroid reads 0D on about two prisms in three. Time / Charge reads as designed for all five.', 'Prismscapes: element matrix'],
     ['Two species read the wrong dimension at some elements.', 'Quasicrystal at Mass reads 2D, not 3D: its 14 u struts give a 42 u census radius on a 46 u lattice (about 12 neighbours). A Space gyroid colony reads 3D on 44% of its prisms: its 40 u plates give a 120 u census radius on a 25 u spacing. Both still roll the same marble, so the ride is unchanged; anything else that reads the dimension (AI, scoring, labels) sees the wrong one.', 'Prismscapes: Reads as'],
-    ['The Mass nested gyroid has gaps the marble cannot reach across.', 'Its plates are 11.5 u across but its sheets sit ~33 u apart on the sheet and ~24 u apart through the stack, while the marble looks for ground within 2.5 x 11.5 + 2 = 31 u. In the lab copy 94 prisms have no neighbour in reach and the sheet breaks into 52 islands. Uncertain: the game fits plate clearance and may shrink plates further.', 'Prismscapes: Reach (Surface > Flora element = 1)'],
-    ['The marble flies off your OWN surfaces.', 'BlockscapeFollower turns its floor round a sheet\'s rim at normalTrackingRate 5/s. At the flora\'s speed (HostileTerrainSpeed 20 u/s) that holds the sheet; at 60 u/s the rider is out of reach of its ground prism 21% of the time on a flat wall, and at your own surfaces\' 300 u/s 93%. Surface tab: normal and hover tracking at 40/s hold a sheet even at 300.', 'Prismscapes: Ride (try Surface > Own-surface speed)'],
+    ['The Mass nested gyroid has gaps the marble cannot reach across.', 'Its plates are 11.5 u across but its sheets sit ~33 u apart on the sheet and ~24 u apart through the stack, while the marble looks for ground within 2.5 x 11.5 + 2 = 31 u. In the lab copy 94 prisms have no neighbour in reach and the sheet breaks into 52 islands. Uncertain: the game fits plate clearance and may shrink plates further.', 'Prismscapes: Reach (Rules > Flora element = 1, Game today)'],
+    ['The marble flies off your OWN surfaces.', 'BlockscapeFollower turns its floor round a sheet\'s rim at normalTrackingRate 5/s. At the flora\'s speed (HostileTerrainSpeed 20 u/s) that holds the sheet; at 60 u/s the rider is out of reach of its ground prism 21% of the time on a flat wall, and at your own surfaces\' 300 u/s 93%. Surface tab: normal and hover tracking at 40/s hold a sheet even at 300.', 'Prismscapes: Ride (Game today; Surface 2D > Game marble: own-surface speed)'],
   ];
   // What reading the shipped code says is wrong. Each claim is checked by a scorecard column.
   const FINDINGS = [
@@ -1713,6 +2161,8 @@
   ];
   function findingsPanel() {
     const box = el('div');
+    box.appendChild(el('h3', null, 'Round 3: three experiences, each tuned on its own'));
+    for (const [t, why, col] of FINDINGS3) { const f = el('div', 'find'); f.appendChild(el('b', null, t)); f.appendChild(el('p', null, why)); f.appendChild(el('p', null, 'Measured by: ' + col)); box.appendChild(f); }
     box.appendChild(el('h3', null, 'Round 2: Same as flying, and the prismscapes'));
     for (const [t, why, col] of FINDINGS2) { const f = el('div', 'find'); f.appendChild(el('b', null, t)); f.appendChild(el('p', null, why)); f.appendChild(el('p', null, 'Measured by: ' + col)); box.appendChild(f); }
     box.appendChild(el('h3', null, 'Round 1: the shipped rail aim'));
@@ -1747,6 +2197,61 @@
     if (lastRows) fill(lastRows);
     return box;
   }
+  // FEEL: the three experiences, each on its own terms, the game today against your numbers.
+  let lastFeel = null;
+  const FEEL_ROWS = {
+    rail: { title: 'Rail 1D: fast, a grind that feels good', go: null, rows: [
+      ['Grind speed (x flight)', (f) => f.speedX.toFixed(1) + 'x', 'Your own trail at Time 0 over full-RT flight. Rails are the fast way.'],
+      ['Bend hands-off %', (f) => f.handsOff.toFixed(0), 'A 200 u bend with the stick at rest: % of frames the nose stays on the rail. 100 = the rail takes you round.'],
+      ['Thumb load', (f) => f.load.toFixed(2), 'Stick needed to keep the nose ahead round that bend (0 = none).'],
+      ['Over the edge s', (f) => f.edge90.toFixed(1), 'Seconds to roll onto the rail\'s side face (5 = cannot).'],
+      ['To the underside s', (f) => f.edge180.toFixed(1), 'Seconds on round to the underside (5 = cannot).'],
+      ['Edge bump u', (f) => f.bob.toFixed(2), 'How far the ride height rises and falls going round the edges.'],
+      ['Exit error deg', (f) => f.exit.toFixed(0), 'Riding off the end hands off: angle between where you then fly and the rail\'s exit line.'],
+    ] },
+    surf: { title: 'Surface 2D: fun, a marble in a half-pipe', go: 'halfpipe', rows: [
+      ['Rock: swings', (f) => String(f.rock.swings), 'Roll across the test half-pipe at 60 u/s and let go of everything: how many times it rocks you back before you settle. The game marble stops dead.'],
+      ['Rock: height (x radius)', (f) => f.rock.peak.toFixed(2), 'How far up the wall that roll takes you (1 = the lip).'],
+      ['Rock: settles after s', (f) => f.rock.settle == null ? 'never' : f.rock.settle.toFixed(1), 'When the rocking dies out at the bottom.'],
+      ['Pump: height (x radius)', (f) => f.pump.peak.toFixed(2), 'Full RT across the pipe for 8 s: how high you get (over 1 = air off the lip).'],
+      ['Pump: air, landed back in', (f) => f.pump.air + ', ' + f.pump.landed, 'Times you left the floor, and times you came back down onto it.'],
+      ['Carve: stays on %', (f) => f.carve.stayPct.toFixed(0), 'RT half, stick held fully over for 6 s: % of the time you are still riding the pipe (up the walls and round).'],
+      ['Gyroid: floor steady (wobble)', (f) => f.ride.mode === 'half-pipe' ? f.ride.wobble.toFixed(1) : f.ride.mode === 'marble' ? 'lost ' + f.ride.lostPct.toFixed(0) + '%' : f.ride.mode, 'On the Time gyroid flora (as your own): frame-to-frame change of the floor\'s turn rate, deg/s. Lower = smoother. The game marble row shows how often it is out of reach of its ground prism instead.'],
+      ['Gyroid: ride height error u', (f) => f.ride.hoverErr.toFixed(2), 'Mean distance from the ride height while on the floor.'],
+    ] },
+    vol: { title: 'Volume 3D: closer to flying, the network helps you along', go: 'quasicrystal', rows: [
+      ['Quasicrystal: guided %', (f) => f.quasicrystal.mode === 'current' ? f.quasicrystal.guidedPct.toFixed(0) : 'n/a: ' + f.quasicrystal.mode, '14 straight runs through it, RT held, hands off: % of the time a line is carrying you.'],
+      ['Quasicrystal: bend deg (max)', (f) => f.quasicrystal.mode === 'current' ? f.quasicrystal.bend.toFixed(0) + ' (' + f.quasicrystal.bendMax.toFixed(0) + ')' : 'n/a', 'How far it took you from where you pointed, on average (and the worst run). Small = you go where you point.'],
+      ['Quasicrystal: back on LT u', (f) => f.quasicrystal.mode === 'current' ? f.quasicrystal.rev.toFixed(1) : 'n/a', 'Ride a line out, pull LT: how far from the way you came you ride back.'],
+      ['Nested gyroid: guided %', (f) => f.nested.mode === 'current' ? f.nested.guidedPct.toFixed(0) : 'n/a: ' + f.nested.mode, 'The same runs through the nested gyroid (its sheets and fibres).'],
+      ['Nested gyroid: bend deg (max)', (f) => f.nested.mode === 'current' ? f.nested.bend.toFixed(0) + ' (' + f.nested.bendMax.toFixed(0) + ')' : 'n/a', ''],
+      ['Nested gyroid: back on LT u', (f) => f.nested.mode === 'current' ? f.nested.rev.toFixed(1) : 'n/a', ''],
+      ['Fastest pull turn deg/s', (f) => f.quasicrystal.mode === 'current' ? Math.max(f.quasicrystal.turnMax, f.nested.turnMax).toFixed(0) : 'n/a', 'The hardest the network ever turned your nose. Flying turns at 90.'],
+    ] },
+  };
+  function feelPanel() {
+    const box = el('div');
+    box.appendChild(el('p', 'hint', 'Garrett, round 3: rails are fast, surfaces are fun, volumes are closer to flying with the network gently guiding you. Each is its own ride with its own tab of numbers (Rail 1D, Surface 2D, Volume 3D). This measures each on its own terms, the game today beside your numbers. Fly them: Go to the test half-pipe, the bowl, the gyroid, the quasicrystal and the nested gyroid from the header.'));
+    const p = el('p'), b = el('button', 'btn primary', 'Measure the three experiences'); p.append(b, el('span', 'hint', '  headless, about a second')); box.appendChild(p);
+    const host = el('div'); box.appendChild(host);
+    const fill = (F) => {
+      host.replaceChildren();
+      for (const k of ['rail', 'surf', 'vol']) {
+        const spec = FEEL_ROWS[k], h = el('h3', null, spec.title); host.appendChild(h);
+        if (spec.go) { const g = el('button', 'btn', 'Go fly it'); g.onclick = () => goTo(spec.go); h.appendChild(document.createTextNode('  ')); h.appendChild(g); }
+        const wrap = el('div', 'scroll'), t = el('table'); wrap.appendChild(t); host.appendChild(wrap);
+        const hr = el('tr'); for (const x of ['', 'Game today', 'Your numbers']) hr.appendChild(el('th', null, x)); t.appendChild(hr);
+        for (const [lbl, fn, tip] of spec.rows) {
+          const tr = el('tr'), td0 = el('td', null, lbl); td0.title = tip; tr.appendChild(td0);
+          for (const side of ['game', 'yours']) { let v; try { v = fn(F[k][side]); } catch (e) { v = '-'; } tr.appendChild(el('td', null, v)); }
+          t.appendChild(tr);
+        }
+      }
+    };
+    b.onclick = () => { b.disabled = true; b.textContent = 'Measuring...'; setTimeout(() => { const t0 = performance.now(); lastFeel = feelBatch(); fill(lastFeel); b.disabled = false; b.textContent = 'Measure the three experiences (' + ((performance.now() - t0) / 1000).toFixed(1) + ' s)'; }, 30); };
+    if (lastFeel) fill(lastFeel);
+    return box;
+  }
   let lastChecks = null;
   function checkAllScapes(el) { const SC = buildScapes(el); return SC.scapes.map((sc) => ({ sc, r: checkScape(SC, sc) })); }
   let lastMatrix = null;
@@ -1757,12 +2262,12 @@
   }
   function scapesPanel() {
     const box = el('div');
-    const intro = el('p', 'hint', 'Every prism you can touch belongs to a prismscape, and its DIMENSION decides what touching it does: 0D is refused, 1D is a rail, 2D and 3D are rolled like a marble (a 3D volume is ridden on its skin, which is locally a 2D surface; a layered one, the nested gyroid, lets you climb through its sheets). Go to any of them from the header. Colour the prisms by: ');
+    const intro = el('p', 'hint', 'Every prism you can touch belongs to a prismscape, and its DIMENSION decides what touching it does: 0D is refused, 1D is a rail. The game rolls 2D and 3D as one marble; round 3 makes 2D the half-pipe marble and 3D guided flight (Surface 2D and Volume 3D tabs; Game today switches back). Your numbers apply to every check. Go to any of them from the header. Colour the prisms by: ');
     const cs = el('select'); for (const [v, t] of [['dim', 'measured dimension (grey 0D, blue 1D, green 2D, violet 3D)'], ['owner', 'owner (gold flora, blue yours, pink planted)']]) { const o = el('option', null, t); o.value = v; cs.appendChild(o); }
     cs.value = colourBy; cs.onchange = () => { colourBy = cs.value; lsSet('lab:' + LAB.name + ':colourBy', colourBy); };
     intro.appendChild(cs); box.appendChild(intro);
     const p = el('p'); const b = el('button', 'btn primary', 'Check every prismscape');
-    p.append(b, el('span', 'hint', '  the game\'s own rules on the lab\'s copies of them; your Surface numbers apply. Planted rows must FAIL.'));
+    p.append(b, el('span', 'hint', '  the game\'s own rules on the lab\'s copies of them; your numbers apply. Planted rows must FAIL.'));
     box.appendChild(p);
     // The element matrix first: the same five species at Time, Mass and Space sizes.
     const mh = el('h3', null, 'The flora at every element\'s sizes'); box.appendChild(mh);
@@ -1791,13 +2296,13 @@
         const tr = el('tr'), ok = (b) => b ? 'status-ok' : 'worst';
         const histTxt = r.hist.map((v, i) => v ? DIM_SHORT[i] + ' ' + Math.round(100 * v / r.n) + '%' : '').filter(Boolean).join(' · ');
         const how = sc.declare === 'census' ? 'census (no declaration)' : sc.declare === 'layered' ? 'layered plant (ILayeredPrismscape)' : sc.declare === 'each' ? 'a Trail of one per prism' : 'Trail declares ' + DIM_SHORT[sc.declare];
-        const ride = (r.ride.uncertain ? '? ' : '') + (r.ride.note || (r.ride.mode === 'marble' ? 'crossed ' + r.ride.crossed + ', lost ' + r.ride.lostPct.toFixed(0) + '%, hover err ' + r.ride.hoverErr.toFixed(2) + (sc.declare === 'layered' ? ', climbs ' + r.ride.climbs : '') : r.ride.mode === 'rail' ? 'slid as a RAIL' + (r.ride.railHop ? ', hops up to ' + r.ride.railHop.toFixed(0) + ' u' : '') : r.ride.mode)) + (r.ride.uncertain ? ' (not counted: see note)' : '');
+        const ride = (r.ride.uncertain ? '? ' : '') + (r.ride.note || (r.ride.mode === 'half-pipe' ? 'half-pipe: hover err ' + r.ride.hoverErr.toFixed(2) + ', wobble ' + r.ride.wobble.toFixed(1) + ', air ' + r.ride.airPct.toFixed(0) + '%' + (r.ride.left ? ', rolled off the rim at ' + r.ride.left.r.toFixed(2) + ' radii' : '') : r.ride.mode === 'current' ? 'guided ' + r.ride.guidedPct.toFixed(0) + '%, bend ' + r.ride.bend.toFixed(0) + ' deg (max ' + r.ride.bendMax.toFixed(0) + '), back along the line ' + r.ride.rev.toFixed(1) + ' u' : r.ride.mode === 'marble' ? 'crossed ' + r.ride.crossed + ', lost ' + r.ride.lostPct.toFixed(0) + '%, hover err ' + r.ride.hoverErr.toFixed(2) + (sc.declare === 'layered' ? ', climbs ' + r.ride.climbs : '') : r.ride.mode === 'rail' ? 'slid as a RAIL' + (r.ride.railHop ? ', hops up to ' + r.ride.railHop.toFixed(0) + ' u' : '') : r.ride.mode)) + (r.ride.uncertain ? ' (not counted: see note)' : '');
         const cells = [
           [sc.name + ' (' + r.n + ')', ''], [DIM_SHORT[sc.expect] + ' ' + DIM[sc.expect], ''], [how, 'hint'],
           [histTxt, ok(r.readsOK)], [r.kernels, ok(r.kernelOK)],
           [r.normals == null ? 'n/a' : r.normals.toFixed(0) + '% on the normal', ok(r.normalsOK)],
           [r.reachNote || (r.islands + ' island' + (r.islands > 1 ? 's' : '') + (r.lone ? ', ' + r.lone + ' out of reach' : '')), ok(r.reachOK)],
-          [r.stackUp == null ? '' : r.stackUp.toFixed(0) + '% up, ' + r.stackNext.toFixed(0) + '% next in reach', ok(r.stackOK)],
+          [r.stackUp == null ? (sc.declare === 'layered' ? 'n/a (guided flight crosses sheets)' : '') : r.stackUp.toFixed(0) + '% up, ' + r.stackNext.toFixed(0) + '% next in reach', ok(r.stackOK)],
           [ride, ok(r.rideOK)],
         ];
         for (const [v, c] of cells) tr.appendChild(el('td', c, v));
@@ -1865,6 +2370,7 @@
   function aboutPanel() {
     const box = el('div');
     box.appendChild(el('p', null, LAB.name + ' · round ' + LAB.round + ' · ' + LAB.branch + ' · write-up ' + LAB.doc + ' · numbers read from ' + LAB.built + '.'));
+    box.appendChild(el('p', null, 'Round 3 (Garrett): no z offset on the flying camera, and rails, surfaces and volumes become three experiences tuned on their own: rails fast, surfaces a half-pipe marble, volumes flight the network gently guides. Each has its own tab of numbers and its own camera, and the Feel tab measures each on its own terms.'));
     box.appendChild(el('p', null, 'Round 1 decided the rail scheme: Same as flying (Garrett). Round 2 decides two assists for it on a 1D rail (curve carry; carve or lean over the edge) and checks that the game\'s 2D and 3D prismscapes respect the dimension rules the Urchin rides by. Drills follow the element rule: Time is a race, Space destruction (Snipe crystals), Mass creation (ride the trail you laid). Charge (a dogfight) is NOT built: Burst has no aim to test.'));
     const ul = el('ul', 'hint');
     for (const t of [
@@ -1873,7 +2379,9 @@
       'The spatial index holds only prismscape prisms: rail prisms are not in it, so a marble never hops from a surface onto a rail here (in the game QuerySphere returns every prism).',
       'Riding a surface does not grow, restore or steal prisms (the payoff), and no prism withers or moves.',
       'Free-flight speed uses a lab exponential chase, not StepTowardTarget; boost, drift and impacts are absent.',
-      'The camera is a lab chase camera from UrchinCameraSettingsSO\'s offset; CameraManager\'s smoothing and close-distance zoom are approximated.',
+      'The camera is a lab camera from UrchinCameraSettingsSO\'s offset, one per experience; CameraManager\'s smoothing and close-distance zoom are approximated. Its offset is smoothed in the hull\'s frame, so it never trails at speed.',
+      'The half-pipe marble and guided flight are LAB PROPOSALS: nothing like them is in the game yet. The game today rolls 2D and 3D as one marble (BlockscapeFollower, the "Game today" button). Guided flight reads each prism\'s shape from its scale; the game\'s colliders and the exact plate poses may differ.',
+      'The test half-pipe and bowl are lab pieces for tuning the surface ride, not game content.',
       'The scripted pilots know each scheme perfectly (skilled) or with a 0.2 s reaction and wobble (rookie). They are not the game\'s AIPilot.',
       'The rails here are a stand-in course, not Skein, Regatta or Brood Rush.',
     ]) ul.appendChild(el('li', null, t));
@@ -1905,11 +2413,12 @@
     LAB, SHIPPED, SPEC, P, PLATFORM, VARIANTS, SCHEMES, COLS,
     set manualClock(v) { manualClock = !!v; }, get manualClock() { return manualClock; },
     tick(dt, n, raw) { dt = dt || DT; n = n || 1; for (let i = 0; i < n; i++) simStep(W, dt, raw || {}); render(); },
-    reset, runBatch, setParam, record, testsFor, goTo,
+    reset, runBatch, setParam, record, testsFor, goTo, ROUND3,
+    feel: () => feelBatch(),
     elementMatrix: () => elementMatrix().map((row) => ({ flora: row.name, expect: DIM_SHORT[row.expect], cells: row.cells.map((r) => r.hist.map((v, i) => v ? DIM_SHORT[i] + ':' + v : '').filter(Boolean).join(' ') + (r.pass ? ' PASS' : ' FAIL')) })),
     checkScapes: (el) => checkAllScapes(el).map(({ sc, r }) => ({ scape: sc.name, planted: !!sc.planted, expect: DIM_SHORT[sc.expect], reads: r.hist.map((v, i) => v ? DIM_SHORT[i] + ':' + v : '').filter(Boolean).join(' '), kernel: r.kernels, kernelOK: r.kernelOK, normals: r.normals == null ? null : +r.normals.toFixed(0), islands: r.islands, lone: r.lone, stack: r.stackUp == null ? null : [+r.stackUp.toFixed(0), +r.stackNext.toFixed(0)], ride: r.ride, pass: r.pass })),
     score: () => ({ drill: W.drill, score: drillScore(W), t: +W.t.toFixed(2), latches: W.latches, railMeters: Math.round(W.railMeters) }),
-    state: () => ({ t: W.t, seed, drill: W.drill, riding: !!W.h.ride, surface: W.h.surf ? { g: W.h.surf.g, stack: W.h.surf.stack, crossed: W.h.surf.crossed } : null, p: W.h.p.slice(), speed: W.h.speed, events: W.events.slice(-10) }),
+    state: () => ({ t: W.t, seed, drill: W.drill, riding: !!W.h.ride, surface: W.h.surf ? { g: W.h.surf.g, hp: !!W.h.surf.hp, air: !!W.h.surf.air, swings: W.h.surf.swings, stack: W.h.surf.stack, crossed: W.h.surf.crossed } : null, volume: W.h.vol ? { sc: W.h.vol.sc, pull: +W.h.vol.s.toFixed(2) } : null, p: W.h.p.slice(), speed: W.h.speed, events: W.events.slice(-10) }),
   };
 }
 </script>
