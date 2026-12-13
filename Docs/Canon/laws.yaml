@@ -176,6 +176,7 @@ laws:
       - {id: lore:artifact, at: '2026-12-09', says: 'An artifact works on any vessel and transforms the payload.'}
       - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08', says: 'Full Release IA: pilots give a qualitative change, artifacts a quantitative change, chosen per vessel class in the Hangar.'}
       - {id: f:Docs/Lore/HyperSea/ETHERION_LAWS.md, at: '2026-11-01', says: 'The laws are the same everywhere; a mode changes the terrain (gradients, channels, doors), never the vessel.'}
+      - {id: f:Docs/BeforeTheSky/README.md, at: '2026-12-13', says: 'Before the Sky vessels carry their own kit of four (Mass, Time, Space, Charge); its modes are the same five places.'}
     governs: [L:arc.squad, lore:artifact, lore:callsign, f:Docs/claude/LOCKED_RULES.md, lore:etherion-laws]
 
   - id: law:hud-promise
@@ -217,6 +218,7 @@ laws:
       - {id: lore:domains, at: '2026-12-09', says: 'Ruby is freedom, Gold commerce, Jade order; a pilot''s gear is trimmed in the domain colour.'}
       - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08', says: 'The faction types are laid out in three bands that are exactly today''s three domains.'}
       - {id: notion:28840e33b3f580569e1ac76bef723f68, at: '2026-04-02', says: 'Faction Design Document: how Jade, Ruby and Gold cultures choose leaders.'}
+      - {id: f:Docs/BeforeTheSky/README.md, at: '2026-12-13', says: 'Before the Sky has the same domains and very similar if not the same factions, with a planetside presence on Tumult.'}
     governs: [lore:domains, lore:factions, f:Docs/VesselModels/COLOR_DOMAINS.md, f:Docs/UI_COLOR_RULES.md]
 
   - id: law:faction-is-its-work
