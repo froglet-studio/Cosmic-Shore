@@ -49,11 +49,7 @@ const face = (p, cls = '') => `<span class="av ${cls}" style="--h:${hue(p.id || 
 const tag = (name) => `<span class="role ${roleClass(name)}">${esc(name || 'Guest')}</span>`;
 
 async function loadMe() {
-  if (PREVIEW) { // who you are in the preview is picked with "See it as" (pvSwitch below)
-    const r = ROLE_NAME[FA.previewRole] ? FA.previewRole : FA.previewRole === 'guest' ? 'guest' : 'initiate';
-    ME.m = r === 'guest' ? { userId: 'guest', name: 'Guest', guest: true, member: false, preview: true }
-      : { userId: 'you', name: 'You', username: 'you', roleName: ROLE_NAME[r], atlasRole: r, member: r !== 'view', frog: r === 'initiate', preview: true };
-  }
+  if (PREVIEW) ME.m = { userId: 'you', name: 'You', username: 'you', roleName: 'Frog', atlasRole: 'initiate', member: true, frog: true, preview: true };
   else { try { ME.m = await api('api/me'); } catch (_) { ME.m = null; } }
   renderMe();
   if (ME.m && ME.m.member) live();
@@ -61,33 +57,12 @@ async function loadMe() {
 function renderMe() {
   const m = ME.m, box = $('#me'); if (!box) return;
   if (!m) { box.innerHTML = ''; return; }
-  if (m.guest) { box.innerHTML = `<span class="who">${face({ id: 'guest', name: 'Guest' }, 'g')}<span><b>Guest</b><small>Looking around</small></span></span>${PREVIEW ? '' : `<a class="btn" href="${esc(BASE + 'signin?back=' + encodeURIComponent(location.pathname))}">Sign in</a>`}`; pvSwitch(box); return; }
+  if (m.guest) { box.innerHTML = `<span class="who">${face({ id: 'guest', name: 'Guest' }, 'g')}<span><b>Guest</b><small>Looking around</small></span></span><a class="btn" href="${esc(BASE + 'signin?back=' + encodeURIComponent(location.pathname))}">Sign in</a>`; return; }
   box.innerHTML = `<button class="who" type="button" aria-haspopup="true" aria-expanded="false">${face({ id: m.userId, name: m.name })}<span><b>${esc(m.name)}</b>${tag(m.roleName)}</span></button>
     <div class="menu" hidden><div class="cap">Signed in${m.username ? ' as @' + esc(m.username) : ''}</div><button type="button" data-p="people">People and roles</button>${PREVIEW ? '' : `<a href="${esc(BASE + 'auth/out')}">Sign out</a>`}</div>`;
   const b = box.querySelector('.who'), menu = box.querySelector('.menu');
   b.onclick = (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; b.setAttribute('aria-expanded', !menu.hidden); sfx('click'); };
   menu.onclick = (e) => { const x = e.target.closest('[data-p]'); if (x) { menu.hidden = true; open(x.dataset.p); } };
-  pvSwitch(box);
-}
-/* The preview only (no server): "See it as" a Guest, a Tadpole, a Froglet or a Frog, and replay the welcome. Picking
-   one starts the page again as that person, from the welcome. Never on the website. */
-const PV_ROLES = [['guest', 'Guest'], ['propose', 'Tadpole'], ['plan', 'Froglet'], ['initiate', 'Frog']];
-function pvSwitch(box) {
-  if (!PREVIEW) return;
-  const cur = (ME.m && ME.m.guest) ? 'guest' : (ME.m && ME.m.atlasRole) || 'initiate';
-  const w = document.createElement('div'); w.className = 'pvas';
-  w.innerHTML = `<button class="btn" type="button" aria-haspopup="true" aria-expanded="false"><span>See it as</span><b>${esc((PV_ROLES.find((r) => r[0] === cur) || [0, 'Frog'])[1])}</b></button>
-    <div class="pvmenu" hidden><div class="cap">Preview: see the atlas as</div>${PV_ROLES.map(([id, n]) => `<button type="button" data-r="${id}" aria-current="${id === cur}">${n}</button>`).join('')}<button type="button" data-r="welcome">Replay the welcome</button></div>`;
-  box.appendChild(w);
-  const b = w.querySelector('.btn'), menu = w.querySelector('.pvmenu');
-  b.onclick = (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; b.setAttribute('aria-expanded', !menu.hidden); sfx('click'); };
-  menu.onclick = (e) => {
-    const x = e.target.closest('[data-r]'); if (!x) return; sfx('select');
-    const role = x.dataset.r === 'welcome' ? cur : x.dataset.r;
-    store.set('pvRole', role); store.set('seen', 0); store.set('last', null); store.set('shelf', null);
-    location.hash = 'as=' + role + '&welcome'; location.reload();
-  };
-  document.addEventListener('click', (e) => { if (!menu.hidden && !e.target.closest('.pvas')) { menu.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
 }
 document.addEventListener('click', (e) => { const box = $('#me'), menu = box && box.querySelector('.menu'); if (menu && !menu.hidden && !e.target.closest('#me')) { menu.hidden = true; box.querySelector('.who').setAttribute('aria-expanded', 'false'); } });
 
@@ -178,7 +153,7 @@ async function loadRoom(room) {
 
 function locked(what) {
   const m = ME.m || {};
-  const ask = m.guest ? (PREVIEW ? '<p>On the website, a Guest signs in or makes an account here.</p>' : `<a class="cta" href="${esc(BASE + 'signin?back=' + encodeURIComponent(location.pathname))}">Sign in or make an account</a>`) : '<p>Ask one of the Frogs for a role. If you are a Frog, claim it on the People page.</p>';
+  const ask = m.guest ? `<a class="cta" href="${esc(BASE + 'signin?back=' + encodeURIComponent(location.pathname))}">Sign in or make an account</a>` : '<p>Ask one of the Frogs for a role. If you are a Frog, claim it on the People page.</p>';
   return `<div class="locked"><span class="cap">For Tadpoles and up</span><b>${esc(what)}</b><p>${m.guest ? 'Guests look around the onboarding maps.' : 'You are a Guest for now.'}</p>${ask}</div>`;
 }
 
@@ -250,7 +225,7 @@ async function people() {
   if (!m.member) { $('#pb').innerHTML = `<div class="people">${locked('People and roles')}${claim}</div>`; bindClaim(); return; }
   $('#pb').innerHTML = `<div class="people"><p class="quiet">Loading…</p></div>`;
   let j;
-  if (PREVIEW) j = { people: SAMPLE.people, canAssign: !!m.frog };
+  if (PREVIEW) j = { people: SAMPLE.people, canAssign: true };
   else { try { j = await api('api/people'); } catch (e) { $('#pb').innerHTML = `<div class="people"><p class="quiet">${esc(e.message)}</p></div>`; return; } }
   const list = [...j.people].sort((a, b) => (b.online - a.online) || rank(b.role) - rank(a.role) || String(a.name).localeCompare(String(b.name)));
   const on = list.filter((p) => p.online);

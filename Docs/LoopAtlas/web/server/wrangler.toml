@@ -30,9 +30,6 @@ ATLAS_ROLES = ""
 # ATLAS_GUEST_CODE, when set, makes the door ask for that code instead (auth.js). A guest reads the guest-safe build
 # (_guest/, PORT.md "Sensitive content").
 ATLAS_GUEST = "open"
-# Froglet Analytics on the Oracle VM (Assets/Resources/FrogletAnalyticsConfig.asset serverUrl); its read key is the secret
-# ANALYTICS_READ_KEY (GitHub environment `atlas` secret ATLAS_ANALYTICS_READ_KEY, src/analytics.js)
-ANALYTICS_URL = "https://analytics.130-210-34-146.sslip.io"
 # Secrets (npx wrangler secret put NAME): STEWARD_SECRET (the daily steward and the live-run workflow),
 # GITHUB_TOKEN (fine-grained, Cosmic-Shore only, Actions: read and write; lets /api/run start builds), READER_TOKEN
 # (agents: the dictionary and /mcp only, web/KNOW.md).

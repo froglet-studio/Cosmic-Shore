@@ -27,94 +27,29 @@ rest (fields, the path, relations) is folded under "More about it". Keyboard key
 **The four views (Garrett, 2026-12-12; [`FORMS.md`](FORMS.md)).** The bar at the bottom of the map picks how every
 map is drawn: **Dynamic** (the default: each node takes the form that reads best, and learns from the team), **Circles**
 (meaning and pictures, sized by **Size by**), **Grid** (a rigid table of text cards) and **Branches** (children over the
-top, other parents round the bottom, loops that unravel). They are `js/forms.js` on the same data and tree.
+top, other parents round the bottom, loops that unravel). They are `js/forms.js` on the same data and tree as Depth.
+Depth, below, is unchanged and still opens with `#m=depth`.
 
-**Garrett's design, our look (Shombith, 2026-12-13).** "Garrett made changes to the atlas design accommodating styles
-in which we can look at the atlas, like dynamic circles etc. Those should be there and also iconography is absent in
-our state, we follow the endless loop design of Garrett and we can have tabs on the left for easier navigation. We
-removed the right bar omitting a lot of the information but that information should be on the tree itself, like icons,
-vessel icons, quest icons etc. ... The rectangular forms will focus mostly with the texts and the circles data; all the
-information is already written up by Garrett, we only work on the aesthetics, UX and UI of this part." So the four
-views are the map, and **Depth (`js/depth.js`) is retired** (in git history if ever wanted back); its glass look lives
-on in the four views' orbs.
+One view, **Depth** (`js/depth.js`). Relief, Orbit and Strata were tried in round 2 and taken out on 2026-12-12 at
+Shombith's ask (they are in git history, commit c5cdcbc8d, if ever wanted back).
 
-### One world (Shombith, 2026-12-13)
+- **Depth**: circles inside circles with an endless zoom, Garrett's depth view done as a camera that
+  re-anchors on the circle you are in (`core.js`, `CAM`): zoom far enough into a circle and it becomes the frame, zoom
+  out and its parent does, with no floor. Clicks fly there on a van Wijk zoom path. A circle that holds things is glass
+  (clear in the middle, coloured toward a lit rim, a specular arc at the top left); a thing with nothing inside is a
+  small lit gem that calms into a readable panel up close. The circle you are in wears an instrument dial and shows its
+  core (design 8, the circuit mandala) wired to what it holds by 45-degree traces; the trace to a hovered circle lights.
+  You feel the depth: stars stream past only while you zoom, a gauge down the left scrolls with the zoom (one mark per
+  layer, named on hover, click to rise there), and each new layer plays a note a step lower. A leaf drawn large shows
+  its words; a region's name runs around its rim the way a map labels a region.
 
-"See the endless zoom design is not done here ... Need it to be exactly like Garrett's endless zoom: every place should
-be connected. The left tab is only for ease but everything should stay at one place. It's Froglet Atlas, not Cosmic
-Shore atlas." So the map is **one world** (`js/forms.js`, "ONE WORLD"): its root is **Froglet**, the shelves sit
-inside it (The game, How it is made, What happens next, Who and when, Where it is written), each map's root sits inside
-its shelf, and Garrett's engine goes on down from there. You can zoom out of any map to all of Froglet and into any
-other, with no floor and no swap.
-
-- **Nodes are addressed `<map>\u0003<id>`** (`world\u0003froglet`, `world\u0003shelf:game` for the world's own places).
-  A map's root is named as the map (Loops, Fleet, Docs) and shows its map's glyph.
-- **Maps load as you come close** (a place of theirs drawn 260 px across, `K.load`), when you fly to one, or when you
-  land in their shelf; the smaller maps (up to 1,700 records) then come in quietly one at a time. A map's size in its
-  shelf is set by its record count (6 + √count) and its root stays a disc (a square card in Grid), so nothing moves
-  when it arrives. `core.js` `loadView` tells the world through `FA.onLoaded`.
-- **Doors between maps.** A relation whose target lives in another map, and the same thing's other appearances
-  (`atlas.json` `xref`), are portals like Garrett's: a dashed circle you zoom into, and its loops (↺) unravel across maps
-  too. Dynamic still scores a node by its links inside its own map, as Garrett tuned it, so the Loops map keeps its
-  orbit. (FORMS.md section 6, item 4: done.)
-- **The tabs only fly.** A shelf tab flies to that shelf, a map in the drawer flies to that map, search and links fly
-  to the node, the trail reads `Froglet / The game / Loops / ...`, and the logo goes back to Froglet. The address is
-  `#v=<map>&n=<id>` inside a map, `#w=<shelf>` on a shelf, empty at the top.
-- Froglet and a shelf have a short card: what that part of the studio is and the places inside it.
-
-### Icons on the tree (`js/icons.js`, `js/marks.js`)
-
-What the classic page kept in its right bar is drawn on the nodes themselves, all of it read from the records the build
-already writes (VIEWS.md); forms.js's `content()` calls `FA.marks`, and the engine (layout, sizes, Dynamic) is Garrett's,
-unchanged, except that an Orbit's ring now runs in the order of its loop's steps.
-
-| On the node | From | Drawn as |
-| --- | --- | --- |
-| What it is | `k`, a loop's `loop.term` (Era, Arc, Session, Round, Role, Combo, Verb, Pulse, Kit), a name with "quest" or "mission" | a line glyph (`icons.js`, one set for the map, the tabs and the card) and a small-caps kicker over the name |
-| Its own art | `vs`: the vessel's icon, the ability's icon, the artifact, the pilot, the game's card | the art first, the glyph when it has none |
-| Its state | `st`, coloured by the map's `view.json` `status` | the rim; dashed while open, dark or missing; a dot and a word on text cards and open headers |
-| Its step in its parent's loop | `loop.at` | a numbered badge on the rim (STEP n in an open header) |
-| How often a pass repeats it | `loop.reps` | `×n` |
-| Holes still open inside | children of kind `hole` not built | a red diamond with the count |
-| What moves people | `loop.dv` (joy, mastery, rival, crew, make, break, find, goal, stake, own, reward, story) | a row of small driver glyphs |
-| Its elements | `vs.el`, a combo's `vs.chain` | the element shapes (Time diamond, Charge pentagon, Mass triangle, Space kite), in the theme's ink: elements carry no colour (UI_STYLE_GUIDE.md) |
-| A loop's steps | `loop.ph` | round the inside of the ring, clockwise from the top and back to step 1: numbered diamonds, the step names along the arc, a chevron pointing the way round (Garrett's endless loop) |
-| A text card's facts | `f` | Grid cards (the rectangles) are words first: the kicker and state, the name, the text, then the record's fields as a label and value list, as many as fit |
-
-### Tabs on the left
-
-The rail is a column of tabs and a drawer. One tab per shelf (Game, Made, Next, Team, Sources, from `atlas.json`
-`shelves`), then the studio's pages (Games, Chat, People, `studio.js`); the drawer holds the open shelf's maps, each with
-its glyph, then the player and the themes. Pressing the open shelf again, or **Fold**, folds the drawer away and gives
-the map the room (kept per browser, `fa2.drawer`). Searching or following a link to another shelf's map opens that
-shelf. A tab never swaps the map: it flies the camera through the one world (above).
-
-The shell (`core.js`): a left rail of frosted glass over the HyperSea, tabs and a drawer (above; the open shelf under a
-banner cut from a scene of the game, each map its glyph in its colour, the current one on a skewed froglet.games
-highlight), the music player (each game track wears a scene from the game as its cover) and the themes; a
+The shell (`core.js`): a left rail of frosted glass over the HyperSea, with every map on its shelf (each shelf under
+a banner cut from a scene of the game, each map a small lit orb in its colour, the current one on a skewed
+froglet.games highlight), the music player (each game track wears a scene from the game as its cover) and the themes; a
 trail and search (`/`, every map at once) along the top; one short card for whatever you click (above); a first run (welcome, pick a starting map, four tips; Guide replays
 it); the address keeps the map, the node and the view (`#v=loops&n=L:fleet&m=relief`). Themes are the froglet.games
 HyperSea set (Photic, Nocturne, Octopus, Nacre), with its fonts (Chakra Petch over Inter), cut corners and backdrop.
 Motion is only a camera move, a hover or a change of place; every transition stops under `prefers-reduced-motion`.
-
-### Froglet Analytics (`js/analytics.js`; Shombith, 2026-12-13)
-
-"The instrumentation that we have in Froglet Analytics should be completely added to the atlas." The Instrumentation
-map holds all of `Docs/Analytics/EVENT_SCHEMA.json`: every event with each parameter as its own place (type, optional,
-set by, sinks, privacy), the envelope stamped on every event, the player properties and the questions the events
-answer, beside the KPIs and the blind-spot plan. Over it, from Froglet Analytics through the atlas's server
-(`server/src/analytics.js`, Froglets and Frogs only, the key stays on the server):
-
-- each sent event's **rim**: green when the newest build sent it, gold when only older builds did, amber when it has
-  been quiet a month, red when it was never seen; its card says when, on which builds and versions, and on which
-  devices; the map's card and the Events group carry a small legend and the newest version of each build;
-- the **Live test** place: open its card during a play test and it lists the newest events every few seconds, with
-  build, version, device, which parameters arrived (values only for numbers and categories) and what is missing; a
-  player is a short tag, never an id, and a tag narrows the list to one person.
-
-Not connected yet, it says so in one line. The claude.ai preview shows marked sample data. The VM console's other
-pages (overview, sessions, play types, errors, dashboards, notebook) come next; the console is retired once they are
-here.
 
 ## The HyperSea behind the map
 

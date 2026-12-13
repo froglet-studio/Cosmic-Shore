@@ -82,19 +82,6 @@ secrets from the GitHub environment. Nothing is pasted into the repo. The addres
    `ATLAS_GOOGLE_CLIENT_SECRET`.
 3. Actions > Atlas site > Run workflow. The sign-in page then shows "Continue with Google".
 
-**Froglet Analytics** (Shombith, 2026-12-13: "the instrumentation that we have in Froglet Analytics should be
-completely added to the atlas"), once:
-
-1. On the analytics VM: `sudo -u froglet-analytics env FROGLET_ANALYTICS_CONFIG=/var/lib/froglet-analytics/config.json
-   /var/lib/froglet-analytics/venv/bin/python /var/lib/froglet-analytics/repo/Tools/Analytics/server/analytics_server.py key read atlas`.
-   It prints a read key named `atlas`: totals only, never a player profile.
-2. GitHub, Cosmic-Shore > Settings > Environments > `atlas`: add it as the secret `ATLAS_ANALYTICS_READ_KEY`.
-3. Actions > Atlas site > Run workflow. The VM's own address is `ANALYTICS_URL` in `server/wrangler.toml`.
-
-The Worker reads the VM with that key and hands Froglets and Frogs the read pages (`server/src/analytics.js`); the key
-never reaches a browser. The VM serves the two pages the atlas needs most (`/v1/instrumentation`, `/v1/live`) from the
-night after the merge (it updates itself at 04:20 UTC), or at once with `sudo froglet-analytics-update`.
-
 The first time (done 2026-12-12): a Cloudflare token with Workers and D1 Edit, and the GitHub environment `atlas` with
 `CLOUDFLARE_ATLAS_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ATLAS_STEWARD_SECRET` and `ATLAS_READER_TOKEN` (two long random
 strings, `openssl rand -hex 32`); for the Start button and live runs, also `ATLAS_GITHUB_TOKEN` (fine-grained,

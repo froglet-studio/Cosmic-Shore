@@ -19,7 +19,6 @@
      /api/import                                      the steward loads the claude.ai map's database once
      /api/find, /api/define/<w>, /api/node/<id>       the dictionary: search, glossary, one record (know.js, web/KNOW.md)
      /mcp                                             the same lookups as MCP tools, for Claude Code and Amoebius (mcp.js)
-     /api/analytics, /api/analytics/<page>            Froglet Analytics' read pages, Froglets and Frogs (analytics.js)
      /api/health                                      is it up
      everything else                                  the atlas's files; below Tadpole only the page shell and _guest/ (Onboarding)
 
@@ -33,7 +32,6 @@ import { d1Docs, memoryDocs, getDoc, setDoc, deleteDoc, listDocs, importDocs, re
 import { startRun } from './run.js';
 import { knowRoute } from './know.js';
 import { mcpRoute } from './mcp.js';
-import { analyticsRoute } from './analytics.js';
 import { signinPage, deniedPage, safeBack } from './pages.js';
 export { AtlasHub } from './hub.js';
 
@@ -226,11 +224,6 @@ export async function route(request, env, ctx, deps = {}) {
 
     const k = await knowRoute(url, fullFor(env, user, rules) ? env : guestSafe(env));
     if (k) return json(k[1], k[0]);
-    // Froglet Analytics, read through this Worker with its own key: the studio's numbers are for Froglets and Frogs
-    if (path.startsWith('/api/analytics') && m === 'GET') {
-      const an = await analyticsRoute(url, env, !user.guest && !user.reader && rules.may(env, user, 'plan'), deps.fetch || fetch);
-      if (an) return an;
-    }
     if (path === '/api/profiles') {
       const ids = (url.searchParams.get('ids') || '').split(',').filter((x) => /^[A-Za-z0-9_-]{1,64}$/.test(x)).slice(0, 100);
       const profiles = {};

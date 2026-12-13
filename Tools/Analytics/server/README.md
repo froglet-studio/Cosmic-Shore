@@ -612,7 +612,7 @@ FROGLET_ANALYTICS_CONFIG=/tmp/fa.json python3 Tools/Analytics/server/analytics_s
 
 The reading moves into Froglet Atlas (Instrumentation map, and its Live test place); ingest stays here. The atlas's
 Worker holds a read key named `atlas` (`key read atlas`, saved as the GitHub `atlas` secret
-`ATLAS_ANALYTICS_READ_KEY`; `Docs/LoopAtlas/web/PORT.md`) and forwards only the read pages, never `/v1/people`,
+`ATLAS_ANALYTICS_READ_KEY`; froglet-tools `atlas/web/PORT.md`) and forwards only the read pages, never `/v1/people`,
 `/v1/person`, `/v1/segments`, `/v1/schema` or SQL. Two pages are made for it (`analytics_instrumentation.py`):
 
 | Route | What |
