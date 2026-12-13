@@ -897,6 +897,37 @@
         "Set sail on the Lantern Keeper's first chapter and follow it to the relic (Docs/UNITY_VERIFICATION_CHECKLIST.md, 2026-11-07, steps 4-6).",
         "Sail to a place a rival crew is bound for and meet them; let a laden Ark fall to a pirate crew (steps 10-12)."
       ]
+    },
+    "arcade-launch-fidelity": {
+      "title": "Arcade launch fidelity",
+      "aliases": [
+        "launch fidelity",
+        "arcade fidelity",
+        "config panel matches the game",
+        "fidelity matrix",
+        "arcade config validation"
+      ],
+      "owner": "Yash",
+      "people": [
+        "Shombith",
+        "dbrutus"
+      ],
+      "audience": [
+        "Yash",
+        "the core four"
+      ],
+      "branch": "claude/arcade-fidelity-s2-matrix",
+      "branchNote": "not merged; no pull request opened",
+      "summary": "A no-Unity test matrix that opens every Arcade and Arena card on the real configure modal and panel, launches it under default, named and seeded random setups, and holds what the panel shows equal to what the launch writes, what the spawn seats and what the scoreboard reports. Three mismatches found and fixed in the modal. Never run in the Unity editor.",
+      "paths": [
+        "Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityMatrixTests.cs",
+        "Assets/_Scripts/Tests/Editor/ArcadeLaunchRig.cs",
+        "Assets/_Scripts/Controller/Multiplayer/ArcadeLaunchTerms.cs",
+        "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.ShownTerms.cs",
+        "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.ShownIsFlown.cs",
+        "Docs/Reports/ARCADE_LAUNCH_FIDELITY.md"
+      ],
+      "report": "Docs/Reports/ARCADE_LAUNCH_FIDELITY.md"
     }
   }
 }

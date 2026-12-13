@@ -719,8 +719,8 @@ namespace CosmicShore.UI
             {
                 UnwireActivePanel();
                 _activePanel = chosen;
-                WireActivePanel();
             }
+            WireActivePanel();   // the same panel too: OnDisable unwires it and keeps it (a no-op while wired)
 
             _activePanel.Show();
 
@@ -973,7 +973,7 @@ namespace CosmicShore.UI
 
             // A weekly challenge seats exactly what the challenge names. Each domain's + AI is hidden
             // there, but the button's click is public wiring - refuse here rather than trust that.
-            if (_weeklyChallengeLocked) return;
+            if (_weeklyChallengeLocked || !CardSeatsTeam(domain)) return;
 
             // Placements stack ON TOP of the humans. Every AI already in the lobby is itself a
             // placement (the card's minimum is placed, not auto-filled), so a min-2 card played
@@ -1097,6 +1097,7 @@ namespace CosmicShore.UI
         /// <summary>Redraw the roster from the live config. Cheap; call it whenever either moves.</summary>
         void RefreshRoster()
         {
+            if (SeatCountFollowedTheParty()) return;   // it redrew through the seat count's own writer
             // Host: every AI seat is a placement. Reconciled on every roster redraw because the
             // seat count moves from several directions (stepper, a guest joining or leaving, a
             // remembered roster) and each one lands here; a no-op when nothing moved.
@@ -1962,7 +1963,7 @@ namespace CosmicShore.UI
         void TickArenaHullClaim()
         {
             if (!ArenaHullsExclusive || !_activePanel || _availableShips.Count == 0) return;
-
+            ReleaseAiHullsPilotsClaimed();
             var self = LocalOwnedPlayerQuiet();
 
             if (ArenaHullClaimPending)
@@ -2136,8 +2137,8 @@ namespace CosmicShore.UI
         {
             // The challenge's terms are not negotiable. The tiles are already non-interactable, so
             // this only catches a tap that arrives some other way (a gamepad Submit landing on a
-            // dimmed tile, a stray inspector onClick).
-            if (_weeklyChallengeLocked) return;
+            // dimmed tile, a stray inspector onClick). Nor is a team the mode cannot seat ever picked or placed on.
+            if (_weeklyChallengeLocked || !CardSeatsTeam(domain)) return;
 
             // Armed Add AI mode captures the tap: the tile names WHERE the bot goes, not where
             // the local player goes. Host-only by construction (_addAiArmed can only arm on the
@@ -2798,8 +2799,8 @@ namespace CosmicShore.UI
             {
                 if (!item) continue;
 
-                // Blue is the "no team" sentinel; never expose it in the modal.
-                if (item.Domain == Domains.Blue)
+                // Blue is the "no team" sentinel, and a team the mode cannot seat is not offered (CardSeatsTeam).
+                if (!CardSeatsTeam(item.Domain))
                 {
                     item.gameObject.SetActive(false);
                     continue;
@@ -2807,7 +2808,7 @@ namespace CosmicShore.UI
 
                 item.gameObject.SetActive(true);
 
-                // EVERY domain is pickable, always. The domain count is a property of how the
+                // EVERY domain the card seats is pickable, always. The domain count is a property of how the
                 // MATCH is scored, not a gate on which colour a player may fly: dimming Gold
                 // because this card was configured for two domains reads as "Gold is locked",
                 // which is a progression claim the game does not make anywhere else.

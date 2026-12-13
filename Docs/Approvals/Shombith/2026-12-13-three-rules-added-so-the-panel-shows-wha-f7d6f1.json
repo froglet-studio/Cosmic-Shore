@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-13-three-rules-added-so-the-panel-shows-wha-f7d6f1",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-13T11:52:26+00:00",
+  "area": "the arcade and arena launch panel (the seat lineup, the seat card, the arena's AI hull picker)",
+  "summary": "Three rules added so the panel shows what flies: (1) a team the mode cannot seat is not offered - on Astro League the Gold tile is hidden and Gold cannot be picked or given an AI (the match moved such a pilot to Jade); (2) on an arena card, an AI put in a hull that a pilot then claims goes back to no pick and its seat shows no hull (the match was dealing it another hull); (3) when a guest joins after the card opened, the seat count follows the party (the launch kept the old count). Also: a panel is re-wired after the modal was disabled and enabled.",
+  "why": "Found by the launch fidelity matrix Yash asked for (Docs/Reports/ARCADE_LAUNCH_FIDELITY.md); each was a case of the panel showing one thing and the match flying another.",
+  "branch": "claude/arcade-fidelity-s2-matrix",
+  "lane": "arcade-screen",
+  "commit": "e37dab50c",
+  "paths": [
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.SeatCard.cs",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.SeatLineup.cs",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.ShownIsFlown.cs",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.cs"
+  ]
+}
