@@ -33,6 +33,19 @@ namespace CosmicShore.Gameplay
             _streamId = id;
         }
 
+        /// <summary>
+        /// Called by <see cref="FaunaPopulationSync"/> on the SERVER, right after this creature's birth was written to
+        /// the stream: everything it publishes from here reaches a puppet that already exists. A creature can be taken
+        /// onto a stream long after it was born (the host's lava lamp grows before its Relay session starts, B36, and
+        /// the stream adopts the standing population when it spawns), and onto a second stream after the first went
+        /// away, so whatever state it published "once" is published again here: the base re-sends the leash mark, and a
+        /// subclass with its own channel clears its "already published" latch and calls the base.
+        /// </summary>
+        protected internal virtual void OnStreamBound()
+        {
+            if (IsSimAuthority && Leash != null && !_diedThisLife) ShowLeashMark();
+        }
+
         /// <summary>Called by <see cref="FaunaPopulationSync"/> when the stream itself goes away (a despawn).</summary>
         internal void UnbindStream(FaunaPopulationSync stream)
         {

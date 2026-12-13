@@ -461,6 +461,13 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>Taken onto a stream (again): the topology is published again on the next tick.</summary>
+        protected internal override void OnStreamBound()
+        {
+            _published = false;
+            base.OnStreamBound();
+        }
+
         protected override void OnReplicatedExtraState(FaunaExtraChannel channel, System.ReadOnlySpan<byte> payload)
         {
             if (channel != FaunaExtraChannel.ColonyTopology)

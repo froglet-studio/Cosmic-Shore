@@ -229,6 +229,13 @@ namespace CosmicShore.Gameplay
 
         float _changeSeconds;
 
+        /// <summary>Taken onto a stream (again): its form is published again on the next tick (<see cref="PublishCurrent"/>).</summary>
+        protected internal override void OnStreamBound()
+        {
+            _published = false;
+            base.OnStreamBound();
+        }
+
         protected override void OnEnteredPuppetMode()
         {
             base.OnEnteredPuppetMode();

@@ -96,7 +96,7 @@ namespace CosmicShore.Gameplay
                 {
                     var loss = FaunaVirtualLoss.Read(reader);
                     if (_records.TryGetValue(loss.NetId, out var record) && record.Fauna is IReplicatedVirtualBody body)
-                        body.ApplyReplicatedVirtualLoss(loss.Part, DequantizeLocal(loss.X, loss.Y, loss.Z), loss.Killer);
+                        body.ApplyReplicatedVirtualLoss(loss.Part, DequantizeLocal(loss.X, loss.Y, loss.Z), SanitizeKillerName(loss.Killer));
                     break;
                 }
                 case FaunaStreamRequest.ToyRelease:

@@ -242,6 +242,30 @@ namespace CosmicShore.Gameplay
             member = (packed >> PrismBits) & MostMember;
             prism = packed & MostPrism;
         }
+
+        /// <summary>A worm segment's member key: the low 7 bits of its id (the chain's topology carries the whole id).</summary>
+        public static int SegmentKey(ushort segmentId) => segmentId & MostMember;
+
+        /// <summary>
+        /// The next segment id for a chain that already holds <paramref name="chainIds"/>: the first id after
+        /// <paramref name="counter"/> (never 0) whose <see cref="SegmentKey"/> no segment of the chain has. Ids come
+        /// from one counter for every worm, so two segments of ONE chain can be 128 ids apart (an old segment, and a
+        /// regrowth after other worms took the ids between); they would then share a key, and a prism loss on either
+        /// could not be told apart and was dropped, in both directions. A chain is at most 16 long, so a free key is
+        /// always within 128 steps.
+        /// </summary>
+        public static ushort NextSegmentId(ref ushort counter, ReadOnlySpan<ushort> chainIds)
+        {
+            for (int tries = 0; tries <= MostMember + 1; tries++)
+            {
+                counter = (ushort)(counter == ushort.MaxValue ? 1 : counter + 1);
+                bool taken = false;
+                for (int i = 0; i < chainIds.Length && !taken; i++)
+                    taken = chainIds[i] != 0 && SegmentKey(chainIds[i]) == SegmentKey(counter);
+                if (!taken) return counter;
+            }
+            return counter;   // a chain of 128 or more: no key is free (no shipped worm is longer than 16)
+        }
     }
 
     /// <summary>What a puppet does with a form event (<see cref="ShapeshifterFormReplica.Receive"/>).</summary>
