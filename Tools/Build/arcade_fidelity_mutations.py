@@ -23,7 +23,11 @@ the break is written to the working tree, `arcade_fidelity.py --only matrix --js
 modified, and it never commits. With --jobs N each job runs in its own temporary `git worktree` of HEAD and this
 checkout is not touched at all (so --jobs tests the COMMITTED tree; commit first).
 
-A mutation is CAUGHT when the matrix fails in a way the unmutated tree does not (a baseline run comes first).
+A mutation is CAUGHT when a CARD of the matrix fails in a way the unmutated tree does not (a baseline run comes
+first). When every card stays green and only another test of the run fails (a pin on one card, a source-text pin, a
+Control_* case whose own precondition broke) the result is NO CARD: the break is noticed today, but not because a
+setup reached that line on every card, so it is listed as a hole with the test that happens to notice. A mutation
+caught on one or two cards only is marked THIN: one seed away from a hole.
 `reopen` mutations (a wrong value SAVED for the next time the card opens) are run again with the matrix's opt-in
 --reopen check when the default run misses them, and say so.
 
@@ -67,6 +71,8 @@ LADDER = "Assets/_Scripts/UI/ScoreboardLadder.cs"
 SKIM_RULE = "Assets/_Scripts/Controller/Arcade/Scoring/SkimRaceScoringRuleSO.cs"
 
 CAUGHT, CAUGHT_REOPEN, NOT_CAUGHT = "CAUGHT", "CAUGHT (--reopen only)", "NOT CAUGHT"
+PIN_ONLY = "NO CARD (a pin fails)"
+THIN = 2            # caught on this many cards or fewer: thin
 STALE, NO_BUILD = "STALE", "DID NOT RUN"
 
 OTHER_TEAM = "{0} == Domains.Jade ? Domains.Ruby : Domains.Jade"
@@ -91,7 +97,8 @@ MUTATIONS = [
       "            SyncSwitchbackSeedMode();\n",
       "A card re-opened on its remembered Intensity 4 and started untouched flies Intensity 1 (the menu re-seeded "
       "the shared field while the card was open).",
-      "SHOWN -> LAUNCHED intensity"),
+      "SHOWN -> LAUNCHED intensity",
+      hole="No setup has the menu re-seed GameDataSO.SelectedIntensity WHILE the card is open (after the card opened and wrote its own value, before Start): every setup's Start finds the field already right. Closes with a setup that re-seeds the shared fields between Open and Start. Today only Control_ARowThatWasNotRedrawn fails, by accident."),
     m("launch.intensity-off-by-one", "launch", MODAL_SYNC,
       "            SyncGameDataIntensity();\n            SyncSwitchbackSeedMode();\n",
       "            SyncGameDataIntensity();\n            gameData.SelectedIntensity.Value = config.Intensity + 1;\n"
@@ -141,7 +148,8 @@ MUTATIONS = [
       "",
       "Nothing pins the pilots to the team their chip showed at Start: a late write between Start and the spawn "
       "(the 2026-12 Slingshot bug) moves a pilot and the match keeps it.",
-      "LAUNCHED -> SEATED humans[n].domain"),
+      "LAUNCHED -> SEATED humans[n].domain",
+      hole="LAUNCHED reads an unheld pilot from where they stand, and no setup writes a pilot's domain between Start and the spawn, so a launch that holds nobody reads the same. Closes with a reading (after Start every pilot is HELD on the domain shown) or a setup with a late domain write. Today only LaunchDomainLockTests' source-text pin fails."),
     m("launch.human-held-on-jade", "launch", MODAL_SYNC,
       "                    gameData.LaunchDomains.Hold(p.OwnerClientId, p.NetDomain.Value);\n",
       "                    gameData.LaunchDomains.Hold(p.OwnerClientId, Domains.Jade);\n",
@@ -162,7 +170,8 @@ MUTATIONS = [
       "",
       "On a card with no SELECT VESSEL step, a hull written before the pilot's Player existed is never written "
       "again: the pilot flies the hull of their last match.",
-      "SHOWN -> LAUNCHED humans[n].hull"),
+      "SHOWN -> LAUNCHED humans[n].hull",
+      hole="The provisional hull write at card open always lands in the rig (the pilot's Player exists before any card opens) and nothing overwrites the pilot's hull while the card is open, so Start's commit has nothing to repair. Closes with a setup that changes the pilot's NetDefaultVesselType between Open and Start. Today only a Control_* case's own precondition fails."),
     m("launch.hull-always-dolphin", "launch", MODAL_SYNC,
       "            localPlayer.NetDefaultVesselType.Value = ship ? ship.Class : VesselClassType.Dolphin;\n",
       "            localPlayer.NetDefaultVesselType.Value = VesselClassType.Dolphin;\n",
@@ -200,7 +209,8 @@ MUTATIONS = [
       "            if (launch == null || launch.IsArmed) return;\n            foreach (var h in humans)\n",
       "A pilot moved between Start and the spawn stays where the late write put them (the launch lock is never "
       "applied).",
-      "LAUNCHED -> SEATED humans[n].domain"),
+      "LAUNCHED -> SEATED humans[n].domain",
+      hole="No setup moves a pilot between Start and the spawn, so re-seating has nothing to do. Closes with the same late-domain-write setup as launch.domains-not-held (SHOWN -> SEATED must still hold)."),
     m("spawn.pick-does-not-widen", "spawn", SPAWNER,
       "                if (idx + 1 > gameData.RequestedDomainCount && idx + 1 <= cap)\n",
       "                if (idx + 1 > gameData.RequestedDomainCount && idx + 1 <= 0)\n",
@@ -224,12 +234,14 @@ MUTATIONS = [
       "            Resolve(cardDifficulty);\n",
       "The one rule for 'a seat's own level, else the card's' returns the card's for every seat, on the panel "
       "and in the match alike: picking a level with an AI selected changes nothing anywhere.",
-      "SHOWN -> LAUNCHED ai[n].level"),
+      "SHOWN -> LAUNCHED ai[n].level",
+      hole="The panel and the match read the same rule, so SHOWN, LAUNCHED and SEATED agree on the wrong level: comparing stages cannot see a break both sides share. Closes with a PRESSED -> SHOWN reading (a level pressed with AI k picked is the level AI k's seat shows). Today one pin on one card (ConfigureShownDefaultsTests) fails."),
     m("loop.ai-level-from-the-match", "spawn (instance loop)", SPAWNER,
       "                var difficulty = gameData.RequestedAIDifficultyAt(i);\n",
       "                var difficulty = gameData.RequestedAIDifficulty;\n",
       "Inside the spawner's own loop every AI pilot is configured with the match's level, not its seat's.",
-      "(none: the matrix does not run the spawner's loop)"),
+      "(none: the matrix does not run the spawner's loop)",
+      hole="The line is inside the spawner's instance loop (SpawnAIs), which needs a loaded scene and spawned network objects; SEATED runs the decision statics only. The real-play run's to catch (its seated record must read each AI pilot's own level)."),
 
     # ---- on the panel: the launch is right and the PICTURE is wrong -----------------------------------------------
     m("panel.intensity-row-lights-another", "panel", MODAL,
@@ -272,17 +284,20 @@ MUTATIONS = [
       + OTHER_TEAM.format("s.Domain") + ", SeatStatus(s), ai,\n",
       "Every pedestal is drawn in another team's colour than its seat: 'I chose one Gold, one Jade, one Ruby' "
       "looks like another roster on the panel itself.",
-      "SHOWN (drawn) pedestal domain"),
+      "SHOWN (drawn) pedestal domain",
+      hole="SHOWN is read from the modal's seat MODEL (_lineupSeats), not from what ConfigureSeatLineup draws. Closes with a DRAWN reading: each pedestal's team colour against its seat's domain."),
     m("view.ai-level-label-is-the-cards", "panel (drawn)", LINEUP_VIEW,
       "            var d = AIDifficultyRules.ForSeat(seatDifficulty, card);\n",
       "            var d = AIDifficultyRules.Resolve(card);\n",
       "Every AI pedestal's label names the match's level, also the AI that was set to its own.",
-      "SHOWN (drawn) pedestal level"),
+      "SHOWN (drawn) pedestal level",
+      hole="SHOWN is read from the modal's seat model, not from the pedestal's label. Closes with a DRAWN reading: each AI pedestal's status text against the level its seat flies."),
     m("view.hull-icon-of-seat-0", "panel (drawn)", LINEUP_VIEW,
       "                    p.SetVessel(s.Hull, s.CanPickVessel, s.EditingVessel);\n",
       "                    p.SetVessel(seats[0].Hull, s.CanPickVessel, s.EditingVessel);\n",
       "Every pedestal draws the first seat's hull icon.",
-      "SHOWN (drawn) pedestal hull"),
+      "SHOWN (drawn) pedestal hull",
+      hole="SHOWN is read from the modal's seat model, not from the pedestal's icon. Closes with a DRAWN reading: each pedestal's hull sprite against its seat's hull."),
 
     # ---- at the end screen ----------------------------------------------------------------------------------------
     m("end.result-under-the-first-rows-team", "end screen", RESULTS,
@@ -301,7 +316,8 @@ MUTATIONS = [
       "                s.Name,\n                s.Domain,\n                s.Score,\n",
       "                s.Name,\n                gameData.RoundStatsList[0].Domain,\n                s.Score,\n",
       "Skim Race's own scoring rule builds every pilot's row under the first pilot's team.",
-      "(none: the matrix builds its own rows)"),
+      "(none: the matrix builds its own rows)",
+      hole="REPORTED builds its scoreboard rows from the seated terms itself; no mode's ScoringRuleSO runs. Closes with REPORTED built by the card's own scoring rule over round stats made from the seated pilots, or in the real-play run."),
 
     # ---- the remembered setup: what the card opens on next time ---------------------------------------------------
     m("remembered.intensity-one-lower", "remembered", MODAL,
@@ -396,7 +412,11 @@ def judge(matrix: dict, baseline: dict[str, list[str]]) -> dict:
         if heads:
             first = heads[0]
             break
-    return {"result": CAUGHT if new else NOT_CAUGHT, "cards": len(cards), "cards_run": len(matrix.get("cards", {})),
+    if not first and tests:
+        first = " ".join(new["test:" + tests[0]])[:200]
+    if tests and not cards:
+        first = f"{tests[0]}: {first}"
+    return {"result": CAUGHT if cards else PIN_ONLY if tests else NOT_CAUGHT, "cards": len(cards), "cards_run": len(matrix.get("cards", {})),
             "mismatches": count, "other_tests": tests, "first": first, "card_names": cards[:8]}
 
 
@@ -406,7 +426,7 @@ def audit_one(mutation: dict, root: Path, work: Path, args, baselines: dict) -> 
     record = {key: mutation[key] for key in ("id", "where", "file", "player", "expect", "reopen", "hole")}
     with Applied(mutation, root):
         verdict = judge(run_matrix(root, work, args, reopen=False), baselines[False])
-        if verdict["result"] == NOT_CAUGHT and mutation["reopen"]:
+        if verdict["result"] != CAUGHT and mutation["reopen"]:
             verdict = judge(run_matrix(root, work, args, reopen=True), baselines[True])
             if verdict["result"] == CAUGHT:
                 verdict["result"] = CAUGHT_REOPEN
@@ -433,7 +453,8 @@ def markdown(records: list[dict]) -> str:
     lines = ["| Mutation | Where | What a player would see | Result | Cards red | First mismatch |",
              "|---|---|---|---|---|---|"]
     for r in records:
-        result = r["result"] + (" (known hole)" if r["verdict"] == "known hole" else
+        thin = r["result"] in (CAUGHT, CAUGHT_REOPEN) and r.get("cards", 0) <= THIN
+        result = r["result"] + (", THIN" if thin else "") + (" (known hole)" if r["verdict"] == "known hole" else
                                 " **UNEXPECTED**" if r["verdict"].startswith(("UNEXPECTED", "stale")) else "")
         cards = f"{r['cards']} of {r['cards_run']}" if "cards" in r else ""
         if r.get("other_tests") and not r.get("cards"):
@@ -452,6 +473,8 @@ def print_table(records: list[dict]) -> None:
             if r["other_tests"]:
                 tail += f", {len(r['other_tests'])} other test(s)"
         mark = {"ok": " ", "known hole": "~"}.get(r["verdict"], "!")
+        if r["verdict"] == "ok" and r.get("cards", 0) <= THIN:
+            tail += "   THIN"
         print(f" {mark} {r['id'].ljust(width)}  {r['result']:22}  {tail}")
         if r.get("first"):
             print(f"     {''.ljust(width)}{r['first'][:200]}")
