@@ -44,7 +44,7 @@ namespace CosmicShore.Tests
 
         static int Setups => EnvInt("ARCADE_FIDELITY_SETUPS", RandomSetupsPerCard);
         static int Seed => EnvInt("ARCADE_FIDELITY_SEED", BaseSeed);
-        static bool CheckReopen => EnvInt("ARCADE_FIDELITY_REOPEN", 0) != 0;
+        static bool CheckReopen => EnvInt("ARCADE_FIDELITY_REOPEN", 1) != 0;
         static string CardFilter => Environment.GetEnvironmentVariable("ARCADE_FIDELITY_CARD");
 
         ArcadeLaunchRig _rig;
@@ -58,6 +58,7 @@ namespace CosmicShore.Tests
             if (!ArcadeLaunchRig.Supported)
                 Assert.Ignore("Needs an engine in Play mode: run it with Tools/Build/prisma_edit_mode_tests/run.sh.");
             _rig = new ArcadeLaunchRig();
+            _rig.StandProgression();
         }
 
         [OneTimeTearDown]
@@ -214,7 +215,7 @@ namespace CosmicShore.Tests
                 _rig.GameData.LaunchDomains.Hold(0, Domains.Gold);
                 _rig.Humans[0].NetDomain.Value = Domains.Gold;
             }, null);
-            StringAssert.Contains("humans[0].domain", broken);
+            Caught("humans[0].domain", broken);
         }
 
         /// <summary>
@@ -260,7 +261,7 @@ namespace CosmicShore.Tests
                 foreach (var vessel in card.Vessels)
                     if (vessel.Class != shown && vessel.Class != pilots) { _rig.GameData.RequestedAIVessels[0] = vessel.Class; break; }
             });
-            StringAssert.Contains("LAUNCHED -> SEATED ai[0].hull: " + shown, broken);
+            Caught("LAUNCHED -> SEATED ai[0].hull: " + shown, broken);
         }
 
         /// <summary>
@@ -336,7 +337,7 @@ namespace CosmicShore.Tests
             _rig.Open(card);
             _rig.SetHumanCount(2);
             var broken = StartAndCheck(card, null, () => _rig.GameData.SelectedPlayerCount.Value = 1);
-            StringAssert.Contains("SEATED seatCount: the match is sized for 1, 2 pilots are seated", broken);
+            Caught("SEATED seatCount: the match is sized for 1, 2 pilots are seated", broken);
         }
 
         /// <summary>
@@ -367,6 +368,62 @@ namespace CosmicShore.Tests
             Assert.AreEqual(Domains.Jade, LaunchPreferenceRules.ResolvePilotDomain(Domains.Gold, twoTeams.MaxDomainsAllowed));
         }
 
+        /// <summary>
+        /// What the player has unlocked: a new player's card (levels 3 and 4 locked) opens on its lowest level, a
+        /// locked level refuses the press, a remembered level above the ceiling comes back as the ceiling, and a
+        /// mode they have not unlocked at all still holds the card's lowest level - the rule answered 0 there, no
+        /// button lit and a launch at intensity 0.
+        /// </summary>
+        [Test]
+        public void IntensityLocks_ALockedLevelIsNeverLitOrLaunched()
+        {
+            var card = Card(_rig.ArcadeGames, GameModes.Slingshot);
+            _rig.ForgetLaunches();
+
+            _rig.SetUnlockCeiling(card.Mode, 4);
+            _rig.Open(card);
+            PressIntensityChecked(card, 4);
+            Assert.AreEqual(4, _rig.LitIntensity());
+            Assert.IsNull(StartAndCheck(card), "launched at 4 with 4 unlocked");
+
+            int fresh = _rig.NewPlayerCeiling;   // 3 in the shipped config: level 4 is locked for a new player
+            Assert.Less(fresh, 4);
+            _rig.SetUnlockCeiling(card.Mode, fresh);
+            _rig.Open(card);
+            Assert.AreEqual(fresh, _rig.LitIntensity(), "the remembered 4 comes back as the highest level unlocked");
+            PressIntensityChecked(card, 4);
+            Assert.IsNull(_pressFailure);
+            Assert.AreEqual(fresh, _rig.Config.Intensity, "the locked 4 refuses the press");
+            Assert.IsNull(StartAndCheck(card));
+
+            // A mode not unlocked at all: the rule, then the card.
+            Assert.AreEqual(card.MinIntensity, LaunchPreferenceRules.ResolveIntensity(0, card.MinIntensity, card.MaxIntensity, 0));
+            Assert.AreEqual(card.MinIntensity, LaunchPreferenceRules.ResolveIntensity(4, card.MinIntensity, card.MaxIntensity, 0));
+            Assert.AreEqual(0, UnityEngine.Mathf.Clamp(card.MinIntensity, card.MinIntensity, 0),
+                            "negative control: the old unwritten branch, Clamp(min, min, ceiling), answered the ceiling");
+            _rig.ForgetLaunches();
+            _rig.SetUnlockCeiling(card.Mode, 0);
+            _rig.Open(card);
+            Assert.AreEqual(card.MinIntensity, _rig.Config.Intensity, "a card of a mode not unlocked holds its lowest level, not 0");
+            Assert.IsNull(StartAndCheck(card));
+            Recover();
+
+            // Negative controls: a button lit without the card being written, and a locked level launched.
+            LogAssert.ignoreFailingMessages = true;
+            _rig.SetUnlockCeiling(card.Mode, fresh);
+            _rig.ForgetLaunches();
+            _rig.Open(card);
+            _rig.LightIntensityButtonOnly(2);
+            Caught("SHOWN intensity: the row lights 2", StartAndCheck(card));
+            Recover();
+            _rig.SetUnlockCeiling(card.Mode, fresh);
+            _rig.Open(card);
+            _rig.Config.Intensity = 4;
+            _rig.LightIntensityButtonOnly(4);
+            // (A locked button cannot be lit at all, so the row reads as no button for the level the card holds.)
+            Caught("the card holds 4", StartAndCheck(card));
+        }
+
         /// <summary>Play Again seats from the launch data again; a launch value that moved in between is caught.</summary>
         [Test]
         public void Control_ARematchSeatedDifferently_IsCaught()
@@ -377,7 +434,7 @@ namespace CosmicShore.Tests
 
             _rig.Open(card);
             _rig.TapDomainTile(Domains.Ruby);
-            StringAssert.Contains("SEATED -> PLAY AGAIN 1 humans[0].domain: Ruby -> Jade", StartAndCheck(card, null, null, () =>
+            Caught("SEATED -> PLAY AGAIN 1 humans[0].domain: Ruby -> Jade", StartAndCheck(card, null, null, () =>
             {
                 _rig.GameData.LaunchDomains.Clear();
                 _rig.Humans[0].NetDomain.Value = Domains.Jade;
@@ -386,13 +443,13 @@ namespace CosmicShore.Tests
 
             _rig.Open(card);
             _rig.TapAddAiOnTile(Domains.Gold);
-            StringAssert.Contains("SEATED -> PLAY AGAIN 1 ai[1].domain: Gold -> Ruby", StartAndCheck(card, null, null,
+            Caught("SEATED -> PLAY AGAIN 1 ai[1].domain: Gold -> Ruby", StartAndCheck(card, null, null,
                 () => _rig.GameData.RequestedAIDomains[1] = Domains.Ruby));
             Recover();
 
             _rig.Open(card);
             _rig.PressIntensity(4);
-            StringAssert.Contains("SEATED -> PLAY AGAIN 1 intensity: 4 -> 1", StartAndCheck(card, null, null,
+            Caught("SEATED -> PLAY AGAIN 1 intensity: 4 -> 1", StartAndCheck(card, null, null,
                 () => _rig.GameData.SelectedIntensity.Value = 1));
         }
 
@@ -422,7 +479,7 @@ namespace CosmicShore.Tests
             Assert.IsNull(Broken(card, () => _rig.PressIntensity(4), null, null), "the unbroken launch agrees");
             var broken = Broken(card, () => _rig.PressIntensity(4), null,
                                 () => _rig.GameData.SelectedIntensity.Value = ArcadeLaunchRig.MenuIntensity);
-            StringAssert.Contains("LAUNCHED -> SEATED intensity: 4 -> 1", broken);
+            Caught("LAUNCHED -> SEATED intensity: 4 -> 1", broken);
         }
 
         [Test]
@@ -430,7 +487,7 @@ namespace CosmicShore.Tests
         {
             var card = Card(_rig.ArcadeGames, GameModes.Slingshot);
             var broken = Broken(card, () => _rig.PressIntensity(4), () => _rig.Config.Intensity = 2, null);
-            StringAssert.Contains("SHOWN -> LAUNCHED intensity: 4 -> 2", broken);
+            Caught("SHOWN -> LAUNCHED intensity: 4 -> 2", broken);
         }
 
         [Test]
@@ -444,7 +501,7 @@ namespace CosmicShore.Tests
                 _rig.GameData.LaunchDomains.Clear();   // without the launch's hold nothing seats them back
                 _rig.Humans[0].NetDomain.Value = Domains.Jade;
             });
-            StringAssert.Contains("LAUNCHED -> SEATED humans[0].domain: Ruby -> Jade", broken);
+            Caught("LAUNCHED -> SEATED humans[0].domain: Ruby -> Jade", broken);
         }
 
         [Test]
@@ -454,11 +511,11 @@ namespace CosmicShore.Tests
             var card = Card(_rig.ArcadeGames, GameModes.Slingshot);
             var afterStart = Broken(card, () => _rig.TapAddAiOnTile(Domains.Gold), null,
                                     () => _rig.GameData.RequestedAIDomains[1] = Domains.Jade);
-            StringAssert.Contains("LAUNCHED -> SEATED ai[1].domain: Gold -> Jade", afterStart);
+            Caught("LAUNCHED -> SEATED ai[1].domain: Gold -> Jade", afterStart);
 
             var staleLineup = Broken(card, () => _rig.TapAddAiOnTile(Domains.Gold),
                                      () => _rig.Config.AIDomains[1] = Domains.Jade, null);
-            StringAssert.Contains("SHOWN -> LAUNCHED ai[1].domain: Gold -> Jade", staleLineup);
+            Caught("SHOWN -> LAUNCHED ai[1].domain: Gold -> Jade", staleLineup);
         }
 
         [Test]
@@ -468,11 +525,11 @@ namespace CosmicShore.Tests
             Assert.IsNull(Broken(card, () => _rig.PressDifficulty(AIDifficulty.Hard), null, null), "the unbroken launch agrees");
             var afterStart = Broken(card, () => _rig.PressDifficulty(AIDifficulty.Hard), null,
                                     () => _rig.GameData.RequestedAIDifficulty = AIDifficulty.Easy);
-            StringAssert.Contains("LAUNCHED -> SEATED ai[0].level: Hard -> Easy", afterStart);
+            Caught("LAUNCHED -> SEATED ai[0].level: Hard -> Easy", afterStart);
 
             var stalePedestal = Broken(card, () => _rig.PressDifficulty(AIDifficulty.Hard),
                                        () => _rig.Config.AIDifficulty = AIDifficulty.Easy, null);
-            StringAssert.Contains("SHOWN -> LAUNCHED ai[0].level: Hard -> Easy", stalePedestal);
+            Caught("SHOWN -> LAUNCHED ai[0].level: Hard -> Easy", stalePedestal);
         }
 
         [Test]
@@ -480,10 +537,10 @@ namespace CosmicShore.Tests
         {
             var card = Card(_rig.ArcadeGames, GameModes.Slingshot);
             var seats = Broken(card, null, null, () => _rig.GameData.RequestedAIBackfillCount++);
-            StringAssert.Contains("LAUNCHED -> SEATED seatCount: 2 -> 3", seats);
+            Caught("LAUNCHED -> SEATED seatCount: 2 -> 3", seats);
 
             var domains = Broken(card, null, null, () => _rig.GameData.RequestedDomainCount = 1);
-            StringAssert.Contains("LAUNCHED -> SEATED domainCount: 2 -> 1", domains);
+            Caught("LAUNCHED -> SEATED domainCount: 2 -> 1", domains);
         }
 
         [Test]
@@ -504,7 +561,7 @@ namespace CosmicShore.Tests
             Assert.IsNull(Broken(card, null, () => _rig.Humans[0].NetDefaultVesselType.Value = Another(), null));
             Assert.IsNull(Broken(card, null, null, () => _rig.Humans[0].NetDefaultVesselType.Value = Another()));
             // The shared selection moving after Start is what puts the pilot in another hull.
-            StringAssert.Contains("LAUNCHED -> SEATED humans[0].hull",
+            Caught("LAUNCHED -> SEATED humans[0].hull",
                                   Broken(card, null, null, () => _rig.GameData.selectedVesselClass.Value = Another()));
         }
 
@@ -570,7 +627,7 @@ namespace CosmicShore.Tests
                     new ArcadeLaunchTerms.Ai { ordinal = 1, domain = Domains.Ruby },
                 },
             };
-            StringAssert.Contains("ai[0].domain: Jade -> Gold", ArcadeLaunchTerms.FirstDifference(seated, Reported(flown)));
+            Caught("ai[0].domain: Jade -> Gold", ArcadeLaunchTerms.FirstDifference(seated, Reported(flown)));
         }
 
         /// <summary>Open <paramref name="card"/>, set it up, and run the chain with a break in it; expected error logs
@@ -584,6 +641,14 @@ namespace CosmicShore.Tests
             var result = StartAndCheck(card, beforeStart, afterLaunch);
             Recover();
             return result;
+        }
+
+        /// <summary>A control's verdict: the broken chain was reported, and by the stage and field expected. A chain
+        /// that reports nothing fails here by this assertion, never by an exception.</summary>
+        static void Caught(string expected, string failure)
+        {
+            Assert.IsNotNull(failure, $"the break was not caught: nothing was reported where '{expected}' was expected");
+            StringAssert.Contains(expected, failure);
         }
 
         static SO_ArcadeGame Card(SO_GameList list, GameModes mode)
@@ -608,6 +673,7 @@ namespace CosmicShore.Tests
             yield return new Setup { Name = "domain after the bots were drawn", Run = () => DomainAfterBots(card) };
             yield return new Setup { Name = "card A then card B", Run = () => CardAThenB(card, list) };
             yield return new Setup { Name = "launch, menu, launch untouched", Run = () => LaunchMenuLaunch(card) };
+            yield return new Setup { Name = "the menu's seed lands before Start", Run = () => MenuSeedBeforeStart(card) };
             foreach (var setup in HoleSetups(card)) yield return setup;   // ArcadeLaunchFidelityHolesTests.cs
 
             for (int n = 0; n < Setups; n++)
@@ -660,6 +726,47 @@ namespace CosmicShore.Tests
             return StartAndCheck(card);
         }
 
+        /// <summary>The card is set off the menu's values, then the menu's own seed of the shared fields lands while
+        /// the card is still open (it re-seeds on its own schedule); Start must still launch what the panel shows.</summary>
+        string MenuSeedBeforeStart(SO_ArcadeGame card)
+        {
+            _rig.Open(card);
+            _rig.PressIntensity(card.MaxIntensity);
+            _rig.PressVesselArrow(1);
+            _rig.TapAddAiOnLineup();
+            _rig.PressSelectVessel();   // an arena card: the hull is claimed before the seed lands
+            _rig.MenuSeedsWhileCardOpen();
+            return StartAndCheck(card);
+        }
+
+        /// <summary>
+        /// An arena card: the pilot claimed a hull, then the menu's seed of the shared hull landed before Start. Start
+        /// wrote the pilot's own hull but not the shared one, and the scene re-reads the owner's hull from the shared
+        /// one: claimed Dolphin, flew the menu's Squirrel (all four arena cards). Start writes the shared hull too.
+        /// </summary>
+        [Test]
+        public void Regatta_TheMenusHullLandingAfterTheClaim_DoesNotReachTheMatch()
+        {
+            var card = Card(_rig.ArenaGames, GameModes.Regatta);
+            _rig.ForgetLaunches();
+            _rig.Open(card);
+            for (int i = 0; i < card.Vessels.Count && _rig.Shown().humans[0].hull == ArcadeLaunchRig.MenuVesselClass; i++)
+                _rig.PressVesselArrow(1);
+            _rig.PressSelectVessel();
+            var claimed = _rig.Humans[0].ArenaHullClaim;
+            Assert.AreNotEqual(ArcadeLaunchRig.MenuVesselClass, claimed, "the pilot holds a hull that is not the menu's");
+
+            _rig.MenuSeedsWhileCardOpen();
+            Assert.IsNull(StartAndCheck(card), "the pilot flies the hull they claimed");
+
+            // Negative control: the shared hull moving AFTER Start is what the scene would then read.
+            _rig.Open(card);
+            _rig.PressVesselArrow(1);
+            LogAssert.ignoreFailingMessages = true;
+            Caught("LAUNCHED -> SEATED humans[0].hull", StartAndCheck(card, null,
+                () => _rig.GameData.selectedVesselClass.Value = ArcadeLaunchRig.MenuVesselClass == claimed ? VesselClassType.Manta : claimed));
+        }
+
         /// <summary>A set-up launch, the way back through the menu (which re-seeds the shared fields), then the card
         /// re-opened on its remembered values and started untouched (Intensity 4 shown, 1 flown).</summary>
         string LaunchMenuLaunch(SO_ArcadeGame card)
@@ -689,6 +796,9 @@ namespace CosmicShore.Tests
         string RandomSetup(SO_ArcadeGame card, SO_GameList list, int seed)
         {
             var random = new Random(seed);
+            // What this player has unlocked on this card: everything, or a new player's ceiling.
+            int ceiling = random.Next(2) == 0 ? 4 : random.Next(_rig.NewPlayerCeiling, 5);
+            _rig.SetUnlockCeiling(card.Mode, ceiling);
             int humans = random.Next(10) switch { < 7 => 1, < 9 => 2, _ => 3 };
             _rig.SetHumanCount(Math.Min(humans, card.MaxSeats));
             _rig.ReturnToMenu();
@@ -704,6 +814,8 @@ namespace CosmicShore.Tests
             int rounds = 1 + random.Next(2);
             for (int round = 0; round < rounds; round++)
             {
+                // A second launch can find less unlocked than the first was made with: the remembered level is above it.
+                if (round > 0 && random.Next(3) == 0) _rig.SetUnlockCeiling(card.Mode, _rig.NewPlayerCeiling);
                 _rig.Open(card);
                 if (round > 0 && CheckReopen)
                 {
@@ -721,18 +833,19 @@ namespace CosmicShore.Tests
         }
 
         /// <summary>
-        /// Opt-in (ARCADE_FIDELITY_REOPEN=1): a solo host's card re-opens on the roster it was last launched with -
-        /// the intensity, the seat and domain counts, the pilot's domain and every AI's domain. Off by default
-        /// because two known cases still differ (Docs/Reports/ARCADE_LAUNCH_FIDELITY.md, "Open"): a remembered
-        /// pilot domain the remembered domain count does not reach comes back as Jade, and a remembered roster
-        /// larger than three seats on a card that opens on one domain loses its last bots.
+        /// A solo host's card re-opens on the roster it was last launched with: the intensity (at most what is
+        /// unlocked now), the seat and domain counts, the pilot's domain and every AI's domain. On by default;
+        /// ARCADE_FIDELITY_REOPEN=0 turns it off.
         /// </summary>
         string ReopenedDifference()
         {
             if (_lastShown == null || _rig.Humans.Count != 1 || _lastShown.humans.Count != 1) return null;
+            // A level above what the player has unlocked now comes back as the highest level unlocked.
+            var card = _rig.OpenCard;
+            int ceiling = card.ArenaRules ? _lastShown.intensity : Math.Max(card.MinIntensity, _rig.UnlockCeiling(card));
             var launched = new ArcadeLaunchTerms
             {
-                intensity = _lastShown.intensity, seatCount = _lastShown.seatCount,
+                intensity = Math.Min(_lastShown.intensity, ceiling), seatCount = _lastShown.seatCount,
                 domainCount = _lastShown.domainCount, humans = _lastShown.humans,
             };
             // Each AI's own level and an ally's picked hull are per session by design; its domain is remembered.
@@ -745,15 +858,32 @@ namespace CosmicShore.Tests
                 : $"LAUNCHED -> RE-OPENED {difference}\n  launched  {_lastShown}\n  re-opened {now}";
         }
 
+        // A press that did what it must not (a locked level taking the press), reported at the next Start.
+        string _pressFailure;
+
+        /// <summary>Press a level of the intensity row: an unlocked one is lit and held, a locked one is refused and
+        /// nothing moves.</summary>
+        void PressIntensityChecked(SO_ArcadeGame card, int level)
+        {
+            int lit = _rig.LitIntensity(), held = _rig.Config.Intensity;
+            bool locked = level > Math.Max(card.MinIntensity, _rig.UnlockCeiling(card));
+            _rig.PressIntensity(level);
+            if (card.ArenaRules || _rig.Modal.IsWeeklyChallengeSession) return;
+            if (locked && (_rig.LitIntensity() != lit || _rig.Config.Intensity != held))
+                _pressFailure ??= $"a press on locked level {level} moved the row: lit {lit} -> {_rig.LitIntensity()}, held {held} -> {_rig.Config.Intensity}";
+            if (!locked && _rig.Panel && _rig.LitIntensity() != 0 && _rig.Config.Intensity != level)
+                _pressFailure ??= $"a press on unlocked level {level} left the card on {_rig.Config.Intensity}";
+        }
+
         /// <summary>Press <paramref name="count"/> random controls on the open card.</summary>
         void Press(Random random, int count)
         {
             var card = _rig.OpenCard;
             for (int i = 0; i < count && card; i++)
             {
-                switch (random.Next(14))
+                switch (random.Next(15))
                 {
-                    case 0: _rig.PressIntensity(random.Next(card.MinIntensity, card.MaxIntensity + 1)); break;
+                    case 0: PressIntensityChecked(card, random.Next(card.MinIntensity, card.MaxIntensity + 1)); break;
                     case 1: _rig.TapDomainTile(Teams[random.Next(Teams.Length)]); break;
                     case 2: _rig.TapOwnSeat(); _rig.TapSeatCardTeam(Teams[random.Next(Teams.Length)]); break;
                     case 3: _rig.TapAddAiOnTile(Teams[random.Next(Teams.Length)]); break;
@@ -775,6 +905,7 @@ namespace CosmicShore.Tests
                     case 11: _rig.SetHumanCount(Math.Min(_rig.Humans.Count + 1, Math.Min(3, card.MaxSeats))); break;
                     case 12: _rig.SetHumanCount(_rig.Humans.Count - 1); break;
                     case 13: _rig.StepVesselSelection(random.Next(2) == 0 ? -1 : 1); break;
+                    case 14: _rig.MenuSeedsWhileCardOpen(); break;
                 }
             }
         }
@@ -817,8 +948,9 @@ namespace CosmicShore.Tests
             var shown = _rig.Shown();
             bool heldByOneTeam = _rig.StartHeldByOneTeam;
             bool offersDifficulty = _rig.OffersDifficulty;
-            if (!card.ArenaRules && _rig.LitIntensity() != shown.intensity)
-                return $"SHOWN intensity: the row lights {_rig.LitIntensity()} (0 = no button lit)";
+            if (_pressFailure != null) return _pressFailure;
+            var lock_ = IntensityLockMismatch(card, shown);
+            if (lock_ != null) return lock_;
             var drawn = DrawnMismatch(card, shown);   // the pedestals against the seat model (ArcadeLaunchFidelityHolesTests.cs)
             if (drawn != null) return drawn;
             beforeStart?.Invoke();
@@ -895,6 +1027,28 @@ namespace CosmicShore.Tests
             if (crossing != null) return crossing;
 
             _rig.ReturnToMenu();
+            return null;
+        }
+
+        /// <summary>
+        /// The intensity row against what the player has unlocked: the lit button is the level the card holds (and
+        /// so the level Start writes); a locked level is never lit; an arena card always holds the arena intensity
+        /// and a weekly challenge its pinned level, whatever is unlocked. A mode the player has not unlocked at all
+        /// holds the card's lowest level (<c>LaunchPreferenceRules.ResolveIntensity</c>).
+        /// </summary>
+        string IntensityLockMismatch(SO_ArcadeGame card, ArcadeLaunchTerms shown)
+        {
+            int held = _rig.Config.Intensity;
+            if (card.ArenaRules)
+                return held == SO_ArcadeGame.ArenaIntensity ? null : $"SHOWN intensity: an arena card holds {held}";
+            if (_rig.LitIntensity() != held)
+                return $"SHOWN intensity: the row lights {_rig.LitIntensity()} (0 = no button), the card holds {held}";
+            if (shown.intensity != held) return $"SHOWN intensity: read {shown.intensity}, the card holds {held}";
+            if (held < card.MinIntensity || held > card.MaxIntensity)
+                return $"SHOWN intensity: {held} is outside the card's {card.MinIntensity}..{card.MaxIntensity}";
+            int ceiling = Math.Max(card.MinIntensity, _rig.UnlockCeiling(card));
+            if (!_rig.Modal.IsWeeklyChallengeSession && held > ceiling)
+                return $"SHOWN intensity: {held} is lit, and the player has unlocked {ceiling}";
             return null;
         }
 
@@ -990,6 +1144,10 @@ namespace CosmicShore.Tests
             try
             {
                 if (_rig.OpenCard) _rig.Close();
+                _pressFailure = null;
+                foreach (var list in new[] { _rig.ArcadeGames, _rig.ArenaGames })
+                    foreach (var listed in list.Games)
+                        if (listed && _rig.UnlockCeiling(listed) != 4) _rig.SetUnlockCeiling(listed.Mode, 4);
                 _rig.SetHumanCount(1);
                 _rig.ReturnToMenu();
             }

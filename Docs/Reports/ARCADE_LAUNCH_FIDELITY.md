@@ -20,15 +20,15 @@ from the real panel (S3, `claude/arcade-fidelity-s3-realplay`).
 - **Every card on the Arcade list (87) and the Arena list (4) is opened on the real configure modal and the shipped
   panel prefabs, launched, and checked at four stages, then seated twice more as Play Again.** A card added to either
   list is covered the day it is listed, with no code.
-- **17 setups a card by default** (touch nothing; four sequences that broke before; 12 seeded random ones): 1,547
-  setups, 2,084 launches checked, 24 s for all 91 cards. The median card takes 0.25 s.
+- **18 setups a card by default** (touch nothing; five sequences that broke before; 12 seeded random ones): 1,638
+  setups, 24 s for all 91 cards. The median card takes 0.25 s.
 - **The other ways into a match are driven too** (second round, section 4b): the weekly challenge on every card, a
   squad taken in, the arena's Pick / Random / Draft / Squad hulls with one to three humans, the Maelstrom's rounds,
   and the end screen's breath button (next rung and crossing) from every arcade card. About 5 s more.
-- **Eight real mismatches were found and fixed**, each kept as a named test (section 5). A further find was a panel
+- **Ten real mismatches were found and fixed**, each kept as a named test (section 5). A further find was a panel
   left dead after the modal was switched off and on.
-- **Two things stay open** (section 6): the remembered roster that loses a bot (fixed on S3's branch, not here) and a
-  crossing by humans alone on one team.
+- **One thing stays open** (section 6): a crossing by humans alone on one team. The re-open check (a card re-opens
+  on what it was last launched with) is on by default since the merge with S3's remembered-roster fix.
 - **Not covered:** a real scene load, the pixels of the real widgets, a second machine (section 7).
 
 ## 2. The chain
@@ -74,7 +74,7 @@ card, so the result table says which game failed.
 | run one game (a new one, say) | `ARCADE_FIDELITY_CARD=Slingshot` (part of the card asset's name) |
 | run more random setups a card | `ARCADE_FIDELITY_SETUPS=150` (default 12, the constant `RandomSetupsPerCard`) |
 | use another base seed | `ARCADE_FIDELITY_SEED=7` (default 20261213, the constant `BaseSeed`) |
-| also check what a re-opened card shows | `ARCADE_FIDELITY_REOPEN=1` (fails today only on the remembered-roster cases, section 6) |
+| skip the check of what a re-opened card shows | `ARCADE_FIDELITY_REOPEN=0` (on by default; it costs nothing measurable: 47.7 s with it and 44.7 s without for the 154-test run, within run-to-run variation) |
 | write the run's coverage counts to a file | `ARCADE_FIDELITY_SUMMARY=/path/file.txt` |
 
 A failure reads `card [setup, seed N] STAGE -> STAGE field: expected -> actual`, followed by both stages in full.
@@ -96,8 +96,9 @@ have.
 | seat count after placing AI | + AI on Gold, Add AI, ✕ the first AI, + AI on Ruby, Start. |
 | domain after the bots were drawn | Open (the card draws its default bots), tap Ruby, tap Gold, Start. |
 | card A then card B | Open the next card on the list, set its intensity, domain, an AI and Hard, close it; open this card, Start. |
+| the menu's seed lands before Start | Set the card's highest intensity, step the hull (arena), add an AI, claim the hull (arena); then the menu's own seed of the shared fields lands (intensity 1, the menu's hull, a seat count of 1, the arena flags), as it does on its own schedule; Start. Added after a mutation showed the matrix blind here (section 4c). |
 | launch, menu, launch untouched | Set intensity to the card's highest, Ruby, + AI on Gold, Hard; Start; back through the menu (which re-seeds intensity to 1); the card re-opens on its remembered values (checked equal to the launch) and is started untouched. |
-| random 0 .. N-1 | A seeded party of 1 to 3 humans; one time in four another card is opened and pressed first; then one or two launches, each after 0 to 7 random presses (intensity, own domain by tile or seat card, + AI on a tile, Add AI, ✕, move an AI, every AI's level, one AI's level, a guest's domain, the arena's vessel arrows for the pilot or the picked AI, a guest joining, a guest leaving) or, for a second launch, untouched. |
+| random 0 .. N-1 | A seeded unlock ceiling for the card (everything, or a new player's level 3; a second launch may find it lowered); a seeded party of 1 to 3 humans; one time in four another card is opened and pressed first; then one or two launches, each after 0 to 7 random presses (intensity, own domain by tile or seat card, + AI on a tile, Add AI, ✕, move an AI, every AI's level, one AI's level, a guest's domain, the arena's vessel arrows for the pilot or the picked AI, a guest joining, a guest leaving, the Vessels row's mode, the menu's seed landing) or, for a second launch, untouched. |
 
 A Start that the panel rightly holds (a mode that needs two teams, with everyone on one) is counted and checked to have
 written nothing.
@@ -107,20 +108,45 @@ written nothing.
 | | |
 |---|---|
 | cards | 91 (87 Arcade, 4 Arena) |
-| setups | 1,547 |
-| launches checked through all four stages and two rematches | 2,084 |
-| Starts held by the one-team rule | 113 |
-| runtime, all 91 card cases | 23.9 s (median card 0.26 s, slowest 0.58 s: Scurry) |
+| setups | 1,638 |
+| launches checked through all four stages and two rematches | 2,122 |
+| Starts held by the one-team rule | 135 |
+| runtime, all 91 card cases | 26.7 s (median card 0.29 s, slowest 0.47 s) |
 | the route tests (4b) | 4.7 s together |
 | the named tests and controls | under 0.5 s together |
-| result | 115 of 115 cases pass |
+| result | 117 of 117 cases pass (154 of 154 with the four neighbouring rule suites the one-command tool adds) |
 
-**The wide sweeps** (150 random setups a card): on the second round's code.
+**The wide sweep** on the merged tree (this branch with `claude/gifted-lovelace-i8i86f` at ee29956059, S3's
+remembered-roster fix included; 150 random setups a card, seed 20261213, re-open check on): 14,196 setups, 20,035
+launches, 4.3 min, 117 of 117 cases pass. No launch differed from its panel, its seating, its scoreboard, its rematches
+or, re-opened, from what was launched. Before the merge the same sweep failed only on the remembered rosters (6 of
+14,196 here, 21 of 14,105 on seed 7).
 
-| Seed | Re-open check | Setups | Launches checked | Runtime | Result |
-|---|---|---|---|---|---|
-| 20261213 | off | 14,105 | 19,960 | 4.1 min | 114 of 114 pass (run before fix 9; its one failure class was found on seed 7) |
-| 7 | on | 14,105 | 20,002 | 4.1 min | final code: the only failures are 21 re-opened rosters on 13 cards (section 6, item 1) |
+## 4c. The mutation that showed a hole, and the intensity locks
+
+**The menu's seed.** The parent session deleted one line of game code, the launch-time `SyncGameDataIntensity()` in
+`ArcadeGameConfigureModal.SyncLaunchTermsFromRow` (the fix for "re-opened on Intensity 4, launched at 1"), and the first
+matrix stayed green: no setup had the menu write the shared fields while a card was open. With the setup above and the
+same mutation:
+
+| | Result |
+|---|---|
+| line deleted | 94 of 115 cases FAIL; 118 mismatch lines, all `SHOWN -> LAUNCHED intensity: N -> 1` (4 -> 1 ninety-five times, 2 -> 1 sixteen, 3 -> 1 seven) |
+| line restored | all pass |
+
+The controls now fail by their own assertion when a break is not reported (`Caught`), never by an exception.
+The same setup found mismatch 10 (the hull).
+
+**What the player has unlocked.** The rig now stands the game's own `GameModeProgressionService` on the shipped
+`ProgressionConfig` (a new player has levels 1 to 3 of a mode: `DefaultMaxIntensity` is 3, not 2), with the developer
+unlock off, and sets a mode's ceiling through the service's own setters. Held at every launch
+(`IntensityLockMismatch`): the lit button is the level the card holds, which is the level Start writes; a locked level
+is never lit and never launched; an arena card holds the arena intensity and a weekly challenge its pinned level,
+whatever is unlocked (the weekly test runs every other card at a new player's ceiling). A press on a locked level must
+move nothing; a press on an unlocked one must be held. Named test `IntensityLocks_ALockedLevelIsNeverLitOrLaunched`:
+a remembered 4 comes back as 3 for a player with 3 unlocked, the locked 4 refuses the press, and its controls (a
+button lit without the card written; a locked level written to the card) are caught. The matrix found no mismatch on
+this axis beyond rule 11 below.
 
 ## 4b. The other ways into a match
 
@@ -155,6 +181,9 @@ fix is taken out (checked: all three fail with the fixes disabled).
 
 | 9 | Broadside, random 117, seed 1302414222 (seed-7 sweep) | `ai[2].hull` Meerkat -> Angler | An AI put in a hull flew another; an AI nobody picked for flew the picked hull. | The spawn seats the AI in order, and an unpicked seat drew among every free hull, the one picked for a later seat included. In a match the draw is random, so this happened by chance. | A draw leaves the hulls picked for the seats still to come (`HullsADrawMustLeave`, in the spawner's `SeatAIHull`). Test: `Broadside_AHullPickedForALaterAi_IsNotDrawnByAnEarlierOne` (fails with the fix neutralised). |
 
+| 10 | All four arena cards, "the menu's seed lands before Start" | `humans[0].hull` Dolphin -> Squirrel | Claimed a hull; flew the menu's hull. | Start wrote the pilot's own hull but not the shared one (`selectedVesselClass`); the menu's seed had rewritten the shared one, and the scene re-reads the owner's hull from it (`Player.PrepareForNewScene`). The twin of the intensity bug. | Start writes the shared hull too (`SyncLaunchTermsFromRow`). Test: `Regatta_TheMenusHullLandingAfterTheClaim_DoesNotReachTheMatch`. |
+| 11 | Any card of a mode the player has not unlocked (rule; not seen on a card in the lists' ordinary route) | intensity 0 | No button lit, a launch at intensity 0. | `LaunchPreferenceRules.ResolveIntensity` with nothing remembered clamped the card's minimum into [minimum, ceiling]; with a ceiling of 0 `Mathf.Clamp` answers the ceiling. | The rule never answers below the card's minimum. Routes: the arcade grid marks such a card locked (`ArcadeExploreView.IsLocked`; whether its press is refused was not traced further), but two routes open a card without asking the progression service: `VoyageView` (its cards are arena cards, which hold the arena intensity anyway) and the return-to-card after a match (`MenuReturnCard` in `ScreenSwitcher`), which a guest reaches after a host's match in a mode the guest has not unlocked. So it was fixed rather than only pinned. |
+
 **Play Again found nothing:** over every launch of the default run and both wide sweeps, the second and third seatings
 equal the first (the launch's held domains, the widened domain count and the requested lists all survive the reload).
 **The Maelstrom found nothing** in 12 tournaments of three rounds.
@@ -168,18 +197,14 @@ seat and domain counts, a pilot's hull, an AI's hull, and every field of the com
 
 ## 6. Open
 
-1. **A remembered roster of more than three seats can lose its last bots on re-open** on a card whose domain count is
-   lower at that moment. This is the only thing `ARCADE_FIDELITY_REOPEN=1` still fails on: 21 of 14,105 setups on 13 cards in the seed-7 sweep (seat count 4 -> 3 fifteen times, 5 -> 3 four times, 7 -> 6 and 6 -> 3 once each), for example Burrow Run seed -1504179530 and Chum seed -19554380.
-   It is the bug the sibling branch `claude/arcade-fidelity-s3-realplay` fixed in `RestoreRememberedRoster` (the
-   restored bots declare their domains before the seats are counted). Not fixed here, to keep the two branches from
-   editing the same lines; the re-open check stays off by default until S3 is merged.
+1. *(Closed by the merge.)* A remembered roster of more than three seats lost its last bots on re-open; S3 fixed it
+   in `RestoreRememberedRoster`, the fix is in this branch since the merge, and the re-open check is on by default.
 2. **A crossing by humans alone on one team.** Two or three humans who played on one team with no AI, crossing to
    Broadside (which cannot end with one team), launch as one team: there is no AI to move and nothing in the launch
    data says who would change sides (Grizzly Time, breath seed 1854713675). The test lets this one case through.
    Proposal: the breath button does not offer a crossing the roster cannot field, or the arena card's panel opens
    instead of launching.
-3. **Merging with S3:** both branches touch `ArcadeGameConfigureModal.cs` in different places. This branch now leaves
-   that file 13 lines SHORTER than the trunk (3,560), so S3's 8 lines fit under the size limit.
+3. *(Done.)* Merged with S3 through the parent branch; `ArcadeGameConfigureModal.cs` is 3,434 lines.
 4. **The runner's default suite list is broken on the trunk** (section 3).
 5. **`check_agent_first.py` and `ship/gates.sh` fail on the trunk for files this branch does not touch**
    (`doc_summaries`, `card_short_lines`, `colour_trace`, `colour_grade`, a pilot portrait; five oversize files). Both
@@ -227,98 +252,98 @@ seat and domain counts, a pilot's hull, an AI's hull, and every field of the com
 | `Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.ShownIsFlown.cs` | Fixes 2, 3, 6 and 7. Fix 1 is `CardSeatsTeam` in `...SeatLineup.cs`, fix 5 in `System/Preferences/LaunchPreference.cs`, fix 8 in `UI/ScoreboardBreath.cs`. |
 | `Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializerWithAI.cs` | The seating statics the test shares with the spawn. |
 
-## 9. Runtime per card (default run: 17 setups a card)
+## 9. Runtime per card (default run: 18 setups a card)
 
 | Card | List | Setups | Launches checked | Starts held | ms |
 |---|---|---|---|---|---|
-| SkimRace | Arcade | 17 | 23 | 0 | 277 |
-| Joust | Arcade | 17 | 19 | 4 | 284 |
-| Salvo | Arcade | 17 | 25 | 0 | 261 |
-| Switchback | Arcade | 17 | 25 | 0 | 316 |
-| Hijack | Arcade | 17 | 24 | 0 | 270 |
-| Tollway | Arcade | 17 | 23 | 0 | 246 |
-| Headlong | Arcade | 17 | 26 | 0 | 236 |
-| Breakwater | Arcade | 17 | 22 | 0 | 286 |
-| Skein | Arcade | 17 | 24 | 0 | 267 |
-| Bloomrush | Arcade | 17 | 24 | 0 | 233 |
-| Redline | Arcade | 17 | 22 | 0 | 264 |
-| WreckingBall | Arcade | 17 | 22 | 0 | 246 |
-| Scurry | Arcade | 17 | 26 | 0 | 576 |
-| Undertow | Arcade | 17 | 22 | 3 | 255 |
-| Waystation | Arcade | 17 | 24 | 0 | 192 |
-| Dustup | Arcade | 17 | 19 | 6 | 237 |
-| Tapestry | Arcade | 17 | 24 | 0 | 254 |
-| Sirocco | Arcade | 17 | 24 | 0 | 293 |
-| GrizzlyCharge | Arcade | 17 | 23 | 2 | 284 |
-| GrizzlyTime | Arcade | 17 | 24 | 0 | 275 |
-| Slingshot | Arcade | 17 | 27 | 0 | 319 |
-| Warpline | Arcade | 17 | 24 | 0 | 274 |
-| ThresherTime | Arcade | 17 | 21 | 0 | 267 |
-| Maelstrom | Arcade | 17 | 18 | 4 | 182 |
-| WrasseRun | Arcade | 17 | 26 | 0 | 317 |
-| BurrowRun | Arcade | 17 | 21 | 0 | 152 |
-| ScarabRally | Arcade | 17 | 24 | 0 | 210 |
-| SerpentTime | Arcade | 17 | 25 | 0 | 256 |
-| BrittleStarTime | Arcade | 17 | 25 | 0 | 243 |
-| SerpentHood | Arcade | 17 | 18 | 4 | 201 |
-| LanternRun | Arcade | 17 | 24 | 0 | 241 |
-| Thornline | Arcade | 17 | 25 | 0 | 226 |
-| DecoyRun | Arcade | 17 | 24 | 0 | 241 |
-| PerchRun | Arcade | 17 | 24 | 0 | 232 |
-| Rampage | Arcade | 17 | 27 | 0 | 330 |
-| SlipLine | Arcade | 17 | 24 | 0 | 279 |
-| Breach | Arcade | 17 | 26 | 0 | 415 |
-| Jackstraw | Arcade | 17 | 19 | 5 | 372 |
-| Flatline | Arcade | 17 | 18 | 3 | 213 |
-| Kelpwood | Arcade | 17 | 19 | 4 | 187 |
-| Corona | Arcade | 17 | 24 | 2 | 261 |
-| Harvest | Arcade | 17 | 27 | 0 | 292 |
-| Shatterplane | Arcade | 17 | 22 | 0 | 181 |
-| Glasshouse | Arcade | 17 | 25 | 0 | 303 |
-| Chum | Arcade | 17 | 25 | 0 | 216 |
-| Cleave | Arcade | 17 | 25 | 0 | 508 |
-| Starweave | Arcade | 17 | 22 | 0 | 204 |
-| Haul | Arcade | 17 | 24 | 0 | 204 |
-| Hedgerow | Arcade | 17 | 22 | 0 | 193 |
-| Longshot | Arcade | 17 | 26 | 0 | 245 |
-| Spearline | Arcade | 17 | 25 | 0 | 250 |
-| Riposte | Arcade | 17 | 21 | 1 | 299 |
-| Palisade | Arcade | 17 | 25 | 0 | 345 |
-| Larder | Arcade | 17 | 18 | 8 | 276 |
-| Thornbush | Arcade | 17 | 25 | 0 | 210 |
-| Lancefall | Arcade | 17 | 23 | 0 | 279 |
-| WildlifeLiberation | Arcade | 17 | 23 | 0 | 224 |
-| Shockfront | Arcade | 17 | 17 | 8 | 195 |
-| Flitstrike | Arcade | 17 | 17 | 7 | 198 |
-| Honeycomb | Arcade | 17 | 24 | 0 | 226 |
-| Woodpecker | Arcade | 17 | 25 | 0 | 312 |
-| Stingherd | Arcade | 17 | 21 | 1 | 295 |
-| Trawl | Arcade | 17 | 23 | 0 | 213 |
-| DepthCharge | Arcade | 17 | 24 | 0 | 191 |
-| IceShelf | Arcade | 17 | 24 | 0 | 183 |
-| PodHunt | Arcade | 17 | 20 | 3 | 307 |
-| Railrush | Arcade | 17 | 17 | 6 | 347 |
-| DogFight | Arcade | 17 | 19 | 5 | 218 |
-| Bullrush | Arcade | 17 | 19 | 4 | 314 |
-| Windrow | Arcade | 17 | 25 | 0 | 315 |
-| Landslide | Arcade | 17 | 25 | 0 | 272 |
-| Sentry | Arcade | 17 | 23 | 3 | 299 |
-| Warren | Arcade | 17 | 23 | 0 | 198 |
-| CaveIn | Arcade | 17 | 24 | 0 | 202 |
-| Standoff | Arcade | 17 | 15 | 8 | 235 |
-| CleanerRam | Arcade | 17 | 20 | 5 | 256 |
-| Reefbuild | Arcade | 17 | 26 | 0 | 235 |
-| Blastline | Arcade | 17 | 22 | 0 | 197 |
-| Bends | Arcade | 17 | 21 | 4 | 238 |
-| Snap | Arcade | 17 | 19 | 6 | 286 |
-| DenBuilder | Arcade | 17 | 24 | 0 | 259 |
-| Riptide | Arcade | 17 | 25 | 0 | 251 |
-| Marionette | Arcade | 17 | 19 | 5 | 268 |
-| Gorge | Arcade | 17 | 25 | 0 | 268 |
-| Treeline | Arcade | 17 | 25 | 0 | 216 |
-| Undermine | Arcade | 17 | 26 | 0 | 210 |
-| ScarabScramble | Arcade | 17 | 26 | 0 | 185 |
-| AstroLeague | Arena | 17 | 24 | 0 | 250 |
-| BroodRush | Arena | 17 | 25 | 0 | 358 |
-| Regatta | Arena | 17 | 25 | 0 | 341 |
-| Broadside | Arena | 17 | 21 | 2 | 335 |
+| SkimRace | Arcade | 18 | 24 | 0 | 354 |
+| Joust | Arcade | 18 | 23 | 1 | 293 |
+| Salvo | Arcade | 18 | 22 | 0 | 286 |
+| Switchback | Arcade | 18 | 24 | 0 | 234 |
+| Hijack | Arcade | 18 | 27 | 0 | 278 |
+| Tollway | Arcade | 18 | 24 | 0 | 395 |
+| Headlong | Arcade | 18 | 24 | 0 | 227 |
+| Breakwater | Arcade | 18 | 26 | 0 | 236 |
+| Skein | Arcade | 18 | 23 | 0 | 342 |
+| Bloomrush | Arcade | 18 | 28 | 0 | 266 |
+| Redline | Arcade | 18 | 25 | 0 | 348 |
+| WreckingBall | Arcade | 18 | 24 | 0 | 297 |
+| Scurry | Arcade | 18 | 24 | 0 | 440 |
+| Undertow | Arcade | 18 | 19 | 7 | 274 |
+| Waystation | Arcade | 18 | 22 | 0 | 264 |
+| Dustup | Arcade | 18 | 16 | 8 | 244 |
+| Tapestry | Arcade | 18 | 26 | 0 | 275 |
+| Sirocco | Arcade | 18 | 23 | 0 | 214 |
+| GrizzlyCharge | Arcade | 18 | 22 | 4 | 317 |
+| GrizzlyTime | Arcade | 18 | 26 | 0 | 318 |
+| Slingshot | Arcade | 18 | 29 | 0 | 304 |
+| Warpline | Arcade | 18 | 22 | 0 | 293 |
+| ThresherTime | Arcade | 18 | 28 | 0 | 282 |
+| Maelstrom | Arcade | 18 | 25 | 1 | 321 |
+| WrasseRun | Arcade | 18 | 24 | 0 | 249 |
+| BurrowRun | Arcade | 18 | 24 | 0 | 212 |
+| ScarabRally | Arcade | 18 | 24 | 0 | 340 |
+| SerpentTime | Arcade | 18 | 25 | 0 | 287 |
+| BrittleStarTime | Arcade | 18 | 22 | 0 | 243 |
+| SerpentHood | Arcade | 18 | 18 | 5 | 313 |
+| LanternRun | Arcade | 18 | 24 | 0 | 249 |
+| Thornline | Arcade | 18 | 28 | 0 | 347 |
+| DecoyRun | Arcade | 18 | 23 | 0 | 253 |
+| PerchRun | Arcade | 18 | 25 | 0 | 290 |
+| Rampage | Arcade | 18 | 26 | 0 | 379 |
+| SlipLine | Arcade | 18 | 26 | 0 | 303 |
+| Breach | Arcade | 18 | 27 | 0 | 268 |
+| Jackstraw | Arcade | 18 | 20 | 6 | 397 |
+| Flatline | Arcade | 18 | 22 | 7 | 466 |
+| Kelpwood | Arcade | 18 | 18 | 7 | 366 |
+| Corona | Arcade | 18 | 17 | 8 | 306 |
+| Harvest | Arcade | 18 | 25 | 0 | 245 |
+| Shatterplane | Arcade | 18 | 27 | 0 | 253 |
+| Glasshouse | Arcade | 18 | 26 | 0 | 274 |
+| Chum | Arcade | 18 | 22 | 0 | 264 |
+| Cleave | Arcade | 18 | 26 | 0 | 416 |
+| Starweave | Arcade | 18 | 25 | 0 | 329 |
+| Haul | Arcade | 18 | 26 | 0 | 296 |
+| Hedgerow | Arcade | 18 | 23 | 0 | 273 |
+| Longshot | Arcade | 18 | 25 | 0 | 249 |
+| Spearline | Arcade | 18 | 24 | 0 | 366 |
+| Riposte | Arcade | 18 | 22 | 0 | 349 |
+| Palisade | Arcade | 18 | 26 | 0 | 325 |
+| Larder | Arcade | 18 | 22 | 2 | 255 |
+| Thornbush | Arcade | 18 | 25 | 0 | 278 |
+| Lancefall | Arcade | 18 | 24 | 0 | 357 |
+| WildlifeLiberation | Arcade | 18 | 24 | 0 | 253 |
+| Shockfront | Arcade | 18 | 23 | 5 | 296 |
+| Flitstrike | Arcade | 18 | 18 | 6 | 296 |
+| Honeycomb | Arcade | 18 | 25 | 0 | 383 |
+| Woodpecker | Arcade | 18 | 25 | 0 | 285 |
+| Stingherd | Arcade | 18 | 18 | 3 | 285 |
+| Trawl | Arcade | 18 | 24 | 0 | 219 |
+| DepthCharge | Arcade | 18 | 26 | 0 | 300 |
+| IceShelf | Arcade | 18 | 24 | 0 | 236 |
+| PodHunt | Arcade | 18 | 16 | 6 | 217 |
+| Railrush | Arcade | 18 | 17 | 7 | 365 |
+| DogFight | Arcade | 18 | 18 | 9 | 305 |
+| Bullrush | Arcade | 18 | 19 | 8 | 307 |
+| Windrow | Arcade | 18 | 24 | 0 | 312 |
+| Landslide | Arcade | 18 | 25 | 0 | 333 |
+| Sentry | Arcade | 18 | 20 | 6 | 359 |
+| Warren | Arcade | 18 | 27 | 0 | 299 |
+| CaveIn | Arcade | 18 | 22 | 0 | 174 |
+| Standoff | Arcade | 18 | 20 | 6 | 216 |
+| CleanerRam | Arcade | 18 | 21 | 3 | 272 |
+| Reefbuild | Arcade | 18 | 23 | 0 | 178 |
+| Blastline | Arcade | 18 | 25 | 0 | 201 |
+| Bends | Arcade | 18 | 21 | 2 | 335 |
+| Snap | Arcade | 18 | 14 | 11 | 170 |
+| DenBuilder | Arcade | 18 | 27 | 0 | 295 |
+| Riptide | Arcade | 18 | 26 | 0 | 197 |
+| Marionette | Arcade | 18 | 20 | 3 | 270 |
+| Gorge | Arcade | 18 | 24 | 0 | 234 |
+| Treeline | Arcade | 18 | 23 | 0 | 222 |
+| Undermine | Arcade | 18 | 23 | 0 | 285 |
+| ScarabScramble | Arcade | 18 | 24 | 0 | 280 |
+| AstroLeague | Arena | 18 | 25 | 0 | 346 |
+| BroodRush | Arena | 18 | 27 | 0 | 314 |
+| Regatta | Arena | 18 | 26 | 0 | 315 |
+| Broadside | Arena | 18 | 21 | 4 | 427 |

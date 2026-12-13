@@ -126,9 +126,11 @@ namespace CosmicShore.Core
         /// </summary>
         public static int ResolveIntensity(int saved, int cardMin, int cardMax, int maxUnlocked)
         {
-            int ceiling = Mathf.Min(cardMax, maxUnlocked);
-            if (saved <= 0) return Mathf.Clamp(cardMin, cardMin, ceiling);
-            return Mathf.Clamp(saved, cardMin, Mathf.Max(cardMin, ceiling));
+            // Never below the card's minimum, written record or not. The unwritten branch used to clamp the minimum
+            // into [cardMin, ceiling], and with a ceiling under the minimum (0 for a mode this player has not
+            // unlocked) Mathf.Clamp answers the CEILING: the card opened with no button lit and launched intensity 0.
+            int ceiling = Mathf.Max(cardMin, Mathf.Min(cardMax, maxUnlocked));
+            return Mathf.Clamp(saved <= 0 ? cardMin : saved, cardMin, ceiling);
         }
 
         /// <summary>
