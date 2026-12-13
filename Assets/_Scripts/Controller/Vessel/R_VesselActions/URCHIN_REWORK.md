@@ -43,6 +43,9 @@ instead of behind. Prism size and spacing are the track's (no new numbers).
 
 ## 3. Riding a trail: stick and camera (confirmed by Garrett 2026-12-11)
 
+> **Superseded as the default 2026-12-13** (section 8): after four rounds of the Urchin Controls Lab, Garrett chose rails
+> flown the same as flying. The arc below is still built and is `GunVesselTransformer.railControl = Arc`.
+
 - **Stick left/right rolls you around the rail** (around the trail's z axis). The hull orbits the ribbon; the rail
   stays under you.
 - **Stick up/down points you along a 180-degree arc**: full up looks along the trail one way, full down the other way,
@@ -154,3 +157,23 @@ of `Docs/UNITY_VERIFICATION_CHECKLIST.md`). Where the build chose something the 
 - **Turncoat** needed a new impact row, `ProjectileCrystalEffectSO` (a round touching an omni crystal). Collection
   stays a vessel's; a hold ends when the crystal is collected.
 - Reinforced Wake (Mass 5 shields) and Long Haul (Space 5) are retired; `FLEET_MAPS.md` has the new table.
+
+## 8. Three rides, tuned separately (2026-12-13, branch claude/urchin-ride-feel)
+
+Garrett, after round 3 and 4 of the Urchin Controls Lab (`Docs/Studios/UrchinControlsLab.html`, write-up
+`Docs/Studios/URCHIN_CONTROLS_LAB.md`, both on `claude/urchin-controls-lab`): "1d, 2d and 3d prismscapes should each
+control separately ... rails are fast, surfaces are fun, and volumes are closer to flying but with a feeling like the
+quasicrystal or other network is helping guide you subtly." Then: "take this into the game and feel it there."
+`GunVesselTransformer`'s **Prismscape rides** header holds every switch; each defaults to the lab's pick and each can
+be set back:
+
+| Dimension | Switch (default) | The ride | Back to the shipped ride |
+|---|---|---|---|
+| 1D rail | `railControl` SameAsFlying | Stick pitches and yaws as in flight. `railCurveCarry` 1 turns the hull with the rail's bends; `railCarveRate` 120 deg/s rolls you round the rail when you steer 0-45 degrees across it (peak 22.5); `railCornerRound` 1 rounds the ride height so the edge has no bump. | `Arc`, `railCornerRound` 0 |
+| 2D surface | `surfaceRide` HalfPipe | `PrismscapeHalfPipe`: a blended floor over the scape's prisms, down = the floor you landed on, pump on level ground, air over crests, 180 u/s own / 20 rival. | `Marble` |
+| 3D volume | `volumeRide` GuidedFlight | `PrismscapeCurrent`: keep flying; struts, plates and blob bonds within 30 degrees of the course turn you onto them (70 deg/s at full guidance, less while you steer) and lift your speed toward 112 u/s own / 20 rival. Not an attach: `IsRiding` stays false. | `Marble` |
+| Flora routing | `routeByPlant` on | `PrismscapeScape.RideDimensionOf`: a plant rides as the majority of its prisms near the contact. | off |
+
+The formulas are in `PrismscapeRideMath` (tests: `PrismscapeRideMathTests`). In the game, touching a prism pays the
+payoff (steal, grow, restore), so a flora prism you touched is yours: guided flight through flora runs at the own speed,
+where the lab (which never stole) showed 47 u/s. Hand tests: "Urchin rides" in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.

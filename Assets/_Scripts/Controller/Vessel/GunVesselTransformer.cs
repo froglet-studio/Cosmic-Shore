@@ -576,9 +576,9 @@ namespace CosmicShore.Gameplay
                 return true;
             }
 
-            // Singleton / Surface / Volume: ride the boundary. A Surface is ridden ON, a
-            // Volume on its boundary, a Singleton is one box crawled around - locally the
-            // same act, so all three route to the face kernel. (A SINGLETON must never reach
+            // surfaceRide = Marble: a Surface (and, with volumeRide = Marble, a Volume) rides the
+            // shipped face kernel - a Surface ridden ON, a Volume on its boundary, locally the
+            // same act. (Singletons were refused above; a SINGLETON must never reach
             // TrailFollower even when it carries a one-block Trail: Trail.Project on a single
             // block has zero inter-block distance and never terminates.)
             if (!surfaceFollower) return false;
