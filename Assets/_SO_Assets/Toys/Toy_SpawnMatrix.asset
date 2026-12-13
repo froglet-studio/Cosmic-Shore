@@ -443,6 +443,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: daff5cb08745bec18ebd623ff6196246, type: 2}
     - {fileID: 11400000, guid: 3693b19bb72e2c8e5e2001fa91ca484d, type: 2}
     - {fileID: 11400000, guid: 203c3c4ad5f76b5b817650722302ac15, type: 2}
+  - Name: GiantKelp
+    ElementConfigs:
+    - {fileID: 11400000, guid: be5730549469ee586ba2fdcd442889e8, type: 2}
+    - {fileID: 11400000, guid: 8bb89fdc1bddf85b1cd03874e5a45b5e, type: 2}
+    - {fileID: 11400000, guid: 9798bbfea98a1d6d7266031bd1453404, type: 2}
+    - {fileID: 11400000, guid: 97726fabd27af614fc310886eb5962d8, type: 2}
+  - Name: VeilLantern
+    ElementConfigs:
+    - {fileID: 11400000, guid: 106fa1339640c87db6ce6e1af63cee63, type: 2}
+    - {fileID: 11400000, guid: e06249b331e28f7370f40bfb1efc5423, type: 2}
+    - {fileID: 11400000, guid: 8561cde530da603665d04b362f5e6425, type: 2}
+    - {fileID: 11400000, guid: b815467cbd098f635456b2bdf574a456, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -614,6 +626,10 @@ MonoBehaviour:
     Description: "An untested alpine plant: A free-rolling moss ball: fourteen tips thrown out on every side of its axis, wandering and wearing small whorls, so the plant is a fuzzy puff. Each element is its own plant."
   - Species: Breathing Crystal
     Description: "One whole crystal of about 2,800 struts on a lattice that never repeats. Its struts glide between places in sets of five, three and two; each element arms one kind of closed cage."
+  - Species: GiantKelp
+    Description: "An untested reef plant from the NCA lab: A tall swaying stipe with alternating golden blades: one thin stalk ten nodes high, one broad flat blade at every node, each turned almost half a turn from the last. Each element is its own plant."
+  - Species: VeilLantern
+    Description: "An untested glowing fungus from the NCA lab: A small cap with a lace skirt hanging below it: three rings of ten thin strands pitched steeply down, widening as they go. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

@@ -353,6 +353,21 @@ inspector; the species should appear in its place and the shapeshifter be drawn 
 **First-pass tuning.** `momentumRetained` 0.5 on the Manta's asset; `RedlineRuins.ChordClearance` 30 u; the kinds per
 rung (`RedlineRuins.KindsByRung`). None are settled.
 
+### 🔴 Giant Kelp and Veil Lantern: two lab flora in the Untested Lifeforms cell (`claude/lab-flora-kelp-veil-lantern`, 2026-12-13, Garrett) — NO C#, GENERATED ASSETS ONLY, NOT OPENED IN UNITY, NOT PLAYED
+
+**What landed.** Two PhyllotacticFlora species Garrett approved from the NCA lab triage page
+(`Tools/Build/author_lab_flora_assets.py`, donor `RosetteFlora.prefab`, element contract and checks from the alpine
+tool): **GiantKelp** (a thin wandering stipe ten nodes high, one flat blade per node alternating sides) and
+**VeilLantern** (a short stalk hanging three widening rings of ten thin strands). Both are in the Untested Lifeforms
+cell (now 14 flora + 12 fauna) and the Spawn Matrix.
+
+1. Toy Box > Cell Selector > Untested Lifeforms. Find a GiantKelp and a VeilLantern in each element. Pass: each grows
+   from its crystal as one connected plant; kelp blades sit on alternating sides of the stalk; the lantern's strand
+   rings hang DOWN from the stalk top (if they cup upward, flip `leafPitchDegrees` sign in the generator).
+2. Size: both are small plants (kelp about 26 u tall). Note whether the kelp should be grown whole (PlantScale) to read
+   as giant.
+3. Shoot one: it withers from its crystal outward like the alpine species.
+
 ### 🔴 The Untested Lifeforms cell: twelve alpine flora and twelve grown fauna, one of each in each element (`claude/untested-lifeforms-cell`, 2026-12-09, Garrett) — NO C#, GENERATED ASSETS ONLY, NOT OPENED IN UNITY, NOT PLAYED
 
 **What landed.** A new Cell Selector world, **Untested Lifeforms** (`Tools/Build/author_untested_lifeforms_cell.py`),
