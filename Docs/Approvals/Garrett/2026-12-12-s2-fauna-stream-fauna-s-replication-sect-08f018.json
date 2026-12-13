@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-12-s2-fauna-stream-fauna-s-replication-sect-08f018",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-12T23:59:07+00:00",
+  "area": "Fauna (Fauna.cs, the shapeshifter cell tool, the bees)",
+  "summary": "S2 fauna stream: Fauna's replication section moved to Fauna.Replication.cs (partial); creatures replicate on one stream per cell (FaunaPopulationSync), no NetworkObject per creature (Shark/Tadpole/Bee prefabs stripped). Every LightFauna and Boid config opted in, which turns author_shapeshifter_cell.py --check red: it clones the QuadFish configs, so S4 must force NetworkSynced 0 on the shapeshifter configs until the form rides extra-state channel 16. author_bee_assets.py no longer gives the bee a Netcode hash or a network-prefab entry, and opts the bees in.",
+  "branch": "claude/ecosync-s2-fauna-stream",
+  "commit": "5a8e9d551"
+}

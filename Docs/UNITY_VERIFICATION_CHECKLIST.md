@@ -139,6 +139,64 @@ the scene formula's); `check_console_logging.py` OK.
 4. **E7** Solo (a solo session, no guest) and offline (NIC pulled): Cell Selector swaps, the boot world and
    Wanderway behave as before; no wait at boot.
 
+### 🔴 The fauna stream: every LightFauna and Boid species networked through ONE batched stream per cell (`claude/ecosync-s2-fauna-stream`, 2026-12-12, Yash; ECOLOGY_SYNC_PLAN S2) — REF-COMPILED (player and editor configurations, 0 errors in project code), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED, NO MPPM RUN
+
+**What landed** (`Docs/ECOSYSTEM_NETWORK_SYNC.md` §3, §5):
+- `FaunaPopulationSync` is on the Cell of the 89 scenes with `CellNetworkSync`. It carries births,
+  deaths, removals, prism losses and extra state as reliable events, and 12-byte quantized poses at
+  4 Hz unreliable. Clients interpolate 0.35 s behind; a late joiner gets Reset plus a full snapshot.
+- `EcologySpeciesCatalog` names each species by a stable index.
+- The per-creature rig is retired. Shark, Tadpole and Bee lost NetworkObject, NetworkTransform and
+  FaunaNetworkSync, and left `DefaultNetworkPrefabs`. `FaunaNetworkSync` is now a static seam.
+- 248 configs are opted in: 76 LightFauna, 128 GrownFauna, 40 Boid, 4 BeeFauna.
+- Protocol version 50.
+
+**Proven without the editor:**
+- `unity_refcompile` passes in the player and editor configs (0 errors in project code).
+- `author_ecology_species_catalog.py --self-test` passes, and so does `--check`.
+- `check_fauna_replication_seam.py` passes with its self-test.
+- `author_bee_assets.py --check` and `--self-test` pass (9/9 planted defects caught).
+- Every scene generator that clones a networked scene passes `--check`.
+- `check_network_prefab_hashes.py` passes.
+- Bandwidth is computed from the wire structs: about 51 B a creature a second, 61 KB/s per guest at
+  Wildlife Liberation's cap of 1,198.
+
+**Not run:**
+- EditMode: `FaunaStreamWireTests` (15), `FaunaStreamAuthorityTests` (7), `EcologySpeciesCatalogTests` (3).
+- Any Play session, MPPM, or NetDiag.
+- Game Mode Prefab Kit on the 89 edited scenes.
+- FrogletTools > Utilities > Audit Stray Network Objects.
+
+**Needs the editor (MPPM: P1 hosts, P2 joins, each virtual player with its own tag):**
+0. Open the project. It compiles. Run the three EditMode suites above: all green.
+   Run Audit Stray Network Objects: 0 stray NetworkObjects and 0 dead opt-ins.
+   Open MinigameWildlifeLiberation: the Cell shows `Fauna Population Sync` with the catalog assigned.
+1. **F1 / E7 Solo and offline.** Play Wildlife Liberation, Rampage and Menu_Main alone, online and
+   with the NIC off. Expect behaviour identical to before: creatures swim, eat, breed, die, wither
+   and drop crystals. No new console errors. In the Profiler, `FaunaPopulationSync.Update` is near
+   zero (no subscriber, so no pose is written).
+2. **F2 Party of 2, Wildlife Liberation.** Expect the SAME sharks, brittlestars and quadfish in the
+   same places on both screens, gliding without 4 Hz stepping. P2's creatures do not breed or starve
+   on their own.
+3. **F3 Late joiner.** P1 plays WL for a minute, then P2 joins. Expect every live creature to appear
+   at once at P1's poses. A creature the Jacks' net shielded or stole shows the same on P2, and so
+   does a leashed creature's hue.
+4. **F4 / F6 P2 shoots a shark to death.** Expect it to die on both screens in the same style, and
+   each peer drops its own crystal. P2's score rises once (not twice).
+5. **F5 P2 shoots a brittlestar once and it survives.** Expect the same body prism gone on both screens.
+6. **F7 Starvation, predation, reproduction.** Watch a predator take prey and a creature breed on P1.
+   Expect the same event on P2 within ~0.5 s, with no pop-in or pop-out.
+7. **F8 Launch a game from the menu mid-spawn, as a party.** Expect no fauna leak and no
+   `[Invalid Destroy]`. There is no fauna NetworkObject left to race.
+8. **F9 Tool scenes and Menu_Main before S1.** Expect no errors. The guest's lava lamp still has
+   creatures (they stay local there until S1 adds the stream).
+9. **F10 / E6 Bandwidth.** WL at cap (1,198), the full roster. Every species matches on both screens.
+   Record NetDiag's per-guest download: about 61 KB/s expected (§3.1). If the host's upload is the
+   limit, the levers are in §3.1: the pose rate first. Never fewer creatures.
+10. **Bees.** In Hesperides, a hive hatches a bee on P1. Expect it to appear and fly on P2.
+
+---
+
 ### 🔴 The multiplayer debug overlay no longer searches the scene on each refresh (`claude/ecstatic-mccarthy-niktjs`, 2026-12-12, Yash) — COMPILED WITH UNITY'S ROSLYN (player and player-dev), NOT COMPILED IN UNITY, NOT PLAYED
 
 **What landed.** `MultiplayerDebugOverlay` (Ctrl+Shift+M; the test-purpose picker opens it) ran

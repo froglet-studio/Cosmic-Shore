@@ -684,12 +684,8 @@ namespace CosmicShore.Gameplay
                 yield return null;
             }
 
-            // A REPLICATED creature is removed by its owner: the server despawns after a grace
-            // covering clients whose fade started ~RTT later, and a client does nothing (a
-            // client destroying a replicated NetworkObject is an NGO error). Unnetworked boids
-            // fall through to the legacy Destroy exactly as before.
-            if (DespawnOrDestroy()) yield break;
-
+            // Every peer removes its own husk after its own fade, a streamed boid included: it carries
+            // no NetworkObject, so there is no despawn to wait for (FaunaPopulationSync).
             Destroy(gameObject);
         }
 
@@ -1124,11 +1120,11 @@ namespace CosmicShore.Gameplay
         void Update()
         {
             using var __pm = s_pmUpdate.Auto();
-            // A puppet's pose belongs to its server-authoritative NetworkTransform; integrating
-            // a local velocity on top would fight the replicated stream. The MOVERS CONTRACT
-            // still applies on every peer — the body prism is registered, moving mass, so its
-            // index entry must follow the replicated transform or this peer's AOE and fauna
-            // senses would target the spawn point forever.
+            // A puppet's pose belongs to its cell's stream (FaunaPopulationSync interpolates it in,
+            // earlier in the frame); integrating a local velocity on top would fight it. The MOVERS
+            // CONTRACT still applies on every peer — the body prism is registered, moving mass, so
+            // its index entry must follow the replicated pose or this peer's AOE and fauna senses
+            // would target the spawn point forever.
             if (!IsSimAuthority)
             {
                 NotifyBodyPrismsMoved();
