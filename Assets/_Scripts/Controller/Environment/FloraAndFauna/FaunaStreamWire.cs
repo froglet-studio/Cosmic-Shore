@@ -55,9 +55,9 @@ namespace CosmicShore.Gameplay
         StolenDomain = 2,
         /// <summary>The body was shielded (<see cref="Fauna.ShieldBody"/>): 0 bytes; its presence is the state.</summary>
         ShieldBody = 3,
-        /// <summary>RESERVED for S4: a shapeshifter's form (form index, start time, prism count).</summary>
+        /// <summary>A shapeshifter's form (<see cref="ShapeshifterFormState"/>, S4).</summary>
         ShapeshifterForm = 16,
-        /// <summary>RESERVED for S4/S5: a colony's topology (member list and layout).</summary>
+        /// <summary>A colony's topology (<see cref="KaijuTopologyState"/>, <see cref="WormTopologyState"/>; S4).</summary>
         ColonyTopology = 17,
         /// <summary>RESERVED for S5: a virtual-body fauna's state.</summary>
         VirtualBody = 18,

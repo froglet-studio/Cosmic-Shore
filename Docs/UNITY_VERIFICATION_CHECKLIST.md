@@ -65,6 +65,45 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Shapeshifters, the kaiju and the worm colony networked on the fauna stream (protocol 53) (`claude/ecosync-s4-shapeshifters`, 2026-12-13, Yash; ECOLOGY_SYNC_PLAN S4) — REF-COMPILED (player and editor configurations, 0 errors in project code; a planted error was reported), SHAPESHIFTER HARNESS PASS (11 of 11), WIRE STRUCTS ROUND-TRIPPED OUTSIDE UNITY, NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED, NO MPPM RUN
+
+**What landed.** A shapeshifter's form rides channel 16 (`ShapeshifterFormState`): the host decides every drift, step
+down and step up as alone and sends it; a guest applies it through the same change code and decides nothing itself.
+The kaiju (`ShapeshifterColony` + members) and the worm colony (`WormFauna` + segments) send their topology on channel
+17: which members exist, the station each holds, the kaiju's orbit, the worm's chain and tail whip. Each member keeps
+its own heart; a guest's shot at a member reaches the host through the colony. Configs opted in: the five shapeshifter
+configs and the thirteen worm configs.
+
+**Proven without the editor.** `unity_refcompile` player and editor: 0 errors in project code. The wire structs
+round-trip in a dotnet scratch program, and compile against netstandard2.1. The shapeshifter harness passes (11 of 11
+bars). `author_shapeshifter_cell.py`, `author_wildlife_liberation_assets.py`, `author_jacks_assets.py` and the species
+catalog `--check` are green.
+
+**Not run.** `ShapeshifterTests` (7 new: the form, kaiju and worm round trips, member-prism packing, a puppet applies a
+form event and refuses a local drift, the stale prism-loss guard, the opt-ins) and `FaunaStreamAuthorityTests`
+(updated). `fauna_kit/shapeshifter/sync.py --check` (needs torch).
+
+**Needs the editor (MPPM, two players: P1 hosts, P2 joins; the plan's E4 and E5).** Run each in BOTH places: the
+Shapeshifters cell (pick it with the Cell Selector while P2 is in), then the lava lamp's own cell.
+1. **E4, the form.** Watch one free shapeshifter for 30 s. Expect: each drift starts on both screens at the same moment
+   and ends at the same form. Shoot one of its prisms (P2 shoots once, then P1): it steps down to the same smaller body
+   on both. Let it eat trail until it steps up: both screens grow the same prism at its heart and take the same body.
+2. **E4, a late joiner.** P2 joins while a shapeshifter is mid-change. Expect: P2's shapeshifter is already partway
+   along the same change and finishes with P1's. No shapeshifter on P2 is a body P1 does not show.
+3. **E5, the kaiju.** The kaiju circles the cell on both screens in the same place on the circle (within a body length).
+   P2 kills a member. Expect: the member withers on both, drops its heart on both, and the colony closes ranks the same
+   way on both screens (the same member swims to the hole). Kill members until it drops below its bracket: both
+   screens become the same smaller colony.
+4. **The worm colony** (Wildlife Liberation, or the Ark Escort's Maw). P2 kills a body segment mid-chain. Expect: the
+   worm splits into the same two colonies on both screens; each regrows its missing end on P1's production cycle and
+   P2 shows the same growth. A tail whip on P1 is a whip on P2.
+5. **Solo and offline (E7).** The Shapeshifters cell alone and offline: everything as before, no warning.
+
+**Watch first.** A guest's shapeshifter is built with a random body for one frame before the host's first form event
+replaces it (live births only; a late joiner gets both in one message). Prism indices are the body's own at the last
+change: a prism the host destroyed but has not recycled yet can shift them, so the prism that flies off on a guest may
+be a different one of the same body (the count matches after the next form event). A client's joust of a puppet member
+or segment does not kill it (S2's puppet rule: `Predated` is the host's).
 ### 🔴 The fauna stream: every LightFauna and Boid species networked through ONE batched stream per cell (`claude/ecosync-s2-fauna-stream`, 2026-12-12, Yash; ECOLOGY_SYNC_PLAN S2) — REF-COMPILED (player and editor configurations, 0 errors in project code), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED, NO MPPM RUN
 
 **What landed** (`Docs/ECOSYSTEM_NETWORK_SYNC.md` §3, §5):

@@ -37,6 +37,14 @@ namespace CosmicShore.Gameplay
     /// <para>Colliders: a member's prisms are ordinary body prisms, so the platform's proximity collider LOD
     /// (<c>PrismColliderLodManager</c>) keeps only those near a vessel or a shot live; a kaiju of 1,500 prisms costs
     /// the cell the colliders within its LOD radius, not 1,500.</para>
+    ///
+    /// <para><b>Networked</b> (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S4): the anchor rides the fauna stream and its
+    /// TOPOLOGY rides channel 17 (<see cref="KaijuTopologyState"/>): which colony it is, which member holds each
+    /// station of the layout for its count, and its orbit. The host rolls the colony, bears it, decides every death
+    /// and closes ranks; a puppet bears the members the host names, closes ranks the way the host did
+    /// (<see cref="MoveSlot"/>, the same code) and follows the host's orbit. Members are not streamed on their own:
+    /// each carries its own heart (gameplay), and a member's prism loss travels on the colony's stream id
+    /// (<see cref="ColonyMemberPrism"/>).</para>
     /// </summary>
     public class ShapeshifterColony : Fauna
     {
@@ -75,10 +83,16 @@ namespace CosmicShore.Gameplay
         [Tooltip("How fast the circle's radius follows a body that has shrunk, in units a second.")]
         [SerializeField, Min(0f)] float orbitRadiusRate = 40f;
 
+        [Header("Networking")]
+        [Tooltip("In a party, how often the host re-sends the orbit so a guest's colony never drifts from it (seconds). " +
+                 "Every death and closing of ranks is sent at once; this only corrects the swim.")]
+        [SerializeField, Min(1f)] float orbitResyncSeconds = 10f;
+
         // One row a live member.
         sealed class Slot
         {
             public ShapeshifterMember Member;
+            public byte Id;                       // its member id on the wire: its birth order
             public int Record;                    // its station in the colony it is part of
             public Vector3 At, FromAt;            // where it is in the body's frame, and where it was when it was last moved
             public Quaternion Facing, FromFacing;
@@ -93,6 +107,18 @@ namespace CosmicShore.Gameplay
         int _colony = -1;
         float _theta, _clock, _wantRadius;
         bool _born, _closeRanksOwed;
+
+        // The topology on the stream (S4). The host: the layout count its members' stations come from, the orbit it
+        // rolled, and what it last sent. A puppet: what it last took, and a correction it eases into its swim.
+        float _tilt, _heading;
+        int _layoutCount;
+        ushort _epoch;
+        bool _published, _hasTopology, _hasPendingTopology;
+        float _nextOrbitPublish, _lastMovedAt, _thetaCorrection;
+        byte _lastDeathStyle;
+        readonly List<byte> _goneUnborn = new();
+        KaijuTopologyState _pendingTopology;
+        const float ThetaCorrectionSeconds = 1f;
 
         public override float CurrentSpeed => swimSpeed;
 
@@ -125,6 +151,9 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
+            // A puppet rolls nothing: the host's topology names the colony, its members and its orbit (S4).
+            if (!IsSimAuthority) return;
+
             _colony = RandomColony();
             if (_colony < 0)
             {
@@ -139,11 +168,13 @@ namespace CosmicShore.Gameplay
             Vector3 centre = cell ? cell.transform.position : transform.position;
             transform.position = centre;
             _wantRadius = OrbitRadius(colony, crystals);
-            _orbit = ShapeshifterOrbit.Around(centre.x, centre.y, centre.z, _wantRadius,
-                Random.Range(orbitTiltDegrees.x, orbitTiltDegrees.y) * Mathf.Deg2Rad, Random.Range(0f, Mathf.PI * 2f));
+            _tilt = Random.Range(orbitTiltDegrees.x, orbitTiltDegrees.y) * Mathf.Deg2Rad;
+            _heading = Random.Range(0f, Mathf.PI * 2f);
+            _orbit = ShapeshifterOrbit.Around(centre.x, centre.y, centre.z, _wantRadius, _tilt, _heading);
             _theta = Random.Range(0f, Mathf.PI * 2f);
+            _layoutCount = crystals;
 
-            if (isActiveAndEnabled) StartCoroutine(Bear(colony.Layout(crystals)));
+            if (isActiveAndEnabled) StartCoroutine(Bear(colony.Layout(crystals), null));
         }
 
         int RandomColony()
@@ -177,19 +208,26 @@ namespace CosmicShore.Gameplay
         // The colony steers itself round its cell; it has no goal to chase.
         protected override void Start() { }
 
-        IEnumerator Bear(int[] layout)
+        /// <summary>Bear the members, head first. <paramref name="ids"/> null: the host's own birth (member i is id i);
+        /// otherwise a puppet bears the member the host names at each station (none at <see cref="KaijuTopologyState.NoMember"/>).</summary>
+        IEnumerator Bear(int[] layout, byte[] ids)
         {
             var colony = _lib.Colonies[_colony];
             for (int i = 0; i < layout.Length; i++)
             {
+                byte id = ids != null ? ids[i] : (byte)Mathf.Min(i, KaijuTopologyState.NoMember - 1);
+                if (id == KaijuTopologyState.NoMember) continue;
                 // head first: the body grows back along its own length
                 var station = colony.Records[layout[i]];
-                var slot = new Slot { Record = layout[i], Scale = station.S, FromScale = station.S };
+                var slot = new Slot { Id = id, Record = layout[i], Scale = station.S, FromScale = station.S };
                 Pose(colony, slot, out Vector3 at, out Quaternion facing);
                 var member = Instantiate(memberPrefab, at, facing);
                 member.name = $"{colony.Name} {station.Id}";
                 member.domain = domain;
                 member.Colony = this;
+                member.ColonyId = id;
+                // a puppet colony's members are puppets too: the host decides what happens to each (S4)
+                if (!IsSimAuthority) member.EnterPuppetMode();
                 member.transform.localScale = Vector3.one * station.S;
                 member.Configure(station.Form, _element);
                 member.Initialize(HostCell);
@@ -202,6 +240,11 @@ namespace CosmicShore.Gameplay
             }
             _born = true;
             if (_closeRanksOwed) CloseRanks();
+            if (_hasPendingTopology)
+            {
+                _hasPendingTopology = false;
+                ApplyTopology(_pendingTopology);
+            }
         }
 
         /// <summary>Where a slot's member is in the world now: its station under the colony's wave, bent along the circle.</summary>
@@ -235,16 +278,26 @@ namespace CosmicShore.Gameplay
         {
             if (_colony < 0) return;
             // a member destroyed outside its death path (teardown, a cell reset) leaves no hole in the list
-            if (_slots.RemoveAll(s => !s.Member) > 0 && _slots.Count == 0 && _born)
+            if (_slots.RemoveAll(s => !s.Member) > 0 && _slots.Count == 0 && _born && IsSimAuthority)
             {
                 Die();
                 return;
             }
 
+            // the host's topology goes out once the stream holds the colony, and the orbit again every so often
+            if (IsSimAuthority && Stream && (!_published || Time.unscaledTime >= _nextOrbitPublish)) PublishTopology();
+
             float dt = Time.deltaTime;
             _clock += dt;
             _orbit.Radius = Mathf.MoveTowards(_orbit.Radius, _wantRadius, orbitRadiusRate * dt);
             _theta += swimSpeed / Mathf.Max(1f, _orbit.Radius) * dt;
+            if (_thetaCorrection != 0f)
+            {
+                // a puppet eases into the host's place on the circle rather than jumping to it
+                float step = _thetaCorrection * Mathf.Min(1f, dt / ThetaCorrectionSeconds);
+                _theta += step;
+                _thetaCorrection = Mathf.Abs(_thetaCorrection - step) < 1e-5f ? 0f : _thetaCorrection - step;
+            }
 
             var colony = _lib.Colonies[_colony];
             for (int i = 0; i < _slots.Count; i++)
@@ -268,14 +321,20 @@ namespace CosmicShore.Gameplay
         {
             int at = _slots.FindIndex(s => s.Member == member);
             if (at < 0) return;
+            _lastDeathStyle = (byte)member.DeathStyleForReplication;
             _slots.RemoveAt(at);
+            // A puppet: the host decided this death and closes ranks; its topology moves the rest (ApplyTopology).
+            if (!IsSimAuthority) return;
             if (!_born)
             {
                 _closeRanksOwed = true;     // still being born: close ranks once every member exists
+                _goneUnborn.Add(member.ColonyId);
+                PublishTopology();
                 return;
             }
             if (_slots.Count == 0)
             {
+                PublishTopology();          // every peer's last member dies before the colony does
                 Die(killerName);
                 return;
             }
@@ -292,7 +351,14 @@ namespace CosmicShore.Gameplay
         /// </summary>
         void CloseRanks()
         {
+            CloseRanksHere();
+            PublishTopology();
+        }
+
+        void CloseRanksHere()
+        {
             _closeRanksOwed = false;
+            _goneUnborn.Clear();
             int crystals = _slots.Count;
             int now = _lib.ColonyAt(_colony, crystals);
             if (now < 0) return;                            // the ladder's end: the last members keep their places
@@ -323,17 +389,193 @@ namespace CosmicShore.Gameplay
                     float sq = (new Vector3(st.Px, st.Py, st.Pz) - slot.At).sqrMagnitude;
                     if (sq < bestSq) { bestSq = sq; best = k; }
                 }
-                slot.FromAt = slot.At;
-                slot.FromFacing = slot.Facing;
-                slot.FromScale = slot.Scale;
-                slot.MovedAt = t;
-                slot.Record = _open[best];
+                MoveSlot(slot, _open[best], t, colony);
                 _open.RemoveAt(best);
-                slot.Member.BecomePart(colony.Records[slot.Record].Form);
             }
 
             _colony = now;
+            _layoutCount = crystals;
+            _lastMovedAt = ShapeshifterNetClock.Now;
             _wantRadius = OrbitRadius(colony, crystals);
+        }
+
+        /// <summary>A member takes another station: it changes into that station's part and swims there from where it
+        /// is, from <paramref name="movedAt"/>. The host's closing of ranks and a puppet's copy of it.</summary>
+        void MoveSlot(Slot slot, int record, float movedAt, ShapeshifterLibrary.Colony colony)
+        {
+            slot.FromAt = slot.At;
+            slot.FromFacing = slot.Facing;
+            slot.FromScale = slot.Scale;
+            slot.MovedAt = movedAt;
+            slot.Record = record;
+            slot.Member.BecomePart(colony.Records[record].Form);
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════
+        //  The topology on the stream (ECOLOGY_SYNC_PLAN S4, channel 17)
+        // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+        /// <summary>The host's topology now. Sends nothing when the colony is not streamed.</summary>
+        void PublishTopology()
+        {
+            if (!IsSimAuthority || _colony < 0 || _lib == null) return;
+            var layout = _lib.Colonies[_colony].Layout(_layoutCount);
+            if (layout.Length > KaijuTopologyState.MostMembers) return;   // no library colony is this big (100 at most)
+            var members = new byte[layout.Length];
+            if (!_born)
+            {
+                // still being born: station i is member i, unless it already died
+                for (int k = 0; k < members.Length; k++)
+                    members[k] = _goneUnborn.Contains((byte)k) ? KaijuTopologyState.NoMember : (byte)Mathf.Min(k, KaijuTopologyState.NoMember - 1);
+            }
+            else
+            {
+                for (int k = 0; k < members.Length; k++) members[k] = KaijuTopologyState.NoMember;
+                for (int i = 0; i < _slots.Count; i++)
+                {
+                    int k = System.Array.IndexOf(layout, _slots[i].Record);
+                    if (k >= 0) members[k] = _slots[i].Id;
+                }
+            }
+
+            var state = new KaijuTopologyState
+            {
+                Epoch = ++_epoch,
+                Colony = (ushort)_colony,
+                Tilt = _tilt,
+                Heading = _heading,
+                Theta = _theta,
+                Radius = _orbit.Radius,
+                Clock = _clock,
+                Time = ShapeshifterNetClock.Now,
+                MovedAt = _lastMovedAt,
+                DeathStyle = _lastDeathStyle,
+                Members = members,
+            };
+            var bytes = new byte[state.SizeOf];
+            if (!state.TryWrite(bytes, out _)) return;
+            if (PublishExtraState(FaunaExtraChannel.ColonyTopology, bytes))
+            {
+                _published = true;
+                _nextOrbitPublish = Time.unscaledTime + orbitResyncSeconds;
+            }
+        }
+
+        protected override void OnReplicatedExtraState(FaunaExtraChannel channel, System.ReadOnlySpan<byte> payload)
+        {
+            if (channel != FaunaExtraChannel.ColonyTopology)
+            {
+                base.OnReplicatedExtraState(channel, payload);
+                return;
+            }
+            if (_lib == null || !KaijuTopologyState.TryRead(payload, out var state)) return;
+            if (_hasTopology && !ShapeshifterFormState.IsNewer(state.Epoch, _epoch)) return;
+            if (state.Colony >= _lib.Colonies.Length) return;
+            var colony = _lib.Colonies[state.Colony];
+            var layout = colony.Layout(state.Members.Length);
+            if (layout.Length != state.Members.Length) return;      // another library: nothing here can be placed
+            _epoch = state.Epoch;
+
+            if (!_hasTopology)
+            {
+                // the first word: the host's colony, its orbit and its members, born here as the host bore them
+                _hasTopology = true;
+                _colony = state.Colony;
+                _layoutCount = state.Members.Length;
+                _tilt = state.Tilt;
+                _heading = state.Heading;
+                float elapsed = ShapeshifterNetClock.Since(state.Time);
+                Vector3 centre = HostCell ? HostCell.transform.position : transform.position;
+                transform.position = centre;
+                _orbit = ShapeshifterOrbit.Around(centre.x, centre.y, centre.z, state.Radius, _tilt, _heading);
+                _theta = state.Theta + swimSpeed / Mathf.Max(1f, state.Radius) * elapsed;
+                _clock = state.Clock + elapsed;
+                int live = 0;
+                for (int k = 0; k < state.Members.Length; k++)
+                    if (state.Members[k] != KaijuTopologyState.NoMember) live++;
+                _wantRadius = OrbitRadius(colony, Mathf.Max(1, live));
+                if (isActiveAndEnabled) StartCoroutine(Bear(layout, state.Members));
+                return;
+            }
+            if (!_born)
+            {
+                _pendingTopology = state;       // still bearing what the host named: apply once every member exists
+                _hasPendingTopology = true;
+                return;
+            }
+            ApplyTopology(state);
+        }
+
+        /// <summary>A puppet takes the host's topology: the members it no longer names die (the host's death, in its
+        /// style), the rest take the stations it names (the host's closing of ranks), and the swim follows its orbit.</summary>
+        void ApplyTopology(in KaijuTopologyState state)
+        {
+            var colony = _lib.Colonies[state.Colony];
+            var layout = colony.Layout(state.Members.Length);
+            if (layout.Length != state.Members.Length) return;
+
+            for (int i = _slots.Count - 1; i >= 0; i--)
+            {
+                var slot = _slots[i];
+                if (System.Array.IndexOf(state.Members, slot.Id) >= 0) continue;
+                _slots.RemoveAt(i);
+                if (slot.Member && !slot.Member.IsDead) slot.Member.ApplyReplicatedDeath((LifeformDeathStyle)state.DeathStyle);
+            }
+
+            float movedAt = Time.time - ShapeshifterNetClock.Since(state.MovedAt);
+            for (int k = 0; k < layout.Length; k++)
+            {
+                byte id = state.Members[k];
+                if (id == KaijuTopologyState.NoMember) continue;
+                var slot = _slots.Find(s => s.Id == id);
+                if (slot != null && slot.Member && slot.Record != layout[k]) MoveSlot(slot, layout[k], movedAt, colony);
+            }
+
+            _colony = state.Colony;
+            _layoutCount = state.Members.Length;
+            _wantRadius = OrbitRadius(colony, Mathf.Max(1, _slots.Count));
+
+            // the swim: where the host is on the circle now, eased into; the wave clock and the radius are taken as sent
+            float elapsed = ShapeshifterNetClock.Since(state.Time);
+            float predicted = state.Theta + swimSpeed / Mathf.Max(1f, state.Radius) * elapsed;
+            _thetaCorrection = Mathf.DeltaAngle(_theta * Mathf.Rad2Deg, predicted * Mathf.Rad2Deg) * Mathf.Deg2Rad;
+            _clock = state.Clock + elapsed;
+            _orbit.Radius = state.Radius;
+        }
+
+        // ── A member's prism, on the colony's stream id (ColonyMemberPrism) ─────────────────────────────────────
+
+        /// <summary>The host lost a member's prism (its own shot, or a guest's report it applied): every guest drops it.</summary>
+        internal void MemberPrismLost(ShapeshifterMember member, int prism, string killerName)
+        {
+            var stream = Stream;
+            int packed = ColonyMemberPrism.Pack(member.ColonyId, prism);
+            if (stream && IsSimAuthority && packed >= 0) stream.ServerPrismLost(this, packed, killerName);
+        }
+
+        /// <summary>A guest shot a puppet member's prism: the host decides what the shot did.</summary>
+        internal void ReportMemberPrismLoss(ShapeshifterMember member, int prism, string killerName)
+        {
+            var stream = Stream;
+            int packed = ColonyMemberPrism.Pack(member.ColonyId, prism);
+            if (stream && !IsSimAuthority && packed >= 0) stream.ClientReportPrismLoss(StreamId, packed, killerName);
+        }
+
+        /// <summary>The index names a member and its prism (<see cref="ColonyMemberPrism"/>); the anchor has no prism.</summary>
+        public override void ApplyReplicatedBodyPrismLoss(int prismIndex, string killerName)
+        {
+            ColonyMemberPrism.Unpack(prismIndex, out int id, out int prism);
+            var slot = _slots.Find(s => s.Id == id);
+            if (slot != null && slot.Member) slot.Member.ApplyColonyPrismLoss(prism, killerName);
+        }
+
+        protected override void OnDestroy()
+        {
+            // A puppet's members cannot outlive it: nothing else would ever decide what becomes of them.
+            if (!IsSimAuthority)
+                for (int i = 0; i < _slots.Count; i++)
+                    if (_slots[i].Member) Destroy(_slots[i].Member.gameObject);
+            base.OnDestroy();
         }
 
         readonly Dictionary<long, float> _pace = new();

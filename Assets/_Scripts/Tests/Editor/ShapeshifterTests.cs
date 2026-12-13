@@ -332,6 +332,164 @@ namespace CosmicShore.Tests
             StringAssert.Contains($"guid: {guid}", File.ReadAllText(MenuScenePath),
                 "Menu_Main's Cell.CellConfigs does not list the Shapeshifters cell, so the Cell Selector never offers it.");
         }
+
+        // ── Networked (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S4): the form on channel 16, the topology on channel 17 ──
+
+        [Test]
+        public void AFormEventRoundTrips()
+        {
+            var sent = new ShapeshifterFormState { Epoch = 65535, Form = 301, Target = 17, Prisms = 12, StartTime = 1234.5f, Seconds = 2.25f };
+            var bytes = new byte[ShapeshifterFormState.Size];
+            sent.Write(bytes);
+            Assert.IsTrue(ShapeshifterFormState.TryRead(bytes, out var got));
+            Assert.AreEqual(sent, got, "every field of the form event survives the wire");
+            Assert.LessOrEqual(ShapeshifterFormState.Size, FaunaExtraState.MaxPayload);
+
+            bytes[0] = 99;   // another version: refused, never misread
+            Assert.IsFalse(ShapeshifterFormState.TryRead(bytes, out _));
+            Assert.IsFalse(ShapeshifterFormState.TryRead(new byte[ShapeshifterFormState.Size - 1], out _));
+            Assert.IsTrue(ShapeshifterFormState.IsNewer(0, 65535), "the epoch wraps");
+            Assert.AreEqual(0.5f, new ShapeshifterFormState { Form = 1, Target = 2, StartTime = 10f, Seconds = 4f }.ProgressAt(12f), 1e-5f);
+        }
+
+        [Test]
+        public void AKaijuTopologyRoundTripsAndTheLargestColonyFitsOneChannel()
+        {
+            var members = new byte[100];
+            for (int i = 0; i < members.Length; i++) members[i] = (byte)(99 - i);
+            members[7] = KaijuTopologyState.NoMember;
+            var sent = new KaijuTopologyState
+            {
+                Epoch = 7, Colony = 9, Tilt = 0.3f, Heading = 1.1f, Theta = 5f, Radius = 1500f, Clock = 33f,
+                Time = 99f, MovedAt = 97f, DeathStyle = (byte)LifeformDeathStyle.Jousted, Members = members,
+            };
+            var bytes = new byte[sent.SizeOf];
+            Assert.IsTrue(sent.TryWrite(bytes, out int n));
+            Assert.AreEqual(bytes.Length, n);
+            Assert.IsTrue(KaijuTopologyState.TryRead(bytes, out var got));
+            Assert.AreEqual(sent.Epoch, got.Epoch);
+            Assert.AreEqual(sent.Colony, got.Colony);
+            Assert.AreEqual(sent.Tilt, got.Tilt);
+            Assert.AreEqual(sent.Heading, got.Heading);
+            Assert.AreEqual(sent.Theta, got.Theta);
+            Assert.AreEqual(sent.Radius, got.Radius);
+            Assert.AreEqual(sent.Clock, got.Clock);
+            Assert.AreEqual(sent.Time, got.Time);
+            Assert.AreEqual(sent.MovedAt, got.MovedAt);
+            Assert.AreEqual(sent.DeathStyle, got.DeathStyle);
+            CollectionAssert.AreEqual(sent.Members, got.Members);
+            Assert.IsFalse(WormTopologyState.TryRead(bytes, out _), "a kaiju payload is never read as a worm's");
+
+            // Every colony of the shipped library, at its largest, fits one channel: no second channel is needed.
+            var lib = Library();
+            foreach (var colony in lib.Colonies)
+            {
+                Assert.LessOrEqual(colony.Hi, KaijuTopologyState.MostMembers, $"{colony.Name} at {colony.Hi} crystals");
+                Assert.LessOrEqual(colony.Hi, ColonyMemberPrism.MostMember + 1, $"{colony.Name}: member ids must fit 7 bits");
+                for (int c = colony.HurtTo; c <= colony.Hi; c++)
+                    Assert.AreEqual(c, colony.Layout(c).Length, $"{colony.Name}: the layout for {c} crystals names {c} stations");
+            }
+        }
+
+        [Test]
+        public void AWormTopologyRoundTripsAndTheLongestWormFitsOneChannel()
+        {
+            var sent = new WormTopologyState
+            {
+                Epoch = 3, DeathStyle = (byte)LifeformDeathStyle.Consumed, WhipUntil = 12.5f,
+                Ids = new ushort[] { 500, 7, 65000 }, Roles = new byte[] { 0, 1, 2 },
+            };
+            var bytes = new byte[sent.SizeOf];
+            Assert.IsTrue(sent.TryWrite(bytes, out int n));
+            Assert.AreEqual(bytes.Length, n);
+            Assert.IsTrue(WormTopologyState.TryRead(bytes, out var got));
+            Assert.AreEqual(sent.Epoch, got.Epoch);
+            Assert.AreEqual(sent.DeathStyle, got.DeathStyle);
+            Assert.AreEqual(sent.WhipUntil, got.WhipUntil);
+            CollectionAssert.AreEqual(sent.Ids, got.Ids);
+            CollectionAssert.AreEqual(sent.Roles, got.Roles);
+            Assert.IsFalse(KaijuTopologyState.TryRead(bytes, out _));
+
+            foreach (var g in AssetDatabase.FindAssets("t:WormColonyConfigSO"))
+            {
+                var cfg = AssetDatabase.LoadAssetAtPath<WormColonyConfigSO>(AssetDatabase.GUIDToAssetPath(g));
+                if (cfg) Assert.LessOrEqual(cfg.MaxSegmentsPerWorm, WormTopologyState.MostSegments, cfg.name);
+            }
+        }
+
+        [Test]
+        public void AMemberPrismPacksOnTheColonysStreamId()
+        {
+            ColonyMemberPrism.Unpack(ColonyMemberPrism.Pack(99, 17), out int member, out int prism);
+            Assert.AreEqual(99, member);
+            Assert.AreEqual(17, prism);
+            ColonyMemberPrism.Unpack(ColonyMemberPrism.Pack(ColonyMemberPrism.MostMember, ColonyMemberPrism.MostPrism), out member, out prism);
+            Assert.AreEqual(ColonyMemberPrism.MostMember, member);
+            Assert.AreEqual(ColonyMemberPrism.MostPrism, prism);
+            Assert.LessOrEqual(ColonyMemberPrism.Pack(ColonyMemberPrism.MostMember, ColonyMemberPrism.MostPrism), ushort.MaxValue);
+            Assert.AreEqual(-1, ColonyMemberPrism.Pack(ColonyMemberPrism.MostMember + 1, 0));
+            Assert.AreEqual(-1, ColonyMemberPrism.Pack(0, ColonyMemberPrism.MostPrism + 1));
+        }
+
+        [Test]
+        public void APuppetAppliesAFormEventAndRefusesALocalDrift()
+        {
+            var host = new ShapeshifterFormReplica();
+            Assert.IsTrue(host.MayDecide, "the host decides drift, step down, step up and convert");
+            var first = host.Decide(form: 3, target: 3, prisms: 5, startTime: 0f, seconds: 0f);
+            var drift = host.Decide(form: 3, target: 8, prisms: 5, startTime: 1f, seconds: 2f);
+            Assert.IsTrue(ShapeshifterFormState.IsNewer(drift.Epoch, first.Epoch));
+            Assert.AreEqual(ShapeshifterFormAction.Ignore, host.Receive(drift, false, 3), "the host never takes an event");
+
+            var guest = new ShapeshifterFormReplica();
+            guest.EnterPuppet();
+            Assert.IsFalse(guest.MayDecide, "a puppet refuses every local drift: no timer, rest or meal decides its form");
+            Assert.AreEqual(ShapeshifterFormAction.Reseat, guest.Receive(first, false, 40), "its first event replaces the body it rolled itself");
+            Assert.AreEqual(ShapeshifterFormAction.Ignore, guest.Receive(first, false, 3), "a repeated event changes nothing");
+            Assert.AreEqual(ShapeshifterFormAction.Begin, guest.Receive(drift, false, 3), "the host's drift starts here through the same change");
+            Assert.IsFalse(guest.MayDecide);
+
+            var stepDown = host.Decide(form: 8, target: 2, prisms: 4, startTime: 3f, seconds: 1f);
+            Assert.AreEqual(ShapeshifterFormAction.Queue, guest.Receive(stepDown, true, 3), "a change is never interrupted");
+            Assert.AreEqual(ShapeshifterFormAction.Begin, guest.TakePending(8, out var pending));
+            Assert.AreEqual(stepDown, pending);
+            Assert.AreEqual(ShapeshifterFormAction.Ignore, guest.TakePending(2, out _));
+
+            var older = drift;
+            Assert.AreEqual(ShapeshifterFormAction.Ignore, guest.Receive(older, false, 2), "an older event is ignored");
+            var mismatch = host.Decide(form: 11, target: 11, prisms: 4, startTime: 5f, seconds: 0f);
+            Assert.AreEqual(ShapeshifterFormAction.Reseat, guest.Receive(mismatch, false, 2), "a body that no longer matches the host's is reseated");
+        }
+
+        [Test]
+        public void APrismLossPastTheCurrentFormsPrismsIsDropped()
+        {
+            var guest = new ShapeshifterFormReplica();
+            guest.EnterPuppet();
+            Assert.IsTrue(guest.AcceptsPrismLoss(30), "before any event (an unstreamed body) every index is taken");
+            guest.Receive(new ShapeshifterFormState { Epoch = 1, Form = 2, Target = 2, Prisms = 4 }, false, 2);
+            Assert.IsTrue(guest.AcceptsPrismLoss(0));
+            Assert.IsTrue(guest.AcceptsPrismLoss(3));
+            Assert.IsFalse(guest.AcceptsPrismLoss(4), "an index past the form's prisms named an older body");
+            Assert.IsFalse(guest.AcceptsPrismLoss(-1));
+        }
+
+        [Test]
+        public void TheShapeshiftersFlyOnTheStream()
+        {
+            int opted = 0;
+            foreach (var g in AssetDatabase.FindAssets("Shapeshifter t:FaunaConfigurationSO"))
+            {
+                var cfg = AssetDatabase.LoadAssetAtPath<FaunaConfigurationSO>(AssetDatabase.GUIDToAssetPath(g));
+                if (!cfg || !cfg.FaunaPrefab || cfg.FaunaPrefab is not (ShapeshifterFauna or ShapeshifterColony)) continue;
+                Assert.IsTrue(cfg.NetworkSynced, $"{cfg.name} is not opted in to the fauna stream");
+                Assert.IsTrue(FaunaNetworkSync.StreamFlies(cfg.FaunaPrefab), $"{cfg.name}: its class is a dead opt-in");
+                opted++;
+            }
+            Assert.Greater(opted, 0);
+            Assert.IsFalse(FaunaNetworkSync.StreamFlies(AssetDatabase.LoadAssetAtPath<ShapeshifterMember>(MemberPrefabPath)),
+                "a member rides its colony's topology, never on its own");
+        }
     }
 }
 #endif

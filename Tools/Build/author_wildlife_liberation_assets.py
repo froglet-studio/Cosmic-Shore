@@ -451,9 +451,9 @@ TADPOLE_VARIANT = f"""  Variant:
 # Species replicated server-authoritatively (FaunaConfigurationSO.NetworkSynced, the per-species
 # rollout gate - Docs/ECOSYSTEM_NETWORK_SYNC.md). The Shark was the one this mode switched on first;
 # since the fauna stream (2026-12-12, ECOLOGY_SYNC_PLAN S2) every LightFauna and Boid species is on
-# (FaunaNetworkSync.StreamFlies). The worm colony is not: its topology must ride the stream first (S4/S5).
+# (FaunaNetworkSync.StreamFlies), and since S4 (2026-12-13) the worm colony too: its topology rides channel 17.
 # The key is only emitted where it is set, so the other species keep their shipped bytes.
-NETWORK_SYNCED_SPECIES = {"Shark", "QuadFish", "Brittlestar", "Clawfish"}
+NETWORK_SYNCED_SPECIES = {"Shark", "QuadFish", "Brittlestar", "Clawfish", "WormColony"}
 
 PLAIN_VARIANT = """  Variant:
     Enabled: 0

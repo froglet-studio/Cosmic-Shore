@@ -156,8 +156,11 @@ namespace CosmicShore.Gameplay
         /// <c>GetComponentsInChildren</c> order over an identical prefab hierarchy, so it names
         /// the same prism on every peer with nothing extra to keep in sync. Idempotent: a prism
         /// already gone is a no-op, which is what makes the shooter's own echo harmless.
+        /// <para>Virtual for the bodies that are not one prefab hierarchy (S4): a shapeshifter drops an index past its
+        /// current form's prisms (a loss aimed at the body it had before a change), and a colony whose members carry
+        /// the prisms unpacks the member from the index (<see cref="ColonyMemberPrism"/>).</para>
         /// </summary>
-        public void ApplyReplicatedBodyPrismLoss(int prismIndex, string killerName)
+        public virtual void ApplyReplicatedBodyPrismLoss(int prismIndex, string killerName)
         {
             var prisms = _bodyPrisms;
             if (prisms == null || prismIndex < 0 || prismIndex >= prisms.Length) return;

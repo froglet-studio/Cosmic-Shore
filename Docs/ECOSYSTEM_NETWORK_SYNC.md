@@ -235,9 +235,21 @@ keeps the latest payload for each channel and sends it to late joiners right aft
   reads a newer one's state as nothing.
 - **Shipped channels:** `LeashMark` (1, 4 bytes, `FaunaNetworkSync.PackLeashMark`), `StolenDomain` (2, 1 byte),
   `ShieldBody` (3, 0 bytes; its presence is the state).
-- **Reserved:** `ShapeshifterForm` (16, S4: the form index, its start time, the prism count),
-  `ColonyTopology` (17, S4/S5: the member list and the layout for the current count), `VirtualBody`
-  (18, S5).
+- **Shipped by S4 (2026-12-13, protocol 53):**
+  - `ShapeshifterForm` (16): `ShapeshifterFormState`, 16 bytes - version, epoch, the form it rests at or
+    is leaving, the form it is going to, its live prisms, the change's start (server time) and seconds.
+    The host publishes each drift / step down / step up; a puppet applies it through the same
+    `ApplyChange` path, joins a change mid-line, queues one that arrives mid-change, reseats on its
+    first event, and decides nothing itself (`ShapeshifterFormReplica.MayDecide`). A PrismLoss past
+    the last event's prisms is dropped (the body re-indexes at every change).
+  - `ColonyTopology` (17), first byte the kind: `KaijuTopologyState` (35 + 1 byte a member: the
+    colony, the member id at each station of the layout for its count, the orbit, the last closing
+    of ranks, the death style) and `WormTopologyState` (9 + 3 bytes a segment: the chain as host
+    segment ids and roles, the death style, the tail whip). Members are not streamed: a member's or
+    segment's prism loss rides the colony's stream id (`ColonyMemberPrism`: 7-bit member, 9-bit
+    prism, through the virtual `Fauna.ApplyReplicatedBodyPrismLoss`). The largest colony (100
+    members) and the longest worm (16) fit one channel, so no further channel was claimed.
+- **Reserved:** `VirtualBody` (18, S5).
 
 A colony that needs more than 255 bytes splits across channels.
 

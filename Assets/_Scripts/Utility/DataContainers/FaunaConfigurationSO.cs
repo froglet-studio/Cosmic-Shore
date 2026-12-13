@@ -30,7 +30,8 @@ namespace CosmicShore.Utility
                  "named by the species catalog (Tools/Build/author_ecology_species_catalog.py). A cell " +
                  "with no stream keeps the species local on every peer, so a half-wired cell degrades " +
                  "to local, never to empty.\n\n" +
-                 "The stream flies LightFauna and Boid species (and their subclasses) today " +
+                 "The stream flies LightFauna and Boid species (and their subclasses), the shapeshifters " +
+                 "and the two colonies (the shapeshifter kaiju, the worm) today " +
                  "(FaunaNetworkSync.StreamFlies); an opt-in on any other class is a DEAD opt-in that " +
                  "FrogletTools > Utilities > Audit Stray Network Objects reports as an error.")]
         public bool NetworkSynced = false;

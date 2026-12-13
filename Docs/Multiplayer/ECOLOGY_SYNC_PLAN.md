@@ -318,3 +318,69 @@ nothing was played or MPPM'd.
   - the interpolation delay against a real link's jitter;
   - a late joiner's first frames;
   - whether `Cell.IsPostInitialized` is true on a guest in every minigame (the subscribe waits on it).
+
+### S4, shapeshifters and colonies (`claude/ecosync-s4-shapeshifters`, 2026-12-13)
+
+**What landed** (three commits: the generator gate, the shapeshifters and the kaiju, the worm; design in
+`Docs/ECOSYSTEM_NETWORK_SYNC.md` §3.7):
+- **The red gate is green.** `author_shapeshifter_cell.py` states `NetworkSynced` itself (`NETWORK_SYNCED`, now 1)
+  instead of inheriting QuadFish's.
+- **A shapeshifter's form rides channel 16** (`ShapeshifterFormState`, 16 bytes: version, epoch, form, target, live
+  prisms, start server time, seconds; `Shapeshifter/ShapeshifterWire.cs`, pure C#).
+  - The host decides drift, step down, step up and convert as before. `Change` is now decide, then `ApplyChange`
+    (the one change path), then publish.
+  - A puppet applies each event through `ApplyChange` / `AddGrownPrism`. It joins a change mid-line
+    (`ShapeshifterBody.Advance`), queues an event that arrives mid-change, and reseats on its first event.
+  - On a puppet no timer, rest or meal decides the form (`ShapeshifterFormReplica`, pure and tested).
+  - The body re-indexes its prisms at every change, and a `PrismLoss` past the last event's prisms is dropped.
+- **The kaiju's topology rides channel 17** (`KaijuTopologyState`, 35 bytes plus 1 a member): the colony, the member id
+  at each station of the layout for its count, the orbit (tilt, heading, theta, radius, clock at a server time), the
+  last closing of ranks and the death style.
+  - A puppet bears the members the host names, kills the ones it stops naming, closes ranks through the same
+    `MoveSlot`, and eases into the host's orbit. The orbit is re-sent every `orbitResyncSeconds` (10).
+- **The worm colony's topology rides channel 17 too** (`WormTopologyState`, 9 bytes plus 3 a segment): the chain head
+  first as host segment ids and roles, the death style, the tail whip. The code is in `WormFauna.Replication.cs`.
+  - On the stream the root carries the head's position and the steered heading.
+  - A guest follows the head with the same follow-the-leader pass. It grows, kills and adopts exactly what the host
+    names; a split's child sends its topology before its parent's, so it adopts the rear half by id.
+  - A guest's worm still grazes through its head (puppet grazing). Its behaviour tick runs nothing else.
+- **Members are never streamed on their own.** Each keeps its own heart. A member's or segment's prism loss rides
+  the colony's stream id both ways (`ColonyMemberPrism`: 7-bit member, 9-bit prism), through the one Fauna hook:
+  `ApplyReplicatedBodyPrismLoss` is now virtual.
+- **No extra channel was claimed.** The library's largest colony (100) and the longest worm (16) fit one channel.
+  Tests hold both against the shipped library and configs.
+- **Opt-ins, each in the same commit as its `StreamFlies` widening:** 5 shapeshifter configs plus their 5 cell-data
+  copies, and 13 worm configs (Wildlife Liberation through its generator; the Worm Colony element configs,
+  `WormColonyFaunaConfig` and the Ark Escort Maw configs by hand, since no generator writes them).
+- **Protocol 53**, history entry in `Docs/claude/MULTIPLAYER_AND_SOCIAL.md`. The streamed species set changed, so a
+  52 guest would seed these species AND receive them.
+- Tests in `ShapeshifterTests`: 7 new. `FaunaStreamAuthorityTests`: updated for the wider `StreamFlies`.
+
+**Untested.** No editor here: not compiled in Unity, the EditMode suites not run, nothing played, no MPPM.
+- Proven headless: `unity_refcompile` player and editor (0 errors in project code; a planted error was reported), the
+  shapeshifter harness (PASS, 11 of 11), the wire structs round-tripped in a dotnet program and compiled against
+  netstandard2.1, and the generators' `--check` (shapeshifter, Wildlife Liberation, Jacks, species catalog).
+- Not run: `fauna_kit/shapeshifter/sync.py --check` (needs torch).
+- The MPPM steps (E4, E5, the worm split, E7) are the S4 entry in `Docs/UNITY_VERIFICATION_CHECKLIST.md`. Run them in
+  the Shapeshifters cell (picked with the Cell Selector while the guest is in) and in the lava lamp's own cell.
+- Ship gates: the five base failures, plus `generated_assets`. It fails on the base too (the Skim Race shark config).
+  This slice adds six "never spawns" findings on configs it opted in that no spawn profile lists: Garrett's five
+  Lifeforms shapeshifter configs (only the catalog lists them) and `WormColonyFaunaConfig` (spawned by the Jacks
+  ability, which the audit cannot see).
+- `approvals.py check` exits 2, but only against this plan's own branches (the integration branch and S1-S3). Garrett
+  has an approval queued for his shapeshifter behaviour.
+
+**Watch first.**
+- A guest's newborn shapeshifter shows a random body for one frame before the host's first form event replaces it
+  (live births only; a late joiner gets both in one message).
+- A prism the host destroyed but has not recycled yet can shift the body's prism indices. A guest may then lose a
+  different prism of the same body; the count matches after the next form event.
+- A guest's joust of a puppet member or segment does nothing (S2's rule: `Predated` is the host's).
+
+**What the next slices need.**
+- **S5:** use `ColonyMemberPrism` and the virtual `ApplyReplicatedBodyPrismLoss` for any body whose prisms live on
+  members. Channel 17's first byte is a `ColonyTopologyKind`; add a kind rather than a channel if a virtual colony
+  needs one. `ShapeshifterNetClock.Now` is the server-time stamp the payloads use.
+- **S6:** keep 53 (or higher) and every history entry. The shapeshifter skill's rule 10 now describes the networked
+  contract. `Docs/Studios/SHAPESHIFTERS.md` still says the shapeshifters are not replicated; it is Garrett's record,
+  so ask him before editing it.
