@@ -65,6 +65,25 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Shapeshifters shift a third as often and school by size; big ones stop shoving (`claude/shapeshifter-schools`, 2026-12-13, Garrett) — REF-COMPILED (player, 0 errors in changed files; a planted error in each changed file was reported), SCHOOL HELD BY A HARNESS SIM (12 OF 12 BARS, B12 NEW), NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** Garrett played the Shapeshifters cell (2026-12-13): "shift about 30% as often", groups should "know
+their size and follow appropriate swarm dynamics", and "big ones shove into each other too much". The rest between
+drifts is 20 to 47 s (was 6 to 14; written by `author_shapeshifter_cell.py`). A new pure class `ShapeshifterSchool`
+steers every free shapeshifter every frame by its own size (small ones school tight and quick, large ones pod loose
+and slow, company is by size, every pair keeps the larger body's room). One change to shared code: `LightFauna.Update`
+calls a new virtual `SwimThisFrame` (default: the tick's velocity, as before); only `ShapeshifterFauna` overrides it.
+Harness bar B12 swims the cell's 24 with and without the school: big bodies touching 84% of the time before, 0% after.
+
+**Verify in editor.**
+1. Cell Selector > **Shapeshifters**. Watch one for two minutes: it holds a body about half a minute between drifts
+   (a change after losing or eating a prism still comes at once).
+2. Watch the big ones (Mass and Space, many prisms): they keep a body's width or more between them and never pass
+   through each other. Small ones gather in quicker, tighter groups; big ones in loose twos and threes, slower.
+3. No jitter: a body near another eases away, it does not shake. Possess one (Fauna Possession) and it flies as
+   before; let go and it rejoins a group.
+4. Profiler: `Fauna.Light.Update` for 24 shapeshifters grows by well under 0.1 ms (24 x 24 distance checks a frame).
+
 ### 🔴 The multiplayer debug overlay no longer searches the scene on each refresh (`claude/ecstatic-mccarthy-niktjs`, 2026-12-12, Yash) — COMPILED WITH UNITY'S ROSLYN (player and player-dev), NOT COMPILED IN UNITY, NOT PLAYED
 
 **What landed.** `MultiplayerDebugOverlay` (Ctrl+Shift+M; the test-purpose picker opens it) ran

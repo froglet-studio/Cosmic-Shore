@@ -231,7 +231,128 @@ public static class Program
         }
         Bar("B11 element sizes", badScale == 0 && lib.Forms[0].ElementScale(0) == 1f, $"{badScale} bad sizes; the largest change of size along one line is x{mostRatio:0.00}");
 
+        School(lib);
+
         Console.WriteLine(_fail == 0 ? "RESULT: PASS" : $"RESULT: FAIL ({_fail})");
         return _fail == 0 ? 0 : 1;
+    }
+
+    // B12. The school (ShapeshifterSchool, as it ships): the Shapeshifters cell's 24 free shapeshifters (six of each
+    // element, a random body of 1 to 20 prisms each, as ShapeshifterFauna.Build rolls it) all seek the crystal within
+    // the prefab's 60 u goal orbit, as LightFauna's flock tick sends them (a new heading every 2 s at a speed of 8 to
+    // 18 u/s). Swum twice from the same start: without the school (the game before 2026-12-13) and with it.
+    static void School(ShapeshifterLibrary lib)
+    {
+        ShapeshifterSchool.SizeRange(lib, out float small, out float large);
+        const int N = 24, Fps = 30;
+        const float Tick = 2f, Orbit = 60f, Warm = 30f, Span = 150f, Top = 18f, Least = 8f;
+        var rng = new Random(12);
+        float Gauss() => (float)(Math.Sqrt(-2 * Math.Log(1 - rng.NextDouble())) * Math.Cos(2 * Math.PI * rng.NextDouble()));
+        var byCount = new System.Collections.Generic.List<int>[21];
+        for (int i = 0; i < lib.Forms.Length; i++)
+            if (!lib.Forms[i].IsPart) (byCount[lib.Forms[i].PrismCount] ??= new()).Add(i);
+        var start = new ShapeshifterSchool.Swimmer[N];
+        var goal = new float[N * 3];
+        var speed = new float[N];
+        var phase = new float[N];
+        for (int i = 0; i < N; i++)
+        {
+            int e = 1 + i % 4, count;
+            do count = rng.Next(1, 21); while (byCount[count] == null);
+            var f = lib.Forms[byCount[count][rng.Next(byCount[count].Count)]];
+            start[i] = new ShapeshifterSchool.Swimmer
+                { X = 400f * Gauss(), Y = 400f * Gauss(), Z = 400f * Gauss(), Reach = f.Reach * f.ElementScale(e) };
+            float gx = Gauss(), gy = Gauss(), gz = Gauss(), gl = MathF.Sqrt(gx * gx + gy * gy + gz * gz);
+            goal[i * 3] = gx / gl * Orbit; goal[i * 3 + 1] = gy / gl * Orbit; goal[i * 3 + 2] = gz / gl * Orbit;
+            speed[i] = 8f + 10f * (float)rng.NextDouble();
+            phase[i] = Tick * (float)rng.NextDouble();
+        }
+        var reaches = new float[N];
+        for (int i = 0; i < N; i++) reaches[i] = start[i].Reach;
+        Array.Sort(reaches);
+        float median = reaches[N / 2];
+        Console.WriteLine($"        school sizes: small {small:0.0} u, large {large:0.0} u (reach); this cell's 24 run {reaches[0]:0.0} to {reaches[N - 1]:0.0} u, median {median:0.0} u");
+
+        (float bigOverlap, float worstPierce, float sorting, float smallGap, float bigGap, float centre, float speed, float smallSpeed, float bigSpeed) Swim(bool school)
+        {
+            var s = (ShapeshifterSchool.Swimmer[])start.Clone();
+            var intent = new float[N * 3];
+            var next = new float[N * 3];
+            float dt = 1f / Fps, t = 0f;
+            long bigPairs = 0, bigTouching = 0;
+            double sortSum = 0, smallGapSum = 0, bigGapSum = 0, centreSum = 0, speedSum = 0, smallSpeed = 0, bigSpeed = 0; long sortN = 0, smallN = 0, bigN = 0, centreN = 0;
+            float pierce = 0f;
+            var nextTick = new float[N];
+            for (int step = 0; t < Warm + Span; step++, t += dt)
+            {
+                for (int i = 0; i < N; i++)
+                {
+                    if (step > 0 && t < nextTick[i]) continue;
+                    nextTick[i] = step == 0 ? phase[i] : nextTick[i] + Tick;
+                    float dx = goal[i * 3] - s[i].X, dy = goal[i * 3 + 1] - s[i].Y, dz = goal[i * 3 + 2] - s[i].Z;
+                    float dl = MathF.Sqrt(dx * dx + dy * dy + dz * dz);
+                    if (dl < 1e-3f) continue;
+                    intent[i * 3] = dx / dl * speed[i]; intent[i * 3 + 1] = dy / dl * speed[i]; intent[i * 3 + 2] = dz / dl * speed[i];
+                }
+                for (int i = 0; i < N; i++)
+                {
+                    if (school)
+                        ShapeshifterSchool.Steer(s, N, i, small, large, intent[i * 3], intent[i * 3 + 1], intent[i * 3 + 2], Top, Least, dt,
+                            out next[i * 3], out next[i * 3 + 1], out next[i * 3 + 2]);
+                    else { next[i * 3] = intent[i * 3]; next[i * 3 + 1] = intent[i * 3 + 1]; next[i * 3 + 2] = intent[i * 3 + 2]; }
+                }
+                for (int i = 0; i < N; i++)
+                {
+                    s[i].Vx = next[i * 3]; s[i].Vy = next[i * 3 + 1]; s[i].Vz = next[i * 3 + 2];
+                    s[i].X += s[i].Vx * dt; s[i].Y += s[i].Vy * dt; s[i].Z += s[i].Vz * dt;
+                }
+                if (t < Warm) continue;
+                for (int i = 0; i < N; i++)
+                {
+                    float nearest = float.MaxValue, kin = float.MaxValue; int nj = -1;
+                    for (int j = 0; j < N; j++)
+                    {
+                        if (j == i) continue;
+                        float dx = s[j].X - s[i].X, dy = s[j].Y - s[i].Y, dz = s[j].Z - s[i].Z;
+                        float d = MathF.Sqrt(dx * dx + dy * dy + dz * dz);
+                        float touch = s[i].Reach + s[j].Reach;
+                        if (j > i && s[i].Reach >= median && s[j].Reach >= median)
+                        {
+                            bigPairs++;
+                            if (d < touch) { bigTouching++; pierce = MathF.Max(pierce, 1f - d / touch); }
+                        }
+                        float gap = d - touch;
+                        if (gap < nearest) { nearest = gap; nj = j; }
+                        if ((s[i].Reach < median) == (s[j].Reach < median)) kin = MathF.Min(kin, d / touch);
+                    }
+                    sortSum += Math.Abs(Math.Log(s[i].Reach / s[nj].Reach)); sortN++;
+                    float ratio = kin;
+                    if (s[i].Reach < median) { smallGapSum += ratio; smallN++; }
+                    else { bigGapSum += ratio; bigN++; }
+                    float cr = MathF.Sqrt(s[i].X * s[i].X + s[i].Y * s[i].Y + s[i].Z * s[i].Z);
+                    float sp = MathF.Sqrt(s[i].Vx * s[i].Vx + s[i].Vy * s[i].Vy + s[i].Vz * s[i].Vz);
+                    centreSum += cr; speedSum += sp; centreN++;
+                    if (s[i].Reach < median) smallSpeed += sp; else bigSpeed += sp;
+                }
+            }
+            return ((float)bigTouching / Math.Max(1, bigPairs), pierce, (float)(sortSum / Math.Max(1, sortN)),
+                    (float)(smallGapSum / Math.Max(1, smallN)), (float)(bigGapSum / Math.Max(1, bigN)),
+                    (float)(centreSum / Math.Max(1, centreN)), (float)(speedSum / Math.Max(1, centreN)),
+                    (float)(smallSpeed / Math.Max(1, smallN)), (float)(bigSpeed / Math.Max(1, bigN)));
+        }
+
+        double randomPair = 0; int rp = 0;
+        for (int i = 0; i < N; i++) for (int j = i + 1; j < N; j++) { randomPair += Math.Abs(Math.Log(start[i].Reach / start[j].Reach)); rp++; }
+        randomPair /= rp;
+        var before = Swim(false);
+        var after = Swim(true);
+        Console.WriteLine($"        without the school: big bodies touching {100f * before.bigOverlap:0.0}% of the time, deepest {100f * before.worstPierce:0}% into each other; nearest neighbour's size off by x{Math.Exp(before.sorting):0.00}");
+        Console.WriteLine($"        with the school:    big bodies touching {100f * after.bigOverlap:0.0}% of the time, deepest {100f * after.worstPierce:0}% into each other; nearest neighbour's size off by x{Math.Exp(after.sorting):0.00} (any two: x{Math.Exp(randomPair):0.00})");
+        Console.WriteLine($"        nearest body of its own half's distance over the two reaches (1 = touching): small {after.smallGap:0.00}, large {after.bigGap:0.00} (without: {before.smallGap:0.00}, {before.bigGap:0.00})");
+        Console.WriteLine($"        mean distance from the crystal {after.centre:0} u (without: {before.centre:0} u), mean speed {after.speed:0.0} u/s (without: {before.speed:0.0} u/s): small {after.smallSpeed:0.0} u/s, large {after.bigSpeed:0.0} u/s");
+        Bar("B12 the school by size", after.bigOverlap <= 0.01f && after.bigOverlap <= 0.2f * before.bigOverlap && after.worstPierce < 0.25f
+                                      && after.sorting < randomPair && after.smallSpeed > after.bigSpeed,
+            $"big bodies touch {100f * after.bigOverlap:0.0}% of the time (was {100f * before.bigOverlap:0.0}%), deepest {100f * after.worstPierce:0}%; " +
+            $"nearest neighbour's size off by x{Math.Exp(after.sorting):0.00} (any two x{Math.Exp(randomPair):0.00}); small bodies swim {after.smallSpeed:0.0} u/s, large {after.bigSpeed:0.0} u/s");
     }
 }

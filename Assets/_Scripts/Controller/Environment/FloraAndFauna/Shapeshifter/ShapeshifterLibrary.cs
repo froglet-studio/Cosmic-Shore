@@ -58,6 +58,25 @@ namespace CosmicShore.Gameplay
             public float[] SideSeconds;
             public int PrismCount => Prisms.Length;
 
+            float _reach = -1f;
+
+            /// <summary>How far the body reaches from its root, in root space (before its element's size): the skin is
+            /// about one unit long at scale 1 round its centre, and every prism seat reaches its place plus half its
+            /// largest side. A school keeps bodies this far apart (<see cref="ShapeshifterSchool"/>).</summary>
+            public float Reach
+            {
+                get
+                {
+                    if (_reach >= 0f) return _reach;
+                    float r = MathF.Sqrt(Cx * Cx + Cy * Cy + Cz * Cz) + 0.5f * Scale;
+                    if (Prisms != null)
+                        foreach (var p in Prisms)
+                            r = MathF.Max(r, MathF.Sqrt(p.X * p.X + p.Y * p.Y + p.Z * p.Z) +
+                                             0.5f * MathF.Max(p.Sx, MathF.Max(p.Sy, p.Sz)));
+                    return _reach = r;
+                }
+            }
+
             /// <summary>The body's size in an element (the game's Element ids: 1 Charge, 2 Mass, 3 Space, 4 Time);
             /// 1 for any other value (a body with no element yet).</summary>
             public float ElementScale(int element) => element switch

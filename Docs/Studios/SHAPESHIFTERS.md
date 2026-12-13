@@ -329,7 +329,8 @@ cell selector that is 100% shapeshifters including a random kaiju the swims arou
 
 | lab | game |
 |---|---|
-| drift | after 6 to 14 s at rest, a change to a random same-count neighbour (the form's `Side` lines) |
+| drift | after 20 to 47 s at rest (Garrett, 2026-12-13: "about 30% as often"; was 6 to 14 s), a change to a random same-count neighbour (the form's `Side` lines) |
+| school | every frame, free shapeshifters swim together by their size: small ones school tight and quick, large ones pod loose and slow, each pair keeps the larger body's room (`ShapeshifterSchool`, harness bar B12) |
 | step down (kill a prism) | `OnBodyPrismExploded` removes the prism; when the body next rests it changes to `BodyOfCount` |
 | step up (feed) | trail eaten is banked (`OnFed`); 16 volume grows a prism at the heart and the body goes one rung up |
 | steer and convert (artifact) | `TryConvert()`: at rest on a form that is a real species, match at least 0.9; no trigger yet |
