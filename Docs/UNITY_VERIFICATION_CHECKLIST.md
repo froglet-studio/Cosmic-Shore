@@ -31693,3 +31693,22 @@ its self-test (47 negative controls) and `/ship`'s gates. What only the editor c
 - [ ] Skim Race: is the domain volume bar meant to show? The scene has no `NetworkVolumeUIController` (open item 2).
 - [ ] Any mode other than Skim Race, Joust and Scurry (Rampage is one): play a match and read the mode's saved record. Read from the code, not run: only those three scenes carry a component that calls `UGSStatsManager.ReportModeResult`, so the other 87 listed scenes should save no games played, games won or best score. `UGSStatsManager.LowerIsBetter` names only those three, which is right while that holds (open item 6).
 - [ ] The Maelstrom: play one tournament through. Its hub scene is outside what the static checker can judge.
+
+## 🔴 Arcade launch fidelity: the panel shows what flies (2026-12-13, claude/arcade-fidelity-s2-matrix, NOT RUN IN EDITOR)
+
+Yash, 2026-12-13: "Whatever is there in the config panel should come in the game." A no-Unity test matrix
+(`ArcadeLaunchFidelityMatrixTests`, report `Docs/Reports/ARCADE_LAUNCH_FIDELITY.md`) now opens every Arcade and Arena
+card on the real configure modal and panel prefabs, launches it under default, named and seeded random setups, and
+holds SHOWN = LAUNCHED = SEATED = REPORTED. It found three mismatches, fixed in the modal, and one dead-panel case.
+Verified outside Unity only: the matrix on the no-Unity runner (105 cases pass), `unity_refcompile` player and editor
+clean for every changed file. The modal's changes and the spawner's refactor (its seating moved into statics, no
+behaviour change intended) have never run in the editor or on a device. The matrix itself is Ignored in the Editor's
+Test Runner (it needs Play mode Netcode); it runs with `Tools/Build/prisma_edit_mode_tests/run.sh`.
+- [ ] Arena, Astro League card: only the Jade and Ruby domain tiles show; the tile row's layout reads well with two tiles; the seat card under the lineup still offers two teams. Every other card: three tiles as before.
+- [ ] Astro League, start a match from the default card: you fly the team your tile showed; the console has no "[ArcadeLaunch] ... pressed Start on ... and was moved" error.
+- [ ] Broadside, solo: add an AI, tap its pedestal, step its hull with the arrows onto the hull your own carousel shows, tap your own pedestal, press SELECT VESSEL. The AI's pedestal drops its hull icon at once (no hull decided); in the match you fly your hull and the AI another.
+- [ ] Same card with a friend in the party: a guest's SELECT VESSEL on a hull an AI was put in clears that AI's hull on both screens.
+- [ ] Two players: the host opens Skim Race alone, then a friend joins the party while the card is open. The lineup shows both pilots; Start; the two vessels spawn apart (not on one pose) and the scoreboard lists two.
+- [ ] Close a card (B or X) and open another card of the same kind, three times: the intensity row, the domain tiles and Start respond every time.
+- [ ] The spawner still seats as before: Regatta with a picked AI hull on an ally and an opponent seat, Slingshot with the pilot on Ruby and bots on Jade and Gold, a Skim Race with Add AI on Gold from a two-seat lobby (the match widens to three domains). Each pilot and bot flies the domain and hull its pedestal showed.
+- [ ] Play Again after one of those: everyone is seated where the first launch put them.
