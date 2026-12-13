@@ -64,6 +64,7 @@ FIDELITY = "Tools/Build/arcade_fidelity.py"
 
 MODAL = "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.cs"
 MODAL_REMEMBERED = "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.RememberedSetup.cs"
+LAUNCH_PREFERENCE = "Assets/_Scripts/System/Preferences/LaunchPreference.cs"
 MODAL_SYNC = "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.GameDataSync.cs"
 MODAL_LINEUP = "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.SeatLineup.cs"
 MODAL_HANDLERS = "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.ConfigChangeHandlers.cs"
@@ -103,16 +104,15 @@ MUTATIONS = [
       "Start loads whatever game was launched before (or none): another scene, another mode, another hull list.",
       "SHOWN -> LAUNCHED mode"),
     m("launch.intensity-not-written", "launch", MODAL_SYNC,
-      "            SyncGameDataIntensity();\n            SyncSwitchbackSeedMode();\n",
-      "            SyncSwitchbackSeedMode();\n",
+      "            SyncGameDataIntensity();\n            // The hull too, for the same reason",
+      "            // The hull too, for the same reason",
       "A card re-opened on its remembered Intensity 4 and started untouched flies Intensity 1 (the menu re-seeded "
       "the shared field while the card was open).",
-      "SHOWN -> LAUNCHED intensity",
-      hole="No setup has the menu re-seed GameDataSO.SelectedIntensity WHILE the card is open (after the card opened and wrote its own value, before Start): every setup's Start finds the field already right. Closes with a setup that re-seeds the shared fields between Open and Start. Today only Control_ARowThatWasNotRedrawn fails, by accident."),
+      "SHOWN -> LAUNCHED intensity"),
     m("launch.intensity-off-by-one", "launch", MODAL_SYNC,
-      "            SyncGameDataIntensity();\n            SyncSwitchbackSeedMode();\n",
+      "            SyncGameDataIntensity();\n            // The hull too, for the same reason",
       "            SyncGameDataIntensity();\n            gameData.SelectedIntensity.Value = config.Intensity + 1;\n"
-      "            SyncSwitchbackSeedMode();\n",
+      "            // The hull too, for the same reason",
       "Every match flies one intensity above the one the row lights.",
       "SHOWN -> LAUNCHED intensity"),
     m("launch.seat-count-off-by-one", "launch", MODAL,
@@ -186,6 +186,27 @@ MUTATIONS = [
       "Whatever hull the strip shows, the pilot's own hull is sent as Dolphin.",
       "SHOWN -> LAUNCHED humans[n].hull"),
 
+    m("launch.shared-hull-not-written", "launch", MODAL_SYNC,
+      "            if (config != null && config.SelectedShip) SyncGameDataShip(config.SelectedShip);\n",
+      "",
+      "On an arena card a pilot who claimed a Dolphin flies the menu's Squirrel when the menu's seed lands between "
+      "the claim and Start.",
+      "LAUNCHED -> SEATED humans[n].hull"),
+
+    # ---- the intensity lock: a level the player has not unlocked ---------------------------------------------------
+    m("lock.remembered-level-above-the-ceiling", "lock", LAUNCH_PREFERENCE,
+      "            int ceiling = Mathf.Max(cardMin, Mathf.Min(cardMax, maxUnlocked));\n"
+      "            return Mathf.Clamp(saved <= 0",
+      "            int ceiling = cardMax;\n"
+      "            return Mathf.Clamp(saved <= 0",
+      "A card remembered on Intensity 4 opens lit on 4, and launches 4, for a player who has unlocked 2.",
+      "SHOWN intensity"),
+    m("lock.locked-level-pressable", "lock", MODAL,
+      "                    button.SetLocked(!unlocked);\n",
+      "                    button.SetLocked(false);\n",
+      "Every level of a card is drawn unlocked and can be picked and flown, earned or not.",
+      "SHOWN intensity"),
+
     # ---- at the spawn: the match seats everyone from the launch data --------------------------------------------
     m("spawn.placed-domain-ignored", "spawn", SPAWNER,
       "            var domain = placed != Domains.Blue ? placed : GetBalancedDomain(totalCounts, humanCounts);\n",
@@ -246,8 +267,7 @@ MUTATIONS = [
       "                var difficulty = gameData.RequestedAIDifficultyAt(i);\n",
       "                var difficulty = gameData.RequestedAIDifficulty;\n",
       "Inside the spawner's own loop every AI pilot is configured with the match's level, not its seat's.",
-      "(none: the matrix does not run the spawner's loop)", realplay="SkimRace",
-      hole="The line is inside the spawner's instance loop (SpawnAIs), which needs a loaded scene and spawned network objects; SEATED runs the decision statics only. The real-play run's to catch (its seated record must read each AI pilot's own level)."),
+      "(none: the matrix does not run the spawner's loop)", realplay="SkimRace"),
 
     # ---- on the panel: the launch is right and the PICTURE is wrong -----------------------------------------------
     m("panel.intensity-row-lights-another", "panel", MODAL,
