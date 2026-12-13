@@ -478,7 +478,10 @@ namespace CosmicShore.Tests
         public void TheShapeshiftersFlyOnTheStream()
         {
             int opted = 0;
-            foreach (var g in AssetDatabase.FindAssets("Shapeshifter t:FaunaConfigurationSO"))
+            // The configs the Shapeshifters cell spawns. The canonical Lifeforms copies are listed by no profile and
+            // carry no opt-in (author_shapeshifter_cell.py, the generated-asset audit's never-spawns rule).
+            foreach (var g in AssetDatabase.FindAssets("Shapeshifter t:FaunaConfigurationSO",
+                         new[] { "Assets/_SO_Assets/Cell Configs/Shapeshifter Cell" }))
             {
                 var cfg = AssetDatabase.LoadAssetAtPath<FaunaConfigurationSO>(AssetDatabase.GUIDToAssetPath(g));
                 if (!cfg || !cfg.FaunaPrefab || cfg.FaunaPrefab is not (ShapeshifterFauna or ShapeshifterColony)) continue;
