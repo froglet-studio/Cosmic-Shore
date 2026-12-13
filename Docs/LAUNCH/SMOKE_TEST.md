@@ -95,7 +95,10 @@ nobody picked a hull for draws no hull icon.
 both values (the eighth check, `ModeSmokeResult.FidelityFailure`; `RealPlayCompare`). The launch lists are compared
 seat by seat (entry i is AI seat i on the panel); the seated and reported AI are compared as a set, because the match
 and the end screen order them their own way. A stage that was never read fails the setup too. After Play Again the
-re-seated pilots are compared with the first match's (`rematch`).
+re-seated pilots are compared with the first match's (`rematch`). The `remembered` setup is also compared with the
+launch before it (`remembered`): the panel must re-open on that launch's intensity, seat count and the pilot's own
+team. Each AI's own level, an ally's picked hull and where a default AI seat stands are not remembered by design
+(`RestoreRememberedRoster`), so they are not compared.
 
 ### What it does not check
 
@@ -147,11 +150,12 @@ that lists no mismatch while its stages differ still fails. Its self-test holds 
 setup passes; nine spoiled ones fail and name their field (the panel showed intensity 4 and the match ran 1; the end
 screen put an AI on another team; an AI shown Hard seated Easy; ...).
 
-**How long:** not measured in Unity yet. On Amoebius a setup takes 50 to 180 real seconds with three players at once
-(the quick set: 12 setups in 7 minutes). In Unity each setup is a Play session from Bootstrap at time scale 4, so
-expect the plain smoke's one to three minutes each: about half an hour for the quick set, and several hours for the
-full set (91 cards x 4 setups on 2026-12-13). Run the quick set on a change to the launch panel, the full set
-overnight.
+**How long:** not measured in Unity yet. On Amoebius (a 4-core, 16 GB cloud machine, three players at once) a setup
+takes 35 to 220 real seconds, and one whose match never ends runs to the 600 game-second budget or the runner's
+420 s limit: the quick set took 7 minutes (12 setups), a card's four setups 6 to 11 minutes, so the whole roster
+(91 cards x 4 setups on 2026-12-13) is about six hours there. In Unity each setup is a Play session from Bootstrap at
+time scale 4, so expect the plain smoke's one to three minutes each: about half an hour for the quick set, and a
+night for the full set. Run the quick set on a change to the launch panel, the full set overnight.
 
 ### Without Unity: the same run on Amoebius
 
@@ -166,8 +170,10 @@ python3 Tools/Launch/realplay_amoebius.py --set full  --out Logs/ModeFidelityAmo
 python3 Tools/Launch/smoke_report.py fidelity Logs/ModeFidelityAmoebius
 ```
 
-One fresh headless player per setup, one throwaway profile per card, offline. A player uses about 3.3 GB, so three at
-once on a 16 GB machine. A mismatch Amoebius shows is in the game's own code path (the same `Assets/_Scripts`) and is
+One fresh headless player per setup, one throwaway profile per card, offline. A player uses 3.3 to 4 GB, so three at
+once on a 16 GB machine (four ran out of memory). `--modes A,B,C` plays named cards; `summary.json` is rewritten after
+every card, and `--collect` rebuilds it from a stopped run's raw results. A setup that passes the runner's time limit
+is ended with `fidelity stop`, so the stages it had read are still recorded. A mismatch Amoebius shows is in the game's own code path (the same `Assets/_Scripts`) and is
 worth a look; a pass there is not a Unity pass (scene loading, uGUI and Netcode are the engine's own).
 
 ### Adding a card

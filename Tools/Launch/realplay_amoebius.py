@@ -177,6 +177,15 @@ def play_setup(card, setup, label, seed, rematch, cfg, out_dir, port, profile, t
                 except OSError:
                     pass
                 fault = "the setup did not finish within %d s (%s)" % (timeout, phase)
+                # Ask the game to end the run: it writes the stages it had already read.
+                try:
+                    _control(port, "do", "console fidelity stop")
+                    for _ in range(40):
+                        if os.path.exists(out):
+                            break
+                        time.sleep(0.5)
+                except OSError:
+                    pass
             else:
                 time.sleep(1.0)
     finally:
@@ -242,9 +251,12 @@ def main():
     ap.add_argument("--jobs", type=int, default=2, help="cards played at once")
     ap.add_argument("--port", type=int, default=47810, help="first control port")
     ap.add_argument("--timeout", type=int, default=420, help="real seconds one setup may take")
+    ap.add_argument("--collect", action="store_true",
+                    help="play nothing: rebuild summary.json from the raw results already under --out (a run that "
+                         "was stopped); a setup with no result is listed as not_run")
     args = ap.parse_args()
 
-    if not os.path.exists(PLAYER):
+    if not args.collect and not os.path.exists(PLAYER):
         print("no Amoebius player at %s - build it: dotnet build Port/src/CosmicShore.Player" % PLAYER, file=sys.stderr)
         return 2
     cfg = read_config()
@@ -281,8 +293,42 @@ def main():
                                      "status": "skipped", "skipReason": cfg["excluded"][card["modeId"]],
                                      "setup": setup, "setupLabel": label, "seed": seed, "fidelity": {"ran": False}})
 
+    def write_summary(done):
+        """The run so far, rewritten after every card (a stopped run leaves what finished)."""
+        played = [e for card in playable for e in done.get(card["mode"], [])]
+        pending = [{"mode": card["mode"], "modeId": card["modeId"], "scene": card["scene"], "status": "not_run",
+                    "setup": setup, "setupLabel": label, "seed": seed, "fidelity": {"ran": False}}
+                   for card in playable if card["mode"] not in done
+                   for setup, label, seed, _ in setups_for(cfg, card, args.set, randoms)]
+        out = dict(summary, modes=summary["modes"] + played + pending,
+                   finishedAt=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   wallSeconds=round(time.time() - started, 1))
+        for e in played:
+            with open(os.path.join(out_dir, "modes", "%s.%s.json" % (e["mode"], e["setupLabel"])), "w", encoding="utf-8") as fh:
+                json.dump(e, fh, indent=2)
+        with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
+            json.dump(out, fh, indent=2)
+        return out
+
     started = time.time()
     done = {}
+    if args.collect:
+        for card in playable:
+            entries = []
+            for setup, label, seed, rematch in setups_for(cfg, card, args.set, randoms):
+                raw = os.path.join(out_dir, "raw", "%s.%s.json" % (card["mode"], label))
+                if not os.path.exists(raw):
+                    continue
+                with open(raw, encoding="utf-8") as fh:
+                    data = json.load(fh)
+                wall = float((data.get("result") or {}).get("wallSeconds", 0))
+                entries.append(entry_for(card, setup, label, seed, rematch, cfg, data, None, wall))
+            if len(entries) == len(setups_for(cfg, card, args.set, randoms)):
+                done[card["mode"]] = entries
+        out = write_summary(done)
+        print("[realplay] collected %d setup(s) of %d card(s); %d card(s) not finished -> %s" % (
+            sum(len(v) for v in done.values()), len(done), len(playable) - len(done), out_dir))
+        return 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
         futures = {pool.submit(run_card, card, args.set, randoms, cfg, out_dir, args.port + i, args.timeout, stamp): card
                    for i, card in enumerate(playable)}
@@ -290,22 +336,14 @@ def main():
             card = futures[future]
             entries = future.result()
             done[card["mode"]] = entries
+            write_summary(done)
             for e in entries:
                 f = e["fidelity"]
                 print("[realplay] %-22s %-10s %5.0fs  %s" % (
                     e["mode"], e["setupLabel"], e["wallSeconds"],
                     e["harnessFault"] or ("%d mismatch(es)" % len(f.get("mismatches", [])) if f.get("ran") else "not recorded")),
                     flush=True)
-    for card in playable:
-        summary["modes"].extend(done.get(card["mode"], []))
-    summary["finishedAt"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    summary["wallSeconds"] = round(time.time() - started, 1)
-    for e in summary["modes"]:
-        if e.get("status") != "skipped":
-            with open(os.path.join(out_dir, "modes", "%s.%s.json" % (e["mode"], e["setupLabel"])), "w", encoding="utf-8") as fh:
-                json.dump(e, fh, indent=2)
-    with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
-        json.dump(summary, fh, indent=2)
+    summary = write_summary(done)
 
     bad = [e for e in summary["modes"] if e.get("status") != "skipped" and
            (e["harnessFault"] or not e["fidelity"].get("ran") or e["fidelity"].get("mismatches"))]

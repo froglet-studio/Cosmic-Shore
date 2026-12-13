@@ -112,6 +112,20 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void TheRememberedSetup_MustReopenOnTheLastLaunchsIntensitySeatsAndTeam()
+        {
+            var last = Stage(3, "Gold", "Ruby/Hard", "Jade/Easy", "Gold/Easy");
+            var found = new List<RealPlayMismatch>();
+            RealPlayCompare.DiffRemembered(last, Stage(3, "Gold", "Ruby/Medium", "Jade/Medium", "Gold/Medium"), found);
+            Assert.IsEmpty(found, "each AI's own level is not remembered by design, so it is not compared");
+
+            RealPlayCompare.DiffRemembered(last, Stage(1, "Jade", "Ruby/Medium", "Jade/Medium"), found);
+            Assert.IsTrue(found.Exists(m => m.stage == "remembered" && m.field == "intensity"));
+            Assert.IsTrue(found.Exists(m => m.stage == "remembered" && m.field == "seatCount"), "a seat was lost");
+            Assert.IsTrue(found.Exists(m => m.stage == "remembered" && m.field == "humans[0].domain"));
+        }
+
+        [Test]
         public void ASmokeEntryWithAMismatch_Fails_AndNamesCardSetupAndSeed()
         {
             var entry = new ModeSmokeResult

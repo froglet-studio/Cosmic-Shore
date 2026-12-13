@@ -11,6 +11,7 @@
 // DiagnosticsHUD's command registry does not exist there either.
 //
 //   fidelity                              the run in progress, or the last one's outcome
+//   fidelity stop                         end the run in progress; what it read so far is still written
 //   fidelity <Mode> default <out.json>    open the card, touch nothing, press Start
 //   fidelity <Mode> <seed> <out.json>     that many seeded presses on the panel first
 //       then any of:  rematch   steps=<n>   scale=<timeScale>   budget=<game seconds>
@@ -34,6 +35,8 @@ namespace CosmicShore.RealPlay
         public static string Handle(string[] args)
         {
             if (args == null || args.Length == 0) return RealPlayHost.Status;
+            if (args.Length == 1 && args[0].Equals("stop", StringComparison.OrdinalIgnoreCase))
+                return RealPlayHost.Stop("stopped from outside (the runner's own time limit)") ? "stopping" : "idle";
             if (args.Length < 3) return "usage: fidelity <Mode> <default|seed> <out.json> [rematch] [steps=n] [scale=x] [budget=s]";
             if (!Enum.TryParse(args[0], true, out GameModes mode)) return $"no mode '{args[0]}'";
 

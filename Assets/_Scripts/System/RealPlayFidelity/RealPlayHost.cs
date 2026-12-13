@@ -50,6 +50,14 @@ namespace CosmicShore.RealPlay
             return true;
         }
 
+        /// <summary>Ends the run in progress where it is; what it read so far is written as usual. False when idle.</summary>
+        public static bool Stop(string why)
+        {
+            if (!IsRunning) return false;
+            s_current._run.Abort(Time.realtimeSinceStartup, why);
+            return true;
+        }
+
         void OnEnable() => Application.logMessageReceived += OnLog;
         void OnDisable() => Application.logMessageReceived -= OnLog;
 
