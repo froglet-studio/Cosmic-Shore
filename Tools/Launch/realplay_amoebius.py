@@ -36,7 +36,9 @@ Needs the player built first (.NET 10; Port/CLAUDE.md):
 
 One card's setups run in order in ONE fresh profile (default, the randoms, then "remembered": the card opened once
 more and started untouched), so the remembered setup really is what the earlier launches left. Cards run in parallel
-(--jobs), each with a profile and a port of its own. It never starts an online game (COSMIC_SHORE_NET=off).
+(--jobs), each with a profile and a port of its own (one port a card, from --port upwards; a second run on the same
+machine needs another --port, and the runner refuses to start on a port something already answers on). It never starts
+an online game (COSMIC_SHORE_NET=off).
 
 What Amoebius is and is not: the same Assets/_Scripts compiled against Froglet's own engine. A mismatch it shows is in
 the game's code path and is worth a look; a pass is not a Unity pass (the scene and prefab loading, uGUI and Netcode
@@ -54,6 +56,7 @@ import json
 import os
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import time
@@ -151,6 +154,16 @@ def _control(port, cmd, arg="", timeout=20):
     data = json.dumps({"cmd": cmd, "arg": arg}).encode()
     with urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:%d/" % port, data=data), timeout=timeout) as r:
         return json.loads(r.read().decode() or "{}")
+
+
+def port_in_use(port):
+    """True when something already answers on a control port. Two runs on one machine that share a port share a
+    player: it takes both runs' commands, and both runs fail with "the player exited before the setup finished"."""
+    try:
+        with socket.create_connection(("127.0.0.1", port), timeout=0.5):
+            return True
+    except OSError:
+        return False
 
 
 def play_setup(card, setup, label, seed, rematch, cfg, out_dir, port, profile, timeout):
@@ -333,6 +346,15 @@ def self_test():
     other = entry_for(card, "default", "default", 0, False, fast, d, None, 50.0)
     if "90 game seconds" not in other["failure"]:
         problems.append("a match that is not a race: reported against %s" % other["failure"])
+    # A control port another run's player holds is seen before anything is started.
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
+        listener.bind(("127.0.0.1", 0))
+        listener.listen(1)
+        taken = listener.getsockname()[1]
+        if not port_in_use(taken):
+            problems.append("a control port something listens on was read as free")
+    if port_in_use(taken):
+        problems.append("a control port nothing listens on was read as in use")
     # --share: N machines given 1/N .. N/N play every card exactly once between them.
     names = ["card%d" % i for i in range(91)]
     for n in (1, 2, 3, 7):
@@ -476,6 +498,15 @@ def main():
             summary["modes"].append({"mode": card["mode"], "modeId": card["modeId"], "scene": card["scene"],
                                      "status": "skipped", "skipReason": cfg["excluded"][card["modeId"]],
                                      "setup": setup, "setupLabel": label, "seed": seed, "fidelity": {"ran": False}})
+
+    if not args.collect:
+        busy = [args.port + i for i in range(len(playable)) if port_in_use(args.port + i)]
+        if busy:
+            print("control port%s %s%s already in use: is another run playing on this machine? This run needs ports "
+                  "%d to %d (one a card, from --port upwards); give it its own with --port."
+                  % ("s" if len(busy) > 1 else "", ", ".join(str(b) for b in busy[:6]), " ..." if len(busy) > 6 else "",
+                     args.port, args.port + len(playable) - 1), file=sys.stderr)
+            return 2
 
     def write_summary(done):
         """The run so far, rewritten after every card (a stopped run leaves what finished)."""

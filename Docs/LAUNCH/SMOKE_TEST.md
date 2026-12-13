@@ -239,8 +239,11 @@ once on a 16 GB machine (four ran out of memory). `--modes A,B,C` plays named ca
 every card, and `--collect` rebuilds it from a stopped run's raw results. `--share K/N` plays the K-th of N equal
 shares of the cards (every N-th card), so N machines given `1/N` to `N/N` play every card once between them; each
 machine judges its own folder (`arcade_fidelity.py` takes the same flag). A setup that passes the runner's time limit
-is ended with `fidelity stop`, so the stages it had read are still recorded. A mismatch Amoebius shows is in the game's own code path (the same `Assets/_Scripts`) and is
-worth a look; a pass there is not a Unity pass (scene loading, uGUI and Netcode are the engine's own).
+is ended with `fidelity stop`, so the stages it had read are still recorded. Each card's player listens on a control
+port of its own, counted up from `--port` (47810): a second run on the same machine needs another `--port`, and the
+runner refuses to start on a port something already answers on (two runs that share a port share a player, and both
+fail). A mismatch Amoebius shows is in the game's own code path (the same `Assets/_Scripts`) and is worth a look; a
+pass there is not a Unity pass (scene loading, uGUI and Netcode are the engine's own).
 
 ### Adding a card
 
