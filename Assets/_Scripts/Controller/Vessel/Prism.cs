@@ -159,7 +159,7 @@ namespace CosmicShore.Gameplay
 
             if (_authoredColliderSizeCached)
             {
-                centerLocal = blockCollider != null ? blockCollider.center : Vector3.zero;
+                centerLocal = AuthoredColliderCenter;
                 semiAxesLocal = _authoredColliderSize * (0.5f * OctahedronMeshGenerator.CIRCUMSCRIBING_SCALE);
                 return true;
             }
@@ -184,7 +184,7 @@ namespace CosmicShore.Gameplay
         {
             if (_authoredColliderSizeCached)
             {
-                centerLocal = blockCollider != null ? blockCollider.center : Vector3.zero;
+                centerLocal = AuthoredColliderCenter;
                 halfExtentsLocal = _authoredColliderSize * 0.5f;
                 return true;
             }
@@ -404,6 +404,7 @@ namespace CosmicShore.Gameplay
             {
                 _authoredColliderSize = blockCollider.size;
                 _authoredColliderSizeCached = true;
+                CacheAuthoredColliderCenter();
             }
 
             scaleAnimator.GrowthRate = growthRate;
@@ -1083,6 +1084,8 @@ namespace CosmicShore.Gameplay
             // Pool-reuse safety: restore authored BoxCollider.size so a prior life cannot leak
             // an inflated size into the next instance.
             if (blockCollider && _authoredColliderSizeCached) blockCollider.size = _authoredColliderSize;
+            // A prior life's contact glide (Prism.ContactGlide.cs) must not leave the box off its transform.
+            EndContactGlide();
 
             StopAllCoroutines();
         }

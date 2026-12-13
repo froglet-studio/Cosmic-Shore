@@ -31455,6 +31455,23 @@ element budding to a cap of seven (spacing exact, 0 B a frame); `unity_refcompil
 - [ ] Multiplayer, if to hand: a bud appears on every peer at the same place and the same turn.
 - [ ] Judge `lapsPerBud` (4) and `budGapEdges` (1.2) in `Resources/BreathingCrystalConfig.asset`.
 
+## 🔴 Gliding struts: vessels hit the picture, projectiles and fauna the destination (2026-12-13, claude/quasicrystal-glide-collision, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-13 (`Docs/ECOSYSTEM.md` 37.18): while a breathing crystal's or breathing colony's strut glides, its transform and
+spatial index are at the destination (projectiles, explosions and fauna meet it there) and the BoxCollider's centre and the shield
+shell follow the picture (vessels and skimmers meet it where it is drawn). `PrismContactGlide` drives it; `quasicages glide on|off`
+switches it. Verified outside Unity only: five edit-mode tests (PrismContactGlideTests) hold the curve against the shader's;
+`unity_refcompile` clean for every changed file. Never run in the editor.
+- [ ] Run PrismContactGlideTests (five) in the Test Runner: all pass.
+- [ ] Quasicrystal Lab, upper ring, `breathe`/`quasicages` running. Select a gliding strut in the Scene view with Gizmos on: its green BoxCollider wire moves with the strut's picture and ends on it. When nothing glides, every strut's box is centred on it (pick a few).
+- [ ] Fly an unshielded vessel (Squirrel or Sparrow) through the path a strut is gliding along: it hits the strut mid-glide (destroyed or consumed as for a standing strut). Then fly through the empty destination slot while the strut is still on its way: no hit there.
+- [ ] Same with a SHIELDED gliding strut (Mass or Space colony): the shield contact happens at the picture, not at the destination.
+- [ ] Shoot a gliding strut's DESTINATION with a projectile vessel: the strut dies (the agreed cheat). Shooting the picture mid-glide may miss; that is expected.
+- [ ] A creature grazing the crystal eats gliding struts at their destination; nothing errors.
+- [ ] `quasicages glide off`: boxes sit at the destination from the first frame of every glide (as before); `quasicages glide on` restores the follow. `quasicages glide` reports how many are gliding.
+- [ ] Destroy a strut mid-glide, and let the pool reuse it elsewhere: its box is centred on it in its new life.
+- [ ] Profiler, all four upper colonies grown and a breathing crystal cell: PrismContactGlide.Tick cost and 0 B GC a frame.
+
 ## 🔴 Breathing colony: the shipped quasicrystal flora with cage states and hops (2026-12-12, cece/upbeat-fermat-ex7sws, NOT RUN IN EDITOR)
 
 Garrett, 2026-12-12 (`Docs/ECOSYSTEM.md` 37.17): the shipped quasicrystal colony, opted in by `Variant.QuasicrystalCageBreath`, takes its
@@ -31471,7 +31488,7 @@ QuasicrystalCageBreathTests; `unity_refcompile` clean for every changed file.
 - [ ] THE SPINDLE: only the prism moves. While a strut is away its spindle limb stays at the home edge. Say whether an empty limb is visible and whether it reads as wrong; if it does, the fix is to hide or carry the limb.
 - [ ] No gap is filled behind a hop: growth never lays a strut on a place whose strut is away (watch a young colony that is still growing).
 - [ ] Shoot a strut that is away: its hop still comes home with three, and the plant regrows the fourth at home once the dead strut's limb has faded.
-- [ ] Ride a hop with the Urchin: the collider is at the destination from the first frame of the glide (as for the breathing crystal). Note what the ride feels like when the strut under you leaves.
+- [ ] Ride a hop with the Urchin: since 2026-12-13 the box a vessel touches follows the strut's picture during the glide (see "Gliding struts: vessels hit the picture" below). Note what the ride feels like when the strut under you leaves.
 - [ ] `quasicages`: plausible counts. `quasicages off`: within about ten seconds no hops are out and every strut is on the lattice; cage states stay. `quasicages on` / `auto` resume.
 - [ ] Profiler, all four upper colonies grown: QuasicrystalCageBreath.Tick, and the cost of the shield and danger changes it causes (simulated at 55 to 200 state changes a second for one 45-plant colony, 11 hops a second). GC alloc 0 B a frame once grown. If it is too much, `secondsPerHop`, `maxHopsPerFrame` and `maxStateChangesPerFrame` in `Resources/QuasicrystalCageBreathConfig.asset` are the dials.
 - [ ] Packed births: the upper colonies fill in from the founder as one solid crystal; the lower ones scatter as before.
