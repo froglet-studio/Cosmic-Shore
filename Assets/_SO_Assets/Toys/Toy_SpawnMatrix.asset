@@ -228,6 +228,42 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 17fb0fcc69883cad7b8b53d40f8baf4d, type: 2}
     - {fileID: 11400000, guid: 4f08610c6faddd72ade20e60cf99ac3a, type: 2}
     - {fileID: 11400000, guid: 38e2e27838c11efe85ba93bc7f3b5e40, type: 2}
+  - Name: Swift
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4c28e04e27f1ddd7f7e4e3c3cefbf823, type: 2}
+    - {fileID: 11400000, guid: 9b88530c37c3407873d9bd66f0d2d115, type: 2}
+    - {fileID: 11400000, guid: 921ab84d0b9552f98f5a7a622dbacc91, type: 2}
+    - {fileID: 11400000, guid: b73f085162bbb0bfb2a3aaed0982030c, type: 2}
+  - Name: Dragonfly
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2c9c790b4e1de6e032e6080358b3d118, type: 2}
+    - {fileID: 11400000, guid: 2ba2ffd540245f159395a454d810e9ba, type: 2}
+    - {fileID: 11400000, guid: 9410b9265c2b4a32a5c5cad39bafa032, type: 2}
+    - {fileID: 11400000, guid: a3ec550203b4428ddab87a1cb992e324, type: 2}
+  - Name: Spindle Swifts
+    ElementConfigs:
+    - {fileID: 11400000, guid: 64b2429eefde1f8e20b6cd26af03d6c9, type: 2}
+    - {fileID: 11400000, guid: b0d5051e081dd4ec87e62e3a37883298, type: 2}
+    - {fileID: 11400000, guid: bffac236819f90909cac169d776515ce, type: 2}
+    - {fileID: 11400000, guid: 5dbd6897287651a45986421f36b5b64e, type: 2}
+  - Name: Kite Tail
+    ElementConfigs:
+    - {fileID: 11400000, guid: 62cd6c4fa2f03803e09c5e64beffebc9, type: 2}
+    - {fileID: 11400000, guid: e433ef0ceccdb1108744f0da4a8fd653, type: 2}
+    - {fileID: 11400000, guid: 4deb5029247b75e144deed5ec3545cf6, type: 2}
+    - {fileID: 11400000, guid: 07141ab58dd2c87946ccd03a496ef740, type: 2}
+  - Name: Hourglass Swarm
+    ElementConfigs:
+    - {fileID: 11400000, guid: 360c66eeed27cbe2b4ab1f9f2623a3f8, type: 2}
+    - {fileID: 11400000, guid: d5e998103f508ab60835aa2d0135c402, type: 2}
+    - {fileID: 11400000, guid: 1dbb775eebccc6779e725ea16d799fac, type: 2}
+    - {fileID: 11400000, guid: 33352e04bbba3b7df05b9fd37731dfa8, type: 2}
+  - Name: Flashburst
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4f283c9c8694f4fa2b21d609cc8ab861, type: 2}
+    - {fileID: 11400000, guid: ad024ff350e5d554b1d65f6146f0d19f, type: 2}
+    - {fileID: 11400000, guid: d5d958b408c7b0032a1a7f33ea7b1c81, type: 2}
+    - {fileID: 11400000, guid: 5e3b26ef9aa81c6fe8537fc375ac5a20, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -550,6 +586,18 @@ MonoBehaviour:
     Description: "A teardrop drifter held between two enormous sideways feelers; it hangs still, then jumps. Untested: each element is its own body."
   - Species: Tern
     Description: "A long-reach grazer that is all wing and fine lattice: four long swept wings and a forked tail. Untested: each element is its own body."
+  - Species: Swift
+    Description: "The sprinter of a murmuration: a short cigar of light with three crescent blades and a forked tail. Untested."
+  - Species: Dragonfly
+    Description: "A tandem-winged darter: four glassy vanes across a bright hub and a long straight tail. It hangs, then dashes. Untested."
+  - Species: Spindle Swifts
+    Description: "A flock of swifts in twin whirlpools spinning against each other, trading birds through the waist. Release several."
+  - Species: Kite Tail
+    Description: "A flock of dragonflies: a dense head chasing a lure and a long tail that replays the head's path. Release several."
+  - Species: Hourglass Swarm
+    Description: "A flock of terns that parts round a vessel like an hourglass, then pours back into one. Release several."
+  - Species: Flashburst
+    Description: "A school of QuadFish: a tight silver ball that bursts outward from a vessel, then snaps back. Release several."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

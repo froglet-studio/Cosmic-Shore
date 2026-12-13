@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc214ae6f57498605137719a7eac1069, type: 3}
+  m_Name: SpindleSwifts MurmurationDataSO
+  m_EditorClassIdentifier:
+  detectionRadius: 82.14
+  separationRadius: 60.86
+  consumeRadius: 32
+  behaviorUpdateRate: 2
+  separationWeight: 8
+  goalWeight: 1.5
+  minSpeed: 20.4
+  maxSpeed: 34
+  rotationLerpSpeed: 6
+  feedingClusterRadius: 9.6
+  attackRange: 12.8
+  flock:
+    Rule: 0
+    K: 8
+    WAlign: 0.5
+    WCoh: 0.2
+    WSep: 1.5
+    SepR: 1
+    V0: 2
+    VRelax: 0.5
+    MaxAcc: 4
+    Noise: 0.3
+    WRoost: 0
+    RoostR: 25
+    WHome: 0
+    Dt: 0.1
+    D: 8.0769
+    R0: 5.2265
+    WTan: 1.3972
+    WRad: 0.6895
+    WFlat: 0.3
+    PSwap: 0.427
+    Gate: 2.231
+    SwapCooldown: 40
+    HeadFrac: 0.15
+    WLure: 3
+    LureR: 14
+    WPath: 1.5
+    WAlignHead: 1.2
+    SpeedDrop: 0.1
+    WVrel: 0.5
+    HeadCoh: 1.5
+    WChain: 0.8
+    MaxLag: 140
+    ChainW: 8
+    AlarmR: 12
+    LobeL: 8
+    WLobe: 1.5
+    WSqueeze: 0.6
+    WMerge: 0.6
+    WStrike: 0.8
+    StrikeR: 4
+    SenseR: 18
+    PredW: 5.84
+    PredR: 9.08
+    Burst: 6
+    BurstDecay: 0.6
+  unitScale: 28
+  roostDrift: 6
+  agility: 3
+  forageBelow: 0.35
+  reactsToVessels: 0
+  vesselRadius: 15

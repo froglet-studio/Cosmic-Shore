@@ -375,6 +375,12 @@ namespace CosmicShore.Gameplay
         /// <summary>The stomach's current contents in prism volume (0 before the creature comes alive).</summary>
         public float StomachVolume => _stomachLive ? _stomach.Level(Time.time) : 0f;
 
+        /// <summary>How full the stomach is, 0..1 (1 before the creature comes alive, and for one that never starves). A
+        /// murmuration member this hungry leaves its flock to forage (<see cref="MurmurationDataSO.ForageBelow"/>).</summary>
+        public float StomachShare => _stomachLive && _stomach.Metabolism > 0f && _stomach.Capacity > 0f
+            ? Mathf.Clamp01(_stomach.Level(Time.time) / _stomach.Capacity)
+            : 1f;
+
         /// <summary>
         /// The meal a predator took from this creature in its last successful <see cref="Predated"/>: its stomach plus
         /// its body (<see cref="BodyMealVolume"/>). The eater passes it to <see cref="NotifyFed(float)"/> - predation
