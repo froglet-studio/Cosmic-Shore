@@ -31700,3 +31700,18 @@ Urchin. Never run in the editor or on a device.
 - [ ] Space gyroid (crowded): the whole plant rides as a half-pipe, never guided flight on some prisms.
 - [ ] Set `railControl` Arc, `railCornerRound` 0, `surfaceRide` Marble, `volumeRide` Marble and `routeByPlant` off on the Urchin: the shipped rides return unchanged.
 - [ ] Profiler, half-pipe on a full gyroid and guided flight in a grown quasicrystal: GunVesselTransformer.Update cost, and 0 B GC a frame after the first second (guided flight caches each blob's bonds once).
+
+## 🔴 Murmurations cell: four approved flock rules on real creatures (2026-12-13, claude/murmuration-flocks-unity, NOT RUN IN EDITOR)
+
+Spindle Swifts (Swifts), Kite Tail (Dragonflies), Hourglass Swarm (Terns) and Flashburst (QuadFish), 24 of each, flown by
+`MurmurationCore` through `MurmurationFlock` from `LightFauna.Update` (Docs/MURMURATION_FAUNA.md). Verified outside Unity
+only: `unity_refcompile` clean for every changed file; `Tools/Build/murmuration_harness/run.sh` (the shipped core, all four
+rules at their card bars); `author_murmuration_cell.py --check`; `unity_port.py swift|dragonfly --check`.
+- [ ] Toy Box > Cell Selector > Murmurations: four flocks gather within a minute of the first fauna wave.
+- [ ] Spindle Swifts fly two side-by-side wheels turning opposite ways in a vertical plane, birds crossing through the waist.
+- [ ] Kite Tail: a tight head of dragonflies with a long tail that follows the head's path.
+- [ ] Fly through the Terns: they part into two lobes round you, then pour back into one after you pass.
+- [ ] Dive into the QuadFish ball: it bursts outward from you, then snaps back together.
+- [ ] A member that gets hungry leaves its flock to eat and rejoins; nobody starves en masse.
+- [ ] Possess a member with the Jewel Wasp: it answers the rider, and the flock carries on without it.
+- [ ] Profiler: Fauna.Murmuration.Step under 0.2 ms a frame for the four flocks, 0 B GC after the first second.
