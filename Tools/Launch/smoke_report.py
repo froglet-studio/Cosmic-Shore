@@ -221,17 +221,38 @@ def remembered_diff(last_shown: dict, reopened_shown: dict) -> list[dict]:
 
 
 def link_remembered(summary: dict) -> None:
-    """Give every 'remembered' entry the shown stage of its card's launch before it (`_lastShown`), once."""
+    """Give every 'remembered' entry the shown stage of its card's launch before it (`_lastShown`), once.
+
+    In the Unity run every setup of a card plays in one process, so a setup whose launch was never read never
+    pressed Start, and the launch before it still stands (ModeSmokeLauncher.CompareWithLastLaunch walks back the same
+    way). On Amoebius each setup is its own process: one that is killed after it pressed Start has saved its setup
+    and recorded nothing. There, when the setup played JUST before left no launch record, what the card last
+    launched with is not known: the entry is marked `_lastUnknown` and reported as not judged, never held to an
+    older launch (seen 2026-12-13: Undertow, a killed random setup on Intensity 3, and the re-opened card
+    "mismatched" the default setup's Intensity 1 before it)."""
     last: dict[str, dict] = {}
+    unknown: set[str] = set()
+    per_process = summary.get("engine") == "amoebius"
     for m in summary.get("modes") or []:
         if not isinstance(m, dict) or not str(m.get("setup") or ""):
             continue
         f = m.get("fidelity") if isinstance(m.get("fidelity"), dict) else {}
         mode = str(m.get("mode"))
-        if m.get("setup") == "remembered" and mode in last:
-            f["_lastShown"] = last[mode]
+        if m.get("setup") == "remembered":
+            if mode in unknown:
+                f["_lastUnknown"] = True
+            elif mode in last:
+                f["_lastShown"] = last[mode]
         if _bool(_stage(f, "launched"), "read"):
             last[mode] = _stage(f, "shown")
+            unknown.discard(mode)
+        elif per_process and m.get("status") not in (SKIPPED, NOT_RUN):
+            last.pop(mode, None)
+            unknown.add(mode)
+
+
+REMEMBERED_NOT_JUDGED = ("the setup played before it left no launch record, so the re-opened card could not be held "
+                         "to its last launch (play the card again)")
 
 
 def fidelity_failure(m: dict) -> str:
@@ -247,7 +268,7 @@ def fidelity_failure(m: dict) -> str:
     if not found and listed:
         found = [x for x in listed if isinstance(x, dict)]   # the engine saw one this tool's rules do not: still a failure
     if not found:
-        return ""
+        return (REMEMBERED_NOT_JUDGED if f.get("_lastUnknown") else "")
     x = found[0]
     return (f"{len(found)} fidelity mismatch(es); first: {x.get('stage')} {x.get('field')} is '{x.get('actual')}', "
             f"shown '{x.get('shown')}' (setup {m.get('setupLabel', '?')}, seed {_int(m, 'seed')})")
@@ -623,6 +644,15 @@ def _self_test_fidelity(good_mode: dict, summary: dict) -> list[str]:
     rtext, rbad = fidelity_report(rsum)
     if rbad != 1 or "remembered seatCount" not in rtext:
         problems.append("fidelity: a re-opened card that lost a seat was not named (remembered seatCount)")
+    # ...but only its last launch: when the setup played just before it left no record (a killed player), the
+    # re-opened card is not held to an older launch, and the setup is reported as not judged.
+    first, killed, reopened = setup(), setup(), setup(shown=stage(intensity=3), launched=stage(intensity=3),
+                                                      seated=stage(intensity=3), reported=stage(intensity=3))
+    killed.update(setupLabel="r1", harnessFault="the player exited before the setup finished (exit -9)", fidelity={"ran": False})
+    reopened.update(setup="remembered", setupLabel="remembered")
+    utext, ubad = fidelity_report(dict(summary, engine="amoebius", fidelity="full", modes=[first, killed, reopened]))
+    if "remembered intensity" in utext or ubad != 2 or "left no launch record" not in utext:
+        problems.append("fidelity: a re-opened card was held to an older launch after a setup that left no record")
     text, bad = fidelity_report(fsum)
     if bad != 1 or "seated intensity" not in text or "seed 33001" not in text:
         problems.append("fidelity: the report does not name the card, seed, stage and field")

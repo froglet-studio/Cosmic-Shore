@@ -20,15 +20,19 @@ the Arcade and Arena rosters with no Unity and no per-game code, so a new card i
   (`check_arcade_contract.py`, `Docs/Reports/ARCADE_CONTRACT.md`).
 - **matrix** (about 90 s for 91 cards): the card is opened on the real configure modal on the engine port, a player's
   presses (or none) are made, Start is pressed, and what the panel SHOWED = what was LAUNCHED = what was SEATED = what
-  the scoreboard REPORTS (`ArcadeLaunchFidelityMatrixTests`, `Docs/Reports/ARCADE_LAUNCH_FIDELITY.md`).
+  the scoreboard REPORTS; Play Again must seat the same match, and the card opened again must show what was last
+  launched (`ArcadeLaunchFidelityMatrixTests`, `Docs/Reports/ARCADE_LAUNCH_FIDELITY.md`).
 - **real play** (`--realplay`, minutes): the game is started headless on Amoebius and plays the card from the menu to
   the end screen, reading the panel's widgets, the vessels in the scene and the scoreboard's text
-  (`Tools/Launch/realplay_amoebius.py`, `Docs/LAUNCH/SMOKE_TEST.md` "The fidelity run"). The same run in Unity:
-  `FrogletTools > Build > Mode Smoke Test > Run Fidelity Quick Set`.
+  (`Tools/Launch/realplay_amoebius.py`, `Docs/LAUNCH/SMOKE_TEST.md` "The fidelity run",
+  `Docs/Reports/ARCADE_REALPLAY_FIDELITY.md`). A played setup is a MISMATCH, UNFINISHED (a stage was never read, most
+  often because the match did not reach its end screen: not a pass) or clean; errors a match logged are listed and do
+  not change the verdict. The same run in Unity: `FrogletTools > Build > Mode Smoke Test > Run Fidelity Quick Set`,
+  and `--only realplay --played <its -smokeOut folder>` judges that run with the same rules.
 
 `--card <Mode>` checks one card; a mismatch prints the card, the setup, its seed and the field, and the same arguments
-reproduce it. Exit 0 clean, 1 a finding or mismatch, 2 a layer could not run. A pass on the engine port is not a Unity
-pass.
+reproduce it. Exit 0 clean, 1 a finding or mismatch, 2 a layer could not run or a played setup did not finish. A pass
+on the engine port is not a Unity pass.
 
 ### Build & CI
 

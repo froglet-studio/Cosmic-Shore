@@ -10,6 +10,7 @@
     python3 Tools/Build/arcade_fidelity.py --card Slingshot --realplay   # ...and PLAY that card (about 5 minutes)
     python3 Tools/Build/arcade_fidelity.py --realplay         # ...and play the six quick cards (about 10 minutes)
     python3 Tools/Build/arcade_fidelity.py --realplay full    # ...and play every card, four setups each (hours)
+    python3 Tools/Build/arcade_fidelity.py --only realplay --played Logs/ModeFidelity   # judge a run already played
     python3 Tools/Build/arcade_fidelity.py --table            # a row for every card, not only the ones with a finding
     python3 Tools/Build/arcade_fidelity.py --json out.json    # the per-card result, for a report or another tool
 
@@ -31,19 +32,25 @@ WHAT IT ANSWERS (Yash, 2026-12-13: "Whatever is there in the config panel should
                 (the engine port under Port/), one player a setup, and plays itself from the real menu and launch
                 panel to the end screen (`Tools/Launch/realplay_amoebius.py`, Docs/LAUNCH/SMOKE_TEST.md "The fidelity
                 run"): the panel's WIDGETS, the launch data, the vessels in the loaded scene and the scoreboard's
-                TEXT must agree. One to four minutes a setup; `smoke_report.py fidelity` judges the result again.
+                TEXT must agree. One to four minutes a setup; the report tool's own copy of the rules
+                (`smoke_report.py`) judges each setup. A setup is one of three things here: a MISMATCH (a stage
+                differs from what the panel showed: exit 1), UNFINISHED (a stage was never read, most often
+                because the match did not reach its end screen: exit 2, never a pass), or clean. Errors a match
+                LOGGED are listed under the card and do not change the verdict: whether a match is healthy is
+                the mode smoke test's question (`smoke_report.py check`), not this one's.
                 A pass on Amoebius is not a Unity pass: the same run in Unity is in that document.
 
 A card is covered by every layer the day it is added to `ArcadeGames.asset` or `ArenaGames.asset`: no layer holds
 per-game code.
 
 Exit code: 0 every layer that ran is clean; 1 a new contract finding, a launch mismatch or a real-play mismatch;
-2 a layer could not run (no .NET 10 SDK, a build error, a missing file). A layer that did not run is never reported
-as a pass.
+2 a layer could not run (no .NET 10 SDK, a build error, a missing file) or a real-play setup did not finish. A layer
+that did not run, and a setup whose end screen was never read, are never reported as a pass.
 """
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import re
@@ -67,6 +74,7 @@ MATRIX_SUITES = [
     "Assets/_Scripts/Tests/Editor/ConfigureShownDefaultsTests.cs",
     "Assets/_Scripts/Tests/Editor/LaunchDomainLockTests.cs",
     "Assets/_Scripts/Tests/Editor/PlacedAIDomainTests.cs",
+    "Assets/_Scripts/Tests/Editor/RealPlayCompareTests.cs",              # the real-play layer's verdict, with its controls
 ]
 
 REALPLAY = "Tools/Launch/realplay_amoebius.py"
@@ -81,7 +89,11 @@ TRX_NS = {"t": "http://microsoft.com/schemas/VisualStudio/TeamTest/2010"}
 CARD_LINE = re.compile(r"^(\w+): (\d+) setups, (\d+) launches checked, (\d+) Starts held")
 CARD_CASE = re.compile(r'^(?:Arcade|Arena)Card_\w+\((-?\d+),"([^"]+)"\)$')
 
-OK, FAILED, NOT_RUN = "OK", "FAILED", "NOT RUN"
+OK, FAILED, NOT_RUN, INCOMPLETE = "OK", "FAILED", "NOT RUN", "INCOMPLETE"
+
+# How a real-play mismatch reads: the two readings its stage compares.
+PLAY_STAGES = {"launched": "SHOWN -> LAUNCHED", "seated": "SHOWN -> SEATED", "reported": "SHOWN -> REPORTED",
+               "rematch": "SEATED -> PLAY AGAIN", "remembered": "LAST LAUNCH -> RE-OPENED"}
 
 
 def norm(text: str) -> str:
@@ -245,6 +257,19 @@ def run_matrix(args, roster: list[str]) -> dict:
 # ---- layer 3: real play on Amoebius ---------------------------------------------------------------------------
 
 def run_realplay(args, contract: dict) -> dict:
+    by_mode = {c["mode"]: name for name, c in contract["cards"].items() if not c["shared"] and c.get("mode")}
+    started = time.time()
+    if args.played:
+        # A run that was already played (this tool's own, another machine's, or the Unity batchmode run's
+        # -smokeOut): nothing is built or played, the same rules judge its summary.json.
+        if not (REPO / REALPLAY_REPORT).exists():
+            return {"status": NOT_RUN, "why": "missing: " + REALPLAY_REPORT, "cards": {}}
+        out = Path(args.played).expanduser().resolve()
+        summary = out / "summary.json" if out.is_dir() else out
+        if not summary.exists():
+            return {"status": NOT_RUN, "cards": {}, "why": f"no summary.json at {args.played}"}
+        return judge_realplay(args, summary, by_mode, started, str(summary.parent), "")
+
     missing = [f for f in (REALPLAY, REALPLAY_REPORT, PLAYER_PROJECT) if not (REPO / f).exists()]
     if missing:
         return {"status": NOT_RUN, "why": "missing: " + ", ".join(missing), "cards": {}}
@@ -258,7 +283,6 @@ def run_realplay(args, contract: dict) -> dict:
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
     log = work / "run.log"
-    started = time.time()
     with open(log, "w") as fh:
         build = subprocess.run(["dotnet", "build", PLAYER_PROJECT, "-v", "q", "-nologo"], cwd=REPO, env=env,
                                stdout=fh, stderr=subprocess.STDOUT)
@@ -267,7 +291,6 @@ def run_realplay(args, contract: dict) -> dict:
         return {"status": NOT_RUN, "cards": {}, "log": str(log),
                 "why": f"the Amoebius player did not build (exit {build.returncode}); the end of {log}:\n{tail}"}
 
-    by_mode = {c["mode"]: name for name, c in contract["cards"].items() if not c["shared"] and c.get("mode")}
     command = [sys.executable, REALPLAY, "--set", args.realplay, "--out", str(work / "out"), "--jobs", str(jobs_for(args))]
     if args.card:
         command += ["--modes", ",".join(by_mode)]
@@ -278,38 +301,90 @@ def run_realplay(args, contract: dict) -> dict:
         tail = "\n".join(log.read_text(errors="replace").splitlines()[-15:])
         return {"status": NOT_RUN, "cards": {}, "log": str(log),
                 "why": f"the real-play run could not start (exit {played.returncode}); the end of {log}:\n{tail}"}
-    # The second judge: the same facts, compared again by the report tool's own copy of the rules.
-    judged = subprocess.run([sys.executable, REALPLAY_REPORT, "fidelity", str(work / "out")], cwd=REPO,
-                            capture_output=True, text=True)
+    return judge_realplay(args, summary, by_mode, started, str(work / "out"), str(log))
+
+
+def judge_realplay(args, summary: Path, by_mode: dict, started: float, out: str, log: str) -> dict:
+    """Every setup of a played run, sorted into mismatch, unfinished and clean (and what it logged)."""
+    data = json.loads(summary.read_text())
+    wanted = set(by_mode) if args.card else None
+    judge = load_judge()
+    judge.link_remembered(data)        # a "remembered" setup is held to the launch before it
 
     cards, setups, skipped = {}, 0, []
-    for entry in json.loads(summary.read_text())["modes"]:
+    for entry in data["modes"]:
+        if wanted is not None and entry["mode"] not in wanted:
+            continue                           # --card with --played: the other cards of that run are not asked about
         name = by_mode.get(entry["mode"], entry["mode"])
         if entry.get("status") == "skipped":
             if name not in skipped:
                 skipped.append(name)
             continue
         setups += 1
-        row = cards.setdefault(name, {"setups": 0, "seconds": 0.0, "problems": []})
+        row = cards.setdefault(name, {"setups": 0, "seconds": 0.0, "mismatches": [], "unfinished": [], "logged": []})
         row["setups"] += 1
         row["seconds"] = round(row["seconds"] + float(entry.get("wallSeconds") or 0), 1)
         fidelity = entry.get("fidelity") or {}
         label = f"{entry.get('setupLabel')}" + (f", seed {entry['seed']}" if entry.get("seed") else "")
+
+        # 1. Mismatches: the report tool's own comparison of the stages; the engine's list when it saw one more.
+        found = judge.fidelity_mismatches(fidelity) or [m for m in fidelity.get("mismatches") or [] if isinstance(m, dict)]
+        for m in found:
+            stage = str(m.get("stage", ""))
+            row["mismatches"].append(f"[{label}] {PLAY_STAGES.get(stage, 'SHOWN -> ' + stage.upper())} {m.get('field')}: "
+                                     f"{m.get('shown')} -> {m.get('actual')}")
+
+        # 2. Unfinished: a reading that was never taken. Not a mismatch, and never a pass.
+        why = ""
         if entry.get("status") == "not_run":
-            row["problems"].append(f"[{label}] not played")
+            why = "not played"
         elif entry.get("harnessFault"):
-            row["problems"].append(f"[{label}] did not finish: {entry['harnessFault']}")
+            why = f"did not finish: {entry['harnessFault']}"
         elif not fidelity.get("ran"):
-            row["problems"].append(f"[{label}] no result was recorded")
-        for m in fidelity.get("mismatches") or []:
-            row["problems"].append(f"[{label}] SHOWN -> {str(m.get('stage', '')).upper()} {m.get('field')}: "
-                                   f"{m.get('shown')} -> {m.get('actual')}")
-    wrong = sum(len(r["problems"]) for r in cards.values())
-    disagree = judged.returncode != 0 and not wrong
-    return {"status": FAILED if wrong or judged.returncode != 0 else OK, "seconds": round(time.time() - started, 1),
-            "cards": cards, "setups": setups, "skipped": skipped, "problems": wrong, "set": args.realplay,
-            "out": str(work / "out"), "log": str(log),
-            "second_judge": judged.stdout.strip()[-1500:] if disagree else ""}
+            why = "no result was recorded"
+        else:
+            unread = [k for k in ("shown", "launched", "seated", "reported") if not (fidelity.get(k) or {}).get("read")]
+            if unread:
+                why = "the " + ", ".join(unread) + " stage was not read"
+                if not entry.get("gameEnded"):
+                    why += (f" (the match did not end within {float(entry.get('matchBudgetSeconds') or 0):g} game "
+                            f"seconds, so there was no end screen)")
+            elif fidelity.get("rematchAsked") and not (fidelity.get("rematch") or {}).get("read"):
+                why = "Play Again was pressed and the second match was not read"
+            elif fidelity.get("_lastUnknown"):
+                why = judge.REMEMBERED_NOT_JUDGED
+
+        # 3. Logged: what the match wrote to the error log while every stage was read. Listed, not counted.
+        errors, exceptions = int(entry.get("errors") or 0), int(entry.get("exceptions") or 0)
+        if errors or exceptions:
+            first = str((entry.get("firstErrors") or [""])[0])
+            row["logged"].append(f"[{label}] {exceptions} exception(s), {errors} error(s) logged; first: {first[:150]}")
+        elif not found and not why:
+            # The report tool also makes the smoke test's own checks (a seat with no vessel, no AI moving, ...).
+            # A setup it fails for a reason not named above is not a pass here either.
+            result, reason = judge.verdict(entry)
+            if result == judge.FAILED:
+                why = reason
+        if why:
+            row["unfinished"].append(f"[{label}] {why}")
+
+    for row in cards.values():
+        row["problems"] = row["mismatches"] + row["unfinished"]
+    count = {k: sum(len(r[k]) for r in cards.values()) for k in ("mismatches", "unfinished", "logged")}
+    return {"status": FAILED if count["mismatches"] else INCOMPLETE if count["unfinished"] else OK,
+            "seconds": round(time.time() - started, 1), "cards": cards, "setups": setups, "skipped": skipped,
+            "mismatches": count["mismatches"], "unfinished": count["unfinished"], "logged": count["logged"],
+            "problems": count["mismatches"] + count["unfinished"], "set": data.get("fidelity") or args.realplay,
+            "engine": data.get("engine") or "unity", "commit": data.get("commit") or "",
+            "played_before": bool(args.played), "out": out, "log": log}
+
+
+def load_judge():
+    """The report tool, as a module: its rules judge each real-play setup (Tools/Launch/smoke_report.py)."""
+    spec = importlib.util.spec_from_file_location("arcade_fidelity_smoke_report", REPO / REALPLAY_REPORT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def jobs_for(args) -> int:
@@ -354,15 +429,16 @@ def report(args, contract: dict | None, matrix: dict | None, realplay: dict | No
         if realplay["status"] == NOT_RUN:
             print(f"  3 real play NOT RUN  {realplay['why']}")
         else:
-            print(f"  3 real play {realplay['status']:7}  {len(realplay['cards'])} card(s) played on Amoebius, "
-                  f"{realplay['setups']} setups, {realplay['problems']} mismatch(es) or unfinished   "
-                  f"[{realplay['seconds']} s; results in {realplay['out']}]")
+            where = "Amoebius" if realplay["engine"] == "amoebius" else "Unity"
+            took = (f"a run played earlier, commit {realplay['commit'][:10] or 'not recorded'}"
+                    if realplay["played_before"] else f"{realplay['seconds']} s")
+            print(f"  3 real play {realplay['status']:10}  {len(realplay['cards'])} card(s) played on {where}, "
+                  f"{realplay['setups']} setups: {realplay['mismatches']} mismatch(es), {realplay['unfinished']} "
+                  f"unfinished, {realplay['logged']} that logged errors   [{took}; results in {realplay['out']}]")
+            if not realplay["cards"]:
+                print("      no setup of the asked card(s) is in that run")
             if realplay["skipped"]:
                 print(f"      not played (excluded by the smoke config): {', '.join(realplay['skipped'])}")
-            if realplay["second_judge"]:
-                print("      smoke_report.py fidelity disagrees with the run's own verdict:")
-                for line in realplay["second_judge"].splitlines():
-                    print("        " + line)
     else:
         print("  - real play: not asked for (--realplay plays the cards on Amoebius; in Unity: Docs/LAUNCH/SMOKE_TEST.md)")
 
@@ -378,8 +454,12 @@ def report(args, contract: dict | None, matrix: dict | None, realplay: dict | No
             marks.append(f"{len(c['open'])} known open")
         if m and m["mismatch_count"]:
             marks.append(f"{m['mismatch_count']} LAUNCH MISMATCH(ES)")
-        if p and p["problems"]:
-            marks.append(f"{len(p['problems'])} REAL-PLAY PROBLEM(S)")
+        if p and p["mismatches"]:
+            marks.append(f"{len(p['mismatches'])} REAL-PLAY MISMATCH(ES)")
+        if p and p["unfinished"]:
+            marks.append(f"{len(p['unfinished'])} setup(s) unfinished")
+        if p and p["logged"]:
+            marks.append(f"{len(p['logged'])} setup(s) logged errors")
         if marks or args.table:
             ran = f"{m['setups']} setups, {m['launches']} launches" if m else ""
             if p:
@@ -392,8 +472,12 @@ def report(args, contract: dict | None, matrix: dict | None, realplay: dict | No
         width = max([len(r[0]) for r in rows] + [len(n) for n, _ in shared])
         for name, display, ran, verdict, c, m, p in rows:
             print(f"  {name.ljust(width)}  {display[:22].ljust(22)}  {ran.ljust(26)}  {verdict}")
-            for line in (p or {}).get("problems", []):
+            for line in (p or {}).get("mismatches", []):
                 print(f"      PLAY  {line}")
+            for line in (p or {}).get("unfinished", []):
+                print(f"      unfinished  {line}")
+            for line in (p or {}).get("logged", []):
+                print(f"      logged  {line}")
             for finding in (c or {}).get("new", []):
                 print(f"      NEW   {finding}")
             if args.table or args.card:
@@ -414,13 +498,16 @@ def report(args, contract: dict | None, matrix: dict | None, realplay: dict | No
         print(f"\n  A mismatch reads: card [setup, seed N] STAGE -> STAGE field: expected -> actual. The same --card,\n"
               f"  --setups and --seed reproduce it exactly. Full log: {matrix['log']}")
 
-    if realplay and realplay["status"] == FAILED:
-        print(f"\n  A real-play line reads: [setup, seed] SHOWN -> STAGE field: what the panel showed -> what that stage had.\n"
-              f"  Each setup's presses and four stages: {realplay['out']}/modes/<Mode>.<setup>.json")
+    if realplay and realplay["status"] in (FAILED, INCOMPLETE):
+        print(f"\n  A PLAY line reads: [setup, seed] SHOWN -> STAGE field: what the panel showed -> what that stage had.\n"
+              f"  An unfinished setup is not a mismatch and not a pass: a reading was never taken (the match did not\n"
+              f"  reach its end screen, or the player stopped). Each setup's presses and four stages:\n"
+              f"  {realplay['out']}/modes/<Mode>.<setup>.json")
 
     ran = [layer for layer in (contract, matrix, realplay) if layer]
-    code = 2 if any(l["status"] == NOT_RUN for l in ran) else 1 if any(l["status"] == FAILED for l in ran) else 0
-    print(f"\narcade fidelity: {('OK', 'FAILED', 'INCOMPLETE - a layer did not run')[code]}")
+    code = (2 if any(l["status"] in (NOT_RUN, INCOMPLETE) for l in ran)
+            else 1 if any(l["status"] == FAILED for l in ran) else 0)
+    print(f"\narcade fidelity: {('OK', 'FAILED', 'INCOMPLETE - a layer did not run, or a played setup did not finish')[code]}")
 
     if args.json:
         Path(args.json).write_text(json.dumps({
@@ -443,6 +530,10 @@ def main() -> int:
     ap.add_argument("--realplay", nargs="?", const="quick", choices=("quick", "full"),
                     help="also PLAY the cards on Amoebius: quick = default + one random setup (without --card: the "
                          "smoke config's six quick cards); full = default + two random + remembered, every card")
+    ap.add_argument("--played", metavar="DIR",
+                    help="judge a real-play run that was ALREADY played instead of playing one: the folder holding "
+                         "its summary.json (this tool's own results folder, realplay_amoebius.py's --out, or the "
+                         "Unity run's -smokeOut)")
     ap.add_argument("--jobs", type=int, help="players at once in --realplay (default: what the free memory holds, 3 at most)")
     ap.add_argument("--table", action="store_true", help="print a row for every card")
     ap.add_argument("--json", metavar="PATH", help="write the per-card result as JSON")
@@ -452,7 +543,7 @@ def main() -> int:
     if contract["status"] != NOT_RUN and args.card and not contract["roster"]:
         print(f"arcade fidelity: no listed card matches {args.card!r}", file=sys.stderr)
         return 2
-    if args.only == "realplay" and not args.realplay:
+    if (args.only == "realplay" or args.played) and not args.realplay:
         args.realplay = "quick"
     matrix = realplay = None
     if args.only in (None, "matrix"):
@@ -462,8 +553,9 @@ def main() -> int:
         if contract["status"] == NOT_RUN:
             realplay = {"status": NOT_RUN, "cards": {}, "why": "the roster could not be read: " + contract["why"]}
         else:
-            print("arcade fidelity: building the Amoebius player and playing the cards (minutes a card)...",
-                  file=sys.stderr, flush=True)
+            if not args.played:
+                print("arcade fidelity: building the Amoebius player and playing the cards (minutes a card)...",
+                      file=sys.stderr, flush=True)
             realplay = run_realplay(args, contract)
     return report(args, contract if args.only in (None, "contract") else None, matrix, realplay)
 
