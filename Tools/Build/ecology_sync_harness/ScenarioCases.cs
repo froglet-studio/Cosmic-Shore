@@ -123,6 +123,7 @@ namespace EcologySyncHarness
                 if (comparePrisms)
                     Check(puppet.LiveBodyPrisms == real.LiveBodyPrisms, $"{when}: puppet {puppet.StreamId} has {puppet.LiveBodyPrisms} body prisms, the host's has {real.LiveBodyPrisms}");
                 Check(puppet.LeashMarkSeen == real.LeashMarkSeen, $"{when}: puppet {puppet.StreamId} wears leash mark {puppet.LeashMarkSeen:X}, the host's wears {real.LeashMarkSeen:X}");
+                Check(puppet.HeartShown == real.HeartShown, $"{when}: puppet {puppet.StreamId} {(puppet.HeartShown ? "still shows" : "has put away")} its heart, the host's {(real.HeartShown ? "shows" : "passed")} it");
                 if (real is SwarmFauna hw && puppet is SwarmFauna gw)
                     Check(gw.HasHostCensus && gw.Live == hw.Live && gw.Members.SequenceEqual(hw.Members) && gw.Form == hw.Form,
                         $"{when}: the puppet swarm holds {gw.Live} members [{string.Join(",", gw.Members)}]{(gw.HasHostCensus ? "" : " and never took a census")}, the host's {hw.Live} [{string.Join(",", hw.Members)}]");
@@ -531,6 +532,34 @@ namespace EcologySyncHarness
                 AssertConverged(world, host, guest, "after the changes", comparePrisms: false);
                 AssertConverged(world, host, late, "the late joiner after the changes", comparePrisms: false);
                 Check(shifter.LivePrisms == puppet.LivePrisms, $"the puppet has {puppet.LivePrisms} prisms after the last form event, the host {shifter.LivePrisms}");
+            });
+
+            Case(G, "e: a heart passed into another body is put away on every peer, and for a late joiner", () =>
+            {
+                var world = new World(57);
+                var host = NewHost(world);
+                world.StartHost(host);
+                var guest = JoinFresh(world);
+                world.Run(3f);
+                host.Enter();
+                var giver = host.FaunaHere().First(f => !f.IsDying && f.Stream == host.Fauna);
+                var puppet = guest.FaunaHere().First(f => f.Stream == guest.Fauna && f.StreamId == giver.StreamId);
+                Check(giver.HeartShown && puppet.HeartShown, "a creature starts with its heart showing");
+                guest.Enter();
+                puppet.PassHeartOn();                              // a puppet publishes nothing: only its own copy changes
+                world.Run(0.5f);
+                Check(giver.HeartShown, "a puppet's heart passing reached the host");
+                host.Enter();
+                giver.PassHeartOn();
+                world.Run(0.5f);
+                Check(!giver.HeartShown && !puppet.HeartShown, $"after the host passed the heart on: host {(giver.HeartShown ? "shows" : "hides")}, guest {(puppet.HeartShown ? "shows" : "hides")}");
+                var late = JoinFresh(world, "late");
+                world.Run(3f);
+                var latePuppet = late.FaunaHere().First(f => f.Stream == late.Fauna && f.StreamId == giver.StreamId);
+                Check(!latePuppet.HeartShown, "a late joiner sees a heart that was passed on before it joined");
+                Settle(world, host);
+                AssertConverged(world, host, guest, "after the heart passed on");
+                AssertConverged(world, host, late, "the late joiner after the heart passed on");
             });
 
             Case(G, "f: a guest's shot kills through the host, once, and every peer withers its own", () =>

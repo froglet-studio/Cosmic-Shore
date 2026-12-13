@@ -16,12 +16,12 @@ flagellum); the longitudinal flagellum is one modest whip on each face (N = 2), 
 halo (the girdle flung out to radius 28) is gone: it swamped the anchor ("a stingray, or a moth").
 Motion (true science): girdle frill - a travelling wave round the ring (tangent sway, three waves); horns stiff
 (amp 0.8-0.9, a slow flex); trailing flagella whip (two waves); the theca breathes a little.
-Prisms: 2 health (one on each antapical horn) + 1 sting on the apical horn = 3. A LARVA (law L4 wants 3 health).
+Prisms: 2 health (one on each antapical horn) + 1 sting on the apical horn = 3. A LARVA; every one is a health prism under law L4 (2026-12-13).
 """
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "specs"))   # a larva lives outside specs/ (law L4 is the owner's to decide)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
 N = 2

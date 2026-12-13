@@ -217,6 +217,7 @@ namespace UnityEngine
         public Transform transform { get; }
         public GameObject gameObject => this;
         public bool activeInHierarchy = true;
+        public void SetActive(bool on) => activeInHierarchy = on;
         public GameObject(string n = "") { name = n; transform = new Transform { gameObject = this }; All.Add(this); }
 
         public T AddComponent<T>() where T : Component => (T)AddComponent(typeof(T));

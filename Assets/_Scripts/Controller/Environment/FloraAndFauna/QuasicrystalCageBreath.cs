@@ -75,8 +75,10 @@ namespace CosmicShore.Gameplay
     /// <para><b>Hops.</b> Each plant, on its own clock, takes four struts that meet at the inside point of a
     /// rhombic dodecahedron the crystal holds and carries them to the mirror seat, without turning them, then
     /// brings them home a few seconds later. A strut moves first and the states change once it has landed. The
-    /// transform, collider and spatial index are at the far seat from the first frame; only the picture travels
-    /// (the flight stamp). The hearts never move, and no strut touching a heart hops. The place a strut left
+    /// transform and spatial index are at the far seat from the first frame, so projectiles and fauna meet it
+    /// there; the picture travels (the flight stamp) and the box and shell a vessel touches travel with it
+    /// (<see cref="PrismContactGlide"/>, Docs/ECOSYSTEM.md 37.18). The hearts never move, and no strut touching a
+    /// heart hops. The place a strut left
     /// is held for it: growth does not fill it.</para>
     ///
     /// <para><b>Budget.</b> Hops, state changes and the sweep for destroyed struts are each rationed per frame

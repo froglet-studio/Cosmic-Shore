@@ -175,16 +175,30 @@ namespace CosmicShore.Tests
                 for (int n = c.Lo; n <= c.Hi; n += Mathf.Max(1, (c.Hi - c.Lo) / 4))
                 {
                     ShapeshifterColonyPose.Extent(lib, c, n, out float length, out float halfWidth, out _);
+                    // a serpent's S is in its path, not its stations: the circle leaves room for its sway toward the cell
+                    if (c.IsSerpent) halfWidth += c.ShapeAt(n).Ax;
                     float radius = ShapeshifterOrbit.RadiusFor(membrane, clearance, halfWidth, length);
                     Assert.LessOrEqual(length, 2f * Mathf.PI * radius * ShapeshifterOrbit.MostOfCircle + 1f, $"{c.Name} at {n}: its head meets its tail");
                     var orbit = ShapeshifterOrbit.Around(0f, 0f, 0f, radius, 0.4f, 1.1f);
+                    ShapeshifterSerpent path = null;
+                    if (c.IsSerpent)
+                    {
+                        path = new ShapeshifterSerpent { Orbit = orbit };
+                        path.Set(c.ShapeAt(n), c.SwellWave, c.SwellRise, c.SwellOut);
+                    }
                     foreach (int r in c.Layout(n))
                     {
                         ref readonly var s = ref c.Records[r];
                         for (int k = 0; k < 4; k++)
                         {
                             ShapeshifterColonyPose.Posed(c, s, k * 0.37f, out float x, out float y, out float z, out _, out _, out _, out _);
-                            orbit.Place(0.9f, x, y, z, out float px, out float py, out float pz, out _, out _, out _, out _);
+                            float px, py, pz;
+                            if (path != null)
+                            {
+                                path.Trace(0.9f * radius + k * 1700f, 2000f, length + 200f);
+                                path.Place(x, y, z, out px, out py, out pz, out _, out _, out _, out _);
+                            }
+                            else orbit.Place(0.9f, x, y, z, out px, out py, out pz, out _, out _, out _, out _);
                             float from = Mathf.Sqrt(px * px + py * py + pz * pz);
                             Assert.Greater(from, membrane, $"{c.Name} at {n} crystals: a member swims inside the membrane ({from:0} u from the centre)");
                         }
@@ -333,6 +347,86 @@ namespace CosmicShore.Tests
                 "Menu_Main's Cell.CellConfigs does not list the Shapeshifters cell, so the Cell Selector never offers it.");
         }
 
+        // ── Large, Giant and Kaiju (Garrett, 2026-12-13, items 5 and 12) ─────────────────────────────────────────────
+
+        [Test]
+        public void EveryColonyHasARecipeThatMakesIt()
+        {
+            var shapes = Shapes();
+            var recipes = shapes.Recipes;
+            Assert.IsNotNull(recipes, "Shapeshifter Shapes.asset has no recipe table that fits its library (run sync.py).");
+            var lib = shapes.Library;
+            for (int ci = 0; ci < lib.Colonies.Length; ci++)
+            {
+                var col = lib.Colonies[ci];
+                var top = (int[])recipes.Recipe(ci, col.Hi).Clone();
+                int n = 0;
+                foreach (int k in top) n += k;
+                Assert.AreEqual(col.Hi, n, $"{col.Key}: its recipe at {col.Hi} is not one crystal a member");
+                Assert.IsTrue(recipes.Converge(top, out int got, out int c), $"{col.Key}: its own recipe makes nothing");
+                Assert.AreEqual((ci, col.Hi), (got, c), $"{col.Key}: its own recipe converges to {lib.Colonies[got].Key} at {c}");
+            }
+        }
+
+        [Test]
+        public void AMergeNeedsTheWholeRecipe()
+        {
+            var shapes = Shapes();
+            var recipes = shapes.Recipes;
+            var lib = shapes.Library;
+            for (int ci = 0; ci < lib.Colonies.Length; ci++)
+            {
+                var col = lib.Colonies[ci];
+                var have = (int[])recipes.Recipe(ci, col.Lo).Clone();
+                // one crystal short of its smallest body: it cannot be this colony
+                for (int t = 0; t < have.Length; t++)
+                    if (have[t] > 0) { have[t]--; break; }
+                if (recipes.Converge(have, out int got, out _))
+                    Assert.AreNotEqual(ci, got, $"{col.Key}: a swarm one crystal short of its recipe still merged into it");
+            }
+        }
+
+        [Test]
+        public void ASplitMakesNoCrystal()
+        {
+            var shapes = Shapes();
+            var recipes = shapes.Recipes;
+            var rng = new System.Random(20261213);
+            var made = new List<(int colony, int crystals)>();
+            for (int k = 0; k < 50; k++)
+            {
+                var have = new int[ShapeshifterRecipes.Tokens];
+                int n = 0;
+                for (int t = 0; t < have.Length; t++) { have[t] = rng.Next(0, 8); n += have[t]; }
+                var left = (int[])have.Clone();
+                recipes.Split(left, made);
+                int after = 0;
+                foreach (var m in made) after += m.crystals;
+                foreach (int v in left) { Assert.GreaterOrEqual(v, 0); after += v; }
+                Assert.AreEqual(n, after, "a split made or lost crystals");
+            }
+        }
+
+        [Test]
+        public void TheVolvoxBuds()
+        {
+            var shapes = Shapes();
+            int volvox = shapes.Library.FindColony("volvox");
+            Assert.GreaterOrEqual(volvox, 0);
+            Assert.IsTrue(shapes.Recipes.BudsDaughters(volvox), "the recipe table does not mark the Volvox as budding");
+        }
+
+        [Test]
+        public void TheLargestCarryOmniHearts()
+        {
+            var shapes = Shapes();
+            Assert.IsNotNull(shapes.OmniCrystal, "no omni crystal for the Giant and Kaiju hearts");
+            Assert.IsNotNull(shapes.SeedMembrane, "no membrane for the Kaiju's little cell");
+            Assert.IsNotNull(shapes.ColonyConfig, "no config for a colony a swarm merges into");
+            foreach (Element e in new[] { Element.Charge, Element.Mass, Element.Space, Element.Time })
+                Assert.IsNotNull(shapes.FreeConfig(e), $"no free shapeshifter config for {e}");
+        }
+
         // ── Networked (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S4): the form on channel 16, the topology on channel 17 ──
 
         [Test]
@@ -362,6 +456,7 @@ namespace CosmicShore.Tests
             {
                 Epoch = 7, Colony = 9, Tilt = 0.3f, Heading = 1.1f, Theta = 5f, Radius = 1500f, Clock = 33f,
                 Time = 99f, MovedAt = 97f, DeathStyle = (byte)LifeformDeathStyle.Jousted, Members = members,
+                Flags = (byte)(KaijuTopologyState.FlagInside | KaijuTopologyState.FlagPath), WantRadius = 640f, Left = new byte[] { 100, 127 },
             };
             var bytes = new byte[sent.SizeOf];
             Assert.IsTrue(sent.TryWrite(bytes, out int n));
@@ -378,7 +473,13 @@ namespace CosmicShore.Tests
             Assert.AreEqual(sent.MovedAt, got.MovedAt);
             Assert.AreEqual(sent.DeathStyle, got.DeathStyle);
             CollectionAssert.AreEqual(sent.Members, got.Members);
+            CollectionAssert.AreEqual(sent.Left, got.Left, "the members that left alive");
+            Assert.AreEqual(sent.WantRadius, got.WantRadius);
+            Assert.IsTrue(got.Inside && got.SwimsPath && !got.Departing, "the flags");
             Assert.IsFalse(WormTopologyState.TryRead(bytes, out _), "a kaiju payload is never read as a worm's");
+            Assert.IsFalse(KaijuTopologyState.TryRead(new System.ReadOnlySpan<byte>(bytes, 0, bytes.Length - 1), out _), "a payload cut short of its leavers is refused");
+            Assert.IsFalse(new KaijuTopologyState { Members = new byte[200], Left = new byte[KaijuTopologyState.MostMembers - 199] }.TryWrite(new byte[1024], out _),
+                "stations and leavers together fit one channel, or nothing is written");
 
             // Every colony of the shipped library, at its largest, fits one channel: no second channel is needed.
             var lib = Library();
@@ -388,6 +489,33 @@ namespace CosmicShore.Tests
                 Assert.LessOrEqual(colony.Hi, ColonyMemberPrism.MostMember + 1, $"{colony.Name}: member ids must fit 7 bits");
                 for (int c = colony.HurtTo; c <= colony.Hi; c++)
                     Assert.AreEqual(c, colony.Layout(c).Length, $"{colony.Name}: the layout for {c} crystals names {c} stations");
+            }
+        }
+
+        [Test]
+        public void ACircleThroughAPointIsSentAsALeanAndAHeading()
+        {
+            // A colony a swarm merged into circles through where the swarm met (ShapeshifterOrbit.Through); the topology
+            // carries a circle as Around takes it. The two must be the same circle, place for place.
+            var rng = new System.Random(20261213);
+            for (int k = 0; k < 40; k++)
+            {
+                float F() => (float)(rng.NextDouble() * 2.0 - 1.0);
+                float cx = 300f * F(), cy = 300f * F(), cz = 300f * F();
+                float px = cx + 900f * F(), py = cy + (k == 0 ? 0f : 900f * F()), pz = cz + 900f * F();
+                if (k == 1) { px = cx; pz = cz; }       // straight above the centre: the plane round the x axis
+                var through = ShapeshifterOrbit.Through(cx, cy, cz, px, py, pz);
+                var around = through.AsAround(out float tilt, out float heading, out float theta0);
+                var rebuilt = ShapeshifterOrbit.Around(cx, cy, cz, through.Radius, tilt, heading);
+                for (int j = 0; j < 6; j++)
+                {
+                    float a = 1.3f * j, x = 12f * F(), y = 12f * F(), z = 40f * F();
+                    through.Place(a, x, y, z, out float ax, out float ay, out float az, out float aqx, out float aqy, out float aqz, out float aqw);
+                    rebuilt.Place(theta0 + a, x, y, z, out float bx, out float by, out float bz, out float bqx, out float bqy, out float bqz, out float bqw);
+                    Assert.Less((new Vector3(ax, ay, az) - new Vector3(bx, by, bz)).magnitude, 0.05f, $"case {k}: the same place");
+                    Assert.Greater(Mathf.Abs(Quaternion.Dot(new Quaternion(aqx, aqy, aqz, aqw), new Quaternion(bqx, bqy, bqz, bqw))), 0.9999f, $"case {k}: the same facing");
+                }
+                Assert.AreEqual(around.Radius, rebuilt.Radius);
             }
         }
 
@@ -478,10 +606,10 @@ namespace CosmicShore.Tests
         public void TheShapeshiftersFlyOnTheStream()
         {
             int opted = 0;
-            // The configs the Shapeshifters cell spawns. The canonical Lifeforms copies are listed by no profile and
-            // carry no opt-in (author_shapeshifter_cell.py, the generated-asset audit's never-spawns rule).
+            // The configs the Shapeshifters cell spawns, and the canonical Lifeforms ones the library asset names: a
+            // colony a swarm merges into, a budded daughter and a member that goes free are born under those.
             foreach (var g in AssetDatabase.FindAssets("Shapeshifter t:FaunaConfigurationSO",
-                         new[] { "Assets/_SO_Assets/Cell Configs/Shapeshifter Cell" }))
+                         new[] { "Assets/_SO_Assets/Cell Configs/Shapeshifter Cell", "Assets/_SO_Assets/Lifeforms" }))
             {
                 var cfg = AssetDatabase.LoadAssetAtPath<FaunaConfigurationSO>(AssetDatabase.GUIDToAssetPath(g));
                 if (!cfg || !cfg.FaunaPrefab || cfg.FaunaPrefab is not (ShapeshifterFauna or ShapeshifterColony)) continue;
@@ -492,6 +620,11 @@ namespace CosmicShore.Tests
             Assert.Greater(opted, 0);
             Assert.IsFalse(FaunaNetworkSync.StreamFlies(AssetDatabase.LoadAssetAtPath<ShapeshifterMember>(MemberPrefabPath)),
                 "a member rides its colony's topology, never on its own");
+            var shapes = Shapes();
+            Assert.IsTrue(shapes.ColonyConfig && shapes.ColonyConfig.NetworkSynced,
+                "the config a merged or budded colony is born under is not on the stream: a guest would see the swarm die and no colony");
+            foreach (Element e in new[] { Element.Charge, Element.Mass, Element.Space, Element.Time })
+                Assert.IsTrue(shapes.FreeConfig(e) && shapes.FreeConfig(e).NetworkSynced, $"the free shapeshifter config for {e} is not on the stream");
         }
     }
 }

@@ -65,6 +65,19 @@ namespace CosmicShore.Gameplay
         protected internal bool PublishExtraState(FaunaExtraChannel channel, System.ReadOnlySpan<byte> payload) =>
             IsSimAuthority && _stream && _stream.ServerPublishExtra(this, channel, payload);
 
+        /// <summary>
+        /// This creature's heart passes on with it (into the colony it merges into, the body that takes it in, the species
+        /// it becomes): the heart is put out, so the death that follows frees no crystal (a death frees only a heart
+        /// that is still active). Call it on the SIMULATING peer, right before that death: every puppet's heart is put
+        /// out too (<see cref="FaunaExtraChannel.HeartPassedOn"/>, sent ahead of the death on the same ordered stream),
+        /// so no guest is left a crystal the host never dropped.
+        /// </summary>
+        protected internal void PassHeartOn()
+        {
+            if (crystal) crystal.gameObject.SetActive(false);
+            PublishExtraState(FaunaExtraChannel.HeartPassedOn, System.ReadOnlySpan<byte>.Empty);
+        }
+
         /// <summary>The stream delivered extra state to this puppet. Routed through <see cref="OnReplicatedExtraState"/>.</summary>
         internal void ReceiveExtraState(FaunaExtraChannel channel, byte[] payload) =>
             OnReplicatedExtraState(channel, payload ?? System.Array.Empty<byte>());
@@ -89,6 +102,9 @@ namespace CosmicShore.Gameplay
                     break;
                 case FaunaExtraChannel.ShieldBody:
                     ApplyShieldBody();
+                    break;
+                case FaunaExtraChannel.HeartPassedOn:
+                    if (crystal) crystal.gameObject.SetActive(false);
                     break;
             }
         }

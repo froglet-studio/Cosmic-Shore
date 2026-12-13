@@ -704,3 +704,87 @@ findings:
       note is sent, and in CONTRIBUTING for story text. Until then, approved notes inspire Froglet's own canon text
       but are not copied in word for word.
     check: null
+
+  # ---- Before the Sky (Garrett's direction, 2026-12-13; Docs/BeforeTheSky/README.md)
+  - id: finding:bts-alone-vs-shared
+    title: Before the Sky was to stand alone; a day later it shares Cosmic Shore's structure
+    kind: stale
+    law: law:one-sea
+    severity: medium
+    says: >-
+      The Before the Sky handoff (2026-12-12) said not to lean on the HyperSea games for names or identity. On
+      2026-12-13 Garrett gave it Cosmic Shore's places to play, elements, domains and similar factions, and Cosmic
+      Shore's visual cues for vessels. The older line is superseded for structure; the game still keeps its own name,
+      feel and heroes.
+    evidence:
+      - {id: f:Docs/BeforeTheSky/README.md, at: '2026-12-13', says: 'Same places, elements, domains and factions; vessels with Cosmic Shore cues.'}
+    targets: [lore:before-the-sky, law:three-domains, law:sovereign-kit]
+    suggest: >-
+      Read the old rule as "no borrowed identity" and the new one as "shared structure"; the game's HANDOFF.md now says
+      so. Garrett confirms.
+    check: null
+    resolution: {state: met, at: '2026-12-13', note: 'Garrett, 2026-12-13: ''this all looks good. we will refine the etherion physics as we use it. do what feels right and consistent for now.'' Own identity, shared structure; before-the-sky HANDOFF.md and VISION.md sections 2 and 9 say so.', prs: []}
+
+  - id: finding:space-subtracts-on-land
+    title: On land Space takes material away; everywhere else Space is reach
+    kind: question
+    law: law:element-grammar
+    severity: medium
+    says: >-
+      Before the Sky's vessel kit gives each element one job on land: Mass adds material, Time manoeuvres, Charge
+      attacks, Space subtracts material. Mass (substance), Time (tempo) and Charge (the strike) read as they do on every
+      Cosmic Shore hull. Space is reach (further, wider, longer range) in the element grammar, and removal is a new
+      meaning. Garrett says the elements will do very different things in the two games, so this may be intended; the
+      grammar should say how.
+    evidence:
+      - {id: f:Docs/BeforeTheSky/README.md, at: '2026-12-13', says: 'Space will subtract material from the environment.'}
+      - {id: f:Docs/Lore/HyperSea/ETHERION_LAWS.md, at: '2026-11-01', says: 'Space is how much room; compression shows less of the property.'}
+      - {id: f:Docs/BeforeTheSky/README.md, at: '2026-12-13', says: 'Garrett: in Cosmic Shore Space is also tied to the player''s ability to reduce enemy mass.'}
+    targets: [law:element-grammar, lore:before-the-sky, E:Space]
+    suggest: >-
+      Widen the grammar's Space from "reach" to "room": in the sea it reaches further, on land it makes room by taking
+      matter away. Garrett decides.
+    check: null
+    resolution: {state: met, at: '2026-12-13', note: 'Garrett: in Cosmic Shore Space is also tied to the player''s ability to reduce enemy mass, so subtracting material on land is the same meaning. No departure; before-the-sky docs/VISION.md section 9.2 updated.', prs: []}
+
+  - id: finding:etherion-two-models
+    title: Two etherion physics are on file, and a contraption game has to build on one
+    kind: question
+    law: law:continuity
+    severity: high
+    says: >-
+      Notion's Etherion Codex v4 (2026-04-30) has heat lock an energized state and cold unlock it, and keeps inertial
+      memory, charge echo, temporal drilling and microstate shift. The Etherion Laws (proposal, 2026-11-01) remove those
+      cells and say heat shakes infusions loose and cold holds them. Neither is ruled on. Before the Sky makes etherion
+      physics a system players learn by building contraptions, so the two cannot both stand.
+    evidence:
+      - {id: 'notion:34540e33b3f5812d8458c950b9ef5ab5', at: '2026-04-30', says: 'Row 7: heating is lock, cooling is unlock; the save/load mechanic.'}
+      - {id: f:Docs/Lore/HyperSea/ETHERION_LAWS.md, at: '2026-11-01', says: 'Removed: heat locks, inertial memory, charge echo, temporal drilling, microstate shift. Heat is noise.'}
+      - {id: f:Docs/BeforeTheSky/README.md, at: '2026-12-13', says: 'Contraptions on etherion physics are the core system.'}
+    targets: [lore:etherion-laws, lore:before-the-sky]
+    suggest: >-
+      Build Before the Sky's contraption layer on the five laws (smaller and checkable) and keep the Codex's wilder
+      cells as Terminal-gadget effects, where breaking the physics is the point. Garrett decides; the laws' three open
+      calls go with it.
+    check: null
+    resolution: {state: partly, at: '2026-12-13', note: 'Garrett, 2026-12-13: ''this all looks good. we will refine the etherion physics as we use it. do what feels right and consistent for now.'' Provisional: Before the Sky builds on the five laws and keeps the Codex v4 wilder cells as Terminal-gadget effects (before-the-sky VISION.md 9.3); the laws stay a proposal and are refined in use.', prs: []}
+
+  - id: finding:gadgets-outside-the-laws
+    title: Terminal gadgets break the contraption physics; the laws say hard limits bind the Terminal too
+    kind: question
+    law: law:continuity
+    severity: medium
+    says: >-
+      Garrett: Terminal technology and gadgets are like magic items and do not follow the contraption physics; they
+      take in etherion crystals. The Etherion Laws say hard limits bind every tier from hedge-witch to Terminal (no
+      making etherions, every infusion leaks). Both can hold if gadgets break the contraption rules but never the
+      Ledger.
+    evidence:
+      - {id: f:Docs/BeforeTheSky/README.md, at: '2026-12-13', says: 'Terminal gadgets are magic items fuelled by etherion crystals.'}
+      - {id: f:Docs/Lore/HyperSea/ETHERION_LAWS.md, at: '2026-11-01', says: 'Hard limits bind every tier: hedge-witch, kaiju, Terminal.'}
+    targets: [lore:terminal, lore:etherion-laws, lore:before-the-sky]
+    suggest: >-
+      Gadgets ignore the contraption rules but always pay in crystals: nothing is free stays true everywhere. Garrett
+      decides.
+    check: null
+    resolution: {state: met, at: '2026-12-13', note: 'Garrett, 2026-12-13: ''this all looks good. we will refine the etherion physics as we use it. do what feels right and consistent for now.'' Gadgets ignore the contraption rules but always pay in crystals (before-the-sky VISION.md 9.4).', prs: []}

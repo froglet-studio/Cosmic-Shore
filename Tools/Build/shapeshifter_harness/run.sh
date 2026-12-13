@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Compile the SHIPPED shapeshifter cores (ShapeshifterLibrary.cs, ShapeshifterGenome.cs, ShapeshifterColonyPose.cs: pure
-# C#, no Unity) with Program.cs and hold them to the lab's Python (reference.json, written by
-# Tools/Build/fauna_kit/shapeshifter/unity_export.py). Exit code is non-zero on any failed bar.
+# Compile the SHIPPED shapeshifter cores (ShapeshifterLibrary.cs, ShapeshifterGenome.cs, ShapeshifterColonyPose.cs,
+# ShapeshifterOrbit.cs, ShapeshifterSchool.cs, ShapeshifterKin.cs, ShapeshifterSerpent.cs, ShapeshifterTour.cs,
+# ShapeshifterRecipes.cs: pure C#, no Unity) with Program.cs and hold them to the lab's Python (reference.json and
+# recipe_reference.json, written by Tools/Build/fauna_kit/shapeshifter/unity_export.py). Exit code is non-zero on any failed bar.
 #
 #   bash Tools/Build/shapeshifter_harness/run.sh
 #
@@ -19,7 +20,7 @@ OUT="${TMPDIR:-/tmp}/shapeshifter_harness"
 mkdir -p "$OUT"
 ls "$REFDIR"/*.dll | sed 's/^/-r:/' > "$OUT/refs.rsp"
 SS="$ROOT/Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter"
-CORES=("$SS/ShapeshifterLibrary.cs" "$SS/ShapeshifterGenome.cs" "$SS/ShapeshifterColonyPose.cs" "$SS/ShapeshifterOrbit.cs")
+CORES=("$SS/ShapeshifterLibrary.cs" "$SS/ShapeshifterGenome.cs" "$SS/ShapeshifterColonyPose.cs" "$SS/ShapeshifterOrbit.cs" "$SS/ShapeshifterSchool.cs" "$SS/ShapeshifterKin.cs" "$SS/ShapeshifterSerpent.cs" "$SS/ShapeshifterTour.cs" "$SS/ShapeshifterRecipes.cs")
 # Unity compiles these against netstandard2.1, which is narrower than net8.0: fail the way Unity would, first.
 "$DOTNET" "$CSC" -nologo -langversion:9.0 -nostdlib -noconfig "-r:$NSREF" -target:library -out:"$OUT/unityprofile.dll" \
   "${CORES[@]}" || { echo "FAIL: the shapeshifter cores do not compile against netstandard2.1 (Unity's API profile)" >&2; exit 1; }
@@ -27,4 +28,5 @@ CORES=("$SS/ShapeshifterLibrary.cs" "$SS/ShapeshifterGenome.cs" "$SS/Shapeshifte
   -target:exe -main:Program -out:"$OUT/shapeshifter.exe" "${CORES[@]}" "$HERE/Program.cs"
 V=$(ls "$DOTNET_ROOT"/shared/Microsoft.NETCore.App | head -1)
 printf '{"runtimeOptions":{"tfm":"net8.0","framework":{"name":"Microsoft.NETCore.App","version":"%s"}}}' "$V" > "$OUT/shapeshifter.runtimeconfig.json"
-"$DOTNET" "$OUT/shapeshifter.exe" "${1:-$ROOT/Assets/_SO_Assets/Shapeshifters/ShapeshifterLibrary.bytes}" "${2:-$HERE/reference.json}"
+"$DOTNET" "$OUT/shapeshifter.exe" "${1:-$ROOT/Assets/_SO_Assets/Shapeshifters/ShapeshifterLibrary.bytes}" "${2:-$HERE/reference.json}" \
+  "${3:-$ROOT/Assets/_SO_Assets/Shapeshifters/ShapeshifterRecipes.bytes}" "${4:-$HERE/recipe_reference.json}"

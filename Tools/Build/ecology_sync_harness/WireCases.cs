@@ -34,6 +34,34 @@ namespace EcologySyncHarness
                 Check(MathF.Abs(new ShapeshifterFormState { Form = 1, Target = 2, StartTime = 10f, Seconds = 4f }.ProgressAt(12f) - 0.5f) < 1e-5f, "progress");
             });
 
+            Case(G, "ShapeshifterTests.ACircleThroughAPointIsSentAsALeanAndAHeading (ported, the real ShapeshifterOrbit)", () =>
+            {
+                // A colony a swarm merged into circles through where the swarm met (Through); the topology carries a
+                // circle as Around takes it (tilt, heading, theta). A guest's rebuilt circle must be the host's.
+                var rng = new Random(20261213);
+                for (int k = 0; k < 40; k++)
+                {
+                    float F() => (float)(rng.NextDouble() * 2.0 - 1.0);
+                    float cx = 300f * F(), cy = 300f * F(), cz = 300f * F();
+                    float px = cx + 900f * F(), py = cy + (k == 0 ? 0f : 900f * F()), pz = cz + 900f * F();
+                    if (k == 1) { px = cx; pz = cz; }       // straight above the centre
+                    var through = ShapeshifterOrbit.Through(cx, cy, cz, px, py, pz);
+                    var around = through.AsAround(out float tilt, out float heading, out float theta0);
+                    var rebuilt = ShapeshifterOrbit.Around(cx, cy, cz, through.Radius, tilt, heading);
+                    Check(around.Radius == rebuilt.Radius, $"case {k}: the radius");
+                    for (int j = 0; j < 6; j++)
+                    {
+                        float a = 1.3f * j, x = 12f * F(), y = 12f * F(), z = 40f * F();
+                        through.Place(a, x, y, z, out float ax, out float ay, out float az, out float aqx, out float aqy, out float aqz, out float aqw);
+                        rebuilt.Place(theta0 + a, x, y, z, out float bx, out float by, out float bz, out float bqx, out float bqy, out float bqz, out float bqw);
+                        float off = MathF.Sqrt((ax - bx) * (ax - bx) + (ay - by) * (ay - by) + (az - bz) * (az - bz));
+                        Check(off < 0.05f, $"case {k}: the rebuilt circle is {off:F3} u from the host's at angle {a:F1}");
+                        float dot = MathF.Abs(aqx * bqx + aqy * bqy + aqz * bqz + aqw * bqw);
+                        Check(dot > 0.9999f, $"case {k}: the rebuilt circle faces another way at angle {a:F1} (dot {dot:F5})");
+                    }
+                }
+            });
+
             Case(G, "ShapeshifterTests.AKaijuTopologyRoundTripsAndTheLargestColonyFitsOneChannel (ported, shipped library)", () =>
             {
                 var members = new byte[100];
@@ -43,14 +71,22 @@ namespace EcologySyncHarness
                 {
                     Epoch = 7, Colony = 9, Tilt = 0.3f, Heading = 1.1f, Theta = 5f, Radius = 1500f, Clock = 33f,
                     Time = 99f, MovedAt = 97f, DeathStyle = (byte)LifeformDeathStyle.Jousted, Members = members,
+                    Flags = (byte)(KaijuTopologyState.FlagInside | KaijuTopologyState.FlagPath), WantRadius = 620f,
+                    Left = new byte[] { 3, 41, 120 },
                 };
                 var bytes = new byte[sent.SizeOf];
                 Check(sent.TryWrite(bytes, out int n) && n == bytes.Length, "written whole");
                 Check(KaijuTopologyState.TryRead(bytes, out var got), "read");
                 Check(sent.Epoch == got.Epoch && sent.Colony == got.Colony && sent.Tilt == got.Tilt && sent.Heading == got.Heading &&
                       sent.Theta == got.Theta && sent.Radius == got.Radius && sent.Clock == got.Clock && sent.Time == got.Time &&
-                      sent.MovedAt == got.MovedAt && sent.DeathStyle == got.DeathStyle, "every header field");
+                      sent.MovedAt == got.MovedAt && sent.DeathStyle == got.DeathStyle && sent.Flags == got.Flags &&
+                      sent.WantRadius == got.WantRadius, "every header field");
+                Check(got.Inside && got.SwimsPath && !got.Departing, "the flags read back as what they say");
                 Check(((ReadOnlySpan<byte>)sent.Members).SequenceEqual(got.Members), "the members");
+                Check(((ReadOnlySpan<byte>)sent.Left).SequenceEqual(got.Left), "the members that left alive");
+                Check(!KaijuTopologyState.TryRead(bytes.AsSpan(0, bytes.Length - 1), out _), "a payload cut inside its leavers is refused");
+                Check(!new KaijuTopologyState { Members = new byte[KaijuTopologyState.MostMembers], Left = new byte[1] }.TryWrite(new byte[1024], out _),
+                      "stations and leavers together never pass one channel");
                 Check(!WormTopologyState.TryRead(bytes, out _), "a kaiju payload is never read as a worm's");
 
                 string path = Environment.GetEnvironmentVariable("ECOSYNC_LIBRARY");

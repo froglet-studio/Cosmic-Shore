@@ -59,6 +59,9 @@ namespace CosmicShore.Gameplay
         StolenDomain = 2,
         /// <summary>The body was shielded (<see cref="Fauna.ShieldBody"/>): 0 bytes; its presence is the state.</summary>
         ShieldBody = 3,
+        /// <summary>Its heart passed on (<see cref="Fauna.PassHeartOn"/>: into the colony it merged into, the member that
+        /// took it in, the species it became): 0 bytes. The death that follows frees no crystal on any peer.</summary>
+        HeartPassedOn = 4,
         /// <summary>A shapeshifter's form (<see cref="ShapeshifterFormState"/>, S4).</summary>
         ShapeshifterForm = 16,
         /// <summary>A colony's topology (<see cref="KaijuTopologyState"/>, <see cref="WormTopologyState"/>; S4).</summary>

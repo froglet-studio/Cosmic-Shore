@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6455206541193087393}
   - component: {fileID: 4652232322436628206}
+  - component: {fileID: 5810342876402137711}
   m_Layer: 0
   m_Name: Shapeshifter
   m_TagString: Untagged
@@ -63,9 +64,21 @@ MonoBehaviour:
   body: {fileID: 7947330458120288988}
   skin: {fileID: 1812955174408973593}
   bornWithPrisms: {x: 1, y: 20}
-  restSeconds: {x: 6, y: 14}
+  restSeconds: {x: 20, y: 47}
   leastChangeSeconds: 0.8
   growthVolume: 16
+  starveSeconds: 45
+  mintVolume: 64
+  kinSeconds: 4
+  crowdedAt: 1.5
+  sparseAt: 0.5
+  mergeReach: 2
+  moods: 1
+  largeMoodDamping: 0.5
+  bornInAnyDomain: 1
+  gatherReach: 600
+  convergeSeconds: 6
+  colonyTiers: 7
   spindleAuthoredEroded: 1
   Phase: 0
 --- !u!1 &6730920616416142416
@@ -331,3 +344,20 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 8182856232501990}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5810342876402137711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6455206541193087406}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bae2b54c7194cab7aca61042b44e84e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fixReach: 60
+  fixSeconds: 2.5
+  playersOnly: 0
+  artifactId: shapeshifter-fix
+  senseInterval: 0.2

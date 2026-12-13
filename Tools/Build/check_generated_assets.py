@@ -612,6 +612,9 @@ SPAWN_MATRIX_TOY = "Assets/_SO_Assets/Toys/Toy_SpawnMatrix.asset"
 # A vessel's crystal effect releases one exact fauna config when the vessel collects a crystal (Jacks' omni worm).
 SPAWN_FAUNA_EFFECT_SCRIPT = "1652fc4c50694c5c9ed22cc8ad7014cf"   # VesselSpawnFaunaByCrystalEffectSO
 WILDLIFE_STANDARDS = ("Assets/Resources/ChargeWildlife.asset", "Assets/Resources/MassSpaceWildlife.asset")
+# The shapeshifters' library asset (ShapeshifterLibraryAsset) names the configs its own code spawns in play: the colony
+# a swarm merges into or a mother buds (colonyConfig) and the free shapeshifter a colony member becomes (freeConfigs).
+SHAPESHIFTER_SHAPES = "Assets/_SO_Assets/Shapeshifters/Shapeshifter Shapes.asset"
 CELL_SELECTOR_SCENE = "Assets/_Scenes/Menu_Main.unity"
 
 
@@ -688,6 +691,13 @@ def check_swarm(audit, changed):
     for std in WILDLIFE_STANDARDS:
         if tree.exists(std) and "Species:" in tree.read(std):
             block = re.match(r"(?:\n  [- ] .*)*", tree.read(std).split("Species:", 1)[1])
+            listed.update(re.findall(r"guid: ([0-9a-f]{32})", block.group(0)))
+    # ...and the shapeshifters' library asset spawns its colonyConfig and its freeConfigs in play.
+    if tree.exists(SHAPESHIFTER_SHAPES):
+        shapes = tree.read(SHAPESHIFTER_SHAPES)
+        listed.update(re.findall(r"(?m)^  colonyConfig: \{fileID: 11400000, guid: ([0-9a-f]{32}), type: 2\}$", shapes))
+        if "freeConfigs:" in shapes:
+            block = re.match(r"(?:\n  [- ] .*)*", shapes.split("freeConfigs:", 1)[1])
             listed.update(re.findall(r"guid: ([0-9a-f]{32})", block.group(0)))
     # ...and a vessel crystal effect (VesselSpawnFaunaByCrystalEffectSO) releases its `fauna` config in play.
     for dirpath, _, names in os.walk(os.path.join(ROOT, "Assets", "_SO_Assets")):

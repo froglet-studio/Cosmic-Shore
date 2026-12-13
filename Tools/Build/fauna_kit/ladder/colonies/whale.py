@@ -79,3 +79,15 @@ def motion(c, sts):
         slope = amp * 2 * math.pi / (MOTION["wavelength"] * L)                      # the wave's steepest slope there
         out[st["id"]] = {"a": (0.0, amp, 0.0), "lag": u / MOTION["wavelength"], "tilt": -math.atan(slope), "hinge": (1.0, 0.0, 0.0)}
     return out
+
+
+# What each crystal is made of (Garrett, 2026-12-13, item 5: one multi-element, multi-domain form; ladder/recipes.py).
+# First match wins; a selector names a part, a role, a chain prefix or an id (regular expression).
+EXPRESSES = ("Mass", "Blue")      # its largest element share and its largest domain share
+RECIPE = [
+    ({"part": "whale_brow"}, "Mass", "Jade"),        # the great baleen brow: the gentle giant's head, in the second colour
+    ({"part": "whale_fin"}, "Space", "Blue"),        # the long flippers: the one wide, thin, reaching thing it owns
+    ({"part": "whale_rib"}, "Mass", "Blue"),         # the barrel: bulk is Mass
+    ({"part": "whale_ped"}, "Time", "Blue"),         # the tail stock and the flukes are the stroke: Time, the quick one
+    ({"part": "whale_fluke"}, "Time", "Jade"),
+]

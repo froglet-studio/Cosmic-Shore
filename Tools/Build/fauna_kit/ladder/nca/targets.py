@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 KIT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, KIT)
 
-RUNGS = {1: 'shipped/tadpole', 2: '../ladder/larvae/phage', 3: '../ladder/larvae/tripos', 4: 'shipped/clawfish', 5: 'copepod', 6: 'tern',
+RUNGS = {1: 'shipped/tadpole', 2: 'phage', 3: 'tripos', 4: 'shipped/clawfish', 5: 'copepod', 6: 'tern',
          7: 'shipped/bee', 8: 'flyingfish', 9: 'ray', 10: 'shipped/shark', 11: 'hornet', 12: 'samara',
          13: 'osprey', 14: 'mola', 15: 'squid', 16: 'nettle', 17: 'manta', 18: 'turtle', 19: 'dandelion', 20: 'plume'}
 FALLBACK = {'shipped/bee': 'bee'}   # shipped/bee does not exist in the kit; specs/bee.py does (7 prisms)

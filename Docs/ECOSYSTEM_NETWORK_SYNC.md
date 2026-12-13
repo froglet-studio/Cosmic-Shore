@@ -234,7 +234,9 @@ keeps the latest payload for each channel and sends it to late joiners right aft
   Handle your own channel and call `base` for the rest. An unknown channel is ignored, so an older build
   reads a newer one's state as nothing.
 - **Shipped channels:** `LeashMark` (1, 4 bytes, `FaunaNetworkSync.PackLeashMark`), `StolenDomain` (2, 1 byte),
-  `ShieldBody` (3, 0 bytes; its presence is the state).
+  `ShieldBody` (3, 0 bytes; its presence is the state), `HeartPassedOn` (4, 0 bytes; protocol 55): the
+  host's `Fauna.PassHeartOn()` puts a creature's own heart away when it passes into another body (a
+  shapeshifter merging into a colony, being absorbed, or converting), and every peer puts its copy away.
 - **Shipped by S4 (2026-12-13, protocol 53):**
   - `ShapeshifterForm` (16): `ShapeshifterFormState`, 16 bytes - version, epoch, the form it rests at or
     is leaving, the form it is going to, its live prisms, the change's start (server time) and seconds.
@@ -242,9 +244,13 @@ keeps the latest payload for each channel and sends it to late joiners right aft
     `ApplyChange` path, joins a change mid-line, queues one that arrives mid-change, reseats on its
     first event, and decides nothing itself (`ShapeshifterFormReplica.MayDecide`). A PrismLoss past
     the last event's prisms is dropped (the body re-indexes at every change).
-  - `ColonyTopology` (17), first byte the kind: `KaijuTopologyState` (35 + 1 byte a member: the
-    colony, the member id at each station of the layout for its count, the orbit, the last closing
-    of ranks, the death style) and `WormTopologyState` (9 + 3 bytes a segment: the chain as host
+  - `ColonyTopology` (17), first byte the kind: `KaijuTopologyState` (41 + 1 byte a member + 1 byte a
+    leaver since protocol 55: the colony, the member id at each station of the layout for its count,
+    the orbit, the last closing of ranks, the death style, flags (inside the membrane, departing,
+    swims a path), the radius it is easing to, and the ids of members that LEFT ALIVE since the last
+    topology: a puppet lets those swim free, and kills every other member the host stops naming.
+    Member ids are the host's (`NextMemberId`, 0-127), not the layout index, so an absorbed member
+    and a daughter colony's members keep one id on every peer) and `WormTopologyState` (9 + 3 bytes a segment: the chain as host
     segment ids and roles, the death style, the tail whip). Members are not streamed: a member's or
     segment's prism loss rides the colony's stream id (`ColonyMemberPrism`: 7-bit member, 9-bit
     prism, through the virtual `Fauna.ApplyReplicatedBodyPrismLoss`). The largest colony (100

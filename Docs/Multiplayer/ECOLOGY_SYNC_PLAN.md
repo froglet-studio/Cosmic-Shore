@@ -33,14 +33,14 @@ Classes in play. Fauna: `LightFauna` (+ `GrownFauna`, `ShapeshifterFauna`), `Boi
 `BreathingCrystalFlora`, `MandelbulbFlora`, `NestedGyroidFlora`, `PhyllotacticFlora`, `PhysarumSclerotium`,
 `SnapTrapFlora`.
 
-## 0.1 Where it stands at integration (2026-12-13, `claude/gracious-johnson-apjdmy`, S1-S5 merged, protocol 54)
+## 0.1 Where it stands at integration (2026-12-13, `claude/gracious-johnson-apjdmy`, S1-S5 and `bleeding-edge` at `75937fa20f` merged, protocol 55)
 
 | Part | State |
 |---|---|
 | **The lava lamp** | Menu_Main's Cell is a networked cell (S1): NetworkObject, `CellNetworkSync` (host decides the config, `hostDecidesConfig`), `FloraNetworkSync`, `FaunaPopulationSync`. A guest waits for the host's config at boot (10 s fallback) and rebuilds its cell's life from the host's on join and on every swap; a guest's Cell Selector asks the host |
 | Fauna transport | ONE batched stream per cell (S2, `FaunaPopulationSync`): reliable births/deaths/losses/extra state, 12-byte poses at 4 Hz, a full snapshot for a late joiner. No creature prefab carries a NetworkObject |
 | Species naming | `EcologySpeciesCatalog` (310 fauna, 320 flora at stable indices), generated append-only and gated |
-| Fauna opted in | **282 of 310** configs: every `LightFauna`, `GrownFauna`, `Boid`, `BeeFauna` species (S2), the shapeshifters' cell configs and the worm colony (S4), the swarm and NCA configs (S5) |
+| Fauna opted in | **287 of 310** configs: every `LightFauna`, `GrownFauna`, `Boid`, `BeeFauna` species (S2), the shapeshifters' cell configs and the worm colony (S4), the swarm and NCA configs (S5), and the five canonical shapeshifter configs `Shapeshifter Shapes.asset` names (the colony a swarm merges into, the free shapeshifter a member becomes), which the shapeshifter code spawns at runtime since 2026-12-13 |
 | Flora opted in | **All 320** (S3: `NetworkSynced` defaults on). Placement, domain and element replicate; growth stays each peer's own |
 | Shapeshifters | Form on channel 16, decided by the host, applied by puppets through the same code (S4) |
 | Colonies | The kaiju's and the worm colony's topology on channel 17 (S4) |
@@ -283,7 +283,8 @@ points; design in `Docs/ECOSYSTEM_NETWORK_SYNC.md` §3, §5, §7):
   - The server keeps the latest payload per channel, and a late joiner gets it right after the birth.
 - Receive on a puppet: override
   `protected virtual void Fauna.OnReplicatedExtraState(FaunaExtraChannel channel, ReadOnlySpan<byte> payload)`.
-  Handle your channel and call `base`; the base handles LeashMark (1), StolenDomain (2) and ShieldBody (3).
+  Handle your channel and call `base`; the base handles LeashMark (1), StolenDomain (2), ShieldBody (3) and
+  HeartPassedOn (4).
 - Channels are claimed numbers, never reused: **16 `ShapeshifterForm` (S4), 17 `ColonyTopology` (S4/S5),
   18 `VirtualBody` (S5)**. A colony needing more than 255 bytes splits across channels.
 - **Teach the stream a class in the same commit as its opt-ins:** widen `FaunaNetworkSync.StreamFlies`
@@ -350,9 +351,10 @@ nothing was played or MPPM'd.
     (`ShapeshifterBody.Advance`), queues an event that arrives mid-change, and reseats on its first event.
   - On a puppet no timer, rest or meal decides the form (`ShapeshifterFormReplica`, pure and tested).
   - The body re-indexes its prisms at every change, and a `PrismLoss` past the last event's prisms is dropped.
-- **The kaiju's topology rides channel 17** (`KaijuTopologyState`, 35 bytes plus 1 a member): the colony, the member id
-  at each station of the layout for its count, the orbit (tilt, heading, theta, radius, clock at a server time), the
-  last closing of ranks and the death style.
+- **The kaiju's topology rides channel 17** (`KaijuTopologyState`, 41 bytes plus 1 a member and 1 a leaver since
+  protocol 55; 35 plus 1 a member before): the colony, the member id at each station of the layout for its count, the
+  orbit (tilt, heading, theta, radius, clock at a server time), the last closing of ranks, the death style, flags,
+  the radius it eases to, and the members that left alive.
   - A puppet bears the members the host names, kills the ones it stops naming, closes ranks through the same
     `MoveSlot`, and eases into the host's orbit. The orbit is re-sent every `orbitResyncSeconds` (10).
 - **The worm colony's topology rides channel 17 too** (`WormTopologyState`, 9 bytes plus 3 a segment): the chain head
@@ -493,6 +495,27 @@ stream that despawns without a scene reload leaves frozen puppets; two smaller o
   scenario; publish "once" state through `OnStreamBound`, never a private latch.
 - **The first editor session:** the first entry of `Docs/UNITY_VERIFICATION_CHECKLIST.md`, twenty steps, cheapest
   first. Step 5 is the headline; its log marks say which seam failed.
+
+**`bleeding-edge` merged in (2026-12-13, at `75937fa20f`, protocol 55).** Garrett's 51 commits since the branch point
+gave the shapeshifters a life S4 did not sync: free shapeshifters school, tour and starve, a swarm converges and merges
+into a colony, a colony absorbs a free shapeshifter, lets a member go free, buds daughters (the Volvox), leaves the
+cell, and a serpent swims its own path. What the merge added so a guest sees the host's:
+- **Free shapeshifters** stay host-decided: the new decision tick and `OnFed` sit behind `IsSimAuthority` and
+  `ShapeshifterFormReplica.MayDecide`; a puppet follows the pose stream and the form events as before.
+- **Born at runtime** (a merged colony, a member gone free, a daughter): spawned from the canonical configs
+  `Shapeshifter Shapes.asset` names, which are now opted in (`author_shapeshifter_cell.py`), so they ride the stream
+  like any birth. `check_generated_assets.py` counts that asset as a spawn list.
+- **Hearts**: a heart that passes into another body is put away through `Fauna.PassHeartOn()` (channel 4).
+- **The colony** (`ShapeshifterColony`): a merged colony's circle through its meeting point is sent as the lean and
+  heading every colony already sends (`ShapeshifterOrbit.AsAround`); topology v2 carries inside/departing/path flags,
+  the radius it eases to, and the members that left alive; member ids are the host's. Absorb, bud, go-free and depart
+  are host-only decisions.
+- **Known limits, by eye in the editor run:** a split's shed prisms are loose mass on a guest; an absorbed member
+  appears at its station on a guest without the swim in; a puppet serpent's path can differ a little while its body
+  is changing length; a member the host disbands at a full cell is shown as a death on a guest.
+- **Checks:** refcompile 0 errors in project code; the sync harness 119 of 119 (two new cases: a heart passed on, on a
+  guest and for a late joiner; a merged colony's circle rebuilt from its lean and heading), self-test 6 of 6; the shapeshifter harness PASS (B14-B19 included); generators and
+  audits green. Not compiled or played in Unity.
 
 **Recheck, second pass (S5 merged, 2026-12-13).** The branch merged the integration branch again at `6c4ab50b0c`
 (protocol 54) and rechecked S5 with the rest. Two more fixes: `SwarmFauna` and `NcaCreatureFauna` clear their published

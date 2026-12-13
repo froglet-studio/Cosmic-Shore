@@ -134,6 +134,7 @@ namespace CosmicShore.Gameplay
         public virtual void Initialize(Cell host)
         {
             cell = host;
+            crystal = new GameObject(name + " heart").transform;
             BuildBody(BodyPrismCount);
         }
 
@@ -155,6 +156,10 @@ namespace CosmicShore.Gameplay
             host.RegisterLiveFauna(this);
         }
         protected void ProvisionHeart(Element element) => _element = element;
+
+        // The heart Fauna.Replication.cs's PassHeartOn puts away (LifeForm.crystal in the game): made at Initialize.
+        protected Component crystal;
+        public bool HeartShown => crystal && crystal.gameObject.activeInHierarchy;
 
         void ShowLeashMark()                                                          // Fauna.cs:212
         {

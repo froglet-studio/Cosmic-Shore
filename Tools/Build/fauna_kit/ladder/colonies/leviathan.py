@@ -254,3 +254,16 @@ def motion(c, sts):
         elif st["id"] == "head":
             out[st["id"]] = {"sq": (MOTION["lobes"]["radius_open"], MOTION["lobes"]["radius_furled"])}
     return out
+
+
+# What each crystal is made of (Garrett, 2026-12-13, item 5: one multi-element, multi-domain form; ladder/recipes.py).
+# First match wins; a selector names a part, a role, a chain prefix or an id (regular expression).
+EXPRESSES = ("Space", "Blue")      # its largest element share and its largest domain share
+RECIPE = [
+    ({"part": "leviathan_head"}, "Charge", "Blue"),
+    ({"part": "leviathan_gill"}, "Mass", "Jade"),    # the trunk's diamond: Mass
+    ({"part": "leviathan_pelvic"}, "Mass", "Jade"),
+    ({"part": "leviathan_tail"}, "Time", "Blue"),    # the whip tail
+    ({"part": "leviathan_tip"}, "Space", "Jade"),    # jade wingtips
+    ({"part": "leviathan_panel"}, "Space", "Blue"),  # the great wings: Space
+]

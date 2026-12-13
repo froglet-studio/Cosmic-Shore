@@ -80,46 +80,74 @@ namespace CosmicShore.Gameplay
     /// A shapeshifter colony's TOPOLOGY (<see cref="FaunaExtraChannel.ColonyTopology"/>, channel 17; plan §1 decision 6):
     /// which colony of the library it is now, which members live and the station each holds (the layout for the
     /// current count), and the anchor's orbit round its cell. Members are not streamed creatures of their own: the
-    /// colony names them by a member id (their birth order, 0 to 127), and a member's prism loss travels on the
-    /// colony's stream id (<see cref="ColonyMemberPrism"/>).
+    /// colony names them by a member id (0 to 127: its birth order, then the next free id for a member taken in later),
+    /// and a member's prism loss travels on the colony's stream id (<see cref="ColonyMemberPrism"/>).
     ///
     /// <para>The layout for a count is the library's (<c>Colony.Layout(count)</c>), so the payload names, for each of
-    /// its stations in order, the member that holds it: one byte a member. Header 35 bytes, so a colony of up to
-    /// <see cref="MostMembers"/> fits one channel; the largest the library holds is 100 (the kaiju bracket). No colony
+    /// its stations in order, the member that holds it: one byte a member. A member a puppet holds that the payload no
+    /// longer names is gone: it DIED (in <see cref="DeathStyle"/>) unless <see cref="Left"/> lists it, and then it left
+    /// the body alive (it went free as a shapeshifter of its own, a budded daughter took it, the body let it go) and
+    /// the puppet's copy goes without a death and without a crystal. A member id the puppet does not hold yet is one
+    /// the host took in (a colony grows by taking in free shapeshifters): the puppet bears it at its station.</para>
+    ///
+    /// <para>Header <see cref="HeaderSize"/> bytes, so up to <see cref="MostMembers"/> member bytes (stations and
+    /// leavers together) fit one channel; the largest colony the library holds is 100 (the kaiju bracket). No colony
     /// needs a second channel, so none is claimed.</para>
     /// </summary>
     public struct KaijuTopologyState
     {
         /// <summary>The stream's limit for one channel's payload (<c>FaunaExtraState.MaxPayload</c>; kept here so this file stays pure C#).</summary>
         public const int MaxPayload = 255;
-        public const int HeaderSize = 1 + 2 + 2 + 1 + 4 * 7 + 1;
+        public const int HeaderSize = 1 + 2 + 2 + 1 + 4 * 7 + 1 + 1 + 4 + 1;
+        /// <summary>The most member bytes one payload holds: its stations and its leavers together.</summary>
         public const int MostMembers = MaxPayload - HeaderSize;
         /// <summary>A station no member holds (a member died during the colony's birth, before it closed ranks).</summary>
         public const byte NoMember = 255;
+
+        /// <summary><see cref="Flags"/>: it lives INSIDE its cell (a Big or Giant colony a swarm merged into), so its
+        /// circle is not held outside the membrane.</summary>
+        public const byte FlagInside = 1;
+        /// <summary><see cref="Flags"/>: it is leaving its cell (a Kaiju a swarm merged into): its circle widens at the
+        /// leaving rate until the host removes it.</summary>
+        public const byte FlagDeparting = 2;
+        /// <summary><see cref="Flags"/>: it swims a serpent's path (<see cref="ShapeshifterSerpent"/>: it was born a serpent),
+        /// so <see cref="Theta"/> is its head's carrier length over the radius.</summary>
+        public const byte FlagPath = 4;
 
         public ushort Epoch;
         /// <summary>The library's index of the colony it is now.</summary>
         public ushort Colony;
         /// <summary>The orbit's lean and heading (radians, as <see cref="ShapeshifterOrbit.Around"/> takes them).</summary>
         public float Tilt, Heading;
-        /// <summary>Where it is on the circle, the circle's radius now, and the colony's wave clock, all at <see cref="Time"/>.</summary>
+        /// <summary>Where it is on the circle (a serpent: its head's carrier length over the radius, which does not wrap),
+        /// the circle's radius now, and the colony's wave clock, all at <see cref="Time"/>.</summary>
         public float Theta, Radius, Clock;
         /// <summary>Server time of the orbit sample.</summary>
         public float Time;
         /// <summary>Server time of the last closing of ranks (the members named as moved swim from then).</summary>
         public float MovedAt;
-        /// <summary>The death of the members this payload no longer names (a <c>LifeformDeathStyle</c>).</summary>
+        /// <summary>The death of the members this payload no longer names and <see cref="Left"/> does not list (a <c>LifeformDeathStyle</c>).</summary>
         public byte DeathStyle;
+        /// <summary><see cref="FlagInside"/>, <see cref="FlagDeparting"/>, <see cref="FlagPath"/>.</summary>
+        public byte Flags;
+        /// <summary>The radius the circle is moving to (a body that shrank, a colony inside its cell, a Kaiju leaving).</summary>
+        public float WantRadius;
         /// <summary>For each station of the layout in order, the member id holding it.</summary>
         public byte[] Members;
+        /// <summary>The member ids that left the body alive since the last payload (never null after a read).</summary>
+        public byte[] Left;
 
-        public int SizeOf => HeaderSize + (Members?.Length ?? 0);
+        public bool Inside => (Flags & FlagInside) != 0;
+        public bool Departing => (Flags & FlagDeparting) != 0;
+        public bool SwimsPath => (Flags & FlagPath) != 0;
+
+        public int SizeOf => HeaderSize + (Members?.Length ?? 0) + (Left?.Length ?? 0);
 
         public bool TryWrite(Span<byte> to, out int written)
         {
             written = 0;
-            int n = Members?.Length ?? 0;
-            if (n > MostMembers || to.Length < HeaderSize + n) return false;
+            int n = Members?.Length ?? 0, left = Left?.Length ?? 0;
+            if (n + left > MostMembers || to.Length < HeaderSize + n + left) return false;
             to[0] = (byte)ColonyTopologyKind.Kaiju;
             BinaryPrimitives.WriteUInt16LittleEndian(to.Slice(1), Epoch);
             BinaryPrimitives.WriteUInt16LittleEndian(to.Slice(3), Colony);
@@ -131,9 +159,13 @@ namespace CosmicShore.Gameplay
             WireFloat.Write(to.Slice(22), Clock);
             WireFloat.Write(to.Slice(26), Time);
             WireFloat.Write(to.Slice(30), MovedAt);
-            to[HeaderSize - 1] = DeathStyle;
+            to[34] = DeathStyle;
+            to[35] = Flags;
+            WireFloat.Write(to.Slice(36), WantRadius);
+            to[40] = (byte)left;
             if (n > 0) Members.AsSpan(0, n).CopyTo(to.Slice(HeaderSize));
-            written = HeaderSize + n;
+            if (left > 0) Left.AsSpan(0, left).CopyTo(to.Slice(HeaderSize + n));
+            written = HeaderSize + n + left;
             return true;
         }
 
@@ -141,8 +173,8 @@ namespace CosmicShore.Gameplay
         {
             state = default;
             if (from.Length < HeaderSize || from[0] != (byte)ColonyTopologyKind.Kaiju) return false;
-            int n = from[5];
-            if (from.Length < HeaderSize + n) return false;
+            int n = from[5], left = from[40];
+            if (n + left > MostMembers || from.Length < HeaderSize + n + left) return false;
             state.Epoch = BinaryPrimitives.ReadUInt16LittleEndian(from.Slice(1));
             state.Colony = BinaryPrimitives.ReadUInt16LittleEndian(from.Slice(3));
             state.Tilt = WireFloat.Read(from.Slice(6));
@@ -152,8 +184,11 @@ namespace CosmicShore.Gameplay
             state.Clock = WireFloat.Read(from.Slice(22));
             state.Time = WireFloat.Read(from.Slice(26));
             state.MovedAt = WireFloat.Read(from.Slice(30));
-            state.DeathStyle = from[HeaderSize - 1];
+            state.DeathStyle = from[34];
+            state.Flags = from[35];
+            state.WantRadius = WireFloat.Read(from.Slice(36));
             state.Members = from.Slice(HeaderSize, n).ToArray();
+            state.Left = from.Slice(HeaderSize + n, left).ToArray();
             return true;
         }
     }

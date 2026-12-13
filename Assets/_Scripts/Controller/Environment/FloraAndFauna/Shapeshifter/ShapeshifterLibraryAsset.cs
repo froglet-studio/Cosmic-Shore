@@ -51,13 +51,43 @@ namespace CosmicShore.Gameplay
                  "granted a decode waits: its change takes longer, it never skips.")]
         [SerializeField, Min(1)] int decodesAFrame = 8;
 
+        [Header("Elements")]
+        [Tooltip("How wide a Space body's strands are, a share of the genome's own (Garrett, 2026-12-13, decision 4B: " +
+                 "Space forms are thinned in the decoder). Every other element is 1.")]
+        [SerializeField, Range(0.2f, 1f)] float spaceStrandWidth = 0.6f;
+
         [Header("Conversion (generated: author_shapeshifter_cell.py)")]
         [Tooltip("The fauna a shapeshifter can become: one row for each form of the library that is a fauna of the game.")]
         [SerializeField] List<Species> species = new();
 
+        [Header("Colonies (generated: author_shapeshifter_cell.py)")]
+        [Tooltip("ShapeshifterRecipes.bytes: the element and domain of every station of every colony (unity_export.py, " +
+                 "from the lab's ladder/recipes.py). A swarm merges into a colony only when it holds the colony's recipe.")]
+        [SerializeField] TextAsset recipes;
+        [Tooltip("The config a colony a swarm merged into is born under (the Big, Giant and Kaiju colonies are one prefab).")]
+        [SerializeField] FaunaConfigurationSO colonyConfig;
+        [Tooltip("The free shapeshifter's config for each element, in the order Charge, Mass, Space, Time: a colony " +
+                 "member that no form of its colony has room for goes free as one of these.")]
+        [SerializeField] FaunaConfigurationSO[] freeConfigs = new FaunaConfigurationSO[4];
+
+        [Header("The hearts of the largest (Garrett, 2026-12-13)")]
+        [Tooltip("The omni crystal a Giant carries as its heart, and the one at the centre of a Kaiju's little cell.")]
+        [SerializeField] Crystal omniCrystal;
+        [Tooltip("The little cell's membrane (a plain sphere mesh of radius 1 at scale 1).")]
+        [SerializeField] GameObject seedMembrane;
+        [Tooltip("The little cell's nucleus (a plain sphere mesh of radius 1 at scale 1).")]
+        [SerializeField] GameObject seedNucleus;
+        [Tooltip("The radius of a Kaiju's little cell, in units.")]
+        [SerializeField, Min(1f)] float seedCellRadius = 120f;
+
         ShapeshifterLibrary _library;
+        ShapeshifterRecipes _recipes;
+        bool _recipesFailed;
         ShapeshifterGenome _genome;
-        Mesh[] _formMeshes;
+        Mesh[] _formMeshes, _thinMeshes;
+
+        /// <summary>The strand width a body of <paramref name="element"/> decodes at (1 but for Space).</summary>
+        public float StrandWidth(Element element) => element == Element.Space ? spaceStrandWidth : 1f;
         int[] _triangles;
         Vector2[] _uvs;
         Vector4[] _tangents;
@@ -89,6 +119,7 @@ namespace CosmicShore.Gameplay
                 }
                 _genome = new ShapeshifterGenome(_library);
                 _formMeshes = new Mesh[_library.Forms.Length];
+                _thinMeshes = new Mesh[_library.Forms.Length];
                 int nv = _library.VertexCount;
                 _positions = new float[nv * 3];
                 _normals = new float[nv * 3];
@@ -114,19 +145,65 @@ namespace CosmicShore.Gameplay
             return true;
         }
 
+        /// <summary>What every colony member is made of, and which colony a swarm can become; null (logged once) when
+        /// the table is missing or does not fit the library.</summary>
+        public ShapeshifterRecipes Recipes
+        {
+            get
+            {
+                if (_recipes != null || _recipesFailed) return _recipes;
+                var lib = Library;
+                if (lib == null || !recipes)
+                {
+                    _recipesFailed = true;
+                    CSDebug.LogError($"{name}: no recipe table is assigned (ShapeshifterRecipes.bytes); swarms cannot merge into colonies.");
+                    return null;
+                }
+                try
+                {
+                    _recipes = ShapeshifterRecipes.Parse(recipes.bytes, lib);
+                }
+                catch (FormatException e)
+                {
+                    _recipesFailed = true;
+                    CSDebug.LogError($"{name}: the recipe table does not fit the library ({e.Message}). Run unity_export.py.");
+                }
+                return _recipes;
+            }
+        }
+
+        public Crystal OmniCrystal => omniCrystal;
+        public GameObject SeedMembrane => seedMembrane;
+        public GameObject SeedNucleus => seedNucleus;
+        public float SeedCellRadius => seedCellRadius;
+
+        /// <summary>The config a merged colony is born under.</summary>
+        public FaunaConfigurationSO ColonyConfig => colonyConfig;
+
+        /// <summary>The free shapeshifter's config for an element, or null.</summary>
+        public FaunaConfigurationSO FreeConfig(Element element)
+        {
+            int i = (int)element - 1;
+            return freeConfigs != null && i >= 0 && i < freeConfigs.Length ? freeConfigs[i] : null;
+        }
+
         /// <summary>The decoder, shared: it holds scratch, so it is for the main thread only.</summary>
         public ShapeshifterGenome Genome => Library != null ? _genome : null;
 
         void OnDisable()
         {
             // meshes built at run time do not outlive the asset's session (domain reload off keeps statics and SO state)
-            if (_formMeshes != null)
-                for (int i = 0; i < _formMeshes.Length; i++)
-                    if (_formMeshes[i]) DestroyMesh(_formMeshes[i]);
+            foreach (var meshes in new[] { _formMeshes, _thinMeshes })
+                if (meshes != null)
+                    for (int i = 0; i < meshes.Length; i++)
+                        if (meshes[i]) DestroyMesh(meshes[i]);
             _library = null;
             _genome = null;
             _formMeshes = null;
+            _thinMeshes = null;
             _speciesOfForm = null;
+            _recipes = null;
+            _recipesFailed = false;
         }
 
         static void DestroyMesh(Mesh mesh)
@@ -135,18 +212,21 @@ namespace CosmicShore.Gameplay
             else DestroyImmediate(mesh);
         }
 
-        /// <summary>The skin of <paramref name="form"/> at rest, in the body's own space. Shared: never write to it.</summary>
-        public Mesh FormMesh(int form)
+        /// <summary>The skin of <paramref name="form"/> at rest, in the body's own space, at a strand width of 1 or the
+        /// Space width (<see cref="StrandWidth"/>). Shared: never write to it.</summary>
+        public Mesh FormMesh(int form, float strandWidth = 1f)
         {
             var lib = Library;
             if (lib == null || form < 0 || form >= lib.Forms.Length) return null;
-            if (_formMeshes[form]) return _formMeshes[form];
+            bool thin = strandWidth < 0.999f;
+            var cache = thin ? _thinMeshes : _formMeshes;
+            if (cache[form]) return cache[form];
             var f = lib.Forms[form];
             var mesh = NewSkin(f.Name);
-            _genome.Decode(lib.Genomes, form * lib.Dim, f.Cx, f.Cy, f.Cz, f.Scale, _positions, _normals);
+            _genome.Decode(lib.Genomes, form * lib.Dim, f.Cx, f.Cy, f.Cz, f.Scale, _positions, _normals, thin ? spaceStrandWidth : 1f);
             Upload(mesh, f.Cx, f.Cy, f.Cz, f.Scale);
             mesh.UploadMeshData(false);
-            return _formMeshes[form] = mesh;
+            return cache[form] = mesh;
         }
 
         /// <summary>A skin mesh of a body's own, for a change (same topology as every form's, marked dynamic).</summary>
@@ -183,9 +263,9 @@ namespace CosmicShore.Gameplay
         /// Decode the state a share <paramref name="t"/> along the turning line between two genomes into
         /// <paramref name="mesh"/> (a body's own, from <see cref="NewChangingSkin"/>), placed at a centre and scale.
         /// </summary>
-        public void DecodeInto(Mesh mesh, float[] genome, float cx, float cy, float cz, float scale)
+        public void DecodeInto(Mesh mesh, float[] genome, float cx, float cy, float cz, float scale, float strandWidth = 1f)
         {
-            _genome.Decode(genome, 0, cx, cy, cz, scale, _positions, _normals);
+            _genome.Decode(genome, 0, cx, cy, cz, scale, _positions, _normals, strandWidth);
             Upload(mesh, cx, cy, cz, scale);
         }
 

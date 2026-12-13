@@ -150,9 +150,12 @@ namespace EcologySyncHarness
                     var members = new byte[rng.Next(0, KaijuTopologyState.MostMembers + 1)];
                     rng.NextBytes(members);
                     var kaiju = new KaijuTopologyState { Epoch = (ushort)rng.Next(65536), Colony = (ushort)rng.Next(65536), Tilt = 1f, Heading = 2f, Theta = 3f, Radius = 4f, Clock = 5f, Time = 6f, MovedAt = 7f, DeathStyle = (byte)rng.Next(256), Members = members };
+                    var left = new byte[rng.Next(0, KaijuTopologyState.MostMembers - members.Length + 1)];
+                    rng.NextBytes(left);
+                    kaiju.Left = left; kaiju.Flags = (byte)rng.Next(256); kaiju.WantRadius = 8f;
                     var kb = new byte[kaiju.SizeOf];
                     Check(kaiju.TryWrite(kb, out int kn) && kn == kb.Length && kn <= FaunaExtraState.MaxPayload, "kaiju written inside one channel");
-                    Check(KaijuTopologyState.TryRead(kb, out var gotKaiju) && ((ReadOnlySpan<byte>)gotKaiju.Members).SequenceEqual(members) && gotKaiju.Epoch == kaiju.Epoch, "kaiju");
+                    Check(KaijuTopologyState.TryRead(kb, out var gotKaiju) && ((ReadOnlySpan<byte>)gotKaiju.Members).SequenceEqual(members) && ((ReadOnlySpan<byte>)gotKaiju.Left).SequenceEqual(left) && gotKaiju.Flags == kaiju.Flags && gotKaiju.WantRadius == kaiju.WantRadius && gotKaiju.Epoch == kaiju.Epoch, "kaiju");
                     int cut = rng.Next(0, kb.Length);
                     Check(!KaijuTopologyState.TryRead(kb.AsSpan(0, cut), out _), $"a kaiju payload cut to {cut} of {kb.Length} bytes was read");
 
@@ -177,7 +180,7 @@ namespace EcologySyncHarness
                     var junk = new byte[rng.Next(0, 300)];
                     rng.NextBytes(junk);
                     if (ShapeshifterFormState.TryRead(junk, out _)) Check(junk.Length >= ShapeshifterFormState.Size && junk[0] == ShapeshifterFormState.Version, "form read junk");
-                    if (KaijuTopologyState.TryRead(junk, out var k)) Check(junk[0] == (byte)ColonyTopologyKind.Kaiju && KaijuTopologyState.HeaderSize + k.Members.Length <= junk.Length, "kaiju read junk past its end");
+                    if (KaijuTopologyState.TryRead(junk, out var k)) Check(junk[0] == (byte)ColonyTopologyKind.Kaiju && KaijuTopologyState.HeaderSize + k.Members.Length + k.Left.Length <= junk.Length, "kaiju read junk past its end");
                     if (WormTopologyState.TryRead(junk, out var w)) Check(junk[0] == (byte)ColonyTopologyKind.Worm && WormTopologyState.HeaderSize + 3 * w.Count <= junk.Length, "worm read junk past its end");
                 }
             });

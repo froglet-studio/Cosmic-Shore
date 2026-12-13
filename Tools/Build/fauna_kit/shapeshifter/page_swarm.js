@@ -62,7 +62,7 @@ const SWARM = (() => {
   function stationPose(st, K, T, out) {   /* colony.MOTION_FORMULA: where a member is at time T */
     const mo = st.mo, f = K.motion.frequency_hz || 0.5, x = f * T - mo.lag, w = reduce ? 0 : Math.sin(2 * Math.PI * x);
     out.p.set(st.p[0] + mo.a[0] * w, st.p[1] + mo.a[1] * w, st.p[2] + mo.a[2] * w); out.q.set(st.q[0], st.q[1], st.q[2], st.q[3]);
-    if (mo.tilt && !reduce) { Q4b.setFromAxisAngle(D3.set(mo.hinge[0], mo.hinge[1], mo.hinge[2]), mo.tilt * Math.cos(2 * Math.PI * x)); out.q.premultiply(Q4b); }
+    if (mo.tilt && !reduce) { Q4b.setFromAxisAngle(D3.set(mo.hinge[0], mo.hinge[1], mo.hinge[2]), mo.tilt * Math.cos(2 * Math.PI * (mo.tilt_lag === undefined ? x : f * T - mo.tilt_lag))); out.q.premultiply(Q4b); }
     let sq = mo.sq[0]; if (mo.sq[0] !== mo.sq[1] && !reduce) { const share = K.motion.squeeze_share || 0.33, xx = ((x % 1) + 1) % 1, k = xx < share ? xx / share : 1 - (xx - share) / (1 - share); sq = mo.sq[0] - (mo.sq[0] - mo.sq[1]) * k * k * (3 - 2 * k); }
     out.s.set(st.s * sq, st.s * sq, st.s); return out; }
   function fuse() {
