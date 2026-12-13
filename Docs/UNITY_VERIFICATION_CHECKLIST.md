@@ -65,6 +65,59 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Ecology sync: the first editor session, ONE ordered run for S1-S4 and the recheck's fixes (`claude/ecosync-recheck`, 2026-12-13, Yash) — REF-COMPILED (player and editor), HARNESS 99 OF 99 (`Tools/Build/ecology_sync_harness`: the shipped replication code against stand-ins), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN IN UNITY, NOT PLAYED, NO MPPM RUN
+
+**What landed.** Every flora and fauna networked, the lava lamp included (`Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md`
+S1-S4), then a recheck that found and fixed two blockers and eleven smaller seam bugs
+(`Docs/Multiplayer/ECOLOGY_SYNC_RECHECK.md` §1). This run replaces the MPPM steps of the four entries below.
+
+**Proven without the editor.** `unity_refcompile` player and editor, 0 errors in project code. The harness: 99 cases
+ran and passed (55 from the slices' own EditMode files run unmodified, 16 wire, 8 fuzz, 20 two-peer scenarios), and its
+self-test catches 6 of 6 planted defects. Each fix was reverted alone and its case turned red. The catalog, scene,
+prefab-hash and generator checks are green.
+
+**Not run.** A Unity compile. The EditMode suites in Unity (7 cases could not run headless: 4 of `FloraSlotDataTests`
+that plant real flora, 3 of `EcologySpeciesCatalogTests`, plus `ShapeshifterTests.TheShapeshiftersFlyOnTheStream`).
+Any play. Any MPPM run. The kaiju's and the worm's topology being applied on a guest (wire-tested only).
+
+**Before you start.** MPPM with ONE virtual player, tagged P2 (its own tag, or both sign in as one account). In both
+editors: FrogletTools > Toolbox, the log channels: turn **Ecology** and **ToyBox** on (every mark below is on one of them). P1 is the main
+editor and hosts. Cheapest and most decisive first: stop at the first step that fails and send the logs (after-Play
+Send); the step number says where to look.
+
+| # | Do | Expect | The mark that proves it |
+|---|---|---|---|
+| 1 | Open the project | It compiles. No missing-script warning. Menu_Main's Cell shows NetworkObject, Cell Network Sync (Host Decides Config ticked), Flora Network Sync, Fauna Population Sync (catalog assigned) | A clean console. If this fails nothing else can run |
+| 2 | Test Runner, EditMode: `FaunaStreamWireTests`, `FaunaStreamAuthorityTests`, `EcologyNetworkAuthorityTests`, `CellConfigReplicationTests`, `FloraSlotDataTests`, `EcologySpeciesCatalogTests`, `ShapeshifterTests` | All green: 15, 10, 4, 17, 13, 3, and ShapeshifterTests whole | The Test Runner. The 8 cases that never ran anywhere are in the last three files |
+| 3 | FrogletTools: Audit Stray Network Objects | 0 stray NetworkObjects, 0 dead opt-ins | Its console summary line |
+| 4 | **Solo.** Play from the boot scene on P1 alone. Wait in the lava lamp 60 s. Pick a world with the Cell Selector, then pick the same one again | The lava lamp is exactly as before: creatures swim, eat, breed, wither; both swaps run; no wait at boot | P1's log, once the session is up: `[FaunaPopulationSync] took N standing creature(s) onto the stream` and `[FloraNetworkSync] ... took N standing plant(s) onto the slot list`, N about what you see. No `The host's cell config did not arrive` |
+| 5 | **The headline (E1).** P1 stays in the lava lamp 2 minutes. P2 joins P1's party | P2's lava lamp is P1's: the same world, the same plants in the same places, the same creatures swimming where P1 sees them, gliding (no 4 Hz stepping). Nothing P2 shows is missing on P1 | P2: `[CellNetworkSync] guest: Pin the host's config K (epoch E).` P1, within about 5 s of the join: `[FaunaPopulationSync] client 1 subscribed: snapshot of M creature(s).` with M about P1's creature count. P2: `[FloraNetworkSync] ... replayed S slot(s); S plant(s) stand from the host's list.` |
+| 6 | Still in step 5: count one species on both screens (the sharks, or the largest plants) | The same count. A creature that stops on P1 stops in the same place on P2, without swimming past and back | By eye. This is the recheck's blocker fix: before it, P2 showed only what was born after P1's session started |
+| 7 | **P2 shoots.** P2 shoots one prism off a creature that survives, then shoots another to death | The same prism goes on both screens. The second dies on both in the same style, withers on both, and each screen drops one crystal. P2's score rises once | No error on either console. P1's score for P2's kill: +1 |
+| 8 | **P1 swaps (E2).** With P2 in, P1 picks another world, waits for it, then picks the SAME world again | Both screens suction the old world and grow the new one. P2 ends on P1's world both times, with P1's plants and creatures | Both logs: `Cell swap -> X` then `Cell swap complete -> X`, twice. P2: `guest: Swap the host's config`, twice. P1: a second `client 1 subscribed` after each swap |
+| 9 | **P2 swaps (E3).** P2 picks a world. While it is still changing, P2 picks another | The first pick changes BOTH screens together. The second is ignored on both. P2's world never changes on its own | P2: `[CellSelector] asked the host for X`. P1: `Cell swap -> X`, and for the second pick `cell swap was refused (a swap is in flight)` |
+| 10 | **Shapeshifters (E4).** P1 picks the Shapeshifters world. Watch one free shapeshifter 30 s. P2 shoots one of its prisms. Let it eat trail until it steps up | Each drift starts on both screens together and ends on the same form. The shot steps it down to the same smaller body on both. The step up grows the same prism on both | By eye. A newborn on P2 may show a random body for one frame (known) |
+| 11 | **The kaiju (E5).** Same world. Watch the kaiju circle. P2 kills one member | It is at the same place on the circle on both screens (within a body length). The member withers on both and the SAME member swims to fill the hole on both | By eye. Never ran headless: if it is wrong, it is `ShapeshifterColony.ApplyTopology` |
+| 12 | **A late joiner mid-change.** P2 leaves the party and joins again while a shapeshifter is mid-change and the kaiju is hurt | P2's shapeshifter is already partway along the same change and ends with P1's. The kaiju has P1's members. No creature on P2 that P1 does not show | P1: `client N subscribed: snapshot of M` again, M as before |
+| 13 | **A minigame.** Launch Wildlife Liberation as a party. After a minute P2 kills a worm's middle segment | The same sharks, brittlestars and quadfish on both screens. The worm splits into the same two worms on both. Launching from the menu mid-spawn leaves no leak and no `[Invalid Destroy]` | P1 in the minigame: `client 1 subscribed`. No error on either console |
+| 14 | Return to the menu from the scoreboard, as a party | Both are back in P1's lava lamp, as in step 5 | The step 5 marks again |
+| 15 | **Offline.** NIC off (or Offline in the menu). Repeat step 4 | As step 4. No wait at boot | No `Config choice held for the host's config` |
+| 16 | **Bandwidth (E6).** Wildlife Liberation at its cap (1,198), P2 in | Every species matches. Record NetDiag's per-guest download: about 58 KB/s at cap while everything swims (48 B per creature per second, measured in the harness) | The NetDiag number, written into this entry |
+
+**If a step fails, look here first** (`ECOLOGY_SYNC_RECHECK.md` §5, ranked): step 5 with NO `client 1 subscribed` line
+on P1 means P2's cell never started life (the first-crystal event did not fire on the guest; `Cell.CanPlaceReplicatedLife`
+stayed false). Step 5 with `The host's cell config did not arrive in 10s` on P2 means P2's `CellNetworkSync` spawned late
+or P1 published no config. Step 1 failing is Netcode's code generation on `CellConfigChoice` or `FloraSlotData`. Steps
+10-12 wrong with 5-9 right is S4's body code, which only the editor can run.
+
+**Known, not to report** (open decisions, `ECOLOGY_SYNC_RECHECK.md` §4): a creature wounded before P2 joined shows
+whole on P2. A guest's Arkway or Wanderway reverts everyone's world. On a lossy link a puppet can overshoot a stop and
+pop back within a second. S5 (the swarm, the NCA creature, the Spawn Matrix and the conveyor for a guest) is not merged:
+a guest's Spawn Matrix plants nothing networked, and swarm cells differ per peer.
+
+---
+
+
 ### 🔴 Shapeshifters, the kaiju and the worm colony networked on the fauna stream (protocol 53) (`claude/ecosync-s4-shapeshifters`, 2026-12-13, Yash; ECOLOGY_SYNC_PLAN S4) — REF-COMPILED (player and editor configurations, 0 errors in project code; a planted error was reported), SHAPESHIFTER HARNESS PASS (11 of 11), WIRE STRUCTS ROUND-TRIPPED OUTSIDE UNITY, NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED, NO MPPM RUN
 
 **What landed.** A shapeshifter's form rides channel 16 (`ShapeshifterFormState`): the host decides every drift, step
@@ -83,21 +136,7 @@ catalog `--check` are green.
 form event and refuses a local drift, the stale prism-loss guard, the opt-ins) and `FaunaStreamAuthorityTests`
 (updated). `fauna_kit/shapeshifter/sync.py --check` (needs torch).
 
-**Needs the editor (MPPM, two players: P1 hosts, P2 joins; the plan's E4 and E5).** Run each in BOTH places: the
-Shapeshifters cell (pick it with the Cell Selector while P2 is in), then the lava lamp's own cell.
-1. **E4, the form.** Watch one free shapeshifter for 30 s. Expect: each drift starts on both screens at the same moment
-   and ends at the same form. Shoot one of its prisms (P2 shoots once, then P1): it steps down to the same smaller body
-   on both. Let it eat trail until it steps up: both screens grow the same prism at its heart and take the same body.
-2. **E4, a late joiner.** P2 joins while a shapeshifter is mid-change. Expect: P2's shapeshifter is already partway
-   along the same change and finishes with P1's. No shapeshifter on P2 is a body P1 does not show.
-3. **E5, the kaiju.** The kaiju circles the cell on both screens in the same place on the circle (within a body length).
-   P2 kills a member. Expect: the member withers on both, drops its heart on both, and the colony closes ranks the same
-   way on both screens (the same member swims to the hole). Kill members until it drops below its bracket: both
-   screens become the same smaller colony.
-4. **The worm colony** (Wildlife Liberation, or the Ark Escort's Maw). P2 kills a body segment mid-chain. Expect: the
-   worm splits into the same two colonies on both screens; each regrows its missing end on P1's production cycle and
-   P2 shows the same growth. A tail whip on P1 is a whip on P2.
-5. **Solo and offline (E7).** The Shapeshifters cell alone and offline: everything as before, no warning.
+**Needs the editor.** One ordered run covers this entry and the other three ecology sync entries: the first entry of this file, "Ecology sync: the first editor session". The steps that were listed here are folded into it (its step numbers are named beside each). (Old steps 1-5: run steps 10, 11, 12.)
 
 **Watch first.** A guest's shapeshifter is built with a random body for one frame before the host's first form event
 replaces it (live births only; a late joiner gets both in one message). Prism indices are the body's own at the last
@@ -134,35 +173,7 @@ or segment does not kill it (S2's puppet rule: `Predated` is the host's).
 - Game Mode Prefab Kit on the 89 edited scenes.
 - FrogletTools > Utilities > Audit Stray Network Objects.
 
-**Needs the editor (MPPM: P1 hosts, P2 joins, each virtual player with its own tag):**
-0. Open the project. It compiles. Run the three EditMode suites above: all green.
-   Run Audit Stray Network Objects: 0 stray NetworkObjects and 0 dead opt-ins.
-   Open MinigameWildlifeLiberation: the Cell shows `Fauna Population Sync` with the catalog assigned.
-1. **F1 / E7 Solo and offline.** Play Wildlife Liberation, Rampage and Menu_Main alone, online and
-   with the NIC off. Expect behaviour identical to before: creatures swim, eat, breed, die, wither
-   and drop crystals. No new console errors. In the Profiler, `FaunaPopulationSync.Update` is near
-   zero (no subscriber, so no pose is written).
-2. **F2 Party of 2, Wildlife Liberation.** Expect the SAME sharks, brittlestars and quadfish in the
-   same places on both screens, gliding without 4 Hz stepping. P2's creatures do not breed or starve
-   on their own.
-3. **F3 Late joiner.** P1 plays WL for a minute, then P2 joins. Expect every live creature to appear
-   at once at P1's poses. A creature the Jacks' net shielded or stole shows the same on P2, and so
-   does a leashed creature's hue.
-4. **F4 / F6 P2 shoots a shark to death.** Expect it to die on both screens in the same style, and
-   each peer drops its own crystal. P2's score rises once (not twice).
-5. **F5 P2 shoots a brittlestar once and it survives.** Expect the same body prism gone on both screens.
-6. **F7 Starvation, predation, reproduction.** Watch a predator take prey and a creature breed on P1.
-   Expect the same event on P2 within ~0.5 s, with no pop-in or pop-out.
-7. **F8 Launch a game from the menu mid-spawn, as a party.** Expect no fauna leak and no
-   `[Invalid Destroy]`. There is no fauna NetworkObject left to race.
-8. **F9 Tool scenes.** Expect no errors and fully local behaviour.
-   **F11 Menu_Main (E1-E3).** P2 joins P1's lava lamp: P2 shows P1's creatures where P1 sees them. P1 swaps with the
-   Cell Selector: the old creatures retire on both screens, and the new world's creatures swim in on both. P2 swaps:
-   the same, decided by P1. A Spawn Matrix plant that no profile lists shows on both screens.
-9. **F10 / E6 Bandwidth.** WL at cap (1,198), the full roster. Every species matches on both screens.
-   Record NetDiag's per-guest download: about 61 KB/s expected (§3.1). If the host's upload is the
-   limit, the levers are in §3.1: the pose rate first. Never fewer creatures.
-10. **Bees.** In Hesperides, a hive hatches a bee on P1. Expect it to appear and fly on P2.
+**Needs the editor.** One ordered run covers this entry and the other three ecology sync entries: the first entry of this file, "Ecology sync: the first editor session". The steps that were listed here are folded into it (its step numbers are named beside each). (Old steps 0-10: run steps 1, 2, 3, 4, 5, 6, 12, 13, 14.)
 
 ---
 
@@ -184,29 +195,7 @@ replicated daughter's budding) was written and ref-compiled (editor configuratio
 
 **Not run.** The edit-mode tests; a Unity compile; any play. There is no editor in a cloud session.
 
-**Needs the editor** (MPPM, P1 hosts, P2 joins; each virtual player its own tag):
-1. Run `FloraSlotDataTests` in the Test Runner. Expect 12 green.
-2. Rampage I1, both players in from the start. Expect: the cactus belt and the Borromean plants stand in the same
-   places on both screens, each Borromean showing the SAME face on both (their shapes may differ: growth is local).
-3. Rampage I1, P1 plays 2 minutes, then P2 joins. Expect: P2's forest appears where P1's stands, nothing popping in
-   (each plant grows in), no `[FloraNetworkSync]` warning in either console.
-4. P1 grazes or jousts a cactus to death. Expect: it withers and drops its crystal on both screens.
-5. The lava lamp (Menu_Main, networked since S1, merged into this branch): the Breathing Crystals world through the Cell Selector, both players in. Expect: every crystal in the same
-   place and the same orientation on both screens; a bud on P1 appears on P2 beside the same parent.
-6. The lava lamp: the Swarm world through the Cell Selector, its threat grove (snap traps, sclerotia) for 3 minutes. Expect: a daughter appears on both screens and
-   P2's grove does not grow mass P1's lacks (the volume readouts stay within growth noise).
-7. A garden-bed cell (Regatta's lifeform sites): a plant rooted in a bed grows away from the bed on both screens.
-8. Solo and offline: every cell above plays exactly as before.
-9. **The lava lamp, a late joiner.** P1 sits in Menu_Main for 2 minutes (its world's forest grows), then P2 joins P1's
-   party. Expect: P2's lava lamp swaps to P1's world, then P1's plants grow in on P2's screen in the same places, the
-   same species, domain and element, each Borromean/hive/crystal turned the same way; nothing pops; no
-   `[FloraNetworkSync]` warning.
-10. **The lava lamp, a Cell Selector swap** with both players in (P1 picks, then P2 picks). Expect: the old forest
-   withers on both screens with the old world, and the new world's plants appear in the same places on both; no plant
-   of the old world is re-planted into the new one (the server empties the slot list on a swap).
-11. The lava lamp, the Spawn Matrix toy: P1 plants a species the current world's profile does not list. Expect: it
-   grows on P1 only (not nameable until S2's catalog), and P2's Spawn Matrix plants no synced flora (the client gate,
-   S2's to change). Record both; they close with S2.
+**Needs the editor.** One ordered run covers this entry and the other three ecology sync entries: the first entry of this file, "Ecology sync: the first editor session". The steps that were listed here are folded into it (its step numbers are named beside each). (Old steps 1-11: run steps 2, 6, 7, 8, 9, 13.)
 
 ---
 
@@ -226,19 +215,7 @@ the scene formula's); `check_console_logging.py` OK.
 
 **Not run:** a Unity compile, the edit-mode suite, any play. `Tools/Build/verify_unity.sh` was not available here.
 
-**Needs the editor** (MPPM, two players: P1 hosts, P2 joins; each with its own MPPM tag):
-0. Open Menu_Main once in edit mode and save it: Unity should keep the three added components on the Cell instance
-   and leave `GlobalObjectIdHash` at 2453043716. Expect: no missing-script warnings, the Cell inspector shows
-   NetworkObject, Cell Network Sync (Host Decides Config ticked) and Flora Network Sync.
-1. **E1** P1 in the lava lamp 2 min, picks a world with the Cell Selector, then P2 joins. Expect: P2's lava lamp
-   shows P1's world (the same config); the flora species P1 sees in the same places for species that are network
-   synced; no `[Cell 0] The host's cell config did not arrive` warning in P2's log. Fauna: S2's stream, not yet.
-2. **E2** P1 swaps the world while P2 is in. Expect: both suction the old world and grow the new one; P2 ends on P1's
-   config. Choose the SAME world again on P1 (the reset): P2 resets too.
-3. **E3** P2 picks a world with the Cell Selector. Expect: the swap starts on P1 and P2 together; P2's world never
-   changes on its own (a pick during a swap is ignored on both).
-4. **E7** Solo (a solo session, no guest) and offline (NIC pulled): Cell Selector swaps, the boot world and
-   Wanderway behave as before; no wait at boot.
+**Needs the editor.** One ordered run covers this entry and the other three ecology sync entries: the first entry of this file, "Ecology sync: the first editor session". The steps that were listed here are folded into it (its step numbers are named beside each). (Old steps 0-4: run steps 1, 4, 5, 9, 10, 11.)
 
 ### 🔴 The multiplayer debug overlay no longer searches the scene on each refresh (`claude/ecstatic-mccarthy-niktjs`, 2026-12-12, Yash) — COMPILED WITH UNITY'S ROSLYN (player and player-dev), NOT COMPILED IN UNITY, NOT PLAYED
 

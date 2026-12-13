@@ -145,6 +145,11 @@ last result, on 2026-10-14 just before #1089, was 8/14, stopped by the blocker b
 Menu_Main is rebuilt from the host's config, flora and fauna), fauna ride one batched stream per cell, all flora and
 265 fauna configs replicate, shapeshifters and colonies included. State, slices and what is held:
 `Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md` §0.1. Nothing of it has run in the editor.
+**Rechecked 2026-12-13** on `claude/ecosync-recheck` (not merged into the integration branch yet): two blockers (a
+guest was sent none of the life the host grew before its session started) and eleven smaller bugs fixed, the
+replication code run headless (`Tools/Build/ecology_sync_harness`, 99 of 99). Findings, counts and open decisions:
+`Docs/Multiplayer/ECOLOGY_SYNC_RECHECK.md`. The editor run is ONE entry, the first of
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 
 Open bugs that matter: **B29 Count case** (a party that just shrank reads as full; Block 5 cures
 it). The B29 Session case ("defect 5") is fixed but unverified in Unity.
@@ -262,7 +267,7 @@ Each step has the check that proves it done. Update the state in §4 when a step
 | U4 | **What the first real logs showed** (Caleb ↔ ys1, two machines, 2026-10-16; `Docs/PartySystem/BUGS.md` B31-B33). **Fixed 2026-10-17, awaiting the hand retest:** the party session is read at most every 6 s, and since 2026-10-24 no two lobby reads go out in the same second (`LobbyReadPacer`; the first fix still drew 1,061 429s) (B31); leaving the shared presence lobby no longer deletes it under everyone, and a rejoin leaves `Reconnecting` (B32); a new editor Play no longer inherits the last Play's session (B33) | B31: no `rate-limited` lines in a 10-minute party (`net_logs.py` shows `429s 0`); B32: a guest's mid-match leave keeps the host `InParty`; B33: a second Play's log starts clean |
 | U5 | **Joins refused with `NetworkConfig mismatch`** (Caleb ↔ Gradi, 21-23 Oct; `Docs/PartySystem/BUGS.md` B35). **Fixed 2026-10-24, awaiting the hand retest:** 11 network prefabs carried a stale `GlobalObjectIdHash`; they now carry Unity's value and `check_network_prefab_hashes.py` fails on a stale one. Each test log records `netConfig` | Two machines: a direct join and an invite accept both land in the party; `net_logs.py show` prints no `NetworkConfig differs` |
 | U6 | **Relay drops the host** ("player timed out due to inactivity"; owner, 20 Oct; `Docs/PartySystem/BUGS.md` B36). **Root-caused 2026-10-25, not fixed:** Relay cuts a player silent for ~10 s, and a frozen frame sends nothing; the drops followed Bloomrush teardowns in a mode running at 3-5 fps on that machine. The test log now records each freeze (`stall`) and the freeze each drop followed (`relayDrop`). **Boot drop fixed 2026-11-01:** the boot loads Menu_Main before its Relay host starts, so a 10-62 s menu-load frame (cold or warm boot) no longer drops it (B36) | Play Bloomrush solo to the end and back to the menu; `net_logs.py show` gives the longest freeze. A 10 s one before a drop sends the fix to the freezing frame (profile). Since 2026-10-25 every online load, the return to the menu included, sends its own Load Time Insights report (§3.1) |
-| U7 | **Ecology sync: every flora, fauna and the lava lamp** (`Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md`). Built 2026-12-13 on `claude/gracious-johnson-apjdmy`; S5 (virtual-body fauna, toy life) held for the Toybox lane | The plan's E1-E7 pass in MPPM (`Docs/UNITY_VERIFICATION_CHECKLIST.md`, the S1-S4 entries); NetDiag at Wildlife Liberation's cap recorded |
+| U7 | **Ecology sync: every flora, fauna and the lava lamp** (`Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md`). Built 2026-12-13 on `claude/gracious-johnson-apjdmy`; S5 (virtual-body fauna, toy life) held for the Toybox lane | The plan's E1-E7 pass in MPPM (`Docs/UNITY_VERIFICATION_CHECKLIST.md`, its first entry: one ordered run of sixteen steps); NetDiag at Wildlife Liberation's cap recorded |
 
 ## 7. How a session starts here
 
