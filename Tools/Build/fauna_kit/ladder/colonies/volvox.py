@@ -194,3 +194,13 @@ def motion(c, sts):
         else:   # a daughter turns slowly inside her mother: a small sway round the axis, half a cycle behind the wall
             out[st["id"]] = {"a": (0.0, 0.0, 0.0), "lag": 0.5, "tilt": 0.25, "hinge": (0.0, 0.0, 1.0)}
     return out
+
+
+# What each crystal is made of (Garrett, 2026-12-13, item 5: one multi-element, multi-domain form; ladder/recipes.py).
+# First match wins; a selector names a part, a role, a chain prefix or an id (regular expression).
+EXPRESSES = ("Space", "Jade")      # its largest element share and its largest domain share
+RECIPE = [
+    ({"part": "volvox_daughter"}, "Mass", "Gold"),   # the daughter colonies inside: dense, heavy, the next generation
+    ({"id": "c[37]"}, "Space", "Gold"),              # two cells of the wall wear the daughters' colour, so the sphere rolls a gold stripe
+    ({"part": "volvox_cell"}, "Space", "Jade"),      # the hollow sphere of cells: Space, the ghost
+]

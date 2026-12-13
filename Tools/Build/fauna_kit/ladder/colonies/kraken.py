@@ -161,3 +161,16 @@ def motion(c, sts):
                 out[st["id"]] = {"a": tuple(v * amp for v in across), "lag": arms["lag_cycles"] + u / arms["wavelength"],
                                  "tilt": math.atan(amp * 2 * math.pi / (arms["wavelength"] * length)), "hinge": hinge}
     return out
+
+
+# What each crystal is made of (Garrett, 2026-12-13, item 5: one multi-element, multi-domain form; ladder/recipes.py).
+# First match wins; a selector names a part, a role, a chain prefix or an id (regular expression).
+EXPRESSES = ("Charge", "Ruby")      # its largest element share and its largest domain share
+RECIPE = [
+    ({"part": "kraken_crown"}, "Space", "Ruby"),     # the crown at the arms' root
+    ({"part": "kraken_tip"}, "Mass", "Blue"),
+    ({"part": "kraken_mantle"}, "Mass", "Ruby"),     # the mantle: the armoured body
+    ({"part": "kraken_arm"}, "Charge", "Ruby"),      # eight arms of hooks: Charge
+    ({"part": "kraken_club"}, "Charge", "Blue"),     # the two clubs strike
+    ({"part": "kraken_stalk"}, "Time", "Blue"),      # the two long feeding tentacles shoot out: Time
+]

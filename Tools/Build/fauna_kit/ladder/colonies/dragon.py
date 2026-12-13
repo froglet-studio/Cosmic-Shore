@@ -266,3 +266,19 @@ def motion(c, sts):
                 out[st["id"]] = {"a": tuple(head["a"][c] + x[c] * w for c in range(3)), "lag": head["lag"] + 0.04 * i,
                                  "tilt": math.atan(w / (90.0 * st["s"])), "hinge": tuple(y)}
     return out
+
+
+# What each crystal is made of (Garrett, 2026-12-13, item 5: one multi-element, multi-domain form; ladder/recipes.py).
+# First match wins; a selector names a part, a role, a chain prefix or an id (regular expression).
+EXPRESSES = ("Time", "Jade")      # its largest element share and its largest domain share
+RECIPE = [
+    ({"part": "dragon_head"}, "Mass", "Gold"),
+    ({"part": "dragon_antler"}, "Mass", "Gold"),
+    ({"part": "dragon_mane"}, "Space", "Gold"),
+    ({"part": "dragon_whisker"}, "Space", "Gold"),
+    ({"part": "dragon_tuft"}, "Space", "Gold"),
+    ({"part": "dragon_claw"}, "Charge", "Gold"),     # gold claws on jade limbs
+    ({"part": "dragon_limb"}, "Charge", "Jade"),
+    ({"id": "b[0-9]*[05]"}, "Time", "Gold"),         # every fifth ring is a gold dorsal band down the S
+    ({"part": "dragon_seg"}, "Time", "Jade"),        # the endless S: Time
+]
