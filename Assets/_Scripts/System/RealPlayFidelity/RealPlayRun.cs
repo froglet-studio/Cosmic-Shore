@@ -523,6 +523,8 @@ namespace CosmicShore.RealPlay
             _result.wallSeconds = (float)(now - _startedAt);
             if (_startPressed && !_launchSeen && string.IsNullOrEmpty(_result.fault)) _result.fault = "Start was pressed but the launch data was never synced";
             RealPlayCompare.Judge(_result);
+            foreach (string line in _result.dealtAgain)
+                Note($"Play Again dealt an AI nobody picked a hull for another hull (not a mismatch): {line}");
             Time.timeScale = 1f;
             Unsubscribe();
             _phase = Phase.Done;

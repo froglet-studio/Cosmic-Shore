@@ -97,7 +97,12 @@ both values (the eighth check, `ModeSmokeResult.FidelityFailure`; `RealPlayCompa
 seat by seat (entry i is AI seat i on the panel); the seated and reported AI are compared as a set, because the match
 and the end screen order them their own way. A stage that was never read fails the setup too (a match that does not
 end by itself still reaches its end screen: the next section). After Play Again the
-re-seated pilots are compared with the first match's (`rematch`). The `remembered` setup is also compared with the
+re-seated pilots are compared with the first match's (`rematch`): every team, every level and every hull the panel
+showed. One value is not held there: the hull of an AI seat the panel showed NO hull for (an arena seat nobody picked
+one for). The match deals that seat a hull at random (`PickAIVesselType`) and the rematch's scene reload deals again,
+so another hull contradicts nothing the panel showed; it is listed ("Play Again dealt ... another hull", `dealtAgain`
+on the record), never failed. Whether a rematch should keep the first deal is a design decision
+(`Docs/Reports/ARCADE_REALPLAY_FIDELITY.md`, 3.2). The `remembered` setup is also compared with the
 launch before it (`remembered`): the panel must re-open on that launch's intensity, seat count and the pilot's own
 team. Each AI's own level, an ally's picked hull and where a default AI seat stands are not remembered by design
 (`RestoreRememberedRoster`), so they are not compared.

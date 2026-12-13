@@ -112,6 +112,57 @@ namespace CosmicShore.Tests
             Assert.IsTrue(Judge(r).Exists(m => m.stage == "rematch"));
         }
 
+        // An arena card: the pilot flies a Dolphin; each AI is "team/level/hull", an empty hull where the stage
+        // states none (the panel draws no hull on a seat nobody picked one for).
+        static RealPlayStage Arena(params string[] ai)
+        {
+            var stage = new RealPlayStage { read = true, intensity = 2, seatCount = 1 + ai.Length };
+            stage.humans.Add(new RealPlayHuman { clientId = 0, name = "Pilot", domain = "Jade", hull = "Dolphin" });
+            for (int i = 0; i < ai.Length; i++)
+            {
+                var parts = ai[i].Split('/');
+                stage.ai.Add(new RealPlayAi { ordinal = i, domain = parts[0], level = parts[1], hull = parts[2] });
+            }
+            return stage;
+        }
+
+        static RealPlayResult ArenaRematch(string[] shown, string[] first, string[] second) => new()
+        {
+            ran = true, card = "Regatta", setup = "default",
+            shown = Arena(shown), launched = Arena(shown), seated = Arena(first), reported = Arena(first),
+            rematchAsked = true, rematch = Arena(second),
+        };
+
+        [Test]
+        public void AHullThePanelNeverShowed_DealtAgainByPlayAgain_IsListedNotFailed()
+        {
+            var r = ArenaRematch(new[] { "Gold/Hard/Orca", "Ruby/Easy/" },
+                                 new[] { "Gold/Hard/Orca", "Ruby/Easy/Thresher" },
+                                 new[] { "Gold/Hard/Orca", "Ruby/Easy/Serpent" });
+            Assert.IsEmpty(Judge(r), "the panel showed no hull for the Ruby seat, so another deal contradicts nothing");
+            CollectionAssert.AreEqual(new[] { "Ruby AI Easy: Thresher then Serpent" }, r.dealtAgain);
+        }
+
+        [Test]
+        public void AfterPlayAgain_AShownHullAndADealtSeatsTeamAreStillHeld()
+        {
+            var pickedChanged = ArenaRematch(new[] { "Gold/Hard/Orca", "Ruby/Easy/" },
+                                             new[] { "Gold/Hard/Orca", "Ruby/Easy/Thresher" },
+                                             new[] { "Gold/Hard/Manta", "Ruby/Easy/Thresher" });
+            Assert.IsTrue(Judge(pickedChanged).Exists(m => m.stage == "rematch"), "a hull the panel showed changed");
+            Assert.IsEmpty(pickedChanged.dealtAgain);
+
+            var teamChanged = ArenaRematch(new[] { "Gold/Hard/Orca", "Ruby/Easy/" },
+                                           new[] { "Gold/Hard/Orca", "Ruby/Easy/Thresher" },
+                                           new[] { "Gold/Hard/Orca", "Jade/Easy/Serpent" });
+            Assert.IsTrue(Judge(teamChanged).Exists(m => m.stage == "rematch"), "the dealt seat changed team");
+
+            var allShown = ArenaRematch(new[] { "Gold/Hard/Orca", "Ruby/Easy/Thresher" },
+                                        new[] { "Gold/Hard/Orca", "Ruby/Easy/Thresher" },
+                                        new[] { "Gold/Hard/Orca", "Ruby/Easy/Serpent" });
+            Assert.IsTrue(Judge(allShown).Exists(m => m.stage == "rematch"), "every hull was shown and one changed");
+        }
+
         [Test]
         public void TheRememberedSetup_MustReopenOnTheLastLaunchsIntensitySeatsAndTeam()
         {

@@ -85,6 +85,12 @@ namespace CosmicShore.RealPlay
         public bool rematchAsked;
         public RealPlayStage rematch = new();
         public List<RealPlayMismatch> mismatches = new();
+        /// <summary>
+        /// The AI hulls Play Again dealt again ("Ruby AI Medium: Thresher then Serpent"): seats the panel showed no hull
+        /// for, which the match deals at random and the rematch deals anew. Listed, never a mismatch
+        /// (<see cref="RealPlayCompare.DiffRematch"/>).
+        /// </summary>
+        public List<string> dealtAgain = new();
         /// <summary>Why the run stopped before the end screen ("" when it reached it).</summary>
         public string fault = "";
         public string phaseReached = "";
@@ -250,15 +256,111 @@ namespace CosmicShore.RealPlay
             }
         }
 
+        /// <summary>The hull written over a dealt seat's own when the rematch is compared, so it is not held.</summary>
+        const string DealtHull = "(dealt)";
+
+        /// <summary>
+        /// The rematch against the first match: after Play Again the seats must be the first match's. One value is not
+        /// held: the hull of an AI seat the panel showed NO hull for (an arena seat nobody picked a hull for). The
+        /// match deals that seat a hull at random (<c>ServerPlayerVesselInitializerWithAI.PickAIVesselType</c>) and the
+        /// rematch's scene reload deals again, so another hull there contradicts nothing the panel showed. Its team and
+        /// level are still held, and so is every hull the panel did show. A hull that was dealt again is written to
+        /// <paramref name="dealtAgain"/>: listed, never a mismatch. Whether a rematch should keep the first deal is a
+        /// design decision (Docs/Reports/ARCADE_REALPLAY_FIDELITY.md, 3.2); <c>smoke_report.py</c> holds the same rule.
+        /// </summary>
+        public static void DiffRematch(RealPlayStage shown, RealPlayStage seated, RealPlayStage rematch,
+                                       List<RealPlayMismatch> into, List<string> dealtAgain)
+        {
+            var strict = new List<RealPlayMismatch>();
+            Diff(seated, rematch, "rematch", false, strict);
+            if (strict.Count == 0) return;
+
+            bool someDealt = shown != null && shown.read && shown.ai.Exists(a => string.IsNullOrEmpty(a.hull));
+            if (!someDealt || !TryDealtSeats(shown, seated, out var first) || !TryDealtSeats(shown, rematch, out var second))
+            {
+                into.AddRange(strict);      // every hull was shown, or a shown hull is not seated: held to all of it
+                return;
+            }
+
+            var held = new List<RealPlayMismatch>();
+            Diff(WithDealtHulls(seated, first), WithDealtHulls(rematch, second), "rematch", false, held);
+            if (held.Count > 0)
+            {
+                into.AddRange(held);
+                return;
+            }
+
+            // Only dealt hulls differ. Say which, by team and level.
+            var keys = new List<string>();
+            var before = new Dictionary<string, List<string>>();
+            var after = new Dictionary<string, List<string>>();
+            foreach (var a in first) Group(before, keys, a);
+            foreach (var a in second) Group(after, keys, a);
+            foreach (string key in keys)
+            {
+                string was = Hulls(before, key), now = Hulls(after, key);
+                if (was != now) dealtAgain?.Add($"{key}: {was} then {now}");
+            }
+        }
+
+        /// <summary>
+        /// The stage's AI seats the panel showed no hull for: what is left when each shown hull's seat is taken out.
+        /// False when a shown hull is not seated there (the strict comparison then stands).
+        /// </summary>
+        static bool TryDealtSeats(RealPlayStage shown, RealPlayStage stage, out List<RealPlayAi> dealt)
+        {
+            dealt = new List<RealPlayAi>(stage.ai);
+            foreach (var a in shown.ai)
+            {
+                if (string.IsNullOrEmpty(a.hull)) continue;
+                var hit = dealt.Find(x => x.domain == a.domain && x.hull == a.hull &&
+                                          (string.IsNullOrEmpty(a.level) || string.IsNullOrEmpty(x.level) || x.level == a.level));
+                if (hit == null) return false;
+                dealt.Remove(hit);
+            }
+            return true;
+        }
+
+        static RealPlayStage WithDealtHulls(RealPlayStage stage, List<RealPlayAi> dealt)
+        {
+            var copy = new RealPlayStage
+            {
+                read = stage.read, intensity = stage.intensity, seatCount = stage.seatCount,
+                domainCount = stage.domainCount, domainCountControl = stage.domainCountControl, humans = stage.humans,
+            };
+            foreach (var a in stage.ai)
+                copy.ai.Add(dealt.Contains(a)
+                    ? new RealPlayAi { ordinal = a.ordinal, name = a.name, domain = a.domain, level = a.level, hull = DealtHull }
+                    : a);
+            return copy;
+        }
+
+        static void Group(Dictionary<string, List<string>> map, List<string> keys, RealPlayAi a)
+        {
+            string key = $"{a.domain} AI {a.level}";
+            if (!keys.Contains(key)) keys.Add(key);
+            if (!map.TryGetValue(key, out var hulls)) map[key] = hulls = new List<string>();
+            hulls.Add(string.IsNullOrEmpty(a.hull) ? "?" : a.hull);
+        }
+
+        static string Hulls(Dictionary<string, List<string>> map, string key)
+        {
+            if (!map.TryGetValue(key, out var hulls)) return "";
+            hulls.Sort(string.CompareOrdinal);
+            return string.Join(", ", hulls);
+        }
+
         /// <summary>Every stage of <paramref name="result"/> against its shown stage, written to its mismatch list.</summary>
         public static void Judge(RealPlayResult result)
         {
             result.mismatches.Clear();
+            result.dealtAgain.Clear();
             Diff(result.shown, result.launched, "launched", true, result.mismatches);
             Diff(result.shown, result.seated, "seated", false, result.mismatches);
             Diff(result.shown, result.reported, "reported", false, result.mismatches);
             // After Play Again the seats must be the first match's: the rematch is compared with what was seated.
-            if (result.rematchAsked) Diff(result.seated, result.rematch, "rematch", false, result.mismatches);
+            if (result.rematchAsked)
+                DiffRematch(result.shown, result.seated, result.rematch, result.mismatches, result.dealtAgain);
         }
     }
 }
