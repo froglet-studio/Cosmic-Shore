@@ -143,6 +143,14 @@ FAUNA = [
     ("Fortress Builders", ["Cell Configs/Swarm Cell/Swarm Fortress Builder Fauna Config Data.asset"]),
     ("Thief Nest", ["Cell Configs/Swarm Cell/Swarm Thief Nest Builder Fauna Config Data.asset"]),
     ("Wearer Builders", ["Cell Configs/Swarm Cell/Swarm Wearer Builder Fauna Config Data.asset"]),
+    # every remaining fauna prefab a config spawns (2026-12-13, Garrett: "all flora and fauna in the game should be
+    # spawnable in the spawn toy"): the siege, Tandava's two swarms, the NCA lizard and the shapeshifters
+    ("Siege", ["Substrate Fauna/Substrate Siege Fauna Config Data.asset"]),
+    ("Tandava Swarm", ["Cell Configs/Tandava Cell/Tandava Swarm Fauna Config Data.asset"]),
+    ("Severing Swarm", ["Cell Configs/Tandava Severing Cell/Tandava Severing Swarm Fauna Config Data.asset"]),
+    ("NCA Lizard", ["NCA Creatures/Swarm Middle NcaLizard Fauna Config Data.asset"]),
+    ("Shapeshifter", [f"Lifeforms/Shapeshifter Fauna {e}.asset" for e in ELEMENTS]),
+    ("Kaiju", ["Lifeforms/Shapeshifter Kaiju Fauna.asset"]),
     # the pollinator (Docs/ECOSYSTEM.md 66): released without a hive a bee pollinates wherever it is; a hive raises its own
     ("Bee", [f"Lifeforms/Bee Fauna {e}.asset" for e in ELEMENTS]),
     # the first GROWN creature (Tools/Build/fauna_kit/unity_port.py ray; Docs/Studios/FAUNA_LAB.md round 7)
@@ -253,6 +261,18 @@ DESCRIPTIONS = {
                   "home to a visible hoard. Space crystals. Fly a trail near them.",
     "Wearer Builders": "Hearts that steal your trail and wear it as a body, fuse together, then rear "
                        "and lunge. Ram one to strip the prisms back. Fly a trail to feed them.",
+    "Siege": "A cloud of 150 that stalks you, wraps you in a closing shell, glows, then all dive at once. "
+             "Escape through the iris before it shuts. One crystal per member.",
+    "Tandava Swarm": "Tandava's dancing swarm: the Sort swarm's body, scaled for the Tandava arena, that forms "
+                     "its animal and strikes. Eats flora only.",
+    "Severing Swarm": "Tandava's Severing fork: the dancing swarm that can be cut apart and re-forms. Eats "
+                      "flora only.",
+    "NCA Lizard": "A creature whose body is a grown neural network of voxels rather than prisms: it swims "
+                  "with no animation and heals. Time. Eats flora.",
+    "Shapeshifter": "A fauna that is always one body of the size ladder: it shifts form, loses a prism at a "
+                    "time when starving and grows one when it eats, merging and splitting with its kin.",
+    "Kaiju": "A shapeshifter colony longer than three cells: one-crystal members orbiting a little cell "
+             "with its own omni crystal. It circles the cell, then leaves.",
     # Flora
     "Gyroid": "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about "
               "every 30s into one endless lattice. Space grows needles.",

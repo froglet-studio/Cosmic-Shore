@@ -264,6 +264,27 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ad024ff350e5d554b1d65f6146f0d19f, type: 2}
     - {fileID: 11400000, guid: d5d958b408c7b0032a1a7f33ea7b1c81, type: 2}
     - {fileID: 11400000, guid: 5e3b26ef9aa81c6fe8537fc375ac5a20, type: 2}
+  - Name: Siege
+    ElementConfigs:
+    - {fileID: 11400000, guid: 6874439a3ddbe3c8a89ecb024dbbd24f, type: 2}
+  - Name: Tandava Swarm
+    ElementConfigs:
+    - {fileID: 11400000, guid: f40529e9fe9ddcc6a5eb6f47e4a6c396, type: 2}
+  - Name: Severing Swarm
+    ElementConfigs:
+    - {fileID: 11400000, guid: f0cf402847c1df38d7782cc0bd1dc337, type: 2}
+  - Name: NCA Lizard
+    ElementConfigs:
+    - {fileID: 11400000, guid: cae2142f18d97b26508498685c94fe22, type: 2}
+  - Name: Shapeshifter
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5a0f26f33d66d06ddf24fcb53c329541, type: 2}
+    - {fileID: 11400000, guid: c8702e4d63c8030480b3a90df4e0c6a9, type: 2}
+    - {fileID: 11400000, guid: 70a29dcc2275420d2831b0c0ac10133c, type: 2}
+    - {fileID: 11400000, guid: c9431673c0b20bbbcf0e174d870da46d, type: 2}
+  - Name: Kaiju
+    ElementConfigs:
+    - {fileID: 11400000, guid: 820f94df9886be2baba0e98527dba975, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -598,6 +619,18 @@ MonoBehaviour:
     Description: "A flock of terns that parts round a vessel like an hourglass, then pours back into one. Release several."
   - Species: Flashburst
     Description: "A school of QuadFish: a tight silver ball that bursts outward from a vessel, then snaps back. Release several."
+  - Species: Siege
+    Description: "A cloud of 150 that stalks you, wraps you in a closing shell, glows, then all dive at once. Escape through the iris before it shuts. One crystal per member."
+  - Species: Tandava Swarm
+    Description: "Tandava's dancing swarm: the Sort swarm's body, scaled for the Tandava arena, that forms its animal and strikes. Eats flora only."
+  - Species: Severing Swarm
+    Description: "Tandava's Severing fork: the dancing swarm that can be cut apart and re-forms. Eats flora only."
+  - Species: NCA Lizard
+    Description: "A creature whose body is a grown neural network of voxels rather than prisms: it swims with no animation and heals. Time. Eats flora."
+  - Species: Shapeshifter
+    Description: "A fauna that is always one body of the size ladder: it shifts form, loses a prism at a time when starving and grows one when it eats, merging and splitting with its kin."
+  - Species: Kaiju
+    Description: "A shapeshifter colony longer than three cells: one-crystal members orbiting a little cell with its own omni crystal. It circles the cell, then leaves."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
