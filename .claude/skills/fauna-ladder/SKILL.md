@@ -62,8 +62,7 @@ sh     Tools/Build/fauna_kit/ladder/test/run.sh               # rebuild the page
 
 | file | what it is |
 |---|---|
-| `ladder/ladder.py` | tiers, rules, `FLAGSHIP` (who leads each rung), `load(key)` (specs, shipped bodies, larvae) |
-| `ladder/larvae/*.py` | the 2- and 3-prism bodies. They live OUTSIDE `specs/` on purpose (section 4) |
+| `ladder/ladder.py` | tiers, rules, `FLAGSHIP` (who leads each rung), `load(key)` (specs and shipped bodies) |
 | `ladder/morph.py` | which limb becomes which between two bodies (section 5) |
 | `ladder/wire.js` | the kit's limb builder in JavaScript; held to the kit within 1e-3 u on every grown body |
 | `ladder/colony.py`, `parts/`, `colonies/` | colonies of one-crystal members: `layout(c)` for EVERY crystal count |
@@ -138,11 +137,10 @@ not name), filled in; the briefs are in the repo beside this skill (`.claude/ski
 
 ## 4. Larvae: the 2- and 3-prism rungs and law L4
 
-Law L4 wants three health prisms. A 2-prism body has one and a 3-prism body two, so no such body can pass
-`fauna.py check`. **Do not edit the law** (laws are Garrett's; an attempt was refused on 2026-12-11). The two larvae
-(`phage`, `tripos`) carry `"larva": N` in SPEC, fail on L4 ONLY, and live in `ladder/larvae/`, not `specs/`, so that
-`celestial.py --all` and the lab gates stay green. `ladder.load()` and `view.py` find them. Whether L4 gets a larva
-allowance (and the two files move into `specs/`) is the owner's decision; it is listed in `FAUNA_LADDER.md`.
+Law L4 (Garrett, 2026-12-13): **every prism on a lifeform is a health prism**, whatever its shield or danger state,
+and no count is required. A sting is a health prism in its danger state. So the two larvae (`phage`, `tripos`, each
+with `"larva": N` in SPEC) pass every law and live in `specs/` like any species; `ladder.LARVAE` only names them.
+Trail prisms (what vessels lay) are not a lifeform's prisms and never appear in a spec.
 A colony MEMBER is different: `colony.py check-part` allows a member no sting and fewer than three health prisms,
 and prints each allowance it used.
 

@@ -331,8 +331,8 @@ and NOT enough to ship: a creature that goes to Unity has its own anatomy for al
   Spend vertices on the two or three shapes a child would draw; use `step=2.0` on long straight limbs.
 - **Surface reads, lines do not.** The bodies a stranger could name had woven mantles, cages, veined membranes and
   barbed plumes. But keep the big shapes bold: detail never rescues an outline.
-- **A body of fewer than three health prisms cannot pass law L4.** Do not edit the law and do not put the body in
-  `specs/`: see `/fauna-ladder` section 4 (larvae).
+- **Every prism on a lifeform is a health prism (law L4, Garrett 2026-12-13)**, in a plain or a danger state; a sting
+  counts. No count is required, so a 2- or 3-prism body lives in `specs/` (`/fauna-ladder` section 4).
 - **Prove it reads:** you cannot judge your own body. `ladder/blind.py` makes an unlabelled picture of every body
   and `blind.py score` scores fresh readers' guesses by a stated rule (`/fauna-ladder` section 7). On 2026-12-11
   fresh readers named six of sixteen bodies their makers could all name; each miss was reworked from what the reader
