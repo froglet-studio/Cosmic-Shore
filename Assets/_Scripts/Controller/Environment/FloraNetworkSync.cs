@@ -53,7 +53,7 @@ namespace CosmicShore.Gameplay
             /// <summary>An index into the host cell's own <c>SpawnProfile.SupportedFloras</c>.</summary>
             Profile = 0,
             /// <summary>An index into the global species catalog (S2's <c>EcologySpeciesCatalog</c>): a species no
-            /// profile lists (the Spawn Matrix toy, a vessel's planting). Reserved until the catalog merges.</summary>
+            /// profile lists (the Spawn Matrix toy, a vessel's planting), named by the catalog since S5.</summary>
             Catalog = 1,
         }
 

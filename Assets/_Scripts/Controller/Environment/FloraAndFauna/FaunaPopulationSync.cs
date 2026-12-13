@@ -120,6 +120,9 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public static bool Streams(Cell host) => ForCell(host) != null;
 
+        /// <summary>The species catalog this stream names species by (also the flora sync's, FloraNetworkSync).</summary>
+        public EcologySpeciesCatalog Catalog => catalog;
+
         /// <summary>Live records on the server, live puppets on a client: the diagnostics' read.</summary>
         public int StreamedCount => IsServer ? _records.Count : _puppets.Count;
 
@@ -143,6 +146,13 @@ namespace CosmicShore.Gameplay
             _requestChannel = ChannelPrefix + id + ".req";
 
             var messaging = NetworkManager.CustomMessagingManager;
+            // The cell's config seam (S1, Cell.ConfigReplication.cs): a swap retires the population on every peer, and
+            // a client re-subscribes once its cell can hold life for the new config.
+            if (cell)
+            {
+                cell.ConfigChosen += OnCellConfigChosen;
+                cell.PopulationReady += OnCellPopulationReady;
+            }
             if (IsServer)
             {
                 messaging.RegisterNamedMessageHandler(_requestChannel, OnRequest);
@@ -157,14 +167,17 @@ namespace CosmicShore.Gameplay
                 _subscribed = false;
                 _awaitingPopulation = false;
             }
-            SubscribeToCellSeams();
         }
 
         public override void OnNetworkDespawn()
         {
-            UnsubscribeFromCellSeams();
             var nm = NetworkManager;
             var messaging = nm ? nm.CustomMessagingManager : null;
+            if (cell)
+            {
+                cell.ConfigChosen -= OnCellConfigChosen;
+                cell.PopulationReady -= OnCellPopulationReady;
+            }
             if (IsServer)
             {
                 messaging?.UnregisterNamedMessageHandler(_requestChannel);
@@ -559,36 +572,6 @@ namespace CosmicShore.Gameplay
         /// CLIENT lets go of its puppets the same way (they retire with its own swap) and takes no birth until
         /// <see cref="NotifyPopulationReady"/>.
         /// </summary>
-        bool _seamsSubscribed;
-
-        // The lava lamp's config seams (S1): a host-decided cell swaps under its population, so the stream follows the
-        // swap on its own rather than waiting on the Cell to call it (the same shape as FloraNetworkSync's seams).
-        void SubscribeToCellSeams()
-        {
-            if (_seamsSubscribed || !cell) return;
-            cell.ConfigChosen += OnCellConfigChosen;
-            cell.PopulationReady += OnCellPopulationReady;
-            _seamsSubscribed = true;
-        }
-
-        void UnsubscribeFromCellSeams()
-        {
-            if (!_seamsSubscribed) return;
-            if (cell)
-            {
-                cell.ConfigChosen -= OnCellConfigChosen;
-                cell.PopulationReady -= OnCellPopulationReady;
-            }
-            _seamsSubscribed = false;
-        }
-
-        void OnCellConfigChosen(CellConfigChange change)
-        {
-            if (change.IsSwap) NotifyConfigSwapStarted();
-        }
-
-        void OnCellPopulationReady(Cell _) => NotifyPopulationReady();
-
         public void NotifyConfigSwapStarted()
         {
             if (!IsSpawned) return;
@@ -615,6 +598,13 @@ namespace CosmicShore.Gameplay
             _awaitingPopulation = false;
             _subscribed = false;   // Update subscribes on its next tick; the snapshot is the new world's
         }
+
+        void OnCellConfigChosen(CellConfigChange change)
+        {
+            if (change.IsSwap) NotifyConfigSwapStarted();
+        }
+
+        void OnCellPopulationReady(Cell _) => NotifyPopulationReady();
 
         void ClientSubscribe()
         {
@@ -664,7 +654,7 @@ namespace CosmicShore.Gameplay
                     {
                         var birth = FaunaBirth.Read(reader);
                         // Mid-swap the cell cannot hold life; the snapshot after NotifyPopulationReady re-delivers it.
-                        if (!_awaitingPopulation) ClientBirth(birth);
+                        if (!_awaitingPopulation && (!cell || cell.CanPlaceReplicatedLife)) ClientBirth(birth);
                         break;
                     }
                     case FaunaStreamEvent.Death:

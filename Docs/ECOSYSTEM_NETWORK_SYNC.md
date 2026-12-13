@@ -100,8 +100,8 @@ read by `FaunaStreamWire.cs` (pure structs, each round-tripped by `FaunaStreamWi
   - `NotifyConfigSwapStarted()`: the server empties its book silently, and a client lets its puppets
     retire with its own swap and takes no birth meanwhile;
   - `NotifyPopulationReady()`: a client re-subscribes for the new world's snapshot.
-  They are wired to `Cell.ConfigChosen` (`IsSwap`) and `Cell.PopulationReady` when S1 merges
-  (`ECOLOGY_SYNC_PLAN.md` §5).
+  They are wired to S1's `Cell.ConfigChosen` (`IsSwap`) and `Cell.PopulationReady`. A client takes
+  a birth only while `Cell.CanPlaceReplicatedLife`, and subscribes only once it holds.
 - **Ids** are per cell and allocated round-robin over 1-65,535, so an id is reused only after 65,535 births.
 
 **Bandwidth, measured from the wire at the shipped rate.** A pose is 12 bytes; a batch adds 6 bytes per
@@ -390,8 +390,8 @@ fails on a config turned off without a written reason, or on a flora class this 
 The gate is still `FaunaConfigurationSO.NetworkSynced` / `FloraConfigurationSO.NetworkSynced`, authored per
 species. A config that is off means every peer simulates that species for itself, as before.
 
-**2026-12-12 (S2): every `LightFauna` and `Boid` species is ON.** That is 248 configs:
-- 76 `LightFauna` (the 8 Wildlife Liberation shark configs, on since step 1, among them);
+**2026-12-12 (S2): every `LightFauna` and `Boid` species is ON.** That is 247 configs (every one a cell or a toy can spawn; the orphan Skim Race shark config, which nothing lists, is left off):
+- 75 `LightFauna` (the 8 Wildlife Liberation shark configs, on since step 1, among them);
 - 128 `GrownFauna`;
 - 40 `Boid`;
 - 4 `BeeFauna`.
@@ -418,13 +418,13 @@ by `author_spawn_matrix_roster.py`) and the NCA lizard. Not yet:
 - it **errors** on a DEAD opt-in: `NetworkSynced` on a config missing from the species catalog, or on a
   class `StreamFlies` rejects. Either would make guests skip a species their puppets cannot show.
 
+`FaunaPopulationSync` is on the Cell of all 89 scenes that carry `CellNetworkSync`, and on Menu_Main's lava lamp
+(added on merging S1, wired to its config seam, §3.1).
+
 `FloraNetworkSync` is on the Cell in every networked minigame scene (88 on 2026-12-12) and on Menu_Main's lava lamp
 (S1). **Every flora species replicates** since S3 (§4.2): `FloraConfigurationSO.NetworkSynced` defaults to ON.
 Note Wildlife Liberation authors **no flora at all** (`SupportedFloras: []`), so flora sync is not testable there —
 Rampage's cactus belt is the place to try it.
-
-`FaunaPopulationSync` is on the Cell of all 89 scenes that carry `CellNetworkSync`, and on Menu_Main's lava lamp
-(added at integration, S6), driven by the Cell's config seams (`Cell.ConfigChosen`, `Cell.PopulationReady`).
 
 ---
 
@@ -442,7 +442,8 @@ Retargeted to the stream 2026-12-12; the steps are in `Docs/UNITY_VERIFICATION_C
 | F6 | Scoring | The kill credits the shooter **once** |
 | F7 | Starvation / predation / reproduction | The same creature dies or is born on all peers; no pop-out |
 | F8 | Launch a game mid-spawn | No fauna leak, no error on any peer (there is no NetworkObject left to race) |
-| F9 | Tool scene, Menu_Main before S1 | No errors; fully local behaviour; the guest's lava lamp is NOT empty |
+| F9 | Tool scene | No errors; fully local behaviour |
+| F11 | Menu_Main (E1-E3): P2 joins P1's lava lamp; P1 swaps the cell | P2 sees P1's creatures; on a swap the old ones retire on both screens and the new world's swim in on both |
 | F10 | Bandwidth | NetDiag with Wildlife Liberation at cap: about 61 KB/s per guest (§3.1). The number S2 sized against |
 
 ## 7. Key files

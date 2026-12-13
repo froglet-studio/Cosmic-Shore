@@ -173,7 +173,10 @@ namespace CosmicShore.Gameplay
             // A SATELLITE cell (a voyage corridor's world, a mode preview) is stood by each peer for itself and has no
             // network identity (CellConveyor strips it), so every peer seeds every species there, replicated or not
             // (Docs/Voyages/PARTY.md §2; Garrett's claude/voyage-coop).
-            if (config && config.NetworkSynced && !fromReplication && !FloraNetworkSync.IsSimAuthority && !host.IsSatellite)
+            // Only a species the cell can actually replicate (FloraNetworkSync.CanReplicate: a spawned sync that can
+            // name it, by profile or by the species catalog) stands a client down; anything else every peer grows.
+            if (config && FloraNetworkSync.CanReplicate(host, config) && !fromReplication &&
+                !FloraNetworkSync.IsSimAuthority && !host.IsSatellite)
                 return null;
 
             // IsRecording-guarded label: this runs for EVERY gameplay spawn, so the disarmed

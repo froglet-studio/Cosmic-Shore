@@ -13,9 +13,6 @@ namespace CosmicShore.Gameplay
     // shapeshifter work never collide with it.
     public partial class FaunaPopulationSync
     {
-        /// <summary>The species catalog this stream names creatures by (also the flora sync's fallback).</summary>
-        public EcologySpeciesCatalog Catalog => catalog;
-
         /// <summary>The cell this stream belongs to.</summary>
         public Cell HostCell => cell;
 
