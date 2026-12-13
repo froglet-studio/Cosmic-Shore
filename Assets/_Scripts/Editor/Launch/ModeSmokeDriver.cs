@@ -95,6 +95,7 @@ namespace CosmicShore.Editor
                 sceneTimeoutSeconds = config.SceneTimeoutSeconds,
                 startTimeoutSeconds = config.StartTimeoutSeconds,
                 matchBudgetSeconds = result.matchBudgetSeconds,
+                endMatchAtBudget = config.FidelityEndsMatchAtBudget,
                 endScreenTimeoutSeconds = config.EndScreenTimeoutSeconds,
                 movingDistance = config.MovingDistance,
             }, now);
@@ -122,6 +123,7 @@ namespace CosmicShore.Editor
             _result.aiSeats = play.aiSeats;
             _result.movingSeats = play.movingSeats;
             _result.gameEnded = play.gameEnded;
+            _result.turnEndsRaised = play.turnEndsRaised;
             _result.gameSeconds = play.gameSeconds;
             _result.wallSeconds = play.wallSeconds;
             _result.notes = string.Join("; ", play.notes);

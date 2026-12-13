@@ -14,7 +14,9 @@
 //   fidelity stop                         end the run in progress; what it read so far is still written
 //   fidelity <Mode> default <out.json>    open the card, touch nothing, press Start
 //   fidelity <Mode> <seed> <out.json>     that many seeded presses on the panel first
-//       then any of:  rematch   steps=<n>   scale=<timeScale>   budget=<game seconds>
+//       then any of:  rematch   steps=<n>   scale=<timeScale>   budget=<game seconds>   end=<0|1>
+//   budget is how long the match may take to end by itself. After it the run raises the game's turn-end event, so
+//   the end screen is still read (the result counts the raises); end=0 stops the run there instead.
 using System;
 using System.Globalization;
 using CosmicShore.Data;
@@ -31,13 +33,13 @@ namespace CosmicShore.RealPlay
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Register() => DiagnosticsHUD.RegisterCommand(CommandName, Handle);
 
-        /// <summary>Handles <c>fidelity [Mode default|seed out.json [rematch] [steps=n] [scale=x] [budget=s]]</c>.</summary>
+        /// <summary>Handles <c>fidelity [Mode default|seed out.json [rematch] [steps=n] [scale=x] [budget=s] [end=0|1]]</c>.</summary>
         public static string Handle(string[] args)
         {
             if (args == null || args.Length == 0) return RealPlayHost.Status;
             if (args.Length == 1 && args[0].Equals("stop", StringComparison.OrdinalIgnoreCase))
                 return RealPlayHost.Stop("stopped from outside (the runner's own time limit)") ? "stopping" : "idle";
-            if (args.Length < 3) return "usage: fidelity <Mode> <default|seed> <out.json> [rematch] [steps=n] [scale=x] [budget=s]";
+            if (args.Length < 3) return "usage: fidelity <Mode> <default|seed> <out.json> [rematch] [steps=n] [scale=x] [budget=s] [end=0|1]";
             if (!Enum.TryParse(args[0], true, out GameModes mode)) return $"no mode '{args[0]}'";
 
             var options = new RealPlayOptions();
@@ -56,6 +58,8 @@ namespace CosmicShore.RealPlay
                          float.TryParse(a.Substring(6), NumberStyles.Float, CultureInfo.InvariantCulture, out float scale)) options.timeScale = scale;
                 else if (a.StartsWith("budget=", StringComparison.OrdinalIgnoreCase) &&
                          float.TryParse(a.Substring(7), NumberStyles.Float, CultureInfo.InvariantCulture, out float budget)) options.matchBudgetSeconds = budget;
+                else if (a.Equals("end=0", StringComparison.OrdinalIgnoreCase)) options.endMatchAtBudget = false;
+                else if (a.Equals("end=1", StringComparison.OrdinalIgnoreCase)) options.endMatchAtBudget = true;
                 else return $"unknown option '{a}'";
             }
             return RealPlayHost.Begin(mode, options, args[2], out string refusal) ? RealPlayHost.Status : refusal;

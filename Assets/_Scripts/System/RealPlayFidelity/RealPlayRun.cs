@@ -28,7 +28,14 @@ namespace CosmicShore.RealPlay
         public float bootTimeoutSeconds = 180f;
         public float sceneTimeoutSeconds = 180f;
         public float startTimeoutSeconds = 120f;
+        /// <summary>Game seconds the match may take to end by itself.</summary>
         public float matchBudgetSeconds = 600f;
+        /// <summary>
+        /// When the match has not ended by itself within <see cref="matchBudgetSeconds"/>, raise the game's own turn-end
+        /// event (the one a turn monitor raises when its end condition is met) so the end screen is still read. Off: the
+        /// run stops there, with no end screen. The result counts the raises (<see cref="RealPlayResult.turnEndsRaised"/>).
+        /// </summary>
+        public bool endMatchAtBudget = true;
         public float endScreenTimeoutSeconds = 60f;
         public float movingDistance = 10f;
     }
@@ -41,7 +48,8 @@ namespace CosmicShore.RealPlay
     /// (the Third Eye's AI-flies switch) and run the clock fast, then read the scoreboard at the end.
     /// <para>Ticked from outside (the Unity editor's smoke driver, or <see cref="RealPlayHost"/> in a running game), so
     /// it has no Unity editor dependency. It never writes a vessel, a score, an end condition, the panel's config or
-    /// the launch data.</para>
+    /// the launch data. A match that has not ended by itself within its budget is ended through the game's own
+    /// turn-end event (<see cref="RealPlayOptions.endMatchAtBudget"/>), and the result says so.</para>
     /// </summary>
     public sealed class RealPlayRun
     {
@@ -50,6 +58,11 @@ namespace CosmicShore.RealPlay
         const double PressEverySeconds = 0.25;
         const double RetryReadySeconds = 15.0;
         const double SampleSeconds = 0.5;
+        // A match the run has to end (RealPlayOptions.endMatchAtBudget). Every card today is one round of one turn,
+        // so one raise ends it; a card with several turns gets a short turn each, up to this many.
+        const int MaxTurnEndsRaised = 4;
+        const float RaisedTurnGameSeconds = 2f;
+        const double RaisedEndRealSeconds = 90.0;
 
         readonly GameModes _mode;
         readonly RealPlayOptions _options;
@@ -57,7 +70,8 @@ namespace CosmicShore.RealPlay
 
         Phase _phase = Phase.Boot;
         double _phaseStarted, _startedAt, _lastPress, _lastReady = double.NegativeInfinity, _lastSample, _matchRealStart;
-        float _matchGameStart;
+        float _matchGameStart, _turnGameStart;
+        double _overBudgetSince = -1.0;
         ArcadeGameConfigureModal _modal;
         SO_ArcadeGame _card;
         GameDataSO _gameData;
@@ -335,6 +349,7 @@ namespace CosmicShore.RealPlay
                     Note($"the pilot's seat was not handed to the AI: {refusal}");
             }
             Time.timeScale = _options.timeScale;
+            _turnGameStart = Time.time;
             _lastPos.Clear();
         }
 
@@ -363,10 +378,42 @@ namespace CosmicShore.RealPlay
 
             float gameSeconds = Time.time - _matchGameStart;
             float realCap = _options.matchBudgetSeconds / Mathf.Max(1f, _options.timeScale) * 1.5f + 60f;
-            if (gameSeconds > _options.matchBudgetSeconds)
-                Finish(now, $"the match ran {gameSeconds:0} game seconds without the game-over event");
-            else if (now - _matchRealStart > realCap)
-                Finish(now, $"the match ran {now - _matchRealStart:0} real seconds without the game-over event");
+            bool overGame = gameSeconds > _options.matchBudgetSeconds;
+            if (!overGame && now - _matchRealStart <= realCap) return;
+            string ran = overGame ? $"{gameSeconds:0} game seconds" : $"{now - _matchRealStart:0} real seconds";
+            if (_options.endMatchAtBudget) EndMatchAtBudget(now, running, ran);
+            else Finish(now, $"the match ran {ran} without the game-over event");
+        }
+
+        // ── A match that does not end by itself ──────────────
+        // Some matches cannot end with the generic AI in the pilot's seat (a score race whose scoring pilot is armed
+        // only on seats created as AI), and what the end screen reports does not depend on how the match ended. So at
+        // the budget the run raises the game's own turn-end event - what TurnMonitorController raises when a monitor's
+        // end condition is met - and the game's own chain (turn, round, winner, scoreboard) runs from there. Nothing
+        // else of the match is written, and the result counts the raises.
+        void EndMatchAtBudget(double now, bool running, string ran)
+        {
+            if (_overBudgetSince < 0.0) _overBudgetSince = now;
+            if (now - _overBudgetSince > RaisedEndRealSeconds)
+            {
+                Finish(now, $"the match ran {ran} without the game-over event, and raising its turn-end event " +
+                            $"{_result.turnEndsRaised} time(s) did not bring it");
+                return;
+            }
+            // Between turns Ready is pressed above; a turn that has just begun gets a moment before it is ended too.
+            // After the last allowed raise the run only waits (the end chain may take a moment) until the limit above.
+            if (!running || Time.time - _turnGameStart < RaisedTurnGameSeconds) return;
+            if (_result.turnEndsRaised >= MaxTurnEndsRaised) return;
+            _result.turnEndsRaised++;
+            if (_result.turnEndsRaised == 1)
+                Note($"the match had not ended by itself after {ran}: the run raised the game's turn-end event to reach the end screen");
+            try { _gameData.InvokeGameTurnConditionsMet(); }
+            catch (Exception e)
+            {
+                // The same report TurnMonitorController makes: the chain was cut short at the subscriber that threw.
+                Debug.LogException(e);
+                Note($"a turn-end subscriber threw when the run raised the turn-end event: {e.GetType().Name}");
+            }
         }
 
         void Sample()

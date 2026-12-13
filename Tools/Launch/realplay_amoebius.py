@@ -15,6 +15,14 @@ so `python3 Tools/Launch/smoke_report.py fidelity <dir>` reads either.
     python3 Tools/Launch/realplay_amoebius.py --set quick --out Logs/ModeFidelityAmoebius
     python3 Tools/Launch/realplay_amoebius.py --set full  --out Logs/ModeFidelityAmoebius --jobs 3
     python3 Tools/Launch/realplay_amoebius.py --modes SkimRace,Joust --randoms 4
+    python3 Tools/Launch/realplay_amoebius.py --set full --budget 90     the fast sweep (see below)
+
+A MATCH THAT DOES NOT END BY ITSELF. A match gets --budget game seconds (default: the smoke config's
+matchBudgetSeconds) to end by itself. After that the game's own turn-end event is raised - what a turn monitor raises
+when its end condition is met - so the game's own end chain runs and the end screen is still read. The entry counts
+the raises (turnEndsRaised) and its notes say so. What the panel showed, what was launched, who was seated and what
+the end screen reports do not depend on how the match ended, so a small --budget makes a sweep of the whole catalogue
+fast; --no-end stops such a setup at the budget instead (its end screen is then not read).
 
 Needs the player built first (.NET 10; Port/CLAUDE.md):
     dotnet build Port/src/CosmicShore.Player
@@ -103,6 +111,7 @@ def read_config():
         "rematch": _scalar(text, "fidelityRematch", "1") == "1",
         "timeScale": float(_scalar(text, "timeScale", "4")),
         "budget": float(_scalar(text, "matchBudgetSeconds", "600")),
+        "endAtBudget": _scalar(text, "fidelityEndsMatchAtBudget", "1") == "1",
     }
 
 
@@ -152,9 +161,9 @@ def play_setup(card, setup, label, seed, rematch, cfg, out_dir, port, profile, t
                                   stdout=log_file, stderr=subprocess.STDOUT, cwd=ROOT)
     fault = None
     try:
-        line = "console fidelity %s %s %s steps=%d scale=%g budget=%g%s" % (
+        line = "console fidelity %s %s %s steps=%d scale=%g budget=%g end=%d%s" % (
             card["mode"], "default" if setup != "random" else str(seed), out, cfg["presses"], cfg["timeScale"],
-            cfg["budget"], " rematch" if rematch else "")
+            cfg["budget"], 1 if cfg.get("endAtBudget", True) else 0, " rematch" if rematch else "")
         sent = False
         while time.time() - started < 60 and not sent:
             if player.poll() is not None:
@@ -219,6 +228,7 @@ def entry_for(card, setup, label, seed, rematch, cfg, data, fault, wall):
         "turnStarted": bool(result.get("turnStarted")), "seats": int(result.get("seats", 0)),
         "aiSeats": int(result.get("aiSeats", 0)), "movingSeats": int(result.get("movingSeats", 0)),
         "gameEnded": bool(result.get("gameEnded")),
+        "turnEndsRaised": int(result.get("turnEndsRaised", 0)),
         "errors": int((data or {}).get("errors", 0)), "exceptions": int((data or {}).get("exceptions", 0)),
         "harnessFault": fault or (result.get("fault", "") if not result.get("turnStarted") else ""),
         "gameSeconds": float(result.get("gameSeconds", 0)), "wallSeconds": round(wall, 1),
@@ -263,7 +273,7 @@ def entry_verdict(entry):
 def self_test():
     """A clean Amoebius entry is written as passed; each spoiled fact as failed."""
     card = {"mode": "SkimRace", "modeId": 33, "scene": "MinigameSkimRace"}
-    cfg = {"budget": 600.0}
+    cfg = {"budget": 600.0, "timeScale": 4.0}
     stage = {"read": True}
     data = {"errors": 0, "exceptions": 0, "firstErrors": [], "result": {
         "ran": True, "reachedMenu": True, "sceneLoaded": True, "turnStarted": True, "gameEnded": True, "seats": 2,
@@ -286,11 +296,26 @@ def self_test():
             problems.append(name + ": written as passed")
     if entry_for(card, "default", "default", 0, False, cfg, None, "the player exited", 1.0)["status"] != "failed":
         problems.append("a setup with no result: written as passed")
+    # A match the run had to end is judged on its stages like any other, and the entry keeps the count.
+    d = json.loads(json.dumps(data))
+    d["result"].update(turnEndsRaised=1, notes=["the match had not ended by itself after 600 game seconds: ..."])
+    ended = entry_for(card, "default", "default", 0, False, cfg, d, None, 50.0)
+    if ended["status"] != "passed" or ended["turnEndsRaised"] != 1:
+        problems.append("a match the run ended: written as %s with turnEndsRaised %s" % (ended["status"], ended["turnEndsRaised"]))
+    if setup_timeout(cfg) <= cfg["budget"] / cfg["timeScale"]:
+        problems.append("the default time limit of a setup is shorter than its match budget")
     if problems:
         print("SELF-TEST FAILED:\n  " + "\n  ".join(problems))
         return 1
     print("self-test OK: a clean Amoebius entry -> passed, %d spoiled entries and a setup with no result -> failed" % len(spoilers))
     return 0
+
+
+def setup_timeout(cfg):
+    """Real seconds one setup may take when --timeout is not given: the boot and the scene, the match up to the
+    run's own real-time cap (RealPlayRun.TickMatch), the end the run raises, the end screen and the rematch."""
+    match_cap = cfg["budget"] / max(1.0, cfg["timeScale"]) * 1.5 + 60
+    return int(120 + match_cap + 90 + 60 + 90)
 
 
 def run_card(card, which, randoms, cfg, out_dir, port, timeout, stamp):
@@ -316,7 +341,13 @@ def main():
     ap.add_argument("--out", default=os.path.join("Logs", "ModeFidelityAmoebius"))
     ap.add_argument("--jobs", type=int, default=2, help="cards played at once")
     ap.add_argument("--port", type=int, default=47810, help="first control port")
-    ap.add_argument("--timeout", type=int, default=420, help="real seconds one setup may take")
+    ap.add_argument("--budget", type=float, default=0,
+                    help="game seconds a match may take to end by itself before the run ends it "
+                         "(default: the smoke config's matchBudgetSeconds); a small number makes a sweep fast")
+    ap.add_argument("--no-end", action="store_true",
+                    help="do not end a match at the budget: the setup stops there and its end screen is not read")
+    ap.add_argument("--timeout", type=int, default=0,
+                    help="real seconds one setup may take (default: worked out from the budget)")
     ap.add_argument("--collect", action="store_true",
                     help="play nothing: rebuild summary.json from the raw results already under --out (a run that "
                          "was stopped); a setup with no result is listed as not_run")
@@ -326,6 +357,11 @@ def main():
         print("no Amoebius player at %s - build it: dotnet build Port/src/CosmicShore.Player" % PLAYER, file=sys.stderr)
         return 2
     cfg = read_config()
+    if args.budget > 0:
+        cfg["budget"] = args.budget
+    if args.no_end:
+        cfg["endAtBudget"] = False
+    timeout = args.timeout if args.timeout > 0 else setup_timeout(cfg)
     by_name = {c["mode"].lower(): c for c in cfg["cards"]}
     if args.modes:
         names = [n.strip() for n in args.modes.split(",") if n.strip()]
@@ -342,10 +378,14 @@ def main():
     os.makedirs(os.path.join(out_dir, "modes"), exist_ok=True)
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%H%M%S")
     commit = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    # The player is whatever was last built: a tree with uncommitted game or engine code is not that commit's game.
+    dirty = subprocess.run(["git", "-C", ROOT, "status", "--porcelain", "--untracked-files=no", "--", "Assets", "Port"],
+                           capture_output=True, text=True).stdout.strip() != ""
     summary = {
         "schema": 1, "startedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "finishedAt": "",
-        "commit": commit, "unityVersion": "", "engine": "amoebius", "fidelity": args.set,
-        "timeScale": cfg["timeScale"], "aiDifficulty": "", "batchMode": True, "endConditionsMatchBuild": True,
+        "commit": commit, "uncommittedChanges": dirty, "unityVersion": "", "engine": "amoebius", "fidelity": args.set,
+        "timeScale": cfg["timeScale"], "matchBudgetSeconds": cfg["budget"], "endsMatchAtBudget": cfg["endAtBudget"],
+        "aiDifficulty": "", "batchMode": True, "endConditionsMatchBuild": True,
         "modes": [], "uncoveredBuildScenes": [],
     }
 
@@ -396,7 +436,7 @@ def main():
             sum(len(v) for v in done.values()), len(done), len(playable) - len(done), out_dir))
         return 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-        futures = {pool.submit(run_card, card, args.set, randoms, cfg, out_dir, args.port + i, args.timeout, stamp): card
+        futures = {pool.submit(run_card, card, args.set, randoms, cfg, out_dir, args.port + i, timeout, stamp): card
                    for i, card in enumerate(playable)}
         for future in concurrent.futures.as_completed(futures):
             card = futures[future]
@@ -405,9 +445,10 @@ def main():
             write_summary(done)
             for e in entries:
                 f = e["fidelity"]
-                print("[realplay] %-22s %-10s %5.0fs  %s" % (
+                print("[realplay] %-22s %-10s %5.0fs  %s%s" % (
                     e["mode"], e["setupLabel"], e["wallSeconds"],
-                    e["harnessFault"] or ("%d mismatch(es)" % len(f.get("mismatches", [])) if f.get("ran") else "not recorded")),
+                    e["harnessFault"] or ("%d mismatch(es)" % len(f.get("mismatches", [])) if f.get("ran") else "not recorded"),
+                    "  (the run ended the match)" if e.get("turnEndsRaised") else ""),
                     flush=True)
     summary = write_summary(done)
 

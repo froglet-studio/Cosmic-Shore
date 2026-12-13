@@ -31739,7 +31739,7 @@ engine's own.
    run" block (six quick cards: Skim Race, Joust, Switchback, Bloomrush, Riposte, Regatta; 2 random setups; base seed
    20261213; 6 presses; remembered and rematch on).
 2. Test Runner, EditMode: `RealPlayCompareTests` (9; these already pass on the no-Unity runner,
-   `Tools/Build/prisma_edit_mode_tests/run.sh`, 2026-12-13), `RealPlaySmokeEntryTests` (3; never run anywhere: they
+   `Tools/Build/prisma_edit_mode_tests/run.sh`, 2026-12-13), `RealPlaySmokeEntryTests` (4; never run anywhere: they
    need `CosmicShore.Editor`) and `ModeSmokeReportTests`. **Pass:** all green.
 3. The quick set, headless (close the editor first), from a terminal in the checkout:
    `Unity -batchmode -projectPath . -executeMethod CosmicShore.Editor.ModeSmokeLauncher.Run -smokeFidelity quick -smokeOut Logs/ModeFidelity -smokeQuit -logFile -`
@@ -31762,3 +31762,15 @@ engine's own.
    `Docs/Reports/ARCADE_REALPLAY_FIDELITY.md`.
 7. The fix, by hand: Skim Race, add AI on Ruby, Jade and Gold (four seats), Start, leave the match, open Skim Race
    again. **Pass:** the panel re-opens with four seats (it re-opened with three before the fix).
+8. A match the run ends (added 2026-12-13, `claude/gifted-lovelace-i8i86f`; `RealPlayRun.EndMatchAtBudget`, played on
+   Amoebius only). A fidelity setup whose match has not ended by itself within its budget now raises the game's own
+   turn-end event (`GameDataSO.InvokeGameTurnConditionsMet`) and reads the end screen that follows
+   (`Docs/LAUNCH/SMOKE_TEST.md`, "A match that does not end by itself"). In Unity:
+   `Unity -batchmode -projectPath . -executeMethod CosmicShore.Editor.ModeSmokeLauncher.Run -smokeFidelity quick -smokeModes Jackstraw,Harvest -smokeOut Logs/ModeFidelity -smokeQuit -logFile -`
+   **Pass:** each setup reaches the end screen; where the match did not end by itself the entry has
+   `turnEndsRaised: 1`, `fidelity.reported.read: true` and the note "the match had not ended by itself after ...";
+   `python3 Tools/Launch/smoke_report.py fidelity Logs/ModeFidelity` names those setups under its tables and still
+   judges their four stages. **Also say:** whether these matches end by themselves in Unity (on Amoebius, with the
+   pilot's seat handed to the AI, Jackstraw, Harvest and Shatterplane launched alone never did), and whether the end
+   screen drawn after the raised turn end is the mode's ordinary one (winner: the leading team). The config asset
+   shows the new toggle "Fidelity Ends Match At Budget" (on). `RealPlaySmokeEntryTests` is now 4 cases.

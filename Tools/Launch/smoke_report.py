@@ -274,6 +274,13 @@ def fidelity_failure(m: dict) -> str:
             f"shown '{x.get('shown')}' (setup {m.get('setupLabel', '?')}, seed {_int(m, 'seed')})")
 
 
+def ended_by_the_run(m: dict) -> bool:
+    """True when the fidelity run raised the game's turn-end event because the match had not ended by itself within
+    its budget (RealPlayResult.turnEndsRaised). The end screen read after it is still the game's own."""
+    f = m.get("fidelity") if isinstance(m.get("fidelity"), dict) else {}
+    return _int(m, "turnEndsRaised") > 0 or _int(f, "turnEndsRaised") > 0
+
+
 def fidelity_report(summary: dict, markdown: bool = False) -> tuple[str, int]:
     """(the report, how many setups are not clean). Per card: setups, how many passed, mismatches by field."""
     link_remembered(summary)
@@ -284,6 +291,7 @@ def fidelity_report(summary: dict, markdown: bool = False) -> tuple[str, int]:
     if not cards:
         raise ValueError("the summary holds no fidelity setups (was it a plain smoke run?)")
     rows, details, bad_setups, total, never = [], [], 0, 0, 0
+    ended_by_run: list[str] = []
     for mode, setups in cards.items():
         played = [m for m in setups if m.get("status") not in (SKIPPED, NOT_RUN)]
         waiting = sum(1 for m in setups if m.get("status") == NOT_RUN)
@@ -297,6 +305,8 @@ def fidelity_report(summary: dict, markdown: bool = False) -> tuple[str, int]:
         for m in played:
             total += 1
             result, why = verdict(m)
+            if ended_by_the_run(m):
+                ended_by_run.append(f"{mode} {m.get('setupLabel', '?')}")
             f = m.get("fidelity") if isinstance(m.get("fidelity"), dict) else {}
             found = fidelity_mismatches(f)
             for x in found:
@@ -329,6 +339,11 @@ def fidelity_report(summary: dict, markdown: bool = False) -> tuple[str, int]:
     lines.append(f"{total - bad_setups} of {total} setups clean across {played_cards} card(s) played "
                  f"({summary.get('engine') or 'unity'}, {summary.get('fidelity') or '?'} set)"
                  + (f"; {never} setup(s) of {len(cards) - played_cards} card(s) NEVER RAN" if never else ""))
+    if ended_by_run:
+        # Not a failure: the stages were read and judged. It is said so a person knows which end screens came from a
+        # match the run ended (the game's own turn-end event, raised at the match budget).
+        lines.append(f"{len(ended_by_run)} match(es) had not ended by themselves within the budget and were ended by "
+                     "the run (the game's own turn-end event): " + ", ".join(ended_by_run))
     # A setup that never ran is not a pass: the exit code says so, the table says which.
     return "\n".join(lines), bad_setups + never
 
@@ -357,6 +372,7 @@ def _card_record(mode: str, setups: list[dict], summary: dict) -> dict:
     record["summary"] = line[:launch_status.MAX_TEXT]
     record["source"] = os.environ.get("GITHUB_WORKFLOW") or "Mode fidelity"
     record["details"] = {"setups": len(setups), "clean_setups": clean,
+                         "ended_by_the_run": sum(1 for m in setups if ended_by_the_run(m)),
                          "engine": _safe(summary.get("engine") or "unity", 20)}
     return record
 
@@ -656,6 +672,22 @@ def _self_test_fidelity(good_mode: dict, summary: dict) -> list[str]:
     text, bad = fidelity_report(fsum)
     if bad != 1 or "seated intensity" not in text or "seed 33001" not in text:
         problems.append("fidelity: the report does not name the card, seed, stage and field")
+    # A match the run had to end (it had not ended by itself within the budget) is judged on its stages like any
+    # other - clean when they agree, failed when they do not - and the report names it.
+    forced, forced_bad = setup(), setup(reported=stage(ai=(("Jade", "", "Squirrel"), ("Gold", "", "Squirrel")),
+                                                       ordinals=False, levels=False))
+    forced["fidelity"]["turnEndsRaised"] = 1
+    forced_bad["fidelity"]["turnEndsRaised"] = 1
+    forced_bad["setupLabel"] = "r2"
+    if verdict(forced)[0] != PASSED:
+        problems.append("fidelity: a faithful setup whose match the run ended failed: " + verdict(forced)[1])
+    if verdict(forced_bad)[0] != FAILED:
+        problems.append("fidelity: an unfaithful end screen passed because the run ended the match")
+    etext, ebad = fidelity_report(dict(summary, fidelity="full", modes=[setup(), forced, forced_bad]))
+    if ebad != 1 or "2 match(es) had not ended by themselves" not in etext or "SkimRace r2" not in etext:
+        problems.append("fidelity: the report does not name the matches the run ended")
+    if "had not ended by themselves" in fidelity_report(dict(summary, fidelity="full", modes=[setup()]))[0]:
+        problems.append("fidelity: a match that ended by itself was listed as ended by the run")
     return problems
 
 

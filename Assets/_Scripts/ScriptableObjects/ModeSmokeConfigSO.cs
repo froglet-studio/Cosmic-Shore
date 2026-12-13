@@ -87,6 +87,10 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField] bool fidelityRememberedSetup = true;
         [Tooltip("The default setup also presses Play Again on the end screen and checks the rematch seats the same pilots.")]
         [SerializeField] bool fidelityRematch = true;
+        [Tooltip("A match that has not ended by itself within its budget is ended through the game's own turn-end event, " +
+                 "so its end screen is still read (the result says the run ended it). Off: the setup stops there, with " +
+                 "no end screen. The plain smoke run never ends a match.")]
+        [SerializeField] bool fidelityEndsMatchAtBudget = true;
         [Tooltip("Real seconds the end screen may take to draw its pilot rows after the game-over event.")]
         [Min(5f)] [SerializeField] float endScreenTimeoutSeconds = 60f;
 
@@ -121,6 +125,7 @@ namespace CosmicShore.ScriptableObjects
         public int FidelityPresses => fidelityPresses;
         public bool FidelityRememberedSetup => fidelityRememberedSetup;
         public bool FidelityRematch => fidelityRematch;
+        public bool FidelityEndsMatchAtBudget => fidelityEndsMatchAtBudget;
         public float EndScreenTimeoutSeconds => endScreenTimeoutSeconds;
 
         /// <summary>The seed of random setup <paramref name="number"/> (1-based) of <paramref name="mode"/>.</summary>

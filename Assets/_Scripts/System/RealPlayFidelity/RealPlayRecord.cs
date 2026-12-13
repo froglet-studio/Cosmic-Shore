@@ -95,6 +95,12 @@ namespace CosmicShore.RealPlay
         public bool sceneLoaded;
         public bool turnStarted;
         public bool gameEnded;
+        /// <summary>
+        /// How many times the run raised the game's turn-end event because the match had not ended by itself within
+        /// its budget. 0: the match ended by itself. Above 0 the end screen is still the game's own, reached through
+        /// its own turn-end chain; only the moment was the run's.
+        /// </summary>
+        public int turnEndsRaised;
         public int seats;
         public int aiSeats;
         public int movingSeats;

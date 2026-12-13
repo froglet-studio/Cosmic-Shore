@@ -95,11 +95,43 @@ nobody picked a hull for draws no hull icon.
 **A setup fails when any stage differs from `shown`**, naming the card, the setup, the seed, the stage, the field and
 both values (the eighth check, `ModeSmokeResult.FidelityFailure`; `RealPlayCompare`). The launch lists are compared
 seat by seat (entry i is AI seat i on the panel); the seated and reported AI are compared as a set, because the match
-and the end screen order them their own way. A stage that was never read fails the setup too. After Play Again the
+and the end screen order them their own way. A stage that was never read fails the setup too (a match that does not
+end by itself still reaches its end screen: the next section). After Play Again the
 re-seated pilots are compared with the first match's (`rematch`). The `remembered` setup is also compared with the
 launch before it (`remembered`): the panel must re-open on that launch's intensity, seat count and the pilot's own
 team. Each AI's own level, an ally's picked hull and where a default AI seat stands are not remembered by design
 (`RestoreRememberedRoster`), so they are not compared.
+
+### A match that does not end by itself
+
+The run hands the pilot's seat to the AI (the Third Eye's AI-flies switch) and waits for the game-over event. Some
+matches never raise it that way: in a score race the mode's own scoring pilot is armed only on seats that were CREATED
+as AI (`if (p == null || !p.IsInitializedAsAI) continue;` in `JackstrawHunter`, `HarvestReaper`, `KelpwoodHunter`,
+`CoronaStinger`, `ShatterplaneSquarer`), so a card launched with the pilot alone has nobody who scores. On
+2026-12-13, 35 of the first 170 setups played on Amoebius (about one in five) stopped at the budget or the runner's
+limit with no end screen, which left the `reported` stage unread on exactly the cards a person would launch alone.
+
+So a fidelity setup gives the match its budget (`matchBudgetSeconds`, 600 game seconds; `budget=` on the console
+command; `--budget` on the Amoebius runner) to end by itself, and then **raises the game's own turn-end event**:
+`GameDataSO.InvokeGameTurnConditionsMet()`, the call `TurnMonitorController` makes when a monitor's end condition is
+met. The mode's own chain runs from there (turn, round, winner, final scores, scoreboard), and the end screen it
+draws is read and judged like any other. Nothing else of the match is written: no score, no end condition, no vessel.
+
+- The entry counts the raises (`turnEndsRaised`, on the setup's `fidelity` block and on the entry) and its notes say
+  "the match had not ended by itself after ... : the run raised the game's turn-end event to reach the end screen".
+  `smoke_report.py fidelity` names those setups under its tables; `arcade_fidelity.py` counts them ("the run ended").
+- It is **not a failure**: what the panel showed, what was launched, who was seated and what the end screen reports
+  do not depend on how the match ended. Whether a mode's match ends by itself is the plain smoke's sixth check, and
+  the plain smoke never ends a match.
+- Every card today is one round of one turn (all 95 controllers serialize `numberOfRounds: 1` and
+  `numberOfTurnsPerRound: 1`), so one raise ends the match. A card with several turns would get a short turn each, up
+  to four raises; a match that still shows no game-over 90 real seconds after the budget stops as before, with no end
+  screen, and fails the setup ("... and raising its turn-end event N time(s) did not bring it").
+- `fidelityEndsMatchAtBudget` on the config (default on), `end=0` on the console command and `--no-end` on the
+  Amoebius runner turn it off: the setup then stops at the budget and its `reported` stage is not read.
+- Because the four readings do not depend on how the match ended, **a small budget makes the whole sweep fast**:
+  `--budget 90` (or `arcade_fidelity.py --realplay full --match-seconds 90`) ends every match after at most 90 game
+  seconds, about 23 real seconds at time scale 4.
 
 ### What it does not check
 
@@ -154,11 +186,15 @@ setup passes; nine spoiled ones fail and name their field (the panel showed inte
 screen put an AI on another team; an AI shown Hard seated Easy; ...).
 
 **How long:** not measured in Unity yet. On Amoebius (a 4-core, 16 GB cloud machine, three players at once) a setup
-takes 35 to 250 real seconds, and one whose match never ends runs to the 600 game-second budget or the runner's
-420 s limit: the quick set took 7 minutes (12 setups) and 20 cards x 4 setups took 88 minutes, so the whole roster
-(91 cards x 4 setups on 2026-12-13) is six to seven hours there. In Unity each setup is a Play session from Bootstrap at
-time scale 4, so expect the plain smoke's one to three minutes each: about half an hour for the quick set, and a
-night for the full set. Run the quick set on a change to the launch panel, the full set overnight.
+whose match ends by itself takes 35 to 250 real seconds; one whose match does not runs to the budget first (600 game
+seconds, 150 real seconds or more at time scale 4) and is then ended by the run. With the default budget the quick
+set took 7 minutes (12 setups) and 20 cards x 4 setups took 88 minutes, so the whole roster (90 playable cards x 4
+setups on 2026-12-13) is six to seven hours there. **With a small budget it is far shorter:** at `--budget 60`, nine
+setups of three score-race cards took 199 s (46 to 77 s a setup). The runner's own limit for one setup follows the
+budget (`setup_timeout`: 645 s at the default budget, 453 s at `--budget 90`; `--timeout` overrides it). In Unity
+each setup is a Play session from Bootstrap at time scale 4, so expect the plain smoke's one to three minutes each:
+about half an hour for the quick set, and a night for the full set at the default budget. Run the quick set on a
+change to the launch panel, the full set overnight, and a small-budget sweep whenever a batch of new cards lands.
 
 ### Without Unity: the same run on Amoebius
 
@@ -170,8 +206,12 @@ and development builds only), so the same run plays in a running game through th
 dotnet build Port/src/CosmicShore.Player
 python3 Tools/Launch/realplay_amoebius.py --set quick --out Logs/ModeFidelityAmoebius --jobs 3
 python3 Tools/Launch/realplay_amoebius.py --set full  --out Logs/ModeFidelityAmoebius --jobs 3
+python3 Tools/Launch/realplay_amoebius.py --set full  --out Logs/ModeFidelityAmoebius --jobs 3 --budget 90   # the fast sweep
 python3 Tools/Launch/smoke_report.py fidelity Logs/ModeFidelityAmoebius
 ```
+
+Or all of it in one command, built, played and judged (`Docs/claude/TESTING_AND_CI.md`):
+`python3 Tools/Build/arcade_fidelity.py --only realplay --realplay full --match-seconds 90`.
 
 One fresh headless player per setup, one throwaway profile per card, offline. A player uses 3.3 to 4 GB, so three at
 once on a 16 GB machine (four ran out of memory). `--modes A,B,C` plays named cards; `summary.json` is rewritten after

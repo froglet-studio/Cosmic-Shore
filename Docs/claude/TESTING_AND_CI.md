@@ -26,9 +26,11 @@ the Arcade and Arena rosters with no Unity and no per-game code, so a new card i
   the end screen, reading the panel's widgets, the vessels in the scene and the scoreboard's text
   (`Tools/Launch/realplay_amoebius.py`, `Docs/LAUNCH/SMOKE_TEST.md` "The fidelity run",
   `Docs/Reports/ARCADE_REALPLAY_FIDELITY.md`). A played setup is a MISMATCH, UNFINISHED (a stage was never read, most
-  often because the match did not reach its end screen: not a pass) or clean; errors a match logged are listed and do
-  not change the verdict. The same run in Unity: `FrogletTools > Build > Mode Smoke Test > Run Fidelity Quick Set`,
-  and `--only realplay --played <its -smokeOut folder>` judges that run with the same rules.
+  often because the player stopped: not a pass) or clean; errors a match logged are listed and do not change the
+  verdict. A match that has not ended by itself within its budget is ended through the game's own turn-end event, so
+  its end screen is still read and judged; those matches are counted, not failed, and `--match-seconds 90` makes a
+  sweep of every card fast on that basis. The same run in Unity: `FrogletTools > Build > Mode Smoke Test > Run
+  Fidelity Quick Set`, and `--only realplay --played <its -smokeOut folder>` judges that run with the same rules.
 
 `--card <Mode>` checks one card; a mismatch prints the card, the setup, its seed and the field, and the same arguments
 reproduce it. Exit 0 clean, 1 a finding or mismatch, 2 a layer could not run or a played setup did not finish. A pass

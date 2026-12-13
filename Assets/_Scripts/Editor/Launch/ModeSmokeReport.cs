@@ -48,6 +48,9 @@ namespace CosmicShore.Editor
         public string harnessFault = "";
 
         // Context for a person reading a failure.
+        /// <summary>A fidelity setup only: how many times the run raised the game's turn-end event because the match
+        /// had not ended by itself within its budget (<see cref="RealPlayResult.turnEndsRaised"/>). 0: it ended by itself.</summary>
+        public int turnEndsRaised;
         public int turnsEnded;
         public bool winnerCalculated;
         public float gameSeconds;
@@ -254,6 +257,7 @@ namespace CosmicShore.Editor
               .Append(" phase=").Append(m.phaseReached).Append('\n');
             sb.Append("seats=").Append(m.seats).Append(" ai=").Append(m.aiSeats).Append(" moving=").Append(m.movingSeats)
               .Append(" gameEnded=").Append(m.gameEnded ? "yes" : "no").Append(" turnsEnded=").Append(m.turnsEnded)
+              .Append(" turnEndsRaised=").Append(m.turnEndsRaised)
               .Append(" gameSeconds=").Append(m.gameSeconds.ToString("F1", inv))
               .Append(" wallSeconds=").Append(m.wallSeconds.ToString("F1", inv)).Append('\n');
             sb.Append("errors=").Append(m.errors).Append(" exceptions=").Append(m.exceptions)

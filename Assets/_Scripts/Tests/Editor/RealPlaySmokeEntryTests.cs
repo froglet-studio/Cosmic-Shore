@@ -73,6 +73,29 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void ASetupWhoseMatchTheRunEnded_IsJudgedOnItsStages()
+        {
+            // The match had not ended by itself within its budget, so the run raised the game's turn-end event
+            // (RealPlayOptions.endMatchAtBudget). The end screen that followed is judged like any other.
+            var entry = new ModeSmokeResult
+            {
+                mode = "Jackstraw", setup = "default", setupLabel = "default",
+                reachedMenu = true, sceneLoaded = true, turnStarted = true, seats = 3, aiSeats = 3, movingSeats = 3,
+                gameEnded = true, turnEndsRaised = 1, matchBudgetSeconds = 600f, fidelity = Faithful(),
+            };
+            entry.fidelity.turnEndsRaised = 1;
+            RealPlayCompare.Judge(entry.fidelity);
+            entry.Evaluate();
+            Assert.AreEqual(ModeSmokeResult.Passed, entry.status, entry.failure);
+
+            entry.fidelity.reported = Stage(4, "Jade", "Jade", "Gold");   // the end screen puts an AI on another team
+            RealPlayCompare.Judge(entry.fidelity);
+            entry.Evaluate();
+            Assert.AreEqual(ModeSmokeResult.Failed, entry.status, "an unfaithful end screen must fail however the match ended");
+            StringAssert.Contains("reported", entry.failure);
+        }
+
+        [Test]
         public void APlainSmokeEntry_IsNotAskedForFidelity()
         {
             var entry = new ModeSmokeResult

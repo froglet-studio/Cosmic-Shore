@@ -10,6 +10,7 @@
     python3 Tools/Build/arcade_fidelity.py --card Slingshot --realplay   # ...and PLAY that card (about 5 minutes)
     python3 Tools/Build/arcade_fidelity.py --realplay         # ...and play the six quick cards (about 10 minutes)
     python3 Tools/Build/arcade_fidelity.py --realplay full    # ...and play every card, four setups each (hours)
+    python3 Tools/Build/arcade_fidelity.py --realplay full --match-seconds 90   # the same sweep, fast (see 3 below)
     python3 Tools/Build/arcade_fidelity.py --only realplay --played Logs/ModeFidelity   # judge a run already played
     python3 Tools/Build/arcade_fidelity.py --table            # a row for every card, not only the ones with a finding
     python3 Tools/Build/arcade_fidelity.py --json out.json    # the per-card result, for a report or another tool
@@ -38,6 +39,11 @@ WHAT IT ANSWERS (Yash, 2026-12-13: "Whatever is there in the config panel should
                 because the match did not reach its end screen: exit 2, never a pass), or clean. Errors a match
                 LOGGED are listed under the card and do not change the verdict: whether a match is healthy is
                 the mode smoke test's question (`smoke_report.py check`), not this one's.
+                A match gets --match-seconds game seconds (default: the smoke config's 600) to END BY ITSELF. After
+                that the run raises the game's own turn-end event - what a turn monitor raises when its end
+                condition is met - and reads the end screen the game then draws. Such a match is counted ("the run
+                ended") and judged like any other: the four readings do not depend on how the match ended. So a
+                small --match-seconds makes a sweep of every card fast without reading less.
                 A pass on Amoebius is not a Unity pass: the same run in Unity is in that document.
 
 A card is covered by every layer the day it is added to `ArcadeGames.asset` or `ArenaGames.asset`: no layer holds
@@ -294,6 +300,8 @@ def run_realplay(args, contract: dict) -> dict:
     command = [sys.executable, REALPLAY, "--set", args.realplay, "--out", str(work / "out"), "--jobs", str(jobs_for(args))]
     if args.card:
         command += ["--modes", ",".join(by_mode)]
+    if args.match_seconds:
+        command += ["--budget", str(args.match_seconds)]
     with open(log, "a") as fh:
         played = subprocess.run(command, cwd=REPO, env=env, stdout=fh, stderr=subprocess.STDOUT)
     summary = work / "out" / "summary.json"
@@ -321,7 +329,8 @@ def judge_realplay(args, summary: Path, by_mode: dict, started: float, out: str,
                 skipped.append(name)
             continue
         setups += 1
-        row = cards.setdefault(name, {"setups": 0, "seconds": 0.0, "mismatches": [], "unfinished": [], "logged": []})
+        row = cards.setdefault(name, {"setups": 0, "seconds": 0.0, "mismatches": [], "unfinished": [], "logged": [],
+                                      "ended": []})
         row["setups"] += 1
         row["seconds"] = round(row["seconds"] + float(entry.get("wallSeconds") or 0), 1)
         fidelity = entry.get("fidelity") or {}
@@ -368,14 +377,22 @@ def judge_realplay(args, summary: Path, by_mode: dict, started: float, out: str,
         if why:
             row["unfinished"].append(f"[{label}] {why}")
 
+        # 4. Ended by the run: the match had not ended by itself within its budget, so the run raised the game's own
+        #    turn-end event and read the end screen that followed. The stages are judged as usual; this is only said.
+        if judge.ended_by_the_run(entry):
+            row["ended"].append(f"[{label}] the match had not ended by itself after "
+                                f"{float(entry.get('matchBudgetSeconds') or 0):g} game seconds")
+
     for row in cards.values():
         row["problems"] = row["mismatches"] + row["unfinished"]
-    count = {k: sum(len(r[k]) for r in cards.values()) for k in ("mismatches", "unfinished", "logged")}
+    count = {k: sum(len(r[k]) for r in cards.values()) for k in ("mismatches", "unfinished", "logged", "ended")}
     return {"status": FAILED if count["mismatches"] else INCOMPLETE if count["unfinished"] else OK,
             "seconds": round(time.time() - started, 1), "cards": cards, "setups": setups, "skipped": skipped,
             "mismatches": count["mismatches"], "unfinished": count["unfinished"], "logged": count["logged"],
+            "ended": count["ended"], "match_seconds": data.get("matchBudgetSeconds"),
             "problems": count["mismatches"] + count["unfinished"], "set": data.get("fidelity") or args.realplay,
             "engine": data.get("engine") or "unity", "commit": data.get("commit") or "",
+            "uncommitted": bool(data.get("uncommittedChanges")),
             "played_before": bool(args.played), "out": out, "log": log}
 
 
@@ -431,10 +448,12 @@ def report(args, contract: dict | None, matrix: dict | None, realplay: dict | No
         else:
             where = "Amoebius" if realplay["engine"] == "amoebius" else "Unity"
             took = (f"a run played earlier, commit {realplay['commit'][:10] or 'not recorded'}"
+                    + (" plus uncommitted changes" if realplay.get("uncommitted") else "")
                     if realplay["played_before"] else f"{realplay['seconds']} s")
             print(f"  3 real play {realplay['status']:10}  {len(realplay['cards'])} card(s) played on {where}, "
                   f"{realplay['setups']} setups: {realplay['mismatches']} mismatch(es), {realplay['unfinished']} "
-                  f"unfinished, {realplay['logged']} that logged errors   [{took}; results in {realplay['out']}]")
+                  f"unfinished, {realplay['logged']} that logged errors, {realplay['ended']} match(es) the run ended   "
+                  f"[{took}; results in {realplay['out']}]")
             if not realplay["cards"]:
                 print("      no setup of the asked card(s) is in that run")
             if realplay["skipped"]:
@@ -478,6 +497,9 @@ def report(args, contract: dict | None, matrix: dict | None, realplay: dict | No
                 print(f"      unfinished  {line}")
             for line in (p or {}).get("logged", []):
                 print(f"      logged  {line}")
+            if args.table or args.card:
+                for line in (p or {}).get("ended", []):
+                    print(f"      ended by the run  {line}")
             for finding in (c or {}).get("new", []):
                 print(f"      NEW   {finding}")
             if args.table or args.card:
@@ -503,6 +525,11 @@ def report(args, contract: dict | None, matrix: dict | None, realplay: dict | No
               f"  An unfinished setup is not a mismatch and not a pass: a reading was never taken (the match did not\n"
               f"  reach its end screen, or the player stopped). Each setup's presses and four stages:\n"
               f"  {realplay['out']}/modes/<Mode>.<setup>.json")
+
+    if realplay and realplay.get("ended"):
+        print(f"\n  {realplay['ended']} match(es) the run ended: the match had not ended by itself within its budget, so the\n"
+              f"  game's own turn-end event was raised and the end screen that followed was read and judged like any\n"
+              f"  other. Not a failure (--table names them; --match-seconds sets the budget).")
 
     ran = [layer for layer in (contract, matrix, realplay) if layer]
     code = (2 if any(l["status"] in (NOT_RUN, INCOMPLETE) for l in ran)
@@ -534,6 +561,11 @@ def main() -> int:
                     help="judge a real-play run that was ALREADY played instead of playing one: the folder holding "
                          "its summary.json (this tool's own results folder, realplay_amoebius.py's --out, or the "
                          "Unity run's -smokeOut)")
+    ap.add_argument("--match-seconds", type=float, metavar="N",
+                    help="game seconds a played match may take to end by itself before the run ends it through the "
+                         "game's own turn-end event (default: the smoke config's 600). What is shown, launched, "
+                         "seated and reported does not depend on how the match ended, so a small number (90) makes "
+                         "a sweep of every card fast")
     ap.add_argument("--jobs", type=int, help="players at once in --realplay (default: what the free memory holds, 3 at most)")
     ap.add_argument("--table", action="store_true", help="print a row for every card")
     ap.add_argument("--json", metavar="PATH", help="write the per-card result as JSON")
