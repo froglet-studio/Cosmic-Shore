@@ -122,6 +122,7 @@ namespace CosmicShore.Gameplay
         readonly NetworkVariable<CellConfigChoice> _netConfig = new(CellConfigChoice.None);
         int _appliedEpoch = -1;
         bool _subscribed;
+        bool _guestReconcilePending;
 
         readonly NetworkVariable<int> _netLiveBlockCount = new(0);
         readonly NetworkVariable<CellPhase> _netPhase = new(CellPhase.Calm);
@@ -147,8 +148,14 @@ namespace CosmicShore.Gameplay
 
                 // The host publishes the config it already stands on (its Relay host starts after the menu
                 // has loaded and chosen, B36); a guest reconciles with the value it arrived with.
+                // A guest reconciles on its next Update, NOT here. Reconciling can resume the cell's boot or start a
+                // swap synchronously, and this component spawns before its siblings on the same NetworkObject
+                // (FloraNetworkSync, FaunaPopulationSync): a boot resumed from inside this callback seeds the world
+                // while the flora list is not spawned yet, so the client gate (FloraNetworkSync.CanReplicate) lets
+                // the guest plant every replicated species itself, and then the host's list plants them again; and a
+                // swap started here raises Cell.ConfigChosen before either population sync has subscribed to it.
                 if (IsServer) PublishConfig(cell.Config, swapped: false, clearLooseTrailMass: false);
-                else ReconcileGuestConfig();
+                else _guestReconcilePending = true;
             }
 
             _netPhase.OnValueChanged += OnNetPhaseChanged;
@@ -187,6 +194,7 @@ namespace CosmicShore.Gameplay
                 }
                 _subscribed = false;
             }
+            _guestReconcilePending = false;
 
             _netPhase.OnValueChanged -= OnNetPhaseChanged;
             _netDominantDomain.OnValueChanged -= OnNetDominantDomainChanged;
@@ -206,6 +214,11 @@ namespace CosmicShore.Gameplay
             // Server-side mirror. Cell.Update already ran the threshold rules locally
             // and set Cell.Phase / wrote runtime SO - we just push the result onto the
             // wire so clients can reconcile.
+            if (IsSpawned && !IsServer && _guestReconcilePending)
+            {
+                _guestReconcilePending = false;
+                ReconcileGuestConfig();
+            }
             if (!IsServer || !IsSpawned) return;
             if (!cell) return;
             if (Time.time < _nextMirrorAt) return;
@@ -282,13 +295,22 @@ namespace CosmicShore.Gameplay
         void OnNetConfigChanged(CellConfigChoice _, CellConfigChoice next)
         {
             if (IsServer) return;
+            _guestReconcilePending = false;   // this is the newer word
             ReconcileGuestConfig();
         }
 
         /// <summary>Guest: a swap ended (or life started) - a host decision that landed mid-swap is applied now.</summary>
         void OnCellPopulationReady(Cell _)
         {
-            if (IsServer || !IsSpawned) return;
+            if (!IsSpawned) return;
+            if (IsServer)
+            {
+                // A swap that STARTED before this sync spawned (the Relay host starts after the menu, B36, and a
+                // player can already have picked a world) raised its ConfigChosen to nobody, and OnNetworkSpawn
+                // published the config that was leaving. Publish the one the cell stands on now; a no-op otherwise.
+                PublishConfig(cell.Config, swapped: false, clearLooseTrailMass: false);
+                return;
+            }
             ReconcileGuestConfig();
         }
 

@@ -63,8 +63,18 @@ namespace CosmicShore.Gameplay
         /// May replicated life be placed into this cell right now? It has a config, it is not mid-swap and life
         /// has started. A sync that is told "no" drops the event and replays its whole list on
         /// <see cref="PopulationReady"/>.
+        /// <para>A guest of a host-decided cell that still stands on a config of its OWN (a world it grew before the
+        /// join, or the host-config fallback's) says no as well: that world is about to be retired for the host's, and
+        /// a slot's profile index or a creature placed now would resolve against, and be planted into, the wrong one.</para>
         /// </summary>
-        public bool CanPlaceReplicatedLife => cellConfigData && postInitilized && !_swapping;
+        public bool CanPlaceReplicatedLife =>
+            cellConfigData && postInitilized && !_swapping &&
+            (_configFromHost || ComputeWorldIsTheHosts(FaunaNetworkSync.IsSimAuthority, HostDecidesConfig, configFromHost: false));
+
+        /// <summary>The pure rule (held by the ecology sync harness): the world a peer stands on is the one replicated
+        /// life belongs in unless that peer is a guest of a host-decided cell whose config did not come from the host.</summary>
+        public static bool ComputeWorldIsTheHosts(bool simAuthority, bool hostDecidesConfig, bool configFromHost) =>
+            simAuthority || !hostDecidesConfig || configFromHost;
 
         /// <summary>The index of <paramref name="config"/> in this cell's <c>CellConfigs</c>, or -1. The config id
         /// on the wire is this index (S2's species catalog will name configs globally; until then the host and
@@ -192,6 +202,10 @@ namespace CosmicShore.Gameplay
         {
             _hostConfigPin = null;
             _hostConfigWaitExpired = false;
+            // The world this cell stands on is no longer "the host's": the host is gone. Left set, a guest that
+            // joins ANOTHER host on the same config without a scene reload reads as "already took this host's pin"
+            // (CellNetworkSync.DecideGuestConfigAction's Adopt) and keeps the first host's world under the second's.
+            _configFromHost = false;
         }
 
         /// <summary>
