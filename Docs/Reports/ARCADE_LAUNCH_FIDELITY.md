@@ -1,11 +1,12 @@
 # Arcade launch fidelity: what the panel shows is what flies (report for Yash)
 
-**From:** a Claude Code session for Yash, 2026-12-13 (two rounds; the second added Play Again, the other launch routes
-and fixes 5 to 9; the mutation audit then added three setups a card and two readings, PRESSED and DRAWN: section 4).
-**Branch:** `claude/gifted-lovelace-i8i86f` (written on `claude/arcade-fidelity-s2-matrix`, merged there), not on
-`bleeding-edge`, no pull request. **Status:** built and run on the no-Unity runner only. The fixes in the configure
-modal and the spawner's refactor have **never run in the Unity editor or on a device**; the checks only Unity can make
-are in `Docs/UNITY_VERIFICATION_CHECKLIST.md` ("Arcade launch fidelity").
+**From:** a Claude Code session for Yash, 2026-12-13 (three rounds: the second added Play Again, the other launch
+routes and fixes 5 to 9; the third the menu's seed, the intensity locks and fixes 10 and 11; the mutation audit then
+added three setups a card and two readings, PRESSED and DRAWN: section 4). **Branch:** `claude/gifted-lovelace-i8i86f`
+(written on `claude/arcade-fidelity-s2-matrix`, merged there), not on `bleeding-edge`, no pull request. **Status:**
+built and run on the no-Unity runner only. The fixes in the configure modal and the spawner's refactor have **never
+run in the Unity editor or on a device**; the checks only Unity can make are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`
+("Arcade launch fidelity").
 
 Yash, 2026-12-13: "Whatever is there in the config panel should come in the game. I should not see after the game ends
 that I chose one gold, one jade, one ruby, and here it shows I had a teammate of gold and one ruby. I chose no
@@ -180,7 +181,7 @@ this axis beyond rule 11 below.
 ## 5. Mismatches found, and fixed
 
 Each was found by the matrix, has its root cause fixed in game code, and is kept as a named test that fails when the
-fix is taken out (checked: all three fail with the fixes disabled).
+fix is taken out (checked for the first three: all three fail with the fixes disabled).
 
 | # | Card, setup, seed | Field | What the player saw | Root cause | Fix |
 |---|---|---|---|---|---|
@@ -226,8 +227,8 @@ seat and domain counts, a pilot's hull, an AI's hull, and every field of the com
 3. *(Done.)* Merged with S3 through the parent branch; `ArcadeGameConfigureModal.cs` is 3,434 lines.
 4. **The runner's default suite list is broken on the trunk** (section 3).
 5. **`check_agent_first.py` and `ship/gates.sh` fail on the trunk for files this branch does not touch**
-   (`doc_summaries`, `card_short_lines`, `colour_trace`, `colour_grade`, a pilot portrait; five oversize files). Both
-   reference compiles pass with this branch's files.
+   (`doc_summaries`, `card_short_lines`, `colour_trace`, `colour_grade`, a pilot portrait; on the final tree seven
+   oversize files and one string-named lookup). Both reference compiles pass with this branch's files.
 
 ## 7. Not covered, and why
 

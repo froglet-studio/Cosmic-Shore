@@ -31699,11 +31699,13 @@ its self-test (47 negative controls) and `/ship`'s gates. What only the editor c
 Yash, 2026-12-13: "Whatever is there in the config panel should come in the game." A no-Unity test matrix
 (`ArcadeLaunchFidelityMatrixTests`, report `Docs/Reports/ARCADE_LAUNCH_FIDELITY.md`) now opens every Arcade and Arena
 card on the real configure modal and panel prefabs, launches it under default, named and seeded random setups, and
-holds SHOWN = LAUNCHED = SEATED = REPORTED. It found three mismatches, fixed in the modal, and one dead-panel case.
-Verified outside Unity only: the matrix on the no-Unity runner (105 cases pass), `unity_refcompile` player and editor
-clean for every changed file. The modal's changes and the spawner's refactor (its seating moved into statics, no
-behaviour change intended) have never run in the editor or on a device. The matrix itself is Ignored in the Editor's
-Test Runner (it needs Play mode Netcode); it runs with `Tools/Build/prisma_edit_mode_tests/run.sh`.
+holds SHOWN = LAUNCHED = SEATED = REPORTED. Over three rounds it found ten mismatches and one dead-panel case, all
+fixed in the game's launch chain (the modal, the launch preference rule, the breath button, the spawner's hull draw).
+Verified outside Unity only: the matrix on the no-Unity runner (173 of 173 cases pass on the final tree),
+`unity_refcompile` player and editor clean for every changed file. The modal's changes and the spawner's refactor (its
+seating moved into statics; one behaviour change, fix 9: a draw leaves the hulls picked for later seats) have never
+run in the editor or on a device. The matrix itself is Ignored in the Editor's Test Runner (it needs Play mode
+Netcode); it runs with `Tools/Build/prisma_edit_mode_tests/run.sh`.
 - [ ] Arena, Astro League card: only the Jade and Ruby domain tiles show; the tile row's layout reads well with two tiles; the seat card under the lineup still offers two teams. Every other card: three tiles as before.
 - [ ] Astro League, start a match from the default card: you fly the team your tile showed; the console has no "[ArcadeLaunch] ... pressed Start on ... and was moved" error.
 - [ ] Broadside, solo: add an AI, tap its pedestal, step its hull with the arrows onto the hull your own carousel shows, tap your own pedestal, press SELECT VESSEL. The AI's pedestal drops its hull icon at once (no hull decided); in the match you fly your hull and the AI another.

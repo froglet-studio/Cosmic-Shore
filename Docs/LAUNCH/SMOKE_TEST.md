@@ -209,12 +209,19 @@ screen put an AI on another team; an AI shown Hard seated Easy; ...).
 whose match ends by itself takes 35 to 250 real seconds; one whose match does not runs to the budget first (600 game
 seconds, 150 real seconds or more at time scale 4) and is then ended by the run. With the default budget the quick
 set took 7 minutes (12 setups) and 20 cards x 4 setups took 88 minutes, so the whole roster (90 playable cards x 4
-setups on 2026-12-13) is six to seven hours there. **With a small budget it is far shorter:** at `--budget 60`, nine
-setups of three score-race cards took 199 s (46 to 77 s a setup). The runner's own limit for one setup follows the
-budget (`setup_timeout`: 645 s at the default budget, 453 s at `--budget 90`; `--timeout` overrides it). In Unity
-each setup is a Play session from Bootstrap at time scale 4, so expect the plain smoke's one to three minutes each:
-about half an hour for the quick set, and a night for the full set at the default budget. Run the quick set on a
-change to the launch panel, the full set overnight, and a small-budget sweep whenever a batch of new cards lands.
+setups on 2026-12-13) is six to seven hours there. **With a small budget it is far shorter:** at `--budget 90` the
+whole roster (360 setups) took 56, 64 and 80 minutes on three such machines with 30 cards each (`--share 1/3`, `2/3`,
+`3/3`): about 200 machine-minutes; on the one machine where each setup was timed, a setup took 80 real seconds at
+the median. A race keeps its own budget whatever `--budget` is and finished in 33 to 239 game seconds. The runner's
+own limit for one setup allows for that race budget, so it is 645 s at any `--budget` (`setup_timeout`; `--timeout`
+overrides it; during the sweep it was 453 s).
+Four cards did not finish inside the limit with several seats, because their match plays far slower than the rest
+(`Docs/Reports/ARCADE_REALPLAY_FIDELITY.md`, 4.3). Play such a card again by itself (Astro League: 428 s), with a
+longer limit (`--timeout 1800`: Redline, 626 s for its slowest setup) or with a shorter match (`--budget 30`: Tollway
+and Wrecking Ball, 49 to 138 s a setup). In Unity each setup is a Play session from Bootstrap at time scale 4, so
+expect the plain smoke's one to three minutes each: about half an hour for the quick set, and a night for the full
+set at the default budget. Run the quick set on a change to the launch panel, the full set overnight, and a
+small-budget sweep whenever a batch of new cards lands.
 
 ### Without Unity: the same run on Amoebius
 

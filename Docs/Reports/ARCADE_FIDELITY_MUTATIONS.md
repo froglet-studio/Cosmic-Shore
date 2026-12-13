@@ -133,3 +133,8 @@ class as the matrix). Each card now runs 21 setups.
 Run: the full audit above (48 min, `--jobs 2`); the merged matrix (green); `unity_refcompile` player and editor (no
 errors in project code). Ship gates: only the five failures the trunk already has (doc_summaries, card_short_lines,
 colour_trace, colour_grade, the pilot author check). Not run: anything in the Unity editor; real play beyond Skim Race.
+
+**On the parent branch after the merge** (`ebb982a1eb`): `--list` says all 43 mutations still apply to the code, and
+four were run again, in place: `launch.intensity-not-written`, `spawn.placed-domain-reversed`,
+`view.pedestal-drawn-on-another-team` and `end.result-under-the-first-rows-team`. Each was CAUGHT, on 91 of 91
+cards. The other 39 were not run again there.
