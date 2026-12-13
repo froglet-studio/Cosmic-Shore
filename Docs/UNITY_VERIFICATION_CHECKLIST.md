@@ -13,7 +13,7 @@
 >
 > | Marker | Sections |
 > |---|---|
-> | 🔴 unverified | **45** |
+> | 🔴 unverified | **46** |
 > | 🟡 partially confirmed | **1** |
 > | 🟢 verified in editor | **1** |
 > | **total** | **47** |
@@ -93,6 +93,24 @@ nucleus, omni) - freed when it dies. Free shapeshifters are born in all four dom
 
 **First-pass tuning.** gatherReach 600, convergeSeconds 6, colonyTiers 7, insideShare 0.8, kaijuLingerSeconds 20,
 leaveRadiusRate 150, leftAtMembranes 5, absorbSeconds 4, absorbReach 300, ripenSeconds 90, seedCellRadius 120.
+### 🔴 Fauna motion, round 2: every player sees a possessed host's attack and boost; a ridden kaiju attacks and boosts; shapeshifters swim in school moods (`claude/fauna-motion-round2`, 2026-12-13, Garrett) — REF-COMPILED (player, 0 errors in changed files; a planted error in each changed file was reported), CELL GENERATOR --check OK, NOT COMPILED IN UNITY, NOT PLAYED
+
+What changed: `JewelWaspExecutor.ShowHostTriggers` (a client's own copy of the host, found at the relay's nest, plays the
+attack when the attack recharge jumps full and the boost on the burst bit's rising edge; nothing new on the wire);
+`ShapeshifterColony.PlayPossessionAttack/PlayPossessionBoost` (the head and the 6 members nearest the target strike; a
+boost streamlines every member in a ripple from head to tail over 35% of the burst; stations and path untouched);
+`ShapeshifterFauna` moods (one `FaunaMood` a school, ticked once a frame; a large body changes pace half as much; each
+body ±6% of its own; feeding keeps its own pace).
+
+1. **Two players, a wasp in a fauna.** Host + one client (MPPM). The host's wasp possesses a creature and fires RT at the
+   client's vessel, then LT. **Pass:** on the CLIENT's screen the creature whips its limbs at the vessel and streamlines
+   for the burst, the same as on the host. Repeat with the client's wasp (the server decides; the client's own screen
+   must show both).
+2. **Ride the kaiju.** Shapeshifters cell; sting a dragon or kraken member (the wasp takes the whole colony). LT.
+   **Pass:** a stretch-and-pulse runs down the body from the head to the tail; the body still traces its own S (no
+   member leaves the path). RT near a vessel: the head and the members nearest the vessel strike at it.
+3. **School moods.** Shapeshifters cell, watch a school for a minute. **Pass:** the school as a whole speeds up (dart),
+   slows (glide, hover) and cruises, staying together; big pods change pace less; no body is left behind by a dart.
 
 ### 🔴 Fauna motion: moods, stroke-locked jets, Jewel Wasp boost and attack on any host, the eight-arm Octopus (`claude/fauna-motion-skills`, 2026-12-13, Garrett) — REF-COMPILED (player and editor, 0 errors in changed files), ARITHMETIC HELD TO THE LAB BY gait.py --check (golden.json), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
 
@@ -31637,3 +31655,27 @@ QuasicrystalCageBreathTests; `unity_refcompile` clean for every changed file.
 - [ ] Leave the cell and come back, and swap cells: no hop survives, no error, `quasicages` reports 0 colonies in a cell without one.
 - [ ] Multiplayer, if to hand: hops are local to each client (like growth). Say whether two players seeing different hops matters.
 - [ ] `quasistars on` and `quasiphason on` still light and re-tile the LOWER ring and leave the upper ring alone.
+
+## 🔴 Urchin rides: rail same as flying, half-pipe surfaces, guided volumes (2026-12-13, claude/urchin-ride-feel, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-13, after four rounds of the Urchin Controls Lab (`Docs/Studios/UrchinControlsLab.html` on
+`claude/urchin-controls-lab`): "rails are fast, surfaces are fun, and volumes are closer to flying but with a feeling
+like the quasicrystal or other network is helping guide you subtly" - "i guess we need to take this into the game and
+feel it there." `GunVesselTransformer` gains three switches, all defaulting to the lab's picks: `railControl`
+(SameAsFlying, with `railCurveCarry` 1, `railCarveRate` 120, `railCornerRound` 1; Arc = the shipped rework),
+`surfaceRide` (HalfPipe = `PrismscapeHalfPipe`; Marble = `BlockscapeFollower`), `volumeRide` (GuidedFlight =
+`PrismscapeCurrent`; Marble = the shipped surface ride), and `routeByPlant` (a flora plant rides as the majority of its
+prisms). Verified outside Unity only: `unity_refcompile` (player and editor configs) clean for every changed file; eleven
+edit-mode tests (`PrismscapeRideMathTests`). No prefab or asset changed: the new fields take their code defaults on the
+Urchin. Never run in the editor or on a device.
+- [ ] Run PrismscapeRideMathTests in the Test Runner: all pass.
+- [ ] Urchin, gamepad. Latch a rail and hold RT: stick up/down pitches and left/right yaws exactly as in flight; nothing orbits on the stick alone.
+- [ ] On a curving rail and a helix, hands off the stick with RT held: the nose and up swing round with the bends (curve carry), no camera whip at latch.
+- [ ] Steer about 20 degrees across the rail while grinding: you roll round it over the prism's edge onto the next face, smoothly, with no bump at the corner; aiming 50+ degrees off (to look or shoot) does not roll you.
+- [ ] Pull LT to reverse on a rail and push RT again: the run swings through a stop and reverses without flipping the camera.
+- [ ] Land on a gyroid, Schwarz or Borromean plant: it rides as the half-pipe. Push RT on the floor, let go on a wall: you rise, slow, and roll back down; pumping builds speed; carving with the stick turns the roll; over a crest at speed you fly a short arc and land again. Flying off the rim returns you to free flight at your speed, and the same plant does not catch you again for 0.6 s.
+- [ ] On your own surface the half-pipe tops out near 180 u/s (rival ~20); a stolen prism becomes yours as you roll over it.
+- [ ] Fly into a quasicrystal and a nested gyroid with RT held, hands off: the network turns you onto its struts and sheets subtly and speeds you up; push the stick and you fly out; reverse (LT) through it works the same. Leaving it for 0.35 s ends the guidance and the speed returns to flight's.
+- [ ] Space gyroid (crowded): the whole plant rides as a half-pipe, never guided flight on some prisms.
+- [ ] Set `railControl` Arc, `railCornerRound` 0, `surfaceRide` Marble, `volumeRide` Marble and `routeByPlant` off on the Urchin: the shipped rides return unchanged.
+- [ ] Profiler, half-pipe on a full gyroid and guided flight in a grown quasicrystal: GunVesselTransformer.Update cost, and 0 B GC a frame after the first second (guided flight caches each blob's bonds once).

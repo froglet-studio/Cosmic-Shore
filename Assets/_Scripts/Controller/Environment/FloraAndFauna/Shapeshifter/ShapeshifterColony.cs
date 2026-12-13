@@ -82,6 +82,13 @@ namespace CosmicShore.Gameplay
         [Tooltip("How fast the circle's radius follows a body that has shrunk, in units a second.")]
         [SerializeField, Min(0f)] float orbitRadiusRate = 40f;
 
+        [Header("A rider's triggers (the Jewel Wasp)")]
+        [Tooltip("Share of a trigger's seconds its ripple takes to run from the head to the tail: the members play it in turn, head first.")]
+        [SerializeField, Range(0f, 1f)] float triggerRippleShare = 0.35f;
+
+        [Tooltip("How many members strike at an attack: the head and the members nearest the target.")]
+        [SerializeField, Min(1)] int attackStrikers = 6;
+
         [Header("A colony a swarm merged into (Garrett, 2026-12-13, items 5 and 12)")]
         [Tooltip("The widest circle a Big or Giant colony born inside its cell swims, as a share of the membrane's radius " +
                  "(it is born where its swarm met and circles the cell's centre through there).")]
@@ -118,6 +125,7 @@ namespace CosmicShore.Gameplay
             public Quaternion Facing, FromFacing;
             public float Scale, FromScale;
             public float MovedAt = float.NegativeInfinity;
+            public bool Owed, Strikes;           // a rider's trigger has yet to reach it; it is one of the attack's strikers
             public int Token = -1;                // its crystal: element x domain (ShapeshifterRecipes.Token), -1 with no table
             public bool Freed;                    // it went free when the body closed ranks
             public Vector3 FromWorld;             // a member that came from outside the body swims in from here (world)
@@ -134,6 +142,9 @@ namespace CosmicShore.Gameplay
         ShapeshifterSerpent _path;                 // a serpent's path, or null: then the stations are bent along the circle
         float _sigma, _ahead, _behind;
         bool _born, _closeRanksOwed;
+        float _triggerAt = -1f, _triggerSeconds, _triggerHeadZ, _triggerSpan;   // a rider's trigger rippling down the body
+        bool _triggerAttack;
+        Vector3 _triggerTarget;
 
         // a colony a swarm merged into: which colony, how many crystals, where its swarm met; whether it lives inside the
         // cell, and (a Kaiju) when it starts to leave and whether it is leaving
@@ -438,6 +449,7 @@ namespace CosmicShore.Gameplay
                 }
                 slot.Member.SyncBodyPrismsToIndex();
             }
+            if (_triggerAt >= 0f) RippleTrigger();
 
             if (!_born || _departing) return;
             KeepHeart(colony);
@@ -454,6 +466,94 @@ namespace CosmicShore.Gameplay
                 else if (Time.time >= _ripeAt) Bud(colony);
             }
             else _ripeAt = float.PositiveInfinity;
+        }
+
+        // ------------------------------------------------------------------ a rider's triggers
+
+        /// <summary>
+        /// A rider's ATTACK (the Jewel Wasp's right trigger at a vessel): the head and the members nearest
+        /// <paramref name="at"/> strike at it, each with its own body (<see cref="FaunaAttackDriver"/> on the member), in
+        /// turn from the head back. A colony's root has no body of its own, so the base attack would play on nothing.
+        /// Presentation only, and on the members' own bodies: the stations and the path are untouched (a serpent's S stays
+        /// in its path, Garrett 2026-12-13).
+        /// </summary>
+        public override void PlayPossessionAttack(Vector3 at, float seconds)
+        {
+            if (!BeginTrigger(seconds)) return;
+            _triggerAttack = true;
+            _triggerTarget = at;
+            // the head strikes, and the members nearest the target
+            int head = 0;
+            for (int i = 1; i < _slots.Count; i++)
+                if (_slots[i].At.z > _slots[head].At.z) head = i;
+            _slots[head].Strikes = true;
+            int strikers = Mathf.Min(attackStrikers, _slots.Count);
+            for (int n = 1; n < strikers; n++)
+            {
+                int best = -1;
+                float bestSqr = float.PositiveInfinity;
+                for (int i = 0; i < _slots.Count; i++)
+                {
+                    var slot = _slots[i];
+                    if (slot.Strikes || !slot.Member) continue;
+                    float sqr = (slot.Member.transform.position - at).sqrMagnitude;
+                    if (sqr < bestSqr) { bestSqr = sqr; best = i; }
+                }
+                if (best < 0) break;
+                _slots[best].Strikes = true;
+            }
+        }
+
+        /// <summary>
+        /// A rider's BOOST (the Jewel Wasp's burst): every member streamlines (<see cref="FaunaAttackDriver.PlayBoost"/>)
+        /// in a ripple that runs from the head to the tail, so the surge travels down the body the way the body travels
+        /// its path. Presentation only: the speed is the rider's, and the stations and the path are untouched.
+        /// </summary>
+        public override void PlayPossessionBoost(float seconds)
+        {
+            if (!BeginTrigger(seconds)) return;
+            _triggerAttack = false;
+        }
+
+        bool BeginTrigger(float seconds)
+        {
+            if (_slots.Count == 0 || seconds <= 0f) return false;
+            float headZ = float.NegativeInfinity, tailZ = float.PositiveInfinity;
+            for (int i = 0; i < _slots.Count; i++)
+            {
+                var slot = _slots[i];
+                slot.Owed = true;
+                slot.Strikes = false;
+                headZ = Mathf.Max(headZ, slot.At.z);
+                tailZ = Mathf.Min(tailZ, slot.At.z);
+            }
+            _triggerAt = Time.time;
+            _triggerSeconds = seconds;
+            _triggerHeadZ = headZ;
+            _triggerSpan = Mathf.Max(1f, headZ - tailZ);
+            return true;
+        }
+
+        /// <summary>Each member plays the trigger when its ripple reaches it (its distance behind the head, as a share of
+        /// the body's length, times <see cref="triggerRippleShare"/> of the trigger's seconds).</summary>
+        void RippleTrigger()
+        {
+            float since = Time.time - _triggerAt, ripple = triggerRippleShare * _triggerSeconds;
+            bool owed = false;
+            for (int i = 0; i < _slots.Count; i++)
+            {
+                var slot = _slots[i];
+                if (!slot.Owed) continue;
+                float delay = ripple * Mathf.Clamp01((_triggerHeadZ - slot.At.z) / _triggerSpan);
+                if (since < delay) { owed = true; continue; }
+                slot.Owed = false;
+                var member = slot.Member;
+                if (!member) continue;
+                float left = Mathf.Max(0.1f, _triggerSeconds - delay);
+                if (!_triggerAttack) member.PlayPossessionBoost(left);
+                else if (slot.Strikes) member.PlayPossessionAttack(_triggerTarget, left);
+            }
+            if (!owed) _triggerAt = -1f;
         }
 
         /// <summary>
