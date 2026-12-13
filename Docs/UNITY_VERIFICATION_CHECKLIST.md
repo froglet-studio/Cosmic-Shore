@@ -31760,3 +31760,11 @@ engine's own.
    `Docs/Reports/ARCADE_REALPLAY_FIDELITY.md`.
 7. The fix, by hand: Skim Race, add AI on Ruby, Jade and Gold (four seats), Start, leave the match, open Skim Race
    again. **Pass:** the panel re-opens with four seats (it re-opened with three before the fix).
+
+## 🔴 Arcade fidelity mutation audit: new matrix setups and the DRAWN reading (2026-12-13, claude/arcade-fidelity-s6-mutations, NOT RUN IN EDITOR)
+
+Test-only C# (`Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityHolesTests.cs`, three hook lines in
+`ArcadeLaunchFidelityMatrixTests.cs`) and a Python tool (`Tools/Build/arcade_fidelity_mutations.py`, report
+`Docs/Reports/ARCADE_FIDELITY_MUTATIONS.md`). No game code changed. Verified outside Unity only: `unity_refcompile`
+player and editor, the matrix on the no-Unity runner.
+- [ ] The project compiles in the editor with the new test file; in the Test Runner the matrix cases are Ignored (they need the no-Unity runner), not failed.
