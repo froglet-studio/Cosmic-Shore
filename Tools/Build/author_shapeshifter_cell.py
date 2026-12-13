@@ -72,7 +72,8 @@ ROOT_GO, ROOT_TR, FAUNA_MB, SWIM = 6455206541193087406, 6455206541193087393, 465
 BODY_TR, BODY_MF, BODY_SPINDLE = 9092437090346515695, 1812955174408973593, 7947330458120288988
 
 CLASSES = ("ShapeshifterLibrary", "ShapeshifterGenome", "ShapeshifterColonyPose", "ShapeshifterOrbit",
-           "ShapeshifterLibraryAsset", "ShapeshifterBody", "ShapeshifterFauna", "ShapeshifterMember", "ShapeshifterColony")
+           "ShapeshifterLibraryAsset", "ShapeshifterBody", "ShapeshifterFauna", "ShapeshifterMember", "ShapeshifterColony",
+           "ShapeshifterFixer")
 ELEMENTS = ("Charge", "Mass", "Space", "Time")
 ELEMENT_ID = {"Charge": 1, "Mass": 2, "Space": 3, "Time": 4}
 
@@ -85,6 +86,11 @@ STANDING_DRAWS = 20000        # draws of the cell's standing volume (the ladder'
 KAIJU = 1                     # one colony; the seeder brings another when the last member of this one has died
 KAIJU_CRYSTALS = (50, 100)    # the Kaiju bracket of the size ladder
 HEARTBEAT = 30.0
+# the FIX (ShapeshifterFixer): the conversion trigger on a free shapeshifter (Docs/Studios/SHAPESHIFTERS.md section 6,
+# step 4, with the vessel standing in for the artifact): a player's vessel this near, for this long, while it holds a
+# real species' form, converts it
+FIX_FIELDS = (("fixReach", "60"), ("fixSeconds", "2.5"), ("playersOnly", "1"), ("senseInterval", "0.2"))
+FIXER_ID = 5810342876402137711    # the fixer component's fileID in Shapeshifter.prefab
 ORBIT_CLEARANCE = 1.15        # the kaiju's nearest edge, as a multiple of the membrane's radius
 LOD_RADIUS = 200.0            # PrismColliderLodManager.lodRadiusMeters: prism colliders are live only this near a vessel or a shot
 COLLIDER_BUDGET = 1200        # Docs/ECOSYSTEM_MASTERPLAN.md section 4
@@ -285,9 +291,33 @@ def body_fields():
 def free_prefab():
     # spindleAuthoredEroded: the skin is made at run time, so the game's Space erosion (which rewrites prefab meshes)
     # has nothing to read; a Space shapeshifter is the Space SIZE, not thinned (Docs/Studios/SHAPESHIFTERS.md)
-    return from_donor("Shapeshifter", "ShapeshifterFauna", body_fields() + [
+    t = from_donor("Shapeshifter", "ShapeshifterFauna", body_fields() + [
         ("bornWithPrisms", "{x: 1, y: 20}"), ("restSeconds", "{x: 20, y: 47}"), ("leastChangeSeconds", "0.8"),
         ("growthVolume", "16"), ("spindleAuthoredEroded", "1")], keep_data=True)
+    return with_fixer(t)
+
+
+def with_fixer(t):
+    """The free shapeshifter carries its conversion trigger (ShapeshifterFixer) on its root, beside ShapeshifterFauna.
+    Its own function so another trigger can replace it in one place."""
+    line = "  - component: {fileID: %d}\n" % FAUNA_MB
+    if t.count(line) != 1:
+        raise SystemExit(f"{DONOR}: the root's ShapeshifterFauna component line not found; the donor moved")
+    t = t.replace(line, line + "  - component: {fileID: %d}\n" % FIXER_ID)
+    fields = "".join(f"  {k}: {v}\n" for k, v in FIX_FIELDS)
+    return t + f"""--- !u!114 &{FIXER_ID}
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {{fileID: 0}}
+  m_PrefabInstance: {{fileID: 0}}
+  m_PrefabAsset: {{fileID: 0}}
+  m_GameObject: {{fileID: {ROOT_GO}}}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {{fileID: 11500000, guid: {guid('script:ShapeshifterFixer')}, type: 3}}
+  m_Name: 
+  m_EditorClassIdentifier: 
+{fields}"""
 
 
 def member_prefab():
@@ -658,6 +688,16 @@ def verify(out, forms, colonies, st):
                 problems.append(f"{name}.prefab: a donor fin is still in it")
             if "starvationSeconds: 0" not in t:
                 problems.append(f"{name}.prefab: it starves (there is no flora in its cell)")
+    # the fixer: on the free shapeshifter's root, every field of its class authored, nothing else
+    doc = next((d for d in re.split(r"(?m)^(?=--- !u!)", out[f"{PREFABS}Shapeshifter.prefab"])
+                if f"guid: {guid('script:ShapeshifterFixer')}" in d), None)
+    if doc is None or f"m_GameObject: {{fileID: {ROOT_GO}}}" not in doc:
+        problems.append("Shapeshifter.prefab: no ShapeshifterFixer on its root (nothing would convert a shapeshifter)")
+    else:
+        keys = set(re.findall(r"(?m)^  (\w+):", doc.split("m_EditorClassIdentifier:", 1)[1]))
+        own = serialized_fields("ShapeshifterFixer")
+        if keys != own:
+            problems.append(f"Shapeshifter.prefab: ShapeshifterFixer authors {sorted(keys)}, its class has {sorted(own)}")
     if "  data:" in out[f"{PREFABS}ShapeshifterMember.prefab"]:
         problems.append("ShapeshifterMember.prefab: LightFauna's data key is still on a component that is not a LightFauna")
     own = serialized_fields("ShapeshifterLibraryAsset")

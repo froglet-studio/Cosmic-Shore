@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6455206541193087393}
   - component: {fileID: 4652232322436628206}
+  - component: {fileID: 5810342876402137711}
   m_Layer: 0
   m_Name: Shapeshifter
   m_TagString: Untagged
@@ -331,3 +332,19 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 8182856232501990}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5810342876402137711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6455206541193087406}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bae2b54c7194cab7aca61042b44e84e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fixReach: 60
+  fixSeconds: 2.5
+  playersOnly: 1
+  senseInterval: 0.2
