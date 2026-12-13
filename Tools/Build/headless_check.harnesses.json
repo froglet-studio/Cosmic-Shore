@@ -2,263 +2,265 @@
  "_": "Written by `headless_check.py --full --record`. seconds: the last measured run. known_red: failing on bleeding-edge for a reason that is not the branch under test; add it by hand WITH reason and since, and remove it when the harness is repaired (a known-red harness that passes fails the run).",
  "harnesses": {
   "breach_harness": {
-   "seconds": 2.3,
+   "seconds": 2.1,
    "known_red": true,
    "reason": "BreachCourse.cs(139,16): error CS0103: The name 'RaceStartGrid' does not exist in the current context",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "breakwater_ruins_harness": {
-   "seconds": 62.3
+   "seconds": 55.0
   },
   "brittle_star_time_course_harness": {
-   "seconds": 5.0
+   "seconds": 5.2
   },
   "brittlestar_harness": {
-   "seconds": 3.5
+   "seconds": 4.8
   },
   "builders_harness": {
-   "seconds": 310.5,
-   "last_failure": "FAILED (2) - builders harness, 303.8 s"
+   "seconds": 306.8,
+   "known_red": true,
+   "reason": "2 of its own bars fail (FAILED (2) - builders harness), about 300 s",
+   "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "burrowrun_course_harness": {
-   "seconds": 2.1
+   "seconds": 1.9
   },
   "butterfly_hull_harness": {
-   "seconds": 2.6
+   "seconds": 3.0
   },
   "card_art_harness": {
-   "seconds": 4.5,
+   "seconds": 4.9,
    "known_red": true,
    "reason": "BreachCourse.cs(139,16): error CS0103: The name 'RaceStartGrid' does not exist in the current context",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "cell_control_harness": {
-   "seconds": 10.6
+   "seconds": 11.8
   },
   "charge_arcs_harness": {
-   "seconds": 14.9
+   "seconds": 18.5
   },
   "cleave_arena_harness": {
-   "seconds": 3.2
+   "seconds": 3.3
   },
   "converter_round5_harness": {
-   "seconds": 15.8
+   "seconds": 17.6
   },
   "crystal_depth_harness": {
-   "seconds": 5.1
+   "seconds": 6.2
   },
   "crystal_morph_harness": {
-   "seconds": 5.4
+   "seconds": 4.1
   },
   "decoy_run_harness": {
-   "seconds": 1.9,
+   "seconds": 1.8,
    "known_red": true,
    "reason": "DecoyRunCourse.cs(164,13): error CS0103: The name 'RaceStartGrid' does not exist in the current context",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "drill_harness": {
-   "seconds": 2.8,
+   "seconds": 3.4,
    "known_red": true,
    "reason": "ControlGlyphSetSO.cs(61,35): error CS0103: The name 'ColorTrace' does not exist in the current context",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "ecology_lod_harness": {
-   "seconds": 553.1
+   "seconds": 495.4
   },
   "elemental_transfer_harness": {
-   "seconds": 2.8,
+   "seconds": 2.5,
    "known_red": true,
    "reason": "ElementalCrystalEjector.cs(101,13): error CS0103: The name 'MentorPetalTip' does not exist in the current context",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "flora_form_harness": {
-   "seconds": 2.5,
+   "seconds": 0.1,
    "known_red": true,
    "reason": "usage: table | shape x,y,z ...",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "garland_harness": {
-   "seconds": 3.3
+   "seconds": 3.6
   },
   "goby_pistol_harness": {
-   "seconds": 6.7
-  },
-  "grizzly_time_course_harness": {
-   "seconds": 15.9
-  },
-  "headlong_course_harness": {
-   "seconds": 179.8
-  },
-  "lantern_run_harness": {
    "seconds": 4.8
   },
+  "grizzly_time_course_harness": {
+   "seconds": 14.3
+  },
+  "headlong_course_harness": {
+   "seconds": 176.1
+  },
+  "lantern_run_harness": {
+   "seconds": 3.4
+  },
   "mandelbulb_surface_harness": {
-   "seconds": 3.6,
+   "seconds": 0.1,
    "known_red": true,
    "reason": "usage: probe|bake|grow|shipped|gasket|field|crit|posetable|selftest",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "meerkat_kit_harness": {
-   "seconds": 3.5,
+   "seconds": 2.6,
    "known_red": true,
    "reason": "SolitonTunnelShapeMathTests.cs(471,24): error CS0103: The name 'SolitonTunnel' does not exist in the current context",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "nca_creature_harness": {
-   "seconds": 29.8
+   "seconds": 27.6
   },
   "nested_gyroid_harness": {
-   "seconds": 6.5,
+   "seconds": 4.4,
    "known_red": true,
    "reason": "[FAIL] colony of 42: every prism has a ridable neighbour; the reach graph is ONE piece: 163 prisms with no neighbour in reach; 263 component(s) (largest 6528/7447); 309 r",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "nose_lead_harness": {
-   "seconds": 2.9
+   "seconds": 2.4
   },
   "omni_turns_harness": {
-   "seconds": 2.9,
+   "seconds": 1.8,
    "known_red": true,
    "reason": "CrystalSpaceSquares.cs(217,18): error CS0103: The name 'CrystalElementPlates' does not exist in the current context",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "palisade_harness": {
-   "seconds": 1.9
+   "seconds": 2.1
   },
   "peer_press_harness": {
-   "seconds": 1.2,
+   "seconds": 1.0,
    "known_red": true,
    "reason": "Handler.cs(845,89): error CS0246: The type or namespace name 'ServerRpcParams' could not be found (are you missing a using directive or an assembly reference?)",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "perch_run_harness": {
-   "seconds": 1.7,
+   "seconds": 1.3,
    "known_red": true,
    "reason": "PerchRunCourse.cs(170,16): error CS0103: The name 'RaceStartGrid' does not exist in the current context",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "race_course_source_harness": {
-   "seconds": 1.8,
+   "seconds": 1.5,
    "known_red": true,
    "reason": "RegattaCourse.cs(210,52): error CS0246: The type or namespace name 'RegattaCourseFeatures' could not be found (are you missing a using directive or an assembly reference?",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "redline_course_harness": {
-   "seconds": 12.9
+   "seconds": 11.8
   },
   "regatta_course_harness": {
-   "seconds": 3.8
+   "seconds": 3.3
   },
   "regatta_genome_harness": {
-   "seconds": 6.6,
+   "seconds": 2.9,
    "known_red": true,
    "reason": "/root/.dotnet/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.TargetFrameworkInference.targets(166,5): error NETSDK1045: The current .NET SDK does not support ta",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "riposte_harness": {
-   "seconds": 2.1
+   "seconds": 1.2
   },
   "scarab_icon_harness": {
-   "seconds": 2.8,
+   "seconds": 2.0,
    "known_red": true,
    "reason": "missing setting 'length'",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "scarab_rally_ruins_harness": {
-   "seconds": 4.7
+   "seconds": 3.6
   },
   "serpent_hood_harness": {
-   "seconds": 2.5
+   "seconds": 1.3
   },
   "serpent_time_course_harness": {
-   "seconds": 5.3,
+   "seconds": 4.1,
    "known_red": true,
    "reason": "FAIL SerpentTimeCourseTests.Course_constants_match_the_shipped_Serpent: expected 3 \u00b1 0.0001, was 2.7 \u2014 boostMultiplier moved - SerpentTimeCourse is cut against it; update",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "serpent_wall_harness": {
-   "seconds": 2.6
+   "seconds": 1.8
   },
   "shapeshifter_harness": {
-   "seconds": 4.9
+   "seconds": 3.8
   },
   "shield_shell_box_harness": {
-   "seconds": 0.3,
+   "seconds": 0.1,
    "known_red": true,
    "reason": "MSBUILD : error MSB1009: Project file does not exist.",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "showcase_cell_harness": {
-   "seconds": 0.2,
+   "seconds": 0.1,
    "known_red": true,
    "reason": "ValueError: could not convert string to float: '{x: 2.861, y: 1.839, z: 5.314}'",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "shrike_harness": {
-   "seconds": 2.5,
+   "seconds": 1.8,
    "known_red": true,
    "reason": "ShrikeTests.cs(271,74): error CS0103: The name 'ShrikeExecutor' does not exist in the current context",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "skein_ruins_harness": {
-   "seconds": 8.3
+   "seconds": 7.0
   },
   "skimrace_sim_harness": {
-   "seconds": 3.6,
+   "seconds": 2.6,
    "known_red": true,
    "reason": "Tools/Build/skimrace_sim_harness/run.sh: line 89: 32039 Aborted                 \"$DOTNET\" \"$RUN/sim.dll\" \"$RUN/track.txt\" \"$@\"",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "slingshot_course_harness": {
-   "seconds": 3.8
+   "seconds": 2.9
   },
   "slingshot_ruins_harness": {
-   "seconds": 3.1
+   "seconds": 1.9
   },
   "slip_line_harness": {
-   "seconds": 1.8,
+   "seconds": 1.1,
    "known_red": true,
    "reason": "SlipLineCourseTests.cs(67,35): error CS0103: The name 'RaceStartGridTests' does not exist in the current context",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "spearline_harness": {
-   "seconds": 4.1
+   "seconds": 3.6
   },
   "stoat_hull_harness": {
-   "seconds": 3.0
+   "seconds": 2.0
   },
   "substrate_harness": {
-   "seconds": 599.2
+   "seconds": 562.4
   },
   "swarm_core_harness": {
-   "seconds": 84.3
+   "seconds": 73.6
   },
   "switchback_sim_harness": {
    "seconds": 31.2
   },
   "thornline_course_harness": {
-   "seconds": 6.3,
+   "seconds": 5.9,
    "known_red": true,
    "reason": "FAIL ThornlineCourseTests.A_snipe_is_worth_taking_and_a_crystal_is_worth_aiming_for: expected 0.7649998664855957 > 0.8999999761581421 \u2014 super-shielded thorns must reload ",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "threat_flora_harness": {
-   "seconds": 3.3,
+   "seconds": 3.0,
    "known_red": true,
    "reason": "ThreatGrove.cs(130,17): error CS0103: The name 'PrismMeshRendererStamps' does not exist in the current context",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "thresher_chain_harness": {
-   "seconds": 2.3,
+   "seconds": 2.0,
    "known_red": true,
    "reason": "ThresherChainSolverTests.cs(703,30): error CS0103: The name 'Quaternion' does not exist in the current context",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "thresher_hull_harness": {
-   "seconds": 2.8
+   "seconds": 2.2
   },
   "thresher_time_course_harness": {
-   "seconds": 2.9
+   "seconds": 2.8
   },
   "touch_controls_harness": {
    "seconds": 1.0,
@@ -267,10 +269,10 @@
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"
   },
   "urchin_reverse_harness": {
-   "seconds": 1.6
+   "seconds": 1.7
   },
   "voyage_depth_harness": {
-   "seconds": 12.2,
+   "seconds": 12.5,
    "known_red": true,
    "reason": "Errors, Failures and Warnings",
    "since": "red at bleeding-edge 8e1c680a9a (measured 2026-12-13); not this branch"

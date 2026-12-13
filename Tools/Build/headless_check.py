@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """headless_check - ONE command that proves a branch as far as it can be proven with no Unity editor.
 
-    python3 Tools/Build/headless_check.py                 # the FAST tier: every commit (about 3 minutes, warm)
+    python3 Tools/Build/headless_check.py                 # the FAST tier: every commit (4 to 7 minutes, see the doc)
     python3 Tools/Build/headless_check.py --full          # the FULL tier: before a merge (every harness, the EditMode
                                                           # tests on Amoebius against the base, the engine's own tests)
     python3 Tools/Build/headless_check.py --list          # the layers and every discovered harness, running nothing
@@ -155,8 +155,14 @@ def blame_base(ctx, labels):
 
 def layer_gates(ctx):
     """The /ship gates (static checks + the generators' --check) and the reference compile, as two rows."""
-    args = [sys.executable, 'Tools/Build/ship_gates.py'] + ([] if ctx.get('csc') else ['--no-refcompile'])
+    # The fast tier asks ship_gates for the gates whose inputs the branch changed (its own --changed); the full tier
+    # runs all of them. ship_gates says how many it ran, and the row repeats it: a gate left out is not a pass.
+    args = [sys.executable, 'Tools/Build/ship_gates.py'] + ([] if ctx.get('csc') else ['--no-refcompile']) \
+        + ([] if ctx['full'] else ['--changed'])
     rc, out, s = run(args, 3600, ctx['env'])
+    note = re.search(r'--changed ran (\d+) of (\d+) gates', out)
+    partial = f' ({note.group(1)} of {note.group(2)} gates: those whose inputs the branch changed; --full runs all)' \
+        if note and note.group(1) != note.group(2) else ''
     ok, fails, skips = parse_gates(out)
     ref = [l for l in out.splitlines() if 'refcompile' in l or 'generated_assets' in l]
     ref_fail = [l for l in fails if l.startswith('refcompile') or l.startswith('generated_assets')]
@@ -176,7 +182,8 @@ def layer_gates(ctx):
                 ctx['on_base'] = ctx.get('on_base', 0) + len(who[0])
                 detail = (f'INTRODUCED BY THIS BRANCH ({len(who[1])}): {", ".join(who[1]) or "none"}. '
                           f'Already failing on the merge base ({len(who[0])}): {", ".join(who[0]) or "none"}. ') + detail
-        rows.append(row('static gates', FAIL if static_fail else PASS, f'{n_static} ok, {len(static_fail)} failed', s, detail))
+        rows.append(row('static gates', FAIL if static_fail else PASS,
+                        f'{n_static} ok, {len(static_fail)} failed{partial}', s, detail))
     if not ctx.get('csc'):
         rows.append(row('reference compile', CANNOT, '', 0, 'no .NET compiler root (bash Tools/Build/ensure_dotnet.sh)'))
     elif ref_fail:
@@ -336,13 +343,21 @@ def layer_engine(ctx):
 
 
 def layer_party(ctx):
-    """The five-process party scenarios. Opt-in (10-15 minutes): `--only party`."""
+    """The five-process party scenarios. NOT a local test: since PR #1089 each of its five players signs in to the
+    real UGS project (environment `amoebius`) and uses the real Lobby and Relay (measured 2026-12-13: the logs say
+    `signed in to UGS (anonymous)` and `hosting through <a public relay address>`), whatever its README says. So it
+    never runs from here unless a person has said so for this run: HEADLESS_ALLOW_LIVE_UGS=1 and `--only party`."""
+    name = 'party scenarios (5 processes)'
+    if os.environ.get('HEADLESS_ALLOW_LIVE_UGS') != '1':
+        return [row(name, CANNOT, '', 0, 'it signs five anonymous players in to the LIVE UGS project (environment '
+                    'amoebius): needs the multiplayer owner\'s go-ahead, then HEADLESS_ALLOW_LIVE_UGS=1 --only party')]
     if 'party' not in ctx['only']:
-        return [row('party scenarios (5 processes)', NOTRUN, '', 0, 'opt-in, 10-15 minutes: --only party')]
+        return [row(name, NOTRUN, '', 0, 'opt-in, 10 minutes, live UGS: --only party')]
     if not ctx.get('sdk10'):
-        return [row('party scenarios (5 processes)', CANNOT, '', 0, 'no .NET 10 SDK')]
+        return [row(name, CANNOT, '', 0, 'no .NET 10 SDK')]
     rc, out, s = run(['bash', 'Tools/Build/prisma_party_scenarios/run.sh'], 3600, ctx['env'])
-    return [row('party scenarios (5 processes)', PASS if rc == 0 else FAIL, '', s, tail(out, 3))]
+    m = re.search(r'(\d+)/(\d+) passed', out)
+    return [row(name, PASS if rc == 0 else FAIL, f'{m.group(1)} of {m.group(2)} scenarios' if m else '', s, tail(out, 3))]
 
 
 def find_unity():
