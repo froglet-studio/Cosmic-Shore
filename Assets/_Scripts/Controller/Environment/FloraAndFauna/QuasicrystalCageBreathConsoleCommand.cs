@@ -10,6 +10,9 @@
 //                           Off stops new hops and lets every hop that is out come home; the cages go on
 //                           deciding the states, so this is how to look at the states on a lattice at rest.
 //   quasicages auto         back to the config asset's switch
+//   quasicages glide on|off whether a gliding strut's box and shell follow its picture for vessels (37.18; on by
+//                           default). Off puts them at the destination from the first frame, as before
+//                           2026-12-13, so the two can be flown side by side.
 //
 // Only colonies whose own config asks for the cage breath are here (the Quasicrystal Lab cell's upper ring).
 using CosmicShore.Utility.PerformanceBenchmark;
@@ -22,7 +25,7 @@ namespace CosmicShore.Gameplay
     {
         public const string CommandName = "quasicages";
 
-        const string Usage = "quasicages | quasicages on | off | auto";
+        const string Usage = "quasicages | quasicages on | off | auto | glide on | glide off";
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Register() => DiagnosticsHUD.RegisterCommand(CommandName, Handle);
@@ -45,6 +48,17 @@ namespace CosmicShore.Gameplay
                 case "auto":
                     QuasicrystalCageBreath.HopsOverride = null;
                     break;
+                case "glide":
+                    string to = args.Length > 1 ? args[1].ToLowerInvariant() : string.Empty;
+                    if (to == "on") PrismContactGlide.Enabled = true;
+                    else if (to == "off")
+                    {
+                        PrismContactGlide.Enabled = false;
+                        PrismContactGlide.EndAll();
+                    }
+                    else if (to != string.Empty) return $"quasicages: unknown glide '{to}' - try: {Usage}";
+                    return $"quasicages glide: vessels meet gliding struts {(PrismContactGlide.Enabled ? "where they are drawn" : "at their destination")}, " +
+                           $"{PrismContactGlide.GlidingCount} gliding now";
                 default:
                     return $"quasicages: unknown '{sub}' - try: {Usage}";
             }

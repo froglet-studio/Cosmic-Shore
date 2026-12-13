@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-13-swarmfauna-and-ncacreaturefauna-are-netw-3eb80d",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-13T00:33:41+00:00",
+  "area": "the swarm and the NCA creature",
+  "summary": "SwarmFauna and NcaCreatureFauna are networked (ECOLOGY_SYNC_PLAN S5): a party guest's swarm follows the host's census (sheds/lays to match, swims to the host's anchor, no director), and a guest's NCA lizard holds the host's wounds. The Swarm cell's swarms, the Spawn Matrix bench swarms and the NCA lizard are opted in (author_swarm_fauna.py, author_nca_creatures.py: NetworkSynced 1). Solo/offline unchanged.",
+  "why": "Every fauna networked (Yash, 2026-12-12); members are not cut (LOCKED)",
+  "branch": "claude/ecosync-s5-virtual-fauna",
+  "commit": "7f7d2f793",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/NcaCreature/NcaCreatureFauna.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Swarm/SwarmFauna.cs",
+    "Tools/Build/author_nca_creatures.py",
+    "Tools/Build/author_swarm_fauna.py"
+  ]
+}

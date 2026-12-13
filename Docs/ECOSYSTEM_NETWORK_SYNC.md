@@ -234,12 +234,97 @@ keeps the latest payload for each channel and sends it to late joiners right aft
   Handle your own channel and call `base` for the rest. An unknown channel is ignored, so an older build
   reads a newer one's state as nothing.
 - **Shipped channels:** `LeashMark` (1, 4 bytes, `FaunaNetworkSync.PackLeashMark`), `StolenDomain` (2, 1 byte),
-  `ShieldBody` (3, 0 bytes; its presence is the state).
-- **Reserved:** `ShapeshifterForm` (16, S4: the form index, its start time, the prism count),
-  `ColonyTopology` (17, S4/S5: the member list and the layout for the current count), `VirtualBody`
-  (18, S5).
+  `ShieldBody` (3, 0 bytes; its presence is the state), `HeartPassedOn` (4, 0 bytes; protocol 55): the
+  host's `Fauna.PassHeartOn()` puts a creature's own heart away when it passes into another body (a
+  shapeshifter merging into a colony, being absorbed, or converting), and every peer puts its copy away.
+- **Shipped by S4 (2026-12-13, protocol 53):**
+  - `ShapeshifterForm` (16): `ShapeshifterFormState`, 16 bytes - version, epoch, the form it rests at or
+    is leaving, the form it is going to, its live prisms, the change's start (server time) and seconds.
+    The host publishes each drift / step down / step up; a puppet applies it through the same
+    `ApplyChange` path, joins a change mid-line, queues one that arrives mid-change, reseats on its
+    first event, and decides nothing itself (`ShapeshifterFormReplica.MayDecide`). A PrismLoss past
+    the last event's prisms is dropped (the body re-indexes at every change).
+  - `ColonyTopology` (17), first byte the kind: `KaijuTopologyState` (41 + 1 byte a member + 1 byte a
+    leaver since protocol 55: the colony, the member id at each station of the layout for its count,
+    the orbit, the last closing of ranks, the death style, flags (inside the membrane, departing,
+    swims a path), the radius it is easing to, and the ids of members that LEFT ALIVE since the last
+    topology: a puppet lets those swim free, and kills every other member the host stops naming.
+    Member ids are the host's (`NextMemberId`, 0-127), not the layout index, so an absorbed member
+    and a daughter colony's members keep one id on every peer) and `WormTopologyState` (9 + 3 bytes a segment: the chain as host
+    segment ids and roles, the death style, the tail whip). Members are not streamed: a member's or
+    segment's prism loss rides the colony's stream id (`ColonyMemberPrism`: 7-bit member, 9-bit
+    prism, through the virtual `Fauna.ApplyReplicatedBodyPrismLoss`). The largest colony (100
+    members) and the longest worm (16) fit one channel, so no further channel was claimed.
+- **`VirtualBody` (18, S5, §3.8):** its first byte names the payload - `VirtualBodyCensus` (1, a swarm) or
+  `NcaScarSet` (2, an NCA creature). S5 does not use 17: no class it networks has a colony topology.
 
 A colony that needs more than 255 bytes splits across channels.
+
+### 3.8 Virtual bodies - the anchor on the stream, the decisions on channel 18 (S5, protocol 54)
+
+A virtual-body fauna's body is DATA in a simulation, not a prefab hierarchy: a swarm's ~1,000 members, an NCA
+creature's voxel network. Streaming that state member by member is ~48 KB/s per swarm per guest (12 bytes, 4 Hz,
+1,000 members), and an NCA network is kilobytes a step. So the stream carries what DECIDES the body, and every peer
+runs the body itself - the flora rule (§4: same species, same place, same element; the shape is each peer's) applied
+to a population. Members per swarm are unchanged (Performance never changes the design, LOCKED).
+
+**The swarm** (`SwarmFauna.Replication.cs`; its members, `SwarmTadpoleFauna`, are its body and are never streamed):
+- Its ANCHOR rides the stream as one creature; the pose is the body's centre. A puppet swims to it (`Goal` = the
+  streamed pose) and never writes its own anchor into the transform.
+- The host publishes its census on channel 18 (`VirtualBodyCensus`, 13 bytes: live members, per element, the form),
+  on change, at most twice a second: ~4 messages a second per swarm at worst, under 100 B/s per guest.
+- A puppet hatches the host's count; grazes its own peer's mass (the sink) but banks nothing; SHEDS a member while it
+  holds more than the host (the ordinary victim path: a proxy and a sealed starvation - its own crystal, its own
+  skeleton, no credit); and is FUNDED to lay while it holds fewer (exactly the eggs it lacks, per element:
+  `VirtualCensusRules.Funding`). It runs no director, no starvation clock, no extinction.
+- A member a GUEST's weapon kills dies on the guest at once (the proxy is the guest's) and credits the guest's pilot
+  there (a local proxy's `Fauna.ReportKill` runs; its client branch reaches the server's stats). The host is told
+  (`FaunaStreamRequest.VirtualLoss`: the anchor, the member's element, the point) and sheds its own member nearest the
+  point, of that element, WITHOUT credit - so the kill counts once.
+- What is each peer's own: every member's individual path inside the body (like a plant's shape).
+
+**The NCA creature** (`NcaCreatureFauna.Replication.cs`):
+- Its pose rides the stream; steering, sensing, feeding, re-arming and death are already the simulating peer's only.
+- Every peer runs the same trained rule growing the same animal. The host publishes its OPEN WOUNDS on channel 18
+  (`NcaScarSet`: 4 + 7 bytes a wound, up to 35, oldest first, plus the network's age), on change, at most 4 times a
+  second. A puppet cuts each wound it does not hold yet and holds exactly the host's set open, so it heals when the
+  host's creature has eaten the wound's volume. A late joiner pre-grows its network to the host's age (capped at
+  the grown animal) before the wounds.
+- A guest's weapon bites its own copy at once and tells the host (`VirtualLoss`: the segment and the killer); the
+  host takes the same bite, the creature dies of its wounds there, credited to whoever bit it last, and the death
+  replicates (§3.4).
+
+**Kept local, and why** (their configs stay `NetworkSynced: 0`; every peer simulates its own, as before):
+- **`BuilderColonyFauna`** (fortress, thief nest, wearers): its body IS the prisms it steals - a vessel's trail and the
+  cell's mass, each peer's own instances, with no network identity. Its walls, hoards and worn bodies are a mapping onto
+  those instances. What it would take: a network identity for environment and trail prisms (a per-cell prism id the
+  host can name), or builders that steal only replicated mass.
+- **`SubstrateFauna` + `SubstrateAgentFauna`**: every population of a cell is a block of ONE cell-wide core
+  (`SubstrateCellHost`), coupled through shared stigmergy fields, and the core decides predation between agents
+  inside its own step. A puppet population cannot follow a host census while the core kills and splits its agents on
+  its own. What it would take: a "follow" mode of the core (no in-core catches, no starvation, no split - births by
+  `Seed` and deaths by the host's census, per population), then the swarm's census on channel 18 per population.
+- **`BoidManager`, `LightFaunaManager`**: no multiplayer consumer (`SO_Mission_Protect` and two Recording Studio tool
+  scenes), and their members have no config to name. A cell that seats one in a party first gives its members a
+  species config; the stream then flies them as `Boid` / `LightFauna`.
+- **Tandava's two swarm configs**: a director (the arcade mode) names their forms on the peer that runs it; they
+  stay off until the director itself is the host's.
+
+### 3.9 Toy-released life (S5)
+
+A guest never originates a streamed species, so a guest's toy ASKS the host (`EcologyToyRelay`, on the stream's
+request channel: `FaunaStreamRequest.ToyRelease`, `EcologyToyRelease`, 11 bytes) and the host releases it through the
+same toy code and the same spawn seam; the stream (fauna) and the slot list (flora) carry it to every peer.
+- **The Spawn Matrix**: a guest's press sends the species (by catalog index) and the guest's colour; the host's Spawn
+  Matrix runs the same population release (`IEcologyPopulationRelease`). Its runtime lineage CLONE is named on the
+  wire by the config it was cloned from (`EcologySpeciesCatalog.RegisterLineageClone`).
+- **The freestyle conveyor** (`Microscene`): each peer's belt follows its own camera; a guest's scene asks the host
+  for each creature (at the scene's point) and each plant.
+- The rule (`EcologyToyRelay.ComputeGuestAsksHost`) is the mirror of the spawner's client gate (held by a test):
+  solo, offline, a host, a satellite cell and a cell with no stream release locally, exactly as before.
+- **Flora outside a profile**: `FloraNetworkSync` names a plant its cell's profile does not list by the catalog
+  (`TryCatalogIndex` / `CatalogConfigAt`, S2: read through the cell's `FaunaPopulationSync.Catalog`), so the Spawn
+  Matrix's plants (its lineage clone named by the catalog alias) and the conveyor's replicate. No slot change.
 
 ---
 
@@ -336,13 +421,14 @@ and `BeeFauna` lost their NetworkObject, NetworkTransform and FaunaNetworkSync, 
 class being one the stream flies.
 
 **The classes the stream flies** are `FaunaNetworkSync.StreamFlies`: `LightFauna` and `Boid` and their
-subclasses, except `ShapeshifterFauna`. Not yet:
+subclasses, except `ShapeshifterFauna`; and since S5 (2026-12-13) `SwarmFauna` and `NcaCreatureFauna` (§3.8),
+opted in on 17 configs: the Swarm cell's three swarms, the 13 Spawn Matrix bench swarms (cloned from the Swarm cell's
+by `author_spawn_matrix_roster.py`) and the NCA lizard. Not yet:
 - **Shapeshifters** (S4): their FORM must ride an extra-state channel first.
-- **Colonies**, the worm colony and the shapeshifter kaiju (S4/S5): their TOPOLOGY must ride the stream.
+- **Colonies**, the worm colony and the shapeshifter kaiju (S4): their TOPOLOGY must ride the stream.
   Networking the root alone would give clients a headless worm.
-- **The virtual-body fauna** (S5): `SwarmFauna`, `BuilderColonyFauna`, `SubstrateFauna`, `NcaCreatureFauna`.
-
-The 66 configs on those classes stay OFF. A slice that teaches the stream a new class widens
+- **Kept local** (§3.8 says why and what it would take): `BuilderColonyFauna`, `SubstrateFauna`, the managers and
+  Tandava's two directed swarms. A slice that teaches the stream a new class widens
 `StreamFlies` in the same commit as its opt-ins.
 
 **The audit** (FrogletTools ▸ Utilities ▸ Audit Stray Network Objects, `StrayNetworkObjectValidator`):
@@ -388,23 +474,26 @@ Retargeted to the stream 2026-12-12; the steps are in `Docs/UNITY_VERIFICATION_C
 | Puppet entry, replicated identity/death/damage, extra-state API | `.../FloraAndFauna/Fauna.Replication.cs` (partial of `Fauna`) |
 | Puppet graze + gated movement + husk removal | `.../FloraAndFauna/LightFauna.cs`, `Boid.cs` |
 | Spawn seams + the client gate | `.../Environment/CellLifeSpawnerBase.cs` |
+| Virtual bodies (S5): channel 18 payloads, the loss and toy requests | `.../FloraAndFauna/VirtualBodyWire.cs`, `FaunaPopulationSync.S5.cs`, `Swarm/SwarmFauna.Replication.cs`, `NcaCreature/NcaCreatureFauna.Replication.cs` |
+| Toy-released life in a party (S5) | `Controller/Toys/EcologyToyRelay.cs`, `SpawnMatrixToy.cs`, `Microscene.cs` |
 | The species catalog + its generator / gate | `Utility/DataContainers/EcologySpeciesCatalog.cs`, `Assets/_SO_Assets/Lifeforms/EcologySpeciesCatalog.asset`, `Tools/Build/author_ecology_species_catalog.py` |
 | Per-species rollout gate | `Utility/DataContainers/FaunaConfigurationSO.cs`, `FloraConfigurationSO.cs` |
 | Flora placement replication | `Controller/Environment/FloraNetworkSync.cs` |
 | Cell phase/domain replication | `.../Environment/CellNetworkSync.cs` |
 | The audit | `Editor/StrayNetworkObjectValidator.cs` |
-| Tests | `Tests/Editor/FaunaStreamWireTests.cs`, `FaunaStreamAuthorityTests.cs`, `EcologySpeciesCatalogTests.cs`, `EcologyNetworkAuthorityTests.cs` |
+| Tests | `Tests/Editor/VirtualBodyWireTests.cs` (S5), `Tests/Editor/FaunaStreamWireTests.cs`, `FaunaStreamAuthorityTests.cs`, `EcologySpeciesCatalogTests.cs`, `EcologyNetworkAuthorityTests.cs` |
 
 ## 8. Known gaps (open, not hidden)
 
 The plan that closes every gap below, the lava lamp included: [`Multiplayer/ECOLOGY_SYNC_PLAN.md`](Multiplayer/ECOLOGY_SYNC_PLAN.md) (2026-12-12).
 
-- **Shapeshifters, colonies and the virtual-body fauna are not on the stream yet** (§5): S4 and S5, through
-  the extra-state channels (§3.7) reserved for them.
+- **Shapeshifters and colonies (the kaiju, the worm colony) are not on the stream yet** (§5): S4.
+- **Builder colonies and substrate populations stay local** (§3.8: why, and what it would take).
+- **A swarm's members follow the host's census, not its members' paths** (§3.8); a guest's kill sheds the host's
+  nearest member of that element, which withers (a starvation style) on the host rather than unravelling.
 - **A late joiner does not see a creature that was mid-wither when it joined** (it left the stream at its death).
 - **Flora replicate placement, not shape** (§4.2): lattice colonies' seams, a hive's comb past its seed and a
   sclerotium's climb are each peer's own.
-- **Toy-released fauna** (the Spawn Matrix, the conveyor) now have a catalog index, but the toys are S5's.
 - **Crystal collection stays local per peer**, as it is for every crystal outside
   `NetworkCrystalManager`'s modes. An authoritative collect channel is a separate slice.
 - **Untested in Unity**: everything in §3 compiles against the reference assemblies, the tests included,

@@ -15,6 +15,18 @@ MonoBehaviour:
   library: {fileID: 4900000, guid: b4b759f16bd25ffb3c521fd8403b069e, type: 3}
   prism: {fileID: 6313579230210663873, guid: 1488a2ac58b2b4c43b14f84206bd9195, type: 3}
   decodesAFrame: 8
+  spaceStrandWidth: 0.6
+  recipes: {fileID: 4900000, guid: f7e9e2622a3b07747e5cb5636b5e4ce7, type: 3}
+  colonyConfig: {fileID: 11400000, guid: 820f94df9886be2baba0e98527dba975, type: 2}
+  freeConfigs:
+  - {fileID: 11400000, guid: 5a0f26f33d66d06ddf24fcb53c329541, type: 2}
+  - {fileID: 11400000, guid: c8702e4d63c8030480b3a90df4e0c6a9, type: 2}
+  - {fileID: 11400000, guid: 70a29dcc2275420d2831b0c0ac10133c, type: 2}
+  - {fileID: 11400000, guid: c9431673c0b20bbbcf0e174d870da46d, type: 2}
+  omniCrystal: {fileID: 5535990081244205891, guid: 54802b89e00a0ed4281025fa5e770811, type: 3}
+  seedMembrane: {fileID: 4706187880104436496, guid: 14ec7ac4b3edad84fbda809cbd91f3a5, type: 3}
+  seedNucleus: {fileID: 7555898194514117247, guid: a5417c1d3b5798f2864e48d67a393d44, type: 3}
+  seedCellRadius: 120
   species:
   - Form: Tadpole
     Charge: {fileID: 11400000, guid: ede43cd3ab5943c58c646065c1f57a1f, type: 2}

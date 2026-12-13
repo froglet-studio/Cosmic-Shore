@@ -25,6 +25,13 @@ the head is a quarter of the body (jaws agape, needle teeth raking forward), a w
 legs trail. The wrist sits forward and the tip far back: the swept skin wing a pterosaur has in every top view.
 OUTLINE (elements.py --silhouette, reported, not chased): 0.35 from the Ray (bar 0.522). Level wings and a long tail
 ARE a ray from above at 40 x 40; the sweep (0.22 -> 0.33) and the upright vane (+0.03) are what parts them honestly.
+ROUND 7 (Garrett, 2026-12-13, ladder item 20: exaggerate the parts that make the silhouette): the wings are longer
+and narrower scythes (tip at 80 u out, the trailing edge joined at the hip, not the ankle), the stiff tail is longer
+(sting at z -104) and the diamond vane is bigger (42 u across) and lies in the WING plane, so the top view shows the
+kite every child draws; the beak is longer (lead 25, the most law L1 allows) with wider jaws and teeth raking forward
+and outward, so from above it is a toothy spear; the crest is a tall swept sail (with its mirrored keel). Blind test 6
+named it "pterosaur" (one judge) and "swift" (the other); after the toothy beak, test 7 named it "pterosaur
+(Rhamphorhynchus)" first from both. Outline 0.364 from the Ray (was 0.350) and 0.335 from the lab's Crane.
 """
 import os
 import sys
@@ -34,14 +41,14 @@ import _kit as K  # noqa: E402
 import math  # noqa: E402
 
 N = 2
-LEAD = 21.5          # the beak's tip reaches this far ahead of the heart
-TIPR = 62.0          # the wingtip's radius
-TIPZ = -46.0         # the wingtip's z (swept back)
+LEAD = 25.0          # the beak's tip reaches this far ahead of the heart
+TIPR = 80.0          # the wingtip's radius
+TIPZ = -40.0         # the wingtip's z (swept back)
 WRISTR, WRISTZ = 18.0, 9.0     # the wrist: the arm reaches out and forward, the finger turns out and back
-TAILZ = -66.0        # where the stiff tail's rod ends
-VANE = 14.0           # the diamond vane's half-width
-SPIKEZ = -87.0
-NARROW = 8.0         # how much the outer wing narrows toward the finger       # the sting's own line ends here
+TAILZ = -80.0        # where the stiff tail's rod ends
+VANE = 21.0           # the diamond vane's half-width
+SPIKEZ = -101.0
+NARROW = 13.0        # how much the outer wing narrows toward the finger       # the sting's own line ends here
 
 
 def R(x, y, z, a):
@@ -81,45 +88,45 @@ for k, a in enumerate(K.angles(N, phase=0.0)):
     membranes.append({"name": f"Side{k}", "a": f"Flank{k}", "b": f"Spine{k}", "across": 3})
     membranes.append({"name": f"Ventral{k}", "a": f"Spine{k}", "b": f"Flank{o}", "across": 3})
     # ---- the head: a long low skull, two toothed jaws (this copy's is one of them), slightly open ----
-    ridge = K.grown(f"Ridge{k}", None, [U(0, 2.6, 1.8), U(0, 4.0, 4.5), U(0, 4.6, 8.5), U(0, 5.0, 13.5), U(0, 5.3, 18.0), U(0, 5.2, LEAD - 0.3)],
+    ridge = K.grown(f"Ridge{k}", None, [U(0, 2.6, 1.8), U(0, 4.4, 4.5), U(0, 5.6, 8.5), U(0, 6.8, 14.5), U(0, 7.8, 20.5), U(0, 8.2, LEAD - 0.3)],
                     girth=(0.6, 0.15), design="rib", section=2, step=1.4, sway={"dir": "radial", "amp": 0.5, "waves": 0.3})
     lips = []
     for s, side in ((1, "L"), (-1, "R")):
-        lip = K.grown(f"Lip{k}{side}", None, [U(1.6 * s, 0.3, 1.8), U(1.9 * s, 0.9, 4.5), U(1.4 * s, 1.9, 9.0), U(0.8 * s, 3.2, 14.0), U(0.35 * s, 4.3, 18.5),
-                                               U(0.1 * s, 5.0, LEAD - 0.4)],
+        lip = K.grown(f"Lip{k}{side}", None, [U(2.2 * s, 0.3, 1.8), U(2.8 * s, 0.9, 4.5), U(2.6 * s, 2.3, 9.0), U(1.9 * s, 4.0, 15.0), U(1.0 * s, 5.8, 21.0),
+                                               U(0.1 * s, 7.6, LEAD - 0.4)],
                       girth=(0.45, 0.12), design="rib", section=2, step=1.8, sway={"dir": "radial", "amp": 0.5, "waves": 0.3})
-        lip["barbs"] = {"count": 8, "length": [3.2, 2.0], "angle": 50.0, "sides": 1, "dir": U(0.3 * s, -1.0, 0.0), "flutter": 0.05,
+        lip["barbs"] = {"count": 9, "length": [6.4, 3.6], "angle": 46.0, "sides": 1, "dir": U(1.0 * s, -0.7, 0.0), "flutter": 0.05,
                         "from": 0.12, "to": 0.92}    # needle teeth raking forward across the gape
         membranes.append({"name": f"Jaw{k}{side}", "a": f"Ridge{k}", "b": lip["name"], "across": 3})
         lips.append(lip)
     # the crest: a low sail along the upper skull (on the lower jaw, the copy turned over, a prow keel)
-    crest = K.grown(f"Crest{k}", f"Ridge{k}", [U(0, 4.0, 4.2), U(0, 5.8, 6.2), U(0, 6.8, 8.5), U(0, 6.4, 10.8), U(0, 4.9, 12.5)],
+    crest = K.grown(f"Crest{k}", f"Ridge{k}", [U(0, 4.4, 3.2), U(0, 8.5, 2.0), U(0, 12.5, 2.5), U(0, 11.0, 8.0), U(0, 6.6, 13.5)],
                     girth=(0.35, 0.12), design="vein", sway={"dir": [0, 0, 1], "amp": 0.2, "waves": 0.2})
-    cfoot = K.grown(f"CrestBase{k}", f"Ridge{k}", [U(0, 4.0, 4.2), U(0, 4.3, 6.2), U(0, 4.6, 8.5), U(0, 4.8, 10.8), U(0, 4.9, 12.5)],
+    cfoot = K.grown(f"CrestBase{k}", f"Ridge{k}", [U(0, 4.4, 3.2), U(0, 5.0, 6.2), U(0, 5.6, 8.5), U(0, 6.2, 11.0), U(0, 6.6, 13.5)],
                     girth=(0.3, 0.12), design="vein", sway={"dir": [0, 0, 1], "amp": 0.2, "waves": 0.2})
     membranes.append({"name": f"Sail{k}", "a": f"Crest{k}", "b": f"CrestBase{k}", "across": 3})
     # ---- the wing: arm out and forward to the wrist, then ONE long finger out and back to the tip ----
     arm = K.grown(f"Arm{k}", f"Flank{k}", [K.along(flank, 0.18)[0], W(8.0, 0.2), W(13.0, 5.0), W(WRISTR, WRISTZ)],
                   girth=(1.0, 0.6), design="spar", section=2, step=2.2, sway=beat)
     arm["barbs"] = {"count": 3, "length": [4.2, 3.4], "angle": 70.0, "sides": 1, "dir": [0, 0, 1], "flutter": 0.05, "from": 0.86, "to": 1.0}   # the three wrist claws
-    finger = K.grown(f"Finger{k}", f"Arm{k}", [W(WRISTR, WRISTZ), W(WRISTR + 3.0, 8.0), W(31.0, 0.0), W(42.0, -11.0), W(53.0, -26.0), W(TIPR, TIPZ)],
+    finger = K.grown(f"Finger{k}", f"Arm{k}", [W(WRISTR, WRISTZ), W(WRISTR + 3.0, 8.0), W(35.0, 2.5), W(50.0, -5.0), W(66.0, -18.0), W(TIPR, TIPZ)],
                      girth=(0.7, 0.12), design="spar", section=2, step=2.8, sway=dict(beat, amp=7.0, phase=0.33))   # the tip lags a third of a beat
-    finger["barbs"] = {"count": 5, "length": [13.0, 5.0], "angle": 100.0, "sides": 1, "dir": [0, 0, -1], "flutter": 0.2, "from": 0.12, "to": 0.85}   # actinofibrils
+    finger["barbs"] = {"count": 5, "length": [9.0, 3.5], "angle": 100.0, "sides": 1, "dir": [0, 0, -1], "flutter": 0.2, "from": 0.12, "to": 0.85}   # actinofibrils
     pteroid = K.grown(f"Pteroid{k}", None, [W(2.4, 0.4), W(7.0, 5.0), W(12.5, 8.8), W(WRISTR - 0.5, WRISTZ + 1.2)],
                       girth=(0.35, 0.2), design="vein", sway=dict(beat, amp=3.0))
     membranes.append({"name": f"Propatagium{k}", "a": f"Pteroid{k}", "b": f"Arm{k}", "across": 3})
     # ---- the small hind limb, trailing, and the scalloped trailing edge of the skin, from the ankle to the wingtip ----
-    leg = K.grown(f"Strut{k}", f"Flank{k}", [K.along(flank, 0.72)[0], W(5.4, -18.0), W(7.0, -21.5), W(7.6, -24.0)],
+    leg = K.grown(f"Strut{k}", f"Flank{k}", [K.along(flank, 0.6)[0], W(5.4, -11.0), W(6.2, -12.5), W(6.6, -13.5)],
                   girth=(0.6, 0.3), design="spar", section=2, sway={"dir": "tangent", "amp": 1.2, "waves": 0.4, "phase": 0.5})
-    foot = K.grown(f"Claw{k}", f"Strut{k}", [W(7.6, -24.0), W(8.4, -27.5), W(8.8, -31.0)],
+    foot = K.grown(f"Claw{k}", f"Strut{k}", [W(6.6, -13.5), W(7.4, -17.0), W(7.8, -20.5)],
                    girth=(0.3, 0.1), design="vein", sway={"dir": "tangent", "amp": 1.0, "waves": 0.5, "phase": 0.7})
     foot["barbs"] = {"count": 3, "length": [3.2, 2.6], "angle": 28.0, "sides": 1, "dir": "tangent", "flutter": 0.2, "from": 0.4, "to": 1.0}   # toes
-    trail = K.grown(f"Trail{k}", f"Strut{k}", scallop((7.6, -24.0), (TIPR, TIPZ), 5, 4.6, a),
+    trail = K.grown(f"Trail{k}", f"Strut{k}", scallop((6.6, -13.5), (TIPR, TIPZ), 5, 3.6, a),
                     girth=(0.3, 0.08), design="vein", step=2.0, sway=dict(beat, amp=6.5, phase=0.45))
     membranes.append({"name": f"Patagium{k}", "a": f"Finger{k}", "b": f"Trail{k}", "across": 5})
     membranes.append({"name": f"Inwing{k}", "a": f"Arm{k}", "b": f"Strut{k}", "across": 4})
     # ---- the diamond vane on the tail, upright ----
-    Q = lambda r, z, a=a: K.polar(r, a + 1.5708, z)
+    Q = lambda r, z, a=a: K.polar(r, a, z)          # round 7: in the wing plane, so the top view shows the kite
     vane = K.grown(f"Vane{k}", "Tail", [Q(0.5, TAILZ + 13.0), Q(VANE * 0.55, TAILZ + 6.5), Q(VANE, TAILZ), Q(VANE * 0.55, TAILZ - 6.5), Q(0.4, TAILZ - 13.0)],
                    girth=(0.35, 0.15), design="vein", step=1.6, sway={"dir": [0, 0, 1], "amp": 0.2, "waves": 0.2})   # the rudder: held still
     vane["to_limb"] = "Spike"

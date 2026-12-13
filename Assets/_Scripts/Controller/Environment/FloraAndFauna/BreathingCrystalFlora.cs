@@ -267,8 +267,9 @@ namespace CosmicShore.Gameplay
             if (_unsettledFlag[from]) Unsettle(to, _rising[from]);
             _rising[from] = false;
 
-            // Gameplay moves at once: the transform, the collider and the spatial index are at the destination
-            // from this frame. Only the picture travels, on the GPU.
+            // Gameplay moves at once: the transform and the spatial index are at the destination from this frame,
+            // so projectiles and fauna meet the strut there. The picture travels on the GPU, and the box and shell
+            // a vessel touches travel with it (PrismContactGlide, 37.18).
             Vector3 start = prism.transform.position;
             Vector3 end = PlaceWorld(to);
             prism.transform.SetPositionAndRotation(end, PlaceRotation(to));
@@ -363,6 +364,9 @@ namespace CosmicShore.Gameplay
             var velocity = new float3(v.x, v.y, v.z);
             if (!PrismRenderService.StampFlight(in prism.RenderHandle, PrismClock.Now, duration, velocity))
                 PrismMeshRendererStamps.StampFlight(prism.StampRenderer, PrismClock.Now, duration, in velocity);
+            // Vessels meet the strut where they see it; projectiles and fauna meet it at its destination,
+            // where the transform and the spatial index already are (37.18).
+            PrismContactGlide.Begin(prism, travelled, duration);
         }
 
         // ── States ────────────────────────────────────────────────────────────

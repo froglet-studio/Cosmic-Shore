@@ -31,11 +31,11 @@ SHIPPED = ("tadpole", "clawfish", "quadfish", "shark", "brittlestar")      # spe
 FLAGSHIP = {1: "tadpole", 2: "phage", 3: "tripos", 4: "clawfish", 5: "copepod", 6: "vorticella", 7: "bee", 8: "flyingfish",
             9: "ray", 10: "shark", 11: "eurypterid", 12: "seahorse", 13: "rhamphorhynchus", 14: "mola", 15: "squid", 16: "nettle",
             17: "manta", 18: "turtle", 19: "dandelion", 20: "plume"}
-LARVAE = ("phage", "tripos")   # 2 and 3 prisms: under law L4's three health prisms, so they live in ladder/larvae/, not specs/
+LARVAE = ("phage", "tripos")   # the 2- and 3-prism rungs; in specs/ since L4 counts every prism as a health prism (Garrett 2026-12-13)
 SKIP = ("whale", "worm")       # the Whale is Big (a colony); the worm colony is members, never one body
 # bodies made for the ladder (not in the game yet): the page marks their rungs "new". Add a key here when a new body lands.
 NEW = ("phage", "tripos", "samara", "mola", "squid", "turtle", "dandelion", "vorticella", "seahorse", "rhamphorhynchus", "tardigrade",
-       "anglerfish", "axolotl", "radiolarian", "octopus", "crab", "hammerhead", "narwhal", "eurypterid")
+       "anglerfish", "axolotl", "radiolarian", "octopus", "crab", "hammerhead", "narwhal", "eurypterid", "umbrel")
 
 
 def crystals(prisms):
@@ -47,17 +47,15 @@ def load(key):
     try:
         if key in SHIPPED:
             return C.load("shipped/" + key), True
-        if key in LARVAE:
-            return C.load(os.path.join("..", "ladder", "larvae", key)), False
         return C.load(key), False
     except Exception as e:      # another worker's half-written spec must not stop the ladder
         return None, repr(e)[:160]
 
 
 def keys():
-    out = list(SHIPPED) + list(LARVAE)
+    out = list(SHIPPED) + list(LARVAE)   # the larvae keep their place after the shipped bodies (the library's form order)
     for f in sorted(os.listdir(C.SPECS)):
-        if f.endswith(".py") and not f.startswith("_") and f[:-3] not in SKIP:
+        if f.endswith(".py") and not f.startswith("_") and f[:-3] not in SKIP and f[:-3] not in LARVAE:
             out.append(f[:-3])
     return out
 

@@ -33,6 +33,19 @@ namespace CosmicShore.Gameplay
             _streamId = id;
         }
 
+        /// <summary>
+        /// Called by <see cref="FaunaPopulationSync"/> on the SERVER, right after this creature's birth was written to
+        /// the stream: everything it publishes from here reaches a puppet that already exists. A creature can be taken
+        /// onto a stream long after it was born (the host's lava lamp grows before its Relay session starts, B36, and
+        /// the stream adopts the standing population when it spawns), and onto a second stream after the first went
+        /// away, so whatever state it published "once" is published again here: the base re-sends the leash mark, and a
+        /// subclass with its own channel clears its "already published" latch and calls the base.
+        /// </summary>
+        protected internal virtual void OnStreamBound()
+        {
+            if (IsSimAuthority && Leash != null && !_diedThisLife) ShowLeashMark();
+        }
+
         /// <summary>Called by <see cref="FaunaPopulationSync"/> when the stream itself goes away (a despawn).</summary>
         internal void UnbindStream(FaunaPopulationSync stream)
         {
@@ -51,6 +64,19 @@ namespace CosmicShore.Gameplay
         /// </summary>
         protected internal bool PublishExtraState(FaunaExtraChannel channel, System.ReadOnlySpan<byte> payload) =>
             IsSimAuthority && _stream && _stream.ServerPublishExtra(this, channel, payload);
+
+        /// <summary>
+        /// This creature's heart passes on with it (into the colony it merges into, the body that takes it in, the species
+        /// it becomes): the heart is put out, so the death that follows frees no crystal (a death frees only a heart
+        /// that is still active). Call it on the SIMULATING peer, right before that death: every puppet's heart is put
+        /// out too (<see cref="FaunaExtraChannel.HeartPassedOn"/>, sent ahead of the death on the same ordered stream),
+        /// so no guest is left a crystal the host never dropped.
+        /// </summary>
+        protected internal void PassHeartOn()
+        {
+            if (crystal) crystal.gameObject.SetActive(false);
+            PublishExtraState(FaunaExtraChannel.HeartPassedOn, System.ReadOnlySpan<byte>.Empty);
+        }
 
         /// <summary>The stream delivered extra state to this puppet. Routed through <see cref="OnReplicatedExtraState"/>.</summary>
         internal void ReceiveExtraState(FaunaExtraChannel channel, byte[] payload) =>
@@ -76,6 +102,9 @@ namespace CosmicShore.Gameplay
                     break;
                 case FaunaExtraChannel.ShieldBody:
                     ApplyShieldBody();
+                    break;
+                case FaunaExtraChannel.HeartPassedOn:
+                    if (crystal) crystal.gameObject.SetActive(false);
                     break;
             }
         }
@@ -156,8 +185,11 @@ namespace CosmicShore.Gameplay
         /// <c>GetComponentsInChildren</c> order over an identical prefab hierarchy, so it names
         /// the same prism on every peer with nothing extra to keep in sync. Idempotent: a prism
         /// already gone is a no-op, which is what makes the shooter's own echo harmless.
+        /// <para>Virtual for the bodies that are not one prefab hierarchy (S4): a shapeshifter drops an index past its
+        /// current form's prisms (a loss aimed at the body it had before a change), and a colony whose members carry
+        /// the prisms unpacks the member from the index (<see cref="ColonyMemberPrism"/>).</para>
         /// </summary>
-        public void ApplyReplicatedBodyPrismLoss(int prismIndex, string killerName)
+        public virtual void ApplyReplicatedBodyPrismLoss(int prismIndex, string killerName)
         {
             var prisms = _bodyPrisms;
             if (prisms == null || prismIndex < 0 || prismIndex >= prisms.Length) return;

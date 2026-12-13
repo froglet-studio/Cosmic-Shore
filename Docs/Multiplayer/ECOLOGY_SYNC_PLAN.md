@@ -33,6 +33,23 @@ Classes in play. Fauna: `LightFauna` (+ `GrownFauna`, `ShapeshifterFauna`), `Boi
 `BreathingCrystalFlora`, `MandelbulbFlora`, `NestedGyroidFlora`, `PhyllotacticFlora`, `PhysarumSclerotium`,
 `SnapTrapFlora`.
 
+## 0.1 Where it stands at integration (2026-12-13, `claude/gracious-johnson-apjdmy`, S1-S5 and `bleeding-edge` at `75937fa20f` merged, protocol 55)
+
+| Part | State |
+|---|---|
+| **The lava lamp** | Menu_Main's Cell is a networked cell (S1): NetworkObject, `CellNetworkSync` (host decides the config, `hostDecidesConfig`), `FloraNetworkSync`, `FaunaPopulationSync`. A guest waits for the host's config at boot (10 s fallback) and rebuilds its cell's life from the host's on join and on every swap; a guest's Cell Selector asks the host |
+| Fauna transport | ONE batched stream per cell (S2, `FaunaPopulationSync`): reliable births/deaths/losses/extra state, 12-byte poses at 4 Hz, a full snapshot for a late joiner. No creature prefab carries a NetworkObject |
+| Species naming | `EcologySpeciesCatalog` (310 fauna, 320 flora at stable indices), generated append-only and gated |
+| Fauna opted in | **287 of 310** configs: every `LightFauna`, `GrownFauna`, `Boid`, `BeeFauna` species (S2), the shapeshifters' cell configs and the worm colony (S4), the swarm and NCA configs (S5), and the five canonical shapeshifter configs `Shapeshifter Shapes.asset` names (the colony a swarm merges into, the free shapeshifter a member becomes), which the shapeshifter code spawns at runtime since 2026-12-13 |
+| Flora opted in | **All 320** (S3: `NetworkSynced` defaults on). Placement, domain and element replicate; growth stays each peer's own |
+| Shapeshifters | Form on channel 16, decided by the host, applied by puppets through the same code (S4) |
+| Colonies | The kaiju's and the worm colony's topology on channel 17 (S4) |
+| Virtual-body fauna | The swarm (its anchor streamed, its census on channel 18) and the NCA creature (its pose, wounds and age) fly on the stream (S5, merged 2026-12-13 on Yash's go). Kept local, with the reason in `ECOSYSTEM_NETWORK_SYNC.md` §3.8: builder colonies, substrate populations, the two managers, Tandava's directed swarms |
+| Toy-released life | A guest's Spawn Matrix press and the conveyor's releases ask the host (`EcologyToyRelay`); a lineage clone is named through the catalog (S5). Edits Shombith's Home hub and Toybox lane: approval queued |
+| Bandwidth | About 51 B per creature per second; ~61 KB/s per guest at Wildlife Liberation's cap of 1,198 (computed from the wire structs, not measured) |
+| Verified | `unity_refcompile` 0 errors in project code; catalog, shapeshifter, generated-asset and scene generator checks; the shapeshifter harness. **Not run: a Unity compile, the EditMode suites, any MPPM test** (`Docs/UNITY_VERIFICATION_CHECKLIST.md`, the S1-S4 entries) |
+| **Rechecked 2026-12-13** (`claude/ecosync-recheck`) | Two blockers and thirteen smaller seam bugs found and fixed, S5 included; the replication code now runs headless (`Tools/Build/ecology_sync_harness`, 117 of 117, a ship gate). Still not compiled in Unity or played. Report: [`ECOLOGY_SYNC_RECHECK.md`](ECOLOGY_SYNC_RECHECK.md). The one editor run: the first entry of `Docs/UNITY_VERIFICATION_CHECKLIST.md` |
+
 ## 1. The decisions this plan takes (and their tradeoffs)
 
 1. **Fauna move to ONE batched stream per cell, not one NetworkObject each.** Wildlife Liberation alone seeds 519
@@ -266,19 +283,17 @@ points; design in `Docs/ECOSYSTEM_NETWORK_SYNC.md` §3, §5, §7):
   - The server keeps the latest payload per channel, and a late joiner gets it right after the birth.
 - Receive on a puppet: override
   `protected virtual void Fauna.OnReplicatedExtraState(FaunaExtraChannel channel, ReadOnlySpan<byte> payload)`.
-  Handle your channel and call `base`; the base handles LeashMark (1), StolenDomain (2) and ShieldBody (3).
+  Handle your channel and call `base`; the base handles LeashMark (1), StolenDomain (2), ShieldBody (3) and
+  HeartPassedOn (4).
 - Channels are claimed numbers, never reused: **16 `ShapeshifterForm` (S4), 17 `ColonyTopology` (S4/S5),
   18 `VirtualBody` (S5)**. A colony needing more than 255 bytes splits across channels.
 - **Teach the stream a class in the same commit as its opt-ins:** widen `FaunaNetworkSync.StreamFlies`
   (it excludes `ShapeshifterFauna` today) and flip `NetworkSynced` on its configs.
 
 **S4, before anything else:**
-- `Tools/Build/author_shapeshifter_cell.py --check` passes again (fixed here at Yash's request, 2026-12-13). It clones
-  the shapeshifter configs from "QuadFish Fauna <element>", which this slice opted in, so `local_only()` now strips
-  `NetworkSynced` from the clones (absent = off, the shipped bytes), and `verify` fails a shapeshifter asset that is
-  opted in.
-- When the form rides channel 16, remove `local_only()` and opt the shapeshifters in, in the same commit that widens
-  `FaunaNetworkSync.StreamFlies`.
+- (Superseded 2026-12-13: S4 put the shapeshifter form on channel 16 and opts the shapeshifter configs in, so
+  `author_shapeshifter_cell.py --check` passes on the integration branch. A short-lived `local_only()` strip on S2's
+  branch was retired by merging the integration branch back in.)
 - A form change rebuilds the body prisms, so a `PrismLoss` index names a prism of the CURRENT form. Carry the
   form's prism count in the form payload, and drop a loss whose index is past it.
 
@@ -320,3 +335,191 @@ nothing was played or MPPM'd.
   - the interpolation delay against a real link's jitter;
   - a late joiner's first frames;
   - whether `Cell.IsPostInitialized` is true on a guest in every minigame (the subscribe waits on it).
+
+### S4, shapeshifters and colonies (`claude/ecosync-s4-shapeshifters`, 2026-12-13)
+
+**What landed** (three commits: the generator gate, the shapeshifters and the kaiju, the worm; design in
+`Docs/ECOSYSTEM_NETWORK_SYNC.md` §3.7):
+- **The red gate is green.** `author_shapeshifter_cell.py` states `NetworkSynced` itself (`NETWORK_SYNCED`, now 1)
+  instead of inheriting QuadFish's.
+- **A shapeshifter's form rides channel 16** (`ShapeshifterFormState`, 16 bytes: version, epoch, form, target, live
+  prisms, start server time, seconds; `Shapeshifter/ShapeshifterWire.cs`, pure C#).
+  - The host decides drift, step down, step up and convert as before. `Change` is now decide, then `ApplyChange`
+    (the one change path), then publish.
+  - A puppet applies each event through `ApplyChange` / `AddGrownPrism`. It joins a change mid-line
+    (`ShapeshifterBody.Advance`), queues an event that arrives mid-change, and reseats on its first event.
+  - On a puppet no timer, rest or meal decides the form (`ShapeshifterFormReplica`, pure and tested).
+  - The body re-indexes its prisms at every change, and a `PrismLoss` past the last event's prisms is dropped.
+- **The kaiju's topology rides channel 17** (`KaijuTopologyState`, 41 bytes plus 1 a member and 1 a leaver since
+  protocol 55; 35 plus 1 a member before): the colony, the member id at each station of the layout for its count, the
+  orbit (tilt, heading, theta, radius, clock at a server time), the last closing of ranks, the death style, flags,
+  the radius it eases to, and the members that left alive.
+  - A puppet bears the members the host names, kills the ones it stops naming, closes ranks through the same
+    `MoveSlot`, and eases into the host's orbit. The orbit is re-sent every `orbitResyncSeconds` (10).
+- **The worm colony's topology rides channel 17 too** (`WormTopologyState`, 9 bytes plus 3 a segment): the chain head
+  first as host segment ids and roles, the death style, the tail whip. The code is in `WormFauna.Replication.cs`.
+  - On the stream the root carries the head's position and the steered heading.
+  - A guest follows the head with the same follow-the-leader pass. It grows, kills and adopts exactly what the host
+    names; a split's child sends its topology before its parent's, so it adopts the rear half by id.
+  - A guest's worm still grazes through its head (puppet grazing). Its behaviour tick runs nothing else.
+- **Members are never streamed on their own.** Each keeps its own heart. A member's or segment's prism loss rides
+  the colony's stream id both ways (`ColonyMemberPrism`: 7-bit member, 9-bit prism), through the one Fauna hook:
+  `ApplyReplicatedBodyPrismLoss` is now virtual.
+- **No extra channel was claimed.** The library's largest colony (100) and the longest worm (16) fit one channel.
+  Tests hold both against the shipped library and configs.
+- **Opt-ins, each in the same commit as its `StreamFlies` widening:** 5 shapeshifter configs plus their 5 cell-data
+  copies, and 13 worm configs (Wildlife Liberation through its generator; the Worm Colony element configs,
+  `WormColonyFaunaConfig` and the Ark Escort Maw configs by hand, since no generator writes them).
+- **Protocol 53**, history entry in `Docs/claude/MULTIPLAYER_AND_SOCIAL.md`. The streamed species set changed, so a
+  52 guest would seed these species AND receive them.
+- Tests in `ShapeshifterTests`: 7 new. `FaunaStreamAuthorityTests`: updated for the wider `StreamFlies`.
+
+**Untested.** No editor here: not compiled in Unity, the EditMode suites not run, nothing played, no MPPM.
+- Proven headless: `unity_refcompile` player and editor (0 errors in project code; a planted error was reported), the
+  shapeshifter harness (PASS, 11 of 11), the wire structs round-tripped in a dotnet program and compiled against
+  netstandard2.1, and the generators' `--check` (shapeshifter, Wildlife Liberation, Jacks, species catalog).
+- Not run: `fauna_kit/shapeshifter/sync.py --check` (needs torch).
+- The MPPM steps (E4, E5, the worm split, E7) are the S4 entry in `Docs/UNITY_VERIFICATION_CHECKLIST.md`. Run them in
+  the Shapeshifters cell (picked with the Cell Selector while the guest is in) and in the lava lamp's own cell.
+- Ship gates: the five base failures, plus `generated_assets`. It fails on the base too (the Skim Race shark config).
+  This slice adds six "never spawns" findings on configs it opted in that no spawn profile lists: Garrett's five
+  Lifeforms shapeshifter configs (only the catalog lists them) and `WormColonyFaunaConfig` (spawned by the Jacks
+  ability, which the audit cannot see).
+- `approvals.py check` exits 2, but only against this plan's own branches (the integration branch and S1-S3). Garrett
+  has an approval queued for his shapeshifter behaviour.
+
+**Watch first.**
+- A guest's newborn shapeshifter shows a random body for one frame before the host's first form event replaces it
+  (live births only; a late joiner gets both in one message).
+- A prism the host destroyed but has not recycled yet can shift the body's prism indices. A guest may then lose a
+  different prism of the same body; the count matches after the next form event.
+- A guest's joust of a puppet member or segment does nothing (S2's rule: `Predated` is the host's).
+
+**What the next slices need.**
+- **S5:** use `ColonyMemberPrism` and the virtual `ApplyReplicatedBodyPrismLoss` for any body whose prisms live on
+  members. Channel 17's first byte is a `ColonyTopologyKind`; add a kind rather than a channel if a virtual colony
+  needs one. `ShapeshifterNetClock.Now` is the server-time stamp the payloads use.
+- **S6:** keep 53 (or higher) and every history entry. The shapeshifter skill's rule 10 now describes the networked
+  contract. `Docs/Studios/SHAPESHIFTERS.md` still says the shapeshifters are not replicated; it is Garrett's record,
+  so ask him before editing it.
+### S5, the virtual-body fauna and toy-released life (`claude/ecosync-s5-virtual-fauna`, 2026-12-13)
+
+**What landed** (design: `Docs/ECOSYSTEM_NETWORK_SYNC.md` §3.8 virtual bodies, §3.9 toys; protocol **54**, history
+entry written):
+- **The swarm and the NCA creature ride the stream** (`FaunaNetworkSync.StreamFlies`, widened in its own
+  `StreamFliesVirtualBody` helper so S4's line is untouched). Opted in, generators included: the Swarm cell's three
+  swarms, the 13 Spawn Matrix bench swarms (cloned from them by `author_spawn_matrix_roster.py`), the NCA lizard.
+  - A swarm's ANCHOR is a stream creature; its census (`VirtualBodyCensus`, 13 B) rides channel 18 on change, at most
+    2 Hz. A puppet seeds the host's count, swims to the streamed anchor, grazes without banking, sheds through the
+    ordinary victim path while it holds more and is funded to lay while it holds fewer. Members are each peer's own
+    motion (the flora rule applied to a population); no member is dropped (LOCKED rule).
+  - An NCA creature's pose is streamed; its open wounds (`NcaScarSet`, 4 + 7 B a wound) and the network's age ride
+    channel 18. A puppet holds exactly the host's wounds; a late joiner pre-grows to the host's age.
+  - A guest's kill (swarm) or bite (NCA) is reported to the host: `FaunaStreamRequest.VirtualLoss` (3). The swarm
+    host sheds its nearest member of that element without credit (the guest's own kill credited once); the NCA host
+    takes the bite with the killer's name.
+  - `SwarmTadpoleFauna` is the swarm's body (proxies, never streamed). Channel 17 is not used by S5.
+- **Kept local, written down with what it would take** (§3.8): `BuilderColonyFauna` (its body is each peer's own
+  stolen prisms, which have no network identity), `SubstrateFauna` + `SubstrateAgentFauna` (one cell-wide core that
+  decides in-core predation; needs a "follow" mode), `BoidManager` / `LightFaunaManager` (no multiplayer consumer,
+  members have no config), Tandava's two directed swarms (a per-peer director).
+- **Toy-released life through the host**: `FaunaStreamRequest.ToyRelease` (4), `EcologyToyRelay`. A guest's Spawn
+  Matrix press runs the host's Spawn Matrix population release (`IEcologyPopulationRelease`) in the guest's colour; a
+  guest's conveyor scene asks for each creature (at its point) and plant. The Spawn Matrix lineage clone is named on
+  the wire by its authored config (`EcologySpeciesCatalog.RegisterLineageClone`). The guest-asks rule mirrors the
+  spawner's client gate (a test holds it).
+- **Flora outside a profile**: dropped from S5 on the parent's word; S2 filled `FloraNetworkSync.TryCatalogIndex` /
+  `CatalogConfigAt` through the cell's `FaunaPopulationSync.Catalog`, with no scene wiring. S5 adds only the catalog
+  alias that names a Spawn Matrix lineage clone, so the toy's plants replicate too.
+- **The four client gates S2 named** now use `ComputeClientSkipsSeeding(..., FaunaPopulationSync.Streams(cell))`
+  (fauna) and `FloraNetworkSync.CanReplicate` (the Angler's flora seeds). Approvals queued for Garrett.
+- Files touched outside S5's own: `FaunaStreamWire.cs` (two enum members, a doc line), `FaunaPopulationSync.cs`
+  (`partial`, one `default:` case; S5's code is in `FaunaPopulationSync.S5.cs`), `EcologySpeciesCatalog.cs` (the
+  clone alias), `NcaVoxelCore.cs` (`ReplaceScars`), `FaunaNetworkSync.cs` (StreamFlies).
+
+**Untested.** No editor here: not compiled in Unity, `VirtualBodyWireTests` (16) compiled but not run, nothing played.
+Proven headless: `unity_refcompile` player and editor (0 errors in project code), the catalog, NCA, roster and flora
+sync generator checks, `check_console_logging`, `check_using_directives`, `check_network_prefab_hashes`;
+`check_agent_first` reports exactly the base's findings. `author_swarm_fauna.py --check` fails on four
+`Swarm*FaunaConfig.asset` files on the base too (not the flipped configs). `ship/gates.sh` fails on the five base gates (doc_summaries, card_short_lines, colour_trace SwarmFauna, colour_grade, pilot portrait drift) plus two not S5's: `author_shapeshifter_cell.py --check` (S4's, S2's hand-off) and `generated_assets` (the Skim Race shark config no profile lists). MPPM steps: the S5 entry in
+`Docs/UNITY_VERIFICATION_CHECKLIST.md` (a swarm cell with a guest, the Spawn Matrix by host and by guest, the
+conveyor on a guest, a late joiner).
+
+**What the next slices need.**
+- **S4**: `StreamFlies` now ends in `|| StreamFliesVirtualBody(prefab)`; widen it for the shapeshifter on the
+  `prefab is not ShapeshifterFauna` clause. Channel 17 is all yours. On the protocol merge keep the higher number
+  (54) and both history entries.
+- **S6**: a swarm whose host goes extinct removes its anchor after `ExtinctLingerSeconds`; a guest that still holds
+  members then loses them without a wither (the census normally drains them first). If MPPM shows it, delay the
+  Remove of a virtual-body anchor until its census is empty on every guest.
+- **Builders / substrate** (whoever takes them): §3.8's "what it would take" is the brief.
+
+### Recheck (`claude/ecosync-recheck`, 2026-12-13)
+
+Report: [`ECOLOGY_SYNC_RECHECK.md`](ECOLOGY_SYNC_RECHECK.md). Built on the integration branch at `16c3fd2bd3`. Protocol
+stays 53: no wire struct, variable or RPC changed.
+
+**What landed** (one commit a slice, then the harness, then the docs):
+- **S1** `39cdd28c`: a guest reconciles with the host's config on its next `Update`, not inside `OnNetworkSpawn`;
+  nothing replicated is placed into a world the host did not choose (`Cell.ComputeWorldIsTheHosts`); the host
+  publishes the config it stands on when a swap that began before its sync spawned ends; `ReleaseHostConfig` clears the
+  from-host latch.
+- **S2** `b9fc0df8`: **the stream adopts the cell's standing creatures when it spawns** (the blocker: a host's lava
+  lamp is alive before its Relay session, B36); `Fauna.OnStreamBound`; one pose sample at rest; the killer-name rule;
+  the fauna client gate asks "spawned".
+- **S3** `5e476de8`: **the slot list is rebuilt from the standing forest when it spawns** (the same blocker); a plant
+  that buds mid-swap is named by the catalog; a plant destroyed without dying releases its slot.
+- **S4** `ba57d52f`: the shapeshifter, the kaiju and the worm clear their "published" latch in `OnStreamBound`; a worm
+  segment's id is chosen so its 7-bit key is free in its own chain. An approval is queued for Garrett.
+- **The harness** `8eb90f5d`: `Tools/Build/ecology_sync_harness` and its gate `check_ecology_sync.py` (plain and
+  `--self-test`) in `ship_gates.py`.
+- Three log marks on the Ecology channel, one line a subscribe, a slot replay and a guest's config action: they are
+  what the editor run reads.
+
+**What ran** (first pass, before S5 merged; the second pass is below). The harness: 99 cases ran and passed, 7 could not run (they need real flora classes or
+`AssetDatabase`), 3 open findings measured. On the unfixed branch the same cases: 12 failed. `unity_refcompile` player
+and editor: 0 errors in project code. `prisma_edit_mode_tests`: does not build (40 errors in the engine's Netcode
+surface). `verify_unity.sh`: no editor. Nothing was compiled in Unity or played.
+
+**Open, for Yash to decide** (`ECOLOGY_SYNC_RECHECK.md` §4): a guest's Arkway or Wanderway reverts everyone's world and
+can lose its own Ark; a late joiner sees wounded creatures whole; a puppet overshoots a stop under pose loss; a client
+stream that despawns without a scene reload leaves frozen puppets; two smaller ones.
+
+**What the next sessions need.**
+- **S5, before it merges:** `SwarmFauna` and `NcaCreatureFauna` need `OnStreamBound` overrides that clear
+  `_censusEverPublished` and `_publishedSteps` / `_publishedScars` (the stream adopts standing creatures now). Its
+  `StreamFlies` conflicts with S4's: keep S4's line and add the two virtual bodies. A guest's Spawn Matrix press is
+  dropped when the host has no Spawn Matrix registered for the cell. The rest is `ECOLOGY_SYNC_RECHECK.md` §3.
+- **Any slice that teaches the stream a class:** add its stand-in to `ecology_sync_harness/Stubs/GameStubs.cs` and a
+  scenario; publish "once" state through `OnStreamBound`, never a private latch.
+- **The first editor session:** the first entry of `Docs/UNITY_VERIFICATION_CHECKLIST.md`, twenty steps, cheapest
+  first. Step 5 is the headline; its log marks say which seam failed.
+
+**`bleeding-edge` merged in (2026-12-13, at `75937fa20f`, protocol 55).** Garrett's 51 commits since the branch point
+gave the shapeshifters a life S4 did not sync: free shapeshifters school, tour and starve, a swarm converges and merges
+into a colony, a colony absorbs a free shapeshifter, lets a member go free, buds daughters (the Volvox), leaves the
+cell, and a serpent swims its own path. What the merge added so a guest sees the host's:
+- **Free shapeshifters** stay host-decided: the new decision tick and `OnFed` sit behind `IsSimAuthority` and
+  `ShapeshifterFormReplica.MayDecide`; a puppet follows the pose stream and the form events as before.
+- **Born at runtime** (a merged colony, a member gone free, a daughter): spawned from the canonical configs
+  `Shapeshifter Shapes.asset` names, which are now opted in (`author_shapeshifter_cell.py`), so they ride the stream
+  like any birth. `check_generated_assets.py` counts that asset as a spawn list.
+- **Hearts**: a heart that passes into another body is put away through `Fauna.PassHeartOn()` (channel 4).
+- **The colony** (`ShapeshifterColony`): a merged colony's circle through its meeting point is sent as the lean and
+  heading every colony already sends (`ShapeshifterOrbit.AsAround`); topology v2 carries inside/departing/path flags,
+  the radius it eases to, and the members that left alive; member ids are the host's. Absorb, bud, go-free and depart
+  are host-only decisions.
+- **Known limits, by eye in the editor run:** a split's shed prisms are loose mass on a guest; an absorbed member
+  appears at its station on a guest without the swim in; a puppet serpent's path can differ a little while its body
+  is changing length; a member the host disbands at a full cell is shown as a death on a guest.
+- **Checks:** refcompile 0 errors in project code; the sync harness 119 of 119 (two new cases: a heart passed on, on a
+  guest and for a late joiner; a merged colony's circle rebuilt from its lean and heading), self-test 6 of 6; the shapeshifter harness PASS (B14-B19 included); generators and
+  audits green. Not compiled or played in Unity.
+
+**Recheck, second pass (S5 merged, 2026-12-13).** The branch merged the integration branch again at `6c4ab50b0c`
+(protocol 54) and rechecked S5 with the rest. Two more fixes: `SwarmFauna` and `NcaCreatureFauna` clear their published
+state in `OnStreamBound`, and a guest's NCA bite takes the killer-name rule. The S4/S5 seam (`StreamFlies`) passes
+both slices' tests. The harness compiles S5's wire, relay and stream partial too: 117 cases ran and passed, 7 could
+not run, 4 open findings. Two more decisions for Yash: a guest's Spawn Matrix press needs the host's Spawn Matrix
+open, and a guest's creature-spawning abilities spawn nothing (the executor gates decline and nothing asks the host).
+The editor run is twenty steps; steps 16-19 are S5's.

@@ -92,3 +92,14 @@ def motion(c, sts):
             spacing = length / max(1, len(sts) - 1)
             out[st["id"]] = {"a": (amp, 0.0, 0.0), "lag": 0.125 * j, "tilt": math.atan(amp * 2 * math.pi / (8 * spacing)), "hinge": (0.0, 1.0, 0.0)}
     return out
+
+
+# What each crystal is made of (Garrett, 2026-12-13, item 5: one multi-element, multi-domain form; ladder/recipes.py).
+# First match wins; a selector names a part, a role, a chain prefix or an id (regular expression).
+EXPRESSES = ("Charge", "Blue")      # its largest element share and its largest domain share
+RECIPE = [
+    ({"part": "siph_float"}, "Space", "Ruby"),       # the gas float: Space
+    ({"part": "siph_bell"}, "Time", "Blue"),         # the swimming bells pulse: Time
+    ({"id": "p(3|6|9|12|15|18|21)"}, "Charge", "Ruby"),   # every third polyp is a red-banded stinger, the rest blue
+    ({"part": "siph_polyp"}, "Charge", "Blue"),      # the stinging polyps: Charge
+]

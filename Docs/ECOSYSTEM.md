@@ -7483,7 +7483,8 @@ by the pool and then released from under its new owner. `unity_refcompile` shows
 changed file, player and editor. **Not run:** anything in the editor — the look, a glide or a
 fold on a real prism, the profiler, a device. The dials ship unprofiled.
 
-**Known limits.** A glide's collider is at the destination from its first frame. The cell's
+**Known limits.** A glide's transform and spatial index are at the destination from its first frame
+(its collider too until 2026-12-13; it now follows the picture for vessels, 37.18). The cell's
 density grids are not re-filed by a glide. A strut gliding across the edge of the view may pop,
 because culling uses where it is going. A shield draws as a long octahedron (PRISM_ANIMATION 4.8),
 so a shielded cage may read as a tangle. Twelve crystals are 34,000 prisms in one cell.
@@ -7633,8 +7634,9 @@ returns to the config. Dials: `Resources/QuasicrystalCageBreathConfig.asset`.
 
 - **Only the prism moves.** A strut's spindle limb stays at its home edge while the prism is away,
   because a spindle is parented to its parent strut's spindle and carries the sway and LOD state.
-- **Collision moves first.** As in 37.15, the collider and the spatial index are at the destination
-  from the first frame of a glide; only the picture travels.
+- **Projectiles and fauna meet a gliding strut at its destination.** As in 37.15, the transform and
+  the spatial index are there from the first frame of a glide; vessels meet it where it is drawn
+  (37.18).
 - **A strut stranded by a given-up hop** stays off the lattice until it is destroyed, and never
   hops again.
 - **Not synchronised.** Hops are drawn from `UnityEngine.Random` on each client, like the colony's
@@ -7653,6 +7655,43 @@ already away could be taken by a second hop and left off the lattice; a recycled
 stayed taken. Seven edit-mode tests cover the cage
 shapes, the hops, the book and the hold (`QuasicrystalCageBreathTests`). **Nothing here has run in
 the editor**; the hand tests are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+### 37.18 What a gliding strut collides with: vessels where it is drawn, the rest where it is going (Dec 2026)
+
+Garrett, 2026-12-13, answering 37.17's open question (should a crystal with no vessel near ignore
+projectiles and creatures?): *"vessels and projectiles should still destroy and consume the flora but
+the moving prisms don't need to be accurate for them."* Then: *"so the moving prisms can use the cheat
+of their colider being at their final location for projectiles and fauna."* And: *"but vessels shoud
+still collide with the moving prisms."*
+
+**No proximity switch.** Every strut that is not gliding, in a breathing crystal (37.15) or a breathing
+colony (37.17), is an ordinary health prism: vessels, projectiles and creatures destroy and consume it
+with or without a vessel nearby. The vessel-in-radius collision 37.17 asked about is not built, because
+nothing should ignore the flora. (The game's collider LOD already drops far colliders by proximity to
+vessels and projectiles, as for every prism.)
+
+**A gliding strut is two things at once** for the glide's half second:
+
+| Who | Meets the strut at | Through |
+|---|---|---|
+| Projectiles, explosions, fauna, growth | its destination | the transform and `PrismSpatialIndex` (the projectile sweep, AOE and fauna queries), unchanged |
+| Vessels and their skimmers, unshielded strut | the picture | the PhysX `BoxCollider`, whose `center` is offset every frame to sit under the picture |
+| Vessels and their skimmers, shielded strut | the picture | the shell view (`PrismShellContactManager`), whose centre adds the same offset |
+
+`PrismContactGlide` keeps the list of prisms in flight. `BreathingCrystalFlora.StampGlide`, the one
+place both flora stamp a point-to-point glide (and the rise out of a heart), starts one; each frame
+the driver poses the box at `OffsetAt(travelled, t, duration)`, the flight stamp's own quarter sine
+(`PrismClockAnimation.hlsl`, `PrismFlightClock`), and puts it back when the glide ends, when the strut
+is destroyed or carried, and when a pooled prism starts a new life (`Prism.ResetState`). The shield
+shells read the box's authored centre, never the live one. Cost: one collider centre write a gliding
+strut a frame (a shell refresh if shielded), nothing when none glide, no allocation once the list has
+grown. `quasicages glide off` puts the box back at the destination for an A/B in the editor.
+
+**What it does not do.** The cell's density grids and the collider LOD read the destination. A vessel
+that the PhysX tick samples at 25 Hz can pass through the gap between two poses of a fast strut, as it
+can between two of its own. Prism-on-prism motion (PrismMotion) uses the destination. **Not run in the
+editor**; five edit-mode tests hold the curve (`PrismContactGlideTests`), and the hand tests are in
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 
 ## 38. TIME breeds faster — the second elemental law (Aug 2026)
 
@@ -13887,6 +13926,13 @@ rest close ranks into the layout the library holds for the new count.
 `Fauna.NotifyFed` calls a new `protected virtual void OnFed(float volume)` before `TryReproduce`. It is empty on the
 base class, so no existing fauna changes. It exists so a body that grows on what it eats can hear a meal without
 overriding the feeding path.
+
+2026-12-13 (Garrett: groups should "know their size", "big ones shove into each other too much"): `LightFauna.Update`
+calls a new `protected virtual bool SwimThisFrame(Vector3 intent, float dt, out Vector3 velocity)` before it moves the
+body. The default returns false and the tick's velocity, so no existing fauna changes; it is skipped while possessed,
+leashed or withering. `ShapeshifterFauna` overrides it with `ShapeshifterSchool.Steer`: the free shapeshifters school
+by size every frame (room by the larger body's reach, company by like size, speed and agility by size). The tick still
+decides goal, meal and starvation; the school only bends how the body swims there.
 
 ### 71.4 The Shapeshifters cell
 

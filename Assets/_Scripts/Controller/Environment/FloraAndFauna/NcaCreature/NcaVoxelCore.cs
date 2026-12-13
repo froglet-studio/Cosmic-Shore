@@ -734,6 +734,16 @@ namespace CosmicShore.Gameplay
             _scars.Add(scar);
         }
 
+        /// <summary>Replace every open scar with <paramref name="scars"/> (a party guest's creature holds the host's wounds,
+        /// Docs/ECOSYSTEM_NETWORK_SYNC.md §3.8). Main thread, not while busy.</summary>
+        public void ReplaceScars(IReadOnlyList<NcaScar> scars)
+        {
+            if (Busy) throw new InvalidOperationException("NcaVoxelTicker.ReplaceScars while a step is in flight");
+            _scars.Clear();
+            if (scars == null) return;
+            for (int k = 0; k < scars.Count; k++) _scars.Add(scars[k]);
+        }
+
         /// <summary>Pay <paramref name="volume"/> toward the scars, oldest first; a scar paid in full heals (is
         /// dropped). Returns what was left over. Main thread, not while busy.</summary>
         public float PayScars(float volume)

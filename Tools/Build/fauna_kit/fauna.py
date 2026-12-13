@@ -33,7 +33,7 @@ FIX = {
     "L2": "A limb is not joined. A root limb (parent None) starts within 3.2 of [0,0,0]; any other starts within 1.5 of its "
           "parent's curve: make its first point a point ON the parent (K.along(parent, t)[0]).",
     "L3": "A prism is off its limb. Take its `at` from K.along(limb, t) for the limb named in `spindle`, and keep it within 2.5.",
-    "L4": "Add health prisms until there are three: plates on the limbs furthest from the crystal first.",
+    "L4": "Every prism on a lifeform is a health prism: give each prism kind 'health' or 'danger' (a state), and give the body at least one.",
     "L5": "The sting: kind danger, role stinger, at least 4 long and 6 times its thickness, on a limb with no child limbs, "
           "and nothing may reach further back than it. Or a side is outside 0.5 to 10: resize it.",
     "L6": "The body is not the same N times round its axis. Write each repeated part ONCE inside `for k, a in enumerate(K.angles(N))` "

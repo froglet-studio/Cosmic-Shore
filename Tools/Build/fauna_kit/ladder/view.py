@@ -5,7 +5,7 @@
 
 (`fauna.py sheet` draws only filled triangles, so a grown limb, which is edges, does not show on it.) The four views
 are: from the side (travel to the right), from above, from ahead, and three-quarter. <name> is a spec in specs/, a
-shipped body, or a larva in ladder/larvae/.
+shipped body, or a spec in specs/ (the larvae included).
 """
 import math
 import os
