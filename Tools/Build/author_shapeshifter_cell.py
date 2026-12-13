@@ -306,7 +306,8 @@ def free_prefab():
     t = from_donor("Shapeshifter", "ShapeshifterFauna", body_fields() + [
         ("bornWithPrisms", "{x: 1, y: 20}"), ("restSeconds", "{x: 20, y: 47}"), ("leastChangeSeconds", "0.8"),
         ("growthVolume", "16"), ("starveSeconds", "45"), ("mintVolume", "64"), ("kinSeconds", "4"),
-        ("crowdedAt", "1.5"), ("sparseAt", "0.5"), ("mergeReach", "2"), ("spindleAuthoredEroded", "1")], keep_data=True)
+        ("crowdedAt", "1.5"), ("sparseAt", "0.5"), ("mergeReach", "2"), ("moods", "1"), ("largeMoodDamping", "0.5"),
+        ("spindleAuthoredEroded", "1")], keep_data=True)
     return with_fixer(t)
 
 
@@ -409,6 +410,8 @@ MonoBehaviour:
   fallbackMembraneRadius: {num(MEMBRANE_RADIUS)}
   closeRanksSeconds: 6
   orbitRadiusRate: 40
+  triggerRippleShare: 0.35
+  attackStrikers: 6
 """
 
 
@@ -690,7 +693,8 @@ def verify(out, forms, colonies, st):
         for k in ("shapes", "body", "skin", "memberPrefab", "tier", "bornWithCrystals", "bornWithPrisms", "restSeconds",
                   "growthVolume", "heartElement", "orbitClearance", "swimSpeed", "closeRanksSeconds", "membersBornAFrame",
                   "orbitTiltDegrees", "fallbackMembraneRadius", "orbitRadiusRate", "leastChangeSeconds",
-                  "starveSeconds", "mintVolume", "kinSeconds", "crowdedAt", "sparseAt", "mergeReach"):
+                  "starveSeconds", "mintVolume", "kinSeconds", "crowdedAt", "sparseAt", "mergeReach", "moods",
+                  "largeMoodDamping", "triggerRippleShare", "attackStrikers"):
             if k in keys and k not in own:
                 problems.append(f"{name}.prefab: '{k}' is authored and {cls} has no such serialized field")
         for k in own:
