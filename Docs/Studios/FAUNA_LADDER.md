@@ -19,9 +19,10 @@ Built on this, 2026-12-12: shapeshifters, the ladder and the mesh genome as one 
    9-minute verify, and the lab page grows by about 0.7 MB a species.
 5. **Unity.** Nothing is in Unity. The port's dry run passes for the 17 new bodies in `specs/`; say which to bring
    in first. A colony has no Unity path yet.
-6. **Kit findings, left alone:** `elements.form` raises on the Bee's and the Manta's Space forms; every element
-   form forces a membrane's `across` to at least 4, which doubles the cost of a body woven from narrow skins; a
-   colony station gets one sine wave, so a limb cannot paddle out of step with its ring; law L1 keeps the Narwhal's
+6. **Kit findings:** FIXED 2026-12-13 (Garrett's pick 28 A): `elements.form` made the Bee's and the Manta's Space
+   forms, a colony station's tilt may run on its own phase (`tilt_lag`), and the silhouette bar warns and refuses
+   `--check` when vessel hulls are missing. Left alone: every element
+   form forces a membrane's `across` to at least 4, which doubles the cost of a body woven from narrow skins; law L1 keeps the Narwhal's
    tusk to a third of its body where the animal's is half. Fix, or leave. One tracked kit file WAS changed:
    `dossier.py` (2 lines: `sheet` draws a grown limb's edges).
 
@@ -612,7 +613,9 @@ same); `sheet` draws a third view from ahead; a member's stated `lead` is rounde
 fails law L1 by 0.00001.
 
 What the makers could not express, for whoever extends the kit: a station gets ONE sine wave, with tilt a quarter
-cycle from heave, so a limb cannot paddle out of step with the ring it hangs from, a wing panel cannot rotate about
+cycle from heave, so a limb cannot paddle out of step with the ring it hangs from (FIXED 2026-12-13: a station may name
+its own `tilt_lag`; the page and `colony.posed` play it, `test/colony_motion.js` holds them together, and
+`unity_export.py` refuses it until the game's `ShapeshifterColonyPose` reads a second phase), a wing panel cannot rotate about
 its root as it heaves (panels step a little mid-beat), and an antler cannot turn about the head's crystal.
 
 **Round 3 reworks** (each maker judged its rework clearly better and kept it; the earlier files are not in the repo):
@@ -775,17 +778,19 @@ stood when the 20-rung runs began (6 Tern, 11 Hornet, 12 Samara, 13 Osprey), not
    says nothing about how a body looks or moves in the editor. Nothing was written. A larva waits on item 1. A colony
    has no Unity path yet; the nearest runtime is the worm colony's members.
 
-9. **Kit findings, none acted on** (laws and the element kit are yours):
-   - `elements.form` raises `ValueError('max() iterable argument is empty')` on the Space form of the Bee and of the
-     Manta, so the page has no Space form for those two.
+9. **Kit findings** (laws and the element kit are yours; three FIXED 2026-12-13 on Garrett's pick 28 A, no law changed):
+   - FIXED: `elements.form` raised `ValueError('max() iterable argument is empty')` on the Space form of the Bee and of the
+     Manta (bodies of braids only, which the game erodes at run time). Their Space forms are now made, not marked
+     authored-eroded; `elements.py --self-test` holds it.
    - Every element form raises a membrane's `across` to at least 4 (`elements.py`, lines 170 and 204), so a body
      woven from many narrow `across = 2` skins (hoop bands) costs double in every form. The Eurypterid's maker
      dropped skins to fit under 5,072 vertices.
-   - A colony station gets one sine wave (section 4), so a limb cannot paddle out of step with the ring it hangs on.
+   - FIXED: a colony station got one sine wave (section 4), so a limb could not paddle out of step with the ring it
+     hangs on. A station may now name `tilt_lag` (in the page and the kit; the game's export refuses it for now).
    - Law L1 (the lead is at most a quarter of the wire length) keeps the Narwhal's tusk to a third of its body; a
      real tusk is about half. Both judges missed the Narwhal.
-   - In the sparse checkout `elements.py --silhouette` and `silhouette.py` print a bar of 0.522, because the vessel
-     hulls are missing; they do not say so. `ladder/outline.py` reads the hulls from git and prints 0.406.
+   - FIXED: in the sparse checkout `elements.py --silhouette` and `silhouette.py` printed a bar of 0.522, because the
+     vessel hulls are missing, and did not say so. They now warn on stderr, and `silhouette.py --check` refuses (exit 2). `ladder/outline.py` reads the hulls from git and prints 0.406.
    - `fauna.py sheet` drew a grown limb's triangle edges only; `dossier.py` was changed by two lines to draw them.
 
 ## 7. Not done, said plainly

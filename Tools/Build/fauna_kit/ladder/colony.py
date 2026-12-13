@@ -411,7 +411,9 @@ def check_colony(key, verbose=True):
 
 MOTION_FORMULA = ("Every station carries its own motion numbers, so one formula moves every colony. With f = motion.frequency_hz "
                   "and x = f * t - lag (in cycles): the member's crystal is at p + a * sin(2 pi x); it is tilted by "
-                  "tilt * cos(2 pi x) radians about `hinge` (a unit axis in the colony's frame); and it is scaled ACROSS its own "
+                  "tilt * cos(2 pi y) radians about `hinge` (a unit axis in the colony's frame), where y = f * t - tilt_lag and "
+                  "tilt_lag is the station's own (it is lag when the station names none, so the tilt leads the heave by a quarter "
+                  "cycle; a limb that paddles in step with its ring says tilt_lag = lag + 0.25); and it is scaled ACROSS its own "
                   "axis (its x and y, not its z) by sq[0] - (sq[0] - sq[1]) * pulse(x), where pulse(x) rises 0 -> 1 as "
                   "smoothstep over the first `squeeze_share` of each cycle and falls back as smoothstep over the rest. "
                   "Last, if motion.roll_hz is not 0, the WHOLE colony turns as one rigid body about its travel axis (z, "
@@ -425,7 +427,9 @@ def pulse(x, share):
 
 
 def station_motion(key, c, sts=None):
-    """{id: {"a": [x, y, z], "lag": cycles, "tilt": radians, "hinge": [x, y, z], "sq": [open, squeezed]}} for layout(c)."""
+    """{id: {"a": [x, y, z], "lag": cycles, "tilt": radians, "tilt_lag"?: cycles, "hinge": [x, y, z], "sq": [open, squeezed]}}
+    for layout(c). tilt_lag is the tilt's own phase (cycles), lag when the colony gives none: before 2026-12-13 every
+    station's tilt was tied to its heave, so a limb could not paddle out of step with the ring it hangs from."""
     col = load_colony(key)
     sts = sts if sts is not None else col.layout(c)
     given = col.motion(c, sts) if hasattr(col, "motion") else {}
@@ -435,6 +439,8 @@ def station_motion(key, c, sts=None):
         out[st["id"]] = {"a": [round(v, 3) for v in m.get("a", (0.0, 0.0, 0.0))], "lag": round(m.get("lag", 0.0), 4),
                          "tilt": round(m.get("tilt", 0.0), 4), "hinge": [round(v, 4) for v in m.get("hinge", (1.0, 0.0, 0.0))],
                          "sq": [round(v, 4) for v in m.get("sq", (1.0, 1.0))]}
+        if "tilt_lag" in m:                       # written only when the colony names it, so the pages' data stay as they were
+            out[st["id"]]["tilt_lag"] = round(m["tilt_lag"], 4)
     return out
 
 
@@ -464,7 +470,7 @@ def posed(key, c, t):
         w = math.sin(2 * math.pi * x)
         st = dict(st, p=[st["p"][i] + m["a"][i] * w for i in range(3)])
         if m["tilt"]:
-            st["q"] = _qmul(_axis_quat(m["hinge"], m["tilt"] * math.cos(2 * math.pi * x)), st["q"])
+            st["q"] = _qmul(_axis_quat(m["hinge"], m["tilt"] * math.cos(2 * math.pi * (f * t - m.get("tilt_lag", m["lag"])))), st["q"])
         st["across"] = m["sq"][0] - (m["sq"][0] - m["sq"][1]) * pulse(x, share)
         out.append(st)
     roll = float(col.COLONY["motion"].get("roll_hz", 0.0))
