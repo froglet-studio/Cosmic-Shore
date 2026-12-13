@@ -27,8 +27,8 @@ from the real panel (S3, `claude/arcade-fidelity-s3-realplay`).
   and the end screen's breath button (next rung and crossing) from every arcade card. About 5 s more.
 - **Ten real mismatches were found and fixed**, each kept as a named test (section 5). A further find was a panel
   left dead after the modal was switched off and on.
-- **Two things stay open** (section 6): the remembered roster that loses a bot (fixed on S3's branch, not here) and a
-  crossing by humans alone on one team.
+- **One thing stays open** (section 6): a crossing by humans alone on one team. The re-open check (a card re-opens
+  on what it was last launched with) is on by default since the merge with S3's remembered-roster fix.
 - **Not covered:** a real scene load, the pixels of the real widgets, a second machine (section 7).
 
 ## 2. The chain
@@ -74,7 +74,7 @@ card, so the result table says which game failed.
 | run one game (a new one, say) | `ARCADE_FIDELITY_CARD=Slingshot` (part of the card asset's name) |
 | run more random setups a card | `ARCADE_FIDELITY_SETUPS=150` (default 12, the constant `RandomSetupsPerCard`) |
 | use another base seed | `ARCADE_FIDELITY_SEED=7` (default 20261213, the constant `BaseSeed`) |
-| also check what a re-opened card shows | `ARCADE_FIDELITY_REOPEN=1` (fails today only on the remembered-roster cases, section 6) |
+| skip the check of what a re-opened card shows | `ARCADE_FIDELITY_REOPEN=0` (on by default; it costs nothing measurable: 47.7 s with it and 44.7 s without for the 154-test run, within run-to-run variation) |
 | write the run's coverage counts to a file | `ARCADE_FIDELITY_SUMMARY=/path/file.txt` |
 
 A failure reads `card [setup, seed N] STAGE -> STAGE field: expected -> actual`, followed by both stages in full.
@@ -114,14 +114,13 @@ written nothing.
 | runtime, all 91 card cases | 26.7 s (median card 0.29 s, slowest 0.47 s) |
 | the route tests (4b) | 4.7 s together |
 | the named tests and controls | under 0.5 s together |
-| result | 117 of 117 cases pass |
+| result | 117 of 117 cases pass (154 of 154 with the four neighbouring rule suites the one-command tool adds) |
 
-**The wide sweep** on the third round's code (150 random setups a card, seed 20261213, re-open check on): 14,196
-setups, 19,992 launches, 4.5 min. No launch differed from its panel, its seating, its scoreboard or its rematches. The
-re-open check failed on 6 remembered rosters (section 6, item 1) and on 38 cases that were the check's own expectation
-(a remembered level 4 rightly re-opens on 3 once less is unlocked); with that expectation corrected, a 60-setup re-open
-run (6,006 setups) fails only on 2 remembered rosters. Earlier sweeps: seed 7, second round's code, 14,105 setups,
-only 21 remembered rosters.
+**The wide sweep** on the merged tree (this branch with `claude/gifted-lovelace-i8i86f` at ee29956059, S3's
+remembered-roster fix included; 150 random setups a card, seed 20261213, re-open check on): 14,196 setups, 20,035
+launches, 4.3 min, 117 of 117 cases pass. No launch differed from its panel, its seating, its scoreboard, its rematches
+or, re-opened, from what was launched. Before the merge the same sweep failed only on the remembered rosters (6 of
+14,196 here, 21 of 14,105 on seed 7).
 
 ## 4c. The mutation that showed a hole, and the intensity locks
 
@@ -198,18 +197,14 @@ seat and domain counts, a pilot's hull, an AI's hull, and every field of the com
 
 ## 6. Open
 
-1. **A remembered roster of more than three seats can lose its last bots on re-open** on a card whose domain count is
-   lower at that moment. This is the only thing `ARCADE_FIDELITY_REOPEN=1` still fails on: 21 of 14,105 setups on 13 cards in the seed-7 sweep (seat count 4 -> 3 fifteen times, 5 -> 3 four times, 7 -> 6 and 6 -> 3 once each), for example Burrow Run seed -1504179530 and Chum seed -19554380.
-   It is the bug the sibling branch `claude/arcade-fidelity-s3-realplay` fixed in `RestoreRememberedRoster` (the
-   restored bots declare their domains before the seats are counted). Not fixed here, to keep the two branches from
-   editing the same lines; the re-open check stays off by default until S3 is merged.
+1. *(Closed by the merge.)* A remembered roster of more than three seats lost its last bots on re-open; S3 fixed it
+   in `RestoreRememberedRoster`, the fix is in this branch since the merge, and the re-open check is on by default.
 2. **A crossing by humans alone on one team.** Two or three humans who played on one team with no AI, crossing to
    Broadside (which cannot end with one team), launch as one team: there is no AI to move and nothing in the launch
    data says who would change sides (Grizzly Time, breath seed 1854713675). The test lets this one case through.
    Proposal: the breath button does not offer a crossing the roster cannot field, or the arena card's panel opens
    instead of launching.
-3. **Merging with S3:** both branches touch `ArcadeGameConfigureModal.cs` in different places. This branch now leaves
-   that file 13 lines SHORTER than the trunk (3,560), so S3's 8 lines fit under the size limit.
+3. *(Done.)* Merged with S3 through the parent branch; `ArcadeGameConfigureModal.cs` is 3,434 lines.
 4. **The runner's default suite list is broken on the trunk** (section 3).
 5. **`check_agent_first.py` and `ship/gates.sh` fail on the trunk for files this branch does not touch**
    (`doc_summaries`, `card_short_lines`, `colour_trace`, `colour_grade`, a pilot portrait; five oversize files). Both
