@@ -583,6 +583,12 @@ EditMode tests outside Unity. Nothing ran in the editor and no one has flown it.
 12. Any turn speed (decision 18, `claude/stoat-swing-correct-any-speed`, same checks ran, not flown): the same
    counter-push stops the turn in about the same angle (under 20 degrees) in a slow wide swing, an ordinary one, and a
    fast one with Time petals; it must not feel snappy at speed. Hands off, swings are unchanged.
+13. The reticle in the vessel's frame (decision 20, `claude/stoat-reticle-vessel-frame`, same checks ran, not flown):
+    hold the right stick up and note where the reticle sits against the hull. Swing round 180 degrees and hold up
+    again: it sits on the same side of the hull, never the opposite one. Repeat after a half loop over the top and
+    after ending a swing rolled over; and with right, left and down. Through a slow pull up past vertical the reticle
+    never jumps. Judge: while the camera still trails a sharp swing, does up on the stick read as up on the screen
+    closely enough?
 
 ### 🔴 Stoat: the reticle rests straight ahead, the bend follows the tilt (`claude/stoat-rest-straight`, 2026-12-10, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN
 
