@@ -892,13 +892,13 @@ namespace CosmicShore.Gameplay
         /// True while feeding owns movement: either mid-suction-hold, or hovering inside
         /// the minimum feeding distance of a live target while turning to face it.
         /// </summary>
-        /// <summary>True while feeding owns movement (a species' own swim holds steady through it).</summary>
-        protected bool FeedingEngaged => IsFeedingEngaged;
-
         bool IsFeedingEngaged =>
             IsFeedingHold ||
             (_feedTarget && !_feedTarget.destroyed &&
              (_feedTarget.transform.position - transform.position).sqrMagnitude <= _consumeRadiusSqr);
+
+        /// <summary>True while feeding owns movement (a species' own swim holds steady through it).</summary>
+        protected bool FeedingEngaged => IsFeedingEngaged;
 
         /// <summary>
         /// Same edibility rule the old inline consume used: HealthPrisms must belong to a
