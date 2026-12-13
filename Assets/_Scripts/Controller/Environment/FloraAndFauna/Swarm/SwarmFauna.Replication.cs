@@ -104,6 +104,17 @@ namespace CosmicShore.Gameplay
             if (config.HasScriptedPlans && _hostCensus.Form != _job.PlanIx) _job.RequestPlan(_hostCensus.Form);
         }
 
+        /// <summary>Taken onto a stream (again): the census is published again on the next tick. A swarm standing before
+        /// the host's session starts is adopted by the stream when it spawns, and one whose census has not changed since
+        /// an earlier session would otherwise never send it: a guest's swarm would hatch its authored count and follow
+        /// nothing.</summary>
+        protected internal override void OnStreamBound()
+        {
+            _censusEverPublished = false;
+            _censusPublishedAt = float.NegativeInfinity;
+            base.OnStreamBound();
+        }
+
         protected override void OnReplicatedExtraState(FaunaExtraChannel channel, System.ReadOnlySpan<byte> payload)
         {
             if (channel == FaunaExtraChannel.VirtualBody && VirtualBodyCensus.TryRead(payload, out var census))

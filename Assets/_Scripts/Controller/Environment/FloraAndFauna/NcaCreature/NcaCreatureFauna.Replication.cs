@@ -64,6 +64,17 @@ namespace CosmicShore.Gameplay
             _scarsPublishedAt = Time.unscaledTime;
         }
 
+        /// <summary>Taken onto a stream (again): the wounds and the age are published again on the next tick. A grown,
+        /// unwounded creature adopted by the stream (it stood before the host's session started) would otherwise never
+        /// publish, and a guest's copy would stay a newborn body.</summary>
+        protected internal override void OnStreamBound()
+        {
+            _publishedScars.Clear();
+            _publishedSteps = -1;
+            _scarsPublishedAt = float.NegativeInfinity;
+            base.OnStreamBound();
+        }
+
         protected override void OnReplicatedExtraState(FaunaExtraChannel channel, System.ReadOnlySpan<byte> payload)
         {
             if (channel == FaunaExtraChannel.VirtualBody)
