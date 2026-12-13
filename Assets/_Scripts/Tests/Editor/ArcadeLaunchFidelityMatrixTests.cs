@@ -608,6 +608,7 @@ namespace CosmicShore.Tests
             yield return new Setup { Name = "domain after the bots were drawn", Run = () => DomainAfterBots(card) };
             yield return new Setup { Name = "card A then card B", Run = () => CardAThenB(card, list) };
             yield return new Setup { Name = "launch, menu, launch untouched", Run = () => LaunchMenuLaunch(card) };
+            foreach (var setup in HoleSetups(card)) yield return setup;   // ArcadeLaunchFidelityHolesTests.cs
 
             for (int n = 0; n < Setups; n++)
             {
@@ -818,6 +819,8 @@ namespace CosmicShore.Tests
             bool offersDifficulty = _rig.OffersDifficulty;
             if (!card.ArenaRules && _rig.LitIntensity() != shown.intensity)
                 return $"SHOWN intensity: the row lights {_rig.LitIntensity()} (0 = no button lit)";
+            var drawn = DrawnMismatch(card, shown);   // the pedestals against the seat model (ArcadeLaunchFidelityHolesTests.cs)
+            if (drawn != null) return drawn;
             beforeStart?.Invoke();
 
 

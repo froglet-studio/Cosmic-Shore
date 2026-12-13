@@ -60,6 +60,8 @@ RUNNER = "Tools/Build/prisma_edit_mode_tests/run.sh"
 MATRIX_SUITES = [
     "Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityMatrixTests.cs",
     "Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityRoutesTests.cs",   # the same class: the routes into a match
+    "Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityHolesTests.cs",    # the same class: what the mutation audit asked for
+    "Assets/_Scripts/Tests/Editor/ScoringRuleFieldedDomainTests.cs",     # its FakeStats, for the scoring-rule check
     "Assets/_Scripts/Tests/Editor/ArcadeLaunchRig.cs",
     "Assets/_Scripts/Tests/Editor/HomeHubPreferenceTests.cs",            # what a re-opened card restores
     "Assets/_Scripts/Tests/Editor/ConfigureShownDefaultsTests.cs",

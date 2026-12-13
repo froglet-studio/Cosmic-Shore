@@ -58,6 +58,7 @@ REPO = Path(__file__).resolve().parents[2]
 FIDELITY = "Tools/Build/arcade_fidelity.py"
 
 MODAL = "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.cs"
+MODAL_REMEMBERED = "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.RememberedSetup.cs"
 MODAL_SYNC = "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.GameDataSync.cs"
 MODAL_LINEUP = "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.SeatLineup.cs"
 MODAL_HANDLERS = "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.ConfigChangeHandlers.cs"
@@ -320,12 +321,12 @@ MUTATIONS = [
       hole="REPORTED builds its scoreboard rows from the seated terms itself; no mode's ScoringRuleSO runs. Closes with REPORTED built by the card's own scoring rule over round stats made from the seated pilots, or in the real-play run."),
 
     # ---- the remembered setup: what the card opens on next time ---------------------------------------------------
-    m("remembered.intensity-one-lower", "remembered", MODAL,
+    m("remembered.intensity-one-lower", "remembered", MODAL_REMEMBERED,
       "                LaunchPreferenceStore.SaveHostTerms(_selectedGame.Mode, config.Intensity,\n",
       "                LaunchPreferenceStore.SaveHostTerms(_selectedGame.Mode, Mathf.Max(1, config.Intensity - 1),\n",
       "A card launched on Intensity 4 re-opens on 3.",
       "LAUNCHED -> RE-OPENED intensity", reopen=True),
-    m("remembered.pilot-on-another-team", "remembered", MODAL,
+    m("remembered.pilot-on-another-team", "remembered", MODAL_REMEMBERED,
       "            var domain = config.SelectedDomain;\n\n            if (launchAuthority)\n",
       "            var domain = " + OTHER_TEAM.format("config.SelectedDomain") + ";\n\n            if (launchAuthority)\n",
       "A pilot who launched on Gold finds themselves on Jade the next time the card opens.",
